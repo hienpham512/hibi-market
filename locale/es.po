@@ -894,6 +894,9 @@ msgstr "Precio de compra"
 msgid "Buy it outright"
 msgstr "Comprarla del todo"
 
+msgid "Buy one more"
+msgstr "Comprar uno más"
+
 msgid "Buy saplings"
 msgstr "Comprar plantones"
 
@@ -3798,8 +3801,14 @@ msgstr "Plantar 2 cultivos en la granja"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Plántalo en cualquier hierba libre: primer fruto en %s, luego %d frutos cada %s."
 
+msgid "Plant trees"
+msgstr "Plantar árboles"
+
 msgid "Planted"
 msgstr "Plantado"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "Plantando árboles: Colocar… un plantón, o haz clic en un árbol para moverlo · Guardar o Listo lo conserva todo"
 
 msgid "Plaster wall"
 msgstr "Muro de yeso"
@@ -3993,6 +4002,9 @@ msgstr "Pedidos relajados (el doble de tiempo)"
 msgid "Remove the worms"
 msgstr "Quitar los gusanos"
 
+msgid "Remove: it goes back"
+msgstr "Quitar: vuelve a tu inventario"
+
 msgid "Ren"
 msgstr "Ren"
 
@@ -4176,8 +4188,17 @@ msgstr "Plantones"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Los plantones esperan en tu almacén: plántalos con Construir (Colocar…). Cada uno crece y da fruto una y otra vez."
 
+msgid "Save"
+msgstr "Guardar"
+
 msgid "Save and back to the title"
 msgstr "Guardar y volver al título"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "Guardar: conservar la distribución y seguir construyendo"
+
+msgid "Saved."
+msgstr "Guardado."
 
 msgid "Saw"
 msgstr "Sierra"

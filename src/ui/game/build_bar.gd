@@ -14,14 +14,18 @@ signal redo_pressed
 signal discard_pressed
 signal done_pressed
 signal drop_pressed               # (the ✕ over the thing in hand)
-signal action_pressed(id: String)  # (a pill button: "move", "store", "sell", "destroy", or a place's own)
+signal action_pressed(id: String)  # (a pill button: "x", "move", "store", "sell", "destroy", or a place's own)
+signal save_pressed                # (polish-04 #13: keep the layout now, stay in build mode)
+signal buy_more_pressed            # (polish-04 #14: one more of the thing in hand into the cart)
+signal remove_placed(id: String)   # (polish-04 #10: the small ✕ over a thing placed this session)
 
 ## The words of the pill's actions (for the translation tool).
+## Polish-04 #11: "x" closes the choice (deselects); the others act on the chosen thing.
 const ACTIONS: Dictionary = {
-	"move": ["move", "Move"], "store": ["store_piece", "Put back"], "sell": ["coin", "Sell (50%)"],
+	"x": ["close", "Close"], "move": ["move", "Move"], "store": ["store_piece", "Put back"], "sell": ["coin", "Sell (50%)"],
 	"destroy": ["close", "Destroy"], "clear": ["cleaning_tool", "Clear (tool)"],
 }
-const _WORDS: Array = ["Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)"]  # i18n
+const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more"]  # i18n
 
 var _undo: Button
 var _redo: Button
@@ -30,6 +34,11 @@ var _pill: UiPanel
 var _pill_row: HBoxContainer
 var _session: BuildSession
 var _left_row: HBoxContainer
+var _current: HBoxContainer        # (polish-04 #14: the thing in hand, beside Place…, and Buy one more)
+var _current_pic: TextureRect
+var _current_name: Label
+var _buy_more: Button
+var _xs: Dictionary = {}           # (polish-04 #10: id -> the small ✕ over a thing placed this session)
 
 
 ## `extras`: [[line icon, tooltip, Callable]], small buttons beside Place… (the farmhouse: turn the view).
@@ -79,6 +88,34 @@ func _build(extras: Array) -> void:
 		var b: Button = Icons.round_button(String(e[0]), tr(String(e[1])), 36.0, &"default")
 		b.pressed.connect(e[2] as Callable)
 		_left_row.add_child(Icons.captioned(b, tr(String(e[1])).get_slice(" (", 0).get_slice(":", 0), 52.0))
+	# polish-04 #14 (the owner: "next to the Place button, show the currently selected item and a Buy one more button")
+	_current = HBoxContainer.new()
+	_current.name = "Current"
+	_current.add_theme_constant_override(&"separation", 8)
+	_current.visible = false
+	_left_row.add_child(_current)
+	_current_pic = TextureRect.new()
+	_current_pic.custom_minimum_size = Vector2(52, 52)
+	_current_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_current_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_current_pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_current.add_child(_current_pic)
+	var cur_col := VBoxContainer.new()
+	cur_col.add_theme_constant_override(&"separation", 4)
+	cur_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_current.add_child(cur_col)
+	_current_name = UiStyle.label("", 10, UiPanel.TEXT)
+	_current_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_current_name.custom_minimum_size = Vector2(150, 0)
+	_current_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	cur_col.add_child(_current_name)
+	_buy_more = UiStyle.button(tr("Buy one more"), 10)
+	_buy_more.name = "BuyMore"
+	_buy_more.icon = Icons.line_texture("coin")
+	_buy_more.add_theme_constant_override(&"icon_max_width", 18)
+	_buy_more.custom_minimum_size = Vector2(150, 30)
+	_buy_more.pressed.connect(func() -> void: buy_more_pressed.emit())
+	cur_col.add_child(_buy_more)
 	var right: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
 	right.anchor_left = 1.0
 	right.anchor_right = 1.0
@@ -105,6 +142,10 @@ func _build(extras: Array) -> void:
 	discard.name = "Discard"
 	discard.pressed.connect(func() -> void: discard_pressed.emit())
 	row.add_child(Icons.captioned(discard, tr("Discard"), 62.0))
+	var save: Button = Icons.round_button("check", tr("Save: keep the layout now and go on building"), 44.0, &"default")
+	save.name = "Save"
+	save.pressed.connect(func() -> void: save_pressed.emit())
+	row.add_child(Icons.captioned(save, tr("Save"), 62.0))
 	var done: Button = Icons.round_button("check", tr("Done (G)"), 48.0, &"primary")
 	done.name = "Done"
 	done.pressed.connect(func() -> void: done_pressed.emit())
@@ -114,7 +155,8 @@ func _build(extras: Array) -> void:
 	_x.visible = false
 	_x.pressed.connect(func() -> void: drop_pressed.emit())
 	add_child(_x)
-	_pill = UiPanel.make(&"tag", Vector4(8, 4, 8, 4))
+	_pill = UiPanel.make(&"tag", Vector4(0, 0, 0, 0))
+	_pill.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())  # (polish-04 #11: small buttons, no card behind)
 	_pill.name = "PiecePill"
 	_pill.visible = false
 	add_child(_pill)
@@ -139,11 +181,14 @@ func show_pill(at: Vector2, actions: Array) -> void:
 		var spec: Array = ACTIONS.get(id, []) if not a is Array else [a[1], a[2]]
 		if spec.is_empty():
 			continue
-		var kind: StringName = &"cancel" if id == "destroy" else (&"primary" if id == "move" else &"default")
-		var b: Button = Icons.round_button(String(spec[0]), tr(String(spec[1])), 36.0, kind)
+		var kind: StringName = &"cancel" if id in ["destroy", "x"] else (&"primary" if id == "move" else &"default")
+		var b: Button = Icons.round_button(String(spec[0]), tr(String(spec[1])), 34.0 if id != "x" else 28.0, kind)
 		b.name = "Pill_" + id
 		b.pressed.connect(func() -> void: action_pressed.emit(id))
-		_pill_row.add_child(Icons.captioned(b, tr(String(spec[1])), 64.0))
+		var holder := CenterContainer.new()  # (polish-04 #11: the buttons alone over the thing, a word as tooltip)
+		holder.custom_minimum_size = Vector2(38, 38)
+		holder.add_child(b)
+		_pill_row.add_child(holder)
 	_pill.visible = true
 	_pill.reset_size()
 	place_pill(at)
@@ -186,3 +231,47 @@ static func ask_discard(parent: Node, session: BuildSession, on_answer: Callable
 	if not session.cart.is_empty():
 		text += " " + GameLanguage.t("Nothing in your cart is bought.")
 	BuildConfirm.open(parent, GameLanguage.t("Discard your changes?"), text, [], 0, 0, [["back", GameLanguage.t("Back")], ["discard", GameLanguage.t("Discard")]], on_answer)
+
+
+## Polish-04 #14: the thing in hand beside Place… (`pic`, `name_text` with how many are left); hidden with null.
+func show_current(pic: Texture2D, name_text: String = "", can_buy: bool = true) -> void:
+	if _current == null:
+		return
+	_current.visible = pic != null or not name_text.is_empty()
+	if not _current.visible:
+		return
+	_current_pic.texture = pic
+	_current_name.text = name_text
+	_current_name.tooltip_text = name_text
+	_buy_more.visible = can_buy
+
+
+func current_shown() -> bool:
+	return _current != null and _current.visible
+
+
+## Polish-04 #10 (the owner: "every item placed in this session shows a small X above it to remove it"): `spots`:
+## {id: screen position of its top} (INF: off screen). The ✕ buttons are kept between frames (no blinking).
+func show_session_xs(spots: Dictionary) -> void:
+	for id: Variant in _xs.keys():
+		if not spots.has(id):
+			(_xs[id] as Control).queue_free()
+			_xs.erase(id)
+	for id: Variant in spots:
+		var at: Vector2 = spots[id]
+		var b: Button = _xs.get(id) as Button
+		if b == null:
+			b = Icons.round_button("close", tr("Remove: it goes back"), 22.0, &"cancel")
+			b.name = "PlacedX"
+			var key: String = String(id)
+			b.pressed.connect(func() -> void: remove_placed.emit(key))
+			add_child(b)
+			_xs[id] = b
+		b.visible = at != Vector2.INF and is_finite(at.x) and not _pill.visible
+		if b.visible:
+			b.position = (at - Vector2(11, 30)).round()
+
+
+func clear_session_xs() -> void:
+	show_session_xs({})
+

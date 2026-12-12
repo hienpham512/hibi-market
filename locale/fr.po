@@ -894,6 +894,9 @@ msgstr "Prix d'achat"
 msgid "Buy it outright"
 msgstr "L'acheter pour de bon"
 
+msgid "Buy one more"
+msgstr "En acheter un de plus"
+
 msgid "Buy saplings"
 msgstr "Acheter des plants"
 
@@ -3798,8 +3801,14 @@ msgstr "Planter 2 cultures à la ferme"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Plantez-le sur n'importe quelle herbe libre : premiers fruits en %s, puis %d fruits toutes les %s."
 
+msgid "Plant trees"
+msgstr "Planter des arbres"
+
 msgid "Planted"
 msgstr "Planté"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "Plantation : Placer… un jeune arbre, ou cliquez sur un arbre pour le déplacer · Enregistrer ou Terminé garde tout"
 
 msgid "Plaster wall"
 msgstr "Mur enduit"
@@ -3993,6 +4002,9 @@ msgstr "Commandes détendues (deux fois plus de temps)"
 msgid "Remove the worms"
 msgstr "Ôter les vers"
 
+msgid "Remove: it goes back"
+msgstr "Retirer : il revient"
+
 msgid "Ren"
 msgstr "Ren"
 
@@ -4176,8 +4188,17 @@ msgstr "Plants"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Les plants attendent dans l'entrepôt : plantez-les avec Construire (Placer…). Chacun grandit puis donne des fruits encore et encore."
 
+msgid "Save"
+msgstr "Enregistrer"
+
 msgid "Save and back to the title"
 msgstr "Sauvegarder et revenir au titre"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "Enregistrer : garder la disposition et continuer à construire"
+
+msgid "Saved."
+msgstr "Enregistré."
 
 msgid "Saw"
 msgstr "Scie"

@@ -14,17 +14,19 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 		open_shop: Callable) -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	# polish-04 #8 (the owner: "opening Place shows the owned items first; the Shop button sits at the top and is a
+	# normal small button"): a small Shop button in the window's title row; the owned things are the cards
+	var shop: Button = UiStyle.button(GameLanguage.t("Shop"), 10)
+	shop.name = "OpenShop"
+	shop.icon = Icons.line_texture("shop")
+	shop.add_theme_constant_override(&"icon_max_width", 18)
+	shop.custom_minimum_size = Vector2(96, 30)
+	shop.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	shop.pressed.connect(func() -> void:
+		w.close()
+		open_shop.call())
+	w.head_extra = shop
 	w.tabs = [["storehouse", GameLanguage.t("Owned"), func(win: CatalogWindow) -> void:
-		var shop: Button = UiStyle.night_button(GameLanguage.t("Shop"), 12)
-		shop.name = "OpenShop"
-		shop.icon = Icons.line_texture("shop")
-		shop.custom_minimum_size = Vector2(140, 36)
-		shop.pressed.connect(func() -> void:
-			win.close()
-			open_shop.call())
-		var top := HBoxContainer.new()
-		top.add_child(shop)
-		win.row(top)
 		var any: bool = false
 		for e: Dictionary in owned:
 			var have: int = session.left(String(e.key), int(e.get("owned", 0)))

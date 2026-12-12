@@ -894,6 +894,9 @@ msgstr "Giá mua"
 msgid "Buy it outright"
 msgstr "Mua hẳn"
 
+msgid "Buy one more"
+msgstr "Mua thêm một cái"
+
 msgid "Buy saplings"
 msgstr "Mua cây giống"
 
@@ -3798,8 +3801,14 @@ msgstr "Trồng 2 cây ở nông trại"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau %s, rồi %d quả mỗi %s."
 
+msgid "Plant trees"
+msgstr "Trồng cây"
+
 msgid "Planted"
 msgstr "Đã trồng"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "Đang trồng cây: Đặt… một cây non, hoặc bấm vào cây để dời · Lưu hoặc Xong để giữ tất cả"
 
 msgid "Plaster wall"
 msgstr "Tường vữa"
@@ -3993,6 +4002,9 @@ msgstr "Đơn thong thả (gấp đôi thời gian)"
 msgid "Remove the worms"
 msgstr "Bắt sâu"
 
+msgid "Remove: it goes back"
+msgstr "Gỡ bỏ: trả lại"
+
 msgid "Ren"
 msgstr "Ren"
 
@@ -4176,8 +4188,17 @@ msgstr "Cây giống"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Cây con chờ trong kho: trồng chúng bằng Xây dựng (Đặt…). Mỗi cây lớn lên rồi ra quả hết lần này đến lần khác."
 
+msgid "Save"
+msgstr "Lưu"
+
 msgid "Save and back to the title"
 msgstr "Lưu và về màn hình chính"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "Lưu: giữ bố cục bây giờ và tiếp tục xây"
+
+msgid "Saved."
+msgstr "Đã lưu."
 
 msgid "Saw"
 msgstr "Cưa"

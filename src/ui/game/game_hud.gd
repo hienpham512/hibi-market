@@ -816,6 +816,11 @@ func set_place(place: StringName) -> void:
 	for icon: String in ONLY_IN:
 		if _dock.has(icon):
 			(_dock[icon] as Control).visible = ONLY_IN[icon] == place
+	# polish-04 #15 (the owner: "build mode only exists in the farm and the market"): no Build button elsewhere
+	if _dock.has("build"):
+		var cell: Control = (_dock["build"] as Control).get_parent().get_parent() as Control
+		if cell != null:
+			cell.visible = place in [&"farm", &"market"]
 
 
 ## D247 Hide UI: hides everything but the notifications (and a faint eye to bring it back); H toggles it. Clicks on the

@@ -138,7 +138,58 @@ func _farm() -> void:
 	var slot = p.layout.building(&"feed_mill")
 	_check(g.farm_built.has("feed_mill") and slot != null and Vector2(slot.position.x, slot.position.z).distance_to(Vector2(14, 14)) < 0.6,
 		"farm: Done built the feed mill where it was put")
+	await _farm4(bench)
 	step = 2
+
+
+## Polish-04 #10, #12–14: Save keeps it and stays; the ✕ over a placed thing takes it back; Buy one more; a planted
+## tree moved.
+func _farm4(bench: Dictionary) -> void:
+	var play = pl.play
+	var g = pl.game
+	var p = pl.places[&"farm"]
+	var bm = play.build
+	bm.start()
+	var coins0: int = g.coins
+	bm.start_placing(bench)
+	bm._buy_one_more()
+	_check(bm.session.in_cart(String(bench.key)) == 1 and g.coins == coins0, "farm4: Buy one more put one in the cart (nothing paid)")
+	var before: int = int(g.decor_owned.get(String(bench.key).trim_prefix("decor:"), 0))
+	bm.held.node.position = Vector3(4.0, 0.12, 12.0)
+	bm._valid = true
+	bm._put_down(p)
+	var spots: Dictionary = bm._session_spots()
+	_check(spots.size() == 1, "farm4: the bench set down has its ✕ (%d)" % spots.size())
+	await bm._remove_placed(String(spots.keys()[0]))
+	_check(bm._session_spots().is_empty(), "farm4: its ✕ took it back")
+	bm.held.node.position = Vector3(5.0, 0.12, 12.5)
+	bm._valid = true
+	bm._put_down(p)
+	await bm.save_now()
+	_check(bm.active, "farm4: Save keeps build mode open")
+	_check(bm.session.cart.is_empty() and g.coins <= coins0, "farm4: Save paid the cart (coins %d → %d)" % [coins0, g.coins])
+	var standing: int = 0
+	for e in g.place_edits(&"farm").added:
+		if String(e.model).ends_with("bench_wood_a.glb") and absf(float(e.x) - 5.0) < 0.6:
+			standing += 1
+	_check(standing == 1, "farm4: the saved bench stands (%d)" % standing)
+	bm._cancel_hand()
+	# a tree planted on the grass, moved in build mode
+	g.saplings["persimmon"] = 1
+	var key: String = "tree:%d:%d" % [roundi(-20.0 * 10.0), roundi(14.0 * 10.0)]
+	var r = await play.ask(&"plant_tree", {"plot": key, "tree": "persimmon"})
+	_check(r.accepted, "farm4: a persimmon planted on the grass")
+	play._show_orchard(p)
+	bm.click(Vector3(-20.0, 0, 14.0))
+	_check(String(bm.chosen.get("type", "")) == "tree", "farm4: clicking it in build mode chooses it")
+	bm._on_action("move")
+	_check(String(bm.held.get("type", "")) == "tree", "farm4: Move picks the tree up")
+	bm.held.node.position = Vector3(-24.0, 0.12, 14.0)
+	bm._valid = true
+	await bm._put_down(p)
+	var moved: String = "tree:%d:%d" % [roundi(-24.0 * 10.0), roundi(14.0 * 10.0)]
+	_check(g.orchard.has(moved) and not g.orchard.has(key), "farm4: the tree stands at its new spot")
+	await bm.finish(true, false)
 
 
 func _market() -> void:
@@ -195,6 +246,25 @@ func _market() -> void:
 	for p in g.market_pieces:
 		left += 1 if String(p.uid) == String(r2.data.uid) else 0
 	_check(left == 0 and g.coins == c1, "market: Don't buy took the cart's piece away, nothing paid")
+	# polish-04 #10, #13: the ✕ over a piece set down this session; Save keeps it and stays in build mode
+	mb.toggle()
+	play.close_window()
+	g.build_inventory["decor_lantern_post"] = 2
+	mb._select(d)
+	var spot2: Vector2i = Vector2i(-1, -1)
+	for y in range(30, 60):
+		for x in range(10, 50):
+			if spot2.x < 0 and grid.place_check(d, Vector2i(x, y), 0, "", 0).why == &"" and grid.owned_cell(Vector2i(x, y)):
+				spot2 = Vector2i(x, y)
+	var r3 = await play.ask(&"place_piece", {"id": "decor_lantern_post", "x": spot2.x, "z": spot2.y, "turn": 0, "owned_only": true, "q": 0, "confirmed": true})
+	mb._record({"do": "place", "uid": String(r3.data.uid), "id": "decor_lantern_post", "x": spot2.x, "z": spot2.y, "turn": 0, "bp": false, "q": 0, "replaced": {}, "cart": false})
+	mb._after_change()
+	_check(mb._session_spots().has(String(r3.data.uid)), "market: the piece set down has its ✕")
+	await mb._remove_placed(String(r3.data.uid))
+	_check(int(g.build_inventory.get("decor_lantern_post", 0)) == 2, "market: its ✕ put it back in the inventory")
+	await mb.save_now()
+	_check(mb.active, "market: Save keeps build mode open")
+	await mb.finish(true, false)
 	step = 5
 
 

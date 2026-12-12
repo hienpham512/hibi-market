@@ -894,6 +894,9 @@ msgstr "買値"
 msgid "Buy it outright"
 msgstr "買い取る"
 
+msgid "Buy one more"
+msgstr "もうひとつ買う"
+
 msgid "Buy saplings"
 msgstr "苗を買う"
 
@@ -3798,8 +3801,14 @@ msgstr "農場に作物を2つ植える"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "空いている草地ならどこでも植えられます。%sで最初の実がなり、その後は%d個ずつ%sごとになります。"
 
+msgid "Plant trees"
+msgstr "木を植える"
+
 msgid "Planted"
 msgstr "植えた"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "植樹中：「置く…」で苗木を選ぶか、木をクリックして動かす・保存か完了で確定"
 
 msgid "Plaster wall"
 msgstr "漆喰の塀"
@@ -3993,6 +4002,9 @@ msgstr "のんびり注文（時間2倍）"
 msgid "Remove the worms"
 msgstr "虫を取る"
 
+msgid "Remove: it goes back"
+msgstr "取り除く：持ち物に戻ります"
+
 msgid "Ren"
 msgstr "蓮"
 
@@ -4176,8 +4188,17 @@ msgstr "苗"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "苗木は倉庫に入ります：建築（置く…）で植えましょう。育つと何度も実をつけます。"
 
+msgid "Save"
+msgstr "保存"
+
 msgid "Save and back to the title"
 msgstr "セーブしてタイトルへ"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "保存：今の配置を残して、建築を続けます"
+
+msgid "Saved."
+msgstr "保存しました。"
 
 msgid "Saw"
 msgstr "のこぎり"

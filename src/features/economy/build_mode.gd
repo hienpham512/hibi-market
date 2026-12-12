@@ -31,6 +31,11 @@ var _ops: Array = []   # every step of the session that Done acts on: {kind, ali
 var _bar: BuildBar
 var _start_owned: Dictionary = {}  # key -> how many the player had when the session began
 var _place_window: CatalogWindow
+## Polish-04 #12 (the owner: "in tree build mode (planting trees), only trees can be placed"): Place and the shop show
+## only trees, and only trees can be picked up.
+var tree_mode: bool = false
+var _op_ids: int = 0
+var _right_at: Vector2 = Vector2.INF  # (where the right button went down: a click, not a turn of the camera)
 
 
 func toggle() -> void:
@@ -43,6 +48,8 @@ func toggle() -> void:
 func start() -> void:
 	if active:
 		return
+	if play != null and not play.place() is FarmBase:  # (polish-04 #15: build mode only on the farm and in the market)
+		return
 	active = true
 	session.clear()
 	_ops.clear()
@@ -54,9 +61,29 @@ func start() -> void:
 
 # --- the player's things and the shop -------------------------------------------------------------------------------
 
+## Polish-04 #12: build mode for planting trees only (Tama's Trees → Plant).
+func start_tree_mode() -> void:
+	if active and not tree_mode:
+		ask_done()
+		return
+	start()
+	if not active:
+		return
+	tree_mode = true
+	_update_hint()
+	open_place()
+
+
 ## What the player has to place here: [{key, name, icon, price, owned, kind, entry | tree}].
 func owned_entries() -> Array:
 	var out: Array = []
+	if tree_mode:
+		for t: Variant in game.tree_types.values():
+			var tree_only: TreeData = t
+			var tkey: String = "sapling:" + String(tree_only.id)
+			if _owned(tkey) > 0 or session.in_cart(tkey) > 0:
+				out.append(_entry_from_tree(tree_only, _owned(tkey)))
+		return out
 	for e: Dictionary in play.catalog.entries:
 		var key: String = _key_of(e)
 		var have: int = _owned(key)
@@ -142,6 +169,8 @@ func shop_sections() -> Array:
 	for kind: String in ["plot", "paddy", "pond"]:
 		if kind == "pond" or FarmLandRules.can_place_more(game, kind == "paddy"):
 			land.append(plot_entry(kind))
+	if tree_mode:
+		return [["sapling", tr("Trees"), trees]]
 	return [["category_decor", tr("Decorations"), decor], ["sapling", tr("Trees"), trees], ["star", tr("Factories"), factories],
 		["egg", tr("Animal pens"), pens], ["land", tr("Land"), land]]
 
@@ -176,11 +205,16 @@ func _show_bar(on: bool) -> void:
 		_bar.done_pressed.connect(ask_done)
 		_bar.drop_pressed.connect(_cancel_hand)
 		_bar.action_pressed.connect(_on_action)
+		_bar.save_pressed.connect(save_now)
+		_bar.buy_more_pressed.connect(_buy_one_more)
+		_bar.remove_placed.connect(_remove_placed)
 		_bar.bind(session)
 		hud.add_child(_bar)
 	_bar.visible = on
 	_bar.hide_pill()
 	_bar.show_x(Vector2.INF)
+	_bar.show_current(null)
+	_bar.clear_session_xs()
 	hud.set_build_mode(on)
 	if play.places != null and play.places.switch_ui != null:
 		play.places.switch_ui.visible = not on and not hud.hidden_ui
@@ -230,11 +264,80 @@ func finish(keep: bool, pay: bool) -> void:
 	_ops.clear()
 	_start_owned.clear()
 	active = false
+	tree_mode = false
 	_show_bar(false)
 	if p != null:
 		play.hud.atmosphere = p.atmosphere()
 	game.save_game()
 	_update_hint()
+
+
+## Polish-04 #13 (the owner: "Save saves the layout without leaving build mode and with no confirmation; Done and
+## Discard keep theirs"): what was bought into the cart is paid (the player chose each with its quantity), everything
+## placed, moved, put back or sold is kept, and a new session starts; the thing in hand comes back into the hand.
+func save_now() -> void:
+	if not active:
+		return
+	var again: Dictionary = held.get("entry", {}) if String(held.get("type", "")) == "new" else {}
+	_cancel_hand()
+	_choose({})
+	var p: PlaceBase = play.place()
+	if not session.cart.is_empty():
+		var r: BackendResult = await play.ask(&"pay_build_cart", {"items": session.cart_items(), "confirmed": true})
+		if not r.accepted:
+			hud.toast(tr("Not enough coins for what is in the cart."))
+			return
+		play._sound(&"coin")
+	await _commit(p)
+	session.clear()
+	_ops.clear()
+	_start_owned.clear()
+	if p != null:
+		play.hud.atmosphere = p.atmosphere()
+	game.save_game()
+	hud.toast(tr("Saved."))
+	if not again.is_empty():
+		var key: String = String(again.key)
+		if session.left(key, _owned(key)) > 0 or bool(again.get("auto_cart", false)):
+			var fresh: Dictionary = again.duplicate()
+			fresh.owned = _owned(key)
+			start_placing(fresh)
+
+
+## Polish-04 #14: one more of the thing in hand, into the cart (paid on Save or Done).
+func _buy_one_more() -> void:
+	if String(held.get("type", "")) != "new":
+		return
+	var e: Dictionary = held.entry
+	if bool(e.get("auto_cart", false)) or int(e.get("unlock", 1)) > game.level:
+		return
+	session.add_to_cart(String(e.key), String(e.name), String(e.icon), int(e.price), 1)
+	play._sound(&"pop")
+
+
+## Polish-04 #10: the ✕ over a thing placed this session: it goes back (its own undo step, so Undo brings it again).
+func _remove_placed(id: String) -> void:
+	for op: Dictionary in _ops:
+		if str(op.get("xid", -1)) == id and bool(op.alive):
+			await (op.undo as Callable).call()
+			session.push(op.redo, op.undo)
+			play._sound(&"pop")
+			return
+
+
+## Polish-04 #10: where each thing placed this session is on the screen (for its ✕).
+func _session_spots() -> Dictionary:
+	var out: Dictionary = {}
+	var p: PlaceBase = play.place()
+	for op: Dictionary in _ops:
+		if not bool(op.alive) or not op.has("xid"):
+			continue
+		var n: Node3D = op.get("node") as Node3D
+		if op.has("slot_id") and p != null:
+			n = p.building_nodes.get(op.slot_id) as Node3D
+		if n != null and is_instance_valid(n) and n.visible:
+			out[str(op.xid)] = _screen_top(n)
+	return out
 
 
 ## Don't buy: the things placed from the cart go away (newest first); the rest of the session stays.
@@ -300,6 +403,8 @@ func _commit(p: PlaceBase) -> void:
 func _update_hint() -> void:
 	if not active:
 		hud.hint("")
+	elif held.is_empty() and tree_mode:
+		hud.hint(tr("Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"))
 	elif held.is_empty():
 		hud.hint(tr("Click something to move it, or Place... · Done keeps it all, Discard undoes it"))
 	else:
@@ -357,6 +462,15 @@ func click(point: Vector3) -> void:
 		return
 	if held.is_empty():
 		var hit: Dictionary = p.pick_at(point, true)
+		var tree_key: String = play.free_tree_at(point) if p is FarmBase else ""
+		if not tree_key.is_empty() and (hit.is_empty() or hit.type != "piece" or (p.layout.pieces[int(hit.index)] as PlacePiece).kind != PlacePiece.Kind.TREE):
+			var holder: Node3D = play._free_tree_node(p, tree_key)  # (polish-04 #12: a tree planted on the grass)
+			if holder != null:
+				_choose({"type": "tree", "key": tree_key, "node": holder})
+				return
+		if tree_mode and (hit.is_empty() or hit.type != "piece" or (p.layout.pieces[int(hit.index)] as PlacePiece).kind != PlacePiece.Kind.TREE):
+			_choose({})
+			return
 		if hit.is_empty():
 			_choose({})
 			return
@@ -381,13 +495,14 @@ func _choose(c: Dictionary) -> void:
 	if c.is_empty():
 		_bar.hide_pill()
 		return
-	var actions: Array = ["move"]
+	# polish-04 #11 (the owner: "small buttons above it, no card: X, Move, Sell, Put back, only those possible")
+	var actions: Array = ["x", "move"]
 	if c.type == "piece":
 		var piece: PlacePiece = play.place().layout.pieces[int(c.index)]
 		if piece.kind == PlacePiece.Kind.TREE:
 			actions.append("clear")  # (polish-01 #23: trees are moved, or cleared with the tool for half back)
 		elif _storable(piece):
-			actions.append_array(["store", "sell", "destroy"])
+			actions.append_array(["sell", "store"])
 	_bar.show_pill(_screen_top(c.node as Node3D), actions)
 
 
@@ -407,6 +522,12 @@ func _on_action(id: String) -> void:
 	_choose({})
 	var p: PlaceBase = play.place()
 	match id:
+		"x":
+			pass  # (polish-04 #11: just let go of the choice)
+		"move" when c.type == "tree":
+			var tnode: Node3D = c.node
+			held = {"type": "tree", "key": String(c.key), "node": tnode, "from": tnode.transform, "yaw": rad_to_deg(tnode.rotation.y)}
+			_update_hint()
 		"move":
 			if c.type == "piece":
 				var i: int = int(c.index)
@@ -428,10 +549,16 @@ func _process(_delta: float) -> void:
 		if _ring != null:
 			_ring.visible = false
 		return
+	_bar.show_session_xs(_session_spots())
+	if held.is_empty():
+		_bar.show_current(null)
 	if not chosen.is_empty() and is_instance_valid(chosen.node):
 		_bar.place_pill(_screen_top(chosen.node as Node3D))
+		if held.is_empty():  # (polish-04 #11: a green outline round the chosen thing's footprint, as while placing)
+			_valid = true
+			_show_ring_at(p, chosen.node as Node3D)
 	if held.is_empty():
-		if _ring != null:
+		if _ring != null and chosen.is_empty():
 			_ring.visible = false
 		_bar.show_x(Vector2.INF)
 		return
@@ -452,6 +579,13 @@ func _process(_delta: float) -> void:
 	_valid = in_stock and _room(p, at)
 	_show_ring(p, at)
 	_bar.show_x(_screen_top(node))
+	if held.type == "new":  # (polish-04 #14: what is in hand, beside Place…, how many are left)
+		var e: Dictionary = held.entry
+		var left: int = session.left(String(e.key), _owned(String(e.key)))
+		_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, left)],
+			not bool(e.get("auto_cart", false)) and int(e.get("unlock", 1)) <= game.level)
+	else:
+		_bar.show_current(null)
 
 
 ## Where a thing's top is on the screen (for the × and the pill).
@@ -489,6 +623,15 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 		var pnode: Node3D = held.node
 		pnode.remove_meta(&"foot_key")
 		return Overlap.has_room(p, Overlap.footprint(pnode), [pnode])
+	if held.type == "tree":  # (polish-04 #12: a planted tree moved: where a tree can grow, not on another)
+		if play.free_ground(p, at) != &"":
+			return false
+		for key: String in game.orchard:
+			if key.begins_with("tree:") and key != String(held.key):
+				var o: Vector3 = MarketRules.free_tree_position(key)
+				if Vector2(o.x - at.x, o.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
+					return false
+		return MarketRules.FREE_TREE_AREA.has_point(Vector2(at.x, at.z))
 	if held.type == "new" and String(held.entry.kind) == "sapling":
 		if play.free_ground(p, at) != &"" or not play.free_tree_at(at).is_empty():
 			return false
@@ -517,6 +660,22 @@ func _show_ring(p: PlaceBase, at: Vector3) -> void:
 	_ring.position = Vector3(c.x, at.y + 0.05, c.y)
 	_ring.visible = true
 	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if _valid else Footprint.BAD
+
+
+## Polish-04 #11: the footprint patch round a placed thing (green).
+func _show_ring_at(p: PlaceBase, node: Node3D) -> void:
+	if _ring == null or not is_instance_valid(_ring):
+		_ring = Footprint.patch()
+	if _ring.get_parent() != p:
+		if _ring.get_parent() != null:
+			_ring.get_parent().remove_child(_ring)
+		p.add_child(_ring)
+	var foot: Rect2 = Overlap.footprint(node)
+	_ring.scale = Vector3(maxf(foot.size.x, 0.4) + 0.2, 1.0, maxf(foot.size.y, 0.4) + 0.2)
+	var c: Vector2 = foot.get_center()
+	_ring.position = Vector3(c.x, _ground(p, Vector3(c.x, 0, c.y)) + 0.17, c.y)
+	_ring.visible = true
+	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK
 
 
 func _put_down(p: PlaceBase) -> void:
@@ -551,6 +710,29 @@ func _put_down(p: PlaceBase) -> void:
 		"new":
 			_place_new(p, at)
 			return
+		"tree":  # (polish-04 #12: a planted tree to its new spot, a request; undone by moving it back)
+			var from_key: String = String(held.key)
+			var to_key: String = MarketRules.free_tree_key(at)
+			var tnode: Node3D = node
+			var move_to := func(a: String, b: String) -> bool:
+				var r: BackendResult = await play.ask(&"move_tree", {"from": a, "to": b})
+				if r.accepted and is_instance_valid(tnode):
+					tnode.name = b.replace(":", "_").replace("-", "m")
+					var pos: Vector3 = MarketRules.free_tree_position(b)
+					pos.y = p.terrain.height(pos.x, pos.z) if p.terrain != null else 0.0
+					tnode.position = pos
+				return r.accepted
+			held = {}
+			if not await move_to.call(from_key, to_key):
+				if is_instance_valid(tnode):
+					tnode.transform = Transform3D(tnode.basis, MarketRules.free_tree_position(from_key))
+			else:
+				session.push(func() -> void: await move_to.call(to_key, from_key), func() -> void: await move_to.call(from_key, to_key))
+			if _ring != null:
+				_ring.visible = false
+			play._sound(&"knock")
+			_update_hint()
+			return
 	held = {}
 	if _ring != null:
 		_ring.visible = false
@@ -584,7 +766,8 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 		var q: int = session.in_cart(key)
 		session.cart[key].price = int(entry.price) + int(spec[1]) * (q - 1) / 2  # (the average: the total is each one's own price)
 	var cart: bool = session.take(key, _owned(key))
-	var op: Dictionary = {"kind": "new", "key": key, "alive": true, "cart": cart}
+	_op_ids += 1
+	var op: Dictionary = {"kind": "new", "key": key, "alive": true, "cart": cart, "xid": _op_ids, "node": node}
 	node.position = at
 	match String(entry.kind):
 		"decor":
@@ -677,6 +860,8 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 			slot.position = Vector3(at.x, 0, at.z)
 			slot.yaw_degrees = yaw
 			var st: Dictionary = {"id": String(slot.id), "levels": entry.entry.levels, "x": at.x, "z": at.z, "yaw": yaw}
+			op.erase("node")
+			op["slot_id"] = slot.id
 			var add_slot := func() -> void:
 				p.layout.buildings.append(slot)
 				p.set_building_level(slot.id, 1)
@@ -733,6 +918,8 @@ func _cancel_hand() -> void:
 		node.queue_free()
 	elif is_instance_valid(node):
 		node.transform = held.from
+	if _bar != null:
+		_bar.show_current(null)
 	held = {}
 	if _ring != null:
 		_ring.visible = false
@@ -778,12 +965,24 @@ func _take_away(p: PlaceBase, i: int, how: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if play != null and play.place() is MarketBase:
 		return  # (the market has its own build mode on the grid: MarketBuilder)
+	var mb := event as InputEventMouseButton
+	if active and mb != null and mb.button_index == MOUSE_BUTTON_RIGHT:  # (polish-04 #9, #11: a right click lets go)
+		if mb.pressed:
+			_right_at = mb.position
+		elif _right_at != Vector2.INF and mb.position.distance_to(_right_at) < 6.0:
+			_right_at = Vector2.INF
+			if not held.is_empty():
+				_cancel_hand()
+			elif not chosen.is_empty():
+				_choose({})
+		return
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
 	match key.keycode:
 		KEY_G:
-			toggle()
+			if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
+				toggle()
 		KEY_R:
 			if active and not held.is_empty():
 				# (D252: decorations and trees turn 15° a press, 1° with Shift; buildings a quarter)

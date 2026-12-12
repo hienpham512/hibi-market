@@ -151,6 +151,9 @@ func _build_ui() -> void:
 	_bar.done_pressed.connect(ask_done)
 	_bar.drop_pressed.connect(_cancel)
 	_bar.action_pressed.connect(_on_action)
+	_bar.save_pressed.connect(save_now)
+	_bar.buy_more_pressed.connect(_buy_one_more)
+	_bar.remove_placed.connect(_remove_placed)
 	_bar.bind(session)
 	_layer.add_child(_bar)
 	# More tools: a small list over the bar's right end
@@ -578,17 +581,13 @@ func _update_chip() -> void:
 		_show_chip("copy", tr("Copy"), tr("Drag over the pieces to copy · Esc cancel"))
 	elif pasting:
 		_show_chip("paste", tr("Paste") + " (%d)" % clipboard.size(), tr("Click to paste · Esc cancel"))
-	elif d != null:
-		var have: int = int(game.build_inventory.get(String(d.id), 0))
-		var cost: String = (tr("Stored: %d") % have) if have > 0 else (Money.t("%d銭") % d.cost)
-		if moving != "":
-			cost = tr("Moving: free")
-		elif blueprint:
-			cost = tr("Blueprint: paid later")
-		_show_chip("", "%s · %s" % [tr(d.display_name), cost], tr("Click to place · R turn · Right-click or Esc to put back"), _art(d))
-		_show_draws(d)
+	elif d != null and moving == "":  # (polish-04 #14: the thing in hand beside Place…, and Buy one more)
+		_chip.visible = false
+		var have: int = int(game.build_inventory.get(String(d.id), 0)) + session.left("piece:" + String(d.id), 0)
+		_bar.show_current(_art(d), "%s  ×%d" % [tr(d.display_name), have], d.unlock_level <= game.level)
 	else:
 		_chip.visible = false
+		_bar.show_current(null)
 
 
 static func _size_text(d: BuildPieceData) -> String:
@@ -648,6 +647,83 @@ func ask_discard() -> void:
 			finish(false, false))
 
 
+## Polish-04 #13: Save: the cart paid (each was chosen with its quantity) and its blueprints built, what was sold or
+## destroyed done; build mode stays open, a new session begins, the piece in hand stays in hand.
+func save_now() -> void:
+	if not active:
+		return
+	var again: BuildPieceData = selected
+	_cancel()
+	_choose("")
+	close_catalogue()
+	if not session.cart.is_empty():
+		var r: BackendResult = await play.ask(&"pay_build_cart", {"items": session.cart_items(), "confirmed": true})
+		if not r.accepted:
+			hud.toast(tr("Not enough coins for what is in the cart."))
+			return
+		play._sound(&"coin")
+		for uid: String in _cart_uids:
+			var b: BackendResult = await Backend.submit(BackendRequest.new(&"build_blueprint", {"uid": uid}))
+			if not b.accepted:
+				await Backend.submit(BackendRequest.new(&"undo_place", {"uid": uid}))
+	for op: Dictionary in _later:
+		if bool(op.alive):
+			var r2: BackendResult = await play.ask(&"sell_piece" if String(op.kind) == "sell" else &"destroy_piece", {"uid": String(op.uid)})
+			if r2.accepted and String(op.kind) == "sell":
+				play._sound(&"coin")
+	session.clear()
+	_cart_uids.clear()
+	_later.clear()
+	_undo.clear()
+	_redo.clear()
+	_after_change()
+	game.save_game()
+	hud.toast(tr("Saved."))
+	if again != null and int(game.build_inventory.get(String(again.id), 0)) > 0:
+		_select(again)
+
+
+## Polish-04 #14: one more of the piece in hand into the cart (paid on Save or Done).
+func _buy_one_more() -> void:
+	if selected == null or selected.unlock_level > game.level:
+		return
+	session.add_to_cart("piece:" + String(selected.id), tr(selected.display_name), _art_id(selected), selected.cost, 1)
+	play._sound(&"pop")
+	_update_chip()
+
+
+## Polish-04 #10: the pieces set down this session that still stand: uid -> their top on the screen.
+func _session_spots() -> Dictionary:
+	var out: Dictionary = {}
+	var m: MarketBase = market()
+	if m == null or m.world == null:
+		return out
+	for a: Dictionary in _undo:
+		if String(a.get("do", "")) == "place" and m.world.grid.pieces.has(String(a.uid)):
+			out[String(a.uid)] = _screen_top(String(a.uid))
+	return out
+
+
+## Polish-04 #10: a piece set down this session taken away again (its own goes back to the inventory; one from the
+## cart is no longer bought).
+func _remove_placed(uid: String) -> void:
+	var rec: Dictionary = {}
+	for a: Dictionary in _undo:
+		if String(a.get("do", "")) == "place" and String(a.uid) == uid:
+			rec = a
+	if rec.is_empty():
+		return
+	var r: BackendResult = await play.ask(&"undo_place", {"uid": uid})
+	if not r.accepted:
+		return
+	_undo.erase(rec)
+	if bool(rec.get("cart", false)):
+		session.give_back("piece:" + String(rec.id))
+		_cart_uids.erase(uid)
+	_after_change()
+	play._sound(&"pop")
+
+
 ## Done (`keep`; `pay`: the cart bought first, in one request, and its blueprints built) or Discard.
 func finish(keep: bool, pay: bool) -> void:
 	_cancel()
@@ -685,6 +761,8 @@ func finish(keep: bool, pay: bool) -> void:
 	_layer.visible = false
 	_more.visible = false
 	_chip.visible = false
+	_bar.clear_session_xs()
+	_bar.show_current(null)
 	_show_overlay(false)
 	if _night_preview:
 		_toggle_night()
@@ -721,8 +799,10 @@ func _choose(uid: String) -> void:
 		return
 	if uid.is_empty():
 		_bar.hide_pill()
+		if _chosen_patch != null and is_instance_valid(_chosen_patch):
+			_chosen_patch.visible = false
 		return
-	_bar.show_pill(_screen_top(uid), ["move", "store", "sell", "destroy"])
+	_bar.show_pill(_screen_top(uid), ["x", "move", "sell", "store"])  # (polish-04 #11)
 
 
 func _screen_top(uid: String) -> Vector2:
@@ -745,6 +825,8 @@ func _on_action(id: String) -> void:
 	if p.is_empty():
 		return
 	match id:
+		"x":
+			pass  # (polish-04 #11: just let go of the choice)
 		"move":
 			moving = uid
 			turn = int(p.turn)
@@ -850,6 +932,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif mb != null and mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed and (selected != null or moving != ""):
 		_cancel()
 		get_viewport().set_input_as_handled()
+	elif mb != null and mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed and not chosen.is_empty():
+		_choose("")  # (polish-04 #11: a right click lets go of the choice)
+		get_viewport().set_input_as_handled()
 
 
 func _click() -> void:
@@ -893,7 +978,42 @@ func _process(_delta: float) -> void:
 		_update_ghost()
 	if not chosen.is_empty():
 		_bar.place_pill(_screen_top(chosen))
+	_outline_chosen()
 	_bar.show_x(_ghost_top())
+	_bar.show_session_xs(_session_spots())
+
+
+## Polish-04 #11: a green footprint round the chosen piece, as while placing.
+var _chosen_patch: MeshInstance3D
+
+
+func _outline_chosen() -> void:
+	var m: MarketBase = market()
+	var p: Dictionary = m.world.grid.pieces.get(chosen, {}) if m != null and m.world != null and not chosen.is_empty() else {}
+	if p.is_empty() or selected != null or moving != "":
+		if _chosen_patch != null and is_instance_valid(_chosen_patch):
+			_chosen_patch.visible = false
+		return
+	if _chosen_patch == null or not is_instance_valid(_chosen_patch):
+		_chosen_patch = Footprint.patch()
+		m.add_child(_chosen_patch)
+	var d: BuildPieceData = p.data
+	var q: int = int(p.get("q", -1))
+	var r := Rect2()
+	var cells: Array[Vector2i] = d.footprint(Vector2i(p.at), int(p.turn))
+	for k: int in cells.size():
+		var pos: Vector2 = MarketGrid.ORIGIN + Vector2(cells[k]) * MarketGrid.CELL
+		var side: float = MarketGrid.CELL
+		if q >= 0:
+			side = MarketGrid.CELL / 2.0
+			pos += Vector2(side if q % 2 == 1 else 0.0, side if q >= 2 else 0.0)
+		r = Rect2(pos, Vector2(side, side)) if k == 0 else r.merge(Rect2(pos, Vector2(side, side)))
+	var c: Vector2 = r.get_center()
+	var h: float = maxf(m.terrain.height(c.x, c.y), LookDev.WATER_LEVEL) + 0.12 if m.terrain != null else 0.12
+	_chosen_patch.position = Vector3(c.x, h, c.y)
+	_chosen_patch.scale = Vector3(r.size.x + 0.3, 1.0, r.size.y + 0.3)
+	(_chosen_patch.material_override as StandardMaterial3D).albedo_color = Footprint.OK
+	_chosen_patch.visible = true
 
 
 ## Polish-03 #6: where the ✕ over the piece in hand goes (INF: nothing in hand).
@@ -1133,7 +1253,7 @@ func _try_place(from_click: bool) -> void:
 			hud.toast(tr("None left: buy more in the Shop (Place... → Shop)."))
 		return
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
-		"blueprint": not own, "owned_only": own, "cart": not own, "q": q})
+		"blueprint": not own, "owned_only": own, "cart": not own, "q": q, "confirmed": true})  # (polish-04: one's own, or the cart's: nothing paid now, no card)
 	if r.accepted:
 		await _keep_fine(String(r.data.uid))
 		if not own:
@@ -1270,7 +1390,7 @@ func undo() -> void:
 		"move":
 			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.from.x, "z": a.from.y, "turn": a.from_turn, "q": int(a.get("from_q", -1))})).accepted
 		"store":
-			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1))})
+			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1)), "confirmed": true})
 			ok = r.accepted
 			if ok:
 				a.uid = String(r.data.uid)
@@ -1288,7 +1408,7 @@ func redo() -> void:
 		"place":
 			var cart: bool = bool(a.get("cart", false))
 			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1)),
-				"owned_only": not cart, "cart": cart})
+				"owned_only": not cart, "cart": cart, "confirmed": true})
 			ok = r.accepted
 			if ok:
 				a.uid = String(r.data.uid)
@@ -1420,6 +1540,8 @@ func _cancel() -> void:
 	_clear_ghost()
 	if _chip != null:
 		_chip.visible = false
+	if _bar != null:
+		_bar.show_current(null)
 	if CATEGORIES[category][2].is_empty():  # (out of land buying)
 		category = 0
 

@@ -129,7 +129,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -2408,6 +2408,32 @@ func _plant_tree(r: BackendRequest) -> BackendResult:
 	game.record(StringName("plant_" + tree))  # (polish-03 #37: the Trees and plants book)
 	game.add_xp(5)
 	game.record(&"plant_tree")
+	return _ok()
+
+
+## Polish-04 #12 (the owner: "trees, bushes and other plants can be selected and moved in the normal build mode"): a
+## tree planted on free ground moved to another free spot: {from, to} keys ("tree:<x>:<z>"); it keeps its kind, its
+## age and its fruit. The new spot follows the planting rules (in the meadow, room round it).
+func _move_tree(r: BackendRequest) -> BackendResult:
+	var from := String(r.payload.get("from", ""))
+	var to := String(r.payload.get("to", ""))
+	if not from.begins_with("tree:") or not to.begins_with("tree:") or not game.orchard.has(from):
+		return _no(&"bad_request")
+	if from == to:
+		return _ok()
+	if game.orchard.has(to):
+		return _no(&"field_busy")
+	var at: Vector3 = free_tree_position(to)
+	if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
+		return _no(&"not_here")
+	for other: String in game.orchard:
+		if other == from:
+			continue
+		var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
+		if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
+			return _no(&"too_close")
+	game.orchard[to] = game.orchard[from]
+	game.orchard.erase(from)
 	return _ok()
 
 

@@ -894,6 +894,9 @@ msgstr "购买价"
 msgid "Buy it outright"
 msgstr "直接买下"
 
+msgid "Buy one more"
+msgstr "再买一个"
+
 msgid "Buy saplings"
 msgstr "买树苗"
 
@@ -3798,8 +3801,14 @@ msgstr "在农场种2株作物"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
 
+msgid "Plant trees"
+msgstr "种树"
+
 msgid "Planted"
 msgstr "种植"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "正在种树：用“放置…”选树苗，或点击树木来移动 · 保存或完成即可保留"
 
 msgid "Plaster wall"
 msgstr "白灰墙"
@@ -3993,6 +4002,9 @@ msgstr "悠闲订单（时间加倍）"
 msgid "Remove the worms"
 msgstr "除虫"
 
+msgid "Remove: it goes back"
+msgstr "移除：放回物品中"
+
 msgid "Ren"
 msgstr "莲"
 
@@ -4176,8 +4188,17 @@ msgstr "树苗"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "树苗放在仓库：用建造（摆放…）来种。长大后会一次次结果。"
 
+msgid "Save"
+msgstr "保存"
+
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "保存：保留现在的布局并继续建造"
+
+msgid "Saved."
+msgstr "已保存。"
 
 msgid "Saw"
 msgstr "锯子"

@@ -195,6 +195,9 @@ func refresh_animals() -> void:
 		if data == null or data.model == null:
 			continue
 		var area: Rect2 = spec[2]
+		var pen_model: Node3D = farm.building_nodes.get(StringName(id)) as Node3D
+		if pen_model != null and is_instance_valid(pen_model):  # (polish-04 #16: inside the pen's own fence, wherever it stands)
+			area = PenFence.world_yard(pen_model, id)
 		for i: int in range(group.size(), want):
 			var c := MarketCharacter.new()
 			c.name = "%s_%d" % [spec[0], i]

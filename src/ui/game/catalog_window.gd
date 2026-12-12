@@ -13,6 +13,7 @@ const REFRESH: float = 0.5
 
 var title: String = ""
 var face: Texture2D = null                 # a portrait beside the title (the shopkeeper)
+var head_extra: Control = null             # (polish-04 #8: a small control in the title row, before the ✕)
 var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow), notice: Callable -> bool]]
 ## Polish-03 #31 (the owner: "a section shows a dot when it has something ready to deliver or claim"): each tab's dot.
 var _tab_dots: Array = []
@@ -64,6 +65,8 @@ func _ready() -> void:
 	var t: Label = UiStyle.title(title, 16)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
+	if head_extra != null:
+		head.add_child(head_extra)
 	var x: Button = Icons.round_button("close", tr("Close (Esc)"), 30.0)
 	x.pressed.connect(close)
 	head.add_child(x)

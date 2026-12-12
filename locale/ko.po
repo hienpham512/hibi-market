@@ -894,6 +894,9 @@ msgstr "구매가"
 msgid "Buy it outright"
 msgstr "완전히 사기"
 
+msgid "Buy one more"
+msgstr "하나 더 사기"
+
 msgid "Buy saplings"
 msgstr "묘목 사기"
 
@@ -3798,8 +3801,14 @@ msgstr "농장에 작물 2개 심기"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "빈 풀밭 어디에나 심을 수 있어요. %s 후 첫 열매, 그 뒤로 %d개씩 %s마다 열려요."
 
+msgid "Plant trees"
+msgstr "나무 심기"
+
 msgid "Planted"
 msgstr "심음"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "나무 심는 중: '놓기…'로 묘목을 고르거나 나무를 클릭해 옮기세요 · 저장이나 완료로 모두 유지"
 
 msgid "Plaster wall"
 msgstr "회벽 담"
@@ -3993,6 +4002,9 @@ msgstr "여유로운 주문 (시간 2배)"
 msgid "Remove the worms"
 msgstr "벌레 잡기"
 
+msgid "Remove: it goes back"
+msgstr "치우기: 다시 돌아갑니다"
+
 msgid "Ren"
 msgstr "렌"
 
@@ -4176,8 +4188,17 @@ msgstr "묘목"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "묘목은 창고에 있어요: 건설(배치…)로 심으세요. 자라면 열매를 계속 맺어요."
 
+msgid "Save"
+msgstr "저장"
+
 msgid "Save and back to the title"
 msgstr "저장하고 타이틀로"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "저장: 지금 배치를 남기고 계속 짓기"
+
+msgid "Saved."
+msgstr "저장했어요."
 
 msgid "Saw"
 msgstr "톱"

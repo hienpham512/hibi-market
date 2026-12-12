@@ -894,6 +894,9 @@ msgstr "Цена покупки"
 msgid "Buy it outright"
 msgstr "Выкупить"
 
+msgid "Buy one more"
+msgstr "Купить ещё один"
+
 msgid "Buy saplings"
 msgstr "Купить саженцы"
 
@@ -3798,8 +3801,14 @@ msgstr "Посадить 2 культуры на ферме"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Сажайте на любую свободную траву: первые плоды через %s, затем по %d плодов каждые %s."
 
+msgid "Plant trees"
+msgstr "Сажать деревья"
+
 msgid "Planted"
 msgstr "Посажено"
+
+msgid "Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"
+msgstr "Посадка деревьев: Разместить… саженец или нажмите на дерево, чтобы переставить · Сохранить или Готово оставляют всё"
 
 msgid "Plaster wall"
 msgstr "Оштукатуренная стена"
@@ -3993,6 +4002,9 @@ msgstr "Спокойные заказы (вдвое больше времени)
 msgid "Remove the worms"
 msgstr "Убрать червей"
 
+msgid "Remove: it goes back"
+msgstr "Убрать: вернётся обратно"
+
 msgid "Ren"
 msgstr "Рэн"
 
@@ -4176,8 +4188,17 @@ msgstr "Саженцы"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Саженцы ждут на складе: сажайте их через «Строить» («Поставить…»). Каждый вырастет и будет плодоносить снова и снова."
 
+msgid "Save"
+msgstr "Сохранить"
+
 msgid "Save and back to the title"
 msgstr "Сохранить и выйти в меню"
+
+msgid "Save: keep the layout now and go on building"
+msgstr "Сохранить: оставить расстановку и продолжить строить"
+
+msgid "Saved."
+msgstr "Сохранено."
 
 msgid "Saw"
 msgstr "Пила"

@@ -5688,6 +5688,15 @@ func _store_trees(w: CatalogWindow) -> void:
 					"note": tr("Plant it on any open grass: first fruit in %s, then %d fruit again every %s.") % [_time_words(tree.first_seconds), tree.fruit_count, _time_words(tree.regrow_seconds)]},
 					func(n: int) -> void: _buy_saplings(tree, n)))
 	w.note(tr("Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."))
+	if place() is FarmBase:  # (polish-04 #12: tree build mode: only trees to place and move)
+		var plant: Button = UiStyle.button(tr("Plant trees"), 11)
+		plant.icon = Icons.best("sapling")
+		plant.add_theme_constant_override(&"icon_max_width", 22)
+		plant.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		plant.pressed.connect(func() -> void:
+			close_window()
+			build.start_tree_mode())
+		w.row(plant)
 
 
 ## D188: several saplings, one request each (the server decides each).

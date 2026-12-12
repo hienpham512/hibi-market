@@ -124,7 +124,10 @@ func _attach_lamps() -> void:
 func _left_out(piece: PlacePiece) -> bool:
 	if not self is FarmBase:
 		return false
-	return piece.kind == PlacePiece.Kind.GATHER or (piece.model != null and piece.model.resource_path.ends_with("fence_bamboo_a.glb"))
+	# polish-04 #16 (the owner: "pens bring their own fences; remove the old fences around the default cow barn and
+	# chicken coop"): the old paddock segments are left out (their places in the list stay: saves use the indices)
+	return piece.kind == PlacePiece.Kind.GATHER or (piece.model != null and (piece.model.resource_path.ends_with("fence_bamboo_a.glb")
+		or piece.model.resource_path.ends_with("fence_wood_short_a.glb")))
 
 
 func _build_props() -> Array[Vector3]:
@@ -337,6 +340,8 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 		life.name = "PondLife"
 		model.add_child(life)
 		life.setup(model, ground_material)
+	if model != null and self is FarmBase and MarketRules.ANIMALS.has(String(slot.id)) and not slot.has_meta(&"site"):
+		PenFence.add_to(model, String(slot.id))  # (polish-04 #16: the pen's own fence: it moves with it)
 	if clears_grass:
 		clear_grass_under(model)
 	if model != null and self is FarmBase:  # (D209, the owner: "remove the banners of the buildings and factories in the farm")
