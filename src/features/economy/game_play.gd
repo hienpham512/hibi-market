@@ -6051,8 +6051,9 @@ func _staff_work() -> void:
 			continue
 		var job := String(game.staff[who].job)
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
-		if farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather":
-			continue  # (D402: the farm helpers have their own, faster round: _helpers_round)
+		if farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather" \
+				or (job == "errands" and d.role == StaffData.Role.HELPER):
+			continue  # (D402: the farm helpers have their own, faster round: _helpers_round; D407: delivery too)
 		for t: int in times:
 			if job.begins_with("store:"):
 				await _seller_work(String(who))
@@ -6090,6 +6091,10 @@ func _helpers_round() -> void:
 		if d == null or (d.role == StaffData.Role.TSUKUMOGAMI and _helpers_round_n % 2 == 1):
 			continue
 		var job := String(game.staff[who].job)
+		if job == "errands" and d.role == StaffData.Role.HELPER:  # (D407: a delivery helper, at the helpers' pace)
+			if not _helper_busy.has(String(who)):
+				_errand_turn(String(who))
+			continue
 		if not (farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather"):
 			continue
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
@@ -6144,8 +6149,17 @@ func _seller_work(who: String) -> void:
 
 
 ## D232: an errand runner delivers one of the player's taken orders whose goods are all in the storehouse.
+func _errand_turn(who: String) -> void:
+	_helper_busy[who] = true
+	await _run_errands(who)
+	_helper_busy.erase(who)
+
+
+## Delivers one order whose goods are ready (D407: the one that ends soonest first).
 func _run_errands(who: String) -> void:
-	for o: Variant in game.taken.duplicate():
+	var taken: Array = game.taken.duplicate()
+	taken.sort_custom(func(a: Variant, b: Variant) -> bool: return int((a as Dictionary).get("ends", 0)) < int((b as Dictionary).get("ends", 0)))
+	for o: Variant in taken:
 		var order: Dictionary = o
 		if not OrderRules.ready_to_deliver(game, order):
 			continue
@@ -6171,7 +6185,11 @@ func _deliver_staff_orders(only: String) -> void:
 func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 	match job:
 		"fields":
-			var want: Dictionary = MarketRules.order_needs(game)  # (polish-03 #22: what the orders need, first)
+			# (D407: the factories' ingredients and the orders' crops, shared 70 / 30 by the weighted scheduler when a
+			# plot is sown; ripe plots are harvested first whatever they grow)
+			var want_orders: Dictionary = MarketRules.order_needs(game)
+			var want_factory: Dictionary = _factory_crop_needs(farm)
+			var want: Dictionary = want_factory.merged(want_orders)
 			var plots: Array[int] = []
 			for i: int in farm.layout.pieces.size():
 				plots.append(i)
@@ -6203,18 +6221,25 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						and _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want) != "":
 					# (D402, the owner: "the crop keeper buys seeds himself when they run out, as long as the player has
 					# enough coins": the same request as the shop's; the rules check the coins and the level)
-					var buy: String = _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want)
+					var by_kind: Dictionary = _crop_kinds(who, want_factory, want_orders)
+					var buy: String = _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, by_kind)
+					if buy.is_empty():
+						_weighted_done(who, CROP_WEIGHTS, "")
+						return
 					var it: ItemData = game.items.get(StringName(buy)) as ItemData
 					var n: int = mini(SEED_PACK, game.coins / maxi(1, it.seed_cost))
 					var rb: BackendResult = await _staff_ask(&"buy_seeds", {"crop": buy, "count": n}, who)
 					if rb.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (it.seed_cost * n))
+					_weighted_done(who, CROP_WEIGHTS, String(by_kind.get(buy, "")) if rb.accepted else "")
 					return
 				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) != "":
-					var crop_now: String = _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want)
+					var kinds_now: Dictionary = _crop_kinds(who, want_factory, want_orders)
+					var crop_now: String = _crop_to_plant(key, k == PlacePiece.Kind.PADDY, kinds_now)
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop_now,
 						"paddy": k == PlacePiece.Kind.PADDY, "ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
+					_weighted_done(who, CROP_WEIGHTS, String(kinds_now.get(crop_now, "")) if r2.accepted else "")
 					if r2.accepted:
 						return
 		"orchard":
@@ -6298,9 +6323,108 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					return
 			if game.farm_built.has("feed_mill"):
 				await _keep_workshop(who, "feed_mill", farm)
+		"factories":  # (D407: a factory keeper: every built farm factory in turn, from where it left off)
+			var shops: Array[String] = _farm_factories(farm)
+			if shops.is_empty():
+				return
+			var start: int = int(_factory_turn.get(who, 0))
+			for k: int in shops.size():
+				var ws: String = shops[(start + k) % shops.size()]
+				if await _keep_workshop(who, ws, farm):
+					_factory_turn[who] = (start + k + 1) % shops.size()
+					return
 		_:
 			if job.begins_with("workshop:"):
 				await _keep_workshop(who, job.trim_prefix("workshop:"), farm)
+
+
+# --- D407: the helpers' priorities --------------------------------------------------------------------------------------
+# The owner: "the crop keeper puts the factories' ingredients first, then the orders: find a way they don't get stuck in
+# a loop, e.g. 70% factory and 30% orders; the factory helpers 40% orders, 60% market; the same for the others, you
+# decide". A weighted credit scheduler (smooth weighted round robin): every turn each kind of work earns its weight in
+# credit; the helper tries the kinds richest in credit first; the kind it did pays back the sum of the weights. Over
+# many turns the shares come out as the weights; a kind with nothing to do is skipped (the next one is tried), so a
+# helper is never stuck; a turn with nothing done takes its credit back. Per helper.
+const CROP_WEIGHTS: Dictionary = {"factory": 70.0, "orders": 30.0}
+const FACTORY_WEIGHTS: Dictionary = {"orders": 40.0, "market": 60.0}
+var _credit: Dictionary = {}       # who -> {kind: credit}
+var _factory_turn: Dictionary = {}  # who -> the factory a factory keeper tries next
+
+
+## The kinds of work in the order to try them this turn (credits added).
+func _weighted_order(who: String, weights: Dictionary) -> Array:
+	who = who + "|" + ",".join(weights.keys())  # (each helper, each set of shares: its own credits)
+	var c: Dictionary = _credit.get(who, {})
+	for k: Variant in weights:
+		c[k] = float(c.get(k, 0.0)) + float(weights[k])
+	_credit[who] = c
+	var order: Array = weights.keys()
+	order.sort_custom(func(a: Variant, b: Variant) -> bool: return float(c[a]) > float(c[b]))
+	return order
+
+
+## The kind done this turn pays back the sum of the weights; "" (nothing done): the turn's credit is taken back.
+func _weighted_done(who: String, weights: Dictionary, kind: String) -> void:
+	who = who + "|" + ",".join(weights.keys())
+	var c: Dictionary = _credit.get(who, {})
+	var total: float = 0.0
+	for k: Variant in weights:
+		total += float(weights[k])
+	if kind.is_empty():
+		for k: Variant in weights:
+			c[k] = float(c.get(k, 0.0)) - float(weights[k])
+	else:
+		c[kind] = float(c.get(kind, 0.0)) - total
+	_credit[who] = c
+
+
+## The crops a crop keeper may sow this turn, in the order the weighted scheduler gives (crop -> its kind: "factory" or
+## "orders"); _crop_to_plant and _seeds_to_buy take the first that fits. The caller pays back with _weighted_done.
+func _crop_kinds(who: String, want_factory: Dictionary, want_orders: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for kind: Variant in _weighted_order(who, CROP_WEIGHTS):
+		for id: Variant in (want_factory if String(kind) == "factory" else want_orders):
+			if not out.has(String(id)):
+				out[String(id)] = String(kind)
+	return out
+
+
+## The farm's built factories (with recipes), in a steady order.
+func _farm_factories(farm: FarmBase) -> Array[String]:
+	var out: Array[String] = []
+	for slot: BuildingSlot in farm.layout.buildings:
+		var ws := String(slot.id)
+		if game.farm_built.has(ws) and not _recipes_for(ws).is_empty():
+			out.append(ws)
+	return out
+
+
+## The crops the farm's factories need for their unlocked recipes (two batches' worth), short of what is stored.
+func _factory_crop_needs(farm: FarmBase) -> Dictionary:
+	var need: Dictionary = {}
+	for ws: String in _farm_factories(farm):
+		for recipe: RecipeData in _recipes_for(ws):
+			if recipe.unlock_level > game.level:
+				continue
+			for input: Variant in recipe.inputs:
+				var it: ItemData = game.items.get(StringName(input)) as ItemData
+				if it != null and it.kind == ItemData.Kind.CROP:
+					var short: int = 2 * int(recipe.inputs[input]) - game.count(StringName(input))
+					if short > 0:
+						need[String(input)] = maxi(int(need.get(String(input), 0)), short)
+	return need
+
+
+## The goods the market's stalls are set up to sell (their setup cards), for a factory keeper's "market" share.
+func _market_goods() -> Dictionary:
+	var out: Dictionary = {}
+	for store: Variant in game.setups:
+		for id: Variant in (game.setups[store] as Dictionary).get("order", []):
+			out[String(id)] = true
+	for store: Variant in game.stock:
+		for id: Variant in (game.stock[store] as Dictionary):
+			out[String(id)] = true
+	return out
 
 
 ## Polish-03 #22: the crop a crop keeper sows on a bare plot: one the orders need (with seeds, the right ground) first,
@@ -6345,6 +6469,9 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 	var used: int = (1 if game.crafting.has(ws) else 0) + MarketRules.queued(game, ws).size()
 	if used >= MarketRules.queue_size(MarketRules.factory_step(game, ws)):
 		return false
+	# (D407: what to make: the orders' goods and the market's, shared 40 / 60 by the weighted scheduler; then any
+	# recipe under 20 made, as before)
+	var makeable: Array[RecipeData] = []
 	for recipe: RecipeData in _recipes_for(ws):
 		if recipe.unlock_level > game.level or game.count(recipe.output) >= 20:
 			continue
@@ -6352,10 +6479,27 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 		for item: Variant in recipe.inputs:
 			have = have and game.count(StringName(item)) >= int(recipe.inputs[item])
 		if have:
-			await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
-			var r2: BackendResult = await _staff_ask(&"craft", {"workshop": ws, "recipe": String(recipe.id), "level": slot.level}, who)
-			return r2.accepted
-	return false
+			makeable.append(recipe)
+	if makeable.is_empty():
+		return false
+	var orders_want: Dictionary = MarketRules.order_needs(game)
+	var market_want: Dictionary = _market_goods()
+	var pick: RecipeData = null
+	var kind: String = ""
+	for k: Variant in _weighted_order(who, FACTORY_WEIGHTS):
+		for recipe: RecipeData in makeable:
+			if (orders_want if String(k) == "orders" else market_want).has(String(recipe.output)):
+				pick = recipe
+				kind = String(k)
+				break
+		if pick != null:
+			break
+	if pick == null:
+		pick = makeable[0]
+	await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
+	var r2: BackendResult = await _staff_ask(&"craft", {"workshop": ws, "recipe": String(pick.id), "level": slot.level}, who)
+	_weighted_done(who, FACTORY_WEIGHTS, kind if r2.accepted else "")
+	return r2.accepted
 
 
 func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
@@ -6369,11 +6513,12 @@ func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
 
 const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumogami"]]
 const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job", "Fields", "Orchard", "Animals",  # i18n
-	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing"]  # i18n
+	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing",  # i18n
+	"Delivery", "Factory keeper"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard": "Orchard keeper", "animals": "Animal keeper", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
 	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",
-	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
+	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Delivery", "fishing": "Fishing", "factories": "Factory keeper"}
 
 
 func open_staff() -> void:

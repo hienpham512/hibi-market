@@ -1500,6 +1500,9 @@ msgstr "交付 %d 个订单"
 msgid "Delivered an order"
 msgstr "送达订单"
 
+msgid "Delivery"
+msgstr "送货员"
+
 msgid "Destroy"
 msgstr "拆除"
 
@@ -1775,6 +1778,9 @@ msgstr "每级工坊快5%。"
 
 msgid "Factories work faster"
 msgstr "工坊更快"
+
+msgid "Factory keeper"
+msgstr "工坊管理员"
 
 msgid "Fair"
 msgstr "集市"

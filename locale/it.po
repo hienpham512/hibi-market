@@ -1500,6 +1500,9 @@ msgstr "Consegnare %d ordini"
 msgid "Delivered an order"
 msgstr "Ordine consegnato"
 
+msgid "Delivery"
+msgstr "Consegne"
+
 msgid "Destroy"
 msgstr "Distruggi"
 
@@ -1775,6 +1778,9 @@ msgstr "I laboratori vanno il 5% più in fretta per grado."
 
 msgid "Factories work faster"
 msgstr "Laboratori più rapidi"
+
+msgid "Factory keeper"
+msgstr "Custode dei laboratori"
 
 msgid "Fair"
 msgstr "Fiera"

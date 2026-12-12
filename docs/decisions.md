@@ -5644,3 +5644,26 @@ or "<id>#2", "<id>#3"... for the next ones (GameState.next_staff_key); its type,
 takes the type's id and answers with the new key; each is paid for and has its own job, level and wage. The Staff
 window always offers every unlocked type to hire, and lists each one hired. Saves keep their keys (the first of a
 type is its plain id, as before). Test test_staff_duplicates.gd; 388 pass (+ the known placeholder budget).
+
+## D407 — Delivery helper, factory keeper, helpers' priorities by a weighted scheduler (12 Dec 2026)
+The owner: "add one more helper for delivering orders; the crop keeper puts the factories' ingredients first, then the
+orders (find a way it doesn't get stuck in a loop, e.g. 70% factory, 30% orders); the factory helpers 40% orders, 60%
+market; the same for the other helpers, you decide".
+- Two more farm helper jobs (MarketRules.HELPER_JOBS): **Delivery** ("errands": delivers the orders whose goods are
+  ready, the one ending soonest first, at the helpers' pace) and **Factory keeper** ("factories": every built farm
+  factory in turn, from where it left off: collect, then queue). Any farm helper can take them; with D406 the player
+  hires as many as wanted. Translated in the nine languages.
+- A weighted credit scheduler (smooth weighted round robin, `_weighted_order` / `_weighted_done`, per helper and set
+  of shares): each kind of work earns its weight every turn, the richest kind with something to do is done and pays
+  back the total; a kind with nothing to do is skipped; a turn with nothing done takes its credit back. 100 turns give
+  exactly 70 / 30 (test).
+- Crop keeper: ripe plots harvested first; when a plot is sown (or seeds bought), the factories' ingredients (crops
+  the built factories' unlocked recipes need, two batches' worth short of the store) 70, the orders' crops 30; else
+  the plot's last crop.
+- Factory helpers (the factory keeper and the tsukumogami at one factory): what to make among what can be made under
+  20: the orders' goods 40, the market's goods (the stalls' setup cards and shelves) 60; else any, as before.
+- The others (decided): the animal keeper collects before feeding and puts the pens the orders need first; the
+  orchard keeper cares for the plants first, then picks what the orders need first; sellers restock and deliver their
+  own orders as before; delivery takes the order ending soonest.
+Tests: test_helper_priorities.gd; test_farm_content's roles. 390 pass (+ the known placeholder budget); smoke play
+no errors. Not watched in a running game with a factory keeper hired.

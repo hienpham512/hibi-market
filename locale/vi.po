@@ -1500,6 +1500,9 @@ msgstr "Giao %d đơn hàng"
 msgid "Delivered an order"
 msgstr "Đã giao đơn"
 
+msgid "Delivery"
+msgstr "Giao hàng"
+
 msgid "Destroy"
 msgstr "Phá bỏ"
 
@@ -1775,6 +1778,9 @@ msgstr "Mỗi bậc xưởng làm nhanh hơn 5%."
 
 msgid "Factories work faster"
 msgstr "Xưởng làm nhanh hơn"
+
+msgid "Factory keeper"
+msgstr "Người coi xưởng"
 
 msgid "Fair"
 msgstr "Hội chợ"

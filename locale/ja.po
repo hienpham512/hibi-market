@@ -1500,6 +1500,9 @@ msgstr "注文を%d件届ける"
 msgid "Delivered an order"
 msgstr "注文を届けた"
 
+msgid "Delivery"
+msgstr "配達係"
+
 msgid "Destroy"
 msgstr "取り壊す"
 
@@ -1775,6 +1778,9 @@ msgstr "ランクごとに工房が5%早く働きます。"
 
 msgid "Factories work faster"
 msgstr "工房が早く働く"
+
+msgid "Factory keeper"
+msgstr "工場係"
 
 msgid "Fair"
 msgstr "市"

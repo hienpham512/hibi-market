@@ -1500,6 +1500,9 @@ msgstr "주문 %d건 배달하기"
 msgid "Delivered an order"
 msgstr "주문 배달"
 
+msgid "Delivery"
+msgstr "배달 담당"
+
 msgid "Destroy"
 msgstr "철거"
 
@@ -1775,6 +1778,9 @@ msgstr "랭크마다 공방이 5% 더 빨리 일해요."
 
 msgid "Factories work faster"
 msgstr "공방 가속"
+
+msgid "Factory keeper"
+msgstr "공방 관리인"
 
 msgid "Fair"
 msgstr "장터"

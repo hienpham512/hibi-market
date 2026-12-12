@@ -1500,6 +1500,9 @@ msgstr "Entregar %d pedidos"
 msgid "Delivered an order"
 msgstr "Pedido entregado"
 
+msgid "Delivery"
+msgstr "Reparto"
+
 msgid "Destroy"
 msgstr "Destruir"
 
@@ -1775,6 +1778,9 @@ msgstr "Los talleres van un 5 % más rápido por rango."
 
 msgid "Factories work faster"
 msgstr "Talleres más rápidos"
+
+msgid "Factory keeper"
+msgstr "Encargado de talleres"
 
 msgid "Fair"
 msgstr "Feria"

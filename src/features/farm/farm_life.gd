@@ -65,7 +65,7 @@ const DIRECT: float = 12.0  # (closer than this, a helper walks straight to the 
 
 
 static func farm_job(job: String) -> bool:
-	return job in ["fields", "orchard", "animals", "fishing"] or job.begins_with("workshop:")
+	return job in ["fields", "orchard", "animals", "fishing", "factories"] or job.begins_with("workshop:")
 
 
 ## Brings in who was hired for the farm, and sends away who was let go or moved off it.

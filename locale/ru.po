@@ -1500,6 +1500,9 @@ msgstr "Выполнить заказов: %d"
 msgid "Delivered an order"
 msgstr "Доставлен заказ"
 
+msgid "Delivery"
+msgstr "Доставка"
+
 msgid "Destroy"
 msgstr "Снести"
 
@@ -1775,6 +1778,9 @@ msgstr "Мастерские работают на 5% быстрее за ран
 
 msgid "Factories work faster"
 msgstr "Мастерские быстрее"
+
+msgid "Factory keeper"
+msgstr "Смотритель мастерских"
 
 msgid "Fair"
 msgstr "Ярмарка"
