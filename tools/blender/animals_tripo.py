@@ -116,6 +116,9 @@ def paint_spots(ob, spots, colour, out_png):
 
 
 _OUT0 = ar.OUT
+## Each model's triangles (12 Dec: 60k each made the farm's pens draw 2.5 million and the game slow; at the farm
+## camera's distance 15k looks the same, its painted texture carrying the detail)
+TRIANGLES = 15000.0
 
 
 def _rigid_head(body, test):
@@ -176,7 +179,7 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=
     _turn(ob, turn)
     dropped = _clean(ob)
     dec = ob.modifiers.new("Lighter", "DECIMATE")  # (~60k triangles: a herd of them costs nothing much)
-    dec.ratio = min(1.0, 60000.0 / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
+    dec.ratio = min(1.0, TRIANGLES / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
     bpy.ops.object.modifier_apply(modifier=dec.name)
     pts = [v.co.copy() for v in ob.data.vertices]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
@@ -272,7 +275,7 @@ def _load(src, height, turn=0):
     _turn(ob, turn)
     dropped = _clean(ob)
     dec = ob.modifiers.new("Lighter", "DECIMATE")
-    dec.ratio = min(1.0, 60000.0 / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
+    dec.ratio = min(1.0, TRIANGLES / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
     bpy.ops.object.modifier_apply(modifier=dec.name)
     pts = [v.co.copy() for v in ob.data.vertices]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
