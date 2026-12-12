@@ -64,7 +64,8 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 		_koi_material.shader = KOI_SHADER
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 181
-	for i: int in COUNT:
+	var count: int = clampi(int(round(half.x * half.y * 1.2)), 3, COUNT)  # (D445: a small pond, a few koi)
+	for i: int in count:
 		var scene := load(KOI[i % KOI.size()]) as PackedScene
 		if scene == null:
 			continue

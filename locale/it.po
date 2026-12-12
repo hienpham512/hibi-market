@@ -5877,6 +5877,9 @@ msgstr "Quando il ponte è aperto (viaggiatori)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "Quando il mare si aprirà, le navi faranno scalo al porto."
 
+msgid "Where it is made"
+msgstr "Dove si produce"
+
 msgid "White banner"
 msgstr "Stendardo bianco"
 

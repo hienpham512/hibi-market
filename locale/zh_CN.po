@@ -5877,6 +5877,9 @@ msgstr "桥开通时（旅人）"
 msgid "When the sea opens, ships will call at the port."
 msgstr "大海开放后，船只会停靠港口。"
 
+msgid "Where it is made"
+msgstr "在哪里制作"
+
 msgid "White banner"
 msgstr "白旗"
 

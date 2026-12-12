@@ -5877,6 +5877,9 @@ msgstr "Когда открыт мост (путники)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "Когда откроется море, в порт будут заходить корабли."
 
+msgid "Where it is made"
+msgstr "Где это делают"
+
 msgid "White banner"
 msgstr "Белое знамя"
 

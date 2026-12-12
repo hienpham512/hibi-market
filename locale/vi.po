@@ -5877,6 +5877,9 @@ msgstr "Khi cây cầu mở (lữ khách)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "Khi biển mở, tàu thuyền sẽ ghé cảng."
 
+msgid "Where it is made"
+msgstr "Làm ở đâu"
+
 msgid "White banner"
 msgstr "Cờ trắng"
 

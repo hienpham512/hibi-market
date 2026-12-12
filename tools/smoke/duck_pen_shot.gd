@@ -26,10 +26,14 @@ func _process(_delta: float) -> bool:
 		for n in fb.find_children("PenFence", "", true, false):
 			var m: Node3D = n.get_parent()
 			if String(m.scene_file_path).contains("duck") or String(m.name).contains("duck") or String(m.get_parent().name).contains("duck"):
-				fb.camera.target_position = m.global_position
-				fb.camera.target_zoom = 0.15
+				fb.camera.target_position = m.global_position + m.global_transform.basis * Vector3(0.6, 0, 0.6)
+				fb.camera.target_zoom = 0.06
 				print("DUCK at ", m.global_position)
 		fb.set_hour(11.0)
+	if frame > 200 and frame < 360:
+		for n in pl.find_children("*", "CanvasLayer", true, false):
+			if String(n.name).contains("Story"):
+				n.visible = false
 	if frame == 360:
 		root.get_viewport().get_texture().get_image().save_jpg(out.path_join("duck_pen.jpg"), 0.88)
 		return true

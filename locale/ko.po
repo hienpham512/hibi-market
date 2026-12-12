@@ -5877,6 +5877,9 @@ msgstr "다리가 열렸을 때 (여행자)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "바다가 열리면 항구에 배가 들어와요."
 
+msgid "Where it is made"
+msgstr "만드는 곳"
+
 msgid "White banner"
 msgstr "흰 깃발"
 

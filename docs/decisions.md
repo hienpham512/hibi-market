@@ -5969,3 +5969,19 @@ the restaurants and stores too". Of each good by level 1-4: vegetables 8/12/16/2
 5/7/10/12, sweets 3/5/7/9, crafts 2/4/5/7, imports 2/3/4/5; restaurants' dishes: tea and dango 4/6/8/10, sushi
 3/5/7/9; any other place 6/9/12/15 (shelf) or 4/6/8/10 (menu). A food stall's ingredients: 4/6/8/10 portions' worth
 for the player (was any), 3 for a seller. Tests updated; 409 pass (+ the known placeholder budget).
+
+## D443 — A good tells where it is made; a stall's hover says its name and kind (13 Dec 2026)
+The owner: "clicking a good tells where it is made" and "hovering a stall or store tells its type and name; a default
+name, just that". The goods in the orders window (taken, neighbours, order board) open their details on a click (a
+hand cursor, a tooltip): where it is made or grown, from what, how long. Hovering a market building: its name there
+(numbered when there are several) and its kind ("Vegetable stall 2 · Vegetable stall"), once when they are the same.
+
+## D444 — Helpers can be hired as fishers (13 Dec 2026)
+The owner: "the fisherman can be hired too". "fishing" is a farm helper job again (Fisher): they fish the farm's
+fishing spots into the storehouse (the old job's work, kept for older saves, now pickable).
+
+## D445 — The duck pond like the fish pond (13 Dec 2026)
+The owner: "redraw the duck lake like the fish pond". pen_duck_house's pond is built from the fish pond's own pieces
+(real_pond.py: pebble bed, water with its PondArea, stone rim, waterweed, lotus, reeds), smaller, in front of the
+house; exported with its vertex colours. The game gives it the clear pond water and a hole in the ground, and a few koi
+(PondLife: as many as its size allows, 3 at least). D428's flat shiny water is gone. Shot duck_pen.jpg.

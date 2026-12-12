@@ -822,7 +822,7 @@ func _orders_neighbours(w: CatalogWindow) -> void:
 		name_col.custom_minimum_size = Vector2(120, 0)
 		row.add_child(name_col)
 		var have: int = game.count(StringName(ask.item))
-		row.add_child(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 40.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR, true))
+		row.add_child(_good_link(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 40.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR, true), String(ask.item)))
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
@@ -851,7 +851,7 @@ func _orders_board(w: CatalogWindow) -> void:
 			var n: int = game.count(StringName(item))
 			var need: int = int(order.items[item])
 			have = have and n >= need
-			row.add_child(Icons.amount(String(item), "%d/%d" % [n, need], 40.0, UiStyle.GOOD if n >= need else UiStyle.ERROR, true))
+			row.add_child(_good_link(Icons.amount(String(item), "%d/%d" % [n, need], 40.0, UiStyle.GOOD if n >= need else UiStyle.ERROR, true), String(item)))
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
@@ -1207,8 +1207,19 @@ func _hover_words(p: PlaceBase, target: Node3D) -> String:
 		for slot: BuildingSlot in p.layout.buildings:
 			if p.building_nodes.get(slot.id) == target:
 				var base: String = String(slot.id)
-				return tr(String(FARM_NAMES[base])) if FARM_NAMES.has(base) else business_name(slot)
+				if FARM_NAMES.has(base):
+					return tr(String(FARM_NAMES[base]))
+				return _place_label(slot)
 	return ""
+
+
+## D443 (the owner 13 Dec: "hovering a stall or store tells its type and its name; a default name, just that"): its
+## name in the market (numbered when there are several) and its kind, once when they are the same.
+func _place_label(slot: BuildingSlot) -> String:
+	var t: TownBuildingData = game.lot_type(slot.id)
+	var kind: String = tr(t.display_name) if t != null else tr(slot.display_name)
+	var name_text: String = String(_place_names().get(String(slot.id), kind))
+	return kind if name_text == kind or name_text.is_empty() else "%s · %s" % [name_text, kind]
 
 
 func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may arrive and is skipped)
@@ -4636,6 +4647,21 @@ func _character(who: String) -> MarketCharacter:
 	return c if c != null and is_instance_valid(c) else null
 
 
+## D443 (the owner 13 Dec: "clicking a good tells where it is made"): an order's good opens its details (where it is
+## made or grown, from what, how long) when clicked; the hand cursor and a tooltip say so.
+func _good_link(c: Control, id: String) -> Control:
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	c.tooltip_text = tr("Where it is made")
+	for k: Node in c.find_children("*", "Control", true, false):
+		(k as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	c.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			open_info(id))
+	return c
+
+
 ## A taken order in the orders window: the customer, the goods (have / need), the time left, the reward, Deliver.
 func _taken_row(o: Dictionary) -> Control:
 	var who := String(o.who)
@@ -4673,7 +4699,7 @@ func _taken_row(o: Dictionary) -> Control:
 	for id: Variant in o.items:
 		var have: int = game.count(StringName(id))
 		var need: int = int(o.items[id])
-		goods.add_child(Icons.amount(String(id), "%d/%d" % [have, need], 36.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true))
+		goods.add_child(_good_link(Icons.amount(String(id), "%d/%d" % [have, need], 36.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true), String(id)))
 	row.add_child(goods)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -6953,7 +6979,7 @@ const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job",
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard": "Orchard keeper", "animals": "Animal keeper", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
 	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",
-	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Delivery", "fishing": "Fishing", "factories": "Factory keeper",
+	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Delivery", "fishing": "Fisher", "factories": "Factory keeper",
 	"orders": "Order keeper", "take_orders": "Order taker"}
 
 

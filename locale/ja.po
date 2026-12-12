@@ -5877,6 +5877,9 @@ msgstr "橋が開いたとき（旅人）"
 msgid "When the sea opens, ships will call at the port."
 msgstr "海が開けば、港に船がやって来ます。"
 
+msgid "Where it is made"
+msgstr "作り方と作る場所"
+
 msgid "White banner"
 msgstr "白ののぼり"
 

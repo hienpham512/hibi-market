@@ -243,13 +243,31 @@ def _duck(name, loc, yaw):
            rot=(0, 0, yaw), subdiv=1)
 
 
+def _duck_pond():
+    """D445 (the owner 13 Dec: "redraw the duck lake like the fish pond"): the fish pond's own pieces (real_pond.py), a
+    smaller pond in front of the house: the pebble bed, the clear water and its PondArea (the game gives it the pond
+    water and a hole in the ground), the stone rim, waterweed, lotus and reeds."""
+    import bpy
+    import real_pond as rp
+    before = set(bpy.data.objects)
+    rp.RX, rp.RY, rp.CY = 1.25, 1.05, 0.0
+    rnd = random.Random(445)
+    rp.bed(rnd)
+    rp.water()
+    rp.rim(rnd)
+    rp.weeds(rnd)
+    rp.lotus(rnd)
+    rp.reeds(rnd)
+    for o in set(bpy.data.objects) - before:
+        if o.parent is None:
+            o.location.x += 0.6
+            o.location.y -= 0.6
+
+
 def pen_duck_house():
     kt = wo.Kit(511)
+    _duck_pond()
     with wo.softened():
-        k.lathe("Pond", [(0, 0), (1.2, 0), (1.25, 0.06), (0, 0.06)], (0.6, -0.6, -0.02), k.mat("PondWater", (0.36, 0.52, 0.56)), verts=24)
-        for i in range(14):
-            a = i / 14 * math.tau
-            k.blob(f"PondStone{i}", (0.24, 0.2, 0.14), (0.6 + math.cos(a) * 1.3, -0.6 + math.sin(a) * 1.3, 0.04), k.mat("Stone", STONE), subdiv=1)
         for x in (-1.6, -0.6):
             for y in (0.4, 1.2):
                 wo.post(kt, x, y, 0.0, 0.9, size=0.1)
@@ -380,7 +398,11 @@ def build(name):
     k.reset()
     out_id = BUILDERS[name]()
     wo.chunky_tile_ends()
-    k.export(os.path.join(OUT, out_id + ".glb"))
+    if name == "pen_duck_house":  # (D445: its pond's lotus and reeds are painted in vertex colours: kept)
+        import real_pond as rp
+        rp.export(os.path.join(OUT, out_id + ".glb"))
+    else:
+        k.export(os.path.join(OUT, out_id + ".glb"))
     print("BUILT", out_id)
 
 
