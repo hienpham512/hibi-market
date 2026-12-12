@@ -138,8 +138,6 @@ func _build(extras: Array) -> void:
 	cur_col.add_child(_current_name)
 	_buy_more = UiStyle.button(tr("Buy one more"), 10)
 	_buy_more.name = "BuyMore"
-	_buy_more.icon = Icons.line_texture("coin")
-	_buy_more.add_theme_constant_override(&"icon_max_width", 18)
 	_buy_more.custom_minimum_size = Vector2(150, 30)
 	_buy_more.pressed.connect(func() -> void: buy_more_pressed.emit())
 	cur_col.add_child(_buy_more)
@@ -261,7 +259,8 @@ static func ask_discard(parent: Node, session: BuildSession, on_answer: Callable
 
 
 ## Polish-04 #14: the thing in hand beside Place… (`pic`, `name_text` with how many are left); hidden with null.
-func show_current(pic: Texture2D, name_text: String = "", can_buy: bool = true) -> void:
+## `price` (the owner, 12 Dec: "it should show the price in Buy one more"): one's price on the button (-1: none).
+func show_current(pic: Texture2D, name_text: String = "", can_buy: bool = true, price: int = -1) -> void:
 	if _current == null:
 		return
 	_current.visible = pic != null or not name_text.is_empty()
@@ -271,6 +270,9 @@ func show_current(pic: Texture2D, name_text: String = "", can_buy: bool = true) 
 	_current_name.text = name_text
 	_current_name.tooltip_text = name_text
 	_buy_more.visible = can_buy
+	var words: String = tr("Buy one more") + ("  " + Money.t("%d銭") % price if price >= 0 else "")
+	if _buy_more.text != words:
+		_buy_more.text = words
 
 
 func current_shown() -> bool:

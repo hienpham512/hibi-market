@@ -729,7 +729,7 @@ func _process(delta: float) -> void:
 		# (the new piece in hand, or the last one set down, beside Place…; nothing while a placed one is moved)
 		if not _last_piece.is_empty() and (_held.is_empty() or String(_held.id).is_empty()):
 			var e: Dictionary = _furniture_entry(_last_piece)
-			_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, _left(_last_piece))], true)
+			_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, _left(_last_piece))], true, int(e.price))
 		else:
 			_bar.show_current(null)
 

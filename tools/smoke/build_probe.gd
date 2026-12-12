@@ -383,6 +383,8 @@ func _market_place_window(play, g, mb) -> void:
 	await process_frame
 	_check(mb.selected == d and mb._ghost != null, "market: after setting it down it stays in hand to place more")
 	_check(mb._bar.current_shown(), "market: beside Place… the piece in hand and Buy one more")
+	var bm_btn = mb._bar.find_child("BuyMore", true, false)
+	_check(bm_btn != null and bm_btn.text.ends_with(str(d.cost)), "market: Buy one more shows its price (%s)" % (bm_btn.text if bm_btn != null else "none"))
 	var placed: String = ""
 	for p in g.market_pieces:
 		if String(p.id) == "decor_lantern_post" and Vector2i(int(p.x), int(p.z)) == spot:

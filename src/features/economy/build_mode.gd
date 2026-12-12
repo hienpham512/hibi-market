@@ -478,7 +478,7 @@ func _show_last() -> void:
 	var e: Dictionary = _last_entry
 	var left: int = session.left(String(e.key), _owned(String(e.key)))
 	_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, left)],
-		not bool(e.get("auto_cart", false)) and int(e.get("unlock", 1)) <= game.level)
+		not bool(e.get("auto_cart", false)) and int(e.get("unlock", 1)) <= game.level, int(e.get("price", -1)))
 
 
 func _model_of(entry: Dictionary) -> Node3D:
@@ -637,7 +637,7 @@ func _process(_delta: float) -> void:
 		var e: Dictionary = held.entry
 		var left: int = session.left(String(e.key), _owned(String(e.key)))
 		_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, left)],
-			not bool(e.get("auto_cart", false)) and int(e.get("unlock", 1)) <= game.level)
+			not bool(e.get("auto_cart", false)) and int(e.get("unlock", 1)) <= game.level, int(e.get("price", -1)))
 	else:
 		_bar.show_current(null)
 

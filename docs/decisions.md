@@ -5242,3 +5242,6 @@ Replaces D376's "the hand lets go after placing" (the real duplicate was D377's)
   reason; Buy one more pays and it is no longer red; the bar's coins and Place…'s coins equal the player's). Shots
   b5_market_after (green, ×1), b5_market_none (red, ×0, the reason), b5_market_place (coins in the title row),
   b3_farm_hold (coins top left) in docs/screenshots/polish05. Tests 371 pass (+ the known placeholder budget).
+- Then (the owner: "it should show the price in Buy one more"): the button reads "Buy one more ◯ 25", one's price as
+  the coin picture and the amount (`BuildBar.show_current(…, price)`, in all three places); its plain line coin icon
+  went, so there are not two coins. Probe 63 checks, 0 fails (the market's button ends with the lantern's price).

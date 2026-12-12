@@ -589,7 +589,7 @@ func _update_chip() -> void:
 	elif d != null and moving == "":  # (polish-04 #14: the thing in hand beside Place…, and Buy one more)
 		_chip.visible = false
 		var have: int = int(game.build_inventory.get(String(d.id), 0)) + session.left("piece:" + String(d.id), 0)
-		_bar.show_current(_art(d), "%s  ×%d" % [tr(d.display_name), have], d.unlock_level <= game.level)
+		_bar.show_current(_art(d), "%s  ×%d" % [tr(d.display_name), have], d.unlock_level <= game.level, d.cost)
 	else:
 		_chip.visible = false
 		_bar.show_current(null)
@@ -618,7 +618,7 @@ func _show_last() -> void:
 		_bar.show_current(null)
 		return
 	var have: int = int(game.build_inventory.get(String(_last.id), 0))
-	_bar.show_current(_art(_last), "%s  ×%d" % [tr(_last.display_name), have], _last.unlock_level <= game.level)
+	_bar.show_current(_art(_last), "%s  ×%d" % [tr(_last.display_name), have], _last.unlock_level <= game.level, _last.cost)
 
 
 ## The bar's picture of the last piece clicked: another one in hand (when one is left).
