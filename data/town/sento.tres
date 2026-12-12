@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_sento"
 limit = 1
 emblem = "ゆ"
+stock_each = PackedInt32Array()

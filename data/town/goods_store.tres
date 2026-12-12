@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_goods_store"
 limit = 0
 emblem = "品"
+stock_each = PackedInt32Array(4, 6, 9, 12)

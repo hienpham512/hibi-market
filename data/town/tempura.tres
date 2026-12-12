@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_tempura"
 limit = 0
 emblem = "天"
+stock_each = PackedInt32Array()

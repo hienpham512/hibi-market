@@ -5925,3 +5925,13 @@ The owner: "the stalls, houses, restaurants, buildings, bridges and everything c
 D252's free turn (15° a press, 1° with Shift, saved per piece in game.rotations, already drawn for any piece) now
 applies to every piece but the ground (paths and roads keep quarters: their tiles must meet). A piece's cells follow
 its quarter; the model shows the full angle. Test test_free_turning.gd; 407 pass (+ the known placeholder budget).
+
+## D436 — Each stall its own limit of each good by level; sellers leave the orders' goods (13 Dec 2026)
+The owner: "all the stalls have a limit by level so they don't take everything from the farm and the order keeper can
+prepare; each stall different: vegetables high, goods that take longer to make low". TownBuildingData.stock_each
+(levels 1-4, data): vegetables 20/30/45/60, flowers 12/18/26/35, fish 8/12/18/24, tofu 8/12/16/22, sweets
+5/8/12/16, crafts 4/6/9/12, imports 3/5/7/10; restaurants' dishes tea and dango 6/10/14/20, sushi 6/9/13/18; others
+the common table. MarketRules.room uses it. A seller never stocks what the taken orders and the neighbours' requests
+still need (held_for_orders; refused "held_for_orders"); the order board's offers aren't held (they come and go).
+tools/data/town_buildings.py has the table, but is behind the data (it lacks the goods stall, D415): the line was added
+to each .tres by hand. Test test_stall_limits.gd; 408 pass (+ the known placeholder budget).

@@ -33,3 +33,7 @@ func residents_at(at_level: int) -> int:
 ## The kanji on its hanging signboard (kanban) over the roof (D88: every building its own iconic sign, Hay Day's big
 ## product signs in old Japan's way); shops show their goods' picture on a round plaque too.
 @export var emblem: String = ""
+## D436: a shop's most of each good on its shelf (a restaurant's of each dish) at levels 1, 2, 3, 4; empty: the common
+## table (MarketRules.SHELF_ROOM / MENU_ROOM). Fast goods (vegetables) high, slow-made ones (crafts, imports) low, so
+## a seller never empties the farm's storehouse into one stall.
+@export var stock_each: PackedInt32Array = PackedInt32Array()

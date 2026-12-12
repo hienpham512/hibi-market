@@ -64,6 +64,13 @@ EMBLEMS = {"imported_goods": "舶", "vegetable_store": "菜", "sweets_store": "�
            "takoyaki": "たこ", "umbrella": "傘", "yakitori": "焼", "ryokan": "宿",
            "gyoza": "餃", "okonomiyaki": "お好", "tempura": "天", "kakigori": "氷"}
 
+## D436 (the owner 13 Dec: "every stall a limit by level so it doesn't take everything from the farm; vegetables high,
+## goods that take longer to make low"): the most of each good on its shelf (or each dish on its menu), levels 1-4.
+STOCK_EACH = {"vegetable_store": [20, 30, 45, 60], "flowers": [12, 18, 26, 35], "fishmonger": [8, 12, 18, 24],
+              "tofu_shop": [8, 12, 16, 22], "sweets_store": [5, 8, 12, 16], "taiyaki_stall": [5, 8, 12, 16],
+              "goods_store": [4, 6, 9, 12], "imported_goods": [3, 5, 7, 10], "tea_store": [6, 10, 14, 20],
+              "dango_cafe": [6, 10, 14, 20], "sushi": [6, 9, 13, 18]}
+
 
 def main():
     os.makedirs("data/town", exist_ok=True)
@@ -91,6 +98,7 @@ keeper = &"{keeper}"
 icon = "town_{bid}"
 limit = {limit}
 emblem = "{EMBLEMS.get(bid, "")}"
+stock_each = PackedInt32Array({", ".join(str(n) for n in STOCK_EACH.get(bid, []))})
 ''')
     missing = [p for b in B for p in b[3] if not os.path.exists(p.replace("res://", ""))]
     print(len(B), "town buildings;", "missing models:", missing)

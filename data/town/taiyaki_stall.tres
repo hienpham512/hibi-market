@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_taiyaki_stall"
 limit = 0
 emblem = "鯛"
+stock_each = PackedInt32Array(5, 8, 12, 16)

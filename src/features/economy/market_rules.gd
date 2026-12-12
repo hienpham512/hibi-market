@@ -448,6 +448,10 @@ func _stock(r: BackendRequest) -> BackendResult:
 	if item == null or String(item.store) != game.family_of(store) or n <= 0:
 		return _no(&"wrong_store")
 	n = mini(n, game.count(item.id))
+	if r.payload.has("by"):  # (D436: a seller never takes what the orders are waiting for)
+		n = mini(n, game.count(item.id) - held_for_orders(game, String(item.id)))
+		if n <= 0:
+			return _no(&"held_for_orders")
 	var space: Vector2i = room(game, store, store_level)
 	var shelf_now: Dictionary = game.stock.get(store, {})
 	if not shelf_now.has(String(item.id)) and shelf_now.size() >= space.x:
@@ -967,7 +971,24 @@ static func is_restaurant_store(state: GameState, store: String) -> bool:
 static func room(state: GameState, store: String, level: int) -> Vector2i:
 	var table: Array = MENU_ROOM if is_restaurant_store(state, store) else SHELF_ROOM
 	var r: Array = table[clampi(level, 1, table.size()) - 1]
-	return Vector2i(int(r[0]), int(r[1]))
+	var each: int = int(r[1])
+	var t: TownBuildingData = state.lot_type(StringName(store)) if state != null else null
+	if t != null and not t.stock_each.is_empty():  # (D436: each shop its own most of each good by level)
+		each = t.stock_each[clampi(level, 1, t.stock_each.size()) - 1]
+	return Vector2i(int(r[0]), each)
+
+
+## D436: what the taken orders and the neighbours' requests still need of a good: a seller leaves that much in the
+## storehouse for the order keeper (the order board's offers aren't held: they come and go).
+static func held_for_orders(state: GameState, item: String) -> int:
+	var n: int = 0
+	for o: Variant in state.taken:
+		n += int(((o as Dictionary).get("items", {}) as Dictionary).get(item, 0))
+	for who: Variant in state.requests:
+		var ask: Dictionary = state.requests[who]
+		if String(ask.item) == item:
+			n += int(ask.count)
+	return n
 
 
 ## A place's setup for the market (game-flow 3.1, D111): which goods, in what order (the first sells first), how many

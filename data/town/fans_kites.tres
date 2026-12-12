@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_fans_kites"
 limit = 0
 emblem = "凧"
+stock_each = PackedInt32Array()

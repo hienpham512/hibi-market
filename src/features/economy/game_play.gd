@@ -946,10 +946,12 @@ func _helpers_restock() -> void:
 			continue
 		var planned: Dictionary = (game.setups.get(String(slot.id), {}) as Dictionary).get("qty", {})
 		var shelf: Dictionary = game.stock.get(String(slot.id), {})
-		var keep: Dictionary = {}  # (what the player's own orders need stays in the storehouse)
-		for o: Variant in game.taken:
-			for id: Variant in (o as Dictionary).items:
-				keep[String(id)] = int(keep.get(String(id), 0)) + int((o as Dictionary).items[id])
+		var keep: Dictionary = {}  # (what the orders and the neighbours' requests need stays in the storehouse: D436)
+		for item: ItemData in game.items.values():
+			if String(item.store) == game.family_of(String(slot.id)):
+				var held: int = MarketRules.held_for_orders(game, String(item.id))
+				if held > 0:
+					keep[String(item.id)] = held
 		var key := String(slot.id)
 		var wanted: bool = false  # (polish-02 #7: something on the setup is short on the shelf)
 		var any_spare: bool = false

@@ -17,3 +17,4 @@ keeper = &"s05_ryo"
 icon = "town_noodle"
 limit = 0
 emblem = "麺"
+stock_each = PackedInt32Array()

@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_home_machiya_b"
 limit = 0
 emblem = ""
+stock_each = PackedInt32Array()

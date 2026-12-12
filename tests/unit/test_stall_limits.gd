@@ -1,0 +1,31 @@
+extends "res://tests/test_case.gd"
+## D436: each stall its own most of each good by level (vegetables high, crafts low); a seller leaves the orders' and
+## the neighbours' goods in the storehouse.
+
+
+func test_limits_and_held_goods() -> void:
+	var veg := load("res://data/town/vegetable_store.tres") as TownBuildingData
+	var goods := load("res://data/town/goods_store.tres") as TownBuildingData
+	assert_true(veg.stock_each[0] > goods.stock_each[0] and veg.stock_each[3] > goods.stock_each[3], "vegetables high, crafts low")
+	for i: int in 3:
+		assert_true(veg.stock_each[i + 1] > veg.stock_each[i], "more at each level")
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.today = DayRecord.fresh(0)
+	game.level = 20
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	var lot: String = "lot_test"
+	game.lots[lot] = "vegetable_store"  # (a vegetable stall built)
+	assert_eq(MarketRules.room(game, lot, 1).y, veg.stock_each[0], "the stall's own limit")
+	game.stock[lot] = {}
+	game.add_item(&"daikon", 100)
+	game.taken = [{"id": "o1", "who": "c01_hana", "items": {"daikon": 90}, "ends": game.now() + 600}]
+	var r: BackendResult = backend.submit(BackendRequest.new(&"stock", {"store": lot, "item": "daikon", "count": 100, "level": 1, "by": "s01_okane"}))
+	assert_true(r.accepted, "some stocked")
+	assert_eq(int(game.stock[lot].daikon), 10, "only what the order doesn't need")
+	assert_eq(game.count(&"daikon"), 90, "the order's daikon stays")
+	assert_eq(backend.submit(BackendRequest.new(&"stock", {"store": lot, "item": "daikon", "count": 5, "level": 1, "by": "s01_okane"})).error,
+		&"held_for_orders", "nothing more for the seller")
+	game.free()

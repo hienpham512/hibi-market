@@ -17,3 +17,4 @@ keeper = &"s08_kiku"
 icon = "town_umbrella"
 limit = 0
 emblem = "傘"
+stock_each = PackedInt32Array()

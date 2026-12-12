@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_ryokan"
 limit = 1
 emblem = "宿"
+stock_each = PackedInt32Array()

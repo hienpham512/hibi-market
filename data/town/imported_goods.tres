@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_imported_goods"
 limit = 0
 emblem = "舶"
+stock_each = PackedInt32Array(3, 5, 7, 10)

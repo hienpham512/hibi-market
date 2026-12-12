@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_takoyaki"
 limit = 0
 emblem = "たこ"
+stock_each = PackedInt32Array()

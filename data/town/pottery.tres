@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_pottery"
 limit = 0
 emblem = "陶"
+stock_each = PackedInt32Array()

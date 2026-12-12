@@ -17,3 +17,4 @@ keeper = &""
 icon = "town_goldfish"
 limit = 0
 emblem = "金"
+stock_each = PackedInt32Array()
