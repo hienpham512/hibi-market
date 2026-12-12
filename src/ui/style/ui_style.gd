@@ -352,6 +352,8 @@ static func title(text: String, size: int = 16, color: Color = TITLE) -> Label:
 static func signature(node: Node) -> String:
 	var parts: PackedStringArray = []
 	for c: Node in node.find_children("*", "", true, false):
+		if _unsigned(c, node):  # (D408: a live part, e.g. the skill tree's hover card: not what the window shows)
+			continue
 		if c is Label:
 			parts.append((c as Label).text)
 		elif c is Range:
@@ -361,6 +363,16 @@ static func signature(node: Node) -> String:
 		elif c is TextureRect and (c as TextureRect).texture != null:
 			parts.append((c as TextureRect).texture.resource_path)
 	return "|".join(parts)
+
+
+## Whether `c` sits under a node marked "no_signature" (below `top`).
+static func _unsigned(c: Node, top: Node) -> bool:
+	var p: Node = c
+	while p != null and p != top:
+		if p.has_meta(&"no_signature"):
+			return true
+		p = p.get_parent()
+	return false
 
 
 ## Whether a dropdown inside `node` has its list open (polish-01 item 35: a pop-up mustn't rebuild under an open

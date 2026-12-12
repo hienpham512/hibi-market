@@ -99,9 +99,6 @@ msgstr "%d銭 за штуку · %d раз"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d в день"
 
-msgid "%s  %d"
-msgstr "%s  %d"
-
 msgid "%s Farm"
 msgstr "Ферма %s"
 
@@ -4631,6 +4628,9 @@ msgstr "Шёлковая ткань"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."
+
+msgid "Skill points"
+msgstr "Очки навыков"
 
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Есть очки навыков: Ваш город → Навыки"

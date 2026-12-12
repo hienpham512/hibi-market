@@ -1,66 +1,224 @@
 class_name SkillTreeView
 extends Control
-## Polish-04 #40 (the owner: "a skill tree like Diablo 4: a visual tree of nodes linked by lines; hovering a node shows
-## a tooltip with its name, effect, rank, requirements and what it leads to"): one branch's tree, its nodes on a grid
-## (three columns, five rows), lines from each node to the ones it opens. A node is learned (gold ring, its rank),
-## ready (a warm pulsing ring) or closed (dim). A click asks to learn a rank (`learn_pressed`); the rules decide.
-## A view only.
+## Polish-04 #40 (the owner: "a skill tree like Diablo 4: nodes linked by lines; hovering a node shows its name,
+## effect, rank, requirements and what it leads to"). D408 (the owner 12 Dec: "hovering a skill point should tell what
+## it does; redesign the tree: all of them together in circles, like Path of Exile"): every branch in one round tree.
+## A hub in the middle (the points to spend); the six branches as sectors around it, each its own soft colour; a
+## skill's tier is its ring (tier 1 nearest the hub), its column its place across the sector; lines from the hub to
+## each branch's first skills and from each skill to the ones it opens. A node is learned (gold ring, its rank), ready
+## (a warm pulsing ring) or closed (dim). Hovering a node shows its card (name, effect, rank, needs, leads to) by it,
+## drawn by the view itself; dragging the empty space pans, the wheel zooms. A click asks to learn a rank
+## (`learn_pressed`); the rules decide. A view only.
 
 signal learn_pressed(id: String)
 
-const CELL: Vector2 = Vector2(200, 98)
 const NODE: float = 46.0
 const GOLD: Color = Color(1.0, 0.8, 0.42)
+const HUB_R: float = 62.0
+const RING0: float = 150.0          # (tier 1's ring)
+const RING_STEP: float = 92.0        # (each next tier further out)
+const NODE_GAP: float = 74.0         # (the arc between two columns of a sector, at most)
+## The view's size: the window's room for it (the UI is laid out at the base size: 960 x 540), within these.
+const VIEW_MAX: Vector2 = Vector2(900, 560)
+const VIEW_MIN: Vector2 = Vector2(480, 300)
+const ZOOM_LIMITS: Vector2 = Vector2(0.45, 1.6)
+## Each branch's soft colour, in SKILL_BRANCHES' order (farming, orchard, animals, market, crafting, gathering).
+const BRANCH_COLOURS: Array[Color] = [Color("8fd17a"), Color("f2a5c8"), Color("f4c35e"), Color("f08a6a"), Color("7ab8f0"), Color("c9a27a")]
 
-var skills: Array = []          # SkillData of one branch
+var skills: Array = []          # SkillData of every branch
 var ranks: Dictionary = {}      # id -> rank learned
 var open_why: Dictionary = {}   # id -> &"" when a point can go in now, else why not
 var names: Callable              # id -> its translated name (for "leads to")
+var branches: Array = []        # [[id, translated name, icon], ...] in sector order
+var points: int = 0             # the points to spend (the hub)
+var zoom: float = 0.4
+var pan: Vector2 = Vector2.ZERO
+var _canvas: Control
 var _buttons: Dictionary = {}   # id -> SkillNodeButton
+var _card: PanelContainer
+var _card_col: VBoxContainer
 var _t: float = 0.0
+var _drag: bool = false
+var _last_size: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(CELL.x * 3, CELL.y * 4 + NODE + 40.0)
-	mouse_filter = Control.MOUSE_FILTER_PASS
+	var room: Vector2 = get_viewport_rect().size - Vector2(150, 190)  # (the window's tabs, title, note and edges)
+	custom_minimum_size = room.clamp(VIEW_MIN, VIEW_MAX)
+	clip_contents = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_canvas = Control.new()
+	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_canvas.draw.connect(_draw_tree)
+	add_child(_canvas)
+	_add_hub()
 	for s: SkillData in skills:
 		var b := SkillNodeButton.new()
 		b.skill = s
 		b.rank = int(ranks.get(String(s.id), 0))
 		b.why = open_why.get(String(s.id), &"maxed")
-		b.lines = tip_lines(s)
 		b.size = Vector2(NODE, NODE)
 		b.position = centre(s) - Vector2(NODE, NODE) / 2.0
 		var id: String = String(s.id)
 		b.pressed.connect(func() -> void: learn_pressed.emit(id))
-		add_child(b)
+		b.mouse_entered.connect(func() -> void: _show_card(s))
+		b.mouse_exited.connect(_hide_card)
+		_canvas.add_child(b)
 		_buttons[id] = b
+	_card = UiPanel.make(&"small", Vector4(12, 8, 12, 10))
+	_card.visible = false
+	_card.set_meta(&"no_signature", true)  # (the window keeps this tree while only the card changes: D408)
+	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.z_index = 10
+	_card_col = VBoxContainer.new()
+	_card_col.add_theme_constant_override(&"separation", 3)
+	_card_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.add_child(_card_col)
+	add_child(_card)
+	_place_canvas()
 
 
+## Where a branch's sector points (radians; the first branch straight up, then clockwise).
+func sector_angle(branch: int) -> float:
+	return -PI / 2.0 + TAU * float(branch) / float(maxi(1, branches.size()))
+
+
+func branch_index(s: SkillData) -> int:
+	for i: int in branches.size():
+		if String(branches[i][0]) == String(s.branch):
+			return i
+	return 0
+
+
+## A skill's place in the round tree (the hub at 0, 0): its tier's ring, its column across its branch's sector.
 func centre(s: SkillData) -> Vector2:
-	return Vector2((float(s.grid.x) + 0.5) * CELL.x, float(s.grid.y) * CELL.y + NODE / 2.0 + 4.0)
+	var r: float = RING0 + float(s.grid.y) * RING_STEP
+	var half_sector: float = PI / float(maxi(1, branches.size())) * 0.78
+	var step: float = minf(NODE_GAP / r, half_sector)
+	var a: float = sector_angle(branch_index(s)) + (float(s.grid.x) - 1.0) * step
+	return Vector2(cos(a), sin(a)) * r
+
+
+func _place_canvas() -> void:
+	_canvas.scale = Vector2.ONE * zoom
+	_canvas.position = (size if size != Vector2.ZERO else custom_minimum_size) / 2.0 + pan
+	_canvas.queue_redraw()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _canvas != null:
+		_place_canvas()
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	queue_redraw()
+	if size != _last_size:  # (the window lays the view out after it is made: the hub kept in its middle)
+		_last_size = size
+		_place_canvas()
+	_canvas.queue_redraw()
+	var m: Vector2 = get_local_mouse_position()
+	if _card.visible and Rect2(Vector2.ZERO, size).has_point(m):  # (the card follows the mouse, inside the view)
+		_place_card(m + Vector2(22, 18))
 
 
-func _draw() -> void:
-	for s: SkillData in skills:
+func _place_card(at: Vector2) -> void:
+	at.x = clampf(at.x, 6.0, size.x - _card.size.x - 6.0)
+	at.y = clampf(at.y, 6.0, size.y - _card.size.y - 6.0)
+	_card.position = at
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and mb.pressed:
+			var before: float = zoom
+			zoom = clampf(zoom * (1.1 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.1), ZOOM_LIMITS.x, ZOOM_LIMITS.y)
+			var m: Vector2 = mb.position - size / 2.0  # (zoom about the mouse)
+			pan = m - (m - pan) * (zoom / before)
+			_place_canvas()
+			accept_event()
+		elif mb.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+			_drag = mb.pressed
+			accept_event()
+	elif event is InputEventMouseMotion and _drag:
+		pan += (event as InputEventMouseMotion).relative
+		_place_canvas()
+		accept_event()
+
+
+func _draw_tree() -> void:
+	var c: CanvasItem = _canvas
+	for i: int in branches.size():  # (each branch's sector: a soft wedge of its colour, its name by the outer ring)
+		var col: Color = BRANCH_COLOURS[i % BRANCH_COLOURS.size()]
+		var a: float = sector_angle(i)
+		var half: float = PI / float(branches.size()) * 0.9
+		var outer: float = RING0 + 4.0 * RING_STEP + 60.0
+		var poly: PackedVector2Array = [Vector2(cos(a - half), sin(a - half)) * (HUB_R + 10.0)]
+		for k: int in 17:
+			var aa: float = a - half + 2.0 * half * float(k) / 16.0
+			poly.append(Vector2(cos(aa), sin(aa)) * outer)
+		poly.append(Vector2(cos(a + half), sin(a + half)) * (HUB_R + 10.0))
+		c.draw_colored_polygon(poly, Color(col, 0.07))
+		for tier: int in 5:  # (the rings of this sector)
+			c.draw_arc(Vector2.ZERO, RING0 + tier * RING_STEP, a - half, a + half, 24, Color(col, 0.16), 2.0, true)
+	for s: SkillData in skills:  # (lines: the hub to each first skill; a skill to the ones it opens)
+		var to: Vector2 = centre(s)
+		var col: Color = BRANCH_COLOURS[branch_index(s) % BRANCH_COLOURS.size()]
+		var froms: Array = []
+		if s.requires_any.is_empty():
+			froms.append([to.normalized() * HUB_R, int(ranks.get(String(s.id), 0)) > 0])
 		for q: StringName in s.requires_any:
 			var from: SkillData = _find(String(q))
-			if from == null:
-				continue
-			var lit: bool = int(ranks.get(String(q), 0)) > 0
-			var a: Vector2 = centre(from)
-			var b: Vector2 = centre(s)
-			draw_line(a, b, Color(0, 0, 0, 0.45), 7.0, true)
-			draw_line(a, b, Color(GOLD, 0.95) if lit else Color(1, 1, 1, 0.16), 3.0 if lit else 2.0, true)
+			if from != null:
+				froms.append([centre(from), int(ranks.get(String(q), 0)) > 0])
+		for f: Array in froms:
+			var a: Vector2 = f[0]
+			var lit: bool = f[1]
+			c.draw_line(a, to, Color(0, 0, 0, 0.45), 7.0, true)
+			c.draw_line(a, to, Color(GOLD, 0.95) if lit else Color(col, 0.35), 3.0 if lit else 2.0, true)
 	for s: SkillData in skills:  # (a soft glow under nodes ready for a point)
 		if open_why.get(String(s.id), &"x") == &"":
 			var pulse: float = 0.5 + 0.5 * sin(_t * 3.0)
-			draw_circle(centre(s), NODE * 0.62 + pulse * 4.0, Color(GOLD, 0.12 + 0.12 * pulse))
+			c.draw_circle(centre(s), NODE * 0.62 + pulse * 4.0, Color(GOLD, 0.12 + 0.12 * pulse))
+	c.draw_circle(Vector2.ZERO, HUB_R + 6.0, Color(0, 0, 0, 0.35))  # (the hub)
+	c.draw_circle(Vector2.ZERO, HUB_R, Color(0.08, 0.08, 0.16, 0.95))
+	c.draw_arc(Vector2.ZERO, HUB_R, 0.0, TAU, 64, Color(GOLD, 0.9 if points > 0 else 0.45), 3.0, true)
+
+
+func _add_hub() -> void:
+	var n: Label = UiStyle.label(str(points), 22, GOLD)
+	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.size = Vector2(HUB_R * 2.0, 30)
+	n.position = Vector2(-HUB_R, -26)
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_canvas.add_child(n)
+	var w: Label = UiStyle.label(tr("Skill points"), 9, Color(UiPanel.TEXT, 0.8))
+	w.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	w.size = Vector2(HUB_R * 2.0, 16)
+	w.position = Vector2(-HUB_R, 6)
+	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_canvas.add_child(w)
+	for i: int in branches.size():  # (each branch's name and picture beyond its outer ring)
+		var a: float = sector_angle(i)
+		var at: Vector2 = Vector2(cos(a), sin(a)) * (RING0 + 4.0 * RING_STEP + 72.0)
+		var box := HBoxContainer.new()
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_theme_constant_override(&"separation", 6)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(String(branches[i][2]))
+		pic.custom_minimum_size = Vector2(26, 26)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(pic)
+		var l: Label = UiStyle.label(String(branches[i][1]), 13, BRANCH_COLOURS[i % BRANCH_COLOURS.size()].lightened(0.15))
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(l)
+		_canvas.add_child(box)
+		box.reset_size()
+		box.position = at - box.get_combined_minimum_size() / 2.0
 
 
 func _find(id: String) -> SkillData:
@@ -70,7 +228,28 @@ func _find(id: String) -> SkillData:
 	return null
 
 
-## The tooltip's lines: name, effect, rank, what it needs, what it leads to.
+func _show_card(s: SkillData) -> void:
+	for ch: Node in _card_col.get_children():
+		ch.queue_free()
+	for line: Array in tip_lines(s):
+		var l: Label = UiStyle.label(String(line[0]), int(line[1]), line[2] as Color)
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(260, 0)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_card_col.add_child(l)
+	_card.visible = true
+	_card.reset_size()
+	var b: Control = _buttons.get(String(s.id)) as Control  # (first beside the skill itself)
+	if b != null:
+		_place_card(_canvas.position + (b.position + Vector2(NODE + 10.0, 0)) * zoom)
+
+
+func _hide_card() -> void:
+	_card.visible = false
+
+
+## The card's lines: name, effect, rank, what it needs, what it leads to.
 func tip_lines(s: SkillData) -> Array:
 	var out: Array = [[tr(s.display_name), 13, GOLD], [tr(s.description), 10, UiPanel.TEXT],
 		[tr("Rank %d / %d") % [int(ranks.get(String(s.id), 0)), s.max_rank], 10, Color("a6e3a0")]]
@@ -91,7 +270,7 @@ func tip_lines(s: SkillData) -> Array:
 	return out
 
 
-## One node: a round button with the effect's picture and its rank under it; a rich tooltip.
+## One node: a round button with the effect's picture, its rank and name under it.
 class SkillNodeButton:
 	extends Button
 
@@ -102,12 +281,10 @@ class SkillNodeButton:
 	var skill: SkillData
 	var rank: int = 0
 	var why: StringName = &""
-	var lines: Array = []
 
 	func _ready() -> void:
 		focus_mode = Control.FOCUS_NONE
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tooltip_text = " "  # (the custom tooltip below)
 		var learned: bool = rank > 0
 		var open: bool = why == &""
 		for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus", &"hover_pressed"]:
@@ -153,21 +330,8 @@ class SkillNodeButton:
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		n.clip_text = true
-		n.position = Vector2(-60, SkillTreeView.NODE + 13)
-		n.size = Vector2(SkillTreeView.NODE + 120, 16)
+		n.position = Vector2(-40, SkillTreeView.NODE + 13)
+		n.size = Vector2(SkillTreeView.NODE + 80, 16)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(n)
 		UiMotion.attach_button(self)
-
-	func _make_custom_tooltip(_for_text: String) -> Object:
-		var panel: UiPanel = UiPanel.make(&"small", Vector4(12, 8, 12, 10))
-		var col := VBoxContainer.new()
-		col.add_theme_constant_override(&"separation", 3)
-		panel.add_child(col)
-		for line: Array in lines:
-			var l: Label = UiStyle.label(String(line[0]), int(line[1]), line[2] as Color)
-			l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.custom_minimum_size = Vector2(260, 0)
-			col.add_child(l)
-		return panel

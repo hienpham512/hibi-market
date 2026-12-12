@@ -99,9 +99,6 @@ msgstr "1つ%d銭 · %d回使える"
 msgid "%d銭 · %d a day"
 msgstr "%d銭・1日%d"
 
-msgid "%s  %d"
-msgstr "%s  %d"
-
 msgid "%s Farm"
 msgstr "%sの畑"
 
@@ -4631,6 +4628,9 @@ msgstr "絹織物"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"
+
+msgid "Skill points"
+msgstr "スキルポイント"
 
 msgid "Skill points to spend: Your town → Skills"
 msgstr "使えるスキルポイントがあります：あなたの町 → スキル"

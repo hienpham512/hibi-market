@@ -7199,6 +7199,14 @@ func overnight_shot(name: String) -> void:
 		game.skills = ["farming_1", "farming_1", "farming_1", "farming_2", "farming_b", "market_1"]
 		open_town()
 		_window.show_tab(1 if name == "g3_skills" else 2)
+		if name == "g3_skills":  # (D408: a skill hovered: its card)
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				for v: Node in _window.find_children("*", "SkillTreeView", true, false):
+					var view := v as SkillTreeView
+					for sk: SkillData in view.skills:
+						if sk.grid.y == 1 and String(sk.branch) == "farming":
+							view._show_card(sk)
+							break)
 		return
 	if name.begins_with("f3_"):  # (polish-03 #17–21: the new buildings and plants on the farm)
 		_content_shot(name)
@@ -9541,40 +9549,30 @@ const SKILL_BRANCHES: Array = [["farming", "Farming", "sickle"], ["orchard", "Or
 const _WORDS_SKILLS: Array = ["Farming", "Orchard", "Animals", "Market", "Crafting", "Gathering", "Skills", "Stats"]  # i18n
 
 
-## Polish-04 #40: the skill tree like Diablo 4's: the branches as tabs over the tree, the chosen branch's nine nodes
-## linked by lines (SkillTreeView), a rich tooltip on each; a click learns one rank (the rules decide).
-var _skill_branch: int = 0
+## Polish-04 #40, D408: the skill tree: every branch in one round tree (SkillTreeView), a card on each skill when
+## hovered; a click learns one rank (the rules decide).
 
 
 func _town_skills(w: CatalogWindow) -> void:
+	# (D408, the owner: "the skill tree all together in circles, like Path of Exile": one round tree, every branch a
+	# sector; drag to look round, the wheel to zoom; hover a skill for what it does)
 	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
-	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override(&"separation", 6)
-	for i: int in SKILL_BRANCHES.size():
-		var b: Array = SKILL_BRANCHES[i]
-		var t: Button = UiStyle.button("%s  %d" % [tr(String(b[1])), MarketRules.branch_spent(game, String(b[0]))], 10)
-		t.icon = Icons.best(String(b[2]))
-		t.add_theme_constant_override(&"icon_max_width", 20)
-		t.custom_minimum_size = Vector2(98, 32)
-		t.toggle_mode = true
-		t.button_pressed = i == _skill_branch
-		var k: int = i
-		t.pressed.connect(func() -> void:
-			_skill_branch = k
-			_refresh_window())
-		tabs.add_child(t)
-	w.row(tabs)
-	var branch: String = String(SKILL_BRANCHES[_skill_branch][0])
 	var view := SkillTreeView.new()
+	view.points = game.skill_points()
+	for b: Array in SKILL_BRANCHES:
+		view.branches.append([String(b[0]), "%s  %d" % [tr(String(b[1])), MarketRules.branch_spent(game, String(b[0]))], String(b[2])])
 	for s: SkillData in MarketRules.skill_tree():
-		if String(s.branch) == branch:
-			view.skills.append(s)
-			view.ranks[String(s.id)] = MarketRules.skill_rank(game, String(s.id))
-			view.open_why[String(s.id)] = MarketRules.skill_block(game, s)
+		view.skills.append(s)
+		view.ranks[String(s.id)] = MarketRules.skill_rank(game, String(s.id))
+		view.open_why[String(s.id)] = MarketRules.skill_block(game, s)
 	view.names = func(id: String) -> String:
 		var d: SkillData = MarketRules.skill(id)
 		return tr(d.display_name) if d != null else id
+	view.zoom = _skill_zoom
+	view.pan = _skill_pan
 	view.learn_pressed.connect(func(id: String) -> void:
+		_skill_zoom = view.zoom  # (the view stays where it was after a point goes in)
+		_skill_pan = view.pan
 		var r: BackendResult = await ask(&"learn_skill", {"id": id})
 		if r.accepted:
 			_sound(&"chime")
@@ -9582,6 +9580,10 @@ func _town_skills(w: CatalogWindow) -> void:
 	var holder := CenterContainer.new()
 	holder.add_child(view)
 	w.row(holder)
+
+
+var _skill_zoom: float = 0.4
+var _skill_pan: Vector2 = Vector2.ZERO
 
 
 ## Polish-03 #24: every stat in one place: the skills' bonuses, the staff by role and how fast each role goes, the

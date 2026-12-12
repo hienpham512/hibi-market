@@ -99,9 +99,6 @@ msgstr "%d銭 mỗi cái · %d lần dùng"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d mỗi ngày"
 
-msgid "%s  %d"
-msgstr "%s  %d"
-
 msgid "%s Farm"
 msgstr "Trang trại %s"
 
@@ -4631,6 +4628,9 @@ msgstr "Vải lụa"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sáu mươi thành tựu trên bảy trang, mỗi cái đều có tiến độ.\nMỗi thành tựu đạt được cho kinh nghiệm và kokorozuke."
+
+msgid "Skill points"
+msgstr "Điểm kỹ năng"
 
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Có điểm kỹ năng để dùng: Thị trấn của bạn → Kỹ năng"

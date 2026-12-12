@@ -5667,3 +5667,15 @@ market; the same for the other helpers, you decide".
   own orders as before; delivery takes the order ending soonest.
 Tests: test_helper_priorities.gd; test_farm_content's roles. 390 pass (+ the known placeholder budget); smoke play
 no errors. Not watched in a running game with a factory keeper hired.
+
+## D408 — The skill tree: one round tree like Path of Exile; hovering tells what a skill does (12 Dec 2026)
+The owner: "when hovering a skill point it should tell what it does; redesign the skill tree: all together in
+circles, like Path of Exile". SkillTreeView now draws every branch at once: a hub in the middle (the points to spend),
+the six branches as sectors, each its own soft colour and name; a skill's tier is its ring (tier 1 nearest the hub),
+its column its place across the sector; lines from the hub to each branch's first skills and between skills (gold when
+learned). Drag the empty space to look round, the wheel zooms (about the mouse); the view fits the window (the UI's
+base size) and keeps its place after a point goes in. Hovering a skill shows a card by it (name, effect, rank, needs,
+leads to), drawn by the view itself: Godot's own tooltip did not show for the owner. The window used to rebuild the
+tree whenever the card's words appeared (its text compare saw a change), losing the card, the pan and the zoom; parts
+marked "no_signature" (the card) are now left out of that compare (UiStyle.signature). The branch tabs are gone.
+Shot skills_round.jpg; test_skill_tree_round.gd; 392 pass (+ the known placeholder budget).

@@ -99,9 +99,6 @@ msgstr "개당 %d銭 · %d회 사용"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 하루 %d"
 
-msgid "%s  %d"
-msgstr "%s  %d"
-
 msgid "%s Farm"
 msgstr "%s 농장"
 
@@ -4631,6 +4628,9 @@ msgstr "비단"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7쪽에 걸친 60개의 업적, 각각 진행도가 보여요.\n하나를 달성할 때마다 경험치와 고코로즈케를 받아요."
+
+msgid "Skill points"
+msgstr "스킬 포인트"
 
 msgid "Skill points to spend: Your town → Skills"
 msgstr "쓸 수 있는 스킬 포인트가 있어요: 우리 마을 → 스킬"

@@ -99,9 +99,6 @@ msgstr "%d銭 pro Stück · %d Einsätze"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d pro Tag"
 
-msgid "%s  %d"
-msgstr "%s  %d"
-
 msgid "%s Farm"
 msgstr "%s-Hof"
 
@@ -4631,6 +4628,9 @@ msgstr "Seidenstoff"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sechzig Erfolge auf sieben Seiten, jeder mit seinem Fortschritt.\nJeder errungene bringt Erfahrung und Kokorozuke."
+
+msgid "Skill points"
+msgstr "Fertigkeitspunkte"
 
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Fähigkeitspunkte frei: Deine Stadt → Fähigkeiten"
