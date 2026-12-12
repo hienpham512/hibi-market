@@ -58,7 +58,64 @@ def _clean(ob, keep_fraction=0.002):
     return len(drop)
 
 
-def from_tripo(name, src, height, act=None, mat_name="Animal__character"):
+def paint_spots(ob, spots, colour, out_png):
+    """Paints patches into the model's own colour texture (the owner, 12 Dec: "the back is too white, add a few black
+    patches"): each spot an ellipsoid (centre on the surface, half-sizes) with a gently wavy edge; every triangle it
+    touches is filled in the texture's own UV space where its surface lies inside the spot. Saved as a PNG beside the
+    script's output and used by the material."""
+    import numpy as np
+    from mathutils import noise
+    mat = ob.data.materials[0]
+    tex = next(n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and any(
+        l.to_socket.name == "Base Color" for l in n.outputs["Color"].links))
+    img = tex.image
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    uv = ob.data.uv_layers.active.data
+    ob.data.calc_loop_triangles()
+    col = np.array(colour, dtype=np.float32)
+
+    def inside(p):
+        best = 0.0
+        for i, (c, r) in enumerate(spots):
+            d = Vector(((p.x - c.x) / r[0], (p.y - c.y) / r[1], (p.z - c.z) / r[2])).length
+            d += 0.12 * noise.noise(p * 9.0 + Vector((i * 3.1, i * 1.7, 0)))
+            best = max(best, 1.0 - max(0.0, min(1.0, (d - 0.94) / 0.06)))
+        return best
+    reach = max(max(r) for _, r in spots) * 1.25
+    filled = 0
+    for tri in ob.data.loop_triangles:
+        vs = [ob.data.vertices[i].co for i in tri.vertices]
+        if min(min((v - c).length for c, _ in spots) for v in vs) > reach:
+            continue
+        uvs = [Vector((uv[l].uv[0] * w, uv[l].uv[1] * h)) for l in tri.loops]
+        x0, x1 = int(max(0, min(u.x for u in uvs))), int(min(w - 1, max(u.x for u in uvs) + 1))
+        y0, y1 = int(max(0, min(u.y for u in uvs))), int(min(h - 1, max(u.y for u in uvs) + 1))
+        a, b, c = uvs
+        den = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y)
+        if abs(den) < 1e-9:
+            continue
+        for yy in range(y0, y1 + 1):
+            for xx in range(x0, x1 + 1):
+                l1 = ((b.y - c.y) * (xx + 0.5 - c.x) + (c.x - b.x) * (yy + 0.5 - c.y)) / den
+                l2 = ((c.y - a.y) * (xx + 0.5 - c.x) + (a.x - c.x) * (yy + 0.5 - c.y)) / den
+                l3 = 1.0 - l1 - l2
+                if min(l1, l2, l3) < -0.08:  # (a little past each edge: no light cracks where the texture's pieces meet)
+                    continue
+                m = inside(vs[0] * l1 + vs[1] * l2 + vs[2] * l3)
+                if m > 0.0:
+                    px[yy, xx, :3] = px[yy, xx, :3] * (1.0 - m) + col * m
+                    filled += 1
+    img2 = bpy.data.images.new(img.name + "_spots", w, h, alpha=False)
+    img2.pixels.foreach_set(px.ravel())
+    img2.filepath_raw = out_png
+    img2.file_format = "PNG"
+    img2.save()
+    tex.image = img2
+    print("TRIPO spots painted", filled, "texels")
+
+
+def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=None):
     ar.reset()
     bpy.ops.import_scene.gltf(filepath=src)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
@@ -126,6 +183,15 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character"):
         mid = (top + 0.07 * H) * 0.5
         bones += [(up, (f.x, f.y, top + 0.05 * H), (f.x, f.y, mid), parent), (lo_, (f.x, f.y, mid), (f.x, f.y, 0.07 * H), up),
                   (ft, (f.x, f.y, 0.07 * H), (f.x, f.y - 0.02 * H, 0.0), lo_)]
+    if spots:  # (patches placed on the real surface: each aimed at a point given in the body's units (H), found from the
+        # body's middle; the head, big and overhanging, is never in the way)
+        placed = []
+        for at, r in spots:
+            aim = Vector(at) * H
+            centre = ar.surface(ob, Vector((0, BODY.y + 0.1 * H, BODY.z)), aim - Vector((0, BODY.y + 0.1 * H, BODY.z)))
+            placed.append((centre, tuple(x * H for x in r)))
+        os.makedirs(os.path.join(ROOT, "art_source/build"), exist_ok=True)
+        paint_spots(ob, placed, (0.11, 0.105, 0.115), os.path.join(ROOT, "art_source/build", name + "_basecolor.png"))
     rig = ar.armature(bones)
     body = ar.bind(ob, [], rig)
     for m in body.data.materials:
@@ -138,7 +204,12 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character"):
 
 
 ITEMS = {
-    "a02_cow": lambda: from_tripo("a02_cow", os.path.join(ROOT, "art_source/ref/cute cow 3d model.glb"), 1.05, mat_name="Cow__character"),
+    "a02_cow": lambda: from_tripo("a02_cow", os.path.join(ROOT, "art_source/ref/cute cow 3d model.glb"), 1.05, mat_name="Cow__character",
+                                  spots=[((0.06, 0.12, 0.7), (0.11, 0.12, 0.07)),     # (across the top of the back)
+                                         ((-0.07, 0.36, 0.62), (0.1, 0.07, 0.1)),    # (over the rump)
+                                         ((-0.2, 0.36, 0.45), (0.06, 0.08, 0.08)),   # (the left hip, behind)
+                                         ((0.22, 0.24, 0.55), (0.06, 0.1, 0.08)),    # (the right side, towards the back)
+                                         ((0.12, 0.42, 0.3), (0.06, 0.05, 0.07))]),  # (the back of the right thigh)
 }
 
 

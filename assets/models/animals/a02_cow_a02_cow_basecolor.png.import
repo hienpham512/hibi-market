@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bleldda4opnrh"
-path="res://.godot/imported/a02_cow_cute_cow_3d_model_basecolor.jpg-5e4ee707fa9fde4860ad0e0566078e3d.ctex"
+uid="uid://cdshu8dkvi5t2"
+path="res://.godot/imported/a02_cow_a02_cow_basecolor.png-48b884fb1b2f4a76429de465718a8ea0.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "28b94ccf23190f0e0ce9e3599989c1cf"
+"md5": "edc28d430c4106a46ff770ffa48abf64"
 }
 
 [deps]
 
-source_file="res://assets/models/animals/a02_cow_cute_cow_3d_model_basecolor.jpg"
-dest_files=["res://.godot/imported/a02_cow_cute_cow_3d_model_basecolor.jpg-5e4ee707fa9fde4860ad0e0566078e3d.ctex"]
+source_file="res://assets/models/animals/a02_cow_a02_cow_basecolor.png"
+dest_files=["res://.godot/imported/a02_cow_a02_cow_basecolor.png-48b884fb1b2f4a76429de465718a8ea0.ctex"]
 
 [params]
 

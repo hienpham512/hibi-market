@@ -5465,3 +5465,9 @@ painted colours). Its textures sit beside the model as the cast's do (Godot extr
 a02_cow_cute_cow_3d_model_*), committed so the test copy's sync keeps them. The procedural cow (D392) stays in
 animals_rig.py for reference but is no longer built. The source model in art_source/ref is the owner's file, not
 committed. Tests 377 pass (+ the known placeholder budget); shot i4_cows (the textured cow by the trough, idle).
+- Then (the owner: "the back is too white, add a few black patches"): five black patches painted into the cow's own
+  colour texture (`paint_spots`: each an ellipsoid with a gently wavy edge, aimed at a point on the back, the rump,
+  the hips and the back of a thigh, found on the real surface; every triangle it touches filled in UV space, a
+  little past its edges so the texture's seams show no cracks). The painted texture is the model's colour map now
+  (assets/models/animals/a02_cow_a02_cow_basecolor.png, extracted by Godot); its working copy in art_source/build is
+  ignored. Shot cow_back.png.

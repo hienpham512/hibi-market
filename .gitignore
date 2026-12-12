@@ -12,3 +12,6 @@ assets/models/items_v2/
 
 # polish-04 #7: the full fonts downloaded by tools/localization/subset_cjk_fonts.py
 builds/
+
+# tools/blender/animals_tripo.py: textures painted while building (made again each build)
+art_source/build/
