@@ -1,5 +1,21 @@
 # HANDOFF — start here
 
+**Start here — 12 Dec, early morning (polish-04 done: D361–D375).** Same branch `feature/d247-overnight`; nothing
+pushed or merged: waiting for the owner's yes. All 40 items of `docs/requests/polish-04.md` are built in its priority
+order; per item how to test, FPS before/after and the readings: `docs/progress/2026-12-12-polish-04.md`. New: one
+input gate for pop-ups, fixed button cells, the build mode's new flow (Save, ✕, Buy one more, small action buttons),
+plots start bare, slower levelling, a Diablo-like skill tree, the market ×2 with a luxury ship, the Lost & Found desk,
+the farmhouse's room with its own build mode, new fonts, realistic living animals and wild kinds, 3D maps.
+Tests 371 pass (+ the known placeholder-budget failure); build probe 40/40; smoke play headless: no errors.
+
+**NEXT**
+1. The owner reviews (pictures in docs/screenshots/polish04/: a4_*, b3_*, g3_skills, f4_*, g4_*, h4_font_options,
+   h4_lang_*, i4_*, l3_world_map, j3_land_office) and answers the readings; picks the font look; says yes to merge.
+2. Run `tools/smoke_play.sh` with the screen on (the display slept at the end of the night: windowed runs could not
+   start) for frame times.
+3. Redraw the other factories like the tea roaster (tools/blender/factory_real.py); dress the market's new plots.
+4. Tune first-guess numbers after a playtest (XP curve, plot prices, skill amounts, wild finds' rarity).
+
 **Start here — 11 Dec, late night (polish-03 done: D342–D360).** Same branch `feature/d247-overnight`; nothing pushed
 or merged: waiting for the owner's yes. All 40 items of `docs/requests/polish-03.md` are built in its priority order;
 per item how to test, the FPS before/after of the ×3 market and the readings to confirm:
