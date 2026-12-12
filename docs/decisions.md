@@ -5245,3 +5245,16 @@ Replaces D376's "the hand lets go after placing" (the real duplicate was D377's)
 - Then (the owner: "it should show the price in Buy one more"): the button reads "Buy one more ◯ 25", one's price as
   the coin picture and the amount (`BuildBar.show_current(…, price)`, in all three places); its plain line coin icon
   went, so there are not two coins. Probe 63 checks, 0 fails (the market's button ends with the lantern's price).
+
+## D379 — A thing moved where it can't stand goes back to its last place (12 Dec 2026)
+The owner: "When moving items or placing items somewhere not possible, the item needs to be placed back to the last
+place, but it disappears." In the market, a piece being moved is hidden while its ghost follows the mouse; a click
+where it couldn't stand sent the move, the rules refused it, and the piece was never shown again (still in the save:
+it came back only on reload). On the farm and in the farmhouse it stayed stuck in hand.
+- Moving, a click where it can't stand (red) puts it back where it was, shown, with "It can't stand there: it went
+  back to its place." In the market the spot is checked before asking (`MarketBuilder._drop`), and a refused move
+  also puts it back; on the farm `_cancel_hand`; in the farmhouse `_click_held` → `_drop` (rebuilt from the save).
+- A new thing (nothing to go back to) stays in hand, red, with the reason, as before.
+- Test: build probe 66 checks, 0 fails: a market lantern moved onto the town hall is back at its cell and shown; the
+  farmhouse moved where it can't stand is back at its place; a tea set moved off the floor is back. A first probe
+  on the old code showed the lantern left hidden (visible false). Tests 371 pass (+ the known placeholder budget).

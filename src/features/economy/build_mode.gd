@@ -537,6 +537,9 @@ func click(point: Vector3) -> void:
 	if not _valid:
 		if held.type == "new" and session.left(String(held.entry.key), _owned(String(held.entry.key))) <= 0:
 			hud.toast(tr("None left: Buy one more (bottom left)"))
+		elif held.type != "new":  # (the owner, 12 Dec: a thing being moved goes back to its last place)
+			_cancel_hand()
+			hud.toast(tr("It can't stand there: it went back to its place."))
 		return
 	_put_down(p)
 

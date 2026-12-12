@@ -2637,6 +2637,9 @@ msgstr "Sanctuaire de l'îlot ouvert + ambiance au sommet + tous les types de bo
 msgid "It can't sit on that"
 msgstr "Il ne peut pas aller là-dessus"
 
+msgid "It can't stand there: it went back to its place."
+msgstr "Impossible de le poser là : il est revenu à sa place."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cela coûte des pièces : vendez au marché pour en gagner."
 

@@ -2637,6 +2637,9 @@ msgstr "Santuario dell'isolotto aperto + atmosfera al massimo + ogni tipo di neg
 msgid "It can't sit on that"
 msgstr "Non può stare lì sopra"
 
+msgid "It can't stand there: it went back to its place."
+msgstr "Lì non può stare: è tornato al suo posto."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Costa monete: vendi prodotti al mercato per guadagnarle."
 

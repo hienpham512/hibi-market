@@ -139,6 +139,15 @@ func _farm() -> void:
 	bm._put_down(p)
 	await bm.finish(false, false)
 	_check(p.layout.pieces[fh].position.is_equal_approx(was), "farm: Discard put the farmhouse back")
+	bm.start()
+	bm._choose({"type": "piece", "index": fh, "node": p.piece_nodes[fh]})
+	bm._on_action("move")
+	bm.held.node.position = was + Vector3(30, 0.12, 0)
+	bm._valid = false
+	bm.click(Vector3(1, 0, 1))
+	_check(bm.held.is_empty() and p.piece_nodes[fh].is_visible_in_tree() and p.piece_nodes[fh].position.is_equal_approx(was),
+		"farm: moved where it can't stand, the farmhouse went back to its place")
+	await bm.finish(false, false)
 	# polish-03 #14: a workshop bought in the store, then placed with build mode
 	_check(p.layout.building(&"feed_mill") == null, "farm: no feed mill site before it is bought")
 	var r = await play.ask(&"pay_build_cart", {"items": [{"key": "building:feed_mill", "qty": 1}]})
@@ -410,6 +419,30 @@ func _market_place_window(play, g, mb) -> void:
 	_check(mb._reason.text != pl.play.tr("None left: Buy one more (bottom left)") or not mb._reason_box.visible, "market: then it is no longer red for want of stock")
 	_check(mb._bar.coins_tag() != null and mb._bar.coins_tag().shown() == g.coins, "market: the build bar shows the coins (%d)" % g.coins)
 	mb._cancel()
+	# the owner, 12 Dec: a piece moved where it can't stand goes back to its last place (it was left hidden)
+	var hall: String = ""
+	for p in g.market_pieces:
+		if String(p.id) == "town_hall":
+			hall = String(p.uid)
+	var was_at := Vector2i(-1, -1)
+	for p in g.market_pieces:
+		if String(p.uid) == placed:
+			was_at = Vector2i(int(p.x), int(p.z))
+	mb._choose(placed)
+	mb._on_action("move")
+	mb._mouse = cam.unproject_position(m.world.nodes.get(hall).global_position)
+	for k in 3:
+		await process_frame
+	mb._click()
+	for k in 5:
+		await process_frame
+	var back = m.world.nodes.get(placed)
+	var now_at := Vector2i(-2, -2)
+	for p in g.market_pieces:
+		if String(p.uid) == placed:
+			now_at = Vector2i(int(p.x), int(p.z))
+	_check(back != null and is_instance_valid(back) and back.is_visible_in_tree() and now_at == was_at and mb.moving == "",
+		"market: moved onto the town hall, the lantern went back to its place, shown")
 	await mb.finish(true, false)
 
 
@@ -449,6 +482,13 @@ func _house() -> void:
 		_check(h._piece_under() == tid, "house: a click on the tea set's model chooses it")
 		h._mouse = h._camera.unproject_position(tn.global_position) + Vector2(0, -260)
 		_check(h._piece_under() != tid, "house: a click well away from it does not")
+		h._take("tea_set", tid)
+		h._mouse = Vector2(5, 5)  # (the screen's corner: off the floor)
+		h._click_held()
+		await process_frame
+		var back_n = h._pieces.get(tid)
+		_check(h._held.is_empty() and back_n != null and is_instance_valid(back_n) and back_n.is_visible_in_tree(),
+			"house: moved where it can't stand, the tea set went back to its place")
 	else:
 		_check(false, "house: the tea set's node")
 	await h.finish(true, false)

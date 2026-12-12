@@ -845,6 +845,17 @@ func _left(piece: String) -> int:
 	return int(HouseRules.boxed(game).get(piece, 0)) + session.left("furniture:" + piece, 0)
 
 
+## A click with a piece in hand: set down where it fits. A piece being moved, where it can't stand, goes back to its
+## last place (the owner, 12 Dec: "it disappeared"); a new one stays in hand (red).
+func _click_held() -> void:
+	_follow()
+	if String(_held.get("why", "")) != "" and not String(_held.id).is_empty():
+		_drop()
+		play.hud.toast(tr("It can't stand there: it went back to its place."))
+		return
+	_set_down()
+
+
 ## A piece in hand: a new one (id "") or a placed one picked up.
 func _take(piece: String, id: String) -> void:
 	_drop()
@@ -1243,8 +1254,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_drop()
 		return
 	if not _held.is_empty():
-		_follow()
-		_set_down()
+		_click_held()
 		return
 	_choose(_piece_under())
 

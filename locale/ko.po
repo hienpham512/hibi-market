@@ -2637,6 +2637,9 @@ msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점
 msgid "It can't sit on that"
 msgstr "그 위에는 놓을 수 없어요"
 
+msgid "It can't stand there: it went back to its place."
+msgstr "거기에는 놓을 수 없어요: 원래 자리로 돌아갔어요."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
 

@@ -2637,6 +2637,9 @@ msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそ
 msgid "It can't sit on that"
 msgstr "それの上には置けません"
 
+msgid "It can't stand there: it went back to its place."
+msgstr "そこには置けません：元の場所に戻しました。"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "お金がかかります：市場で品物を売って稼ぎましょう。"
 
