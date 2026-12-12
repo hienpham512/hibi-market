@@ -294,3 +294,99 @@ realistic, photorealistic, hair strands, fur cards, scary, angry, open mouth, te
 ```
 3D game asset: a cute chibi spirit animal (yokai) for a cozy Japanese night market game, soft stylized 3D like a premium vinyl toy, gentle and friendly, never scary. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, small gentle smile, soft velvety fur painted in the texture, clean soft-edged colour areas. Standing on all four legs, neutral pose, legs a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Spirit: a ghost puppy (inugami): soft pale blue-white body, slightly see-through look painted, round floppy ears, a wispy flame-shaped tail, two small pale blue flame wisps floating beside it, a dark blue collar.
 ```
+
+## Regenerate, rig-ready (12 Dec: the ones that came back standing up, not chibi, or the wrong animal)
+
+Check before keeping one: four-legged animals on all four feet (never standing up, never sitting), a gap between the
+legs and under the belly, mouth closed, tail and ears clear of the body; birds with two separate legs; flying bugs
+with their wings spread flat and apart. Generate 3–4 and keep the clearest pose.
+
+Negative prompt, four-legged:
+
+```
+standing upright, standing on two legs, sitting, lying down, legs crossed, legs touching, paws raised, arms raised, holding objects, running, jumping, open mouth, teeth, tongue, tail touching the legs, realistic, photorealistic, long thin legs, hair strands, scary, clothes, multiple animals, ground plane, base, pedestal, grass, text
+```
+
+Negative prompt, birds:
+
+```
+lying down, sitting, wings spread, legs touching, one leg raised, open beak, realistic, photorealistic, long thin legs, scary, multiple animals, ground plane, base, pedestal, grass, text
+```
+
+Negative prompt, bugs:
+
+```
+wings closed, wings folded, wings touching, realistic, photorealistic, thin spindly legs, scary, multiple insects, flower, leaf, ground plane, base, pedestal, text
+```
+
+### Four-legged (they came back standing up)
+
+**Rabbit** `a09_rabbit` (866 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a white rabbit on all fours, not sitting up: snow-white fur, long upright ears pink inside, pink nose, round white pom tail.
+```
+
+**White hare** `white_hare_a` (874 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a snow-white hare on all fours, not sitting up: long upright ears with black tips, pink nose, big furry hind feet, short white tail.
+```
+
+**Hare** `hare_a` (869 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a sandy brown hare on all fours, not sitting up: cream belly, long upright ears with dark tips, big hind feet, short pale tail.
+```
+
+**Squirrel** `squirrel_a` (884 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a chestnut-brown squirrel on all fours, not sitting up: cream belly, small tufted ears, a big bushy tail arching up behind, clear of the back.
+```
+
+**Tanuki** `tanuki_a` (903 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a tanuki (raccoon dog) on all fours like a dog: round fluffy grey-brown body, dark brown eye mask, pale muzzle, small round ears, dark legs, bushy tail held low.
+```
+
+**Macaque** `macaque_a` (880 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a Japanese snow monkey walking on all fours: grey-brown fur, pink-red face and ears, hands and feet flat on the ground, short stubby tail.
+```
+
+**Serow** `serow_a` (921 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a Japanese serow (a goat-antelope, not a bear): dark grey-brown fur, pale cream throat, short straight black horns pointing back, small ears, small dark hooves, a very short tail.
+```
+
+**Goat** `a07_goat` (935 chars)
+
+```
+3D game asset: a cute chibi animal like a premium vinyl toy, for a cozy Japanese farm game. Big round head, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush, small gentle smile, soft velvety fur painted in the texture, warm clean colour areas. POSE FOR RIGGING: a four-legged animal standing on all four feet like a real animal, body horizontal, front paws on the ground under the shoulders, back feet under the hips, all four legs straight and vertical, a clear gap between the legs and under the belly, mouth closed, looking forward, tail and ears clear of the body and legs. Single animal, side-on three-quarter view, plain background, no ground, no base. Animal: a chibi tan goat with short chunky legs (not tall or thin): a cream blaze down the face, cream chest, small curved dark horns, floppy ears, small cream beard, dark hooves, short tail turned up.
+```
+
+### Birds
+
+**Heron** `a06_heron` (684 chars)
+
+```
+3D game asset: a cute chibi bird like a premium vinyl toy, for a cozy Japanese farm game. Big round head, plump round body, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, warm clean colour areas. POSE FOR RIGGING: standing on two short separate legs, feet flat, a clear gap between the legs, wings folded against the sides, beak closed, looking forward, tail clear of the legs. Single bird, three-quarter front view, plain background, no ground, no base. Bird: a chibi grey heron, round and plump, not tall or thin: pale blue-grey body, white face, black eye stripe and short black crest, a short pointed yellow bill, short thick legs, darker wing edges.
+```
+
+### Bugs
+
+**Red dragonfly** `bug_dragonfly_a` (660 chars)
+
+```
+3D game asset: a cute chibi insect like a premium vinyl toy, for a cozy Japanese countryside game. Big round head with big shiny dark eyes and a white sparkle, a small smile, rounded chunky body, smooth simple shapes, warm clean colour areas. POSE FOR RIGGING: wings spread fully open and flat to the sides, not touching each other or the body, six short legs tucked under the body, short thick antennae. Single insect, three-quarter view from a little above, plain background, no ground, no flowers. Insect: a chibi red dragonfly (akatombo): a big round red head with a cute face, a short chunky red body, four rounded clear wings with amber tips spread flat.
+```
+
+**Firefly** `bug_firefly_a` (696 chars)
+
+```
+3D game asset: a cute chibi insect like a premium vinyl toy, for a cozy Japanese countryside game. Big round head with big shiny dark eyes and a white sparkle, a small smile, rounded chunky body, smooth simple shapes, warm clean colour areas. POSE FOR RIGGING: wings spread fully open and flat to the sides, not touching each other or the body, six short legs tucked under the body, short thick antennae. Single insect, three-quarter view from a little above, plain background, no ground, no flowers. Insect: a chibi firefly (hotaru), not a ladybug: a black body, a small red-orange collar behind the head, black wing cases spread open, one round glowing pale yellow lantern at the tail end only.
+```
