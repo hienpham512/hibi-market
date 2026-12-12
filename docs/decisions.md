@@ -5298,3 +5298,10 @@ LanternStrings (cords hung over the streets between no posts while the market is
 two wooden posts (`decor_lantern_string_a`, seeded on the plaza and in the shop), the gate's and the lake's lantern
 posts, and the short strings under some stalls' own eaves (part of those buildings' models). Shot b5_market_sell
 (same view as before: the cords between the buildings are gone). Tests 371 pass (+ the known placeholder budget).
+
+## D383 — No camera zoom when a rare guest arrives (12 Dec 2026)
+The owner: "Remove the camera zoom-in when a rare customer comes into the market." A Legendary arrival no longer
+starts its CameraHint (the camera eased over, framed the guest closer, held, eased back): the camera stays where the
+player has it. The rest of the arrival stays: the music dips, the lanterns brighten, the glow and the toast.
+docs/rarity.md updated. CameraHint itself is kept (unused by the game; its own test stays). test_rarity_effects
+checks the camera does not move or zoom. Tests 371 pass (+ the known placeholder budget).

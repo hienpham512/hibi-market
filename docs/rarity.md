@@ -16,7 +16,7 @@ seasons and festivals.
 | Rare | 珍 | indigo blue | a soft blue sparkle | 13% |
 | Epic | 秘 | plum purple | sparkles + a chime | 7% |
 | Mythic | 幻 | vermilion with gold edge | petals or fox fire + a special sound; nearby customers turn to look | 4% |
-| Legendary | 伝説 | gold with a glow | the music dips, lanterns brighten, a short camera hint (skippable) and a toast on screen | 1% |
+| Legendary | 伝説 | gold with a glow | the music dips, lanterns brighten and a toast on screen (no camera move: D383) | 1% |
 
 *Shares among customers whose conditions are met at that moment. Atmosphere shifts the shares toward rarer tiers
 (section 3).

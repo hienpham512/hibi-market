@@ -205,23 +205,14 @@ func test_legendary_dims_music_brightens_lanterns_hints_and_toasts() -> void:
 	var arrival: RarityArrival = RarityArrival.play(_tier("legendary"), guest, context)
 	assert_true(arrival.toast != null and arrival.toast.get_parent() == _holder, "a toast")
 	assert_eq(arrival.toast.text, "A legendary guest has arrived: Nurarihyon")
-	var hint: CameraHint = arrival.camera_hint
-	assert_true(hint != null and hint.playing, "a camera hint")
-	assert_false(camera.input_enabled, "the player's camera waits")
-	assert_near(camera.target_position.x, -2.0, 0.01, "it frames the guest")
-	assert_true(camera.target_zoom < 0.6, "a little closer")
+	assert_true(arrival.camera_hint == null, "no camera move (the owner, 12 Dec)")
+	assert_true(camera.input_enabled, "the player keeps the camera")
+	assert_near(camera.target_position.x, 3.0, 0.01, "where the player had it")
+	assert_near(camera.target_zoom, 0.6, 0.001, "no zoom in")
 	var bright: bool = await wait_until(func() -> bool: return lighting.lantern_boost > 0.9, 2000)
 	assert_true(bright, "the lanterns brighten")
 	var audio: Node = tree.root.get_node_or_null(^"Audio")
 	assert_true(audio != null and float(audio.get(&"music_duck_db")) < -5.0, "the music dips")
-	var key := InputEventKey.new()
-	key.pressed = true
-	key.keycode = KEY_SPACE
-	hint._input(key)
-	assert_false(hint.playing, "any key skips it")
-	assert_true(camera.input_enabled, "the player has the camera back")
-	assert_near(camera.target_position.x, 3.0, 0.01, "back to the player's view")
-	assert_near(camera.target_zoom, 0.6, 0.001)
 	arrival.free()
 	assert_eq(lighting.lantern_boost, 0.0, "the lanterns never stay bright")
 

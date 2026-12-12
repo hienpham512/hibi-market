@@ -321,8 +321,8 @@ func _legendary() -> void:
 	else:
 		push_warning("RarityArrival: no Audio autoload to dip the music")
 	_brighten_lanterns()
-	if context.camera != null and context.camera_hint and not UiMotion.is_reduced():
-		camera_hint = CameraHint.start(context.camera, global_position + Vector3(0, height_m * 0.5, 0), self)
+	# (the owner, 12 Dec: "remove the camera zoom-in when a rare customer comes": the camera stays where the player has
+	# it; the light, the sound, the brighter lanterns and the toast still mark the arrival)
 	var ui: Node = context.ui_parent
 	if ui == null:
 		ui = get_tree().current_scene if get_tree().current_scene != null else get_tree().root
