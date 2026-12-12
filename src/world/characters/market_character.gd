@@ -53,6 +53,12 @@ const ACTION_LOOKS: Dictionary[StringName, Vector2] = {&"look": Vector2(0.0, 0.7
 @export var shown: Shown = Shown.ALWAYS
 ## Metres per second; the walk animation's stride is made for about this pace.
 @export var walk_speed: float = 0.55
+## D402 (the owner 12 Dec: "increase the speed of the NPCs"): people walk 1.5 times their own pace; their walk plays
+## that much faster too (the feet keep up). Farm helpers 3 times (set by FarmLife); animals their own pace (1).
+const WALK_PACE: float = 1.5
+## The stride's playback is sped up at most this much (a helper's ×3 walk would look frantic at ×3 steps).
+const MAX_STRIDE_RATE: float = 2.2
+var pace: float = WALK_PACE
 @export var pause_seconds: float = 2.5
 ## Width of the contact shadow, metres.
 @export var shadow_size: float = 0.55
@@ -262,7 +268,7 @@ func _process(delta: float) -> void:
 			_next = (_next + 1) % waypoints.size()
 		else:
 			moving = true
-			var step: float = minf(walk_speed * delta, to_target.length())
+			var step: float = minf(walk_speed * pace * delta, to_target.length())
 			position += to_target.normalized() * step
 			_stand_on_ground(delta)
 			_turn_toward(to_target, delta)
@@ -314,7 +320,7 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 		CharacterFixes.apply_animation_fix(form.player, skeletons[0] as Skeleton3D if not skeletons.is_empty() else null, fix)
 		if fix != null and form_name == "Model":
 			walk_speed *= fix.speed("walk")  # (a slower walk steps slower: the feet stay planted)
-		form.tree = _build_animation_tree(form.player)
+		form.tree = _build_animation_tree(form.player, minf(pace, MAX_STRIDE_RATE))
 	return form
 
 
@@ -450,13 +456,18 @@ func _update_blink(delta: float) -> void:
 		_show_expression(FaceExpression.BLINK)
 
 
-static func _build_animation_tree(anim_player: AnimationPlayer) -> AnimationTree:
+static func _build_animation_tree(anim_player: AnimationPlayer, walk_rate: float = 1.0) -> AnimationTree:
 	var machine := AnimationNodeStateMachine.new()
 	for animation_name: StringName in anim_player.get_animation_list():
 		if animation_name == &"RESET":
 			continue
 		var node := AnimationNodeAnimation.new()
 		node.animation = animation_name
+		if animation_name == &"walk" and not is_equal_approx(walk_rate, 1.0):  # (D402: the stride as fast as the pace)
+			node.use_custom_timeline = true
+			node.timeline_length = anim_player.get_animation(animation_name).length / walk_rate
+			node.stretch_time_scale = true
+			node.loop_mode = Animation.LOOP_LINEAR
 		machine.add_node(animation_name, node)
 	if not machine.has_node(&"idle"):
 		return null

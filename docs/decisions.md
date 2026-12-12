@@ -5595,3 +5595,17 @@ The owner: "what about the level up? The old one is too fast, just reduce it ×2
 86,780). A full field's harvest (~30 XP) is still well short of level 2 (the test's quarter rule holds). A save keeps
 its XP within its level: if it is now past the new need, the next XP gained levels it up. docs/economy.md updated.
 Tests 382 pass (+ the known placeholder budget).
+
+## D402 — Faster people, ×3 farm helpers, the crop keeper buys its seeds (12 Dec 2026)
+The owner: "increase the speed of the NPCs; for helpers ×3" (asked: people ×1.5, helpers both walking and working),
+and "the crop keeper buys the seeds himself when they run out, as long as the player has enough coins".
+- MarketCharacter.WALK_PACE 1.5: every person walks 1.5 times their own pace (`pace`), the walk clip played on a
+  stretched timeline as fast (at most MAX_STRIDE_RATE 2.2, so a helper's ×3 walk is not frantic). Farm animals keep
+  their own pace (FarmLife: pace 1).
+- Farm helpers (FarmLife): pace GamePlay.HELPER_PACE 3; their own round every STAFF_ROUND / 3 s (`_helpers_round`, the
+  other staff keep the 4 s round), a third of the time shown at the work (HELPER_WORK_SHOW).
+- The crop keeper: a field to replant whose crop (an order's first, else the field's last) has no seeds left, and
+  the player can pay for one: `buy_seeds` through the rules like the shop (a pack of 5, or as many as the coins
+  cover), "-N" floated over the field, then it plants on its next turn.
+Tests: test_npc_pace_helpers.gd; test_characters' walk pace × pace. 385 pass (+ the known placeholder budget); smoke
+play no errors.

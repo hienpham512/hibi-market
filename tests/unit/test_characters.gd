@@ -87,7 +87,7 @@ func test_walks_its_path_then_waits() -> void:
 	character._wait = 0.0
 	character._process(0.5)
 	assert_eq(character.state, &"walk")
-	assert_near(character.position.x, character.walk_speed * 0.5, 0.001, "moves at walking pace")
+	assert_near(character.position.x, character.walk_speed * character.pace * 0.5, 0.001, "moves at walking pace (D402: × its pace)")
 	for i: int in 20:
 		character._process(0.25)
 	assert_near(character.position.x, 1.0, 0.001, "arrives")

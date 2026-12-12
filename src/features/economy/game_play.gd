@@ -3958,9 +3958,13 @@ func _process(delta: float) -> void:
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
+	_helper_tick -= delta
+	if _helper_tick <= 0.0:
+		_helper_tick = STAFF_ROUND / HELPER_PACE
+		_helpers_round()
 	_tick -= delta
 	if _tick <= 0.0:
-		_tick = 4.0
+		_tick = STAFF_ROUND
 		_check_day()
 		_extras_tick()
 		_staff_work()
@@ -5986,12 +5990,8 @@ func _staff_work() -> void:
 			continue
 		var job := String(game.staff[who].job)
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
-		if job in MarketRules.HELPER_JOBS and MarketRules.role_count(game, job) > 1 and _staff_round % 4 < MarketRules.role_count(game, job) - 1:
-			times += 1  # (polish-03 #22: more keepers in a role: the role goes faster)
 		if farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather":
-			if not _helper_busy.has(String(who)):  # (#29: each helper on their own: walking takes its time)
-				_helper_turn(String(who), job, farm, times)
-			continue
+			continue  # (D402: the farm helpers have their own, faster round: _helpers_round)
 		for t: int in times:
 			if job.begins_with("store:"):
 				await _seller_work(String(who))
@@ -6003,9 +6003,38 @@ func _staff_work() -> void:
 
 
 var _helper_busy: Dictionary = {}
+## D402 (the owner 12 Dec: "for helpers, ×3"): farm helpers walk 3 times faster (FarmLife) and take their next job 3
+## times sooner: their own round every STAFF_ROUND / HELPER_PACE seconds, a third of the time shown at the work.
+const HELPER_PACE: float = 3.0
+const STAFF_ROUND: float = 4.0
+var _helper_tick: float = 0.0
 ## #29: how long a helper is seen at the work before it is done.
-const HELPER_WORK_SHOW: float = 1.6
+const HELPER_WORK_SHOW: float = 1.6 / HELPER_PACE
 const HELPER_WALK_MAX: float = 40.0
+
+
+var _helpers_round_n: int = 0
+
+
+## D402: the farm helpers' round, HELPER_PACE times as often as the staff's: each helper not busy starts a turn
+## (polish-03 #22: more keepers in a role make it go faster; tsukumogami every other round).
+func _helpers_round() -> void:
+	if game.staff.is_empty() or game.tutorial_active:
+		return
+	_helpers_round_n += 1
+	var farm := places.places.get(&"farm") as FarmBase
+	for who: Variant in game.staff.keys():
+		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+		if d == null or (d.role == StaffData.Role.TSUKUMOGAMI and _helpers_round_n % 2 == 1):
+			continue
+		var job := String(game.staff[who].job)
+		if not (farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather"):
+			continue
+		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
+		if job in MarketRules.HELPER_JOBS and MarketRules.role_count(game, job) > 1 and _helpers_round_n % 4 < MarketRules.role_count(game, job) - 1:
+			times += 1
+		if not _helper_busy.has(String(who)):  # (#29: each helper on their own: walking takes its time)
+			_helper_turn(String(who), job, farm, times)
 
 
 func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
@@ -6108,6 +6137,17 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
 					if rt.accepted:
 						return
+				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) == "" \
+						and _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want) != "":
+					# (D402, the owner: "the crop keeper buys seeds himself when they run out, as long as the player has
+					# enough coins": the same request as the shop's; the rules check the coins and the level)
+					var buy: String = _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want)
+					var it: ItemData = game.items.get(StringName(buy)) as ItemData
+					var n: int = mini(SEED_PACK, game.coins / maxi(1, it.seed_cost))
+					var rb: BackendResult = await _staff_ask(&"buy_seeds", {"crop": buy, "count": n}, who)
+					if rb.accepted:
+						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (it.seed_cost * n))
+					return
 				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) != "":
 					var crop_now: String = _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want)
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
@@ -6210,6 +6250,23 @@ func _crop_to_plant(field: String, paddy: bool, want: Dictionary) -> String:
 			return id
 	var last := String(game.field_last.get(field, ""))
 	return last if not last.is_empty() and int(game.seeds.get(last, 0)) > 0 else ""
+
+
+## D402: the crop a field's keeper would plant but has no seeds of (an order's crop first, else the field's last),
+## if the player can pay for at least one seed and it is unlocked; "" if none.
+func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
+	var choices: Array[String] = []
+	for id: String in want:
+		choices.append(id)
+	var last := String(game.field_last.get(field, ""))
+	if not last.is_empty():
+		choices.append(last)
+	for id: String in choices:
+		var it: ItemData = game.items.get(StringName(id)) as ItemData
+		if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and int(game.seeds.get(id, 0)) <= 0 \
+				and it.unlock_level <= game.level and it.seed_cost > 0 and game.coins >= it.seed_cost:
+			return id
+	return ""
 
 
 ## A workshop kept going: collect what is done, then queue the first recipe that can be made (while under 20 of it).
