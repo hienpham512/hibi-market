@@ -1,5 +1,9 @@
 # HANDOFF — start here
 
+**Also 13 Dec (D436–D441):** stall limits by type and level, sellers leave the orders' goods (D436); taken orders
+Cancel only (D437); helpers on dry ground (D438); factory keeper leaves 2 places for the order keeper (D439) and puts one
+of each good in line (D441); the order keeper counts what cooks or grows and moves on (D440). 409 pass.
+
 **Start here — 13 Dec (D423–D435).** Same branch; nothing pushed or merged.
 - Helpers: named in their window, names over their heads (D423); never two on one spot, never a locked plot (D429);
   the order keeper works every order kind, the order takers' first (D431); takers walk to customers, one each (D433);
