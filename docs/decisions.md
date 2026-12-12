@@ -5850,3 +5850,10 @@ tree loses the keyboard: a click focused the helper's name field, the next refre
 not refresh while one of its own text fields has the keyboard (as it already waited under an open dropdown). Keys
 typed there never reach the game's shortcuts (H, M, B…: all read after the interface). Test test_catalog_refresh.gd
 (a field keeps its focus through a refresh); 404 pass (+ the known placeholder budget).
+
+## D425 — A window's refresh never touches what is on screen (12 Dec 2026)
+The owner: "I said the windows would not be affected". D424 only covered a field being typed in; the cause was general:
+each half-second refresh took the shown cards and rows out to compare them. Now the tab is built again in a hidden
+stage; nothing changed → dropped; only words changed → patched in place; the make-up changed → swapped. Hover, a click
+under way, focus, open lists and the scroll are never disturbed by a refresh. 404 pass (+ the known placeholder
+budget); smoke play no errors.

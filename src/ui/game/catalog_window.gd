@@ -21,6 +21,8 @@ var tab: int = 0
 var tab_width: float = 150.0               # (wider for long names: the goals window)
 var _grid: GridContainer
 var _rows: VBoxContainer
+## D425: where a refresh builds its new cards and rows, hidden, before comparing them with the ones on screen.
+var _stage: Control
 var _tab_buttons: Array[Button] = []
 var _scroll: ScrollContainer
 var _refresh: float = 0.0
@@ -129,6 +131,10 @@ func _ready() -> void:
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override(&"separation", 6)
 	content.add_child(_rows)
+	_stage = VBoxContainer.new()
+	_stage.name = "Stage"
+	_stage.visible = false
+	content.add_child(_stage)
 	show_tab(tab)
 	UiMotion.pop_in(sheet, 0.94)
 
@@ -157,48 +163,58 @@ func _update_dots() -> void:
 
 
 ## Rebuilt only when what it shows changed (no blinking: D79's lesson).
+## D425 (the owner 12 Dec: "I said the windows would not be affected"): a refresh never touches what is on screen to
+## find out what changed. The tab's cards and rows are made again in a hidden stage (their own ready code runs there);
+## then: nothing changed, the new ones are dropped; only what they say changed (a timer, a count), the ones on screen
+## take the new words in place; only when the window's make-up really changed are the shown ones swapped for the new.
+## So a hover, a click under way, a field being typed in, an open list and the scroll are never disturbed by it.
 func _rebuild() -> void:
 	_refresh = REFRESH
 	_update_dots()
 	if tabs.is_empty() or UiStyle.dropdown_open(self) or _typing():  # (item 35: never under an open dropdown; D424: nor
-		return  # while the player types in one of its fields: taking the rows out to compare them dropped the field's focus)
-	var old_cards: Array[Node] = _grid.get_children()
-	var old_rows: Array[Node] = _rows.get_children()
-	var was: String = _signature(old_cards + old_rows)
-	for n: Node in old_cards + old_rows:
-		n.get_parent().remove_child(n)
-	(tabs[tab][2] as Callable).call(self)  # (the new cards go in the same frame the old ones leave: no blink)
+		return  # while the player types in one of its fields)
+	var shown_grid: GridContainer = _grid
+	var shown_rows: VBoxContainer = _rows
+	var fresh_grid := GridContainer.new()
+	fresh_grid.columns = shown_grid.columns
+	var fresh_rows := VBoxContainer.new()
+	_stage.add_child(fresh_grid)
+	_stage.add_child(fresh_rows)
+	_grid = fresh_grid  # (the tab's fill writes into the stage: card(), row(), note()…)
+	_rows = fresh_rows
+	(tabs[tab][2] as Callable).call(self)
 	_locked_last()
-	var new_nodes: Array[Node] = _grid.get_children() + _rows.get_children()
-	# The owner, 12 Dec ("hovering a card or a button blinks, and sometimes a click does nothing"): when only what the
-	# cards say changed (a timer, a count), the cards on screen are updated in place, their hover and a click under
-	# way kept. Before, every change made new cards: the hovered one lost its look each half second, and a click
-	# pressed on an old card and let go on its new one was lost.
-	if not was.is_empty() and _signature(new_nodes) != was and _same_shape(old_cards, _grid.get_children()) \
-			and _same_shape(old_rows, _rows.get_children()):
-		var fresh_cards: Array[Node] = _grid.get_children()
-		var fresh_rows: Array[Node] = _rows.get_children()
-		for k: int in fresh_cards.size():
-			_patch(old_cards[k], fresh_cards[k])
-		for k: int in fresh_rows.size():
-			_patch(old_rows[k], fresh_rows[k])
-		was = _signature(new_nodes)  # (now the old ones say the same: they stay, the new ones go)
-	if _signature(new_nodes) == was and not was.is_empty():
-		# polish-01 item 33 ("buttons blink on hover"): nothing changed, so the old cards stay (with their hover);
-		# swapping in new ones every half second dropped the hover look under a still mouse
-		for n: Node in new_nodes:
-			n.get_parent().remove_child(n)
+	_grid = shown_grid
+	_rows = shown_rows
+	var old_cards: Array[Node] = shown_grid.get_children()
+	var old_rows: Array[Node] = shown_rows.get_children()
+	var new_cards: Array[Node] = fresh_grid.get_children()
+	var new_rows: Array[Node] = fresh_rows.get_children()
+	var was: String = _signature(old_cards + old_rows)
+	var now: String = _signature(new_cards + new_rows)
+	var first: bool = old_cards.is_empty() and old_rows.is_empty()
+	if not first and now == was:
+		pass  # (nothing changed: the ones on screen stay as they are)
+	elif not first and _same_shape(old_cards, new_cards) and _same_shape(old_rows, new_rows):
+		# (only what they say changed: the ones on screen take it in place, their hover and a click under way kept)
+		for k: int in new_cards.size():
+			_patch(old_cards[k], new_cards[k])
+		for k: int in new_rows.size():
+			_patch(old_rows[k], new_rows[k])
+	else:  # (the window's make-up changed: the new ones go on screen, the place in the list kept)
+		var at: int = _scroll.scroll_vertical
+		for n: Node in old_cards + old_rows:
 			n.queue_free()
-		for n: Node in old_cards:
-			_grid.add_child(n)
-		for n: Node in old_rows:
-			_rows.add_child(n)
-		return
-	var at: int = _scroll.scroll_vertical
-	for n: Node in old_cards + old_rows:
-		n.queue_free()
-	_scroll.set_deferred(&"scroll_vertical", at)  # (a new set of cards keeps the place in the list)
-	UiStyle.recheck_hover(self)
+		for n: Node in new_cards:
+			fresh_grid.remove_child(n)
+			shown_grid.add_child(n)
+		for n: Node in new_rows:
+			fresh_rows.remove_child(n)
+			shown_rows.add_child(n)
+		_scroll.set_deferred(&"scroll_vertical", at)
+		UiStyle.recheck_hover(self)
+	fresh_grid.queue_free()
+	fresh_rows.queue_free()
 
 
 ## D424 (the owner 12 Dec: "the name input doesn't work: when I click on it, it doesn't focus"): whether a text field of
