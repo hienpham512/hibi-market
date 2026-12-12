@@ -999,21 +999,19 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		var fishing_boat: String = _id_under(_boat_nodes)
 		if not fishing_boat.is_empty():
 			return _boat_nodes[fishing_boat] as Node3D
-	if p is FarmBase and (p as FarmBase).life != null and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
-		for nodes: Dictionary in [_pet_nodes(p as FarmBase), _animal_nodes(p as FarmBase), (p as FarmBase).life.helpers]:
-			var who: String = _id_under(nodes)
-			if not who.is_empty():
-				return nodes[who] as Node3D
-		if held.is_empty():
-			var trees: Dictionary = _tree_nodes(p)
-			var tree: String = _id_under(trees)
-			if not tree.is_empty():
-				return trees[tree] as Node3D
-	if held.is_empty():
+	# (D403, the owner: "in the farm, when trees and flowers stand next to each other, it picks the wrong one": the
+	# animals, pets, helpers and free trees are no longer checked first by their boxes: each is hit by its own shape,
+	# and the one nearest the camera along the mouse's ray wins against the fields, plants and buildings too)
+	var near: Dictionary = _farm_nearest(p)
+	var near_node: Node3D = near.get("node") as Node3D
+	var near_d: float = float(near.get("d", INF))
+	if held.is_empty() and near_node == null:
 		var board: Array = _board_under(p, at)
 		if not board.is_empty():
 			return board[0] as Node3D
 	var hit: Dictionary = _object_under(p, at)  # (D209: the object itself under the mouse, not its footprint)
+	if near_node != null and (hit.is_empty() or near_d <= float(hit.d)):
+		return near_node
 	if hit.is_empty():
 		return null
 	if hit.type == "piece":
@@ -1031,6 +1029,28 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			return p.piece_nodes[int(hit.index)]  # (the land office, the guard post, the pharmacy)
 		return null
 	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
+
+
+## D403: the farm's pet, helper, animal or free tree nearest the camera under the mouse (each by its own shape), as
+## {kind: "pet" / "helper" / "animal" / "tree", id, node, d (along the ray)}; {} for none. Hover and click both ask it,
+## then compare it with _object_under's distance: the nearer wins.
+func _farm_nearest(p: PlaceBase) -> Dictionary:
+	if not (p is FarmBase) or (p as FarmBase).life == null or not (held.is_empty() or held.begins_with("feed:") or held == "basket"):
+		return {}
+	var f := p as FarmBase
+	var groups: Array = [["pet", _pet_nodes(f)], ["animal", _animal_nodes(f)]]
+	if held.is_empty():
+		groups += [["helper", f.life.helpers], ["tree", _tree_nodes(p)]]
+	var best: Dictionary = {}
+	var best_d: float = INF
+	for g: Array in groups:
+		var nodes: Dictionary = g[1]
+		for id: Variant in nodes:
+			var d: float = _body_hit(nodes[id] as Node3D)
+			if d < best_d:
+				best_d = d
+				best = {"kind": g[0], "id": String(id), "node": nodes[id], "d": d}
+	return best
 
 
 ## D209 (the owner: "hovering should be detected by the object, not the footprint"): the building or field whose own
@@ -1052,7 +1072,7 @@ func _object_under(p: PlaceBase, at: Vector2) -> Dictionary:
 		var d: float = _ray_hits(node, from, dir)
 		if d < best_d:
 			best_d = d
-			best = {"type": "building", "slot": slot}
+			best = {"type": "building", "slot": slot, "d": d}
 	for i: int in p.layout.pieces.size():
 		var piece: PlacePiece = p.layout.pieces[i]
 		if piece.removed or i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
@@ -1060,7 +1080,7 @@ func _object_under(p: PlaceBase, at: Vector2) -> Dictionary:
 		var d: float = _ray_hits(p.piece_nodes[i], from, dir)
 		if d < best_d:
 			best_d = d
-			best = {"type": "piece", "index": i, "piece": piece}
+			best = {"type": "piece", "index": i, "piece": piece, "d": d}
 	return best
 
 
@@ -1322,28 +1342,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if farm_here != null and held.is_empty() and not board_hit.is_empty():
 		open_land_board(farm_here, String(board_hit[1]) == "paddy")
 		return
-	if farm_here != null and farm_here.life != null and point != Vector3.INF and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
-		var pet_id: String = _id_under(_pet_nodes(farm_here))  # (by the animal itself, not the ground round it)
-		if not pet_id.is_empty():
-			hud.bubble.close()
-			_pet(farm_here, pet_id)
-			return
-		var helper_id: String = _id_under(farm_here.life.helpers) if held.is_empty() else ""
-		if not helper_id.is_empty():  # (polish-02 #30: a hired helper's card)
-			hud.bubble.close()
-			open_helper_info(helper_id)
-			return
-		var a_key: String = _id_under(_animal_nodes(farm_here))
-		if not a_key.is_empty():  # (an animal: fed, collected, or how long it has left: D97)
-			hud.bubble.close()
-			click_animal(p, a_key.get_slice(":", 0), int(a_key.get_slice(":", 1)))
-			return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
-	if p is FarmBase and point != Vector3.INF:  # (trees on free ground, D129: tap one; plant a sapling in hand on grass)
-		var tree_key: String = _id_under(_tree_nodes(p))
-		if not tree_key.is_empty():
-			open_free_tree(p, tree_key)
-			return
+	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
+	var near: Dictionary = _farm_nearest(p) if farm_here != null and point != Vector3.INF else {}
+	if not near.is_empty() and (hit.is_empty() or float(near.d) <= float(hit.get("d", INF))):
+		match String(near.kind):
+			"pet":
+				hud.bubble.close()
+				_pet(farm_here, String(near.id))
+			"helper":  # (polish-02 #30: a hired helper's card)
+				hud.bubble.close()
+				open_helper_info(String(near.id))
+			"animal":  # (an animal: fed, collected, or how long it has left: D97)
+				hud.bubble.close()
+				click_animal(p, String(near.id).get_slice(":", 0), int(String(near.id).get_slice(":", 1)))
+			"tree":  # (trees on free ground, D129: tap one)
+				open_free_tree(p, String(near.id))
+		return
+	if p is FarmBase and point != Vector3.INF:  # (plant a sapling in hand on grass)
 		if held.begins_with("sapling:") and (hit.is_empty() or String(hit.get("type", "")) == "ground"):
 			hud.bubble.close()
 			_plant_free(p, point)
@@ -9218,8 +9234,12 @@ func _body_hit(node: Node3D) -> float:
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam == null or node == null or not is_instance_valid(node) or not node.is_visible_in_tree() or _pick_screen.x < 0.0:
 		return INF
-	var from: Vector3 = cam.project_ray_origin(_pick_screen)
-	var dir: Vector3 = cam.project_ray_normal(_pick_screen)
+	return shape_hit(node, cam.project_ray_origin(_pick_screen), cam.project_ray_normal(_pick_screen))
+
+
+## D403: how far along the ray it meets the node's own shape (its meshes' triangles; an animated body's box), INF if
+## it misses. Flat shades and discs on the ground don't count.
+static func shape_hit(node: Node3D, from: Vector3, dir: Vector3) -> float:
 	var best: float = INF
 	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
 		var mi := m as MeshInstance3D
@@ -9230,8 +9250,20 @@ func _body_hit(node: Node3D) -> float:
 			continue  # (a flat shade or disc on the ground)
 		var box: AABB = mi.global_transform * local
 		var hit: Variant = box.intersects_ray(from, dir)
-		if hit != null:
+		if hit == null:
+			continue
+		if mi.skin != null:  # (an animated body: its triangles move; its box)
 			best = minf(best, from.distance_to(hit as Vector3))
+			continue
+		var tri: TriangleMesh = mi.get_meta(&"tri") if mi.has_meta(&"tri") else null  # (D403: its own shape, not its box)
+		if tri == null:
+			tri = mi.mesh.generate_triangle_mesh()
+			mi.set_meta(&"tri", tri)
+		var gt: Transform3D = mi.global_transform
+		var inv: Transform3D = gt.affine_inverse()
+		var th: Dictionary = tri.intersect_ray(inv * from, (inv.basis * dir).normalized())
+		if not th.is_empty():
+			best = minf(best, from.distance_to(gt * (th["position"] as Vector3)))
 	return best
 
 

@@ -5609,3 +5609,12 @@ and "the crop keeper buys the seeds himself when they run out, as long as the pl
   cover), "-N" floated over the field, then it plants on its next turn.
 Tests: test_npc_pace_helpers.gd; test_characters' walk pace × pace. 385 pass (+ the known placeholder budget); smoke
 play no errors.
+
+## D403 — Hover and click pick what is nearest under the mouse, by its shape (12 Dec 2026)
+The owner: "fix the hovering: in the farm, when trees and flowers are next to each other, it detects the wrong one".
+Two causes: the farm's pets, animals, helpers and free trees were checked first (whichever was hit won over a flower
+or a field in front of it), and they were hit by their boxes (a crown's box covers the flowers round its foot).
+Now `_farm_nearest` finds the nearest of them by its own shape (`GamePlay.shape_hit`: the meshes' triangles; an
+animated body its box) and hover and click both compare it with `_object_under`'s distance: the nearer wins. Hover
+and click ask the same thing, so a click opens what is highlighted.
+Tests: test_hover_shape.gd; 386 pass (+ the known placeholder budget); build probe 0 fails; smoke play no errors.
