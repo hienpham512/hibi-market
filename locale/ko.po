@@ -3819,6 +3819,9 @@ msgstr "주문 교체"
 msgid "Order filled!"
 msgstr "주문 완료!"
 
+msgid "Order keeper"
+msgstr "주문 담당"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."
 

@@ -3819,6 +3819,9 @@ msgstr "Смена заказов"
 msgid "Order filled!"
 msgstr "Заказ выполнен!"
 
+msgid "Order keeper"
+msgstr "Заказчик-помощник"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Заказ принят: %s. Выполните, пока не кончилось кольцо."
 

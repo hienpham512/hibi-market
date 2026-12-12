@@ -3819,6 +3819,9 @@ msgstr "Đổi đơn hàng"
 msgid "Order filled!"
 msgstr "Đã giao đơn!"
 
+msgid "Order keeper"
+msgstr "Người lo đơn hàng"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
 

@@ -3819,6 +3819,9 @@ msgstr "Auftragstausch"
 msgid "Order filled!"
 msgstr "Auftrag erfüllt!"
 
+msgid "Order keeper"
+msgstr "Auftragshelfer"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Bestellung von %s angenommen. Liefere sie, bevor der Ring abläuft."
 

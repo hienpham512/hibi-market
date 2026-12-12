@@ -3819,6 +3819,9 @@ msgstr "注文の交換"
 msgid "Order filled!"
 msgstr "注文完了！"
 
+msgid "Order keeper"
+msgstr "注文係"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "%sの注文を受けました。輪がなくなる前に届けましょう。"
 

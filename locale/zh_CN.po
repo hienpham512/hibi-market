@@ -3819,6 +3819,9 @@ msgstr "更换订单"
 msgid "Order filled!"
 msgstr "订单完成！"
 
+msgid "Order keeper"
+msgstr "订单管理员"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "已接下%s的订单。在圆环走完前交付吧。"
 

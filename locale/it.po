@@ -3819,6 +3819,9 @@ msgstr "Cambi di ordine"
 msgid "Order filled!"
 msgstr "Ordine completato!"
 
+msgid "Order keeper"
+msgstr "Addetto agli ordini"
+
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Ordine di %s accettato. Consegnalo prima che finisca l'anello."
 

@@ -2806,9 +2806,10 @@ const STAFF_MAX_LEVEL: int = 5
 ## Polish-03 #22 (the owner: "three farm staff roles: crop keeper (crops and rice plots), animal keeper (all pens and
 ## fish ponds), orchard keeper (trees, bushes, flowers, bamboo, including the care actions). Staff do order items
 ## first; more staff in a role makes that role faster"): a farm helper's job is one of the three roles.
-## D407 (the owner 12 Dec): two more: "errands" (a delivery helper: delivers the orders whose goods are ready) and
-## "factories" (a factory keeper: keeps every farm factory going).
-const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard", "factories", "errands"]
+## D407 (the owner 12 Dec): "factories" (a factory keeper: keeps every farm factory going). D419: "orders" (an order
+## keeper: grows, makes, buys seeds for the player's taken orders and delivers them) replaces the delivery job
+## ("errands": a farm helper on it from before works as an order keeper).
+const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard", "factories", "orders"]
 ## (an older save's helper on another job keeps it until it is changed: its work still runs)
 const OLD_HELPER_JOBS: Array[String] = ["gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster", "workshop:tofu_press",
 	"workshop:smokehouse"]

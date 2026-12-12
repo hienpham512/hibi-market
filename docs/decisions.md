@@ -5776,3 +5776,16 @@ quit or closed".
   The market sells, and the staff work, only while the game runs (D405). Crops, trees, animals and factory batches
   still finish by their real-time timers while it is closed (architecture rule 5); to be confirmed with the owner.
 Tests 399 pass (+ the known placeholder budget); smoke play no errors.
+
+## D419 — An order keeper prepares and delivers the orders; the other helpers no longer put orders first (12 Dec 2026)
+The owner: "remove the priority for orders and the helper that delivers orders; add a helper who prepares the orders
+and delivers them: plants, makes goods, buys seeds, does everything to make the orders and deliver them".
+- The orders' shares are gone: the crop keeper sows the factories' ingredients (else the plot's last crop), the factory
+  keepers make the market's goods, the animal and orchard keepers no longer sort by the orders.
+- The delivery job is gone; the farm helpers' "Order keeper" ("orders"; a helper on the old job works as one) does one
+  thing a turn: an order whose goods are all stored is delivered (ending soonest first); else what the orders lack is
+  made: a good at its farm factory (its batch collected first; its ingredients made or grown in turn, three steps down
+  at most), an animal's good collected (the pen fed), a crop or fruit grown (`_grow_for`: seeds bought if out and the
+  coins allow). Geta (the tsukumogami errand runner) keeps his job.
+- Probe tools/smoke/order_keeper_probe.gd on a copy of the owner's save: an order for 4 more mochi and 6 more daikon
+  (2 rice stored) made and delivered in 163 s. Tests 399 pass (+ the known placeholder budget).
