@@ -17,4 +17,4 @@ keeper = &"s02_momo"
 icon = "town_sweets_store"
 limit = 0
 emblem = "菓"
-stock_each = PackedInt32Array(5, 8, 12, 16)
+stock_each = PackedInt32Array(3, 5, 7, 9)

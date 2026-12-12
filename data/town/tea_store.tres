@@ -17,4 +17,4 @@ keeper = &"s03_shizu"
 icon = "town_tea_store"
 limit = 0
 emblem = "茶"
-stock_each = PackedInt32Array(6, 10, 14, 20)
+stock_each = PackedInt32Array(4, 6, 8, 10)

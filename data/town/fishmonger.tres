@@ -17,4 +17,4 @@ keeper = &"s06_masa"
 icon = "town_fishmonger"
 limit = 0
 emblem = "魚"
-stock_each = PackedInt32Array(8, 12, 18, 24)
+stock_each = PackedInt32Array(5, 7, 10, 12)

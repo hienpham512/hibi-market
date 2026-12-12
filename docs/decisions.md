@@ -5962,3 +5962,10 @@ requests given, two board orders filled. Test test_keeper_queue.gd (cooking coun
 The owner: "the factory keeper makes one item each in the factory, to avoid making one item over and over". A recipe
 already cooking or queued in that factory waits its turn: the keeper picks another. 409 pass (+ the known placeholder
 budget); smoke play no errors.
+
+## D442 — Lower limits everywhere: vegetables 20 at most (13 Dec 2026)
+The owner: "the limit is too high: vegetables 20 at most, the other stalls and stores less", "not just the stalls:
+the restaurants and stores too". Of each good by level 1-4: vegetables 8/12/16/20, flowers 6/9/12/15, fish and tofu
+5/7/10/12, sweets 3/5/7/9, crafts 2/4/5/7, imports 2/3/4/5; restaurants' dishes: tea and dango 4/6/8/10, sushi
+3/5/7/9; any other place 6/9/12/15 (shelf) or 4/6/8/10 (menu). A food stall's ingredients: 4/6/8/10 portions' worth
+for the player (was any), 3 for a seller. Tests updated; 409 pass (+ the known placeholder budget).

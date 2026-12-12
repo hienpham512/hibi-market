@@ -106,8 +106,10 @@ const PRICE_BUY_CHANCE: Array[float] = [1.0, 0.92, 0.7]
 ## [dishes, portions of each] for restaurants. Tunable.
 ## Polish-01 item 15 (the owner: "more sell slots by default; upgrades cost more to match"): [goods on the shelf, up
 ## to how many each] by level. (Was [3, 10], [4, 20], [5, 30], [6, 40] and a menu of [2, 8]…[5, 30].)
-const SHELF_ROOM: Array = [[5, 15], [6, 25], [8, 35], [10, 50]]
-const MENU_ROOM: Array = [[4, 12], [5, 18], [6, 26], [8, 36]]
+## D442 (the owner 13 Dec: "the limit is too high: vegetables 20 at most, the other stalls and stores less"): of
+## each, 6-15 on a shelf, 4-10 on a menu, for a place without its own (TownBuildingData.stock_each).
+const SHELF_ROOM: Array = [[5, 6], [6, 9], [8, 12], [10, 15]]
+const MENU_ROOM: Array = [[4, 4], [5, 6], [6, 8], [8, 10]]
 ## The places where customers sit to eat (the town's building types).
 const RESTAURANTS: Array[String] = ["dango_cafe", "sushi", "tea_store"]
 ## A place's sales a minute when no sale has been seen yet today (the setup card's "lasts about"): a guess, tunable.
@@ -418,14 +420,21 @@ func _collect(r: BackendRequest) -> BackendResult:
 
 ## D416: an ingredient put on a food stall's shelf: the player as much as they like; a seller ("by") only up to
 ## StallKitchen.SELLER_PORTIONS portions of the dish that takes the most of it.
+## D442 (the owner 13 Dec: "lower limits, not just the stalls: the restaurants and stores too"): a food stall's
+## ingredients, by level, up to this many portions of the dish that takes the most (the player; a seller 3).
+const FOOD_PORTIONS: Array[int] = [4, 6, 8, 10]
+
+
 func _stock_ingredient(r: BackendRequest, store: String, item: ItemData, n: int, t: TownBuildingData) -> BackendResult:
 	var need: Dictionary = StallKitchen.ingredients(game, t.id)
 	if not need.has(String(item.id)):
 		return _no(&"wrong_store")
 	var shelf: Dictionary = game.stock.get(store, {})
 	n = mini(n, game.count(item.id))
+	var portions: int = FOOD_PORTIONS[clampi(int(r.payload.get("level", 1)), 1, FOOD_PORTIONS.size()) - 1]
 	if r.payload.has("by"):
-		n = mini(n, StallKitchen.SELLER_PORTIONS * int(need[String(item.id)]) - int(shelf.get(String(item.id), 0)))
+		portions = mini(portions, StallKitchen.SELLER_PORTIONS)
+	n = mini(n, portions * int(need[String(item.id)]) - int(shelf.get(String(item.id), 0)))
 	if n <= 0:
 		return _no(&"no_space_or_goods")
 	game.add_item(item.id, -n)

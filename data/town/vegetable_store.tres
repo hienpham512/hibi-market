@@ -17,4 +17,4 @@ keeper = &"s01_okane"
 icon = "town_vegetable_store"
 limit = 0
 emblem = "菜"
-stock_each = PackedInt32Array(20, 30, 45, 60)
+stock_each = PackedInt32Array(8, 12, 16, 20)

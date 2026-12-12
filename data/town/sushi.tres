@@ -17,4 +17,4 @@ keeper = &""
 icon = "town_sushi"
 limit = 0
 emblem = "鮨"
-stock_each = PackedInt32Array(6, 9, 13, 18)
+stock_each = PackedInt32Array(3, 5, 7, 9)

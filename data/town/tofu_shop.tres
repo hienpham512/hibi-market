@@ -17,4 +17,4 @@ keeper = &"s04_jiro"
 icon = "town_tofu_shop"
 limit = 0
 emblem = "豆"
-stock_each = PackedInt32Array(8, 12, 16, 22)
+stock_each = PackedInt32Array(5, 7, 10, 12)

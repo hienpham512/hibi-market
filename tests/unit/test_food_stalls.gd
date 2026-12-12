@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## D416 (the owner 12 Dec): restaurants, cafés and drink places don't cook: their shelf holds the ingredients and a
-## customer's dish is made when it is bought. The player loads as much as they like; a seller only a few portions.
+## customer's dish is made when it is bought. The player loads a few portions by level (D442); a seller only 3.
 
 var clock: FixedUtcClock
 var game: GameState
@@ -32,13 +32,14 @@ func test_ingredients_in_dishes_out() -> void:
 	game.add_item(&"soy_sauce", 40)
 	assert_eq(_ask(&"stock", {"store": "p1", "item": "rice", "count": 5}).error, &"wrong_store", "not one of its ingredients")
 	var r: BackendResult = _ask(&"stock", {"store": "p1", "item": "noodle_dough", "count": 30})
-	assert_true(r.accepted and int(game.stock.p1.noodle_dough) == 30, "the player loads as much as they like (30)")
+	var cap: int = MarketRules.FOOD_PORTIONS[0] * int(StallKitchen.ingredients(game, &"noodle").get("noodle_dough", 1))
+	assert_true(r.accepted and int(game.stock.p1.noodle_dough) == cap, "the player loads up to level 1's portions (D442)")
 	var s: BackendResult = _ask(&"stock", {"store": "p1", "item": "soy_sauce", "count": 40, "by": "s05_ryo"})
 	assert_eq(int(game.stock.p1.soy_sauce), StallKitchen.SELLER_PORTIONS * 1, "a seller: a few portions' worth only")
 	var coins: int = game.coins
 	var sale: BackendResult = _ask(&"sell", {"store": "p1", "item": "udon"})
 	assert_true(sale.accepted and String(sale.data.item) == "udon", "an udon made and sold")
-	assert_eq(int(game.stock.p1.noodle_dough), 29, "its dough used")
+	assert_eq(int(game.stock.p1.noodle_dough), cap - 1, "its dough used")
 	assert_eq(int(game.stock.p1.soy_sauce), StallKitchen.SELLER_PORTIONS - 1, "its soy sauce used")
 	assert_true(game.coins > coins, "paid the dish's price")
 	for k: int in 5:

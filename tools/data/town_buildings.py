@@ -65,11 +65,18 @@ EMBLEMS = {"imported_goods": "舶", "vegetable_store": "菜", "sweets_store": "�
            "gyoza": "餃", "okonomiyaki": "お好", "tempura": "天", "kakigori": "氷"}
 
 ## D436 (the owner 13 Dec: "every stall a limit by level so it doesn't take everything from the farm; vegetables high,
-## goods that take longer to make low"): the most of each good on its shelf (or each dish on its menu), levels 1-4.
-STOCK_EACH = {"vegetable_store": [20, 30, 45, 60], "flowers": [12, 18, 26, 35], "fishmonger": [8, 12, 18, 24],
-              "tofu_shop": [8, 12, 16, 22], "sweets_store": [5, 8, 12, 16], "taiyaki_stall": [5, 8, 12, 16],
-              "goods_store": [4, 6, 9, 12], "imported_goods": [3, 5, 7, 10], "tea_store": [6, 10, 14, 20],
-              "dango_cafe": [6, 10, 14, 20], "sushi": [6, 9, 13, 18]}
+## goods that take longer to make low"; D442: "too high: vegetables 20 at most, the others less"): the most of each good on its shelf (or each dish on its menu), levels 1-4.
+STOCK_EACH = {"vegetable_store": [8, 12, 16, 20],
+              "flowers": [6, 9, 12, 15],
+              "fishmonger": [5, 7, 10, 12],
+              "tofu_shop": [5, 7, 10, 12],
+              "sweets_store": [3, 5, 7, 9],
+              "taiyaki_stall": [3, 5, 7, 9],
+              "goods_store": [2, 4, 5, 7],
+              "imported_goods": [2, 3, 4, 5],
+              "tea_store": [4, 6, 8, 10],
+              "dango_cafe": [4, 6, 8, 10],
+              "sushi": [3, 5, 7, 9]}
 
 
 def main():
