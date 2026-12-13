@@ -11,6 +11,7 @@ extends Control
 ## (`learn_pressed`); the rules decide. A view only.
 
 signal learn_pressed(id: String)
+signal unlearn_pressed(id: String)  # (D484: a right-click takes a point back)
 
 const NODE: float = 46.0
 const GOLD: Color = Color(1.0, 0.8, 0.42)
@@ -21,7 +22,7 @@ const NODE_GAP: float = 74.0         # (the arc between two columns of a sector,
 ## The view's size: the window's room for it (the UI is laid out at the base size: 960 x 540), within these.
 const VIEW_MAX: Vector2 = Vector2(900, 560)
 const VIEW_MIN: Vector2 = Vector2(300, 200)
-const ZOOM_LIMITS: Vector2 = Vector2(0.45, 1.6)
+const ZOOM_LIMITS: Vector2 = Vector2(0.3, 2.0)  # (D484: further out to see it whole, closer in to read)
 ## Each branch's soft colour, in SKILL_BRANCHES' order (farming, orchard, animals, market, crafting, gathering).
 const BRANCH_COLOURS: Array[Color] = [Color("8fd17a"), Color("f2a5c8"), Color("f4c35e"), Color("f08a6a"), Color("7ab8f0"), Color("c9a27a")]
 
@@ -64,6 +65,11 @@ func _ready() -> void:
 		b.position = centre(s) - Vector2(NODE, NODE) / 2.0
 		var id: String = String(s.id)
 		b.pressed.connect(func() -> void: learn_pressed.emit(id))
+		b.gui_input.connect(func(e: InputEvent) -> void:
+			var rb := e as InputEventMouseButton
+			if rb != null and rb.pressed and rb.button_index == MOUSE_BUTTON_RIGHT:
+				b.accept_event()
+				unlearn_pressed.emit(id))
 		b.mouse_entered.connect(func() -> void: _show_card(s))
 		b.mouse_exited.connect(_hide_card)
 		_canvas.add_child(b)
@@ -128,6 +134,14 @@ func _place_card(at: Vector2) -> void:
 	at.x = clampf(at.x, 6.0, size.x - _card.size.x - 6.0)
 	at.y = clampf(at.y, 6.0, size.y - _card.size.y - 6.0)
 	_card.position = at
+
+
+## D484: zoom in or out a step about the middle (the screen's + and − buttons, the keys).
+func zoom_step(steps: int) -> void:
+	var before: float = zoom
+	zoom = clampf(zoom * pow(1.2, steps), ZOOM_LIMITS.x, ZOOM_LIMITS.y)
+	pan *= zoom / before
+	_place_canvas()
 
 
 func _gui_input(event: InputEvent) -> void:

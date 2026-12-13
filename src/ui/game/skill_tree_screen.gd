@@ -37,6 +37,21 @@ func _ready() -> void:
 	_title = UiStyle.title(title_text, 16)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_title)
+	# D484 (the owner: "the skill tree can be zoomed in and out; right-click takes the point back"): − and + beside the
+	# wheel, and how to use the tree in one line
+	var how: Label = UiStyle.label(tr("Click: learn · Right-click: take back · Drag: move · Wheel: zoom"), 9, Color(UiPanel.TEXT, 0.65))
+	how.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(how)
+	for step: int in [-1, 1]:
+		var zb: Button = UiStyle.button("−" if step < 0 else "+", 14)
+		zb.custom_minimum_size = Vector2(32, 30)
+		zb.focus_mode = Control.FOCUS_NONE
+		zb.tooltip_text = tr("Zoom out") if step < 0 else tr("Zoom in")
+		var s: int = step
+		zb.pressed.connect(func() -> void:
+			if _view != null:
+				_view.zoom_step(s))
+		top.add_child(zb)
 	var x: Button = UiStyle.close_button()
 	x.pressed.connect(close)
 	top.add_child(x)
@@ -80,3 +95,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		close()
+	elif key != null and key.pressed and _view != null and key.keycode in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD, KEY_MINUS, KEY_KP_SUBTRACT]:
+		get_viewport().set_input_as_handled()
+		_view.zoom_step(1 if key.keycode in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD] else -1)

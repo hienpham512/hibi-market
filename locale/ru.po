@@ -432,6 +432,9 @@ msgstr "Серау успокаивается козьим кормом: его 
 msgid "A sheep"
 msgstr "Овца"
 
+msgid "A skill learned after it still needs it: take that one back first."
+msgstr "Навык, изученный позже, всё ещё нуждается в нём: сначала верните тот."
+
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "Очко навыка: изучите навык в разделе «Ваш город» («Навыки»)"
 
@@ -1259,6 +1262,9 @@ msgstr "Щёлкните где хотите, затем заполните по
 
 msgid "Click where you want it: it stands on its own, no lot needed."
 msgstr "Щёлкните где хотите: участок не нужен."
+
+msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
+msgstr "Клик: изучить · ПКМ: вернуть · Перетаскивание: двигать · Колесо: масштаб"
 
 msgid "Close"
 msgstr "Закрыть"
@@ -6231,6 +6237,12 @@ msgstr "Дзасики-вараси"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Дзасики-варасия приносит удачу лавкам, которые ей нравятся. Уже три ночи она заглядывает в вашу."
 
+msgid "Zoom in"
+msgstr "Приблизить"
+
+msgid "Zoom out"
+msgstr "Отдалить"
+
 msgid "a food stall"
 msgstr "лавке с едой"
 
@@ -6365,6 +6377,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"
+
+msgid "−"
+msgstr "−"
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭, если всё продастся"

@@ -432,6 +432,9 @@ msgstr "カモシカはヤギのえさで落ち着きます：飼料小屋で作
 msgid "A sheep"
 msgstr "ヒツジを1頭"
 
+msgid "A skill learned after it still needs it: take that one back first."
+msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"
+
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "スキルポイント：町（スキル）で覚えましょう"
 
@@ -1259,6 +1262,9 @@ msgstr "好きな場所をクリックして、棚に品物を並べます。"
 
 msgid "Click where you want it: it stands on its own, no lot needed."
 msgstr "好きな場所をクリック：区画はいりません。"
+
+msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
+msgstr "クリック：覚える・右クリック：戻す・ドラッグ：移動・ホイール：ズーム"
 
 msgid "Close"
 msgstr "閉じる"
@@ -6231,6 +6237,12 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子は気に入ったお店に福を運びます。もう三晩、あなたのお店をのぞいています。"
 
+msgid "Zoom in"
+msgstr "ズームイン"
+
+msgid "Zoom out"
+msgstr "ズームアウト"
+
 msgid "a food stall"
 msgstr "食べ物の屋台"
 
@@ -6365,6 +6377,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔時"
+
+msgid "−"
+msgstr "−"
 
 msgid "≈ %d銭 if all sells"
 msgstr "全部売れたら約%d銭"

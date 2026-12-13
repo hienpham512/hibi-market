@@ -5666,6 +5666,8 @@ var _window: CatalogWindow = null
 
 
 func open_window(w: CatalogWindow) -> void:
+	if not w.info_for.is_valid():  # (D483, the owner: "in the farm, clicking an item in a window should show its details,
+		w.info_for = open_info     # like in the market": every window's goods, seeds, tools and decorations get their "i")
 	var parent: CatalogWindow = null
 	if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() and _window.visible \
 			and _window.title != w.title and _from_inside(_window):
@@ -6485,17 +6487,19 @@ func _show_rest_tags() -> void:
 		if tag == null:
 			tag = Label3D.new()
 			tag.name = "RestTag"
+			# (D485, the owner: "the resting text is too big and keeps its size when zoomed out": a small word of the
+			# world like the name plates, shrinking with the distance; under the plate, quieter)
 			tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			tag.no_depth_test = true
-			tag.fixed_size = true
-			tag.pixel_size = 0.0011
-			tag.font = UiStyle.TITLE_FONT
-			tag.font_size = 30
-			tag.outline_size = 10
-			tag.modulate = Color("ffe2b0")
-			tag.outline_modulate = Color(0.08, 0.06, 0.12, 0.9)
+			tag.fixed_size = false
+			tag.pixel_size = 0.0022
+			tag.font = UiStyle.BODY_FONT
+			tag.font_size = 28
+			tag.outline_size = 8
+			tag.modulate = Color(1.0, 0.89, 0.7, 0.92)
+			tag.outline_modulate = Color(0.08, 0.06, 0.12, 0.85)
 			var plate := c.get_node_or_null(^"RarityPlate") as Node3D
-			tag.position = (plate.position if plate != null else Vector3(0, 1.4, 0)) + Vector3(0, 0.32, 0)
+			tag.position = (plate.position if plate != null else Vector3(0, 1.4, 0)) + Vector3(0, 0.2, 0)
 			c.add_child(tag)
 		tag.visible = true
 		tag.text = "%s · %d:%02d" % [tr("Resting"), left / 60, left % 60]
@@ -10790,6 +10794,14 @@ func _fill_skill_tree(view: SkillTreeView) -> void:
 			_sound(&"chime")
 			if is_instance_valid(_skill_screen):
 				_skill_screen.refresh(_skills_title()))
+	view.unlearn_pressed.connect(func(id: String) -> void:  # (D484)
+		var r: BackendResult = await ask(&"unlearn_skill", {"id": id})
+		if r.accepted:
+			_sound(&"pop")
+			if is_instance_valid(_skill_screen):
+				_skill_screen.refresh(_skills_title())
+		elif r.error == &"needed_by_others":
+			hud.toast(tr("A skill learned after it still needs it: take that one back first.")))
 
 
 var _skill_zoom: float = 0.62

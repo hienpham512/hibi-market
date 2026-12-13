@@ -136,6 +136,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"fit_shelves", Callable(self, "_fit_shelves"))  # (D468)
 	backend.register(&"rename_place", Callable(self, "_rename_place"))  # (D468)
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
+	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
@@ -2064,6 +2065,40 @@ func _learn_skill(r: BackendRequest) -> BackendResult:
 		return _no(why)
 	game.skills.append(String(s.id))
 	game.record(&"skill")
+	game.notify()
+	return _ok()
+
+
+## D484 (the owner: "right-click takes the point back"): unlearn_skill {id}: one rank of a skill given back (its
+## point free again), unless a skill learned after it still needs it (it was the one before it, or its branch's points).
+func _unlearn_skill(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	var s: SkillData = skill(id)
+	if s == null:
+		return _no(&"bad_request")
+	var at: int = game.skills.rfind(id)
+	if at < 0:
+		return _no(&"not_learned")
+	var after: Array = game.skills.duplicate()
+	after.remove_at(at)
+	var ok: bool = true  # (the tree as it would be: every skill still learned must still stand)
+	var seen: Dictionary = {}
+	for k: Variant in after:
+		if seen.has(String(k)):
+			continue
+		seen[String(k)] = true
+		var other: SkillData = skill(String(k))
+		if other == null:
+			continue
+		if not other.requires_any.is_empty() and not other.requires_any.any(func(q: StringName) -> bool: return after.has(String(q))):
+			ok = false
+		else:
+			var in_branch: int = after.filter(func(q: Variant) -> bool: return String(q).begins_with(String(other.branch) + "_")).size()
+			if in_branch - after.count(String(other.id)) < other.branch_points:
+				ok = false
+	if not ok:
+		return _no(&"needed_by_others")
+	game.skills = after
 	game.notify()
 	return _ok()
 

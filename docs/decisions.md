@@ -6284,3 +6284,20 @@ Decorations, Sell. Shot hud_1600x900_storehouse.png.
 The owner: "in build mode, the Owned section should have filters". BuildShop.open_place's Owned tab starts with a row
 of chips: All, and each of the shop's sections the player owns something from (paths, bridges, stalls, decorations…);
 the choice is kept while the window is open. The market's and the farm's build modes both.
+
+## D483 — Every window's items have their details (13 Dec 2026)
+The owner: "in the farm, clicking an item in a window should show its details, like in the market". GamePlay.open_window
+gives every CatalogWindow `info_for = open_info` unless it set its own: every good, seed, farm item and decoration
+card has its "i" (the same details card as the market's).
+
+## D484 — The skill tree: zoom buttons, right-click takes a point back (13 Dec 2026)
+The owner: "the skill tree can be zoomed in and out; right-click to take the point back". The full-screen tree has −
+and + beside the wheel (and the + / − keys), a wider zoom (0.3 to 2.0), and a line saying how to use it. A right-click
+on a skill asks unlearn_skill {id}: one rank given back, its point free again; refused (needed_by_others, said in a
+toast) while a skill learned after it still needs it (the one before it, or its branch's points). Test
+test_skill_unlearn.gd.
+
+## D485 — The resting tag sized like the name plates (13 Dec 2026)
+The owner: "the resting text doesn't respect the game's rules: too big, and the same size when zoomed out". D476's tag
+is now a small word of the world (not fixed on screen): it shrinks with the distance like the plates, a little above
+them, in the body font, quieter. Shot hud_1600x900_rest.png.

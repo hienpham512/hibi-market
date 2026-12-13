@@ -432,6 +432,9 @@ msgstr "羚羊吃了山羊饲料就会安静下来：饲料坊可以制作。"
 msgid "A sheep"
 msgstr "一只绵羊"
 
+msgid "A skill learned after it still needs it: take that one back first."
+msgstr "之后学的技能还需要它：请先退回那个。"
+
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "技能点：在你的城镇（技能）中学习"
 
@@ -1259,6 +1262,9 @@ msgstr "点击想放的位置，然后给货架上货。"
 
 msgid "Click where you want it: it stands on its own, no lot needed."
 msgstr "点击想放的位置：无需空地。"
+
+msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
+msgstr "点击：学习 · 右键：退回 · 拖动：移动 · 滚轮：缩放"
 
 msgid "Close"
 msgstr "关闭"
@@ -6231,6 +6237,12 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子会给她喜欢的店带来福气。她已经偷看你的店三个晚上了。"
 
+msgid "Zoom in"
+msgstr "放大"
+
+msgid "Zoom out"
+msgstr "缩小"
+
 msgid "a food stall"
 msgstr "小吃摊"
 
@@ -6365,6 +6377,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"
+
+msgid "−"
+msgstr "−"
 
 msgid "≈ %d銭 if all sells"
 msgstr "全卖完约 %d銭"

@@ -432,6 +432,9 @@ msgstr "Un serow si calma con il mangime per capre: lo fa il mulino del mangime.
 msgid "A sheep"
 msgstr "Una pecora"
 
+msgid "A skill learned after it still needs it: take that one back first."
+msgstr "Un'abilità imparata dopo ne ha ancora bisogno: riprendi prima quella."
+
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "Un punto abilità: imparane una in La tua città (Abilità)"
 
@@ -1259,6 +1262,9 @@ msgstr "Clicca dove vuoi, poi riempi i suoi scaffali."
 
 msgid "Click where you want it: it stands on its own, no lot needed."
 msgstr "Clicca dove vuoi: non serve un lotto."
+
+msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
+msgstr "Clic: impara · Clic destro: riprendi · Trascina: muovi · Rotellina: zoom"
 
 msgid "Close"
 msgstr "Chiudi"
@@ -6231,6 +6237,12 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi porta fortuna ai negozi che le piacciono. Da tre notti sbircia il tuo."
 
+msgid "Zoom in"
+msgstr "Ingrandisci"
+
+msgid "Zoom out"
+msgstr "Rimpicciolisci"
+
 msgid "a food stall"
 msgstr "una bancarella di cibo"
 
@@ -6365,6 +6377,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"
+
+msgid "−"
+msgstr "−"
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭 se si vende tutto"
