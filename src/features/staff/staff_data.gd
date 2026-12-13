@@ -26,3 +26,6 @@ enum Role { SELLER, HELPER, TSUKUMOGAMI }
 ## D527 (the owner: "the human staff work only by day; at night the spirit helpers, on the farm and the market both"):
 ## when they work: "day" (5:00–19:00), "night" (19:00–5:00) or "all" (the tsukumogami).
 @export var shift: String = "day"
+## D554 (the owner: "Chōchin at x1: it is big already"): how big they are drawn on the farm and at the counter; 0: their
+## shift's size (the night's tsukumo 2.5x, FarmLife.NIGHT_SCALE; the day's 1x).
+@export var size: float = 0.0

@@ -8835,9 +8835,9 @@ func _show_sellers(market: MarketBase) -> void:
 		c.shown = MarketCharacter.Shown.DAY if sd != null and sd.shift == "day" else (MarketCharacter.Shown.NIGHT if sd != null and sd.shift == "night" else MarketCharacter.Shown.ALWAYS)
 		if sd != null and sd.shift == "night":  # (D531: the night's tsukumo float at their counter, 2.5x)
 			c.float_height = FarmLife.NIGHT_FLOAT
-			c.model_scale = FarmLife.NIGHT_SCALE  # (D538: the model itself: the node's scale is the world's)
+			c.model_scale = FarmLife.size_of(sd)  # (D538: the model itself: the node's scale is the world's; D554 their own size)
 			c.spirit_motion = true
-		var tall_k: float = FarmLife.NIGHT_SCALE if sd != null and sd.shift == "night" else 1.0
+		var tall_k: float = FarmLife.size_of(sd)
 		c.shadow_size = 0.42 * data.height_m * tall_k
 		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)

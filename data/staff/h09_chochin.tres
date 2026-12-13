@@ -13,6 +13,7 @@ hire_cost = 450
 start_level = 1
 special = "house_luck"
 shift = "night"
+size = 1.0
 wage = 12
 unlock_level = 5
 description = "A paper lantern who calls the night's spirits to the stall."

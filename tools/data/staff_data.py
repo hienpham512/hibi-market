@@ -76,7 +76,7 @@ favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 start_level = {start_level(role, hire)}
 special = "{SPECIAL.get(sid, "")}"
-shift = "{'night' if sid.startswith('h') else 'day'}"
+shift = "{'night' if sid.startswith('h') else 'day'}"{chr(10) + 'size = 1.0' if sid == 'h09_chochin' else ''}
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

@@ -6900,3 +6900,8 @@ morning and night follow once the owner likes this one.
   assets/audio/sfx/night/ (generate_music.py night: three crickets, three frogs), on every place.
 - The effects (D553): Rural Morning is C major (C D E G A): the coin on E and G, the harvest pon on C, the upgrade's koto
   run C–D–E–G–A and its bell on C, the fanfare's flute G–A–C, the bell, click and rin on G, the legendary gong on C.
+
+## D554 — Chōchin at 1x (14 Dec 2026)
+The owner: "reduce Chōchin to x1: it is big already". StaffData.size (0: the shift's size, the night's tsukumo 2.5x;
+FarmLife.size_of): Chōchin's is 1.0 (data/staff/h09_chochin.tres, tools/data/staff_data.py); its shadow and name tag
+follow. The other night helpers stay 2.5x.
