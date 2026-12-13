@@ -32,6 +32,20 @@ func _open(name: String) -> void:
 		"town": p.open_town()
 		"farm_store": p.open_farm_store()
 		"temple": p.open_temple()  # (D517: wishes)
+		"keeper":  # (D519: the order keeper's card: rushing allowed, a typed amount a day)
+			var who: String = ""
+			for id in pl.game.staff:
+				if String(pl.game.staff[id].get("job", "")) == "orders":
+					who = String(id)
+			if who.is_empty():
+				for id in pl.game.staff:
+					var d = pl.game.staff_type(String(id))
+					if d != null and int(d.role) == 0:
+						who = String(id)
+						pl.game.staff[id]["job"] = "orders"
+						break
+			pl.game.staff[who]["rush"] = true
+			p.open_helper_info(who)
 		"farm_store_trees": p.open_farm_store(1)
 		"farm_store_decor": p.open_farm_store(4)
 		"info_tree": p.open_info("tree_peach_tree")

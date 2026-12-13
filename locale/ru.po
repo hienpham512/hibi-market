@@ -1335,6 +1335,9 @@ msgstr "Кошелёк"
 msgid "Coins"
 msgstr "Монеты"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "Сколько монет в день хранитель заказов может тратить на ускорение"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Монеты приходят сами; некоторые покупатели что-то просят: нажмите на них, чтобы отдать."
 
@@ -6566,6 +6569,9 @@ msgstr "Приблизить"
 
 msgid "Zoom out"
 msgstr "Отдалить"
+
+msgid "a day"
+msgstr "в день"
 
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"

@@ -1335,6 +1335,9 @@ msgstr "동전 주머니"
 msgid "Coins"
 msgstr "동전"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "주문 담당이 하루에 재촉에 쓸 수 있는 돈"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "돈은 저절로 들어와요. 무언가를 부탁하는 손님도 있어요: 탭해서 건네주세요."
 
@@ -6566,6 +6569,9 @@ msgstr "확대"
 
 msgid "Zoom out"
 msgstr "축소"
+
+msgid "a day"
+msgstr "하루"
 
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"

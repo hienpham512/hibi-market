@@ -8126,18 +8126,33 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 			_refresh_window())
 		rush_row.add_child(allow)
 		rush_row.add_child(_plain(tr("Up to"), 10, Color(UiPanel.TEXT, 0.7)))
-		for step: int in [-100, 100]:
-			var sb: Button = UiStyle.button("−" if step < 0 else "+", 12)
-			sb.custom_minimum_size = Vector2(30, 28)
-			sb.focus_mode = Control.FOCUS_NONE
-			sb.disabled = not on
-			var k: int = step
-			sb.pressed.connect(func() -> void:
-				await ask(&"set_keeper_rush", {"who": who, "on": on, "cap": cap + k})
-				_refresh_window())
-			rush_row.add_child(sb)
-			if step < 0:
-				rush_row.add_child(Icons.amount("coin", Money.t(tr("%d銭 a day")) % cap, 20.0, UiPanel.TEXT if on else Color(UiPanel.TEXT, 0.5)))
+		# (D519, the owner: "the order keeper's rush: the player can type the amount"): coins a day, typed in
+		var amount := SpinBox.new()
+		amount.min_value = 0
+		amount.max_value = MarketRules.KEEPER_RUSH_CAP_MAX
+		amount.step = 10
+		amount.value = cap
+		amount.editable = on
+		amount.select_all_on_focus = true
+		amount.custom_minimum_size = Vector2(110, 30)
+		amount.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		amount.tooltip_text = tr("Coins a day the order keeper may spend on rushing")
+		var sending: Array = [false]
+		var send := func(v: float) -> void:
+			if sending[0] or int(v) == cap:
+				return
+			sending[0] = true
+			await ask(&"set_keeper_rush", {"who": who, "on": on, "cap": int(v)})
+			sending[0] = false
+			_refresh_window()
+		amount.get_line_edit().text_submitted.connect(func(_t: String) -> void:
+			amount.apply()
+			send.call(amount.value))
+		amount.get_line_edit().focus_exited.connect(func() -> void:
+			amount.apply()
+			send.call(amount.value))
+		rush_row.add_child(amount)
+		rush_row.add_child(Icons.amount("coin", tr("a day"), 20.0, UiPanel.TEXT if on else Color(UiPanel.TEXT, 0.5)))
 		var spent: int = int(s.get("rush_spent", 0)) if int(s.get("rush_day", -1)) == int(game.today.get("day", 0)) else 0
 		rush_row.add_child(_plain(tr("today %d") % spent, 10, Color(UiPanel.TEXT, 0.6)))
 		w.row(rush_row)

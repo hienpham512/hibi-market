@@ -6641,3 +6641,10 @@ The open items left after D517:
   Feed · the crop, Pet, the circling tip; ✕, Esc or a click outside closes it; made again after each action).
 - Pets' own names: click the name on the card to change it (`rename_pet`: 16 letters at most; empty gives back the
   kind's name); the name is used in tips and gift messages. Test test_catch.gd.
+
+## D519 — Wishes cost more; the order keeper's rush limit is typed in (13 Dec 2026)
+The owner: "wish prices: make it expensive; the order keeper's rush: the player can input the amount".
+- A wish costs a kokorozuke for each coin of the thing's price (was one per 8 coins), at least 5 each (WishRules:
+  PRICE_DIVISOR 1, MIN_PRICE 5): eggs 12, milk 20, iburigakko 47.
+- The order keeper's card: the − / + buttons are now a number field (0–10 000 coins a day, steps of 10; Enter or
+  leaving the field sends it: `set_keeper_rush` {cap}), "Up to [3000] a day · today N".

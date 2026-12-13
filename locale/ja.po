@@ -1335,6 +1335,9 @@ msgstr "小銭入れ"
 msgid "Coins"
 msgstr "銭"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "注文係が1日に急がせるのに使える銭"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "お金は自然に入ります。何かを頼むお客さんもいます：タップして渡しましょう。"
 
@@ -6566,6 +6569,9 @@ msgstr "ズームイン"
 
 msgid "Zoom out"
 msgstr "ズームアウト"
+
+msgid "a day"
+msgstr "1日"
 
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"

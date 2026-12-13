@@ -1335,6 +1335,9 @@ msgstr "Bourse"
 msgid "Coins"
 msgstr "Pièces"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "Pièces par jour que le gardien des commandes peut dépenser pour accélérer"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Les pièces arrivent toutes seules ; certains clients demandent un objet : touchez-les pour le donner."
 
@@ -6566,6 +6569,9 @@ msgstr "Zoomer"
 
 msgid "Zoom out"
 msgstr "Dézoomer"
+
+msgid "a day"
+msgstr "par jour"
 
 msgid "a new face may visit (%s)"
 msgstr "un nouveau visage pourrait venir (%s)"

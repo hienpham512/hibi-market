@@ -1335,6 +1335,9 @@ msgstr "零钱袋"
 msgid "Coins"
 msgstr "钱币"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "订单员每天可用于加速的铜钱"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "钱币会自动进账；有些顾客会要东西：点击他们交给他们。"
 
@@ -6566,6 +6569,9 @@ msgstr "放大"
 
 msgid "Zoom out"
 msgstr "缩小"
+
+msgid "a day"
+msgstr "每天"
 
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"

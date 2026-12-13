@@ -1335,6 +1335,9 @@ msgstr "Túi tiền"
 msgid "Coins"
 msgstr "Tiền"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "Số xu mỗi ngày người giữ đơn được dùng để thúc nhanh"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Tiền tự vào; vài khách sẽ xin một món: chạm vào họ để đưa."
 
@@ -6566,6 +6569,9 @@ msgstr "Phóng to"
 
 msgid "Zoom out"
 msgstr "Thu nhỏ"
+
+msgid "a day"
+msgstr "mỗi ngày"
 
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"

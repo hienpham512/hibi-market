@@ -1335,6 +1335,9 @@ msgstr "Monedero"
 msgid "Coins"
 msgstr "Monedas"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "Monedas al día que el encargado de pedidos puede gastar en acelerar"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Las monedas llegan solas; algunos clientes piden algo: tócalos para dárselo."
 
@@ -6566,6 +6569,9 @@ msgstr "Acercar"
 
 msgid "Zoom out"
 msgstr "Alejar"
+
+msgid "a day"
+msgstr "al día"
 
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"

@@ -2,12 +2,14 @@ class_name WishRules
 extends RefCounted
 ## D517 (the owner: "the player can use kokoro to wish for items, goods… at the temple"): at the old temple the player
 ## offers kokorozuke (the night customers' tips) and wishes for a thing: they choose what, and get exactly that (never a
-## draw: no gambling, CLAUDE.md rule 8). A good, crop, fruit, fish or material open at their level, PRICE_DIVISOR coins
-## of its price a kokorozuke (at least 1 each), up to WISH_MOST at once; WISHES_A_DAY wishes a day (UTC).
+## draw: no gambling, CLAUDE.md rule 8). A good, crop, fruit, fish or material open at their level; D519 (the owner:
+## "make it expensive"): a kokorozuke for each coin of its price (at least MIN_PRICE each), up to WISH_MOST at once;
+## WISHES_A_DAY wishes a day (UTC).
 
 const WISHES_A_DAY: int = 3
 const WISH_MOST: int = 10
-const PRICE_DIVISOR: float = 8.0
+const PRICE_DIVISOR: float = 1.0
+const MIN_PRICE: int = 5
 const KINDS: Array = [ItemData.Kind.CROP, ItemData.Kind.FRUIT, ItemData.Kind.PRODUCT, ItemData.Kind.FISH, ItemData.Kind.MATERIAL]
 
 var game: GameState
@@ -23,7 +25,7 @@ func register(backend: LocalBackend) -> void:
 
 ## What one of `item` costs to wish for, in kokorozuke.
 static func price(item: ItemData) -> int:
-	return maxi(1, ceili(float(item.price) / PRICE_DIVISOR))
+	return maxi(MIN_PRICE, ceili(float(item.price) / PRICE_DIVISOR))
 
 
 ## Whether `item` may be wished for at the player's level.

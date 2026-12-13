@@ -1335,6 +1335,9 @@ msgstr "Borsellino"
 msgid "Coins"
 msgstr "Monete"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "Monete al giorno che l'addetto agli ordini può spendere per accelerare"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Le monete arrivano da sole; alcuni clienti chiedono qualcosa: toccali per darglielo."
 
@@ -6566,6 +6569,9 @@ msgstr "Ingrandisci"
 
 msgid "Zoom out"
 msgstr "Rimpicciolisci"
+
+msgid "a day"
+msgstr "al giorno"
 
 msgid "a new face may visit (%s)"
 msgstr "potrebbe arrivare un volto nuovo (%s)"

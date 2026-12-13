@@ -1335,6 +1335,9 @@ msgstr "Geldbeutel"
 msgid "Coins"
 msgstr "Münzen"
 
+msgid "Coins a day the order keeper may spend on rushing"
+msgstr "Münzen pro Tag, die der Auftragshüter zum Beschleunigen ausgeben darf"
+
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Münzen kommen von selbst; manche Kunden wünschen sich etwas: tippe sie an, um es zu geben."
 
@@ -6566,6 +6569,9 @@ msgstr "Vergrößern"
 
 msgid "Zoom out"
 msgstr "Verkleinern"
+
+msgid "a day"
+msgstr "pro Tag"
 
 msgid "a new face may visit (%s)"
 msgstr "ein neues Gesicht könnte kommen (%s)"
