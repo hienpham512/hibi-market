@@ -915,6 +915,9 @@ msgstr "Mettez de la vie partout : étals, jeux, musique. Les esprits adorent le
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Apportez vos produits, je les vendrai à ceux qui viennent encore. Mes étagères se remplissent depuis votre entrepôt."
 
+msgid "Brought by the merchant ship"
+msgstr "Apporté par le navire marchand"
+
 msgid "Bug net"
 msgstr "Filet à insectes"
 
@@ -1361,6 +1364,9 @@ msgstr "Cuisiner"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Cuisinez avec les ingrédients de votre entrepôt : les plats vont droit sur l'étal."
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "Cuisiné au %s, à la commande"
 
 msgid "Cooking at a stall"
 msgstr "Cuisiner à un stand"
@@ -2168,6 +2174,9 @@ msgstr "Œufs frais"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Tout juste pêché : encore %d"
+
+msgid "From"
+msgstr "À partir de"
 
 msgid "Front view"
 msgstr "Vue de face"
@@ -3252,8 +3261,8 @@ msgstr "Nv%d"
 msgid "Lv%d · %d%% faster"
 msgstr "Nv%d · %d%% plus rapide"
 
-msgid "Made at %s from"
-msgstr "Fait à %s avec"
+msgid "Made at the %s"
+msgstr "Fait au %s"
 
 msgid "Made goods"
 msgstr "Produits faits"
@@ -4983,9 +4992,6 @@ msgstr "Vendu chez"
 msgid "Sold at the farm store"
 msgstr "Vendu à la boutique de la ferme"
 
-msgid "Sold at the market among"
-msgstr "Vendu au marché parmi"
-
 msgid "Sold here %d · %s"
 msgstr "Vendu ici %d · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "Zoomer"
 
 msgid "Zoom out"
 msgstr "Dézoomer"
-
-msgid "a food stall"
-msgstr "un stand de nourriture"
 
 msgid "a new face may visit (%s)"
 msgstr "un nouveau visage pourrait venir (%s)"

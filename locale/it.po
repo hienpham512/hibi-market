@@ -915,6 +915,9 @@ msgstr "Porta vita in ogni angolo: bancarelle, giochi, musica. Gli spiriti amano
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Porta la tua merce e la venderò a chi viene ancora. I miei scaffali si riempiono dal tuo magazzino."
 
+msgid "Brought by the merchant ship"
+msgstr "Lo porta la nave mercantile"
+
 msgid "Bug net"
 msgstr "Retino"
 
@@ -1361,6 +1364,9 @@ msgstr "Cucina"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Cucina con gli ingredienti del magazzino: i piatti vanno dritti sul banco."
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "Cucinato al %s, su ordinazione"
 
 msgid "Cooking at a stall"
 msgstr "Cucinare a una bancarella"
@@ -2168,6 +2174,9 @@ msgstr "Uova fresche"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Appena pescato: ne restano %d"
+
+msgid "From"
+msgstr "Da"
 
 msgid "Front view"
 msgstr "Vista frontale"
@@ -3252,8 +3261,8 @@ msgstr "Lv%d"
 msgid "Lv%d · %d%% faster"
 msgstr "Lv%d · %d%% più veloce"
 
-msgid "Made at %s from"
-msgstr "Si prepara in %s con"
+msgid "Made at the %s"
+msgstr "Fatto al %s"
 
 msgid "Made goods"
 msgstr "Prodotti fatti"
@@ -4983,9 +4992,6 @@ msgstr "In vendita da"
 msgid "Sold at the farm store"
 msgstr "Venduto al negozio"
 
-msgid "Sold at the market among"
-msgstr "Venduto al mercato tra"
-
 msgid "Sold here %d · %s"
 msgstr "Venduto qui %d · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "Ingrandisci"
 
 msgid "Zoom out"
 msgstr "Rimpicciolisci"
-
-msgid "a food stall"
-msgstr "una bancarella di cibo"
 
 msgid "a new face may visit (%s)"
 msgstr "potrebbe arrivare un volto nuovo (%s)"

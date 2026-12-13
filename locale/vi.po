@@ -915,6 +915,9 @@ msgstr "Mang sức sống đến mọi góc phố: quầy hàng, trò chơi, âm
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Mang hàng tới, tôi sẽ bán cho khách còn ghé. Kệ của tôi lấy hàng từ kho của bạn."
 
+msgid "Brought by the merchant ship"
+msgstr "Do thuyền buôn mang đến"
+
 msgid "Bug net"
 msgstr "Vợt bắt côn trùng"
 
@@ -1361,6 +1364,9 @@ msgstr "Nấu"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Nấu món từ nguyên liệu trong kho: món xong sẽ lên kệ ngay."
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "Nấu tại %s khi có khách mua"
 
 msgid "Cooking at a stall"
 msgstr "Nấu ăn tại quầy"
@@ -2168,6 +2174,9 @@ msgstr "Trứng tươi"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Tươi từ biển: còn %d"
+
+msgid "From"
+msgstr "Từ"
 
 msgid "Front view"
 msgstr "Nhìn trực diện"
@@ -3252,8 +3261,8 @@ msgstr "Cấp %d"
 msgid "Lv%d · %d%% faster"
 msgstr "Cấp %d · nhanh hơn %d%%"
 
-msgid "Made at %s from"
-msgstr "Làm ở %s từ"
+msgid "Made at the %s"
+msgstr "Làm tại %s"
 
 msgid "Made goods"
 msgstr "Hàng làm ra"
@@ -4983,9 +4992,6 @@ msgstr "Bán ở"
 msgid "Sold at the farm store"
 msgstr "Bán ở cửa hàng trang trại"
 
-msgid "Sold at the market among"
-msgstr "Bán ở chợ trong nhóm"
-
 msgid "Sold here %d · %s"
 msgstr "Bán ở đây %d · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "Phóng to"
 
 msgid "Zoom out"
 msgstr "Thu nhỏ"
-
-msgid "a food stall"
-msgstr "quầy đồ ăn"
 
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"

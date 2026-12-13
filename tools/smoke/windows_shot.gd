@@ -35,6 +35,7 @@ func _open(name: String) -> void:
 		"sets": p.open_sets()
 		"my_places": p.open_my_places()
 		"map": pl.open_world_map()
+		"info_iburigakko": p.open_info("iburigakko")  # (D504: where it is made)
 		"build_shop":  # (D498: the market's build shop on its stalls)
 			pl.switch_to(&"market")
 			p.builder._place_tab = 4
@@ -70,7 +71,7 @@ func _process(_delta: float) -> bool:
 		if pl.place_list != null and is_instance_valid(pl.place_list):
 			pl.place_list.queue_free()
 		for n in pl.play.get_children():
-			if n.get_script() != null and String(n.get_script().resource_path).ends_with("story_book.gd"):
+			if n.get_script() != null and (String(n.get_script().resource_path).ends_with("story_book.gd") or String(n.get_script().resource_path).ends_with("info_card.gd")):
 				n.queue_free()
 		_open(String(list[at]))
 	elif k == 50:

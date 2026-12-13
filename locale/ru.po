@@ -915,6 +915,9 @@ msgstr "Оживите каждый уголок: лавки, игры, музы
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Привозите товар — я продам его тем, кто ещё приходит. Полки пополняются с вашего склада."
 
+msgid "Brought by the merchant ship"
+msgstr "Привозит торговый корабль"
+
 msgid "Bug net"
 msgstr "Сачок"
 
@@ -1361,6 +1364,9 @@ msgstr "Готовить"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Готовьте из продуктов со склада: блюда сразу попадают на прилавок."
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "Готовят в «%s» на заказ"
 
 msgid "Cooking at a stall"
 msgstr "Готовим в лавке"
@@ -2168,6 +2174,9 @@ msgstr "Свежие яйца"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Прямо из моря: осталось %d"
+
+msgid "From"
+msgstr "Из"
 
 msgid "Front view"
 msgstr "Вид спереди"
@@ -3252,8 +3261,8 @@ msgstr "Ур.%d"
 msgid "Lv%d · %d%% faster"
 msgstr "Ур.%d · на %d%% быстрее"
 
-msgid "Made at %s from"
-msgstr "Делается в %s из"
+msgid "Made at the %s"
+msgstr "Делают в «%s»"
 
 msgid "Made goods"
 msgstr "Изделия"
@@ -4983,9 +4992,6 @@ msgstr "Продаётся у"
 msgid "Sold at the farm store"
 msgstr "Продано в лавке"
 
-msgid "Sold at the market among"
-msgstr "Продаётся на рынке среди"
-
 msgid "Sold here %d · %s"
 msgstr "Продано здесь %d · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "Приблизить"
 
 msgid "Zoom out"
 msgstr "Отдалить"
-
-msgid "a food stall"
-msgstr "лавке с едой"
 
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"

@@ -915,6 +915,9 @@ msgstr "让每个角落都热闹起来：小摊、游戏、音乐。妖怪们最
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "把货带来，我卖给还会来的客人。我的货架会从你的仓库补货。"
 
+msgid "Brought by the merchant ship"
+msgstr "由商船运来"
+
 msgid "Bug net"
 msgstr "捕虫网"
 
@@ -1361,6 +1364,9 @@ msgstr "烹饪"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "用仓库里的食材烹饪菜品，做好后直接摆上货架。"
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "在%s现点现做"
 
 msgid "Cooking at a stall"
 msgstr "在摊位烹饪"
@@ -2168,6 +2174,9 @@ msgstr "新鲜鸡蛋"
 
 msgid "Fresh from the sea: %d left"
 msgstr "刚从海里打来：剩 %d"
+
+msgid "From"
+msgstr "原料"
 
 msgid "Front view"
 msgstr "正面视角"
@@ -3252,8 +3261,8 @@ msgstr "Lv%d"
 msgid "Lv%d · %d%% faster"
 msgstr "Lv%d · 快%d%%"
 
-msgid "Made at %s from"
-msgstr "在%s用以下制作"
+msgid "Made at the %s"
+msgstr "在%s制作"
 
 msgid "Made goods"
 msgstr "加工品"
@@ -4983,9 +4992,6 @@ msgstr "出售地点"
 msgid "Sold at the farm store"
 msgstr "农场商店售出"
 
-msgid "Sold at the market among"
-msgstr "在集市上归为"
-
 msgid "Sold here %d · %s"
 msgstr "此处售出%d件 · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "放大"
 
 msgid "Zoom out"
 msgstr "缩小"
-
-msgid "a food stall"
-msgstr "小吃摊"
 
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"

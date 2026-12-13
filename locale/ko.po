@@ -915,6 +915,9 @@ msgstr "구석구석 활기를 불어넣어요: 노점, 놀이, 음악. 요괴�
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "물건을 가져오면 아직 오는 손님들에게 팔게요. 선반은 당신의 창고에서 채워요."
 
+msgid "Brought by the merchant ship"
+msgstr "상선이 가져와요"
+
 msgid "Bug net"
 msgstr "잠자리채"
 
@@ -1361,6 +1364,9 @@ msgstr "요리"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "창고의 재료로 요리해요. 다 되면 바로 진열대에 올라가요."
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "%s에서 주문할 때 요리"
 
 msgid "Cooking at a stall"
 msgstr "노점에서 요리하기"
@@ -2168,6 +2174,9 @@ msgstr "신선한 달걀"
 
 msgid "Fresh from the sea: %d left"
 msgstr "바다에서 갓 잡은: %d 남음"
+
+msgid "From"
+msgstr "재료"
 
 msgid "Front view"
 msgstr "정면 보기"
@@ -3252,8 +3261,8 @@ msgstr "Lv%d"
 msgid "Lv%d · %d%% faster"
 msgstr "Lv%d · %d%% 더 빠름"
 
-msgid "Made at %s from"
-msgstr "%s에서 만드는 재료"
+msgid "Made at the %s"
+msgstr "%s에서 만들어요"
 
 msgid "Made goods"
 msgstr "가공품"
@@ -4983,9 +4992,6 @@ msgstr "판매처"
 msgid "Sold at the farm store"
 msgstr "농장 가게 판매"
 
-msgid "Sold at the market among"
-msgstr "시장에서의 분류"
-
 msgid "Sold here %d · %s"
 msgstr "여기서 %d개 · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "확대"
 
 msgid "Zoom out"
 msgstr "축소"
-
-msgid "a food stall"
-msgstr "음식 노점"
 
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"

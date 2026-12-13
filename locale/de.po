@@ -915,6 +915,9 @@ msgstr "Bring Leben in jede Ecke: Stände, Spiele, Musik. Die Geister lieben leb
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Bring deine Waren, ich verkaufe sie an alle, die noch kommen. Meine Regale füllen sich aus deinem Lager."
 
+msgid "Brought by the merchant ship"
+msgstr "Bringt das Handelsschiff"
+
 msgid "Bug net"
 msgstr "Kescher"
 
@@ -1361,6 +1364,9 @@ msgstr "Kochen"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Koche mit den Zutaten aus dem Lager: die Gerichte kommen direkt ins Regal."
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "Im %s frisch zubereitet"
 
 msgid "Cooking at a stall"
 msgstr "Kochen am Stand"
@@ -2168,6 +2174,9 @@ msgstr "Frische Eier"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Frisch aus dem Meer: noch %d"
+
+msgid "From"
+msgstr "Aus"
 
 msgid "Front view"
 msgstr "Vorderansicht"
@@ -3252,8 +3261,8 @@ msgstr "St.%d"
 msgid "Lv%d · %d%% faster"
 msgstr "St.%d · %d%% schneller"
 
-msgid "Made at %s from"
-msgstr "Hergestellt in %s aus"
+msgid "Made at the %s"
+msgstr "Hergestellt im %s"
 
 msgid "Made goods"
 msgstr "Hergestelltes"
@@ -4983,9 +4992,6 @@ msgstr "Erhältlich bei"
 msgid "Sold at the farm store"
 msgstr "Im Hofladen verkauft"
 
-msgid "Sold at the market among"
-msgstr "Auf dem Markt verkauft unter"
-
 msgid "Sold here %d · %s"
 msgstr "Hier verkauft %d · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "Vergrößern"
 
 msgid "Zoom out"
 msgstr "Verkleinern"
-
-msgid "a food stall"
-msgstr "einem Essensstand"
 
 msgid "a new face may visit (%s)"
 msgstr "ein neues Gesicht könnte kommen (%s)"

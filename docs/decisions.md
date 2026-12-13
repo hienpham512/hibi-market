@@ -6452,3 +6452,10 @@ The owner: "for waiting, sit on the store's seat; for eating, find a place to si
   seats, any bench, chair or rest pavilion seat; in rain or snow only sheltered ones unless they carry an umbrella),
   walks there along the paths and eats sitting; none free, they wait up to 8 s for one (SEAT_WAIT), then eat standing
   aside. Seats taken by someone are freed when they leave. Not yet seen in a picture: a line seated at a store.
+
+## D504 — A good's details name where it is made, from what, and who sells it (13 Dec 2026)
+The owner (Iburigakko: "Made in a workshop or cooked at a stall"): "it should tell which workshop makes it,
+specifically". A made good's details now say "Made at the Smokehouse · 4 min" (×N when a batch makes several) and
+"From: Daikon ×4"; a stall dish "Cooked at the Oden stall, as it is bought"; an import "Brought by the merchant ship".
+The older "Made at … from / Takes" lines further down are gone (told once, at the top). "Sold at" names the places
+that sell it ("Fishmonger, Sushi stall") instead of the family's id. Shot win_info_iburigakko.png.

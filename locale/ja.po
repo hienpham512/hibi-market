@@ -915,6 +915,9 @@ msgstr "町のすみずみに賑わいを。屋台、遊び、音楽。妖怪は
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "品物を持ってきてくれたら、まだ来てくれるお客さんに売るわ。棚はあなたの蔵から補充するからね。"
 
+msgid "Brought by the merchant ship"
+msgstr "商船が運んでくる"
+
 msgid "Bug net"
 msgstr "虫取り網"
 
@@ -1361,6 +1364,9 @@ msgstr "調理"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "蔵の材料で料理を作ります。できたら棚に並びます。"
+
+msgid "Cooked at the %s, as it is bought"
+msgstr "%sで注文ごとに調理"
 
 msgid "Cooking at a stall"
 msgstr "屋台で料理"
@@ -2168,6 +2174,9 @@ msgstr "産みたて卵"
 
 msgid "Fresh from the sea: %d left"
 msgstr "海からとれたて：残り%d"
+
+msgid "From"
+msgstr "材料"
 
 msgid "Front view"
 msgstr "正面から"
@@ -3252,8 +3261,8 @@ msgstr "Lv%d"
 msgid "Lv%d · %d%% faster"
 msgstr "Lv%d・%d%%速い"
 
-msgid "Made at %s from"
-msgstr "%sで作る材料"
+msgid "Made at the %s"
+msgstr "%sで作る"
 
 msgid "Made goods"
 msgstr "加工品"
@@ -4983,9 +4992,6 @@ msgstr "販売店"
 msgid "Sold at the farm store"
 msgstr "農園の店での売り上げ"
 
-msgid "Sold at the market among"
-msgstr "市場での分類"
-
 msgid "Sold here %d · %s"
 msgstr "ここで%d個 · %s"
 
@@ -6365,9 +6371,6 @@ msgstr "ズームイン"
 
 msgid "Zoom out"
 msgstr "ズームアウト"
-
-msgid "a food stall"
-msgstr "食べ物の屋台"
 
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"

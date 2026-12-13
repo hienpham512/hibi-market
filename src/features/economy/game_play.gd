@@ -11198,15 +11198,7 @@ func open_info(id: String, check_only: bool = false) -> bool:
 			lines.append(["sickle", tr("Harvest per plot"), "×%d" % item.harvest])
 			if not String(item.season).is_empty():
 				lines.append(["leaf", tr("Season"), tr(String(item.season).capitalize())])
-		for r: RecipeData in game.recipes.values():
-			if r.output == item.id:
-				var needs: PackedStringArray = []
-				for k: Variant in r.inputs:
-					var inp: ItemData = game.items.get(StringName(String(k))) as ItemData
-					needs.append("%s ×%d" % [tr(inp.display_name) if inp != null else String(k), int(r.inputs[k])])
-				var where: String = String(FARM_NAMES.get(String(r.workshop), String(r.workshop).capitalize())) if not String(r.workshop).is_empty() else tr("a food stall")
-				lines.append(["star", tr("Made at %s from") % tr(where), ", ".join(needs)])
-				lines.append(["clock", tr("Takes"), _time_words(r.seconds)])
+		# (D504: where it is made, from what and how long: told once, at the top, by _item_story)
 		var used: PackedStringArray = []
 		for r: RecipeData in game.recipes.values():
 			if r.inputs.has(String(item.id)) or r.inputs.has(item.id):
@@ -11378,7 +11370,31 @@ func _item_story(item: ItemData) -> Array:
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
 					out.append(["sickle", tr("Fruit per picking"), "×%d" % tree.fruit_count])
 		ItemData.Kind.PRODUCT:
-			out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
+			# D504 (the owner: "it should tell which workshop makes it, specifically"): where it is made or cooked, from
+			# what, how long
+			var told: bool = false
+			for r: RecipeData in game.recipes.values():
+				if r.output != item.id:
+					continue
+				var parts: Array[String] = []
+				for k: Variant in r.inputs:
+					var it: ItemData = game.items.get(StringName(String(k))) as ItemData
+					parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
+				if r.stall != &"":
+					var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
+					out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
+				else:
+					var ws: String = String(r.workshop)
+					out.append(["build", tr("Made at the %s") % tr(String(FARM_NAMES.get(ws, ws))),
+						_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
+				if not parts.is_empty():
+					out.append(["storehouse", tr("From"), ", ".join(parts)])
+				told = true
+			if not told and Ships.IMPORTS.has(id):
+				out.append(["ship", tr("Brought by the merchant ship"), ""])
+				told = true
+			if not told:
+				out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
 		ItemData.Kind.FISH:
 			out.append(["fish", tr("Caught by your fishermen, raised in the fish pond or brought by the fishing boats."), ""])
 		ItemData.Kind.MATERIAL:
@@ -11397,7 +11413,13 @@ func _item_story(item: ItemData) -> Array:
 			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
 			break
 	if not String(item.store).is_empty():
-		out.append(["shop", tr("Sold at the market among"), tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))])
+		# (D504: the places that sell it, by name: "Fishmonger", not the family's id)
+		var sellers: Array[String] = []
+		for t: Variant in game.town_types.values():
+			var tt: TownBuildingData = t
+			if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 2:
+				sellers.append(tr(tt.display_name))
+		out.append(["shop", tr("Sold at"), ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))])
 	return out
 
 
