@@ -67,6 +67,10 @@ var pace: float = WALK_PACE
 @export var animal_scale: float = 1.0
 ## Spirits float (vfx.md): how high above the ground, metres, with a slow bob.
 @export var float_height: float = 0.0
+## D466 (the owner: "the ducks swim in the pond, not walk"): swimming at this height (in its parent's space) instead of
+## standing on the ground: a little low in the water with a slow bob, no shadow on the ground. NAN: walks.
+var swim_height: float = NAN
+const SWIM_SINK: float = 0.06
 ## Walks in animal form and takes its human shape when it stops.
 @export var walk_as_animal: bool = false
 ## Plays the walk standing still (the character viewer's preview).
@@ -273,7 +277,10 @@ func _process(delta: float) -> void:
 			moving = true
 			var step: float = minf(walk_speed * pace * delta, to_target.length())
 			position += to_target.normalized() * step
-			_stand_on_ground(delta)
+			if is_nan(swim_height):
+				_stand_on_ground(delta)
+			else:
+				position.y = swim_height
 			_turn_toward(to_target, delta)
 	elif waypoints.is_empty() and face_point != Vector3.INF and _presence > 0.0:  # (D225: standing still: turn to look)
 		_turn_toward(face_point - position, delta)
@@ -434,9 +441,12 @@ func _apply_presence() -> void:
 	if model != null:
 		model.scale = Vector3.ONE * maxf(t, 0.001) * _forms[_form].size * _morph_scale()
 		var bob: float = sin(Time.get_ticks_msec() / 1000.0 * 1.6) * 0.04 if float_height > 0.0 else 0.0
+		if not is_nan(swim_height):  # (D466: afloat, rocking gently)
+			bob = sin(Time.get_ticks_msec() / 1000.0 * 1.2 + float(get_instance_id() % 7)) * 0.012 - SWIM_SINK
 		model.position.y = float_height + bob + (1.0 - t) * (0.3 if shown == Shown.NIGHT else 0.0)  # spirits rise as they appear
 	if _blob != null:
 		_blob.scale = Vector3.ONE * maxf(t, 0.001)
+		_blob.visible = is_nan(swim_height)
 
 
 func _show_expression(value: FaceExpression) -> void:

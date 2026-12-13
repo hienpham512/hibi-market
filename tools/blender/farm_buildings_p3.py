@@ -246,11 +246,13 @@ def _duck(name, loc, yaw):
 def _duck_pond():
     """D445 (the owner 13 Dec: "redraw the duck lake like the fish pond"): the fish pond's own pieces (real_pond.py), a
     smaller pond in front of the house: the pebble bed, the clear water and its PondArea (the game gives it the pond
-    water and a hole in the ground), the stone rim, waterweed, lotus and reeds."""
+    water and a hole in the ground), the stone rim, waterweed, lotus and reeds. D466 (the owner: "make the duck pond
+    bigger"): 1.9 × 1.6 m across its half-widths (was 1.25 × 1.05: about 2.3 times the water), a little further out
+    from the house so its ramp and posts stay dry."""
     import bpy
     import real_pond as rp
     before = set(bpy.data.objects)
-    rp.RX, rp.RY, rp.CY = 1.25, 1.05, 0.0
+    rp.RX, rp.RY, rp.CY = 1.9, 1.6, 0.0
     rnd = random.Random(445)
     rp.bed(rnd)
     rp.water()
@@ -260,8 +262,8 @@ def _duck_pond():
     rp.reeds(rnd)
     for o in set(bpy.data.objects) - before:
         if o.parent is None:
-            o.location.x += 0.6
-            o.location.y -= 0.6
+            o.location.x += 1.0
+            o.location.y -= 0.9
 
 
 def pen_duck_house():
@@ -277,7 +279,7 @@ def pen_duck_house():
         wo.straw_roof(kt, "Roof", 1.4, 1.2, 0.45, (-1.1, 0.8, 0.95), overhang=0.2, thickness=0.18)
         for i, (x, y, yaw) in enumerate(((0.3, -0.5, 0.4), (0.9, -0.9, 2.2), (1.1, -0.2, 3.6), (-0.4, -0.4, 1.0))):
             _duck(f"Duck{i}", (x, y, 0.02 if i < 3 else 0.0), yaw)
-    wo.greenery(kt, "duck_house", 1, 3.0, 2.6)
+    wo.greenery(kt, "duck_house", 1, 4.2, 3.6)
     return "pen_duck_house"
 
 

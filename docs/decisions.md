@@ -6176,3 +6176,10 @@ a CatalogWindow grew to its widest row with no limit. Now (catalog_window.gd `_f
 as its widest row (at least the four-card grid) and as tall as the cards want, but never more than the screen leaves
 beside the tabs and under the title; what is still wider scrolls inside the window; the sheet stays centred. The staff
 rows are a little more compact (name 170 → 150, job picker 190 → 160) so they fit a 960-wide screen without scrolling.
+
+## D466 — A bigger duck pond; the ducks swim (13 Dec 2026)
+The owner: "make the duck pond bigger" and "the ducks swim in the pond, not walk". pen_duck_house's pond is 1.9 × 1.6 m
+across its half-widths (was 1.25 × 1.05: about 2.3 times the water), a little further from the house; its pen yard
+widened to match (PenFence: -3.2..3.8 × -2..3.8). The ducks' spots are on the pond's water (inside its PondArea) and
+they keep to its surface (MarketCharacter.swim_height: a little low in the water, a slow bob, no ground shadow).
+Shot duck_pen.jpg.

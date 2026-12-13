@@ -10,7 +10,7 @@ const SEGMENT: float = 1.0
 const YARDS: Dictionary = {
 	"chicken_coop": Rect2(-2.0, 2.0, 4.0, 3.0), "cow_barn": Rect2(-3.0, 2.5, 6.0, 3.0),
 	"goat_shed": Rect2(-2.5, 2.2, 5.0, 3.0), "sheep_fold": Rect2(-3.0, 2.5, 6.0, 3.0),
-	"duck_house": Rect2(-3.0, -2.0, 6.0, 5.2), "rabbit_hutch": Rect2(-1.5, 1.6, 3.0, 2.0),  # (D428: the duck house's
+	"duck_house": Rect2(-3.2, -2.0, 7.0, 5.8), "rabbit_hutch": Rect2(-1.5, 1.6, 3.0, 2.0),  # (D428: the duck house's
 	# yard goes round its house, ramp and pond: the ducks with their water, not in a bare yard beside it)
 }
 const DEFAULT_YARD: Rect2 = Rect2(-2.0, 2.0, 4.0, 3.0)

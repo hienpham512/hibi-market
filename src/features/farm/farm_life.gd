@@ -218,9 +218,20 @@ func refresh_animals() -> void:
 			c.shadow_size = 0.42 * data.height_m
 			c.shown = MarketCharacter.Shown.ALWAYS
 			var spots: Array[Dictionary] = []
-			for j: int in 6:
-				var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
-				spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
+			var pond: Node3D = pen_model.find_child("PondArea", true, false) as Node3D if pen_model != null and is_instance_valid(pen_model) else null
+			if id == "duck_house" and pond != null:  # (D466: the ducks swim about their pond: their spots on its water)
+				var surface: float = farm.to_local(pond.global_position).y
+				c.swim_height = surface
+				for j: int in 6:
+					var a: float = rng.randf() * TAU
+					var r: float = sqrt(rng.randf()) * 0.8
+					var at: Vector3 = farm.to_local(pond.global_transform * Vector3(cos(a) * r, 0.0, sin(a) * r))
+					at.y = surface
+					spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
+			else:
+				for j: int in 6:
+					var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
+					spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
 			c.position = spots[0].go
 			farm.add_child(c)
 			rounds[c] = {"spots": spots, "at": 0, "wait": rng.randf_range(0.5, 4.0), "working": true}
