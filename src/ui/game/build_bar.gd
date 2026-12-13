@@ -90,7 +90,6 @@ func _build(extras: Array) -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var left: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
-	left.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())  # (D525, the owner: "remove the card background")
 	left.anchor_top = 1.0
 	left.anchor_bottom = 1.0
 	left.offset_left = 20
@@ -98,6 +97,9 @@ func _build(extras: Array) -> void:
 	left.offset_bottom = -16
 	left.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(left)
+	# (D525, the owner: "remove the card background": UiPanel styles itself in its _ready, so it is cleared after that)
+	left.ready.connect(func() -> void: left.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new()))
+	left.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 	_left_row = HBoxContainer.new()
 	_left_row.add_theme_constant_override(&"separation", 10)
 	left.add_child(_left_row)
@@ -143,7 +145,6 @@ func _build(extras: Array) -> void:
 	_buy_more.pressed.connect(func() -> void: buy_more_pressed.emit())
 	cur_col.add_child(_buy_more)
 	var right: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
-	right.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())  # (D525, the owner: "remove the card background")
 	right.anchor_left = 1.0
 	right.anchor_right = 1.0
 	right.anchor_top = 1.0
@@ -154,6 +155,9 @@ func _build(extras: Array) -> void:
 	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	right.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(right)
+	# (D525, the owner: "remove the card background": UiPanel styles itself in its _ready, so it is cleared after that)
+	right.ready.connect(func() -> void: right.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new()))
+	right.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 10)
 	right.add_child(row)

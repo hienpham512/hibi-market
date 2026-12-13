@@ -6716,3 +6716,7 @@ spirit roles and their special skills"; chose: paid in coins like the day staff,
   spirits" tab (and Hired lists them); the day tabs say the spirits take over at night; a stall's Staff tab counts
   "by day n/room · by night n/room" and offers the spirits to hire for the night. Chōchin (the night order taker) is
   in the staff generator now (it had been dropped by it). Test test_staff_skills.gd.
+Fixes after looking (13 Dec): the build bar's cards came back (UiPanel styles itself in its _ready, after the bar was
+built): they are cleared once each panel is ready; in the job card after hiring the favourite's star was drawn huge:
+18 px. Seen in pictures: the job card (win_job_pick.png), the bar without cards (win_build_bar.png), and a stall's
+day seller by day and its night spirit by night (tools/smoke/night_staff_shot.gd: shift_day.png, shift_night.png).

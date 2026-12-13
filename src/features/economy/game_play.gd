@@ -8514,6 +8514,7 @@ func _pick_job(who: String, d: StaffData) -> void:
 		b.custom_minimum_size = Vector2(0, 34)
 		if job == d.favourite:
 			b.icon = Icons.best("star")
+			b.add_theme_constant_override(&"icon_max_width", 18)
 		var jb: String = job
 		b.pressed.connect(func() -> void:
 			layer.queue_free()
