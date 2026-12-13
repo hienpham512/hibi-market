@@ -1794,6 +1794,35 @@ def cave_a():
     return "cave_a"
 
 
+def wild_bee_nest_a():
+    """D518: a wild bees' nest in the woods: an old broken tree stump with a bare branch, a striped paper nest hanging
+    from it (bands of tan and brown, a dark hole at its foot), moss and a fern at the stump's foot."""
+    k.reset()
+    rnd = random.Random(1518)
+    bark = k.mat("NestBark", (0.40, 0.30, 0.22), grain=True)
+    bark_dark = k.mat("NestBarkDark", (0.30, 0.22, 0.16), grain=True)
+    tan = k.mat("NestPaper", (0.80, 0.66, 0.44))
+    brown = k.mat("NestBand", (0.56, 0.42, 0.28))
+    dark = k.mat("NestHole", (0.08, 0.06, 0.05))
+    moss = k.mat("NestMoss", (0.36, 0.50, 0.26))
+    k.cyl("Stump", 0.42, 1.5, (0, 0, 0.75), bark, verts=14, r2=0.34)
+    k.cyl("StumpTop", 0.36, 0.2, (0.05, 0, 1.55), bark_dark, verts=10, r2=0.18, rot=(0.25, 0.1, 0))
+    for i in range(5):  # (roots)
+        a = i * math.tau / 5 + 0.3
+        k.cyl("Root", 0.12, 0.7, (math.cos(a) * 0.45, math.sin(a) * 0.45, 0.08), bark, verts=8, r2=0.04,
+              rot=(math.pi / 2 - 0.25, 0, a + math.pi / 2))
+    k.cyl("Branch", 0.09, 1.3, (0.55, 0, 1.3), bark, verts=8, r2=0.05, rot=(0, math.radians(62), 0))
+    for j, (z, s_) in enumerate(((0.95, 0.34), (0.8, 0.38), (0.65, 0.37), (0.5, 0.32), (0.38, 0.24))):  # (the nest, banded)
+        k.blob("Nest", (s_ * 2, s_ * 2, 0.18), (0.95, 0, z), tan if j % 2 == 0 else brown, subdiv=2)
+    k.cyl("NestHang", 0.03, 0.25, (0.95, 0, 1.12), bark_dark, verts=6)
+    k.blob("NestHole", (0.12, 0.06, 0.1), (0.95, -0.25, 0.42), dark, subdiv=1)
+    k.blob("Moss", (0.9, 0.8, 0.12), (-0.1, 0.05, 0.02), moss, subdiv=2)
+    for i in range(6):  # (a few bees about the nest: tiny dark-and-gold specks)
+        x, y, z = 0.95 + rnd.uniform(-0.6, 0.6), rnd.uniform(-0.5, 0.4), rnd.uniform(0.3, 1.2)
+        k.blob("Bee", (0.05, 0.03, 0.03), (x, y, z), k.mat("Bee", (0.85, 0.65, 0.15)), subdiv=1)
+    return "wild_bee_nest_a"
+
+
 OBJECTS = {f.__name__: f for f in (
     fence_bamboo_a, fence_bamboo_tall_a, fence_wood_a, fence_stone_wall_a, fence_plaster_wall_a, hedge_box_a, border_stones_a,
     gate_small_a,
@@ -1804,7 +1833,7 @@ OBJECTS = {f.__name__: f for f in (
     wind_chime_stand_a, rain_barrel_a, crate_pile_a, barrel_pile_a, handcart_a, bench_stone_a, bench_shogi_red_a, koi_pond_a,
     stepping_stones_a, tsukubai_a, maneki_signboard_a, daruma_stand_a, jizo_statue_a, shrine_mini_a,
     tile_stone_a, tile_brick_a, tile_cobble_a, tile_grass_a, tile_wood_a, tile_gravel_a,
-    floating_lanterns_a, flower_raft_a, water_torii_a, cave_a)}
+    floating_lanterns_a, flower_raft_a, water_torii_a, cave_a, wild_bee_nest_a)}
 
 
 def build(name):

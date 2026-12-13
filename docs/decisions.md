@@ -6630,3 +6630,14 @@ chooses the thing and how many (the kokoro quantity window, up to 10, "Wish"), a
 storehouse, with the temple bell: never a draw (CLAUDE.md rule 8: no gambling). Three wishes a day (UTC). WishRules
 (src/features/market/wish_rules.gd) `make_wish`; `wishes` saved. Test: exactly what was wished for, paid, three a day,
 ten at most, nothing before its level. The price divisor (8) and the three a day are guesses for the owner to tune.
+
+## D518 — A wild bees' nest; a small pet card; pets' own names (13 Dec 2026)
+The open items left after D517:
+- The woods' bees' nests were the farm's hive boxes: now a wild nest (tools/blender/decor_objects.py wild_bee_nest_a:
+  an old stump with a bare branch, a striped paper nest hanging from it, a dark hole, moss, bees). No tree's crown
+  over a nest (4.5 m), and the D515 kinds keep 8 m from the woods' tool shop and the path's things (one nest was hidden
+  behind the shop); the first 82 spots are where they were.
+- The pet card was a full window: now a small card over the farm (PetCard: picture, name, kind, hearts, fed or hungry,
+  Feed · the crop, Pet, the circling tip; ✕, Esc or a click outside closes it; made again after each action).
+- Pets' own names: click the name on the card to change it (`rename_pet`: 16 letters at most; empty gives back the
+  kind's name); the name is used in tips and gift messages. Test test_catch.gd.

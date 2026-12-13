@@ -1281,6 +1281,9 @@ msgstr "Bấm để cầm lên tay."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại tất cả, Hủy hoàn tác"
 
+msgid "Click to give it a name"
+msgstr "Bấm để đặt tên"
+
 msgid "Click to paste · Esc cancel"
 msgstr "Bấm để dán · Esc hủy"
 
@@ -2909,6 +2912,9 @@ msgstr "Sẽ chắn mất đường"
 
 msgid "Its front needs a path"
 msgstr "Phía trước cần có đường"
+
+msgid "Its name is now %s."
+msgstr "Giờ nó tên là %s."
 
 msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
 msgstr "Giá cố định; các ưu đãi đặc biệt (thời tiết, mùa, món đặc biệt trong ngày) sẽ làm tăng giá."

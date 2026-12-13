@@ -2543,6 +2543,9 @@ func _pet_find(id: String) -> ForestFindData:
 
 
 func _pet_name(id: String) -> String:
+	var own: String = String((game.pets.get(id, {}) as Dictionary).get("name", ""))  # (D518: the name the player gave it)
+	if not own.is_empty():
+		return own
 	var f: ForestFindData = _pet_find(id)
 	return tr(f.display_name) if f != null else id
 
@@ -2556,60 +2559,48 @@ func _pet_food() -> String:
 	return best
 
 
+var _pet_card: PetCard
+
+
+## D518: the pet's small card (its name to change, hearts, fed or hungry, Feed and Pet); made again after each action.
 func open_pet(farm: FarmBase, id: String) -> void:
 	var find: ForestFindData = _pet_find(id)
 	if find == null:
 		return
-	var w := CatalogWindow.new()
-	w.title = _pet_name(id)
-	w.tabs = [["heart", tr("Pet"), func(win: CatalogWindow) -> void: _fill_pet(win, farm, id)]]
-	open_window(w)
-
-
-func _fill_pet(w: CatalogWindow, farm: FarmBase, id: String) -> void:
+	if is_instance_valid(_pet_card):
+		_pet_card.queue_free()
 	var p: Dictionary = game.pets.get(id, {})
-	var find: ForestFindData = _pet_find(id)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override(&"separation", 16)
-	var pic := TextureRect.new()
-	pic.texture = Icons.best(animal_icon(find))
-	pic.custom_minimum_size = Vector2(120, 120)
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	head.add_child(pic)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override(&"separation", 6)
-	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(col)
-	col.add_child(Icons.amount("heart", tr("%d hearts") % int(p.get("hearts", 0)), 22.0, Color("ff9db0")))
+	var card := PetCard.new()
+	card.icon_id = animal_icon(find)
+	card.name_text = _pet_name(id)
+	card.kind_text = tr(find.display_name)
+	card.hearts = int(p.get("hearts", 0))
 	var fed_left: int = int(p.get("fed", 0)) + MarketRules.PET_FED_FOR - game.now()
-	col.add_child(Icons.amount("clock", tr("Fed: brings gifts for %s") % _time_words(fed_left) if fed_left > 0 else tr("Hungry: feed it to get gifts"),
-		22.0, UiPanel.TEXT if fed_left > 0 else Color("ffb070")))
-	var pet_left: int = int(p.get("petted", 0)) + MarketRules.PET_EVERY - game.now()
-	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override(&"separation", 10)
-	col.add_child(buttons)
+	card.fed = fed_left > 0
+	card.fed_text = tr("Fed: brings gifts for %s") % _time_words(fed_left) if fed_left > 0 else tr("Hungry: feed it to get gifts")
 	var food: String = _pet_food()
-	var feed: Button = UiStyle.button(tr("Feed") + ("  ·  " + Icons.name_of(food) if not food.is_empty() else ""), 11)
-	feed.disabled = food.is_empty()
-	feed.tooltip_text = tr("It eats one crop from your storehouse.")
-	feed.pressed.connect(func() -> void:
+	card.feed_text = tr("Feed") + ("  ·  " + Icons.name_of(food) if not food.is_empty() else "")
+	card.can_feed = not food.is_empty()
+	var pet_left: int = int(p.get("petted", 0)) + MarketRules.PET_EVERY - game.now()
+	card.can_pet = pet_left <= 0
+	card.pet_text = tr("Pet") if pet_left <= 0 else tr("Resting · %s") % _time(pet_left)
+	card.on_feed = func() -> void:
 		var r: BackendResult = await ask(&"feed_pet", {"pet": id, "item": food})
 		if r.accepted:
 			_sound(&"pop")
 			var node: Node3D = farm.life.wild.get(id) as Node3D
 			if node != null:
 				_happy(farm, node)
-			_refresh_window())
-	buttons.add_child(feed)
-	var pat: Button = UiStyle.night_button(tr("Pet") if pet_left <= 0 else tr("Resting · %s") % _time(pet_left), 11)
-	pat.disabled = pet_left > 0
-	pat.pressed.connect(func() -> void:
+			open_pet(farm, id)
+	card.on_pet = func() -> void:
 		await _pet(farm, id)
-		_refresh_window())
-	buttons.add_child(pat)
-	w.row(head)
-	w.note(tr("Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."))
+		open_pet(farm, id)
+	card.on_rename = func(n: String) -> void:
+		var r: BackendResult = await ask(&"rename_pet", {"pet": id, "name": n})
+		if r.accepted:
+			hud.toast(tr("Its name is now %s.") % _pet_name(id))
+	_pet_card = card
+	add_child(card)
 
 
 ## A happy hop and a heart over a pet (after the rules said yes).

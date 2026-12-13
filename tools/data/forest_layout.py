@@ -38,9 +38,10 @@ GROUPS = [  # models a group's things use, how many
     ([W + "tree_persimmon_a.glb", W + "tree_plum_a.glb", W + "tree_yuzu_a.glb", W + "tree_peach_a.glb"], 8),  # wild fruit: the basket
     ([W + "bush_blueberry_a.glb", W + "bush_yusura_a.glb"], 6),   # wild berries: the basket
     ([W + "hydrangea_bush_a.glb", W + "flowers_kiku_a.glb"], 6),  # wild flowers: the sickle
-    ([W + "pen_bee_hives.glb"], 2),                               # wild bees: the basket (honey, honeycomb)
+    ([W + "wild_bee_nest_a.glb"], 2),                             # wild bees: the basket (honey, honeycomb; D518: a wild nest)
 ]
-LAKE = (-44.0, -4.0, 8.0)  # (D514: the lake and its traps: kept clear)
+LAKE = (-44.0, -4.0, 8.0)
+NESTS = []  # (D514: the lake and its traps: kept clear)
 SPOT_ROOM = 5.0
 
 
@@ -48,7 +49,7 @@ def gather_spots():
     rnd = random.Random(31)
     x0, z0, w, d = CLEARING
     taken, out = [], []
-    for models, n in GROUPS:
+    for g, (models, n) in enumerate(GROUPS):
         placed = 0
         for _ in range(4000):
             if placed >= n:
@@ -59,6 +60,10 @@ def gather_spots():
             if any((x - a) ** 2 + (z - b) ** 2 < SPOT_ROOM * SPOT_ROOM for a, b in taken):
                 continue
             if (x - LAKE[0]) ** 2 + (z - LAKE[1]) ** 2 < LAKE[2] ** 2:
+                continue
+            # (D518: the kinds added in D515 also keep clear of the tool shop and the path's things: the first eight
+            # groups stay exactly where they were)
+            if g >= 8 and any((x - a) ** 2 + (z - b) ** 2 < 8.0 ** 2 for _m, _k, a, b, _y in DECOR + [STORE]):
                 continue
             taken.append((x, z))
             out.append((models[placed % len(models)], round(x, 2), round(z, 2), round(rnd.uniform(0, 360), 1)))
@@ -99,6 +104,8 @@ def woods():
     """The woods: trees everywhere in the clearing except the path and a glade round each spot, thicker toward the edge,
     and undergrowth (ferns, weeds, tall grass, flowers, stones) between them. Fixed seed: the same forest each run."""
     spots = [(x, z) for _m, x, z, _y in GATHER] + [(x, z) for _m, _k, x, z, _y in DECOR]  # noqa (GATHER set in main)
+    global NESTS
+    NESTS = [(x, z) for m, x, z, _y in GATHER if "bee_nest" in m]
     trees, under = [], []
     x0, z0, w, d = CLEARING
     for _ in range(16000):
@@ -109,6 +116,8 @@ def woods():
         if R.random() > (1.0 if edge < 6 else 0.45):  # (thinner in the middle)
             continue
         if not _free(x, z, [(a, b) for a, b in spots], GLADE) or not _free(x, z, [(a, b) for _m, _k, a, b, _y in trees], 2.6):
+            continue
+        if not _free(x, z, NESTS, 4.5):  # (D518: no tree's crown over a bees' nest: it must be seen)
             continue
         trees.append((R.choice(TREES), "TREE", round(x, 2), round(z, 2), round(R.uniform(0, 360), 1)))
     for _ in range(12000):

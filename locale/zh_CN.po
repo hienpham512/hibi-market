@@ -1281,6 +1281,9 @@ msgstr "点击即可拿在手上。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
 
+msgid "Click to give it a name"
+msgstr "点击给它起名"
+
 msgid "Click to paste · Esc cancel"
 msgstr "点击粘贴 · Esc 取消"
 
@@ -2909,6 +2912,9 @@ msgstr "会挡住道路"
 
 msgid "Its front needs a path"
 msgstr "正面需要道路"
+
+msgid "Its name is now %s."
+msgstr "它现在叫%s了。"
 
 msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
 msgstr "价格是固定的；特价（天气、季节、今日特供）时会上涨。"

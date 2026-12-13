@@ -27,7 +27,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"chase", &"keep_catch", &"sell_catch"]:
+	for action: StringName in [&"chase", &"keep_catch", &"sell_catch", &"rename_pet"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -128,6 +128,26 @@ func _keep_catch(r: BackendRequest) -> BackendResult:
 	game.pets[id] = {"kind": String(find.id), "hearts": 0, "petted": 0, "gift_day": -1, "since": game.now(), "fed": game.now()}
 	game.record(&"pet_kept")
 	return BackendResult.accept("", {"pet": id, "kind": String(find.id)})
+
+
+## D518: a kept pet's own name (1–16 letters; "" gives back its kind's name).
+const NAME_MOST: int = 16
+
+
+func _rename_pet(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pet", ""))
+	if not id.begins_with("wild_") or not game.pets.has(id):
+		return _no(&"bad_request")
+	var name_text: String = String(r.payload.get("name", "")).strip_edges()
+	if name_text.length() > NAME_MOST:
+		return _no(&"too_long")
+	var p: Dictionary = game.pets[id]
+	if name_text.is_empty():
+		p.erase("name")
+	else:
+		p["name"] = name_text
+	game.pets[id] = p
+	return BackendResult.accept("", {"name": name_text})
 
 
 ## Sold: coins by how rare it is.

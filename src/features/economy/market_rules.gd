@@ -3367,7 +3367,7 @@ static func group_of(piece: PlacePiece) -> String:
 
 const WILD_GROUPS: Dictionary = {"tree_persimmon": "fruit_persimmon", "tree_plum": "fruit_ume", "tree_yuzu": "fruit_yuzu",
 	"tree_peach": "fruit_peach", "bush_blueberry": "berry_blueberry", "bush_yusura": "berry_yusura",
-	"hydrangea_bush": "flower_ajisai", "flowers_kiku": "flower_kiku", "pen_bee_hives": "wild_hive"}
+	"hydrangea_bush": "flower_ajisai", "flowers_kiku": "flower_kiku", "wild_bee_nest": "wild_hive"}
 
 
 ## The find standing at a forest spot now: drawn from its group by rarity shares, the same all through one growth

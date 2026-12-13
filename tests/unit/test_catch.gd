@@ -132,3 +132,15 @@ func test_wishes_at_the_temple() -> void:
 			later = it
 	assert_eq(_ask(&"make_wish", {"item": String(later.id), "count": 1}).error, &"bad_request", "not before its level")
 	game.free()
+
+
+## D518: a kept pet can be given its own name (16 letters at most; empty gives back its kind's name).
+func test_pet_name() -> void:
+	_setup()
+	game.catches.append("squirrel")
+	var id: String = String(_ask(&"keep_catch", {"find": "squirrel"}).data.pet)
+	assert_true(_ask(&"rename_pet", {"pet": id, "name": "  Kuri  "}).accepted, "named")
+	assert_eq(String(game.pets[id].name), "Kuri", "its name, trimmed")
+	assert_eq(_ask(&"rename_pet", {"pet": id, "name": "A name far too long here"}).error, &"too_long", "16 letters at most")
+	assert_true(_ask(&"rename_pet", {"pet": id, "name": ""}).accepted and not game.pets[id].has("name"), "back to its kind's name")
+	game.free()

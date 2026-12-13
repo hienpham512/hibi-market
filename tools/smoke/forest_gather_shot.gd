@@ -42,6 +42,10 @@ func _process(_delta: float) -> bool:
 		var game = pl.game
 		for t in ["tool_pickaxe", "tool_saw", "tool_sickle", "tool_basket", "tool_shovel", "net"]:
 			game.farm_items[t] = 20
+		for k in game.gathered.keys():  # (the probe: every spot back, so the kind asked for is there)
+			if String(k).begins_with("gather:forest:"):
+				game.gathered.erase(k)
+		pl.play._show_orchard(f)
 		for i in f.layout.pieces.size():
 			var key: String = "gather:forest:%d" % i
 			if f.layout.pieces[i].kind == 10 and pl.play._find_at(f, f.piece_nodes[i]) != null and String(pl.play._find_at(f, f.piece_nodes[i]).group) == _group():
