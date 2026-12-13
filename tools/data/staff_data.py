@@ -54,6 +54,7 @@ def main():
     # 4, farm helpers up to 3); tsukumogami each have their own job: level 1
     caps = {"SELLER": 4, "HELPER": 3}
     def start_level(role, hire):
+        return 1  # (D539, the owner: "every helper starts at level 1: the special skill is enough for the price difference")
         if role not in caps:
             return 1
         costs = sorted({h for (i, _, r, _, _, h, _, _, _) in STAFF if r == role and not i.startswith("h")})

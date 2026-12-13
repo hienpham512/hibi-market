@@ -7501,7 +7501,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			for i: int in plots:
 				var bk: PlacePiece.Kind = farm.layout.pieces[i].kind
 				if (bk == PlacePiece.Kind.FIELD or bk == PlacePiece.Kind.PADDY) and MarketRules.growth(game, field_key(i)) < 0.0 \
-						and not (bk == PlacePiece.Kind.FIELD and (game.is_untilled(field_key(i)) or not MarketRules.plot_open(game, field_ordinal(farm, i)))):
+						and not _plot_locked(farm, i) and not (bk == PlacePiece.Kind.FIELD and game.is_untilled(field_key(i))):
 					bare += 1
 			for i: int in plots:
 				var k: PlacePiece.Kind = farm.layout.pieces[i].kind
@@ -7509,9 +7509,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					continue
 				if MarketRules.growth(game, field_key(i)) < 0.0 and bare <= keep_bare and not game.is_untilled(field_key(i)):
 					continue  # (D450: left for the order keeper)
-				if k == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(farm, i)) \
-						and MarketRules.growth(game, field_key(i)) < 1.0:
-					continue  # (D429, the owner 12 Dec: "helpers work the plots not unlocked yet": a locked plot is left alone)
+				if _plot_locked(farm, i) and MarketRules.growth(game, field_key(i)) < 1.0:
+					continue  # (D429, the owner 12 Dec: "helpers work the plots not unlocked yet": a locked plot, or a paddy not bought (D539), is left alone)
 				var key := field_key(i)
 				var g: float = MarketRules.growth(game, key)
 				var spot: Vector3 = farm.piece_nodes[i].position + Vector3(0, 0, 1.05 if k == PlacePiece.Kind.PADDY else 1.25)
@@ -7554,8 +7553,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
 						continue
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
-					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop_now,
-						"paddy": k == PlacePiece.Kind.PADDY, "ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
+					var r2: BackendResult = await _staff_ask(&"plant", _plant_payload(farm, i, key, crop_now), who)
 					_weighted_done(who, CROP_WEIGHTS, String(kinds_now.get(crop_now, "")) if r2.accepted else "")
 					if r2.accepted:
 						return
@@ -7767,6 +7765,24 @@ func _ingredient_needs(workshops: Array[String]) -> Dictionary:
 ## D412 (the owner 12 Dec: "the animal keeper also plants and harvests the crops and trees the feed needs when they run
 ## out; the factory keeper the same for its ingredients"): a keeper grows what is short: a ripe plot of it harvested,
 ## a tree bearing it cared for or picked, else a bare plot sown with it (its seeds bought if out and the coins allow).
+## D539 (the owner: "helpers plant and harvest in rice paddies not bought yet"): a plot not unlocked, or a paddy not
+## bought: helpers leave it alone (only a crop already ripe there is picked).
+func _plot_locked(farm: FarmBase, i: int) -> bool:
+	var k: PlacePiece.Kind = farm.layout.pieces[i].kind
+	if k == PlacePiece.Kind.PADDY:
+		return not MarketRules.paddy_open(game, paddy_ordinal(farm, i))
+	return k == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(farm, i))
+
+
+## D539: a helper's plant request, with the plot's or the paddy's number so the rules check it is bought.
+func _plant_payload(farm: FarmBase, i: int, key: String, crop: String) -> Dictionary:
+	var paddy: bool = farm.layout.pieces[i].kind == PlacePiece.Kind.PADDY
+	var payload: Dictionary = {"field": key, "crop": crop, "paddy": paddy, "ordinal": 0 if paddy else field_ordinal(farm, i)}
+	if paddy:
+		payload["paddy_ordinal"] = paddy_ordinal(farm, i)
+	return payload
+
+
 ## True when it did one thing.
 func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 	if need.is_empty():
@@ -7810,7 +7826,7 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
 			continue
 		var key := field_key(i)
-		if MarketRules.growth(game, key) >= 0.0 or (k == PlacePiece.Kind.FIELD and (game.is_untilled(key) or not MarketRules.plot_open(game, field_ordinal(farm, i)))):
+		if MarketRules.growth(game, key) >= 0.0 or _plot_locked(farm, i) or (k == PlacePiece.Kind.FIELD and game.is_untilled(key)):
 			continue
 		var paddy: bool = k == PlacePiece.Kind.PADDY
 		var crop: String = ""
@@ -7830,8 +7846,7 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
 			continue
 		await _go_work(who, farm, farm.piece_nodes[i].position + Vector3(0, 0, 1.25), farm.piece_nodes[i].position)
-		var rp: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop, "paddy": paddy,
-			"ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
+		var rp: BackendResult = await _staff_ask(&"plant", _plant_payload(farm, i, key, crop), who)
 		return rp.accepted
 	return false
 

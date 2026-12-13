@@ -1,5 +1,6 @@
 extends "res://tests/test_case.gd"
-## D500: a dearer seller or farm helper is hired at a higher level (each 15% faster); the cheapest at level 1.
+## D539 (the owner: "every helper starts at level 1: the special skill is enough for the price difference"; D500 had
+## dearer ones start higher): whatever the price, a new hire is level 1.
 
 var game: GameState
 var backend: LocalBackend
@@ -15,13 +16,12 @@ func _setup() -> void:
 	MarketRules.new(game).register(backend)
 
 
-func test_dearer_ones_start_higher() -> void:
+func test_every_hire_starts_at_level_one() -> void:
 	_setup()
-	var cheap: StaffData = game.staff_types.get(&"s01_okane") as StaffData
+	for d: Variant in game.staff_types.values():
+		assert_eq((d as StaffData).start_level, 1, "%s starts at level 1" % (d as StaffData).id)
 	var dear: StaffData = game.staff_types.get(&"s12_ishida") as StaffData
-	assert_true(cheap != null and dear != null, "the data has both")
-	assert_true(dear.hire_cost > cheap.hire_cost and dear.start_level > cheap.start_level, "the dearer one starts higher")
+	assert_true(dear != null, "the data has the dear one")
 	backend.submit(BackendRequest.new(&"hire_staff", {"who": "s12_ishida"}))
-	assert_eq(int(game.staff["s12_ishida"].level), dear.start_level, "hired at its starting level")
-	assert_true(MarketRules.staff_speed(game, "s12_ishida") > 1.0, "and so faster from the first day")
+	assert_eq(int(game.staff["s12_ishida"].level), 1, "hired at level 1")
 	game.free()

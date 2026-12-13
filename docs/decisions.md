@@ -6828,3 +6828,10 @@ hands like humans; free to decide the rig". D531's 2.5x was set on the node, whi
 world scale: now the model itself (model_scale), the shadow and the name tag raised to match. MarketCharacter.spirit_motion
 (the night staff on the farm and at the counters): at work they rock side to side with a hop on each swing; moving, a
 waddle leaning forward with little hops; standing, a slow sway; eased between, over the float and bob.
+
+## D539 — Helpers leave unbought paddies alone; every helper starts at level 1 (13 Dec 2026)
+The owner: "helpers plant and harvest in the rice paddies not bought yet": the crop keeper's and the order keeper's
+plot checks covered only fields; GamePlay._plot_locked covers paddies too (MarketRules.paddy_open), and a helper's plant
+request carries the paddy's number (_plant_payload), so the rules refuse an unbought paddy as they do the player's.
+"Make all helpers start at lvl 1: the special skill is enough for the price difference": every StaffData.start_level
+is 1 (tools/data/staff_data.py; D500's price ranks dropped); the hire card no longer shows a starting level.
