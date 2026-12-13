@@ -6191,3 +6191,27 @@ the order takers' list and the pharmacy) now needs `farm_makes`: crops, fruit an
 a farm workshop that is built; never a stall's dish (cooked at the market as it is bought: it can't be kept or
 delivered). Today's special may still be a dish (a sale bonus, not an order). Open orders, taken orders, offers and
 wishes that can't be done are dropped once when the game starts (and as before at each new season). 418 pass.
+
+## D468 — The stall window reordered, an Upgrade tab, stalls renamed; fewer goods on a shelf by type (13 Dec 2026)
+The owner: "reorder: setup, staff, upgrade, queue, sales, front view; remove upgrade in setup; in upgrade, the
+details of what's needed; in setup, an option to change the name of the stall/store", "with less of each good on the
+stalls, the number of goods listed must be lower too, by the stall's type", and "the staff's job list must show the
+stall's name, or a number when it has the default one".
+- Tabs: Setup (Ingredients for a food stall), Staff, Upgrade, Queue, Sales, Front view; opens on Setup. Callers name
+  the tab (`GamePlay.stall_tab("queue")`), not its number.
+- Upgrade tab: the level now and what it gives; the next level's goods on the shelf, most of each, sales speed (12% a
+  level), a restaurant's seats; what it takes (coins and kokorozuke with what the player has, each material with the
+  storehouse's count); why it can't be done yet; the ladder of levels. Setup no longer has the upgrade button.
+- Setup: a Name field (rename_place {id, name}, 1-20 characters, "" gives back the town name; GameState.place_names,
+  saved). `_place_names` uses the player's names first; the staff job list uses `_place_names` (own name, or the town
+  name numbered: "Dango café 2").
+- TownBuildingData.stock_slots (levels 1-4): vegetables 4/5/6/7; flowers, fish, tofu, sweets, tea house, dango café,
+  sushi 3/4/5/6; taiyaki and the goods stall 2/3/4/5; imported goods 2/3/3/4; other places the common table. Once a
+  game, a shelf with more goods than now fit gives its last ones back to the storehouse (fit_shelves).
+
+## D469 — The day card: one line of essentials, today's extras under it when needed (13 Dec 2026)
+The owner (D464's wrapped card left the customers and bell alone on a second line): "this does not look good at all".
+The first line always holds the day ring, the time, the customers and the bell; today's extras sit between the time
+and the customers while the whole line fits beside the status card, else on a second line of chips under it,
+right-aligned (wrapping again only if wider than the room). Dividers only between parts that show. Pictures
+hud_1024x768_chips.png, hud_1600x900_chips.png.

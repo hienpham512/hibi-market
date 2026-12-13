@@ -18,3 +18,4 @@ icon = "town_flowers"
 limit = 0
 emblem = "花"
 stock_each = PackedInt32Array(6, 9, 12, 15)
+stock_slots = PackedInt32Array(3, 4, 5, 6)

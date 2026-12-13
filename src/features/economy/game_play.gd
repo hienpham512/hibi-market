@@ -599,6 +599,10 @@ func _season_swap() -> void:
 		if _drop_undoable() > 0:
 			game.next_order_at = 0
 			game.notify()
+		var levels: Dictionary = {}  # (D468: shelves over their type's number of goods give the last ones back)
+		for store: Variant in game.stock:
+			levels[String(store)] = game.building_level(&"market", StringName(String(store)), 1)
+		ask(&"fit_shelves", {"levels": levels})
 	var season: String = Weather.season_of(game.now())
 	if game.order_season == season:
 		return
@@ -1002,7 +1006,7 @@ func _helpers_restock() -> void:
 			_seller_dry[key] = true
 			var who_name: String = game.staff_name(String(sellers[0]))  # (D423: their own name, never the key)
 			notify("out_of_stock", tr("%s has nothing left to put out at %s: the storehouse is out of its goods.") % [who_name,
-				String(_place_names().get(key, tr(slot.display_name)))], func() -> void: open_store(market, slot, 2))
+				String(_place_names().get(key, tr(slot.display_name)))], func() -> void: open_store(market, slot, stall_tab("queue")))
 		elif any_spare:
 			_seller_dry.erase(key)
 
@@ -2931,10 +2935,15 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 
 # --- the market -----------------------------------------------------------------------------------------------------
 
-## A stall, store or restaurant (game-flow v4 3.1–3.3, D102): its live view. Sales (this market day's, newest first),
-## Stock (the shelf, prices, restock), Queue (who waits, how long, who left), Staff (its sellers), Front view (the
-## camera at eye level in front of it). Opens on Sales while the market is open, on Stock while it is closed.
-const STALL_TABS: Array = ["sales", "stock", "queue", "staff", "front"]
+## A stall, store or restaurant (game-flow v4 3.1–3.3, D102): its live view. D468 (the owner: "reorder: setup, staff,
+## upgrade, queue, sales, front view"): Setup (its name, the shelf; a food stall's ingredients), Staff (its sellers),
+## Upgrade (what the next level gives and everything it takes), Queue (who waits, how long, who left), Sales (this
+## market day's, newest first), Front view (the camera at eye level in front of it). Opens on Setup.
+const STALL_TABS: Array[String] = ["setup", "staff", "upgrade", "queue", "sales", "front"]
+
+
+static func stall_tab(tab_name: String) -> int:
+	return maxi(0, STALL_TABS.find(tab_name))
 
 
 func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
@@ -2943,21 +2952,116 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	var w := CatalogWindow.new()
 	w.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
 	w.tab_width = 138.0  # (D416: "Ingredients" whole)
-	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
 	var town := game.lot_type(slot.id)
 	var cooks: bool = town != null and not StallKitchen.recipes_for(game, town.id).is_empty()
 	if cooks:  # (D416: a food stall's shelf holds the ingredients; its dishes are made as they are bought)
-		w.tabs.append(["shop", tr("Ingredients"), func(win: CatalogWindow) -> void: _fill_stall_ingredients(win, p, slot)])
+		w.tabs.append(["shop", tr("Ingredients"), func(win: CatalogWindow) -> void:
+			_stall_name_row(win, slot)
+			_fill_stall_ingredients(win, p, slot)])
 	else:
-		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
-	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
+		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void:
+			_stall_name_row(win, slot)
+			_fill_stall_stock(win, p, slot)])
 	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
+	w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_stall_upgrade(win, p, slot)])
+	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
+	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
 	w.tabs.append(["camera", tr("Front view"), func(win: CatalogWindow) -> void: _fill_stall_front(win, p, slot)])
 	open_window(w)
-	if at_tab < 0:
-		at_tab = 1  # (the cooking, or the setup)
 	if at_tab > 0:
 		w.show_tab(at_tab)
+
+
+## D468 (the owner: "in Setup, an option to change the name of the stall, store…"): its name, the player's to set; ""
+## gives back the town's own name. Shown wherever the place is named (its window, the lists, the reports).
+func _stall_name_row(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 8)
+	row.add_child(_plain(tr("Name"), 10, Color(UiPanel.TEXT, 0.7)))
+	var field := LineEdit.new()
+	field.text = String(_place_names().get(String(slot.id), tr(slot.display_name)))
+	field.placeholder_text = tr(slot.display_name)
+	field.max_length = MarketRules.PLACE_NAME_MAX
+	field.custom_minimum_size = Vector2(220, 30)
+	field.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
+	field.select_all_on_focus = true
+	row.add_child(field)
+	var rename := func() -> void:
+		var r: BackendResult = await ask(&"rename_place", {"id": String(slot.id), "name": field.text})
+		if r.accepted:
+			_sound(&"pop")
+			if is_instance_valid(_window):
+				_window.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
+			_refresh_window()
+	field.text_submitted.connect(func(_t: String) -> void: rename.call())
+	var save_b: Button = UiStyle.button(tr("Rename"), 10)
+	save_b.pressed.connect(func() -> void: rename.call())
+	row.add_child(save_b)
+	w.row(row)
+
+
+## D468 (the owner: "in Upgrade, the details of what is needed"): the level now and what the next gives (goods on the
+## shelf, the most of each, quicker sales, a restaurant's seats), everything it takes (coins, kokorozuke, each material
+## with what the storehouse has) and why it can't be done yet; then the ladder of every level.
+func _fill_stall_upgrade(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var top: int = maxi(1, slot.levels.size())
+	var restaurant: bool = MarketVisitors.is_restaurant(slot)
+	var describe := func(level: int) -> String:
+		var room: Vector2i = MarketRules.room(game, store, level)
+		var faster: int = roundi((1.0 - maxf(0.4, 1.0 - 0.12 * float(level - 1))) * 100.0)
+		var text: String = tr("%d goods on the shelf, up to %d of each") % [room.x, room.y]
+		if faster > 0:
+			text += " · " + tr("sells %d%% faster") % faster
+		if restaurant:
+			text += " · " + tr("%d seats") % (2 + level)
+		return text
+	var now_row := HBoxContainer.new()
+	now_row.add_theme_constant_override(&"separation", 12)
+	now_row.add_child(Icons.amount("star", tr("Level %d/%d") % [slot.level, top], 26.0, UiPanel.TEXT))
+	now_row.add_child(_plain(describe.call(slot.level), 11))
+	w.row(now_row)
+	if slot.level >= top:
+		w.note(tr("Fully upgraded."))
+	else:
+		var cost: Dictionary = GameState.upgrade_cost(slot.level)
+		var mats: Dictionary = Materials.upgrade_items(slot.level)
+		w.row(_plain(tr("Level %d: %s") % [slot.level + 1, describe.call(slot.level + 1)], 12, Color("ffd59a")))
+		w.row(_plain(tr("It takes:"), 10, Color(UiPanel.TEXT, 0.7)))
+		var price := HBoxContainer.new()
+		price.add_theme_constant_override(&"separation", 16)
+		price.add_child(Icons.amount("coin", tr("%d (you have %d)") % [int(cost.coins), game.coins], 24.0,
+			UiPanel.TEXT if game.coins >= int(cost.coins) else UiStyle.ERROR))
+		if int(cost.fox) > 0:
+			price.add_child(Icons.amount("kokorozuke", tr("%d (you have %d)") % [int(cost.fox), game.fox], 24.0,
+				UiPanel.TEXT if game.fox >= int(cost.fox) else UiStyle.ERROR))
+		w.row(price)
+		if not mats.is_empty():
+			w.row(_mats_row(mats))  # (each material with what the storehouse has)
+		var why: String = ""
+		if game.coins < int(cost.coins):
+			why = tr("Not enough money yet.")
+		elif game.fox < int(cost.fox):
+			why = tr("Not enough kokorozuke yet.")
+		elif not Materials.has_all(game, mats):
+			why = tr("Not enough materials yet.")
+		var up_row := HBoxContainer.new()
+		up_row.add_theme_constant_override(&"separation", 12)
+		var up: Button = UiStyle.button(tr("Upgrade to level %d") % (slot.level + 1), 12)
+		UiStyle.kind(up, &"buy")
+		up.disabled = not why.is_empty()
+		up.tooltip_text = why
+		up.pressed.connect(func() -> void:
+			close_window()
+			_upgrade(p, slot))
+		up_row.add_child(up)
+		if not why.is_empty():
+			up_row.add_child(_plain(why, 10, UiStyle.ERROR))
+		w.row(up_row)
+	for level: int in range(1, top + 1):  # (the ladder: every level, the ones reached ticked)
+		var done: bool = level <= slot.level
+		w.row(_plain(("✓  " if done else "·  ") + tr("Level %d: %s") % [level, describe.call(level)], 10,
+			UiStyle.GOOD if done else Color(UiPanel.TEXT, 0.7)))
 
 
 ## A small picture for a row: a customer's or a staff member's portrait (in a frame of `frame` colour), or an item.
@@ -3261,21 +3365,6 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		w.row(add)
 	elif plan.is_empty():
 		w.note(tr("Nothing for this place in the storehouse: grow or make some at the farm."))
-	if slot.level < slot.levels.size():
-		var next: Vector2i = MarketRules.room(game, store, slot.level + 1)
-		var cost: Dictionary = GameState.upgrade_cost(slot.level)
-		var up_row := HBoxContainer.new()
-		up_row.add_theme_constant_override(&"separation", 10)
-		up_row.add_child(_plain(tr("Level %d: %d goods, up to %d each") % [slot.level + 1, next.x, next.y], 10, Color(UiPanel.TEXT, 0.7)))
-		var mats: Dictionary = Materials.upgrade_items(slot.level)
-		var up: Button = UiStyle.button(tr("Upgrade") + Money.t("  %d銭") % int(cost.coins) + (Money.t("+%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
-			+ "  " + _materials_text(mats), 10)
-		up.disabled = game.coins < int(cost.coins) or game.fox < int(cost.fox) or not Materials.has_all(game, mats)
-		up.pressed.connect(func() -> void:
-			close_window()
-			_upgrade(p, slot))
-		up_row.add_child(up)
-		w.row(up_row)
 
 
 ## Is there anything Fill shelf would change (room on the shelf or below its most, and goods in the storehouse)?
@@ -4988,7 +5077,7 @@ func open_market() -> bool:
 			if slot.in_menu:
 				if places.current != &"market":
 					places.switch_to(&"market")
-				open_store(market, slot, 1)
+				open_store(market, slot, stall_tab("setup"))
 				break
 		return false
 	var r: BackendResult = await ask(&"open_market", {})
@@ -5085,6 +5174,13 @@ func _place_names() -> Dictionary:
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.layout == null:
 		return out
+	_name_counts(market, out)
+	for id: Variant in game.place_names:  # (D468: the player's own names first)
+		out[String(id)] = String(game.place_names[id])
+	return out
+
+
+func _name_counts(market: MarketBase, out: Dictionary) -> void:
 	var count: Dictionary = {}
 	for b: BuildingSlot in market.layout.buildings:
 		count[b.display_name] = int(count.get(b.display_name, 0)) + 1
@@ -5096,7 +5192,6 @@ func _place_names() -> Dictionary:
 			if int(seen[b.display_name]) > 1:
 				name_text = "%s %d" % [name_text, int(seen[b.display_name])]
 		out[String(b.id)] = name_text
-	return out
 
 
 ## The next market (game-flow 6): the weather now, the moon, a fair, the special, the merchant ship, a new face.
@@ -7296,8 +7391,12 @@ func _jobs_for(d: StaffData) -> Array[String]:
 
 
 func _job_name(job: String) -> String:
-	if job.begins_with("store:"):
-		var t: TownBuildingData = game.lot_type(StringName(job.trim_prefix("store:")))
+	if job.begins_with("store:"):  # (D468: the place's own name, or its town name numbered when there are several)
+		var id: String = job.trim_prefix("store:")
+		var names: Dictionary = _place_names()
+		if names.has(id):
+			return String(names[id])
+		var t: TownBuildingData = game.lot_type(StringName(id))
 		return tr(t.display_name) if t != null else job
 	return tr(String(JOB_NAMES.get(job, job)))
 
@@ -7882,7 +7981,7 @@ func _notify_tick() -> void:
 			if empty and _stocked.has(key) and not _out_told.has(key):
 				_out_told[key] = true
 				notify("out_of_stock", tr("%s is out of stock") % String(_place_names().get(key, tr(slot.display_name))),
-					func() -> void: open_store(market, slot, 2), tr("%d stalls out of stock"))
+					func() -> void: open_store(market, slot, stall_tab("setup")), tr("%d stalls out of stock"))
 			elif not empty:
 				_stocked[key] = true
 				_out_told.erase(key)
@@ -8081,7 +8180,7 @@ func overnight_shot(name: String) -> void:
 				pick.display_name = "Noodle shop"
 				pick.in_menu = true
 				game.lots["shot_noodle"] = "noodle"
-				open_store(m, pick, 1))
+				open_store(m, pick, stall_tab("setup")))
 		"seasonal":
 			places.switch_to(&"farm")
 			var crops: Array[String] = ["bamboo_shoot", "sakura_leaf", "edamame", "cucumber", "eggplant", "watermelon", "chestnut",

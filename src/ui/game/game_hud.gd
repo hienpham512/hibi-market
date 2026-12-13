@@ -73,7 +73,10 @@ var _preview_key: String = ""
 var _market_key: String = ""
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
-var _corner: HFlowContainer
+var _corner: HBoxContainer
+## D469: the day card's second line: today's extras when they don't fit beside the time (a flow, right-aligned).
+var _chip_row: HFlowContainer
+var _chips_inline: bool = true
 ## D463: the top's two parts: the left column (status card, Menu and Chapters, the menu or the goals) and the day card.
 const EDGE: float = 12.0
 var _left: VBoxContainer
@@ -184,13 +187,27 @@ func _ready() -> void:
 	_day_card.offset_right = -EDGE
 	_day_card.offset_top = EDGE
 	add_child(_day_card)
-	# D463 (the owner: "make the card on the right wrap its items inside"): its parts flow onto a second line within the
-	# card when the room beside the status card runs out (_fit_top sets the card's width)
-	_corner = HFlowContainer.new()
-	_corner.add_theme_constant_override(&"h_separation", 0)
-	_corner.add_theme_constant_override(&"v_separation", 2)
-	_corner.alignment = FlowContainer.ALIGNMENT_END
-	_day_card.add_child(_corner)
+	# D469 (the owner: the wrapped card "does not look good at all"): the first line always holds the day ring, the time,
+	# the customers and the bell together; today's extras sit between the time and the customers while there is room,
+	# else on a second line of chips under them, right-aligned (_fit_top)
+	var day_rows := VBoxContainer.new()
+	day_rows.add_theme_constant_override(&"separation", 0)
+	_day_card.add_child(day_rows)
+	_corner = HBoxContainer.new()
+	_corner.add_theme_constant_override(&"separation", 0)
+	_corner.alignment = BoxContainer.ALIGNMENT_END
+	day_rows.add_child(_corner)
+	_chip_row = HFlowContainer.new()
+	_chip_row.add_theme_constant_override(&"h_separation", 0)
+	_chip_row.add_theme_constant_override(&"v_separation", 4)
+	_chip_row.alignment = FlowContainer.ALIGNMENT_END
+	var chip_pad := MarginContainer.new()  # (a little room under the first line and at the card's right edge)
+	chip_pad.add_theme_constant_override(&"margin_top", 2)
+	chip_pad.add_theme_constant_override(&"margin_bottom", 4)
+	chip_pad.add_theme_constant_override(&"margin_right", 4)
+	chip_pad.add_child(_chip_row)
+	chip_pad.visible = false  # (shown by _fit_top when today's extras need the second line)
+	day_rows.add_child(chip_pad)
 	# the time large, the part of the day beside it; under them the day and the weather (its tooltip: the rest, D247)
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 5, 14, 5))
 	_clock_pill = clock_pill
@@ -506,39 +523,64 @@ static func grouped(n: int) -> String:
 	return ("-" if n < 0 else "") + digits + out
 
 
-## D463: the day card keeps to the top right, beside the status card: as wide as its parts in one line when there is
-## room, else as wide as the room, its parts wrapping onto more lines inside it. The faint line between parts shows only
-## between neighbours on the same line.
+## D469: the day card keeps to the top right, beside the status card. Today's extras go beside the time while the
+## whole line fits the room there, else onto the card's second line (wrapping again only if they are wider than the
+## room). The faint line between parts only between neighbours that show.
 func _fit_top() -> void:
 	if _day_card == null or _status_card == null:
 		return
 	var width: float = get_viewport().get_visible_rect().size.x
 	var room: float = maxf(220.0, width - EDGE * 2.0 - _status_card.size.x - 14.0)
 	var pad: float = _day_card.get_theme_stylebox(&"panel").get_minimum_size().x
-	var full: float = 0.0
+	var essentials: float = 0.0
+	var chips: float = 0.0
 	for c: Node in _corner.get_children():
-		if c is Control and (c as Control).visible:
-			full += (c as Control).get_combined_minimum_size().x
-	var want: float = minf(full, room - pad)
-	if not is_equal_approx(_corner.custom_minimum_size.x, want):
-		_corner.custom_minimum_size.x = want
+		if c is Control and (c as Control).visible and not _today_chips.has(c):
+			essentials += (c as Control).get_combined_minimum_size().x
+	for c: Control in _today_chips:
+		chips += c.get_combined_minimum_size().x
+	var inline: bool = essentials + chips <= room - pad
+	if inline != _chips_inline:
+		_chips_inline = inline
+		_place_chips()
+	var flow_w: float = 0.0 if inline else minf(chips, room - pad - 4.0)
+	if not is_equal_approx(_chip_row.custom_minimum_size.x, flow_w):
+		_chip_row.custom_minimum_size.x = flow_w
+	_chip_row.get_parent().visible = not inline and not _today_chips.is_empty()
 	var w: float = _day_card.get_combined_minimum_size().x  # (pinned to the right edge: it grows and shrinks leftward)
 	if not is_equal_approx(_day_card.offset_left, _day_card.offset_right - w):
 		_day_card.offset_left = _day_card.offset_right - w
-	# what shows under the top (the notifications, the short messages, the hint) starts below the day card, however many
-	# lines it has
+	# what shows under the top (the notifications, the short messages, the hint) starts below the day card
 	var below: float = _day_card.offset_top + _day_card.get_combined_minimum_size().y + 8.0
 	for c: Node in get_children():
 		if c is NotificationStack and not is_equal_approx((c as Control).offset_top, below):
 			(c as Control).offset_top = below
 	_toast_pill.offset_top = maxf(70.0, below + 6.0)
 	_hint.offset_top = maxf(104.0, below + 40.0)
+	var first: bool = true
 	for c: Node in _corner.get_children():
+		if not (c is Control and (c as Control).visible):
+			continue
 		if c is UiPanel:
 			var st := (c as UiPanel).get_theme_stylebox(&"panel") as StyleBoxFlat
-			var line: int = 1 if (c as Control).position.x > 1.0 else 0
+			var line: int = 0 if first else 1
 			if st != null and st.border_width_left != line:
 				st.border_width_left = line
+		first = false
+
+
+## Today's chips beside the time (inline) or on the second line.
+func _place_chips() -> void:
+	var at: int = _clock_pill.get_index() + 1
+	for c: Control in _today_chips:
+		if c.get_parent() != null:
+			c.get_parent().remove_child(c)
+		if _chips_inline:
+			_corner.add_child(c)
+			_corner.move_child(c, at)
+			at += 1
+		else:
+			_chip_row.add_child(c)
 
 
 ## A small red dot with a number (things waiting: orders).
@@ -632,16 +674,13 @@ func set_today(entries: Array) -> void:
 		return
 	_today_key = key
 	for c: Control in _today_chips:
-		_corner.remove_child(c)
+		if c.get_parent() != null:
+			c.get_parent().remove_child(c)
 		c.queue_free()
 	_today_chips.clear()
-	var at: int = _clock_pill.get_index() + 1
 	for e: Array in entries:
-		var chip: Control = _today_entry(String(e[0]), String(e[1]))
-		_corner.add_child(chip)
-		_corner.move_child(chip, at)
-		at += 1
-		_today_chips.append(chip)
+		_today_chips.append(_today_entry(String(e[0]), String(e[1])))
+	_place_chips()
 
 
 ## Polish-03 #2 (the owner: "the special text overlaps the icon"): one of the day's extras as its picture on the left

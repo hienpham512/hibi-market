@@ -63,7 +63,7 @@ func run(on: Places, to_folder: String) -> void:
 	_log("seated %d, sales %d" % [market.visitors._seats.size(), DayRecord.total(game.today.get("sold", {}))])
 	await _wait(10.0)
 	_log("after eating: sales %d" % DayRecord.total(game.today.get("sold", {})))
-	play.open_store(market, places_open[0], 2)
+	play.open_store(market, places_open[0], GamePlay.stall_tab("queue"))
 	await _wait(0.6)
 	await _shot("e03_restaurant_queue_tab")
 	play.close_window()

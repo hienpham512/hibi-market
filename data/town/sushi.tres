@@ -18,3 +18,4 @@ icon = "town_sushi"
 limit = 0
 emblem = "鮨"
 stock_each = PackedInt32Array(3, 5, 7, 9)
+stock_slots = PackedInt32Array(3, 4, 5, 6)

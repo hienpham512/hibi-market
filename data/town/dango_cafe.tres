@@ -18,3 +18,4 @@ icon = "town_dango_cafe"
 limit = 0
 emblem = "団"
 stock_each = PackedInt32Array(4, 6, 8, 10)
+stock_slots = PackedInt32Array(3, 4, 5, 6)

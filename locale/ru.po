@@ -12,11 +12,17 @@ msgstr "%+d по сравнению с прошлым днём"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "В руке семена (%d, %s): ведите над пустыми грядками, чтобы посадить."
 
+msgid "%d (you have %d)"
+msgstr "%d (у вас %d)"
+
 msgid "%d a day"
 msgstr "%d в день"
 
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
+
+msgid "%d goods on the shelf, up to %d of each"
+msgstr "%d товаров на полке, до %d каждого"
 
 msgid "%d h"
 msgstr "%d ч"
@@ -59,6 +65,9 @@ msgstr "%d очков в этой ветке"
 
 msgid "%d rare seeds in hand."
 msgstr "%d редких семян в руке."
+
+msgid "%d seats"
+msgstr "%d мест"
 
 msgid "%d seeds · %d狐"
 msgstr "%d семян · %d狐"
@@ -2133,6 +2142,9 @@ msgstr "Мест нет: расширьте постройку."
 msgid "Fully expanded: it can't get any bigger."
 msgstr "Расширено полностью: больше некуда."
 
+msgid "Fully upgraded."
+msgstr "Улучшено до максимума."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Полностью улучшено: самая длинная очередь и самая быстрая работа."
 
@@ -2739,6 +2751,9 @@ msgstr "Ветрено: лёгкие сиденья и зонтики не ис�
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Нужен уход, прежде чем снова будет урожай: до тех пор плодов нет."
 
+msgid "It takes:"
+msgstr "Нужно:"
+
 msgid "It would block a path"
 msgstr "Это перекроет дорожку"
 
@@ -3057,8 +3072,11 @@ msgstr "Уровень %d ничего нового не открывает."
 msgid "Level %d opens:"
 msgstr "Уровень %d открывает:"
 
-msgid "Level %d: %d goods, up to %d each"
-msgstr "Уровень %d: %d товаров, до %d каждого"
+msgid "Level %d/%d"
+msgstr "Уровень %d/%d"
+
+msgid "Level %d: %s"
+msgstr "Уровень %d: %s"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
@@ -3413,6 +3431,9 @@ msgstr "Мифический"
 
 msgid "Nails"
 msgstr "Гвозди"
+
+msgid "Name"
+msgstr "Название"
 
 msgid "Name your market and farm"
 msgstr "Назовите рынок и ферму"
@@ -6257,6 +6278,9 @@ msgstr "возвращено, с благодарностью"
 
 msgid "seeds"
 msgstr "(семена)"
+
+msgid "sells %d%% faster"
+msgstr "продаёт на %d%% быстрее"
 
 msgid "sells for"
 msgstr "продаётся за"

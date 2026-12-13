@@ -23,6 +23,8 @@ func _process(_delta: float) -> bool:
 		pl.play.open_staff()
 	if frame == 200 and OS.get_cmdline_user_args().has("--menu"):
 		pl.hud._burger.pressed.emit()
+	if frame == 235 and OS.get_cmdline_user_args().has("--chips"):
+		pl.play.process_mode = Node.PROCESS_MODE_DISABLED  # (the game's own extras no longer replace the test's)
 	if frame >= 240 and OS.get_cmdline_user_args().has("--chips"):
 		pl.hud.set_today([["rice", "Special ×2"], ["lantern", "Fair 30/30"], ["kitsunebi", "Blessed"], ["person", "Rush hour"], ["coin", "Market day"]])
 	if frame == 260:

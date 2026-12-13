@@ -12,11 +12,17 @@ msgstr "%+d rispetto al giorno prima"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d semi di %s in mano: passa sui campi vuoti per piantare."
 
+msgid "%d (you have %d)"
+msgstr "%d (ne hai %d)"
+
 msgid "%d a day"
 msgstr "%d al giorno"
 
 msgid "%d blueprints built"
 msgstr "%d progetti costruiti"
+
+msgid "%d goods on the shelf, up to %d of each"
+msgstr "%d prodotti sullo scaffale, fino a %d ciascuno"
 
 msgid "%d h"
 msgstr "%d h"
@@ -59,6 +65,9 @@ msgstr "%d punti in questo ramo"
 
 msgid "%d rare seeds in hand."
 msgstr "%d semi rari in mano."
+
+msgid "%d seats"
+msgstr "%d posti"
 
 msgid "%d seeds · %d狐"
 msgstr "%d semi · %d狐"
@@ -2133,6 +2142,9 @@ msgstr "Pieno: amplia l'edificio per avere più posto."
 msgid "Fully expanded: it can't get any bigger."
 msgstr "Ampliato al massimo: non può crescere di più."
 
+msgid "Fully upgraded."
+msgstr "Potenziato al massimo."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Completamente migliorato: la coda più lunga e il lavoro più rapido."
 
@@ -2739,6 +2751,9 @@ msgstr "C'è vento: sedili leggeri e ombrelloni non si possono usare."
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Ha bisogno di cure prima di dare frutti di nuovo: fino ad allora, niente."
 
+msgid "It takes:"
+msgstr "Serve:"
+
 msgid "It would block a path"
 msgstr "Bloccherebbe un sentiero"
 
@@ -3057,8 +3072,11 @@ msgstr "Il livello %d non apre niente di nuovo."
 msgid "Level %d opens:"
 msgstr "Il livello %d apre:"
 
-msgid "Level %d: %d goods, up to %d each"
-msgstr "Livello %d: %d merci, fino a %d ciascuna"
+msgid "Level %d/%d"
+msgstr "Livello %d/%d"
+
+msgid "Level %d: %s"
+msgstr "Livello %d: %s"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Illumina la città con le lanterne e resta aperto dopo il tramonto."
@@ -3413,6 +3431,9 @@ msgstr "Mitico"
 
 msgid "Nails"
 msgstr "Chiodi"
+
+msgid "Name"
+msgstr "Nome"
 
 msgid "Name your market and farm"
 msgstr "Dai un nome al mercato e alla fattoria"
@@ -6257,6 +6278,9 @@ msgstr "restituito, ringraziato"
 
 msgid "seeds"
 msgstr "(semi)"
+
+msgid "sells %d%% faster"
+msgstr "vende il %d%% più in fretta"
 
 msgid "sells for"
 msgstr "si vende a"

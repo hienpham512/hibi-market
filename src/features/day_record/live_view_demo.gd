@@ -59,16 +59,16 @@ func run(on: Places, to_folder: String) -> void:
 		MarketRules.sales_at(game, String(sweets.id)).size(), market.visitors.line_length(String(veg.id)),
 		market.visitors.line_length(String(sweets.id))])
 	await _shot("p3_01_market_running_okane_serving")
-	for t: Array in [[0, "p3_02_sales_tab"], [1, "p3_03_stock_tab"], [2, "p3_04_queue_tab"], [3, "p3_05_staff_tab_okane"], [4, "p3_07_front_view_tab"]]:
+	for t: Array in [[GamePlay.stall_tab("sales"), "p3_02_sales_tab"], [GamePlay.stall_tab("setup"), "p3_03_stock_tab"], [GamePlay.stall_tab("queue"), "p3_04_queue_tab"], [GamePlay.stall_tab("staff"), "p3_05_staff_tab_okane"], [GamePlay.stall_tab("front"), "p3_07_front_view_tab"]]:
 		play.open_store(market, veg, int(t[0]))
 		await _wait(0.7)
 		await _shot(String(t[1]))
 		play.close_window()
-	play.open_store(market, sweets, 3)
+	play.open_store(market, sweets, GamePlay.stall_tab("staff"))
 	await _wait(0.7)
 	await _shot("p3_06_staff_tab_no_seller")
 	play.close_window()
-	play.open_store(market, sweets, 2)
+	play.open_store(market, sweets, GamePlay.stall_tab("queue"))
 	await _wait(0.7)
 	await _shot("p3_04b_queue_tab_by_hand")
 	play.close_window()

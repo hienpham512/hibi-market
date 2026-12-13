@@ -12,11 +12,17 @@ msgstr "比前一天 %+d"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
 
+msgid "%d (you have %d)"
+msgstr "%d（拥有 %d）"
+
 msgid "%d a day"
 msgstr "每天 %d"
 
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
+
+msgid "%d goods on the shelf, up to %d of each"
+msgstr "货架上%d种商品，每种最多%d个"
 
 msgid "%d h"
 msgstr "%d小时"
@@ -59,6 +65,9 @@ msgstr "此分支投入%d点"
 
 msgid "%d rare seeds in hand."
 msgstr "手上有 %d 颗稀有种子。"
+
+msgid "%d seats"
+msgstr "%d个座位"
 
 msgid "%d seeds · %d狐"
 msgstr "%d 颗种子 · %d狐"
@@ -2133,6 +2142,9 @@ msgstr "满了：扩建建筑才能放更多。"
 msgid "Fully expanded: it can't get any bigger."
 msgstr "已扩建到最大，不能再大了。"
 
+msgid "Fully upgraded."
+msgstr "已升到最高级。"
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "已升到满级：队列最长，速度最快。"
 
@@ -2739,6 +2751,9 @@ msgstr "风大：轻便座椅和阳伞不能用。"
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "需要照料才能再次结果，在那之前不会结果。"
 
+msgid "It takes:"
+msgstr "需要："
+
 msgid "It would block a path"
 msgstr "会挡住道路"
 
@@ -3057,8 +3072,11 @@ msgstr "等级 %d 没有新内容。"
 msgid "Level %d opens:"
 msgstr "等级 %d 开放："
 
-msgid "Level %d: %d goods, up to %d each"
-msgstr "等级 %d：%d 样商品，每样最多 %d 个"
+msgid "Level %d/%d"
+msgstr "等级 %d/%d"
+
+msgid "Level %d: %s"
+msgstr "等级 %d：%s"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
@@ -3413,6 +3431,9 @@ msgstr "神话"
 
 msgid "Nails"
 msgstr "钉子"
+
+msgid "Name"
+msgstr "名字"
 
 msgid "Name your market and farm"
 msgstr "为你的市集和农场取名"
@@ -6257,6 +6278,9 @@ msgstr "已归还，已致谢"
 
 msgid "seeds"
 msgstr "种子"
+
+msgid "sells %d%% faster"
+msgstr "售卖快%d%%"
 
 msgid "sells for"
 msgstr "售价"

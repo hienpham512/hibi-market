@@ -133,6 +133,8 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
 	backend.register(&"set_taking", Callable(self, "_set_taking"))  # (D421)
 	backend.register(&"rename_staff", Callable(self, "_rename_staff"))  # (D423)
+	backend.register(&"fit_shelves", Callable(self, "_fit_shelves"))  # (D468)
+	backend.register(&"rename_place", Callable(self, "_rename_place"))  # (D468)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
@@ -1019,7 +1021,44 @@ static func room(state: GameState, store: String, level: int) -> Vector2i:
 	var t: TownBuildingData = state.lot_type(StringName(store)) if state != null else null
 	if t != null and not t.stock_each.is_empty():  # (D436: each shop its own most of each good by level)
 		each = t.stock_each[clampi(level, 1, t.stock_each.size()) - 1]
-	return Vector2i(int(r[0]), each)
+	var slots: int = int(r[0])
+	if t != null and not t.stock_slots.is_empty():  # (D468: and its own number of goods)
+		slots = t.stock_slots[clampi(level, 1, t.stock_slots.size()) - 1]
+	return Vector2i(slots, each)
+
+
+## D468: once a game, every shelf with more goods than its type and level now hold (stock_slots made them fewer)
+## gives its last goods (the setup's order) back to the storehouse. payload: {levels: {store: level}}; data: how many
+## goods went back.
+func _fit_shelves(r: BackendRequest) -> BackendResult:
+	var levels: Dictionary = r.payload.get("levels", {})
+	var moved: int = 0
+	for store: Variant in game.stock.keys():
+		var space: Vector2i = room(game, String(store), int(levels.get(String(store), 1)))
+		var shelf: Dictionary = game.stock[store]
+		if shelf.size() <= space.x:
+			continue
+		var order: Array = ((game.setups.get(store, {}) as Dictionary).get("order", []) as Array).duplicate()
+		for id: Variant in shelf:
+			if not order.has(String(id)):
+				order.append(String(id))
+		var keep: Array = order.filter(func(id: Variant) -> bool: return shelf.has(String(id))).slice(0, space.x)
+		for id: Variant in shelf.keys():
+			if not keep.has(String(id)):
+				game.add_item(StringName(String(id)), int(shelf[id]))
+				moved += int(shelf[id])
+				shelf.erase(id)
+		game.stock[store] = shelf
+		if game.setups.has(store):
+			var s: Dictionary = game.setups[store]
+			s["order"] = (s.get("order", []) as Array).filter(func(id: Variant) -> bool: return keep.has(String(id)))
+			var qty: Dictionary = s.get("qty", {})
+			for id: Variant in qty.keys():
+				if not keep.has(String(id)):
+					qty.erase(id)
+	var out := _ok()
+	out.data = {"moved": moved}
+	return out
 
 
 ## D436: what the taken orders and the neighbours' requests still need of a good: a seller leaves that much in the
@@ -2501,6 +2540,24 @@ func _rename_staff(r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"name": game.staff_name(who)}
 	return out
+
+
+## D468: rename_place {id, name}: a stall's or store's own name, 1-20 characters, one line; "" gives back the town's.
+const PLACE_NAME_MAX: int = 20
+
+
+func _rename_place(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	if id.is_empty():
+		return _no(&"bad_request")
+	var name_text: String = String(r.payload.get("name", "")).strip_edges().replace("\n", " ")
+	if name_text.length() > PLACE_NAME_MAX:
+		return _no(&"too_long")
+	if name_text.is_empty():
+		game.place_names.erase(id)
+	else:
+		game.place_names[id] = name_text
+	return _ok()
 
 
 ## set_taking {who, max, prefer, exclude}: an order taker's settings.

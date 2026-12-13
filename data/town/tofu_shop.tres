@@ -18,3 +18,4 @@ icon = "town_tofu_shop"
 limit = 0
 emblem = "豆"
 stock_each = PackedInt32Array(5, 7, 10, 12)
+stock_slots = PackedInt32Array(3, 4, 5, 6)

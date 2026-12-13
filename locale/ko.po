@@ -12,11 +12,17 @@ msgstr "전날 대비 %+d"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
 
+msgid "%d (you have %d)"
+msgstr "%d (보유 %d)"
+
 msgid "%d a day"
 msgstr "하루 %d"
 
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
+
+msgid "%d goods on the shelf, up to %d of each"
+msgstr "선반에 상품 %d종, 각 최대 %d개"
 
 msgid "%d h"
 msgstr "%d시간"
@@ -59,6 +65,9 @@ msgstr "이 계열에 %d포인트"
 
 msgid "%d rare seeds in hand."
 msgstr "희귀 씨앗 %d개를 손에 들었습니다."
+
+msgid "%d seats"
+msgstr "좌석 %d개"
 
 msgid "%d seeds · %d狐"
 msgstr "씨앗 %d개 · %d狐"
@@ -2133,6 +2142,9 @@ msgstr "꽉 찼어요: 건물을 넓히면 더 들어가요."
 msgid "Fully expanded: it can't get any bigger."
 msgstr "최대로 넓혔어요. 더 커질 수 없어요."
 
+msgid "Fully upgraded."
+msgstr "최대로 업그레이드됨."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "최대 업그레이드: 가장 긴 대기열과 가장 빠른 작업이에요."
 
@@ -2739,6 +2751,9 @@ msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "다시 열매를 맺으려면 돌봄이 필요해요. 그때까지 열매가 없어요."
 
+msgid "It takes:"
+msgstr "필요한 것:"
+
 msgid "It would block a path"
 msgstr "길을 막아요"
 
@@ -3057,8 +3072,11 @@ msgstr "레벨 %d에는 새로 열리는 것이 없어요."
 msgid "Level %d opens:"
 msgstr "레벨 %d에서 열리는 것:"
 
-msgid "Level %d: %d goods, up to %d each"
-msgstr "레벨 %d: 상품 %d종, 각 %d개까지"
+msgid "Level %d/%d"
+msgstr "레벨 %d/%d"
+
+msgid "Level %d: %s"
+msgstr "레벨 %d: %s"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
@@ -3413,6 +3431,9 @@ msgstr "신화"
 
 msgid "Nails"
 msgstr "못"
+
+msgid "Name"
+msgstr "이름"
 
 msgid "Name your market and farm"
 msgstr "시장과 농장의 이름을 지어요"
@@ -6257,6 +6278,9 @@ msgstr "돌려줌, 감사 인사 받음"
 
 msgid "seeds"
 msgstr "씨앗"
+
+msgid "sells %d%% faster"
+msgstr "%d%% 더 빨리 판매"
 
 msgid "sells for"
 msgstr "판매가"

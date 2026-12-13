@@ -107,6 +107,7 @@ var factory_steps: Dictionary = {}    # factory id -> its upgrade step (MarketRu
 var setups: Dictionary = {}           # store id -> {order: [good ids], qty: {good id -> count}}: its setup card (D111)
 var last_setups: Dictionary = {}      # the setups at the last market's close ("Same as last market")
 var lots: Dictionary = {}             # market slot id -> town building id (what the player built there)
+var place_names: Dictionary = {}      # D468: market slot id -> the name the player gave its stall or store
 var residents: Array = []             # customer profile ids who live in the town's homes
 var next_move_in: int = 0             # UTC: when the next resident may move in
 var farm_land: int = 0                # blocks of the big field bought (each opens 4 more plots)
@@ -562,7 +563,7 @@ func _base_dict() -> Dictionary:
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -635,6 +636,7 @@ func from_dict(d: Dictionary) -> void:
 			prices.erase(k)
 	saved_at = int(d.get("saved_at", 0))
 	lots = d.get("lots", lots)
+	place_names = d.get("place_names", {})
 	residents = d.get("residents", residents)
 	next_move_in = int(d.get("next_move_in", 0))
 	farm_land = int(d.get("farm_land", 0))

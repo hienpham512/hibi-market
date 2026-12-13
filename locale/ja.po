@@ -12,11 +12,17 @@ msgstr "前日比 %+d"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
 
+msgid "%d (you have %d)"
+msgstr "%d（所持 %d）"
+
 msgid "%d a day"
 msgstr "1日%d"
 
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
+
+msgid "%d goods on the shelf, up to %d of each"
+msgstr "棚に%d品、各%d個まで"
 
 msgid "%d h"
 msgstr "%d時間"
@@ -59,6 +65,9 @@ msgstr "この系統に%dポイント"
 
 msgid "%d rare seeds in hand."
 msgstr "珍しい種を %d 個手にしました。"
+
+msgid "%d seats"
+msgstr "%d席"
 
 msgid "%d seeds · %d狐"
 msgstr "種 %d 個 · %d狐"
@@ -2133,6 +2142,9 @@ msgstr "満員：建物を広げると入れられます。"
 msgid "Fully expanded: it can't get any bigger."
 msgstr "最大まで広げました。これ以上大きくなりません。"
 
+msgid "Fully upgraded."
+msgstr "最大までアップグレード済み。"
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "最大まで強化済み：いちばん長い列といちばん速い仕事です。"
 
@@ -2739,6 +2751,9 @@ msgstr "風が強い：軽い席や日傘は使えません。"
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "また実るには手入れが必要です。それまで実はなりません。"
 
+msgid "It takes:"
+msgstr "必要なもの："
+
 msgid "It would block a path"
 msgstr "道をふさいでしまいます"
 
@@ -3057,8 +3072,11 @@ msgstr "レベル%dで新しく開く物はありません。"
 msgid "Level %d opens:"
 msgstr "レベル%dで開く物："
 
-msgid "Level %d: %d goods, up to %d each"
-msgstr "レベル%d：品物%d種、各%d個まで"
+msgid "Level %d/%d"
+msgstr "レベル %d/%d"
+
+msgid "Level %d: %s"
+msgstr "レベル %d：%s"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
@@ -3413,6 +3431,9 @@ msgstr "幻"
 
 msgid "Nails"
 msgstr "釘"
+
+msgid "Name"
+msgstr "名前"
 
 msgid "Name your market and farm"
 msgstr "市と畑に名前をつけよう"
@@ -6257,6 +6278,9 @@ msgstr "返却・お礼を言われた"
 
 msgid "seeds"
 msgstr "の種"
+
+msgid "sells %d%% faster"
+msgstr "%d%%早く売れる"
 
 msgid "sells for"
 msgstr "売値"

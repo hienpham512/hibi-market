@@ -12,11 +12,17 @@ msgstr "%+d so với hôm trước"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
 
+msgid "%d (you have %d)"
+msgstr "%d (bạn có %d)"
+
 msgid "%d a day"
 msgstr "%d mỗi ngày"
 
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
+
+msgid "%d goods on the shelf, up to %d of each"
+msgstr "%d mặt hàng trên kệ, tối đa %d mỗi loại"
 
 msgid "%d h"
 msgstr "%d giờ"
@@ -59,6 +65,9 @@ msgstr "%d điểm ở nhánh này"
 
 msgid "%d rare seeds in hand."
 msgstr "Đã cầm %d hạt giống hiếm."
+
+msgid "%d seats"
+msgstr "%d chỗ ngồi"
 
 msgid "%d seeds · %d狐"
 msgstr "%d hạt · %d狐"
@@ -2133,6 +2142,9 @@ msgstr "Đầy rồi: mở rộng chuồng để có thêm chỗ."
 msgid "Fully expanded: it can't get any bigger."
 msgstr "Đã mở rộng tối đa: không thể lớn hơn nữa."
 
+msgid "Fully upgraded."
+msgstr "Đã nâng cấp tối đa."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Đã nâng cấp tối đa: hàng chờ dài nhất và làm nhanh nhất."
 
@@ -2739,6 +2751,9 @@ msgstr "Trời gió: không dùng được ghế nhẹ và dù che."
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Cần chăm sóc trước khi ra quả lại: đến lúc đó sẽ không có quả."
 
+msgid "It takes:"
+msgstr "Cần có:"
+
 msgid "It would block a path"
 msgstr "Sẽ chắn mất đường"
 
@@ -3057,8 +3072,11 @@ msgstr "Cấp %d không mở thêm gì mới."
 msgid "Level %d opens:"
 msgstr "Cấp %d mở:"
 
-msgid "Level %d: %d goods, up to %d each"
-msgstr "Cấp %d: %d loại hàng, tối đa %d mỗi loại"
+msgid "Level %d/%d"
+msgstr "Cấp %d/%d"
+
+msgid "Level %d: %s"
+msgstr "Cấp %d: %s"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng hôn."
@@ -3413,6 +3431,9 @@ msgstr "Huyền thoại"
 
 msgid "Nails"
 msgstr "Đinh"
+
+msgid "Name"
+msgstr "Tên"
 
 msgid "Name your market and farm"
 msgstr "Đặt tên cho chợ và trang trại"
@@ -6257,6 +6278,9 @@ msgstr "đã trả, được cảm ơn"
 
 msgid "seeds"
 msgstr "(hạt giống)"
+
+msgid "sells %d%% faster"
+msgstr "bán nhanh hơn %d%%"
 
 msgid "sells for"
 msgstr "bán được"

@@ -37,3 +37,7 @@ func residents_at(at_level: int) -> int:
 ## table (MarketRules.SHELF_ROOM / MENU_ROOM). Fast goods (vegetables) high, slow-made ones (crafts, imports) low, so
 ## a seller never empties the farm's storehouse into one stall.
 @export var stock_each: PackedInt32Array = PackedInt32Array()
+## D468 (the owner: "since the quantity on the stalls is lower, the number of goods listed must be lower too, by the
+## stall's type"): how many different goods its shelf holds (a restaurant's dishes on its menu) at levels 1-4; empty:
+## the common table.
+@export var stock_slots: PackedInt32Array = PackedInt32Array()
