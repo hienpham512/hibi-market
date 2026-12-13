@@ -103,6 +103,9 @@ func refresh_staff() -> void:
 		# (D527: the day staff by day, the night spirits by night, the tsukumogami always: they come and go with their shift)
 		var shift: String = (farm.game.staff_type(String(id)) as StaffData).shift if farm.game.staff_type(String(id)) != null else "all"
 		c.shown = MarketCharacter.Shown.DAY if shift == "day" else (MarketCharacter.Shown.NIGHT if shift == "night" else MarketCharacter.Shown.ALWAYS)
+		if shift == "night":  # (D531, the owner: "the night helpers float instead of on the floor"; "2.5x bigger")
+			c.float_height = NIGHT_FLOAT
+			c.scale = Vector3.ONE * NIGHT_SCALE
 		c.position = (spots[0].go as Vector3)
 		farm.add_child(c)
 		if not data.effects.is_empty():
@@ -276,6 +279,8 @@ func pet_node(id: String) -> MarketCharacter:
 # mountain and kept, roaming the yard, each its own model and motion.
 
 const PET_SCALE: float = 1.8
+const NIGHT_FLOAT: float = 0.35  # (D531: how high the night's tsukumo float)
+const NIGHT_SCALE: float = 2.5  # (D531, the owner: "the night helpers are too small: 2.5x")
 const PET_ROAM: float = 5.0
 var wild: Dictionary = {}  # pet id ("wild_<n>") -> Node3D
 

@@ -5,9 +5,10 @@
 [resource]
 script = ExtResource("1_s")
 id = &"kitsune_mask"
-workshop = &"craft_table"
+workshop = &""
 inputs = {"wood": 2, "dye": 1}
 output = &"kitsune_mask"
-seconds = 240
+seconds = 60
 unlock_level = 4
 output_count = 1
+stall = &"masks"

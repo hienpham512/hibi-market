@@ -1,6 +1,6 @@
 extends SceneTree
 ## D527: a stall's day seller by day and its night spirit by night (a COPY of the owner's save in user://perf_saves/):
-## Kitsune-san hired into the first stall that has a seller; docs/screenshots/shift_{day,night}.png (local only).
+## Tōrō hired into the first stall that has a seller; docs/screenshots/shift_{day,night}.png (local only).
 var frame: int = 0
 var pl
 var store: String = ""
@@ -15,7 +15,7 @@ func _initialize() -> void:
 func _hire() -> void:
 	var b = root.get_node("Backend")
 	pl.game.coins += 5000
-	var r = await b.submit(load(REQ).new(&"hire_staff", {"who": "y01_kitsune_lady"}))
+	var r = await b.submit(load(REQ).new(&"hire_staff", {"who": "h05_lantern"}))
 	print("SHIFT hired ", r.accepted, " ", r.error, " ", r.data)
 	var a = await b.submit(load(REQ).new(&"assign_staff", {"who": String(r.data.who), "job": "store:" + store}))
 	print("SHIFT assigned ", a.accepted, " ", a.error)

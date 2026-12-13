@@ -6760,3 +6760,20 @@ under it the helpers; another of a shift replaces the one there, an empty shift 
   without a job), an empty shift is filled; never refused. The stall's Staff tab: its day and night places (or "nobody:
   the place serves by itself"), then every seller (Work here / Replace), then sellers to hire for here.
 Tests updated to these rules (takers, the per-shift place, the tsukumo jobs).
+
+## D531 — The goods stores make their goods like restaurants; a craft table on every farm; goods used at once; staff faces; the night tsukumo float, 2.5x (13 Dec 2026)
+The owner: "stores like the umbrella shop are like restaurants: given ingredients, not made at the farm (too much work
+for the craft table, which crafts only materials); check the other stores; the craft table on the farm by default;
+after buying, customers use it right away, in many colours; the staff details show their avatar; the night helpers
+float and move; 2.5x bigger".
+- The 18 goods (D529) are made at their own stall as they are bought (recipes with `stall`: umbrella, charm_shop,
+  fortune, masks, goldfish, lantern_shop, pottery, sake, fans_kites); their shelves hold the farm's materials (bamboo,
+  dyed cloth, rope, wood, dye, clay, candles, rice, ume…). The izakaya makes sake and umeshu too. The craft table, the
+  kiln and the pickle house no longer make them. (The other stores sell the farm's own goods.)
+- Every farm has a craft table: a save without one gets it at (-31, 24), by the row of workshops.
+- A buyer at one of these stalls uses it at once: an umbrella opened over their head (ten colours, some a bull's-eye
+  ring), a mask on the side of the head, a fan waved by the face, the rest carried in the hand (a lantern lit by night):
+  one of the stall's own goods.
+- The staff Details card shows their portrait (InfoCard.picture).
+- The night's tsukumo float 35 cm up and bob, and are 2.5x their size, on the farm and at the counters.
+Probe tools/smoke/night_helper_shot.gd (night_helper.png). Not yet seen in a picture: a customer using what they bought.

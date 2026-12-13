@@ -66,6 +66,8 @@ static func farm_building(id: String) -> FarmBuildingData:
 # upgraded"): a copy's id is "<base>@<n>" (smokehouse@2); it shares its base's recipes, animals, name and picture
 # (registered under its own id in the tables) and has its own queue, level, animals and place.
 const COPY_PRICE: Array[float] = [1.0, 1.5, 2.0, 3.0]  # (then ×4, ×5…)
+## D531: where a farm's craft table stands from the start (x, z, yaw), by the row of workshops.
+const CRAFT_TABLE_AT: Array = [-31.0, 24.0, 0.0]
 
 
 ## The kind a building is ("smokehouse@2" -> "smokehouse").
@@ -218,6 +220,12 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	register_copies(game)  # (D510)
+	if not game.farm_built.has("craft_table"):  # (D531, the owner: "the craft table on the farm by default")
+		game.farm_built["craft_table"] = true
+		var e: Dictionary = game.place_edits(&"farm")
+		if not (e.get("buildings", {}) as Dictionary).has("craft_table"):
+			e["buildings"] = e.get("buildings", {})
+			e.buildings["craft_table"] = CRAFT_TABLE_AT
 	for who: Variant in game.staff.keys():  # (D530: staff whose kind is gone, the night spirits of D527: they leave)
 		if game.staff_type(String(who)) == null:
 			game.staff.erase(who)

@@ -5,9 +5,10 @@
 [resource]
 script = ExtResource("1_s")
 id = &"ema"
-workshop = &"craft_table"
+workshop = &""
 inputs = {"plank": 1, "dye": 1}
 output = &"ema"
-seconds = 150
+seconds = 60
 unlock_level = 8
 output_count = 1
+stall = &"charm_shop"

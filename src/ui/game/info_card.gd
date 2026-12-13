@@ -18,6 +18,10 @@ var _dragging: bool = false
 var _auto: bool = true
 
 
+## D531 (the owner: "the staff details should show the staff's avatar"): a picture of its own (a portrait), over icon_id.
+var picture: Texture2D
+
+
 func _ready() -> void:
 	ModalGate.join(self)
 	layer = 44
@@ -53,7 +57,7 @@ func _ready() -> void:
 	head.add_theme_constant_override(&"separation", 12)
 	col.add_child(head)
 	var pic := TextureRect.new()
-	pic.texture = Icons.best(icon_id)
+	pic.texture = picture if picture != null else Icons.best(icon_id)  # (D531: a person's portrait when given)
 	pic.custom_minimum_size = Vector2(64, 64)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

@@ -440,7 +440,8 @@ func _apply_presence() -> void:
 	visible = _presence > 0.001
 	if model != null:
 		model.scale = Vector3.ONE * maxf(t, 0.001) * _forms[_form].size * _morph_scale()
-		var bob: float = sin(Time.get_ticks_msec() / 1000.0 * 1.6) * 0.04 if float_height > 0.0 else 0.0
+		# (D531: a high floater, a night tsukumo, bobs more: plainly afloat)
+		var bob: float = sin(Time.get_ticks_msec() / 1000.0 * 1.6 + float(get_instance_id() % 11)) * (0.1 if float_height >= 0.25 else 0.04) if float_height > 0.0 else 0.0
 		if not is_nan(swim_height):  # (D466: afloat, rocking gently)
 			bob = sin(Time.get_ticks_msec() / 1000.0 * 1.2 + float(get_instance_id() % 7)) * 0.012 - SWIM_SINK
 		model.position.y = float_height + bob + (1.0 - t) * (0.3 if shown == Shown.NIGHT else 0.0)  # spirits rise as they appear

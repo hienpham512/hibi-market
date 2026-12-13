@@ -8805,6 +8805,9 @@ func _show_sellers(market: MarketBase) -> void:
 		c.pause_seconds = 9999.0
 		var sd: StaffData = game.staff_type(String(who))  # (D527: each on their shift: by day, or the spirits by night)
 		c.shown = MarketCharacter.Shown.DAY if sd != null and sd.shift == "day" else (MarketCharacter.Shown.NIGHT if sd != null and sd.shift == "night" else MarketCharacter.Shown.ALWAYS)
+		if sd != null and sd.shift == "night":  # (D531: the night's tsukumo float at their counter, 2.5x)
+			c.float_height = FarmLife.NIGHT_FLOAT
+			c.scale = Vector3.ONE * FarmLife.NIGHT_SCALE
 		c.shadow_size = 0.42 * data.height_m
 		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
@@ -12289,6 +12292,7 @@ func open_staff_type_info(d: StaffData) -> void:
 	lines.append(["star", tr("Opens at"), tr("Level %d") % d.unlock_level])
 	var card := InfoCard.new()
 	card.icon_id = "person"
+	card.picture = CustomerBook.portrait(d.id)  # (D531: their face)
 	card.title_text = tr(d.display_name)
 	card.lines = lines
 	add_child(card)

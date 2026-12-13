@@ -451,41 +451,84 @@ func serve(store: String) -> bool:
 	return true
 
 
-## D530 (the owner: "after buying at the umbrella shop, they use it right away"): a buyer at the umbrella shop opens a
-## paper umbrella over their head (and, sheltered, may sit out in the rain: `carry`).
+## D530, D531 (the owner: "after buying at these stores, customers use it right away, in many colours, so the player
+## sees it in the game"): what a buyer does with it at once: an umbrella opened over their head (ten colours, some a
+## bull's-eye ring), a mask worn on the side of the head, a fan waved by the face, the rest carried in the hand (a
+## lantern glows by night). What they hold is one of the place's own goods.
+const UMBRELLA_COLOURS: Array[Color] = [Color(0.86, 0.3, 0.24), Color(0.2, 0.28, 0.5), Color(0.9, 0.62, 0.3), Color(0.32, 0.52, 0.36),
+	Color(0.62, 0.3, 0.52), Color(0.96, 0.82, 0.42), Color(0.18, 0.18, 0.2), Color(0.94, 0.6, 0.66), Color(0.36, 0.6, 0.78), Color(0.7, 0.2, 0.18)]
+const USE_STYLE: Dictionary = {"umbrella": "umbrella", "masks": "mask", "fans_kites": "fan"}  # (else carried)
+
+
 func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
 	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
-	if t == null or String(t.id) != "umbrella" or c.get_node_or_null("BoughtUmbrella") != null:
+	if t == null or c.get_node_or_null("Bought") != null:
 		return
-	v["carry"] = true
+	var goods: Array[String] = []
+	for r: RecipeData in StallKitchen.recipes_for(market.game, t.id):
+		if r.unlock_level <= market.game.level and Icons.get_icon(String(r.output)) != null:
+			goods.append(String(r.output))
+	if goods.is_empty():
+		return  # (only the stores whose goods are made at the stall: these are held and used)
+	var style: String = String(USE_STYLE.get(String(t.id), "carry"))
+	var tall: float = (v.profile as CustomerProfile).character.height_m if v.has("profile") else 1.0
 	var u := Node3D.new()
-	u.name = "BoughtUmbrella"
-	var canopy := MeshInstance3D.new()
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.04
-	cone.bottom_radius = 0.62
-	cone.height = 0.22
-	cone.radial_segments = 20
-	canopy.mesh = cone
-	var paper := StandardMaterial3D.new()
-	paper.albedo_color = [Color(0.86, 0.3, 0.24), Color(0.2, 0.28, 0.5), Color(0.9, 0.62, 0.3)][rng.randi() % 3]
-	canopy.material_override = paper
-	canopy.position = Vector3(0.08, 1.62, 0.0)
-	u.add_child(canopy)
-	var shaft := MeshInstance3D.new()
-	var rod := CylinderMesh.new()
-	rod.top_radius = 0.012
-	rod.bottom_radius = 0.012
-	rod.height = 0.8
-	shaft.mesh = rod
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.55, 0.4, 0.26)
-	shaft.material_override = wood
-	shaft.position = Vector3(0.08, 1.15, 0.0)
-	u.add_child(shaft)
+	u.name = "Bought"
+	if style == "umbrella":
+		v["carry"] = true  # (sheltered: they may sit out in the rain)
+		var colour: Color = UMBRELLA_COLOURS[rng.randi() % UMBRELLA_COLOURS.size()]
+		u.add_child(_cone(0.62, 0.22, colour, Vector3(0.08, tall * 1.15 + 0.3, 0.0)))
+		if rng.randf() < 0.4:  # (a janome: a pale ring round a dark middle)
+			u.add_child(_cone(0.36, 0.23, Color(0.95, 0.93, 0.88), Vector3(0.08, tall * 1.15 + 0.315, 0.0)))
+		var shaft := MeshInstance3D.new()
+		var rod := CylinderMesh.new()
+		rod.top_radius = 0.012
+		rod.bottom_radius = 0.012
+		rod.height = tall * 0.6 + 0.3
+		shaft.mesh = rod
+		var wood := StandardMaterial3D.new()
+		wood.albedo_color = Color(0.55, 0.4, 0.26)
+		shaft.material_override = wood
+		shaft.position = Vector3(0.08, tall * 0.85 + 0.15, 0.0)
+		u.add_child(shaft)
+	else:
+		var sp := Sprite3D.new()
+		sp.texture = Icons.get_icon(goods[rng.randi() % goods.size()])
+		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sp.shaded = false
+		var size: float = 0.38 if style == "carry" else 0.32
+		sp.pixel_size = size / 256.0
+		match style:
+			"mask":  # (worn on the side of the head, festival style)
+				sp.position = Vector3(-0.16, tall * 0.9, 0.12)
+			"fan":  # (by the face, fanning)
+				sp.position = Vector3(0.22, tall * 0.75, 0.14)
+				var t2 := sp.create_tween().set_loops()
+				t2.tween_property(sp, ^"position:x", 0.3, 0.18).set_trans(Tween.TRANS_SINE)
+				t2.tween_property(sp, ^"position:x", 0.22, 0.18).set_trans(Tween.TRANS_SINE)
+			_:  # (in the hand)
+				sp.position = Vector3(0.3, tall * 0.45, 0.12)
+		if String(t.id) == "lantern_shop" and market.lighting != null and market.lighting.current != null and market.lighting.current.lantern_glow > 0.3:
+			sp.modulate = Color(1.4, 1.2, 0.9)  # (lit by night)
+		u.add_child(sp)
 	c.add_child(u)
 	u.scale = Vector3.ONE * 0.05
 	u.create_tween().tween_property(u, ^"scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _cone(radius: float, height: float, colour: Color, at: Vector3) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.04
+	cone.bottom_radius = radius
+	cone.height = height
+	cone.radial_segments = 24
+	m.mesh = cone
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = colour
+	m.material_override = mat
+	m.position = at
+	return m
 
 
 ## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.
