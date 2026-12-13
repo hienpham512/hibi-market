@@ -39,6 +39,14 @@ def main():
         if f.endswith(".tres"):
             os.remove(os.path.join("data/staff", f))
     roles = ["SELLER", "HELPER", "TSUKUMOGAMI"]
+    # D500: a dearer seller or farm helper starts at a higher level (the rank of its price in its role; sellers up to
+    # 4, farm helpers up to 3); tsukumogami each have their own job: level 1
+    caps = {"SELLER": 4, "HELPER": 3}
+    def start_level(role, hire):
+        if role not in caps:
+            return 1
+        costs = sorted({h for (_, _, r, _, _, h, _, _, _) in STAFF if r == role})
+        return min(caps[role], 1 + costs.index(hire))
     for sid, name, role, job, fav, hire, wage, unlock, desc in STAFF:
         open(f"data/staff/{sid}.tres", "w").write(f'''[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
 
@@ -52,6 +60,7 @@ role = {roles.index(role)}
 fixed_job = "{job}"
 favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
+start_level = {start_level(role, hire)}
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

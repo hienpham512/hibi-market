@@ -3389,7 +3389,7 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"not_enough_coins")
 	game.coins -= d.hire_cost
 	game.spend("hiring", d.hire_cost)
-	game.staff[who] = {"job": d.fixed_job, "level": 1, "xp": 0, "hired": game.now()}
+	game.staff[who] = {"job": d.fixed_job, "level": maxi(1, d.start_level), "xp": 0, "hired": game.now()}
 	game.record(&"hire")
 	var out := _ok()
 	out.data = {"who": who}

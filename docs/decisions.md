@@ -6409,3 +6409,11 @@ limit (− / +, 100 a step, 500 to start; today's spending shown): each of his t
 waits on (a crop growing, a workshop's batch, an animal's good, a tree's fruit), coins only; the rules refuse unless
 allowed (not_allowed) and keep him within the limit (rush_cap). The limit's starting value is a guess: the owner's to
 tune. Test test_keeper_rush.gd.
+
+## D500 — A dearer helper starts at a higher level, and says so (13 Dec 2026)
+The owner (asked what a dearer helper buys: nothing yet): "then it should tell on the card and in the details". A
+seller or farm helper type now starts at a level by its price's rank in its role (StaffData.start_level; each level
+15% faster): sellers 750 Lv1, 900 Lv2, 1,050 Lv3, 1,200 Lv4; farm helpers 1,000 Lv1, 1,120 Lv2; tsukumogami Lv1 (each
+its own job). Hire cards show a gold "LvN" tag and "Starts at LvN · X% faster"; the details card a "Starts at" line.
+Those already hired keep their level. tools/data/staff_data.py writes start_level by the same rule. Test
+test_staff_start_level.gd. Shot win_staff_hire.png.

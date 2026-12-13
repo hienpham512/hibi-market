@@ -7290,8 +7290,11 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 	for d: StaffData in list:  # (D406: every type can be hired again: another of the same)
 		var locked: bool = d.unlock_level > game.level
 		var who: StaffData = d
-		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
+		var hc: Button = w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
 			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who), Color("ffd27a"), func() -> void: open_staff_type_info(d))
+		BuildShop.what_line(hc, tr("Starts at") + " " + _start_words(d))  # (D500: what the price buys: the level they start at, its speed)
+		if d.start_level > 1:
+			BuildShop.tag(hc, "Lv%d" % d.start_level, Color("d8902e"))
 	var n: int = _hired_of(role).size()
 	if n > 0:  # (D470: who is hired of this kind is in Hired)
 		w.note(tr("%d hired: see Hired.") % n)
@@ -11319,12 +11322,20 @@ func open_building_info(id: String, title: String) -> void:
 
 
 ## D451: a helper's details before hiring: what they do, their price and wage, when they open.
+## D500: what a staff type's price buys, in words: the level a new one starts at and how much faster than level 1.
+func _start_words(d: StaffData) -> String:
+	var lv: int = maxi(1, d.start_level)
+	var faster: int = roundi(0.15 * float(lv - 1) * 100.0)
+	return (tr("Lv%d · %d%% faster") % [lv, faster]) if faster > 0 else tr("Lv%d") % lv
+
+
 func open_staff_type_info(d: StaffData) -> void:
 	var lines: Array = []
 	if not d.description.is_empty():
 		lines.append(["star", tr(d.description), ""])
 	lines.append(["person", tr(String(STAFF_TABS[int(d.role)][1])), _job_name(d.fixed_job) if not d.fixed_job.is_empty() else ""])
 	lines.append(["coin", tr("Hire for"), Money.t("%d銭") % d.hire_cost])
+	lines.append(["star", tr("Starts at"), _start_words(d)])  # (D500: a dearer one starts higher)
 	lines.append(["clock", tr("Wage"), Money.t(tr("%d銭 a day")) % d.wage])
 	lines.append(["star", tr("Opens at"), tr("Level %d") % d.unlock_level])
 	var card := InfoCard.new()

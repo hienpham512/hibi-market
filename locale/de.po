@@ -3204,6 +3204,12 @@ msgstr "Niedriger Tisch"
 msgid "Lv %d"
 msgstr "St. %d"
 
+msgid "Lv%d"
+msgstr "St.%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "St.%d · %d%% schneller"
+
 msgid "Made at %s from"
 msgstr "Hergestellt in %s aus"
 
@@ -5048,6 +5054,9 @@ msgstr "Fang hier an. Bau etwas an. Eine Stadt lebt von dem, was ihre Felder geb
 
 msgid "Started making"
 msgstr "Begonnen"
+
+msgid "Starts at"
+msgstr "Startet auf"
 
 msgid "Stats"
 msgstr "Werte"

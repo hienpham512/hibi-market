@@ -3204,6 +3204,12 @@ msgstr "Mesa baja"
 msgid "Lv %d"
 msgstr "Nv. %d"
 
+msgid "Lv%d"
+msgstr "Nv%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Nv%d · %d%% más rápido"
+
 msgid "Made at %s from"
 msgstr "Se hace en %s con"
 
@@ -5048,6 +5054,9 @@ msgstr "Empieza aquí. Cultiva algo. Un pueblo vive de lo que dan sus campos."
 
 msgid "Started making"
 msgstr "Empezó a hacer"
+
+msgid "Starts at"
+msgstr "Empieza en"
 
 msgid "Stats"
 msgstr "Estadísticas"

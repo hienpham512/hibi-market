@@ -3204,6 +3204,12 @@ msgstr "Tavolino basso"
 msgid "Lv %d"
 msgstr "Liv. %d"
 
+msgid "Lv%d"
+msgstr "Lv%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Lv%d · %d%% più veloce"
+
 msgid "Made at %s from"
 msgstr "Si prepara in %s con"
 
@@ -5048,6 +5054,9 @@ msgstr "Comincia da qui. Coltiva qualcosa. Una città vive di ciò che danno i s
 
 msgid "Started making"
 msgstr "Avviato"
+
+msgid "Starts at"
+msgstr "Inizia al"
 
 msgid "Stats"
 msgstr "Statistiche"

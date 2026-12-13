@@ -10,6 +10,7 @@ role = 0
 fixed_job = ""
 favourite = "tea"
 hire_cost = 900
+start_level = 2
 wage = 30
 unlock_level = 6
 description = "Calm and graceful tea master."

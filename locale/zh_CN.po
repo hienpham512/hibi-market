@@ -3204,6 +3204,12 @@ msgstr "矮桌"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Lv%d"
+msgstr "Lv%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Lv%d · 快%d%%"
+
 msgid "Made at %s from"
 msgstr "在%s用以下制作"
 
@@ -5048,6 +5054,9 @@ msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
 
 msgid "Started making"
 msgstr "开始制作"
+
+msgid "Starts at"
+msgstr "起始等级"
 
 msgid "Stats"
 msgstr "统计"

@@ -3204,6 +3204,12 @@ msgstr "Table basse"
 msgid "Lv %d"
 msgstr "Niv. %d"
 
+msgid "Lv%d"
+msgstr "Nv%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Nv%d · %d%% plus rapide"
+
 msgid "Made at %s from"
 msgstr "Fait à %s avec"
 
@@ -5048,6 +5054,9 @@ msgstr "Commencez ici. Cultivez quelque chose. Une ville vit de ce que ses champ
 
 msgid "Started making"
 msgstr "A lancé"
+
+msgid "Starts at"
+msgstr "Commence au"
 
 msgid "Stats"
 msgstr "Statistiques"

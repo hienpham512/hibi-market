@@ -3204,6 +3204,12 @@ msgstr "ちゃぶ台"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Lv%d"
+msgstr "Lv%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Lv%d・%d%%速い"
+
 msgid "Made at %s from"
 msgstr "%sで作る材料"
 
@@ -5048,6 +5054,9 @@ msgstr "まずはここから。何か育ててごらん。町は畑の恵みで
 
 msgid "Started making"
 msgstr "作り始めた"
+
+msgid "Starts at"
+msgstr "開始レベル"
 
 msgid "Stats"
 msgstr "統計"

@@ -3204,6 +3204,12 @@ msgstr "앉은뱅이 탁자"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Lv%d"
+msgstr "Lv%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Lv%d · %d%% 더 빠름"
+
 msgid "Made at %s from"
 msgstr "%s에서 만드는 재료"
 
@@ -5048,6 +5054,9 @@ msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 �
 
 msgid "Started making"
 msgstr "만들기 시작"
+
+msgid "Starts at"
+msgstr "시작 레벨"
 
 msgid "Stats"
 msgstr "통계"

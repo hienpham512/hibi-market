@@ -3204,6 +3204,12 @@ msgstr "Низкий столик"
 msgid "Lv %d"
 msgstr "Ур. %d"
 
+msgid "Lv%d"
+msgstr "Ур.%d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Ур.%d · на %d%% быстрее"
+
 msgid "Made at %s from"
 msgstr "Делается в %s из"
 
@@ -5048,6 +5054,9 @@ msgstr "Начните здесь. Вырастите что-нибудь. Го�
 
 msgid "Started making"
 msgstr "Начато"
+
+msgid "Starts at"
+msgstr "Начинает с"
 
 msgid "Stats"
 msgstr "Показатели"

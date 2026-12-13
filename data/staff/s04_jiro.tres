@@ -10,6 +10,7 @@ role = 0
 fixed_job = ""
 favourite = "tofu"
 hire_cost = 900
+start_level = 2
 wage = 30
 unlock_level = 6
 description = "Old tofu maker, up before dawn every day."

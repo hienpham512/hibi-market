@@ -3204,6 +3204,12 @@ msgstr "Bàn thấp"
 msgid "Lv %d"
 msgstr "Cấp %d"
 
+msgid "Lv%d"
+msgstr "Cấp %d"
+
+msgid "Lv%d · %d%% faster"
+msgstr "Cấp %d · nhanh hơn %d%%"
+
 msgid "Made at %s from"
 msgstr "Làm ở %s từ"
 
@@ -5048,6 +5054,9 @@ msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nh�
 
 msgid "Started making"
 msgstr "Bắt đầu làm"
+
+msgid "Starts at"
+msgstr "Bắt đầu ở"
 
 msgid "Stats"
 msgstr "Chỉ số"

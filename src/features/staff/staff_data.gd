@@ -18,3 +18,6 @@ enum Role { SELLER, HELPER, TSUKUMOGAMI }
 @export var wage: int = 20
 @export var unlock_level: int = 5
 @export var description: String = ""
+## D500 (the owner: "a dearer helper should be better, and say so on its card and in its details"): the level a newly
+## hired one starts at (each level 15% faster: MarketRules.staff_speed); dearer sellers and farm helpers start higher.
+@export var start_level: int = 1

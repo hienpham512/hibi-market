@@ -10,6 +10,7 @@ role = 1
 fixed_job = ""
 favourite = "orchard"
 hire_cost = 1120
+start_level = 2
 wage = 32
 unlock_level = 7
 description = "Old man who talks to the persimmon trees."

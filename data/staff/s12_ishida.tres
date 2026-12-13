@@ -10,6 +10,7 @@ role = 0
 fixed_job = ""
 favourite = "tofu"
 hire_cost = 1200
+start_level = 4
 wage = 35
 unlock_level = 8
 description = "Careful bookkeeper who counts everything twice."
