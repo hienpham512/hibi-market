@@ -2109,6 +2109,9 @@ msgstr "Fünf Fundsachen zurückgegeben"
 msgid "Flagstones"
 msgstr "Steinplatten"
 
+msgid "Floating lanterns"
+msgstr "Schwimmende Laternen"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "Schwebt zu den Geistern der Nacht und nimmt ihre Aufträge für dich an."
 
@@ -2126,6 +2129,9 @@ msgstr "Blumenkasten"
 
 msgid "Flower pots"
 msgstr "Blumentöpfe"
+
+msgid "Flower raft"
+msgstr "Blütenfloß"
 
 msgid "Flower stall"
 msgstr "Blumenstand"
@@ -6122,6 +6128,9 @@ msgstr "Wassergarten"
 
 msgid "Water it"
 msgstr "Gießen"
+
+msgid "Water torii"
+msgstr "Wasser-Torii"
 
 msgid "Watermelon"
 msgstr "Wassermelone"

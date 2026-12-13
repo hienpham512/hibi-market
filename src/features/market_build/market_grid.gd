@@ -418,7 +418,9 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 			return &"outside_map"
 		var along: int = (c - at).y if turn % 2 == 0 else (c - at).x
 		# (polish-03 #3: the canal is no one's land; D507: nor a lake a bridge stands on)
-		var over_water: bool = d.bridge and ((along > 0 and along < s_len - 1) or kind(c) in ["shallow", "deep"])
+		var over_water: bool = (d.bridge and along > 0 and along < s_len - 1) \
+			or ((d.bridge or (d.on_water and d.category == BuildPieceData.Category.DECORATION)) and kind(c) in ["shallow", "deep"])
+		# (D509: a floating decoration, like a bridge, needs no owned land on the water)
 		if not d.fixed and not owned_cell(c) and not over_water and not town_seeding:
 			return &"outside_land"
 	if d.bridge:

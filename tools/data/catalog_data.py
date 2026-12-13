@@ -37,6 +37,9 @@ DECOR_SET = [
     ("pot_plant_b", "Fern pot", 12, 1, "DECORATION", 1), ("pot_cluster_a", "Flower pots", 16, 2, "DECORATION", 1),
     ("hydrangea_bush_a", "Hydrangea", 20, 2, "DECORATION", 1), ("azalea_bush_a", "Azalea", 20, 2, "DECORATION", 1),
     ("grass_tall_a", "Pampas grass", 10, 1, "DECORATION", 1), ("lotus_patch_a", "Lotus", 30, 3, "DECORATION", 4),
+    # D509 (the owner: "decorations that float on the water, like floating lanterns"): on the water only
+    ("floating_lanterns_a", "Floating lanterns", 45, 4, "LANTERN", 3), ("flower_raft_a", "Flower raft", 35, 3, "DECORATION", 2),
+    ("water_torii_a", "Water torii", 120, 6, "DECORATION", 6),
     ("tree_maple_a", "Maple tree", 60, 4, "TREE", 2), ("tree_persimmon_a", "Persimmon tree", 55, 4, "TREE", 2),
     ("tree_ginkgo_a", "Ginkgo tree", 55, 4, "TREE", 4), ("tree_plum_a", "Plum tree", 55, 4, "TREE", 2),
     ("tree_small_round_a", "Small tree", 25, 2, "TREE", 1), ("lantern_string_a", "Lantern string", 60, 5, "LANTERN", 3),

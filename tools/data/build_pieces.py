@@ -87,7 +87,7 @@ P = [
     ("town_hall", "Town hall", "SERVICE", (7, 6), [W + "town_hall.glb"], 800, 5, [LAND], dict(needs_path=True, atmosphere=8, icon="town_hall")),
     # D216 (the owner: "more default buildings in the market: a pharmacy for the doctor, a school…")
     # D229 (the owner: "a land rent building where the player rents with the map"): the land office's notice board
-    ("land_office", "Land office", "SERVICE", (2, 1), [W + "town_notice_board.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=2, icon="land", fixed=True, keeper="s12_ishida")),  # (D257: Ishida keeps it)
+    ("land_office", "Land office", "SERVICE", (3, 3), [W + "town_land_office.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=2, icon="land", fixed=True, keeper="s12_ishida")),  # (D257: Ishida keeps it)
     ("pharmacy", "Pharmacy", "SERVICE", (4, 4), [W + "town_kusuriya.glb"], 450, 4, [LAND], dict(needs_path=True, atmosphere=5, icon="category_service", keeper="c19_midori")),
     # D258: the guard post (番所, bansho) with its fire watchtower: lost belongings are returned here
     ("bansho", "Guard post", "SERVICE", (2, 2), [W + "town_fire_tower.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=3, icon="guard", fixed=True)),
@@ -97,11 +97,13 @@ P = [
     ("ruin_pier", "The broken pier", "RUIN", (1, 4), [W + "pier_straight_a.glb"], 0, 1, [SHORE, SHALLOW, DEEP], dict(on_water=True, icon="pier")),
     ("ruin_temple", "The old temple", "RUIN", (8, 8), [W + "temple_main_hall.glb"], 0, 1, [LAND], dict(atmosphere=10, icon="catalog_shrine_mini_a")),
     ("ruin_temple_gate", "The temple gate", "RUIN", (6, 3), [W + "temple_gate.glb"], 0, 1, [LAND], dict(walkable=True, atmosphere=4, icon="catalog_gate_small_a")),
-    ("old_bridge", "The old bridge", "RUIN", (2, 5), [W + "hero_arched_bridge.glb"], 0, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, fixed=True, icon="bridge")),
+    ("old_bridge", "The old bridge", "RUIN", (1, 5), [W + "hero_arched_bridge.glb"], 0, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, fixed=True, icon="bridge")),
     ("old_road", "The old road", "RUIN", (1, 1), [W + "tile_dirt_a.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, ground=True, fixed=True, icon="road", paint=0)),
 ]
 
-TWO = {"well": (2, 2), "koi_pond_a": (2, 2), "pavilion": (3, 3), "flowerbed": (1, 1)}
+TWO = {"well": (2, 2), "koi_pond_a": (2, 2), "pavilion": (3, 3), "flowerbed": (1, 1), "water_torii": (2, 1)}
+# D509: decorations that float (or stand) in the water: on shallow or deep water, sitting on water only
+FLOATING = ("lotus", "floating_lanterns", "flower_raft", "water_torii")
 
 
 def decorations():
@@ -113,8 +115,10 @@ def decorations():
         if cid.startswith("tile_") or cid == "pavilion":
             continue
         size = next((v for k, v in TWO.items() if k in cid), (1, 1))
-        out.append((f"decor_{cid}", name, "DECORATION", size, [model], int(cost), int(unlock), ([LAND, SHORE, SHALLOW] if "stepping_stones" in cid else [LAND, SHORE]) if "lotus" not in cid else [SHALLOW],
-                    dict(atmosphere=int(atm), icon="catalog_" + cid, on_water="lotus" in cid)))
+        floats = any(f in cid for f in FLOATING)
+        cells = [SHALLOW] if "lotus" in cid else ([SHALLOW, DEEP] if floats else ([LAND, SHORE, SHALLOW] if "stepping_stones" in cid else [LAND, SHORE]))
+        out.append((f"decor_{cid}", name, "DECORATION", size, [model], int(cost), int(unlock), cells,
+                    dict(atmosphere=int(atm), icon="catalog_" + cid, on_water=floats)))
     return out
 
 
@@ -128,6 +132,9 @@ SITS_ON = [
     ("toro", ["ground", "path", "rim"]),
     ("lantern_string", ["wall", "rail"]),
     ("lotus_patch", ["water"]),
+    ("floating_lanterns", ["water"]),
+    ("flower_raft", ["water"]),
+    ("water_torii", ["water"]),
     ("wind_chime", ["ground", "path", "deck"]),
     ("nobori_banner", ["ground", "path", "deck", "wall"]),
     ("pot_plant", ["ground", "path", "deck", "counter", "fence_top"]),
@@ -197,7 +204,7 @@ BASES = json.load(open(_BASES_PATH)) if os.path.exists(_BASES_PATH) else {}
 def main():
     os.makedirs("data/build", exist_ok=True)
     for f in os.listdir("data/build"):
-        if f.endswith(".tres"):
+        if f.endswith(".tres") and not f.startswith("keepsake_"):  # (D509: keepsakes are tools/blender/keepsakes.py's)
             os.remove(os.path.join("data/build", f))
     cats = ["GROUND", "WATER_EDGE", "BRIDGE", "STALL", "STORE", "RESTAURANT", "BOAT", "HOME", "SERVICE", "DECORATION", "RUIN"]
     pieces = P + decorations()

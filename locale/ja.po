@@ -2109,6 +2109,9 @@ msgstr "落とし物を五つ届けた"
 msgid "Flagstones"
 msgstr "敷石"
 
+msgid "Floating lanterns"
+msgstr "灯籠流し"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "夜の妖怪たちのもとへふわりと行き、代わりに注文を受けます。"
 
@@ -2126,6 +2129,9 @@ msgstr "花のプランター"
 
 msgid "Flower pots"
 msgstr "植木鉢"
+
+msgid "Flower raft"
+msgstr "花筏"
 
 msgid "Flower stall"
 msgstr "花屋台"
@@ -6122,6 +6128,9 @@ msgstr "水の庭"
 
 msgid "Water it"
 msgstr "水をやる"
+
+msgid "Water torii"
+msgstr "水中の鳥居"
 
 msgid "Watermelon"
 msgstr "すいか"

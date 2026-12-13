@@ -2109,6 +2109,9 @@ msgstr "归还五件失物"
 msgid "Flagstones"
 msgstr "石板地"
 
+msgid "Floating lanterns"
+msgstr "水上灯笼"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "飘到夜里的妖怪身边，替你接下订单。"
 
@@ -2126,6 +2129,9 @@ msgstr "花槽"
 
 msgid "Flower pots"
 msgstr "花盆"
+
+msgid "Flower raft"
+msgstr "花筏"
 
 msgid "Flower stall"
 msgstr "花摊"
@@ -6122,6 +6128,9 @@ msgstr "水之庭"
 
 msgid "Water it"
 msgstr "浇水"
+
+msgid "Water torii"
+msgstr "水中鸟居"
 
 msgid "Watermelon"
 msgstr "西瓜"

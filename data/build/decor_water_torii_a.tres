@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_water_torii_a"
+display_name = "Water torii"
+category = 9
+size = Vector2i(2, 1)
+models = PackedStringArray("res://assets/models/world/water_torii_a.glb")
+cost = 120
+unlock_level = 6
+cells = PackedStringArray("shallow", "deep")
+atmosphere = 6
+icon = "catalog_water_torii_a"
+on_water = true
+sits_on = PackedStringArray("water")

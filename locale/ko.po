@@ -2109,6 +2109,9 @@ msgstr "분실물 다섯 개 반환"
 msgid "Flagstones"
 msgstr "포석"
 
+msgid "Floating lanterns"
+msgstr "물 위 등불"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "밤의 요괴들에게 날아가 대신 주문을 받습니다."
 
@@ -2126,6 +2129,9 @@ msgstr "꽃 화분대"
 
 msgid "Flower pots"
 msgstr "화분"
+
+msgid "Flower raft"
+msgstr "꽃 뗏목"
 
 msgid "Flower stall"
 msgstr "꽃 노점"
@@ -6122,6 +6128,9 @@ msgstr "물의 정원"
 
 msgid "Water it"
 msgstr "물 주기"
+
+msgid "Water torii"
+msgstr "물 위 도리이"
 
 msgid "Watermelon"
 msgstr "수박"

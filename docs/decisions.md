@@ -6504,3 +6504,13 @@ Market: the joined-mesh cache, settings, the load list): the synced copy (~/.cac
 `override.cfg` naming its own folder, "HIBI Market Test"; every tool's rsync --delete keeps it (--exclude
 override.cfg). The probes' save copies go in "HIBI Market Test/perf_saves/main.json" (copy the owner's saves/main.json
 there for a fresh one). The game itself is unchanged.
+
+## D509 — Decorations that float on the water (13 Dec 2026)
+The owner: "add some decorations that float on the water, like floating lanterns". Three, on shallow or deep water
+only (sits_on water), needing no owned land there (like bridges, D507): Floating lanterns (toro nagashi: three paper
+lanterns on little rafts, glowing at night; 45, level 3), Flower raft (hanaikada: a bamboo raft heaped with blossoms
+and camellias, petals adrift; 35, level 2), Water torii (a vermilion torii standing in the water, 2 x 1; 120,
+level 6). Models in tools/blender/decor_objects.py, catalogue (tools/data/catalog_data.py), pieces
+(tools/data/build_pieces.py: FLOATING), full art and line icons, the 10 languages. Also: build_pieces.py no longer
+deletes the keepsake pieces, and its land office and old bridge match the hand-tuned data. Picture probe
+tools/smoke/water_decor_shot.gd (night and day on the lake).

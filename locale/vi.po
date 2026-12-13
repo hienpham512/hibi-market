@@ -2109,6 +2109,9 @@ msgstr "Trả lại năm món đồ thất lạc"
 msgid "Flagstones"
 msgstr "Đá lát"
 
+msgid "Floating lanterns"
+msgstr "Đèn lồng thả nước"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "Bay đến chỗ các yêu quái ban đêm và nhận đơn giúp bạn."
 
@@ -2126,6 +2129,9 @@ msgstr "Thùng hoa"
 
 msgid "Flower pots"
 msgstr "Chậu hoa"
+
+msgid "Flower raft"
+msgstr "Bè hoa"
 
 msgid "Flower stall"
 msgstr "Sạp hoa"
@@ -6122,6 +6128,9 @@ msgstr "Vườn nước"
 
 msgid "Water it"
 msgstr "Tưới nước"
+
+msgid "Water torii"
+msgstr "Cổng torii trên nước"
 
 msgid "Watermelon"
 msgstr "Dưa hấu"

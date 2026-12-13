@@ -2109,6 +2109,9 @@ msgstr "Возвращено пять потерянных вещей"
 msgid "Flagstones"
 msgstr "Каменные плиты"
 
+msgid "Floating lanterns"
+msgstr "Плавучие фонарики"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "Подлетает к ночным духам и принимает их заказы за вас."
 
@@ -2126,6 +2129,9 @@ msgstr "Цветочный ящик"
 
 msgid "Flower pots"
 msgstr "Цветочные горшки"
+
+msgid "Flower raft"
+msgstr "Цветочный плот"
 
 msgid "Flower stall"
 msgstr "Цветочный прилавок"
@@ -6122,6 +6128,9 @@ msgstr "Водный сад"
 
 msgid "Water it"
 msgstr "Полить"
+
+msgid "Water torii"
+msgstr "Тории в воде"
 
 msgid "Watermelon"
 msgstr "Арбуз"

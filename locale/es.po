@@ -2109,6 +2109,9 @@ msgstr "Cinco objetos perdidos devueltos"
 msgid "Flagstones"
 msgstr "Losas"
 
+msgid "Floating lanterns"
+msgstr "Faroles flotantes"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "Flota hacia los espíritus de la noche y toma sus pedidos por ti."
 
@@ -2126,6 +2129,9 @@ msgstr "Jardinera"
 
 msgid "Flower pots"
 msgstr "Macetas"
+
+msgid "Flower raft"
+msgstr "Balsa de flores"
 
 msgid "Flower stall"
 msgstr "Puesto de flores"
@@ -6122,6 +6128,9 @@ msgstr "Jardín de agua"
 
 msgid "Water it"
 msgstr "Regarlo"
+
+msgid "Water torii"
+msgstr "Torii en el agua"
 
 msgid "Watermelon"
 msgstr "Sandía"

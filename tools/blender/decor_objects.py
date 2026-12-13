@@ -1691,6 +1691,88 @@ def farm_cosmos():
     return st.finish("farm_cosmos", OUT)[0]
 
 
+# --- D509: decorations that float on the water (z=0 is the water surface) ------------------------------------------
+
+def floating_lanterns_a():
+    """Toro nagashi: three paper lanterns adrift, each a little wooden raft with a square paper box on it, its four
+    sides glowing at night, a thin wooden frame at the corners and a dark lid."""
+    k.reset()
+    with xform(Matrix.Scale(2.0, 4)):  # (big enough to read from the game's camera)
+        rnd = random.Random(911)
+        wood = k.mat("RaftWood", (0.52, 0.38, 0.24), grain=True)
+        frame = k.mat("LanternFrame", (0.30, 0.20, 0.13))
+        papers = [k.mat("FloatPaper", c, glow=True) for c in ((0.99, 0.93, 0.80), (0.99, 0.86, 0.70), (0.98, 0.80, 0.72))]
+        for i, (x, y, yaw) in enumerate(((-0.42, 0.18, 0.2), (0.38, 0.32, -0.35), (0.05, -0.38, 0.6))):
+            with xform(Matrix.Translation((x, y, 0.0)) @ Matrix.Rotation(yaw, 4, "Z")):
+                k.box("Raft", (0.34, 0.34, 0.05), (0, 0, 0.02), wood, bevel=0.012)
+                k.box("Paper", (0.22, 0.22, 0.26), (0, 0, 0.18), papers[i % 3], bevel=0.006)
+                for cx in (-0.11, 0.11):
+                    for cy in (-0.11, 0.11):
+                        k.box("Post", (0.02, 0.02, 0.28), (cx, cy, 0.18), frame, bevel=0.004)
+                k.box("Lid", (0.26, 0.26, 0.025), (0, 0, 0.325), frame, bevel=0.008)
+                k.cyl("Knob", 0.025, 0.03, (0, 0, 0.35), frame, verts=8)
+    return "floating_lanterns_a"
+
+
+def flower_raft_a():
+    """Hanaikada: a small raft of bamboo poles lashed together, heaped with pink blossoms and a few camellias, petals
+    drifting on the water round it."""
+    k.reset()
+    with xform(Matrix.Scale(1.6, 4)):  # (big enough to read from the game's camera)
+        rnd = random.Random(927)
+        bamboo = k.mat("RaftBamboo", (0.70, 0.66, 0.38))
+        node = k.mat("RaftNode", (0.58, 0.54, 0.30))
+        rope = k.mat("RaftRope", (0.80, 0.70, 0.52))
+        for i in range(6):
+            y = -0.36 + i * 0.145
+            k.cyl("Pole", 0.065, 1.0, (0, y, 0.04), bamboo, verts=10, rot=(0, math.pi / 2, 0))
+            for nx in (-0.25, 0.22):
+                k.cyl("Node", 0.069, 0.03, (nx, y, 0.04), node, verts=10, rot=(0, math.pi / 2, 0))
+        for rx in (-0.38, 0.38):
+            k.box("Lash", (0.05, 0.92, 0.03), (rx, 0, 0.1), rope, bevel=0.01)
+        pinks = [k.mat(f"Blossom{i}", c) for i, c in enumerate(((0.98, 0.76, 0.82), (0.99, 0.86, 0.90), (0.95, 0.66, 0.76)))]
+        red = k.mat("Camellia", (0.86, 0.20, 0.24))
+        yellow = k.mat("CamelliaHeart", (0.98, 0.84, 0.30))
+        leaf = k.mat("RaftLeaf", (0.36, 0.52, 0.28))
+        for i in range(10):  # (green leaves tucked under the heap)
+            x, y = rnd.uniform(-0.4, 0.4), rnd.uniform(-0.34, 0.34)
+            k.blob("Leaf", (0.12, 0.06, 0.02), (x, y, 0.11), leaf, rot=(0, 0, rnd.uniform(0, 3.1)), subdiv=1)
+        for i in range(48):  # (a soft heap of blossoms, higher in the middle)
+            x, y = rnd.uniform(-0.44, 0.44), rnd.uniform(-0.36, 0.36)
+            h = 0.13 + 0.12 * max(0.0, 1.0 - (x * x / 0.2 + y * y / 0.14))
+            k.blob("Bloom", (0.13, 0.13, 0.08), (x, y, h + rnd.uniform(0, 0.04)), pinks[i % 3], subdiv=1)
+        for (x, y) in ((-0.22, 0.1), (0.16, -0.14), (0.3, 0.2), (-0.05, -0.02)):
+            k.blob("CamelliaFlower", (0.16, 0.16, 0.08), (x, y, 0.27), red, subdiv=2)
+            k.blob("Heart", (0.05, 0.05, 0.04), (x, y, 0.33), yellow, subdiv=1)
+        for i in range(14):  # (petals adrift)
+            a = rnd.uniform(0, math.tau)
+            r = rnd.uniform(0.6, 0.85)
+            k.blob("Petal", (0.04, 0.025, 0.006), (math.cos(a) * r, math.sin(a) * r * 0.9, 0.004), pinks[i % 3], rot=(0, 0, a), subdiv=1)
+    return "flower_raft_a"
+
+
+def water_torii_a():
+    """A small vermilion torii standing in the water, as before a sea shrine: two round pillars with black feet, the
+    curved top beam (kasagi) over a straight one (nuki), a little plaque between them."""
+    k.reset()
+    red = k.mat("ToriiRed", (0.84, 0.22, 0.14))
+    black = k.mat("ToriiBlack", (0.12, 0.10, 0.10))
+    gold = k.mat("ToriiPlaque", (0.30, 0.20, 0.12))
+    for x in (-0.75, 0.75):
+        k.cyl("Pillar", 0.09, 2.2, (x, 0, 1.1), red, verts=14)
+        k.cyl("Foot", 0.12, 0.35, (x, 0, 0.12), black, verts=14)
+    k.box("Nuki", (1.9, 0.12, 0.14), (0, 0, 1.65), red, bevel=0.02)
+    k.box("Shimaki", (2.1, 0.22, 0.16), (0, 0, 2.18), red, bevel=0.03)
+    k.box("KasagiRed", (2.3, 0.26, 0.12), (0, 0, 2.3), red, bevel=0.03)  # (the top beam: red, a black cap lifted at the ends)
+    k.box("Kasagi", (1.6, 0.32, 0.1), (0, 0, 2.41), black, bevel=0.03)
+    for side in (-1, 1):
+        k.box("KasagiEnd", (0.62, 0.32, 0.1), (side * 1.02, 0, 2.45), black, bevel=0.03, rot=(0, -side * 0.16, 0))
+    for x in (-0.75, 0.75):  # (stones round each foot, half in the water)
+        k.blob("FootStone", (0.2, 0.16, 0.08), (x + 0.12, 0.08, 0.0), k.mat("FootRock", (0.46, 0.45, 0.42)), subdiv=2)
+    k.box("Plaque", (0.26, 0.05, 0.34), (0, 0, 1.92), gold, bevel=0.02)
+    return "water_torii_a"
+
+
 OBJECTS = {f.__name__: f for f in (
     fence_bamboo_a, fence_bamboo_tall_a, fence_wood_a, fence_stone_wall_a, fence_plaster_wall_a, hedge_box_a, border_stones_a,
     gate_small_a,
@@ -1700,7 +1782,8 @@ OBJECTS = {f.__name__: f for f in (
     lantern_string_a, nobori_banner_a, nobori_banner_b, nobori_banner_c, stone_lantern_small_a, stone_lantern_tall_a,
     wind_chime_stand_a, rain_barrel_a, crate_pile_a, barrel_pile_a, handcart_a, bench_stone_a, bench_shogi_red_a, koi_pond_a,
     stepping_stones_a, tsukubai_a, maneki_signboard_a, daruma_stand_a, jizo_statue_a, shrine_mini_a,
-    tile_stone_a, tile_brick_a, tile_cobble_a, tile_grass_a, tile_wood_a, tile_gravel_a)}
+    tile_stone_a, tile_brick_a, tile_cobble_a, tile_grass_a, tile_wood_a, tile_gravel_a,
+    floating_lanterns_a, flower_raft_a, water_torii_a)}
 
 
 def build(name):

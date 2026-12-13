@@ -2109,6 +2109,9 @@ msgstr "Cinque oggetti smarriti restituiti"
 msgid "Flagstones"
 msgstr "Lastre di pietra"
 
+msgid "Floating lanterns"
+msgstr "Lanterne galleggianti"
+
 msgid "Floats to the night's spirits and takes their orders for you."
 msgstr "Fluttua dagli spiriti della notte e prende i loro ordini per te."
 
@@ -2126,6 +2129,9 @@ msgstr "Fioriera"
 
 msgid "Flower pots"
 msgstr "Vasi di fiori"
+
+msgid "Flower raft"
+msgstr "Zattera fiorita"
 
 msgid "Flower stall"
 msgstr "Bancarella di fiori"
@@ -6122,6 +6128,9 @@ msgstr "Giardino d'acqua"
 
 msgid "Water it"
 msgstr "Annaffiarlo"
+
+msgid "Water torii"
+msgstr "Torii sull'acqua"
 
 msgid "Watermelon"
 msgstr "Anguria"
