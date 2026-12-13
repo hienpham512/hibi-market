@@ -145,9 +145,51 @@ func _build_settings() -> void:
 			b.focus_mode = Control.FOCUS_NONE
 			b.pressed.connect(func() -> void: open_dev_tool(path))
 			tools.add_child(b)
+		_dev_weather_time()
 	_settings.add_child(_big(tr("Back"), func() -> void:
 		_settings.visible = false
 		_main.visible = true))
+
+
+## D537 (the owner: "a dev-only setting where I can set the weather and the time to test in the game"): in the
+## Developer section (debug builds only, not translated, never saved): the weather, the hour and how fast time runs.
+const DEV_WEATHER: Array = [["Real", -1, false], ["Clear", 0, false], ["Cloudy", 1, false], ["Rain", 2, false],
+	["Heavy rain", 2, true], ["Snow", 3, false], ["Heavy snow", 3, true], ["Petals", 4, false], ["Leaves", 5, false]]
+const DEV_HOURS: Array = [0.0, 3.0, 5.0, 6.0, 9.0, 12.0, 15.0, 17.0, 18.0, 19.0, 21.0]
+const DEV_SPEEDS: Array = [1.0, 10.0, 60.0, 300.0]
+
+
+func _dev_weather_time() -> void:
+	var state: Label = UiStyle.label("", 9, UiStyle.MUTED)
+	state.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var show_state := func() -> void:
+		var w: String = "real" if Weather.dev_kind < 0 else "%s%s" % ["heavy " if Weather.dev_heavy else "", String(Weather.NAMES[Weather.dev_kind]).to_lower()]
+		state.text = "Now %02d:%02d · weather %s · time ×%s" % [int(GameClock.hour()), int(GameClock.minute_of_day()) % 60, w,
+			String.num(GameClock.speed)]
+	var rows: Array = [["Weather", DEV_WEATHER.map(func(e: Array) -> Array:
+			return [String(e[0]), func() -> void: Weather.set_dev(get_tree(), int(e[1]), bool(e[2]))])],
+		["Hour", DEV_HOURS.map(func(h: float) -> Array:
+			return ["%02d:00" % int(h), func() -> void: GameClock.set_dev_hour(h)]) + [["Real", func() -> void: GameClock.clear_dev_time()]]],
+		["Time speed", DEV_SPEEDS.map(func(k: float) -> Array:
+			return ["×%s" % String.num(k), func() -> void: GameClock.set_dev_speed(k)])]]
+	for row: Array in rows:
+		var head: Label = UiStyle.label(String(row[0]), 9, UiStyle.MUTED)
+		head.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_settings.add_child(head)
+		var flow := HFlowContainer.new()
+		_settings.add_child(flow)
+		for e: Array in row[1]:
+			var b: Button = UiStyle.button(String(e[0]), 9)
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			b.focus_mode = Control.FOCUS_NONE
+			var act: Callable = e[1]
+			b.pressed.connect(func() -> void:
+				act.call()
+				show_state.call())
+			flow.add_child(b)
+	_settings.add_child(state)
+	show_state.call()
+	_settings.visibility_changed.connect(func() -> void: show_state.call())
 
 
 ## Opens a developer tool; its Back button returns to the game (the main scene).

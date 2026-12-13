@@ -108,6 +108,7 @@ func reset() -> void:
 	epoch = DEFAULT_EPOCH
 	start_minute = DEFAULT_START_MINUTE
 	speed = 1.0
+	dev_offset_minutes = 0.0
 	fake_ticks_ms = -1.0
 	fake_device_ms = -1.0
 	_synced = false
@@ -136,7 +137,33 @@ func server_ms() -> float:
 
 ## Game minutes since day 1, 00:00 (fractional: it moves smoothly).
 func total_minutes() -> float:
-	return (server_ms() / 1000.0 - epoch) * MINUTES_PER_REAL_SECOND * speed + start_minute
+	return (server_ms() / 1000.0 - epoch) * MINUTES_PER_REAL_SECOND * speed + start_minute + dev_offset_minutes
+
+
+## D537 (the owner: "a dev-only setting to set the weather and the time to test in the game"): game minutes added
+## to the clock (debug builds' Developer settings only; never saved: a restart is back to the real hour).
+var dev_offset_minutes: float = 0.0
+
+
+## D537: jumps the time of day to `at_hour` (today); it runs on from there.
+func set_dev_hour(at_hour: float) -> void:
+	dev_offset_minutes += fposmod(at_hour * 60.0 - minute_of_day(), DAY_MINUTES)
+	check_period()
+
+
+## D537: how fast game time runs (1: normal), the hour kept where it is.
+func set_dev_speed(k: float) -> void:
+	var before: float = total_minutes()
+	speed = k
+	dev_offset_minutes += before - total_minutes()
+	check_period()
+
+
+## D537: back to the real hour and speed.
+func clear_dev_time() -> void:
+	dev_offset_minutes = 0.0
+	speed = 1.0
+	check_period()
 
 
 ## Day number, starting at 1.

@@ -6813,3 +6813,11 @@ they hold the exact food or drink they bought". Since D531 the goods stalls make
 stalls. TownBuildingData.take_away (true for the nine goods stalls, tools/data/town_buildings.py TAKE_AWAY): their buyers
 never sit to eat; they use the very good sold. A food stall's buyer holds the picture of the very dish the sale went
 through for; a restaurant's diner gets a dish the kitchen can make as they sit, holds it, and pays for that one first.
+
+## D537 — Developer settings: the weather, the hour and the speed of time (13 Dec 2026)
+The owner: "a dev-only setting where I can set the weather and the time to test in the game". In Settings, under
+Developer (debug builds only, not translated, never saved): Weather (Real, Clear, Cloudy, Rain, Heavy rain, Snow,
+Heavy snow, Petals, Leaves: Weather.dev_kind, which Weather.draw returns, so rain on the places, umbrellas, demand, sound
+and temperature all follow at once), Hour (00:00 … 21:00, Real: GameClock.dev_offset_minutes; time runs on from there;
+the UTC timers of crops and workshops untouched) and Time speed (×1, ×10, ×60, ×300, the hour kept). Probe
+tools/smoke/dev_weather_shot.gd.

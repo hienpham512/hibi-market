@@ -27,6 +27,21 @@ const AREA: Vector3 = Vector3(46.0, 18.0, 46.0)
 ## The place's lighting (dimmed and tinted) and camera (the falling things follow its target).
 var lighting: DayLighting
 var camera: MarketCamera
+## D537 (the owner: "a dev-only setting to set the weather to test in the game"): the weather everywhere (rain on the
+## places, umbrellas, demand, sound) while set; -1: drawn from the hour. Debug builds only, never saved.
+static var dev_kind: int = -1
+static var dev_heavy: bool = false
+
+
+## D537: sets (or, with -1, clears) the dev weather; every weather in the scene takes it at once.
+static func set_dev(tree: SceneTree, kind: int, heavy: bool) -> void:
+	dev_kind = kind
+	dev_heavy = heavy
+	for n: Node in tree.root.find_children("*", "Node3D", true, false):
+		if n is Weather:
+			(n as Weather)._check = 0.0
+
+
 ## A fixed weather for captures (-1: drawn from the hour).
 var forced: int = -1
 var _kind: int = -2
@@ -64,6 +79,8 @@ static func season_of(unix: int) -> String:
 
 ## [kind, heavy] for the hour of `unix`.
 static func draw(unix: int) -> Array:
+	if dev_kind >= 0:  # (D537: the Developer settings' weather)
+		return [dev_kind, dev_heavy]
 	var season: String = season_of(unix)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("weather:%d" % (unix / 3600))
