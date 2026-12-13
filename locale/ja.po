@@ -150,9 +150,6 @@ msgstr "%s が %s に頼まれた品を届けました。"
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
 
-msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
-msgstr "%sは%sに並べる物がもうありません。倉にその品が切れています。"
-
 msgid "%s in hand: move over growing crops."
 msgstr "%sを手に：育っている作物の上を動かしましょう。"
 

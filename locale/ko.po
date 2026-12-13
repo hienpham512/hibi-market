@@ -150,9 +150,6 @@ msgstr "%s 님이 %s 님에게 부탁한 물건을 전했습니다."
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
 
-msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
-msgstr "%s은(는) %s에 더 내놓을 게 없어요. 창고에 그 상품이 떨어졌어요."
-
 msgid "%s in hand: move over growing crops."
 msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 

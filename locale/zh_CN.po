@@ -150,9 +150,6 @@ msgstr "%s 把请求的东西交给了 %s。"
 msgid "%s has a new story chapter"
 msgstr "%s的故事有了新章节"
 
-msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
-msgstr "%s 在 %s 已经没有可摆的了：仓库里这类货卖完了。"
-
 msgid "%s in hand: move over growing crops."
 msgstr "手里拿着%s：在生长中的作物上移动。"
 

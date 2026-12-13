@@ -150,9 +150,6 @@ msgstr "%s đã giao yêu cầu cho %s."
 msgid "%s has a new story chapter"
 msgstr "%s có chương truyện mới"
 
-msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
-msgstr "%s không còn gì để bày ở %s: kho đã hết hàng của quầy này."
-
 msgid "%s in hand: move over growing crops."
 msgstr "Đang cầm %s: rê qua cây đang lớn."
 

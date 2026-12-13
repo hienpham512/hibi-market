@@ -150,9 +150,6 @@ msgstr "%s отдал(а) просьбу: %s."
 msgid "%s has a new story chapter"
 msgstr "У %s новая глава истории"
 
-msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
-msgstr "%s больше нечего выкладывать в %s: на складе кончился товар."
-
 msgid "%s in hand: move over growing crops."
 msgstr "В руке: %s. Ведите над растущими посевами."
 

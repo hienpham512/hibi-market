@@ -6231,3 +6231,8 @@ ships, orders running out…) goes only into the bell's list, as before. Finds c
 ## D472 — Order takers walk at ×1.75 (13 Dec 2026)
 The owner: "the order taker walks faster, ×1.75 instead of 1.5 like the customers, so he can catch them".
 GamePlay.TAKER_PACE 1.75 (MarketCharacter's pace; customers keep WALK_PACE 1.5).
+
+## D473 — No out-of-stock notifications for stalls with a seller (13 Dec 2026)
+The owner: "if a stall, store, restaurant… already has staff, no notification is needed". The seller's "nothing left
+to put out" note is gone (they restock as soon as the storehouse has the goods again), and "%s is out of stock" is
+only told for places without a seller.

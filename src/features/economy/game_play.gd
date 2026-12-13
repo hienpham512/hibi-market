@@ -1002,11 +1002,10 @@ func _helpers_restock() -> void:
 		# (D453: the D411 extras are gone: a seller never adds goods the player didn't put on the list; a good taken off
 		# the list was put straight back through the free place it left)
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
+		# (D473, the owner: "a stall that already has staff doesn't need a notification": the seller restocks it as soon
+		# as the storehouse has its goods again; its Staff tab shows they are waiting)
 		if wanted and not any_spare and not _seller_dry.has(key):
 			_seller_dry[key] = true
-			var who_name: String = game.staff_name(String(sellers[0]))  # (D423: their own name, never the key)
-			notify("out_of_stock", tr("%s has nothing left to put out at %s: the storehouse is out of its goods.") % [who_name,
-				String(_place_names().get(key, tr(slot.display_name)))], func() -> void: open_store(market, slot, stall_tab("queue")))
 		elif any_spare:
 			_seller_dry.erase(key)
 
@@ -8009,7 +8008,8 @@ func _notify_tick() -> void:
 				continue
 			var key: String = String(slot.id)
 			var empty: bool = game.stock_total(slot.id) <= 0
-			if empty and _stocked.has(key) and not _out_told.has(key):
+			var staffed: bool = not game.sellers_at(key).is_empty()  # (D473: its seller sees to it: no notification)
+			if empty and _stocked.has(key) and not _out_told.has(key) and not staffed:
 				_out_told[key] = true
 				notify("out_of_stock", tr("%s is out of stock") % String(_place_names().get(key, tr(slot.display_name))),
 					func() -> void: open_store(market, slot, stall_tab("setup")), tr("%d stalls out of stock"))

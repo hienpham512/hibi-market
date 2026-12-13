@@ -150,9 +150,6 @@ msgstr "%s ha consegnato la richiesta a %s."
 msgid "%s has a new story chapter"
 msgstr "%s ha un nuovo capitolo"
 
-msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
-msgstr "%s non ha più niente da esporre a %s: il magazzino ha finito la sua merce."
-
 msgid "%s in hand: move over growing crops."
 msgstr "%s in mano: passa sulle colture che crescono."
 
