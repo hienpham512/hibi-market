@@ -6279,3 +6279,8 @@ storehouse has more.
 The owner: "the storehouse should have more sections that fit the products, goods, items". Tabs: All, Crops, Fruit,
 Fish, Animal goods (what the pens give: eggs, milk, wool, honey), Made goods (the workshops'), Materials, Seeds,
 Decorations, Sell. Shot hud_1600x900_storehouse.png.
+
+## D482 — Build mode's Owned tab has filters (13 Dec 2026)
+The owner: "in build mode, the Owned section should have filters". BuildShop.open_place's Owned tab starts with a row
+of chips: All, and each of the shop's sections the player owns something from (paths, bridges, stalls, decorations…);
+the choice is kept while the window is open. The market's and the farm's build modes both.

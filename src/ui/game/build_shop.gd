@@ -16,11 +16,43 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 	var w := CatalogWindow.new()
 	w.title = title_text
 	w.head_extra = CoinsTag.make(play.game, 14)  # (the owner, 12 Dec: the coins left, in the title row)
+	# D482 (the owner: "in build mode, the Owned section should have filters"): a row of chips, All and each of the
+	# shop's sections the player owns something from; the choice is kept while the window is open
+	var section_of: Dictionary = {}  # entry key -> its shop section's index
+	for i: int in sections.size():
+		for e: Dictionary in (sections[i][2] as Array):
+			section_of[String(e.key)] = i
 	w.tabs = [["storehouse", GameLanguage.t("Owned"), func(win: CatalogWindow) -> void:
 		var any: bool = false
-		for e: Dictionary in (owned_fn.call() as Array):
+		var owned: Array = (owned_fn.call() as Array).filter(func(e: Dictionary) -> bool:
+			return session.left(String(e.key), int(e.get("owned", 0))) > 0 or bool(e.get("auto_cart", false)))
+		var pick: int = int(win.get_meta(&"owned_filter", -1))
+		var present: Array = []
+		for e: Dictionary in owned:
+			var si: int = int(section_of.get(String(e.key), -2))
+			if si >= 0 and not present.has(si):
+				present.append(si)
+		present.sort()
+		if present.size() > 1:
+			var chips := HFlowContainer.new()
+			chips.add_theme_constant_override(&"h_separation", 6)
+			chips.add_theme_constant_override(&"v_separation", 6)
+			for si: int in [-1] + present:
+				var b: Button = UiStyle.button(GameLanguage.t("All") if si < 0 else String(sections[si][1]), 10)
+				b.toggle_mode = true
+				b.button_pressed = si == pick
+				b.focus_mode = Control.FOCUS_NONE
+				var choice: int = si
+				b.pressed.connect(func() -> void:
+					win.set_meta(&"owned_filter", choice)
+					win.show_tab(win.tab))
+				chips.add_child(b)
+			win.row(chips)
+		elif pick >= 0 and not present.has(pick):
+			pick = -1
+		for e: Dictionary in owned:
 			var have: int = session.left(String(e.key), int(e.get("owned", 0)))
-			if have <= 0 and not bool(e.get("auto_cart", false)):
+			if pick >= 0 and int(section_of.get(String(e.key), -2)) != pick:
 				continue
 			any = true
 			var entry: Dictionary = e
