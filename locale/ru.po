@@ -2457,6 +2457,9 @@ msgstr "Зелёные руки"
 msgid "Green-thumbed"
 msgstr "с зелёными руками"
 
+msgid "Grey heron"
+msgstr "Серая цапля"
+
 msgid "Grilled ayu"
 msgstr "Жареный аю"
 
@@ -4530,6 +4533,9 @@ msgstr "Читать историю"
 msgid "Ready"
 msgstr "Готово"
 
+msgid "Ready to check!"
+msgstr "Можно проверить!"
+
 msgid "Ready to harvest"
 msgstr "Готово к сбору"
 
@@ -4898,6 +4904,9 @@ msgstr "Кунжут"
 
 msgid "Sesame barley tea"
 msgstr "Ячменный чай с кунжутом"
+
+msgid "Set a trap here"
+msgstr "Поставить ловушку здесь"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Поставьте у места рыбалки; вскоре в ней будет 3 улова этой воды."
@@ -5556,6 +5565,9 @@ msgstr "Грузовой корабль"
 msgid "The cat"
 msgstr "Кошка"
 
+msgid "The cave"
+msgstr "Пещера"
+
 msgid "The dog"
 msgstr "Собака"
 
@@ -5723,6 +5735,9 @@ msgstr "Торговый корабль"
 
 msgid "The trap is filling: %s left."
 msgstr "Ловушка наполняется: осталось %s."
+
+msgid "The trap was empty this time."
+msgstr "На этот раз ловушка пуста."
 
 msgid "The whole book"
 msgstr "Вся книга"
@@ -5960,6 +5975,12 @@ msgstr "Слово торговца"
 
 msgid "Trail map"
 msgstr "Карта троп"
+
+msgid "Trap set · %s"
+msgstr "Ловушка стоит · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "Ловушка поставлена: вернитесь через %s."
 
 msgid "Travel"
 msgstr "В путь"
@@ -6260,6 +6281,9 @@ msgstr "Белая клубника"
 
 msgid "Wild chestnuts"
 msgstr "Дикие каштаны"
+
+msgid "Wild duck"
+msgstr "Дикая утка"
 
 msgid "Wild hare"
 msgstr "Дикий заяц"

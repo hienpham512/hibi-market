@@ -2457,6 +2457,9 @@ msgstr "緑の指"
 msgid "Green-thumbed"
 msgstr "緑の手の"
 
+msgid "Grey heron"
+msgstr "アオサギ"
+
 msgid "Grilled ayu"
 msgstr "鮎の塩焼き"
 
@@ -4530,6 +4533,9 @@ msgstr "物語を読む"
 msgid "Ready"
 msgstr "できあがり"
 
+msgid "Ready to check!"
+msgstr "確認できます！"
+
 msgid "Ready to harvest"
 msgstr "収穫できる"
 
@@ -4898,6 +4904,9 @@ msgstr "ごま"
 
 msgid "Sesame barley tea"
 msgstr "ごま麦茶"
+
+msgid "Set a trap here"
+msgstr "ここに罠を仕掛ける"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "釣り場に仕掛けると、しばらくしてその水の魚が3匹入ります。"
@@ -5556,6 +5565,9 @@ msgstr "貨物船"
 msgid "The cat"
 msgstr "ネコ"
 
+msgid "The cave"
+msgstr "洞窟"
+
 msgid "The dog"
 msgstr "イヌ"
 
@@ -5723,6 +5735,9 @@ msgstr "交易船"
 
 msgid "The trap is filling: %s left."
 msgstr "わなに魚が入るまで：あと%s。"
+
+msgid "The trap was empty this time."
+msgstr "今回は罠が空でした。"
 
 msgid "The whole book"
 msgstr "図鑑ぜんぶ"
@@ -5960,6 +5975,12 @@ msgstr "商人の約束"
 
 msgid "Trail map"
 msgstr "山道の地図"
+
+msgid "Trap set · %s"
+msgstr "罠を仕掛け中 · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "罠を仕掛けました：%s後にまた来て。"
 
 msgid "Travel"
 msgstr "行く"
@@ -6260,6 +6281,9 @@ msgstr "白いちご"
 
 msgid "Wild chestnuts"
 msgstr "山の栗"
+
+msgid "Wild duck"
+msgstr "カルガモ"
 
 msgid "Wild hare"
 msgstr "野ウサギ"

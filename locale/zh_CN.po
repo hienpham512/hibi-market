@@ -2457,6 +2457,9 @@ msgstr "绿手指"
 msgid "Green-thumbed"
 msgstr "妙手的"
 
+msgid "Grey heron"
+msgstr "苍鹭"
+
 msgid "Grilled ayu"
 msgstr "盐烤香鱼"
 
@@ -4530,6 +4533,9 @@ msgstr "阅读他们的故事"
 msgid "Ready"
 msgstr "完成"
 
+msgid "Ready to check!"
+msgstr "可以查看了！"
+
 msgid "Ready to harvest"
 msgstr "可收获"
 
@@ -4898,6 +4904,9 @@ msgstr "芝麻"
 
 msgid "Sesame barley tea"
 msgstr "芝麻麦茶"
+
+msgid "Set a trap here"
+msgstr "在这里设陷阱"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "放在钓鱼点；过一会儿会捕到3条那片水里的鱼。"
@@ -5556,6 +5565,9 @@ msgstr "货船"
 msgid "The cat"
 msgstr "猫咪"
 
+msgid "The cave"
+msgstr "山洞"
+
 msgid "The dog"
 msgstr "狗狗"
 
@@ -5723,6 +5735,9 @@ msgstr "贸易船"
 
 msgid "The trap is filling: %s left."
 msgstr "鱼笼正在装鱼：还剩 %s。"
+
+msgid "The trap was empty this time."
+msgstr "这次陷阱是空的。"
 
 msgid "The whole book"
 msgstr "整本图鉴"
@@ -5960,6 +5975,12 @@ msgstr "商人之言"
 
 msgid "Trail map"
 msgstr "小径地图"
+
+msgid "Trap set · %s"
+msgstr "陷阱已设 · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "陷阱已设：%s后再来。"
 
 msgid "Travel"
 msgstr "前往"
@@ -6260,6 +6281,9 @@ msgstr "白草莓"
 
 msgid "Wild chestnuts"
 msgstr "野栗子"
+
+msgid "Wild duck"
+msgstr "野鸭"
 
 msgid "Wild hare"
 msgstr "野兔"

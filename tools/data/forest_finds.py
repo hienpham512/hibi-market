@@ -20,7 +20,8 @@ A = "res://assets/models/animals/"
 MODELS = {"wild_hare": "res://assets/models/world/hare_a.glb", "squirrel": A + "squirrel_a.glb", "tanuki": A + "tanuki_a.glb",
           "red_fox": A + "fox_a.glb", "sika_deer": A + "deer_a.glb", "bell_cricket": A + "bug_cricket_a.glb",
           "rhinoceros_beetle": A + "bug_beetle_a.glb", "stag_beetle": A + "bug_beetle_a.glb", "firefly": A + "bug_firefly_a.glb",
-          "jewel_beetle": A + "bug_beetle_a.glb", "emperor_butterfly": A + "bug_swallowtail_a.glb"}
+          "jewel_beetle": A + "bug_beetle_a.glb", "emperor_butterfly": A + "bug_swallowtail_a.glb",
+          "wild_duck": A + "a05_duck.glb", "grey_heron": A + "a06_heron.glb"}
 FINDS = [
     ("forest_tree", "Forest tree", "tree", "tool_saw", "wood", (2, 3), 0),
     ("old_cedar", "Old cedar", "tree", "tool_saw", "wood", (4, 6), 1),
@@ -46,6 +47,9 @@ FINDS = [
     ("firefly", "Firefly", "critter", "net", "hotaru", (1, 1), 3),
     ("jewel_beetle", "Jewel beetle", "critter", "net", "tamamushi", (1, 1), 4),
     ("emperor_butterfly", "Emperor butterfly", "critter", "net", "oomurasaki", (1, 1), 5),
+    # D514 (the owner: "a lake in the woods for animal traps"): only ever in a trap at the woods' lake (group "lake")
+    ("wild_duck", "Wild duck", "lake", "tool_trap", "duck_egg", (1, 1), 1),
+    ("grey_heron", "Grey heron", "lake", "tool_trap", "wool", (1, 1), 3),
 ]
 
 

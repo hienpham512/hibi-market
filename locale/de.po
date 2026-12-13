@@ -2457,6 +2457,9 @@ msgstr "Grüner Daumen"
 msgid "Green-thumbed"
 msgstr "mit grünem Daumen"
 
+msgid "Grey heron"
+msgstr "Graureiher"
+
 msgid "Grilled ayu"
 msgstr "Gegrillter Ayu"
 
@@ -4530,6 +4533,9 @@ msgstr "Geschichte lesen"
 msgid "Ready"
 msgstr "Fertig"
 
+msgid "Ready to check!"
+msgstr "Bereit zum Nachsehen!"
+
 msgid "Ready to harvest"
 msgstr "Erntereif"
 
@@ -4898,6 +4904,9 @@ msgstr "Sesam"
 
 msgid "Sesame barley tea"
 msgstr "Sesam-Gerstentee"
+
+msgid "Set a trap here"
+msgstr "Hier eine Falle aufstellen"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "An einem Angelplatz aufstellen; nach einer Weile hält sie 3 Fänge dieses Wassers."
@@ -5556,6 +5565,9 @@ msgstr "Das Frachtschiff"
 msgid "The cat"
 msgstr "Die Katze"
 
+msgid "The cave"
+msgstr "Die Höhle"
+
 msgid "The dog"
 msgstr "Der Hund"
 
@@ -5723,6 +5735,9 @@ msgstr "Das Handelsschiff"
 
 msgid "The trap is filling: %s left."
 msgstr "Die Reuse füllt sich: noch %s."
+
+msgid "The trap was empty this time."
+msgstr "Die Falle war diesmal leer."
 
 msgid "The whole book"
 msgstr "Das ganze Buch"
@@ -5960,6 +5975,12 @@ msgstr "Händlerwort"
 
 msgid "Trail map"
 msgstr "Wegkarte"
+
+msgid "Trap set · %s"
+msgstr "Falle steht · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "Falle gestellt: komm in %s wieder."
 
 msgid "Travel"
 msgstr "Reisen"
@@ -6260,6 +6281,9 @@ msgstr "Weiße Erdbeeren"
 
 msgid "Wild chestnuts"
 msgstr "Wilde Kastanien"
+
+msgid "Wild duck"
+msgstr "Wildente"
 
 msgid "Wild hare"
 msgstr "Wildhase"

@@ -2457,6 +2457,9 @@ msgstr "초록 손"
 msgid "Green-thumbed"
 msgstr "솜씨 좋은"
 
+msgid "Grey heron"
+msgstr "왜가리"
+
 msgid "Grilled ayu"
 msgstr "은어 소금구이"
 
@@ -4530,6 +4533,9 @@ msgstr "이야기 읽기"
 msgid "Ready"
 msgstr "완성"
 
+msgid "Ready to check!"
+msgstr "확인할 수 있어요!"
+
 msgid "Ready to harvest"
 msgstr "수확 가능"
 
@@ -4898,6 +4904,9 @@ msgstr "참깨"
 
 msgid "Sesame barley tea"
 msgstr "참깨 보리차"
+
+msgid "Set a trap here"
+msgstr "여기에 덫 놓기"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "낚시터에 놓아두면 잠시 후 그 물의 물고기가 3마리 들어 있어요."
@@ -5556,6 +5565,9 @@ msgstr "화물선"
 msgid "The cat"
 msgstr "고양이"
 
+msgid "The cave"
+msgstr "동굴"
+
 msgid "The dog"
 msgstr "강아지"
 
@@ -5723,6 +5735,9 @@ msgstr "교역선"
 
 msgid "The trap is filling: %s left."
 msgstr "통발이 차는 중: %s 남았어요."
+
+msgid "The trap was empty this time."
+msgstr "이번엔 덫이 비어 있었어요."
 
 msgid "The whole book"
 msgstr "도감 전체"
@@ -5960,6 +5975,12 @@ msgstr "상인의 약속"
 
 msgid "Trail map"
 msgstr "오솔길 지도"
+
+msgid "Trap set · %s"
+msgstr "덫 설치됨 · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "덫을 놓았어요: %s 후에 다시 와요."
 
 msgid "Travel"
 msgstr "이동"
@@ -6260,6 +6281,9 @@ msgstr "흰 딸기"
 
 msgid "Wild chestnuts"
 msgstr "산밤"
+
+msgid "Wild duck"
+msgstr "야생 오리"
 
 msgid "Wild hare"
 msgstr "산토끼"

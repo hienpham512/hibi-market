@@ -2457,6 +2457,9 @@ msgstr "Main verte"
 msgid "Green-thumbed"
 msgstr "aux mains vertes"
 
+msgid "Grey heron"
+msgstr "Héron cendré"
+
 msgid "Grilled ayu"
 msgstr "Ayu grillé"
 
@@ -4530,6 +4533,9 @@ msgstr "Lire son histoire"
 msgid "Ready"
 msgstr "Prêt"
 
+msgid "Ready to check!"
+msgstr "Prêt à vérifier !"
+
 msgid "Ready to harvest"
 msgstr "Prêt à récolter"
 
@@ -4898,6 +4904,9 @@ msgstr "Sésame"
 
 msgid "Sesame barley tea"
 msgstr "Thé d'orge au sésame"
+
+msgid "Set a trap here"
+msgstr "Poser un piège ici"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Posez-le à un coin de pêche ; il contiendra bientôt 3 prises de cette eau."
@@ -5556,6 +5565,9 @@ msgstr "Le cargo"
 msgid "The cat"
 msgstr "Le chat"
 
+msgid "The cave"
+msgstr "La grotte"
+
 msgid "The dog"
 msgstr "Le chien"
 
@@ -5723,6 +5735,9 @@ msgstr "Le navire marchand"
 
 msgid "The trap is filling: %s left."
 msgstr "La nasse se remplit : encore %s."
+
+msgid "The trap was empty this time."
+msgstr "Le piège était vide cette fois."
 
 msgid "The whole book"
 msgstr "Le livre entier"
@@ -5960,6 +5975,12 @@ msgstr "Parole de marchand"
 
 msgid "Trail map"
 msgstr "Carte des sentiers"
+
+msgid "Trap set · %s"
+msgstr "Piège posé · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "Piège posé : revenez dans %s."
 
 msgid "Travel"
 msgstr "Voyager"
@@ -6260,6 +6281,9 @@ msgstr "Fraises blanches"
 
 msgid "Wild chestnuts"
 msgstr "Châtaignes sauvages"
+
+msgid "Wild duck"
+msgstr "Canard sauvage"
 
 msgid "Wild hare"
 msgstr "Lièvre sauvage"

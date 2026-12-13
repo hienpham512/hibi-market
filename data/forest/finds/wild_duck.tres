@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_duck"
+display_name = "Wild duck"
+group = &"lake"
+tool = &"tool_trap"
+item = &"duck_egg"
+amount = Vector2i(1, 1)
+tier = 1
+respawn_seconds = 900
+weight = 25.0
+model = "res://assets/models/animals/a05_duck.glb"

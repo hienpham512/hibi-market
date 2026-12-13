@@ -1064,6 +1064,9 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	# (D403, the owner: "in the farm, when trees and flowers stand next to each other, it picks the wrong one": the
 	# animals, pets, helpers and free trees are no longer checked first by their boxes: each is hit by its own shape,
 	# and the one nearest the camera along the mouse's ray wins against the fields, plants and buildings too)
+	var wt: String = _wtrap_under(p) if held.is_empty() else ""  # (D514)
+	if not wt.is_empty():
+		return _wtrap_nodes[wt] as Node3D
 	var near: Dictionary = _farm_nearest(p)
 	var near_node: Node3D = near.get("node") as Node3D
 	var near_d: float = float(near.get("d", INF))
@@ -1410,6 +1413,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var npc: String = _npc_at(p, point)  # (D256: anyone else in the market: their card and story)
 	if not npc.is_empty():
 		open_npc_card(npc)
+		return
+	var wtrap: String = _wtrap_under(p) if held.is_empty() else ""  # (D514: a trap spot at the lake or the cave)
+	if not wtrap.is_empty():
+		_wild_trap(p, wtrap)
 		return
 	var boat: Node3D = _merchant_boat()
 	if boat != null and boat.visible and _body_hit(boat) < INF:
@@ -6437,6 +6444,117 @@ func _dash(p: PlaceBase, node: Node3D) -> void:
 	t.tween_property(node, ^"scale", rest, 0.4)
 
 
+# --- D514 (the owner: "in the woods and the mountain, a lake and a cave where the player puts animal traps; success or
+# not, by the skill points") -----------------------------------------------------------------------------------------
+
+## Where each place's trap site is (x, z), its model and size, and its three trap spots' offsets.
+const WILD_SITES: Dictionary = {
+	&"forest": [Vector2(-44.0, -4.0), "res://assets/models/world/farm_fish_pond.glb", 1.7],
+	&"mountain": [Vector2(-14.0, 6.0), "res://assets/models/world/cave_a.glb", 1.5],
+}
+const TRAP_OFFSETS: Array[Vector2] = [Vector2(-2.6, 2.4), Vector2(0.0, 3.4), Vector2(2.6, 2.4)]
+var _wtrap_nodes: Dictionary = {}  # "wtrap:<place>:<n>" -> Node3D (the spot; its trap model while set)
+
+
+func _show_wild_traps(p: PlaceBase) -> void:
+	if not WILD_SITES.has(p.place_id):
+		return
+	var spec: Array = WILD_SITES[p.place_id]
+	var at: Vector2 = spec[0]
+	var ground: float = p.terrain.height(at.x, at.y) if p.terrain != null else 0.0
+	if p.get_node_or_null("WildTrapSite") == null:
+		var site := Node3D.new()
+		site.name = "WildTrapSite"
+		site.position = Vector3(at.x, ground, at.y)
+		var model := (load(String(spec[1])) as PackedScene).instantiate() as Node3D
+		model.scale = Vector3.ONE * float(spec[2])
+		site.add_child(model)
+		site.set_meta(&"tooltip", tr(String(WildTrapRules.SITE_NAMES[String(p.place_id)])))
+		p.add_child(site)
+		ToonMaterials.apply(site)
+		for n: int in WildTrapRules.SPOTS:
+			var spot := Node3D.new()
+			spot.name = "TrapSpot%d" % n
+			var off: Vector2 = TRAP_OFFSETS[n]
+			var y: float = (p.terrain.height(at.x + off.x, at.y + off.y) if p.terrain != null else 0.0) - ground
+			spot.position = Vector3(off.x, y, off.y)
+			var pad := MeshInstance3D.new()  # (a little ring of trodden earth: where a trap goes)
+			var disc := CylinderMesh.new()
+			disc.top_radius = 0.55
+			disc.bottom_radius = 0.6
+			disc.height = 0.05
+			pad.mesh = disc
+			var m := StandardMaterial3D.new()
+			m.albedo_color = Color(0.42, 0.33, 0.22)
+			pad.material_override = m
+			spot.add_child(pad)
+			site.add_child(spot)
+			_wtrap_nodes[WildTrapRules.key(String(p.place_id), n)] = spot
+	for n: int in WildTrapRules.SPOTS:
+		var key: String = WildTrapRules.key(String(p.place_id), n)
+		var spot: Node3D = _wtrap_nodes.get(key) as Node3D
+		if spot == null or not is_instance_valid(spot):
+			continue
+		var left: int = WildTrapRules.left(game, key)
+		var trap: Node3D = spot.get_node_or_null("Trap") as Node3D
+		if left >= 0 and trap == null:
+			trap = (load("res://assets/models/items/fish_trap.glb") as PackedScene).instantiate() as Node3D
+			trap.name = "Trap"
+			trap.scale = Vector3.ONE * 2.0
+			spot.add_child(trap)
+			ToonMaterials.apply(trap)
+		elif left < 0 and trap != null:
+			trap.queue_free()
+		spot.set_meta(&"tooltip", tr("Set a trap here") if left < 0 else (tr("Ready to check!") if left == 0 else tr("Trap set · %s") % OrderRings.time_text(left)))
+		_marker(spot, "animal_net" if left == 0 else "", 1.6, "", false, true)
+
+
+## The trap spot under the mouse in the woods or on the mountain ("" for none).
+func _wtrap_under(p: PlaceBase) -> String:
+	if not WILD_SITES.has(p.place_id):
+		return ""
+	var mine: Dictionary = {}
+	for k: Variant in _wtrap_nodes:
+		if String(k).get_slice(":", 1) == String(p.place_id) and is_instance_valid(_wtrap_nodes[k]):
+			mine[k] = _wtrap_nodes[k]
+	return _id_under(mine)
+
+
+func _wild_trap(p: PlaceBase, key: String) -> void:
+	var left: int = WildTrapRules.left(game, key)
+	if left > 0:
+		hud.toast(tr("Trap set · %s") % OrderRings.time_text(left))
+		return
+	if left < 0:
+		var r: BackendResult = await ask(&"set_wild_trap", {"spot": key})
+		_show_drop(r)
+		if r.accepted:
+			_sound(&"knock")
+			hud.toast(tr("Trap set: come back in %s.") % _time_words(int(r.data.ready) - game.now()))
+			_show_wild_traps(p)
+		return
+	var c: BackendResult = await ask(&"check_wild_trap", {"spot": key})
+	if not c.accepted:
+		_show_drop(c)
+		return
+	_show_wild_traps(p)
+	var spot: Node3D = _wtrap_nodes.get(key) as Node3D
+	var at: Vector3 = spot.global_position + Vector3(0, 1.0, 0) if spot != null else Vector3.ZERO
+	if c.data.has("empty"):
+		_sound(&"click")
+		hud.toast(tr("The trap was empty this time."))
+		return
+	if c.data.has("find"):
+		_sound(&"chime")
+		var find: ForestFindData = _find_by_id(String(c.data.find))
+		if find != null:
+			open_catch(find)
+		return
+	_sound(&"pop")
+	p.float_pop(at, String(c.data.item), "+%d" % int(c.data.count))
+	_fly_from(p, at, String(c.data.item), "storehouse", int(c.data.count))
+
+
 ## A short rustle: a wobble side to side and a small squash, back to rest (nothing when motion is reduced).
 func _shake(node: Node3D) -> void:
 	if node == null or not is_instance_valid(node) or UiMotion.is_reduced():
@@ -6669,6 +6787,7 @@ func _pick(p: PlaceBase, index: int) -> void:
 ## The trees on the orchard plots (a sapling grows to full size before its first fruit; the fruit shows only when it
 ## bears), the fruit's picture over a tree that bears, and the gathering spots smaller while they grow back.
 func _show_orchard(p: PlaceBase) -> void:
+	_show_wild_traps(p)  # (D514: the lake's and the cave's traps)
 	for i: int in p.layout.pieces.size():
 		var piece: PlacePiece = p.layout.pieces[i]
 		if i >= p.piece_nodes.size() or p.piece_nodes[i] == null:

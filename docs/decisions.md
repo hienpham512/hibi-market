@@ -6586,3 +6586,14 @@ cat and dog too) pets it: a heart floats up and it hops (after the rules said ye
 the storehouse: fed now, a heart), `pet` for "wild_<n>" pets (a heart; every 30 min); fed within 6 h, the day's first
 pat brings 1–3 of wood, bamboo, stone, rope, yomogi or clay. Test: test_catch.gd (fed, petted, a gift, hungry: none).
 Probe tools/smoke/pet_shot.gd.
+
+## D514 — A lake in the woods and a cave on the mountain, for animal traps (13 Dec 2026)
+The owner: "in the woods and the mountain, a lake and a cave so players can put animal traps; success or not, also by
+the skill points". The woods' clearing has a lake (the fish pond's model, 1.7x, at -44, -4) and the mountain a cave
+(tools/blender/decor_objects.py cave_a: a rocky mound with a dark mouth, at -14, 6), each with three trap spots
+(a trodden ring). WildTrapRules (src/features/forest/wild_trap_rules.gd): `set_wild_trap` (one use of a trap) and,
+after 30 min (up to 40% sooner with the Gathering skills), `check_wild_trap`: 55% caught (+half the skill bonus, at
+most 90%), else empty. The lake catches a Wild duck or a Grey heron (new finds, group "lake": kept as a pet or sold,
+D512), ayu, carp or shijimi; the cave a macaque, a boar piglet or a white hare, iron ore, clay or stone. A set trap
+shows the wicker trap; a ready one the trap's picture over it; the tip: "Set a trap here" / "Trap set · m:ss" / "Ready
+to check!". Test test_catch.gd (120 traps: empty, animals, goods). Probe tools/smoke/wild_trap_shot.gd.

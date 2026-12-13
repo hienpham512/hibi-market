@@ -2457,6 +2457,9 @@ msgstr "Bàn tay xanh"
 msgid "Green-thumbed"
 msgstr "khéo trồng"
 
+msgid "Grey heron"
+msgstr "Diệc xám"
+
 msgid "Grilled ayu"
 msgstr "Cá ayu nướng"
 
@@ -4530,6 +4533,9 @@ msgstr "Đọc câu chuyện"
 msgid "Ready"
 msgstr "Xong"
 
+msgid "Ready to check!"
+msgstr "Có thể kiểm tra!"
+
 msgid "Ready to harvest"
 msgstr "Sẵn sàng thu hoạch"
 
@@ -4898,6 +4904,9 @@ msgstr "Mè"
 
 msgid "Sesame barley tea"
 msgstr "Trà lúa mạch mè"
+
+msgid "Set a trap here"
+msgstr "Đặt bẫy ở đây"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Đặt ở chỗ câu cá; một lúc sau sẽ có 3 con cá của vùng nước đó."
@@ -5556,6 +5565,9 @@ msgstr "Tàu chở hàng"
 msgid "The cat"
 msgstr "Mèo"
 
+msgid "The cave"
+msgstr "Hang động"
+
 msgid "The dog"
 msgstr "Chó"
 
@@ -5723,6 +5735,9 @@ msgstr "Thuyền buôn"
 
 msgid "The trap is filling: %s left."
 msgstr "Lờ đang đầy dần: còn %s."
+
+msgid "The trap was empty this time."
+msgstr "Lần này bẫy trống."
 
 msgid "The whole book"
 msgstr "Cả cuốn sổ"
@@ -5960,6 +5975,12 @@ msgstr "Lời hứa thương nhân"
 
 msgid "Trail map"
 msgstr "Bản đồ đường mòn"
+
+msgid "Trap set · %s"
+msgstr "Đã đặt bẫy · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "Đã đặt bẫy: quay lại sau %s."
 
 msgid "Travel"
 msgstr "Đi"
@@ -6260,6 +6281,9 @@ msgstr "Dâu tây trắng"
 
 msgid "Wild chestnuts"
 msgstr "Hạt dẻ dại"
+
+msgid "Wild duck"
+msgstr "Vịt trời"
 
 msgid "Wild hare"
 msgstr "Thỏ rừng"

@@ -2457,6 +2457,9 @@ msgstr "Pollice verde"
 msgid "Green-thumbed"
 msgstr "dal pollice verde"
 
+msgid "Grey heron"
+msgstr "Airone cenerino"
+
 msgid "Grilled ayu"
 msgstr "Ayu alla griglia"
 
@@ -4530,6 +4533,9 @@ msgstr "Leggi la sua storia"
 msgid "Ready"
 msgstr "Pronto"
 
+msgid "Ready to check!"
+msgstr "Pronta da controllare!"
+
 msgid "Ready to harvest"
 msgstr "Pronto da raccogliere"
 
@@ -4898,6 +4904,9 @@ msgstr "Sesamo"
 
 msgid "Sesame barley tea"
 msgstr "Tè d'orzo al sesamo"
+
+msgid "Set a trap here"
+msgstr "Metti una trappola qui"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Mettila in un punto di pesca; dopo un po' conterrà 3 pesci di quell'acqua."
@@ -5556,6 +5565,9 @@ msgstr "La nave da carico"
 msgid "The cat"
 msgstr "Il gatto"
 
+msgid "The cave"
+msgstr "La grotta"
+
 msgid "The dog"
 msgstr "Il cane"
 
@@ -5723,6 +5735,9 @@ msgstr "La nave mercantile"
 
 msgid "The trap is filling: %s left."
 msgstr "La nassa si sta riempiendo: mancano %s."
+
+msgid "The trap was empty this time."
+msgstr "La trappola era vuota stavolta."
 
 msgid "The whole book"
 msgstr "Il libro intero"
@@ -5960,6 +5975,12 @@ msgstr "Parola di mercante"
 
 msgid "Trail map"
 msgstr "Mappa dei sentieri"
+
+msgid "Trap set · %s"
+msgstr "Trappola piazzata · %s"
+
+msgid "Trap set: come back in %s."
+msgstr "Trappola piazzata: torna tra %s."
 
 msgid "Travel"
 msgstr "Viaggia"
@@ -6260,6 +6281,9 @@ msgstr "Fragole bianche"
 
 msgid "Wild chestnuts"
 msgstr "Castagne selvatiche"
+
+msgid "Wild duck"
+msgstr "Anatra selvatica"
 
 msgid "Wild hare"
 msgstr "Lepre selvatica"

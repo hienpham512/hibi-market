@@ -82,3 +82,30 @@ func test_pet_fed_petted_and_gifts() -> void:
 	var hungry: BackendResult = _ask(&"pet", {"pet": id})
 	assert_true(hungry.accepted and not hungry.data.has("gift"), "hungry: no gift")
 	game.free()
+
+
+## D514: a trap at the woods' lake: set with a trap, checked after its time: sometimes empty, else an animal (to keep or
+## sell) or what the water gives.
+func test_wild_traps_at_the_lake() -> void:
+	_setup()
+	var spot: String = WildTrapRules.key("forest", 0)
+	assert_eq(_ask(&"set_wild_trap", {"spot": spot}).error, &"needs_tool_trap", "a trap first")
+	game.farm_items["tool_trap"] = 300
+	var empty: int = 0
+	var animals: int = 0
+	var goods: int = 0
+	for k: int in 120:
+		assert_true(_ask(&"set_wild_trap", {"spot": spot}).accepted, "set")
+		assert_eq(_ask(&"check_wild_trap", {"spot": spot}).error, &"not_ready", "not yet")
+		clock.time += WildTrapRules.TRAP_SECONDS + 1
+		var r: BackendResult = _ask(&"check_wild_trap", {"spot": spot})
+		assert_true(r.accepted, "checked")
+		if r.data.has("empty"):
+			empty += 1
+		elif r.data.has("find"):
+			animals += 1
+		else:
+			goods += 1
+	assert_true(empty > 20 and animals > 5 and goods > 30, "empty %d, animals %d, goods %d" % [empty, animals, goods])
+	assert_eq(_ask(&"set_wild_trap", {"spot": "wtrap:forest:9"}).error, &"bad_request", "only its three spots")
+	game.free()

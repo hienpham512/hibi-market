@@ -1773,6 +1773,27 @@ def water_torii_a():
     return "water_torii_a"
 
 
+def cave_a():
+    """D514: a small cave in the mountain's rock, for animal traps: one big mossy rock mound with a dark arched mouth set
+    into its front, framed by boulders at its sides and over its top, loose stones at its foot. Mouth faces -Y."""
+    k.reset()
+    rnd = random.Random(1514)
+    greys = [k.mat(f"CaveRock{i}", c) for i, c in enumerate(((0.52, 0.51, 0.48), (0.45, 0.44, 0.42), (0.58, 0.56, 0.52)))]
+    dark = k.mat("CaveDark", (0.05, 0.04, 0.04))
+    moss = k.mat("CaveMoss", (0.36, 0.48, 0.26))
+    k.blob("Mound", (3.0, 2.4, 2.2), (0, 0.4, 1.0), greys[1], subdiv=3)  # (sizes are full widths)
+    k.blob("Mouth", (1.0, 0.45, 1.25), (0, -0.72, 0.55), dark, subdiv=2)
+    for (x, y, z, sx, sy, sz) in ((-0.72, -0.7, 0.5, 0.6, 0.6, 1.0), (0.72, -0.7, 0.5, 0.6, 0.6, 1.0),
+                                  (0.0, -0.66, 1.25, 1.3, 0.55, 0.45), (-1.55, -0.2, 0.35, 0.85, 0.95, 0.75),
+                                  (1.55, -0.15, 0.32, 0.85, 0.95, 0.7), (-0.5, 0.4, 1.95, 1.0, 0.95, 0.55), (0.6, 0.6, 1.9, 0.9, 0.85, 0.5)):
+        k.blob("Rock", (sx, sy, sz), (x, y, z), greys[rnd.randrange(3)], rot=(0, 0, rnd.uniform(-0.3, 0.3)), subdiv=2)
+    for (x, y, z, sx) in ((-0.4, 0.3, 2.15, 0.9), (0.55, 0.5, 2.1, 0.7), (0.0, -0.55, 1.45, 0.8)):
+        k.blob("Moss", (sx, 0.6, 0.14), (x, y, z), moss, subdiv=2)
+    for i in range(8):
+        k.blob("Pebble", (0.18, 0.14, 0.1), (rnd.uniform(-1.4, 1.4), rnd.uniform(-1.3, -1.0), 0.05), greys[i % 3], subdiv=1)
+    return "cave_a"
+
+
 OBJECTS = {f.__name__: f for f in (
     fence_bamboo_a, fence_bamboo_tall_a, fence_wood_a, fence_stone_wall_a, fence_plaster_wall_a, hedge_box_a, border_stones_a,
     gate_small_a,
@@ -1783,7 +1804,7 @@ OBJECTS = {f.__name__: f for f in (
     wind_chime_stand_a, rain_barrel_a, crate_pile_a, barrel_pile_a, handcart_a, bench_stone_a, bench_shogi_red_a, koi_pond_a,
     stepping_stones_a, tsukubai_a, maneki_signboard_a, daruma_stand_a, jizo_statue_a, shrine_mini_a,
     tile_stone_a, tile_brick_a, tile_cobble_a, tile_grass_a, tile_wood_a, tile_gravel_a,
-    floating_lanterns_a, flower_raft_a, water_torii_a)}
+    floating_lanterns_a, flower_raft_a, water_torii_a, cave_a)}
 
 
 def build(name):
