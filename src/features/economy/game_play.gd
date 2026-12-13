@@ -3978,18 +3978,25 @@ func _storehouse_decor(w: CatalogWindow) -> void:
 		w.note(tr("No decorations stored."))
 
 
+## D494 (the owner: "all the windows clear and professional"; the Shop was a panel of its own, with a red ribbon): the
+## Shop is a window like the others: Stalls and Decorations as tabs, each thing a card (its picture, name, price or the
+## level it opens at, its details).
 func open_shop() -> void:
-	hud.panel.open(tr("Shop"), func(panel: ActionPanel) -> void:
-		for kind: String in ["stall", "decor"]:
-			var entries: Array = []
+	var w := CatalogWindow.new()
+	w.title = tr("Shop")
+	w.head_extra = CoinsTag.make(game, 14)
+	for pair: Array in [["stall", "shop", tr("Stalls")], ["decor", "category_decor", tr("Decorations")]]:
+		var kind: String = pair[0]
+		w.tabs.append([String(pair[1]), String(pair[2]), func(win: CatalogWindow) -> void:
 			for e: Dictionary in catalog.entries:
 				if String(e.kind) != kind:
 					continue
+				var entry: Dictionary = e
 				var locked: bool = int(e.unlock) > game.level
-				entries.append(["catalog_" + String(e.id), tr(String(e.name)), func() -> void: _buy(e),
-					not locked and game.coins >= int(e.cost), ("Lv%d" % int(e.unlock)) if locked else str(int(e.cost))])
-			panel.ribbon(tr("Decorations") if kind == "decor" else tr("Stalls"))
-			panel.grid(entries, 6))
+				win.card("catalog_" + String(e.id), tr(String(e.name)),
+					(tr("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.cost),
+					not locked and game.coins >= int(e.cost), func() -> void: _buy(entry))])
+	open_window(w)
 
 
 static func entry_key(e: Dictionary) -> String:

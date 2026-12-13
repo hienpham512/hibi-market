@@ -6351,3 +6351,16 @@ icons, names under them). Quests are the Orders window's fourth tab, "Today's ta
 Orders badge; dock_target("goals") points at Orders). The Menu keeps Settings, Hide the interface, Collection book,
 Achievements, Photo, Town news (three to a row). The old Map button bottom left (PlaceSwitch) is hidden; the order
 rings sit above the bar. Shots hud_1600x900.png, hud_1024x768.png.
+
+## D494 — Every window's frame redesigned (13 Dec 2026)
+The owner (13 Dec): "improve all the windows and their sections: clearer, good looking, professional, friendly". All
+32 windows are CatalogWindows, so the frame carries it:
+- The sheet nearly solid (0.95) over a darker shade (0.5): the HUD and the world no longer show through.
+- The title larger (18) with a thin gold line under it.
+- The tabs on a darker strip of their own; the chosen tab lit, a gold edge on its left; hover a soft glow. Their icons
+  are the interface's line icons, cream, gold when chosen (the icon rule: line for the interface, pictures for
+  things), a picture only where no line icon exists.
+- A list row with a picture (a person, a good) sits on a soft card of its own (orders, staff, helpers…).
+- The Shop is a window like the others (it was an action panel with a red ribbon): Stalls and Decorations tabs, each a
+  card with its picture, name, price or level, and its details; the coins in its title row.
+tools/smoke/windows_shot.gd pictures the main windows (win_*.png).

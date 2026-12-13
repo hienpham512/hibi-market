@@ -34,6 +34,8 @@ var _scroll: ScrollContainer
 ## its list, never scrolling away.
 var _head_box: VBoxContainer
 var _head: VBoxContainer
+var _head_row: HBoxContainer
+var _side: Control
 var _refresh: float = 0.0
 
 
@@ -44,13 +46,18 @@ func _ready() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.03, 0.08, 0.3)
+	shade.color = Color(0.03, 0.03, 0.08, 0.5)  # (D494: the world quieter behind a window)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			close())
 	root.add_child(shade)
 	var sheet: UiPanel = UiPanel.make(&"sheet", Vector4(20, 16, 20, 18))
+	# D494 (the owner: "improve all the windows, clear and professional"): the sheet nearly solid, so the HUD and the
+	# world never show through what the window says
+	var sheet_box: StyleBoxFlat = UiPanel.style(&"sheet", Vector4(20, 16, 20, 18))
+	sheet_box.bg_color.a = 0.95
+	sheet.add_theme_stylebox_override(&"panel", sheet_box)
 	sheet.anchor_left = 0.5
 	sheet.anchor_right = 0.5
 	sheet.anchor_top = 0.5
@@ -67,6 +74,7 @@ func _ready() -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 10)
 	col.add_child(head)
+	_head_row = head
 	if back_to != null:  # (D426, the owner 12 Dec: "a second window opened from the first has a Back button")
 		var arrow: String = "‹  "
 		var back: Button = UiStyle.button(arrow + tr("Back"), 11)
@@ -80,29 +88,73 @@ func _ready() -> void:
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		head.add_child(pic)
-	var t: Label = UiStyle.title(title, 16)
+	var t: Label = UiStyle.title(title, 18)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(t)
 	if head_extra != null:
 		head.add_child(head_extra)
 	var x: Button = Icons.round_button("close", tr("Close (Esc)"), 30.0)
 	x.pressed.connect(close)
 	head.add_child(x)
+	var rule := ColorRect.new()  # (D494: a thin gold line under the title)
+	rule.color = Color(UiPanel.GLOW, 0.28)
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(rule)
 	var body := HBoxContainer.new()
 	body.add_theme_constant_override(&"separation", 14)
 	col.add_child(body)
+	var strip := PanelContainer.new()  # (D494: the tabs on a darker strip of their own)
+	var strip_box := StyleBoxFlat.new()
+	strip_box.bg_color = Color(0, 0, 0, 0.22)
+	strip_box.set_corner_radius_all(12)
+	strip_box.content_margin_left = 6
+	strip_box.content_margin_right = 6
+	strip_box.content_margin_top = 6
+	strip_box.content_margin_bottom = 6
+	strip.add_theme_stylebox_override(&"panel", strip_box)
+	strip.size_flags_vertical = Control.SIZE_FILL
+	body.add_child(strip)
 	var side := VBoxContainer.new()
-	side.add_theme_constant_override(&"separation", 2)
-	body.add_child(side)
+	side.add_theme_constant_override(&"separation", 3)
+	strip.add_child(side)
+	_side = strip
 	for i: int in tabs.size():
 		var b := Button.new()
-		b.flat = true
+		b.flat = false  # (D494: its own lit background when chosen: a flat button draws none)
 		b.toggle_mode = true
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text = String(tabs[i][1])
-		b.icon = Icons.best(String(tabs[i][0]))
+		# (D494, the icon rule: the interface's line icons, tinted cream and gold; a picture only when there is no line icon)
+		var line_tex: Texture2D = Icons.line_texture(String(tabs[i][0]))
+		b.icon = line_tex if line_tex != null else Icons.best(String(tabs[i][0]))
 		b.expand_icon = false
-		b.add_theme_constant_override(&"icon_max_width", 26)
+		b.add_theme_constant_override(&"icon_max_width", 22)
+		if line_tex != null:
+			b.add_theme_color_override(&"icon_normal_color", Color(UiPanel.TEXT, 0.85))
+			b.add_theme_color_override(&"icon_hover_color", Color("ffe2b0"))
+			b.add_theme_color_override(&"icon_pressed_color", Color("ffd27a"))
+			b.add_theme_color_override(&"icon_hover_pressed_color", Color("ffd27a"))
+			b.add_theme_color_override(&"icon_focus_color", Color(UiPanel.TEXT, 0.85))
+		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
+			var tb := StyleBoxFlat.new()  # (D494: the chosen tab lit, a gold edge on its left)
+			tb.set_corner_radius_all(9)
+			tb.content_margin_left = 10
+			tb.content_margin_right = 8
+			tb.content_margin_top = 4
+			tb.content_margin_bottom = 4
+			tb.anti_aliasing = true
+			tb.bg_color = Color(0, 0, 0, 0)
+			if state == &"hover":
+				tb.bg_color = Color(UiPanel.GLOW, 0.08)
+			elif state in [&"pressed", &"hover_pressed"]:
+				tb.bg_color = Color(UiPanel.GLOW, 0.16)
+				tb.border_color = Color(UiPanel.GLOW, 0.85)
+				tb.border_width_left = 3
+			elif state == &"focus":
+				tb.draw_center = false
+			b.add_theme_stylebox_override(state, tb)
 		b.add_theme_constant_override(&"h_separation", 8)
 		b.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
 		b.add_theme_color_override(&"font_color", UiPanel.TEXT)
@@ -463,8 +515,8 @@ func _fit() -> void:
 		return
 	var vp: Vector2 = _sheet.get_viewport_rect().size
 	var pad: Vector2 = _sheet.get_theme_stylebox(&"panel").get_minimum_size()
-	var side_w: float = _sheet.get_child(0).get_child(1).get_child(0).get_combined_minimum_size().x + 14.0
-	var head_h: float = _sheet.get_child(0).get_child(0).get_combined_minimum_size().y + 10.0
+	var side_w: float = _side.get_combined_minimum_size().x + 14.0
+	var head_h: float = _head_row.get_combined_minimum_size().y + 21.0
 	var room := Vector2(vp.x - SCREEN_MARGIN * 2.0 - pad.x - side_w, vp.y - SCREEN_MARGIN * 2.0 - pad.y - head_h - 20.0
 		- (_head_box.get_combined_minimum_size().y + 8.0 if _head_box != null and _head_box.get_child_count() > 0 else 0.0))
 	var content: float = (_scroll.get_child(0) as Control).get_combined_minimum_size().x + 12.0
@@ -500,7 +552,31 @@ func header(control: Control) -> void:
 
 
 func row(control: Control) -> void:
+	# D494: a list row with a picture (a person, a good) sits on a soft card of its own, so each reads as one thing
+	if control is HBoxContainer and not control.has_meta(&"no_card") and _has_picture(control):
+		var card := PanelContainer.new()
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(1.0, 0.85, 0.6, 0.045)
+		box.border_color = Color(1.0, 0.85, 0.6, 0.1)
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(10)
+		box.content_margin_left = 10
+		box.content_margin_right = 10
+		box.content_margin_top = 6
+		box.content_margin_bottom = 6
+		box.anti_aliasing = true
+		card.add_theme_stylebox_override(&"panel", box)
+		card.add_child(control)
+		_rows.add_child(card)
+		return
 	_rows.add_child(control)
+
+
+static func _has_picture(row_node: Control) -> bool:
+	for c: Node in row_node.get_children():
+		if c is TextureRect and (c as TextureRect).custom_minimum_size.y >= 32.0:
+			return true
+	return false
 
 
 func note(text: String) -> void:

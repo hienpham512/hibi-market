@@ -1,0 +1,61 @@
+extends SceneTree
+## The redesign's audit: each main window in turn on a COPY of the owner's save (user://perf_saves/), its first tab:
+## docs/screenshots/win_<name>.png (local only). -- --only=orders,shop
+var frame: int = 0
+var pl
+var list: Array = ["orders", "shop", "storehouse", "staff", "achievements", "books", "notifications", "town", "farm_store",
+	"news", "sets", "my_places"]
+var at: int = 0
+
+
+func _initialize() -> void:
+	root.get_node("SaveSystem").save_dir = "user://perf_saves/"
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--only="):
+			list = Array(a.trim_prefix("--only=").split(","))
+	change_scene_to_file("res://src/features/places/places.tscn")
+
+
+func _open(name: String) -> void:
+	var p = pl.play
+	match name:
+		"orders": p.open_orders()
+		"shop": p.open_shop()
+		"storehouse": p.open_storehouse()
+		"staff": p.open_staff()
+		"achievements": p.open_achievements()
+		"books": p.open_books()
+		"notifications": p.open_notifications()
+		"town": p.open_town()
+		"farm_store": p.open_farm_store()
+		"news": p.open_news()
+		"sets": p.open_sets()
+		"my_places": p.open_my_places()
+
+
+func _process(_delta: float) -> bool:
+	frame += 1
+	pl = current_scene
+	if pl == null or not ("places" in pl) or not pl.loaded:
+		frame = 0
+		return false
+	if frame == 30 and pl.title != null:
+		pl.title.continue_pressed.emit()
+	if frame > 60:
+		for n in root.find_children("*", "CanvasLayer", true, false):  # (the story's scenes closed)
+			if n.get_script() != null and String(n.get_script().resource_path).ends_with("story_scene.gd"):
+				n.finished.emit()
+				n.queue_free()
+	if frame < 200:
+		return false
+	var k: int = (frame - 200) % 60
+	if k == 0:
+		if at >= list.size():
+			return true
+		pl.play.close_window()
+		pl.hud.close_popups()
+		_open(String(list[at]))
+	elif k == 50:
+		root.get_texture().get_image().save_png("res://docs/screenshots/win_%s.png" % String(list[at]))
+		at += 1
+	return false
