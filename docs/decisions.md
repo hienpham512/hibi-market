@@ -6096,3 +6096,10 @@ plate and the Mythic / Legendary aura stay. RarityArrival is kept (its tests cal
 (newer) copy of the owner's save: this code 14.2 ms median in the market, D456's 13.4: the same within noise; the
 save itself is heavier than this morning's. The few slow frames left are one-offs (a ship's model, the fishermen and
 lost things built when they first show). 411 pass.
+
+## D460 — The old placeholder triangle-budget test removed (13 Dec 2026)
+The owner: "remove the old character test, we don't use this anymore". test_characters.gd's
+test_placeholders_within_budget held the first placeholder models (char_customer_female / male, spirit_kitsune) to the
+asset pipeline's early 6,000-8,000 triangle budget; the cast is the owner's Tripo models now (D393 onward, 15k), so it
+failed every run and told nothing. The models stay: the look-dev viewers use them, and the market's fishermen still
+wear char_customer_male.glb. 411 pass, 0 fail.

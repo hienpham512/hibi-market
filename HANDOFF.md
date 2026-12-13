@@ -1,29 +1,50 @@
 # HANDOFF — start here
 
-**Performance (D456):** the market's 90-140 ms hitch every 1.6 s (farm helpers' round off the farm: dry runs per pen,
-all helpers in one frame) is gone; water plants move only on screen; tiny far meshes and far water plants aren't drawn;
-more merging. D457 (shader per-vertex noise, crop merging) was slower and is undone (D458); the staff round is spread
-over frames. Compare a change against the previous code with tools/smoke/perf_spikes.gd. Probes: tools/smoke/perf_spikes.gd, perf_breakdown.gd, save_fps.gd, render_time.gd, mesh_census.gd.
+## Start here — 13 Dec, night (D409–D459)
+Branch `feature/d247-overnight`; nothing pushed or merged (waiting for the owner's yes). Every change has its note in
+`docs/decisions.md` (D-number); the probes in `tools/smoke/` run on a COPY of the owner's save (`user://perf_saves/`,
+never the real one).
 
-**Later 13 Dec (D442–D455):** lower stall limits, vegetables 20 max (D442); goods' details and stalls' hover names
-(D443); fisher helpers (D444); duck pond like the fish pond (D445); helpers ×2.5 speed and price (D446); upgrades take
-far materials and cost ×3, helper levels bought, land ×5 (D447); buying over 10 (D448); 4 order takers (D449); crop
-keeper leaves plots (D450); details buttons everywhere (D451, D454); fewer confirmations (D452); sellers keep the
-player's list and restock only sold-out goods (D453); the land map hides its plots (D455). 411 pass.
+**State:** 411 tests pass, 0 fail (the old placeholder triangle-budget test was removed: D460); smoke play no errors.
+Run tests in the synced copy (`tools/run_tests.sh`), never in the main folder while the editor is open.
 
-**Also 13 Dec (D436–D441):** stall limits by type and level, sellers leave the orders' goods (D436); taken orders
-Cancel only (D437); helpers on dry ground (D438); factory keeper leaves 2 places for the order keeper (D439) and puts one
-of each good in line (D441); the order keeper counts what cooks or grows and moves on (D440). 409 pass.
+**How to test quickly:** `tools/run_tests.sh`; `tools/smoke_play.sh`; performance: copy
+`~/Library/Application Support/HIBI Market/saves/main.json` to `perf_saves/`, then in the copy
+`Godot --path . --resolution 1600x900 -s tools/smoke/perf_spikes.gd -- --keep-speed --place=market` (median, p99, frames
+over 25 / 50 ms). Always compare a performance change against the previous code on the SAME save copy (the owner keeps
+playing: the save gets heavier; the Mac slows when warm).
 
-**Start here — 13 Dec (D423–D435).** Same branch; nothing pushed or merged.
-- Helpers: named in their window, names over their heads (D423); never two on one spot, never a locked plot (D429);
-  the order keeper works every order kind, the order takers' first (D431); takers walk to customers, one each (D433);
-  the crop keeper sows only in-season crops (D434).
-- Windows: fields keep focus, a refresh never touches what is shown (D424–D425); Back to the window it came from
-  (D426); taken orders' rows fit (D430). No rare-guest banner, no welcome card on its own (D432).
-- Levelling 100 × n^1.5, levels 1–3 ×1.5 (D427). Duck pen round its pond (D428). Every building turns 360° (D435).
-Tests 407 pass (+ the known placeholder budget); smoke play no errors.
+**What changed today (13 Dec), by area**
+- Staff: names in their own window and over their heads (D423); never two helpers on one spot or a locked plot
+  (D429); the order keeper works every order kind, the order takers' first, counts what cooks or grows (D431, D440);
+  order takers walk up to customers, one each, 4 takers / 4 held orders at most (D433, D449); the crop keeper sows only
+  in-season crops and leaves plots for the orders (D434, D450); the factory keeper leaves 2 places and puts one of each
+  good in line (D439, D441); fishers again (D444); helpers ×2.5 speed and hire price (D446); helper levels bought
+  with coins, kokorozuke, a good and materials (D447).
+- Stalls and stores: limits of each good by type and level, vegetables 20 at most (D436, D442); sellers keep the
+  player's list, restock only sold-out goods, leave the orders' goods (D436, D453); taken orders Cancel only (D437).
+- Economy: upgrades take far materials (wood, bamboo, stone, clay, iron ore) and cost ×3; land office ×5 (D447);
+  buy more than 10 at once (D448); levelling 100·n^1.5, levels 1-3 ×1.5 (D427).
+- Windows and UI: a refresh never disturbs what is shown (D424-D425); Back to the window it came from (D426); details
+  buttons everywhere: goods, factories, pens, staff, the market's stalls and build catalogue (D443, D451, D454);
+  stalls' hover says name and kind (D443); fewer confirmations (D452); the land map hides its plots (D455); no
+  rare-guest banner, arrival effect or welcome card (D432, D459).
+- World: duck pond like the fish pond (D445); every building turns 360° (D435).
+- Performance (D456, D458): the market's 90-140 ms hitch every 1.6 s is gone (farm helpers' round: cheap pen checks,
+  turns staggered); water plants move only on screen; tiny far meshes and far water plants not drawn; more merging;
+  the staff round staggered. D457 (per-vertex leaf noise, crop merging) was slower and is undone.
 
+**NEXT (for the owner to decide or check)**
+1. Play it: the order keeper and takers, stall limits and the setup list, upgrades with materials, the details buttons.
+2. Upgrade costs (materials per step, ×3 coins) and the stall limits table: tell which feel too steep.
+3. While an order keeper is hired, sellers leave the order board's goods too (D440): keep or change?
+4. Crops, trees, animals, factories still finish by real time while the game is closed (D418): keep?
+5. Own models still needed: Chōchin (prompt in D421), the goods stall, the fishermen (still the old placeholder
+   char_customer_male.glb), the ducks (old models).
+6. Performance left: the farm is bound by its trees' and flowers' leaves on the GPU (Low quality halves the 3D);
+   one-off frames when a ship, the fishermen or lost things first appear (could be preloaded).
+
+## Earlier
 **Start here — 12 Dec, late evening (D409–D422, after the animals' round).** Same branch; nothing pushed or merged.
 - Skill tree full screen like Path of Exile (D409). Tree care never loses a cycle (D410). Sellers faster, fill free
   shelf places (D411). Keepers grow their ingredients (D412); the factory keeper keeps the first factories too (D414).

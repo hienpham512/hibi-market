@@ -27,44 +27,6 @@ func test_placeholders_are_rigged_with_idle_walk_and_a_face() -> void:
 		character.free()
 
 
-func test_placeholders_within_budget() -> void:
-	# asset-pipeline 6.2: customer 3-6k, spirit 3-8k. A dressed character counts its
-	# whole body (always shown: clothes and hair are worn over it), the biggest hairstyle and the biggest outfit.
-	# The dressed base body: 8000 (D41, pending the owner's yes), since the body under the clothes now draws too.
-	for entry: Array in [[LookDev.CUSTOMER, 6000], [LookDev.CUSTOMER_MALE, 6000], [LookDev.SPIRIT_FOX, 8000], [LookDev.SPIRIT_FOX_ANIMAL, 8000], [BODY_BASE, 8000]]:
-		var model: Node3D = (load(entry[0]) as PackedScene).instantiate()
-		var always: int = 0
-		var biggest_hair: int = 0
-		var body: Dictionary = {}
-		var outfits: Dictionary = {}
-		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
-			var name: String = node.name
-			var count: int = _triangles((node as MeshInstance3D).mesh)
-			if name.begins_with("Hair_"):
-				biggest_hair = maxi(biggest_hair, count)
-			elif name.begins_with("Body_"):
-				body[name.trim_prefix("Body_")] = count
-			elif name.begins_with("Outfit_"):
-				outfits[name] = count
-			else:
-				always += count
-		var dressed: int = 0
-		for look: String in outfits:
-			dressed = maxi(dressed, outfits[look])
-		for part: String in body:
-			dressed += body[part]
-		var triangles: int = always + biggest_hair + dressed
-		assert_true(triangles <= entry[1], "%s: %d triangles, budget %d" % [(entry[0] as String).get_file(), triangles, entry[1]])
-		model.free()
-
-
-func _triangles(mesh: Mesh) -> int:
-	var count: int = 0
-	for surface: int in mesh.get_surface_count():
-		count += (mesh.surface_get_arrays(surface)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
-	return count
-
-
 func test_expressions_and_blinking() -> void:
 	var character := _character(LookDev.CUSTOMER)
 	var face: MeshInstance3D = character._faces[0]
