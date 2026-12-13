@@ -1,5 +1,24 @@
 # HANDOFF — start here
 
+## Latest — 13 Dec, evening (D461-D499, branch `feature/loading-screen`, not merged or pushed)
+423 tests pass; smoke play clean. The owner's redesign choices are in memory (bottom bar HUD, ezu map, line icons for
+the interface and pictures for things). Done today on this branch, by area:
+- Start: loading screen that keeps moving (D461-D462); Continue instant.
+- HUD: status card + Menu/Chapters left, day card right with today's chips under it (D463-D469); one bottom bar: Map,
+  Orders (Quests are its 4th tab), Shop, Build, Storehouse, Staff (D493).
+- Windows: solid sheet, title rule, tab strip with lit choice and line icons, row cards; Shop as a window; sticky
+  header filters; items' details everywhere (D483, D490, D494); icon rule enforced (D495).
+- Map: illustrated ezu map with pins (D496). Stories: page-turning book (D497).
+- Market: stall window Setup/Staff/Upgrade/Queue/Sales/Front view with rename (D468); shelf slots by type (D468);
+  sellers refill at 1 (D480); real seats only, waiting for a free one (D487); build cards say kind and goods (D498).
+- Farm: bigger duck pond, ducks swim and walk (D466, D477); no fences on fish pond / hives, bees (D486, D488); helpers
+  rest with a countdown and show their level (D475-D476, D485); no fishing ponds for sale (D489).
+- Rules: orders only for farm-made goods (D467); trees rushable, order keeper may rush within a day's limit (D499);
+  skill points can be taken back (D484); order takers walk ×1.75 (D472); only finds pop up (D471).
+**Next / open:** the owner to answer: keeper rush limit (500/day is a guess); 14 long names to shorten (list in the
+last chat summary); helper price vs level (a pricier type works no better today). Not yet seen in a picture: the
+large wish bubble (D492) and a customer seated on the new benches (D487).
+
 ## Latest — 13 Dec, late night (D461-D462, branch `feature/loading-screen`, not merged or pushed)
 D462: the loading screen keeps moving the whole start (the build spread over frames, BuildBudget); worst frame 0.39 s
 (was 7 s), start 15 s on the owner's save. Remaining single long steps: the market's path network (~0.35 s), the
