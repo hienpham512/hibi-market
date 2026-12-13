@@ -432,7 +432,13 @@ func _tumble(p: CPUParticles3D) -> void:
 
 
 ## A billboard quad for particles: unshaded, soft-edged, coloured by the particle.
+static var _quads: Dictionary = {}  # (D458: one quad and material per size and picture, shared by every arrival)
+
+
 static func particle_quad(size: float, texture: Texture2D) -> QuadMesh:
+	var key: String = "%.3f|%d" % [size, texture.get_instance_id() if texture != null else 0]
+	if _quads.has(key):
+		return _quads[key]
 	var quad := QuadMesh.new()
 	quad.size = Vector2(size, size)
 	var shade := StandardMaterial3D.new()
@@ -443,6 +449,7 @@ static func particle_quad(size: float, texture: Texture2D) -> QuadMesh:
 	shade.albedo_texture = texture
 	shade.disable_receive_shadows = true
 	quad.material = shade
+	_quads[key] = quad
 	return quad
 
 

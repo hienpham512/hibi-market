@@ -6077,3 +6077,14 @@ the lanterns' lights and the painted noise almost nothing. Done:
   pixel before) and skipped when its amount is 0.
 What remains is the trees' and flowers' own drawing (overlapping leaves): lowering it would change their look, or the
 quality setting's 3D scale does it (Low). 411 pass. Shot farm_crops.jpg.
+
+## D458 — D457 taken back; the staff round and arrivals smoothed (13 Dec 2026)
+Measured against the D456 code on the same (newer) copy of the owner's save, D457 made things worse: the market's
+median frame 10.4 → 15-18 ms, the farm's with 50-210 ms hitches. Both its changes are undone:
+- the leaf variation worked out per vertex: dense foliage has more vertices than pixels, and the vertex stage runs for
+  the shadow map too; the shader is back as it was (shader_cost.gd hides meshes, so it couldn't see a cost added to
+  the shader itself: compare against the previous code instead, tools/smoke/perf_spikes.gd on both);
+- the crops merged per plot: a merge (and its levels of detail) each time a plot shows a new stage made the hitches.
+Kept from this round: each staff member's turn in the staff round in a frame of its own (the round was a 12-29 ms
+frame every 4 s), and the arrival effects' quads and materials made once and shared (RarityArrival.particle_quad).
+Now: market median 10.6 ms, farm 13.5 ms (1600×900, Medium, this Mac). 411 pass; smoke play no errors.
