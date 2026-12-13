@@ -6871,3 +6871,14 @@ breathing pads and a sub-bass, soft koto plucks, a bigger room, the highs rolled
 scale at 72 bpm (the market by day 90 bpm with soft taiko, D234), the nights still in the bright yo (D233: cute).
 After: centroid 585–736 Hz, low end 0.19–0.29 (reference 0.21), 1.2–1.7 notes a second. Our own melodies, nothing
 taken from the reference.
+
+## D543 — The market by day remade close to the owner's reference, measured feature by feature (13 Dec 2026)
+The owner: "I don't like the music, not close to the one I sent at all; let's work together one by one, first the
+market". A deeper analysis of the reference showed D542 was wrong in kind: not sparse pads but a busy plucked shamisen
+(~0.14 s notes, whole steps and thirds, F4–D6 around D5) over warm keys and bass, chords moving in D minor (Dm, C, F,
+G, Bb, A major), no kick but an eighth-note pulse in the highs, 72 bpm. generate_music.py compose_market (MARKET_REF):
+shamisen2 (a bachi attack, grace-note ornaments), electric-piano chords and a warm pad, a plucked bass on root and
+fifth, a soft shaker on the eighths, 2-bar calls and answers over 8-bar progressions, the top rolled off at 5.2 kHz.
+Measured against the reference: energy by band 3/22/25/32/17% (ref 4/19/25/38/11%), melody 67–84 around D5 (ref
+65–86, D5), steps 2:33% 3:19% 5:15% (ref 40/19/13%), the same pitch set, the same loudness. Only market_day for now; the
+morning and night follow once the owner likes this one.

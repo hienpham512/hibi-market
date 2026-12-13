@@ -574,6 +574,149 @@ def write_wav(path, x):
     print("WROTE", path)
 
 
+# --- D543: the market after the owner's reference, measured closely ----------------------------------------------------
+# The owner (13 Dec: "not close to the one I sent at all; work together one by one, first the market"). Measured on the
+# reference (art_source/ref/music/, local only): 72 bpm, no kick drum but a soft eighth-note pulse in the highs (144/min);
+# D minor moving through Dm, C, F, G, Bb and A major; the lead a busy plucked shamisen (notes ~0.14 s, mostly whole
+# steps and minor thirds, F4..D6 around D5); warm bass and low-mid chords (~44% of the energy), highs ~11%, little air.
+# So: a shamisen with a plectrum attack and grace notes over a warm electric-piano chord bed, a plucked bass on the
+# roots, a soft shaker on the eighths; 2-bar calls and answers over an 8-bar progression. Our own melodies.
+
+D_MINOR = [0, 2, 3, 5, 7, 8, 10]          # D natural minor from the root
+PENTA = [0, 3, 5, 7, 10]                  # its pentatonic (D F G A C): the shamisen's home notes
+
+
+def shamisen2(f, dur, vel=1.0, grace=0.0):
+    """A shamisen pluck: the bachi's hard attack (a click and a bright burst), strong upper harmonics fading fast,
+    the sawari buzz, a skin-body thump; `grace`: a quick note that many semitones off before it (an ornament)."""
+    t = t_axis(dur + 0.9)
+    out = np.zeros_like(t)
+    g = int(0.045 * RATE) if grace else 0
+    pitch = np.full_like(t, f)
+    if grace:
+        pitch[:g] = f * 2 ** (grace / 12.0)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    for n in range(1, 16):
+        amp = 1.0 / n ** 1.1
+        out += amp * np.sin(phase * n * (1 + 0.0004 * n)) * np.exp(-t * (4.0 + 3.2 * n))
+    buzz = np.sin(phase * 2.0 + 0.9 * np.sin(phase * 0.5)) * np.exp(-t * 9.0) * 0.16  # (sawari)
+    click = np.random.default_rng(int(f)).normal(0, 1, len(t)) * np.exp(-t * 900) * 0.22  # (the bachi on the skin)
+    thump = np.sin(2 * np.pi * 160 * t) * np.exp(-t * 40) * 0.35  # (the skin body)
+    return (out + buzz + click + thump) * np.minimum(1.0, t * 2000) * vel * 0.2
+
+
+def epiano(fs, dur, vel=1.0):
+    """A warm electric-piano chord (tines): each note a sine with a soft octave and a short bell partial, a gentle
+    tremolo, a long fade."""
+    t = t_axis(dur + 1.5)
+    out = np.zeros_like(t)
+    for f in fs:
+        out += np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t) * np.exp(-t * 1.5) \
+            + 0.18 * np.sin(2 * np.pi * f * 7.1 * t) * np.exp(-t * 9.0)
+    env = np.exp(-t * 0.55) * np.minimum(1.0, t * 80) * (0.9 + 0.1 * np.sin(2 * np.pi * 4.5 * t))
+    return out * env * vel * 0.06 / max(1, len(fs))
+
+
+def bass_pluck(f, dur, vel=1.0):
+    """A round plucked bass (an upright's thumb): the fundamental, a little second harmonic, a soft attack."""
+    t = t_axis(dur + 0.6)
+    out = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) * np.exp(-t * 3) + 0.1 * np.sin(6 * np.pi * f * t) * np.exp(-t * 6)
+    return out * np.exp(-t * 1.1) * np.minimum(1.0, t * 300) * vel * 0.22
+
+
+def shaker(vel=1.0, seed=0):
+    """A soft shaker on the eighths: a short bright noise, the off-beats a little lighter."""
+    n = int(0.09 * RATE)
+    t = np.arange(n) / RATE
+    noise = breath(n, seed, 0.35, 0.7)
+    return noise / max(1e-9, np.abs(noise).max()) * np.exp(-t * 45) * np.minimum(1.0, t * 400) * vel * 0.05
+
+
+# the chords: (root semitones from D, the chord's notes from that root)
+CHORDS = {"Dm": (0, [0, 3, 7]), "C": (-2, [0, 4, 7]), "F": (3, [0, 4, 7]), "G": (5, [0, 4, 7]),
+          "Bb": (-4, [0, 4, 7]), "A": (7, [0, 4, 7]), "Am": (7, [0, 3, 7]), "Gm": (5, [0, 3, 7])}
+PROGRESSIONS = [["Dm", "C", "Bb", "A"], ["Dm", "C", "F", "G"], ["Dm", "Am", "Bb", "C"], ["Gm", "Dm", "Bb", "A"]]
+
+
+def _motif(rng, bars, start, lo, hi):
+    """A busy shamisen phrase over `bars` bars: sixteenths and eighths, mostly whole steps and thirds inside D minor's
+    pentatonic, a held note (with a slide in) to end; [(beat, beats, scale index, grace)]."""
+    notes = []
+    beat = 0.0
+    i = start
+    cells = [[0.25, 0.25, 0.5], [0.5, 0.25, 0.25], [0.5, 0.5], [0.25, 0.25, 0.25, 0.25], [0.25, 0.25, 0.25, 0.25], [0.75, 0.25], [1.0]]
+    while beat < bars * 4 - 1.0:
+        cell = cells[rng.integers(len(cells))]
+        direction = 1 if rng.random() < 0.5 else -1
+        for d in cell:
+            notes.append((beat, d, i, (1 if rng.random() < 0.5 else 2) if d >= 0.5 and rng.random() < 0.35 else 0))
+            beat += d
+            step = int(rng.choice([1, 1, 1, 2, 2, 3])) * direction
+            if rng.random() < 0.25:
+                direction = -direction
+            i = int(np.clip(i + step, lo, hi))
+        if rng.random() < 0.2 and beat < bars * 4 - 1.5:
+            beat += 0.5  # (a breath)
+    notes.append((float(bars * 4 - 1.0), 1.0, start, -2))  # (home, slid into from below)
+    return notes
+
+
+def compose_market(name, spec):
+    rng = np.random.default_rng(spec["seed"])
+    bpm, root = spec["bpm"], spec["root"]  # (root: D's midi number)
+    beat_s = 60.0 / bpm
+    bars = spec["bars"]
+    total = bars * 4 * beat_s
+    tr = Track(total)
+    prog = [c for p in spec["progressions"] for c in p]  # (a chord each bar, round and round)
+
+    def pent(i):  # (the i-th note of the pentatonic from D4: 5 is D5, the reference's middle)
+        o, s = divmod(i, len(PENTA))
+        return root + 12 * o + PENTA[s]
+
+    for bar in range(bars):
+        at = bar * 4 * beat_s
+        cname = prog[bar % len(prog)]
+        r, notes = CHORDS[cname]
+        # the chord bed: a voicing round A3–D4, struck on beat 1 and softly again on the "and" of 2
+        fs = [hz(root - 12 + r + n + (12 if r + n < -2 else 0)) for n in notes]
+        tr.add(at, epiano(fs, 4 * beat_s, spec["keys"]))
+        tr.add(at + 2.5 * beat_s, epiano(fs, 1.5 * beat_s, spec["keys"] * 0.45))
+        if bar % 2 == 0:  # (the warm middle under it all: a soft pad on the chord, two bars)
+            tr.add(at, warm_pad(fs, 8 * beat_s + 2.0, spec.get("pad", 1.0)))
+        # the bass: the root on 1, the fifth on 3 (sometimes the root's octave)
+        tr.add(at, bass_pluck(hz(root - 24 + r), 2 * beat_s, spec["bass"]))
+        tr.add(at + 2 * beat_s, bass_pluck(hz(root - 24 + r + (7 if bar % 2 == 0 else 12)), 2 * beat_s, spec["bass"] * 0.8))
+        # the shaker on every eighth (lighter off the beat)
+        if bar >= spec.get("shaker_from", 0):
+            for k in range(8):
+                tr.add(at + k * 0.5 * beat_s, shaker(spec["shaker"] * (1.0 if k % 2 == 0 else 0.85), seed=bar * 8 + k))
+    # the shamisen: a call (2 bars) and an answer (2 bars) each 4 bars, the answer a little lower; a rest now and then
+    start_bar = spec.get("lead_from", 2)
+    b = start_bar
+    while b + 2 <= bars:
+        high = (b // 8) % 2 == 1  # (the B part sits higher)
+        for half, (lo, hi, home) in enumerate(((3, 11, 7 if high else 5), (2, 9, 5 if high else 3))):
+            if b + 2 * half + 2 > bars:
+                break
+            if rng.random() < spec.get("rest", 0.0) and half == 1:
+                continue
+            for beat, d, i, grace in _motif(rng, 2, home, lo, hi):
+                at = (b + 2 * half) * 4 * beat_s + beat * beat_s
+                m = pent(i)
+                tr.add(at, shamisen2(hz(m), d * beat_s, spec["lead"] * (1.0 if beat % 1 == 0 else 0.78), grace=grace))
+        b += 4
+    buf = _lowpass(tr.buf, 5200.0 / (RATE / 2))  # (the reference's soft top: highs ~11%, little air)
+    tr.buf = buf
+    write_ogg(os.path.join(MUSIC_DIR, name + ".ogg"), finish(tr, total, 0.3, 2.6))
+
+
+MARKET_REF = {
+    "market_day": {"seed": 72, "bpm": 72, "root": 62, "bars": 32, "keys": 2.6, "pad": 2.2, "bass": 0.7, "shaker": 1.0, "lead": 1.2,
+                   "progressions": [PROGRESSIONS[0], PROGRESSIONS[1], PROGRESSIONS[2], PROGRESSIONS[0]], "lead_from": 2, "rest": 0.15},
+}
+
+
 def main(names):
     for name, (make, length) in SFX.items():
         if not names or name in names or "sfx" in names:
@@ -581,8 +724,11 @@ def main(names):
     if names == ["sfx"]:
         return
     for name, spec in TRACKS.items():
-        if not names or name in names:
+        if (not names or name in names) and name not in MARKET_REF:
             compose(name, spec)
+    for name, spec in MARKET_REF.items():  # (D543)
+        if not names or name in names:
+            compose_market(name, spec)
     for name, make in AMBIENT.items():
         if not names or name in names:
             write_ogg(os.path.join(AMBIENT_DIR, name + ".ogg"), make())
