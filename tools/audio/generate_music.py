@@ -30,6 +30,7 @@ AMBIENT_DIR = "assets/audio/ambient"
 
 YO = [0, 2, 5, 7, 9]          # Japanese "yo" (bright, folk)
 MIYAKO = [0, 1, 5, 7, 8]      # "miyako-bushi" (in scale: dusky, mysterious)
+MINYO = [0, 3, 5, 7, 10]      # D542: the min'yō folk pentatonic (warm, relaxed: the owner's shamisen-ambient reference)
 
 
 def hz(midi):
@@ -56,12 +57,16 @@ def koto(f, dur, vel=1.0, bright=1.0, bend=0.0):
     return out * vel * 0.32
 
 
-def shamisen(f, dur, vel=1.0):
-    t = t_axis(dur + 0.8)
+def shamisen(f, dur, vel=1.0, slide=0.0, warm=False):
+    """D542: `slide` semitones below, gliding up into the note (suri); `warm`: rounder, longer ringing (the ambient
+    tracks' lead)."""
+    t = t_axis(dur + (1.4 if warm else 0.8))
     out = np.zeros_like(t)
+    pitch = f * 2 ** (-slide * np.exp(-t * 22.0) / 12.0)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
     for n in range(1, 14):
-        amp = 1.0 / n ** 0.8
-        out += amp * np.sin(2 * np.pi * f * n * t) * np.exp(-t * (5.0 + 1.6 * n))
+        amp = 1.0 / n ** (1.15 if warm else 0.8)
+        out += amp * np.sin(phase * n) * np.exp(-t * ((2.6 + 1.2 * n) if warm else (5.0 + 1.6 * n)))
     buzz = np.sin(2 * np.pi * f * 3 * t + 0.6 * np.sin(2 * np.pi * f * 0.5 * t)) * np.exp(-t * 9) * 0.25  # (sawari)
     return (out + buzz) * np.minimum(1.0, t * 900) * vel * 0.22
 
@@ -125,6 +130,27 @@ def chanchiki(dur=0.3, vel=1.0):
     return out * np.exp(-t * 26) * np.minimum(1, t * 3000) * vel * 0.10
 
 
+def sub(f, dur, vel=1.0):
+    """D542: a soft sub-bass under the pads (a sine and its octave, slow in and out)."""
+    t = t_axis(dur)
+    env = np.minimum(1, t / 0.8) * np.minimum(1, (dur - t) / 1.2)
+    return (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t)) * env * vel * 0.09
+
+
+def warm_pad(fs, dur, vel=1.0):
+    """D542: the ambient bed: a wide, slowly breathing chord (detuned voices, a slow swell), long fades so the chords
+    melt into each other."""
+    t = t_axis(dur)
+    env = np.minimum(1, t / 2.2) * np.minimum(1, (dur - t) / 2.2)
+    swell = 0.8 + 0.2 * np.sin(2 * np.pi * t / 6.0)
+    out = np.zeros_like(t)
+    for f in fs:
+        for det in (-0.16, -0.05, 0.06, 0.15):
+            ff = f * 2 ** (det / 12)
+            out += np.sin(2 * np.pi * ff * t) + 0.12 * np.sin(4 * np.pi * ff * t) + 0.04 * np.sin(6 * np.pi * ff * t)
+    return out * env * swell * vel * 0.035 / max(1, len(fs))
+
+
 def pad(fs, dur, vel=1.0):
     t = t_axis(dur)
     env = np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.2)
@@ -160,10 +186,10 @@ def reverb(x, seconds=2.2, wet=0.28, seed=11):
     return x * (1 - wet) + y * wet
 
 
-def finish(track, loop_seconds):
+def finish(track, loop_seconds, wet=0.28, room=2.2):
     """A seamless loop: what rings past the end is laid back over the start; then a soft limiter."""
     n = int(loop_seconds * RATE)
-    x = reverb(track.buf)
+    x = reverb(track.buf, seconds=room, wet=wet)
     loop = x[:n].copy()
     tail = x[n:]
     loop[: len(tail)] += tail[: n]
@@ -188,6 +214,7 @@ def write_ogg(path, samples):
 # --- composing -----------------------------------------------------------------------------------------------------
 
 RHYTHMS = [[1, 0.5, 0.5, 1, 1], [0.5, 0.5, 1, 2], [1.5, 0.5, 1, 1], [1, 1, 2], [0.5, 0.5, 0.5, 0.5, 2], [2, 1, 1]]
+SPARSE = [[2, 1, 1], [1.5, 0.5, 2], [3, 1], [1, 1, 2], [2, 2], [1, 3]]  # (D542: room between the notes)
 
 
 def degree(root, scale, d):
@@ -195,8 +222,9 @@ def degree(root, scale, d):
     return root + 12 * octave + scale[step]
 
 
-def phrase(rng, length_bars, start_deg, end_deg):
+def phrase(rng, length_bars, start_deg, end_deg, rhythms=None):
     """Notes of a phrase: [(beat offset, beats, degree)], motif-based, ending on end_deg."""
+    RHYTHMS = rhythms or globals()["RHYTHMS"]
     notes = []
     beat = 0.0
     motif = RHYTHMS[rng.integers(len(RHYTHMS))]
@@ -226,8 +254,9 @@ def compose(name, spec):
     lead = spec["lead"]
     # four phrases of bars/4 bars: A A' B A''
     q = bars // 4
-    a = phrase(rng, q, 2, 0)
-    b = phrase(rng, q, 4, 1)
+    rh = SPARSE if spec.get("sparse") else None
+    a = phrase(rng, q, 2, 0, rh)
+    b = phrase(rng, q, 4, 1, rh)
     plan = [a, [(o, l, d + (1 if i % 5 == 2 else 0)) for i, (o, l, d) in enumerate(a)], b, a]
     for p_i, notes in enumerate(plan):
         base = p_i * q * 4 * beat_s
@@ -241,7 +270,11 @@ def compose(name, spec):
             elif voice == "koto":
                 tr.add(at, koto(hz(m), length, 0.9, bend=0.03 if dur >= 2 and rng.random() < 0.5 else 0.0))
             elif voice == "shamisen":
-                tr.add(at, shamisen(hz(m), length, 0.9))
+                slide = 2.0 if dur >= 1.5 and rng.random() < 0.5 else 0.0
+                tr.add(at, shamisen(hz(m), length, 0.9, slide=slide, warm=bool(spec.get("ambient"))))
+                if spec.get("echo"):  # (D542: the lead echoes softly, dotted-eighth and again)
+                    for k, v in ((0.75, 0.32), (1.5, 0.14)):
+                        tr.add(at + k * beat_s, shamisen(hz(m), length, v, warm=True))
             else:
                 tr.add(at, flute(hz(m + (12 if voice == "shinobue" else 0)), length * 0.95, 0.9, voice))
     # the accompaniment, bar by bar
@@ -249,13 +282,13 @@ def compose(name, spec):
         at = bar * 4 * beat_s
         r = roots[(bar // 2) % len(roots)]
         drone = degree(root - 12, scale, r)
-        tr.add(at, koto(hz(drone), 4 * beat_s, 0.7, bright=0.7))
+        tr.add(at, koto(hz(drone), 4 * beat_s, 0.4 if spec.get("ambient") else 0.7, bright=0.7))
         if spec.get("arp"):
             pattern = [0, 2, 3, 5, 3, 2, 5, 3] if spec["arp"] == "eighths" else [0, 3, 5, 3]
             step = 0.5 if spec["arp"] == "eighths" else 1.0
             for k, deg_off in enumerate(pattern):
                 m = degree(root, scale, r + deg_off)
-                tr.add(at + k * step * beat_s, koto(hz(m), step * beat_s, 0.35, bright=0.8))
+                tr.add(at + k * step * beat_s, koto(hz(m), step * beat_s, 0.3 if spec.get("ambient") else 0.35, bright=0.7 if spec.get("ambient") else 0.8))
         if spec.get("shamisen"):  # (chin-ton-shan off the beat)
             for k in (0.5, 1.5, 2.5, 3.5):
                 tr.add(at + k * beat_s, shamisen(hz(degree(root, scale, r + 3)), 0.4 * beat_s, 0.3))
@@ -273,32 +306,39 @@ def compose(name, spec):
                 tr.add(at + k * beat_s, chanchiki(0.3, 0.9 if k in (1.0, 3.0) else 0.55))
         if spec.get("pad") and bar % 2 == 0:
             fs = [hz(degree(root, scale, r + x)) for x in (0, 2, 4)]
-            tr.add(at, pad(fs, 8 * beat_s + 1.0, 1.0))
+            if spec.get("ambient"):
+                tr.add(at, warm_pad(fs, 8 * beat_s + 3.0, 1.0))
+            else:
+                tr.add(at, pad(fs, 8 * beat_s + 1.0, 1.0))
+        if spec.get("sub") and bar % 2 == 0:
+            tr.add(at, sub(hz(degree(root - 24, scale, r)), 8 * beat_s + 1.0, 1.0))
         if spec.get("bells") and bar % 8 == 0:
             tr.add(at, bell(hz(degree(root + 24, scale, r)), 5.0, 0.8))
-    write_ogg(os.path.join(MUSIC_DIR, name + ".ogg"), finish(tr, total))
+    wet, room = (0.4, 3.4) if spec.get("ambient") else (0.28, 2.2)
+    if spec.get("ambient"):  # (D542: warmer, darker, like the reference: the highs rolled off)
+        tr.buf = _lowpass(tr.buf, 2600.0 / (RATE / 2))  # (its cut is a share of the top frequency)
+    write_ogg(os.path.join(MUSIC_DIR, name + ".ogg"), finish(tr, total, wet, room))
 
 
+# D542 (the owner's reference: shamisen over ambient melodies, relaxing): a shamisen lead with slides and a soft echo,
+# sparse phrases, warm breathing pads and a sub-bass, a bigger room, about 72 bpm; the day in the warm min'yō scale,
+# the nights still in the bright yo (D233: cute, not creepy); the market by day a little livelier (D234), soft taiko.
 TRACKS = {
-    # the market by day: shamisen rhythm, koto and festival flute, soft taiko
-    # D234 (the owner: "happier, a crowded market"): quicker, the festival flute leading, matsuri drums and chanchiki
-    "market_day": {"seed": 38, "bpm": 118, "root": 62, "scale": YO, "bars": 40, "roots": [0, 2, 3, 0],
-                   "lead": ["shinobue", "koto", "shinobue", "shinobue"], "arp": "eighths", "shamisen": True, "taiko": True,
-                   "festival": True, "bells": True},
-    # the market in the morning: fresh, koto and flute, no drums
-    "market_morning": {"seed": 32, "bpm": 100, "root": 67, "scale": YO, "bars": 32, "roots": [0, 3, 2, 0],
-                       "lead": ["koto", "koto", "shinobue", "koto"], "arp": "quarters", "bells": True},
-    # the market at night (D233, the owner: "the night music is creepy: make it cute, still Japanese"): a lullaby for
-    # the lantern-lit spirits' market: music box and koto in the bright yo scale, a soft flute, warm chords
-    "market_night": {"seed": 36, "bpm": 78, "root": 65, "scale": YO, "bars": 32, "roots": [0, 2, 3, 0],
-                     "lead": ["musicbox", "koto", "shinobue", "musicbox"], "arp": "quarters", "pad": True, "bells": True},
-    # the farm by day: calm and warm
-    "farm_day": {"seed": 34, "bpm": 86, "root": 60, "scale": YO, "bars": 32, "roots": [0, 2, 0, 3],
-                 "lead": ["koto", "shinobue", "koto", "koto"], "arp": "quarters", "bells": False},
-    # the farm at night: very quiet
-    # the farm at night (D233: cute, not creepy): a slow music-box lullaby over a soft koto, the yo scale
-    "farm_night": {"seed": 37, "bpm": 70, "root": 60, "scale": YO, "bars": 24, "roots": [0, 3, 2, 0],
-                   "lead": ["musicbox", "musicbox", "koto", "musicbox"], "arp": "quarters", "pad": True, "bells": False},
+    "market_day": {"seed": 52, "bpm": 90, "root": 62, "scale": MINYO, "bars": 40, "roots": [0, 2, 3, 0],
+                   "lead": ["shamisen", "shinobue", "shamisen", "koto"], "arp": "eighths", "taiko": True, "bells": True,
+                   "pad": True, "sub": True, "echo": True, "ambient": True},
+    "market_morning": {"seed": 53, "bpm": 72, "root": 62, "scale": MINYO, "bars": 32, "roots": [0, 3, 2, 0],
+                       "lead": ["shamisen", "koto", "shamisen", "shamisen"], "arp": "eighths", "bells": True,
+                       "pad": True, "sub": True, "echo": True, "sparse": True, "ambient": True},
+    "market_night": {"seed": 54, "bpm": 70, "root": 65, "scale": YO, "bars": 32, "roots": [0, 2, 3, 0],
+                     "lead": ["musicbox", "shamisen", "koto", "shamisen"], "arp": "quarters", "pad": True, "sub": True,
+                     "bells": True, "echo": True, "sparse": True, "ambient": True},
+    "farm_day": {"seed": 55, "bpm": 72, "root": 60, "scale": MINYO, "bars": 32, "roots": [0, 2, 0, 3],
+                 "lead": ["shamisen", "koto", "shamisen", "shinobue"], "arp": "eighths", "pad": True, "sub": True,
+                 "echo": True, "sparse": True, "ambient": True},
+    "farm_night": {"seed": 56, "bpm": 64, "root": 60, "scale": YO, "bars": 24, "roots": [0, 3, 2, 0],
+                   "lead": ["musicbox", "shamisen", "musicbox", "shamisen"], "arp": "quarters", "pad": True, "sub": True,
+                   "echo": True, "sparse": True, "ambient": True},
 }
 
 

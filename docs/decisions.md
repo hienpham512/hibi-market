@@ -6861,3 +6861,13 @@ code), weather/rain.ogg in rain and weather/wind.ogg in heavy snow over the bed,
 heavy rain, and voice/spirit/giggle.ogg and hum.ogg from a night spirit customer at the market now and then. An area
 without its bed keeps the old loops (D231, D516). Audio.play_ambient_path crossfades a bed by file. Market lines from
 the voice tool replace voice/<set>/<line>.ogg. Probe tools/smoke/ambience_probe.gd (stand-ins in the test copy).
+
+## D542 — The music restyled after the owner's shamisen-ambient reference (13 Dec 2026)
+The owner chose "restyle the music like it" (a shamisen-with-ambient-melodies track, kept local in art_source/ref/music/,
+ignored by git: someone else's music, never in the repo or the game). Measured (tools: numpy on the decoded audio):
+about 72 bpm, D minor pentatonic (min'yō), warm (spectral centroid ~660 Hz), ~2 notes a second, a full low end.
+tools/audio/generate_music.py: a shamisen lead with slides (suri) and a soft dotted-eighth echo, sparse phrases, warm
+breathing pads and a sub-bass, soft koto plucks, a bigger room, the highs rolled off; the day tracks in the min'yō
+scale at 72 bpm (the market by day 90 bpm with soft taiko, D234), the nights still in the bright yo (D233: cute).
+After: centroid 585–736 Hz, low end 0.19–0.29 (reference 0.21), 1.2–1.7 notes a second. Our own melodies, nothing
+taken from the reference.
