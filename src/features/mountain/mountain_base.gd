@@ -28,6 +28,15 @@ func _ready() -> void:
 		ground_material.set_shader_parameter(&"grass_dark", Color(0.44, 0.50, 0.38))
 		ground_material.set_shader_parameter(&"earth", Color(0.72, 0.70, 0.64))
 		ground_material.set_shader_parameter(&"earth_dark", Color(0.62, 0.60, 0.55))
+	if lighting != null:  # (D516: the mountain is open and crisp: clear, cool air, a touch brighter, a little less colour)
+		lighting.fog_scale = 0.55
+		lighting.fog_tint = Color(0.82, 0.88, 0.98, 0.5)
+		lighting.place_saturation = 0.94
+		lighting.place_brightness = 1.04
+
+
+func _set_air() -> void:
+	pass  # (its own air, set in _ready)
 
 
 ## Pines on the slopes round the terrace (fewer than the woods: an open mountainside).

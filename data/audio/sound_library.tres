@@ -16,5 +16,7 @@ ambient = Dictionary[StringName, String]({
 &"night_insects": "res://assets/audio/ambient/night_insects.ogg",
 &"rain": "res://assets/audio/ambient/rain.ogg",
 &"wind_chimes": "res://assets/audio/ambient/wind_chimes.ogg",
-&"market_crowd": "res://assets/audio/ambient/market_crowd.ogg"
+&"market_crowd": "res://assets/audio/ambient/market_crowd.ogg",
+&"forest_leaves": "res://assets/audio/ambient/forest_leaves.ogg",
+&"mountain_wind": "res://assets/audio/ambient/mountain_wind.ogg"
 })

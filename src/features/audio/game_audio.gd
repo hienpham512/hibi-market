@@ -47,7 +47,10 @@ func _process(delta: float) -> void:
 	var night: bool = h < 5.0 or h >= 19.0
 	var kind: int = int(Weather.draw(UtcClock.shared().now())[0])
 	# (D234, the owner: "happier, a crowded market": the market by day is busy: its crowd, with chimes in it)
-	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"night_insects" if night else (&"market_crowd" if place == &"market" else &""))
+	# (D516, the owner: "make the woods and the mountain different": leaves in the woods by day, wind on the mountain
+	# day and night)
+	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"mountain_wind" if place == &"mountain" else (&"night_insects" if night \
+		else (&"market_crowd" if place == &"market" else (&"forest_leaves" if place == &"forest" else &""))))
 	if amb != _ambient:
 		_ambient = amb
 		Audio.play_ambient(amb)

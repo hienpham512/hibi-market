@@ -28,6 +28,13 @@ const LANTERN_BOOST_GLOW: float = 0.3
 ## strength is then the presets' density scaled up (DEPTH_FOG_SCALE), at most 0.85.
 const DEPTH_FOG_SCALE: float = 320.0
 var depth_fog: bool = false
+## D516: a place's own air: its haze times this (the woods' morning mist, the mountain's clear air) and tinted toward
+## `fog_tint` by its alpha.
+var fog_scale: float = 1.0
+var fog_tint: Color = Color(1, 1, 1, 0)
+## D516: a place's own colour and light, on top of the weather's mood.
+var place_saturation: float = 1.0
+var place_brightness: float = 1.0
 var camera_yaw: float = MarketCamera.DEFAULT_YAW
 
 var presets: Array[LightingPreset] = []
@@ -155,10 +162,10 @@ func apply(look: LightingPreset) -> void:
 			env.glow_intensity = 0.6
 			env.glow_bloom = 0.05
 			env.glow_hdr_threshold = 0.95
-		env.fog_light_color = look.fog_color
-		env.fog_density = clampf(look.fog_density * DEPTH_FOG_SCALE, 0.0, 0.85) if depth_fog else look.fog_density
-		env.adjustment_saturation = look.saturation * mood_saturation * (1.12 if rich and ToonMaterials.soft_world else 1.0)
-		env.adjustment_brightness = look.brightness * mood_brightness
+		env.fog_light_color = look.fog_color.lerp(Color(fog_tint, 1.0), fog_tint.a)
+		env.fog_density = (clampf(look.fog_density * DEPTH_FOG_SCALE, 0.0, 0.85) if depth_fog else look.fog_density) * fog_scale
+		env.adjustment_saturation = look.saturation * mood_saturation * place_saturation * (1.12 if rich and ToonMaterials.soft_world else 1.0)
+		env.adjustment_brightness = look.brightness * mood_brightness * place_brightness
 		env.adjustment_contrast = look.contrast
 		if env.sky != null and env.sky.sky_material is ShaderMaterial:
 			var sky := env.sky.sky_material as ShaderMaterial

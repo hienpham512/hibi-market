@@ -29,6 +29,28 @@ func _ready() -> void:
 		ground_material.set_shader_parameter(&"plaza", Vector4(9999.0, 9999.0, 0.01, 0.01))
 	if lighting != null:
 		lighting.night_lift = DayLighting.NIGHT_LIFT_FARM  # (few lanterns: lighter at night, like the farm)
+		_set_air()
+
+
+## D516 (the owner: "make the woods and the mountain different"): the woods are close and green: lusher colours, a
+## green-grey haze, thick mist in the morning (5–10) that thins by noon. (The mountain sets its own: MountainBase.)
+func _set_air() -> void:
+	lighting.place_saturation = 1.08
+	lighting.fog_tint = Color(0.78, 0.88, 0.80, 0.55)
+	set_process(true)
+
+
+var _air_check: float = 0.0
+
+
+func _process(delta: float) -> void:
+	_air_check -= delta
+	if _air_check > 0.0 or lighting == null or place_id != &"forest":
+		return
+	_air_check = 2.0
+	var h: float = GameClock.hour()
+	var mist: float = 1.0 - clampf(absf(h - 7.0) / 3.0, 0.0, 1.0)  # (most at 7, gone by 10)
+	lighting.fog_scale = 1.3 + 2.2 * mist
 
 
 ## Denser woods than the farm's hills, kept off the clearing.

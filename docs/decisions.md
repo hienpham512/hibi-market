@@ -6607,3 +6607,17 @@ model is its own group (MarketRules.WILD_GROUPS: a persimmon tree always gives p
 (tools/data/forest_finds.py: the basket for fruit, berries and honey, the sickle for flowers; Common to Rare; an old
 nest gives honeycomb). They are gathered like the rest (D511: the tool shown and at work, gone until they grow back,
 nothing or double by skill). Test: every kind of spot has its finds.
+
+## D516 — The woods and the mountain feel different (13 Dec 2026)
+The owner: "make the woods and the mountains different; show me your idea" (the proposal: the woods close and green,
+mist in the morning, wood, bamboo, fruit and berries, a lake; the mountain open and rocky, wind, stone, ore, clay and
+chestnuts, a cave). Their finds and sites already differ (D514, D515). Their air and sound now too:
+- The woods: lusher colours (DayLighting.place_saturation 1.08), a green-grey haze (fog_tint), thicker in the morning
+  (fog_scale 1.3, up to 3.5 at 7, back by 10); by day the sound of leaves in the wind (assets/audio/ambient/
+  forest_leaves.ogg), the insects at night.
+- The mountain: clear, cool air (fog_scale 0.55, a blue-grey tint), a little less colour, a touch brighter; the wind,
+  day and night (mountain_wind.ogg).
+DayLighting's place_saturation / place_brightness sit on top of the weather's mood (the weather sets its own). The two
+loops are made from shaped noise with ffmpeg (40 s, seamless; a recorded or composed take can replace them). Tried
+and dropped: low mist banks over the forest floor (height fog does not apply with the depth fog; billboard mist did not
+show): the morning haze stands for it. Probe tools/smoke/air_shot.gd.
