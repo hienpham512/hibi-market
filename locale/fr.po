@@ -5820,6 +5820,12 @@ msgstr "Trop raide"
 msgid "Took an order"
 msgstr "A pris une commande"
 
+msgid "Toolkit"
+msgstr "Boîte à outils"
+
+msgid "Toolkit (Tab)"
+msgstr "Boîte à outils (Tab)"
+
 msgid "Tools"
 msgstr "Outils"
 

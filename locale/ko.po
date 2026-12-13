@@ -5820,6 +5820,12 @@ msgstr "너무 가팔라요"
 msgid "Took an order"
 msgstr "주문을 받았다"
 
+msgid "Toolkit"
+msgstr "도구 보따리"
+
+msgid "Toolkit (Tab)"
+msgstr "도구 보따리 (Tab)"
+
 msgid "Tools"
 msgstr "도구"
 

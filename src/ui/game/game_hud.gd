@@ -91,9 +91,12 @@ var _bell_badge: Control
 var _eye: Button
 var _dock_row: Control
 var _dock_card: HBoxContainer          # (D493: the bottom bar's buttons)
+var _kit: Button                       # (D506: the toolkit button that opens and closes the bar)
+var _kit_cells: Array[Control] = []
+var _kit_dot: Control
+var kit_open: bool = false
 var _map_badge: Label
 const DOCK_BUTTON: float = 46.0
-const DOCK_BUILD: float = 60.0  # (D493: the bar's middle, bigger)
 const DOCK_CELL: float = 70.0
 var _burger: Button                    # (polish-02 #17)
 var _burger_card: UiPanel
@@ -310,14 +313,18 @@ func _ready() -> void:
 	# --- D493 (the owner chose: "one lantern-night bar centred at the bottom: Map, Orders, Shop, Build (larger, in the
 	# middle), Storehouse, Staff"): the game's core actions together at the bottom; Quests are a tab of the Orders window
 	# (their dot on Orders); the Menu keeps the rest
-	var bar: UiPanel = UiPanel.make(&"small", Vector4(16, 8, 16, 4))
+	# D506 (the owner: "why is Build bigger; in the middle it covers the screen: put them all in a toolkit button,
+	# small at the bottom right, that opens when clicked"): the bar sits at the bottom right, closed to one round
+	# toolkit button; clicking it opens the six buttons, all one size, to its left (and closes them again)
+	var bar: UiPanel = UiPanel.make(&"small", Vector4(12, 8, 12, 4))
 	bar.name = "Dock"
-	bar.anchor_left = 0.5
-	bar.anchor_right = 0.5
+	bar.anchor_left = 1.0
+	bar.anchor_right = 1.0
 	bar.anchor_top = 1.0
 	bar.anchor_bottom = 1.0
-	bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	bar.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bar.offset_right = -12
 	bar.offset_bottom = -10
 	add_child(bar)
 	_dock_row = bar
@@ -333,7 +340,7 @@ func _ready() -> void:
 	for entry: Array in [["map", tr("Map") + " (M)", map_pressed, &"default", DOCK_BUTTON],
 			["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
 			["shop", tr("Shop"), shop_pressed, &"buy", DOCK_BUTTON],
-			["build", tr("Build (G)"), build_pressed, &"primary", DOCK_BUILD],
+			["build", tr("Build (G)"), build_pressed, &"default", DOCK_BUTTON],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
 			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON]]:
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
@@ -342,6 +349,8 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: sig.emit())
 		var cap: VBoxContainer = Icons.captioned(b, String(entry[1]).get_slice(" (", 0), DOCK_CELL)
 		cap.size_flags_vertical = Control.SIZE_SHRINK_END
+		cap.visible = false  # (D506: shown when the toolkit opens)
+		_kit_cells.append(cap)
 		_dock_card.add_child(cap)
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
@@ -362,6 +371,14 @@ func _ready() -> void:
 			_map_badge.visible = false
 			b.add_child(_map_badge)
 	_dock["goals"] = _dock["orders"]  # (D493: the day's tasks are in the Orders window)
+	_kit = Icons.round_button("bundle", tr("Toolkit (Tab)"), DOCK_BUTTON, &"primary", "", "", false, true)
+	_kit.pressed.connect(toggle_kit)
+	var kit_cap: VBoxContainer = Icons.captioned(_kit, tr("Toolkit"), DOCK_CELL)
+	kit_cap.size_flags_vertical = Control.SIZE_SHRINK_END
+	_dock_card.add_child(kit_cap)
+	_kit_dot = _dot("!")  # (something waits inside: an order to hand over, things ready on the farm)
+	_kit_dot.visible = false
+	_kit.add_child(_kit_dot)
 	# --- the taken orders' patience rings, above the dock
 	rings = OrderRings.new()
 	rings.anchor_left = 0.5
@@ -370,7 +387,7 @@ func _ready() -> void:
 	rings.anchor_bottom = 1.0
 	rings.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	rings.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	rings.offset_bottom = -112  # (D493: above the bottom bar)
+	rings.offset_bottom = -14  # (D506: the bar is at the bottom right now: the rings sit low in the middle)
 	rings.alignment = BoxContainer.ALIGNMENT_CENTER
 	rings.opened.connect(func() -> void: orders_pressed.emit())
 	add_child(rings)
@@ -668,6 +685,7 @@ func _process(delta: float) -> void:
 			ready += GamePlay.board_ready(game)  # (polish-02 #47: the board's orders and ship crates that can be filled, a ship in port)
 			ready += DailyQuests.claimable(game)  # (D493: the day's tasks to claim, in the Orders window now)
 			_orders_badge.visible = ready > 0
+			_update_kit_dot()
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
 		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui \
@@ -1018,6 +1036,7 @@ class TimeRing extends Control:
 ## D209 (the owner: "what is only available in the farm or the market, only show its button there, e.g. the tools"):
 ## the dock's buttons for one place shown only in that place.
 const ONLY_IN: Dictionary = {}
+var _build_here: bool = true
 
 
 func set_place(place: StringName) -> void:
@@ -1026,9 +1045,10 @@ func set_place(place: StringName) -> void:
 			(_dock[icon] as Control).visible = ONLY_IN[icon] == place
 	# polish-04 #15 (the owner: "build mode only exists in the farm and the market"): no Build button elsewhere
 	if _dock.has("build"):
+		_build_here = place in [&"farm", &"market"]
 		var cell: Control = (_dock["build"] as Control).get_parent().get_parent() as Control
 		if cell != null:
-			cell.visible = place in [&"farm", &"market"]
+			cell.visible = _build_here and kit_open
 
 
 ## D247 Hide UI: hides everything but the notifications (and a faint eye to bring it back); H toggles it. Clicks on the
@@ -1090,6 +1110,8 @@ func dock_target(id: String) -> Control:
 		return b
 	if b != null and _burger_card != null and _burger_card.is_ancestor_of(b):
 		return _burger
+	if b != null and _kit != null and _dock_card != null and _dock_card.is_ancestor_of(b) and not kit_open:
+		return _kit  # (D506: closed in the toolkit: the tutorial points, and rewards fly, to the toolkit)
 	return b
 
 
@@ -1098,6 +1120,7 @@ func set_map_badge(n: int) -> void:
 	if _map_badge == null:
 		return
 	_map_badge.visible = n > 0 and not hidden_ui
+	_update_kit_dot()
 	_map_badge.text = str(n) if n < 100 else "99+"
 
 
@@ -1105,6 +1128,25 @@ func set_map_badge(n: int) -> void:
 func set_customers(n: int) -> void:
 	if _customers != null:
 		(_customers.get_child(_customers.get_child_count() - 1) as Label).text = str(n)
+
+
+## D506: opens or closes the toolkit (its button, or Tab).
+func toggle_kit() -> void:
+	kit_open = not kit_open
+	for c: Control in _kit_cells:
+		if c == null:
+			continue
+		var is_build: bool = _dock.has("build") and c.is_ancestor_of(_dock["build"] as Control)
+		c.visible = kit_open and (not is_build or _build_here)
+	_update_kit_dot()
+
+
+## D506: the closed toolkit shows a dot when one of its buttons has a badge lit.
+func _update_kit_dot() -> void:
+	if _kit_dot == null:
+		return
+	var lit: bool = (_orders_badge != null and _orders_badge.visible) or (_map_badge != null and _map_badge.visible)
+	_kit_dot.visible = lit and not kit_open
 
 
 func set_dock_visible(on: bool) -> void:
@@ -1125,6 +1167,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k != null and k.pressed and not k.echo and k.keycode == KEY_H and not k.ctrl_pressed and not k.meta_pressed:
 		set_hidden_ui(not hidden_ui)
+		get_viewport().set_input_as_handled()
+	elif k != null and k.pressed and not k.echo and k.keycode == KEY_TAB and _dock_row != null and _dock_row.visible:
+		toggle_kit()  # (D506)
 		get_viewport().set_input_as_handled()
 
 

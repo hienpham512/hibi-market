@@ -5820,6 +5820,12 @@ msgstr "Слишком круто"
 msgid "Took an order"
 msgstr "Принял заказ"
 
+msgid "Toolkit"
+msgstr "Инструменты"
+
+msgid "Toolkit (Tab)"
+msgstr "Инструменты (Tab)"
+
 msgid "Tools"
 msgstr "Инструменты"
 

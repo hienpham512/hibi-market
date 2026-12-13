@@ -5820,6 +5820,12 @@ msgstr "Quá dốc"
 msgid "Took an order"
 msgstr "Đã nhận đơn"
 
+msgid "Toolkit"
+msgstr "Túi đồ"
+
+msgid "Toolkit (Tab)"
+msgstr "Túi đồ (Tab)"
+
 msgid "Tools"
 msgstr "Dụng cụ"
 

@@ -5820,6 +5820,12 @@ msgstr "Demasiado empinado"
 msgid "Took an order"
 msgstr "Tomó un pedido"
 
+msgid "Toolkit"
+msgstr "Herramientas"
+
+msgid "Toolkit (Tab)"
+msgstr "Herramientas (Tab)"
+
 msgid "Tools"
 msgstr "Herramientas"
 

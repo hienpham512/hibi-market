@@ -5820,6 +5820,12 @@ msgstr "Troppo ripido"
 msgid "Took an order"
 msgstr "Ha preso un ordine"
 
+msgid "Toolkit"
+msgstr "Attrezzi"
+
+msgid "Toolkit (Tab)"
+msgstr "Attrezzi (Tab)"
+
 msgid "Tools"
 msgstr "Attrezzi"
 

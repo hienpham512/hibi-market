@@ -17,6 +17,8 @@ const OUT: String = "res://assets/textures/portraits"
 const SIZE: int = 256
 ## The picture rendered before the head is cut out of it.
 const RENDER_SIZE: int = 1024
+## The smallest square cut (render pixels): the typical head's cut (Kenta, Sakura, Akane: ~330).
+const MIN_SIDE: float = 320.0
 const FOV: float = 30.0
 ## The 3/4 view: degrees round from the front (as the viewer's default view) and from above.
 const YAW_DEG: float = 28.0
@@ -196,9 +198,12 @@ static func crop_head(shot: Image, chin_y: float) -> Image:
 	if top < 0:
 		return null
 	var head: float = float(bottom - top)
-	var side: int = roundi(maxf(head * 1.4, float(right - left) * 1.18))
+	var base: float = maxf(head * 1.4, float(right - left) * 1.18)
+	# (the owner's screenshot: Shun's small bald head filled his picture beside Kenta's: a small head is never zoomed
+	# in past MIN_SIDE, the room it gains split above and below, so faces read one size)
+	var side: int = roundi(maxf(base, MIN_SIDE))
 	var centre: float = (left + right) / 2.0
-	var corner := Vector2i(roundi(centre - side / 2.0), roundi(top - side * 0.09))
+	var corner := Vector2i(roundi(centre - side / 2.0), roundi(top - side * 0.09 - (side - base) * 0.35))
 	var square := Image.create_empty(side, side, false, Image.FORMAT_RGBA8)
 	square.fill(Color(0, 0, 0, 0))
 	var from := Rect2i(corner, Vector2i(side, side)).intersection(Rect2i(Vector2i.ZERO, shot.get_size()))

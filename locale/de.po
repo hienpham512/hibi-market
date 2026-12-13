@@ -5820,6 +5820,12 @@ msgstr "Zu steil"
 msgid "Took an order"
 msgstr "Auftrag angenommen"
 
+msgid "Toolkit"
+msgstr "Werkzeug"
+
+msgid "Toolkit (Tab)"
+msgstr "Werkzeug (Tab)"
+
 msgid "Tools"
 msgstr "Werkzeuge"
 

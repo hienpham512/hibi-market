@@ -5820,6 +5820,12 @@ msgstr "太陡了"
 msgid "Took an order"
 msgstr "接了订单"
 
+msgid "Toolkit"
+msgstr "工具包"
+
+msgid "Toolkit (Tab)"
+msgstr "工具包 (Tab)"
+
 msgid "Tools"
 msgstr "工具"
 

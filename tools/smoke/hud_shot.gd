@@ -53,6 +53,8 @@ func _process(_delta: float) -> bool:
 		pl.play._window.show_tab(4)
 	if frame == 200 and OS.get_cmdline_user_args().has("--staff"):
 		pl.play.open_staff()
+	if frame == 200 and OS.get_cmdline_user_args().has("--kit"):  # (D506: the toolkit opened)
+		pl.play.hud.toggle_kit()
 	if frame == 200 and OS.get_cmdline_user_args().has("--menu"):
 		pl.hud._burger.pressed.emit()
 	if frame == 235 and OS.get_cmdline_user_args().has("--chips"):
@@ -66,7 +68,7 @@ func _process(_delta: float) -> bool:
 				n.queue_free()
 	if frame == (300 if OS.get_cmdline_user_args().has("--wish") else 260):
 		var s: Vector2i = DisplayServer.window_get_size()
-		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "") + ("_storehouse" if OS.get_cmdline_user_args().has("--storehouse") else "") + ("_rest" if OS.get_cmdline_user_args().has("--rest") else "") + ("_wish" if OS.get_cmdline_user_args().has("--wish") else "")
+		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "") + ("_storehouse" if OS.get_cmdline_user_args().has("--storehouse") else "") + ("_rest" if OS.get_cmdline_user_args().has("--rest") else "") + ("_wish" if OS.get_cmdline_user_args().has("--wish") else "") + ("_kit" if OS.get_cmdline_user_args().has("--kit") else "")
 		root.get_texture().get_image().save_png("res://docs/screenshots/hud_%dx%d%s.png" % [s.x, s.y, suffix])
 		return true
 	return false

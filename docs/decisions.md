@@ -6475,3 +6475,12 @@ The owner's screenshots and notes, one batch:
 - Never an id on screen: the work log says words for every job (give_request, fill_order, rush; else "Did some
   work"); a Sales tab's "Best seller" is a picture and words (was squeezed into a tile's corner badge); Icons.amount
   makes a tile only for a short count.
+
+## D506 — The bottom bar becomes a toolkit at the bottom right; portraits one size (13 Dec 2026)
+The owner: "why is Build bigger; in the middle it covers the screen: put them all in a toolkit button, small at the
+bottom right, that opens when clicked". The bar sits at the bottom right, closed to one round Toolkit button (the
+furoshiki bundle line icon; a dot on it when Orders or Map has a badge); a click, or Tab, opens Map, Orders, Shop,
+Build, Storehouse and Staff to its left, all one size (Build no longer bigger), and closes them. The tutorial points
+and rewards fly to the Toolkit while it is closed. The order rings sit low in the middle now.
+Portraits (the owner's screenshot: Shun's small bald head filled his picture beside Kenta's): portrait_capture cuts
+at least MIN_SIDE (320 render px) round a head, the room gained split above and below; the 13 small heads re-taken.

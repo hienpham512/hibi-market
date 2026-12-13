@@ -5820,6 +5820,12 @@ msgstr "急すぎます"
 msgid "Took an order"
 msgstr "注文を受けた"
 
+msgid "Toolkit"
+msgstr "道具袋"
+
+msgid "Toolkit (Tab)"
+msgstr "道具袋 (Tab)"
+
 msgid "Tools"
 msgstr "道具"
 
