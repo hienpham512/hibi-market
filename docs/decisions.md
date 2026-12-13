@@ -6161,3 +6161,11 @@ Now (src/ui/game/game_hud.gd):
 - Day card: the time large with the part of the day beside it in warm gold; under them the day and the weather; today's
   extras each a small lit chip; the customers; the bell, its badge inside the card.
 Pictures: docs/screenshots/hud_1600x900.png, hud_1024x768.png, hud_1600x900_menu.png (local). 415 pass, smoke clean.
+
+## D464 — The day card wraps its parts inside (13 Dec 2026)
+The owner (with four of today's extras the day card dropped onto the chapter card): "make the card on the right wrap
+its items inside". The day card now always stays top right beside the status card, as wide as the room there; its
+parts (the day ring, the clock, each of today's chips, the customers, the bell) flow onto more lines inside it,
+right-aligned (an HFlowContainer; the faint divider only between neighbours on one line). D463's shortened chips and
+the card moving down are gone. The notifications, the short messages and the hint start below the card, however tall
+it is. (A slip on the way deleted `_dot`/`_as_section` and the game stopped on the loading screen: restored.)

@@ -1,6 +1,7 @@
 extends SceneTree
 ## D463: a picture of the HUD on a COPY of the owner's save (user://perf_saves/) after Continue:
-## docs/screenshots/hud_<width>x<height>.png (local only). -- --menu also opens the Menu.
+## docs/screenshots/hud_<width>x<height>.png (local only). -- --menu also opens the Menu; -- --chips shows five of
+## today's extras (the day card wrapping).
 var frame: int = 0
 var pl
 
@@ -20,9 +21,11 @@ func _process(_delta: float) -> bool:
 		pl.title.continue_pressed.emit()
 	if frame == 200 and OS.get_cmdline_user_args().has("--menu"):
 		pl.hud._burger.pressed.emit()
+	if frame >= 240 and OS.get_cmdline_user_args().has("--chips"):
+		pl.hud.set_today([["rice", "Special ×2"], ["lantern", "Fair 30/30"], ["kitsunebi", "Blessed"], ["person", "Rush hour"], ["coin", "Market day"]])
 	if frame == 260:
 		var s: Vector2i = DisplayServer.window_get_size()
-		var suffix: String = "_menu" if OS.get_cmdline_user_args().has("--menu") else ""
+		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "")
 		root.get_texture().get_image().save_png("res://docs/screenshots/hud_%dx%d%s.png" % [s.x, s.y, suffix])
 		return true
 	return false

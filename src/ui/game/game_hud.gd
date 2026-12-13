@@ -73,7 +73,7 @@ var _preview_key: String = ""
 var _market_key: String = ""
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
-var _corner: HBoxContainer
+var _corner: HFlowContainer
 ## D463: the top's two parts: the left column (status card, Menu and Chapters, the menu or the goals) and the day card.
 const EDGE: float = 12.0
 var _left: VBoxContainer
@@ -184,12 +184,16 @@ func _ready() -> void:
 	_day_card.offset_right = -EDGE
 	_day_card.offset_top = EDGE
 	add_child(_day_card)
-	_corner = HBoxContainer.new()
-	_corner.add_theme_constant_override(&"separation", 0)
-	_corner.alignment = BoxContainer.ALIGNMENT_CENTER
+	# D463 (the owner: "make the card on the right wrap its items inside"): its parts flow onto a second line within the
+	# card when the room beside the status card runs out (_fit_top sets the card's width)
+	_corner = HFlowContainer.new()
+	_corner.add_theme_constant_override(&"h_separation", 0)
+	_corner.add_theme_constant_override(&"v_separation", 2)
+	_corner.alignment = FlowContainer.ALIGNMENT_END
 	_day_card.add_child(_corner)
 	# the time large, the part of the day beside it; under them the day and the weather (its tooltip: the rest, D247)
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 5, 14, 5))
+	_clock_pill = clock_pill
 	_corner.add_child(clock_pill)
 	var clock_row := HBoxContainer.new()
 	clock_row.add_theme_constant_override(&"separation", 8)
@@ -214,15 +218,8 @@ func _ready() -> void:
 	_weather = UiStyle.label("", 9, Color(UiPanel.TEXT, 0.72))
 	_weather.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	clock_col.add_child(_weather)
-	# today's extras (today's special, the fair, a blessing: D93), each a small chip
-	_today = UiPanel.make(&"tag", Vector4(10, 4, 10, 4))
-	_today.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_today_row = HBoxContainer.new()
-	_today_row.add_theme_constant_override(&"separation", 6)
-	_today_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_today.add_child(_today_row)
-	_today.visible = false
-	_corner.add_child(_today)
+	# today's extras (today's special, the fair, a blessing: D93): each a small chip of its own in the flow, after the
+	# clock (set_today)
 	# the customers in town now (polish-02 #19), and the bell
 	_customers = Icons.amount("person", "0", 20.0, UiPanel.TEXT)
 	var cust_label := _customers.get_child(_customers.get_child_count() - 1) as Label
@@ -509,27 +506,39 @@ static func grouped(n: int) -> String:
 	return ("-" if n < 0 else "") + digits + out
 
 
-## D463: the day card stays beside the status card while there is room; on a narrow screen it moves below that line
-## (to the right of Menu and Chapters), never over the status card.
+## D463: the day card keeps to the top right, beside the status card: as wide as its parts in one line when there is
+## room, else as wide as the room, its parts wrapping onto more lines inside it. The faint line between parts shows only
+## between neighbours on the same line.
 func _fit_top() -> void:
 	if _day_card == null or _status_card == null:
 		return
 	var width: float = get_viewport().get_visible_rect().size.x
-	var room: float = width - EDGE * 2.0 - _status_card.size.x - 12.0
-	var need: float = _day_card.get_combined_minimum_size().x
-	if not _today_compact:
-		_full_day_width = need
-		if need > room and _today.visible:  # (first the chips shorten; the size is known next frame)
-			_today_compact = true
-			_fill_today()
-			return
-	elif _full_day_width > 0.0 and _full_day_width <= room:  # (room again: the words come back)
-		_today_compact = false
-		_fill_today()
-		return
-	var top: float = EDGE if _day_card.get_combined_minimum_size().x <= room else EDGE + _status_card.size.y + 8.0
-	if not is_equal_approx(_day_card.offset_top, top):
-		_day_card.offset_top = top
+	var room: float = maxf(220.0, width - EDGE * 2.0 - _status_card.size.x - 14.0)
+	var pad: float = _day_card.get_theme_stylebox(&"panel").get_minimum_size().x
+	var full: float = 0.0
+	for c: Node in _corner.get_children():
+		if c is Control and (c as Control).visible:
+			full += (c as Control).get_combined_minimum_size().x
+	var want: float = minf(full, room - pad)
+	if not is_equal_approx(_corner.custom_minimum_size.x, want):
+		_corner.custom_minimum_size.x = want
+	var w: float = _day_card.get_combined_minimum_size().x  # (pinned to the right edge: it grows and shrinks leftward)
+	if not is_equal_approx(_day_card.offset_left, _day_card.offset_right - w):
+		_day_card.offset_left = _day_card.offset_right - w
+	# what shows under the top (the notifications, the short messages, the hint) starts below the day card, however many
+	# lines it has
+	var below: float = _day_card.offset_top + _day_card.get_combined_minimum_size().y + 8.0
+	for c: Node in get_children():
+		if c is NotificationStack and not is_equal_approx((c as Control).offset_top, below):
+			(c as Control).offset_top = below
+	_toast_pill.offset_top = maxf(70.0, below + 6.0)
+	_hint.offset_top = maxf(104.0, below + 40.0)
+	for c: Node in _corner.get_children():
+		if c is UiPanel:
+			var st := (c as UiPanel).get_theme_stylebox(&"panel") as StyleBoxFlat
+			var line: int = 1 if (c as Control).position.x > 1.0 else 0
+			if st != null and st.border_width_left != line:
+				st.border_width_left = line
 
 
 ## A small red dot with a number (things waiting: orders).
@@ -611,8 +620,8 @@ func _process(delta: float) -> void:
 
 
 ## The clock's words (period · time).
-var _today: UiPanel
-var _today_row: HBoxContainer
+var _clock_pill: UiPanel
+var _today_chips: Array[Control] = []  # (D463: today's extras, each a chip in the day card's flow)
 var _today_key: String = ""
 
 
@@ -622,32 +631,23 @@ func set_today(entries: Array) -> void:
 	if key == _today_key:
 		return
 	_today_key = key
-	_today_entries = entries.duplicate()
-	_today_compact = false
-	_full_day_width = -1.0
-	_fill_today()
-	_today.visible = not entries.is_empty() and not hidden_ui
-
-
-var _today_entries: Array = []
-## D463: on a narrow screen the chips show only their amount ("×2", "0/30"; the words on hover) before the day card has
-## to leave the status card's line.
-var _today_compact: bool = false
-var _full_day_width: float = -1.0
-
-
-func _fill_today() -> void:
-	for c: Node in _today_row.get_children():
-		_today_row.remove_child(c)
+	for c: Control in _today_chips:
+		_corner.remove_child(c)
 		c.queue_free()
-	for e: Array in _today_entries:
-		_today_row.add_child(_today_entry(String(e[0]), String(e[1])))
+	_today_chips.clear()
+	var at: int = _clock_pill.get_index() + 1
+	for e: Array in entries:
+		var chip: Control = _today_entry(String(e[0]), String(e[1]))
+		_corner.add_child(chip)
+		_corner.move_child(chip, at)
+		at += 1
+		_today_chips.append(chip)
 
 
 ## Polish-03 #2 (the owner: "the special text overlaps the icon"): one of the day's extras as its picture on the left
 ## and its words on the right, side by side, never over each other (an item's id, today's special, used to come out as
 ## an item tile with the words laid over its corner).
-func _today_entry(icon_id: String, words: String) -> PanelContainer:
+func _today_entry(icon_id: String, words: String) -> Control:
 	# D463: each extra a small chip of its own (a faint lit pill), so three of them read as three things
 	var chip := PanelContainer.new()
 	var box := StyleBoxFlat.new()
@@ -678,25 +678,20 @@ func _today_entry(icon_id: String, words: String) -> PanelContainer:
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(pic)
 	var shown: String = words
-	var last: String = words.get_slice(" ", words.get_slice_count(" ") - 1)
-	if _today_compact and words.contains(" ") and _has_digit(last):
-		shown = last
-		chip.tooltip_text = words
 	var l: Label = UiStyle.label(shown, 10, UiPanel.TEXT)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(l)
 	if not Icons.name_of(icon_id).is_empty():  # (today's special: which good, on hover)
-		chip.tooltip_text = Icons.name_of(icon_id) + ("\n" + words if shown != words else "")
-	return chip
-
-
-static func _has_digit(text: String) -> bool:
-	for ch: String in text:
-		if ch >= "0" and ch <= "9":
-			return true
-	return false
+		chip.tooltip_text = Icons.name_of(icon_id)
+	var cell := MarginContainer.new()  # (a little room on each side in the day card's flow)
+	for side: StringName in [&"margin_left", &"margin_right"]:
+		cell.add_theme_constant_override(side, 4)
+	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cell.add_child(chip)
+	return cell
 
 
 ## The market's sign: open or closed, its words, whether it glows (sold out, nearly over), whether a second press closes.
