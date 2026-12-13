@@ -6261,3 +6261,10 @@ walks on the ground. Shot duck_pen.jpg.
 The owner, of the story's red ribbon ("The Great Lantern Festival"): "I don't like this, it does not fit the game at
 all". StoryScene's title has no box now: cream words (22) with a warm lantern glow, on a faint round night shade
 (the loading screen's glow, dark), a thin gold line with a diamond above and below (the noren's emblem); it fades in.
+
+## D479 — The red bridges higher; the old bridge on its road (13 Dec 2026)
+The owner: "this bridge needs to be at the centre of the tiles and the gate" and "make the bridge higher so the boats
+can go through, naturally". hero_arched_bridge's arch crown is 2.6 m over the street (was 1.9): about 3 m clear over
+the water at its middle, the steep round rise of a taiko bridge (legs, railings, lamps follow the curve). The old
+bridge's footprint is 1 × 5 cells (was 2 × 5): on the one-cell old road, in line with the ruin gate (a two-cell
+footprint can't centre on a one-cell road; its deck still overhangs the water). Shots bridge_f1.png, bridge_s80.png.

@@ -1934,7 +1934,9 @@ def hero_arched_bridge():
     kt = Kit(201)
     red = k.mat("Lacquer", VERMILION)
     gold = k.mat("Gold", GOLD)
-    half, peak, w = 4.5, 1.9, 2.2
+    # D479 (the owner: "make the bridge higher so the boats can go under it, naturally"): the arch's crown 2.6 m over
+    # the street (was 1.9): about 3 m clear over the water at its middle, the steep round rise of a taiko bridge
+    half, peak, w = 4.5, 2.6, 2.2
 
     def zf(x):
         return peak * math.cos(math.pi / 2 * min(1.0, abs(x) / half))
