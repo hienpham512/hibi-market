@@ -3587,6 +3587,8 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	row.add_child(col)
 	col.add_child(_plain(tr(item.display_name), 12))
 	col.add_child(_plain(tr("Storehouse %d") % game.count(item.id), 9, Color(UiPanel.TEXT, 0.6)))
+	if on_shelf <= 0 and not game.sellers_at(String(slot.id)).is_empty():  # (D523: kept on the list at 0)
+		col.add_child(_plain(tr("Sold out: refilled as soon as the storehouse has some"), 9, Color("ffb070")))
 	var n: int = int(plan[at][1])
 	var most: int = mini(space.y, on_shelf + game.count(item.id))
 	var step: int = maxi(1, space.y / 10)
@@ -3643,9 +3645,13 @@ func _planned_total(slot: BuildingSlot) -> int:
 func _plan_of(store: String) -> Array:
 	var shelf: Dictionary = game.stock.get(store, {})
 	var out: Array = []
+	# (D523, the owner: "a good sold out with nothing left to restock leaves the list: keep it there at 0 when the place
+	# has staff": its seller refills it as soon as the storehouse has some again)
+	var staffed: bool = not game.sellers_at(store).is_empty()
+	var qty: Dictionary = (game.setups.get(store, {}) as Dictionary).get("qty", {})
 	for id: Variant in (game.setups.get(store, {}) as Dictionary).get("order", []):
-		if int(shelf.get(String(id), 0)) > 0:
-			out.append([String(id), int(shelf[String(id)])])
+		if int(shelf.get(String(id), 0)) > 0 or (staffed and int(qty.get(String(id), 0)) > 0):
+			out.append([String(id), int(shelf.get(String(id), 0))])
 	for id: Variant in shelf:  # (goods put out before the setup card: after the planned ones)
 		if _plan_index(out, String(id)) < 0 and int(shelf[id]) > 0:
 			out.append([String(id), int(shelf[id])])

@@ -5124,6 +5124,9 @@ msgstr "ここで%d個 · %s"
 msgid "Sold out"
 msgstr "売り切れ"
 
+msgid "Sold out: refilled as soon as the storehouse has some"
+msgstr "売り切れ：倉庫に入ったらすぐ補充"
+
 msgid "Sold: +%d銭"
 msgstr "売れた：+%d銭"
 

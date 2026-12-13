@@ -5124,6 +5124,9 @@ msgstr "Bán ở đây %d · %s"
 msgid "Sold out"
 msgstr "Hết hàng"
 
+msgid "Sold out: refilled as soon as the storehouse has some"
+msgstr "Hết hàng: sẽ bày lại ngay khi kho có"
+
 msgid "Sold: +%d銭"
 msgstr "Đã bán: +%d銭"
 

@@ -75,3 +75,21 @@ func test_the_tip_tells_the_next_hour() -> void:
 			assert_true(Demand.tip(t + 3599, func(id: String) -> String: return id).contains("Next hour"), "a change ahead is told")
 			return
 	assert_true(false, "the weather changes some hour")
+
+
+## D523 (the owner: "a sold-out good with nothing left to restock leaves the list: keep it at 0 when the place has
+## staff"): the last one sold at a staffed place stays on its setup list for its seller to refill; unstaffed, it goes.
+func test_sold_out_stays_listed_with_staff() -> void:
+	_setup(1_800_000_000)
+	game.stock["tofu"] = {"udon": 1}
+	game.staff["s01_okane"] = {"job": "store:tofu", "level": 1}
+	backend.submit(BackendRequest.new(&"sell", {"store": "tofu", "item": "udon", "night": false, "spend": 1.0}))
+	assert_false((game.stock.get("tofu", {}) as Dictionary).has("udon"), "none left on the shelf")
+	assert_true(((game.setups.get("tofu", {}) as Dictionary).get("order", []) as Array).has("udon"), "still on its list")
+	assert_true(int(((game.setups.get("tofu", {}) as Dictionary).get("qty", {}) as Dictionary).get("udon", 0)) > 0, "to be refilled")
+	game.staff.clear()
+	game.setups.clear()
+	game.stock["tofu"] = {"udon": 1}
+	backend.submit(BackendRequest.new(&"sell", {"store": "tofu", "item": "udon", "night": false, "spend": 1.0}))
+	assert_false(game.setups.has("tofu"), "no staff: off the list as before")
+	_teardown()

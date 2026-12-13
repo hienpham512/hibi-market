@@ -6670,3 +6670,11 @@ opened; on Done each new home (while there is room) gets a newcomer at once (`mo
 move-in to now), one after another: they appear in front of its door (its front cells), face the player, wave, the
 camera close on them ("Haru moved into town!" and the bell), then walk to the door and fade in; the camera's zoom comes
 back after. The usual move-in tick waits while building or welcoming. Probe tools/smoke/welcome_shot.gd.
+
+## D523 — A sold-out good stays on a staffed place's list at 0 (13 Dec 2026)
+The owner: "the staff refill a good at 1 left, but when the storehouse has none it goes out of the list; keep it in the
+list even at 0 when the place has staff". When the last one of a good sells at a place with a seller, the rules keep it
+on the place's setup list (MarketRules._keep_on_list: in its order, at the room a good has there if it wasn't listed),
+so the Setup tab still shows it at 0 ("Sold out: refilled as soon as the storehouse has some") and the seller refills
+it as soon as the storehouse has some (D480's restock follows the list). Without staff it leaves the list as before.
+Test test_demand.gd.

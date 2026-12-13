@@ -613,6 +613,24 @@ func _in_setup_order(store: String, shelf: Dictionary) -> Dictionary:
 	return out
 
 
+## D523 (the owner: "keep a sold-out good on the list, at 0, when the place has staff"): the good stays on the place's
+## setup list (at the room a good has there, if it wasn't listed), so the list shows it at 0 and its seller refills it
+## as soon as the storehouse has some.
+func _keep_on_list(store: String, key: String) -> void:
+	if game.sellers_at(store).is_empty():
+		return
+	var setup: Dictionary = game.setups.get(store, {"order": [], "qty": {}})
+	var order: Array = setup.get("order", [])
+	var qty: Dictionary = setup.get("qty", {})
+	if not order.has(key):
+		order.append(key)
+	if int(qty.get(key, 0)) <= 0:
+		qty[key] = room(game, store, game.building_level(&"market", StringName(store), 1)).y
+	setup["order"] = order
+	setup["qty"] = qty
+	game.setups[store] = setup
+
+
 func _sell(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
 	var shelf: Dictionary = game.stock.get(store, {})
@@ -639,6 +657,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 			key = String(shelf.keys()[0])
 		shelf[key] = int(shelf[key]) - 1
 		if int(shelf[key]) <= 0:
+			_keep_on_list(store, key)  # (D523)
 			shelf.erase(key)
 	var extra: int = 0  # (D501, Okane-san's Generous: 1 in 5 buyers takes one more, while there is one)
 	if dish == null and shelf.has(key) and StaffSkills.at_store(game, store, "generous") \

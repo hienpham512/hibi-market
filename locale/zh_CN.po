@@ -5124,6 +5124,9 @@ msgstr "此处售出%d件 · %s"
 msgid "Sold out"
 msgstr "售罄"
 
+msgid "Sold out: refilled as soon as the storehouse has some"
+msgstr "售罄：仓库一有货就补上"
+
 msgid "Sold: +%d銭"
 msgstr "已售出：+%d銭"
 

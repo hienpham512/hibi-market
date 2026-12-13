@@ -5124,6 +5124,9 @@ msgstr "Vendido aquí %d · %s"
 msgid "Sold out"
 msgstr "Agotado"
 
+msgid "Sold out: refilled as soon as the storehouse has some"
+msgstr "Agotado: se repone en cuanto el almacén tenga"
+
 msgid "Sold: +%d銭"
 msgstr "Vendido: +%d銭"
 

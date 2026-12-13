@@ -5124,6 +5124,9 @@ msgstr "여기서 %d개 · %s"
 msgid "Sold out"
 msgstr "품절"
 
+msgid "Sold out: refilled as soon as the storehouse has some"
+msgstr "품절: 창고에 들어오면 바로 채워요"
+
 msgid "Sold: +%d銭"
 msgstr "판매: +%d銭"
 
