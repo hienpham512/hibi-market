@@ -80,7 +80,7 @@ static func steps(g: GoalData) -> Array:
 				["build", GameLanguage.t("Click where you want it, then stock its shelves.")]]
 		"build_attraction":
 			return [["build", GameLanguage.t("Tap Build (G) on the dock.")],
-				["lantern", GameLanguage.t("Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall.")],
+				["lantern", GameLanguage.t("Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations).")],
 				["build", GameLanguage.t("Place it: every attraction standing in the town counts, and raises its atmosphere.")]]
 		"resident", "residents":
 			return [["home", GameLanguage.t("Build homes: each gives room for new residents.")],

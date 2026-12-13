@@ -1038,6 +1038,9 @@ msgstr "Den Markt bauen"
 msgid "Buildings"
 msgstr "Gebäude"
 
+msgid "Bull's-eye umbrella"
+msgstr "Janome-Schirm"
+
 msgid "Burns wood slowly into charcoal."
 msgstr "Brennt Holz langsam zu Holzkohle."
 
@@ -1617,6 +1620,9 @@ msgstr "Dango-Café"
 msgid "Dark cedar boards"
 msgstr "Dunkle Zedernbretter"
 
+msgid "Daruma doll"
+msgstr "Daruma-Puppe"
+
 msgid "Daruma shelf"
 msgstr "Daruma-Regal"
 
@@ -1838,6 +1844,9 @@ msgstr "Eier"
 
 msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
 msgstr "Die elegante Chiyo kommt nur, wenn es regnet. Unter Schirmen klinge der Markt freundlicher, sagt sie."
+
+msgid "Ema plaque"
+msgstr "Ema-Tafel"
 
 msgid "Emi"
 msgstr "Emi"
@@ -2255,6 +2264,9 @@ msgstr "Gefunden: %s!"
 
 msgid "Four order takers at most."
 msgstr "Höchstens vier Bestellannehmer."
+
+msgid "Fox mask"
+msgstr "Fuchsmaske"
 
 msgid "Fox shrine"
 msgstr "Fuchsschrein"
@@ -2817,6 +2829,9 @@ msgstr "Hortensienfarbe"
 msgid "Hydrangeas"
 msgstr "Hortensien"
 
+msgid "Hyottoko mask"
+msgstr "Hyottoko-Maske"
+
 msgid "Hōjicha"
 msgstr "Hōjicha"
 
@@ -3128,6 +3143,9 @@ msgstr "Kinzo, Händler der sieben Häfen! Man sagt, dieser Markt erwacht."
 
 msgid "Kitchen"
 msgstr "Küche"
+
+msgid "Kite"
+msgstr "Drachen"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Kitsune-Statuen + frittierter Tofu vorrätig + gute Stimmung"
@@ -4134,6 +4152,12 @@ msgstr "Alte Wurzeln"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Alter Tofumacher, jeden Tag vor dem Morgengrauen auf."
 
+msgid "Omamori charm"
+msgstr "Omamori-Amulett"
+
+msgid "Omikuji slip"
+msgstr "Omikuji-Zettel"
+
 msgid "On"
 msgstr "An"
 
@@ -4299,8 +4323,14 @@ msgstr "Papa ist wieder gesund! Er will dir selbst danken. Wir kommen morgen zus
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "Papa hat sich heute aufgesetzt! Er hat gefragt, woher der gute Daikon kommt."
 
+msgid "Paper lantern"
+msgstr "Papierlaterne"
+
 msgid "Paper lantern stand"
 msgstr "Papierlaterne mit Ständer"
+
+msgid "Paper umbrella"
+msgstr "Papierschirm"
 
 msgid "Part of the old town"
 msgstr "Teil der Altstadt"
@@ -4365,8 +4395,8 @@ msgstr "Wähle eine Dekoration aus dem Katalog."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Zuerst ein Teil aufheben (anklicken), dann Einlagern."
 
-msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
-msgstr "Wähle etwas mit dem Etikett Attraktion: den Inari-Schrein, das Badehaus, das Gasthaus oder den Pavillon (Dienste), einen kleinen Schrein, einen Jizō, einen Brunnen oder einen Koi-Teich (Deko) oder einen Amulett-, Orakel-, Masken- oder Goldfischstand."
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
+msgstr "Wähle etwas mit dem Etikett Attraktion: den Inari-Schrein, das Badehaus, das Gasthaus oder den Pavillon (Dienste) oder einen kleinen Schrein, einen Jizō, einen Brunnen oder einen Koi-Teich (Deko)."
 
 msgid "Pick the fruit"
 msgstr "Früchte pflücken"
@@ -4767,6 +4797,9 @@ msgstr "Nashornkäfer"
 msgid "Rice"
 msgstr "Reis"
 
+msgid "Rice bowl"
+msgstr "Reisschale"
+
 msgid "Rice chest"
 msgstr "Reistruhe"
 
@@ -4859,6 +4892,9 @@ msgstr "Brauner Zucker aus Ryūkyū"
 
 msgid "Sacred grove"
 msgstr "Heiliger Hain"
+
+msgid "Sake"
+msgstr "Sake"
 
 msgid "Sake shop"
 msgstr "Sakeladen"
@@ -5607,6 +5643,9 @@ msgstr "Teebank"
 msgid "Tea bush"
 msgstr "Teestrauch"
 
+msgid "Tea cup"
+msgstr "Teetasse"
+
 msgid "Tea garden"
 msgstr "Teegarten"
 
@@ -6210,6 +6249,9 @@ msgstr "Zweihundert Bestellungen"
 msgid "Tōrō"
 msgstr "Tōrō"
 
+msgid "Uchiwa fan"
+msgstr "Uchiwa-Fächer"
+
 msgid "Udon"
 msgstr "Udon"
 
@@ -6227,6 +6269,9 @@ msgstr "Ume-Baum"
 
 msgid "Umeboshi"
 msgstr "Umeboshi"
+
+msgid "Umeshu"
+msgstr "Umeshu"
 
 msgid "Uncommon"
 msgstr "Ungewöhnlich"
@@ -6473,6 +6518,9 @@ msgstr "Weide"
 
 msgid "Wind"
 msgstr "Wind"
+
+msgid "Wind chime"
+msgstr "Windspiel"
 
 msgid "Wind chime stand"
 msgstr "Windspiel mit Ständer"
@@ -6723,6 +6771,9 @@ msgstr "an der Theke"
 msgid "back in %s"
 msgstr "zurück in %s"
 
+msgid "charms"
+msgstr "Amulette"
+
 msgid "circle the mouse to pet"
 msgstr "Maus kreisen zum Streicheln"
 
@@ -6731,6 +6782,12 @@ msgstr "je Stück"
 
 msgid "each keeps the line waiting %d s longer"
 msgstr "jeder lässt die Schlange %d s länger warten"
+
+msgid "fans"
+msgstr "Fächer"
+
+msgid "fans and kites"
+msgstr "Fächer und Drachen"
 
 msgid "farm goods"
 msgstr "Hofwaren"
@@ -6744,8 +6801,20 @@ msgstr "wer Essen kauft, setzt sich zum Essen"
 msgid "for you to use"
 msgstr "zum eigenen Gebrauch"
 
+msgid "fortune"
+msgstr "Orakel"
+
+msgid "fortunes"
+msgstr "Glücksbringer"
+
 msgid "found %s ago"
 msgstr "vor %s gefunden"
+
+msgid "glass goods"
+msgstr "Glaswaren"
+
+msgid "goldfish"
+msgstr "Goldfische"
 
 msgid "goods"
 msgstr "Waren"
@@ -6768,11 +6837,17 @@ msgstr "in der Schlange"
 msgid "just now"
 msgstr "gerade eben"
 
+msgid "lanterns"
+msgstr "Laternen"
+
 msgid "leaves in %s"
 msgstr "legt ab in %s"
 
 msgid "make it at the feed mill."
 msgstr "stelle es in der Futtermühle her."
+
+msgid "masks"
+msgstr "Masken"
 
 msgid "no seller yet"
 msgstr "noch kein Verkäufer"
@@ -6786,8 +6861,14 @@ msgstr "im Regal %d  ·  im Lager %d"
 msgid "owned ×%d"
 msgstr "im Besitz ×%d"
 
+msgid "pottery"
+msgstr "Töpferwaren"
+
 msgid "returned, thanked"
 msgstr "zurückgegeben, bedankt"
+
+msgid "sake"
+msgstr "Sake"
 
 msgid "seeds"
 msgstr "(Samen)"
@@ -6830,6 +6911,12 @@ msgstr "Tofu"
 
 msgid "tofu goods"
 msgstr "Tofuwaren"
+
+msgid "umbrella"
+msgstr "Schirme"
+
+msgid "umbrellas"
+msgstr "Schirme"
 
 msgid "vegetable"
 msgstr "Gemüse"

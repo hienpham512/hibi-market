@@ -1038,6 +1038,9 @@ msgstr "Строим рынок"
 msgid "Buildings"
 msgstr "Постройки"
 
+msgid "Bull's-eye umbrella"
+msgstr "Зонт дзяномэ"
+
 msgid "Burns wood slowly into charcoal."
 msgstr "Медленно пережигает древесину в уголь."
 
@@ -1617,6 +1620,9 @@ msgstr "Кафе данго"
 msgid "Dark cedar boards"
 msgstr "Тёмные кедровые доски"
 
+msgid "Daruma doll"
+msgstr "Кукла дарума"
+
 msgid "Daruma shelf"
 msgstr "Полка дарума"
 
@@ -1838,6 +1844,9 @@ msgstr "Яйца"
 
 msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
 msgstr "Элегантная Тиё приходит только в дождь. Говорит, под зонтами рынок звучит добрее."
+
+msgid "Ema plaque"
+msgstr "Табличка эма"
 
 msgid "Emi"
 msgstr "Эми"
@@ -2255,6 +2264,9 @@ msgstr "Найдено: %s!"
 
 msgid "Four order takers at most."
 msgstr "Не больше четырёх приёмщиков заказов."
+
+msgid "Fox mask"
+msgstr "Маска лисы"
 
 msgid "Fox shrine"
 msgstr "Лисье святилище"
@@ -2817,6 +2829,9 @@ msgstr "Краситель из гортензии"
 msgid "Hydrangeas"
 msgstr "Гортензии"
 
+msgid "Hyottoko mask"
+msgstr "Маска хёттоко"
+
 msgid "Hōjicha"
 msgstr "Ходзитя"
 
@@ -3128,6 +3143,9 @@ msgstr "Кинзо, торговец семи портов! Говорят, эт
 
 msgid "Kitchen"
 msgstr "Кухня"
+
+msgid "Kite"
+msgstr "Воздушный змей"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Статуи кицунэ + жареный тофу в запасе + хорошая атмосфера"
@@ -4134,6 +4152,12 @@ msgstr "Старые корни"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Старый мастер тофу, встаёт до рассвета."
 
+msgid "Omamori charm"
+msgstr "Оберег омамори"
+
+msgid "Omikuji slip"
+msgstr "Предсказание омикудзи"
+
 msgid "On"
 msgstr "Вкл."
 
@@ -4299,8 +4323,14 @@ msgstr "Папа поправился! Он хочет сам вас побла�
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "Сегодня папа сел! Спросил, откуда такой хороший дайкон."
 
+msgid "Paper lantern"
+msgstr "Бумажный фонарь"
+
 msgid "Paper lantern stand"
 msgstr "Бумажный фонарь на подставке"
+
+msgid "Paper umbrella"
+msgstr "Бумажный зонт"
 
 msgid "Part of the old town"
 msgstr "Часть старого города"
@@ -4365,8 +4395,8 @@ msgstr "Выберите украшение в каталоге."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Сначала возьмите предмет (щелчок), затем «Убрать»."
 
-msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
-msgstr "Выберите то, что помечено «Достопримечательность»: святилище Инари, баню, гостиницу или беседку (Услуги), маленькое святилище, дзидзо, колодец или пруд с карпами (Украшения), либо лавку амулетов, гаданий, масок или золотых рыбок."
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
+msgstr "Выберите то, что помечено «Достопримечательность»: святилище Инари, баню, гостиницу или беседку (Услуги), либо маленькое святилище, дзидзо, колодец или пруд с карпами (Украшения)."
 
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
@@ -4767,6 +4797,9 @@ msgstr "Жук-носорог"
 msgid "Rice"
 msgstr "Рис"
 
+msgid "Rice bowl"
+msgstr "Чаша для риса"
+
 msgid "Rice chest"
 msgstr "Ларь для риса"
 
@@ -4859,6 +4892,9 @@ msgstr "Тростниковый сахар с Рюкю"
 
 msgid "Sacred grove"
 msgstr "Священная роща"
+
+msgid "Sake"
+msgstr "Сакэ"
 
 msgid "Sake shop"
 msgstr "Лавка сакэ"
@@ -5607,6 +5643,9 @@ msgstr "Чайная скамья"
 msgid "Tea bush"
 msgstr "Чайный куст"
 
+msgid "Tea cup"
+msgstr "Чашка"
+
 msgid "Tea garden"
 msgstr "Чайный сад"
 
@@ -6210,6 +6249,9 @@ msgstr "Двести заказов"
 msgid "Tōrō"
 msgstr "Торо"
 
+msgid "Uchiwa fan"
+msgstr "Веер утива"
+
 msgid "Udon"
 msgstr "Удон"
 
@@ -6227,6 +6269,9 @@ msgstr "Дерево умэ"
 
 msgid "Umeboshi"
 msgstr "Умэбоси"
+
+msgid "Umeshu"
+msgstr "Умэсю"
 
 msgid "Uncommon"
 msgstr "Необычный"
@@ -6473,6 +6518,9 @@ msgstr "Ива"
 
 msgid "Wind"
 msgstr "Ветер"
+
+msgid "Wind chime"
+msgstr "Колокольчик фурин"
 
 msgid "Wind chime stand"
 msgstr "Подставка с фурин"
@@ -6723,6 +6771,9 @@ msgstr "у прилавка"
 msgid "back in %s"
 msgstr "вернётся через %s"
 
+msgid "charms"
+msgstr "обереги"
+
 msgid "circle the mouse to pet"
 msgstr "водите мышью по кругу"
 
@@ -6731,6 +6782,12 @@ msgstr "за штуку"
 
 msgid "each keeps the line waiting %d s longer"
 msgstr "каждое удерживает очередь на %d с дольше"
+
+msgid "fans"
+msgstr "веера"
+
+msgid "fans and kites"
+msgstr "веера и змеи"
 
 msgid "farm goods"
 msgstr "фермерские товары"
@@ -6744,8 +6801,20 @@ msgstr "купившие еду садятся поесть"
 msgid "for you to use"
 msgstr "для вас"
 
+msgid "fortune"
+msgstr "гадания"
+
+msgid "fortunes"
+msgstr "талисманы"
+
 msgid "found %s ago"
 msgstr "найдено %s назад"
+
+msgid "glass goods"
+msgstr "стекло"
+
+msgid "goldfish"
+msgstr "золотые рыбки"
 
 msgid "goods"
 msgstr "товары"
@@ -6768,11 +6837,17 @@ msgstr "в очереди"
 msgid "just now"
 msgstr "только что"
 
+msgid "lanterns"
+msgstr "фонари"
+
 msgid "leaves in %s"
 msgstr "отплывает через %s"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
+
+msgid "masks"
+msgstr "маски"
 
 msgid "no seller yet"
 msgstr "ещё нет продавца"
@@ -6786,8 +6861,14 @@ msgstr "на полке %d  ·  на складе %d"
 msgid "owned ×%d"
 msgstr "есть ×%d"
 
+msgid "pottery"
+msgstr "керамика"
+
 msgid "returned, thanked"
 msgstr "возвращено, с благодарностью"
+
+msgid "sake"
+msgstr "сакэ"
 
 msgid "seeds"
 msgstr "(семена)"
@@ -6830,6 +6911,12 @@ msgstr "тофу"
 
 msgid "tofu goods"
 msgstr "продукты из тофу"
+
+msgid "umbrella"
+msgstr "зонты"
+
+msgid "umbrellas"
+msgstr "зонты"
 
 msgid "vegetable"
 msgstr "овощ"

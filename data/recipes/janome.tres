@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"janome"
+workshop = &"craft_table"
+inputs = {"bamboo": 3, "dyed_cloth": 2, "beeswax": 1}
+output = &"janome"
+seconds = 420
+unlock_level = 6
+output_count = 1

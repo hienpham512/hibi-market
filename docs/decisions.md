@@ -6726,3 +6726,14 @@ The owner (a screenshot: "P 229 2"): a place built in the market has its uid for
 it, capitalised, and its level: now its own name or its kind ("Dango café · Lv2"). Tests: GameState.shifts_on (set off
 by the test runner) keeps every staff member at work whatever the hour, so no test depends on the game's clock (three
 failed at night after D527); the shift test switches them on and checks a day seller and a night spirit.
+
+## D529 — The attraction stalls sell goods made on the farm (13 Dec 2026)
+The owner ("this stall does not sell anything: why do customers come, buy and pay?"; chose "give them goods to sell"):
+the nine attraction stalls are shops now (data/town: kind SHOP, their family): Umbrella shop (paper umbrella, bull's-
+eye umbrella), Charm shop (omamori, ema), Fortune booth (omikuji, daruma), Mask stall (fox mask, hyottoko mask),
+Goldfish scooping (goldfish bowl, wind chime), Lantern shop (paper lantern, andon lamp), Pottery stall (tea cup, rice
+bowl), Sake shop (sake, umeshu), Fans and kites (uchiwa, kite). 18 goods (tools/data/economy_data.py) made at the craft
+table, the charcoal kiln (pottery, the iron wind chime) and the pickle house (sake, umeshu), from the farm's own
+materials, each worth more than what goes in (the economy test); full art (tools/blender/item_icons_real.py) and line
+icons. The attraction task (D520) counts the shrines, the bathhouse, the inn, the pavilion, ponds… now. Note: the item
+and town generators had drifted from hand edits; only the new goods and the nine stalls were written (the rest kept).

@@ -1038,6 +1038,9 @@ msgstr "시장 짓기"
 msgid "Buildings"
 msgstr "건물"
 
+msgid "Bull's-eye umbrella"
+msgstr "뱀눈 우산"
+
 msgid "Burns wood slowly into charcoal."
 msgstr "나무를 천천히 구워 숯을 만들어요."
 
@@ -1617,6 +1620,9 @@ msgstr "당고 찻집"
 msgid "Dark cedar boards"
 msgstr "짙은 삼나무 판"
 
+msgid "Daruma doll"
+msgstr "다루마 인형"
+
 msgid "Daruma shelf"
 msgstr "다루마 선반"
 
@@ -1838,6 +1844,9 @@ msgstr "달걀"
 
 msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
 msgstr "우아한 치요는 비 오는 날에만 와요. 우산 아래선 시장 소리가 더 다정하게 들린대요."
+
+msgid "Ema plaque"
+msgstr "에마 판"
 
 msgid "Emi"
 msgstr "에미"
@@ -2255,6 +2264,9 @@ msgstr "%s 발견!"
 
 msgid "Four order takers at most."
 msgstr "주문 담당은 최대 4명입니다."
+
+msgid "Fox mask"
+msgstr "여우 가면"
 
 msgid "Fox shrine"
 msgstr "여우 신사"
@@ -2817,6 +2829,9 @@ msgstr "수국 염료"
 msgid "Hydrangeas"
 msgstr "수국"
 
+msgid "Hyottoko mask"
+msgstr "횻토코 가면"
+
 msgid "Hōjicha"
 msgstr "호지차"
 
@@ -3128,6 +3143,9 @@ msgstr "일곱 항구의 상인, 긴조요! 이 시장이 깨어나고 있다던
 
 msgid "Kitchen"
 msgstr "부엌"
+
+msgid "Kite"
+msgstr "연"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "여우 석상 + 유부 재고 + 높은 분위기"
@@ -4134,6 +4152,12 @@ msgstr "오래된 뿌리"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "매일 새벽 전에 일어나는 두부 장인."
 
+msgid "Omamori charm"
+msgstr "부적"
+
+msgid "Omikuji slip"
+msgstr "오미쿠지"
+
 msgid "On"
 msgstr "켬"
 
@@ -4299,8 +4323,14 @@ msgstr "아빠가 다 나았어요! 직접 고맙다고 하고 싶대요. 내일
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "오늘 아빠가 일어나 앉았어요! 맛있는 무가 어디서 왔냐고 물었어요."
 
+msgid "Paper lantern"
+msgstr "종이 등롱"
+
 msgid "Paper lantern stand"
 msgstr "제등 스탠드"
+
+msgid "Paper umbrella"
+msgstr "종이 우산"
 
 msgid "Part of the old town"
 msgstr "옛 마을의 일부예요"
@@ -4365,8 +4395,8 @@ msgstr "카탈로그에서 장식을 골라요."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "먼저 물건을 집은 뒤(클릭) 보관하세요."
 
-msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
-msgstr "'명소' 표시가 있는 것을 고르세요: 이나리 신사, 목욕탕, 여관, 쉼터(서비스), 작은 사당, 지장보살, 우물, 잉어 연못(장식), 부적·운세·가면·금붕어 노점."
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
+msgstr "'명소' 표시가 있는 것을 고르세요: 이나리 신사, 목욕탕, 여관, 쉼터(서비스), 또는 작은 사당, 지장보살, 우물, 잉어 연못(장식)."
 
 msgid "Pick the fruit"
 msgstr "열매 따기"
@@ -4767,6 +4797,9 @@ msgstr "장수풍뎅이"
 msgid "Rice"
 msgstr "쌀"
 
+msgid "Rice bowl"
+msgstr "덮밥 그릇"
+
 msgid "Rice chest"
 msgstr "쌀궤"
 
@@ -4859,6 +4892,9 @@ msgstr "류큐 흑설탕"
 
 msgid "Sacred grove"
 msgstr "신성한 숲"
+
+msgid "Sake"
+msgstr "청주"
 
 msgid "Sake shop"
 msgstr "술 가게"
@@ -5607,6 +5643,9 @@ msgstr "찻집 벤치"
 msgid "Tea bush"
 msgstr "차나무"
 
+msgid "Tea cup"
+msgstr "찻잔"
+
 msgid "Tea garden"
 msgstr "다정"
 
@@ -6210,6 +6249,9 @@ msgstr "주문 이백 개"
 msgid "Tōrō"
 msgstr "도로"
 
+msgid "Uchiwa fan"
+msgstr "우치와 부채"
+
 msgid "Udon"
 msgstr "우동"
 
@@ -6227,6 +6269,9 @@ msgstr "매화나무"
 
 msgid "Umeboshi"
 msgstr "우메보시"
+
+msgid "Umeshu"
+msgstr "매실주"
 
 msgid "Uncommon"
 msgstr "드묾"
@@ -6473,6 +6518,9 @@ msgstr "버드나무"
 
 msgid "Wind"
 msgstr "바람"
+
+msgid "Wind chime"
+msgstr "풍경"
 
 msgid "Wind chime stand"
 msgstr "풍경 스탠드"
@@ -6723,6 +6771,9 @@ msgstr "계산대에서"
 msgid "back in %s"
 msgstr "%s 후 귀항"
 
+msgid "charms"
+msgstr "부적"
+
 msgid "circle the mouse to pet"
 msgstr "마우스를 돌려 쓰다듬기"
 
@@ -6731,6 +6782,12 @@ msgstr "개당"
 
 msgid "each keeps the line waiting %d s longer"
 msgstr "좌석마다 줄이 %d초 더 기다려요"
+
+msgid "fans"
+msgstr "부채"
+
+msgid "fans and kites"
+msgstr "부채와 연"
 
 msgid "farm goods"
 msgstr "농장 물품"
@@ -6744,8 +6801,20 @@ msgstr "음식을 산 손님은 앉아서 먹어요"
 msgid "for you to use"
 msgstr "직접 사용"
 
+msgid "fortune"
+msgstr "운세"
+
+msgid "fortunes"
+msgstr "운세 물건"
+
 msgid "found %s ago"
 msgstr "%s 전에 주움"
+
+msgid "glass goods"
+msgstr "유리 물건"
+
+msgid "goldfish"
+msgstr "금붕어"
 
 msgid "goods"
 msgstr "물품"
@@ -6768,11 +6837,17 @@ msgstr "줄 서는 중"
 msgid "just now"
 msgstr "방금"
 
+msgid "lanterns"
+msgstr "등롱"
+
 msgid "leaves in %s"
 msgstr "%s 후 출항"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."
+
+msgid "masks"
+msgstr "가면"
 
 msgid "no seller yet"
 msgstr "아직 점원 없음"
@@ -6786,8 +6861,14 @@ msgstr "진열대 %d  ·  창고 %d"
 msgid "owned ×%d"
 msgstr "보유 ×%d"
 
+msgid "pottery"
+msgstr "도자기"
+
 msgid "returned, thanked"
 msgstr "돌려줌, 감사 인사 받음"
+
+msgid "sake"
+msgstr "청주"
 
 msgid "seeds"
 msgstr "씨앗"
@@ -6830,6 +6911,12 @@ msgstr "두부"
 
 msgid "tofu goods"
 msgstr "두부 제품"
+
+msgid "umbrella"
+msgstr "우산"
+
+msgid "umbrellas"
+msgstr "우산"
 
 msgid "vegetable"
 msgstr "채소"

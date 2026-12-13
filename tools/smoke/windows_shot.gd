@@ -23,6 +23,22 @@ func _open(name: String) -> void:
 		"shop": p.open_shop()
 		"storehouse": p.open_storehouse()
 		"staff": p.open_staff()
+		"umbrella_setup":  # (D529: the umbrella shop sells umbrellas now)
+			pl.switch_to(&"market")
+			var m2 = pl.places[&"market"]
+			pl.game.add_item(&"wagasa", 6)
+			pl.game.add_item(&"janome", 3)
+			for slot in m2.layout.buildings:
+				var t = pl.game.lot_type(slot.id)
+				if t != null and String(t.id) == "umbrella":
+					p.open_store(m2, slot, 0)
+					break
+		"craft_table":  # (D529: the craft table's new goods)
+			pl.switch_to(&"farm")
+			var f = pl.places[&"farm"]
+			for slot in f.layout.buildings:
+				if String(slot.id) == "craft_table":
+					p.open_workshop(f, slot)
 		"business":  # (the upgrade bubble of a place built in the market: its name, not its uid)
 			pl.switch_to(&"market")
 			var m = pl.places[&"market"]

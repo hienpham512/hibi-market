@@ -1038,6 +1038,9 @@ msgstr "Xây dựng khu chợ"
 msgid "Buildings"
 msgstr "Công trình"
 
+msgid "Bull's-eye umbrella"
+msgstr "Ô mắt rắn"
+
 msgid "Burns wood slowly into charcoal."
 msgstr "Đốt gỗ chậm rãi thành than."
 
@@ -1617,6 +1620,9 @@ msgstr "Quán dango"
 msgid "Dark cedar boards"
 msgstr "Ván tuyết tùng sẫm"
 
+msgid "Daruma doll"
+msgstr "Búp bê daruma"
+
 msgid "Daruma shelf"
 msgstr "Kệ daruma"
 
@@ -1838,6 +1844,9 @@ msgstr "Trứng"
 
 msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
 msgstr "Bà Chiyo thanh lịch chỉ đến khi trời mưa. Bà bảo dưới những chiếc ô, tiếng chợ nghe dịu dàng hơn."
+
+msgid "Ema plaque"
+msgstr "Thẻ ema"
 
 msgid "Emi"
 msgstr "Emi"
@@ -2255,6 +2264,9 @@ msgstr "Tìm thấy: %s!"
 
 msgid "Four order takers at most."
 msgstr "Tối đa bốn người nhận đơn."
+
+msgid "Fox mask"
+msgstr "Mặt nạ cáo"
 
 msgid "Fox shrine"
 msgstr "Đền cáo"
@@ -2817,6 +2829,9 @@ msgstr "Thuốc nhuộm cẩm tú cầu"
 msgid "Hydrangeas"
 msgstr "Cẩm tú cầu"
 
+msgid "Hyottoko mask"
+msgstr "Mặt nạ hyottoko"
+
 msgid "Hōjicha"
 msgstr "Trà hōjicha"
 
@@ -3128,6 +3143,9 @@ msgstr "Kinzo, thương nhân bảy bến cảng đây! Nghe nói khu chợ này
 
 msgid "Kitchen"
 msgstr "Bếp"
+
+msgid "Kite"
+msgstr "Diều"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
@@ -4134,6 +4152,12 @@ msgstr "Rễ già"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Ông thợ đậu phụ già, dậy trước bình minh."
 
+msgid "Omamori charm"
+msgstr "Bùa omamori"
+
+msgid "Omikuji slip"
+msgstr "Quẻ omikuji"
+
 msgid "On"
 msgstr "Bật"
 
@@ -4299,8 +4323,14 @@ msgstr "Bố khỏe lại rồi! Bố muốn tự mình cảm ơn. Mai hai bố 
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "Hôm nay bố ngồi dậy được rồi! Bố hỏi củ cải ngon ấy ở đâu ra."
 
+msgid "Paper lantern"
+msgstr "Đèn lồng giấy"
+
 msgid "Paper lantern stand"
 msgstr "Đèn lồng giấy có giá"
+
+msgid "Paper umbrella"
+msgstr "Ô giấy"
 
 msgid "Part of the old town"
 msgstr "Một phần của phố cũ"
@@ -4365,8 +4395,8 @@ msgstr "Chọn một đồ trang trí từ danh mục."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Nhấc một món lên trước (bấm vào), rồi Cất."
 
-msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
-msgstr "Chọn thứ có nhãn Điểm tham quan: đền Inari, nhà tắm, quán trọ hay đình nghỉ (Dịch vụ), miếu nhỏ, tượng jizō, giếng hay ao cá chép (Trang trí), hoặc sạp bùa, bói, mặt nạ hay vớt cá vàng."
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
+msgstr "Chọn thứ có nhãn Điểm tham quan: đền Inari, nhà tắm, quán trọ hay đình nghỉ (Dịch vụ), hoặc miếu nhỏ, tượng jizō, giếng hay ao cá chép (Trang trí)."
 
 msgid "Pick the fruit"
 msgstr "Hái quả"
@@ -4767,6 +4797,9 @@ msgstr "Bọ hung tê giác"
 msgid "Rice"
 msgstr "Lúa gạo"
 
+msgid "Rice bowl"
+msgstr "Bát cơm"
+
 msgid "Rice chest"
 msgstr "Thùng gạo"
 
@@ -4859,6 +4892,9 @@ msgstr "Đường đen Ryukyu"
 
 msgid "Sacred grove"
 msgstr "Rừng thiêng"
+
+msgid "Sake"
+msgstr "Rượu sake"
 
 msgid "Sake shop"
 msgstr "Tiệm rượu sake"
@@ -5607,6 +5643,9 @@ msgstr "Ghế trà"
 msgid "Tea bush"
 msgstr "Cây chè"
 
+msgid "Tea cup"
+msgstr "Chén trà"
+
 msgid "Tea garden"
 msgstr "Vườn trà"
 
@@ -6210,6 +6249,9 @@ msgstr "Hai trăm đơn hàng"
 msgid "Tōrō"
 msgstr "Tōrō"
 
+msgid "Uchiwa fan"
+msgstr "Quạt uchiwa"
+
 msgid "Udon"
 msgstr "Udon"
 
@@ -6227,6 +6269,9 @@ msgstr "Cây mơ ume"
 
 msgid "Umeboshi"
 msgstr "Umeboshi"
+
+msgid "Umeshu"
+msgstr "Rượu mơ"
 
 msgid "Uncommon"
 msgstr "Hiếm gặp"
@@ -6473,6 +6518,9 @@ msgstr "Cây liễu"
 
 msgid "Wind"
 msgstr "Gió"
+
+msgid "Wind chime"
+msgstr "Chuông gió"
 
 msgid "Wind chime stand"
 msgstr "Giá chuông gió"
@@ -6723,6 +6771,9 @@ msgstr "ở quầy"
 msgid "back in %s"
 msgstr "quay lại sau %s"
 
+msgid "charms"
+msgstr "bùa"
+
 msgid "circle the mouse to pet"
 msgstr "di chuột vòng tròn để vuốt ve"
 
@@ -6731,6 +6782,12 @@ msgstr "mỗi cái"
 
 msgid "each keeps the line waiting %d s longer"
 msgstr "mỗi chỗ giúp hàng chờ thêm %d giây"
+
+msgid "fans"
+msgstr "quạt"
+
+msgid "fans and kites"
+msgstr "quạt và diều"
 
 msgid "farm goods"
 msgstr "hàng nông trại"
@@ -6744,8 +6801,20 @@ msgstr "người mua đồ ăn sẽ ngồi xuống ăn"
 msgid "for you to use"
 msgstr "để bạn dùng"
 
+msgid "fortune"
+msgstr "quẻ bói"
+
+msgid "fortunes"
+msgstr "vật may mắn"
+
 msgid "found %s ago"
 msgstr "nhặt được %s trước"
+
+msgid "glass goods"
+msgstr "đồ thủy tinh"
+
+msgid "goldfish"
+msgstr "cá vàng"
 
 msgid "goods"
 msgstr "hàng hóa"
@@ -6768,11 +6837,17 @@ msgstr "đang xếp hàng"
 msgid "just now"
 msgstr "vừa xong"
 
+msgid "lanterns"
+msgstr "đèn lồng"
+
 msgid "leaves in %s"
 msgstr "rời cảng sau %s"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
+
+msgid "masks"
+msgstr "mặt nạ"
 
 msgid "no seller yet"
 msgstr "chưa có người bán"
@@ -6786,8 +6861,14 @@ msgstr "trên kệ %d  ·  trong kho %d"
 msgid "owned ×%d"
 msgstr "đang có ×%d"
 
+msgid "pottery"
+msgstr "đồ gốm"
+
 msgid "returned, thanked"
 msgstr "đã trả, được cảm ơn"
+
+msgid "sake"
+msgstr "rượu sake"
 
 msgid "seeds"
 msgstr "(hạt giống)"
@@ -6830,6 +6911,12 @@ msgstr "đậu phụ"
 
 msgid "tofu goods"
 msgstr "món đậu phụ"
+
+msgid "umbrella"
+msgstr "ô"
+
+msgid "umbrellas"
+msgstr "ô"
 
 msgid "vegetable"
 msgstr "rau"

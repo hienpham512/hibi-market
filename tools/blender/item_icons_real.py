@@ -5026,6 +5026,304 @@ ALL.update({"jam": jam3, "marmalade": marmalade3, "honey": honey3, "honeycomb": 
             "blueberry": blueberry3, "kiku": kiku3, "ajisai": ajisai3})
 
 
+# --- D529 (the owner: "the attraction stalls should sell goods"): the umbrella, charm, fortune, mask, goldfish, lantern,
+# pottery, sake and fan stalls' goods, made the realistic way (real parts, every surface patterned) ----------------------
+
+def _umbrella(name, canopy, band, seed, janome=False):
+    """A Japanese umbrella standing half open on its tip: a ribbed oiled-paper canopy, bamboo ribs under it, a lacquered
+    bamboo handle; a janome a dark canopy with a white ring (the snake's eye)."""
+    rnd = _plant_start(seed)
+    ribs = 24
+    for i in range(ribs):  # (the canopy: a cone of panels between the ribs, each its own shade)
+        a0 = i * math.tau / ribs
+        a1 = (i + 1) * math.tau / ribs
+        ring_c = band if (janome and 0.5 < 0.5) else canopy
+        pts = []
+        for r_, z_ in ((0.0, 0.34), (0.15, 0.28), (0.2, 0.24)):
+            pts.append(((r_ * math.cos(a0), r_ * math.sin(a0), z_), (r_ * math.cos(a1), r_ * math.sin(a1), z_)))
+        for j in range(2):
+            col = canopy if not janome or j == 0 else band
+            shade = rnd.uniform(0.92, 1.04)
+            me = bpy.data.meshes.new(f"Panel{i}_{j}")
+            v = [pts[j][0], pts[j][1], pts[j + 1][1], pts[j + 1][0]]
+            me.from_pydata(v, [], [[0, 1, 2, 3]])
+            o = bpy.data.objects.new(f"Panel{i}_{j}", me)
+            bpy.context.scene.collection.objects.link(o)
+            o.modifiers.new("T", "SOLIDIFY").thickness = 0.003
+            me.materials.append(M())
+            pat(o, "fibre")
+            P(o, tuple(Vector(col) * shade))
+        rod(f"Rib{i}", (0.0, 0.0, 0.2), (0.19 * math.cos(a0), 0.19 * math.sin(a0), 0.24), 0.0018, rgb(190, 150, 96), wood=True)
+    pat(cyl("Cap", 0.022, 0.02, (0, 0, 0.345), rgb(60, 40, 30)), "glaze")
+    rod("Shaft", (0.0, 0.0, 0.0), (0.0, 0.0, 0.34), 0.006, rgb(176, 130, 80), wood=True)
+    pat(cyl("Grip", 0.009, 0.06, (0, 0, 0.03), rgb(80, 40, 30)), "grain", axis="z")
+    rod("Tie", (0.0, 0.0, 0.09), (0.0, 0.0, 0.1), 0.01, rgb(200, 60, 50))
+    _plant_finish(name)
+
+
+def wagasa3():
+    _umbrella("wagasa", rgb(214, 72, 58), rgb(214, 72, 58), 1501)
+
+
+def janome3():
+    _umbrella("janome", rgb(46, 56, 110), rgb(236, 232, 220), 1502, janome=True)
+
+
+def omamori3():
+    """An omamori: a small brocade pouch, red with a gold woven pattern and the shrine's characters, tied at its top
+    with a looped cord ending in tassels."""
+    rnd = _plant_start(1503)
+    pat(box("Pouch", (0.11, 0.025, 0.15), (0, 0, 0.08), rgb(196, 40, 52), bevel=0.012), "fibre")
+    pat(box("Panel", (0.07, 0.004, 0.09), (0, -0.014, 0.075), rgb(222, 184, 90), bevel=0.003), "fibre")
+    for k_ in range(4):
+        box(f"Stroke{k_}", (0.035 - k_ * 0.004, 0.002, 0.006), (0, -0.017, 0.1 - k_ * 0.016), rgb(120, 30, 30), bevel=0.001)
+    _tube("Cord", [(-0.03, 0, 0.16), (-0.02, 0, 0.2), (0.0, 0, 0.215), (0.02, 0, 0.2), (0.03, 0, 0.16)], [0.004] * 5, rgb(236, 220, 200), ring=8, cap=False)
+    for sx in (-1, 1):
+        _tube(f"Knot{sx}", [(sx * 0.02, -0.01, 0.16), (sx * 0.03, -0.02, 0.11)], [0.005, 0.003], rgb(236, 220, 200), ring=8)
+    _plant_finish("omamori")
+
+
+def ema3():
+    """An ema: a pentagonal wooden plaque with a red cord through its top, a painted horse on it and a wish brushed in
+    ink below."""
+    rnd = _plant_start(1504)
+    blade("Plaque", [(-0.1, 0.0), (0.1, 0.0), (0.1, 0.12), (0.0, 0.17), (-0.1, 0.12)], 0.012, rgb(214, 172, 116), loc=(0, 0, 0.0), kind="grain")
+    blade("Horse", [(-0.04, 0.06), (0.03, 0.06), (0.05, 0.09), (0.035, 0.11), (-0.02, 0.1), (-0.05, 0.08)], 0.002, rgb(120, 50, 40), loc=(0, -0.008, 0.0), kind="mottle")
+    for k_ in range(3):
+        box(f"Ink{k_}", (0.004, 0.002, 0.03), (0.06 - k_ * 0.012, -0.008, 0.035), rgb(30, 26, 24), bevel=0.0)
+    _tube("Cord", [(-0.012, 0, 0.15), (0.0, -0.002, 0.2), (0.012, 0, 0.15)], [0.003] * 3, rgb(200, 40, 40), ring=8, cap=False)
+    _plant_finish("ema")
+
+
+def omikuji3():
+    """Omikuji: a hexagonal wooden fortune box with its little hole, and three paper slips folded and knotted beside
+    it, one open showing printed lines."""
+    rnd = _plant_start(1505)
+    pat(cyl("Box", 0.05, 0.16, (-0.05, 0, 0.08), rgb(170, 120, 70), verts=6), "grain", axis="z")
+    pat(cyl("Top", 0.052, 0.012, (-0.05, 0, 0.165), rgb(120, 80, 50), verts=6), "grain", axis="z")
+    cyl("Hole", 0.008, 0.004, (-0.05, 0, 0.172), rgb(30, 20, 16), verts=12)
+    for i in range(2):
+        pat(box(f"Slip{i}", (0.014, 0.008, 0.09), (0.05 + i * 0.03, 0.02 * i, 0.045), rgb(244, 240, 226), bevel=0.002, rot=(0, 0.15 * (1 - 2 * i), 0)), "fibre")
+        box(f"Knot{i}", (0.022, 0.012, 0.014), (0.05 + i * 0.03, 0.02 * i, 0.06), rgb(236, 230, 214), bevel=0.004)
+    pat(box("Open", (0.1, 0.004, 0.06), (0.06, -0.06, 0.006), rgb(246, 242, 230), bevel=0.001, rot=(1.45, 0, 0.2)), "fibre")
+    for k_ in range(5):
+        box(f"Line{k_}", (0.06, 0.002, 0.003), (0.06, -0.06 + k_ * 0.01, 0.012), rgb(60, 50, 50) if k_ else rgb(180, 30, 30), bevel=0.0, rot=(0, 0, 0.2))
+    _plant_finish("omikuji")
+
+
+def daruma3():
+    """A daruma: a round red papier-mâché doll, a pale face with bold brows and a moustache, one eye painted in, gold
+    characters on its belly."""
+    rnd = _plant_start(1506)
+    ball("Body", 0.1, (0, 0, 0.1), rgb(206, 34, 34), sc=(1.0, 0.95, 1.05))
+    pat(cp.PARTS[-1][0], "glaze", rim=0.2, rimc=(0.9, 0.5, 0.4))
+    ball("Face", 0.055, (0, -0.07, 0.12), rgb(246, 236, 220), sc=(1.0, 0.45, 0.9))
+    for sx in (-1, 1):
+        ball(f"Eye{sx}", 0.016, (sx * 0.022, -0.094, 0.13), rgb(250, 250, 250), sc=(1, 0.4, 1))
+        _tube(f"Brow{sx}", [(sx * 0.008, -0.095, 0.155), (sx * 0.035, -0.09, 0.16)], [0.004, 0.003], rgb(20, 20, 20), ring=6)
+        _tube(f"Moustache{sx}", [(sx * 0.004, -0.098, 0.104), (sx * 0.03, -0.092, 0.098)], [0.004, 0.002], rgb(20, 20, 20), ring=6)
+    ball("Pupil", 0.009, (-0.022, -0.1, 0.13), rgb(20, 20, 20), sc=(1, 0.4, 1))
+    for k_ in range(2):
+        box(f"Gold{k_}", (0.03, 0.004, 0.012), (0.0, -0.098, 0.055 - k_ * 0.02), rgb(230, 190, 80), bevel=0.002)
+    _plant_finish("daruma")
+
+
+def _mask(name, base, seed, fox=True):
+    """A festival mask on its cord: a curved face (a lathed shell turned to face out), painted features."""
+    rnd = _plant_start(seed)
+    shell = lath("Shell", [(0.0, 0.0), (0.06, 0.004), (0.09, 0.03), (0.095, 0.06)], (0, 0, 0.1), base, verts=40)
+    shell.rotation_euler = (math.pi / 2, 0, 0)
+    pat(shell, "glaze", rim=0.2, rimc=(0.9, 0.85, 0.8))
+    if fox:
+        for sx in (-1, 1):
+            blade(f"Ear{sx}", [(-0.02, 0.0), (0.02, 0.0), (0.0, 0.06)], 0.01, base, loc=(sx * 0.055, -0.03, 0.17), rot=(0, sx * 0.3, 0), kind="glaze")
+            blade(f"Inner{sx}", [(-0.01, 0.0), (0.01, 0.0), (0.0, 0.035)], 0.004, rgb(210, 50, 50), loc=(sx * 0.055, -0.037, 0.175), rot=(0, sx * 0.3, 0), kind="mottle")
+            _tube(f"Eye{sx}", [(sx * 0.018, -0.096, 0.115), (sx * 0.05, -0.09, 0.13)], [0.004, 0.002], rgb(200, 30, 30), ring=6)
+        ball("Snout", 0.03, (0, -0.1, 0.085), base, sc=(0.8, 1.0, 0.7))
+        ball("Nose", 0.009, (0, -0.128, 0.09), rgb(30, 24, 24))
+        for k_ in range(3):
+            _tube(f"Whisker{k_}", [(0.0, -0.11, 0.07 + k_ * 0.006), (0.05, -0.1, 0.064 + k_ * 0.01)], [0.0015] * 2, rgb(200, 30, 30), ring=5)
+    else:  # (hyottoko: puffed cheeks, a pursed mouth to one side, round eyes)
+        for sx in (-1, 1):
+            ball(f"Cheek{sx}", 0.03, (sx * 0.04, -0.085, 0.085), base, sc=(1, 0.6, 1))
+            ball(f"Eye{sx}", 0.011, (sx * 0.026, -0.097, 0.13), rgb(250, 250, 250), sc=(1, 0.4, 1))
+            ball(f"Pupil{sx}", 0.005, (sx * 0.026 + 0.004, -0.101, 0.13), rgb(20, 20, 20))
+            _tube(f"Brow{sx}", [(sx * 0.012, -0.096, 0.155), (sx * 0.04, -0.09, 0.15)], [0.003, 0.002], rgb(30, 26, 24), ring=6)
+        lath("Mouth", [(0.0, 0.0), (0.014, 0.0), (0.012, 0.022), (0.006, 0.03)], (0.02, -0.105, 0.07), base, verts=20).rotation_euler = (math.pi / 2, 0, 0.3)
+        ball("Lip", 0.006, (0.026, -0.135, 0.072), rgb(200, 80, 70))
+    _tube("Cord", [(-0.09, -0.04, 0.1), (-0.06, 0.02, 0.2), (0.0, 0.04, 0.24), (0.06, 0.02, 0.2), (0.09, -0.04, 0.1)], [0.003] * 5, rgb(200, 40, 40), ring=6, cap=False)
+    _plant_finish(name)
+
+
+def kitsune_mask3():
+    _mask("kitsune_mask", rgb(246, 242, 234), 1507, fox=True)
+
+
+def hyottoko_mask3():
+    _mask("hyottoko_mask", rgb(236, 196, 160), 1508, fox=False)
+
+
+def kingyo_bowl3():
+    """A goldfish bowl: an indigo-glazed pottery bowl of clear water, two red goldfish with long fanned tails, a sprig
+    of water weed and moss on its rim."""
+    rnd = _plant_start(1509)
+    pat(lath("Bowl", [(0.0, 0.0), (0.07, 0.0), (0.13, 0.05), (0.15, 0.1), (0.145, 0.11)], (0, 0, 0), rgb(60, 80, 140), verts=56), "glaze",
+        rim=0.4, rimc=(0.9, 0.9, 0.95))
+    pat(cyl("Water", 0.14, 0.006, (0, 0, 0.095), rgb(120, 180, 210), verts=48), "mottle", amp=0.08)
+    for i, (x, y, yaw) in enumerate(((-0.04, 0.02, 0.4), (0.05, -0.03, 2.6))):
+        ball(f"Fish{i}", 0.022, (x, y, 0.1), rgb(232, 90, 40), sc=(1.6, 0.8, 0.7))
+        cp.PARTS[-1][0].rotation_euler = (0, 0, yaw)
+        tail = (x - math.cos(yaw) * 0.045, y - math.sin(yaw) * 0.045, 0.1)
+        blade(f"Tail{i}", [(0.0, 0.0), (-0.03, -0.018), (-0.035, 0.0), (-0.03, 0.018)], 0.002, rgb(240, 120, 70), loc=tail, rot=(math.pi / 2, 0, yaw), kind="mottle")
+    for k_ in range(3):
+        leaf(f"Weed{k_}", (0.08, 0.06, 0.1), k_ * 0.8, 1.1, 0.06, 0.012, rgb(70, 130, 70))
+    pat(ball("Moss", 0.03, (-0.1, 0.08, 0.11), rgb(80, 120, 60), sc=(1.2, 1.0, 0.4)), "mottle", amp=0.2)
+    _plant_finish("kingyo_bowl")
+
+
+def furin3():
+    """A wind chime: a small cast-iron bell hanging by a cord, its clapper, and a long paper strip under it painted
+    with a goldfish, curling a little in the breeze."""
+    rnd = _plant_start(1510)
+    pat(lath("Bell", [(0.0, 0.0), (0.045, 0.0), (0.04, 0.03), (0.03, 0.055), (0.012, 0.065), (0.0, 0.066)], (0, 0, 0.2), rgb(60, 58, 56), verts=40),
+        "metal")
+    ball("Knob", 0.008, (0, 0, 0.27), rgb(70, 66, 60))
+    _tube("Cord", [(0.0, 0, 0.27), (0.0, 0, 0.32)], [0.002] * 2, rgb(220, 200, 170), ring=6, cap=False)
+    _tube("Line", [(0.0, 0, 0.2), (0.0, 0.0, 0.12)], [0.0015] * 2, rgb(220, 200, 170), ring=6, cap=False)
+    ball("Clapper", 0.008, (0, 0, 0.205), rgb(200, 170, 90))
+    pat(box("Strip", (0.05, 0.003, 0.11), (0.0, 0.0, 0.065), rgb(244, 238, 222), bevel=0.001, rot=(0.15, 0, 0)), "fibre")
+    ball("FishPaint", 0.012, (0.0, -0.006, 0.07), rgb(230, 80, 50), sc=(1.4, 0.2, 0.8))
+    _plant_finish("furin")
+
+
+def chochin_lantern3():
+    """A paper lantern (chōchin): a ribbed red paper body, black lacquered rings top and bottom, a big character
+    brushed on it, a carrying hook."""
+    rnd = _plant_start(1511)
+    pat(lath("Body", [(0.0, 0.0), (0.06, 0.0), (0.095, 0.05), (0.1, 0.11), (0.09, 0.17), (0.06, 0.21), (0.0, 0.21)], (0, 0, 0.03),
+             rgb(212, 60, 44), verts=48), "fibre")
+    for k_ in range(9):
+        r_ = 0.06 + 0.04 * math.sin(math.pi * (k_ + 0.5) / 9.0)
+        cyl(f"Rib{k_}", r_ + 0.002, 0.003, (0, 0, 0.04 + k_ * 0.022), rgb(170, 40, 30), verts=40)
+    for z_ in (0.025, 0.245):
+        pat(cyl(f"Ring{z_}", 0.066, 0.02, (0, 0, z_), rgb(24, 20, 20), verts=40), "glaze")
+    for k_ in range(3):
+        box(f"Char{k_}", (0.004, 0.004, 0.06 - k_ * 0.012), (-0.02 + k_ * 0.02, -0.098, 0.14), rgb(24, 20, 20), bevel=0.001)
+    _tube("Hook", [(0.0, 0, 0.255), (0.0, 0, 0.29), (0.02, 0, 0.31)], [0.003] * 3, rgb(150, 110, 70), ring=6)
+    _plant_finish("chochin_lantern")
+
+
+def andon_lamp3():
+    """An andon: a square wooden frame with paper panels glowing warm, a small dish of oil and a wick inside, a
+    carrying handle on top, short legs."""
+    rnd = _plant_start(1512)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            rod(f"Post{sx}{sy}", (sx * 0.06, sy * 0.06, 0.0), (sx * 0.06, sy * 0.06, 0.24), 0.006, rgb(120, 80, 50), wood=True)
+    for z_ in (0.03, 0.235):
+        for sx in (-1, 1):
+            rod(f"BarX{z_}{sx}", (-0.06, sx * 0.06, z_), (0.06, sx * 0.06, z_), 0.005, rgb(120, 80, 50), wood=True)
+            rod(f"BarY{z_}{sx}", (sx * 0.06, -0.06, z_), (sx * 0.06, 0.06, z_), 0.005, rgb(120, 80, 50), wood=True)
+    pat(box("Paper", (0.115, 0.115, 0.19), (0, 0, 0.13), rgb(250, 232, 190), bevel=0.002), "fibre")
+    for k_ in range(3):
+        box(f"Lath{k_}", (0.118, 0.003, 0.004), (0, -0.058, 0.08 + k_ * 0.05), rgb(130, 90, 56), bevel=0.0)
+    rod("Handle", (-0.06, 0.0, 0.24), (0.06, 0.0, 0.3), 0.005, rgb(120, 80, 50), wood=True)
+    _plant_finish("andon_lamp")
+
+
+def yunomi3():
+    """A yunomi tea cup: a tall hand-thrown stoneware cup, ash glaze running over warm clay, its throwing rings showing,
+    a little green tea inside."""
+    rnd = _plant_start(1513)
+    # (hollow: up the outside, over the lip, down the inside to its floor)
+    pat(lath("Cup", [(0.0, 0.0), (0.036, 0.0), (0.042, 0.01), (0.046, 0.07), (0.048, 0.11), (0.043, 0.112), (0.038, 0.07), (0.034, 0.016), (0.0, 0.016)],
+             (0, 0, 0), rgb(150, 116, 88), verts=48), "glaze", rim=0.6, rimc=(0.8, 0.76, 0.64))
+    pat(cyl("Tea", 0.04, 0.004, (0, 0, 0.09), rgb(140, 160, 70), verts=32), "mottle", amp=0.1)
+    pat(lath("Saucer", [(0.0, 0.0), (0.07, 0.0), (0.075, 0.008), (0.0, 0.006)], (0.0, 0.0, -0.006), rgb(110, 80, 56), verts=40), "grain", axis="x")
+    _plant_finish("yunomi")
+
+
+def donburi3():
+    """A donburi rice bowl: a deep porcelain bowl with an indigo wave pattern on white, a lid beside it, chopsticks
+    resting across."""
+    rnd = _plant_start(1514)
+    pat(lath("Bowl", [(0.0, 0.0), (0.045, 0.0), (0.05, 0.012), (0.1, 0.07), (0.11, 0.1), (0.104, 0.102)], (0, 0, 0), rgb(240, 238, 230), verts=56),
+        "glaze", rim=0.3, rimc=(0.3, 0.4, 0.7))
+    for k_ in range(10):
+        a = k_ * math.tau / 10
+        _tube(f"Wave{k_}", [(math.cos(a) * 0.092, math.sin(a) * 0.092, 0.06), (math.cos(a + 0.3) * 0.098, math.sin(a + 0.3) * 0.098, 0.075)],
+              [0.004, 0.003], rgb(50, 70, 140), ring=6)
+    pat(lath("Lid", [(0.0, 0.03), (0.09, 0.0), (0.1, 0.004), (0.02, 0.04), (0.0, 0.042)], (0.13, 0.06, 0.0), rgb(240, 238, 230), verts=48), "glaze")
+    for sx in (-1, 1):
+        rod(f"Chop{sx}", (-0.12, sx * 0.01, 0.105), (0.12, sx * 0.012, 0.11), 0.004, rgb(120, 50, 40), wood=True)
+    _plant_finish("donburi")
+
+
+def sake_bottle3():
+    """Sake: a tokkuri flask of white glazed stoneware with an indigo brushed band, and two small ochoko cups."""
+    rnd = _plant_start(1515)
+    pat(lath("Tokkuri", [(0.0, 0.0), (0.05, 0.0), (0.065, 0.04), (0.06, 0.1), (0.025, 0.15), (0.018, 0.19), (0.026, 0.2), (0.02, 0.205)],
+             (0, 0, 0), rgb(240, 236, 226), verts=48), "glaze", rim=0.3, rimc=(0.6, 0.6, 0.7))
+    cyl("Band", 0.0615, 0.018, (0, 0, 0.07), rgb(50, 70, 140), verts=48)
+    for i, x in enumerate((0.1, 0.06)):
+        pat(lath(f"Cup{i}", [(0.0, 0.0), (0.016, 0.0), (0.028, 0.03), (0.025, 0.032)], (x, -0.07 + i * 0.03, 0), rgb(240, 236, 226), verts=32),
+            "glaze")
+        cyl(f"Sake{i}", 0.024, 0.003, (x, -0.07 + i * 0.03, 0.026), rgb(236, 230, 200), verts=24)
+    _plant_finish("sake_bottle")
+
+
+def umeshu3():
+    """Umeshu: a squat glass jar of amber plum wine with round green-gold ume floating in it, a cork lid and a paper
+    label."""
+    rnd = _plant_start(1516)
+    pat(lath("Jar", [(0.0, 0.0), (0.075, 0.0), (0.085, 0.03), (0.085, 0.13), (0.05, 0.16), (0.045, 0.17)], (0, 0, 0), rgb(214, 150, 60), verts=48),
+        "glaze", rim=0.5, rimc=(1.0, 0.9, 0.6))
+    for i in range(7):
+        a = rnd.uniform(0, math.tau)
+        ball(f"Ume{i}", 0.02, (math.cos(a) * 0.05, math.sin(a) * 0.05, 0.04 + i * 0.013), rgb(200, 170, 60), bump=0.05, seed=i)
+    pat(cyl("Cork", 0.046, 0.03, (0, 0, 0.18), rgb(180, 140, 90)), "pores")
+    pat(box("Label", (0.06, 0.004, 0.05), (0, -0.087, 0.08), rgb(244, 236, 214), bevel=0.001), "fibre")
+    box("Ink", (0.004, 0.002, 0.03), (0, -0.09, 0.08), rgb(40, 30, 30), bevel=0.0)
+    _plant_finish("umeshu")
+
+
+def uchiwa3():
+    """An uchiwa: a round paper fan on fine bamboo ribs spreading from its split bamboo handle, painted with a blue
+    wave and a red sun."""
+    rnd = _plant_start(1517)
+    pts = [(math.cos(a) * 0.11, 0.14 + math.sin(a) * 0.1) for a in [i * math.tau / 40 for i in range(40)]]
+    blade("Leaf", pts, 0.004, rgb(232, 236, 244), loc=(0, 0, 0.02), kind="fibre")
+    for k_ in range(13):
+        a = math.pi * (0.05 + 0.9 * k_ / 12)
+        rod(f"Rib{k_}", (0.0, 0.002, 0.08), (math.cos(a) * 0.105, 0.002, 0.16 + math.sin(a) * 0.08), 0.0012, rgb(200, 170, 120), wood=True)
+    blade("Wave", [(-0.1, 0.12), (0.1, 0.12), (0.1, 0.16), (0.05, 0.14), (0.0, 0.17), (-0.05, 0.14), (-0.1, 0.16)], 0.002, rgb(50, 90, 170),
+          loc=(0, -0.004, 0.02), kind="mottle")
+    ball("Sun", 0.022, (0.04, -0.005, 0.24), rgb(214, 50, 40), sc=(1, 0.15, 1))
+    rod("Handle", (0.0, 0.0, 0.0), (0.0, 0.0, 0.09), 0.007, rgb(186, 150, 100), wood=True)
+    _plant_finish("uchiwa")
+
+
+def kite3():
+    """A kite: a rectangular paper kite on a bamboo cross frame, painted with a bold warrior's face in red and black,
+    a long tail of paper streamers and its string."""
+    rnd = _plant_start(1518)
+    pat(box("Paper", (0.18, 0.004, 0.24), (0, 0, 0.18), rgb(244, 232, 210), bevel=0.002, rot=(0.1, 0, 0)), "fibre")
+    for a, b in (((-0.09, -0.006, 0.06), (0.09, -0.006, 0.3)), ((0.09, -0.006, 0.06), (-0.09, -0.006, 0.3))):
+        rod(f"Spar{a[0]}", a, b, 0.003, rgb(200, 170, 110), wood=True)
+    ball("Face", 0.06, (0, -0.01, 0.19), rgb(214, 60, 44), sc=(1, 0.1, 1.1))
+    for sx in (-1, 1):
+        _tube(f"Brow{sx}", [(sx * 0.01, -0.016, 0.22), (sx * 0.05, -0.016, 0.24)], [0.005, 0.003], rgb(20, 20, 20), ring=6)
+        ball(f"Eye{sx}", 0.01, (sx * 0.025, -0.017, 0.2), rgb(250, 240, 220), sc=(1.2, 0.2, 0.8))
+    _tube("Tail", [(0.0, 0.0, 0.06), (0.03, -0.01, 0.0), (-0.02, -0.01, -0.05)], [0.004, 0.003, 0.002], rgb(214, 60, 44), ring=6)
+    _plant_finish("kite")
+
+
+ALL.update({"wagasa": wagasa3, "janome": janome3, "omamori": omamori3, "ema": ema3, "omikuji": omikuji3, "daruma": daruma3,
+            "kitsune_mask": kitsune_mask3, "hyottoko_mask": hyottoko_mask3, "kingyo_bowl": kingyo_bowl3, "furin": furin3,
+            "chochin_lantern": chochin_lantern3, "andon_lamp": andon_lamp3, "yunomi": yunomi3, "donburi": donburi3,
+            "sake_bottle": sake_bottle3, "umeshu": umeshu3, "uchiwa": uchiwa3, "kite": kite3})
+
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):

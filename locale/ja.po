@@ -1038,6 +1038,9 @@ msgstr "市場を建てる"
 msgid "Buildings"
 msgstr "建物"
 
+msgid "Bull's-eye umbrella"
+msgstr "蛇の目傘"
+
 msgid "Burns wood slowly into charcoal."
 msgstr "木をゆっくり焼いて炭にします。"
 
@@ -1617,6 +1620,9 @@ msgstr "団子茶屋"
 msgid "Dark cedar boards"
 msgstr "濃い杉板"
 
+msgid "Daruma doll"
+msgstr "だるま"
+
 msgid "Daruma shelf"
 msgstr "だるま棚"
 
@@ -1838,6 +1844,9 @@ msgstr "卵"
 
 msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
 msgstr "上品な千代は雨の日にしか来ません。傘の下だと市の音がやさしく聞こえるのだそうです。"
+
+msgid "Ema plaque"
+msgstr "絵馬"
 
 msgid "Emi"
 msgstr "恵美"
@@ -2255,6 +2264,9 @@ msgstr "%sを見つけた！"
 
 msgid "Four order takers at most."
 msgstr "注文取りは4人までです。"
+
+msgid "Fox mask"
+msgstr "狐面"
 
 msgid "Fox shrine"
 msgstr "狐の社"
@@ -2817,6 +2829,9 @@ msgstr "アジサイ染料"
 msgid "Hydrangeas"
 msgstr "アジサイ"
 
+msgid "Hyottoko mask"
+msgstr "ひょっとこ面"
+
 msgid "Hōjicha"
 msgstr "ほうじ茶"
 
@@ -3128,6 +3143,9 @@ msgstr "七つの港の商人、金蔵だ！この市が目を覚ましたと聞
 
 msgid "Kitchen"
 msgstr "台所"
+
+msgid "Kite"
+msgstr "凧"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
@@ -4134,6 +4152,12 @@ msgstr "古い根"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "毎日夜明け前に起きる豆腐職人。"
 
+msgid "Omamori charm"
+msgstr "お守り"
+
+msgid "Omikuji slip"
+msgstr "おみくじ"
+
 msgid "On"
 msgstr "オン"
 
@@ -4299,8 +4323,14 @@ msgstr "パパ、元気になったよ！自分でお礼を言いたいって。
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "今日パパが起き上がったの！おいしい大根はどこのかって聞いてたよ。"
 
+msgid "Paper lantern"
+msgstr "提灯"
+
 msgid "Paper lantern stand"
 msgstr "提灯スタンド"
+
+msgid "Paper umbrella"
+msgstr "和傘"
 
 msgid "Part of the old town"
 msgstr "古い町の一部です"
@@ -4365,8 +4395,8 @@ msgstr "カタログから飾りを選びます。"
 msgid "Pick a piece up first (click it), then Store."
 msgstr "まず物を持ち上げて（クリック）、それからしまいます。"
 
-msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
-msgstr "「名所」のついたものを選びます：稲荷神社・銭湯・宿・休憩所（サービス）、小さな祠・お地蔵さま・井戸・鯉の池（飾り）、お守り・おみくじ・お面・金魚すくいの屋台。"
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
+msgstr "「名所」のついたものを選びます：稲荷神社・銭湯・宿・休憩所（サービス）、または小さな祠・お地蔵さま・井戸・鯉の池（飾り）。"
 
 msgid "Pick the fruit"
 msgstr "実を摘む"
@@ -4767,6 +4797,9 @@ msgstr "カブトムシ"
 msgid "Rice"
 msgstr "米"
 
+msgid "Rice bowl"
+msgstr "どんぶり"
+
 msgid "Rice chest"
 msgstr "米びつ"
 
@@ -4859,6 +4892,9 @@ msgstr "琉球の黒糖"
 
 msgid "Sacred grove"
 msgstr "鎮守の森"
+
+msgid "Sake"
+msgstr "酒"
 
 msgid "Sake shop"
 msgstr "酒屋"
@@ -5607,6 +5643,9 @@ msgstr "茶屋の縁台"
 msgid "Tea bush"
 msgstr "茶の木"
 
+msgid "Tea cup"
+msgstr "湯のみ"
+
 msgid "Tea garden"
 msgstr "茶庭"
 
@@ -6210,6 +6249,9 @@ msgstr "注文二百件"
 msgid "Tōrō"
 msgstr "灯籠"
 
+msgid "Uchiwa fan"
+msgstr "うちわ"
+
 msgid "Udon"
 msgstr "うどん"
 
@@ -6227,6 +6269,9 @@ msgstr "梅の木"
 
 msgid "Umeboshi"
 msgstr "梅干し"
+
+msgid "Umeshu"
+msgstr "梅酒"
 
 msgid "Uncommon"
 msgstr "稀"
@@ -6473,6 +6518,9 @@ msgstr "柳"
 
 msgid "Wind"
 msgstr "風"
+
+msgid "Wind chime"
+msgstr "風鈴"
 
 msgid "Wind chime stand"
 msgstr "風鈴スタンド"
@@ -6723,6 +6771,9 @@ msgstr "カウンターで"
 msgid "back in %s"
 msgstr "あと%sで帰港"
 
+msgid "charms"
+msgstr "お守り"
+
 msgid "circle the mouse to pet"
 msgstr "マウスをくるくるでなでる"
 
@@ -6731,6 +6782,12 @@ msgstr "ずつ"
 
 msgid "each keeps the line waiting %d s longer"
 msgstr "1席ごとに列が%d秒長く待ってくれます"
+
+msgid "fans"
+msgstr "うちわ"
+
+msgid "fans and kites"
+msgstr "うちわと凧"
 
 msgid "farm goods"
 msgstr "農場の品"
@@ -6744,8 +6801,20 @@ msgstr "食べ物を買った人は座って食べます"
 msgid "for you to use"
 msgstr "自分で使う"
 
+msgid "fortune"
+msgstr "おみくじ"
+
+msgid "fortunes"
+msgstr "縁起物"
+
 msgid "found %s ago"
 msgstr "%s前に拾った"
+
+msgid "glass goods"
+msgstr "ガラス物"
+
+msgid "goldfish"
+msgstr "金魚"
 
 msgid "goods"
 msgstr "品物"
@@ -6768,11 +6837,17 @@ msgstr "並んでいる"
 msgid "just now"
 msgstr "たった今"
 
+msgid "lanterns"
+msgstr "提灯"
+
 msgid "leaves in %s"
 msgstr "あと%sで出航"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
+
+msgid "masks"
+msgstr "お面"
 
 msgid "no seller yet"
 msgstr "まだ売り子なし"
@@ -6786,8 +6861,14 @@ msgstr "棚に %d  ·  倉庫に %d"
 msgid "owned ×%d"
 msgstr "持ち物 ×%d"
 
+msgid "pottery"
+msgstr "焼き物"
+
 msgid "returned, thanked"
 msgstr "返却・お礼を言われた"
+
+msgid "sake"
+msgstr "酒"
 
 msgid "seeds"
 msgstr "の種"
@@ -6830,6 +6911,12 @@ msgstr "豆腐"
 
 msgid "tofu goods"
 msgstr "豆腐の品"
+
+msgid "umbrella"
+msgstr "傘"
+
+msgid "umbrellas"
+msgstr "傘"
 
 msgid "vegetable"
 msgstr "野菜"

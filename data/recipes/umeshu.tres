@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"umeshu"
+workshop = &"pickle_house"
+inputs = {"ume": 4, "sake_bottle": 1}
+output = &"umeshu"
+seconds = 480
+unlock_level = 7
+output_count = 1

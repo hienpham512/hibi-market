@@ -6,11 +6,11 @@
 script = ExtResource("1_t")
 id = &"goldfish"
 display_name = "Goldfish scooping"
-kind = 2
+kind = 0
 levels = PackedStringArray("res://assets/models/world/stall_goldfish_lv1.glb", "res://assets/models/world/stall_goldfish_lv2.glb", "res://assets/models/world/stall_goldfish_lv3.glb")
 cost = 220
 unlock_level = 3
-sells = &""
+sells = &"goldfish"
 residents = 0
 appeal = 4
 keeper = &""

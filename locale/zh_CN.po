@@ -1038,6 +1038,9 @@ msgstr "建造集市"
 msgid "Buildings"
 msgstr "建筑"
 
+msgid "Bull's-eye umbrella"
+msgstr "蛇目伞"
+
 msgid "Burns wood slowly into charcoal."
 msgstr "把木头慢慢烧成木炭。"
 
@@ -1617,6 +1620,9 @@ msgstr "团子茶屋"
 msgid "Dark cedar boards"
 msgstr "深色杉木板"
 
+msgid "Daruma doll"
+msgstr "达摩不倒翁"
+
 msgid "Daruma shelf"
 msgstr "达摩架"
 
@@ -1838,6 +1844,9 @@ msgstr "鸡蛋"
 
 msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
 msgstr "优雅的千代只在下雨天来。她说在伞下，集市的声音听起来更温柔。"
+
+msgid "Ema plaque"
+msgstr "绘马"
 
 msgid "Emi"
 msgstr "惠美"
@@ -2255,6 +2264,9 @@ msgstr "找到了：%s！"
 
 msgid "Four order takers at most."
 msgstr "接单员最多4人。"
+
+msgid "Fox mask"
+msgstr "狐狸面具"
 
 msgid "Fox shrine"
 msgstr "狐狸神社"
@@ -2817,6 +2829,9 @@ msgstr "绣球花染料"
 msgid "Hydrangeas"
 msgstr "绣球花"
 
+msgid "Hyottoko mask"
+msgstr "火男面具"
+
 msgid "Hōjicha"
 msgstr "焙茶"
 
@@ -3128,6 +3143,9 @@ msgstr "七港商人金藏是也！听说这个市集苏醒了。"
 
 msgid "Kitchen"
 msgstr "厨房"
+
+msgid "Kite"
+msgstr "风筝"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
@@ -4134,6 +4152,12 @@ msgstr "老根"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "每天天亮前就起床的老豆腐师傅。"
 
+msgid "Omamori charm"
+msgstr "御守"
+
+msgid "Omikuji slip"
+msgstr "神签"
+
 msgid "On"
 msgstr "开"
 
@@ -4299,8 +4323,14 @@ msgstr "爸爸好了！他想亲自谢谢你。我们明天一起来。"
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "今天爸爸坐起来了！他问好吃的萝卜是哪来的。"
 
+msgid "Paper lantern"
+msgstr "纸灯笼"
+
 msgid "Paper lantern stand"
 msgstr "灯笼架"
+
+msgid "Paper umbrella"
+msgstr "纸伞"
 
 msgid "Part of the old town"
 msgstr "旧城镇的一部分"
@@ -4365,8 +4395,8 @@ msgstr "从目录中选一件装饰。"
 msgid "Pick a piece up first (click it), then Store."
 msgstr "先拿起一件（点击它），再收起。"
 
-msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
-msgstr "选择带“名胜”标签的：稻荷神社、澡堂、旅馆、休息亭（服务），小神社、地藏、水井、锦鲤池（装饰），或护身符、签、面具、捞金鱼摊。"
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
+msgstr "选择带“名胜”标签的：稻荷神社、澡堂、旅馆、休息亭（服务），或小神社、地藏、水井、锦鲤池（装饰）。"
 
 msgid "Pick the fruit"
 msgstr "摘果实"
@@ -4767,6 +4797,9 @@ msgstr "独角仙"
 msgid "Rice"
 msgstr "稻米"
 
+msgid "Rice bowl"
+msgstr "大碗"
+
 msgid "Rice chest"
 msgstr "米柜"
 
@@ -4859,6 +4892,9 @@ msgstr "琉球黑糖"
 
 msgid "Sacred grove"
 msgstr "神圣树林"
+
+msgid "Sake"
+msgstr "清酒"
 
 msgid "Sake shop"
 msgstr "酒铺"
@@ -5607,6 +5643,9 @@ msgstr "茶座长椅"
 msgid "Tea bush"
 msgstr "茶树"
 
+msgid "Tea cup"
+msgstr "茶杯"
+
 msgid "Tea garden"
 msgstr "茶庭"
 
@@ -6210,6 +6249,9 @@ msgstr "两百个订单"
 msgid "Tōrō"
 msgstr "石灯笼"
 
+msgid "Uchiwa fan"
+msgstr "团扇"
+
 msgid "Udon"
 msgstr "乌冬面"
 
@@ -6227,6 +6269,9 @@ msgstr "梅树"
 
 msgid "Umeboshi"
 msgstr "梅干"
+
+msgid "Umeshu"
+msgstr "梅酒"
 
 msgid "Uncommon"
 msgstr "少见"
@@ -6473,6 +6518,9 @@ msgstr "柳树"
 
 msgid "Wind"
 msgstr "风"
+
+msgid "Wind chime"
+msgstr "风铃"
 
 msgid "Wind chime stand"
 msgstr "风铃架"
@@ -6723,6 +6771,9 @@ msgstr "在柜台"
 msgid "back in %s"
 msgstr "%s后返航"
 
+msgid "charms"
+msgstr "御守"
+
 msgid "circle the mouse to pet"
 msgstr "用鼠标画圈抚摸"
 
@@ -6731,6 +6782,12 @@ msgstr "每个"
 
 msgid "each keeps the line waiting %d s longer"
 msgstr "每个座位让排队多等%d秒"
+
+msgid "fans"
+msgstr "扇子"
+
+msgid "fans and kites"
+msgstr "扇子和风筝"
 
 msgid "farm goods"
 msgstr "农场物品"
@@ -6744,8 +6801,20 @@ msgstr "买吃的客人会坐下来吃"
 msgid "for you to use"
 msgstr "供你使用"
 
+msgid "fortune"
+msgstr "神签"
+
+msgid "fortunes"
+msgstr "吉祥物"
+
 msgid "found %s ago"
 msgstr "%s前捡到"
+
+msgid "glass goods"
+msgstr "玻璃制品"
+
+msgid "goldfish"
+msgstr "金鱼"
 
 msgid "goods"
 msgstr "物品"
@@ -6768,11 +6837,17 @@ msgstr "排队中"
 msgid "just now"
 msgstr "刚刚"
 
+msgid "lanterns"
+msgstr "灯笼"
+
 msgid "leaves in %s"
 msgstr "%s后起航"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"
+
+msgid "masks"
+msgstr "面具"
 
 msgid "no seller yet"
 msgstr "还没有店员"
@@ -6786,8 +6861,14 @@ msgstr "货架上 %d  ·  库存 %d"
 msgid "owned ×%d"
 msgstr "已有 ×%d"
 
+msgid "pottery"
+msgstr "陶器"
+
 msgid "returned, thanked"
 msgstr "已归还，已致谢"
+
+msgid "sake"
+msgstr "清酒"
 
 msgid "seeds"
 msgstr "种子"
@@ -6830,6 +6911,12 @@ msgstr "豆腐"
 
 msgid "tofu goods"
 msgstr "豆腐制品"
+
+msgid "umbrella"
+msgstr "伞"
+
+msgid "umbrellas"
+msgstr "伞"
 
 msgid "vegetable"
 msgstr "蔬菜"

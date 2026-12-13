@@ -37,23 +37,23 @@ B = [
     ("okonomiyaki", "Okonomiyaki stall", "SHOP", lv("stall_yakitori", 3), 260, 5, "okonomiyaki", 0, 3, "", "", 0),
     ("tempura", "Tempura stall", "SHOP", lv("stall_oden", 3), 300, 6, "tempura", 0, 4, "", "", 0),
     ("kakigori", "Kakigōri stand", "SHOP", lv("stall_goldfish", 3), 160, 3, "kakigori", 0, 3, "", "", 0),
-    ("goldfish", "Goldfish scooping", "ATTRACTION", lv("stall_goldfish", 3), 220, 3, "", 0, 4, "", "", 0),
+    ("goldfish", "Goldfish scooping", "SHOP", lv("stall_goldfish", 3), 220, 3, "goldfish", 0, 4, "", "", 0),
     ("flowers", "Flower stall", "ATTRACTION", lv("stall_flowers", 3), 180, 3, "", 0, 4, "", "", 0),
-    ("masks", "Mask stall", "ATTRACTION", lv("stall_masks", 3), 240, 4, "", 0, 4, "", "", 0),
-    ("umbrella", "Umbrella shop", "ATTRACTION", lv("store_umbrella", 3), 240, 4, "", 0, 3, "s08_kiku", "", 0),
+    ("masks", "Mask stall", "SHOP", lv("stall_masks", 3), 240, 4, "masks", 0, 4, "", "", 0),
+    ("umbrella", "Umbrella shop", "SHOP", lv("store_umbrella", 3), 240, 4, "umbrella", 0, 3, "s08_kiku", "", 0),
     ("noodle", "Noodle shop", "SHOP", lv("town_noodle_shop", 3), 300, 4, "noodle", 0, 4, "s05_ryo", "", 0),
     ("fishmonger", "Fishmonger", "SHOP", lv("store_fishmonger", 3), 220, 3, "fish", 0, 3, "s06_masa", "", 0),  # (sells the waters' catch: D92)
     # polish-02 #34: the goods the trader ship brings from other lands (the wholesaler's warehouse, by the port)
     ("imported_goods", "Import shop", "SHOP", ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 10, "imported", 0, 4, "", "", 0),
     ("sushi", "Sushi stall", "SHOP", lv("stall_sushi", 3), 320, 5, "fish", 0, 4, "", "", 0),
-    ("fans_kites", "Fans and kites", "ATTRACTION", lv("stall_fans_kites", 3), 300, 5, "", 0, 4, "", "", 0),
-    ("lantern_shop", "Lantern shop", "ATTRACTION", lv("store_lantern", 3), 340, 6, "", 0, 6, "s10_sanzo", "", 0),
-    ("sake", "Sake shop", "ATTRACTION", lv("stall_sake", 3), 360, 6, "", 0, 4, "", "", 0),
+    ("fans_kites", "Fans and kites", "SHOP", lv("stall_fans_kites", 3), 300, 5, "fans", 0, 4, "", "", 0),
+    ("lantern_shop", "Lantern shop", "SHOP", lv("store_lantern", 3), 340, 6, "lanterns", 0, 6, "s10_sanzo", "", 0),
+    ("sake", "Sake shop", "SHOP", lv("stall_sake", 3), 360, 6, "sake", 0, 4, "", "", 0),
     ("izakaya", "Izakaya", "ATTRACTION", lv("town_izakaya", 3), 420, 7, "", 0, 5, "", "", 0),
-    ("pottery", "Pottery stall", "ATTRACTION", lv("stall_pottery", 3), 380, 7, "", 0, 4, "", "", 0),
-    ("charm_shop", "Charm shop", "ATTRACTION", lv("store_charm", 3), 420, 8, "", 0, 6, "s09_toshi", "", 0),
+    ("pottery", "Pottery stall", "SHOP", lv("stall_pottery", 3), 380, 7, "pottery", 0, 4, "", "", 0),
+    ("charm_shop", "Charm shop", "SHOP", lv("store_charm", 3), 420, 8, "charms", 0, 6, "s09_toshi", "", 0),
     ("sento", "Bathhouse", "ATTRACTION", [W + "town_sento.glb"], 500, 8, "", 0, 8, "", "", 1),
-    ("fortune", "Fortune booth", "ATTRACTION", lv("stall_fortune", 3), 500, 9, "", 0, 7, "", "", 0),
+    ("fortune", "Fortune booth", "SHOP", lv("stall_fortune", 3), 500, 9, "fortune", 0, 7, "", "", 0),
 ]
 
 

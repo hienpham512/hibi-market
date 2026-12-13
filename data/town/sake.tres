@@ -6,11 +6,11 @@
 script = ExtResource("1_t")
 id = &"sake"
 display_name = "Sake shop"
-kind = 2
+kind = 0
 levels = PackedStringArray("res://assets/models/world/stall_sake_lv1.glb", "res://assets/models/world/stall_sake_lv2.glb", "res://assets/models/world/stall_sake_lv3.glb")
 cost = 360
 unlock_level = 6
-sells = &""
+sells = &"sake"
 residents = 0
 appeal = 4
 keeper = &""

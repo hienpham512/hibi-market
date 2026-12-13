@@ -42,6 +42,25 @@ SEASON = {"bamboo_shoot": "spring", "sakura_leaf": "spring", "edamame": "summer"
           "watermelon": "summer", "chestnut": "autumn", "matsutake": "autumn", "napa_cabbage": "winter", "yuzu": "winter"}
 RARE = {"golden_rice", "black_soybean", "white_strawberry", "purple_carrot", "ancient_tea"}
 PRODUCTS = [
+    # D529 (the owner: "the attraction stalls should sell goods"): two goods each, made on the farm
+    ("wagasa", "Paper umbrella", 310, (0.86, 0.32, 0.26), 4, "umbrella"),
+    ("janome", "Bull's-eye umbrella", 720, (0.20, 0.26, 0.48), 5, "umbrella"),
+    ("omamori", "Omamori charm", 300, (0.82, 0.18, 0.24), 3, "charms"),
+    ("ema", "Ema plaque", 110, (0.80, 0.64, 0.42), 3, "charms"),
+    ("omikuji", "Omikuji slip", 95, (0.96, 0.94, 0.86), 2, "fortune"),
+    ("daruma", "Daruma doll", 190, (0.84, 0.14, 0.14), 4, "fortune"),
+    ("kitsune_mask", "Fox mask", 140, (0.98, 0.96, 0.92), 4, "masks"),
+    ("hyottoko_mask", "Hyottoko mask", 120, (0.92, 0.74, 0.56), 4, "masks"),
+    ("kingyo_bowl", "Goldfish bowl", 300, (0.70, 0.86, 0.94), 4, "goldfish"),
+    ("furin", "Wind chime", 160, (0.62, 0.82, 0.94), 3, "goldfish"),
+    ("chochin_lantern", "Paper lantern", 500, (0.90, 0.30, 0.20), 4, "lanterns"),
+    ("andon_lamp", "Andon lamp", 520, (0.96, 0.86, 0.62), 5, "lanterns"),
+    ("yunomi", "Tea cup", 90, (0.58, 0.50, 0.42), 3, "pottery"),
+    ("donburi", "Rice bowl", 130, (0.26, 0.36, 0.56), 4, "pottery"),
+    ("sake_bottle", "Sake", 160, (0.94, 0.94, 0.90), 4, "sake"),
+    ("umeshu", "Umeshu", 260, (0.86, 0.62, 0.26), 5, "sake"),
+    ("uchiwa", "Uchiwa fan", 290, (0.30, 0.46, 0.78), 3, "fans"),
+    ("kite", "Kite", 170, (0.90, 0.36, 0.22), 4, "fans"),
     ("mochi", "Mochi", 15, (0.98, 0.95, 0.90), 1, "sweets"),
     ("dango", "Dango", 70, (0.95, 0.75, 0.80), 3, "sweets"),
     ("green_tea", "Green tea", 38, (0.55, 0.72, 0.42), 2, "tea"),
@@ -210,6 +229,25 @@ TREE_KIND = {"ume": ("fruit_tree", "worms"), "persimmon": ("fruit_tree", "worms"
 # id, workshop, inputs, output, seconds, unlock[, stall]: a stall recipe (D253) has no workshop and names the town
 # building type that cooks it; it is cooked at that stall, straight onto its shelf
 RECIPES = [
+    # D529: the attraction stalls' goods
+    ("wagasa", "craft_table", {"bamboo": 2, "dyed_cloth": 1, "rope": 1}, "wagasa", 300, 4),
+    ("janome", "craft_table", {"bamboo": 3, "dyed_cloth": 2, "beeswax": 1}, "janome", 420, 6),
+    ("omamori", "craft_table", {"dyed_cloth": 1, "rope": 1}, "omamori", 180, 8),
+    ("ema", "craft_table", {"plank": 1, "dye": 1}, "ema", 150, 8),
+    ("omikuji", "craft_table", {"bamboo": 1, "dye": 1}, "omikuji", 90, 9),
+    ("daruma", "craft_table", {"wood": 2, "dye": 2}, "daruma", 300, 9),
+    ("kitsune_mask", "craft_table", {"wood": 2, "dye": 1}, "kitsune_mask", 240, 4),
+    ("hyottoko_mask", "craft_table", {"wood": 2, "dye": 1, "rope": 1}, "hyottoko_mask", 240, 5),
+    ("kingyo_bowl", "craft_table", {"donburi": 1, "carp": 1, "koke": 1}, "kingyo_bowl", 240, 8),
+    ("furin", "charcoal_kiln", {"iron_ore": 1, "rope": 1}, "furin", 180, 6),
+    ("chochin_lantern", "craft_table", {"bamboo": 2, "cloth": 1, "candle": 1}, "chochin_lantern", 300, 6),
+    ("andon_lamp", "craft_table", {"plank": 2, "cloth": 1, "candle": 1}, "andon_lamp", 360, 7),
+    ("yunomi", "charcoal_kiln", {"clay": 2}, "yunomi", 240, 7),
+    ("donburi", "charcoal_kiln", {"clay": 3, "dye": 1}, "donburi", 300, 7),
+    ("sake_bottle", "pickle_house", {"rice": 5}, "sake_bottle", 600, 6),
+    ("umeshu", "pickle_house", {"ume": 4, "sake_bottle": 1}, "umeshu", 480, 7),
+    ("uchiwa", "craft_table", {"bamboo": 1, "dyed_cloth": 1}, "uchiwa", 150, 5),
+    ("kite", "craft_table", {"bamboo": 2, "cloth": 1, "rope": 1}, "kite", 240, 5),
     ("mochi", "sweets_kitchen", {"rice": 3}, "mochi", 60, 1),
     ("green_tea", "tea_roaster", {"tea_leaves": 2}, "green_tea", 90, 2),
     ("matcha", "tea_roaster", {"tea_leaves": 4}, "matcha", 240, 4),
