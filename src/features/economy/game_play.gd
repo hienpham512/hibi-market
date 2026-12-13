@@ -195,7 +195,6 @@ func _board_marker(p: PlaceBase) -> void:
 			return
 
 
-var _auto_claiming: Dictionary = {}  # goal id -> true while its automatic claim is under way (polish-02 #9)
 
 
 func _show_goals() -> void:
@@ -206,11 +205,10 @@ func _show_goals() -> void:
 			continue
 		open += 1
 		var have: int = mini(game.goal_have(g), g.target)
-		if not game.goals_seen.has(String(g.id)):  # (polish-02 #9, #13: met already when it first shows: claimed at once)
+		if not game.goals_seen.has(String(g.id)):
+			# (D521, the owner: "a chapter task the player already did before it came stays in the list, for them to
+			# collect the reward": no claiming by itself any more; it shows done, with its Claim button)
 			game.goals_seen.append(String(g.id))
-			if have >= g.target and not _auto_claiming.has(String(g.id)) and not game.tutorial_active:
-				_auto_claiming[String(g.id)] = true
-				_claim(g)
 		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})

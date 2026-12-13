@@ -6657,3 +6657,8 @@ shrine, the bathhouse, the inn, the rest pavilion, a small shrine, a jizō, a we
 (`build_attraction` recorded) or standing already (GameState.built_now), along with the attraction stalls (charm,
 fortune, fans, goldfish, masks, lantern, pottery, sake, the izakaya). Every attraction's build card has a purple
 "Attraction" tag; the guide lists them by tab. Test test_sits_on.gd (a small shrine counts).
+
+## D521 — A chapter task done before it came stays in the list to be claimed (13 Dec 2026)
+The owner: "a chapter task the player already did before it came should stay in the list for the player to collect the
+reward". Polish-02 #9/#13 claimed such a task by itself when it first showed; now it shows done, with its Claim button,
+like any other (the chapter ends once every task is claimed).
