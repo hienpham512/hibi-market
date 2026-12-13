@@ -35,8 +35,13 @@ static func world_yard(model: Node3D, id: String) -> Rect2:
 	return r
 
 
+## D486 (the owner: "why does the fish pond have this fence? remove it"): the pond raises fish (a "pen" in the rules)
+## but has no yard: no fence.
+const NO_FENCE: Array[String] = ["fish_pond"]
+
+
 static func add_to(model: Node3D, id: String) -> void:
-	if model == null or model.get_node_or_null("PenFence") != null:
+	if model == null or model.get_node_or_null("PenFence") != null or NO_FENCE.has(id):
 		return
 	var scene := load(FENCE) as PackedScene
 	if scene == null:

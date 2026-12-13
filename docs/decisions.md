@@ -6301,3 +6301,7 @@ test_skill_unlearn.gd.
 The owner: "the resting text doesn't respect the game's rules: too big, and the same size when zoomed out". D476's tag
 is now a small word of the world (not fixed on screen): it shrinks with the distance like the plates, a little above
 them, in the body font, quieter. Shot hud_1600x900_rest.png.
+
+## D486 — No fence round the fish pond (13 Dec 2026)
+The owner: "why does the fish pond have these fences? remove it". The fish pond raises fish, so the rules count it a
+pen and it got polish-04 #16's pen fence; PenFence.NO_FENCE leaves it out (it has no yard).
