@@ -33,6 +33,9 @@ msgstr "棚に%d品、各%d個まで"
 msgid "%d h"
 msgstr "%d時間"
 
+msgid "%d hearts"
+msgstr "ハート%d"
+
 msgid "%d hired: see Hired."
 msgstr "%d人雇用中：「雇用中」を見てね。"
 
@@ -1959,6 +1962,12 @@ msgstr "動物に餌をあげた"
 msgid "Fed the animals fifty times"
 msgstr "動物にえさを五十回"
 
+msgid "Fed: brings gifts for %s"
+msgstr "ごはん済み：あと%sおみやげを持ってくる"
+
+msgid "Feed"
+msgstr "ごはん"
+
 msgid "Feed all"
 msgstr "全員にエサ"
 
@@ -2718,6 +2727,9 @@ msgstr "やり方"
 msgid "Hungry"
 msgstr "お腹ぺこぺこ"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "おなかぺこぺこ：ごはんをあげるとおみやげ"
+
 msgid "Hydrangea"
 msgstr "アジサイ"
 
@@ -2855,6 +2867,9 @@ msgstr "%sで戻ってきます。"
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "お金がかかります：市場で品物を売って稼ぎましょう。"
+
+msgid "It eats one crop from your storehouse."
+msgstr "倉庫の作物を1つ食べます。"
 
 msgid "It glows, and lights the room round it."
 msgstr "光って、まわりの部屋を照らします。"
@@ -4211,6 +4226,9 @@ msgstr "柿の木"
 
 msgid "Persimmons"
 msgstr "柿"
+
+msgid "Pet"
+msgstr "なでる"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "花びらが舞う：団子、いちご菓子、抹茶が高く売れます。"
@@ -5814,6 +5832,9 @@ msgstr "ヒント：日が暮れると妖怪が買い物に来ます。払いが
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "ヒント：Tabキーで畑と市場を行き来できます。"
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "ヒント：ペットの上でマウスをくるくる回すとなでられます。ごはんをもらったペットは、その日最初になでるとおみやげを持ってきます。"
+
 msgid "Tips"
 msgstr "チップ"
 
@@ -6479,6 +6500,9 @@ msgstr "カウンターで"
 
 msgid "back in %s"
 msgstr "あと%sで帰港"
+
+msgid "circle the mouse to pet"
+msgstr "マウスをくるくるでなでる"
 
 msgid "each"
 msgstr "ずつ"

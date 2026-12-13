@@ -33,6 +33,9 @@ msgstr "%d Waren im Regal, bis zu %d von jeder"
 msgid "%d h"
 msgstr "%d Std."
 
+msgid "%d hearts"
+msgstr "%d Herzen"
+
 msgid "%d hired: see Hired."
 msgstr "%d eingestellt: siehe Eingestellt."
 
@@ -1959,6 +1962,12 @@ msgstr "Tiere gefüttert"
 msgid "Fed the animals fifty times"
 msgstr "Die Tiere fünfzigmal gefüttert"
 
+msgid "Fed: brings gifts for %s"
+msgstr "Gefüttert: bringt %s lang Geschenke"
+
+msgid "Feed"
+msgstr "Füttern"
+
 msgid "Feed all"
 msgstr "Alle füttern"
 
@@ -2718,6 +2727,9 @@ msgstr "So geht's"
 msgid "Hungry"
 msgstr "Hungrig"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "Hungrig: füttern für Geschenke"
+
 msgid "Hydrangea"
 msgstr "Hortensie"
 
@@ -2855,6 +2867,9 @@ msgstr "Kommt in %s wieder."
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Es kostet Münzen: verkaufe Waren auf dem Markt, um sie zu verdienen."
+
+msgid "It eats one crop from your storehouse."
+msgstr "Es frisst eine Ernte aus deinem Lager."
 
 msgid "It glows, and lights the room round it."
 msgstr "Es leuchtet und erhellt den Raum ringsum."
@@ -4211,6 +4226,9 @@ msgstr "Kakibaum"
 
 msgid "Persimmons"
 msgstr "Kakis"
+
+msgid "Pet"
+msgstr "Streicheln"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Blütenblätter in der Luft: Dango, Erdbeersüßes und Matcha bringen mehr."
@@ -5814,6 +5832,9 @@ msgstr "Tipp: Nach der Dämmerung kaufen Geister ein. Sie zahlen gut und geben �
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Tipp: Mit Tab wechselst du zwischen Hof und Markt."
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "Tipp: Kreise mit der Maus über einem Haustier, um es zu streicheln. Kürzlich gefüttert, bringt das erste Streicheln des Tages ein Geschenk."
+
 msgid "Tips"
 msgstr "Trinkgeld"
 
@@ -6479,6 +6500,9 @@ msgstr "an der Theke"
 
 msgid "back in %s"
 msgstr "zurück in %s"
+
+msgid "circle the mouse to pet"
+msgstr "Maus kreisen zum Streicheln"
 
 msgid "each"
 msgstr "je Stück"

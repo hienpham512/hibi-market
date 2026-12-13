@@ -6575,3 +6575,14 @@ drops a material; caught, keep it on the farm as a pet or sell it". CatchRules (
   Sell · 40; ✕ is "later" (it waits among the catches).
 Test test_catch.gd (200 tries: caught, ran, got away; keep; sell). Probe tools/smoke/chase_shot.gd.
 Next: the pets on the farm (they roam, a card to feed and pet them, petting by circling the mouse, gifts).
+
+## D513 — Pets on the farm: they roam, a card to feed and pet them, petting by circling the mouse, gifts (13 Dec 2026)
+The owner: "kept, they are like pets running around the farm; a pet card: the player has to feed them, pet them; they
+bring materials randomly; hovering a pet and moving the mouse in a circle pets it, and it shows a happy emote". An
+animal kept from the woods or the mountain (D512) roams the farm's yard (FarmLife.refresh_pets: its own model, 1.8x,
+AnimalMotion). Hover: "Squirrel · circle the mouse to pet". Click: its card (its picture, hearts, fed or hungry, Feed
+· the crop the player has most of, Pet or "Resting · m:ss"). Circling the mouse one and a half turns over any pet (the
+cat and dog too) pets it: a heart floats up and it hops (after the rules said yes). Rules: `feed_pet` (one crop from
+the storehouse: fed now, a heart), `pet` for "wild_<n>" pets (a heart; every 30 min); fed within 6 h, the day's first
+pat brings 1–3 of wood, bamboo, stone, rope, yomogi or clay. Test: test_catch.gd (fed, petted, a gift, hungry: none).
+Probe tools/smoke/pet_shot.gd.

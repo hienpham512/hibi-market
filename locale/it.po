@@ -33,6 +33,9 @@ msgstr "%d prodotti sullo scaffale, fino a %d ciascuno"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d hearts"
+msgstr "%d cuori"
+
 msgid "%d hired: see Hired."
 msgstr "%d assunti: vedi Assunti."
 
@@ -1959,6 +1962,12 @@ msgstr "Animali nutriti"
 msgid "Fed the animals fifty times"
 msgstr "Nutrito gli animali cinquanta volte"
 
+msgid "Fed: brings gifts for %s"
+msgstr "Nutrito: porta regali per %s"
+
+msgid "Feed"
+msgstr "Nutri"
+
 msgid "Feed all"
 msgstr "Nutri tutti"
 
@@ -2718,6 +2727,9 @@ msgstr "Come fare"
 msgid "Hungry"
 msgstr "Affamato"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "Affamato: nutrilo per avere regali"
+
 msgid "Hydrangea"
 msgstr "Ortensia"
 
@@ -2855,6 +2867,9 @@ msgstr "Torna tra %s."
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Costa monete: vendi prodotti al mercato per guadagnarle."
+
+msgid "It eats one crop from your storehouse."
+msgstr "Mangia un raccolto del tuo magazzino."
 
 msgid "It glows, and lights the room round it."
 msgstr "Brilla e illumina la stanza intorno."
@@ -4211,6 +4226,9 @@ msgstr "Albero di cachi"
 
 msgid "Persimmons"
 msgstr "Cachi"
+
+msgid "Pet"
+msgstr "Accarezza"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Petali nell'aria: dango, dolci alla fragola e matcha si vendono di più."
@@ -5814,6 +5832,9 @@ msgstr "Suggerimento: gli spiriti fanno acquisti dopo il tramonto. Pagano bene e
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Suggerimento: Tab passa dalla fattoria al mercato."
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "Consiglio: muovi il mouse in cerchio su un animale per accarezzarlo. Se ha mangiato da poco, la prima carezza del giorno porta un regalo."
+
 msgid "Tips"
 msgstr "Mance"
 
@@ -6479,6 +6500,9 @@ msgstr "al banco"
 
 msgid "back in %s"
 msgstr "torna tra %s"
+
+msgid "circle the mouse to pet"
+msgstr "fai cerchi per accarezzare"
 
 msgid "each"
 msgstr "l'uno"

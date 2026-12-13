@@ -1178,6 +1178,7 @@ func _update_hover(delta: float) -> void:
 	if _hover_node != null and not is_instance_valid(_hover_node):  # (rebuilt by an upgrade: it is gone)
 		_hover_node = null
 	var p: PlaceBase = place()
+	_circle_pet(p)  # (D513: circling the mouse over a pet pets it)
 	var target: Node3D = _hover_target(p, _mouse) if p != null else null
 	if target == _hover_node:
 		return
@@ -1204,6 +1205,12 @@ func _hover_words(p: PlaceBase, target: Node3D) -> String:
 		var piece: PlacePiece = p.layout.pieces[p.piece_nodes.find(target)]
 		if piece.model != null and piece.model.resource_path.ends_with("farm_farmhouse.glb"):
 			return tr("Farmhouse: look inside")
+	if p is FarmBase and (p as FarmBase).life != null:  # (D513: a pet: its name, and how to pet it)
+		var pets: Dictionary = _pet_nodes(p as FarmBase)
+		for k: Variant in pets:
+			if pets[k] == target:
+				var who: String = _pet_name(String(k)) if String(k).begins_with("wild_") else (tr("The cat") if String(k) == "a04_cat" else tr("The dog"))
+				return "%s · %s" % [who, tr("circle the mouse to pet")]
 	var gather_find: ForestFindData = _find_at(p, target)
 	if gather_find != null:  # (D511: what it is and the tool it takes)
 		return "%s · %s" % [tr(gather_find.display_name), _tool_name(gather_find)]
@@ -1427,7 +1434,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		match String(near.kind):
 			"pet":
 				hud.bubble.close()
-				_pet(farm_here, String(near.id))
+				if String(near.id).begins_with("wild_"):  # (D513: a kept animal: its card)
+					open_pet(farm_here, String(near.id))
+				else:
+					_pet(farm_here, String(near.id))
 			"helper":  # (polish-02 #30: a hired helper's card)
 				hud.bubble.close()
 				open_helper_info(String(near.id))
@@ -2493,7 +2503,8 @@ func _animal_spot(p: PlaceBase, id: String, index: int) -> Vector3:
 ## The farm's cat or dog petted: hearts float up; the day's first pat brings a gift.
 func _pet(farm: FarmBase, id: String) -> void:
 	var c: MarketCharacter = farm.life.pet_node(id)
-	var at: Vector3 = c.position if c != null else Vector3.ZERO
+	var wild_node: Node3D = farm.life.wild.get(id) as Node3D
+	var at: Vector3 = c.position if c != null else (wild_node.position if wild_node != null else Vector3.ZERO)
 	var r: BackendResult = await ask(&"pet", {"pet": id})
 	if not r.accepted:
 		if r.error == &"too_soon":
@@ -2503,13 +2514,145 @@ func _pet(farm: FarmBase, id: String) -> void:
 	if c != null:
 		c.play_action(&"wave")
 	farm.float_text(at + Vector3(0, 0.9, 0), "♥ %d" % int(r.data.hearts), Color("ff9db0"))
+	if wild_node != null:  # (D513: a happy hop and a heart over it)
+		_happy(farm, wild_node)
 	if r.data.has("gift"):
 		var g: Dictionary = r.data.gift
 		var what: String = Money.t("%d銭") % int(g.count) if String(g.kind) == "coins" else "%s ×%d" % [_name_of(String(g.item)), int(g.count)]
-		hud.toast(tr("%s brought you a gift: %s") % [tr("The cat") if id == "a04_cat" else tr("The dog"), what])
+		var who: String = _pet_name(id) if wild_node != null else (tr("The cat") if id == "a04_cat" else tr("The dog"))
+		hud.toast(tr("%s brought you a gift: %s") % [who, what])
 		var cam: Camera3D = farm.get_viewport().get_camera_3d()
 		if cam != null:
 			hud.fly(String(g.item) if String(g.kind) != "seeds" else "seed_bag", cam.unproject_position(at), "coin" if String(g.kind) == "coins" else "storehouse", 2)
+
+
+# --- D513 (the owner: "a pet card: feed them, pet them; they bring materials randomly; hovering a pet and moving the
+# mouse in a circle pets it, and it shows a happy emote") ---------------------------------------------------------------
+
+func _pet_find(id: String) -> ForestFindData:
+	return _find_by_id(String((game.pets.get(id, {}) as Dictionary).get("kind", "")))
+
+
+func _pet_name(id: String) -> String:
+	var f: ForestFindData = _pet_find(id)
+	return tr(f.display_name) if f != null else id
+
+
+## The crop the player has most of (what a pet is fed), "" for none.
+func _pet_food() -> String:
+	var best: String = ""
+	for item: ItemData in game.items.values():
+		if item.kind == ItemData.Kind.CROP and game.count(item.id) > (game.count(StringName(best)) if not best.is_empty() else 0):
+			best = String(item.id)
+	return best
+
+
+func open_pet(farm: FarmBase, id: String) -> void:
+	var find: ForestFindData = _pet_find(id)
+	if find == null:
+		return
+	var w := CatalogWindow.new()
+	w.title = _pet_name(id)
+	w.tabs = [["heart", tr("Pet"), func(win: CatalogWindow) -> void: _fill_pet(win, farm, id)]]
+	open_window(w)
+
+
+func _fill_pet(w: CatalogWindow, farm: FarmBase, id: String) -> void:
+	var p: Dictionary = game.pets.get(id, {})
+	var find: ForestFindData = _pet_find(id)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 16)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(animal_icon(find))
+	pic.custom_minimum_size = Vector2(120, 120)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(pic)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(col)
+	col.add_child(Icons.amount("heart", tr("%d hearts") % int(p.get("hearts", 0)), 22.0, Color("ff9db0")))
+	var fed_left: int = int(p.get("fed", 0)) + MarketRules.PET_FED_FOR - game.now()
+	col.add_child(Icons.amount("clock", tr("Fed: brings gifts for %s") % _time_words(fed_left) if fed_left > 0 else tr("Hungry: feed it to get gifts"),
+		22.0, UiPanel.TEXT if fed_left > 0 else Color("ffb070")))
+	var pet_left: int = int(p.get("petted", 0)) + MarketRules.PET_EVERY - game.now()
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override(&"separation", 10)
+	col.add_child(buttons)
+	var food: String = _pet_food()
+	var feed: Button = UiStyle.button(tr("Feed") + ("  ·  " + Icons.name_of(food) if not food.is_empty() else ""), 11)
+	feed.disabled = food.is_empty()
+	feed.tooltip_text = tr("It eats one crop from your storehouse.")
+	feed.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"feed_pet", {"pet": id, "item": food})
+		if r.accepted:
+			_sound(&"pop")
+			var node: Node3D = farm.life.wild.get(id) as Node3D
+			if node != null:
+				_happy(farm, node)
+			_refresh_window())
+	buttons.add_child(feed)
+	var pat: Button = UiStyle.night_button(tr("Pet") if pet_left <= 0 else tr("Resting · %s") % _time(pet_left), 11)
+	pat.disabled = pet_left > 0
+	pat.pressed.connect(func() -> void:
+		await _pet(farm, id)
+		_refresh_window())
+	buttons.add_child(pat)
+	w.row(head)
+	w.note(tr("Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."))
+
+
+## A happy hop and a heart over a pet (after the rules said yes).
+func _happy(farm: FarmBase, node: Node3D) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	farm.float_text(node.position + Vector3(0, 1.6, 0), "♥", Color("ff7a9a"))
+	if UiMotion.is_reduced():
+		return
+	var y: float = node.position.y
+	var t := node.create_tween()
+	t.tween_property(node, ^"position:y", y + 0.5, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(node, ^"position:y", y, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+
+
+## D513: the mouse circling over a pet (a cat, the dog, a kept animal) pets it: the angle it turns round the pet on the
+## screen adds up; one and a half turns is a pat.
+var _circle_node: Node3D
+var _circle_last: float = 0.0
+var _circle_sum: float = 0.0
+var _circle_has: bool = false
+
+
+func _circle_pet(p: PlaceBase) -> void:
+	var farm := p as FarmBase
+	if farm == null or farm.life == null or _hover_node == null:
+		_circle_node = null
+		return
+	var id: String = ""
+	var nodes: Dictionary = _pet_nodes(farm)
+	for k: Variant in nodes:
+		if nodes[k] == _hover_node:
+			id = String(k)
+	if id.is_empty():
+		_circle_node = null
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var centre: Vector2 = cam.unproject_position(_hover_node.global_position + Vector3(0, 0.4, 0))
+	var a: float = (_mouse - centre).angle()
+	if _circle_node != _hover_node or not _circle_has:
+		_circle_node = _hover_node
+		_circle_last = a
+		_circle_sum = 0.0
+		_circle_has = true
+		return
+	_circle_sum += absf(wrapf(a - _circle_last, -PI, PI))
+	_circle_last = a
+	if _circle_sum >= TAU * 1.5:
+		_circle_sum = 0.0
+		_pet(farm, id)
 
 
 func _name_of(id: String) -> String:
@@ -6264,6 +6407,9 @@ func open_catch(find: ForestFindData) -> void:
 		if r.accepted:
 			_sound(&"chime")
 			hud.toast(tr("%s now lives on your farm.") % tr(find.display_name))
+			var farm := places.places.get(&"farm") as FarmBase
+			if farm != null and farm.life != null:
+				farm.life.refresh_pets()
 		else:
 			_show_drop(r)
 	card.on_sell = func() -> void:
@@ -11095,7 +11241,7 @@ func _id_under(nodes: Dictionary) -> String:
 
 
 func _pet_nodes(f: FarmBase) -> Dictionary:
-	var out: Dictionary = {}
+	var out: Dictionary = f.life.wild.duplicate()  # (D513: the kept animals too)
 	for c: Variant in f.life.rounds:
 		var ch := c as Node3D
 		if ch != null and is_instance_valid(ch) and MarketRules.PETS.has(String(ch.name)):

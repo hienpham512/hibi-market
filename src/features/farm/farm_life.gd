@@ -50,6 +50,7 @@ func _ready() -> void:
 		c.face_point = spots[start].face
 		c.play_action(spots[start].act)
 	BuildBudget.defer(refresh_animals)  # (D462: after the whole build while loading)
+	BuildBudget.defer(refresh_pets)
 	BuildBudget.defer(refresh_staff)
 
 
@@ -267,6 +268,55 @@ func pet_node(id: String) -> MarketCharacter:
 		if c is MarketCharacter and String((c as Node).name) == id:
 			return c as MarketCharacter
 	return null
+
+
+# --- D513 (the owner: "kept, they are like pets running around the farm"): the animals caught in the woods and on the
+# mountain and kept, roaming the yard, each its own model and motion.
+
+const PET_SCALE: float = 1.8
+const PET_ROAM: float = 5.0
+var wild: Dictionary = {}  # pet id ("wild_<n>") -> Node3D
+
+
+func refresh_pets() -> void:
+	if farm == null or farm.game == null:
+		return
+	for id: Variant in wild.keys():
+		if not farm.game.pets.has(String(id)):
+			(wild[id] as Node3D).queue_free()
+			wild.erase(id)
+	var spots: Array[Dictionary] = spots_for("yard")
+	for id: Variant in farm.game.pets:
+		if not String(id).begins_with("wild_") or wild.has(id):
+			continue
+		var kind: String = String((farm.game.pets[id] as Dictionary).get("kind", ""))
+		var model: String = ""
+		for f: ForestFindData in MarketRules.all_finds():
+			if String(f.id) == kind:
+				model = f.model
+		var scene := load(model) as PackedScene if not model.is_empty() else null
+		if scene == null:
+			continue
+		var holder := Node3D.new()
+		holder.name = String(id)
+		var body := scene.instantiate() as Node3D
+		holder.add_child(body)
+		holder.scale = Vector3.ONE * PET_SCALE
+		var at: Vector3 = (spots[rng.randi() % spots.size()].go as Vector3) if not spots.is_empty() else Vector3.ZERO
+		holder.position = at + Vector3(rng.randf_range(-2.0, 2.0), 0, rng.randf_range(-2.0, 2.0))
+		if farm.terrain != null:
+			holder.position.y = farm.terrain.height(holder.position.x, holder.position.z)
+		farm.add_child(holder)
+		ToonMaterials.apply(holder)
+		var motion := AnimalMotion.new()
+		motion.name = "AnimalMotion"
+		motion.setup(body)
+		motion.roam = PET_ROAM
+		motion.walk_speed = 0.6
+		var terrain: WorldTerrain = farm.terrain
+		motion.ground = func(x: float, z: float) -> float: return terrain.height(x, z) if terrain != null else 0.0
+		holder.add_child(motion)
+		wild[id] = holder
 
 
 ## A pen's animal (its index in the game's list), or null.

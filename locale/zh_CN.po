@@ -33,6 +33,9 @@ msgstr "货架上%d种商品，每种最多%d个"
 msgid "%d h"
 msgstr "%d小时"
 
+msgid "%d hearts"
+msgstr "%d颗心"
+
 msgid "%d hired: see Hired."
 msgstr "已雇用%d人：见“已雇用”。"
 
@@ -1959,6 +1962,12 @@ msgstr "喂了动物"
 msgid "Fed the animals fifty times"
 msgstr "喂动物五十次"
 
+msgid "Fed: brings gifts for %s"
+msgstr "已喂食：%s内会带礼物"
+
+msgid "Feed"
+msgstr "喂食"
+
 msgid "Feed all"
 msgstr "全部喂食"
 
@@ -2718,6 +2727,9 @@ msgstr "做法"
 msgid "Hungry"
 msgstr "饿了"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "饿了：喂它才会带礼物"
+
 msgid "Hydrangea"
 msgstr "绣球花"
 
@@ -2855,6 +2867,9 @@ msgstr "%s后回来。"
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "需要钱币：在市场卖货来赚取。"
+
+msgid "It eats one crop from your storehouse."
+msgstr "它会吃掉仓库里的一个作物。"
 
 msgid "It glows, and lights the room round it."
 msgstr "会发光，照亮周围的房间。"
@@ -4211,6 +4226,9 @@ msgstr "柿子树"
 
 msgid "Persimmons"
 msgstr "柿子"
+
+msgid "Pet"
+msgstr "抚摸"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "花瓣飘舞：团子、草莓点心和抹茶卖得更贵。"
@@ -5814,6 +5832,9 @@ msgstr "提示：黄昏后妖怪会来购物。他们出手大方，也更常给
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "提示：按 Tab 在农场和市场之间切换。"
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "提示：在宠物上方用鼠标画圈即可抚摸。最近喂过的宠物，每天第一次抚摸会带来礼物。"
+
 msgid "Tips"
 msgstr "小费"
 
@@ -6479,6 +6500,9 @@ msgstr "在柜台"
 
 msgid "back in %s"
 msgstr "%s后返航"
+
+msgid "circle the mouse to pet"
+msgstr "用鼠标画圈抚摸"
 
 msgid "each"
 msgstr "每个"

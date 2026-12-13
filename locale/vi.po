@@ -33,6 +33,9 @@ msgstr "%d mặt hàng trên kệ, tối đa %d mỗi loại"
 msgid "%d h"
 msgstr "%d giờ"
 
+msgid "%d hearts"
+msgstr "%d trái tim"
+
 msgid "%d hired: see Hired."
 msgstr "Đã thuê %d: xem Đã thuê."
 
@@ -1959,6 +1962,12 @@ msgstr "Đã cho vật nuôi ăn"
 msgid "Fed the animals fifty times"
 msgstr "Cho thú ăn năm mươi lần"
 
+msgid "Fed: brings gifts for %s"
+msgstr "Đã cho ăn: mang quà trong %s"
+
+msgid "Feed"
+msgstr "Cho ăn"
+
 msgid "Feed all"
 msgstr "Cho tất cả ăn"
 
@@ -2718,6 +2727,9 @@ msgstr "Cách làm"
 msgid "Hungry"
 msgstr "Đói"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "Đói rồi: cho ăn để nhận quà"
+
 msgid "Hydrangea"
 msgstr "Cẩm tú cầu"
 
@@ -2855,6 +2867,9 @@ msgstr "Quay lại sau %s."
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cần tiền: bán hàng ở chợ để kiếm."
+
+msgid "It eats one crop from your storehouse."
+msgstr "Nó ăn một nông sản trong kho."
 
 msgid "It glows, and lights the room round it."
 msgstr "Nó phát sáng và chiếu sáng căn phòng xung quanh."
@@ -4211,6 +4226,9 @@ msgstr "Cây hồng"
 
 msgid "Persimmons"
 msgstr "Hồng"
+
+msgid "Pet"
+msgstr "Vuốt ve"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Cánh hoa bay: dango, bánh dâu và matcha bán được giá hơn."
@@ -5814,6 +5832,9 @@ msgstr "Mẹo: Yêu quái đi chợ sau hoàng hôn. Họ trả hậu hĩnh và 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Mẹo: Phím Tab chuyển giữa nông trại và chợ."
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "Mẹo: di chuột thành vòng tròn trên thú cưng để vuốt ve. Nếu vừa được cho ăn, lần vuốt ve đầu tiên trong ngày sẽ mang quà."
+
 msgid "Tips"
 msgstr "Tiền boa"
 
@@ -6479,6 +6500,9 @@ msgstr "ở quầy"
 
 msgid "back in %s"
 msgstr "quay lại sau %s"
+
+msgid "circle the mouse to pet"
+msgstr "di chuột vòng tròn để vuốt ve"
 
 msgid "each"
 msgstr "mỗi cái"

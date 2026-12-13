@@ -33,6 +33,9 @@ msgstr "%d produits en rayon, jusqu'à %d de chaque"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d hearts"
+msgstr "%d cœurs"
+
 msgid "%d hired: see Hired."
 msgstr "%d embauché(s) : voir Embauchés."
 
@@ -1959,6 +1962,12 @@ msgstr "Animaux nourris"
 msgid "Fed the animals fifty times"
 msgstr "Nourri les animaux cinquante fois"
 
+msgid "Fed: brings gifts for %s"
+msgstr "Nourri : apporte des cadeaux pendant %s"
+
+msgid "Feed"
+msgstr "Nourrir"
+
 msgid "Feed all"
 msgstr "Tout nourrir"
 
@@ -2718,6 +2727,9 @@ msgstr "Comment faire"
 msgid "Hungry"
 msgstr "A faim"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "Affamé : nourrissez-le pour avoir des cadeaux"
+
 msgid "Hydrangea"
 msgstr "Hortensia"
 
@@ -2855,6 +2867,9 @@ msgstr "Il revient dans %s."
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cela coûte des pièces : vendez au marché pour en gagner."
+
+msgid "It eats one crop from your storehouse."
+msgstr "Il mange une récolte de votre entrepôt."
 
 msgid "It glows, and lights the room round it."
 msgstr "Il brille et éclaire la pièce autour."
@@ -4211,6 +4226,9 @@ msgstr "Plaqueminier"
 
 msgid "Persimmons"
 msgstr "Kakis"
+
+msgid "Pet"
+msgstr "Caresser"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Pétales au vent : dango, douceurs à la fraise et matcha se vendent plus cher."
@@ -5814,6 +5832,9 @@ msgstr "Astuce : les esprits font leurs achats après le crépuscule. Ils paient
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Astuce : Tab passe de la ferme au marché."
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "Astuce : faites des cercles avec la souris sur un animal pour le caresser. Nourri récemment, sa première caresse du jour apporte un cadeau."
+
 msgid "Tips"
 msgstr "Pourboires"
 
@@ -6479,6 +6500,9 @@ msgstr "au comptoir"
 
 msgid "back in %s"
 msgstr "retour dans %s"
+
+msgid "circle the mouse to pet"
+msgstr "faites des cercles pour caresser"
 
 msgid "each"
 msgstr "pièce"

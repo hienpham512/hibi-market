@@ -33,6 +33,9 @@ msgstr "선반에 상품 %d종, 각 최대 %d개"
 msgid "%d h"
 msgstr "%d시간"
 
+msgid "%d hearts"
+msgstr "하트 %d"
+
 msgid "%d hired: see Hired."
 msgstr "%d명 고용됨: '고용됨'을 보세요."
 
@@ -1959,6 +1962,12 @@ msgstr "동물에게 먹이를 줌"
 msgid "Fed the animals fifty times"
 msgstr "동물 먹이 오십 번"
 
+msgid "Fed: brings gifts for %s"
+msgstr "먹이 줌: %s 동안 선물을 가져와요"
+
+msgid "Feed"
+msgstr "먹이 주기"
+
 msgid "Feed all"
 msgstr "모두 먹이 주기"
 
@@ -2718,6 +2727,9 @@ msgstr "방법"
 msgid "Hungry"
 msgstr "배고파요"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "배고파요: 먹이를 주면 선물을 가져와요"
+
 msgid "Hydrangea"
 msgstr "수국"
 
@@ -2855,6 +2867,9 @@ msgstr "%s 후에 돌아와요."
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
+
+msgid "It eats one crop from your storehouse."
+msgstr "창고의 작물 하나를 먹어요."
 
 msgid "It glows, and lights the room round it."
 msgstr "빛나며 주변 방을 밝혀요."
@@ -4211,6 +4226,9 @@ msgstr "감나무"
 
 msgid "Persimmons"
 msgstr "감"
+
+msgid "Pet"
+msgstr "쓰다듬기"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "꽃잎이 날려요: 당고, 딸기 과자, 말차가 더 비싸게 팔려요."
@@ -5814,6 +5832,9 @@ msgstr "팁: 해가 지면 요괴들이 장을 보러 옵니다. 값을 후하�
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "팁: Tab 키로 농장과 시장을 오갈 수 있습니다."
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "팁: 반려동물 위에서 마우스를 빙글빙글 돌리면 쓰다듬어요. 최근에 먹이를 줬다면 그날 첫 쓰다듬기에 선물을 가져와요."
+
 msgid "Tips"
 msgstr "팁"
 
@@ -6479,6 +6500,9 @@ msgstr "계산대에서"
 
 msgid "back in %s"
 msgstr "%s 후 귀항"
+
+msgid "circle the mouse to pet"
+msgstr "마우스를 돌려 쓰다듬기"
 
 msgid "each"
 msgstr "개당"

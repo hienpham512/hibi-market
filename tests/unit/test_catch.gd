@@ -62,3 +62,23 @@ func test_chase_catch_keep_and_sell() -> void:
 	var sold: BackendResult = _ask(&"sell_catch", {"find": String(game.catches[0])})
 	assert_true(sold.accepted and game.coins == coins + int(sold.data.paid), "sold for coins")
 	game.free()
+
+
+## D513: a kept animal is fed a crop, petted for hearts, and, fed lately, its day's first pat brings a material.
+func test_pet_fed_petted_and_gifts() -> void:
+	_setup()
+	game.catches.append("wild_hare")
+	var kept: BackendResult = _ask(&"keep_catch", {"find": "wild_hare"})
+	var id: String = String(kept.data.pet)
+	assert_eq(_ask(&"feed_pet", {"pet": id, "item": "daikon"}).error, &"no_food", "nothing to feed it")
+	game.add_item(&"daikon", 2)
+	assert_true(_ask(&"feed_pet", {"pet": id, "item": "daikon"}).accepted, "fed a daikon")
+	assert_eq(game.count(&"daikon"), 1, "one eaten")
+	var pat: BackendResult = _ask(&"pet", {"pet": id})
+	assert_true(pat.accepted and int(pat.data.hearts) >= 2, "petted: a heart")
+	assert_true(pat.data.has("gift") and String(pat.data.gift.kind) == "item", "fed lately: a material")
+	assert_eq(_ask(&"pet", {"pet": id}).error, &"too_soon", "a rest between pats")
+	clock.time += 86400
+	var hungry: BackendResult = _ask(&"pet", {"pet": id})
+	assert_true(hungry.accepted and not hungry.data.has("gift"), "hungry: no gift")
+	game.free()

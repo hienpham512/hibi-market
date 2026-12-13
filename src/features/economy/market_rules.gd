@@ -242,7 +242,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book", &"set_trap", &"empty_trap"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			game.xp_off = r.payload.has("by")  # (D404: staff work gives the player no XP)
@@ -1603,7 +1603,8 @@ const PET_EVERY: int = 1800
 
 func _pet(r: BackendRequest) -> BackendResult:
 	var id := String(r.payload.get("pet", ""))
-	if not PETS.has(id):
+	var wild: bool = id.begins_with("wild_") and game.pets.has(id)  # (D513: a pet caught in the woods or on the mountain)
+	if not PETS.has(id) and not wild:
 		return _no(&"bad_request")
 	var p: Dictionary = game.pets.get(id, {"petted": 0, "gift_day": -1, "hearts": 0})
 	var left: int = int(p.petted) + PET_EVERY - game.now()
@@ -1618,7 +1619,16 @@ func _pet(r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"hearts": int(p.hearts)}
 	var day: int = game.now() / 86400
-	if int(p.gift_day) != day:
+	if wild and int(p.gift_day) != day and int(p.get("fed", 0)) + PET_FED_FOR >= game.now():
+		# (D513, the owner: "they bring materials to the player randomly": fed lately, the day's first pat brings one)
+		p["gift_day"] = day
+		var wrng := RandomNumberGenerator.new()
+		wrng.seed = hash("gift:%s:%d" % [id, day])
+		var item: String = PET_GIFTS[wrng.randi() % PET_GIFTS.size()]
+		var n: int = wrng.randi_range(1, 3)
+		game.add_item(StringName(item), n)
+		out.data["gift"] = {"kind": "item", "item": item, "count": n}
+	elif not wild and int(p.gift_day) != day:
 		p["gift_day"] = day
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash("gift:%s:%d" % [id, day])
@@ -1641,6 +1651,29 @@ func _pet(r: BackendRequest) -> BackendResult:
 			out.data["gift"] = {"kind": "coins", "item": "coin", "count": 30}
 	game.pets[id] = p
 	return out
+
+
+## D513: a pet fed lately (within PET_FED_FOR) brings a gift with the day's first pat: one of PET_GIFTS.
+const PET_FED_FOR: int = 6 * 3600
+const PET_GIFTS: Array[String] = ["wood", "bamboo", "stone", "rope", "yomogi", "clay"]
+
+
+## D513 (the owner: "a pet card: the player has to feed them, pet them"): a caught pet fed one crop from the storehouse.
+func _feed_pet(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pet", ""))
+	if not id.begins_with("wild_") or not game.pets.has(id):
+		return _no(&"bad_request")
+	var food := StringName(String(r.payload.get("item", "")))
+	var item: ItemData = game.items.get(food) as ItemData
+	if item == null or item.kind != ItemData.Kind.CROP or game.count(food) < 1:
+		return _no(&"no_food")
+	game.add_item(food, -1)
+	var p: Dictionary = game.pets[id]
+	p["fed"] = game.now()
+	p["hearts"] = int(p.get("hearts", 0)) + 1
+	game.pets[id] = p
+	game.record(&"pet_fed")
+	return BackendResult.accept("", {"hearts": int(p.hearts)})
 
 
 ## One of today's tasks claimed (DailyQuests: done, not claimed yet): its coins and XP.

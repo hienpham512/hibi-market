@@ -33,6 +33,9 @@ msgstr "%d товаров на полке, до %d каждого"
 msgid "%d h"
 msgstr "%d ч"
 
+msgid "%d hearts"
+msgstr "Сердец: %d"
+
 msgid "%d hired: see Hired."
 msgstr "Нанято: %d — см. «Нанятые»."
 
@@ -1959,6 +1962,12 @@ msgstr "Покормлены животные"
 msgid "Fed the animals fifty times"
 msgstr "Покормили животных пятьдесят раз"
 
+msgid "Fed: brings gifts for %s"
+msgstr "Накормлен: приносит подарки ещё %s"
+
+msgid "Feed"
+msgstr "Покормить"
+
 msgid "Feed all"
 msgstr "Покормить всех"
 
@@ -2718,6 +2727,9 @@ msgstr "Как это сделать"
 msgid "Hungry"
 msgstr "Голоден"
 
+msgid "Hungry: feed it to get gifts"
+msgstr "Голоден: покормите, чтобы получать подарки"
+
 msgid "Hydrangea"
 msgstr "Гортензия"
 
@@ -2855,6 +2867,9 @@ msgstr "Вернётся через %s."
 
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Это стоит монет: продавайте товары на рынке, чтобы заработать."
+
+msgid "It eats one crop from your storehouse."
+msgstr "Съедает один урожай со склада."
 
 msgid "It glows, and lights the room round it."
 msgstr "Светится и освещает комнату вокруг."
@@ -4211,6 +4226,9 @@ msgstr "Хурма"
 
 msgid "Persimmons"
 msgstr "Хурма"
+
+msgid "Pet"
+msgstr "Погладить"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Лепестки в воздухе: данго, клубничные сладости и матча дороже."
@@ -5814,6 +5832,9 @@ msgstr "Совет: после заката за покупками приход
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Совет: Tab переключает между фермой и рынком."
 
+msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
+msgstr "Совет: водите мышью по кругу над питомцем, чтобы погладить. Если его недавно кормили, первое поглаживание за день приносит подарок."
+
 msgid "Tips"
 msgstr "Чаевые"
 
@@ -6479,6 +6500,9 @@ msgstr "у прилавка"
 
 msgid "back in %s"
 msgstr "вернётся через %s"
+
+msgid "circle the mouse to pet"
+msgstr "водите мышью по кругу"
 
 msgid "each"
 msgstr "за штуку"
