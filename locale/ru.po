@@ -1350,6 +1350,9 @@ msgstr "Готовится… %s"
 msgid "Cooks berries and citrus into jam and marmalade."
 msgstr "Варит ягоды и цитрусы в варенье и мармелад."
 
+msgid "Cooks: %s"
+msgstr "Готовит: %s"
+
 msgid "Copy"
 msgstr "Копировать"
 
@@ -1631,6 +1634,9 @@ msgstr "Тяните, чтобы двигать · правой кнопкой �
 
 msgid "Drag to turn it"
 msgstr "Тяните, чтобы повернуть"
+
+msgid "Draws visitors to the market"
+msgstr "Привлекает гостей на рынок"
 
 msgid "Duck eggs"
 msgstr "Утиные яйца"
@@ -2588,6 +2594,12 @@ msgstr "Хиро"
 
 msgid "Holds"
 msgstr "Вмещает"
+
+msgid "Home"
+msgstr "Дом"
+
+msgid "Home for %d residents"
+msgstr "Дом на %d жителей"
 
 msgid "Homemaker"
 msgstr "Хозяин дома"
@@ -4434,6 +4446,9 @@ msgstr "Живут в городе"
 msgid "Rest pavilion"
 msgstr "Беседка для отдыха"
 
+msgid "Restaurant"
+msgstr "Ресторан"
+
 msgid "Restaurants"
 msgstr "Рестораны"
 
@@ -4695,6 +4710,9 @@ msgstr "Продаётся за"
 msgid "Sells in the Imported goods store."
 msgstr "Продаётся в лавке заморских товаров."
 
+msgid "Sells: %s"
+msgstr "Продаёт: %s"
+
 msgid "Senbei"
 msgstr "Сэнбэй"
 
@@ -4703,6 +4721,9 @@ msgstr "Серау"
 
 msgid "Serve the next"
 msgstr "Обслужить следующего"
+
+msgid "Service"
+msgstr "Услуга"
 
 msgid "Services"
 msgstr "Службы"
@@ -5001,6 +5022,9 @@ msgstr "Жалованье"
 msgid "Stag beetle"
 msgstr "Жук-олень"
 
+msgid "Stall"
+msgstr "Лавка"
+
 msgid "Stalls"
 msgstr "Лавки"
 
@@ -5069,6 +5093,9 @@ msgstr "Каменная стена"
 
 msgid "Stop placing this"
 msgstr "Хватит ставить"
+
+msgid "Store"
+msgstr "Магазин"
 
 msgid "Store (Delete)"
 msgstr "Убрать (Delete)"

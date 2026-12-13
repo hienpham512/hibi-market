@@ -1350,6 +1350,9 @@ msgstr "요리 중… %s"
 msgid "Cooks berries and citrus into jam and marmalade."
 msgstr "베리와 감귤로 잼과 마멀레이드를 만들어요."
 
+msgid "Cooks: %s"
+msgstr "요리: %s"
+
 msgid "Copy"
 msgstr "복사"
 
@@ -1631,6 +1634,9 @@ msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · �
 
 msgid "Drag to turn it"
 msgstr "드래그해서 돌리기"
+
+msgid "Draws visitors to the market"
+msgstr "시장에 손님을 불러요"
 
 msgid "Duck eggs"
 msgstr "오리알"
@@ -2588,6 +2594,12 @@ msgstr "히로"
 
 msgid "Holds"
 msgstr "올려둘 수 있음"
+
+msgid "Home"
+msgstr "집"
+
+msgid "Home for %d residents"
+msgstr "주민 %d명이 사는 집"
 
 msgid "Homemaker"
 msgstr "살림꾼"
@@ -4434,6 +4446,9 @@ msgstr "마을에 사는 주민"
 msgid "Rest pavilion"
 msgstr "쉼터 정자"
 
+msgid "Restaurant"
+msgstr "식당"
+
 msgid "Restaurants"
 msgstr "식당"
 
@@ -4695,6 +4710,9 @@ msgstr "판매가"
 msgid "Sells in the Imported goods store."
 msgstr "수입품 가게에서 팔려요."
 
+msgid "Sells: %s"
+msgstr "판매: %s"
+
 msgid "Senbei"
 msgstr "센베이"
 
@@ -4703,6 +4721,9 @@ msgstr "산양"
 
 msgid "Serve the next"
 msgstr "다음 손님 응대"
+
+msgid "Service"
+msgstr "서비스"
 
 msgid "Services"
 msgstr "시설"
@@ -5001,6 +5022,9 @@ msgstr "직원 급여"
 msgid "Stag beetle"
 msgstr "사슴벌레"
 
+msgid "Stall"
+msgstr "노점"
+
 msgid "Stalls"
 msgstr "노점"
 
@@ -5069,6 +5093,9 @@ msgstr "돌담"
 
 msgid "Stop placing this"
 msgstr "그만 배치하기"
+
+msgid "Store"
+msgstr "가게"
 
 msgid "Store (Delete)"
 msgstr "보관 (Delete)"

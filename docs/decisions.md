@@ -6393,3 +6393,10 @@ right with its folio (a chapter not open yet: the hearts it needs and how hearts
 it turns (corner arrows, ← →, A/D, or the ribbon bookmarks on the right edge); ✕, Esc or a click outside closes.
 Opened from the character card's Story tab ("Read their story") and from a new chapter's notification, at that
 chapter. Shots win_book.png, win_book2.png.
+
+## D498 — Build shop cards say what a place is and what it sells (13 Dec 2026)
+The owner: "in the store, the stalls, restaurants, services, stores… it isn't clear for the player what they are and
+what they sell; make it clear on the card". Each building card in build mode's shop carries a coloured tag in its top
+left corner (Stall, Store, Restaurant, Service, Home) and a small line under its name: "Sells: daikon, cabbage…",
+"Cooks: oden", "Home for 2 residents", "Draws visitors to the market" (BuildShop.kind_info); the tooltip says both.
+Shot win_build_shop.png.

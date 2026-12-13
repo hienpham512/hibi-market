@@ -32,6 +32,10 @@ func _open(name: String) -> void:
 		"sets": p.open_sets()
 		"my_places": p.open_my_places()
 		"map": pl.open_world_map()
+		"build_shop":  # (D498: the market's build shop on its stalls)
+			pl.switch_to(&"market")
+			p.builder._place_tab = 4
+			p.builder.open_catalogue()
 		"book", "book2":  # (D497: the first resident with a story; book2 its first chapter)
 			for who in pl.game.residents:
 				if not StoryPage.pages_for(StringName(who)).is_empty():

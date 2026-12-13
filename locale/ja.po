@@ -1350,6 +1350,9 @@ msgstr "調理中… %s"
 msgid "Cooks berries and citrus into jam and marmalade."
 msgstr "ベリーや柑橘を煮てジャムやマーマレードを作ります。"
 
+msgid "Cooks: %s"
+msgstr "調理：%s"
+
 msgid "Copy"
 msgstr "コピー"
 
@@ -1631,6 +1634,9 @@ msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイール
 
 msgid "Drag to turn it"
 msgstr "ドラッグで回す"
+
+msgid "Draws visitors to the market"
+msgstr "市場にお客さんを呼ぶ"
 
 msgid "Duck eggs"
 msgstr "アヒルの卵"
@@ -2588,6 +2594,12 @@ msgstr "浩"
 
 msgid "Holds"
 msgstr "置ける物"
+
+msgid "Home"
+msgstr "住まい"
+
+msgid "Home for %d residents"
+msgstr "%d人が住める家"
 
 msgid "Homemaker"
 msgstr "家づくり名人"
@@ -4434,6 +4446,9 @@ msgstr "町に住む住人"
 msgid "Rest pavilion"
 msgstr "休憩所"
 
+msgid "Restaurant"
+msgstr "食堂"
+
 msgid "Restaurants"
 msgstr "食事処"
 
@@ -4695,6 +4710,9 @@ msgstr "売値"
 msgid "Sells in the Imported goods store."
 msgstr "舶来品店で売れます。"
 
+msgid "Sells: %s"
+msgstr "売り物：%s"
+
 msgid "Senbei"
 msgstr "せんべい"
 
@@ -4703,6 +4721,9 @@ msgstr "カモシカ"
 
 msgid "Serve the next"
 msgstr "次の人を接客"
+
+msgid "Service"
+msgstr "サービス"
 
 msgid "Services"
 msgstr "施設"
@@ -5001,6 +5022,9 @@ msgstr "給料"
 msgid "Stag beetle"
 msgstr "クワガタ"
 
+msgid "Stall"
+msgstr "屋台"
+
 msgid "Stalls"
 msgstr "屋台"
 
@@ -5069,6 +5093,9 @@ msgstr "石垣"
 
 msgid "Stop placing this"
 msgstr "置くのをやめる"
+
+msgid "Store"
+msgstr "店"
 
 msgid "Store (Delete)"
 msgstr "しまう (Delete)"

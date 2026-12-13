@@ -1350,6 +1350,9 @@ msgstr "烹饪中… %s"
 msgid "Cooks berries and citrus into jam and marmalade."
 msgstr "把浆果和柑橘熬成果酱。"
 
+msgid "Cooks: %s"
+msgstr "烹制：%s"
+
 msgid "Copy"
 msgstr "复制"
 
@@ -1631,6 +1634,9 @@ msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
 
 msgid "Drag to turn it"
 msgstr "拖动旋转"
+
+msgid "Draws visitors to the market"
+msgstr "为市场招来游客"
 
 msgid "Duck eggs"
 msgstr "鸭蛋"
@@ -2588,6 +2594,12 @@ msgstr "浩"
 
 msgid "Holds"
 msgstr "可放置"
+
+msgid "Home"
+msgstr "住宅"
+
+msgid "Home for %d residents"
+msgstr "可住%d位居民"
 
 msgid "Homemaker"
 msgstr "持家能手"
@@ -4434,6 +4446,9 @@ msgstr "镇上的居民"
 msgid "Rest pavilion"
 msgstr "休息亭"
 
+msgid "Restaurant"
+msgstr "餐馆"
+
 msgid "Restaurants"
 msgstr "餐馆"
 
@@ -4695,6 +4710,9 @@ msgstr "售价"
 msgid "Sells in the Imported goods store."
 msgstr "在舶来品店出售。"
 
+msgid "Sells: %s"
+msgstr "出售：%s"
+
 msgid "Senbei"
 msgstr "仙贝"
 
@@ -4703,6 +4721,9 @@ msgstr "羚羊"
 
 msgid "Serve the next"
 msgstr "招待下一位"
+
+msgid "Service"
+msgstr "服务"
 
 msgid "Services"
 msgstr "设施"
@@ -5001,6 +5022,9 @@ msgstr "员工工资"
 msgid "Stag beetle"
 msgstr "锹形虫"
 
+msgid "Stall"
+msgstr "摊位"
+
 msgid "Stalls"
 msgstr "摊位"
 
@@ -5069,6 +5093,9 @@ msgstr "石墙"
 
 msgid "Stop placing this"
 msgstr "停止摆放"
+
+msgid "Store"
+msgstr "商店"
 
 msgid "Store (Delete)"
 msgstr "收起 (Delete)"

@@ -80,7 +80,7 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 	var sub: String = (GameLanguage.t("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.price)
 	if not locked and int(e.get("owned", 0)) > 0:
 		sub += "  ·  " + GameLanguage.t("owned ×%d") % int(e.owned)
-	win.card(String(e.icon), String(e.name), sub, not locked, func() -> void:
+	var c: Button = win.card(String(e.icon), String(e.name), sub, not locked, func() -> void:
 		BuyPopup.ask(play.hud, {"icon": String(entry.icon), "title": String(entry.name), "owned": int(entry.get("owned", 0)),
 			"price": int(entry.price), "coins": play.game.coins, "most": 1 if String(entry.key).get_slice(":", 0) in ["building", "plot"] else 99,
 			"note": String(entry.get("note", "")), "buy_text": GameLanguage.t("Buy")}, func(qty: int) -> void:
@@ -94,6 +94,102 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 				play.hud.toast(GameLanguage.t("Bought: it waits in Owned."))
 				if is_instance_valid(win):
 					win.show_tab(win.tab)), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
+	var piece: BuildPieceData = e.get("piece") as BuildPieceData
+	if piece != null:
+		var info: Array = kind_info(play.game, piece)
+		if not String(info[0]).is_empty():
+			tag(c, String(info[0]), info[1] as Color)
+			c.tooltip_text = String(e.name) + ("\n" + String(info[2]) if not String(info[2]).is_empty() else "")
+		if not String(info[2]).is_empty():
+			what_line(c, String(info[2]))
+
+
+## D498 (the owner: "in the store, the stalls, restaurants, services, stores… it isn't clear what they are and what they
+## sell: make it clear on the card"): what kind of place a building is [tag, its colour, what it sells / cooks / does].
+const _KIND_WORDS: Array = ["Stall", "Store", "Restaurant", "Service", "Home"]  # i18n
+
+
+static func kind_info(game: GameState, d: BuildPieceData) -> Array:
+	var kinds: Dictionary = {BuildPieceData.Category.STALL: ["Stall", Color("d8452e")],
+		BuildPieceData.Category.STORE: ["Store", Color("4f6fb8")], BuildPieceData.Category.RESTAURANT: ["Restaurant", Color("d8902e")],
+		BuildPieceData.Category.SERVICE: ["Service", Color("5a9a5a")], BuildPieceData.Category.HOME: ["Home", Color("8a6a4a")]}
+	if not kinds.has(d.category):
+		return ["", Color.WHITE, ""]
+	var spec: Array = kinds[d.category]
+	var line: String = ""
+	var t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if game != null and d.town != &"" else null
+	if t != null:
+		var dishes: Array[String] = []
+		for r: RecipeData in StallKitchen.recipes_for(game, t.id):
+			var it: ItemData = game.items.get(r.output) as ItemData
+			if it != null and dishes.size() < 2:
+				dishes.append(GameLanguage.t(it.display_name))
+		if not dishes.is_empty():
+			line = GameLanguage.t("Cooks: %s") % ", ".join(dishes)
+		elif t.kind == TownBuildingData.Kind.SHOP and t.sells != &"":
+			var goods: Array[ItemData] = []
+			for it: ItemData in game.items.values():
+				if String(it.store) == String(t.sells):
+					goods.append(it)
+			goods.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.unlock_level < b.unlock_level)
+			var names: Array[String] = []
+			for it: ItemData in goods.slice(0, 2):
+				names.append(GameLanguage.t(it.display_name))
+			if not names.is_empty():
+				line = GameLanguage.t("Sells: %s") % (", ".join(names) + ("…" if goods.size() > 2 else ""))
+		elif t.kind == TownBuildingData.Kind.HOME:
+			line = GameLanguage.t("Home for %d residents") % maxi(1, t.residents)
+		elif t.kind == TownBuildingData.Kind.ATTRACTION:
+			line = GameLanguage.t("Draws visitors to the market")
+	return [GameLanguage.t(String(spec[0])), spec[1], line]
+
+
+## D498: what a card's place sells or cooks, a small line under its name (the picture a little smaller for it).
+static func what_line(card: Control, text: String) -> void:
+	var col: VBoxContainer = null
+	for c: Node in card.get_children():
+		if c is VBoxContainer:
+			col = c
+	if col == null or col.get_child_count() < 2:
+		return
+	(col.get_child(0) as Control).custom_minimum_size.y = 72.0
+	var l := Label.new()
+	l.text = text
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.clip_text = true
+	l.custom_minimum_size = Vector2(CatalogWindow.CARD.x - 14, 0)
+	l.add_theme_font_override(&"font", UiStyle.BODY_FONT)
+	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(8))
+	l.add_theme_color_override(&"font_color", Color(UiPanel.TEXT, 0.68))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(l)
+	col.move_child(l, 2)
+
+
+## D498: a small coloured tag in a card's top left corner (its kind: Stall, Store, Restaurant…).
+static func tag(card: Control, text: String, colour: Color) -> void:
+	var pill := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(colour, 0.9)
+	box.set_corner_radius_all(7)
+	box.content_margin_left = 6
+	box.content_margin_right = 6
+	box.content_margin_top = 1
+	box.content_margin_bottom = 2
+	pill.add_theme_stylebox_override(&"panel", box)
+	pill.position = Vector2(6, 6)
+	pill.z_index = 2
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Label.new()
+	l.text = text
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(8))
+	l.add_theme_color_override(&"font_color", Color("fff6e6"))
+	pill.add_child(l)
+	card.add_child(pill)
 
 
 ## The shop outside build mode (polish-03 #10: "clicking an item in a shop only buys it into inventory; it never

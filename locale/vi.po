@@ -1350,6 +1350,9 @@ msgstr "Đang nấu… %s"
 msgid "Cooks berries and citrus into jam and marmalade."
 msgstr "Nấu quả mọng và cam quýt thành mứt."
 
+msgid "Cooks: %s"
+msgstr "Nấu: %s"
+
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -1631,6 +1634,9 @@ msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng ·
 
 msgid "Drag to turn it"
 msgstr "Kéo để xoay"
+
+msgid "Draws visitors to the market"
+msgstr "Thu hút khách đến chợ"
 
 msgid "Duck eggs"
 msgstr "Trứng vịt"
@@ -2588,6 +2594,12 @@ msgstr "Hiro"
 
 msgid "Holds"
 msgstr "Đặt được"
+
+msgid "Home"
+msgstr "Nhà ở"
+
+msgid "Home for %d residents"
+msgstr "Nhà cho %d cư dân"
 
 msgid "Homemaker"
 msgstr "Người giữ nhà khéo léo"
@@ -4434,6 +4446,9 @@ msgstr "Cư dân trong thị trấn"
 msgid "Rest pavilion"
 msgstr "Đình nghỉ chân"
 
+msgid "Restaurant"
+msgstr "Quán ăn"
+
 msgid "Restaurants"
 msgstr "Quán ăn"
 
@@ -4695,6 +4710,9 @@ msgstr "Bán được"
 msgid "Sells in the Imported goods store."
 msgstr "Bán ở cửa hàng hàng ngoại."
 
+msgid "Sells: %s"
+msgstr "Bán: %s"
+
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
 
@@ -4703,6 +4721,9 @@ msgstr "Sơn dương"
 
 msgid "Serve the next"
 msgstr "Phục vụ người tiếp theo"
+
+msgid "Service"
+msgstr "Dịch vụ"
 
 msgid "Services"
 msgstr "Dịch vụ"
@@ -5001,6 +5022,9 @@ msgstr "Tiền lương"
 msgid "Stag beetle"
 msgstr "Bọ kìm"
 
+msgid "Stall"
+msgstr "Sạp"
+
 msgid "Stalls"
 msgstr "Quầy hàng"
 
@@ -5069,6 +5093,9 @@ msgstr "Tường đá"
 
 msgid "Stop placing this"
 msgstr "Dừng đặt"
+
+msgid "Store"
+msgstr "Cửa hàng"
 
 msgid "Store (Delete)"
 msgstr "Cất (Delete)"

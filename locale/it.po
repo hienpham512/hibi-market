@@ -1350,6 +1350,9 @@ msgstr "In cottura… %s"
 msgid "Cooks berries and citrus into jam and marmalade."
 msgstr "Cuoce bacche e agrumi in marmellate."
 
+msgid "Cooks: %s"
+msgstr "Cucina: %s"
+
 msgid "Copy"
 msgstr "Copia"
 
@@ -1631,6 +1634,9 @@ msgstr "Trascina per muovere · trascina col destro per ruotare e inclinare · r
 
 msgid "Drag to turn it"
 msgstr "Trascina per ruotarlo"
+
+msgid "Draws visitors to the market"
+msgstr "Attira visitatori al mercato"
 
 msgid "Duck eggs"
 msgstr "Uova d'anatra"
@@ -2588,6 +2594,12 @@ msgstr "Hiro"
 
 msgid "Holds"
 msgstr "Può reggere"
+
+msgid "Home"
+msgstr "Casa"
+
+msgid "Home for %d residents"
+msgstr "Casa per %d residenti"
 
 msgid "Homemaker"
 msgstr "Padrone di casa"
@@ -4434,6 +4446,9 @@ msgstr "Abitanti della città"
 msgid "Rest pavilion"
 msgstr "Padiglione di riposo"
 
+msgid "Restaurant"
+msgstr "Ristorante"
+
 msgid "Restaurants"
 msgstr "Ristoranti"
 
@@ -4695,6 +4710,9 @@ msgstr "Si vende a"
 msgid "Sells in the Imported goods store."
 msgstr "Si vende nel negozio di merci importate."
 
+msgid "Sells: %s"
+msgstr "Vende: %s"
+
 msgid "Senbei"
 msgstr "Senbei"
 
@@ -4703,6 +4721,9 @@ msgstr "Serow"
 
 msgid "Serve the next"
 msgstr "Servi il prossimo"
+
+msgid "Service"
+msgstr "Servizio"
 
 msgid "Services"
 msgstr "Servizi"
@@ -5001,6 +5022,9 @@ msgstr "Stipendi"
 msgid "Stag beetle"
 msgstr "Cervo volante"
 
+msgid "Stall"
+msgstr "Bancarella"
+
 msgid "Stalls"
 msgstr "Bancarelle"
 
@@ -5069,6 +5093,9 @@ msgstr "Muro di pietra"
 
 msgid "Stop placing this"
 msgstr "Smetti di posizionare"
+
+msgid "Store"
+msgstr "Negozio"
 
 msgid "Store (Delete)"
 msgstr "Riponi (Canc)"
