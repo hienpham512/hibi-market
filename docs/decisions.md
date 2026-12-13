@@ -6364,3 +6364,11 @@ The owner (13 Dec): "improve all the windows and their sections: clearer, good l
 - The Shop is a window like the others (it was an action panel with a red ribbon): Stalls and Decorations tabs, each a
   card with its picture, name, price or level, and its details; the coins in its title row.
 tools/smoke/windows_shot.gd pictures the main windows (win_*.png).
+
+## D495 — The icon rule enforced: line for the interface, pictures for things (13 Dec 2026)
+The owner: "icons are mixed, filled and outline, ugly"; chose "line icons for the interface, full art for things;
+never both in one place". Icons.UI_IDS (places to go, actions, measures: book, build, clock, goals, heart, home,
+orders, person, settings, shop, star, storehouse, land, map, camera, news, medal, bell, rush, category_decor…) always
+draw their line icon (Icons.best, is_line, amount), even where a picture exists; goods, buildings, animals, people,
+currencies and gifts keep their pictures. Window tabs use line icons (D494); Your town's stats list is all line
+icons. Notifications keep their filled pictures (polish-02 #22: a note shows its subject).

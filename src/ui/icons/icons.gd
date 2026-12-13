@@ -29,14 +29,28 @@ static func get_icon(id: String) -> Texture2D:
 	return tex
 
 
-## The best picture for an id: the full art when there is one (D87), else the line icon (null if neither).
+## D495 (the owner chose: "line icons for the interface, full art for things; never both in one place"): the ids that
+## name a part of the interface (a place to go, an action, a measure) always show their line icon, even where a full
+## picture exists; goods, buildings, animals, people, currencies and gifts keep their pictures.
+const UI_IDS: Array[String] = ["book", "build", "clock", "goals", "heart", "home", "orders", "person", "settings", "shop",
+	"star", "storehouse", "land", "map", "eye", "eye_off", "camera", "news", "medal", "menu", "bell", "close", "rush",
+	"category_decor", "farm", "daynight", "scroll", "house_in", "bundle"]
+
+
+## The best picture for an id: the interface's line icon for UI_IDS (D495), else the full art when there is one (D87),
+## else the line icon (null if neither).
 static func best(id: String) -> Texture2D:
+	if UI_IDS.has(id) and line_texture(id) != null:
+		return line_texture(id)
 	var tex: Texture2D = get_icon(id)
 	return tex if tex != null else line_texture(id)
 
 
-## Is this id drawn as a line icon (it has no full art)? Line icons take the glow material; full art never does.
+## Is this id drawn as a line icon (no full art, or an interface id: D495)? Line icons take the glow material; full art
+## never does.
 static func is_line(id: String) -> bool:
+	if UI_IDS.has(id) and line_texture(id) != null:
+		return true
 	return get_icon(id) == null and line_texture(id) != null
 
 
@@ -168,7 +182,7 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var full: Texture2D = get_icon(id)  # (the full art first: D87)
+	var full: Texture2D = null if is_line(id) else get_icon(id)  # (the full art first: D87; an interface id's line: D495)
 	var line_tex: Texture2D = null if full != null else line_texture(id)
 	var tex: Texture2D = full if full != null else line_tex
 	if tex != null:

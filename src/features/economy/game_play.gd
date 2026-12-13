@@ -10926,11 +10926,12 @@ func _town_line(w: CatalogWindow, icon: String, words: String, value: String) ->
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 12)
 	var pic := TextureRect.new()
-	pic.texture = Icons.best(icon)
+	var line_tex: Texture2D = Icons.line_texture(icon)  # (D495: a stats list is the interface: its line icons, all alike)
+	pic.texture = line_tex if line_tex != null else Icons.best(icon)
 	pic.custom_minimum_size = Vector2(36, 36)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	if Icons.is_line(icon):
+	if line_tex != null or Icons.is_line(icon):
 		pic.material = Icons.glow_material(&"default")
 	row.add_child(pic)
 	var l: Label = _plain(words, 12)

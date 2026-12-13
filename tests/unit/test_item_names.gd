@@ -30,5 +30,5 @@ func test_notes_show_filled_pictures_and_faces() -> void:  # (polish-02 #22)
 	about.free()
 	for type: String in Notifications.TYPES:
 		var pic: TextureRect = GamePlay.note_picture("", type) as TextureRect
-		assert_true(pic.texture != null and not Icons.is_line(String(GamePlay.NOTE_PICTURES.get(type, ""))), "%s: a filled picture" % type)
+		assert_true(pic.texture != null and pic.texture == Icons.get_icon(String(GamePlay.NOTE_PICTURES.get(type, "goals"))), "%s: a filled picture" % type)
 		pic.free()
