@@ -1,5 +1,9 @@
 # HANDOFF — start here
 
+**Performance (D456):** the market's 90-140 ms hitch every 1.6 s (farm helpers' round off the farm: dry runs per pen,
+all helpers in one frame) is gone; water plants move only on screen; tiny far meshes and far water plants aren't drawn;
+more merging. Probes: tools/smoke/perf_spikes.gd, perf_breakdown.gd, save_fps.gd, render_time.gd, mesh_census.gd.
+
 **Later 13 Dec (D442–D455):** lower stall limits, vegetables 20 max (D442); goods' details and stalls' hover names
 (D443); fisher helpers (D444); duck pond like the fish pond (D445); helpers ×2.5 speed and price (D446); upgrades take
 far materials and cost ×3, helper levels bought, land ×5 (D447); buying over 10 (D448); 4 order takers (D449); crop

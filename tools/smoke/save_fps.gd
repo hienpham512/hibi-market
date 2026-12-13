@@ -23,6 +23,8 @@ func _process(delta: float) -> bool:
 	Engine.max_fps = 0  # (the game sets its cap again on continue: off for the measure)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	for a: String in OS.get_cmdline_user_args():  # (--scale=0.25: the 3D drawn at a quarter: is it the GPU?)
+		if a.begins_with("--lod=") and frame > 100:
+			root.get_viewport().mesh_lod_threshold = float(a.trim_prefix("--lod="))
 		if a.begins_with("--scale="):
 			root.get_viewport().scaling_3d_scale = float(a.trim_prefix("--scale="))
 		if a.begins_with("--window="):
