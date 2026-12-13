@@ -6821,3 +6821,10 @@ Heavy snow, Petals, Leaves: Weather.dev_kind, which Weather.draw returns, so rai
 and temperature all follow at once), Hour (00:00 … 21:00, Real: GameClock.dev_offset_minutes; time runs on from there;
 the UTC timers of crops and workshops untouched) and Time speed (×1, ×10, ×60, ×300, the hour kept). Probe
 tools/smoke/dev_weather_shot.gd.
+
+## D538 — The night tsukumo really 2.5x, and moving like spirits (13 Dec 2026)
+The owner: "I said x2.5: they are too small; more animation when helping, moving left and right, since they don't have
+hands like humans; free to decide the rig". D531's 2.5x was set on the node, which MarketCharacter._ready resets to the
+world scale: now the model itself (model_scale), the shadow and the name tag raised to match. MarketCharacter.spirit_motion
+(the night staff on the farm and at the counters): at work they rock side to side with a hop on each swing; moving, a
+waddle leaning forward with little hops; standing, a slow sway; eased between, over the float and bob.

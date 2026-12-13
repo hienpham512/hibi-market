@@ -64,6 +64,12 @@ var pace: float = WALK_PACE
 @export var shadow_size: float = 0.55
 ## The models' sizes in the world (placeholders come at their source's scale).
 @export var model_scale: float = 1.0
+## D538 (the owner: "more animation when helping: moving left and right, since they don't have hands like humans; free
+## to decide the rig"): a tsukumo's own motion, the whole model at once: working, it rocks side to side and hops;
+## walking, it waddles leaning forward with little hops; standing, a gentle sway. Over the float and bob.
+@export var spirit_motion: bool = false
+var _moving_now: bool = false
+var _sway: Vector3 = Vector3.ZERO  # (the eased lean x, roll z and hop y)
 @export var animal_scale: float = 1.0
 ## Spirits float (vfx.md): how high above the ground, metres, with a slow bob.
 @export var float_height: float = 0.0
@@ -284,6 +290,7 @@ func _process(delta: float) -> void:
 			_turn_toward(to_target, delta)
 	elif waypoints.is_empty() and face_point != Vector3.INF and _presence > 0.0:  # (D225: standing still: turn to look)
 		_turn_toward(face_point - position, delta)
+	_moving_now = moving
 	if walk_as_animal and _morph <= 0.0:
 		transform_to(moving)
 	if moving or walk_in_place:
@@ -445,9 +452,33 @@ func _apply_presence() -> void:
 		if not is_nan(swim_height):  # (D466: afloat, rocking gently)
 			bob = sin(Time.get_ticks_msec() / 1000.0 * 1.2 + float(get_instance_id() % 7)) * 0.012 - SWIM_SINK
 		model.position.y = float_height + bob + (1.0 - t) * (0.3 if shown == Shown.NIGHT else 0.0)  # spirits rise as they appear
+		if spirit_motion:
+			_spirit_motion()
 	if _blob != null:
 		_blob.scale = Vector3.ONE * maxf(t, 0.001)
 		_blob.visible = is_nan(swim_height)
+
+
+## D538: the tsukumo's rock, waddle and hop (see spirit_motion), eased between them.
+func _spirit_motion() -> void:
+	var s: float = Time.get_ticks_msec() / 1000.0 + float(get_instance_id() % 13) * 0.37
+	var k: float = model_scale
+	var want := Vector3.ZERO  # (lean forward, side shift, roll)
+	var hop: float = 0.0
+	if action != &"" and not _moving_now:  # (at work: rocking left and right, a hop on each swing)
+		want = Vector3(0.12, sin(s * 7.0) * 0.12 * k, sin(s * 7.0) * 0.32)
+		hop = absf(sin(s * 7.0)) * 0.12 * k
+	elif _moving_now:  # (on the move: a waddle, leaning into it)
+		want = Vector3(0.18, 0.0, sin(s * 11.0) * 0.16)
+		hop = absf(sin(s * 11.0)) * 0.07 * k
+	else:  # (standing: a slow sway)
+		want = Vector3(0.0, 0.0, sin(s * 1.4) * 0.07)
+	var e: float = 0.2
+	_sway = _sway.lerp(Vector3(want.x, hop, want.z), e)
+	model.rotation.x = _sway.x
+	model.rotation.z = _sway.z
+	model.position.x = lerpf(model.position.x, want.y, e)
+	model.position.y += _sway.y
 
 
 func _show_expression(value: FaceExpression) -> void:

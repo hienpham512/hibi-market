@@ -8820,8 +8820,10 @@ func _show_sellers(market: MarketBase) -> void:
 		c.shown = MarketCharacter.Shown.DAY if sd != null and sd.shift == "day" else (MarketCharacter.Shown.NIGHT if sd != null and sd.shift == "night" else MarketCharacter.Shown.ALWAYS)
 		if sd != null and sd.shift == "night":  # (D531: the night's tsukumo float at their counter, 2.5x)
 			c.float_height = FarmLife.NIGHT_FLOAT
-			c.scale = Vector3.ONE * FarmLife.NIGHT_SCALE
-		c.shadow_size = 0.42 * data.height_m
+			c.model_scale = FarmLife.NIGHT_SCALE  # (D538: the model itself: the node's scale is the world's)
+			c.spirit_motion = true
+		var tall_k: float = FarmLife.NIGHT_SCALE if sd != null and sd.shift == "night" else 1.0
+		c.shadow_size = 0.42 * data.height_m * tall_k
 		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
 		c.position = counter - slot.front() * 0.4 + side * (1.35 + 0.7 * n)
@@ -8829,7 +8831,7 @@ func _show_sellers(market: MarketBase) -> void:
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
-		_name_plate(c, String(who), data.height_m)  # (D423)
+		_name_plate(c, String(who), data.height_m * tall_k + (FarmLife.NIGHT_FLOAT if tall_k > 1.0 else 0.0))  # (D423)
 		_seller_nodes[who] = c
 
 

@@ -99,18 +99,20 @@ func refresh_staff() -> void:
 		c.pace = GamePlay.HELPER_PACE  # (D402, D404, D446: a farm helper walks 2.5 times their own pace)
 		c.pause_seconds = 0.0
 		c.still_face = data.still_face
-		c.shadow_size = 0.42 * data.height_m
+		c.shadow_size = 0.42 * data.height_m * (NIGHT_SCALE if _night_shift(String(id)) else 1.0)
 		# (D527: the day staff by day, the night spirits by night, the tsukumogami always: they come and go with their shift)
 		var shift: String = (farm.game.staff_type(String(id)) as StaffData).shift if farm.game.staff_type(String(id)) != null else "all"
 		c.shown = MarketCharacter.Shown.DAY if shift == "day" else (MarketCharacter.Shown.NIGHT if shift == "night" else MarketCharacter.Shown.ALWAYS)
 		if shift == "night":  # (D531, the owner: "the night helpers float instead of on the floor"; "2.5x bigger")
 			c.float_height = NIGHT_FLOAT
-			c.scale = Vector3.ONE * NIGHT_SCALE
+			c.model_scale = NIGHT_SCALE  # (D538: the model, not the node, which the world scale resets; the name tag stays its size)
+			c.spirit_motion = true
 		c.position = (spots[0].go as Vector3)
 		farm.add_child(c)
 		if not data.effects.is_empty():
 			c.add_child(SpiritEffects.from_data(data))
-		var plate: RarityPlate = GameState.staff_plate(farm.game, String(id), data.height_m)  # (D423: their name over them)
+		var tall: float = data.height_m * NIGHT_SCALE + NIGHT_FLOAT if _night_shift(String(id)) else data.height_m  # (D538)
+		var plate: RarityPlate = GameState.staff_plate(farm.game, String(id), tall)  # (D423: their name over them)
 		if plate != null:
 			c.add_child(plate)
 		rounds[c] = {"spots": spots, "at": 0, "wait": rng.randf_range(0.5, 3.0), "working": true}
@@ -281,6 +283,11 @@ func pet_node(id: String) -> MarketCharacter:
 const PET_SCALE: float = 1.8
 const NIGHT_FLOAT: float = 0.35  # (D531: how high the night's tsukumo float)
 const NIGHT_SCALE: float = 2.5  # (D531, the owner: "the night helpers are too small: 2.5x")
+
+
+func _night_shift(id: String) -> bool:
+	var sd: StaffData = farm.game.staff_type(id) as StaffData
+	return sd != null and sd.shift == "night"
 const PET_ROAM: float = 5.0
 var wild: Dictionary = {}  # pet id ("wild_<n>") -> Node3D
 
