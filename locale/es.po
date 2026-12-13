@@ -27,6 +27,9 @@ msgstr "%d productos en el estante, hasta %d de cada uno"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d hired: see Hired."
+msgstr "%d contratados: mira Contratados."
+
 msgid "%d left"
 msgstr "%d se fueron"
 
@@ -2553,6 +2556,9 @@ msgstr "Contratar por"
 msgid "Hire staff"
 msgstr "Contratar personal"
 
+msgid "Hired"
+msgstr "Contratados"
+
 msgid "Hired for %d銭 · %d a day"
 msgstr "Contratación %d銭 · %d al día"
 
@@ -3575,6 +3581,9 @@ msgstr "Ya no trabaja aquí."
 
 msgid "No more room on that"
 msgstr "No queda sitio ahí"
+
+msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
+msgstr "Aún no hay nadie contratado: elige en Vendedores, Ayudantes de granja o Tsukumo."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "No hay pedidos ahora: el barco traerá más pronto."
@@ -5745,8 +5754,8 @@ msgstr "Udon tsukimi"
 msgid "Tsukimi: the moon-viewing festival"
 msgstr "Tsukimi: la fiesta de la luna"
 
-msgid "Tsukumogami"
-msgstr "Tsukumogami"
+msgid "Tsukumo"
+msgstr "Tsukumo"
 
 msgid "Tsuru"
 msgstr "Tsuru"

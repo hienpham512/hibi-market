@@ -27,6 +27,9 @@ msgstr "货架上%d种商品，每种最多%d个"
 msgid "%d h"
 msgstr "%d小时"
 
+msgid "%d hired: see Hired."
+msgstr "已雇用%d人：见“已雇用”。"
+
 msgid "%d left"
 msgstr "%d人离开"
 
@@ -2553,6 +2556,9 @@ msgstr "雇用费用"
 msgid "Hire staff"
 msgstr "雇用员工"
 
+msgid "Hired"
+msgstr "已雇用"
+
 msgid "Hired for %d銭 · %d a day"
 msgstr "雇用费%d銭 · 每天%d"
 
@@ -3575,6 +3581,9 @@ msgstr "已不在这里工作了。"
 
 msgid "No more room on that"
 msgstr "那里已经放不下了"
+
+msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
+msgstr "还没有雇人：去卖货员、农场帮手或付丧神里挑选吧。"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
@@ -5745,7 +5754,7 @@ msgstr "月见乌冬面"
 msgid "Tsukimi: the moon-viewing festival"
 msgstr "赏月：中秋赏月节"
 
-msgid "Tsukumogami"
+msgid "Tsukumo"
 msgstr "付丧神"
 
 msgid "Tsuru"

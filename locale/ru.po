@@ -27,6 +27,9 @@ msgstr "%d товаров на полке, до %d каждого"
 msgid "%d h"
 msgstr "%d ч"
 
+msgid "%d hired: see Hired."
+msgstr "Нанято: %d — см. «Нанятые»."
+
 msgid "%d left"
 msgstr "ушли: %d"
 
@@ -2553,6 +2556,9 @@ msgstr "Нанять за"
 msgid "Hire staff"
 msgstr "Нанять работников"
 
+msgid "Hired"
+msgstr "Нанятые"
+
 msgid "Hired for %d銭 · %d a day"
 msgstr "Наём %d銭 · %d в день"
 
@@ -3575,6 +3581,9 @@ msgstr "Больше здесь не работает."
 
 msgid "No more room on that"
 msgstr "Там больше нет места"
+
+msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
+msgstr "Пока никто не нанят: выберите среди продавцов, помощников на ферме или цукумо."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
@@ -5745,8 +5754,8 @@ msgstr "Цукими-удон"
 msgid "Tsukimi: the moon-viewing festival"
 msgstr "Цукими: праздник любования луной"
 
-msgid "Tsukumogami"
-msgstr "Цукумогами"
+msgid "Tsukumo"
+msgstr "Цукумо"
 
 msgid "Tsuru"
 msgstr "Цуру"

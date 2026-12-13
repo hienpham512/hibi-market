@@ -27,6 +27,9 @@ msgstr "%d mặt hàng trên kệ, tối đa %d mỗi loại"
 msgid "%d h"
 msgstr "%d giờ"
 
+msgid "%d hired: see Hired."
+msgstr "Đã thuê %d: xem Đã thuê."
+
 msgid "%d left"
 msgstr "%d người bỏ đi"
 
@@ -2553,6 +2556,9 @@ msgstr "Thuê với giá"
 msgid "Hire staff"
 msgstr "Thuê nhân viên"
 
+msgid "Hired"
+msgstr "Đã thuê"
+
 msgid "Hired for %d銭 · %d a day"
 msgstr "Thuê %d銭 · %d mỗi ngày"
 
@@ -3575,6 +3581,9 @@ msgstr "Không còn làm việc ở đây."
 
 msgid "No more room on that"
 msgstr "Chỗ đó hết chỗ rồi"
+
+msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
+msgstr "Chưa thuê ai: hãy chọn trong Người bán, Phụ việc nông trại hoặc Tsukumo."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
@@ -5745,8 +5754,8 @@ msgstr "Udon tsukimi"
 msgid "Tsukimi: the moon-viewing festival"
 msgstr "Tsukimi: lễ hội ngắm trăng"
 
-msgid "Tsukumogami"
-msgstr "Tsukumogami"
+msgid "Tsukumo"
+msgstr "Tsukumo"
 
 msgid "Tsuru"
 msgstr "Tsuru"

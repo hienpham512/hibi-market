@@ -6215,3 +6215,8 @@ The first line always holds the day ring, the time, the customers and the bell; 
 and the customers while the whole line fits beside the status card, else on a second line of chips under it,
 right-aligned (wrapping again only if wider than the room). Dividers only between parts that show. Pictures
 hud_1024x768_chips.png, hud_1600x900_chips.png.
+
+## D470 — The Staff window: Hired first; Tsukumo (13 Dec 2026)
+The owner: "the staff window's sections: Hired staff (all who are hired), Sellers, Farm helpers, Tsukumo… (a shorter
+name)". A Hired tab first: everyone hired, grouped by kind with its count (job, wage, Details, Let go); the three
+kinds' tabs are for hiring (their cards; "N hired: see Hired"). "Tsukumogami" → "Tsukumo" (Japanese keeps 付喪神).

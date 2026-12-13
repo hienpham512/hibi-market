@@ -7137,8 +7137,9 @@ func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
 # Tabs: sellers, farm helpers, tsukumogami. Cards for who can be hired (portrait, hiring price and daily wage, the
 # level that unlocks them); under them a row for each one hired: their portrait, level, a job to choose, Let go.
 
-const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumogami"]]
-const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job", "Fields", "Orchard", "Animals",  # i18n
+## D470 (the owner: "Tsukumogami: a shorter name"): Tsukumo.
+const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumo"]]
+const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumo", "No job", "Fields", "Orchard", "Animals",  # i18n
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing",  # i18n
 	"Delivery", "Factory keeper", "Order keeper", "Order taker"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard": "Orchard keeper", "animals": "Animal keeper", "gather": "Gathering",
@@ -7151,6 +7152,9 @@ const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard":
 func open_staff() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Staff") + "  ·  " + Money.t(tr("wages %d銭 a day")) % game.wages()
+	# D470 (the owner: "sections: Hired staff, all who are hired; Sellers; Farm helpers; Tsukumo"): the hired first,
+	# the three kinds after it to hire from
+	w.tabs.append(["person", tr("Hired"), func(win: CatalogWindow) -> void: _staff_hired(win)])
 	for i: int in STAFF_TABS.size():
 		var role: int = i
 		w.tabs.append([String(STAFF_TABS[i][0]), tr(String(STAFF_TABS[i][1])), func(win: CatalogWindow) -> void: _staff_tab(win, role)])
@@ -7173,12 +7177,32 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 		var who: StaffData = d
 		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
 			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who), Color("ffd27a"), func() -> void: open_staff_type_info(d))
+	var n: int = _hired_of(role).size()
+	if n > 0:  # (D470: who is hired of this kind is in Hired)
+		w.note(tr("%d hired: see Hired.") % n)
+
+
+func _hired_of(role: int) -> Array:
 	var hired: Array = game.staff.keys().filter(func(k: Variant) -> bool:
 		var t: StaffData = game.staff_type(String(k))
 		return t != null and int(t.role) == role)
 	hired.sort_custom(func(a: Variant, b: Variant) -> bool: return String(a).naturalnocasecmp_to(String(b)) < 0)
-	for who: Variant in hired:
-		w.row(_staff_row(String(who)))
+	return hired
+
+
+## D470: everyone hired, by kind (sellers, farm helpers, tsukumo), each with their job, wage, Details and Let go.
+func _staff_hired(w: CatalogWindow) -> void:
+	var any: bool = false
+	for role: int in STAFF_TABS.size():
+		var hired: Array = _hired_of(role)
+		if hired.is_empty():
+			continue
+		any = true
+		w.row(_plain("%s  ·  %d" % [tr(String(STAFF_TABS[role][1])), hired.size()], 12, Color("ffd59a")))
+		for who: Variant in hired:
+			w.row(_staff_row(String(who)))
+	if not any:
+		w.note(tr("No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."))
 	w.note(tr("Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."))
 
 
