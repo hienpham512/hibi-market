@@ -6882,3 +6882,21 @@ fifth, a soft shaker on the eighths, 2-bar calls and answers over 8-bar progress
 Measured against the reference: energy by band 3/22/25/32/17% (ref 4/19/25/38/11%), melody 67–84 around D5 (ref
 65–86, D5), steps 2:33% 3:19% 5:15% (ref 40/19/13%), the same pitch set, the same loudness. Only market_day for now; the
 morning and night follow once the owner likes this one.
+
+## D544–D553 — The sound of the game, worked through with the owner one step at a time (13–14 Dec 2026)
+- Voices (D544–D551): the owner's twelve market lines in Japanese (いらっしゃいませー！, こんにちはー！, おはようございまーす！,
+  ありがとうございまーす！, ありがとー！, おいしーい！, これくださーい！, また来てねー！, いってらっしゃーい！, さようならー！, どうぞー！,
+  かわいいー！), the long endings in the text. Tried and dropped on the owner's word: pitch-shifted and stretched voices
+  ("weird"), sing-song pitch commands. Kept (D551): the young girl and young boy as the voices are (macOS Flo and
+  Reed, rate 195), evened out (-17 LUFS). PLACEHOLDERS (macOS voices are not licensed for a sold game): the owner's
+  voice tool replaces voice/young_girl/<line>.ogg.
+- Music (D545–D547 tried, D548 and D552 decided): the owner's own Suno tracks (local art_source/ref/music/, ignored);
+  "Rural Morning" (assets/audio/music/rural_morning.ogg, ends trimmed, faded in and out) plays for the whole game, day
+  and night, never restarted. Before release: confirm the Suno plan grants commercial use. The synthesized market
+  tracks (compose_market, compose_market2) stay in the tool, unused.
+- The market (D546, D552): no crowd murmur; only the young girl's voice, a random line every 4–9 s by day, from no
+  one in particular (GameAudio._background_line, -7 to -3 dB), never over another; no character speaks there (say()).
+- The night (D552): no insect loop; a cricket or a frog now and then (3–10 s apart, -12 to -5 dB) from
+  assets/audio/sfx/night/ (generate_music.py night: three crickets, three frogs), on every place.
+- The effects (D553): Rural Morning is C major (C D E G A): the coin on E and G, the harvest pon on C, the upgrade's koto
+  run C–D–E–G–A and its bell on C, the fanfare's flute G–A–C, the bell, click and rin on G, the legendary gong on C.

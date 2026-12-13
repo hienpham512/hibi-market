@@ -36,11 +36,8 @@ func _process(delta: float) -> void:
 	_check = 1.0
 	var place: StringName = places.current
 	var h: float = GameClock.hour()
-	var id: StringName
-	if place == &"market":
-		id = &"market_morning" if h >= 5.0 and h < 11.0 else (&"market_day" if h >= 11.0 and h < 18.0 else &"market_night")
-	else:
-		id = &"farm_day" if h >= 5.0 and h < 19.0 else &"farm_night"
+	# D552 (the owner: "use Rural Morning for the whole game"): one track everywhere, day and night (never restarted)
+	var id: StringName = &"rural_morning"
 	if id != _music:
 		_music = id
 		Audio.play_music(id)
@@ -51,16 +48,22 @@ func _process(delta: float) -> void:
 	# (D234, the owner: "happier, a crowded market": the market by day is busy: its crowd, with chimes in it)
 	# (D516, the owner: "make the woods and the mountain different": leaves in the woods by day, wind on the mountain
 	# day and night)
-	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"mountain_wind" if place == &"mountain" else (&"night_insects" if night \
-		else (&"market_crowd" if place == &"market" else (&"forest_leaves" if place == &"forest" else &""))))
+	# (D552: no insect loop at night: the creatures one at a time, _night_creature)
+	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"mountain_wind" if place == &"mountain" else (&"" if night \
+		else (&"" if place == &"market" else (&"forest_leaves" if place == &"forest" else &""))))  # (D546: no crowd murmur: the voices are the market's background)
 	if not own_bed and amb != _ambient:
 		_ambient = amb
 		Audio.play_ambient(amb)
+	if night:
+		_creature_in -= 1.0
+		if _creature_in <= 0.0:
+			_creature_in = randf_range(CREATURE_GAP.x, CREATURE_GAP.y)
+			_night_creature()
 	if place == &"market" and not night:
 		_call_in -= 1.0
 		if _call_in <= 0.0:
-			_call_in = randf_range(6.0, 12.0)
-			_stall_call()
+			_call_in = randf_range(CHATTER_GAP.x, CHATTER_GAP.y)
+			_chatter(h < 11.0)
 
 
 # --- D541: the ambience beds, one-shots and weather (the owner's files) ---------------------------------------------
@@ -194,10 +197,91 @@ func _spirit_sound() -> void:
 
 
 ## D234: now and then a seller or a shopkeeper calls out いらっしゃいませ from their stall.
+## D544 (the owner: "the background in the day: these lines, in Japanese, clearly, sometimes, randomly one, not
+## mixed"): every few seconds one person says one fitting line: a seller or a shopkeeper, or a customer passing by;
+## おはようございます before 11. Never two at once (say()).
 var _call_in: float = 4.0
+const CHATTER_GAP: Vector2 = Vector2(4.0, 9.0)
+const SELLER_LINES: Array[String] = ["welcome", "welcome", "dozo", "thanks", "come_again", "itterasshai"]
+const CUSTOMER_LINES: Array[String] = ["hello", "buy", "yum", "kawaii", "thanks_casual", "bye"]
+var _speaking: AudioStreamPlayer3D
 
 
-func _stall_call() -> void:
+## D548 (the owner: "only the young girl and boy, the little girl and boy, the grandmother"): the background voices.
+## D552 (the owner: "the market keeps only the young girl's voice, randomly saying things in Japanese").
+const BACKGROUND_VOICES: Array[String] = ["young_girl"]
+
+
+## D552 (the owner: "at night random crickets, frogs…, not continuous"): one creature now and then, quiet between.
+const NIGHT_DIR: String = "res://assets/audio/sfx/night/"
+const CREATURE_GAP: Vector2 = Vector2(3.0, 10.0)
+var _creature_in: float = 2.0
+var _creatures: Array = []
+
+
+func _night_creature() -> void:
+	if _creatures.is_empty():
+		for f: String in ResourceLoader.list_directory(NIGHT_DIR):
+			if f.ends_with(".wav") or f.ends_with(".ogg"):
+				_creatures.append(NIGHT_DIR + f)
+	if not _creatures.is_empty():
+		_play_flat(String(_creatures[randi() % _creatures.size()]), randf_range(-12.0, -5.0))
+
+
+func _chatter(morning: bool) -> void:
+	var lines: Array[String] = (SELLER_LINES if randf() < 0.5 else CUSTOMER_LINES).duplicate()
+	if morning:
+		lines.append("morning")
+	_background_line(lines[randi() % lines.size()])
+
+
+## D548: a line from one of the background voices, heard over the market (not from anyone in it), never over another.
+func _background_line(line: String) -> void:
+	if _speaking_bg != null and is_instance_valid(_speaking_bg) and _speaking_bg.playing:
+		return
+	if _speaking != null and is_instance_valid(_speaking) and _speaking.playing:
+		return
+	var path: String = VOICE_DIR + BACKGROUND_VOICES[randi() % BACKGROUND_VOICES.size()] + "/" + line + ".ogg"
+	if not ResourceLoader.exists(path) or not Audio.output_enabled:
+		return
+	if _speaking_bg == null:
+		_speaking_bg = AudioStreamPlayer.new()
+		_speaking_bg.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		add_child(_speaking_bg)
+	_speaking_bg.stream = load(path)
+	_speaking_bg.volume_db = randf_range(-7.0, -3.0)  # (a little near or far; D550: the owner "too low")
+	_speaking_bg.play()
+
+
+var _speaking_bg: AudioStreamPlayer
+
+
+func _chatter_by_people(morning: bool) -> void:  # (D544's: the lines from the people in the market; kept for later)
+	if randf() < 0.5:
+		var lines: Array[String] = SELLER_LINES.duplicate()
+		if morning:
+			lines.append("morning")
+		_stall_call(lines[randi() % lines.size()])
+		return
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null:
+		return
+	var people: Array = []
+	for c: Variant in market.visitors.walking:
+		var v: Dictionary = market.visitors.walking[c]
+		if is_instance_valid(c) and (c as Node3D).visible and v.has("profile"):
+			people.append(c)
+	if people.is_empty():
+		_stall_call(SELLER_LINES[randi() % SELLER_LINES.size()])
+		return
+	var who: Node3D = people[randi() % people.size()]
+	var line: String = CUSTOMER_LINES[randi() % CUSTOMER_LINES.size()]
+	if morning and line == "hello":
+		line = "morning"
+	say(who, ((market.visitors.walking[who] as Dictionary).profile as CustomerProfile).character.id, line)
+
+
+func _stall_call(line: String = "welcome") -> void:
 	var callers: Array = []
 	if places.play != null:
 		for who: Variant in places.play._seller_nodes:
@@ -213,7 +297,7 @@ func _stall_call() -> void:
 	if callers.is_empty():
 		return
 	var pick: Array = callers[randi() % callers.size()]
-	say(pick[0], pick[1], "welcome")
+	say(pick[0], pick[1], line)
 
 
 ## The voice set a character speaks with ("" none).
@@ -221,11 +305,18 @@ func voice_of(character_id: StringName) -> String:
 	return String(_cast.get(String(character_id), ""))
 
 
-## `who` says `line` (hello, welcome, buy, thanks, yum, order, yay, bye) from where it stands, if nobody spoke just now.
+## `who` says `line` (hello, welcome, buy, thanks, yum, order, yay, bye; D544: morning, thanks_casual, come_again,
+## itterasshai, dozo, kawaii) from where it stands, if nobody spoke just now and nobody is speaking (never mixed).
 func say(who: Node3D, character_id: StringName, line: String) -> void:
 	if who == null or not is_instance_valid(who) or not who.is_inside_tree():
 		return
+	var market: Node = places.places.get(&"market") if places != null else null
+	if market != null and market.is_ancestor_of(who):
+		return  # (D552: in the market only the young girl's background voice speaks)
 	var now: float = Time.get_ticks_msec() / 1000.0
+	if (_speaking != null and is_instance_valid(_speaking) and _speaking.playing) \
+			or (_speaking_bg != null and is_instance_valid(_speaking_bg) and _speaking_bg.playing):
+		return  # (D544: one voice at a time; D548: the background's too)
 	if now - _last_any < GAP or now - float(_last_by.get(character_id, -99.0)) < SAME_PERSON:
 		return
 	var voice: String = voice_of(character_id)
@@ -243,3 +334,4 @@ func say(who: Node3D, character_id: StringName, line: String) -> void:
 	who.add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
+	_speaking = p

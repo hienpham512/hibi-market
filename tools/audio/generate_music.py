@@ -466,9 +466,14 @@ def _trim(x, seconds):
     return x
 
 
-def sfx_coin():  # (koban coins: two bright clinks and a little shimmer)
+# D553 (the owner: "change the sound effects to fit the new background music"): Rural Morning is in C major (its
+# pentatonic C D E G A, G and C strongest, ~92 bpm): every pitched effect on those notes.
+C_PENT = [0, 2, 4, 7, 9]
+
+
+def sfx_coin():  # (koban coins: two bright clinks and a little shimmer; D553: on E and G)
     out = np.zeros(int(0.6 * RATE))
-    for at, f in ((0.0, 2600.0), (0.07, 3300.0)):
+    for at, f in ((0.0, 2637.0), (0.07, 3136.0)):
         t = t_axis(0.5)
         clink = sum(a * np.sin(2 * np.pi * f * r * t) for r, a in ((1, 1.0), (2.76, 0.5), (5.4, 0.25))) * np.exp(-t * 14)
         i = int(at * RATE)
@@ -478,18 +483,18 @@ def sfx_coin():  # (koban coins: two bright clinks and a little shimmer)
 
 def sfx_pop():  # (a harvest: a wooden "pon" and a rustle of leaves)
     t = t_axis(0.35)
-    pon = np.sin(2 * np.pi * (520 + 300 * np.exp(-t * 30)) * t) * np.exp(-t * 16) * 0.6
+    pon = np.sin(2 * np.pi * (523.25 + 300 * np.exp(-t * 30)) * t) * np.exp(-t * 16) * 0.6  # (D553: lands on C)
     rustle = breath(len(t), 61, 0.15, 0.5) * np.exp(-t * 12) * 0.15
     return pon + rustle
 
 
 def sfx_chime():  # (an upgrade: a rising koto run in the yo scale, then a bell)
     out = np.zeros(int(1.8 * RATE))
-    for k, d in enumerate([0, 2, 4, 5, 7]):
-        n = koto(hz(degree(74, YO, d)), 0.4, 0.8)
+    for k, d in enumerate([0, 1, 2, 3, 4]):  # (D553: C D E G A)
+        n = koto(hz(degree(72, C_PENT, d)), 0.4, 0.8)
         i = int(k * 0.08 * RATE)
         out[i:i + len(n)] += n[: len(out) - i]
-    b = bell(hz(98), 1.6, 0.9)
+    b = bell(hz(96), 1.6, 0.9)  # (D553: C)
     i = int(0.42 * RATE)
     out[i:i + len(b)] += b[: len(out) - i]
     return out
@@ -499,7 +504,7 @@ def sfx_knock():  # (placing: hyoshigi, two wooden clappers)
     out = np.zeros(int(0.35 * RATE))
     for at in (0.0, 0.11):
         t = t_axis(0.12)
-        clap = (np.sin(2 * np.pi * 1350 * t) + 0.6 * np.sin(2 * np.pi * 2900 * t)) * np.exp(-t * 70)
+        clap = (np.sin(2 * np.pi * 1318.5 * t) + 0.6 * np.sin(2 * np.pi * 2637.0 * t)) * np.exp(-t * 70)  # (D553: E)
         clap += breath(len(t), 62, 0.2, 0.6) * np.exp(-t * 120) * 0.4
         i = int(at * RATE)
         out[i:i + len(clap)] += clap * (0.5 if at else 0.4)
@@ -510,8 +515,8 @@ def sfx_fanfare():  # (a goal or an order done: taiko "don!", then a festival-fl
     out = np.zeros(int(1.6 * RATE))
     d = taiko(0.8, 0.9)
     out[: len(d)] += d
-    for k, (deg, ln) in enumerate([(4, 0.12), (5, 0.12), (7, 0.5)]):
-        f = flute(hz(degree(79, YO, deg)), ln, 0.9, "shinobue")
+    for k, (m, ln) in enumerate([(79, 0.12), (81, 0.12), (84, 0.5)]):  # (D553: G A C)
+        f = flute(hz(m), ln, 0.9, "shinobue")
         i = int((0.12 + k * 0.13) * RATE)
         out[i:i + len(f)] += f[: len(out) - i]
     c = chanchiki(0.3, 1.0)
@@ -521,11 +526,11 @@ def sfx_fanfare():  # (a goal or an order done: taiko "don!", then a festival-fl
 
 def sfx_click():  # (a soft wooden tick)
     t = t_axis(0.06)
-    return (np.sin(2 * np.pi * 1700 * t) * np.exp(-t * 160)) * 0.35
+    return (np.sin(2 * np.pi * 1568.0 * t) * np.exp(-t * 160)) * 0.35  # (D553: G)
 
 
 def sfx_bell():  # (a small furin bell)
-    return bell(hz(93), 1.6, 0.9)
+    return bell(hz(91), 1.6, 0.9)  # (D553: G)
 
 
 def sfx_wind_chime():  # (glass wind chimes, a few touching)
@@ -540,14 +545,14 @@ def sfx_wind_chime():  # (glass wind chimes, a few touching)
 
 def sfx_rin():  # (a temple rin bowl: a long, soft ring)
     t = t_axis(3.0)
-    out = sum(a * np.sin(2 * np.pi * 880.0 * r * t + 0.002 * np.sin(2 * np.pi * 4 * t)) * np.exp(-t * dcy)
+    out = sum(a * np.sin(2 * np.pi * 784.0 * r * t + 0.002 * np.sin(2 * np.pi * 4 * t)) * np.exp(-t * dcy)
               for r, a, dcy in ((1, 1.0, 0.9), (2.71, 0.4, 1.5), (5.0, 0.15, 2.6)))
     return out * np.minimum(1, t * 600) * 0.22
 
 
 def sfx_legendary():  # (a legendary guest: a deep gong swelling, and a shimmer of bells)
     t = t_axis(3.5)
-    gong = sum(a * np.sin(2 * np.pi * 110.0 * r * t) * np.exp(-t * dcy) for r, a, dcy in ((1, 1.0, 0.6), (1.48, 0.6, 0.8), (2.33, 0.4, 1.1), (3.1, 0.2, 1.6)))
+    gong = sum(a * np.sin(2 * np.pi * 130.81 * r * t) * np.exp(-t * dcy) for r, a, dcy in ((1, 1.0, 0.6), (1.48, 0.6, 0.8), (2.33, 0.4, 1.1), (3.1, 0.2, 1.6)))
     gong *= np.minimum(1, t * 30) * 0.35
     rng = np.random.default_rng(64)
     for k in range(6):
@@ -636,15 +641,20 @@ def shaker(vel=1.0, seed=0):
 CHORDS = {"Dm": (0, [0, 3, 7]), "C": (-2, [0, 4, 7]), "F": (3, [0, 4, 7]), "G": (5, [0, 4, 7]),
           "Bb": (-4, [0, 4, 7]), "A": (7, [0, 4, 7]), "Am": (7, [0, 3, 7]), "Gm": (5, [0, 3, 7])}
 PROGRESSIONS = [["Dm", "C", "Bb", "A"], ["Dm", "C", "F", "G"], ["Dm", "Am", "Bb", "C"], ["Gm", "Dm", "Bb", "A"]]
+# D545 (the owner: "make it sound happy, use the flute too"): D major's bright chords under the yo scale
+CHORDS.update({"D": (0, [0, 4, 7]), "Bm": (-3, [0, 3, 7]), "Em": (2, [0, 3, 7])})
+HAPPY = [["D", "G", "A", "D"], ["D", "Bm", "G", "A"], ["G", "A", "D", "Bm"], ["D", "G", "Em", "A"]]
+FLUTE_CELLS = [[1.0], [0.5, 0.5], [1.5, 0.5], [2.0], [1.0, 1.0], [0.5, 0.5, 1.0]]
 
 
-def _motif(rng, bars, start, lo, hi):
+def _motif(rng, bars, start, lo, hi, cells_spec=None):
     """A busy shamisen phrase over `bars` bars: sixteenths and eighths, mostly whole steps and thirds inside D minor's
     pentatonic, a held note (with a slide in) to end; [(beat, beats, scale index, grace)]."""
     notes = []
     beat = 0.0
     i = start
-    cells = [[0.25, 0.25, 0.5], [0.5, 0.25, 0.25], [0.5, 0.5], [0.25, 0.25, 0.25, 0.25], [0.25, 0.25, 0.25, 0.25], [0.75, 0.25], [1.0]]
+    # (D545, the owner: "too fast": eighths and quarters, a held note now and then, a quick pair only as an ornament)
+    cells = cells_spec or [[0.5, 0.5], [1.0], [0.5, 0.5, 1.0], [1.5, 0.5], [1.0, 1.0], [0.25, 0.25, 0.5], [2.0]]
     while beat < bars * 4 - 1.0:
         cell = cells[rng.integers(len(cells))]
         direction = 1 if rng.random() < 0.5 else -1
@@ -655,8 +665,8 @@ def _motif(rng, bars, start, lo, hi):
             if rng.random() < 0.25:
                 direction = -direction
             i = int(np.clip(i + step, lo, hi))
-        if rng.random() < 0.2 and beat < bars * 4 - 1.5:
-            beat += 0.5  # (a breath)
+        if rng.random() < 0.35 and beat < bars * 4 - 1.5:
+            beat += 1.0  # (a breath)
     notes.append((float(bars * 4 - 1.0), 1.0, start, -2))  # (home, slid into from below)
     return notes
 
@@ -670,9 +680,11 @@ def compose_market(name, spec):
     tr = Track(total)
     prog = [c for p in spec["progressions"] for c in p]  # (a chord each bar, round and round)
 
+    scale = spec.get("scale", PENTA)
+
     def pent(i):  # (the i-th note of the pentatonic from D4: 5 is D5, the reference's middle)
-        o, s = divmod(i, len(PENTA))
-        return root + 12 * o + PENTA[s]
+        o, s = divmod(i, len(scale))
+        return root + 12 * o + scale[s]
 
     for bar in range(bars):
         at = bar * 4 * beat_s
@@ -701,10 +713,22 @@ def compose_market(name, spec):
                 break
             if rng.random() < spec.get("rest", 0.0) and half == 1:
                 continue
-            for beat, d, i, grace in _motif(rng, 2, home, lo, hi):
+            voices = spec.get("voices", ["shamisen", "shamisen"])
+            voice = voices[half % len(voices)]  # (D545: the flute calls, the shamisen answers)
+            if spec.get("together"):
+                voice = "shamisen"  # (D546: the shamisen carries the tune all through; the flute sings over it below)
+            for beat, d, i, grace in _motif(rng, 2, home, lo, hi, FLUTE_CELLS if voice == "flute" else None):
                 at = (b + 2 * half) * 4 * beat_s + beat * beat_s
                 m = pent(i)
-                tr.add(at, shamisen2(hz(m), d * beat_s, spec["lead"] * (1.0 if beat % 1 == 0 else 0.78), grace=grace))
+                if voice == "flute":
+                    tr.add(at, flute(hz(m + 12), d * beat_s * 0.95, spec.get("flute", 1.0), "shinobue"))
+                else:
+                    tr.add(at, shamisen2(hz(m), d * beat_s, spec["lead"] * (1.0 if beat % 1 == 0 else 0.78), grace=grace))
+            if spec.get("together") and ((b // 4) % 2 == 1 or half == 1):
+                # (D546, the owner: "mix all": the flute over the shamisen, longer notes, a little above)
+                for beat, d, i, _g in _motif(rng, 2, home + 2, lo + 2, hi + 2, [[2.0], [1.0, 1.0], [1.5, 0.5], [1.0, 0.5, 0.5]]):
+                    at = (b + 2 * half) * 4 * beat_s + beat * beat_s
+                    tr.add(at, flute(hz(pent(i) + 12), d * beat_s * 0.95, spec.get("flute", 1.0), "shinobue"))
         b += 4
     buf = _lowpass(tr.buf, 5200.0 / (RATE / 2))  # (the reference's soft top: highs ~11%, little air)
     tr.buf = buf
@@ -712,23 +736,244 @@ def compose_market(name, spec):
 
 
 MARKET_REF = {
-    "market_day": {"seed": 72, "bpm": 72, "root": 62, "bars": 32, "keys": 2.6, "pad": 2.2, "bass": 0.7, "shaker": 1.0, "lead": 1.2,
-                   "progressions": [PROGRESSIONS[0], PROGRESSIONS[1], PROGRESSIONS[2], PROGRESSIONS[0]], "lead_from": 2, "rest": 0.15},
+    # D545 (the owner: "happy, with the flute"): the bright yo scale over D major, the festival flute calling and the
+    # shamisen answering, 64 bpm
+    # D546 (the owner: "regenerate, mix all, happy like the reference"): a new tune; the shamisen and the flute together
+    "market_day": {"seed": 91, "bpm": 66, "root": 62, "bars": 32, "keys": 2.4, "pad": 1.8, "bass": 0.75, "shaker": 0.8, "lead": 1.25,
+                   "flute": 0.55, "scale": YO, "voices": ["shamisen", "shamisen"], "together": True,
+                   "progressions": [HAPPY[0], HAPPY[1], HAPPY[2], HAPPY[3]], "lead_from": 2, "rest": 0.2},
 }
+
+
+# --- D547: the market by day, the reference's style with natural-sounding instruments ------------------------------
+# The owner: "the music sounds weird; regenerate again with the same style". What sounded weird was the synthesis
+# (stacked sines, a machine grid, mono), so: a plucked string simulated (Karplus-Strong) for the shamisen and the koto,
+# a breathing flute, small human timing and loudness changes, and stereo (each instrument in its place, a wide room).
+# The reference's style (D543's measurements): D minor's pentatonic over Dm, C, F, G, Bb, A; a relaxed tempo; the
+# shamisen leading over keys, bass and a soft shaker; the flute singing with it. Our own melodies.
+
+def ks_string(f, dur, vel=1.0, bright=0.6, decay=0.996, buzz=0.0, seed=0):
+    """A plucked string (Karplus-Strong): a burst of noise circulating in a delay line one period long, averaged a
+    little each pass (the string losing its highs). `bright` shapes the pluck; `buzz` adds the shamisen's sawari (a
+    soft clip on the string's motion)."""
+    n = int((dur + 1.2) * RATE)
+    period = max(2, int(round(RATE / f)))
+    rng = np.random.default_rng(seed)
+    burst = rng.uniform(-1, 1, period)
+    # (a softer pluck: the burst smoothed, less so when bright)
+    k = max(1, int((1.0 - bright) * 6))
+    burst = np.convolve(burst, np.ones(k) / k, mode="same")
+    out = np.zeros(n)
+    buf = burst.copy()
+    idx = 0
+    for i in range(n):
+        v = buf[idx]
+        out[i] = v
+        nxt = buf[(idx + 1) % period]
+        new = decay * 0.5 * (v + nxt)
+        if buzz:
+            new = np.tanh(new * (1 + buzz * 3)) / (1 + buzz * 0.6)
+        buf[idx] = new
+        idx = (idx + 1) % period
+    t = np.arange(n) / RATE
+    env = np.minimum(1.0, t * 3000) * np.clip((dur + 1.2 - t) / 0.3, 0, 1)
+    return out * env * vel * 0.32
+
+
+_KS_CACHE = {}
+
+
+def ks(f, dur, vel, bright, decay, buzz, seed):
+    """ks_string, cached by its pitch and settings (a tune repeats its notes: the slow loop runs once per note)."""
+    key = (round(f, 2), round(dur, 2), bright, decay, buzz, seed % 4)
+    if key not in _KS_CACHE:
+        _KS_CACHE[key] = ks_string(f, dur, 1.0, bright, decay, buzz, seed % 4)
+    return _KS_CACHE[key] * vel
+
+
+def soft_flute(f, dur, vel=1.0, seed=0):
+    """A breathing bamboo flute: a slow swell in, a gentle vibrato arriving late, the pitch drifting a hair, breath
+    noise strongest at the start, a soft release."""
+    t = t_axis(dur + 0.4)
+    rng = np.random.default_rng(seed)
+    env = np.minimum(1.0, t / 0.09) ** 1.5 * np.clip((dur + 0.35 - t) / 0.35, 0, 1)
+    drift = 1 + 0.003 * np.sin(2 * np.pi * rng.uniform(0.2, 0.5) * t + rng.uniform(0, 6))
+    vib = 1 + 0.005 * np.sin(2 * np.pi * 5.4 * t) * np.clip((t - 0.25) / 0.4, 0, 1)
+    phase = 2 * np.pi * np.cumsum(f * vib * drift) / RATE
+    tone = np.sin(phase) + 0.22 * np.sin(2 * phase) + 0.06 * np.sin(3 * phase)
+    air = breath(len(t), seed + 3, 0.06, 0.4) * (0.07 + 0.12 * np.exp(-t * 8))
+    return (tone + air) * env * vel * 0.2
+
+
+class StereoTrack:
+    def __init__(self, seconds):
+        self.n = int(seconds * RATE)
+        self.L = np.zeros(self.n + RATE * 6)
+        self.R = np.zeros(self.n + RATE * 6)
+
+    def add(self, at, sound, pan=0.0):
+        i = max(0, int(at * RATE))
+        j = min(len(self.L), i + len(sound))
+        a = np.cos((pan + 1) * np.pi / 4)
+        b = np.sin((pan + 1) * np.pi / 4)
+        self.L[i:j] += sound[: j - i] * a * 1.41
+        self.R[i:j] += sound[: j - i] * b * 1.41
+
+
+def write_ogg_stereo(path, L, R):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    wav = path[:-4] + ".tmp.wav"
+    both = np.empty(len(L) * 2)
+    both[0::2] = np.clip(L, -1, 1)
+    both[1::2] = np.clip(R, -1, 1)
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes((both * 32000).astype("<i2").tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "vorbis", "-strict", "-2", "-q:a", "6", path], check=True)
+    os.remove(wav)
+    print("WROTE", path, "%.1f s (stereo)" % (len(L) / RATE))
+
+
+def compose_market2(name, spec):
+    rng = np.random.default_rng(spec["seed"])
+    bpm, root = spec["bpm"], spec["root"]
+    beat_s = 60.0 / bpm
+    bars = spec["bars"]
+    total = bars * 4 * beat_s
+    tr = StereoTrack(total)
+    prog = [c for p in spec["progressions"] for c in p]
+    scale = spec.get("scale", PENTA)
+
+    def note(i):
+        o, s = divmod(i, len(scale))
+        return root + 12 * o + scale[s]
+
+    def human(at):
+        return at + rng.normal(0, 0.008)
+
+    for bar in range(bars):
+        at = bar * 4 * beat_s
+        r, notes = CHORDS[prog[bar % len(prog)]]
+        fs = [hz(root - 12 + r + n + (12 if r + n < -2 else 0)) for n in notes]
+        tr.add(at, epiano(fs, 4 * beat_s, spec["keys"] * rng.uniform(0.9, 1.05)), -0.25)
+        tr.add(human(at + 2.5 * beat_s), epiano(fs, 1.5 * beat_s, spec["keys"] * 0.4), -0.25)
+        if bar % 2 == 0:
+            tr.add(at, warm_pad(fs, 8 * beat_s + 2.0, spec["pad"]), 0.0)
+        # the koto: a soft broken chord up through the bar, from the right
+        for k, n in enumerate([0, 1, 2, 1, 2, 1]):
+            m = root - 12 + r + notes[n] + 12
+            tr.add(human(at + k * (4 / 6) * beat_s), ks(hz(m), 0.6 * beat_s, spec["koto"] * rng.uniform(0.75, 1.0), 0.3, 0.996, 0.0, bar + k), 0.45)
+        tr.add(human(at), bass_pluck(hz(root - 24 + r), 2 * beat_s, spec["bass"]), 0.0)
+        tr.add(human(at + 2 * beat_s), bass_pluck(hz(root - 24 + r + (7 if bar % 2 == 0 else 12)), 2 * beat_s, spec["bass"] * 0.8), 0.0)
+        for k in range(8):
+            tr.add(human(at + k * 0.5 * beat_s), shaker(spec["shaker"] * (1.0 if k % 2 == 0 else 0.8) * rng.uniform(0.8, 1.1), seed=bar * 8 + k), 0.3)
+    b = spec.get("lead_from", 2)
+    while b + 2 <= bars:
+        high = (b // 8) % 2 == 1
+        for half, (lo, hi, home) in enumerate(((3, 11, 7 if high else 5), (2, 9, 5 if high else 3))):
+            if b + 2 * half + 2 > bars:
+                break
+            for beat, d, i, grace in _motif(rng, 2, home, lo, hi):
+                at = human((b + 2 * half) * 4 * beat_s + beat * beat_s)
+                vel = spec["lead"] * (1.0 if beat % 1 == 0 else 0.8) * rng.uniform(0.85, 1.05)
+                if grace:  # (a quick note before: the shamisen's ornament)
+                    tr.add(at - 0.05, ks(hz(note(i) + (2 if grace > 0 else -2)), 0.06, vel * 0.5, 0.5, 0.993, 0.06, int(beat * 7)), -0.1)
+                tr.add(at, ks(hz(note(i)), d * beat_s, vel, 0.5, 0.9935, 0.06, int(beat * 13) + i), -0.1)
+            if (b // 4) % 2 == 1 or half == 1:  # (the flute sings with it, above, longer notes)
+                for beat, d, i, _g in _motif(rng, 2, home + 2, lo + 2, hi + 2, [[2.0], [1.0, 1.0], [1.5, 0.5], [1.0, 0.5, 0.5]]):
+                    at = human((b + 2 * half) * 4 * beat_s + beat * beat_s)
+                    tr.add(at, soft_flute(hz(note(i)), d * beat_s * 0.95, spec["flute"] * rng.uniform(0.85, 1.0), int(at * 10)), 0.2)
+        b += 4
+    n = int(total * RATE)
+    out = []
+    for ch, seed in ((tr.L, 11), (tr.R, 23)):  # (a different room on each side: width)
+        x = _lowpass(ch, 3800.0 / (RATE / 2))  # (the reference's soft top)
+        x = reverb(x, seconds=2.6, wet=0.3, seed=seed)
+        loop = x[:n].copy()
+        tail = x[n:]
+        loop[: len(tail)] += tail[:n]
+        out.append(loop)
+    peak = max(np.max(np.abs(out[0])), np.max(np.abs(out[1])))
+    L, R = (np.tanh(c / peak * 1.3) / np.tanh(1.3) * 0.7 for c in out)  # (as loud as the reference)
+    write_ogg_stereo(os.path.join(MUSIC_DIR, name + ".ogg"), L, R)
+
+
+MARKET2 = {
+    "market_day": {"seed": 120, "bpm": 66, "root": 62, "bars": 32, "keys": 4.0, "pad": 3.0, "koto": 0.4, "bass": 1.6,
+                   "shaker": 0.5, "lead": 0.75, "flute": 0.6, "scale": PENTA,
+                   "progressions": [PROGRESSIONS[0], PROGRESSIONS[1], PROGRESSIONS[2], PROGRESSIONS[1]], "lead_from": 2},
+}
+
+
+# --- D552: the night's creatures, one at a time (the owner: "at night random crickets, frogs…, not continuous") --------
+NIGHT_DIR = "assets/audio/sfx/night"
+
+
+def night_cricket(seed):
+    """A field cricket: two to four chirps, each a few quick pulses of a high tone, a pause between."""
+    rng = np.random.default_rng(seed)
+    f = rng.uniform(4100, 4900)
+    out = np.zeros(int(2.2 * RATE))
+    at = 0.05
+    for _c in range(int(rng.integers(2, 5))):
+        for _p in range(int(rng.integers(3, 5))):
+            n = int(0.018 * RATE)
+            tt = np.arange(n) / RATE
+            pulse = np.sin(2 * np.pi * f * tt) * np.sin(np.pi * tt / 0.018)
+            i = int(at * RATE)
+            out[i:i + n] += pulse[: len(out) - i]
+            at += 0.032
+        at += rng.uniform(0.25, 0.4)
+    return out[: int((at + 0.1) * RATE)] * 0.35
+
+
+def night_frog(seed):
+    """A small frog: one to three croaks, each a low buzzy tone in quick pulses, a little rise in pitch."""
+    rng = np.random.default_rng(seed)
+    f = rng.uniform(260, 420)
+    out = np.zeros(int(2.0 * RATE))
+    at = 0.02
+    for _c in range(int(rng.integers(1, 4))):
+        dur = rng.uniform(0.16, 0.3)
+        tt = t_axis(dur)
+        pitch = f * (1 + 0.12 * tt / dur)
+        ph = 2 * np.pi * np.cumsum(pitch) / RATE
+        tone = np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph) + 0.2 * np.sin(5 * ph)
+        gate = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * rng.uniform(22, 32) * tt))
+        env = np.sin(np.pi * tt / dur) ** 0.6
+        i = int(at * RATE)
+        out[i:i + len(tt)] += (tone * gate * env)[: len(out) - i]
+        at += dur + rng.uniform(0.12, 0.3)
+    return out[: int((at + 0.05) * RATE)] * 0.22
+
+
+def write_night():
+    os.makedirs(NIGHT_DIR, exist_ok=True)
+    for k in range(3):
+        write_wav(os.path.join(NIGHT_DIR, "cricket_%d.wav" % (k + 1)), reverb(night_cricket(300 + k), 1.2, 0.2))
+        write_wav(os.path.join(NIGHT_DIR, "frog_%d.wav" % (k + 1)), reverb(night_frog(400 + k), 1.0, 0.18))
 
 
 def main(names):
     for name, (make, length) in SFX.items():
         if not names or name in names or "sfx" in names:
             write_wav(os.path.join(SFX_DIR, name + ".wav"), _trim(make(), length))
+    if names == ["night"]:  # (D552)
+        write_night()
+        return
     if names == ["sfx"]:
         return
     for name, spec in TRACKS.items():
         if (not names or name in names) and name not in MARKET_REF:
             compose(name, spec)
     for name, spec in MARKET_REF.items():  # (D543)
-        if not names or name in names:
+        if (not names or name in names) and name not in MARKET2:
             compose_market(name, spec)
+    for name, spec in MARKET2.items():  # (D547)
+        if not names or name in names:
+            compose_market2(name, spec)
     for name, make in AMBIENT.items():
         if not names or name in names:
             write_ogg(os.path.join(AMBIENT_DIR, name + ".ogg"), make())
