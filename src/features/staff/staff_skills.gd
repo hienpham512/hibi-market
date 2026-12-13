@@ -20,13 +20,25 @@ const SKILLS: Dictionary = {
 	"tree_talker": ["Talks to trees", "Trees bear 20% sooner"],
 	"animal_friend": ["Names every animal", "Animals are ready 20% sooner"],
 	"gentle_giant": ["Gentle giant", "One more from each gathering"],
+	# D527: the night spirits'
+	"fox_fire": ["Fox-fire", "Night customers give 20% more"],
+	"shrewd_trader": ["Shrewd trader", "Sales fetch 10% more coins"],
+	"cats_eyes": ["Cat's eyes", "Serves 20% faster"],
+	"house_luck": ["House luck", "Rare customers come 15% more often"],
+	"loves_water": ["Loves water", "Crops ripen 20% sooner"],
+	"trees_listen": ["Trees listen", "Fruit comes 20% sooner"],
+	"gentle_night": ["Gentle at night", "Animals are ready 20% sooner"],
+	"strong_arms": ["Strong arms", "One more from each gathering"],
 }
 const _WORDS: Array = ["Generous", "1 in 5 buyers takes one more", "Sweet tooth", "Sweets sell for 10% more", "Calm",  # i18n
 	"The line waits 30% longer", "Early riser", "Refills before a good runs low", "Crowd puller", "20% more customers come",  # i18n
 	"Booming voice", "20% more customers, one more in line", "Quick hands", "Serves 20% faster", "Counts twice",  # i18n
 	"10% more coins on each sale", "Sings while hoeing", "Works two plots each trip", "Perfect rows",  # i18n
 	"One more rice from each paddy", "Talks to trees", "Trees bear 20% sooner", "Names every animal",  # i18n
-	"Animals are ready 20% sooner", "Gentle giant", "One more from each gathering"]  # i18n
+	"Animals are ready 20% sooner", "Gentle giant", "One more from each gathering",  # i18n
+	"Fox-fire", "Night customers give 20% more", "Shrewd trader", "Sales fetch 10% more coins", "Cat's eyes",  # i18n
+	"House luck", "Rare customers come 15% more often", "Loves water", "Crops ripen 20% sooner", "Trees listen",  # i18n
+	"Fruit comes 20% sooner", "Gentle at night", "Strong arms"]  # i18n
 
 const SWEETS_PRICE: float = 1.1
 const CALM_PATIENCE: float = 1.3
@@ -35,6 +47,21 @@ const QUICK_SERVE: float = 1.2
 const COUNTS_TWICE_PRICE: float = 1.1
 const TREE_SOONER: float = 1.2
 const ANIMAL_SOONER: float = 1.2
+const FOX_FIRE_TIPS: float = 1.2
+const SHREWD_PRICE: float = 1.1
+const HOUSE_LUCK: float = 1.15
+const WATER_SOONER: float = 1.2
+
+
+## D527: is someone with this skill at work now (on their shift, with any job)?
+static func anyone(state: GameState, skill: String) -> bool:
+	if state == null:
+		return false
+	for who: Variant in state.staff:
+		if of(state, String(who)) == skill and not String((state.staff[who] as Dictionary).get("job", "")).is_empty() \
+				and state.on_shift(String(who)):
+			return true
+	return false
 
 
 ## A hired one's skill ("" none).
@@ -58,7 +85,8 @@ static func working(state: GameState, skill: String, jobs: Array) -> bool:
 	if state == null:
 		return false
 	for who: Variant in state.staff:
-		if of(state, String(who)) == skill and jobs.has(String((state.staff[who] as Dictionary).get("job", ""))):
+		if of(state, String(who)) == skill and jobs.has(String((state.staff[who] as Dictionary).get("job", ""))) \
+				and state.on_shift(String(who)):  # (D527: only while on their shift)
 			return true
 	return false
 

@@ -315,6 +315,12 @@ msgstr "採集物が30%増えます。"
 msgid "?"
 msgstr "？"
 
+msgid "A big blue ogre, gentle with every animal."
+msgstr "大きな青鬼。どの動物にもやさしい。"
+
+msgid "A cat spirit who sees every customer in the dark."
+msgstr "暗がりでもお客さんを見逃さない猫の妖。"
+
 msgid "A chicken"
 msgstr "ニワトリ"
 
@@ -359,6 +365,9 @@ msgstr "漁師さん"
 
 msgid "A fisherman's catch: %s"
 msgstr "漁師の獲物：%s"
+
+msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
+msgstr "提灯色の着物の狐の娘。狐火で売る。"
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
@@ -456,6 +465,9 @@ msgstr "珍しいお客さん"
 msgid "A rare seed"
 msgstr "珍しい種"
 
+msgid "A red ogre who carries twice what anyone else can."
+msgstr "誰よりも二倍運ぶ赤鬼。"
+
 msgid "A sale at a level-1 stall"
 msgstr "レベル1の屋台での1回の販売"
 
@@ -500,6 +512,9 @@ msgstr "仲間の町"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "ここには木を植えられません：空いた草地を選んでください。"
+
+msgid "A tree spirit who whispers the fruit awake."
+msgstr "実をささやいて目覚めさせる木の精。"
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなします：%s。"
@@ -548,6 +563,9 @@ msgstr "午後、雰囲気が高いとき"
 
 msgid "Afternoons, more during festivals"
 msgstr "午後、祭りの日はもっと"
+
+msgid "Aka-oni"
+msgstr "赤鬼"
 
 msgid "Akane"
 msgstr "茜"
@@ -687,6 +705,9 @@ msgstr "青鬼"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "青鬼は大きくてやさしい鬼で、どの屋根の下でも身をかがめます。体の大きさが恥ずかしくて、ささやき声で話します。"
 
+msgid "Ao-oni"
+msgstr "青鬼"
+
 msgid "Apprentice"
 msgstr "見習い"
 
@@ -740,6 +761,9 @@ msgstr "戻る (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "貨物船がまた出航したら戻ってきます。"
+
+msgid "Bakeneko"
+msgstr "化け猫"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -1122,6 +1146,9 @@ msgstr "カステラ"
 msgid "Cat's bed"
 msgstr "猫の寝床"
 
+msgid "Cat's eyes"
+msgstr "猫の目"
+
 msgid "Catch %d fish"
 msgstr "魚を%d匹釣る"
 
@@ -1502,6 +1529,9 @@ msgstr "作物の成長が早い"
 
 msgid "Crops growing"
 msgstr "育っている作物"
+
+msgid "Crops ripen 20% sooner"
+msgstr "作物が20%早く実る"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "ランクごとに作物が2%高く売れます。"
@@ -2229,6 +2259,9 @@ msgstr "注文取りは4人までです。"
 msgid "Fox shrine"
 msgstr "狐の社"
 
+msgid "Fox-fire"
+msgstr "狐火"
+
 msgid "Foxes"
 msgstr "狐"
 
@@ -2252,6 +2285,9 @@ msgstr "果物"
 
 msgid "Fruit basket"
 msgstr "果物かご"
+
+msgid "Fruit comes 20% sooner"
+msgstr "果実が20%早く実る"
 
 msgid "Fruit per picking"
 msgstr "1回の収穫量"
@@ -2312,6 +2348,9 @@ msgstr "はずれで木・竹・石を集めます。"
 
 msgid "Generous"
 msgstr "気前がいい"
+
+msgid "Gentle at night"
+msgstr "夜はやさしく"
 
 msgid "Gentle giant"
 msgstr "やさしい大男"
@@ -2754,6 +2793,9 @@ msgstr "暑い"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "温かい麺、汁物、お茶が高く売れます。"
 
+msgid "House luck"
+msgstr "座敷の福"
+
 msgid "How to do it"
 msgstr "やり方"
 
@@ -3009,6 +3051,9 @@ msgstr "かき氷屋"
 msgid "Kamado stove"
 msgstr "かまど"
 
+msgid "Kappa"
+msgstr "河童"
+
 msgid "Kappa-kun"
 msgstr "河童くん"
 
@@ -3041,6 +3086,9 @@ msgstr "変更を確定しますか？"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "夕方まで屋台の品物を切らさないように。"
+
+msgid "Keeps the paddies wet and the crops cool all night."
+msgstr "夜じゅう田を潤し、作物を涼しく保つ。"
 
 msgid "Keeps the sweets kitchen's queue going."
 msgstr "菓子工房の予約を回し続けます。"
@@ -3089,6 +3137,9 @@ msgstr "狐の像があると来やすい"
 
 msgid "Kitsune udon"
 msgstr "きつねうどん"
+
+msgid "Kitsune-san"
+msgstr "狐さん"
 
 msgid "Kodama"
 msgstr "木霊"
@@ -3344,6 +3395,9 @@ msgstr "ハス"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "声が大きく温かい、みんなに大根をおまけ。"
+
+msgid "Loves water"
+msgstr "水が好き"
 
 msgid "Low"
 msgstr "低"
@@ -3773,6 +3827,18 @@ msgstr "夜の市場"
 
 msgid "Night customers"
 msgstr "夜のお客さま"
+
+msgid "Night customers give 20% more"
+msgstr "夜のお客さんが20%多くはずむ"
+
+msgid "Night farm helper"
+msgstr "夜の農場手伝い"
+
+msgid "Night seller"
+msgstr "夜の売り子"
+
+msgid "Night spirits"
+msgstr "夜の妖たち"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "夜：妖怪たちが買い物に来ます。心付けも少し多めです。"
@@ -4560,6 +4626,9 @@ msgstr "珍品コーナー · 心付け（夜のチップ）で支払い：所�
 msgid "Rare customers"
 msgstr "珍しいお客さん"
 
+msgid "Rare customers come 15% more often"
+msgstr "珍しいお客さんが15%多く来る"
+
 msgid "Rare finds"
 msgstr "珍しい掘り出し物"
 
@@ -4758,6 +4827,9 @@ msgstr "部屋"
 msgid "Rope"
 msgstr "縄"
 
+msgid "Round-bellied trader who never lets a coin go."
+msgstr "一文も逃さない太鼓腹の商人。"
+
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "おつかい係：品物がそろった注文を届けてくれます。"
 
@@ -4811,6 +4883,9 @@ msgstr "桜の木"
 
 msgid "Sales"
 msgstr "売上"
+
+msgid "Sales fetch 10% more coins"
+msgstr "売り上げが10%増える"
 
 msgid "Same as yesterday"
 msgstr "昨日と同じ"
@@ -5045,6 +5120,9 @@ msgstr "区画を見せる"
 
 msgid "Show these tips when the weather changes"
 msgstr "天気が変わったらこのヒントを表示"
+
+msgid "Shrewd trader"
+msgstr "商売上手"
 
 msgid "Shrine charm"
 msgstr "お守り"
@@ -5367,6 +5445,9 @@ msgstr "いちご"
 msgid "Street lantern"
 msgstr "街灯"
 
+msgid "Strong arms"
+msgstr "力持ち"
+
 msgid "Study"
 msgstr "書斎"
 
@@ -5664,6 +5745,9 @@ msgstr "収穫は蔵に入ります。"
 msgid "The homes are full: build another home."
 msgstr "家がいっぱいです。もう一軒建てましょう。"
 
+msgid "The house child: where she sits, luck comes in."
+msgstr "座敷わらし：座るところに福が来る。"
+
 msgid "The house grows from Town level %d."
 msgstr "町レベル%dから家を広げられます。"
 
@@ -5816,6 +5900,12 @@ msgstr "倉から自分で補充します：今日は%d個並べました。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"
+
+msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
+msgstr "昼に働きます（午前5時〜午後7時）。夜は妖たちが交代します：「夜の妖たち」へ。"
+
+msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
+msgstr "夜に働きます（午後7時〜午前5時）。昼の人たちが家にいる間、市場の店で売り、農場を手伝います。給料は昼の人たちと同じ。"
 
 msgid "Things ready on the farm"
 msgstr "畑で準備ができたもの"
@@ -6071,6 +6161,9 @@ msgstr "木が15%早く実をつけます。"
 
 msgid "Trees fruit 5% faster a rank."
 msgstr "ランクごとに木が5%早く実をつけます。"
+
+msgid "Trees listen"
+msgstr "木が聞く"
 
 msgid "Tsukemono"
 msgstr "漬物"
@@ -6441,8 +6534,8 @@ msgstr "ウールの布"
 msgid "Work here"
 msgstr "ここで働く"
 
-msgid "Working here  %d/%d"
-msgstr "ここで働く人  %d/%d"
+msgid "Working here: by day %d/%d · by night %d/%d"
+msgstr "ここで働く人：昼 %d/%d · 夜 %d/%d"
 
 msgid "Works two plots each trip"
 msgstr "1回で2つの畑を手入れ"

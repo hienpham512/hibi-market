@@ -319,6 +319,8 @@ static func growth(state: GameState, field: String) -> float:
 	if crop == null:
 		return 1.0
 	var seconds: float = 8.0 if state.quick() else float(crop.grow_seconds) / (1.0 + skill_bonus(state, "crop_speed"))  # (#35, #24)
+	if StaffSkills.working(state, "loves_water", ["fields"]):  # (D527: Kappa tends them by night)
+		seconds /= StaffSkills.WATER_SOONER
 	if Extras.blessed(state):  # (a Mythic spirit's favour: D93)
 		seconds /= Extras.BLESSING_GROWTH
 	return clampf(float(state.now() - int(f.planted_at)) / seconds, 0.0, 1.0)
@@ -618,7 +620,7 @@ func _in_setup_order(store: String, shelf: Dictionary) -> Dictionary:
 ## setup list (at the room a good has there, if it wasn't listed), so the list shows it at 0 and its seller refills it
 ## as soon as the storehouse has some.
 func _keep_on_list(store: String, key: String) -> void:
-	if game.sellers_at(store).is_empty():
+	if game.sellers_at(store, true).is_empty():
 		return
 	var setup: Dictionary = game.setups.get(store, {"order": [], "qty": {}})
 	var order: Array = setup.get("order", [])
@@ -680,6 +682,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 	var paid: int = sell_price(game, item) * (1 + extra)
 	if item != null and String(item.store) == "sweets" and StaffSkills.at_store(game, store, "sweet_tooth"):  # (D501: Momo)
 		paid = int(round(paid * StaffSkills.SWEETS_PRICE))
+	if StaffSkills.at_store(game, store, "shrewd_trader"):  # (D527: Tanuki, by night)
+		paid = int(round(paid * StaffSkills.SHREWD_PRICE))
 	if StaffSkills.at_store(game, store, "counts_twice"):  # (D501: Ishida)
 		paid = int(round(paid * StaffSkills.COUNTS_TWICE_PRICE))
 	game.coins += paid
@@ -739,6 +743,8 @@ func _tip(r: BackendRequest) -> BackendResult:
 	var night: bool = bool(r.payload.get("night", false))
 	var spend: float = float(r.payload.get("spend", 1.0)) * float(r.payload.get("level", 1)) \
 		* Demand.town_bonus(game.now(), String(r.payload.get("town", "")))  # (D221: an umbrella shop in the rain…)
+	if night and StaffSkills.anyone(game, "fox_fire"):  # (D527: Kitsune-san's fox-fire)
+		spend *= StaffSkills.FOX_FIRE_TIPS
 	var paid: int = maxi(1, int(round(3.0 * spend)))  # (D250: coins by night too)
 	game.coins += paid
 	game.earn("tips", paid)
@@ -928,7 +934,7 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 	var sold: int = 0
 	var earned: int = 0
 	for store: Variant in game.stock.keys():
-		if game.sellers_at(String(store)).is_empty():
+		if game.sellers_at(String(store), true).is_empty():  # (D527: whoever is put there, day or night)
 			continue
 		var shelf: Dictionary = game.stock[store]
 		var n: int = away / AWAY_SALE_SECONDS
@@ -1438,7 +1444,7 @@ static func animal_product(state: GameState, id: String, i: int) -> String:
 ## How long animal i of a pen takes (the pond: by its fish).
 static func animal_seconds(state: GameState, id: String, i: int) -> int:
 	var base: float = float(POND_FISH.get(animal_product(state, id, i), POND_FISH.ayu)[1]) if id == "fish_pond" else float(ANIMALS[id].seconds)
-	var friend: float = StaffSkills.ANIMAL_SOONER if StaffSkills.working(state, "animal_friend", ["animals"]) else 1.0  # (D501: Nana)
+	var friend: float = StaffSkills.ANIMAL_SOONER if (StaffSkills.working(state, "animal_friend", ["animals"]) or StaffSkills.working(state, "gentle_night", ["animals"])) else 1.0  # (D501: Nana)
 	return int(round(base / (1.0 + skill_bonus(state, "animal_speed")) / friend))  # (polish-03 #24: the Animals skills)
 
 
@@ -2109,7 +2115,7 @@ static func rush_left(state: GameState, kind: String, key: String) -> int:
 				return 0
 			var picked: bool = int(o.get("picked_at", 0)) > 0
 			var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked else t.first_seconds) / (1.0 + skill_bonus(state, "fruit_speed"))
-			if StaffSkills.working(state, "tree_talker", ["orchard"]):
+			if (StaffSkills.working(state, "tree_talker", ["orchard"]) or StaffSkills.working(state, "trees_listen", ["orchard"])):
 				need /= StaffSkills.TREE_SOONER
 			return maxi(1, int(ceil((1.0 - g) * need)))
 		"job":  # (polish-04 #19: any making place of a factory: "<workshop>#<place>")
@@ -3183,7 +3189,7 @@ static func fruit_progress(state: GameState, plot: String) -> float:
 	var picked: int = int(o.get("picked_at", 0))
 	var start: int = picked if picked > 0 else int(o.planted_at)
 	var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked > 0 else t.first_seconds) / (1.0 + skill_bonus(state, "fruit_speed"))
-	if StaffSkills.working(state, "tree_talker", ["orchard"]):  # (D501: Kazu talks to the trees)
+	if (StaffSkills.working(state, "tree_talker", ["orchard"]) or StaffSkills.working(state, "trees_listen", ["orchard"])):  # (D501: Kazu talks to the trees)
 		need /= StaffSkills.TREE_SOONER
 	return clampf(float(state.now() - start) / maxf(need, 1.0), 0.0, 1.0)
 
@@ -3488,7 +3494,7 @@ func _gather(r: BackendRequest) -> BackendResult:
 	var n: int = 2 + (hash(spot + str(game.now() / 60)) % 2)  # (2 or 3: the rules decide, never the client)
 	if FOREST_FINDS.has(material):
 		n = int(FOREST_FINDS[material])
-	if StaffSkills.of(game, String(r.payload.get("by", ""))) == "gentle_giant":  # (D501: Iwao, one more)
+	if StaffSkills.of(game, String(r.payload.get("by", ""))) in ["gentle_giant", "strong_arms"]:  # (D501: Iwao; D527: Aka-oni)
 		n += 1
 	if not has_room(n):
 		return _no(&"storehouse_full")
@@ -3673,7 +3679,9 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 		var t: TownBuildingData = game.lot_type(StringName(store))
 		if not job.begins_with("store:") or t == null or t.kind != TownBuildingData.Kind.SHOP:
 			return _no(&"bad_request")
-		var others: int = game.sellers_at(store).filter(func(x: String) -> bool: return x != who).size()
+		# (D527: a place holds its sellers per shift: so many by day, so many spirits by night)
+		var others: int = game.sellers_at(store, true).filter(func(x: String) -> bool:
+			return x != who and game.staff_type(x) != null and game.staff_type(x).shift == d.shift).size()
 		if others >= sellers_allowed(game.building_level(&"market", StringName(store), 1)):
 			return _no(&"store_full_of_staff")
 	elif job != "" and not HELPER_JOBS.has(job):

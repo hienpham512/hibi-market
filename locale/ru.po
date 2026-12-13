@@ -315,6 +315,12 @@ msgstr "На 30% больше с каждой находки."
 msgid "?"
 msgstr "?"
 
+msgid "A big blue ogre, gentle with every animal."
+msgstr "Большой синий они, ласковый с любым зверем."
+
+msgid "A cat spirit who sees every customer in the dark."
+msgstr "Дух-кот, что видит каждого покупателя в темноте."
+
 msgid "A chicken"
 msgstr "Курица"
 
@@ -359,6 +365,9 @@ msgstr "Рыбак"
 
 msgid "A fisherman's catch: %s"
 msgstr "Улов рыбака: %s"
+
+msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
+msgstr "Лиса в кимоно цвета фонаря, торгует при лисьем огне."
 
 msgid "A furnished room"
 msgstr "Обставленная комната"
@@ -456,6 +465,9 @@ msgstr "Редкий гость"
 msgid "A rare seed"
 msgstr "Редкое семя"
 
+msgid "A red ogre who carries twice what anyone else can."
+msgstr "Красный они, что носит вдвое больше любого."
+
 msgid "A sale at a level-1 stall"
 msgstr "Продажа в лавке 1-го уровня"
 
@@ -500,6 +512,9 @@ msgstr "Город друзей"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "Здесь дерево не вырастет: выберите свободную траву."
+
+msgid "A tree spirit who whispers the fruit awake."
+msgstr "Дух дерева, шёпотом будящий плоды."
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Цукумогами (дух вещи): сам выполняет одну работу: %s."
@@ -548,6 +563,9 @@ msgstr "Днём, при хорошей атмосфере"
 
 msgid "Afternoons, more during festivals"
 msgstr "Днём, на праздниках чаще"
+
+msgid "Aka-oni"
+msgstr "Ака-они"
 
 msgid "Akane"
 msgstr "Аканэ"
@@ -687,6 +705,9 @@ msgstr "Ао"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "Ао — большой добрый óни, который пригибается под каждой крышей. Он стесняется своего роста и говорит шёпотом."
 
+msgid "Ao-oni"
+msgstr "Ао-они"
+
 msgid "Apprentice"
 msgstr "Подмастерье"
 
@@ -740,6 +761,9 @@ msgstr "Назад (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Вернутся, когда грузовое судно снова уйдёт."
+
+msgid "Bakeneko"
+msgstr "Бакэнэко"
 
 msgid "Bamboo"
 msgstr "Бамбук"
@@ -1122,6 +1146,9 @@ msgstr "Кастелла"
 msgid "Cat's bed"
 msgstr "Кошачья лежанка"
 
+msgid "Cat's eyes"
+msgstr "Кошачьи глаза"
+
 msgid "Catch %d fish"
 msgstr "Поймать рыбы: %d"
 
@@ -1502,6 +1529,9 @@ msgstr "Посевы растут быстрее"
 
 msgid "Crops growing"
 msgstr "Растущие культуры"
+
+msgid "Crops ripen 20% sooner"
+msgstr "Урожай созревает на 20% быстрее"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "Урожай продаётся на 2% дороже за ранг."
@@ -2229,6 +2259,9 @@ msgstr "Не больше четырёх приёмщиков заказов."
 msgid "Fox shrine"
 msgstr "Лисье святилище"
 
+msgid "Fox-fire"
+msgstr "Лисий огонь"
+
 msgid "Foxes"
 msgstr "Лисы"
 
@@ -2252,6 +2285,9 @@ msgstr "Фрукты"
 
 msgid "Fruit basket"
 msgstr "Корзина фруктов"
+
+msgid "Fruit comes 20% sooner"
+msgstr "Плоды появляются на 20% быстрее"
 
 msgid "Fruit per picking"
 msgstr "Плодов за сбор"
@@ -2312,6 +2348,9 @@ msgstr "Собирает дерево, бамбук и камень на кра�
 
 msgid "Generous"
 msgstr "Щедрая"
+
+msgid "Gentle at night"
+msgstr "Ласков ночью"
 
 msgid "Gentle giant"
 msgstr "Добрый великан"
@@ -2754,6 +2793,9 @@ msgstr "Жара"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Горячая лапша, супы и чай дороже."
 
+msgid "House luck"
+msgstr "Удача дома"
+
 msgid "How to do it"
 msgstr "Как это сделать"
 
@@ -3009,6 +3051,9 @@ msgstr "Лавка какигори"
 msgid "Kamado stove"
 msgstr "Очаг камадо"
 
+msgid "Kappa"
+msgstr "Каппа"
+
 msgid "Kappa-kun"
 msgstr "Каппа-кун"
 
@@ -3041,6 +3086,9 @@ msgstr "Сохранить изменения?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "Держите лавки полными до вечера."
+
+msgid "Keeps the paddies wet and the crops cool all night."
+msgstr "Всю ночь держит поля мокрыми, а посевы прохладными."
 
 msgid "Keeps the sweets kitchen's queue going."
 msgstr "Держит очередь кухни сладостей в работе."
@@ -3089,6 +3137,9 @@ msgstr "Помогают статуи кицунэ"
 
 msgid "Kitsune udon"
 msgstr "Кицунэ-удон"
+
+msgid "Kitsune-san"
+msgstr "Госпожа Кицунэ"
 
 msgid "Kodama"
 msgstr "Кодама"
@@ -3344,6 +3395,9 @@ msgstr "Лотос"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Громкая, тёплая, всем дарит лишний дайкон."
+
+msgid "Loves water"
+msgstr "Любит воду"
 
 msgid "Low"
 msgstr "Низкое"
@@ -3773,6 +3827,18 @@ msgstr "Ночь на рынке"
 
 msgid "Night customers"
 msgstr "Ночные гости"
+
+msgid "Night customers give 20% more"
+msgstr "Ночные покупатели дают на 20% больше"
+
+msgid "Night farm helper"
+msgstr "Ночной помощник фермы"
+
+msgid "Night seller"
+msgstr "Ночной продавец"
+
+msgid "Night spirits"
+msgstr "Ночные духи"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Ночь: духи приходят за покупками и чуть чаще оставляют чаевые."
@@ -4560,6 +4626,9 @@ msgstr "Редкости · оплата кокородзукэ (ночные ч
 msgid "Rare customers"
 msgstr "Редкие покупатели"
 
+msgid "Rare customers come 15% more often"
+msgstr "Редкие покупатели приходят на 15% чаще"
+
 msgid "Rare finds"
 msgstr "Редкие находки"
 
@@ -4758,6 +4827,9 @@ msgstr "Комнаты"
 msgid "Rope"
 msgstr "Верёвка"
 
+msgid "Round-bellied trader who never lets a coin go."
+msgstr "Пузатый торговец, не упускающий ни монеты."
+
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Бегает по поручениям: доставляет ваши заказы, как только товар готов."
 
@@ -4811,6 +4883,9 @@ msgstr "Сакура"
 
 msgid "Sales"
 msgstr "Продажи"
+
+msgid "Sales fetch 10% more coins"
+msgstr "Продажи приносят на 10% больше"
 
 msgid "Same as yesterday"
 msgstr "Как вчера"
@@ -5045,6 +5120,9 @@ msgstr "Показать участки"
 
 msgid "Show these tips when the weather changes"
 msgstr "Показывать эти советы при смене погоды"
+
+msgid "Shrewd trader"
+msgstr "Хитрый торговец"
 
 msgid "Shrine charm"
 msgstr "Храмовый оберег"
@@ -5367,6 +5445,9 @@ msgstr "Клубника"
 msgid "Street lantern"
 msgstr "Уличный фонарь"
 
+msgid "Strong arms"
+msgstr "Сильные руки"
+
 msgid "Study"
 msgstr "Кабинет"
 
@@ -5664,6 +5745,9 @@ msgstr "Урожай отправляется на склад."
 msgid "The homes are full: build another home."
 msgstr "Дома заполнены: постройте ещё один."
 
+msgid "The house child: where she sits, luck comes in."
+msgstr "Дитя дома: где она сидит, туда приходит удача."
+
 msgid "The house grows from Town level %d."
 msgstr "Дом можно расширить с уровня города %d."
 
@@ -5816,6 +5900,12 @@ msgstr "Они сами пополняют со склада: сегодня в�
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."
+
+msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
+msgstr "Работают днём (с 5 до 19). Ночью их сменяют духи: см. «Ночные духи»."
+
+msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
+msgstr "Работают ночью (с 19 до 5), пока дневные работники дома: продают на рынке, помогают на ферме. Платят как дневным."
 
 msgid "Things ready on the farm"
 msgstr "Готово на ферме"
@@ -6071,6 +6161,9 @@ msgstr "Деревья плодоносят на 15% быстрее."
 
 msgid "Trees fruit 5% faster a rank."
 msgstr "Деревья плодоносят на 5% быстрее за ранг."
+
+msgid "Trees listen"
+msgstr "Деревья слушают"
 
 msgid "Tsukemono"
 msgstr "Цукэмоно"
@@ -6441,8 +6534,8 @@ msgstr "Шерстяная ткань"
 msgid "Work here"
 msgstr "Работать здесь"
 
-msgid "Working here  %d/%d"
-msgstr "Здесь  %d/%d"
+msgid "Working here: by day %d/%d · by night %d/%d"
+msgstr "Здесь: днём %d/%d · ночью %d/%d"
 
 msgid "Works two plots each trip"
 msgstr "Две грядки за ходку"

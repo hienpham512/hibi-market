@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"y03_tanuki"
+display_name = "Tanuki"
+role = 0
+fixed_job = ""
+favourite = "vegetable"
+hire_cost = 1050
+start_level = 3
+special = "shrewd_trader"
+shift = "night"
+wage = 32
+unlock_level = 6
+description = "Round-bellied trader who never lets a coin go."

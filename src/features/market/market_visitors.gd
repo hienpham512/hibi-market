@@ -191,6 +191,8 @@ func likely(day_count: int, night_count: int) -> Array[CustomerProfile]:
 
 func _weight(p: CustomerProfile, boost: float) -> float:
 	var w: float = p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
+	if market != null and market.game != null and int(p.tier.tier) >= 2 and StaffSkills.anyone(market.game, "house_luck"):
+		w *= StaffSkills.HOUSE_LUCK  # (D527: Zashiki-warashi brings luck: the rarer ones come more often)
 	if market != null and market.game != null:
 		w *= OrderRules.visit_weight(market.game, p)
 		w *= Attraction.draw(p, _tags, _sets_done)  # (decorations draw who likes them: D91)
@@ -838,7 +840,7 @@ func sale_time(store: String) -> float:
 	var levels: float = 0.0
 	for who: String in sellers:
 		levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
-	var quick: float = StaffSkills.QUICK_SERVE if StaffSkills.at_store(market.game, store, "quick_hands") else 1.0  # (D501: Benji)
+	var quick: float = StaffSkills.QUICK_SERVE if (StaffSkills.at_store(market.game, store, "quick_hands") or StaffSkills.at_store(market.game, store, "cats_eyes")) else 1.0  # (D501: Benji)
 	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels) / (1.0 + MarketRules.skill_bonus(market.game, "serve_speed")) / quick
 
 

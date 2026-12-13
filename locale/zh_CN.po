@@ -315,6 +315,12 @@ msgstr "采集所得多30%。"
 msgid "?"
 msgstr "？"
 
+msgid "A big blue ogre, gentle with every animal."
+msgstr "一只大青鬼，对每只动物都很温柔。"
+
+msgid "A cat spirit who sees every customer in the dark."
+msgstr "黑暗中也看得见每位客人的猫妖。"
+
 msgid "A chicken"
 msgstr "一只鸡"
 
@@ -359,6 +365,9 @@ msgstr "渔夫"
 
 msgid "A fisherman's catch: %s"
 msgstr "渔夫的渔获：%s"
+
+msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
+msgstr "穿灯笼红和服的狐狸姑娘，用狐火卖东西。"
 
 msgid "A furnished room"
 msgstr "布置好的房间"
@@ -456,6 +465,9 @@ msgstr "稀有客人"
 msgid "A rare seed"
 msgstr "稀有种子"
 
+msgid "A red ogre who carries twice what anyone else can."
+msgstr "搬得比谁都多一倍的赤鬼。"
+
 msgid "A sale at a level-1 stall"
 msgstr "1级摊位的一次售卖"
 
@@ -500,6 +512,9 @@ msgstr "朋友之镇"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "这里不能种树：请选择空草地。"
+
+msgid "A tree spirit who whispers the fruit awake."
+msgstr "轻声唤醒果实的树精。"
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
@@ -548,6 +563,9 @@ msgstr "下午，氛围高时"
 
 msgid "Afternoons, more during festivals"
 msgstr "下午，节日时更常来"
+
+msgid "Aka-oni"
+msgstr "赤鬼"
 
 msgid "Akane"
 msgstr "茜"
@@ -687,6 +705,9 @@ msgstr "青鬼"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自己的块头很害羞，说话轻声细语。"
 
+msgid "Ao-oni"
+msgstr "青鬼"
+
 msgid "Apprentice"
 msgstr "学徒"
 
@@ -740,6 +761,9 @@ msgstr "返回 (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "货船再次出航时就回来。"
+
+msgid "Bakeneko"
+msgstr "猫妖"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -1122,6 +1146,9 @@ msgstr "长崎蛋糕"
 msgid "Cat's bed"
 msgstr "猫窝"
 
+msgid "Cat's eyes"
+msgstr "猫眼"
+
 msgid "Catch %d fish"
 msgstr "钓 %d 条鱼"
 
@@ -1502,6 +1529,9 @@ msgstr "作物生长更快"
 
 msgid "Crops growing"
 msgstr "生长中的作物"
+
+msgid "Crops ripen 20% sooner"
+msgstr "作物早20%成熟"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "每级作物售价高2%。"
@@ -2229,6 +2259,9 @@ msgstr "接单员最多4人。"
 msgid "Fox shrine"
 msgstr "狐狸神社"
 
+msgid "Fox-fire"
+msgstr "狐火"
+
 msgid "Foxes"
 msgstr "狐狸"
 
@@ -2252,6 +2285,9 @@ msgstr "水果"
 
 msgid "Fruit basket"
 msgstr "果篮"
+
+msgid "Fruit comes 20% sooner"
+msgstr "果实早20%结出"
 
 msgid "Fruit per picking"
 msgstr "每次采摘数量"
@@ -2312,6 +2348,9 @@ msgstr "在边缘采集木头、竹子和石头。"
 
 msgid "Generous"
 msgstr "大方"
+
+msgid "Gentle at night"
+msgstr "夜里温柔"
 
 msgid "Gentle giant"
 msgstr "温柔巨人"
@@ -2754,6 +2793,9 @@ msgstr "炎热"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "热面、汤和茶卖得更贵。"
 
+msgid "House luck"
+msgstr "家中福运"
+
 msgid "How to do it"
 msgstr "做法"
 
@@ -3009,6 +3051,9 @@ msgstr "刨冰摊"
 msgid "Kamado stove"
 msgstr "灶台"
 
+msgid "Kappa"
+msgstr "河童"
+
 msgid "Kappa-kun"
 msgstr "小河童"
 
@@ -3041,6 +3086,9 @@ msgstr "保留这些更改？"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "让摊位一直备货到傍晚。"
+
+msgid "Keeps the paddies wet and the crops cool all night."
+msgstr "整夜让稻田湿润、作物清凉。"
 
 msgid "Keeps the sweets kitchen's queue going."
 msgstr "让点心坊的队列一直运转。"
@@ -3089,6 +3137,9 @@ msgstr "狐狸像有帮助"
 
 msgid "Kitsune udon"
 msgstr "狐狸乌冬面"
+
+msgid "Kitsune-san"
+msgstr "狐狸小姐"
 
 msgid "Kodama"
 msgstr "木灵"
@@ -3344,6 +3395,9 @@ msgstr "莲花"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "嗓门大又热情，给每个人多送一根萝卜。"
+
+msgid "Loves water"
+msgstr "爱水"
 
 msgid "Low"
 msgstr "低"
@@ -3773,6 +3827,18 @@ msgstr "夜晚的集市"
 
 msgid "Night customers"
 msgstr "夜晚的客人"
+
+msgid "Night customers give 20% more"
+msgstr "夜间客人多给20%"
+
+msgid "Night farm helper"
+msgstr "夜间农场帮手"
+
+msgid "Night seller"
+msgstr "夜间店员"
+
+msgid "Night spirits"
+msgstr "夜之妖怪"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "夜晚：妖怪来购物了，给小费也更勤一些。"
@@ -4560,6 +4626,9 @@ msgstr "稀有角 · 用心意（夜间小费）支付：你有 %d"
 msgid "Rare customers"
 msgstr "稀有顾客"
 
+msgid "Rare customers come 15% more often"
+msgstr "稀有客人多来15%"
+
 msgid "Rare finds"
 msgstr "稀有发现"
 
@@ -4758,6 +4827,9 @@ msgstr "房间"
 msgid "Rope"
 msgstr "绳子"
 
+msgid "Round-bellied trader who never lets a coin go."
+msgstr "一文钱也不放过的圆肚子商人。"
+
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "跑腿：货备齐后帮你送订单。"
 
@@ -4811,6 +4883,9 @@ msgstr "樱花树"
 
 msgid "Sales"
 msgstr "销售"
+
+msgid "Sales fetch 10% more coins"
+msgstr "售价多10%"
 
 msgid "Same as yesterday"
 msgstr "和昨天一样"
@@ -5045,6 +5120,9 @@ msgstr "显示地块"
 
 msgid "Show these tips when the weather changes"
 msgstr "天气变化时显示这些提示"
+
+msgid "Shrewd trader"
+msgstr "精明商人"
 
 msgid "Shrine charm"
 msgstr "护身符"
@@ -5367,6 +5445,9 @@ msgstr "草莓"
 msgid "Street lantern"
 msgstr "街灯"
 
+msgid "Strong arms"
+msgstr "力气大"
+
 msgid "Study"
 msgstr "书房"
 
@@ -5664,6 +5745,9 @@ msgstr "收获会放进仓库。"
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
 
+msgid "The house child: where she sits, luck comes in."
+msgstr "座敷童子：她坐在哪里，福就来到哪里。"
+
 msgid "The house grows from Town level %d."
 msgstr "城镇等级%d起可扩建房子。"
 
@@ -5816,6 +5900,12 @@ msgstr "他们会自己从仓库补货：今天摆出了 %d 件。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"
+
+msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
+msgstr "他们白天工作（早5点到晚7点）。夜里由妖怪接班：见“夜之妖怪”。"
+
+msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
+msgstr "他们夜里工作（晚7点到早5点），白天的人回家时，在集市卖货、在农场帮忙。工资和白天的人一样。"
 
 msgid "Things ready on the farm"
 msgstr "农场上已就绪的东西"
@@ -6071,6 +6161,9 @@ msgstr "树木结果快15%。"
 
 msgid "Trees fruit 5% faster a rank."
 msgstr "每级树木结果快5%。"
+
+msgid "Trees listen"
+msgstr "树会倾听"
 
 msgid "Tsukemono"
 msgstr "腌菜"
@@ -6441,8 +6534,8 @@ msgstr "羊毛布"
 msgid "Work here"
 msgstr "在这里工作"
 
-msgid "Working here  %d/%d"
-msgstr "在这里工作  %d/%d"
+msgid "Working here: by day %d/%d · by night %d/%d"
+msgstr "在这里工作：白天 %d/%d · 夜里 %d/%d"
 
 msgid "Works two plots each trip"
 msgstr "每趟照料两块田"

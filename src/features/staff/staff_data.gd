@@ -23,3 +23,6 @@ enum Role { SELLER, HELPER, TSUKUMOGAMI }
 @export var start_level: int = 1
 ## D501: its special skill (StaffSkills.SKILLS; "" none).
 @export var special: String = ""
+## D527 (the owner: "the human staff work only by day; at night the spirit helpers, on the farm and the market both"):
+## when they work: "day" (5:00–19:00), "night" (19:00–5:00) or "all" (the tsukumogami).
+@export var shift: String = "day"

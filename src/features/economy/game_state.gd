@@ -499,12 +499,30 @@ func staff_bonus(job: String) -> int:
 
 
 ## Who sells at a store (its uid).
-func sellers_at(store: String) -> Array[String]:
+## The sellers at a place working now (D527: on their shift: the day's by day, the spirits by night); `all`: every
+## one put there, whatever the hour.
+func sellers_at(store: String, all: bool = false) -> Array[String]:
 	var out: Array[String] = []
 	for who: Variant in staff:
-		if String(staff[who].job) == "store:" + store:
+		if String(staff[who].job) == "store:" + store and (all or on_shift(String(who))):
 			out.append(String(who))
 	return out
+
+
+## D527: day staff work 5:00–19:00 (the game's clock), the night spirits 19:00–5:00, the tsukumogami always.
+const DAY_FROM: float = 5.0
+const DAY_TO: float = 19.0
+
+
+static func is_day_hour(h: float) -> bool:
+	return h >= DAY_FROM and h < DAY_TO
+
+
+func on_shift(who: String) -> bool:
+	var d: StaffData = staff_type(who)
+	if d == null or d.shift == "all":
+		return true
+	return is_day_hour(GameClock.hour()) == (d.shift != "night")
 
 
 func wages() -> int:

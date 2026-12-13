@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"y13_kappa"
+display_name = "Kappa"
+role = 1
+fixed_job = ""
+favourite = "fields"
+hire_cost = 1050
+start_level = 2
+special = "loves_water"
+shift = "night"
+wage = 30
+unlock_level = 6
+description = "Keeps the paddies wet and the crops cool all night."

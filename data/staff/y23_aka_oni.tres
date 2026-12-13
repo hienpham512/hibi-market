@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"y23_aka_oni"
+display_name = "Aka-oni"
+role = 1
+fixed_job = ""
+favourite = "gather"
+hire_cost = 1200
+start_level = 3
+special = "strong_arms"
+shift = "night"
+wage = 34
+unlock_level = 8
+description = "A red ogre who carries twice what anyone else can."

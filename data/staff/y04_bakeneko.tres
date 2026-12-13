@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"y04_bakeneko"
+display_name = "Bakeneko"
+role = 0
+fixed_job = ""
+favourite = "tofu"
+hire_cost = 1120
+start_level = 4
+special = "cats_eyes"
+shift = "night"
+wage = 34
+unlock_level = 7
+description = "A cat spirit who sees every customer in the dark."

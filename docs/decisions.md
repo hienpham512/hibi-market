@@ -6700,3 +6700,19 @@ home (`welcomed`); when the town's homes hold fewer than live there (a home stor
 last to come move out (`moved_out`: "Haru moved out: their home is gone."). Client: on Done, each new home in turn: its
 newcomers in a row before its front (the model's own facing), facing the player, waving together, the camera close
 ("Haru, Midori-sensei, Nao moved into town!"), then in through the door one after another. Test test_sits_on.gd.
+
+## D527 — Day staff by day, night spirits by night (13 Dec 2026)
+The owner: "the human staff work only by day; at night the spirit helpers, for the farm and the market both; draw the
+spirit roles and their special skills"; chose: paid in coins like the day staff, the eight proposed.
+- StaffData.shift: "day" (5:00–19:00 on the game's clock), "night" (19:00–5:00) or "all" (the tsukumogami).
+  GameState.on_shift; sellers_at(store) counts those on their shift (`all` for every one put there); off-shift staff do
+  no rounds; skills work only on shift; their characters show by day, by night, or always.
+- The night spirits (tools/data/staff_data.py, the cast's yokai, their own models and portraits): sellers Kitsune-san
+  (Fox-fire: night customers give 20% more), Tanuki (Shrewd trader: sales 10% more), Bakeneko (Cat's eyes: serves 20%
+  faster), Zashiki-warashi (House luck: rare customers 15% more often); farm helpers Kappa (Loves water: crops 20%
+  sooner), Kodama (Trees listen: fruit 20% sooner), Ao-oni (Gentle at night: animals 20% sooner), Aka-oni (Strong arms:
+  one more from each gathering). Paid like the day staff; start levels by their price among the day staff's.
+- A place holds its sellers per shift (so many by day, so many spirits by night). The Staff window has a "Night
+  spirits" tab (and Hired lists them); the day tabs say the spirits take over at night; a stall's Staff tab counts
+  "by day n/room · by night n/room" and offers the spirits to hire for the night. Chōchin (the night order taker) is
+  in the staff generator now (it had been dropped by it). Test test_staff_skills.gd.

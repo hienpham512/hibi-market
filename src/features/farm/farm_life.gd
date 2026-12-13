@@ -100,7 +100,9 @@ func refresh_staff() -> void:
 		c.pause_seconds = 0.0
 		c.still_face = data.still_face
 		c.shadow_size = 0.42 * data.height_m
-		c.shown = MarketCharacter.Shown.ALWAYS  # (they work when the rules do: day and night)
+		# (D527: the day staff by day, the night spirits by night, the tsukumogami always: they come and go with their shift)
+		var shift: String = (farm.game.staff_type(String(id)) as StaffData).shift if farm.game.staff_type(String(id)) != null else "all"
+		c.shown = MarketCharacter.Shown.DAY if shift == "day" else (MarketCharacter.Shown.NIGHT if shift == "night" else MarketCharacter.Shown.ALWAYS)
 		c.position = (spots[0].go as Vector3)
 		farm.add_child(c)
 		if not data.effects.is_empty():

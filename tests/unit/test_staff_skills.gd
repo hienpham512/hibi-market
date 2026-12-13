@@ -77,3 +77,24 @@ func test_every_seller_and_helper_has_a_skill() -> void:
 		if d.role != StaffData.Role.TSUKUMOGAMI:
 			assert_true(StaffSkills.SKILLS.has(d.special), "%s has a skill" % d.id)
 	_teardown()
+
+
+## D527 (the owner: "the human staff work only by day; at night the spirit helpers, farm and market"): the spirits work
+## by night with their own skills; a place holds its sellers per shift (a day seller and a night spirit together).
+func test_night_spirits_and_shifts() -> void:
+	var g := GameState.new()
+	g.saving = false
+	g.load_data()
+	var spirits: int = 0
+	for d: StaffData in g.staff_types.values():
+		if d.shift == "night":
+			spirits += 1
+			assert_false(StaffSkills.words(d.special)[0].is_empty(), "%s has a skill" % d.id)
+			assert_true(d.role != StaffData.Role.TSUKUMOGAMI, "a seller or a farm helper")
+		elif d.role == StaffData.Role.TSUKUMOGAMI:
+			assert_eq(d.shift, "all", "%s works day and night" % d.id)
+		else:
+			assert_eq(d.shift, "day", "%s works by day" % d.id)
+	assert_eq(spirits, 8, "eight night spirits")
+	assert_true(GameState.is_day_hour(12.0) and not GameState.is_day_hour(22.0) and not GameState.is_day_hour(3.0), "day is 5 to 19")
+	g.free()

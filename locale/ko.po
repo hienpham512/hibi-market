@@ -315,6 +315,12 @@ msgstr "채집물이 30% 늘어나요."
 msgid "?"
 msgstr "?"
 
+msgid "A big blue ogre, gentle with every animal."
+msgstr "커다란 청귀신. 어떤 동물에게도 다정해요."
+
+msgid "A cat spirit who sees every customer in the dark."
+msgstr "어둠 속에서도 손님을 놓치지 않는 고양이 요괴."
+
 msgid "A chicken"
 msgstr "닭 한 마리"
 
@@ -359,6 +365,9 @@ msgstr "어부"
 
 msgid "A fisherman's catch: %s"
 msgstr "어부의 수확: %s"
+
+msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
+msgstr "등불빛 기모노를 입은 여우 아가씨. 여우불로 장사해요."
 
 msgid "A furnished room"
 msgstr "가구를 들인 방"
@@ -456,6 +465,9 @@ msgstr "희귀 손님"
 msgid "A rare seed"
 msgstr "희귀한 씨앗"
 
+msgid "A red ogre who carries twice what anyone else can."
+msgstr "누구보다 두 배를 나르는 적귀신."
+
 msgid "A sale at a level-1 stall"
 msgstr "레벨 1 노점의 판매 한 번"
 
@@ -500,6 +512,9 @@ msgstr "친구들의 마을"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "여기에는 나무를 심을 수 없어요: 빈 풀밭을 고르세요."
+
+msgid "A tree spirit who whispers the fruit awake."
+msgstr "열매를 속삭여 깨우는 나무 정령."
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "쓰쿠모가미(도구의 정령): 한 가지 일을 스스로 해요: %s."
@@ -548,6 +563,9 @@ msgstr "오후, 분위기가 높을 때"
 
 msgid "Afternoons, more during festivals"
 msgstr "오후, 축제 때 더 자주"
+
+msgid "Aka-oni"
+msgstr "적귀신"
 
 msgid "Akane"
 msgstr "아카네"
@@ -687,6 +705,9 @@ msgstr "아오"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "아오는 크고 다정한 도깨비라 어느 지붕 아래서든 몸을 숙여요. 덩치가 부끄러워 속삭이듯 말해요."
 
+msgid "Ao-oni"
+msgstr "청귀신"
+
 msgid "Apprentice"
 msgstr "견습생"
 
@@ -740,6 +761,9 @@ msgstr "돌아가기 (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "화물선이 다시 떠나면 돌아와요."
+
+msgid "Bakeneko"
+msgstr "바케네코"
 
 msgid "Bamboo"
 msgstr "대나무"
@@ -1122,6 +1146,9 @@ msgstr "카스텔라"
 msgid "Cat's bed"
 msgstr "고양이 침대"
 
+msgid "Cat's eyes"
+msgstr "고양이 눈"
+
 msgid "Catch %d fish"
 msgstr "물고기 %d마리 낚기"
 
@@ -1502,6 +1529,9 @@ msgstr "작물 성장 가속"
 
 msgid "Crops growing"
 msgstr "자라는 작물"
+
+msgid "Crops ripen 20% sooner"
+msgstr "작물이 20% 빨리 익어요"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "랭크마다 작물이 2% 더 비싸게 팔려요."
@@ -2229,6 +2259,9 @@ msgstr "주문 담당은 최대 4명입니다."
 msgid "Fox shrine"
 msgstr "여우 신사"
 
+msgid "Fox-fire"
+msgstr "여우불"
+
 msgid "Foxes"
 msgstr "여우"
 
@@ -2252,6 +2285,9 @@ msgstr "과일"
 
 msgid "Fruit basket"
 msgstr "과일 바구니"
+
+msgid "Fruit comes 20% sooner"
+msgstr "열매가 20% 빨리 열려요"
 
 msgid "Fruit per picking"
 msgstr "한 번에 따는 열매"
@@ -2312,6 +2348,9 @@ msgstr "가장자리에서 나무·대나무·돌을 모아요."
 
 msgid "Generous"
 msgstr "인심 좋음"
+
+msgid "Gentle at night"
+msgstr "밤엔 다정하게"
 
 msgid "Gentle giant"
 msgstr "온화한 거인"
@@ -2754,6 +2793,9 @@ msgstr "더위"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "따뜻한 면, 국, 차가 더 비싸게 팔려요."
 
+msgid "House luck"
+msgstr "집안의 복"
+
 msgid "How to do it"
 msgstr "방법"
 
@@ -3009,6 +3051,9 @@ msgstr "빙수 가게"
 msgid "Kamado stove"
 msgstr "아궁이"
 
+msgid "Kappa"
+msgstr "갓파"
+
 msgid "Kappa-kun"
 msgstr "갓파 군"
 
@@ -3041,6 +3086,9 @@ msgstr "변경 사항을 저장할까요?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "저녁까지 가게에 물건을 채워 두세요."
+
+msgid "Keeps the paddies wet and the crops cool all night."
+msgstr "밤새 논을 적시고 작물을 시원하게 지켜요."
 
 msgid "Keeps the sweets kitchen's queue going."
 msgstr "과자 공방 대기열을 계속 돌려요."
@@ -3089,6 +3137,9 @@ msgstr "여우 석상이 도움이 됨"
 
 msgid "Kitsune udon"
 msgstr "키쓰네 우동"
+
+msgid "Kitsune-san"
+msgstr "여우 아가씨"
 
 msgid "Kodama"
 msgstr "고다마"
@@ -3344,6 +3395,9 @@ msgstr "연꽃"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "목소리 크고 다정해서 모두에게 무를 덤으로."
+
+msgid "Loves water"
+msgstr "물을 좋아해"
 
 msgid "Low"
 msgstr "낮음"
@@ -3773,6 +3827,18 @@ msgstr "밤의 시장"
 
 msgid "Night customers"
 msgstr "밤 손님"
+
+msgid "Night customers give 20% more"
+msgstr "밤 손님이 20% 더 줘요"
+
+msgid "Night farm helper"
+msgstr "밤 농장 일꾼"
+
+msgid "Night seller"
+msgstr "밤 점원"
+
+msgid "Night spirits"
+msgstr "밤의 요괴들"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "밤: 요괴들이 장을 보러 와요. 팁도 조금 더 자주 줘요."
@@ -4560,6 +4626,9 @@ msgstr "희귀 코너 · 마음(밤 팁)으로 지불: 보유 %d"
 msgid "Rare customers"
 msgstr "희귀 손님"
 
+msgid "Rare customers come 15% more often"
+msgstr "희귀한 손님이 15% 더 자주 와요"
+
 msgid "Rare finds"
 msgstr "희귀한 발견"
 
@@ -4758,6 +4827,9 @@ msgstr "방"
 msgid "Rope"
 msgstr "밧줄"
 
+msgid "Round-bellied trader who never lets a coin go."
+msgstr "한 푼도 놓치지 않는 배불뚝이 상인."
+
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "심부름꾼: 물건이 다 모인 주문을 대신 배달해 줘요."
 
@@ -4811,6 +4883,9 @@ msgstr "벚나무"
 
 msgid "Sales"
 msgstr "판매"
+
+msgid "Sales fetch 10% more coins"
+msgstr "판매가가 10% 올라요"
 
 msgid "Same as yesterday"
 msgstr "어제와 같게"
@@ -5045,6 +5120,9 @@ msgstr "구획 보기"
 
 msgid "Show these tips when the weather changes"
 msgstr "날씨가 바뀌면 이 팁 보기"
+
+msgid "Shrewd trader"
+msgstr "수완 좋은 상인"
 
 msgid "Shrine charm"
 msgstr "부적"
@@ -5367,6 +5445,9 @@ msgstr "딸기"
 msgid "Street lantern"
 msgstr "가로등"
 
+msgid "Strong arms"
+msgstr "힘장사"
+
 msgid "Study"
 msgstr "서재"
 
@@ -5664,6 +5745,9 @@ msgstr "수확물은 창고로 가요."
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
 
+msgid "The house child: where she sits, luck comes in."
+msgstr "자시키와라시: 그녀가 앉는 곳에 복이 와요."
+
 msgid "The house grows from Town level %d."
 msgstr "마을 레벨 %d부터 집을 넓힐 수 있어요."
 
@@ -5816,6 +5900,12 @@ msgstr "창고에서 스스로 보충해요: 오늘 %d개를 내놓았어요."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."
+
+msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
+msgstr "낮에 일해요 (오전 5시~오후 7시). 밤엔 요괴들이 교대해요: 밤의 요괴들 참고."
+
+msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
+msgstr "밤에 일해요 (오후 7시~오전 5시). 낮 사람들이 집에 간 사이 시장에서 팔고 농장을 도와요. 급여는 낮 사람들과 같아요."
 
 msgid "Things ready on the farm"
 msgstr "농장에서 준비된 것"
@@ -6071,6 +6161,9 @@ msgstr "나무가 15% 더 빨리 열매를 맺어요."
 
 msgid "Trees fruit 5% faster a rank."
 msgstr "랭크마다 나무가 5% 더 빨리 열매를 맺어요."
+
+msgid "Trees listen"
+msgstr "나무가 들어요"
 
 msgid "Tsukemono"
 msgstr "쓰케모노"
@@ -6441,8 +6534,8 @@ msgstr "모직 천"
 msgid "Work here"
 msgstr "여기서 일하기"
 
-msgid "Working here  %d/%d"
-msgstr "여기서 일함  %d/%d"
+msgid "Working here: by day %d/%d · by night %d/%d"
+msgstr "여기서 일함: 낮 %d/%d · 밤 %d/%d"
 
 msgid "Works two plots each trip"
 msgstr "한 번에 밭 두 곳"
