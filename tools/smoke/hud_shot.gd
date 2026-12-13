@@ -37,6 +37,10 @@ func _process(_delta: float) -> bool:
 			pl.switch_to(&"market")
 		if frame == 240:
 			var m = pl.places[&"market"]
+			if pl.game.requests.is_empty():  # (a wish to show: the first resident in town asks for a crop)
+				for who in m.present_ids:
+					pl.game.requests[String(who)] = {"item": "daikon", "count": 3, "coins": 120}
+					break
 			for who in pl.game.requests:
 				var c = m.present_ids.get(StringName(who))
 				if c != null:

@@ -561,6 +561,8 @@ func _reline(store: String) -> void:
 	for i: int in line.size():
 		var c: MarketCharacter = line[i]
 		if is_instance_valid(c) and walking.has(c):
+			if (walking[c] as Dictionary).has("line_seat"):
+				continue  # (D503: waiting on a seat: they stay sat until their turn)
 			var step: Dictionary = (walking[c].plan as Array)[int(walking[c].step)]
 			c.walk(PackedVector3Array([queue_spot(step.queue, i)]))
 
@@ -593,34 +595,89 @@ func stall_seat_spot(slot: BuildingSlot, i: int) -> Vector3:
 	return _outside(slot, slot.buy_spot(slot.level)) + right * side + slot.front() * 0.8
 
 
-## D487: a food buyer waits this long (seconds) for one of the stall's seats to free before eating standing.
+## D487: a food buyer waits this long (seconds) for a seat to free before eating standing.
 const SEAT_WAIT: float = 8.0
+## D503 (the owner: "for eating, find a place to sit"): how far (metres) a food buyer looks for a free seat.
+const MEAL_SEAT_REACH: float = 14.0
 
 
-## A free seat of a food stall taken: the steps to it put into the plan at `at` (true), or none free (false).
-func _take_stall_seat(c: MarketCharacter, plan: Array, at: int, slot: BuildingSlot, eat: float, open_ok: bool) -> bool:
+## D503: the nearest free seat for someone eating near `slot`: the stall's own seats, any bench, chair or rest seat
+## within MEAL_SEAT_REACH (in rain or snow only sheltered ones, unless they carry an umbrella). {} when none.
+func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, sheltered_only: bool) -> Dictionary:
+	var best: Dictionary = {}
+	var best_d: float = INF
 	var store := String(slot.id)
 	for i: int in (StallKitchen.seats(market.game, store) if open_ok else 0):
 		var key: String = "seat:%s:%d" % [store, i]
-		if _seats.has(key):
-			continue
 		var seat: Vector3 = stall_seat_spot(slot, i)
-		if not _dry(seat):
+		if _seats.has(key) or not _dry(seat):
 			continue
-		_seats[key] = c
-		plan.insert(at, {"blink": seat})
-		plan.insert(at + 1, {"act": &"sit", "face": seat - slot.front() * 2.0, "seconds": rng.randf_range(EAT_ON_SEAT.x, EAT_ON_SEAT.y) * eat,
-			"meal": true, "seat": key, "sit_y": market.walk_height(seat.x, seat.z)})
-		return true
-	return false
+		var d: float = Vector2(seat.x - c.position.x, seat.z - c.position.z).length()
+		if d < best_d:
+			best_d = d
+			best = {"kind": "stall", "key": key, "at": seat, "face": seat - slot.front() * 2.0, "sit_y": market.walk_height(seat.x, seat.z)}
+	for b: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):
+		if Vector2(b.position.x - slot.position.x, b.position.z - slot.position.z).length() > MEAL_SEAT_REACH:
+			continue
+		if sheltered_only and not sheltered_bench(b):
+			continue
+		var seats: Array = _bench_seats(b)
+		for i: int in seats.size():
+			var key: String = "%d:%d" % [b.get_instance_id(), i]
+			var top: Vector3 = seats[i]
+			if _benches_taken.has(key) or not _dry(top):
+				continue
+			var d: float = Vector2(top.x - c.position.x, top.z - c.position.z).length()
+			if d < best_d:
+				best_d = d
+				var front: Vector3 = b.transform().basis * Vector3.BACK
+				if b.has_meta(&"seats") and seats.size() > 1:
+					var out := Vector3(top.x - b.position.x, 0, top.z - b.position.z)
+					if out.length() > 0.2:
+						front = out.normalized()
+				best = {"kind": "bench", "key": key, "at": Vector3(top.x, 0, top.z), "face": Vector3(top.x, 0, top.z) + front,
+					"sit_y": top.y - Seats.POSE_HEIGHT, "piece": b}
+	return best
 
 
-## After paying: to a free seat (an instant step with a soft fade, then 6–8 s of eating), or else to a free bench or
-## standing aside (10–12 s).
+## D503: the steps to a found seat, taken: walk there (along the paths), sit and eat.
+func _meal_steps(c: MarketCharacter, seat: Dictionary, eat: float) -> Array[Dictionary]:
+	var steps: Array[Dictionary] = []
+	var at: Vector3 = seat.at
+	for p: Vector2 in market.layout.path(Vector2(c.position.x, c.position.z), Vector2(at.x, at.z)):
+		steps.append({"go": Vector3(p.x, 0, p.y)})
+	steps.append({"go": at})
+	var sit: Dictionary = {"act": &"sit", "face": seat.face, "meal": true, "sit_y": float(seat.sit_y)}
+	if String(seat.kind) == "stall":
+		_seats[String(seat.key)] = c
+		sit["seat"] = seat.key
+		sit["seconds"] = rng.randf_range(EAT_ON_SEAT.x, EAT_ON_SEAT.y) * eat
+	else:
+		_benches_taken[String(seat.key)] = c
+		sit["bench"] = seat.key
+		sit["bench_piece"] = seat.piece
+		sit["seconds"] = rng.randf_range(EAT_RESTING.x, EAT_RESTING.y) * (1.0 if sheltered_bench(seat.piece as PlacePiece) else eat)
+	steps.append(sit)
+	return steps
+
+
+## A free seat near a food stall taken: its steps put into the plan at `at` (true), or none free (false).
+func _take_stall_seat(c: MarketCharacter, plan: Array, at: int, slot: BuildingSlot, eat: float, open_ok: bool) -> bool:
+	var now: int = market.game.now()
+	var seat: Dictionary = _find_meal_seat(c, slot, open_ok, not WeatherRules.open_seats(now))
+	if seat.is_empty():
+		return false
+	var steps: Array[Dictionary] = _meal_steps(c, seat, eat)
+	for k: int in steps.size():
+		plan.insert(at + k, steps[k])
+	return true
+
+
+## After paying: D503 (the owner: "for eating, find a place to sit"): to the nearest free seat (the stall's, a bench,
+## a chair, a rest pavilion's) to eat sitting; none free: they wait a little for one (SEAT_WAIT), then eat standing aside.
 func _plan_meal(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
 	var plan: Array = v.plan
 	var at: int = int(v.step) + 1
-	var store := String(slot.id)
 	var now: int = market.game.now()
 	var carry: bool = bool(v.get("carry", false))
 	# #39: the stall's open-air stools: not in the rain or snow (unless they brought an umbrella), never in the wind
@@ -628,26 +685,7 @@ func _plan_meal(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
 	var eat: float = 1.0 if carry else WeatherRules.eat_time(now)
 	if _take_stall_seat(c, plan, at, slot, eat, open_ok):
 		return
-	if open_ok and StallKitchen.seats(market.game, store) > 0:  # (D487: every seat taken: they wait a little for one)
-		plan.insert(at, {"wait_seat": slot, "seconds": SEAT_WAIT, "eat": eat})
-		return
-	_last = c.position
-	# (#39: in bad weather only a sheltered bench, unless they brought their own)
-	var bench: Array[Dictionary] = _sit_on_a_bench(c, not carry and not WeatherRules.open_seats(now))
-	if not bench.is_empty():
-		for k: int in bench.size():
-			var step: Dictionary = bench[k]
-			if step.has("act"):
-				var sheltered: bool = step.has("bench_piece") and sheltered_bench(step.bench_piece as PlacePiece)
-				step["seconds"] = rng.randf_range(EAT_RESTING.x, EAT_RESTING.y) * (1.0 if sheltered else eat)
-				step["meal"] = true
-			plan.insert(at + k, step)
-		return
-	var aside: Vector3 = c.position + slot.front().cross(Vector3.UP).normalized() * rng.randf_range(-2.4, 2.4) + slot.front() * 1.6
-	if _dry(aside):
-		plan.insert(at, {"go": aside})
-		at += 1
-	plan.insert(at, {"act": &"idle", "face": c.position - slot.front(), "seconds": rng.randf_range(EAT_RESTING.x, EAT_RESTING.y) * eat, "meal": true})
+	plan.insert(at, {"wait_seat": slot, "seconds": SEAT_WAIT, "eat": eat})
 
 
 # --- polish-02 #39: the weather and where customers eat (data/weather_rules) ---------------------------------------------
@@ -987,6 +1025,10 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 		else:
 			v.wait = float(v.wait) - delta
 			if float(v.wait) <= 0.0:
+				var aside: Vector3 = c.position + wslot.front().cross(Vector3.UP).normalized() * rng.randf_range(-2.4, 2.4) + wslot.front() * 1.6
+				if _dry(aside):
+					wplan.insert(next, {"go": aside})
+					next += 1
 				wplan.insert(next, {"act": &"idle", "face": c.position - wslot.front(), "seconds": rng.randf_range(EAT_RESTING.x, EAT_RESTING.y) * float(step.eat), "meal": true})
 				done = true
 	elif step.has("act"):
@@ -1024,6 +1066,46 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 	var i: int = line.find(c)
 	if i < 0:
 		return true
+	# D503 (the owner: "while waiting, sit on the store's seats"): further back in a stall's line, a free seat of the
+	# stall is taken to wait on; at their turn they get up and go to the counter
+	if i >= 1 and not v.has("line_seat") and WeatherRules.open_seats(market.game.now() if market.game != null else 0):
+		for k: int in StallKitchen.seats(market.game, store):
+			var key: String = "seat:%s:%d" % [store, k]
+			var at: Vector3 = stall_seat_spot(slot, k)
+			if not _seats.has(key) and _dry(at):
+				_seats[key] = c
+				v["line_seat"] = key
+				v["line_seat_at"] = at
+				c.walk(PackedVector3Array([at]))
+				break
+	if v.has("line_seat"):
+		var at: Vector3 = v.line_seat_at
+		if i == 0:  # (their turn: up from the seat, to the counter)
+			_seats.erase(String(v.line_seat))
+			v.erase("line_seat")
+			v.erase("line_seat_at")
+			c.stop_action()
+			c.walk(PackedVector3Array([queue_spot(slot, 0)]))
+		else:
+			if Vector2(c.position.x - at.x, c.position.z - at.z).length() <= NEAR and c.action != &"sit":
+				c.walk(PackedVector3Array())
+				c.face_point = at - slot.front() * 2.0
+				c.play_action(&"sit")
+			v.patience = float(v.patience) - delta
+			var sold_out: bool = market.game != null and market.game.stock_total(slot.id) <= 0
+			if float(v.patience) <= 0.0 or sold_out:  # (out of patience, or nothing left: they leave the seat)
+				_seats.erase(String(v.line_seat))
+				v.erase("line_seat")
+				line.remove_at(i)
+				_reline(store)
+				c.stop_action()
+				c.play_action(&"cry")
+				c.set_expression(MarketCharacter.FaceExpression.WORRIED)
+				walked_away.emit(store, c)
+				if market.play != null:
+					market.play.customer_walked_away(market, store, c)
+				return true
+			return false
 	var spot: Vector3 = queue_spot(slot, i)
 	var here: bool = Vector2(c.position.x - spot.x, c.position.z - spot.z).length() <= NEAR * 2.0
 	if here:
@@ -1057,6 +1139,9 @@ func _leave_soon(c: MarketCharacter) -> void:
 	for key: String in _spots_taken.keys():
 		if _spots_taken[key] == c:
 			_spots_taken.erase(key)
+	for key: Variant in _seats.keys():  # (D503: a seat they waited or ate on is free again)
+		if _seats[key] == c:
+			_seats.erase(key)
 	_forget_offer(c)
 	market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 	walking.erase(c)

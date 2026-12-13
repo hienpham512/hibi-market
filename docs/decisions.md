@@ -6442,3 +6442,13 @@ old market gate → Old gate; Arched taiko bridge → Taiko bridge; Mountain mul
 and "Wild mulberries" were taken); Kyoto purple carrot → Purple carrot; Old Mother Nekomata → Mother Nekomata; Village
 head Kuroda → Chief Kuroda. Changed in the data, the code's words, the data tools, docs/cast.md, and every
 translation (each name a short translation of its own; sentences naming them keep theirs). No name is over 18 now.
+
+## D503 — Waiting on the store's seats; eating at the nearest free seat (13 Dec 2026)
+The owner: "for waiting, sit on the store's seat; for eating, find a place to sit". 
+- Waiting: further back in a place's line, a customer takes one of its free seats (the benches its bought seats put
+  out) and sits there while they wait; at their turn they get up and go to the counter; out of patience, or when the
+  place sells out, they leave the seat. Re-lining leaves the seated where they are. (Fine weather only: open seats.)
+- Eating: after buying at a food stall, the customer looks for the nearest free seat within 14 m (the stall's own
+  seats, any bench, chair or rest pavilion seat; in rain or snow only sheltered ones unless they carry an umbrella),
+  walks there along the paths and eats sitting; none free, they wait up to 8 s for one (SEAT_WAIT), then eat standing
+  aside. Seats taken by someone are freed when they leave. Not yet seen in a picture: a line seated at a store.

@@ -35,8 +35,9 @@ func _process(_delta: float) -> bool:
 		pl.switch_to(place)
 	if frame > 60:
 		for n in pl.find_children("*", "CanvasLayer", true, false):  # (the world only: no story scene)
-			if n.get_script() != null and String(n.get_script().resource_path).contains("story"):
-				n.visible = false
+			if n.get_script() != null and String(n.get_script().resource_path).ends_with("story_scene.gd"):
+				n.finished.emit()
+				n.queue_free()
 	if frame == 200:
 		var f = pl.places[place]
 		var node = f.building_nodes.get(StringName(id))
