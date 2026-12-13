@@ -396,9 +396,6 @@ msgstr "Un chemin jusqu'à la route a été posé"
 msgid "A plot past the fence"
 msgstr "Une parcelle hors de la clôture"
 
-msgid "A pond to fish in"
-msgstr "Un étang où pêcher"
-
 msgid "A pond's rim"
 msgstr "Le bord d'un bassin"
 
@@ -3366,6 +3363,9 @@ msgstr "Plus de récoltes"
 msgid "More hives"
 msgstr "Plus de ruches"
 
+msgid "More land"
+msgstr "Plus de terrain"
+
 msgid "More tools"
 msgstr "Plus d'outils"
 
@@ -4214,9 +4214,6 @@ msgstr "Pochi"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "Pointez d'abord un élément, puis Vendre à moitié prix."
-
-msgid "Ponds and more land"
-msgstr "Étangs et plus de terre"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"

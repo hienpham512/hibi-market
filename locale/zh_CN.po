@@ -396,9 +396,6 @@ msgstr "已为它铺好通往道路的小路"
 msgid "A plot past the fence"
 msgstr "栅栏外的田地"
 
-msgid "A pond to fish in"
-msgstr "可钓鱼的池塘"
-
 msgid "A pond's rim"
 msgstr "池塘边缘"
 
@@ -3366,6 +3363,9 @@ msgstr "采集更多"
 msgid "More hives"
 msgstr "增加蜂箱"
 
+msgid "More land"
+msgstr "更多土地"
+
 msgid "More tools"
 msgstr "更多工具"
 
@@ -4214,9 +4214,6 @@ msgstr "波奇"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "先指向一个物件，再点“半价卖出”。"
-
-msgid "Ponds and more land"
-msgstr "池塘和更多土地"
 
 msgid "Ponkichi"
 msgstr "阿狸吉"

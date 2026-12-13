@@ -396,9 +396,6 @@ msgstr "Đã lát lối đi ra tới đường"
 msgid "A plot past the fence"
 msgstr "Luống ngoài hàng rào"
 
-msgid "A pond to fish in"
-msgstr "Một cái ao để câu cá"
-
 msgid "A pond's rim"
 msgstr "Mép ao"
 
@@ -3366,6 +3363,9 @@ msgstr "Hái lượm được nhiều hơn"
 msgid "More hives"
 msgstr "Thêm tổ ong"
 
+msgid "More land"
+msgstr "Thêm đất"
+
 msgid "More tools"
 msgstr "Thêm công cụ"
 
@@ -4214,9 +4214,6 @@ msgstr "Pochi"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "Trỏ vào một món trước, rồi bấm Bán nửa giá."
-
-msgid "Ponds and more land"
-msgstr "Ao và thêm đất"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"

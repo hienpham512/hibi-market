@@ -396,9 +396,6 @@ msgstr "К нему проложена тропинка до дороги"
 msgid "A plot past the fence"
 msgstr "Грядка за оградой"
 
-msgid "A pond to fish in"
-msgstr "Пруд для рыбалки"
-
 msgid "A pond's rim"
 msgstr "Край пруда"
 
@@ -3366,6 +3363,9 @@ msgstr "Больше при сборе"
 msgid "More hives"
 msgstr "Больше ульев"
 
+msgid "More land"
+msgstr "Ещё земля"
+
 msgid "More tools"
 msgstr "Ещё инструменты"
 
@@ -4214,9 +4214,6 @@ msgstr "Поти"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "Сначала наведите на предмет, затем «Продать за полцены»."
-
-msgid "Ponds and more land"
-msgstr "Пруды и больше земли"
 
 msgid "Ponkichi"
 msgstr "Понкити"

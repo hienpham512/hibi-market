@@ -30,6 +30,10 @@ var _rows: VBoxContainer
 var _stage: Control
 var _tab_buttons: Array[Button] = []
 var _scroll: ScrollContainer
+## D490 (the owner: "the filters should be on top and sticky when scrolling"): what a tab puts in header() stays over
+## its list, never scrolling away.
+var _head_box: VBoxContainer
+var _head: VBoxContainer
 var _refresh: float = 0.0
 
 
@@ -132,7 +136,13 @@ func _ready() -> void:
 	# its rows but never wider than the screen leaves; what is still wider scrolls inside the window (_fit)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
-	body.add_child(_scroll)
+	var list_col := VBoxContainer.new()  # (D490: the tab's sticky header over its scrolling list)
+	list_col.add_theme_constant_override(&"separation", 8)
+	body.add_child(list_col)
+	_head_box = VBoxContainer.new()
+	_head_box.add_theme_constant_override(&"separation", 6)
+	list_col.add_child(_head_box)
+	list_col.add_child(_scroll)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override(&"separation", 8)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -193,11 +203,24 @@ func _rebuild() -> void:
 	var fresh_grid := GridContainer.new()
 	fresh_grid.columns = shown_grid.columns
 	var fresh_rows := VBoxContainer.new()
+	var fresh_head := VBoxContainer.new()
 	_stage.add_child(fresh_grid)
 	_stage.add_child(fresh_rows)
+	_stage.add_child(fresh_head)
 	_grid = fresh_grid  # (the tab's fill writes into the stage: card(), row(), note()…)
 	_rows = fresh_rows
+	_head = fresh_head
 	(tabs[tab][2] as Callable).call(self)
+	_head = null
+	# (D490: the sticky header: swapped only when what it shows changed, so a click on it is never lost)
+	var head_now: String = _signature(fresh_head.get_children()) + _states(fresh_head)
+	if head_now != _signature(_head_box.get_children()) + _states(_head_box) or fresh_head.get_child_count() != _head_box.get_child_count():
+		for n: Node in _head_box.get_children():
+			n.queue_free()
+		for n: Node in fresh_head.get_children():
+			fresh_head.remove_child(n)
+			_head_box.add_child(n)
+	fresh_head.queue_free()
 	_locked_last()
 	_grid = shown_grid
 	_rows = shown_rows
@@ -442,7 +465,8 @@ func _fit() -> void:
 	var pad: Vector2 = _sheet.get_theme_stylebox(&"panel").get_minimum_size()
 	var side_w: float = _sheet.get_child(0).get_child(1).get_child(0).get_combined_minimum_size().x + 14.0
 	var head_h: float = _sheet.get_child(0).get_child(0).get_combined_minimum_size().y + 10.0
-	var room := Vector2(vp.x - SCREEN_MARGIN * 2.0 - pad.x - side_w, vp.y - SCREEN_MARGIN * 2.0 - pad.y - head_h - 20.0)
+	var room := Vector2(vp.x - SCREEN_MARGIN * 2.0 - pad.x - side_w, vp.y - SCREEN_MARGIN * 2.0 - pad.y - head_h - 20.0
+		- (_head_box.get_combined_minimum_size().y + 8.0 if _head_box != null and _head_box.get_child_count() > 0 else 0.0))
 	var content: float = (_scroll.get_child(0) as Control).get_combined_minimum_size().x + 12.0
 	var want := Vector2(clampf(content, BASE_WIDTH, maxf(room.x, 200.0)), minf(CARD.y * 2.4, maxf(room.y, 160.0)))
 	want.x = minf(want.x, maxf(room.x, 200.0))
@@ -457,6 +481,22 @@ func _fit() -> void:
 
 
 const BASE_WIDTH: float = CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16
+
+
+## D490: a header's own state (its meta "state": which filter is chosen) for the comparison.
+static func _states(box: Node) -> String:
+	var out: String = ""
+	for n: Node in box.get_children():
+		out += "|" + str(n.get_meta(&"state", ""))
+	return out
+
+
+## D490: a control kept over the tab's list (filters, a search): it never scrolls away.
+func header(control: Control) -> void:
+	if _head != null:
+		_head.add_child(control)
+	else:
+		_head_box.add_child(control)
 
 
 func row(control: Control) -> void:

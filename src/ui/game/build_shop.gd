@@ -47,7 +47,8 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 					win.set_meta(&"owned_filter", choice)
 					win.show_tab(win.tab))
 				chips.add_child(b)
-			win.row(chips)
+			chips.set_meta(&"state", pick)
+			win.header(chips)  # (D490: on top, staying while the list scrolls)
 		elif pick >= 0 and not present.has(pick):
 			pick = -1
 		for e: Dictionary in owned:

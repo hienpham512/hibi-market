@@ -396,9 +396,6 @@ msgstr "道までの小道を敷きました"
 msgid "A plot past the fence"
 msgstr "柵の外の畑"
 
-msgid "A pond to fish in"
-msgstr "釣りのできる池"
-
 msgid "A pond's rim"
 msgstr "池のふち"
 
@@ -3366,6 +3363,9 @@ msgstr "採集量アップ"
 msgid "More hives"
 msgstr "巣箱を増やす"
 
+msgid "More land"
+msgstr "ほかの土地"
+
 msgid "More tools"
 msgstr "その他の道具"
 
@@ -4214,9 +4214,6 @@ msgstr "ポチ"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "まず物を指してから「半額で売る」を押してください。"
-
-msgid "Ponds and more land"
-msgstr "池と土地"
 
 msgid "Ponkichi"
 msgstr "ぽん吉"

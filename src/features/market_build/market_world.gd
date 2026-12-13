@@ -167,6 +167,7 @@ func _spawn(p: Dictionary) -> void:
 	add_child(model)
 	model.position = center
 	model.rotation_degrees.y = yaw
+	var seat_points: Array[Vector3] = Seats.collect(model)  # (D487: its real seats, before MeshMerge joins their meshes)
 	if bp and not bool(p.get("cart", false)):  # (polish-03: the cart's pieces look as they will once paid)
 		_ghostify(model, _blue)
 	else:
@@ -192,6 +193,12 @@ func _spawn(p: Dictionary) -> void:
 		piece.atmosphere = d.atmosphere
 		piece.tags = d.tags  # (polish-02 #39: shelter from the weather: covered, shade, cool)
 		piece.kind = PlacePiece.Kind.BENCH if String(d.id).contains("bench") else (PlacePiece.Kind.LANTERN if String(d.id).contains("lantern") else PlacePiece.Kind.DECORATION)
+		if not seat_points.is_empty():  # (D487: a chair, a stool, a rest pavilion's benches: places to sit, where they are)
+			var seat_at: Array[Vector3] = []
+			for sp: Vector3 in seat_points:
+				seat_at.append(model.transform * sp)
+			piece.set_meta(&"seats", seat_at)
+			piece.kind = PlacePiece.Kind.BENCH
 		market.layout.pieces.append(piece)
 		market.piece_nodes.append(model)
 		_pieces[uid] = piece

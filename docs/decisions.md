@@ -6310,3 +6310,30 @@ pen and it got polish-04 #16's pen fence; PenFence.NO_FENCE leaves it out (it ha
 The owner: "same for the bees: they should have bees flying around, not fences". The hives have no pen fence
 (PenFence.NO_FENCE) and a swarm of small striped bees darts round them at flower height (BeeSwarm: 22 particles, one
 draw call, no shadow). Shot building_bee_hives.png; tools/smoke/building_shot.gd frames any farm building.
+
+## D487 — Customers sit only on real seats, at their height; wait when all are taken (13 Dec 2026)
+The owner: "characters sometimes sit on the air; with chair decorations, rest places and the stores' seats, they
+should go to an empty one to sit; if none is left, wait for others to finish eating or drinking". Restaurants seated
+their guests at spots with nothing there; a food stall's seat benches were shrunk to 0.7 (a 0.29 m seat under a pose
+made for 0.42 m); and every sitter was put at height 0 whatever the ground. Now:
+- Seats (src/world/seats.gd) reads a placed piece's real seats from its meshes (Stool, StoolSeat, Bench, BenchSeat,
+  BenchBoard, ChairSeat; two on a long bench) before MeshMerge joins them; a piece with seats (a chair, a rest
+  pavilion) is a place to sit, one sitter a seat (benches are taken seat by seat).
+- Restaurants have real benches at their seats (as the food stalls); the seat benches keep their full height (0.7 wide,
+  1.0 tall); only seats that stand (on land) are used.
+- A sitter's root goes to the seat's top minus the pose's height (Seats.POSE_HEIGHT 0.42), on any ground.
+- Restaurant guests wait at the counter for a free seat (as before); a food buyer waits up to 8 s for a stall seat
+  (SEAT_WAIT), then a free bench, else eats standing aside. Shot building_dango_cafe.png.
+
+## D489 — No more ponds to fish in for sale (13 Dec 2026)
+The owner: "remove this feature from the game" ("A pond to fish in", 500 coins). The land board's third tab is "More
+land" (the farm's areas); build mode's Land sells plots and paddies only. Ponds already dug stay.
+
+## D490 — A window's filters stay on top (13 Dec 2026)
+The owner: "this should be on top and sticky when scrolling" (build mode's Owned filters, under the cards).
+CatalogWindow.header(control): a tab's controls kept over its scrolling list (rebuilt only when they change, so a
+click on them is never lost); the Owned filters are there.
+
+## D491 — A full heart's gift note shows the gift (13 Dec 2026)
+The owner: "this kind of notification should show the item's icon". The note's picture is the gift's own art (the
+keepsake ema, or the decoration's catalogue picture), the giver's face only when there is none.

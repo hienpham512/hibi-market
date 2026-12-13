@@ -4929,7 +4929,16 @@ func _heart_gift_told(who: String, gift: Dictionary) -> void:
 	else:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(String(gift.id)))
 		text = tr("%s's hearts are full! They gave you a gift: %s. Place it with Build.") % [_who_name(who), tr(d.display_name) if d != null else String(gift.id)]
-	notify("heart_gift", text, null, "", "portrait:" + who)
+	# (D491, the owner: "this kind of notification should show the item's icon"): the gift's own picture (the keepsake
+	# ema, or the decoration's catalogue art), the giver's face when there is none
+	var art: String = "keepsake" if String(gift.kind) == "keepsake" else ""
+	var gd: BuildPieceData = MarketGrid.piece_data(StringName(String(gift.id)))
+	if art.is_empty() and gd != null:
+		for id: String in ["catalog_" + String(gd.id).trim_prefix("decor_"), gd.icon]:
+			if not id.is_empty() and Icons.get_icon(id) != null:
+				art = id
+				break
+	notify("heart_gift", text, null, "", art if not art.is_empty() else "portrait:" + who)
 	_sound(&"chime")
 
 
@@ -9293,7 +9302,7 @@ func open_land_sale(paddy: bool, clicked: int = -1) -> void:
 	w.title = tr("Land for sale")
 	w.tabs = [["seed_bag", tr("Crop land"), func(win: CatalogWindow) -> void: _land_sale_tab(win, false)],
 		["rice", tr("Rice land"), func(win: CatalogWindow) -> void: _land_sale_tab(win, true)],
-		["fish", tr("Ponds and more land"), _land_sale_more]]
+		["land", tr("More land"), _land_sale_more]]  # (D489: no ponds to fish in any more)
 	w.tab = 1 if paddy else 0
 	open_window(w)
 
@@ -9339,15 +9348,9 @@ func _land_sale_tab(w: CatalogWindow, paddy: bool) -> void:
 				build.start_placing(build.plot_entry("paddy" if tab_p else "plot")))
 
 
+## D489 (the owner: "remove this feature from the game"): the fishing ponds are no longer sold (those already dug
+## stay); this tab is the farm's further land.
 func _land_sale_more(w: CatalogWindow) -> void:
-	var pp: Vector2i = FarmLandRules.price(game, false, "pond")
-	w.card("fish", tr("A pond to fish in"), ("Lv%d" % pp.y) if game.level < pp.y else Money.t("%d銭") % pp.x,
-		game.level >= pp.y and FarmLandRules.extra_count(game, false, "pond") < FarmLandRules.MAX_PONDS, func() -> void:
-			close_window()
-			if places.current != &"farm":
-				await places.switch_to(&"farm")
-			build.start()  # (polish-03 #30: placed with build mode, paid on Done)
-			build.start_placing(build.plot_entry("pond")))
 	var farm := places.places.get(&"farm") as FarmBase
 	for area: String in FarmLandRules.AREAS:
 		if game.farm_areas.has(area):
@@ -11298,7 +11301,9 @@ func _decor_id(piece: PlacePiece) -> String:
 func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
 	if market == null or market.visitors == null:
 		return
-	var n: int = StallKitchen.seats(game, String(slot.id))
+	# D487: a restaurant's seats are real benches too (they sat on the air), full height (the sitting pose's)
+	var restaurant: bool = MarketVisitors.is_restaurant(slot)
+	var n: int = market.visitors.seats_of(slot) if restaurant else StallKitchen.seats(game, String(slot.id))
 	var holder := market.get_node_or_null("Seats_" + String(slot.id)) as Node3D
 	if n == 0:
 		if holder != null:
@@ -11314,11 +11319,11 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
 	market.add_child(holder)
 	var scene := load("res://assets/models/world/bench_wood_a.glb") as PackedScene
 	for i: int in n:
-		var at: Vector3 = market.visitors.stall_seat_spot(slot, i)
+		var at: Vector3 = market.visitors.seat_spot(slot, i) if restaurant else market.visitors.stall_seat_spot(slot, i)
 		if scene == null or market.walk_height(at.x, at.z) < LookDev.WATER_LEVEL + 0.05:
 			continue
 		var seat: Node3D = scene.instantiate()
-		seat.scale = Vector3.ONE * 0.7
+		seat.scale = Vector3(0.7, 1.0, 0.7)  # (D487: shorter and narrower, never lower: the seat stays at sitting height)
 		holder.add_child(seat)
 		seat.position = Vector3(at.x, market.walk_height(at.x, at.z), at.z)
 		seat.look_at(seat.global_position + slot.front(), Vector3.UP)

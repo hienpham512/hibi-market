@@ -396,9 +396,6 @@ msgstr "길까지 이어지는 길을 깔았어요"
 msgid "A plot past the fence"
 msgstr "울타리 밖의 밭"
 
-msgid "A pond to fish in"
-msgstr "낚시할 수 있는 연못"
-
 msgid "A pond's rim"
 msgstr "연못 가장자리"
 
@@ -3366,6 +3363,9 @@ msgstr "채집량 증가"
 msgid "More hives"
 msgstr "벌통 늘리기"
 
+msgid "More land"
+msgstr "더 많은 땅"
+
 msgid "More tools"
 msgstr "도구 더 보기"
 
@@ -4214,9 +4214,6 @@ msgstr "포치"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "먼저 물건을 가리킨 다음 반값에 팔기를 누르세요."
-
-msgid "Ponds and more land"
-msgstr "연못과 더 많은 땅"
 
 msgid "Ponkichi"
 msgstr "폰키치"

@@ -166,8 +166,8 @@ func shop_sections() -> Array:
 			continue
 		(pens if d.kind == "pen" else factories).append(_entry_from_building(d, 0))
 	var land: Array = []
-	for kind: String in ["plot", "paddy", "pond"]:
-		if kind == "pond" or FarmLandRules.can_place_more(game, kind == "paddy"):
+	for kind: String in ["plot", "paddy"]:  # (D489: no ponds to fish in for sale)
+		if FarmLandRules.can_place_more(game, kind == "paddy"):
 			land.append(plot_entry(kind))
 	if tree_mode:
 		return [["sapling", tr("Trees"), trees]]
