@@ -315,11 +315,11 @@ msgstr "采集所得多30%。"
 msgid "?"
 msgstr "？"
 
-msgid "A big blue ogre, gentle with every animal."
-msgstr "一只大青鬼，对每只动物都很温柔。"
+msgid "A basket who gathers wood, bamboo and stone by moonlight."
+msgstr "在月光下收集木头、竹子和石头的篮子。"
 
-msgid "A cat spirit who sees every customer in the dark."
-msgstr "黑暗中也看得见每位客人的猫妖。"
+msgid "A broom that sweeps under the fruit trees all night."
+msgstr "整夜清扫果树下的扫帚。"
 
 msgid "A chicken"
 msgstr "一只鸡"
@@ -365,9 +365,6 @@ msgstr "渔夫"
 
 msgid "A fisherman's catch: %s"
 msgstr "渔夫的渔获：%s"
-
-msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
-msgstr "穿灯笼红和服的狐狸姑娘，用狐火卖东西。"
 
 msgid "A furnished room"
 msgstr "布置好的房间"
@@ -441,6 +438,12 @@ msgstr "一包%d粒种子 · %d心付"
 msgid "A packet of %d seeds · %d銭"
 msgstr "一包%d粒种子 · %d銭"
 
+msgid "A pair of sandals who run the night's orders."
+msgstr "跑腿送夜间订单的木屐。"
+
+msgid "A paper lantern who calls the night's spirits to the stall."
+msgstr "把夜里的妖怪招到摊位的灯笼。"
+
 msgid "A path to the road was laid for it"
 msgstr "已为它铺好通往道路的小路"
 
@@ -465,8 +468,11 @@ msgstr "稀有客人"
 msgid "A rare seed"
 msgstr "稀有种子"
 
-msgid "A red ogre who carries twice what anyone else can."
-msgstr "搬得比谁都多一倍的赤鬼。"
+msgid "A rice bale who keeps the animals company at night."
+msgstr "夜里陪着动物们的米袋。"
+
+msgid "A rice tub who serves a full measure, always."
+msgstr "总是盛得满满的饭桶。"
 
 msgid "A sale at a level-1 stall"
 msgstr "1级摊位的一次售卖"
@@ -495,11 +501,17 @@ msgstr "之后学的技能还需要它：请先退回那个。"
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "技能点：在你的城镇（技能）中学习"
 
+msgid "A stone lantern who lights the counter and keeps the night customers."
+msgstr "照亮柜台、迎接夜间客人的石灯笼。"
+
 msgid "A story begins"
 msgstr "故事开始"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
+
+msgid "A teapot who pours and serves in a blink."
+msgstr "一眨眼就倒好端上的茶壶。"
 
 msgid "A thousand sold"
 msgstr "卖出一千件"
@@ -513,14 +525,14 @@ msgstr "朋友之镇"
 msgid "A tree can't grow here: choose open grass."
 msgstr "这里不能种树：请选择空草地。"
 
-msgid "A tree spirit who whispers the fruit awake."
-msgstr "轻声唤醒果实的树精。"
-
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
 
 msgid "A visitor"
 msgstr "一位旅客"
+
+msgid "A watering can who keeps the fields wet all night."
+msgstr "整夜浇灌田地的水壶。"
 
 msgid "A workshop"
 msgstr "工坊"
@@ -563,9 +575,6 @@ msgstr "下午，氛围高时"
 
 msgid "Afternoons, more during festivals"
 msgstr "下午，节日时更常来"
-
-msgid "Aka-oni"
-msgstr "赤鬼"
 
 msgid "Akane"
 msgstr "茜"
@@ -705,9 +714,6 @@ msgstr "青鬼"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自己的块头很害羞，说话轻声细语。"
 
-msgid "Ao-oni"
-msgstr "青鬼"
-
 msgid "Apprentice"
 msgstr "学徒"
 
@@ -761,9 +767,6 @@ msgstr "返回 (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "货船再次出航时就回来。"
-
-msgid "Bakeneko"
-msgstr "猫妖"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -1092,6 +1095,12 @@ msgstr "要购买吗？"
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "买下后种子在手上：在空地上移动即可播种。"
 
+msgid "By day"
+msgstr "白天"
+
+msgid "By night"
+msgstr "夜里"
+
 msgid "By place"
 msgstr "按店铺"
 
@@ -1100,6 +1109,9 @@ msgstr "卷心菜"
 
 msgid "Call this order off without losing the customer's heart"
 msgstr "取消此订单，不失去顾客的心"
+
+msgid "Calls them in"
+msgstr "招揽客人"
 
 msgid "Calm"
 msgstr "宁静"
@@ -1148,9 +1160,6 @@ msgstr "长崎蛋糕"
 
 msgid "Cat's bed"
 msgstr "猫窝"
-
-msgid "Cat's eyes"
-msgstr "猫眼"
 
 msgid "Catch %d fish"
 msgstr "钓 %d 条鱼"
@@ -2184,9 +2193,6 @@ msgstr "石板地"
 msgid "Floating lanterns"
 msgstr "水上灯笼"
 
-msgid "Floats to the night's spirits and takes their orders for you."
-msgstr "飘到夜里的妖怪身边，替你接下订单。"
-
 msgid "Floor cushions"
 msgstr "坐垫"
 
@@ -2271,9 +2277,6 @@ msgstr "狐狸面具"
 msgid "Fox shrine"
 msgstr "狐狸神社"
 
-msgid "Fox-fire"
-msgstr "狐火"
-
 msgid "Foxes"
 msgstr "狐狸"
 
@@ -2309,6 +2312,9 @@ msgstr "每级水果售价高2%。"
 
 msgid "Full"
 msgstr "已满"
+
+msgid "Full measure"
+msgstr "满满一份"
 
 msgid "Full moon"
 msgstr "满月"
@@ -2354,9 +2360,6 @@ msgstr "采集"
 
 msgid "Gathering the goods…"
 msgstr "正在收集货物…"
-
-msgid "Gathers wood, bamboo and stone at the edge."
-msgstr "在边缘采集木头、竹子和石头。"
 
 msgid "Generous"
 msgstr "大方"
@@ -2805,9 +2808,6 @@ msgstr "炎热"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "热面、汤和茶卖得更贵。"
 
-msgid "House luck"
-msgstr "家中福运"
-
 msgid "How to do it"
 msgstr "做法"
 
@@ -3066,9 +3066,6 @@ msgstr "刨冰摊"
 msgid "Kamado stove"
 msgstr "灶台"
 
-msgid "Kappa"
-msgstr "河童"
-
 msgid "Kappa-kun"
 msgstr "小河童"
 
@@ -3101,15 +3098,6 @@ msgstr "保留这些更改？"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "让摊位一直备货到傍晚。"
-
-msgid "Keeps the paddies wet and the crops cool all night."
-msgstr "整夜让稻田湿润、作物清凉。"
-
-msgid "Keeps the sweets kitchen's queue going."
-msgstr "让点心坊的队列一直运转。"
-
-msgid "Keeps the tea roaster's queue going."
-msgstr "让焙茶坊的队列一直运转。"
 
 msgid "Keepsake ema"
 msgstr "纪念绘马"
@@ -3155,9 +3143,6 @@ msgstr "狐狸像有帮助"
 
 msgid "Kitsune udon"
 msgstr "狐狸乌冬面"
-
-msgid "Kitsune-san"
-msgstr "狐狸小姐"
 
 msgid "Kodama"
 msgstr "木灵"
@@ -3248,6 +3233,9 @@ msgstr "灯笼船摊"
 
 msgid "Lantern festival"
 msgstr "灯笼节"
+
+msgid "Lantern glow"
+msgstr "灯笼之光"
 
 msgid "Lantern light"
 msgstr "灯笼之光"
@@ -3344,9 +3332,6 @@ msgstr "正在点亮灯笼…"
 
 msgid "Lights on / off"
 msgstr "开灯／关灯"
-
-msgid "Lights the paths at dusk: more atmosphere."
-msgstr "黄昏点亮道路：氛围更好。"
 
 msgid "Likely today"
 msgstr "今天可能来"
@@ -3849,14 +3834,8 @@ msgstr "夜晚的客人"
 msgid "Night customers give 20% more"
 msgstr "夜间客人多给20%"
 
-msgid "Night farm helper"
-msgstr "夜间农场帮手"
-
-msgid "Night seller"
-msgstr "夜间店员"
-
-msgid "Night spirits"
-msgstr "夜之妖怪"
+msgid "Night owl"
+msgstr "夜猫子"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "夜晚：妖怪来购物了，给小费也更勤一些。"
@@ -3879,8 +3858,8 @@ msgstr "已不在这里工作了。"
 msgid "No more room on that"
 msgstr "那里已经放不下了"
 
-msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
-msgstr "还没有雇人：去卖货员、农场帮手或付丧神里挑选吧。"
+msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
+msgstr "还没雇人：从店员或农场帮手中选一位吧。"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
@@ -3926,9 +3905,6 @@ msgstr "没人在排队。"
 
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "这里还没人住：有空位时很快就会有人搬来。"
-
-msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
-msgstr "还没有人：这家店自己接待客人。店员卖得更快还会补货，从下面选一位吧。"
 
 msgid "None left: Buy one more (bottom left)"
 msgstr "没有了：点“再买一个”（左下）"
@@ -4305,9 +4281,6 @@ msgstr "概览"
 msgid "Owned"
 msgstr "已拥有"
 
-msgid "Packs the storehouse: more room."
-msgstr "整理仓库：空间更多。"
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "每天午夜付薪；合同自动续约，直到你辞退。"
 
@@ -4608,6 +4581,9 @@ msgstr "排队销售"
 msgid "Quick hands"
 msgstr "快手"
 
+msgid "Quick pour"
+msgstr "快速倒茶"
+
 msgid "Quit"
 msgstr "退出"
 
@@ -4743,6 +4719,9 @@ msgstr "已租用"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "已租用：每天%s，午夜支付。"
 
+msgid "Replace"
+msgstr "替换"
+
 msgid "Requests and orders"
 msgstr "请求与订单"
 
@@ -4859,12 +4838,6 @@ msgstr "房间"
 
 msgid "Rope"
 msgstr "绳子"
-
-msgid "Round-bellied trader who never lets a coin go."
-msgstr "一文钱也不放过的圆肚子商人。"
-
-msgid "Runs errands: delivers your orders once their goods are ready."
-msgstr "跑腿：货备齐后帮你送订单。"
 
 msgid "Rush costs 5% less a rank."
 msgstr "每级加速花费少5%。"
@@ -5156,9 +5129,6 @@ msgstr "显示地块"
 
 msgid "Show these tips when the weather changes"
 msgstr "天气变化时显示这些提示"
-
-msgid "Shrewd trader"
-msgstr "精明商人"
 
 msgid "Shrine charm"
 msgstr "护身符"
@@ -5502,9 +5472,6 @@ msgstr "寿司摊"
 msgid "Swap this order for a new one"
 msgstr "把这个订单换成新的"
 
-msgid "Sweeps the paths: the market's atmosphere rises."
-msgstr "清扫道路：市集氛围提升。"
-
 msgid "Sweet and round, tastes everything she makes."
 msgstr "甜美圆润，做什么都要先尝一口。"
 
@@ -5784,9 +5751,6 @@ msgstr "收获会放进仓库。"
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
 
-msgid "The house child: where she sits, luck comes in."
-msgstr "座敷童子：她坐在哪里，福就来到哪里。"
-
 msgid "The house grows from Town level %d."
 msgstr "城镇等级%d起可扩建房子。"
 
@@ -5916,6 +5880,9 @@ msgstr "鱼笼正在装鱼：还剩 %s。"
 msgid "The trap was empty this time."
 msgstr "这次陷阱是空的。"
 
+msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
+msgstr "付丧神在夜里工作（晚7点到早5点），白天的人这时在家。"
+
 msgid "The whole book"
 msgstr "整本图鉴"
 
@@ -5940,11 +5907,8 @@ msgstr "他们会自己从仓库补货：今天摆出了 %d 件。"
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"
 
-msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
-msgstr "他们白天工作（早5点到晚7点）。夜里由妖怪接班：见“夜之妖怪”。"
-
-msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
-msgstr "他们夜里工作（晚7点到早5点），白天的人回家时，在集市卖货、在农场帮忙。工资和白天的人一样。"
+msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
+msgstr "他们白天工作（早5点到晚7点）。夜里由付丧神接班：见“夜里”。"
 
 msgid "Things ready on the farm"
 msgstr "农场上已就绪的东西"
@@ -5969,9 +5933,6 @@ msgstr "需要%s：在多摩的商店（工具）购买。用%d次后会坏。"
 
 msgid "This piece belongs in another room"
 msgstr "这件家具属于另一个房间"
-
-msgid "This place is full: upgrade it for more sellers"
-msgstr "已满：升级店铺可容纳更多店员"
 
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
@@ -6065,9 +6026,6 @@ msgstr "豆腐店"
 
 msgid "Tofu stall"
 msgstr "豆腐摊"
-
-msgid "Together they serve about %d customers a minute."
-msgstr "他们合起来每分钟约招待%d位顾客。"
 
 msgid "Tomorrow"
 msgstr "明天"
@@ -6246,6 +6204,9 @@ msgstr "收获二十五次"
 msgid "Two hundred orders"
 msgstr "两百个订单"
 
+msgid "Two jobs each trip"
+msgstr "一次做两件活"
+
 msgid "Tōrō"
 msgstr "石灯笼"
 
@@ -6414,9 +6375,6 @@ msgstr "西瓜"
 msgid "Waters"
 msgstr "水域"
 
-msgid "Waters and harvests the fields, slowly."
-msgstr "浇水并慢慢收获田地。"
-
 msgid "Waxing crescent"
 msgstr "蛾眉月"
 
@@ -6582,9 +6540,6 @@ msgstr "羊毛布"
 msgid "Work here"
 msgstr "在这里工作"
 
-msgid "Working here: by day %d/%d · by night %d/%d"
-msgstr "在这里工作：白天 %d/%d · 夜里 %d/%d"
-
 msgid "Works two plots each trip"
 msgstr "每趟照料两块田"
 
@@ -6684,11 +6639,11 @@ msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我去钓鱼吧。"
 
-msgid "Your other sellers"
-msgstr "你的其他店员"
-
 msgid "Your paddies"
 msgstr "你的水田"
+
+msgid "Your sellers"
+msgstr "你的店员"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "你的招牌有个错字，我帮你改好了。不客气。"
@@ -6851,6 +6806,9 @@ msgstr "面具"
 
 msgid "no seller yet"
 msgstr "还没有店员"
+
+msgid "nobody: the place serves by itself"
+msgstr "没有人：店铺自己卖"
 
 msgid "nothing"
 msgstr "无"

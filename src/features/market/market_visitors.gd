@@ -346,6 +346,10 @@ func _choose_store() -> BuildingSlot:
 			for b: BuildingSlot in stocked:
 				var shelf: Dictionary = market.game.stock.get(String(b.id), {})
 				var w: float = 3.0 if shelf.keys().any(func(k: Variant) -> bool: return wanted.has(String(k))) else 1.0
+				# (D530, the owner: "the umbrella shop draws more customers when it rains or snows")
+				var lt: TownBuildingData = market.game.lot_type(b.id)
+				if lt != null and String(lt.id) == "umbrella" and not WeatherRules.open_seats(market.game.now()):
+					w *= UMBRELLA_RAIN_DRAW
 				for skill: String in ["crowd_puller", "booming_voice"]:  # (D501: Ryo and Masa draw more people)
 					if StaffSkills.at_store(market.game, String(b.id), skill):
 						w *= StaffSkills.CROWD_DRAW
@@ -357,13 +361,22 @@ func _choose_store() -> BuildingSlot:
 				if roll <= 0.0:
 					return stocked[i]
 			return stocked.back()
+	# (D530, the owner: "customers only buy at stalls, stores, restaurants": never at a home, the inn, a service)
+	var selling: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool: return b.in_menu)
+	if not selling.is_empty():
+		return selling[rng.randi() % selling.size()]
 	return layout.buildings[rng.randi() % maxi(1, layout.buildings.size())]
+
+
+const UMBRELLA_RAIN_DRAW: float = 3.0
 
 
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.
 func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	if slot.in_menu and market.game != null:
 		return _join_line(slot)
+	if market.game != null:
+		return []  # (D530: nothing is bought at a place that doesn't sell: they walk on)
 	var free: Array[int] = []
 	for i: int in SPOTS.size():
 		if not _spots_taken.has("%s:%d" % [slot.id, i]):
@@ -434,7 +447,45 @@ func serve(store: String) -> bool:
 	served.emit(step.queue, v.profile, c)
 	if market.game != null and market.play != null:
 		market.play.customer_bought(market, step.queue, v.profile, c)
+	_open_umbrella(c, v, step.queue)
 	return true
+
+
+## D530 (the owner: "after buying at the umbrella shop, they use it right away"): a buyer at the umbrella shop opens a
+## paper umbrella over their head (and, sheltered, may sit out in the rain: `carry`).
+func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
+	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
+	if t == null or String(t.id) != "umbrella" or c.get_node_or_null("BoughtUmbrella") != null:
+		return
+	v["carry"] = true
+	var u := Node3D.new()
+	u.name = "BoughtUmbrella"
+	var canopy := MeshInstance3D.new()
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.04
+	cone.bottom_radius = 0.62
+	cone.height = 0.22
+	cone.radial_segments = 20
+	canopy.mesh = cone
+	var paper := StandardMaterial3D.new()
+	paper.albedo_color = [Color(0.86, 0.3, 0.24), Color(0.2, 0.28, 0.5), Color(0.9, 0.62, 0.3)][rng.randi() % 3]
+	canopy.material_override = paper
+	canopy.position = Vector3(0.08, 1.62, 0.0)
+	u.add_child(canopy)
+	var shaft := MeshInstance3D.new()
+	var rod := CylinderMesh.new()
+	rod.top_radius = 0.012
+	rod.bottom_radius = 0.012
+	rod.height = 0.8
+	shaft.mesh = rod
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.55, 0.4, 0.26)
+	shaft.material_override = wood
+	shaft.position = Vector3(0.08, 1.15, 0.0)
+	u.add_child(shaft)
+	c.add_child(u)
+	u.scale = Vector3.ONE * 0.05
+	u.create_tween().tween_property(u, ^"scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.

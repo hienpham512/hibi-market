@@ -18,6 +18,7 @@ func test_takers_follow_their_time_and_settings() -> void:
 	assert_true(backend.submit(BackendRequest.new(&"hire_staff", {"who": "s02_momo"})).accepted, "a seller hired")
 	assert_true(backend.submit(BackendRequest.new(&"assign_staff", {"who": "s02_momo", "job": "take_orders"})).accepted, "made an order taker")
 	assert_true(backend.submit(BackendRequest.new(&"hire_staff", {"who": "h09_chochin"})).accepted, "Chōchin hired (takes orders by night)")
+	assert_true(backend.submit(BackendRequest.new(&"assign_staff", {"who": "h09_chochin", "job": "take_orders"})).accepted, "made the night's order taker")
 	var day_offer: Dictionary = {"items": {"daikon": 4, "egg": 2}, "coins": 80, "fox": 0, "xp": 3, "seconds": 600, "tier": 0}
 	var night_offer: Dictionary = {"items": {"mochi": 3}, "coins": 90, "fox": 1, "xp": 3, "seconds": 600, "tier": 0}
 	assert_true(MarketRules.taker_accepts(game, "s02_momo", "c01_hana", day_offer), "the human takes a day customer's order")

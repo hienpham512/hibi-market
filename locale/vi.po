@@ -315,11 +315,11 @@ msgstr "Thu thêm 30% từ mỗi lần hái lượm."
 msgid "?"
 msgstr "?"
 
-msgid "A big blue ogre, gentle with every animal."
-msgstr "Một con quỷ xanh to lớn, hiền với mọi con vật."
+msgid "A basket who gathers wood, bamboo and stone by moonlight."
+msgstr "Chiếc giỏ nhặt gỗ, tre và đá dưới trăng."
 
-msgid "A cat spirit who sees every customer in the dark."
-msgstr "Một linh hồn mèo nhìn thấy mọi vị khách trong bóng tối."
+msgid "A broom that sweeps under the fruit trees all night."
+msgstr "Cây chổi quét dưới gốc cây ăn quả suốt đêm."
 
 msgid "A chicken"
 msgstr "Một con gà"
@@ -365,9 +365,6 @@ msgstr "Một ngư dân"
 
 msgid "A fisherman's catch: %s"
 msgstr "Mẻ cá của ngư dân: %s"
-
-msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
-msgstr "Một cô cáo mặc kimono đỏ màu đèn lồng, bán hàng dưới lửa cáo."
 
 msgid "A furnished room"
 msgstr "Một căn phòng có nội thất"
@@ -441,6 +438,12 @@ msgstr "Một gói %d hạt · %d心付"
 msgid "A packet of %d seeds · %d銭"
 msgstr "Một gói %d hạt giống · %d銭"
 
+msgid "A pair of sandals who run the night's orders."
+msgstr "Đôi guốc chạy giao đơn ban đêm."
+
+msgid "A paper lantern who calls the night's spirits to the stall."
+msgstr "Chiếc đèn lồng giấy gọi các linh hồn đêm tới sạp."
+
 msgid "A path to the road was laid for it"
 msgstr "Đã lát lối đi ra tới đường"
 
@@ -465,8 +468,11 @@ msgstr "Một vị khách hiếm"
 msgid "A rare seed"
 msgstr "Một hạt giống hiếm"
 
-msgid "A red ogre who carries twice what anyone else can."
-msgstr "Một con quỷ đỏ khuân gấp đôi bất kỳ ai."
+msgid "A rice bale who keeps the animals company at night."
+msgstr "Bao gạo bầu bạn với vật nuôi ban đêm."
+
+msgid "A rice tub who serves a full measure, always."
+msgstr "Thùng cơm luôn xới thật đầy."
 
 msgid "A sale at a level-1 stall"
 msgstr "Một lần bán ở sạp cấp 1"
@@ -495,11 +501,17 @@ msgstr "Một kỹ năng học sau vẫn cần nó: hãy lấy lại kỹ năng 
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "Một điểm kỹ năng: học kỹ năng ở Thị trấn của bạn (Kỹ năng)"
 
+msgid "A stone lantern who lights the counter and keeps the night customers."
+msgstr "Đèn đá thắp sáng quầy và đón khách đêm."
+
 msgid "A story begins"
 msgstr "Câu chuyện bắt đầu"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
+
+msgid "A teapot who pours and serves in a blink."
+msgstr "Ấm trà rót và phục vụ trong chớp mắt."
 
 msgid "A thousand sold"
 msgstr "Bán được một nghìn"
@@ -513,14 +525,14 @@ msgstr "Thị trấn bạn bè"
 msgid "A tree can't grow here: choose open grass."
 msgstr "Cây không mọc được ở đây: hãy chọn bãi cỏ trống."
 
-msgid "A tree spirit who whispers the fruit awake."
-msgstr "Một tinh linh cây thì thầm đánh thức trái chín."
-
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Tsukumogami (linh hồn đồ vật): tự làm một việc: %s."
 
 msgid "A visitor"
 msgstr "Một vị khách"
+
+msgid "A watering can who keeps the fields wet all night."
+msgstr "Bình tưới giữ ruộng ẩm suốt đêm."
 
 msgid "A workshop"
 msgstr "Một xưởng"
@@ -563,9 +575,6 @@ msgstr "Buổi chiều, khi bầu không khí cao"
 
 msgid "Afternoons, more during festivals"
 msgstr "Buổi chiều, hay đến hơn vào ngày hội"
-
-msgid "Aka-oni"
-msgstr "Aka-oni"
 
 msgid "Akane"
 msgstr "Akane"
@@ -705,9 +714,6 @@ msgstr "Ao"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "Ao là con quỷ to lớn hiền lành, cúi người dưới mọi mái nhà. Chú ngại vóc dáng mình và nói thì thầm."
 
-msgid "Ao-oni"
-msgstr "Ao-oni"
-
 msgid "Apprentice"
 msgstr "Học việc"
 
@@ -761,9 +767,6 @@ msgstr "Quay lại (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Trở về khi tàu hàng lại ra khơi."
-
-msgid "Bakeneko"
-msgstr "Bakeneko"
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -1092,6 +1095,12 @@ msgstr "Mua chứ?"
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Mua xong hạt ở trên tay: rê qua ô đất trống để gieo."
 
+msgid "By day"
+msgstr "Ban ngày"
+
+msgid "By night"
+msgstr "Ban đêm"
+
 msgid "By place"
 msgstr "Theo quầy"
 
@@ -1100,6 +1109,9 @@ msgstr "Bắp cải"
 
 msgid "Call this order off without losing the customer's heart"
 msgstr "Hủy đơn này mà không mất tim của khách"
+
+msgid "Calls them in"
+msgstr "Gọi khách"
 
 msgid "Calm"
 msgstr "Yên tĩnh"
@@ -1148,9 +1160,6 @@ msgstr "Bánh castella"
 
 msgid "Cat's bed"
 msgstr "Ổ mèo"
-
-msgid "Cat's eyes"
-msgstr "Mắt mèo"
 
 msgid "Catch %d fish"
 msgstr "Câu %d con cá"
@@ -2184,9 +2193,6 @@ msgstr "Đá lát"
 msgid "Floating lanterns"
 msgstr "Đèn lồng thả nước"
 
-msgid "Floats to the night's spirits and takes their orders for you."
-msgstr "Bay đến chỗ các yêu quái ban đêm và nhận đơn giúp bạn."
-
 msgid "Floor cushions"
 msgstr "Đệm ngồi"
 
@@ -2271,9 +2277,6 @@ msgstr "Mặt nạ cáo"
 msgid "Fox shrine"
 msgstr "Đền cáo"
 
-msgid "Fox-fire"
-msgstr "Lửa cáo"
-
 msgid "Foxes"
 msgstr "Cáo"
 
@@ -2309,6 +2312,9 @@ msgstr "Mỗi bậc trái cây bán đắt hơn 2%."
 
 msgid "Full"
 msgstr "Đã đầy"
+
+msgid "Full measure"
+msgstr "Thật đầy"
 
 msgid "Full moon"
 msgstr "Trăng tròn"
@@ -2354,9 +2360,6 @@ msgstr "Nhặt nhạnh"
 
 msgid "Gathering the goods…"
 msgstr "Đang gom hàng…"
-
-msgid "Gathers wood, bamboo and stone at the edge."
-msgstr "Nhặt gỗ, tre và đá ở ven trang trại."
 
 msgid "Generous"
 msgstr "Hào phóng"
@@ -2805,9 +2808,6 @@ msgstr "Nóng"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Mì nóng, canh và trà bán được giá hơn."
 
-msgid "House luck"
-msgstr "Phúc của nhà"
-
 msgid "How to do it"
 msgstr "Cách làm"
 
@@ -3066,9 +3066,6 @@ msgstr "Quầy kakigōri"
 msgid "Kamado stove"
 msgstr "Bếp kamado"
 
-msgid "Kappa"
-msgstr "Kappa"
-
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -3101,15 +3098,6 @@ msgstr "Giữ các thay đổi?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "Giữ sạp đầy hàng đến tối."
-
-msgid "Keeps the paddies wet and the crops cool all night."
-msgstr "Giữ ruộng ướt và cây mát suốt đêm."
-
-msgid "Keeps the sweets kitchen's queue going."
-msgstr "Giữ hàng chờ của bếp bánh kẹo luôn chạy."
-
-msgid "Keeps the tea roaster's queue going."
-msgstr "Giữ hàng chờ của lò sao trà luôn chạy."
 
 msgid "Keepsake ema"
 msgstr "Ema kỷ niệm"
@@ -3155,9 +3143,6 @@ msgstr "Tượng kitsune giúp ích"
 
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
-
-msgid "Kitsune-san"
-msgstr "Cô Kitsune"
 
 msgid "Kodama"
 msgstr "Kodama"
@@ -3248,6 +3233,9 @@ msgstr "Thuyền bán hàng đèn lồng"
 
 msgid "Lantern festival"
 msgstr "Lễ hội đèn lồng"
+
+msgid "Lantern glow"
+msgstr "Ánh đèn lồng"
 
 msgid "Lantern light"
 msgstr "Ánh đèn lồng"
@@ -3344,9 +3332,6 @@ msgstr "Đang thắp đèn lồng…"
 
 msgid "Lights on / off"
 msgstr "Bật / tắt đèn"
-
-msgid "Lights the paths at dusk: more atmosphere."
-msgstr "Thắp đèn đường lúc chạng vạng: thêm không khí."
 
 msgid "Likely today"
 msgstr "Có thể đến hôm nay"
@@ -3849,14 +3834,8 @@ msgstr "Khách ban đêm"
 msgid "Night customers give 20% more"
 msgstr "Khách đêm trả thêm 20%"
 
-msgid "Night farm helper"
-msgstr "Người giúp nông trại ban đêm"
-
-msgid "Night seller"
-msgstr "Người bán ban đêm"
-
-msgid "Night spirits"
-msgstr "Linh hồn đêm"
+msgid "Night owl"
+msgstr "Cú đêm"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Đêm: yêu quái đến mua sắm và boa thường hơn một chút."
@@ -3879,8 +3858,8 @@ msgstr "Không còn làm việc ở đây."
 msgid "No more room on that"
 msgstr "Chỗ đó hết chỗ rồi"
 
-msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
-msgstr "Chưa thuê ai: hãy chọn trong Người bán, Phụ việc nông trại hoặc Tsukumo."
+msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
+msgstr "Chưa thuê ai: hãy chọn trong Người bán hoặc Người giúp nông trại."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
@@ -3926,9 +3905,6 @@ msgstr "Không ai đang chờ."
 
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Chưa có ai ở đây: sẽ sớm có người chuyển đến khi còn chỗ."
-
-msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
-msgstr "Chưa có ai: chỗ này tự phục vụ khách. Người bán phục vụ nhanh hơn và bày thêm hàng; chọn một người bên dưới."
 
 msgid "None left: Buy one more (bottom left)"
 msgstr "Hết rồi: “Mua thêm một cái” (góc dưới bên trái)"
@@ -4305,9 +4281,6 @@ msgstr "Tổng quan"
 msgid "Owned"
 msgstr "Đang có"
 
-msgid "Packs the storehouse: more room."
-msgstr "Xếp gọn kho: thêm chỗ."
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Trả lương mỗi ngày lúc nửa đêm; hợp đồng tự gia hạn cho đến khi bạn cho nghỉ."
 
@@ -4608,6 +4581,9 @@ msgstr "Bán cho khách xếp hàng"
 msgid "Quick hands"
 msgstr "Bàn tay nhanh nhẹn"
 
+msgid "Quick pour"
+msgstr "Rót nhanh"
+
 msgid "Quit"
 msgstr "Thoát"
 
@@ -4743,6 +4719,9 @@ msgstr "Đang thuê"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "Đang thuê: %s mỗi ngày, trả lúc nửa đêm."
 
+msgid "Replace"
+msgstr "Thay"
+
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
 
@@ -4859,12 +4838,6 @@ msgstr "Phòng"
 
 msgid "Rope"
 msgstr "Dây thừng"
-
-msgid "Round-bellied trader who never lets a coin go."
-msgstr "Thương nhân bụng tròn không để lọt một đồng."
-
-msgid "Runs errands: delivers your orders once their goods are ready."
-msgstr "Chạy việc vặt: giao đơn hàng của bạn khi hàng đã đủ."
 
 msgid "Rush costs 5% less a rank."
 msgstr "Mỗi bậc làm gấp rẻ hơn 5%."
@@ -5156,9 +5129,6 @@ msgstr "Hiện các lô đất"
 
 msgid "Show these tips when the weather changes"
 msgstr "Hiện mẹo này khi thời tiết thay đổi"
-
-msgid "Shrewd trader"
-msgstr "Thương nhân khôn khéo"
 
 msgid "Shrine charm"
 msgstr "Bùa hộ mệnh"
@@ -5502,9 +5472,6 @@ msgstr "Sạp sushi"
 msgid "Swap this order for a new one"
 msgstr "Đổi đơn này lấy đơn mới"
 
-msgid "Sweeps the paths: the market's atmosphere rises."
-msgstr "Quét đường: không khí khu chợ tăng lên."
-
 msgid "Sweet and round, tastes everything she makes."
 msgstr "Ngọt ngào tròn trịa, làm gì cũng nếm thử."
 
@@ -5784,9 +5751,6 @@ msgstr "Thu hoạch sẽ vào kho."
 msgid "The homes are full: build another home."
 msgstr "Nhà đã đầy: hãy xây thêm nhà."
 
-msgid "The house child: where she sits, luck comes in."
-msgstr "Đứa trẻ của nhà: nơi cô ấy ngồi, phúc sẽ đến."
-
 msgid "The house grows from Town level %d."
 msgstr "Ngôi nhà mở rộng được từ cấp thị trấn %d."
 
@@ -5916,6 +5880,9 @@ msgstr "Lờ đang đầy dần: còn %s."
 msgid "The trap was empty this time."
 msgstr "Lần này bẫy trống."
 
+msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
+msgstr "Các tsukumo làm ban đêm (7 giờ tối đến 5 giờ sáng), khi người làm ban ngày về nhà."
+
 msgid "The whole book"
 msgstr "Cả cuốn sổ"
 
@@ -5940,11 +5907,8 @@ msgstr "Họ tự bổ sung từ kho: hôm nay đã bày %d món."
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."
 
-msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
-msgstr "Họ làm ban ngày (5 giờ sáng đến 7 giờ tối). Ban đêm các linh hồn thay ca: xem Linh hồn đêm."
-
-msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
-msgstr "Họ làm ban đêm (7 giờ tối đến 5 giờ sáng) khi người làm ban ngày về nhà: bán hàng ở chợ, giúp việc ở nông trại. Trả lương như người làm ban ngày."
+msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
+msgstr "Họ làm ban ngày (5 giờ sáng đến 7 giờ tối). Ban đêm các tsukumo thay ca: xem Ban đêm."
 
 msgid "Things ready on the farm"
 msgstr "Đã sẵn sàng ở nông trại"
@@ -5969,9 +5933,6 @@ msgstr "Cần: %s. Mua ở cửa hàng của Tama (Dụng cụ). Mỗi cái mòn
 
 msgid "This piece belongs in another room"
 msgstr "Món này thuộc phòng khác"
-
-msgid "This place is full: upgrade it for more sellers"
-msgstr "Đã đủ người: nâng cấp để thêm người bán"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
@@ -6065,9 +6026,6 @@ msgstr "Tiệm đậu phụ"
 
 msgid "Tofu stall"
 msgstr "Sạp đậu phụ"
-
-msgid "Together they serve about %d customers a minute."
-msgstr "Cùng nhau họ phục vụ khoảng %d khách mỗi phút."
 
 msgid "Tomorrow"
 msgstr "Ngày mai"
@@ -6246,6 +6204,9 @@ msgstr "Hai mươi lăm lần thu hoạch"
 msgid "Two hundred orders"
 msgstr "Hai trăm đơn hàng"
 
+msgid "Two jobs each trip"
+msgstr "Hai việc mỗi chuyến"
+
 msgid "Tōrō"
 msgstr "Tōrō"
 
@@ -6414,9 +6375,6 @@ msgstr "Dưa hấu"
 msgid "Waters"
 msgstr "Vùng nước"
 
-msgid "Waters and harvests the fields, slowly."
-msgstr "Tưới nước và thu hoạch ruộng, chậm rãi."
-
 msgid "Waxing crescent"
 msgstr "Trăng lưỡi liềm đầu tháng"
 
@@ -6582,9 +6540,6 @@ msgstr "Vải len"
 msgid "Work here"
 msgstr "Làm ở đây"
 
-msgid "Working here: by day %d/%d · by night %d/%d"
-msgstr "Làm ở đây: ban ngày %d/%d · ban đêm %d/%d"
-
 msgid "Works two plots each trip"
 msgstr "Hai ô đất mỗi chuyến"
 
@@ -6684,11 +6639,11 @@ msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu may mắn của tôi! Đi câu với tôi nhé, bạn."
 
-msgid "Your other sellers"
-msgstr "Những người bán khác"
-
 msgid "Your paddies"
 msgstr "Ruộng lúa của bạn"
+
+msgid "Your sellers"
+msgstr "Người bán của bạn"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Biển hiệu của bạn có lỗi chính tả. Tôi sửa rồi. Không có gì."
@@ -6851,6 +6806,9 @@ msgstr "mặt nạ"
 
 msgid "no seller yet"
 msgstr "chưa có người bán"
+
+msgid "nobody: the place serves by itself"
+msgstr "không có ai: chỗ này tự bán"
 
 msgid "nothing"
 msgstr "không có"

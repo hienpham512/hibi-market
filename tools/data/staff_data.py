@@ -21,25 +21,15 @@ STAFF = [
     ("f03_kazu", "Kazu", "HELPER", "", "orchard", 450, 32, 7, "Old man who talks to the persimmon trees."),
     ("f04_nana", "Nana", "HELPER", "", "animals", 450, 32, 7, "Girl who names every chicken."),
     ("f06_iwao", "Iwao", "HELPER", "", "gather", 450, 32, 7, "Big, silent, gentle giant of the woodlot."),
-    ("h01_broom", "Hōki", "TSUKUMOGAMI", "atmosphere", "atmosphere", 120, 8, 3, "Sweeps the paths: the market's atmosphere rises."),
-    ("h05_lantern", "Tōrō", "TSUKUMOGAMI", "atmosphere", "atmosphere", 150, 10, 4, "Lights the paths at dusk: more atmosphere."),
-    ("h07_wateringcan", "Jōro", "TSUKUMOGAMI", "fields", "fields", 160, 10, 3, "Waters and harvests the fields, slowly."),
-    ("h03_basket", "Kago", "TSUKUMOGAMI", "gather", "gather", 140, 8, 3, "Gathers wood, bamboo and stone at the edge."),
-    ("h08_ricetub", "Ohitsu", "TSUKUMOGAMI", "workshop:sweets_kitchen", "workshop:sweets_kitchen", 180, 12, 4, "Keeps the sweets kitchen's queue going."),
-    ("h02_teapot", "Kyūsu", "TSUKUMOGAMI", "workshop:tea_roaster", "workshop:tea_roaster", 180, 12, 4, "Keeps the tea roaster's queue going."),
-    ("h06_ricebale", "Tawara", "TSUKUMOGAMI", "storehouse", "storehouse", 200, 12, 5, "Packs the storehouse: more room."),
-    ("h04_geta", "Geta", "TSUKUMOGAMI", "errands", "errands", 200, 14, 5, "Runs errands: delivers your orders once their goods are ready."),
-    ("h09_chochin", "Chōchin", "TSUKUMOGAMI", "take_orders", "take_orders", 180, 12, 5, "Floats to the night's spirits and takes their orders for you."),
-    # D527 (the owner: "the human staff work only by day; at night the spirit helpers, on the farm and the market both,
-    # with their roles and special skills"): the night shift, the yokai of the cast (their own models and portraits)
-    ("y01_kitsune_lady", "Kitsune-san", "SELLER", "", "sweets", 400, 30, 6, "A fox lady in a lantern-red kimono who sells by fox-fire."),
-    ("y03_tanuki", "Tanuki", "SELLER", "", "vegetable", 420, 32, 6, "Round-bellied trader who never lets a coin go."),
-    ("y04_bakeneko", "Bakeneko", "SELLER", "", "tofu", 450, 34, 7, "A cat spirit who sees every customer in the dark."),
-    ("y14_zashiki", "Zashiki-warashi", "SELLER", "", "tea", 480, 35, 8, "The house child: where she sits, luck comes in."),
-    ("y13_kappa", "Kappa", "HELPER", "", "fields", 420, 30, 6, "Keeps the paddies wet and the crops cool all night."),
-    ("y20_kodama", "Kodama", "HELPER", "", "orchard", 450, 32, 7, "A tree spirit who whispers the fruit awake."),
-    ("y22_ao_oni", "Ao-oni", "HELPER", "", "animals", 450, 32, 7, "A big blue ogre, gentle with every animal."),
-    ("y23_aka_oni", "Aka-oni", "HELPER", "", "gather", 480, 34, 8, "A red ogre who carries twice what anyone else can."),
+    ("h01_broom", "Hōki", "HELPER", "", "orchard", 120, 8, 3, "A broom that sweeps under the fruit trees all night."),
+    ("h05_lantern", "Tōrō", "SELLER", "", "sweets", 150, 10, 4, "A stone lantern who lights the counter and keeps the night customers."),
+    ("h07_wateringcan", "Jōro", "HELPER", "", "fields", 160, 10, 3, "A watering can who keeps the fields wet all night."),
+    ("h03_basket", "Kago", "HELPER", "", "gather", 140, 8, 3, "A basket who gathers wood, bamboo and stone by moonlight."),
+    ("h08_ricetub", "Ohitsu", "SELLER", "", "tofu", 180, 12, 4, "A rice tub who serves a full measure, always."),
+    ("h02_teapot", "Kyūsu", "SELLER", "", "tea", 180, 12, 4, "A teapot who pours and serves in a blink."),
+    ("h06_ricebale", "Tawara", "HELPER", "", "animals", 200, 12, 5, "A rice bale who keeps the animals company at night."),
+    ("h04_geta", "Geta", "HELPER", "", "orders", 200, 14, 5, "A pair of sandals who run the night's orders."),
+    ("h09_chochin", "Chōchin", "SELLER", "", "vegetable", 180, 12, 5, "A paper lantern who calls the night's spirits to the stall."),
 ]
 
 
@@ -48,8 +38,9 @@ SPECIAL = {"s01_okane": "generous", "s02_momo": "sweet_tooth", "s03_shizu": "cal
            "s05_ryo": "crowd_puller", "s06_masa": "booming_voice", "s07_benji": "quick_hands", "s12_ishida": "counts_twice",
            "f01_hiro": "double_plots", "f02_ume": "perfect_rows", "f03_kazu": "tree_talker", "f04_nana": "animal_friend",
            "f06_iwao": "gentle_giant",
-           "y01_kitsune_lady": "fox_fire", "y03_tanuki": "shrewd_trader", "y04_bakeneko": "cats_eyes", "y14_zashiki": "house_luck",
-           "y13_kappa": "loves_water", "y20_kodama": "trees_listen", "y22_ao_oni": "gentle_night", "y23_aka_oni": "strong_arms"}
+           "h05_lantern": "fox_fire", "h09_chochin": "house_luck", "h02_teapot": "cats_eyes", "h08_ricetub": "shrewd_trader",
+           "h07_wateringcan": "loves_water", "h01_broom": "trees_listen", "h06_ricebale": "gentle_night", "h03_basket": "strong_arms",
+           "h04_geta": "night_owl"}
 
 
 ## D446 (the owner 13 Dec): hiring costs ×2.5 (the table keeps the first prices).
@@ -65,7 +56,7 @@ def main():
     def start_level(role, hire):
         if role not in caps:
             return 1
-        costs = sorted({h for (i, _, r, _, _, h, _, _, _) in STAFF if r == role and not i.startswith("y")})
+        costs = sorted({h for (i, _, r, _, _, h, _, _, _) in STAFF if r == role and not i.startswith("h")})
         if hire not in costs:  # (D527: a night spirit ranks among the day staff's prices)
             return min(caps[role], 1 + sum(1 for c in costs if c < hire))
         return min(caps[role], 1 + costs.index(hire))
@@ -84,7 +75,7 @@ favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 start_level = {start_level(role, hire)}
 special = "{SPECIAL.get(sid, "")}"
-shift = "{'all' if role == 'TSUKUMOGAMI' else ('night' if sid.startswith('y') else 'day')}"
+shift = "{'night' if sid.startswith('h') else 'day'}"
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

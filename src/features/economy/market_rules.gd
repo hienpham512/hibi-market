@@ -218,6 +218,9 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	register_copies(game)  # (D510)
+	for who: Variant in game.staff.keys():  # (D530: staff whose kind is gone, the night spirits of D527: they leave)
+		if game.staff_type(String(who)) == null:
+			game.staff.erase(who)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
@@ -2819,7 +2822,7 @@ static func taker_accepts(game: GameState, who: String, customer: String, offer:
 	var prof := load("res://data/customers/%s.tres" % customer) as CustomerProfile \
 		if ResourceLoader.exists("res://data/customers/%s.tres" % customer) else null
 	var night: bool = prof != null and prof.night
-	if d == null or night != (d.role == StaffData.Role.TSUKUMOGAMI):
+	if d == null or night != (d.shift == "night"):  # (D530: the night shift takes the night customers' orders)
 		return false
 	var s: Dictionary = taker_settings(game, who)
 	var n: int = 0
@@ -3590,7 +3593,7 @@ const STAFF_MAX_LEVEL: int = 5
 ## D407 (the owner 12 Dec): "factories" (a factory keeper: keeps every farm factory going). D419: "orders" (an order
 ## keeper: grows, makes, buys seeds for the player's taken orders and delivers them) replaces the delivery job
 ## ("errands": a farm helper on it from before works as an order keeper).
-const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard", "factories", "orders", "fishing"]  # (D444, the
+const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard", "factories", "orders", "fishing", "gather"]  # (D530: gather again: Iwao, Kago)  # (D444, the
 # owner 13 Dec: "the fisherman can be hired too": a helper fishes the farm's fishing spots into the storehouse)
 ## (an older save's helper on another job keeps it until it is changed: its work still runs)
 const OLD_HELPER_JOBS: Array[String] = ["gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster", "workshop:tofu_press",
@@ -3679,11 +3682,11 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 		var t: TownBuildingData = game.lot_type(StringName(store))
 		if not job.begins_with("store:") or t == null or t.kind != TownBuildingData.Kind.SHOP:
 			return _no(&"bad_request")
-		# (D527: a place holds its sellers per shift: so many by day, so many spirits by night)
-		var others: int = game.sellers_at(store, true).filter(func(x: String) -> bool:
-			return x != who and game.staff_type(x) != null and game.staff_type(x).shift == d.shift).size()
-		if others >= sellers_allowed(game.building_level(&"market", StringName(store), 1)):
-			return _no(&"store_full_of_staff")
+		# D530 (the owner: "a place has one seller by day and one by night: another of the same shift replaces the
+		# one there (who has no job then); a shift with nobody, they are added"): never refused, never the other shift
+		for x: String in game.sellers_at(store, true):
+			if x != who and game.staff_type(x) != null and game.staff_type(x).shift == d.shift:
+				game.staff[x]["job"] = ""
 	elif job != "" and not HELPER_JOBS.has(job):
 		return _no(&"bad_request")
 	game.staff[who]["job"] = job

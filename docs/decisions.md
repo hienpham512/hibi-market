@@ -6737,3 +6737,26 @@ table, the charcoal kiln (pottery, the iron wind chime) and the pickle house (sa
 materials, each worth more than what goes in (the economy test); full art (tools/blender/item_icons_real.py) and line
 icons. The attraction task (D520) counts the shrines, the bathhouse, the inn, the pavilion, ponds… now. Note: the item
 and town generators had drifted from hand edits; only the new goods and the nine stalls were written (the rest kept).
+
+## D530 — Customers buy only where things are sold; the umbrella shop and rain; the tsukumo are the night staff; one seller by day and one by night (13 Dec 2026)
+The owner: "all stalls, stores, restaurants need goods; the umbrella shop draws more customers when it rains or snows,
+and they use it right away; customers go to homes, the ryokan… and pay: they buy only at stalls, stores, restaurants;
+the night helpers are the tsukumo, not the night customers: Sellers and Farm helpers each with a day and a night
+section, no Tsukumo or Night spirits tabs; a stall's Staff section shows only its staff (one by day, one by night) and
+under it the helpers; another of a shift replaces the one there, an empty shift is added to".
+- Visits: a customer chooses only a place that sells (a menu: stalls, stores, restaurants); never a home, the inn, the
+  bathhouse or a service (MarketVisitors._choose_store / _visit_store). The izakaya sells the farm's sake and umeshu.
+- Umbrellas: in rain or snow the umbrella shop draws three times the people; a buyer opens a paper umbrella over their
+  head at once (and, sheltered, may sit out in the rain).
+- Night staff (tools/data/staff_data.py): the nine tsukumo, shift "night", as sellers (Tōrō Lantern glow, Chōchin
+  Calls them in, Kyūsu Quick pour, Ohitsu Full measure) or farm helpers (Jōro Loves water, Hōki Trees listen, Tawara
+  Gentle at night, Kago Strong arms, Geta Night owl: two jobs a trip); no fixed jobs (the storehouse and atmosphere
+  jobs are gone); the D527 yokai staff removed (any hired leave the save). The night shift takes the night customers'
+  orders. "gather" is a helper job again (Iwao, Kago). Chōchin uses the paper-lantern spirit's model and portrait (it
+  borrowed Tōrō's).
+- Staff window: Hired, Sellers, Farm helpers; each kind with a By day / By night switch over its list; Hired in four
+  sections.
+- A place holds one seller by day and one by night: assigning another of a shift replaces the one there (who is left
+  without a job), an empty shift is filled; never refused. The stall's Staff tab: its day and night places (or "nobody:
+  the place serves by itself"), then every seller (Work here / Replace), then sellers to hire for here.
+Tests updated to these rules (takers, the per-shift place, the tsukumo jobs).

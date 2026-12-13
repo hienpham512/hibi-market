@@ -12,9 +12,13 @@ func test_bulk_seeds_and_taker_limits() -> void:
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
 	assert_true(backend.submit(BackendRequest.new(&"buy_seeds", {"crop": "daikon", "count": 60})).accepted, "12 packets at once (was 10 at most)")
-	for k: int in 4:
-		assert_true(backend.submit(BackendRequest.new(&"hire_staff", {"who": "h09_chochin"})).accepted, "taker %d" % (k + 1))
-	assert_eq(backend.submit(BackendRequest.new(&"hire_staff", {"who": "h09_chochin"})).error, &"too_many_takers", "no fifth")
+	for k: int in 5:  # (D530: Chōchin is a night seller now: made an order taker by its job)
+		var hired: BackendResult = backend.submit(BackendRequest.new(&"hire_staff", {"who": "h09_chochin"}))
+		var made: BackendResult = backend.submit(BackendRequest.new(&"assign_staff", {"who": String(hired.data.who), "job": "take_orders"}))
+		if k < 4:
+			assert_true(made.accepted, "taker %d" % (k + 1))
+		else:
+			assert_eq(made.error, &"too_many_takers", "no fifth")
 	game.taken = []
 	for k: int in 4:
 		game.taken.append({"id": "t%d" % k, "who": "x", "items": {}, "taken_by": "h09_chochin"})

@@ -21,10 +21,11 @@ const SKILLS: Dictionary = {
 	"animal_friend": ["Names every animal", "Animals are ready 20% sooner"],
 	"gentle_giant": ["Gentle giant", "One more from each gathering"],
 	# D527: the night spirits'
-	"fox_fire": ["Fox-fire", "Night customers give 20% more"],
-	"shrewd_trader": ["Shrewd trader", "Sales fetch 10% more coins"],
-	"cats_eyes": ["Cat's eyes", "Serves 20% faster"],
-	"house_luck": ["House luck", "Rare customers come 15% more often"],
+	"fox_fire": ["Lantern glow", "Night customers give 20% more"],
+	"shrewd_trader": ["Full measure", "Sales fetch 10% more coins"],
+	"cats_eyes": ["Quick pour", "Serves 20% faster"],
+	"house_luck": ["Calls them in", "Rare customers come 15% more often"],
+	"night_owl": ["Night owl", "Two jobs each trip"],
 	"loves_water": ["Loves water", "Crops ripen 20% sooner"],
 	"trees_listen": ["Trees listen", "Fruit comes 20% sooner"],
 	"gentle_night": ["Gentle at night", "Animals are ready 20% sooner"],
@@ -36,9 +37,9 @@ const _WORDS: Array = ["Generous", "1 in 5 buyers takes one more", "Sweet tooth"
 	"10% more coins on each sale", "Sings while hoeing", "Works two plots each trip", "Perfect rows",  # i18n
 	"One more rice from each paddy", "Talks to trees", "Trees bear 20% sooner", "Names every animal",  # i18n
 	"Animals are ready 20% sooner", "Gentle giant", "One more from each gathering",  # i18n
-	"Fox-fire", "Night customers give 20% more", "Shrewd trader", "Sales fetch 10% more coins", "Cat's eyes",  # i18n
-	"House luck", "Rare customers come 15% more often", "Loves water", "Crops ripen 20% sooner", "Trees listen",  # i18n
-	"Fruit comes 20% sooner", "Gentle at night", "Strong arms"]  # i18n
+	"Lantern glow", "Night customers give 20% more", "Full measure", "Sales fetch 10% more coins", "Quick pour",  # i18n
+	"Calls them in", "Rare customers come 15% more often", "Loves water", "Crops ripen 20% sooner", "Trees listen",  # i18n
+	"Fruit comes 20% sooner", "Gentle at night", "Strong arms", "Night owl", "Two jobs each trip"]  # i18n
 
 const SWEETS_PRICE: float = 1.1
 const CALM_PATIENCE: float = 1.3

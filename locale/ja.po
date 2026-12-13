@@ -315,11 +315,11 @@ msgstr "採集物が30%増えます。"
 msgid "?"
 msgstr "？"
 
-msgid "A big blue ogre, gentle with every animal."
-msgstr "大きな青鬼。どの動物にもやさしい。"
+msgid "A basket who gathers wood, bamboo and stone by moonlight."
+msgstr "月明かりで木や竹や石を集めるかご。"
 
-msgid "A cat spirit who sees every customer in the dark."
-msgstr "暗がりでもお客さんを見逃さない猫の妖。"
+msgid "A broom that sweeps under the fruit trees all night."
+msgstr "夜じゅう果樹の下を掃くほうき。"
 
 msgid "A chicken"
 msgstr "ニワトリ"
@@ -365,9 +365,6 @@ msgstr "漁師さん"
 
 msgid "A fisherman's catch: %s"
 msgstr "漁師の獲物：%s"
-
-msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
-msgstr "提灯色の着物の狐の娘。狐火で売る。"
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
@@ -441,6 +438,12 @@ msgstr "種%d粒入り1袋 · %d心付"
 msgid "A packet of %d seeds · %d銭"
 msgstr "種%d粒入り1袋 · %d銭"
 
+msgid "A pair of sandals who run the night's orders."
+msgstr "夜の注文を走って届ける下駄。"
+
+msgid "A paper lantern who calls the night's spirits to the stall."
+msgstr "夜の妖たちを屋台に呼ぶ提灯。"
+
 msgid "A path to the road was laid for it"
 msgstr "道までの小道を敷きました"
 
@@ -465,8 +468,11 @@ msgstr "珍しいお客さん"
 msgid "A rare seed"
 msgstr "珍しい種"
 
-msgid "A red ogre who carries twice what anyone else can."
-msgstr "誰よりも二倍運ぶ赤鬼。"
+msgid "A rice bale who keeps the animals company at night."
+msgstr "夜、動物たちに寄り添う米俵。"
+
+msgid "A rice tub who serves a full measure, always."
+msgstr "いつもたっぷりよそうおひつ。"
 
 msgid "A sale at a level-1 stall"
 msgstr "レベル1の屋台での1回の販売"
@@ -495,11 +501,17 @@ msgstr "あとで覚えたスキルがまだこれを必要としています：
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "スキルポイント：町（スキル）で覚えましょう"
 
+msgid "A stone lantern who lights the counter and keeps the night customers."
+msgstr "店先を照らし、夜のお客さんを迎える石灯籠。"
+
 msgid "A story begins"
 msgstr "物語の始まり"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
+
+msgid "A teapot who pours and serves in a blink."
+msgstr "あっという間に注いで出す急須。"
 
 msgid "A thousand sold"
 msgstr "千個売れた"
@@ -513,14 +525,14 @@ msgstr "仲間の町"
 msgid "A tree can't grow here: choose open grass."
 msgstr "ここには木を植えられません：空いた草地を選んでください。"
 
-msgid "A tree spirit who whispers the fruit awake."
-msgstr "実をささやいて目覚めさせる木の精。"
-
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなします：%s。"
 
 msgid "A visitor"
 msgstr "旅のお客さん"
+
+msgid "A watering can who keeps the fields wet all night."
+msgstr "夜じゅう畑を潤すじょうろ。"
 
 msgid "A workshop"
 msgstr "工房"
@@ -563,9 +575,6 @@ msgstr "午後、雰囲気が高いとき"
 
 msgid "Afternoons, more during festivals"
 msgstr "午後、祭りの日はもっと"
-
-msgid "Aka-oni"
-msgstr "赤鬼"
 
 msgid "Akane"
 msgstr "茜"
@@ -705,9 +714,6 @@ msgstr "青鬼"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "青鬼は大きくてやさしい鬼で、どの屋根の下でも身をかがめます。体の大きさが恥ずかしくて、ささやき声で話します。"
 
-msgid "Ao-oni"
-msgstr "青鬼"
-
 msgid "Apprentice"
 msgstr "見習い"
 
@@ -761,9 +767,6 @@ msgstr "戻る (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "貨物船がまた出航したら戻ってきます。"
-
-msgid "Bakeneko"
-msgstr "化け猫"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -1092,6 +1095,12 @@ msgstr "買いますか？"
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "買うと種が手に：空いた畑の上を動かして植えます。"
 
+msgid "By day"
+msgstr "昼"
+
+msgid "By night"
+msgstr "夜"
+
 msgid "By place"
 msgstr "お店ごと"
 
@@ -1100,6 +1109,9 @@ msgstr "キャベツ"
 
 msgid "Call this order off without losing the customer's heart"
 msgstr "お客さんのハートを失わずに注文を取り消す"
+
+msgid "Calls them in"
+msgstr "呼び込み"
 
 msgid "Calm"
 msgstr "静か"
@@ -1148,9 +1160,6 @@ msgstr "カステラ"
 
 msgid "Cat's bed"
 msgstr "猫の寝床"
-
-msgid "Cat's eyes"
-msgstr "猫の目"
 
 msgid "Catch %d fish"
 msgstr "魚を%d匹釣る"
@@ -2184,9 +2193,6 @@ msgstr "敷石"
 msgid "Floating lanterns"
 msgstr "灯籠流し"
 
-msgid "Floats to the night's spirits and takes their orders for you."
-msgstr "夜の妖怪たちのもとへふわりと行き、代わりに注文を受けます。"
-
 msgid "Floor cushions"
 msgstr "座布団"
 
@@ -2271,9 +2277,6 @@ msgstr "狐面"
 msgid "Fox shrine"
 msgstr "狐の社"
 
-msgid "Fox-fire"
-msgstr "狐火"
-
 msgid "Foxes"
 msgstr "狐"
 
@@ -2309,6 +2312,9 @@ msgstr "ランクごとに果物が2%高く売れます。"
 
 msgid "Full"
 msgstr "満員"
+
+msgid "Full measure"
+msgstr "たっぷり"
 
 msgid "Full moon"
 msgstr "満月"
@@ -2354,9 +2360,6 @@ msgstr "採集"
 
 msgid "Gathering the goods…"
 msgstr "品物を集めています…"
-
-msgid "Gathers wood, bamboo and stone at the edge."
-msgstr "はずれで木・竹・石を集めます。"
 
 msgid "Generous"
 msgstr "気前がいい"
@@ -2805,9 +2808,6 @@ msgstr "暑い"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "温かい麺、汁物、お茶が高く売れます。"
 
-msgid "House luck"
-msgstr "座敷の福"
-
 msgid "How to do it"
 msgstr "やり方"
 
@@ -3066,9 +3066,6 @@ msgstr "かき氷屋"
 msgid "Kamado stove"
 msgstr "かまど"
 
-msgid "Kappa"
-msgstr "河童"
-
 msgid "Kappa-kun"
 msgstr "河童くん"
 
@@ -3101,15 +3098,6 @@ msgstr "変更を確定しますか？"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "夕方まで屋台の品物を切らさないように。"
-
-msgid "Keeps the paddies wet and the crops cool all night."
-msgstr "夜じゅう田を潤し、作物を涼しく保つ。"
-
-msgid "Keeps the sweets kitchen's queue going."
-msgstr "菓子工房の予約を回し続けます。"
-
-msgid "Keeps the tea roaster's queue going."
-msgstr "焙炉の予約を回し続けます。"
 
 msgid "Keepsake ema"
 msgstr "思い出の絵馬"
@@ -3155,9 +3143,6 @@ msgstr "狐の像があると来やすい"
 
 msgid "Kitsune udon"
 msgstr "きつねうどん"
-
-msgid "Kitsune-san"
-msgstr "狐さん"
 
 msgid "Kodama"
 msgstr "木霊"
@@ -3248,6 +3233,9 @@ msgstr "提灯舟の屋台"
 
 msgid "Lantern festival"
 msgstr "灯籠祭り"
+
+msgid "Lantern glow"
+msgstr "灯籠の灯"
 
 msgid "Lantern light"
 msgstr "提灯のあかり"
@@ -3344,9 +3332,6 @@ msgstr "提灯を灯しています…"
 
 msgid "Lights on / off"
 msgstr "明かり オン／オフ"
-
-msgid "Lights the paths at dusk: more atmosphere."
-msgstr "夕暮れに道を照らします：雰囲気アップ。"
 
 msgid "Likely today"
 msgstr "今日来そう"
@@ -3849,14 +3834,8 @@ msgstr "夜のお客さま"
 msgid "Night customers give 20% more"
 msgstr "夜のお客さんが20%多くはずむ"
 
-msgid "Night farm helper"
-msgstr "夜の農場手伝い"
-
-msgid "Night seller"
-msgstr "夜の売り子"
-
-msgid "Night spirits"
-msgstr "夜の妖たち"
+msgid "Night owl"
+msgstr "夜ふかし"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "夜：妖怪たちが買い物に来ます。心付けも少し多めです。"
@@ -3879,8 +3858,8 @@ msgstr "もうここでは働いていません。"
 msgid "No more room on that"
 msgstr "そこにはもう置けません"
 
-msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
-msgstr "まだ誰も雇っていません：売り子、畑の手伝い、付喪神から選んでね。"
+msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
+msgstr "まだ誰も雇っていません：売り子か農場手伝いから選びましょう。"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"
@@ -3926,9 +3905,6 @@ msgstr "誰も並んでいません。"
 
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "まだ誰も住んでいません。空きがあれば、もうすぐ誰かが引っ越してきます。"
-
-msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
-msgstr "まだ誰もいません：この店は自分でお客さんに対応します。売り子がいると早く売れて補充もしてくれます。下から選びましょう。"
 
 msgid "None left: Buy one more (bottom left)"
 msgstr "残りがありません：「もうひとつ買う」（左下）"
@@ -4305,9 +4281,6 @@ msgstr "概要"
 msgid "Owned"
 msgstr "持ち物"
 
-msgid "Packs the storehouse: more room."
-msgstr "蔵を詰めて整理：空きが増えます。"
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "毎日真夜中に支払い。辞めてもらうまで契約は自動で続きます。"
 
@@ -4608,6 +4581,9 @@ msgstr "行列での売上"
 msgid "Quick hands"
 msgstr "早い手"
 
+msgid "Quick pour"
+msgstr "早注ぎ"
+
 msgid "Quit"
 msgstr "おわる"
 
@@ -4743,6 +4719,9 @@ msgstr "賃借中"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "借りています：1日%s、真夜中に支払い。"
 
+msgid "Replace"
+msgstr "交代"
+
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
 
@@ -4859,12 +4838,6 @@ msgstr "部屋"
 
 msgid "Rope"
 msgstr "縄"
-
-msgid "Round-bellied trader who never lets a coin go."
-msgstr "一文も逃さない太鼓腹の商人。"
-
-msgid "Runs errands: delivers your orders once their goods are ready."
-msgstr "おつかい係：品物がそろった注文を届けてくれます。"
 
 msgid "Rush costs 5% less a rank."
 msgstr "ランクごとに急ぎの代金が5%安くなります。"
@@ -5156,9 +5129,6 @@ msgstr "区画を見せる"
 
 msgid "Show these tips when the weather changes"
 msgstr "天気が変わったらこのヒントを表示"
-
-msgid "Shrewd trader"
-msgstr "商売上手"
 
 msgid "Shrine charm"
 msgstr "お守り"
@@ -5502,9 +5472,6 @@ msgstr "寿司屋台"
 msgid "Swap this order for a new one"
 msgstr "この注文を新しいものに替える"
 
-msgid "Sweeps the paths: the market's atmosphere rises."
-msgstr "道を掃きます：市の雰囲気がよくなります。"
-
 msgid "Sweet and round, tastes everything she makes."
 msgstr "やさしくてまんまる、作ったものは全部味見。"
 
@@ -5784,9 +5751,6 @@ msgstr "収穫は蔵に入ります。"
 msgid "The homes are full: build another home."
 msgstr "家がいっぱいです。もう一軒建てましょう。"
 
-msgid "The house child: where she sits, luck comes in."
-msgstr "座敷わらし：座るところに福が来る。"
-
 msgid "The house grows from Town level %d."
 msgstr "町レベル%dから家を広げられます。"
 
@@ -5916,6 +5880,9 @@ msgstr "わなに魚が入るまで：あと%s。"
 msgid "The trap was empty this time."
 msgstr "今回は罠が空でした。"
 
+msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
+msgstr "付喪神は夜に働きます（午後7時〜午前5時）。昼の人たちが家にいる間です。"
+
 msgid "The whole book"
 msgstr "図鑑ぜんぶ"
 
@@ -5940,11 +5907,8 @@ msgstr "倉から自分で補充します：今日は%d個並べました。"
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"
 
-msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
-msgstr "昼に働きます（午前5時〜午後7時）。夜は妖たちが交代します：「夜の妖たち」へ。"
-
-msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
-msgstr "夜に働きます（午後7時〜午前5時）。昼の人たちが家にいる間、市場の店で売り、農場を手伝います。給料は昼の人たちと同じ。"
+msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
+msgstr "昼に働きます（午前5時〜午後7時）。夜は付喪神が交代します：「夜」へ。"
 
 msgid "Things ready on the farm"
 msgstr "畑で準備ができたもの"
@@ -5969,9 +5933,6 @@ msgstr "%sが必要です：タマの店（道具）で買えます。%d回使�
 
 msgid "This piece belongs in another room"
 msgstr "これは別の部屋に置く物です"
-
-msgid "This place is full: upgrade it for more sellers"
-msgstr "満員です：売り子を増やすには店を強化"
 
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
@@ -6065,9 +6026,6 @@ msgstr "豆腐屋"
 
 msgid "Tofu stall"
 msgstr "豆腐の屋台"
-
-msgid "Together they serve about %d customers a minute."
-msgstr "みんなで1分に約%d人を接客します。"
 
 msgid "Tomorrow"
 msgstr "明日"
@@ -6246,6 +6204,9 @@ msgstr "収穫二十五回"
 msgid "Two hundred orders"
 msgstr "注文二百件"
 
+msgid "Two jobs each trip"
+msgstr "一度に二つの仕事"
+
 msgid "Tōrō"
 msgstr "灯籠"
 
@@ -6414,9 +6375,6 @@ msgstr "すいか"
 msgid "Waters"
 msgstr "水辺"
 
-msgid "Waters and harvests the fields, slowly."
-msgstr "畑に水をやり、ゆっくり収穫します。"
-
 msgid "Waxing crescent"
 msgstr "三日月"
 
@@ -6582,9 +6540,6 @@ msgstr "ウールの布"
 msgid "Work here"
 msgstr "ここで働く"
 
-msgid "Working here: by day %d/%d · by night %d/%d"
-msgstr "ここで働く人：昼 %d/%d · 夜 %d/%d"
-
 msgid "Works two plots each trip"
 msgstr "1回で2つの畑を手入れ"
 
@@ -6684,11 +6639,11 @@ msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あ
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！一緒に釣りに行こう、友よ。"
 
-msgid "Your other sellers"
-msgstr "ほかの売り子"
-
 msgid "Your paddies"
 msgstr "あなたの田んぼ"
+
+msgid "Your sellers"
+msgstr "売り子たち"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "看板に間違いがあったから、直しておきましたよ。どういたしまして。"
@@ -6851,6 +6806,9 @@ msgstr "お面"
 
 msgid "no seller yet"
 msgstr "まだ売り子なし"
+
+msgid "nobody: the place serves by itself"
+msgstr "誰もいません：店が自分で売ります"
 
 msgid "nothing"
 msgstr "なし"

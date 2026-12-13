@@ -51,9 +51,10 @@ func _open(name: String) -> void:
 		"build_bar":  # (D525: the build bar without its cards)
 			pl.switch_to(&"market")
 			p.builder.toggle()
-		"staff_spirits":  # (D527: the night spirits)
+		"staff_night":  # (D530: Sellers, by night: the tsukumo)
+			p._staff_night = true
 			p.open_staff()
-			p._window.show_tab(4)
+			p._window.show_tab(1)
 		"staff_hire":  # (D500: the Sellers to hire, their start level)
 			p.open_staff()
 			p._window.show_tab(1)

@@ -49,7 +49,7 @@ B = [
     ("fans_kites", "Fans and kites", "SHOP", lv("stall_fans_kites", 3), 300, 5, "fans", 0, 4, "", "", 0),
     ("lantern_shop", "Lantern shop", "SHOP", lv("store_lantern", 3), 340, 6, "lanterns", 0, 6, "s10_sanzo", "", 0),
     ("sake", "Sake shop", "SHOP", lv("stall_sake", 3), 360, 6, "sake", 0, 4, "", "", 0),
-    ("izakaya", "Izakaya", "ATTRACTION", lv("town_izakaya", 3), 420, 7, "", 0, 5, "", "", 0),
+    ("izakaya", "Izakaya", "SHOP", lv("town_izakaya", 3), 420, 7, "sake", 0, 5, "", "", 0),
     ("pottery", "Pottery stall", "SHOP", lv("stall_pottery", 3), 380, 7, "pottery", 0, 4, "", "", 0),
     ("charm_shop", "Charm shop", "SHOP", lv("store_charm", 3), 420, 8, "charms", 0, 6, "s09_toshi", "", 0),
     ("sento", "Bathhouse", "ATTRACTION", [W + "town_sento.glb"], 500, 8, "", 0, 8, "", "", 1),

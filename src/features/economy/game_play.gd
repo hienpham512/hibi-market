@@ -3391,29 +3391,27 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 ## there to select"): who works here (Take off), then every seller the player has (Work here; where they work now), then
 ## the sellers to hire straight into this place.
 func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	# D530 (the owner: "only the hired staff working here, 1 by day and 1 by night, and under it the list of helpers;
+	# another of a shift replaces the one there, an empty shift is added to"): the two places, then every seller
 	var store := String(slot.id)
-	var sellers: Array[String] = game.sellers_at(store, true)  # (D527: by day and by night)
+	var here: Array[String] = game.sellers_at(store, true)
 	var market := p as MarketBase
 	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
-	var room: int = MarketRules.sellers_allowed(slot.level)
-	var by_day: int = sellers.filter(func(x: String) -> bool: return game.staff_type(x) != null and game.staff_type(x).shift != "night").size()
-	var by_night: int = sellers.size() - by_day
-	# (D527: a place holds its sellers per shift: so many by day, so many spirits by night)
-	w.row(_plain(tr("Working here: by day %d/%d · by night %d/%d") % [by_day, room, by_night, room], 12, Color("ffd27a")))
-	if sellers.is_empty():
-		w.note(tr("Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."))
-	else:
-		var levels: float = 0.0
-		for who: String in sellers:
-			levels += float(int((game.staff[who] as Dictionary).get("level", 1)))
-		var seconds: float = MarketVisitors.sale_seconds(slot.level, sellers.size(), levels)
-		var restocked: int = int((game.today.get("restocked", {}) as Dictionary).get(store, 0))
-		w.note(tr("Together they serve about %d customers a minute.") % int(round(60.0 / seconds)) + "  " + (tr("Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more.")
-			if _seller_dry.has(store) else tr("They restock from the storehouse by themselves: %d goods put out today.") % restocked))
-	for who: String in sellers:
+	for night: bool in [false, true]:
+		var who: String = ""
+		for x: String in here:
+			if (game.staff_type(x).shift == "night") == night:
+				who = x
+		if who.is_empty():
+			var empty := HBoxContainer.new()
+			empty.add_theme_constant_override(&"separation", 12)
+			empty.add_child(_row_picture(Icons.line_texture("moon" if night else "day"), 44.0, Color(1, 1, 1, 0.3)))
+			empty.add_child(_plain((tr("By night") if night else tr("By day")) + "  ·  " + tr("nobody: the place serves by itself"), 11, Color(UiPanel.TEXT, 0.6)))
+			w.row(empty)
+			continue
 		var busy: bool = waiting > 3
-		var row: HBoxContainer = _staff_pick_row(who, Icons.amount("heart" if not busy else "clock", tr("Busy: a long line") if busy else tr("Cheerful"),
-			22.0, Color("ffb36a") if busy else Color("9fd88a")))
+		var row: HBoxContainer = _staff_pick_row(who, _plain((tr("By night") if night else tr("By day")) + "  ·  " + (tr("Busy: a long line") if busy else tr("Cheerful")), 10,
+			Color("ffb36a") if busy else Color("9fd88a")))
 		var off: Button = UiStyle.night_button(tr("Take off"), 9)
 		var wk: String = who
 		off.pressed.connect(func() -> void:
@@ -3421,53 +3419,53 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 			_refresh_window())
 		row.add_child(off)
 		w.row(row)
+	var restocked: int = int((game.today.get("restocked", {}) as Dictionary).get(store, 0))
+	if not here.is_empty():
+		w.note(tr("Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more.") if _seller_dry.has(store)
+			else tr("They restock from the storehouse by themselves: %d goods put out today.") % restocked)
 	var others: Array[String] = []
 	for who: Variant in game.staff:
 		var d: StaffData = game.staff_type(String(who))
-		if d != null and d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and not sellers.has(String(who)):
+		if d != null and d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and not here.has(String(who)):
 			others.append(String(who))
 	if not others.is_empty():
-		w.row(_plain(tr("Your other sellers"), 12, Color("ffd27a")))
+		w.row(_plain(tr("Your sellers"), 12, Color("ffd27a")))
 		for who: String in others:
 			var job: String = String(game.staff[who].get("job", ""))
-			var row: HBoxContainer = _staff_pick_row(who, _plain(tr("Now: %s") % (_job_name(job) if not job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
-			var here: Button = UiStyle.button(tr("Work here"), 10)
-			var night_one: bool = game.staff_type(who) != null and game.staff_type(who).shift == "night"
-			here.disabled = (by_night if night_one else by_day) >= room
-			here.tooltip_text = tr("This place is full: upgrade it for more sellers") if here.disabled else ""
+			var night_one: bool = game.staff_type(who).shift == "night"
+			var row: HBoxContainer = _staff_pick_row(who, _plain((tr("By night") if night_one else tr("By day")) + "  ·  " + tr("Now: %s") % (_job_name(job) if not job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
+			var taken: bool = here.any(func(x: String) -> bool: return (game.staff_type(x).shift == "night") == night_one)
+			var put: Button = UiStyle.button(tr("Replace") if taken else tr("Work here"), 10)
 			var wk: String = who
-			here.pressed.connect(func() -> void:
+			put.pressed.connect(func() -> void:
 				await _assign(wk, "store:" + store)
 				_refresh_window())
-			row.add_child(here)
+			row.add_child(put)
 			w.row(row)
-	if by_day < room or by_night < room:
-		w.row(_plain(tr("Hire a seller for this place"), 12, Color("ffd27a")))
-		for d: StaffData in game.staff_types.values():
-			if d.role != StaffData.Role.SELLER or not d.fixed_job.is_empty() or d.unlock_level > game.level:
-				continue
-			if (by_night if d.shift == "night" else by_day) >= room:
-				continue  # (D527: that shift's places are full)
-			var dd: StaffData = d
-			var row := HBoxContainer.new()  # (a row like the others: face, name, skill, price, Hire)
-			row.add_theme_constant_override(&"separation", 12)
-			var tex: Texture2D = CustomerBook.portrait(d.id)
-			row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, Color(1, 1, 1, 0.4)))
-			var col := VBoxContainer.new()
-			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(col)
-			col.add_child(_plain(tr(d.display_name) + ("  " + tr("Lv%d") % d.start_level if d.start_level > 1 else "") + ("  ·  " + tr("Night seller") if d.shift == "night" else ""), 12))
-			if not d.special.is_empty():
-				col.add_child(_plain("★ " + StaffSkills.words(d.special)[0], 9, Color("ffd27a")))
-			row.add_child(Icons.amount("coin", Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 20.0, UiPanel.TEXT))
-			var info_b: Button = UiStyle.night_button(tr("Details"), 9)
-			info_b.pressed.connect(func() -> void: open_staff_type_info(dd))
-			row.add_child(info_b)
-			var hire_b: Button = UiStyle.button(tr("Hire for here"), 10)
-			hire_b.disabled = game.coins < d.hire_cost
-			hire_b.pressed.connect(func() -> void: _hire(dd, "store:" + store))
-			row.add_child(hire_b)
-			w.row(row)
+	w.row(_plain(tr("Hire a seller for this place"), 12, Color("ffd27a")))
+	for d: StaffData in game.staff_types.values():
+		if d.role != StaffData.Role.SELLER or not d.fixed_job.is_empty() or d.unlock_level > game.level:
+			continue
+		var dd: StaffData = d
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var tex: Texture2D = CustomerBook.portrait(d.id)
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, Color(1, 1, 1, 0.4)))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		col.add_child(_plain(tr(d.display_name) + "  ·  " + (tr("By night") if d.shift == "night" else tr("By day")), 12))
+		if not d.special.is_empty():
+			col.add_child(_plain("★ " + StaffSkills.words(d.special)[0], 9, Color("ffd27a")))
+		row.add_child(Icons.amount("coin", Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 20.0, UiPanel.TEXT))
+		var info_b: Button = UiStyle.night_button(tr("Details"), 9)
+		info_b.pressed.connect(func() -> void: open_staff_type_info(dd))
+		row.add_child(info_b)
+		var hire_b: Button = UiStyle.button(tr("Hire for here"), 10)
+		hire_b.disabled = game.coins < d.hire_cost
+		hire_b.pressed.connect(func() -> void: _hire(dd, "store:" + store))
+		row.add_child(hire_b)
+		w.row(row)
 
 
 ## D524: a staff member's row: their face, name and level, then `extra` (what they are doing).
@@ -7356,6 +7354,8 @@ func _helpers_round() -> void:
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
 		if job == "fields" and StaffSkills.of(game, String(who)) == "double_plots":  # (D501: Hiro works two plots a trip)
 			times += 1
+		if StaffSkills.of(game, String(who)) == "night_owl":  # (D530: Geta, two jobs a trip)
+			times += 1
 		if job in MarketRules.HELPER_JOBS and MarketRules.role_count(game, job) > 1 and _helpers_round_n % 4 < MarketRules.role_count(game, job) - 1:
 			times += 1
 		if not _helper_busy.has(String(who)):  # (#29: each helper on their own: walking takes its time)
@@ -8071,12 +8071,15 @@ func open_staff() -> void:
 	# D470 (the owner: "sections: Hired staff, all who are hired; Sellers; Farm helpers; Tsukumo"): the hired first,
 	# the three kinds after it to hire from
 	w.tabs.append(["person", tr("Hired"), func(win: CatalogWindow) -> void: _staff_hired(win)])
-	for i: int in STAFF_TABS.size():
+	# D530 (the owner: "the night helpers are the tsukumo: Sellers and Farm helpers each with a day and a night
+	# section; no Tsukumo or Night spirits tabs")
+	for i: int in 2:
 		var role: int = i
 		w.tabs.append([String(STAFF_TABS[i][0]), tr(String(STAFF_TABS[i][1])), func(win: CatalogWindow) -> void: _staff_tab(win, role)])
-	# D527: the night spirits, sellers and farm helpers both, on a tab of their own
-	w.tabs.append(["moon", tr("Night spirits"), func(win: CatalogWindow) -> void: _staff_tab(win, -1)])
 	open_window(w)
+
+
+var _staff_night: bool = false  # (D530: the Sellers / Farm helpers tab shows the day staff, or the night's tsukumo)
 
 
 static func staff_portrait(id: String) -> String:
@@ -8085,15 +8088,26 @@ static func staff_portrait(id: String) -> String:
 
 
 func _staff_tab(w: CatalogWindow, role: int) -> void:
+	var seg := HBoxContainer.new()  # (D530: By day | By night, kept over the list)
+	seg.add_theme_constant_override(&"separation", 8)
+	seg.set_meta(&"state", _staff_night)
+	for night: bool in [false, true]:
+		var label: String = tr("By night") if night else tr("By day")
+		var b: Button = UiStyle.button(label, 11) if night == _staff_night else UiStyle.night_button(label, 11)
+		b.icon = Icons.best("moon" if night else "day")
+		b.add_theme_constant_override(&"icon_max_width", 18)
+		var nt: bool = night
+		b.pressed.connect(func() -> void:
+			_staff_night = nt
+			_refresh_window())
+		seg.add_child(b)
+	w.header(seg)
 	var list: Array[StaffData] = []
 	for d: StaffData in game.staff_types.values():
-		# (D527: role -1 is the night spirits; the day tabs hold the day staff only)
-		if (role < 0 and d.shift == "night") or (role >= 0 and int(d.role) == role and d.shift != "night"):
+		if int(d.role) == role and (d.shift == "night") == _staff_night:
 			list.append(d)
-	if role < 0:
-		w.note(tr("They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."))
-	elif role != int(StaffData.Role.TSUKUMOGAMI):
-		w.note(tr("They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."))
+	w.note(tr("The tsukumo work by night (7 pm to 5 am), while the day staff are home.") if _staff_night
+		else tr("They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."))
 	list.sort_custom(func(a: StaffData, b: StaffData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
 	for d: StaffData in list:  # (D406: every type can be hired again: another of the same)
 		var locked: bool = d.unlock_level > game.level
@@ -8107,8 +8121,6 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 			hc.tooltip_text = "%s\n★ %s: %s" % [tr(d.display_name), sk[0], sk[1]]
 		if d.start_level > 1:
 			BuildShop.tag(hc, "Lv%d" % d.start_level, Color("d8902e"))
-		if role < 0:  # (D527: what they do at night)
-			BuildShop.what_line(hc, tr("Night seller") if d.role == StaffData.Role.SELLER else tr("Night farm helper"))
 	var n: int = _hired_of(role).size()
 	if n > 0:  # (D470: who is hired of this kind is in Hired)
 		w.note(tr("%d hired: see Hired.") % n)
@@ -8117,7 +8129,7 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 func _hired_of(role: int) -> Array:
 	var hired: Array = game.staff.keys().filter(func(k: Variant) -> bool:
 		var t: StaffData = game.staff_type(String(k))
-		return t != null and ((role < 0 and t.shift == "night") or (role >= 0 and int(t.role) == role and t.shift != "night")))
+		return t != null and int(t.role) == role)
 	hired.sort_custom(func(a: Variant, b: Variant) -> bool: return String(a).naturalnocasecmp_to(String(b)) < 0)
 	return hired
 
@@ -8125,16 +8137,18 @@ func _hired_of(role: int) -> Array:
 ## D470: everyone hired, by kind (sellers, farm helpers, tsukumo), each with their job, wage, Details and Let go.
 func _staff_hired(w: CatalogWindow) -> void:
 	var any: bool = false
-	for role: int in range(-1, STAFF_TABS.size()):  # (D527: the night spirits too)
-		var hired: Array = _hired_of(role)
-		if hired.is_empty():
-			continue
-		any = true
-		w.row(_plain("%s  ·  %d" % [tr("Night spirits") if role < 0 else tr(String(STAFF_TABS[role][1])), hired.size()], 12, Color("ffd59a")))
-		for who: Variant in hired:
-			w.row(_staff_row(String(who)))
+	for role: int in 2:  # (D530: sellers and farm helpers, each by day and by night)
+		for night: bool in [false, true]:
+			var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
+				return (game.staff_type(String(k)).shift == "night") == night)
+			if hired.is_empty():
+				continue
+			any = true
+			w.row(_plain("%s  ·  %s  ·  %d" % [tr(String(STAFF_TABS[role][1])), tr("By night") if night else tr("By day"), hired.size()], 12, Color("ffd59a")))
+			for who: Variant in hired:
+				w.row(_staff_row(String(who)))
 	if not any:
-		w.note(tr("No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."))
+		w.note(tr("No one is hired yet: choose someone in Sellers or Farm helpers."))
 	w.note(tr("Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."))
 
 

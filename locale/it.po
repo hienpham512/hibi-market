@@ -315,11 +315,11 @@ msgstr "30% in più da ogni raccolta."
 msgid "?"
 msgstr "?"
 
-msgid "A big blue ogre, gentle with every animal."
-msgstr "Un grande orco blu, gentile con ogni animale."
+msgid "A basket who gathers wood, bamboo and stone by moonlight."
+msgstr "Un cesto che raccoglie legno, bambù e pietre al chiaro di luna."
 
-msgid "A cat spirit who sees every customer in the dark."
-msgstr "Uno spirito gatto che vede ogni cliente al buio."
+msgid "A broom that sweeps under the fruit trees all night."
+msgstr "Una scopa che spazza sotto gli alberi da frutto tutta la notte."
 
 msgid "A chicken"
 msgstr "Una gallina"
@@ -365,9 +365,6 @@ msgstr "Un pescatore"
 
 msgid "A fisherman's catch: %s"
 msgstr "Il pescato del pescatore: %s"
-
-msgid "A fox lady in a lantern-red kimono who sells by fox-fire."
-msgstr "Una dama volpe in kimono rosso lanterna che vende al fuoco fatuo."
 
 msgid "A furnished room"
 msgstr "Una stanza arredata"
@@ -441,6 +438,12 @@ msgstr "Una bustina di %d semi · %d心付"
 msgid "A packet of %d seeds · %d銭"
 msgstr "Una bustina di %d semi · %d銭"
 
+msgid "A pair of sandals who run the night's orders."
+msgstr "Un paio di geta che corrono con gli ordini della notte."
+
+msgid "A paper lantern who calls the night's spirits to the stall."
+msgstr "Una lanterna di carta che chiama gli spiriti della notte alla bancarella."
+
 msgid "A path to the road was laid for it"
 msgstr "È stato posato un sentiero fino alla strada"
 
@@ -465,8 +468,11 @@ msgstr "Un cliente raro"
 msgid "A rare seed"
 msgstr "Un seme raro"
 
-msgid "A red ogre who carries twice what anyone else can."
-msgstr "Un orco rosso che porta il doppio di chiunque."
+msgid "A rice bale who keeps the animals company at night."
+msgstr "Una balla di riso che fa compagnia agli animali di notte."
+
+msgid "A rice tub who serves a full measure, always."
+msgstr "Un contenitore di riso che serve sempre porzioni piene."
 
 msgid "A sale at a level-1 stall"
 msgstr "Una vendita a un banco di livello 1"
@@ -495,11 +501,17 @@ msgstr "Un'abilità imparata dopo ne ha ancora bisogno: riprendi prima quella."
 msgid "A skill point: learn a skill in Your town (Skills)"
 msgstr "Un punto abilità: imparane una in La tua città (Abilità)"
 
+msgid "A stone lantern who lights the counter and keeps the night customers."
+msgstr "Una lanterna di pietra che illumina il banco e accoglie i clienti notturni."
+
 msgid "A story begins"
 msgstr "Comincia una storia"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Di nuovo una pasticceria! Sono Momo. Terrò gli scaffali pieni dei tuoi dolci."
+
+msgid "A teapot who pours and serves in a blink."
+msgstr "Una teiera che versa e serve in un batter d'occhio."
 
 msgid "A thousand sold"
 msgstr "Mille vendite"
@@ -513,14 +525,14 @@ msgstr "Una città di amici"
 msgid "A tree can't grow here: choose open grass."
 msgstr "Qui non può crescere un albero: scegli dell'erba libera."
 
-msgid "A tree spirit who whispers the fruit awake."
-msgstr "Uno spirito degli alberi che sveglia i frutti sussurrando."
-
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Uno tsukumogami (spirito di un attrezzo): svolge da solo un lavoro: %s."
 
 msgid "A visitor"
 msgstr "Un visitatore"
+
+msgid "A watering can who keeps the fields wet all night."
+msgstr "Un annaffiatoio che tiene i campi bagnati tutta la notte."
 
 msgid "A workshop"
 msgstr "Un laboratorio"
@@ -563,9 +575,6 @@ msgstr "Il pomeriggio, con bella atmosfera"
 
 msgid "Afternoons, more during festivals"
 msgstr "Il pomeriggio, di più durante le feste"
-
-msgid "Aka-oni"
-msgstr "Aka-oni"
 
 msgid "Akane"
 msgstr "Akane"
@@ -705,9 +714,6 @@ msgstr "Ao"
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "Ao è un oni grande e gentile che si china sotto ogni tetto. È timido per la sua stazza e parla sottovoce."
 
-msgid "Ao-oni"
-msgstr "Ao-oni"
-
 msgid "Apprentice"
 msgstr "Apprendista"
 
@@ -761,9 +767,6 @@ msgstr "Indietro (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Tornano quando la nave mercantile ripartirà."
-
-msgid "Bakeneko"
-msgstr "Bakeneko"
 
 msgid "Bamboo"
 msgstr "Bambù"
@@ -1092,6 +1095,12 @@ msgstr "Comprare?"
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Comprando, i semi vanno in mano: passa sui campi vuoti."
 
+msgid "By day"
+msgstr "Di giorno"
+
+msgid "By night"
+msgstr "Di notte"
+
 msgid "By place"
 msgstr "Per posto"
 
@@ -1100,6 +1109,9 @@ msgstr "Cavolo"
 
 msgid "Call this order off without losing the customer's heart"
 msgstr "Annulla questo ordine senza perdere il cuore del cliente"
+
+msgid "Calls them in"
+msgstr "Li richiama"
 
 msgid "Calm"
 msgstr "Calma"
@@ -1148,9 +1160,6 @@ msgstr "Castella"
 
 msgid "Cat's bed"
 msgstr "Cuccia del gatto"
-
-msgid "Cat's eyes"
-msgstr "Occhi di gatto"
 
 msgid "Catch %d fish"
 msgstr "Pescare %d pesci"
@@ -2184,9 +2193,6 @@ msgstr "Lastre di pietra"
 msgid "Floating lanterns"
 msgstr "Lanterne galleggianti"
 
-msgid "Floats to the night's spirits and takes their orders for you."
-msgstr "Fluttua dagli spiriti della notte e prende i loro ordini per te."
-
 msgid "Floor cushions"
 msgstr "Cuscini da pavimento"
 
@@ -2271,9 +2277,6 @@ msgstr "Maschera di volpe"
 msgid "Fox shrine"
 msgstr "Santuario della volpe"
 
-msgid "Fox-fire"
-msgstr "Fuoco di volpe"
-
 msgid "Foxes"
 msgstr "Volpi"
 
@@ -2309,6 +2312,9 @@ msgstr "La frutta si vende il 2% in più per grado."
 
 msgid "Full"
 msgstr "Pieno"
+
+msgid "Full measure"
+msgstr "Porzione piena"
 
 msgid "Full moon"
 msgstr "Luna piena"
@@ -2354,9 +2360,6 @@ msgstr "Raccolta"
 
 msgid "Gathering the goods…"
 msgstr "Raccolta delle merci…"
-
-msgid "Gathers wood, bamboo and stone at the edge."
-msgstr "Raccoglie legno, bambù e pietra ai bordi."
 
 msgid "Generous"
 msgstr "Generosa"
@@ -2805,9 +2808,6 @@ msgstr "Caldo"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Noodle caldi, zuppe e tè si vendono di più."
 
-msgid "House luck"
-msgstr "Fortuna di casa"
-
 msgid "How to do it"
 msgstr "Come fare"
 
@@ -3066,9 +3066,6 @@ msgstr "Banco del kakigōri"
 msgid "Kamado stove"
 msgstr "Fornello kamado"
 
-msgid "Kappa"
-msgstr "Kappa"
-
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -3101,15 +3098,6 @@ msgstr "Tenere le modifiche?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "Tieni i banchi riforniti fino a sera."
-
-msgid "Keeps the paddies wet and the crops cool all night."
-msgstr "Tiene le risaie bagnate e le colture fresche tutta la notte."
-
-msgid "Keeps the sweets kitchen's queue going."
-msgstr "Fa andare avanti la coda della cucina dei dolci."
-
-msgid "Keeps the tea roaster's queue going."
-msgstr "Fa andare avanti la coda della torrefazione del tè."
 
 msgid "Keepsake ema"
 msgstr "Ema ricordo"
@@ -3155,9 +3143,6 @@ msgstr "Le statue di kitsune aiutano"
 
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
-
-msgid "Kitsune-san"
-msgstr "Kitsune-san"
 
 msgid "Kodama"
 msgstr "Kodama"
@@ -3248,6 +3233,9 @@ msgstr "Barca bancarella con lanterne"
 
 msgid "Lantern festival"
 msgstr "Festa delle lanterne"
+
+msgid "Lantern glow"
+msgstr "Luce di lanterna"
 
 msgid "Lantern light"
 msgstr "Luce di lanterna"
@@ -3344,9 +3332,6 @@ msgstr "Si accendono le lanterne…"
 
 msgid "Lights on / off"
 msgstr "Luci accese / spente"
-
-msgid "Lights the paths at dusk: more atmosphere."
-msgstr "Illumina i sentieri al crepuscolo: più atmosfera."
 
 msgid "Likely today"
 msgstr "Probabili oggi"
@@ -3849,14 +3834,8 @@ msgstr "Clienti della notte"
 msgid "Night customers give 20% more"
 msgstr "I clienti notturni danno il 20% in più"
 
-msgid "Night farm helper"
-msgstr "Aiutante notturno della fattoria"
-
-msgid "Night seller"
-msgstr "Venditore notturno"
-
-msgid "Night spirits"
-msgstr "Spiriti della notte"
+msgid "Night owl"
+msgstr "Nottambulo"
 
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Notte: gli spiriti vengono a fare acquisti e lasciano mance un po' più spesso."
@@ -3879,8 +3858,8 @@ msgstr "Non lavora più qui."
 msgid "No more room on that"
 msgstr "Lì non c'è più posto"
 
-msgid "No one is hired yet: choose someone in Sellers, Farm helpers or Tsukumo."
-msgstr "Nessuno è ancora assunto: scegli tra Venditori, Aiutanti della fattoria o Tsukumo."
+msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
+msgstr "Nessuno ancora assunto: scegli tra Venditori o Aiutanti della fattoria."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Nessun ordine ora: la barca ne porterà presto di nuovi."
@@ -3926,9 +3905,6 @@ msgstr "Nessuno è in attesa."
 
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Qui non abita ancora nessuno: presto arriverà qualcuno finché c'è posto."
-
-msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
-msgstr "Ancora nessuno: questo posto serve i clienti da solo. Un venditore serve più in fretta e rifornisce; scegline uno qui sotto."
 
 msgid "None left: Buy one more (bottom left)"
 msgstr "Non ne restano: «Comprane un altro» (in basso a sinistra)"
@@ -4305,9 +4281,6 @@ msgstr "Panoramica"
 msgid "Owned"
 msgstr "Posseduti"
 
-msgid "Packs the storehouse: more room."
-msgstr "Riordina il magazzino: più spazio."
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Pagato ogni giorno a mezzanotte; il contratto si rinnova da solo finché non lo congedi."
 
@@ -4608,6 +4581,9 @@ msgstr "Vendite in fila"
 msgid "Quick hands"
 msgstr "Mani veloci"
 
+msgid "Quick pour"
+msgstr "Versata veloce"
+
 msgid "Quit"
 msgstr "Esci"
 
@@ -4743,6 +4719,9 @@ msgstr "In affitto"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "In affitto: %s al giorno, pagati a mezzanotte."
 
+msgid "Replace"
+msgstr "Sostituisci"
+
 msgid "Requests and orders"
 msgstr "Richieste e ordini"
 
@@ -4859,12 +4838,6 @@ msgstr "Stanze"
 
 msgid "Rope"
 msgstr "Corda"
-
-msgid "Round-bellied trader who never lets a coin go."
-msgstr "Mercante panciuto che non si lascia sfuggire una moneta."
-
-msgid "Runs errands: delivers your orders once their goods are ready."
-msgstr "Fa commissioni: consegna i tuoi ordini appena la merce è pronta."
 
 msgid "Rush costs 5% less a rank."
 msgstr "Accelerare costa il 5% in meno per grado."
@@ -5156,9 +5129,6 @@ msgstr "Mostra i lotti"
 
 msgid "Show these tips when the weather changes"
 msgstr "Mostra questi consigli quando cambia il tempo"
-
-msgid "Shrewd trader"
-msgstr "Mercante astuto"
 
 msgid "Shrine charm"
 msgstr "Amuleto del santuario"
@@ -5502,9 +5472,6 @@ msgstr "Bancarella di sushi"
 msgid "Swap this order for a new one"
 msgstr "Sostituisci questo ordine con uno nuovo"
 
-msgid "Sweeps the paths: the market's atmosphere rises."
-msgstr "Spazza i sentieri: l'atmosfera del mercato sale."
-
 msgid "Sweet and round, tastes everything she makes."
 msgstr "Dolce e rotonda, assaggia tutto ciò che fa."
 
@@ -5784,9 +5751,6 @@ msgstr "Il raccolto va nel magazzino."
 msgid "The homes are full: build another home."
 msgstr "Le case sono piene: costruiscine un'altra."
 
-msgid "The house child: where she sits, luck comes in."
-msgstr "La bambina della casa: dove si siede, arriva la fortuna."
-
 msgid "The house grows from Town level %d."
 msgstr "La casa si ingrandisce dal livello città %d."
 
@@ -5916,6 +5880,9 @@ msgstr "La nassa si sta riempiendo: mancano %s."
 msgid "The trap was empty this time."
 msgstr "La trappola era vuota stavolta."
 
+msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
+msgstr "I tsukumo lavorano di notte (dalle 19 alle 5), mentre lo staff di giorno è a casa."
+
 msgid "The whole book"
 msgstr "Il libro intero"
 
@@ -5940,11 +5907,8 @@ msgstr "Riforniscono da soli dal magazzino: %d prodotti esposti oggi."
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Salutano con la mano; puoi riassumerli quando vuoi."
 
-msgid "They work by day (5 am to 7 pm). At night the spirits take over: see Night spirits."
-msgstr "Lavorano di giorno (dalle 5 alle 19). Di notte subentrano gli spiriti: vedi Spiriti della notte."
-
-msgid "They work by night (7 pm to 5 am) while the day staff are home: sellers in the market's places, helpers on the farm. Paid like the day staff."
-msgstr "Lavorano di notte (dalle 19 alle 5) mentre lo staff di giorno è a casa: venditori al mercato, aiutanti in fattoria. Pagati come lo staff di giorno."
+msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
+msgstr "Lavorano di giorno (dalle 5 alle 19). Di notte subentrano i tsukumo: vedi Di notte."
 
 msgid "Things ready on the farm"
 msgstr "Pronto alla fattoria"
@@ -5969,9 +5933,6 @@ msgstr "Serve: %s. Comprali da Tama (Attrezzi). Ognuno si consuma dopo %d usi."
 
 msgid "This piece belongs in another room"
 msgstr "Questo mobile va in un'altra stanza"
-
-msgid "This place is full: upgrade it for more sellers"
-msgstr "Pieno: potenzialo per più venditori"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Questa stanza si apre quando ingrandisci la casa"
@@ -6065,9 +6026,6 @@ msgstr "Negozio di tofu"
 
 msgid "Tofu stall"
 msgstr "Bancarella di tofu"
-
-msgid "Together they serve about %d customers a minute."
-msgstr "Insieme servono circa %d clienti al minuto."
 
 msgid "Tomorrow"
 msgstr "Domani"
@@ -6246,6 +6204,9 @@ msgstr "Venticinque raccolti"
 msgid "Two hundred orders"
 msgstr "Duecento ordini"
 
+msgid "Two jobs each trip"
+msgstr "Due lavori per giro"
+
 msgid "Tōrō"
 msgstr "Tōrō"
 
@@ -6414,9 +6375,6 @@ msgstr "Anguria"
 msgid "Waters"
 msgstr "Acque"
 
-msgid "Waters and harvests the fields, slowly."
-msgstr "Annaffia e raccoglie i campi, piano piano."
-
 msgid "Waxing crescent"
 msgstr "Falce crescente"
 
@@ -6582,9 +6540,6 @@ msgstr "Panno di lana"
 msgid "Work here"
 msgstr "Lavora qui"
 
-msgid "Working here: by day %d/%d · by night %d/%d"
-msgstr "Qui: di giorno %d/%d · di notte %d/%d"
-
 msgid "Works two plots each trip"
 msgstr "Due appezzamenti a ogni giro"
 
@@ -6684,11 +6639,11 @@ msgstr "Tua nonna faceva i mochi migliori della città. Hai le sue mani."
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "I tuoi aiutanti l'hanno trovata tra le canne? La mia esca fortunata! Vieni a pescare con me, amico."
 
-msgid "Your other sellers"
-msgstr "Gli altri tuoi venditori"
-
 msgid "Your paddies"
 msgstr "Le tue risaie"
+
+msgid "Your sellers"
+msgstr "I tuoi venditori"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "La tua insegna aveva un errore. L'ho corretto. Prego."
@@ -6851,6 +6806,9 @@ msgstr "maschere"
 
 msgid "no seller yet"
 msgstr "ancora nessun venditore"
+
+msgid "nobody: the place serves by itself"
+msgstr "nessuno: il posto vende da solo"
 
 msgid "nothing"
 msgstr "niente"
