@@ -22,3 +22,6 @@ art_source/build/
 # The owner's Tripo source models (big; the game uses the rigged copies in assets/)
 art_source/ref/*.glb
 art_source/ref/v2/
+
+# (D540: reference tracks are someone else's music: never in the repo)
+art_source/ref/music/

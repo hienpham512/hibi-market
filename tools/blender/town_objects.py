@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy  # noqa: E402
 import market_kit as k  # noqa: E402
+import shop_dress  # noqa: E402
 import world_objects as wo  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
@@ -3097,6 +3098,7 @@ def build(name):
                 lo = Vector((min(lo.x, p.x), min(lo.y, p.y), min(lo.z, p.z)))
                 hi = Vector((max(hi.x, p.x), max(hi.y, p.y), max(hi.z, p.z)))
             ev.to_mesh_clear()
+    shop_dress.dress(out_id)  # (D540: half open, its signature on top)
     k.export(os.path.join(OUT, out_id + ".glb"))
     print("OBJECT", out_id, "triangles", tris, "bounds x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f" % (lo.x, hi.x, lo.y, hi.y, lo.z, hi.z))
 

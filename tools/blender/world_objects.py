@@ -3364,6 +3364,8 @@ def build(name):
         if o.type == "MESH":
             m = o.evaluated_get(dg).to_mesh()
             tris += sum(len(p.vertices) - 2 for p in m.polygons)
+    import shop_dress  # (D540: the imported goods' warehouse gets its signature on top; here, as shop_dress needs no world_objects)
+    shop_dress.dress(out_id)
     k.export(os.path.join(OUT, out_id + ".glb"))
     print("OBJECT", out_id, "triangles", tris)
 

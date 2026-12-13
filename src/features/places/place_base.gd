@@ -397,7 +397,8 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 		return []
 	var model: Node3D = scene.instantiate()
 	model.name = node_name
-	if model.find_child("Kanban*", true, false) != null:  # (it has its own shop sign: D115)
+	# (it has its own shop sign: D115; or, D540, its own big signature on the roof: no signboard over it too)
+	if model.find_child("Kanban*", true, false) != null or model.find_child("RoofIcon*", true, false) != null:
 		model.set_meta(&"own_sign", true)
 	add_child(model)
 	model.transform = at

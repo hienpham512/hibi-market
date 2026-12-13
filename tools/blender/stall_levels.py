@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy  # noqa: E402
 import market_kit as k  # noqa: E402
+import shop_dress  # noqa: E402
 import world_objects as wo  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
@@ -1879,6 +1880,7 @@ def bounds():
 def build(name):
     out_id = OBJECTS[name]()
     wo.chunky_tile_ends()
+    shop_dress.dress(out_id)  # (D540: half open, its signature on top)
     tris = triangles()
     lo, hi = bounds()
     k.export(os.path.join(OUT, out_id + ".glb"))

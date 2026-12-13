@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy  # noqa: E402
 import market_kit as k  # noqa: E402
+import shop_dress  # noqa: E402
 import world_objects as wo  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
@@ -1044,6 +1045,7 @@ def build(name):
     with wo.softened(frame_only=True):  # (D134: chunky, rounded frames like the farm's: posts, beams, rails)
         out_id = SHOPS[name]()
     dress(name)
+    shop_dress.dress(out_id)  # (D540: its signature on top at every level)
     wo.chunky_tile_ends()
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()

@@ -6835,3 +6835,19 @@ plot checks covered only fields; GamePlay._plot_locked covers paddies too (Marke
 request carries the paddy's number (_plant_payload), so the rules refuse an unbought paddy as they do the player's.
 "Make all helpers start at lvl 1: the special skill is enough for the price difference": every StaffData.start_level
 is 1 (tools/data/staff_data.py; D500's price ranks dropped); the hire card no longer shows a starting level.
+
+## D540 — Every shop its signature on top at every level; the walled shops half open (13 Dec 2026)
+The owner: "all stalls, stores and restaurants have their special iconic icon on top on every level"; "redraw the stores
+and stalls that are too closed: half open like the vegetable and sweets stalls, so the player can see inside and it
+doesn't look just like a home". tools/blender/shop_dress.py, a pass every market shop's builder (open_shops,
+stall_levels, town_objects, world_objects) runs before export:
+- open_up: the side walls cut down to a low wall with a rail over their front 85% (a corner panel stays), a post where
+  they meet; the front's closers (shoji doors, kōshi lattice, skirt boards, the lit panels behind them) taken away; a
+  lit back wall of shelves with jars and boxes where there was none. The back wall stays, like the vegetable shop's.
+- roof_icon: each type's own signature standing on the ridge (measured by rays cast down), leant toward the street,
+  bigger each level (0.85, 1.0, 1.15, 1.25): fox mask, vase, sake barrel, nigiri, yakitori, oden, taiyaki, goldfish,
+  flower, omikuji box, omamori, paper lantern, red izakaya lantern, tofu, daikon, dango, tea bowl, octopus, kite,
+  lacquered chest (the imported goods' warehouse). Levels already carrying one (the radish, dango, tea bowl, octopus,
+  big kite, taiyaki sign, the giant fox gate; the fish, umbrellas and noodle bowl on every level) keep their own.
+- In the game a model with a RoofIcon gets no signboard over it as well (PlaceBase._place_scene).
+64 models rebuilt (the generators reproduced the old ones exactly before the pass). Probe tools/smoke/shops_shot.gd.
