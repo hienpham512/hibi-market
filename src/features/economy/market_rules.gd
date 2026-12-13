@@ -1950,7 +1950,7 @@ func _record_built(d: BuildPieceData) -> void:
 		if t != null:
 			game.record(StringName("build_" + ["shop", "home", "attraction"][t.kind]))
 			if t.kind == TownBuildingData.Kind.HOME:
-				game.next_move_in = mini(game.next_move_in, game.now() + 8)
+				game.next_move_in = mini(game.next_move_in, game.now())  # (D522: someone moves in at once)
 	var town_t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d.town != &"" else null
 	if ATTRACTION_PIECES.has(String(d.id)) and (town_t == null or town_t.kind != TownBuildingData.Kind.ATTRACTION):
 		game.record(&"build_attraction")  # (D520: a shrine, the inn, a koi pond… counts)

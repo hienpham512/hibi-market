@@ -3795,6 +3795,8 @@ func open_home(p: PlaceBase, slot: BuildingSlot) -> void:
 func _move_in() -> void:
 	if game.residents.size() >= game.housing() or game.now() < game.next_move_in:
 		return
+	if _welcoming or (builder != null and builder.active):  # (D522: a new home's newcomer is welcomed at its door)
+		return
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.get(&"visitors") == null:
 		return
@@ -3808,6 +3810,97 @@ func _move_in() -> void:
 	if r.accepted:
 		_sound(&"bell")
 		moved_in(pick)
+
+
+## D522 (the owner: "build a home and click Done: a resident moves in at once; they stand in front of the home waving,
+## the camera zooms in on them, then they walk into the home"): one newcomer for each new home (while there is room),
+## one after another.
+var _welcoming: bool = false
+
+
+func welcome_residents(m: MarketBase, homes: Array[String]) -> void:
+	if _welcoming or m == null or m.world == null:
+		return
+	_welcoming = true
+	var zoom_was: float = m.camera.target_zoom
+	for uid: String in homes:
+		var pick: CustomerProfile = _newcomer(m)
+		if pick == null:
+			break
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"move_in", {"profile": String(pick.id)}))
+		if not r.accepted:
+			break
+		await _welcome_at(m, uid, pick)
+		moved_in(pick)
+	m.camera.target_zoom = zoom_was
+	_welcoming = false
+
+
+func _newcomer(m: MarketBase) -> CustomerProfile:
+	if m.get(&"visitors") == null:
+		return null
+	var pool: Array = m.visitors.profiles.filter(func(pr: CustomerProfile) -> bool:
+		return not pr.night and not game.residents.has(String(pr.id)))
+	if pool.is_empty():
+		return null
+	pool.sort_custom(func(a: CustomerProfile, c: CustomerProfile) -> bool: return int(a.tier.tier) < int(c.tier.tier))
+	return pool[randi() % mini(pool.size(), 6)]
+
+
+## The newcomer at the home's door: waving, the camera close on them; then they walk in and are gone (into their home).
+func _welcome_at(m: MarketBase, uid: String, pick: CustomerProfile) -> void:
+	var home: Node3D = m.world.nodes.get(uid) as Node3D
+	var entry: Dictionary = {}
+	for p: Variant in game.market_pieces:
+		if String((p as Dictionary).uid) == uid:
+			entry = p
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(String(entry.get("id", ""))))
+	if home == null or d == null:
+		return
+	var grid: MarketGrid = m.world.grid
+	var at := Vector2i(int(entry.x), int(entry.z))
+	var front: Array[Vector2i] = d.front_cells(at, int(entry.turn))
+	var door: Vector3 = home.global_position
+	var out := Vector3(door.x, 0, door.z + 2.0)
+	if not front.is_empty():
+		var c: Vector2 = grid.center(front[front.size() / 2])
+		out = Vector3(c.x, 0, c.y)
+	out.y = m.walk_height(out.x, out.z)
+	var data: CastCharacterData = pick.character
+	var c := MarketCharacter.new()
+	c.name = "Newcomer_%s" % data.id
+	c.model_scene = data.model
+	c.lighting = m.lighting
+	c.walk_speed = data.walk_speed_m_s
+	c.pause_seconds = 0.0
+	c.still_face = data.still_face
+	c.shadow_size = 0.42 * data.height_m
+	c.shown = MarketCharacter.Shown.ALWAYS
+	c.position = out
+	m.add_child(c)
+	if not data.effects.is_empty():
+		c.add_child(SpiritEffects.from_data(data))
+	var cam: Camera3D = m.get_viewport().get_camera_3d()
+	c.face_point = cam.global_position if cam != null else out + Vector3(0, 0, 3)  # (waving at the player)
+	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
+	m.camera.target_position = out
+	m.camera.target_zoom = 0.06
+	hud.toast(tr("%s moved into town!") % tr(data.display_name))
+	_sound(&"bell")
+	await get_tree().create_timer(0.5).timeout
+	if is_instance_valid(c):
+		c.play_action(&"wave")
+	await get_tree().create_timer(2.4).timeout
+	if not is_instance_valid(c):
+		return
+	var inside := Vector3(door.x, m.walk_height(door.x, door.z), door.z)
+	c.walk(PackedVector3Array([out.lerp(inside, 0.6)]), true)  # (to the door, and in)
+	await get_tree().create_timer(1.6).timeout
+	if is_instance_valid(c):
+		c.leaving = true  # (in through the door: they fade away)
+	await get_tree().create_timer(1.2).timeout
+	if is_instance_valid(c):
+		c.queue_free()
 
 
 func open_business(p: PlaceBase, slot: BuildingSlot) -> void:

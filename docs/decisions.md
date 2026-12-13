@@ -6662,3 +6662,11 @@ fortune, fans, goldfish, masks, lantern, pottery, sake, the izakaya). Every attr
 The owner: "a chapter task the player already did before it came should stay in the list for the player to collect the
 reward". Polish-02 #9/#13 claimed such a task by itself when it first showed; now it shows done, with its Claim button,
 like any other (the chapter ends once every task is claimed).
+
+## D522 — A new home's resident moves in at once: waving at the door, the camera close, then in (13 Dec 2026)
+The owner: "when the player builds a home and clicks Done, a citizen moves in instantly: they stand in front of the
+home waving, the camera zooms in on them, then they walk into the home". Build mode notes the homes there were when it
+opened; on Done each new home (while there is room) gets a newcomer at once (`move_in`; a home built sets the next
+move-in to now), one after another: they appear in front of its door (its front cells), face the player, wave, the
+camera close on them ("Haru moved into town!" and the bell), then walk to the door and fade in; the camera's zoom comes
+back after. The usual move-in tick waits while building or welcoming. Probe tools/smoke/welcome_shot.gd.

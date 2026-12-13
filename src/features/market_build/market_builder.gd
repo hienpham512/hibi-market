@@ -644,6 +644,7 @@ func toggle() -> void:
 		finish(true, false)
 		return
 	active = true
+	_homes_before = _home_uids()  # (D522: the homes there were before this build)
 	_layer.visible = true
 	hud.overlay_open = true  # (the goals step aside while building)
 	hud.close_popups()
@@ -822,6 +823,28 @@ func finish(keep: bool, pay: bool) -> void:
 		hud.overlay_open = false
 	_after_change()
 	game.save_game()
+	if keep:  # (D522, the owner: "a home built and Done: a resident moves in at once, waves at its door, walks in")
+		var fresh: Array[String] = []
+		for uid: String in _home_uids():
+			if not _homes_before.has(uid):
+				fresh.append(uid)
+		if not fresh.is_empty():
+			play.welcome_residents(market(), fresh)
+
+
+## D522: the homes standing in the market now (their uids).
+var _homes_before: Array[String] = []
+
+
+func _home_uids() -> Array[String]:
+	var out: Array[String] = []
+	for p: Variant in game.market_pieces:
+		if bool((p as Dictionary).get("bp", false)):
+			continue
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+		if d != null and d.category == BuildPieceData.Category.HOME:
+			out.append(String((p as Dictionary).uid))
+	return out
 
 
 ## Polish-02 #4 → polish-03 #7: Discard without asking (scripts).
