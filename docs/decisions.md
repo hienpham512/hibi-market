@@ -6777,3 +6777,10 @@ float and move; 2.5x bigger".
 - The staff Details card shows their portrait (InfoCard.picture).
 - The night's tsukumo float 35 cm up and bob, and are 2.5x their size, on the farm and at the counters.
 Probe tools/smoke/night_helper_shot.gd (night_helper.png). Not yet seen in a picture: a customer using what they bought.
+
+## D532 — Goods always as tiles; a stall's Staff tab lists only free sellers (13 Dec 2026)
+The owner (a screenshot of mixed rows: "Bamboo" under its picture, "Woollen cloth" beside its own): D505's guard made
+names over 8 letters into a picture-and-label; now a good's name or a count is always a tile, only a sentence ("Best
+seller: Daikon (13)") sits beside the picture. "In a stall's Staff section, don't show staff already working at another
+place": the list is "Your sellers free to work" (no job now). A goods stall's note says "Load the materials: each one is
+made when a customer buys it" (not "dish").

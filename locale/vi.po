@@ -3369,8 +3369,8 @@ msgstr "Tất cả"
 msgid "Load everything"
 msgstr "Chất tất cả"
 
-msgid "Load the ingredients: each dish is made when a customer buys it."
-msgstr "Chất nguyên liệu vào: mỗi món được làm khi khách mua."
+msgid "Load the materials: each one is made when a customer buys it."
+msgstr "Bày nguyên liệu: mỗi món được làm khi khách mua."
 
 msgid "Loaded"
 msgstr "Đã chất"
@@ -6642,8 +6642,8 @@ msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu m
 msgid "Your paddies"
 msgstr "Ruộng lúa của bạn"
 
-msgid "Your sellers"
-msgstr "Người bán của bạn"
+msgid "Your sellers free to work"
+msgstr "Người bán đang rảnh"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Biển hiệu của bạn có lỗi chính tả. Tôi sửa rồi. Không có gì."

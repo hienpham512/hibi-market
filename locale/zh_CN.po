@@ -3369,8 +3369,8 @@ msgstr "全部"
 msgid "Load everything"
 msgstr "全部放入"
 
-msgid "Load the ingredients: each dish is made when a customer buys it."
-msgstr "放入食材：顾客购买时才会做出每道菜。"
+msgid "Load the materials: each one is made when a customer buys it."
+msgstr "放入材料：客人买的时候逐个制作。"
 
 msgid "Loaded"
 msgstr "已装船"
@@ -6642,8 +6642,8 @@ msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我
 msgid "Your paddies"
 msgstr "你的水田"
 
-msgid "Your sellers"
-msgstr "你的店员"
+msgid "Your sellers free to work"
+msgstr "有空的店员"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "你的招牌有个错字，我帮你改好了。不客气。"

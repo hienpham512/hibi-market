@@ -3369,8 +3369,8 @@ msgstr "전부"
 msgid "Load everything"
 msgstr "모두 채우기"
 
-msgid "Load the ingredients: each dish is made when a customer buys it."
-msgstr "재료를 채우세요. 요리는 손님이 살 때 만들어집니다."
+msgid "Load the materials: each one is made when a customer buys it."
+msgstr "재료를 넣어요: 손님이 살 때 하나씩 만들어요."
 
 msgid "Loaded"
 msgstr "실음"
@@ -6642,8 +6642,8 @@ msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친�
 msgid "Your paddies"
 msgstr "당신의 논"
 
-msgid "Your sellers"
-msgstr "점원들"
+msgid "Your sellers free to work"
+msgstr "일할 수 있는 점원"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "간판에 틀린 데가 있어서 고쳐 놨어요. 천만에요."

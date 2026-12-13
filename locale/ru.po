@@ -3369,8 +3369,8 @@ msgstr "Всё"
 msgid "Load everything"
 msgstr "Загрузить всё"
 
-msgid "Load the ingredients: each dish is made when a customer buys it."
-msgstr "Загрузите ингредиенты: каждое блюдо готовится, когда его покупает посетитель."
+msgid "Load the materials: each one is made when a customer buys it."
+msgstr "Загрузите материалы: каждая вещь делается, когда её покупают."
 
 msgid "Loaded"
 msgstr "Погружено"
@@ -6642,8 +6642,8 @@ msgstr "Ваши помощники нашли её в камышах? Моя с
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"
 
-msgid "Your sellers"
-msgstr "Ваши продавцы"
+msgid "Your sellers free to work"
+msgstr "Свободные продавцы"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "На вашей вывеске была ошибка. Я исправила. Не за что."

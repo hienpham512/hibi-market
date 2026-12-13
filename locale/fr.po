@@ -3369,8 +3369,8 @@ msgstr "Tout"
 msgid "Load everything"
 msgstr "Tout charger"
 
-msgid "Load the ingredients: each dish is made when a customer buys it."
-msgstr "Chargez les ingrédients : chaque plat est préparé quand un client l'achète."
+msgid "Load the materials: each one is made when a customer buys it."
+msgstr "Chargez les matériaux : chaque article est fait quand un client l'achète."
 
 msgid "Loaded"
 msgstr "Chargée"
@@ -6642,8 +6642,8 @@ msgstr "Vos aides l'ont trouvé dans les roseaux ? Mon leurre porte-bonheur ! Ve
 msgid "Your paddies"
 msgstr "Vos rizières"
 
-msgid "Your sellers"
-msgstr "Vos vendeurs"
+msgid "Your sellers free to work"
+msgstr "Vos vendeurs libres"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Votre enseigne avait une faute. Je l'ai corrigée. Je vous en prie."

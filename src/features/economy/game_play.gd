@@ -3426,10 +3426,12 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var others: Array[String] = []
 	for who: Variant in game.staff:
 		var d: StaffData = game.staff_type(String(who))
-		if d != null and d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and not here.has(String(who)):
+		# (the owner: "don't show the staff already working at another place": only the free ones)
+		if d != null and d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and not here.has(String(who)) \
+				and String(game.staff[who].get("job", "")).is_empty():
 			others.append(String(who))
 	if not others.is_empty():
-		w.row(_plain(tr("Your sellers"), 12, Color("ffd27a")))
+		w.row(_plain(tr("Your sellers free to work"), 12, Color("ffd27a")))
 		for who: String in others:
 			var job: String = String(game.staff[who].get("job", ""))
 			var night_one: bool = game.staff_type(who).shift == "night"
@@ -10530,7 +10532,7 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 	var store := String(slot.id)
 	var town: TownBuildingData = game.lot_type(slot.id)
 	var shelf: Dictionary = game.stock.get(store, {})
-	w.note(tr("Load the ingredients: each dish is made when a customer buys it."))
+	w.note(tr("Load the materials: each one is made when a customer buys it."))  # (D529: umbrellas and masks too, not only dishes)
 	var dishes := HFlowContainer.new()
 	dishes.add_theme_constant_override(&"h_separation", 14)
 	for r: RecipeData in StallKitchen.recipes_for(game, town.id):

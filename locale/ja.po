@@ -3369,8 +3369,8 @@ msgstr "全部"
 msgid "Load everything"
 msgstr "すべて並べる"
 
-msgid "Load the ingredients: each dish is made when a customer buys it."
-msgstr "材料を並べましょう。料理はお客さんが買うときに作られます。"
+msgid "Load the materials: each one is made when a customer buys it."
+msgstr "材料を入れましょう：お客さんが買うときに一つずつ作ります。"
 
 msgid "Loaded"
 msgstr "積み込み済み"
@@ -6642,8 +6642,8 @@ msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！
 msgid "Your paddies"
 msgstr "あなたの田んぼ"
 
-msgid "Your sellers"
-msgstr "売り子たち"
+msgid "Your sellers free to work"
+msgstr "手のあいている売り子"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "看板に間違いがあったから、直しておきましたよ。どういたしまして。"

@@ -179,7 +179,9 @@ static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT, art: bool = false) -> HBoxContainer:
 	# (D505: a tile's corner badge holds a count ("×3", "2/5", "12"); a sentence beside a good's picture stays a
 	# sentence, never squeezed into the badge)
-	if not name_of(id).is_empty() and text.length() <= 8 and not text.contains(":"):
+	# (the owner's screenshot: "Woollen cloth" beside its picture while "Bamboo" sat under its own: a good's name, or a
+	# count, is a tile; only a sentence ("Best seller: Daikon (13)") sits beside the picture)
+	if not name_of(id).is_empty() and not text.contains(": ") and text.length() <= 24:
 		return item_tile(id, text, size, colour)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
