@@ -130,3 +130,22 @@ func test_a_shrine_counts_as_an_attraction() -> void:
 	assert_eq(game.goal_have(g), before + 1, "it counts as an attraction")
 	assert_true(MarketRules.is_attraction(game, MarketGrid.piece_data(&"decor_shrine_mini_a")), "and says so")
 	game.free()
+
+
+## D526: a new home welcomes as many newcomers as it holds, at once (once); put back, its people move out.
+func test_home_welcome_and_move_out() -> void:
+	_setup()
+	game.residents.clear()
+	var at: Vector2i = _free_land(rules.market_grid(), 4, 5)
+	var placed: BackendResult = _ask(&"place_piece", {"id": "townhouse", "x": at.x, "z": at.y, "turn": 0})
+	assert_true(placed.accepted, "a home (%s)" % placed.error)
+	var uid: String = String(placed.data.uid)
+	var holds: int = game.housing()
+	assert_true(holds >= 1, "it holds someone")
+	var r: BackendResult = _ask(&"welcome_home", {"home": uid, "profiles": ["c01_hana", "c02_kenta", "c03_mio", "c04_fumi", "c05_genzo"]})
+	assert_true(r.accepted and (r.data.came as Array).size() == mini(holds, 5), "as many as it holds move in at once")
+	assert_eq(_ask(&"welcome_home", {"home": uid, "profiles": ["c06_yui"]}).error, &"bad_request", "once per home")
+	assert_true(_ask(&"store_piece", {"uid": uid}).accepted, "the home put back")
+	assert_eq(game.residents.size(), 0, "its people moved out")
+	assert_eq(game.moved_out.size(), (r.data.came as Array).size(), "and the player is told")
+	game.free()

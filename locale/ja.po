@@ -225,6 +225,9 @@ msgstr "%sが町に引っ越してきました！"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%sが町に引っ越してきました！住人は毎日市に来て、ときどきお願いをします。"
 
+msgid "%s moved out: their home is gone."
+msgstr "%sが引っ越していきました：家がなくなったので。"
+
 msgid "%s now lives on your farm."
 msgstr "%sが農場で暮らすことになりました。"
 

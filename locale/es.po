@@ -225,6 +225,9 @@ msgstr "¡%s se mudó al pueblo!"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "¡%s se ha mudado al pueblo! Los vecinos vienen al mercado cada día y a veces piden algo."
 
+msgid "%s moved out: their home is gone."
+msgstr "%s se mudó: su casa ya no está."
+
 msgid "%s now lives on your farm."
 msgstr "%s ahora vive en tu granja."
 

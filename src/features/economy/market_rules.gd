@@ -228,6 +228,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
 	backend.register(&"set_keeper_rush", Callable(self, "_set_keeper_rush"))  # (D499)
+	backend.register(&"welcome_home", Callable(self, "_welcome_home"))  # (D526)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
@@ -1861,6 +1862,12 @@ func _sync_lots() -> void:
 		if d != null and d.town != &"" and not bool(p.get("bp", false)):
 			lots[String(p.uid)] = String(d.town)
 	game.lots = lots
+	# D526 (the owner: "when the home is put back, its citizens move out"): more residents than homes hold: the last to
+	# come move out (told by GamePlay from `moved_out`)
+	while game.residents.size() > game.housing():
+		var gone: String = String(game.residents.pop_back())
+		game.moved_out.append(gone)
+		game.requests.erase(gone)
 
 
 ## A piece on the grid: from the inventory for free, or bought; a blueprint costs nothing until built.
@@ -2019,6 +2026,36 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 
 
 ## Stored into the inventory, free (a blueprint just goes away).
+## D526 (the owner: "a home with 3 places: 3 citizens move in at once, line up and say hi"): a home just built
+## welcomes its newcomers together: `welcome_home` {home: uid, profiles: [ids]}: as many as it holds (and the town has
+## room for), once per home.
+func _welcome_home(r: BackendRequest) -> BackendResult:
+	var uid := String(r.payload.get("home", ""))
+	var p: Dictionary = _find_piece(uid)
+	if p.is_empty() or bool(p.get("bp", false)) or game.welcomed.has(uid):
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	var t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d != null and d.town != &"" else null
+	if t == null or t.kind != TownBuildingData.Kind.HOME:
+		return _no(&"bad_request")
+	var holds: int = t.residents_at(game.building_level(&"market", StringName(uid), 1))
+	var came: Array = []
+	for id: Variant in r.payload.get("profiles", []):
+		if came.size() >= holds or game.residents.size() >= game.housing():
+			break
+		if game.residents.has(String(id)) or came.has(String(id)):
+			continue
+		game.residents.append(String(id))
+		came.append(String(id))
+		game.add_xp(8)
+		game.record(&"resident")
+	game.welcomed[uid] = true
+	game.next_move_in = game.now() + MOVE_IN_SECONDS
+	var out := _ok()
+	out.data = {"came": came}
+	return out
+
+
 func _store_piece(r: BackendRequest) -> BackendResult:
 	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
 	if p.is_empty():

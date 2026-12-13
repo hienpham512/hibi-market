@@ -34,15 +34,17 @@ func _process(_delta: float) -> bool:
 			var d = m.world.grid.piece_data(StringName(String(p.id)))
 			if d != null and int(d.category) == 7 and not bool(p.get("bp", false)):
 				home = String(p.uid)
-		if pl.game.residents.size() >= pl.game.housing():
-			pl.game.residents.pop_back()
+		for k in 4:  # (room for a whole home's newcomers)
+			if pl.game.residents.size() > 0:
+				pl.game.residents.pop_back()
+		pl.game.welcomed.erase(home)
 		pl.game.next_move_in = 0
 		print("WELCOME home ", home)
 		var homes: Array[String] = [home]
 		pl.play.welcome_residents(m, homes)
 		start = frame
-	if start > 0 and frame == start + 110:
+	if start > 0 and frame == start + 130:
 		root.get_texture().get_image().save_png("res://docs/screenshots/welcome_wave.png")
-	if start > 0 and frame == start + 200:
+	if start > 0 and frame == start + 260:
 		root.get_texture().get_image().save_png("res://docs/screenshots/welcome_walk.png")
-	return start > 0 and frame >= start + 210
+	return start > 0 and frame >= start + 270

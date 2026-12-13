@@ -225,6 +225,9 @@ msgstr "%s 님이 마을로 이사 왔어요!"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s님이 마을로 이사 왔어요! 주민은 매일 시장에 오고 가끔 부탁을 해요."
 
+msgid "%s moved out: their home is gone."
+msgstr "%s 이사를 갔어요: 집이 없어졌어요."
+
 msgid "%s now lives on your farm."
 msgstr "%s이(가) 이제 농장에서 살아요."
 

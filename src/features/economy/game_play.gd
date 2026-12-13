@@ -3871,88 +3871,111 @@ var _welcoming: bool = false
 
 
 func welcome_residents(m: MarketBase, homes: Array[String]) -> void:
+	# D526 (the owner: "a home with 3 places: 3 citizens move in at once, line up and say hi; several homes: the camera
+	# goes to each in turn, its citizens moving in"): each home's newcomers together, one home after another
 	if _welcoming or m == null or m.world == null:
 		return
 	_welcoming = true
 	var zoom_was: float = m.camera.target_zoom
 	for uid: String in homes:
-		var pick: CustomerProfile = _newcomer(m)
-		if pick == null:
+		var picks: Array[CustomerProfile] = _newcomers(m, 6)
+		if picks.is_empty():
 			break
-		var r: BackendResult = await Backend.submit(BackendRequest.new(&"move_in", {"profile": String(pick.id)}))
-		if not r.accepted:
-			break
-		await _welcome_at(m, uid, pick)
-		moved_in(pick)
+		var ids: Array = picks.map(func(pr: CustomerProfile) -> String: return String(pr.id))
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"welcome_home", {"home": uid, "profiles": ids}))
+		if not r.accepted or (r.data.came as Array).is_empty():
+			continue
+		var came: Array[CustomerProfile] = []
+		for pr: CustomerProfile in picks:
+			if (r.data.came as Array).has(String(pr.id)):
+				came.append(pr)
+		await _welcome_at(m, uid, came)
+		for pr: CustomerProfile in came:
+			moved_in(pr)
 	m.camera.target_zoom = zoom_was
 	_welcoming = false
 
 
-func _newcomer(m: MarketBase) -> CustomerProfile:
+## Up to `n` day customers who don't live here yet (commoner ones first, a little shuffled).
+func _newcomers(m: MarketBase, n: int) -> Array[CustomerProfile]:
+	var out: Array[CustomerProfile] = []
 	if m.get(&"visitors") == null:
-		return null
+		return out
 	var pool: Array = m.visitors.profiles.filter(func(pr: CustomerProfile) -> bool:
 		return not pr.night and not game.residents.has(String(pr.id)))
-	if pool.is_empty():
-		return null
 	pool.sort_custom(func(a: CustomerProfile, c: CustomerProfile) -> bool: return int(a.tier.tier) < int(c.tier.tier))
-	return pool[randi() % mini(pool.size(), 6)]
+	var head: Array = pool.slice(0, mini(pool.size(), n + 4))
+	head.shuffle()
+	for pr: Variant in head.slice(0, n):
+		out.append(pr as CustomerProfile)
+	return out
 
 
-## The newcomer at the home's door: waving, the camera close on them; then they walk in and are gone (into their home).
-func _welcome_at(m: MarketBase, uid: String, pick: CustomerProfile) -> void:
+## A home's newcomers in a row before its door: they face the player and wave together, the camera close on them; then
+## they walk in one after another and are gone (into their home).
+func _welcome_at(m: MarketBase, uid: String, came: Array[CustomerProfile]) -> void:
 	var home: Node3D = m.world.nodes.get(uid) as Node3D
 	var entry: Dictionary = {}
 	for p: Variant in game.market_pieces:
 		if String((p as Dictionary).uid) == uid:
 			entry = p
 	var d: BuildPieceData = MarketGrid.piece_data(StringName(String(entry.get("id", ""))))
-	if home == null or d == null:
+	if home == null or d == null or came.is_empty():
 		return
-	var grid: MarketGrid = m.world.grid
-	var at := Vector2i(int(entry.x), int(entry.z))
-	var front: Array[Vector2i] = d.front_cells(at, int(entry.turn))
+	# (the model's own front is +Z: the line stands that way, a little out from its front wall, across its width)
 	var door: Vector3 = home.global_position
-	var out := Vector3(door.x, 0, door.z + 2.0)
-	if not front.is_empty():
-		var c: Vector2 = grid.center(front[front.size() / 2])
-		out = Vector3(c.x, 0, c.y)
-	out.y = m.walk_height(out.x, out.z)
-	var data: CastCharacterData = pick.character
-	var c := MarketCharacter.new()
-	c.name = "Newcomer_%s" % data.id
-	c.model_scene = data.model
-	c.lighting = m.lighting
-	c.walk_speed = data.walk_speed_m_s
-	c.pause_seconds = 0.0
-	c.still_face = data.still_face
-	c.shadow_size = 0.42 * data.height_m
-	c.shown = MarketCharacter.Shown.ALWAYS
-	c.position = out
-	m.add_child(c)
-	if not data.effects.is_empty():
-		c.add_child(SpiritEffects.from_data(data))
+	var forward: Vector3 = home.global_transform.basis.z
+	forward.y = 0.0
+	forward = forward.normalized() if forward.length() > 0.01 else Vector3.BACK
+	var along: Vector3 = forward.cross(Vector3.UP).normalized()
+	var depth: float = float(d.size.y) * MarketGrid.CELL
+	var mid: Vector3 = door + forward * (depth * 0.5 + 1.3)
 	var cam: Camera3D = m.get_viewport().get_camera_3d()
-	c.face_point = cam.global_position if cam != null else out + Vector3(0, 0, 3)  # (waving at the player)
-	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
-	m.camera.target_position = out
-	m.camera.target_zoom = 0.06
-	hud.toast(tr("%s moved into town!") % tr(data.display_name))
+	var people: Array[MarketCharacter] = []
+	for i: int in came.size():
+		var data: CastCharacterData = came[i].character
+		var at: Vector3 = mid + along * ((float(i) - float(came.size() - 1) / 2.0) * 0.95)
+		at.y = m.walk_height(at.x, at.z)
+		var c := MarketCharacter.new()
+		c.name = "Newcomer_%s" % data.id
+		c.model_scene = data.model
+		c.lighting = m.lighting
+		c.walk_speed = data.walk_speed_m_s
+		c.pause_seconds = 0.0
+		c.still_face = data.still_face
+		c.shadow_size = 0.42 * data.height_m
+		c.shown = MarketCharacter.Shown.ALWAYS
+		c.position = at
+		m.add_child(c)
+		if not data.effects.is_empty():
+			c.add_child(SpiritEffects.from_data(data))
+		c.face_point = cam.global_position if cam != null else at + Vector3(0, 0, 3)  # (facing the player)
+		c.set_expression(MarketCharacter.FaceExpression.HAPPY)
+		people.append(c)
+	m.camera.target_position = mid
+	m.camera.target_zoom = 0.06 + 0.012 * came.size()
+	var names: Array = came.map(func(pr: CustomerProfile) -> String: return tr(pr.character.display_name))
+	hud.toast(tr("%s moved into town!") % ", ".join(names))
 	_sound(&"bell")
-	await get_tree().create_timer(0.5).timeout
-	if is_instance_valid(c):
-		c.play_action(&"wave")
-	await get_tree().create_timer(2.4).timeout
-	if not is_instance_valid(c):
-		return
+	await get_tree().create_timer(0.6).timeout
+	for c: MarketCharacter in people:  # (all waving: hello!)
+		if is_instance_valid(c):
+			c.play_action(&"wave")
+	await get_tree().create_timer(2.6).timeout
 	var inside := Vector3(door.x, m.walk_height(door.x, door.z), door.z)
-	c.walk(PackedVector3Array([out.lerp(inside, 0.6)]), true)  # (to the door, and in)
+	for c: MarketCharacter in people:  # (in through the door, one after another)
+		if not is_instance_valid(c):
+			continue
+		c.walk(PackedVector3Array([c.position.lerp(inside, 0.65)]), true)
+		await get_tree().create_timer(0.7).timeout
+		var cc: MarketCharacter = c
+		get_tree().create_timer(0.9).timeout.connect(func() -> void:
+			if is_instance_valid(cc):
+				cc.leaving = true)
 	await get_tree().create_timer(1.6).timeout
-	if is_instance_valid(c):
-		c.leaving = true  # (in through the door: they fade away)
-	await get_tree().create_timer(1.2).timeout
-	if is_instance_valid(c):
-		c.queue_free()
+	for c: MarketCharacter in people:
+		if is_instance_valid(c):
+			c.queue_free()
 
 
 func open_business(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -9026,6 +9049,12 @@ func _look_at(node: Variant) -> void:
 ## Called each second.
 func _notify_tick() -> void:
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
+	if not game.moved_out.is_empty():  # (D526: a home put back: its people moved out)
+		var names: Array = []
+		for id: Variant in game.moved_out:
+			names.append(_who_name(String(id)))
+		game.moved_out.clear()
+		notify("resident", tr("%s moved out: their home is gone.") % ", ".join(names))
 	# polish-01 items 9, 12: crops and goods ready are no notification; the Farm button counts them
 	var ready: int = 0
 	for key: Variant in game.fields:

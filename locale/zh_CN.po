@@ -225,6 +225,9 @@ msgstr "%s搬进了小镇！"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s搬进了小镇！居民每天都会来集市，偶尔还会拜托你一些事。"
 
+msgid "%s moved out: their home is gone."
+msgstr "%s搬走了：他们的家没了。"
+
 msgid "%s now lives on your farm."
 msgstr "%s现在住在你的农场了。"
 

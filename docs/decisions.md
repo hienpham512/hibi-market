@@ -6691,3 +6691,12 @@ skill, price and wage, Details, Hire for here: hired and put to work here at onc
 ## D525 — The build bar's buttons without their card (13 Dec 2026)
 The owner (a screenshot of the build bar): "remove the card background": Place… and Undo / Redo / Discard / Save / Done
 stand on the world without their cards.
+
+## D526 — A home's newcomers all move in at once, line up and wave; a home put back, they move out (13 Dec 2026)
+The owner: "if the home has 3 places, 3 citizens move in instantly, line up and say hi; when the home is put back, the
+citizens move out; several homes: the camera zooms one by one, the citizens moving in house by house". Rules:
+`welcome_home` {home, profiles}: as many as the new home holds (and the town has room for) move in together, once per
+home (`welcomed`); when the town's homes hold fewer than live there (a home stored, sold or removed: _sync_lots), the
+last to come move out (`moved_out`: "Haru moved out: their home is gone."). Client: on Done, each new home in turn: its
+newcomers in a row before its front (the model's own facing), facing the player, waving together, the camera close
+("Haru, Midori-sensei, Nao moved into town!"), then in through the door one after another. Test test_sits_on.gd.
