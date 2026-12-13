@@ -24,15 +24,39 @@ func _ready() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)  # (polish-01 item 1: it only catches clicks outside the box, which do nothing)
-	var ribbon: UiPanel = UiPanel.make(&"title", Vector4(26, 8, 26, 14))
+	# D478 (the owner, of the red ribbon: "this does not fit the game at all"): the chapter's name in the lantern-night
+	# look, as on the loading screen: no box; cream words with a warm lantern glow on a faint night shade, a thin gold
+	# line with a diamond above and below; it fades in
+	var ribbon := PanelContainer.new()
 	ribbon.anchor_left = 0.5
 	ribbon.anchor_right = 0.5
 	ribbon.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	ribbon.offset_top = 90
+	ribbon.offset_top = 64
 	ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shade_box := StyleBoxTexture.new()  # (the faint night shade behind the words: a soft round glow, dark)
+	shade_box.texture = LoadingScreen.glow_texture()
+	shade_box.modulate_color = Color(0.04, 0.05, 0.12, 0.6)
+	shade_box.content_margin_left = 70
+	shade_box.content_margin_right = 70
+	shade_box.content_margin_top = 22
+	shade_box.content_margin_bottom = 22
+	ribbon.add_theme_stylebox_override(&"panel", shade_box)
 	add_child(ribbon)
-	_title = UiStyle.title("", 18, UiPanel.ON_TITLE)
-	ribbon.add_child(_title)
+	var lines_col := VBoxContainer.new()
+	lines_col.add_theme_constant_override(&"separation", 6)
+	lines_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ribbon.add_child(lines_col)
+	lines_col.add_child(_TitleRule.new())
+	_title = UiStyle.title("", 22, UiPanel.ON_TITLE)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.add_theme_color_override(&"font_shadow_color", Color(1.0, 0.66, 0.32, 0.5))
+	_title.add_theme_constant_override(&"shadow_offset_x", 0)
+	_title.add_theme_constant_override(&"shadow_offset_y", 0)
+	_title.add_theme_constant_override(&"shadow_outline_size", 14)
+	lines_col.add_child(_title)
+	lines_col.add_child(_TitleRule.new())
+	ribbon.modulate.a = 0.0
+	create_tween().tween_property(ribbon, ^"modulate:a", 1.0, 0.6 if not UiMotion.is_reduced() else 0.15)
 	var box: UiPanel = UiPanel.make(&"sheet", Vector4(28, 22, 28, 22))
 	box.anchor_left = 0.5
 	box.anchor_right = 0.5
@@ -107,3 +131,20 @@ func _next() -> void:
 	_shown = 0.0
 	_text.visible_characters = 0
 	UiMotion.pop_in(_portrait)
+
+
+## D478: a thin gold line fading out to both sides, with a small diamond in the middle (the noren's emblem).
+class _TitleRule extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(320, 10)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := Vector2(size.x * 0.5, size.y * 0.5)
+		var gold := Color(1.0, 0.82, 0.5)
+		var half: float = size.x * 0.5 - 4.0
+		for side: float in [-1.0, 1.0]:
+			draw_polyline_colors(PackedVector2Array([c + Vector2(side * 9.0, 0), c + Vector2(side * half, 0)]),
+				PackedColorArray([Color(gold, 0.85), Color(gold, 0.0)]), 1.2, true)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -4.5), c + Vector2(4.5, 0), c + Vector2(0, 4.5), c + Vector2(-4.5, 0)]),
+			Color(gold, 0.95))

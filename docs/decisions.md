@@ -6256,3 +6256,8 @@ Label3D above their plate). Sellers, order takers and keepers at the market don'
 The owner: "the ducks either swim, or walk when they are not in the pond". Each duck's spots: four on the water, three
 on the yard's grass (off the rim); over the pond (inside 1.15 × its PondArea) it swims (swim_height), out of it it
 walks on the ground. Shot duck_pen.jpg.
+
+## D478 — The chapter title in the lantern-night look (13 Dec 2026)
+The owner, of the story's red ribbon ("The Great Lantern Festival"): "I don't like this, it does not fit the game at
+all". StoryScene's title has no box now: cream words (22) with a warm lantern glow, on a faint round night shade
+(the loading screen's glow, dark), a thin gold line with a diamond above and below (the noren's emblem); it fades in.
