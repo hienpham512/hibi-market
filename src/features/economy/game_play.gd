@@ -3007,7 +3007,7 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 			bought[String(id)] = int(bought.get(String(id), 0)) + 1
 		for id: String in bought:
 			var item: ItemData = game.items.get(StringName(id)) as ItemData
-			row.add_child(Icons.amount(id, (tr(item.display_name) if item != null else id) + (" ×%d" % int(bought[id]) if int(bought[id]) > 1 else ""), 30.0, UiPanel.TEXT))
+			row.add_child(_good_link(Icons.amount(id, (tr(item.display_name) if item != null else id) + (" ×%d" % int(bought[id]) if int(bought[id]) > 1 else ""), 30.0, UiPanel.TEXT), id))  # (D454)
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
@@ -3132,6 +3132,10 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		var busy: bool = waiting > 3
 		row.add_child(Icons.amount("heart" if not busy else "clock", tr("Busy: a long line") if busy else tr("Cheerful"), 24.0,
 			Color("ffb36a") if busy else Color("9fd88a")))
+		var info_b: Button = UiStyle.night_button(tr("Details"), 9)  # (D454: their window: name, job, level, work)
+		var who_key := String(who)
+		info_b.pressed.connect(func() -> void: open_helper_info(who_key))
+		row.add_child(info_b)
 		w.row(row)
 
 
@@ -3212,7 +3216,12 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		var b: Button = UiStyle.button(have_text, 11)
 		b.icon = Icons.best(String(item.id))
 		b.add_theme_constant_override(&"icon_max_width", 30)
-		b.tooltip_text = tr("Put out %s") % tr(item.display_name)
+		b.tooltip_text = tr("Put out %s") % tr(item.display_name) + "\n" + tr("Right-click: its details")
+		var info_id := String(item.id)
+		b.gui_input.connect(func(e: InputEvent) -> void:  # (D454: a right-click opens its details)
+			var mb := e as InputEventMouseButton
+			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT:
+				open_info(info_id))
 		b.disabled = not room_left
 		var id := String(item.id)
 		var n: int = mini(space.y, game.count(item.id))
@@ -3288,7 +3297,7 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	pic.custom_minimum_size = Vector2(48, 48)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	row.add_child(pic)
+	row.add_child(_good_link(pic, id))  # (D454, the owner 13 Dec: "in the market stores, everything has its details")
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -9235,8 +9244,8 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		var locked: bool = r.unlock_level > game.level
 		var n: int = 0 if locked else StallKitchen.portions(shelf, r)
 		var line: String = (tr("Level %d") % r.unlock_level) if locked else ("×%d" % n)
-		dishes.add_child(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
-			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))))
+		dishes.add_child(_good_link(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
+			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))), String(it.id)))  # (D454)
 	w.row(dishes)
 	var all := HBoxContainer.new()
 	all.add_theme_constant_override(&"separation", 10)
@@ -9254,7 +9263,7 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 			continue
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
-		row.add_child(Icons.amount(String(id), tr(it.display_name), 30.0))
+		row.add_child(_good_link(Icons.amount(String(id), tr(it.display_name), 30.0), String(id)))  # (D454)
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
@@ -10853,6 +10862,41 @@ func open_info(id: String, check_only: bool = false) -> bool:
 	card.preview = preview
 	add_child(card)
 	return true
+
+
+## D454 (the owner 13 Dec: "in the market store, everything has a details button"): a build catalogue entry's
+## details: a piece's (open_info), a town building's (what it is, sells, homes, atmosphere, price), a plot's.
+func open_entry_info(e: Dictionary) -> void:
+	var key := String(e.get("key", ""))
+	var kind: String = key.get_slice(":", 0)
+	var id: String = key.get_slice(":", 1)
+	if kind == "piece":
+		open_info("build:" + id)
+		return
+	var lines: Array = []
+	if kind == "building":
+		var t: TownBuildingData = game.town_types.get(StringName(id)) as TownBuildingData
+		if t != null:
+			if not String(t.sells).is_empty():
+				lines.append(["shop", tr("Sells"), tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells))))])
+				if not t.stock_each.is_empty():
+					lines.append(["storehouse", tr("Of each good, by level"), " / ".join(Array(t.stock_each).map(func(n: int) -> String: return str(n)))])
+			if t.residents > 0:
+				lines.append(["person", tr("Residents"), str(t.residents)])
+			lines.append(["lantern", tr("Atmosphere"), "+%d" % t.appeal])
+			lines.append(["star", tr("Opens at"), tr("Level %d") % t.unlock_level])
+	elif kind == "plot" and MarketGrid.PLOTS.has(id):
+		var r: Rect2 = MarketGrid.PLOTS[id][0]
+		lines.append(["land", tr("Takes"), tr("%s × %s m") % [str(int(r.size.x)), str(int(r.size.y))]])
+		lines.append(["star", tr("Deeds"), str(Materials.deeds_for(id))])
+	lines.append(["coin", tr("Buy for"), Money.t("%d銭") % int(e.get("price", 0))])
+	if not String(e.get("note", "")).is_empty():
+		lines.append(["star", String(e.note), ""])
+	var card := InfoCard.new()
+	card.icon_id = String(e.get("icon", "build"))
+	card.title_text = String(e.get("name", ""))
+	card.lines = lines
+	add_child(card)
 
 
 ## D451: a farm building's details (a factory or a pen): what it is, what it makes or what its animals give, its step.

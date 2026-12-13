@@ -1524,6 +1524,9 @@ msgstr "装饰套组"
 msgid "Decorations"
 msgstr "装饰"
 
+msgid "Deeds"
+msgstr "地契"
+
 msgid "Deep water"
 msgstr "深水"
 
@@ -3735,6 +3738,9 @@ msgstr "关东煮摊"
 msgid "Oden, the bathhouse and the izakaya are busier."
 msgstr "关东煮、澡堂和居酒屋更热闹。"
 
+msgid "Of each good, by level"
+msgstr "每种商品上限（按等级）"
+
 msgid "Off"
 msgstr "关"
 
@@ -4407,6 +4413,9 @@ msgstr "右键或按 Esc 放下手中物品。"
 msgid "Right-click to put it away"
 msgstr "右键收起"
 
+msgid "Right-click: its details"
+msgstr "右键：详情"
+
 msgid "Riku"
 msgstr "陆"
 
@@ -4598,6 +4607,9 @@ msgstr "摊位店员"
 
 msgid "Selling"
 msgstr "销售中"
+
+msgid "Sells"
+msgstr "出售"
 
 msgid "Sells for"
 msgstr "售价"

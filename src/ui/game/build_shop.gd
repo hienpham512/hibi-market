@@ -26,7 +26,7 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 			var entry: Dictionary = e
 			win.card(String(e.icon), String(e.name), "×%d" % maxi(0, have), true, func() -> void:
 				win.close()
-				on_pick.call(entry))
+				on_pick.call(entry), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
 		if not any:
 			win.note(GameLanguage.t("Nothing to place yet: buy things in the sections below Owned."))]]
 	for s: Array in sections:
@@ -60,7 +60,7 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 					on_bought.call(entry, qty)
 				play.hud.toast(GameLanguage.t("Bought: it waits in Owned."))
 				if is_instance_valid(win):
-					win.show_tab(win.tab)))
+					win.show_tab(win.tab)), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
 
 
 ## The shop outside build mode (polish-03 #10: "clicking an item in a shop only buys it into inventory; it never

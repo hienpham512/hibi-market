@@ -6035,3 +6035,10 @@ change the order or add goods on their own: keep the player's list (a good taken
 stall's seller stocks only the goods on its list, and a good only once it has sold out (up to the list's quantity);
 D411's extras (goods off the list put in free places) are gone, which put a removed good straight back. A restock puts
 the good back in the list's order (MarketRules._in_setup_order). Stalls never set up keep the old filling. 411 pass.
+
+## D454 — Details everywhere in the market's stores (13 Dec 2026)
+The owner: "same in the market store: everything needs a details button". A stall's window: the goods in Sales,
+Setup (its picture) and Ingredients open their details on a click; the storehouse's goods to put out open theirs on a
+right-click (a click still puts them out); each seller in Staff has Details (their window). Build mode's Place…:
+every card (Owned and the shop's sections) has its "i": a piece's details, a town building's (what it sells, its
+limit of each good by level, residents, atmosphere, level), a plot's (size, deeds, price).

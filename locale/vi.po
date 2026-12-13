@@ -1524,6 +1524,9 @@ msgstr "Bộ trang trí"
 msgid "Decorations"
 msgstr "Đồ trang trí"
 
+msgid "Deeds"
+msgstr "Giấy tờ đất"
+
 msgid "Deep water"
 msgstr "Nước sâu"
 
@@ -3735,6 +3738,9 @@ msgstr "Sạp oden"
 msgid "Oden, the bathhouse and the izakaya are busier."
 msgstr "Quán oden, nhà tắm và izakaya đông khách hơn."
 
+msgid "Of each good, by level"
+msgstr "Mỗi món, theo cấp"
+
 msgid "Off"
 msgstr "Tắt"
 
@@ -4407,6 +4413,9 @@ msgstr "Chuột phải hoặc Esc để bỏ đồ trên tay."
 msgid "Right-click to put it away"
 msgstr "Chuột phải để cất đi"
 
+msgid "Right-click: its details"
+msgstr "Nhấp chuột phải: chi tiết"
+
 msgid "Riku"
 msgstr "Riku"
 
@@ -4598,6 +4607,9 @@ msgstr "Người bán ở sạp"
 
 msgid "Selling"
 msgstr "Đang bán"
+
+msgid "Sells"
+msgstr "Bán"
 
 msgid "Sells for"
 msgstr "Bán được"

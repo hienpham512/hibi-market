@@ -1524,6 +1524,9 @@ msgstr "Conjuntos de decoración"
 msgid "Decorations"
 msgstr "Decoraciones"
 
+msgid "Deeds"
+msgstr "Escrituras"
+
 msgid "Deep water"
 msgstr "Agua profunda"
 
@@ -3735,6 +3738,9 @@ msgstr "Puesto de oden"
 msgid "Oden, the bathhouse and the izakaya are busier."
 msgstr "El oden, el baño y la izakaya tienen más gente."
 
+msgid "Of each good, by level"
+msgstr "De cada producto, por nivel"
+
 msgid "Off"
 msgstr "No"
 
@@ -4407,6 +4413,9 @@ msgstr "Clic derecho o Esc para vaciar la mano."
 msgid "Right-click to put it away"
 msgstr "Clic derecho para guardarlo"
 
+msgid "Right-click: its details"
+msgstr "Clic derecho: detalles"
+
 msgid "Riku"
 msgstr "Riku"
 
@@ -4598,6 +4607,9 @@ msgstr "Vendedores en puestos"
 
 msgid "Selling"
 msgstr "Vendiendo"
+
+msgid "Sells"
+msgstr "Vende"
 
 msgid "Sells for"
 msgstr "Se vende por"

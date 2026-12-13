@@ -1524,6 +1524,9 @@ msgstr "장식 세트"
 msgid "Decorations"
 msgstr "장식"
 
+msgid "Deeds"
+msgstr "권리증"
+
 msgid "Deep water"
 msgstr "깊은 물"
 
@@ -3735,6 +3738,9 @@ msgstr "오뎅 노점"
 msgid "Oden, the bathhouse and the izakaya are busier."
 msgstr "오뎅, 목욕탕, 이자카야가 더 붐벼요."
 
+msgid "Of each good, by level"
+msgstr "품목별 최대 (레벨별)"
+
 msgid "Off"
 msgstr "끔"
 
@@ -4407,6 +4413,9 @@ msgstr "우클릭이나 Esc로 손을 비워요."
 msgid "Right-click to put it away"
 msgstr "우클릭으로 내려놓기"
 
+msgid "Right-click: its details"
+msgstr "우클릭: 자세히"
+
 msgid "Riku"
 msgstr "리쿠"
 
@@ -4598,6 +4607,9 @@ msgstr "노점 판매원"
 
 msgid "Selling"
 msgstr "판매 중"
+
+msgid "Sells"
+msgstr "판매"
 
 msgid "Sells for"
 msgstr "판매가"

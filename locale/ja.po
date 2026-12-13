@@ -1524,6 +1524,9 @@ msgstr "飾りのセット"
 msgid "Decorations"
 msgstr "飾り"
 
+msgid "Deeds"
+msgstr "権利書"
+
 msgid "Deep water"
 msgstr "深い水"
 
@@ -3735,6 +3738,9 @@ msgstr "おでん屋台"
 msgid "Oden, the bathhouse and the izakaya are busier."
 msgstr "おでん、銭湯、居酒屋がにぎわいます。"
 
+msgid "Of each good, by level"
+msgstr "各品の上限（レベル別）"
+
 msgid "Off"
 msgstr "オフ"
 
@@ -4407,6 +4413,9 @@ msgstr "右クリックかEscで手を空にします。"
 msgid "Right-click to put it away"
 msgstr "右クリックでしまう"
 
+msgid "Right-click: its details"
+msgstr "右クリック：くわしく"
+
 msgid "Riku"
 msgstr "陸"
 
@@ -4598,6 +4607,9 @@ msgstr "屋台の売り子"
 
 msgid "Selling"
 msgstr "販売中"
+
+msgid "Sells"
+msgstr "売るもの"
 
 msgid "Sells for"
 msgstr "売値"

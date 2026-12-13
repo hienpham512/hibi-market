@@ -1524,6 +1524,9 @@ msgstr "Наборы украшений"
 msgid "Decorations"
 msgstr "Украшения"
 
+msgid "Deeds"
+msgstr "Грамоты"
+
 msgid "Deep water"
 msgstr "Глубокая вода"
 
@@ -3735,6 +3738,9 @@ msgstr "Прилавок одэн"
 msgid "Oden, the bathhouse and the izakaya are busier."
 msgstr "В оден, бане и идзакае больше народу."
 
+msgid "Of each good, by level"
+msgstr "Каждого товара, по уровням"
+
 msgid "Off"
 msgstr "Выкл."
 
@@ -4407,6 +4413,9 @@ msgstr "Правый щелчок или Esc — освободить руку."
 msgid "Right-click to put it away"
 msgstr "Правый клик — убрать"
 
+msgid "Right-click: its details"
+msgstr "Правый клик: подробности"
+
 msgid "Riku"
 msgstr "Рику"
 
@@ -4598,6 +4607,9 @@ msgstr "Продавцы в лавках"
 
 msgid "Selling"
 msgstr "Торгует"
+
+msgid "Sells"
+msgstr "Продаёт"
 
 msgid "Sells for"
 msgstr "Продаётся за"
