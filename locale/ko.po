@@ -543,6 +543,9 @@ msgstr "모든 땅이 당신 거예요."
 msgid "All the waters"
 msgstr "모든 물가"
 
+msgid "Allow rushing with coins"
+msgstr "코인으로 서두르기 허용"
+
 msgid "Already at its highest level."
 msgstr "이미 최고 레벨이에요."
 
@@ -5886,6 +5889,9 @@ msgstr "마을 레벨이 오르면 열려요."
 msgid "Unlocks at level %d"
 msgstr "레벨 %d에 열려요"
 
+msgid "Up to"
+msgstr "최대"
+
 msgid "Upgrade"
 msgstr "업그레이드"
 
@@ -6038,6 +6044,9 @@ msgstr "산 물건은 창고에 있어요: 건설(배치…)로 배치하세요.
 
 msgid "Wheat"
 msgstr "밀"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 가공품, 동물, 나무)을 서두르게 해요. 하루에 이 금액을 넘지 않아요."
 
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"
@@ -6386,6 +6395,9 @@ msgstr "차"
 
 msgid "the end of the branch"
 msgstr "계열의 끝"
+
+msgid "today %d"
+msgstr "오늘 %d"
 
 msgid "tofu"
 msgstr "두부"

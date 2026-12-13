@@ -6400,3 +6400,12 @@ what they sell; make it clear on the card". Each building card in build mode's s
 left corner (Stall, Store, Restaurant, Service, Home) and a small line under its name: "Sells: daikon, cabbage…",
 "Cooks: oden", "Home for 2 residents", "Draws visitors to the market" (BuildShop.kind_info); the tooltip says both.
 Shot win_build_shop.png.
+
+## D499 — Trees can be rushed; the order keeper may rush (13 Dec 2026)
+The owner: "the order keeper has an option, allow rush: he may use money to rush the goods; everything on the farm can
+be rushed, even trees". A tree's next fruit (orchard and free trees) is a rush kind ("tree"): its bubble shows the
+Rush buttons while it grows. The order keeper's Details have "Allow rushing with coins" (off at first) and a day's
+limit (− / +, 100 a step, 500 to start; today's spending shown): each of his turns he may rush one thing an order
+waits on (a crop growing, a workshop's batch, an animal's good, a tree's fruit), coins only; the rules refuse unless
+allowed (not_allowed) and keep him within the limit (rush_cap). The limit's starting value is a guess: the owner's to
+tune. Test test_keeper_rush.gd.

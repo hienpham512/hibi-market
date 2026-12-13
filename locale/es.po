@@ -543,6 +543,9 @@ msgstr "Todo el terreno es tuyo."
 msgid "All the waters"
 msgstr "Todas las aguas"
 
+msgid "Allow rushing with coins"
+msgstr "Permitir acelerar con monedas"
+
 msgid "Already at its highest level."
 msgstr "Ya está al nivel máximo."
 
@@ -5886,6 +5889,9 @@ msgstr "Se desbloquea con un nivel de pueblo más alto."
 msgid "Unlocks at level %d"
 msgstr "Se desbloquea en el nivel %d"
 
+msgid "Up to"
+msgstr "Hasta"
+
 msgid "Upgrade"
 msgstr "Mejorar"
 
@@ -6038,6 +6044,9 @@ msgstr "Lo que compras espera en tu almacén: colócalo con Construir (Colocar�
 
 msgid "Wheat"
 msgstr "Trigo"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "Si se permite, el encargado de pedidos acelera lo que espera un pedido (cultivo, tanda, animal, árbol), nunca más que esto al día."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Cuando el puente está abierto (viajeros)"
@@ -6386,6 +6395,9 @@ msgstr "tés"
 
 msgid "the end of the branch"
 msgstr "el final de la rama"
+
+msgid "today %d"
+msgstr "hoy %d"
 
 msgid "tofu"
 msgstr "tofu"

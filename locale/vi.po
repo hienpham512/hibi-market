@@ -543,6 +543,9 @@ msgstr "Toàn bộ đất đã là của bạn."
 msgid "All the waters"
 msgstr "Mọi vùng nước"
 
+msgid "Allow rushing with coins"
+msgstr "Cho phép tăng tốc bằng xu"
+
 msgid "Already at its highest level."
 msgstr "Đã ở cấp cao nhất."
 
@@ -5886,6 +5889,9 @@ msgstr "Mở khi thị trấn lên cấp cao hơn."
 msgid "Unlocks at level %d"
 msgstr "Mở khóa ở cấp %d"
 
+msgid "Up to"
+msgstr "Tối đa"
+
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
@@ -6038,6 +6044,9 @@ msgstr "Đồ bạn mua chờ trong kho: đặt chúng bằng Xây dựng (Đặ
 
 msgid "Wheat"
 msgstr "Lúa mì"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "Khi được phép, người lo đơn hàng sẽ tăng tốc thứ mà đơn đang chờ (cây trồng, mẻ hàng, vật nuôi, cây ăn quả), không quá số này mỗi ngày."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
@@ -6386,6 +6395,9 @@ msgstr "trà"
 
 msgid "the end of the branch"
 msgstr "cuối nhánh"
+
+msgid "today %d"
+msgstr "hôm nay %d"
 
 msgid "tofu"
 msgstr "đậu phụ"

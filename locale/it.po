@@ -543,6 +543,9 @@ msgstr "Tutta la terra è tua."
 msgid "All the waters"
 msgstr "Tutte le acque"
 
+msgid "Allow rushing with coins"
+msgstr "Permetti di accelerare con monete"
+
 msgid "Already at its highest level."
 msgstr "È già al livello massimo."
 
@@ -5886,6 +5889,9 @@ msgstr "Si sblocca a un livello della città più alto."
 msgid "Unlocks at level %d"
 msgstr "Si sblocca al livello %d"
 
+msgid "Up to"
+msgstr "Fino a"
+
 msgid "Upgrade"
 msgstr "Migliora"
 
@@ -6038,6 +6044,9 @@ msgstr "Ciò che compri aspetta in magazzino: posizionalo con Costruisci (Posizi
 
 msgid "Wheat"
 msgstr "Grano"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "Se permesso, il responsabile ordini accelera ciò che un ordine aspetta (raccolto, lotto, animale, albero), mai più di questo al giorno."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Quando il ponte è aperto (viaggiatori)"
@@ -6386,6 +6395,9 @@ msgstr "tè"
 
 msgid "the end of the branch"
 msgstr "la fine del ramo"
+
+msgid "today %d"
+msgstr "oggi %d"
 
 msgid "tofu"
 msgstr "tofu"

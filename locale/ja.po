@@ -543,6 +543,9 @@ msgstr "土地はすべてあなたのものです。"
 msgid "All the waters"
 msgstr "すべての水辺"
 
+msgid "Allow rushing with coins"
+msgstr "お金で急がせてよい"
+
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
 
@@ -5886,6 +5889,9 @@ msgstr "町のレベルが上がると解放されます。"
 msgid "Unlocks at level %d"
 msgstr "レベル%dで解放"
 
+msgid "Up to"
+msgstr "上限"
+
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -6038,6 +6044,9 @@ msgstr "買ったものは倉庫に入ります：建築（置く…）で置き
 
 msgid "Wheat"
 msgstr "小麦"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "許可すると、注文番は注文が待っているもの（作物、加工品、動物、木）を急がせます。1日にこれ以上は使いません。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
@@ -6386,6 +6395,9 @@ msgstr "お茶"
 
 msgid "the end of the branch"
 msgstr "系統の終わり"
+
+msgid "today %d"
+msgstr "今日 %d"
 
 msgid "tofu"
 msgstr "豆腐"

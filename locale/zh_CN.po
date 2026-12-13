@@ -543,6 +543,9 @@ msgstr "所有土地都是你的了。"
 msgid "All the waters"
 msgstr "所有水域"
 
+msgid "Allow rushing with coins"
+msgstr "允许用金币加速"
+
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
 
@@ -5886,6 +5889,9 @@ msgstr "小镇等级更高时解锁。"
 msgid "Unlocks at level %d"
 msgstr "等级 %d 解锁"
 
+msgid "Up to"
+msgstr "最多"
+
 msgid "Upgrade"
 msgstr "升级"
 
@@ -6038,6 +6044,9 @@ msgstr "买的东西放在仓库：用建造（摆放…）来摆放。"
 
 msgid "Wheat"
 msgstr "小麦"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "允许后，订单管家会为订单等待的东西（作物、加工品、动物、树）加速，每天不超过此数。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
@@ -6386,6 +6395,9 @@ msgstr "茶"
 
 msgid "the end of the branch"
 msgstr "分支的尽头"
+
+msgid "today %d"
+msgstr "今天 %d"
 
 msgid "tofu"
 msgstr "豆腐"

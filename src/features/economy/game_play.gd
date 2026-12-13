@@ -6040,6 +6040,7 @@ func open_orchard(p: PlaceBase, index: int) -> void:
 			var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
 			var total: float = float(t.regrow_seconds if picked else t.first_seconds)
 			b.progress(g, _time(int(ceil((1.0 - g) * total))))
+			_rush_actions(b, "tree", key)  # (D499: trees can be rushed too)
 		else:
 			b.action("sickle", tr("Pick the fruit"), func() -> void:
 				hold("sickle")
@@ -6112,7 +6113,9 @@ func open_free_tree(p: PlaceBase, key: String) -> void:
 		var g: float = MarketRules.fruit_progress(game, key)
 		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
 		var total: float = float(t.regrow_seconds if picked else t.first_seconds)
-		b.progress(g, _time(int(ceil((1.0 - g) * total)))))
+		b.progress(g, _time(int(ceil((1.0 - g) * total))))
+		if g < 1.0:
+			_rush_actions(b, "tree", key))  # (D499: trees can be rushed too)
 
 
 ## Polish-03 #18: a plant's care given (after the rule said yes): a little sparkle, and it grows fruit again.
@@ -7032,6 +7035,8 @@ func _order_work(who: String, farm: FarmBase) -> void:
 	var need: Dictionary = MarketRules.keeper_needs(game)
 	if need.is_empty():
 		return
+	if bool((game.staff.get(who, {}) as Dictionary).get("rush", false)) and await _keeper_rush(who, need):
+		return  # (D499: one rush a turn, for what an order waits on)
 	var grow: Dictionary = {}
 	for depth: int in 3:  # (a good's ingredients, and theirs: three steps down at most)
 		var next: Dictionary = {}
@@ -7397,6 +7402,36 @@ func open_helper_info(who: String) -> void:
 	open_window(w)
 
 
+## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
+## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
+func _keeper_rush(who: String, need: Dictionary) -> bool:
+	var tries: Array = []  # [kind, key]
+	for key: Variant in game.fields:
+		if need.has(String((game.fields[key] as Dictionary).get("crop", ""))):
+			tries.append(["field", String(key)])
+	for ws: Variant in game.crafting:
+		var rc: RecipeData = game.recipes.get(StringName(String((game.crafting[ws] as Dictionary).get("recipe", "")))) as RecipeData
+		if rc != null and need.has(String(rc.output)):
+			tries.append(["craft", String(ws)])
+	for pen: String in MarketRules.ANIMALS.keys():
+		if need.has(String(MarketRules.ANIMALS[pen].product)):
+			for i: int in MarketRules.pen(game, pen).size():
+				tries.append(["animal", "%s:%d" % [pen, i]])
+	for plot: Variant in game.orchard:
+		var tt: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
+		if tt != null and need.has(String(tt.fruit)):
+			tries.append(["tree", String(plot)])
+	for t: Array in tries:
+		if MarketRules.rush_left(game, String(t[0]), String(t[1])) <= 0:
+			continue
+		var r: BackendResult = await _staff_ask(&"rush", {"kind": String(t[0]), "key": String(t[1]), "pay": "coins"}, who)
+		if r.accepted:
+			return true
+		if r.error == &"rush_cap" or r.error == &"not_allowed" or r.error == &"not_enough_coins":
+			return false
+	return false
+
+
 func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	var d: StaffData = game.staff_type(String(who))
 	var s: Dictionary = game.staff.get(who, {})
@@ -7435,6 +7470,36 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	col.add_child(name_row)
 	col.add_child(_plain("%s  ·  %s  ·  %s" % [tr(d.display_name), tr("Level %d") % int(s.get("level", 1)), _job_name(String(s.get("job", "")))], 10, Color("ffd27a")))
 	w.row(head)
+	if String(s.get("job", "")) == "orders":  # (D499: may the order keeper rush, and up to how much a day)
+		var rush_row := HBoxContainer.new()
+		rush_row.add_theme_constant_override(&"separation", 10)
+		var on: bool = bool(s.get("rush", false))
+		var cap: int = int(s.get("rush_cap", MarketRules.KEEPER_RUSH_CAP))
+		var allow := CheckButton.new()
+		allow.text = tr("Allow rushing with coins")
+		allow.button_pressed = on
+		allow.focus_mode = Control.FOCUS_NONE
+		allow.toggled.connect(func(v: bool) -> void:
+			await ask(&"set_keeper_rush", {"who": who, "on": v, "cap": cap})
+			_refresh_window())
+		rush_row.add_child(allow)
+		rush_row.add_child(_plain(tr("Up to"), 10, Color(UiPanel.TEXT, 0.7)))
+		for step: int in [-100, 100]:
+			var sb: Button = UiStyle.button("−" if step < 0 else "+", 12)
+			sb.custom_minimum_size = Vector2(30, 28)
+			sb.focus_mode = Control.FOCUS_NONE
+			sb.disabled = not on
+			var k: int = step
+			sb.pressed.connect(func() -> void:
+				await ask(&"set_keeper_rush", {"who": who, "on": on, "cap": cap + k})
+				_refresh_window())
+			rush_row.add_child(sb)
+			if step < 0:
+				rush_row.add_child(Icons.amount("coin", Money.t(tr("%d銭 a day")) % cap, 20.0, UiPanel.TEXT if on else Color(UiPanel.TEXT, 0.5)))
+		var spent: int = int(s.get("rush_spent", 0)) if int(s.get("rush_day", -1)) == int(game.today.get("day", 0)) else 0
+		rush_row.add_child(_plain(tr("today %d") % spent, 10, Color(UiPanel.TEXT, 0.6)))
+		w.row(rush_row)
+		w.note(tr("When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."))
 	var actions := HBoxContainer.new()  # (D423: their job, their settings, letting them go: all here)
 	actions.add_theme_constant_override(&"separation", 10)
 	if d.fixed_job.is_empty():

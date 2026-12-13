@@ -543,6 +543,9 @@ msgstr "Вся земля ваша."
 msgid "All the waters"
 msgstr "Все воды"
 
+msgid "Allow rushing with coins"
+msgstr "Разрешить ускорять за монеты"
+
 msgid "Already at its highest level."
 msgstr "Уже максимальный уровень."
 
@@ -5886,6 +5889,9 @@ msgstr "Откроется на более высоком уровне горо�
 msgid "Unlocks at level %d"
 msgstr "Открывается на уровне %d"
 
+msgid "Up to"
+msgstr "До"
+
 msgid "Upgrade"
 msgstr "Улучшить"
 
@@ -6038,6 +6044,9 @@ msgstr "Покупки ждут на складе: ставьте их чере�
 
 msgid "Wheat"
 msgstr "Пшеница"
+
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
+msgstr "Если разрешено, хранитель заказов ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), не больше этой суммы в день."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
@@ -6386,6 +6395,9 @@ msgstr "чаи"
 
 msgid "the end of the branch"
 msgstr "конец ветки"
+
+msgid "today %d"
+msgstr "сегодня %d"
 
 msgid "tofu"
 msgstr "тофу"

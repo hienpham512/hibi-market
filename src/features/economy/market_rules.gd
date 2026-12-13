@@ -137,6 +137,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"rename_place", Callable(self, "_rename_place"))  # (D468)
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
+	backend.register(&"set_keeper_rush", Callable(self, "_set_keeper_rush"))  # (D499)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
@@ -1885,6 +1886,17 @@ static func rush_left(state: GameState, kind: String, key: String) -> int:
 			if i < 0 or i >= list.size() or int(list[i]) == 0:
 				return 0
 			return maxi(0, int(list[i]) - state.now())
+		"tree":  # (D499, the owner: "everything on the farm can be rushed, even trees": its next fruit)
+			var g: float = fruit_progress(state, key)
+			if g < 0.0 or g >= 1.0 or (state.orchard[key] as Dictionary).has("care"):
+				return 0
+			var o: Dictionary = state.orchard[key]
+			var t: TreeData = state.tree_types.get(StringName(o.tree)) as TreeData
+			if t == null:
+				return 0
+			var picked: bool = int(o.get("picked_at", 0)) > 0
+			var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked else t.first_seconds) / (1.0 + skill_bonus(state, "fruit_speed"))
+			return maxi(1, int(ceil((1.0 - g) * need)))
 		"job":  # (polish-04 #19: any making place of a factory: "<workshop>#<place>")
 			var jobs: Array = _jobs(state, key.get_slice("#", 0))
 			var j: int = int(key.get_slice("#", 1))
@@ -1911,6 +1923,18 @@ func _rush(r: BackendRequest) -> BackendResult:
 	if left <= 0:
 		return _no(&"not_ready")
 	var price: Vector2i = rush_price(game, kind, key)
+	var by := String(r.payload.get("by", ""))
+	if not by.is_empty():  # (D499: the order keeper, allowed to, with coins, up to his day's limit)
+		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", false)) or pay != "coins":
+			return _no(&"not_allowed")
+		var s: Dictionary = game.staff[by]
+		var day: int = int(game.today.get("day", 0))
+		if int(s.get("rush_day", -1)) != day:
+			s["rush_day"] = day
+			s["rush_spent"] = 0
+		if int(s.rush_spent) + price.x > int(s.get("rush_cap", KEEPER_RUSH_CAP)):
+			return _no(&"rush_cap")
+		s["rush_spent"] = int(s.rush_spent) + price.x
 	if pay == "kokorozuke":
 		if game.kokorozuke < price.y:
 			return _no(&"not_enough_fox")
@@ -1928,6 +1952,12 @@ func _rush(r: BackendRequest) -> BackendResult:
 		"animal":
 			var list: Array = pen(game, key.get_slice(":", 0))
 			list[int(key.get_slice(":", 1))] = game.now()
+		"tree":  # (D499: its fruit ripe now)
+			var o: Dictionary = game.orchard[key]
+			if int(o.get("picked_at", 0)) > 0:
+				o["picked_at"] = int(o.picked_at) - left - 1
+			else:
+				o["planted_at"] = int(o.planted_at) - left - 1
 		"job":
 			var ws: String = key.get_slice("#", 0)
 			var all: Array = _jobs(game, ws)
@@ -2066,6 +2096,23 @@ func _learn_skill(r: BackendRequest) -> BackendResult:
 	game.skills.append(String(s.id))
 	game.record(&"skill")
 	game.notify()
+	return _ok()
+
+
+## D499 (the owner: "the order keeper has an option, allow rush: he may use money to rush the goods"): off at first;
+## when on, he rushes what an order is waiting on, with coins, up to this much a game day (the player's to change).
+const KEEPER_RUSH_CAP: int = 500
+const KEEPER_RUSH_CAP_MAX: int = 10000
+
+
+##   set_keeper_rush {who, on, cap}
+func _set_keeper_rush(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if not game.staff.has(who) or String(game.staff[who].job) != "orders":
+		return _no(&"bad_request")
+	var s: Dictionary = game.staff[who]
+	s["rush"] = bool(r.payload.get("on", false))
+	s["rush_cap"] = clampi(int(r.payload.get("cap", s.get("rush_cap", KEEPER_RUSH_CAP))), 0, KEEPER_RUSH_CAP_MAX)
 	return _ok()
 
 
