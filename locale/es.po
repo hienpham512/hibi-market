@@ -4410,6 +4410,9 @@ msgstr "Pabellón de descanso"
 msgid "Restaurants"
 msgstr "Restaurantes"
 
+msgid "Resting"
+msgstr "Descansando"
+
 msgid "Resting · %s"
 msgstr "Descansando · %s"
 

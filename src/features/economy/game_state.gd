@@ -231,7 +231,9 @@ static func xp_for(at_level: int) -> int:
 ## D423: the plate over a working helper's head: their name (the player's, or the type's), the Common plate's look.
 static func staff_plate(game_state: GameState, who: String, height: float) -> RarityPlate:
 	var common := load("res://data/rarity/common.tres") as RarityTier
-	var plate: RarityPlate = RarityPlate.make(common, game_state.staff_name(who), height)
+	# (D475, the owner: "the level on top of the helper": their name and level)
+	var level: int = int((game_state.staff.get(who, {}) as Dictionary).get("level", 1))
+	var plate: RarityPlate = RarityPlate.make(common, "%s · Lv%d" % [game_state.staff_name(who), level], height)
 	if plate != null:
 		plate.name = "RarityPlate"
 	return plate

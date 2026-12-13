@@ -4410,6 +4410,9 @@ msgstr "Đình nghỉ chân"
 msgid "Restaurants"
 msgstr "Quán ăn"
 
+msgid "Resting"
+msgstr "Đang nghỉ"
+
 msgid "Resting · %s"
 msgstr "Đang nghỉ · %s"
 

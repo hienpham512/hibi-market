@@ -4410,6 +4410,9 @@ msgstr "Беседка для отдыха"
 msgid "Restaurants"
 msgstr "Рестораны"
 
+msgid "Resting"
+msgstr "Отдыхает"
+
 msgid "Resting · %s"
 msgstr "Отдыхает · %s"
 

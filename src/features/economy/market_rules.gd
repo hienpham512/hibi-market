@@ -135,6 +135,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"rename_staff", Callable(self, "_rename_staff"))  # (D423)
 	backend.register(&"fit_shelves", Callable(self, "_fit_shelves"))  # (D468)
 	backend.register(&"rename_place", Callable(self, "_rename_place"))  # (D468)
+	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
@@ -2539,6 +2540,45 @@ func _rename_staff(r: BackendRequest) -> BackendResult:
 		game.staff[who]["name"] = name_text
 	var out := _ok()
 	out.data = {"name": game.staff_name(who)}
+	return out
+
+
+## D476 (the owner: "after 2 hours of work (game time) a helper takes 30 minutes' rest (30 s); while resting, a status
+## and a countdown over them"): a game hour is a real minute, so 120 s of work, then 30 s of rest. Timestamps (rule 5):
+## a helper's "work_from" (when this stretch of work began) and "rest_until".
+const WORK_SECONDS: int = 120
+const REST_SECONDS: int = 30
+
+
+## How long a helper still rests (seconds; 0: at work).
+static func resting_left(state: GameState, who: String) -> int:
+	var s: Dictionary = state.staff.get(who, {})
+	return maxi(0, int(s.get("rest_until", 0)) - state.now())
+
+
+## staff_rest {who: [ids]}: the helpers at work start their stretch, or go to rest when it is long enough; those whose
+## rest is over start a new stretch. data: {resting: [ids]}.
+func _staff_rest(r: BackendRequest) -> BackendResult:
+	var now: int = game.now()
+	var resting: Array = []
+	for who: Variant in r.payload.get("who", []):
+		if not game.staff.has(String(who)):
+			continue
+		var s: Dictionary = game.staff[String(who)]
+		var until: int = int(s.get("rest_until", 0))
+		if until > now:
+			resting.append(String(who))
+			continue
+		var from: int = int(s.get("work_from", 0))
+		if from <= 0 or from > now:  # (a first stretch; a rest's end is set as the next stretch's start)
+			from = now
+			s["work_from"] = now
+		if now - from >= WORK_SECONDS:
+			s["rest_until"] = now + REST_SECONDS
+			s["work_from"] = now + REST_SECONDS
+			resting.append(String(who))
+	var out := _ok()
+	out.data = {"resting": resting}
 	return out
 
 

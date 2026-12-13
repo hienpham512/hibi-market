@@ -4410,6 +4410,9 @@ msgstr "Rastpavillon"
 msgid "Restaurants"
 msgstr "Restaurants"
 
+msgid "Resting"
+msgstr "Pause"
+
 msgid "Resting · %s"
 msgstr "Ruht · %s"
 

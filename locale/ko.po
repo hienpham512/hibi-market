@@ -4410,6 +4410,9 @@ msgstr "쉼터 정자"
 msgid "Restaurants"
 msgstr "식당"
 
+msgid "Resting"
+msgstr "휴식 중"
+
 msgid "Resting · %s"
 msgstr "쉬는 중 · %s"
 

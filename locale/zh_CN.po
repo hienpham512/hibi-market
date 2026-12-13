@@ -4410,6 +4410,9 @@ msgstr "休息亭"
 msgid "Restaurants"
 msgstr "餐馆"
 
+msgid "Resting"
+msgstr "休息中"
+
 msgid "Resting · %s"
 msgstr "休息中 · %s"
 

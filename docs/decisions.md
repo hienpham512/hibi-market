@@ -6240,3 +6240,14 @@ only told for places without a seller.
 ## D474 — The chapter card's title never runs under its "?" (13 Dec 2026)
 The owner's screenshot ("Chapter 8 · The Great Lantern Festival" under the hint button): the title and the "?" sit in
 a row; the title wraps onto a second line when long.
+
+## D475 — The helpers' level over their heads (13 Dec 2026)
+The owner: "should have the level on top of the helper". Every working helper's plate reads "Name · Lv5"
+(GameState.staff_plate), redrawn when they level up.
+
+## D476 — Farm helpers rest (13 Dec 2026)
+The owner: "after 2 hours of work (game time) a helper takes a 30-minute rest (30 s); while resting, a status and a
+countdown over them". A game hour is a real minute: after MarketRules.WORK_SECONDS (120) of work a farm helper rests
+REST_SECONDS (30), then starts a new stretch (timestamps "work_from" / "rest_until" in their staff entry, the
+staff_rest request each helpers' round). Resting helpers take no work; over them "Resting · 0:24" counts down (a
+Label3D above their plate). Sellers, order takers and keepers at the market don't rest. Test test_staff_rest.gd.

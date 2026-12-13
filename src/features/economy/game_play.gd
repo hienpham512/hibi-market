@@ -4227,6 +4227,10 @@ func _process(delta: float) -> void:
 	if _helper_tick <= 0.0:
 		_helper_tick = STAFF_ROUND / HELPER_PACE
 		_helpers_round()
+	_rest_tags_in -= delta
+	if _rest_tags_in <= 0.0:
+		_rest_tags_in = 0.25
+		_show_rest_tags()
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = STAFF_ROUND
@@ -6420,6 +6424,41 @@ const HELPER_WALK_MAX: float = 40.0
 
 
 var _helpers_round_n: int = 0
+var _rest_tags_in: float = 0.0
+
+
+## D476: over a resting farm helper, "Resting" and the time left (under it nothing while they work).
+func _show_rest_tags() -> void:
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	if farm == null or farm.life == null:
+		return
+	for who: Variant in farm.life.helpers:
+		var c := farm.life.helpers[who] as Node3D
+		if not is_instance_valid(c):
+			continue
+		var left: int = MarketRules.resting_left(game, String(who))
+		var tag := c.get_node_or_null(^"RestTag") as Label3D
+		if left <= 0:
+			if tag != null:
+				tag.visible = false
+			continue
+		if tag == null:
+			tag = Label3D.new()
+			tag.name = "RestTag"
+			tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			tag.no_depth_test = true
+			tag.fixed_size = true
+			tag.pixel_size = 0.0011
+			tag.font = UiStyle.TITLE_FONT
+			tag.font_size = 30
+			tag.outline_size = 10
+			tag.modulate = Color("ffe2b0")
+			tag.outline_modulate = Color(0.08, 0.06, 0.12, 0.9)
+			var plate := c.get_node_or_null(^"RarityPlate") as Node3D
+			tag.position = (plate.position if plate != null else Vector3(0, 1.4, 0)) + Vector3(0, 0.32, 0)
+			c.add_child(tag)
+		tag.visible = true
+		tag.text = "%s · %d:%02d" % [tr("Resting"), left / 60, left % 60]
 
 
 ## D402: the farm helpers' round, HELPER_PACE times as often as the staff's: each helper not busy starts a turn
@@ -6433,7 +6472,16 @@ func _helpers_round() -> void:
 		return
 	_helpers_round_n += 1
 	var farm := places.places.get(&"farm") as FarmBase
+	var crew: Array = []  # (D476: the farm helpers: their work and rest)
 	for who: Variant in game.staff.keys():
+		var job0 := String(game.staff[who].job)
+		if FarmLife.farm_job(job0) or job0 == "gather" or job0 == "errands":
+			crew.append(String(who))
+	if not crew.is_empty():
+		ask(&"staff_rest", {"who": crew})
+	for who: Variant in game.staff.keys():
+		if MarketRules.resting_left(game, String(who)) > 0:  # (D476: resting: no work this round)
+			continue
 		var d: StaffData = game.staff_type(String(who))
 		if d == null or (d.role == StaffData.Role.TSUKUMOGAMI and _helpers_round_n % 2 == 1):
 			continue
@@ -7357,6 +7405,7 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 			if r.accepted:
 				_sound(&"chime")
 				hud.toast(tr("%s learned a lot: level %d!") % [game.staff_name(who), int(r.data.level)])
+				_refresh_name_plates()  # (D475: the new level over their head)
 				_refresh_window())
 		actions.add_child(up_b)
 	var go_b: Button = UiStyle.button(tr("Let go"), 10)
