@@ -6268,3 +6268,9 @@ can go through, naturally". hero_arched_bridge's arch crown is 2.6 m over the st
 the water at its middle, the steep round rise of a taiko bridge (legs, railings, lamps follow the curve). The old
 bridge's footprint is 1 × 5 cells (was 2 × 5): on the one-cell old road, in line with the ruin gate (a two-cell
 footprint can't centre on a one-cell road; its deck still overhangs the water). Shots bridge_f1.png, bridge_s80.png.
+
+## D480 — Sellers refill a good when one is left (13 Dec 2026)
+The owner: "a good on the store's list goes out of stock and the staff don't know which one to refill; refill when its
+quantity is 1". A good that reached 0 left the shelf (and so the list the seller follows). Now a seller refills a
+good on the list when GamePlay.RESTOCK_AT (1) is left, up to the list's quantity, so it never runs out while the
+storehouse has more.

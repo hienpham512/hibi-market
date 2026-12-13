@@ -938,6 +938,10 @@ func _fill(order: Dictionary) -> void:
 ## Helpers (store level 3 and up) restock the shelves from the storehouse on their own.
 ## Only stores with a hired seller restock themselves (game-flow v3: the player farms and delivers by hand first;
 ## sellers are hired later, phase 5: GameState.sellers). Without one, the storehouse stays the player's.
+## D480 (the owner: "a good on the list goes out of stock and the staff don't know which one to refill: refill when
+## its quantity is 1"): a seller refills a good on the list when one is left, so it never runs out (an empty good
+## left the shelf, and with it the list the seller follows).
+const RESTOCK_AT: int = 1
 var _seller_dry: Dictionary = {}  # store -> true while its seller has nothing left to put out (polish-02 #7)
 
 
@@ -988,8 +992,8 @@ func _helpers_restock() -> void:
 				continue  # (D453, the owner 13 Dec: "the seller keeps the list the player put": nothing off it, ever)
 			if not planned.is_empty() and int(planned.get(id, 0)) <= int(shelf.get(id, 0)):
 				continue  # (sellers restock only what the setup card asks for, up to its quantity: D111)
-			if int(shelf.get(id, 0)) > 0:
-				continue  # (D453: "not every time one sells: only when it is finished")
+			if int(shelf.get(id, 0)) > RESTOCK_AT:
+				continue  # (D453: not every time one sells; D480: when the last one is left, before it is gone)
 			var before: int = int(shelf.get(id, 0))
 			var r: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": key, "item": id,
 				"count": spare, "level": slot.level, "by": sellers[0]}))
