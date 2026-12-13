@@ -3282,6 +3282,9 @@ msgstr "Thấp"
 msgid "Low table"
 msgstr "Bàn thấp"
 
+msgid "Lucky: twice as much!"
+msgstr "May mắn: gấp đôi!"
+
 msgid "Lv %d"
 msgstr "Cấp %d"
 
@@ -3881,6 +3884,9 @@ msgstr "Chưa bày gì"
 
 msgid "Nothing sold this time"
 msgstr "Lần này chưa bán được gì"
+
+msgid "Nothing this time."
+msgstr "Lần này không có gì."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Chưa có gì để đặt: hãy mua ở các mục bên dưới “Đang có”."

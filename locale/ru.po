@@ -3282,6 +3282,9 @@ msgstr "Низкое"
 msgid "Low table"
 msgstr "Низкий столик"
 
+msgid "Lucky: twice as much!"
+msgstr "Удача: вдвое больше!"
+
 msgid "Lv %d"
 msgstr "Ур. %d"
 
@@ -3881,6 +3884,9 @@ msgstr "Ничего не выставлено"
 
 msgid "Nothing sold this time"
 msgstr "В этот раз ничего не продано"
+
+msgid "Nothing this time."
+msgstr "На этот раз ничего."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Пока нечего ставить: купите что-нибудь в разделах под «Есть»."

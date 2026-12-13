@@ -3282,6 +3282,9 @@ msgstr "低"
 msgid "Low table"
 msgstr "矮桌"
 
+msgid "Lucky: twice as much!"
+msgstr "好运：双倍！"
+
 msgid "Lv %d"
 msgstr "Lv %d"
 
@@ -3881,6 +3884,9 @@ msgstr "还没摆东西"
 
 msgid "Nothing sold this time"
 msgstr "这次什么也没卖出"
+
+msgid "Nothing this time."
+msgstr "这次什么也没有。"
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "还没有可放置的东西：在“已拥有”下方的分类里购买吧。"

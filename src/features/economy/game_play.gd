@@ -1182,8 +1182,10 @@ func _update_hover(delta: float) -> void:
 	if target == _hover_node:
 		return
 	_set_glow(_hover_node, false)
+	_tool_hint(p, _hover_node, false)
 	_hover_node = target
 	_set_glow(target, true)
+	_tool_hint(p, target, true)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if target != null else Input.CURSOR_ARROW)
 	hud.world_tip(_hover_words(p, target))
 
@@ -1202,6 +1204,9 @@ func _hover_words(p: PlaceBase, target: Node3D) -> String:
 		var piece: PlacePiece = p.layout.pieces[p.piece_nodes.find(target)]
 		if piece.model != null and piece.model.resource_path.ends_with("farm_farmhouse.glb"):
 			return tr("Farmhouse: look inside")
+	var gather_find: ForestFindData = _find_at(p, target)
+	if gather_find != null:  # (D511: what it is and the tool it takes)
+		return "%s · %s" % [tr(gather_find.display_name), _tool_name(gather_find)]
 	if target is MarketCharacter and p is MarketBase:
 		for who: Variant in (p as MarketBase).present_ids:
 			if (p as MarketBase).present_ids[who] == target:
@@ -6048,10 +6053,21 @@ func _gather(p: PlaceBase, index: int) -> void:
 	if left > 0:
 		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
 		return
+	var find: ForestFindData = MarketRules.forest_find(game, key) if p.place_id in [&"forest", &"mountain"] else null
 	var r: BackendResult = await ask(&"gather", {"spot": key})  # (polish-02 #31: the rules know what stands there)
 	_show_drop(r)  # (D223: a material or tool found)
 	if not r.accepted:
 		return
+	if find != null:  # (D511: the tool at work on it, then it goes; it grows back on its own time)
+		_tool_hint(p, p.piece_nodes[index], false)
+		await _tool_work(p.piece_nodes[index], _tool_icon(find))
+		_vanish(p.piece_nodes[index])
+	if bool(r.data.get("nothing", false)):
+		hud.toast(tr("Nothing this time."))
+		_sound(&"click")
+		return
+	if bool(r.data.get("bonus", false)):
+		hud.toast(tr("Lucky: twice as much!"))
 	var material: String = String(r.data.item)
 	var tier: int = int(r.data.get("tier", 0))
 	if tier >= RarityTier.Tier.RARE:  # (a rare find told, in its tier's name)
@@ -6065,6 +6081,113 @@ func _gather(p: PlaceBase, index: int) -> void:
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
 	p.float_pop(at, material, "+%d" % int(r.data.count))
 	_fly_from(p, at, material, "storehouse", int(r.data.count))
+
+
+# --- D511 (the owner: "hovering shows the tool for that object; a click shows the tool working on it, then it goes
+# small so the player knows it is done") -----------------------------------------------------------------------------
+
+## The find standing at a node of the woods or the mountain (null elsewhere, or while it grows back).
+func _find_at(p: PlaceBase, node: Node3D) -> ForestFindData:
+	if p == null or node == null or not (p.place_id in [&"forest", &"mountain"]) or not p.piece_nodes.has(node):
+		return null
+	var i: int = p.piece_nodes.find(node)
+	if p.layout.pieces[i].kind != PlacePiece.Kind.GATHER:
+		return null
+	var key: String = gather_key(i, p.place_id)
+	return MarketRules.forest_find(game, key) if MarketRules.gather_left(game, key) <= 0 else null
+
+
+## The picture of what a find takes: its tool's, or the food that calms an animal.
+func _tool_icon(find: ForestFindData) -> String:
+	var tool: FarmItemData = game.farm_item_types.get(find.tool) as FarmItemData
+	return String(tool.icon) if tool != null else String(find.tool)
+
+
+func _tool_name(find: ForestFindData) -> String:
+	var tool: FarmItemData = game.farm_item_types.get(find.tool) as FarmItemData
+	if tool != null:
+		return tr(tool.display_name)
+	var food: ItemData = game.items.get(find.tool) as ItemData
+	return tr(food.display_name) if food != null else String(find.tool)
+
+
+## The tool's picture floating over a find while the mouse is on it (on), gone again (off).
+func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	var old: Node = node.get_node_or_null("ToolHint")
+	if old != null:
+		old.queue_free()
+	var find: ForestFindData = _find_at(p, node) if on else null
+	if find == null:
+		return
+	var sp := Sprite3D.new()
+	sp.name = "ToolHint"
+	sp.texture = Icons.best(_tool_icon(find))
+	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sp.no_depth_test = true
+	sp.render_priority = 10
+	sp.pixel_size = 0.006
+	sp.position = Vector3(0, _top_of(node) + 0.6, 0) / maxf(node.scale.y, 0.01)
+	node.add_child(sp)
+	if not UiMotion.is_reduced():  # (a soft bob)
+		var t := sp.create_tween().set_loops()
+		t.tween_property(sp, ^"position:y", sp.position.y + 0.15, 0.5).set_trans(Tween.TRANS_SINE)
+		t.tween_property(sp, ^"position:y", sp.position.y, 0.5).set_trans(Tween.TRANS_SINE)
+
+
+## How tall a node's meshes stand (its own space), for what floats over it.
+func _top_of(node: Node3D) -> float:
+	var top: float = 1.0
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.mesh != null and mi.is_visible_in_tree():
+			top = maxf(top, (mi.transform * mi.get_aabb()).end.y)
+	return minf(top, 6.0)
+
+
+## The tool at work: its picture comes down on the find three times (a chop, a dig, a cut), the find shaking at
+## each blow. Waits until it is done.
+func _tool_work(node: Node3D, icon: String) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	var sp := Sprite3D.new()
+	sp.texture = Icons.best(icon)
+	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sp.no_depth_test = true
+	sp.render_priority = 10
+	sp.pixel_size = 0.0065
+	var parent: Node3D = node.get_parent() as Node3D
+	parent.add_child(sp)
+	var top: float = _top_of(node) * node.scale.y
+	var high: Vector3 = node.position + Vector3(0.6, top * 0.5 + 1.2, 0.3)
+	var hit: Vector3 = node.position + Vector3(0.2, top * 0.35 + 0.3, 0.3)
+	sp.position = high
+	if not UiMotion.is_reduced():
+		for k: int in 3:
+			var t := sp.create_tween()
+			t.tween_property(sp, ^"position", hit, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			t.tween_property(sp, ^"position", high, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			await get_tree().create_timer(0.12).timeout
+			_sound(&"knock")
+			_shake(node)
+			await t.finished
+	sp.queue_free()
+
+
+## The find shrinks away (and stays hidden until it grows back: _show_orchard).
+func _vanish(node: Node3D) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	node.set_meta(&"vanishing", true)
+	node.set_meta(&"grown", false)
+	var rest: Vector3 = node.scale
+	var t := node.create_tween()
+	t.tween_property(node, ^"scale", rest * 0.05, 0.0 if UiMotion.is_reduced() else 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void:
+		node.visible = false
+		node.scale = Vector3.ONE
+		node.remove_meta(&"vanishing"))
 
 
 ## A short rustle: a wobble side to side and a small squash, back to rest (nothing when motion is reduced).
@@ -6308,6 +6431,18 @@ func _show_orchard(p: PlaceBase) -> void:
 			var key: String = gather_key(i, p.place_id)
 			var grown: bool = MarketRules.gather_left(game, key) <= 0
 			var group: String = MarketRules.group_of(piece)
+			if p.place_id in [&"forest", &"mountain"] and not group in ["animal", "serow", "critter"]:
+				# D511 (the owner: "after farming it disappears, and comes back after a cooldown"): gone while it grows
+				# back; when it is back it grows in from small
+				var was: bool = bool(node.get_meta(&"grown", true))
+				if grown and not was:
+					node.visible = true
+					node.scale = Vector3.ONE * 0.2
+					node.create_tween().tween_property(node, ^"scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				elif not grown and not node.has_meta(&"vanishing"):
+					node.visible = false
+				node.set_meta(&"grown", grown)
+				continue
 			# polish-03 #16: the thing itself: a tree or rock stays as it is (its cooldown only); plants grow back from
 			# small; a hare runs off and comes back; an old tree's insect is shown on it while it is there
 			if group in ["herb", "forage", "dig"]:

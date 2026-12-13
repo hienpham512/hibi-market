@@ -3282,6 +3282,9 @@ msgstr "Bajo"
 msgid "Low table"
 msgstr "Mesa baja"
 
+msgid "Lucky: twice as much!"
+msgstr "¡Suerte: el doble!"
+
 msgid "Lv %d"
 msgstr "Nv. %d"
 
@@ -3881,6 +3884,9 @@ msgstr "Nada expuesto"
 
 msgid "Nothing sold this time"
 msgstr "Esta vez no se vendió nada"
+
+msgid "Nothing this time."
+msgstr "Nada esta vez."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Aún no hay nada que colocar: compra en las secciones bajo «En posesión»."

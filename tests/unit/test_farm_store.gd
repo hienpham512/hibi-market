@@ -247,3 +247,25 @@ func test_forest_layout_spots() -> void:  # (every spot holds a find of its grou
 		tiers[f.tier] = true
 	assert_eq(tiers.size(), 6, "finds of every rarity, Common to Legendary")
 
+
+
+## D511 (the owner: "sometimes a bonus, sometimes nothing, by the skill tree"): about 1 in 5 gives nothing and 1 in 10 a
+## double haul with no Gathering skills; the spot grows back either way.
+func test_gathering_sometimes_nothing_sometimes_double() -> void:
+	_setup()
+	game.level = 5
+	var rock: String = _forest_spot("rock")
+	game.farm_items["tool_pickaxe"] = 400
+	var nothing: int = 0
+	var bonus: int = 0
+	var runs: int = 300
+	for k: int in runs:
+		clock.time += 3600 + 61
+		var r: BackendResult = _ask(&"gather", {"spot": rock})
+		assert_true(r.accepted, "gathered (%s)" % r.error)
+		nothing += 1 if bool(r.data.nothing) else 0
+		bonus += 1 if bool(r.data.bonus) else 0
+		assert_true(MarketRules.gather_left(game, rock) > 0, "it grows back either way")
+	assert_true(nothing > runs * 0.1 and nothing < runs * 0.32, "about 1 in 5 gives nothing (%d)" % nothing)
+	assert_true(bonus > runs * 0.03 and bonus < runs * 0.2, "about 1 in 10 is a double haul (%d)" % bonus)
+	_teardown()

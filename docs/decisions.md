@@ -6525,3 +6525,19 @@ name: "Smokehouse 2". Tama's store and build mode always offer the next one (wit
 until 4; placing takes one from the storehouse (a count now, not one flag). Tests: test_farm_copies.gd (prices rise,
 never a fifth, the second smokehouse cooks, a second coop has its own hens). Not changed: helpers that look for "the
 workshop that makes X" still pick the first one; a copy is worked by the helpers sent to it.
+
+## D511 — Gathering in the woods and on the mountain: the tool shown, at work, the thing gone until it grows back (13 Dec 2026)
+The owner: "hovering shows the tool for that object; a click shows the tool working on it, then the object goes small so
+the player knows it is done; the drop depends on the skill tree: sometimes a bonus, sometimes nothing; after farming it
+disappears and comes back after a cooldown". In the woods and on the mountain:
+- Hover: the find's tool (its full-art picture) bobs over it, and the tip says "Mossy rock · Pickaxe" (or the food an
+  animal takes).
+- Click (after the rules say yes, rule 7): the tool's picture comes down on it three times (a knock and a shake each),
+  then it shrinks away and stays gone until it grows back on its UTC time, when it grows in from small. Trees, rocks,
+  bamboo, herbs, mushrooms and bushes alike (animals and insects keep their own coming and going).
+- The rules (`_gather_forest`): a 20% chance of nothing (down to 5% with the Gathering skills: GATHER_NOTHING − half the
+  skill bonus) and a 10% chance of a double haul (up to 40%: GATHER_BONUS + the skill bonus); the tool use and the
+  cooldown either way; "Nothing this time." / "Lucky: twice as much!". Test: about 1 in 5 nothing, 1 in 10 double.
+Probe tools/smoke/forest_gather_shot.gd (gather_hover / gather_work / gather_after).
+Next, as proposed to the owner: catching animals (3× bigger, run and hide, keep or sell), pets on the farm, traps at
+the woods' lake and the mountain's cave, the woods and the mountain made different, kokoro wishes at the temple.

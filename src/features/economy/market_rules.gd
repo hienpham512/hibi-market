@@ -3379,17 +3379,43 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d:n" % [spot, game.now() / 60])  # (the rules decide how many, never the client)
 	var n: int = rng.randi_range(find.amount.x, find.amount.y)
-	n = int(round(float(n) * (1.0 + skill_bonus(game, "gather_yield"))))  # (polish-03 #24: the Gathering skills)
-	game.add_item(find.item, n)
+	var luck: float = skill_bonus(game, "gather_yield")
+	n = int(round(float(n) * (1.0 + luck)))  # (polish-03 #24: the Gathering skills)
+	# D511 (the owner: "the chance of dropping depends on the skill tree: sometimes a bonus, sometimes nothing"):
+	# nothing GATHER_NOTHING (less with the Gathering skills), a double haul GATHER_BONUS (more with them)
+	var roll: float = rng.randf()
+	var nothing: bool = roll < gather_nothing_chance(game)
+	var bonus: bool = not nothing and roll > 1.0 - gather_bonus_chance(game)
+	if nothing:
+		n = 0
+	elif bonus:
+		n *= 2
+	if n > 0:
+		game.add_item(find.item, n)
 	game.gathered[spot] = game.now()
 	game.gather_wait[spot] = find.respawn_seconds
 	game.add_xp(2 + 2 * int(find.tier))
 	game.record(&"gather")
 	game.record(StringName("find_" + String(find.id)))
 	var out := _ok()
-	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier)}
-	_drop(out, "gather", r)
+	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus}
+	if not nothing:
+		_drop(out, "gather", r)
 	return out
+
+
+## D511: the chance a gathering gives nothing (20%, down to 5% with the Gathering skills) and of a double haul (10%,
+## up to 40%).
+const GATHER_NOTHING: float = 0.2
+const GATHER_BONUS: float = 0.1
+
+
+static func gather_nothing_chance(state: GameState) -> float:
+	return clampf(GATHER_NOTHING - skill_bonus(state, "gather_yield") * 0.5, 0.05, GATHER_NOTHING)
+
+
+static func gather_bonus_chance(state: GameState) -> float:
+	return clampf(GATHER_BONUS + skill_bonus(state, "gather_yield"), GATHER_BONUS, 0.4)
 
 
 func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
