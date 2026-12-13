@@ -389,26 +389,26 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 6)
 	_goals_card.add_child(col)
-	var head := Control.new()  # (the chapter's title: no fold arrow, no click)
+	# D474 (the owner's screenshot: a long chapter title ran under the "?"): the title and the hint side by side in a
+	# row, the title wrapping onto a second line when long; the "?" keeps its own place at the right
+	var head := HBoxContainer.new()  # (the chapter's title: no fold arrow, no click)
+	head.add_theme_constant_override(&"separation", 10)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(head)
 	_goals_title = UiStyle.title("", 12, UiPanel.TEXT)
 	_goals_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_goals_title.set_anchors_preset(Control.PRESET_FULL_RECT)
-	head.custom_minimum_size = Vector2(210, 26)
+	_goals_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_goals_title.custom_minimum_size = Vector2(190, 0)
+	_goals_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_goals_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(_goals_title)
-	_goals_title.offset_right = -30
 	# polish-04 #38 (the owner: "a chapter hint button: a hint for the current step; it can point at the right building
 	# or button"): a small round "?" at the card's top right
 	var hint_b: Button = UiStyle.button("?", 12)
 	hint_b.name = "Hint"
 	hint_b.tooltip_text = tr("Hint: what to do next")
 	hint_b.custom_minimum_size = Vector2(26, 26)
-	hint_b.anchor_left = 1.0
-	hint_b.anchor_right = 1.0
-	hint_b.offset_left = -26
-	hint_b.offset_right = 0
-	hint_b.offset_bottom = 26
+	hint_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	hint_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint_b.pressed.connect(func() -> void: hint_pressed.emit())
 	head.add_child(hint_b)

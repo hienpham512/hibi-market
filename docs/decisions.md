@@ -6236,3 +6236,7 @@ GamePlay.TAKER_PACE 1.75 (MarketCharacter's pace; customers keep WALK_PACE 1.5).
 The owner: "if a stall, store, restaurant… already has staff, no notification is needed". The seller's "nothing left
 to put out" note is gone (they restock as soon as the storehouse has the goods again), and "%s is out of stock" is
 only told for places without a seller.
+
+## D474 — The chapter card's title never runs under its "?" (13 Dec 2026)
+The owner's screenshot ("Chapter 8 · The Great Lantern Festival" under the hint button): the title and the "?" sit in
+a row; the title wraps onto a second line when long.
