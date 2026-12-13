@@ -1823,6 +1823,61 @@ def wild_bee_nest_a():
     return "wild_bee_nest_a"
 
 
+def held_wagasa_a():
+    """D533 (the owner: "the NPC holds the umbrella; it looks too simple: detailed, like an old Japanese umbrella, in
+    many colours"): a janome-style oiled-paper umbrella, open, held: a shallow cone of paper panels stretched over 30
+    split-bamboo ribs (each panel its own piece, a little sagging between the ribs), a coloured band ring, the lacquered
+    top cap (kashira) with its paper wrap and cord ring, the inner spokes from the runner (rokuro) to the ribs, a
+    bamboo shaft with its nodes and a rattan-bound grip. Pivot at the grip's foot, the canopy's top at about 0.95 m.
+    Recoloured in the game: the paper is "WagasaPaper", the band "WagasaBand"."""
+    k.reset()
+    rnd = random.Random(1533)
+    paper = k.mat("WagasaPaper", (0.86, 0.30, 0.24))
+    band = k.mat("WagasaBand", (0.96, 0.93, 0.86))
+    rib = k.mat("WagasaRib", (0.72, 0.58, 0.38), grain=True)
+    lacquer = k.mat("WagasaLacquer", (0.16, 0.10, 0.08))
+    bamboo = k.mat("WagasaShaft", (0.74, 0.62, 0.40), grain=True)
+    rattan = k.mat("WagasaRattan", (0.36, 0.22, 0.14))
+    cord = k.mat("WagasaCord", (0.80, 0.18, 0.16))
+    ribs = 30
+    top_z, rim_z, radius = 0.95, 0.80, 0.56
+    for i in range(ribs):
+        a0 = i * math.tau / ribs
+        a1 = (i + 1) * math.tau / ribs
+        am = (a0 + a1) / 2
+        for ring_, (r_in, r_out, mat_) in enumerate(((0.03, 0.30, paper), (0.30, 0.38, band), (0.38, radius, paper))):
+            def at(a, r, sag=0.0):
+                z = top_z - (top_z - rim_z) * (r / radius) - sag
+                return (r * math.cos(a), r * math.sin(a), z)
+            sag = 0.008
+            verts = [at(a0, r_in), at(a1, r_in), at(a1, r_out), at(am, r_out, sag), at(a0, r_out)]
+            me = bpy.data.meshes.new(f"Panel{i}_{ring_}")
+            me.from_pydata(verts, [], [[0, 1, 2, 3, 4]])
+            o = bpy.data.objects.new("Canopy" if mat_ is paper else "Band", me)
+            bpy.context.scene.collection.objects.link(o)
+            o.modifiers.new("T", "SOLIDIFY").thickness = 0.004
+            me.materials.append(mat_)
+        # (the rib over the paper, and its spoke underneath from the runner)
+        k.cyl("Rib", 0.004, radius, ((radius / 2) * math.cos(a0), (radius / 2) * math.sin(a0), (top_z + rim_z) / 2 + 0.004), rib, verts=6,
+              rot=(0, math.pi / 2 - math.atan2(top_z - rim_z, radius), a0))
+        sx, sy = 0.24 * math.cos(a0), 0.24 * math.sin(a0)
+        mid = ((sx) / 2, (sy) / 2, (0.62 + top_z - (top_z - rim_z) * (0.24 / radius)) / 2)
+        length = math.dist((0, 0, 0.62), (sx, sy, top_z - (top_z - rim_z) * (0.24 / radius)))
+        tilt = math.atan2(math.hypot(sx, sy), (top_z - (top_z - rim_z) * (0.24 / radius)) - 0.62)
+        k.cyl("Spoke", 0.003, length, mid, rib, verts=5, rot=(0, tilt, a0))
+    k.cyl("Kashira", 0.05, 0.05, (0, 0, top_z + 0.02), lacquer, verts=24, r2=0.035)
+    k.cyl("KashiraWrap", 0.052, 0.018, (0, 0, top_z - 0.004), band, verts=24)
+    k.cyl("CordRing", 0.012, 0.03, (0, 0, top_z + 0.06), cord, verts=12)
+    k.cyl("Runner", 0.03, 0.06, (0, 0, 0.62), rib, verts=16)
+    k.cyl("Shaft", 0.012, top_z, (0, 0, top_z / 2), bamboo, verts=12)
+    for z_ in (0.25, 0.45, 0.72):  # (the bamboo's nodes)
+        k.cyl("Node", 0.0145, 0.012, (0, 0, z_), bamboo, verts=12)
+    k.cyl("Grip", 0.017, 0.16, (0, 0, 0.09), rattan, verts=12)
+    for z_ in range(7):
+        k.cyl("Bind", 0.018, 0.006, (0, 0, 0.025 + z_ * 0.022), cord if z_ in (0, 6) else rattan, verts=12)
+    return "held_wagasa_a"
+
+
 OBJECTS = {f.__name__: f for f in (
     fence_bamboo_a, fence_bamboo_tall_a, fence_wood_a, fence_stone_wall_a, fence_plaster_wall_a, hedge_box_a, border_stones_a,
     gate_small_a,
@@ -1833,7 +1888,7 @@ OBJECTS = {f.__name__: f for f in (
     wind_chime_stand_a, rain_barrel_a, crate_pile_a, barrel_pile_a, handcart_a, bench_stone_a, bench_shogi_red_a, koi_pond_a,
     stepping_stones_a, tsukubai_a, maneki_signboard_a, daruma_stand_a, jizo_statue_a, shrine_mini_a,
     tile_stone_a, tile_brick_a, tile_cobble_a, tile_grass_a, tile_wood_a, tile_gravel_a,
-    floating_lanterns_a, flower_raft_a, water_torii_a, cave_a, wild_bee_nest_a)}
+    floating_lanterns_a, flower_raft_a, water_torii_a, cave_a, wild_bee_nest_a, held_wagasa_a)}
 
 
 def build(name):

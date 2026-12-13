@@ -4141,6 +4141,8 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			"town": String(town.id) if town != null else ""}))
 	if r.accepted and is_instance_valid(c):
 		_sound(&"coin")
+		if slot.in_menu and p.visitors != null:  # (D534: used only once the sale went through)
+			p.visitors.use_bought(c, slot)
 		if audio != null and profile != null and randf() < 0.45:  # (D231: ありがとう！ or, for a wanted good, わあ、おいしそう！)
 			var wanted_one: bool = slot.in_menu and Demand.is_wanted(game.now(), String(r.data.get("item", "")))
 			audio.say(c, profile.character.id, "yum" if wanted_one else "thanks")

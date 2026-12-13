@@ -338,7 +338,7 @@ func _choose_store() -> BuildingSlot:
 	var layout: PlaceLayout = market.layout
 	if market.game != null and rng.randf() < 0.85:  # (most come to buy the player's goods: D102)
 		var stocked: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool:
-			return b.in_menu and market.game.stock_total(b.id) > 0 and line_length(String(b.id)) < max_queue(String(b.id)))
+			return b.in_menu and sellable(String(b.id)) and line_length(String(b.id)) < max_queue(String(b.id)))
 		if not stocked.is_empty():  # (D221: the places holding what the weather calls for draw three times the people)
 			var wanted: Array[String] = Demand.wanted(market.game.now())
 			var weights: Array[float] = []
@@ -446,17 +446,68 @@ func serve(store: String) -> bool:
 	_reline(store)
 	served.emit(step.queue, v.profile, c)
 	if market.game != null and market.play != null:
-		market.play.customer_bought(market, step.queue, v.profile, c)
-	_open_umbrella(c, v, step.queue)
+		market.play.customer_bought(market, step.queue, v.profile, c)  # (D534: what they bought is used once the sale is accepted)
 	return true
+
+
+## D534 (the owner: "not enough ingredients for an umbrella, yet the customer buys one and uses it; check the other
+## places too"): whether a place has something to sell now: a stall that makes its goods (a restaurant, the umbrella
+## shop…) enough materials for at least one; any other its shelf not empty.
+func sellable(store: String) -> bool:
+	if market.game == null:
+		return false
+	var t: TownBuildingData = market.game.lot_type(StringName(store))
+	if t != null and StallKitchen.is_kitchen(market.game, t.id):
+		return not StallKitchen.servable(market.game, store).is_empty()
+	return market.game.stock_total(StringName(store)) > 0
+
+
+## D534: after the rules accepted the sale: the buyer uses what they bought (GamePlay.customer_bought).
+func use_bought(c: MarketCharacter, slot: BuildingSlot) -> void:
+	if walking.has(c):
+		_open_umbrella(c, walking[c], slot)
 
 
 ## D530, D531 (the owner: "after buying at these stores, customers use it right away, in many colours, so the player
 ## sees it in the game"): what a buyer does with it at once: an umbrella opened over their head (ten colours, some a
 ## bull's-eye ring), a mask worn on the side of the head, a fan waved by the face, the rest carried in the hand (a
 ## lantern glows by night). What they hold is one of the place's own goods.
-const UMBRELLA_COLOURS: Array[Color] = [Color(0.86, 0.3, 0.24), Color(0.2, 0.28, 0.5), Color(0.9, 0.62, 0.3), Color(0.32, 0.52, 0.36),
-	Color(0.62, 0.3, 0.52), Color(0.96, 0.82, 0.42), Color(0.18, 0.18, 0.2), Color(0.94, 0.6, 0.66), Color(0.36, 0.6, 0.78), Color(0.7, 0.2, 0.18)]
+## D533 (the owner: "the NPC holds the umbrella: detailed, an old Japanese umbrella, many colours"): the paper and its
+## band, in pairs (a janome: a dark paper with a pale ring; plain ones with a ring of their own colour).
+const UMBRELLA_COLOURS: Array = [[Color(0.84, 0.24, 0.20), Color(0.96, 0.93, 0.86)], [Color(0.18, 0.24, 0.46), Color(0.95, 0.93, 0.88)],
+	[Color(0.12, 0.10, 0.10), Color(0.80, 0.18, 0.16)], [Color(0.86, 0.60, 0.26), Color(0.42, 0.26, 0.14)],
+	[Color(0.30, 0.48, 0.32), Color(0.94, 0.90, 0.78)], [Color(0.50, 0.24, 0.46), Color(0.96, 0.92, 0.86)],
+	[Color(0.94, 0.62, 0.68), Color(0.98, 0.95, 0.92)], [Color(0.30, 0.52, 0.72), Color(0.86, 0.66, 0.30)],
+	[Color(0.88, 0.44, 0.16), Color(0.14, 0.12, 0.12)], [Color(0.22, 0.52, 0.52), Color(0.96, 0.92, 0.80)],
+	[Color(0.46, 0.16, 0.24), Color(0.86, 0.70, 0.32)], [Color(0.96, 0.94, 0.88), Color(0.80, 0.18, 0.16)]]
+const HELD_UMBRELLA: String = "res://assets/models/world/held_wagasa_a.glb"
+static var _umbrella_scene: PackedScene
+
+
+## D533: the detailed wagasa, held in the right hand (its grip at the hand, tilted a little back over the head),
+## its paper and band in one of the colour pairs.
+func _held_umbrella(tall: float) -> Node3D:
+	if _umbrella_scene == null:
+		_umbrella_scene = load(HELD_UMBRELLA) as PackedScene
+	var u: Node3D = _umbrella_scene.instantiate() as Node3D
+	var pair: Array = UMBRELLA_COLOURS[rng.randi() % UMBRELLA_COLOURS.size()]
+	for n: Node in u.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for i: int in mi.mesh.get_surface_count() if mi.mesh != null else 0:
+			var m := mi.mesh.surface_get_material(i) as BaseMaterial3D
+			if m == null:
+				continue
+			var nm: String = String(m.resource_name)
+			if nm.begins_with("WagasaPaper") or nm.begins_with("WagasaBand"):
+				var dup: BaseMaterial3D = m.duplicate() as BaseMaterial3D
+				dup.albedo_color = pair[0] if nm.begins_with("WagasaPaper") else pair[1]
+				mi.set_surface_override_material(i, dup)
+	ToonMaterials.apply(u)
+	var k: float = maxf(0.9, tall * 0.95)
+	u.scale = Vector3.ONE * k
+	u.position = Vector3(0.2, tall * 0.55 - 0.09 * k, 0.1)  # (the grip in the hand, the canopy clear of the head)
+	u.rotation = Vector3(-0.18, 0.0, -0.12)  # (tilted back, a little out from the head)
+	return u
 const USE_STYLE: Dictionary = {"umbrella": "umbrella", "masks": "mask", "fans_kites": "fan"}  # (else carried)
 
 
@@ -476,21 +527,7 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> vo
 	u.name = "Bought"
 	if style == "umbrella":
 		v["carry"] = true  # (sheltered: they may sit out in the rain)
-		var colour: Color = UMBRELLA_COLOURS[rng.randi() % UMBRELLA_COLOURS.size()]
-		u.add_child(_cone(0.62, 0.22, colour, Vector3(0.08, tall * 1.15 + 0.3, 0.0)))
-		if rng.randf() < 0.4:  # (a janome: a pale ring round a dark middle)
-			u.add_child(_cone(0.36, 0.23, Color(0.95, 0.93, 0.88), Vector3(0.08, tall * 1.15 + 0.315, 0.0)))
-		var shaft := MeshInstance3D.new()
-		var rod := CylinderMesh.new()
-		rod.top_radius = 0.012
-		rod.bottom_radius = 0.012
-		rod.height = tall * 0.6 + 0.3
-		shaft.mesh = rod
-		var wood := StandardMaterial3D.new()
-		wood.albedo_color = Color(0.55, 0.4, 0.26)
-		shaft.material_override = wood
-		shaft.position = Vector3(0.08, tall * 0.85 + 0.15, 0.0)
-		u.add_child(shaft)
+		u.add_child(_held_umbrella(tall))
 	else:
 		var sp := Sprite3D.new()
 		sp.texture = Icons.get_icon(goods[rng.randi() % goods.size()])
@@ -514,21 +551,6 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> vo
 	c.add_child(u)
 	u.scale = Vector3.ONE * 0.05
 	u.create_tween().tween_property(u, ^"scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-func _cone(radius: float, height: float, colour: Color, at: Vector3) -> MeshInstance3D:
-	var m := MeshInstance3D.new()
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.04
-	cone.bottom_radius = radius
-	cone.height = height
-	cone.radial_segments = 24
-	m.mesh = cone
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = colour
-	m.material_override = mat
-	m.position = at
-	return m
 
 
 ## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.
@@ -1036,7 +1058,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 	if step.has("queue"):
 		var slot: BuildingSlot = step.queue
 		var line: Array = queues.get(String(slot.id), [])
-		if line.size() >= max_queue(String(slot.id)) or market.game == null or market.game.stock_total(slot.id) <= 0:
+		if line.size() >= max_queue(String(slot.id)) or market.game == null or not sellable(String(slot.id)):
 			v.step = int(v.step) + 1  # (too long a line, or nothing left: they walk on)
 			_start_step(c, v)
 			return
@@ -1188,7 +1210,7 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 				c.face_point = at - slot.front() * 2.0
 				c.play_action(&"sit")
 			v.patience = float(v.patience) - delta
-			var sold_out: bool = market.game != null and market.game.stock_total(slot.id) <= 0
+			var sold_out: bool = market.game != null and not sellable(String(slot.id))
 			if float(v.patience) <= 0.0 or sold_out:  # (out of patience, or nothing left: they leave the seat)
 				_seats.erase(String(v.line_seat))
 				v.erase("line_seat")
@@ -1211,7 +1233,7 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 		market.play.audio.say(c, StringName(String(c.get_meta(&"voice_id", ""))), "buy")
 	v.ready = here and i == 0
 	v.patience = float(v.patience) - delta
-	var empty: bool = market.game != null and market.game.stock_total(slot.id) <= 0
+	var empty: bool = market.game != null and not sellable(String(slot.id))
 	if float(v.patience) <= 0.0 or (empty and here):
 		line.remove_at(i)
 		_reline(store)

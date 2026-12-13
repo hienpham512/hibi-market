@@ -6784,3 +6784,17 @@ names over 8 letters into a picture-and-label; now a good's name or a count is a
 seller: Daikon (13)") sits beside the picture. "In a stall's Staff section, don't show staff already working at another
 place": the list is "Your sellers free to work" (no job now). A goods stall's note says "Load the materials: each one is
 made when a customer buys it" (not "dish").
+
+## D533 — The held umbrella: a detailed wagasa in twelve colour pairs (13 Dec 2026)
+The owner: "the NPC holds the umbrella; it looks too simple: detailed, like an old Japanese umbrella, many colours".
+tools/blender/decor_objects.py held_wagasa_a: 30 split-bamboo ribs over paper panels sagging a little between them, a
+band ring, the lacquered top cap with its paper wrap and cord ring, the spokes from the runner, a bamboo shaft with
+nodes, a rattan-bound grip. In the game (MarketVisitors._held_umbrella) it is held in the right hand, tilted back over
+the head, its paper and band recoloured (before the toon materials) in one of twelve pairs. Shot umbrellas.png.
+
+## D534 — Nothing is bought where nothing can be made or sold; what is bought is used after the sale (13 Dec 2026)
+The owner: "the umbrella shop hasn't enough ingredients for an umbrella, yet a customer buys one and uses it, and the
+progress bar shows; check the other places". A place is sellable (MarketVisitors.sellable) when a stall that makes its
+goods (a restaurant, the umbrella shop…) has enough for at least one, any other its shelf not empty: customers choose
+only those, a line at one that can no longer sell walks away, and the sale bar (shown while people wait) never runs for
+nothing. What is bought is used (the umbrella, the mask…) only once the rules accepted the sale (rule 7).
