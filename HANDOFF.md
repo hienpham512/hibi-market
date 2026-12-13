@@ -1,7 +1,10 @@
 # HANDOFF — start here
 
-## Start here — 13 Dec, night (D409–D459)
-Branch `feature/d247-overnight`; nothing pushed or merged (waiting for the owner's yes). Every change has its note in
+## Start here — 13 Dec, night (D409–D460)
+Everything is merged into `main` and pushed to GitHub (the owner's yes, 13 Dec). Start new work from `main` on a new
+branch. The only work not in main: the parked `wip/m1-cc0-characters` (early placeholder characters, replaced by the
+Tripo cast). `.vscode/` and the owner's Tripo source models (`art_source/ref/*.glb`, `ref/v2/`) are git-ignored, kept
+on disk. Every change has its note in
 `docs/decisions.md` (D-number); the probes in `tools/smoke/` run on a COPY of the owner's save (`user://perf_saves/`,
 never the real one).
 
