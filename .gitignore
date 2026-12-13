@@ -15,3 +15,10 @@ builds/
 
 # tools/blender/animals_tripo.py: textures painted while building (made again each build)
 art_source/build/
+
+# Personal editor settings
+.vscode/
+
+# The owner's Tripo source models (big; the game uses the rigged copies in assets/)
+art_source/ref/*.glb
+art_source/ref/v2/

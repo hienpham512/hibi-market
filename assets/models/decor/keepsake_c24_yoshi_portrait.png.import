@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci581mpt74thb"
-path="res://.godot/imported/keepsake_c24_yoshi_portrait.png-50213940b8ca9c21fe41eeea85a6297c.ctex"
+path.s3tc="res://.godot/imported/keepsake_c24_yoshi_portrait.png-50213940b8ca9c21fe41eeea85a6297c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cd41a8c0b05ffbe19c6303c62f1b8762"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/decor/keepsake_c24_yoshi_portrait.png"
-dest_files=["res://.godot/imported/keepsake_c24_yoshi_portrait.png-50213940b8ca9c21fe41eeea85a6297c.ctex"]
+dest_files=["res://.godot/imported/keepsake_c24_yoshi_portrait.png-50213940b8ca9c21fe41eeea85a6297c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d30c0j60dgv1v"
-path="res://.godot/imported/keepsake_c22_goro_portrait.png-d2dc8d9bf160ca99c12b488e079bda46.ctex"
+path.s3tc="res://.godot/imported/keepsake_c22_goro_portrait.png-d2dc8d9bf160ca99c12b488e079bda46.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "863ad281bce425e062f44b3943b19029"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/decor/keepsake_c22_goro_portrait.png"
-dest_files=["res://.godot/imported/keepsake_c22_goro_portrait.png-d2dc8d9bf160ca99c12b488e079bda46.ctex"]
+dest_files=["res://.godot/imported/keepsake_c22_goro_portrait.png-d2dc8d9bf160ca99c12b488e079bda46.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

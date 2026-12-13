@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4d33nkr5dv0d"
-path="res://.godot/imported/keepsake_c19_midori_portrait.png-4c0cbd795d6a7a7e33bb08de7aec202c.ctex"
+path.s3tc="res://.godot/imported/keepsake_c19_midori_portrait.png-4c0cbd795d6a7a7e33bb08de7aec202c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "23c29d3e0fd8e88414abe8d8b12d84ff"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/decor/keepsake_c19_midori_portrait.png"
-dest_files=["res://.godot/imported/keepsake_c19_midori_portrait.png-4c0cbd795d6a7a7e33bb08de7aec202c.ctex"]
+dest_files=["res://.godot/imported/keepsake_c19_midori_portrait.png-4c0cbd795d6a7a7e33bb08de7aec202c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

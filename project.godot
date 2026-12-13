@@ -45,10 +45,6 @@ window/stretch/aspect="expand"
 
 locale/translations=PackedStringArray("res://locale/ja.po", "res://locale/zh_CN.po", "res://locale/ko.po", "res://locale/fr.po", "res://locale/de.po", "res://locale/es.po", "res://locale/it.po", "res://locale/ru.po", "res://locale/vi.po")
 
-[rendering]
-
-textures/vram_compression/import_etc2_astc=false
-
 [shader_globals]
 
 shelter_map={
@@ -63,7 +59,6 @@ shelter_level={
 "type": "vec4",
 "value": Vector4(-5, 60, 0, 0)
 }
-
 snow_cover={
 "type": "float",
 "value": 0.0
@@ -76,7 +71,6 @@ leaf_cover={
 "type": "float",
 "value": 0.0
 }
-
 night_glow={
 "type": "float",
 "value": 0.0
