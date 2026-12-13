@@ -564,6 +564,9 @@ func farm_building_slot(id: String) -> BuildingSlot:
 	var slot := BuildingSlot.new()
 	slot.id = StringName(id)
 	slot.display_name = d.display_name
+	if MarketRules.copy_number(id) > 1:  # (D510: "Smokehouse 2")
+		MarketRules.register_copy(id)
+		slot.display_name = tr(d.display_name) + " %d" % MarketRules.copy_number(id)
 	for path: String in d.models:
 		var scene := load(path) as PackedScene
 		if scene != null:

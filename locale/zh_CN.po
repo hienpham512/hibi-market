@@ -24,6 +24,9 @@ msgstr "每天 %d"
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
+msgid "%d built"
+msgstr "已建%d座"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "货架上%d种商品，每种最多%d个"
 
@@ -89,6 +92,9 @@ msgstr "今天 %d 个任务，已领取 %d 个。城镇发展后任务会更多�
 
 msgid "%d things found"
 msgstr "找到了%d样东西"
+
+msgid "%d to place"
+msgstr "待放置%d"
 
 msgid "%d unread"
 msgstr "%d条未读"
@@ -983,9 +989,6 @@ msgstr "建造集市"
 
 msgid "Buildings"
 msgstr "建筑"
-
-msgid "Built"
-msgstr "已建"
 
 msgid "Burns wood slowly into charcoal."
 msgstr "把木头慢慢烧成木炭。"
@@ -2801,9 +2804,6 @@ msgstr "最近 24 分钟"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
-
-msgid "In your storehouse: place it with Build"
-msgstr "在仓库里：用建造来摆放"
 
 msgid "Inari shrine"
 msgstr "稻荷神社"
@@ -5849,6 +5849,9 @@ msgstr "工具更耐用"
 
 msgid "Top level"
 msgstr "最高级"
+
+msgid "Top: 4 of them"
+msgstr "上限：4座"
 
 msgid "Toshi"
 msgstr "俊"

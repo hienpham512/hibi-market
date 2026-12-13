@@ -6514,3 +6514,14 @@ level 6). Models in tools/blender/decor_objects.py, catalogue (tools/data/catalo
 (tools/data/build_pieces.py: FLOATING), full art and line icons, the 10 languages. Also: build_pieces.py no longer
 deletes the keepsake pieces, and its land office and old bridge match the hand-tuned data. Picture probe
 tools/smoke/water_decor_shot.gd (night and day on the lake).
+
+## D510 — Several of the same factory or pen, each next one dearer (13 Dec 2026)
+The owner: "the player can have multiple of the same factories and animal pens, just the next one is more expensive".
+Up to 4 of each: the first at its price, the second ×1.5, the third ×2, the fourth ×3 (rounded to 10). A copy's id is
+"<base>@<n>" (smokehouse@2): MarketRules.base_of / copy_number / copies_built / next_copy_id / copy_price; each copy
+registers under its own id in the farm tables (FARM_BUILD, ANIMALS, FARM_NAMES, FARM_ICONS, ANIMAL_NAMES, BIGGER) on
+load and when placed, so it has its own queue, level, animals, helpers and place, and makes its base's recipes. Its
+name: "Smokehouse 2". Tama's store and build mode always offer the next one (with "N built · N to place" on the card)
+until 4; placing takes one from the storehouse (a count now, not one flag). Tests: test_farm_copies.gd (prices rise,
+never a fifth, the second smokehouse cooks, a second coop has its own hens). Not changed: helpers that look for "the
+workshop that makes X" still pick the first one; a copy is worked by the helpers sent to it.

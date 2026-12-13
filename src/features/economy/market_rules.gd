@@ -54,10 +54,78 @@ static func farm_buildings() -> Array[FarmBuildingData]:
 
 
 static func farm_building(id: String) -> FarmBuildingData:
+	id = base_of(id)
 	for d: FarmBuildingData in farm_buildings():
 		if String(d.id) == id:
 			return d
 	return null
+
+
+# --- D510 (the owner: "the player can have several of the same factory or animal pen, the next one dearer"): a
+# copy's id is "<base>@<n>" (smokehouse@2); it shares its base's recipes, animals, name and picture (registered
+# under its own id in the tables) and has its own queue, level, animals and place.
+const COPY_PRICE: Array[float] = [1.0, 1.5, 2.0, 3.0]
+const MAX_COPIES: int = 4
+
+
+## The kind a building is ("smokehouse@2" -> "smokehouse").
+static func base_of(id: String) -> String:
+	return id.get_slice("@", 0)
+
+
+## The building's number among its copies (1 for the first).
+static func copy_number(id: String) -> int:
+	return int(id.get_slice("@", 1)) if id.contains("@") else 1
+
+
+## How many of `base` stand on the farm.
+static func copies_built(state: GameState, base: String) -> int:
+	var n: int = 0
+	for id: Variant in state.farm_built:
+		if base_of(String(id)) == base:
+			n += 1
+	return n
+
+
+## The id the next copy of `base` takes: the base itself first, then base@2, base@3…
+static func next_copy_id(state: GameState, base: String) -> String:
+	if not state.farm_built.has(base):
+		return base
+	for n: int in range(2, MAX_COPIES + 1):
+		if not state.farm_built.has("%s@%d" % [base, n]):
+			return "%s@%d" % [base, n]
+	return ""
+
+
+## What the next one of `base` costs: its price, ×1.5 for the second, ×2 the third, ×3 the fourth (rounded to 10).
+## -1 when all MAX_COPIES are bought (built or waiting in the storehouse).
+static func copy_price(state: GameState, base: String) -> int:
+	var d: FarmBuildingData = farm_building(base)
+	if d == null:
+		return -1
+	var have: int = copies_built(state, base) + int(state.decor_owned.get("building:" + base, 0))
+	if have >= MAX_COPIES:
+		return -1
+	return int(round(float(d.cost) * COPY_PRICE[have] / 10.0)) * 10
+
+
+## A copy's entries in the tables under its own id (on load and when it is placed).
+static func register_copy(id: String) -> void:
+	var base: String = base_of(id)
+	if id == base:
+		return
+	if FARM_BUILD.has(base):
+		FARM_BUILD[id] = FARM_BUILD[base]
+	if ANIMALS.has(base):
+		ANIMALS[id] = ANIMALS[base]
+	for table: Dictionary in [GamePlay.FARM_NAMES, GamePlay.FARM_ICONS, GamePlay.ANIMAL_NAMES, GamePlay.BIGGER]:
+		if table.has(base):
+			table[id] = table[base]
+
+
+static func register_copies(state: GameState) -> void:
+	for id: Variant in state.farm_built:
+		register_copy(String(id))
 
 
 static func _farm_table(animals: bool) -> Dictionary:
@@ -128,6 +196,7 @@ var feature_rules: Array = []
 
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
+	register_copies(game)  # (D510)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
@@ -351,7 +420,7 @@ func _upgrade_factory(r: BackendRequest) -> BackendResult:
 func _craft(r: BackendRequest) -> BackendResult:
 	var ws := String(r.payload.get("workshop", ""))
 	var recipe: RecipeData = game.recipes.get(StringName(r.payload.get("recipe", ""))) as RecipeData
-	if recipe == null or String(recipe.workshop) != ws:
+	if recipe == null or String(recipe.workshop) != base_of(ws):  # (D510: a copy makes its base's recipes)
 		return _no(&"bad_request")
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
 		return _no(&"not_built")
@@ -2284,13 +2353,19 @@ static func staff_speed(state: GameState, who: String) -> float:
 ## its first animals (hungry). Where it stands is kept with the farm's layout changes.
 ##   place_farm_building {id, x, z, yaw}
 func _place_farm_building(r: BackendRequest) -> BackendResult:
-	var id := String(r.payload.get("id", ""))
-	var key: String = "building:" + id
-	if not FARM_BUILD.has(id) or game.farm_built.has(id):
+	var base: String = base_of(String(r.payload.get("id", "")))
+	var key: String = "building:" + base
+	if not FARM_BUILD.has(base):
 		return _no(&"bad_request")
 	if int(game.decor_owned.get(key, 0)) <= 0:
 		return _no(&"none_owned")
-	game.decor_owned.erase(key)
+	var id: String = next_copy_id(game, base)  # (D510: the first, or the next copy)
+	if id.is_empty():
+		return _no(&"bad_request")
+	game.decor_owned[key] = int(game.decor_owned[key]) - 1
+	if int(game.decor_owned[key]) <= 0:
+		game.decor_owned.erase(key)
+	register_copy(id)
 	game.farm_built[id] = true
 	game.place_edits(&"farm").buildings[id] = [float(r.payload.get("x", 0.0)), float(r.payload.get("z", 0.0)), float(r.payload.get("yaw", 0.0))]
 	if ANIMALS.has(id):
@@ -2300,8 +2375,10 @@ func _place_farm_building(r: BackendRequest) -> BackendResult:
 		game.animals[id] = list
 	game.add_xp(20)
 	game.record(&"build")
-	game.record(StringName("build_" + id))
-	return _ok()
+	game.record(StringName("build_" + base))
+	var out := _ok()
+	out.data = {"id": id}
+	return out
 
 
 ## Polish-03 #8 (the owner: "clicking an object: Move, Put back to inventory, Sell (50%) or Destroy"): a piece taken

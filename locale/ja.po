@@ -24,6 +24,9 @@ msgstr "1日%d"
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
+msgid "%d built"
+msgstr "%d棟建設済み"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "棚に%d品、各%d個まで"
 
@@ -89,6 +92,9 @@ msgstr "今日のタスク %d 件、受け取り済み %d 件。町が育つと�
 
 msgid "%d things found"
 msgstr "%d個見つけた"
+
+msgid "%d to place"
+msgstr "置くもの%d"
 
 msgid "%d unread"
 msgstr "未読%d件"
@@ -983,9 +989,6 @@ msgstr "市場を建てる"
 
 msgid "Buildings"
 msgstr "建物"
-
-msgid "Built"
-msgstr "建設済み"
 
 msgid "Burns wood slowly into charcoal."
 msgstr "木をゆっくり焼いて炭にします。"
@@ -2801,9 +2804,6 @@ msgstr "この24分間"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
-
-msgid "In your storehouse: place it with Build"
-msgstr "倉庫にあります：建築で置きましょう"
 
 msgid "Inari shrine"
 msgstr "稲荷神社"
@@ -5849,6 +5849,9 @@ msgstr "道具が長持ち"
 
 msgid "Top level"
 msgstr "最高レベル"
+
+msgid "Top: 4 of them"
+msgstr "最大：4つ"
 
 msgid "Toshi"
 msgstr "俊"

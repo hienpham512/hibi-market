@@ -117,7 +117,10 @@ func plot_entry(kind: String) -> Dictionary:
 
 
 func _entry_from_building(d: FarmBuildingData, have: int) -> Dictionary:
-	return {"key": "building:" + String(d.id), "name": tr(d.display_name), "icon": d.icon, "price": d.cost,
+	var price: int = MarketRules.copy_price(game, String(d.id))
+	var n: int = MarketRules.copies_built(game, String(d.id)) + int(game.decor_owned.get("building:" + String(d.id), 0))
+	return {"key": "building:" + String(d.id), "name": tr(d.display_name) + ("  %d" % (n + 1) if n > 0 else ""), "icon": d.icon,
+		"price": price if price >= 0 else d.cost,
 		"unlock": d.unlock_level, "owned": have, "kind": "building", "building": d, "note": tr(d.description)}
 
 
@@ -161,8 +164,8 @@ func shop_sections() -> Array:
 		trees.append(_entry_from_tree(t as TreeData, _owned("sapling:" + String((t as TreeData).id))))
 	var factories: Array = []
 	var pens: Array = []
-	for d: FarmBuildingData in MarketRules.farm_buildings():  # (one of each, until it is built)
-		if game.farm_built.has(String(d.id)) or _owned("building:" + String(d.id)) > 0:
+	for d: FarmBuildingData in MarketRules.farm_buildings():  # (D510: another of each, dearer, up to 4)
+		if MarketRules.copy_price(game, String(d.id)) < 0:
 			continue
 		(pens if d.kind == "pen" else factories).append(_entry_from_building(d, 0))
 	var land: Array = []
@@ -410,7 +413,7 @@ func _commit(p: PlaceBase) -> void:
 				(op.node as Node3D).queue_free()
 				var rb: BackendResult = await play.ask(&"place_farm_building", {"id": String(op.id), "x": op.at.x, "z": op.at.z, "yaw": float(op.yaw)})
 				if rb.accepted and p != null and p.has_method("add_farm_building"):
-					p.add_farm_building(String(op.id))
+					p.add_farm_building(String(rb.data.get("id", op.id)))  # (D510: the copy's own id)
 					var farm := p as FarmBase
 					if farm != null and farm.life != null:
 						farm.life.refresh_animals()

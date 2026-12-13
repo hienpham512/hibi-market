@@ -24,6 +24,9 @@ msgstr "%d mỗi ngày"
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
+msgid "%d built"
+msgstr "Đã xây %d"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d mặt hàng trên kệ, tối đa %d mỗi loại"
 
@@ -89,6 +92,9 @@ msgstr "Hôm nay có %d nhiệm vụ, đã nhận %d. Thị trấn càng lớn c
 
 msgid "%d things found"
 msgstr "Tìm thấy %d thứ"
+
+msgid "%d to place"
+msgstr "Chờ đặt %d"
 
 msgid "%d unread"
 msgstr "%d chưa đọc"
@@ -983,9 +989,6 @@ msgstr "Xây dựng khu chợ"
 
 msgid "Buildings"
 msgstr "Công trình"
-
-msgid "Built"
-msgstr "Đã xây"
 
 msgid "Burns wood slowly into charcoal."
 msgstr "Đốt gỗ chậm rãi thành than."
@@ -2801,9 +2804,6 @@ msgstr "Trong 24 phút qua"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
-
-msgid "In your storehouse: place it with Build"
-msgstr "Trong kho: đặt bằng Xây dựng"
 
 msgid "Inari shrine"
 msgstr "Đền Inari"
@@ -5849,6 +5849,9 @@ msgstr "Dụng cụ bền hơn"
 
 msgid "Top level"
 msgstr "Cấp cao nhất"
+
+msgid "Top: 4 of them"
+msgstr "Tối đa: 4"
 
 msgid "Toshi"
 msgstr "Toshi"

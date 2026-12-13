@@ -54,6 +54,7 @@ static func _family_item(game: GameState, family: String) -> String:
 
 static func _product(game: GameState, ws: String) -> String:
 	var best: RecipeData = null
+	ws = MarketRules.base_of(ws)  # (D510)
 	for r: RecipeData in game.recipes.values():
 		if String(r.workshop) == ws and (best == null or r.unlock_level < best.unlock_level):
 			best = r

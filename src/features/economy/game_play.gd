@@ -136,7 +136,7 @@ func unlocks_at(lv: int) -> Array:
 		if t.unlock_level == lv:
 			unlocked.append(["town_" + String(t.id), tr(t.display_name)])
 	for id: String in MarketRules.FARM_BUILD:
-		if int(MarketRules.FARM_BUILD[id][1]) == lv:
+		if int(MarketRules.FARM_BUILD[id][1]) == lv and not id.contains("@"):  # (D510: not a copy)
 			unlocked.append([String(FARM_ICONS[id]), tr(String(FARM_NAMES[id]))])
 	if catalog != null:
 		for e: Dictionary in catalog.entries:
@@ -4751,6 +4751,7 @@ func _sorted_items(kind: int) -> Array[ItemData]:
 
 func _recipes_for(ws: String) -> Array[RecipeData]:
 	var out: Array[RecipeData] = []
+	ws = MarketRules.base_of(ws)  # (D510: a copy makes its base's recipes)
 	for r: RecipeData in game.recipes.values():
 		if String(r.workshop) == ws:
 			out.append(r)
@@ -5914,24 +5915,27 @@ func _store_animals(w: CatalogWindow) -> void:
 ## The farm's buildings to build (a site until built): the pens (animals: true) or the workshops (the feed mill, the grill).
 func _build_cards(w: CatalogWindow, farm: FarmBase, animals: bool) -> void:
 	for id: String in MarketRules.FARM_BUILD:
-		if MarketRules.ANIMALS.has(id) != animals:
+		if MarketRules.ANIMALS.has(id) != animals or id.contains("@"):
 			continue
 		var spec: Array = MarketRules.FARM_BUILD[id]
-		var built: bool = game.farm_built.has(id)
-		if built and not animals:
-			continue  # (a built workshop: its upgrades follow)
-		# polish-03 #14: bought here into the storehouse, set down with build mode (Place…)
-		var owned: bool = int(game.decor_owned.get("building:" + id, 0)) > 0
+		# polish-03 #14: bought here into the storehouse, set down with build mode (Place…); D510 (the owner: "the player
+		# can have several of the same factory or pen, the next one dearer"): one more each time, up to 4
+		var built: int = MarketRules.copies_built(game, id)
+		var owned: int = int(game.decor_owned.get("building:" + id, 0))
+		var price: int = MarketRules.copy_price(game, id)
 		var bid: String = id
-		var sub: String = tr("Built") if built else (tr("In your storehouse: place it with Build") if owned else \
-			((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else Money.t("%d銭") % int(spec[0])))
-		w.card(String(FARM_ICONS[id]), tr(String(FARM_NAMES[id])), sub,
-			not built and not owned and game.level >= int(spec[1]) and game.coins >= int(spec[0]), func() -> void:
+		var sub: String = tr("Top: 4 of them") if price < 0 else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) \
+			else Money.t("%d銭") % price)
+		var title: String = tr(String(FARM_NAMES[id])) + ("  %d" % (built + owned + 1) if built + owned > 0 and price >= 0 else "")
+		var card: Button = w.card(String(FARM_ICONS[id]), title, sub,
+			price >= 0 and game.level >= int(spec[1]) and game.coins >= price, func() -> void:
 				var r: BackendResult = await ask(&"pay_build_cart", {"items": [{"key": "building:" + bid, "qty": 1}]})
 				if r.accepted:
 					_sound(&"coin")
 					hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
 					_refresh_window())
+		if built > 0 or owned > 0:  # (how many stand, how many wait to be placed)
+			BuildShop.tag(card, (tr("%d built") % built) + ("  ·  " + tr("%d to place") % owned if owned > 0 else ""), Color("8a6a3a"))
 
 
 func _store_workshops(w: CatalogWindow) -> void:
@@ -11487,6 +11491,8 @@ func _item_story(item: ItemData) -> Array:
 		ItemData.Kind.MATERIAL:
 			out.append(["wood", tr("A material: for building, upgrades and crafting."), ""])
 	for pen: Variant in MarketRules.ANIMALS:  # (an animal's product)
+		if String(pen).contains("@"):
+			continue  # (D510: a copy says nothing new)
 		var spec: Dictionary = MarketRules.ANIMALS[pen]
 		if String(spec.product) == id:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData

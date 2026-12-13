@@ -24,6 +24,9 @@ msgstr "하루 %d"
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
 
+msgid "%d built"
+msgstr "%d채 지음"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "선반에 상품 %d종, 각 최대 %d개"
 
@@ -89,6 +92,9 @@ msgstr "오늘 할 일 %d개, 받은 보상 %d개. 마을이 자랄수록 할 �
 
 msgid "%d things found"
 msgstr "%d개 발견"
+
+msgid "%d to place"
+msgstr "놓을 것 %d"
 
 msgid "%d unread"
 msgstr "읽지 않음 %d개"
@@ -983,9 +989,6 @@ msgstr "시장 짓기"
 
 msgid "Buildings"
 msgstr "건물"
-
-msgid "Built"
-msgstr "건설됨"
 
 msgid "Burns wood slowly into charcoal."
 msgstr "나무를 천천히 구워 숯을 만들어요."
@@ -2801,9 +2804,6 @@ msgstr "최근 24분"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
-
-msgid "In your storehouse: place it with Build"
-msgstr "창고에 있어요: 건설로 배치하세요"
 
 msgid "Inari shrine"
 msgstr "이나리 신사"
@@ -5849,6 +5849,9 @@ msgstr "도구 내구도 증가"
 
 msgid "Top level"
 msgstr "최고 레벨"
+
+msgid "Top: 4 of them"
+msgstr "최대: 4채"
 
 msgid "Toshi"
 msgstr "토시"

@@ -24,6 +24,9 @@ msgstr "%d в день"
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
+msgid "%d built"
+msgstr "Построено: %d"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d товаров на полке, до %d каждого"
 
@@ -89,6 +92,9 @@ msgstr "Сегодня заданий: %d, получено: %d. Чем боль
 
 msgid "%d things found"
 msgstr "Найдено: %d"
+
+msgid "%d to place"
+msgstr "Разместить: %d"
 
 msgid "%d unread"
 msgstr "Непрочитанных: %d"
@@ -983,9 +989,6 @@ msgstr "Строим рынок"
 
 msgid "Buildings"
 msgstr "Постройки"
-
-msgid "Built"
-msgstr "Построено"
 
 msgid "Burns wood slowly into charcoal."
 msgstr "Медленно пережигает древесину в уголь."
@@ -2801,9 +2804,6 @@ msgstr "За последние 24 минуты"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
-
-msgid "In your storehouse: place it with Build"
-msgstr "На складе: поставьте через «Строить»"
 
 msgid "Inari shrine"
 msgstr "Храм Инари"
@@ -5849,6 +5849,9 @@ msgstr "Инструменты служат дольше"
 
 msgid "Top level"
 msgstr "Макс. уровень"
+
+msgid "Top: 4 of them"
+msgstr "Максимум: 4"
 
 msgid "Toshi"
 msgstr "Тоси"

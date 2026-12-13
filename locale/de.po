@@ -24,6 +24,9 @@ msgstr "%d pro Tag"
 msgid "%d blueprints built"
 msgstr "%d Pläne gebaut"
 
+msgid "%d built"
+msgstr "%d gebaut"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d Waren im Regal, bis zu %d von jeder"
 
@@ -89,6 +92,9 @@ msgstr "Heute %d Aufgaben, %d abgeholt. Mehr Aufgaben, je größer die Stadt wir
 
 msgid "%d things found"
 msgstr "%d Funde"
+
+msgid "%d to place"
+msgstr "%d zu platzieren"
 
 msgid "%d unread"
 msgstr "%d ungelesen"
@@ -983,9 +989,6 @@ msgstr "Den Markt bauen"
 
 msgid "Buildings"
 msgstr "Gebäude"
-
-msgid "Built"
-msgstr "Gebaut"
 
 msgid "Burns wood slowly into charcoal."
 msgstr "Brennt Holz langsam zu Holzkohle."
@@ -2801,9 +2804,6 @@ msgstr "In den letzten 24 Minuten"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Früher, wenn die Laternen brannten, kamen nachts die Geister zum Markt."
-
-msgid "In your storehouse: place it with Build"
-msgstr "Im Lager: mit Bauen platzieren"
 
 msgid "Inari shrine"
 msgstr "Inari-Schrein"
@@ -5849,6 +5849,9 @@ msgstr "Werkzeuge halten länger"
 
 msgid "Top level"
 msgstr "Höchste Stufe"
+
+msgid "Top: 4 of them"
+msgstr "Höchstens 4"
 
 msgid "Toshi"
 msgstr "Toshi"

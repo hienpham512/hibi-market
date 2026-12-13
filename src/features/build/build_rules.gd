@@ -65,11 +65,12 @@ func price_of(key: String) -> Vector2i:
 		if kind != "pond" and not FarmLandRules.can_place_more(game, kind == "paddy"):
 			return Vector2i(-1, 0)
 		return FarmLandRules.price(game, kind == "paddy", kind)
-	if key.begins_with("building:"):  # (polish-03 #14: a farm workshop or pen, one of each)
+	if key.begins_with("building:"):  # (polish-03 #14; D510: several of each, the next one dearer, at most 4)
 		var b: FarmBuildingData = MarketRules.farm_building(key.trim_prefix("building:"))
-		if b == null or game.farm_built.has(String(b.id)) or int(game.decor_owned.get(key, 0)) > 0:
+		if b == null:
 			return Vector2i(-1, 0)
-		return Vector2i(b.cost, b.unlock_level)
+		var price: int = MarketRules.copy_price(game, String(b.id))
+		return Vector2i(price, b.unlock_level) if price >= 0 else Vector2i(-1, 0)
 	return Vector2i(-1, 0)
 
 
