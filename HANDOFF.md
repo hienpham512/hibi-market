@@ -1,5 +1,24 @@
 # HANDOFF — start here
 
+## Latest — 13 Dec, night (D500-D517, branch `feature/loading-screen`, not merged or pushed)
+437 tests pass; smoke play clean. The synced test copy now has its own data folder ("HIBI Market Test", D508): test
+games never touch the owner's saves or cache. Done since D499:
+- Staff: a dearer helper starts at a higher level (D500) and each has a special skill (D501). Shorter names (D502).
+- Market: customers wait on a store's seats and eat at the nearest free seat (D503); item details name the workshop,
+  ingredients and sellers (D504).
+- UI: no sideways scroll, rows never stretch buttons (D505); the bottom bar is a Toolkit at the bottom right that opens
+  upwards (D506, D506b); portraits one size (D506).
+- Build: bridges over any water (D507); floating lanterns, flower raft, water torii (D509).
+- Farm buildings like Hibi Town: as many as wanted, same name, a new one once the rest are fully upgraded, dearer each
+  time (D510, D510b); Tama's store and build mode one card a kind (D510c).
+- Woods and mountain: the tool shown and at work, things gone until they grow back, nothing or double by skill (D511);
+  animals chased and caught, kept as pets or sold (D512); pets on the farm, fed and petted by circling the mouse
+  (D513); a lake and a cave with animal traps (D514); wild fruit trees, berries, flowers, bees' nests (D515); their own
+  air and sound (D516). Kokoro wishes at the temple (D517).
+**Open for the owner:** wish prices (coins/8) and three a day; keeper rush limit 500/day; the bees' nests use the farm's
+hive model (a wild nest model would be new art); the woods' morning mist shows only as haze; the pet card is a full
+window; pets have no names of their own.
+
 ## Latest — 13 Dec, evening (D461-D499, branch `feature/loading-screen`, not merged or pushed)
 423 tests pass; smoke play clean. The owner's redesign choices are in memory (bottom bar HUD, ezu map, line icons for
 the interface and pictures for things). Done today on this branch, by area:
