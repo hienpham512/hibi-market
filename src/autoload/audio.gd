@@ -127,6 +127,16 @@ func play_ambient(ambient_id: StringName) -> void:
 	ambient_changed.emit(ambient_id, path)
 
 
+## D541: crossfades to an ambient loop by its file (the owner's ambience beds, found by name, not in the library);
+## the same file is never restarted.
+func play_ambient_path(path: String) -> void:
+	if StringName(path) == current_ambient:
+		return
+	current_ambient = StringName(path)
+	var shown: String = _crossfade(_ambient, path)
+	ambient_changed.emit(StringName(path), shown)
+
+
 ## The music file playing now ("" for silence).
 func current_music_path() -> String:
 	return _music.path

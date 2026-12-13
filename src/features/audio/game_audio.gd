@@ -45,13 +45,15 @@ func _process(delta: float) -> void:
 		_music = id
 		Audio.play_music(id)
 	var night: bool = h < 5.0 or h >= 19.0
-	var kind: int = int(Weather.draw(UtcClock.shared().now())[0])
+	var weather: Array = Weather.draw(UtcClock.shared().now())
+	var kind: int = int(weather[0])
+	var own_bed: bool = _ambience(place, night, kind, bool(weather[1]))  # (D541: the owner's beds first)
 	# (D234, the owner: "happier, a crowded market": the market by day is busy: its crowd, with chimes in it)
 	# (D516, the owner: "make the woods and the mountain different": leaves in the woods by day, wind on the mountain
 	# day and night)
 	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"mountain_wind" if place == &"mountain" else (&"night_insects" if night \
 		else (&"market_crowd" if place == &"market" else (&"forest_leaves" if place == &"forest" else &""))))
-	if amb != _ambient:
+	if not own_bed and amb != _ambient:
 		_ambient = amb
 		Audio.play_ambient(amb)
 	if place == &"market" and not night:
@@ -59,6 +61,136 @@ func _process(delta: float) -> void:
 		if _call_in <= 0.0:
 			_call_in = randf_range(6.0, 12.0)
 			_stall_call()
+
+
+# --- D541: the ambience beds, one-shots and weather (the owner's files) ---------------------------------------------
+
+## D541 (the owner's sound list: a day and a night bed for each area, short sounds now and then over it, the weather on
+## top, the night spirits' giggles): files by name, so adding one needs no code:
+##   assets/audio/ambience/<area>/<area>_day_bed.ogg, <area>_night_bed.ogg    (area: farm, market, woods, mountain)
+##   assets/audio/ambience/<area>/day_<anything>.ogg, night_<anything>.ogg    the one-shots, any number
+##   assets/audio/ambience/weather/rain.ogg, wind.ogg (loops), thunder.ogg (heavy rain, now and then)
+##   assets/audio/voice/spirit/giggle.ogg, hum.ogg                            a night spirit at the market, now and then
+## An area without its bed keeps the old loops (D231, D516). See assets/audio/ambience/README.md.
+const AMBIENCE_DIR: String = "res://assets/audio/ambience/"
+const AREA_DIRS: Dictionary = {&"farm": "farm", &"market": "market", &"forest": "woods", &"mountain": "mountain"}
+const ONE_SHOT_GAP: Vector2 = Vector2(7.0, 18.0)  # (seconds between two one-shots)
+const THUNDER_GAP: Vector2 = Vector2(25.0, 60.0)
+const SPIRIT_GAP: Vector2 = Vector2(9.0, 22.0)
+const SPIRIT_SOUNDS: Array[String] = ["res://assets/audio/voice/spirit/giggle.ogg", "res://assets/audio/voice/spirit/hum.ogg"]
+var _weather_player: AudioStreamPlayer
+var _weather_path: String = "__"
+var _shot_in: float = 5.0
+var _thunder_in: float = 20.0
+var _spirit_in: float = 8.0
+var _shots_cache: Dictionary = {}  # "area|day" -> Array[String]
+
+
+## The bed, the weather layer and the one-shots for this place and hour; false when the area has no bed of its own
+## (the old loops then play).
+func _ambience(place: StringName, night: bool, kind: int, heavy: bool) -> bool:
+	var area: String = String(AREA_DIRS.get(place, ""))
+	var part: String = "night" if night else "day"
+	var bed: String = "%s%s/%s_%s_bed.ogg" % [AMBIENCE_DIR, area, area, part]
+	if area.is_empty() or not ResourceLoader.exists(bed):
+		_set_weather("")
+		return false
+	Audio.play_ambient_path(bed)
+	_ambient = &"__bed"
+	var wet: String = AMBIENCE_DIR + "weather/" + ("rain.ogg" if kind == Weather.Kind.RAIN else ("wind.ogg" if kind == Weather.Kind.SNOW and heavy else ""))
+	_set_weather(wet if not wet.ends_with("/") and ResourceLoader.exists(wet) else "")
+	_shot_in -= 1.0
+	if _shot_in <= 0.0:
+		_shot_in = randf_range(ONE_SHOT_GAP.x, ONE_SHOT_GAP.y)
+		var shots: Array = _one_shots(area, part)
+		if not shots.is_empty():
+			_play_flat(String(shots[randi() % shots.size()]), randf_range(-12.0, -5.0))
+	if kind == Weather.Kind.RAIN and heavy:
+		_thunder_in -= 1.0
+		if _thunder_in <= 0.0:
+			_thunder_in = randf_range(THUNDER_GAP.x, THUNDER_GAP.y)
+			_play_flat(AMBIENCE_DIR + "weather/thunder.ogg", -8.0)
+	if place == &"market" and night:
+		_spirit_in -= 1.0
+		if _spirit_in <= 0.0:
+			_spirit_in = randf_range(SPIRIT_GAP.x, SPIRIT_GAP.y)
+			_spirit_sound()
+	return true
+
+
+## The area's one-shots for day or night: every <part>_*.ogg in its folder (listed once).
+func _one_shots(area: String, part: String) -> Array:
+	var key: String = area + "|" + part
+	if not _shots_cache.has(key):
+		var found: Array = []
+		var dir: String = AMBIENCE_DIR + area + "/"
+		for f: String in ResourceLoader.list_directory(dir):  # (empty when the folder isn't there; works in exports)
+			if f.begins_with(part + "_") and f.ends_with(".ogg") and not f.ends_with("_bed.ogg"):
+				found.append(dir + f)
+		_shots_cache[key] = found
+	return _shots_cache[key]
+
+
+## The weather loop over the bed ("" none), faded in and out.
+func _set_weather(path: String) -> void:
+	if path == _weather_path:
+		return
+	_weather_path = path
+	if _weather_player == null:
+		_weather_player = AudioStreamPlayer.new()
+		_weather_player.bus = &"Ambient" if AudioServer.get_bus_index(&"Ambient") >= 0 else &"Master"
+		add_child(_weather_player)
+	var p: AudioStreamPlayer = _weather_player
+	if path.is_empty():
+		if p.playing:
+			p.create_tween().tween_property(p, ^"volume_db", -40.0, 1.5).finished.connect(p.stop)
+		return
+	var stream := load(path) as AudioStream
+	if stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	p.stream = stream
+	p.volume_db = -40.0
+	p.play()
+	p.create_tween().tween_property(p, ^"volume_db", -4.0, 2.0)
+
+
+## A one-shot over the bed (not placed in the world), a little varied each time.
+func _play_flat(path: String, db: float) -> void:
+	if not ResourceLoader.exists(path) or not Audio.output_enabled:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = load(path)
+	p.bus = &"Ambient" if AudioServer.get_bus_index(&"Ambient") >= 0 else &"Master"
+	p.volume_db = db
+	p.pitch_scale = randf_range(0.94, 1.06)
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+## A giggle or a hum from one of the night's spirits at the market, from where they stand.
+func _spirit_sound() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null:
+		return
+	var spirits: Array = []
+	for c: Variant in market.visitors.walking:
+		var v: Dictionary = market.visitors.walking[c]
+		if is_instance_valid(c) and (c as Node3D).visible and v.has("profile") and (v.profile as CustomerProfile).night:
+			spirits.append(c)
+	var sounds: Array = SPIRIT_SOUNDS.filter(func(s: String) -> bool: return ResourceLoader.exists(s))
+	if spirits.is_empty() or sounds.is_empty():
+		return
+	var p := AudioStreamPlayer3D.new()
+	p.stream = load(String(sounds[randi() % sounds.size()]))
+	p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+	p.unit_size = 10.0
+	p.max_distance = 60.0
+	p.pitch_scale = randf_range(0.92, 1.12)
+	p.position = Vector3(0, 1.2, 0)
+	(spirits[randi() % spirits.size()] as Node3D).add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
 
 
 ## D234: now and then a seller or a shopkeeper calls out いらっしゃいませ from their stall.

@@ -6851,3 +6851,13 @@ stall_levels, town_objects, world_objects) runs before export:
   big kite, taiyaki sign, the giant fox gate; the fish, umbrellas and noodle bowl on every level) keep their own.
 - In the game a model with a RoofIcon gets no signboard over it as well (PlaceBase._place_scene).
 64 models rebuilt (the generators reproduced the old ones exactly before the pass). Probe tools/smoke/shops_shot.gd.
+
+## D541 — The owner's ambience: a bed per area and time, one-shots, weather, spirit giggles (13 Dec 2026)
+The owner's sound list (prompts for a sound-effect tool and a voice tool, which the owner runs) and their choice "you
+generate, I wire in". GameAudio._ambience plays, by name (assets/audio/ambience/README.md lists every file):
+<area>/<area>_day_bed.ogg and _night_bed.ogg (farm, market, woods for the forest, mountain; day 5–19), any
+<area>/day_*.ogg or night_*.ogg as one-shots every 7–18 s (-5 to -12 dB, pitch a little varied: adding one needs no
+code), weather/rain.ogg in rain and weather/wind.ogg in heavy snow over the bed, weather/thunder.ogg now and then in
+heavy rain, and voice/spirit/giggle.ogg and hum.ogg from a night spirit customer at the market now and then. An area
+without its bed keeps the old loops (D231, D516). Audio.play_ambient_path crossfades a bed by file. Market lines from
+the voice tool replace voice/<set>/<line>.ogg. Probe tools/smoke/ambience_probe.gd (stand-ins in the test copy).
