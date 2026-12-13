@@ -518,9 +518,13 @@ static func is_day_hour(h: float) -> bool:
 	return h >= DAY_FROM and h < DAY_TO
 
 
+## Tests switch the shifts off (every staff member at work whatever the hour), so they never hang on the clock.
+static var shifts_on: bool = true
+
+
 func on_shift(who: String) -> bool:
 	var d: StaffData = staff_type(who)
-	if d == null or d.shift == "all":
+	if d == null or d.shift == "all" or not shifts_on:
 		return true
 	return is_day_hour(GameClock.hour()) == (d.shift != "night")
 

@@ -3987,11 +3987,14 @@ func _welcome_at(m: MarketBase, uid: String, came: Array[CustomerProfile]) -> vo
 func open_business(p: PlaceBase, slot: BuildingSlot) -> void:
 	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.6, 0), p.camera,
 		func(b: ActionBubble) -> void:
-			b.header("star", "%s  %d" % [business_name(slot), slot.level])
+			b.header("star", "%s  ·  %s" % [business_name(slot), tr("Lv%d") % slot.level])
 			_upgrade_action(b, p, slot))
 
 
 func business_name(slot: BuildingSlot) -> String:
+	# (the owner's screenshot "P 229 2": a place built in the market has a uid for its id: its own name, or its kind's)
+	if game.lot_type(slot.id) != null:
+		return _place_label(slot)
 	var base := String(slot.id)
 	var cut: int = base.rfind("_")
 	if cut > 0 and base.substr(cut + 1).is_valid_int():

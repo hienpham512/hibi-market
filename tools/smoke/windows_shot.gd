@@ -23,6 +23,12 @@ func _open(name: String) -> void:
 		"shop": p.open_shop()
 		"storehouse": p.open_storehouse()
 		"staff": p.open_staff()
+		"business":  # (the upgrade bubble of a place built in the market: its name, not its uid)
+			pl.switch_to(&"market")
+			var m = pl.places[&"market"]
+			for slot in m.layout.buildings:
+				if String(slot.id) == "p229":
+					p.open_business(m, slot)
 		"job_pick":  # (D524: the job card after hiring)
 			var who: String = String(pl.game.staff.keys()[0])
 			p._pick_job(who, pl.game.staff_type(who))

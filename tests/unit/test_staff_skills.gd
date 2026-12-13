@@ -97,4 +97,13 @@ func test_night_spirits_and_shifts() -> void:
 			assert_eq(d.shift, "day", "%s works by day" % d.id)
 	assert_eq(spirits, 8, "eight night spirits")
 	assert_true(GameState.is_day_hour(12.0) and not GameState.is_day_hour(22.0) and not GameState.is_day_hour(3.0), "day is 5 to 19")
+	GameState.shifts_on = true
+	g.staff["s01_okane"] = {"job": "store:x", "level": 1}
+	g.staff["y01_kitsune_lady"] = {"job": "store:x", "level": 1}
+	var day: bool = GameState.is_day_hour(GameClock.hour())
+	assert_eq(g.on_shift("s01_okane"), day, "the day seller works by day only")
+	assert_eq(g.on_shift("y01_kitsune_lady"), not day, "the night spirit by night only")
+	assert_eq(g.sellers_at("x", true).size(), 2, "both put there")
+	assert_eq(g.sellers_at("x").size(), 1, "one at work now")
+	GameState.shifts_on = false
 	g.free()

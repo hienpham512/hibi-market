@@ -6720,3 +6720,9 @@ Fixes after looking (13 Dec): the build bar's cards came back (UiPanel styles it
 built): they are cleared once each panel is ready; in the job card after hiring the favourite's star was drawn huge:
 18 px. Seen in pictures: the job card (win_job_pick.png), the bar without cards (win_build_bar.png), and a stall's
 day seller by day and its night spirit by night (tools/smoke/night_staff_shot.gd: shift_day.png, shift_night.png).
+
+## D528 — A built place's upgrade bubble shows its name; tests don't hang on the game's hour (13 Dec 2026)
+The owner (a screenshot: "P 229 2"): a place built in the market has its uid for an id, and the upgrade bubble printed
+it, capitalised, and its level: now its own name or its kind ("Dango café · Lv2"). Tests: GameState.shifts_on (set off
+by the test runner) keeps every staff member at work whatever the hour, so no test depends on the game's clock (three
+failed at night after D527); the shift test switches them on and checks a day seller and a night spirit.

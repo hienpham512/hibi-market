@@ -84,6 +84,7 @@ func _unexpected(errors: PackedStringArray, expected: PackedStringArray) -> Pack
 
 
 func _run_all() -> void:
+	load("res://src/features/economy/game_state.gd").shifts_on = false  # (D527: no test hangs on the game's hour)
 	var collector := ErrorCollector.new()
 	OS.add_logger(collector)
 	var passed: int = 0
