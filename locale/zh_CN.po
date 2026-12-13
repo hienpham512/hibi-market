@@ -4269,6 +4269,9 @@ msgstr "摆放田块"
 msgid "Place rice paddies"
 msgstr "摆放水田"
 
+msgid "Place the one you have first"
+msgstr "先放置已有的那个"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "放置它们：提升小镇氛围。"
 
@@ -5856,9 +5859,6 @@ msgstr "工具更耐用"
 msgid "Top level"
 msgstr "最高级"
 
-msgid "Top: 4 of them"
-msgstr "上限：4座"
-
 msgid "Toshi"
 msgstr "俊"
 
@@ -6038,6 +6038,9 @@ msgstr "升级"
 
 msgid "Upgrade 5 times"
 msgstr "升级 5 次"
+
+msgid "Upgrade it fully first"
+msgstr "先完全升级"
 
 msgid "Upgrade to level %d"
 msgstr "升级到等级 %d"

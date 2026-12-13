@@ -5928,12 +5928,12 @@ func _build_cards(w: CatalogWindow, farm: FarmBase, animals: bool) -> void:
 		var built: int = MarketRules.copies_built(game, id)
 		var owned: int = int(game.decor_owned.get("building:" + id, 0))
 		var price: int = MarketRules.copy_price(game, id)
+		var block: StringName = MarketRules.copy_block(game, id)
 		var bid: String = id
-		var sub: String = tr("Top: 4 of them") if price < 0 else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) \
-			else Money.t("%d銭") % price)
-		var title: String = tr(String(FARM_NAMES[id])) + ("  %d" % (built + owned + 1) if built + owned > 0 and price >= 0 else "")
-		var card: Button = w.card(String(FARM_ICONS[id]), title, sub,
-			price >= 0 and game.level >= int(spec[1]) and game.coins >= price, func() -> void:
+		var sub: String = tr("Place the one you have first") if block == &"waiting" else (tr("Upgrade it fully first") if block == &"upgrade" \
+			else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else Money.t("%d銭") % price))
+		var card: Button = w.card(String(FARM_ICONS[id]), tr(String(FARM_NAMES[id])), sub,
+			block == &"" and game.level >= int(spec[1]) and game.coins >= price, func() -> void:
 				var r: BackendResult = await ask(&"pay_build_cart", {"items": [{"key": "building:" + bid, "qty": 1}]})
 				if r.accepted:
 					_sound(&"coin")
@@ -11539,7 +11539,7 @@ func open_building_info(id: String, title: String) -> void:
 				made.append(tr(out.display_name))
 		if not made.is_empty():
 			lines.append(["build", tr("Makes"), ", ".join(made.slice(0, 8)) + (" …" if made.size() > 8 else "")])
-		if MarketRules.FACTORY_PRICE.has(id):
+		if MarketRules.FACTORY_PRICE.has(MarketRules.base_of(id)):
 			var step: int = MarketRules.factory_step(game, id)
 			lines.append(["star", tr("Step %d/%d") % [step, MarketRules.FACTORY_STEPS.size()], tr("Places %d") % MarketRules.queue_size(step)])
 	if fb != null:

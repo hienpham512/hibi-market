@@ -4269,6 +4269,9 @@ msgstr "Поставить участки"
 msgid "Place rice paddies"
 msgstr "Поставить рисовые поля"
 
+msgid "Place the one you have first"
+msgstr "Сначала поставьте имеющийся"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Ставьте их: они поднимают атмосферу города."
 
@@ -5856,9 +5859,6 @@ msgstr "Инструменты служат дольше"
 msgid "Top level"
 msgstr "Макс. уровень"
 
-msgid "Top: 4 of them"
-msgstr "Максимум: 4"
-
 msgid "Toshi"
 msgstr "Тоси"
 
@@ -6038,6 +6038,9 @@ msgstr "Улучшить"
 
 msgid "Upgrade 5 times"
 msgstr "Улучшите 5 раз"
+
+msgid "Upgrade it fully first"
+msgstr "Сначала улучшите до конца"
 
 msgid "Upgrade to level %d"
 msgstr "Улучшить до уровня %d"

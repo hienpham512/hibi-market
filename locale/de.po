@@ -4269,6 +4269,9 @@ msgstr "Felder platzieren"
 msgid "Place rice paddies"
 msgstr "Reisfelder platzieren"
 
+msgid "Place the one you have first"
+msgstr "Erst den vorhandenen platzieren"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Platziere sie: Sie heben die Atmosphäre der Stadt."
 
@@ -5856,9 +5859,6 @@ msgstr "Werkzeuge halten länger"
 msgid "Top level"
 msgstr "Höchste Stufe"
 
-msgid "Top: 4 of them"
-msgstr "Höchstens 4"
-
 msgid "Toshi"
 msgstr "Toshi"
 
@@ -6038,6 +6038,9 @@ msgstr "Ausbauen"
 
 msgid "Upgrade 5 times"
 msgstr "Verbessere 5 Mal"
+
+msgid "Upgrade it fully first"
+msgstr "Erst voll ausbauen"
 
 msgid "Upgrade to level %d"
 msgstr "Auf Stufe %d verbessern"

@@ -69,8 +69,9 @@ func price_of(key: String) -> Vector2i:
 		var b: FarmBuildingData = MarketRules.farm_building(key.trim_prefix("building:"))
 		if b == null:
 			return Vector2i(-1, 0)
-		var price: int = MarketRules.copy_price(game, String(b.id))
-		return Vector2i(price, b.unlock_level) if price >= 0 else Vector2i(-1, 0)
+		if MarketRules.copy_block(game, String(b.id)) != &"":  # (D510b: the ones there fully upgraded first)
+			return Vector2i(-1, 0)
+		return Vector2i(MarketRules.copy_price(game, String(b.id)), b.unlock_level)
 	return Vector2i(-1, 0)
 
 

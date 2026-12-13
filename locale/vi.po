@@ -4269,6 +4269,9 @@ msgstr "Đặt ô đất"
 msgid "Place rice paddies"
 msgstr "Đặt ruộng lúa"
 
+msgid "Place the one you have first"
+msgstr "Đặt cái đang có trước"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
 
@@ -5856,9 +5859,6 @@ msgstr "Dụng cụ bền hơn"
 msgid "Top level"
 msgstr "Cấp cao nhất"
 
-msgid "Top: 4 of them"
-msgstr "Tối đa: 4"
-
 msgid "Toshi"
 msgstr "Toshi"
 
@@ -6038,6 +6038,9 @@ msgstr "Nâng cấp"
 
 msgid "Upgrade 5 times"
 msgstr "Nâng cấp 5 lần"
+
+msgid "Upgrade it fully first"
+msgstr "Nâng cấp tối đa trước"
 
 msgid "Upgrade to level %d"
 msgstr "Nâng lên cấp %d"

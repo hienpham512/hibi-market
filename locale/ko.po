@@ -4269,6 +4269,9 @@ msgstr "구획 놓기"
 msgid "Place rice paddies"
 msgstr "논 놓기"
 
+msgid "Place the one you have first"
+msgstr "먼저 가진 것을 놓아요"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "놓아 보세요: 마을 분위기가 올라가요."
 
@@ -5856,9 +5859,6 @@ msgstr "도구 내구도 증가"
 msgid "Top level"
 msgstr "최고 레벨"
 
-msgid "Top: 4 of them"
-msgstr "최대: 4채"
-
 msgid "Toshi"
 msgstr "토시"
 
@@ -6038,6 +6038,9 @@ msgstr "업그레이드"
 
 msgid "Upgrade 5 times"
 msgstr "5번 업그레이드하기"
+
+msgid "Upgrade it fully first"
+msgstr "먼저 끝까지 업그레이드해요"
 
 msgid "Upgrade to level %d"
 msgstr "레벨 %d로 업그레이드"

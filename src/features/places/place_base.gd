@@ -359,7 +359,7 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
 		model.scale = Vector3.ONE * FARM_SITE_SCALE  # (D214: a farm building's site only as big as what goes there)
 	ground_contact(model, "")
-	if model != null and game != null and MarketRules.FACTORY_PRICE.has(String(slot.id)):  # (D190: a workshop at work)
+	if model != null and game != null and MarketRules.FACTORY_PRICE.has(MarketRules.base_of(String(slot.id))):  # (D190: a workshop at work)
 		var life_ws := WorkshopLife.new()
 		life_ws.name = "WorkshopLife"
 		model.add_child(life_ws)
@@ -564,9 +564,8 @@ func farm_building_slot(id: String) -> BuildingSlot:
 	var slot := BuildingSlot.new()
 	slot.id = StringName(id)
 	slot.display_name = d.display_name
-	if MarketRules.copy_number(id) > 1:  # (D510: "Smokehouse 2")
+	if MarketRules.copy_number(id) > 1:  # (D510: a copy, the same name)
 		MarketRules.register_copy(id)
-		slot.display_name = tr(d.display_name) + " %d" % MarketRules.copy_number(id)
 	for path: String in d.models:
 		var scene := load(path) as PackedScene
 		if scene != null:

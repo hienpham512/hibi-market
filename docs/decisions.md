@@ -6541,3 +6541,13 @@ disappears and comes back after a cooldown". In the woods and on the mountain:
 Probe tools/smoke/forest_gather_shot.gd (gather_hover / gather_work / gather_after).
 Next, as proposed to the owner: catching animals (3× bigger, run and hide, keep or sell), pets on the farm, traps at
 the woods' lake and the mountain's cave, the woods and the mountain made different, kokoro wishes at the temple.
+
+## D510b — Factories and pens like Hibi Town: as many as wanted, the same name, a new one once the rest are fully upgraded (13 Dec 2026)
+The owner corrected D510: "like Hibi Town, the player can build as many factories and animal pens as they want; no
+names needed, they can be the same; a new one can be bought only when the first one is fully upgraded". No limit
+(next_copy_id counts on: base@2, base@3…); the price still rises (×1.5, ×2, ×3, then ×4, ×5…); copies keep their
+base's name (no "2"); another is for sale only when every one standing is fully upgraded (`fully_upgraded`: a pen all
+its "bigger" steps, a factory all its upgrade steps, a workshop with no upgrades always) and none waits in the
+storehouse (`copy_block`: &"upgrade" / &"waiting"; the store card says "Upgrade it fully first" / "Place the one you
+have first"; build mode leaves it out). A copy's factory upgrades use its base's prices. Tests: test_farm_copies.gd
+(six smokehouses, each dearer, each only after the last is fully upgraded; a second coop with its own hens).

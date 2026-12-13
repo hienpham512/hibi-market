@@ -4269,6 +4269,9 @@ msgstr "Posiziona appezzamenti"
 msgid "Place rice paddies"
 msgstr "Posiziona risaie"
 
+msgid "Place the one you have first"
+msgstr "Piazza prima quello che hai"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Posale: alzano l'atmosfera della città."
 
@@ -5856,9 +5859,6 @@ msgstr "Attrezzi più durevoli"
 msgid "Top level"
 msgstr "Livello massimo"
 
-msgid "Top: 4 of them"
-msgstr "Massimo: 4"
-
 msgid "Toshi"
 msgstr "Toshi"
 
@@ -6038,6 +6038,9 @@ msgstr "Migliora"
 
 msgid "Upgrade 5 times"
 msgstr "Migliora 5 volte"
+
+msgid "Upgrade it fully first"
+msgstr "Prima miglioralo al massimo"
 
 msgid "Upgrade to level %d"
 msgstr "Migliora al livello %d"

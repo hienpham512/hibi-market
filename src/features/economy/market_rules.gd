@@ -61,11 +61,11 @@ static func farm_building(id: String) -> FarmBuildingData:
 	return null
 
 
-# --- D510 (the owner: "the player can have several of the same factory or animal pen, the next one dearer"): a
-# copy's id is "<base>@<n>" (smokehouse@2); it shares its base's recipes, animals, name and picture (registered
-# under its own id in the tables) and has its own queue, level, animals and place.
-const COPY_PRICE: Array[float] = [1.0, 1.5, 2.0, 3.0]
-const MAX_COPIES: int = 4
+# --- D510 (the owner: "the player can have several of the same factory or animal pen, the next one dearer"); D510b
+# (the owner: "like Hibi Town: as many as they want, the same name; a new one only when the ones they have are fully
+# upgraded"): a copy's id is "<base>@<n>" (smokehouse@2); it shares its base's recipes, animals, name and picture
+# (registered under its own id in the tables) and has its own queue, level, animals and place.
+const COPY_PRICE: Array[float] = [1.0, 1.5, 2.0, 3.0]  # (then ×4, ×5…)
 
 
 ## The kind a building is ("smokehouse@2" -> "smokehouse").
@@ -91,22 +91,43 @@ static func copies_built(state: GameState, base: String) -> int:
 static func next_copy_id(state: GameState, base: String) -> String:
 	if not state.farm_built.has(base):
 		return base
-	for n: int in range(2, MAX_COPIES + 1):
-		if not state.farm_built.has("%s@%d" % [base, n]):
-			return "%s@%d" % [base, n]
-	return ""
+	var n: int = 2
+	while state.farm_built.has("%s@%d" % [base, n]):
+		n += 1
+	return "%s@%d" % [base, n]
 
 
-## What the next one of `base` costs: its price, ×1.5 for the second, ×2 the third, ×3 the fourth (rounded to 10).
-## -1 when all MAX_COPIES are bought (built or waiting in the storehouse).
+## What the next one of `base` costs: its price, ×1.5 for the second, ×2 the third, ×3 the fourth, then ×4, ×5…
+## (rounded to 10).
 static func copy_price(state: GameState, base: String) -> int:
 	var d: FarmBuildingData = farm_building(base)
 	if d == null:
 		return -1
 	var have: int = copies_built(state, base) + int(state.decor_owned.get("building:" + base, 0))
-	if have >= MAX_COPIES:
-		return -1
-	return int(round(float(d.cost) * COPY_PRICE[have] / 10.0)) * 10
+	var times: float = COPY_PRICE[have] if have < COPY_PRICE.size() else float(have)
+	return int(round(float(d.cost) * times / 10.0)) * 10
+
+
+## D510b: whether a farm building has every upgrade it can have: a pen all its "bigger" steps, a factory all its
+## upgrade steps, a workshop with no upgrades always.
+static func fully_upgraded(state: GameState, id: String) -> bool:
+	var base: String = base_of(id)
+	if ANIMALS.has(base):
+		return next_pen_step(state, id).is_empty()
+	if FACTORY_PRICE.has(base):
+		return next_factory_step(state, id).is_empty()
+	return true
+
+
+## D510b: why another `base` can't be bought now: &"" (it can), &"waiting" (one waits in the storehouse to be placed),
+## &"upgrade" (one standing is not fully upgraded yet).
+static func copy_block(state: GameState, base: String) -> StringName:
+	if int(state.decor_owned.get("building:" + base, 0)) > 0:
+		return &"waiting"
+	for id: Variant in state.farm_built:
+		if base_of(String(id)) == base and not fully_upgraded(state, String(id)):
+			return &"upgrade"
+	return &""
 
 
 ## A copy's entries in the tables under its own id (on load and when it is placed).
@@ -356,7 +377,7 @@ static func next_factory_step(state: GameState, ws: String) -> Dictionary:
 		return {}
 	var n: Array = FACTORY_STEPS[step]
 	return {"queue": int(n[0]), "faster": int(n[1]),
-		"coins": int(round(UPGRADE_PRICE * float(n[2]) * float(FACTORY_PRICE.get(ws, 1.0)) / 10.0)) * 10,
+		"coins": int(round(UPGRADE_PRICE * float(n[2]) * float(FACTORY_PRICE.get(base_of(ws), 1.0)) / 10.0)) * 10,
 		"level": int(n[3]), "items": Materials.upgrade_items(step)}
 
 
@@ -390,7 +411,7 @@ static func craft_seconds_for(state: GameState, recipe: RecipeData, step: int) -
 ## payload: {workshop}
 func _upgrade_factory(r: BackendRequest) -> BackendResult:
 	var ws := String(r.payload.get("workshop", ""))
-	if not FACTORY_PRICE.has(ws):
+	if not FACTORY_PRICE.has(base_of(ws)):  # (D510: a copy upgrades as its base)
 		return _no(&"bad_request")
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):
 		return _no(&"not_built")
@@ -2360,8 +2381,6 @@ func _place_farm_building(r: BackendRequest) -> BackendResult:
 	if int(game.decor_owned.get(key, 0)) <= 0:
 		return _no(&"none_owned")
 	var id: String = next_copy_id(game, base)  # (D510: the first, or the next copy)
-	if id.is_empty():
-		return _no(&"bad_request")
 	game.decor_owned[key] = int(game.decor_owned[key]) - 1
 	if int(game.decor_owned[key]) <= 0:
 		game.decor_owned.erase(key)

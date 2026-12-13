@@ -4269,6 +4269,9 @@ msgstr "Placer des parcelles"
 msgid "Place rice paddies"
 msgstr "Placer des rizières"
 
+msgid "Place the one you have first"
+msgstr "Placez d'abord celui que vous avez"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Placez-les : elles améliorent l'ambiance de la ville."
 
@@ -5856,9 +5859,6 @@ msgstr "Outils plus durables"
 msgid "Top level"
 msgstr "Niveau max"
 
-msgid "Top: 4 of them"
-msgstr "Max : 4"
-
 msgid "Toshi"
 msgstr "Toshi"
 
@@ -6038,6 +6038,9 @@ msgstr "Améliorer"
 
 msgid "Upgrade 5 times"
 msgstr "Améliorer 5 fois"
+
+msgid "Upgrade it fully first"
+msgstr "Améliorez-le d'abord à fond"
 
 msgid "Upgrade to level %d"
 msgstr "Améliorer au niveau %d"
