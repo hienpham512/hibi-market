@@ -15,6 +15,9 @@ msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요.
 msgid "%d (you have %d)"
 msgstr "%d (보유 %d)"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "하루 %d"
 
@@ -6098,6 +6101,9 @@ msgstr "공방"
 
 msgid "World map"
 msgstr "세계 지도"
+
+msgid "Would like"
+msgstr "원하는 것"
 
 msgid "Would like: %s"
 msgstr "원하는 것: %s"

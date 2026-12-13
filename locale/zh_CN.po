@@ -15,6 +15,9 @@ msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
 msgid "%d (you have %d)"
 msgstr "%d（拥有 %d）"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "每天 %d"
 
@@ -6098,6 +6101,9 @@ msgstr "工坊"
 
 msgid "World map"
 msgstr "世界地图"
+
+msgid "Would like"
+msgstr "想要"
 
 msgid "Would like: %s"
 msgstr "想要：%s"

@@ -32,6 +32,17 @@ func _process(_delta: float) -> bool:
 				f.camera.target_position = f.life.helpers[who].position
 				f.camera.target_zoom = 0.12
 				break
+	if OS.get_cmdline_user_args().has("--wish"):  # (D492: a customer's wish bubble)
+		if frame == 60:
+			pl.switch_to(&"market")
+		if frame == 240:
+			var m = pl.places[&"market"]
+			for who in pl.game.requests:
+				var c = m.present_ids.get(StringName(who))
+				if c != null:
+					m.camera.target_position = c.position
+					pl.play.open_request(m, String(who))
+					break
 	if frame == 200 and OS.get_cmdline_user_args().has("--storehouse"):
 		pl.play.open_storehouse()
 	if frame == 215 and OS.get_cmdline_user_args().has("--storehouse") and is_instance_valid(pl.play._window):
@@ -48,9 +59,9 @@ func _process(_delta: float) -> bool:
 		for n in pl.find_children("*", "CanvasLayer", true, false):
 			if String(n.name).contains("Story"):
 				n.visible = false
-	if frame == 260:
+	if frame == (300 if OS.get_cmdline_user_args().has("--wish") else 260):
 		var s: Vector2i = DisplayServer.window_get_size()
-		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "") + ("_storehouse" if OS.get_cmdline_user_args().has("--storehouse") else "") + ("_rest" if OS.get_cmdline_user_args().has("--rest") else "")
+		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "") + ("_storehouse" if OS.get_cmdline_user_args().has("--storehouse") else "") + ("_rest" if OS.get_cmdline_user_args().has("--rest") else "") + ("_wish" if OS.get_cmdline_user_args().has("--wish") else "")
 		root.get_texture().get_image().save_png("res://docs/screenshots/hud_%dx%d%s.png" % [s.x, s.y, suffix])
 		return true
 	return false

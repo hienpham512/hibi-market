@@ -15,6 +15,9 @@ msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えま�
 msgid "%d (you have %d)"
 msgstr "%d（所持 %d）"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "1日%d"
 
@@ -6098,6 +6101,9 @@ msgstr "工房"
 
 msgid "World map"
 msgstr "世界地図"
+
+msgid "Would like"
+msgstr "ほしいもの"
 
 msgid "Would like: %s"
 msgstr "ほしいもの：%s"

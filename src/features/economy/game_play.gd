@@ -754,8 +754,7 @@ func open_request(p: PlaceBase, who: String) -> void:
 		if ask.is_empty():
 			return
 		var have: int = game.count(StringName(ask.item))
-		b.amounts([[String(ask.item), "%d/%d" % [have, int(ask.count)], UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR],
-			["coin", "+%d" % int(ask.coins)], ["heart", "+1"]])
+		b.wish(String(ask.item), have, int(ask.count), [["coin", "+%d" % int(ask.coins)], ["heart", "+1"]])  # (D492: large)
 		b.action("heart", tr("Give"), func() -> void: _give(who), have >= int(ask.count), "", &"primary"))
 
 

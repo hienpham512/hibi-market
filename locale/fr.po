@@ -15,6 +15,9 @@ msgstr "%d graines de %s en main : passez sur les parcelles vides pour planter."
 msgid "%d (you have %d)"
 msgstr "%d (vous avez %d)"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "%d par jour"
 
@@ -6098,6 +6101,9 @@ msgstr "Ateliers"
 
 msgid "World map"
 msgstr "Carte du monde"
+
+msgid "Would like"
+msgstr "Aimerait"
 
 msgid "Would like: %s"
 msgstr "Aimerait : %s"

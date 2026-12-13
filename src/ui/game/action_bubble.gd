@@ -126,7 +126,7 @@ func header(icon_id: String, text: String) -> void:
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(pic)
-	var l: Label = UiStyle.title(text, 12)
+	var l: Label = UiStyle.title(text, 13)  # (D492: a size larger)
 	row.add_child(l)
 	_top.add_child(row)
 	_row = null
@@ -189,6 +189,50 @@ func amounts(pairs: Array) -> void:
 	for pair: Array in pairs:
 		row.add_child(Icons.amount(String(pair[0]), String(pair[1]), 22.0, pair[2] if pair.size() > 2 else UiStyle.TEXT))
 	_top.add_child(row)
+	_row = null
+
+
+## D492 (the owner: "too small info", a customer's wish): what someone would like, large: the good's picture, its name
+## and how many (have / need, green once there are enough), then the rewards at a readable size.
+func wish(item_id: String, have: int, need: int, rewards: Array) -> void:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
+	var ask: Label = UiStyle.label(tr("Would like"), 10, Color(UiPanel.TEXT, 0.7))
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(ask)
+	var item := HBoxContainer.new()
+	item.alignment = BoxContainer.ALIGNMENT_CENTER
+	item.add_theme_constant_override(&"separation", 10)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(item_id)
+	pic.custom_minimum_size = Vector2(60, 60)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if Icons.is_line(item_id):
+		pic.material = Icons.glow_material(&"default")
+	item.add_child(pic)
+	var words := VBoxContainer.new()
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override(&"separation", 0)
+	var nm: Label = UiStyle.title(Icons.name_of(item_id), 13, UiPanel.TEXT)
+	nm.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	words.add_child(nm)
+	var count: Label = UiStyle.title("%d / %d" % [have, need], 16, UiStyle.GOOD if have >= need else Color("ff9c86"))
+	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	words.add_child(count)
+	item.add_child(words)
+	col.add_child(item)
+	var gain := HBoxContainer.new()
+	gain.alignment = BoxContainer.ALIGNMENT_CENTER
+	gain.add_theme_constant_override(&"separation", 16)
+	for pair: Array in rewards:
+		var a: HBoxContainer = Icons.amount(String(pair[0]), String(pair[1]), 26.0, UiPanel.TEXT)
+		var l := a.get_child(a.get_child_count() - 1) as Label
+		l.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+		l.add_theme_font_size_override(&"font_size", UiStyle.text_size(13))
+		gain.add_child(a)
+	col.add_child(gain)
+	_top.add_child(col)
 	_row = null
 
 

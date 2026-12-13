@@ -15,6 +15,9 @@ msgstr "%d %s-Saatpäckchen in der Hand: über leere Felder fahren zum Säen."
 msgid "%d (you have %d)"
 msgstr "%d (du hast %d)"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "%d pro Tag"
 
@@ -6098,6 +6101,9 @@ msgstr "Werkstätten"
 
 msgid "World map"
 msgstr "Weltkarte"
+
+msgid "Would like"
+msgstr "Möchte"
 
 msgid "Would like: %s"
 msgstr "Hätte gern: %s"

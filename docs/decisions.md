@@ -6337,3 +6337,9 @@ click on them is never lost); the Owned filters are there.
 ## D491 — A full heart's gift note shows the gift (13 Dec 2026)
 The owner: "this kind of notification should show the item's icon". The note's picture is the gift's own art (the
 keepsake ema, or the decoration's catalogue picture), the giver's face only when there is none.
+
+## D492 — A customer's wish shown large (13 Dec 2026)
+The owner (a wish bubble: "too small info"). ActionBubble.wish: "Would like", the good's picture at 60 px beside its
+name and how many (have / need at 16, green once there are enough), then the rewards (coins, a heart) at 26 px with
+13-point words; the name-and-hearts line a size larger. (Not yet seen in a picture: the save copy's festival scene
+keeps bubbles closed in the probe.)

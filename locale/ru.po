@@ -15,6 +15,9 @@ msgstr "В руке семена (%d, %s): ведите над пустыми г
 msgid "%d (you have %d)"
 msgstr "%d (у вас %d)"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "%d в день"
 
@@ -6098,6 +6101,9 @@ msgstr "Мастерские"
 
 msgid "World map"
 msgstr "Карта мира"
+
+msgid "Would like"
+msgstr "Хочет"
 
 msgid "Would like: %s"
 msgstr "Хотел бы: %s"

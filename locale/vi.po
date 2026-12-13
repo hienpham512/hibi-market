@@ -15,6 +15,9 @@ msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
 msgid "%d (you have %d)"
 msgstr "%d (bạn có %d)"
 
+msgid "%d / %d"
+msgstr "%d / %d"
+
 msgid "%d a day"
 msgstr "%d mỗi ngày"
 
@@ -6098,6 +6101,9 @@ msgstr "Xưởng"
 
 msgid "World map"
 msgstr "Bản đồ thế giới"
+
+msgid "Would like"
+msgstr "Muốn có"
 
 msgid "Would like: %s"
 msgstr "Muốn: %s"
