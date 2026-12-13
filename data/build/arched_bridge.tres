@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_b")
 id = &"arched_bridge"
-display_name = "Arched taiko bridge"
+display_name = "Taiko bridge"
 category = 2
 size = Vector2i(2, 5)
 models = PackedStringArray("res://assets/models/world/hero_arched_bridge.glb")

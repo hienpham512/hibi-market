@@ -654,9 +654,6 @@ msgstr "아오는 크고 다정한 도깨비라 어느 지붕 아래서든 몸�
 msgid "Apprentice"
 msgstr "견습생"
 
-msgid "Arched taiko bridge"
-msgstr "아치형 다이코 다리"
-
 msgid "Artisan"
 msgstr "장인"
 
@@ -1148,6 +1145,9 @@ msgstr "닭장"
 
 msgid "Chickens"
 msgstr "닭"
+
+msgid "Chief Kuroda"
+msgstr "구로다 촌장"
 
 msgid "Chinese porcelain"
 msgstr "중국 자기"
@@ -2130,6 +2130,9 @@ msgstr "채집 바구니"
 msgid "Forest finds"
 msgstr "숲에서 찾은 것"
 
+msgid "Forest friend"
+msgstr "숲의 친구"
+
 msgid "Forest store"
 msgstr "숲의 가게"
 
@@ -2165,9 +2168,6 @@ msgstr "신선한 달걀"
 
 msgid "Fresh from the sea: %d left"
 msgstr "바다에서 갓 잡은: %d 남음"
-
-msgid "Friend of the forest"
-msgstr "숲의 친구"
 
 msgid "Front view"
 msgstr "정면 보기"
@@ -2409,6 +2409,9 @@ msgstr "솜씨 좋은"
 msgid "Grilled ayu"
 msgstr "은어 소금구이"
 
+msgid "Grilled bream"
+msgstr "도미 소금구이"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "곡식과 콩을 갈아 모든 동물의 사료를 만들어요."
 
@@ -2571,6 +2574,9 @@ msgstr "닭은 쌀을 먹으면 알을 낳아요."
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "아빠가 조금 나아졌어요. 아주 떨리는 글씨로 감사 편지를 보내왔어요."
 
+msgid "Herb garden"
+msgstr "약초밭"
+
 msgid "Herbal request"
 msgstr "약초 의뢰"
 
@@ -2600,6 +2606,9 @@ msgstr "높음"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
+
+msgid "Hill mulberries"
+msgstr "산 오디"
 
 msgid "Hint: %s"
 msgstr "힌트: %s"
@@ -2733,11 +2742,11 @@ msgstr "꽃꽂이"
 msgid "Imo yōkan"
 msgstr "고구마 양갱"
 
+msgid "Import shop"
+msgstr "수입품 가게"
+
 msgid "Imported goods"
 msgstr "수입품"
-
-msgid "Imported goods store"
-msgstr "수입품 가게"
 
 msgid "In %s"
 msgstr "%s에"
@@ -2952,8 +2961,8 @@ msgstr "키쿠"
 msgid "Kimono rack"
 msgstr "기모노 걸이"
 
-msgid "Kind to wild things"
-msgstr "야생에게 다정하게"
+msgid "Kind heart"
+msgstr "다정한 마음"
 
 msgid "Kind-hearted"
 msgstr "마음씨 고운"
@@ -3021,9 +3030,6 @@ msgstr "구로바네"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "쿠로바네는 단숨에 산을 넘었다고 자랑해요. 깃털이 아직 바람에 헝클어져 있어요."
 
-msgid "Kyoto purple carrot"
-msgstr "교토 보라 당근"
-
 msgid "Kyūsu"
 msgstr "큐스"
 
@@ -3059,6 +3065,9 @@ msgstr "지주"
 
 msgid "Language"
 msgstr "언어"
+
+msgid "Lantern Ferryman"
+msgstr "등불 뱃사공"
 
 msgid "Lantern boat stall"
 msgstr "등불 배 노점"
@@ -3453,6 +3462,12 @@ msgstr "이끼 낀 바위"
 msgid "Mossy rocks"
 msgstr "이끼 낀 바위"
 
+msgid "Mother Nekomata"
+msgstr "네코마타 할멈"
+
+msgid "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "네코마타 할멈은 백 개의 시장을 봐 왔어요. 당신의 시장은 따뜻하고 좋은 냄새가 난대요."
+
 msgid "Mountain"
 msgstr "산"
 
@@ -3464,9 +3479,6 @@ msgstr "산사람의 다리"
 
 msgid "Mountain mist nights"
 msgstr "산안개 낀 밤"
-
-msgid "Mountain mulberries"
-msgstr "산뽕나무 열매"
 
 msgid "Mountain rocks"
 msgstr "산 바위"
@@ -3891,12 +3903,6 @@ msgstr "오코노미야키 노점"
 msgid "Old Kanji"
 msgstr "간지 할아버지"
 
-msgid "Old Mother Nekomata"
-msgstr "네코마타 할멈"
-
-msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
-msgstr "네코마타 할멈은 백 개의 시장을 봐 왔어요. 당신의 시장은 따뜻하고 좋은 냄새가 난대요."
-
 msgid "Old Mujina"
 msgstr "무지나 영감"
 
@@ -3911,6 +3917,9 @@ msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오
 
 msgid "Old cedar"
 msgstr "오래된 삼나무"
+
+msgid "Old gate"
+msgstr "옛 문"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "숯불을 부치며 흥얼거리는 할아버지."
@@ -4014,8 +4023,8 @@ msgstr "열리는 방: %s"
 msgid "Orchard"
 msgstr "과수원"
 
-msgid "Orchard keeper's eye"
-msgstr "과수원지기의 눈"
+msgid "Orchard eye"
+msgstr "과수원의 눈"
 
 msgid "Order board"
 msgstr "주문 게시판"
@@ -4139,9 +4148,6 @@ msgstr "동물 체험 농장"
 
 msgid "Pharmacy"
 msgstr "약방"
-
-msgid "Pharmacy herb garden"
-msgstr "약방 약초원"
 
 msgid "Photo"
 msgstr "사진"
@@ -4319,6 +4325,9 @@ msgstr "가지치기꾼"
 
 msgid "Purin"
 msgstr "푸딩"
+
+msgid "Purple carrot"
+msgstr "보라 당근"
 
 msgid "Put 5 goods in a stall"
 msgstr "노점에 상품 5개 진열하기"
@@ -4653,9 +4662,6 @@ msgstr "벚나무"
 msgid "Sales"
 msgstr "판매"
 
-msgid "Salt-grilled sea bream"
-msgstr "도미 소금구이"
-
 msgid "Same as yesterday"
 msgstr "어제와 같게"
 
@@ -4764,7 +4770,7 @@ msgstr "판매"
 msgid "Sells for"
 msgstr "판매가"
 
-msgid "Sells in the Imported goods store."
+msgid "Sells in the Import shop."
 msgstr "수입품 가게에서 팔려요."
 
 msgid "Sells: %s"
@@ -4926,7 +4932,7 @@ msgstr "스킬 포인트: %d · 마을 레벨마다 1개"
 msgid "Skills"
 msgstr "스킬"
 
-msgid "Small stone lantern"
+msgid "Small lantern"
 msgstr "작은 석등"
 
 msgid "Small tree"
@@ -5250,6 +5256,9 @@ msgstr "과자 노점"
 msgid "Sweets store"
 msgstr "과자 가게"
 
+msgid "Taiko bridge"
+msgstr "무지개다리"
+
 msgid "Taiyaki"
 msgstr "붕어빵"
 
@@ -5433,9 +5442,6 @@ msgstr "대등롱 축제"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이제 여긴 너의 마을이야."
 
-msgid "The Lantern Ferryman"
-msgstr "등불 뱃사공"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "그 사발은 돌아가신 아내의 것이었어요. 40년 동안 매일 아침 차를 끓여 준 사람. 이제는 그가 아내를 위해 끓여요."
 
@@ -5546,9 +5552,6 @@ msgstr "상선이 항구에서 상자 주문을 기다려요"
 
 msgid "The old bridge"
 msgstr "옛 다리"
-
-msgid "The old market gate"
-msgstr "옛 시장 문"
 
 msgid "The old road"
 msgstr "옛길"
@@ -6008,9 +6011,6 @@ msgstr "채소 노점"
 
 msgid "Vegetable store"
 msgstr "채소 가게"
-
-msgid "Village head Kuroda"
-msgstr "구로다 촌장"
 
 msgid "Visit your farm"
 msgstr "농장 방문하기"

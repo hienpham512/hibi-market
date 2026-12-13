@@ -654,9 +654,6 @@ msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自
 msgid "Apprentice"
 msgstr "学徒"
 
-msgid "Arched taiko bridge"
-msgstr "拱形太鼓桥"
-
 msgid "Artisan"
 msgstr "匠人"
 
@@ -1148,6 +1145,9 @@ msgstr "鸡舍"
 
 msgid "Chickens"
 msgstr "小鸡"
+
+msgid "Chief Kuroda"
+msgstr "黑田村长"
 
 msgid "Chinese porcelain"
 msgstr "中国瓷器"
@@ -2130,6 +2130,9 @@ msgstr "采集篮"
 msgid "Forest finds"
 msgstr "森林收获"
 
+msgid "Forest friend"
+msgstr "森林之友"
+
 msgid "Forest store"
 msgstr "森林商店"
 
@@ -2165,9 +2168,6 @@ msgstr "新鲜鸡蛋"
 
 msgid "Fresh from the sea: %d left"
 msgstr "刚从海里打来：剩 %d"
-
-msgid "Friend of the forest"
-msgstr "森林之友"
 
 msgid "Front view"
 msgstr "正面视角"
@@ -2409,6 +2409,9 @@ msgstr "妙手的"
 msgid "Grilled ayu"
 msgstr "盐烤香鱼"
 
+msgid "Grilled bream"
+msgstr "盐烤鲷鱼"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "把谷物和豆子磨成各种动物的饲料。"
 
@@ -2571,6 +2574,9 @@ msgstr "母鸡吃了米就下蛋。"
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "她爸爸好些了。他托她带来一张感谢的字条，字迹抖得厉害。"
 
+msgid "Herb garden"
+msgstr "药草园"
+
 msgid "Herbal request"
 msgstr "草药委托"
 
@@ -2600,6 +2606,9 @@ msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
+
+msgid "Hill mulberries"
+msgstr "山桑葚"
 
 msgid "Hint: %s"
 msgstr "提示：%s"
@@ -2733,11 +2742,11 @@ msgstr "插花"
 msgid "Imo yōkan"
 msgstr "红薯羊羹"
 
+msgid "Import shop"
+msgstr "舶来品店"
+
 msgid "Imported goods"
 msgstr "进口商品"
-
-msgid "Imported goods store"
-msgstr "舶来品店"
 
 msgid "In %s"
 msgstr "%s可种"
@@ -2952,8 +2961,8 @@ msgstr "菊"
 msgid "Kimono rack"
 msgstr "和服衣架"
 
-msgid "Kind to wild things"
-msgstr "善待野生之物"
+msgid "Kind heart"
+msgstr "善良的心"
 
 msgid "Kind-hearted"
 msgstr "心地善良"
@@ -3021,9 +3030,6 @@ msgstr "黑羽"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "黑羽吹嘘自己一口气飞过了群山。他的羽毛还被风吹得乱糟糟的。"
 
-msgid "Kyoto purple carrot"
-msgstr "京都紫胡萝卜"
-
 msgid "Kyūsu"
 msgstr "急须"
 
@@ -3059,6 +3065,9 @@ msgstr "地主"
 
 msgid "Language"
 msgstr "语言"
+
+msgid "Lantern Ferryman"
+msgstr "提灯船夫"
 
 msgid "Lantern boat stall"
 msgstr "灯笼船摊"
@@ -3453,6 +3462,12 @@ msgstr "长苔的岩石"
 msgid "Mossy rocks"
 msgstr "青苔石"
 
+msgid "Mother Nekomata"
+msgstr "猫又婆婆"
+
+msgid "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "猫又老婆婆见过上百个集市。她说你的集市有一股温暖的好味道。"
+
 msgid "Mountain"
 msgstr "山"
 
@@ -3464,9 +3479,6 @@ msgstr "登山健腿"
 
 msgid "Mountain mist nights"
 msgstr "山雾的夜晚"
-
-msgid "Mountain mulberries"
-msgstr "山桑葚"
 
 msgid "Mountain rocks"
 msgstr "山石"
@@ -3891,12 +3903,6 @@ msgstr "大阪烧摊"
 msgid "Old Kanji"
 msgstr "勘次老爷爷"
 
-msgid "Old Mother Nekomata"
-msgstr "猫又婆婆"
-
-msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
-msgstr "猫又老婆婆见过上百个集市。她说你的集市有一股温暖的好味道。"
-
 msgid "Old Mujina"
 msgstr "老貉"
 
@@ -3911,6 +3917,9 @@ msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的
 
 msgid "Old cedar"
 msgstr "老杉树"
+
+msgid "Old gate"
+msgstr "旧门"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "一边扇炭火一边哼歌的老爷爷。"
@@ -4014,8 +4023,8 @@ msgstr "开放：%s"
 msgid "Orchard"
 msgstr "果园"
 
-msgid "Orchard keeper's eye"
-msgstr "果园守护者之眼"
+msgid "Orchard eye"
+msgstr "果园之眼"
 
 msgid "Order board"
 msgstr "订单板"
@@ -4139,9 +4148,6 @@ msgstr "亲子农场"
 
 msgid "Pharmacy"
 msgstr "药铺"
-
-msgid "Pharmacy herb garden"
-msgstr "药铺草药园"
 
 msgid "Photo"
 msgstr "拍照"
@@ -4319,6 +4325,9 @@ msgstr "修剪师"
 
 msgid "Purin"
 msgstr "布丁"
+
+msgid "Purple carrot"
+msgstr "紫胡萝卜"
 
 msgid "Put 5 goods in a stall"
 msgstr "在摊位摆上5件货品"
@@ -4653,9 +4662,6 @@ msgstr "樱花树"
 msgid "Sales"
 msgstr "销售"
 
-msgid "Salt-grilled sea bream"
-msgstr "盐烤鲷鱼"
-
 msgid "Same as yesterday"
 msgstr "和昨天一样"
 
@@ -4764,7 +4770,7 @@ msgstr "出售"
 msgid "Sells for"
 msgstr "售价"
 
-msgid "Sells in the Imported goods store."
+msgid "Sells in the Import shop."
 msgstr "在舶来品店出售。"
 
 msgid "Sells: %s"
@@ -4926,7 +4932,7 @@ msgstr "技能点：%d · 每升一级城镇得1点"
 msgid "Skills"
 msgstr "技能"
 
-msgid "Small stone lantern"
+msgid "Small lantern"
 msgstr "小石灯笼"
 
 msgid "Small tree"
@@ -5250,6 +5256,9 @@ msgstr "甜点摊"
 msgid "Sweets store"
 msgstr "甜品店"
 
+msgid "Taiko bridge"
+msgstr "太鼓桥"
+
 msgid "Taiyaki"
 msgstr "鲷鱼烧"
 
@@ -5433,9 +5442,6 @@ msgstr "大灯笼节"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小镇了。"
 
-msgid "The Lantern Ferryman"
-msgstr "灯守"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
 
@@ -5546,9 +5552,6 @@ msgstr "商船在港口等着木箱订单"
 
 msgid "The old bridge"
 msgstr "旧桥"
-
-msgid "The old market gate"
-msgstr "旧市集大门"
 
 msgid "The old road"
 msgstr "旧路"
@@ -6008,9 +6011,6 @@ msgstr "菜摊"
 
 msgid "Vegetable store"
 msgstr "蔬菜店"
-
-msgid "Village head Kuroda"
-msgstr "黑田村长"
 
 msgid "Visit your farm"
 msgstr "拜访你的农场"

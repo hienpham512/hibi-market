@@ -14,7 +14,7 @@ const SCHEDULE: Dictionary = {"cargo": [1200, 2400, 0], "trader": [900, 2700, 15
 const WARN_BEFORE: int = 300
 const CRATES: int = 6
 ## Polish-02 #34: what the trader ship brings from other lands each visit, and what it asks (a share of their price:
-## the Imported goods store sells them on at their full price).
+## the Import shop sells them on at their full price).
 const IMPORTS: Array[String] = ["porcelain", "silk", "glassware", "kokuto"]
 const IMPORT_COST: float = 0.55
 const IMPORT_LOT: int = 6
@@ -132,7 +132,7 @@ static func trader_stock(state: GameState) -> Array:
 		stock.append({"kind": "seed", "id": String(crop.id), "price": 4 + crop.price / 40, "left": 3})
 	var tree: String = RareSeeds.TREES[rng.randi() % RareSeeds.TREES.size()]
 	stock.append({"kind": "tree", "id": tree, "price": 12, "left": 1})
-	for id: String in IMPORTS:  # (polish-02 #34: goods from other lands, for coins, for the Imported goods store)
+	for id: String in IMPORTS:  # (polish-02 #34: goods from other lands, for coins, for the Import shop)
 		var item: ItemData = state.items.get(StringName(id)) as ItemData
 		if item != null:
 			stock.append({"kind": "import", "id": id, "price": int(round(item.price * IMPORT_COST)), "left": IMPORT_LOT + rng.randi() % 5,

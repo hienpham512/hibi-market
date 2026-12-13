@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_t")
 id = &"imported_goods"
-display_name = "Imported goods store"
+display_name = "Import shop"
 kind = 0
 levels = PackedStringArray("res://assets/models/world/store_warehouse_tonya.glb", "res://assets/models/world/store_warehouse_tonya.glb", "res://assets/models/world/store_warehouse_tonya.glb")
 cost = 480

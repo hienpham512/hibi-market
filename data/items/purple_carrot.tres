@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_s")
 id = &"purple_carrot"
-display_name = "Kyoto purple carrot"
+display_name = "Purple carrot"
 kind = 0
 price = 45
 colour = Color(0.5, 0.22, 0.48, 1)

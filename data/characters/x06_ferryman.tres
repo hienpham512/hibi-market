@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_data")
 id = &"x06_ferryman"
-display_name = "The Lantern Ferryman"
+display_name = "Lantern Ferryman"
 role = "Rows the spirits across the lake at night"
 proportion_class = &"tall"
 height_m = 1.5

@@ -41,7 +41,7 @@ DECOR_SET = [
     ("tree_ginkgo_a", "Ginkgo tree", 55, 4, "TREE", 4), ("tree_plum_a", "Plum tree", 55, 4, "TREE", 2),
     ("tree_small_round_a", "Small tree", 25, 2, "TREE", 1), ("lantern_string_a", "Lantern string", 60, 5, "LANTERN", 3),
     ("nobori_banner_a", "Red banner", 15, 2, "DECORATION", 1), ("nobori_banner_b", "Indigo banner", 15, 2, "DECORATION", 1),
-    ("nobori_banner_c", "White banner", 15, 2, "DECORATION", 1), ("stone_lantern_small_a", "Small stone lantern", 30, 2, "LANTERN", 1),
+    ("nobori_banner_c", "White banner", 15, 2, "DECORATION", 1), ("stone_lantern_small_a", "Small lantern", 30, 2, "LANTERN", 1),
     ("stone_lantern_tall_a", "Snow lantern", 50, 3, "LANTERN", 4), ("wind_chime_stand_a", "Wind chimes", 30, 3, "DECORATION", 3),
     ("rain_barrel_a", "Rain barrel", 10, 1, "DECORATION", 1), ("crate_pile_a", "Crates", 8, 1, "DECORATION", 1),
     ("barrel_pile_a", "Barrels", 10, 1, "DECORATION", 1), ("handcart_a", "Handcart", 25, 2, "DECORATION", 1),

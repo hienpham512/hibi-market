@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_data")
 id = &"y05_nekomata"
-display_name = "Old Mother Nekomata"
+display_name = "Mother Nekomata"
 role = "Night customer"
 proportion_class = &"elder"
 height_m = 1.2

@@ -409,14 +409,14 @@ Stylized anime chibi 3D game character for a cozy Japanese countryside market ga
 
 | Id | Name | Role | Personality |
 | --- | --- | --- | --- |
-| `x01_kuroda` | Village head Kuroda (黒田) | Gives goals and festival news | Formal, proud, secretly loves sweets. |
+| `x01_kuroda` | Chief Kuroda (黒田) | Gives goals and festival news | Formal, proud, secretly loves sweets. |
 | `x02_funaki` | Captain Funaki (船木) | Ferry captain (day travellers) | Jolly captain who rings the ferry bell. |
 | `x03_kinzo` | Kinzo (金蔵) | Merchant boat trader (big orders) | Shrewd but fair trader from far away. |
 | `x04_matsuri` | Matsuri-san (祭) | Festival master | Loud, joyful, organises every festival. |
 | `x05_hayato` | Hayato (隼人) | Postman (letters and requests) | Fast, always slightly late. |
-| `x06_ferryman` | The Lantern Ferryman (灯守) | Rows the spirits across the lake at night | Silent, kind, never shows his face. |
+| `x06_ferryman` | Lantern Ferryman (灯守) | Rows the spirits across the lake at night | Silent, kind, never shows his face. |
 
-### x01_kuroda — Village head Kuroda (黒田)
+### x01_kuroda — Chief Kuroda (黒田)
 *Gives goals and festival news.* Formal, proud, secretly loves sweets. Proportion class: **elder** (4 heads, about 1.2 m). Polycount in Tripo: **10,000**. Save as `art_source/characters/x01_kuroda/raw/x01_kuroda_raw.glb`.
 
 ```
@@ -451,7 +451,7 @@ Stylized anime chibi 3D game character for a cozy Japanese countryside market ga
 Stylized anime chibi 3D game character for a cozy Japanese countryside market game. Round head with soft rounded cheeks and a smooth blank face (no eyes, no nose, no mouth), full soft hair volume in a few large clumps, simple hands. Proportions (adult, fixed for the whole cast): exactly 4.25 heads tall; the head is about 24% of the total height; the head is narrower than the shoulders; an adult body with a clear waist; legs about 1.7 heads long; total height about 1.35 m in a cast where an average adult is 1.35 m. Like a soft stylized collectible figure: a round head that is big but not huge, a natural small body with visible neck, simple hands with fingers. The head is never oversized or tiny for the age. Hand-painted look with soft flat colours in a warm earthy palette: cream, straw yellow, indigo, vermilion, moss green, warm brown. Clothes as simple volumes with few folds and painted patterns. Clear readable silhouette, simple soft shapes, no fine detail. T-pose with arms straight out to the sides and palms down, legs slightly apart, feet flat, empty hands, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a postman, young man, slim. Outfit: dark blue uniform jacket with brass buttons, dark trousers, canvas shoes. Hair/headwear: short hair under a round postman cap. Small details: a big leather mailbag across the body. Mood: cheerful. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.
 ```
 
-### x06_ferryman — The Lantern Ferryman (灯守)
+### x06_ferryman — Lantern Ferryman (灯守)
 *Rows the spirits across the lake at night.* Silent, kind, never shows his face. Proportion class: **tall** (4.5 heads, about 1.5 m). Polycount in Tripo: **12,000**. Save as `art_source/characters/x06_ferryman/raw/x06_ferryman_raw.glb`.
 
 ```
@@ -466,7 +466,7 @@ Stylized anime chibi 3D game character for a cozy Japanese countryside market ga
 | `y02_kitsune_kit` | Konta (コン太) | Night customer | Little fox spirit who tries to pay with leaves. |
 | `y03_tanuki` | Ponkichi (ぽん吉) | Night customer | Jolly tanuki merchant who haggles for fun. |
 | `y04_bakeneko` | Tama-neko (玉猫) | Night customer | Playful cat spirit who loves fish. |
-| `y05_nekomata` | Old Mother Nekomata (猫又) | Night customer | Wise two-tailed cat, oldest of the night crowd. |
+| `y05_nekomata` | Mother Nekomata (猫又) | Night customer | Wise two-tailed cat, oldest of the night crowd. |
 | `y06_tsuru` | Tsuru (鶴) | Night customer | Quiet crane spirit who weaves cloth; from the crane-wife tale. |
 | `y07_tengu` | Kurobane (黒羽) | Night customer | Young crow tengu who brags about flying. |
 | `y08_moon_rabbit` | Usagi (兎) | Night customer | Moon rabbit who pounds mochi; comes on full-moon nights. |
@@ -515,7 +515,7 @@ Stylized anime chibi 3D game character for a cozy Japanese countryside market ga
 Stylized anime chibi 3D game character for a cozy Japanese countryside market game: a gentle, friendly Japanese yokai spirit, cute not scary, slightly mysterious. Round head with soft rounded cheeks and a smooth blank face (no eyes, no mouth), full soft hair or fur volume, simple hands or paws. Proportions (adult, fixed for the whole cast): exactly 4.25 heads tall; the head is about 24% of the total height; the head is narrower than the shoulders; an adult body with a clear waist; legs about 1.7 heads long; total height about 1.35 m in a cast where an average adult is 1.35 m. Like a soft stylized collectible figure: a round head that is big but not huge, a natural small body with visible neck, simple hands with fingers. The head is never oversized or tiny for the age.  Soft flat hand-painted colours, gentle magical feel. Clear readable silhouette, simple soft shapes, no fine detail. T-pose with arms straight out to the sides, empty hands, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a bakeneko cat spirit in human form, a playful young woman. Outfit: plum kimono with a paw-print pattern and a small cream apron. Hair/headwear: short black hair; black and white cat ears; one long tail. Small details: a bell collar. Mood: cheerful. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.
 ```
 
-### y05_nekomata — Old Mother Nekomata (猫又)
+### y05_nekomata — Mother Nekomata (猫又)
 *Night customer.* Wise two-tailed cat, oldest of the night crowd. Proportion class: **elder** (4 heads, about 1.2 m). Polycount in Tripo: **12,000**. Save as `art_source/characters/y05_nekomata/raw/y05_nekomata_raw.glb`.
 
 ```

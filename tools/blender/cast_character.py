@@ -471,7 +471,7 @@ SPECIAL_POSES = {
     # Iwao, the silent gentle giant: hands on the small of his back, a slow stretch, then a quiet nod
     "iwao_a": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, 0.4, -0.5), bend=-0.18),
     "iwao_b": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, -0.2, 0.5)),
-    # Village head Kuroda, formal and proud: hands behind his back, chin up, then a slow dignified nod
+    # Chief Kuroda, formal and proud: hands behind his back, chin up, then a slow dignified nod
     "kuroda_a": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, 0.3, -0.3)),
     "kuroda_b": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, -0.2, 0.5), bend=0.12),
     # Captain Funaki, jolly, rings the ferry bell: the bell held up high, swung side to side, the left hand on the hip
@@ -492,7 +492,7 @@ SPECIAL_POSES = {
     "hayato_a": dict(_both((4.2, 18.8, 3.8), (1.6, 20.8, 7.2)), head=(0.3, -0.3, 0.4)),
     "hayato_b": {"r": ((6.4, 23.0, 1.0), (6.4, 27.8, 1.6)), "l": ((-4.6, 17.6, 1.0), (-3.4, 19.4, 4.0)),
                  "head": (0.0, 0.4, -0.3), "shift": (0.0, 0.8, 0.0)},
-    # The Lantern Ferryman, silent and kind: slowly raising his lantern in front, then a slow bow
+    # Lantern Ferryman, silent and kind: slowly raising his lantern in front, then a slow bow
     "ferryman_a": {"r": ((5.0, 20.6, 4.0), (3.0, 23.0, 8.0)), "l": _DOWN_L, "head": (0.0, 0.1, 0.0)},
     "ferryman_b": {"r": ((4.6, 17.6, 3.6), (2.6, 18.8, 7.0)), "l": _DOWN_L, "head": (0.0, -0.3, 0.4), "bend": 0.3},
     # Lady Byakko, graceful messenger of Inari: one hand raised, fingers up, calling fox fire (VFX adds the flames),
@@ -514,7 +514,7 @@ SPECIAL_POSES = {
                    "head": (0.3, 0.1, 0.0)},
     "tamaneko_b": {"r": ((5.6, 20.0, 3.2), (4.4, 23.4, 6.4)), "l": ((-3.8, 17.4, 3.0), (-1.4, 18.6, 5.6)),
                    "head": (0.4, 0.0, 0.1)},
-    # Old Mother Nekomata, the wise old cat: licking a paw, washing her face with it, then a slow yawn
+    # Mother Nekomata, the wise old cat: licking a paw, washing her face with it, then a slow yawn
     "nekomata_a": {"r": ((4.4, 19.8, 4.2), (1.2, 23.4, 7.4)), "l": _DOWN_L, "head": (0.3, -0.1, 0.3)},
     "nekomata_b": {"r": ((4.6, 21.0, 4.6), (1.8, 26.0, 7.4)), "l": _DOWN_L, "head": (0.3, 0.0, 0.2)},
     "nekomata_c": {"r": ((4.6, 20.4, 4.0), (2.0, 24.6, 7.2)), "l": _DOWN_L, "head": (0.0, 0.5, -0.6)},

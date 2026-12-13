@@ -10635,7 +10635,7 @@ func _ship_tab(w: CatalogWindow, ship: String) -> void:
 				w.card(good, Icons.name_of(good), Money.t("%d銭") % price + "  ·  ×%d" % left, left > 0 and game.coins >= price, func() -> void:
 					BuyPopup.ask(hud, {"icon": good, "title": Icons.name_of(good), "owned": game.count(StringName(good)), "price": price,
 						"coins": game.coins, "most": left, "unit": Money.t(tr("%d銭 each")) % price,
-						"note": tr("Sells in the Imported goods store.")}, func(n: int) -> void:
+						"note": tr("Sells in the Import shop.")}, func(n: int) -> void:
 							var r: BackendResult = await ask(&"buy_trader", {"index": idx, "count": n, "confirmed": true})
 							if r.accepted:
 								_sound(&"chime")

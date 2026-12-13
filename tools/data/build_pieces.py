@@ -37,7 +37,7 @@ P = [
     ("pier_platform", "Pier platform", "WATER_EDGE", (3, 3), [W + "pier_end_platform.glb"], 60, 3, [SHORE, SHALLOW, DEEP], dict(walkable=True, on_water=True, icon="pier", needs_water="river")),
     # bridges: both ends on land, the middle over water
     ("stone_bridge", "Stone bridge", "BRIDGE", (2, 4), [W + "town_stone_bridge.glb"], 80, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, icon="bridge")),
-    ("arched_bridge", "Arched taiko bridge", "BRIDGE", (2, 5), [W + "hero_arched_bridge.glb"], 160, 4, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, atmosphere=4, icon="bridge")),
+    ("arched_bridge", "Taiko bridge", "BRIDGE", (2, 5), [W + "hero_arched_bridge.glb"], 160, 4, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, atmosphere=4, icon="bridge")),
     # stalls 2x2: the front must touch a path
     ("vegetable_stall", "Vegetable stall", "STALL", (2, 2), lv("store_vegetable", 4), 60, 1, [LAND], dict(needs_path=True, town="vegetable_store", icon="town_vegetable_store")),
     ("sweets_stall", "Sweets stall", "STALL", (2, 2), lv("store_sweets", 4), 120, 1, [LAND], dict(needs_path=True, town="sweets_store", icon="town_sweets_store")),
@@ -65,7 +65,7 @@ P = [
     ("fishmonger", "Fishmonger", "STORE", (3, 3), lv("store_fishmonger", 3), 220, 3, [LAND], dict(needs_path=True, town="fishmonger", icon="town_fishmonger")),
     ("umbrella_shop", "Umbrella shop", "STORE", (3, 3), lv("store_umbrella", 3), 240, 4, [LAND], dict(needs_path=True, town="umbrella", icon="town_umbrella")),
     ("lantern_shop", "Lantern shop", "STORE", (3, 3), lv("store_lantern", 3), 340, 6, [LAND], dict(needs_path=True, town="lantern_shop", icon="town_lantern_shop")),
-    ("imported_goods", "Imported goods store", "STORE", (4, 4), ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 10, [LAND],
+    ("imported_goods", "Import shop", "STORE", (4, 4), ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 10, [LAND],
      dict(needs_path=True, town="imported_goods", icon="town_imported_goods")),  # (polish-02 #34)
     # restaurants 4x4: customers sit and eat
     ("noodle_house", "Noodle house", "RESTAURANT", (4, 4), lv("town_noodle_shop", 3), 300, 4, [LAND], dict(needs_path=True, town="noodle", icon="town_noodle")),
@@ -93,7 +93,7 @@ P = [
     ("bansho", "Guard post", "SERVICE", (2, 2), [W + "town_fire_tower.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=3, icon="guard", fixed=True)),
     ("school", "Terakoya school", "SERVICE", (5, 5), [W + "town_terakoya.glb"], 550, 5, [LAND], dict(needs_path=True, atmosphere=6, icon="category_service")),
     # the story's ruins and the old road (placed by the game, never moved)
-    ("ruin_gate", "The old market gate", "RUIN", (3, 1), [W + "hero_market_gate.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
+    ("ruin_gate", "Old gate", "RUIN", (3, 1), [W + "hero_market_gate.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
     ("ruin_pier", "The broken pier", "RUIN", (1, 4), [W + "pier_straight_a.glb"], 0, 1, [SHORE, SHALLOW, DEEP], dict(on_water=True, icon="pier")),
     ("ruin_temple", "The old temple", "RUIN", (8, 8), [W + "temple_main_hall.glb"], 0, 1, [LAND], dict(atmosphere=10, icon="catalog_shrine_mini_a")),
     ("ruin_temple_gate", "The temple gate", "RUIN", (6, 3), [W + "temple_gate.glb"], 0, 1, [LAND], dict(walkable=True, atmosphere=4, icon="catalog_gate_small_a")),

@@ -49,7 +49,7 @@ STORIES = {
     "y02_kitsune_kit": [(0, "Konta tries to pay with leaves again. When you smile, the leaves turn into real coins, just this once.")],
     "y03_tanuki": [(0, "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain.")],
     "y04_bakeneko": [(0, "Tama-neko loves fish more than anything. She purrs at the fishmonger's stall until he gives in.")],
-    "y05_nekomata": [(0, "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell.")],
+    "y05_nekomata": [(0, "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell.")],
     "y06_tsuru": [(0, "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice.")],
     "y07_tengu": [(0, "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind.")],
     "y08_moon_rabbit": [(0, "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry.")],

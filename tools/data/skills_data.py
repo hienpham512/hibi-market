@@ -30,7 +30,7 @@ BRANCHES = {
         ("1", 1, 0, "Pruner", "Trees and bushes fruit {v} faster a rank.", "fruit_speed", 0.05, 3, [], 0),
         ("2", 0, 1, "Grafter", "Trees and bushes fruit {v} faster a rank.", "fruit_speed", 0.05, 3, ["1"], 2),
         ("b", 2, 1, "Fruit basket", "Fruit sells for {v} more a rank.", "sell_bonus", 0.02, 3, ["1"], 2),
-        ("3", 0, 2, "Orchard keeper's eye", "Trees fruit {v} faster.", "fruit_speed", 0.10, 1, ["2"], 5),
+        ("3", 0, 2, "Orchard eye", "Trees fruit {v} faster.", "fruit_speed", 0.10, 1, ["2"], 5),
         ("c", 1, 2, "Bee friend", "{v} more XP from everything a rank.", "xp_bonus", 0.02, 2, ["2", "b"], 5),
         ("d", 2, 2, "Jam maker", "Factories work {v} faster a rank.", "craft_speed", 0.03, 3, ["b"], 5),
         ("e", 0, 3, "Old roots", "Trees fruit {v} faster a rank.", "fruit_speed", 0.05, 2, ["3", "c"], 9),
@@ -78,8 +78,8 @@ BRANCHES = {
         ("c", 1, 2, "Mountain legs", "{v} more from each thing gathered a rank.", "gather_yield", 0.10, 2, ["2", "b"], 5),
         ("d", 2, 2, "Herbalist", "Goods sell for {v} more a rank.", "sell_bonus", 0.02, 3, ["b"], 5),
         ("e", 0, 3, "Steady swing", "Tools last {v} longer a rank.", "tool_save", 0.08, 2, ["3", "c"], 9),
-        ("f", 2, 3, "Kind to wild things", "Customers are {v} likelier to leave a tip, a rank.", "tip_bonus", 0.05, 2, ["c", "d"], 9),
-        ("g", 1, 4, "Friend of the forest", "{v} more from each thing gathered.", "gather_yield", 0.30, 1, ["e", "f"], 13),
+        ("f", 2, 3, "Kind heart", "Customers are {v} likelier to leave a tip, a rank.", "tip_bonus", 0.05, 2, ["c", "d"], 9),
+        ("g", 1, 4, "Forest friend", "{v} more from each thing gathered.", "gather_yield", 0.30, 1, ["e", "f"], 13),
     ]),
 }
 _WORDS = ["Farming", "Orchard", "Animals", "Market", "Crafting", "Gathering"]  # (branch names, translated in the game)

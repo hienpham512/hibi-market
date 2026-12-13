@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_b")
 id = &"decor_stone_lantern_small_a"
-display_name = "Small stone lantern"
+display_name = "Small lantern"
 category = 9
 size = Vector2i(1, 1)
 models = PackedStringArray("res://assets/models/world/stone_lantern_small_a.glb")

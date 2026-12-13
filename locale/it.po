@@ -654,9 +654,6 @@ msgstr "Ao è un oni grande e gentile che si china sotto ogni tetto. È timido p
 msgid "Apprentice"
 msgstr "Apprendista"
 
-msgid "Arched taiko bridge"
-msgstr "Ponte taiko ad arco"
-
 msgid "Artisan"
 msgstr "Artigiano"
 
@@ -1148,6 +1145,9 @@ msgstr "Pollaio"
 
 msgid "Chickens"
 msgstr "Galline"
+
+msgid "Chief Kuroda"
+msgstr "Capo Kuroda"
 
 msgid "Chinese porcelain"
 msgstr "Porcellana cinese"
@@ -2130,6 +2130,9 @@ msgstr "Cesto da raccolta"
 msgid "Forest finds"
 msgstr "Scoperte nel bosco"
 
+msgid "Forest friend"
+msgstr "Amico del bosco"
+
 msgid "Forest store"
 msgstr "Negozio del bosco"
 
@@ -2165,9 +2168,6 @@ msgstr "Uova fresche"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Appena pescato: ne restano %d"
-
-msgid "Friend of the forest"
-msgstr "Amico della foresta"
 
 msgid "Front view"
 msgstr "Vista frontale"
@@ -2409,6 +2409,9 @@ msgstr "dal pollice verde"
 msgid "Grilled ayu"
 msgstr "Ayu alla griglia"
 
+msgid "Grilled bream"
+msgstr "Orata alla griglia"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "Macina cereali e legumi in mangime per ogni animale."
 
@@ -2571,6 +2574,9 @@ msgstr "Le galline depongono uova dopo un pasto di riso."
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Il papà sta un po' meglio. Ti ha mandato un biglietto di ringraziamento, con una scrittura molto tremolante."
 
+msgid "Herb garden"
+msgstr "Orto di erbe"
+
 msgid "Herbal request"
 msgstr "Richiesta di erbe"
 
@@ -2600,6 +2606,9 @@ msgstr "Alta"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Bella atmosfera; porta fortuna al negozio che visita (vendite bonus per la notte)"
+
+msgid "Hill mulberries"
+msgstr "More di collina"
 
 msgid "Hint: %s"
 msgstr "Indizio: %s"
@@ -2733,11 +2742,11 @@ msgstr "Ikebana"
 msgid "Imo yōkan"
 msgstr "Imo yōkan"
 
+msgid "Import shop"
+msgstr "Negozio d'importazione"
+
 msgid "Imported goods"
 msgstr "Merci importate"
-
-msgid "Imported goods store"
-msgstr "Negozio di merci importate"
 
 msgid "In %s"
 msgstr "In %s"
@@ -2952,8 +2961,8 @@ msgstr "Kiku"
 msgid "Kimono rack"
 msgstr "Appendi-kimono"
 
-msgid "Kind to wild things"
-msgstr "Gentile con le creature selvatiche"
+msgid "Kind heart"
+msgstr "Cuore gentile"
 
 msgid "Kind-hearted"
 msgstr "Di buon cuore"
@@ -3021,9 +3030,6 @@ msgstr "Kurobane"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "Kurobane si vanta di aver sorvolato le montagne in un solo fiato. Ha ancora le piume arruffate dal vento."
 
-msgid "Kyoto purple carrot"
-msgstr "Carota viola di Kyoto"
-
 msgid "Kyūsu"
 msgstr "Kyūsu"
 
@@ -3059,6 +3065,9 @@ msgstr "Proprietario terriero"
 
 msgid "Language"
 msgstr "Lingua"
+
+msgid "Lantern Ferryman"
+msgstr "Traghettatore della lanterna"
 
 msgid "Lantern boat stall"
 msgstr "Barca bancarella con lanterne"
@@ -3453,6 +3462,12 @@ msgstr "Roccia muschiosa"
 msgid "Mossy rocks"
 msgstr "Rocce muschiose"
 
+msgid "Mother Nekomata"
+msgstr "Madre Nekomata"
+
+msgid "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "La vecchia madre Nekomata ha visto cento mercati. Dice che il tuo ha un buon profumo caldo."
+
 msgid "Mountain"
 msgstr "Montagna"
 
@@ -3464,9 +3479,6 @@ msgstr "Gambe da montagna"
 
 msgid "Mountain mist nights"
 msgstr "Notti di nebbia montana"
-
-msgid "Mountain mulberries"
-msgstr "More di montagna"
 
 msgid "Mountain rocks"
 msgstr "Rocce di montagna"
@@ -3891,12 +3903,6 @@ msgstr "Banco dell'okonomiyaki"
 msgid "Old Kanji"
 msgstr "Il vecchio Kanji"
 
-msgid "Old Mother Nekomata"
-msgstr "Madre Nekomata"
-
-msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
-msgstr "La vecchia madre Nekomata ha visto cento mercati. Dice che il tuo ha un buon profumo caldo."
-
 msgid "Old Mujina"
 msgstr "Il vecchio Mujina"
 
@@ -3911,6 +3917,9 @@ msgstr "Il vecchio Tetsu scambia una storia per una tazza di tè. Oggi è quella
 
 msgid "Old cedar"
 msgstr "Vecchio cedro"
+
+msgid "Old gate"
+msgstr "Vecchia porta"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Vecchio che sventola il carbone canticchiando."
@@ -4014,8 +4023,8 @@ msgstr "Apre: %s"
 msgid "Orchard"
 msgstr "Frutteto"
 
-msgid "Orchard keeper's eye"
-msgstr "Occhio del frutticoltore"
+msgid "Orchard eye"
+msgstr "Occhio del frutteto"
 
 msgid "Order board"
 msgstr "Bacheca degli ordini"
@@ -4139,9 +4148,6 @@ msgstr "Fattoria didattica"
 
 msgid "Pharmacy"
 msgstr "Farmacia"
-
-msgid "Pharmacy herb garden"
-msgstr "Orto di erbe della farmacia"
 
 msgid "Photo"
 msgstr "Foto"
@@ -4319,6 +4325,9 @@ msgstr "Potatore"
 
 msgid "Purin"
 msgstr "Purin"
+
+msgid "Purple carrot"
+msgstr "Carota viola"
 
 msgid "Put 5 goods in a stall"
 msgstr "Mettere 5 merci in un banco"
@@ -4653,9 +4662,6 @@ msgstr "Ciliegio"
 msgid "Sales"
 msgstr "Vendite"
 
-msgid "Salt-grilled sea bream"
-msgstr "Orata alla griglia col sale"
-
 msgid "Same as yesterday"
 msgstr "Come ieri"
 
@@ -4764,7 +4770,7 @@ msgstr "Vende"
 msgid "Sells for"
 msgstr "Si vende a"
 
-msgid "Sells in the Imported goods store."
+msgid "Sells in the Import shop."
 msgstr "Si vende nel negozio di merci importate."
 
 msgid "Sells: %s"
@@ -4926,8 +4932,8 @@ msgstr "Punti abilità: %d · uno per livello della città"
 msgid "Skills"
 msgstr "Abilità"
 
-msgid "Small stone lantern"
-msgstr "Piccola lanterna di pietra"
+msgid "Small lantern"
+msgstr "Lanterna piccola"
 
 msgid "Small tree"
 msgstr "Alberello"
@@ -5250,6 +5256,9 @@ msgstr "Bancarella di dolci"
 msgid "Sweets store"
 msgstr "Pasticceria"
 
+msgid "Taiko bridge"
+msgstr "Ponte taiko"
+
 msgid "Taiyaki"
 msgstr "Taiyaki"
 
@@ -5433,9 +5442,6 @@ msgstr "La Festa della Grande Lanterna"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "La Grande Lanterna brilla di nuovo sul lago. Grazie. Ora questa è la tua città."
 
-msgid "The Lantern Ferryman"
-msgstr "Il Traghettatore della lanterna"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "La ciotola era della moglie scomparsa. Lei ha preparato il tè ogni mattina per quarant'anni; ora lo prepara lui per lei."
 
@@ -5546,9 +5552,6 @@ msgstr "La nave mercantile aspetta in porto con ordini di casse"
 
 msgid "The old bridge"
 msgstr "Il vecchio ponte"
-
-msgid "The old market gate"
-msgstr "La vecchia porta del mercato"
 
 msgid "The old road"
 msgstr "La vecchia strada"
@@ -6008,9 +6011,6 @@ msgstr "Bancarella di verdure"
 
 msgid "Vegetable store"
 msgstr "Fruttivendolo"
-
-msgid "Village head Kuroda"
-msgstr "Capo villaggio Kuroda"
 
 msgid "Visit your farm"
 msgstr "Visitare la fattoria"

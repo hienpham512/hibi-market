@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_f")
 id = &"mountain_mulberries"
-display_name = "Mountain mulberries"
+display_name = "Hill mulberries"
 group = &"forage"
 tool = &"tool_basket"
 item = &"kuwa"

@@ -654,9 +654,6 @@ msgstr "Ao là con quỷ to lớn hiền lành, cúi người dưới mọi mái
 msgid "Apprentice"
 msgstr "Học việc"
 
-msgid "Arched taiko bridge"
-msgstr "Cầu cong taiko"
-
 msgid "Artisan"
 msgstr "Nghệ nhân"
 
@@ -1148,6 +1145,9 @@ msgstr "Chuồng gà"
 
 msgid "Chickens"
 msgstr "Gà"
+
+msgid "Chief Kuroda"
+msgstr "Trưởng làng Kuroda"
 
 msgid "Chinese porcelain"
 msgstr "Sứ Trung Hoa"
@@ -2130,6 +2130,9 @@ msgstr "Giỏ hái lượm"
 msgid "Forest finds"
 msgstr "Đồ tìm thấy trong rừng"
 
+msgid "Forest friend"
+msgstr "Bạn của rừng"
+
 msgid "Forest store"
 msgstr "Cửa hàng trong rừng"
 
@@ -2165,9 +2168,6 @@ msgstr "Trứng tươi"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Tươi từ biển: còn %d"
-
-msgid "Friend of the forest"
-msgstr "Bạn của rừng"
 
 msgid "Front view"
 msgstr "Nhìn trực diện"
@@ -2409,6 +2409,9 @@ msgstr "khéo trồng"
 msgid "Grilled ayu"
 msgstr "Cá ayu nướng"
 
+msgid "Grilled bream"
+msgstr "Cá tráp nướng"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "Xay ngũ cốc và đậu thành thức ăn cho mọi vật nuôi."
 
@@ -2571,6 +2574,9 @@ msgstr "Gà đẻ trứng sau bữa cơm."
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Bố cô bé đã khá hơn một chút. Ông gửi bạn lời cảm ơn, nét chữ run run."
 
+msgid "Herb garden"
+msgstr "Vườn thảo dược"
+
 msgid "Herbal request"
 msgstr "Yêu cầu thảo dược"
 
@@ -2600,6 +2606,9 @@ msgstr "Cao"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
+
+msgid "Hill mulberries"
+msgstr "Dâu tằm đồi"
 
 msgid "Hint: %s"
 msgstr "Gợi ý: %s"
@@ -2733,11 +2742,11 @@ msgstr "Cắm hoa ikebana"
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
 
+msgid "Import shop"
+msgstr "Tiệm hàng ngoại"
+
 msgid "Imported goods"
 msgstr "Hàng nhập khẩu"
-
-msgid "Imported goods store"
-msgstr "Cửa hàng hàng ngoại"
 
 msgid "In %s"
 msgstr "Vào %s"
@@ -2952,8 +2961,8 @@ msgstr "Kiku"
 msgid "Kimono rack"
 msgstr "Giá treo kimono"
 
-msgid "Kind to wild things"
-msgstr "Hiền với muông thú"
+msgid "Kind heart"
+msgstr "Tấm lòng tốt"
 
 msgid "Kind-hearted"
 msgstr "Tốt bụng"
@@ -3021,9 +3030,6 @@ msgstr "Kurobane"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "Kurobane khoe đã bay qua núi trong một hơi. Lông cánh cậu vẫn còn rối vì gió."
 
-msgid "Kyoto purple carrot"
-msgstr "Cà rốt tím Kyoto"
-
 msgid "Kyūsu"
 msgstr "Kyūsu"
 
@@ -3059,6 +3065,9 @@ msgstr "Địa chủ"
 
 msgid "Language"
 msgstr "Ngôn ngữ"
+
+msgid "Lantern Ferryman"
+msgstr "Người lái đò đèn lồng"
 
 msgid "Lantern boat stall"
 msgstr "Thuyền bán hàng đèn lồng"
@@ -3453,6 +3462,12 @@ msgstr "Đá phủ rêu"
 msgid "Mossy rocks"
 msgstr "Đá rêu"
 
+msgid "Mother Nekomata"
+msgstr "Mẹ Nekomata"
+
+msgid "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "Bà mẹ Nekomata đã thấy cả trăm khu chợ. Bà bảo chợ của bạn có mùi ấm áp dễ chịu."
+
 msgid "Mountain"
 msgstr "Núi"
 
@@ -3464,9 +3479,6 @@ msgstr "Đôi chân leo núi"
 
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
-
-msgid "Mountain mulberries"
-msgstr "Dâu tằm núi"
 
 msgid "Mountain rocks"
 msgstr "Đá núi"
@@ -3891,12 +3903,6 @@ msgstr "Quầy okonomiyaki"
 msgid "Old Kanji"
 msgstr "Ông Kanji"
 
-msgid "Old Mother Nekomata"
-msgstr "Bà Nekomata"
-
-msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
-msgstr "Bà mẹ Nekomata đã thấy cả trăm khu chợ. Bà bảo chợ của bạn có mùi ấm áp dễ chịu."
-
 msgid "Old Mujina"
 msgstr "Ông Mujina"
 
@@ -3911,6 +3917,9 @@ msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay l
 
 msgid "Old cedar"
 msgstr "Cây tuyết tùng già"
+
+msgid "Old gate"
+msgstr "Cổng cũ"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Ông lão quạt than và ngân nga."
@@ -4014,8 +4023,8 @@ msgstr "Mở: %s"
 msgid "Orchard"
 msgstr "Vườn cây"
 
-msgid "Orchard keeper's eye"
-msgstr "Con mắt người giữ vườn"
+msgid "Orchard eye"
+msgstr "Mắt vườn cây"
 
 msgid "Order board"
 msgstr "Bảng đơn hàng"
@@ -4139,9 +4148,6 @@ msgstr "Trang trại vuốt ve"
 
 msgid "Pharmacy"
 msgstr "Tiệm thuốc"
-
-msgid "Pharmacy herb garden"
-msgstr "Vườn thảo dược của hiệu thuốc"
 
 msgid "Photo"
 msgstr "Ảnh"
@@ -4319,6 +4325,9 @@ msgstr "Người tỉa cây"
 
 msgid "Purin"
 msgstr "Bánh flan"
+
+msgid "Purple carrot"
+msgstr "Cà rốt tím"
 
 msgid "Put 5 goods in a stall"
 msgstr "Bày 5 món hàng lên sạp"
@@ -4653,9 +4662,6 @@ msgstr "Cây anh đào"
 msgid "Sales"
 msgstr "Doanh thu"
 
-msgid "Salt-grilled sea bream"
-msgstr "Cá tráp nướng muối"
-
 msgid "Same as yesterday"
 msgstr "Giống hôm qua"
 
@@ -4764,7 +4770,7 @@ msgstr "Bán"
 msgid "Sells for"
 msgstr "Bán được"
 
-msgid "Sells in the Imported goods store."
+msgid "Sells in the Import shop."
 msgstr "Bán ở cửa hàng hàng ngoại."
 
 msgid "Sells: %s"
@@ -4926,7 +4932,7 @@ msgstr "Điểm kỹ năng: %d · mỗi cấp thị trấn được 1"
 msgid "Skills"
 msgstr "Kỹ năng"
 
-msgid "Small stone lantern"
+msgid "Small lantern"
 msgstr "Đèn đá nhỏ"
 
 msgid "Small tree"
@@ -5250,6 +5256,9 @@ msgstr "Sạp bánh kẹo"
 msgid "Sweets store"
 msgstr "Tiệm bánh kẹo"
 
+msgid "Taiko bridge"
+msgstr "Cầu taiko"
+
 msgid "Taiyaki"
 msgstr "Taiyaki"
 
@@ -5433,9 +5442,6 @@ msgstr "Đại lễ hội Đèn lồng"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ đây là thị trấn của cháu."
 
-msgid "The Lantern Ferryman"
-msgstr "Người lái đò đèn lồng"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
 
@@ -5546,9 +5552,6 @@ msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
 
 msgid "The old bridge"
 msgstr "Cây cầu cũ"
-
-msgid "The old market gate"
-msgstr "Cổng chợ cũ"
 
 msgid "The old road"
 msgstr "Con đường cũ"
@@ -6008,9 +6011,6 @@ msgstr "Sạp rau"
 
 msgid "Vegetable store"
 msgstr "Tiệm rau"
-
-msgid "Village head Kuroda"
-msgstr "Trưởng làng Kuroda"
 
 msgid "Visit your farm"
 msgstr "Ghé nông trại"

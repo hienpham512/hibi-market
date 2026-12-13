@@ -35,7 +35,7 @@ CROPS = [
     ("golden_rice", "Golden rice", 30, (0.98, 0.80, 0.24), 120, 0, 3, True, 1, 8, "vegetable"),
     ("black_soybean", "Black soybeans", 60, (0.24, 0.20, 0.20), 200, 0, 3, False, 1, 12, "vegetable"),
     ("white_strawberry", "White strawberries", 180, (0.98, 0.94, 0.88), 420, 0, 3, False, 1, 30, "vegetable"),
-    ("purple_carrot", "Kyoto purple carrot", 45, (0.50, 0.22, 0.48), 180, 0, 3, False, 1, 10, "vegetable"),
+    ("purple_carrot", "Purple carrot", 45, (0.50, 0.22, 0.48), 180, 0, 3, False, 1, 10, "vegetable"),
     ("ancient_tea", "Ancient tea", 110, (0.24, 0.40, 0.26), 360, 0, 3, False, 1, 22, "vegetable"),
 ]
 SEASON = {"bamboo_shoot": "spring", "sakura_leaf": "spring", "edamame": "summer", "cucumber": "summer", "eggplant": "summer",
@@ -89,7 +89,7 @@ PRODUCTS = [
     ("yaki_onigiri", "Yaki onigiri", 65, (0.86, 0.66, 0.40), 3, "grill"),  # the yakitori stall's charcoal grill
     ("grilled_ayu", "Grilled ayu", 50, (0.72, 0.62, 0.50), 4, "grill"),
     ("carp_kabayaki", "Carp kabayaki", 85, (0.62, 0.38, 0.22), 5, "grill"),
-    ("tai_shioyaki", "Salt-grilled sea bream", 88, (0.94, 0.62, 0.52), 6, "grill"),
+    ("tai_shioyaki", "Grilled bream", 88, (0.94, 0.62, 0.52), 6, "grill"),
     ("inari", "Inari sushi", 130, (0.86, 0.62, 0.32), 5, "fish"),           # the sushi bench's (D99)
     ("ayu_zushi", "Ayu sushi", 80, (0.70, 0.74, 0.72), 5, "fish"),
     ("tai_nigiri", "Sea bream nigiri", 110, (0.96, 0.66, 0.58), 7, "fish"),
@@ -160,7 +160,7 @@ MATERIALS = [
     ("iron_ore", "Iron ore", 30, (0.40, 0.34, 0.30)),
     ("hare", "Wild hare", 45, (0.62, 0.50, 0.38)),
 ]
-# Polish-02 #34: goods from other lands, brought by the trader ship and sold in the Imported goods store (kind 1, no
+# Polish-02 #34: goods from other lands, brought by the trader ship and sold in the Import shop (kind 1, no
 # recipe: never asked for by orders): id, name, price, colour, xp, store
 IMPORTS = [
     ("porcelain", "Chinese porcelain", 95, (0.86, 0.90, 0.96), 6, "imported"),

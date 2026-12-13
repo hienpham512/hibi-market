@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_s")
 id = &"tai_shioyaki"
-display_name = "Salt-grilled sea bream"
+display_name = "Grilled bream"
 kind = 1
 price = 88
 colour = Color(0.94, 0.62, 0.52, 1)

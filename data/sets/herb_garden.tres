@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_s")
 id = &"herb_garden"
-display_name = "Pharmacy herb garden"
+display_name = "Herb garden"
 pieces = {"pharmacy": 1, "decor_planter_wood_a": 2, "decor_pot_plant_a": 2, "decor_rain_barrel_a": 1}
 atmosphere_bonus = 10
 draws = PackedStringArray("c19_midori", "c23_asa", "y21_amabie")

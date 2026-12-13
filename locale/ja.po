@@ -654,9 +654,6 @@ msgstr "青鬼は大きくてやさしい鬼で、どの屋根の下でも身を
 msgid "Apprentice"
 msgstr "見習い"
 
-msgid "Arched taiko bridge"
-msgstr "太鼓橋"
-
 msgid "Artisan"
 msgstr "職人"
 
@@ -1148,6 +1145,9 @@ msgstr "鶏小屋"
 
 msgid "Chickens"
 msgstr "ニワトリ"
+
+msgid "Chief Kuroda"
+msgstr "黒田村長"
 
 msgid "Chinese porcelain"
 msgstr "唐物の磁器"
@@ -2130,6 +2130,9 @@ msgstr "採集かご"
 msgid "Forest finds"
 msgstr "森の見つけもの"
 
+msgid "Forest friend"
+msgstr "森の友"
+
 msgid "Forest store"
 msgstr "森の店"
 
@@ -2165,9 +2168,6 @@ msgstr "産みたて卵"
 
 msgid "Fresh from the sea: %d left"
 msgstr "海からとれたて：残り%d"
-
-msgid "Friend of the forest"
-msgstr "森の友"
 
 msgid "Front view"
 msgstr "正面から"
@@ -2409,6 +2409,9 @@ msgstr "緑の手の"
 msgid "Grilled ayu"
 msgstr "鮎の塩焼き"
 
+msgid "Grilled bream"
+msgstr "鯛の塩焼き"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "穀物や豆を挽いて、どの動物の飼料も作ります。"
 
@@ -2571,6 +2574,9 @@ msgstr "ニワトリは米を食べると卵を産みます。"
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "お父さんは少し良くなりました。とても震える字で、あなたにお礼の手紙をくれました。"
 
+msgid "Herb garden"
+msgstr "薬草園"
+
 msgid "Herbal request"
 msgstr "薬草の依頼"
 
@@ -2600,6 +2606,9 @@ msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
+
+msgid "Hill mulberries"
+msgstr "山の桑の実"
 
 msgid "Hint: %s"
 msgstr "ヒント：%s"
@@ -2733,11 +2742,11 @@ msgstr "生け花"
 msgid "Imo yōkan"
 msgstr "芋ようかん"
 
+msgid "Import shop"
+msgstr "舶来品店"
+
 msgid "Imported goods"
 msgstr "舶来品"
-
-msgid "Imported goods store"
-msgstr "舶来品店"
 
 msgid "In %s"
 msgstr "%sに"
@@ -2952,8 +2961,8 @@ msgstr "菊"
 msgid "Kimono rack"
 msgstr "衣桁"
 
-msgid "Kind to wild things"
-msgstr "野の生き物にやさしく"
+msgid "Kind heart"
+msgstr "やさしい心"
 
 msgid "Kind-hearted"
 msgstr "心やさしい"
@@ -3021,9 +3030,6 @@ msgstr "黒羽"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "黒羽はひと息で山を越えたと自慢します。羽はまだ風でぼさぼさです。"
 
-msgid "Kyoto purple carrot"
-msgstr "京紫にんじん"
-
 msgid "Kyūsu"
 msgstr "急須"
 
@@ -3059,6 +3065,9 @@ msgstr "地主"
 
 msgid "Language"
 msgstr "言語"
+
+msgid "Lantern Ferryman"
+msgstr "提灯の渡し守"
 
 msgid "Lantern boat stall"
 msgstr "提灯舟の屋台"
@@ -3453,6 +3462,12 @@ msgstr "苔むした岩"
 msgid "Mossy rocks"
 msgstr "苔むした岩"
 
+msgid "Mother Nekomata"
+msgstr "猫又の母さん"
+
+msgid "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "猫又のおばばは百の市を見てきました。あなたの市はあたたかくて良い匂いがするそうです。"
+
 msgid "Mountain"
 msgstr "山"
 
@@ -3464,9 +3479,6 @@ msgstr "山歩きの足"
 
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
-
-msgid "Mountain mulberries"
-msgstr "山の桑の実"
 
 msgid "Mountain rocks"
 msgstr "山の岩"
@@ -3891,12 +3903,6 @@ msgstr "お好み焼き屋台"
 msgid "Old Kanji"
 msgstr "勘次じいさん"
 
-msgid "Old Mother Nekomata"
-msgstr "猫又のおばば"
-
-msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
-msgstr "猫又のおばばは百の市を見てきました。あなたの市はあたたかくて良い匂いがするそうです。"
-
 msgid "Old Mujina"
 msgstr "狢じいさん"
 
@@ -3911,6 +3917,9 @@ msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟
 
 msgid "Old cedar"
 msgstr "杉の古木"
+
+msgid "Old gate"
+msgstr "古い門"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "炭をあおぎながら鼻歌のおじいさん。"
@@ -4014,8 +4023,8 @@ msgstr "開く部屋：%s"
 msgid "Orchard"
 msgstr "果樹園"
 
-msgid "Orchard keeper's eye"
-msgstr "果樹番の目"
+msgid "Orchard eye"
+msgstr "果樹園の目"
 
 msgid "Order board"
 msgstr "注文板"
@@ -4139,9 +4148,6 @@ msgstr "ふれあい牧場"
 
 msgid "Pharmacy"
 msgstr "薬屋"
-
-msgid "Pharmacy herb garden"
-msgstr "薬屋の薬草園"
 
 msgid "Photo"
 msgstr "写真"
@@ -4319,6 +4325,9 @@ msgstr "剪定名人"
 
 msgid "Purin"
 msgstr "プリン"
+
+msgid "Purple carrot"
+msgstr "紫にんじん"
 
 msgid "Put 5 goods in a stall"
 msgstr "屋台に品物を5つ並べる"
@@ -4653,9 +4662,6 @@ msgstr "桜の木"
 msgid "Sales"
 msgstr "売上"
 
-msgid "Salt-grilled sea bream"
-msgstr "鯛の塩焼き"
-
 msgid "Same as yesterday"
 msgstr "昨日と同じ"
 
@@ -4764,7 +4770,7 @@ msgstr "売るもの"
 msgid "Sells for"
 msgstr "売値"
 
-msgid "Sells in the Imported goods store."
+msgid "Sells in the Import shop."
 msgstr "舶来品店で売れます。"
 
 msgid "Sells: %s"
@@ -4926,7 +4932,7 @@ msgstr "スキルポイント：%d · 町のレベルごとに1つ"
 msgid "Skills"
 msgstr "スキル"
 
-msgid "Small stone lantern"
+msgid "Small lantern"
 msgstr "小さな石灯籠"
 
 msgid "Small tree"
@@ -5250,6 +5256,9 @@ msgstr "お菓子の屋台"
 msgid "Sweets store"
 msgstr "甘味処"
 
+msgid "Taiko bridge"
+msgstr "太鼓橋"
+
 msgid "Taiyaki"
 msgstr "たい焼き"
 
@@ -5433,9 +5442,6 @@ msgstr "大灯籠祭り"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはもう君の町だ。"
 
-msgid "The Lantern Ferryman"
-msgstr "灯守"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "その茶碗は亡くなった奥さんのものでした。四十年、毎朝お茶をいれてくれた人。今は彼が彼女のためにいれています。"
 
@@ -5546,9 +5552,6 @@ msgstr "商船が港で木箱の注文を待っています"
 
 msgid "The old bridge"
 msgstr "古い橋"
-
-msgid "The old market gate"
-msgstr "古い市の門"
 
 msgid "The old road"
 msgstr "古い道"
@@ -6008,9 +6011,6 @@ msgstr "八百屋の屋台"
 
 msgid "Vegetable store"
 msgstr "八百屋"
-
-msgid "Village head Kuroda"
-msgstr "黒田村長"
 
 msgid "Visit your farm"
 msgstr "畑に来る"

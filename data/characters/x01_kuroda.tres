@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_data")
 id = &"x01_kuroda"
-display_name = "Village head Kuroda"
+display_name = "Chief Kuroda"
 role = "Gives goals and festival news"
 proportion_class = &"elder"
 height_m = 1.2

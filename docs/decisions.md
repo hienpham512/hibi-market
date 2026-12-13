@@ -6432,3 +6432,13 @@ or on what they do themselves:
 - Tsukumogami: their own job is their skill.
 Shown on the hire cards (★ name), in the details (★ name: what it does) and on the Hired list. tools/data/staff_data.py
 writes `special`. Test test_staff_skills.gd (428 pass).
+
+## D502 — Shorter names (13 Dec 2026)
+The owner: "the names of items and objects should not be too long, hard to remember"; agreed to the list. The 14
+names over 18 characters: Salt-grilled sea bream → Grilled bream; Imported goods store → Import shop; Pharmacy herb
+garden → Herb garden; Friend of the forest → Forest friend; Orchard keeper's eye → Orchard eye; The Lantern Ferryman →
+Lantern Ferryman; Kind to wild things → Kind heart ("Gentle hands" was taken); Small stone lantern → Small lantern; The
+old market gate → Old gate; Arched taiko bridge → Taiko bridge; Mountain mulberries → Hill mulberries ("Mulberries"
+and "Wild mulberries" were taken); Kyoto purple carrot → Purple carrot; Old Mother Nekomata → Mother Nekomata; Village
+head Kuroda → Chief Kuroda. Changed in the data, the code's words, the data tools, docs/cast.md, and every
+translation (each name a short translation of its own; sentences naming them keep theirs). No name is over 18 now.

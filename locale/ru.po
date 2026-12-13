@@ -654,9 +654,6 @@ msgstr "Ао — большой добрый óни, который пригиб
 msgid "Apprentice"
 msgstr "Подмастерье"
 
-msgid "Arched taiko bridge"
-msgstr "Арочный мост тайко"
-
 msgid "Artisan"
 msgstr "Ремесленник"
 
@@ -1148,6 +1145,9 @@ msgstr "Курятник"
 
 msgid "Chickens"
 msgstr "Курочки"
+
+msgid "Chief Kuroda"
+msgstr "Староста Курода"
 
 msgid "Chinese porcelain"
 msgstr "Китайский фарфор"
@@ -2130,6 +2130,9 @@ msgstr "Корзинка собирателя"
 msgid "Forest finds"
 msgstr "Лесные находки"
 
+msgid "Forest friend"
+msgstr "Друг леса"
+
 msgid "Forest store"
 msgstr "Лесная лавка"
 
@@ -2165,9 +2168,6 @@ msgstr "Свежие яйца"
 
 msgid "Fresh from the sea: %d left"
 msgstr "Прямо из моря: осталось %d"
-
-msgid "Friend of the forest"
-msgstr "Друг леса"
 
 msgid "Front view"
 msgstr "Вид спереди"
@@ -2409,6 +2409,9 @@ msgstr "с зелёными руками"
 msgid "Grilled ayu"
 msgstr "Жареный аю"
 
+msgid "Grilled bream"
+msgstr "Жареный лещ"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "Мелет зерно и бобы в корм для любых животных."
 
@@ -2571,6 +2574,9 @@ msgstr "Куры несут яйца после риса."
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Её отцу немного лучше. Он прислал вам благодарность, написанную очень дрожащей рукой."
 
+msgid "Herb garden"
+msgstr "Травяной сад"
+
 msgid "Herbal request"
 msgstr "Заказ трав"
 
@@ -2600,6 +2606,9 @@ msgstr "Высокое"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
+
+msgid "Hill mulberries"
+msgstr "Горная шелковица"
 
 msgid "Hint: %s"
 msgstr "Подсказка: %s"
@@ -2733,11 +2742,11 @@ msgstr "Икебана"
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
 
+msgid "Import shop"
+msgstr "Лавка привозного"
+
 msgid "Imported goods"
 msgstr "Привозные товары"
-
-msgid "Imported goods store"
-msgstr "Лавка заморских товаров"
 
 msgid "In %s"
 msgstr "Сезон: %s"
@@ -2952,8 +2961,8 @@ msgstr "Кику"
 msgid "Kimono rack"
 msgstr "Вешалка для кимоно"
 
-msgid "Kind to wild things"
-msgstr "Добр к диким существам"
+msgid "Kind heart"
+msgstr "Доброе сердце"
 
 msgid "Kind-hearted"
 msgstr "Добросердечный"
@@ -3021,9 +3030,6 @@ msgstr "Куробанэ"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "Куробанэ хвастается, что перелетел горы на одном дыхании. Его перья всё ещё взъерошены ветром."
 
-msgid "Kyoto purple carrot"
-msgstr "Фиолетовая морковь Киото"
-
 msgid "Kyūsu"
 msgstr "Кюсу"
 
@@ -3059,6 +3065,9 @@ msgstr "Землевладелец"
 
 msgid "Language"
 msgstr "Язык"
+
+msgid "Lantern Ferryman"
+msgstr "Фонарный перевозчик"
 
 msgid "Lantern boat stall"
 msgstr "Лодка-прилавок с фонарями"
@@ -3453,6 +3462,12 @@ msgstr "Замшелый камень"
 msgid "Mossy rocks"
 msgstr "Замшелые камни"
 
+msgid "Mother Nekomata"
+msgstr "Матушка Нэкомата"
+
+msgid "Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "Старая матушка Нэкомата повидала сотню рынков. Говорит, ваш пахнет тепло и хорошо."
+
 msgid "Mountain"
 msgstr "Гора"
 
@@ -3464,9 +3479,6 @@ msgstr "Горные ноги"
 
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
-
-msgid "Mountain mulberries"
-msgstr "Горная шелковица"
 
 msgid "Mountain rocks"
 msgstr "Горные камни"
@@ -3891,12 +3903,6 @@ msgstr "Лавка окономияки"
 msgid "Old Kanji"
 msgstr "Старый Кандзи"
 
-msgid "Old Mother Nekomata"
-msgstr "Старая матушка Нэкомата"
-
-msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
-msgstr "Старая матушка Нэкомата повидала сотню рынков. Говорит, ваш пахнет тепло и хорошо."
-
 msgid "Old Mujina"
 msgstr "Старый Мудзина"
 
@@ -3911,6 +3917,9 @@ msgstr "Старый Тэцу меняет историю на чашку чая
 
 msgid "Old cedar"
 msgstr "Старый кедр"
+
+msgid "Old gate"
+msgstr "Старые ворота"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Старик, раздувает угли и напевает."
@@ -4014,7 +4023,7 @@ msgstr "Открывает: %s"
 msgid "Orchard"
 msgstr "Сад"
 
-msgid "Orchard keeper's eye"
+msgid "Orchard eye"
 msgstr "Глаз садовника"
 
 msgid "Order board"
@@ -4139,9 +4148,6 @@ msgstr "Контактная ферма"
 
 msgid "Pharmacy"
 msgstr "Аптека"
-
-msgid "Pharmacy herb garden"
-msgstr "Аптечный огород трав"
 
 msgid "Photo"
 msgstr "Фото"
@@ -4319,6 +4325,9 @@ msgstr "Садовник-обрезчик"
 
 msgid "Purin"
 msgstr "Пурин"
+
+msgid "Purple carrot"
+msgstr "Фиолетовая морковь"
 
 msgid "Put 5 goods in a stall"
 msgstr "Выложить 5 товаров в лавку"
@@ -4653,9 +4662,6 @@ msgstr "Сакура"
 msgid "Sales"
 msgstr "Продажи"
 
-msgid "Salt-grilled sea bream"
-msgstr "Дорада на соли"
-
 msgid "Same as yesterday"
 msgstr "Как вчера"
 
@@ -4764,7 +4770,7 @@ msgstr "Продаёт"
 msgid "Sells for"
 msgstr "Продаётся за"
 
-msgid "Sells in the Imported goods store."
+msgid "Sells in the Import shop."
 msgstr "Продаётся в лавке заморских товаров."
 
 msgid "Sells: %s"
@@ -4926,8 +4932,8 @@ msgstr "Очки навыков: %d · одно за уровень города
 msgid "Skills"
 msgstr "Навыки"
 
-msgid "Small stone lantern"
-msgstr "Маленький каменный фонарь"
+msgid "Small lantern"
+msgstr "Малый фонарь"
 
 msgid "Small tree"
 msgstr "Деревце"
@@ -5250,6 +5256,9 @@ msgstr "Прилавок сладостей"
 msgid "Sweets store"
 msgstr "Лавка сладостей"
 
+msgid "Taiko bridge"
+msgstr "Мост-тайко"
+
 msgid "Taiyaki"
 msgstr "Тайяки"
 
@@ -5433,9 +5442,6 @@ msgstr "Праздник Великого фонаря"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Великий фонарь снова горит над озером. Спасибо. Теперь это ваш город."
 
-msgid "The Lantern Ferryman"
-msgstr "Фонарный перевозчик"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Чаша принадлежала его покойной жене. Сорок лет она каждое утро заваривала чай; теперь он заваривает его для неё."
 
@@ -5546,9 +5552,6 @@ msgstr "Торговый корабль ждёт в порту с заказам
 
 msgid "The old bridge"
 msgstr "Старый мост"
-
-msgid "The old market gate"
-msgstr "Старые ворота рынка"
 
 msgid "The old road"
 msgstr "Старая дорога"
@@ -6008,9 +6011,6 @@ msgstr "Овощной прилавок"
 
 msgid "Vegetable store"
 msgstr "Овощная лавка"
-
-msgid "Village head Kuroda"
-msgstr "Староста Курода"
 
 msgid "Visit your farm"
 msgstr "Зайти на ферму"
