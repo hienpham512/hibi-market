@@ -6169,3 +6169,10 @@ parts (the day ring, the clock, each of today's chips, the customers, the bell) 
 right-aligned (an HFlowContainer; the faint divider only between neighbours on one line). D463's shortened chips and
 the card moving down are gone. The notifications, the short messages and the hint start below the card, however tall
 it is. (A slip on the way deleted `_dot`/`_as_section` and the game stopped on the loading screen: restored.)
+
+## D465 — Catalogue windows always inside the screen (13 Dec 2026)
+The owner's screenshot: the Staff window ran off the right of the screen (Details cut, Let go and the ✕ out of reach):
+a CatalogWindow grew to its widest row with no limit. Now (catalog_window.gd `_fit`, every frame) its list is as wide
+as its widest row (at least the four-card grid) and as tall as the cards want, but never more than the screen leaves
+beside the tabs and under the title; what is still wider scrolls inside the window; the sheet stays centred. The staff
+rows are a little more compact (name 170 → 150, job picker 190 → 160) so they fit a 960-wide screen without scrolling.

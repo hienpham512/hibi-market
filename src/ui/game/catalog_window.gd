@@ -128,7 +128,9 @@ func _ready() -> void:
 		_tab_dots.append(dot)
 	_update_dots()
 	_scroll = ScrollContainer.new()
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# D465 (the owner's screenshot: the Staff window ran off the screen, its ✕ out of reach): the list is as wide as
+	# its rows but never wider than the screen leaves; what is still wider scrolls inside the window (_fit)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
 	body.add_child(_scroll)
 	var content := VBoxContainer.new()
@@ -162,6 +164,7 @@ func show_tab(i: int) -> void:
 
 
 func _process(delta: float) -> void:
+	_fit()
 	_refresh -= delta
 	if _refresh <= 0.0:
 		_rebuild()
@@ -427,6 +430,35 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 
 
 ## A full-width row under the cards (a note, or a line built by the caller: selling, a queue).
+## D465: the sheet always inside the screen: the list as wide as its widest row (at least the card grid) and as tall as
+## the cards want, but never more than the screen has room for beside the tabs and under the title.
+const SCREEN_MARGIN: float = 16.0
+
+
+func _fit() -> void:
+	if _scroll == null or _sheet == null or _scroll.get_child_count() == 0:
+		return
+	var vp: Vector2 = _sheet.get_viewport_rect().size
+	var pad: Vector2 = _sheet.get_theme_stylebox(&"panel").get_minimum_size()
+	var side_w: float = _sheet.get_child(0).get_child(1).get_child(0).get_combined_minimum_size().x + 14.0
+	var head_h: float = _sheet.get_child(0).get_child(0).get_combined_minimum_size().y + 10.0
+	var room := Vector2(vp.x - SCREEN_MARGIN * 2.0 - pad.x - side_w, vp.y - SCREEN_MARGIN * 2.0 - pad.y - head_h - 20.0)
+	var content: float = (_scroll.get_child(0) as Control).get_combined_minimum_size().x + 12.0
+	var want := Vector2(clampf(content, BASE_WIDTH, maxf(room.x, 200.0)), minf(CARD.y * 2.4, maxf(room.y, 160.0)))
+	want.x = minf(want.x, maxf(room.x, 200.0))
+	if not want.is_equal_approx(_scroll.custom_minimum_size):
+		_scroll.custom_minimum_size = want
+	var m: Vector2 = _sheet.get_combined_minimum_size()  # (centred, shrinking as well as growing)
+	if not is_equal_approx(_sheet.offset_right - _sheet.offset_left, m.x) or not is_equal_approx(_sheet.offset_bottom - _sheet.offset_top, m.y):
+		_sheet.offset_left = -m.x * 0.5
+		_sheet.offset_right = m.x * 0.5
+		_sheet.offset_top = -m.y * 0.5 + 10.0
+		_sheet.offset_bottom = m.y * 0.5 + 10.0
+
+
+const BASE_WIDTH: float = CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16
+
+
 func row(control: Control) -> void:
 	_rows.add_child(control)
 

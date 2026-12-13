@@ -7077,7 +7077,7 @@ func _staff_row(who: String) -> Control:
 	var d: StaffData = game.staff_type(who)
 	var s: Dictionary = game.staff[who]
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 12)
+	row.add_theme_constant_override(&"separation", 10)  # (D465: compact enough to fit the window on a 960-wide screen)
 	var face := TextureRect.new()
 	var pic := staff_portrait(GameState.staff_base(who))
 	face.texture = load(pic) as Texture2D if pic.begins_with("res://") else Icons.best(pic)
@@ -7087,19 +7087,20 @@ func _staff_row(who: String) -> Control:
 	row.add_child(face)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 0)
-	col.custom_minimum_size = Vector2(170, 0)
+	col.custom_minimum_size = Vector2(150, 0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var name_line: String = game.staff_name(who) + "  Lv" + str(int(s.level))
 	var n: Label = UiStyle.label(name_line, 11, UiPanel.TEXT)
 	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	col.add_child(n)
 	var desc: Label = UiStyle.label(tr(d.description), 8, Color(UiPanel.TEXT, 0.65))
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.custom_minimum_size = Vector2(170, 0)
+	desc.custom_minimum_size = Vector2(150, 0)
 	col.add_child(desc)
 	row.add_child(col)
 	if d.fixed_job.is_empty():
 		var pick := OptionButton.new()
-		pick.custom_minimum_size = Vector2(190, 32)
+		pick.custom_minimum_size = Vector2(160, 32)
 		pick.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
 		var jobs: Array[String] = _jobs_for(d)
 		for i: int in jobs.size():
@@ -7110,7 +7111,7 @@ func _staff_row(who: String) -> Control:
 		row.add_child(pick)
 	else:
 		var job: Label = UiStyle.label(_job_name(d.fixed_job), 10, Color("ffd27a"))
-		job.custom_minimum_size = Vector2(190, 0)
+		job.custom_minimum_size = Vector2(160, 0)
 		row.add_child(job)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
