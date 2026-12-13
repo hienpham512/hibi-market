@@ -6621,3 +6621,12 @@ DayLighting's place_saturation / place_brightness sit on top of the weather's mo
 loops are made from shaped noise with ffmpeg (40 s, seamless; a recorded or composed take can replace them). Tried
 and dropped: low mist banks over the forest floor (height fog does not apply with the depth fog; billboard mist did not
 show): the morning haze stands for it. Probe tools/smoke/air_shot.gd.
+
+## D517 — Kokoro wishes at the temple (13 Dec 2026)
+The owner: "the player can use kokoro to wish for items, goods… in the temple". The old temple in the market is tapped
+(its piece's service "temple") to open "The old temple · Wishes": tabs Goods, Crops, Fruit, Fish, Materials, each
+thing open at the player's level priced in kokorozuke (WishRules.price: its coin price / 8, at least 1). The player
+chooses the thing and how many (the kokoro quantity window, up to 10, "Wish"), and gets exactly that, at once, into the
+storehouse, with the temple bell: never a draw (CLAUDE.md rule 8: no gambling). Three wishes a day (UTC). WishRules
+(src/features/market/wish_rules.gd) `make_wish`; `wishes` saved. Test: exactly what was wished for, paid, three a day,
+ten at most, nothing before its level. The price divisor (8) and the three a day are guesses for the owner to tune.

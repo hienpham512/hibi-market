@@ -181,12 +181,14 @@ func _spawn(p: Dictionary) -> void:
 		if d.bridge:
 			await market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
-	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE):
+	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE or d.id == &"ruin_temple"):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
 		if d.id == &"land_office":
 			piece.set_meta(&"land_office", true)
 		if d.id == &"bansho" or d.id == &"pharmacy":  # (D258: tapped for the lost and found, the herbal requests)
 			piece.set_meta(&"service", String(d.id))
+		if d.id == &"ruin_temple":  # (D517: the temple, for wishes)
+			piece.set_meta(&"service", "temple")
 		piece.model = scene
 		piece.position = center
 		piece.yaw_degrees = yaw

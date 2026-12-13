@@ -3798,6 +3798,9 @@ msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điể
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "Hôm nay hết lượt ước: đền sẽ lắng nghe lại vào ngày mai."
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Hiện chưa có mong muốn nào: cư dân sẽ báo khi họ cần gì."
 
@@ -3972,6 +3975,9 @@ msgstr "Mỗi món, theo cấp"
 msgid "Off"
 msgstr "Tắt"
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "Dâng kokorozuke và ước một điều: %d心付 · còn lại hôm nay: %d"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "Ồ! Bạn là người làm nông mới à? Tôi vẫn giữ tiệm rau mở suốt bao năm nay."
 
@@ -4040,6 +4046,9 @@ msgstr "Một tên cho cả hai: trên cổng chợ và biển trang trại."
 
 msgid "One tree · %d心付"
 msgstr "Một cây · %d心付"
+
+msgid "One · %d心付"
+msgstr "Một · %d心付"
 
 msgid "Only when it rains"
 msgstr "Chỉ khi trời mưa"
@@ -6345,6 +6354,12 @@ msgstr "Mùa đông"
 msgid "Winter, snowy nights"
 msgstr "Mùa đông, những đêm tuyết rơi"
 
+msgid "Wish"
+msgstr "Ước"
+
+msgid "Wishes"
+msgstr "Điều ước"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Không có bóng râm hay quạt, họ ăn nhanh và về sớm."
 
@@ -6500,6 +6515,12 @@ msgstr "Thị trấn của bạn"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Thị trấn của bạn: cư dân, tiến độ, chợ và nông trại"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "Điều ước thành ngay, vào kho."
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "Điều ước đã thành: %s ×%d"
 
 msgid "Yours"
 msgstr "Đã có"

@@ -3798,6 +3798,9 @@ msgstr "Plus de points de compétence : un par niveau de ville."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "Plus de vœux aujourd'hui : le temple écoute à nouveau demain."
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Aucun souhait pour l'instant : les habitants vous diront quand ils voudront quelque chose."
 
@@ -3972,6 +3975,9 @@ msgstr "De chaque bien, par niveau"
 msgid "Off"
 msgstr "Désactivé"
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "Offrez des kokorozuke et faites un vœu : %d心付 · vœux restants aujourd'hui : %d"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "Oh ! Vous êtes la nouvelle main de la ferme ? J'ai gardé ma boutique de légumes ouverte toutes ces années."
 
@@ -4040,6 +4046,9 @@ msgstr "Un seul nom pour les deux : sur la porte du marché et l'enseigne de la 
 
 msgid "One tree · %d心付"
 msgstr "Un arbre · %d心付"
+
+msgid "One · %d心付"
+msgstr "Un · %d心付"
 
 msgid "Only when it rains"
 msgstr "Seulement quand il pleut"
@@ -6345,6 +6354,12 @@ msgstr "Hiver"
 msgid "Winter, snowy nights"
 msgstr "L'hiver, les nuits de neige"
 
+msgid "Wish"
+msgstr "Faire le vœu"
+
+msgid "Wishes"
+msgstr "Vœux"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Sans ombre ni éventail, ils mangent vite et partent tôt."
 
@@ -6500,6 +6515,12 @@ msgstr "Votre ville"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Votre ville : habitants, progression, marché et ferme"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "Votre vœu est exaucé aussitôt, dans l'entrepôt."
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "Vœu exaucé : %s ×%d"
 
 msgid "Yours"
 msgstr "À vous"

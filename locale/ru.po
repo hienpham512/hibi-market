@@ -3798,6 +3798,9 @@ msgstr "Нет очков навыков: одно за каждый урове�
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "Желаний на сегодня больше нет: храм выслушает завтра."
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Сейчас просьб нет: жители скажут, когда им что-то понадобится."
 
@@ -3972,6 +3975,9 @@ msgstr "Каждого товара, по уровням"
 msgid "Off"
 msgstr "Выкл."
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "Поднесите кокородзукэ и загадайте одно: %d心付 · осталось сегодня: %d"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "О! Вы новый фермер? Я все эти годы держала овощную лавку открытой."
 
@@ -4040,6 +4046,9 @@ msgstr "Одно имя для обоих: на воротах рынка и в�
 
 msgid "One tree · %d心付"
 msgstr "Одно дерево · %d心付"
+
+msgid "One · %d心付"
+msgstr "Одно · %d心付"
 
 msgid "Only when it rains"
 msgstr "Только в дождь"
@@ -6345,6 +6354,12 @@ msgstr "Зима"
 msgid "Winter, snowy nights"
 msgstr "Зимой, в снежные ночи"
 
+msgid "Wish"
+msgstr "Загадать"
+
+msgid "Wishes"
+msgstr "Желания"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Без тени и веера едят быстрее и уходят раньше."
 
@@ -6500,6 +6515,12 @@ msgstr "Ваш город"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Ваш город: жители, прогресс, рынок и ферма"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "Желание сбывается сразу, на склад."
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "Желание исполнено: %s ×%d"
 
 msgid "Yours"
 msgstr "Ваш"

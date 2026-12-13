@@ -3798,6 +3798,9 @@ msgstr "No quedan puntos de habilidad: uno por nivel de pueblo."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Aún no hay puestos ni tiendas: construye uno en el mercado (Construir)."
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "No quedan deseos hoy: el templo te escucha de nuevo mañana."
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Ningún deseo ahora: los vecinos te avisarán cuando quieran algo."
 
@@ -3972,6 +3975,9 @@ msgstr "De cada producto, por nivel"
 msgid "Off"
 msgstr "No"
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "Ofrece kokorozuke y pide un deseo: %d心付 · deseos hoy: %d"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "¡Oh! ¿Eres el nuevo granjero? He mantenido mi verdulería abierta todos estos años."
 
@@ -4040,6 +4046,9 @@ msgstr "Un nombre para ambos: en la puerta del mercado y el letrero de la granja
 
 msgid "One tree · %d心付"
 msgstr "Un árbol · %d心付"
+
+msgid "One · %d心付"
+msgstr "Uno · %d心付"
 
 msgid "Only when it rains"
 msgstr "Solo cuando llueve"
@@ -6345,6 +6354,12 @@ msgstr "Invierno"
 msgid "Winter, snowy nights"
 msgstr "Invierno, noches de nieve"
 
+msgid "Wish"
+msgstr "Pedir"
+
+msgid "Wishes"
+msgstr "Deseos"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Sin sombra ni abanico comen más rápido y se van antes."
 
@@ -6500,6 +6515,12 @@ msgstr "Tu pueblo"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Tu pueblo: vecinos, progreso, mercado y granja"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "Tu deseo se cumple al momento, al almacén."
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "Deseo cumplido: %s ×%d"
 
 msgid "Yours"
 msgstr "Tuyo"

@@ -109,3 +109,26 @@ func test_wild_traps_at_the_lake() -> void:
 	assert_true(empty > 20 and animals > 5 and goods > 30, "empty %d, animals %d, goods %d" % [empty, animals, goods])
 	assert_eq(_ask(&"set_wild_trap", {"spot": "wtrap:forest:9"}).error, &"bad_request", "only its three spots")
 	game.free()
+
+
+## D517: at the temple, kokorozuke buy a wish for exactly the thing chosen; three a day; never what is not open yet.
+func test_wishes_at_the_temple() -> void:
+	_setup()
+	game.kokorozuke = 1000
+	var item: ItemData = game.items.get(&"daikon") as ItemData
+	var r: BackendResult = _ask(&"make_wish", {"item": "daikon", "count": 4})
+	assert_true(r.accepted, "a wish (%s)" % r.error)
+	assert_eq(game.count(&"daikon"), 4, "exactly what was wished for")
+	assert_eq(game.kokorozuke, 1000 - WishRules.price(item) * 4, "paid in kokorozuke")
+	assert_true(_ask(&"make_wish", {"item": "daikon", "count": 1}).accepted and _ask(&"make_wish", {"item": "daikon", "count": 1}).accepted, "three a day")
+	assert_eq(_ask(&"make_wish", {"item": "daikon", "count": 1}).error, &"no_wishes_left", "not a fourth")
+	clock.time += 86400
+	assert_eq(WishRules.wishes_left(game), WishRules.WISHES_A_DAY, "three again tomorrow")
+	assert_eq(_ask(&"make_wish", {"item": "daikon", "count": 11}).error, &"bad_request", "ten at most")
+	game.level = 1
+	var later: ItemData = null
+	for it: ItemData in game.items.values():
+		if it.unlock_level > 1 and it.kind in WishRules.KINDS and not it.rare and it.price > 0:
+			later = it
+	assert_eq(_ask(&"make_wish", {"item": String(later.id), "count": 1}).error, &"bad_request", "not before its level")
+	game.free()

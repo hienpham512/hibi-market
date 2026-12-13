@@ -3798,6 +3798,9 @@ msgstr "没有技能点了：每升一级城镇等级得一点。"
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "今天的愿望用完了：寺庙明天再听你许愿。"
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "现在没有心愿：居民想要东西时会告诉你。"
 
@@ -3972,6 +3975,9 @@ msgstr "每种商品上限（按等级）"
 msgid "Off"
 msgstr "关"
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "供奉心付，许一个愿：%d心付 · 今日剩余：%d次"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "哎呀！你是新来的农夫？这些年我一直开着这家菜铺。"
 
@@ -4040,6 +4046,9 @@ msgstr "一个名字两处用：市集大门和农场招牌。"
 
 msgid "One tree · %d心付"
 msgstr "一棵树 · %d心付"
+
+msgid "One · %d心付"
+msgstr "一个 · %d心付"
 
 msgid "Only when it rains"
 msgstr "只在下雨时"
@@ -6345,6 +6354,12 @@ msgstr "冬"
 msgid "Winter, snowy nights"
 msgstr "冬季，下雪的夜晚"
 
+msgid "Wish"
+msgstr "许愿"
+
+msgid "Wishes"
+msgstr "愿望"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "没有阴凉或扇子，他们就吃得快、走得早。"
 
@@ -6500,6 +6515,12 @@ msgstr "你的小镇"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "你的小镇：居民、进度、集市和农场"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "愿望会立刻实现，送进仓库。"
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "愿望实现了：%s ×%d"
 
 msgid "Yours"
 msgstr "已拥有"

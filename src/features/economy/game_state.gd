@@ -122,6 +122,7 @@ var books_claimed: Dictionary = {}         # "recipes:half" -> true (Books, D98)
 var pets: Dictionary = {}                  # the farm cat and dog (D97): id -> {petted: UTC, gift_day, hearts}
 var chases: Dictionary = {}                # D512: a woods or mountain animal being chased: spot -> tries so far
 var catches: Array = []                    # D512: animals caught, waiting for "keep as a pet" or "sell": find ids
+var wishes: Dictionary = {}               # D517: wishes made at the temple: {day, made}
 var wild_traps: Dictionary = {}            # D514: a trap set at the woods' lake or the mountain's cave: spot -> {set, ready}
 var pen_size: Dictionary = {}
 ## D242: what the fish pond raises from now on (MarketRules.POND_FISH), and each fed fish's kind (slot index as
@@ -570,7 +571,7 @@ func _base_dict() -> Dictionary:
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
-		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "chases": chases, "catches": catches, "wild_traps": wild_traps, "books_claimed": books_claimed, "traps": traps,
+		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "chases": chases, "catches": catches, "wild_traps": wild_traps, "wishes": wishes, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "quick_start": quick_start, "town_seeded": town_seeded, "extras_first": extras_first, "town_extras": town_extras, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
@@ -679,6 +680,7 @@ func from_dict(d: Dictionary) -> void:
 	chases = d.get("chases", {})
 	catches = d.get("catches", [])
 	wild_traps = d.get("wild_traps", {})
+	wishes = d.get("wishes", {})
 	books_claimed = d.get("books_claimed", {})
 	traps = d.get("traps", {})
 	animals_bought = _ints(d.get("animals_bought", {}))

@@ -3798,6 +3798,9 @@ msgstr "스킬 포인트가 없어요. 마을 레벨마다 하나씩 생겨요."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "오늘의 소원은 다 썼어요. 절은 내일 다시 들어 줘요."
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "지금은 부탁이 없어요. 주민이 원하는 게 생기면 알려 줘요."
 
@@ -3972,6 +3975,9 @@ msgstr "품목별 최대 (레벨별)"
 msgid "Off"
 msgstr "끔"
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "마음 팁을 바치고 하나를 빌어요: %d心付 · 오늘 남은 소원: %d"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "어머! 새 농부예요? 저는 이 채소 가게를 여태껏 열어 왔어요."
 
@@ -4040,6 +4046,9 @@ msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
 
 msgid "One tree · %d心付"
 msgstr "나무 한 그루 · %d心付"
+
+msgid "One · %d心付"
+msgstr "하나 · %d心付"
 
 msgid "Only when it rains"
 msgstr "비 올 때만"
@@ -6345,6 +6354,12 @@ msgstr "겨울"
 msgid "Winter, snowy nights"
 msgstr "겨울, 눈 오는 밤"
 
+msgid "Wish"
+msgstr "빌기"
+
+msgid "Wishes"
+msgstr "소원"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "그늘도 부채도 없으면 빨리 먹고 일찍 떠나요."
 
@@ -6500,6 +6515,12 @@ msgstr "당신의 마을"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "나의 마을: 주민, 진행, 시장, 농장"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "소원은 바로 이루어져 창고로 가요."
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "소원이 이루어졌어요: %s ×%d"
 
 msgid "Yours"
 msgstr "보유"

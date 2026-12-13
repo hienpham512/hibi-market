@@ -1479,6 +1479,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var svc: String = String((hit.piece as PlacePiece).get_meta(&"service"))
 		if svc == "bansho":
 			open_bansho(p as MarketBase, p.piece_nodes[int(hit.index)] as Node3D)
+		elif svc == "temple":  # (D517: wishes)
+			open_temple()
 		else:
 			open_pharmacy()
 		return
@@ -6442,6 +6444,50 @@ func _dash(p: PlaceBase, node: Node3D) -> void:
 	var rest: Vector3 = node.scale
 	t.tween_property(node, ^"scale", Vector3(rest.x * 1.1, rest.y * 0.75, rest.z * 1.1), 0.12)  # (crouched, hiding)
 	t.tween_property(node, ^"scale", rest, 0.4)
+
+
+# --- D517 (the owner: "the player can use kokoro to wish for items, goods… at the temple") ------------------------------
+
+const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "Crops", ItemData.Kind.CROP],
+	["persimmon", "Fruit", ItemData.Kind.FRUIT], ["ayu", "Fish", ItemData.Kind.FISH], ["wood", "Materials", ItemData.Kind.MATERIAL]]
+
+
+func open_temple() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("The old temple") + "  ·  " + tr("Wishes")
+	w.info_for = open_info
+	for t: Array in WISH_TABS:
+		var kind: int = int(t[2])
+		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
+	open_window(w)
+
+
+func _fill_wishes(w: CatalogWindow, kind: int) -> void:
+	var left: int = WishRules.wishes_left(game)
+	w.header(Icons.amount("kokorozuke", Money.t(tr("Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d")) % [game.kokorozuke, left], 24.0, Color(0.7, 0.85, 1.0)))
+	for item: ItemData in _sorted_items(kind):
+		if not WishRules.can_wish_for(game, item):
+			continue
+		var it: ItemData = item
+		var price: int = WishRules.price(item)
+		w.card(String(item.id), tr(item.display_name), Money.t("%d心付") % price, left > 0 and game.kokorozuke >= price, func() -> void:
+			BuyPopup.ask(hud, {"icon": String(it.id), "title": tr(it.display_name), "owned": game.count(it.id), "price": price,
+				"coins": game.kokorozuke, "kokoro": true, "most": WishRules.WISH_MOST, "buy_text": tr("Wish"),
+				"unit": Money.t(tr("One · %d心付")) % price, "note": tr("Your wish is granted at once, into the storehouse.")},
+				func(n: int) -> void: _make_wish(it, n)), Color(0.7, 0.85, 1.0))
+	if left <= 0:
+		w.note(tr("No wishes left today: the temple listens again tomorrow."))
+
+
+func _make_wish(item: ItemData, n: int) -> void:
+	var r: BackendResult = await ask(&"make_wish", {"item": String(item.id), "count": n})
+	if not r.accepted:
+		_show_drop(r)
+		return
+	_sound(&"rin")  # (the temple's bell: after the rules granted it)
+	hud.toast(tr("Your wish is granted: %s ×%d") % [tr(item.display_name), n])
+	hud.fly(String(item.id), get_viewport().get_visible_rect().size * 0.5, "storehouse", mini(n, 5))
+	_refresh_window()
 
 
 # --- D514 (the owner: "in the woods and the mountain, a lake and a cave where the player puts animal traps; success or

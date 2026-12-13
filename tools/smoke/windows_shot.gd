@@ -31,6 +31,7 @@ func _open(name: String) -> void:
 		"notifications": p.open_notifications()
 		"town": p.open_town()
 		"farm_store": p.open_farm_store()
+		"temple": p.open_temple()  # (D517: wishes)
 		"farm_store_trees": p.open_farm_store(1)
 		"farm_store_decor": p.open_farm_store(4)
 		"info_tree": p.open_info("tree_peach_tree")

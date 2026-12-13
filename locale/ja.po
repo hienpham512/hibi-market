@@ -3798,6 +3798,9 @@ msgstr "スキルポイントがありません。町レベルが上がるたび
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
 
+msgid "No wishes left today: the temple listens again tomorrow."
+msgstr "今日の願いはもうありません。お寺はまた明日聞いてくれます。"
+
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "今はお願いがありません。住人は欲しい物があれば知らせてくれます。"
 
@@ -3972,6 +3975,9 @@ msgstr "各品の上限（レベル別）"
 msgid "Off"
 msgstr "オフ"
 
+msgid "Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d"
+msgstr "心付を納めて、ひとつ願いましょう：%d心付 · 今日の残り：%d回"
+
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "あら！新しいお百姓さん？私はずっとこの八百屋を開けてきたのよ。"
 
@@ -4040,6 +4046,9 @@ msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
 
 msgid "One tree · %d心付"
 msgstr "木1本 · %d心付"
+
+msgid "One · %d心付"
+msgstr "1つ · %d心付"
 
 msgid "Only when it rains"
 msgstr "雨の日だけ"
@@ -6345,6 +6354,12 @@ msgstr "冬"
 msgid "Winter, snowy nights"
 msgstr "冬、雪の夜"
 
+msgid "Wish"
+msgstr "願う"
+
+msgid "Wishes"
+msgstr "願いごと"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "日陰も扇もなければ、急いで食べて早く帰ります。"
 
@@ -6500,6 +6515,12 @@ msgstr "あなたの町"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "あなたの町：住人、進み具合、市場、農園"
+
+msgid "Your wish is granted at once, into the storehouse."
+msgstr "願いはすぐに叶い、倉庫に届きます。"
+
+msgid "Your wish is granted: %s ×%d"
+msgstr "願いが叶いました：%s ×%d"
 
 msgid "Yours"
 msgstr "所持"
