@@ -1,0 +1,363 @@
+class_name StoryBook
+extends CanvasLayer
+## D497 (the owner: "the character story like a book, with pages that open to the next page"): a cast member's story
+## as a small book over the game, in the spirit of the cozy games' journals: an indigo cloth cover with gold edges, two
+## cream washi pages either side of a shaded spine. The first spread: their portrait, name and hearts, and the contents
+## (each chapter, opened or how many hearts it needs: a tap goes there); then one spread a chapter: its number, a small
+## ornament and the things they love on the left, the story on the right (a chapter not open yet: the hearts it
+## needs). The page turns (it folds at the spine) with the corner arrows, ← →, or a ribbon bookmark on the right edge.
+## ✕, Esc or a click outside closes. A view only: it is given what to show.
+
+signal closed
+
+const PAGE: Vector2 = Vector2(330, 430)  # one page
+const INK: Color = Color("4a3520")
+const INK_SOFT: Color = Color("7a5a3a")
+const PAPER: Color = Color("f4ead2")
+const CLOTH: Color = Color("27305a")
+const GOLD: Color = Color("d9b56a")
+const TURN_SECONDS: float = 0.32
+
+## What to show: name, portrait (Texture2D), hearts (int, out of 10 shown), likes (Array of item ids), chapters:
+## [[number, text (translated) or "", hearts needed, open: bool]].
+var who_name: String = ""
+var portrait: Texture2D
+var hearts: int = 0
+var likes: Array = []
+var chapters: Array = []
+var start_at: int = 0  # 0: the contents; n: chapter n
+
+var _spread: int = 0
+var _book: Control
+var _holder: Control
+var _left: Control
+var _right: Control
+var _turning: bool = false
+var _prev: Button
+var _next: Button
+var _ribbons: VBoxContainer
+
+
+func _ready() -> void:
+	layer = 37
+	ModalGate.join(self)
+	var shade := ColorRect.new()
+	shade.color = Color(0.03, 0.03, 0.08, 0.62)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			close())
+	add_child(shade)
+	_holder = Control.new()  # (fitted to the screen; the book inside it opens with its own small animation)
+	_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_holder)
+	_book = Control.new()
+	_book.custom_minimum_size = Vector2(PAGE.x * 2.0 + 36.0, PAGE.y + 36.0)
+	_book.size = _book.custom_minimum_size
+	_book.mouse_filter = Control.MOUSE_FILTER_STOP
+	_holder.add_child(_book)
+	var cover := _Cover.new()  # (the cloth, the gold edge, the pages and the spine are drawn)
+	cover.size = _book.size
+	cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_book.add_child(cover)
+	_left = Control.new()
+	_left.position = Vector2(18, 18)
+	_left.size = PAGE
+	_left.clip_contents = true
+	_book.add_child(_left)
+	_right = Control.new()
+	_right.position = Vector2(18 + PAGE.x, 18)
+	_right.size = PAGE
+	_right.clip_contents = true
+	_book.add_child(_right)
+	_prev = _corner_button("‹", Vector2(30, PAGE.y - 14), func() -> void: turn(-1))
+	_next = _corner_button("›", Vector2(PAGE.x * 2.0 - 26, PAGE.y - 14), func() -> void: turn(1))
+	_ribbons = VBoxContainer.new()  # (one ribbon a chapter, on the right edge)
+	_ribbons.add_theme_constant_override(&"separation", 6)
+	_ribbons.position = Vector2(PAGE.x * 2.0 + 30.0, 40)
+	_book.add_child(_ribbons)
+	var x: Button = Icons.round_button("close", GameLanguage.t("Close (Esc)"), 32.0)
+	x.position = Vector2(PAGE.x * 2.0 + 20.0, -14)
+	x.pressed.connect(close)
+	_book.add_child(x)
+	_spread = clampi(start_at, 0, chapters.size())
+	_fill()
+	get_viewport().size_changed.connect(_place)
+	_place()
+	if not UiMotion.is_reduced():  # (it opens: a soft fade and a little growth)
+		_book.pivot_offset = _book.size * 0.5
+		_book.scale = Vector2.ONE * 0.94
+		_book.modulate.a = 0.0
+		var t := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(_book, ^"scale", Vector2.ONE, 0.28)
+		t.tween_property(_book, ^"modulate:a", 1.0, 0.2)
+
+
+func _place() -> void:
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	var k: float = minf(1.25, minf((vp.x - 120.0) / (_book.size.x + 60.0), (vp.y - 60.0) / _book.size.y))
+	_holder.scale = Vector2.ONE * k
+	_holder.position = (vp - _book.size * k) * 0.5 - Vector2(20.0 * k, 0)
+
+
+## One page turned (+1 forward, -1 back) or a jump to spread `to`, with the page folding at the spine.
+func turn(step: int, to: int = -1) -> void:
+	var target: int = to if to >= 0 else _spread + step
+	if _turning or target < 0 or target > chapters.size() or target == _spread:
+		return
+	var forward: bool = target > _spread
+	if UiMotion.is_reduced():
+		_spread = target
+		_fill()
+		return
+	_turning = true
+	var page: Control = _right if forward else _left
+	var leaf := _Leaf.new()  # (the turning page: it narrows into the spine, the next spread shows, it opens out)
+	leaf.size = PAGE
+	leaf.position = page.position
+	leaf.pivot_offset = Vector2(0.0 if forward else PAGE.x, 0.0)
+	_book.add_child(leaf)
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(leaf, ^"scale:x", 0.0, TURN_SECONDS * 0.5).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void:
+		_spread = target
+		_fill()
+		leaf.position = (_left if forward else _right).position
+		leaf.pivot_offset = Vector2(PAGE.x if forward else 0.0, 0.0))
+	t.tween_property(leaf, ^"scale:x", 1.0, TURN_SECONDS * 0.5).from(0.0).set_ease(Tween.EASE_OUT)
+	t.tween_property(leaf, ^"modulate:a", 0.0, 0.08)
+	t.tween_callback(func() -> void:
+		leaf.queue_free()
+		_turning = false)
+
+
+## The two pages of the spread shown.
+func _fill() -> void:
+	for page: Control in [_left, _right]:
+		for c: Node in page.get_children():
+			c.queue_free()
+	if _spread == 0:
+		_fill_title()
+	else:
+		_fill_chapter(chapters[_spread - 1] as Array)
+	_prev.visible = _spread > 0
+	_next.visible = _spread < chapters.size()
+	for c: Node in _ribbons.get_children():
+		c.queue_free()
+	for i: int in chapters.size() + 1:
+		var r := Button.new()
+		r.text = "◆" if i == 0 else str(i)
+		r.custom_minimum_size = Vector2(30, 34)
+		r.focus_mode = Control.FOCUS_NONE
+		r.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+		r.add_theme_font_size_override(&"font_size", 12)
+		var chosen: bool = i == _spread
+		var opened: bool = i == 0 or bool((chapters[i - 1] as Array)[3])
+		for state: StringName in [&"normal", &"hover", &"pressed", &"focus"]:
+			var box := StyleBoxFlat.new()
+			box.bg_color = Color("c8402a") if chosen else (Color("8e3a2a") if opened else Color("5a4a44"))
+			if state == &"hover":
+				box.bg_color = box.bg_color.lightened(0.15)
+			box.corner_radius_top_right = 8
+			box.corner_radius_bottom_right = 8
+			box.content_margin_left = 6
+			box.content_margin_right = 4
+			box.draw_center = state != &"focus"
+			r.add_theme_stylebox_override(state, box)
+		r.add_theme_color_override(&"font_color", Color("fbeed4") if opened else Color(1, 1, 1, 0.5))
+		var go: int = i
+		r.pressed.connect(func() -> void: turn(0, go))
+		_ribbons.add_child(r)
+
+
+func _fill_title() -> void:
+	var col := _page_column(_left)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var pic := TextureRect.new()
+	pic.texture = portrait
+	pic.custom_minimum_size = Vector2(170, 170)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(pic)
+	col.add_child(_text(who_name, 22, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
+	col.add_child(_text("♥".repeat(clampi(hearts, 0, 10)) + "♡".repeat(maxi(0, 10 - hearts)), 16, Color("c8402a"), false,
+		HORIZONTAL_ALIGNMENT_CENTER))
+	col.add_child(_ornament())
+	var right := _page_column(_right)
+	right.add_child(_text(GameLanguage.t("Story"), 20, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
+	right.add_child(_ornament())
+	for c: Array in chapters:
+		var line := Button.new()
+		line.flat = true
+		line.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		line.focus_mode = Control.FOCUS_NONE
+		var opened: bool = bool(c[3])
+		line.text = "%s %d   ·   %s" % [GameLanguage.t("Chapter"), int(c[0]),
+			GameLanguage.t("Read") if opened else GameLanguage.t("Opens at %d hearts") % int(c[2])]
+		line.add_theme_font_override(&"font", UiStyle.BODY_FONT)
+		line.add_theme_font_size_override(&"font_size", 13)
+		for k: StringName in [&"font_color", &"font_focus_color", &"font_pressed_color"]:
+			line.add_theme_color_override(k, INK if opened else Color(INK_SOFT, 0.6))
+		line.add_theme_color_override(&"font_hover_color", Color("c8402a"))
+		var go: int = int(c[0])
+		line.pressed.connect(func() -> void: turn(0, go))
+		right.add_child(line)
+
+
+func _fill_chapter(c: Array) -> void:
+	var opened: bool = bool(c[3])
+	var col := _page_column(_left)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(_text(GameLanguage.t("Chapter"), 16, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
+	col.add_child(_text("第%s章" % _kanji_number(int(c[0])), 44, INK, true, HORIZONTAL_ALIGNMENT_CENTER))  # (a lone 一 read as a dash)
+	col.add_child(_ornament())
+	var things := HBoxContainer.new()
+	things.alignment = BoxContainer.ALIGNMENT_CENTER
+	things.add_theme_constant_override(&"separation", 10)
+	for id: Variant in likes.slice(0, 3):
+		var p := TextureRect.new()
+		p.texture = Icons.best(String(id))
+		p.custom_minimum_size = Vector2(54, 54)
+		p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		p.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		p.modulate = Color.WHITE if opened else Color(1, 1, 1, 0.35)
+		things.add_child(p)
+	col.add_child(things)
+	var right := _page_column(_right)
+	if opened:
+		var body: Label = _text(String(c[1]), 15, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
+		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_theme_constant_override(&"line_spacing", 6)
+		right.add_child(body)
+	else:
+		right.alignment = BoxContainer.ALIGNMENT_CENTER
+		right.add_child(_text("♡", 48, Color("c8402a"), false, HORIZONTAL_ALIGNMENT_CENTER))
+		right.add_child(_text(GameLanguage.t("Opens at %d hearts") % int(c[2]), 15, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
+		right.add_child(_text(GameLanguage.t("Hearts come from delivered orders and wishes given."), 12, INK_SOFT, false,
+			HORIZONTAL_ALIGNMENT_CENTER))
+	var folio: Label = _text("— %d —" % int(c[0]), 11, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER)
+	folio.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	right.add_child(folio)
+
+
+## A page's column: margins like a printed page.
+func _page_column(page: Control) -> VBoxContainer:
+	var m := MarginContainer.new()
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side: StringName in [&"margin_left", &"margin_right"]:
+		m.add_theme_constant_override(side, 30)
+	m.add_theme_constant_override(&"margin_top", 30)
+	m.add_theme_constant_override(&"margin_bottom", 34)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_child(m)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 10)
+	m.add_child(col)
+	return col
+
+
+## Words in ink on the paper (not the night interface's colours).
+func _text(words: String, size: int, colour: Color, title: bool, align: HorizontalAlignment) -> Label:
+	var l := Label.new()
+	l.text = words
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.horizontal_alignment = align
+	l.add_theme_font_override(&"font", UiStyle.TITLE_FONT if title else UiStyle.BODY_FONT)
+	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(size))
+	l.add_theme_color_override(&"font_color", colour)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _ornament() -> Control:
+	var o := _Ornament.new()
+	o.custom_minimum_size = Vector2(0, 14)
+	return o
+
+
+func _corner_button(text: String, at: Vector2, do: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.position = at
+	b.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+	b.add_theme_font_size_override(&"font_size", 30)
+	b.add_theme_color_override(&"font_color", INK_SOFT)
+	b.add_theme_color_override(&"font_hover_color", Color("c8402a"))
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.pressed.connect(do)
+	_book.add_child(b)
+	return b
+
+
+static func _kanji_number(n: int) -> String:
+	var k: Array[String] = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
+	return k[n] if n >= 0 and n < k.size() else str(n)
+
+
+func close() -> void:
+	closed.emit()
+	queue_free()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	match key.keycode:
+		KEY_ESCAPE:
+			close()
+		KEY_LEFT, KEY_A:
+			turn(-1)
+		KEY_RIGHT, KEY_D:
+			turn(1)
+		_:
+			return
+	get_viewport().set_input_as_handled()
+
+
+## The book's body: the indigo cloth with its gold edge, the two pages (cream, darker at the edges) and the spine.
+class _Cover extends Control:
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(Rect2(r.position + Vector2(6, 8), r.size), Color(0, 0, 0, 0.35))  # (its shadow)
+		var cloth := StyleBoxFlat.new()
+		cloth.bg_color = StoryBook.CLOTH
+		cloth.set_corner_radius_all(14)
+		cloth.border_color = StoryBook.GOLD
+		cloth.set_border_width_all(3)
+		draw_style_box(cloth, r)
+		var pages := Rect2(Vector2(18, 18), Vector2(StoryBook.PAGE.x * 2.0, StoryBook.PAGE.y))
+		var paper := StyleBoxFlat.new()
+		paper.bg_color = StoryBook.PAPER
+		paper.set_corner_radius_all(6)
+		paper.border_color = Color("cdb184")
+		paper.set_border_width_all(2)
+		draw_style_box(paper, pages)
+		var mid: float = pages.position.x + StoryBook.PAGE.x
+		for i: int in 14:  # (the spine's soft shadow, both sides)
+			var a: float = 0.16 * (1.0 - float(i) / 14.0)
+			draw_rect(Rect2(mid - i - 1, pages.position.y + 2, 1, pages.size.y - 4), Color(0.35, 0.22, 0.1, a))
+			draw_rect(Rect2(mid + i, pages.position.y + 2, 1, pages.size.y - 4), Color(0.35, 0.22, 0.1, a))
+		draw_line(Vector2(mid, pages.position.y + 2), Vector2(mid, pages.end.y - 2), Color(0.35, 0.22, 0.1, 0.45), 1.5)
+
+
+## The turning page: plain paper with its shadowed edge.
+class _Leaf extends Control:
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), StoryBook.PAPER)
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.35, 0.22, 0.1, 0.12))
+		draw_rect(Rect2(Vector2.ZERO, size), Color("cdb184"), false, 2.0)
+
+
+## A small ornament: a gold line with a diamond in the middle.
+class _Ornament extends Control:
+	func _draw() -> void:
+		var c := Vector2(size.x * 0.5, size.y * 0.5)
+		var w: float = minf(120.0, size.x * 0.4)
+		draw_line(c - Vector2(w, 0), c - Vector2(8, 0), Color(StoryBook.GOLD, 0.9), 1.2, true)
+		draw_line(c + Vector2(8, 0), c + Vector2(w, 0), Color(StoryBook.GOLD, 0.9), 1.2, true)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -4), c + Vector2(4, 0), c + Vector2(0, 4), c + Vector2(-4, 0)]),
+			StoryBook.GOLD)

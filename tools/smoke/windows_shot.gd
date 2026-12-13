@@ -32,6 +32,11 @@ func _open(name: String) -> void:
 		"sets": p.open_sets()
 		"my_places": p.open_my_places()
 		"map": pl.open_world_map()
+		"book", "book2":  # (D497: the first resident with a story; book2 its first chapter)
+			for who in pl.game.residents:
+				if not StoryPage.pages_for(StringName(who)).is_empty():
+					p.open_story_book(String(who), 1 if name == "book2" else 0)
+					break
 
 
 func _process(_delta: float) -> bool:
@@ -57,6 +62,9 @@ func _process(_delta: float) -> bool:
 		pl.hud.close_popups()
 		if pl.place_list != null and is_instance_valid(pl.place_list):
 			pl.place_list.queue_free()
+		for n in pl.play.get_children():
+			if n.get_script() != null and String(n.get_script().resource_path).ends_with("story_book.gd"):
+				n.queue_free()
 		_open(String(list[at]))
 	elif k == 50:
 		root.get_texture().get_image().save_png("res://docs/screenshots/win_%s.png" % String(list[at]))

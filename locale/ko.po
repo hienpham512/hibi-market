@@ -4350,8 +4350,14 @@ msgstr "마을 레벨 4 달성"
 msgid "Reach town level 8"
 msgstr "마을 레벨 8 달성"
 
+msgid "Read"
+msgstr "읽기"
+
 msgid "Read all"
 msgstr "모두 읽음"
+
+msgid "Read their story"
+msgstr "이야기 읽기"
 
 msgid "Ready"
 msgstr "완성"

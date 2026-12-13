@@ -4350,8 +4350,14 @@ msgstr "Đưa thị trấn lên cấp 4"
 msgid "Reach town level 8"
 msgstr "Đưa thị trấn lên cấp 8"
 
+msgid "Read"
+msgstr "Đọc"
+
 msgid "Read all"
 msgstr "Đọc tất cả"
+
+msgid "Read their story"
+msgstr "Đọc câu chuyện"
 
 msgid "Ready"
 msgstr "Xong"

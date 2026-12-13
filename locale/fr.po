@@ -4350,8 +4350,14 @@ msgstr "Atteindre le niveau de ville 4"
 msgid "Reach town level 8"
 msgstr "Atteindre le niveau de ville 8"
 
+msgid "Read"
+msgstr "Lire"
+
 msgid "Read all"
 msgstr "Tout marquer comme lu"
+
+msgid "Read their story"
+msgstr "Lire son histoire"
 
 msgid "Ready"
 msgstr "Prêt"

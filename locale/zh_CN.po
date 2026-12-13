@@ -4350,8 +4350,14 @@ msgstr "小镇达到等级 4"
 msgid "Reach town level 8"
 msgstr "小镇达到等级 8"
 
+msgid "Read"
+msgstr "阅读"
+
 msgid "Read all"
 msgstr "全部已读"
+
+msgid "Read their story"
+msgstr "阅读他们的故事"
 
 msgid "Ready"
 msgstr "完成"

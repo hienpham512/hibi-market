@@ -6383,3 +6383,13 @@ border. WorldMap (src/ui/game/world_map.gd) fits it to the screen with a pin bes
 round lantern, a plate: name and You are here / Travel / Opens at Town level / Later; where you are lit, places not
 open yet quieter); a pin of an open place travels; ✕, Esc, M or a click outside closes. PlaceList keeps the places
 and their rules. Shot win_map.png.
+
+## D497 — Each character's story is a book (13 Dec 2026)
+The owner: "the character story like a book, with pages that open to the next page, like other games". StoryBook
+(src/ui/game/story_book.gd): an indigo cloth cover with a gold edge, two cream washi pages and a shaded spine. The first
+spread: their portrait, name and hearts; the contents (each chapter: Read, or the hearts it opens at; a tap goes
+there). Then a spread a chapter: 第N章 with a gold ornament and the things they love on the left, the story on the
+right with its folio (a chapter not open yet: the hearts it needs and how hearts come). The page folds at the spine as
+it turns (corner arrows, ← →, A/D, or the ribbon bookmarks on the right edge); ✕, Esc or a click outside closes.
+Opened from the character card's Story tab ("Read their story") and from a new chapter's notification, at that
+chapter. Shots win_book.png, win_book2.png.

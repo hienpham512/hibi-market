@@ -4350,8 +4350,14 @@ msgstr "町のレベル4にする"
 msgid "Reach town level 8"
 msgstr "町のレベル8にする"
 
+msgid "Read"
+msgstr "読む"
+
 msgid "Read all"
 msgstr "すべて既読"
+
+msgid "Read their story"
+msgstr "物語を読む"
 
 msgid "Ready"
 msgstr "できあがり"

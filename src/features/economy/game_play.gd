@@ -9777,12 +9777,37 @@ func _npc_story(w: CatalogWindow, who: String) -> void:
 	if pages.is_empty():
 		w.note(tr("Their story will come."))
 		return
+	var read: Button = UiStyle.button(tr("Read their story"), 13)  # (D497: the story as a book)
+	UiStyle.kind(read, &"primary")
+	read.icon = Icons.line_texture("book")
+	read.add_theme_constant_override(&"icon_max_width", 20)
+	read.pressed.connect(func() -> void: open_story_book(who))
+	w.row(read)
 	for page: StoryPage in pages:
 		if hearts >= page.hearts:
 			w.note("%s %d\n%s" % [tr("Chapter"), page.number, tr(page.text)])
 		else:
 			w.note("%s %d  ·  %s" % [tr("Chapter"), page.number, tr("Opens at %d hearts") % page.hearts])
 	w.note(tr("Hearts come from delivered orders and wishes given."))
+
+
+## D497 (the owner: "the character story like a book with pages"): someone's story as a book (StoryBook), at chapter
+## `at` (0: its first spread, the contents).
+func open_story_book(who: String, at: int = 0) -> void:
+	var pr: CustomerProfile = _profile(who)
+	var book := StoryBook.new()
+	book.who_name = tr(pr.character.display_name) if pr != null else who
+	book.portrait = CustomerBook.portrait(StringName(who))
+	book.hearts = int(game.hearts.get(who, 0))
+	if pr != null:
+		book.likes = Array(pr.favourite_goods).filter(func(g: String) -> bool: return Icons.get_icon(g) != null)
+	var total: int = game.hearts_total(who)
+	for page: StoryPage in StoryPage.pages_for(StringName(who)):
+		book.chapters.append([page.number, tr(page.text), page.hearts, total >= page.hearts])
+	book.start_at = at
+	hud.close_popups()
+	add_child(book)
+	_read_story(who)
 
 
 ## The chapters read so far (D256): a "story" notification when a new one opens.
@@ -9793,7 +9818,7 @@ func _read_story(who: String) -> void:
 func _check_new_chapter(who: String) -> void:
 	var open_n: int = StoryPage.open_count(StringName(who), game.hearts_total(who))
 	if open_n > int(game.story_chapters.get(who, 0)):
-		notify("story", tr("%s has a new story chapter") % _who_name(who), func() -> void: open_npc_card(who), "", "portrait:" + who)
+		notify("story", tr("%s has a new story chapter") % _who_name(who), func() -> void: open_story_book(who, open_n), "", "portrait:" + who)  # (D497: the book, at the new chapter)
 
 
 ## The new resident's welcome card (D255): their portrait, name and first chapter.
