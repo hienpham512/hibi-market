@@ -58,6 +58,10 @@ static func seed_new_game(state: GameState) -> void:
 	state.town_seeded = false  # (the old town is placed on the market's first load, on the real terrain)
 
 
+## D462: the first build is under way (while loading it spreads over frames; the market waits for it).
+var building: bool = false
+
+
 func _ready() -> void:
 	grid = MarketGrid.new(market.terrain)
 	for p: Variant in game.market_pieces.duplicate():  # (polish-03: a build session left unfinished: its unpaid cart goes)
@@ -67,16 +71,18 @@ func _ready() -> void:
 	var sh := Shader.new()
 	sh.code = GHOST_SHADER
 	_blue.shader = sh
-	_index_grass.call_deferred()
-	rebuild_all()
+	BuildBudget.defer(_index_grass)
+	building = true
+	await rebuild_all()
 	if not game.town_seeded:
 		_seed_town()
 		game.town_seeded = true
-		rebuild_all()
+		await rebuild_all()
 	if game.town_extras < TOWN_EXTRAS:  # (D216: what the town gained later, added once to every game where there is room)
 		_seed_extras()
 		game.town_extras = TOWN_EXTRAS
-		rebuild_all()
+		await rebuild_all()
+	building = false
 
 
 # --- the whole market ------------------------------------------------------------------------------------------------
@@ -86,8 +92,9 @@ func rebuild_all() -> void:
 		_despawn(uid)
 	grid.clear_pieces()
 	grid.owned = game.land_plots
-	for p: Variant in game.market_pieces:
-		_spawn(p)
+	for p: Variant in game.market_pieces.duplicate():  # (D462: a copy: while loading, the loop pauses between pieces)
+		await _spawn(p)
+		await BuildBudget.pause()
 	refresh_network()
 
 
@@ -144,7 +151,7 @@ func _spawn(p: Dictionary) -> void:
 		slot.set_meta(&"type", town)
 		slot.set_meta(&"piece", d)
 		market.layout.buildings.append(slot)
-		market._build_building(slot)
+		await market._build_building(slot)
 		_slots[uid] = slot
 		nodes[uid] = market.building_nodes[slot.id]
 		return
@@ -171,7 +178,7 @@ func _spawn(p: Dictionary) -> void:
 		if surface in ["deck", "rail", "rim", "water"] and not (market.glow_points[model] as Array).is_empty():
 			_add_reflection(model, center)  # (polish-01 item 39: its light on the water at night)
 		if d.bridge:
-			market.bank_bridge(model)  # (D218: its ends meet the land)
+			await market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
@@ -412,11 +419,13 @@ func _index_grass() -> void:
 	for t: int in _grass_tiles.size():
 		var mm: MultiMesh = _grass_tiles[t]
 		for i: int in mm.instance_count:
+			if i % 1024 == 0:
+				await BuildBudget.pause()  # (D462: while loading, the screen keeps its frames)
 			var c: Vector2i = grid.cell_of(mm.get_instance_transform(i).origin)
 			if not _grass_cells.has(c):
 				_grass_cells[c] = []
 			(_grass_cells[c] as Array).append(Vector2i(t, i))
-	_hide_grass()
+	await _hide_grass()
 
 
 ## Polish-02 #6 (the owner: "no grass around objects… grass must grow right up to the base"): a ground tile (a path,
@@ -436,6 +445,7 @@ func _hide_grass() -> void:
 		for k: Variant in _grass_cells.get(c, []):
 			hide[k] = true
 	for uid: Variant in nodes:
+		await BuildBudget.pause()
 		var node := nodes[uid] as Node3D
 		var gp: Dictionary = grid.pieces.get(String(uid), {})
 		if node == null or not is_instance_valid(node) or not node.is_inside_tree() or gp.is_empty() or (gp.data as BuildPieceData).ground:

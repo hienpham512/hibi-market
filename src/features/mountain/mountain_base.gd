@@ -39,4 +39,4 @@ func _grow_forest() -> void:
 	forest.count = 5000
 	forest.keep_clear.append(TERRACE.grow(2.0))
 	add_child(forest)
-	forest.grow(terrain, WATER_LEVEL)
+	await forest.grow(terrain, WATER_LEVEL)

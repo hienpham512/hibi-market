@@ -33,3 +33,11 @@ Branch: `feature/loading-screen` (not merged, not pushed).
 ## Not done
 - The build steps are still single long frames (the lanterns pause during each, then catch up).
 - Farm `_apply_game` ~3 s, the farm's first frame ~4 s, market buildings ~4.7 s: the next things to make faster.
+
+## D462 — the screen keeps moving (same branch)
+- `src/world/build_budget.gd` — new: time slices for building while loading.
+- Builders made pausable: lookdev.gd, place_base.gd, market_base.gd, farm_base.gd, forest_base.gd, mountain_base.gd,
+  market_world.gd, world_terrain.gd, world_forest.gd, river_banks.gd, farm_life.gd.
+- `loading_screen.gd` — wave band drawn once; the bar creeps during long steps.
+- `tools/smoke/loading_hitches.gd` — new: every frame over 50 ms during the start.
+- Result (owner's save copy): 304 frames drawn while loading, worst 0.39 s, start 15.0 s, Continue 1 ms.

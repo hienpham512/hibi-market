@@ -125,10 +125,10 @@ func _ready() -> void:
 	# (the farm first, to make goods; the market when it is open: D102)
 	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") or fresh or (game.market_open_at <= 0 and not game.market_always_open) else &"market"
 	if _loading != null:
-		await _loading_step(0.62, tr("Opening the market…") if first == &"market" else tr("Waking the farm…"))
-	_show(first)
+		await _loading_step(0.62, tr("Opening the market…") if first == &"market" else tr("Waking the farm…"), 0.8, 3.0)
+	await _show(first)
 	if _loading != null and first != &"farm":  # (D418's farm, built here behind the loading screen, not on Continue)
-		await _loading_step(0.82, tr("Waking the farm…"))
+		await _loading_step(0.82, tr("Waking the farm…"), 0.95, 3.0)
 		await _prewarm(&"farm")
 	if not scripted:  # (D237: the spirits' effect shaders compiled now, not when the first one appears)
 		var warmup := EffectWarmup.new()
@@ -153,6 +153,14 @@ func _ready() -> void:
 	skip_title = false
 	if _loading != null:
 		await _loading_step(0.97, tr("Lighting the lanterns…"))
+		await BuildBudget.finish()  # (what the builders deferred runs now, on the finished places, one a frame)
+		for p: Node in places.values():
+			while p is PlaceBase and (p as PlaceBase).land_busy:
+				await get_tree().process_frame
+		process_mode = Node.PROCESS_MODE_INHERIT  # (the game's first frames run behind the screen, not on the title)
+		get_viewport().disable_3d = false  # (drawn again a few frames before the fade: its shaders ready for the title)
+		for i: int in 4:
+			await get_tree().process_frame
 		_loading.finish()
 		_boot.release()  # (the places hold what they use now; D215's smaller pictures let the full ones go)
 		get_tree().create_timer(2.0).timeout.connect(_boot.save_snapshot)  # (next start's list, once things settle)
@@ -269,7 +277,13 @@ func _ready() -> void:
 ## screen moving all the while.
 func _read_files() -> void:
 	_loading = LoadingScreen.new()
+	_loading.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_loading)
+	# D462: while the places are half built, the game's own nodes wait (only the loading screen moves); the builders
+	# give the screen a frame every BuildBudget.SLICE_MS
+	process_mode = Node.PROCESS_MODE_DISABLED
+	get_viewport().disable_3d = true  # (the world is not drawn behind the screen while it is built: smoother frames)
+	BuildBudget.start()
 	_loading.set_status(tr("Gathering the goods…"))
 	await get_tree().process_frame  # (the screen is drawn before the disk work starts)
 	_boot = BootLoader.new()
@@ -281,11 +295,19 @@ func _read_files() -> void:
 
 
 ## D461: one build step's progress and words, drawn before the step (which may take a moment) starts.
-func _loading_step(progress: float, text: String) -> void:
+func _loading_step(progress: float, text: String, next: float = -1.0, seconds: float = 0.0) -> void:
 	_loading.set_progress(progress)
 	_loading.set_status(text)
+	if next > progress:
+		_loading.creep(next, seconds)
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+
+## D462: waits until a place is built (at once outside the loading, where nothing pauses).
+func _built(place: Node) -> void:
+	while place is PlaceBase and not (place as PlaceBase).is_built and is_instance_valid(place):
+		await get_tree().process_frame
 
 
 ## Shows a place, with the curtain (nothing happens if it is already shown or a switch is under way).
@@ -298,6 +320,9 @@ func _prewarm(place: StringName) -> void:
 		return
 	add_child(n)
 	move_child(n, 0)
+	await _built(n)
+	if BuildBudget.active:  # (D462: what the builders deferred runs while the farm is still in the tree)
+		await BuildBudget.finish()
 	await get_tree().process_frame
 	if current != place and n.is_inside_tree():
 		remove_child(n)
@@ -333,6 +358,7 @@ func _show(place: StringName) -> void:
 	current = place
 	add_child(places[place])
 	move_child(places[place], 0)
+	await _built(places[place])
 	switch_ui.show_place(place)
 	if hud != null:
 		hud.set_place(place)

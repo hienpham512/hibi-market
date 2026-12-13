@@ -178,6 +178,8 @@ func build_mesh() -> ArrayMesh:
 	var verts := PackedVector3Array()
 	verts.resize(nx * nz)
 	for j: int in nz:
+		if j % 2 == 0:
+			await BuildBudget.pause()  # (D462: while loading, the screen keeps its frames)
 		for i: int in nx:
 			var x: float = origin.x + i * step
 			var z: float = origin.y + j * step
@@ -185,6 +187,8 @@ func build_mesh() -> ArrayMesh:
 	var normals := PackedVector3Array()
 	normals.resize(verts.size())
 	for j: int in nz:
+		if j % 4 == 0:
+			await BuildBudget.pause()
 		for i: int in nx:
 			var l: float = verts[j * nx + maxi(i - 1, 0)].y
 			var r: float = verts[j * nx + mini(i + 1, nx - 1)].y
@@ -193,6 +197,8 @@ func build_mesh() -> ArrayMesh:
 			normals[j * nx + i] = Vector3(l - r, 2.0 * step, d - u).normalized()
 	var indices := PackedInt32Array()
 	for j: int in nz - 1:
+		if j % 8 == 0:
+			await BuildBudget.pause()
 		for i: int in nx - 1:
 			var a: int = j * nx + i
 			indices.append_array([a, a + 1, a + nx, a + 1, a + nx + 1, a + nx])

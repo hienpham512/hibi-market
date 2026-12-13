@@ -44,15 +44,23 @@ func set_glows(node: Node3D, world_points: Array[Vector3]) -> Array[Vector3]:
 var rich_light: RichLight
 
 
+## The layout as shipped (the place's own `layout` is a copy the player's changes go into).
+var _shipped_layout: PlaceLayout
+## D462: the place is built (while loading, building is spread over frames: Places waits for this).
+var is_built: bool = false
+
+
 func _ready() -> void:
 	layout = load(layout_path) as PlaceLayout if not layout_path.is_empty() else null
+	_shipped_layout = layout
 	if layout != null:
 		layout = layout.duplicate(true)  # (the player's own copy: their changes never touch the shipped layout)
 		for i: int in range(layout.buildings.size() - 1, -1, -1):  # (D253: the counter-food factories are gone)
 			if StallKitchen.RETIRED_WORKSHOPS.has(String(layout.buildings[i].id)):
 				layout.buildings.remove_at(i)
 		_apply_game()
-	super._ready()
+	await BuildBudget.pause()
+	await super._ready()
 	if game != null and _hud != null:  # (in play the HUD shows the clock on glass)
 		(_hud.get_parent() as Control).visible = false
 	if game != null and lighting != null and camera != null:  # (seasons and weather: a look only, D97)
@@ -71,7 +79,7 @@ func _ready() -> void:
 		ambient.place = self
 		add_child(ambient)
 	if game != null and has_method(&"show_name") and not game.town_name.is_empty():  # (the player's name on the sign)
-		call_deferred(&"show_name", game.town_name)
+		BuildBudget.defer(Callable(self, &"show_name").bind(game.town_name))
 	if layout != null and not layout.streets.is_empty():
 		var rects: Array[Vector4] = []
 		for r: Rect2 in layout.streets:
@@ -93,6 +101,13 @@ func _ready() -> void:
 		env.fog_depth_curve = 1.3
 		lighting.depth_fog = true
 		lighting.apply_now()
+	await _finish_build()
+	is_built = true
+
+
+## D462: a place's own last building step (may pause while loading); is_built is set after it.
+func _finish_build() -> void:
+	pass
 
 
 ## Polish-02 #5 (the owner: "when a lantern is moved, its light and glow must move with it; lights must be children of
@@ -138,15 +153,18 @@ func _build_props() -> Array[Vector3]:
 	# them again here drew a second copy of every one under the market, left standing when the first was moved.
 	var own_pieces: Array[PlacePiece] = layout.pieces.duplicate() if layout != null else []
 	var own_buildings: Array[BuildingSlot] = layout.buildings.duplicate() if layout != null else []
-	glows.append_array(_build_place())
-	_grow_forest()
+	glows.append_array(await _build_place())
+	await BuildBudget.pause()
+	await _grow_forest()
+	await BuildBudget.pause()
 	_build_backdrop()
 	if game != null:
-		DetailCull.watch.call_deferred(self)  # (D456: tiny far things aren't drawn)
+		BuildBudget.defer(DetailCull.watch.bind(self))  # (D456: tiny far things aren't drawn)
 	if layout == null:
 		push_warning("%s: no layout at %s" % [name, layout_path])
 		return glows
 	for piece: PlacePiece in own_pieces:
+		await BuildBudget.pause()
 		if piece.removed or _left_out(piece):
 			piece_nodes.append(null)
 			continue
@@ -155,12 +173,13 @@ func _build_props() -> Array[Vector3]:
 			var ground: float = terrain.height(at.origin.x, at.origin.z)  # a bridge's middle stands over the canal bed)
 			if ground > WATER_LEVEL + 0.3:
 				at.origin.y = ground
-		glows.append_array(_place_scene(piece.model, at, "Piece"))
+		glows.append_array(await _place_scene(piece.model, at, "Piece"))
 		piece_nodes.append(get_child(get_child_count() - 1) as Node3D)
 		if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.TREE, PlacePiece.Kind.WHEEL, PlacePiece.Kind.GATHER]:
 			ground_contact(piece_nodes[-1], piece.model.resource_path if piece.model != null else "")
 	for slot: BuildingSlot in own_buildings:
-		glows.append_array(_build_building(slot))
+		await BuildBudget.pause()
+		glows.append_array(await _build_building(slot))
 	return glows
 
 
@@ -195,7 +214,7 @@ func _grow_forest() -> void:
 	for r: Rect2 in _no_grass():
 		forest.keep_clear.append(r.grow(6.0))
 	add_child(forest)
-	forest.grow(terrain, WATER_LEVEL)
+	await forest.grow(terrain, WATER_LEVEL)
 
 
 func _camera_limits() -> CameraLimits:
@@ -285,6 +304,8 @@ func clear_grass_under(node: Node3D) -> void:
 		if not _grass_index.has(mm):
 			var idx: Dictionary = {}
 			for i: int in mm.instance_count:
+				if i % 1024 == 0:
+					await BuildBudget.pause()  # (D462: while loading, the screen keeps its frames)
 				var o: Vector3 = mm.get_instance_transform(i).origin
 				var c := Vector2i(floori(o.x), floori(o.z))
 				if not idx.has(c):
@@ -332,7 +353,7 @@ static func _size_of(node: Node3D) -> Vector3:
 
 func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var model: Node3D = null
-	var glows: Array[Vector3] = _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
+	var glows: Array[Vector3] = await _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
 	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
@@ -389,7 +410,7 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
 	set_glows(model, glows)
 	if scene.resource_path.get_file().contains("bridge"):
-		bank_bridge(model)  # (D218: its ends meet the land)
+		await bank_bridge(model)  # (D218: its ends meet the land)
 	return glows
 
 
@@ -551,7 +572,11 @@ func farm_building_slot(id: String) -> BuildingSlot:
 	slot.buy_distance = [1.5, 1.8, 2.1, 2.3]
 	slot.level_forward = [0.0, 0.0, 0.0, 0.0]
 	slot.level = clampi(game.building_level(place_id, slot.id, 1), 1, slot.levels.size()) if game != null else 1
-	var shipped: BuildingSlot = (load(layout_path) as PlaceLayout).building(StringName(id)) if not layout_path.is_empty() else null
+	# (D462: the shipped layout kept from _ready: loading it again here read the whole file from disk for every farm
+	# building, 3 s at the start on a grown farm: the place's own copy is a duplicate, so the file was not kept)
+	if _shipped_layout == null and not layout_path.is_empty():
+		_shipped_layout = load(layout_path) as PlaceLayout
+	var shipped: BuildingSlot = _shipped_layout.building(StringName(id)) if _shipped_layout != null else null
 	if shipped != null:
 		slot.position = shipped.position
 		slot.yaw_degrees = shipped.yaw_degrees
@@ -914,16 +939,34 @@ func decks_changed() -> void:
 		weather.shelter.mark_dirty()  # (D213: and what is under a roof)
 
 
+## D462: each mesh's faces, read once (get_faces reads the mesh back from the graphics card: every bridge placed rebuilt
+## the decks, 0.3 s each on a grown market). Meshes are shared and never change once made.
+static var _faces: Dictionary = {}  # Mesh -> PackedVector3Array
+
+
+static func _faces_of(mesh: Mesh) -> PackedVector3Array:
+	if not _faces.has(mesh):
+		_faces[mesh] = mesh.get_faces()
+	return _faces[mesh]
+
+
 func _build_decks() -> void:
+	_build_decks_in(false)  # (never pauses: done at once)
+
+
+## D462: the decks rebuilt; `pausing` (a bridge placed while loading) gives the loading screen its frames.
+func _build_decks_in(pausing: bool) -> void:
 	_decks_dirty = false
 	_decks.clear()
 	_layers.clear()
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		if pausing:
+			await BuildBudget.pause()
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
 			continue
 		var t: Transform3D = mi.global_transform
-		var faces: PackedVector3Array = mi.mesh.get_faces()
+		var faces: PackedVector3Array = _faces_of(mi.mesh)
 		for i: int in range(0, faces.size(), 3):
 			var a: Vector3 = t * faces[i]
 			var b: Vector3 = t * faces[i + 1]
@@ -1037,6 +1080,8 @@ func bank_bridge(model: Node3D) -> void:
 	if first:
 		return
 	decks_changed()
+	if BuildBudget.active:  # (D462: while loading, the decks rebuilt over several frames)
+		await _build_decks_in(true)
 	var half_width: float = box.size.z * 0.5 + 0.3
 	for sx: float in [-1.0, 1.0]:
 		# where the deck really ends (the model's box also holds its end stones and piers): walk out from the middle
@@ -1068,7 +1113,9 @@ func bank_bridge(model: Node3D) -> void:
 		terrain.banks[key] = [a, b, half_width, deck - 0.04]
 	if _land_dirty:
 		decks_changed()
-		_redraw_land.call_deferred()
+		# (D462: while loading, once after the whole build: the bridges are placed over several frames, and each
+		# frame's redraw rebuilt all the land, 0.3-0.6 s a bridge)
+		BuildBudget.defer(_redraw_land)
 
 
 ## The deck's own height at (x, z) (a bridge's, pier's or boardwalk's walkable top), -INF where there is none.
@@ -1079,10 +1126,16 @@ func _deck_at(x: float, z: float) -> float:
 	return float(deck) if deck != null else -INF
 
 
+## D462: the land is being redrawn (while loading, over several frames: Places waits for it).
+var land_busy: bool = false
+
+
 func _redraw_land() -> void:
 	if not _land_dirty:
 		return
 	_land_dirty = false
 	var land := get_node_or_null("Terrain") as MeshInstance3D
 	if land != null and terrain != null:
-		land.mesh = terrain.build_mesh()
+		land_busy = true
+		land.mesh = await terrain.build_mesh()
+		land_busy = false

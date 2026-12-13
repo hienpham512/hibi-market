@@ -49,8 +49,8 @@ func _ready() -> void:
 		rounds[c] = {"spots": spots, "at": start, "wait": rng.randf_range(0.5, 3.0), "working": true}
 		c.face_point = spots[start].face
 		c.play_action(spots[start].act)
-	refresh_animals.call_deferred()
-	refresh_staff.call_deferred()
+	BuildBudget.defer(refresh_animals)  # (D462: after the whole build while loading)
+	BuildBudget.defer(refresh_staff)
 
 
 # --- polish-02 #29: hired helpers, seen doing their real work -------------------------------------------------------------

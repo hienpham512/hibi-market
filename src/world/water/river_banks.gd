@@ -38,6 +38,7 @@ func build() -> void:
 			var normal := Vector2(-dir.y, dir.x)
 			var n: int = maxi(1, int(seg / STEP))
 			for s: int in n:
+				await BuildBudget.pause()  # (D462: while loading, the screen keeps its frames)
 				var p: Vector2 = a + dir * seg * (float(s) + rng.randf()) / float(n)
 				for side: float in [-1.0, 1.0]:
 					var shore: Vector2 = _shoreline(p, normal * side, w * 1.8)
@@ -45,6 +46,7 @@ func build() -> void:
 						_dress(shore, normal * side, rng)
 	for tile: Node3D in _tiles.values():
 		MeshMerge.merge(tile)
+		await BuildBudget.pause()
 
 
 ## Where the land comes up out of the water going out from the river's middle (INF if not found).

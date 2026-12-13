@@ -6128,3 +6128,20 @@ behind Godot's splash (~11-15 s). Reading files was a small part; 10.5 of the 23
 - The start on the owner's save: ~27 s in all before (splash + Continue), 17.4 s now with the cache, all of it on the
   loading screen. Left (next): the farm's `_apply_game` (~3 s), its first frame drawn (~4 s), and the market's 22 town
   buildings and pieces (~4.7 s).
+
+## D462 — The loading screen keeps moving: the build spread over frames (13 Dec 2026)
+The owner: "in the loading screen even the loading bar is stuck; the background should still be working" (and: no
+video of the game, the screen's own background). The market and the farm were each built in one frame (~7 s), so
+nothing could be drawn. Now (BuildBudget, src/world/build_budget.gd) while the loading screen is up, the builders give
+the screen a frame every 25 ms: LookDev/PlaceBase/MarketBase/FarmBase/ForestBase `_ready`, MarketWorld's pieces,
+the farm's pieces and buildings, the terrain mesh, forests, grass, shore, river banks, the decks under a new bridge,
+the grass index and the farm's grass clearing all `await BuildBudget.pause()`, which waits only when the slice is used
+up and never outside the loading (a place first shown later, build mode and tools build at once as before). What the
+builders deferred (call_deferred) waits for the end of the build (BuildBudget.defer/finish), so it finds the place
+complete; Places waits for `PlaceBase.is_built`, MarketWorld.building and land_busy. While building, Places' own nodes
+are paused and the 3D is not drawn; both come back a few frames before the fade.
+Also: the farm's buildings reloaded the shipped layout file for each building (3 s): kept from `_ready` now; deck faces
+read from the graphics card once per mesh; the bridges' land redrawn once after the build, not once a bridge; the
+screen's wave band drawn once and slid (14 ms → 2.7 ms a frame); the file reading asks at most 6 ms a frame; the bar
+creeps forward during a long step. Measured on the owner's save copy (tools/smoke/loading_hitches.gd): 304 frames
+drawn during the start (was ~26), the worst 0.39 s (was 7 s), the start 15.0 s (was 17.4), Continue 1 ms. 415 pass.

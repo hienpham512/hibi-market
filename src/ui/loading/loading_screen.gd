@@ -30,6 +30,7 @@ const CREAM: Color = Color("fff4e0")
 
 var _root: Control
 var _sky: _Sky
+var _waves: _Waves
 var _row: _LanternRow
 var _status: Label
 var _tip: Label
@@ -39,6 +40,8 @@ var _tip_index: int = 0
 var _tip_since: float = 0.0
 var _last_ms: int = 0
 var _finishing: bool = false
+var _creep_to: float = 0.0
+var _creep_seconds: float = 1.0
 
 
 func _ready() -> void:
@@ -51,6 +54,8 @@ func _ready() -> void:
 	_sky.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_sky)
+	_waves = _Waves.new()
+	_root.add_child(_waves)
 	var title: Label = UiStyle.title("HIBI Market", 52, CREAM)
 	title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_glow(title, 16, 0.45)
@@ -85,12 +90,20 @@ func _ready() -> void:
 	_tip.text = tr(TIPS[_tip_index])
 	_row.reduced = UiMotion.is_reduced()
 	_sky.reduced = _row.reduced
+	_waves.reduced = _row.reduced
 	_last_ms = Time.get_ticks_msec()
 
 
 ## The real progress, 0 to 1 (the lanterns and the bar catch up smoothly).
 func set_progress(value: float) -> void:
 	_target = maxf(_target, clampf(value, 0.0, 1.0))
+
+
+## D462: while a step of unknown length runs, the progress creeps toward `to` (about two thirds of the way in
+## `seconds`, never quite there), so the bar never sits still; the step's real end sets the progress.
+func creep(to: float, seconds: float) -> void:
+	_creep_to = clampf(to, 0.0, 1.0)
+	_creep_seconds = maxf(seconds, 0.1)
 
 
 ## What is being done now (already translated by the caller).
@@ -117,10 +130,13 @@ func _process(_delta: float) -> void:
 	var now: int = Time.get_ticks_msec()
 	var dt: float = minf((now - _last_ms) / 1000.0, 0.5)  # (real time: smooth again after a long build frame)
 	_last_ms = now
+	if _creep_to > _target:
+		_target += (_creep_to - _target) * minf(1.0, dt / _creep_seconds)
 	_shown = move_toward(_shown, _target, maxf(dt * FOLLOW * absf(_target - _shown), dt * 0.25))
 	_row.progress = _shown
 	_row.time = now / 1000.0
 	_sky.time = now / 1000.0
+	_waves.time = now / 1000.0
 	_row.queue_redraw()
 	_sky.queue_redraw()
 	_tip_since += dt
@@ -210,7 +226,9 @@ class _Sky extends Control:
 		draw_circle(moon + Vector2(-5, 4), 4.0, Color("efe0bd"))
 		draw_circle(moon + Vector2(6, -6), 2.6, Color("efe0bd"))
 		draw_circle(moon + Vector2(4, 8), 2.0, Color("efe0bd"))
-		_draw_waves(s)
+		_draw_flies(s)
+
+	func _draw_flies(s: Vector2) -> void:
 		# fireflies: warm points drifting up and sideways, glowing on and off
 		for f: Vector4 in _flies:
 			var t: float = 0.0 if reduced else time
@@ -221,28 +239,45 @@ class _Sky extends Control:
 			draw_texture_rect(_glow, Rect2(p - Vector2(10, 10), Vector2(20, 20)), false, Color(1.0, 0.8, 0.4, 0.5 * on * fade))
 			draw_circle(p, 1.3, Color(1.0, 0.93, 0.7, (0.4 + 0.6 * on) * fade))
 
-	## Seigaiha (overlapping wave scales) along the bottom, drifting slowly, faded into the night at the top.
-	func _draw_waves(s: Vector2) -> void:
-		var r: float = WAVE_R
-		var top: float = s.y - WAVE_BAND
-		var shift: float = 0.0 if reduced else fposmod(time * 6.0, r * 2.0)
+
+## Seigaiha (overlapping wave scales) along the bottom, faded into the night at the top: drawn once (hundreds of arcs:
+## redrawn each frame they cost a dozen milliseconds) and slid sideways to drift.
+class _Waves extends Control:
+	const R: float = 26.0
+	const BAND: float = 88.0
+	var reduced: bool = false
+	var time: float = 0.0
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_fit()
+		get_viewport().size_changed.connect(_fit)
+
+	func _fit() -> void:
+		var s: Vector2 = get_viewport().get_visible_rect().size
+		size = Vector2(s.x + R * 4.0, BAND + R * 2.0)
+		position.y = s.y - BAND - R
+		queue_redraw()
+
+	func _process(_delta: float) -> void:
+		position.x = -R * 2.0 + (0.0 if reduced else -fposmod(time * 6.0, R * 2.0))
+
+	func _draw() -> void:
 		var line := Color(1.0, 0.85, 0.6, 0.07)
 		var fill: Color = LoadingScreen.SKY_LOW
 		var row: int = 0
-		var y: float = top
-		while y < s.y + r:
-			var off: float = (r if row % 2 == 1 else 0.0) - shift
-			var x: float = off - r * 2.0
-			while x < s.x + r * 2.0:
+		var y: float = R
+		while y < size.y + R:
+			var x: float = (R if row % 2 == 1 else 0.0)
+			while x < size.x + R:
 				var c := Vector2(x, y)
-				draw_circle(c, r, fill)
+				draw_circle(c, R, fill)
 				for k: int in 3:
-					draw_arc(c, r * (1.0 - k * 0.3), PI, TAU, 24, line, 1.0, true)
-				x += r * 2.0
-			y += r * 0.5
+					draw_arc(c, R * (1.0 - k * 0.3), PI, TAU, 24, line, 1.0, true)
+				x += R * 2.0
+			y += R * 0.5
 			row += 1
-		# the band fades up into the sky
-		draw_polygon(PackedVector2Array([Vector2(0, top - r), Vector2(s.x, top - r), Vector2(s.x, top + 40), Vector2(0, top + 40)]),
+		draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(size.x, 0), Vector2(size.x, R + 40.0), Vector2(0, R + 40.0)]),
 			PackedColorArray([fill, fill, Color(fill, 0.0), Color(fill, 0.0)]))
 
 

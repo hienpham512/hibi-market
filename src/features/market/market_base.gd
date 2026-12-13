@@ -35,7 +35,7 @@ var npc_budget: NpcBudget
 
 
 func _ready() -> void:
-	super._ready()
+	await super._ready()
 	if layout != null:
 		var r: Rect2 = layout.street
 		ground_material.set_shader_parameter(&"street", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
@@ -151,29 +151,33 @@ func _build_place() -> Array[Vector3]:
 	harbour.name = "Harbour"
 	harbour.market = self
 	add_child(harbour)
+	await BuildBudget.pause()
 	harbour.build()
+	await BuildBudget.pause()
 	if game != null:  # (the player's market, built on the grid)
 		world = MarketWorld.new()
 		world.name = "MarketWorld"
 		world.market = self
 		world.game = game
 		add_child(world)
+		while world.building:  # (D462: while loading, the market's pieces are placed over several frames)
+			await get_tree().process_frame
 		land_signs = LandSigns.new()  # (D216: a notice board on each plot of land to rent)
 		land_signs.name = "LandSigns"
 		land_signs.market = self
 		land_signs.game = game
 		add_child(land_signs)
-		land_signs.call_deferred(&"refresh")
+		BuildBudget.defer(land_signs.refresh)
 		lake_lamps = LakeLamps.new()  # (D255: lanterns along the lake)
 		lake_lamps.name = "LakeLamps"
 		lake_lamps.market = self
 		add_child(lake_lamps)
-		lake_lamps.call_deferred(&"build")
+		BuildBudget.defer(lake_lamps.build)
 		gate_lamps = GateLamps.new()  # (polish-03 #26: lanterns along the way in, not a string)
 		gate_lamps.name = "GateLamps"
 		gate_lamps.market = self
 		add_child(gate_lamps)
-		gate_lamps.call_deferred(&"build")
+		BuildBudget.defer(gate_lamps.build)
 		npc_budget = NpcBudget.new()  # (polish-03 #25: only the people on screen are drawn)
 		npc_budget.name = "NpcBudget"
 		npc_budget.market = self
@@ -185,7 +189,7 @@ func _build_place() -> Array[Vector3]:
 ## 12 Dec ("a stall of level 2 moved showed level 1, and set down again it disappeared"): the market's world kept the
 ## old, freed node for the piece; it follows the new one now.
 func _build_building(slot: BuildingSlot) -> Array[Vector3]:
-	var glows: Array[Vector3] = super._build_building(slot)
+	var glows: Array[Vector3] = await super._build_building(slot)
 	if world != null and world.nodes.has(String(slot.id)):
 		world.nodes[String(slot.id)] = building_nodes.get(slot.id)
 	return glows

@@ -82,14 +82,19 @@ var terrain: WorldTerrain
 
 func _ready() -> void:
 	_build_environment()
-	_build_ground()
-	var lanterns: Array[Vector3] = merge_points(_build_props(), 0.8)
+	await BuildBudget.pause()  # (D462: while loading, the screen gets its frames between the steps)
+	await _build_ground()
+	await BuildBudget.pause()
+	var lanterns: Array[Vector3] = merge_points(await _build_props(), 0.8)
 	for at: Vector3 in lanterns:
 		lighting.add_lantern(at)
 	_build_lantern_reflections(lanterns)
-	_build_grass()
+	await BuildBudget.pause()
+	await _build_grass()
+	await BuildBudget.pause()
 	_after_grass()
 	_build_characters()
+	await BuildBudget.pause()
 	camera = MarketCamera.new()
 	camera.name = "MarketCamera"
 	camera.limits = _camera_limits()
@@ -306,7 +311,7 @@ func _build_ground() -> void:
 		material.set_shader_parameter(&"lawn", load(LAWN_TEXTURE))
 	terrain = _terrain()
 	if terrain != null:
-		_build_terrain(material)
+		await _build_terrain(material)
 		return
 	# the land on this side of the river, and the far bank's land beyond it
 	for strip: Vector2 in _ground_strips():
@@ -365,7 +370,7 @@ func _build_terrain(material: ShaderMaterial) -> void:
 	material.set_shader_parameter(&"water_level", WATER_LEVEL)
 	var land := MeshInstance3D.new()
 	land.name = "Terrain"
-	land.mesh = terrain.build_mesh()
+	land.mesh = await terrain.build_mesh()
 	land.material_override = material
 	add_child(land)
 	var lake_material := _water(LAKE_MATERIAL)
@@ -414,7 +419,7 @@ func _build_terrain(material: ShaderMaterial) -> void:
 		banks.water_level = WATER_LEVEL
 		banks.keep_clear = _bank_clear()
 		add_child(banks)
-		banks.build()
+		await banks.build()
 	if REAL_GRASS and ToonMaterials.soft_world:  # (D186: fish, lotus, weeds and ducks in the rivers and lakes)
 		var life := RiverLife.new()
 		life.name = "RiverLife"
@@ -523,6 +528,8 @@ func _build_grass() -> void:
 	var tries: int = 0
 	while transforms.size() < wanted and tries < wanted * 6:
 		tries += 1
+		if tries % 256 == 0:
+			await BuildBudget.pause()
 		var p := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
 		if no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):
 			continue
@@ -543,9 +550,11 @@ func _build_grass() -> void:
 	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(grass)
 	if REAL_GRASS:
+		await BuildBudget.pause()
 		_build_extras(transforms, material)
 	if ToonMaterials.soft_world and terrain != null:
-		_build_shore(area, no_grass)
+		await BuildBudget.pause()
+		await _build_shore(area, no_grass)
 
 
 ## The soft style's banks (D117): tall reeds in clumps where the land meets the water, and mossy stones half in it.
@@ -557,6 +566,8 @@ func _build_shore(area: Rect2, no_grass: Array[Rect2]) -> void:
 	var tries: int = 0
 	while (reeds.size() < 500 or stones.size() < 150) and tries < 200000:
 		tries += 1
+		if tries % 512 == 0:
+			await BuildBudget.pause()
 		var p := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
 		var y: float = terrain.height(p.x, p.y)
 		if y < WATER_LEVEL - 0.12 or y > WATER_LEVEL + 0.4 or no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):

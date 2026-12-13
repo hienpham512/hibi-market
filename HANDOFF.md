@@ -1,6 +1,9 @@
 # HANDOFF — start here
 
-## Latest — 13 Dec, late night (D461, branch `feature/loading-screen`, not merged or pushed)
+## Latest — 13 Dec, late night (D461-D462, branch `feature/loading-screen`, not merged or pushed)
+D462: the loading screen keeps moving the whole start (the build spread over frames, BuildBudget); worst frame 0.39 s
+(was 7 s), start 15 s on the owner's save. Remaining single long steps: the market's path network (~0.35 s), the
+farm's terrain data (~0.3 s).
 A loading screen (night sky, nine paper lanterns lighting with the progress, tips) covers the whole start; the farm is
 built behind it, so **Continue no longer pauses** (was 12-17 s, now under 1 ms). Joined meshes are kept on disk
 (user://mesh_cache/): later starts on the owner's save take 17 s instead of ~27 s. 415 tests pass; smoke play clean.

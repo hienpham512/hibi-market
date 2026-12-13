@@ -22,7 +22,7 @@ func _terrain() -> WorldTerrain:
 
 
 func _ready() -> void:
-	super._ready()
+	await super._ready()
 	if layout != null:  # (the path up the clearing in packed earth; no plaza)
 		var r: Rect2 = layout.street
 		ground_material.set_shader_parameter(&"street", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
@@ -40,7 +40,7 @@ func _grow_forest() -> void:
 	forest.count = 9000
 	forest.keep_clear.append(CLEARING.grow(2.0))
 	add_child(forest)
-	forest.grow(terrain, WATER_LEVEL)
+	await forest.grow(terrain, WATER_LEVEL)
 
 
 func _shape_backdrop(backdrop: WorldBackdrop) -> void:

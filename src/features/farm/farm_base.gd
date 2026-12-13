@@ -25,11 +25,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	clears_grass = REAL_GRASS
-	super._ready()
-	if clears_grass:  # (D166: the full grass kept off everything standing on the farm)
-		for node: Variant in building_nodes.values() + piece_nodes:
-			if node is Node3D:
-				clear_grass_under(node as Node3D)
+	await super._ready()
 	if layout != null:
 		var r: Rect2 = layout.street
 		ground_material.set_shader_parameter(&"street", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
@@ -54,6 +50,15 @@ func _ready() -> void:
 			if piece.model != null and piece.model.resource_path.ends_with(GamePlay.TOOL_SHOP_MODEL) and i < piece_nodes.size() \
 					and piece_nodes[i] != null:
 				show_sign(tr("Iwao's tool shop"), piece_nodes[i], 5.0)
+
+
+## D166: the full grass kept off everything standing on the farm (D462: spread over frames while loading).
+func _finish_build() -> void:
+	if clears_grass:
+		for node: Variant in building_nodes.values() + piece_nodes:
+			if node is Node3D:
+				await clear_grass_under(node as Node3D)
+				await BuildBudget.pause()
 
 
 func _process(delta: float) -> void:

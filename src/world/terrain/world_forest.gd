@@ -31,6 +31,8 @@ func grow(terrain: WorldTerrain, water_level: float) -> void:
 	var z0: float = terrain.centre.y - terrain.size.y / 2.0
 	while conifers.size() + broad.size() < count and tries < count * 8:
 		tries += 1
+		if tries % 128 == 0:
+			await BuildBudget.pause()  # (D462: while loading, the screen keeps its frames)
 		var x: float = x0 + rng.randf() * terrain.size.x
 		var z: float = z0 + rng.randf() * terrain.size.y
 		if keep_clear.any(func(r: Rect2) -> bool: return r.has_point(Vector2(x, z))):

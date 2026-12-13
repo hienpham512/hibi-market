@@ -17,6 +17,7 @@ const ROOTS: Array[String] = ["res://assets/", "res://data/", "res://src/"]
 const SKIP_EXTENSIONS: Array[String] = ["gd", "uid", "md", "txt", "cfg", "json", "import"]
 ## A read that never finishes does not hold the start up for ever: the build then loads it itself.
 const TIMEOUT_MS: int = 60_000
+const POLL_MS: int = 6
 
 var _pending: PackedStringArray = PackedStringArray()
 var _held: Array[Resource] = []
@@ -42,14 +43,19 @@ func start(extra: PackedStringArray = PackedStringArray()) -> void:
 	_total = _pending.size()
 
 
-## How far the reading is (0 to 1); collects each finished file. Call once a frame until done().
+## How far the reading is (0 to 1); collects each finished file. Call once a frame until done(). D462: at most
+## POLL_MS a frame (asking after 1,200 files each frame cost 120 ms frames); the rest are asked next frame.
 func poll() -> float:
 	if _total == 0:
 		return 1.0
 	var still := PackedStringArray()
 	var partial: float = 0.0
 	var progress: Array = []
+	var until: int = Time.get_ticks_msec() + POLL_MS
 	for p: String in _pending:
+		if Time.get_ticks_msec() > until:
+			still.append(p)
+			continue
 		progress.clear()
 		var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(p, progress)
 		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
