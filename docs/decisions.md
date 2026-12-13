@@ -6372,3 +6372,14 @@ orders, person, settings, shop, star, storehouse, land, map, camera, news, medal
 draw their line icon (Icons.best, is_line, amount), even where a picture exists; goods, buildings, animals, people,
 currencies and gifts keep their pictures. Window tabs use line icons (D494); Your town's stats list is all line
 icons. Notifications keep their filled pictures (polish-02 #22: a note shows its subject).
+
+## D496 — The illustrated ezu map (13 Dec 2026)
+The owner: "the map button opens a window that doesn't look good at all; maybe a map picture in Japanese style with
+the locations on it"; chose an illustrated ezu map. assets/ui/art/map/ezu_world.svg (original vector art, no words):
+washi paper with a burnt-edge vignette and fibres, gold kasumi cloud bands, ink-wash mountains with snow, the river
+from the mountains through the lake by the market to the sea (seigaiha waves), the woods, the farm's patchwork fields
+and thatched farmhouse, the market's tiled roofs, red bridge and torii, the island, a compass, a vermilion-and-ink
+border. WorldMap (src/ui/game/world_map.gd) fits it to the screen with a pin beside each place (its picture in a
+round lantern, a plate: name and You are here / Travel / Opens at Town level / Later; where you are lit, places not
+open yet quieter); a pin of an open place travels; ✕, Esc, M or a click outside closes. PlaceList keeps the places
+and their rules. Shot win_map.png.

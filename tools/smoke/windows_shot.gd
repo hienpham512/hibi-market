@@ -31,6 +31,7 @@ func _open(name: String) -> void:
 		"news": p.open_news()
 		"sets": p.open_sets()
 		"my_places": p.open_my_places()
+		"map": pl.open_world_map()
 
 
 func _process(_delta: float) -> bool:
@@ -54,6 +55,8 @@ func _process(_delta: float) -> bool:
 			return true
 		pl.play.close_window()
 		pl.hud.close_popups()
+		if pl.place_list != null and is_instance_valid(pl.place_list):
+			pl.place_list.queue_free()
 		_open(String(list[at]))
 	elif k == 50:
 		root.get_texture().get_image().save_png("res://docs/screenshots/win_%s.png" % String(list[at]))

@@ -387,18 +387,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open_menu()
 
 
-## The owner, 12 Dec: the Map button (or M) opens the list of places (PlaceList), no map; a place chosen there is
-## travelled to (the noren curtain, like every place switch).
-var place_list: CatalogWindow
+## The Map button (or M): D496 (the owner chose an illustrated ezu map): the painted map with a pin on each place
+## (WorldMap; the places and their rules are PlaceList's); a place chosen there is travelled to (the noren curtain,
+## like every place switch).
+var place_list: Node
 
 
 func open_world_map() -> void:
 	if title != null or (place_list != null and is_instance_valid(place_list) and not place_list.is_queued_for_deletion()):
 		return
 	hud.close_popups()
-	place_list = PlaceList.open(play, current, game.level, func(place: StringName) -> void:
+	play.close_window()
+	var map := WorldMap.new()
+	map.current = current
+	map.level = game.level
+	map.on_travel = func(place: StringName) -> void:
 		if PlaceList.is_open_place(place, game.level) and places.has(place):
-			switch_to(place))
+			switch_to(place)
+	add_child(map)
+	place_list = map
 
 
 ## Esc in play (nothing else took it): the game menu.
