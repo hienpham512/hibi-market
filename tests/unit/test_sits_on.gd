@@ -87,3 +87,30 @@ func test_riders_move_and_store_with_their_host() -> void:
 	assert_eq(int(game.build_inventory.get("decor_lantern_post", 0)), 1, "its lantern went to storage first")
 	assert_false(game.market_pieces.has(entry), "and off the map")
 	game.free()
+
+
+## D507 (the owner: "a lantern can be put on the tiles"): a lantern on a path tile (it may stand on a path: a side
+## of the cell).
+func test_a_lantern_stands_on_a_path_tile() -> void:
+	_setup()
+	var at: Vector2i = _free_land(rules.market_grid(), 1, 1)
+	assert_true(_ask(&"place_piece", {"id": "cobbles", "x": at.x, "z": at.y, "turn": 0}).accepted, "a cobble tile")
+	var r: BackendResult = _ask(&"place_piece", {"id": "decor_stone_lantern_small_a", "x": at.x, "z": at.y, "turn": 0, "q": 0})
+	assert_true(r.accepted, "a small stone lantern on it (%s)" % r.error)
+	game.free()
+
+
+## D507 (the owner: "can't place the bridge across the river or on the lake to decorate"): a bridge stands on open
+## water too, its ends in the water.
+func test_a_bridge_stands_on_a_lake() -> void:
+	var grid := MarketGrid.new(null)
+	grid.owned = MarketGrid.PLOTS.keys()
+	var deep: int = MarketGrid.KIND_NAMES.find("deep")
+	var bridge: BuildPieceData = MarketGrid.piece_data(&"arched_bridge")
+	var at := Vector2i(MarketGrid.MIN.x + 30, MarketGrid.MIN.y + 30)
+	for y: int in range(at.y - 3, at.y + 9):  # (a lake: 8 x 12 cells of deep water round the bridge)
+		for x: int in range(at.x - 3, at.x + 5):
+			grid.kinds[(y - MarketGrid.MIN.y) * MarketGrid.SIZE.x + (x - MarketGrid.MIN.x)] = deep
+	assert_eq(grid.check(bridge, at, 0), &"", "a bridge standing on the lake, its ends in the water")
+	var dry := Vector2i(MarketGrid.MIN.x + 60, MarketGrid.MIN.y + 30)
+	assert_eq(grid.check(bridge, dry, 0), &"bridge_ends", "never across dry land only")

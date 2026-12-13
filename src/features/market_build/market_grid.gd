@@ -387,8 +387,7 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 			var c: Vector2i = at + (Vector2i(w, a) if along_z else Vector2i(a, w))
 			var k: String = kind(c)
 			if a == 0 or a == length - 1:
-				if k != "land" and k != "shore" and k != "slope":  # (on the bank: flat, its foot, or its steep side)
-					return &"bridge_ends"
+				pass  # (D507: its ends on a bank, or in the water: a bridge on a lake, to look at)
 			elif k == "land":  # (under the deck only water and the banks' sides: never across dry ground)
 				return &"bridge_ends"
 			elif k == "shallow" or k == "deep":
@@ -400,7 +399,10 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 		var side_b: Vector2i = at + (Vector2i(width, a) if along_z else Vector2i(a, width))
 		if kind(side_a) in ["shallow", "deep"] and kind(side_b) in ["shallow", "deep"]:
 			runs_on = true
-	return &"" if wet_rows > 0 and runs_on else &"bridge_ends"
+	# D507 (the owner: "can't place the bridge across the river, or on the lake to decorate: its footprint is on
+	# water"): over water, whatever the water's width or shape (a river crossed, a lake's middle, a pond's corner);
+	# never across dry land only
+	return &"" if wet_rows > 0 else &"bridge_ends"
 
 
 ## Why a piece can't stand there (&"" if it can): outside_map, outside_land, deep_water, not_on_water, on_slope,
@@ -415,7 +417,8 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 		if not inside(c):
 			return &"outside_map"
 		var along: int = (c - at).y if turn % 2 == 0 else (c - at).x
-		var over_water: bool = d.bridge and along > 0 and along < s_len - 1  # (polish-03 #3: the canal is no one's land)
+		# (polish-03 #3: the canal is no one's land; D507: nor a lake a bridge stands on)
+		var over_water: bool = d.bridge and ((along > 0 and along < s_len - 1) or kind(c) in ["shallow", "deep"])
 		if not d.fixed and not owned_cell(c) and not over_water and not town_seeding:
 			return &"outside_land"
 	if d.bridge:

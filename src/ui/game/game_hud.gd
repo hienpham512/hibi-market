@@ -90,7 +90,8 @@ var _bell: Button
 var _bell_badge: Control
 var _eye: Button
 var _dock_row: Control
-var _dock_card: HBoxContainer          # (D493: the bottom bar's buttons)
+var _dock_card: GridContainer          # (D493: the bottom bar's buttons; D506b: in the toolkit's panel)
+var _kit_panel: UiPanel
 var _kit: Button                       # (D506: the toolkit button that opens and closes the bar)
 var _kit_cells: Array[Control] = []
 var _kit_dot: Control
@@ -315,8 +316,12 @@ func _ready() -> void:
 	# (their dot on Orders); the Menu keeps the rest
 	# D506 (the owner: "why is Build bigger; in the middle it covers the screen: put them all in a toolkit button,
 	# small at the bottom right, that opens when clicked"): the bar sits at the bottom right, closed to one round
-	# toolkit button; clicking it opens the six buttons, all one size, to its left (and closes them again)
-	var bar: UiPanel = UiPanel.make(&"small", Vector4(12, 8, 12, 4))
+	# toolkit button; clicking it opens the six buttons, all one size (and closes them again).
+	# D506b (the owner: "opened to the side it overlaps the order rings; no card round the toolkit button; open it
+	# upwards"): the button alone, no card; it opens a small panel just above it, two buttons a row
+	var bar := VBoxContainer.new()
+	bar.add_theme_constant_override(&"separation", 8)
+	bar.alignment = BoxContainer.ALIGNMENT_END
 	bar.name = "Dock"
 	bar.anchor_left = 1.0
 	bar.anchor_right = 1.0
@@ -328,10 +333,15 @@ func _ready() -> void:
 	bar.offset_bottom = -10
 	add_child(bar)
 	_dock_row = bar
-	_dock_card = HBoxContainer.new()
-	_dock_card.add_theme_constant_override(&"separation", 10)
-	_dock_card.alignment = BoxContainer.ALIGNMENT_CENTER
-	bar.add_child(_dock_card)
+	_kit_panel = UiPanel.make(&"small", Vector4(12, 10, 12, 6))
+	_kit_panel.visible = false
+	_kit_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
+	bar.add_child(_kit_panel)
+	_dock_card = GridContainer.new()
+	_dock_card.columns = 2
+	_dock_card.add_theme_constant_override(&"h_separation", 8)
+	_dock_card.add_theme_constant_override(&"v_separation", 4)
+	_kit_panel.add_child(_dock_card)
 	_more_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))  # (kept for the old callers: the burger holds "more")
 	_more_card.visible = false
 	add_child(_more_card)
@@ -346,10 +356,12 @@ func _ready() -> void:
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
-		b.pressed.connect(func() -> void: sig.emit())
+		b.pressed.connect(func() -> void:
+			if kit_open:
+				toggle_kit()  # (D506b: the panel closes once a button is chosen)
+			sig.emit())
 		var cap: VBoxContainer = Icons.captioned(b, String(entry[1]).get_slice(" (", 0), DOCK_CELL)
 		cap.size_flags_vertical = Control.SIZE_SHRINK_END
-		cap.visible = false  # (D506: shown when the toolkit opens)
 		_kit_cells.append(cap)
 		_dock_card.add_child(cap)
 		if entry[0] == "orders":
@@ -374,8 +386,8 @@ func _ready() -> void:
 	_kit = Icons.round_button("bundle", tr("Toolkit (Tab)"), DOCK_BUTTON, &"primary", "", "", false, true)
 	_kit.pressed.connect(toggle_kit)
 	var kit_cap: VBoxContainer = Icons.captioned(_kit, tr("Toolkit"), DOCK_CELL)
-	kit_cap.size_flags_vertical = Control.SIZE_SHRINK_END
-	_dock_card.add_child(kit_cap)
+	kit_cap.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_dock_row.add_child(kit_cap)
 	_kit_dot = _dot("!")  # (something waits inside: an order to hand over, things ready on the farm)
 	_kit_dot.visible = false
 	_kit.add_child(_kit_dot)
@@ -387,7 +399,7 @@ func _ready() -> void:
 	rings.anchor_bottom = 1.0
 	rings.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	rings.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	rings.offset_bottom = -14  # (D506: the bar is at the bottom right now: the rings sit low in the middle)
+	rings.offset_bottom = -14  # (D506: the toolkit is at the bottom right: the rings sit low in the middle)
 	rings.alignment = BoxContainer.ALIGNMENT_CENTER
 	rings.opened.connect(func() -> void: orders_pressed.emit())
 	add_child(rings)
@@ -1048,7 +1060,7 @@ func set_place(place: StringName) -> void:
 		_build_here = place in [&"farm", &"market"]
 		var cell: Control = (_dock["build"] as Control).get_parent().get_parent() as Control
 		if cell != null:
-			cell.visible = _build_here and kit_open
+			cell.visible = _build_here
 
 
 ## D247 Hide UI: hides everything but the notifications (and a faint eye to bring it back); H toggles it. Clicks on the
@@ -1133,11 +1145,13 @@ func set_customers(n: int) -> void:
 ## D506: opens or closes the toolkit (its button, or Tab).
 func toggle_kit() -> void:
 	kit_open = not kit_open
+	if _kit_panel != null:
+		_kit_panel.visible = kit_open
 	for c: Control in _kit_cells:
 		if c == null:
 			continue
 		var is_build: bool = _dock.has("build") and c.is_ancestor_of(_dock["build"] as Control)
-		c.visible = kit_open and (not is_build or _build_here)
+		c.visible = not is_build or _build_here
 	_update_kit_dot()
 
 

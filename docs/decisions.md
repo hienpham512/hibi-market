@@ -6484,3 +6484,16 @@ Build, Storehouse and Staff to its left, all one size (Build no longer bigger), 
 and rewards fly to the Toolkit while it is closed. The order rings sit low in the middle now.
 Portraits (the owner's screenshot: Shun's small bald head filled his picture beside Kenta's): portrait_capture cuts
 at least MIN_SIDE (320 render px) round a head, the room gained split above and below; the 13 small heads re-taken.
+
+## D506b — The toolkit opens upwards, no card round it (13 Dec 2026)
+The owner (screenshots: opened to the side, the bar ran over the order rings; a card round the closed button):
+"remove the card on the toolkit button; don't expand to the side, expand to the top". The Toolkit is the round button
+and its name alone; a click or Tab opens a small panel just above it with the six buttons, two a row, and choosing one
+closes it. Not yet seen in a picture (the owner's game was open).
+
+## D507 — Bridges over any water (13 Dec 2026)
+The owner: "can't place the bridge to cross the river, or on the lake to decorate: its footprint is on water". A
+bridge stands where any of its middle rows are over water, its ends on a bank or in the water (a wide river crossed,
+a lake's middle, a pond's corner), never across dry land only; its cells on water need no owned land. Tests: a bridge
+on a painted lake, every stone-bridge spot over some water; a small stone lantern on a cobble tile (D289's rule, as
+the owner asked to check: it works in the market; the farm has no grid yet). Not yet seen in a picture.
