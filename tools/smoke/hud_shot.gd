@@ -55,10 +55,11 @@ func _process(_delta: float) -> bool:
 		pl.play.process_mode = Node.PROCESS_MODE_DISABLED  # (the game's own extras no longer replace the test's)
 	if frame >= 240 and OS.get_cmdline_user_args().has("--chips"):
 		pl.hud.set_today([["rice", "Special ×2"], ["lantern", "Fair 30/30"], ["kitsunebi", "Blessed"], ["person", "Rush hour"], ["coin", "Market day"]])
-	if frame > 200:  # (the story's scenes hidden: the picture is of the interface)
-		for n in pl.find_children("*", "CanvasLayer", true, false):
-			if String(n.name).contains("Story"):
-				n.visible = false
+	if frame > 120:  # (the story's scenes closed: the picture is of the interface)
+		for n in root.find_children("*", "CanvasLayer", true, false):
+			if n.get_script() != null and String(n.get_script().resource_path).ends_with("story_scene.gd"):
+				n.finished.emit()
+				n.queue_free()
 	if frame == (300 if OS.get_cmdline_user_args().has("--wish") else 260):
 		var s: Vector2i = DisplayServer.window_get_size()
 		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "") + ("_storehouse" if OS.get_cmdline_user_args().has("--storehouse") else "") + ("_rest" if OS.get_cmdline_user_args().has("--rest") else "") + ("_wish" if OS.get_cmdline_user_args().has("--wish") else "")

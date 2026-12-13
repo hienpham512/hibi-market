@@ -4284,9 +4284,6 @@ msgstr "Bày nhiều hơn (tối đa %d)"
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Bày ra những gì nơi này có hôm qua, trong phạm vi kho cho phép."
 
-msgid "Quests"
-msgstr "Nhiệm vụ"
-
 msgid "Queue"
 msgstr "Hàng chờ"
 

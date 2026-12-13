@@ -4284,9 +4284,6 @@ msgstr "増やす（%d個まで）"
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "昨日このお店に並べたものを、蔵にある分だけ並べます。"
 
-msgid "Quests"
-msgstr "クエスト"
-
 msgid "Queue"
 msgstr "行列"
 

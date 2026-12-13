@@ -56,6 +56,7 @@ func _ready() -> void:
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
 	hud.today_pressed.connect(open_today)
+	hud.map_pressed.connect(func() -> void: places.open_world_map())  # (D493: the Map in the bottom bar)
 	hud.photo_pressed.connect(open_photo)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
@@ -802,7 +803,8 @@ func open_orders(tab: int = -1) -> void:
 		["heart", tr("Neighbours"), _orders_neighbours, func() -> bool:
 			return game.requests.values().any(func(ask: Variant) -> bool:
 				return game.count(StringName(String((ask as Dictionary).get("item", "")))) >= int((ask as Dictionary).get("count", 1)))],
-		["orders", tr("Order board"), _orders_board, func() -> bool: return board_ready(game) > 0]]
+		["orders", tr("Order board"), _orders_board, func() -> bool: return board_ready(game) > 0],
+		["goals", tr("Today's tasks"), _fill_today, func() -> bool: return DailyQuests.claimable(game) > 0]]  # (D493)
 	w.tab = tab if tab >= 0 else (0 if not game.taken.is_empty() else (1 if not game.requests.is_empty() else 2))
 	open_window(w)
 
@@ -8093,6 +8095,7 @@ func _notify_tick() -> void:
 				ready += 1
 	if places != null and places.switch_ui != null:
 		places.switch_ui.set_farm_ready(ready)
+		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
 	for o: Variant in game.taken:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()

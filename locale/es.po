@@ -4284,9 +4284,6 @@ msgstr "Exponer más (hasta %d)"
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Coloca lo que este lugar tenía ayer, hasta donde alcance el almacén."
 
-msgid "Quests"
-msgstr "Misiones"
-
 msgid "Queue"
 msgstr "Cola"
 

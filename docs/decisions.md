@@ -6343,3 +6343,11 @@ The owner (a wish bubble: "too small info"). ActionBubble.wish: "Would like", th
 name and how many (have / need at 16, green once there are enough), then the rewards (coins, a heart) at 26 px with
 13-point words; the name-and-hearts line a size larger. (Not yet seen in a picture: the save copy's festival scene
 keeps bubbles closed in the probe.)
+
+## D493 — The HUD's bottom bar (13 Dec 2026)
+The owner chose (13 Dec, the redesign): "one lantern-night bar centred at the bottom". GameHud's Dock is a bar at the
+bottom middle: Map (the farm's waiting count on it), Orders, Shop, Build (60 px, the middle), Storehouse, Staff (line
+icons, names under them). Quests are the Orders window's fourth tab, "Today's tasks" (its claimable count joins the
+Orders badge; dock_target("goals") points at Orders). The Menu keeps Settings, Hide the interface, Collection book,
+Achievements, Photo, Town news (three to a row). The old Map button bottom left (PlaceSwitch) is hidden; the order
+rings sit above the bar. Shots hud_1600x900.png, hud_1024x768.png.

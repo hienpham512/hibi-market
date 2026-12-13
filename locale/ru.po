@@ -4284,9 +4284,6 @@ msgstr "Выставить больше (до %d)"
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Выложить то, что здесь было вчера, насколько хватит склада."
 
-msgid "Quests"
-msgstr "Задания"
-
 msgid "Queue"
 msgstr "Очередь"
 

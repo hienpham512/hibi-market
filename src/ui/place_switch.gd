@@ -28,6 +28,7 @@ func _ready() -> void:
 	map_b.pressed.connect(func() -> void: map_requested.emit())
 	holder.add_child(Icons.captioned(map_b, tr("Map"), 66.0))
 	_map_button = map_b
+	holder.visible = false  # (D493: the Map is in the HUD's bottom bar now)
 
 
 var _map_button: Button

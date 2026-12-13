@@ -24,6 +24,7 @@ signal town_pressed  # (polish-01 item 44: the level badge opens the town overvi
 signal achievements_pressed  # (D247: the achievements book)
 signal news_pressed  # (D247: the town news board)
 signal hint_pressed  # (polish-04 #38: the chapter's hint for the current step)
+signal map_pressed  # (D493: the Map, in the bottom bar now)
 ## D247: Hide UI on (the eye button or H): everything but the notifications is hidden; the world still takes clicks.
 signal hidden_ui_changed(hidden: bool)
 
@@ -88,10 +89,12 @@ var _weather_text: String = ""
 var _bell: Button
 var _bell_badge: Control
 var _eye: Button
-var _dock_row: VBoxContainer
-var _dock_card: VBoxContainer          # (polish-04 #35: the main buttons in one column, always shown)
-const DOCK_BUTTON: float = 50.0
-const DOCK_CELL: float = 66.0
+var _dock_row: Control
+var _dock_card: HBoxContainer          # (D493: the bottom bar's buttons)
+var _map_badge: Label
+const DOCK_BUTTON: float = 46.0
+const DOCK_BUILD: float = 60.0  # (D493: the bar's middle, bigger)
+const DOCK_CELL: float = 70.0
 var _burger: Button                    # (polish-02 #17)
 var _burger_card: UiPanel
 var _chapters: Button
@@ -284,9 +287,10 @@ func _ready() -> void:
 	_burger_card.add_child(burger_grid)
 	# polish-04 #34: the burger also holds the Storehouse and the Collection book
 	burger_grid.columns = 4
+	# (D493: the Storehouse and Staff are in the bottom bar now)
+	burger_grid.columns = 3
 	for entry: Array in [["settings", tr("Settings"), menu_pressed], ["eye", tr("Hide the interface (H)"), Signal()],
-			["storehouse", tr("Storehouse"), storehouse_pressed], ["book", tr("Collection book"), book_pressed],
-			["person", tr("Staff"), staff_pressed], ["medal", tr("Achievements"), achievements_pressed],
+			["book", tr("Collection book"), book_pressed], ["medal", tr("Achievements"), achievements_pressed],
 			["camera", tr("Photo"), photo_pressed], ["news", tr("Town news"), news_pressed]]:
 		var b: Button = Icons.round_button(String(entry[0]), String(entry[1]), 42.0, &"default", "", "", false, true)
 		_dock[String(entry[0])] = b
@@ -303,49 +307,61 @@ func _ready() -> void:
 				sig.emit())
 		burger_grid.add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 64.0))
 	_eye = _dock["eye"] as Button
-	# --- polish-02 #18: the main buttons in one button bottom right that expands (a column above it, folding again once
-	# one is picked); their badges show on it while folded
-	var tools := VBoxContainer.new()
-	tools.name = "Dock"
-	tools.anchor_left = 1.0
-	tools.anchor_right = 1.0
-	tools.anchor_top = 1.0
-	tools.anchor_bottom = 1.0
-	tools.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	tools.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	tools.offset_right = -16
-	tools.offset_bottom = -16
-	tools.alignment = BoxContainer.ALIGNMENT_END
-	tools.add_theme_constant_override(&"separation", 6)
-	add_child(tools)
-	_dock_row = tools
-	# polish-04 #35 (the owner: "remove the + button; stack the remaining buttons vertically: Orders, Quests, Shop,
-	# Build (Build last); all the same fixed size"): always shown, one column bottom right
-	_dock_card = VBoxContainer.new()
-	_dock_card.add_theme_constant_override(&"separation", 4)
-	tools.add_child(_dock_card)
+	# --- D493 (the owner chose: "one lantern-night bar centred at the bottom: Map, Orders, Shop, Build (larger, in the
+	# middle), Storehouse, Staff"): the game's core actions together at the bottom; Quests are a tab of the Orders window
+	# (their dot on Orders); the Menu keeps the rest
+	var bar: UiPanel = UiPanel.make(&"small", Vector4(16, 8, 16, 4))
+	bar.name = "Dock"
+	bar.anchor_left = 0.5
+	bar.anchor_right = 0.5
+	bar.anchor_top = 1.0
+	bar.anchor_bottom = 1.0
+	bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bar.offset_bottom = -10
+	add_child(bar)
+	_dock_row = bar
+	_dock_card = HBoxContainer.new()
+	_dock_card.add_theme_constant_override(&"separation", 10)
+	_dock_card.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_child(_dock_card)
 	_more_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))  # (kept for the old callers: the burger holds "more")
 	_more_card.visible = false
 	add_child(_more_card)
 	_more_row = GridContainer.new()
 	_more_card.add_child(_more_row)
-	for entry: Array in [["orders", tr("Orders"), orders_pressed, &"default"],
-			["goals", tr("Quests"), today_pressed, &"default"],
-			["shop", tr("Shop"), shop_pressed, &"buy"],
-			["build", tr("Build (G)"), build_pressed, &"primary"]]:
-		var b: Button = Icons.round_button(entry[0], entry[1], DOCK_BUTTON, entry[3], "", "", false, true)
+	for entry: Array in [["map", tr("Map") + " (M)", map_pressed, &"default", DOCK_BUTTON],
+			["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
+			["shop", tr("Shop"), shop_pressed, &"buy", DOCK_BUTTON],
+			["build", tr("Build (G)"), build_pressed, &"primary", DOCK_BUILD],
+			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
+			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON]]:
+		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
 		b.pressed.connect(func() -> void: sig.emit())
 		var cap: VBoxContainer = Icons.captioned(b, String(entry[1]).get_slice(" (", 0), DOCK_CELL)
-		cap.size_flags_horizontal = Control.SIZE_SHRINK_END
+		cap.size_flags_vertical = Control.SIZE_SHRINK_END
 		_dock_card.add_child(cap)
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
-		if entry[0] == "goals":
-			_today_badge = _dot("!")
-			b.add_child(_today_badge)
+		if entry[0] == "map":  # (the farm's waiting count: ripe plots, goods made, a pond's fish)
+			_map_badge = UiStyle.label("", 8, Color(1, 0.97, 0.9))
+			_map_badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			_map_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var green := StyleBoxFlat.new()
+			green.bg_color = Color("6bbf59")
+			green.set_corner_radius_all(9)
+			green.content_margin_left = 5
+			green.content_margin_right = 5
+			_map_badge.add_theme_stylebox_override(&"normal", green)
+			_map_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_map_badge.position = Vector2(DOCK_BUTTON - 14.0, -6)
+			_map_badge.tooltip_text = tr("Things ready on the farm")
+			_map_badge.visible = false
+			b.add_child(_map_badge)
+	_dock["goals"] = _dock["orders"]  # (D493: the day's tasks are in the Orders window)
 	# --- the taken orders' patience rings, above the dock
 	rings = OrderRings.new()
 	rings.anchor_left = 0.5
@@ -354,7 +370,7 @@ func _ready() -> void:
 	rings.anchor_bottom = 1.0
 	rings.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	rings.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	rings.offset_bottom = -70
+	rings.offset_bottom = -112  # (D493: above the bottom bar)
 	rings.alignment = BoxContainer.ALIGNMENT_CENTER
 	rings.opened.connect(func() -> void: orders_pressed.emit())
 	add_child(rings)
@@ -650,6 +666,7 @@ func _process(delta: float) -> void:
 				if game.count(StringName(String(ask.get("item", "")))) >= int(ask.get("count", 1)):
 					ready += 1
 			ready += GamePlay.board_ready(game)  # (polish-02 #47: the board's orders and ship crates that can be filled, a ship in port)
+			ready += DailyQuests.claimable(game)  # (D493: the day's tasks to claim, in the Orders window now)
 			_orders_badge.visible = ready > 0
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
@@ -1074,6 +1091,14 @@ func dock_target(id: String) -> Control:
 	if b != null and _burger_card != null and _burger_card.is_ancestor_of(b):
 		return _burger
 	return b
+
+
+## D493: how many things wait on the farm, on the bottom bar's Map (0 hides it).
+func set_map_badge(n: int) -> void:
+	if _map_badge == null:
+		return
+	_map_badge.visible = n > 0 and not hidden_ui
+	_map_badge.text = str(n) if n < 100 else "99+"
 
 
 ## Polish-02 #19: how many customers are in town now.
