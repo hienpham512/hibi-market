@@ -1,5 +1,11 @@
 # HANDOFF — start here
 
+**Later 13 Dec (D442–D455):** lower stall limits, vegetables 20 max (D442); goods' details and stalls' hover names
+(D443); fisher helpers (D444); duck pond like the fish pond (D445); helpers ×2.5 speed and price (D446); upgrades take
+far materials and cost ×3, helper levels bought, land ×5 (D447); buying over 10 (D448); 4 order takers (D449); crop
+keeper leaves plots (D450); details buttons everywhere (D451, D454); fewer confirmations (D452); sellers keep the
+player's list and restock only sold-out goods (D453); the land map hides its plots (D455). 411 pass.
+
 **Also 13 Dec (D436–D441):** stall limits by type and level, sellers leave the orders' goods (D436); taken orders
 Cancel only (D437); helpers on dry ground (D438); factory keeper leaves 2 places for the order keeper (D439) and puts one
 of each good in line (D441); the order keeper counts what cooks or grows and moves on (D440). 409 pass.
