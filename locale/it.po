@@ -582,6 +582,9 @@ msgstr "I conigli d'angora danno lana morbida dopo il mangime."
 msgid "Angora wool"
 msgstr "Lana d'angora"
 
+msgid "Animal goods"
+msgstr "Prodotti animali"
+
 msgid "Animal pens"
 msgstr "Recinti"
 
@@ -1395,6 +1398,9 @@ msgstr "Intonaco crema"
 msgid "Crop land"
 msgstr "Terreno coltivabile"
 
+msgid "Crops"
+msgstr "Raccolti"
+
 msgid "Crops grow 10% faster."
 msgstr "Le colture crescono il 10% più in fretta."
 
@@ -1986,6 +1992,9 @@ msgstr "Primo sullo scaffale: si vende per primo"
 msgid "First quarter"
 msgstr "Primo quarto"
 
+msgid "Fish"
+msgstr "Pesce"
+
 msgid "Fish Book"
 msgstr "Libro dei pesci"
 
@@ -2124,6 +2133,9 @@ msgstr "Vista frontale"
 msgid "Front views"
 msgstr "Viste frontali"
 
+msgid "Fruit"
+msgstr "Frutta"
+
 msgid "Fruit basket"
 msgstr "Cesto di frutta"
 
@@ -2258,9 +2270,6 @@ msgstr "Buon mangime"
 
 msgid "Good haggler"
 msgstr "Buon contrattatore"
-
-msgid "Goods"
-msgstr "Prodotti"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "I prodotti vengono dal magazzino: coltivali e producili alla fattoria."
@@ -3177,6 +3186,9 @@ msgstr "Liv. %d"
 msgid "Made at %s from"
 msgstr "Si prepara in %s con"
 
+msgid "Made goods"
+msgstr "Prodotti fatti"
+
 msgid "Made in a workshop or cooked at a stall."
 msgstr "Prodotto in un laboratorio o cucinato a una bancarella."
 
@@ -3245,6 +3257,9 @@ msgstr "Matcha"
 
 msgid "Matcha latte"
 msgstr "Matcha latte"
+
+msgid "Materials"
+msgstr "Materiali"
 
 msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
 msgstr "Sono Matsuri! Tutta la città ne parla: è l'ora della Festa della Grande Lanterna!"
@@ -3740,6 +3755,9 @@ msgstr "Non resta nulla in questo capitolo: il prossimo inizia presto."
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Niente di nuovo. Mance, ritrovamenti rari, bancarelle esaurite e navi vengono segnalati qui; spariscono dopo un giorno di gioco."
+
+msgid "Nothing of this kind in the storehouse yet."
+msgstr "Ancora niente di questo tipo nel magazzino."
 
 msgid "Nothing put out"
 msgstr "Niente esposto"

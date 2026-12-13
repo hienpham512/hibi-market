@@ -6274,3 +6274,8 @@ The owner: "a good on the store's list goes out of stock and the staff don't kno
 quantity is 1". A good that reached 0 left the shelf (and so the list the seller follows). Now a seller refills a
 good on the list when GamePlay.RESTOCK_AT (1) is left, up to the list's quantity, so it never runs out while the
 storehouse has more.
+
+## D481 — Storehouse sections by kind (13 Dec 2026)
+The owner: "the storehouse should have more sections that fit the products, goods, items". Tabs: All, Crops, Fruit,
+Fish, Animal goods (what the pens give: eggs, milk, wool, honey), Made goods (the workshops'), Materials, Seeds,
+Decorations, Sell. Shot hud_1600x900_storehouse.png.

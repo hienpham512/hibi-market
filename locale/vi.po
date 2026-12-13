@@ -582,6 +582,9 @@ msgstr "Thỏ angora cho len mềm sau khi ăn."
 msgid "Angora wool"
 msgstr "Len angora"
 
+msgid "Animal goods"
+msgstr "Sản phẩm vật nuôi"
+
 msgid "Animal pens"
 msgstr "Chuồng thú"
 
@@ -1395,6 +1398,9 @@ msgstr "Vữa màu kem"
 msgid "Crop land"
 msgstr "Đất trồng trọt"
 
+msgid "Crops"
+msgstr "Cây trồng"
+
 msgid "Crops grow 10% faster."
 msgstr "Cây trồng lớn nhanh hơn 10%."
 
@@ -1986,6 +1992,9 @@ msgstr "Đầu kệ: bán trước tiên"
 msgid "First quarter"
 msgstr "Trăng thượng huyền"
 
+msgid "Fish"
+msgstr "Cá"
+
 msgid "Fish Book"
 msgstr "Sổ cá"
 
@@ -2124,6 +2133,9 @@ msgstr "Nhìn trực diện"
 msgid "Front views"
 msgstr "Mặt tiền quầy"
 
+msgid "Fruit"
+msgstr "Trái cây"
+
 msgid "Fruit basket"
 msgstr "Giỏ trái cây"
 
@@ -2258,9 +2270,6 @@ msgstr "Thức ăn tốt"
 
 msgid "Good haggler"
 msgstr "Giỏi mặc cả"
-
-msgid "Goods"
-msgstr "Hàng hóa"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
@@ -3177,6 +3186,9 @@ msgstr "Cấp %d"
 msgid "Made at %s from"
 msgstr "Làm ở %s từ"
 
+msgid "Made goods"
+msgstr "Hàng làm ra"
+
 msgid "Made in a workshop or cooked at a stall."
 msgstr "Làm ở xưởng hoặc nấu ở quầy hàng."
 
@@ -3245,6 +3257,9 @@ msgstr "Matcha"
 
 msgid "Matcha latte"
 msgstr "Matcha latte"
+
+msgid "Materials"
+msgstr "Vật liệu"
 
 msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
 msgstr "Matsuri đây! Cả thị trấn đang bàn tán: đã đến Đại lễ hội Đèn lồng!"
@@ -3740,6 +3755,9 @@ msgstr "Chương này đã xong: chương sau sắp bắt đầu."
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Không có gì mới. Tiền boa, đồ hiếm, sạp hết hàng và tàu thuyền được báo ở đây; chúng tự biến mất sau một ngày trong game."
+
+msgid "Nothing of this kind in the storehouse yet."
+msgstr "Trong kho chưa có loại này."
 
 msgid "Nothing put out"
 msgstr "Chưa bày gì"

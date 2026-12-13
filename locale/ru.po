@@ -582,6 +582,9 @@ msgstr "Ангорские кролики дают мягкую шерсть п�
 msgid "Angora wool"
 msgstr "Ангорская шерсть"
 
+msgid "Animal goods"
+msgstr "Продукты животных"
+
 msgid "Animal pens"
 msgstr "Загоны"
 
@@ -1395,6 +1398,9 @@ msgstr "Кремовая штукатурка"
 msgid "Crop land"
 msgstr "Пашня"
 
+msgid "Crops"
+msgstr "Урожай"
+
 msgid "Crops grow 10% faster."
 msgstr "Посевы растут на 10% быстрее."
 
@@ -1986,6 +1992,9 @@ msgstr "Первым на полке: продаётся первым"
 msgid "First quarter"
 msgstr "Первая четверть"
 
+msgid "Fish"
+msgstr "Рыба"
+
 msgid "Fish Book"
 msgstr "Книга рыб"
 
@@ -2124,6 +2133,9 @@ msgstr "Вид спереди"
 msgid "Front views"
 msgstr "Виды спереди"
 
+msgid "Fruit"
+msgstr "Фрукты"
+
 msgid "Fruit basket"
 msgstr "Корзина фруктов"
 
@@ -2258,9 +2270,6 @@ msgstr "Хороший корм"
 
 msgid "Good haggler"
 msgstr "Умелый торговец"
-
-msgid "Goods"
-msgstr "Товары"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
@@ -3177,6 +3186,9 @@ msgstr "Ур. %d"
 msgid "Made at %s from"
 msgstr "Делается в %s из"
 
+msgid "Made goods"
+msgstr "Изделия"
+
 msgid "Made in a workshop or cooked at a stall."
 msgstr "Делается в мастерской или готовится в лавке."
 
@@ -3245,6 +3257,9 @@ msgstr "Матча"
 
 msgid "Matcha latte"
 msgstr "Матча-латте"
+
+msgid "Materials"
+msgstr "Материалы"
 
 msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
 msgstr "Это Мацури! Весь город говорит: пора праздника Великого фонаря!"
@@ -3740,6 +3755,9 @@ msgstr "В этой главе больше ничего нет: скоро на
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Ничего нового. Чаевые, редкие находки, опустевшие лавки и корабли появляются здесь; они исчезают через игровой день."
+
+msgid "Nothing of this kind in the storehouse yet."
+msgstr "На складе пока нет ничего такого."
 
 msgid "Nothing put out"
 msgstr "Ничего не выставлено"

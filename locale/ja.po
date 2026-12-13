@@ -582,6 +582,9 @@ msgstr "アンゴラウサギは餌を食べるとやわらかい毛をくれま
 msgid "Angora wool"
 msgstr "アンゴラの毛"
 
+msgid "Animal goods"
+msgstr "動物の品"
+
 msgid "Animal pens"
 msgstr "家畜小屋"
 
@@ -1395,6 +1398,9 @@ msgstr "生成りの漆喰"
 msgid "Crop land"
 msgstr "畑"
 
+msgid "Crops"
+msgstr "作物"
+
 msgid "Crops grow 10% faster."
 msgstr "作物が10%早く育ちます。"
 
@@ -1986,6 +1992,9 @@ msgstr "棚の一番前：最初に売れます"
 msgid "First quarter"
 msgstr "上弦の月"
 
+msgid "Fish"
+msgstr "魚"
+
 msgid "Fish Book"
 msgstr "魚図鑑"
 
@@ -2124,6 +2133,9 @@ msgstr "正面から"
 msgid "Front views"
 msgstr "お店の正面"
 
+msgid "Fruit"
+msgstr "果物"
+
 msgid "Fruit basket"
 msgstr "果物かご"
 
@@ -2258,9 +2270,6 @@ msgstr "良い飼料"
 
 msgid "Good haggler"
 msgstr "値切り上手"
-
-msgid "Goods"
-msgstr "品物"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
@@ -3177,6 +3186,9 @@ msgstr "Lv %d"
 msgid "Made at %s from"
 msgstr "%sで作る材料"
 
+msgid "Made goods"
+msgstr "加工品"
+
 msgid "Made in a workshop or cooked at a stall."
 msgstr "工房で作るか、屋台で調理します。"
 
@@ -3245,6 +3257,9 @@ msgstr "抹茶"
 
 msgid "Matcha latte"
 msgstr "抹茶ラテ"
+
+msgid "Materials"
+msgstr "資材"
 
 msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
 msgstr "祭だよ！町じゅうが噂してる。大灯籠祭りの時が来た！"
@@ -3740,6 +3755,9 @@ msgstr "この章ですることはもうありません。次の章がまもな
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "新しいお知らせはありません。心付、珍しい発見、品切れの屋台、船のことがここに届き、ゲーム内の1日で消えます。"
+
+msgid "Nothing of this kind in the storehouse yet."
+msgstr "この種類のものはまだ倉庫にありません。"
 
 msgid "Nothing put out"
 msgstr "何も並べていません"

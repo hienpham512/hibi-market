@@ -3877,7 +3877,16 @@ func open_storehouse() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Storehouse")  # (11 Dec: unlimited room: no count, no "make it bigger")
 	w.info_for = open_info
-	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
+	# D481 (the owner: "the storehouse should have more sections that fit the products, goods, items"): All, then each
+	# kind on its own (crops, fruit, fish, the animals' goods, the workshops' goods, materials), seeds, decorations, Sell
+	w.tabs = [["storehouse", tr("All"), _storehouse_goods],
+		["daikon", tr("Crops"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "crops")],
+		["persimmon", tr("Fruit"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "fruit")],
+		["ayu", tr("Fish"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "fish")],
+		["egg", tr("Animal goods"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "animal")],
+		["shop", tr("Made goods"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "made")],
+		["wood", tr("Materials"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "materials")],
+		["seed_bag", tr("Seeds"), _storehouse_seeds],
 		["category_decor", tr("Decorations"), _storehouse_decor], ["coin", tr("Sell"), _store_sell]]  # (#26: selling is here now)
 	open_window(w)
 
@@ -3890,6 +3899,33 @@ func _storehouse_goods(w: CatalogWindow) -> void:
 			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, func() -> void: pass)
 	if not any:
 		w.note(tr("Empty. Plant crops on the farm's fields, then make products in the workshops."))
+
+
+## D481: which storehouse section a good is in.
+func _storehouse_section(item: ItemData) -> String:
+	match item.kind:
+		ItemData.Kind.CROP:
+			return "crops"
+		ItemData.Kind.FRUIT:
+			return "fruit"
+		ItemData.Kind.FISH:
+			return "fish"
+		ItemData.Kind.MATERIAL:
+			return "materials"
+	for pen: Variant in MarketRules.ANIMALS.values():  # (what the pens give: eggs, milk, wool, honey)
+		if String((pen as Dictionary).get("product", "")) == String(item.id):
+			return "animal"
+	return "made"
+
+
+func _storehouse_kind(w: CatalogWindow, section: String) -> void:
+	var any: bool = false
+	for item: ItemData in _sorted_items(-1):
+		if game.count(item.id) > 0 and _storehouse_section(item) == section:
+			any = true
+			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, func() -> void: pass)
+	if not any:
+		w.note(tr("Nothing of this kind in the storehouse yet."))
 
 
 func _storehouse_seeds(w: CatalogWindow) -> void:

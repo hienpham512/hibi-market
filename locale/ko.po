@@ -582,6 +582,9 @@ msgstr "앙고라토끼는 먹이를 먹으면 부드러운 털을 줘요."
 msgid "Angora wool"
 msgstr "앙고라 털"
 
+msgid "Animal goods"
+msgstr "동물 산물"
+
 msgid "Animal pens"
 msgstr "동물 우리"
 
@@ -1395,6 +1398,9 @@ msgstr "크림색 회반죽"
 msgid "Crop land"
 msgstr "밭"
 
+msgid "Crops"
+msgstr "작물"
+
 msgid "Crops grow 10% faster."
 msgstr "작물이 10% 빨리 자라요."
 
@@ -1986,6 +1992,9 @@ msgstr "선반 맨 앞: 가장 먼저 팔려요"
 msgid "First quarter"
 msgstr "상현달"
 
+msgid "Fish"
+msgstr "생선"
+
 msgid "Fish Book"
 msgstr "물고기 도감"
 
@@ -2124,6 +2133,9 @@ msgstr "정면 보기"
 msgid "Front views"
 msgstr "가게 정면"
 
+msgid "Fruit"
+msgstr "과일"
+
 msgid "Fruit basket"
 msgstr "과일 바구니"
 
@@ -2258,9 +2270,6 @@ msgstr "좋은 사료"
 
 msgid "Good haggler"
 msgstr "흥정의 달인"
-
-msgid "Goods"
-msgstr "물건"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
@@ -3177,6 +3186,9 @@ msgstr "Lv %d"
 msgid "Made at %s from"
 msgstr "%s에서 만드는 재료"
 
+msgid "Made goods"
+msgstr "가공품"
+
 msgid "Made in a workshop or cooked at a stall."
 msgstr "공방에서 만들거나 노점에서 요리해요."
 
@@ -3245,6 +3257,9 @@ msgstr "말차"
 
 msgid "Matcha latte"
 msgstr "말차 라테"
+
+msgid "Materials"
+msgstr "재료"
 
 msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
 msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때가 왔어요!"
@@ -3740,6 +3755,9 @@ msgstr "이 챕터에서 할 일은 끝났어요. 곧 다음 챕터가 시작돼
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "새 소식이 없어요. 팁, 희귀한 발견, 품절된 노점과 배 소식이 여기 표시되며, 게임 속 하루가 지나면 사라져요."
+
+msgid "Nothing of this kind in the storehouse yet."
+msgstr "아직 창고에 이 종류의 물건이 없어요."
 
 msgid "Nothing put out"
 msgstr "아무것도 진열하지 않았어요"

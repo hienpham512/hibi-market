@@ -582,6 +582,9 @@ msgstr "安哥拉兔吃了饲料就产柔软的毛。"
 msgid "Angora wool"
 msgstr "安哥拉毛"
 
+msgid "Animal goods"
+msgstr "动物产品"
+
 msgid "Animal pens"
 msgstr "畜栏"
 
@@ -1395,6 +1398,9 @@ msgstr "米色灰泥"
 msgid "Crop land"
 msgstr "耕地"
 
+msgid "Crops"
+msgstr "作物"
+
 msgid "Crops grow 10% faster."
 msgstr "作物生长快10%。"
 
@@ -1986,6 +1992,9 @@ msgstr "货架最前：最先卖出"
 msgid "First quarter"
 msgstr "上弦月"
 
+msgid "Fish"
+msgstr "鱼"
+
 msgid "Fish Book"
 msgstr "鱼类图鉴"
 
@@ -2124,6 +2133,9 @@ msgstr "正面视角"
 msgid "Front views"
 msgstr "店铺正面"
 
+msgid "Fruit"
+msgstr "水果"
+
 msgid "Fruit basket"
 msgstr "果篮"
 
@@ -2258,9 +2270,6 @@ msgstr "好饲料"
 
 msgid "Good haggler"
 msgstr "讨价能手"
-
-msgid "Goods"
-msgstr "商品"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "货物来自仓库：在农场种植和制作。"
@@ -3177,6 +3186,9 @@ msgstr "Lv %d"
 msgid "Made at %s from"
 msgstr "在%s用以下制作"
 
+msgid "Made goods"
+msgstr "加工品"
+
 msgid "Made in a workshop or cooked at a stall."
 msgstr "在工坊制作或在摊位烹饪。"
 
@@ -3245,6 +3257,9 @@ msgstr "抹茶"
 
 msgid "Matcha latte"
 msgstr "抹茶拿铁"
+
+msgid "Materials"
+msgstr "材料"
 
 msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
 msgstr "我是祭！全镇都在说：大灯笼节的时候到了！"
@@ -3740,6 +3755,9 @@ msgstr "本章已无事可做：下一章即将开始。"
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "没有新消息。小费、稀有发现、缺货的摊位和船只会在这里通知；游戏中过一天后自动清除。"
+
+msgid "Nothing of this kind in the storehouse yet."
+msgstr "仓库里还没有这类东西。"
 
 msgid "Nothing put out"
 msgstr "还没摆东西"

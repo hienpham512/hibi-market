@@ -19,6 +19,10 @@ func _process(_delta: float) -> bool:
 		return false
 	if frame == 30 and pl.title != null:
 		pl.title.continue_pressed.emit()
+	if frame == 200 and OS.get_cmdline_user_args().has("--storehouse"):
+		pl.play.open_storehouse()
+	if frame == 215 and OS.get_cmdline_user_args().has("--storehouse") and is_instance_valid(pl.play._window):
+		pl.play._window.show_tab(4)
 	if frame == 200 and OS.get_cmdline_user_args().has("--staff"):
 		pl.play.open_staff()
 	if frame == 200 and OS.get_cmdline_user_args().has("--menu"):
@@ -33,7 +37,7 @@ func _process(_delta: float) -> bool:
 				n.visible = false
 	if frame == 260:
 		var s: Vector2i = DisplayServer.window_get_size()
-		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "")
+		var suffix: String = ("_menu" if OS.get_cmdline_user_args().has("--menu") else "") + ("_chips" if OS.get_cmdline_user_args().has("--chips") else "") + ("_staff" if OS.get_cmdline_user_args().has("--staff") else "") + ("_storehouse" if OS.get_cmdline_user_args().has("--storehouse") else "")
 		root.get_texture().get_image().save_png("res://docs/screenshots/hud_%dx%d%s.png" % [s.x, s.y, suffix])
 		return true
 	return false
