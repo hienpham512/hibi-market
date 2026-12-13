@@ -2160,6 +2160,9 @@ msgstr "Gesammelt"
 msgid "Gathering"
 msgstr "Sammeln"
 
+msgid "Gathering the goods…"
+msgstr "Waren werden gesammelt…"
+
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Sammelt Holz, Bambus und Stein am Rand."
 
@@ -3060,6 +3063,9 @@ msgstr "Stufe %d: %d Waren, bis zu %d je"
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Erleuchte die Stadt mit Laternen und bleib nach der Dämmerung offen."
 
+msgid "Lighting the lanterns…"
+msgstr "Die Laternen werden angezündet…"
+
 msgid "Lights on / off"
 msgstr "Licht an / aus"
 
@@ -3863,6 +3869,9 @@ msgstr "Fertigkeitsbaum öffnen"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Öffne erst dieses Gewässer (Tamas Hofladen, Gewässer)."
+
+msgid "Opening the market…"
+msgstr "Der Markt öffnet…"
 
 msgid "Opens at"
 msgstr "Freigeschaltet bei"
@@ -5532,6 +5541,27 @@ msgstr "Gepflügt"
 msgid "Time of day"
 msgstr "Tageszeit"
 
+msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
+msgstr "Tipp: Die Pflanzen wachsen, während du auf dem Markt bist – Helfer kümmern sich um den Hof."
+
+msgid "Tip: Decorations draw the customers who like them."
+msgstr "Tipp: Dekorationen locken die Kunden an, die sie mögen."
+
+msgid "Tip: Fill a customer's wishes to open new chapters of their story."
+msgstr "Tipp: Erfülle die Wünsche eines Kunden, um neue Kapitel seiner Geschichte zu öffnen."
+
+msgid "Tip: Hold a tool and move over the plots to work them all."
+msgstr "Tipp: Halte ein Werkzeug und fahre über die Beete, um alle zu bearbeiten."
+
+msgid "Tip: Q and E turn the camera; the mouse wheel zooms."
+msgstr "Tipp: Q und E drehen die Kamera, das Mausrad zoomt."
+
+msgid "Tip: Spirits shop after dusk. They pay well and tip more often."
+msgstr "Tipp: Nach der Dämmerung kaufen Geister ein. Sie zahlen gut und geben öfter Trinkgeld."
+
+msgid "Tip: Tab switches between the farm and the market."
+msgstr "Tipp: Mit Tab wechselst du zwischen Hof und Markt."
+
 msgid "Tips"
 msgstr "Trinkgeld"
 
@@ -5825,6 +5855,9 @@ msgstr "Warte, bis das Bild der Pflanze über dem Feld hüpft."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Warte, bis der erste Kunde an der Theke ist."
+
+msgid "Waking the farm…"
+msgstr "Der Hof erwacht…"
 
 msgid "Walked away from a line"
 msgstr "Aus der Schlange gegangen"

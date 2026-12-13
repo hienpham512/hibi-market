@@ -2160,6 +2160,9 @@ msgstr "采集"
 msgid "Gathering"
 msgstr "采集"
 
+msgid "Gathering the goods…"
+msgstr "正在收集货物…"
+
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "在边缘采集木头、竹子和石头。"
 
@@ -3060,6 +3063,9 @@ msgstr "等级 %d：%d 样商品，每样最多 %d 个"
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
 
+msgid "Lighting the lanterns…"
+msgstr "正在点亮灯笼…"
+
 msgid "Lights on / off"
 msgstr "开灯／关灯"
 
@@ -3863,6 +3869,9 @@ msgstr "打开技能树"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"
+
+msgid "Opening the market…"
+msgstr "正在开张市场…"
 
 msgid "Opens at"
 msgstr "开放于"
@@ -5532,6 +5541,27 @@ msgstr "翻地"
 msgid "Time of day"
 msgstr "时段"
 
+msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
+msgstr "提示：你在市场时作物也在生长，帮手会照看农场。"
+
+msgid "Tip: Decorations draw the customers who like them."
+msgstr "提示：装饰会吸引喜欢它们的顾客。"
+
+msgid "Tip: Fill a customer's wishes to open new chapters of their story."
+msgstr "提示：完成顾客的心愿，可以开启他们故事的新篇章。"
+
+msgid "Tip: Hold a tool and move over the plots to work them all."
+msgstr "提示：手持工具在田地上划过，就能一次处理所有田地。"
+
+msgid "Tip: Q and E turn the camera; the mouse wheel zooms."
+msgstr "提示：Q 和 E 旋转镜头，鼠标滚轮缩放。"
+
+msgid "Tip: Spirits shop after dusk. They pay well and tip more often."
+msgstr "提示：黄昏后妖怪会来购物。他们出手大方，也更常给小费。"
+
+msgid "Tip: Tab switches between the farm and the market."
+msgstr "提示：按 Tab 在农场和市场之间切换。"
+
 msgid "Tips"
 msgstr "小费"
 
@@ -5825,6 +5855,9 @@ msgstr "等作物图标在田地上方跳动。"
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "等第一位顾客走到柜台。"
+
+msgid "Waking the farm…"
+msgstr "正在唤醒农场…"
 
 msgid "Walked away from a line"
 msgstr "离开队伍的人"

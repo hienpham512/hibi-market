@@ -11,6 +11,17 @@ extends RefCounted
 
 ## (the parts' meshes and places) -> the merged mesh with its levels of detail, shared by every copy of the model
 static var _made: Dictionary = {}
+## D461 (the owner, 13 Dec: "the game pauses when I click Continue"): joining a model's parts read each part's mesh back
+## from the graphics card (about 0.6 ms each, 14,000 different ones on a grown market and farm: 10 of the 23 seconds of
+## building them). Each joined mesh is kept on disk (its shape and levels of detail, not its material), named by its
+## parts (their model file, mesh, surface and place): the next start reads it back instead. A changed model file (its
+## date), another game version or another CACHE_VERSION makes new names; old versions' folders are removed.
+const CACHE_ROOT: String = "user://mesh_cache/"
+const CACHE_VERSION: int = 1
+static var disk_cache: bool = true
+static var _cache_dir: String = ""
+static var _file_times: Dictionary = {}  # model file -> its modified time (asked once a session)
+static var _writes: Array[int] = []  # the cache writes still going (waited for before the game closes)
 
 const KEEP: Array[String] = ["Daikon", "Rice", "Can", "Spout", "Hoe", "Emblem", "NameSign", "Anim"]  # (polish-04 #22: an animal's moving parts)
 
@@ -73,7 +84,7 @@ static func merge(root: Node3D) -> void:
 			sig += "|%d.%d@%s" % [(part[0] as MeshInstance3D).mesh.get_instance_id(), int(part[1]), str(part[2])]
 		var mesh: Mesh = _made.get(sig)
 		if mesh == null:
-			mesh = _merged_mesh(parts, g.mat)
+			mesh = _merged_mesh(parts, g.mat, _disk_name(parts))
 			_made[sig] = mesh
 		var merged := MeshInstance3D.new()
 		merged.mesh = mesh
@@ -129,19 +140,93 @@ static func _to_root(mi: Node3D, root: Node3D) -> Transform3D:
 	return xf
 
 
-## The parts joined into one mesh, with levels of detail (as the glTF importer makes them).
-static func _merged_mesh(parts: Array, mat: Material) -> Mesh:
+## The parts joined into one mesh, with levels of detail (as the glTF importer makes them); read from the disk cache
+## when it was joined before (`disk_name`: its file there, empty when it cannot be kept).
+static func _merged_mesh(parts: Array, mat: Material, disk_name: String = "") -> Mesh:
+	var im: ImporterMesh = null
+	if not disk_name.is_empty() and FileAccess.file_exists(disk_name):
+		im = ResourceLoader.load(disk_name, "ImporterMesh", ResourceLoader.CACHE_MODE_IGNORE) as ImporterMesh
+		if im != null and im.get_surface_count() != 1:
+			im = null  # (a broken file: joined again and written over)
+	var write: bool = im == null and not disk_name.is_empty()
+	if im == null:
+		im = _join(parts)
+	var mesh: ArrayMesh = im.get_mesh()  # (made before the shape goes to be written: the writer only reads it)
+	mesh.surface_set_material(0, mat)
+	if write:
+		var keep: ImporterMesh = im
+		_writes.append(WorkerThreadPool.add_task(func() -> void: _write(keep, disk_name), false, "mesh cache"))
+		if _writes.size() > 64:  # (the finished ones forgotten)
+			_writes = _writes.filter(func(id: int) -> bool: return not WorkerThreadPool.is_task_completed(id))
+	return mesh
+
+
+## The parts' shape joined (no material), with levels of detail when it is big enough to be worth them.
+static func _join(parts: Array) -> ImporterMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for part: Array in parts:  # ([mesh instance, surface, its transform in the model])
 		st.append_from((part[0] as MeshInstance3D).mesh, int(part[1]), part[2])
 	st.index()
 	var arrays: Array = st.commit_to_arrays()
-	if (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() < 300:  # (small: not worth it)
-		var plain: ArrayMesh = st.commit()
-		plain.surface_set_material(0, mat)
-		return plain
 	var im := ImporterMesh.new()
-	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, mat)
-	im.generate_lods(25.0, 60.0, [])
-	return im.get_mesh()
+	im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, null)
+	if (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() >= 300:  # (small: not worth it)
+		im.generate_lods(25.0, 60.0, [])
+	return im
+
+
+## Waits for the cache writes still going (before the game closes: they must finish while the renderer is there).
+static func finish_writes() -> void:
+	for id: int in _writes:
+		WorkerThreadPool.wait_for_task_completion(id)
+	_writes.clear()
+
+
+## (on a worker thread) The joined shape kept on disk; written under another name first, so a game closed halfway
+## never leaves half a file.
+static func _write(im: ImporterMesh, path: String) -> void:
+	var temp: String = path + ".tmp.res"
+	if ResourceSaver.save(im, temp, ResourceSaver.FLAG_COMPRESS) == OK:
+		DirAccess.rename_absolute(temp, path)
+
+
+## The disk cache's file for these parts (empty: not kept, e.g. a mesh made in code, with no model file).
+static func _disk_name(parts: Array) -> String:
+	if not disk_cache:
+		return ""
+	if _cache_dir.is_empty():
+		_cache_dir = _open_cache()
+		if _cache_dir.is_empty():
+			disk_cache = false
+			return ""
+	var sig: String = ""
+	for part: Array in parts:
+		var path: String = (part[0] as MeshInstance3D).mesh.resource_path
+		var file: String = path.get_slice("::", 0)
+		if path.is_empty() or file == path:  # (no model file behind it, or a mesh saved on its own: kept out)
+			return ""
+		if not _file_times.has(file):
+			_file_times[file] = FileAccess.get_modified_time(file)
+		sig += "%s#%d@%d@%s|" % [path, int(part[1]), int(_file_times[file]), str(part[2])]
+	return _cache_dir + sig.md5_text() + ".res"
+
+
+## This version's cache folder (made if needed); other versions' folders are removed.
+static func _open_cache() -> String:
+	var version: String = "v%d_%s" % [CACHE_VERSION, String(ProjectSettings.get_setting("application/config/version", "0"))]
+	var dir: String = CACHE_ROOT + version.validate_filename() + "/"
+	if DirAccess.make_dir_recursive_absolute(dir) != OK:
+		return ""
+	for old: String in DirAccess.get_directories_at(CACHE_ROOT):
+		if old != version.validate_filename():
+			_remove_tree(CACHE_ROOT + old)
+	return dir
+
+
+static func _remove_tree(dir: String) -> void:
+	for sub: String in DirAccess.get_directories_at(dir):
+		_remove_tree(dir + "/" + sub)
+	for f: String in DirAccess.get_files_at(dir):
+		DirAccess.remove_absolute(dir + "/" + f)
+	DirAccess.remove_absolute(dir)

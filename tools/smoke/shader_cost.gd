@@ -32,7 +32,8 @@ func _process(_d: float) -> bool:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	root.get_viewport().scaling_3d_scale = 1.0
 	pl = current_scene
-	if pl == null or not ("places" in pl):
+	if pl == null or not ("places" in pl) or not pl.loaded:  # (D461: the loading screen first)
+		frame = 0
 		return false
 	if frame == 30 and pl.title != null:
 		pl.title.continue_pressed.emit()

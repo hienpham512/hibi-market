@@ -12,7 +12,8 @@ func _initialize() -> void:
 func _process(_delta: float) -> bool:
 	frame += 1
 	var pl = current_scene
-	if pl == null or not ("places" in pl):
+	if pl == null or not ("places" in pl) or not pl.loaded:  # (D461: the loading screen first)
+		frame = 0
 		return false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):

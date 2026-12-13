@@ -2160,6 +2160,9 @@ msgstr "Raccolto"
 msgid "Gathering"
 msgstr "Raccolta"
 
+msgid "Gathering the goods…"
+msgstr "Raccolta delle merci…"
+
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Raccoglie legno, bambù e pietra ai bordi."
 
@@ -3060,6 +3063,9 @@ msgstr "Livello %d: %d merci, fino a %d ciascuna"
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Illumina la città con le lanterne e resta aperto dopo il tramonto."
 
+msgid "Lighting the lanterns…"
+msgstr "Si accendono le lanterne…"
+
 msgid "Lights on / off"
 msgstr "Luci accese / spente"
 
@@ -3863,6 +3869,9 @@ msgstr "Apri l'albero delle abilità"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Apri prima quest'acqua (negozio di Tama, Acque)."
+
+msgid "Opening the market…"
+msgstr "Apertura del mercato…"
 
 msgid "Opens at"
 msgstr "Si sblocca a"
@@ -5532,6 +5541,27 @@ msgstr "Arato"
 msgid "Time of day"
 msgstr "Ora del giorno"
 
+msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
+msgstr "Suggerimento: i raccolti crescono mentre sei al mercato; gli aiutanti si occupano della fattoria."
+
+msgid "Tip: Decorations draw the customers who like them."
+msgstr "Suggerimento: le decorazioni attirano i clienti a cui piacciono."
+
+msgid "Tip: Fill a customer's wishes to open new chapters of their story."
+msgstr "Suggerimento: esaudisci i desideri di un cliente per aprire nuovi capitoli della sua storia."
+
+msgid "Tip: Hold a tool and move over the plots to work them all."
+msgstr "Suggerimento: con un attrezzo in mano, passa sugli appezzamenti per lavorarli tutti."
+
+msgid "Tip: Q and E turn the camera; the mouse wheel zooms."
+msgstr "Suggerimento: Q ed E ruotano la visuale; la rotellina del mouse fa lo zoom."
+
+msgid "Tip: Spirits shop after dusk. They pay well and tip more often."
+msgstr "Suggerimento: gli spiriti fanno acquisti dopo il tramonto. Pagano bene e lasciano più spesso la mancia."
+
+msgid "Tip: Tab switches between the farm and the market."
+msgstr "Suggerimento: Tab passa dalla fattoria al mercato."
+
 msgid "Tips"
 msgstr "Mance"
 
@@ -5825,6 +5855,9 @@ msgstr "Aspetta che l'immagine del raccolto salti sopra il campo."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Aspetta che il primo cliente arrivi al banco."
+
+msgid "Waking the farm…"
+msgstr "La fattoria si sveglia…"
 
 msgid "Walked away from a line"
 msgstr "Andati via dalla fila"

@@ -7,6 +7,8 @@ func _initialize() -> void:
 func _process(_d: float) -> bool:
 	frame += 1
 	var pl = current_scene
+	if pl != null and "places" in pl and not pl.loaded:
+		frame = 0
 	if pl != null and "places" in pl and frame == 30 and pl.title != null:
 		pl.title.continue_pressed.emit()
 	if frame == 60:

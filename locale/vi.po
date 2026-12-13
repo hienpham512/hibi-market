@@ -2160,6 +2160,9 @@ msgstr "Đã hái lượm"
 msgid "Gathering"
 msgstr "Nhặt nhạnh"
 
+msgid "Gathering the goods…"
+msgstr "Đang gom hàng…"
+
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Nhặt gỗ, tre và đá ở ven trang trại."
 
@@ -3060,6 +3063,9 @@ msgstr "Cấp %d: %d loại hàng, tối đa %d mỗi loại"
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng hôn."
 
+msgid "Lighting the lanterns…"
+msgstr "Đang thắp đèn lồng…"
+
 msgid "Lights on / off"
 msgstr "Bật / tắt đèn"
 
@@ -3863,6 +3869,9 @@ msgstr "Mở cây kỹ năng"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Hãy mở vùng nước này trước (cửa hàng của Tama, Vùng nước)."
+
+msgid "Opening the market…"
+msgstr "Đang mở chợ…"
 
 msgid "Opens at"
 msgstr "Mở ở"
@@ -5532,6 +5541,27 @@ msgstr "Đã cày"
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
 
+msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
+msgstr "Mẹo: Cây trồng vẫn lớn khi bạn ở chợ; người giúp việc trông nom nông trại."
+
+msgid "Tip: Decorations draw the customers who like them."
+msgstr "Mẹo: Đồ trang trí thu hút những khách hàng thích chúng."
+
+msgid "Tip: Fill a customer's wishes to open new chapters of their story."
+msgstr "Mẹo: Hoàn thành mong ước của khách để mở chương mới trong câu chuyện của họ."
+
+msgid "Tip: Hold a tool and move over the plots to work them all."
+msgstr "Mẹo: Cầm dụng cụ và di chuột qua các ô đất để làm hết một lượt."
+
+msgid "Tip: Q and E turn the camera; the mouse wheel zooms."
+msgstr "Mẹo: Q và E xoay camera; con lăn chuột để phóng to."
+
+msgid "Tip: Spirits shop after dusk. They pay well and tip more often."
+msgstr "Mẹo: Yêu quái đi chợ sau hoàng hôn. Họ trả hậu hĩnh và hay boa hơn."
+
+msgid "Tip: Tab switches between the farm and the market."
+msgstr "Mẹo: Phím Tab chuyển giữa nông trại và chợ."
+
 msgid "Tips"
 msgstr "Tiền boa"
 
@@ -5825,6 +5855,9 @@ msgstr "Đợi tới khi hình cây trồng nhảy trên ô ruộng."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Chờ khách đầu tiên tới quầy."
+
+msgid "Waking the farm…"
+msgstr "Đang đánh thức nông trại…"
 
 msgid "Walked away from a line"
 msgstr "Bỏ hàng đi về"

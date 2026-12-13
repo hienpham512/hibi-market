@@ -6103,3 +6103,28 @@ test_placeholders_within_budget held the first placeholder models (char_customer
 asset pipeline's early 6,000-8,000 triangle budget; the cast is the owner's Tripo models now (D393 onward, 15k), so it
 failed every run and told nothing. The models stay: the look-dev viewers use them, and the market's fishermen still
 wear char_customer_male.glb. 411 pass, 0 fail.
+
+## D461 — A loading screen; Continue no longer pauses; joined meshes kept on disk (13 Dec 2026)
+The owner: "the game pauses a bit when I click Continue… the game does not have a proper loading screen, make it look
+good and professional". Why it paused (measured on a copy of the owner's save, tools/smoke/continue_probe.gd):
+Continue built the farm (D418's `_prewarm`) in one frame: 12-17 s. The market itself was built the same way at start,
+behind Godot's splash (~11-15 s). Reading files was a small part; 10.5 of the 23 s of building was MeshMerge reading
+14,600 different part meshes back from the graphics card (`surface_get_arrays`, ~0.6 ms each).
+- **Loading screen** (src/ui/loading/loading_screen.gd, a view): the night sky in the lantern-night colours (moon,
+  stars, fireflies, seigaiha waves), the game's name, nine paper lanterns on a string lighting one by one with the
+  progress, a thin glowing bar, what is being done (Gathering the goods… / Opening the market… / Waking the farm… /
+  Lighting the lanterns…) and a tip changing every 6.5 s (7 tips). It moves by real time, so it carries on after a long
+  build step; reduced motion: still. It fades onto the title. The boot splash is the same night colour, no Godot logo.
+- **Build in steps** (places.gd): files read on background threads first (BootLoader: the files the last start used,
+  user://load_list.txt, or data/boot/load_list.txt on a first start; held only until the world is built so D215's
+  smaller pictures still free the full ones), then the first place, then the farm, each step drawn before it starts.
+  **The farm is built behind the loading screen, not on Continue: Continue now takes under 1 ms (was 12-17 s).**
+  Captures and demos (scripted runs) build at once, as before. `Places.loaded` tells tools the world is ready; every
+  probe in tools/smoke waits for it.
+- **MeshMerge's disk cache**: each joined mesh (its shape and levels of detail, not its material) is written once to
+  user://mesh_cache/v<CACHE_VERSION>_<game version>/ (on worker threads; ~46 MB, 1,904 files on the owner's save) and
+  read back on later starts. Named by its parts' model file, mesh, surface, place and the model file's date, so a
+  re-imported model joins again; old versions' folders are removed.
+- The start on the owner's save: ~27 s in all before (splash + Continue), 17.4 s now with the cache, all of it on the
+  loading screen. Left (next): the farm's `_apply_game` (~3 s), its first frame drawn (~4 s), and the market's 22 town
+  buildings and pieces (~4.7 s).

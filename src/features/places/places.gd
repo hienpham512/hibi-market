@@ -35,6 +35,12 @@ const BACKGROUND_FPS: int = 10
 var switch_ui: PlaceSwitch
 var curtain: NorenCurtain
 var _switching: bool = false
+## D461: the world is built (the loading screen is gone or going). Tools wait for it before they act.
+var loaded: bool = false
+## D461: how the loading screen's progress is shared out (the files read, then each build step).
+const LOAD_FILES_SHARE: float = 0.55
+var _loading: LoadingScreen
+var _boot: BootLoader
 
 
 func _ready() -> void:
@@ -64,6 +70,8 @@ func _ready() -> void:
 	game.market_always_open = scripted and not args.any(func(a: String) -> bool: return a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo") or a.begins_with("--open-front-demo") or a.begins_with("--soft-street-demo") or a.begins_with("--soft-farm-demo"))
 	if Backend.local() != null:
 		MarketRules.new(game).register(Backend.local())
+	if not scripted:  # (D461: a loading screen while the files are read on threads; captures and demos build at once)
+		await _read_files()
 	places[&"farm"] = (load(FARM) as PackedScene).instantiate()
 	places[&"market"] = (load(MARKET) as PackedScene).instantiate()
 	places[&"forest"] = (load(FOREST) as PackedScene).instantiate()
@@ -116,7 +124,12 @@ func _ready() -> void:
 	var fresh: bool = not scripted and game.goals_done.is_empty() and game.goal_progress.is_empty()
 	# (the farm first, to make goods; the market when it is open: D102)
 	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") or fresh or (game.market_open_at <= 0 and not game.market_always_open) else &"market"
+	if _loading != null:
+		await _loading_step(0.62, tr("Opening the market…") if first == &"market" else tr("Waking the farm…"))
 	_show(first)
+	if _loading != null and first != &"farm":  # (D418's farm, built here behind the loading screen, not on Continue)
+		await _loading_step(0.82, tr("Waking the farm…"))
+		await _prewarm(&"farm")
 	if not scripted:  # (D237: the spirits' effect shaders compiled now, not when the first one appears)
 		var warmup := EffectWarmup.new()
 		warmup.place = places[first]
@@ -138,6 +151,12 @@ func _ready() -> void:
 		hud.visible = false
 		switch_ui.visible = false
 	skip_title = false
+	if _loading != null:
+		await _loading_step(0.97, tr("Lighting the lanterns…"))
+		_loading.finish()
+		_boot.release()  # (the places hold what they use now; D215's smaller pictures let the full ones go)
+		get_tree().create_timer(2.0).timeout.connect(_boot.save_snapshot)  # (next start's list, once things settle)
+	loaded = true
 	if naming and not scripted:  # (a new game after the old one was cleared: name it first)
 		naming = false
 		hud.visible = false
@@ -246,6 +265,29 @@ func _ready() -> void:
 			capture.run.call_deferred(self, arg.trim_prefix("--places-capture="))
 
 
+## D461: the loading screen comes up and the files the places use are read on background threads (BootLoader), the
+## screen moving all the while.
+func _read_files() -> void:
+	_loading = LoadingScreen.new()
+	add_child(_loading)
+	_loading.set_status(tr("Gathering the goods…"))
+	await get_tree().process_frame  # (the screen is drawn before the disk work starts)
+	_boot = BootLoader.new()
+	_boot.start(PackedStringArray([FARM, MARKET, FOREST, MOUNTAIN]))
+	while not _boot.done():
+		_loading.set_progress(_boot.poll() * LOAD_FILES_SHARE)
+		await get_tree().process_frame
+	_loading.set_progress(LOAD_FILES_SHARE)
+
+
+## D461: one build step's progress and words, drawn before the step (which may take a moment) starts.
+func _loading_step(progress: float, text: String) -> void:
+	_loading.set_progress(progress)
+	_loading.set_status(text)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
 ## Shows a place, with the curtain (nothing happens if it is already shown or a switch is under way).
 ## D418 (the owner 12 Dec: "make sure the farm helpers keep working when the player is not there"): a place is built
 ## the first time it is shown; the farm's helpers work from its fields, trees and buildings, so if the game starts
@@ -302,7 +344,7 @@ func _show(place: StringName) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo:
+	if not loaded or key == null or not key.pressed or key.echo:
 		return
 	match key.keycode:
 		KEY_TAB:
@@ -358,7 +400,7 @@ func _start() -> void:
 	if title != null:
 		title.queue_free()
 		title = null
-	_prewarm(&"farm")  # (D418: the farm's helpers work from the first minute, wherever the player is)
+	_prewarm(&"farm")  # (D418: the farm's helpers work from the first minute; D461: already built while loading)
 	hud.visible = true
 	switch_ui.visible = true
 	_show_names.call_deferred()
@@ -420,6 +462,9 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if _boot != null:
+		_boot.wait_snapshot()
+	MeshMerge.finish_writes()
 	Engine.max_fps = 0
 	MarketCharacter.world_scale = 1.0
 	UiStyle.night = false

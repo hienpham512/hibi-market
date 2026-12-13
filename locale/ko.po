@@ -2160,6 +2160,9 @@ msgstr "채집함"
 msgid "Gathering"
 msgstr "채집"
 
+msgid "Gathering the goods…"
+msgstr "물건을 모으는 중…"
+
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "가장자리에서 나무·대나무·돌을 모아요."
 
@@ -3060,6 +3063,9 @@ msgstr "레벨 %d: 상품 %d종, 각 %d개까지"
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 
+msgid "Lighting the lanterns…"
+msgstr "등불을 밝히는 중…"
+
 msgid "Lights on / off"
 msgstr "불 켜기／끄기"
 
@@ -3863,6 +3869,9 @@ msgstr "스킬 트리 열기"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
+
+msgid "Opening the market…"
+msgstr "시장을 여는 중…"
 
 msgid "Opens at"
 msgstr "열리는 시점"
@@ -5532,6 +5541,27 @@ msgstr "갈았음"
 msgid "Time of day"
 msgstr "시간대"
 
+msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
+msgstr "팁: 시장에 있는 동안에도 작물은 자랍니다. 도우미가 농장을 돌봐요."
+
+msgid "Tip: Decorations draw the customers who like them."
+msgstr "팁: 장식은 그것을 좋아하는 손님을 불러옵니다."
+
+msgid "Tip: Fill a customer's wishes to open new chapters of their story."
+msgstr "팁: 손님의 소원을 들어주면 이야기의 새 장이 열립니다."
+
+msgid "Tip: Hold a tool and move over the plots to work them all."
+msgstr "팁: 도구를 든 채 밭 위로 움직이면 한 번에 모두 작업할 수 있어요."
+
+msgid "Tip: Q and E turn the camera; the mouse wheel zooms."
+msgstr "팁: Q와 E로 카메라를 돌리고, 마우스 휠로 확대합니다."
+
+msgid "Tip: Spirits shop after dusk. They pay well and tip more often."
+msgstr "팁: 해가 지면 요괴들이 장을 보러 옵니다. 값을 후하게 치르고 팁도 자주 줘요."
+
+msgid "Tip: Tab switches between the farm and the market."
+msgstr "팁: Tab 키로 농장과 시장을 오갈 수 있습니다."
+
 msgid "Tips"
 msgstr "팁"
 
@@ -5825,6 +5855,9 @@ msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
+
+msgid "Waking the farm…"
+msgstr "농장을 깨우는 중…"
 
 msgid "Walked away from a line"
 msgstr "줄에서 떠난 손님"

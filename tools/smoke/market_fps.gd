@@ -32,7 +32,8 @@ func _process(delta: float) -> bool:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = 0
 	var pl = current_scene
-	if pl == null or not ("places" in pl):
+	if pl == null or not ("places" in pl) or not pl.loaded:  # (D461: the loading screen first)
+		frame = 0
 		return false
 	if frame == 30:
 		if pl.title != null:

@@ -1,5 +1,12 @@
 # HANDOFF — start here
 
+## Latest — 13 Dec, late night (D461, branch `feature/loading-screen`, not merged or pushed)
+A loading screen (night sky, nine paper lanterns lighting with the progress, tips) covers the whole start; the farm is
+built behind it, so **Continue no longer pauses** (was 12-17 s, now under 1 ms). Joined meshes are kept on disk
+(user://mesh_cache/): later starts on the owner's save take 17 s instead of ~27 s. 415 tests pass; smoke play clean.
+Details: docs/progress/d461-loading-screen.md. Next: farm `_apply_game` (~3 s), its first frame (~4 s), market
+buildings (~4.7 s).
+
 ## Start here — 13 Dec, night (D409–D460)
 Everything is merged into `main` and pushed to GitHub (the owner's yes, 13 Dec). Start new work from `main` on a new
 branch. The only work not in main: the parked `wip/m1-cc0-characters` (early placeholder characters, replaced by the
