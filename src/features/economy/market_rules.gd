@@ -244,13 +244,16 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.fields.erase(field)
 	if not crop.paddy and not game.quick():  # (the plot is bare soil again: hoe it before the next seed, D136)
 		game.set_tilled(field, false)
-	game.add_item(crop.id, crop.harvest)
+	var got: int = crop.harvest
+	if crop.paddy and StaffSkills.of(game, String(r.payload.get("by", ""))) == "perfect_rows":  # (D501: Ume's rows)
+		got += 1
+	game.add_item(crop.id, got)
 	game.add_xp(crop.xp)  # (polish-04 #39: a field's harvest gives its crop's XP once, not per piece)
 	game.record(&"harvest")
 	game.record(StringName("grow_" + String(crop.id)), crop.harvest)  # (the Harvest Book: D98)
 	game.tally("harvests", crop.harvest)
 	var out := _ok()
-	out.data = {"item": String(crop.id), "count": crop.harvest}
+	out.data = {"item": String(crop.id), "count": got}
 	_drop(out, "harvest", r)
 	return out
 
@@ -547,6 +550,13 @@ func _sell(r: BackendRequest) -> BackendResult:
 		shelf[key] = int(shelf[key]) - 1
 		if int(shelf[key]) <= 0:
 			shelf.erase(key)
+	var extra: int = 0  # (D501, Okane-san's Generous: 1 in 5 buyers takes one more, while there is one)
+	if dish == null and shelf.has(key) and StaffSkills.at_store(game, store, "generous") \
+			and absi(hash(String(r.payload.get("who", "")) + key + str(game.now()))) % 5 == 0:
+		shelf[key] = int(shelf[key]) - 1
+		if int(shelf[key]) <= 0:
+			shelf.erase(key)
+		extra = 1
 	var item: ItemData = game.items.get(StringName(key)) as ItemData
 	game.stock[store] = shelf
 	if shelf.is_empty() and game.market_open_at > 0:  # (the report: when each place sold out, game-flow 6)
@@ -557,7 +567,11 @@ func _sell(r: BackendRequest) -> BackendResult:
 	var night: bool = bool(r.payload.get("night", false))
 	# Polish-01 item 17 (the owner: "fixed sell prices; they change only during specials, ×2, ×3, set by the weather and
 	# the day"): a good sells for its price times its special now (D250: every sale pays coins; tips come apart).
-	var paid: int = sell_price(game, item)
+	var paid: int = sell_price(game, item) * (1 + extra)
+	if item != null and String(item.store) == "sweets" and StaffSkills.at_store(game, store, "sweet_tooth"):  # (D501: Momo)
+		paid = int(round(paid * StaffSkills.SWEETS_PRICE))
+	if StaffSkills.at_store(game, store, "counts_twice"):  # (D501: Ishida)
+		paid = int(round(paid * StaffSkills.COUNTS_TWICE_PRICE))
 	game.coins += paid
 	game.earn("sales", paid)
 	game.earned_today += paid
@@ -570,7 +584,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 	if night:
 		game.record(&"sell_night")
 	var out := _ok()
-	out.data = {"item": key, "paid": paid, "night": night, "kokorozuke": tipped}
+	out.data = {"item": key, "paid": paid, "night": night, "kokorozuke": tipped, "extra": extra}
 	_drop(out, "serve", r)
 	return out
 
@@ -1314,7 +1328,8 @@ static func animal_product(state: GameState, id: String, i: int) -> String:
 ## How long animal i of a pen takes (the pond: by its fish).
 static func animal_seconds(state: GameState, id: String, i: int) -> int:
 	var base: float = float(POND_FISH.get(animal_product(state, id, i), POND_FISH.ayu)[1]) if id == "fish_pond" else float(ANIMALS[id].seconds)
-	return int(round(base / (1.0 + skill_bonus(state, "animal_speed"))))  # (polish-03 #24: the Animals skills)
+	var friend: float = StaffSkills.ANIMAL_SOONER if StaffSkills.working(state, "animal_friend", ["animals"]) else 1.0  # (D501: Nana)
+	return int(round(base / (1.0 + skill_bonus(state, "animal_speed")) / friend))  # (polish-03 #24: the Animals skills)
 
 
 static func animal_state(state: GameState, id: String, i: int) -> String:
@@ -1896,6 +1911,8 @@ static func rush_left(state: GameState, kind: String, key: String) -> int:
 				return 0
 			var picked: bool = int(o.get("picked_at", 0)) > 0
 			var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked else t.first_seconds) / (1.0 + skill_bonus(state, "fruit_speed"))
+			if StaffSkills.working(state, "tree_talker", ["orchard"]):
+				need /= StaffSkills.TREE_SOONER
 			return maxi(1, int(ceil((1.0 - g) * need)))
 		"job":  # (polish-04 #19: any making place of a factory: "<workshop>#<place>")
 			var jobs: Array = _jobs(state, key.get_slice("#", 0))
@@ -2962,6 +2979,8 @@ static func fruit_progress(state: GameState, plot: String) -> float:
 	var picked: int = int(o.get("picked_at", 0))
 	var start: int = picked if picked > 0 else int(o.planted_at)
 	var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked > 0 else t.first_seconds) / (1.0 + skill_bonus(state, "fruit_speed"))
+	if StaffSkills.working(state, "tree_talker", ["orchard"]):  # (D501: Kazu talks to the trees)
+		need /= StaffSkills.TREE_SOONER
 	return clampf(float(state.now() - start) / maxf(need, 1.0), 0.0, 1.0)
 
 
@@ -3253,6 +3272,8 @@ func _gather(r: BackendRequest) -> BackendResult:
 	var n: int = 2 + (hash(spot + str(game.now() / 60)) % 2)  # (2 or 3: the rules decide, never the client)
 	if FOREST_FINDS.has(material):
 		n = int(FOREST_FINDS[material])
+	if StaffSkills.of(game, String(r.payload.get("by", ""))) == "gentle_giant":  # (D501: Iwao, one more)
+		n += 1
 	if not has_room(n):
 		return _no(&"storehouse_full")
 	game.add_item(StringName(material), n)

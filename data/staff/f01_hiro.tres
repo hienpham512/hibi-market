@@ -10,6 +10,7 @@ role = 1
 fixed_job = ""
 favourite = "fields"
 hire_cost = 1000
+special = "double_plots"
 wage = 30
 unlock_level = 6
 description = "Hard-working young man who sings while hoeing."

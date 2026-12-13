@@ -1,0 +1,79 @@
+extends "res://tests/test_case.gd"
+## D501: the sellers' and farm helpers' special skills, in the rules.
+
+var clock: FixedUtcClock
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.level = 30
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func _teardown() -> void:
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func _item_of(store_family: String) -> ItemData:
+	for it: ItemData in game.items.values():
+		if String(it.store) == store_family:
+			return it
+	return null
+
+
+func _sale_at(store: String, item: ItemData) -> int:
+	game.stock[store] = {String(item.id): 1}
+	return int(backend.submit(BackendRequest.new(&"sell", {"store": store, "item": String(item.id)})).data.get("paid", 0))
+
+
+func test_counts_twice_and_sweet_tooth() -> void:
+	_setup()
+	var item: ItemData = _item_of("sweets")
+	assert_true(item != null, "a sweet")
+	var plain: int = _sale_at("sweets_stall", item)
+	game.staff["s12_ishida"] = {"job": "store:sweets_stall", "level": 1, "xp": 0, "hired": clock.time}
+	var counted: int = _sale_at("sweets_stall", item)
+	assert_true(counted > plain or plain < 10, "Ishida: 10%% more coins (%d → %d)" % [plain, counted])
+	game.staff.erase("s12_ishida")
+	game.staff["s02_momo"] = {"job": "store:sweets_stall", "level": 1, "xp": 0, "hired": clock.time}
+	var sweet: int = _sale_at("sweets_stall", item)
+	assert_true(sweet > plain or plain < 10, "Momo: sweets 10%% dearer (%d → %d)" % [plain, sweet])
+	_teardown()
+
+
+func test_gentle_giant_gathers_one_more() -> void:
+	_setup()
+	game.staff["f06_iwao"] = {"job": "gather", "level": 1, "xp": 0, "hired": clock.time}
+	var plain: BackendResult = backend.submit(BackendRequest.new(&"gather", {"spot": "gather:0", "material": "wood"}))
+	clock.time += 100000
+	var big: BackendResult = backend.submit(BackendRequest.new(&"gather", {"spot": "gather:1", "material": "wood", "by": "f06_iwao"}))
+	assert_true(plain.accepted and big.accepted, "both gathered")
+	assert_true(int(big.data.count) >= 3, "Iwao: one more (2-3 plus 1)")
+	_teardown()
+
+
+func test_tree_talker_brings_fruit_sooner() -> void:
+	_setup()
+	var t: TreeData = game.tree_types.values()[0]
+	game.orchard["orchard:0"] = {"tree": String(t.id), "planted_at": clock.time - 60, "picked_at": 0}
+	var before: float = MarketRules.fruit_progress(game, "orchard:0")
+	game.staff["f03_kazu"] = {"job": "orchard", "level": 1, "xp": 0, "hired": clock.time}
+	assert_true(MarketRules.fruit_progress(game, "orchard:0") > before, "Kazu: the tree further on")
+	_teardown()
+
+
+func test_every_seller_and_helper_has_a_skill() -> void:
+	_setup()
+	for d: StaffData in game.staff_types.values():
+		if d.role != StaffData.Role.TSUKUMOGAMI:
+			assert_true(StaffSkills.SKILLS.has(d.special), "%s has a skill" % d.id)
+	_teardown()

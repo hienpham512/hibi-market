@@ -327,11 +327,16 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 
 ## Where a customer goes first: in the game, one of the three stores most of the time when it has goods on its
 ## shelves (that is where the player's goods sell); otherwise any business in town.
+## D501: the longest line at a place: one more with Masa's booming voice.
+func max_queue(store: String) -> int:
+	return MAX_QUEUE + (1 if StaffSkills.at_store(market.game, store, "booming_voice") else 0)
+
+
 func _choose_store() -> BuildingSlot:
 	var layout: PlaceLayout = market.layout
 	if market.game != null and rng.randf() < 0.85:  # (most come to buy the player's goods: D102)
 		var stocked: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool:
-			return b.in_menu and market.game.stock_total(b.id) > 0 and line_length(String(b.id)) < MAX_QUEUE)
+			return b.in_menu and market.game.stock_total(b.id) > 0 and line_length(String(b.id)) < max_queue(String(b.id)))
 		if not stocked.is_empty():  # (D221: the places holding what the weather calls for draw three times the people)
 			var wanted: Array[String] = Demand.wanted(market.game.now())
 			var weights: Array[float] = []
@@ -339,6 +344,9 @@ func _choose_store() -> BuildingSlot:
 			for b: BuildingSlot in stocked:
 				var shelf: Dictionary = market.game.stock.get(String(b.id), {})
 				var w: float = 3.0 if shelf.keys().any(func(k: Variant) -> bool: return wanted.has(String(k))) else 1.0
+				for skill: String in ["crowd_puller", "booming_voice"]:  # (D501: Ryo and Masa draw more people)
+					if StaffSkills.at_store(market.game, String(b.id), skill):
+						w *= StaffSkills.CROWD_DRAW
 				weights.append(w)
 				total += w
 			var roll: float = rng.randf() * total
@@ -792,7 +800,8 @@ func sale_time(store: String) -> float:
 	var levels: float = 0.0
 	for who: String in sellers:
 		levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
-	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels) / (1.0 + MarketRules.skill_bonus(market.game, "serve_speed"))
+	var quick: float = StaffSkills.QUICK_SERVE if StaffSkills.at_store(market.game, store, "quick_hands") else 1.0  # (D501: Benji)
+	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels) / (1.0 + MarketRules.skill_bonus(market.game, "serve_speed")) / quick
 
 
 const SELLER_SPEED: float = 0.8
@@ -893,7 +902,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 	if step.has("queue"):
 		var slot: BuildingSlot = step.queue
 		var line: Array = queues.get(String(slot.id), [])
-		if line.size() >= MAX_QUEUE or market.game == null or market.game.stock_total(slot.id) <= 0:
+		if line.size() >= max_queue(String(slot.id)) or market.game == null or market.game.stock_total(slot.id) <= 0:
 			v.step = int(v.step) + 1  # (too long a line, or nothing left: they walk on)
 			_start_step(c, v)
 			return
@@ -907,6 +916,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		v["patience"] = (rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier \
 			+ SEAT_PATIENCE * float(StallKitchen.seats(market.game, String(slot.id)))) \
 			* weather_patience(v, slot) \
+			* (StaffSkills.CALM_PATIENCE if StaffSkills.at_store(market.game, String(slot.id), "calm") else 1.0) \
 			* (1.0 + MarketRules.skill_bonus(market.game, "patience"))  # (item 13: seats; #39: weather; polish-03 #24: Market skills)
 		v["joined"] = Time.get_ticks_msec() / 1000.0
 		v["ready"] = false

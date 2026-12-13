@@ -21,3 +21,5 @@ enum Role { SELLER, HELPER, TSUKUMOGAMI }
 ## D500 (the owner: "a dearer helper should be better, and say so on its card and in its details"): the level a newly
 ## hired one starts at (each level 15% faster: MarketRules.staff_speed); dearer sellers and farm helpers start higher.
 @export var start_level: int = 1
+## D501: its special skill (StaffSkills.SKILLS; "" none).
+@export var special: String = ""

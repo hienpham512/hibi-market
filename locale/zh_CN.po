@@ -264,11 +264,23 @@ msgstr "（钱不够）"
 msgid ", "
 msgstr "、"
 
+msgid "1 in 5 buyers takes one more"
+msgstr "每5位顾客有1位多买一件"
+
+msgid "10% more coins on each sale"
+msgstr "每次售卖多得10%金币"
+
 msgid "10% more from each thing gathered a rank."
 msgstr "每级采集所得多10%。"
 
 msgid "2% more XP from everything a rank."
 msgstr "每级所有经验多2%。"
+
+msgid "20% more customers come"
+msgstr "顾客多来20%"
+
+msgid "20% more customers, one more in line"
+msgstr "顾客多20%，队伍可多排1人"
 
 msgid "20% more from each thing gathered."
 msgstr "采集所得多20%。"
@@ -609,6 +621,9 @@ msgstr "动物提早10%就绪。"
 msgid "Animals are ready 15% sooner."
 msgstr "动物提早15%就绪。"
 
+msgid "Animals are ready 20% sooner"
+msgstr "动物提前20%准备好"
+
 msgid "Animals are ready 5% sooner a rank."
 msgstr "每级动物提早5%就绪。"
 
@@ -860,6 +875,9 @@ msgstr "图鉴"
 
 msgid "Bookshelf"
 msgstr "书架"
+
+msgid "Booming voice"
+msgstr "大嗓门"
 
 msgid "Booming voice, best fish on the river."
 msgstr "嗓门洪亮，河边最好的鱼。"
@@ -1371,6 +1389,9 @@ msgstr "街角小屋"
 msgid "Counters"
 msgstr "柜台"
 
+msgid "Counts twice"
+msgstr "算两遍"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "有顶的休息处（凉亭）能让其他顾客多等一会。"
 
@@ -1430,6 +1451,9 @@ msgstr "生长中的作物"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "每级作物售价高2%。"
+
+msgid "Crowd puller"
+msgstr "招客高手"
 
 msgid "Cucumbers"
 msgstr "黄瓜"
@@ -1694,6 +1718,9 @@ msgstr "每个小镇等级都会开放新的作物、配方、建筑和装饰。
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼和蚬，海里有海苔和鲷鱼。河流还会开放市场的码头和灯笼船摊，大海会开放港口的土地。"
+
+msgid "Early riser"
+msgstr "早起"
 
 msgid "Earned today"
 msgstr "今日收入"
@@ -2210,6 +2237,12 @@ msgstr "正在收集货物…"
 
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "在边缘采集木头、竹子和石头。"
+
+msgid "Generous"
+msgstr "大方"
+
+msgid "Gentle giant"
+msgstr "温柔巨人"
 
 msgid "Gentle hands"
 msgstr "温柔的手"
@@ -3492,6 +3525,9 @@ msgstr "名字"
 msgid "Name your market and farm"
 msgstr "为你的市集和农场取名"
 
+msgid "Names every animal"
+msgstr "给每只动物起名"
+
 msgid "Nana"
 msgstr "奈奈"
 
@@ -3894,6 +3930,12 @@ msgstr "开"
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上的灯笼。"
 
+msgid "One more from each gathering"
+msgstr "每次采集多1个"
+
+msgid "One more rice from each paddy"
+msgstr "每块稻田多1份米"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "一个名字两处用：市集大门和农场招牌。"
 
@@ -4079,6 +4121,9 @@ msgstr "桃子"
 
 msgid "Pendulum clock"
 msgstr "挂钟"
+
+msgid "Perfect rows"
+msgstr "整齐的田垄"
 
 msgid "Persimmon tree"
 msgstr "柿子树"
@@ -4407,6 +4452,9 @@ msgstr "重做 (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "减少动态效果"
 
+msgid "Refills before a good runs low"
+msgstr "货物变少前就补货"
+
 msgid "Regular"
 msgstr "常客"
 
@@ -4731,6 +4779,9 @@ msgstr "羚羊"
 msgid "Serve the next"
 msgstr "招待下一位"
 
+msgid "Serves 20% faster"
+msgstr "接待快20%"
+
 msgid "Service"
 msgstr "服务"
 
@@ -4856,6 +4907,9 @@ msgstr "梅花鹿"
 
 msgid "Silk cloth"
 msgstr "丝绸"
+
+msgid "Sings while hoeing"
+msgstr "边锄边唱"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "七页共六十个成就，每个都显示进度。\n每达成一个都会获得经验和心付。"
@@ -5178,11 +5232,17 @@ msgstr "红豆沙"
 msgid "Sweet potato"
 msgstr "红薯"
 
+msgid "Sweet tooth"
+msgstr "爱吃甜"
+
 msgid "Sweets"
 msgstr "甜点"
 
 msgid "Sweets kitchen"
 msgstr "点心坊"
+
+msgid "Sweets sell for 10% more"
+msgstr "甜点售价高10%"
 
 msgid "Sweets stall"
 msgstr "甜点摊"
@@ -5222,6 +5282,9 @@ msgstr "章鱼烧"
 
 msgid "Takoyaki stall"
 msgstr "章鱼烧摊"
+
+msgid "Talks to trees"
+msgstr "和树说话"
 
 msgid "Tama"
 msgstr "珠"
@@ -5450,6 +5513,9 @@ msgstr "最近几天"
 
 msgid "The last seven markets"
 msgstr "最近七次市集"
+
+msgid "The line waits 30% longer"
+msgstr "队伍多等30%"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
@@ -5805,6 +5871,9 @@ msgstr "树木灌木结果更快"
 msgid "Trees and plants"
 msgstr "树木与植物"
 
+msgid "Trees bear 20% sooner"
+msgstr "树提前20%结果"
+
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "树木不能收起。用清理工具（工具店）清除可退回半价。"
 
@@ -6141,6 +6210,9 @@ msgstr "羊毛"
 msgid "Woollen cloth"
 msgstr "羊毛布"
 
+msgid "Works two plots each trip"
+msgstr "每趟照料两块田"
+
 msgid "Workshop levels (preview)"
 msgstr "工坊等级（预览）"
 
@@ -6443,6 +6515,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★ %s: %s"
+msgstr "★ %s：%s"
 
 msgid "ひびの市"
 msgstr "ひびの市"

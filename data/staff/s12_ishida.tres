@@ -10,6 +10,7 @@ role = 0
 fixed_job = ""
 favourite = "tofu"
 hire_cost = 1200
+special = "counts_twice"
 start_level = 4
 wage = 35
 unlock_level = 8

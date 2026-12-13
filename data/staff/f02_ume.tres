@@ -10,6 +10,7 @@ role = 1
 fixed_job = ""
 favourite = "fields"
 hire_cost = 1000
+special = "perfect_rows"
 wage = 30
 unlock_level = 6
 description = "Steady and patient, plants rice in perfect rows."

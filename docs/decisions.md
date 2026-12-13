@@ -6417,3 +6417,18 @@ seller or farm helper type now starts at a level by its price's rank in its role
 its own job). Hire cards show a gold "LvN" tag and "Starts at LvN · X% faster"; the details card a "Starts at" line.
 Those already hired keep their level. tools/data/staff_data.py writes start_level by the same rule. Test
 test_staff_start_level.gd. Shot win_staff_hire.png.
+
+## D501 — Each seller and farm helper has a special skill (13 Dec 2026)
+The owner: "they should also have different special skills"; chose the list. StaffData.special, StaffSkills
+(src/features/staff/staff_skills.gd). A seller's works at the place they run; a farm helper's while working their job
+or on what they do themselves:
+- Okane-san Generous (1 in 5 buyers takes one more); Momo Sweet tooth (sweets 10% dearer); Shizu Calm (the line waits
+  30% longer); Jiro Early riser (refills with 2 left, not 1); Ryo Crowd puller (20% more customers choose the place);
+  Masa Booming voice (20% more customers, one more in line); Benji Quick hands (serves 20% faster); Ishida Counts twice
+  (10% more coins a sale).
+- Hiro Sings while hoeing (two plots a trip); Ume Perfect rows (one more rice from each paddy she harvests); Kazu Talks
+  to trees (trees bear 20% sooner while he keeps the orchard); Nana Names every animal (animals ready 20% sooner while
+  she keeps them); Iwao Gentle giant (one more from each of his gatherings).
+- Tsukumogami: their own job is their skill.
+Shown on the hire cards (★ name), in the details (★ name: what it does) and on the Hired list. tools/data/staff_data.py
+writes `special`. Test test_staff_skills.gd (428 pass).

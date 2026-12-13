@@ -10,6 +10,7 @@ role = 0
 fixed_job = ""
 favourite = "sweets"
 hire_cost = 1050
+special = "crowd_puller"
 start_level = 3
 wage = 32
 unlock_level = 7

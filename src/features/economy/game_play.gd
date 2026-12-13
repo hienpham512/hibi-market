@@ -993,7 +993,7 @@ func _helpers_restock() -> void:
 				continue  # (D453, the owner 13 Dec: "the seller keeps the list the player put": nothing off it, ever)
 			if not planned.is_empty() and int(planned.get(id, 0)) <= int(shelf.get(id, 0)):
 				continue  # (sellers restock only what the setup card asks for, up to its quantity: D111)
-			if int(shelf.get(id, 0)) > RESTOCK_AT:
+			if int(shelf.get(id, 0)) > RESTOCK_AT + (1 if StaffSkills.at_store(game, key, "early_riser") else 0):  # (D501: Jiro)
 				continue  # (D453: not every time one sells; D480: when the last one is left, before it is gone)
 			var before: int = int(shelf.get(id, 0))
 			var r: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": key, "item": id,
@@ -6555,6 +6555,8 @@ func _helpers_round() -> void:
 		if not (farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather"):
 			continue
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
+		if job == "fields" and StaffSkills.of(game, String(who)) == "double_plots":  # (D501: Hiro works two plots a trip)
+			times += 1
 		if job in MarketRules.HELPER_JOBS and MarketRules.role_count(game, job) > 1 and _helpers_round_n % 4 < MarketRules.role_count(game, job) - 1:
 			times += 1
 		if not _helper_busy.has(String(who)):  # (#29: each helper on their own: walking takes its time)
@@ -7293,6 +7295,10 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 		var hc: Button = w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
 			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who), Color("ffd27a"), func() -> void: open_staff_type_info(d))
 		BuildShop.what_line(hc, tr("Starts at") + " " + _start_words(d))  # (D500: what the price buys: the level they start at, its speed)
+		var sk: Array = StaffSkills.words(d.special)  # (D501: their special skill, above it)
+		if not String(sk[0]).is_empty():
+			BuildShop.what_line(hc, "★ " + String(sk[0]))
+			hc.tooltip_text = "%s\n★ %s: %s" % [tr(d.display_name), sk[0], sk[1]]
 		if d.start_level > 1:
 			BuildShop.tag(hc, "Lv%d" % d.start_level, Color("d8902e"))
 	var n: int = _hired_of(role).size()
@@ -7348,6 +7354,13 @@ func _staff_row(who: String) -> Control:
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(150, 0)
 	col.add_child(desc)
+	var sk: Array = StaffSkills.words(d.special)  # (D501: their special skill)
+	if not String(sk[0]).is_empty():
+		var skl: Label = UiStyle.label("★ %s: %s" % [sk[0], sk[1]], 8, Color("ffd27a"))
+		skl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		skl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		skl.custom_minimum_size = Vector2(150, 0)
+		col.add_child(skl)
 	row.add_child(col)
 	if d.fixed_job.is_empty():
 		var pick := OptionButton.new()
@@ -11336,6 +11349,9 @@ func open_staff_type_info(d: StaffData) -> void:
 	lines.append(["person", tr(String(STAFF_TABS[int(d.role)][1])), _job_name(d.fixed_job) if not d.fixed_job.is_empty() else ""])
 	lines.append(["coin", tr("Hire for"), Money.t("%d銭") % d.hire_cost])
 	lines.append(["star", tr("Starts at"), _start_words(d)])  # (D500: a dearer one starts higher)
+	var sk: Array = StaffSkills.words(d.special)  # (D501: their special skill)
+	if not String(sk[0]).is_empty():
+		lines.append(["star", "★ " + String(sk[0]), String(sk[1])])
 	lines.append(["clock", tr("Wage"), Money.t(tr("%d銭 a day")) % d.wage])
 	lines.append(["star", tr("Opens at"), tr("Level %d") % d.unlock_level])
 	var card := InfoCard.new()

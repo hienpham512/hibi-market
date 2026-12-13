@@ -264,11 +264,23 @@ msgstr "(monete insufficienti)"
 msgid ", "
 msgstr ", "
 
+msgid "1 in 5 buyers takes one more"
+msgstr "1 cliente su 5 ne prende uno in più"
+
+msgid "10% more coins on each sale"
+msgstr "10% di monete in più a ogni vendita"
+
 msgid "10% more from each thing gathered a rank."
 msgstr "10% in più da ogni raccolta per grado."
 
 msgid "2% more XP from everything a rank."
 msgstr "2% di PE in più da tutto per grado."
+
+msgid "20% more customers come"
+msgstr "Arriva il 20% di clienti in più"
+
+msgid "20% more customers, one more in line"
+msgstr "20% di clienti in più, uno in più in fila"
 
 msgid "20% more from each thing gathered."
 msgstr "20% in più da ogni raccolta."
@@ -609,6 +621,9 @@ msgstr "Gli animali sono pronti il 10% prima."
 msgid "Animals are ready 15% sooner."
 msgstr "Gli animali sono pronti il 15% prima."
 
+msgid "Animals are ready 20% sooner"
+msgstr "Gli animali sono pronti il 20% prima"
+
 msgid "Animals are ready 5% sooner a rank."
 msgstr "Gli animali sono pronti il 5% prima per grado."
 
@@ -860,6 +875,9 @@ msgstr "Libri"
 
 msgid "Bookshelf"
 msgstr "Libreria"
+
+msgid "Booming voice"
+msgstr "Voce tonante"
 
 msgid "Booming voice, best fish on the river."
 msgstr "Voce tonante, il pesce migliore del fiume."
@@ -1371,6 +1389,9 @@ msgstr "Casa d'angolo"
 msgid "Counters"
 msgstr "Banconi"
 
+msgid "Counts twice"
+msgstr "Conta due volte"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "Luoghi di riposo coperti (un padiglione) fanno aspettare gli altri più a lungo."
 
@@ -1430,6 +1451,9 @@ msgstr "Colture in crescita"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "I raccolti si vendono il 2% in più per grado."
+
+msgid "Crowd puller"
+msgstr "Richiama folla"
 
 msgid "Cucumbers"
 msgstr "Cetrioli"
@@ -1694,6 +1718,9 @@ msgstr "Ogni livello della città apre nuovi raccolti, ricette, edifici e decora
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Ogni acqua aperta permette allo stagno di allevare i suoi pesci: il lago carpe e vongole shijimi, il mare nori e orata. Il fiume apre anche i pontili del mercato e la bancarella sulla barca delle lanterne, il mare il terreno del porto."
+
+msgid "Early riser"
+msgstr "Mattiniero"
 
 msgid "Earned today"
 msgstr "Guadagnato oggi"
@@ -2210,6 +2237,12 @@ msgstr "Raccolta delle merci…"
 
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Raccoglie legno, bambù e pietra ai bordi."
+
+msgid "Generous"
+msgstr "Generosa"
+
+msgid "Gentle giant"
+msgstr "Gigante gentile"
 
 msgid "Gentle hands"
 msgstr "Mani gentili"
@@ -3492,6 +3525,9 @@ msgstr "Nome"
 msgid "Name your market and farm"
 msgstr "Dai un nome al mercato e alla fattoria"
 
+msgid "Names every animal"
+msgstr "Dà un nome a ogni animale"
+
 msgid "Nana"
 msgstr "Nana"
 
@@ -3894,6 +3930,12 @@ msgstr "Sì"
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "La notte di luna piena ti legge la poesia. Parla delle tue lanterne sull'acqua."
 
+msgid "One more from each gathering"
+msgstr "Uno in più a ogni raccolta"
+
+msgid "One more rice from each paddy"
+msgstr "Un riso in più per risaia"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Un nome per entrambi: sulla porta del mercato e sull'insegna della fattoria."
 
@@ -4079,6 +4121,9 @@ msgstr "Pesche"
 
 msgid "Pendulum clock"
 msgstr "Orologio a pendolo"
+
+msgid "Perfect rows"
+msgstr "Filari perfetti"
 
 msgid "Persimmon tree"
 msgstr "Albero di cachi"
@@ -4407,6 +4452,9 @@ msgstr "Ripeti (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "Riduci il movimento"
 
+msgid "Refills before a good runs low"
+msgstr "Rifornisce prima che finisca"
+
 msgid "Regular"
 msgstr "Abituale"
 
@@ -4731,6 +4779,9 @@ msgstr "Serow"
 msgid "Serve the next"
 msgstr "Servi il prossimo"
 
+msgid "Serves 20% faster"
+msgstr "Serve il 20% più in fretta"
+
 msgid "Service"
 msgstr "Servizio"
 
@@ -4856,6 +4907,9 @@ msgstr "Cervo sika"
 
 msgid "Silk cloth"
 msgstr "Stoffa di seta"
+
+msgid "Sings while hoeing"
+msgstr "Canta mentre zappa"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sessanta obiettivi su sette pagine, ognuno con i suoi progressi.\nOgnuno ottenuto dà esperienza e kokorozuke."
@@ -5178,11 +5232,17 @@ msgstr "Pasta di fagioli dolci"
 msgid "Sweet potato"
 msgstr "Patata dolce"
 
+msgid "Sweet tooth"
+msgstr "Golosa"
+
 msgid "Sweets"
 msgstr "Dolci"
 
 msgid "Sweets kitchen"
 msgstr "Cucina dei dolci"
+
+msgid "Sweets sell for 10% more"
+msgstr "I dolci si vendono il 10% in più"
 
 msgid "Sweets stall"
 msgstr "Bancarella di dolci"
@@ -5222,6 +5282,9 @@ msgstr "Takoyaki"
 
 msgid "Takoyaki stall"
 msgstr "Bancarella di takoyaki"
+
+msgid "Talks to trees"
+msgstr "Parla con gli alberi"
 
 msgid "Tama"
 msgstr "Tama"
@@ -5450,6 +5513,9 @@ msgstr "Gli ultimi giorni"
 
 msgid "The last seven markets"
 msgstr "Gli ultimi sette mercati"
+
+msgid "The line waits 30% longer"
+msgstr "La fila aspetta il 30% in più"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Il mercato è chiuso: gli ordini in attesa vengono lasciati (torneranno)."
@@ -5805,6 +5871,9 @@ msgstr "Alberi e arbusti più rapidi"
 msgid "Trees and plants"
 msgstr "Alberi e piante"
 
+msgid "Trees bear 20% sooner"
+msgstr "Gli alberi fruttano il 20% prima"
+
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Gli alberi non si ripongono. Togline uno con l'attrezzo per pulire (negozio di attrezzi) e riavrai metà del prezzo."
 
@@ -6141,6 +6210,9 @@ msgstr "Lana"
 msgid "Woollen cloth"
 msgstr "Panno di lana"
 
+msgid "Works two plots each trip"
+msgstr "Due appezzamenti a ogni giro"
+
 msgid "Workshop levels (preview)"
 msgstr "Livelli dei laboratori (anteprima)"
 
@@ -6443,6 +6515,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★ %s: %s"
+msgstr "★ %s: %s"
 
 msgid "ひびの市"
 msgstr "ひびの市"

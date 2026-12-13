@@ -264,11 +264,23 @@ msgstr "(돈이 부족해요)"
 msgid ", "
 msgstr ", "
 
+msgid "1 in 5 buyers takes one more"
+msgstr "5명 중 1명이 하나 더 사요"
+
+msgid "10% more coins on each sale"
+msgstr "판매마다 코인 10% 더"
+
 msgid "10% more from each thing gathered a rank."
 msgstr "랭크마다 채집물이 10% 늘어나요."
 
 msgid "2% more XP from everything a rank."
 msgstr "랭크마다 모든 경험치가 2% 늘어나요."
+
+msgid "20% more customers come"
+msgstr "손님이 20% 더 와요"
+
+msgid "20% more customers, one more in line"
+msgstr "손님 20% 증가, 줄 1명 더"
 
 msgid "20% more from each thing gathered."
 msgstr "채집물이 20% 늘어나요."
@@ -609,6 +621,9 @@ msgstr "동물이 10% 더 빨리 준비돼요."
 msgid "Animals are ready 15% sooner."
 msgstr "동물이 15% 더 빨리 준비돼요."
 
+msgid "Animals are ready 20% sooner"
+msgstr "동물이 20% 빨리 준비돼요"
+
 msgid "Animals are ready 5% sooner a rank."
 msgstr "랭크마다 동물이 5% 더 빨리 준비돼요."
 
@@ -860,6 +875,9 @@ msgstr "도감"
 
 msgid "Bookshelf"
 msgstr "책장"
+
+msgid "Booming voice"
+msgstr "우렁찬 목소리"
 
 msgid "Booming voice, best fish on the river."
 msgstr "우렁찬 목소리, 강에서 제일 좋은 생선."
@@ -1371,6 +1389,9 @@ msgstr "모퉁이 집"
 msgid "Counters"
 msgstr "카운터"
 
+msgid "Counts twice"
+msgstr "두 번 세기"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "지붕 있는 쉼터(정자)가 있으면 다른 손님도 더 오래 기다려요."
 
@@ -1430,6 +1451,9 @@ msgstr "자라는 작물"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "랭크마다 작물이 2% 더 비싸게 팔려요."
+
+msgid "Crowd puller"
+msgstr "손님 끌기"
 
 msgid "Cucumbers"
 msgstr "오이"
@@ -1694,6 +1718,9 @@ msgstr "마을 레벨마다 새 작물, 레시피, 건물, 장식이 열려요.\
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있어요. 호수는 잉어와 재첩, 바다는 김과 도미. 강은 시장의 부두와 등롱 배 노점도, 바다는 항구의 땅도 열어요."
+
+msgid "Early riser"
+msgstr "일찍 일어나기"
 
 msgid "Earned today"
 msgstr "오늘 번 돈"
@@ -2210,6 +2237,12 @@ msgstr "물건을 모으는 중…"
 
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "가장자리에서 나무·대나무·돌을 모아요."
+
+msgid "Generous"
+msgstr "인심 좋음"
+
+msgid "Gentle giant"
+msgstr "온화한 거인"
 
 msgid "Gentle hands"
 msgstr "다정한 손"
@@ -3492,6 +3525,9 @@ msgstr "이름"
 msgid "Name your market and farm"
 msgstr "시장과 농장의 이름을 지어요"
 
+msgid "Names every animal"
+msgstr "동물마다 이름 짓기"
+
 msgid "Nana"
 msgstr "나나"
 
@@ -3894,6 +3930,12 @@ msgstr "켬"
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신의 등불에 관한 시예요."
 
+msgid "One more from each gathering"
+msgstr "채집할 때마다 하나 더"
+
+msgid "One more rice from each paddy"
+msgstr "논마다 쌀 하나 더"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
 
@@ -4079,6 +4121,9 @@ msgstr "복숭아"
 
 msgid "Pendulum clock"
 msgstr "괘종시계"
+
+msgid "Perfect rows"
+msgstr "가지런한 이랑"
 
 msgid "Persimmon tree"
 msgstr "감나무"
@@ -4407,6 +4452,9 @@ msgstr "다시 실행 (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "움직임 줄이기"
 
+msgid "Refills before a good runs low"
+msgstr "물건이 줄기 전에 채워요"
+
 msgid "Regular"
 msgstr "단골"
 
@@ -4731,6 +4779,9 @@ msgstr "산양"
 msgid "Serve the next"
 msgstr "다음 손님 응대"
 
+msgid "Serves 20% faster"
+msgstr "20% 빨리 응대"
+
 msgid "Service"
 msgstr "서비스"
 
@@ -4856,6 +4907,9 @@ msgstr "꽃사슴"
 
 msgid "Silk cloth"
 msgstr "비단"
+
+msgid "Sings while hoeing"
+msgstr "노래하며 밭갈기"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7쪽에 걸친 60개의 업적, 각각 진행도가 보여요.\n하나를 달성할 때마다 경험치와 고코로즈케를 받아요."
@@ -5178,11 +5232,17 @@ msgstr "팥앙금"
 msgid "Sweet potato"
 msgstr "고구마"
 
+msgid "Sweet tooth"
+msgstr "단것 좋아"
+
 msgid "Sweets"
 msgstr "단것"
 
 msgid "Sweets kitchen"
 msgstr "과자 공방"
+
+msgid "Sweets sell for 10% more"
+msgstr "단것이 10% 비싸게 팔려요"
 
 msgid "Sweets stall"
 msgstr "과자 노점"
@@ -5222,6 +5282,9 @@ msgstr "타코야키"
 
 msgid "Takoyaki stall"
 msgstr "타코야키 노점"
+
+msgid "Talks to trees"
+msgstr "나무와 이야기"
 
 msgid "Tama"
 msgstr "타마"
@@ -5450,6 +5513,9 @@ msgstr "지난 며칠"
 
 msgid "The last seven markets"
 msgstr "최근 일곱 번의 장"
+
+msgid "The line waits 30% longer"
+msgstr "줄이 30% 더 기다려요"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "장이 끝났어요. 기다리던 주문은 취소돼요(다시 올 거예요)."
@@ -5805,6 +5871,9 @@ msgstr "나무·덤불 결실 가속"
 msgid "Trees and plants"
 msgstr "나무와 식물"
 
+msgid "Trees bear 20% sooner"
+msgstr "나무가 20% 빨리 열매"
+
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "나무는 보관할 수 없어요. 청소 도구(도구점)로 치우면 반값을 돌려받아요."
 
@@ -6141,6 +6210,9 @@ msgstr "양털"
 msgid "Woollen cloth"
 msgstr "모직 천"
 
+msgid "Works two plots each trip"
+msgstr "한 번에 밭 두 곳"
+
 msgid "Workshop levels (preview)"
 msgstr "공방 레벨 (미리보기)"
 
@@ -6443,6 +6515,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★ %s: %s"
+msgstr "★ %s: %s"
 
 msgid "ひびの市"
 msgstr "ひびの市"

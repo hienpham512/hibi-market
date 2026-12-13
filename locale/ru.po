@@ -264,11 +264,23 @@ msgstr "(не хватает монет)"
 msgid ", "
 msgstr ", "
 
+msgid "1 in 5 buyers takes one more"
+msgstr "1 из 5 покупателей берёт ещё один"
+
+msgid "10% more coins on each sale"
+msgstr "На 10% больше монет за каждую продажу"
+
 msgid "10% more from each thing gathered a rank."
 msgstr "На 10% больше с каждой находки за ранг."
 
 msgid "2% more XP from everything a rank."
 msgstr "На 2% больше опыта за всё за ранг."
+
+msgid "20% more customers come"
+msgstr "Покупателей на 20% больше"
+
+msgid "20% more customers, one more in line"
+msgstr "На 20% больше покупателей, очередь на одного длиннее"
 
 msgid "20% more from each thing gathered."
 msgstr "На 20% больше с каждой находки."
@@ -609,6 +621,9 @@ msgstr "Животные готовы на 10% раньше."
 msgid "Animals are ready 15% sooner."
 msgstr "Животные готовы на 15% раньше."
 
+msgid "Animals are ready 20% sooner"
+msgstr "Животные готовы на 20% раньше"
+
 msgid "Animals are ready 5% sooner a rank."
 msgstr "Животные готовы на 5% раньше за ранг."
 
@@ -860,6 +875,9 @@ msgstr "Книги"
 
 msgid "Bookshelf"
 msgstr "Книжная полка"
+
+msgid "Booming voice"
+msgstr "Громкий голос"
 
 msgid "Booming voice, best fish on the river."
 msgstr "Громкий голос, лучшая рыба на реке."
@@ -1371,6 +1389,9 @@ msgstr "Угловой дом"
 msgid "Counters"
 msgstr "Прилавки"
 
+msgid "Counts twice"
+msgstr "Считает дважды"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "Крытые места отдыха (беседка) удерживают остальных дольше."
 
@@ -1430,6 +1451,9 @@ msgstr "Растущие культуры"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "Урожай продаётся на 2% дороже за ранг."
+
+msgid "Crowd puller"
+msgstr "Зазывала"
 
 msgid "Cucumbers"
 msgstr "Огурцы"
@@ -1694,6 +1718,9 @@ msgstr "Каждый уровень города открывает новые �
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Каждый открытый водоём позволяет пруду разводить его рыбу: озеро — карпов и моллюсков сидзими, море — нори и морского леща. Река также открывает причалы рынка и лавку на лодке с фонарями, море — землю у порта."
+
+msgid "Early riser"
+msgstr "Ранняя пташка"
 
 msgid "Earned today"
 msgstr "Заработано сегодня"
@@ -2210,6 +2237,12 @@ msgstr "Собираем товары…"
 
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Собирает дерево, бамбук и камень на краю."
+
+msgid "Generous"
+msgstr "Щедрая"
+
+msgid "Gentle giant"
+msgstr "Добрый великан"
 
 msgid "Gentle hands"
 msgstr "Нежные руки"
@@ -3492,6 +3525,9 @@ msgstr "Название"
 msgid "Name your market and farm"
 msgstr "Назовите рынок и ферму"
 
+msgid "Names every animal"
+msgstr "Даёт имя каждому животному"
+
 msgid "Nana"
 msgstr "Нана"
 
@@ -3894,6 +3930,12 @@ msgstr "Вкл."
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "В ночь полнолуния он читает вам стихотворение. Оно о ваших фонарях на воде."
 
+msgid "One more from each gathering"
+msgstr "Ещё один с каждого сбора"
+
+msgid "One more rice from each paddy"
+msgstr "Ещё один рис с каждого поля"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Одно имя для обоих: на воротах рынка и вывеске фермы."
 
@@ -4079,6 +4121,9 @@ msgstr "Персики"
 
 msgid "Pendulum clock"
 msgstr "Часы с маятником"
+
+msgid "Perfect rows"
+msgstr "Ровные грядки"
 
 msgid "Persimmon tree"
 msgstr "Хурма"
@@ -4407,6 +4452,9 @@ msgstr "Повторить (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "Меньше движения"
 
+msgid "Refills before a good runs low"
+msgstr "Пополняет, пока товар не кончился"
+
 msgid "Regular"
 msgstr "Завсегдатай"
 
@@ -4731,6 +4779,9 @@ msgstr "Серау"
 msgid "Serve the next"
 msgstr "Обслужить следующего"
 
+msgid "Serves 20% faster"
+msgstr "Обслуживает на 20% быстрее"
+
 msgid "Service"
 msgstr "Услуга"
 
@@ -4856,6 +4907,9 @@ msgstr "Пятнистый олень"
 
 msgid "Silk cloth"
 msgstr "Шёлковая ткань"
+
+msgid "Sings while hoeing"
+msgstr "Поёт за работой"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."
@@ -5178,11 +5232,17 @@ msgstr "Сладкая бобовая паста"
 msgid "Sweet potato"
 msgstr "Батат"
 
+msgid "Sweet tooth"
+msgstr "Сладкоежка"
+
 msgid "Sweets"
 msgstr "Сладости"
 
 msgid "Sweets kitchen"
 msgstr "Кухня сладостей"
+
+msgid "Sweets sell for 10% more"
+msgstr "Сладости продаются на 10% дороже"
 
 msgid "Sweets stall"
 msgstr "Прилавок сладостей"
@@ -5222,6 +5282,9 @@ msgstr "Такояки"
 
 msgid "Takoyaki stall"
 msgstr "Прилавок такояки"
+
+msgid "Talks to trees"
+msgstr "Говорит с деревьями"
 
 msgid "Tama"
 msgstr "Тама"
@@ -5450,6 +5513,9 @@ msgstr "Последние дни"
 
 msgid "The last seven markets"
 msgstr "Последние семь рынков"
+
+msgid "The line waits 30% longer"
+msgstr "Очередь ждёт на 30% дольше"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Рынок закрыт: ожидающие заказы отменены (они придут снова)."
@@ -5805,6 +5871,9 @@ msgstr "Деревья и кусты быстрее"
 msgid "Trees and plants"
 msgstr "Деревья и растения"
 
+msgid "Trees bear 20% sooner"
+msgstr "Деревья плодоносят на 20% раньше"
+
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Деревья нельзя убрать на склад. Расчистите инструментом (лавка инструментов) и получите половину цены."
 
@@ -6141,6 +6210,9 @@ msgstr "Шерсть"
 msgid "Woollen cloth"
 msgstr "Шерстяная ткань"
 
+msgid "Works two plots each trip"
+msgstr "Две грядки за ходку"
+
 msgid "Workshop levels (preview)"
 msgstr "Уровни мастерских (предпросмотр)"
 
@@ -6443,6 +6515,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★ %s: %s"
+msgstr "★ %s: %s"
 
 msgid "ひびの市"
 msgstr "ひびの市"

@@ -10,6 +10,7 @@ role = 0
 fixed_job = ""
 favourite = "sweets"
 hire_cost = 750
+special = "sweet_tooth"
 wage = 25
 unlock_level = 5
 description = "Sweet and round, tastes everything she makes."

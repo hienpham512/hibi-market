@@ -264,11 +264,23 @@ msgstr "（お金が足りません）"
 msgid ", "
 msgstr "、"
 
+msgid "1 in 5 buyers takes one more"
+msgstr "5人に1人がもう1つ買う"
+
+msgid "10% more coins on each sale"
+msgstr "売るたびに10%多くの銭"
+
 msgid "10% more from each thing gathered a rank."
 msgstr "ランクごとに採集物が10%増えます。"
 
 msgid "2% more XP from everything a rank."
 msgstr "ランクごとに経験値が2%増えます。"
+
+msgid "20% more customers come"
+msgstr "客が20%多く来る"
+
+msgid "20% more customers, one more in line"
+msgstr "客が20%増え、行列も1人長く"
 
 msgid "20% more from each thing gathered."
 msgstr "採集物が20%増えます。"
@@ -609,6 +621,9 @@ msgstr "動物が10%早く準備できます。"
 msgid "Animals are ready 15% sooner."
 msgstr "動物が15%早く準備できます。"
 
+msgid "Animals are ready 20% sooner"
+msgstr "動物が20%早く用意できる"
+
 msgid "Animals are ready 5% sooner a rank."
 msgstr "ランクごとに動物が5%早く準備できます。"
 
@@ -860,6 +875,9 @@ msgstr "図鑑"
 
 msgid "Bookshelf"
 msgstr "本棚"
+
+msgid "Booming voice"
+msgstr "大きな声"
 
 msgid "Booming voice, best fish on the river."
 msgstr "大きな声、川一番の魚。"
@@ -1371,6 +1389,9 @@ msgstr "角の家"
 msgid "Counters"
 msgstr "カウンター"
 
+msgid "Counts twice"
+msgstr "二度数える"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "屋根のある休み処（東屋）があれば、ほかのお客さんも長く待ちます。"
 
@@ -1430,6 +1451,9 @@ msgstr "育っている作物"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "ランクごとに作物が2%高く売れます。"
+
+msgid "Crowd puller"
+msgstr "人寄せ上手"
 
 msgid "Cucumbers"
 msgstr "きゅうり"
@@ -1694,6 +1718,9 @@ msgstr "町のレベルが上がるたびに、新しい作物・レシピ・建
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は鯉としじみ、海は海苔と鯛。川は市場の桟橋と提灯舟の屋台も、海は港の土地も開きます。"
+
+msgid "Early riser"
+msgstr "早起き"
 
 msgid "Earned today"
 msgstr "今日の稼ぎ"
@@ -2210,6 +2237,12 @@ msgstr "品物を集めています…"
 
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "はずれで木・竹・石を集めます。"
+
+msgid "Generous"
+msgstr "気前がいい"
+
+msgid "Gentle giant"
+msgstr "やさしい大男"
 
 msgid "Gentle hands"
 msgstr "やさしい手"
@@ -3492,6 +3525,9 @@ msgstr "名前"
 msgid "Name your market and farm"
 msgstr "市と畑に名前をつけよう"
 
+msgid "Names every animal"
+msgstr "動物みんなに名前"
+
 msgid "Nana"
 msgstr "奈々"
 
@@ -3894,6 +3930,12 @@ msgstr "オン"
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "満月の夜、彼はその詩を読んでくれます。水に映るあなたの提灯の詩でした。"
 
+msgid "One more from each gathering"
+msgstr "採集ごとにもう1つ"
+
+msgid "One more rice from each paddy"
+msgstr "田んぼごとに米がもう1つ"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
 
@@ -4079,6 +4121,9 @@ msgstr "桃"
 
 msgid "Pendulum clock"
 msgstr "柱時計"
+
+msgid "Perfect rows"
+msgstr "きれいな畝"
 
 msgid "Persimmon tree"
 msgstr "柿の木"
@@ -4407,6 +4452,9 @@ msgstr "やり直す (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
+msgid "Refills before a good runs low"
+msgstr "品が少なくなる前に補充"
+
 msgid "Regular"
 msgstr "常連"
 
@@ -4731,6 +4779,9 @@ msgstr "カモシカ"
 msgid "Serve the next"
 msgstr "次の人を接客"
 
+msgid "Serves 20% faster"
+msgstr "20%早く接客"
+
 msgid "Service"
 msgstr "サービス"
 
@@ -4856,6 +4907,9 @@ msgstr "ニホンジカ"
 
 msgid "Silk cloth"
 msgstr "絹織物"
+
+msgid "Sings while hoeing"
+msgstr "歌いながら耕す"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"
@@ -5178,11 +5232,17 @@ msgstr "あんこ"
 msgid "Sweet potato"
 msgstr "さつまいも"
 
+msgid "Sweet tooth"
+msgstr "甘いもの好き"
+
 msgid "Sweets"
 msgstr "甘味"
 
 msgid "Sweets kitchen"
 msgstr "菓子工房"
+
+msgid "Sweets sell for 10% more"
+msgstr "甘味が10%高く売れる"
 
 msgid "Sweets stall"
 msgstr "お菓子の屋台"
@@ -5222,6 +5282,9 @@ msgstr "たこ焼き"
 
 msgid "Takoyaki stall"
 msgstr "たこ焼き屋台"
+
+msgid "Talks to trees"
+msgstr "木と話す"
 
 msgid "Tama"
 msgstr "珠"
@@ -5450,6 +5513,9 @@ msgstr "最近の日々"
 
 msgid "The last seven markets"
 msgstr "最近7回の市"
+
+msgid "The line waits 30% longer"
+msgstr "行列が30%長く待つ"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市が終わりました。待っていた注文は取り消しです（また来てくれます）。"
@@ -5805,6 +5871,9 @@ msgstr "木や低木が早く実る"
 msgid "Trees and plants"
 msgstr "木と植物"
 
+msgid "Trees bear 20% sooner"
+msgstr "木が20%早く実る"
+
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "木はしまえません。掃除道具（道具屋）で片付けると半額が戻ります。"
 
@@ -6141,6 +6210,9 @@ msgstr "羊毛"
 msgid "Woollen cloth"
 msgstr "ウールの布"
 
+msgid "Works two plots each trip"
+msgstr "1回で2つの畑を手入れ"
+
 msgid "Workshop levels (preview)"
 msgstr "工房のレベル（プレビュー）"
 
@@ -6443,6 +6515,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★ %s: %s"
+msgstr "★ %s：%s"
 
 msgid "ひびの市"
 msgstr "ひびの市"

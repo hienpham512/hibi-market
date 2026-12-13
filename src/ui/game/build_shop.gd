@@ -152,7 +152,8 @@ static func what_line(card: Control, text: String) -> void:
 			col = c
 	if col == null or col.get_child_count() < 2:
 		return
-	(col.get_child(0) as Control).custom_minimum_size.y = 72.0
+	var pic := col.get_child(0) as Control  # (one line: 72 px; two: 58)
+	pic.custom_minimum_size.y = 58.0 if pic.custom_minimum_size.y <= 72.0 else 72.0
 	var l := Label.new()
 	l.text = text
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

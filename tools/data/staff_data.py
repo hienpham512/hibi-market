@@ -32,6 +32,13 @@ STAFF = [
 ]
 
 
+## D501: each seller's and farm helper's special skill (StaffSkills.SKILLS)
+SPECIAL = {"s01_okane": "generous", "s02_momo": "sweet_tooth", "s03_shizu": "calm", "s04_jiro": "early_riser",
+           "s05_ryo": "crowd_puller", "s06_masa": "booming_voice", "s07_benji": "quick_hands", "s12_ishida": "counts_twice",
+           "f01_hiro": "double_plots", "f02_ume": "perfect_rows", "f03_kazu": "tree_talker", "f04_nana": "animal_friend",
+           "f06_iwao": "gentle_giant"}
+
+
 ## D446 (the owner 13 Dec): hiring costs ×2.5 (the table keeps the first prices).
 def main():
     os.makedirs("data/staff", exist_ok=True)
@@ -61,6 +68,7 @@ fixed_job = "{job}"
 favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 start_level = {start_level(role, hire)}
+special = "{SPECIAL.get(sid, "")}"
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

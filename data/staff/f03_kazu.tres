@@ -10,6 +10,7 @@ role = 1
 fixed_job = ""
 favourite = "orchard"
 hire_cost = 1120
+special = "tree_talker"
 start_level = 2
 wage = 32
 unlock_level = 7

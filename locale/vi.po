@@ -264,11 +264,23 @@ msgstr "(không đủ tiền)"
 msgid ", "
 msgstr ", "
 
+msgid "1 in 5 buyers takes one more"
+msgstr "1 trong 5 khách mua thêm một"
+
+msgid "10% more coins on each sale"
+msgstr "Thêm 10% xu mỗi lần bán"
+
 msgid "10% more from each thing gathered a rank."
 msgstr "Mỗi bậc thu thêm 10% từ mỗi lần hái lượm."
 
 msgid "2% more XP from everything a rank."
 msgstr "Mỗi bậc thêm 2% kinh nghiệm từ mọi việc."
+
+msgid "20% more customers come"
+msgstr "Khách đến nhiều hơn 20%"
+
+msgid "20% more customers, one more in line"
+msgstr "Khách nhiều hơn 20%, hàng chờ thêm một chỗ"
 
 msgid "20% more from each thing gathered."
 msgstr "Thu thêm 20% từ mỗi lần hái lượm."
@@ -609,6 +621,9 @@ msgstr "Vật nuôi sẵn sàng sớm hơn 10%."
 msgid "Animals are ready 15% sooner."
 msgstr "Vật nuôi sẵn sàng sớm hơn 15%."
 
+msgid "Animals are ready 20% sooner"
+msgstr "Vật nuôi sẵn sàng sớm hơn 20%"
+
 msgid "Animals are ready 5% sooner a rank."
 msgstr "Mỗi bậc vật nuôi sẵn sàng sớm hơn 5%."
 
@@ -860,6 +875,9 @@ msgstr "Sổ tay"
 
 msgid "Bookshelf"
 msgstr "Kệ sách"
+
+msgid "Booming voice"
+msgstr "Giọng vang"
 
 msgid "Booming voice, best fish on the river."
 msgstr "Giọng sang sảng, cá ngon nhất bến sông."
@@ -1371,6 +1389,9 @@ msgstr "Nhà góc phố"
 msgid "Counters"
 msgstr "Quầy"
 
+msgid "Counts twice"
+msgstr "Đếm hai lần"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "Chỗ nghỉ có mái (đình nghỉ) giúp những khách khác chờ lâu hơn."
 
@@ -1430,6 +1451,9 @@ msgstr "Cây đang lớn"
 
 msgid "Crops sell for 2% more a rank."
 msgstr "Mỗi bậc nông sản bán đắt hơn 2%."
+
+msgid "Crowd puller"
+msgstr "Hút khách"
 
 msgid "Cucumbers"
 msgstr "Dưa chuột"
@@ -1694,6 +1718,9 @@ msgstr "Mỗi cấp thị trấn mở thêm cây trồng, công thức, công tr
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ có cá chép và nghêu shijimi, biển có rong nori và cá tráp. Sông còn mở bến tàu của chợ và sạp thuyền đèn lồng, biển mở khu đất cảng."
+
+msgid "Early riser"
+msgstr "Dậy sớm"
 
 msgid "Earned today"
 msgstr "Hôm nay kiếm được"
@@ -2210,6 +2237,12 @@ msgstr "Đang gom hàng…"
 
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Nhặt gỗ, tre và đá ở ven trang trại."
+
+msgid "Generous"
+msgstr "Hào phóng"
+
+msgid "Gentle giant"
+msgstr "Người khổng lồ hiền"
 
 msgid "Gentle hands"
 msgstr "Bàn tay dịu dàng"
@@ -3492,6 +3525,9 @@ msgstr "Tên"
 msgid "Name your market and farm"
 msgstr "Đặt tên cho chợ và trang trại"
 
+msgid "Names every animal"
+msgstr "Đặt tên cho mọi con vật"
+
 msgid "Nana"
 msgstr "Nana"
 
@@ -3894,6 +3930,12 @@ msgstr "Bật"
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài thơ về những chiếc đèn lồng của bạn trên mặt nước."
 
+msgid "One more from each gathering"
+msgstr "Thêm một mỗi lần thu nhặt"
+
+msgid "One more rice from each paddy"
+msgstr "Thêm một gạo mỗi ruộng lúa"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Một tên cho cả hai: trên cổng chợ và biển trang trại."
 
@@ -4079,6 +4121,9 @@ msgstr "Quả đào"
 
 msgid "Pendulum clock"
 msgstr "Đồng hồ quả lắc"
+
+msgid "Perfect rows"
+msgstr "Luống thẳng"
 
 msgid "Persimmon tree"
 msgstr "Cây hồng"
@@ -4407,6 +4452,9 @@ msgstr "Làm lại (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "Giảm chuyển động"
 
+msgid "Refills before a good runs low"
+msgstr "Bổ sung trước khi hết hàng"
+
 msgid "Regular"
 msgstr "Khách quen"
 
@@ -4731,6 +4779,9 @@ msgstr "Sơn dương"
 msgid "Serve the next"
 msgstr "Phục vụ người tiếp theo"
 
+msgid "Serves 20% faster"
+msgstr "Phục vụ nhanh hơn 20%"
+
 msgid "Service"
 msgstr "Dịch vụ"
 
@@ -4856,6 +4907,9 @@ msgstr "Hươu sao"
 
 msgid "Silk cloth"
 msgstr "Vải lụa"
+
+msgid "Sings while hoeing"
+msgstr "Vừa cuốc vừa hát"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sáu mươi thành tựu trên bảy trang, mỗi cái đều có tiến độ.\nMỗi thành tựu đạt được cho kinh nghiệm và kokorozuke."
@@ -5178,11 +5232,17 @@ msgstr "Nhân đậu đỏ"
 msgid "Sweet potato"
 msgstr "Khoai lang"
 
+msgid "Sweet tooth"
+msgstr "Hảo ngọt"
+
 msgid "Sweets"
 msgstr "Đồ ngọt"
 
 msgid "Sweets kitchen"
 msgstr "Bếp bánh kẹo"
+
+msgid "Sweets sell for 10% more"
+msgstr "Đồ ngọt bán đắt hơn 10%"
 
 msgid "Sweets stall"
 msgstr "Sạp bánh kẹo"
@@ -5222,6 +5282,9 @@ msgstr "Takoyaki"
 
 msgid "Takoyaki stall"
 msgstr "Sạp takoyaki"
+
+msgid "Talks to trees"
+msgstr "Nói chuyện với cây"
 
 msgid "Tama"
 msgstr "Tama"
@@ -5450,6 +5513,9 @@ msgstr "Những ngày qua"
 
 msgid "The last seven markets"
 msgstr "Bảy phiên chợ gần nhất"
+
+msgid "The line waits 30% longer"
+msgstr "Hàng chờ kiên nhẫn hơn 30%"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Chợ đã đóng: các đơn đang chờ được bỏ (họ sẽ quay lại)."
@@ -5805,6 +5871,9 @@ msgstr "Cây và bụi ra quả nhanh hơn"
 msgid "Trees and plants"
 msgstr "Cây cối"
 
+msgid "Trees bear 20% sooner"
+msgstr "Cây ra quả sớm hơn 20%"
+
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Không cất cây được. Dọn bằng dụng cụ dọn dẹp (tiệm dụng cụ) để nhận lại nửa giá."
 
@@ -6141,6 +6210,9 @@ msgstr "Len cừu"
 msgid "Woollen cloth"
 msgstr "Vải len"
 
+msgid "Works two plots each trip"
+msgstr "Hai ô đất mỗi chuyến"
+
 msgid "Workshop levels (preview)"
 msgstr "Cấp xưởng (xem trước)"
 
@@ -6443,6 +6515,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★ %s: %s"
+msgstr "★ %s: %s"
 
 msgid "ひびの市"
 msgstr "ひびの市"
