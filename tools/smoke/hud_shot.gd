@@ -1,0 +1,28 @@
+extends SceneTree
+## D463: a picture of the HUD on a COPY of the owner's save (user://perf_saves/) after Continue:
+## docs/screenshots/hud_<width>x<height>.png (local only). -- --menu also opens the Menu.
+var frame: int = 0
+var pl
+
+
+func _initialize() -> void:
+	root.get_node("SaveSystem").save_dir = "user://perf_saves/"
+	change_scene_to_file("res://src/features/places/places.tscn")
+
+
+func _process(_delta: float) -> bool:
+	frame += 1
+	pl = current_scene
+	if pl == null or not ("places" in pl) or not pl.loaded:  # (D461: the loading screen first)
+		frame = 0
+		return false
+	if frame == 30 and pl.title != null:
+		pl.title.continue_pressed.emit()
+	if frame == 200 and OS.get_cmdline_user_args().has("--menu"):
+		pl.hud._burger.pressed.emit()
+	if frame == 260:
+		var s: Vector2i = DisplayServer.window_get_size()
+		var suffix: String = "_menu" if OS.get_cmdline_user_args().has("--menu") else ""
+		root.get_texture().get_image().save_png("res://docs/screenshots/hud_%dx%d%s.png" % [s.x, s.y, suffix])
+		return true
+	return false

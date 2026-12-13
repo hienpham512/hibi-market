@@ -6145,3 +6145,19 @@ read from the graphics card once per mesh; the bridges' land redrawn once after 
 screen's wave band drawn once and slid (14 ms → 2.7 ms a frame); the file reading asks at most 6 ms a frame; the bar
 creeps forward during a long step. Measured on the owner's save copy (tools/smoke/loading_hitches.gd): 304 frames
 drawn during the start (was ~26), the worst 0.39 s (was 7 s), the start 15.0 s (was 17.4), Continue 1 ms. 415 pass.
+
+## D463 — The top HUD cards redesigned (13 Dec 2026)
+The owner's screenshot: "these cards are still not looking good and minimized; redesign them, better and
+professional". On a narrow screen D335's wrapping row dropped the day card onto Menu and Chapters (their round buttons
+covered "Day 2 · Night"), the captions hung below the card, the "!" covered the level, the bell's badge left the card.
+Now (src/ui/game/game_hud.gd):
+- Two parts that never cover each other: a left column (the status card; Menu and Chapters; the menu or the chapter's
+  goals, each in turn under the other) and the day card at the top right. When the day card does not fit beside the
+  status card, today's chips first show only their amounts ("×2", "0/30", the words on hover), then the card moves
+  below the status card's line (`_fit_top`).
+- Status card: the star with the level (the skill "!" on its corner, clear of the number), "Town level" and its bar;
+  coins, kokorozuke and atmosphere with thousands grouped the player's way (68,603 · 68.603 · 68 603: `grouped`).
+- Menu and Chapters: one-line buttons with their icon and name side by side, no captions hanging below.
+- Day card: the time large with the part of the day beside it in warm gold; under them the day and the weather; today's
+  extras each a small lit chip; the customers; the bell, its badge inside the card.
+Pictures: docs/screenshots/hud_1600x900.png, hud_1024x768.png, hud_1600x900_menu.png (local). 415 pass, smoke clean.

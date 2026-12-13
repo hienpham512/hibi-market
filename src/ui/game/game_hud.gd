@@ -74,6 +74,14 @@ var _market_key: String = ""
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
 var _corner: HBoxContainer
+## D463: the top's two parts: the left column (status card, Menu and Chapters, the menu or the goals) and the day card.
+const EDGE: float = 12.0
+var _left: VBoxContainer
+var _status_card: UiPanel
+var _day_card: UiPanel
+var _period: Label
+var _day_text: String = ""
+var _weather_text: String = ""
 var _bell: Button
 var _bell_badge: Control
 var _eye: Button
@@ -93,27 +101,27 @@ var _show_again: Button
 
 func _ready() -> void:
 	layer = 15
-	# --- top left: the level badge, the counters
-	# polish-02 #17 (the owner: "together" means one card): the level and the money share one card
-	# polish-02 (the owner: "make them smaller, they can wrap, never overlap"): both top cards in one wrapping row:
-	# the level-and-money card at its left, the day-and-time card pushed to its right; when the screen is too narrow
-	# for both, the right one drops to a second line instead of covering the other
-	var top_row := HFlowContainer.new()
-	top_row.name = "TopRow"
-	top_row.anchor_right = 1.0
-	top_row.offset_left = 14
-	top_row.offset_right = -14
-	top_row.offset_top = 10
-	top_row.add_theme_constant_override(&"h_separation", 10)
-	top_row.add_theme_constant_override(&"v_separation", 6)
-	top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(top_row)
-	var top_card: UiPanel = UiPanel.make(&"tag", Vector4(4, 2, 4, 2))
-	top_row.add_child(top_card)
+	# D463 (the owner, 13 Dec: "these cards are still not looking good, redesign them, make them look better and
+	# professional"): the top of the screen in two parts that never cover each other. Left, one column: the status card
+	# (the town level and the money), under it Menu and Chapters as two labelled buttons, then the menu or the chapter's
+	# goals. Right, the day card: the time, the day and the weather, today's extras, the customers in town, the bell. (In
+	# D335's wrapping row the day card dropped onto Menu and Chapters when the screen was narrow.) If the screen is too
+	# narrow for both side by side, the day card moves below the status card's line instead (_fit_top).
+	_left = VBoxContainer.new()
+	_left.name = "LeftColumn"
+	_left.position = Vector2(EDGE, EDGE)
+	_left.add_theme_constant_override(&"separation", 8)
+	_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_left)
+	_status_card = UiPanel.make(&"tag", Vector4(4, 3, 6, 3))
+	_status_card.name = "StatusCard"
+	_status_card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_left.add_child(_status_card)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override(&"separation", 0)
-	top_card.add_child(top)
-	var badge: UiPanel = UiPanel.make(&"tag", Vector4(8, 5, 14, 6))
+	_status_card.add_child(top)
+	# the town level: the star with its number, its name and the bar to the next level (a tap opens Your town)
+	var badge: UiPanel = UiPanel.make(&"tag", Vector4(10, 6, 14, 6))
 	top.add_child(badge)
 	badge.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	badge.tooltip_text = tr("Your town: citizens, progress, market and farm")
@@ -121,10 +129,11 @@ func _ready() -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			town_pressed.emit())
 	var lv := HBoxContainer.new()
-	lv.add_theme_constant_override(&"separation", 6)
+	lv.add_theme_constant_override(&"separation", 8)
 	badge.add_child(lv)
 	var star := Control.new()
-	star.custom_minimum_size = Vector2(28, 28)
+	star.custom_minimum_size = Vector2(30, 30)
+	star.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	lv.add_child(star)
 	var star_pic := TextureRect.new()
 	star_pic.texture = Icons.line_texture("star")
@@ -141,103 +150,121 @@ func _ready() -> void:
 	_level.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_level.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	star.add_child(_level)
-	_skill_dot = _dot("!")  # (polish-04 #40: skill points to spend)
+	_skill_dot = _dot("!")  # (polish-04 #40: skill points to spend; on the star's corner, clear of its number)
 	_skill_dot.name = "SkillDot"
 	_skill_dot.tooltip_text = tr("Skill points to spend: Your town → Skills")
+	_skill_dot.offset_left = -3
+	_skill_dot.offset_top = -9
 	star.add_child(_skill_dot)
 	_skill_dot.visible = false
 	var lv_col := VBoxContainer.new()
 	lv_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	lv_col.add_theme_constant_override(&"separation", 1)
+	lv_col.add_theme_constant_override(&"separation", 3)
 	lv.add_child(lv_col)
-	var lv_name: Label = UiStyle.label(tr("Town level"), 8, Color(UiPanel.TEXT, 0.8))
+	var lv_name: Label = UiStyle.label(tr("Town level"), 9, Color(UiPanel.TEXT, 0.78))
 	lv_col.add_child(lv_name)
-	_xp = _bar(70.0)
+	_xp = _bar(78.0)
 	lv_col.add_child(_xp)
-	# D247 (the owner: "fix the HUD buttons so they make sense and take less screen"): the counters and the clock in
-	# one compact strip top left; the bell, Hide UI and Settings top right; one small row of line icons at the bottom.
-	var wallet: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 16, 6))
+	# the money: coins, kokorozuke and the market's atmosphere
+	var wallet: UiPanel = UiPanel.make(&"tag", Vector4(14, 6, 16, 6))
 	top.add_child(wallet)
-	top.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var counters := HBoxContainer.new()
-	counters.add_theme_constant_override(&"separation", 10)
+	counters.add_theme_constant_override(&"separation", 16)
 	wallet.add_child(counters)
 	_coins = _counter(counters, "coin", tr("Coins"))
 	_fox = _counter(counters, "kokorozuke", tr("Kokorozuke: tips customers leave you"))
 	_atmos = _counter(counters, "lantern", tr("Atmosphere: decorations bring more and rarer visitors"))
-	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 16, 7))  # (polish-02 #19: in the top-right group)
-	var clock_col := VBoxContainer.new()  # (the clock, and under it the season and weather: D97)
-	clock_col.add_theme_constant_override(&"separation", 0)
-	clock_pill.add_child(clock_col)
-	var clock_row := Icons.amount("clock", "", 22.0)
-	clock_col.add_child(clock_row)
-	_weather = UiStyle.label("", 8, Color(UiPanel.TEXT, 0.75))
-	_weather.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_weather.visible = false
-	clock_col.add_child(_weather)
-	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
-	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
-	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
-	# --- top right: the notification bell, Hide UI, Settings
-	var corner_card: UiPanel = UiPanel.make(&"tag", Vector4(4, 2, 6, 2))  # (polish-02 #19: one card, its parts inside)
-	var push := Control.new()  # (takes the room between the cards: the right card stays right, on whichever line)
-	push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	push.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top_row.add_child(push)
-	top_row.add_child(corner_card)
+	# --- right: the day card
+	_day_card = UiPanel.make(&"tag", Vector4(4, 3, 8, 3))
+	_day_card.name = "DayCard"
+	_day_card.anchor_left = 1.0
+	_day_card.anchor_right = 1.0
+	_day_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_day_card.offset_left = -EDGE
+	_day_card.offset_right = -EDGE
+	_day_card.offset_top = EDGE
+	add_child(_day_card)
 	_corner = HBoxContainer.new()
 	_corner.add_theme_constant_override(&"separation", 0)
 	_corner.alignment = BoxContainer.ALIGNMENT_CENTER
-	corner_card.add_child(_corner)
-	# polish-02 #19 (Hibi Town's way): time and day, today's special, weather and temperature, the customers in town
-	# now and the notifications together, top right
+	_day_card.add_child(_corner)
+	# the time large, the part of the day beside it; under them the day and the weather (its tooltip: the rest, D247)
+	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 5, 14, 5))
 	_corner.add_child(clock_pill)
-	_customers = Icons.amount("person", "0", 20.0, UiPanel.TEXT)
-	var cust_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 12, 7))
-	cust_pill.tooltip_text = tr("Customers in town now")
-	cust_pill.add_child(_customers)
-	_corner.add_child(cust_pill)
-	_bell = Icons.round_button("bell", tr("Notifications"), 34.0, &"default", "", "", false, true)
-	_bell.pressed.connect(func() -> void: bell_pressed.emit())
-	_corner.add_child(_bell)
-	_bell_badge = _dot("0")
-	_bell.add_child(_bell_badge)
-	_bell_badge.visible = false
-	for c: Node in _corner.get_children():
-		(c as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	_today = UiPanel.make(&"tag", Vector4(10, 4, 12, 4))  # (today's special, the fair, a blessing: D93)
+	var clock_row := HBoxContainer.new()
+	clock_row.add_theme_constant_override(&"separation", 8)
+	clock_pill.add_child(clock_row)
+	var clock_pic: TextureRect = Icons.line("clock", 22.0)
+	clock_pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	clock_row.add_child(clock_pic)
+	var clock_col := VBoxContainer.new()
+	clock_col.add_theme_constant_override(&"separation", -2)
+	clock_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	clock_row.add_child(clock_col)
+	var time_row := HBoxContainer.new()
+	time_row.add_theme_constant_override(&"separation", 6)
+	clock_col.add_child(time_row)
+	_clock = UiStyle.title("", 13, UiPanel.TEXT)
+	_clock.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	time_row.add_child(_clock)
+	_period = UiStyle.label("", 10, Color("ffd59a"))
+	_period.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_period.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	time_row.add_child(_period)
+	_weather = UiStyle.label("", 9, Color(UiPanel.TEXT, 0.72))
+	_weather.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	clock_col.add_child(_weather)
+	# today's extras (today's special, the fair, a blessing: D93), each a small chip
+	_today = UiPanel.make(&"tag", Vector4(10, 4, 10, 4))
 	_today.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for c: Node in top.get_children():  # (each piece its own height: the strip stays one slim line)
-		(c as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_today_row = HBoxContainer.new()
-	_today_row.add_theme_constant_override(&"separation", 8)
+	_today_row.add_theme_constant_override(&"separation", 6)
+	_today_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_today.add_child(_today_row)
 	_today.visible = false
 	_corner.add_child(_today)
-	_corner.move_child(_today, 1)  # (after the clock)
-	_today.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	# --- polish-02 #17: under the top-left cards, the burger (everything else, Settings too) and Chapters
+	# the customers in town now (polish-02 #19), and the bell
+	_customers = Icons.amount("person", "0", 20.0, UiPanel.TEXT)
+	var cust_label := _customers.get_child(_customers.get_child_count() - 1) as Label
+	cust_label.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+	cust_label.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
+	var cust_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 10, 6))
+	cust_pill.tooltip_text = tr("Customers in town now")
+	cust_pill.add_child(_customers)
+	_corner.add_child(cust_pill)
+	var bell_pill: UiPanel = UiPanel.make(&"tag", Vector4(8, 4, 4, 4))
+	_corner.add_child(bell_pill)
+	_bell = Icons.round_button("bell", tr("Notifications"), 32.0, &"default", "", "", false, true)
+	_bell.pressed.connect(func() -> void: bell_pressed.emit())
+	bell_pill.add_child(_bell)
+	_bell_badge = _dot("0")
+	_bell_badge.offset_left = -15
+	_bell_badge.offset_top = -3
+	_bell.add_child(_bell_badge)
+	_bell_badge.visible = false
+	# --- under the status card: Menu (everything else, Settings too) and Chapters, as two labelled buttons
 	var row2 := HBoxContainer.new()
 	row2.name = "MenuRow"
-	row2.position = Vector2(14, 62)
-	row2.add_theme_constant_override(&"separation", 8)
-	add_child(row2)
-	_burger = Icons.round_button("menu", tr("Menu"), 40.0, &"default", "", "", false, true)
+	row2.add_theme_constant_override(&"separation", 6)
+	row2.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_left.add_child(row2)
+	_burger = _labelled_button("menu", tr("Menu"))
+	_burger.tooltip_text = tr("Menu")
 	_burger.pressed.connect(func() -> void:
 		_burger_card.visible = not _burger_card.visible)
-	row2.add_child(Icons.captioned(_burger, tr("Menu"), 58.0))
-	_chapters = Icons.round_button("book", tr("Chapters: this chapter's goals"), 40.0, &"default", "", "", false, true)
+	row2.add_child(_burger)
+	_chapters = _labelled_button("book", tr("Chapters"))
+	_chapters.tooltip_text = tr("Chapters: this chapter's goals")
 	_chapters.pressed.connect(func() -> void:
 		_goals_hidden = not _goals_hidden
 		_burger_card.visible = false)
-	row2.add_child(Icons.captioned(_chapters, tr("Chapters"), 58.0))
+	row2.add_child(_chapters)
 	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_burger_card.name = "BurgerMenu"
-	_burger_card.position = Vector2(14, 124)
+	_burger_card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_burger_card.visible = false
-	add_child(_burger_card)
+	_left.add_child(_burger_card)
 	var burger_grid := GridContainer.new()
-	burger_grid.columns = 3
 	burger_grid.add_theme_constant_override(&"h_separation", 12)
 	burger_grid.add_theme_constant_override(&"v_separation", 8)
 	_burger_card.add_child(burger_grid)
@@ -343,8 +370,8 @@ func _ready() -> void:
 	add_child(_hint)
 	# --- left: the chapter's goals
 	_goals_card = UiPanel.make(&"small", Vector4(16, 12, 16, 14))
-	_goals_card.position = Vector2(10, 128)  # (polish-02 #17: under the burger and Chapters)
-	add_child(_goals_card)
+	_goals_card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # (D463: in the left column, under Menu and Chapters)
+	_left.add_child(_goals_card)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 6)
 	_goals_card.add_child(col)
@@ -381,7 +408,7 @@ func _ready() -> void:
 	_corner.move_child(_market_sign, 0)
 	_market_sign.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	# polish-02 #17/#19: the parts of the two top cards are sections of one card each, a faint line between them
-	for row: Node in [top, _corner]:
+	for row: Node in [_status_card.get_child(0), _corner]:
 		var first: bool = true
 		for c: Node in row.get_children():
 			if c is UiPanel:
@@ -447,8 +474,62 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 	l.add_theme_font_override(&"font", UiStyle.title("", 12).get_theme_font(&"font"))
 	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	l.add_theme_color_override(&"font_color", UiPanel.TEXT)
-	l.custom_minimum_size = Vector2(34, 0)
 	return l
+
+
+## D463: a button with its line icon and its name side by side (Menu, Chapters), in the lantern-night look.
+func _labelled_button(icon_id: String, text: String) -> Button:
+	var b: Button = UiStyle.night_button(text, 11)
+	b.icon = Icons.line_texture(icon_id)
+	b.add_theme_constant_override(&"icon_max_width", 16)
+	b.add_theme_constant_override(&"h_separation", 7)
+	for c: StringName in [&"icon_normal_color", &"icon_focus_color", &"icon_pressed_color", &"icon_hover_pressed_color"]:
+		b.add_theme_color_override(c, Color("ffd59a"))
+	b.add_theme_color_override(&"icon_hover_color", Color("ffe2b0"))
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
+		var box := b.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		box.content_margin_left = 12
+		box.content_margin_right = 14
+		box.content_margin_top = 5
+		box.content_margin_bottom = 6
+		b.add_theme_stylebox_override(state, box)
+	b.focus_mode = Control.FOCUS_NONE
+	return b
+
+
+## D463: an amount with its thousands grouped the player's way (68,603 · 68.603 · 68 603).
+static func grouped(n: int) -> String:
+	var digits: String = str(absi(n))
+	var lang: String = GameLanguage.current()
+	var sep: String = "." if lang in ["de", "es", "it", "vi"] else ("\u202f" if lang in ["fr", "ru"] else ",")
+	var out: String = ""
+	while digits.length() > 3:
+		out = sep + digits.substr(digits.length() - 3) + out
+		digits = digits.substr(0, digits.length() - 3)
+	return ("-" if n < 0 else "") + digits + out
+
+
+## D463: the day card stays beside the status card while there is room; on a narrow screen it moves below that line
+## (to the right of Menu and Chapters), never over the status card.
+func _fit_top() -> void:
+	if _day_card == null or _status_card == null:
+		return
+	var width: float = get_viewport().get_visible_rect().size.x
+	var room: float = width - EDGE * 2.0 - _status_card.size.x - 12.0
+	var need: float = _day_card.get_combined_minimum_size().x
+	if not _today_compact:
+		_full_day_width = need
+		if need > room and _today.visible:  # (first the chips shorten; the size is known next frame)
+			_today_compact = true
+			_fill_today()
+			return
+	elif _full_day_width > 0.0 and _full_day_width <= room:  # (room again: the words come back)
+		_today_compact = false
+		_fill_today()
+		return
+	var top: float = EDGE if _day_card.get_combined_minimum_size().x <= room else EDGE + _status_card.size.y + 8.0
+	if not is_equal_approx(_day_card.offset_top, top):
+		_day_card.offset_top = top
 
 
 ## A small red dot with a number (things waiting: orders).
@@ -490,18 +571,19 @@ static func _as_section(p: UiPanel, line: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	_fit_top()
 	if game != null:
 		rings.game = game
 		# (the counters roll toward their new value, so a sale is seen arriving)
 		_shown_coins = float(game.coins) if _shown_coins < 0.0 else move_toward(_shown_coins, game.coins, maxf(1.0, absf(game.coins - _shown_coins) * delta * 6.0))
 		_shown_fox = float(game.fox) if _shown_fox < 0.0 else move_toward(_shown_fox, game.fox, maxf(1.0, absf(game.fox - _shown_fox) * delta * 6.0))
-		_coins.text = str(int(round(_shown_coins)))
-		_fox.text = str(int(round(_shown_fox)))
+		_coins.text = grouped(int(round(_shown_coins)))
+		_fox.text = grouped(int(round(_shown_fox)))
 		_level.text = str(game.level)
 		if _skill_dot != null:
 			_skill_dot.visible = game.skill_points() > 0
 		_xp.value = float(game.xp) / float(GameState.xp_for(game.level))
-		_atmos.text = str(atmosphere)
+		_atmos.text = grouped(atmosphere)
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
 			var n: int = DailyQuests.claimable(game)
 			_today_badge.visible = n > 0
@@ -540,39 +622,81 @@ func set_today(entries: Array) -> void:
 	if key == _today_key:
 		return
 	_today_key = key
-	for c: Node in _today_row.get_children():
-		c.queue_free()
-	for e: Array in entries:
-		_today_row.add_child(_today_entry(String(e[0]), String(e[1])))
+	_today_entries = entries.duplicate()
+	_today_compact = false
+	_full_day_width = -1.0
+	_fill_today()
 	_today.visible = not entries.is_empty() and not hidden_ui
+
+
+var _today_entries: Array = []
+## D463: on a narrow screen the chips show only their amount ("×2", "0/30"; the words on hover) before the day card has
+## to leave the status card's line.
+var _today_compact: bool = false
+var _full_day_width: float = -1.0
+
+
+func _fill_today() -> void:
+	for c: Node in _today_row.get_children():
+		_today_row.remove_child(c)
+		c.queue_free()
+	for e: Array in _today_entries:
+		_today_row.add_child(_today_entry(String(e[0]), String(e[1])))
 
 
 ## Polish-03 #2 (the owner: "the special text overlaps the icon"): one of the day's extras as its picture on the left
 ## and its words on the right, side by side, never over each other (an item's id, today's special, used to come out as
 ## an item tile with the words laid over its corner).
-func _today_entry(icon_id: String, words: String) -> HBoxContainer:
+func _today_entry(icon_id: String, words: String) -> PanelContainer:
+	# D463: each extra a small chip of its own (a faint lit pill), so three of them read as three things
+	var chip := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(1.0, 0.82, 0.5, 0.07)
+	box.border_color = Color(1.0, 0.82, 0.5, 0.18)
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(10)
+	box.content_margin_left = 6
+	box.content_margin_right = 9
+	box.content_margin_top = 2
+	box.content_margin_bottom = 2
+	box.anti_aliasing = true
+	chip.add_theme_stylebox_override(&"panel", box)
+	chip.mouse_filter = Control.MOUSE_FILTER_PASS
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 5)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(row)
 	var full: Texture2D = Icons.get_icon(icon_id)
 	var pic := TextureRect.new()
 	pic.texture = full if full != null else Icons.line_texture(icon_id)
 	if full == null:
 		pic.material = Icons.glow_material(&"default")
-	pic.custom_minimum_size = Vector2(22, 22)
+	pic.custom_minimum_size = Vector2(20, 20)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(pic)
-	var l: Label = UiStyle.label(words, 10, UiPanel.TEXT)
+	var shown: String = words
+	var last: String = words.get_slice(" ", words.get_slice_count(" ") - 1)
+	if _today_compact and words.contains(" ") and _has_digit(last):
+		shown = last
+		chip.tooltip_text = words
+	var l: Label = UiStyle.label(shown, 10, UiPanel.TEXT)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(l)
 	if not Icons.name_of(icon_id).is_empty():  # (today's special: which good, on hover)
-		row.tooltip_text = Icons.name_of(icon_id)
-	return row
+		chip.tooltip_text = Icons.name_of(icon_id) + ("\n" + words if shown != words else "")
+	return chip
+
+
+static func _has_digit(text: String) -> bool:
+	for ch: String in text:
+		if ch >= "0" and ch <= "9":
+			return true
+	return false
 
 
 ## The market's sign: open or closed, its words, whether it glows (sold out, nearly over), whether a second press closes.
@@ -639,14 +763,31 @@ func market_button() -> Control:
 
 func set_weather(text: String) -> void:
 	if _weather != null:  # (D247: one line under the clock; the rest, the wanted goods and the next hour, as its tooltip)
-		_weather.text = text.get_slice("\n", 0)
-		_weather.visible = not text.is_empty()
-		(_weather.get_parent().get_parent() as Control).tooltip_text = text
+		_weather_text = text.get_slice("\n", 0)
+		_show_day_line()
+		(_weather.get_parent().get_parent().get_parent() as Control).tooltip_text = text
 
 
+## "Day 2 · Night · 2:20 AM": D463 shows the time large, the part of the day beside it, and the day under them with the
+## weather.
 func set_clock(text: String) -> void:
-	if _clock != null:
-		_clock.text = text
+	if _clock == null:
+		return
+	var parts: PackedStringArray = text.split(" · ")
+	_clock.text = parts[parts.size() - 1]
+	_period.text = parts[1] if parts.size() >= 3 else ""
+	_period.visible = not _period.text.is_empty()
+	_day_text = parts[0] if parts.size() >= 2 else ""
+	_show_day_line()
+
+
+func _show_day_line() -> void:
+	var bits: Array[String] = []
+	for b: String in [_day_text, _weather_text]:
+		if not b.is_empty():
+			bits.append(b)
+	_weather.text = " · ".join(bits)
+	_weather.visible = not bits.is_empty()
 
 
 ## Where a counter is on the screen (rewards fly to it): "coin", "kitsunebi", "storehouse".
