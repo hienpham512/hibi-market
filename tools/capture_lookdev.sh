@@ -17,7 +17,7 @@ for arg in "$@"; do
 done
 OUT=$(cd "$ROOT" && mkdir -p "$FOLDER" && cd "$FOLDER" && pwd)
 mkdir -p "$COPY"
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out "$ROOT/" "$COPY/"
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out --exclude override.cfg "$ROOT/" "$COPY/"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }
 # always on top: macOS stops drawing a covered window, which would repeat old frames
 "$GODOT" --path "$COPY" --resolution 1600x900 --always-on-top res://src/features/lookdev/lookdev.tscn -- "--capture=$OUT" $ONLY 2>&1 | grep -E "captured|LookDevCapture|ERROR" || true

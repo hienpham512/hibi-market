@@ -9,7 +9,7 @@ GODOT=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}
 COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
 OUT="$ROOT/docs/screenshots/characters"
 mkdir -p "$OUT" "$COPY"
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out "$ROOT/" "$COPY/"
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out --exclude override.cfg "$ROOT/" "$COPY/"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }
 "$GODOT" --path "$COPY" --resolution 900x1100 --always-on-top res://src/features/lookdev/character_viewer.tscn -- "--capture=$OUT" ${1:+--only=$1} ${2:-} ${3:-} 2>&1 | grep -E "ERROR|SCRIPT" || true
 python3 - "$OUT" <<'PY'

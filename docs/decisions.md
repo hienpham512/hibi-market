@@ -6497,3 +6497,10 @@ bridge stands where any of its middle rows are over water, its ends on a bank or
 a lake's middle, a pond's corner), never across dry land only; its cells on water need no owned land. Tests: a bridge
 on a painted lake, every stone-bridge spot over some water; a small stone lantern on a cobble tile (D289's rule, as
 the owner asked to check: it works in the market; the farm has no grid yet). Not yet seen in a picture.
+
+## D508 — The test copy keeps its own data folder (13 Dec 2026)
+After "game stuck loading" while a test game ran beside the owner's (both used ~/Library/Application Support/HIBI
+Market: the joined-mesh cache, settings, the load list): the synced copy (~/.cache/hibi-market-test-copy) has an
+`override.cfg` naming its own folder, "HIBI Market Test"; every tool's rsync --delete keeps it (--exclude
+override.cfg). The probes' save copies go in "HIBI Market Test/perf_saves/main.json" (copy the owner's saves/main.json
+there for a fresh one). The game itself is unchanged.

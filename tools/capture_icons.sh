@@ -12,7 +12,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GODOT=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}
 COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
 mkdir -p "$COPY" "$ROOT/assets/ui/art/items"
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out --exclude 'assets/models/items_src' \
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out --exclude override.cfg --exclude 'assets/models/items_src' \
 	--exclude 'assets/models/characters/*/char_*_*.png' --exclude 'assets/models/characters/*/char_*_*.png.import' \
 	"$ROOT/" "$COPY/"
 if [ -z "${SKIP_BUILD:-}" ]; then

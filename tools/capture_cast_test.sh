@@ -11,7 +11,7 @@ RAW="$OUT/_raw"
 mkdir -p "$OUT" "$RAW" "$COPY"
 # (the textures Godot pulls out of the models on import, char_<kind>_<id>_<image>.png, are the copy's own: deleting
 # them made models whose file had not changed load without their face or colour texture)
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out --exclude override.cfg \
 	--exclude 'assets/models/characters/*/char_*_*.png' --exclude 'assets/models/characters/*/char_*_*.png.import' \
 	"$ROOT/" "$COPY/"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }

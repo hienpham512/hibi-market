@@ -22,7 +22,7 @@ mkdir -p "$COPY"
 # Keep the copy's own .godot cache between runs (faster imports).
 # (the textures Godot pulls out of the models on import, char_<kind>_<id>_<image>.png, are the copy's own: deleting
 # them made models whose file had not changed load without their face or colour texture)
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out --exclude override.cfg \
 	--exclude 'assets/models/characters/*/char_*_*.png' --exclude 'assets/models/characters/*/char_*_*.png.import' \
 	"$ROOT/" "$COPY/"
 
