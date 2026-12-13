@@ -93,9 +93,6 @@ msgstr "今日のタスク %d 件、受け取り済み %d 件。町が育つと�
 msgid "%d things found"
 msgstr "%d個見つけた"
 
-msgid "%d to place"
-msgstr "置くもの%d"
-
 msgid "%d unread"
 msgstr "未読%d件"
 
@@ -1263,9 +1260,6 @@ msgstr "地図の区画をクリックして買う"
 msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
 msgstr "田んぼ（水を張った四角）をクリックして植えます。田んぼは耕さなくて大丈夫。"
 
-msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
-msgstr "動物をクリックするとエサやりや収穫ができます。小屋をクリックすると全員まとめてできます。"
-
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "動物をクリックしてえさをあげ、準備ができたらもう一度クリックして集めます。\nえさやかごを手に持ったまま動物の上を動かすと、まとめてできます。"
 
@@ -1727,9 +1721,6 @@ msgstr "染めた布"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "どの仕事もすぐ始まり、ほかと同時に進みます。留守の間も。強化で場所が増え、早くなります。"
-
-msgid "Each level: one more place in the queue and faster work."
-msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "レベルが上がるたびに新しい作物、店、飾りが開きます。"
@@ -2309,6 +2300,9 @@ msgstr "%sの動物から"
 
 msgid "Gives"
 msgstr "とれるもの"
+
+msgid "Gives %s"
+msgstr "%sがとれる"
 
 msgid "Go board"
 msgstr "碁盤"
@@ -3321,6 +3315,9 @@ msgstr "町を昔のように美しくしよう。そうすれば大提灯にま
 msgid "Makes"
 msgstr "作れるもの"
 
+msgid "Makes %s"
+msgstr "%sを作る"
+
 msgid "Makes soap from goat milk and honey."
 msgstr "ヤギの乳とはちみつで石けんを作ります。"
 
@@ -3464,6 +3461,9 @@ msgstr "月"
 
 msgid "Moonlit"
 msgstr "月明かり"
+
+msgid "More animals and a bigger pen: click the pen on the farm."
+msgstr "動物を増やす・小屋を広げる：農場の小屋をクリック。"
 
 msgid "More from gathering"
 msgstr "採集量アップ"
@@ -5856,9 +5856,6 @@ msgstr "ランクごとに道具が8%長持ちします。"
 msgid "Tools last longer"
 msgstr "道具が長持ち"
 
-msgid "Top level"
-msgstr "最高レベル"
-
 msgid "Toshi"
 msgstr "俊"
 
@@ -6053,6 +6050,9 @@ msgstr "強化しました！列は%d枠です。"
 
 msgid "Upgrades"
 msgstr "改良"
+
+msgid "Upgrades and what to make: click the factory on the farm."
+msgstr "強化と作るもの：農場の工房をクリック。"
 
 msgid "Usagi"
 msgstr "兎"

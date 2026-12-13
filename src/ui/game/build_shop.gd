@@ -77,10 +77,11 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bought: Callable) -> void:
 	var entry: Dictionary = e
 	var locked: bool = int(e.get("unlock", 1)) > play.game.level
-	var sub: String = (GameLanguage.t("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.price)
-	if not locked and int(e.get("owned", 0)) > 0:
+	var blocked: String = String(e.get("blocked", ""))  # (D510c: a farm building can't be bought again yet: why)
+	var sub: String = (GameLanguage.t("Level %d") % int(e.unlock)) if locked else (blocked if not blocked.is_empty() else Money.t("%d銭") % int(e.price))
+	if not locked and blocked.is_empty() and int(e.get("owned", 0)) > 0:
 		sub += "  ·  " + GameLanguage.t("owned ×%d") % int(e.owned)
-	var c: Button = win.card(String(e.icon), String(e.name), sub, not locked, func() -> void:
+	var c: Button = win.card(String(e.icon), String(e.name), sub, not locked and blocked.is_empty(), func() -> void:
 		BuyPopup.ask(play.hud, {"icon": String(entry.icon), "title": String(entry.name), "owned": int(entry.get("owned", 0)),
 			"price": int(entry.price), "coins": play.game.coins, "most": 1 if String(entry.key).get_slice(":", 0) in ["building", "plot"] else 99,
 			"note": String(entry.get("note", "")), "buy_text": GameLanguage.t("Buy")}, func(qty: int) -> void:
@@ -94,6 +95,10 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 				play.hud.toast(GameLanguage.t("Bought: it waits in Owned."))
 				if is_instance_valid(win):
 					win.show_tab(win.tab)), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
+	if int(e.get("built", 0)) > 0:  # (D510c: how many stand on the farm; what it makes)
+		tag(c, GameLanguage.t("%d built") % int(e.built), Color("8a6a3a"))
+	if not String(e.get("what", "")).is_empty():
+		what_line(c, String(e.what))
 	var piece: BuildPieceData = e.get("piece") as BuildPieceData
 	if piece != null:
 		var info: Array = kind_info(play.game, piece)

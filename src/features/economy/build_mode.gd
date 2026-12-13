@@ -117,8 +117,11 @@ func plot_entry(kind: String) -> Dictionary:
 
 
 func _entry_from_building(d: FarmBuildingData, have: int) -> Dictionary:
+	var block: StringName = MarketRules.copy_block(game, String(d.id))
 	return {"key": "building:" + String(d.id), "name": tr(d.display_name), "icon": d.icon,
-		"price": MarketRules.copy_price(game, String(d.id)),
+		"price": MarketRules.copy_price(game, String(d.id)), "built": MarketRules.copies_built(game, String(d.id)),
+		"blocked": tr("Place the one you have first") if block == &"waiting" else (tr("Upgrade it fully first") if block == &"upgrade" else ""),
+		"what": play.farm_building_line(String(d.id)) if play != null else "",
 		"unlock": d.unlock_level, "owned": have, "kind": "building", "building": d, "note": tr(d.description)}
 
 
@@ -128,7 +131,7 @@ func _entry_from_catalog(e: Dictionary, have: int) -> Dictionary:
 
 
 func _entry_from_tree(tree: TreeData, have: int) -> Dictionary:
-	return {"key": "sapling:" + String(tree.id), "name": tr(tree.display_name), "icon": String(tree.fruit),
+	return {"key": "sapling:" + String(tree.id), "name": tr(tree.display_name), "icon": play._tree_icon(tree) if play != null else String(tree.fruit),  # (D505: the tree)
 		"price": tree.sapling_cost, "unlock": tree.unlock_level, "owned": have, "kind": "sapling", "tree": tree,
 		"note": tr("A sapling: plant it anywhere on your meadow; it bears fruit again and again.")}
 
@@ -162,10 +165,13 @@ func shop_sections() -> Array:
 		trees.append(_entry_from_tree(t as TreeData, _owned("sapling:" + String((t as TreeData).id))))
 	var factories: Array = []
 	var pens: Array = []
-	for d: FarmBuildingData in MarketRules.farm_buildings():  # (D510b: another, dearer, once the ones there are fully upgraded)
-		if MarketRules.copy_block(game, String(d.id)) != &"":
-			continue
+	for d: FarmBuildingData in MarketRules.farm_buildings():  # (D510c: every kind; another once the ones there are fully upgraded)
 		(pens if d.kind == "pen" else factories).append(_entry_from_building(d, 0))
+	for list: Array in [factories, pens]:  # (for sale first, then waiting on an upgrade, then later levels)
+		list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			var ka: int = 2 if int(a.unlock) > game.level else (1 if not String(a.get("blocked", "")).is_empty() else 0)
+			var kb: int = 2 if int(b.unlock) > game.level else (1 if not String(b.get("blocked", "")).is_empty() else 0)
+			return ka < kb or (ka == kb and int(a.unlock) < int(b.unlock)))
 	var land: Array = []
 	for kind: String in ["plot", "paddy"]:  # (D489: no ponds to fish in for sale)
 		if FarmLandRules.can_place_more(game, kind == "paddy"):

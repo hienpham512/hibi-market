@@ -93,9 +93,6 @@ msgstr "Сегодня заданий: %d, получено: %d. Чем боль
 msgid "%d things found"
 msgstr "Найдено: %d"
 
-msgid "%d to place"
-msgstr "Разместить: %d"
-
 msgid "%d unread"
 msgstr "Непрочитанных: %d"
 
@@ -1263,9 +1260,6 @@ msgstr "Нажмите на участок на карте, чтобы купи�
 msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
 msgstr "Нажмите на рисовое поле (залитые квадраты), чтобы посадить: мотыга не нужна."
 
-msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
-msgstr "Нажмите на животное, чтобы покормить его или собрать то, что оно даёт; нажмите на курятник или коровник, чтобы покормить всех и собрать всё."
-
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Нажмите на животное, чтобы покормить его; когда оно готово, нажмите снова, чтобы собрать.\nС кормом или корзиной в руке проведите над животными, чтобы обойти всех."
 
@@ -1727,9 +1721,6 @@ msgstr "Крашеная ткань"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Каждая работа начинается сразу и идёт рядом с другими, даже когда вас нет. Улучшайте ради мест и скорости."
-
-msgid "Each level: one more place in the queue and faster work."
-msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Каждый новый уровень открывает новые культуры, лавки и украшения."
@@ -2309,6 +2300,9 @@ msgstr "Дают животные: %s"
 
 msgid "Gives"
 msgstr "Даёт"
+
+msgid "Gives %s"
+msgstr "Даёт: %s"
 
 msgid "Go board"
 msgstr "Доска для го"
@@ -3321,6 +3315,9 @@ msgstr "Сделайте город прекрасным, как прежде, �
 msgid "Makes"
 msgstr "Делает"
 
+msgid "Makes %s"
+msgstr "Делает: %s"
+
 msgid "Makes soap from goat milk and honey."
 msgstr "Варит мыло из козьего молока и мёда."
 
@@ -3464,6 +3461,9 @@ msgstr "Луна"
 
 msgid "Moonlit"
 msgstr "Лунный"
+
+msgid "More animals and a bigger pen: click the pen on the farm."
+msgstr "Больше животных и большой загон: нажмите на загон на ферме."
 
 msgid "More from gathering"
 msgstr "Больше при сборе"
@@ -5856,9 +5856,6 @@ msgstr "Инструменты служат на 8% дольше за ранг."
 msgid "Tools last longer"
 msgstr "Инструменты служат дольше"
 
-msgid "Top level"
-msgstr "Макс. уровень"
-
 msgid "Toshi"
 msgstr "Тоси"
 
@@ -6053,6 +6050,9 @@ msgstr "Улучшено! %d мест в очереди."
 
 msgid "Upgrades"
 msgstr "Улучшения"
+
+msgid "Upgrades and what to make: click the factory on the farm."
+msgstr "Улучшения и что делать: нажмите на мастерскую на ферме."
 
 msgid "Usagi"
 msgstr "Усаги"

@@ -93,9 +93,6 @@ msgstr "今天 %d 个任务，已领取 %d 个。城镇发展后任务会更多�
 msgid "%d things found"
 msgstr "找到了%d样东西"
 
-msgid "%d to place"
-msgstr "待放置%d"
-
 msgid "%d unread"
 msgstr "%d条未读"
 
@@ -1263,9 +1260,6 @@ msgstr "点击地图上的地块购买"
 msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
 msgstr "点击稻田（灌水的方块）插秧：稻田不用锄。"
 
-msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
-msgstr "点击动物喂食或收取产物；点击鸡舍或牛棚可一次全部喂食和收取。"
-
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "点击动物喂食；准备好后再次点击收取。\n手拿饲料或篮子时，在动物上移动即可全部完成。"
 
@@ -1727,9 +1721,6 @@ msgstr "染色布"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "每项工作立即开始，与其他同时进行，你不在时也一样。升级可增加位置、加快速度。"
-
-msgid "Each level: one more place in the queue and faster work."
-msgstr "每升一级：队列多一格，工作更快。"
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "每升一级都会解锁新作物、商店和装饰。"
@@ -2309,6 +2300,9 @@ msgstr "由%s的动物产出"
 
 msgid "Gives"
 msgstr "产出"
+
+msgid "Gives %s"
+msgstr "产出%s"
 
 msgid "Go board"
 msgstr "围棋盘"
@@ -3321,6 +3315,9 @@ msgstr "让小镇像从前一样美丽，我们就能再次点亮大灯笼。"
 msgid "Makes"
 msgstr "可制作"
 
+msgid "Makes %s"
+msgstr "制作%s"
+
 msgid "Makes soap from goat milk and honey."
 msgstr "用羊奶和蜂蜜做肥皂。"
 
@@ -3464,6 +3461,9 @@ msgstr "月亮"
 
 msgid "Moonlit"
 msgstr "月光"
+
+msgid "More animals and a bigger pen: click the pen on the farm."
+msgstr "增加动物、扩建：点击农场上的畜舍。"
 
 msgid "More from gathering"
 msgstr "采集更多"
@@ -5856,9 +5856,6 @@ msgstr "每级工具多用8%。"
 msgid "Tools last longer"
 msgstr "工具更耐用"
 
-msgid "Top level"
-msgstr "最高级"
-
 msgid "Toshi"
 msgstr "俊"
 
@@ -6053,6 +6050,9 @@ msgstr "升级了！队列有 %d 个位置。"
 
 msgid "Upgrades"
 msgstr "升级"
+
+msgid "Upgrades and what to make: click the factory on the farm."
+msgstr "升级和制作：点击农场上的工坊。"
 
 msgid "Usagi"
 msgstr "兔"

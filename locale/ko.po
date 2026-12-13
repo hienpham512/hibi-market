@@ -93,9 +93,6 @@ msgstr "오늘 할 일 %d개, 받은 보상 %d개. 마을이 자랄수록 할 �
 msgid "%d things found"
 msgstr "%d개 발견"
 
-msgid "%d to place"
-msgstr "놓을 것 %d"
-
 msgid "%d unread"
 msgstr "읽지 않음 %d개"
 
@@ -1263,9 +1260,6 @@ msgstr "지도에서 구역을 클릭해 구입해요"
 msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
 msgstr "논(물이 찬 네모)을 클릭해 심으세요. 논은 괭이가 필요 없어요."
 
-msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
-msgstr "동물을 클릭하면 먹이를 주거나 수확해요. 우리를 클릭하면 모두 한꺼번에 할 수 있어요."
-
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "동물을 클릭해 먹이를 주고, 준비되면 다시 클릭해 거두세요.\n먹이나 바구니를 든 채 동물 위로 움직이면 한꺼번에 할 수 있어요."
 
@@ -1727,9 +1721,6 @@ msgstr "염색 천"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "모든 작업은 바로 시작해 다른 작업과 함께 진행돼요. 자리를 비워도요. 강화하면 자리가 늘고 빨라져요."
-
-msgid "Each level: one more place in the queue and faster work."
-msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
@@ -2309,6 +2300,9 @@ msgstr "%s의 동물이 줘요"
 
 msgid "Gives"
 msgstr "얻는 것"
+
+msgid "Gives %s"
+msgstr "%s 생산"
 
 msgid "Go board"
 msgstr "바둑판"
@@ -3321,6 +3315,9 @@ msgstr "마을을 옛날처럼 아름답게 만들면, 큰 등불을 다시 밝�
 msgid "Makes"
 msgstr "만드는 것"
 
+msgid "Makes %s"
+msgstr "%s 만들기"
+
 msgid "Makes soap from goat milk and honey."
 msgstr "염소젖과 꿀로 비누를 만들어요."
 
@@ -3464,6 +3461,9 @@ msgstr "달"
 
 msgid "Moonlit"
 msgstr "달빛"
+
+msgid "More animals and a bigger pen: click the pen on the farm."
+msgstr "동물 추가와 우리 확장: 농장의 우리를 클릭하세요."
 
 msgid "More from gathering"
 msgstr "채집량 증가"
@@ -5856,9 +5856,6 @@ msgstr "랭크마다 도구가 8% 더 오래가요."
 msgid "Tools last longer"
 msgstr "도구 내구도 증가"
 
-msgid "Top level"
-msgstr "최고 레벨"
-
 msgid "Toshi"
 msgstr "토시"
 
@@ -6053,6 +6050,9 @@ msgstr "업그레이드! 대기열이 %d칸이에요."
 
 msgid "Upgrades"
 msgstr "업그레이드"
+
+msgid "Upgrades and what to make: click the factory on the farm."
+msgstr "업그레이드와 제작: 농장의 공방을 클릭하세요."
 
 msgid "Usagi"
 msgstr "우사기"

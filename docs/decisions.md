@@ -6551,3 +6551,11 @@ its "bigger" steps, a factory all its upgrade steps, a workshop with no upgrades
 storehouse (`copy_block`: &"upgrade" / &"waiting"; the store card says "Upgrade it fully first" / "Place the one you
 have first"; build mode leaves it out). A copy's factory upgrades use its base's prices. Tests: test_farm_copies.gd
 (six smokehouses, each dearer, each only after the last is fully upgraded; a second coop with its own hens).
+
+## D510c — Tama's store and build mode sell farm buildings one card a kind (13 Dec 2026)
+The owner: "fix Tama's store's animal pens and factories sections, and build mode, to fit what changed". Both list one
+card per kind of factory or pen (the Hibi Town way): its picture and name, what it makes ("Makes Iburigakko, Smoked
+ayu …") or gives ("Gives Eggs"), "N built" on its corner, and its price, or, greyed, why another can't be bought yet
+("Upgrade it fully first", "Place the one you have first"), or its level. For sale first, then waiting on an upgrade,
+then later levels. The store no longer lists each built building's upgrade, nor animals and bigger pens: those are in
+each building's own window ("click the factory / the pen on the farm"). Build mode's trees show the tree.

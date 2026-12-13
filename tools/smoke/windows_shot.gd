@@ -34,7 +34,11 @@ func _open(name: String) -> void:
 		"farm_store_trees": p.open_farm_store(1)
 		"farm_store_decor": p.open_farm_store(4)
 		"info_tree": p.open_info("tree_peach_tree")
-		"farm_store_fac": p.open_farm_store(5)  # (D505: factory cards show the building)
+		"farm_store_fac": p.open_farm_store(5)
+		"farm_build_fac", "farm_build_pens":  # (D510c: the farm's build mode shop: factories, pens)
+			pl.switch_to(&"farm")
+			p.build._place_tab = 2 if name == "farm_build_fac" else 3
+			p.build.open_place()  # (D505: factory cards show the building)
 		"farm_store_pens": p.open_farm_store(6)
 		"storehouse_creatures":  # (D505: the woods' creatures on their own)
 			p.open_storehouse()

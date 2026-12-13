@@ -93,9 +93,6 @@ msgstr "Hôm nay có %d nhiệm vụ, đã nhận %d. Thị trấn càng lớn c
 msgid "%d things found"
 msgstr "Tìm thấy %d thứ"
 
-msgid "%d to place"
-msgstr "Chờ đặt %d"
-
 msgid "%d unread"
 msgstr "%d chưa đọc"
 
@@ -1263,9 +1260,6 @@ msgstr "Bấm vào một khu đất trên bản đồ để mua"
 msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
 msgstr "Bấm vào ruộng lúa (các ô ngập nước) để cấy: ruộng không cần cuốc."
 
-msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
-msgstr "Bấm vào con vật để cho ăn hoặc thu sản phẩm; bấm vào chuồng để cho ăn và thu tất cả."
-
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Bấm vào con vật để cho ăn; khi sẵn sàng, bấm lần nữa để thu.\nCầm thức ăn hoặc giỏ trong tay, lướt qua các con vật để làm hết."
 
@@ -1727,9 +1721,6 @@ msgstr "Vải nhuộm"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Mỗi việc bắt đầu ngay và chạy song song, kể cả khi bạn vắng mặt. Nâng cấp để thêm chỗ và nhanh hơn."
-
-msgid "Each level: one more place in the queue and faster work."
-msgstr "Mỗi cấp: thêm một chỗ hàng chờ và làm nhanh hơn."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang trí."
@@ -2309,6 +2300,9 @@ msgstr "Do vật nuôi ở %s cho"
 
 msgid "Gives"
 msgstr "Cho ra"
+
+msgid "Gives %s"
+msgstr "Cho %s"
 
 msgid "Go board"
 msgstr "Bàn cờ vây"
@@ -3321,6 +3315,9 @@ msgstr "Hãy làm thị trấn đẹp như xưa, và ta sẽ lại thắp Đại
 msgid "Makes"
 msgstr "Làm ra"
 
+msgid "Makes %s"
+msgstr "Làm %s"
+
 msgid "Makes soap from goat milk and honey."
 msgstr "Làm xà phòng từ sữa dê và mật ong."
 
@@ -3464,6 +3461,9 @@ msgstr "Trăng"
 
 msgid "Moonlit"
 msgstr "Dưới ánh trăng"
+
+msgid "More animals and a bigger pen: click the pen on the farm."
+msgstr "Thêm vật nuôi, mở rộng chuồng: bấm vào chuồng ở nông trại."
 
 msgid "More from gathering"
 msgstr "Hái lượm được nhiều hơn"
@@ -5856,9 +5856,6 @@ msgstr "Mỗi bậc dụng cụ bền hơn 8%."
 msgid "Tools last longer"
 msgstr "Dụng cụ bền hơn"
 
-msgid "Top level"
-msgstr "Cấp cao nhất"
-
 msgid "Toshi"
 msgstr "Toshi"
 
@@ -6053,6 +6050,9 @@ msgstr "Đã nâng cấp! Hàng chờ có %d chỗ."
 
 msgid "Upgrades"
 msgstr "Nâng cấp"
+
+msgid "Upgrades and what to make: click the factory on the farm."
+msgstr "Nâng cấp và sản xuất: bấm vào xưởng ở nông trại."
 
 msgid "Usagi"
 msgstr "Usagi"

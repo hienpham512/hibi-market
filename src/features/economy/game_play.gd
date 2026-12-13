@@ -5895,74 +5895,67 @@ func _buy_item(f: FarmItemData, n: int = 3) -> void:
 
 
 func _store_animals(w: CatalogWindow) -> void:
-	var farm := places.places.get(&"farm") as FarmBase
-	_build_cards(w, farm, true)
-	for id: String in MarketRules.ANIMALS:  # (more animals and bigger pens, once a pen is built)
-		if not game.farm_built.has(id):
-			continue
-		var pen_id: String = id
-		var spec: Dictionary = MarketRules.ANIMALS[id]
-		var have: int = MarketRules.pen(game, id).size()
-		var cap: int = MarketRules.pen_capacity(game, id)
-		var price: int = MarketRules.next_animal_price(game, id)
-		w.card(_animal_icon(id, String(spec.product)), "%s  %d/%d" % [tr(String(ANIMAL_NAMES[id])), have, cap], tr("Full") if have >= cap else Money.t("%d銭") % price,
-			have < cap and game.coins >= price, func() -> void: _buy_animal(pen_id))
-		var step: int = int(game.pen_size.get(id, 0))
-		if step < (spec.expand as Array).size():
-			var e: Dictionary = MarketRules.next_pen_step(game, id)  # (D447)
-			w.card(String(FARM_ICONS[id]), tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
-				(tr("Level %d") % int(e.level)) if game.level < int(e.level) else Money.t("%d銭") % int(e.coins),
-				game.level >= int(e.level) and game.coins >= int(e.coins) and Materials.has_all(game, e.items), func() -> void: _expand_pen(pen_id),
-				Color("ffd27a"), func() -> void: open_building_info(pen_id, tr(String(FARM_NAMES.get(pen_id, pen_id)))))
-	w.note(tr("Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."))
+	_build_cards(w, true)
+	w.note(tr("More animals and a bigger pen: click the pen on the farm."))
 
 
-## The farm's buildings to build (a site until built): the pens (animals: true) or the workshops (the feed mill, the grill).
-func _build_cards(w: CatalogWindow, farm: FarmBase, animals: bool) -> void:
-	for id: String in MarketRules.FARM_BUILD:
-		if MarketRules.ANIMALS.has(id) != animals or id.contains("@"):
+## D510c (the owner: "fix Tama's store's animal pens and factories, and build mode, to fit what changed"): one card a
+## kind, as in Hibi Town: its picture and name, what it makes, how many stand, and its price, or why another can't be
+## bought yet (the ones there fully upgraded first; the one bought placed first). The ones for sale first, then the ones
+## waiting on an upgrade, then those for later levels. Upgrades and animals are in each building's own window.
+func _build_cards(w: CatalogWindow, animals: bool) -> void:
+	var rows: Array = []
+	for d: FarmBuildingData in MarketRules.farm_buildings():
+		if (d.kind == "pen") != animals:
 			continue
-		var spec: Array = MarketRules.FARM_BUILD[id]
-		# polish-03 #14: bought here into the storehouse, set down with build mode (Place…); D510 (the owner: "the player
-		# can have several of the same factory or pen, the next one dearer"): one more each time, up to 4
+		var id: String = String(d.id)
+		var block: StringName = MarketRules.copy_block(game, id)
+		var order: int = 2 if game.level < d.unlock_level else (1 if block != &"" else 0)
+		rows.append([order, d.unlock_level, d])
+	rows.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	for row: Array in rows:
+		var d: FarmBuildingData = row[2]
+		var id: String = String(d.id)
 		var built: int = MarketRules.copies_built(game, id)
-		var owned: int = int(game.decor_owned.get("building:" + id, 0))
 		var price: int = MarketRules.copy_price(game, id)
 		var block: StringName = MarketRules.copy_block(game, id)
+		var sub: String = (tr("Level %d") % d.unlock_level) if game.level < d.unlock_level else (tr("Place the one you have first")
+			if block == &"waiting" else (tr("Upgrade it fully first") if block == &"upgrade" else Money.t("%d銭") % price))
 		var bid: String = id
-		var sub: String = tr("Place the one you have first") if block == &"waiting" else (tr("Upgrade it fully first") if block == &"upgrade" \
-			else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else Money.t("%d銭") % price))
-		var card: Button = w.card(String(FARM_ICONS[id]), tr(String(FARM_NAMES[id])), sub,
-			block == &"" and game.level >= int(spec[1]) and game.coins >= price, func() -> void:
+		var card: Button = w.card(String(FARM_ICONS.get(id, d.icon)), tr(d.display_name), sub,
+			block == &"" and game.level >= d.unlock_level and game.coins >= price, func() -> void:
 				var r: BackendResult = await ask(&"pay_build_cart", {"items": [{"key": "building:" + bid, "qty": 1}]})
 				if r.accepted:
 					_sound(&"coin")
 					hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
-					_refresh_window())
-		if built > 0 or owned > 0:  # (how many stand, how many wait to be placed)
-			BuildShop.tag(card, (tr("%d built") % built) + ("  ·  " + tr("%d to place") % owned if owned > 0 else ""), Color("8a6a3a"))
+					_refresh_window(), Color("ffd27a"), func() -> void: open_building_info(bid, tr(d.display_name)))
+		if built > 0:
+			BuildShop.tag(card, tr("%d built") % built, Color("8a6a3a"))
+		var line: String = farm_building_line(id)
+		if not line.is_empty():
+			BuildShop.what_line(card, line)
+
+
+## D510c: what a farm building is for, in a few words: a factory's first goods ("Makes Iburigakko, Smoked ayu…"), a
+## pen's animal and what it gives ("Hens · Egg").
+func farm_building_line(id: String) -> String:
+	var base: String = MarketRules.base_of(id)
+	if MarketRules.ANIMALS.has(base):
+		var product: ItemData = game.items.get(StringName(String(MarketRules.ANIMALS[base].product))) as ItemData
+		return tr("Gives %s") % (tr(product.display_name) if product != null else String(MarketRules.ANIMALS[base].product))
+	var made: Array[String] = []
+	for r: RecipeData in _recipes_for(base):
+		var out: ItemData = game.items.get(r.output) as ItemData
+		if out != null and not made.has(tr(out.display_name)):
+			made.append(tr(out.display_name))
+	if made.is_empty():
+		return ""
+	return tr("Makes %s") % (", ".join(made.slice(0, 2)) + (" …" if made.size() > 2 else ""))
 
 
 func _store_workshops(w: CatalogWindow) -> void:
-	var farm := places.places.get(&"farm") as FarmBase
-	if farm == null:
-		return
-	_build_cards(w, farm, false)
-	for slot: BuildingSlot in farm.layout.buildings:
-		if MarketRules.ANIMALS.has(String(slot.id)) or slot.id == &"farm_store" \
-				or (MarketRules.FARM_BUILD.has(String(slot.id)) and not game.farm_built.has(String(slot.id))):
-			continue
-		var top: bool = slot.level >= slot.levels.size()
-		var cost: Dictionary = GameState.upgrade_cost(slot.level)
-		var ws: BuildingSlot = slot
-		var mats: Dictionary = Materials.upgrade_items(slot.level)
-		w.card(String(FARM_ICONS.get(String(slot.id), "fac_" + String(slot.id) if Icons.get_icon("fac_" + String(slot.id)) != null else _workshop_icon(slot.id))), "%s  Lv%d" % [tr(slot.display_name), slot.level],
-			tr("Top level") if top else Money.t("%d銭") % int(cost.coins) + (Money.t(" +%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
-				+ "  " + _materials_text(mats),
-			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox) and Materials.has_all(game, mats), func() -> void:
-				close_window()
-				await _upgrade(farm, ws), Color("ffd27a"), func() -> void: open_building_info(String(ws.id), tr(ws.display_name)))
-	w.note(tr("Each level: one more place in the queue and faster work."))
+	_build_cards(w, false)
+	w.note(tr("Upgrades and what to make: click the factory on the farm."))
 
 
 ## D505 (the owner: "factory and pen cards should show that thing, not its goods"): an animal's own picture.

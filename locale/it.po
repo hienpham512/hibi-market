@@ -93,9 +93,6 @@ msgstr "%d compiti oggi, %d riscossi. Più compiti man mano che la città cresce
 msgid "%d things found"
 msgstr "%d ritrovamenti"
 
-msgid "%d to place"
-msgstr "%d da piazzare"
-
 msgid "%d unread"
 msgstr "%d non lette"
 
@@ -1263,9 +1260,6 @@ msgstr "Clicca un lotto sulla mappa per comprarlo"
 msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
 msgstr "Clicca una risaia (i quadrati allagati) per piantare: le risaie non vogliono la zappa."
 
-msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
-msgstr "Clicca un animale per nutrirlo o raccogliere ciò che dà; clicca il pollaio o la stalla per nutrirli e raccogliere tutto."
-
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Clicca su un animale per nutrirlo; quando è pronto, clicca di nuovo per raccogliere.\nCon il mangime o il cesto in mano, passa sugli animali per farli tutti."
 
@@ -1727,9 +1721,6 @@ msgstr "Tessuto tinto"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Ogni lavoro parte subito e procede accanto agli altri, anche quando non ci sei. Migliora per più postazioni e velocità."
-
-msgid "Each level: one more place in the queue and faster work."
-msgstr "Ogni livello: un posto in più in coda e lavoro più veloce."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Ogni nuovo livello sblocca nuove colture, negozi e decorazioni."
@@ -2309,6 +2300,9 @@ msgstr "Dato dagli animali di: %s"
 
 msgid "Gives"
 msgstr "Dà"
+
+msgid "Gives %s"
+msgstr "Dà %s"
 
 msgid "Go board"
 msgstr "Goban"
@@ -3321,6 +3315,9 @@ msgstr "Rendi la città bella come un tempo e riaccenderemo la Grande Lanterna."
 msgid "Makes"
 msgstr "Produce"
 
+msgid "Makes %s"
+msgstr "Produce %s"
+
 msgid "Makes soap from goat milk and honey."
 msgstr "Fa sapone con latte di capra e miele."
 
@@ -3464,6 +3461,9 @@ msgstr "Luna"
 
 msgid "Moonlit"
 msgstr "Al chiaro di luna"
+
+msgid "More animals and a bigger pen: click the pen on the farm."
+msgstr "Più animali e recinto più grande: clicca il recinto nella fattoria."
 
 msgid "More from gathering"
 msgstr "Più dalla raccolta"
@@ -5856,9 +5856,6 @@ msgstr "Gli attrezzi durano l'8% in più per grado."
 msgid "Tools last longer"
 msgstr "Attrezzi più durevoli"
 
-msgid "Top level"
-msgstr "Livello massimo"
-
 msgid "Toshi"
 msgstr "Toshi"
 
@@ -6053,6 +6050,9 @@ msgstr "Migliorato! %d posti in coda."
 
 msgid "Upgrades"
 msgstr "Miglioramenti"
+
+msgid "Upgrades and what to make: click the factory on the farm."
+msgstr "Potenziamenti e produzione: clicca il laboratorio nella fattoria."
 
 msgid "Usagi"
 msgstr "Usagi"
