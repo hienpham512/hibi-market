@@ -84,6 +84,9 @@ msgstr "%d곳 품절"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "오늘 할 일 %d개, 받은 보상 %d개. 마을이 자랄수록 할 일이 늘어요."
 
+msgid "%d things found"
+msgstr "%d개 발견"
+
 msgid "%d unread"
 msgstr "읽지 않음 %d개"
 
@@ -1952,6 +1955,9 @@ msgstr "선반 채우기"
 
 msgid "Fill the order"
 msgstr "주문 처리"
+
+msgid "Finds"
+msgstr "발견한 것"
 
 msgid "Fine finish"
 msgstr "섬세한 마무리"

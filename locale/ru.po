@@ -84,6 +84,9 @@ msgstr "Распродано лавок: %d"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "Сегодня заданий: %d, получено: %d. Чем больше город, тем больше заданий."
 
+msgid "%d things found"
+msgstr "Найдено: %d"
+
 msgid "%d unread"
 msgstr "Непрочитанных: %d"
 
@@ -1952,6 +1955,9 @@ msgstr "Заполнить полку"
 
 msgid "Fill the order"
 msgstr "Выполнить заказ"
+
+msgid "Finds"
+msgstr "Находки"
 
 msgid "Fine finish"
 msgstr "Тонкая отделка"

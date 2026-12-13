@@ -21,8 +21,12 @@ const TYPES: Dictionary = {
 	"achievement": ["medal", "Achievements"],
 	"resident": ["house_in", "New residents"],
 	"story": ["scroll", "Stories"],
+	"find": ["wood", "Finds"],  # (D471: materials found on the farm, gathered in the forest and on the mountain)
 }
-const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories"]  # i18n
+const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories", "Finds"]  # i18n
+## D471 (the owner: "remove these cards; the player checks the bell. They are for farming materials found, a nail,
+## or the forest and mountain"): only these kinds also pop up on screen (NotificationStack); every kind is in the bell.
+const POP_UP: Array[String] = ["find"]
 ## Polish-01 item 11: a note deletes itself after this many real seconds (one game day, 24 minutes); none outlive
 ## the game (they are never saved).
 const LIFETIME: int = 24 * 60

@@ -84,6 +84,9 @@ msgstr "%d quầy hết hàng"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "Hôm nay có %d nhiệm vụ, đã nhận %d. Thị trấn càng lớn càng nhiều nhiệm vụ."
 
+msgid "%d things found"
+msgstr "Tìm thấy %d thứ"
+
 msgid "%d unread"
 msgstr "%d chưa đọc"
 
@@ -1952,6 +1955,9 @@ msgstr "Bày đầy kệ"
 
 msgid "Fill the order"
 msgstr "Giao đơn"
+
+msgid "Finds"
+msgstr "Đồ tìm thấy"
 
 msgid "Fine finish"
 msgstr "Hoàn thiện tinh xảo"

@@ -68,8 +68,11 @@ func bind(to: Notifications) -> void:
 	notes.posted.connect(show_note)
 
 
-## A note on top (or, if it is already shown — merged — refreshed in place).
+## A note on top (or, if it is already shown — merged — refreshed in place). D471: only the kinds that pop up
+## (Notifications.POP_UP: finds); the rest wait in the bell's list.
 func show_note(note: Dictionary) -> void:
+	if not Notifications.POP_UP.has(String(note.get("type", ""))):
+		return
 	for i: int in SHOWN:
 		if not (_held[i] as Dictionary).is_empty() and int(_held[i].id) == int(note.id):
 			_fill(i, note)

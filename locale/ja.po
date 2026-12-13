@@ -84,6 +84,9 @@ msgstr "%d軒が売り切れ"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "今日のタスク %d 件、受け取り済み %d 件。町が育つとタスクが増えます。"
 
+msgid "%d things found"
+msgstr "%d個見つけた"
+
 msgid "%d unread"
 msgstr "未読%d件"
 
@@ -1952,6 +1955,9 @@ msgstr "棚をいっぱいに"
 
 msgid "Fill the order"
 msgstr "注文に応える"
+
+msgid "Finds"
+msgstr "見つけたもの"
 
 msgid "Fine finish"
 msgstr "丁寧な仕上げ"

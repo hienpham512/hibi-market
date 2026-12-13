@@ -2018,7 +2018,7 @@ func _show_drop(r: BackendResult) -> void:
 		return
 	var id := String(r.data.drop)
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
-	hud.toast(tr("Found: %s!") % (tr(item.display_name) if item != null else id))
+	notify("find", tr("Found: %s!") % (tr(item.display_name) if item != null else id), null, tr("%d things found"), id)  # (D471)
 	var p: PlaceBase = place()
 	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
 	if p != null and cam != null:
@@ -5926,6 +5926,8 @@ func _gather(p: PlaceBase, index: int) -> void:
 		hud.toast(tr("%s find: %s!") % [tr(t.display_name) if t != null else "", Icons.name_of(material)])
 		_sound(&"chime")
 	_sound(&"pop")
+	if p.place_id in [&"forest", &"mountain"]:  # (D471: what the forest and the mountain give, in a find card)
+		notify("find", "%s ×%d" % [Icons.name_of(material), int(r.data.count)], null, tr("%d things found"), material)
 	_shake(p.piece_nodes[index])  # (the spot rustles as it gives: after the rule said yes)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
 	p.float_pop(at, material, "+%d" % int(r.data.count))

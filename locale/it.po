@@ -84,6 +84,9 @@ msgstr "%d bancarelle esaurite"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "%d compiti oggi, %d riscossi. Più compiti man mano che la città cresce."
 
+msgid "%d things found"
+msgstr "%d ritrovamenti"
+
 msgid "%d unread"
 msgstr "%d non lette"
 
@@ -1952,6 +1955,9 @@ msgstr "Riempi lo scaffale"
 
 msgid "Fill the order"
 msgstr "Completa l'ordine"
+
+msgid "Finds"
+msgstr "Ritrovamenti"
 
 msgid "Fine finish"
 msgstr "Rifinitura fine"
