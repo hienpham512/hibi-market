@@ -261,6 +261,9 @@ msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 msgid "(not enough coins)"
 msgstr "（钱不够）"
 
+msgid "(not enough kokorozuke)"
+msgstr "（心付不足）"
+
 msgid ", "
 msgstr "、"
 
@@ -402,6 +405,9 @@ msgstr "新季节：%d 个订单已换成现在能做的。"
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "小镇氛围越好，他们来得越快。"
 
+msgid "A packet of %d seeds · %d心付"
+msgstr "一包%d粒种子 · %d心付"
+
 msgid "A packet of %d seeds · %d銭"
 msgstr "一包%d粒种子 · %d銭"
 
@@ -428,6 +434,9 @@ msgstr "稀有种子"
 
 msgid "A sale at a level-1 stall"
 msgstr "1级摊位的一次售卖"
+
+msgid "A sapling"
+msgstr "树苗"
 
 msgid "A sapling could not be planted there."
 msgstr "那里种不了树苗。"
@@ -744,6 +753,9 @@ msgstr "澡堂"
 msgid "Bathroom"
 msgstr "浴室"
 
+msgid "Bears"
+msgstr "结出"
+
 msgid "Beaten earth"
 msgstr "夯土地面"
 
@@ -914,6 +926,9 @@ msgstr "让每个角落都热闹起来：小摊、游戏、音乐。妖怪们最
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "把货带来，我卖给还会来的客人。我的货架会从你的仓库补货。"
+
+msgid "Brought a neighbour's request"
+msgstr "送去了邻居的请求"
 
 msgid "Brought by the merchant ship"
 msgstr "由商船运来"
@@ -1434,6 +1449,9 @@ msgstr "木箱"
 msgid "Cream plaster"
 msgstr "米色灰泥"
 
+msgid "Creatures"
+msgstr "生物"
+
 msgid "Crop land"
 msgstr "耕地"
 
@@ -1613,6 +1631,9 @@ msgstr "详情"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "我跟你说过我丢的那个鱼饵吗？被湖里最大的鲤鱼叼走了。"
+
+msgid "Did some work"
+msgstr "干了些活"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
@@ -2006,6 +2027,9 @@ msgstr "摆满货架"
 
 msgid "Fill the order"
 msgstr "完成订单"
+
+msgid "Filled a board order"
+msgstr "完成了告示板订单"
 
 msgid "Finds"
 msgstr "发现"
@@ -3957,6 +3981,9 @@ msgstr "每块稻田多1份米"
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "一个名字两处用：市集大门和农场招牌。"
 
+msgid "One tree · %d心付"
+msgstr "一棵树 · %d心付"
+
 msgid "Only when it rains"
 msgstr "只在下雨时"
 
@@ -4634,6 +4661,9 @@ msgstr "用心付加速"
 
 msgid "Rush: finish now"
 msgstr "加速：立即完成"
+
+msgid "Rushed"
+msgstr "加速了"
 
 msgid "Ryo"
 msgstr "亮"
@@ -5813,6 +5843,9 @@ msgstr "俊"
 
 msgid "Total"
 msgstr "合计"
+
+msgid "Total: %d心付"
+msgstr "合计：%d心付"
 
 msgid "Total: %d銭"
 msgstr "合计：%d銭"

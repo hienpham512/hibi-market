@@ -15,6 +15,7 @@ const WIDTH: float = 340.0
 var price: int = 0
 var most: int = 99
 var coins: int = 0
+var kokoro: bool = false
 var count: int = 1
 var _done: Callable
 var _count: Label
@@ -28,6 +29,7 @@ static func ask(parent: Node, options: Dictionary, on_confirm: Callable) -> BuyP
 	var popup := BuyPopup.new()
 	popup.price = int(options.get("price", 0))
 	popup.coins = int(options.get("coins", 0))
+	popup.kokoro = bool(options.get("kokoro", false))  # (D505: priced in kokorozuke)
 	popup.most = maxi(1, int(options.get("most", 99)))
 	popup._done = on_confirm
 	popup._build(options)
@@ -140,7 +142,8 @@ func _sync() -> void:
 	_count.text = str(count)
 	var total: int = price * count
 	var short: bool = total > coins
-	_total.text = Money.t(tr("Total: %d銭")) % total + ("   " + tr("(not enough coins)") if short else "")
+	_total.text = Money.t(tr("Total: %d心付") if kokoro else tr("Total: %d銭")) % total \
+		+ ("   " + (tr("(not enough kokorozuke)") if kokoro else tr("(not enough coins)")) if short else "")
 	_total.add_theme_color_override(&"font_color", Color("ff8a72") if short else Color("ffd27a"))
 	_buy.disabled = short
 	_less.disabled = count <= 1

@@ -186,7 +186,8 @@ func _ready() -> void:
 	_scroll = ScrollContainer.new()
 	# D465 (the owner's screenshot: the Staff window ran off the screen, its ✕ out of reach): the list is as wide as
 	# its rows but never wider than the screen leaves; what is still wider scrolls inside the window (_fit)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	# D505 (the owner: "no horizontal scroll in any window"): never sideways; rows shrink to fit instead (_tidy_row)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
 	var list_col := VBoxContainer.new()  # (D490: the tab's sticky header over its scrolling list)
 	list_col.add_theme_constant_override(&"separation", 8)
@@ -552,6 +553,7 @@ func header(control: Control) -> void:
 
 
 func row(control: Control) -> void:
+	_tidy_row(control)
 	# D494: a list row with a picture (a person, a good) sits on a soft card of its own, so each reads as one thing
 	if control is HBoxContainer and not control.has_meta(&"no_card") and _has_picture(control):
 		var card := PanelContainer.new()
@@ -570,6 +572,34 @@ func row(control: Control) -> void:
 		_rows.add_child(card)
 		return
 	_rows.add_child(control)
+
+
+## D505 (the owner: "the buttons and selectors scale when they should not"): in a row, buttons and selectors keep
+## their own height (centred, never stretched to a tall row), a selector clips long words instead of widening the row,
+## and wrapping words can shrink, so a row fits the window with no sideways scroll.
+static func _tidy_row(n: Node) -> void:
+	for c: Node in n.get_children():
+		if c is Button:
+			var b := c as Button
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			b.custom_minimum_size.y = minf(b.custom_minimum_size.y, 34.0)
+			if b is OptionButton:
+				(b as OptionButton).fit_to_longest_item = false
+				b.clip_text = true
+				b.custom_minimum_size.x = clampf(b.custom_minimum_size.x, 110.0, 150.0)
+		elif c is TextureRect or c is Panel or (c is PanelContainer and n is HBoxContainer):
+			# (D505, the owner's screenshot: a round face stretched to an oval in a tall Sales row: pictures and
+			# their rings keep their shape, centred)
+			# (the owner: "the avatar at the top left of the card": pictures sit at the row's top)
+			(c as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			if c is PanelContainer:
+				_tidy_row(c)
+		elif c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF:
+			(c as Label).custom_minimum_size.x = minf((c as Label).custom_minimum_size.x, 120.0)
+		elif c is BoxContainer or c is PanelContainer or c is MarginContainer:
+			if c is BoxContainer and (c as Control).custom_minimum_size.x > 120.0:
+				(c as Control).custom_minimum_size.x = 120.0
+			_tidy_row(c)
 
 
 static func _has_picture(row_node: Control) -> bool:

@@ -261,6 +261,9 @@ msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아�
 msgid "(not enough coins)"
 msgstr "(돈이 부족해요)"
 
+msgid "(not enough kokorozuke)"
+msgstr "(마음 팁이 부족해요)"
+
 msgid ", "
 msgstr ", "
 
@@ -402,6 +405,9 @@ msgstr "새 계절: 주문 %d건을 지금 만들 수 있는 것으로 바꿨어
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "마을 분위기가 좋을수록 더 빨리 와요."
 
+msgid "A packet of %d seeds · %d心付"
+msgstr "씨앗 %d개 한 봉지 · %d心付"
+
 msgid "A packet of %d seeds · %d銭"
 msgstr "씨앗 %d개 한 봉지 · %d銭"
 
@@ -428,6 +434,9 @@ msgstr "희귀한 씨앗"
 
 msgid "A sale at a level-1 stall"
 msgstr "레벨 1 노점의 판매 한 번"
+
+msgid "A sapling"
+msgstr "묘목"
 
 msgid "A sapling could not be planted there."
 msgstr "그곳에는 묘목을 심을 수 없었어요."
@@ -744,6 +753,9 @@ msgstr "목욕탕"
 msgid "Bathroom"
 msgstr "욕실"
 
+msgid "Bears"
+msgstr "열매"
+
 msgid "Beaten earth"
 msgstr "흙바닥"
 
@@ -914,6 +926,9 @@ msgstr "구석구석 활기를 불어넣어요: 노점, 놀이, 음악. 요괴�
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "물건을 가져오면 아직 오는 손님들에게 팔게요. 선반은 당신의 창고에서 채워요."
+
+msgid "Brought a neighbour's request"
+msgstr "이웃의 부탁을 전했어요"
 
 msgid "Brought by the merchant ship"
 msgstr "상선이 가져와요"
@@ -1434,6 +1449,9 @@ msgstr "나무 상자"
 msgid "Cream plaster"
 msgstr "크림색 회반죽"
 
+msgid "Creatures"
+msgstr "생물"
+
 msgid "Crop land"
 msgstr "밭"
 
@@ -1613,6 +1631,9 @@ msgstr "자세히"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉어가 물고 갔지."
+
+msgid "Did some work"
+msgstr "일을 했어요"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들이 기뻐해요."
@@ -2006,6 +2027,9 @@ msgstr "선반 채우기"
 
 msgid "Fill the order"
 msgstr "주문 처리"
+
+msgid "Filled a board order"
+msgstr "게시판 주문을 채웠어요"
 
 msgid "Finds"
 msgstr "발견한 것"
@@ -3957,6 +3981,9 @@ msgstr "논마다 쌀 하나 더"
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
 
+msgid "One tree · %d心付"
+msgstr "나무 한 그루 · %d心付"
+
 msgid "Only when it rains"
 msgstr "비 올 때만"
 
@@ -4634,6 +4661,9 @@ msgstr "고코로즈케로 서두르기"
 
 msgid "Rush: finish now"
 msgstr "서두르기: 지금 완성"
+
+msgid "Rushed"
+msgstr "서둘렀어요"
 
 msgid "Ryo"
 msgstr "료"
@@ -5813,6 +5843,9 @@ msgstr "토시"
 
 msgid "Total"
 msgstr "합계"
+
+msgid "Total: %d心付"
+msgstr "합계: %d心付"
 
 msgid "Total: %d銭"
 msgstr "합계: %d銭"

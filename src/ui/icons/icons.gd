@@ -177,7 +177,9 @@ static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 
 ## An icon and a number side by side (a counter, an ingredient: "[icon] 3/5").
 static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT, art: bool = false) -> HBoxContainer:
-	if not name_of(id).is_empty():
+	# (D505: a tile's corner badge holds a count ("×3", "2/5", "12"); a sentence beside a good's picture stays a
+	# sentence, never squeezed into the badge)
+	if not name_of(id).is_empty() and text.length() <= 8 and not text.contains(":"):
 		return item_tile(id, text, size, colour)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)

@@ -6459,3 +6459,19 @@ specifically". A made good's details now say "Made at the Smokehouse · 4 min" (
 "From: Daikon ×4"; a stall dish "Cooked at the Oden stall, as it is bought"; an import "Brought by the merchant ship".
 The older "Made at … from / Takes" lines further down are gone (told once, at the top). "Sold at" names the places
 that sell it ("Fishmonger, Sushi stall") instead of the family's id. Shot win_info_iburigakko.png.
+
+## D505 — Window fixes and store pictures (13 Dec 2026)
+The owner's screenshots and notes, one batch:
+- Windows never scroll sideways (CatalogWindow: SCROLL_MODE_DISABLED); each row is tidied (_tidy_row): buttons and
+  selectors keep their height, centred, never stretched by a tall row; selectors clip long words (no fit to the longest
+  item); wrapping words shrink to 120 px; pictures and their rings keep their shape and sit at the row's top-left.
+- The skill tree: opened from the Town window, that window waits (no Esc, no outside click) and comes back when the
+  tree closes; zoomed in, its wedges, rings and lines stay (drawn by the view, not the small moving canvas, culled).
+- Storehouse: a Creatures section (bugs and animals caught in the woods and on the mountain; not wool or chestnuts).
+- Tama's store: no Staff tab (the Staff button does it); factories and pens show the building (fac_<id>, now also the
+  farm's own workshops), the animals to buy their animal; trees their own picture (tree_<id>, from each model) and a
+  tree's details show the tree, what it bears and how often; the rare maple and cherry (no fruit) are sold among the
+  Decorations; kokorozuke items (rare seeds, rare trees) have the coin items' quantity window (buy_rare qty).
+- Never an id on screen: the work log says words for every job (give_request, fill_order, rush; else "Did some
+  work"); a Sales tab's "Best seller" is a picture and words (was squeezed into a tile's corner badge); Icons.amount
+  makes a tile only for a short count.

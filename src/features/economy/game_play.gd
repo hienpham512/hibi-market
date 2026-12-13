@@ -3071,6 +3071,8 @@ func _fill_stall_upgrade(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> 
 ## A small picture for a row: a customer's or a staff member's portrait (in a frame of `frame` colour), or an item.
 func _row_picture(tex: Texture2D, size: float, frame: Color = Color(0, 0, 0, 0)) -> Control:
 	var box := PanelContainer.new()
+	box.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # (D505: round, never stretched by a tall row; at its top)
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(frame, 0.35) if frame.a > 0.0 else Color(0, 0, 0, 0)
 	style.border_color = frame
@@ -3121,7 +3123,20 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		head.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % fox, 26.0, Color(0.7, 0.85, 1.0)))
 	if not best.is_empty():
 		var item: ItemData = game.items.get(StringName(best)) as ItemData
-		head.add_child(Icons.amount(best, tr("Best seller: %s (%d)") % [tr(item.display_name) if item != null else best, int(counts[best])], 26.0, UiPanel.TEXT))
+		# (D505, the owner's screenshot: as an item tile its words went in the corner badge meant for "×3": a picture
+		# and plain words beside it)
+		var bs := HBoxContainer.new()
+		bs.add_theme_constant_override(&"separation", 6)
+		var bp := TextureRect.new()
+		bp.texture = Icons.best(best)
+		bp.custom_minimum_size = Vector2(26, 26)
+		bp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		bs.add_child(bp)
+		var bl: Label = _plain(tr("Best seller: %s (%d)") % [tr(item.display_name) if item != null else best, int(counts[best])], 10)
+		bl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		bs.add_child(bl)
+		head.add_child(bs)
 	w.row(head)
 	if sales.is_empty():
 		w.note(tr("No sales here yet this market day.") if game.market_open_at > 0 else tr("The market is closed: open it and customers come to buy."))
@@ -3887,6 +3902,7 @@ func open_storehouse() -> void:
 		["egg", tr("Animal goods"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "animal")],
 		["shop", tr("Made goods"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "made")],
 		["wood", tr("Materials"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "materials")],
+		["net", tr("Creatures"), func(win: CatalogWindow) -> void: _storehouse_kind(win, "creatures")],
 		["seed_bag", tr("Seeds"), _storehouse_seeds],
 		["category_decor", tr("Decorations"), _storehouse_decor], ["coin", tr("Sell"), _store_sell]]  # (#26: selling is here now)
 	open_window(w)
@@ -3904,6 +3920,15 @@ func _storehouse_goods(w: CatalogWindow) -> void:
 
 ## D481: which storehouse section a good is in.
 func _storehouse_section(item: ItemData) -> String:
+	# (D505, the owner: "why are animals among the materials?": the bugs and animals caught in the woods and on the
+	# mountain have their own section)
+	var pen_good: bool = false
+	for pen: Variant in MarketRules.ANIMALS.values():
+		if String((pen as Dictionary).get("product", "")) == String(item.id):
+			pen_good = true
+	for f: ForestFindData in MarketRules.all_finds():
+		if not pen_good and f.item == item.id and String(f.group) in ["animal", "critter"]:
+			return "creatures"
 	match item.kind:
 		ItemData.Kind.CROP:
 			return "crops"
@@ -5585,7 +5610,7 @@ const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoa
 ## Polish-03 #13–14 (the owner: "Tama's store: seeds, trees, tools, farming items, decorations, factories, animal pens;
 ## a Staff button to hire staff"): factories and pens are bought here and placed with build mode (Place…).
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["sickle", "Tools"], ["fertilizer", "Farming items"],
-	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"], ["person", "Staff"]]
+	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"]]  # (D505: no Staff: the Staff button)
 const _WORDS_STORE_3: Array = ["Tools", "Factories", "Animal pens", "Staff"]  # i18n
 const BUILD_TABS: Array = [["star", "Workshops"], ["egg", "Animals"], ["ayu", "Waters"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -5602,7 +5627,7 @@ func open_farm_store(tab: int = -1) -> void:
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
 	w.info_for = open_info  # (polish-01 item 38: every item's details)
-	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals, _store_staff]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals]
 	_store_tab = clampi(_store_tab, 0, STORE_TABS.size() - 1)
 	w.tab = _store_tab
 	for i: int in STORE_TABS.size():
@@ -5792,16 +5817,25 @@ func _rare_cards(w: CatalogWindow, kind: String) -> void:
 			var price: int = RareSeeds.seed_price(item)
 			var id := String(item.id)
 			w.card(id, "%s  ×%d" % [tr(item.display_name), int(game.seeds.get(id, 0))], Money.t(tr("%d seeds · %d狐")) % [RareSeeds.PACK, price],
-				game.kokorozuke >= price, func() -> void: _buy_rare("seed", id))
+				game.kokorozuke >= price, func() -> void: _ask_rare("seed", id, item.display_name, price,
+					Money.t(tr("A packet of %d seeds · %d心付")) % [RareSeeds.PACK, price], int(game.seeds.get(id, 0))))
 	else:
 		for id: String in RareSeeds.TREES:
 			var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
 			w.card(d.icon if d != null else "sapling", tr(d.display_name) if d != null else id, Money.t("%d狐") % RareSeeds.TREE_PRICE,
-				game.kokorozuke >= RareSeeds.TREE_PRICE, func() -> void: _buy_rare("tree", id))
+				game.kokorozuke >= RareSeeds.TREE_PRICE, func() -> void: _ask_rare("tree", id, d.display_name if d != null else id,
+					RareSeeds.TREE_PRICE, Money.t(tr("One tree · %d心付")) % RareSeeds.TREE_PRICE, int(game.build_inventory.get(id, 0))))
 
 
-func _buy_rare(kind: String, id: String) -> void:
-	var r: BackendResult = await ask(&"buy_rare", {"kind": kind, "id": id})
+## D505: how many, then Buy (the coin buy window, priced in kokorozuke).
+func _ask_rare(kind: String, id: String, title: String, price: int, unit: String, owned: int) -> void:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(id)) if kind == "tree" else null
+	BuyPopup.ask(hud, {"icon": d.icon if d != null else id, "title": tr(title), "owned": owned, "price": price,
+		"coins": game.kokorozuke, "kokoro": true, "most": 99, "unit": unit}, func(n: int) -> void: _buy_rare(kind, id, n))
+
+
+func _buy_rare(kind: String, id: String, qty: int = 1) -> void:
+	var r: BackendResult = await ask(&"buy_rare", {"kind": kind, "id": id, "qty": qty})
 	if r.accepted:
 		_sound(&"coin")
 		hud.toast(tr("Bought: it waits in your storehouse. Place it with Build.") if kind == "tree" else tr("%d rare seeds in hand.") % int(r.data.count))
@@ -5865,7 +5899,7 @@ func _store_animals(w: CatalogWindow) -> void:
 		var have: int = MarketRules.pen(game, id).size()
 		var cap: int = MarketRules.pen_capacity(game, id)
 		var price: int = MarketRules.next_animal_price(game, id)
-		w.card(String(spec.product), "%s  %d/%d" % [tr(String(ANIMAL_NAMES[id])), have, cap], tr("Full") if have >= cap else Money.t("%d銭") % price,
+		w.card(_animal_icon(id, String(spec.product)), "%s  %d/%d" % [tr(String(ANIMAL_NAMES[id])), have, cap], tr("Full") if have >= cap else Money.t("%d銭") % price,
 			have < cap and game.coins >= price, func() -> void: _buy_animal(pen_id))
 		var step: int = int(game.pen_size.get(id, 0))
 		if step < (spec.expand as Array).size():
@@ -5913,7 +5947,7 @@ func _store_workshops(w: CatalogWindow) -> void:
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
 		var ws: BuildingSlot = slot
 		var mats: Dictionary = Materials.upgrade_items(slot.level)
-		w.card(_workshop_icon(slot.id), "%s  Lv%d" % [tr(slot.display_name), slot.level],
+		w.card(String(FARM_ICONS.get(String(slot.id), "fac_" + String(slot.id) if Icons.get_icon("fac_" + String(slot.id)) != null else _workshop_icon(slot.id))), "%s  Lv%d" % [tr(slot.display_name), slot.level],
 			tr("Top level") if top else Money.t("%d銭") % int(cost.coins) + (Money.t(" +%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
 				+ "  " + _materials_text(mats),
 			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox) and Materials.has_all(game, mats), func() -> void:
@@ -5922,10 +5956,42 @@ func _store_workshops(w: CatalogWindow) -> void:
 	w.note(tr("Each level: one more place in the queue and faster work."))
 
 
+## D505 (the owner: "factory and pen cards should show that thing, not its goods"): an animal's own picture.
+const _ANIMAL_ART: Dictionary = {"chicken_coop": "animal_a01_chicken", "cow_barn": "animal_a02_cow", "duck_house": "animal_a05_duck",
+	"goat_shed": "animal_a07_goat", "sheep_fold": "animal_a08_sheep", "rabbit_hutch": "animal_a09_rabbit"}
+func _animal_icon(pen: String, fallback: String) -> String:
+	var art: String = String(_ANIMAL_ART.get(pen, ""))
+	return art if not art.is_empty() and Icons.get_icon(art) != null else String(FARM_ICONS.get(pen, fallback))
+
+
 ## A workshop's picture: its first recipe's product.
 func _workshop_icon(ws: StringName) -> String:
 	var list: Array[RecipeData] = _recipes_for(String(ws))
 	return String(list[0].output) if not list.is_empty() else "star"
+
+
+## D505 (the owner: "a tree's details should show the tree, not the fruit"): the tree, what it bears and how often.
+func _tree_info(t: TreeData) -> bool:
+	var fruit: ItemData = game.items.get(t.fruit) as ItemData
+	var lines: Array = []
+	lines.append([String(t.fruit), tr("Bears"), "%s ×%d" % [tr(fruit.display_name) if fruit != null else String(t.fruit), t.fruit_count]])
+	lines.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(t.first_seconds), _time_words(t.regrow_seconds)]])
+	lines.append(["coin", tr("A sapling"), Money.t("%d銭") % t.sapling_cost])
+	lines.append(["storehouse", tr("You have"), "×%d" % int(game.saplings.get(String(t.id), 0))])
+	lines.append(["land", tr("Stands on"), tr("Grass and paths on the farm")])
+	lines.append(["star", tr("Opens at"), tr("Level %d") % t.unlock_level])
+	var card := InfoCard.new()
+	card.icon_id = _tree_icon(t)
+	card.title_text = tr(t.display_name)
+	card.lines = lines
+	card.preview = load(t.model) as PackedScene if ResourceLoader.exists(t.model) else null
+	add_child(card)
+	return true
+
+
+## D505: a tree's own picture (tree_<id>, from its model), else its fruit.
+func _tree_icon(t: TreeData) -> String:
+	return "tree_" + String(t.id) if Icons.get_icon("tree_" + String(t.id)) != null else String(t.fruit)
 
 
 func _store_decor(w: CatalogWindow) -> void:
@@ -5936,6 +6002,7 @@ func _store_decor(w: CatalogWindow) -> void:
 		w.card("catalog_" + String(e.id), tr(String(e.name)), (tr("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.cost),
 			not locked and game.coins >= int(e.cost), func() -> void:
 				_buy(e))  # (polish-03 #12: the store stays open)
+	_rare_cards(w, "tree")  # (D505: the rare trees, maple and cherry, are decorations)
 
 
 func _store_sell(w: CatalogWindow) -> void:
@@ -6383,14 +6450,15 @@ func _store_trees(w: CatalogWindow) -> void:
 		var locked: bool = t.unlock_level > game.level
 		var have: int = int(game.saplings.get(String(t.id), 0))
 		var tree: TreeData = t
-		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else Money.t("%d銭") % t.sapling_cost,
+		w.card(_tree_icon(t), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else Money.t("%d銭") % t.sapling_cost,
 			not locked and game.coins >= t.sapling_cost, func() -> void:  # (D188: how many, then Buy)
-				BuyPopup.ask(hud, {"icon": String(tree.fruit), "title": tr(tree.display_name), "owned": int(game.saplings.get(String(tree.id), 0)),
+				BuyPopup.ask(hud, {"icon": _tree_icon(tree), "title": tr(tree.display_name), "owned": int(game.saplings.get(String(tree.id), 0)),
 					"price": tree.sapling_cost, "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 a sapling")) % tree.sapling_cost,
 					"note": tr("Plant it on any open grass: first fruit in %s, then %d fruit again every %s.") % [_time_words(tree.first_seconds), tree.fruit_count, _time_words(tree.regrow_seconds)]},
 					func(n: int) -> void: _buy_saplings(tree, n)))
 	w.note(tr("Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."))
-	_rare_cards(w, "tree")
+	# (D505, the owner: "why are the maple and cherry trees here when they bear no fruit?": the rare trees are
+	# decorations: they are sold in the Decorations tab)
 	if place() is FarmBase:  # (polish-04 #12: tree build mode: only trees to place and move)
 		var plant: Button = UiStyle.button(tr("Plant trees"), 11)
 		plant.icon = Icons.best("sapling")
@@ -7402,10 +7470,17 @@ func _staff_row(who: String) -> Control:
 const WORK_VERBS: Dictionary = {"harvest": "Harvested", "plant": "Planted", "till": "Tilled", "craft": "Started making",
 	"collect": "Collected", "pick_fruit": "Picked", "fish": "Caught", "gather": "Gathered", "feed_animal": "Fed the animals",
 	"collect_animal": "Collected from the animals", "stock": "Restocked", "sell": "Sold", "deliver_order": "Delivered an order",
-	"buy_seeds": "Bought seeds", "care_plant": "Cared for", "take_order": "Took an order"}
+	"buy_seeds": "Bought seeds", "care_plant": "Cared for", "take_order": "Took an order",
+	"give_request": "Brought a neighbour's request", "fill_order": "Filled a board order", "rush": "Rushed"}
 const _WORDS_VERBS: Array = ["Harvested", "Planted", "Tilled", "Started making", "Collected", "Picked", "Caught", "Gathered",  # i18n
 	"Fed the animals", "Collected from the animals", "Restocked", "Sold", "Delivered an order", "Bought seeds",  # i18n
-	"Cared for", "Took an order"]  # i18n
+	"Cared for", "Took an order", "Brought a neighbour's request", "Filled a board order", "Rushed", "Did some work"]  # i18n
+
+
+## D505 (the owner: "give_request ×14" in the order keeper's details: "make sure this never happens anywhere"): the
+## words for a job in the work log; a job without words of its own says "Did some work", never its id.
+static func work_words(action: String) -> String:
+	return String(WORK_VERBS.get(action, "Did some work"))
 
 
 func open_helper_info(who: String) -> void:
@@ -7586,7 +7661,7 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(pic)
-		var what: String = tr(String(WORK_VERBS.get(action, action)))
+		var what: String = tr(work_words(action))
 		if not item.is_empty():
 			what += "  " + Icons.name_of(item)
 		row.add_child(_plain("%s  ×%d" % [what, int(sums[key])], 11))
@@ -10879,11 +10954,21 @@ func open_skill_tree() -> void:
 	_skill_screen.pan = _skill_pan
 	_skill_screen.build = _fill_skill_tree
 	var behind: CatalogWindow = _window if is_instance_valid(_window) else null
+	var closer: Variant = null
 	if behind != null:
 		behind.visible = false  # (the tree alone on the screen; the window comes back when it closes)
+		# D505 (the owner: "closing the skill tree closes the Town window"): the window waits, deaf to Esc and to
+		# clicks, while the tree is open, as a window opened from another does (D426)
+		behind.process_mode = Node.PROCESS_MODE_DISABLED
+		closer = behind.get_meta(&"closer", null)
+		if closer != null:
+			hud.closers.erase(closer)
 	_skill_screen.closed.connect(func() -> void:
 		if is_instance_valid(behind):
 			behind.visible = true
+			behind.process_mode = Node.PROCESS_MODE_INHERIT
+			if closer != null and not hud.closers.has(closer):
+				hud.closers.append(closer)
 		if _skill_screen.view() != null:
 			_skill_zoom = _skill_screen.view().zoom
 			_skill_pan = _skill_screen.view().pan
@@ -11165,6 +11250,8 @@ func _my_places(w: CatalogWindow) -> void:
 ## The details card for a good, a farm item or a decoration by its picture's id. `check_only`: whether there are
 ## details for it (a store card's "i" shows only then).
 func open_info(id: String, check_only: bool = false) -> bool:
+	if id.begins_with("tree_") and game.tree_types.has(StringName(id.trim_prefix("tree_"))):
+		return check_only or _tree_info(game.tree_types[StringName(id.trim_prefix("tree_"))] as TreeData)
 	var lines: Array = []
 	var title: String = ""
 	var icon: String = id

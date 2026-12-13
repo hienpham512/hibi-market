@@ -261,6 +261,9 @@ msgstr "(Фонарный перевозчик молча кланяется. Д
 msgid "(not enough coins)"
 msgstr "(не хватает монет)"
 
+msgid "(not enough kokorozuke)"
+msgstr "(не хватает кокородзукэ)"
+
 msgid ", "
 msgstr ", "
 
@@ -402,6 +405,9 @@ msgstr "Новый сезон: %d заказов заменены на выпо�
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Чем уютнее город (атмосфера), тем быстрее они приходят."
 
+msgid "A packet of %d seeds · %d心付"
+msgstr "Пакетик из %d семян · %d心付"
+
 msgid "A packet of %d seeds · %d銭"
 msgstr "Пакетик из %d семян · %d銭"
 
@@ -428,6 +434,9 @@ msgstr "Редкое семя"
 
 msgid "A sale at a level-1 stall"
 msgstr "Продажа в лавке 1-го уровня"
+
+msgid "A sapling"
+msgstr "Саженец"
 
 msgid "A sapling could not be planted there."
 msgstr "Здесь не удалось посадить саженец."
@@ -744,6 +753,9 @@ msgstr "Баня"
 msgid "Bathroom"
 msgstr "Ванная"
 
+msgid "Bears"
+msgstr "Плоды"
+
 msgid "Beaten earth"
 msgstr "Утоптанная земля"
 
@@ -914,6 +926,9 @@ msgstr "Оживите каждый уголок: лавки, игры, музы
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Привозите товар — я продам его тем, кто ещё приходит. Полки пополняются с вашего склада."
+
+msgid "Brought a neighbour's request"
+msgstr "Выполнил просьбу соседа"
 
 msgid "Brought by the merchant ship"
 msgstr "Привозит торговый корабль"
@@ -1434,6 +1449,9 @@ msgstr "Ящики"
 msgid "Cream plaster"
 msgstr "Кремовая штукатурка"
 
+msgid "Creatures"
+msgstr "Существа"
+
 msgid "Crop land"
 msgstr "Пашня"
 
@@ -1613,6 +1631,9 @@ msgstr "Подробнее"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Я рассказывал про блесну, что потерял? Её утащил самый большой карп в озере."
+
+msgid "Did some work"
+msgstr "Поработал"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Слышали? Ночью храмовый колокол зазвонил сам. Духи довольны."
@@ -2006,6 +2027,9 @@ msgstr "Заполнить полку"
 
 msgid "Fill the order"
 msgstr "Выполнить заказ"
+
+msgid "Filled a board order"
+msgstr "Выполнил заказ с доски"
 
 msgid "Finds"
 msgstr "Находки"
@@ -3957,6 +3981,9 @@ msgstr "Ещё один рис с каждого поля"
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Одно имя для обоих: на воротах рынка и вывеске фермы."
 
+msgid "One tree · %d心付"
+msgstr "Одно дерево · %d心付"
+
 msgid "Only when it rains"
 msgstr "Только в дождь"
 
@@ -4634,6 +4661,9 @@ msgstr "Ускорить за кокородзукэ"
 
 msgid "Rush: finish now"
 msgstr "Ускорить: готово сейчас"
+
+msgid "Rushed"
+msgstr "Ускорил"
 
 msgid "Ryo"
 msgstr "Рё"
@@ -5813,6 +5843,9 @@ msgstr "Тоси"
 
 msgid "Total"
 msgstr "Итого"
+
+msgid "Total: %d心付"
+msgstr "Итого: %d心付"
 
 msgid "Total: %d銭"
 msgstr "Итого: %d銭"

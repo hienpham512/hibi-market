@@ -53,7 +53,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_canvas = Control.new()
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_canvas.draw.connect(_draw_tree)
+	# (D505, the owner: "zoomed in, the background disappears": the wedges, rings and lines were drawn on the small
+	# moving canvas and got culled when it left the screen; the view itself draws them now, under the same transform)
 	add_child(_canvas)
 	_add_hub()
 	for s: SkillData in skills:
@@ -111,7 +112,15 @@ func centre(s: SkillData) -> Vector2:
 func _place_canvas() -> void:
 	_canvas.scale = Vector2.ONE * zoom
 	_canvas.position = (size if size != Vector2.ZERO else custom_minimum_size) / 2.0 + pan
-	_canvas.queue_redraw()
+	queue_redraw()
+
+
+func _draw() -> void:
+	if _canvas == null:
+		return
+	draw_set_transform(_canvas.position, 0.0, _canvas.scale)
+	_draw_tree()
+	draw_set_transform(Vector2.ZERO)
 
 
 func _notification(what: int) -> void:
@@ -124,7 +133,7 @@ func _process(delta: float) -> void:
 	if size != _last_size:  # (the window lays the view out after it is made: the hub kept in its middle)
 		_last_size = size
 		_place_canvas()
-	_canvas.queue_redraw()
+	queue_redraw()
 	var m: Vector2 = get_local_mouse_position()
 	if _card.visible and Rect2(Vector2.ZERO, size).has_point(m):  # (the card follows the mouse, inside the view)
 		_place_card(m + Vector2(22, 18))
@@ -164,7 +173,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _draw_tree() -> void:
-	var c: CanvasItem = _canvas
+	var c: CanvasItem = self
 	for i: int in branches.size():  # (each branch's sector: a soft wedge of its colour, its name by the outer ring)
 		var col: Color = BRANCH_COLOURS[i % BRANCH_COLOURS.size()]
 		var a: float = sector_angle(i)

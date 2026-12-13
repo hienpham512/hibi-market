@@ -261,6 +261,9 @@ msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồ
 msgid "(not enough coins)"
 msgstr "(không đủ tiền)"
 
+msgid "(not enough kokorozuke)"
+msgstr "(không đủ kokorozuke)"
+
 msgid ", "
 msgstr ", "
 
@@ -402,6 +405,9 @@ msgstr "Mùa mới: đã đổi %d đơn sang món làm được bây giờ."
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Thị trấn đẹp hơn (bầu không khí) sẽ thu hút họ sớm hơn."
 
+msgid "A packet of %d seeds · %d心付"
+msgstr "Một gói %d hạt · %d心付"
+
 msgid "A packet of %d seeds · %d銭"
 msgstr "Một gói %d hạt giống · %d銭"
 
@@ -428,6 +434,9 @@ msgstr "Một hạt giống hiếm"
 
 msgid "A sale at a level-1 stall"
 msgstr "Một lần bán ở sạp cấp 1"
+
+msgid "A sapling"
+msgstr "Một cây giống"
 
 msgid "A sapling could not be planted there."
 msgstr "Không trồng được cây con ở đó."
@@ -744,6 +753,9 @@ msgstr "Nhà tắm công cộng"
 msgid "Bathroom"
 msgstr "Phòng tắm"
 
+msgid "Bears"
+msgstr "Cho quả"
+
 msgid "Beaten earth"
 msgstr "Nền đất nện"
 
@@ -914,6 +926,9 @@ msgstr "Mang sức sống đến mọi góc phố: quầy hàng, trò chơi, âm
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Mang hàng tới, tôi sẽ bán cho khách còn ghé. Kệ của tôi lấy hàng từ kho của bạn."
+
+msgid "Brought a neighbour's request"
+msgstr "Mang yêu cầu cho hàng xóm"
 
 msgid "Brought by the merchant ship"
 msgstr "Do thuyền buôn mang đến"
@@ -1434,6 +1449,9 @@ msgstr "Thùng thưa"
 msgid "Cream plaster"
 msgstr "Vữa màu kem"
 
+msgid "Creatures"
+msgstr "Sinh vật"
+
 msgid "Crop land"
 msgstr "Đất trồng trọt"
 
@@ -1613,6 +1631,9 @@ msgstr "Chi tiết"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Tôi kể chưa về cái mồi câu bị mất? Con cá chép to nhất hồ đã đớp mất."
+
+msgid "Did some work"
+msgstr "Đã làm việc"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Nghe chưa? Đêm qua chuông chùa tự ngân lên. Các linh hồn đang vui."
@@ -2006,6 +2027,9 @@ msgstr "Bày đầy kệ"
 
 msgid "Fill the order"
 msgstr "Giao đơn"
+
+msgid "Filled a board order"
+msgstr "Hoàn thành đơn trên bảng"
 
 msgid "Finds"
 msgstr "Đồ tìm thấy"
@@ -3957,6 +3981,9 @@ msgstr "Thêm một gạo mỗi ruộng lúa"
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Một tên cho cả hai: trên cổng chợ và biển trang trại."
 
+msgid "One tree · %d心付"
+msgstr "Một cây · %d心付"
+
 msgid "Only when it rains"
 msgstr "Chỉ khi trời mưa"
 
@@ -4634,6 +4661,9 @@ msgstr "Làm nhanh bằng kokorozuke"
 
 msgid "Rush: finish now"
 msgstr "Làm nhanh: xong ngay"
+
+msgid "Rushed"
+msgstr "Đã thúc nhanh"
 
 msgid "Ryo"
 msgstr "Ryo"
@@ -5813,6 +5843,9 @@ msgstr "Toshi"
 
 msgid "Total"
 msgstr "Tổng"
+
+msgid "Total: %d心付"
+msgstr "Tổng: %d心付"
 
 msgid "Total: %d銭"
 msgstr "Tổng: %d銭"

@@ -62,7 +62,9 @@ static func seed_price(item: ItemData) -> int:
 
 
 ## buy_rare {kind: "seed" | "tree", id}: paid in kokorozuke; a seed packet into the seeds, a tree into the build store.
-static func buy(game: GameState, kind: String, id: String) -> BackendResult:
+## D505 (the owner: "kokoro items have no quantity, unlike coin ones"): `qty` packets or trees at once (1–99).
+static func buy(game: GameState, kind: String, id: String, qty: int = 1) -> BackendResult:
+	qty = clampi(qty, 1, 99)
 	var price: int = 0
 	if kind == "tree":
 		if not TREES.has(id):
@@ -73,15 +75,17 @@ static func buy(game: GameState, kind: String, id: String) -> BackendResult:
 		if item == null or not item.rare:
 			return BackendResult.refuse("", &"bad_request")
 		price = seed_price(item)
+	price *= qty
 	if game.kokorozuke < price:
 		return BackendResult.refuse("", &"not_enough_fox")
 	game.kokorozuke -= price
 	game.spend("rare_shop", 0, price)
 	if kind == "tree":
-		game.build_inventory[id] = int(game.build_inventory.get(id, 0)) + 1
+		game.build_inventory[id] = int(game.build_inventory.get(id, 0)) + qty
 	else:
-		game.seeds[id] = int(game.seeds.get(id, 0)) + PACK
-	game.rare_seeds[id] = int(game.rare_seeds.get(id, 0)) + (1 if kind == "tree" else PACK)
+		game.seeds[id] = int(game.seeds.get(id, 0)) + PACK * qty
+	var got: int = qty if kind == "tree" else PACK * qty
+	game.rare_seeds[id] = int(game.rare_seeds.get(id, 0)) + got
 	game.notify()
-	return BackendResult.accept("", {"kind": kind, "id": id, "count": 1 if kind == "tree" else PACK, "paid": price})
+	return BackendResult.accept("", {"kind": kind, "id": id, "count": got, "paid": price})
 

@@ -10,7 +10,14 @@ const CATALOG: String = "res://data/catalog/catalog.tres"
 const OUT: String = "res://assets/ui/art/items"
 ## Polish-01 item 29 (D301): pictures that are the world's own models (no separate goods model).
 const WORLD_ICONS: Dictionary = {"storehouse": "res://assets/models/world/farm_kura_storehouse.glb",
-	"shop": "res://assets/models/world/store_vegetable_lv1.glb", "home": "res://assets/models/world/town_machiya_a.glb"}
+	"shop": "res://assets/models/world/store_vegetable_lv1.glb", "home": "res://assets/models/world/town_machiya_a.glb",
+	# (D505, the owner: "factory cards show the building, not its goods": the farm's own workshops)
+	"fac_sweets_kitchen": "res://assets/models/world/ws_sweets_kitchen_lv2.glb",
+	"fac_tea_roaster": "res://assets/models/world/ws_tea_roaster_lv2.glb",
+	"fac_tofu_press": "res://assets/models/world/ws_tofu_press_lv2.glb",
+	"fac_grill": "res://assets/models/world/ws_grill_lv2.glb",
+	"fac_noodle_stall": "res://assets/models/world/ws_noodle_stall_lv2.glb",
+	"fac_sushi_bench": "res://assets/models/world/ws_sushi_bench_lv2.glb"}
 ## D301: the goods' models are made the world's way (tools/blender/item_icons_real.py) and drawn in the world's look;
 ## the glossy toy look (D145) is kept only for an old model run with --glossy.
 static var glossy_goods: bool = false
@@ -118,6 +125,11 @@ func _run() -> void:
 			var fd := load("res://data/farm_buildings".path_join(f.trim_suffix(".remap"))) as FarmBuildingData
 			if fd != null and not fd.models.is_empty() and ResourceLoader.exists(fd.models[0]):
 				jobs.append([fd.models[mini(1, fd.models.size() - 1)], "fac_" + String(fd.id)])
+		# D505 (the owner: "a tree's details should show the tree, not the fruit"): each orchard tree from its model
+		for f: String in ResourceLoader.list_directory("res://data/orchard"):
+			var td := load("res://data/orchard".path_join(f.trim_suffix(".remap"))) as TreeData
+			if td != null and not td.model.is_empty() and ResourceLoader.exists(td.model):
+				jobs.append([td.model, "tree_" + String(td.id)])
 		for f: String in ResourceLoader.list_directory("res://assets/models/animals"):
 			if f.ends_with(".glb"):
 				jobs.append(["res://assets/models/animals".path_join(f), "animal_" + f.get_basename().trim_suffix("_a")])

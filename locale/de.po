@@ -261,6 +261,9 @@ msgstr "(Der Laternenfährmann verneigt sich wortlos. Die Geister sind heimgekeh
 msgid "(not enough coins)"
 msgstr "(nicht genug Münzen)"
 
+msgid "(not enough kokorozuke)"
+msgstr "(nicht genug Kokorozuke)"
+
 msgid ", "
 msgstr ", "
 
@@ -402,6 +405,9 @@ msgstr "Neue Jahreszeit: %d Aufträge gegen machbare getauscht."
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Eine schönere Stadt (Atmosphäre) lockt sie schneller an."
 
+msgid "A packet of %d seeds · %d心付"
+msgstr "Eine Tüte mit %d Samen · %d心付"
+
 msgid "A packet of %d seeds · %d銭"
 msgstr "Ein Tütchen mit %d Samen · %d銭"
 
@@ -428,6 +434,9 @@ msgstr "Ein seltener Samen"
 
 msgid "A sale at a level-1 stall"
 msgstr "Ein Verkauf an einem Stand der Stufe 1"
+
+msgid "A sapling"
+msgstr "Ein Setzling"
 
 msgid "A sapling could not be planted there."
 msgstr "Dort konnte kein Setzling gepflanzt werden."
@@ -744,6 +753,9 @@ msgstr "Badehaus"
 msgid "Bathroom"
 msgstr "Bad"
 
+msgid "Bears"
+msgstr "Trägt"
+
 msgid "Beaten earth"
 msgstr "Gestampfter Lehm"
 
@@ -914,6 +926,9 @@ msgstr "Bring Leben in jede Ecke: Stände, Spiele, Musik. Die Geister lieben leb
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Bring deine Waren, ich verkaufe sie an alle, die noch kommen. Meine Regale füllen sich aus deinem Lager."
+
+msgid "Brought a neighbour's request"
+msgstr "Bitte eines Nachbarn erfüllt"
 
 msgid "Brought by the merchant ship"
 msgstr "Bringt das Handelsschiff"
@@ -1434,6 +1449,9 @@ msgstr "Kisten"
 msgid "Cream plaster"
 msgstr "Cremeputz"
 
+msgid "Creatures"
+msgstr "Tiere"
+
 msgid "Crop land"
 msgstr "Ackerland"
 
@@ -1613,6 +1631,9 @@ msgstr "Details"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Hab ich dir je von dem Köder erzählt, den ich verlor? Der größte Karpfen im See hat ihn."
+
+msgid "Did some work"
+msgstr "Hat gearbeitet"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Hast du gehört? Die Tempelglocke hat letzte Nacht von selbst geläutet. Die Geister sind froh."
@@ -2006,6 +2027,9 @@ msgstr "Regal füllen"
 
 msgid "Fill the order"
 msgstr "Auftrag erfüllen"
+
+msgid "Filled a board order"
+msgstr "Auftrag vom Brett erfüllt"
 
 msgid "Finds"
 msgstr "Funde"
@@ -3957,6 +3981,9 @@ msgstr "Ein Reis mehr pro Reisfeld"
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Ein Name für beide: am Markttor und am Hofschild."
 
+msgid "One tree · %d心付"
+msgstr "Ein Baum · %d心付"
+
 msgid "Only when it rains"
 msgstr "Nur wenn es regnet"
 
@@ -4634,6 +4661,9 @@ msgstr "Mit Kokorozuke beschleunigen"
 
 msgid "Rush: finish now"
 msgstr "Beschleunigen: jetzt fertig"
+
+msgid "Rushed"
+msgstr "Beschleunigt"
 
 msgid "Ryo"
 msgstr "Ryo"
@@ -5813,6 +5843,9 @@ msgstr "Toshi"
 
 msgid "Total"
 msgstr "Summe"
+
+msgid "Total: %d心付"
+msgstr "Gesamt: %d心付"
 
 msgid "Total: %d銭"
 msgstr "Gesamt: %d銭"

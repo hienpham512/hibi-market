@@ -261,6 +261,9 @@ msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってき
 msgid "(not enough coins)"
 msgstr "（お金が足りません）"
 
+msgid "(not enough kokorozuke)"
+msgstr "（心付が足りません）"
+
 msgid ", "
 msgstr "、"
 
@@ -402,6 +405,9 @@ msgstr "新しい季節：注文%d件を今作れるものに替えました。"
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "町の雰囲気が良いほど早く来ます。"
 
+msgid "A packet of %d seeds · %d心付"
+msgstr "種%d粒入り1袋 · %d心付"
+
 msgid "A packet of %d seeds · %d銭"
 msgstr "種%d粒入り1袋 · %d銭"
 
@@ -428,6 +434,9 @@ msgstr "珍しい種"
 
 msgid "A sale at a level-1 stall"
 msgstr "レベル1の屋台での1回の販売"
+
+msgid "A sapling"
+msgstr "苗木"
 
 msgid "A sapling could not be planted there."
 msgstr "そこには苗木を植えられませんでした。"
@@ -744,6 +753,9 @@ msgstr "銭湯"
 msgid "Bathroom"
 msgstr "風呂場"
 
+msgid "Bears"
+msgstr "実るもの"
+
 msgid "Beaten earth"
 msgstr "土間"
 
@@ -914,6 +926,9 @@ msgstr "町のすみずみに賑わいを。屋台、遊び、音楽。妖怪は
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "品物を持ってきてくれたら、まだ来てくれるお客さんに売るわ。棚はあなたの蔵から補充するからね。"
+
+msgid "Brought a neighbour's request"
+msgstr "近所の人の頼みを届けた"
 
 msgid "Brought by the merchant ship"
 msgstr "商船が運んでくる"
@@ -1434,6 +1449,9 @@ msgstr "木箱"
 msgid "Cream plaster"
 msgstr "生成りの漆喰"
 
+msgid "Creatures"
+msgstr "生き物"
+
 msgid "Crop land"
 msgstr "畑"
 
@@ -1613,6 +1631,9 @@ msgstr "くわしく"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "なくした疑似餌の話はしたかな？湖いちばんの大鯉に持っていかれたんだ。"
+
+msgid "Did some work"
+msgstr "仕事をした"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "聞いた？昨日の夜、お寺の鐘がひとりでに鳴ったの。妖怪たちが喜んでる。"
@@ -2006,6 +2027,9 @@ msgstr "棚をいっぱいに"
 
 msgid "Fill the order"
 msgstr "注文に応える"
+
+msgid "Filled a board order"
+msgstr "掲示板の注文を納めた"
 
 msgid "Finds"
 msgstr "見つけたもの"
@@ -3957,6 +3981,9 @@ msgstr "田んぼごとに米がもう1つ"
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
 
+msgid "One tree · %d心付"
+msgstr "木1本 · %d心付"
+
 msgid "Only when it rains"
 msgstr "雨の日だけ"
 
@@ -4634,6 +4661,9 @@ msgstr "心付けで急ぐ"
 
 msgid "Rush: finish now"
 msgstr "急ぐ：今すぐ完成"
+
+msgid "Rushed"
+msgstr "急がせた"
 
 msgid "Ryo"
 msgstr "亮"
@@ -5813,6 +5843,9 @@ msgstr "俊"
 
 msgid "Total"
 msgstr "合計"
+
+msgid "Total: %d心付"
+msgstr "合計：%d心付"
 
 msgid "Total: %d銭"
 msgstr "合計: %d銭"
