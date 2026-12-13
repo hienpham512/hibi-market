@@ -7583,6 +7583,10 @@ func _taker_reach(who: String, customer: String) -> bool:
 	return false
 
 
+## D472 (the owner: "the order taker walks faster, ×1.75 instead of the customers' 1.5, so he catches them").
+const TAKER_PACE: float = 1.75
+
+
 ## D433: no order to take: the taker strolls among the customers now and then (never standing still all day).
 func _taker_stroll(who: String) -> void:
 	var market := places.places.get(&"market") as MarketBase
@@ -7622,6 +7626,7 @@ func _show_takers(market: MarketBase) -> void:
 		c.model_scene = data.model
 		c.lighting = market.lighting
 		c.walk_speed = data.walk_speed_m_s
+		c.pace = TAKER_PACE  # (D472: quicker than the customers' 1.5, so they catch them)
 		c.pause_seconds = 9999.0
 		c.still_face = data.still_face
 		c.shadow_size = 0.42 * data.height_m

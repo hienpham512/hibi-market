@@ -6227,3 +6227,7 @@ farming materials found, a nail, or in the woods and mountain". The cards on scr
 Notifications.POP_UP kinds: "find" (new: a material found on the farm, D223's drops; what is gathered in the forest and
 on the mountain), merged as "%d things found" when close together. Every other kind (stalls out of stock, tips,
 ships, orders running out…) goes only into the bell's list, as before. Finds can be turned off in the settings.
+
+## D472 — Order takers walk at ×1.75 (13 Dec 2026)
+The owner: "the order taker walks faster, ×1.75 instead of 1.5 like the customers, so he can catch them".
+GamePlay.TAKER_PACE 1.75 (MarketCharacter's pace; customers keep WALK_PACE 1.5).
