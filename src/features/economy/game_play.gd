@@ -945,6 +945,7 @@ func _helpers_restock() -> void:
 					_sellers_act(String(slot.id), &"buy")
 			continue
 		var planned: Dictionary = (game.setups.get(String(slot.id), {}) as Dictionary).get("qty", {})
+		var set_up: bool = game.setups.has(String(slot.id))  # (D453: the player's list, followed as it is)
 		var shelf: Dictionary = game.stock.get(String(slot.id), {})
 		var keep: Dictionary = {}  # (what the orders and the neighbours' requests need stays in the storehouse: D436)
 		for item: ItemData in game.items.values():
@@ -965,8 +966,12 @@ func _helpers_restock() -> void:
 			var spare: int = game.count(item.id) - int(keep.get(id, 0))
 			if spare <= 0:
 				continue
+			if set_up and int(planned.get(id, 0)) <= 0:
+				continue  # (D453, the owner 13 Dec: "the seller keeps the list the player put": nothing off it, ever)
 			if not planned.is_empty() and int(planned.get(id, 0)) <= int(shelf.get(id, 0)):
 				continue  # (sellers restock only what the setup card asks for, up to its quantity: D111)
+			if int(shelf.get(id, 0)) > 0:
+				continue  # (D453: "not every time one sells: only when it is finished")
 			var before: int = int(shelf.get(id, 0))
 			var r: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": key, "item": id,
 				"count": spare, "level": slot.level, "by": sellers[0]}))
@@ -976,31 +981,8 @@ func _helpers_restock() -> void:
 				if put > 0:
 					game.tally_in("restocked", key, put)  # (shown in the stall's Staff tab)
 					_sellers_act(key, &"buy")  # (D413: reaching to the shelf: stock put out)
-		# D411 (the owner: "sellers fill the stock the owner set, and if there is empty space, add more: special and
-		# season goods first"): the shelf's free places get goods off the setup card, specials first, then those in
-		# season, then the dearest
-		var shelf_now: Dictionary = game.stock.get(key, {})
-		var free_places: int = MarketRules.room(game, key, slot.level).x - shelf_now.size()
-		if free_places > 0:
-			var season: String = Weather.season_of(game.now()).to_lower()
-			var extras: Array[ItemData] = []
-			for item: ItemData in game.items.values():
-				var id := String(item.id)
-				if String(item.store) != game.family_of(key) or shelf_now.has(id) or int(planned.get(id, 0)) > 0:
-					continue
-				if game.count(item.id) - int(keep.get(id, 0)) > 0:
-					extras.append(item)
-			extras.sort_custom(func(a: ItemData, b: ItemData) -> bool:
-				var ka: Array = [MarketRules.special(game, String(a.id)), 1 if String(a.season) == season else 0, a.price]
-				var kb: Array = [MarketRules.special(game, String(b.id)), 1 if String(b.season) == season else 0, b.price]
-				return ka > kb)
-			for item: ItemData in extras.slice(0, free_places):
-				var id := String(item.id)
-				var r2: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": key, "item": id,
-					"count": game.count(item.id) - int(keep.get(id, 0)), "level": slot.level, "by": sellers[0]}))
-				if r2.accepted:
-					any_spare = true
-					game.tally_in("restocked", key, int((game.stock.get(key, {}) as Dictionary).get(id, 0)))
+		# (D453: the D411 extras are gone: a seller never adds goods the player didn't put on the list; a good taken off
+		# the list was put straight back through the free place it left)
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
 		if wanted and not any_spare and not _seller_dry.has(key):
 			_seller_dry[key] = true
@@ -1519,10 +1501,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Polish-01 item 6: these spend, sell or trade: a confirmation first (what goes, what comes, the money after),
 ## built from a dry run of the real rule (StateDiff). Item 7: these give rewards: a card lists what was claimed.
-const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"buy_sapling", &"buy_animal", &"expand_pen",
-	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
-	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
-	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
+## D452 (the owner 13 Dec: "no confirmation for buying more animals, more plots, delivering orders…"): those go
+## straight through (buy_animal, buy_land, buy_paddy, buy_farm_area, place_extra_plot, deliver_order, fill_order,
+## give_request), their result shown as before.
+const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"buy_sapling", &"expand_pen",
+	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm",
+	&"buy_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
 	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order",
 	&"upgrade_house"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).

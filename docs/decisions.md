@@ -6022,3 +6022,16 @@ The owner: "in the store, every item card needs a details button". CatalogWindow
 action for the "i": the factory cards open the factory's details (what it makes, its step, its price), the pens' (what
 the animals give, after which feed, how often, how many), the staff cards a helper's (what they do, hire, wage,
 level); the others keep their thing's details (seeds, trees' fruit, tools, farming items, decorations).
+
+## D452 — No confirmation for small, everyday actions (13 Dec 2026)
+The owner: "no confirmation for: buying more animals, more plots, Done / Discard in build mode with nothing done,
+delivering orders…". buy_animal, buy_land, buy_paddy, buy_farm_area, place_extra_plot, deliver_order, fill_order and
+give_request go straight through (their results shown as before); build mode's Done and Discard close at once when
+nothing was placed, moved, sold or put in the cart.
+
+## D453 — Sellers keep the player's list, restock only what sold out (13 Dec 2026)
+The owner: "the seller doesn't refill the stall every time it sells: only when a good is finished; the seller doesn't
+change the order or add goods on their own: keep the player's list (a good taken out was put back at once)". A set-up
+stall's seller stocks only the goods on its list, and a good only once it has sold out (up to the list's quantity);
+D411's extras (goods off the list put in free places) are gone, which put a removed good straight back. A restock puts
+the good back in the list's order (MarketRules._in_setup_order). Stalls never set up keep the old filling. 411 pass.

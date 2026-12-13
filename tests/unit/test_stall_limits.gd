@@ -30,3 +30,21 @@ func test_limits_and_held_goods() -> void:
 	assert_eq(backend.submit(BackendRequest.new(&"stock", {"store": lot, "item": "daikon", "count": 5, "level": 1, "by": "s01_okane"})).error,
 		&"held_for_orders", "nothing more for the seller")
 	game.free()
+
+
+func test_restock_keeps_the_list_order() -> void:  # (D453)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.today = DayRecord.fresh(0)
+	game.level = 20
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	game.lots["lot_test"] = "vegetable_store"
+	game.add_item(&"daikon", 20)
+	game.add_item(&"cabbage", 20)
+	backend.submit(BackendRequest.new(&"setup_stall", {"store": "lot_test", "level": 1, "goods": [["daikon", 3], ["cabbage", 3]]}))
+	game.stock["lot_test"] = {"cabbage": 3}  # (the daikon sold out: gone from the shelf)
+	backend.submit(BackendRequest.new(&"stock", {"store": "lot_test", "item": "daikon", "count": 3, "level": 1, "by": "s01_okane"}))
+	assert_eq((game.stock["lot_test"] as Dictionary).keys(), ["daikon", "cabbage"], "back in the list's order, not at the end")
+	game.free()

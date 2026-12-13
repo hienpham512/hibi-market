@@ -665,6 +665,9 @@ func toggle() -> void:
 func ask_done() -> void:
 	_cancel()
 	_choose("")
+	if _untouched():  # (D452, the owner 13 Dec: "Done / Discard in build mode with nothing done: no asking")
+		finish(true, false)
+		return
 	BuildBar.ask_done(hud, session, game.coins, func(choice: String) -> void:
 		if choice in ["keep", "pay", "skip"]:
 			finish(true, choice == "pay"))
@@ -673,9 +676,17 @@ func ask_done() -> void:
 func ask_discard() -> void:
 	_cancel()
 	_choose("")
+	if _untouched():
+		finish(false, false)
+		return
 	BuildBar.ask_discard(hud, session, func(choice: String) -> void:
 		if choice == "discard":
 			finish(false, false))
+
+
+## D452: nothing placed, moved, sold or put in the cart this session.
+func _untouched() -> bool:
+	return not session.can_undo() and session.cart.is_empty() and _later.is_empty()
 
 
 ## Polish-04 #13: Save: the cart paid (each was chosen with its quantity) and its blueprints built, what was sold or

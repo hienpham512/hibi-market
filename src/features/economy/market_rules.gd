@@ -495,9 +495,24 @@ func _stock(r: BackendRequest) -> BackendResult:
 	game.add_item(item.id, -n)
 	var shelf: Dictionary = game.stock.get(store, {})
 	shelf[String(item.id)] = int(shelf.get(String(item.id), 0)) + n
-	game.stock[store] = shelf
+	game.stock[store] = _in_setup_order(store, shelf)  # (D453: a restock never moves a good to the end)
 	game.record(&"stock", n)
 	return _ok()
+
+
+## D453: a shelf in the setup card's order (the goods off it after, as they were).
+func _in_setup_order(store: String, shelf: Dictionary) -> Dictionary:
+	var order: Array = (game.setups.get(store, {}) as Dictionary).get("order", [])
+	if order.is_empty():
+		return shelf
+	var out: Dictionary = {}
+	for id: Variant in order:
+		if shelf.has(String(id)):
+			out[String(id)] = shelf[String(id)]
+	for id: Variant in shelf:
+		if not out.has(String(id)):
+			out[String(id)] = shelf[id]
+	return out
 
 
 func _sell(r: BackendRequest) -> BackendResult:
