@@ -414,6 +414,9 @@ func built_now(what: String) -> int:
 		if bool((p as Dictionary).get("bp", false)):
 			continue
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+		if d != null and what == "attraction" and MarketRules.ATTRACTION_PIECES.has(String(d.id)) \
+				and not (d.town != &"" and town_types.has(d.town) and (town_types[d.town] as TownBuildingData).kind == TownBuildingData.Kind.ATTRACTION):
+			n += 1  # (D520: a shrine, the inn, a koi pond… standing now)
 		if d != null and d.town != &"":
 			types.append(String(d.town))
 	for t: String in types:

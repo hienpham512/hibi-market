@@ -68,6 +68,10 @@ func _open(name: String) -> void:
 		"my_places": p.open_my_places()
 		"map": pl.open_world_map()
 		"info_iburigakko": p.open_info("iburigakko")  # (D504: where it is made)
+		"build_services", "build_decor":  # (D520: the Attraction tags)
+			pl.switch_to(&"market")
+			p.builder._place_tab = 9 if name == "build_services" else 10
+			p.builder.open_catalogue()
 		"build_shop":  # (D498: the market's build shop on its stalls)
 			pl.switch_to(&"market")
 			p.builder._place_tab = 4

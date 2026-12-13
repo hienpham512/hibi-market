@@ -588,6 +588,9 @@ msgstr "아마비에"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "아마비에는 바닷가에서 와 마을의 건강을 빌어 줘요. 아이들은 문에 그녀를 그려요."
 
+msgid "An attraction: people come to enjoy it"
+msgstr "명소: 사람들이 즐기러 오는 곳"
+
 msgid "An empty orchard plot"
 msgstr "빈 과수원 자리"
 
@@ -692,6 +695,9 @@ msgstr "분위기"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
+
+msgid "Attraction"
+msgstr "명소"
 
 msgid "Autumn"
 msgstr "가을"
@@ -4086,9 +4092,6 @@ msgstr "손님 도감 열기"
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
 
-msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
-msgstr "명소 탭을 열어요 (신사, 목욕탕, 정원…)."
-
 msgid "Open the homes tab and pick a home."
 msgstr "집 탭을 열고 집을 골라요."
 
@@ -4275,6 +4278,9 @@ msgstr "카탈로그에서 장식을 골라요."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "먼저 물건을 집은 뒤(클릭) 보관하세요."
 
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
+msgstr "'명소' 표시가 있는 것을 고르세요: 이나리 신사, 목욕탕, 여관, 쉼터(서비스), 작은 사당, 지장보살, 우물, 잉어 연못(장식), 부적·운세·가면·금붕어 노점."
+
 msgid "Pick the fruit"
 msgstr "열매 따기"
 
@@ -4329,6 +4335,9 @@ msgstr "장식 3개 놓기"
 msgid "Place 3 lanterns"
 msgstr "등불 3개 놓기"
 
+msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
+msgstr "놓으세요: 마을에 있는 명소는 모두 세어지고 분위기도 올라가요."
+
 msgid "Place plots"
 msgstr "구획 놓기"
 
@@ -4337,9 +4346,6 @@ msgstr "논 놓기"
 
 msgid "Place the one you have first"
 msgstr "먼저 가진 것을 놓아요"
-
-msgid "Place them: they raise the town's atmosphere."
-msgstr "놓아 보세요: 마을 분위기가 올라가요."
 
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "시장에 채소 노점 놓기 (건설)"

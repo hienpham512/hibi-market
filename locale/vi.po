@@ -588,6 +588,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie từ bãi biển đến chúc thị trấn mạnh khỏe. Lũ trẻ vẽ cô lên cửa nhà."
 
+msgid "An attraction: people come to enjoy it"
+msgstr "Điểm tham quan: nơi mọi người đến vui chơi"
+
 msgid "An empty orchard plot"
 msgstr "Ô vườn cây trống"
 
@@ -692,6 +695,9 @@ msgstr "Không khí"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Bầu không khí: trang trí thu hút nhiều khách hơn, cả khách hiếm"
+
+msgid "Attraction"
+msgstr "Điểm tham quan"
 
 msgid "Autumn"
 msgstr "Mùa thu"
@@ -4086,9 +4092,6 @@ msgstr "Mở sổ khách hàng"
 msgid "Open the Customer Book (B)"
 msgstr "Mở sổ tay khách hàng (B)"
 
-msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
-msgstr "Mở thẻ điểm tham quan (đền, nhà tắm, vườn…)."
-
 msgid "Open the homes tab and pick a home."
 msgstr "Mở thẻ nhà và chọn một căn."
 
@@ -4275,6 +4278,9 @@ msgstr "Chọn một đồ trang trí từ danh mục."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Nhấc một món lên trước (bấm vào), rồi Cất."
 
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
+msgstr "Chọn thứ có nhãn Điểm tham quan: đền Inari, nhà tắm, quán trọ hay đình nghỉ (Dịch vụ), miếu nhỏ, tượng jizō, giếng hay ao cá chép (Trang trí), hoặc sạp bùa, bói, mặt nạ hay vớt cá vàng."
+
 msgid "Pick the fruit"
 msgstr "Hái quả"
 
@@ -4329,6 +4335,9 @@ msgstr "Đặt 3 món trang trí"
 msgid "Place 3 lanterns"
 msgstr "Đặt 3 chiếc đèn lồng"
 
+msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
+msgstr "Đặt nó xuống: mọi điểm tham quan trong phố đều được tính và tăng bầu không khí."
+
 msgid "Place plots"
 msgstr "Đặt ô đất"
 
@@ -4337,9 +4346,6 @@ msgstr "Đặt ruộng lúa"
 
 msgid "Place the one you have first"
 msgstr "Đặt cái đang có trước"
-
-msgid "Place them: they raise the town's atmosphere."
-msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
 
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Đặt sạp rau của bạn ở chợ (Xây dựng)"

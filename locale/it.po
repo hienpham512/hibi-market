@@ -588,6 +588,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie arriva dalla spiaggia per augurare salute al paese. I bambini la disegnano sulle porte."
 
+msgid "An attraction: people come to enjoy it"
+msgstr "Un'attrazione: la gente viene a godersela"
+
 msgid "An empty orchard plot"
 msgstr "Un posto libero del frutteto"
 
@@ -692,6 +695,9 @@ msgstr "Atmosfera"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Atmosfera: le decorazioni attirano più visitatori, anche rari"
+
+msgid "Attraction"
+msgstr "Attrazione"
 
 msgid "Autumn"
 msgstr "Autunno"
@@ -4086,9 +4092,6 @@ msgstr "Apri il libro dei clienti"
 msgid "Open the Customer Book (B)"
 msgstr "Apri il libro dei clienti (B)"
 
-msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
-msgstr "Apri la scheda attrazioni (santuari, bagni, giardini…)."
-
 msgid "Open the homes tab and pick a home."
 msgstr "Apri la scheda case e scegline una."
 
@@ -4275,6 +4278,9 @@ msgstr "Scegli una decorazione dal catalogo."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Prima prendi un pezzo (cliccalo), poi Riponi."
 
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
+msgstr "Scegli qualcosa con l'etichetta Attrazione: il santuario Inari, il bagno pubblico, la locanda o il padiglione (Servizi), un piccolo santuario, un jizō, un pozzo o un laghetto di carpe (Decorazioni), o una bancarella di amuleti, fortuna, maschere o pesci rossi."
+
 msgid "Pick the fruit"
 msgstr "Raccogli i frutti"
 
@@ -4329,6 +4335,9 @@ msgstr "Posa 3 decorazioni"
 msgid "Place 3 lanterns"
 msgstr "Posa 3 lanterne"
 
+msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
+msgstr "Piazzala: ogni attrazione in città conta e alza l'atmosfera."
+
 msgid "Place plots"
 msgstr "Posiziona appezzamenti"
 
@@ -4337,9 +4346,6 @@ msgstr "Posiziona risaie"
 
 msgid "Place the one you have first"
 msgstr "Piazza prima quello che hai"
-
-msgid "Place them: they raise the town's atmosphere."
-msgstr "Posale: alzano l'atmosfera della città."
 
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Posiziona il tuo banco di verdure al mercato (Costruisci)"

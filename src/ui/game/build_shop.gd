@@ -115,6 +115,8 @@ const _KIND_WORDS: Array = ["Stall", "Store", "Restaurant", "Service", "Home"]  
 
 
 static func kind_info(game: GameState, d: BuildPieceData) -> Array:
+	if MarketRules.ATTRACTION_PIECES.has(String(d.id)):  # (D520: an attraction says so on its card)
+		return [GameLanguage.t("Attraction"), Color("9a5ab8"), GameLanguage.t("An attraction: people come to enjoy it")]
 	var kinds: Dictionary = {BuildPieceData.Category.STALL: ["Stall", Color("d8452e")],
 		BuildPieceData.Category.STORE: ["Store", Color("4f6fb8")], BuildPieceData.Category.RESTAURANT: ["Restaurant", Color("d8902e")],
 		BuildPieceData.Category.SERVICE: ["Service", Color("5a9a5a")], BuildPieceData.Category.HOME: ["Home", Color("8a6a4a")]}
@@ -146,6 +148,8 @@ static func kind_info(game: GameState, d: BuildPieceData) -> Array:
 			line = GameLanguage.t("Home for %d residents") % maxi(1, t.residents)
 		elif t.kind == TownBuildingData.Kind.ATTRACTION:
 			line = GameLanguage.t("Draws visitors to the market")
+		if t.kind == TownBuildingData.Kind.ATTRACTION:  # (D520: it counts as an attraction: the tag says so)
+			return [GameLanguage.t("Attraction"), Color("9a5ab8"), (line + "  ·  " if not line.is_empty() else "") + GameLanguage.t(String(spec[0]))]
 	return [GameLanguage.t(String(spec[0])), spec[1], line]
 
 

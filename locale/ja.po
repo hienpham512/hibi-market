@@ -588,6 +588,9 @@ msgstr "アマビエ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "アマビエは浜辺からやってきて、町の健康を願います。子どもたちは戸口に彼女の絵を描きます。"
 
+msgid "An attraction: people come to enjoy it"
+msgstr "名所：人が楽しみに訪れる場所"
+
 msgid "An empty orchard plot"
 msgstr "空いた果樹の区画"
 
@@ -692,6 +695,9 @@ msgstr "雰囲気"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお客さんも来ます"
+
+msgid "Attraction"
+msgstr "名所"
 
 msgid "Autumn"
 msgstr "秋"
@@ -4086,9 +4092,6 @@ msgstr "お客さん図鑑を開く"
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
 
-msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
-msgstr "名所のタブを開きます（神社、銭湯、庭…）。"
-
 msgid "Open the homes tab and pick a home."
 msgstr "家のタブを開いて、家を選びます。"
 
@@ -4275,6 +4278,9 @@ msgstr "カタログから飾りを選びます。"
 msgid "Pick a piece up first (click it), then Store."
 msgstr "まず物を持ち上げて（クリック）、それからしまいます。"
 
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
+msgstr "「名所」のついたものを選びます：稲荷神社・銭湯・宿・休憩所（サービス）、小さな祠・お地蔵さま・井戸・鯉の池（飾り）、お守り・おみくじ・お面・金魚すくいの屋台。"
+
 msgid "Pick the fruit"
 msgstr "実を摘む"
 
@@ -4329,6 +4335,9 @@ msgstr "飾りを3個置く"
 msgid "Place 3 lanterns"
 msgstr "提灯を3つ置く"
 
+msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
+msgstr "置きましょう：町に建っている名所がすべて数えられ、雰囲気も上がります。"
+
 msgid "Place plots"
 msgstr "区画を置く"
 
@@ -4337,9 +4346,6 @@ msgstr "田んぼを置く"
 
 msgid "Place the one you have first"
 msgstr "まず持っている分を置いて"
-
-msgid "Place them: they raise the town's atmosphere."
-msgstr "置きましょう：町の雰囲気が上がります。"
 
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "市場に八百屋の屋台を置く（建築）"

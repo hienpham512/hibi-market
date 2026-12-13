@@ -588,6 +588,9 @@ msgstr "Амабиэ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Амабиэ приходит с пляжа пожелать городу здоровья. Дети рисуют её на дверях."
 
+msgid "An attraction: people come to enjoy it"
+msgstr "Достопримечательность: сюда приходят отдохнуть"
+
 msgid "An empty orchard plot"
 msgstr "Пустой участок сада"
 
@@ -692,6 +695,9 @@ msgstr "Атмосфера"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Атмосфера: украшения привлекают больше гостей, и более редких"
+
+msgid "Attraction"
+msgstr "Достопримечательность"
 
 msgid "Autumn"
 msgstr "Осень"
@@ -4086,9 +4092,6 @@ msgstr "Открыть книгу покупателей"
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
 
-msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
-msgstr "Откройте вкладку достопримечательностей (святилища, баня, сады…)."
-
 msgid "Open the homes tab and pick a home."
 msgstr "Откройте вкладку домов и выберите дом."
 
@@ -4275,6 +4278,9 @@ msgstr "Выберите украшение в каталоге."
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Сначала возьмите предмет (щелчок), затем «Убрать»."
 
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
+msgstr "Выберите то, что помечено «Достопримечательность»: святилище Инари, баню, гостиницу или беседку (Услуги), маленькое святилище, дзидзо, колодец или пруд с карпами (Украшения), либо лавку амулетов, гаданий, масок или золотых рыбок."
+
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -4329,6 +4335,9 @@ msgstr "Поставьте 3 украшения"
 msgid "Place 3 lanterns"
 msgstr "Поставьте 3 фонаря"
 
+msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
+msgstr "Поставьте: каждая достопримечательность в городе засчитывается и поднимает атмосферу."
+
 msgid "Place plots"
 msgstr "Поставить участки"
 
@@ -4337,9 +4346,6 @@ msgstr "Поставить рисовые поля"
 
 msgid "Place the one you have first"
 msgstr "Сначала поставьте имеющийся"
-
-msgid "Place them: they raise the town's atmosphere."
-msgstr "Ставьте их: они поднимают атмосферу города."
 
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Поставить овощную лавку на рынке («Строить»)"

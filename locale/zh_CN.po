@@ -588,6 +588,9 @@ msgstr "阿玛比埃"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "阿玛比埃从海边来，祝福小镇健康平安。孩子们会把她画在门上。"
 
+msgid "An attraction: people come to enjoy it"
+msgstr "名胜：人们来游玩的地方"
+
 msgid "An empty orchard plot"
 msgstr "空的果园地块"
 
@@ -692,6 +695,9 @@ msgstr "氛围"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "氛围：装饰越多，来的客人越多、越稀有"
+
+msgid "Attraction"
+msgstr "名胜"
 
 msgid "Autumn"
 msgstr "秋"
@@ -4086,9 +4092,6 @@ msgstr "打开顾客图鉴"
 msgid "Open the Customer Book (B)"
 msgstr "打开客人图鉴（B）"
 
-msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
-msgstr "打开景点分类（神社、澡堂、庭园…）。"
-
 msgid "Open the homes tab and pick a home."
 msgstr "打开住宅分类，选一栋房子。"
 
@@ -4275,6 +4278,9 @@ msgstr "从目录中选一件装饰。"
 msgid "Pick a piece up first (click it), then Store."
 msgstr "先拿起一件（点击它），再收起。"
 
+msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), a small shrine, a jizō, a well or a koi pond (Decorations), or a charm, fortune, mask or goldfish stall."
+msgstr "选择带“名胜”标签的：稻荷神社、澡堂、旅馆、休息亭（服务），小神社、地藏、水井、锦鲤池（装饰），或护身符、签、面具、捞金鱼摊。"
+
 msgid "Pick the fruit"
 msgstr "摘果实"
 
@@ -4329,6 +4335,9 @@ msgstr "放置 3 个装饰"
 msgid "Place 3 lanterns"
 msgstr "放置 3 盏灯笼"
 
+msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
+msgstr "放下它：镇上每一处名胜都算数，还会提升氛围。"
+
 msgid "Place plots"
 msgstr "摆放田块"
 
@@ -4337,9 +4346,6 @@ msgstr "摆放水田"
 
 msgid "Place the one you have first"
 msgstr "先放置已有的那个"
-
-msgid "Place them: they raise the town's atmosphere."
-msgstr "放置它们：提升小镇氛围。"
 
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "在集市摆放你的蔬菜摊（建造）"

@@ -6648,3 +6648,12 @@ The owner: "wish prices: make it expensive; the order keeper's rush: the player 
   PRICE_DIVISOR 1, MIN_PRICE 5): eggs 12, milk 20, iburigakko 47.
 - The order keeper's card: the − / + buttons are now a number field (0–10 000 coins a day, steps of 10; Enter or
   leaving the field sends it: `set_keeper_rush` {cap}), "Up to [3000] a day · today N".
+
+## D520 — "Build 3 attractions" counts shrines and the like, and attractions are tagged (13 Dec 2026)
+The owner (Chapter 7's task "Build 3 attractions in all"): "not clear which object to put; I put a shrine and it doesn't
+count"; "the items should have tags so the player knows which one to pick". Only town buildings of the attraction kind
+counted, and the guide named an "attractions tab" that does not exist. Now MarketRules.ATTRACTION_PIECES (the Inari
+shrine, the bathhouse, the inn, the rest pavilion, a small shrine, a jizō, a well, a koi pond) count too, placed now
+(`build_attraction` recorded) or standing already (GameState.built_now), along with the attraction stalls (charm,
+fortune, fans, goldfish, masks, lantern, pottery, sake, the izakaya). Every attraction's build card has a purple
+"Attraction" tag; the guide lists them by tab. Test test_sits_on.gd (a small shrine counts).

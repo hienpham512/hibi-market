@@ -1924,6 +1924,22 @@ func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
 	return laid
 
 
+## D520 (the owner: "'Build 3 attractions': not clear which object; I put a shrine and it doesn't count"): the
+## market's attractions, the places people come to enjoy: these pieces, and the town buildings of the attraction kind
+## (the charm, fortune, fans, goldfish, mask, lantern, pottery and sake stalls, the izakaya, the bathhouse).
+const ATTRACTION_PIECES: Array[String] = ["inari_shrine", "decor_shrine_mini_a", "bathhouse", "inn", "rest_pavilion",
+	"decor_koi_pond_a", "decor_well", "decor_jizo_statue_a"]
+
+
+static func is_attraction(state: GameState, d: BuildPieceData) -> bool:
+	if d == null:
+		return false
+	if ATTRACTION_PIECES.has(String(d.id)):
+		return true
+	var t: TownBuildingData = state.town_types.get(d.town) as TownBuildingData if state != null and d.town != &"" else null
+	return t != null and t.kind == TownBuildingData.Kind.ATTRACTION
+
+
 func _record_built(d: BuildPieceData) -> void:
 	game.add_xp(2 + d.cost / 25)
 	game.record(&"build")
@@ -1935,6 +1951,9 @@ func _record_built(d: BuildPieceData) -> void:
 			game.record(StringName("build_" + ["shop", "home", "attraction"][t.kind]))
 			if t.kind == TownBuildingData.Kind.HOME:
 				game.next_move_in = mini(game.next_move_in, game.now() + 8)
+	var town_t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d.town != &"" else null
+	if ATTRACTION_PIECES.has(String(d.id)) and (town_t == null or town_t.kind != TownBuildingData.Kind.ATTRACTION):
+		game.record(&"build_attraction")  # (D520: a shrine, the inn, a koi pond… counts)
 	if d.category == BuildPieceData.Category.DECORATION:
 		game.record(&"place_decor")
 		if String(d.id).contains("lantern") or String(d.id).contains("andon") or String(d.id).contains("toro"):

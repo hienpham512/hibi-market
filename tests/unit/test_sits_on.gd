@@ -114,3 +114,19 @@ func test_a_bridge_stands_on_a_lake() -> void:
 	assert_eq(grid.check(bridge, at, 0), &"", "a bridge standing on the lake, its ends in the water")
 	var dry := Vector2i(MarketGrid.MIN.x + 60, MarketGrid.MIN.y + 30)
 	assert_eq(grid.check(bridge, dry, 0), &"bridge_ends", "never across dry land only")
+
+
+## D520 (the owner: "I put a shrine and it doesn't count"): a shrine (or any attraction) placed counts toward "Build 3
+## attractions", and so does one already standing.
+func test_a_shrine_counts_as_an_attraction() -> void:
+	_setup()
+	var g: GoalData = GoalData.new()
+	g.id = &"t_attr"
+	g.kind = &"build_attraction"
+	g.target = 3
+	var before: int = game.goal_have(g)
+	var at: Vector2i = _free_land(rules.market_grid(), 1, 1)
+	assert_true(_ask(&"place_piece", {"id": "decor_shrine_mini_a", "x": at.x, "z": at.y, "turn": 0}).accepted, "a small shrine")
+	assert_eq(game.goal_have(g), before + 1, "it counts as an attraction")
+	assert_true(MarketRules.is_attraction(game, MarketGrid.piece_data(&"decor_shrine_mini_a")), "and says so")
+	game.free()
