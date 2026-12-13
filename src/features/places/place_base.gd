@@ -141,6 +141,8 @@ func _build_props() -> Array[Vector3]:
 	glows.append_array(_build_place())
 	_grow_forest()
 	_build_backdrop()
+	if game != null:
+		DetailCull.watch.call_deferred(self)  # (D456: tiny far things aren't drawn)
 	if layout == null:
 		push_warning("%s: no layout at %s" % [name, layout_path])
 		return glows

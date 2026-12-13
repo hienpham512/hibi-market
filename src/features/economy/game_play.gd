@@ -6311,7 +6311,11 @@ var _helpers_round_n: int = 0
 
 ## D402: the farm helpers' round, HELPER_PACE times as often as the staff's: each helper not busy starts a turn
 ## (polish-03 #22: more keepers in a role make it go faster; tsukumogami every other round).
+var _helper_stagger: int = 0
+
+
 func _helpers_round() -> void:
+	_helper_stagger = 0
 	if game.staff.is_empty() or game.tutorial_active:
 		return
 	_helpers_round_n += 1
@@ -6336,6 +6340,9 @@ func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
 	if farm == null or farm.layout == null:
 		return
 	_helper_busy[who] = true
+	_helper_stagger += 1  # (D456: each helper's turn in a frame of its own, not all of them in one: a hitch every round)
+	for f: int in _helper_stagger:
+		await get_tree().process_frame
 	for t: int in times:
 		await _helper_work(who, job, farm)
 	if farm.life != null:
@@ -6366,6 +6373,14 @@ func _claim_spot(who: String, at: Vector3) -> bool:
 			return false
 	_claims[who] = at
 	return true
+
+
+## D456: has the pen an animal in this state ("ready" to collect, "hungry")?
+func _pen_has(id: String, state: String) -> bool:
+	for i: int in MarketRules.pen(game, id).size():
+		if MarketRules.animal_state(game, id, i) == state:
+			return true
+	return false
 
 
 ## #29: would the rules accept this now (checked on a copy: nothing changes)?
@@ -6581,7 +6596,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var pen_slot: BuildingSlot = farm.layout.building(StringName(id))
 				var pen_at: Vector3 = pen_slot.buy_spot(pen_slot.level) if pen_slot != null else (node.position + Vector3(0, 0, 2) if node != null else Vector3.ZERO)
 				var pen_face: Vector3 = node.position if node != null else pen_at
-				if _would(&"collect_animal", {"pen": id, "index": -1, "by": who}):
+				if _pen_has(id, "ready"):  # (D456: a look at the pen, not a dry run of the whole game: ~5 ms each)
 					if not _claim_spot(who, pen_face):  # (D429: another helper is on it already)
 						continue
 					await _go_work(who, farm, pen_at, pen_face)
@@ -6589,7 +6604,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				if r.accepted:
 					_staff_float(farm, (node.position if node != null else Vector3.ZERO) + Vector3(0, 2.4, 0), "+%d" % int(r.data.count))
 					return
-				if _would(&"feed_animal", {"pen": id, "index": -1, "by": who}):
+				if _pen_has(id, "hungry") and game.count(StringName(String(MarketRules.ANIMALS[id].feed))) > 0:
 					if not _claim_spot(who, pen_face):  # (D429: another helper is on it already)
 						continue
 					await _go_work(who, farm, pen_at, pen_face)

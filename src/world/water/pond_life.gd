@@ -59,6 +59,7 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 		water.material_override = m
 		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_gather_plants(model, area.position.y)
+	_watch_screen(model)
 	if _koi_material == null:
 		_koi_material = ShaderMaterial.new()
 		_koi_material.shader = KOI_SHADER
@@ -76,12 +77,40 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 			(mi as MeshInstance3D).material_override = _koi_material
 			(mi as MeshInstance3D).set_instance_shader_parameter(&"phase", rng.randf() * TAU)
 		_fish.append(f)
+		_fish_meshes.append(f.find_children("*", "MeshInstance3D", true, false))  # (D456: found once, not every frame)
 		_ways.append(Vector4(rng.randf_range(0.11, 0.19), rng.randf_range(0.14, 0.24), rng.randf() * TAU, rng.randf_range(0.8, 1.25)))
 
 
 ## D186: only the plants of a model move (a lotus clump or weeds in a river), no water, no koi.
 func animate_only(model: Node3D, water_y: float) -> void:
 	_gather_plants(model, water_y)
+	_watch_screen(model)
+
+
+## D456 (the owner 13 Dec: "laggy with many decorations…"): 180 ponds and river plants each moved every frame cost
+## ~3 ms: they move only while on screen, every other frame (the time between kept).
+var _fish_meshes: Array = []
+var _seen: bool = true
+var _skip: bool = false
+var _held: float = 0.0
+
+
+func _watch_screen(model: Node3D) -> void:
+	var box := AABB()
+	var first: bool = true
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		var b: AABB = model.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb() if mi.is_inside_tree() else mi.transform * mi.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	if first:
+		box = AABB(Vector3(-half.x, -0.5, -half.y), Vector3(half.x * 2.0, 1.5, half.y * 2.0))
+	var eye := VisibleOnScreenNotifier3D.new()
+	eye.aabb = box.grow(0.5)
+	eye.screen_entered.connect(func() -> void: _seen = true)
+	eye.screen_exited.connect(func() -> void: _seen = false)
+	model.add_child.call_deferred(eye)
+	_seen = false
 
 
 func _gather_plants(model: Node3D, water_y: float) -> void:
@@ -147,6 +176,12 @@ func _move_plants() -> void:
 
 
 func _process(delta: float) -> void:
+	_held += delta
+	_skip = not _skip
+	if not _seen or _skip:
+		return
+	delta = _held
+	_held = 0.0
 	_time += delta
 	_move_plants()
 	for i: int in _fish.size():
@@ -160,7 +195,7 @@ func _process(delta: float) -> void:
 		if d.length() > 0.0001:
 			f.rotation.y = lerp_angle(f.rotation.y, atan2(-d.z, d.x), minf(1.0, delta * 4.0))
 		var pace: float = d.length() / 0.08
-		for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
+		for mi: Node in _fish_meshes[i]:
 			(mi as MeshInstance3D).set_instance_shader_parameter(&"speed", clampf(pace * 2.2, 0.5, 1.8))
 
 

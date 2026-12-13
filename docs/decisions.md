@@ -6047,3 +6047,21 @@ limit of each good by level, residents, atmosphere, level), a plot's (size, deed
 The owner: "the land office's map needs a button to hide the squares and show just the nature map". Under the map,
 "Hide the plots" / "Show the plots": LandMap.show_plots off draws only the market's picture (no squares, names or
 legend); remembered while playing. Shots land_map_plots.jpg, land_map_nature.jpg (a copy of the owner's save).
+
+## D456 — Lag with many decorations, stalls and helpers: found and fixed (13 Dec 2026)
+The owner: "really laggy and low fps with a lot of decorations, stalls, helpers in the farm and the market; reproduce
+and optimise, try everything". Measured on a copy of the owner's save (tools/smoke/perf_spikes.gd, perf_breakdown.gd,
+save_fps.gd, render_time.gd, mesh_census.gd), 1600×900, Medium:
+- The lag was a hitch: in the market, a 90-140 ms frame every 1.6 s, growing (22 frames over 50 ms in 40 s). Its cause
+  the farm helpers' round while the farm isn't shown (no walking: every helper's whole turn in one frame), and in it
+  the animal keeper's checks: two dry runs of a request per pen (a copy of the whole game state each, ~5 ms).
+  Fixed: a look at the pen instead (GamePlay._pen_has), and each helper's turn a frame after the last. Market worst
+  frame 142 → 27 ms, frames over 50 ms 22 → 0, median 13.5 → 9.5 ms; the farm 14.6 → ~12 ms.
+- 178 river plants and ponds (PondLife) moved every leaf every frame (~3 ms): now only on screen, every other frame;
+  the koi's meshes found once, not each frame.
+- Draw calls: tiny meshes are not drawn once under ~3 px (DetailCull: a radius r stops at 500·r m); water plants
+  (7,000 of the market's 12,700 meshes) past 60 m. Market 5,450 → ~2,400 draw calls, 2.7M → 1.3M triangles; nothing
+  visible lost (zoom_out.jpg, zoom_mid.jpg).
+- MeshMerge also joins the real plants inside models and each surface of multi-material meshes.
+Left as they are: the farm is bound by pixels on the GPU (3.2M triangles, fill; Low quality halves it); the market's
+buildings keep ~70 materials each (merging can't join different materials). 411 pass; smoke play no errors.

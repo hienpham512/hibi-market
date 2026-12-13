@@ -122,6 +122,11 @@ func _clear(placed: Array[Vector3], x: float, z: float, gap: float) -> bool:
 	return true
 
 
+## D456: water plants (weed, lotus, kelp: every leaf its own mesh, for their sway) are drawn up to this far from the
+## camera (the market's camera reaches 88 m: further, they are a few green pixels on the water).
+const PLANT_RANGE: float = 60.0
+
+
 func _place_plant(path: String, at: Vector3, s: float, rng: RandomNumberGenerator) -> void:
 	var scene := load(path) as PackedScene
 	if scene == null:
@@ -134,6 +139,7 @@ func _place_plant(path: String, at: Vector3, s: float, rng: RandomNumberGenerato
 	ToonMaterials.apply(n)
 	for g: Node in n.find_children("*", "GeometryInstance3D", true, false):  # (D215: water plants cast no shadow)
 		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		(g as GeometryInstance3D).visibility_range_end = PLANT_RANGE  # (D456: ~7,000 of the market's meshes)
 	var life := PondLife.new()
 	n.add_child(life)
 	life.animate_only(n, 0.0)
