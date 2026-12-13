@@ -2,7 +2,8 @@
 
 **Performance (D456):** the market's 90-140 ms hitch every 1.6 s (farm helpers' round off the farm: dry runs per pen,
 all helpers in one frame) is gone; water plants move only on screen; tiny far meshes and far water plants aren't drawn;
-more merging. Probes: tools/smoke/perf_spikes.gd, perf_breakdown.gd, save_fps.gd, render_time.gd, mesh_census.gd.
+more merging. D457 (shader per-vertex noise, crop merging) was slower and is undone (D458); the staff round is spread
+over frames. Compare a change against the previous code with tools/smoke/perf_spikes.gd. Probes: tools/smoke/perf_spikes.gd, perf_breakdown.gd, save_fps.gd, render_time.gd, mesh_census.gd.
 
 **Later 13 Dec (D442–D455):** lower stall limits, vegetables 20 max (D442); goods' details and stalls' hover names
 (D443); fisher helpers (D444); duck pond like the fish pond (D445); helpers ×2.5 speed and price (D446); upgrades take
