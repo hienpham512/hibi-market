@@ -6065,3 +6065,15 @@ save_fps.gd, render_time.gd, mesh_census.gd), 1600×900, Medium:
 - MeshMerge also joins the real plants inside models and each surface of multi-material meshes.
 Left as they are: the farm is bound by pixels on the GPU (3.2M triangles, fill; Low quality halves it); the market's
 buildings keep ~70 materials each (merging can't join different materials). 411 pass; smoke play no errors.
+
+## D457 — The farm's frame: what is left, and two savings (13 Dec 2026)
+Continuing D456 on the farm (bound by its pixels on the GPU). tools/smoke/shader_cost.gd hides each shader's meshes
+in turn at full 3D scale: the toon-shaded farm decorations (flowering shrubs, flower beds, the pine, blossom, maple,
+ginkgo and bamboo trees: overlapping leaf cards) cost ~2 ms, the crops ~1 ms, the grass ~1.3 ms; their shadows,
+the lanterns' lights and the painted noise almost nothing. Done:
+- a plot's twelve crop plants are merged into a few meshes when they show a new stage (MeshMerge.merge(deep), never
+  cached: their places are random);
+- the toon shader's painted variation is worked out per vertex on leaf cards and crowns (the same look; 24 hashes a
+  pixel before) and skipped when its amount is 0.
+What remains is the trees' and flowers' own drawing (overlapping leaves): lowering it would change their look, or the
+quality setting's 3D scale does it (Low). 411 pass. Shot farm_crops.jpg.

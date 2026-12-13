@@ -65,6 +65,10 @@ uniform bool billboard_cards = false;
 varying vec3 object_pos;
 varying vec3 world_pos;
 varying vec3 object_normal;
+// D457 (the owner 13 Dec: "laggy with a lot of decorations"): on leaf cards and crowns (dense in vertices, drawn
+// over and over where leaves overlap) the painted variation is worked out per vertex, not per pixel: the same soft
+// look, a fraction of the cost (its 3 noises were 24 hashes a pixel).
+varying float leaf_variation;
 
 void vertex() {
 	if (billboard_cards) {
@@ -74,6 +78,10 @@ void vertex() {
 	}
 	object_pos = VERTEX;
 	object_normal = NORMAL;
+	leaf_variation = 1.0;
+	if (noise_amount > 0.0 && (alpha_cut > 0.0 || use_vertex_colour)) {
+		leaf_variation = painted_variation(VERTEX, noise_amount, noise_scale).x;
+	}
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (sway_amount > 0.0) {
 		VERTEX += wind_offset(world_pos, max(VERTEX.y, 0.0), TIME) * sway_amount;
@@ -99,7 +107,9 @@ void fragment() {
 		vec4 pat = texture(pattern_texture, p.zy) * w.x + texture(pattern_texture, p.xz) * w.y + texture(pattern_texture, p.xy) * w.z;
 		base = mix(base, pat.rgb, pat.a);
 	}
-	base *= painted_variation(object_pos, noise_amount, noise_scale);
+	if (noise_amount > 0.0) {
+		base *= (alpha_cut > 0.0 || use_vertex_colour) ? vec3(leaf_variation) : painted_variation(object_pos, noise_amount, noise_scale);
+	}
 	if (strand_amount > 0.0) {
 		float across = UV.x * strand_count;
 		float line = 1.0 - smoothstep(0.0, 0.18, abs(fract(across) - 0.5) - 0.32);

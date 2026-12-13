@@ -25,10 +25,10 @@ static func _kept(n: String) -> bool:
 ## Joins `root`'s direct mesh children by (material, shadow). D456 (the owner 13 Dec: "laggy with many decorations…"):
 ## also the real plants' meshes (RealGreenery's "Real_" groups: static, their sway is in the shader) and each surface of
 ## a mesh with several materials: a building was still ~90 meshes (1,750 for the market's buildings).
-static func merge(root: Node3D) -> void:
+static func merge(root: Node3D, deep: bool = false) -> void:
 	var groups: Dictionary = {}
 	var taken: Dictionary = {}  # mesh instance -> true when every surface of it went into a group
-	for mi: MeshInstance3D in _candidates(root):
+	for mi: MeshInstance3D in (_deep_candidates(root) if deep else _candidates(root)):
 		var xf: Transform3D = _to_root(mi, root)
 		for surf: int in mi.mesh.get_surface_count():
 			var mat: Material = mi.get_active_material(surf)
@@ -71,10 +71,11 @@ static func merge(root: Node3D) -> void:
 		var sig: String = key
 		for part: Array in parts:
 			sig += "|%d.%d@%s" % [(part[0] as MeshInstance3D).mesh.get_instance_id(), int(part[1]), str(part[2])]
-		var mesh: Mesh = _made.get(sig)
+		var mesh: Mesh = null if deep else _made.get(sig)
 		if mesh == null:
 			mesh = _merged_mesh(parts, g.mat)
-			_made[sig] = mesh
+			if not deep:  # (D457: a deep merge's parts are placed at random (crops): never shared, never kept)
+				_made[sig] = mesh
 		var merged := MeshInstance3D.new()
 		merged.mesh = mesh
 		merged.name = "Merged%d" % n
@@ -100,6 +101,15 @@ static func _candidates(root: Node3D) -> Array[MeshInstance3D]:
 			for sub: Node in child.find_children("*", "MeshInstance3D", true, false):
 				if _joinable(sub as MeshInstance3D) and _plain_path(sub, child):
 					out.append(sub as MeshInstance3D)
+	return out
+
+
+## D457: every static mesh under `root` (a plot's crop plants: 12 models of several meshes each).
+static func _deep_candidates(root: Node3D) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for sub: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if _joinable(sub as MeshInstance3D) and _plain_path(sub, root):
+			out.append(sub as MeshInstance3D)
 	return out
 
 

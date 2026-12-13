@@ -4435,6 +4435,7 @@ func _grow_3d(node: Node3D, crop: String, g: float, paddy: bool = false) -> bool
 		plant.scale = Vector3.ONE * (1.5 if paddy else CROP_3D_SCALE * float(CROP_FILL.get(crop, 1.0))) * randf_range(0.94, 1.06)
 		holder.add_child(plant)
 		ToonMaterials.apply(plant)
+	MeshMerge.merge(holder, true)  # (D457, the owner: "laggy with a lot…": a plot's 12 plants drawn as a few meshes)
 	if grew:  # (a new stage: it pops up a little)
 		holder.scale = Vector3(1, 0.6, 1)
 		create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(holder, ^"scale", Vector3.ONE, 0.45)
