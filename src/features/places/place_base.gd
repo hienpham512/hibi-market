@@ -371,6 +371,8 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 		life.setup(model, ground_material)
 	if model != null and self is FarmBase and MarketRules.ANIMALS.has(String(slot.id)) and not slot.has_meta(&"site"):
 		PenFence.add_to(model, String(slot.id))  # (polish-04 #16: the pen's own fence: it moves with it)
+	if model != null and String(slot.id) == "bee_hives" and model.get_node_or_null("Bees") == null:
+		model.add_child(BeeSwarm.make())  # (D488: bees round the hives, no fence)
 	if clears_grass:
 		clear_grass_under(model)
 	if model != null and self is FarmBase:  # (D209, the owner: "remove the banners of the buildings and factories in the farm")

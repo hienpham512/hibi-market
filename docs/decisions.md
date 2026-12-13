@@ -6305,3 +6305,8 @@ them, in the body font, quieter. Shot hud_1600x900_rest.png.
 ## D486 — No fence round the fish pond (13 Dec 2026)
 The owner: "why does the fish pond have these fences? remove it". The fish pond raises fish, so the rules count it a
 pen and it got polish-04 #16's pen fence; PenFence.NO_FENCE leaves it out (it has no yard).
+
+## D488 — Bees round the bee hives, no fence (13 Dec 2026)
+The owner: "same for the bees: they should have bees flying around, not fences". The hives have no pen fence
+(PenFence.NO_FENCE) and a swarm of small striped bees darts round them at flower height (BeeSwarm: 22 particles, one
+draw call, no shadow). Shot building_bee_hives.png; tools/smoke/building_shot.gd frames any farm building.

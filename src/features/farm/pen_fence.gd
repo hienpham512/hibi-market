@@ -36,8 +36,8 @@ static func world_yard(model: Node3D, id: String) -> Rect2:
 
 
 ## D486 (the owner: "why does the fish pond have this fence? remove it"): the pond raises fish (a "pen" in the rules)
-## but has no yard: no fence.
-const NO_FENCE: Array[String] = ["fish_pond"]
+## but has no yard: no fence. D488: nor the bee hives (their bees fly free round them: BeeSwarm).
+const NO_FENCE: Array[String] = ["fish_pond", "bee_hives"]
 
 
 static func add_to(model: Node3D, id: String) -> void:
