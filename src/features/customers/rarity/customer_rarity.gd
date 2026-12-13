@@ -12,6 +12,11 @@ extends RefCounted
 
 ## Adds the plate and aura and plays the arrival. Returns the arrival when it plays now (null for Common, when it waits
 ## for the character to appear, or without a tier). `context` null: one from the profile (no crowd, lights or camera).
+## D459 (the owner 13 Dec: "remove the rare guest's arrival effect"): no arrival plays (its particles, sound, music
+## dip, brighter lanterns, people turning); the plate and the Mythic / Legendary aura stay. RarityArrival is kept.
+const PLAY_ARRIVALS: bool = false
+
+
 static func present(profile: CustomerProfile, character: MarketCharacter, context: ArrivalContext = null,
 		with_plate: bool = true) -> RarityArrival:
 	if profile == null or profile.tier == null or character == null:
@@ -27,7 +32,7 @@ static func present(profile: CustomerProfile, character: MarketCharacter, contex
 	var aura: RarityAura = RarityAura.make(profile.tier)
 	if aura != null:
 		character.add_child(aura)
-	if profile.tier.arrival == &"":
+	if not PLAY_ARRIVALS or profile.tier.arrival == &"":
 		return null
 	if character.is_inside_tree() and character.visible:
 		return RarityArrival.play(profile.tier, character, context, height)

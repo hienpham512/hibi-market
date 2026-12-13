@@ -6088,3 +6088,11 @@ median frame 10.4 → 15-18 ms, the farm's with 50-210 ms hitches. Both its chan
 Kept from this round: each staff member's turn in the staff round in a frame of its own (the round was a 12-29 ms
 frame every 4 s), and the arrival effects' quads and materials made once and shared (RarityArrival.particle_quad).
 Now: market median 10.6 ms, farm 13.5 ms (1600×900, Medium, this Mac). 411 pass; smoke play no errors.
+
+## D459 — No arrival effect for rare guests (13 Dec 2026)
+The owner: "remove the rare guest's arrival effect". CustomerRarity.PLAY_ARRIVALS false: a rare guest comes in with no
+particles, sound, music dip, brighter lanterns or people turning to look (it was 2-24 ms at each arrival); their name
+plate and the Mythic / Legendary aura stay. RarityArrival is kept (its tests call it directly). Measured on the same
+(newer) copy of the owner's save: this code 14.2 ms median in the market, D456's 13.4: the same within noise; the
+save itself is heavier than this morning's. The few slow frames left are one-offs (a ship's model, the fishermen and
+lost things built when they first show). 411 pass.

@@ -86,8 +86,9 @@ func test_common_does_nothing_but_its_plate() -> void:
 func test_each_tier_builds_its_pieces() -> void:
 	for tier_name: String in PIECES:
 		var character := _character()
-		var arrival: RarityArrival = CustomerRarity.present(_profile(tier_name), character)
-		assert_true(arrival != null, "%s arrives" % tier_name)
+		assert_true(CustomerRarity.present(_profile(tier_name), character) == null, "D459: no arrival in the game")
+		var arrival: RarityArrival = RarityArrival.play(_tier(tier_name), character, ArrivalContext.for_profile(_profile(tier_name)))
+		assert_true(arrival != null, "%s arrives (the effect itself kept)" % tier_name)
 		if arrival == null:
 			continue
 		for piece: String in PIECES[tier_name]:
@@ -104,7 +105,7 @@ func test_each_tier_builds_its_pieces() -> void:
 
 func test_mythic_spirits_get_fox_fire() -> void:
 	var character := _character()
-	var arrival: RarityArrival = CustomerRarity.present(_profile("mythic", true), character)
+	var arrival: RarityArrival = RarityArrival.play(_tier("mythic"), character, ArrivalContext.for_profile(_profile("mythic", true)))
 	assert_true(arrival.get_node_or_null(^"Petals") == null, "no petals at night")
 	for i: int in RarityArrival.FOXFIRE_FLAMES:
 		assert_true(arrival.get_node_or_null(NodePath("Flame%d" % i)) is MeshInstance3D, "kitsunebi %d" % i)
@@ -273,10 +274,10 @@ func test_present_waits_for_a_hidden_customer_to_appear() -> void:
 	spirit.lighting = lighting
 	_holder.add_child(spirit)
 	assert_false(spirit.visible, "a spirit hides by day")
-	assert_true(CustomerRarity.present(_profile("rare", true), spirit) == null, "it waits")
+	assert_true(CustomerRarity.present(_profile("rare", true), spirit) == null, "no arrival now")
 	assert_true(_arrival_in_holder() == null)
 	spirit.presence_turned.emit(true)
-	assert_true(_arrival_in_holder() != null, "it arrives as it appears")
+	assert_true(_arrival_in_holder() == null, "D459: nor when it appears")
 	# presenting again replaces the plate rather than adding one
 	CustomerRarity.present(_profile("rare", true), spirit)
 	var plates: int = spirit.get_children().filter(func(n: Node) -> bool: return n is RarityPlate and not n.is_queued_for_deletion()).size()
