@@ -216,6 +216,9 @@ msgstr "%s đã chuyển đến thị trấn!"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s đã chuyển đến thị trấn! Cư dân đến chợ mỗi ngày và thỉnh thoảng nhờ bạn vài việc."
 
+msgid "%s now lives on your farm."
+msgstr "%s giờ sống ở nông trại của bạn."
+
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
 
@@ -416,6 +419,9 @@ msgstr "Một gói %d hạt giống · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "Đã lát lối đi ra tới đường"
+
+msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
+msgstr "Thú cưng sống ở nông trại: cho ăn, vuốt ve, thỉnh thoảng nó mang quà cho bạn."
 
 msgid "A plot past the fence"
 msgstr "Luống ngoài hàng rào"
@@ -2844,11 +2850,20 @@ msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi lo�
 msgid "It can't sit on that"
 msgstr "Không đặt lên đó được"
 
+msgid "It comes back in %s."
+msgstr "Quay lại sau %s."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cần tiền: bán hàng ở chợ để kiếm."
 
 msgid "It glows, and lights the room round it."
 msgstr "Nó phát sáng và chiếu sáng căn phòng xung quanh."
+
+msgid "It got away."
+msgstr "Nó chạy mất rồi."
+
+msgid "It got away… but it left something behind."
+msgstr "Nó chạy mất… nhưng để lại thứ gì đó."
 
 msgid "It grows back in %s."
 msgstr "Mọc lại sau %s."
@@ -2864,6 +2879,9 @@ msgstr "Trời gió: không dùng được ghế nhẹ và dù che."
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Cần chăm sóc trước khi ra quả lại: đến lúc đó sẽ không có quả."
+
+msgid "It ran off and hid! Try again."
+msgstr "Nó chạy đi trốn! Thử lại nào."
 
 msgid "It takes:"
 msgstr "Cần có:"
@@ -2957,6 +2975,9 @@ msgstr "Kazu"
 
 msgid "Keep"
 msgstr "Giữ lại"
+
+msgid "Keep as a pet"
+msgstr "Nuôi làm thú cưng"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Cứ chơi tiếp: trồng ở nông trại, bán ở chợ."
@@ -3152,6 +3173,9 @@ msgstr "Đêm khuya, chỗ mèo ưa thích"
 
 msgid "Later"
 msgstr "Để sau"
+
+msgid "Later (Esc)"
+msgstr "Để sau (Esc)"
 
 msgid "Leads to: %s"
 msgstr "Dẫn tới: %s"
@@ -4803,6 +4827,9 @@ msgstr "Bán nửa giá"
 msgid "Sell it?"
 msgstr "Bán món này?"
 
+msgid "Sell · %d銭"
+msgstr "Bán · %d銭"
+
 msgid "Sell?"
 msgstr "Bán chứ?"
 
@@ -5042,6 +5069,9 @@ msgstr "Bán ở đây %d · %s"
 
 msgid "Sold out"
 msgstr "Hết hàng"
+
+msgid "Sold: +%d銭"
+msgstr "Đã bán: +%d銭"
 
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "Có người trong thị trấn đánh rơi món này. Nhặt lên sẽ giữ được an toàn.\nHãy mang đến trạm canh để trả lại: chủ nhân sẽ cảm ơn bạn bằng một trái tim và chút tiền."
@@ -6323,6 +6353,9 @@ msgstr "Bạn đang ở đây"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Bạn đã mua những thứ này ở cửa hàng khi đang xây. Trả tiền để giữ; nếu không trả, những thứ đã đặt sẽ biến mất, các thay đổi khác vẫn giữ."
+
+msgid "You caught a %s!"
+msgstr "Bạn bắt được %s!"
 
 msgid "You have"
 msgstr "Bạn có"

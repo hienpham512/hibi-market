@@ -216,6 +216,9 @@ msgstr "%s 님이 마을로 이사 왔어요!"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s님이 마을로 이사 왔어요! 주민은 매일 시장에 오고 가끔 부탁을 해요."
 
+msgid "%s now lives on your farm."
+msgstr "%s이(가) 이제 농장에서 살아요."
+
 msgid "%s reward!"
 msgstr "%s 보상!"
 
@@ -416,6 +419,9 @@ msgstr "씨앗 %d개 한 봉지 · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "길까지 이어지는 길을 깔았어요"
+
+msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
+msgstr "반려동물은 농장에서 살아요. 먹이를 주고 쓰다듬으면 가끔 무언가를 가져와요."
 
 msgid "A plot past the fence"
 msgstr "울타리 밖의 밭"
@@ -2844,11 +2850,20 @@ msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점
 msgid "It can't sit on that"
 msgstr "그 위에는 놓을 수 없어요"
 
+msgid "It comes back in %s."
+msgstr "%s 후에 돌아와요."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
 
 msgid "It glows, and lights the room round it."
 msgstr "빛나며 주변 방을 밝혀요."
+
+msgid "It got away."
+msgstr "도망쳤어요."
+
+msgid "It got away… but it left something behind."
+msgstr "도망쳤어요… 하지만 무언가 남기고 갔어요."
 
 msgid "It grows back in %s."
 msgstr "%s 뒤에 다시 자라요."
@@ -2864,6 +2879,9 @@ msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "다시 열매를 맺으려면 돌봄이 필요해요. 그때까지 열매가 없어요."
+
+msgid "It ran off and hid! Try again."
+msgstr "도망가서 숨었어요! 다시 해 봐요."
 
 msgid "It takes:"
 msgstr "필요한 것:"
@@ -2957,6 +2975,9 @@ msgstr "카즈"
 
 msgid "Keep"
 msgstr "저장"
+
+msgid "Keep as a pet"
+msgstr "반려동물로 키우기"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "계속 플레이하세요: 밭에서 키우고 시장에서 팔아요."
@@ -3152,6 +3173,9 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 
 msgid "Later"
 msgstr "나중에"
+
+msgid "Later (Esc)"
+msgstr "나중에 (Esc)"
 
 msgid "Leads to: %s"
 msgstr "이어지는 곳: %s"
@@ -4803,6 +4827,9 @@ msgstr "반값에 팔기"
 msgid "Sell it?"
 msgstr "팔까요?"
 
+msgid "Sell · %d銭"
+msgstr "팔기 · %d銭"
+
 msgid "Sell?"
 msgstr "팔까요?"
 
@@ -5042,6 +5069,9 @@ msgstr "여기서 %d개 · %s"
 
 msgid "Sold out"
 msgstr "품절"
+
+msgid "Sold: +%d銭"
+msgstr "판매: +%d銭"
 
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "마을의 누군가가 떨어뜨린 물건이에요. 주워 두면 안전해요.\n파수소에 가져가 돌려주세요. 주인이 하트와 약간의 돈으로 고마워해요."
@@ -6323,6 +6353,9 @@ msgstr "현재 위치"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "건설 중에 상점에서 산 물건이에요. 결제하면 남고, 결제하지 않으면 배치한 것은 사라지고 다른 변경은 남아요."
+
+msgid "You caught a %s!"
+msgstr "%s을(를) 잡았어요!"
 
 msgid "You have"
 msgstr "가진 것"

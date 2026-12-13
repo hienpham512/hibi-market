@@ -232,7 +232,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
@@ -3334,17 +3334,19 @@ static func forest_find(state: GameState, spot: String) -> ForestFindData:
 	var group: String = forest_group(int(spot.get_slice(":", 2)), place) if not place.is_empty() else ""
 	var pool: Array[ForestFindData] = []
 	var total: float = 0.0
+	# (D512: with the Gathering skills the rare ones come more often: rare and up weigh more)
+	var rare_boost: float = 1.0 + 2.0 * skill_bonus(state, "gather_yield")
 	for f: ForestFindData in (forest_finds(place) if not place.is_empty() else [] as Array[ForestFindData]):
 		if String(f.group) == group:
 			pool.append(f)
-			total += f.weight
+			total += f.weight * (rare_boost if int(f.tier) >= RarityTier.Tier.RARE else 1.0)
 	if pool.is_empty():
 		return null
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d" % [spot, int(state.gathered.get(spot, 0))])
 	var roll: float = rng.randf() * total
 	for f: ForestFindData in pool:
-		roll -= f.weight
+		roll -= f.weight * (rare_boost if int(f.tier) >= RarityTier.Tier.RARE else 1.0)
 		if roll <= 0.0:
 			return f
 	return pool.back()

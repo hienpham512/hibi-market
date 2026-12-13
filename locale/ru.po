@@ -216,6 +216,9 @@ msgstr "%s переехал(а) в город!"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s переехал в город! Жители приходят на рынок каждый день и иногда о чём-то просят."
 
+msgid "%s now lives on your farm."
+msgstr "%s теперь живёт на вашей ферме."
+
 msgid "%s reward!"
 msgstr "Награда: %s!"
 
@@ -416,6 +419,9 @@ msgstr "Пакетик из %d семян · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "К нему проложена тропинка до дороги"
+
+msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
+msgstr "Питомец живёт на ферме: кормите и гладьте его, и иногда он что-нибудь приносит."
 
 msgid "A plot past the fence"
 msgstr "Грядка за оградой"
@@ -2844,11 +2850,20 @@ msgstr "Открыто святилище на островке + лучшая �
 msgid "It can't sit on that"
 msgstr "Это туда не поставить"
 
+msgid "It comes back in %s."
+msgstr "Вернётся через %s."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Это стоит монет: продавайте товары на рынке, чтобы заработать."
 
 msgid "It glows, and lights the room round it."
 msgstr "Светится и освещает комнату вокруг."
+
+msgid "It got away."
+msgstr "Убежал."
+
+msgid "It got away… but it left something behind."
+msgstr "Убежал… но кое-что оставил."
 
 msgid "It grows back in %s."
 msgstr "Отрастёт через %s."
@@ -2864,6 +2879,9 @@ msgstr "Ветрено: лёгкие сиденья и зонтики не ис�
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Нужен уход, прежде чем снова будет урожай: до тех пор плодов нет."
+
+msgid "It ran off and hid! Try again."
+msgstr "Убежал и спрятался! Ещё раз."
 
 msgid "It takes:"
 msgstr "Нужно:"
@@ -2957,6 +2975,9 @@ msgstr "Кадзу"
 
 msgid "Keep"
 msgstr "Сохранить"
+
+msgid "Keep as a pet"
+msgstr "Оставить питомцем"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Играйте дальше: выращивайте на ферме, продавайте на рынке."
@@ -3152,6 +3173,9 @@ msgstr "Поздней ночью, любимые места кошек"
 
 msgid "Later"
 msgstr "Позже"
+
+msgid "Later (Esc)"
+msgstr "Позже (Esc)"
 
 msgid "Leads to: %s"
 msgstr "Ведёт к: %s"
@@ -4803,6 +4827,9 @@ msgstr "Продать за полцены"
 msgid "Sell it?"
 msgstr "Продать?"
 
+msgid "Sell · %d銭"
+msgstr "Продать · %d銭"
+
 msgid "Sell?"
 msgstr "Продать?"
 
@@ -5042,6 +5069,9 @@ msgstr "Продано здесь %d · %s"
 
 msgid "Sold out"
 msgstr "Распродано"
+
+msgid "Sold: +%d銭"
+msgstr "Продано: +%d銭"
 
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "Кто-то в городе это обронил. Подберите — и вещь будет в сохранности.\nОтнесите её на сторожевой пост и верните: владелец отблагодарит сердечком и немного деньгами."
@@ -6323,6 +6353,9 @@ msgstr "Вы здесь"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Это куплено в магазине во время стройки. Оплатите, чтобы оставить; без оплаты поставленное исчезнет, остальные изменения останутся."
+
+msgid "You caught a %s!"
+msgstr "Вы поймали: %s!"
 
 msgid "You have"
 msgstr "У вас есть"

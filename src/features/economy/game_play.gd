@@ -6042,6 +6042,9 @@ static func gather_key(index: int, place: StringName = &"farm") -> String:
 
 func _gather(p: PlaceBase, index: int) -> void:
 	var key := gather_key(index, p.place_id)
+	if CatchRules.is_chased(game, key):  # (D512: an animal is chased, not just taken)
+		await _chase(p, index)
+		return
 	var left: int = MarketRules.gather_left(game, key)
 	if left > 0:
 		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
@@ -6179,8 +6182,113 @@ func _vanish(node: Node3D) -> void:
 	t.tween_property(node, ^"scale", rest * 0.05, 0.0 if UiMotion.is_reduced() else 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	t.tween_callback(func() -> void:
 		node.visible = false
-		node.scale = Vector3.ONE
+		node.scale = rest  # (its own size back for when it returns: an animal stays 3x, D512)
+		if node.has_meta(&"home"):  # (a chased animal comes back where it lives)
+			node.position = node.get_meta(&"home")
 		node.remove_meta(&"vanishing"))
+
+
+# --- D512 (the owner: "catching an animal: touched, it runs and hides; keep after it till you get it; sometimes it
+# gets away; caught, keep it as a pet or sell it") ---------------------------------------------------------------------
+
+var _chasing: bool = false
+
+
+func _chase(p: PlaceBase, index: int) -> void:
+	if _chasing:
+		return
+	var key := gather_key(index, p.place_id)
+	var left: int = MarketRules.gather_left(game, key)
+	if left > 0:
+		hud.toast(tr("It comes back in %s.") % OrderRings.time_text(left))
+		return
+	_chasing = true
+	var node: Node3D = p.piece_nodes[index]
+	var r: BackendResult = await ask(&"chase", {"spot": key})
+	_chasing = false
+	if not r.accepted:
+		_show_drop(r)
+		return
+	var find: ForestFindData = _find_by_id(String(r.data.find))
+	if r.data.has("fled"):  # (it dashes off and hides: try again)
+		_sound(&"click")
+		hud.toast(tr("It ran off and hid! Try again."))
+		_dash(p, node)
+		return
+	if r.data.has("escaped"):
+		_vanish(node)
+		_sound(&"click")
+		if int(r.data.count) > 0:
+			hud.toast(tr("It got away… but it left something behind."))
+			p.float_pop(node.position + Vector3(0, 1.2, 0), String(r.data.item), "+1")
+			_fly_from(p, node.position + Vector3(0, 1.2, 0), String(r.data.item), "storehouse", 1)
+		else:
+			hud.toast(tr("It got away."))
+		return
+	_sound(&"chime")  # (caught: after the rules said yes)
+	_vanish(node)
+	var at: Vector3 = node.position + Vector3(0, 1.2, 0)
+	if int(r.data.count) > 0:
+		p.float_pop(at, String(r.data.item), "+%d" % int(r.data.count))
+		_fly_from(p, at, String(r.data.item), "storehouse", int(r.data.count))
+	if find != null:
+		open_catch(find)
+
+
+func _find_by_id(id: String) -> ForestFindData:
+	for f: ForestFindData in MarketRules.all_finds():
+		if String(f.id) == id:
+			return f
+	return null
+
+
+## The animal's picture: animal_<its model's name> (animal_fox, animal_deer…), else what it gives.
+func animal_icon(find: ForestFindData) -> String:
+	var art: String = "animal_" + find.model.get_file().get_basename().trim_suffix("_a")
+	return art if Icons.get_icon(art) != null else String(find.item)
+
+
+## D512: the choice for an animal just caught (or one still waiting): keep it as a pet, or sell it.
+func open_catch(find: ForestFindData) -> void:
+	var card := CatchCard.new()
+	card.icon_id = animal_icon(find)
+	card.title_text = tr("You caught a %s!") % tr(find.display_name)
+	var t := load("res://data/rarity/%s.tres" % String(RarityTier.Tier.keys()[int(find.tier)]).to_lower()) as RarityTier
+	if t != null:
+		card.tier_text = tr(t.display_name)
+		card.tier_colour = t.colour.lightened(0.2)
+	card.price = CatchRules.SELL[clampi(int(find.tier), 0, CatchRules.SELL.size() - 1)]
+	var id: String = String(find.id)
+	card.on_keep = func() -> void:
+		var r: BackendResult = await ask(&"keep_catch", {"find": id})
+		if r.accepted:
+			_sound(&"chime")
+			hud.toast(tr("%s now lives on your farm.") % tr(find.display_name))
+		else:
+			_show_drop(r)
+	card.on_sell = func() -> void:
+		var r: BackendResult = await ask(&"sell_catch", {"find": id})
+		if r.accepted:
+			_sound(&"coin")
+			hud.toast(Money.t(tr("Sold: +%d銭")) % int(r.data.paid))
+	add_child(card)
+
+
+## It dashes 3–5 m away, low and fast, and crouches there.
+func _dash(p: PlaceBase, node: Node3D) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	if not node.has_meta(&"home"):
+		node.set_meta(&"home", node.position)
+	var a: float = randf() * TAU
+	var to: Vector3 = node.position + Vector3(cos(a), 0, sin(a)) * randf_range(3.0, 5.0)
+	if p.terrain != null:
+		to.y = p.terrain.height(to.x, to.z)
+	var t := node.create_tween()
+	t.tween_property(node, ^"position", to, 0.0 if UiMotion.is_reduced() else 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var rest: Vector3 = node.scale
+	t.tween_property(node, ^"scale", Vector3(rest.x * 1.1, rest.y * 0.75, rest.z * 1.1), 0.12)  # (crouched, hiding)
+	t.tween_property(node, ^"scale", rest, 0.4)
 
 
 ## A short rustle: a wobble side to side and a small squash, back to rest (nothing when motion is reduced).
@@ -6442,6 +6550,9 @@ func _show_orchard(p: PlaceBase) -> void:
 				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
 			elif group in ["animal", "serow"]:  # (a hare runs off, a serow wanders off; both come back)
 				node.visible = grown
+				if not node.has_meta(&"big"):  # (D512, the owner: "too small to see: 3x bigger")
+					node.set_meta(&"big", true)
+					node.scale *= 3.0
 				if grown:  # (polish-04 #22: the animal that is there now, alive: its own model and motion)
 					_live_at(p, node, MarketRules.forest_find(game, key), piece, 2.5 if group == "animal" else 3.0)
 			if group == "critter":  # (polish-04 #22: the bug on its tree, fluttering, while it is there)

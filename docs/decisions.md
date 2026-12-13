@@ -6559,3 +6559,19 @@ ayu …") or gives ("Gives Eggs"), "N built" on its corner, and its price, or, g
 ("Upgrade it fully first", "Place the one you have first"), or its level. For sale first, then waiting on an upgrade,
 then later levels. The store no longer lists each built building's upgrade, nor animals and bigger pens: those are in
 each building's own window ("click the factory / the pen on the farm"). Build mode's trees show the tree.
+
+## D512 — Catching animals in the woods and on the mountain: a chase, then keep as a pet or sell (13 Dec 2026)
+The owner: "the animals are too small: 3x bigger; with skill points more animals and rare ones; catching is not just a
+click: touched, it runs and hides; keep after it till you get it; sometimes it gets away with nothing, sometimes it
+drops a material; caught, keep it on the farm as a pet or sell it". CatchRules (src/features/forest/catch_rules.gd):
+- `chase` {spot} on the woods' "animal" spots (hare, squirrel, tanuki, fox, deer; the serow and the like are still
+  calmed with food): the trap in hand (one use when caught). Each try: caught (25%, +15% a try, +half the Gathering
+  skill bonus, at most 85%), got away (12% a try after the first; half the time it leaves wood, bamboo or stone), or
+  it runs and hides (`chases` counts the tries). Caught: what it gives as before, plus the animal in `catches`.
+- `keep_catch` (a pet: `pets` "wild_<n>" {kind, hearts…}, at most 12) or `sell_catch` (40–1000 by its tier).
+- With the Gathering skills: animals come back sooner (up to 40%) and rare finds weigh up to 3x.
+- Client: the animals (and the serow kind) are 3x bigger; a try that misses makes it dash 3–5 m off and crouch ("It ran
+  off and hid! Try again."); caught, a CatchCard: its picture, "You caught a Squirrel!", its rarity, Keep as a pet /
+  Sell · 40; ✕ is "later" (it waits among the catches).
+Test test_catch.gd (200 tries: caught, ran, got away; keep; sell). Probe tools/smoke/chase_shot.gd.
+Next: the pets on the farm (they roam, a card to feed and pet them, petting by circling the mouse, gifts).

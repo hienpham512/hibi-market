@@ -216,6 +216,9 @@ msgstr "%sが町に引っ越してきました！"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%sが町に引っ越してきました！住人は毎日市に来て、ときどきお願いをします。"
 
+msgid "%s now lives on your farm."
+msgstr "%sが農場で暮らすことになりました。"
+
 msgid "%s reward!"
 msgstr "%sのごほうび！"
 
@@ -416,6 +419,9 @@ msgstr "種%d粒入り1袋 · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "道までの小道を敷きました"
+
+msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
+msgstr "ペットは農場で暮らします。ごはんをあげてなでると、ときどき何かを持ってきます。"
 
 msgid "A plot past the fence"
 msgstr "柵の外の畑"
@@ -2844,11 +2850,20 @@ msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそ
 msgid "It can't sit on that"
 msgstr "それの上には置けません"
 
+msgid "It comes back in %s."
+msgstr "%sで戻ってきます。"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "お金がかかります：市場で品物を売って稼ぎましょう。"
 
 msgid "It glows, and lights the room round it."
 msgstr "光って、まわりの部屋を照らします。"
+
+msgid "It got away."
+msgstr "逃げられた。"
+
+msgid "It got away… but it left something behind."
+msgstr "逃げられた…でも何か落としていった。"
 
 msgid "It grows back in %s."
 msgstr "あと%sで戻ります。"
@@ -2864,6 +2879,9 @@ msgstr "風が強い：軽い席や日傘は使えません。"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "また実るには手入れが必要です。それまで実はなりません。"
+
+msgid "It ran off and hid! Try again."
+msgstr "逃げて隠れた！もう一度。"
 
 msgid "It takes:"
 msgstr "必要なもの："
@@ -2957,6 +2975,9 @@ msgstr "和"
 
 msgid "Keep"
 msgstr "確定"
+
+msgid "Keep as a pet"
+msgstr "ペットにする"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "遊び続けましょう：畑で育て、市場で売ります。"
@@ -3152,6 +3173,9 @@ msgstr "夜更け、猫のお気に入りの場所"
 
 msgid "Later"
 msgstr "また今度"
+
+msgid "Later (Esc)"
+msgstr "あとで（Esc）"
 
 msgid "Leads to: %s"
 msgstr "次へつながる：%s"
@@ -4803,6 +4827,9 @@ msgstr "半額で売る"
 msgid "Sell it?"
 msgstr "売りますか？"
 
+msgid "Sell · %d銭"
+msgstr "売る · %d銭"
+
 msgid "Sell?"
 msgstr "売りますか？"
 
@@ -5042,6 +5069,9 @@ msgstr "ここで%d個 · %s"
 
 msgid "Sold out"
 msgstr "売り切れ"
+
+msgid "Sold: +%d銭"
+msgstr "売れた：+%d銭"
 
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "町の誰かが落とした物です。拾っておけば安心です。\n番所に持っていって返しましょう。持ち主がハートと少しのお金でお礼をしてくれます。"
@@ -6323,6 +6353,9 @@ msgstr "現在地"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "建築中にショップで買ったものです。支払えば確定します。払わない場合、置いたものは消え、ほかの変更は残ります。"
+
+msgid "You caught a %s!"
+msgstr "%sをつかまえた！"
 
 msgid "You have"
 msgstr "持っている物"

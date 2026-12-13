@@ -216,6 +216,9 @@ msgstr "%s搬进了小镇！"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s搬进了小镇！居民每天都会来集市，偶尔还会拜托你一些事。"
 
+msgid "%s now lives on your farm."
+msgstr "%s现在住在你的农场了。"
+
 msgid "%s reward!"
 msgstr "%s奖励！"
 
@@ -416,6 +419,9 @@ msgstr "一包%d粒种子 · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "已为它铺好通往道路的小路"
+
+msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
+msgstr "宠物住在农场：喂它、摸摸它，它偶尔会给你带东西。"
 
 msgid "A plot past the fence"
 msgstr "栅栏外的田地"
@@ -2844,11 +2850,20 @@ msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
 msgid "It can't sit on that"
 msgstr "不能放在那上面"
 
+msgid "It comes back in %s."
+msgstr "%s后回来。"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "需要钱币：在市场卖货来赚取。"
 
 msgid "It glows, and lights the room round it."
 msgstr "会发光，照亮周围的房间。"
+
+msgid "It got away."
+msgstr "它跑掉了。"
+
+msgid "It got away… but it left something behind."
+msgstr "它跑掉了……但留下了些东西。"
 
 msgid "It grows back in %s."
 msgstr "%s 后长回来。"
@@ -2864,6 +2879,9 @@ msgstr "风大：轻便座椅和阳伞不能用。"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "需要照料才能再次结果，在那之前不会结果。"
+
+msgid "It ran off and hid! Try again."
+msgstr "它跑去躲起来了！再试一次。"
 
 msgid "It takes:"
 msgstr "需要："
@@ -2957,6 +2975,9 @@ msgstr "和"
 
 msgid "Keep"
 msgstr "保留"
+
+msgid "Keep as a pet"
+msgstr "当作宠物"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "继续玩吧：在农场种植，在市场出售。"
@@ -3152,6 +3173,9 @@ msgstr "深夜，猫咪喜欢的地方"
 
 msgid "Later"
 msgstr "以后"
+
+msgid "Later (Esc)"
+msgstr "稍后（Esc）"
 
 msgid "Leads to: %s"
 msgstr "通往：%s"
@@ -4803,6 +4827,9 @@ msgstr "半价卖出"
 msgid "Sell it?"
 msgstr "要卖掉吗？"
 
+msgid "Sell · %d銭"
+msgstr "出售 · %d銭"
+
 msgid "Sell?"
 msgstr "要出售吗？"
 
@@ -5042,6 +5069,9 @@ msgstr "此处售出%d件 · %s"
 
 msgid "Sold out"
 msgstr "售罄"
+
+msgid "Sold: +%d銭"
+msgstr "已售出：+%d銭"
 
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "这是镇上某人掉的东西。捡起来就能妥善保管。\n把它送到番所归还：失主会用爱心和一点钱来感谢你。"
@@ -6323,6 +6353,9 @@ msgstr "你在这里"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "这些是建造时在商店买的。付款即可保留；不付款，已摆放的会被拿走，其余更改保留。"
+
+msgid "You caught a %s!"
+msgstr "你抓到了%s！"
 
 msgid "You have"
 msgstr "已拥有"

@@ -1,0 +1,142 @@
+class_name CatchRules
+extends RefCounted
+## D512 (the owner: "catching an animal in the woods and on the mountain is not just a click: touched, it runs and hides;
+## keep after it until you get it; sometimes it gets away and drops nothing, sometimes a material; caught, the player
+## keeps it on the farm as a pet or sells it; with skill points more animals come, and rare ones"): the chase.
+##
+## `chase` {spot}: one try at the animal there (the trap must be in hand; one use when it is caught). The rules decide:
+## caught (likelier each try: CATCH_FIRST + CATCH_STEP a try, more with the Gathering skills), got away (ESCAPE a try
+## after the first; half the time it leaves a material), or it runs and hides (try again). Caught: what it gives as
+## before (the D511 haul), and the animal waits in `catches` for `keep_catch` (a pet on the farm) or `sell_catch`.
+
+const CATCH_FIRST: float = 0.25
+const CATCH_STEP: float = 0.15
+const CATCH_MOST: float = 0.85
+const ESCAPE: float = 0.12
+## What a caught animal sells for, by its tier (common … mythic).
+const SELL: Array[int] = [40, 80, 150, 300, 600, 1000]
+## What it may leave behind when it gets away, by place.
+const LEFT_BEHIND: Dictionary = {"forest": ["wood", "bamboo"], "mountain": ["stone", "wood"]}
+const MAX_PETS: int = 12
+
+var game: GameState
+
+
+func _init(state: GameState) -> void:
+	game = state
+
+
+func register(backend: LocalBackend) -> void:
+	for action: StringName in [&"chase", &"keep_catch", &"sell_catch"]:
+		backend.register(action, Callable(self, "_" + String(action)))
+
+
+static func _no(reason: StringName) -> BackendResult:
+	return BackendResult.refuse("", reason)
+
+
+## The animals chased like this (the woods' and the mountain's "animal" spots; the serow and the like are calmed with
+## food instead).
+static func is_chased(state: GameState, spot: String) -> bool:
+	var place: String = MarketRules.gather_place(spot)
+	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) == "animal"
+
+
+## The chance a try catches it (the `tries` before it, the Gathering skills).
+static func catch_chance(state: GameState, tries: int) -> float:
+	return minf(CATCH_MOST, CATCH_FIRST + CATCH_STEP * tries + MarketRules.skill_bonus(state, "gather_yield") * 0.5)
+
+
+func _chase(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	if not is_chased(game, spot):
+		return _no(&"bad_request")
+	if MarketRules.gather_place(spot) == "mountain" and game.level < MarketRules.MOUNTAIN_LEVEL:
+		return _no(&"locked")
+	if MarketRules.gather_left(game, spot) > 0:
+		return _no(&"not_ready")
+	var find: ForestFindData = MarketRules.forest_find(game, spot)
+	if find == null:
+		return _no(&"bad_request")
+	if MarketRules.tool_uses(game, String(find.tool)) <= 0:
+		return _no(StringName("needs_" + String(find.tool)))
+	var tries: int = int(game.chases.get(spot, 0))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("chase:%s:%d:%d" % [spot, tries, game.now()])
+	var roll: float = rng.randf()
+	var out := BackendResult.accept("", {"find": String(find.id), "tries": tries + 1})
+	if roll < catch_chance(game, tries):
+		MarketRules.use_tool(game, String(find.tool))
+		var n: int = rng.randi_range(find.amount.x, find.amount.y)
+		game.add_item(find.item, n)
+		game.catches.append(String(find.id))
+		_gone(spot, find)
+		game.add_xp(4 + 3 * int(find.tier))
+		game.record(&"gather")
+		game.record(StringName("find_" + String(find.id)))
+		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier)})
+		return out
+	if tries >= 1 and roll > 1.0 - ESCAPE:
+		_gone(spot, find)
+		var left: Array = LEFT_BEHIND.get(MarketRules.gather_place(spot), ["wood"])
+		if rng.randf() < 0.5:
+			var item: String = String(left[rng.randi() % left.size()])
+			game.add_item(StringName(item), 1)
+			out.data.merge({"escaped": true, "item": item, "count": 1})
+		else:
+			out.data.merge({"escaped": true, "count": 0})
+		return out
+	game.chases[spot] = tries + 1  # (it runs and hides: try again)
+	out.data["fled"] = true
+	return out
+
+
+## It is gone from its spot until the spot grows back (sooner with the Gathering skills: more animals come).
+func _gone(spot: String, find: ForestFindData) -> void:
+	game.chases.erase(spot)
+	game.gathered[spot] = game.now()
+	var sooner: float = 1.0 - minf(0.4, MarketRules.skill_bonus(game, "gather_yield"))
+	game.gather_wait[spot] = int(round(find.respawn_seconds * sooner))
+
+
+## The find caught at `index` of `catches` (null if none).
+func _caught(r: BackendRequest) -> ForestFindData:
+	var i: int = game.catches.find(String(r.payload.get("find", "")))
+	if i < 0:
+		return null
+	for f: ForestFindData in MarketRules.all_finds():
+		if String(f.id) == String(game.catches[i]):
+			return f
+	return null
+
+
+## Kept: a pet on the farm (`pets`: "wild_<n>" -> {kind, hearts, petted, gift_day, since}).
+func _keep_catch(r: BackendRequest) -> BackendResult:
+	var find: ForestFindData = _caught(r)
+	if find == null:
+		return _no(&"bad_request")
+	var wild: int = 0
+	for id: Variant in game.pets:
+		wild += 1 if String(id).begins_with("wild_") else 0
+	if wild >= MAX_PETS:
+		return _no(&"too_many_pets")
+	game.catches.erase(String(find.id))
+	var n: int = 1
+	while game.pets.has("wild_%d" % n):
+		n += 1
+	var id: String = "wild_%d" % n
+	game.pets[id] = {"kind": String(find.id), "hearts": 0, "petted": 0, "gift_day": -1, "since": game.now(), "fed": game.now()}
+	game.record(&"pet_kept")
+	return BackendResult.accept("", {"pet": id, "kind": String(find.id)})
+
+
+## Sold: coins by how rare it is.
+func _sell_catch(r: BackendRequest) -> BackendResult:
+	var find: ForestFindData = _caught(r)
+	if find == null:
+		return _no(&"bad_request")
+	game.catches.erase(String(find.id))
+	var paid: int = SELL[clampi(int(find.tier), 0, SELL.size() - 1)]
+	game.coins += paid
+	game.earn("catches", paid)
+	return BackendResult.accept("", {"paid": paid})

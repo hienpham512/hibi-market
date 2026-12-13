@@ -216,6 +216,9 @@ msgstr "%s si è trasferito in città!"
 msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
 msgstr "%s si è trasferito in paese! I residenti vengono al mercato ogni giorno e ogni tanto chiedono qualcosa."
 
+msgid "%s now lives on your farm."
+msgstr "%s ora vive nella tua fattoria."
+
 msgid "%s reward!"
 msgstr "Premio del %s!"
 
@@ -416,6 +419,9 @@ msgstr "Una bustina di %d semi · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "È stato posato un sentiero fino alla strada"
+
+msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
+msgstr "Un animale vive nella fattoria: dagli da mangiare e accarezzalo, e ogni tanto ti porta qualcosa."
 
 msgid "A plot past the fence"
 msgstr "Un campo oltre il recinto"
@@ -2844,11 +2850,20 @@ msgstr "Santuario dell'isolotto aperto + atmosfera al massimo + ogni tipo di neg
 msgid "It can't sit on that"
 msgstr "Non può stare lì sopra"
 
+msgid "It comes back in %s."
+msgstr "Torna tra %s."
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Costa monete: vendi prodotti al mercato per guadagnarle."
 
 msgid "It glows, and lights the room round it."
 msgstr "Brilla e illumina la stanza intorno."
+
+msgid "It got away."
+msgstr "È scappato."
+
+msgid "It got away… but it left something behind."
+msgstr "È scappato… ma ha lasciato qualcosa."
 
 msgid "It grows back in %s."
 msgstr "Ricresce tra %s."
@@ -2864,6 +2879,9 @@ msgstr "C'è vento: sedili leggeri e ombrelloni non si possono usare."
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Ha bisogno di cure prima di dare frutti di nuovo: fino ad allora, niente."
+
+msgid "It ran off and hid! Try again."
+msgstr "È scappato a nascondersi! Riprova."
 
 msgid "It takes:"
 msgstr "Serve:"
@@ -2957,6 +2975,9 @@ msgstr "Kazu"
 
 msgid "Keep"
 msgstr "Tieni"
+
+msgid "Keep as a pet"
+msgstr "Tienilo"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Continua a giocare: coltiva alla fattoria, vendi al mercato."
@@ -3152,6 +3173,9 @@ msgstr "A tarda notte, i posti preferiti dei gatti"
 
 msgid "Later"
 msgstr "Più avanti"
+
+msgid "Later (Esc)"
+msgstr "Dopo (Esc)"
 
 msgid "Leads to: %s"
 msgstr "Porta a: %s"
@@ -4803,6 +4827,9 @@ msgstr "Vendi a metà prezzo"
 msgid "Sell it?"
 msgstr "Venderlo?"
 
+msgid "Sell · %d銭"
+msgstr "Vendi · %d銭"
+
 msgid "Sell?"
 msgstr "Vendere?"
 
@@ -5042,6 +5069,9 @@ msgstr "Venduto qui %d · %s"
 
 msgid "Sold out"
 msgstr "Esaurito"
+
+msgid "Sold: +%d銭"
+msgstr "Venduto: +%d銭"
 
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "Qualcuno in città l'ha perso. Raccoglierlo lo mette al sicuro.\nPortalo al posto di guardia e restituiscilo: il proprietario ti ringrazia con un cuore e un po' di soldi."
@@ -6323,6 +6353,9 @@ msgstr "Sei qui"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Li hai comprati nel negozio mentre costruivi. Paga per tenerli; senza pagare, quelli posizionati spariscono e il resto delle modifiche resta."
+
+msgid "You caught a %s!"
+msgstr "Hai catturato: %s!"
 
 msgid "You have"
 msgstr "Hai"
