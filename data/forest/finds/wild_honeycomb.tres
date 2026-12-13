@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_honeycomb"
+display_name = "Old bees' nest"
+group = &"wild_hive"
+tool = &"tool_basket"
+item = &"honeycomb"
+amount = Vector2i(1, 2)
+tier = 3
+respawn_seconds = 3600
+weight = 7.0
+model = ""

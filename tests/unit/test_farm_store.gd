@@ -236,7 +236,14 @@ func test_forest_layout_spots() -> void:  # (every spot holds a find of its grou
 	for i: int in layout.pieces.size():
 		if layout.pieces[i].kind == PlacePiece.Kind.GATHER:
 			groups[MarketRules.forest_group(i)] = int(groups.get(MarketRules.forest_group(i), 0)) + 1
-	assert_eq(groups.size(), 8, "trees, bamboo, rocks, herbs, forage, shoots, insect trees, hares (polish-03 #16)")
+	# (polish-03 #16: trees, bamboo, rocks, herbs, forage, shoots, insect trees, hares; D515: + 4 wild fruit trees, 2
+	# berry bushes, 2 flowers, wild bees)
+	assert_eq(groups.size(), 17, "every kind of spot")
+	for g: Variant in groups:  # (D515: every spot's group has its finds)
+		var has: bool = false
+		for f: ForestFindData in MarketRules.forest_finds():
+			has = has or String(f.group) == String(g)
+		assert_true(has, "finds for " + String(g))
 	var n: int = 0
 	for g: Variant in groups:
 		n += int(groups[g])

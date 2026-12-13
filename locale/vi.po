@@ -4002,6 +4002,9 @@ msgstr "Lão Tetsu"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
 
+msgid "Old bees' nest"
+msgstr "Tổ ong cũ"
+
 msgid "Old cedar"
 msgstr "Cây tuyết tùng già"
 
@@ -6279,8 +6282,17 @@ msgstr "Cờ trắng"
 msgid "White strawberries"
 msgstr "Dâu tây trắng"
 
+msgid "Wild bees' nest"
+msgstr "Tổ ong rừng"
+
+msgid "Wild blueberries"
+msgstr "Việt quất rừng"
+
 msgid "Wild chestnuts"
 msgstr "Hạt dẻ dại"
+
+msgid "Wild chrysanthemum"
+msgstr "Cúc dại"
 
 msgid "Wild duck"
 msgstr "Vịt trời"
@@ -6288,11 +6300,29 @@ msgstr "Vịt trời"
 msgid "Wild hare"
 msgstr "Thỏ rừng"
 
+msgid "Wild hydrangea"
+msgstr "Cẩm tú cầu dại"
+
 msgid "Wild mulberries"
 msgstr "Dâu tằm dại"
 
+msgid "Wild peach"
+msgstr "Đào rừng"
+
+msgid "Wild persimmon"
+msgstr "Hồng rừng"
+
 msgid "Wild piglet"
 msgstr "Heo rừng con"
+
+msgid "Wild ume"
+msgstr "Mơ rừng"
+
+msgid "Wild yusura"
+msgstr "Anh đào dại"
+
+msgid "Wild yuzu"
+msgstr "Thanh yên rừng"
 
 msgid "Willow"
 msgstr "Cây liễu"

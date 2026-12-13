@@ -4002,6 +4002,9 @@ msgstr "老铁"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
 
+msgid "Old bees' nest"
+msgstr "旧蜂巢"
+
 msgid "Old cedar"
 msgstr "老杉树"
 
@@ -6279,8 +6282,17 @@ msgstr "白旗"
 msgid "White strawberries"
 msgstr "白草莓"
 
+msgid "Wild bees' nest"
+msgstr "野蜂巢"
+
+msgid "Wild blueberries"
+msgstr "野生蓝莓"
+
 msgid "Wild chestnuts"
 msgstr "野栗子"
+
+msgid "Wild chrysanthemum"
+msgstr "野菊"
 
 msgid "Wild duck"
 msgstr "野鸭"
@@ -6288,11 +6300,29 @@ msgstr "野鸭"
 msgid "Wild hare"
 msgstr "野兔"
 
+msgid "Wild hydrangea"
+msgstr "野生绣球"
+
 msgid "Wild mulberries"
 msgstr "野桑葚"
 
+msgid "Wild peach"
+msgstr "野桃"
+
+msgid "Wild persimmon"
+msgstr "野柿"
+
 msgid "Wild piglet"
 msgstr "小野猪"
+
+msgid "Wild ume"
+msgstr "野梅"
+
+msgid "Wild yusura"
+msgstr "野生山樱桃"
+
+msgid "Wild yuzu"
+msgstr "野柚"
 
 msgid "Willow"
 msgstr "柳树"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_yusura"
+display_name = "Wild yusura"
+group = &"berry_yusura"
+tool = &"tool_basket"
+item = &"yusura"
+amount = Vector2i(3, 5)
+tier = 1
+respawn_seconds = 900
+weight = 25.0
+model = ""

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_yuzu"
+display_name = "Wild yuzu"
+group = &"fruit_yuzu"
+tool = &"tool_basket"
+item = &"yuzu"
+amount = Vector2i(2, 4)
+tier = 2
+respawn_seconds = 1800
+weight = 13.0
+model = ""

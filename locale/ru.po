@@ -4002,6 +4002,9 @@ msgstr "Старый Тэцу"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
 
+msgid "Old bees' nest"
+msgstr "Старое пчелиное гнездо"
+
 msgid "Old cedar"
 msgstr "Старый кедр"
 
@@ -6279,8 +6282,17 @@ msgstr "Белое знамя"
 msgid "White strawberries"
 msgstr "Белая клубника"
 
+msgid "Wild bees' nest"
+msgstr "Дикое пчелиное гнездо"
+
+msgid "Wild blueberries"
+msgstr "Дикая черника"
+
 msgid "Wild chestnuts"
 msgstr "Дикие каштаны"
+
+msgid "Wild chrysanthemum"
+msgstr "Дикая хризантема"
 
 msgid "Wild duck"
 msgstr "Дикая утка"
@@ -6288,11 +6300,29 @@ msgstr "Дикая утка"
 msgid "Wild hare"
 msgstr "Дикий заяц"
 
+msgid "Wild hydrangea"
+msgstr "Дикая гортензия"
+
 msgid "Wild mulberries"
 msgstr "Дикая шелковица"
 
+msgid "Wild peach"
+msgstr "Дикий персик"
+
+msgid "Wild persimmon"
+msgstr "Дикая хурма"
+
 msgid "Wild piglet"
 msgstr "Поросёнок кабана"
+
+msgid "Wild ume"
+msgstr "Дикая умэ"
+
+msgid "Wild yusura"
+msgstr "Дикая юсура"
+
+msgid "Wild yuzu"
+msgstr "Дикий юдзу"
 
 msgid "Willow"
 msgstr "Ива"

@@ -4002,6 +4002,9 @@ msgstr "鉄じい"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟ほどもある鯉の話です。"
 
+msgid "Old bees' nest"
+msgstr "古い蜂の巣"
+
 msgid "Old cedar"
 msgstr "杉の古木"
 
@@ -6279,8 +6282,17 @@ msgstr "白ののぼり"
 msgid "White strawberries"
 msgstr "白いちご"
 
+msgid "Wild bees' nest"
+msgstr "野生の蜂の巣"
+
+msgid "Wild blueberries"
+msgstr "野生のブルーベリー"
+
 msgid "Wild chestnuts"
 msgstr "山の栗"
+
+msgid "Wild chrysanthemum"
+msgstr "野菊"
 
 msgid "Wild duck"
 msgstr "カルガモ"
@@ -6288,11 +6300,29 @@ msgstr "カルガモ"
 msgid "Wild hare"
 msgstr "野ウサギ"
 
+msgid "Wild hydrangea"
+msgstr "野生のあじさい"
+
 msgid "Wild mulberries"
 msgstr "野生の桑の実"
 
+msgid "Wild peach"
+msgstr "野生の桃"
+
+msgid "Wild persimmon"
+msgstr "山柿"
+
 msgid "Wild piglet"
 msgstr "ウリ坊"
+
+msgid "Wild ume"
+msgstr "野梅"
+
+msgid "Wild yusura"
+msgstr "野生のゆすら"
+
+msgid "Wild yuzu"
+msgstr "野生のゆず"
 
 msgid "Willow"
 msgstr "柳"

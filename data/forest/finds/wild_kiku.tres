@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_kiku"
+display_name = "Wild chrysanthemum"
+group = &"flower_kiku"
+tool = &"tool_sickle"
+item = &"kiku"
+amount = Vector2i(2, 4)
+tier = 1
+respawn_seconds = 900
+weight = 25.0
+model = ""

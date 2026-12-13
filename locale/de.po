@@ -4002,6 +4002,9 @@ msgstr "Der alte Tetsu"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Der alte Tetsu tauscht eine Geschichte gegen eine Tasse Tee. Heute die vom Karpfen, so groß wie ein Boot."
 
+msgid "Old bees' nest"
+msgstr "Altes Bienennest"
+
 msgid "Old cedar"
 msgstr "Alte Zeder"
 
@@ -6279,8 +6282,17 @@ msgstr "Weißes Banner"
 msgid "White strawberries"
 msgstr "Weiße Erdbeeren"
 
+msgid "Wild bees' nest"
+msgstr "Wildbienennest"
+
+msgid "Wild blueberries"
+msgstr "Wilde Heidelbeeren"
+
 msgid "Wild chestnuts"
 msgstr "Wilde Kastanien"
+
+msgid "Wild chrysanthemum"
+msgstr "Wilde Chrysantheme"
 
 msgid "Wild duck"
 msgstr "Wildente"
@@ -6288,11 +6300,29 @@ msgstr "Wildente"
 msgid "Wild hare"
 msgstr "Wildhase"
 
+msgid "Wild hydrangea"
+msgstr "Wilde Hortensie"
+
 msgid "Wild mulberries"
 msgstr "Wilde Maulbeeren"
 
+msgid "Wild peach"
+msgstr "Wilder Pfirsich"
+
+msgid "Wild persimmon"
+msgstr "Wilde Kaki"
+
 msgid "Wild piglet"
 msgstr "Frischling"
+
+msgid "Wild ume"
+msgstr "Wilde Ume"
+
+msgid "Wild yusura"
+msgstr "Wilde Yusura"
+
+msgid "Wild yuzu"
+msgstr "Wilde Yuzu"
 
 msgid "Willow"
 msgstr "Weide"

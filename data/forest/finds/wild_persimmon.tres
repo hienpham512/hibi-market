@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_persimmon"
+display_name = "Wild persimmon"
+group = &"fruit_persimmon"
+tool = &"tool_basket"
+item = &"persimmon"
+amount = Vector2i(3, 5)
+tier = 0
+respawn_seconds = 600
+weight = 50.0
+model = ""

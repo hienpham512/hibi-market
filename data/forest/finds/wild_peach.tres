@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"wild_peach"
+display_name = "Wild peach"
+group = &"fruit_peach"
+tool = &"tool_basket"
+item = &"momo"
+amount = Vector2i(2, 3)
+tier = 3
+respawn_seconds = 3600
+weight = 7.0
+model = ""

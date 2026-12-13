@@ -33,7 +33,14 @@ GROUPS = [  # models a group's things use, how many
     ([W + "forest_shoots_a.glb"], 8),                             # shoots and clay: the shovel
     ([W + "tree_maple_a.glb", W + "tree_ginkgo_a.glb"], 12),      # old trees: the bug net (crickets .. the emperor butterfly)
     ([W + "hare_a.glb"], 6),                                      # wild hares: the trap
+    # D515 (the owner: "in the woods, trees, flowers, bushes, bees with fruit as well, to harvest"): added last, so
+    # every spot before keeps its number (and its saved cooldown)
+    ([W + "tree_persimmon_a.glb", W + "tree_plum_a.glb", W + "tree_yuzu_a.glb", W + "tree_peach_a.glb"], 8),  # wild fruit: the basket
+    ([W + "bush_blueberry_a.glb", W + "bush_yusura_a.glb"], 6),   # wild berries: the basket
+    ([W + "hydrangea_bush_a.glb", W + "flowers_kiku_a.glb"], 6),  # wild flowers: the sickle
+    ([W + "pen_bee_hives.glb"], 2),                               # wild bees: the basket (honey, honeycomb)
 ]
+LAKE = (-44.0, -4.0, 8.0)  # (D514: the lake and its traps: kept clear)
 SPOT_ROOM = 5.0
 
 
@@ -50,6 +57,8 @@ def gather_spots():
             if abs(x) < PATH_ROOM + 2.0:
                 continue
             if any((x - a) ** 2 + (z - b) ** 2 < SPOT_ROOM * SPOT_ROOM for a, b in taken):
+                continue
+            if (x - LAKE[0]) ** 2 + (z - LAKE[1]) ** 2 < LAKE[2] ** 2:
                 continue
             taken.append((x, z))
             out.append((models[placed % len(models)], round(x, 2), round(z, 2), round(rnd.uniform(0, 360), 1)))
@@ -80,6 +89,8 @@ PATH_ROOM = 2.6
 
 def _free(x, z, taken, room):
     if abs(x) < PATH_ROOM + 0.6 and -45.0 < z < 47.0:
+        return False
+    if (x - LAKE[0]) ** 2 + (z - LAKE[1]) ** 2 < LAKE[2] ** 2:
         return False
     return all((x - a) ** 2 + (z - b) ** 2 > room * room for a, b in taken)
 

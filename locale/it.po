@@ -4002,6 +4002,9 @@ msgstr "Il vecchio Tetsu"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Il vecchio Tetsu scambia una storia per una tazza di tè. Oggi è quella della carpa grande come una barca."
 
+msgid "Old bees' nest"
+msgstr "Vecchio nido d'api"
+
 msgid "Old cedar"
 msgstr "Vecchio cedro"
 
@@ -6279,8 +6282,17 @@ msgstr "Stendardo bianco"
 msgid "White strawberries"
 msgstr "Fragole bianche"
 
+msgid "Wild bees' nest"
+msgstr "Nido d'api selvatico"
+
+msgid "Wild blueberries"
+msgstr "Mirtilli selvatici"
+
 msgid "Wild chestnuts"
 msgstr "Castagne selvatiche"
+
+msgid "Wild chrysanthemum"
+msgstr "Crisantemo selvatico"
 
 msgid "Wild duck"
 msgstr "Anatra selvatica"
@@ -6288,11 +6300,29 @@ msgstr "Anatra selvatica"
 msgid "Wild hare"
 msgstr "Lepre selvatica"
 
+msgid "Wild hydrangea"
+msgstr "Ortensia selvatica"
+
 msgid "Wild mulberries"
 msgstr "More selvatiche"
 
+msgid "Wild peach"
+msgstr "Pesco selvatico"
+
+msgid "Wild persimmon"
+msgstr "Cachi selvatico"
+
 msgid "Wild piglet"
 msgstr "Cinghialetto"
+
+msgid "Wild ume"
+msgstr "Ume selvatico"
+
+msgid "Wild yusura"
+msgstr "Yusura selvatica"
+
+msgid "Wild yuzu"
+msgstr "Yuzu selvatico"
 
 msgid "Willow"
 msgstr "Salice"

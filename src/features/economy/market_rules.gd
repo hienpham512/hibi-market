@@ -3337,6 +3337,11 @@ static func gather_place(spot: String) -> String:
 ## the insects are (critter: the bug net) or a wild hare (the trap).
 static func group_of(piece: PlacePiece) -> String:
 	var path: String = piece.model.resource_path if piece.model != null else ""
+	# D515: the woods' wild fruit trees, berry bushes, flowers and bees: each its own group (a persimmon tree always
+	# gives persimmons)
+	for k: String in WILD_GROUPS:
+		if path.get_file().begins_with(k):
+			return String(WILD_GROUPS[k])
 	if path.contains("ore_vein"):  # (polish-03 #39: the mountain's ore veins, its serows and chestnut trees)
 		return "ore"
 	if path.contains("serow"):
@@ -3358,6 +3363,11 @@ static func group_of(piece: PlacePiece) -> String:
 	if path.contains("tree_maple") or path.contains("tree_ginkgo"):
 		return "critter"
 	return "tree"
+
+
+const WILD_GROUPS: Dictionary = {"tree_persimmon": "fruit_persimmon", "tree_plum": "fruit_ume", "tree_yuzu": "fruit_yuzu",
+	"tree_peach": "fruit_peach", "bush_blueberry": "berry_blueberry", "bush_yusura": "berry_yusura",
+	"hydrangea_bush": "flower_ajisai", "flowers_kiku": "flower_kiku", "pen_bee_hives": "wild_hive"}
 
 
 ## The find standing at a forest spot now: drawn from its group by rarity shares, the same all through one growth

@@ -50,6 +50,17 @@ FINDS = [
     # D514 (the owner: "a lake in the woods for animal traps"): only ever in a trap at the woods' lake (group "lake")
     ("wild_duck", "Wild duck", "lake", "tool_trap", "duck_egg", (1, 1), 1),
     ("grey_heron", "Grey heron", "lake", "tool_trap", "wool", (1, 1), 3),
+    # D515 (the owner: "trees, flowers, bushes, bees with fruit as well, to harvest"): the woods' wild ones
+    ("wild_persimmon", "Wild persimmon", "fruit_persimmon", "tool_basket", "persimmon", (3, 5), 0),
+    ("wild_ume", "Wild ume", "fruit_ume", "tool_basket", "ume", (3, 5), 1),
+    ("wild_yuzu", "Wild yuzu", "fruit_yuzu", "tool_basket", "yuzu", (2, 4), 2),
+    ("wild_peach", "Wild peach", "fruit_peach", "tool_basket", "momo", (2, 3), 3),
+    ("wild_blueberries", "Wild blueberries", "berry_blueberry", "tool_basket", "blueberry", (3, 6), 0),
+    ("wild_yusura", "Wild yusura", "berry_yusura", "tool_basket", "yusura", (3, 5), 1),
+    ("wild_hydrangea", "Wild hydrangea", "flower_ajisai", "tool_sickle", "ajisai", (2, 4), 1),
+    ("wild_kiku", "Wild chrysanthemum", "flower_kiku", "tool_sickle", "kiku", (2, 4), 1),
+    ("wild_hive", "Wild bees' nest", "wild_hive", "tool_basket", "honey", (1, 3), 2),
+    ("wild_honeycomb", "Old bees' nest", "wild_hive", "tool_basket", "honeycomb", (1, 2), 3),
 ]
 
 

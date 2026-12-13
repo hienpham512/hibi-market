@@ -11,8 +11,15 @@ func _initialize() -> void:
 	change_scene_to_file("res://src/features/places/places.tscn")
 
 
+func _group() -> String:  # (-- --group=fruit_persimmon: that kind of spot; a rock by default)
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--group="):
+			return a.trim_prefix("--group=")
+	return "rock"
+
+
 func _shot(name: String) -> void:
-	root.get_texture().get_image().save_png("res://docs/screenshots/gather_%s.png" % name)
+	root.get_texture().get_image().save_png("res://docs/screenshots/gather_%s%s.png" % [name, "" if _group() == "rock" else "_" + _group()])
 
 
 func _process(_delta: float) -> bool:
@@ -37,7 +44,7 @@ func _process(_delta: float) -> bool:
 			game.farm_items[t] = 20
 		for i in f.layout.pieces.size():
 			var key: String = "gather:forest:%d" % i
-			if f.layout.pieces[i].kind == 10 and pl.play._find_at(f, f.piece_nodes[i]) != null and String(pl.play._find_at(f, f.piece_nodes[i]).group) == "rock":
+			if f.layout.pieces[i].kind == 10 and pl.play._find_at(f, f.piece_nodes[i]) != null and String(pl.play._find_at(f, f.piece_nodes[i]).group) == _group():
 				index = i
 				break
 		print("GATHER spot ", index)

@@ -4002,6 +4002,9 @@ msgstr "El viejo Tetsu"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "El viejo Tetsu cambia una historia por una taza de té. Hoy toca la de la carpa grande como un barco."
 
+msgid "Old bees' nest"
+msgstr "Panal viejo"
+
 msgid "Old cedar"
 msgstr "Cedro viejo"
 
@@ -6279,8 +6282,17 @@ msgstr "Estandarte blanco"
 msgid "White strawberries"
 msgstr "Fresas blancas"
 
+msgid "Wild bees' nest"
+msgstr "Panal silvestre"
+
+msgid "Wild blueberries"
+msgstr "Arándanos silvestres"
+
 msgid "Wild chestnuts"
 msgstr "Castañas silvestres"
+
+msgid "Wild chrysanthemum"
+msgstr "Crisantemo silvestre"
 
 msgid "Wild duck"
 msgstr "Pato salvaje"
@@ -6288,11 +6300,29 @@ msgstr "Pato salvaje"
 msgid "Wild hare"
 msgstr "Liebre silvestre"
 
+msgid "Wild hydrangea"
+msgstr "Hortensia silvestre"
+
 msgid "Wild mulberries"
 msgstr "Moras silvestres"
 
+msgid "Wild peach"
+msgstr "Melocotón silvestre"
+
+msgid "Wild persimmon"
+msgstr "Caqui silvestre"
+
 msgid "Wild piglet"
 msgstr "Jabato"
+
+msgid "Wild ume"
+msgstr "Ume silvestre"
+
+msgid "Wild yusura"
+msgstr "Yusura silvestre"
+
+msgid "Wild yuzu"
+msgstr "Yuzu silvestre"
 
 msgid "Willow"
 msgstr "Sauce"

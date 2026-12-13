@@ -6797,6 +6797,12 @@ func _show_orchard(p: PlaceBase) -> void:
 			var key: String = gather_key(i, p.place_id)
 			var grown: bool = MarketRules.gather_left(game, key) <= 0
 			var group: String = MarketRules.group_of(piece)
+			if group == "wild_hive" and node.get_node_or_null("Bees") == null:  # (D515: wild bees buzz round their nest)
+				var bees: Node3D = BeeSwarm.make()
+				bees.name = "Bees"
+				node.add_child(bees)
+			if group == "wild_hive" and node.get_node_or_null("Bees") != null:
+				(node.get_node("Bees") as GPUParticles3D).emitting = grown
 			if p.place_id in [&"forest", &"mountain"] and not group in ["animal", "serow", "critter"]:
 				# D511 (the owner: "after farming it disappears, and comes back after a cooldown"): gone while it grows
 				# back; when it is back it grows in from small

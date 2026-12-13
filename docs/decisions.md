@@ -6597,3 +6597,13 @@ most 90%), else empty. The lake catches a Wild duck or a Grey heron (new finds, 
 D512), ayu, carp or shijimi; the cave a macaque, a boar piglet or a white hare, iron ore, clay or stone. A set trap
 shows the wicker trap; a ready one the trap's picture over it; the tip: "Set a trap here" / "Trap set · m:ss" / "Ready
 to check!". Test test_catch.gd (120 traps: empty, animals, goods). Probe tools/smoke/wild_trap_shot.gd.
+
+## D515 — Wild fruit trees, berry bushes, flowers and bees' nests in the woods (13 Dec 2026)
+The owner: "in the woods, the trees, flowers, bushes, bees with fruit as well; the player can harvest them". 22 new
+spots in the woods (tools/data/forest_layout.py, added after the 82 there were, so each keeps its number and its saved
+cooldown; the lake's ground kept clear): 8 wild fruit trees (persimmon, ume, yuzu, peach), 6 berry bushes (blueberry,
+yusura), 6 wild flowers (hydrangea, chrysanthemum) and 2 bees' nests (bees buzz round them while they are full). Each
+model is its own group (MarketRules.WILD_GROUPS: a persimmon tree always gives persimmons), with its finds
+(tools/data/forest_finds.py: the basket for fruit, berries and honey, the sickle for flowers; Common to Rare; an old
+nest gives honeycomb). They are gathered like the rest (D511: the tool shown and at work, gone until they grow back,
+nothing or double by skill). Test: every kind of spot has its finds.

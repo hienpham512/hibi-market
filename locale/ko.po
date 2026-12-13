@@ -4002,6 +4002,9 @@ msgstr "테츠 영감"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
 
+msgid "Old bees' nest"
+msgstr "오래된 벌집"
+
 msgid "Old cedar"
 msgstr "오래된 삼나무"
 
@@ -6279,8 +6282,17 @@ msgstr "흰 깃발"
 msgid "White strawberries"
 msgstr "흰 딸기"
 
+msgid "Wild bees' nest"
+msgstr "야생 벌집"
+
+msgid "Wild blueberries"
+msgstr "야생 블루베리"
+
 msgid "Wild chestnuts"
 msgstr "산밤"
+
+msgid "Wild chrysanthemum"
+msgstr "들국화"
 
 msgid "Wild duck"
 msgstr "야생 오리"
@@ -6288,11 +6300,29 @@ msgstr "야생 오리"
 msgid "Wild hare"
 msgstr "산토끼"
 
+msgid "Wild hydrangea"
+msgstr "야생 수국"
+
 msgid "Wild mulberries"
 msgstr "야생 오디"
 
+msgid "Wild peach"
+msgstr "야생 복숭아"
+
+msgid "Wild persimmon"
+msgstr "야생 감"
+
 msgid "Wild piglet"
 msgstr "새끼 멧돼지"
+
+msgid "Wild ume"
+msgstr "야생 매실"
+
+msgid "Wild yusura"
+msgstr "야생 앵두"
+
+msgid "Wild yuzu"
+msgstr "야생 유자"
 
 msgid "Willow"
 msgstr "버드나무"
