@@ -186,8 +186,14 @@ msgstr "%s 이(가) 농장에 왔어요!"
 msgid "%s joins and starts work."
 msgstr "%s이(가) 합류해서 일을 시작했어요."
 
-msgid "%s joins the market! Choose their job below."
-msgstr "%s이(가) 시장에 합류! 아래에서 일을 골라요."
+msgid "%s joins and starts work: %s."
+msgstr "%s 합류, 일을 시작해요: %s."
+
+msgid "%s joins the market!"
+msgstr "%s이(가) 시장에 합류했어요!"
+
+msgid "%s joins! Their job:"
+msgstr "%s 합류! 맡을 일:"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s이(가) 많이 배웠어요: 레벨 %d!"
@@ -227,6 +233,9 @@ msgstr "%s 보상!"
 
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
+
+msgid "%s starts work: %s."
+msgstr "%s 일을 시작해요: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s 님이 %s 님의 주문을 받았습니다."
@@ -2685,8 +2694,14 @@ msgstr "힌트: 다음에 할 일"
 msgid "Hire %s"
 msgstr "%s 고용"
 
+msgid "Hire a seller for this place"
+msgstr "이 가게의 점원 고용"
+
 msgid "Hire for"
 msgstr "고용 비용"
+
+msgid "Hire for here"
+msgstr "여기로 고용"
 
 msgid "Hire staff"
 msgstr "직원 고용"
@@ -3825,6 +3840,9 @@ msgstr "기다리는 사람이 없어요."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "아직 아무도 살지 않아요. 자리가 있으면 곧 누군가 이사 와요."
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "아직 아무도 없어요: 이 가게는 스스로 손님을 맞아요. 점원이 있으면 더 빨리 팔고 채워 줘요. 아래에서 골라요."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "남은 게 없어요: '하나 더 사기'(왼쪽 아래)"
 
@@ -3963,6 +3981,9 @@ msgstr "게시판"
 msgid "Notifications"
 msgstr "알림"
 
+msgid "Now: %s"
+msgstr "지금: %s"
+
 msgid "Nurarihyon"
 msgstr "누라리횬"
 
@@ -4073,9 +4094,6 @@ msgstr "열림"
 
 msgid "Open %s first (Waters)"
 msgstr "먼저 %s을(를) 여세요 (물가)"
-
-msgid "Open Staff"
-msgstr "직원 열기"
 
 msgid "Open land office"
 msgstr "토지 사무소 열기"
@@ -5412,6 +5430,9 @@ msgstr "하나 더 들기"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "선반에서 내리기(창고로 돌려놓기)"
 
+msgid "Take off"
+msgstr "빼기"
+
 msgid "Take photo (Space)"
 msgstr "찍기 (Space)"
 
@@ -5817,8 +5838,8 @@ msgstr "%s이(가) 필요해요: 타마의 가게(도구)에서 사세요. %d회
 msgid "This piece belongs in another room"
 msgstr "이 가구는 다른 방에 둬야 해요"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요. 주문은 직접 받으세요."
+msgid "This place is full: upgrade it for more sellers"
+msgstr "가득 찼어요: 가게를 업그레이드하면 점원을 더 둘 수 있어요"
 
 msgid "This room opens when you make the house bigger"
 msgstr "집을 넓히면 이 방이 열려요"
@@ -6414,6 +6435,12 @@ msgstr "양털"
 msgid "Woollen cloth"
 msgstr "모직 천"
 
+msgid "Work here"
+msgstr "여기서 일하기"
+
+msgid "Working here  %d/%d"
+msgstr "여기서 일함  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "한 번에 밭 두 곳"
 
@@ -6512,6 +6539,9 @@ msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신�
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친구여, 같이 낚시 가세."
+
+msgid "Your other sellers"
+msgstr "다른 점원들"
 
 msgid "Your paddies"
 msgstr "당신의 논"
@@ -6647,6 +6677,9 @@ msgstr "%s 후 출항"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."
+
+msgid "no seller yet"
+msgstr "아직 점원 없음"
 
 msgid "nothing"
 msgstr "없음"

@@ -32,6 +32,14 @@ func _open(name: String) -> void:
 		"town": p.open_town()
 		"farm_store": p.open_farm_store()
 		"temple": p.open_temple()  # (D517: wishes)
+		"stall_staff":  # (D524: a stall's Staff tab: its staff listed right there)
+			pl.switch_to(&"market")
+			var m = pl.places[&"market"]
+			for slot in m.layout.buildings:
+				var t = pl.game.lot_type(slot.id)
+				if t != null and int(t.kind) == 0 and slot.in_menu:
+					p.open_store(m, slot, 1)
+					break
 		"keeper":  # (D519: the order keeper's card: rushing allowed, a typed amount a day)
 			var who: String = ""
 			for id in pl.game.staff:

@@ -3387,54 +3387,100 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 
 
 ## The Staff tab: the sellers working here, their level, their pace and their mood; or how to get one.
+## D524 (the owner: "the staff section in a store should not open the Staff window: just show the list of staff right
+## there to select"): who works here (Take off), then every seller the player has (Work here; where they work now), then
+## the sellers to hire straight into this place.
 func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
 	var sellers: Array[String] = game.sellers_at(store)
 	var market := p as MarketBase
 	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
+	var room: int = MarketRules.sellers_allowed(slot.level)
+	w.row(_plain(tr("Working here  %d/%d") % [sellers.size(), room], 12, Color("ffd27a")))
 	if sellers.is_empty():
-		w.note(tr("This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."))
-		var b: Button = UiStyle.button(tr("Open Staff"), 11)
-		b.icon = Icons.best("person")
-		b.add_theme_constant_override(&"icon_max_width", 22)
-		b.pressed.connect(func() -> void:
-			close_window()
-			open_staff())
-		var row := HBoxContainer.new()
-		row.add_child(b)
-		w.row(row)
-		return
-	var levels: float = 0.0
-	for who: String in sellers:
-		levels += float(int((game.staff[who] as Dictionary).get("level", 1)))
-	var seconds: float = MarketVisitors.sale_seconds(slot.level, sellers.size(), levels)
-	w.note(tr("Together they serve about %d customers a minute.") % int(round(60.0 / seconds)))
-	# polish-02 #7: they restock from the storehouse by themselves (the setup's goods, up to its numbers)
-	var restocked: int = int((game.today.get("restocked", {}) as Dictionary).get(store, 0))
-	if _seller_dry.has(store):
-		w.note(tr("Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."))
+		w.note(tr("Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."))
 	else:
-		w.note(tr("They restock from the storehouse by themselves: %d goods put out today.") % restocked)
+		var levels: float = 0.0
+		for who: String in sellers:
+			levels += float(int((game.staff[who] as Dictionary).get("level", 1)))
+		var seconds: float = MarketVisitors.sale_seconds(slot.level, sellers.size(), levels)
+		var restocked: int = int((game.today.get("restocked", {}) as Dictionary).get(store, 0))
+		w.note(tr("Together they serve about %d customers a minute.") % int(round(60.0 / seconds)) + "  " + (tr("Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more.")
+			if _seller_dry.has(store) else tr("They restock from the storehouse by themselves: %d goods put out today.") % restocked))
 	for who: String in sellers:
-		var d: StaffData = game.staff_type(String(who))
-		var s: Dictionary = game.staff[who]
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 12)
-		var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(String(who))))  # (D423: "<id>#2": the same face)
-		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0, Color("ffd27a")))
-		var col := VBoxContainer.new()
-		col.custom_minimum_size = Vector2(240, 0)
-		row.add_child(col)
-		col.add_child(_plain(game.staff_name(String(who)), 12))  # (D423: their own name)
-		col.add_child(_plain(tr("Level %d") % int(s.get("level", 1)), 9, Color(UiPanel.TEXT, 0.7)))
 		var busy: bool = waiting > 3
-		row.add_child(Icons.amount("heart" if not busy else "clock", tr("Busy: a long line") if busy else tr("Cheerful"), 24.0,
-			Color("ffb36a") if busy else Color("9fd88a")))
-		var info_b: Button = UiStyle.night_button(tr("Details"), 9)  # (D454: their window: name, job, level, work)
-		var who_key := String(who)
-		info_b.pressed.connect(func() -> void: open_helper_info(who_key))
-		row.add_child(info_b)
+		var row: HBoxContainer = _staff_pick_row(who, Icons.amount("heart" if not busy else "clock", tr("Busy: a long line") if busy else tr("Cheerful"),
+			22.0, Color("ffb36a") if busy else Color("9fd88a")))
+		var off: Button = UiStyle.night_button(tr("Take off"), 9)
+		var wk: String = who
+		off.pressed.connect(func() -> void:
+			await _assign(wk, "")
+			_refresh_window())
+		row.add_child(off)
 		w.row(row)
+	var others: Array[String] = []
+	for who: Variant in game.staff:
+		var d: StaffData = game.staff_type(String(who))
+		if d != null and d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and not sellers.has(String(who)):
+			others.append(String(who))
+	if not others.is_empty():
+		w.row(_plain(tr("Your other sellers"), 12, Color("ffd27a")))
+		for who: String in others:
+			var job: String = String(game.staff[who].get("job", ""))
+			var row: HBoxContainer = _staff_pick_row(who, _plain(tr("Now: %s") % (_job_name(job) if not job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
+			var here: Button = UiStyle.button(tr("Work here"), 10)
+			here.disabled = sellers.size() >= room
+			here.tooltip_text = tr("This place is full: upgrade it for more sellers") if here.disabled else ""
+			var wk: String = who
+			here.pressed.connect(func() -> void:
+				await _assign(wk, "store:" + store)
+				_refresh_window())
+			row.add_child(here)
+			w.row(row)
+	if sellers.size() < room:
+		w.row(_plain(tr("Hire a seller for this place"), 12, Color("ffd27a")))
+		for d: StaffData in game.staff_types.values():
+			if d.role != StaffData.Role.SELLER or not d.fixed_job.is_empty() or d.unlock_level > game.level:
+				continue
+			var dd: StaffData = d
+			var row := HBoxContainer.new()  # (a row like the others: face, name, skill, price, Hire)
+			row.add_theme_constant_override(&"separation", 12)
+			var tex: Texture2D = CustomerBook.portrait(d.id)
+			row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, Color(1, 1, 1, 0.4)))
+			var col := VBoxContainer.new()
+			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(col)
+			col.add_child(_plain(tr(d.display_name) + ("  " + tr("Lv%d") % d.start_level if d.start_level > 1 else ""), 12))
+			if not d.special.is_empty():
+				col.add_child(_plain("★ " + StaffSkills.words(d.special)[0], 9, Color("ffd27a")))
+			row.add_child(Icons.amount("coin", Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 20.0, UiPanel.TEXT))
+			var info_b: Button = UiStyle.night_button(tr("Details"), 9)
+			info_b.pressed.connect(func() -> void: open_staff_type_info(dd))
+			row.add_child(info_b)
+			var hire_b: Button = UiStyle.button(tr("Hire for here"), 10)
+			hire_b.disabled = game.coins < d.hire_cost
+			hire_b.pressed.connect(func() -> void: _hire(dd, "store:" + store))
+			row.add_child(hire_b)
+			w.row(row)
+
+
+## D524: a staff member's row: their face, name and level, then `extra` (what they are doing).
+func _staff_pick_row(who: String, extra: Control) -> HBoxContainer:
+	var s: Dictionary = game.staff[who]
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(String(who))))
+	row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, Color("ffd27a")))
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(200, 0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	col.add_child(_plain(game.staff_name(who) + "  " + tr("Lv%d") % int(s.get("level", 1)), 12))
+	col.add_child(extra)
+	var info_b: Button = UiStyle.night_button(tr("Details"), 9)
+	info_b.pressed.connect(func() -> void: open_helper_info(who))
+	row.add_child(info_b)
+	return row
 
 
 ## The Front view tab: the camera goes down in front of the place, at eye level (game-flow 3.3).
@@ -8355,20 +8401,97 @@ func _job_name(job: String) -> String:
 	return tr(String(JOB_NAMES.get(job, job)))
 
 
-func _hire(d: StaffData) -> void:
+## D524 (the owner: "when hiring a helper, an option to set the job right there"): hired, then their job chosen at once
+## (a small card of the jobs they can do), or straight to `job` when it is known (hired from a stall's Staff tab).
+func _hire(d: StaffData, job: String = "") -> void:
 	var r: BackendResult = await ask(&"hire_staff", {"who": String(d.id)})
 	if not r.accepted:
 		return
+	var who := String(r.data.get("who", String(d.id)))  # (D524: the one hired: "<id>#2" for a second one)
 	_sound(&"fanfare")
-	hud.toast(tr("%s joins the market! Choose their job below.") % tr(d.display_name) if d.fixed_job.is_empty()
-		else tr("%s joins and starts work.") % tr(d.display_name))
-	if d.role == StaffData.Role.SELLER:  # (first job: the first store without a seller)
-		for job: String in _jobs_for(d):
-			if job.begins_with("store:") and game.sellers_at(job.trim_prefix("store:")).is_empty():
-				await ask(&"assign_staff", {"who": String(d.id), "job": job})
-				break
-	elif d.role == StaffData.Role.HELPER and not d.favourite.is_empty():
-		await ask(&"assign_staff", {"who": String(d.id), "job": d.favourite})
+	if not d.fixed_job.is_empty():
+		hud.toast(tr("%s joins and starts work.") % tr(d.display_name))
+		return
+	if not job.is_empty():
+		var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": job})
+		hud.toast(tr("%s joins and starts work: %s.") % [game.staff_name(who), _job_name(job)] if a.accepted else tr("%s joins the market!") % game.staff_name(who))
+		_refresh_window()
+		return
+	_pick_job(who, d)
+
+
+## D524: the jobs a new hire can do, one button each (the places still without a seller first), and Later.
+func _pick_job(who: String, d: StaffData) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 45
+	ModalGate.join(layer)
+	var shade := ColorRect.new()
+	shade.color = Color(0.02, 0.02, 0.06, 0.55)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(shade)
+	var card: UiPanel = UiPanel.make(&"sheet", Vector4(22, 14, 22, 18))
+	card.anchor_left = 0.5
+	card.anchor_right = 0.5
+	card.anchor_top = 0.5
+	card.anchor_bottom = 0.5
+	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card.grow_vertical = Control.GROW_DIRECTION_BOTH
+	card.custom_minimum_size = Vector2(420, 0)
+	layer.add_child(card)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 8)
+	card.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	col.add_child(head)
+	var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(who)))
+	head.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0, Color("ffd27a")))
+	var t: Label = UiStyle.title(tr("%s joins! Their job:") % game.staff_name(who), 15)
+	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(t)
+	var jobs: Array[String] = _jobs_for(d).filter(func(j: String) -> bool: return not j.is_empty())
+	jobs.sort_custom(func(a: String, b: String) -> bool:  # (the places with nobody yet first)
+		var ea: bool = a.begins_with("store:") and game.sellers_at(a.trim_prefix("store:")).is_empty()
+		var eb: bool = b.begins_with("store:") and game.sellers_at(b.trim_prefix("store:")).is_empty()
+		return ea and not eb)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(380, mini(jobs.size(), 7) * 40)
+	col.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override(&"separation", 4)
+	scroll.add_child(list)
+	for job: String in jobs:
+		var label: String = _job_name(job)
+		if job.begins_with("store:") and game.sellers_at(job.trim_prefix("store:")).is_empty():
+			label += "  ·  " + tr("no seller yet")
+		var b: Button = UiStyle.night_button(label, 11)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(0, 34)
+		if job == d.favourite:
+			b.icon = Icons.best("star")
+		var jb: String = job
+		b.pressed.connect(func() -> void:
+			layer.queue_free()
+			var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": jb})
+			if a.accepted:
+				_sound(&"knock")
+				hud.toast(tr("%s starts work: %s.") % [game.staff_name(who), _job_name(jb)])
+			else:
+				_show_drop(a)
+			_refresh_window())
+		list.add_child(b)
+	var later: Button = UiStyle.button(tr("Later"), 11)
+	later.pressed.connect(func() -> void:
+		layer.queue_free()
+		_refresh_window())
+	col.add_child(later)
+	add_child(layer)
+	UiMotion.pop_in(card, 0.92)
 
 
 func _assign(who: String, job: String) -> void:

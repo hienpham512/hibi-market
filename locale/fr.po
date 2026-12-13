@@ -186,8 +186,14 @@ msgstr "%s a rejoint la ferme !"
 msgid "%s joins and starts work."
 msgstr "%s rejoint l'équipe et se met au travail."
 
-msgid "%s joins the market! Choose their job below."
-msgstr "%s rejoint le marché ! Choisissez son travail ci-dessous."
+msgid "%s joins and starts work: %s."
+msgstr "%s arrive et se met au travail : %s."
+
+msgid "%s joins the market!"
+msgstr "%s rejoint le marché !"
+
+msgid "%s joins! Their job:"
+msgstr "%s arrive ! Son travail :"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s a beaucoup appris : niveau %d !"
@@ -227,6 +233,9 @@ msgstr "Récompense du %s !"
 
 msgid "%s sell for more today."
 msgstr "%s se vendent plus cher aujourd'hui."
+
+msgid "%s starts work: %s."
+msgstr "%s se met au travail : %s."
 
 msgid "%s took an order from %s."
 msgstr "%s a pris une commande de %s."
@@ -2685,8 +2694,14 @@ msgstr "Indice : que faire ensuite"
 msgid "Hire %s"
 msgstr "Engager %s"
 
+msgid "Hire a seller for this place"
+msgstr "Engager un vendeur pour ce lieu"
+
 msgid "Hire for"
 msgstr "Embaucher pour"
+
+msgid "Hire for here"
+msgstr "Engager ici"
 
 msgid "Hire staff"
 msgstr "Embaucher"
@@ -3825,6 +3840,9 @@ msgstr "Personne n'attend."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Personne n'habite ici pour l'instant : quelqu'un s'installera bientôt s'il y a de la place."
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "Personne encore : ce lieu sert ses clients tout seul. Un vendeur sert plus vite et réapprovisionne ; choisissez-en un ci-dessous."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "Plus aucun : « En acheter un de plus » (en bas à gauche)"
 
@@ -3963,6 +3981,9 @@ msgstr "Panneau d'affichage"
 msgid "Notifications"
 msgstr "Notifications"
 
+msgid "Now: %s"
+msgstr "Actuellement : %s"
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -4073,9 +4094,6 @@ msgstr "Ouvert"
 
 msgid "Open %s first (Waters)"
 msgstr "Ouvrez d'abord %s (Eaux)"
-
-msgid "Open Staff"
-msgstr "Ouvrir Personnel"
 
 msgid "Open land office"
 msgstr "Ouvrir le bureau foncier"
@@ -5412,6 +5430,9 @@ msgstr "En prendre un autre"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Le retirer de l'étal (retour à l'entrepôt)"
 
+msgid "Take off"
+msgstr "Retirer"
+
 msgid "Take photo (Space)"
 msgstr "Prendre une photo (Espace)"
 
@@ -5817,8 +5838,8 @@ msgstr "Il faut : %s. Achetez-en chez Tama (Outils). Chacun s'use après %d util
 msgid "This piece belongs in another room"
 msgstr "Ce meuble va dans une autre pièce"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "Ce lieu sert ses clients tout seul. Un vendeur embauché sert plus vite et réapprovisionne, et il est payé chaque jour à minuit ; embauchez-le dans Personnel. C'est à vous de prendre les commandes."
+msgid "This place is full: upgrade it for more sellers"
+msgstr "Complet : améliorez-le pour plus de vendeurs"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Cette pièce s'ouvre quand vous agrandissez la maison"
@@ -6414,6 +6435,12 @@ msgstr "Laine"
 msgid "Woollen cloth"
 msgstr "Drap de laine"
 
+msgid "Work here"
+msgstr "Travailler ici"
+
+msgid "Working here  %d/%d"
+msgstr "Ici  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "Deux parcelles à chaque tour"
 
@@ -6512,6 +6539,9 @@ msgstr "Votre grand-mère faisait les meilleurs mochi de la ville. Vous avez ses
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Vos aides l'ont trouvé dans les roseaux ? Mon leurre porte-bonheur ! Venez pêcher avec moi, ami."
+
+msgid "Your other sellers"
+msgstr "Vos autres vendeurs"
 
 msgid "Your paddies"
 msgstr "Vos rizières"
@@ -6647,6 +6677,9 @@ msgstr "part dans %s"
 
 msgid "make it at the feed mill."
 msgstr "fabriquez-en au moulin à fourrage."
+
+msgid "no seller yet"
+msgstr "pas encore de vendeur"
 
 msgid "nothing"
 msgstr "rien"

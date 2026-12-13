@@ -90,6 +90,7 @@ func _build(extras: Array) -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var left: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
+	left.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())  # (D525, the owner: "remove the card background")
 	left.anchor_top = 1.0
 	left.anchor_bottom = 1.0
 	left.offset_left = 20
@@ -142,6 +143,7 @@ func _build(extras: Array) -> void:
 	_buy_more.pressed.connect(func() -> void: buy_more_pressed.emit())
 	cur_col.add_child(_buy_more)
 	var right: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
+	right.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())  # (D525, the owner: "remove the card background")
 	right.anchor_left = 1.0
 	right.anchor_right = 1.0
 	right.anchor_top = 1.0

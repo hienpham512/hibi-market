@@ -186,8 +186,14 @@ msgstr "%sが畑の仲間になりました！"
 msgid "%s joins and starts work."
 msgstr "%sが仲間になり、働きはじめました。"
 
-msgid "%s joins the market! Choose their job below."
-msgstr "%sが市の仲間に！下で仕事を選びましょう。"
+msgid "%s joins and starts work: %s."
+msgstr "%sが加わり、仕事を始めます：%s。"
+
+msgid "%s joins the market!"
+msgstr "%sが市場に加わりました！"
+
+msgid "%s joins! Their job:"
+msgstr "%sが加わりました！仕事は："
 
 msgid "%s learned a lot: level %d!"
 msgstr "%sはたくさん覚えました：レベル%d！"
@@ -227,6 +233,9 @@ msgstr "%sのごほうび！"
 
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
+
+msgid "%s starts work: %s."
+msgstr "%sが仕事を始めます：%s。"
 
 msgid "%s took an order from %s."
 msgstr "%s が %s から注文を受けました。"
@@ -2685,8 +2694,14 @@ msgstr "ヒント：次にすること"
 msgid "Hire %s"
 msgstr "%sを雇う"
 
+msgid "Hire a seller for this place"
+msgstr "この店の売り子を雇う"
+
 msgid "Hire for"
 msgstr "雇う費用"
+
+msgid "Hire for here"
+msgstr "ここ用に雇う"
 
 msgid "Hire staff"
 msgstr "スタッフを雇う"
@@ -3825,6 +3840,9 @@ msgstr "誰も並んでいません。"
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "まだ誰も住んでいません。空きがあれば、もうすぐ誰かが引っ越してきます。"
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "まだ誰もいません：この店は自分でお客さんに対応します。売り子がいると早く売れて補充もしてくれます。下から選びましょう。"
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "残りがありません：「もうひとつ買う」（左下）"
 
@@ -3963,6 +3981,9 @@ msgstr "掲示板"
 msgid "Notifications"
 msgstr "お知らせ"
 
+msgid "Now: %s"
+msgstr "いま：%s"
+
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
 
@@ -4073,9 +4094,6 @@ msgstr "開いている"
 
 msgid "Open %s first (Waters)"
 msgstr "先に%sを開きましょう（水辺）"
-
-msgid "Open Staff"
-msgstr "スタッフを開く"
 
 msgid "Open land office"
 msgstr "土地事務所を開く"
@@ -5412,6 +5430,9 @@ msgstr "もう1つ持つ"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "棚から下ろす（倉に戻す）"
 
+msgid "Take off"
+msgstr "外す"
+
 msgid "Take photo (Space)"
 msgstr "撮る (Space)"
 
@@ -5817,8 +5838,8 @@ msgstr "%sが必要です：タマの店（道具）で買えます。%d回使�
 msgid "This piece belongs in another room"
 msgstr "これは別の部屋に置く物です"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客して品出しもし、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。注文を受けるのはあなたです。"
+msgid "This place is full: upgrade it for more sellers"
+msgstr "満員です：売り子を増やすには店を強化"
 
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
@@ -6414,6 +6435,12 @@ msgstr "羊毛"
 msgid "Woollen cloth"
 msgstr "ウールの布"
 
+msgid "Work here"
+msgstr "ここで働く"
+
+msgid "Working here  %d/%d"
+msgstr "ここで働く人  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "1回で2つの畑を手入れ"
 
@@ -6512,6 +6539,9 @@ msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あ
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！一緒に釣りに行こう、友よ。"
+
+msgid "Your other sellers"
+msgstr "ほかの売り子"
 
 msgid "Your paddies"
 msgstr "あなたの田んぼ"
@@ -6647,6 +6677,9 @@ msgstr "あと%sで出航"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
+
+msgid "no seller yet"
+msgstr "まだ売り子なし"
 
 msgid "nothing"
 msgstr "なし"

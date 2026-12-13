@@ -6678,3 +6678,16 @@ on the place's setup list (MarketRules._keep_on_list: in its order, at the room 
 so the Setup tab still shows it at 0 ("Sold out: refilled as soon as the storehouse has some") and the seller refills
 it as soon as the storehouse has some (D480's restock follows the list). Without staff it leaves the list as before.
 Test test_demand.gd.
+
+## D524 — The job chosen when hiring; a stall's Staff tab lists the staff right there (13 Dec 2026)
+The owner: "when hiring a helper, an option to set the job right there; the staff section in a store should not open the
+Staff window: just show the list of the staff right there to select". Hired (from the Staff window), a small card asks
+their job at once: every job they can do as a button (the places with no seller yet first, their favourite starred),
+or Later. The first job went to the first of a name before (Okane-san 2's to Okane-san): now to the one just hired.
+A stall's Staff tab: "Working here n/room" (Details, Take off), "Your other sellers" with where each works now
+(Details, Work here; greyed when the place is full), and "Hire a seller for this place" (face, name, start level,
+skill, price and wage, Details, Hire for here: hired and put to work here at once).
+
+## D525 — The build bar's buttons without their card (13 Dec 2026)
+The owner (a screenshot of the build bar): "remove the card background": Place… and Undo / Redo / Discard / Save / Done
+stand on the world without their cards.

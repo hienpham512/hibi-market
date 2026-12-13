@@ -186,8 +186,14 @@ msgstr "%s теперь на ферме!"
 msgid "%s joins and starts work."
 msgstr "%s присоединяется и начинает работу."
 
-msgid "%s joins the market! Choose their job below."
-msgstr "%s теперь на рынке! Выберите работу ниже."
+msgid "%s joins and starts work: %s."
+msgstr "%s приходит и начинает работу: %s."
+
+msgid "%s joins the market!"
+msgstr "%s присоединяется к рынку!"
+
+msgid "%s joins! Their job:"
+msgstr "%s с нами! Работа:"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s многому научился: уровень %d!"
@@ -227,6 +233,9 @@ msgstr "Награда: %s!"
 
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
+
+msgid "%s starts work: %s."
+msgstr "%s начинает работу: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s принял заказ от %s."
@@ -2685,8 +2694,14 @@ msgstr "Подсказка: что делать дальше"
 msgid "Hire %s"
 msgstr "Нанять: %s"
 
+msgid "Hire a seller for this place"
+msgstr "Нанять продавца сюда"
+
 msgid "Hire for"
 msgstr "Нанять за"
+
+msgid "Hire for here"
+msgstr "Нанять сюда"
 
 msgid "Hire staff"
 msgstr "Нанять работников"
@@ -3825,6 +3840,9 @@ msgstr "Никто не ждёт."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Здесь пока никто не живёт: скоро кто-нибудь въедет, если есть место."
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "Пока никого: место обслуживает покупателей само. Продавец работает быстрее и пополняет полки; выберите ниже."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "Больше нет: «Купить ещё один» (внизу слева)"
 
@@ -3963,6 +3981,9 @@ msgstr "Доска объявлений"
 msgid "Notifications"
 msgstr "Уведомления"
 
+msgid "Now: %s"
+msgstr "Сейчас: %s"
+
 msgid "Nurarihyon"
 msgstr "Нурарихён"
 
@@ -4073,9 +4094,6 @@ msgstr "Открыто"
 
 msgid "Open %s first (Waters)"
 msgstr "Сначала откройте: %s (Воды)"
-
-msgid "Open Staff"
-msgstr "Открыть персонал"
 
 msgid "Open land office"
 msgstr "Открыть земельную контору"
@@ -5412,6 +5430,9 @@ msgstr "Взять ещё"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Снять с полки (обратно на склад)"
 
+msgid "Take off"
+msgstr "Снять"
+
 msgid "Take photo (Space)"
 msgstr "Снимок (Пробел)"
 
@@ -5817,8 +5838,8 @@ msgstr "Нужно: %s. Купите в лавке Тамы (Инструмен�
 msgid "This piece belongs in another room"
 msgstr "Этому предмету место в другой комнате"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее и пополняет товар и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал». Заказы принимаете вы сами."
+msgid "This place is full: upgrade it for more sellers"
+msgstr "Мест нет: улучшите, чтобы взять больше продавцов"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Эта комната откроется, когда вы расширите дом"
@@ -6414,6 +6435,12 @@ msgstr "Шерсть"
 msgid "Woollen cloth"
 msgstr "Шерстяная ткань"
 
+msgid "Work here"
+msgstr "Работать здесь"
+
+msgid "Working here  %d/%d"
+msgstr "Здесь  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "Две грядки за ходку"
 
@@ -6512,6 +6539,9 @@ msgstr "Ваша бабушка делала лучшие моти в город
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Ваши помощники нашли её в камышах? Моя счастливая блесна! Пойдём рыбачить, друг."
+
+msgid "Your other sellers"
+msgstr "Другие ваши продавцы"
 
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"
@@ -6647,6 +6677,9 @@ msgstr "отплывает через %s"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
+
+msgid "no seller yet"
+msgstr "ещё нет продавца"
 
 msgid "nothing"
 msgstr "ничего"

@@ -186,8 +186,14 @@ msgstr "%s加入了农场！"
 msgid "%s joins and starts work."
 msgstr "%s加入了，开始工作。"
 
-msgid "%s joins the market! Choose their job below."
-msgstr "%s加入了市集！在下面选择工作。"
+msgid "%s joins and starts work: %s."
+msgstr "%s加入并开始工作：%s。"
+
+msgid "%s joins the market!"
+msgstr "%s加入了集市！"
+
+msgid "%s joins! Their job:"
+msgstr "%s加入了！工作是："
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s学到了很多：等级 %d！"
@@ -227,6 +233,9 @@ msgstr "%s奖励！"
 
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
+
+msgid "%s starts work: %s."
+msgstr "%s开始工作：%s。"
 
 msgid "%s took an order from %s."
 msgstr "%s 接下了 %s 的订单。"
@@ -2685,8 +2694,14 @@ msgstr "提示：下一步做什么"
 msgid "Hire %s"
 msgstr "雇用 %s"
 
+msgid "Hire a seller for this place"
+msgstr "为这家店雇店员"
+
 msgid "Hire for"
 msgstr "雇用费用"
+
+msgid "Hire for here"
+msgstr "雇来这里"
 
 msgid "Hire staff"
 msgstr "雇用员工"
@@ -3825,6 +3840,9 @@ msgstr "没人在排队。"
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "这里还没人住：有空位时很快就会有人搬来。"
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "还没有人：这家店自己接待客人。店员卖得更快还会补货，从下面选一位吧。"
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "没有了：点“再买一个”（左下）"
 
@@ -3963,6 +3981,9 @@ msgstr "告示牌"
 msgid "Notifications"
 msgstr "通知"
 
+msgid "Now: %s"
+msgstr "现在：%s"
+
 msgid "Nurarihyon"
 msgstr "滑瓢"
 
@@ -4073,9 +4094,6 @@ msgstr "已开放"
 
 msgid "Open %s first (Waters)"
 msgstr "请先开放%s（水域）"
-
-msgid "Open Staff"
-msgstr "打开员工"
 
 msgid "Open land office"
 msgstr "打开土地所"
@@ -5412,6 +5430,9 @@ msgstr "再拿一个"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "从货架撤下（放回仓库）"
 
+msgid "Take off"
+msgstr "撤下"
+
 msgid "Take photo (Space)"
 msgstr "拍照 (Space)"
 
@@ -5817,8 +5838,8 @@ msgstr "需要%s：在多摩的商店（工具）购买。用%d次后会坏。"
 msgid "This piece belongs in another room"
 msgstr "这件家具属于另一个房间"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "这家店会自己接待顾客。雇来的店员接待更快并会补货，每天午夜领工钱；在“员工”里雇用。订单由你亲自接。"
+msgid "This place is full: upgrade it for more sellers"
+msgstr "已满：升级店铺可容纳更多店员"
 
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
@@ -6414,6 +6435,12 @@ msgstr "羊毛"
 msgid "Woollen cloth"
 msgstr "羊毛布"
 
+msgid "Work here"
+msgstr "在这里工作"
+
+msgid "Working here  %d/%d"
+msgstr "在这里工作  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "每趟照料两块田"
 
@@ -6512,6 +6539,9 @@ msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我去钓鱼吧。"
+
+msgid "Your other sellers"
+msgstr "你的其他店员"
 
 msgid "Your paddies"
 msgstr "你的水田"
@@ -6647,6 +6677,9 @@ msgstr "%s后起航"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"
+
+msgid "no seller yet"
+msgstr "还没有店员"
 
 msgid "nothing"
 msgstr "无"

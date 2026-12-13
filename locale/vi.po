@@ -186,8 +186,14 @@ msgstr "%s đã về nông trại!"
 msgid "%s joins and starts work."
 msgstr "%s gia nhập và bắt đầu làm việc."
 
-msgid "%s joins the market! Choose their job below."
-msgstr "%s gia nhập khu chợ! Chọn việc ở dưới."
+msgid "%s joins and starts work: %s."
+msgstr "%s đến và bắt đầu làm: %s."
+
+msgid "%s joins the market!"
+msgstr "%s gia nhập khu chợ!"
+
+msgid "%s joins! Their job:"
+msgstr "%s đã đến! Việc của họ:"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s đã học được nhiều: cấp %d!"
@@ -227,6 +233,9 @@ msgstr "Phần thưởng %s!"
 
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
+
+msgid "%s starts work: %s."
+msgstr "%s bắt đầu làm: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s đã nhận đơn của %s."
@@ -2685,8 +2694,14 @@ msgstr "Gợi ý: việc tiếp theo"
 msgid "Hire %s"
 msgstr "Thuê %s"
 
+msgid "Hire a seller for this place"
+msgstr "Thuê người bán cho chỗ này"
+
 msgid "Hire for"
 msgstr "Thuê với giá"
+
+msgid "Hire for here"
+msgstr "Thuê cho chỗ này"
 
 msgid "Hire staff"
 msgstr "Thuê nhân viên"
@@ -3825,6 +3840,9 @@ msgstr "Không ai đang chờ."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Chưa có ai ở đây: sẽ sớm có người chuyển đến khi còn chỗ."
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "Chưa có ai: chỗ này tự phục vụ khách. Người bán phục vụ nhanh hơn và bày thêm hàng; chọn một người bên dưới."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "Hết rồi: “Mua thêm một cái” (góc dưới bên trái)"
 
@@ -3963,6 +3981,9 @@ msgstr "Bảng tin"
 msgid "Notifications"
 msgstr "Thông báo"
 
+msgid "Now: %s"
+msgstr "Hiện tại: %s"
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -4073,9 +4094,6 @@ msgstr "Đã mở"
 
 msgid "Open %s first (Waters)"
 msgstr "Hãy mở %s trước (Vùng nước)"
-
-msgid "Open Staff"
-msgstr "Mở Nhân viên"
 
 msgid "Open land office"
 msgstr "Mở văn phòng đất đai"
@@ -5412,6 +5430,9 @@ msgstr "Lấy thêm một cái"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Lấy xuống khỏi kệ (trả về nhà kho)"
 
+msgid "Take off"
+msgstr "Rút ra"
+
 msgid "Take photo (Space)"
 msgstr "Chụp (Space)"
 
@@ -5817,8 +5838,8 @@ msgstr "Cần: %s. Mua ở cửa hàng của Tama (Dụng cụ). Mỗi cái mòn
 msgid "This piece belongs in another room"
 msgstr "Món này thuộc phòng khác"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "Nơi này tự phục vụ khách. Người bán được thuê phục vụ nhanh hơn và bày thêm hàng, được trả công mỗi ngày lúc nửa đêm; thuê họ trong mục Nhân viên. Đơn hàng do bạn tự nhận."
+msgid "This place is full: upgrade it for more sellers"
+msgstr "Đã đủ người: nâng cấp để thêm người bán"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
@@ -6414,6 +6435,12 @@ msgstr "Len cừu"
 msgid "Woollen cloth"
 msgstr "Vải len"
 
+msgid "Work here"
+msgstr "Làm ở đây"
+
+msgid "Working here  %d/%d"
+msgstr "Làm ở đây  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "Hai ô đất mỗi chuyến"
 
@@ -6512,6 +6539,9 @@ msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu may mắn của tôi! Đi câu với tôi nhé, bạn."
+
+msgid "Your other sellers"
+msgstr "Những người bán khác"
 
 msgid "Your paddies"
 msgstr "Ruộng lúa của bạn"
@@ -6647,6 +6677,9 @@ msgstr "rời cảng sau %s"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
+
+msgid "no seller yet"
+msgstr "chưa có người bán"
 
 msgid "nothing"
 msgstr "không có"

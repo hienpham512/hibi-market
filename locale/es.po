@@ -186,8 +186,14 @@ msgstr "¡%s se ha unido a la granja!"
 msgid "%s joins and starts work."
 msgstr "%s se une y empieza a trabajar."
 
-msgid "%s joins the market! Choose their job below."
-msgstr "¡%s se une al mercado! Elige su trabajo abajo."
+msgid "%s joins and starts work: %s."
+msgstr "%s llega y empieza a trabajar: %s."
+
+msgid "%s joins the market!"
+msgstr "¡%s se une al mercado!"
+
+msgid "%s joins! Their job:"
+msgstr "¡%s se une! Su trabajo:"
 
 msgid "%s learned a lot: level %d!"
 msgstr "¡%s aprendió mucho: nivel %d!"
@@ -227,6 +233,9 @@ msgstr "¡Recompensa del %s!"
 
 msgid "%s sell for more today."
 msgstr "%s se venden más caros hoy."
+
+msgid "%s starts work: %s."
+msgstr "%s empieza a trabajar: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s tomó un pedido de %s."
@@ -2685,8 +2694,14 @@ msgstr "Pista: qué hacer ahora"
 msgid "Hire %s"
 msgstr "Contratar a %s"
 
+msgid "Hire a seller for this place"
+msgstr "Contratar un vendedor para este lugar"
+
 msgid "Hire for"
 msgstr "Contratar por"
+
+msgid "Hire for here"
+msgstr "Contratar aquí"
 
 msgid "Hire staff"
 msgstr "Contratar personal"
@@ -3825,6 +3840,9 @@ msgstr "Nadie espera."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Aún no vive nadie: pronto se mudará alguien mientras haya sitio."
 
+msgid "Nobody yet: this place serves its customers by itself. A seller serves faster and restocks; pick one below."
+msgstr "Nadie aún: este lugar atiende solo a sus clientes. Un vendedor atiende más rápido y repone; elige uno abajo."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "No queda ninguno: «Comprar uno más» (abajo a la izquierda)"
 
@@ -3963,6 +3981,9 @@ msgstr "Tablón de anuncios"
 msgid "Notifications"
 msgstr "Notificaciones"
 
+msgid "Now: %s"
+msgstr "Ahora: %s"
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -4073,9 +4094,6 @@ msgstr "Abierto"
 
 msgid "Open %s first (Waters)"
 msgstr "Abre primero %s (Aguas)"
-
-msgid "Open Staff"
-msgstr "Abrir Personal"
 
 msgid "Open land office"
 msgstr "Abrir la oficina de tierras"
@@ -5412,6 +5430,9 @@ msgstr "Tomar otro"
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Quitarlo del estante (vuelve al almacén)"
 
+msgid "Take off"
+msgstr "Quitar"
+
 msgid "Take photo (Space)"
 msgstr "Hacer foto (Espacio)"
 
@@ -5817,8 +5838,8 @@ msgstr "Hace falta: %s. Cómpralos en la tienda de Tama (Herramientas). Cada uno
 msgid "This piece belongs in another room"
 msgstr "Este mueble va en otra habitación"
 
-msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
-msgstr "Este lugar atiende solo a sus clientes. Un vendedor contratado atiende más rápido y repone, y cobra cada día a medianoche; contrátalo en Personal. Los pedidos los tomas tú."
+msgid "This place is full: upgrade it for more sellers"
+msgstr "Lleno: mejóralo para más vendedores"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Esta habitación se abre al ampliar la casa"
@@ -6414,6 +6435,12 @@ msgstr "Lana"
 msgid "Woollen cloth"
 msgstr "Paño de lana"
 
+msgid "Work here"
+msgstr "Trabajar aquí"
+
+msgid "Working here  %d/%d"
+msgstr "Aquí  %d/%d"
+
 msgid "Works two plots each trip"
 msgstr "Dos parcelas por viaje"
 
@@ -6512,6 +6539,9 @@ msgstr "Tu abuela hacía el mejor mochi del pueblo. Tienes sus manos."
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "¿Tus ayudantes lo encontraron entre los juncos? ¡Mi señuelo de la suerte! Ven a pescar conmigo, amigo."
+
+msgid "Your other sellers"
+msgstr "Tus otros vendedores"
 
 msgid "Your paddies"
 msgstr "Tus arrozales"
@@ -6647,6 +6677,9 @@ msgstr "zarpa en %s"
 
 msgid "make it at the feed mill."
 msgstr "hazlo en el molino de pienso."
+
+msgid "no seller yet"
+msgstr "aún sin vendedor"
 
 msgid "nothing"
 msgstr "nada"
