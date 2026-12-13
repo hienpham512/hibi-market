@@ -220,14 +220,26 @@ func refresh_animals() -> void:
 			var spots: Array[Dictionary] = []
 			var pond: Node3D = pen_model.find_child("PondArea", true, false) as Node3D if pen_model != null and is_instance_valid(pen_model) else null
 			if id == "duck_house" and pond != null:  # (D466: the ducks swim about their pond: their spots on its water)
+				# D477 (the owner: "the ducks either swim, or walk when they are not in the pond"): four spots on the
+				# water, three on the yard's grass; over the pond they swim, out of it they walk (_duck_afloat)
 				var surface: float = farm.to_local(pond.global_position).y
-				c.swim_height = surface
-				for j: int in 6:
+				c.set_meta(&"pond", pond)
+				c.set_meta(&"pond_y", surface)
+				for j: int in 4:
 					var a: float = rng.randf() * TAU
 					var r: float = sqrt(rng.randf()) * 0.8
 					var at: Vector3 = farm.to_local(pond.global_transform * Vector3(cos(a) * r, 0.0, sin(a) * r))
 					at.y = surface
 					spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
+				var tries: int = 0
+				while spots.size() < 7 and tries < 60:
+					tries += 1
+					var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
+					if _in_pond(pond, farm.to_global(at), 1.25):
+						continue
+					spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
+				if rng.randf() < 0.5:  # (some start on the grass)
+					spots.push_front(spots.pop_back())
 			else:
 				for j: int in 6:
 					var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
@@ -314,11 +326,33 @@ func spots_for(round_name: String) -> Array[Dictionary]:
 	return dry
 
 
+## D477: whether a world point is on the pond (its PondArea: an ellipse of half sizes its scale; `grow` > 1 a margin).
+static func _in_pond(pond: Node3D, world: Vector3, grow: float = 1.0) -> bool:
+	if pond == null or not is_instance_valid(pond):
+		return false
+	var local: Vector3 = pond.global_transform.affine_inverse() * world
+	return Vector2(local.x, local.z).length() <= grow
+
+
+## D477: a duck swims over the pond's water and walks on the grass.
+func _duck_afloat(c: MarketCharacter) -> void:
+	var pond := c.get_meta(&"pond", null) as Node3D
+	if pond == null:
+		return
+	var on_water: bool = _in_pond(pond, c.global_position, 1.15)  # (the water reaches about 1.2 of the swimming area)
+	if on_water and is_nan(c.swim_height):
+		c.swim_height = float(c.get_meta(&"pond_y", 0.0))
+	elif not on_water and not is_nan(c.swim_height):
+		c.swim_height = NAN
+
+
 func _process(delta: float) -> void:
 	for c: MarketCharacter in rounds.keys():
 		if not is_instance_valid(c):
 			rounds.erase(c)
 			continue
+		if c.has_meta(&"pond"):
+			_duck_afloat(c)
 		var r: Dictionary = rounds[c]
 		if r.has("job"):  # (#29: on their way to real work, then at it until released)
 			if not bool(r.arrived):

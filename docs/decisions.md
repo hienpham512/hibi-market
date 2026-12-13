@@ -6251,3 +6251,8 @@ countdown over them". A game hour is a real minute: after MarketRules.WORK_SECON
 REST_SECONDS (30), then starts a new stretch (timestamps "work_from" / "rest_until" in their staff entry, the
 staff_rest request each helpers' round). Resting helpers take no work; over them "Resting · 0:24" counts down (a
 Label3D above their plate). Sellers, order takers and keepers at the market don't rest. Test test_staff_rest.gd.
+
+## D477 — Ducks swim on the pond and walk on the grass (13 Dec 2026)
+The owner: "the ducks either swim, or walk when they are not in the pond". Each duck's spots: four on the water, three
+on the yard's grass (off the rim); over the pond (inside 1.15 × its PondArea) it swims (swim_height), out of it it
+walks on the ground. Shot duck_pen.jpg.
