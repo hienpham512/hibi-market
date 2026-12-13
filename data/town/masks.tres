@@ -18,3 +18,4 @@ icon = "town_masks"
 limit = 0
 emblem = "面"
 stock_each = PackedInt32Array()
+take_away = true

@@ -6798,3 +6798,18 @@ progress bar shows; check the other places". A place is sellable (MarketVisitors
 goods (a restaurant, the umbrella shop…) has enough for at least one, any other its shelf not empty: customers choose
 only those, a line at one that can no longer sell walks away, and the sale bar (shown while people wait) never runs for
 nothing. What is bought is used (the umbrella, the mask…) only once the rules accepted the sale (rule 7).
+
+## D535 — The umbrella redrawn; in rain or snow 40% come with their own, some go and buy one (13 Dec 2026)
+The owner (a screenshot of sticks poking through the canopy): "redraw it carefully". The ribs were rods turned by a
+wrong angle, so they stuck out above the paper: each rib and spoke is now a rod laid exactly between its two points
+(the cap to the rim, the runner to the rib), nothing past the rim (preview wagasa_preview.png). "In rain or snow, 40%
+of the customers have an umbrella, some stay without, others go and buy one and use it": in rain or snow a customer
+comes with their own open umbrella 40% of the time (MarketVisitors.RAIN_OWN_UMBRELLA); of the rest, half
+(RAIN_BUY_UMBRELLA) go first to the umbrella shop, if it can make one, and open the one they buy; the others stay without.
+
+## D536 — Only food places are eaten at; the exact dish or good in hand (13 Dec 2026)
+The owner: "after buying an umbrella, customers start eating and drinking: only for places selling food and drink; and
+they hold the exact food or drink they bought". Since D531 the goods stalls make their goods, so they counted as food
+stalls. TownBuildingData.take_away (true for the nine goods stalls, tools/data/town_buildings.py TAKE_AWAY): their buyers
+never sit to eat; they use the very good sold. A food stall's buyer holds the picture of the very dish the sale went
+through for; a restaurant's diner gets a dish the kitchen can make as they sit, holds it, and pays for that one first.

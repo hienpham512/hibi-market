@@ -18,3 +18,4 @@ icon = "town_fortune"
 limit = 0
 emblem = "占"
 stock_each = PackedInt32Array()
+take_away = true

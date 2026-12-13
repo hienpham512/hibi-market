@@ -41,3 +41,6 @@ func residents_at(at_level: int) -> int:
 ## stall's type"): how many different goods its shelf holds (a restaurant's dishes on its menu) at levels 1-4; empty:
 ## the common table.
 @export var stock_slots: PackedInt32Array = PackedInt32Array()
+## D536 (the owner: "after buying an umbrella the customer starts eating and drinking: that is only for places that
+## sell food and drink"): its goods are carried away and used (an umbrella, a mask), never eaten at the place.
+@export var take_away: bool = false

@@ -4118,7 +4118,13 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 				return (ia if ia >= 0 else 99) < (ib if ib >= 0 else 99))
 		else:
 			picks.shuffle()
+		var dish: String = String((p.visitors.walking[c] as Dictionary).get("meal_item", "")) \
+				if p.visitors != null and p.visitors.walking.has(c) else ""
+		if not dish.is_empty() and picks.has(dish):  # (D536: the dish a diner was seen eating is the one they pay for)
+			picks.erase(dish)
+			picks.push_front(dish)
 		var paid_total: int = 0
+		var first_item: String = ""
 		var tips_total: int = 0
 		var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)  # (D224: one customer, often several goods)
 		for k: Variant in picks.slice(0, take):
@@ -4126,6 +4132,8 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 				"spend": spend, "who": String(profile.id) if profile != null else "", "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}))
 			if one.accepted:
 				r = one
+				if first_item.is_empty():
+					first_item = String(one.data.get("item", k))
 				_show_drop(one)  # (D223)
 				_sellers_act(String(slot.id), &"serve")  # (D413: the seller serves the customer)
 				paid_total += int(one.data.paid)
@@ -4135,6 +4143,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			return
 		r.data["paid"] = paid_total
 		r.data["kokorozuke"] = tips_total
+		r.data["first_item"] = first_item
 	else:
 		var town := slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
 		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level,
@@ -4142,7 +4151,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	if r.accepted and is_instance_valid(c):
 		_sound(&"coin")
 		if slot.in_menu and p.visitors != null:  # (D534: used only once the sale went through)
-			p.visitors.use_bought(c, slot)
+			p.visitors.use_bought(c, slot, String(r.data.get("first_item", r.data.get("item", ""))))
 		if audio != null and profile != null and randf() < 0.45:  # (D231: ありがとう！ or, for a wanted good, わあ、おいしそう！)
 			var wanted_one: bool = slot.in_menu and Demand.is_wanted(game.now(), String(r.data.get("item", "")))
 			audio.say(c, profile.character.id, "yum" if wanted_one else "thanks")

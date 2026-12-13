@@ -18,3 +18,4 @@ icon = "town_sake"
 limit = 0
 emblem = "酒"
 stock_each = PackedInt32Array()
+take_away = true

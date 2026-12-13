@@ -79,6 +79,10 @@ STOCK_EACH = {"vegetable_store": [8, 12, 16, 20],
               "sushi": [3, 5, 7, 9]}
 
 
+## D536: the goods stalls: their goods are carried away and used, never eaten there.
+TAKE_AWAY = {"umbrella", "charm_shop", "fortune", "masks", "goldfish", "lantern_shop", "pottery", "sake", "fans_kites"}
+
+
 def main():
     os.makedirs("data/town", exist_ok=True)
     for f in os.listdir("data/town"):
@@ -106,6 +110,7 @@ icon = "town_{bid}"
 limit = {limit}
 emblem = "{EMBLEMS.get(bid, "")}"
 stock_each = PackedInt32Array({", ".join(str(n) for n in STOCK_EACH.get(bid, []))})
+take_away = {"true" if bid in TAKE_AWAY else "false"}
 ''')
     missing = [p for b in B for p in b[3] if not os.path.exists(p.replace("res://", ""))]
     print(len(B), "town buildings;", "missing models:", missing)

@@ -1823,6 +1823,14 @@ def wild_bee_nest_a():
     return "wild_bee_nest_a"
 
 
+def _stick(name, a, b, r, mat):
+    """A thin rod from point a to point b (a rib, a spoke): its length and its turn from the two points."""
+    d = b - a
+    o = k.cyl(name, r, d.length, tuple((a + b) / 2), mat, verts=6)
+    o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    return o
+
+
 def held_wagasa_a():
     """D533 (the owner: "the NPC holds the umbrella; it looks too simple: detailed, like an old Japanese umbrella, in
     many colours"): a janome-style oiled-paper umbrella, open, held: a shallow cone of paper panels stretched over 30
@@ -1857,14 +1865,12 @@ def held_wagasa_a():
             bpy.context.scene.collection.objects.link(o)
             o.modifiers.new("T", "SOLIDIFY").thickness = 0.004
             me.materials.append(mat_)
-        # (the rib over the paper, and its spoke underneath from the runner)
-        k.cyl("Rib", 0.004, radius, ((radius / 2) * math.cos(a0), (radius / 2) * math.sin(a0), (top_z + rim_z) / 2 + 0.004), rib, verts=6,
-              rot=(0, math.pi / 2 - math.atan2(top_z - rim_z, radius), a0))
-        sx, sy = 0.24 * math.cos(a0), 0.24 * math.sin(a0)
-        mid = ((sx) / 2, (sy) / 2, (0.62 + top_z - (top_z - rim_z) * (0.24 / radius)) / 2)
-        length = math.dist((0, 0, 0.62), (sx, sy, top_z - (top_z - rim_z) * (0.24 / radius)))
-        tilt = math.atan2(math.hypot(sx, sy), (top_z - (top_z - rim_z) * (0.24 / radius)) - 0.62)
-        k.cyl("Spoke", 0.003, length, mid, rib, verts=5, rot=(0, tilt, a0))
+        # (D533: the rib lying on the paper from the cap to the rim, and its spoke underneath from the runner up to the
+        # rib's middle: each a rod set exactly between its two points, never past the rim)
+        def surf(r, lift):
+            return Vector((r * math.cos(a0), r * math.sin(a0), top_z - (top_z - rim_z) * (r / radius) + lift))
+        _stick("Rib", surf(0.05, 0.004), surf(radius - 0.004, 0.003), 0.0035, rib)
+        _stick("Spoke", Vector((0.0, 0.0, 0.62)), surf(0.26, -0.004), 0.003, rib)
     k.cyl("Kashira", 0.05, 0.05, (0, 0, top_z + 0.02), lacquer, verts=24, r2=0.035)
     k.cyl("KashiraWrap", 0.052, 0.018, (0, 0, top_z - 0.004), band, verts=24)
     k.cyl("CordRing", 0.012, 0.03, (0, 0, top_z + 0.06), cord, verts=12)

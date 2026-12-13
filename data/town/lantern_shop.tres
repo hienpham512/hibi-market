@@ -18,3 +18,4 @@ icon = "town_lantern_shop"
 limit = 0
 emblem = "灯"
 stock_each = PackedInt32Array()
+take_away = true

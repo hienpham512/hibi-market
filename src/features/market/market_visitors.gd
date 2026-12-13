@@ -281,7 +281,15 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		if not appearing:
 			_leave_soon(c))
 	var plan: Array[Dictionary] = []
+	# D535 (the owner: "rain or snow: 40% of the town's customers have an umbrella, some stay without, others go and buy
+	# one and use it"): their own umbrella, open from the start; of the rest, half go to the umbrella shop first
+	var wet: bool = _wet()
+	var own_umbrella: bool = wet and rng.randf() < RAIN_OWN_UMBRELLA
 	var first: BuildingSlot = _choose_store()
+	if wet and not own_umbrella and rng.randf() < RAIN_BUY_UMBRELLA:
+		var shop: BuildingSlot = _umbrella_shop()
+		if shop != null:
+			first = shop
 	# (they come in from a street near where they are going, not all the way from the gate)
 	if not layout.walk_points.is_empty():
 		var near: PackedInt32Array = PackedInt32Array()
@@ -301,7 +309,13 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		var other: BuildingSlot = _choose_store()
 		if other != first:
 			plan.append_array(_visit_store(other, c))
-	var carry: bool = rng.randf() < _carry_chance()  # (#39: they brought their own umbrella, fan or hat)
+	var carry: bool = own_umbrella or (not wet and rng.randf() < _carry_chance())  # (#39: they brought their own umbrella, fan or hat)
+	if own_umbrella:
+		var held: Node3D = _held_umbrella(profile.character.height_m)
+		var bought := Node3D.new()
+		bought.name = "Bought"  # (D535: they came with it: nothing more to open)
+		bought.add_child(held)
+		c.add_child(bought)
 	if rng.randf() < SIT_CHANCE:  # (#39: in rain or snow, only a sheltered bench unless they brought an umbrella)
 		plan.append_array(_sit_on_a_bench(c, not carry and market.game != null and not WeatherRules.open_seats(market.game.now())))
 	var out_to := Vector2(layout.gate_point.x, layout.gate_point.z)
@@ -463,9 +477,31 @@ func sellable(store: String) -> bool:
 
 
 ## D534: after the rules accepted the sale: the buyer uses what they bought (GamePlay.customer_bought).
-func use_bought(c: MarketCharacter, slot: BuildingSlot) -> void:
-	if walking.has(c):
-		_open_umbrella(c, walking[c], slot)
+## D536 (the owner: "they hold in hand the exact food or drink they bought"): `item` is the very good sold: a goods
+## stall's buyer uses it now; a food buyer holds it while eating (_start_meal).
+func use_bought(c: MarketCharacter, slot: BuildingSlot, item: String) -> void:
+	if not walking.has(c):
+		return
+	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
+	if t != null and t.take_away:
+		_open_umbrella(c, walking[c], slot, item)
+	elif not item.is_empty():
+		walking[c]["meal_item"] = item
+
+
+## D536: a restaurant's diner eats before paying: the dish is chosen as they sit (one the kitchen can make now), held
+## while eating, and the one they pay for (GamePlay.customer_bought takes it first).
+func _choose_dish(v: Dictionary, slot: BuildingSlot) -> void:
+	if market.game == null:
+		return
+	var can: Array[RecipeData] = StallKitchen.servable(market.game, String(slot.id))
+	if can.is_empty():
+		var on: Dictionary = market.game.stock.get(String(slot.id), {})
+		var shelf: Array = on.keys().filter(func(k: Variant) -> bool: return int(on[k]) > 0)
+		if not shelf.is_empty():
+			v["meal_item"] = String(shelf[rng.randi() % shelf.size()])
+		return
+	v["meal_item"] = String(can[rng.randi() % can.size()].output)
 
 
 ## D530, D531 (the owner: "after buying at these stores, customers use it right away, in many colours, so the player
@@ -511,16 +547,12 @@ func _held_umbrella(tall: float) -> Node3D:
 const USE_STYLE: Dictionary = {"umbrella": "umbrella", "masks": "mask", "fans_kites": "fan"}  # (else carried)
 
 
-func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
+func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item: String) -> void:
 	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
 	if t == null or c.get_node_or_null("Bought") != null:
 		return
-	var goods: Array[String] = []
-	for r: RecipeData in StallKitchen.recipes_for(market.game, t.id):
-		if r.unlock_level <= market.game.level and Icons.get_icon(String(r.output)) != null:
-			goods.append(String(r.output))
-	if goods.is_empty():
-		return  # (only the stores whose goods are made at the stall: these are held and used)
+	if item.is_empty() or Icons.get_icon(item) == null:
+		return  # (D536: the very good they bought, or nothing)
 	var style: String = String(USE_STYLE.get(String(t.id), "carry"))
 	var tall: float = (v.profile as CustomerProfile).character.height_m if v.has("profile") else 1.0
 	var u := Node3D.new()
@@ -530,7 +562,7 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> vo
 		u.add_child(_held_umbrella(tall))
 	else:
 		var sp := Sprite3D.new()
-		sp.texture = Icons.get_icon(goods[rng.randi() % goods.size()])
+		sp.texture = Icons.get_icon(item)
 		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		sp.shaded = false
 		var size: float = 0.38 if style == "carry" else 0.32
@@ -586,23 +618,32 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 	var bowl := Node3D.new()
 	bowl.name = "MealBowl"
 	bowl.position = Vector3(0.0, height * 0.42, 0.24)
-	var cup := MeshInstance3D.new()
-	var shape := CylinderMesh.new()
-	shape.top_radius = 0.11
-	shape.bottom_radius = 0.07
-	shape.height = 0.08
-	cup.mesh = shape
-	cup.material_override = _bowl_mat(Color(0.70, 0.18, 0.16))
-	bowl.add_child(cup)
-	var food := MeshInstance3D.new()
-	var top := CylinderMesh.new()
-	top.top_radius = 0.095
-	top.bottom_radius = 0.095
-	top.height = 0.01
-	food.mesh = top
-	food.position = Vector3(0, 0.04, 0)
-	food.material_override = _bowl_mat(Color(0.96, 0.90, 0.74))
-	bowl.add_child(food)
+	var item: String = String((walking[c] as Dictionary).get("meal_item", "")) if walking.has(c) else ""
+	if not item.is_empty() and Icons.get_icon(item) != null:  # (D536: the very dish or drink they bought, in hand)
+		var sp := Sprite3D.new()
+		sp.texture = Icons.get_icon(item)
+		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sp.shaded = false
+		sp.pixel_size = 0.3 / 256.0
+		bowl.add_child(sp)
+	else:
+		var cup := MeshInstance3D.new()
+		var shape := CylinderMesh.new()
+		shape.top_radius = 0.11
+		shape.bottom_radius = 0.07
+		shape.height = 0.08
+		cup.mesh = shape
+		cup.material_override = _bowl_mat(Color(0.70, 0.18, 0.16))
+		bowl.add_child(cup)
+		var food := MeshInstance3D.new()
+		var top := CylinderMesh.new()
+		top.top_radius = 0.095
+		top.bottom_radius = 0.095
+		top.height = 0.01
+		food.mesh = top
+		food.position = Vector3(0, 0.04, 0)
+		food.material_override = _bowl_mat(Color(0.96, 0.90, 0.74))
+		bowl.add_child(food)
 	c.add_child(bowl)
 	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
 	var bob := bowl.create_tween().set_loops(int(seconds / 0.8))  # (bowl up to the mouth and down)
@@ -703,7 +744,8 @@ func is_food_stall(slot: BuildingSlot) -> bool:
 	if market.game == null or is_restaurant(slot):
 		return false
 	var t: TownBuildingData = market.game.lot_type(slot.id)
-	return t != null and not StallKitchen.recipes_for(market.game, t.id).is_empty()
+	# (D536: a goods stall's buyers carry their umbrella or mask away: they never sit down to eat)
+	return t != null and not t.take_away and not StallKitchen.recipes_for(market.game, t.id).is_empty()
 
 
 ## Where seat `i` beside a stall is: out to the sides of its line, facing the stall.
@@ -812,6 +854,27 @@ var _shelter_key: String = ""
 var _sheltered: Dictionary = {}  # bench PlacePiece -> true
 
 
+const RAIN_OWN_UMBRELLA: float = 0.4
+const RAIN_BUY_UMBRELLA: float = 0.5
+
+
+## D535: rain or snow falling now.
+func _wet() -> bool:
+	if market.game == null:
+		return false
+	var kind: int = int(Weather.draw(market.game.now())[0])
+	return kind == Weather.Kind.RAIN or kind == Weather.Kind.SNOW
+
+
+## D535: the market's umbrella shop, if one stands and can make an umbrella now (null else).
+func _umbrella_shop() -> BuildingSlot:
+	for b: BuildingSlot in market.layout.buildings:
+		var t: TownBuildingData = market.game.lot_type(b.id)
+		if t != null and String(t.id) == "umbrella" and b.in_menu and sellable(String(b.id)) and line_length(String(b.id)) < max_queue(String(b.id)):
+			return b
+	return null
+
+
 func _carry_chance() -> float:
 	if market.game == null:
 		return 1.0
@@ -903,11 +966,12 @@ func seat_first(store: String) -> bool:
 	_seats[key] = c
 	line.pop_front()
 	_reline(store)
+	_choose_dish(v, slot)
 	var seat: Vector3 = seat_spot(slot, free)
 	var plan: Array = v.plan
 	plan.insert(int(v.step) + 1, {"go": seat})
 	plan.insert(int(v.step) + 2, {"act": &"sit", "face": seat + slot.front() * 2.0,
-		"seconds": rng.randf_range(EAT_SECONDS.x, EAT_SECONDS.y), "eat_store": slot, "seat": key,
+		"seconds": rng.randf_range(EAT_SECONDS.x, EAT_SECONDS.y), "eat_store": slot, "seat": key,  # (D536: their dish, chosen now)
 		"sit_y": market.walk_height(seat.x, seat.z)})  # (D487: its bench is full height: the root on the ground)
 	if market.game != null:
 		market.game.tally_in("wait_sum", store, int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
