@@ -6220,3 +6220,10 @@ hud_1024x768_chips.png, hud_1600x900_chips.png.
 The owner: "the staff window's sections: Hired staff (all who are hired), Sellers, Farm helpers, Tsukumo… (a shorter
 name)". A Hired tab first: everyone hired, grouped by kind with its count (job, wage, Details, Let go); the three
 kinds' tabs are for hiring (their cards; "N hired: see Hired"). "Tsukumogami" → "Tsukumo" (Japanese keeps 付喪神).
+
+## D471 — Only finds pop up; everything else waits in the bell (13 Dec 2026)
+The owner (a "2 stalls out of stock" card): "remove this, the player can check the notifications; this is for the
+farming materials found, a nail, or in the woods and mountain". The cards on screen (NotificationStack) show only
+Notifications.POP_UP kinds: "find" (new: a material found on the farm, D223's drops; what is gathered in the forest and
+on the mountain), merged as "%d things found" when close together. Every other kind (stalls out of stock, tips,
+ships, orders running out…) goes only into the bell's list, as before. Finds can be turned off in the settings.
