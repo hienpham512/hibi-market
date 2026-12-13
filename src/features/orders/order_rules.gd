@@ -84,7 +84,25 @@ const OFF_SEASON_PAY: float = 1.5
 
 
 static func orderable(game: GameState, item: ItemData) -> bool:
-	return can_make(game, item) and in_season(game, item)
+	return farm_makes(game, item) and in_season(game, item)
+
+
+## D467 (the owner: "an order should not ask for a thing that can't be made on the farm; the same for all other
+## orders"): every kind of order (customers', the board's, ships', wishes, tasks, the pharmacy's) asks only for the
+## farm's own goods: crops, fruit and fish as can_make says, and products of a farm workshop that is built. Never a
+## stall's dish: those are cooked at the market as they are bought and can't be kept or delivered.
+static func farm_makes(game: GameState, item: ItemData) -> bool:
+	if item == null or not can_make(game, item):
+		return false
+	if item.kind in [ItemData.Kind.CROP, ItemData.Kind.FRUIT, ItemData.Kind.FISH]:
+		return true
+	for recipe: RecipeData in game.recipes.values():
+		if recipe.output != item.id or recipe.stall != &"" or recipe.unlock_level > game.level or not _fish_in_reach(game, recipe):
+			continue
+		if MarketRules.FARM_BUILD.has(String(recipe.workshop)) and not game.farm_built.has(String(recipe.workshop)):
+			continue
+		return true
+	return false
 
 
 static func orderable_or_stocked(game: GameState, item: ItemData) -> bool:

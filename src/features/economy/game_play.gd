@@ -590,7 +590,15 @@ func open_weather_tips() -> void:
 	open_window(w)
 
 
+var _swept: bool = false
+
+
 func _season_swap() -> void:
+	if not _swept:  # (D467: once a game: orders asking for what the farm can't make (a stall's dish) go)
+		_swept = true
+		if _drop_undoable() > 0:
+			game.next_order_at = 0
+			game.notify()
 	var season: String = Weather.season_of(game.now())
 	if game.order_season == season:
 		return
@@ -598,6 +606,15 @@ func _season_swap() -> void:
 	game.order_season = season
 	if first:
 		return
+	var swapped: int = _drop_undoable()
+	if swapped > 0:
+		game.next_order_at = 0
+		hud.toast(tr("A new season: %d orders swapped for ones you can make now.") % swapped)
+		game.notify()
+
+
+## Every open order, taken order, offer and wish that can't be done now is dropped; how many.
+func _drop_undoable() -> int:
 	var swapped: int = 0
 	for list: Array in [game.orders, game.taken]:
 		for i: int in range(list.size() - 1, -1, -1):
@@ -613,10 +630,7 @@ func _season_swap() -> void:
 		if not OrderRules.still_doable(game, {String(rq.item): int(rq.count)}):
 			game.requests.erase(who)
 			swapped += 1
-	if swapped > 0:
-		game.next_order_at = 0
-		hud.toast(tr("A new season: %d orders swapped for ones you can make now.") % swapped)
-		game.notify()
+	return swapped
 
 
 func _refill_orders() -> void:

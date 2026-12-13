@@ -6183,3 +6183,11 @@ across its half-widths (was 1.25 × 1.05: about 2.3 times the water), a little f
 widened to match (PenFence: -3.2..3.8 × -2..3.8). The ducks' spots are on the pond's water (inside its PondArea) and
 they keep to its surface (MarketCharacter.swim_height: a little low in the water, a slow bob, no ground shadow).
 Shot duck_pen.jpg.
+
+## D467 — Orders ask only for what the farm makes (13 Dec 2026)
+The owner (a taken order asked for Kitsune udon): "it should not ask for things that can't be made on the farm; the
+same for all other orders". `OrderRules.orderable` (used by customers' orders, the board, ships, wishes, daily tasks,
+the order takers' list and the pharmacy) now needs `farm_makes`: crops, fruit and fish as before, and products only of
+a farm workshop that is built; never a stall's dish (cooked at the market as it is bought: it can't be kept or
+delivered). Today's special may still be a dish (a sale bonus, not an order). Open orders, taken orders, offers and
+wishes that can't be done are dropped once when the game starts (and as before at each new season). 418 pass.

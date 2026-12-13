@@ -98,7 +98,7 @@ const _WORDS: Array = ["Farm", "Market", "Customers", "Waters", "Town", "Story",
 static func special_for(game: GameState, day: int) -> String:
 	var pool: Array[String] = []
 	for item: ItemData in game.items.values():
-		if item.kind != ItemData.Kind.MATERIAL and OrderRules.orderable(game, item):
+		if item.kind != ItemData.Kind.MATERIAL and OrderRules.can_make(game, item) and OrderRules.in_season(game, item):  # (D467: a dish may be the special)
 			pool.append(String(item.id))
 	if pool.is_empty():
 		return ""
