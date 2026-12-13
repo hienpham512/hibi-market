@@ -2514,6 +2514,9 @@ msgstr "Hibi"
 msgid "Hide the interface (H)"
 msgstr "Nascondi l'interfaccia (H)"
 
+msgid "Hide the plots"
+msgstr "Nascondi i lotti"
+
 msgid "High"
 msgstr "Alta"
 
@@ -2774,6 +2777,9 @@ msgstr "Statua di Jizō"
 
 msgid "Journeyman"
 msgstr "Artigiano esperto"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "Solo il terreno, senza i riquadri dei lotti"
 
 msgid "Jōro"
 msgstr "Jōro"
@@ -4718,6 +4724,9 @@ msgstr "Pala"
 
 msgid "Show the interface (H)"
 msgstr "Mostra l'interfaccia (H)"
+
+msgid "Show the plots"
+msgstr "Mostra i lotti"
 
 msgid "Show these tips when the weather changes"
 msgstr "Mostra questi consigli quando cambia il tempo"

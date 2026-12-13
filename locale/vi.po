@@ -2514,6 +2514,9 @@ msgstr "Hibi"
 msgid "Hide the interface (H)"
 msgstr "Ẩn giao diện (H)"
 
+msgid "Hide the plots"
+msgstr "Ẩn các lô đất"
+
 msgid "High"
 msgstr "Cao"
 
@@ -2774,6 +2777,9 @@ msgstr "Tượng Jizō"
 
 msgid "Journeyman"
 msgstr "Thợ lành nghề"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "Chỉ mặt đất, không có ô của các lô"
 
 msgid "Jōro"
 msgstr "Jōro"
@@ -4718,6 +4724,9 @@ msgstr "Xẻng"
 
 msgid "Show the interface (H)"
 msgstr "Hiện giao diện (H)"
+
+msgid "Show the plots"
+msgstr "Hiện các lô đất"
 
 msgid "Show these tips when the weather changes"
 msgstr "Hiện mẹo này khi thời tiết thay đổi"

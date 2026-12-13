@@ -6042,3 +6042,8 @@ Setup (its picture) and Ingredients open their details on a click; the storehous
 right-click (a click still puts them out); each seller in Staff has Details (their window). Build mode's Place…:
 every card (Owned and the shop's sections) has its "i": a piece's details, a town building's (what it sells, its
 limit of each good by level, residents, atmosphere, level), a plot's (size, deeds, price).
+
+## D455 — The land office's map can hide its plots (13 Dec 2026)
+The owner: "the land office's map needs a button to hide the squares and show just the nature map". Under the map,
+"Hide the plots" / "Show the plots": LandMap.show_plots off draws only the market's picture (no squares, names or
+legend); remembered while playing. Shots land_map_plots.jpg, land_map_nature.jpg (a copy of the owner's save).

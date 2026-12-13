@@ -2514,6 +2514,9 @@ msgstr "히비"
 msgid "Hide the interface (H)"
 msgstr "인터페이스 숨기기 (H)"
 
+msgid "Hide the plots"
+msgstr "구획 숨기기"
+
 msgid "High"
 msgstr "높음"
 
@@ -2774,6 +2777,9 @@ msgstr "지장보살상"
 
 msgid "Journeyman"
 msgstr "숙련공"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "구획 테두리 없이 땅 그대로 보기"
 
 msgid "Jōro"
 msgstr "조로"
@@ -4718,6 +4724,9 @@ msgstr "삽"
 
 msgid "Show the interface (H)"
 msgstr "인터페이스 보이기 (H)"
+
+msgid "Show the plots"
+msgstr "구획 보기"
 
 msgid "Show these tips when the weather changes"
 msgstr "날씨가 바뀌면 이 팁 보기"

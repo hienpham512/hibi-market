@@ -2514,6 +2514,9 @@ msgstr "日日"
 msgid "Hide the interface (H)"
 msgstr "隐藏界面（H）"
 
+msgid "Hide the plots"
+msgstr "隐藏地块"
+
 msgid "High"
 msgstr "高"
 
@@ -2774,6 +2777,9 @@ msgstr "地藏像"
 
 msgid "Journeyman"
 msgstr "熟练工"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "只看土地本身，不显示地块方框"
 
 msgid "Jōro"
 msgstr "洒水壶"
@@ -4718,6 +4724,9 @@ msgstr "铁锹"
 
 msgid "Show the interface (H)"
 msgstr "显示界面（H）"
+
+msgid "Show the plots"
+msgstr "显示地块"
 
 msgid "Show these tips when the weather changes"
 msgstr "天气变化时显示这些提示"

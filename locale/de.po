@@ -2514,6 +2514,9 @@ msgstr "Hibi"
 msgid "Hide the interface (H)"
 msgstr "Oberfläche ausblenden (H)"
 
+msgid "Hide the plots"
+msgstr "Parzellen ausblenden"
+
 msgid "High"
 msgstr "Hoch"
 
@@ -2774,6 +2777,9 @@ msgstr "Jizō-Statue"
 
 msgid "Journeyman"
 msgstr "Geselle"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "Nur das Land, ohne die Parzellenrahmen"
 
 msgid "Jōro"
 msgstr "Jōro"
@@ -4718,6 +4724,9 @@ msgstr "Schaufel"
 
 msgid "Show the interface (H)"
 msgstr "Oberfläche einblenden (H)"
+
+msgid "Show the plots"
+msgstr "Parzellen zeigen"
 
 msgid "Show these tips when the weather changes"
 msgstr "Diese Tipps bei Wetterwechsel zeigen"

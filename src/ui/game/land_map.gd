@@ -24,6 +24,9 @@ var photo: Texture2D = null:
 			_photo_rect_node.texture = value
 			_set_gain()
 var photo_rect: Rect2 = Rect2()
+## D455 (the owner 13 Dec: "the land office's map needs a button to hide the squares and show just the nature"):
+## false: the plots' squares, names and legend are not drawn.
+var show_plots: bool = true
 var _area: Rect2
 var _photo_rect_node: TextureRect
 
@@ -176,11 +179,13 @@ func _draw() -> void:
 	var inner: Rect2 = _inner()
 	if photo == null:
 		_draw_paper(inner)
-	for id: String in MarketGrid.PLOTS:
-		_draw_plot(id)
+	if show_plots:
+		for id: String in MarketGrid.PLOTS:
+			_draw_plot(id)
 	_draw_compass(inner)
 	_draw_frame(inner)
-	_draw_legend()
+	if show_plots:
+		_draw_legend()
 
 
 ## Without the market's picture: washi paper, the water in soft blue (D257's painted map).

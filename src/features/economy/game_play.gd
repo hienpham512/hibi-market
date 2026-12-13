@@ -2080,6 +2080,9 @@ func _market_photo(m: MarketBase, area: Rect2) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
+var _office_plots_shown: bool = true  # (D455)
+
+
 func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 16)
@@ -2093,10 +2096,22 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	for id: String in MarketGrid.PLOTS:
 		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
+	map.show_plots = _office_plots_shown
 	map.picked.connect(func(id: String) -> void:
 		_office_pick = id
 		w._refresh = 0.0)
-	row.add_child(map)
+	var map_col := VBoxContainer.new()  # (D455: the map, and under it the button that hides its squares)
+	map_col.add_theme_constant_override(&"separation", 6)
+	map_col.add_child(map)
+	var toggle: Button = UiStyle.button(tr("Hide the plots") if _office_plots_shown else tr("Show the plots"), 10)
+	toggle.tooltip_text = tr("Just the land as it is, without the plots' squares")
+	toggle.pressed.connect(func() -> void:
+		_office_plots_shown = not _office_plots_shown
+		map.show_plots = _office_plots_shown
+		map.queue_redraw()
+		toggle.text = tr("Hide the plots") if _office_plots_shown else tr("Show the plots"))
+	map_col.add_child(toggle)
+	row.add_child(map_col)
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override(&"separation", 8)
 	side.custom_minimum_size = Vector2(250, 0)

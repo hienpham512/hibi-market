@@ -2514,6 +2514,9 @@ msgstr "Hibi"
 msgid "Hide the interface (H)"
 msgstr "Ocultar la interfaz (H)"
 
+msgid "Hide the plots"
+msgstr "Ocultar parcelas"
+
 msgid "High"
 msgstr "Alto"
 
@@ -2774,6 +2777,9 @@ msgstr "Estatua de Jizō"
 
 msgid "Journeyman"
 msgstr "Oficial"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "Solo el terreno, sin los recuadros de las parcelas"
 
 msgid "Jōro"
 msgstr "Jōro"
@@ -4718,6 +4724,9 @@ msgstr "Pala"
 
 msgid "Show the interface (H)"
 msgstr "Mostrar la interfaz (H)"
+
+msgid "Show the plots"
+msgstr "Mostrar parcelas"
 
 msgid "Show these tips when the weather changes"
 msgstr "Mostrar estos consejos cuando cambie el tiempo"

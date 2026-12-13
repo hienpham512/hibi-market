@@ -2514,6 +2514,9 @@ msgstr "ひび"
 msgid "Hide the interface (H)"
 msgstr "画面の表示を隠す（H）"
 
+msgid "Hide the plots"
+msgstr "区画を隠す"
+
 msgid "High"
 msgstr "高"
 
@@ -2774,6 +2777,9 @@ msgstr "お地蔵さま"
 
 msgid "Journeyman"
 msgstr "職人"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "区画の枠なしで、土地をそのまま見る"
 
 msgid "Jōro"
 msgstr "如雨露"
@@ -4718,6 +4724,9 @@ msgstr "スコップ"
 
 msgid "Show the interface (H)"
 msgstr "画面の表示を戻す（H）"
+
+msgid "Show the plots"
+msgstr "区画を見せる"
 
 msgid "Show these tips when the weather changes"
 msgstr "天気が変わったらこのヒントを表示"

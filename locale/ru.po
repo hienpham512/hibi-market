@@ -2514,6 +2514,9 @@ msgstr "Хиби"
 msgid "Hide the interface (H)"
 msgstr "Скрыть интерфейс (H)"
 
+msgid "Hide the plots"
+msgstr "Скрыть участки"
+
 msgid "High"
 msgstr "Высокое"
 
@@ -2774,6 +2777,9 @@ msgstr "Статуя Дзидзо"
 
 msgid "Journeyman"
 msgstr "Мастеровой"
+
+msgid "Just the land as it is, without the plots' squares"
+msgstr "Просто земля, без квадратов участков"
 
 msgid "Jōro"
 msgstr "Дзёро"
@@ -4718,6 +4724,9 @@ msgstr "Лопата"
 
 msgid "Show the interface (H)"
 msgstr "Показать интерфейс (H)"
+
+msgid "Show the plots"
+msgstr "Показать участки"
 
 msgid "Show these tips when the weather changes"
 msgstr "Показывать эти советы при смене погоды"
