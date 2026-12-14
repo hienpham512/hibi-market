@@ -663,6 +663,9 @@ msgstr "Вся земля ваша."
 msgid "All the waters"
 msgstr "Все воды"
 
+msgid "All the waters are yours."
+msgstr "Все воды ваши."
+
 msgid "Allow rushing with coins"
 msgstr "Разрешить ускорять за монеты"
 
@@ -1140,6 +1143,9 @@ msgstr "Купить"
 msgid "Buy %d"
 msgstr "Купить %d"
 
+msgid "Buy %s first."
+msgstr "Сначала купите: %s."
+
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
 
@@ -1175,6 +1181,9 @@ msgstr "Купить эту землю"
 
 msgid "Buy this land first."
 msgstr "Сначала купите эту землю."
+
+msgid "Buy this water"
+msgstr "Купить эту воду"
 
 msgid "Buy?"
 msgstr "Купить?"
@@ -4455,6 +4464,9 @@ msgstr "На воде"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Наймите смотрителя посевов («Работники»): он вскопает, посадит и соберёт за вас."
 
+msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
+msgstr "Купив её, можно ставить на ней вещи — здесь и на ферме — и ловить рыбу."
+
 msgid "One more from each gathering"
 msgstr "Ещё один с каждого сбора"
 
@@ -6440,6 +6452,9 @@ msgstr "Нужен инструмент для расчистки — в лав�
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."
+
+msgid "This water is yours: things may go on it, here and on the farm."
+msgstr "Эта вода ваша: на ней можно ставить вещи — здесь и на ферме."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Эта вода ещё не ваша: купите её в земельной конторе"

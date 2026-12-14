@@ -663,6 +663,9 @@ msgstr "所有土地都是你的了。"
 msgid "All the waters"
 msgstr "所有水域"
 
+msgid "All the waters are yours."
+msgstr "所有水域都归你了。"
+
 msgid "Allow rushing with coins"
 msgstr "允许用金币加速"
 
@@ -1140,6 +1143,9 @@ msgstr "购买"
 msgid "Buy %d"
 msgstr "买%d个"
 
+msgid "Buy %s first."
+msgstr "先买下%s。"
+
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
@@ -1175,6 +1181,9 @@ msgstr "买下这块地"
 
 msgid "Buy this land first."
 msgstr "请先买下这块地。"
+
+msgid "Buy this water"
+msgstr "买下这片水域"
 
 msgid "Buy?"
 msgstr "要购买吗？"
@@ -4455,6 +4464,9 @@ msgstr "在水上"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "雇了作物管理员（员工）后，他会替你翻地、种植和收获。"
 
+msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
+msgstr "买下后，这里和农场都能在上面放东西，也能钓它的鱼。"
+
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
 
@@ -6440,6 +6452,9 @@ msgstr "这需要清理工具，在多摩的店里买。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
+
+msgid "This water is yours: things may go on it, here and on the farm."
+msgstr "这片水域归你了：这里和农场都能在上面放东西。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "这片水域还不是你的：去地政所买下"

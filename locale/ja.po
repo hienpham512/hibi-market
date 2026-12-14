@@ -663,6 +663,9 @@ msgstr "土地はすべてあなたのものです。"
 msgid "All the waters"
 msgstr "すべての水辺"
 
+msgid "All the waters are yours."
+msgstr "水辺はすべてあなたのものです。"
+
 msgid "Allow rushing with coins"
 msgstr "お金で急がせてよい"
 
@@ -1140,6 +1143,9 @@ msgstr "買う"
 msgid "Buy %d"
 msgstr "%d個買う"
 
+msgid "Buy %s first."
+msgstr "先に%sを買いましょう。"
+
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
 
@@ -1175,6 +1181,9 @@ msgstr "この土地を買う"
 
 msgid "Buy this land first."
 msgstr "まずこの土地を買いましょう。"
+
+msgid "Buy this water"
+msgstr "この水辺を買う"
 
 msgid "Buy?"
 msgstr "買いますか？"
@@ -4455,6 +4464,9 @@ msgstr "水の上"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "作物番（働き手）を雇えば、耕して植えて収穫してくれます。"
 
+msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
+msgstr "買えば、ここでも農場でも物を置けて、魚も釣れます。"
+
 msgid "One more from each gathering"
 msgstr "採集ごとにもう1つ"
 
@@ -6440,6 +6452,9 @@ msgstr "これには伐採道具が要ります。タマの店で。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
+
+msgid "This water is yours: things may go on it, here and on the farm."
+msgstr "この水辺はあなたのもの：ここでも農場でも物を置けます。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "この水辺はまだあなたのものではありません：土地役所で買えます"

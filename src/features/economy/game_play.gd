@@ -1552,6 +1552,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_land_board(farm_here, String(board_hit[1]) == "paddy")
 		return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
+	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
+			and p.terrain.height(point.x, point.z) < LookDev.WATER_LEVEL:
+		# D639 (the owner: "clicking the river, the lake or the sea not bought yet opens the land office's waters")
+		var body: String = p.terrain.water_body(point.x, point.z) if p is MarketBase else farm_water_at(point.x, point.z)
+		if not body.is_empty() and not game.waters_open.has(body):
+			if p is MarketBase:
+				_office_water = body
+				open_land_office(p as MarketBase)
+				if is_instance_valid(_window):
+					_window.show_tab(1)
+			else:
+				open_waters()
+			return
 	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
 	var near: Dictionary = _farm_nearest(p) if farm_here != null and point != Vector3.INF else {}
 	if not near.is_empty() and (hit.is_empty() or float(near.d) <= float(hit.get("d", INF))):
@@ -2213,7 +2226,7 @@ func open_land_office(m: MarketBase) -> void:
 	cam.current = true
 	_office_photo = live.get_texture()
 	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)],
-		["ayu", tr("Waters"), _store_waters]]  # (D619: the waters are bought here too)
+		["ayu", tr("Waters"), func(win: CatalogWindow) -> void: _office_waters(win, m)]]  # (D619; D639: like the land)
 	open_window(w)
 
 
@@ -2246,6 +2259,63 @@ func _market_photo(m: MarketBase, area: Rect2) -> Texture2D:
 
 
 var _office_plots_shown: bool = true  # (D455)
+
+
+## D639 (the owner: "the waters' section like the land's: the parts of the river, lake and sea to buy, not the fish"):
+## the market's picture with each water on it (WaterMap); the chosen one's name, price or level, and Buy beside it.
+var _office_water: String = ""
+
+
+func _office_waters(w: CatalogWindow, m: MarketBase) -> void:
+	if _office_water.is_empty() or game.waters_open.has(_office_water):
+		_office_water = ""
+		for water: String in MarketRules.WATER_ORDER:
+			if not game.waters_open.has(water):
+				_office_water = water
+				break
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 16)
+	var map := WaterMap.new()
+	map.game = game
+	map.terrain = m.terrain
+	map.selected = _office_water
+	map.photo = _office_photo
+	map.photo_rect = LandMap.area()
+	map.custom_minimum_size = LandMap.size_for(370.0)
+	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	map.picked.connect(func(chosen: String) -> void:
+		_office_water = chosen
+		w._refresh = 0.0)
+	row.add_child(map)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 8)
+	side.custom_minimum_size = Vector2(250, 0)
+	row.add_child(side)
+	w.row(row)
+	if _office_water.is_empty():
+		side.add_child(_plain(tr("All the waters are yours."), 12))
+		return
+	var water: String = _office_water
+	var spec: Array = MarketRules.WATERS[water]
+	side.add_child(_plain(tr(String(WATER_NAMES.get(water, water))), 14, Color("ffd27a")))
+	if game.waters_open.has(water):
+		side.add_child(_plain(tr("This water is yours: things may go on it, here and on the farm."), 10))
+		return
+	var before: int = MarketRules.WATER_ORDER.find(water) - 1
+	var after_prev: bool = before < 0 or game.waters_open.has(MarketRules.WATER_ORDER[before])
+	var open_now: bool = game.level >= int(spec[0])
+	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 26.0, Color("ffd27a")))
+	if not open_now:
+		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[0]), 26.0, UiStyle.MUTED))
+	if not after_prev:
+		side.add_child(_plain(tr("Buy %s first.") % tr(String(WATER_NAMES[MarketRules.WATER_ORDER[before]])).to_lower(), 10, UiStyle.MUTED))
+	side.add_child(_plain(tr("Once yours, things may go on it, here and on the farm, and its fish may be caught."), 9,
+		Color(UiPanel.TEXT, 0.7)))
+	var buy_b: Button = UiStyle.button(tr("Buy this water"), 11)
+	buy_b.disabled = not (open_now and after_prev and game.coins >= int(spec[1]))
+	buy_b.pressed.connect(func() -> void: _open_water(water))
+	side.add_child(buy_b)
 
 
 func _office_tab(w: CatalogWindow, m: MarketBase) -> void:

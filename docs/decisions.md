@@ -7506,3 +7506,11 @@ done job's recipe output), a pen's what its animals give (eggs, milk, wool); the
 ## D638 — The staff tabs' By day / By night light the one chosen (14 Dec 2026)
 The owner (Sellers / Farm helpers: By day and By night alike): "it should show which one is chosen". They use the same
 row as Hired's filters (D587/D596): the chosen one lit as a primary button, the window's header state its choice.
+
+## D639 — Buying the waters like the land: on the map, and by clicking them (14 Dec 2026)
+The owner: "clicking the river, the lake or the sea not bought yet should open the land office's waters section; the
+waters section should be like the land's, the parts of the river and the lake to buy, not the fish". The land office's
+Waters tab is a WaterMap (LandMap's market picture with each water painted from the terrain's shapes: yours blue, for
+sale gold, later grey, the chosen one brighter; a click picks one) and, beside it, the chosen water's name, price, level,
+what must be bought before it, and "Buy this water". A click on an unbought water in the market (nothing else under the
+mouse) opens the land office on that water; on the farm, the waters window.

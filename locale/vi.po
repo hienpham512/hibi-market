@@ -663,6 +663,9 @@ msgstr "Toàn bộ đất đã là của bạn."
 msgid "All the waters"
 msgstr "Mọi vùng nước"
 
+msgid "All the waters are yours."
+msgstr "Mọi vùng nước đều là của bạn."
+
 msgid "Allow rushing with coins"
 msgstr "Cho phép tăng tốc bằng xu"
 
@@ -1140,6 +1143,9 @@ msgstr "Mua"
 msgid "Buy %d"
 msgstr "Mua %d"
 
+msgid "Buy %s first."
+msgstr "Hãy mua %s trước."
+
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
 
@@ -1175,6 +1181,9 @@ msgstr "Mua mảnh đất này"
 
 msgid "Buy this land first."
 msgstr "Hãy mua mảnh đất này trước."
+
+msgid "Buy this water"
+msgstr "Mua vùng nước này"
 
 msgid "Buy?"
 msgstr "Mua chứ?"
@@ -4455,6 +4464,9 @@ msgstr "Trên mặt nước"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Thuê người trông ruộng (Nhân viên), họ sẽ xới, gieo và thu hoạch thay bạn."
 
+msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
+msgstr "Khi đã là của bạn, có thể đặt đồ lên, ở đây và ở trang trại, và câu cá ở đó."
+
 msgid "One more from each gathering"
 msgstr "Thêm một mỗi lần thu nhặt"
 
@@ -6440,6 +6452,9 @@ msgstr "Cần dụng cụ dọn dẹp, mua ở cửa hàng của Tama."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
+
+msgid "This water is yours: things may go on it, here and on the farm."
+msgstr "Vùng nước này là của bạn: có thể đặt đồ lên, ở đây và ở trang trại."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Vùng nước này chưa phải của bạn: mua ở văn phòng đất đai"

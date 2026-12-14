@@ -663,6 +663,9 @@ msgstr "Toutes les terres sont à vous."
 msgid "All the waters"
 msgstr "Toutes les eaux"
 
+msgid "All the waters are yours."
+msgstr "Toutes les eaux sont à vous."
+
 msgid "Allow rushing with coins"
 msgstr "Autoriser à accélérer avec des pièces"
 
@@ -1140,6 +1143,9 @@ msgstr "Acheter"
 msgid "Buy %d"
 msgstr "En acheter %d"
 
+msgid "Buy %s first."
+msgstr "Achetez d'abord : %s."
+
 msgid "Buy 2 more field plots"
 msgstr "Acheter 2 parcelles de plus"
 
@@ -1175,6 +1181,9 @@ msgstr "Acheter ce terrain"
 
 msgid "Buy this land first."
 msgstr "Achetez d'abord ce terrain."
+
+msgid "Buy this water"
+msgstr "Acheter cette eau"
 
 msgid "Buy?"
 msgstr "Acheter ?"
@@ -4455,6 +4464,9 @@ msgstr "Sur l'eau"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Engagez un gardien des cultures (Personnel) : il laboure, sème et récolte pour vous."
 
+msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
+msgstr "Une fois à vous, on peut y poser des choses, ici et à la ferme, et y pêcher."
+
 msgid "One more from each gathering"
 msgstr "Un de plus à chaque cueillette"
 
@@ -6440,6 +6452,9 @@ msgstr "Il faut l'outil de défrichage, chez Tama."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Ce thé... ma défunte femme le préparait exactement ainsi."
+
+msgid "This water is yours: things may go on it, here and on the farm."
+msgstr "Cette eau est à vous : on peut y poser des choses, ici et à la ferme."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Cette eau n'est pas encore à vous : achetez-la au bureau foncier"
