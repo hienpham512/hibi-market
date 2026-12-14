@@ -226,8 +226,14 @@ func _show_goals() -> void:
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
+	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over: no empty chapter card)
+		hud.show_goals([])
+		return
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
-	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter):
+	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
+	# once the story has ended (-1 seen) it never plays again)
+	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter) \
+			and not game.story_seen.has(-1):
 		_finish_chapter()
 
 

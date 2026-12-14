@@ -7135,3 +7135,9 @@ shows the farm's helpers or the market's sellers (the Farm / Market buttons), fi
 The owner: "reduce every night seller to its original size; only the ones too small get x2". The night's 2.5x is no
 longer theirs: Chōchin 1x (0.7 m); Kyūsu (0.45 m), the rice tub (0.5 m) and the lantern (0.55 m) would stand smaller
 than it, so 2x (StaffData.size, tools/data/staff_data.py). The night's farm helpers keep 2.5x.
+
+## D586 — The story's ending plays once; the level-up card fits the screen (14 Dec 2026)
+The owner: "why does it keep showing on Continue?" (Kuroda's last lines). After the last chapter's ending the game marks
+the story over (-1 in story_seen), but the check that plays a chapter's ending never looked at it, so every load played
+it again. Now it does, and with the story over the empty chapter card is hidden. "The level card overflows the screen":
+its staff and items scroll in a box that leaves the title and Got it on screen (checked at 1024x576).
