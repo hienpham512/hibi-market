@@ -45,10 +45,25 @@ func _ready() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
-	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.03, 0.08, 0.5)  # (D494: the world quieter behind a window)
+	# (D494: the world quieter behind a window; D634: the top bar, the coins, left bright above it; D643, the owner:
+	# "what is this line? I don't like it" (the dimming's hard edge under the bar): it fades in below the bar instead)
+	var shade := TextureRect.new()
+	var fade := Gradient.new()
+	var dark := Color(0.03, 0.03, 0.08, 0.5)
+	var clear_to: float = (TOP_BAR - 4.0) / 540.0
+	fade.offsets = PackedFloat32Array([0.0, clear_to, clear_to + 0.09, 1.0])
+	fade.colors = PackedColorArray([Color(dark, 0.0), Color(dark, 0.0), dark, dark])
+	var tex := GradientTexture2D.new()
+	tex.gradient = fade
+	tex.fill_from = Vector2(0, 0)
+	tex.fill_to = Vector2(0, 1)
+	tex.width = 4
+	tex.height = 256
+	shade.texture = tex
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.offset_top = TOP_BAR - 6.0  # (D634: the top bar, the coins, left bright above the window)
 	shade.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			close())

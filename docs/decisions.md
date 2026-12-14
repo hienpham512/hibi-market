@@ -7542,3 +7542,8 @@ shows in the chosen language". tools/data/story_voice_script.py writes docs/stor
 in order (42), the speaker's Japanese name, the Japanese line (locale/ja.po), the English, and its file name
 (ch<NN>_<intro|outro>_<NN>). StoryScene plays assets/audio/voice/story/<that>.ogg (.wav, .mp3) when its line shows (the
 one before stops); the words stay in the player's language; a line without a recording just shows.
+
+## D643 — No line under the top bar when a window is open (14 Dec 2026)
+The owner (a hard line across the screen under the top bar): "what is this line? I don't like it". It was the edge of a
+window's dimming, which D634 began below the top bar. The dimming is a vertical gradient now: clear over the top bar,
+fading into the usual dark just below it, so the coins stay bright and there is no edge.
