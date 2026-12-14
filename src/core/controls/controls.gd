@@ -66,7 +66,7 @@ static func apply() -> void:
 					keys.append(k)
 		for key: Variant in keys:
 			var e := InputEventKey.new()
-			e.physical_keycode = int(key) as Key
+			e.keycode = int(key) as Key  # (the key's name: a real press and a simulated one both match it)
 			InputMap.action_add_event(action, e)
 
 

@@ -305,7 +305,7 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()  # (the key is the new shortcut, not a command)
 	if key.keycode != KEY_ESCAPE:
-		Controls.set_key(_listening, key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode)
+		Controls.set_key(_listening, key.keycode if key.keycode != KEY_NONE else key.physical_keycode)
 	_listening = &""
 	_show_keys()
 
