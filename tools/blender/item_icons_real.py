@@ -45,7 +45,29 @@ def _plant_start(seed):
     return random.Random(seed)
 
 
+_REAL_NAMES = set()
+
+
+## D679: which parts shine, per catch (name prefixes, gloss).
+GLOSSY = {"tenagaebi": [(("Shell", "Fan", "Rostrum", "Scale"), 0.7), (("Eye",), 1.0)],
+          "kurumaebi": [(("Shell", "Fan", "Rostrum", "Scale"), 0.7), (("Eye",), 1.0)],
+          "kaeru": [(("Body", "Throat", "Stripe", "Hind", "Arm"), 0.75), (("EyeDome", "Iris", "Pupil"), 1.0)],
+          "sanshouo": [(("Body",), 0.55), (("Eye",), 1.0)], "ika": [(("Mantle", "Head", "Fin", "Arm"), 0.7), (("Eye",), 1.0)],
+          "tanishi": [(("Shell",), 0.3)], "sazae": [(("Shell", "Spine"), 0.25)], "ikechogai": [(("Valve",), 0.45), (("Nacre",), 0.9)],
+          "pearl": [(("Valve",), 0.45), (("Nacre",), 0.9), (("Pearl",), 1.0)], "awabi": [(("Shell",), 0.25), (("Nacre",), 1.0)],
+          "uni": [(("Test", "Spine"), 0.35)], "marimo": [(("Moss",), 0.25)], "kelp_tangle": [(("Kelp",), 0.65)],
+          "ukidama": [(("Glass", "Seal"), 1.0)], "sawagani": [(("Shell", "Palm", "Claw", "Leg", "Arm", "Fixed", "Moving"), 0.5)],
+          "suppon": [(("Carapace",), 0.45), (("Eye",), 1.0)], "ishigame": [(("Carapace",), 0.35), (("Eye",), 1.0)],
+          "umigame": [(("Carapace",), 0.35), (("Eye",), 1.0)], "koban": [(("Coin", "Face", "Rim", "Seal"), 0.8)],
+          "treasure_box": [(("Koban", "Coin", "Pearl"), 0.8)], "tako": [(("Head", "Arm"), 0.6)], "shijimi": [(("Shell",), 0.5)]}
+
+
 def _plant_finish(name, tilt=0.0):
+    REAL_LIGHT[0] = name in _REAL_NAMES
+    for prefixes, g in GLOSSY.get(name, []):
+        for o_, _ in cp.PARTS:
+            if o_.name.startswith(prefixes):
+                o_["gloss"] = g
     height = max((o.location.z + o.dimensions.z / 2) for o, _ in cp.PARTS)
     cp.RADIUS[0] = max(0.08, max(max(abs(o.location.x) + o.dimensions.x / 2, abs(o.location.y) + o.dimensions.y / 2)
                                  for o, _ in cp.PARTS))
@@ -276,6 +298,70 @@ def _densify(o, target=0.006):
 
 
 DENSIFY = [True]  # (off for the crops' own plants: their leaves are fine already)
+## D679: the icon camera's direction (icon_capture.gd: 24° round, 30° up; glTF's Y-up turned back to Blender's Z-up).
+ICON_VIEW = Vector((math.sin(math.radians(24)) * math.cos(math.radians(30)), -math.cos(math.radians(24)) * math.cos(math.radians(30)),
+                    math.sin(math.radians(30)))).normalized()
+REAL_LIGHT = [False]
+
+
+def _real_light(o):
+    """D679 (the owner: "it still looks AI-made: more detail, look like the real one"): light as a photo has it, baked
+    into the colours: ambient occlusion traced from every vertex (each darkened by how much of the sky it really sees:
+    between legs, under a shell, in a seam), and cavity (creases darker, ridges and edges a little lighter, worn)."""
+    from mathutils.bvhtree import BVHTree
+    import bmesh as _bm
+    me = o.data
+    bm = _bm.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bm.normal_update()
+    tree = BVHTree.FromBMesh(bm)
+    mw = o.matrix_world
+    nv = len(bm.verts)
+    rays = 14 if nv < 60000 else (8 if nv < 160000 else 4)
+    rnd = random.Random(7)
+    dirs = []
+    for i in range(rays):  # (cosine-weighted directions round the up axis, turned to each normal below)
+        u, v = (i + 0.5) / rays, rnd.random()
+        r_, th = math.sqrt(u), v * math.tau
+        dirs.append(Vector((r_ * math.cos(th), r_ * math.sin(th), math.sqrt(max(0.0, 1.0 - u)))))
+    size = max(o.dimensions) or 0.2
+    reach = size * 0.35
+    ao = [1.0] * nv
+    cav = [0.0] * nv
+    for v in bm.verts:
+        n = v.normal
+        if n.length < 0.5:
+            continue
+        t1 = n.orthogonal().normalized()
+        t2 = n.cross(t1)
+        hit = 0
+        for d in dirs:
+            w = t1 * d.x + t2 * d.y + n * d.z
+            if tree.ray_cast(v.co + n * size * 0.002, w, reach)[0] is not None:
+                hit += 1
+        ao[v.index] = 1.0 - hit / rays
+        if v.link_edges:  # (cavity: how far the neighbours sit above or below the surface here)
+            avg = Vector((0.0, 0.0, 0.0))
+            ln = 0.0
+            for e in v.link_edges:
+                ov = e.other_vert(v)
+                avg += ov.co
+                ln += e.calc_length()
+            avg /= len(v.link_edges)
+            ln /= len(v.link_edges)
+            cav[v.index] = max(-1.0, min(1.0, (avg - v.co).dot(n) / max(1e-6, ln) * 3.0))
+    attr = me.color_attributes.get("Col")
+    if attr is None:
+        bm.free()
+        return
+    for li, loop in enumerate(me.loops):
+        vi = loop.vertex_index
+        c = Vector(attr.data[li].color_srgb[0:3])
+        k = (0.45 + 0.55 * ao[vi] ** 1.4) * (1.0 - 0.22 * max(0.0, cav[vi])) * (1.0 + 0.08 * max(0.0, -cav[vi]))
+        c = c * k
+        attr.data[li].color_srgb = (min(1.0, c.x), min(1.0, c.y), min(1.0, c.z), 1.0)
+    bm.free()
 
 
 def dfinish(height):
@@ -317,10 +403,17 @@ def dfinish(height):
                 t = max(0.0, min(1.0, (p - fr).length / max(0.01, float(o["gradient_len"]))))
                 c = base.lerp(Vector(cp.TIP_YELLOW), t ** 1.5 * float(o.get("tip_mix", 0.45)))
             c = _pattern(Vector(c), p if kw.get("world") else (o.matrix_world @ pl), kw, n) * light
+            gloss = float(o.get("gloss", 0.0))
+            if gloss > 0.0:  # (D679: wet skin, shell, glass: a sharp highlight toward the icon's camera, a softer sheen)
+                hv = (sun_dir + ICON_VIEW).normalized()
+                nh = max(0.0, n.dot(hv))
+                c = c + Vector((1.0, 1.0, 1.0)) * gloss * (0.55 * nh ** 60 + 0.12 * nh ** 8)
             attr.data[li].color_srgb = (min(1.0, max(0.0, c.x)), min(1.0, max(0.0, c.y)), min(1.0, max(0.0, c.z)), 1.0)
         me.color_attributes.active_color = attr
     bpy.ops.object.join()
     bpy.context.view_layer.objects.active.name = "Item"
+    if REAL_LIGHT[0]:
+        _real_light(bpy.context.view_layer.objects.active)
 
 
 def rice():
@@ -3056,6 +3149,7 @@ def fish2(kind, x0=0.0, zc=0.07, extra=None, name="Fish"):
                                                      "gill", "scale_dark", "mark", "spots", "char", "lat")}
     kw.update(x0=x0, zc=zc)
     pat(P(body, sp["mid"]), "fish", **kw)
+    body["gloss"] = 0.55  # (D679: a fish fresh from the water shines)
     X = lambda t: x0 + (t - 0.5) * L
     top_at = lambda t: _ring_point(sp, t, math.pi / 2, x0, zc)
     bot_at = lambda t: _ring_point(sp, t, -math.pi / 2, x0, zc)
@@ -5960,6 +6054,12 @@ def koban2():
 
 
 ALL.update({"sawagani": sawagani2, "suppon": suppon2, "ishigame": ishigame2, "umigame": umigame2, "koban": koban2})
+def _gloss_parts(prefixes, g):
+    for o_, _ in cp.PARTS:
+        if o_.name.startswith(prefixes):
+            o_["gloss"] = g
+
+
 NEW_CATCHES = _NEW_FISH + ["sawagani", "tenagaebi", "kurumaebi", "kaeru", "suppon", "ishigame", "umigame", "sanshouo", "tanishi",
                            "sazae", "ikechogai", "awabi", "marimo", "ika", "uni", "zori", "driftwood", "broken_kasa", "koban",
                            "old_geta", "lost_kanzashi", "broken_lantern", "pearl", "kelp_tangle", "ukidama", "old_anchor",
@@ -5981,7 +6081,7 @@ def _mesh_obj(name, verts, faces, c, smooth=True):
     return P(o, c)
 
 
-def tube(name, pts, prof, c, ring=20, steps=None, shape=None, caps=True):
+def tube(name, pts, prof, c, ring=20, steps=None, shape=None, caps=True, rough=0.0, gloss=0.0):
     """A smooth body lofted along a path (a list of points, smoothed): `prof(t)` gives its half width and half height at
     t (0 the start .. 1 the end); `shape(t, a)` may push the surface in or out (segments, wrinkles, ridges). The section
     keeps its width level (its height up): a body lying on the ground."""
@@ -6008,6 +6108,9 @@ def tube(name, pts, prof, c, ring=20, steps=None, shape=None, caps=True):
         for j in range(ring):
             a = j / ring * math.tau
             k_ = 1.0 + (shape(t, a) if shape else 0.0)
+            if rough:  # (D679: skin is never perfectly smooth: fine bumps of two sizes)
+                q = Vector((t * 37.0, math.cos(a) * 3.1, math.sin(a) * 3.1))
+                k_ += rough * (noise.noise(q * 4.0) * 0.6 + noise.noise(q * 13.0) * 0.4)
             verts.append(p_ + side * math.cos(a) * w * k_ + up * math.sin(a) * h * k_)
     for i in range(n):  # (D678: wound so the faces look outward)
         for j in range(ring):
@@ -6020,7 +6123,10 @@ def tube(name, pts, prof, c, ring=20, steps=None, shape=None, caps=True):
             for j in range(ring):
                 a_, b_ = i * ring + j, i * ring + (j + 1) % ring
                 faces.append([a_, b_, ctr] if end == 0 else [b_, a_, ctr])
-    return _mesh_obj(name, verts, faces, c)
+    o = _mesh_obj(name, verts, faces, c)
+    if gloss:
+        o["gloss"] = gloss
+    return o
 
 
 def spiral_shell(name, c, turns=4.5, r0=0.006, grow=0.11, drop=0.9, tube_k=0.55, loc=(0, 0, 0), knobs=0.0, seed=0, res=26):
@@ -6107,7 +6213,7 @@ def _prawn3(name, base, band, seed, L=0.3, clawed=False):
             return 0.0
         u = (t - 0.38) / 0.62 * 6.0
         return 0.07 * (u - math.floor(u)) ** 2
-    body = tube("Shell", path, prof, base, ring=28, steps=120, shape=seg)
+    body = tube("Shell", path, prof, base, ring=28, steps=120, shape=seg, rough=0.012)
     _vg(body, pale, base, 0.02, 0.1)
     if band:
         pat(body, "chitin", f=600.0, bands=[[x_, 0.008, *band] for x_ in (0.02, 0.06, 0.1, 0.14)], cx=0.0, w=0.02, z0=0.04, h=0.05)
@@ -6177,7 +6283,7 @@ def kaeru3():
     def prof(t):
         w = 0.042 * math.sin(math.pi * min(1.0, 0.12 + t * 0.92)) ** 0.6
         return w, w * 0.82
-    body = tube("Body", path, prof, g, ring=32, steps=60)
+    body = tube("Body", path, prof, g, ring=40, steps=90, rough=0.02)
     _vg(body, belly, g, 0.02, 0.05)
     pat(body, "speckle", f=380.0, dark=tuple(Vector(g) * 0.75))
     for side in (-1, 1):
@@ -6238,7 +6344,7 @@ def sanshouo3():
         side = abs(math.cos(a))
         return 0.08 * side ** 3 * (0.5 + 0.5 * math.sin(t * 90.0)) * (1.0 if 0.18 < t < 0.62 else 0.0) \
             + 0.03 * noise.noise(Vector((t * 40, a * 3, 0.5)))
-    body = tube("Body", path, prof, skin, ring=36, steps=140, shape=folds)
+    body = tube("Body", path, prof, skin, ring=44, steps=180, shape=folds, rough=0.06)
     pat(body, "speckle", f=140.0, dark=blot)
     for side in (-1, 1):
         pat(ball(f"Eye{side}", 0.004, (0.2, side * 0.03, 0.032), rgb(20, 18, 14)), "none")
@@ -6402,7 +6508,7 @@ def ika3():
     def prof(t):
         w = 0.032 * (1.0 - t ** 1.6 * 0.85)
         return w, w * 0.95
-    mantle = tube("Mantle", path, prof, skin, ring=32, steps=90)
+    mantle = tube("Mantle", path, prof, skin, ring=36, steps=110, rough=0.008)
     pat(mantle, "speckle", f=260.0, dark=(0.62, 0.34, 0.3))
     for side in (-1, 1):
         fin = ball(f"Fin{side}", 0.045, (-0.18, side * 0.03, 0.03), skin, sc=(1.0, 0.75, 0.08))
@@ -6460,7 +6566,7 @@ def driftwood3():
     c = rgb(178, 170, 154)
     path = [(-0.22, -0.01, 0.024), (-0.1, 0.012, 0.03), (0.02, -0.006, 0.032), (0.14, 0.01, 0.028), (0.22, 0.0, 0.022)]
     grain = lambda t, a: 0.06 * math.sin(a * 9.0 + t * 6.0) ** 2 + 0.05 * noise.noise(Vector((t * 30.0, a, 0.3)))
-    w = tube("Wood", path, lambda t: (0.026 * (1.0 - 0.3 * t), 0.024 * (1.0 - 0.3 * t)), c, ring=28, steps=110, shape=grain)
+    w = tube("Wood", path, lambda t: (0.026 * (1.0 - 0.3 * t), 0.024 * (1.0 - 0.3 * t)), c, ring=36, steps=160, shape=grain, rough=0.03)
     _vg(w, (0.5, 0.48, 0.44), c, 0.0, 0.05)
     pat(w, "grain", axis="x")
     b = tube("Branch", [(0.04, -0.004, 0.034), (0.08, 0.04, 0.05), (0.1, 0.07, 0.054)], lambda t: (0.012 * (1 - 0.4 * t), 0.011 * (1 - 0.4 * t)),
@@ -6694,7 +6800,7 @@ def _turtle3(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
         seam = min(u - math.floor(u), 1 - (u - math.floor(u)), v - math.floor(v), 1 - (v - math.floor(v)))
         top = max(0.0, math.sin(a))  # (the scutes on the top only; the marginal plates round the edge)
         return -0.07 * max(0.0, 1.0 - seam * 10.0) * (0.3 + 0.7 * top) + 0.025 * math.sin(u * math.pi * 2) ** 2 * top
-    shell = tube("Carapace", path, prof, shell_c, ring=60, steps=150, shape=plates)
+    shell = tube("Carapace", path, prof, shell_c, ring=64, steps=170, shape=plates, rough=0.012)
     _vg(shell, seams, shell_c, 0.0, size * 0.85)
     pat(shell, "ridges" if not soft else "speckle", f=380.0, hinge=(0, 0, size * 0.9), dark=seams)
     plastron = ball("Plastron", size * 0.9, (0, 0, size * 0.22), tuple(Vector(shell_c).lerp(Vector((0.9, 0.82, 0.6)), 0.5)), sc=(1.15, 0.85, 0.18))
@@ -6702,7 +6808,7 @@ def _turtle3(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
     skin_dark = tuple(Vector(skin_c) * 0.65)
     neck = tube("Neck", [(size * 0.8, 0, size * 0.28), (size * 1.15, 0, size * 0.36), (size * 1.3, 0, size * 0.4)],
                 lambda t: (size * 0.14 * (1 - 0.2 * t), size * 0.12 * (1 - 0.2 * t)), skin_c, ring=20, steps=30,
-                shape=lambda t, a: 0.06 * math.sin(t * 40.0) ** 2)
+                shape=lambda t, a: 0.06 * math.sin(t * 40.0) ** 2, rough=0.05)
     pat(neck, "speckle", f=260.0, dark=skin_dark)
     head = tube("HeadSkin", [(size * 1.25, 0, size * 0.4), (size * 1.42, 0, size * 0.43), (size * 1.58, 0, size * 0.41)],
                 lambda t: (size * 0.13 * (1.0 - 0.55 * t ** 2), size * 0.11 * (1.0 - 0.5 * t ** 2)), skin_c, ring=24, steps=30)
@@ -6725,7 +6831,7 @@ def _turtle3(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
                 leg = tube(f"Leg{side}{front}", [tuple(hip), tuple(hip + Vector((front * size * 0.1, side * size * 0.22, -size * 0.12))),
                                                  tuple(hip + Vector((front * size * 0.18, side * size * 0.3, -size * 0.24)))],
                            lambda t: (size * 0.1 * (1 - 0.2 * t), size * 0.09 * (1 - 0.2 * t)), skin_c, ring=16, steps=30,
-                           shape=lambda t, a: 0.08 * math.sin(t * 30.0 + a * 4) ** 2)
+                           shape=lambda t, a: 0.08 * math.sin(t * 30.0 + a * 4) ** 2, rough=0.06)
                 pat(leg, "speckle", f=300.0, dark=skin_dark)
                 for c_ in range(4):
                     foot = hip + Vector((front * size * 0.18, side * size * 0.3, -size * 0.24))
@@ -6754,6 +6860,8 @@ ALL.update({"tenagaebi": tenagaebi3, "kurumaebi": kurumaebi3, "kaeru": kaeru3, "
             "broken_lantern": broken_lantern3, "kelp_tangle": kelp_tangle3, "ukidama": ukidama3, "old_anchor": old_anchor3,
             "treasure_box": treasure_box3, "suppon": suppon3, "ishigame": ishigame3, "umigame": umigame3})
 
+
+_REAL_NAMES.update(NEW_CATCHES + ["ayu", "carp", "tai", "tako", "shijimi", "nori"])  # (D679: every catch lit as a photo is)
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

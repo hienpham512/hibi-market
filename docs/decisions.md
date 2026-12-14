@@ -7822,3 +7822,11 @@ the squid (mantle, fins, eyes, arms with suckers, clubbed tentacles), the turtle
 plastron, scaly neck and legs or flippers, claws), and the junk: a braided straw sandal, silver driftwood, the torn wagasa,
 the worn geta, the caved-in chochin, the kombu tangle, the netted glass float, the grapnel anchor with rust and barnacles,
 the treasure chest. (A face-winding mistake in the first try showed their insides; fixed before these renders.)
+
+## D679 — The catches lit and finished as a photo would show them (14 Dec 2026)
+The owner: "it still looks AI-generated: more detail, shapes like the real ones". The paint step now finishes every catch
+(the 55 new and the six old: ayu, carp, sea bream, octopus, clams, nori) with: ambient occlusion traced from every vertex
+(14 rays: dark between legs, under shells, in seams), cavity (creases darker, ridges and edges lighter), a wet gloss
+toward the icon camera on skin, shell, nacre, pearl and glass (GLOSSY per catch; every fish body), and fine skin
+roughness on the bodies (warts on the salamander, scaly legs on the turtles, grain on the frog and prawns, the
+driftwood's worn grain). item_icons_real.py: _real_light, ICON_VIEW, GLOSSY, tube(rough, gloss).
