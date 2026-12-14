@@ -7547,3 +7547,7 @@ one before stops); the words stay in the player's language; a line without a rec
 The owner (a hard line across the screen under the top bar): "what is this line? I don't like it". It was the edge of a
 window's dimming, which D634 began below the top bar. The dimming is a vertical gradient now: clear over the top bar,
 fading into the usual dark just below it, so the coins stay bright and there is no edge.
+
+## D644 — Chapter 7's stall task: level 2 (14 Dec 2026)
+The owner (Upgrade the vegetable stall to its top level, 3/4): "upgrading to level 2 is enough". c7_upgrade is now
+"Upgrade the vegetable stall to level 2" (stall_level, target 2).

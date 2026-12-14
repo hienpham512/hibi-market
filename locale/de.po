@@ -6804,8 +6804,8 @@ msgstr "5-mal ausbauen"
 msgid "Upgrade it fully first"
 msgstr "Erst voll ausbauen"
 
-msgid "Upgrade the vegetable stall to its top level"
-msgstr "Den Gemüsestand auf die höchste Stufe ausbauen"
+msgid "Upgrade the vegetable stall to level 2"
+msgstr "Den Gemüsestand auf Stufe 2 ausbauen"
 
 msgid "Upgrade to level %d"
 msgstr "Auf Stufe %d verbessern"

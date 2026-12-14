@@ -82,7 +82,7 @@ CHAPTERS = [
         ("c7_attractions", "Build 3 attractions in all", "build_attraction", 3, 200, 8, 25, False),
         ("c7_residents", "Have 8 residents", "residents", 8, 200, 8, 25, True),
         # D583 (the owner): one stall raised all the way, not five upgrades of anything; the atmosphere goals removed
-        ("c7_upgrade", "Upgrade the vegetable stall to its top level", "stall_level", 4, 200, 8, 25, True),
+        ("c7_upgrade", "Upgrade the vegetable stall to level 2", "stall_level", 2, 200, 8, 25, True),  # (D644: level 2 is enough)
         ("c7_trees", "Plant 3 trees at the farm", "plant_tree", 3, 150, 5, 20, False),  # (D606)
     ], ["c13_akane|Did you hear? The temple bell rang by itself last night. The spirits are pleased."]),
     # D606 (the owner: "from chapter 7 to 8 is too short for level 5 to 8: more chapters: animal pens, more plots, day

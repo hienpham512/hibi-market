@@ -6804,8 +6804,8 @@ msgstr "5回改築する"
 msgid "Upgrade it fully first"
 msgstr "先に最大まで強化して"
 
-msgid "Upgrade the vegetable stall to its top level"
-msgstr "八百屋を最大レベルまで上げる"
+msgid "Upgrade the vegetable stall to level 2"
+msgstr "八百屋をレベル2に上げる"
 
 msgid "Upgrade to level %d"
 msgstr "レベル%dに強化"

@@ -6804,8 +6804,8 @@ msgstr "Améliorer 5 fois"
 msgid "Upgrade it fully first"
 msgstr "Améliorez-le d'abord à fond"
 
-msgid "Upgrade the vegetable stall to its top level"
-msgstr "Amener l'étal de légumes au niveau maximum"
+msgid "Upgrade the vegetable stall to level 2"
+msgstr "Améliorer l'étal de légumes au niveau 2"
 
 msgid "Upgrade to level %d"
 msgstr "Améliorer au niveau %d"

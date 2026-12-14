@@ -6804,8 +6804,8 @@ msgstr "Nâng cấp 5 lần"
 msgid "Upgrade it fully first"
 msgstr "Nâng cấp tối đa trước"
 
-msgid "Upgrade the vegetable stall to its top level"
-msgstr "Nâng sạp rau lên cấp cao nhất"
+msgid "Upgrade the vegetable stall to level 2"
+msgstr "Nâng sạp rau lên cấp 2"
 
 msgid "Upgrade to level %d"
 msgstr "Nâng lên cấp %d"
