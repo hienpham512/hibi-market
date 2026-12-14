@@ -7858,3 +7858,11 @@ done still opens the pack.
 
 ## D684 — The hearts-full gift notice shows who gave it (14 Dec 2026)
 The owner: "this notification should show the avatar too". Their face first, then the gift's picture (as D598's).
+
+## D685 — The name banner is a real signboard on the roof, readable from both sides (14 Dec 2026)
+The owner ("not the game's text UI: the banner is art, and both of its sides readable"): NameBanner is now a kanban built
+in the world: two wooden boards in dark lacquer frames leaning together like a tent (so each face tips up toward the
+high camera from its side), a tiled ridge cap, feet on the roof; each face carries the building's picture and its short
+name in ink (translated by its Label3D). Squared to the map whatever the building's turn, so from each of the camera's
+four corners one face is read at an angle; never wider than the building. At night two paper lanterns at its ends glow
+and the boards are lit warm. Seen on the land office (docs/screenshots/banners/j3_office_building.jpg).
