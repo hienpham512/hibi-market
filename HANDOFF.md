@@ -1,5 +1,24 @@
 # HANDOFF — start here
 
+## Latest — 14 Dec, night (D578-D674, branch `feature/build-polish`, not merged or pushed)
+**Not run since the afternoon:** the tests and smoke play (the owner was playing all evening: no Godot or Blender runs
+while they play). Every change passed the headless LSP check (0 errors, 0 warnings); shaders (D669, D672) aren't
+covered by it. **Waiting for the owner to stop playing:** (1) the full tests: expect a few old fishing tests to need
+updating (catches now rolled by rarity, D662; the cast and strike, D665); (2) render the 55 new catches' pictures:
+`tools/capture_icons.sh` with the names in item_icons_real.py's NEW_CATCHES (D674), then look at them.
+Done today, by area:
+- Water: bought in parts like land at the market and on the farm, maps with parts, zoom and pan, the part clicked
+  opened close up, fishing helpers at the parts (D640-D654). Old Tetsu at each market part: hired, levelled, night
+  fishing (D656, D659). Rods at Iwao's and Tama's (D651, D655).
+- Fishing like Hibi Town: 61 catches with rarity, kind and shadow (D662), shadow, nibbles, bite, strike, catch card with
+  a celebration, the Fish Book by water (D665); models for the new catches (D674).
+- End game: the orders of the day after the last chapter (six challenges, a reward pack), with what the town still
+  lacks (D671, D673).
+- Also: chapter voices script and playback (D642), skill tree in a Japanese style (D670), order reasons (D667), seller
+  list switch (D668), ready notices by staff shift (D653), objects' own snow and none on umbrellas (D669, D672).
+**Open for the owner:** the day orders' sales targets (about 30 + 6 a level for one kind of goods; the owner's example
+was 1000); Hiro's name (浩 vs ヒロ in his line) for the voices.
+
 ## Latest — 13 Dec, night (D500-D517, branch `feature/loading-screen`, not merged or pushed)
 437 tests pass; smoke play clean. The synced test copy now has its own data folder ("HIBI Market Test", D508): test
 games never touch the owner's saves or cache. Done since D499:
