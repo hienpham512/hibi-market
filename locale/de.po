@@ -504,8 +504,8 @@ msgstr "Ein Schaf"
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Eine später gelernte Fähigkeit braucht sie noch: nimm zuerst jene zurück."
 
-msgid "A skill point: learn a skill in Your town (Skills)"
-msgstr "Ein Fertigkeitspunkt: lerne eine Fertigkeit in Deine Stadt (Fertigkeiten)"
+msgid "A skill point to spend!"
+msgstr "Ein Fertigkeitspunkt zum Ausgeben!"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Eine Steinlaterne, die die Theke erhellt und die Nachtkunden empfängt."
@@ -1881,8 +1881,8 @@ msgstr "Jeder Verkauf dauert hier %s s (Stufe %d). Ein Ausbau oder ein Verkäufe
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "Jedes Werkzeug nutzt sich nach seinen Einsätzen ab; das nächste aus deinem Vorrat übernimmt."
 
-msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "Jede Stadtstufe öffnet neue Pflanzen, Rezepte, Gebäude und Dekorationen.\nDie Stufenkarte zeigt, was neu ist: Such es in den Läden und im Baumodus."
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "Jede Stadtstufe öffnet neue Feldfrüchte, Rezepte, Gebäude und Dekorationen.\nJede Stufe gibt auch einen Fertigkeitspunkt: drücke K (oder Deine Stadt, Fertigkeiten) und lerne eine.\nDie Stufenkarte zeigt das Neue: such es in den Läden und im Baumodus."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Jedes Gewässer lässt den Fischteich seine Fische züchten: der See Karpfen und Shijimi-Muscheln, das Meer Nori und Meerbrasse. Der Fluss öffnet auch die Stege des Markts und den Laternenboot-Stand, das Meer das Land am Hafen."
@@ -3444,6 +3444,9 @@ msgstr "Später (Esc)"
 msgid "Leads to: %s"
 msgstr "Führt zu: %s"
 
+msgid "Learn a skill in the skill tree: each one makes your farm or market better."
+msgstr "Lerne eine Fertigkeit im Fertigkeitenbaum: jede macht deinen Hof oder Markt besser."
+
 msgid "Learn a skill linked above it first."
 msgstr "Lerne zuerst eine darüber verbundene Fähigkeit."
 
@@ -4379,6 +4382,9 @@ msgstr "Öffne den Fluss (dann den See und das Meer) für Münzen, sobald deine 
 
 msgid "Open the skill tree"
 msgstr "Fertigkeitsbaum öffnen"
+
+msgid "Open the skill tree (K)"
+msgstr "Fertigkeitenbaum öffnen (K)"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Öffne erst dieses Gewässer (Tamas Hofladen, Gewässer)."

@@ -104,8 +104,8 @@ func _level_card(lv: int) -> void:
 	var card := LevelUpCard.new()
 	card.level = lv
 	card.unlocked = unlocks_at(lv)
-	if lv >= 2:  # (polish-03 #24: a skill point to spend, in Your town → Skills)
-		card.unlocked.push_front(["star", tr("A skill point: learn a skill in Your town (Skills)")])
+	card.skill_point = lv >= 2  # (polish-03 #24; D608: its own part of the card, with the way to the tree)
+	card.skills_pressed.connect(func() -> void: Later.after(self, 0.2).connect(open_skill_tree))
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		var seller: bool = card.staff.any(func(x: Array) -> bool: return x.size() > 3 and int(x[3]) == StaffData.Role.SELLER)

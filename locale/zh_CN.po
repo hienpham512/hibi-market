@@ -504,8 +504,8 @@ msgstr "一只绵羊"
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "之后学的技能还需要它：请先退回那个。"
 
-msgid "A skill point: learn a skill in Your town (Skills)"
-msgstr "技能点：在你的城镇（技能）中学习"
+msgid "A skill point to spend!"
+msgstr "有技能点可以用啦！"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "照亮柜台、迎接夜间客人的石灯笼。"
@@ -1881,8 +1881,8 @@ msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用�
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "工具用够次数就会坏，接着换用你的下一把。"
 
-msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "每个小镇等级都会开放新的作物、配方、建筑和装饰。\n等级卡片会显示新内容：去商店和建造模式里找找看。"
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "小镇每升一级，都会开启新的作物、配方、建筑和装饰。\n每升一级还会得到一个技能点：按K（或“你的小镇”→“技能”）学习技能。\n等级卡片会显示新内容：去商店和建造模式里找找。"
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼和蚬，海里有海苔和鲷鱼。河流还会开放市场的码头和灯笼船摊，大海会开放港口的土地。"
@@ -3444,6 +3444,9 @@ msgstr "稍后（Esc）"
 msgid "Leads to: %s"
 msgstr "通往：%s"
 
+msgid "Learn a skill in the skill tree: each one makes your farm or market better."
+msgstr "在技能树里学一个技能：每个都会让农场或集市更好。"
+
 msgid "Learn a skill linked above it first."
 msgstr "先学会连在上面的技能。"
 
@@ -4379,6 +4382,9 @@ msgstr "等级够了，就花钱开放河流（之后是湖和海）。"
 
 msgid "Open the skill tree"
 msgstr "打开技能树"
+
+msgid "Open the skill tree (K)"
+msgstr "打开技能树（K）"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"

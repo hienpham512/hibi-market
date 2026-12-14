@@ -408,6 +408,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_to(&"forest")
 		KEY_M:  # (the list of places: the owner, 12 Dec)
 			open_world_map()
+		KEY_K:  # (D608, the owner: "a shortcut key for the skill tree")
+			if play != null and title == null:
+				play.open_skill_tree()
 		KEY_ESCAPE:
 			_open_menu()
 

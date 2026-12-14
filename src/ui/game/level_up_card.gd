@@ -7,6 +7,10 @@ extends CanvasLayer
 signal closed
 ## D583: "Hire one now" pressed (the game opens the staff window to hire).
 signal hire_pressed
+## D608: "Open the skill tree" pressed.
+signal skills_pressed
+## D608 (the owner: "on the first level up, tell the player to fill the skill tree"): a skill point came with it.
+var skill_point: bool = false
 
 var level: int = 1
 var unlocked: Array = []  # [icon id, name]
@@ -58,6 +62,25 @@ func _ready() -> void:
 	var title: Label = UiStyle.title(tr("Town level %d!") % level, 20)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
+	if skill_point:  # (D608: the skill point first, with the way to the tree)
+		var sp: Label = UiStyle.title(tr("A skill point to spend!"), 14)
+		sp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(sp)
+		var why: Label = UiStyle.label(tr("Learn a skill in the skill tree: each one makes your farm or market better."), 10, UiStyle.MUTED)
+		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		why.custom_minimum_size = Vector2(420, 0)
+		col.add_child(why)
+		var tree_b: Button = UiStyle.button(tr("Open the skill tree (K)"), 12)
+		UiStyle.kind(tree_b, &"primary")
+		tree_b.name = "SkillTree"
+		tree_b.custom_minimum_size = Vector2(220, 34)
+		tree_b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		tree_b.pressed.connect(func() -> void:
+			skills_pressed.emit()
+			_close())
+		col.add_child(tree_b)
+		col.add_child(HSeparator.new())
 	# D586 (the owner: "the level card overflows the screen"): the staff and the items in a box that scrolls when they
 	# are more than the screen holds; the title and Got it always on screen
 	var outer: VBoxContainer = col

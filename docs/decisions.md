@@ -7303,3 +7303,9 @@ what each one is (bigger cards then) and the picker a face by its title. Every j
 fields, animals, orchard, factories, orders, fishing, gathering…); a stall, store or restaurant says what it sells,
 that the seller restocks and serves, and whether it has no seller yet; the favourite job has a star. The "joins!" card is
 now that picker (face, the jobs as cards, the empty places first, ✕ for later).
+
+## D608 — The skill point on the level card, and K for the skill tree (14 Dec 2026)
+The owner: "on the first level up, tell the player to fill the skill tree; add a shortcut key for the skill tree". The
+level card's skill point is no longer a small item among the unlocks: at the top, "A skill point to spend!", what
+skills do, and "Open the skill tree (K)". K opens the skill tree anywhere in play (Places' keys); the first-level
+guide says so too.

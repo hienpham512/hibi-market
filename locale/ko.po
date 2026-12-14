@@ -504,8 +504,8 @@ msgstr "양 한 마리"
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "나중에 배운 스킬이 아직 이것을 필요로 해요: 그것부터 되돌리세요."
 
-msgid "A skill point: learn a skill in Your town (Skills)"
-msgstr "스킬 포인트: 내 마을(스킬)에서 배우세요"
+msgid "A skill point to spend!"
+msgstr "쓸 수 있는 스킬 포인트!"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "가게 앞을 밝히고 밤 손님을 맞는 석등."
@@ -1881,8 +1881,8 @@ msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 �
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "도구는 정해진 횟수를 쓰면 닳고, 가진 다음 것이 이어받아요."
 
-msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "마을 레벨마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨 카드에 새로운 것이 나와요. 상점과 건설 모드에서 찾아보세요."
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "마을 레벨이 오를 때마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨마다 스킬 포인트도 받아요: K(또는 내 마을 → 스킬)를 눌러 스킬을 배우세요.\n레벨 카드에 새로운 것이 보여요: 상점과 건설 모드에서 찾아보세요."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있어요. 호수는 잉어와 재첩, 바다는 김과 도미. 강은 시장의 부두와 등롱 배 노점도, 바다는 항구의 땅도 열어요."
@@ -3444,6 +3444,9 @@ msgstr "나중에 (Esc)"
 msgid "Leads to: %s"
 msgstr "이어지는 곳: %s"
 
+msgid "Learn a skill in the skill tree: each one makes your farm or market better."
+msgstr "스킬 트리에서 스킬을 배우세요: 하나하나가 농장이나 시장을 좋게 해요."
+
 msgid "Learn a skill linked above it first."
 msgstr "먼저 위에 이어진 스킬을 배우세요."
 
@@ -4379,6 +4382,9 @@ msgstr "레벨이 되면 돈으로 강을 열어요(그다음 호수, 바다)."
 
 msgid "Open the skill tree"
 msgstr "스킬 트리 열기"
+
+msgid "Open the skill tree (K)"
+msgstr "스킬 트리 열기(K)"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."

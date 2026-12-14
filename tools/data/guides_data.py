@@ -99,6 +99,7 @@ GUIDES = {
     ]),
     "first_level": ("star", "A new level", [
         "Each town level opens new crops, recipes, buildings and decorations.",
+        "Each level also gives a skill point: press K (or Your town, Skills) and learn a skill.",  # (D608)
         "The level card shows what is new: look for them in the stores and in build mode.",
     ]),
     "night": ("kitsunebi", "Night at the market", [
