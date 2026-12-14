@@ -1293,9 +1293,6 @@ msgstr "Filon d'argile"
 msgid "Clear"
 msgstr "Dégagé"
 
-msgid "Clear (tool)"
-msgstr "Dégager (outil)"
-
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
 
@@ -1697,9 +1694,6 @@ msgstr "Commande livrée"
 
 msgid "Delivery"
 msgstr "Livraison"
-
-msgid "Destroy"
-msgstr "Détruire"
 
 msgid "Details"
 msgstr "Détails"
@@ -3660,9 +3654,6 @@ msgstr "Les nuits de brume de montagne"
 msgid "Mountain rocks"
 msgstr "Rochers de montagne"
 
-msgid "Move"
-msgstr "Déplacer"
-
 msgid "Move it where you like and click to place it."
 msgstr "Déplacez-la où vous voulez et cliquez pour la placer."
 
@@ -4140,8 +4131,14 @@ msgstr "Oracle omikuji"
 msgid "On"
 msgstr "Activé"
 
+msgid "On or under the water"
+msgstr "Sur ou sous l'eau"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "La nuit de la pleine lune, il vous lit le poème. Il parle de vos lanternes sur l'eau."
+
+msgid "On the water"
+msgstr "Sur l'eau"
 
 msgid "One more from each gathering"
 msgstr "Un de plus à chaque cueillette"
@@ -4547,9 +4544,6 @@ msgstr "Carotte violette"
 
 msgid "Put 5 goods in a stall"
 msgstr "Mettre 5 produits dans un étal"
-
-msgid "Put back"
-msgstr "Ranger"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Mettez des produits sur l'étal : les clients font la queue et achètent un par un.\nLa barre au-dessus du stand montre la vente en cours. Une longue file fait partir des gens : améliorez le stand ou ouvrez-en un autre."
@@ -4962,9 +4956,6 @@ msgstr "Vendre"
 msgid "Sell %d goods at the market"
 msgstr "Vendre %d produits au marché"
 
-msgid "Sell (50%)"
-msgstr "Vendre (50 %)"
-
 msgid "Sell 1 · %d銭"
 msgstr "Vendre 1 · %d銭"
 
@@ -5162,6 +5153,9 @@ msgstr "Chante en binant"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Soixante succès sur sept pages, chacun avec sa progression.\nChacun obtenu rapporte de l'expérience et des kokorozuke."
+
+msgid "Size"
+msgstr "Taille"
 
 msgid "Skill points"
 msgstr "Points de compétence"
@@ -6239,6 +6233,9 @@ msgstr "Umeshu"
 
 msgid "Uncommon"
 msgstr "Peu commun"
+
+msgid "Under the water"
+msgstr "Sous l'eau"
 
 msgid "Undo"
 msgstr "Annuler l'action"

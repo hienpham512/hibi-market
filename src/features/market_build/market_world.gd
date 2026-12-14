@@ -108,7 +108,8 @@ func sync() -> void:
 		var have: Dictionary = grid.pieces.get(uid, {})
 		var want: Variant = wanted.get(uid)
 		if want == null or have.is_empty() or Vector2i(int(want.x), int(want.z)) != have.at or int(want.turn) != int(have.turn) \
-				or bool(want.get("bp", false)) != bool(have.bp) or int(want.get("q", -1)) != int(have.get("q", -1)):
+				or bool(want.get("bp", false)) != bool(have.bp) or int(want.get("q", -1)) != int(have.get("q", -1)) \
+				or float(want.get("size", 1.0)) != float(have.get("size", 1.0)) or String(want.get("water", "top")) != String(have.get("water", "top")):
 			_despawn(uid)
 	for uid: String in wanted:
 		if not nodes.has(uid):
@@ -127,8 +128,11 @@ func _spawn(p: Dictionary) -> void:
 	var host: String = String(p.get("on", ""))
 	var surface: String = String(p.get("surface", ""))
 	grid.add(uid, d, at, turn, bp, host, surface, int(p.get("q", -1)))
+	grid.pieces[uid]["size"] = float(p.get("size", 1.0))  # (D570: what it was built with, for sync())
+	grid.pieces[uid]["water"] = String(p.get("water", "top"))
 	var center: Vector3 = grid.piece_center(d, at, turn, int(grid.pieces[uid].q))
-	center.y = _floor_height(d, center)
+	center.y = _floor_height(d, center, String(p.get("water", "top")))  # (D570: on the water or under it)
+	var size: float = float(p.get("size", 1.0))
 	if not host.is_empty():  # (polish-01 item 39: on its host's surface)
 		center = _on_surface(host, surface, center)
 	var yaw: float = model_yaw(d, turn) - float(game.rotations.get(uid, 0.0))  # (D252: a decoration's free turn)
@@ -150,6 +154,7 @@ func _spawn(p: Dictionary) -> void:
 		slot.buy_distance = Array([depth + 0.7, depth + 0.7, depth + 0.7, depth + 0.7], TYPE_FLOAT, &"", null)
 		slot.set_meta(&"type", town)
 		slot.set_meta(&"piece", d)
+		slot.set_meta(&"size", size)  # (D570: the player's size)
 		market.layout.buildings.append(slot)
 		await market._build_building(slot)
 		_slots[uid] = slot
@@ -167,6 +172,7 @@ func _spawn(p: Dictionary) -> void:
 	add_child(model)
 	model.position = center
 	model.rotation_degrees.y = yaw
+	model.scale = Vector3.ONE * size  # (D570: the player's size)
 	var seat_points: Array[Vector3] = Seats.collect(model)  # (D487: its real seats, before MeshMerge joins their meshes)
 	if bp and not bool(p.get("cart", false)):  # (polish-03: the cart's pieces look as they will once paid)
 		_ghostify(model, _blue)
@@ -387,10 +393,12 @@ func _on_surface(host: String, surface: String, center: Vector3) -> Vector3:
 	return center
 
 
-func _floor_height(d: BuildPieceData, center: Vector3) -> float:
+func _floor_height(d: BuildPieceData, center: Vector3, water: String = "top") -> float:
 	if d.on_water or d.bridge:
 		return LookDev.WATER_LEVEL if d.category == BuildPieceData.Category.BOAT or d.id == &"pier" or d.id == &"ruin_pier" or d.id == &"pier_platform" else 0.0
 	var h: float = market.terrain.height(center.x, center.z) if market.terrain != null else 0.0
+	if water == "under":  # (D570: set down on the bed under the water, by the player's choice)
+		return h
 	return maxf(h, LookDev.WATER_LEVEL + 0.05)
 
 

@@ -10,5 +10,5 @@ description = "Crafts tools, planks, rope, nails and small decorations from mate
 kind = "workshop"
 cost = 250
 unlock_level = 2
-models = Array[String](["res://assets/models/world/ws_craft_table.glb"])
+models = Array[String](["res://assets/models/world/ws_craft_table.glb", "res://assets/models/world/ws_craft_table_lv2.glb", "res://assets/models/world/ws_craft_table_lv3.glb"])
 icon = "fac_craft_table"

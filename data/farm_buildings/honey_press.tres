@@ -10,5 +10,5 @@ description = "Presses honeycomb into honey and beeswax."
 kind = "workshop"
 cost = 450
 unlock_level = 4
-models = Array[String](["res://assets/models/world/ws_honey_press.glb"])
+models = Array[String](["res://assets/models/world/ws_honey_press.glb", "res://assets/models/world/ws_honey_press_lv2.glb", "res://assets/models/world/ws_honey_press_lv3.glb"])
 icon = "fac_honey_press"

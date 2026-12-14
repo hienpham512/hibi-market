@@ -10,5 +10,5 @@ description = "Burns wood slowly into charcoal."
 kind = "workshop"
 cost = 500
 unlock_level = 5
-models = Array[String](["res://assets/models/world/ws_charcoal_kiln.glb"])
+models = Array[String](["res://assets/models/world/ws_charcoal_kiln.glb", "res://assets/models/world/ws_charcoal_kiln_lv2.glb", "res://assets/models/world/ws_charcoal_kiln_lv3.glb"])
 icon = "fac_charcoal_kiln"

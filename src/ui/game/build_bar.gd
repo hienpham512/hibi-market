@@ -25,8 +25,25 @@ signal remove_placed(id: String)   # (polish-04 #10: the small ✕ over a thing 
 const ACTIONS: Dictionary = {
 	"x": ["close", "Close"], "move": ["move", "Move"], "store": ["store_piece", "Put back"], "sell": ["coin", "Sell (50%)"],
 	"destroy": ["close", "Destroy"], "clear": ["cleaning_tool", "Clear (tool)"],
+	"size": ["plus", "Size"], "water": ["care_water", "On or under the water"],  # (D570)
 }
-const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more", "Take another"]  # i18n
+const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more", "Take another",
+	"Size", "On or under the water"]  # i18n
+## D570: the sizes' names, smallest to biggest (MarketRules.PIECE_SIZES).
+const SIZE_NAMES: Array[String] = ["XS", "S", "M", "L", "XL"]
+
+
+## D570 (the owner: "each object 3-5 sizes, the player chooses"): the picker of sizes, the current one lit; `picked(size)`.
+static func pick_size(current: float, picked: Callable) -> void:
+	var options: Array = []
+	for i: int in MarketRules.PIECE_SIZES.size():
+		options.append(["%s  ·  %d%%" % [SIZE_NAMES[i], roundi(MarketRules.PIECE_SIZES[i] * 100.0)], ""])
+	var p := CardPicker.new()
+	p.title_text = TranslationServer.translate("Size")
+	p.options = options
+	p.current = MarketRules.PIECE_SIZES.find(current)
+	p.on_pick = func(i: int) -> void: picked.call(MarketRules.PIECE_SIZES[i])
+	(Engine.get_main_loop() as SceneTree).root.add_child(p)
 
 var _undo: Button
 var _redo: Button

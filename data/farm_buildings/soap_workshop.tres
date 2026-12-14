@@ -10,5 +10,5 @@ description = "Makes soap from goat milk and honey."
 kind = "workshop"
 cost = 650
 unlock_level = 6
-models = Array[String](["res://assets/models/world/ws_soap_workshop.glb"])
+models = Array[String](["res://assets/models/world/ws_soap_workshop.glb", "res://assets/models/world/ws_soap_workshop_lv2.glb", "res://assets/models/world/ws_soap_workshop_lv3.glb"])
 icon = "fac_soap_workshop"

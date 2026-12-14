@@ -37,7 +37,9 @@ func _ready() -> void:
 	catalog = load("res://data/catalog/catalog.tres") as DecorCatalog
 	hud.storehouse_pressed.connect(open_storehouse)
 	hud.shop_pressed.connect(func() -> void:  # (the owner, 8 Dec: at the farm, the farm's store only)
-		if place() is FarmBase:
+		if places.current == &"forest" or places.current == &"mountain":
+			open_tool_shop()  # (D569, the owner: "the store in the woods and the mountain opens Iwao's tool store")
+		elif place() is FarmBase:
 			open_farm_store()
 		elif builder != null:
 			builder.open_shop_direct(9))  # (polish-03 #10: the shop buys into the inventory; Build places it)
@@ -1199,6 +1201,8 @@ func _update_hover(delta: float) -> void:
 	var p: PlaceBase = place()
 	_circle_pet(p)  # (D513: circling the mouse over a pet pets it)
 	var target: Node3D = _hover_target(p, _mouse) if p != null else null
+	if target != null and not is_instance_valid(target):
+		target = null  # (D569: a building rebuilt by an upgrade under the mouse: the old one is gone)
 	if target == _hover_node:
 		return
 	_set_glow(_hover_node, false)
@@ -2301,8 +2305,8 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 14)
 	head.add_child(Icons.amount(pen_animal_icon(id), "%d/%d" % [list.size(), cap], 26.0, UiPanel.TEXT))
-	head.add_child(Icons.amount(String(spec.feed), "%s: %d" % [tr(feed.display_name) if feed != null else "", game.count(StringName(String(spec.feed)))], 26.0,
-		UiPanel.TEXT if game.count(StringName(String(spec.feed))) > 0 else UiStyle.ERROR))
+	head.add_child(_good_link(Icons.amount(String(spec.feed), "%s: %d" % [tr(feed.display_name) if feed != null else "", game.count(StringName(String(spec.feed)))], 26.0,
+		UiPanel.TEXT if game.count(StringName(String(spec.feed))) > 0 else UiStyle.ERROR), String(spec.feed)))  # (D569)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
@@ -2512,6 +2516,9 @@ func _expand_pen(id: String) -> void:
 	if r.accepted:
 		_sound(&"fanfare")
 		hud.toast(tr("Room for %d now") % int(r.data.capacity))
+		var farm := places.places.get(&"farm") as PlaceBase
+		if farm != null and r.data.has("model_level"):  # (D568: its new look, springing up)
+			farm.set_building_level(StringName(id), int(r.data.model_level))
 
 
 ## Where an animal stands (or its pen, for all of them).
@@ -2964,7 +2971,7 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	pic.custom_minimum_size = Vector2(48, 48)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	row.add_child(pic)
+	row.add_child(_good_link(pic, String(recipe.output)))  # (D569, the owner: "clicking an item in the farm's windows shows its details, like the market")
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(170, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -2985,7 +2992,7 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 			var it: ItemData = game.items.get(StringName(item)) as ItemData
 			short = tr("Need %d more %s") % [want - n, tr(it.display_name) if it != null else String(item)]
 		var have_text: String = "%d/%d" % [n, want]
-		needs.add_child(Icons.amount(String(item), have_text, 30.0, UiStyle.GOOD if n >= want else UiStyle.ERROR))
+		needs.add_child(_good_link(Icons.amount(String(item), have_text, 30.0, UiStyle.GOOD if n >= want else UiStyle.ERROR), String(item)))  # (D569)
 	row.add_child(needs)
 	var locked: bool = recipe.unlock_level > game.level
 	var make: Button = UiStyle.button(tr("Make"), 12)
@@ -6961,6 +6968,7 @@ func _free_tree_node(p: PlaceBase, key: String) -> Node3D:
 		holder.position = at
 		holder.rotation.y = float(hash(key) % 628) / 100.0
 		box.add_child(holder)
+		p.apply_look(holder, key)  # (D570: the player's size for it)
 	return holder
 
 

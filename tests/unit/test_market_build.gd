@@ -9,6 +9,7 @@ var rules: MarketRules
 
 
 func _setup() -> void:
+	MarketGrid.free_placement = false  # (D570: these test the strict rules, still there when free placement is off)
 	clock = FixedUtcClock.new()
 	clock.time = 1_800_000_000
 	UtcClock.set_shared(clock)

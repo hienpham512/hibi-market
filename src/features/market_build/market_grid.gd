@@ -407,7 +407,23 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 
 ## Why a piece can't stand there (&"" if it can): outside_map, outside_land, deep_water, not_on_water, on_slope,
 ## occupied, blocks_path, no_path, bridge_ends, needs_land_nearby.
+## D570 (the owner: "the footprint isn't important any more: the player puts things anywhere, even on water; they decide
+## the look"): anything (but the town's fixed pieces) may stand anywhere on the map: over others, off owned land, on any
+## ground or water. A shop still asks for a path (no_path): the rules then lay one to the road when there is a way.
+static var free_placement: bool = true
+
+
 func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> StringName:
+	if free_placement and not d.fixed and not d.ground and not town_seeding:  # (paths and tiles paint as before)
+		for c: Vector2i in d.footprint(at, turn):
+			if not inside(c):
+				return &"outside_map"
+		if d.needs_path:
+			for c: Vector2i in d.front_cells(at, turn):
+				if walkable(c):
+					return &""
+			return &"no_path"
+		return &""
 	if d.half():
 		return _check_half(d, at, turn, ignore_uid, q)
 	var cells: Array[Vector2i] = d.footprint(at, turn)

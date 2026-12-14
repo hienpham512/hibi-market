@@ -1293,9 +1293,6 @@ msgstr "粘土の層"
 msgid "Clear"
 msgstr "晴れ"
 
-msgid "Clear (tool)"
-msgstr "伐採（道具）"
-
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
 
@@ -1697,9 +1694,6 @@ msgstr "注文を届けた"
 
 msgid "Delivery"
 msgstr "配達係"
-
-msgid "Destroy"
-msgstr "取り壊す"
 
 msgid "Details"
 msgstr "くわしく"
@@ -3660,9 +3654,6 @@ msgstr "山霧の夜"
 msgid "Mountain rocks"
 msgstr "山の岩"
 
-msgid "Move"
-msgstr "移動"
-
 msgid "Move it where you like and click to place it."
 msgstr "好きな場所に動かして、クリックで置きます。"
 
@@ -4140,8 +4131,14 @@ msgstr "おみくじ"
 msgid "On"
 msgstr "オン"
 
+msgid "On or under the water"
+msgstr "水の上か水の中"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "満月の夜、彼はその詩を読んでくれます。水に映るあなたの提灯の詩でした。"
+
+msgid "On the water"
+msgstr "水の上"
 
 msgid "One more from each gathering"
 msgstr "採集ごとにもう1つ"
@@ -4547,9 +4544,6 @@ msgstr "紫にんじん"
 
 msgid "Put 5 goods in a stall"
 msgstr "屋台に品物を5つ並べる"
-
-msgid "Put back"
-msgstr "しまう"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "品物を棚に並べると、お客さんが並んで一人ずつ買っていきます。\n屋台の上のゲージが販売の進み具合です。列が長いと帰ってしまう人も。屋台を強化するか、もう一軒開きましょう。"
@@ -4962,9 +4956,6 @@ msgstr "売る"
 msgid "Sell %d goods at the market"
 msgstr "市場で品物を%d個売る"
 
-msgid "Sell (50%)"
-msgstr "売る（50%）"
-
 msgid "Sell 1 · %d銭"
 msgstr "1つ売る・%d銭"
 
@@ -5162,6 +5153,9 @@ msgstr "歌いながら耕す"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"
+
+msgid "Size"
+msgstr "大きさ"
 
 msgid "Skill points"
 msgstr "スキルポイント"
@@ -6239,6 +6233,9 @@ msgstr "梅酒"
 
 msgid "Uncommon"
 msgstr "稀"
+
+msgid "Under the water"
+msgstr "水の中"
 
 msgid "Undo"
 msgstr "元に戻す"

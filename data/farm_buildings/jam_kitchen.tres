@@ -10,5 +10,5 @@ description = "Cooks berries and citrus into jam and marmalade."
 kind = "workshop"
 cost = 500
 unlock_level = 4
-models = Array[String](["res://assets/models/world/ws_jam_kitchen.glb"])
+models = Array[String](["res://assets/models/world/ws_jam_kitchen.glb", "res://assets/models/world/ws_jam_kitchen_lv2.glb", "res://assets/models/world/ws_jam_kitchen_lv3.glb"])
 icon = "fac_jam_kitchen"

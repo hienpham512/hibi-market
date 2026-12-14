@@ -1293,9 +1293,6 @@ msgstr "점토층"
 msgid "Clear"
 msgstr "맑음"
 
-msgid "Clear (tool)"
-msgstr "정리 (도구)"
-
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
 
@@ -1697,9 +1694,6 @@ msgstr "주문 배달"
 
 msgid "Delivery"
 msgstr "배달 담당"
-
-msgid "Destroy"
-msgstr "철거"
 
 msgid "Details"
 msgstr "자세히"
@@ -3660,9 +3654,6 @@ msgstr "산안개 낀 밤"
 msgid "Mountain rocks"
 msgstr "산 바위"
 
-msgid "Move"
-msgstr "옮기기"
-
 msgid "Move it where you like and click to place it."
 msgstr "원하는 곳으로 옮기고 클릭해서 놓아요."
 
@@ -4140,8 +4131,14 @@ msgstr "오미쿠지"
 msgid "On"
 msgstr "켬"
 
+msgid "On or under the water"
+msgstr "물 위 또는 물속"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신의 등불에 관한 시예요."
+
+msgid "On the water"
+msgstr "물 위에"
 
 msgid "One more from each gathering"
 msgstr "채집할 때마다 하나 더"
@@ -4547,9 +4544,6 @@ msgstr "보라 당근"
 
 msgid "Put 5 goods in a stall"
 msgstr "노점에 상품 5개 진열하기"
-
-msgid "Put back"
-msgstr "넣어 두기"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "상품을 선반에 올리면 손님들이 줄을 서서 한 명씩 사요.\n노점 위 막대가 판매 진행 상황이에요. 줄이 길면 떠나는 사람이 생겨요. 노점을 업그레이드하거나 하나 더 여세요."
@@ -4962,9 +4956,6 @@ msgstr "팔기"
 msgid "Sell %d goods at the market"
 msgstr "시장에서 물건 %d개 팔기"
 
-msgid "Sell (50%)"
-msgstr "판매 (50%)"
-
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
 
@@ -5162,6 +5153,9 @@ msgstr "노래하며 밭갈기"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7쪽에 걸친 60개의 업적, 각각 진행도가 보여요.\n하나를 달성할 때마다 경험치와 고코로즈케를 받아요."
+
+msgid "Size"
+msgstr "크기"
 
 msgid "Skill points"
 msgstr "스킬 포인트"
@@ -6239,6 +6233,9 @@ msgstr "매실주"
 
 msgid "Uncommon"
 msgstr "드묾"
+
+msgid "Under the water"
+msgstr "물속에"
 
 msgid "Undo"
 msgstr "되돌리기"

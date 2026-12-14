@@ -1293,9 +1293,6 @@ msgstr "Mạch đất sét"
 msgid "Clear"
 msgstr "Trời quang"
 
-msgid "Clear (tool)"
-msgstr "Dọn (dụng cụ)"
-
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
@@ -1697,9 +1694,6 @@ msgstr "Đã giao đơn"
 
 msgid "Delivery"
 msgstr "Giao hàng"
-
-msgid "Destroy"
-msgstr "Phá bỏ"
 
 msgid "Details"
 msgstr "Chi tiết"
@@ -3660,9 +3654,6 @@ msgstr "Những đêm sương núi"
 msgid "Mountain rocks"
 msgstr "Đá núi"
 
-msgid "Move"
-msgstr "Di chuyển"
-
 msgid "Move it where you like and click to place it."
 msgstr "Di chuyển tới chỗ bạn thích và bấm để đặt."
 
@@ -4140,8 +4131,14 @@ msgstr "Quẻ omikuji"
 msgid "On"
 msgstr "Bật"
 
+msgid "On or under the water"
+msgstr "Trên hoặc dưới nước"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài thơ về những chiếc đèn lồng của bạn trên mặt nước."
+
+msgid "On the water"
+msgstr "Trên mặt nước"
 
 msgid "One more from each gathering"
 msgstr "Thêm một mỗi lần thu nhặt"
@@ -4547,9 +4544,6 @@ msgstr "Cà rốt tím"
 
 msgid "Put 5 goods in a stall"
 msgstr "Bày 5 món hàng lên sạp"
-
-msgid "Put back"
-msgstr "Cất đi"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng người.\nThanh phía trên quầy cho thấy tiến độ bán. Hàng dài thì có người bỏ đi: hãy nâng cấp quầy hoặc mở thêm quầy."
@@ -4962,9 +4956,6 @@ msgstr "Bán"
 msgid "Sell %d goods at the market"
 msgstr "Bán %d món ở chợ"
 
-msgid "Sell (50%)"
-msgstr "Bán (50%)"
-
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
 
@@ -5162,6 +5153,9 @@ msgstr "Vừa cuốc vừa hát"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sáu mươi thành tựu trên bảy trang, mỗi cái đều có tiến độ.\nMỗi thành tựu đạt được cho kinh nghiệm và kokorozuke."
+
+msgid "Size"
+msgstr "Kích thước"
 
 msgid "Skill points"
 msgstr "Điểm kỹ năng"
@@ -6239,6 +6233,9 @@ msgstr "Rượu mơ"
 
 msgid "Uncommon"
 msgstr "Hiếm gặp"
+
+msgid "Under the water"
+msgstr "Dưới nước"
 
 msgid "Undo"
 msgstr "Hoàn tác"

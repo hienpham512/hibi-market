@@ -878,7 +878,21 @@ func _choose(uid: String) -> void:
 		if _chosen_patch != null and is_instance_valid(_chosen_patch):
 			_chosen_patch.visible = false
 		return
-	_bar.show_pill(_screen_top(uid), ["x", "move", "sell", "store"])  # (polish-04 #11)
+	var acts: Array = ["x", "move", "size", "sell", "store"]  # (polish-04 #11; D570: its size)
+	if _on_water(uid):
+		acts.insert(3, "water")  # (D570: on the water or under it)
+	_bar.show_pill(_screen_top(uid), acts)
+
+
+## D570: whether a piece stands over water (its middle cell).
+func _on_water(uid: String) -> bool:
+	var m: MarketBase = market()
+	var p: Dictionary = m.world.grid.pieces.get(uid, {}) if m != null and m.world != null else {}
+	if p.is_empty():
+		return false
+	var d: BuildPieceData = p.data
+	var cells: Array[Vector2i] = d.footprint(p.at, p.turn)
+	return not cells.is_empty() and m.world.grid.kind(cells[cells.size() / 2]) in ["shallow", "deep"]
 
 
 func _screen_top(uid: String) -> Vector2:
@@ -903,6 +917,19 @@ func _on_action(id: String) -> void:
 	match id:
 		"x":
 			pass  # (polish-04 #11: just let go of the choice)
+		"size":  # (D570: the player's size for it)
+			var entry: Dictionary = MarketRules.find_piece(game, uid)
+			BuildBar.pick_size(float(entry.get("size", 1.0)), func(s: float) -> void:
+				var r: BackendResult = await play.ask(&"set_piece_look", {"uid": uid, "size": s})
+				if r.accepted:
+					m.world.sync())
+		"water":  # (D570: on the water, or set down under it)
+			var entry2: Dictionary = MarketRules.find_piece(game, uid)
+			var next: String = "under" if String(entry2.get("water", "top")) == "top" else "top"
+			var r2: BackendResult = await play.ask(&"set_piece_look", {"uid": uid, "water": next})
+			if r2.accepted:
+				m.world.sync()
+				hud.toast(tr("Under the water") if next == "under" else tr("On the water"))
 		"move":
 			moving = uid
 			turn = int(p.turn)

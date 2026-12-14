@@ -248,7 +248,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -370,8 +370,53 @@ func _harvest(r: BackendRequest) -> BackendResult:
 ## the last step.
 const FACTORY_STEPS: Array = [[5, 0, 0, 1], [6, 10, 400, 3], [7, 20, 900, 5], [8, 30, 1800, 7], [9, 35, 3200, 9],
 	[10, 40, 5000, 11], [11, 45, 7500, 13], [12, 50, 11000, 15]]
-const FACTORY_PRICE: Dictionary = {"sweets_kitchen": 1.0, "tea_roaster": 1.0, "tofu_press": 1.1, "feed_mill": 1.0,
-	"grill": 1.4, "sushi_bench": 1.6, "noodle_stall": 1.5, "smokehouse": 1.7}
+## D568 (the owner: "a lot of the farm's buildings can't be upgraded"): every workshop of the farm upgrades, not only the
+## first eight: the newer ones (candles, charcoal, dye, honey, jam, loom, pickles, soap, the craft table) at 1.0.
+static var FACTORY_PRICE: Dictionary = _factory_prices()
+
+
+static func _factory_prices() -> Dictionary:
+	var out: Dictionary = {"sweets_kitchen": 1.0, "tea_roaster": 1.0, "tofu_press": 1.1, "feed_mill": 1.0,
+		"grill": 1.4, "sushi_bench": 1.6, "noodle_stall": 1.5, "smokehouse": 1.7}
+	for d: FarmBuildingData in farm_buildings():
+		if d.kind == "workshop" and not out.has(String(d.id)):
+			out[String(d.id)] = 1.0
+	return out
+
+
+## D570 (the owner: "each object has 3-5 size options, the player chooses; on water, under or upon it; farm and market
+## both"): the sizes a placed thing may be drawn at (its own size times this), and where it sits on water.
+const PIECE_SIZES: Array[float] = [0.6, 0.8, 1.0, 1.25, 1.5]
+const WATER_MODES: Array[String] = ["top", "under"]
+
+
+## set_piece_look {uid (a market piece) | place, key (a farm thing), size?, water?}: how it is drawn.
+func _set_piece_look(r: BackendRequest) -> BackendResult:
+	var look: Dictionary = {}
+	if r.payload.has("size"):
+		var s: float = float(r.payload.size)
+		if not PIECE_SIZES.has(s):
+			return _no(&"bad_request")
+		look["size"] = s
+	if r.payload.has("water"):
+		var w := String(r.payload.water)
+		if not WATER_MODES.has(w):
+			return _no(&"bad_request")
+		look["water"] = w
+	if look.is_empty():
+		return _no(&"bad_request")
+	if r.payload.has("uid"):  # (a market piece: its own entry)
+		var p: Dictionary = _find_piece(String(r.payload.uid))
+		if p.is_empty():
+			return _no(&"bad_request")
+		p.merge(look, true)
+	else:  # (a farm thing: by its key in the farm's looks)
+		var key := String(r.payload.get("key", ""))
+		if key.is_empty():
+			return _no(&"bad_request")
+		var looks: Dictionary = game.place_edits(&"farm").get_or_add("looks", {})
+		looks[key] = (looks.get(key, {}) as Dictionary).merged(look, true)
+	return _ok()
 
 
 ## A factory's upgrade step (1 as built .. FACTORY_STEPS.size()).
@@ -1600,10 +1645,11 @@ func _expand_pen(r: BackendRequest) -> BackendResult:
 	game.coins -= int(next.coins)
 	game.spend("buildings", int(next.coins))
 	game.pen_size[id] = step + 1
+	game.building_levels["farm:" + id] = mini(3, step + 2)  # (D568: a bigger pen shows its next look, lv2 then lv3)
 	game.add_xp(15)
 	game.record(&"upgrade")
 	var out := _ok()
-	out.data = {"capacity": pen_capacity(game, id)}
+	out.data = {"capacity": pen_capacity(game, id), "model_level": mini(3, step + 2)}
 	return out
 
 
@@ -1865,7 +1911,12 @@ func _store_riders(host: String) -> void:
 
 
 func _find_piece(uid: String) -> Dictionary:
-	for p: Variant in game.market_pieces:
+	return find_piece(game, uid)
+
+
+## A market piece's saved entry by its uid ({} if none).
+static func find_piece(state: GameState, uid: String) -> Dictionary:
+	for p: Variant in state.market_pieces:
 		if String(p.uid) == uid:
 			return p
 	return {}

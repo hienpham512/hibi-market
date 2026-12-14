@@ -6996,3 +6996,27 @@ The owner: "after an upgrade the size is still too big". D564's fit was set, the
 up) ended at scale 1, undoing it; the dev account's shops looked right only because they were upgraded before the
 market was built. UpgradeEffect keeps the building's own scale and springs relative to it. Probe
 tools/smoke/upgrade_size_probe.gd: a vegetable stall raised live from lv1 to lv4: 4.00 m on its 4 m footprint.
+
+## D568, D569 — Every farm building upgrades with a new look; farm items open their details; Iwao's shop in the hills (14 Dec 2026)
+The owner: "a lot of the farm's buildings have no new look when upgraded, many can't even be upgraded; clicking an item
+in the farm's windows doesn't show details like the market; the store in the woods and the mountain opens Iwao's tools".
+MarketRules.FACTORY_PRICE is built from the farm buildings' data (every workshop at 1.0 unless priced): candles,
+charcoal, dye, honey, jam, loom, pickles, soap, the craft table upgrade now (they were refused "bad request").
+tools/blender/farm_levels.py: a lv2 and lv3 from each of the 17 single-model buildings (lv2: lantern posts, a flower
+planter, crates and sacks, a banner; lv3: and a lantern string, a signboard on the ridge, barrels, stepping stones),
+the data's models three each (tools/data/farm_buildings.py too); a pen enlarged takes the next look (expand_pen sets
+its level, the game rebuilds it). The factory's recipe rows (the product and each ingredient) and the pen's feed open
+their details (_good_link). The shop button in the forest and on the mountain opens Iwao's tool shop. Also: the hover
+no longer touches a building freed by an upgrade under the mouse.
+
+## D570 — Free placement on the farm and in the market; five sizes; on or under water (14 Dec 2026)
+The owner: "the footprint isn't important any more: the player puts things anywhere they want, even on water, under or
+upon it; each object has 3-5 size options; the farm and the market both". MarketGrid.free_placement: anything but the
+town's fixed pieces (and paths and tiles, which paint as before) stands anywhere on the map: over others, off owned
+land, on any ground or water; a shop still gets a path laid to the road when there is a way. The farm's build mode: anywhere
+on the farm (its plots keep their own rules). set_piece_look {uid | key, size, water}: sizes XS–XL (60, 80, 100, 125,
+150%), water "top" (afloat) or "under" (on the bed); a market piece keeps them on its entry, a farm thing in the farm's
+"looks" (building:<id>, piece:<index>, a tree's key), applied when built (PlaceBase.apply_look; trees on their holder).
+The pill over a chosen thing: Size (the card picker of sizes) and, over water, Water. D564/D567's fit to the footprint
+retired. The strict grid rules stay (free_placement off) and their tests run with them on. Test test_free_placement;
+probe tools/smoke/look_probe.gd (a stall and the cow barn at XL).

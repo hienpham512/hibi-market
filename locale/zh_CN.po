@@ -1293,9 +1293,6 @@ msgstr "黏土层"
 msgid "Clear"
 msgstr "晴"
 
-msgid "Clear (tool)"
-msgstr "清除（工具）"
-
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
@@ -1697,9 +1694,6 @@ msgstr "送达订单"
 
 msgid "Delivery"
 msgstr "送货员"
-
-msgid "Destroy"
-msgstr "拆除"
 
 msgid "Details"
 msgstr "详情"
@@ -3660,9 +3654,6 @@ msgstr "山雾的夜晚"
 msgid "Mountain rocks"
 msgstr "山石"
 
-msgid "Move"
-msgstr "移动"
-
 msgid "Move it where you like and click to place it."
 msgstr "移到喜欢的位置，点击放置。"
 
@@ -4140,8 +4131,14 @@ msgstr "神签"
 msgid "On"
 msgstr "开"
 
+msgid "On or under the water"
+msgstr "水上或水下"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上的灯笼。"
+
+msgid "On the water"
+msgstr "在水上"
 
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
@@ -4547,9 +4544,6 @@ msgstr "紫胡萝卜"
 
 msgid "Put 5 goods in a stall"
 msgstr "在摊位摆上5件货品"
-
-msgid "Put back"
-msgstr "收起"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位上方的进度条显示当前的销售进度。队伍太长会有人离开：升级摊位或再开一家。"
@@ -4962,9 +4956,6 @@ msgstr "出售"
 msgid "Sell %d goods at the market"
 msgstr "在市场卖出 %d 件货物"
 
-msgid "Sell (50%)"
-msgstr "出售（50%）"
-
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
 
@@ -5162,6 +5153,9 @@ msgstr "边锄边唱"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "七页共六十个成就，每个都显示进度。\n每达成一个都会获得经验和心付。"
+
+msgid "Size"
+msgstr "大小"
 
 msgid "Skill points"
 msgstr "技能点"
@@ -6239,6 +6233,9 @@ msgstr "梅酒"
 
 msgid "Uncommon"
 msgstr "少见"
+
+msgid "Under the water"
+msgstr "在水下"
 
 msgid "Undo"
 msgstr "撤销"

@@ -1293,9 +1293,6 @@ msgstr "Глиняный пласт"
 msgid "Clear"
 msgstr "Ясно"
 
-msgid "Clear (tool)"
-msgstr "Убрать (инструмент)"
-
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
 
@@ -1697,9 +1694,6 @@ msgstr "Доставлен заказ"
 
 msgid "Delivery"
 msgstr "Доставка"
-
-msgid "Destroy"
-msgstr "Снести"
 
 msgid "Details"
 msgstr "Подробнее"
@@ -3660,9 +3654,6 @@ msgstr "Ночи горного тумана"
 msgid "Mountain rocks"
 msgstr "Горные камни"
 
-msgid "Move"
-msgstr "Передвинуть"
-
 msgid "Move it where you like and click to place it."
 msgstr "Передвиньте куда хотите и щёлкните, чтобы поставить."
 
@@ -4140,8 +4131,14 @@ msgstr "Предсказание омикудзи"
 msgid "On"
 msgstr "Вкл."
 
+msgid "On or under the water"
+msgstr "На воде или под водой"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "В ночь полнолуния он читает вам стихотворение. Оно о ваших фонарях на воде."
+
+msgid "On the water"
+msgstr "На воде"
 
 msgid "One more from each gathering"
 msgstr "Ещё один с каждого сбора"
@@ -4547,9 +4544,6 @@ msgstr "Фиолетовая морковь"
 
 msgid "Put 5 goods in a stall"
 msgstr "Выложить 5 товаров в лавку"
-
-msgid "Put back"
-msgstr "Убрать"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Выложите товары на полку: покупатели встают в очередь и покупают по одному.\nПолоска над лавкой показывает ход продажи. Если очередь длинная, люди уходят: улучшите лавку или откройте ещё одну."
@@ -4962,9 +4956,6 @@ msgstr "Продать"
 msgid "Sell %d goods at the market"
 msgstr "Продать товаров на рынке: %d"
 
-msgid "Sell (50%)"
-msgstr "Продать (50%)"
-
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
 
@@ -5162,6 +5153,9 @@ msgstr "Поёт за работой"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."
+
+msgid "Size"
+msgstr "Размер"
 
 msgid "Skill points"
 msgstr "Очки навыков"
@@ -6239,6 +6233,9 @@ msgstr "Умэсю"
 
 msgid "Uncommon"
 msgstr "Необычный"
+
+msgid "Under the water"
+msgstr "Под водой"
 
 msgid "Undo"
 msgstr "Отменить действие"

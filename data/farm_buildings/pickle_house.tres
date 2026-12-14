@@ -10,5 +10,5 @@ description = "Pickles daikon and cucumbers in rice bran (tsukemono)."
 kind = "workshop"
 cost = 400
 unlock_level = 3
-models = Array[String](["res://assets/models/world/ws_pickle_house.glb"])
+models = Array[String](["res://assets/models/world/ws_pickle_house.glb", "res://assets/models/world/ws_pickle_house_lv2.glb", "res://assets/models/world/ws_pickle_house_lv3.glb"])
 icon = "fac_pickle_house"

@@ -175,6 +175,7 @@ func _build_props() -> Array[Vector3]:
 				at.origin.y = ground
 		glows.append_array(await _place_scene(piece.model, at, "Piece"))
 		piece_nodes.append(get_child(get_child_count() - 1) as Node3D)
+		apply_look(piece_nodes[-1], "piece:%d" % (piece_nodes.size() - 1))  # (D570: the player's size, on or under water)
 		if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.TREE, PlacePiece.Kind.WHEEL, PlacePiece.Kind.GATHER]:
 			ground_contact(piece_nodes[-1], piece.model.resource_path if piece.model != null else "")
 	for slot: BuildingSlot in own_buildings:
@@ -351,21 +352,55 @@ static func _size_of(node: Node3D) -> Vector3:
 	return box.size if not first else Vector3(3, 4, 3)
 
 
-## D564 (the owner: "after an upgrade the stalls, stores and restaurants get much bigger than their footprint"): a
-## market building drawn within its footprint: its widest side at most this share of the footprint's narrower side
-## (lv1, lv2, lv3 and up), so an upgrade still grows but never spills over (measured: lv3 stalls 4.4–7 m on 4 m).
-const FOOTPRINT_SHARE: Array[float] = [0.75, 0.9, 1.0, 1.0]
+## D564 (the owner: "after an upgrade the stalls, stores and restaurants get much bigger than their footprint");
+## D567 ("the home looks too small for its footprint; the buildings aren't on their footprint: every object lands on the
+## centre of its footprint and fits it, every level"): a market building scaled, up or down, so its whole model (props
+## too) fills this share of its footprint on both sides (lv1, lv2, lv3+: an upgrade still grows), and moved so the
+## model's middle sits on the footprint's middle (many models' bodies are off their origin).
+const FOOTPRINT_SHARE: Array[float] = [0.8, 0.9, 1.0, 1.0]
+
+
+## D570 (the owner: "each object 3-5 sizes; on water, under or upon it; the farm too"): a farm thing drawn at the size
+## the player chose (times its own scale) and, when a water choice was made, on the water or set down under it.
+## `key`: "building:<id>", "piece:<index>" or a tree's key. Absolute, so it may be applied again after a change.
+func apply_look(node: Node3D, key: String) -> void:
+	if node == null or game == null or place_id != &"farm":
+		return
+	if not node.has_meta(&"base_scale"):
+		node.set_meta(&"base_scale", node.scale)
+	var look: Dictionary = ((game.place_edits(&"farm").get("looks", {}) as Dictionary).get(key, {}) as Dictionary)
+	node.scale = (node.get_meta(&"base_scale") as Vector3) * float(look.get("size", 1.0))
+	if look.has("water") and terrain != null:
+		var bed: float = terrain.height(node.position.x, node.position.z)
+		if bed < WATER_LEVEL + 0.3:  # (over water)
+			node.position.y = bed if String(look.water) == "under" else WATER_LEVEL
+
+
+## A model's bounds in its own space (its meshes; the sign and the ground shade come after).
+static func _local_box(node: Node3D) -> AABB:
+	var box := AABB()
+	var first: bool = true
+	var inv: Transform3D = node.global_transform.affine_inverse()
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mesh := m as MeshInstance3D
+		var b: AABB = inv * mesh.global_transform * mesh.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	return box
 
 
 static func _fit_to_footprint(model: Node3D, d: BuildPieceData, level: int) -> void:
 	if d == null:
 		return
-	var foot: float = float(mini(d.size.x, d.size.y)) * MarketGrid.CELL
-	var cap: float = foot * FOOTPRINT_SHARE[clampi(level - 1, 0, FOOTPRINT_SHARE.size() - 1)]
-	var size: Vector3 = _size_of(model)  # (in its own units: before any scale)
-	var widest: float = maxf(size.x, size.z)
-	if widest > cap and widest > 0.0:
-		model.scale = Vector3.ONE * (cap / widest)
+	var share: float = FOOTPRINT_SHARE[clampi(level - 1, 0, FOOTPRINT_SHARE.size() - 1)]
+	var foot := Vector2(float(d.size.x), float(d.size.y)) * MarketGrid.CELL * share
+	var box: AABB = _local_box(model)
+	if box.size.x <= 0.0 or box.size.z <= 0.0:
+		return
+	var s: float = minf(foot.x / box.size.x, foot.y / box.size.z)
+	model.scale = Vector3.ONE * s
+	var mid := Vector3(box.position.x + box.size.x * 0.5, 0.0, box.position.z + box.size.z * 0.5)
+	model.position -= model.basis * mid  # (its middle onto the footprint's middle: the basis turns and scales it)
 
 
 func _build_building(slot: BuildingSlot) -> Array[Vector3]:
@@ -375,8 +410,10 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	building_nodes[slot.id] = model
 	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
 		model.scale = Vector3.ONE * FARM_SITE_SCALE  # (D214: a farm building's site only as big as what goes there)
-	if model != null and slot.has_meta(&"piece"):
-		_fit_to_footprint(model, slot.get_meta(&"piece") as BuildPieceData, slot.level)
+	if model != null and slot.has_meta(&"size"):  # (D570: the player's size; D564/D567's fit to the footprint retired)
+		model.scale = Vector3.ONE * float(slot.get_meta(&"size"))
+	elif model != null and place_id == &"farm":
+		apply_look(model, "building:%s" % slot.id)  # (D570: a farm building's size, on or under water)
 	ground_contact(model, "")
 	if model != null and game != null and MarketRules.FACTORY_PRICE.has(MarketRules.base_of(String(slot.id))):  # (D190: a workshop at work)
 		var life_ws := WorkshopLife.new()

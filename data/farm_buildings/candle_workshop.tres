@@ -10,5 +10,5 @@ description = "Dips beeswax candles."
 kind = "workshop"
 cost = 550
 unlock_level = 5
-models = Array[String](["res://assets/models/world/ws_candle_workshop.glb"])
+models = Array[String](["res://assets/models/world/ws_candle_workshop.glb", "res://assets/models/world/ws_candle_workshop_lv2.glb", "res://assets/models/world/ws_candle_workshop_lv3.glb"])
 icon = "fac_candle_workshop"

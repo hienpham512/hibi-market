@@ -559,7 +559,11 @@ func _choose(c: Dictionary) -> void:
 		_bar.hide_pill()
 		return
 	# polish-04 #11 (the owner: "small buttons above it, no card: X, Move, Sell, Put back, only those possible")
-	var actions: Array = ["x", "move"]
+	var actions: Array = ["x", "move", "size"]  # (D570: its size)
+	if _look_node(c) != null and play.place().terrain != null:
+		var n: Node3D = _look_node(c)
+		if play.place().terrain.height(n.position.x, n.position.z) < LookDev.WATER_LEVEL + 0.3:
+			actions.append("water")  # (D570: on the water or under it)
 	if c.type == "piece":
 		var piece: PlacePiece = play.place().layout.pieces[int(c.index)]
 		if piece.kind == PlacePiece.Kind.TREE:
@@ -567,6 +571,25 @@ func _choose(c: Dictionary) -> void:
 		elif _storable(piece):
 			actions.append_array(["sell", "store"])
 	_bar.show_pill(_screen_top(c.node as Node3D), actions)
+
+
+## D570: the chosen thing's key in the farm's looks, and its node.
+func _look_key(c: Dictionary) -> String:
+	match String(c.type):
+		"piece":
+			return "piece:%d" % int(c.index)
+		"building":
+			return "building:%s" % (c.slot as BuildingSlot).id
+		"tree":
+			return String(c.key)
+	return ""
+
+
+func _look_node(c: Dictionary) -> Node3D:
+	if String(c.type) == "tree":
+		var holder: Node3D = (c.node as Node3D).get_parent() as Node3D if c.node != null else null
+		return holder if holder != null and holder.name != "FreeTrees" else c.node as Node3D
+	return c.node as Node3D
 
 
 func _storable(piece: PlacePiece) -> bool:
@@ -587,6 +610,22 @@ func _on_action(id: String) -> void:
 	match id:
 		"x":
 			pass  # (polish-04 #11: just let go of the choice)
+		"size":  # (D570: the player's size for it)
+			var key: String = _look_key(c)
+			var node: Node3D = _look_node(c)
+			var looks: Dictionary = game.place_edits(&"farm").get("looks", {})
+			BuildBar.pick_size(float((looks.get(key, {}) as Dictionary).get("size", 1.0)), func(s: float) -> void:
+				var r: BackendResult = await play.ask(&"set_piece_look", {"key": key, "size": s})
+				if r.accepted:
+					p.apply_look(node, key))
+		"water":  # (D570: on the water, or set down under it)
+			var key2: String = _look_key(c)
+			var looks2: Dictionary = game.place_edits(&"farm").get("looks", {})
+			var next: String = "top" if String((looks2.get(key2, {}) as Dictionary).get("water", "top")) == "under" else "under"
+			var r2: BackendResult = await play.ask(&"set_piece_look", {"key": key2, "water": next})
+			if r2.accepted:
+				p.apply_look(_look_node(c), key2)
+				play.hud.toast(tr("Under the water") if next == "under" else tr("On the water"))
 		"move" when c.type == "tree":
 			var tnode: Node3D = c.node
 			held = {"type": "tree", "key": String(c.key), "node": tnode, "from": tnode.transform, "yaw": rad_to_deg(tnode.rotation.y)}
@@ -674,8 +713,6 @@ func _ground(p: PlaceBase, at: Vector3) -> float:
 ## Room to set it down: on dry land, and its footprint over nothing else's (polish-01 item 21: footprints, not
 ## distances; a path tile is floor and may go under or round anything). A sapling: where a tree can grow.
 func _room(p: PlaceBase, at: Vector3) -> bool:
-	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL + 0.3:
-		return false
 	if held.type == "new" and String(held.entry.kind) == "plot":  # (polish-03 #30: the farm's rules for a plot's place)
 		var at2 := Vector2(at.x, at.z)
 		if not FarmLandRules.FARM_RECT.has_point(at2) or FarmLandRules.FIELD_RECT.has_point(at2) or not FarmLandRules.on_farm_land(game, at2):
@@ -708,9 +745,9 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
 	if tile:
 		return true
-	var node: Node3D = held.node
-	node.remove_meta(&"foot_key")  # (it moves every frame: measured where it is now)
-	return Overlap.has_room(p, Overlap.footprint(node), [node])
+	# D570 (the owner: "the footprint isn't important: the player puts things anywhere, even on water"): anywhere on the
+	# farm's ground or water; only the farm's plots keep their own rules (above)
+	return FarmLandRules.FARM_RECT.has_point(Vector2(at.x, at.z))
 
 
 func _show_ring(p: PlaceBase, at: Vector3) -> void:
