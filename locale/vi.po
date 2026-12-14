@@ -2130,6 +2130,9 @@ msgstr "Cho gà ăn: mỗi bữa ăn sẽ có trứng."
 msgid "Feed your animals %d times"
 msgstr "Cho vật nuôi ăn %d lần"
 
+msgid "Feeds every pen from the storehouse and collects the eggs, milk and wool."
+msgstr "Cho mọi chuồng ăn từ kho và thu trứng, sữa, len."
+
 msgid "Fence tops"
 msgstr "Đỉnh hàng rào"
 
@@ -2193,6 +2196,9 @@ msgstr "Giao đơn"
 msgid "Filled a board order"
 msgstr "Hoàn thành đơn trên bảng"
 
+msgid "Fills orders on the board with what is in the storehouse; may rush what an order waits on."
+msgstr "Hoàn thành đơn trên bảng bằng đồ trong kho; có thể thúc nhanh thứ đơn đang chờ."
+
 msgid "Finds"
 msgstr "Đồ tìm thấy"
 
@@ -2252,6 +2258,9 @@ msgstr "Người câu cá"
 
 msgid "Fisherman wanted"
 msgstr "Cần người câu cá"
+
+msgid "Fishes the waters you have opened and empties the fish traps."
+msgstr "Câu ở các vùng nước đã mở và dọn bẫy cá."
 
 msgid "Fishing"
 msgstr "Câu cá"
@@ -2456,6 +2465,9 @@ msgstr "Nhặt nhạnh"
 
 msgid "Gathering the goods…"
 msgstr "Đang gom hàng…"
+
+msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
+msgstr "Hái lượm gỗ, đá, tre và thảo mộc trong rừng và trên núi."
 
 msgid "Generous"
 msgstr "Hào phóng"
@@ -2747,6 +2759,9 @@ msgstr "Thu hoạch hôm nay"
 
 msgid "Harvested: %d"
 msgstr "Thu hoạch: %d"
+
+msgid "Has no job: rests at home."
+msgstr "Không có việc: nghỉ ở nhà."
 
 msgid "Have 16 residents"
 msgstr "Có 16 cư dân"
@@ -3228,6 +3243,9 @@ msgstr "Giữ các thay đổi?"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Giữ sạp có hàng sau 7 giờ tối: ban đêm yêu quái đi mua sắm."
 
+msgid "Keeps the storehouse tidy and carries goods where they are needed."
+msgstr "Giữ kho gọn gàng và mang hàng tới nơi cần."
+
 msgid "Keepsake ema"
 msgstr "Ema kỷ niệm"
 
@@ -3515,6 +3533,9 @@ msgstr "Đã chất"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Nhìn kìa: gà mái, những luống xanh, và người chăm sóc. Bà của bạn hẳn sẽ cười to lắm."
+
+msgid "Looks after the town's decorations: the atmosphere stays high."
+msgstr "Chăm sóc đồ trang trí của thị trấn: bầu không khí luôn cao."
 
 msgid "Loom house"
 msgstr "Nhà dệt"
@@ -4031,6 +4052,9 @@ msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bán."
+
+msgid "No seller there yet."
+msgstr "Chưa có người bán ở đó."
 
 msgid "No skill points left: one comes with each Town level."
 msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điểm."
@@ -4554,6 +4578,9 @@ msgstr "Muối củ cải và dưa chuột trong cám gạo (tsukemono)."
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Hái nấm, quả mọng và cây dại."
 
+msgid "Picks ripe fruit and gives the trees the care they ask for."
+msgstr "Hái quả chín và chăm cây theo nhu cầu."
+
 msgid "Picturesque"
 msgstr "đẹp như tranh"
 
@@ -5019,6 +5046,9 @@ msgstr "Phòng"
 msgid "Rope"
 msgstr "Dây thừng"
 
+msgid "Runs errands: carries goods between the farm and the market."
+msgstr "Chạy việc vặt: mang hàng giữa trang trại và chợ."
+
 msgid "Rush costs 5% less a rank."
 msgstr "Mỗi bậc làm gấp rẻ hơn 5%."
 
@@ -5193,6 +5223,9 @@ msgstr "Đang bán"
 msgid "Sells"
 msgstr "Bán"
 
+msgid "Sells %s, restocks the shelves from the storehouse and serves the customers."
+msgstr "Bán %s, bổ sung kệ từ kho và phục vụ khách."
+
 msgid "Sells for"
 msgstr "Bán được"
 
@@ -5213,6 +5246,9 @@ msgstr "Phục vụ người tiếp theo"
 
 msgid "Serves 20% faster"
 msgstr "Phục vụ nhanh hơn 20%"
+
+msgid "Serves the customers and restocks from the storehouse."
+msgstr "Phục vụ khách và bổ sung từ kho."
 
 msgid "Service"
 msgstr "Dịch vụ"
@@ -5562,6 +5598,9 @@ msgstr "Bắt đầu làm"
 msgid "Starts at"
 msgstr "Bắt đầu ở"
 
+msgid "Starts the workshops' recipes from the storehouse and collects what they make."
+msgstr "Bắt đầu công thức của xưởng từ kho và nhận thành phẩm."
+
 msgid "Stats"
 msgstr "Chỉ số"
 
@@ -5735,6 +5774,9 @@ msgstr "Mất"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Giảm một nửa thời gian còn lại của cây đang lớn."
+
+msgid "Takes the customers' orders for you."
+msgstr "Nhận đơn của khách thay bạn."
 
 msgid "Takoyaki"
 msgstr "Takoyaki"
@@ -6218,6 +6260,9 @@ msgstr "Xới bằng cuốc"
 
 msgid "Tilled"
 msgstr "Đã cày"
+
+msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
+msgstr "Xới ô trống, trồng thứ đơn cần (hoặc thứ đã mọc ở đó) và thu hoạch mọi ruộng chín."
 
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
@@ -7079,9 +7124,6 @@ msgstr "hãy làm ở cối xay thức ăn."
 
 msgid "masks"
 msgstr "mặt nạ"
-
-msgid "no seller yet"
-msgstr "chưa có người bán"
 
 msgid "nobody: the place serves by itself"
 msgstr "không có ai: chỗ này tự bán"

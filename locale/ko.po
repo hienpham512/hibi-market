@@ -2130,6 +2130,9 @@ msgstr "닭에게 먹이를 주면 먹을 때마다 달걀이 나와요."
 msgid "Feed your animals %d times"
 msgstr "동물에게 먹이 %d번 주기"
 
+msgid "Feeds every pen from the storehouse and collects the eggs, milk and wool."
+msgstr "창고 사료로 우리마다 먹이를 주고 달걀, 우유, 양털을 모아요."
+
 msgid "Fence tops"
 msgstr "울타리 위"
 
@@ -2193,6 +2196,9 @@ msgstr "주문 처리"
 msgid "Filled a board order"
 msgstr "게시판 주문을 채웠어요"
 
+msgid "Fills orders on the board with what is in the storehouse; may rush what an order waits on."
+msgstr "창고 물건으로 주문판의 주문을 채우고, 주문이 기다리는 걸 서두르게 할 수도 있어요."
+
 msgid "Finds"
 msgstr "발견한 것"
 
@@ -2252,6 +2258,9 @@ msgstr "낚시꾼"
 
 msgid "Fisherman wanted"
 msgstr "어부 구함"
+
+msgid "Fishes the waters you have opened and empties the fish traps."
+msgstr "열린 물가에서 낚시하고 통발을 비워요."
 
 msgid "Fishing"
 msgstr "낚시"
@@ -2456,6 +2465,9 @@ msgstr "채집"
 
 msgid "Gathering the goods…"
 msgstr "물건을 모으는 중…"
+
+msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
+msgstr "숲과 산에서 나무, 돌, 대나무, 약초를 모아요."
 
 msgid "Generous"
 msgstr "인심 좋음"
@@ -2747,6 +2759,9 @@ msgstr "오늘 수확"
 
 msgid "Harvested: %d"
 msgstr "수확: %d"
+
+msgid "Has no job: rests at home."
+msgstr "일이 없어요: 집에서 쉬어요."
 
 msgid "Have 16 residents"
 msgstr "주민 16명"
@@ -3228,6 +3243,9 @@ msgstr "변경 사항을 저장할까요?"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "오후 7시 이후에도 가판대를 채워 두세요: 밤엔 요괴가 장을 봐요."
 
+msgid "Keeps the storehouse tidy and carries goods where they are needed."
+msgstr "창고를 정리하고 필요한 곳에 물건을 날라요."
+
 msgid "Keepsake ema"
 msgstr "추억의 에마"
 
@@ -3515,6 +3533,9 @@ msgstr "실음"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "저것 봐: 닭, 초록 이랑, 돌보는 사람들. 할머니가 보셨다면 크게 웃으셨을 거야."
+
+msgid "Looks after the town's decorations: the atmosphere stays high."
+msgstr "마을 장식을 돌봐 분위기를 높게 유지해요."
 
 msgid "Loom house"
 msgstr "베틀 공방"
@@ -4031,6 +4052,9 @@ msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
+
+msgid "No seller there yet."
+msgstr "아직 판매원이 없어요."
 
 msgid "No skill points left: one comes with each Town level."
 msgstr "스킬 포인트가 없어요. 마을 레벨마다 하나씩 생겨요."
@@ -4554,6 +4578,9 @@ msgstr "무와 오이를 쌀겨에 절여요 (쓰케모노)."
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "버섯, 열매, 산나물을 따요."
 
+msgid "Picks ripe fruit and gives the trees the care they ask for."
+msgstr "익은 열매를 따고 나무가 원하는 손질을 해요."
+
 msgid "Picturesque"
 msgstr "그림 같은"
 
@@ -5019,6 +5046,9 @@ msgstr "방"
 msgid "Rope"
 msgstr "밧줄"
 
+msgid "Runs errands: carries goods between the farm and the market."
+msgstr "심부름: 농장과 시장 사이에서 물건을 날라요."
+
 msgid "Rush costs 5% less a rank."
 msgstr "랭크마다 서두르기 비용이 5% 줄어요."
 
@@ -5193,6 +5223,9 @@ msgstr "판매 중"
 msgid "Sells"
 msgstr "판매"
 
+msgid "Sells %s, restocks the shelves from the storehouse and serves the customers."
+msgstr "%s을(를) 팔고, 창고에서 선반을 채우고, 손님을 맞아요."
+
 msgid "Sells for"
 msgstr "판매가"
 
@@ -5213,6 +5246,9 @@ msgstr "다음 손님 응대"
 
 msgid "Serves 20% faster"
 msgstr "20% 빨리 응대"
+
+msgid "Serves the customers and restocks from the storehouse."
+msgstr "손님을 맞고 창고에서 채워요."
 
 msgid "Service"
 msgstr "서비스"
@@ -5562,6 +5598,9 @@ msgstr "만들기 시작"
 msgid "Starts at"
 msgstr "시작 레벨"
 
+msgid "Starts the workshops' recipes from the storehouse and collects what they make."
+msgstr "창고 재료로 작업장 레시피를 시작하고 만든 걸 모아요."
+
 msgid "Stats"
 msgstr "통계"
 
@@ -5735,6 +5774,9 @@ msgstr "걸리는 시간"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "자라는 작물의 남은 시간을 절반으로 줄여요."
+
+msgid "Takes the customers' orders for you."
+msgstr "손님 주문을 대신 받아요."
 
 msgid "Takoyaki"
 msgstr "타코야키"
@@ -6218,6 +6260,9 @@ msgstr "괭이로 갈기"
 
 msgid "Tilled"
 msgstr "갈았음"
+
+msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
+msgstr "맨땅을 갈고, 주문에 필요한 것(또는 전에 자란 것)을 심고, 다 익은 밭을 모두 수확해요."
 
 msgid "Time of day"
 msgstr "시간대"
@@ -7079,9 +7124,6 @@ msgstr "사료 방앗간에서 만드세요."
 
 msgid "masks"
 msgstr "가면"
-
-msgid "no seller yet"
-msgstr "아직 점원 없음"
 
 msgid "nobody: the place serves by itself"
 msgstr "아무도 없음: 가게가 스스로 팔아요"

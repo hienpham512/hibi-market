@@ -2130,6 +2130,9 @@ msgstr "鶏に餌をやると、食べるたびに卵が取れます。"
 msgid "Feed your animals %d times"
 msgstr "動物に%d回エサをあげる"
 
+msgid "Feeds every pen from the storehouse and collects the eggs, milk and wool."
+msgstr "蔵の餌で小屋の動物にみな餌をやり、卵や乳や羊毛を集めます。"
+
 msgid "Fence tops"
 msgstr "塀の上"
 
@@ -2193,6 +2196,9 @@ msgstr "注文に応える"
 msgid "Filled a board order"
 msgstr "掲示板の注文を納めた"
 
+msgid "Fills orders on the board with what is in the storehouse; may rush what an order waits on."
+msgstr "蔵の品で注文板の注文を納めます。注文が待つものを急がせることも。"
+
 msgid "Finds"
 msgstr "見つけたもの"
 
@@ -2252,6 +2258,9 @@ msgstr "釣り人"
 
 msgid "Fisherman wanted"
 msgstr "漁師募集"
+
+msgid "Fishes the waters you have opened and empties the fish traps."
+msgstr "開いた水辺で釣り、魚の罠を空けます。"
 
 msgid "Fishing"
 msgstr "釣り"
@@ -2456,6 +2465,9 @@ msgstr "採集"
 
 msgid "Gathering the goods…"
 msgstr "品物を集めています…"
+
+msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
+msgstr "森と山で木、石、竹、薬草を集めます。"
 
 msgid "Generous"
 msgstr "気前がいい"
@@ -2747,6 +2759,9 @@ msgstr "今日の収穫"
 
 msgid "Harvested: %d"
 msgstr "収穫：%d"
+
+msgid "Has no job: rests at home."
+msgstr "仕事なし：家で休みます。"
 
 msgid "Have 16 residents"
 msgstr "住民を16人にする"
@@ -3228,6 +3243,9 @@ msgstr "変更を確定しますか？"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "夜7時以降も屋台に品を置きましょう：夜は妖怪が買い物に来ます。"
 
+msgid "Keeps the storehouse tidy and carries goods where they are needed."
+msgstr "蔵を整え、必要な所へ品を運びます。"
+
 msgid "Keepsake ema"
 msgstr "思い出の絵馬"
 
@@ -3515,6 +3533,9 @@ msgstr "積み込み済み"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "見てごらん：鶏に、緑の畝に、世話をする人たち。おばあさんなら大笑いしただろうね。"
+
+msgid "Looks after the town's decorations: the atmosphere stays high."
+msgstr "町の飾りの世話をして、雰囲気を高く保ちます。"
 
 msgid "Loom house"
 msgstr "機織り小屋"
@@ -4031,6 +4052,9 @@ msgstr "種がもうありません。農園の店で買いましょう。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "種がありません。農園の入口のたまの店で売っています。"
+
+msgid "No seller there yet."
+msgstr "まだ売り子がいません。"
 
 msgid "No skill points left: one comes with each Town level."
 msgstr "スキルポイントがありません。町レベルが上がるたびに1つもらえます。"
@@ -4554,6 +4578,9 @@ msgstr "大根やきゅうりをぬかに漬けます（漬物）。"
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "キノコ・木の実・山菜を摘む。"
 
+msgid "Picks ripe fruit and gives the trees the care they ask for."
+msgstr "熟した実を摘み、木が求める手入れをします。"
+
 msgid "Picturesque"
 msgstr "絵のような"
 
@@ -5019,6 +5046,9 @@ msgstr "部屋"
 msgid "Rope"
 msgstr "縄"
 
+msgid "Runs errands: carries goods between the farm and the market."
+msgstr "使い走り：農場と市場のあいだで品を運びます。"
+
 msgid "Rush costs 5% less a rank."
 msgstr "ランクごとに急ぎの代金が5%安くなります。"
 
@@ -5193,6 +5223,9 @@ msgstr "販売中"
 msgid "Sells"
 msgstr "売るもの"
 
+msgid "Sells %s, restocks the shelves from the storehouse and serves the customers."
+msgstr "%sを売り、蔵から棚を補充し、客の相手をします。"
+
 msgid "Sells for"
 msgstr "売値"
 
@@ -5213,6 +5246,9 @@ msgstr "次の人を接客"
 
 msgid "Serves 20% faster"
 msgstr "20%早く接客"
+
+msgid "Serves the customers and restocks from the storehouse."
+msgstr "客の相手をし、蔵から補充します。"
 
 msgid "Service"
 msgstr "サービス"
@@ -5562,6 +5598,9 @@ msgstr "作り始めた"
 msgid "Starts at"
 msgstr "開始レベル"
 
+msgid "Starts the workshops' recipes from the storehouse and collects what they make."
+msgstr "蔵の材料で作業場の品づくりを始め、できた物を集めます。"
+
 msgid "Stats"
 msgstr "統計"
 
@@ -5735,6 +5774,9 @@ msgstr "かかる時間"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "育っている作物の残り時間を半分にします。"
+
+msgid "Takes the customers' orders for you."
+msgstr "客の注文を代わりに受けます。"
 
 msgid "Takoyaki"
 msgstr "たこ焼き"
@@ -6218,6 +6260,9 @@ msgstr "くわで耕す"
 
 msgid "Tilled"
 msgstr "耕した"
+
+msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
+msgstr "むき出しの畑を耕し、注文に要る物（または前の作物）を植え、実った畑をみな収穫します。"
 
 msgid "Time of day"
 msgstr "時間帯"
@@ -7079,9 +7124,6 @@ msgstr "飼料小屋で作りましょう。"
 
 msgid "masks"
 msgstr "お面"
-
-msgid "no seller yet"
-msgstr "まだ売り子なし"
 
 msgid "nobody: the place serves by itself"
 msgstr "誰もいません：店が自分で売ります"

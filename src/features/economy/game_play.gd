@@ -788,7 +788,9 @@ const JOB_ICONS: Dictionary = {"": "person", "fields": "seed_bag", "orchard": "p
 	"storehouse": "bundle", "errands": "bundle"}
 
 
-func _job_cards(jobs: Array[String]) -> Array:
+## D607 (the owner: "this card should tell what each job does, in detail; the same for the stalls and stores"): each
+## job's card: its name (a star on the favourite), its picture and what they will do there.
+func _job_cards(jobs: Array[String], favourite: String = "") -> Array:
 	var out: Array = []
 	for j: String in jobs:
 		var icon: String = String(JOB_ICONS.get(j, "person"))
@@ -796,8 +798,47 @@ func _job_cards(jobs: Array[String]) -> Array:
 			var t: TownBuildingData = game.lot_type(StringName(j.trim_prefix("store:")))
 			if t != null and not t.icon.is_empty():
 				icon = t.icon
-		out.append([_job_name(j), icon])
+		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j)])
 	return out
+
+
+const JOB_DETAILS: Dictionary = {
+	"": "Has no job: rests at home.",
+	"fields": "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field.",
+	"animals": "Feeds every pen from the storehouse and collects the eggs, milk and wool.",
+	"orchard": "Picks ripe fruit and gives the trees the care they ask for.",
+	"factories": "Starts the workshops' recipes from the storehouse and collects what they make.",
+	"orders": "Fills orders on the board with what is in the storehouse; may rush what an order waits on.",
+	"take_orders": "Takes the customers' orders for you.",
+	"fishing": "Fishes the waters you have opened and empties the fish traps.",
+	"gather": "Gathers wood, stone, bamboo and herbs in the forest and on the mountain.",
+	"storehouse": "Keeps the storehouse tidy and carries goods where they are needed.",
+	"errands": "Runs errands: carries goods between the farm and the market.",
+	"atmosphere": "Looks after the town's decorations: the atmosphere stays high."}
+const _WORDS_JOB_DETAILS: Array = ["Has no job: rests at home.",  # i18n
+	"Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field.",  # i18n
+	"Feeds every pen from the storehouse and collects the eggs, milk and wool.",  # i18n
+	"Picks ripe fruit and gives the trees the care they ask for.",  # i18n
+	"Starts the workshops' recipes from the storehouse and collects what they make.",  # i18n
+	"Fills orders on the board with what is in the storehouse; may rush what an order waits on.",  # i18n
+	"Takes the customers' orders for you.", "Fishes the waters you have opened and empties the fish traps.",  # i18n
+	"Gathers wood, stone, bamboo and herbs in the forest and on the mountain.",  # i18n
+	"Keeps the storehouse tidy and carries goods where they are needed.",  # i18n
+	"Runs errands: carries goods between the farm and the market.",  # i18n
+	"Looks after the town's decorations: the atmosphere stays high."]  # i18n
+
+
+func _job_details(job: String) -> String:
+	if job.begins_with("store:"):  # (a stall, store or restaurant: what it sells, who is there)
+		var id: String = job.trim_prefix("store:")
+		var t: TownBuildingData = game.lot_type(StringName(id))
+		var sells: String = tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells)))) if t != null and t.sells != &"" else ""
+		var line: String = (tr("Sells %s, restocks the shelves from the storehouse and serves the customers.") % sells) if not sells.is_empty() \
+			else tr("Serves the customers and restocks from the storehouse.")
+		if game.sellers_at(id, true).is_empty():
+			line += "  " + tr("No seller there yet.")
+		return line
+	return tr(String(JOB_DETAILS.get(job, "")))
 
 
 static func _hearts_text_for(n: int) -> String:
@@ -8358,7 +8399,7 @@ func _staff_row(who: String) -> Control:
 	row.add_child(col)
 	if d.fixed_job.is_empty():
 		var jobs: Array[String] = _jobs_for(d)  # (D559: the game's own picker of cards, not a system dropdown)
-		var pick: Button = CardPicker.button(_job_cards(jobs), jobs.find(String(s.job)),
+		var pick: Button = CardPicker.button(_job_cards(jobs, d.favourite), jobs.find(String(s.job)),
 			func(i: int) -> void: _assign(who, jobs[i]), tr("Job") + "  ·  " + game.staff_name(who), 170.0)
 		row.add_child(pick)
 	else:
@@ -8530,7 +8571,7 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	actions.add_theme_constant_override(&"separation", 10)
 	if d.fixed_job.is_empty():
 		var jobs: Array[String] = _jobs_for(d)  # (D559)
-		var pick: Button = CardPicker.button(_job_cards(jobs), jobs.find(String(s.get("job", ""))),
+		var pick: Button = CardPicker.button(_job_cards(jobs, d.favourite), jobs.find(String(s.get("job", ""))),
 			func(i: int) -> void:
 				await _assign(who, jobs[i])
 				_refresh_name_plates()
@@ -8642,77 +8683,28 @@ func _hire(d: StaffData, job: String = "") -> void:
 
 ## D524: the jobs a new hire can do, one button each (the places still without a seller first), and Later.
 func _pick_job(who: String, d: StaffData) -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 45
-	ModalGate.join(layer)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.02, 0.06, 0.55)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(shade)
-	var card: UiPanel = UiPanel.make(&"sheet", Vector4(22, 14, 22, 18))
-	card.anchor_left = 0.5
-	card.anchor_right = 0.5
-	card.anchor_top = 0.5
-	card.anchor_bottom = 0.5
-	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	card.grow_vertical = Control.GROW_DIRECTION_BOTH
-	card.custom_minimum_size = Vector2(420, 0)
-	layer.add_child(card)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override(&"separation", 8)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override(&"separation", 10)
-	col.add_child(head)
-	var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(who)))
-	head.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0, Color("ffd27a")))
-	var t: Label = UiStyle.title(tr("%s joins! Their job:") % game.staff_name(who), 15)
-	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	head.add_child(t)
+	# D607 (the owner: "improve the second like the first"): the same cards as the job field: each job's picture, name
+	# (a star on their favourite) and what they will do; the places with nobody yet first; ✕ for later
 	var jobs: Array[String] = _jobs_for(d).filter(func(j: String) -> bool: return not j.is_empty())
 	jobs.sort_custom(func(a: String, b: String) -> bool:  # (the places with nobody yet first)
 		var ea: bool = a.begins_with("store:") and game.sellers_at(a.trim_prefix("store:"), true).is_empty()
 		var eb: bool = b.begins_with("store:") and game.sellers_at(b.trim_prefix("store:"), true).is_empty()
 		return ea and not eb)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(380, mini(jobs.size(), 7) * 40)
-	col.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override(&"separation", 4)
-	scroll.add_child(list)
-	for job: String in jobs:
-		var label: String = _job_name(job)
-		if job.begins_with("store:") and game.sellers_at(job.trim_prefix("store:"), true).is_empty():
-			label += "  ·  " + tr("no seller yet")
-		var b: Button = UiStyle.night_button(label, 11)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 34)
-		if job == d.favourite:
-			b.icon = Icons.best("star")
-			b.add_theme_constant_override(&"icon_max_width", 18)
-		var jb: String = job
-		b.pressed.connect(func() -> void:
-			layer.queue_free()
-			var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": jb})
-			if a.accepted:
-				_sound(&"knock")
-				hud.toast(tr("%s starts work: %s.") % [game.staff_name(who), _job_name(jb)])
-			else:
-				_show_drop(a)
-			_refresh_window())
-		list.add_child(b)
-	var later: Button = UiStyle.button(tr("Later"), 11)
-	later.pressed.connect(func() -> void:
-		layer.queue_free()
-		_refresh_window())
-	col.add_child(later)
-	add_child(layer)
-	UiMotion.pop_in(card, 0.92)
+	var picker := CardPicker.new()
+	picker.title_text = tr("%s joins! Their job:") % game.staff_name(who)
+	picker.face = CustomerBook.portrait(StringName(GameState.staff_base(who)))
+	picker.options = _job_cards(jobs, d.favourite)
+	picker.current = -1
+	picker.on_pick = func(i: int) -> void:
+		var jb: String = jobs[i]
+		var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": jb})
+		if a.accepted:
+			_sound(&"knock")
+			hud.toast(tr("%s starts work: %s.") % [game.staff_name(who), _job_name(jb)])
+		else:
+			_show_drop(a)
+		_refresh_window()
+	get_tree().root.add_child(picker)
 
 
 func _assign(who: String, job: String) -> void:

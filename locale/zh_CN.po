@@ -2130,6 +2130,9 @@ msgstr "喂母鸡：每吃一顿就会下蛋。"
 msgid "Feed your animals %d times"
 msgstr "喂动物 %d 次"
 
+msgid "Feeds every pen from the storehouse and collects the eggs, milk and wool."
+msgstr "用仓库的饲料喂每个畜棚，收集蛋、奶和羊毛。"
+
 msgid "Fence tops"
 msgstr "围栏顶"
 
@@ -2193,6 +2196,9 @@ msgstr "完成订单"
 msgid "Filled a board order"
 msgstr "完成了告示板订单"
 
+msgid "Fills orders on the board with what is in the storehouse; may rush what an order waits on."
+msgstr "用仓库里的东西完成订单板上的订单；也可以加速订单等待的东西。"
+
 msgid "Finds"
 msgstr "发现"
 
@@ -2252,6 +2258,9 @@ msgstr "钓鱼人"
 
 msgid "Fisherman wanted"
 msgstr "招募渔夫"
+
+msgid "Fishes the waters you have opened and empties the fish traps."
+msgstr "在开放的水域钓鱼，并清空鱼笼。"
 
 msgid "Fishing"
 msgstr "钓鱼"
@@ -2456,6 +2465,9 @@ msgstr "采集"
 
 msgid "Gathering the goods…"
 msgstr "正在收集货物…"
+
+msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
+msgstr "在森林和山上采集木头、石头、竹子和草药。"
 
 msgid "Generous"
 msgstr "大方"
@@ -2747,6 +2759,9 @@ msgstr "今日收获"
 
 msgid "Harvested: %d"
 msgstr "收获：%d"
+
+msgid "Has no job: rests at home."
+msgstr "没有工作：在家休息。"
 
 msgid "Have 16 residents"
 msgstr "拥有 16 位居民"
@@ -3228,6 +3243,9 @@ msgstr "保留这些更改？"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "晚上7点后也要让摊位有货：夜里妖怪来买东西。"
 
+msgid "Keeps the storehouse tidy and carries goods where they are needed."
+msgstr "整理仓库，把货物送到需要的地方。"
+
 msgid "Keepsake ema"
 msgstr "纪念绘马"
 
@@ -3515,6 +3533,9 @@ msgstr "已装船"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "看啊：母鸡、一排排绿苗，还有照料它们的人。你奶奶一定会笑出声来。"
+
+msgid "Looks after the town's decorations: the atmosphere stays high."
+msgstr "照看小镇的装饰：让氛围保持高涨。"
 
 msgid "Loom house"
 msgstr "织布坊"
@@ -4031,6 +4052,9 @@ msgstr "没有种子了：去农场商店再买。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "没有种子：农场门口阿珠的商店有卖。"
+
+msgid "No seller there yet."
+msgstr "那里还没有售货员。"
 
 msgid "No skill points left: one comes with each Town level."
 msgstr "没有技能点了：每升一级城镇等级得一点。"
@@ -4554,6 +4578,9 @@ msgstr "用米糠腌萝卜和黄瓜（腌菜）。"
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "采蘑菇、浆果和野菜。"
 
+msgid "Picks ripe fruit and gives the trees the care they ask for."
+msgstr "摘成熟的果子，照料果树的需要。"
+
 msgid "Picturesque"
 msgstr "如画的"
 
@@ -5019,6 +5046,9 @@ msgstr "房间"
 msgid "Rope"
 msgstr "绳子"
 
+msgid "Runs errands: carries goods between the farm and the market."
+msgstr "跑腿：在农场和集市之间运货。"
+
 msgid "Rush costs 5% less a rank."
 msgstr "每级加速花费少5%。"
 
@@ -5193,6 +5223,9 @@ msgstr "销售中"
 msgid "Sells"
 msgstr "出售"
 
+msgid "Sells %s, restocks the shelves from the storehouse and serves the customers."
+msgstr "卖%s，从仓库补货架，招待客人。"
+
 msgid "Sells for"
 msgstr "售价"
 
@@ -5213,6 +5246,9 @@ msgstr "招待下一位"
 
 msgid "Serves 20% faster"
 msgstr "接待快20%"
+
+msgid "Serves the customers and restocks from the storehouse."
+msgstr "招待客人，从仓库补货。"
 
 msgid "Service"
 msgstr "服务"
@@ -5562,6 +5598,9 @@ msgstr "开始制作"
 msgid "Starts at"
 msgstr "起始等级"
 
+msgid "Starts the workshops' recipes from the storehouse and collects what they make."
+msgstr "用仓库的材料开始作坊的配方，并收取成品。"
+
 msgid "Stats"
 msgstr "统计"
 
@@ -5735,6 +5774,9 @@ msgstr "耗时"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "让正在生长的作物剩余时间减半。"
+
+msgid "Takes the customers' orders for you."
+msgstr "替你接下客人的订单。"
 
 msgid "Takoyaki"
 msgstr "章鱼烧"
@@ -6218,6 +6260,9 @@ msgstr "用锄头翻地"
 
 msgid "Tilled"
 msgstr "翻地"
+
+msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
+msgstr "翻裸土，种订单需要的（或原来种的），收获所有成熟的田。"
 
 msgid "Time of day"
 msgstr "时段"
@@ -7079,9 +7124,6 @@ msgstr "去饲料磨坊制作吧。"
 
 msgid "masks"
 msgstr "面具"
-
-msgid "no seller yet"
-msgstr "还没有店员"
 
 msgid "nobody: the place serves by itself"
 msgstr "没有人：店铺自己卖"

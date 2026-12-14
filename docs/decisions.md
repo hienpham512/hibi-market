@@ -7295,3 +7295,11 @@ farm_plots, helpers_day/night, fishers, waters, market_land, bridges, restaurant
 StoryChapter has people and pictures; the goal card has a book button: the book's page for each chapter shows its
 people's faces and its pictures, its words (a chapter under way: its beginning only) and its tasks ticked when done;
 chapters not reached are closed ("Opens after chapter n"). A save that already finished the story stays finished.
+
+## D607 — Job cards say what the job does; "joins!" uses the same cards (14 Dec 2026)
+The owner (the job picker, then the "Hiro 2 joins! Their job:" list): "this card should tell what each job does, in
+detail; improve the second like the first; the same for the stalls and stores". CardPicker cards may carry a line of
+what each one is (bigger cards then) and the picker a face by its title. Every job has its line (GamePlay.JOB_DETAILS:
+fields, animals, orchard, factories, orders, fishing, gathering…); a stall, store or restaurant says what it sells,
+that the seller restocks and serves, and whether it has no seller yet; the favourite job has a star. The "joins!" card is
+now that picker (face, the jobs as cards, the empty places first, ✕ for later).

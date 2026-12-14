@@ -2130,6 +2130,9 @@ msgstr "Кормите кур: после каждой кормёжки буду
 msgid "Feed your animals %d times"
 msgstr "Покормить животных %d раз"
 
+msgid "Feeds every pen from the storehouse and collects the eggs, milk and wool."
+msgstr "Кормит все загоны со склада и собирает яйца, молоко и шерсть."
+
 msgid "Fence tops"
 msgstr "Верх заборов"
 
@@ -2193,6 +2196,9 @@ msgstr "Выполнить заказ"
 msgid "Filled a board order"
 msgstr "Выполнил заказ с доски"
 
+msgid "Fills orders on the board with what is in the storehouse; may rush what an order waits on."
+msgstr "Выполняет заказы с доски со склада; может ускорить то, чего ждёт заказ."
+
 msgid "Finds"
 msgstr "Находки"
 
@@ -2252,6 +2258,9 @@ msgstr "Рыбак"
 
 msgid "Fisherman wanted"
 msgstr "Нужен рыбак"
+
+msgid "Fishes the waters you have opened and empties the fish traps."
+msgstr "Ловит в открытых водах и опустошает верши."
 
 msgid "Fishing"
 msgstr "Рыбалка"
@@ -2456,6 +2465,9 @@ msgstr "Сбор"
 
 msgid "Gathering the goods…"
 msgstr "Собираем товары…"
+
+msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
+msgstr "Собирает дерево, камень, бамбук и травы в лесу и в горах."
 
 msgid "Generous"
 msgstr "Щедрая"
@@ -2747,6 +2759,9 @@ msgstr "Собрано сегодня"
 
 msgid "Harvested: %d"
 msgstr "Собрано: %d"
+
+msgid "Has no job: rests at home."
+msgstr "Без работы: отдыхает дома."
 
 msgid "Have 16 residents"
 msgstr "16 жителей"
@@ -3228,6 +3243,9 @@ msgstr "Сохранить изменения?"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Держите прилавки полными после 19:00: ночью покупают духи."
 
+msgid "Keeps the storehouse tidy and carries goods where they are needed."
+msgstr "Следит за складом и носит товары, куда нужно."
+
 msgid "Keepsake ema"
 msgstr "Памятная эма"
 
@@ -3515,6 +3533,9 @@ msgstr "Погружено"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Только посмотрите: куры, зелёные грядки и люди при деле. Ваша бабушка рассмеялась бы."
+
+msgid "Looks after the town's decorations: the atmosphere stays high."
+msgstr "Ухаживает за украшениями города: атмосфера остаётся высокой."
 
 msgid "Loom house"
 msgstr "Ткацкая"
@@ -4031,6 +4052,9 @@ msgstr "Семена кончились: купите в фермерской л
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
+
+msgid "No seller there yet."
+msgstr "Продавца там ещё нет."
 
 msgid "No skill points left: one comes with each Town level."
 msgstr "Нет очков навыков: одно за каждый уровень города."
@@ -4554,6 +4578,9 @@ msgstr "Солит дайкон и огурцы в рисовых отрубях
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Собирает грибы, ягоды и дикие травы."
 
+msgid "Picks ripe fruit and gives the trees the care they ask for."
+msgstr "Собирает спелые плоды и ухаживает за деревьями, как им нужно."
+
 msgid "Picturesque"
 msgstr "живописный"
 
@@ -5019,6 +5046,9 @@ msgstr "Комнаты"
 msgid "Rope"
 msgstr "Верёвка"
 
+msgid "Runs errands: carries goods between the farm and the market."
+msgstr "Бегает по делам: носит товары между фермой и рынком."
+
 msgid "Rush costs 5% less a rank."
 msgstr "Ускорение дешевле на 5% за ранг."
 
@@ -5193,6 +5223,9 @@ msgstr "Торгует"
 msgid "Sells"
 msgstr "Продаёт"
 
+msgid "Sells %s, restocks the shelves from the storehouse and serves the customers."
+msgstr "Продаёт: %s; пополняет полки со склада и обслуживает покупателей."
+
 msgid "Sells for"
 msgstr "Продаётся за"
 
@@ -5213,6 +5246,9 @@ msgstr "Обслужить следующего"
 
 msgid "Serves 20% faster"
 msgstr "Обслуживает на 20% быстрее"
+
+msgid "Serves the customers and restocks from the storehouse."
+msgstr "Обслуживает покупателей и пополняет со склада."
 
 msgid "Service"
 msgstr "Услуга"
@@ -5562,6 +5598,9 @@ msgstr "Начато"
 msgid "Starts at"
 msgstr "Начинает с"
 
+msgid "Starts the workshops' recipes from the storehouse and collects what they make."
+msgstr "Запускает рецепты мастерских со склада и забирает готовое."
+
 msgid "Stats"
 msgstr "Показатели"
 
@@ -5735,6 +5774,9 @@ msgstr "Занимает"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Сокращает оставшееся время роста вдвое."
+
+msgid "Takes the customers' orders for you."
+msgstr "Принимает заказы покупателей за вас."
 
 msgid "Takoyaki"
 msgstr "Такояки"
@@ -6218,6 +6260,9 @@ msgstr "Вскопать мотыгой"
 
 msgid "Tilled"
 msgstr "Вспахано"
+
+msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
+msgstr "Вскапывает голые грядки, сажает то, что нужно заказам (или что там росло), и убирает все спелые поля."
 
 msgid "Time of day"
 msgstr "Время суток"
@@ -7079,9 +7124,6 @@ msgstr "сделайте его на кормовой мельнице."
 
 msgid "masks"
 msgstr "маски"
-
-msgid "no seller yet"
-msgstr "ещё нет продавца"
 
 msgid "nobody: the place serves by itself"
 msgstr "никого: место продаёт само"

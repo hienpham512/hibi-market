@@ -2130,6 +2130,9 @@ msgstr "Nourrissez les poules : des œufs après chaque repas."
 msgid "Feed your animals %d times"
 msgstr "Nourrir vos animaux %d fois"
 
+msgid "Feeds every pen from the storehouse and collects the eggs, milk and wool."
+msgstr "Nourrit chaque enclos avec l'entrepôt et ramasse œufs, lait et laine."
+
 msgid "Fence tops"
 msgstr "Le haut des clôtures"
 
@@ -2193,6 +2196,9 @@ msgstr "Honorer la commande"
 msgid "Filled a board order"
 msgstr "A rempli une commande du tableau"
 
+msgid "Fills orders on the board with what is in the storehouse; may rush what an order waits on."
+msgstr "Remplit les commandes du tableau avec l'entrepôt ; peut presser ce qu'une commande attend."
+
 msgid "Finds"
 msgstr "Trouvailles"
 
@@ -2252,6 +2258,9 @@ msgstr "Pêcheur"
 
 msgid "Fisherman wanted"
 msgstr "Pêcheur recherché"
+
+msgid "Fishes the waters you have opened and empties the fish traps."
+msgstr "Pêche dans les eaux ouvertes et vide les nasses."
 
 msgid "Fishing"
 msgstr "Pêche"
@@ -2456,6 +2465,9 @@ msgstr "Cueillette"
 
 msgid "Gathering the goods…"
 msgstr "Rassemblement des marchandises…"
+
+msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
+msgstr "Ramasse bois, pierre, bambou et herbes dans la forêt et sur la montagne."
 
 msgid "Generous"
 msgstr "Généreuse"
@@ -2747,6 +2759,9 @@ msgstr "Récolté aujourd'hui"
 
 msgid "Harvested: %d"
 msgstr "Récolté : %d"
+
+msgid "Has no job: rests at home."
+msgstr "Sans travail : se repose chez lui."
 
 msgid "Have 16 residents"
 msgstr "Avoir 16 habitants"
@@ -3228,6 +3243,9 @@ msgstr "Garder vos changements ?"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Gardez vos étals garnis après 19 h : les esprits font leurs achats la nuit."
 
+msgid "Keeps the storehouse tidy and carries goods where they are needed."
+msgstr "Range l'entrepôt et porte les produits là où il faut."
+
 msgid "Keepsake ema"
 msgstr "Ema souvenir"
 
@@ -3515,6 +3533,9 @@ msgstr "Chargée"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Regardez : des poules, des rangs de verdure et des gens pour s'en occuper. Votre grand-mère éclaterait de rire."
+
+msgid "Looks after the town's decorations: the atmosphere stays high."
+msgstr "Entretient les décorations de la ville : l'ambiance reste haute."
 
 msgid "Loom house"
 msgstr "Maison du métier à tisser"
@@ -4031,6 +4052,9 @@ msgstr "Plus de graines : achetez-en à la boutique de la ferme."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Pas de graines : la boutique de Tama, à l'entrée de la ferme, en vend."
+
+msgid "No seller there yet."
+msgstr "Pas encore de vendeur."
 
 msgid "No skill points left: one comes with each Town level."
 msgstr "Plus de points de compétence : un par niveau de ville."
@@ -4554,6 +4578,9 @@ msgstr "Confit daikon et concombres dans le son de riz (tsukemono)."
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Cueille champignons, baies et plantes sauvages."
 
+msgid "Picks ripe fruit and gives the trees the care they ask for."
+msgstr "Cueille les fruits mûrs et donne aux arbres les soins demandés."
+
 msgid "Picturesque"
 msgstr "pittoresque"
 
@@ -5019,6 +5046,9 @@ msgstr "Pièces"
 msgid "Rope"
 msgstr "Corde"
 
+msgid "Runs errands: carries goods between the farm and the market."
+msgstr "Fait les courses : porte les produits entre la ferme et le marché."
+
 msgid "Rush costs 5% less a rank."
 msgstr "Presser coûte 5 % de moins par rang."
 
@@ -5193,6 +5223,9 @@ msgstr "En vente"
 msgid "Sells"
 msgstr "Vend"
 
+msgid "Sells %s, restocks the shelves from the storehouse and serves the customers."
+msgstr "Vend des %s, regarnit les étagères depuis l'entrepôt et sert les clients."
+
 msgid "Sells for"
 msgstr "Se vend"
 
@@ -5213,6 +5246,9 @@ msgstr "Servir le suivant"
 
 msgid "Serves 20% faster"
 msgstr "Sert 20 % plus vite"
+
+msgid "Serves the customers and restocks from the storehouse."
+msgstr "Sert les clients et regarnit depuis l'entrepôt."
 
 msgid "Service"
 msgstr "Service"
@@ -5562,6 +5598,9 @@ msgstr "A lancé"
 msgid "Starts at"
 msgstr "Commence au"
 
+msgid "Starts the workshops' recipes from the storehouse and collects what they make."
+msgstr "Lance les recettes des ateliers avec l'entrepôt et récupère ce qu'ils font."
+
 msgid "Stats"
 msgstr "Statistiques"
 
@@ -5735,6 +5774,9 @@ msgstr "Durée"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Retire la moitié du temps restant d'une culture."
+
+msgid "Takes the customers' orders for you."
+msgstr "Prend les commandes des clients pour vous."
 
 msgid "Takoyaki"
 msgstr "Takoyaki"
@@ -6218,6 +6260,9 @@ msgstr "Labourer à la houe"
 
 msgid "Tilled"
 msgstr "Labouré"
+
+msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
+msgstr "Laboure les parcelles nues, plante ce que les commandes demandent (ou ce qui y poussait) et récolte chaque champ mûr."
 
 msgid "Time of day"
 msgstr "Moment de la journée"
@@ -7079,9 +7124,6 @@ msgstr "fabriquez-en au moulin à fourrage."
 
 msgid "masks"
 msgstr "masques"
-
-msgid "no seller yet"
-msgstr "pas encore de vendeur"
 
 msgid "nobody: the place serves by itself"
 msgstr "personne : le lieu vend tout seul"
