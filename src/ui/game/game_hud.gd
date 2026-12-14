@@ -973,6 +973,12 @@ func show_goals(entries: Array, title: String = "") -> void:
 	_fill_goals()
 
 
+## D671: only the card's title (the time left on the orders of the day), its rows as they are.
+func set_goals_title(title: String) -> void:
+	if _goals_title != null:
+		_goals_title.text = title
+
+
 func _fill_goals() -> void:
 	if _goals == null:
 		return
@@ -1022,7 +1028,7 @@ func _fill_goals() -> void:
 		var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
 		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		line.add_child(count)
-		if e.done:
+		if e.done and e.has("claim"):  # (D671: a challenge of the day turns green; only the pack is claimed)
 			var claim: Callable = e.claim
 			var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
 			b.pressed.connect(func() -> void: claim.call())

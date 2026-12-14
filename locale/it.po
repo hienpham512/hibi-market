@@ -222,6 +222,9 @@ msgstr "%s ti lascia un regalo: %d semi di %s."
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s ti lascia un regalo raro: %s (in deposito, in modalità costruzione)."
 
+msgid "%s left"
+msgstr "mancano %s"
+
 msgid "%s left a rare sapling: %s (stored in build mode)"
 msgstr "%s ha lasciato un alberello raro: %s (riposto in modalità costruzione)"
 
@@ -1167,6 +1170,9 @@ msgstr "Indaffarato: fila lunga"
 msgid "Buy"
 msgstr "Compra"
 
+msgid "Buy %d goods from the trade ship"
+msgstr "Compra %d merci dalla nave mercantile"
+
 msgid "Buy 2 more field plots"
 msgstr "Comprare altri 2 appezzamenti"
 
@@ -1257,6 +1263,9 @@ msgstr "Laboratorio di candele"
 msgid "Captain Funaki"
 msgstr "Capitano Funaki"
 
+msgid "Care for plants %d times"
+msgstr "Cura le piante %d volte"
+
 msgid "Cared for"
 msgstr "Ha curato"
 
@@ -1286,6 +1295,9 @@ msgstr "Cuccia del gatto"
 
 msgid "Catch %d fish"
 msgstr "Pescare %d pesci"
+
+msgid "Catch %d things in the waters"
+msgstr "Pesca %d cose in acqua"
 
 msgid "Catch 10 fish"
 msgstr "Pescare 10 pesci"
@@ -1863,6 +1875,9 @@ msgstr "Elimina tutto"
 msgid "Deliver"
 msgstr "Consegna"
 
+msgid "Deliver %d customers' orders"
+msgstr "Consegna %d ordini dei clienti"
+
 msgid "Deliver %d orders"
 msgstr "Consegnare %d ordini"
 
@@ -1904,6 +1919,9 @@ msgstr "Annulla: disfa tutto da quando hai aperto la modalità costruzione"
 
 msgid "Do not disturb"
 msgstr "Non disturbare"
+
+msgid "Do some work"
+msgstr "Fai un po' di lavoro"
 
 msgid "Don't buy"
 msgstr "Non comprare"
@@ -2010,6 +2028,9 @@ msgstr "Ogni livello del paese apre nuove colture, ricette, edifici e decorazion
 msgid "Early riser"
 msgstr "Mattiniero"
 
+msgid "Earn %d銭 from sales"
+msgstr "Guadagna %d銭 dalle vendite"
+
 msgid "Earned"
 msgstr "Guadagnato"
 
@@ -2091,9 +2112,6 @@ msgstr "Le sere vicino al ponte"
 msgid "Every chapter"
 msgstr "Tutti i capitoli"
 
-msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
-msgstr "Tutti i capitoli sono completi: la Grande Lanterna arde di nuovo. Continua a far crescere il tuo paese!"
-
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Tutte le casse caricate! Un premio in kokorozuke."
 
@@ -2102,6 +2120,9 @@ msgstr "Ogni decorazione e attrazione aggiunge atmosfera."
 
 msgid "Every fish"
 msgstr "Tutti i pesci"
+
+msgid "Every order done: open your reward pack!"
+msgstr "Tutto fatto: apri il tuo pacco premio!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Tutte le postazioni del laboratorio sono occupate: ritira o miglioralo."
@@ -2244,6 +2265,9 @@ msgstr "Nutri tutti"
 msgid "Feed mill"
 msgstr "Mulino del mangime"
 
+msgid "Feed the animals %d times"
+msgstr "Nutri gli animali %d volte"
+
 msgid "Feed the animals: they give after each meal."
 msgstr "Nutri gli animali: danno qualcosa dopo ogni pasto."
 
@@ -2298,6 +2322,9 @@ msgstr "Cinquanta ordini"
 msgid "Fifty sold to spirits"
 msgstr "Cinquanta vendite agli spiriti"
 
+msgid "Fill %d neighbours' requests"
+msgstr "Soddisfa %d richieste dei vicini"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Completa 2 ordini della barca mercantile"
 
@@ -2333,6 +2360,9 @@ msgstr "Rifinitura fine"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Buona merce, brava gente. Tornerò ogni settimana!"
+
+msgid "Fine reward pack"
+msgstr "Pacco premio pregiato"
 
 msgid "Finish building first"
 msgstr "Prima finisci di costruire"
@@ -2604,6 +2634,9 @@ msgstr "Cancello del giardino"
 msgid "Garden house"
 msgstr "Casa con giardino"
 
+msgid "Gather %d times in the forest or the mountain"
+msgstr "Raccogli %d volte nel bosco o in montagna"
+
 msgid "Gather materials %d times"
 msgstr "Raccogliere materiali %d volte"
 
@@ -2760,6 +2793,9 @@ msgstr "Buongustaio"
 msgid "Grafter"
 msgstr "Innestatore"
 
+msgid "Grand reward pack"
+msgstr "Gran pacco premio"
+
 msgid "Grandfather Kame"
 msgstr "Nonno Kame"
 
@@ -2903,6 +2939,9 @@ msgstr "Haru sta camminando verso ogni santuario del paese. Il tuo mercato è un
 
 msgid "Harvest"
 msgstr "Raccogli"
+
+msgid "Harvest %d %s"
+msgstr "Raccogli %d %s"
 
 msgid "Harvest %d fields"
 msgstr "Raccogliere %d campi"
@@ -3564,6 +3603,9 @@ msgstr "Riva del lago, nord"
 msgid "Land"
 msgstr "Terreno"
 
+msgid "Land a rare catch or better"
+msgstr "Fai una cattura rara o migliore"
+
 msgid "Land deed"
 msgstr "Atto fondiario"
 
@@ -3750,6 +3792,9 @@ msgstr "Cobite"
 msgid "Load %d"
 msgstr "Carica %d"
 
+msgid "Load %d crates on the trade ship"
+msgstr "Carica %d casse sulla nave mercantile"
+
 msgid "Load all"
 msgstr "Tutto"
 
@@ -3833,6 +3878,9 @@ msgstr "Prodotto in un laboratorio o cucinato a una bancarella."
 
 msgid "Make"
 msgstr "Produci"
+
+msgid "Make %d %s"
+msgstr "Prepara %d %s"
 
 msgid "Make green tea"
 msgstr "Prepara tè verde"
@@ -4746,6 +4794,12 @@ msgstr "Addetto alle ordinazioni"
 msgid "Orders"
 msgstr "Ordini"
 
+msgid "Orders of the day"
+msgstr "Ordini del giorno"
+
+msgid "Orders of the day: all done!"
+msgstr "Ordini del giorno: tutto fatto!"
+
 msgid "Orders pay 4% more a rank."
 msgstr "Gli ordini pagano il 4% in più per grado."
 
@@ -5331,6 +5385,9 @@ msgstr "Restituiti"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Restituito a %s: ♥ +1 ciascuno"
 
+msgid "Reward pack"
+msgstr "Pacco premio"
+
 msgid "Rhinoceros beetle"
 msgstr "Scarabeo rinoceronte"
 
@@ -5550,8 +5607,20 @@ msgstr "Semi, alberelli, attrezzi agricoli, animali e decorazioni.\nI semi compr
 msgid "Sell"
 msgstr "Vendi"
 
+msgid "Sell %d %s"
+msgstr "Vendi %d %s"
+
 msgid "Sell %d goods at the market"
 msgstr "Vendere %d prodotti al mercato"
+
+msgid "Sell %d goods at your %s places"
+msgstr "Vendi %d merci nei tuoi posti %s"
+
+msgid "Sell %d goods to the spirits at night"
+msgstr "Vendi %d merci agli spiriti di notte"
+
+msgid "Sell %d goods today"
+msgstr "Vendi %d merci oggi"
 
 msgid "Sell 1 · %d銭"
 msgstr "Vendi 1 · %d銭"
@@ -6752,6 +6821,9 @@ msgstr "Oggi"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "Oggi Asa è venuta con il papà, camminando piano insieme. Della lista non aveva proprio bisogno."
+
+msgid "Today's orders are done. A new list comes with the next day."
+msgstr "Gli ordini del giorno sono fatti. Una nuova lista arriva il giorno dopo."
 
 msgid "Today's special: %s sells for double."
 msgstr "Speciale di oggi: %s si vende al doppio."

@@ -7738,3 +7738,20 @@ each branch's name on a vermilion seal tag with a gold edge.
 The owner: "the snow on the umbrella doesn't look good: remove it, keep it as it was". Umbrellas and parasols (models
 named parasol, umbrella, wagasa, karakasa, bangasa, nodate: the umbrella shop's stall, the beach parasol…) get their own
 copies of their materials with no snow (ToonMaterials.CLEAN_OF_SNOW); everything else keeps D669's snow.
+
+## D671 — The orders of the day: the end game's 24-minute challenges and their reward packs (14 Dec 2026)
+The owner: "after all the chapters, the orders of the day for 24 minutes: sell 5 ramen at the restaurant, sell 1000
+vegetables today, export things…, challenges with what the player's level can do (the ships, exports and imports,
+farming, the woods and the mountain); the end game, so make it good; finishing the list in the 24 minutes gives a pack
+of rewards with kokorozuke, decorations, materials; sometimes better, at random".
+- Once the story is over, each game day (24 min) has six challenges (DailyOrders), drawn from what the player already
+  does and sized to their level: sell a good they have sold (sold_item_), sell at a kind of place (sold_in_), sell any,
+  earn from sales (sales_coins), make or harvest a good they have made or grown, catch in the waters, land a rare catch
+  (level 8+), gather in the woods and mountain, load crates on / buy from the trade ship (when the ships come), deliver
+  customers' orders, sell to spirits at night, fill neighbours' requests, feed the animals, care for plants. Each counts
+  from the list's start (lifetime counters; sales while away don't count).
+- The chapter card shows them ("Orders of the day · 14:32 left"), each green once done (no claim of its own); all done
+  within the day: "open your reward pack" (claimable after the day turns too: a pack earned is never lost; the next list
+  waits for it). The pack: normal 70%, fine 25%, grand 5%: coins (500 + 40/level, ×2, ×3), kokorozuke (15/40/90),
+  2–4 materials, one to three decorations (finer ones for the better packs), and land deeds in a grand one. PackCard
+  shows it: its colour, turning rays (sparkles for the better ones), each thing coming out of it in turn.

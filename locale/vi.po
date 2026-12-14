@@ -222,6 +222,9 @@ msgstr "%s để lại quà: %d gói hạt %s."
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)."
 
+msgid "%s left"
+msgstr "còn %s"
+
 msgid "%s left a rare sapling: %s (stored in build mode)"
 msgstr "%s để lại một cây giống hiếm: %s (cất trong chế độ xây dựng)"
 
@@ -1167,6 +1170,9 @@ msgstr "Bận rộn: hàng dài"
 msgid "Buy"
 msgstr "Mua"
 
+msgid "Buy %d goods from the trade ship"
+msgstr "Mua %d món từ tàu buôn"
+
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
 
@@ -1257,6 +1263,9 @@ msgstr "Xưởng nến"
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
 
+msgid "Care for plants %d times"
+msgstr "Chăm cây %d lần"
+
 msgid "Cared for"
 msgstr "Đã chăm sóc"
 
@@ -1286,6 +1295,9 @@ msgstr "Ổ mèo"
 
 msgid "Catch %d fish"
 msgstr "Câu %d con cá"
+
+msgid "Catch %d things in the waters"
+msgstr "Câu được %d lần"
 
 msgid "Catch 10 fish"
 msgstr "Câu 10 con cá"
@@ -1863,6 +1875,9 @@ msgstr "Xóa tất cả"
 msgid "Deliver"
 msgstr "Giao"
 
+msgid "Deliver %d customers' orders"
+msgstr "Giao %d đơn của khách"
+
 msgid "Deliver %d orders"
 msgstr "Giao %d đơn hàng"
 
@@ -1904,6 +1919,9 @@ msgstr "Hủy: hoàn tác mọi thứ kể từ khi mở chế độ xây dựng
 
 msgid "Do not disturb"
 msgstr "Không làm phiền"
+
+msgid "Do some work"
+msgstr "Làm chút việc"
 
 msgid "Don't buy"
 msgstr "Không mua"
@@ -2010,6 +2028,9 @@ msgstr "Mỗi cấp thị trấn mở ra cây trồng, công thức, công trìn
 msgid "Early riser"
 msgstr "Dậy sớm"
 
+msgid "Earn %d銭 from sales"
+msgstr "Kiếm %d銭 từ bán hàng"
+
 msgid "Earned"
 msgstr "Thu được"
 
@@ -2091,9 +2112,6 @@ msgstr "Buổi tối gần cây cầu"
 msgid "Every chapter"
 msgstr "Mọi chương"
 
-msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
-msgstr "Đã xong mọi chương: Đại Đèn Lồng lại sáng. Hãy tiếp tục phát triển thị trấn nhé!"
-
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Đã chất xong mọi thùng! Thưởng thêm kokorozuke."
 
@@ -2102,6 +2120,9 @@ msgstr "Mỗi đồ trang trí và điểm tham quan đều thêm bầu không k
 
 msgid "Every fish"
 msgstr "Mọi loài cá"
+
+msgid "Every order done: open your reward pack!"
+msgstr "Hoàn thành hết: mở gói phần thưởng!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Mọi chỗ trong xưởng đều đang làm: hãy nhận hoặc nâng cấp."
@@ -2244,6 +2265,9 @@ msgstr "Cho tất cả ăn"
 msgid "Feed mill"
 msgstr "Cối xay thức ăn"
 
+msgid "Feed the animals %d times"
+msgstr "Cho thú ăn %d lần"
+
 msgid "Feed the animals: they give after each meal."
 msgstr "Cho động vật ăn: mỗi bữa ăn chúng sẽ cho thứ gì đó."
 
@@ -2298,6 +2322,9 @@ msgstr "Năm mươi đơn"
 msgid "Fifty sold to spirits"
 msgstr "Bán cho yêu quái năm mươi món"
 
+msgid "Fill %d neighbours' requests"
+msgstr "Đáp ứng %d yêu cầu của hàng xóm"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Hoàn thành 2 đơn của thuyền buôn"
 
@@ -2333,6 +2360,9 @@ msgstr "Hoàn thiện tinh xảo"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
+
+msgid "Fine reward pack"
+msgstr "Gói thưởng hảo hạng"
 
 msgid "Finish building first"
 msgstr "Hãy xây xong trước"
@@ -2604,6 +2634,9 @@ msgstr "Cổng vườn"
 msgid "Garden house"
 msgstr "Nhà có vườn"
 
+msgid "Gather %d times in the forest or the mountain"
+msgstr "Nhặt %d lần trong rừng hoặc trên núi"
+
 msgid "Gather materials %d times"
 msgstr "Nhặt nguyên liệu %d lần"
 
@@ -2760,6 +2793,9 @@ msgstr "Người sành ăn"
 msgid "Grafter"
 msgstr "Người ghép cây"
 
+msgid "Grand reward pack"
+msgstr "Gói thưởng thượng hạng"
+
 msgid "Grandfather Kame"
 msgstr "Ông Kame"
 
@@ -2903,6 +2939,9 @@ msgstr "Haru đang đi bộ đến mọi ngôi đền trong xứ. Khu chợ củ
 
 msgid "Harvest"
 msgstr "Thu hoạch"
+
+msgid "Harvest %d %s"
+msgstr "Thu hoạch %d %s"
 
 msgid "Harvest %d fields"
 msgstr "Thu hoạch %d ô ruộng"
@@ -3564,6 +3603,9 @@ msgstr "Bờ hồ, phía bắc"
 msgid "Land"
 msgstr "Đất"
 
+msgid "Land a rare catch or better"
+msgstr "Câu được mẻ hiếm trở lên"
+
 msgid "Land deed"
 msgstr "Giấy đất"
 
@@ -3750,6 +3792,9 @@ msgstr "Cá chạch"
 msgid "Load %d"
 msgstr "Chất %d"
 
+msgid "Load %d crates on the trade ship"
+msgstr "Chất %d thùng lên tàu buôn"
+
 msgid "Load all"
 msgstr "Tất cả"
 
@@ -3833,6 +3878,9 @@ msgstr "Làm ở xưởng hoặc nấu ở quầy hàng."
 
 msgid "Make"
 msgstr "Làm"
+
+msgid "Make %d %s"
+msgstr "Làm %d %s"
 
 msgid "Make green tea"
 msgstr "Làm trà xanh"
@@ -4746,6 +4794,12 @@ msgstr "Người nhận đơn"
 msgid "Orders"
 msgstr "Đơn hàng"
 
+msgid "Orders of the day"
+msgstr "Đơn hàng trong ngày"
+
+msgid "Orders of the day: all done!"
+msgstr "Đơn hàng trong ngày: hoàn thành hết!"
+
 msgid "Orders pay 4% more a rank."
 msgstr "Mỗi bậc đơn hàng trả thêm 4%."
 
@@ -5331,6 +5385,9 @@ msgstr "Đã trả lại"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Đã trả cho %s: mỗi người ♥ +1"
 
+msgid "Reward pack"
+msgstr "Gói phần thưởng"
+
 msgid "Rhinoceros beetle"
 msgstr "Bọ hung tê giác"
 
@@ -5550,8 +5607,20 @@ msgstr "Hạt giống, cây non, đồ nhà nông, vật nuôi và đồ trang t
 msgid "Sell"
 msgstr "Bán"
 
+msgid "Sell %d %s"
+msgstr "Bán %d %s"
+
 msgid "Sell %d goods at the market"
 msgstr "Bán %d món ở chợ"
+
+msgid "Sell %d goods at your %s places"
+msgstr "Bán %d món ở các điểm %s"
+
+msgid "Sell %d goods to the spirits at night"
+msgstr "Bán %d món cho yêu quái ban đêm"
+
+msgid "Sell %d goods today"
+msgstr "Hôm nay bán %d món"
 
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
@@ -6752,6 +6821,9 @@ msgstr "Hôm nay"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "Hôm nay Asa đến cùng bố, hai bố con chậm rãi bước bên nhau. Cô bé chẳng cần đến tờ danh sách nữa."
+
+msgid "Today's orders are done. A new list comes with the next day."
+msgstr "Đơn hàng hôm nay đã xong. Danh sách mới đến vào ngày sau."
 
 msgid "Today's special: %s sells for double."
 msgstr "Món đặc biệt hôm nay: %s bán giá gấp đôi."

@@ -189,6 +189,7 @@ func _buy_trader(r: BackendRequest) -> BackendResult:
 		e.left = int(e.left) - n
 		game.add_item(StringName(String(e.id)), n)
 		game.record(StringName("import_" + String(e.id)), n)  # (polish-03 #37: the Imported goods book)
+		game.record(&"import", n)  # (D671: a day's challenge)
 		game.notify()
 		return BackendResult.accept("", {"kind": "import", "id": String(e.id), "count": n})
 	if game.kokorozuke < int(e.price):

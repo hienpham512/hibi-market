@@ -222,6 +222,9 @@ msgstr "%s оставляет подарок: %d пакетов семян (%s).
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s оставляет редкий подарок: %s (убран, в режиме стройки)."
 
+msgid "%s left"
+msgstr "осталось %s"
+
 msgid "%s left a rare sapling: %s (stored in build mode)"
 msgstr "%s оставил редкий саженец: %s (в режиме строительства)"
 
@@ -1167,6 +1170,9 @@ msgstr "Завал: длинная очередь"
 msgid "Buy"
 msgstr "Купить"
 
+msgid "Buy %d goods from the trade ship"
+msgstr "Купите %d товаров у торгового корабля"
+
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
 
@@ -1257,6 +1263,9 @@ msgstr "Свечная мастерская"
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
 
+msgid "Care for plants %d times"
+msgstr "Ухаживайте за растениями %d раз"
+
 msgid "Cared for"
 msgstr "Ухаживал"
 
@@ -1286,6 +1295,9 @@ msgstr "Кошачья лежанка"
 
 msgid "Catch %d fish"
 msgstr "Поймать рыбы: %d"
+
+msgid "Catch %d things in the waters"
+msgstr "Выловите %d раз"
 
 msgid "Catch 10 fish"
 msgstr "Поймать 10 рыб"
@@ -1863,6 +1875,9 @@ msgstr "Удалить все"
 msgid "Deliver"
 msgstr "Отдать"
 
+msgid "Deliver %d customers' orders"
+msgstr "Доставьте %d заказов покупателей"
+
 msgid "Deliver %d orders"
 msgstr "Выполнить заказов: %d"
 
@@ -1904,6 +1919,9 @@ msgstr "Отменить: вернуть всё с момента входа в 
 
 msgid "Do not disturb"
 msgstr "Не беспокоить"
+
+msgid "Do some work"
+msgstr "Поработайте"
 
 msgid "Don't buy"
 msgstr "Не покупать"
@@ -2010,6 +2028,9 @@ msgstr "Каждый уровень города открывает новые �
 msgid "Early riser"
 msgstr "Ранняя пташка"
 
+msgid "Earn %d銭 from sales"
+msgstr "Заработайте %d銭 на продажах"
+
 msgid "Earned"
 msgstr "Заработано"
 
@@ -2091,9 +2112,6 @@ msgstr "Вечера у моста"
 msgid "Every chapter"
 msgstr "Все главы"
 
-msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
-msgstr "Все главы пройдены: Великий фонарь снова горит. Продолжайте растить свой город!"
-
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Все ящики погружены! Награда — кокородзукэ."
 
@@ -2102,6 +2120,9 @@ msgstr "Каждое украшение и достопримечательно�
 
 msgid "Every fish"
 msgstr "Все рыбы"
+
+msgid "Every order done: open your reward pack!"
+msgstr "Всё выполнено: откройте набор наград!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Все места в мастерской заняты: заберите готовое или улучшите её."
@@ -2244,6 +2265,9 @@ msgstr "Покормить всех"
 msgid "Feed mill"
 msgstr "Кормовая мельница"
 
+msgid "Feed the animals %d times"
+msgstr "Покормите животных %d раз"
+
 msgid "Feed the animals: they give after each meal."
 msgstr "Кормите животных: после каждой кормёжки они что-то дают."
 
@@ -2298,6 +2322,9 @@ msgstr "Пятьдесят заказов"
 msgid "Fifty sold to spirits"
 msgstr "Пятьдесят продаж духам"
 
+msgid "Fill %d neighbours' requests"
+msgstr "Выполните %d просьб соседей"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Выполните 2 заказа торговой лодки"
 
@@ -2333,6 +2360,9 @@ msgstr "Тонкая отделка"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
+
+msgid "Fine reward pack"
+msgstr "Отличный набор наград"
 
 msgid "Finish building first"
 msgstr "Сначала закончите стройку"
@@ -2604,6 +2634,9 @@ msgstr "Садовая калитка"
 msgid "Garden house"
 msgstr "Дом с садом"
 
+msgid "Gather %d times in the forest or the mountain"
+msgstr "Соберите %d раз в лесу или в горах"
+
 msgid "Gather materials %d times"
 msgstr "Собрать материалы %d раз"
 
@@ -2760,6 +2793,9 @@ msgstr "Гурман"
 msgid "Grafter"
 msgstr "Прививщик"
 
+msgid "Grand reward pack"
+msgstr "Великий набор наград"
+
 msgid "Grandfather Kame"
 msgstr "Дедушка Камэ"
 
@@ -2903,6 +2939,9 @@ msgstr "Хару идёт пешком ко всем храмам страны. 
 
 msgid "Harvest"
 msgstr "Собрать"
+
+msgid "Harvest %d %s"
+msgstr "Соберите %d: %s"
 
 msgid "Harvest %d fields"
 msgstr "Собрать урожай с грядок: %d"
@@ -3564,6 +3603,9 @@ msgstr "Берег озера, север"
 msgid "Land"
 msgstr "Земля"
 
+msgid "Land a rare catch or better"
+msgstr "Поймайте редкий улов или лучше"
+
 msgid "Land deed"
 msgstr "Купчая на землю"
 
@@ -3750,6 +3792,9 @@ msgstr "Вьюн"
 msgid "Load %d"
 msgstr "Загрузить %d"
 
+msgid "Load %d crates on the trade ship"
+msgstr "Погрузите %d ящиков на торговый корабль"
+
 msgid "Load all"
 msgstr "Всё"
 
@@ -3833,6 +3878,9 @@ msgstr "Делается в мастерской или готовится в л
 
 msgid "Make"
 msgstr "Сделать"
+
+msgid "Make %d %s"
+msgstr "Сделайте %d: %s"
 
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
@@ -4746,6 +4794,12 @@ msgstr "Приёмщик заказов"
 msgid "Orders"
 msgstr "Заказы"
 
+msgid "Orders of the day"
+msgstr "Заказы дня"
+
+msgid "Orders of the day: all done!"
+msgstr "Заказы дня: всё выполнено!"
+
 msgid "Orders pay 4% more a rank."
 msgstr "Заказы платят на 4% больше за ранг."
 
@@ -5331,6 +5385,9 @@ msgstr "Возвращено"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Возвращено: %s — ♥ +1 каждому"
 
+msgid "Reward pack"
+msgstr "Набор наград"
+
 msgid "Rhinoceros beetle"
 msgstr "Жук-носорог"
 
@@ -5550,8 +5607,20 @@ msgstr "Семена, саженцы, товары для фермы, живот
 msgid "Sell"
 msgstr "Продать"
 
+msgid "Sell %d %s"
+msgstr "Продайте %d: %s"
+
 msgid "Sell %d goods at the market"
 msgstr "Продать товаров на рынке: %d"
+
+msgid "Sell %d goods at your %s places"
+msgstr "Продайте %d товаров в местах «%s»"
+
+msgid "Sell %d goods to the spirits at night"
+msgstr "Продайте ночью %d товаров духам"
+
+msgid "Sell %d goods today"
+msgstr "Продайте сегодня %d товаров"
 
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
@@ -6752,6 +6821,9 @@ msgstr "Сегодня"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "Сегодня Аса пришла вместе с отцом, они шли медленно. Список ей был совсем не нужен."
+
+msgid "Today's orders are done. A new list comes with the next day."
+msgstr "Заказы дня выполнены. Новый список — в следующий день."
 
 msgid "Today's special: %s sells for double."
 msgstr "Особое предложение: %s продаётся вдвое дороже."

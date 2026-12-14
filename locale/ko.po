@@ -222,6 +222,9 @@ msgstr "%s의 선물: 씨앗 %d봉지 (%s)."
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
 
+msgid "%s left"
+msgstr "%s 남음"
+
 msgid "%s left a rare sapling: %s (stored in build mode)"
 msgstr "%s님이 희귀한 묘목을 두고 갔어요: %s (건설 모드에 보관)"
 
@@ -1167,6 +1170,9 @@ msgstr "바쁨: 긴 줄"
 msgid "Buy"
 msgstr "사기"
 
+msgid "Buy %d goods from the trade ship"
+msgstr "무역선에서 물건 %d개 사기"
+
 msgid "Buy 2 more field plots"
 msgstr "밭 2개 더 사기"
 
@@ -1257,6 +1263,9 @@ msgstr "초 공방"
 msgid "Captain Funaki"
 msgstr "후나키 선장"
 
+msgid "Care for plants %d times"
+msgstr "식물을 %d번 돌보기"
+
 msgid "Cared for"
 msgstr "돌봤다"
 
@@ -1286,6 +1295,9 @@ msgstr "고양이 침대"
 
 msgid "Catch %d fish"
 msgstr "물고기 %d마리 낚기"
+
+msgid "Catch %d things in the waters"
+msgstr "물에서 %d번 낚기"
 
 msgid "Catch 10 fish"
 msgstr "물고기 10마리 잡기"
@@ -1863,6 +1875,9 @@ msgstr "모두 삭제"
 msgid "Deliver"
 msgstr "배달"
 
+msgid "Deliver %d customers' orders"
+msgstr "손님 주문 %d건 배달"
+
 msgid "Deliver %d orders"
 msgstr "주문 %d건 배달하기"
 
@@ -1904,6 +1919,9 @@ msgstr "취소: 건설 모드를 연 뒤의 모든 변경을 되돌리기"
 
 msgid "Do not disturb"
 msgstr "방해 금지"
+
+msgid "Do some work"
+msgstr "일을 좀 하기"
 
 msgid "Don't buy"
 msgstr "사지 않기"
@@ -2010,6 +2028,9 @@ msgstr "마을 레벨이 오를 때마다 새 작물, 레시피, 건물, 장식�
 msgid "Early riser"
 msgstr "일찍 일어나기"
 
+msgid "Earn %d銭 from sales"
+msgstr "판매로 %d銭 벌기"
+
 msgid "Earned"
 msgstr "번 돈"
 
@@ -2091,9 +2112,6 @@ msgstr "다리 근처의 저녁"
 msgid "Every chapter"
 msgstr "모든 장"
 
-msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
-msgstr "모든 장을 마쳤어요: 큰 등롱이 다시 밝혀졌어요. 계속 마을을 키워 보세요!"
-
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "모든 상자를 실었어요! 고코로즈케 보너스예요."
 
@@ -2102,6 +2120,9 @@ msgstr "장식과 명소는 모두 분위기를 올려요."
 
 msgid "Every fish"
 msgstr "모든 물고기"
+
+msgid "Every order done: open your reward pack!"
+msgstr "모두 완료: 보상 꾸러미를 열어 보세요!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "공방 자리가 모두 만드는 중이에요. 받거나 강화하세요."
@@ -2244,6 +2265,9 @@ msgstr "모두 먹이 주기"
 msgid "Feed mill"
 msgstr "사료 방앗간"
 
+msgid "Feed the animals %d times"
+msgstr "동물에게 %d번 먹이 주기"
+
 msgid "Feed the animals: they give after each meal."
 msgstr "동물에게 먹이를 주면 먹을 때마다 무언가를 줘요."
 
@@ -2298,6 +2322,9 @@ msgstr "주문 50건"
 msgid "Fifty sold to spirits"
 msgstr "요괴에게 오십 개 판매"
 
+msgid "Fill %d neighbours' requests"
+msgstr "이웃의 부탁 %d건 들어주기"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "상선 주문 2번 처리하기"
 
@@ -2333,6 +2360,9 @@ msgstr "섬세한 마무리"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
+
+msgid "Fine reward pack"
+msgstr "고급 보상 꾸러미"
 
 msgid "Finish building first"
 msgstr "먼저 건설을 마치세요"
@@ -2604,6 +2634,9 @@ msgstr "정원 문"
 msgid "Garden house"
 msgstr "정원 있는 집"
 
+msgid "Gather %d times in the forest or the mountain"
+msgstr "숲이나 산에서 %d번 채집"
+
 msgid "Gather materials %d times"
 msgstr "재료를 %d번 모으기"
 
@@ -2760,6 +2793,9 @@ msgstr "미식가"
 msgid "Grafter"
 msgstr "접목사"
 
+msgid "Grand reward pack"
+msgstr "특상 보상 꾸러미"
+
 msgid "Grandfather Kame"
 msgstr "거북 할아버지"
 
@@ -2903,6 +2939,9 @@ msgstr "하루는 온 나라의 신사를 걸어서 순례 중이에요. 당신�
 
 msgid "Harvest"
 msgstr "수확"
+
+msgid "Harvest %d %s"
+msgstr "%d개의 %s 수확"
 
 msgid "Harvest %d fields"
 msgstr "밭 %d곳 수확하기"
@@ -3564,6 +3603,9 @@ msgstr "호숫가 (북쪽)"
 msgid "Land"
 msgstr "토지"
 
+msgid "Land a rare catch or better"
+msgstr "희귀 이상 대물 낚기"
+
 msgid "Land deed"
 msgstr "땅문서"
 
@@ -3750,6 +3792,9 @@ msgstr "미꾸라지"
 msgid "Load %d"
 msgstr "%d개"
 
+msgid "Load %d crates on the trade ship"
+msgstr "무역선에 상자 %d개 싣기"
+
 msgid "Load all"
 msgstr "전부"
 
@@ -3833,6 +3878,9 @@ msgstr "공방에서 만들거나 노점에서 요리해요."
 
 msgid "Make"
 msgstr "만들기"
+
+msgid "Make %d %s"
+msgstr "%d개의 %s 만들기"
 
 msgid "Make green tea"
 msgstr "녹차 만들기"
@@ -4746,6 +4794,12 @@ msgstr "주문 접수 담당"
 msgid "Orders"
 msgstr "주문"
 
+msgid "Orders of the day"
+msgstr "오늘의 주문"
+
+msgid "Orders of the day: all done!"
+msgstr "오늘의 주문: 모두 완료!"
+
 msgid "Orders pay 4% more a rank."
 msgstr "랭크마다 주문 보수가 4% 늘어나요."
 
@@ -5331,6 +5385,9 @@ msgstr "돌려준 것"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "%s에게 돌려줬어요: 각각 ♥ +1"
 
+msgid "Reward pack"
+msgstr "보상 꾸러미"
+
 msgid "Rhinoceros beetle"
 msgstr "장수풍뎅이"
 
@@ -5550,8 +5607,20 @@ msgstr "씨앗, 묘목, 농사 도구, 동물, 장식이 있어요.\n씨앗을 �
 msgid "Sell"
 msgstr "팔기"
 
+msgid "Sell %d %s"
+msgstr "%d개의 %s 팔기"
+
 msgid "Sell %d goods at the market"
 msgstr "시장에서 물건 %d개 팔기"
+
+msgid "Sell %d goods at your %s places"
+msgstr "상품 %d개를 %s 가게에서 팔기"
+
+msgid "Sell %d goods to the spirits at night"
+msgstr "밤에 요괴에게 상품 %d개 팔기"
+
+msgid "Sell %d goods today"
+msgstr "오늘 상품 %d개 팔기"
 
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
@@ -6752,6 +6821,9 @@ msgstr "오늘"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "오늘 아사는 아빠와 함께 천천히 걸어왔어요. 쪽지는 전혀 필요 없었어요."
+
+msgid "Today's orders are done. A new list comes with the next day."
+msgstr "오늘의 주문 완료. 새 목록은 다음 날에 와요."
 
 msgid "Today's special: %s sells for double."
 msgstr "오늘의 상품: %s 두 배로 팔려요."

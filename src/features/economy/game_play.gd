@@ -231,10 +231,9 @@ func _show_goals() -> void:
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
-	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over; D593, the owner: "why can't I open
-		# Chapters any more": an empty card never showed: now it says the story is complete)
-		hud.show_goals([{"icon": "book", "text": tr("Every chapter is complete: the Great Lantern burns again. Keep growing your town!"),
-			"have": 1, "target": 1, "done": false, "note": true}], tr("The story"))
+	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over; D593: the card stays; D671: the orders of
+		# the day in its place)
+		_show_day_orders()
 		return
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
 	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
@@ -9901,6 +9900,114 @@ func _look_at(node: Variant) -> void:
 		p.camera.target_position = (node as Node3D).global_position
 
 
+## D671 (the owner: "after all the chapters, the orders of the day for 24 minutes: challenges with what the player's
+## level can do; finished in time, a reward pack; the end game, make it good"): the chapter card shows the day's list,
+## the time left in its title; each challenge green once done; all done, its pack to open. A new list each game day.
+var _day_asking: bool = false
+var _day_sig: String = ""
+const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn": "coin", "catch": "ayu", "catch_rare": "star",
+	"gather": "pickaxe", "export": "orders", "import": "bundle", "orders": "orders", "sell_night": "daynight", "requests": "heart",
+	"feed": "egg", "care": "care_water"}
+
+
+func _chapter_goals_left() -> int:
+	var n: int = 0
+	for g: GoalData in goals:
+		if g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
+			n += 1
+	return n
+
+
+func _show_day_orders() -> void:
+	var d: Dictionary = game.day_orders
+	if int(d.get("day", -1)) != DailyOrders.today(game) and not (bool(d.get("done", false)) and not bool(d.get("claimed", false))):
+		if not _day_asking:
+			_day_asking = true
+			await Backend.submit(BackendRequest.new(&"daily_new", {}))
+			_day_asking = false
+		d = game.day_orders
+	var rows: Array = []
+	for t: Variant in d.get("tasks", []):
+		var task: Dictionary = t
+		var have: int = DailyOrders.progress(game, task)
+		rows.append({"icon": String(task.item) if not String(task.item).is_empty() and Icons.get_icon(String(task.item)) != null
+			else String(DAY_ICONS.get(String(task.kind), "goals")), "text": day_task_text(task), "have": have,
+			"target": int(task.target), "done": have >= int(task.target)})
+	var all: bool = DailyOrders.all_done(game)
+	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
+		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
+	if bool(d.get("done", false)) and not bool(d.get("claimed", false)):
+		rows.append({"icon": "bundle", "text": tr("Every order done: open your reward pack!"), "have": 1, "target": 1, "done": true,
+			"claim": _open_day_pack})
+	elif bool(d.get("claimed", false)):
+		rows = [{"icon": "bundle", "text": tr("Today's orders are done. A new list comes with the next day."), "have": 1, "target": 1,
+			"done": false, "note": true}]
+	var left: int = maxi(0, DailyOrders.seconds_left(game))
+	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
+	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s" % [r.text, int(r.have), str(r.has("claim"))]))
+	if sig == _day_sig:  # (each second: the time only; the rows when they change, so a click is never lost)
+		hud.set_goals_title(title)
+		return
+	_day_sig = sig
+	hud.show_goals(rows, title)
+
+
+func day_task_text(t: Dictionary) -> String:
+	var n: int = int(t.target)
+	var item: String = String(t.item)
+	match String(t.kind):
+		"sell_item":
+			return tr("Sell %d %s") % [n, _thing_name(item)]
+		"sell_family":
+			return tr("Sell %d goods at your %s places") % [n, tr(item.capitalize()).to_lower()]
+		"sell_any":
+			return tr("Sell %d goods today") % n
+		"earn":
+			return Money.t(tr("Earn %d銭 from sales")) % n
+		"make_item":
+			return tr("Make %d %s") % [n, _thing_name(item)]
+		"grow_item":
+			return tr("Harvest %d %s") % [n, _thing_name(item)]
+		"catch":
+			return tr("Catch %d things in the waters") % n
+		"catch_rare":
+			return tr("Land a rare catch or better")
+		"gather":
+			return tr("Gather %d times in the forest or the mountain") % n
+		"export":
+			return tr("Load %d crates on the trade ship") % n
+		"import":
+			return tr("Buy %d goods from the trade ship") % n
+		"orders":
+			return tr("Deliver %d customers' orders") % n
+		"sell_night":
+			return tr("Sell %d goods to the spirits at night") % n
+		"requests":
+			return tr("Fill %d neighbours' requests") % n
+		"feed":
+			return tr("Feed the animals %d times") % n
+		"care":
+			return tr("Care for plants %d times") % n
+	return tr("Do some work")
+
+
+func _open_day_pack() -> void:
+	var r: BackendResult = await ask(&"daily_claim", {})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	var card := PackCard.new()
+	card.pack = String(r.data.pack)
+	card.coins = int(r.data.coins)
+	card.kokoro = int(r.data.kokoro)
+	card.items = r.data.items
+	for model: Variant in r.data.decor:
+		var e: Dictionary = _entry_for_key(String(model))
+		card.decor.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+	await _show_overlay(card, card.closed)
+	_show_goals()
+
+
 ## D667 (the owner: "when a taken order can't be delivered, the notification should say why: missing items -> find the
 ## reason: can't make a matcha latte because there's no milk -> because there's no cow barn yet -> build a cow barn; so
 ## the player learns what more they can do in the game"): an order's first missing good, and why, back to the first
@@ -10089,6 +10196,8 @@ func _notify_tick() -> void:
 		places.switch_ui.set_farm_ready(ready)
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
 	_ready_notes()  # (D629)
+	if game.story_seen.has(-1) and _chapter_goals_left() == 0:
+		_show_day_orders()  # (D671: its time left, its progress)
 	for o: Variant in game.taken:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()

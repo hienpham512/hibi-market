@@ -222,6 +222,9 @@ msgstr "%sからの贈り物：%d袋の%sの種。"
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあります）。"
 
+msgid "%s left"
+msgstr "残り%s"
+
 msgid "%s left a rare sapling: %s (stored in build mode)"
 msgstr "%sが珍しい苗木を置いていきました：%s（建築モードに保管）"
 
@@ -1167,6 +1170,9 @@ msgstr "大忙し：長い行列"
 msgid "Buy"
 msgstr "買う"
 
+msgid "Buy %d goods from the trade ship"
+msgstr "交易船から品を%d個買う"
+
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
 
@@ -1257,6 +1263,9 @@ msgstr "ろうそく工房"
 msgid "Captain Funaki"
 msgstr "船木船長"
 
+msgid "Care for plants %d times"
+msgstr "植物の世話を%d回する"
+
 msgid "Cared for"
 msgstr "手入れした"
 
@@ -1286,6 +1295,9 @@ msgstr "猫の寝床"
 
 msgid "Catch %d fish"
 msgstr "魚を%d匹釣る"
+
+msgid "Catch %d things in the waters"
+msgstr "水辺で%d回釣り上げる"
 
 msgid "Catch 10 fish"
 msgstr "魚を10匹釣る"
@@ -1863,6 +1875,9 @@ msgstr "すべて削除"
 msgid "Deliver"
 msgstr "届ける"
 
+msgid "Deliver %d customers' orders"
+msgstr "お客の注文を%d件届ける"
+
 msgid "Deliver %d orders"
 msgstr "注文を%d件届ける"
 
@@ -1904,6 +1919,9 @@ msgstr "破棄：建築モードを開いてからの変更をすべて戻す"
 
 msgid "Do not disturb"
 msgstr "おやすみモード"
+
+msgid "Do some work"
+msgstr "ひと仕事する"
 
 msgid "Don't buy"
 msgstr "買わない"
@@ -2010,6 +2028,9 @@ msgstr "町のレベルが上がるたびに、新しい作物、レシピ、建
 msgid "Early riser"
 msgstr "早起き"
 
+msgid "Earn %d銭 from sales"
+msgstr "売り上げで%d銭稼ぐ"
+
 msgid "Earned"
 msgstr "売上"
 
@@ -2091,9 +2112,6 @@ msgstr "橋のそばの夕方"
 msgid "Every chapter"
 msgstr "すべての章"
 
-msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
-msgstr "すべての章を終えました：大灯籠がまた灯りました。これからも町を育てましょう！"
-
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "全部の荷箱を積みました！心付けのご褒美です。"
 
@@ -2102,6 +2120,9 @@ msgstr "飾りや名所はどれも雰囲気を上げます。"
 
 msgid "Every fish"
 msgstr "すべての魚"
+
+msgid "Every order done: open your reward pack!"
+msgstr "すべて達成：ご褒美の包みを開けよう！"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "工房の場所はすべて製作中です。受け取るか強化しましょう。"
@@ -2244,6 +2265,9 @@ msgstr "全員にエサ"
 msgid "Feed mill"
 msgstr "飼料小屋"
 
+msgid "Feed the animals %d times"
+msgstr "動物に%d回えさをやる"
+
 msgid "Feed the animals: they give after each meal."
 msgstr "動物に餌をやると、食べるたびに恵みをくれます。"
 
@@ -2298,6 +2322,9 @@ msgstr "注文50件"
 msgid "Fifty sold to spirits"
 msgstr "妖怪に五十個売った"
 
+msgid "Fill %d neighbours' requests"
+msgstr "ご近所の頼みを%d件かなえる"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "商い船の注文を2回こなす"
 
@@ -2333,6 +2360,9 @@ msgstr "丁寧な仕上げ"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
+
+msgid "Fine reward pack"
+msgstr "上等なご褒美の包み"
 
 msgid "Finish building first"
 msgstr "先に建築を終えましょう"
@@ -2604,6 +2634,9 @@ msgstr "庭の門"
 msgid "Garden house"
 msgstr "庭のある家"
 
+msgid "Gather %d times in the forest or the mountain"
+msgstr "森か山で%d回採る"
+
 msgid "Gather materials %d times"
 msgstr "素材を%d回集める"
 
@@ -2760,6 +2793,9 @@ msgstr "食通"
 msgid "Grafter"
 msgstr "接ぎ木名人"
 
+msgid "Grand reward pack"
+msgstr "特上のご褒美の包み"
+
 msgid "Grandfather Kame"
 msgstr "亀じいさん"
 
@@ -2903,6 +2939,9 @@ msgstr "春は国じゅうの神社を歩いて巡っています。あなたの
 
 msgid "Harvest"
 msgstr "収穫"
+
+msgid "Harvest %d %s"
+msgstr "%d個の%sを収穫する"
 
 msgid "Harvest %d fields"
 msgstr "畑を%d枚収穫する"
@@ -3564,6 +3603,9 @@ msgstr "湖畔（北）"
 msgid "Land"
 msgstr "土地"
 
+msgid "Land a rare catch or better"
+msgstr "珍しい獲物以上を釣り上げる"
+
 msgid "Land deed"
 msgstr "土地の証文"
 
@@ -3750,6 +3792,9 @@ msgstr "ドジョウ"
 msgid "Load %d"
 msgstr "%d 個"
 
+msgid "Load %d crates on the trade ship"
+msgstr "交易船に木箱を%d個積む"
+
 msgid "Load all"
 msgstr "全部"
 
@@ -3833,6 +3878,9 @@ msgstr "工房で作るか、屋台で調理します。"
 
 msgid "Make"
 msgstr "作る"
+
+msgid "Make %d %s"
+msgstr "%d個の%sを作る"
 
 msgid "Make green tea"
 msgstr "緑茶を作る"
@@ -4746,6 +4794,12 @@ msgstr "注文取り"
 msgid "Orders"
 msgstr "注文"
 
+msgid "Orders of the day"
+msgstr "本日のお題"
+
+msgid "Orders of the day: all done!"
+msgstr "本日のお題：すべて達成！"
+
 msgid "Orders pay 4% more a rank."
 msgstr "ランクごとに注文の報酬が4%増えます。"
 
@@ -5331,6 +5385,9 @@ msgstr "返したもの"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "%sに返しました：それぞれ♥+1"
 
+msgid "Reward pack"
+msgstr "ご褒美の包み"
+
 msgid "Rhinoceros beetle"
 msgstr "カブトムシ"
 
@@ -5550,8 +5607,20 @@ msgstr "種、苗木、農具、動物、飾りがそろっています。\n種�
 msgid "Sell"
 msgstr "売る"
 
+msgid "Sell %d %s"
+msgstr "%d個の%sを売る"
+
 msgid "Sell %d goods at the market"
 msgstr "市場で品物を%d個売る"
+
+msgid "Sell %d goods at your %s places"
+msgstr "品を%d個、%sの店で売る"
+
+msgid "Sell %d goods to the spirits at night"
+msgstr "夜に妖怪へ品を%d売る"
+
+msgid "Sell %d goods today"
+msgstr "今日、品を%d売る"
 
 msgid "Sell 1 · %d銭"
 msgstr "1つ売る・%d銭"
@@ -6752,6 +6821,9 @@ msgstr "きょう"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "今日、朝はお父さんと一緒にゆっくり歩いてやって来ました。メモはもういりませんでした。"
+
+msgid "Today's orders are done. A new list comes with the next day."
+msgstr "本日のお題は完了。新しいお題は次の日に。"
 
 msgid "Today's special: %s sells for double."
 msgstr "本日の品：%sが2倍で売れます。"

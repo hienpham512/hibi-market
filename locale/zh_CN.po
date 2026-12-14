@@ -222,6 +222,9 @@ msgstr "%s送你一份礼物：%d 包%s种子。"
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
 
+msgid "%s left"
+msgstr "剩余%s"
+
 msgid "%s left a rare sapling: %s (stored in build mode)"
 msgstr "%s留下了一棵稀有树苗：%s（存放在建造模式中）"
 
@@ -1167,6 +1170,9 @@ msgstr "忙碌：排长队"
 msgid "Buy"
 msgstr "购买"
 
+msgid "Buy %d goods from the trade ship"
+msgstr "从贸易船购买%d件货物"
+
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
@@ -1257,6 +1263,9 @@ msgstr "蜡烛工坊"
 msgid "Captain Funaki"
 msgstr "船木船长"
 
+msgid "Care for plants %d times"
+msgstr "照料植物%d次"
+
 msgid "Cared for"
 msgstr "照料了"
 
@@ -1286,6 +1295,9 @@ msgstr "猫窝"
 
 msgid "Catch %d fish"
 msgstr "钓 %d 条鱼"
+
+msgid "Catch %d things in the waters"
+msgstr "在水中钓到%d次"
 
 msgid "Catch 10 fish"
 msgstr "钓10条鱼"
@@ -1863,6 +1875,9 @@ msgstr "全部删除"
 msgid "Deliver"
 msgstr "交付"
 
+msgid "Deliver %d customers' orders"
+msgstr "交付%d份顾客订单"
+
 msgid "Deliver %d orders"
 msgstr "交付 %d 个订单"
 
@@ -1904,6 +1919,9 @@ msgstr "放弃：撤销进入建造模式后的所有更改"
 
 msgid "Do not disturb"
 msgstr "勿扰模式"
+
+msgid "Do some work"
+msgstr "做些事"
 
 msgid "Don't buy"
 msgstr "不买"
@@ -2010,6 +2028,9 @@ msgstr "小镇每升一级，都会开启新的作物、配方、建筑和装饰
 msgid "Early riser"
 msgstr "早起"
 
+msgid "Earn %d銭 from sales"
+msgstr "通过销售赚取%d銭"
+
 msgid "Earned"
 msgstr "收入"
 
@@ -2091,9 +2112,6 @@ msgstr "桥边的傍晚"
 msgid "Every chapter"
 msgstr "所有章节"
 
-msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
-msgstr "所有章节都完成了：大灯笼再次点亮。继续让小镇成长吧！"
-
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "所有货箱都装好了！奖励心付。"
 
@@ -2102,6 +2120,9 @@ msgstr "每件装饰和景点都会增加氛围。"
 
 msgid "Every fish"
 msgstr "所有鱼"
+
+msgid "Every order done: open your reward pack!"
+msgstr "全部完成：打开你的奖励包！"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "工坊的位置都在制作中：先领取或升级。"
@@ -2244,6 +2265,9 @@ msgstr "全部喂食"
 msgid "Feed mill"
 msgstr "饲料磨坊"
 
+msgid "Feed the animals %d times"
+msgstr "喂动物%d次"
+
 msgid "Feed the animals: they give after each meal."
 msgstr "喂动物：每吃一顿就有产出。"
 
@@ -2298,6 +2322,9 @@ msgstr "五十个订单"
 msgid "Fifty sold to spirits"
 msgstr "卖给妖怪五十件"
 
+msgid "Fill %d neighbours' requests"
+msgstr "完成%d个邻居的请求"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "完成 2 个商船订单"
 
@@ -2333,6 +2360,9 @@ msgstr "精工细作"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "好货，好人。我每周都会来！"
+
+msgid "Fine reward pack"
+msgstr "精品奖励包"
 
 msgid "Finish building first"
 msgstr "请先完成建造"
@@ -2604,6 +2634,9 @@ msgstr "庭院门"
 msgid "Garden house"
 msgstr "带庭院的房子"
 
+msgid "Gather %d times in the forest or the mountain"
+msgstr "在森林或山里采集%d次"
+
 msgid "Gather materials %d times"
 msgstr "采集材料 %d 次"
 
@@ -2760,6 +2793,9 @@ msgstr "美食家"
 msgid "Grafter"
 msgstr "嫁接师"
 
+msgid "Grand reward pack"
+msgstr "豪华奖励包"
+
 msgid "Grandfather Kame"
 msgstr "龟爷爷"
 
@@ -2903,6 +2939,9 @@ msgstr "春正在徒步走遍全国的神社。你的集市正是他歇歇脚的
 
 msgid "Harvest"
 msgstr "收获"
+
+msgid "Harvest %d %s"
+msgstr "收获%d个%s"
 
 msgid "Harvest %d fields"
 msgstr "收获 %d 块田"
@@ -3564,6 +3603,9 @@ msgstr "湖畔（北）"
 msgid "Land"
 msgstr "土地"
 
+msgid "Land a rare catch or better"
+msgstr "钓到稀有或更好的渔获"
+
 msgid "Land deed"
 msgstr "地契"
 
@@ -3750,6 +3792,9 @@ msgstr "泥鳅"
 msgid "Load %d"
 msgstr "放入 %d"
 
+msgid "Load %d crates on the trade ship"
+msgstr "往贸易船装%d个货箱"
+
 msgid "Load all"
 msgstr "全部"
 
@@ -3833,6 +3878,9 @@ msgstr "在工坊制作或在摊位烹饪。"
 
 msgid "Make"
 msgstr "制作"
+
+msgid "Make %d %s"
+msgstr "制作%d个%s"
 
 msgid "Make green tea"
 msgstr "做绿茶"
@@ -4746,6 +4794,12 @@ msgstr "接单员"
 msgid "Orders"
 msgstr "订单"
 
+msgid "Orders of the day"
+msgstr "今日订单"
+
+msgid "Orders of the day: all done!"
+msgstr "今日订单：全部完成！"
+
 msgid "Orders pay 4% more a rank."
 msgstr "每级订单多付4%。"
 
@@ -5331,6 +5385,9 @@ msgstr "已归还"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "已还给%s：每人♥ +1"
 
+msgid "Reward pack"
+msgstr "奖励包"
+
 msgid "Rhinoceros beetle"
 msgstr "独角仙"
 
@@ -5550,8 +5607,20 @@ msgstr "种子、树苗、农具、动物和装饰都在这里。\n买下的种�
 msgid "Sell"
 msgstr "出售"
 
+msgid "Sell %d %s"
+msgstr "卖出%d个%s"
+
 msgid "Sell %d goods at the market"
 msgstr "在市场卖出 %d 件货物"
+
+msgid "Sell %d goods at your %s places"
+msgstr "卖出%d件商品（在你的%s店）"
+
+msgid "Sell %d goods to the spirits at night"
+msgstr "夜里向妖怪卖出%d件商品"
+
+msgid "Sell %d goods today"
+msgstr "今天卖出%d件商品"
 
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
@@ -6752,6 +6821,9 @@ msgstr "今日"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "今天小朝和爸爸一起慢慢走来了。她再也不需要那张清单了。"
+
+msgid "Today's orders are done. A new list comes with the next day."
+msgstr "今日订单已完成。新清单将在下一天到来。"
 
 msgid "Today's special: %s sells for double."
 msgstr "今日特价：%s 售价翻倍。"
