@@ -316,6 +316,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		bought.name = "Bought"  # (D535: they came with it: nothing more to open)
 		bought.add_child(held)
 		c.add_child(bought)
+		_umbrella_in_hand(c, held, profile.character.height_m)  # (D591)
 	if rng.randf() < SIT_CHANCE:  # (#39: in rain or snow, only a sheltered bench unless they brought an umbrella)
 		plan.append_array(_sit_on_a_bench(c, not carry and market.game != null and not WeatherRules.open_seats(market.game.now())))
 	var out_to := Vector2(layout.gate_point.x, layout.gate_point.z)
@@ -557,9 +558,11 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 	var tall: float = (v.profile as CustomerProfile).character.height_m if v.has("profile") else 1.0
 	var u := Node3D.new()
 	u.name = "Bought"
+	var in_hand: Node3D = null  # (D591: the umbrella or the carried good goes in the hand)
 	if style == "umbrella":
 		v["carry"] = true  # (sheltered: they may sit out in the rain)
-		u.add_child(_held_umbrella(tall))
+		in_hand = _held_umbrella(tall)
+		u.add_child(in_hand)
 	else:
 		var sp := Sprite3D.new()
 		sp.texture = Icons.get_icon(item)
@@ -577,12 +580,25 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 				t2.tween_property(sp, ^"position:x", 0.22, 0.18).set_trans(Tween.TRANS_SINE)
 			_:  # (in the hand)
 				sp.position = Vector3(0.3, tall * 0.45, 0.12)
+				in_hand = sp
 		if String(t.id) == "lantern_shop" and market.lighting != null and market.lighting.current != null and market.lighting.current.lantern_glow > 0.3:
 			sp.modulate = Color(1.4, 1.2, 0.9)  # (lit by night)
 		u.add_child(sp)
 	c.add_child(u)
 	u.scale = Vector3.ONE * 0.05
 	u.create_tween().tween_property(u, ^"scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if in_hand != null and style == "umbrella":
+		_umbrella_in_hand(c, in_hand, tall)
+	elif in_hand != null:
+		in_hand.position = Vector3(0.0, 0.1, 0.06)  # (the good just above the fist)
+		c.hold_item(u, in_hand, 1.0)
+
+
+## D591: the wagasa in the hand: its grip in the fist, the forearm up, the canopy over the head.
+func _umbrella_in_hand(c: MarketCharacter, umbrella: Node3D, tall: float) -> void:
+	var k: float = maxf(0.9, tall * 0.95)
+	umbrella.position = Vector3(0.0, -0.09, 0.0)
+	c.hold_item(umbrella.get_parent() as Node3D, umbrella, k, Vector3.ZERO, true)
 
 
 ## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.
@@ -619,13 +635,16 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 	bowl.name = "MealBowl"
 	bowl.position = Vector3(0.0, height * 0.42, 0.24)
 	var item: String = String((walking[c] as Dictionary).get("meal_item", "")) if walking.has(c) else ""
+	var dish := Node3D.new()  # (D591: what they eat or drink, in the hand when they have one)
+	dish.name = "Dish"
+	bowl.add_child(dish)
 	if not item.is_empty() and Icons.get_icon(item) != null:  # (D536: the very dish or drink they bought, in hand)
 		var sp := Sprite3D.new()
 		sp.texture = Icons.get_icon(item)
 		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		sp.shaded = false
 		sp.pixel_size = 0.3 / 256.0
-		bowl.add_child(sp)
+		dish.add_child(sp)
 	else:
 		var cup := MeshInstance3D.new()
 		var shape := CylinderMesh.new()
@@ -634,7 +653,7 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 		shape.height = 0.08
 		cup.mesh = shape
 		cup.material_override = _bowl_mat(Color(0.70, 0.18, 0.16))
-		bowl.add_child(cup)
+		dish.add_child(cup)
 		var food := MeshInstance3D.new()
 		var top := CylinderMesh.new()
 		top.top_radius = 0.095
@@ -643,8 +662,10 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 		food.mesh = top
 		food.position = Vector3(0, 0.04, 0)
 		food.material_override = _bowl_mat(Color(0.96, 0.90, 0.74))
-		bowl.add_child(food)
+		dish.add_child(food)
 	c.add_child(bowl)
+	dish.position = Vector3(0.0, 0.08, 0.05)
+	c.hold_item(bowl, dish, 1.0)
 	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
 	var bob := bowl.create_tween().set_loops(int(seconds / 0.8))  # (bowl up to the mouth and down)
 	bob.tween_property(bowl, ^"position:y", height * 0.5, 0.4).set_trans(Tween.TRANS_SINE)

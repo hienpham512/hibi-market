@@ -7171,3 +7171,12 @@ what the title, the tabs and the header leave and scrolls up and down only; a lo
 grids take as many columns as the width holds, centred. A stall's ingredient rows: the counts beside the good. Checked
 on 23 windows (tools/smoke/windows_shot.gd prints each sheet's size): all 900 x 488. Small cards (an item's info, the
 level-up and day-over cards, the story book) keep their own sizes.
+
+## D591 — Customers hold what they bought in one hand (14 Dec 2026)
+The owner: "a one-hand holding pose for customers who have hands: they hold an umbrella, food or a drink while sitting,
+standing and walking". HandHold (src/world/characters/hand_hold.gd), a SkeletonModifier3D on the character's skeleton:
+over whatever action plays, the right arm turns to hold before the chest (the forearm up for an umbrella), blended in
+and out; the thing rides on the right hand (BoneAttachment3D), kept upright and at its size in the world.
+MarketCharacter.hold_item(container, thing, …) moves it there when the character has an arm and a hand (else it stays
+by the body as before); the hand lets go when the container goes. Used for a bought or brought umbrella, a carried
+good, and the dish or drink while eating. Probe tools/smoke/hold_probe.gd (all three held: Hana, Genzo, Akane).
