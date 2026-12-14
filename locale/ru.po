@@ -39,6 +39,12 @@ msgstr "Сердец: %d"
 msgid "%d hired: see Hired."
 msgstr "Нанято: %d — см. «Нанятые»."
 
+msgid "%d hours back"
+msgstr "на %d ч назад"
+
+msgid "%d hours on"
+msgstr "на %d ч вперёд"
+
 msgid "%d kokorozuke each"
 msgstr "по %d кокородзукэ"
 
@@ -1236,6 +1242,9 @@ msgstr "Ловится в водах фермы: щёлкните место д�
 msgid "Change"
 msgstr "Сменить"
 
+msgid "Change the time"
+msgstr "Изменить время"
+
 msgid "Chapter"
 msgstr "Глава"
 
@@ -1427,6 +1436,9 @@ msgstr "Щёлкните мастерскую, которая это делае�
 
 msgid "Click to give it a name"
 msgstr "Нажмите, чтобы дать имя"
+
+msgid "Click to move the time forward or back (for coins)"
+msgstr "Щёлкните, чтобы перевести время вперёд или назад (за монеты)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Нажмите, чтобы вставить · Esc — отмена"
@@ -2375,6 +2387,9 @@ msgstr "Палатка гаданий"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Сорок лет ищу ту блесну. Озеро хранит свои тайны."
+
+msgid "Forward"
+msgstr "Вперёд"
 
 msgid "Found %d of %d"
 msgstr "Найдено %d из %d"
@@ -4149,6 +4164,9 @@ msgstr "Лапшичная"
 msgid "Noodle stall"
 msgstr "Лапшичная"
 
+msgid "Noon"
+msgstr "Полдень"
+
 msgid "Noon (lunch break)"
 msgstr "В полдень (обеденный перерыв)"
 
@@ -4218,6 +4236,9 @@ msgstr "Пока ничего не скопировано: C и обведите
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Пока ничего не построить (не хватает денег или дорожки)."
 
+msgid "Nothing earlier today to go back to."
+msgstr "Сегодня некуда возвращаться раньше."
+
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товара для этого места: вырастите или сделайте на ферме."
 
@@ -4251,6 +4272,9 @@ msgstr "В этот раз ничего не продано"
 msgid "Nothing this time."
 msgstr "На этот раз ничего."
 
+msgid "Nothing to move to."
+msgstr "Некуда переводить."
+
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Пока нечего ставить: купите что-нибудь в разделах под «Есть»."
 
@@ -4265,6 +4289,9 @@ msgstr "Доска объявлений"
 
 msgid "Notifications"
 msgstr "Уведомления"
+
+msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
+msgstr "Сейчас %s. Посевы и мастерские идут своим временем; меняются свет, покупатели и рыночный день."
 
 msgid "Now: %s"
 msgstr "Сейчас: %s"
@@ -6231,6 +6258,9 @@ msgstr "Храмовый колокол"
 msgid "The temple gate"
 msgstr "Ворота храма"
 
+msgid "The time moves to %s."
+msgstr "Время переведено на %s."
+
 msgid "The town"
 msgstr "Город"
 
@@ -7151,6 +7181,9 @@ msgstr "Отдалить"
 
 msgid "a day"
 msgstr "в день"
+
+msgid "a new day"
+msgstr "новый день"
 
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"

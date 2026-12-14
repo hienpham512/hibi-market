@@ -137,12 +137,15 @@ func server_ms() -> float:
 
 ## Game minutes since day 1, 00:00 (fractional: it moves smoothly).
 func total_minutes() -> float:
-	return (server_ms() / 1000.0 - epoch) * MINUTES_PER_REAL_SECOND * speed + start_minute + dev_offset_minutes
+	return (server_ms() / 1000.0 - epoch) * MINUTES_PER_REAL_SECOND * speed + start_minute + dev_offset_minutes + player_offset_minutes
 
 
 ## D537 (the owner: "a dev-only setting to set the weather and the time to test in the game"): game minutes added
 ## to the clock (debug builds' Developer settings only; never saved: a restart is back to the real hour).
 var dev_offset_minutes: float = 0.0
+## D627 (the owner: "the player can move the time forward or back by clicking the time card, paying coins"): the game
+## minutes this player has moved their clock (GameState.time_shift; the market's days move with it: MarketRules).
+var player_offset_minutes: float = 0.0
 
 
 ## D537: jumps the time of day to `at_hour` (today); it runs on from there.

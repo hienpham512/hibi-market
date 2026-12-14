@@ -39,6 +39,12 @@ msgstr "%d颗心"
 msgid "%d hired: see Hired."
 msgstr "已雇用%d人：见“已雇用”。"
 
+msgid "%d hours back"
+msgstr "后退%d小时"
+
+msgid "%d hours on"
+msgstr "前进%d小时"
+
 msgid "%d kokorozuke each"
 msgstr "每个%d心付"
 
@@ -1236,6 +1242,9 @@ msgstr "在农场的水域钓到：点一个钓点"
 msgid "Change"
 msgstr "更换"
 
+msgid "Change the time"
+msgstr "调整时间"
+
 msgid "Chapter"
 msgstr "第章"
 
@@ -1427,6 +1436,9 @@ msgstr "点制作它的作坊：招牌上画着它做什么。"
 
 msgid "Click to give it a name"
 msgstr "点击给它起名"
+
+msgid "Click to move the time forward or back (for coins)"
+msgstr "点击让时间前进或后退（需要钱）"
 
 msgid "Click to paste · Esc cancel"
 msgstr "点击粘贴 · Esc 取消"
@@ -2375,6 +2387,9 @@ msgstr "求签摊"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "那鱼饵我找了四十年。湖总守着它的秘密。"
+
+msgid "Forward"
+msgstr "前进"
 
 msgid "Found %d of %d"
 msgstr "已发现 %d / %d"
@@ -4149,6 +4164,9 @@ msgstr "面馆"
 msgid "Noodle stall"
 msgstr "面摊"
 
+msgid "Noon"
+msgstr "正午"
+
 msgid "Noon (lunch break)"
 msgstr "中午（午休）"
 
@@ -4218,6 +4236,9 @@ msgstr "还没有复制：按 C 再拖动框选"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "还不能建造（缺钱或缺路）。"
 
+msgid "Nothing earlier today to go back to."
+msgstr "今天没有更早的时间可以回去。"
+
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 
@@ -4251,6 +4272,9 @@ msgstr "这次什么也没卖出"
 msgid "Nothing this time."
 msgstr "这次什么也没有。"
 
+msgid "Nothing to move to."
+msgstr "没有可前进的时间。"
+
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "还没有可放置的东西：在“已拥有”下方的分类里购买吧。"
 
@@ -4265,6 +4289,9 @@ msgstr "告示牌"
 
 msgid "Notifications"
 msgstr "通知"
+
+msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
+msgstr "现在是%s。作物和作坊按自己的时间走；光线、客人和集市的一天会变动。"
 
 msgid "Now: %s"
 msgstr "现在：%s"
@@ -6231,6 +6258,9 @@ msgstr "寺院的钟"
 msgid "The temple gate"
 msgstr "寺庙山门"
 
+msgid "The time moves to %s."
+msgstr "时间来到了%s。"
+
 msgid "The town"
 msgstr "小镇"
 
@@ -7151,6 +7181,9 @@ msgstr "缩小"
 
 msgid "a day"
 msgstr "每天"
+
+msgid "a new day"
+msgstr "新的一天"
 
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"

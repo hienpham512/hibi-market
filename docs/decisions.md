@@ -7434,3 +7434,13 @@ things, and prepare to sell when night comes". The task's guide (and its "?" hin
 comes at 7 pm, in about N minutes" (a game hour is a real minute), then go to the farm to grow and make, and stock the
 stalls before dusk; at night, as before. The "?" hint's travel line says "the Map button, bottom right" (it still said
 "bottom left").
+
+## D627 — Move the time forward or back for coins, from the time card (14 Dec 2026)
+The owner: "or add an option: the player can move the time forward or back by clicking the time card, but they pay
+coins". Clicking the time card opens "Change the time": Forward (the next dawn 5, morning 8, noon, afternoon 16, dusk
+19, night 22: past midnight is a new day) or Back (only to an earlier stop of today: a day is never opened again), each
+with its hours and price ((15 + 5 × level) coins an hour moved). The rules (shift_time) take the coins and add the
+minutes to GameState.time_shift (saved), which moves GameClock (player_offset_minutes) and the market's days
+(MarketRules.time_shift in game_day / day_start) together, so a market day still ends at the clock's midnight. Growing,
+making and every timer run on real time (rule 5): only the light, the customers (spirits by night) and the market day
+move. No dry-run confirmation (it would move the clock); the price is on the card.

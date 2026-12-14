@@ -39,6 +39,12 @@ msgstr "하트 %d"
 msgid "%d hired: see Hired."
 msgstr "%d명 고용됨: '고용됨'을 보세요."
 
+msgid "%d hours back"
+msgstr "%d시간 되돌리기"
+
+msgid "%d hours on"
+msgstr "%d시간 앞으로"
+
 msgid "%d kokorozuke each"
 msgstr "하나에 고코로즈케 %d"
 
@@ -1236,6 +1242,9 @@ msgstr "농장 물가에서 잡혀요: 낚시터를 클릭하세요"
 msgid "Change"
 msgstr "바꾸기"
 
+msgid "Change the time"
+msgstr "시간 바꾸기"
+
 msgid "Chapter"
 msgstr "제"
 
@@ -1427,6 +1436,9 @@ msgstr "그것을 만드는 작업장을 클릭하세요: 간판에 만드는 �
 
 msgid "Click to give it a name"
 msgstr "클릭해서 이름 짓기"
+
+msgid "Click to move the time forward or back (for coins)"
+msgstr "클릭해서 시간을 앞으로·뒤로 옮기기(돈이 들어요)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "클릭해서 붙여넣기 · Esc 취소"
@@ -2375,6 +2387,9 @@ msgstr "운세 부스"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
+
+msgid "Forward"
+msgstr "앞으로"
 
 msgid "Found %d of %d"
 msgstr "%d / %d 발견"
@@ -4149,6 +4164,9 @@ msgstr "국수 가게"
 msgid "Noodle stall"
 msgstr "국수 노점"
 
+msgid "Noon"
+msgstr "정오"
+
 msgid "Noon (lunch break)"
 msgstr "정오 (점심시간)"
 
@@ -4218,6 +4236,9 @@ msgstr "아직 복사한 게 없어요: C를 누르고 드래그"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 
+msgid "Nothing earlier today to go back to."
+msgstr "오늘은 더 이전으로 돌아갈 시간이 없어요."
+
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
@@ -4251,6 +4272,9 @@ msgstr "이번엔 팔린 게 없어요"
 msgid "Nothing this time."
 msgstr "이번엔 아무것도 없어요."
 
+msgid "Nothing to move to."
+msgstr "옮길 시간이 없어요."
+
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "아직 놓을 게 없어요: '보유' 아래 코너에서 사세요."
 
@@ -4265,6 +4289,9 @@ msgstr "게시판"
 
 msgid "Notifications"
 msgstr "알림"
+
+msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
+msgstr "지금은 %s. 작물과 작업장은 제 시간대로 가고, 빛·손님·시장의 하루가 옮겨져요."
 
 msgid "Now: %s"
 msgstr "지금: %s"
@@ -6231,6 +6258,9 @@ msgstr "절의 종"
 msgid "The temple gate"
 msgstr "절의 문"
 
+msgid "The time moves to %s."
+msgstr "시간이 %s(으)로 옮겨졌어요."
+
 msgid "The town"
 msgstr "마을"
 
@@ -7151,6 +7181,9 @@ msgstr "축소"
 
 msgid "a day"
 msgstr "하루"
+
+msgid "a new day"
+msgstr "새로운 날"
 
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"

@@ -39,6 +39,12 @@ msgstr "ハート%d"
 msgid "%d hired: see Hired."
 msgstr "%d人雇用中：「雇用中」を見てね。"
 
+msgid "%d hours back"
+msgstr "%d時間戻す"
+
+msgid "%d hours on"
+msgstr "%d時間進める"
+
 msgid "%d kokorozuke each"
 msgstr "1つ心付け%d"
 
@@ -1236,6 +1242,9 @@ msgstr "農場の水辺で釣れます：釣り場をクリック"
 msgid "Change"
 msgstr "交換"
 
+msgid "Change the time"
+msgstr "時間を変える"
+
 msgid "Chapter"
 msgstr "第"
 
@@ -1427,6 +1436,9 @@ msgstr "それを作る作業場をクリック：看板に作るものが出て
 
 msgid "Click to give it a name"
 msgstr "クリックして名前をつける"
+
+msgid "Click to move the time forward or back (for coins)"
+msgstr "クリックで時間を進める・戻す（銭が要ります）"
 
 msgid "Click to paste · Esc cancel"
 msgstr "クリックで貼り付け・Escでやめる"
@@ -2375,6 +2387,9 @@ msgstr "おみくじ屋"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "四十年探しておる。湖は秘密を守るものじゃ。"
+
+msgid "Forward"
+msgstr "進める"
 
 msgid "Found %d of %d"
 msgstr "%d / %d 発見"
@@ -4149,6 +4164,9 @@ msgstr "麺屋"
 msgid "Noodle stall"
 msgstr "うどん屋台"
 
+msgid "Noon"
+msgstr "正午"
+
 msgid "Noon (lunch break)"
 msgstr "お昼（昼休み）"
 
@@ -4218,6 +4236,9 @@ msgstr "まだ何もコピーしていません：Cを押してドラッグ"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "まだ何も建てられません（お金か道が足りません）。"
 
+msgid "Nothing earlier today to go back to."
+msgstr "今日はこれより前に戻れる時間がありません。"
+
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
 
@@ -4251,6 +4272,9 @@ msgstr "今回は何も売れませんでした"
 msgid "Nothing this time."
 msgstr "今回は何もなし。"
 
+msgid "Nothing to move to."
+msgstr "進められる時間がありません。"
+
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "まだ置く物がありません：「持ち物」の下の売り場で買いましょう。"
 
@@ -4265,6 +4289,9 @@ msgstr "掲示板"
 
 msgid "Notifications"
 msgstr "お知らせ"
+
+msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
+msgstr "今は%s。作物と作業場は自分の時間で進みます。光、客、市場の一日が動きます。"
 
 msgid "Now: %s"
 msgstr "いま：%s"
@@ -6231,6 +6258,9 @@ msgstr "お寺の鐘"
 msgid "The temple gate"
 msgstr "お寺の門"
 
+msgid "The time moves to %s."
+msgstr "時間が%sに移りました。"
+
 msgid "The town"
 msgstr "町"
 
@@ -7151,6 +7181,9 @@ msgstr "ズームアウト"
 
 msgid "a day"
 msgstr "1日"
+
+msgid "a new day"
+msgstr "新しい日"
 
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"

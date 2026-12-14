@@ -23,6 +23,7 @@ signal market_pressed
 signal turn_pressed(direction: int)
 signal bell_pressed  # (D247: the notification list)
 signal town_pressed  # (polish-01 item 44: the level badge opens the town overview)
+signal time_pressed  # (D627: the time card: move the time for coins)
 signal achievements_pressed  # (D247: the achievements book)
 signal news_pressed  # (D247: the town news board)
 signal hint_pressed  # (polish-04 #38: the chapter's hint for the current step)
@@ -222,6 +223,12 @@ func _ready() -> void:
 	# the time large, the part of the day beside it; under them the day and the weather (its tooltip: the rest, D247)
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 5, 14, 5))
 	_clock_pill = clock_pill
+	clock_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND  # (D627: a click moves the time, for coins)
+	clock_pill.tooltip_text = tr("Click to move the time forward or back (for coins)")
+	clock_pill.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			time_pressed.emit())
 	_corner.add_child(clock_pill)
 	var clock_row := HBoxContainer.new()
 	clock_row.add_theme_constant_override(&"separation", 8)

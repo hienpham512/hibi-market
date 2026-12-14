@@ -249,7 +249,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -273,6 +273,45 @@ func _ok() -> BackendResult:
 
 func _no(reason: StringName) -> BackendResult:
 	return BackendResult.refuse("", reason)
+
+
+## D627 (the owner: "the player can move the time forward or back by clicking the time card, but pays coins"):
+##   shift_time {to_hour (0..24), forward: bool}  forward: to that hour's next coming (past midnight is a new day,
+##   which ends the market day as time would); back: only to an earlier hour of today (a day is never opened again).
+## Coins for every game hour moved (SHIFT_HOUR_COINS + SHIFT_LEVEL_COINS a level). Only looks, the light, the music
+## and which customers come follow the clock: growing and making run on real time (rule 5).
+const SHIFT_HOUR_COINS: int = 15
+const SHIFT_LEVEL_COINS: int = 5
+
+
+static func shift_price(state: GameState, minutes: float) -> int:
+	return ceili(absf(minutes) / 60.0) * (SHIFT_HOUR_COINS + SHIFT_LEVEL_COINS * state.level)
+
+
+## The minutes from now to `to_hour` (forward: its next coming; back: earlier today, negative), 0 if none.
+static func shift_minutes(now_minute: float, to_hour: float, forward: bool) -> float:
+	var target: float = clampf(to_hour, 0.0, 24.0) * 60.0
+	if forward:
+		var ahead: float = fposmod(target - now_minute, 1440.0)
+		return ahead if ahead >= 1.0 else 0.0
+	return target - now_minute if target < now_minute - 1.0 else 0.0
+
+
+func _shift_time(r: BackendRequest) -> BackendResult:
+	var forward: bool = bool(r.payload.get("forward", true))
+	var minutes: float = shift_minutes(GameClock.minute_of_day(), float(r.payload.get("to_hour", -1.0)), forward)
+	if minutes == 0.0 or float(r.payload.get("to_hour", -1.0)) < 0.0:
+		return _no(&"bad_request")
+	var cost: int = shift_price(game, minutes)
+	if game.coins < cost:
+		return _no(&"not_enough_coins")
+	game.coins -= cost
+	game.spend("time", cost)
+	game.time_shift += int(round(minutes))
+	game.apply_time_shift()
+	var out := _ok()
+	out.data = {"minutes": int(round(minutes)), "paid": cost}
+	return out
 
 
 func _plant(r: BackendRequest) -> BackendResult:
@@ -1095,12 +1134,16 @@ static func full_moon(day: int) -> bool:
 ## market's day is the game clock's day (GameClock: one real second a game minute; the day starts at midnight).
 ## These are pure functions of UTC, like the clock (the rules never read the clock's node).
 static func game_day(unix: int) -> int:
-	return int(floor(float(unix - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE) / float(MARKET_SECONDS))) + 1
+	return int(floor(float(unix + time_shift - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE) / float(MARKET_SECONDS))) + 1
+
+
+## D627: the player's moved clock (game minutes = real seconds), so a market day ends at the clock's midnight.
+static var time_shift: int = 0
 
 
 ## When a game day began (UTC).
 static func day_start(day: int) -> int:
-	return GameClock.DEFAULT_EPOCH - GameClock.DEFAULT_START_MINUTE + (day - 1) * MARKET_SECONDS
+	return GameClock.DEFAULT_EPOCH - GameClock.DEFAULT_START_MINUTE + (day - 1) * MARKET_SECONDS - time_shift
 
 
 ## The hour of the game day at `unix` (0..24).

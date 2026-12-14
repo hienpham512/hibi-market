@@ -66,6 +66,7 @@ func _ready() -> void:
 	add_child(walk)
 	hud.walk_pressed.connect(walk.toggle)
 	hud.chapters_book_pressed.connect(func() -> void: open_chapters_book())  # (D594)
+	hud.time_pressed.connect(open_time)  # (D627; its price is on the card: no dry-run confirmation, which would move the clock)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
@@ -11041,6 +11042,49 @@ func _npc_story(w: CatalogWindow, who: String) -> void:
 		else:
 			w.note("%s %d  ·  %s" % [tr("Chapter"), page.number, tr("Opens at %d hearts") % page.hearts])
 	w.note(tr("Hearts come from delivered orders and wishes given."))
+
+
+## D627 (the owner: "the player can move the time forward or back by clicking the time card, paying coins"): the
+## parts of the day to go to: forward (the next dawn, morning, noon, afternoon, dusk, night: past midnight is a new day)
+## or back to an earlier hour of today; each with its price. Growing and making run on real time: only the day's light,
+## its customers and its market day move.
+const TIME_STOPS: Array = [[5.0, "Dawn"], [8.0, "Morning"], [12.0, "Noon"], [16.0, "Afternoon"], [19.0, "Dusk"], [22.0, "Night"]]
+const _WORDS_TIME: Array = ["Dawn", "Morning", "Noon", "Afternoon", "Dusk", "Night", "Change the time", "Forward", "Back"]  # i18n
+
+
+func open_time() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Change the time")
+	w.tabs = [["clock", tr("Forward"), func(win: CatalogWindow) -> void: _time_tab(win, true)],
+		["clock", tr("Back"), func(win: CatalogWindow) -> void: _time_tab(win, false)]]
+	open_window(w)
+
+
+func _time_tab(w: CatalogWindow, forward: bool) -> void:
+	var now: float = GameClock.minute_of_day()
+	w.note(tr("Now %s. Crops and workshops keep their own time; the light, the customers and the market day move.")
+		% GameClock.clock_text(now, GameLanguage.current()))
+	var any: bool = false
+	for stop: Array in TIME_STOPS:
+		var minutes: float = MarketRules.shift_minutes(now, float(stop[0]), forward)
+		if minutes == 0.0:
+			continue
+		any = true
+		var cost: int = MarketRules.shift_price(game, minutes)
+		var hours: int = ceili(absf(minutes) / 60.0)
+		var to_hour: float = float(stop[0])
+		var label: String = "%s · %s" % [tr(String(stop[1])), GameClock.clock_text(to_hour * 60.0, GameLanguage.current())]
+		var sub: String = (tr("%d hours on") if forward else tr("%d hours back")) % hours + "  ·  " + Money.t("%d銭") % cost
+		if forward and now + minutes >= 1440.0:
+			sub += "  ·  " + tr("a new day")
+		w.card("moon" if to_hour >= 19.0 or to_hour < 5.0 else "day", label, sub, game.coins >= cost, func() -> void:
+			var r: BackendResult = await ask(&"shift_time", {"to_hour": to_hour, "forward": forward})
+			if r.accepted:
+				_sound(&"chime")
+				close_window()
+				hud.toast(tr("The time moves to %s.") % GameClock.clock_text(to_hour * 60.0, GameLanguage.current())))
+	if not any:
+		w.note(tr("Nothing earlier today to go back to.") if not forward else tr("Nothing to move to."))
 
 
 ## D497 (the owner: "the character story like a book with pages"): someone's story as a book (StoryBook), at chapter

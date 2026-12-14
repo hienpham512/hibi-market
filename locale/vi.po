@@ -39,6 +39,12 @@ msgstr "%d trái tim"
 msgid "%d hired: see Hired."
 msgstr "Đã thuê %d: xem Đã thuê."
 
+msgid "%d hours back"
+msgstr "lùi %d giờ"
+
+msgid "%d hours on"
+msgstr "tiến %d giờ"
+
 msgid "%d kokorozuke each"
 msgstr "%d kokorozuke mỗi cái"
 
@@ -1236,6 +1242,9 @@ msgstr "Câu ở vùng nước của trang trại: nhấn vào chỗ câu"
 msgid "Change"
 msgstr "Đổi"
 
+msgid "Change the time"
+msgstr "Đổi giờ"
+
 msgid "Chapter"
 msgstr "Chương"
 
@@ -1427,6 +1436,9 @@ msgstr "Nhấn vào xưởng làm ra nó: biển hiệu cho biết xưởng làm
 
 msgid "Click to give it a name"
 msgstr "Bấm để đặt tên"
+
+msgid "Click to move the time forward or back (for coins)"
+msgstr "Nhấn để chỉnh giờ tới hoặc lui (tốn tiền)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Bấm để dán · Esc hủy"
@@ -2375,6 +2387,9 @@ msgstr "Quầy xin quẻ"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Bốn mươi năm tôi tìm cái mồi ấy. Hồ giữ kín bí mật của nó."
+
+msgid "Forward"
+msgstr "Tiến tới"
 
 msgid "Found %d of %d"
 msgstr "Đã tìm %d / %d"
@@ -4149,6 +4164,9 @@ msgstr "Quán mì"
 msgid "Noodle stall"
 msgstr "Quầy mì"
 
+msgid "Noon"
+msgstr "Trưa"
+
 msgid "Noon (lunch break)"
 msgstr "Buổi trưa (nghỉ trưa)"
 
@@ -4218,6 +4236,9 @@ msgstr "Chưa sao chép gì: nhấn C rồi kéo chọn"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Chưa xây được gì (thiếu tiền hoặc thiếu đường)."
 
+msgid "Nothing earlier today to go back to."
+msgstr "Hôm nay không còn giờ nào sớm hơn để lùi lại."
+
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông trại."
 
@@ -4251,6 +4272,9 @@ msgstr "Lần này chưa bán được gì"
 msgid "Nothing this time."
 msgstr "Lần này không có gì."
 
+msgid "Nothing to move to."
+msgstr "Không có giờ nào để chuyển tới."
+
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Chưa có gì để đặt: hãy mua ở các mục bên dưới “Đang có”."
 
@@ -4265,6 +4289,9 @@ msgstr "Bảng tin"
 
 msgid "Notifications"
 msgstr "Thông báo"
+
+msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
+msgstr "Bây giờ là %s. Cây trồng và xưởng giữ thời gian riêng; ánh sáng, khách và ngày chợ thay đổi."
 
 msgid "Now: %s"
 msgstr "Hiện tại: %s"
@@ -6231,6 +6258,9 @@ msgstr "Chuông chùa"
 msgid "The temple gate"
 msgstr "Cổng chùa"
 
+msgid "The time moves to %s."
+msgstr "Giờ đã chuyển sang %s."
+
 msgid "The town"
 msgstr "Thị trấn"
 
@@ -7151,6 +7181,9 @@ msgstr "Thu nhỏ"
 
 msgid "a day"
 msgstr "mỗi ngày"
+
+msgid "a new day"
+msgstr "một ngày mới"
 
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"

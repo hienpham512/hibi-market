@@ -39,6 +39,12 @@ msgstr "%d corazones"
 msgid "%d hired: see Hired."
 msgstr "%d contratados: mira Contratados."
 
+msgid "%d hours back"
+msgstr "%d h atrás"
+
+msgid "%d hours on"
+msgstr "%d h adelante"
+
 msgid "%d kokorozuke each"
 msgstr "%d kokorozuke cada uno"
 
@@ -1236,6 +1242,9 @@ msgstr "Se pesca en las aguas de la granja: haz clic en un sitio de pesca"
 msgid "Change"
 msgstr "Cambiar"
 
+msgid "Change the time"
+msgstr "Cambiar la hora"
+
 msgid "Chapter"
 msgstr "Capítulo"
 
@@ -1427,6 +1436,9 @@ msgstr "Haz clic en el taller que lo hace: su letrero muestra lo que hace."
 
 msgid "Click to give it a name"
 msgstr "Haz clic para ponerle nombre"
+
+msgid "Click to move the time forward or back (for coins)"
+msgstr "Haz clic para adelantar o retrasar la hora (con monedas)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Haz clic para pegar · Esc cancela"
@@ -2375,6 +2387,9 @@ msgstr "Puesto de la fortuna"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Cuarenta años buscando ese señuelo. El lago guarda sus secretos."
+
+msgid "Forward"
+msgstr "Adelante"
 
 msgid "Found %d of %d"
 msgstr "%d de %d encontrados"
@@ -4149,6 +4164,9 @@ msgstr "Tienda de fideos"
 msgid "Noodle stall"
 msgstr "Puesto de fideos"
 
+msgid "Noon"
+msgstr "Mediodía"
+
 msgid "Noon (lunch break)"
 msgstr "Al mediodía (hora de comer)"
 
@@ -4218,6 +4236,9 @@ msgstr "Nada copiado aún: C y arrastra sobre las piezas"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Aún no se puede construir nada (falta dinero o un camino)."
 
+msgid "Nothing earlier today to go back to."
+msgstr "No hay nada más temprano hoy a lo que volver."
+
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Nada para este lugar en el almacén: cultiva o prepara algo en la granja."
 
@@ -4251,6 +4272,9 @@ msgstr "Esta vez no se vendió nada"
 msgid "Nothing this time."
 msgstr "Nada esta vez."
 
+msgid "Nothing to move to."
+msgstr "Nada a lo que avanzar."
+
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Aún no hay nada que colocar: compra en las secciones bajo «En posesión»."
 
@@ -4265,6 +4289,9 @@ msgstr "Tablón de anuncios"
 
 msgid "Notifications"
 msgstr "Notificaciones"
+
+msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
+msgstr "Ahora son las %s. Cultivos y talleres siguen su propio tiempo; la luz, los clientes y el día del mercado se mueven."
 
 msgid "Now: %s"
 msgstr "Ahora: %s"
@@ -6231,6 +6258,9 @@ msgstr "La campana del templo"
 msgid "The temple gate"
 msgstr "La puerta del templo"
 
+msgid "The time moves to %s."
+msgstr "La hora pasa a las %s."
+
 msgid "The town"
 msgstr "El pueblo"
 
@@ -7151,6 +7181,9 @@ msgstr "Alejar"
 
 msgid "a day"
 msgstr "al día"
+
+msgid "a new day"
+msgstr "un nuevo día"
 
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"

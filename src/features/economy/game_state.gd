@@ -78,7 +78,9 @@ var staff: Dictionary = {}            # staff id -> {job, level, xp}: who is hir
 var field_last: Dictionary = {}       # field key -> the crop last grown there (helpers replant it)
 var last_visit: Dictionary = {}       # customer id -> UTC of their last visit (rarity's visit limits: D91)
 var gifts_at: Dictionary = {}         # customer id -> UTC of their last tip or gift
-var waters_open: Array = []           # the waters opened: river, lake, sea (D92)
+var waters_open: Array = []
+## D627: the game minutes the player has moved their clock forward (or back), paid in coins (MarketRules shift_time).
+var time_shift: int = 0           # the waters opened: river, lake, sea (D92)
 var blessing_until: int = 0           # UTC: a Mythic spirit's favour lasts until then (D93)
 var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEMENTS)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
@@ -649,7 +651,7 @@ func to_dict() -> Dictionary:
 func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "skills": skills, "tool_save_carry": tool_save_carry, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
@@ -691,6 +693,8 @@ func from_dict(d: Dictionary) -> void:
 	last_visit = _ints(d.get("last_visit", {}))
 	gifts_at = _ints(d.get("gifts_at", {}))
 	waters_open = d.get("waters_open", [])
+	time_shift = int(d.get("time_shift", 0))
+	apply_time_shift()
 	blessing_until = int(d.get("blessing_until", 0))
 	achievements = d.get("achievements", [])
 	lifetime = _ints(d.get("lifetime", {}))
@@ -838,3 +842,11 @@ func set_tilled(key: String, on: bool) -> void:
 		untilled.erase(key)
 	else:
 		untilled[key] = true
+
+
+## D627: the clock and the market's days follow the player's moved time.
+func apply_time_shift() -> void:
+	MarketRules.time_shift = time_shift
+	var clock: Node = Engine.get_main_loop().root.get_node_or_null("GameClock") if Engine.get_main_loop() is SceneTree else null
+	if clock != null:
+		clock.set(&"player_offset_minutes", float(time_shift))
