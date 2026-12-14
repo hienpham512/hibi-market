@@ -93,9 +93,6 @@ msgstr "%d puestos agotados"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "%d tareas hoy, %d cobradas. Más tareas a medida que crece el pueblo."
 
-msgid "%d things found"
-msgstr "%d hallazgos"
-
 msgid "%d unread"
 msgstr "%d sin leer"
 

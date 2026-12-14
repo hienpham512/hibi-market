@@ -93,9 +93,6 @@ msgstr "%d Stände ausverkauft"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "Heute %d Aufgaben, %d abgeholt. Mehr Aufgaben, je größer die Stadt wird."
 
-msgid "%d things found"
-msgstr "%d Funde"
-
 msgid "%d unread"
 msgstr "%d ungelesen"
 

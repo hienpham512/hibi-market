@@ -93,9 +93,6 @@ msgstr "%d stands en rupture"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "%d tâches aujourd'hui, %d récupérées. Plus de tâches à mesure que la ville grandit."
 
-msgid "%d things found"
-msgstr "%d trouvailles"
-
 msgid "%d unread"
 msgstr "%d non lues"
 

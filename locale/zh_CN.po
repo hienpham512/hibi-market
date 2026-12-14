@@ -93,9 +93,6 @@ msgstr "%d个摊位缺货"
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "今天 %d 个任务，已领取 %d 个。城镇发展后任务会更多。"
 
-msgid "%d things found"
-msgstr "找到了%d样东西"
-
 msgid "%d unread"
 msgstr "%d条未读"
 
