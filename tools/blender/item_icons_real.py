@@ -5350,7 +5350,7 @@ SPECIES.update({
     "iwana": dict(L=0.34, H=0.085, W=0.04, deep=0.5, stalk=0.24, front=0.5, top=0.56, back=rgb(72, 78, 62), mid=rgb(130, 128, 104),
                   belly=rgb(226, 196, 160), fin=rgb(150, 120, 90), fin_tip=rgb(232, 230, 220), scale=220.0, gill=0.8,
                   spots=rgb(236, 230, 214), adipose=True, dorsal=(0.42, 0.6, 0.05), anal=(0.12, 0.28, 0.035)),
-    "unagi": dict(L=0.46, H=0.045, W=0.036, deep=0.6, stalk=0.75, front=0.45, rear=0.4, top=0.5, back=rgb(46, 50, 36),
+    "unagi": dict(L=0.46, H=0.065, W=0.05, deep=0.6, stalk=0.75, front=0.45, rear=0.4, top=0.5, back=rgb(46, 50, 36),
                   mid=rgb(90, 92, 62), belly=rgb(210, 200, 150), fin=rgb(80, 82, 56), fin_tip=rgb(60, 62, 42), scale=400.0,
                   scale_dark=0.2, gill=0.9, dorsal=(0.02, 0.6, 0.012), anal=(0.02, 0.48, 0.012)),
     "namazu": dict(L=0.42, H=0.085, W=0.07, deep=0.72, stalk=0.3, front=0.75, top=0.5, back=rgb(64, 62, 52), mid=rgb(110, 104, 88),
@@ -5478,18 +5478,18 @@ def _prawn(name, colour, length, seed, stripes=None):
         a = t * 1.6
         x = math.cos(a) * length * 0.45 - length * 0.1
         z = 0.05 + math.sin(a) * length * 0.25
-        r_ = length * (0.09 - 0.045 * t)
+        r_ = length * (0.16 - 0.08 * t)
         c = colour if not stripes or i % 2 else stripes
         pat(ball(f"Shell{i}", r_, (x, 0, z), c, sc=(1.0, 0.85, 0.9)), "speckle", f=260.0, dark=tuple(Vector(c) * 0.7))
     ball("Fan", length * 0.06, (-length * 0.14, 0, 0.05 + length * 0.25), colour, sc=(0.4, 1.5, 1.0))
     head = Vector((length * 0.45 - length * 0.1, 0, 0.05))
     for side in (-1, 1):
-        rod(f"Feeler{side}", tuple(head), tuple(head + Vector((length * 0.9, side * length * 0.3, length * 0.15))), 0.0015, colour,
+        rod(f"Feeler{side}", tuple(head), tuple(head + Vector((length * 0.6, side * length * 0.25, length * 0.12))), 0.0015, colour,
             curve=True)
         rod(f"Claw{side}", tuple(head - Vector((0, 0, 0.01))), tuple(head + Vector((length * 0.5, side * length * 0.2, -0.02))), 0.003,
             colour)
         ball(f"Eye{side}", 0.006, tuple(head + Vector((0.01, side * 0.012, 0.012))), rgb(16, 14, 12))
-    _legs(name, tuple(head - Vector((length * 0.25, 0, 0))), 4, 0.03, colour, z=0.03, r=0.002)
+    _legs(name, tuple(head - Vector((length * 0.2, 0, 0))), 4, 0.022, tuple(Vector(colour) * 0.85), z=0.03, r=0.0025)
     _plant_finish(name)
 
 
@@ -5511,8 +5511,9 @@ def kaeru():
         ball(f"Eye{side}", 0.018, (0.05, side * 0.035, 0.085), rgb(40, 36, 24))
         ball(f"Glint{side}", 0.005, (0.062, side * 0.04, 0.095), rgb(250, 250, 250))
         ball(f"Thigh{side}", 0.03, (-0.05, side * 0.05, 0.03), g, sc=(1.4, 0.8, 0.7))
+        ball(f"Hand{side}", 0.014, (0.06, side * 0.045, 0.012), g, sc=(1.2, 1.0, 0.6))
         for j in range(3):
-            ball(f"Toe{side}{j}", 0.006, (0.06 + j * 0.01, side * (0.05 + j * 0.01), 0.008), rgb(150, 200, 110))
+            ball(f"Toe{side}{j}", 0.006, (0.072 + j * 0.006, side * (0.04 + j * 0.008), 0.008), rgb(150, 200, 110))
     _plant_finish("kaeru")
 
 
@@ -5638,13 +5639,14 @@ def ika():
     """A squid: a long pale mantle with its two fins, big eyes, ten arms trailing, a pink-brown speckle."""
     _plant_start(473)
     skin = rgb(236, 222, 214)
-    pat(ball("Mantle", 0.05, (-0.06, 0, 0.05), skin, sc=(2.6, 1.0, 0.9)), "speckle", f=200.0, dark=rgb(200, 120, 110))
+    pat(ball("Mantle", 0.07, (-0.08, 0, 0.06), skin, sc=(2.3, 1.0, 0.85)), "speckle", f=200.0, dark=rgb(200, 120, 110))
+    ball("Head", 0.04, (0.07, 0, 0.055), skin, sc=(1.0, 1.0, 0.9))
     for side in (-1, 1):
-        ball(f"Fin{side}", 0.04, (-0.17, side * 0.035, 0.05), skin, sc=(1.0, 1.2, 0.15))
+        ball(f"Fin{side}", 0.05, (-0.22, side * 0.045, 0.06), skin, sc=(1.0, 1.2, 0.15))
         ball(f"Eye{side}", 0.014, (0.07, side * 0.03, 0.06), rgb(30, 30, 40))
     for i in range(10):
         a = (i - 4.5) * 0.08
-        rod(f"Arm{i}", (0.08, a * 0.2, 0.045), (0.2 + (0.06 if i in (3, 6) else 0), a * 0.9, 0.02 + (i % 3) * 0.008), 0.005, skin,
+        rod(f"Arm{i}", (0.1, a * 0.2, 0.05), (0.18 + (0.05 if i in (3, 6) else 0), a * 0.6, 0.025 + (i % 3) * 0.008), 0.008, skin,
             curve=True)
     _plant_finish("ika")
 
@@ -5765,8 +5767,11 @@ def ukidama():
     pat(g, "none")
     for i in range(6):
         a = i * math.pi / 6
-        rod(f"Net{i}", (math.cos(a) * 0.082, math.sin(a) * 0.082, 0.08), (-math.cos(a) * 0.082, -math.sin(a) * 0.082, 0.08), 0.0025,
-            rgb(186, 160, 106), curve=True)
+        for s_ in range(9):  # (each cord over the ball: short straight pieces round it)
+            t0, t1 = s_ / 9 * math.pi, (s_ + 1) / 9 * math.pi
+            p0 = Vector((math.cos(a) * math.sin(t0), math.sin(a) * math.sin(t0), math.cos(t0))) * 0.083 + Vector((0, 0, 0.08))
+            p1 = Vector((math.cos(a) * math.sin(t1), math.sin(a) * math.sin(t1), math.cos(t1))) * 0.083 + Vector((0, 0, 0.08))
+            rod(f"Net{i}_{s_}", tuple(p0), tuple(p1), 0.004, rgb(150, 120, 76))
     rod("Loop", (0, 0, 0.16), (0.02, 0, 0.2), 0.003, rgb(186, 160, 106), curve=True)
     _plant_finish("ukidama")
 
