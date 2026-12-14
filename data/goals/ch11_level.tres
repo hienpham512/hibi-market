@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch11_level"
+order = 39
+text = "Reach town level 7"
+kind = &"level"
+target = 7
+coins = 400
+fox = 15
+xp = 0
+chapter = 11
+state = true

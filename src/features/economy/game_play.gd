@@ -548,7 +548,9 @@ static func goal_icon(g: GoalData) -> String:
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
-		"upgrade": "star", "stall_level": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "pens": "egg", "farm_plots": "seed_bag",
+		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
+		"restaurants": "shop", "market_land": "land", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
@@ -10997,23 +10999,35 @@ func _npc_story(w: CatalogWindow, who: String) -> void:
 ## D594 (the owner: "when every chapter is finished, Chapters shows the book of chapters, like the people's"): the
 ## town's story as a book: a page for each chapter read (its number, its title, its scenes' words, who said them).
 func open_chapters_book(at: int = 0) -> void:
+	# D606 (the owner: "the book even before the chapter is done, with details: characters and decorations"): every
+	# chapter has its page: its people's faces and its pictures, its words (a chapter under way: only how it begins), and
+	# its tasks, each ticked when done; a chapter not reached yet is closed until then
 	var book := StoryBook.new()
 	book.who_name = tr("HIBI Market")
 	book.book_title = tr("The story")
 	book.portrait = CustomerBook.portrait(&"x01_kuroda")
 	book.hearts = -1
+	var finished: bool = game.story_seen.has(-1)
 	var n: int = 1
 	while _chapter(n) != null:
 		var ch: StoryChapter = _chapter(n)
+		var done: bool = finished or n < game.chapter
+		var open: bool = done or n == game.chapter
 		var words: PackedStringArray = PackedStringArray()
-		for line: String in Array(ch.intro) + Array(ch.outro):
+		for line: String in (Array(ch.intro) + Array(ch.outro)) if done else Array(ch.intro):
 			var parts: PackedStringArray = line.split("|", true, 1)
 			var said: String = tr(parts[1] if parts.size() > 1 else parts[0])
 			var who_path: String = "res://data/characters/%s.tres" % parts[0] if parts.size() > 1 else ""
 			var data := load(who_path) as CastCharacterData if not who_path.is_empty() and ResourceLoader.exists(who_path) else null
 			words.append(("%s:  %s" % [tr(data.display_name), said]) if data != null else said)
-		var read: bool = game.story_seen.has(-1) or n < game.chapter
-		book.chapters.append([n, "\n\n".join(words), 0, read, tr(ch.title)])
+		var tasks: PackedStringArray = PackedStringArray()
+		for g: GoalData in goals:
+			if g.chapter == n:
+				var ticked: bool = done or game.goals_done.has(String(g.id))
+				tasks.append(("✓  " if ticked else "○  ") + tr(g.text))
+		var text: String = "\n\n".join(words) + ("\n\n" + tr("Tasks") + "\n" + "\n".join(tasks) if not tasks.is_empty() else "")
+		book.chapters.append([n, text, 0, open, tr(ch.title), ch.people, ch.pictures,
+			tr("Opens after chapter %d") % (n - 1)])
 		n += 1
 	book.start_at = at
 	hud.close_popups()

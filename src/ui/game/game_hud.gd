@@ -465,6 +465,14 @@ func _ready() -> void:
 	hint_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint_b.pressed.connect(func() -> void: hint_pressed.emit())
 	head.add_child(hint_b)
+	# D606 (the owner: "clicking Chapters should give the option to view the chapters' book, even before it is done"):
+	# a book beside the "?" opens it
+	var book_b: Button = Icons.round_button("book", tr("The chapters' book"), 26.0)
+	book_b.name = "ChaptersBook"
+	book_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	book_b.mouse_filter = Control.MOUSE_FILTER_STOP
+	book_b.pressed.connect(func() -> void: chapters_book_pressed.emit())
+	head.add_child(book_b)
 	_goals = VBoxContainer.new()
 	_goals.add_theme_constant_override(&"separation", 6)
 	col.add_child(_goals)

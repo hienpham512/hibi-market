@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch8_pens"
+order = 24
+text = "Have 2 animal pens"
+kind = &"pens"
+target = 2
+coins = 250
+fox = 8
+xp = 30
+chapter = 8
+state = true

@@ -8,9 +8,10 @@ extends RefCounted
 ## Where a goal is done: "farm", "market" or "".
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
-	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop"] or kind.begins_with("make_"):
+	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish"] \
+			or kind.begins_with("make_"):
 		return "farm"
-	if kind in ["level"]:
+	if kind in ["level", "helpers_day", "helpers_night", "fishers"]:
 		return ""
 	return "market"
 
@@ -103,6 +104,49 @@ static func steps(g: GoalData) -> Array:
 		"meet":
 			return [["person", GameLanguage.t("Keep the market open and stocked.")],
 				["lantern", GameLanguage.t("Customers come more often for the decorations they like.")]]
+		# D606: the new chapters' kinds
+		"plant_tree":
+			return [to_farm,
+				["shop", GameLanguage.t("Buy saplings at Tama's farm store (Shop in the Toolkit, Trees).")],
+				["build", GameLanguage.t("Tap Build (G), open Owned and plant them on open grass on your farm land.")],
+				["clock", GameLanguage.t("They grow up, then bear fruit again and again: click to pick it.")]]
+		"pens":
+			return [to_farm,
+				["shop", GameLanguage.t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one.")],
+				["build", GameLanguage.t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
+				["egg", GameLanguage.t("Feed the animals: they give after each meal.")]]
+		"farm_plots":
+			return [to_farm,
+				["build", GameLanguage.t("Tap Build (G) and open Land: buy a field plot.")],
+				["seed_bag", GameLanguage.t("Place it on your farm land, then till and plant it.")]]
+		"helpers_day", "helpers_night":
+			return [["person", GameLanguage.t("Tap Staff in the Toolkit and open Farm helpers.")],
+				["moon" if kind == "helpers_night" else "day", GameLanguage.t("Choose By night: the tsukumo work from 7 pm to 5 am.") if kind == "helpers_night"
+					else GameLanguage.t("Choose By day: they work from 5 am to 7 pm.")],
+				["build", GameLanguage.t("Hire one, then give them a job: fields, animals, orchard, factories, fishing, gathering.")]]
+		"fishers":
+			return [["person", GameLanguage.t("Tap Staff in the Toolkit and hire a farm helper.")],
+				["ayu", GameLanguage.t("Give them the Fishing job: they fish the waters you have opened.")]]
+		"waters":
+			return [to_farm,
+				["ayu", GameLanguage.t("Click a fishing spot by the water: the Waters tab opens.")],
+				["coin", GameLanguage.t("Open the river (then the lake and the sea) for coins, once your level allows.")]]
+		"fish":
+			return [to_farm,
+				["ayu", GameLanguage.t("Click a fishing spot on an opened water and catch, or set a fish trap.")],
+				["person", GameLanguage.t("A helper on Fishing catches for you.")]]
+		"bridges":
+			return [to_market,
+				["build", GameLanguage.t("Tap Build (G) and open Bridges.")],
+				["build", GameLanguage.t("Place it across the water: its ends on the banks.")]]
+		"restaurants":
+			return [to_market,
+				["build", GameLanguage.t("Tap Build (G) and open Restaurants.")],
+				["shop", GameLanguage.t("Place it on land you own, then click it and set its menu.")]]
+		"market_land":
+			return [to_market,
+				["land", GameLanguage.t("Click the land office, or a For rent sign on the land around the town.")],
+				["storehouse", GameLanguage.t("Land takes coins and land deeds: deeds turn up now and then as you work.")]]
 		"level":
 			return [["star", GameLanguage.t("Everything you do gives experience: growing, making, selling, orders.")],
 				["orders", GameLanguage.t("Merchant boat orders give the most.")],

@@ -402,6 +402,29 @@ func goal_have(g: GoalData) -> int:
 				return atmosphere
 			"stall_level":  # (D583: the vegetable stall's level, the highest of them)
 				return top_level_of(&"vegetable_store", &"vegetable_stall")
+			# D606 (the owner: "more chapters: animal pens, plots, day and night farm helpers, a restaurant, more land, a
+			# bridge, a fisherman"): what the town has now
+			"pens":
+				return farm_built.keys().filter(func(k: Variant) -> bool: return MarketRules.ANIMALS.has(MarketRules.base_of(String(k)))).size()
+			"farm_plots":
+				return extra_plots.size()
+			"helpers_day", "helpers_night":
+				var night: bool = g.kind == &"helpers_night"
+				return staff.keys().filter(func(k: Variant) -> bool:
+					var d: StaffData = staff_type(String(k))
+					return d != null and d.role == StaffData.Role.HELPER and (d.shift == "night") == night).size()
+			"fishers":
+				return staff.keys().filter(func(k: Variant) -> bool: return String((staff[k] as Dictionary).get("job", "")) == "fishing").size()
+			"waters":
+				return waters_open.size()
+			"market_land":
+				return land_plots.size()
+			"bridges", "restaurants":
+				var want_bridge: bool = g.kind == &"bridges"
+				return market_pieces.filter(func(p: Variant) -> bool:
+					var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+					return d != null and not bool((p as Dictionary).get("bp", false)) \
+						and (d.bridge if want_bridge else d.category == BuildPieceData.Category.RESTAURANT)).size()
 	var have: int = int(goal_progress.get(String(g.id), 0))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind

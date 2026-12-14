@@ -7282,3 +7282,16 @@ The owner: "when a stall, store, home or restaurant is moved, its path should go
 to the road for a building (pieces with "laid_for") is taken up when that building moves (a new one is laid from its
 new place when it needs one; a refused move keeps the old path), is put back or is sold, as an undo already did
 (MarketRules._drop_laid_path). Paths the player laid themselves are never touched.
+
+## D606 — Four more chapters between the temple and the festival; the chapters' book any time (14 Dec 2026)
+The owner: "from chapter 7 to 8 is too short (level 5 to 8): add chapters: more animal pens, more plots, farm helpers by
+day and by night, trees, harvests, a restaurant, more land, a bridge, a fisherman; and Chapters should open the book of
+chapters even before they are done, with details, characters and decorations". Chapter 7 gains "Plant 3 trees"; new:
+8 The farm grows (Tama: 2 animal pens, 2 more field plots, 2 day helpers, 30 harvests), 9 Lanterns all night (Kuroda:
+3 day and 3 night helpers, 40 night sales, level 6), 10 Down to the river (the ferryman, Funaki: open the river, a
+fisherman, 10 fish, a bridge), 11 A bigger town (Kinzo: a restaurant, 2 more market plots, 5 upgrades, level 7); the
+festival is chapter 12 (its goal ids kept). New goal kinds counted from the game's state (GameState.goal_have: pens,
+farm_plots, helpers_day/night, fishers, waters, market_land, bridges, restaurants) with their guides and icons.
+StoryChapter has people and pictures; the goal card has a book button: the book's page for each chapter shows its
+people's faces and its pictures, its words (a chapter under way: its beginning only) and its tasks ticked when done;
+chapters not reached are closed ("Opens after chapter n"). A save that already finished the story stays finished.

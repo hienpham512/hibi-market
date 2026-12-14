@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch11_land"
+order = 37
+text = "Rent 2 more plots of market land"
+kind = &"market_land"
+target = 3
+coins = 400
+fox = 12
+xp = 40
+chapter = 11
+state = true

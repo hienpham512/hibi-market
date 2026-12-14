@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c8_level"
-order = 23
+order = 40
 text = "Reach town level 8"
 kind = &"level"
 target = 8
 coins = 500
 fox = 20
 xp = 0
-chapter = 8
+chapter = 12
 state = true

@@ -273,6 +273,9 @@ msgstr "%s : fabriquer %d"
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s : vous récupérez %d銭. C'est définitif."
 
+msgid "(The ferryman's lantern dips once, a bow. The night market is alive.)"
+msgstr "(La lanterne du passeur s'incline une fois, un salut. Le marché de nuit vit.)"
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Le passeur aux lanternes s'incline sans un mot. Les esprits sont revenus.)"
 
@@ -284,6 +287,9 @@ msgstr "(pas assez de kokorozuke)"
 
 msgid ", "
 msgstr ", "
+
+msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
+msgstr "…La rivière se souvient des bateaux. Ouvrez l'eau, et les poissons viendront à vos filets."
 
 msgid "1 in 5 buyers takes one more"
 msgstr "1 acheteur sur 5 en prend un de plus"
@@ -314,6 +320,9 @@ msgstr "?"
 
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "Un panier qui ramasse bois, bambou et pierre au clair de lune."
+
+msgid "A bigger town"
+msgstr "Une ville plus grande"
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Un balai qui balaie sous les arbres fruitiers toute la nuit."
@@ -377,6 +386,9 @@ msgstr "Une île verte de l'autre côté de la mer. Pas encore ouverte : plus ta
 
 msgid "A happy customer"
 msgstr "Un client heureux"
+
+msgid "A helper on Fishing catches for you."
+msgstr "Un aide sur Pêche pêche pour vous."
 
 msgid "A hive"
 msgstr "Une ruche"
@@ -687,6 +699,9 @@ msgstr "Les animaux sont prêts 20 % plus tôt"
 msgid "Animals are ready 5% sooner a rank."
 msgstr "Les animaux sont prêts 5 % plus tôt par rang."
 
+msgid "Animals give every day, and more plots mean more crops. Hands to help would not hurt either."
+msgstr "Les animaux donnent chaque jour, et plus de parcelles, c'est plus de récoltes. Des bras en plus ne feraient pas de mal."
+
 msgid "Animals ready sooner"
 msgstr "Animaux prêts plus tôt"
 
@@ -936,6 +951,9 @@ msgstr "Bateaux"
 msgid "Boats go on the water"
 msgstr "Les bateaux vont sur l'eau"
 
+msgid "Boats on the river again, and a bridge to cross it. Now the town can grow past the water."
+msgstr "Des bateaux de nouveau sur la rivière, et un pont pour la traverser. La ville peut grandir au-delà de l'eau."
+
 msgid "Bonsai"
 msgstr "Bonsaï"
 
@@ -1008,6 +1026,12 @@ msgstr "Construire (G)"
 msgid "Build 3 attractions in all"
 msgstr "Construisez 3 attractions en tout"
 
+msgid "Build a bridge"
+msgstr "Construire un pont"
+
+msgid "Build a restaurant"
+msgstr "Construire un restaurant"
+
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Construisez d'abord une échoppe : les clients achètent aux échoppes, boutiques et restaurants."
 
@@ -1068,6 +1092,9 @@ msgstr "Acheter"
 msgid "Buy %d"
 msgstr "En acheter %d"
 
+msgid "Buy 2 more field plots"
+msgstr "Acheter 2 parcelles de plus"
+
 msgid "Buy a seat"
 msgstr "Acheter un siège"
 
@@ -1085,6 +1112,9 @@ msgstr "Achetez des semences de riz au magasin de Tama (Boutique dans la Boîte 
 
 msgid "Buy saplings"
 msgstr "Acheter des plants"
+
+msgid "Buy saplings at Tama's farm store (Shop in the Toolkit, Trees)."
+msgstr "Achetez des jeunes plants au magasin de Tama (Boutique dans la Boîte à outils, Arbres)."
 
 msgid "Buy seeds"
 msgstr "Acheter des graines"
@@ -1170,6 +1200,9 @@ msgstr "Panier du chat"
 msgid "Catch %d fish"
 msgstr "Pêcher %d poissons"
 
+msgid "Catch 10 fish"
+msgstr "Pêcher 10 poissons"
+
 msgid "Catches insects on the forest's old trees."
 msgstr "Attrape les insectes sur les vieux arbres de la forêt."
 
@@ -1254,6 +1287,12 @@ msgstr "Chochin"
 msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
 msgstr "Chochin éclaire le chemin des voyageurs égarés. Ce soir, il repose sa flamme près de vos lanternes."
 
+msgid "Choose By day: they work from 5 am to 7 pm."
+msgstr "Choisissez Le jour : ils travaillent de 5 h à 19 h."
+
+msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
+msgstr "Choisissez La nuit : les tsukumo travaillent de 19 h à 5 h."
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Choisissez un élément et posez-le sur la grille : vert, il tient ; rouge, non.\nLes boutiques ont besoin d'un chemin devant elles. R fait tourner un élément ; Échap le repose."
 
@@ -1323,6 +1362,12 @@ msgstr "Dégage un arbre ou un rocher sur votre terrain en mode construction ; l
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Cliquez une parcelle nue et choisissez Labourer à la houe."
 
+msgid "Click a fishing spot by the water: the Waters tab opens."
+msgstr "Cliquez un coin de pêche au bord de l'eau : l'onglet Eaux s'ouvre."
+
+msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
+msgstr "Cliquez un coin de pêche sur une eau ouverte et pêchez, ou posez une nasse."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Cliquez sur un produit pour en vendre un au prix de base. Les commandes paient plus."
 
@@ -1355,6 +1400,9 @@ msgstr "Cliquez pour le prendre en main."
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Cliquez sur un objet pour le déplacer, ou Placer… · Terminé garde tout, Annuler défait tout"
+
+msgid "Click the land office, or a For rent sign on the land around the town."
+msgstr "Cliquez le bureau foncier, ou un panneau À louer sur les terres autour de la ville."
 
 msgid "Click the stall and open Upgrade."
 msgstr "Cliquez l'étal et ouvrez Amélioration."
@@ -1764,6 +1812,9 @@ msgstr "C'est fait !"
 msgid "Done!"
 msgstr "Terminé !"
 
+msgid "Down to the river"
+msgstr "Vers la rivière"
+
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Glissez sur les pièces à copier · Échap annule"
 
@@ -2070,6 +2121,9 @@ msgstr "Tout nourrir"
 msgid "Feed mill"
 msgstr "Moulin à fourrage"
 
+msgid "Feed the animals: they give after each meal."
+msgstr "Nourrissez les animaux : ils donnent après chaque repas."
+
 msgid "Feed the hens: eggs come after each meal."
 msgstr "Nourrissez les poules : des œufs après chaque repas."
 
@@ -2259,6 +2313,9 @@ msgstr "Paravent"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Les stands de nourriture cuisinent leurs plats avec vos ingrédients.\nChoisissez le nombre de portions et Cuisiner : une fois prêtes, elles vont directement sur l'étal."
 
+msgid "Food, beds, streets full of people. The ships will be lining up to reach you."
+msgstr "À manger, des lits, des rues pleines de monde. Les navires vont faire la queue pour venir."
+
 msgid "For sale"
 msgstr "À vendre"
 
@@ -2370,6 +2427,9 @@ msgstr "Amélioré au maximum."
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Entièrement amélioré : la plus longue file et le travail le plus rapide."
 
+msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
+msgstr "Funaki, des bateaux. Un bon pêcheur nourrit toute une rue. Engagez-en un, et construisez un pont vers l'autre rive."
+
 msgid "Furniture"
 msgstr "Mobilier"
 
@@ -2423,6 +2483,9 @@ msgstr "Fille qui donne un nom à chaque poule."
 
 msgid "Give"
 msgstr "Donner"
+
+msgid "Give them the Fishing job: they fish the waters you have opened."
+msgstr "Donnez-leur le travail Pêche : ils pêchent dans les eaux ouvertes."
 
 msgid "Given by the animals of the %s"
 msgstr "Donné par les animaux de : %s"
@@ -2664,6 +2727,9 @@ msgstr "Récolter %d champs"
 msgid "Harvest 2 fields"
 msgstr "Récolter 2 champs"
 
+msgid "Harvest 30 times"
+msgstr "Récolter 30 fois"
+
 msgid "Harvest Book"
 msgstr "Livre des récoltes"
 
@@ -2684,6 +2750,15 @@ msgstr "Récolté : %d"
 
 msgid "Have 16 residents"
 msgstr "Avoir 16 habitants"
+
+msgid "Have 2 animal pens"
+msgstr "Avoir 2 enclos"
+
+msgid "Have 3 farm helpers by day"
+msgstr "Avoir 3 aides de ferme le jour"
+
+msgid "Have 3 farm helpers by night"
+msgstr "Avoir 3 aides de ferme la nuit"
 
 msgid "Have 8 residents"
 msgstr "Avoir 8 habitants"
@@ -2787,6 +2862,12 @@ msgstr "Indice : que faire ensuite"
 msgid "Hire %s"
 msgstr "Engager %s"
 
+msgid "Hire 2 farm helpers for the day"
+msgstr "Engager 2 aides de ferme pour le jour"
+
+msgid "Hire a fisherman (a helper on Fishing)"
+msgstr "Engager un pêcheur (un aide sur Pêche)"
+
 msgid "Hire for"
 msgstr "Embaucher pour"
 
@@ -2801,6 +2882,9 @@ msgstr "Embaucher pour la nuit (19 h à 5 h)"
 
 msgid "Hire one now"
 msgstr "En embaucher un"
+
+msgid "Hire one, then give them a job: fields, animals, orchard, factories, fishing, gathering."
+msgstr "Engagez-en un, puis donnez-lui un travail : champs, animaux, verger, ateliers, pêche, cueillette."
 
 msgid "Hire staff"
 msgstr "Embaucher"
@@ -2882,6 +2966,9 @@ msgstr "Hōki"
 
 msgid "I am Shizu. My family served tea by this lake for generations."
 msgstr "Je suis Shizu. Ma famille sert le thé au bord de ce lac depuis des générations."
+
+msgid "I can't till all of it alone! Hire a few of us for the day."
+msgstr "Je ne peux pas tout labourer seul ! Engagez-en quelques-uns pour la journée."
 
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "J'ai perdu un combat aujourd'hui... mais votre cuisine m'a remonté le moral."
@@ -3168,6 +3255,9 @@ msgstr "Bon cœur"
 msgid "Kinzo"
 msgstr "Kinzo"
 
+msgid "Kinzo again! Every port asks about your market. Give them somewhere to sit and eat, and room to stay."
+msgstr "Encore Kinzo ! Chaque port parle de votre marché. Offrez-leur où s'asseoir pour manger, et où loger."
+
 msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
 msgstr "Kinzo, marchand des sept ports ! On dit que ce marché se réveille."
 
@@ -3261,6 +3351,9 @@ msgstr "Bureau foncier"
 msgid "Land rent"
 msgstr "Loyer des terres"
 
+msgid "Land takes coins and land deeds: deeds turn up now and then as you work."
+msgstr "La terre coûte des pièces et des titres : on en trouve de temps en temps en travaillant."
+
 msgid "Landowner"
 msgstr "Propriétaire terrien"
 
@@ -3293,6 +3386,9 @@ msgstr "illuminé de lanternes"
 
 msgid "Lanterns"
 msgstr "Lanternes"
+
+msgid "Lanterns all night"
+msgstr "Lanternes toute la nuit"
 
 msgid "Lanterns at dusk"
 msgstr "Lanternes au crépuscule"
@@ -3416,6 +3512,9 @@ msgstr "Chargez les matériaux : chaque article est fait quand un client l'achè
 
 msgid "Loaded"
 msgstr "Chargée"
+
+msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
+msgstr "Regardez : des poules, des rangs de verdure et des gens pour s'en occuper. Votre grand-mère éclaterait de rire."
 
 msgid "Loom house"
 msgstr "Maison du métier à tisser"
@@ -4248,6 +4347,12 @@ msgstr "Ouvrez la carte (en bas à gauche) et allez au marché."
 msgid "Open the market once to see your places here."
 msgstr "Ouvrez le marché une fois pour voir vos stands ici."
 
+msgid "Open the river"
+msgstr "Ouvrir la rivière"
+
+msgid "Open the river (then the lake and the sea) for coins, once your level allows."
+msgstr "Ouvrez la rivière (puis le lac et la mer) contre des pièces, dès que votre niveau le permet."
+
 msgid "Open the skill tree"
 msgstr "Ouvrir l'arbre de compétences"
 
@@ -4256,6 +4361,9 @@ msgstr "Ouvrez d'abord cette eau (boutique de Tama, Eaux)."
 
 msgid "Opening the market…"
 msgstr "Ouverture du marché…"
+
+msgid "Opens after chapter %d"
+msgstr "S'ouvre après le chapitre %d"
 
 msgid "Opens at"
 msgstr "Débloqué à"
@@ -4476,6 +4584,15 @@ msgstr "Poser 3 décorations"
 msgid "Place 3 lanterns"
 msgstr "Poser 3 lanternes"
 
+msgid "Place it across the water: its ends on the banks."
+msgstr "Posez-le en travers de l'eau : ses extrémités sur les rives."
+
+msgid "Place it on land you own, then click it and set its menu."
+msgstr "Posez-le sur votre terrain, puis cliquez-le et fixez son menu."
+
+msgid "Place it on your farm land, then till and plant it."
+msgstr "Posez-la sur votre ferme, puis labourez et semez."
+
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "Placez-la : chaque attraction de la ville compte et rehausse l'ambiance."
 
@@ -4511,6 +4628,9 @@ msgstr "Planter %d cultures"
 
 msgid "Plant 2 crops at the farm"
 msgstr "Planter 2 cultures à la ferme"
+
+msgid "Plant 3 trees at the farm"
+msgstr "Planter 3 arbres à la ferme"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Plantez-le sur n'importe quelle herbe libre : premiers fruits en %s, puis %d fruits toutes les %s."
@@ -4689,6 +4809,12 @@ msgstr "Graines rares : au coin rare du magasin, payées en kokorozuke"
 msgid "Reach town level 4"
 msgstr "Atteindre le niveau de ville 4"
 
+msgid "Reach town level 6"
+msgstr "Atteindre le niveau 6 de la ville"
+
+msgid "Reach town level 7"
+msgstr "Atteindre le niveau 7 de la ville"
+
 msgid "Reach town level 8"
 msgstr "Atteindre le niveau de ville 8"
 
@@ -4757,6 +4883,12 @@ msgstr "Renommer"
 
 msgid "Renowned"
 msgstr "Renommé"
+
+msgid "Rent 2 more plots of market land"
+msgstr "Louer 2 terrains de plus au marché"
+
+msgid "Rent more land by the water, and make every building the best it can be."
+msgstr "Louez plus de terre au bord de l'eau, et rendez chaque bâtiment aussi beau que possible."
 
 msgid "Rent this land first."
 msgstr "Louez d'abord ce terrain."
@@ -5027,6 +5159,9 @@ msgstr "Vendre 3 articles aux esprits la nuit"
 
 msgid "Sell 300 goods"
 msgstr "Vendre 300 articles"
+
+msgid "Sell 40 goods to spirits at night"
+msgstr "Vendre 40 produits aux esprits la nuit"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
@@ -5613,6 +5748,9 @@ msgstr "Parle aux arbres"
 msgid "Tama"
 msgstr "Tama"
 
+msgid "Tama from the farm store! The market eats everything your fields give. Time to grow the farm."
+msgstr "Tama, du magasin de la ferme ! Le marché avale tout ce que donnent vos champs. Il est temps d'agrandir la ferme."
+
 msgid "Tama's farm store"
 msgstr "La boutique de Tama"
 
@@ -5631,11 +5769,23 @@ msgstr "Coffre tansu"
 msgid "Tanuki"
 msgstr "Tanuki"
 
+msgid "Tap Build (G) and open Bridges."
+msgstr "Touchez Construire (G) et ouvrez Ponts."
+
+msgid "Tap Build (G) and open Land: buy a field plot."
+msgstr "Touchez Construire (G) et ouvrez Terrain : achetez une parcelle."
+
+msgid "Tap Build (G) and open Restaurants."
+msgstr "Touchez Construire (G) et ouvrez Restaurants."
+
 msgid "Tap Build (G) in the Toolkit."
 msgstr "Touchez Construire (G) dans la Boîte à outils."
 
 msgid "Tap Build (G), open Owned and place it anywhere on your farm land."
 msgstr "Touchez Construire (G), ouvrez Possédé et posez-le n'importe où sur votre ferme."
+
+msgid "Tap Build (G), open Owned and plant them on open grass on your farm land."
+msgstr "Touchez Construire (G), ouvrez Possédé et plantez-les sur l'herbe libre de votre ferme."
 
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "Touchez Construire (G) : lanternes, jardins, sanctuaires, ensembles."
@@ -5649,14 +5799,26 @@ msgstr "Touchez Commandes dans la Boîte à outils et ouvrez le Tableau : les co
 msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
 msgstr "Touchez Boutique dans la Boîte à outils : le magasin de Tama vend des sachets de graines."
 
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one."
+msgstr "Touchez Boutique dans la Boîte à outils : chez Tama, ouvrez Enclos et achetez-en un."
+
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "Touchez Boutique dans la Boîte à outils : chez Tama, ouvrez Enclos et achetez le poulailler."
+
+msgid "Tap Staff in the Toolkit and hire a farm helper."
+msgstr "Touchez Personnel dans la Boîte à outils et engagez un aide de ferme."
+
+msgid "Tap Staff in the Toolkit and open Farm helpers."
+msgstr "Touchez Personnel dans la Boîte à outils et ouvrez Aides de ferme."
 
 msgid "Tap a good: any → first → never."
 msgstr "Touchez un produit : tous → d'abord → jamais."
 
 msgid "Task done!"
 msgstr "Tâche terminée !"
+
+msgid "Tasks"
+msgstr "Tâches"
 
 msgid "Tatami"
 msgstr "Tatami"
@@ -5769,6 +5931,9 @@ msgstr "Le chat"
 msgid "The cave"
 msgstr "La grotte"
 
+msgid "The chapters' book"
+msgstr "Le livre des chapitres"
+
 msgid "The dog"
 msgstr "Le chien"
 
@@ -5835,6 +6000,9 @@ msgstr "Les sept derniers marchés"
 msgid "The line waits 30% longer"
 msgstr "La file attend 30 % plus longtemps"
 
+msgid "The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls."
+msgstr "Les petits esprits des outils, les tsukumo, travaillent de nuit. Laissez-les tenir la ferme et les étals."
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Le marché est fermé : les commandes en attente sont abandonnées (ils reviendront)."
 
@@ -5900,6 +6068,9 @@ msgstr "Les rayons sont vides : cliquez sur une échoppe pour y mettre des march
 
 msgid "The south meadow"
 msgstr "La prairie du sud"
+
+msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
+msgstr "Les esprits ont entendu parler de vous. Ils viennent après le crépuscule : la ville ne doit pas dormir."
 
 msgid "The stall is cooking"
 msgstr "L'étal est en train de cuisiner"
@@ -5975,6 +6146,9 @@ msgstr "Son histoire viendra."
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Puis cliquez-le et ouvrez Préparation pour garnir ses étagères."
+
+msgid "They grow up, then bear fruit again and again: click to pick it."
+msgstr "Ils grandissent, puis donnent des fruits encore et encore : cliquez pour cueillir."
 
 msgid "They pay in coins, and sometimes leave a tip of kokorozuke."
 msgstr "Ils paient en pièces, et laissent parfois un pourboire en kokorozuke."
@@ -6341,6 +6515,9 @@ msgstr "Jusqu'à"
 
 msgid "Upgrade"
 msgstr "Améliorer"
+
+msgid "Upgrade 5 times"
+msgstr "Améliorer 5 fois"
 
 msgid "Upgrade it fully first"
 msgstr "Améliorez-le d'abord à fond"

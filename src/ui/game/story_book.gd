@@ -197,7 +197,8 @@ func _fill_title() -> void:
 		line.focus_mode = Control.FOCUS_NONE
 		var opened: bool = bool(c[3])
 		line.text = "%s %d   ·   %s" % [GameLanguage.t("Chapter"), int(c[0]),
-			(String(c[4]) if c.size() > 4 else GameLanguage.t("Read")) if opened else GameLanguage.t("Opens at %d hearts") % int(c[2])]
+			(String(c[4]) if c.size() > 4 else GameLanguage.t("Read")) if opened
+			else (String(c[7]) if c.size() > 7 else GameLanguage.t("Opens at %d hearts") % int(c[2]))]
 		line.clip_text = true  # (D594: a chapter's title may be long)
 		line.add_theme_font_override(&"font", UiStyle.BODY_FONT)
 		line.add_theme_font_size_override(&"font_size", 13)
@@ -223,7 +224,20 @@ func _fill_chapter(c: Array) -> void:
 	var things := HBoxContainer.new()
 	things.alignment = BoxContainer.ALIGNMENT_CENTER
 	things.add_theme_constant_override(&"separation", 10)
-	for id: Variant in likes.slice(0, 3):
+	if c.size() > 6:  # (D606: the chapter's people, their faces)
+		var faces := HBoxContainer.new()
+		faces.alignment = BoxContainer.ALIGNMENT_CENTER
+		faces.add_theme_constant_override(&"separation", 6)
+		for who: Variant in (c[5] as PackedStringArray).slice(0, 4):
+			var f := TextureRect.new()
+			f.texture = CustomerBook.portrait(StringName(String(who)))
+			f.custom_minimum_size = Vector2(58, 58)
+			f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			f.modulate = Color.WHITE if opened else Color(1, 1, 1, 0.35)
+			faces.add_child(f)
+		col.add_child(faces)
+	for id: Variant in ((c[6] as PackedStringArray) if c.size() > 6 else PackedStringArray(likes)).slice(0, 4):
 		var p := TextureRect.new()
 		p.texture = Icons.best(String(id))
 		p.custom_minimum_size = Vector2(54, 54)
@@ -238,6 +252,10 @@ func _fill_chapter(c: Array) -> void:
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_theme_constant_override(&"line_spacing", 6)
 		right.add_child(body)
+	elif c.size() > 7:  # (D606: a chapter not reached yet)
+		right.alignment = BoxContainer.ALIGNMENT_CENTER
+		right.add_child(_text("◇", 40, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
+		right.add_child(_text(String(c[7]), 15, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		right.alignment = BoxContainer.ALIGNMENT_CENTER
 		right.add_child(_text("♡", 48, Color("c8402a"), false, HORIZONTAL_ALIGNMENT_CENTER))
