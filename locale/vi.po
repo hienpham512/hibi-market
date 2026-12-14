@@ -330,9 +330,6 @@ msgstr "Một con bò"
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
-msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
-msgstr "Cây trồng: gieo hạt trên ô đất đã cày, thu hoạch bằng liềm."
-
 msgid "A customer's card"
 msgstr "Thẻ khách hàng"
 
@@ -350,6 +347,9 @@ msgstr "Người giúp việc nông trại: chăm ruộng, vườn cây hay vậ
 
 msgid "A fish"
 msgstr "Một con cá"
+
+msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
+msgstr "Bẫy cá (cửa hàng của Tama, Vật dụng nông trại) tự bắt được"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Đang cầm lờ cá: bấm vào chỗ câu để đặt."
@@ -726,6 +726,15 @@ msgstr "Tối đa 16 chữ"
 msgid "At sea. It comes back in %s."
 msgstr "Đang ngoài khơi. Sẽ quay lại sau %s."
 
+msgid "At the market, tap Build (G) and open Homes."
+msgstr "Ở chợ, nhấn Xây (G) và mở Nhà."
+
+msgid "At the market, tap Build (G) and open Stalls, Stores or Restaurants."
+msgstr "Ở chợ, nhấn Xây (G) và mở Sạp, Cửa hàng hoặc Quán ăn."
+
+msgid "At the market, tap Build (G)."
+msgstr "Ở chợ, nhấn Xây (G)."
+
 msgid "Atmosphere"
 msgstr "Không khí"
 
@@ -1008,8 +1017,8 @@ msgstr "Xây tất cả bản thiết kế"
 msgid "Build for"
 msgstr "Xây với giá"
 
-msgid "Build homes: each gives room for new residents."
-msgstr "Xây nhà: mỗi căn có chỗ cho cư dân mới."
+msgid "Build homes: each gives room for citizens (24 at most)."
+msgstr "Xây nhà: mỗi nhà có chỗ cho cư dân (tối đa 24)."
 
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Hãy xây nhà ở bất cứ đâu bạn thích. Mọi người sẽ trở lại sống bên hồ."
@@ -1071,8 +1080,8 @@ msgstr "Mua hẳn"
 msgid "Buy one more"
 msgstr "Mua thêm một cái"
 
-msgid "Buy rice seedlings at Tama's farm store."
-msgstr "Mua mạ lúa ở cửa hàng nông trại của Tama."
+msgid "Buy rice seeds at Tama's farm store (Shop in the Toolkit)."
+msgstr "Mua hạt lúa ở cửa hàng của Tama (Cửa hàng trong Hộp đồ)."
 
 msgid "Buy saplings"
 msgstr "Mua cây giống"
@@ -1173,8 +1182,11 @@ msgstr "Mèo"
 msgid "Caught"
 msgstr "Đã câu"
 
-msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
-msgstr "Do ngư dân của bạn bắt, nuôi trong ao cá hoặc thuyền đánh cá mang tới."
+msgid "Caught at the %s: click a fishing spot there (open the water first: Waters)"
+msgstr "Câu ở %s: nhấn vào chỗ câu ở đó (mở vùng nước trước: Vùng nước)"
+
+msgid "Caught at the farm's waters: click a fishing spot"
+msgstr "Câu ở vùng nước của trang trại: nhấn vào chỗ câu"
 
 msgid "Change"
 msgstr "Đổi"
@@ -1248,8 +1260,8 @@ msgstr "Chọn một món và đặt lên lưới: xanh là vừa, đỏ là kh�
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "Chọn công thức và Làm: nguyên liệu lấy từ kho.\nMỗi lần Làm bắt đầu ngay và chạy song song với các món khác, nhiều bằng số chỗ của xưởng.\nNhận món đã xong. Nâng cấp xưởng để thêm chỗ và làm nhanh hơn."
 
-msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
-msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho."
+msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
+msgstr "Chọn công thức: dùng các món hiện bên dưới, lấy từ kho."
 
 msgid "Chrysanthemum bed"
 msgstr "Luống hoa cúc"
@@ -1308,8 +1320,8 @@ msgstr "Dụng cụ dọn"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây dựng; được trả lại nửa giá cây."
 
-msgid "Click a bare plot: the hoe comes to hand and tills it."
-msgstr "Bấm vào ô đất trống: cầm cuốc lên và xới đất."
+msgid "Click a bare plot and choose Till with the hoe."
+msgstr "Nhấn vào ô đất trống và chọn Xới bằng cuốc."
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
@@ -1317,11 +1329,23 @@ msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng
 msgid "Click a plot on the map to buy it"
 msgstr "Bấm vào một khu đất trên bản đồ để mua"
 
-msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
-msgstr "Bấm vào ruộng lúa (các ô ngập nước) để cấy: ruộng không cần cuốc."
+msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
+msgstr "Nhấn vào ruộng chín và chọn Thu hoạch: liềm vào tay; lướt qua các ruộng chín khác."
+
+msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
+msgstr "Nhấn vào sạp và mở Bày hàng: chọn hàng lên kệ, hoặc Lấp đầy kệ."
+
+msgid "Click a tilled plot and choose a seed: it goes in your hand."
+msgstr "Nhấn vào ô đã xới và chọn hạt: hạt vào tay."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Bấm vào con vật để cho ăn; khi sẵn sàng, bấm lần nữa để thu.\nCầm thức ăn hoặc giỏ trong tay, lướt qua các con vật để làm hết."
+
+msgid "Click an empty rice paddy (the flooded squares) and choose rice: paddies need no hoe."
+msgstr "Nhấn vào ruộng lúa trống (ô ngập nước) và chọn lúa: không cần cuốc."
+
+msgid "Click anywhere on land you own: it stands on its own."
+msgstr "Nhấn bất kỳ đâu trên đất của bạn: nó tự đứng."
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "Bấm vào đất trống: cuốc sẽ xới đất.\nBấm vào đất đã xới: chọn hạt giống để gieo.\nBấm vào cây đang lớn để xem còn bao lâu; bấm vào cây đã chín để thu hoạch bằng liềm.\nCầm cuốc hoặc liềm trong tay, lướt qua các ô khác để làm tiếp. Bấm chuột phải để cất đi."
@@ -1332,14 +1356,20 @@ msgstr "Bấm để cầm lên tay."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại tất cả, Hủy hoàn tác"
 
+msgid "Click the stall and open Upgrade."
+msgstr "Nhấn vào sạp và mở Nâng cấp."
+
+msgid "Click the workshop that makes it: its sign shows what it makes."
+msgstr "Nhấn vào xưởng làm ra nó: biển hiệu cho biết xưởng làm gì."
+
 msgid "Click to give it a name"
 msgstr "Bấm để đặt tên"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Bấm để dán · Esc hủy"
 
-msgid "Click to place it; lanterns glow at night and bring spirits."
-msgstr "Bấm để đặt; đèn lồng sáng về đêm và gọi yêu quái tới."
+msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
+msgstr "Nhấn để đặt trên đất của bạn; đèn lồng sáng về đêm và gọi yêu quái tới."
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
@@ -1355,12 +1385,6 @@ msgstr "Bấm để xem cách làm"
 
 msgid "Click when the float is in the light!"
 msgstr "Bấm khi phao vào vùng sáng!"
-
-msgid "Click where you want it, then stock its shelves."
-msgstr "Bấm vào chỗ bạn muốn, rồi bày hàng lên kệ."
-
-msgid "Click where you want it: it stands on its own, no lot needed."
-msgstr "Bấm vào chỗ bạn muốn: không cần lô đất."
 
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Nhấp: học · Chuột phải: lấy lại · Kéo: di chuyển · Con lăn: thu phóng"
@@ -1388,9 +1412,6 @@ msgstr "Tiền"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "Số xu mỗi ngày người giữ đơn được dùng để thúc nhanh"
-
-msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
-msgstr "Tiền tự vào; vài khách sẽ xin một món: chạm vào họ để đưa."
 
 msgid "Cold"
 msgstr "Lạnh"
@@ -1581,9 +1602,6 @@ msgstr "Khách đã phục vụ"
 msgid "Customers served today"
 msgstr "Khách đã phục vụ hôm nay"
 
-msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
-msgstr "Khách đôi khi để lại kokorozuke, tiền boa: khách hiếm và yêu quái ban đêm thường hơn."
-
 msgid "Customers wait 10% longer."
 msgstr "Khách chờ lâu hơn 10%."
 
@@ -1593,8 +1611,8 @@ msgstr "Mỗi bậc khách chờ lâu hơn 5%."
 msgid "Customers wait in line"
 msgstr "Khách chờ trong hàng"
 
-msgid "Customers walk by and buy what they like."
-msgstr "Khách đi ngang và mua món họ thích."
+msgid "Customers walk by and buy what they like: the coins come in by themselves."
+msgstr "Khách đi ngang và mua thứ họ thích: tiền tự vào."
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Cắt thảo mộc, cỏ và lau sậy."
@@ -1791,8 +1809,14 @@ msgstr "Xưởng nhuộm"
 msgid "Dyed cloth"
 msgstr "Vải nhuộm"
 
+msgid "Each home brings citizens (the town holds 24 at most)."
+msgstr "Mỗi nhà mang tới cư dân (thị trấn tối đa 24)."
+
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Mỗi việc bắt đầu ngay và chạy song song, kể cả khi bạn vắng mặt. Nâng cấp để thêm chỗ và nhanh hơn."
+
+msgid "Each level takes coins and materials (planks, nails, rope): make them at the craft table."
+msgstr "Mỗi cấp cần tiền và vật liệu (ván, đinh, dây): làm ở bàn thủ công."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang trí."
@@ -2045,6 +2069,9 @@ msgstr "Cho tất cả ăn"
 
 msgid "Feed mill"
 msgstr "Cối xay thức ăn"
+
+msgid "Feed the hens: eggs come after each meal."
+msgstr "Cho gà ăn: mỗi bữa ăn sẽ có trứng."
 
 msgid "Feed your animals %d times"
 msgstr "Cho vật nuôi ăn %d lần"
@@ -2964,9 +2991,6 @@ msgstr "Không đặt lên đó được"
 msgid "It comes back in %s."
 msgstr "Quay lại sau %s."
 
-msgid "It costs coins: sell goods at the market to earn them."
-msgstr "Cần tiền: bán hàng ở chợ để kiếm."
-
 msgid "It eats one crop from your storehouse."
 msgstr "Nó ăn một nông sản trong kho."
 
@@ -3108,8 +3132,8 @@ msgstr "Giữ chợ mở cửa và đầy hàng."
 msgid "Keep your changes?"
 msgstr "Giữ các thay đổi?"
 
-msgid "Keep your stalls stocked into the evening."
-msgstr "Giữ sạp đầy hàng đến tối."
+msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
+msgstr "Giữ sạp có hàng sau 7 giờ tối: ban đêm yêu quái đi mua sắm."
 
 msgid "Keepsake ema"
 msgstr "Ema kỷ niệm"
@@ -3669,11 +3693,11 @@ msgstr "Những đêm sương núi"
 msgid "Mountain rocks"
 msgstr "Đá núi"
 
-msgid "Move it where you like and click to place it."
-msgstr "Di chuyển tới chỗ bạn thích và bấm để đặt."
+msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
+msgstr "Di chuyển đến bất kỳ đâu trên đất của bạn và nhấn để đặt; Xong sẽ trả tiền cho những gì đã đặt."
 
-msgid "Move over the empty fields and click: each one is planted."
-msgstr "Rê qua các ô ruộng trống và bấm: mỗi ô sẽ được gieo."
+msgid "Move over the other tilled plots and click: each one is planted."
+msgstr "Di chuột qua các ô đã xới khác và nhấn: mỗi ô được gieo."
 
 msgid "Move to the front: sell it first"
 msgstr "Đưa lên đầu: bán trước"
@@ -3908,6 +3932,9 @@ msgstr "Hôm nay hết lượt ước: đền sẽ lắng nghe lại vào ngày 
 
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Hiện chưa có mong muốn nào: cư dân sẽ báo khi họ cần gì."
+
+msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
+msgstr "Chưa có xưởng? Mua ở cửa hàng của Tama (Xưởng), rồi đặt bằng Xây (G)."
 
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
@@ -4179,6 +4206,12 @@ msgstr "Đã mở"
 msgid "Open %s first (Waters)"
 msgstr "Hãy mở %s trước (Vùng nước)"
 
+msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
+msgstr "Mở Trang trí và chọn một đèn: chōchin, tōrō, cột đèn."
+
+msgid "Open Decorations and pick one (what you own waits in Owned)."
+msgstr "Mở Trang trí và chọn một món (đồ đã có nằm trong Đã có)."
+
 msgid "Open land office"
 msgstr "Mở văn phòng đất đai"
 
@@ -4194,12 +4227,6 @@ msgstr "Mở sổ khách hàng"
 msgid "Open the Customer Book (B)"
 msgstr "Mở sổ tay khách hàng (B)"
 
-msgid "Open the homes tab and pick a home."
-msgstr "Mở thẻ nhà và chọn một căn."
-
-msgid "Open the lanterns tab and pick one."
-msgstr "Mở thẻ đèn lồng và chọn một cái."
-
 msgid "Open the map (bottom left) and travel to the farm."
 msgstr "Mở bản đồ (góc dưới bên trái) và đi tới nông trại."
 
@@ -4208,9 +4235,6 @@ msgstr "Mở bản đồ (góc dưới bên trái) và đi tới chợ."
 
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
-
-msgid "Open the shops tab and pick the shop."
-msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
 
 msgid "Open the skill tree"
 msgstr "Mở cây kỹ năng"
@@ -4377,14 +4401,14 @@ msgstr "Ảnh"
 msgid "Photo saved: %s"
 msgstr "Đã lưu ảnh: %s"
 
-msgid "Pick a decoration from the catalogue."
-msgstr "Chọn một đồ trang trí từ danh mục."
-
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Nhấc một món lên trước (bấm vào), rồi Cất."
 
 msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
 msgstr "Chọn thứ có nhãn Điểm tham quan: đền Inari, nhà tắm, quán trọ hay đình nghỉ (Dịch vụ), hoặc miếu nhỏ, tượng jizō, giếng hay ao cá chép (Trang trí)."
+
+msgid "Pick it and click where you want it on land you own: a path to the road is laid for it."
+msgstr "Chọn rồi nhấn nơi bạn muốn trên đất của mình: một lối đi ra đường được làm sẵn."
 
 msgid "Pick the fruit"
 msgstr "Hái quả"
@@ -4530,6 +4554,12 @@ msgstr "Phần"
 msgid "Pottery stall"
 msgstr "Sạp gốm"
 
+msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
+msgstr "Nhấn M (hoặc Bản đồ trong Hộp đồ, góc dưới phải) và đến trang trại."
+
+msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
+msgstr "Nhấn M (hoặc Bản đồ trong Hộp đồ, góc dưới phải) và đến chợ."
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Ép tổ ong thành mật và sáp."
 
@@ -4562,9 +4592,6 @@ msgstr "Bày 5 món hàng lên sạp"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng người.\nThanh phía trên quầy cho thấy tiến độ bán. Hàng dài thì có người bỏ đi: hãy nâng cấp quầy hoặc mở thêm quầy."
-
-msgid "Put goods on your stalls' shelves."
-msgstr "Bày hàng lên kệ của sạp."
 
 msgid "Put it back (Esc)"
 msgstr "Cất lại (Esc)"
@@ -4643,6 +4670,9 @@ msgstr "Khách hiếm đến nhiều hơn 15%"
 
 msgid "Rare finds"
 msgstr "Đồ hiếm tìm được"
+
+msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
+msgstr "Hạt hiếm: ở góc hàng hiếm của cửa hàng, trả bằng kokorozuke"
 
 msgid "Reach town level 4"
 msgstr "Đưa thị trấn lên cấp 4"
@@ -4911,6 +4941,9 @@ msgstr "Sanzo"
 msgid "Saplings"
 msgstr "Cây giống"
 
+msgid "Saplings at Tama's farm store (Trees)"
+msgstr "Cây giống ở cửa hàng của Tama (Cây)"
+
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Cây con chờ trong kho: trồng chúng bằng Xây dựng (Đặt…). Mỗi cây lớn lên rồi ra quả hết lần này đến lần khác."
 
@@ -4958,6 +4991,9 @@ msgstr "Xem đơn hàng"
 
 msgid "Seeds"
 msgstr "Hạt giống"
+
+msgid "Seeds at Tama's farm store (Shop at the farm)"
+msgstr "Hạt giống ở cửa hàng của Tama (Cửa hàng ở trang trại)"
 
 msgid "Seeds, saplings, farming items, animals and decorations.\nBuying seeds puts them in hand: click a tilled plot to plant."
 msgstr "Hạt giống, cây non, đồ nhà nông, vật nuôi và đồ trang trí.\nMua hạt giống xong sẽ cầm trên tay: bấm vào ô đất đã xới để gieo."
@@ -5244,6 +5280,9 @@ msgstr "Hết hàng: sẽ bày lại ngay khi kho có"
 msgid "Sold: +%d銭"
 msgstr "Đã bán: +%d銭"
 
+msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
+msgstr "Một số khách nhờ việc: nhấn vào họ, Nhận đơn, rồi giao từ Đơn hàng."
+
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "Có người trong thị trấn đánh rơi món này. Nhặt lên sẽ giữ được an toàn.\nHãy mang đến trạm canh để trả lại: chủ nhân sẽ cảm ơn bạn bằng một trái tim và chút tiền."
 
@@ -5276,6 +5315,12 @@ msgstr "Âm thanh"
 
 msgid "South-west shore"
 msgstr "Bờ tây nam"
+
+msgid "Sown in a rice paddy"
+msgstr "Gieo ở ruộng lúa"
+
+msgid "Sown on a tilled plot"
+msgstr "Gieo ở ô đã xới"
 
 msgid "Soy sauce"
 msgstr "Nước tương"
@@ -5390,6 +5435,9 @@ msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
 
 msgid "Stepping stones"
 msgstr "Đá bước"
+
+msgid "Stock your stalls: click a stall and open Setup."
+msgstr "Bày hàng lên sạp: nhấn vào sạp và mở Bày hàng."
 
 msgid "Stone"
 msgstr "Đá"
@@ -5571,38 +5619,29 @@ msgstr "Tủ tansu"
 msgid "Tanuki"
 msgstr "Lửng chó"
 
-msgid "Tap Build (G) on the dock."
-msgstr "Chạm Xây (G) trên thanh dưới."
+msgid "Tap Build (G) in the Toolkit."
+msgstr "Nhấn Xây (G) trong Hộp đồ."
+
+msgid "Tap Build (G), open Owned and place it anywhere on your farm land."
+msgstr "Nhấn Xây (G), mở Đã có và đặt ở bất kỳ đâu trên đất trang trại."
 
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "Chạm Xây (G): đèn lồng, vườn, đền, bộ trang trí."
 
-msgid "Tap Fill: you get coins and experience."
-msgstr "Chạm Giao: nhận tiền và kinh nghiệm."
+msgid "Tap Fill: you get coins and experience. Customers' orders you deliver count too."
+msgstr "Nhấn Hoàn thành: nhận tiền và kinh nghiệm. Đơn của khách đã giao cũng được tính."
 
-msgid "Tap Orders on the dock to see the merchant boat's orders."
-msgstr "Chạm Đơn hàng trên thanh dưới để xem đơn của thuyền buôn."
+msgid "Tap Orders in the Toolkit and open the Order board: the merchant boat's orders."
+msgstr "Nhấn Đơn hàng trong Hộp đồ và mở Bảng đơn: đơn của thuyền buôn."
 
-msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
-msgstr "Chạm Cửa hàng và mua hạt ở tiệm của Tama: hạt sẽ cầm trên tay."
+msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
+msgstr "Nhấn Cửa hàng trong Hộp đồ: cửa hàng của Tama bán gói hạt."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
+msgstr "Nhấn Cửa hàng trong Hộp đồ: ở cửa hàng của Tama, mở Chuồng và mua chuồng gà."
 
 msgid "Tap a good: any → first → never."
 msgstr "Chạm vào một món: bất kỳ → ưu tiên → không nhận."
-
-msgid "Tap a ready field and take the sickle, then move over the ready fields."
-msgstr "Chạm ô ruộng chín để cầm liềm, rồi rê qua các ô đã chín."
-
-msgid "Tap a stall and choose Upgrade."
-msgstr "Chạm một sạp và chọn Nâng cấp."
-
-msgid "Tap a stall and choose goods to put on its shelves."
-msgstr "Chạm một sạp và chọn hàng để bày lên kệ."
-
-msgid "Tap the empty coop plot beside the fields and build it."
-msgstr "Chạm khoảnh đất trống cạnh ruộng và xây chuồng gà."
-
-msgid "Tap the workshop that makes it (its sign shows what it makes)."
-msgstr "Chạm xưởng làm ra món đó (biển hiệu cho biết xưởng làm gì)."
 
 msgid "Task done!"
 msgstr "Xong việc!"
@@ -5820,6 +5859,9 @@ msgstr "Con đường cũ"
 msgid "The old temple"
 msgstr "Ngôi chùa cũ"
 
+msgid "The pen: Tama's farm store (Animal pens), placed with Build"
+msgstr "Chuồng: cửa hàng của Tama (Chuồng), đặt bằng Xây"
+
 msgid "The pharmacy"
 msgstr "Hiệu thuốc"
 
@@ -5828,6 +5870,9 @@ msgstr "Bến cảng"
 
 msgid "The queue is full"
 msgstr "Hàng chờ đã đầy"
+
+msgid "The recipe opens at"
+msgstr "Công thức mở ở"
 
 msgid "The river"
 msgstr "Sông"
@@ -5904,6 +5949,9 @@ msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
 
+msgid "The workshop: Tama's farm store (Factories), placed with Build"
+msgstr "Xưởng: cửa hàng của Tama (Xưởng), đặt bằng Xây"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
 
@@ -5912,6 +5960,12 @@ msgstr "Ema kỷ niệm: đã nhận ×%d"
 
 msgid "Their story will come."
 msgstr "Câu chuyện sẽ đến sau."
+
+msgid "Then click it and open Setup to stock its shelves."
+msgstr "Rồi nhấn vào nó và mở Bày hàng để lấp kệ."
+
+msgid "They pay in coins, and sometimes leave a tip of kokorozuke."
+msgstr "Họ trả bằng tiền, đôi khi để lại tiền boa kokorozuke."
 
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "Họ tự bổ sung từ kho: hôm nay đã bày %d món."
@@ -6065,6 +6119,9 @@ msgstr "Dụng cụ"
 
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Dụng cụ mua một lần dùng mãi: dụng cụ dọn dẹp dọn cây, vợt bắt bọ cánh cứng."
+
+msgid "Tools at Iwao's shop in the woods and on the mountain"
+msgstr "Dụng cụ ở cửa hàng của Iwao trong rừng và trên núi"
 
 msgid "Tools last 5% longer a rank."
 msgstr "Mỗi bậc dụng cụ bền hơn 5%."
@@ -6327,9 +6384,6 @@ msgstr "Lương"
 msgid "Wages"
 msgstr "Tiền công"
 
-msgid "Wait for it to finish, then tap the workshop to collect."
-msgstr "Đợi làm xong, rồi chạm xưởng để nhận."
-
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "Đợi tới khi hình cây trồng nhảy trên ô ruộng."
 
@@ -6437,6 +6491,9 @@ msgstr "Lúa mì"
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Khi được phép, người lo đơn hàng sẽ tăng tốc thứ mà đơn đang chờ (cây trồng, mẻ hàng, vật nuôi, cây ăn quả), không quá số này mỗi ngày."
+
+msgid "When it is done, click the workshop to collect it."
+msgstr "Khi xong, nhấn vào xưởng để nhận."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
@@ -6819,6 +6876,9 @@ msgstr "đang xếp hàng"
 msgid "just now"
 msgstr "vừa xong"
 
+msgid "lake"
+msgstr "hồ"
+
 msgid "lanterns"
 msgstr "đèn lồng"
 
@@ -6852,8 +6912,14 @@ msgstr "đồ gốm"
 msgid "returned, thanked"
 msgstr "đã trả, được cảm ơn"
 
+msgid "river"
+msgstr "sông"
+
 msgid "sake"
 msgstr "rượu sake"
+
+msgid "sea"
+msgstr "biển"
 
 msgid "seeds"
 msgstr "(hạt giống)"

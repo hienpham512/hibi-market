@@ -12490,51 +12490,61 @@ func open_staff_type_info(d: StaffData) -> void:
 ## Polish-03 #34 (the owner: "details modals say everything: what the item does and how it's used, times and yields,
 ## where it's sold or used"): the story of a good, before its prices: what it is, where it comes from (a crop's plot, a
 ## tree, an animal, the forest and its tool, the sea or a river), how long, how many, and where it sells.
+## D597: a fish's water, on its card.
+const _WORDS_WATER_PLAIN: Array = ["river", "lake", "sea"]  # i18n
+
+
 func _item_story(item: ItemData) -> Array:
+	# D597 (the owner: "the item window that tells how and where to get it should be full details"): everything that
+	# brings it: seeds and their ground, season, time and yield; saplings; every workshop or stall that makes it, from
+	# what and how long, and where that workshop is bought; animals; the woods; waters and traps; the merchant ship;
+	# the rare corner; then its level, its price and where it sells.
 	var out: Array = []
 	var id := String(item.id)
 	match item.kind:
 		ItemData.Kind.CROP:
-			out.append(["seed_bag", tr("A crop: plant its seeds on a tilled plot, harvest it with the sickle."), ""])
+			out.append(["shop", tr("Seeds at Tama's farm store (Shop at the farm)"), ""])
+			out.append(["rice" if item.paddy else "seed_bag", tr("Sown in a rice paddy") if item.paddy else tr("Sown on a tilled plot"), ""])
+			if item.rare:
+				out.append(["kokorozuke", tr("Rare seeds: in the farm store's rare corner, paid with kokorozuke"), ""])
 		ItemData.Kind.FRUIT:
 			for t: Variant in game.tree_types.values():
 				var tree: TreeData = t
-				if tree.fruit == item.id:
+				if tree.fruit == item.id or tree.also == item.id:
 					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
+					out.append(["shop", tr("Saplings at Tama's farm store (Trees)"), Money.t("%d銭") % tree.sapling_cost])
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
-					out.append(["sickle", tr("Fruit per picking"), "×%d" % tree.fruit_count])
-					if tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
+					out.append(["sickle", tr("Fruit per picking"), "×%d" % (tree.fruit_count if tree.fruit == item.id else tree.also_count)])
+					if tree.fruit == item.id and tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
 						out.append([String(tree.also), tr("Also gives"), "%s ×%d" % [tr((game.items[tree.also] as ItemData).display_name), tree.also_count]])
-		ItemData.Kind.PRODUCT:
-			# D504 (the owner: "it should tell which workshop makes it, specifically"): where it is made or cooked, from
-			# what, how long
-			var told: bool = false
-			for r: RecipeData in game.recipes.values():
-				if r.output != item.id:
-					continue
-				var parts: Array[String] = []
-				for k: Variant in r.inputs:
-					var it: ItemData = game.items.get(StringName(String(k))) as ItemData
-					parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
-				if r.stall != &"":
-					var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
-					out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
-				else:
-					var ws: String = String(r.workshop)
-					out.append(["build", tr("Made at the %s") % tr(String(FARM_NAMES.get(ws, ws))),
-						_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
-				if not parts.is_empty():
-					out.append(["storehouse", tr("From"), ", ".join(parts)])
-				told = true
-			if not told and Ships.IMPORTS.has(id):
-				out.append(["ship", tr("Brought by the merchant ship"), ""])
-				told = true
-			if not told:
-				out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
 		ItemData.Kind.FISH:
-			out.append(["fish", tr("Caught by your fishermen, raised in the fish pond or brought by the fishing boats."), ""])
-		ItemData.Kind.MATERIAL:
-			out.append(["wood", tr("A material: for building, upgrades and crafting."), ""])
+			if item.water != &"":
+				out.append(["ayu", tr("Caught at the %s: click a fishing spot there (open the water first: Waters)") % tr(String(item.water)), ""])
+			else:
+				out.append(["ayu", tr("Caught at the farm's waters: click a fishing spot"), ""])
+			out.append(["fish_trap" if Icons.best("fish_trap") != null else "ayu", tr("A fish trap (Tama's farm store, Farming items) catches some by itself"), ""])
+	if item.kind != ItemData.Kind.CROP:
+		# (D504: which workshop makes it, specifically; D597: every one, and where the workshop is bought)
+		for r: RecipeData in game.recipes.values():
+			if r.output != item.id:
+				continue
+			var parts: Array[String] = []
+			for k: Variant in r.inputs:
+				var it: ItemData = game.items.get(StringName(String(k))) as ItemData
+				parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
+			if r.stall != &"":
+				var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
+				out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
+			else:
+				var ws: String = String(r.workshop)
+				out.append(["build", tr("Made at the %s") % tr(String(FARM_NAMES.get(ws, ws))),
+					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
+				if ws != "craft_table" and MarketRules.FARM_BUILD.has(ws):
+					out.append(["star", tr("The workshop: Tama's farm store (Factories), placed with Build"), ""])
+			if not parts.is_empty():
+				out.append(["storehouse", tr("From"), ", ".join(parts)])
+			if r.unlock_level > game.level:
+				out.append(["star", tr("The recipe opens at"), tr("Level %d") % r.unlock_level])
 	for pen: Variant in MarketRules.ANIMALS:  # (an animal's product)
 		if String(pen).contains("@"):
 			continue  # (D510: a copy says nothing new)
@@ -12543,13 +12553,26 @@ func _item_story(item: ItemData) -> Array:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
 			out.append(["egg", tr("Given by the animals of the %s") % tr(String(FARM_NAMES.get(String(pen), String(pen)))), ""])
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
+			out.append(["shop", tr("The pen: Tama's farm store (Animal pens), placed with Build"), ""])
 	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
 			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),
 				tr(tool.display_name) if tool != null else String(f.tool)], ""])
+			out.append(["shop", tr("Tools at Iwao's shop in the woods and on the mountain"), ""])
 			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
 			break
+	if Ships.IMPORTS.has(id):
+		out.append(["ship", tr("Brought by the merchant ship"), ""])
+	if out.is_empty():
+		match item.kind:
+			ItemData.Kind.MATERIAL:
+				out.append(["wood", tr("A material: for building, upgrades and crafting."), ""])
+			ItemData.Kind.PRODUCT:
+				out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
+	if item.unlock_level > game.level:
+		out.append(["star", tr("Opens at"), tr("Level %d") % item.unlock_level])
+	# (its price, a crop's seeds, time, yield and season: the item window adds them after this)
 	if not String(item.store).is_empty():
 		# (D504: the places that sell it, by name: "Fishmonger", not the family's id)
 		var sellers: Array[String] = []

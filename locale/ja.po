@@ -330,9 +330,6 @@ msgstr "ウシ"
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
-msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
-msgstr "作物：耕した畑に種をまき、鎌で収穫します。"
-
 msgid "A customer's card"
 msgstr "お客さんのカード"
 
@@ -350,6 +347,9 @@ msgstr "畑の手伝い：畑・果樹園・動物の世話、工房、採集を
 
 msgid "A fish"
 msgstr "魚を1匹"
+
+msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
+msgstr "魚の罠（タマの農具店・農業用品）を置くと勝手にかかります"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛けます。"
@@ -726,6 +726,15 @@ msgstr "16文字まで"
 msgid "At sea. It comes back in %s."
 msgstr "航海中です。あと%sで戻ります。"
 
+msgid "At the market, tap Build (G) and open Homes."
+msgstr "市場で「建てる」（G）を押し、「家」を開きます。"
+
+msgid "At the market, tap Build (G) and open Stalls, Stores or Restaurants."
+msgstr "市場で「建てる」（G）を押し、「屋台」「店」「食事処」を開きます。"
+
+msgid "At the market, tap Build (G)."
+msgstr "市場で「建てる」（G）を押します。"
+
 msgid "Atmosphere"
 msgstr "雰囲気"
 
@@ -1008,8 +1017,8 @@ msgstr "設計図をすべて建てる"
 msgid "Build for"
 msgstr "建てる費用"
 
-msgid "Build homes: each gives room for new residents."
-msgstr "家を建てましょう：家ごとに新しい住人が住めます。"
+msgid "Build homes: each gives room for citizens (24 at most)."
+msgstr "家を建てましょう：家ごとに住人の部屋が増えます（最大24人）。"
 
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "好きな場所に家を建てなさい。人々がまた湖のほとりに住みに戻ってくる。"
@@ -1071,8 +1080,8 @@ msgstr "買い取る"
 msgid "Buy one more"
 msgstr "もうひとつ買う"
 
-msgid "Buy rice seedlings at Tama's farm store."
-msgstr "タマの農具店で稲の苗を買いましょう。"
+msgid "Buy rice seeds at Tama's farm store (Shop in the Toolkit)."
+msgstr "タマの農具店（道具箱の「店」）で米の種を買います。"
 
 msgid "Buy saplings"
 msgstr "苗を買う"
@@ -1173,8 +1182,11 @@ msgstr "猫"
 msgid "Caught"
 msgstr "釣った"
 
-msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
-msgstr "漁師が釣るか、養魚池で育てるか、漁船が運んできます。"
+msgid "Caught at the %s: click a fishing spot there (open the water first: Waters)"
+msgstr "%sで釣れます：釣り場をクリック（先に水辺を開放：水辺）"
+
+msgid "Caught at the farm's waters: click a fishing spot"
+msgstr "農場の水辺で釣れます：釣り場をクリック"
 
 msgid "Change"
 msgstr "交換"
@@ -1248,8 +1260,8 @@ msgstr "部品を選んでマスに置きます。緑なら置けて、赤なら
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "レシピを選んで「作る」：材料は倉から使います。\n「作る」はすぐ始まり、工房の場所の数だけ同時に進みます。\nできた物を受け取りましょう。工房を強化すると場所が増え、早く作れます。"
 
-msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
-msgstr "レシピを選びます：下に描かれた品物が蔵から使われます。"
+msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
+msgstr "レシピを選びます：下に出ている品を蔵から使います。"
 
 msgid "Chrysanthemum bed"
 msgstr "菊の花壇"
@@ -1308,8 +1320,8 @@ msgstr "伐採道具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "建築モードで自分の土地の木や岩を片付ける。木なら値段の半分が戻ります。"
 
-msgid "Click a bare plot: the hoe comes to hand and tills it."
-msgstr "むき出しの区画をクリック：鍬を手にして耕します。"
+msgid "Click a bare plot and choose Till with the hoe."
+msgstr "むき出しの畑をクリックし「鍬で耕す」を選びます。"
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
@@ -1317,11 +1329,23 @@ msgstr "品物をクリックすると基本価格で1つ売ります。注文�
 msgid "Click a plot on the map to buy it"
 msgstr "地図の区画をクリックして買う"
 
-msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
-msgstr "田んぼ（水を張った四角）をクリックして植えます。田んぼは耕さなくて大丈夫。"
+msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
+msgstr "実った畑をクリックし「収穫」を選ぶと鎌を持ちます。ほかの実った畑の上をなぞります。"
+
+msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
+msgstr "屋台をクリックし「準備」を開きます：棚の品を選ぶか「棚を満たす」。"
+
+msgid "Click a tilled plot and choose a seed: it goes in your hand."
+msgstr "耕した畑をクリックし種を選ぶと手に持ちます。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "動物をクリックしてえさをあげ、準備ができたらもう一度クリックして集めます。\nえさやかごを手に持ったまま動物の上を動かすと、まとめてできます。"
+
+msgid "Click an empty rice paddy (the flooded squares) and choose rice: paddies need no hoe."
+msgstr "空いた田んぼ（水を張った四角）をクリックし米を選びます：田んぼは耕さなくて大丈夫。"
+
+msgid "Click anywhere on land you own: it stands on its own."
+msgstr "自分の土地のどこでもクリック：単独で建ちます。"
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "何もない土をクリック：くわで耕します。\n耕した土をクリック：植える種を選びます。\n育っている作物をクリックすると残り時間がわかり、実った作物をクリックすると鎌で収穫します。\nくわや鎌を持ったまま他の畑の上を動かすと続けられます。右クリックでしまいます。"
@@ -1332,14 +1356,20 @@ msgstr "クリックで手に持ちます。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "クリックして動かすか「置く…」· 完了で確定、破棄で元に戻す"
 
+msgid "Click the stall and open Upgrade."
+msgstr "屋台をクリックし「改築」を開きます。"
+
+msgid "Click the workshop that makes it: its sign shows what it makes."
+msgstr "それを作る作業場をクリック：看板に作るものが出ています。"
+
 msgid "Click to give it a name"
 msgstr "クリックして名前をつける"
 
 msgid "Click to paste · Esc cancel"
 msgstr "クリックで貼り付け・Escでやめる"
 
-msgid "Click to place it; lanterns glow at night and bring spirits."
-msgstr "クリックで置きます。提灯は夜に灯り、妖怪を呼びます。"
+msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
+msgstr "自分の土地にクリックで置きます。提灯は夜に灯り、妖怪を呼びます。"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
@@ -1355,12 +1385,6 @@ msgstr "クリックでやり方を見る"
 
 msgid "Click when the float is in the light!"
 msgstr "浮きが光の中に入ったらクリック！"
-
-msgid "Click where you want it, then stock its shelves."
-msgstr "好きな場所をクリックして、棚に品物を並べます。"
-
-msgid "Click where you want it: it stands on its own, no lot needed."
-msgstr "好きな場所をクリック：区画はいりません。"
 
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "クリック：覚える・右クリック：戻す・ドラッグ：移動・ホイール：ズーム"
@@ -1388,9 +1412,6 @@ msgstr "銭"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "注文係が1日に急がせるのに使える銭"
-
-msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
-msgstr "お金は自然に入ります。何かを頼むお客さんもいます：タップして渡しましょう。"
 
 msgid "Cold"
 msgstr "寒い"
@@ -1581,9 +1602,6 @@ msgstr "接客したお客さん"
 msgid "Customers served today"
 msgstr "今日応対したお客さん"
 
-msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
-msgstr "お客さんはときどき心付け（お礼）を置いていきます。珍しいお客さんや夜の妖怪ほど多めです。"
-
 msgid "Customers wait 10% longer."
 msgstr "お客さんが10%長く待ちます。"
 
@@ -1593,8 +1611,8 @@ msgstr "ランクごとにお客さんが5%長く待ちます。"
 msgid "Customers wait in line"
 msgstr "お客が列で待つ時間"
 
-msgid "Customers walk by and buy what they like."
-msgstr "お客さんが通りかかり、好きなものを買います。"
+msgid "Customers walk by and buy what they like: the coins come in by themselves."
+msgstr "客が通りかかって好きな物を買います：銭は自然に入ります。"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "草・薬草・葦を刈る。"
@@ -1791,8 +1809,14 @@ msgstr "染め物小屋"
 msgid "Dyed cloth"
 msgstr "染めた布"
 
+msgid "Each home brings citizens (the town holds 24 at most)."
+msgstr "家ごとに住人が来ます（町は最大24人）。"
+
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "どの仕事もすぐ始まり、ほかと同時に進みます。留守の間も。強化で場所が増え、早くなります。"
+
+msgid "Each level takes coins and materials (planks, nails, rope): make them at the craft table."
+msgstr "各レベルに銭と資材（板・釘・縄）が要ります：工作台で作ります。"
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "レベルが上がるたびに新しい作物、店、飾りが開きます。"
@@ -2045,6 +2069,9 @@ msgstr "全員にエサ"
 
 msgid "Feed mill"
 msgstr "飼料小屋"
+
+msgid "Feed the hens: eggs come after each meal."
+msgstr "鶏に餌をやると、食べるたびに卵が取れます。"
 
 msgid "Feed your animals %d times"
 msgstr "動物に%d回エサをあげる"
@@ -2964,9 +2991,6 @@ msgstr "それの上には置けません"
 msgid "It comes back in %s."
 msgstr "%sで戻ってきます。"
 
-msgid "It costs coins: sell goods at the market to earn them."
-msgstr "お金がかかります：市場で品物を売って稼ぎましょう。"
-
 msgid "It eats one crop from your storehouse."
 msgstr "倉庫の作物を1つ食べます。"
 
@@ -3108,8 +3132,8 @@ msgstr "市場を開けて、品物を切らさないように。"
 msgid "Keep your changes?"
 msgstr "変更を確定しますか？"
 
-msgid "Keep your stalls stocked into the evening."
-msgstr "夕方まで屋台の品物を切らさないように。"
+msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
+msgstr "夜7時以降も屋台に品を置きましょう：夜は妖怪が買い物に来ます。"
 
 msgid "Keepsake ema"
 msgstr "思い出の絵馬"
@@ -3669,11 +3693,11 @@ msgstr "山霧の夜"
 msgid "Mountain rocks"
 msgstr "山の岩"
 
-msgid "Move it where you like and click to place it."
-msgstr "好きな場所に動かして、クリックで置きます。"
+msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
+msgstr "自分の土地のどこにでも動かしてクリックで置きます。「完了」で置いた分を支払います。"
 
-msgid "Move over the empty fields and click: each one is planted."
-msgstr "空いた畑の上でクリックすると、植わります。"
+msgid "Move over the other tilled plots and click: each one is planted."
+msgstr "ほかの耕した畑の上でクリックすると、次々に植わります。"
 
 msgid "Move to the front: sell it first"
 msgstr "一番前へ：先に売る"
@@ -3908,6 +3932,9 @@ msgstr "今日の願いはもうありません。お寺はまた明日聞いて
 
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "今はお願いがありません。住人は欲しい物があれば知らせてくれます。"
+
+msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
+msgstr "作業場がまだ？タマの農具店（工房）で買い、「建てる」（G）で置きます。"
 
 msgid "Nobody is waiting."
 msgstr "誰も並んでいません。"
@@ -4179,6 +4206,12 @@ msgstr "開いている"
 msgid "Open %s first (Waters)"
 msgstr "先に%sを開きましょう（水辺）"
 
+msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
+msgstr "「飾り」を開いて灯りを選びます：提灯、灯籠、街灯など。"
+
+msgid "Open Decorations and pick one (what you own waits in Owned)."
+msgstr "「飾り」を開いて選びます（持っている物は「所持品」に）。"
+
 msgid "Open land office"
 msgstr "土地事務所を開く"
 
@@ -4194,12 +4227,6 @@ msgstr "お客さん図鑑を開く"
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
 
-msgid "Open the homes tab and pick a home."
-msgstr "家のタブを開いて、家を選びます。"
-
-msgid "Open the lanterns tab and pick one."
-msgstr "提灯のタブを開いて、ひとつ選びます。"
-
 msgid "Open the map (bottom left) and travel to the farm."
 msgstr "地図（左下）を開いて畑へ移動しましょう。"
 
@@ -4208,9 +4235,6 @@ msgstr "地図（左下）を開いて市場へ移動しましょう。"
 
 msgid "Open the market once to see your places here."
 msgstr "一度市場を開くと、ここに表示されます。"
-
-msgid "Open the shops tab and pick the shop."
-msgstr "店のタブを開いて、その店を選びます。"
 
 msgid "Open the skill tree"
 msgstr "スキルツリーを開く"
@@ -4377,14 +4401,14 @@ msgstr "写真"
 msgid "Photo saved: %s"
 msgstr "写真を保存しました：%s"
 
-msgid "Pick a decoration from the catalogue."
-msgstr "カタログから飾りを選びます。"
-
 msgid "Pick a piece up first (click it), then Store."
 msgstr "まず物を持ち上げて（クリック）、それからしまいます。"
 
 msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
 msgstr "「名所」のついたものを選びます：稲荷神社・銭湯・宿・休憩所（サービス）、または小さな祠・お地蔵さま・井戸・鯉の池（飾り）。"
+
+msgid "Pick it and click where you want it on land you own: a path to the road is laid for it."
+msgstr "選んで自分の土地の好きな場所をクリック：道まで小道が敷かれます。"
 
 msgid "Pick the fruit"
 msgstr "実を摘む"
@@ -4530,6 +4554,12 @@ msgstr "人前"
 msgid "Pottery stall"
 msgstr "焼き物屋台"
 
+msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
+msgstr "M（または右下の道具箱の「地図」）を押して農場へ。"
+
+msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
+msgstr "M（または右下の道具箱の「地図」）を押して市場へ。"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "ハチの巣を絞って蜜と蜜ろうにします。"
 
@@ -4562,9 +4592,6 @@ msgstr "屋台に品物を5つ並べる"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "品物を棚に並べると、お客さんが並んで一人ずつ買っていきます。\n屋台の上のゲージが販売の進み具合です。列が長いと帰ってしまう人も。屋台を強化するか、もう一軒開きましょう。"
-
-msgid "Put goods on your stalls' shelves."
-msgstr "屋台の棚に品物を並べます。"
 
 msgid "Put it back (Esc)"
 msgstr "戻す (Esc)"
@@ -4643,6 +4670,9 @@ msgstr "珍しいお客さんが15%多く来る"
 
 msgid "Rare finds"
 msgstr "珍しい掘り出し物"
+
+msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
+msgstr "珍しい種：農具店の珍品コーナーで、心付けで買えます"
 
 msgid "Reach town level 4"
 msgstr "町のレベル4にする"
@@ -4911,6 +4941,9 @@ msgstr "三蔵"
 msgid "Saplings"
 msgstr "苗"
 
+msgid "Saplings at Tama's farm store (Trees)"
+msgstr "苗木はタマの農具店（木）で"
+
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "苗木は倉庫に入ります：建築（置く…）で植えましょう。育つと何度も実をつけます。"
 
@@ -4958,6 +4991,9 @@ msgstr "注文を見る"
 
 msgid "Seeds"
 msgstr "種"
+
+msgid "Seeds at Tama's farm store (Shop at the farm)"
+msgstr "種はタマの農具店（農場で「店」）で"
 
 msgid "Seeds, saplings, farming items, animals and decorations.\nBuying seeds puts them in hand: click a tilled plot to plant."
 msgstr "種、苗木、農具、動物、飾りがそろっています。\n種を買うと手に持った状態になります。耕した畑をクリックして植えましょう。"
@@ -5244,6 +5280,9 @@ msgstr "売り切れ：倉庫に入ったらすぐ補充"
 msgid "Sold: +%d銭"
 msgstr "売れた：+%d銭"
 
+msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
+msgstr "頼み事のある客もいます：クリックして「受ける」、そのあと「注文」から届けます。"
+
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "町の誰かが落とした物です。拾っておけば安心です。\n番所に持っていって返しましょう。持ち主がハートと少しのお金でお礼をしてくれます。"
 
@@ -5276,6 +5315,12 @@ msgstr "効果音"
 
 msgid "South-west shore"
 msgstr "南西の浜"
+
+msgid "Sown in a rice paddy"
+msgstr "田んぼにまく"
+
+msgid "Sown on a tilled plot"
+msgstr "耕した畑にまく"
 
 msgid "Soy sauce"
 msgstr "醤油"
@@ -5390,6 +5435,9 @@ msgstr "段階%d：%d枠、%d%%速い・レベル%d"
 
 msgid "Stepping stones"
 msgstr "飛び石"
+
+msgid "Stock your stalls: click a stall and open Setup."
+msgstr "屋台に品を置きます：屋台をクリックして「準備」。"
 
 msgid "Stone"
 msgstr "石"
@@ -5571,38 +5619,29 @@ msgstr "箪笥"
 msgid "Tanuki"
 msgstr "タヌキ"
 
-msgid "Tap Build (G) on the dock."
-msgstr "下のバーの「建築 (G)」をタップします。"
+msgid "Tap Build (G) in the Toolkit."
+msgstr "道具箱の「建てる」（G）を押します。"
+
+msgid "Tap Build (G), open Owned and place it anywhere on your farm land."
+msgstr "「建てる」（G）で「所持品」を開き、農場の土地のどこにでも置きます。"
 
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "「建築 (G)」をタップ：提灯、庭、神社、セット。"
 
-msgid "Tap Fill: you get coins and experience."
-msgstr "「納める」をタップ：お金と経験値がもらえます。"
+msgid "Tap Fill: you get coins and experience. Customers' orders you deliver count too."
+msgstr "「納める」を押すと銭と経験が入ります。客の注文を届けても数えます。"
 
-msgid "Tap Orders on the dock to see the merchant boat's orders."
-msgstr "下のバーの「注文」をタップして、商い舟の注文を見ます。"
+msgid "Tap Orders in the Toolkit and open the Order board: the merchant boat's orders."
+msgstr "道具箱の「注文」で「注文板」を開きます：商い舟の注文です。"
 
-msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
-msgstr "「お店」をタップして、タマの農具店で種を買います：種は手に持たれます。"
+msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
+msgstr "道具箱の「店」を押します：タマの農具店で種袋を売っています。"
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
+msgstr "道具箱の「店」を押し、タマの農具店で「動物小屋」を開いて鶏小屋を買います。"
 
 msgid "Tap a good: any → first → never."
 msgstr "品をタップ：どれでも → 優先 → 受けない"
-
-msgid "Tap a ready field and take the sickle, then move over the ready fields."
-msgstr "実った畑をタップして鎌を持ち、実った畑の上を動かします。"
-
-msgid "Tap a stall and choose Upgrade."
-msgstr "屋台をタップして「強化」を選びます。"
-
-msgid "Tap a stall and choose goods to put on its shelves."
-msgstr "屋台をタップして、棚に並べる品物を選びます。"
-
-msgid "Tap the empty coop plot beside the fields and build it."
-msgstr "畑のそばの空き地をタップして、鶏小屋を建てます。"
-
-msgid "Tap the workshop that makes it (its sign shows what it makes)."
-msgstr "それを作る工房をタップします（看板に作るものが描いてあります）。"
 
 msgid "Task done!"
 msgstr "お題達成！"
@@ -5820,6 +5859,9 @@ msgstr "古い道"
 msgid "The old temple"
 msgstr "古いお寺"
 
+msgid "The pen: Tama's farm store (Animal pens), placed with Build"
+msgstr "小屋：タマの農具店（動物小屋）で買い「建てる」で置く"
+
 msgid "The pharmacy"
 msgstr "薬屋"
 
@@ -5828,6 +5870,9 @@ msgstr "港"
 
 msgid "The queue is full"
 msgstr "列がいっぱいです"
+
+msgid "The recipe opens at"
+msgstr "レシピの解放"
 
 msgid "The river"
 msgstr "川"
@@ -5904,6 +5949,9 @@ msgstr "真夜中から真夜中までの一日：お金の出入り"
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
 
+msgid "The workshop: Tama's farm store (Factories), placed with Build"
+msgstr "作業場：タマの農具店（工房）で買い「建てる」で置く"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "思い出の絵馬：ハートが満タンになると贈られます"
 
@@ -5912,6 +5960,12 @@ msgstr "思い出の絵馬：もらった数 ×%d"
 
 msgid "Their story will come."
 msgstr "物語はこれからです。"
+
+msgid "Then click it and open Setup to stock its shelves."
+msgstr "それをクリックして「準備」で棚に品を置きます。"
+
+msgid "They pay in coins, and sometimes leave a tip of kokorozuke."
+msgstr "支払いは銭で、ときどき心付けを置いていきます。"
 
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "倉から自分で補充します：今日は%d個並べました。"
@@ -6065,6 +6119,9 @@ msgstr "道具"
 
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "道具は一度買えばずっと使えます。掃除道具は木を、網はカブトムシを。"
+
+msgid "Tools at Iwao's shop in the woods and on the mountain"
+msgstr "道具は森と山の岩男の店で"
 
 msgid "Tools last 5% longer a rank."
 msgstr "ランクごとに道具が5%長持ちします。"
@@ -6327,9 +6384,6 @@ msgstr "給料"
 msgid "Wages"
 msgstr "給金"
 
-msgid "Wait for it to finish, then tap the workshop to collect."
-msgstr "できあがるのを待って、工房をタップして受け取ります。"
-
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "作物の絵が畑の上で跳ねるまで待ちます。"
 
@@ -6437,6 +6491,9 @@ msgstr "小麦"
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "許可すると、注文番は注文が待っているもの（作物、加工品、動物、木）を急がせます。1日にこれ以上は使いません。"
+
+msgid "When it is done, click the workshop to collect it."
+msgstr "できあがったら作業場をクリックして受け取ります。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
@@ -6819,6 +6876,9 @@ msgstr "並んでいる"
 msgid "just now"
 msgstr "たった今"
 
+msgid "lake"
+msgstr "湖"
+
 msgid "lanterns"
 msgstr "提灯"
 
@@ -6852,8 +6912,14 @@ msgstr "焼き物"
 msgid "returned, thanked"
 msgstr "返却・お礼を言われた"
 
+msgid "river"
+msgstr "川"
+
 msgid "sake"
 msgstr "酒"
+
+msgid "sea"
+msgstr "海"
 
 msgid "seeds"
 msgstr "の種"

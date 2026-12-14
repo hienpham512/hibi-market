@@ -7215,3 +7215,18 @@ of 2. Now the strollers follow the citizens: one a citizen by day (at most 20), 
 The owner (a picture: Market clicked, Farm still lit; the same for All / By day / By night). CatalogWindow keeps a
 header whose "state" meta is unchanged (D490) and D584's bar had none, so the first one stayed while the list below
 changed. The bar's state is now the choice ("side/shift").
+
+## D597 — Every task guide and item card brought up to date (14 Dec 2026)
+The owner: "a lot of the task instructions are wrong since we changed many things; even the item window that tells how
+and where to get it should have full details; check and update them all". GoalGuide.steps rewritten for the game as it
+is: the Map in the Toolkit (bottom right) or M (not "bottom left"); seeds at Tama's farm store (Shop), a seed chosen on
+a tilled plot then swept over the others; till and harvest from a plot's bubble; the chicken coop bought in the farm
+store's Animal pens and placed with Build anywhere on farm land (no "empty coop plot"); stalls stocked from Setup;
+customers' orders taken and delivered from Orders; spirits pay coins and leave tips; upgrades take coins and planks,
+nails, rope from the craft table; decorations, lanterns and homes from Build on land you own (24 citizens at most); a
+stall, store or restaurant ("build_vegetable_store" had no guide: now every build_ kind) from Build's Stalls, Stores or
+Restaurants. The item card (_item_story) now tells: a crop's seeds at the farm store, plot or paddy, rare seeds in the
+rare corner; a fruit's sapling and its price; every workshop or stall that makes a thing (crops excepted), from what,
+how long, the recipe's level and where the workshop is bought; an animal product's pen; a forest find's tool and
+Iwao's shop; a fish's water and the fish trap; the merchant ship's imports; its level when still locked; where it
+sells. 54 new lines translated into the 9 languages.

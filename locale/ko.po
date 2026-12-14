@@ -330,9 +330,6 @@ msgstr "소 한 마리"
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
-msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
-msgstr "작물: 갈아 둔 밭에 씨앗을 심고 낫으로 수확해요."
-
 msgid "A customer's card"
 msgstr "손님 카드"
 
@@ -350,6 +347,9 @@ msgstr "농장 도우미: 밭, 과수원, 동물을 돌보고 공방을 맡거�
 
 msgid "A fish"
 msgstr "물고기 한 마리"
+
+msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
+msgstr "통발(타마의 농장 상점, 농사 용품)을 두면 저절로 잡혀요"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
@@ -726,6 +726,15 @@ msgstr "16글자까지"
 msgid "At sea. It comes back in %s."
 msgstr "항해 중이에요. %s 후에 돌아와요."
 
+msgid "At the market, tap Build (G) and open Homes."
+msgstr "시장에서 건설(G)을 누르고 집을 여세요."
+
+msgid "At the market, tap Build (G) and open Stalls, Stores or Restaurants."
+msgstr "시장에서 건설(G)을 누르고 가판대, 상점, 식당을 여세요."
+
+msgid "At the market, tap Build (G)."
+msgstr "시장에서 건설(G)을 누르세요."
+
 msgid "Atmosphere"
 msgstr "분위기"
 
@@ -1008,8 +1017,8 @@ msgstr "설계도 모두 건설"
 msgid "Build for"
 msgstr "건설 비용"
 
-msgid "Build homes: each gives room for new residents."
-msgstr "집을 지으세요: 집마다 새 주민이 살 수 있어요."
+msgid "Build homes: each gives room for citizens (24 at most)."
+msgstr "집을 지으세요: 집마다 주민이 살 자리가 생겨요(최대 24명)."
 
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "원하는 곳에 집을 지으세요. 사람들이 다시 호숫가에 살러 돌아올 거예요."
@@ -1071,8 +1080,8 @@ msgstr "완전히 사기"
 msgid "Buy one more"
 msgstr "하나 더 사기"
 
-msgid "Buy rice seedlings at Tama's farm store."
-msgstr "타마의 농장 가게에서 볏모를 사세요."
+msgid "Buy rice seeds at Tama's farm store (Shop in the Toolkit)."
+msgstr "타마의 농장 상점(도구함의 상점)에서 볍씨를 사세요."
 
 msgid "Buy saplings"
 msgstr "묘목 사기"
@@ -1173,8 +1182,11 @@ msgstr "고양이"
 msgid "Caught"
 msgstr "잡음"
 
-msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
-msgstr "어부가 낚거나, 양어장에서 키우거나, 어선이 가져와요."
+msgid "Caught at the %s: click a fishing spot there (open the water first: Waters)"
+msgstr "%s에서 잡혀요: 그곳의 낚시터를 클릭하세요(먼저 물가 열기: 물가)"
+
+msgid "Caught at the farm's waters: click a fishing spot"
+msgstr "농장 물가에서 잡혀요: 낚시터를 클릭하세요"
 
 msgid "Change"
 msgstr "바꾸기"
@@ -1248,8 +1260,8 @@ msgstr "조각을 골라 격자에 놓으세요. 초록색은 놓을 수 있고 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "레시피를 골라 만들기: 재료는 창고에서 가져가요.\n만들기는 바로 시작되고, 공방 자리 수만큼 함께 진행돼요.\n다 된 것을 받으세요. 공방을 강화하면 자리가 늘고 더 빨리 만들어요."
 
-msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
-msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰여요."
+msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
+msgstr "레시피를 고르세요: 아래 보이는 물건을 창고에서 써요."
 
 msgid "Chrysanthemum bed"
 msgstr "국화 꽃밭"
@@ -1308,8 +1320,8 @@ msgstr "정리 도구"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "건설 모드에서 내 땅의 나무나 바위를 치워요. 나무는 값의 절반을 돌려받아요."
 
-msgid "Click a bare plot: the hoe comes to hand and tills it."
-msgstr "맨땅 밭을 클릭하면 괭이를 들고 갈아요."
+msgid "Click a bare plot and choose Till with the hoe."
+msgstr "맨땅 밭을 클릭하고 ‘괭이로 갈기’를 고르세요."
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
@@ -1317,11 +1329,23 @@ msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비�
 msgid "Click a plot on the map to buy it"
 msgstr "지도에서 구역을 클릭해 구입해요"
 
-msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
-msgstr "논(물이 찬 네모)을 클릭해 심으세요. 논은 괭이가 필요 없어요."
+msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
+msgstr "다 자란 밭을 클릭하고 수확을 고르면 낫을 들어요. 다른 다 자란 밭 위로 지나가세요."
+
+msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
+msgstr "가판대를 클릭하고 준비를 여세요: 진열할 물건을 고르거나 ‘선반 채우기’."
+
+msgid "Click a tilled plot and choose a seed: it goes in your hand."
+msgstr "갈아 둔 밭을 클릭하고 씨앗을 고르면 손에 들어요."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "동물을 클릭해 먹이를 주고, 준비되면 다시 클릭해 거두세요.\n먹이나 바구니를 든 채 동물 위로 움직이면 한꺼번에 할 수 있어요."
+
+msgid "Click an empty rice paddy (the flooded squares) and choose rice: paddies need no hoe."
+msgstr "빈 논(물 댄 네모)을 클릭하고 벼를 고르세요: 논은 갈 필요가 없어요."
+
+msgid "Click anywhere on land you own: it stands on its own."
+msgstr "내 땅 어디든 클릭하세요: 혼자 서 있어요."
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "맨땅을 클릭하면 괭이로 갈아요.\n갈아 둔 땅을 클릭하면 심을 씨앗을 골라요.\n자라는 작물을 클릭하면 남은 시간을, 다 익은 작물을 클릭하면 낫으로 수확해요.\n괭이나 낫을 든 채 다른 밭 위로 움직이면 계속돼요. 오른쪽 클릭으로 내려놓아요."
@@ -1332,14 +1356,20 @@ msgstr "클릭하면 손에 들어요."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "클릭해서 옮기거나 배치… · 완료는 저장, 취소는 되돌리기"
 
+msgid "Click the stall and open Upgrade."
+msgstr "가판대를 클릭하고 업그레이드를 여세요."
+
+msgid "Click the workshop that makes it: its sign shows what it makes."
+msgstr "그것을 만드는 작업장을 클릭하세요: 간판에 만드는 것이 보여요."
+
 msgid "Click to give it a name"
 msgstr "클릭해서 이름 짓기"
 
 msgid "Click to paste · Esc cancel"
 msgstr "클릭해서 붙여넣기 · Esc 취소"
 
-msgid "Click to place it; lanterns glow at night and bring spirits."
-msgstr "클릭해서 놓아요. 등불은 밤에 빛나고 요괴를 불러와요."
+msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
+msgstr "내 땅에 클릭해서 놓으세요. 등롱은 밤에 빛나고 요괴를 불러요."
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
@@ -1355,12 +1385,6 @@ msgstr "클릭해서 방법 보기"
 
 msgid "Click when the float is in the light!"
 msgstr "찌가 빛 안에 들어오면 클릭!"
-
-msgid "Click where you want it, then stock its shelves."
-msgstr "원하는 곳을 클릭한 뒤 선반에 물건을 채워요."
-
-msgid "Click where you want it: it stands on its own, no lot needed."
-msgstr "원하는 곳을 클릭하세요: 따로 부지가 필요 없어요."
 
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "클릭: 배우기 · 우클릭: 되돌리기 · 드래그: 이동 · 휠: 확대/축소"
@@ -1388,9 +1412,6 @@ msgstr "동전"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "주문 담당이 하루에 재촉에 쓸 수 있는 돈"
-
-msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
-msgstr "돈은 저절로 들어와요. 무언가를 부탁하는 손님도 있어요: 탭해서 건네주세요."
 
 msgid "Cold"
 msgstr "추위"
@@ -1581,9 +1602,6 @@ msgstr "응대한 손님"
 msgid "Customers served today"
 msgstr "오늘 응대한 손님"
 
-msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
-msgstr "손님은 가끔 고코로즈케(팁)를 두고 가요. 희귀한 손님과 밤의 요괴일수록 자주 줘요."
-
 msgid "Customers wait 10% longer."
 msgstr "손님이 10% 더 오래 기다려요."
 
@@ -1593,8 +1611,8 @@ msgstr "랭크마다 손님이 5% 더 오래 기다려요."
 msgid "Customers wait in line"
 msgstr "손님 대기 시간"
 
-msgid "Customers walk by and buy what they like."
-msgstr "손님들이 지나가며 좋아하는 걸 사요."
+msgid "Customers walk by and buy what they like: the coins come in by themselves."
+msgstr "손님이 지나가며 좋아하는 걸 사요: 돈은 저절로 들어와요."
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "약초, 풀, 갈대를 베어요."
@@ -1791,8 +1809,14 @@ msgstr "염색 공방"
 msgid "Dyed cloth"
 msgstr "염색 천"
 
+msgid "Each home brings citizens (the town holds 24 at most)."
+msgstr "집마다 주민이 와요(마을은 최대 24명)."
+
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "모든 작업은 바로 시작해 다른 작업과 함께 진행돼요. 자리를 비워도요. 강화하면 자리가 늘고 빨라져요."
+
+msgid "Each level takes coins and materials (planks, nails, rope): make them at the craft table."
+msgstr "레벨마다 돈과 재료(판자, 못, 밧줄)가 필요해요: 공작대에서 만드세요."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
@@ -2045,6 +2069,9 @@ msgstr "모두 먹이 주기"
 
 msgid "Feed mill"
 msgstr "사료 방앗간"
+
+msgid "Feed the hens: eggs come after each meal."
+msgstr "닭에게 먹이를 주면 먹을 때마다 달걀이 나와요."
 
 msgid "Feed your animals %d times"
 msgstr "동물에게 먹이 %d번 주기"
@@ -2964,9 +2991,6 @@ msgstr "그 위에는 놓을 수 없어요"
 msgid "It comes back in %s."
 msgstr "%s 후에 돌아와요."
 
-msgid "It costs coins: sell goods at the market to earn them."
-msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
-
 msgid "It eats one crop from your storehouse."
 msgstr "창고의 작물 하나를 먹어요."
 
@@ -3108,8 +3132,8 @@ msgstr "시장을 열고 물건을 채워 두세요."
 msgid "Keep your changes?"
 msgstr "변경 사항을 저장할까요?"
 
-msgid "Keep your stalls stocked into the evening."
-msgstr "저녁까지 가게에 물건을 채워 두세요."
+msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
+msgstr "오후 7시 이후에도 가판대를 채워 두세요: 밤엔 요괴가 장을 봐요."
 
 msgid "Keepsake ema"
 msgstr "추억의 에마"
@@ -3669,11 +3693,11 @@ msgstr "산안개 낀 밤"
 msgid "Mountain rocks"
 msgstr "산 바위"
 
-msgid "Move it where you like and click to place it."
-msgstr "원하는 곳으로 옮기고 클릭해서 놓아요."
+msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
+msgstr "내 땅 어디로든 옮겨서 클릭해 놓으세요. 완료를 누르면 놓은 것을 결제해요."
 
-msgid "Move over the empty fields and click: each one is planted."
-msgstr "빈 밭 위에서 클릭하면 하나씩 심어져요."
+msgid "Move over the other tilled plots and click: each one is planted."
+msgstr "다른 갈아 둔 밭 위에서 클릭하면 하나씩 심어져요."
 
 msgid "Move to the front: sell it first"
 msgstr "맨 앞으로: 먼저 팔기"
@@ -3908,6 +3932,9 @@ msgstr "오늘의 소원은 다 썼어요. 절은 내일 다시 들어 줘요."
 
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "지금은 부탁이 없어요. 주민이 원하는 게 생기면 알려 줘요."
+
+msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
+msgstr "작업장이 없나요? 타마의 농장 상점(공방)에서 사서 건설(G)로 놓으세요."
 
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
@@ -4179,6 +4206,12 @@ msgstr "열림"
 msgid "Open %s first (Waters)"
 msgstr "먼저 %s을(를) 여세요 (물가)"
 
+msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
+msgstr "장식을 열고 등을 고르세요: 초롱, 석등, 등기둥."
+
+msgid "Open Decorations and pick one (what you own waits in Owned)."
+msgstr "장식을 열고 하나 고르세요(가진 것은 보유에 있어요)."
+
 msgid "Open land office"
 msgstr "토지 사무소 열기"
 
@@ -4194,12 +4227,6 @@ msgstr "손님 도감 열기"
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
 
-msgid "Open the homes tab and pick a home."
-msgstr "집 탭을 열고 집을 골라요."
-
-msgid "Open the lanterns tab and pick one."
-msgstr "등불 탭을 열고 하나 골라요."
-
 msgid "Open the map (bottom left) and travel to the farm."
 msgstr "지도(왼쪽 아래)를 열고 농장으로 이동하세요."
 
@@ -4208,9 +4235,6 @@ msgstr "지도(왼쪽 아래)를 열고 시장으로 이동하세요."
 
 msgid "Open the market once to see your places here."
 msgstr "시장을 한 번 열면 여기에 보여요."
-
-msgid "Open the shops tab and pick the shop."
-msgstr "가게 탭을 열고 그 가게를 골라요."
 
 msgid "Open the skill tree"
 msgstr "스킬 트리 열기"
@@ -4377,14 +4401,14 @@ msgstr "사진"
 msgid "Photo saved: %s"
 msgstr "사진 저장: %s"
 
-msgid "Pick a decoration from the catalogue."
-msgstr "카탈로그에서 장식을 골라요."
-
 msgid "Pick a piece up first (click it), then Store."
 msgstr "먼저 물건을 집은 뒤(클릭) 보관하세요."
 
 msgid "Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations)."
 msgstr "'명소' 표시가 있는 것을 고르세요: 이나리 신사, 목욕탕, 여관, 쉼터(서비스), 또는 작은 사당, 지장보살, 우물, 잉어 연못(장식)."
+
+msgid "Pick it and click where you want it on land you own: a path to the road is laid for it."
+msgstr "골라서 내 땅의 원하는 곳을 클릭하세요: 길까지 오솔길이 깔려요."
 
 msgid "Pick the fruit"
 msgstr "열매 따기"
@@ -4530,6 +4554,12 @@ msgstr "인분"
 msgid "Pottery stall"
 msgstr "도자기 노점"
 
+msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
+msgstr "M(또는 오른쪽 아래 도구함의 지도)을 눌러 농장으로 가세요."
+
+msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
+msgstr "M(또는 오른쪽 아래 도구함의 지도)을 눌러 시장으로 가세요."
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "벌집을 짜서 꿀과 밀랍을 만들어요."
 
@@ -4562,9 +4592,6 @@ msgstr "노점에 상품 5개 진열하기"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "상품을 선반에 올리면 손님들이 줄을 서서 한 명씩 사요.\n노점 위 막대가 판매 진행 상황이에요. 줄이 길면 떠나는 사람이 생겨요. 노점을 업그레이드하거나 하나 더 여세요."
-
-msgid "Put goods on your stalls' shelves."
-msgstr "가게 선반에 물건을 진열해요."
 
 msgid "Put it back (Esc)"
 msgstr "되돌리기 (Esc)"
@@ -4643,6 +4670,9 @@ msgstr "희귀한 손님이 15% 더 자주 와요"
 
 msgid "Rare finds"
 msgstr "희귀한 발견"
+
+msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
+msgstr "희귀 씨앗: 농장 상점의 희귀 코너에서 고코로즈케로 사요"
 
 msgid "Reach town level 4"
 msgstr "마을 레벨 4 달성"
@@ -4911,6 +4941,9 @@ msgstr "산조"
 msgid "Saplings"
 msgstr "묘목"
 
+msgid "Saplings at Tama's farm store (Trees)"
+msgstr "묘목은 타마의 농장 상점(나무)에서"
+
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "묘목은 창고에 있어요: 건설(배치…)로 심으세요. 자라면 열매를 계속 맺어요."
 
@@ -4958,6 +4991,9 @@ msgstr "주문 보기"
 
 msgid "Seeds"
 msgstr "씨앗"
+
+msgid "Seeds at Tama's farm store (Shop at the farm)"
+msgstr "씨앗은 타마의 농장 상점(농장에서 상점)에서"
 
 msgid "Seeds, saplings, farming items, animals and decorations.\nBuying seeds puts them in hand: click a tilled plot to plant."
 msgstr "씨앗, 묘목, 농사 도구, 동물, 장식이 있어요.\n씨앗을 사면 손에 들려요. 갈아 둔 밭을 클릭해 심으세요."
@@ -5244,6 +5280,9 @@ msgstr "품절: 창고에 들어오면 바로 채워요"
 msgid "Sold: +%d銭"
 msgstr "판매: +%d銭"
 
+msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
+msgstr "부탁하는 손님도 있어요: 클릭해서 주문을 받고, 주문에서 배달하세요."
+
 msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
 msgstr "마을의 누군가가 떨어뜨린 물건이에요. 주워 두면 안전해요.\n파수소에 가져가 돌려주세요. 주인이 하트와 약간의 돈으로 고마워해요."
 
@@ -5276,6 +5315,12 @@ msgstr "효과음"
 
 msgid "South-west shore"
 msgstr "남서쪽 해안"
+
+msgid "Sown in a rice paddy"
+msgstr "논에 심어요"
+
+msgid "Sown on a tilled plot"
+msgstr "갈아 둔 밭에 심어요"
 
 msgid "Soy sauce"
 msgstr "간장"
@@ -5390,6 +5435,9 @@ msgstr "%d단계: %d칸, %d%% 빠름 · 레벨 %d"
 
 msgid "Stepping stones"
 msgstr "징검돌"
+
+msgid "Stock your stalls: click a stall and open Setup."
+msgstr "가판대를 채우세요: 가판대를 클릭하고 준비를 여세요."
 
 msgid "Stone"
 msgstr "돌"
@@ -5571,38 +5619,29 @@ msgstr "장롱"
 msgid "Tanuki"
 msgstr "너구리"
 
-msgid "Tap Build (G) on the dock."
-msgstr "아래 바의 '건설 (G)'를 탭해요."
+msgid "Tap Build (G) in the Toolkit."
+msgstr "도구함의 건설(G)을 누르세요."
+
+msgid "Tap Build (G), open Owned and place it anywhere on your farm land."
+msgstr "건설(G)에서 보유를 열고 농장 땅 어디든 놓으세요."
 
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "'건설 (G)'를 탭: 등불, 정원, 신사, 세트."
 
-msgid "Tap Fill: you get coins and experience."
-msgstr "'납품'을 탭: 돈과 경험치를 받아요."
+msgid "Tap Fill: you get coins and experience. Customers' orders you deliver count too."
+msgstr "납품을 누르면 돈과 경험치를 받아요. 손님 주문을 배달해도 세요."
 
-msgid "Tap Orders on the dock to see the merchant boat's orders."
-msgstr "아래 바의 '주문'을 탭해서 상선 주문을 봐요."
+msgid "Tap Orders in the Toolkit and open the Order board: the merchant boat's orders."
+msgstr "도구함의 주문에서 주문판을 여세요: 상선의 주문이에요."
 
-msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
-msgstr "'상점'을 탭해서 타마의 농장 가게에서 씨앗을 사요: 씨앗이 손에 들려요."
+msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
+msgstr "도구함의 상점을 누르세요: 타마의 농장 상점에서 씨앗 봉지를 팔아요."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
+msgstr "도구함의 상점을 누르고, 타마의 농장 상점에서 동물 우리를 열어 닭장을 사세요."
 
 msgid "Tap a good: any → first → never."
 msgstr "물품을 누르세요: 아무거나 → 우선 → 받지 않음"
-
-msgid "Tap a ready field and take the sickle, then move over the ready fields."
-msgstr "다 자란 밭을 탭해 낫을 들고, 다 자란 밭 위로 움직여요."
-
-msgid "Tap a stall and choose Upgrade."
-msgstr "가게를 탭하고 '업그레이드'를 골라요."
-
-msgid "Tap a stall and choose goods to put on its shelves."
-msgstr "가게를 탭하고 진열할 물건을 골라요."
-
-msgid "Tap the empty coop plot beside the fields and build it."
-msgstr "밭 옆 빈터를 탭해서 닭장을 지어요."
-
-msgid "Tap the workshop that makes it (its sign shows what it makes)."
-msgstr "그걸 만드는 공방을 탭해요 (간판에 만드는 물건이 그려져 있어요)."
 
 msgid "Task done!"
 msgstr "과제 완료!"
@@ -5820,6 +5859,9 @@ msgstr "옛길"
 msgid "The old temple"
 msgstr "옛 절"
 
+msgid "The pen: Tama's farm store (Animal pens), placed with Build"
+msgstr "우리: 타마의 농장 상점(동물 우리), 건설로 놓기"
+
 msgid "The pharmacy"
 msgstr "약방"
 
@@ -5828,6 +5870,9 @@ msgstr "항구"
 
 msgid "The queue is full"
 msgstr "대기열이 가득 찼어요"
+
+msgid "The recipe opens at"
+msgstr "레시피 해금"
 
 msgid "The river"
 msgstr "강"
@@ -5904,6 +5949,9 @@ msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "집 전체가 열려 있어요. 드래그하거나 Q와 E를 눌러 둘러보세요.\n어느 방이든 빛나는 고리를 누르면 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
 
+msgid "The workshop: Tama's farm store (Factories), placed with Build"
+msgstr "작업장: 타마의 농장 상점(공방), 건설로 놓기"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "추억의 에마: 하트가 가득 차면 선물로 받습니다"
 
@@ -5912,6 +5960,12 @@ msgstr "추억의 에마: 받은 횟수 ×%d"
 
 msgid "Their story will come."
 msgstr "이야기는 곧 시작돼요."
+
+msgid "Then click it and open Setup to stock its shelves."
+msgstr "그다음 클릭해서 준비에서 선반을 채우세요."
+
+msgid "They pay in coins, and sometimes leave a tip of kokorozuke."
+msgstr "돈으로 내고, 가끔 고코로즈케를 팁으로 남겨요."
 
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "창고에서 스스로 보충해요: 오늘 %d개를 내놓았어요."
@@ -6065,6 +6119,9 @@ msgstr "도구"
 
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "도구는 한 번 사면 계속 써요: 청소 도구는 나무를, 망은 장수풍뎅이를."
+
+msgid "Tools at Iwao's shop in the woods and on the mountain"
+msgstr "도구는 숲과 산의 이와오 가게에서"
 
 msgid "Tools last 5% longer a rank."
 msgstr "랭크마다 도구가 5% 더 오래가요."
@@ -6327,9 +6384,6 @@ msgstr "임금"
 msgid "Wages"
 msgstr "급료"
 
-msgid "Wait for it to finish, then tap the workshop to collect."
-msgstr "완성될 때까지 기다렸다가 공방을 탭해 받아요."
-
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
 
@@ -6437,6 +6491,9 @@ msgstr "밀"
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 가공품, 동물, 나무)을 서두르게 해요. 하루에 이 금액을 넘지 않아요."
+
+msgid "When it is done, click the workshop to collect it."
+msgstr "다 되면 작업장을 클릭해서 받으세요."
 
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"
@@ -6819,6 +6876,9 @@ msgstr "줄 서는 중"
 msgid "just now"
 msgstr "방금"
 
+msgid "lake"
+msgstr "호수"
+
 msgid "lanterns"
 msgstr "등롱"
 
@@ -6852,8 +6912,14 @@ msgstr "도자기"
 msgid "returned, thanked"
 msgstr "돌려줌, 감사 인사 받음"
 
+msgid "river"
+msgstr "강"
+
 msgid "sake"
 msgstr "청주"
+
+msgid "sea"
+msgstr "바다"
 
 msgid "seeds"
 msgstr "씨앗"
