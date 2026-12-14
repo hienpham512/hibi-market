@@ -7717,3 +7717,11 @@ Under a stall's setup: "Let the seller change the list to restock" and what it d
 with none in the storehouse, gives its place and quantity to another of the stall's goods the storehouse has (the
 dearest first), one at a time as the seller restocks (seller_swap). Off (GameState.seller_fixed): the list is kept as
 set (D453).
+
+## D669 — Things carry their own snow, never the ground's pattern (14 Dec 2026)
+The owner (a parasol's snow repeating the ground's snow under it): "the snow on the umbrella mirrors the ground snow; it
+should have its own art in snowing". Snow was laid by one pattern read from x and z only, so anything above a spot showed
+the ground's drift there. The ground (and the grass) keep their drifts (snow_on); things (toon and soft shaders:
+roofs, parasols, lanterns, carts, trees) get their own (snow_on_part): a finer pattern that moves with the height,
+settling evenly on flat tops first and thinning on slopes, with small soft clumps at its edge, a touch blue where it
+curves away from the sky. Under shelter still nothing lands.
