@@ -850,7 +850,7 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
 			return false
 		return not (p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL
-			and not game.waters_open.has(GamePlay.farm_water_at(at.x, at.z)))
+			and not game.water_plots.has(MarketRules.farm_water_plot_at(p.terrain, at.x, at.z)))  # (D641)
 	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
 	# D582 (the owner: "anywhere they want, on condition they have bought that land"): on the farm's own land (the
 	# base land and the meadows bought)
@@ -858,7 +858,7 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 		return false
 	# D619 (the owner: "the water must be bought too, then things may go on it"): on the water, that water bought
 	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL \
-			and not game.waters_open.has(GamePlay.farm_water_at(at.x, at.z)):
+			and not game.water_plots.has(MarketRules.farm_water_plot_at(p.terrain, at.x, at.z)):  # (D641: that part bought)
 		return false
 	if tile:
 		return true

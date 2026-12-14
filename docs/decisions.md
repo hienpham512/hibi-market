@@ -7526,3 +7526,12 @@ like a plot (yours blue, for sale gold, later grey, the chosen brighter), and be
 part's name ("The river · part 2"), price, level and "Buy this part", every line wrapping. Each unbought part has its own
 sale board; a board or a click on an unbought part opens the office on that part. A save that bought a whole water
 before has all its parts. The farm still buys a whole water (Tama's store, its boards).
+
+## D641 — The farm's water in parts too (14 Dec 2026)
+The owner: "OK, continue for the farm". The farm's water is cut into parts the same way (MarketRules.farm_water_plots:
+its waters as its fishing knows them, the stream the river, the lake west, the sea cove east; 40 m squares;
+"farm_<water>_<i>_<j>"), bought with buy_water_plot at the water's price and level (a water's first part opens its
+fishing). On the farm a thing on water needs its part bought (build mode, a planted tree). Tama's Waters tab lists the
+parts as cards ("The lake · part 3", its price, level or "Yours"; the one clicked in the world first). Each unbought part
+has its board; a board or a click on an unbought part opens that list. A save that bought whole waters before gets all
+their parts, at the market and on the farm, once (GameState.water_parts_given).

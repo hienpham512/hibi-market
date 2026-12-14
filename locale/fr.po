@@ -1509,6 +1509,9 @@ msgstr "Cliquez quand le flotteur est dans la lumière !"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Clic : apprendre · Clic droit : reprendre · Glisser : déplacer · Molette : zoom"
 
+msgid "Clicked"
+msgstr "Cliquée"
+
 msgid "Close"
 msgstr "Fermer"
 
@@ -1964,9 +1967,6 @@ msgstr "Chaque outil s'use après ses utilisations ; le suivant de votre pile pr
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Chaque niveau de la ville ouvre de nouvelles cultures, recettes, bâtiments et décorations.\nChaque niveau donne aussi un point de compétence : appuyez sur K (ou Votre ville, Compétences) et apprenez-en une.\nLa carte de niveau montre les nouveautés : cherchez-les dans les boutiques et en mode construction."
-
-msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
-msgstr "Chaque eau ouverte permet au bassin d'élever ses poissons : le lac, carpes et palourdes shijimi ; la mer, nori et daurade. La rivière ouvre aussi les pontons du marché et l'étal-bateau à lanternes, la mer le terrain du port."
 
 msgid "Early riser"
 msgstr "Lève-tôt"
@@ -4487,9 +4487,6 @@ msgstr "Un · %d心付"
 
 msgid "Only when it rains"
 msgstr "Seulement quand il pleut"
-
-msgid "Open"
-msgstr "Ouvert"
 
 msgid "Open %s first (Waters)"
 msgstr "Ouvrez d'abord %s (Eaux)"

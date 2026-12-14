@@ -334,9 +334,58 @@ static func water_plots(terrain: WorldTerrain) -> Dictionary:
 	return _water_plot_cache
 
 
+## D641 (the owner: "continue for the farm"): the farm's water in parts too, its waters as its fishing knows them
+## (GamePlay.farm_water_at: the stream the river, the lake west, the sea cove east): "farm_<water>_<i>_<j>".
+const FARM_WATER_ORIGIN: Vector2 = Vector2(-240.0, -240.0)
+static var _farm_water_cache: Dictionary = {}
+
+
+static func farm_water_plot_at(terrain: WorldTerrain, x: float, z: float) -> String:
+	if terrain == null or terrain.height(x, z) >= LookDev.WATER_LEVEL:
+		return ""
+	return "farm_%s_%d_%d" % [GamePlay.farm_water_at(x, z), int(floor((x - FARM_WATER_ORIGIN.x) / WATER_TILE)),
+		int(floor((z - FARM_WATER_ORIGIN.y) / WATER_TILE))]
+
+
+## Every part of the farm's water (as water_plots: id -> {water, rect, centre, cells}).
+static func farm_water_plots(terrain: WorldTerrain) -> Dictionary:
+	if not _farm_water_cache.is_empty() or terrain == null:
+		return _farm_water_cache
+	var cells: Dictionary = {}
+	var half: Vector2 = terrain.size * 0.5
+	var x: float = terrain.centre.x - half.x + 1.0
+	while x < terrain.centre.x + half.x:
+		var z: float = terrain.centre.y - half.y + 1.0
+		while z < terrain.centre.y + half.y:
+			var id: String = farm_water_plot_at(terrain, x, z)
+			if not id.is_empty():
+				if not cells.has(id):
+					cells[id] = []
+				(cells[id] as Array).append(Vector2(x, z))
+			z += 2.0
+		x += 2.0
+	for id: String in cells:
+		var pts: Array = cells[id]
+		if pts.size() < 6:
+			continue
+		var r := Rect2(pts[0], Vector2.ZERO)
+		var sum := Vector2.ZERO
+		for p: Vector2 in pts:
+			r = r.expand(p)
+			sum += p
+		var mid: Vector2 = sum / pts.size()
+		var best: Vector2 = pts[0]
+		for p: Vector2 in pts:
+			if p.distance_squared_to(mid) < best.distance_squared_to(mid):
+				best = p
+		_farm_water_cache[id] = {"water": id.get_slice("_", 1), "rect": r.grow(1.0), "centre": best, "cells": pts.size()}
+	return _farm_water_cache
+
+
 func _buy_water_plot(r: BackendRequest) -> BackendResult:
 	var id := String(r.payload.get("plot", ""))
-	var plots: Dictionary = water_plots(market_grid().terrain)
+	var plots: Dictionary = farm_water_plots(load(FarmBase.TERRAIN) as WorldTerrain) if id.begins_with("farm_") \
+		else water_plots(market_grid().terrain)
 	if not plots.has(id) or game.water_plots.has(id):
 		return _no(&"bad_request")
 	var water: String = String(plots[id].water)

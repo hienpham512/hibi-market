@@ -1509,6 +1509,9 @@ msgstr "Bấm khi phao vào vùng sáng!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Nhấp: học · Chuột phải: lấy lại · Kéo: di chuyển · Con lăn: thu phóng"
 
+msgid "Clicked"
+msgstr "Vừa nhấn"
+
 msgid "Close"
 msgstr "Đóng"
 
@@ -1964,9 +1967,6 @@ msgstr "Mỗi dụng cụ mòn sau số lần dùng; cái tiếp theo trong kho 
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Mỗi cấp thị trấn mở ra cây trồng, công thức, công trình và đồ trang trí mới.\nMỗi cấp còn cho một điểm kỹ năng: nhấn K (hoặc Thị trấn của bạn, Kỹ năng) và học một kỹ năng.\nThẻ cấp cho thấy cái mới: hãy tìm trong cửa hàng và chế độ xây."
-
-msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
-msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ có cá chép và nghêu shijimi, biển có rong nori và cá tráp. Sông còn mở bến tàu của chợ và sạp thuyền đèn lồng, biển mở khu đất cảng."
 
 msgid "Early riser"
 msgstr "Dậy sớm"
@@ -4487,9 +4487,6 @@ msgstr "Một · %d心付"
 
 msgid "Only when it rains"
 msgstr "Chỉ khi trời mưa"
-
-msgid "Open"
-msgstr "Đã mở"
 
 msgid "Open %s first (Waters)"
 msgstr "Hãy mở %s trước (Vùng nước)"

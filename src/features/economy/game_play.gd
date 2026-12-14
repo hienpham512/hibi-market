@@ -1546,6 +1546,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if is_instance_valid(_window):
 				_window.show_tab(1)
 		else:
+			_farm_water_pick = which
 			open_waters()
 		return
 	if market_here != null and not board_hit.is_empty():  # (D216: a board on land to rent)
@@ -1562,8 +1563,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
 			and p.terrain.height(point.x, point.z) < LookDev.WATER_LEVEL:
 		# D639 (the owner: "clicking the river, the lake or the sea not bought yet opens the land office's waters")
-		var body: String = MarketRules.water_plot_at(p.terrain, point.x, point.z) if p is MarketBase else farm_water_at(point.x, point.z)
-		var owned_it: bool = game.water_plots.has(body) if p is MarketBase else game.waters_open.has(body)
+		var body: String = MarketRules.water_plot_at(p.terrain, point.x, point.z) if p is MarketBase \
+			else MarketRules.farm_water_plot_at(p.terrain, point.x, point.z)
+		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
 		if not body.is_empty() and not owned_it:
 			if p is MarketBase:
 				_office_water = body  # (D640: the part clicked)
@@ -1571,6 +1573,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if is_instance_valid(_window):
 					_window.show_tab(1)
 			else:
+				_farm_water_pick = body
 				open_waters()
 			return
 	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
@@ -9237,17 +9240,55 @@ const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea"
 const _WORDS_WATERS: Array = ["The river", "The lake", "The sea cove", "Waters", "Fishing"]  # i18n
 
 
+## D641 (the owner: "continue for the farm"): the farm's water in parts, bought like its land: each part a card (its
+## water and number, its price or the level it opens at, yours or not); the part clicked in the world first.
+var _farm_water_pick: String = ""
+
+
 func _store_waters(w: CatalogWindow) -> void:
-	for water: String in MarketRules.WATER_ORDER:
+	var farm := places.places.get(&"farm") as PlaceBase
+	var parts: Dictionary = MarketRules.farm_water_plots(farm.terrain if farm != null and farm.terrain != null
+		else load(FarmBase.TERRAIN) as WorldTerrain)
+	var ids: Array = parts.keys()
+	ids.sort_custom(func(a: Variant, b: Variant) -> bool:
+		if String(a) == _farm_water_pick or String(b) == _farm_water_pick:
+			return String(a) == _farm_water_pick
+		var wa: int = MarketRules.WATER_ORDER.find(String(parts[a].water))
+		var wb: int = MarketRules.WATER_ORDER.find(String(parts[b].water))
+		return wa < wb or (wa == wb and (parts[a].rect as Rect2).position.x < (parts[b].rect as Rect2).position.x))
+	var owned_n: int = ids.filter(func(id: Variant) -> bool: return game.water_plots.has(String(id))).size()
+	w.note(tr("%d of %d parts of the water are yours.") % [owned_n, ids.size()] + "  " +
+		tr("Once yours, things may go on this part of the water; its first part also opens its fishing."))
+	var count: Dictionary = {}
+	var numbers: Dictionary = {}
+	var by_x: Array = parts.keys()
+	by_x.sort_custom(func(a: Variant, b: Variant) -> bool: return (parts[a].rect as Rect2).position.x < (parts[b].rect as Rect2).position.x)
+	for id: Variant in by_x:  # (each water's parts numbered west to east)
+		var water: String = String(parts[id].water)
+		count[water] = int(count.get(water, 0)) + 1
+		numbers[id] = count[water]
+	for id: Variant in ids:
+		var part: String = String(id)
+		var water: String = String(parts[id].water)
 		var spec: Array = MarketRules.WATERS[water]
-		var open: bool = game.waters_open.has(water)
-		var before: int = MarketRules.WATER_ORDER.find(water) - 1
-		var ready: bool = before < 0 or game.waters_open.has(MarketRules.WATER_ORDER[before])
-		var sub: String = tr("Open") if open else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else Money.t("%d銭") % int(spec[1]))
-		var which := water
-		w.card(_catch_icon(water), tr(String(WATER_NAMES[water])), sub, not open and ready and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
-			func() -> void: _open_water(which), Color("8fd694") if open else Color("ffd27a"))
-	w.note(tr("Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."))
+		var mine: bool = game.water_plots.has(part)
+		var sub: String = tr("Yours") if mine else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else Money.t("%d銭") % int(spec[1]))
+		var c: Button = w.card("land", tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), int(numbers[id])], sub,
+			not mine and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
+			func() -> void: _buy_farm_water_part(part), Color("8fd694") if mine else Color("ffd27a"))
+		if part == _farm_water_pick and not mine:
+			BuildShop.tag(c, tr("Clicked"), Color("d8902e"))
+
+
+func _buy_farm_water_part(part: String) -> void:
+	var r: BackendResult = await ask(&"buy_water_plot", {"plot": part})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	hud.toast(tr("This part of %s is yours: things may go on it now.") % tr(String(WATER_NAMES.get(String(r.data.water), ""))).to_lower())
+	_farm_water_pick = ""
+	_water_signs_tick(true)
+	_refresh_window()
 
 
 func _open_water(water: String) -> void:
@@ -9277,10 +9318,14 @@ func _water_signs_tick(now: bool = false) -> void:
 		return
 	_water_signs_t = 5.0
 	var mk := places.places.get(&"market") as PlaceBase
-	if mk != null and mk.terrain != null and game.water_plots.is_empty() and not game.waters_open.is_empty():
-		# (D640: a save that bought a whole water before the parts has every part of it)
-		for part: Variant in MarketRules.water_plots(mk.terrain):
-			if game.waters_open.has(String(MarketRules.water_plots(mk.terrain)[part].water)):
+	if mk != null and mk.terrain != null and not game.water_parts_given:
+		# (D640, D641: a save that bought a whole water before the parts has every part of it, at the market and on the
+		# farm; once)
+		game.water_parts_given = true
+		var all_parts: Dictionary = MarketRules.water_plots(mk.terrain).duplicate()
+		all_parts.merge(MarketRules.farm_water_plots(load(FarmBase.TERRAIN) as WorldTerrain))
+		for part: Variant in all_parts:
+			if game.waters_open.has(String(all_parts[part].water)) and not game.water_plots.has(String(part)):
 				game.water_plots.append(String(part))
 	for id: StringName in [&"market", &"farm"]:
 		var p := places.places.get(id) as PlaceBase
@@ -9300,6 +9345,7 @@ func _water_signs_tick(now: bool = false) -> void:
 			else:
 				ws.water_at = func(x: float, z: float) -> String: return farm_water_at(x, z)
 				ws.middle = Vector2(-15.0, 0.0)
+				ws.parts = MarketRules.farm_water_plots(p.terrain)  # (D641: a board for each part)
 			p.add_child(ws)
 		ws.refresh()
 

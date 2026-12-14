@@ -82,6 +82,8 @@ var waters_open: Array = []
 ## D640 (the owner: "the river is divided into several parts, bought like the land"): the market's parts of water bought
 ## (MarketRules.water_plots: "<water>_<i>_<j>").
 var water_plots: Array = []
+## D641: whole waters bought before the parts were given their parts (once, both places).
+var water_parts_given: bool = false
 ## D627: the game minutes the player has moved their clock forward (or back), paid in coins (MarketRules shift_time).
 var time_shift: int = 0           # the waters opened: river, lake, sea (D92)
 var blessing_until: int = 0           # UTC: a Mythic spirit's favour lasts until then (D93)
@@ -654,7 +656,7 @@ func to_dict() -> Dictionary:
 func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "skills": skills, "tool_save_carry": tool_save_carry, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
@@ -697,6 +699,7 @@ func from_dict(d: Dictionary) -> void:
 	gifts_at = _ints(d.get("gifts_at", {}))
 	waters_open = d.get("waters_open", [])
 	water_plots = d.get("water_plots", [])
+	water_parts_given = bool(d.get("water_parts_given", false))
 	time_shift = int(d.get("time_shift", 0))
 	apply_time_shift()
 	blessing_until = int(d.get("blessing_until", 0))

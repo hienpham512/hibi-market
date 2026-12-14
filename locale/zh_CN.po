@@ -1509,6 +1509,9 @@ msgstr "浮标进入光圈时点击！"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "点击：学习 · 右键：退回 · 拖动：移动 · 滚轮：缩放"
 
+msgid "Clicked"
+msgstr "你点的"
+
 msgid "Close"
 msgstr "关闭"
 
@@ -1964,9 +1967,6 @@ msgstr "工具用够次数就会坏，接着换用你的下一把。"
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "小镇每升一级，都会开启新的作物、配方、建筑和装饰。\n每升一级还会得到一个技能点：按K（或“你的小镇”→“技能”）学习技能。\n等级卡片会显示新内容：去商店和建造模式里找找。"
-
-msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
-msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼和蚬，海里有海苔和鲷鱼。河流还会开放市场的码头和灯笼船摊，大海会开放港口的土地。"
 
 msgid "Early riser"
 msgstr "早起"
@@ -4487,9 +4487,6 @@ msgstr "一个 · %d心付"
 
 msgid "Only when it rains"
 msgstr "只在下雨时"
-
-msgid "Open"
-msgstr "已开放"
 
 msgid "Open %s first (Waters)"
 msgstr "请先开放%s（水域）"

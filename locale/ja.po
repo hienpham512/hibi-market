@@ -1509,6 +1509,9 @@ msgstr "浮きが光の中に入ったらクリック！"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "クリック：覚える・右クリック：戻す・ドラッグ：移動・ホイール：ズーム"
 
+msgid "Clicked"
+msgstr "クリックした所"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -1964,9 +1967,6 @@ msgstr "道具は決まった回数で壊れ、手持ちの次の1つに替わ�
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "町のレベルが上がるたびに、新しい作物、レシピ、建物、飾りが開きます。\nレベルが上がるとスキルポイントももらえます：K（または「あなたの町」→「スキル」）でスキルを覚えましょう。\nレベルのカードに新しいものが出ます：店や建設モードで探してみましょう。"
-
-msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
-msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は鯉としじみ、海は海苔と鯛。川は市場の桟橋と提灯舟の屋台も、海は港の土地も開きます。"
 
 msgid "Early riser"
 msgstr "早起き"
@@ -4487,9 +4487,6 @@ msgstr "1つ · %d心付"
 
 msgid "Only when it rains"
 msgstr "雨の日だけ"
-
-msgid "Open"
-msgstr "開いている"
 
 msgid "Open %s first (Waters)"
 msgstr "先に%sを開きましょう（水辺）"

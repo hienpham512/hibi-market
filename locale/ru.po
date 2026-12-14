@@ -1509,6 +1509,9 @@ msgstr "Нажмите, когда поплавок в свете!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Клик: изучить · ПКМ: вернуть · Перетаскивание: двигать · Колесо: масштаб"
 
+msgid "Clicked"
+msgstr "Выбранная"
+
 msgid "Close"
 msgstr "Закрыть"
 
@@ -1964,9 +1967,6 @@ msgstr "Каждый инструмент изнашивается после с
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Каждый уровень города открывает новые культуры, рецепты, здания и украшения.\nКаждый уровень даёт и очко навыка: нажмите K (или «Ваш город» → «Навыки») и изучите навык.\nКарточка уровня показывает новое: ищите в лавках и в режиме строительства."
-
-msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
-msgstr "Каждый открытый водоём позволяет пруду разводить его рыбу: озеро — карпов и моллюсков сидзими, море — нори и морского леща. Река также открывает причалы рынка и лавку на лодке с фонарями, море — землю у порта."
 
 msgid "Early riser"
 msgstr "Ранняя пташка"
@@ -4487,9 +4487,6 @@ msgstr "Одно · %d心付"
 
 msgid "Only when it rains"
 msgstr "Только в дождь"
-
-msgid "Open"
-msgstr "Открыто"
 
 msgid "Open %s first (Waters)"
 msgstr "Сначала откройте: %s (Воды)"

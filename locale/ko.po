@@ -1509,6 +1509,9 @@ msgstr "찌가 빛 안에 들어오면 클릭!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "클릭: 배우기 · 우클릭: 되돌리기 · 드래그: 이동 · 휠: 확대/축소"
 
+msgid "Clicked"
+msgstr "클릭한 곳"
+
 msgid "Close"
 msgstr "닫기"
 
@@ -1964,9 +1967,6 @@ msgstr "도구는 정해진 횟수를 쓰면 닳고, 가진 다음 것이 이어
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "마을 레벨이 오를 때마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨마다 스킬 포인트도 받아요: K(또는 내 마을 → 스킬)를 눌러 스킬을 배우세요.\n레벨 카드에 새로운 것이 보여요: 상점과 건설 모드에서 찾아보세요."
-
-msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
-msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있어요. 호수는 잉어와 재첩, 바다는 김과 도미. 강은 시장의 부두와 등롱 배 노점도, 바다는 항구의 땅도 열어요."
 
 msgid "Early riser"
 msgstr "일찍 일어나기"
@@ -4487,9 +4487,6 @@ msgstr "하나 · %d心付"
 
 msgid "Only when it rains"
 msgstr "비 올 때만"
-
-msgid "Open"
-msgstr "열림"
 
 msgid "Open %s first (Waters)"
 msgstr "먼저 %s을(를) 여세요 (물가)"
