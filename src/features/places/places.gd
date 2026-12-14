@@ -64,6 +64,11 @@ func _ready() -> void:
 		Engine.max_fps = 0
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
+	elif DevAccount.active:  # (D557: the developer's test account keeps its own save)
+		SaveSystem.save_dir = DevAccount.SAVE_DIR
+	else:
+		SaveSystem.save_dir = "user://saves/"
+	var dev_skipped: bool = skip_title and DevAccount.active
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
 	if args.has("--new-game") or scripted or not game.load_game():
 		_starter_game()
@@ -138,6 +143,14 @@ func _ready() -> void:
 		title = TitleOverlay.new()
 		title.has_save = had_save
 		title.continue_pressed.connect(_start)
+		title.dev_account_pressed.connect(func(fresh: bool) -> void:  # (D557)
+			DevAccount.active = true
+			if fresh:
+				DirAccess.make_dir_recursive_absolute(DevAccount.SAVE_DIR)
+				DirAccess.remove_absolute(DevAccount.SAVE_DIR + SaveSystem.slot_path(SaveSystem.MAIN_SLOT).get_file())
+			_discard = true  # (the player's own game is saved as it was, not again)
+			skip_title = true
+			get_tree().reload_current_scene())
 		title.new_game_pressed.connect(func() -> void:
 			if had_save:
 				_discard = true  # (the old game is not saved again on the way out)
@@ -165,6 +178,16 @@ func _ready() -> void:
 		_boot.release()  # (the places hold what they use now; D215's smaller pictures let the full ones go)
 		get_tree().create_timer(2.0).timeout.connect(_boot.save_snapshot)  # (next start's list, once things settle)
 	loaded = true
+	if dev_skipped:  # (D557: the dev account: built the first time, then played)
+		if not had_save:
+			hud.visible = false
+			var dev := DevAccount.new()
+			add_child(dev)
+			await dev.run(self)
+			skip_title = true
+			get_tree().reload_current_scene()
+			return
+		_start.call_deferred()
 	if naming and not scripted:  # (a new game after the old one was cleared: name it first)
 		naming = false
 		hud.visible = false
@@ -421,6 +444,7 @@ func _open_menu() -> void:
 		play.open_achievements())
 	_menu.to_title_pressed.connect(func() -> void:
 		game.save_game()
+		DevAccount.active = false  # (D557: the title shows the player's own game again)
 		get_tree().reload_current_scene())
 	_menu.dev_scene_pressed.connect(func(path: String) -> void:  # (Settings, Developer: saved first, then the tool)
 		game.save_game()

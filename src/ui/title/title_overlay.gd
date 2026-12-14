@@ -5,6 +5,8 @@ extends CanvasLayer
 
 signal continue_pressed
 signal new_game_pressed
+## D557: the developer's test account (debug builds only); `fresh`: built again from scratch.
+signal dev_account_pressed(fresh: bool)
 signal to_title_pressed
 signal achievements_pressed
 ## A developer tool asked for (Settings, Developer: dev builds only): the game saves, then opens it.
@@ -85,6 +87,23 @@ func _build_main() -> void:
 			get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 			get_tree().quit()))
 		return
+	if OS.is_debug_build():  # (D557: the owner's test account: never in a release build; not translated)
+		var dev := HBoxContainer.new()
+		dev.add_theme_constant_override(&"separation", 6)
+		for spec: Array in [["Dev account", false], ["Fresh", true]]:
+			var fresh: bool = spec[1]
+			var b: Button = _big(String(spec[0]), func() -> void: dev_account_pressed.emit(fresh))
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not fresh else Control.SIZE_SHRINK_END
+			if fresh:
+				b.custom_minimum_size.x = 84.0
+				b.tooltip_text = "Build the dev account again from scratch"
+			else:
+				b.custom_minimum_size.x = 150.0
+			if b.get_parent() != null:
+				b.get_parent().remove_child(b)
+			dev.add_child(b)
+		_main.add_child(dev)
 	if has_save:
 		_main.add_child(_big(tr("Continue"), func() -> void: continue_pressed.emit()))
 	_main.add_child(_big(tr("New game"), func() -> void: new_game_pressed.emit()))

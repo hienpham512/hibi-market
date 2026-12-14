@@ -228,7 +228,20 @@ func _night_creature() -> void:
 		_play_flat(String(_creatures[randi() % _creatures.size()]), randf_range(-12.0, -5.0))
 
 
+## D558 (the owner: "I put voices in voice/ref: use them randomly"): the owner's clips, made the market's lines
+## (assets/audio/voice/market/*.ogg); the generated young girl's lines only while there are none.
+const MARKET_VOICE_DIR: String = "res://assets/audio/voice/market/"
+var _market_clips: Array = []
+
+
 func _chatter(morning: bool) -> void:
+	if _market_clips.is_empty():
+		for f: String in ResourceLoader.list_directory(MARKET_VOICE_DIR):
+			if f.ends_with(".ogg"):
+				_market_clips.append(MARKET_VOICE_DIR + f)
+	if not _market_clips.is_empty():
+		_background_clip(String(_market_clips[randi() % _market_clips.size()]))
+		return
 	var lines: Array[String] = (SELLER_LINES if randf() < 0.5 else CUSTOMER_LINES).duplicate()
 	if morning:
 		lines.append("morning")
@@ -241,7 +254,15 @@ func _background_line(line: String) -> void:
 		return
 	if _speaking != null and is_instance_valid(_speaking) and _speaking.playing:
 		return
-	var path: String = VOICE_DIR + BACKGROUND_VOICES[randi() % BACKGROUND_VOICES.size()] + "/" + line + ".ogg"
+	_background_clip(VOICE_DIR + BACKGROUND_VOICES[randi() % BACKGROUND_VOICES.size()] + "/" + line + ".ogg")
+
+
+## D558: one clip over the market, never over another voice.
+func _background_clip(path: String) -> void:
+	if _speaking_bg != null and is_instance_valid(_speaking_bg) and _speaking_bg.playing:
+		return
+	if _speaking != null and is_instance_valid(_speaking) and _speaking.playing:
+		return
 	if not ResourceLoader.exists(path) or not Audio.output_enabled:
 		return
 	if _speaking_bg == null:

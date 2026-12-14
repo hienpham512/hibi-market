@@ -6916,3 +6916,20 @@ The owner's screenshot: the settings ran off the screen (D537's developer rows).
 (offset_bottom), the settings in a scroll list never taller than the screen less SETTINGS_SPARE. "A young girl about
 18, a high tone, talking like hellooooo, thank youuuuu"; "clarity"; "slower": the young girl's voice its own pitch a
 little raised ([[pbas 57]]), every line's last vowel held by the voice itself (ーーー), at rate 160, no other effects.
+
+## D557 — A dev account on the title (debug builds only) (14 Dec 2026)
+The owner: "an option on entering the game, a dev account, only in dev, above Continue, with full farm factories, animal
+pens, every stall/store/restaurant, everything, full staff and helpers, +99999 coins and night coins". TitleOverlay
+(OS.is_debug_build()): "Dev account" and "Fresh" above Continue. It plays from its own folder (user://dev_saves/, the
+player's game never touched; back to the title returns to it). The first time (or Fresh), DevAccount.run builds it through
+the game's own requests: level 12 (the highest anything opens at), every water open, all farm buildings and pens
+(build_farm: their first animals), all farm land and paddies, all market land plots, one of every stall, store and
+restaurant placed round the market's paths (28), one of every staff type hired (22) and given a job (sellers one by day
+and one by night per shop, helpers round the farm's jobs), 60 of every item, 99999 coins and night coins, the story's
+scenes marked seen; saved, then the game reloads on it. Probe tools/smoke/dev_account_probe.gd (test copy).
+
+## D558 — The owner's voice clips are the market's background (14 Dec 2026)
+The owner: "I put voices in voice/ref: use them randomly". The 25 clips (ttsMP3.com) made assets/audio/voice/market/
+line_01..25.ogg (silence trimmed, -17 LUFS); one at random every 4–9 s in the market by day, never over another voice
+(GameAudio._background_clip); the generated young girl only while there are none. voice/ref/ keeps the originals (a
+.gdignore: not imported). Before release: check ttsMP3.com's terms for a sold game.
