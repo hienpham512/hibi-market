@@ -87,9 +87,6 @@ msgstr "%d семян · %d狐"
 msgid "%d sold"
 msgstr "продано: %d"
 
-msgid "%d stalls out of stock"
-msgstr "Распродано лавок: %d"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "Сегодня заданий: %d, получено: %d. Чем больше город, тем больше заданий."
 
@@ -173,6 +170,9 @@ msgstr "%s открыт!"
 
 msgid "%s is out of stock"
 msgstr "%s: всё распродано"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%s: товар закончился — щёлкните, чтобы пополнить"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."

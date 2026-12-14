@@ -87,9 +87,6 @@ msgstr "%d semi · %d狐"
 msgid "%d sold"
 msgstr "%d venduti"
 
-msgid "%d stalls out of stock"
-msgstr "%d bancarelle esaurite"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "%d compiti oggi, %d riscossi. Più compiti man mano che la città cresce."
 
@@ -173,6 +170,9 @@ msgstr "%s è aperto!"
 
 msgid "%s is out of stock"
 msgstr "%s è esaurita"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%s è esaurito: clicca per rifornirlo"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s è così felice che benedice la fattoria: fino al mattino le colture crescono più in fretta e i pesci abboccano prima."

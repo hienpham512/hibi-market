@@ -87,9 +87,6 @@ msgstr "種 %d 個 · %d狐"
 msgid "%d sold"
 msgstr "%d個売れた"
 
-msgid "%d stalls out of stock"
-msgstr "%d軒が売り切れ"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "今日のタスク %d 件、受け取り済み %d 件。町が育つとタスクが増えます。"
 
@@ -173,6 +170,9 @@ msgstr "%sが開かれました！"
 
 msgid "%s is out of stock"
 msgstr "%sが売り切れ"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%sの品切れ：クリックで補充"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"

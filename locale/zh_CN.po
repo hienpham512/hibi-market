@@ -87,9 +87,6 @@ msgstr "%d 颗种子 · %d狐"
 msgid "%d sold"
 msgstr "已售%d件"
 
-msgid "%d stalls out of stock"
-msgstr "%d个摊位缺货"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "今天 %d 个任务，已领取 %d 个。城镇发展后任务会更多。"
 
@@ -173,6 +170,9 @@ msgstr "%s开放了！"
 
 msgid "%s is out of stock"
 msgstr "%s缺货了"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%s卖光了：点击补货"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"

@@ -87,9 +87,6 @@ msgstr "씨앗 %d개 · %d狐"
 msgid "%d sold"
 msgstr "%d개 판매"
 
-msgid "%d stalls out of stock"
-msgstr "%d곳 품절"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "오늘 할 일 %d개, 받은 보상 %d개. 마을이 자랄수록 할 일이 늘어요."
 
@@ -173,6 +170,9 @@ msgstr "%s이(가) 열렸어요!"
 
 msgid "%s is out of stock"
 msgstr "%s 품절"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%s 품절: 클릭해서 채우기"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s이(가) 너무 기뻐서 농장을 축복했어요: 아침까지 작물이 빨리 자라고 물고기도 잘 물어요."

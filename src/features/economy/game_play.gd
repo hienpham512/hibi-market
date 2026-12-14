@@ -9274,8 +9274,11 @@ func _notify_tick() -> void:
 			var staffed: bool = not game.sellers_at(key, true).is_empty()  # (D473: its seller sees to it: no notification)
 			if empty and _stocked.has(key) and not _out_told.has(key) and not staffed:
 				_out_told[key] = true
-				notify("out_of_stock", tr("%s is out of stock") % String(_place_names().get(key, tr(slot.display_name))),
-					func() -> void: open_store(market, slot, stall_tab("setup")), tr("%d stalls out of stock"))
+				# (D600, the owner: "show which stall, so the player clicks it and it opens to fill the stock"): one note a
+				# stall, its name and picture, never merged; a click opens its Setup
+				var kind_t: TownBuildingData = game.lot_type(slot.id)
+				notify("out_of_stock", tr("%s is out of stock: click to fill it") % String(_place_names().get(key, tr(slot.display_name))),
+					func() -> void: open_store(market, slot, stall_tab("setup")), "", ("town_" + String(kind_t.id)) if kind_t != null else "")
 			elif not empty:
 				_stocked[key] = true
 				_out_told.erase(key)

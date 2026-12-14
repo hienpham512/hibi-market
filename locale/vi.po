@@ -87,9 +87,6 @@ msgstr "%d hạt · %d狐"
 msgid "%d sold"
 msgstr "Đã bán %d"
 
-msgid "%d stalls out of stock"
-msgstr "%d quầy hết hàng"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "Hôm nay có %d nhiệm vụ, đã nhận %d. Thị trấn càng lớn càng nhiều nhiệm vụ."
 
@@ -173,6 +170,9 @@ msgstr "%s đã mở!"
 
 msgid "%s is out of stock"
 msgstr "%s đã hết hàng"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%s hết hàng: nhấn để bổ sung"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."

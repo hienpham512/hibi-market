@@ -7244,3 +7244,8 @@ to Forest so it fits". ForestFindData.extras (item -> chance, at most one a time
 mountain rocks iron ore 20%, clay 12% (tools/data/forest_finds.py, data/mountain/finds/mountain_rocks.tres); the rules
 add it and say so ("extra"), shown as a find notice and a +1 pop. The place is called "Forest" on the map and in its
 list (it was "Woods"), and the item cards say "Iwao's shop in the forest".
+
+## D600 — Out of stock: one notice a stall, opening it (14 Dec 2026)
+The owner (a picture of "2 stalls out of stock"): "show which stall, so the player can click it and it opens to fill
+the stock". The notices no longer merge: each stall that runs out (with no seller) has its own, "<its name> is out of
+stock: click to fill it", with its own picture; a click opens its Setup.

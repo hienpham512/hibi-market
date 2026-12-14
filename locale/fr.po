@@ -87,9 +87,6 @@ msgstr "%d graines · %d狐"
 msgid "%d sold"
 msgstr "%d vendus"
 
-msgid "%d stalls out of stock"
-msgstr "%d stands en rupture"
-
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "%d tâches aujourd'hui, %d récupérées. Plus de tâches à mesure que la ville grandit."
 
@@ -173,6 +170,9 @@ msgstr "%s est ouvert !"
 
 msgid "%s is out of stock"
 msgstr "%s est en rupture de stock"
+
+msgid "%s is out of stock: click to fill it"
+msgstr "%s est en rupture : cliquez pour le remplir"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s est si heureux qu'il bénit votre ferme : jusqu'au matin, les cultures poussent plus vite et les poissons mordent plus tôt."
