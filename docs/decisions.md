@@ -7651,3 +7651,7 @@ night only with a skill bought with kokorozuke and a lot of materials".
 The owner: "for the farm helper and the fisherman, a time for each fish, about 18 s; levelling up shortens it, to 8 s".
 Old Tetsu: 18 / 13 / 8 s at levels 1–3. A farm helper fishing the water parts: their own catch time, 18 s at level 1 to
 8 s at level 5 (MarketRules.helper_fish_seconds), instead of the spot's rest.
+
+## D660 — The order keeper's rush limit can be typed any time (14 Dec 2026)
+The owner (the "Up to … a day" box): "can't type in this input, it isn't focused". The box was locked while "Allow
+rushing with coins" was off; it is always editable now (the limit is kept either way).

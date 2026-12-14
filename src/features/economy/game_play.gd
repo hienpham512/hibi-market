@@ -8759,7 +8759,10 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		amount.max_value = MarketRules.KEEPER_RUSH_CAP_MAX
 		amount.step = 10
 		amount.value = cap
-		amount.editable = on
+		# (D660, the owner: "can't type in this input, it doesn't focus": it was locked while rushing was off; the
+		# limit may be set any time, rushing on or off)
+		amount.editable = true
+		amount.get_line_edit().focus_mode = Control.FOCUS_ALL
 		amount.select_all_on_focus = true
 		amount.custom_minimum_size = Vector2(110, 30)
 		amount.size_flags_vertical = Control.SIZE_SHRINK_CENTER
