@@ -7020,3 +7020,23 @@ on the farm (its plots keep their own rules). set_piece_look {uid | key, size, w
 The pill over a chosen thing: Size (the card picker of sizes) and, over water, Water. D564/D567's fit to the footprint
 retired. The strict grid rules stay (free_placement off) and their tests run with them on. Test test_free_placement;
 probe tools/smoke/look_probe.gd (a stall and the cow barn at XL).
+
+## D571 — The soft patch under the whole object, not its footprint (14 Dec 2026)
+The owner: "the footprint is gone: show the object's true size, green, red when it can't go there"; then "I like the old
+look; not the footprint, the outline of the object's bottom". Footprint keeps the old soft patch; Footprint.object_rect
+sizes it to the whole object's base (all its meshes but its sign and ground shade) in both build modes, for the piece
+in hand and the chosen one; Footprint.tint colours it (green, red).
+
+## D572 — Build mode keys and hints; drag to move (14 Dec 2026)
+The owner: "tell the player R to turn, Shift+R to turn back, which key resizes; selecting then dragging is move mode,
+with only Sell and Put back over it, with keys too; the hints while placing too; the farm the same as the market".
+Both build modes: R turns (a chosen thing is picked up to turn), Shift+R turns back; + and − step through the sizes (a
+new piece in the market is placed at the size chosen in hand); X puts back, Delete or Backspace sells; pressing on the
+chosen thing and dragging picks it up (the camera holds still) and letting go sets it down; while a placed piece is
+moved, only Sell and Put back show over it. The hint line says the keys when a thing is chosen and while placing.
+
+## D573 — The ground everywhere: things no longer clear the grass (14 Dec 2026)
+The owner (a moved farmhouse left a bare patch; a stall's edge "isolated"): "the ground appears in every empty space,
+the object is just on top". PlaceBase.objects_clear_grass off: standing things leave the grass, on the farm and in the
+market (only paths and ground tiles replace it); a thing set down on the farm gathers the snow's shelter and the decks
+again (decks_changed). Probe tools/smoke/build_keys_probe.gd.

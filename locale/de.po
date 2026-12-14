@@ -1344,11 +1344,11 @@ msgstr "Klicken zum Einfügen · Esc bricht ab"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Klicke zum Platzieren; Laternen leuchten nachts und locken Geister an."
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "Klicken zum Platzieren · R dreht (Umschalt: 1°) · × oder Esc hört auf"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Klicken zum Setzen · R drehen · Rechtsklick oder Esc zum Zurücklegen"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "Klicken zum Abstellen · R drehen, Umschalt+R zurück · + − Größe · X einlagern · Entf verkaufen · Esc beenden"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Klicken, um es hierhin zu stellen · R dreht · × oder Esc hört auf"
@@ -1751,6 +1751,9 @@ msgstr "Erledigt!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Über die Teile ziehen · Esc bricht ab"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "Ziehen zum Verschieben · R drehen, Umschalt+R zurück · + − Größe · X einlagern · Entf verkaufen"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Ziehen zum Bewegen · Rechtsziehen zum Drehen und Neigen · Rad zum Zoomen"

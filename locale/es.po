@@ -1344,11 +1344,11 @@ msgstr "Haz clic para pegar · Esc cancela"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Haz clic para colocarla; los farolillos brillan de noche y atraen espíritus."
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "Haz clic para colocar · R para girar (Mayús: 1°) · × o Esc para dejar de colocar"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Haz clic para colocar · R girar · clic derecho o Esc para devolver"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "Clic para colocar · R girar, Mayús+R al revés · + − tamaño · X guardar · Supr vender · Esc parar"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Haz clic para ponerlo aquí · R lo gira · × o Esc para dejar de colocar"
@@ -1751,6 +1751,9 @@ msgstr "¡Hecho!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Arrastra sobre las piezas · Esc cancela"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "Arrastra para mover · R girar, Mayús+R al revés · + − tamaño · X guardar · Supr vender"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Arrastra para mover · arrastra con clic derecho para girar e inclinar · rueda para zoom"

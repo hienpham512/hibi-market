@@ -1344,11 +1344,11 @@ msgstr "Нажмите, чтобы вставить · Esc — отмена"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Щёлкните, чтобы поставить; фонари светят ночью и привлекают духов."
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "Щелчок — поставить · R — повернуть (Shift: 1°) · × или Esc — хватит"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "Щелчок — поставить · R повернуть, Shift+R обратно · + − размер · X убрать · Delete продать · Esc стоп"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Щелчок — поставить сюда · R — повернуть · × или Esc — хватит"
@@ -1751,6 +1751,9 @@ msgstr "Готово!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "Тяните, чтобы переместить · R повернуть, Shift+R обратно · + − размер · X убрать · Delete продать"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Тяните, чтобы двигать · правой кнопкой — поворот и наклон · колесо — масштаб"

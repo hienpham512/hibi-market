@@ -294,8 +294,14 @@ func ground_contact(model: Node3D, path: String) -> void:
 ## D166: hides the grass patches (and wild flowers) under what stands on the ground: the footprint of each of the
 ## node's meshes that reach down near the ground (walls, floors, decks, trunks, mounds; not roofs or leaves), grown a
 ## little so leaning blades stay out of it. The ground-contact shade is left out (it is wider than the thing).
+## D573 (the owner: "after moving, the ground stays bare where it stood; the object's edge looks isolated: the ground
+## shows in every empty space, the object just on top"): standing things no longer clear the grass (only paths and
+## ground tiles replace it, in the market's own pass). Off: the grass grows everywhere, under and round them.
+static var objects_clear_grass: bool = false
+
+
 func clear_grass_under(node: Node3D) -> void:
-	if node == null:
+	if node == null or not objects_clear_grass:
 		return
 	for mmi_name: String in ["Grass", "WildFlowers", "LongGrass", "Mushrooms"]:
 		var g := get_node_or_null(mmi_name) as MultiMeshInstance3D

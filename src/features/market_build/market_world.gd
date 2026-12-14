@@ -461,7 +461,7 @@ func _hide_grass() -> void:
 			continue
 		for k: Variant in _grass_cells.get(c, []):
 			hide[k] = true
-	for uid: Variant in nodes:
+	for uid: Variant in (nodes if PlaceBase.objects_clear_grass else {}):  # (D573: standing things leave the grass)
 		await BuildBudget.pause()
 		var node := nodes[uid] as Node3D
 		var gp: Dictionary = grid.pieces.get(String(uid), {})

@@ -1344,11 +1344,11 @@ msgstr "Bấm để dán · Esc hủy"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Bấm để đặt; đèn lồng sáng về đêm và gọi yêu quái tới."
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "Bấm để đặt · R để xoay (Shift: 1°) · × hoặc Esc để dừng đặt"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "Bấm để đặt · R xoay, Shift+R xoay ngược · + − kích thước · X cất đi · Delete bán · Esc dừng"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Bấm để đặt ở đây · R để xoay · × hoặc Esc để dừng đặt"
@@ -1751,6 +1751,9 @@ msgstr "Xong!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "Kéo để di chuyển · R xoay, Shift+R xoay ngược · + − kích thước · X cất đi · Delete bán"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng · lăn chuột để phóng to"

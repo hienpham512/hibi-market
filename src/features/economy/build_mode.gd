@@ -450,10 +450,12 @@ func _update_hint() -> void:
 		hud.hint("")
 	elif held.is_empty() and tree_mode:
 		hud.hint(tr("Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"))
+	elif held.is_empty() and not chosen.is_empty():  # (D572: the keys for the chosen thing)
+		hud.hint(tr("Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"))
 	elif held.is_empty():
 		hud.hint(tr("Click something to move it, or Place... · Done keeps it all, Discard undoes it"))
 	else:
-		hud.hint(tr("Click to place · R to turn (Shift: 1°) · × or Esc stops placing"))
+		hud.hint(tr("Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"))
 
 
 # --- placing --------------------------------------------------------------------------------------------------------
@@ -557,6 +559,7 @@ func _choose(c: Dictionary) -> void:
 		return
 	if c.is_empty():
 		_bar.hide_pill()
+		_update_hint()
 		return
 	# polish-04 #11 (the owner: "small buttons above it, no card: X, Move, Sell, Put back, only those possible")
 	var actions: Array = ["x", "move", "size"]  # (D570: its size)
@@ -571,6 +574,7 @@ func _choose(c: Dictionary) -> void:
 		elif _storable(piece):
 			actions.append_array(["sell", "store"])
 	_bar.show_pill(_screen_top(c.node as Node3D), actions)
+	_update_hint()
 
 
 ## D570: the chosen thing's key in the farm's looks, and its node.
@@ -601,8 +605,81 @@ func _storable(piece: PlacePiece) -> bool:
 	return true
 
 
+## D572: + or − on the chosen or held thing: the next size (through the rules).
+func _resize(step: int) -> void:
+	var c: Dictionary = chosen if not chosen.is_empty() else held
+	var key: String = _look_key(c) if not c.is_empty() and String(c.get("type", "")) != "new" else ""
+	if key.is_empty():
+		return
+	var looks: Dictionary = game.place_edits(&"farm").get("looks", {})
+	var i: int = MarketRules.PIECE_SIZES.find(float((looks.get(key, {}) as Dictionary).get("size", 1.0)))
+	var j: int = clampi((i if i >= 0 else 2) + step, 0, MarketRules.PIECE_SIZES.size() - 1)
+	if j == i:
+		return
+	var r: BackendResult = await play.ask(&"set_piece_look", {"key": key, "size": MarketRules.PIECE_SIZES[j]})
+	if r.accepted:
+		play.place().apply_look(_look_node(c) if c.has("node") else null, key)
+		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[j], roundi(MarketRules.PIECE_SIZES[j] * 100.0)])
+
+
+## D572 (the owner: "select an object then drag it: move mode is on"): pressing on the chosen thing and dragging picks it
+## up (the camera holds still); letting go sets it down there (when it may stand there).
+var _drag_from: Vector2 = Vector2.INF
+var _dragging: bool = false
+const DRAG_PX: float = 8.0
+
+
+func _input(event: InputEvent) -> void:
+	if not active or play == null or play.place() is MarketBase:
+		return
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed and not chosen.is_empty() and held.is_empty() and _over_chosen(mb.position):
+			_drag_from = mb.position
+		elif not mb.pressed:
+			_drag_from = Vector2.INF
+			if _dragging:
+				_dragging = false
+				_camera_input(true)
+				if not held.is_empty():
+					if _valid:
+						_put_down(play.place())
+					else:
+						_cancel_hand()
+		return
+	var mm := event as InputEventMouseMotion
+	if mm != null and _drag_from != Vector2.INF and not _dragging and mm.position.distance_to(_drag_from) > DRAG_PX \
+			and mm.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		_dragging = true
+		_camera_input(false)
+		_on_action("move")
+
+
+func _over_chosen(at: Vector2) -> bool:
+	var p: PlaceBase = play.place()
+	var hit: Dictionary = play._object_under(p, at)
+	if hit.is_empty():
+		return String(chosen.type) == "tree"  # (a tree: picked by the ground under it)
+	if String(hit.type) == "piece" and String(chosen.type) == "piece":
+		return int(hit.index) == int(chosen.index)
+	if String(hit.type) == "building" and String(chosen.type) == "building":
+		return (hit.slot as BuildingSlot).id == (chosen.slot as BuildingSlot).id
+	return false
+
+
+func _camera_input(on: bool) -> void:
+	var p: PlaceBase = play.place()
+	if p != null and p.camera != null:
+		p.camera.input_enabled = on
+		if not on:
+			p.camera.set("_panning", false)
+
+
 func _on_action(id: String) -> void:
 	var c: Dictionary = chosen
+	if c.is_empty() and id in ["sell", "store"] and String(held.get("type", "")) == "piece":
+		c = {"type": "piece", "index": int(held.index), "node": held.node}  # (D572: from the pill over a piece being moved)
+		_cancel_hand()
 	if c.is_empty():
 		return
 	_choose({})
@@ -665,6 +742,8 @@ func _process(_delta: float) -> void:
 	if held.is_empty():
 		if _ring != null and chosen.is_empty():
 			_ring.visible = false
+		if chosen.is_empty() and _bar._pill.visible:
+			_bar.hide_pill()  # (D572: the moved piece's Sell / Put back go once it is set down)
 		_bar.show_x(Vector2.INF)
 		return
 	var node: Node3D = held.node
@@ -684,6 +763,13 @@ func _process(_delta: float) -> void:
 	_valid = in_stock and _room(p, at)
 	_show_ring(p, at)
 	_bar.show_x(_screen_top(node))
+	if String(held.type) == "piece":  # (D572: Sell and Put back over a placed piece being moved)
+		var top: Vector2 = _screen_top(node)
+		if not _bar._pill.visible:
+			var piece: PlacePiece = p.layout.pieces[int(held.index)]
+			if _storable(piece):
+				_bar.show_pill(top, ["sell", "store"])
+		_bar.place_pill(top - Vector2(0, 44) if top != Vector2.INF else top)
 	if held.type == "new":  # (polish-04 #14: what is in hand, beside Place…, how many are left)
 		var e: Dictionary = held.entry
 		var left: int = session.left(String(e.key), _owned(String(e.key)))
@@ -757,12 +843,12 @@ func _show_ring(p: PlaceBase, at: Vector3) -> void:
 		if _ring.get_parent() != null:
 			_ring.get_parent().remove_child(_ring)
 		p.add_child(_ring)
-	var foot: Rect2 = Overlap.footprint(held.node as Node3D)
+	var foot: Rect2 = Footprint.object_rect(held.node as Node3D)  # (D571: under its whole base)
 	_ring.scale = Vector3(maxf(foot.size.x, 0.4) + 0.2, 1.0, maxf(foot.size.y, 0.4) + 0.2)
 	var c: Vector2 = foot.get_center()
 	_ring.position = Vector3(c.x, at.y + 0.05, c.y)
 	_ring.visible = true
-	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if _valid else Footprint.BAD
+	Footprint.tint(_ring, Footprint.OK if _valid else Footprint.BAD)  # (D571: an outline round its true size)
 
 
 ## Polish-04 #11: the footprint patch round a placed thing (green).
@@ -773,15 +859,16 @@ func _show_ring_at(p: PlaceBase, node: Node3D) -> void:
 		if _ring.get_parent() != null:
 			_ring.get_parent().remove_child(_ring)
 		p.add_child(_ring)
-	var foot: Rect2 = Overlap.footprint(node)
+	var foot: Rect2 = Footprint.object_rect(node)  # (D571)
 	_ring.scale = Vector3(maxf(foot.size.x, 0.4) + 0.2, 1.0, maxf(foot.size.y, 0.4) + 0.2)
 	var c: Vector2 = foot.get_center()
 	_ring.position = Vector3(c.x, _ground(p, Vector3(c.x, 0, c.y)) + 0.17, c.y)
 	_ring.visible = true
-	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK
+	Footprint.tint(_ring, Footprint.OK)
 
 
 func _put_down(p: PlaceBase) -> void:
+	p.decks_changed()  # (D573: the snow's shelter and the walkable decks gathered again where it stands now)
 	var node: Node3D = held.node
 	var at: Vector3 = node.position - Vector3(0, 0.12, 0)
 	match String(held.type):
@@ -1118,19 +1205,30 @@ func _unhandled_input(event: InputEvent) -> void:
 			if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
 				toggle()
 		KEY_R:
+			if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":
+				_on_action("move")  # (D572: R on a chosen thing picks it up to turn it)
 			if active and not held.is_empty():
-				# (D252: decorations and trees turn 15° a press, 1° with Shift; buildings a quarter)
-				var step: float = 90.0 if held.type == "building" else (1.0 if key.shift_pressed else 15.0)
-				held.yaw = fposmod(float(held.yaw) + step, 360.0)
+				# (D252: decorations and trees turn 15° a press, buildings a quarter; D572: Shift+R turns back)
+				var step: float = 90.0 if held.type == "building" else 15.0
+				held.yaw = fposmod(float(held.yaw) + (-step if key.shift_pressed else step), 360.0)
+		KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:  # (D572: + and − step through the sizes)
+			if active:
+				_resize(1)
+		KEY_MINUS, KEY_KP_SUBTRACT:
+			if active:
+				_resize(-1)
 		KEY_Z:
 			if active and (key.ctrl_pressed or key.meta_pressed):
 				session.redo() if key.shift_pressed else session.undo()
 		KEY_Y:
 			if active and (key.ctrl_pressed or key.meta_pressed):
 				session.redo()
-		KEY_DELETE, KEY_BACKSPACE, KEY_X:
-			if active and not chosen.is_empty():
+		KEY_X:  # (D572: X puts it back, Delete sells it)
+			if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
 				_on_action("store")
+		KEY_DELETE, KEY_BACKSPACE:
+			if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
+				_on_action("sell")
 		KEY_ESCAPE:
 			if active and not held.is_empty():
 				_cancel_hand()

@@ -1344,11 +1344,11 @@ msgstr "클릭해서 붙여넣기 · Esc 취소"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "클릭해서 놓아요. 등불은 밤에 빛나고 요괴를 불러와요."
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "클릭해서 배치 · R 회전 (Shift: 1°) · × 또는 Esc로 그만두기"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "클릭해서 놓기 · R 돌리기, Shift+R 되돌리기 · + − 크기 · X 넣어두기 · Delete 팔기 · Esc 그만"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "클릭해서 여기에 두기 · R 회전 · × 또는 Esc로 그만두기"
@@ -1751,6 +1751,9 @@ msgstr "완료!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "드래그해서 옮기기 · R 돌리기, Shift+R 되돌리기 · + − 크기 · X 넣어두기 · Delete 팔기"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · 휠로 확대"

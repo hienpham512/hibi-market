@@ -606,7 +606,14 @@ func _select(d: BuildPieceData) -> void:
 	selected = d
 	_last = d
 	_make_ghost(d, false)
+	if _ghost != null:
+		_ghost.scale = Vector3.ONE * _new_size  # (D572: the size chosen for what is placed next)
 	_update_chip()
+	_update_keys_hint()  # (D572: the keys while placing too)
+
+
+## D572: the size the next new piece is placed at (+ and − while placing).
+var _new_size: float = 1.0
 
 
 ## The piece last taken in hand: after it is set down the hand lets go (the owner, 12 Dec: the piece still in hand
@@ -877,11 +884,13 @@ func _choose(uid: String) -> void:
 		_bar.hide_pill()
 		if _chosen_patch != null and is_instance_valid(_chosen_patch):
 			_chosen_patch.visible = false
+		_update_keys_hint()
 		return
 	var acts: Array = ["x", "move", "size", "sell", "store"]  # (polish-04 #11; D570: its size)
 	if _on_water(uid):
 		acts.insert(3, "water")  # (D570: on the water or under it)
 	_bar.show_pill(_screen_top(uid), acts)
+	_update_keys_hint()
 
 
 ## D570: whether a piece stands over water (its middle cell).
@@ -905,8 +914,77 @@ func _screen_top(uid: String) -> Vector2:
 	return Vector2.INF if cam.is_position_behind(top) else cam.unproject_position(top)
 
 
+## D572: picks a placed piece up to move it (the Move button, R on a chosen one, or dragging it): its ghost follows the
+## mouse; Sell and Put back over it, nothing else.
+func _start_move(uid: String) -> void:
+	var m: MarketBase = market()
+	var p: Dictionary = m.world.grid.pieces.get(uid, {}) if m != null and m.world != null else {}
+	if p.is_empty():
+		return
+	_choose("")
+	moving = uid
+	turn = int(p.turn)
+	fine = float(game.rotations.get(uid, 0.0))
+	# (the owner, 12 Dec: a level 2 stall moved looked like level 1: the ghost is its own level's model)
+	_make_ghost(p.data, true, game.building_level(&"market", StringName(uid), 1) - 1)
+	if _ghost != null:
+		_ghost.scale = Vector3.ONE * float(MarketRules.find_piece(game, uid).get("size", 1.0))
+	var n: Node3D = m.world.nodes.get(uid) as Node3D
+	if n != null:
+		n.visible = false
+	_bar.show_pill(_ghost_top(), ["sell", "store"])
+	_move_pill = true
+	_update_keys_hint()
+
+
+var _move_pill: bool = false
+
+
+## D572 (the owner: "tell the player R to turn, Shift+R to turn back, which key resizes; keys to sell and put back"):
+## the keys, on the hint line, while a thing is chosen or in hand.
+func _update_keys_hint() -> void:
+	if not active:
+		return
+	if moving != "" or selected != null:
+		hud.hint(tr("Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"))
+	elif not chosen.is_empty():
+		hud.hint(tr("Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"))
+	else:
+		hud.hint("")
+
+
+## D572: + or − on the chosen or moving piece: the next size up or down (through the rules).
+func _resize(step: int) -> void:
+	var uid: String = moving if moving != "" else chosen
+	if uid.is_empty() and selected != null:  # (D572: a new piece in hand: placed at that size)
+		var k: int = clampi(MarketRules.PIECE_SIZES.find(_new_size) + step, 0, MarketRules.PIECE_SIZES.size() - 1)
+		_new_size = MarketRules.PIECE_SIZES[k]
+		if _ghost != null:
+			_ghost.scale = Vector3.ONE * _new_size
+		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[k], roundi(_new_size * 100.0)])
+		return
+	if uid.is_empty():
+		return
+	var entry: Dictionary = MarketRules.find_piece(game, uid)
+	var i: int = MarketRules.PIECE_SIZES.find(float(entry.get("size", 1.0)))
+	var j: int = clampi((i if i >= 0 else 2) + step, 0, MarketRules.PIECE_SIZES.size() - 1)
+	if j == i:
+		return
+	var r: BackendResult = await play.ask(&"set_piece_look", {"uid": uid, "size": MarketRules.PIECE_SIZES[j]})
+	if r.accepted:
+		if moving == uid and _ghost != null:
+			_ghost.scale = Vector3.ONE * MarketRules.PIECE_SIZES[j]
+		else:
+			market().world.sync()
+		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[j], roundi(MarketRules.PIECE_SIZES[j] * 100.0)])
+
+
 func _on_action(id: String) -> void:
 	var uid: String = chosen
+	if uid.is_empty() and moving != "" and id in ["sell", "store"]:  # (D572: from the pill over a piece being moved)
+		uid = moving
+		if id == "sell":
+			_cancel()
 	_choose("")
 	if uid.is_empty():
 		return
@@ -931,14 +1009,7 @@ func _on_action(id: String) -> void:
 				m.world.sync()
 				hud.toast(tr("Under the water") if next == "under" else tr("On the water"))
 		"move":
-			moving = uid
-			turn = int(p.turn)
-			fine = float(game.rotations.get(uid, 0.0))
-			# (the owner, 12 Dec: a level 2 stall moved looked like level 1: the ghost is its own level's model)
-			_make_ghost(p.data, true, game.building_level(&"market", StringName(uid), 1) - 1)
-			var n: Node3D = m.world.nodes.get(uid) as Node3D
-			if n != null:
-				n.visible = false
+			_start_move(uid)
 		"store":
 			moving = uid
 			await _store_hovered()
@@ -968,6 +1039,46 @@ func _on_action(id: String) -> void:
 
 # --- input --------------------------------------------------------------------------------------------------------------
 
+## D572 (the owner: "select an object then drag it: move mode is on"): pressing on the chosen piece and dragging picks
+## it up (the camera holds still meanwhile); letting go sets it down there.
+var _drag_from: Vector2 = Vector2.INF
+var _dragging: bool = false
+const DRAG_PX: float = 8.0
+
+
+func _input(event: InputEvent) -> void:
+	if not active or market() == null or catalogue_open():
+		return
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed and not chosen.is_empty() and moving == "" and selected == null and _uid_under(mb.position) == chosen:
+			_drag_from = mb.position
+		elif not mb.pressed:
+			_drag_from = Vector2.INF
+			if _dragging:
+				_dragging = false
+				_mouse = mb.position
+				_camera_input(true)
+				if moving != "":
+					_drop()
+				get_viewport().set_input_as_handled()
+		return
+	var mm := event as InputEventMouseMotion
+	if mm != null and _drag_from != Vector2.INF and not _dragging and mm.position.distance_to(_drag_from) > DRAG_PX \
+			and mm.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		_dragging = true
+		_camera_input(false)
+		_start_move(chosen)
+
+
+func _camera_input(on: bool) -> void:
+	var m: MarketBase = market()
+	if m != null and m.camera != null:
+		m.camera.input_enabled = on
+		if not on:
+			m.camera.set("_panning", false)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	var m: MarketBase = market()
 	if m == null:
@@ -993,13 +1104,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		match key.keycode:
 			KEY_TAB:
 				open_catalogue()
-			KEY_R:
+			KEY_R:  # (D572: R turns, Shift+R turns back; a chosen thing is picked up to turn)
+				if selected == null and moving == "" and not chosen.is_empty():
+					_start_move(chosen)
 				_turn(key.shift_pressed)
+			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:  # (D572: + and − step through the sizes)
+				_resize(1)
+			KEY_MINUS, KEY_KP_SUBTRACT:
+				_resize(-1)
 			KEY_N:
 				_toggle_night()
-			KEY_DELETE, KEY_BACKSPACE, KEY_X:
-				if not chosen.is_empty():
+			KEY_X:  # (D572: X puts it back, Delete sells it)
+				if not chosen.is_empty() or moving != "":
 					_on_action("store")
+			KEY_DELETE, KEY_BACKSPACE:
+				if not chosen.is_empty() or moving != "":
+					_on_action("sell")
 			KEY_ESCAPE:
 				if selected != null or moving != "":
 					_cancel()
@@ -1122,6 +1242,13 @@ func _process(_delta: float) -> void:
 			_update_chip()  # (how many are left, kept true: green while one is, red at none)
 	if not chosen.is_empty():
 		_bar.place_pill(_screen_top(chosen))
+	elif moving != "" and _move_pill:  # (D572: Sell and Put back over the piece being moved)
+		var top: Vector2 = _ghost_top()
+		_bar.place_pill(top - Vector2(0, 44) if top != Vector2.INF else top)
+	elif _move_pill:
+		_move_pill = false
+		_bar.hide_pill()
+		_update_keys_hint()
 	_outline_chosen()
 	_bar.show_x(_ghost_top())
 	_bar.show_session_xs(_session_spots())
@@ -1152,11 +1279,14 @@ func _outline_chosen() -> void:
 			side = MarketGrid.CELL / 2.0
 			pos += Vector2(side if q % 2 == 1 else 0.0, side if q >= 2 else 0.0)
 		r = Rect2(pos, Vector2(side, side)) if k == 0 else r.merge(Rect2(pos, Vector2(side, side)))
+	var chosen_node: Node3D = m.world.nodes.get(chosen) as Node3D if m.world != null else null
+	if chosen_node != null and is_instance_valid(chosen_node):  # (D571: under the whole thing's base, not its cells)
+		r = Footprint.object_rect(chosen_node)
 	var c: Vector2 = r.get_center()
 	var h: float = maxf(m.terrain.height(c.x, c.y), LookDev.WATER_LEVEL) + 0.12 if m.terrain != null else 0.12
 	_chosen_patch.position = Vector3(c.x, h, c.y)
-	_chosen_patch.scale = Vector3(r.size.x + 0.3, 1.0, r.size.y + 0.3)
-	(_chosen_patch.material_override as StandardMaterial3D).albedo_color = Footprint.OK
+	_chosen_patch.scale = Vector3(maxf(r.size.x, 0.4) + 0.2, 1.0, maxf(r.size.y, 0.4) + 0.2)
+	Footprint.tint(_chosen_patch, Footprint.OK)
 	_chosen_patch.visible = true
 
 
@@ -1320,11 +1450,13 @@ func _patch(r: Rect2, ok: bool) -> void:
 	if _ghost_cells == null or not _ghost_cells.mesh is PlaneMesh:
 		return
 	var m: MarketBase = market()
+	if _ghost != null and is_instance_valid(_ghost):  # (D571: under the whole thing's base, not its cells)
+		r = Footprint.object_rect(_ghost)
 	var c: Vector2 = r.get_center()
 	var h: float = maxf(m.terrain.height(c.x, c.y), LookDev.WATER_LEVEL) + 0.12 if m.terrain != null else 0.12
 	_ghost_cells.position = Vector3(c.x, h, c.y)
-	_ghost_cells.scale = Vector3(r.size.x + 0.3, 1.0, r.size.y + 0.3)
-	(_ghost_cells.material_override as StandardMaterial3D).albedo_color = Footprint.OK if ok else Footprint.BAD
+	_ghost_cells.scale = Vector3(maxf(r.size.x, 0.4) + 0.2, 1.0, maxf(r.size.y, 0.4) + 0.2)
+	Footprint.tint(_ghost_cells, Footprint.OK if ok else Footprint.BAD)
 
 
 static func _hquad(mesh: ImmediateMesh, m: MarketBase, hc: Vector2i, col: Color, inset: float) -> void:
@@ -1400,6 +1532,9 @@ func _try_place(from_click: bool) -> void:
 		"blueprint": not own, "owned_only": own, "cart": not own, "q": q, "confirmed": true})  # (polish-04: one's own, or the cart's: nothing paid now, no card)
 	if r.accepted:
 		await _keep_fine(String(r.data.uid))
+		if _new_size != 1.0:  # (D572: placed at the size chosen in hand)
+			await play.ask(&"set_piece_look", {"uid": String(r.data.uid), "size": _new_size})
+			market().world.sync()
 		if not own:
 			session.take(key, 0)
 			_cart_uids.append(String(r.data.uid))
@@ -1682,6 +1817,7 @@ func _cancel() -> void:
 	selected = null
 	_painting = false
 	_clear_ghost()
+	_update_keys_hint()
 	if _chip != null:
 		_chip.visible = false
 	if _bar != null:
@@ -1696,14 +1832,19 @@ func _turn(fine_step: bool = false) -> void:
 	# D435 (the owner 13 Dec: "stalls, houses, restaurants, buildings, bridges, everything turn 360°, not just four
 	# ways"): every piece but the ground (paths, roads: their tiles must meet) turns the same way; its cells follow its
 	# quarter, the model the full angle.
+	# D572 (the owner: "R to turn, Shift+R to turn back"): Shift turns the other way (it was a 1° step)
+	var back: bool = fine_step
 	if _ghost_data != null and not _ghost_data.ground:
-		fine += 1.0 if fine_step else 15.0
+		fine += -15.0 if back else 15.0
 		if fine >= 89.9:
 			fine = 0.0
 			turn = (turn + 1) % 4
+		elif fine < -0.1:
+			fine = 75.0
+			turn = (turn + 3) % 4
 		return
 	fine = 0.0
-	turn = (turn + 1) % 4
+	turn = (turn + 3) % 4 if back else (turn + 1) % 4
 
 
 func _toggle_blueprint() -> void:

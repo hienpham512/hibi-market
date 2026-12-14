@@ -1344,11 +1344,11 @@ msgstr "クリックで貼り付け・Escでやめる"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "クリックで置きます。提灯は夜に灯り、妖怪を呼びます。"
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "クリックで置く · Rで回転（Shift：1°）· ×かEscでやめる"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "クリックで置く · R 回す、Shift+R 戻す · + − 大きさ · X しまう · Delete 売る · Esc やめる"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "クリックでここに置く · Rで回転 · ×かEscでやめる"
@@ -1751,6 +1751,9 @@ msgstr "完了！"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "ドラッグで動かす · R 回す、Shift+R 戻す · + − 大きさ · X しまう · Delete 売る"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイールでズーム"

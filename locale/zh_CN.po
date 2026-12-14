@@ -1344,11 +1344,11 @@ msgstr "点击粘贴 · Esc 取消"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "点击放置；灯笼在夜里发光，会引来妖怪。"
 
-msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
-msgstr "点击摆放 · R 旋转（Shift：1°）· × 或 Esc 停止摆放"
-
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
+
+msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
+msgstr "点击放置 · R 旋转，Shift+R 反转 · + − 大小 · X 收回 · Delete 出售 · Esc 停止"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "点击放在这里 · R 旋转 · × 或 Esc 停止摆放"
@@ -1751,6 +1751,9 @@ msgstr "完成！"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
+
+msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
+msgstr "拖动移动 · R 旋转，Shift+R 反转 · + − 大小 · X 收回 · Delete 出售"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
