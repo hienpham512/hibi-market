@@ -6990,3 +6990,9 @@ the upper floor, its balcony and the pent roof taken away, everything above lowe
 on the open ground floor; sign parts in that band (the noodle shop's giant bowl) kept and lowered with it. The open
 shops' lv4 (vegetable, sweets, tea) keep their design (their ground floor is the open front already; the pass broke
 their roofs). Previews before/after checked.
+
+## D566 — The fit to the footprint survives the upgrade's spring-up (14 Dec 2026)
+The owner: "after an upgrade the size is still too big". D564's fit was set, then UpgradeEffect (the building springing
+up) ended at scale 1, undoing it; the dev account's shops looked right only because they were upgraded before the
+market was built. UpgradeEffect keeps the building's own scale and springs relative to it. Probe
+tools/smoke/upgrade_size_probe.gd: a vegetable stall raised live from lv1 to lv4: 4.00 m on its 4 m footprint.

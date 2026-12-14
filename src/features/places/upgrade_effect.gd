@@ -77,7 +77,13 @@ func _ready() -> void:
 	add_child(sparkles)
 	sparkles.emitting = true
 	if building != null:
-		building.scale = Vector3(0.82, 0.6, 0.82)
+		_base = building.scale  # (D566: its fitted size: the spring settles there, not at 1)
+		building.scale = Vector3(0.82, 0.6, 0.82) * _base
+
+
+## D566 (the owner: "after an upgrade the size is still too big"): the building's scale before the effect (D564's fit
+## to its footprint); the effect used to end at 1, undoing the fit.
+var _base: Vector3 = Vector3.ONE
 
 
 func _process(delta: float) -> void:
@@ -85,7 +91,7 @@ func _process(delta: float) -> void:
 	var t: float = _time / SECONDS
 	if t >= 1.0:
 		if building != null and is_instance_valid(building):
-			building.scale = Vector3.ONE
+			building.scale = _base
 		queue_free()
 		return
 	var swell: float = sin(minf(t * 2.2, 1.0) * PI * 0.5) * (1.0 - smoothstep(0.55, 1.0, t))
@@ -97,7 +103,7 @@ func _process(delta: float) -> void:
 	if building != null and is_instance_valid(building):  # (springs up: grows past its size and settles)
 		var s: float = minf(t / 0.35, 1.0)
 		var spring: float = 1.0 + 0.08 * sin(s * PI) * (1.0 - s * 0.3)
-		building.scale = Vector3(lerpf(0.82, 1.0, s), lerpf(0.6, 1.0, ease(s, 0.4)), lerpf(0.82, 1.0, s)) * spring if s < 1.0 else Vector3.ONE
+		building.scale = (Vector3(lerpf(0.82, 1.0, s), lerpf(0.6, 1.0, ease(s, 0.4)), lerpf(0.82, 1.0, s)) * spring if s < 1.0 else Vector3.ONE) * _base
 
 
 func _glow(is_ring: bool) -> ShaderMaterial:
