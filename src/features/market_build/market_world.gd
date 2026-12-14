@@ -194,6 +194,11 @@ func _spawn(p: Dictionary) -> void:
 		if d.bridge:
 			await market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
+	if not bp and (d.category == BuildPieceData.Category.SERVICE or d.id in [&"ruin_temple", &"inari_shrine"]):
+		# (D675: the pharmacy, the guard post, the land office, the temple…: their name and picture over them)
+		var banner := NameBanner.make(d.display_name, Icons.best(d.icon) if not d.icon.is_empty() else null)
+		model.add_child(banner)
+		banner.fit_over.call_deferred(model)
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE or d.id == &"ruin_temple"):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
 		if d.id == &"land_office":

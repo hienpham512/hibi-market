@@ -6,7 +6,7 @@ extends Node3D
 ## (translated by the Label3D itself, so it follows the language), a thin gold edge. At night it glows: a warm halo
 ## behind it, the name in lantern gold.
 
-const PIXEL: float = 0.0042
+const PIXEL: float = 0.0105
 const FONT_SIZE: int = 44
 const PLATE := Color(0.10, 0.06, 0.05, 0.9)
 const GOLD := Color(1.0, 0.82, 0.44)
@@ -16,13 +16,26 @@ var _label: Label3D
 var _halo: Sprite3D
 var _plate: Sprite3D
 var _check: float = 0.0
+var _title: String = ""
+var _icon: Texture2D
 
 
 static func make(title: String, icon: Texture2D) -> NameBanner:
 	var b := NameBanner.new()
 	b.name = "NameBanner"
+	b._title = title
+	b._icon = icon
 	b._build(title, icon)
 	return b
+
+
+## The language changed: the plate made again to its name's new width.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _label != null:
+		for c: Node in get_children():
+			c.queue_free()
+		_label = null
+		_build(_title, _icon)
 
 
 func _build(title: String, icon: Texture2D) -> void:

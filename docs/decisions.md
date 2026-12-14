@@ -7788,3 +7788,13 @@ The full run after the evening's work (the owner stopped playing): 434 passed, 1
 - Tests that described behaviour changed on purpose: the fishermen (D656: Old Tetsu's own test now: hire, basket,
   collect, level 2 to the storehouse, night fishing's price), catches by rarity (D662), ready notices (D629), trees
   anywhere on the player's land (D630).
+
+## D675 — A name banner over every building, glowing at night (14 Dec 2026)
+The owner: "all stalls, stores, restaurants, attractions and factories need a banner with their short name and the icon
+on top, glowing at night, so the player knows what the building is; even the pharmacy, the land office…; translated".
+NameBanner: a lacquer plate with a thin gold edge floating over the building (above its roof and emblem), facing the
+camera: the picture (a shop's goods, a farm building's own icon) and its short name, translated by the Label3D (rebuilt
+to the new width when the language changes). At night a warm halo behind it and the name in lantern gold. On every market
+place but homes (stalls, stores, restaurants, attractions), every built farm building (factories, pens; not a
+construction site), and the services (pharmacy, guard post, land office, the temple, the Inari shrine). Seen in captures
+(docs/screenshots/banners); all 445 tests pass.

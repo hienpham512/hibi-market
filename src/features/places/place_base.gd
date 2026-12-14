@@ -411,6 +411,26 @@ static func _fit_to_footprint(model: Node3D, d: BuildPieceData, level: int) -> v
 	model.position -= model.basis * mid  # (its middle onto the footprint's middle: the basis turns and scales it)
 
 
+## D675: the banner a building wears: a market place (not a home) by its kind's name and its goods' picture, a farm
+## building by its own name and picture; null for none.
+func _banner_for(slot: BuildingSlot) -> NameBanner:
+	var t: TownBuildingData = slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
+	if t != null:
+		if t.kind == TownBuildingData.Kind.HOME:
+			return null
+		var pic: Texture2D = Icons.get_icon(BuildingEmblem._family_item(game, String(t.sells))) if t.kind == TownBuildingData.Kind.SHOP else null
+		if pic == null and not t.icon.is_empty():
+			pic = Icons.best(t.icon)
+		return NameBanner.make(t.display_name, pic)
+	if self is FarmBase and not slot.has_meta(&"site"):
+		var base: String = MarketRules.base_of(String(slot.id))
+		var title: String = String(GamePlay.FARM_NAMES.get(base, slot.display_name))
+		if title.is_empty():
+			return null
+		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))))
+	return null
+
+
 func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var model: Node3D = null
 	var glows: Array[Vector3] = await _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
@@ -446,6 +466,11 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 			yard.queue_free()
 		for edge: Node in model.find_children("EdgeStone*", "", true, false):
 			edge.queue_free()
+	if model != null and game != null:  # (D675: its name and picture on a banner over it, glowing at night)
+		var banner: NameBanner = _banner_for(slot)
+		if banner != null:
+			model.add_child(banner)
+			banner.fit_over.call_deferred(model)
 	if model != null and not (self is FarmBase):  # (its own iconic sign over the roof: D88; the market's only, D209)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
