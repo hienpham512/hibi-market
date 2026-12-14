@@ -481,6 +481,20 @@ func _ready() -> void:
 	book_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	book_b.pressed.connect(func() -> void: chapters_book_pressed.emit())
 	head.add_child(book_b)
+	# D682 (the owner, the orders of the day's card: "this should be foldable"): a fold button: the list hides, the
+	# title (the chapter, or the day's time left) stays
+	var fold_b: Button = UiStyle.button("-", 12)  # (plain signs: every font has them)
+	fold_b.name = "Fold"
+	fold_b.tooltip_text = tr("Fold or unfold the list")
+	fold_b.custom_minimum_size = Vector2(26, 26)
+	fold_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	fold_b.mouse_filter = Control.MOUSE_FILTER_STOP
+	fold_b.pressed.connect(func() -> void:
+		_goals_folded = not _goals_folded
+		fold_b.text = "+" if _goals_folded else "-"
+		_goals.visible = not _goals_folded
+		_goals_card.reset_size())
+	head.add_child(fold_b)
 	_goals = VBoxContainer.new()
 	_goals.add_theme_constant_override(&"separation", 6)
 	col.add_child(_goals)

@@ -309,8 +309,14 @@ msgstr "（お金が足りません）"
 msgid "(not enough kokorozuke)"
 msgstr "（心付が足りません）"
 
+msgid "+%d %s seeds"
+msgstr "+%d %sの種"
+
 msgid ", "
 msgstr "、"
+
+msgid "-"
+msgstr "-"
 
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……川は舟を覚えている。水辺を開けば、魚が網に来る。"
@@ -2492,6 +2498,9 @@ msgstr "花"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
+
+msgid "Fold or unfold the list"
+msgstr "一覧をたたむ・ひらく"
 
 msgid "Folding fan"
 msgstr "扇子"
@@ -5411,6 +5420,9 @@ msgstr "%sに返しました：それぞれ♥+1"
 
 msgid "Reward pack"
 msgstr "ご褒美の包み"
+
+msgid "Reward: %s"
+msgstr "ごほうび：%s"
 
 msgid "Rhinoceros beetle"
 msgstr "カブトムシ"

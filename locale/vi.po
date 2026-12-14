@@ -309,8 +309,14 @@ msgstr "(không đủ tiền)"
 msgid "(not enough kokorozuke)"
 msgstr "(không đủ kokorozuke)"
 
+msgid "+%d %s seeds"
+msgstr "+%d hạt %s"
+
 msgid ", "
 msgstr ", "
+
+msgid "-"
+msgstr "-"
 
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…Dòng sông còn nhớ những con thuyền. Mở vùng nước ra, cá sẽ vào lưới của bạn."
@@ -2492,6 +2498,9 @@ msgstr "Hoa"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Sáng sương mù, bầu không khí tuyệt nhất"
+
+msgid "Fold or unfold the list"
+msgstr "Thu gọn hoặc mở danh sách"
 
 msgid "Folding fan"
 msgstr "Quạt xếp"
@@ -5411,6 +5420,9 @@ msgstr "Đã trả cho %s: mỗi người ♥ +1"
 
 msgid "Reward pack"
 msgstr "Gói phần thưởng"
+
+msgid "Reward: %s"
+msgstr "Phần thưởng: %s"
 
 msgid "Rhinoceros beetle"
 msgstr "Bọ hung tê giác"

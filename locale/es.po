@@ -309,8 +309,14 @@ msgstr "(no hay monedas suficientes)"
 msgid "(not enough kokorozuke)"
 msgstr "(no tienes suficiente kokorozuke)"
 
+msgid "+%d %s seeds"
+msgstr "+%d semillas de %s"
+
 msgid ", "
 msgstr ", "
+
+msgid "-"
+msgstr "-"
 
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…El río recuerda los barcos. Abre el agua y los peces vendrán a tus redes."
@@ -2492,6 +2498,9 @@ msgstr "Flores"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Mañanas de niebla, ambiente máximo"
+
+msgid "Fold or unfold the list"
+msgstr "Plegar o desplegar la lista"
 
 msgid "Folding fan"
 msgstr "Abanico"
@@ -5411,6 +5420,9 @@ msgstr "Devuelto a %s: ♥ +1 cada uno"
 
 msgid "Reward pack"
 msgstr "Paquete de recompensas"
+
+msgid "Reward: %s"
+msgstr "Recompensa: %s"
 
 msgid "Rhinoceros beetle"
 msgstr "Escarabajo rinoceronte"

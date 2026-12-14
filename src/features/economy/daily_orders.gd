@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim"]:
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -106,6 +106,7 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 			kinds["_growth"] = int(kinds.get("_growth", 0)) + 1
 		kinds[k] = int(kinds.get(k, 0)) + 1
 		t["from"] = measure(game, String(t.measure), String(t.item)) if t.has("measure") else int(game.lifetime.get(String(t.key), 0))
+		t["reward"] = _task_reward(rng)  # (D683: each challenge its own reward, anything)
 		t.erase("first")
 		tasks.append(t)
 		if tasks.size() >= TASKS_A_DAY:
@@ -210,6 +211,66 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 	out.append({"kind": "decorate", "key": "place_decor", "item": "", "target": rng.randi_range(3, 6), "first": 2 if rng.randf() < 0.5 else 0})
 	if int(game.lifetime.get("furniture", 0)) > 0 or lv >= 6:
 		out.append({"kind": "furnish", "key": "furniture", "item": "", "target": rng.randi_range(2, 4)})
+
+
+# --- D683 (the owner: "a reward for each too, not just coins: it can be anything") ----------------------------------
+
+## A challenge's own reward: kokorozuke, materials, seeds, a farm item (fertilizer, a fish trap), a land deed (rare) or a
+## decoration; {kind, id, n}.
+func _task_reward(rng: RandomNumberGenerator) -> Dictionary:
+	var lv: int = maxi(game.level, 1)
+	var roll: float = rng.randf()
+	if roll < 0.2:
+		return {"kind": "kokoro", "id": "kokorozuke", "n": rng.randi_range(5, 12)}
+	if roll < 0.45:
+		var mats: Array = game.items.values().filter(func(i: ItemData) -> bool: return i.kind == ItemData.Kind.MATERIAL and i.unlock_level <= lv and i.id != &"land_deed")
+		if not mats.is_empty():
+			var m: ItemData = mats[rng.randi() % mats.size()]
+			return {"kind": "item", "id": String(m.id), "n": rng.randi_range(3, 8)}
+	if roll < 0.65:
+		var crops: Array = game.items.values().filter(func(i: ItemData) -> bool: return i.kind == ItemData.Kind.CROP and i.unlock_level <= lv and not i.rare)
+		if not crops.is_empty():
+			var c: ItemData = crops[rng.randi() % crops.size()]
+			return {"kind": "seeds", "id": String(c.id), "n": rng.randi_range(5, 10)}
+	if roll < 0.8:
+		var fi: Array = ["fertilizer", "fish_trap"].filter(func(id: String) -> bool: return game.farm_item_types.has(StringName(id)))
+		if not fi.is_empty():
+			return {"kind": "farm_item", "id": String(fi[rng.randi() % fi.size()]), "n": rng.randi_range(1, 3)}
+	if roll < 0.86:
+		return {"kind": "item", "id": "land_deed", "n": 1}
+	var catalog := load("res://data/catalog/catalog.tres") as DecorCatalog
+	if catalog != null:
+		var cheap: Array = catalog.entries.filter(func(e: Dictionary) -> bool:
+			return String(e.kind) == "decor" and int(e.get("unlock", 1)) <= lv and int(e.cost) <= 90)
+		if not cheap.is_empty():
+			return {"kind": "decor", "id": String((cheap[rng.randi() % cheap.size()] as Dictionary).model), "n": 1}
+	return {"kind": "kokoro", "id": "kokorozuke", "n": 8}
+
+
+func _daily_task_claim(r: BackendRequest) -> BackendResult:
+	var i: int = int(r.payload.get("index", -1))
+	var tasks: Array = game.day_orders.get("tasks", [])
+	if i < 0 or i >= tasks.size():
+		return BackendResult.refuse("", &"bad_request")
+	var t: Dictionary = tasks[i]
+	if bool(t.get("claimed", false)) or progress(game, t) < int(t.target) or not t.has("reward"):
+		return BackendResult.refuse("", &"not_ready")
+	var rw: Dictionary = t.reward
+	var n: int = int(rw.n)
+	match String(rw.kind):
+		"kokoro":
+			game.fox += n
+		"item":
+			game.add_item(StringName(String(rw.id)), n)
+		"seeds":
+			game.seeds[String(rw.id)] = int(game.seeds.get(String(rw.id), 0)) + n
+		"farm_item":
+			game.farm_items[String(rw.id)] = int(game.farm_items.get(String(rw.id), 0)) + n
+		"decor":
+			game.decor_owned[String(rw.id)] = int(game.decor_owned.get(String(rw.id), 0)) + n
+	t["claimed"] = true
+	game.notify()
+	return BackendResult.accept("", {"reward": rw})
 
 
 # --- finished in time, and the pack --------------------------------------------------------------------------------------

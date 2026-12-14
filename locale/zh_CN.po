@@ -309,8 +309,14 @@ msgstr "（钱不够）"
 msgid "(not enough kokorozuke)"
 msgstr "（心付不足）"
 
+msgid "+%d %s seeds"
+msgstr "+%d %s种子"
+
 msgid ", "
 msgstr "、"
+
+msgid "-"
+msgstr "-"
 
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……河还记得那些船。开放水域，鱼就会进网。"
@@ -2492,6 +2498,9 @@ msgstr "花卉"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "雾晨，最佳氛围"
+
+msgid "Fold or unfold the list"
+msgstr "折叠或展开列表"
 
 msgid "Folding fan"
 msgstr "折扇"
@@ -5411,6 +5420,9 @@ msgstr "已还给%s：每人♥ +1"
 
 msgid "Reward pack"
 msgstr "奖励包"
+
+msgid "Reward: %s"
+msgstr "奖励：%s"
 
 msgid "Rhinoceros beetle"
 msgstr "独角仙"

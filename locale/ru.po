@@ -309,8 +309,14 @@ msgstr "(не хватает монет)"
 msgid "(not enough kokorozuke)"
 msgstr "(не хватает кокородзукэ)"
 
+msgid "+%d %s seeds"
+msgstr "+%d семян: %s"
+
 msgid ", "
 msgstr ", "
+
+msgid "-"
+msgstr "-"
 
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…Река помнит лодки. Откройте воду, и рыба пойдёт в ваши сети."
@@ -2492,6 +2498,9 @@ msgstr "Цветы"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
+
+msgid "Fold or unfold the list"
+msgstr "Свернуть или развернуть список"
 
 msgid "Folding fan"
 msgstr "Веер"
@@ -5411,6 +5420,9 @@ msgstr "Возвращено: %s — ♥ +1 каждому"
 
 msgid "Reward pack"
 msgstr "Набор наград"
+
+msgid "Reward: %s"
+msgstr "Награда: %s"
 
 msgid "Rhinoceros beetle"
 msgstr "Жук-носорог"

@@ -7844,3 +7844,17 @@ katakana; the voice script regenerated). The orders of the day: selling at one k
 each place of that kind the town has (a street of five vegetable stalls: five times one stall's); selling anything asks
 (40 + 6 a level) for each two places the town has. So the targets grow with the town, as the owner's "sell 1000
 vegetables" example implied, without asking a small town for the impossible. All 445 tests pass.
+
+## D682 — The chapter / day-orders card folds (14 Dec 2026)
+The owner (the orders of the day's card): "this should be foldable". A "-" / "+" button beside the "?" and the book
+folds the list away, the title (the chapter, or the day's time left) staying. (Plain signs: the ▾ arrow wasn't in every
+font.)
+
+## D683 — Each of the day's challenges has its own reward (14 Dec 2026)
+The owner: "a reward for each too, not just coins: it can be anything". Each challenge is given a reward when the list
+is made, shown after its words ("· +6 Wood"): kokorozuke, materials, seeds, a farm item (fertilizer, a fish trap), now
+and then a land deed, or a decoration. Done, its row shows Claim (daily_task_claim); claimed, a tick. The whole list
+done still opens the pack.
+
+## D684 — The hearts-full gift notice shows who gave it (14 Dec 2026)
+The owner: "this notification should show the avatar too". Their face first, then the gift's picture (as D598's).

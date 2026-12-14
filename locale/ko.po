@@ -309,8 +309,14 @@ msgstr "(돈이 부족해요)"
 msgid "(not enough kokorozuke)"
 msgstr "(마음 팁이 부족해요)"
 
+msgid "+%d %s seeds"
+msgstr "+%d %s 씨앗"
+
 msgid ", "
 msgstr ", "
+
+msgid "-"
+msgstr "-"
 
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……강은 배를 기억해. 물가를 열면 물고기가 그물로 올 거야."
@@ -2492,6 +2498,9 @@ msgstr "꽃"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
+
+msgid "Fold or unfold the list"
+msgstr "목록 접기·펼치기"
 
 msgid "Folding fan"
 msgstr "접부채"
@@ -5411,6 +5420,9 @@ msgstr "%s에게 돌려줬어요: 각각 ♥ +1"
 
 msgid "Reward pack"
 msgstr "보상 꾸러미"
+
+msgid "Reward: %s"
+msgstr "보상: %s"
 
 msgid "Rhinoceros beetle"
 msgstr "장수풍뎅이"

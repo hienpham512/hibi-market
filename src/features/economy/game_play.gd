@@ -5666,7 +5666,8 @@ func _heart_gift_told(who: String, gift: Dictionary) -> void:
 			if not id.is_empty() and Icons.get_icon(id) != null:
 				art = id
 				break
-	notify("heart_gift", text, null, "", art if not art.is_empty() else "portrait:" + who)
+	# (D684, the owner: "this notification should show the avatar too": their face, then their gift, as D598's are)
+	notify("heart_gift", text, null, "", "portrait:" + who, art)
 	_sound(&"chime")
 
 
@@ -9928,8 +9929,9 @@ func _show_day_orders() -> void:
 			_day_asking = false
 		d = game.day_orders
 	var rows: Array = []
-	for t: Variant in d.get("tasks", []):
-		var task: Dictionary = t
+	var tasks_now: Array = d.get("tasks", [])
+	for ti: int in tasks_now.size():
+		var task: Dictionary = tasks_now[ti]
 		var have: int = DailyOrders.progress(game, task)
 		var pic: String = String(task.item) if not String(task.item).is_empty() and Icons.get_icon(String(task.item)) != null \
 			else String(DAY_ICONS.get(String(task.kind), "goals"))
@@ -9938,7 +9940,12 @@ func _show_day_orders() -> void:
 		elif String(task.kind) == "build_town":
 			var tt: TownBuildingData = game.town_types.get(StringName(String(task.item))) as TownBuildingData
 			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
-		rows.append({"icon": pic, "text": day_task_text(task), "have": have, "target": int(task.target), "done": have >= int(task.target)})
+		var row: Dictionary = {"icon": pic, "text": day_task_text(task) + _reward_text(task), "have": have, "target": int(task.target),
+			"done": have >= int(task.target)}
+		if have >= int(task.target) and task.has("reward") and not bool(task.get("claimed", false)):
+			var at: int = ti
+			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
+		rows.append(row)
 	var all: bool = DailyOrders.all_done(game)
 	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
 		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
@@ -9956,6 +9963,40 @@ func _show_day_orders() -> void:
 		return
 	_day_sig = sig
 	hud.show_goals(rows, title)
+
+
+## D683: what a challenge gives, after its words ("  ·  +6 Wood"); claimed: a tick.
+func _reward_text(t: Dictionary) -> String:
+	if not t.has("reward"):
+		return ""
+	if bool(t.get("claimed", false)):
+		return "  ✓"
+	return "  ·  " + _reward_words(t.reward)
+
+
+func _reward_words(rw: Dictionary) -> String:
+	var n: int = int(rw.n)
+	match String(rw.kind):
+		"kokoro":
+			return Money.t("+%d心付") % n
+		"seeds":
+			return tr("+%d %s seeds") % [n, _thing_name(String(rw.id))]
+		"decor":
+			return "+" + tr(String(_entry_for_key(String(rw.id)).get("name", "Decoration")))
+	return "+%d %s" % [n, _thing_name(String(rw.id))]
+
+
+func _claim_day_task(i: int) -> void:
+	var r: BackendResult = await ask(&"daily_task_claim", {"index": i})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	hud.toast(tr("Reward: %s") % _reward_words(r.data.reward))
+	var rw: Dictionary = r.data.reward
+	var icon: String = "kokorozuke" if String(rw.kind) == "kokoro" else ("seed_bag" if String(rw.kind) == "seeds" else _thing_icon(String(rw.id)))
+	hud.fly(icon, get_viewport().get_visible_rect().size * 0.3, "storehouse" if String(rw.kind) != "kokoro" else "kitsunebi", mini(4, int(rw.n)))
+	_day_sig = ""
+	_show_goals()
 
 
 func day_task_text(t: Dictionary) -> String:
