@@ -7807,3 +7807,18 @@ jointed tapering legs, stalked eyes, red above to cream below); the three turtle
 in rings with darker seams, a scaly head, jointed legs with claws or flippers, the soft-shell's smooth leathery dome and
 snorkel snout); the koban (a hammered gold oval with a raised rim, fine grooves and two stamped seals). The prawns,
 squid, frog, eel and glass float were redone in D674.
+
+## D678 — Every creature and junk catch rebuilt from real shapes (14 Dec 2026)
+The owner (the prawns, frog, turtles, salamander, snails, shells): "not enough detail; all of them, not just these:
+compare with the real ones and redraw them all, as real as possible, don't worry about the cost". New tools in
+item_icons_real.py: `tube` (a smooth body lofted along its own path with a width and height profile and a surface
+shape: segments, folds, ridges, scutes), `spiral_shell` (a gastropod's shell growing as it winds, whorls resting on each
+other), `valve` (a bivalve half with its umbo and growth rings), `_limb` (jointed, tapering, darker knuckles). Rebuilt:
+the prawns (carapace, saw-edged rostrum, stalked eyes, six abdominal plates, fan tail, jointed legs, swimmerets, whips),
+the tree frog (sloping body, gold eyes, stripe, eardrum, folded legs, toe pads), the giant salamander (flat head, skin
+folds, paddle tail), the pond snail and turban shell (true spirals, the turban's shoulder spines), the pearl mussel and the
+pearl, the abalone (ear-shaped, respiratory holes, nacre rim), the urchin (260 spines), the moss ball (tufted surface),
+the squid (mantle, fins, eyes, arms with suckers, clubbed tentacles), the turtles (domed carapace with sunk seams,
+plastron, scaly neck and legs or flippers, claws), and the junk: a braided straw sandal, silver driftwood, the torn wagasa,
+the worn geta, the caved-in chochin, the kombu tangle, the netted glass float, the grapnel anchor with rust and barnacles,
+the treasure chest. (A face-winding mistake in the first try showed their insides; fixed before these renders.)
