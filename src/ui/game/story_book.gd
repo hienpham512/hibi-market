@@ -237,9 +237,13 @@ func _fill_chapter(c: Array) -> void:
 			f.modulate = Color.WHITE if opened else Color(1, 1, 1, 0.35)
 			faces.add_child(f)
 		col.add_child(faces)
-	for id: Variant in ((c[6] as PackedStringArray) if c.size() > 6 else PackedStringArray(likes)).slice(0, 4):
+	var shown: Array = []  # (D609, the owner: "no outline icons in anyone's story book": full pictures only)
+	for id: Variant in ((c[6] as PackedStringArray) if c.size() > 6 else PackedStringArray(likes)):
+		if Icons.get_icon(String(id)) != null and not Icons.is_line(String(id)) and shown.size() < 4:
+			shown.append(String(id))
+	for id: Variant in shown:
 		var p := TextureRect.new()
-		p.texture = Icons.best(String(id))
+		p.texture = Icons.get_icon(String(id))
 		p.custom_minimum_size = Vector2(54, 54)
 		p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		p.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

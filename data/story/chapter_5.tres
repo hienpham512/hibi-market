@@ -9,4 +9,4 @@ title = "Lanterns at dusk"
 intro = PackedStringArray("x01_kuroda|In the old days, when the lanterns were lit, the spirits came to market at night.", "x01_kuroda|Light the town with lanterns, and stay open after dusk.", "x06_ferryman|...")
 outro = PackedStringArray("x06_ferryman|(The lantern ferryman bows without a word. The spirits have come home.)")
 people = PackedStringArray("x01_kuroda", "x06_ferryman")
-pictures = PackedStringArray("lantern", "decor_andon", "moon", "kokorozuke")
+pictures = PackedStringArray("catalog_andon", "catalog_lantern_string_a", "catalog_toro")

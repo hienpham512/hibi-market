@@ -9,4 +9,4 @@ title = "The farm grows"
 intro = PackedStringArray("f05_tama|Tama from the farm store! The market eats everything your fields give. Time to grow the farm.", "f05_tama|Animals give every day, and more plots mean more crops. Hands to help would not hurt either.", "f01_hiro|I can't till all of it alone! Hire a few of us for the day.")
 outro = PackedStringArray("f05_tama|Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud.")
 people = PackedStringArray("f05_tama", "f01_hiro", "f02_ume")
-pictures = PackedStringArray("farm_chicken_coop", "egg", "daikon", "sapling")
+pictures = PackedStringArray("egg", "milk", "daikon", "persimmon")

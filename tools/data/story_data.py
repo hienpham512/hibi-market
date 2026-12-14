@@ -93,7 +93,7 @@ CHAPTERS = [
         ("ch8_helpers", "Hire 2 farm helpers for the day", "helpers_day", 2, 200, 6, 25, True),
         ("ch8_harvest", "Harvest 30 times", "harvest", 30, 250, 8, 30, False),
     ], ["f05_tama|Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."],
-        ["f05_tama", "f01_hiro", "f02_ume"], ["farm_chicken_coop", "egg", "daikon", "sapling"]),
+        ["f05_tama", "f01_hiro", "f02_ume"], ["egg", "milk", "daikon", "persimmon"]),
     ("Lanterns all night", [
         "x01_kuroda|The spirits have heard of you. They come after dusk, and the town must not sleep.",
         "x01_kuroda|The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls.",
@@ -103,7 +103,7 @@ CHAPTERS = [
         ("ch9_spirits", "Sell 40 goods to spirits at night", "sell_night", 40, 300, 15, 35, False),
         ("ch9_level", "Reach town level 6", "level", 6, 300, 10, 0, True),
     ], ["x06_ferryman|(The ferryman's lantern dips once, a bow. The night market is alive.)"],
-        ["x01_kuroda", "x06_ferryman"], ["decor_andon", "lantern", "moon", "kokorozuke"]),
+        ["x01_kuroda", "x06_ferryman"], ["catalog_andon", "catalog_lantern_string_a", "dango", "mochi"]),
     ("Down to the river", [
         "x06_ferryman|...The river remembers the boats. Open the water, and the fish will come to your nets.",
         "x02_funaki|Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank.",
@@ -113,7 +113,7 @@ CHAPTERS = [
         ("ch10_fish", "Catch 10 fish", "fish", 10, 300, 10, 35, False),
         ("ch10_bridge", "Build a bridge", "bridges", 1, 300, 10, 35, True),
     ], ["x02_funaki|Boats on the river again, and a bridge to cross it. Now the town can grow past the water."],
-        ["x06_ferryman", "x02_funaki"], ["ayu", "fish_trap", "bridge", "ship"]),
+        ["x06_ferryman", "x02_funaki"], ["ayu", "smoked_ayu", "catalog_arched_bridge", "catalog_lantern_boat_stall"]),
     ("A bigger town", [
         "x03_kinzo|Kinzo again! Every port asks about your market. Give them somewhere to sit and eat, and room to stay.",
         "x01_kuroda|Rent more land by the water, and make every building the best it can be.",
@@ -123,7 +123,7 @@ CHAPTERS = [
         ("ch11_upgrade", "Upgrade 5 times", "upgrade", 5, 400, 12, 40, False),
         ("ch11_level", "Reach town level 7", "level", 7, 400, 15, 0, True),
     ], ["x03_kinzo|Food, beds, streets full of people. The ships will be lining up to reach you."],
-        ["x03_kinzo", "x01_kuroda"], ["town_noodle_house", "land", "star", "orders"]),
+        ["x03_kinzo", "x01_kuroda"], ["town_noodle", "town_sushi", "town_dango_cafe", "udon"]),
     ("The Great Lantern Festival", [
         "x04_matsuri|Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!",
         "x01_kuroda|Make the town as beautiful as it ever was, and we will light the Great Lantern again.",
@@ -139,10 +139,11 @@ CHAPTERS = [
 
 
 # D606: what each chapter's page in the book shows (decorations and things of that chapter), when not given above.
-PICTURES = {1: ["daikon", "rice", "seed_bag", "mochi"], 2: ["shop", "town_vegetable_store", "mochi", "coin"],
-            3: ["home", "decor_andon", "person", "category_decor"], 4: ["green_tea", "town_tea_store", "coin"],
-            5: ["lantern", "decor_andon", "moon", "kokorozuke"], 6: ["ship", "egg", "orders", "star"],
-            7: ["town_inari_shrine", "sapling", "person", "star"], 12: ["lantern", "decor_andon", "star", "person"]}
+PICTURES = {1: ["daikon", "rice", "cabbage", "mochi"], 2: ["town_vegetable_store", "daikon", "mochi", "castella"],
+            3: ["catalog_andon", "catalog_planter_wood_a", "catalog_bench_wood", "catalog_stone_lantern_tall_a"],
+            4: ["green_tea", "town_tea_store", "hojicha", "matcha"], 5: ["catalog_andon", "catalog_lantern_string_a", "catalog_toro"],
+            6: ["egg", "fac_chicken_coop", "soy_sauce", "tofu"], 7: ["catalog_shrine_mini_a", "persimmon", "tree_peach_tree", "catalog_jizo_statue_a"],
+            12: ["catalog_lantern_string_a", "catalog_andon", "mochi", "dango"]}
 
 
 def q(s):

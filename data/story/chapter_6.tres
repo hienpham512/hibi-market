@@ -9,4 +9,4 @@ title = "The merchant boat"
 intro = PackedStringArray("x03_kinzo|Kinzo, trader of the seven ports! Word is this market is waking up.", "x03_kinzo|Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port.")
 outro = PackedStringArray("x03_kinzo|Fine goods, fine people. I'll be back every week!")
 people = PackedStringArray("x03_kinzo")
-pictures = PackedStringArray("ship", "egg", "orders", "star")
+pictures = PackedStringArray("egg", "fac_chicken_coop", "soy_sauce", "tofu")

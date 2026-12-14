@@ -7309,3 +7309,8 @@ The owner: "on the first level up, tell the player to fill the skill tree; add a
 level card's skill point is no longer a small item among the unlocks: at the top, "A skill point to spend!", what
 skills do, and "Open the skill tree (K)". K opens the skill tree anywhere in play (Places' keys); the first-level
 guide says so too.
+
+## D609 — No outline icons in the story books (14 Dec 2026)
+The owner (a picture of white outline icons on a book page: a house, a person, a pin): "I don't want these icons in
+anyone's story book". StoryBook shows only full pictures (Icons.get_icon, never a line icon); the chapters' pictures are
+goods, buildings and decorations that have full art (checked against assets/ui/art/items).
