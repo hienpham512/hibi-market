@@ -606,7 +606,7 @@ func celebrate(c: MarketCharacter) -> void:
 		bag.scale = Vector3.ONE * 0.1
 		c.add_child(bag)
 		bag.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(bag, ^"scale", Vector3.ONE, 0.3)
-	get_tree().create_timer(2.5).timeout.connect(func() -> void:
+	Later.after(c, 2.5).connect(func() -> void:  # (D561: the wait is the character's own)
 		if is_instance_valid(c):
 			c.set_expression(MarketCharacter.FaceExpression.NEUTRAL))
 
@@ -650,10 +650,10 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 	bob.tween_property(bowl, ^"position:y", height * 0.5, 0.4).set_trans(Tween.TRANS_SINE)
 	bob.tween_property(bowl, ^"position:y", height * 0.42, 0.4).set_trans(Tween.TRANS_SINE)
 	for k: int in 2:
-		get_tree().create_timer(seconds * (0.3 + 0.4 * k)).timeout.connect(func() -> void:
+		Later.after(c, seconds * (0.3 + 0.4 * k)).connect(func() -> void:
 			if is_instance_valid(c) and market != null:
 				market.float_text(c.position + Vector3(0, 1.8, 0), "♪", Color(1.0, 0.8, 0.6)))
-	get_tree().create_timer(seconds).timeout.connect(func() -> void:
+	Later.after(bowl, seconds).connect(func() -> void:
 		if is_instance_valid(bowl):
 			bowl.queue_free())
 
@@ -1327,7 +1327,7 @@ func _leave_soon(c: MarketCharacter) -> void:
 	_forget_offer(c)
 	market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 	walking.erase(c)
-	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:
+	Later.after(c, MarketCharacter.PRESENCE_SECONDS + 0.2).connect(func() -> void:
 		if is_instance_valid(c):
 			c.queue_free())
 

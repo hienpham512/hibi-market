@@ -967,6 +967,10 @@ func _build_decks_in(pausing: bool) -> void:
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
 		if pausing:
 			await BuildBudget.pause()
+			if not is_inside_tree() or not is_instance_valid(node):
+				if not is_inside_tree():
+					return  # (the game reloaded meanwhile: this place is gone)
+				continue  # (that part was freed while waiting)
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
 			continue

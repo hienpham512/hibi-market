@@ -48,7 +48,7 @@ func _ready() -> void:
 	UiStyle.night = true  # (the game's interface: the lantern-night look, D74)
 	UiStyle.apply_night_theme()  # (polish-01 item 32: plain buttons, dropdowns, tooltips and fields in it too)
 	GraphicsQuality.apply(get_viewport())  # (D195: the 3D drawn smaller and upscaled, Settings > Graphics)
-	get_viewport().size_changed.connect(func() -> void: GraphicsQuality.apply_scale(get_viewport()))  # (D399: its budget)
+	get_viewport().size_changed.connect(_on_size_changed)  # (D399: its budget; D561 a method: dropped when this is freed)
 	TextureBudget.enabled = true  # (D215: characters' pictures at the graphics level's size)
 	game = GameState.new()
 	game.name = "GameState"
@@ -530,3 +530,9 @@ func _exit_tree() -> void:
 	for place: Node in places.values():  # (the hidden place is not in the tree: free it too)
 		if is_instance_valid(place) and not place.is_inside_tree():
 			place.free()
+
+
+## D399: the window's size changed: the render scale's budget again. (D561: a method, not a lambda holding this node:
+## the window outlives a reload, and the old Places' lambda raised "Lambda capture was freed".)
+func _on_size_changed() -> void:
+	GraphicsQuality.apply_scale(get_viewport())

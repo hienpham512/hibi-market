@@ -273,7 +273,7 @@ func _leave(c: MarketCharacter) -> void:
 		market.visitors._benches_taken.erase(folk[c].bench)
 	market.present_ids.erase(folk[c].id)
 	folk.erase(c)
-	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:
+	Later.after(c, MarketCharacter.PRESENCE_SECONDS + 0.2).connect(func() -> void:  # (D561: the wait is the character's own)
 		if is_instance_valid(c):
 			c.queue_free())
 

@@ -6952,3 +6952,12 @@ Found on the way, for every player: (1) DetailCull.watch held the place in a lam
 reload (New game, the dev account) every new node raised "Lambda capture was freed"; it holds a WeakRef now and lets go
 of itself. (2) story_seen came back from JSON as 1.0, so story_seen.has(1) missed it and a chapter's opening scene
 played again after every load; loaded as whole numbers now.
+
+## D561 — No more "Lambda capture was freed" or freed-object errors (14 Dec 2026)
+The owner's log: "Lambda capture at index 0 was freed" and "_build_decks_in: Trying to cast a freed object". Causes:
+SceneTree timers (63 of them) and the window's size_changed held lambdas over nodes that could be freed before they
+fired (a customer who left; the whole game after a reload); the deck build, waiting between frames while loading, met
+parts freed meanwhile. Later.after(owner, seconds) (src/core/utils/later.gd): a Timer that is the owner's child, freed
+with it, so it never fires into nothing; every create_timer lambda uses it (GamePlay itself, or the character or bowl
+it touches). Places listens to size_changed with a method (dropped when it is freed). _build_decks_in stops when its
+place has left the tree and skips a freed part. Checked: a test play and the dev account's build and reload, clean.

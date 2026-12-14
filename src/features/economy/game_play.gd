@@ -321,7 +321,7 @@ func _point_world(node: Node3D) -> void:
 	var t := arrow.create_tween().set_loops(5)
 	t.tween_property(arrow, ^"position:y", top + 0.6, 0.6).set_trans(Tween.TRANS_SINE)
 	t.tween_property(arrow, ^"position:y", top, 0.6).set_trans(Tween.TRANS_SINE)
-	get_tree().create_timer(6.0).timeout.connect(func() -> void:
+	Later.after(self, 6.0).connect(func() -> void:
 		if is_instance_valid(arrow):
 			arrow.queue_free()
 		if is_instance_valid(node) and node != _hover_node:
@@ -3996,7 +3996,7 @@ func _welcome_at(m: MarketBase, uid: String, came: Array[CustomerProfile]) -> vo
 		c.walk(PackedVector3Array([c.position.lerp(inside, 0.65)]), true)
 		await get_tree().create_timer(0.7).timeout
 		var cc: MarketCharacter = c
-		get_tree().create_timer(0.9).timeout.connect(func() -> void:
+		Later.after(self, 0.9).connect(func() -> void:
 			if is_instance_valid(cc):
 				cc.leaving = true)
 	await get_tree().create_timer(1.6).timeout
@@ -9310,7 +9310,7 @@ func overnight_shot(name: String) -> void:
 		_window.show_tab(1 if name == "g3_skills" else 2)
 		if name == "g3_skills":  # (D409: the tree full screen, a skill hovered: its card)
 			open_skill_tree()
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var view: SkillTreeView = _skill_screen.view()
 				for sk: SkillData in view.skills:
 					if sk.grid.y == 1 and String(sk.branch) == "farming":
@@ -9328,7 +9328,7 @@ func overnight_shot(name: String) -> void:
 		var lang: String = name.trim_prefix("rush_card").trim_prefix("_")
 		TranslationServer.set_locale(lang if not lang.is_empty() else "en")
 		game.today["special"] = "rice"
-		get_tree().create_timer(1.0).timeout.connect(func() -> void:
+		Later.after(self, 1.0).connect(func() -> void:
 			var m := places.places[&"market"] as MarketBase
 			m.set_hour(12.0)
 			_extras_tick())
@@ -9364,7 +9364,7 @@ func overnight_shot(name: String) -> void:
 			game.level = 8
 			for id: String in ["noodle_dough", "soy_sauce", "egg", "aburaage", "miso", "kabocha", "shijimi"]:
 				game.add_item(StringName(id), 12)
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var pick := BuildingSlot.new()  # (the picture only, in a test save: a noodle shop's window)
 				pick.id = &"shot_noodle"
@@ -9376,7 +9376,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			var crops: Array[String] = ["bamboo_shoot", "sakura_leaf", "edamame", "cucumber", "eggplant", "watermelon", "chestnut",
 				"matsutake", "napa_cabbage", "yuzu", "black_soybean", "white_strawberry", "purple_carrot", "ancient_tea"]
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var f: PlaceBase = places.places[&"farm"]
 				var n: int = 0
 				for i: int in f.layout.pieces.size():
@@ -9391,7 +9391,7 @@ func overnight_shot(name: String) -> void:
 				f.camera.target_zoom = 0.12)
 		"market_night":
 			places.switch_to(&"market")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				m.set_hour(21.5)
 				if m.lake_lamps != null and not m.lake_lamps.lamps.is_empty():
@@ -9399,24 +9399,24 @@ func overnight_shot(name: String) -> void:
 					m.camera.target_position = m.lake_lamps.lamps[m.lake_lamps.lamps.size() / 2].global_position)
 		"npc_card":
 			places.switch_to(&"market")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				game.hearts["c05_genzo"] = 4
 				open_npc_card("c05_genzo"))
 		"home_card":
 			places.switch_to(&"market")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				open_npc_card("c01_hana", true))
 		"l3_world_map", "l3_map_card", "l3_map_locked":  # (the owner, 12 Dec: the list of places, no map)
 			close_window()
 			places.switch_to(&"farm")
 			game.level = 1 if name == "l3_map_locked" else 6
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				places.open_world_map())
 		"l3_mountain", "l3_mountain_close":  # (polish-03 #39: the Mountain's first floor)
 			close_window()
 			game.level = 6
 			places.switch_to(&"mountain")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var mt: PlaceBase = places.places[&"mountain"]
 				if name == "l3_mountain_close":
 					for i: int in mt.layout.pieces.size():
@@ -9437,7 +9437,7 @@ func overnight_shot(name: String) -> void:
 			for pg: Dictionary in Books.pages(game, "rare").slice(0, 4):
 				game.met[String(pg.id)] = 2
 			var tab: int = (1 if MARKET_EXTRAS else 0) + Books.ORDER.find({"k3_book_animals": "animals", "k3_book_decor": "decor", "k3_book_rare": "rare"}[name])
-			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+			Later.after(self, 2.5).connect(func() -> void:
 				hud.close_popups()
 				for card: Node in get_children():  # (the level card the shot's achievements raised)
 					if card is CanvasLayer and card.has_method("close"):
@@ -9445,7 +9445,7 @@ func overnight_shot(name: String) -> void:
 				open_books(tab))
 		"f4_ship", "f4_temple", "f4_market_far":  # (polish-04 #25–27: the luxury ship, the temple's bridge, the market ×2)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				m.set_hour(10.5)
 				m.camera.target_position = {"f4_ship": Vector3(80, 0, 44), "f4_temple": Vector3(18, 0, -70), "f4_market_far": Vector3(12, 0, -28)}[name]
@@ -9465,23 +9465,23 @@ func overnight_shot(name: String) -> void:
 				game.lost_items.append({"id": "shot_" + it, "owner": "c01_hana" if it == "fan" else "c02_kenta", "item": it, "x": 0.0, "z": 0.0,
 					"at": game.now() - 400, "carried": true})
 			game.lost_returned = [{"item": "letter", "owner": "c05_genzo", "at": game.now() - 900, "found": game.now() - 1200}]
-			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_bansho())
+			Later.after(self, 1.0).connect(func() -> void: open_bansho())
 		"f4_unowned":  # (polish-04 #28: land not bought yet: the small card with Open land office)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				m.camera.target_position = Vector3(-74, 0, -20)
 				m.camera.target_zoom = 0.4
-				get_tree().create_timer(1.5).timeout.connect(func() -> void: open_unowned(m, "west_wood", Vector3(-74, 0, -20))))
+				Later.after(self, 1.5).connect(func() -> void: open_unowned(m, "west_wood", Vector3(-74, 0, -20))))
 		"f4_forest_store":  # (polish-04 #29: the store by the woods' way in)
 			places.switch_to(&"forest")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var f: PlaceBase = places.places[&"forest"]
 				f.camera.target_position = Vector3(7.5, 0, 30)
 				f.camera.target_zoom = 0.25)
 		"j3_market_far", "j3_market_west", "j3_market_north":  # (polish-03 #25: the market ×3, its new land)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				m.set_hour(11.0)
 				m.camera.target_position = {"j3_market_far": Vector3(12, 0, -48), "j3_market_west": Vector3(-74, 0, -40),
@@ -9492,10 +9492,10 @@ func overnight_shot(name: String) -> void:
 			game.level = 6
 			game.guides_seen.append("land_office")
 			_office_pick = "east_town"
-			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_land_office(places.places[&"market"]))
+			Later.after(self, 1.0).connect(func() -> void: open_land_office(places.places[&"market"]))
 		"j3_office_building":  # (polish-03 #27: the land office, a real building by the main street)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				m.set_hour(10.0)
 				for uid: Variant in m.world.grid.pieces:
@@ -9507,16 +9507,16 @@ func overnight_shot(name: String) -> void:
 		"land_office":
 			places.switch_to(&"market")
 			game.guides_seen.append("land_office")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_land_office(places.places[&"market"]))
+			Later.after(self, 1.0).connect(func() -> void: open_land_office(places.places[&"market"]))
 		"lost_item":
 			places.switch_to(&"market")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var at: Vector3 = m.camera.target_position + Vector3(1.5, 0, 1.0)
 				game.lost_items.append({"id": "lost_shot", "owner": "c01_hana", "item": "fan", "x": at.x, "z": at.z, "at": game.now(), "carried": false})
 				_show_lost(m)
 				m.camera.target_zoom = 0.15
-				get_tree().create_timer(1.0).timeout.connect(func() -> void:  # (the mouse on its picture: it lights up)
+				Later.after(self, 1.0).connect(func() -> void:  # (the mouse on its picture: it lights up)
 					var pic := (_lost_nodes["lost_shot"] as Node3D).get_node("Pic") as Sprite3D
 					_mouse = m.camera.get_viewport().get_camera_3d().unproject_position(pic.global_position)
 					print("SHOT lost under mouse: ", _lost_under(_mouse)))
@@ -9524,7 +9524,7 @@ func overnight_shot(name: String) -> void:
 		"ships":
 			places.switch_to(&"market")
 			game.waters_open = ["river", "lake", "sea"]
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				for ship: String in Ships.SCHEDULE:
 					_show_ship(m, ship, {"docked": true})
@@ -9557,7 +9557,7 @@ func overnight_shot(name: String) -> void:
 			bm.set_hour(10.0)
 		"j3_gate", "j3_gate_far":  # (polish-03 #26: the way in by the gate and the bridge, at night)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				m.set_hour(20.5)
 				for uid: Variant in m.world.grid.pieces:
@@ -9585,14 +9585,14 @@ func overnight_shot(name: String) -> void:
 				_interior = null
 			if places.places[&"farm"].has_method("set_hour"):
 				places.places[&"farm"].set_hour(10.0 if name == "i3_house_new" else 21.5)
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				open_farmhouse(places.places[&"farm"]))
 		"farmhouse":
 			places.switch_to(&"farm")
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			game.guides_seen.append("farmhouse")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				open_farmhouse(places.places[&"farm"])
 				await get_tree().create_timer(0.5).timeout
 				if _interior != null:  # (polish-02 #2: a tansu in hand over the bedroom, its footprint showing)
@@ -9604,7 +9604,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.level = 8
 			game.guides_seen.append("farmhouse")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				open_farmhouse(places.places[&"farm"])
 				await get_tree().create_timer(0.6).timeout
 				if name == "g4_house_build" and _interior != null:
@@ -9615,12 +9615,12 @@ func overnight_shot(name: String) -> void:
 		"farmhouse_back":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farmhouse")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				open_farmhouse(places.places[&"farm"])
 				_interior._turn(170.0))
 		"sale_bar":
 			places.switch_to(&"market")
-			get_tree().create_timer(6.0).timeout.connect(func() -> void:
+			Later.after(self, 6.0).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var best: String = ""
 				for store: Variant in m.visitors.queues:
@@ -9703,7 +9703,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.guides_seen.append("build_farm")
 			game.decor_owned["res://assets/models/world/bench_wood_a.glb"] = 2
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				var f := places.places[&"farm"] as PlaceBase
 				if f.has_method("set_hour"):
 					f.set_hour(11.0)
@@ -9719,14 +9719,14 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.guides_seen.append("build_farm")
 			game.decor_owned["res://assets/models/world/bench_wood_a.glb"] = 2
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				build.toggle()
 				build.open_place())
 		"home_people":  # (polish-02 #21: a home's people with their faces)
 			places.switch_to(&"market")
 			game.lots["zz_test_home"] = "home_machiya_a"
 			game.residents = ["c01_hana", "c04_fumi"]
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				var slot := BuildingSlot.new()
 				slot.id = &"zz_test_home"
 				slot.level = 1
@@ -9735,7 +9735,7 @@ func overnight_shot(name: String) -> void:
 		"land_sale":  # (polish-02 #24: the land sale window, opened from a plot)
 			places.switch_to(&"farm")
 			game.coins = 3000
-			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_land_sale(false, 18))
+			Later.after(self, 1.2).connect(func() -> void: open_land_sale(false, 18))
 		"helper_work", "helper_card":  # (polish-02 #29/#30: a hired helper walks to a ripe field and harvests it; their card)
 			places.switch_to(&"farm")
 			game.level = 8
@@ -9769,7 +9769,7 @@ func overnight_shot(name: String) -> void:
 		"decor_info":  # (polish-02 #42: a piece's details with its model turning)
 			places.switch_to(&"market")
 			game.level = 20
-			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_info("build:rest_pavilion"))
+			Later.after(self, 1.2).connect(func() -> void: open_info("build:rest_pavilion"))
 		"weather_tips":  # (polish-02 #39: what customers need in this weather)
 			places.switch_to(&"market")
 			get_tree().create_timer(1.2).timeout.connect(open_weather_tips)
@@ -9777,7 +9777,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.level = 6
 			game.daily = {}
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				var qs: Array = DailyQuests.draw(game).quests
 				for k: int in mini(4, qs.size()):
 					game.record(StringName(qs[k].kind), int(qs[k].target))
@@ -9785,7 +9785,7 @@ func overnight_shot(name: String) -> void:
 		"orders_tabs":  # (polish-02 #23: the orders window, its sections as tabs)
 			places.switch_to(&"farm")
 			game.add_item(&"rice", 20)
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				var rng := RandomNumberGenerator.new()
 				rng.seed = 3
 				for k: int in 2:
@@ -9795,12 +9795,12 @@ func overnight_shot(name: String) -> void:
 				open_orders(2))
 		"hud_menus":  # (polish-02 #17, #18: the burger's menu and the dock unfolded)
 			places.switch_to(&"market")
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				hud._burger_card.visible = true
 				hud._dock_card.visible = true)
 		"markers":  # (polish-02 #48: the number tucked on its icon: a stall's size and a person's half size)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+			Later.after(self, 2.5).connect(func() -> void:
 				var m := places.places[&"market"] as MarketBase
 				if m.has_method("set_hour"):
 					m.set_hour(11.0)
@@ -9815,7 +9815,7 @@ func overnight_shot(name: String) -> void:
 						_half_marker(n))
 		"grass_base", "grass_farm":  # (polish-02 #6: the grass right up to what stands on it)
 			places.switch_to(&"market" if name == "grass_base" else &"farm")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			Later.after(self, 2.0).connect(func() -> void:
 				var pl := places.places[&"market" if name == "grass_base" else &"farm"] as PlaceBase
 				if pl.has_method("set_hour"):
 					pl.set_hour(11.0)
@@ -9838,7 +9838,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			game.coins = 5000
 			game.level = 20
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var grid: MarketGrid = game.rules.market_grid()
 				var lamp: BuildPieceData = MarketGrid.piece_data(&"decor_lantern_post")
@@ -9873,7 +9873,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			game.coins = 5000
 			game.level = 20
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var grid: MarketGrid = game.rules.market_grid()
 				var centre: Vector2i = grid.cell_of(m.camera.target_position)
@@ -9945,7 +9945,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			game.coins = 5000
 			game.level = 20
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				if m.has_method("set_hour"):
 					m.set_hour(11.0)
@@ -9982,7 +9982,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.farm_built["chicken_coop"] = true
 			game.coins = 2000
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				var fp := places.places.get(&"farm") as PlaceBase
 				for slot: BuildingSlot in fp.layout.buildings:
 					if slot.id == &"chicken_coop":
@@ -9992,7 +9992,7 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			var sid: String = String(game.staff_types.keys()[0])
 			game.staff[sid] = {"job": "", "level": 1, "xp": 0}
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				open_staff()
 				await get_tree().create_timer(0.6).timeout
 				for ob: Node in get_tree().root.find_children("*", "OptionButton", true, false):
@@ -10001,17 +10001,17 @@ func overnight_shot(name: String) -> void:
 		"info":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farm_store")
-			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+			Later.after(self, 1.2).connect(func() -> void:
 				open_farm_store(0)
 				open_info("mochi"))
 		"confirm":
 			places.switch_to(&"farm")
 			game.add_item(&"daikon", 6)
-			get_tree().create_timer(1.0).timeout.connect(func() -> void: ask(&"sell_goods", {"item": "daikon", "count": 4}))
+			Later.after(self, 1.0).connect(func() -> void: ask(&"sell_goods", {"item": "daikon", "count": 4}))
 		"forest":
 			game.guides_seen.append("forest")
 			places.switch_to(&"forest")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var fp := places.places[&"forest"] as PlaceBase
 				if fp.has_method("set_hour"):
 					fp.set_hour(10.5)
@@ -10042,7 +10042,7 @@ func overnight_shot(name: String) -> void:
 					break
 		"fishermen":  # (polish-01 item 30: Old Tetsu and Sota fishing)
 			places.switch_to(&"market")
-			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+			Later.after(self, 2.5).connect(func() -> void:
 				var m := places.places[&"market"] as MarketBase
 				if m.has_method("set_hour"):
 					m.set_hour(11.0)
@@ -10053,7 +10053,7 @@ func overnight_shot(name: String) -> void:
 					m.camera.target_zoom = 0.1)
 		"tool_shop_farm":
 			places.switch_to(&"farm")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var f := places.places[&"farm"] as PlaceBase
 				if f.has_method("set_hour"):
 					f.set_hour(11.0)
@@ -10062,17 +10062,17 @@ func overnight_shot(name: String) -> void:
 		"tool_shop":
 			places.switch_to(&"farm")
 			game.guides_seen.append("tool_shop")
-			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_tool_shop())
+			Later.after(self, 1.2).connect(func() -> void: open_tool_shop())
 		"farm_store":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farm_store")
-			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_farm_store(0))
+			Later.after(self, 1.2).connect(func() -> void: open_farm_store(0))
 		"town":
 			places.switch_to(&"market")
 			open_town()
 		"i4_gallery", "i4_gallery_wild":  # (polish-04 #22: every animal side by side, alive)
 			places.switch_to(&"farm")
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				var fb: PlaceBase = places.places[&"farm"]
 				var ids: Array = ["a02_cow", "a07_goat", "a08_sheep", "a03_shiba", "a04_cat", "a01_chicken", "a05_duck", "a09_rabbit", "a06_heron"] \
 					if name == "i4_gallery" else ["deer_a", "fox_a", "tanuki_a", "macaque_a", "boar_piglet_a", "white_hare_a", "squirrel_a", "bug_swallowtail_a", "bug_beetle_a"]
@@ -10098,7 +10098,7 @@ func overnight_shot(name: String) -> void:
 				fb.camera.target_zoom = 0.12)
 		"i4_ship_night", "i4_ship_day":  # (D413: the pleasure ship's lanterns by night, unlit by day)
 			places.switch_to(&"market")
-			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			Later.after(self, 1.5).connect(func() -> void:
 				var m: PlaceBase = places.places[&"market"]
 				m.set_hour(21.0 if name == "i4_ship_night" else 12.0)
 				m.camera.target_position = Vector3(LUXURY_AT.x, 0, LUXURY_AT.y)
@@ -10109,7 +10109,7 @@ func overnight_shot(name: String) -> void:
 				game.level = 12
 				for id: String in ["chicken_coop", "cow_barn", "duck_house", "goat_shed", "sheep_fold", "rabbit_hutch"]:
 					game.farm_built[id] = true
-				get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				Later.after(self, 1.5).connect(func() -> void:
 					var fb: FarmBase = places.places[&"farm"] as FarmBase
 					if fb.life != null:
 						fb.life.refresh_animals()
@@ -10132,7 +10132,7 @@ func overnight_shot(name: String) -> void:
 						fb.camera.target_zoom = 0.03 if name == "i4_cows" else 0.015)
 			else:
 				places.switch_to(&"forest")
-				get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				Later.after(self, 2.0).connect(func() -> void:
 					var f: PlaceBase = places.places[&"forest"]
 					var want: String = "animal" if name == "i4_wild" else "critter"
 					for i: int in f.layout.pieces.size():
@@ -10148,12 +10148,12 @@ func overnight_shot(name: String) -> void:
 			GameLanguage.set_language(code, false)
 			UiFonts.apply(lk, code)
 			places.switch_to(&"market")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				hud._burger_card.visible = true
 				open_town())
 		"a4_menu":  # (polish-04 #5, #33–35: the burger's fixed cells, the dock column, the Map button)
 			places.switch_to(&"market")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void: hud._burger_card.visible = true)
+			Later.after(self, 1.0).connect(func() -> void: hud._burger_card.visible = true)
 		"a4_level":  # (polish-04 #36: Got it, and the staff this level opens)
 			places.switch_to(&"market")
 			_level_card(5)
@@ -10166,7 +10166,7 @@ func overnight_shot(name: String) -> void:
 		"a4_make":  # (polish-04 #3: a job on its place at once)
 			places.switch_to(&"farm")
 			game.add_item(&"rice", 20)
-			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			Later.after(self, 1.0).connect(func() -> void:
 				var fb: PlaceBase = place()
 				for id: Variant in fb.building_nodes:
 					if not _recipes_for(String(id)).is_empty():
