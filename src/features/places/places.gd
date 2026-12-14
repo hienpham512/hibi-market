@@ -66,7 +66,7 @@ func _ready() -> void:
 		SaveSystem.save_dir = "user://test_saves/"
 	elif DevAccount.active:  # (D557: the developer's test account keeps its own save)
 		SaveSystem.save_dir = DevAccount.SAVE_DIR
-	else:
+	elif SaveSystem.save_dir == DevAccount.SAVE_DIR:  # (back from it: the player's own game; a probe's folder stays)
 		SaveSystem.save_dir = "user://saves/"
 	var dev_skipped: bool = skip_title and DevAccount.active
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)

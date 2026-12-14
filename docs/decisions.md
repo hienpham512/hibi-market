@@ -6933,3 +6933,12 @@ The owner: "I put voices in voice/ref: use them randomly". The 25 clips (ttsMP3.
 line_01..25.ogg (silence trimmed, -17 LUFS); one at random every 4–9 s in the market by day, never over another voice
 (GameAudio._background_clip); the generated young girl only while there are none. voice/ref/ keeps the originals (a
 .gdignore: not imported). Before release: check ttsMP3.com's terms for a sold game.
+
+## D559 — The game's own picker of cards instead of system dropdowns (14 Dec 2026)
+The owner (a screenshot of the job dropdown: "make a selector for the game and use it instead, like a list of item
+cards"). CardPicker (src/ui/game/card_picker.gd): CardPicker.button() is the field (the chosen one's picture and name,
+▾); pressed, a sheet of cards four to a row (picture and name, the chosen one lit gold), scrolling inside the screen,
+with a ✕ and a click outside to close; a card chosen closes it. Used for the jobs (Staff list and a helper's details:
+each shop's own picture, the farm jobs' tools: GamePlay._job_cards) and in Settings (language, graphics). Also fixed:
+D557 had reset the save folder for probes too; it now returns to the player's folder only when leaving the dev account.
+Probe windows_shot --only=job_picker.

@@ -3033,6 +3033,9 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Jizō-Statue"
 
+msgid "Job"
+msgstr "Aufgabe"
+
 msgid "Journeyman"
 msgstr "Geselle"
 

@@ -3033,6 +3033,9 @@ msgstr "지로"
 msgid "Jizo statue"
 msgstr "지장보살상"
 
+msgid "Job"
+msgstr "일"
+
 msgid "Journeyman"
 msgstr "숙련공"
 

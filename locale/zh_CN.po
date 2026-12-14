@@ -3033,6 +3033,9 @@ msgstr "次郎"
 msgid "Jizo statue"
 msgstr "地藏像"
 
+msgid "Job"
+msgstr "工作"
+
 msgid "Journeyman"
 msgstr "熟练工"
 

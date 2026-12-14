@@ -3033,6 +3033,9 @@ msgstr "Дзиро"
 msgid "Jizo statue"
 msgstr "Статуя Дзидзо"
 
+msgid "Job"
+msgstr "Работа"
+
 msgid "Journeyman"
 msgstr "Мастеровой"
 

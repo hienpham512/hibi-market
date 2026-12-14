@@ -115,12 +115,11 @@ func _build_main() -> void:
 
 func _build_settings() -> void:
 	_settings.add_child(UiStyle.label(tr("Language"), 10, UiStyle.MUTED))
-	var langs := OptionButton.new()
+	var lang_items: Array = []  # (D559: the game's own picker, not a system dropdown)
 	for code: String in GameLanguage.SUPPORTED:
-		langs.add_item(String(GameLanguage.NAMES.get(code, code)))
-		if code == GameLanguage.current():
-			langs.select(langs.item_count - 1)
-	langs.item_selected.connect(func(i: int) -> void: GameLanguage.set_language(GameLanguage.SUPPORTED[i]))
+		lang_items.append([String(GameLanguage.NAMES.get(code, code)), ""])
+	var langs: Button = CardPicker.button(lang_items, GameLanguage.SUPPORTED.find(GameLanguage.current()),
+		func(i: int) -> void: GameLanguage.set_language(GameLanguage.SUPPORTED[i]), tr("Language"))
 	_settings.add_child(langs)
 	for pair: Array in [[tr("Music"), Audio.MUSIC], [tr("Sounds"), Audio.SFX], [tr("Master volume"), Audio.MASTER]]:
 		_settings.add_child(UiStyle.label(pair[0], 10, UiStyle.MUTED))
@@ -133,11 +132,8 @@ func _build_settings() -> void:
 		s.value_changed.connect(func(v: float) -> void: Audio.set_volume(bus, v))
 		_settings.add_child(s)
 	_settings.add_child(UiStyle.label(tr("Graphics"), 10, UiStyle.MUTED))
-	var quality := OptionButton.new()
-	for n: String in [tr("Low"), tr("Medium"), tr("High")]:
-		quality.add_item(n)
-	quality.select(GraphicsQuality.current())
-	quality.item_selected.connect(func(i: int) -> void: GraphicsQuality.set_level(i as GraphicsQuality.Level, get_viewport()))
+	var quality: Button = CardPicker.button([[tr("Low"), ""], [tr("Medium"), ""], [tr("High"), ""]], GraphicsQuality.current(),
+		func(i: int) -> void: GraphicsQuality.set_level(i as GraphicsQuality.Level, get_viewport()), tr("Graphics"))
 	_settings.add_child(quality)
 	var motion := CheckBox.new()
 	motion.text = tr("Reduce motion")

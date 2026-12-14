@@ -23,6 +23,13 @@ func _open(name: String) -> void:
 		"shop": p.open_shop()
 		"storehouse": p.open_storehouse()
 		"staff": p.open_staff()
+		"job_picker":  # (D559: the job field opened: the game's own picker of cards)
+			p.open_staff()
+			create_timer(0.4).timeout.connect(func() -> void:
+				for b in root.find_children("*", "Button", true, false):
+					if String(b.text).ends_with("▾") and b.is_visible_in_tree():
+						b.pressed.emit()
+						break)
 		"umbrella_setup":  # (D529: the umbrella shop sells umbrellas now)
 			pl.switch_to(&"market")
 			var m2 = pl.places[&"market"]
@@ -152,6 +159,9 @@ func _process(_delta: float) -> bool:
 			return true
 		pl.play.close_window()
 		pl.hud.close_popups()
+		for n in root.get_children():  # (D559: an open picker closed too)
+			if n.get_script() != null and String(n.get_script().resource_path).ends_with("card_picker.gd"):
+				n.queue_free()
 		if pl.place_list != null and is_instance_valid(pl.place_list):
 			pl.place_list.queue_free()
 		for n in pl.play.get_children():

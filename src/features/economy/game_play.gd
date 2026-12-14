@@ -757,6 +757,24 @@ func open_request(p: PlaceBase, who: String) -> void:
 		b.action("heart", tr("Give"), func() -> void: _give(who), have >= int(ask.count), "", &"primary"))
 
 
+## D559: the jobs as the picker's cards: [name, picture] (a shop's own picture; a farm job's tool or good).
+const JOB_ICONS: Dictionary = {"": "person", "fields": "seed_bag", "orchard": "persimmon", "animals": "egg", "gather": "basket",
+	"factories": "build", "orders": "orders", "take_orders": "orders", "fishing": "fish_trap", "atmosphere": "atmosphere",
+	"storehouse": "bundle", "errands": "bundle"}
+
+
+func _job_cards(jobs: Array[String]) -> Array:
+	var out: Array = []
+	for j: String in jobs:
+		var icon: String = String(JOB_ICONS.get(j, "person"))
+		if j.begins_with("store:"):
+			var t: TownBuildingData = game.lot_type(StringName(j.trim_prefix("store:")))
+			if t != null and not t.icon.is_empty():
+				icon = t.icon
+		out.append([_job_name(j), icon])
+	return out
+
+
 static func _hearts_text_for(n: int) -> String:
 	return "♥".repeat(n) + "♡".repeat(maxi(0, 10 - n))
 
@@ -8213,15 +8231,9 @@ func _staff_row(who: String) -> Control:
 		col.add_child(skl)
 	row.add_child(col)
 	if d.fixed_job.is_empty():
-		var pick := OptionButton.new()
-		pick.custom_minimum_size = Vector2(160, 32)
-		pick.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
-		var jobs: Array[String] = _jobs_for(d)
-		for i: int in jobs.size():
-			pick.add_item(_job_name(jobs[i]), i)
-			if jobs[i] == String(s.job):
-				pick.select(i)
-		pick.item_selected.connect(func(i: int) -> void: _assign(who, jobs[i]))
+		var jobs: Array[String] = _jobs_for(d)  # (D559: the game's own picker of cards, not a system dropdown)
+		var pick: Button = CardPicker.button(_job_cards(jobs), jobs.find(String(s.job)),
+			func(i: int) -> void: _assign(who, jobs[i]), tr("Job") + "  ·  " + game.staff_name(who), 170.0)
 		row.add_child(pick)
 	else:
 		var job: Label = UiStyle.label(_job_name(d.fixed_job), 10, Color("ffd27a"))
@@ -8391,18 +8403,12 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	var actions := HBoxContainer.new()  # (D423: their job, their settings, letting them go: all here)
 	actions.add_theme_constant_override(&"separation", 10)
 	if d.fixed_job.is_empty():
-		var pick := OptionButton.new()
-		pick.custom_minimum_size = Vector2(200, 32)
-		pick.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
-		var jobs: Array[String] = _jobs_for(d)
-		for i: int in jobs.size():
-			pick.add_item(_job_name(jobs[i]), i)
-			if jobs[i] == String(s.get("job", "")):
-				pick.select(i)
-		pick.item_selected.connect(func(i: int) -> void:
-			await _assign(who, jobs[i])
-			_refresh_name_plates()
-			_refresh_window())
+		var jobs: Array[String] = _jobs_for(d)  # (D559)
+		var pick: Button = CardPicker.button(_job_cards(jobs), jobs.find(String(s.get("job", ""))),
+			func(i: int) -> void:
+				await _assign(who, jobs[i])
+				_refresh_name_plates()
+				_refresh_window(), tr("Job") + "  ·  " + game.staff_name(who), 210.0)
 		actions.add_child(pick)
 	if String(s.get("job", "")) == "take_orders":
 		var set_b: Button = UiStyle.button(tr("Settings"), 10)
