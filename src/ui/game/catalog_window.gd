@@ -118,8 +118,15 @@ func _ready() -> void:
 	body.add_child(strip)
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override(&"separation", 3)
-	strip.add_child(side)
+	# (D590: many tabs scroll inside their strip, never making the window taller)
+	var side_scroll := ScrollContainer.new()
+	side_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	side_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side_scroll.add_child(side)
+	strip.add_child(side_scroll)
 	_side = strip
+	_side_list = side
 	for i: int in tabs.size():
 		var b := Button.new()
 		b.flat = false  # (D494: its own lit background when chosen: a flat button draws none)
@@ -207,6 +214,7 @@ func _ready() -> void:
 	_scroll.add_child(gap)
 	_grid = GridContainer.new()
 	_grid.columns = COLUMNS
+	_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # (D590)
 	_grid.add_theme_constant_override(&"h_separation", 8)
 	_grid.add_theme_constant_override(&"v_separation", 8)
 	content.add_child(_grid)
@@ -260,6 +268,7 @@ func _rebuild() -> void:
 	var shown_rows: VBoxContainer = _rows
 	var fresh_grid := GridContainer.new()
 	fresh_grid.columns = shown_grid.columns
+	fresh_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # (D590)
 	var fresh_rows := VBoxContainer.new()
 	var fresh_head := VBoxContainer.new()
 	_stage.add_child(fresh_grid)
@@ -523,14 +532,25 @@ func _fit() -> void:
 	var pad: Vector2 = _sheet.get_theme_stylebox(&"panel").get_minimum_size()
 	var side_w: float = _side.get_combined_minimum_size().x + 14.0
 	var head_h: float = _head_row.get_combined_minimum_size().y + 21.0
-	var room := Vector2(vp.x - SCREEN_MARGIN * 2.0 - pad.x - side_w, vp.y - SCREEN_MARGIN * 2.0 - pad.y - head_h - 20.0
+	# D590 (the owner: "every window the same size, everything fitting inside, no sideways scroll, professional"): one
+	# sheet size for all (SHEET, less on a small screen); the list fills what is left inside it
+	var sheet_size := Vector2(minf(SHEET.x, vp.x - SCREEN_MARGIN * 2.0), minf(SHEET.y, vp.y - SCREEN_MARGIN * 2.0 - 20.0))
+	var room := Vector2(sheet_size.x - pad.x - side_w, sheet_size.y - pad.y - head_h - 20.0
 		- (_head_box.get_combined_minimum_size().y + 8.0 if _head_box != null and _head_box.get_child_count() > 0 else 0.0))
-	var content: float = (_scroll.get_child(0) as Control).get_combined_minimum_size().x + 12.0
-	var want := Vector2(clampf(content, BASE_WIDTH, maxf(room.x, 200.0)), minf(CARD.y * 2.4, maxf(room.y, 160.0)))
-	want.x = minf(want.x, maxf(room.x, 200.0))
+	var want := Vector2(maxf(room.x, 200.0), maxf(room.y, 160.0))
+	# (D590: the tab strip as wide as its tabs; then the whole sheet exactly sheet_size tall: the list takes what the
+	# title, the header and the rest leave, measured as laid out)
+	(_side.get_child(0) as Control).custom_minimum_size.x = _side_list.get_combined_minimum_size().x
+	var others: float = _sheet.get_combined_minimum_size().y - _scroll.custom_minimum_size.y
+	want.y = maxf(sheet_size.y - others, 120.0)
 	if not want.is_equal_approx(_scroll.custom_minimum_size):
 		_scroll.custom_minimum_size = want
+	# (D590: as many card columns as the list's width holds, the grid centred: no empty strip on the right)
+	var cols: int = clampi(int((want.x - 16.0 - 18.0 + 8.0) / (CARD.x + 8.0)), 1, 8)
+	if _grid != null and _grid.columns != cols:
+		_grid.columns = cols
 	var m: Vector2 = _sheet.get_combined_minimum_size()  # (centred, shrinking as well as growing)
+	m = Vector2(maxf(m.x, sheet_size.x), maxf(m.y, sheet_size.y))  # (D590: never smaller than the one size)
 	if not is_equal_approx(_sheet.offset_right - _sheet.offset_left, m.x) or not is_equal_approx(_sheet.offset_bottom - _sheet.offset_top, m.y):
 		_sheet.offset_left = -m.x * 0.5
 		_sheet.offset_right = m.x * 0.5
@@ -539,6 +559,9 @@ func _fit() -> void:
 
 
 const BASE_WIDTH: float = CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16
+## D590: every window's sheet (a smaller screen: as much as it has).
+const SHEET: Vector2 = Vector2(900.0, 500.0)  # (the interface's own 960 x 540: every window this, whatever it holds)
+var _side_list: VBoxContainer
 
 
 ## D490: a header's own state (its meta "state": which filter is chosen) for the comparison.

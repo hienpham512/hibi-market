@@ -184,6 +184,9 @@ func _process(_delta: float) -> bool:
 				n.queue_free()
 		_open(String(list[at]))
 	elif k == 50:
+		var w = pl.play._window
+		if w != null and is_instance_valid(w) and w._sheet != null:  # (D590: every window the same size)
+			print("SHEET %-22s %s" % [String(list[at]), w._sheet.size])
 		root.get_texture().get_image().save_png("res://docs/screenshots/win_%s.png" % String(list[at]))
 		at += 1
 	return false

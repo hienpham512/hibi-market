@@ -7162,3 +7162,12 @@ now logs its coins ("paid") and its tip ("tip"); the Sales tab and the day's rep
 "+n銭  +n心付". Tips and kokorozuke gifts show only as a pop over the customer. "The icon is too small": an order
 bubble's goods at 44 (ActionBubble.amounts size). "No space between the content and the scroll bar": a 16 px gap in
 every catalogue window. "Make it a modal" (Day N is over…): DayOverCard: earned, sold, wages, See the report, Got it.
+
+## D590 — Every window one size, everything inside it (14 Dec 2026)
+The owner: "make sure every kind of window has the same size, everything fitting inside, no sideways scroll,
+professional". CatalogWindow (stalls, staff, storehouse, shops, orders, town, books, temple, craft table, build shops…)
+is now always 900 x 488 of the interface's 960 x 540 (less on a smaller screen), whatever it holds: the list fills
+what the title, the tabs and the header leave and scrolls up and down only; a long tab strip scrolls inside itself; card
+grids take as many columns as the width holds, centred. A stall's ingredient rows: the counts beside the good. Checked
+on 23 windows (tools/smoke/windows_shot.gd prints each sheet's size): all 900 x 488. Small cards (an item's info, the
+level-up and day-over cards, the story book) keep their own sizes.

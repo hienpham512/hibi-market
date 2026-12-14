@@ -10687,10 +10687,12 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
 		row.add_child(_good_link(Icons.amount(String(id), tr(it.display_name), 30.0), String(id)))  # (D454)
+		var counts: Label = _plain(tr("on the shelf %d  ·  stored %d") % [int(shelf.get(String(id), 0)), game.count(StringName(id))], 10)
+		counts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(counts)  # (D590: the counts beside the good, the buttons at the right)
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
-		row.add_child(_plain(tr("on the shelf %d  ·  stored %d") % [int(shelf.get(String(id), 0)), game.count(StringName(id))], 10))
 		for k: int in [5, -1]:
 			var count: int = game.count(StringName(id)) if k < 0 else mini(k, game.count(StringName(id)))
 			var b: Button = UiStyle.button(tr("Load all") if k < 0 else tr("Load %d") % k, 10)
