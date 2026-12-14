@@ -7557,3 +7557,8 @@ The owner (Tama's Waters tab as cards): "show the parts like the land office, wh
 water from above (live, when the farm is loaded; plain paper otherwise) with each part painted and outlined (WaterMap
 with the farm's parts, part_at and map_area): yours blue, for sale gold, later grey, the chosen brighter. Beside it:
 how many parts are yours, the chosen part's name, price, level and "Buy this part". A clicked board or water picks it.
+
+## D646 — A chapter's text fills its page before it scrolls (14 Dec 2026)
+The owner (a chapter's words scrolling in the top half of the page, the bottom half empty): "make it the full page
+before it scrolls". The page number shared the page's free height with the scrolling text; on a read chapter it now takes
+only its own line, so the text runs down the whole page and scrolls only past it.

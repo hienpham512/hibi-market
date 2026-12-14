@@ -278,7 +278,9 @@ func _fill_chapter(c: Array) -> void:
 		right.add_child(_text(GameLanguage.t("Hearts come from delivered orders and wishes given."), 12, INK_SOFT, false,
 			HORIZONTAL_ALIGNMENT_CENTER))
 	var folio: Label = _text("— %d —" % int(c[0]), 11, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER)
-	folio.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	# (D646, the owner: "the whole page before it scrolls": with the scrolling text the folio takes only its line, so
+	# the text fills the page; on the other pages it still sits at the bottom)
+	folio.size_flags_vertical = Control.SIZE_SHRINK_END if opened else Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
 	right.add_child(folio)
 
 
