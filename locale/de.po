@@ -1509,9 +1509,6 @@ msgstr "Klicke, wenn der Schwimmer im Licht ist!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Klick: lernen · Rechtsklick: zurücknehmen · Ziehen: bewegen · Mausrad: Zoom"
 
-msgid "Clicked"
-msgstr "Angeklickt"
-
 msgid "Close"
 msgstr "Schließen"
 

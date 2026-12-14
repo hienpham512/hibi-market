@@ -7551,3 +7551,9 @@ fading into the usual dark just below it, so the coins stay bright and there is 
 ## D644 — Chapter 7's stall task: level 2 (14 Dec 2026)
 The owner (Upgrade the vegetable stall to its top level, 3/4): "upgrading to level 2 is enough". c7_upgrade is now
 "Upgrade the vegetable stall to level 2" (stall_level, target 2).
+
+## D645 — The farm's waters on a map, like the land office (14 Dec 2026)
+The owner (Tama's Waters tab as cards): "show the parts like the land office, which part". The tab is now the farm's
+water from above (live, when the farm is loaded; plain paper otherwise) with each part painted and outlined (WaterMap
+with the farm's parts, part_at and map_area): yours blue, for sale gold, later grey, the chosen brighter. Beside it:
+how many parts are yours, the chosen part's name, price, level and "Buy this part". A clicked board or water picks it.

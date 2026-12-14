@@ -1509,9 +1509,6 @@ msgstr "浮きが光の中に入ったらクリック！"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "クリック：覚える・右クリック：戻す・ドラッグ：移動・ホイール：ズーム"
 
-msgid "Clicked"
-msgstr "クリックした所"
-
 msgid "Close"
 msgstr "閉じる"
 

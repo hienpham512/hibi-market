@@ -9,6 +9,11 @@ const OWNED := Color(0.36, 0.62, 0.96)
 const STEP: float = 2.0
 
 var terrain: WorldTerrain
+## D645 (the owner, the farm's waters as cards: "show the parts like the land office"): another place's water: its
+## parts (MarketRules.farm_water_plots), the part at a point, and the world rect the map shows. Not set: the market's.
+var parts: Dictionary = {}
+var part_at: Callable
+var map_area: Rect2 = Rect2()
 var _parts: Dictionary = {}
 var _ids: Array[String] = []
 var _codes: PackedInt32Array = PackedInt32Array()  # -1 land, else the part's index in _ids (a cell every STEP metres)
@@ -20,6 +25,9 @@ var _layer: Control
 func _ready() -> void:
 	show_plots = false
 	super._ready()
+	if map_area.has_area():
+		_area = map_area
+		_place_photo()
 	_sample()
 	_layer = Control.new()
 	_layer.name = "Waters"
@@ -32,17 +40,19 @@ func _ready() -> void:
 func _sample() -> void:
 	if terrain == null:
 		return
-	_parts = MarketRules.water_plots(terrain)
+	_parts = parts if not parts.is_empty() else MarketRules.water_plots(terrain)
 	_ids.clear()
 	for id: Variant in _parts:
 		_ids.append(String(id))
-	var a: Rect2 = LandMap.area()
+	var a: Rect2 = _area
 	_w = int(ceil(a.size.x / STEP))
 	_h = int(ceil(a.size.y / STEP))
 	_codes.resize(_w * _h)
 	for j: int in _h:
 		for i: int in _w:
-			var id: String = MarketRules.water_plot_at(terrain, a.position.x + (i + 0.5) * STEP, a.position.y + (j + 0.5) * STEP)
+			var wx: float = a.position.x + (i + 0.5) * STEP
+			var wz: float = a.position.y + (j + 0.5) * STEP
+			var id: String = String(part_at.call(wx, wz)) if part_at.is_valid() else MarketRules.water_plot_at(terrain, wx, wz)
 			_codes[j * _w + i] = _ids.find(id) if not id.is_empty() else -1
 
 
@@ -62,7 +72,7 @@ func _colour(id: String) -> Color:
 func _draw_waters() -> void:
 	if _codes.is_empty():
 		return
-	var a: Rect2 = LandMap.area()
+	var a: Rect2 = _area
 	var colours: Array[Color] = []
 	for id: String in _ids:
 		colours.append(_colour(id))
@@ -92,7 +102,7 @@ func _gui_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT or _codes.is_empty():
 		return
-	var a: Rect2 = LandMap.area()
+	var a: Rect2 = _area
 	var origin: Vector2 = _to_map(a.position)
 	var per: Vector2 = _to_map(a.position + Vector2(STEP, STEP)) - origin
 	var i: int = int(floor((mb.position.x - origin.x) / per.x))
@@ -106,3 +116,17 @@ func _gui_input(event: InputEvent) -> void:
 	refresh_waters()
 	picked.emit(selected)
 	accept_event()
+
+
+## D645: without a picture of the place, plain washi paper (not the market's painted waters).
+func _draw_paper(inner: Rect2) -> void:
+	if not map_area.has_area():
+		super._draw_paper(inner)
+		return
+	draw_rect(inner, Color(0.93, 0.88, 0.76), true)
+
+
+## D645: the size that fits `area` at this height, with LandMap's frame and legend.
+static func size_for_area(area_rect: Rect2, height: float) -> Vector2:
+	var inner_h: float = height - FRAME * 2.0 - LEGEND_H
+	return Vector2(inner_h * area_rect.size.x / area_rect.size.y + FRAME * 2.0, height)

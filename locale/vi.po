@@ -1509,9 +1509,6 @@ msgstr "Bấm khi phao vào vùng sáng!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Nhấp: học · Chuột phải: lấy lại · Kéo: di chuyển · Con lăn: thu phóng"
 
-msgid "Clicked"
-msgstr "Vừa nhấn"
-
 msgid "Close"
 msgstr "Đóng"
 

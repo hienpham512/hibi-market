@@ -1509,9 +1509,6 @@ msgstr "Cliquez quand le flotteur est dans la lumière !"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Clic : apprendre · Clic droit : reprendre · Glisser : déplacer · Molette : zoom"
 
-msgid "Clicked"
-msgstr "Cliquée"
-
 msgid "Close"
 msgstr "Fermer"
 

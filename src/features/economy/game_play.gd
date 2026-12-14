@@ -9247,38 +9247,90 @@ var _farm_water_pick: String = ""
 
 
 func _store_waters(w: CatalogWindow) -> void:
-	var farm := places.places.get(&"farm") as PlaceBase
-	var parts: Dictionary = MarketRules.farm_water_plots(farm.terrain if farm != null and farm.terrain != null
-		else load(FarmBase.TERRAIN) as WorldTerrain)
+	# D645 (the owner, the parts as cards: "show the parts like the land office, which part"): the farm's water on a
+	# map, each part painted and outlined (yours blue, for sale gold, later grey); pick one, buy it beside the map
+	var terrain: WorldTerrain = _farm_terrain()
+	var parts: Dictionary = MarketRules.farm_water_plots(terrain)
 	var ids: Array = parts.keys()
-	ids.sort_custom(func(a: Variant, b: Variant) -> bool:
-		if String(a) == _farm_water_pick or String(b) == _farm_water_pick:
-			return String(a) == _farm_water_pick
-		var wa: int = MarketRules.WATER_ORDER.find(String(parts[a].water))
-		var wb: int = MarketRules.WATER_ORDER.find(String(parts[b].water))
-		return wa < wb or (wa == wb and (parts[a].rect as Rect2).position.x < (parts[b].rect as Rect2).position.x))
-	var owned_n: int = ids.filter(func(id: Variant) -> bool: return game.water_plots.has(String(id))).size()
-	w.note(tr("%d of %d parts of the water are yours.") % [owned_n, ids.size()] + "  " +
-		tr("Once yours, things may go on this part of the water; its first part also opens its fishing."))
-	var count: Dictionary = {}
-	var numbers: Dictionary = {}
-	var by_x: Array = parts.keys()
+	var by_x: Array = ids.duplicate()
 	by_x.sort_custom(func(a: Variant, b: Variant) -> bool: return (parts[a].rect as Rect2).position.x < (parts[b].rect as Rect2).position.x)
+	var numbers: Dictionary = {}
+	var count: Dictionary = {}
 	for id: Variant in by_x:  # (each water's parts numbered west to east)
-		var water: String = String(parts[id].water)
-		count[water] = int(count.get(water, 0)) + 1
-		numbers[id] = count[water]
-	for id: Variant in ids:
-		var part: String = String(id)
-		var water: String = String(parts[id].water)
-		var spec: Array = MarketRules.WATERS[water]
-		var mine: bool = game.water_plots.has(part)
-		var sub: String = tr("Yours") if mine else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else Money.t("%d銭") % int(spec[1]))
-		var c: Button = w.card("land", tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), int(numbers[id])], sub,
-			not mine and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
-			func() -> void: _buy_farm_water_part(part), Color("8fd694") if mine else Color("ffd27a"))
-		if part == _farm_water_pick and not mine:
-			BuildShop.tag(c, tr("Clicked"), Color("d8902e"))
+		var wn: String = String(parts[id].water)
+		count[wn] = int(count.get(wn, 0)) + 1
+		numbers[id] = count[wn]
+	if not parts.has(_farm_water_pick) or game.water_plots.has(_farm_water_pick):
+		_farm_water_pick = ""
+		by_x.sort_custom(func(a: Variant, b: Variant) -> bool:
+			return MarketRules.WATER_ORDER.find(String(parts[a].water)) < MarketRules.WATER_ORDER.find(String(parts[b].water)))
+		for id: Variant in by_x:
+			if not game.water_plots.has(String(id)):
+				_farm_water_pick = String(id)
+				break
+	var area: Rect2 = _farm_water_area(parts)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	var map := WaterMap.new()
+	map.game = game
+	map.terrain = terrain
+	map.parts = parts
+	map.part_at = func(x: float, z: float) -> String: return MarketRules.farm_water_plot_at(terrain, x, z)
+	map.map_area = area
+	map.photo = _farm_photo
+	map.photo_rect = area
+	map.selected = _farm_water_pick
+	var size: Vector2 = WaterMap.size_for_area(area, 300.0)
+	if size.x > 520.0:  # (a wide farm: as wide as fits, less tall)
+		size = WaterMap.size_for_area(area, 300.0 * 520.0 / size.x + 20.0)
+	map.custom_minimum_size = size
+	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	map.picked.connect(func(chosen: String) -> void:
+		_farm_water_pick = chosen
+		w._refresh = 0.0)
+	row.add_child(map)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 8)
+	side.custom_minimum_size = Vector2(200, 0)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(side)
+	w.row(row)
+	var owned_n: int = ids.filter(func(id: Variant) -> bool: return game.water_plots.has(String(id))).size()
+	side.add_child(_wrapped(tr("%d of %d parts of the water are yours.") % [owned_n, ids.size()], 9, Color(UiPanel.TEXT, 0.7)))
+	if _farm_water_pick.is_empty():
+		side.add_child(_wrapped(tr("All the waters are yours."), 12, UiPanel.TEXT))
+		return
+	var part: String = _farm_water_pick
+	var water: String = String(parts[part].water)
+	var spec: Array = MarketRules.WATERS[water]
+	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), int(numbers[part])], 14, Color("ffd27a")))
+	var open_now: bool = game.level >= int(spec[0])
+	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 24.0, Color("ffd27a")))
+	if not open_now:
+		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[0]), 24.0, UiStyle.MUTED))
+	side.add_child(_wrapped(tr("Once yours, things may go on this part of the water; its first part also opens its fishing."), 9,
+		Color(UiPanel.TEXT, 0.7)))
+	var buy_b: Button = UiStyle.button(tr("Buy this part"), 11)
+	buy_b.disabled = not (open_now and game.coins >= int(spec[1]))
+	buy_b.pressed.connect(func() -> void: _buy_farm_water_part(part))
+	side.add_child(buy_b)
+
+
+func _farm_terrain() -> WorldTerrain:
+	var farm := places.places.get(&"farm") as PlaceBase
+	return farm.terrain if farm != null and farm.terrain != null else load(FarmBase.TERRAIN) as WorldTerrain
+
+
+## D645: the farm's ground the waters' map shows: every part, with a little land around.
+func _farm_water_area(parts: Dictionary) -> Rect2:
+	var r := Rect2()
+	for id: Variant in parts:
+		r = (parts[id].rect as Rect2) if not r.has_area() else r.merge(parts[id].rect as Rect2)
+	return r.grow(12.0)
+
+
+var _farm_photo: Texture2D = null
 
 
 func _buy_farm_water_part(part: String) -> void:
@@ -9305,6 +9357,28 @@ func _open_water(water: String) -> void:
 func open_waters() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Waters")
+	# D645: the farm itself, live from above, under the waters' map (as the land office shows the market)
+	_farm_photo = null
+	var farm := places.places.get(&"farm") as PlaceBase
+	if farm != null and farm.is_inside_tree():
+		var area: Rect2 = _farm_water_area(MarketRules.farm_water_plots(_farm_terrain()))
+		var live := SubViewport.new()
+		live.name = "LiveMap"
+		live.size = Vector2i(int(round(720.0 * area.size.x / area.size.y)), 720)
+		live.world_3d = farm.get_world_3d()
+		live.msaa_3d = Viewport.MSAA_2X
+		live.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var cam := Camera3D.new()
+		cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+		cam.size = area.size.y
+		cam.near = 1.0
+		cam.far = 300.0
+		live.add_child(cam)
+		w.add_child(live)
+		cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
+		cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+		cam.current = true
+		_farm_photo = live.get_texture()
 	w.tabs = [["ayu", tr("Waters"), _store_waters]]
 	open_window(w)
 

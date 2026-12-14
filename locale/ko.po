@@ -1509,9 +1509,6 @@ msgstr "찌가 빛 안에 들어오면 클릭!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "클릭: 배우기 · 우클릭: 되돌리기 · 드래그: 이동 · 휠: 확대/축소"
 
-msgid "Clicked"
-msgstr "클릭한 곳"
-
 msgid "Close"
 msgstr "닫기"
 

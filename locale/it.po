@@ -1509,9 +1509,6 @@ msgstr "Clicca quando il galleggiante è nella luce!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Clic: impara · Clic destro: riprendi · Trascina: muovi · Rotellina: zoom"
 
-msgid "Clicked"
-msgstr "Cliccata"
-
 msgid "Close"
 msgstr "Chiudi"
 

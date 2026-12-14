@@ -1509,9 +1509,6 @@ msgstr "Нажмите, когда поплавок в свете!"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Клик: изучить · ПКМ: вернуть · Перетаскивание: двигать · Колесо: масштаб"
 
-msgid "Clicked"
-msgstr "Выбранная"
-
 msgid "Close"
 msgstr "Закрыть"
 

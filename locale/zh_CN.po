@@ -1509,9 +1509,6 @@ msgstr "浮标进入光圈时点击！"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "点击：学习 · 右键：退回 · 拖动：移动 · 滚轮：缩放"
 
-msgid "Clicked"
-msgstr "你点的"
-
 msgid "Close"
 msgstr "关闭"
 
