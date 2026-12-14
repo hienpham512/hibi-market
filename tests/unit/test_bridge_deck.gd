@@ -3,8 +3,11 @@ extends "res://tests/test_case.gd"
 
 
 func _quad(p: PlaceBase, x0: float, z0: float, x1: float, z1: float, y: float) -> void:
-	p._rasterise(Vector3(x0, y, z0), Vector3(x1, y, z0), Vector3(x1, y, z1))
-	p._rasterise(Vector3(x0, y, z0), Vector3(x1, y, z1), Vector3(x0, y, z1))
+	var pts: Array = []  # (D575: rasterised into a list, then added to the layers)
+	p._rasterise(Vector3(x0, y, z0), Vector3(x1, y, z0), Vector3(x1, y, z1), pts)
+	p._rasterise(Vector3(x0, y, z0), Vector3(x1, y, z1), Vector3(x0, y, z1), pts)
+	for e: Array in pts:
+		p._add_layer(e[0], float(e[1]))
 
 
 func test_the_deck_not_the_rail() -> void:

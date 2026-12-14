@@ -109,7 +109,8 @@ func sync() -> void:
 		var want: Variant = wanted.get(uid)
 		if want == null or have.is_empty() or Vector2i(int(want.x), int(want.z)) != have.at or int(want.turn) != int(have.turn) \
 				or bool(want.get("bp", false)) != bool(have.bp) or int(want.get("q", -1)) != int(have.get("q", -1)) \
-				or float(want.get("size", 1.0)) != float(have.get("size", 1.0)) or String(want.get("water", "top")) != String(have.get("water", "top")):
+				or float(want.get("size", 1.0)) != float(have.get("size", 1.0)) or String(want.get("water", "under")) != String(have.get("water", "under")) \
+				or float(want.get("ox", 0.0)) != float(have.get("ox", 0.0)) or float(want.get("oz", 0.0)) != float(have.get("oz", 0.0)):
 			_despawn(uid)
 	for uid: String in wanted:
 		if not nodes.has(uid):
@@ -129,9 +130,13 @@ func _spawn(p: Dictionary) -> void:
 	var surface: String = String(p.get("surface", ""))
 	grid.add(uid, d, at, turn, bp, host, surface, int(p.get("q", -1)))
 	grid.pieces[uid]["size"] = float(p.get("size", 1.0))  # (D570: what it was built with, for sync())
-	grid.pieces[uid]["water"] = String(p.get("water", "top"))
+	grid.pieces[uid]["water"] = String(p.get("water", "under"))
+	grid.pieces[uid]["ox"] = float(p.get("ox", 0.0))
+	grid.pieces[uid]["oz"] = float(p.get("oz", 0.0))
 	var center: Vector3 = grid.piece_center(d, at, turn, int(grid.pieces[uid].q))
-	center.y = _floor_height(d, center, String(p.get("water", "top")))  # (D570: on the water or under it)
+	center.x += float(p.get("ox", 0.0))  # (D576: exactly where it was set down)
+	center.z += float(p.get("oz", 0.0))
+	center.y = _floor_height(d, center, String(p.get("water", "under")))  # (D570: on the water or under it; D576 under by default)
 	var size: float = float(p.get("size", 1.0))
 	if not host.is_empty():  # (polish-01 item 39: on its host's surface)
 		center = _on_surface(host, surface, center)
@@ -393,7 +398,7 @@ func _on_surface(host: String, surface: String, center: Vector3) -> Vector3:
 	return center
 
 
-func _floor_height(d: BuildPieceData, center: Vector3, water: String = "top") -> float:
+func _floor_height(d: BuildPieceData, center: Vector3, water: String = "under") -> float:
 	if d.on_water or d.bridge:
 		return LookDev.WATER_LEVEL if d.category == BuildPieceData.Category.BOAT or d.id == &"pier" or d.id == &"ruin_pier" or d.id == &"pier_platform" else 0.0
 	var h: float = market.terrain.height(center.x, center.z) if market.terrain != null else 0.0

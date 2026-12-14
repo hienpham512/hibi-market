@@ -68,6 +68,9 @@ var pace: float = WALK_PACE
 ## to decide the rig"): a tsukumo's own motion, the whole model at once: working, it rocks side to side and hops;
 ## walking, it waddles leaning forward with little hops; standing, a gentle sway. Over the float and bob.
 @export var spirit_motion: bool = false
+## D575 (the owner: "why are the NPCs still there in build mode?"): every character hidden while either build mode is
+## on (GamePlay sets it each frame); they go on with their day unseen.
+static var hidden_for_build: bool = false
 var _moving_now: bool = false
 var _sway: Vector3 = Vector3.ZERO  # (the eased lean x, roll z and hop y)
 @export var animal_scale: float = 1.0
@@ -444,7 +447,7 @@ func _wanted_presence() -> float:
 
 func _apply_presence() -> void:
 	var t: float = smoothstep(0.0, 1.0, _presence)
-	visible = _presence > 0.001
+	visible = _presence > 0.001 and not hidden_for_build  # (D575: nobody in the way while building)
 	if model != null:
 		model.scale = Vector3.ONE * maxf(t, 0.001) * _forms[_form].size * _morph_scale()
 		# (D531: a high floater, a night tsukumo, bobs more: plainly afloat)

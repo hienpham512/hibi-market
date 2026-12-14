@@ -4638,6 +4638,7 @@ func _build_shot(name: String) -> void:
 # --- labels over things ------------------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	MarketCharacter.hidden_for_build = build.active or (builder != null and builder.active)  # (D575)
 	_session_light()
 	_update_hover(delta)
 	_follow_held()

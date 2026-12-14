@@ -166,6 +166,8 @@ func _ready() -> void:
 	skip_title = false
 	if _loading != null:
 		await _loading_step(0.97, tr("Lighting the lanterns…"))
+		if game.rules is MarketRules:  # (D575: the rules' market grid read from the land now, 0.7 s once, not on the first build)
+			(game.rules as MarketRules).market_grid()
 		await BuildBudget.finish()  # (what the builders deferred runs now, on the finished places, one a frame)
 		for p: Node in places.values():
 			while p is PlaceBase and (p as PlaceBase).land_busy:

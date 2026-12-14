@@ -13,8 +13,9 @@ extends Node
 ##   for or not); Discard (asked first) puts everything back as it was.
 ## Moves go straight into the game's saved layout changes (GameState.edits); what costs or pays is a request on Done.
 
-const GRID: float = 0.5
-const GRID_BUILDING: float = 1.0
+## D576 (the owner: "free move, following the mouse exactly"): placing and moving follow the mouse (a centimetre step).
+const GRID: float = 0.01
+const GRID_BUILDING: float = 0.01
 
 var game: GameState
 var hud: GameHud
@@ -698,7 +699,7 @@ func _on_action(id: String) -> void:
 		"water":  # (D570: on the water, or set down under it)
 			var key2: String = _look_key(c)
 			var looks2: Dictionary = game.place_edits(&"farm").get("looks", {})
-			var next: String = "top" if String((looks2.get(key2, {}) as Dictionary).get("water", "top")) == "under" else "under"
+			var next: String = "top" if String((looks2.get(key2, {}) as Dictionary).get("water", "under")) == "under" else "under"  # (D576)
 			var r2: BackendResult = await play.ask(&"set_piece_look", {"key": key2, "water": next})
 			if r2.accepted:
 				p.apply_look(_look_node(c), key2)
@@ -793,7 +794,10 @@ func _screen_top(node: Node3D) -> Vector2:
 func _ground(p: PlaceBase, at: Vector3) -> float:
 	if p.terrain == null:
 		return 0.0
-	return maxf(p.terrain.height(at.x, at.z), 0.0) if p.terrain.flatness(at.x, at.z) < 0.99 else 0.0
+	var h: float = p.terrain.height(at.x, at.z)
+	if h < LookDev.WATER_LEVEL:  # (D576: over water it rests on the bed unless set afloat (the Water button))
+		return h
+	return maxf(h, 0.0) if p.terrain.flatness(at.x, at.z) < 0.99 else 0.0
 
 
 ## Room to set it down: on dry land, and its footprint over nothing else's (polish-01 item 21: footprints, not

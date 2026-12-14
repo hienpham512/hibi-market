@@ -1003,7 +1003,7 @@ func _on_action(id: String) -> void:
 					m.world.sync())
 		"water":  # (D570: on the water, or set down under it)
 			var entry2: Dictionary = MarketRules.find_piece(game, uid)
-			var next: String = "under" if String(entry2.get("water", "top")) == "top" else "top"
+			var next: String = "top" if String(entry2.get("water", "under")) == "under" else "under"  # (D576: under by default)
 			var r2: BackendResult = await play.ask(&"set_piece_look", {"uid": uid, "water": next})
 			if r2.accepted:
 				m.world.sync()
@@ -1376,6 +1376,11 @@ func _update_ghost() -> void:
 	_cell = at
 	var host_here: bool = not String(spot.get("host", "")).is_empty()
 	var center: Vector3 = m.world.grid.piece_center(d, at, turn, -1 if host_here else _q)
+	_off = Vector2.ZERO
+	if MarketGrid.free_placement and not d.ground and not host_here:  # (D576: exactly under the mouse, not on its cell)
+		_off = Vector2(point.x - center.x, point.z - center.z)
+		center.x = point.x
+		center.z = point.z
 	center.y = m.world._floor_height(d, center)
 	var host: String = String(spot.get("host", ""))
 	if not host.is_empty():  # (it snaps onto the host's surface, and the host glows: green, it fits there)
@@ -1398,6 +1403,10 @@ func _update_ghost() -> void:
 		_reason.text = tr(String(r[1]))
 		_reason_icon.texture = Icons.line_texture(String(r[0]))
 		_reason_box.position = _mouse + Vector2(18, 12)
+
+
+## D576: how far from its cell's middle the held piece is (metres), sent with the place or the move.
+var _off: Vector2 = Vector2.ZERO
 
 
 ## Polish-01 item 39: the host the held piece would sit on, lit while it fits there (one at a time).
@@ -1529,7 +1538,7 @@ func _try_place(from_click: bool) -> void:
 			hud.toast(tr("None left: Buy one more (bottom left)"))
 		return
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
-		"blueprint": not own, "owned_only": own, "cart": not own, "q": q, "confirmed": true})  # (polish-04: one's own, or the cart's: nothing paid now, no card)
+		"blueprint": not own, "owned_only": own, "cart": not own, "q": q, "confirmed": true, "ox": _off.x, "oz": _off.y})  # (D576)  # (polish-04: one's own, or the cart's: nothing paid now, no card)
 	if r.accepted:
 		await _keep_fine(String(r.data.uid))
 		if _new_size != 1.0:  # (D572: placed at the size chosen in hand)
@@ -1559,7 +1568,8 @@ func _drop() -> void:
 	var from_q: int = int(p.get("q", -1))
 	# the owner, 12 Dec ("where it can't stand, just don't allow it and keep it selected"): the rules decide (a spot
 	# with no path yet is fine: they lay one, as the green footprint says); refused, the piece stays in hand
-	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn, "q": _q})
+	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn, "q": _q,
+		"ox": _off.x, "oz": _off.y})  # (D576: exactly where the mouse is)
 	if not r.accepted:
 		return
 	var shown: Node3D = m.world.nodes.get(uid) as Node3D

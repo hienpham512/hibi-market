@@ -4,10 +4,29 @@ extends RefCounted
 ## both build modes: soft see-through patches on the ground, green where it fits, red where not, a pale gold for the
 ## cells in front that need a path. The market draws them per grid cell; the farm (no grid) one rounded patch.
 
-## D571 (the owner: "not the footprint: the outline of the object's bottom; I like the old look"): the old soft patch,
-## sized to the whole object's base (object_rect), not its grid cells.
-const OK: Color = Color(0.55, 1.0, 0.62, 0.2)
-const BAD: Color = Color(1.0, 0.42, 0.36, 0.26)
+## D571, D576 (the owner: "a thin line round its base"): a thin line tracing the whole object's base (object_rect), no
+## fill: green where it may stand, red where not.
+const OK: Color = Color(0.45, 1.0, 0.55, 0.95)
+const BAD: Color = Color(1.0, 0.36, 0.3, 0.95)
+const LINE_M: float = 0.07  # (the line's width, metres: the same however big the thing)
+const OUTLINE_SHADER: String = """
+shader_type spatial;
+render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_never;
+uniform vec4 tint : source_color = vec4(0.45, 1.0, 0.55, 0.95);
+uniform float line_m = 0.07;
+varying vec2 size_m;
+void vertex() {
+	size_m = vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[2].xyz));
+}
+void fragment() {
+	vec2 d2 = min(UV, 1.0 - UV) * size_m;
+	float d = min(d2.x, d2.y);
+	float line = 1.0 - smoothstep(line_m * 0.6, line_m, d);
+	ALBEDO = tint.rgb;
+	ALPHA = tint.a * line;
+}
+"""
+static var _outline: Shader
 const FRONT: Color = Color(1.0, 0.86, 0.5, 0.16)
 const PICK: Color = Color(1.0, 0.88, 0.5, 0.16)  # (copying: the area chosen)
 
@@ -59,11 +78,12 @@ static func soft_texture() -> ImageTexture:
 static func patch() -> MeshInstance3D:
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_texture = soft_texture()
-	m.disable_receive_shadows = true
+	if _outline == null:
+		_outline = Shader.new()
+		_outline.code = OUTLINE_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = _outline
+	m.set_shader_parameter(&"line_m", LINE_M)
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
 	mi.material_override = m

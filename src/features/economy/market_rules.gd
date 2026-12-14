@@ -419,6 +419,22 @@ func _set_piece_look(r: BackendRequest) -> BackendResult:
 	return _ok()
 
 
+## D576 (the owner: "moving still counts the footprint: free, following the mouse"): a piece keeps its cell (for the
+## paths and the walkers) and how far from that cell's middle it was set down, metres (ox, oz), at most OFFSET_MOST.
+const OFFSET_MOST: float = 3.0
+
+
+static func _keep_offset(entry: Dictionary, payload: Dictionary) -> void:
+	var ox: float = clampf(float(payload.get("ox", 0.0)), -OFFSET_MOST, OFFSET_MOST)
+	var oz: float = clampf(float(payload.get("oz", 0.0)), -OFFSET_MOST, OFFSET_MOST)
+	if absf(ox) < 0.01 and absf(oz) < 0.01:
+		entry.erase("ox")
+		entry.erase("oz")
+	else:
+		entry["ox"] = snappedf(ox, 0.01)
+		entry["oz"] = snappedf(oz, 0.01)
+
+
 ## A factory's upgrade step (1 as built .. FACTORY_STEPS.size()).
 static func factory_step(state: GameState, ws: String) -> int:
 	return clampi(int(state.factory_steps.get(ws, 1)), 1, FACTORY_STEPS.size())
@@ -1987,6 +2003,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var uid := "p%d" % game.next_uid
 	game.next_uid += 1
 	var entry: Dictionary = {"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid}
+	_keep_offset(entry, r.payload)  # (D576)
 	if not String(spot.get("host", "")).is_empty():
 		entry["on"] = String(spot.host)
 		entry["surface"] = String(spot.surface)
@@ -2079,6 +2096,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	p.x = at.x
 	p.z = at.y
 	p.turn = turn
+	_keep_offset(p, r.payload)  # (D576: exactly where the mouse set it down)
 	p.erase("on")
 	p.erase("surface")
 	p.erase("q")

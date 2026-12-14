@@ -378,8 +378,8 @@ func apply_look(node: Node3D, key: String) -> void:
 	node.scale = (node.get_meta(&"base_scale") as Vector3) * float(look.get("size", 1.0))
 	if look.has("water") and terrain != null:
 		var bed: float = terrain.height(node.position.x, node.position.z)
-		if bed < WATER_LEVEL + 0.3:  # (over water)
-			node.position.y = bed if String(look.water) == "under" else WATER_LEVEL
+		if bed < WATER_LEVEL + 0.3:  # (over water; D576: under it unless set afloat)
+			node.position.y = bed if String(look.get("water", "under")) == "under" else WATER_LEVEL
 
 
 ## A model's bounds in its own space (its meshes; the sign and the ground shade come after).
@@ -939,8 +939,7 @@ var _decks_dirty: bool = true
 
 
 func walk_height(x: float, z: float) -> float:
-	if _decks_dirty:
-		_build_decks()
+	_ensure_decks()
 	var ground: float = terrain.height(x, z) if terrain != null else 0.0
 	var cell := Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL))
 	var deck: Variant = _decks.get(cell)
@@ -949,8 +948,7 @@ func walk_height(x: float, z: float) -> float:
 
 ## Polish-02 #16: whether (x, z) is on a bridge's or pier's deck (walkers keep to its middle there: never on a rail).
 func on_deck(x: float, z: float) -> bool:
-	if _decks_dirty:
-		_build_decks()
+	_ensure_decks()
 	var ground: float = terrain.height(x, z) if terrain != null else 0.0
 	var deck: Variant = _decks.get(Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL)))
 	return deck != null and float(deck) > ground + 0.15
@@ -1021,11 +1019,91 @@ func _build_decks() -> void:
 	_build_decks_in(false)  # (never pauses: done at once)
 
 
+## D575 (the owner: "every action in build mode is laggy": the decks were rebuilt at once after every change, 0.3-0.7
+## s): the first map is built at once; after a change the old map keeps serving while a new one is built over the next
+## frames (MESHES_A_FRAME a frame), then takes its place. A change meanwhile builds again after.
+const MESHES_A_FRAME: int = 40
+var _deck_building: bool = false
+var _decks_built_once: bool = false
+
+
+func _ensure_decks() -> void:
+	if not _decks_dirty:
+		return
+	if not _decks_built_once or not is_inside_tree():
+		_build_decks()
+		return
+	if not _deck_building:
+		_rebuild_decks_later()
+
+
+func _rebuild_decks_later() -> void:
+	_deck_building = true
+	_decks_dirty = false
+	_deck_memo.clear()
+	var layers: Dictionary = {}
+	var seen_keys: Dictionary = {}
+	var k: int = 0
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		k += 1
+		if k % MESHES_A_FRAME == 0:
+			await get_tree().process_frame
+			if not is_inside_tree():
+				_deck_building = false
+				return
+		if not is_instance_valid(node):
+			continue
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
+			continue
+		var cached: Dictionary = _deck_points(mi)
+		seen_keys[mi.get_instance_id()] = true
+		for e: Array in cached.pts:
+			_add_layer_to(layers, e[0], float(e[1]))
+	for key: Variant in _deck_cache.keys():
+		if not seen_keys.has(key):
+			_deck_cache.erase(key)
+	var decks: Dictionary = {}
+	await _resolve_into(layers, decks, true)
+	if not is_inside_tree():
+		_deck_building = false
+		return
+	_layers = layers
+	_decks = decks
+	_wet_links.clear()
+	_deck_building = false
+	if _decks_dirty:  # (changed again meanwhile)
+		_rebuild_decks_later()
+
+
+## A deck mesh's [cell, height] pairs, from the cache while its place and mesh are the same.
+func _deck_points(mi: MeshInstance3D) -> Dictionary:
+	var t: Transform3D = mi.global_transform
+	var key: int = mi.get_instance_id()
+	var cached: Dictionary = _deck_cache.get(key, {})
+	if cached.is_empty() or cached.xf != t or cached.mesh != mi.mesh:
+		var pts: Array = []
+		var faces: PackedVector3Array = _faces_of(mi.mesh)
+		for i: int in range(0, faces.size(), 3):
+			var a: Vector3 = t * faces[i]
+			var b: Vector3 = t * faces[i + 1]
+			var c: Vector3 = t * faces[i + 2]
+			var n: Vector3 = (b - a).cross(c - a)
+			if n.length() < 0.00001 or absf(n.normalized().y) < 0.6:
+				continue  # (only the walkable, near-level faces)
+			_rasterise(a, b, c, pts)
+		cached = {"xf": t, "mesh": mi.mesh, "pts": pts}
+		_deck_cache[key] = cached
+	return cached
+
+
 ## D462: the decks rebuilt; `pausing` (a bridge placed while loading) gives the loading screen its frames.
 func _build_decks_in(pausing: bool) -> void:
 	_decks_dirty = false
 	_decks.clear()
 	_layers.clear()
+	_deck_memo.clear()  # (D575: worked out afresh each rebuild, once a node)
+	var seen_keys: Dictionary = {}
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
 		if pausing:
 			await BuildBudget.pause()
@@ -1037,16 +1115,18 @@ func _build_decks_in(pausing: bool) -> void:
 		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
 			continue
 		var t: Transform3D = mi.global_transform
-		var faces: PackedVector3Array = _faces_of(mi.mesh)
-		for i: int in range(0, faces.size(), 3):
-			var a: Vector3 = t * faces[i]
-			var b: Vector3 = t * faces[i + 1]
-			var c: Vector3 = t * faces[i + 2]
-			var n: Vector3 = (b - a).cross(c - a)
-			if n.length() < 0.00001 or absf(n.normalized().y) < 0.6:
-				continue  # (only the walkable, near-level faces)
-			_rasterise(a, b, c)
+		# (D575: each deck's cells kept while it stays where it is: setting one thing down took 0.7 s, rasterising all
+		# 145,000 deck triangles again; now only what moved or is new)
+		var key: int = mi.get_instance_id()
+		var cached: Dictionary = _deck_points(mi)
+		seen_keys[key] = true
+		for e: Array in cached.pts:
+			_add_layer(e[0], float(e[1]))
+	for key: Variant in _deck_cache.keys():  # (the gone ones let go)
+		if not seen_keys.has(key):
+			_deck_cache.erase(key)
 	_resolve_layers()
+	_decks_built_once = true
 
 
 ## Polish-02 #16 (the owner: "NPCs walk on the bridge railings"): every level surface found over a spot is kept; the
@@ -1056,8 +1136,20 @@ var _layers: Dictionary = {}  # Vector2i cell -> PackedFloat32Array of surface h
 
 
 func _resolve_layers() -> void:
-	for cell: Vector2i in _layers:
-		var hs: PackedFloat32Array = _layers[cell]
+	_resolve_into(_layers, _decks, false)
+
+
+## Each cell's walkable height: of its layers, the one most of its neighbours share (a bridge's deck, not its rail).
+## `pausing`: a few thousand cells a frame (the rebuild in the background).
+func _resolve_into(layers: Dictionary, decks: Dictionary, pausing: bool) -> void:
+	var k: int = 0
+	for cell: Vector2i in layers:
+		k += 1
+		if pausing and k % 4000 == 0:
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+		var hs: PackedFloat32Array = layers[cell]
 		var best: float = hs[0]
 		var best_score: int = -1
 		for h: float in hs:
@@ -1066,7 +1158,7 @@ func _resolve_layers() -> void:
 				for dz: int in range(-2, 3):
 					if dx == 0 and dz == 0:
 						continue
-					var other: Variant = _layers.get(cell + Vector2i(dx, dz))
+					var other: Variant = layers.get(cell + Vector2i(dx, dz))
 					if other == null:
 						continue
 					for h2: float in other:
@@ -1076,22 +1168,56 @@ func _resolve_layers() -> void:
 			if score > best_score or (score == best_score and h < best):
 				best = h
 				best_score = score
-		_decks[cell] = best
+		decks[cell] = best
 
 
 func _is_deck(mi: MeshInstance3D) -> bool:
-	var p: Node = mi
-	while p != null and p != self:
-		var n: String = String(p.name).to_lower()
-		var path: String = p.scene_file_path.to_lower() if p.scene_file_path != "" else ""
-		for w: String in DECK_WORDS:
-			if n.contains(w) or path.contains(w):
-				return true
-		p = p.get_parent()
-	return false
+	return _deck_node(mi)
 
 
-func _rasterise(a: Vector3, b: Vector3, c: Vector3) -> void:
+## D575 (the owner: "every build action is laggy": setting a thing down took 0.7 s, 0.48 s of it here): whether a node
+## or any of its parents is a deck, each node worked out once per rebuild (thousands of meshes share their parents).
+var _deck_memo: Dictionary = {}
+
+
+func _deck_node(p: Node) -> bool:
+	if p == null or p == self:
+		return false
+	var id: int = p.get_instance_id()
+	if _deck_memo.has(id):
+		return bool(_deck_memo[id])
+	var n: String = String(p.name).to_lower()
+	var path: String = p.scene_file_path.to_lower() if p.scene_file_path != "" else ""
+	var deck: bool = false
+	for w: String in DECK_WORDS:
+		if n.contains(w) or path.contains(w):
+			deck = true
+			break
+	if not deck:
+		deck = _deck_node(p.get_parent())
+	_deck_memo[id] = deck
+	return deck
+
+
+## D575: each deck mesh's [cell, height] pairs, by its instance, while its place and mesh stay the same.
+var _deck_cache: Dictionary = {}
+
+
+## A cell's height added to its layers (heights within 4 cm are one).
+func _add_layer(cell: Vector2i, y: float) -> void:
+	_add_layer_to(_layers, cell, y)
+
+
+func _add_layer_to(layers: Dictionary, cell: Vector2i, y: float) -> void:
+	var hs: PackedFloat32Array = layers.get(cell, PackedFloat32Array())
+	for h: float in hs:
+		if absf(h - y) < 0.04:
+			return
+	hs.append(y)
+	layers[cell] = hs
+
+
+func _rasterise(a: Vector3, b: Vector3, c: Vector3, out: Array) -> void:
 	var lo := Vector2(minf(a.x, minf(b.x, c.x)), minf(a.z, minf(b.z, c.z)))
 	var hi := Vector2(maxf(a.x, maxf(b.x, c.x)), maxf(a.z, maxf(b.z, c.z)))
 	for cx: int in range(floori(lo.x / DECK_CELL), floori(hi.x / DECK_CELL) + 1):
@@ -1101,16 +1227,7 @@ func _rasterise(a: Vector3, b: Vector3, c: Vector3) -> void:
 			var y: Variant = _height_in(a, b, c, px, pz)
 			if y == null:
 				continue
-			var cell := Vector2i(cx, cz)
-			var hs: PackedFloat32Array = _layers.get(cell, PackedFloat32Array())
-			var seen: bool = false
-			for h: float in hs:
-				if absf(h - float(y)) < 0.04:
-					seen = true
-					break
-			if not seen:
-				hs.append(float(y))
-				_layers[cell] = hs
+			out.append([Vector2i(cx, cz), float(y)])
 
 
 ## The triangle's height at (x, z), null outside it.
@@ -1191,8 +1308,7 @@ func bank_bridge(model: Node3D) -> void:
 
 ## The deck's own height at (x, z) (a bridge's, pier's or boardwalk's walkable top), -INF where there is none.
 func _deck_at(x: float, z: float) -> float:
-	if _decks_dirty:
-		_build_decks()
+	_ensure_decks()
 	var deck: Variant = _decks.get(Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL)))
 	return float(deck) if deck != null else -INF
 

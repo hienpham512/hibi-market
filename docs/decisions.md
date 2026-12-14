@@ -7050,3 +7050,20 @@ top of the legs; the root deforms nothing; every bone's old weights cleared befo
 (backup in art_source/characters/c01_hana/work/): the feet, shins and thighs now follow only their own leg bones;
 mid-stride her shoes step whole (docs/screenshots/hana_walk_before_after.png, local).
 A scan found 27 more of the cast with some leg weight on the chest, root, spine or head (6–57%): not re-rigged yet.
+
+## D575 — Build mode without the lag; nobody in the way (14 Dec 2026)
+The owner: "every action with an object in build mode is so laggy; why are the NPCs still there in build mode?".
+Measured (tools/smoke/build_action_probe.gd, -- --keep-speed): frames cost the same in build mode as in play (~25 ms);
+the lag was each action: the first one after loading built the rules' market grid from the land (0.74 s, once: now
+during the loading screen), and every change rebuilt the walkable decks at once (145,000 triangles, 0.3–0.5 s): each
+deck mesh's cells are cached while it stays put, and after a change the old map serves while a new one is built over
+the next frames (PlaceBase._rebuild_decks_later). Set down 0.81 s → ~50 ms. MarketCharacter.hidden_for_build: every
+character hidden while either build mode is on (they go on with their day unseen).
+
+## D576 — Free movement, under the water by default, a thin line round the base (14 Dec 2026)
+The owner: "moving still counts the footprint: free" (chosen: follow the mouse exactly); "remove the floating on water:
+under the water by default"; for the patch under an object: "a thin line round its base". Market pieces keep their
+cell and how far from its middle they were set down (ox, oz, at most 3 m: MarketRules._keep_offset), drawn there; the
+ghost follows the mouse exactly. The farm's placing steps 1 cm. Over water a thing rests on the bed unless the Water
+button sets it afloat (market and farm). Footprint: a thin line (a shader, the same width however big) tracing the whole
+object's base, green or red, no fill.

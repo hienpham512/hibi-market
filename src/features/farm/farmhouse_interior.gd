@@ -270,7 +270,7 @@ func _outline_room(on: bool) -> void:
 	var r: Rect2 = RECTS[rooms[clampi(_room_pick, 0, rooms.size() - 1)]]
 	_room_patch.position = Vector3(r.get_center().x, 0.06, r.get_center().y)
 	_room_patch.scale = Vector3(r.size.x + 0.4, 1.0, r.size.y + 0.4)
-	Footprint.tint(_room_patch, Color(1.0, 0.82, 0.42, 0.35))
+	Footprint.tint(_room_patch, Color(1.0, 0.82, 0.42, 0.9))
 	_room_patch.visible = true
 
 
