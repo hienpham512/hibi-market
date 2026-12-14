@@ -22,16 +22,24 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 	b.clip_text = true
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_show(b, choices, chosen)
+	# (D563, the owner's log: picking a job refreshed the window, which freed this field while its picker still held it:
+	# the field held loosely; the choice made first, the field updated only if it is still there)
+	var ref: WeakRef = weakref(b)
 	b.pressed.connect(func() -> void:
+		var field := ref.get_ref() as Button
+		if field == null or not field.is_inside_tree():
+			return
 		var p := CardPicker.new()
 		p.title_text = sheet_title
 		p.options = choices
-		p.current = int(b.get_meta(&"chosen", chosen))
+		p.current = int(field.get_meta(&"chosen", chosen))
 		p.on_pick = func(i: int) -> void:
-			b.set_meta(&"chosen", i)
-			_show(b, choices, i)
+			var still := ref.get_ref() as Button
+			if still != null:
+				still.set_meta(&"chosen", i)
+				_show(still, choices, i)
 			picked.call(i)
-		b.get_tree().root.add_child(p))
+		field.get_tree().root.add_child(p))
 	return b
 
 

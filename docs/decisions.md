@@ -6967,3 +6967,9 @@ The owner's log: "_staff_work: Parameter data.tree is null … process_frame on 
 helpers' rounds wait a frame between turns; after a reload (to the title, New game, the dev account) the old GamePlay
 resumed outside the tree. _staff_work and _helper_turn check is_inside_tree() before and after each wait (and the farm
 still being there) and stop. Checked: tests, a test play and the dev account's reload, clean.
+
+## D563 — The job picker no longer touches a field that was rebuilt (14 Dec 2026)
+The owner's log ("Lambda capture at index 3 was freed … card_picker.gd:29 get_meta on null", the helper's job picker):
+choosing a job refreshes the window, which rebuilds the row and frees the field the picker held. CardPicker.button holds
+its field by a WeakRef: the choice is made first, the field updated only if it is still there; a press on a field no
+longer in the tree does nothing. Probe tools/smoke/picker_probe.gd (a job chosen twice, the window refreshed): clean.
