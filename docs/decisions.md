@@ -7195,3 +7195,11 @@ is full: 24 citizens at most. This home brings no one new." Probe tools/smoke/cr
 The owner: "why can't I open Chapters any more?" (every chapter done). D586 hid the empty card once the story was over,
 and the Chapters button only shows or hides that card, so it showed nothing. Now the card says "Every chapter is
 complete: the Great Lantern burns again. Keep growing your town!" (a line of words, no bar, no Claim).
+
+## D594 — The chapters' book (14 Dec 2026)
+The owner: "when every chapter is finished, the Chapters button shows the book of chapters, like the people's story
+books". StoryBook gained a title over its contents and an optional chapter title (no hearts for this book); GamePlay
+.open_chapters_book: the title page with Chief Kuroda and "The story", the contents (Chapter n · its title), then a
+spread for each chapter: its number in kanji, its title, and its scenes' words with who said them. With the story over
+(story_seen -1) the HUD's Chapters button opens it (GameHud.story_done, chapters_book_pressed); before, it still shows
+the chapter's goals.

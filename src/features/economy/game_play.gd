@@ -65,6 +65,7 @@ func _ready() -> void:
 	walk.play = self
 	add_child(walk)
 	hud.walk_pressed.connect(walk.toggle)
+	hud.chapters_book_pressed.connect(func() -> void: open_chapters_book())  # (D594)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
@@ -226,6 +227,7 @@ func _show_goals() -> void:
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
+	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over; D593, the owner: "why can't I open
 		# Chapters any more": an empty card never showed: now it says the story is complete)
 		hud.show_goals([{"icon": "book", "text": tr("Every chapter is complete: the Great Lantern burns again. Keep growing your town!"),
@@ -10937,6 +10939,32 @@ func _npc_story(w: CatalogWindow, who: String) -> void:
 
 ## D497 (the owner: "the character story like a book with pages"): someone's story as a book (StoryBook), at chapter
 ## `at` (0: its first spread, the contents).
+## D594 (the owner: "when every chapter is finished, Chapters shows the book of chapters, like the people's"): the
+## town's story as a book: a page for each chapter read (its number, its title, its scenes' words, who said them).
+func open_chapters_book(at: int = 0) -> void:
+	var book := StoryBook.new()
+	book.who_name = tr("HIBI Market")
+	book.book_title = tr("The story")
+	book.portrait = CustomerBook.portrait(&"x01_kuroda")
+	book.hearts = -1
+	var n: int = 1
+	while _chapter(n) != null:
+		var ch: StoryChapter = _chapter(n)
+		var words: PackedStringArray = PackedStringArray()
+		for line: String in Array(ch.intro) + Array(ch.outro):
+			var parts: PackedStringArray = line.split("|", true, 1)
+			var said: String = tr(parts[1] if parts.size() > 1 else parts[0])
+			var who_path: String = "res://data/characters/%s.tres" % parts[0] if parts.size() > 1 else ""
+			var data := load(who_path) as CastCharacterData if not who_path.is_empty() and ResourceLoader.exists(who_path) else null
+			words.append(("%s:  %s" % [tr(data.display_name), said]) if data != null else said)
+		var read: bool = game.story_seen.has(-1) or n < game.chapter
+		book.chapters.append([n, "\n\n".join(words), 0, read, tr(ch.title)])
+		n += 1
+	book.start_at = at
+	hud.close_popups()
+	add_child(book)
+
+
 func open_story_book(who: String, at: int = 0) -> void:
 	var pr: CustomerProfile = _profile(who)
 	var book := StoryBook.new()

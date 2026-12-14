@@ -103,6 +103,9 @@ const DOCK_CELL: float = 70.0
 var _burger: Button                    # (polish-02 #17)
 var _burger_card: UiPanel
 var _chapters: Button
+## D594: every chapter done: the Chapters button opens their book.
+var story_done: bool = false
+signal chapters_book_pressed
 var _goals_hidden: bool = false        # (Chapters hides or shows the chapter's goals)
 var _customers: HBoxContainer          # (polish-02 #19: customers in town now)
 ## D247: the interface is hidden (Hide UI): only the notifications and a small eye to bring it back.
@@ -278,8 +281,11 @@ func _ready() -> void:
 	_chapters = _labelled_button("book", tr("Chapters"))
 	_chapters.tooltip_text = tr("Chapters: this chapter's goals")
 	_chapters.pressed.connect(func() -> void:
-		_goals_hidden = not _goals_hidden
-		_burger_card.visible = false)
+		_burger_card.visible = false
+		if story_done:  # (D594, the owner: "once every chapter is done, Chapters shows the book of chapters")
+			chapters_book_pressed.emit()
+			return
+		_goals_hidden = not _goals_hidden)
 	row2.add_child(_chapters)
 	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_burger_card.name = "BurgerMenu"

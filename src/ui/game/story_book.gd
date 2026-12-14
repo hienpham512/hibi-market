@@ -24,7 +24,9 @@ var who_name: String = ""
 var portrait: Texture2D
 var hearts: int = 0
 var likes: Array = []
-var chapters: Array = []
+var chapters: Array = []  # [number, text, hearts, opened, (title: D594)]
+## D594: the town's own story (the chapters' book): no hearts on the title page; `book_title` over its contents.
+var book_title: String = ""
 var start_at: int = 0  # 0: the contents; n: chapter n
 
 var _spread: int = 0
@@ -181,11 +183,12 @@ func _fill_title() -> void:
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(pic)
 	col.add_child(_text(who_name, 22, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
-	col.add_child(_text("♥".repeat(clampi(hearts, 0, 10)) + "♡".repeat(maxi(0, 10 - hearts)), 16, Color("c8402a"), false,
-		HORIZONTAL_ALIGNMENT_CENTER))
+	if hearts >= 0:  # (D594: the chapters' book has none)
+		col.add_child(_text("♥".repeat(clampi(hearts, 0, 10)) + "♡".repeat(maxi(0, 10 - hearts)), 16, Color("c8402a"), false,
+			HORIZONTAL_ALIGNMENT_CENTER))
 	col.add_child(_ornament())
 	var right := _page_column(_right)
-	right.add_child(_text(GameLanguage.t("Story"), 20, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
+	right.add_child(_text(book_title if not book_title.is_empty() else GameLanguage.t("Story"), 20, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
 	right.add_child(_ornament())
 	for c: Array in chapters:
 		var line := Button.new()
@@ -194,7 +197,8 @@ func _fill_title() -> void:
 		line.focus_mode = Control.FOCUS_NONE
 		var opened: bool = bool(c[3])
 		line.text = "%s %d   ·   %s" % [GameLanguage.t("Chapter"), int(c[0]),
-			GameLanguage.t("Read") if opened else GameLanguage.t("Opens at %d hearts") % int(c[2])]
+			(String(c[4]) if c.size() > 4 else GameLanguage.t("Read")) if opened else GameLanguage.t("Opens at %d hearts") % int(c[2])]
+		line.clip_text = true  # (D594: a chapter's title may be long)
 		line.add_theme_font_override(&"font", UiStyle.BODY_FONT)
 		line.add_theme_font_size_override(&"font_size", 13)
 		for k: StringName in [&"font_color", &"font_focus_color", &"font_pressed_color"]:
@@ -211,6 +215,10 @@ func _fill_chapter(c: Array) -> void:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_text(GameLanguage.t("Chapter"), 16, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
 	col.add_child(_text("第%s章" % _kanji_number(int(c[0])), 44, INK, true, HORIZONTAL_ALIGNMENT_CENTER))  # (a lone 一 read as a dash)
+	if c.size() > 4:  # (D594: the chapter's title)
+		var title: Label = _text(String(c[4]), 18, INK, true, HORIZONTAL_ALIGNMENT_CENTER)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(title)
 	col.add_child(_ornament())
 	var things := HBoxContainer.new()
 	things.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -226,7 +234,7 @@ func _fill_chapter(c: Array) -> void:
 	col.add_child(things)
 	var right := _page_column(_right)
 	if opened:
-		var body: Label = _text(String(c[1]), 15, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
+		var body: Label = _text(String(c[1]), 15 if c.size() <= 4 else 12, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_theme_constant_override(&"line_spacing", 6)
 		right.add_child(body)
