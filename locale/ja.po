@@ -120,6 +120,9 @@ msgstr "%d人待ち"
 msgid "%d walked away"
 msgstr "%d人帰った"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "%d%%速い"
 
@@ -2751,6 +2754,9 @@ msgstr "冬の市"
 msgid "Game"
 msgstr "ゲーム"
 
+msgid "Gameplay"
+msgstr "遊び方"
+
 msgid "Garden gate"
 msgstr "庭の門"
 
@@ -2774,6 +2780,9 @@ msgstr "品物を集めています…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "森と山で木、石、竹、薬草を集めます。"
+
+msgid "General"
+msgstr "一般"
 
 msgid "Generous"
 msgstr "気前がいい"
@@ -6143,6 +6152,9 @@ msgstr "颯太は何か買う前に、お金を二回数えます。鉄じいさ
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "颯太が葦の中で古い疑似餌を見つけました。鉄じいさんは長いあいだ手の中でそれを転がし、にっこり笑いました。"
+
+msgid "Sound"
+msgstr "音"
 
 msgid "Sounds"
 msgstr "効果音"

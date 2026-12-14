@@ -120,6 +120,9 @@ msgstr "ждут: %d"
 msgid "%d walked away"
 msgstr "ушли: %d"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "на %d%% быстрее"
 
@@ -2751,6 +2754,9 @@ msgstr "Фую но ити: зимняя ярмарка"
 msgid "Game"
 msgstr "Игра"
 
+msgid "Gameplay"
+msgstr "Игра"
+
 msgid "Garden gate"
 msgstr "Садовая калитка"
 
@@ -2774,6 +2780,9 @@ msgstr "Собираем товары…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "Собирает дерево, камень, бамбук и травы в лесу и в горах."
+
+msgid "General"
+msgstr "Общее"
 
 msgid "Generous"
 msgstr "Щедрая"
@@ -6143,6 +6152,9 @@ msgstr "Сота дважды пересчитывает монеты, преж�
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "Сота нашёл в камышах старую блесну. Тэцу долго вертел её в руках — и улыбнулся."
+
+msgid "Sound"
+msgstr "Звук"
 
 msgid "Sounds"
 msgstr "Звуки"

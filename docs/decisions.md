@@ -7908,3 +7908,10 @@ The owner: "where do I get land deeds? Clicking one in the land office should op
 deeds count in the office is clickable (its item card, like every item's); the card says they buy more market land
 (not rent: D663) and where they come from: found now and then (harvests, workshops, customers, gathering: Materials
 DROPS), the day's challenges' rewards and the grand reward packs.
+
+## D692 — The settings in sections (15 Dec 2026)
+The owner: "make a better settings window, with sections". Settings opens wider, the game dimmed behind it: a column of
+section tabs at the left (General: language; Sound: master, music and sounds as sliders that start where the player
+left them, with their percent; Graphics: quality, reduce motion; Gameplay: relaxed orders, weather tips, the day's
+record closing by itself; Controls: every key, reassignable; Developer in debug builds), the chosen section at the right,
+Back below. (The sliders used to start at the defaults whatever the player had set.)

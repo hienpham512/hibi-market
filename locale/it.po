@@ -120,6 +120,9 @@ msgstr "%d in attesa"
 msgid "%d walked away"
 msgstr "%d andati via"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "%d%% più veloce"
 
@@ -2751,6 +2754,9 @@ msgstr "Fuyu no ichi: il mercato d'inverno"
 msgid "Game"
 msgstr "Gioco"
 
+msgid "Gameplay"
+msgstr "Gioco"
+
 msgid "Garden gate"
 msgstr "Cancello del giardino"
 
@@ -2774,6 +2780,9 @@ msgstr "Raccolta delle merci…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "Raccoglie legno, pietra, bambù ed erbe nella foresta e sulla montagna."
+
+msgid "General"
+msgstr "Generale"
 
 msgid "Generous"
 msgstr "Generosa"
@@ -6143,6 +6152,9 @@ msgstr "Sota conta le monete due volte prima di comprare qualcosa. Sta risparmia
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "Sota ha trovato una vecchia esca tra le canne. Tetsu l'ha girata a lungo tra le mani, e ha sorriso."
+
+msgid "Sound"
+msgstr "Suono"
 
 msgid "Sounds"
 msgstr "Suoni"

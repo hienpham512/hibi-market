@@ -25,6 +25,15 @@ var in_game: bool = false
 var _main: VBoxContainer
 var _settings: VBoxContainer
 var _settings_scroll: ScrollContainer
+var _panel: UiPanel
+var _shade: ColorRect
+var _back: Button
+## D692 (the owner: "a better settings window, with sections"): the section shown, and where its rows go.
+var _sec: VBoxContainer
+var _into: VBoxContainer
+var _tab_buttons: Array[Button] = []
+const SECTIONS: Array = [["home", "General"], ["bell", "Sound"], ["eye", "Graphics"], ["star", "Gameplay"], ["settings", "Controls"]]
+const _WORDS_SECTIONS: Array = ["General", "Sound", "Graphics", "Gameplay", "Controls"]  # i18n
 ## D556: the room the panel leaves for the settings list (its title, padding and margins round the screen).
 const SETTINGS_SPARE: float = 250.0
 
@@ -32,11 +41,13 @@ const SETTINGS_SPARE: float = 250.0
 func _ready() -> void:
 	layer = 60
 	var shade := ColorRect.new()
+	_shade = shade
 	shade.color = Color(0.1, 0.08, 0.12, 0.08)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
 	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(30, 24, 30, 26))
+	_panel = panel
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5
@@ -78,9 +89,7 @@ func _ready() -> void:
 func _build_main() -> void:
 	if in_game:
 		_main.add_child(_big(tr("Resume"), func() -> void: queue_free()))
-		_main.add_child(_big(tr("Settings"), func() -> void:
-			_main.visible = false
-			_settings.visible = true))
+		_main.add_child(_big(tr("Settings"), func() -> void: _show_settings(true)))
 		_main.add_child(_big(tr("Achievements"), func() -> void: achievements_pressed.emit()))
 		_main.add_child(_big(tr("Save and back to the title"), func() -> void: to_title_pressed.emit()))
 		_main.add_child(_big(tr("Quit"), func() -> void:
@@ -107,73 +116,135 @@ func _build_main() -> void:
 	if has_save:
 		_main.add_child(_big(tr("Continue"), func() -> void: continue_pressed.emit()))
 	_main.add_child(_big(tr("New game"), func() -> void: new_game_pressed.emit()))
-	_main.add_child(_big(tr("Settings"), func() -> void:
-		_main.visible = false
-		_settings.visible = true))
+	_main.add_child(_big(tr("Settings"), func() -> void: _show_settings(true)))
 	_main.add_child(_big(tr("Quit"), func() -> void: get_tree().quit()))
 
 
+## D692: the settings in sections: a column of section tabs at the left, the chosen section at the right, Back below.
+func _show_settings(on: bool) -> void:
+	_main.visible = not on
+	_settings.visible = on
+	if _panel != null:  # (wider while the settings show: room for the two columns)
+		_panel.offset_left = -380 if on else -170
+		_panel.offset_right = 380 if on else 170
+		_panel.offset_top = -270 if on else -170
+		_panel.offset_bottom = 270 if on else 170
+	_settings_scroll.custom_minimum_size = Vector2(0, 330) if on else Vector2.ZERO
+	if _back != null:
+		_back.visible = on
+	if _shade != null:  # (the game behind quieter: nothing reads through the settings)
+		_shade.color = Color(0.03, 0.03, 0.06, 0.72 if on else 0.08)
+
+
 func _build_settings() -> void:
-	_settings.add_child(UiStyle.label(tr("Language"), 10, UiStyle.MUTED))
-	var lang_items: Array = []  # (D559: the game's own picker, not a system dropdown)
-	for code: String in GameLanguage.SUPPORTED:
-		lang_items.append([String(GameLanguage.NAMES.get(code, code)), ""])
-	var langs: Button = CardPicker.button(lang_items, GameLanguage.SUPPORTED.find(GameLanguage.current()),
-		func(i: int) -> void: GameLanguage.set_language(GameLanguage.SUPPORTED[i]), tr("Language"))
-	_settings.add_child(langs)
-	for pair: Array in [[tr("Music"), Audio.MUSIC], [tr("Sounds"), Audio.SFX], [tr("Master volume"), Audio.MASTER]]:
-		_settings.add_child(UiStyle.label(pair[0], 10, UiStyle.MUTED))
-		var s := HSlider.new()
-		s.min_value = 0.0
-		s.max_value = 1.0
-		s.step = 0.05
-		s.value = Audio.DEFAULT_VOLUMES.get(pair[1], 0.7)
-		var bus: StringName = pair[1]
-		s.value_changed.connect(func(v: float) -> void: Audio.set_volume(bus, v))
-		_settings.add_child(s)
-	_settings.add_child(UiStyle.label(tr("Graphics"), 10, UiStyle.MUTED))
-	var quality: Button = CardPicker.button([[tr("Low"), ""], [tr("Medium"), ""], [tr("High"), ""]], GraphicsQuality.current(),
-		func(i: int) -> void: GraphicsQuality.set_level(i as GraphicsQuality.Level, get_viewport()), tr("Graphics"))
-	_settings.add_child(quality)
-	var motion := CheckBox.new()
-	motion.text = tr("Reduce motion")
-	motion.button_pressed = UiMotion.is_reduced()
-	motion.toggled.connect(func(on: bool) -> void: UiMotion.set_reduced(on))
-	_settings.add_child(motion)
-	var relaxed := CheckBox.new()
-	relaxed.text = tr("Relaxed orders (twice the time)")
-	relaxed.button_pressed = OrderRules.relaxed()
-	relaxed.toggled.connect(func(on: bool) -> void: OrderRules.set_relaxed(on))
-	_settings.add_child(relaxed)
-	var weather_tips := CheckBox.new()  # (polish-02 #39)
-	weather_tips.text = tr("Show these tips when the weather changes")
-	weather_tips.button_pressed = WeatherRules.tips_on()
-	weather_tips.toggled.connect(func(on: bool) -> void: WeatherRules.set_tips_on(on))
-	_settings.add_child(weather_tips)
-	var scroll_auto := CheckBox.new()
-	scroll_auto.text = tr("Close the day's record by itself")
-	scroll_auto.button_pressed = DayRecordScroll.auto_close()
-	scroll_auto.toggled.connect(func(on: bool) -> void: DayRecordScroll.set_auto_close(on))
-	_settings.add_child(scroll_auto)
-	_build_controls()
-	if OS.is_debug_build():  # (the owner's tools: never in a release build; not translated)
-		var dev_word: String = "Developer"  # (not a game text: kept out of the translations)
-		var dev: Label = UiStyle.label(dev_word, 10, UiStyle.MUTED)
-		dev.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		_settings.add_child(dev)
-		var tools := HFlowContainer.new()
-		_settings.add_child(tools)
-		for t: Array in DEV_TOOLS:
-			var path: String = t[1]
-			var b: Button = UiStyle.button(String(t[0]), 9)
-			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			b.focus_mode = Control.FOCUS_NONE
-			b.pressed.connect(func() -> void: open_dev_tool(path))
-			tools.add_child(b)
-		_dev_weather_time()
-	_settings.add_child(_big(tr("Back"), func() -> void:
-		_settings.visible = false
-		_main.visible = true))
+	var body := HBoxContainer.new()
+	body.add_theme_constant_override(&"separation", 18)
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_settings.add_child(body)
+	var tabs := VBoxContainer.new()
+	tabs.add_theme_constant_override(&"separation", 6)
+	tabs.custom_minimum_size = Vector2(170, 0)
+	body.add_child(tabs)
+	var sections: Array = SECTIONS.duplicate()
+	if OS.is_debug_build():
+		sections.append(["build", "Developer"])
+	for i: int in sections.size():
+		var idx: int = i
+		var b: Button = UiStyle.night_button(tr(String(sections[i][1])) if String(sections[i][1]) != "Developer" else "Developer", 11)
+		b.icon = Icons.line_texture(String(sections[i][0]))
+		b.add_theme_constant_override(&"icon_max_width", 18)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.toggle_mode = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(func() -> void: _section(idx, sections))
+		tabs.add_child(b)
+		_tab_buttons.append(b)
+	var right := ScrollContainer.new()
+	right.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.custom_minimum_size = Vector2(460, 310)
+	body.add_child(right)
+	_sec = VBoxContainer.new()
+	_sec.add_theme_constant_override(&"separation", 8)
+	_sec.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_child(_sec)
+	_back = _big(tr("Back"), func() -> void: _show_settings(false))  # (D692: below the sections, never scrolled away)
+	_back.visible = false
+	_back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_settings_scroll.get_parent().add_child(_back)
+	_section(0, sections)
+
+
+func _section(i: int, sections: Array) -> void:
+	for k: int in _tab_buttons.size():
+		_tab_buttons[k].set_pressed_no_signal(k == i)
+	for c: Node in _sec.get_children():
+		c.queue_free()
+	_key_buttons.clear()
+	_into = _sec
+	var head: Label = UiStyle.title(tr(String(sections[i][1])) if String(sections[i][1]) != "Developer" else "Developer", 15)
+	_into.add_child(head)
+	match String(sections[i][1]):
+		"General":
+			_into.add_child(UiStyle.label(tr("Language"), 10, UiStyle.MUTED))
+			var lang_items: Array = []  # (D559: the game's own picker, not a system dropdown)
+			for code: String in GameLanguage.SUPPORTED:
+				lang_items.append([String(GameLanguage.NAMES.get(code, code)), ""])
+			_into.add_child(CardPicker.button(lang_items, GameLanguage.SUPPORTED.find(GameLanguage.current()),
+				func(k: int) -> void: GameLanguage.set_language(GameLanguage.SUPPORTED[k]), tr("Language")))
+		"Sound":
+			for pair: Array in [[tr("Master volume"), Audio.MASTER], [tr("Music"), Audio.MUSIC], [tr("Sounds"), Audio.SFX]]:
+				var row := HBoxContainer.new()
+				row.add_theme_constant_override(&"separation", 10)
+				var name_l: Label = UiStyle.label(pair[0], 10, UiStyle.TEXT)
+				name_l.custom_minimum_size = Vector2(130, 0)
+				row.add_child(name_l)
+				var sl := HSlider.new()
+				sl.min_value = 0.0
+				sl.max_value = 1.0
+				sl.step = 0.05
+				sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var bus: StringName = pair[1]
+				sl.value = Audio.get_volume(bus)  # (D692: where the player left it, not the default)
+				var pct: Label = UiStyle.label("%d%%" % int(round(sl.value * 100)), 10, UiStyle.MUTED)
+				pct.custom_minimum_size = Vector2(44, 0)
+				pct.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				sl.value_changed.connect(func(v: float) -> void:
+					Audio.set_volume(bus, v)
+					pct.text = "%d%%" % int(round(v * 100)))
+				row.add_child(sl)
+				row.add_child(pct)
+				_into.add_child(row)
+		"Graphics":
+			_into.add_child(UiStyle.label(tr("Graphics"), 10, UiStyle.MUTED))
+			_into.add_child(CardPicker.button([[tr("Low"), ""], [tr("Medium"), ""], [tr("High"), ""]], GraphicsQuality.current(),
+				func(k: int) -> void: GraphicsQuality.set_level(k as GraphicsQuality.Level, get_viewport()), tr("Graphics")))
+			_check(tr("Reduce motion"), UiMotion.is_reduced(), func(on: bool) -> void: UiMotion.set_reduced(on))
+		"Gameplay":
+			_check(tr("Relaxed orders (twice the time)"), OrderRules.relaxed(), func(on: bool) -> void: OrderRules.set_relaxed(on))
+			_check(tr("Show these tips when the weather changes"), WeatherRules.tips_on(), func(on: bool) -> void: WeatherRules.set_tips_on(on))
+			_check(tr("Close the day's record by itself"), DayRecordScroll.auto_close(), func(on: bool) -> void: DayRecordScroll.set_auto_close(on))
+		"Controls":
+			_build_controls()
+		"Developer":
+			var tools := HFlowContainer.new()
+			_into.add_child(tools)
+			for t: Array in DEV_TOOLS:
+				var path: String = t[1]
+				var b: Button = UiStyle.button(String(t[0]), 9)
+				b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				b.focus_mode = Control.FOCUS_NONE
+				b.pressed.connect(func() -> void: open_dev_tool(path))
+				tools.add_child(b)
+			_dev_weather_time()
+
+
+func _check(text: String, on: bool, set_it: Callable) -> void:
+	var c := CheckBox.new()
+	c.text = text
+	c.button_pressed = on
+	c.toggled.connect(func(v: bool) -> void: set_it.call(v))
+	_into.add_child(c)
 
 
 ## D537 (the owner: "a dev-only setting where I can set the weather and the time to test in the game"): in the
@@ -200,9 +271,9 @@ func _dev_weather_time() -> void:
 	for row: Array in rows:
 		var head: Label = UiStyle.label(String(row[0]), 9, UiStyle.MUTED)
 		head.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		_settings.add_child(head)
+		_into.add_child(head)
 		var flow := HFlowContainer.new()
-		_settings.add_child(flow)
+		_into.add_child(flow)
 		for e: Array in row[1]:
 			var b: Button = UiStyle.button(String(e[0]), 9)
 			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -212,9 +283,9 @@ func _dev_weather_time() -> void:
 				act.call()
 				show_state.call())
 			flow.add_child(b)
-	_settings.add_child(state)
+	_into.add_child(state)
 	show_state.call()
-	_settings.visibility_changed.connect(func() -> void: show_state.call())
+	_sec.visibility_changed.connect(func() -> void: show_state.call())
 
 
 ## Opens a developer tool; its Back button returns to the game (the main scene).
@@ -239,7 +310,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if in_game and key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		if _settings.visible:
-			_settings.visible = false
+			_show_settings(false)
 			_main.visible = true
 		else:
 			queue_free()
@@ -252,21 +323,20 @@ var _listening: StringName = &""
 
 
 func _build_controls() -> void:
-	_settings.add_child(UiStyle.label(tr("Controls"), 10, UiStyle.MUTED))
 	var group: String = ""
 	var grid: GridContainer = null
 	for a: Array in Controls.ACTIONS:
 		if String(a[2]) != group:
 			group = String(a[2])
 			var g: Label = UiStyle.label(tr(group), 9, Color("ffd27a"))
-			_settings.add_child(g)
+			_into.add_child(g)
 			grid = GridContainer.new()
 			grid.columns = 2
 			grid.add_theme_constant_override(&"h_separation", 12)
 			grid.add_theme_constant_override(&"v_separation", 4)
-			_settings.add_child(grid)
+			_into.add_child(grid)
 		var words: Label = UiStyle.label(tr(String(a[1])), 10, UiStyle.TEXT)
-		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.custom_minimum_size = Vector2(250, 0)  # (D692: the key right beside its action)
 		grid.add_child(words)
 		var action: StringName = a[0]
 		var b: Button = UiStyle.button(Controls.key_text(action), 10)
@@ -282,7 +352,7 @@ func _build_controls() -> void:
 		Controls.reset()
 		_listening = &""
 		_show_keys())
-	_settings.add_child(reset)
+	_into.add_child(reset)
 
 
 func _listen(action: StringName) -> void:

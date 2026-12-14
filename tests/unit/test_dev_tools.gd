@@ -8,6 +8,9 @@ func test_settings_lists_the_studios_in_a_dev_build() -> void:
 	menu.in_game = true
 	tree.root.add_child(menu)
 	await tree.process_frame
+	if OS.is_debug_build():  # (D692: the settings in sections: the Developer one, last)
+		menu._tab_buttons[menu._tab_buttons.size() - 1].pressed.emit()
+		await tree.process_frame
 	var names: Array = menu.find_children("*", "Button", true, false).map(func(b: Node) -> String: return (b as Button).text)
 	if OS.is_debug_build():
 		assert_true(names.has("Animal Studio") and names.has("Character Studio"), "Settings, Developer: both studios")

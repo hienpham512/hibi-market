@@ -120,6 +120,9 @@ msgstr "%d người chờ"
 msgid "%d walked away"
 msgstr "%d người bỏ đi"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "nhanh hơn %d%%"
 
@@ -2751,6 +2754,9 @@ msgstr "Fuyu no ichi: chợ mùa đông"
 msgid "Game"
 msgstr "Trò chơi"
 
+msgid "Gameplay"
+msgstr "Lối chơi"
+
 msgid "Garden gate"
 msgstr "Cổng vườn"
 
@@ -2774,6 +2780,9 @@ msgstr "Đang gom hàng…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "Hái lượm gỗ, đá, tre và thảo mộc trong rừng và trên núi."
+
+msgid "General"
+msgstr "Chung"
 
 msgid "Generous"
 msgstr "Hào phóng"
@@ -6143,6 +6152,9 @@ msgstr "Sota đếm tiền hai lần trước khi mua bất cứ thứ gì. Cậ
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "Sota tìm thấy một mồi câu cũ trong đám lau. Ông Tetsu xoay nó trong tay rất lâu, rồi mỉm cười."
+
+msgid "Sound"
+msgstr "Âm thanh"
 
 msgid "Sounds"
 msgstr "Âm thanh"

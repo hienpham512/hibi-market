@@ -120,6 +120,9 @@ msgstr "%d人排队"
 msgid "%d walked away"
 msgstr "%d人离开"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "快 %d%%"
 
@@ -2751,6 +2754,9 @@ msgstr "冬之市：冬季集市"
 msgid "Game"
 msgstr "游戏"
 
+msgid "Gameplay"
+msgstr "玩法"
+
 msgid "Garden gate"
 msgstr "庭院门"
 
@@ -2774,6 +2780,9 @@ msgstr "正在收集货物…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "在森林和山上采集木头、石头、竹子和草药。"
+
+msgid "General"
+msgstr "通用"
 
 msgid "Generous"
 msgstr "大方"
@@ -6143,6 +6152,9 @@ msgstr "飒太买东西前总要把钱数两遍。他在存钱买一根真正的
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "飒太在芦苇丛里找到一个旧鱼饵。铁老爹在手里翻来覆去看了很久，然后笑了。"
+
+msgid "Sound"
+msgstr "声音"
 
 msgid "Sounds"
 msgstr "音效"

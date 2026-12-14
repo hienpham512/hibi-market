@@ -120,6 +120,9 @@ msgstr "%d en attente"
 msgid "%d walked away"
 msgstr "%d partis"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "%d%% plus rapide"
 
@@ -2751,6 +2754,9 @@ msgstr "Fuyu no ichi : le marché d'hiver"
 msgid "Game"
 msgstr "Jeu"
 
+msgid "Gameplay"
+msgstr "Jeu"
+
 msgid "Garden gate"
 msgstr "Portail de jardin"
 
@@ -2774,6 +2780,9 @@ msgstr "Rassemblement des marchandises…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "Ramasse bois, pierre, bambou et herbes dans la forêt et sur la montagne."
+
+msgid "General"
+msgstr "Général"
 
 msgid "Generous"
 msgstr "Généreuse"
@@ -6143,6 +6152,9 @@ msgstr "Sota compte ses pièces deux fois avant d'acheter quoi que ce soit. Il �
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "Sota a trouvé un vieux leurre dans les roseaux. Tetsu l'a longtemps retourné entre ses mains, puis il a souri."
+
+msgid "Sound"
+msgstr "Son"
 
 msgid "Sounds"
 msgstr "Sons"

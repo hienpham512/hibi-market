@@ -120,6 +120,9 @@ msgstr "%d명 대기"
 msgid "%d walked away"
 msgstr "%d명 떠남"
 
+msgid "%d%%"
+msgstr "%d%%"
+
 msgid "%d%% faster"
 msgstr "%d%% 빠름"
 
@@ -2751,6 +2754,9 @@ msgstr "후유노이치: 겨울 장터"
 msgid "Game"
 msgstr "게임"
 
+msgid "Gameplay"
+msgstr "게임 플레이"
+
 msgid "Garden gate"
 msgstr "정원 문"
 
@@ -2774,6 +2780,9 @@ msgstr "물건을 모으는 중…"
 
 msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
 msgstr "숲과 산에서 나무, 돌, 대나무, 약초를 모아요."
+
+msgid "General"
+msgstr "일반"
 
 msgid "Generous"
 msgstr "인심 좋음"
@@ -6143,6 +6152,9 @@ msgstr "소타는 뭘 사기 전에 동전을 두 번 세요. 테츠 할아버�
 
 msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
 msgstr "소타가 갈대 속에서 낡은 루어를 찾았어요. 테츠 할아버지는 한참 손에서 굴려 보더니 미소 지었어요."
+
+msgid "Sound"
+msgstr "소리"
 
 msgid "Sounds"
 msgstr "효과음"
