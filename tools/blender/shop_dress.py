@@ -57,10 +57,42 @@ def dress(out_id):
     base = base_of(out_id)
     if base not in ICON_FOR and not base.startswith(("stall_", "store_", "town_noodle", "town_izakaya", "town_dango")):
         return
+    if not base.startswith(ALREADY_OPEN):  # (the open shops' lv4: its ground floor is the open front already)
+        one_storey()  # (D565: an upper floor taken away first: the roof comes down onto the open shop)
     if not base.startswith(ALREADY_OPEN):
         open_up()
     if base in ICON_FOR and out_id not in HAS_ICON:
         roof_icon(ICON_FOR[base], level_of(out_id))
+
+
+# --- one storey ----------------------------------------------------------------------------------------------------
+
+UPPER_PARTS = ("Upper", "Udatsu", "Mushiko", "Balcony", "Hisashi", "BackWindow")
+# (a sign standing in the upper floor's band, the noodle shop's giant bowl: kept, brought down with the roof)
+SIGN_PARTS = ("Big", "Bowl", "Broth", "Noodle", "Naruto", "Chopstick", "Sign", "Kanban", "Emblem", "Fish", "Dango", "Skewer")
+
+
+def one_storey():
+    """D565 (the owner: "the shops still look like homes; half open"): a shop with an upper floor (a machiya's) made a
+    one-storey open shop: the upper floor, its balcony and the pent roof over the front taken away, and everything
+    above the upper floor (the main roof, its ridge, a signature on it) lowered by the upper floor's height."""
+    bodies = _meshes("UpperBody")
+    if not bodies:
+        return
+    lo = min((o.matrix_world @ Vector(c)).z for o in bodies for c in o.bound_box)
+    hi = max((o.matrix_world @ Vector(c)).z for o in bodies for c in o.bound_box)
+    drop = hi - lo + 0.12  # (the upper floor and the beam under it)
+    for o in list(bpy.data.objects):
+        if o.type != "MESH":
+            continue
+        zs = [(o.matrix_world @ Vector(c)).z for c in o.bound_box]
+        bottom, top = min(zs), max(zs)
+        if not o.name.startswith(UPPER_PARTS) and o.name.startswith(SIGN_PARTS) and bottom >= lo - 0.15:
+            o.location.z -= drop  # (a sign in the band or above: kept, lowered with the roof)
+        elif o.name.startswith(UPPER_PARTS) or (bottom >= lo - 0.15 and top <= hi + 0.05):
+            bpy.data.objects.remove(o, do_unlink=True)  # (the upper floor, and all that stood on it)
+        elif bottom >= hi - 0.1:
+            o.location.z -= drop  # (the roof and what is on it, brought down)
 
 
 # --- half open --------------------------------------------------------------------------------------------------

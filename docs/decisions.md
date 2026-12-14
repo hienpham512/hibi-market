@@ -6982,3 +6982,11 @@ at most 75% / 90% / 100% of the footprint's narrower side at lv1 / lv2 / lv3+, s
 spills over. The dev account raises every shop to its top level (DevAccount._upgrade_shops).
 Still to do (the owner: "half open"): the two-storey townhouse designs (izakaya, noodle, dango lv2–3; vegetable, sweets,
 tea lv3–4) still read as homes; they need a redesign as open one-storey shops.
+
+## D565 — The townhouse shops made one-storey open shops (14 Dec 2026)
+The owner: "half open" (D564's to-do): the izakaya (lv2, lv3), the dango shop (lv3) and the noodle shop (lv3) were
+machiya with a closed upper floor and read as homes. shop_dress.one_storey (before open_up and the rooftop signature):
+the upper floor, its balcony and the pent roof taken away, everything above lowered by its height, so the main roof sits
+on the open ground floor; sign parts in that band (the noodle shop's giant bowl) kept and lowered with it. The open
+shops' lv4 (vegetable, sweets, tea) keep their design (their ground floor is the open front already; the pass broke
+their roofs). Previews before/after checked.
