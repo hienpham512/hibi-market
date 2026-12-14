@@ -240,6 +240,20 @@ def _pattern(c, pl, kw, nrm):
             nn = _n(pl, 50.0, seed)
             c = c * (1.0 - 0.25 * float(char)) if nn < 0 else c.lerp(Vector((0.22, 0.12, 0.06)), min(0.8, nn * 2.0 * float(char)))
         return c * (1.0 + 0.05 * _n(pl, 220.0, seed))
+    if kind == "frog":  # (D680: a tree frog's skin: fine dark flecks, and its dark stripe from the snout through the eye)
+        nn = _n(pl, 420.0, seed)
+        if nn > 0.45:
+            c = c * 0.75
+        x0, x1 = float(kw.get("x0", 0.08)), float(kw.get("x1", 0.02))
+        if x1 < pl.x < x0 and abs(pl.y) > float(kw.get("y_min", 0.01)):
+            t = (x0 - pl.x) / (x0 - x1)
+            zl = float(kw.get("z0", 0.042)) + float(kw.get("dz", 0.012)) * math.sin(t * math.pi * 0.8)
+            w = float(kw.get("w", 0.004)) * (0.6 + 0.8 * t) * (1.0 + 0.3 * _n(pl, 90.0, seed))
+            if abs(pl.z - zl) < w:
+                c = c.lerp(Vector(kw.get("stripe", (0.27, 0.22, 0.16))), 0.9)
+            elif abs(pl.z - zl) < w * 1.6 and pl.z < zl:  # (a thin pale line under it, as tree frogs have)
+                c = c.lerp(Vector((0.92, 0.9, 0.78)), 0.5)
+        return c * (1.0 + 0.05 * _n(pl, 40.0, seed))
     if kind == "fin":  # (a fin: membranes paler and see-through-looking between darker rays, a pale edge)
         return c * (1.0 + 0.06 * _n(pl, 300.0, seed))
     if kind == "none":
@@ -6860,6 +6874,71 @@ ALL.update({"tenagaebi": tenagaebi3, "kurumaebi": kurumaebi3, "kaeru": kaeru3, "
             "broken_lantern": broken_lantern3, "kelp_tangle": kelp_tangle3, "ukidama": ukidama3, "old_anchor": old_anchor3,
             "treasure_box": treasure_box3, "suppon": suppon3, "ishigame": ishigame3, "umigame": umigame3})
 
+
+def kaeru4():
+    """D680 (the owner: "this looks weird", the frog): a Japanese tree frog sitting, as in a photo: one compact smooth
+    body, the rump low and the head raised, leaf-green above with fine flecks, creamy white underneath; the dark stripe
+    from the nostril through the eye to the shoulder painted on its skin with a pale line under it; big domed eyes on
+    top of the head, green-lidded, the gold iris showing on their outer side with its black horizontal pupil; the hind
+    legs folded tight against the body, the front legs short, the toes slender with round pads."""
+    _plant_start(690)
+    g, belly = rgb(92, 146, 58), rgb(234, 230, 204)
+    path = [(-0.046, 0, 0.03), (-0.022, 0, 0.04), (0.008, 0, 0.044), (0.038, 0, 0.044), (0.062, 0, 0.04), (0.084, 0, 0.033)]
+    def prof(t):  # (the rump narrow, the widest at the hips and again across the broad flat head, the snout rounded)
+        if t < 0.3:
+            w = 0.026 + 0.012 * math.sin(t / 0.3 * math.pi / 2)
+        elif t < 0.85:
+            w = 0.038 + 0.003 * math.sin((t - 0.3) / 0.55 * math.pi)
+        else:
+            u = (t - 0.85) / 0.15
+            w = 0.038 * math.sqrt(max(0.0, 1.0 - u * u)) * 0.92 + 0.0015  # (a round snout, never cut flat)
+        return w, w * (0.66 if t > 0.5 else 0.72)
+    body = tube("Body", path, prof, g, ring=56, steps=110, shape=lambda t, a: -0.1 * max(0.0, -math.sin(a)) ** 3, rough=0.006)
+    body["vgrad"] = [*belly, *g, 0.022, 0.04]
+    pat(body, "frog", x0=0.078, x1=0.01, z0=0.04, dz=0.006, w=0.0052, y_min=0.012)
+    for side in (-1, 1):
+        e = Vector((0.05, side * 0.025, 0.06))
+        pat(ball(f"Lid{side}", 0.0155, tuple(e), g, sc=(1.0, 1.0, 0.9), segs=48), "frog", x0=0.0, x1=0.0)
+        iris = ball(f"Iris{side}", 0.0115, tuple(e + Vector((0.004, side * 0.0075, 0.0))), rgb(196, 162, 70), segs=48)
+        pat(iris, "speckle", f=1400.0, dark=rgb(110, 84, 36))
+        pat(ball(f"Pupil{side}", 0.0062, tuple(e + Vector((0.0062, side * 0.0175, 0.0))), rgb(10, 8, 8), sc=(1.0, 0.22, 0.42)), "none")
+        hip = Vector((-0.032, side * 0.026, 0.028))
+        knee = Vector((0.014, side * 0.043, 0.024))
+        heel = Vector((-0.026, side * 0.05, 0.011))
+        thigh = tube(f"Thigh{side}", [tuple(hip), tuple(hip.lerp(knee, 0.5) + Vector((0, side * 0.006, 0.004))), tuple(knee)],
+                     lambda t: (0.016 * (1 - 0.35 * t), 0.0135 * (1 - 0.35 * t)), g, ring=24, steps=24, rough=0.005)
+        _vg(thigh, belly, g, 0.012, 0.034)
+        pat(thigh, "frog", x0=0.0, x1=0.0)
+        shin = tube(f"Shin{side}", [tuple(knee), tuple(knee.lerp(heel, 0.5) + Vector((0, side * 0.005, 0.003))), tuple(heel)],
+                    lambda t: (0.0105 * (1 - 0.3 * t), 0.009 * (1 - 0.3 * t)), g, ring=20, steps=20, rough=0.005)
+        _vg(shin, belly, g, 0.006, 0.028)
+        pat(shin, "frog", x0=0.0, x1=0.0)
+        toe_root = heel + Vector((0.02, side * 0.004, -0.006))
+        foot = tube(f"Foot{side}", [tuple(heel), tuple(toe_root)], lambda t: (0.0055, 0.0038), g, ring=14, steps=10)
+        pat(foot, "frog", x0=0.0, x1=0.0)
+        for t_ in range(5):
+            a = -0.55 + t_ * 0.27
+            tip = toe_root + Vector((math.cos(a) * (0.016 + 0.004 * (t_ == 3)), side * (math.sin(a) * 0.014 + 0.005), -0.001))
+            tube(f"Toe{side}{t_}", [tuple(toe_root), tuple(toe_root.lerp(tip, 0.5) + Vector((0, 0, 0.0015))), tuple(tip)],
+                 lambda t: (0.0019, 0.0015), g, ring=10, steps=10)
+            pat(ball(f"Pad{side}{t_}", 0.003, tuple(tip), tuple(Vector(g) * 1.1), sc=(1.0, 1.0, 0.7)), "none")
+        sh = Vector((0.04, side * 0.028, 0.024))
+        el = Vector((0.036, side * 0.04, 0.011))
+        hand = Vector((0.052, side * 0.042, 0.003))
+        arm = tube(f"Arm{side}", [tuple(sh), tuple(el), tuple(hand)], lambda t: (0.0075 * (1 - 0.3 * t), 0.007 * (1 - 0.3 * t)), g,
+                   ring=16, steps=20, rough=0.005)
+        _vg(arm, belly, g, 0.004, 0.028)
+        for t_ in range(4):
+            a = -0.45 + t_ * 0.3
+            tip = hand + Vector((math.cos(a) * 0.011, side * (math.sin(a) * 0.01 + 0.003), 0.0))
+            tube(f"Finger{side}{t_}", [tuple(hand), tuple(tip)], lambda t: (0.0016, 0.0013), g, ring=8, steps=6)
+            pat(ball(f"FPad{side}{t_}", 0.0025, tuple(tip), tuple(Vector(g) * 1.1), sc=(1.0, 1.0, 0.7)), "none")
+        pat(ball(f"Nostril{side}", 0.0011, (0.073, side * 0.006, 0.041), rgb(30, 26, 20)), "none")
+    _plant_finish("kaeru")
+
+
+ALL.update({"kaeru": kaeru4})
+GLOSSY["kaeru"] = [(("Body", "Thigh", "Shin", "Foot", "Arm", "Lid"), 0.6), (("Iris", "Pupil"), 1.0)]
 
 _REAL_NAMES.update(NEW_CATCHES + ["ayu", "carp", "tai", "tako", "shijimi", "nori"])  # (D679: every catch lit as a photo is)
 

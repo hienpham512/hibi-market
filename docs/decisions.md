@@ -7830,3 +7830,10 @@ The owner: "it still looks AI-generated: more detail, shapes like the real ones"
 toward the icon camera on skin, shell, nacre, pearl and glass (GLOSSY per catch; every fish body), and fine skin
 roughness on the bodies (warts on the salamander, scaly legs on the turtles, grain on the frog and prawns, the
 driftwood's worn grain). item_icons_real.py: _real_light, ICON_VIEW, GLOSSY, tube(rough, gloss).
+
+## D680 — The tree frog rebuilt (14 Dec 2026)
+The owner (the frog): "this looks weird". Its stuck-on mouth rod, stripe sticks, throat ball and pipe legs are gone: one
+compact smooth body (narrow rump, broad flat head, a rounded snout, cream underneath), its dark eye stripe and the pale
+line under it painted on the skin (a new "frog" pattern), big green-lidded eyes high on the head showing the gold iris
+and black horizontal pupil on their outer side, hind legs folded tight (thigh, shin, foot, five toes with pads), short
+bent front legs.
