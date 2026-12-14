@@ -128,12 +128,22 @@ func refresh_waters() -> void:
 func _pick_at(at: Vector2) -> void:
 	if _codes.is_empty():
 		return
-	var w: Vector2 = _from_map(at) - _area.position
+	var world: Vector2 = _from_map(at)
+	var w: Vector2 = world - _area.position
 	var i: int = int(floor(w.x / STEP))
 	var j: int = int(floor(w.y / STEP))
-	if i < 0 or j < 0 or i >= _w or j >= _h:
-		return
-	var k: int = _codes[j * _w + i]
+	var k: int = _codes[j * _w + i] if i >= 0 and j >= 0 and i < _w and j < _h else -1
+	if k < 0:
+		# (D654, the owner: "why do I have to click on the water itself? a click in the part's area should count": the
+		# part whose outlined square holds the click, the nearest middle when two squares meet)
+		var best_d: float = INF
+		for n: int in _ids.size():
+			var info: Dictionary = _parts[_ids[n]]
+			if (info.rect as Rect2).has_point(world):
+				var d: float = world.distance_squared_to(info.centre)
+				if d < best_d:
+					best_d = d
+					k = n
 	if k < 0:
 		return
 	selected = _ids[k]

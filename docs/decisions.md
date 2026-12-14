@@ -7611,3 +7611,8 @@ keeper (or that workshop's own helper) is on their shift; a pen's while an Anima
 restaurant's "out of stock" while its seller is (before, any seller hired stopped it, whatever the hour). Otherwise it
 is told as before, with why: "no staff on the night (day) shift" when its staff work the other shift, "no staff for it at
 night (by day)" when it has none.
+
+## D654 — A click anywhere in a water part's square picks it (14 Dec 2026)
+The owner: "on the map I have to click the water itself: why doesn't a click in the part's area count?". A click on
+the water maps picks the part under it, or, off the water, the part whose outlined square holds the click (the nearest
+middle where two squares meet).
