@@ -62,7 +62,17 @@ func _ready() -> void:
 	var title: Label = UiStyle.title(tr("Town level %d!") % level, 20)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
-	if skill_point:  # (D608: the skill point first, with the way to the tree)
+	# D586 (the owner: "the level card overflows the screen"): the staff and the items in a box that scrolls when they
+	# are more than the screen holds; the title and Got it always on screen
+	var outer: VBoxContainer = col
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(scroll)
+	col = VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(col)
+	if skill_point:  # (D608: the skill point first; D622: inside the scrolling part, with the way to the tree)
 		var sp: Label = UiStyle.title(tr("A skill point to spend!"), 14)
 		sp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(sp)
@@ -81,16 +91,6 @@ func _ready() -> void:
 			_close())
 		col.add_child(tree_b)
 		col.add_child(HSeparator.new())
-	# D586 (the owner: "the level card overflows the screen"): the staff and the items in a box that scrolls when they
-	# are more than the screen holds; the title and Got it always on screen
-	var outer: VBoxContainer = col
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.add_child(scroll)
-	col = VBoxContainer.new()
-	col.add_theme_constant_override(&"separation", 6)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(col)
 	if not staff.is_empty():  # (polish-04 #36: who can be hired now, and what they do)
 		# D583 (the owner: "when a level unlocks hiring a seller or a farm helper, tell them to hire one; the special
 		# unlock first, the items after"): the staff first, with a button that opens the staff window to hire
@@ -188,6 +188,6 @@ func _fit_scroll(scroll: ScrollContainer) -> void:
 	if not is_instance_valid(scroll) or scroll.get_child_count() == 0:
 		return
 	var inner := scroll.get_child(0) as Control
-	var room: float = get_viewport().get_visible_rect().size.y - 260.0
+	var room: float = get_viewport().get_visible_rect().size.y - 300.0  # (D622: the star, title and Got it stay on screen)
 	var want: Vector2 = inner.get_combined_minimum_size()
 	scroll.custom_minimum_size = Vector2(want.x, minf(want.y, maxf(160.0, room)))

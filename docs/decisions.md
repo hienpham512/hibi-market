@@ -7399,3 +7399,8 @@ The owner: "I don't like the sound when harvesting and making: make it lighter, 
 C (the music's C major pentatonic), each with a gentle start, 7 dB under the others. A field harvested and fruit picked
 play harvest; a workshop's goods collected play make; the old pop stays for the rest. Preview:
 docs/screenshots/sounds_harvest_make.m4a (old pop, harvest ×2, make ×2).
+
+## D622 — The level card fits again with a skill point and staff (14 Dec 2026)
+The owner: "level up 8 overflows the screen". D608's skill-point part stood above D586's scrolling box, outside the
+height it is given: with staff and many unlocks the card ran past the screen. The skill point is now the first thing
+inside the scrolling box, and the box leaves room for the star, the title and Got it (the screen less 300 px).
