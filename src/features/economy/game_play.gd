@@ -865,7 +865,7 @@ func _job_details(job: String) -> String:
 	if job.begins_with("store:"):  # (a stall, store or restaurant: what it sells, who is there)
 		var id: String = job.trim_prefix("store:")
 		var t: TownBuildingData = game.lot_type(StringName(id))
-		var sells: String = tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells)))) if t != null and t.sells != &"" else ""
+		var sells: String = tr(String(FAMILY_NAMES.get(String(t.sells), GamePlay.plain_words(String(t.sells))))) if t != null and t.sells != &"" else ""
 		var line: String = (tr("Sells %s, restocks the shelves from the storehouse and serves the customers.") % sells) if not sells.is_empty() \
 			else tr("Serves the customers and restocks from the storehouse.")
 		if game.sellers_at(id, true).is_empty():
@@ -2118,7 +2118,7 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 		if caught != null:
 			if String(caught.water) != water_was:
 				water_was = String(caught.water)
-				w.note(tr(String(WATER_NAMES.get(water_was, water_was))))
+				w.note(tr(String(WATER_NAMES.get(water_was, GamePlay.plain_words(water_was)))))
 			var colour: Color = FishCatchCard.RARITY_COLOURS.get(caught.rarity, Color.WHITE)
 			var stars: String = "★".repeat(CatchRoll.rank(caught) + 1)
 			var fc: Button = w.card(icon, title if known else "？", (stars + "  ×%d" % n) if known else stars, known, func() -> void: pass, colour)
@@ -2382,7 +2382,7 @@ func _office_waters(w: CatalogWindow, m: MarketBase) -> void:
 	var water: String = String(parts[part].water)
 	var spec: Array = MarketRules.WATERS[water]
 	var nth: int = ids.filter(func(id: Variant) -> bool: return String(parts[id].water) == water).find(part) + 1
-	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), nth], 14, Color("ffd27a")))
+	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, GamePlay.plain_words(water)))), nth], 14, Color("ffd27a")))
 	if game.water_plots.has(part):
 		side.add_child(_wrapped(tr("This part of the water is yours: things may go on it."), 10, UiPanel.TEXT))
 		return
@@ -2430,7 +2430,7 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	for id: String in MarketGrid.PLOTS:
-		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
+		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, GamePlay.plain_words(id))))
 	map.show_plots = _office_plots_shown
 	_map_view(map, "office_land", (MarketGrid.PLOTS[_office_pick][0] as Rect2) if MarketGrid.PLOTS.has(_office_pick) else Rect2())
 	map.picked.connect(func(id: String) -> void:
@@ -2459,7 +2459,7 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	var plot: String = _office_pick
 	var spec: Array = MarketGrid.PLOTS[plot]
 	var deeds: int = Materials.deeds_for(plot)
-	side.add_child(_plain(tr(String(LandSigns.NAMES.get(plot, plot))) if plot != "west_town" else tr("Your town"), 14, Color("ffd27a")))
+	side.add_child(_plain(tr(String(LandSigns.NAMES.get(plot, GamePlay.plain_words(plot)))) if plot != "west_town" else tr("Your town"), 14, Color("ffd27a")))
 	var r: Rect2 = spec[0]
 	side.add_child(_plain(tr("%s × %s m") % [str(int(r.size.x)), str(int(r.size.y))], 10, Color(UiPanel.TEXT, 0.7)))
 	if game.rented.has(plot):
@@ -2510,7 +2510,7 @@ func open_rent(m: MarketBase, plot: String) -> void:
 	if board == null:
 		return
 	hud.bubble.open(board.global_position + Vector3(0, 2.4, 0), m.camera, func(b: ActionBubble) -> void:
-		b.header("land", tr("Land for sale") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
+		b.header("land", tr("Land for sale") + " · " + tr(String(LandSigns.NAMES.get(plot, GamePlay.plain_words(plot)))))
 		var open_now: bool = game.level >= int(spec[2])
 		var deeds: int = Materials.deeds_for(plot)  # (D223: land deeds, like Hay Day's)
 		b.amounts([["land_deed", "%d/%d" % [game.count(&"land_deed"), deeds]]])
@@ -2525,7 +2525,7 @@ func open_rent(m: MarketBase, plot: String) -> void:
 ## with an Open land office button"): over the spot clicked.
 func open_unowned(m: MarketBase, plot: String, at: Vector3) -> void:
 	hud.bubble.open(at + Vector3(0, 1.2, 0), m.camera, func(b: ActionBubble) -> void:
-		b.header("land", tr("This land isn't yours yet") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
+		b.header("land", tr("This land isn't yours yet") + " · " + tr(String(LandSigns.NAMES.get(plot, GamePlay.plain_words(plot)))))
 		b.action("land", tr("Open land office"), func() -> void:
 			hud.bubble.close()
 			_office_pick = plot
@@ -2675,7 +2675,7 @@ func _pond_choice() -> Control:
 			frame.add_theme_stylebox_override(&"panel", glow)
 			frame.add_child(b)
 			holder = frame
-		b.tooltip_text = (tr(item.display_name) if item != null else fish) + ("" if can else "  ·  " + tr("Open %s first (Waters)") % tr(String(WATER_NAMES.get(water, water))))
+		b.tooltip_text = (tr(item.display_name) if item != null else fish) + ("" if can else "  ·  " + tr("Open %s first (Waters)") % tr(String(WATER_NAMES.get(water, GamePlay.plain_words(water)))))
 		b.pressed.connect(func() -> void:
 			var r: BackendResult = await ask(&"set_pond_fish", {"fish": fish})
 			if r.accepted:
@@ -4177,7 +4177,7 @@ const FAMILY_NAMES: Dictionary = {"vegetable": "vegetables", "sweets": "sweet tr
 func _town_hint(t: TownBuildingData) -> String:
 	match t.kind:
 		TownBuildingData.Kind.SHOP:
-			return tr("sells your %s") % tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells))))
+			return tr("sells your %s") % tr(String(FAMILY_NAMES.get(String(t.sells), GamePlay.plain_words(String(t.sells)))))
 		TownBuildingData.Kind.HOME:
 			return tr("home for %d residents") % t.residents
 	return tr("visitors pay a little, +%d atmosphere") % t.appeal
@@ -5944,7 +5944,7 @@ func _show_report(done: Dictionary) -> void:
 				best = String(store)
 	if peak.has("image"):
 		scroll.highlight = ImageTexture.create_from_image(peak.image)
-		scroll.highlight_caption = tr("The busiest moment: %s, %d in line at %s") % [String(scroll.place_names.get(best, best)),
+		scroll.highlight_caption = tr("The busiest moment: %s, %d in line at %s") % [String(scroll.place_names.get(best, GamePlay.plain_words(best))),
 			int(peak.len), GameClock.clock_text((float(peak.t) / 60.0) * 60.0, GameLanguage.current())]
 	_peaks.clear()
 	scroll.item_name = func(id: String) -> String:
@@ -7265,7 +7265,7 @@ func open_free_tree(p: PlaceBase, key: String) -> void:
 			var icon: String = "care_" + care.replace("clear_shoots", "shoots")
 			b.header(icon, tr("It needs care before it bears again: no fruit until then."))
 			b.new_row()
-			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, care))) + "  ·  " + Money.t("%d銭") % MarketRules.CARE_COINS,
+			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, GamePlay.plain_words(care)))) + "  ·  " + Money.t("%d銭") % MarketRules.CARE_COINS,
 				func() -> void: _care(p, key, holder), game.coins >= MarketRules.CARE_COINS)  # (D631: a few coins)
 			return
 		var g: float = MarketRules.fruit_progress(game, key)
@@ -8947,7 +8947,7 @@ func _job_name(job: String) -> String:
 			return String(names[id])
 		var t: TownBuildingData = game.lot_type(StringName(id))
 		return tr(t.display_name) if t != null else job
-	return tr(String(JOB_NAMES.get(job, job)))
+	return tr(String(JOB_NAMES.get(job, GamePlay.plain_words(job))))
 
 
 ## D524 (the owner: "when hiring a helper, an option to set the job right there"): hired, then their job chosen at once
@@ -9609,7 +9609,7 @@ func _store_waters(w: CatalogWindow) -> void:
 	var part: String = _farm_water_pick
 	var water: String = String(parts[part].water)
 	var spec: Array = MarketRules.WATERS[water]
-	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), int(numbers[part])], 14, Color("ffd27a")))
+	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, GamePlay.plain_words(water)))), int(numbers[part])], 14, Color("ffd27a")))
 	var open_now: bool = game.level >= int(spec[0])
 	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 24.0, Color("ffd27a")))
 	if not open_now:
@@ -10037,7 +10037,7 @@ func day_task_text(t: Dictionary) -> String:
 			return tr("Care for plants %d times") % n
 		# (D673: what the town still lacks)
 		"build_farm":
-			return tr("Build a %s on the farm (you have none yet)") % tr(String(FARM_NAMES.get(item, item))).to_lower()
+			return tr("Build a %s on the farm (you have none yet)") % building_name(item).to_lower()
 		"build_town":
 			var tt: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
 			return tr("Build a %s in the market (you have none yet)") % (tr(tt.display_name).to_lower() if tt != null else item)
@@ -10100,7 +10100,7 @@ func why_short(id: String, depth: int = 0) -> String:
 		return tr("it opens at level %d") % item.unlock_level
 	for pen: Variant in MarketRules.ANIMALS:  # (an animal's good: its pen)
 		if String(MarketRules.ANIMALS[pen].product) == id:
-			var pen_name: String = tr(String(FARM_NAMES.get(String(pen), String(pen))))
+			var pen_name: String = building_name(String(pen))
 			if not _farm_has(String(pen)):
 				return tr("no %s yet: build one (Tama's store · Animal pens)") % pen_name.to_lower()
 			return tr("collect it at the %s (feed the animals: %s)") % [pen_name.to_lower(), _thing_name(String(MarketRules.ANIMALS[pen].feed))]
@@ -10129,13 +10129,15 @@ func why_short(id: String, depth: int = 0) -> String:
 		return tr("its recipe opens at level %d") % recipe.unlock_level
 	var ws: String = String(recipe.workshop)
 	if not ws.is_empty() and not _farm_has(ws):
-		return tr("no %s yet: build one (Tama's store · Factories)") % tr(String(FARM_NAMES.get(ws, ws))).to_lower()
+		if _farm_fixed(ws):  # (D686: the farm's own building: bought at its place)
+			return tr("no %s yet: buy it at its place on the farm") % building_name(ws).to_lower()
+		return tr("no %s yet: build one (Tama's store · Factories)") % building_name(ws).to_lower()
 	for input: Variant in recipe.inputs:
 		var short: int = int(recipe.inputs[input]) - game.count(StringName(String(input)))
 		if short > 0:
 			var why: String = tr("make it: it needs %s ×%d") % [_thing_name(String(input)), short]
 			return why + (" → " + why_short(String(input), depth + 1) if depth < 2 else "")
-	return tr("make it at the %s") % tr(String(FARM_NAMES.get(ws, ws))).to_lower() if not ws.is_empty() else tr("make it")
+	return tr("make it at the %s") % building_name(ws).to_lower() if not ws.is_empty() else tr("make it")
 
 
 var _short_told: Dictionary = {}  # taken order id -> the reason told (D667)
@@ -10144,6 +10146,36 @@ var _short_told: Dictionary = {}  # taken order id -> the reason told (D667)
 ## D667: no order keeper at work now (they'd see to it themselves).
 func _no_keeper_for(_order: Dictionary) -> bool:
 	return _cover(["orders", "errands"]) != "now"
+
+
+## D686: an id as plain words when it has no name of its own ("tea_roaster" → "Tea roaster"): never an underscore shown.
+static func plain_words(id: Variant) -> String:
+	var t: String = String(id)
+	return t.replace("_", " ").replace(":", " ").strip_edges().capitalize() if t.contains("_") or t.contains(":") else t
+
+
+## D686 (the owner: "a name with '_' (tea_roaster): check everywhere, I don't want to see it anywhere"): a building's
+## name, translated, whatever kind it is: a farm building bought in the store, one of the farm's own (its layout's
+## slot), a market place's kind; never its id (at worst its words: "Tea roaster").
+func building_name(id: String) -> String:
+	var base: String = MarketRules.base_of(id)
+	if FARM_NAMES.has(base) and not String(FARM_NAMES[base]).is_empty():
+		return tr(String(FARM_NAMES[base]))
+	var farm := places.places.get(&"farm") as PlaceBase if places != null else null
+	var slot: BuildingSlot = farm.layout.building(StringName(base)) if farm != null and farm.layout != null else null
+	if slot != null and not slot.display_name.is_empty():
+		return tr(slot.display_name)
+	var t: TownBuildingData = game.town_types.get(StringName(base)) as TownBuildingData
+	if t != null:
+		return tr(t.display_name)
+	return tr(base.replace("_", " ").capitalize())
+
+
+## D686: one of the farm's own buildings (in its layout from the start: bought at its spot, not in the store).
+func _farm_fixed(building: String) -> bool:
+	var farm := places.places.get(&"farm") as PlaceBase if places != null else null
+	return farm != null and farm.layout != null and farm.layout.building(StringName(building)) != null \
+		and not FARM_NAMES.has(building)
 
 
 func _farm_has(building: String) -> bool:
@@ -13355,7 +13387,7 @@ func _town_stats(w: CatalogWindow) -> void:
 	w.note(tr("Staff"))
 	for job: String in MarketRules.HELPER_JOBS:
 		var n: int = MarketRules.role_count(game, job)
-		_town_line(w, "person", tr(String(JOB_NAMES.get(job, job))), "%d  ·  ×%.2f" % [n, MarketRules.role_speed(game, job)] if n > 0 else "0")
+		_town_line(w, "person", tr(String(JOB_NAMES.get(job, GamePlay.plain_words(job)))), "%d  ·  ×%.2f" % [n, MarketRules.role_speed(game, job)] if n > 0 else "0")
 	var sellers: int = 0
 	for who: Variant in game.staff:
 		sellers += 1 if String(game.staff[who].get("job", "")).begins_with("store:") else 0
@@ -13638,10 +13670,10 @@ func open_info(id: String, check_only: bool = false) -> bool:
 		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % piece.cost])
 		var fs: Vector2 = Vector2(piece.hsize(0)) * MarketGrid.HALF if piece.half() else Vector2(piece.size) * MarketGrid.CELL
 		lines.append(["build", tr("Takes"), tr("%s × %s m") % [str(snappedf(fs.x, 0.5)), str(snappedf(fs.y, 0.5))]])
-		lines.append(["land", tr("Stands on"), ", ".join(Array(piece.sits_on).map(func(x: String) -> String: return tr(String(SURFACE_WORDS.get(x, x)))))])
+		lines.append(["land", tr("Stands on"), ", ".join(Array(piece.sits_on).map(func(x: String) -> String: return tr(String(SURFACE_WORDS.get(x, GamePlay.plain_words(x))))))])
 		if not piece.surfaces.is_empty():
 			lines.append(["star", tr("Holds"), ", ".join(piece.surfaces.keys().map(func(k: Variant) -> String:
-				return "%s ×%d" % [tr(String(SURFACE_WORDS.get(String(k), String(k)))), int(piece.surfaces[k])]))])
+				return "%s ×%d" % [tr(String(SURFACE_WORDS.get(String(k), GamePlay.plain_words(String(k))))), int(piece.surfaces[k])]))])
 		if piece.atmosphere > 0:
 			lines.append(["lantern", tr("Atmosphere"), "+%d" % piece.atmosphere])
 		if piece.needs_path:
@@ -13681,7 +13713,7 @@ func open_entry_info(e: Dictionary) -> void:
 		var t: TownBuildingData = game.town_types.get(StringName(id)) as TownBuildingData
 		if t != null:
 			if not String(t.sells).is_empty():
-				lines.append(["shop", tr("Sells"), tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells))))])
+				lines.append(["shop", tr("Sells"), tr(String(FAMILY_NAMES.get(String(t.sells), GamePlay.plain_words(String(t.sells)))))])
 				if not t.stock_each.is_empty():
 					lines.append(["storehouse", tr("Of each good, by level"), " / ".join(Array(t.stock_each).map(func(n: int) -> String: return str(n)))])
 			if t.residents > 0:
@@ -13817,7 +13849,7 @@ func _item_story(item: ItemData) -> Array:
 				out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
 			else:
 				var ws: String = String(r.workshop)
-				out.append(["build", tr("Made at the %s") % tr(String(FARM_NAMES.get(ws, ws))),
+				out.append(["build", tr("Made at the %s") % building_name(ws),
 					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
 				if ws != "craft_table" and MarketRules.FARM_BUILD.has(ws):
 					out.append(["star", tr("The workshop: Tama's farm store (Factories), placed with Build"), ""])
@@ -13831,7 +13863,7 @@ func _item_story(item: ItemData) -> Array:
 		var spec: Dictionary = MarketRules.ANIMALS[pen]
 		if String(spec.product) == id:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
-			out.append(["egg", tr("Given by the animals of the %s") % tr(String(FARM_NAMES.get(String(pen), String(pen)))), ""])
+			out.append(["egg", tr("Given by the animals of the %s") % building_name(String(pen)), ""])
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
 			out.append(["shop", tr("The pen: Tama's farm store (Animal pens), placed with Build"), ""])
 	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
@@ -13881,7 +13913,7 @@ func sold_at_names(item: ItemData) -> String:
 		var tt: TownBuildingData = t
 		if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 3:
 			sellers.append(tr(tt.display_name))
-	return ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))
+	return ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), GamePlay.plain_words(String(item.store)))))
 
 
 ## Polish-02 #42: the surfaces a piece stands on or holds, in words.

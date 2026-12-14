@@ -421,13 +421,16 @@ func _banner_for(slot: BuildingSlot) -> NameBanner:
 		var pic: Texture2D = Icons.get_icon(BuildingEmblem._family_item(game, String(t.sells))) if t.kind == TownBuildingData.Kind.SHOP else null
 		if pic == null and not t.icon.is_empty():
 			pic = Icons.best(t.icon)
-		return NameBanner.make(t.display_name, pic)
+		# (D687: each kind its own sign: a restaurant's noren, an attraction's vermilion frame, a shop's kanban)
+		var kind: NameBanner.Style = NameBanner.Style.ATTRACTION if t.kind == TownBuildingData.Kind.ATTRACTION \
+			else (NameBanner.Style.RESTAURANT if StallKitchen.is_kitchen(game, t.id) else NameBanner.Style.SHOP)
+		return NameBanner.make(t.display_name, pic, kind)
 	if self is FarmBase and not slot.has_meta(&"site"):
 		var base: String = MarketRules.base_of(String(slot.id))
 		var title: String = String(GamePlay.FARM_NAMES.get(base, slot.display_name))
 		if title.is_empty():
 			return null
-		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))))
+		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))), NameBanner.Style.WORKSHOP)
 	return null
 
 
@@ -466,12 +469,14 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 			yard.queue_free()
 		for edge: Node in model.find_children("EdgeStone*", "", true, false):
 			edge.queue_free()
+	var signed: bool = false
 	if model != null and game != null:  # (D675: its name and picture on a banner over it, glowing at night)
 		var banner: NameBanner = _banner_for(slot)
 		if banner != null:
 			model.add_child(banner)
 			banner.fit_over.call_deferred(model)
-	if model != null and not (self is FarmBase):  # (its own iconic sign over the roof: D88; the market's only, D209)
+			signed = true
+	if model != null and not (self is FarmBase) and not signed:  # (its own iconic sign: D88; D687: the banner carries it now)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
 			emblem.name = "Emblem"

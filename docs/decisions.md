@@ -7866,3 +7866,19 @@ high camera from its side), a tiled ridge cap, feet on the roof; each face carri
 name in ink (translated by its Label3D). Squared to the map whatever the building's turn, so from each of the camera's
 four corners one face is read at an angle; never wider than the building. At night two paper lanterns at its ends glow
 and the boards are lit warm. Seen on the land office (docs/screenshots/banners/j3_office_building.jpg).
+
+## D686 — Never an id with "_" shown; building names for every kind (15 Dec 2026)
+The owner ("no tea_roaster yet": "an error name with '_': check everywhere, I don't want to see it anywhere"):
+GamePlay.building_name gives any building's translated name (store-bought farm buildings, the farm's own buildings from
+its layout, market kinds), used by the order reasons, item cards and day orders; the farm's own buildings are "bought at
+their place on the farm", not in Tama's store. Every name lookup that fell back to the bare id now falls back to
+GamePlay.plain_words (Tea roaster, never tea_roaster). A probe (tools/smoke/crash_probe.gd) on a copy of the owner's save
+ran the day orders' "?" and the farmhouse's Place: neither crashed.
+
+## D687 — Each building's sign on its roof, in its own old-Japanese style (15 Dec 2026)
+The owner: "the banner sits on the rooftop with the iconic picture included, not floating, and they don't look the same:
+each fits its building, like real banners of old Japan". NameBanner stands on the ridge (feet on it, no gap), runs along
+it, sized to the roof, carries the building's picture and name on both faces, and replaces the old emblem board. By kind:
+a shop's wooden kanban under a tiled cap; a restaurant's indigo noren on a bamboo pole; a farm workshop's charred board
+with a straw rope; a service's black lacquer, gold frame and letters, small gable; an attraction's vermilion frame with a
+torii-like beam. Lanterns glow at night.
