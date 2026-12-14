@@ -7487,3 +7487,13 @@ The owner (Land for sale over the whole screen): "make the window smaller so the
 sees the coins change". Every CatalogWindow is 900 × 448 now (was 500) and sits under the top bar (TOP_BAR 54 kept clear
 above it); its dimming starts below the bar, so the coins, the time and the level stay bright and visible while a window
 is open.
+
+## D635 — A workshop's recipes say where their goods sell (14 Dec 2026)
+The owner: "in the factories, add to each item to make: if it can be listed in a stall or store, say it sells at X". A
+recipe's row in a workshop's Make tab has "Sold at: <places>" under its time and price when a stall, store or restaurant
+sells it (GamePlay.sold_at_names, shared with the item cards).
+
+## D636 — Collecting from a notice while away from the farm (14 Dec 2026)
+The owner's log: "_collect_animal: get_camera_3d on a null value" collecting eggs from the ready notice (D629) while at
+the market. The farm is not in the scene then; every place's camera is asked only while that place is shown (the
+animals, a pet's gift, a home's welcome and three more), the rest of the collecting goes through as before.

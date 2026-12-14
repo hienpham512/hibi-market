@@ -2167,7 +2167,7 @@ func _show_drop(r: BackendResult) -> void:
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
 	notify("find", tr("Found: %s!") % (tr(item.display_name) if item != null else id), null, "", id)  # (D471; D598: a pop-up of its own, never in the list)
 	var p: PlaceBase = place()
-	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if p != null and cam != null:
 		var target: Vector3 = p.camera.target_position if p.camera != null else Vector3.ZERO
 		_fly_from(p, target + Vector3(0, 1.5, 0), id, "storehouse", 1)
@@ -2593,7 +2593,7 @@ func _collect_animal(p: PlaceBase, id: String, index: int) -> void:
 		hold_overlays(0.9)
 		var at: Vector3 = _animal_spot(p, id, index)
 		p.float_text(at + Vector3(0, 1.2, 0), "+%d" % int(r.data.count), Color("fff1d6"))
-		var cam: Camera3D = p.get_viewport().get_camera_3d()
+		var cam: Camera3D = p.get_viewport().get_camera_3d() if p.is_inside_tree() else null  # (D636: collected from a notice, the farm not shown)
 		if cam != null:
 			var got: Dictionary = r.data.get("items", {String(r.data.item): int(r.data.count)})
 			for item_id: Variant in got:  # (the pond's fish can differ: each kind flies, D242)
@@ -2652,7 +2652,7 @@ func _pet(farm: FarmBase, id: String) -> void:
 		var what: String = Money.t("%d銭") % int(g.count) if String(g.kind) == "coins" else "%s ×%d" % [_name_of(String(g.item)), int(g.count)]
 		var who: String = _pet_name(id) if wild_node != null else (tr("The cat") if id == "a04_cat" else tr("The dog"))
 		hud.toast(tr("%s brought you a gift: %s") % [who, what])
-		var cam: Camera3D = farm.get_viewport().get_camera_3d()
+		var cam: Camera3D = farm.get_viewport().get_camera_3d() if farm.is_inside_tree() else null  # (D636)
 		if cam != null:
 			hud.fly(String(g.item) if String(g.kind) != "seeds" else "seed_bag", cam.unproject_position(at), "coin" if String(g.kind) == "coins" else "storehouse", 2)
 
@@ -3077,6 +3077,12 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	col.add_child(_plain(output_name(recipe) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
 	col.add_child(_plain(_time(MarketRules.craft_seconds_for(game, recipe, step)) + ("  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out)
 		if out != null else "  ·  " + tr("for you to use")), 9, Color(UiPanel.TEXT, 0.65)))  # (polish-01 item 5: time, ingredients beside, sell price)
+	var sold_at: String = sold_at_names(out) if out != null else ""
+	if not sold_at.is_empty():  # (D635, the owner: "if it can be put in a stall or store, say: can sell at X")
+		var at_line: Label = _plain(tr("Sold at") + ": " + sold_at, 9, Color("ffd27a"))
+		at_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		at_line.custom_minimum_size = Vector2(170, 0)
+		col.add_child(at_line)
 	row.add_child(col)
 	var needs := HBoxContainer.new()
 	needs.add_theme_constant_override(&"separation", 10)
@@ -4089,7 +4095,7 @@ func _welcome_at(m: MarketBase, uid: String, came: Array[CustomerProfile]) -> vo
 	var along: Vector3 = forward.cross(Vector3.UP).normalized()
 	var depth: float = float(d.size.y) * MarketGrid.CELL
 	var mid: Vector3 = door + forward * (depth * 0.5 + 1.3)
-	var cam: Camera3D = m.get_viewport().get_camera_3d()
+	var cam: Camera3D = m.get_viewport().get_camera_3d() if m.is_inside_tree() else null  # (D636)
 	var people: Array[MarketCharacter] = []
 	for i: int in came.size():
 		var data: CastCharacterData = came[i].character
@@ -4987,7 +4993,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	_tuck_badge(sprite)
 	var p: PlaceBase = place()
 	var far: float = 0.0
-	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if cam != null and not keep_far:
 		far = smoothstep(LABEL_NEAR, LABEL_FAR, cam.global_position.distance_to(node.global_position))
 	sprite.modulate.a = 1.0 - far
@@ -10581,7 +10587,7 @@ func _board_spot(p: PlaceBase, paddy: bool) -> Vector3:
 ## The sale board the mouse is on, by the board's own model (the owner, 11 Dec: "hover on the object, not the
 ## footprint"): [board, "field" / "paddy"] on the farm, [board, plot id] at the market; [] for none.
 func _board_under(p: PlaceBase, at: Vector2) -> Array:
-	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if cam == null or at.x < 0.0:
 		return []
 	var boards: Array = []
@@ -12823,14 +12829,20 @@ func _item_story(item: ItemData) -> Array:
 		out.append(["star", tr("Opens at"), tr("Level %d") % item.unlock_level])
 	# (its price, a crop's seeds, time, yield and season: the item window adds them after this)
 	if not String(item.store).is_empty():
-		# (D504: the places that sell it, by name: "Fishmonger", not the family's id)
-		var sellers: Array[String] = []
-		for t: Variant in game.town_types.values():
-			var tt: TownBuildingData = t
-			if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 2:
-				sellers.append(tr(tt.display_name))
-		out.append(["shop", tr("Sold at"), ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))])
+		out.append(["shop", tr("Sold at"), sold_at_names(item)])
 	return out
+
+
+## D504, D635: the places that sell `item`, by name ("Vegetable stall, Farm stand"; at most three), "" for none.
+func sold_at_names(item: ItemData) -> String:
+	if item == null or String(item.store).is_empty():
+		return ""
+	var sellers: Array[String] = []
+	for t: Variant in game.town_types.values():
+		var tt: TownBuildingData = t
+		if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 3:
+			sellers.append(tr(tt.display_name))
+	return ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))
 
 
 ## Polish-02 #42: the surfaces a piece stands on or holds, in words.
