@@ -9387,7 +9387,7 @@ func _fish_part(farm: FarmBase, part: String) -> void:
 	var water: String = String(info.water)
 	var key: String = "fishing:" + part
 	if MarketRules.tool_uses(game, "tool_rod") <= 0:
-		hud.toast(tr("You need a fishing rod: Iwao's tool shop sells them (Tools)."))
+		hud.toast(tr("You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."))
 		return
 	var left: int = MarketRules.fish_left(game, key, water)
 	if left > 0:
@@ -9471,6 +9471,7 @@ func _store_waters(w: CatalogWindow) -> void:
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(side)
 	w.row(row)
+	_rod_row(w)
 	var owned_n: int = ids.filter(func(id: Variant) -> bool: return game.water_plots.has(String(id))).size()
 	side.add_child(_wrapped(tr("%d of %d parts of the water are yours.") % [owned_n, ids.size()], 9, Color(UiPanel.TEXT, 0.7)))
 	if _farm_water_pick.is_empty():
@@ -9490,6 +9491,37 @@ func _store_waters(w: CatalogWindow) -> void:
 	buy_b.disabled = not (open_now and game.coins >= int(spec[1]))
 	buy_b.pressed.connect(func() -> void: _buy_farm_water_part(part))
 	side.add_child(buy_b)
+
+
+## D655 (the owner: "buying the rod in Tama's store too"): under the waters' map, the fishing rod: uses left and Buy
+## (the same rod as the Tools tab and Iwao's).
+func _rod_row(w: CatalogWindow) -> void:
+	var rod: FarmItemData = game.farm_item_types.get(&"tool_rod") as FarmItemData
+	if rod == null:
+		return
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 10)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(rod.icon)
+	pic.custom_minimum_size = Vector2(30, 30)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if Icons.is_line(rod.icon):
+		pic.material = Icons.glow_material(&"default")
+	line.add_child(pic)
+	var left: int = MarketRules.tool_uses(game, "tool_rod")
+	var words: String = tr(rod.display_name) + "  ·  " + (tr("%d uses left") % left if left > 0 else tr("Fish from the shore of the farm's waters you own: click the water."))
+	var l: Label = _wrapped(words, 10, UiPanel.TEXT)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(l)
+	var buy_b: Button = UiStyle.button(Money.t(tr("Buy · %d銭")) % rod.price, 10)
+	buy_b.disabled = game.coins < rod.price or rod.unlock_level > game.level
+	buy_b.pressed.connect(func() -> void:
+		BuyPopup.ask(hud, {"icon": rod.icon, "title": tr(rod.display_name), "owned": int(game.farm_items.get("tool_rod", 0)),
+			"price": rod.price, "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 each · %d uses")) % [rod.price, rod.uses],
+			"note": tr(rod.description)}, func(n: int) -> void: _buy_item(rod, n)))
+	line.add_child(buy_b)
+	w.row(line)
 
 
 func _farm_terrain() -> WorldTerrain:

@@ -7616,3 +7616,8 @@ night (by day)" when it has none.
 The owner: "on the map I have to click the water itself: why doesn't a click in the part's area count?". A click on
 the water maps picks the part under it, or, off the water, the part whose outlined square holds the click (the nearest
 middle where two squares meet).
+
+## D655 — The fishing rod in Tama's store's Waters tab too (14 Dec 2026)
+The owner: "add buying the rod in Tama's store too". Tama's Tools tab already listed it (every tool); now her Waters tab
+also has the rod under the map: its uses left (or how to fish) and Buy, with the usual quantity pop-up. The notice
+without a rod names both shops.

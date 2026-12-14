@@ -1188,6 +1188,9 @@ msgstr "Сначала купите эту землю."
 msgid "Buy this part"
 msgstr "Купить этот участок"
 
+msgid "Buy · %d銭"
+msgstr "Купить · %d銭"
+
 msgid "Buy?"
 msgstr "Купить?"
 
@@ -7185,8 +7188,8 @@ msgstr "У вас %d из %d · каждое дороже"
 msgid "You haven't found anything yet."
 msgstr "Вы пока ничего не нашли."
 
-msgid "You need a fishing rod: Iwao's tool shop sells them (Tools)."
-msgstr "Нужна удочка: она есть в лавке Ивао (Инструменты)."
+msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
+msgstr "Нужна удочка: она есть в лавке Тамы и в лавке Ивао (Инструменты)."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
