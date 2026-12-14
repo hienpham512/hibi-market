@@ -7210,3 +7210,8 @@ The owner: "why are there so many people in town when there are no stalls, store
 of 2. Now the strollers follow the citizens: one a citizen by day (at most 20), half as many spirits by night (at most
 14); when there are more out than that, one goes home each half second. Customers: none when nothing draws them
 (D592's count, from 0). An empty town is quiet until homes and stalls bring people.
+
+## D596 — The Hired filters light the one chosen (14 Dec 2026)
+The owner (a picture: Market clicked, Farm still lit; the same for All / By day / By night). CatalogWindow keeps a
+header whose "state" meta is unchanged (D490) and D584's bar had none, so the first one stayed while the list below
+changed. The bar's state is now the choice ("side/shift").

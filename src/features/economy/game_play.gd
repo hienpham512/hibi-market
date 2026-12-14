@@ -8256,6 +8256,9 @@ func _staff_hired(w: CatalogWindow) -> void:
 	# or the market's sellers, then everyone, by day or by night
 	var bar := VBoxContainer.new()  # (D587, the owner: "these three under Farm and Market, not beside them")
 	bar.add_theme_constant_override(&"separation", 6)
+	# (D596, the owner: "clicking Market, the chosen button doesn't change"): the window keeps a header whose state is
+	# unchanged; the choice is its state, so a new choice builds it again
+	bar.set_meta(&"state", "%d/%d" % [_hired_side, _hired_shift])
 	bar.add_child(_seg([["farm", tr("Farm")], ["shop", tr("Market")]], _hired_side, func(i: int) -> void: _hired_side = i))
 	var shifts: HBoxContainer = _seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
 		func(i: int) -> void: _hired_shift = i, 10)
