@@ -7,7 +7,8 @@ extends Node
 const RATE: int = 22050
 const SFX_DIR: String = "res://assets/audio/sfx/"
 ## Per-sound volume (dB): a click stays soft, the big moments a little louder.
-const VOLUME_DB: Dictionary = {&"click": -10.0, &"knock": -4.0, &"coin": -3.0, &"pop": -3.0, &"legendary": 1.0}
+const VOLUME_DB: Dictionary = {&"click": -10.0, &"knock": -4.0, &"coin": -3.0, &"pop": -3.0, &"legendary": 1.0,
+	&"harvest": -7.0, &"make": -7.0}  # (D621, the owner: "harvest and making: lighter, softer")
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
 var _next: int = 0
@@ -23,10 +24,14 @@ func _ready() -> void:
 	_streams[&"bell"] = _tones([[880.0, 0.0, 1.0], [1320.0, 0.0, 0.8]], 0.25, 2.0)
 	# D235 (the owner: "change the sound effects too"): the Japanese-style effects made by tools/audio/generate_music.py
 	# (koban coins, a wooden pon, a koto run, hyoshigi, taiko and festival flute, furin, rin, a gong) replace the tones
-	for id: StringName in [&"coin", &"pop", &"chime", &"knock", &"fanfare", &"click", &"bell", &"wind_chime", &"rin", &"legendary"]:
+	for id: StringName in [&"coin", &"pop", &"chime", &"knock", &"fanfare", &"click", &"bell", &"wind_chime", &"rin", &"legendary",
+			&"harvest", &"make"]:
 		var path: String = SFX_DIR + String(id) + ".wav"
 		if ResourceLoader.exists(path):
 			_streams[id] = load(path)
+	for id: StringName in [&"harvest", &"make"]:  # (D621: before their files are imported, the old pop)
+		if not _streams.has(id):
+			_streams[id] = _streams[&"pop"]
 	for i: int in 6:
 		var p := AudioStreamPlayer.new()
 		p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"

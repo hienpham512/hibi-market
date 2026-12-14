@@ -174,9 +174,6 @@ msgstr "%s è felice!"
 msgid "%s is in port"
 msgstr "%s è in porto"
 
-msgid "%s is open!"
-msgstr "%s è aperto!"
-
 msgid "%s is out of stock"
 msgstr "%s è esaurita"
 
@@ -185,6 +182,9 @@ msgstr "%s è esaurito: clicca per rifornirlo"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s è così felice che benedice la fattoria: fino al mattino le colture crescono più in fretta e i pesci abboccano prima."
+
+msgid "%s is yours: things may go on it now."
+msgstr "%s è tuo: ora puoi metterci delle cose."
 
 msgid "%s joined the farm!"
 msgstr "%s è arrivato alla fattoria!"
@@ -6294,6 +6294,9 @@ msgstr "Serve l'attrezzo per sgombrare, dal negozio di Tama."
 msgid "This tea... my late wife made it just like this."
 msgstr "Questo tè... la mia defunta moglie lo faceva proprio così."
 
+msgid "This water isn't yours yet: buy it at the land office"
+msgstr "Quest'acqua non è ancora tua: comprala all'ufficio del catasto"
+
 msgid "Three homes"
 msgstr "Tre case"
 
@@ -6755,6 +6758,9 @@ msgstr "Acqua"
 
 msgid "Water edge"
 msgstr "Riva"
+
+msgid "Water for sale"
+msgstr "Acqua in vendita"
 
 msgid "Water garden"
 msgstr "Giardino d'acqua"

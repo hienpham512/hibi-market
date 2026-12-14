@@ -7377,3 +7377,25 @@ price); the chapter's guide points there.
 ## D618 — The book's contents and long chapters scroll (14 Dec 2026)
 The owner (the chapters' contents cut off at chapter 8): "it should scroll". A page's list of chapters and a chapter's
 words scroll inside the page; its title, ornament and folio stay.
+
+## D619 — The waters are bought like the land, with sale boards in them (14 Dec 2026)
+The owner: "the waters (the river, the lake, the sea) are not bought yet: like the land, water must be bought, and only
+then may things go on it; in the land office and Tama's farm store; plant the water's sale sign in the water". The
+three waters (MarketRules.WATERS, one purchase for the farm and the market) are what lets things stand on water now:
+in the market a piece whose middle is on water needs that water bought (MarketGrid.waters, which water from
+WorldTerrain.water_body: the sea, the lakes or the rivers of the terrain), else "This water isn't yours yet"; on the farm
+the same (the farm's waters as its fishing knows them: GamePlay.farm_water_at). The land office has a Waters tab, Tama's
+farm store too (D617); each unbought water has a tatefuda board standing in it (WaterSigns: 水 and its price or level),
+nearest the town or the farmhouse, which opens the waters to buy; it goes once bought.
+
+## D620 — Land ×3, the clearing tool ×3, plots ×2 (14 Dec 2026)
+The owner: "increase the price of land ×3, the clearing tool ×3, plots ×2". The market's land plots and the farm's
+meadows cost three times as much; the clearing tool 360 (was 120); the farm's field plots and paddies (the field's
+blocks and those placed anywhere) twice.
+
+## D621 — Softer harvest and making sounds (14 Dec 2026)
+The owner: "I don't like the sound when harvesting and making: make it lighter, softer". Two new effects
+(tools/audio/generate_music.py): harvest, a leafy brush and a soft high G; make, a small soft bell on E over a breath of
+C (the music's C major pentatonic), each with a gentle start, 7 dB under the others. A field harvested and fruit picked
+play harvest; a workshop's goods collected play make; the old pop stays for the rest. Preview:
+docs/screenshots/sounds_harvest_make.m4a (old pop, harvest ×2, make ×2).

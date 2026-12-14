@@ -174,9 +174,6 @@ msgstr "%sが喜んでいます！"
 msgid "%s is in port"
 msgstr "%sが港に着きました"
 
-msgid "%s is open!"
-msgstr "%sが開かれました！"
-
 msgid "%s is out of stock"
 msgstr "%sが売り切れ"
 
@@ -185,6 +182,9 @@ msgstr "%sの品切れ：クリックで補充"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
+
+msgid "%s is yours: things may go on it now."
+msgstr "%sはあなたのものになりました：物を置けます。"
 
 msgid "%s joined the farm!"
 msgstr "%sが畑の仲間になりました！"
@@ -6294,6 +6294,9 @@ msgstr "これには伐採道具が要ります。タマの店で。"
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
 
+msgid "This water isn't yours yet: buy it at the land office"
+msgstr "この水辺はまだあなたのものではありません：土地役所で買えます"
+
 msgid "Three homes"
 msgstr "家が三軒"
 
@@ -6755,6 +6758,9 @@ msgstr "水"
 
 msgid "Water edge"
 msgstr "水辺"
+
+msgid "Water for sale"
+msgstr "売り水場"
 
 msgid "Water garden"
 msgstr "水の庭"

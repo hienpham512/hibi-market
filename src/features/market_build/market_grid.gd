@@ -18,21 +18,22 @@ const SIZE: Vector2i = Vector2i(116, 72)
 const PIECES_DIR: String = "res://data/build/"
 ## The land plots (world rect x, z, w, d; coins; market level): the first is owned from the start (the river mouth).
 ## D447 (the owner 13 Dec: "the land office's prices ×5").
+# D620 (the owner: "land ×3"): every plot's price three times what it was.
 const PLOTS: Dictionary = {
 	"west_town": [Rect2(-38, -46, 40, 50), 0, 1],
-	"east_town": [Rect2(2, -46, 36, 50), 1500, 2],
-	"lakeside_north": [Rect2(-38, -62, 76, 16), 2250, 3],
-	"far_bank": [Rect2(-44, 10, 88, 12), 2500, 4],
-	"east_hill": [Rect2(40, -42, 30, 30), 3500, 5],
-	"temple_hill": [Rect2(-24, -100, 60, 36), 4500, 6],
-	"port": [Rect2(40, 10, 38, 32), 6000, 8],
+	"east_town": [Rect2(2, -46, 36, 50), 4500, 2],
+	"lakeside_north": [Rect2(-38, -62, 76, 16), 6750, 3],
+	"far_bank": [Rect2(-44, 10, 88, 12), 7500, 4],
+	"east_hill": [Rect2(40, -42, 30, 30), 10500, 5],
+	"temple_hill": [Rect2(-24, -100, 60, 36), 13500, 6],
+	"port": [Rect2(40, 10, 38, 32), 18000, 8],
 	# polish-04 #25: five more plots in the lake's valley, west and east of the old town (the market about 2×), on land
 	# made flat for them (data/terrain/market_world.tres flats), each to buy like the others (polish-04 #28: no renting)
-	"west_fields": [Rect2(-104, -92, 62, 46), 7000, 7],
-	"west_wood": [Rect2(-104, -46, 62, 52), 8000, 9],
-	"southwest_shore": [Rect2(-104, 6, 60, 34), 9000, 10],
-	"east_terraces": [Rect2(76, -88, 52, 46), 12000, 11],
-	"east_meadows": [Rect2(76, -42, 52, 44), 14000, 12],
+	"west_fields": [Rect2(-104, -92, 62, 46), 21000, 7],
+	"west_wood": [Rect2(-104, -46, 62, 52), 24000, 9],
+	"southwest_shore": [Rect2(-104, 6, 60, 34), 27000, 10],
+	"east_terraces": [Rect2(76, -88, 52, 46), 36000, 11],
+	"east_meadows": [Rect2(76, -42, 52, 44), 42000, 12],
 }
 ## Polish-04 #25: plots that are gone (the north ridge is mountains again): a save that bought one has it refunded.
 const GONE_PLOTS: Dictionary = {"north_ridge": 2200, "northeast_terraces": 2600}
@@ -417,6 +418,8 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 ## the look"): anything (but the town's fixed pieces) may stand anywhere on the map: over others, off owned land, on any
 ## ground or water. A shop still asks for a path (no_path): the rules then lay one to the road when there is a way.
 static var free_placement: bool = true
+## D619: the waters the player has bought ("river", "lake", "sea"): only on these may anything stand on the water.
+var waters: Array = []
 
 
 func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> StringName:
@@ -426,8 +429,15 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 				return &"outside_map"
 		# D582 (the owner: "anywhere they want, on condition they have bought that land"): its middle on an owned plot;
 		# a bridge, a boat and a floating decoration over water need none (the water is no one's land; D509)
-		var over_water: bool = (d.bridge or d.on_water) and kind(_middle_cell(d, at, turn)) in ["shallow", "deep"]
-		if not over_water and not owned_cell(_middle_cell(d, at, turn)):
+		# D619 (the owner: "the water must be bought like the land, then things may go on it"): on the water, that water
+		# bought (any piece; no land needed there); on the land, the land owned
+		var mid: Vector2i = _middle_cell(d, at, turn)
+		if kind(mid) in ["shallow", "deep"]:
+			var c: Vector2 = center(mid)
+			var body: String = terrain.water_body(c.x, c.y) if terrain != null else ""
+			if not body.is_empty() and not waters.has(body):
+				return &"water_closed"
+		elif not owned_cell(mid):
 			return &"outside_land"
 		if d.needs_path:
 			for c: Vector2i in d.front_cells(at, turn):

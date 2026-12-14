@@ -174,9 +174,6 @@ msgstr "%s доволен!"
 msgid "%s is in port"
 msgstr "%s в порту"
 
-msgid "%s is open!"
-msgstr "%s открыт!"
-
 msgid "%s is out of stock"
 msgstr "%s: всё распродано"
 
@@ -185,6 +182,9 @@ msgstr "%s: товар закончился — щёлкните, чтобы п�
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
+
+msgid "%s is yours: things may go on it now."
+msgstr "%s теперь ваша: на ней можно ставить."
 
 msgid "%s joined the farm!"
 msgstr "%s теперь на ферме!"
@@ -6294,6 +6294,9 @@ msgstr "Нужен инструмент для расчистки — в лав�
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."
 
+msgid "This water isn't yours yet: buy it at the land office"
+msgstr "Эта вода ещё не ваша: купите её в земельной конторе"
+
 msgid "Three homes"
 msgstr "Три дома"
 
@@ -6755,6 +6758,9 @@ msgstr "Вода"
 
 msgid "Water edge"
 msgstr "Кромка воды"
+
+msgid "Water for sale"
+msgstr "Вода на продажу"
 
 msgid "Water garden"
 msgstr "Водный сад"

@@ -31,6 +31,7 @@ const CATEGORIES: Array = [  # [name, line icon, piece categories]
 ]
 const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, words]
 	&"outside_map": ["close", "Outside the map"], &"outside_land": ["land", "Not your land yet"],
+	&"water_closed": ["ayu", "This water isn't yours yet: buy it at the land office"],
 	&"deep_water": ["fish", "Deep water"], &"not_on_water": ["boat_stall", "Boats go on the water"],
 	&"on_slope": ["close", "Too steep"], &"wrong_ground": ["close", "Can't stand here"],
 	&"occupied": ["close", "Something is already here"], &"blocks_path": ["dirt_path", "It would block a path"],
@@ -44,7 +45,7 @@ const _WORDS_REASONS_3: Array = ["None left: buy more in the Shop"]  # i18n
 
 ## (the words of the tables above, for the translation tool)
 const _WORDS_CATEGORIES: Array = ["You have", "Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
-const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
+const _WORDS_REASONS: Array = ["This water isn't yours yet: buy it at the land office", "Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
 const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Sell for half", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
 const _WORDS_TOOLS_3: Array = ["Pieces (Tab)", "Move: click a piece", "More tools", "Put it back (Esc)", "Close (Esc)", "Build", "Stored: %d",  # i18n

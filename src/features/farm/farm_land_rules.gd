@@ -7,15 +7,15 @@ extends RefCounted
 ## Every request is validated here (rule 6); the client also checks the ground (no water, nothing standing there).
 
 ## [first price, added each time, level]
-const EXTRA_FIELD: Array = [400, 0, 10]  # (polish-01 item 19: past 25, every plot the same price)
-const EXTRA_PADDY: Array = [700, 150, 10]
+const EXTRA_FIELD: Array = [800, 0, 10]  # (D620: plots ×2)  # (polish-01 item 19: past 25, every plot the same price)
+const EXTRA_PADDY: Array = [1400, 300, 10]  # (D620: ×2)
 ## D260: ponds (fishing spots with koi) placed on the farm, any time from their level, at most MAX_PONDS.
 const EXTRA_POND: Array = [350, 150, 6]
 const MAX_PONDS: int = 6
 ## D260 (the owner: "the farm land can be expanded: new land areas, not only plots"): the farm's own land (west of
 ## the stream) and areas to buy east of it; extra plots and ponds go only on land the farm has.
 const BASE_LAND: Rect2 = Rect2(-41.0, -31.0, 52.0, 60.0)
-const AREAS: Dictionary = {"east_meadow": [Rect2(11.0, -31.0, 29.0, 30.0), 800, 6], "south_meadow": [Rect2(11.0, -1.0, 29.0, 30.0), 1500, 9]}
+const AREAS: Dictionary = {"east_meadow": [Rect2(11.0, -31.0, 29.0, 30.0), 2400, 6], "south_meadow": [Rect2(11.0, -1.0, 29.0, 30.0), 4500, 9]}  # (D620: ×3)
 const AREA_NAMES: Dictionary = {"east_meadow": "The east meadow", "south_meadow": "The south meadow"}
 const _WORDS: Array = ["The east meadow", "The south meadow"]  # i18n
 ## Where extra plots may go: the farm inside its boundary fence (FarmBase.BOUNDARY), not on the fenced field.

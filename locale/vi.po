@@ -174,9 +174,6 @@ msgstr "%s rất vui!"
 msgid "%s is in port"
 msgstr "%s đã cập cảng"
 
-msgid "%s is open!"
-msgstr "%s đã mở!"
-
 msgid "%s is out of stock"
 msgstr "%s đã hết hàng"
 
@@ -185,6 +182,9 @@ msgstr "%s hết hàng: nhấn để bổ sung"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
+
+msgid "%s is yours: things may go on it now."
+msgstr "%s là của bạn: giờ có thể đặt đồ lên đó."
 
 msgid "%s joined the farm!"
 msgstr "%s đã về nông trại!"
@@ -6294,6 +6294,9 @@ msgstr "Cần dụng cụ dọn dẹp, mua ở cửa hàng của Tama."
 msgid "This tea... my late wife made it just like this."
 msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
 
+msgid "This water isn't yours yet: buy it at the land office"
+msgstr "Vùng nước này chưa phải của bạn: mua ở văn phòng đất đai"
+
 msgid "Three homes"
 msgstr "Ba ngôi nhà"
 
@@ -6755,6 +6758,9 @@ msgstr "Nước"
 
 msgid "Water edge"
 msgstr "Mép nước"
+
+msgid "Water for sale"
+msgstr "Vùng nước đang bán"
 
 msgid "Water garden"
 msgstr "Vườn nước"

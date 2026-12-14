@@ -1510,6 +1510,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var market_here := p as MarketBase
 	var board_hit: Array = _board_under(p, mb.position)  # (the owner, 11 Dec: the board itself, not the ground round it)
+	if not board_hit.is_empty() and String(board_hit[1]).begins_with("water:"):  # (D619: a water for sale)
+		open_waters()
+		return
 	if market_here != null and not board_hit.is_empty():  # (D216: a board on land to rent)
 		open_rent(market_here, String(board_hit[1]))
 		return
@@ -2179,7 +2182,8 @@ func open_land_office(m: MarketBase) -> void:
 	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)  # (north up, as the plots are drawn)
 	cam.current = true
 	_office_photo = live.get_texture()
-	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)]]
+	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)],
+		["ayu", tr("Waters"), _store_waters]]  # (D619: the waters are bought here too)
 	open_window(w)
 
 
@@ -2902,7 +2906,7 @@ func _harvest(p: PlaceBase, index: int) -> void:
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_pop(p.piece_nodes[index].position + Vector3(0, 1.0, 0), String(item.id), "+%d" % int(r.data.count))
-		_sound(&"pop")
+		_sound(&"harvest")  # (D621: lighter, softer)
 		_fly_from(p, p.piece_nodes[index].position + Vector3(0, 0.6, 0), String(item.id), "storehouse", int(r.data.count))
 
 
@@ -3170,7 +3174,7 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 		made.output = StringName(String(r.data.item))
 		var icon: String = output_icon(made)
 		p.float_pop((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), icon, "+%d" % int(r.data.count))
-		_sound(&"pop")
+		_sound(&"make")  # (D621: a soft small bell)
 		_fly_from(p, (p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.0, 0), icon, "storehouse", int(r.data.count))
 
 
@@ -7065,7 +7069,7 @@ func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
 	if not r.accepted:
 		return
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"pop")
+	_sound(&"harvest")  # (D621: a picking is a harvest)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
 	if not String(r.data.get("also", "")).is_empty():  # (D583: the bamboo grove's bamboo too)
@@ -7152,7 +7156,7 @@ func _pick(p: PlaceBase, index: int) -> void:
 	if not r.accepted:
 		return
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"pop")
+	_sound(&"harvest")  # (D621: a picking is a harvest)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 2.2, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
@@ -9041,9 +9045,14 @@ static func fishing_key(index: int) -> String:
 
 ## Which water a fishing spot is on: the stream is the river; the lower shore the lake (west) and the cove (east).
 static func water_of(piece: PlacePiece) -> String:
-	if piece.position.z < 30.0:
+	return farm_water_at(piece.position.x, piece.position.z)
+
+
+## The farm's water at a point (D619): the stream is the river; below it the lake (west) and the sea cove (east).
+static func farm_water_at(x: float, z: float) -> String:
+	if z < 30.0:
 		return "river"
-	return "lake" if piece.position.x < 0.0 else "sea"
+	return "lake" if x < 0.0 else "sea"
 
 
 func _catch_icon(water: String) -> String:
@@ -9087,7 +9096,7 @@ func _fishing(p: PlaceBase, index: int) -> void:
 	if quality == "perfect":  # (D247: no floating words; the stars say it)
 		p.float_pop(p.piece_nodes[index].position + Vector3(0, 2.0, 0), "star", "★★★", Color("ffe08a"))
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"pop")
+	_sound(&"harvest")  # (D621: a picking is a harvest)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
@@ -9115,7 +9124,46 @@ func _open_water(water: String) -> void:
 	if r.accepted:
 		_sound(&"fanfare")
 		close_window()
-		hud.toast(tr("%s is open!") % tr(String(WATER_NAMES[water])))
+		hud.toast(tr("%s is yours: things may go on it now.") % tr(String(WATER_NAMES[water])))
+		_water_signs_tick(true)
+
+
+## D619: the waters to buy (a water's sale board, the guide).
+func open_waters() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Waters")
+	w.tabs = [["ayu", tr("Waters"), _store_waters]]
+	open_window(w)
+
+
+## D619: each place's sale boards in the waters not bought yet (made once, then kept up to date).
+var _water_signs_t: float = 0.0
+
+
+func _water_signs_tick(now: bool = false) -> void:
+	_water_signs_t -= 1.0
+	if not now and _water_signs_t > 0.0:
+		return
+	_water_signs_t = 5.0
+	for id: StringName in [&"market", &"farm"]:
+		var p := places.places.get(id) as PlaceBase
+		if p == null or p.terrain == null:
+			continue
+		var ws := p.get_node_or_null("WaterSigns") as WaterSigns
+		if ws == null:
+			ws = WaterSigns.new()
+			ws.name = "WaterSigns"
+			ws.place = p
+			ws.game = game
+			if p is MarketBase:
+				var t: WorldTerrain = p.terrain
+				ws.water_at = func(x: float, z: float) -> String: return t.water_body(x, z)
+				ws.middle = (MarketGrid.PLOTS["west_town"][0] as Rect2).get_center()
+			else:
+				ws.water_at = func(x: float, z: float) -> String: return farm_water_at(x, z)
+				ws.middle = Vector2(-15.0, 0.0)
+			p.add_child(ws)
+		ws.refresh()
 
 
 # --- extras (game-flow.md v3 section 13; D93) -------------------------------------------------------------------------
@@ -9263,6 +9311,7 @@ func _look_at(node: Variant) -> void:
 ## Watches what the player would want told: orders with under a minute left, workshops done, crops ripe (D251).
 ## Called each second.
 func _notify_tick() -> void:
+	_water_signs_tick()  # (D619)
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
 	if not game.moved_out.is_empty():  # (D526: a home put back: its people moved out)
 		var names: Array = []
@@ -10462,6 +10511,10 @@ func _board_under(p: PlaceBase, at: Vector2) -> Array:
 	if cam == null or at.x < 0.0:
 		return []
 	var boards: Array = []
+	var wsigns := p.get_node_or_null("WaterSigns") as WaterSigns if p != null else null
+	if wsigns != null:  # (D619: a water's sale board)
+		for water: String in wsigns.signs:
+			boards.append([wsigns.signs[water], "water:" + water])
 	if p is FarmBase:
 		for kind: String in ["field", "paddy"]:
 			var key := StringName(kind + "_board")

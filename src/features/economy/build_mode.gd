@@ -867,6 +867,10 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 	# base land and the meadows bought)
 	if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
 		return false
+	# D619 (the owner: "the water must be bought too, then things may go on it"): on the water, that water bought
+	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL \
+			and not game.waters_open.has(GamePlay.farm_water_at(at.x, at.z)):
+		return false
 	if tile:
 		return true
 	# D570 (the owner: "the footprint isn't important: the player puts things anywhere, even on water"): anywhere on the

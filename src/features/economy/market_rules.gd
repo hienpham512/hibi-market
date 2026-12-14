@@ -176,18 +176,19 @@ const OPEN_PLOTS: int = 15
 ## Polish-04 #18 (the owner: "start with 15 plots; a plot group holds at most 50"; replaces polish-01 #19, keeping
 ## Hibi Town's buying flow from polish-03 #30): 15 open, then one plot at a time, each a little dearer and some a level
 ## later, up to the field's 50; then plots are placed anywhere (at most 50 of them). [coins, level, plots] per step.
-const LAND_BLOCKS: Array = [[60, 1, 1], [80, 1, 1], [102, 1, 1], [124, 1, 1], [148, 2, 1], [172, 2, 1], [198, 2, 1],
-	[224, 2, 1], [252, 3, 1], [280, 3, 1], [310, 3, 1], [340, 3, 1], [372, 4, 1], [404, 4, 1], [438, 4, 1], [472, 4, 1],
-	[508, 5, 1], [544, 5, 1], [582, 5, 1], [620, 5, 1], [660, 6, 1], [700, 6, 1], [742, 6, 1], [784, 6, 1], [828, 7, 1],
-	[872, 7, 1], [918, 7, 1], [964, 7, 1], [1012, 8, 1], [1060, 8, 1], [1110, 8, 1], [1160, 8, 1], [1212, 9, 1],
-	[1264, 9, 1], [1318, 9, 1]]
+# D620 (the owner: "plots ×2"): each field plot and paddy twice the price.
+const LAND_BLOCKS: Array = [[120, 1, 1], [160, 1, 1], [204, 1, 1], [248, 1, 1], [296, 2, 1], [344, 2, 1], [396, 2, 1],
+	[448, 2, 1], [504, 3, 1], [560, 3, 1], [620, 3, 1], [680, 3, 1], [744, 4, 1], [808, 4, 1], [876, 4, 1], [944, 4, 1],
+	[1016, 5, 1], [1088, 5, 1], [1164, 5, 1], [1240, 5, 1], [1320, 6, 1], [1400, 6, 1], [1484, 6, 1], [1568, 6, 1], [1656, 7, 1],
+	[1744, 7, 1], [1836, 7, 1], [1928, 7, 1], [2024, 8, 1], [2120, 8, 1], [2220, 8, 1], [2320, 8, 1], [2424, 9, 1],
+	[2528, 9, 1], [2636, 9, 1]]
 ## The field's own plots (fixed places: 10 × 5).
 const FIELD_PLOTS: int = 50
 ## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
 ## level, paddies] opens more.
 const PADDIES_OPEN: int = 4
 ## Polish-02 #14: paddies are bought one at a time (the clicked one), like plots: [cost, level, 1] for each of the 8.
-const PADDY_BLOCKS: Array = [[150, 3, 1], [180, 3, 1], [400, 6, 1], [450, 6, 1], [750, 8, 1], [800, 8, 1], [1200, 10, 1], [1300, 10, 1]]
+const PADDY_BLOCKS: Array = [[300, 3, 1], [360, 3, 1], [800, 6, 1], [900, 6, 1], [1500, 8, 1], [1600, 8, 1], [2400, 10, 1], [2600, 10, 1]]
 ## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
 ## closes with its record; the player may close it earlier.
 const MARKET_SECONDS: int = 1440
@@ -1898,6 +1899,7 @@ func market_grid() -> MarketGrid:
 		_grid = MarketGrid.new(load(MARKET_TERRAIN) as WorldTerrain)
 	_grid.clear_pieces()
 	_grid.owned = game.land_plots
+	_grid.waters = game.waters_open  # (D619)
 	for p: Variant in game.market_pieces:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
 		if d != null:

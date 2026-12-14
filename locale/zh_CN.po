@@ -174,9 +174,6 @@ msgstr "%s很开心！"
 msgid "%s is in port"
 msgstr "%s已经进港"
 
-msgid "%s is open!"
-msgstr "%s开放了！"
-
 msgid "%s is out of stock"
 msgstr "%s缺货了"
 
@@ -185,6 +182,9 @@ msgstr "%s卖光了：点击补货"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
+
+msgid "%s is yours: things may go on it now."
+msgstr "%s归你了：现在可以在上面放东西了。"
 
 msgid "%s joined the farm!"
 msgstr "%s加入了农场！"
@@ -6294,6 +6294,9 @@ msgstr "这需要清理工具，在多摩的店里买。"
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
 
+msgid "This water isn't yours yet: buy it at the land office"
+msgstr "这片水域还不是你的：去地政所买下"
+
 msgid "Three homes"
 msgstr "三座房屋"
 
@@ -6755,6 +6758,9 @@ msgstr "水"
 
 msgid "Water edge"
 msgstr "水边"
+
+msgid "Water for sale"
+msgstr "出售的水域"
 
 msgid "Water garden"
 msgstr "水之庭"

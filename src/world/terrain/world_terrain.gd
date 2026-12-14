@@ -145,6 +145,27 @@ func height(x: float, z: float) -> float:
 	return h
 
 
+## D619 (the owner: "water has to be bought like land, then things may go on it"): which water a point is in: "sea",
+## "lake" or "river" (the nearest of its shapes), "" on land far from any.
+func water_body(x: float, z: float) -> String:
+	if in_sea(x, z):
+		return "sea"
+	var best: String = ""
+	var best_d: float = 1.6  # (in units of the shape's size: inside it is below 1)
+	for l: Vector4 in lakes:
+		var d: float = Vector2((x - l.x) / l.z, (z - l.y) / l.w).length()
+		if d < best_d:
+			best_d = d
+			best = "lake"
+	for i: int in rivers.size():
+		var w: float = river_widths[i] if i < river_widths.size() else 6.0
+		var d: float = _distance_to_line(Vector2(x, z), rivers[i]) / maxf(w, 0.1)
+		if d < best_d:
+			best_d = d
+			best = "river"
+	return best
+
+
 ## Polish-02 #35: is this the sea (salt water: its fish and weed), not a lake, river or pond?
 func in_sea(x: float, z: float) -> bool:
 	if sea.z == 0.0 and sea.x == 0.0 and sea.y == 0.0:
