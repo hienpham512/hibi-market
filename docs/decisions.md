@@ -7922,3 +7922,10 @@ of washi (deckled edges, fibres, a soft shadow), an ink-brushed border (a gold b
 on an ink-wash ensō, its name in ink, a red hanko seal with its rarity's kanji (並 良 稀 極 伝) beside the rarity and kind,
 its price, "New!" stamped in red, a little crooked. From rare up the sheet pops in from a tilt, sakura petals drift down
 the screen, and from epic up gold leaf falls with them (the light rays are gone; PackCard keeps its own).
+
+## D694 — Fishing in first person: the rod, the float, the catch pulled up (15 Dec 2026)
+The owner: "a better screen for fishing: first person, with the rod, and the fish when it's pulled up". Casting puts the
+player's own eyes on the shore (a camera of the cast's own, the HUD away), looking down the rod from the bottom right
+of the view to the float; the shadow, nibbles and bite play out there. A strike in time brings the catch up out of the
+water on the line toward the player, swaying, a splash under it (its picture), then its card; the player's own view and
+the HUD come back when the line is in. (Captures: docs/screenshots/fpp_wait.png, fpp_catch.png.)

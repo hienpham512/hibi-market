@@ -9392,12 +9392,14 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 	_casting = true
 	_sound(&"pop")
 	var cast := FishingCast.new()
+	hud.visible = false  # (D694: first person: the view to the water, the HUD away until the line is in)
 	cast.stand = Vector3(stand.x, p.terrain.height(stand.x, stand.z) if p.terrain != null else stand.y, stand.z)
 	cast.into = into
 	cast.shadow_size = String(c.data.shadow)
 	p.add_child(cast)
 	var result: String = await cast.finished
 	_casting = false
+	cast.tree_exited.connect(func() -> void: hud.visible = true)
 	if result == "cancel":
 		return
 	if result in ["early", "late"]:
@@ -9406,10 +9408,19 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 		return
 	var r: BackendResult = await ask(&"fish", {"spot": spot, "water": water, "timing": result, "rod": rod})
 	if not r.accepted:
+		if is_instance_valid(cast):
+			cast.done_showing(0.2)
 		return
 	var item: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData
 	if item == null:
+		if is_instance_valid(cast):
+			cast.done_showing(0.2)
 		return
+	if is_instance_valid(cast):  # (D694: it comes up on the line before its card)
+		cast.show_catch(Icons.best(String(item.id)) if Icons.get_icon(String(item.id)) != null else Icons.best("fish_trap"))
+		await get_tree().create_timer(1.2).timeout
+		if is_instance_valid(cast):
+			cast.done_showing(0.1)
 	var rare: bool = CatchRoll.is_rare(item)
 	_sound(&"fanfare" if rare else &"harvest")
 	var at: Vector3 = into + Vector3(0, 1.2, 0)

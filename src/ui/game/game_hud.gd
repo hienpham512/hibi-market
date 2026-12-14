@@ -600,7 +600,7 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 func _refresh_story_buttons() -> void:
 	if _chapters == null:
 		return
-	_chapters.text = tr("Chapters") + ("  ✓" if story_done else "")
+	_chapters.text = tr("Chapters")  # (its check is its icon)
 	_chapters.icon = Icons.line_texture("check" if story_done else "book")
 	_challenges.visible = story_done
 	if _book_b != null:

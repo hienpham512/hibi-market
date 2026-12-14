@@ -31,6 +31,14 @@ var _bite_at: float = 0.0
 var _t: float = 0.0
 var _rng := RandomNumberGenerator.new()
 var _done: bool = false
+## D694 (the owner: "a better screen for fishing: first person, with the rod, and the fish when it's pulled up"): the
+## player's own eyes on the shore, looking down the rod at the float; the view they had comes back when the line is in.
+var first_person: bool = true
+var _cam: Camera3D
+var _was_cam: Camera3D
+var _eye: Vector3
+var _catch: Sprite3D
+var _hold_view: bool = false
 
 
 func _ready() -> void:
@@ -39,9 +47,22 @@ func _ready() -> void:
 	dir = dir.normalized() if dir.length() > 0.1 else Vector3.FORWARD
 	var hand: Vector3 = stand + Vector3(0, 0.8, 0)
 	_rod_tip = hand + dir * 1.7 + Vector3(0, 1.2, 0)
+	if first_person:  # (the eyes a step back on the shore; the rod from the bottom right of the view out over the water)
+		var side: Vector3 = dir.cross(Vector3.UP).normalized()
+		_eye = stand + Vector3(0, 1.55, 0) - dir * 0.6
+		hand = _eye + dir * 0.5 + side * 0.28 - Vector3(0, 0.5, 0)
+		_rod_tip = hand + dir * 1.7 - side * 0.12 + Vector3(0, 0.62, 0)  # (its tip in view, above the float)
+		_was_cam = get_viewport().get_camera_3d()
+		_cam = Camera3D.new()
+		_cam.fov = 62.0
+		_cam.near = 0.05
+		add_child(_cam)
+		_cam.global_position = _eye
+		_cam.look_at(Vector3(into.x, LookDev.WATER_LEVEL + 0.35, into.z), Vector3.UP)
+		_cam.make_current()
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.42, 0.28, 0.15)
-	_stick(hand, _rod_tip, 0.028, wood)
+	_stick(hand, _rod_tip, 0.016 if first_person else 0.028, wood)
 	_float = _make_float()
 	add_child(_float)
 	_float.global_position = Vector3(into.x, LookDev.WATER_LEVEL + 0.03, into.z)
@@ -167,14 +188,48 @@ func _end(result: String) -> void:
 		t.parallel().tween_property(_shadow.material_override, "albedo_color:a", 0.0, 0.6)
 	elif result in ["perfect", "good"]:
 		_ripple(_float.global_position, 1.6)
-		var up := create_tween()
-		up.tween_property(_float, "position:y", 0.9, 0.25)
+		_shadow.visible = false
+		_hold_view = first_person  # (the view stays while the catch comes up: show_catch, then done)
 	finished.emit(result)
 	if _layer != null:
 		_layer.queue_free()
+	if not _hold_view:
+		_leave(0.7)
+
+
+## D694: what was on the line comes up out of the water toward the player, swaying on the line, a splash under it.
+func show_catch(tex: Texture2D) -> void:
+	if not is_inside_tree():
+		return
+	_catch = Sprite3D.new()
+	_catch.texture = tex
+	_catch.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_catch.pixel_size = 0.75 / maxf(1.0, float(tex.get_width())) if tex != null else 0.003
+	_catch.shaded = false
+	add_child(_catch)
+	_catch.global_position = _float.global_position
+	var lift: Vector3 = _eye.lerp(_float.global_position, 0.45) + Vector3(0, 0.25, 0) if first_person else _float.global_position + Vector3(0, 1.0, 0)
+	var t := create_tween()
+	t.tween_property(_catch, "global_position", lift, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(_float, "global_position", lift + Vector3(0, 0.35, 0), 0.7)
+	var sway := _catch.create_tween().set_loops(4)
+	sway.tween_property(_catch, "rotation:z", 0.25, 0.25)
+	sway.tween_property(_catch, "rotation:z", -0.25, 0.25)
+	_ripple(_float.global_position, 1.8)
+
+
+## D694: the catch shown: the player's own view back.
+func done_showing(after: float = 0.4) -> void:
+	_leave(after)
+
+
+func _leave(after: float) -> void:
 	var bye := create_tween()
-	bye.tween_interval(0.7)
-	bye.tween_callback(queue_free)
+	bye.tween_interval(after)
+	bye.tween_callback(func() -> void:
+		if _cam != null and is_instance_valid(_was_cam) and _was_cam.is_inside_tree():
+			_was_cam.make_current()
+		queue_free())
 
 
 # --- input: the whole screen is the strike button while the line is in ---------------------------------------------
