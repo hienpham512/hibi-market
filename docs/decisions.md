@@ -7476,3 +7476,8 @@ bubble closes. The player's own care costs 5 coins (MarketRules.CARE_COINS, on t
 ## D632 — No "moved into town" notices (14 Dec 2026)
 The owner: "remove this notification" (a list of "<name> moved into town!"). GamePlay.moved_in posts nothing now; the
 residents are in the town's Residents list as before.
+
+## D633 — The skill-tree part of the level card only at the first level-ups (14 Dec 2026)
+The owner: "the skill tree is only for levels 1 to 3; after that don't show it in the level-up card". The card's "A
+skill point to spend!" part shows on reaching levels 2 and 3 only; later the skill points still come, and the tree is
+still opened with K or from Your town.

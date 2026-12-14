@@ -105,7 +105,9 @@ func _level_card(lv: int) -> void:
 	var card := LevelUpCard.new()
 	card.level = lv
 	card.unlocked = unlocks_at(lv)
-	card.skill_point = lv >= 2  # (polish-03 #24; D608: its own part of the card, with the way to the tree)
+	# (polish-03 #24; D608: its own part of the card, with the way to the tree; D633, the owner: "only for levels 1 to 3:
+	# after that don't show it on the level card": the first level-ups teach it, K and Your town keep it after)
+	card.skill_point = lv >= 2 and lv <= 3
 	card.skills_pressed.connect(func() -> void: Later.after(self, 0.2).connect(open_skill_tree))
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
