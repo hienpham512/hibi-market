@@ -7349,3 +7349,5 @@ farm, the forest) the market keeps selling (_sell_while_away) with no one walkin
 Now one of the customers who could come at that hour (MarketVisitors.pick_profile: residents by day, spirits by night,
 by their tiers) is the buyer: the log shows their face, name and tier, and their tier's spending applies as it does for
 customers in town. Sales logged before stay "A visitor".
+(D613b) The owner, the Map stacked above the Toolkit: "no, on the left of the Toolkit, apart": the Map and the Toolkit
+sit side by side in one row at the bottom right, the Map on the left; the Toolkit's panel opens above them.

@@ -384,12 +384,19 @@ func _ready() -> void:
 		map_pressed.emit())
 	var map_cap: VBoxContainer = Icons.captioned(map_b, tr("Map"), DOCK_CELL)
 	map_cap.size_flags_vertical = Control.SIZE_SHRINK_END
-	_dock_row.add_child(map_cap)
+	# (D613b, the owner: "no: the Map on the LEFT of the Toolkit, apart": the two side by side at the bottom; the
+	# Toolkit's panel still opens above them)
+	var bottom := HBoxContainer.new()
+	bottom.name = "MapAndKit"
+	bottom.add_theme_constant_override(&"separation", 12)
+	bottom.size_flags_horizontal = Control.SIZE_SHRINK_END
+	bottom.add_child(map_cap)
+	_dock_row.add_child(bottom)
 	_kit = Icons.round_button("bundle", tr("Toolkit (Tab)"), DOCK_BUTTON, &"primary", "", "", false, true)
 	_kit.pressed.connect(toggle_kit)
 	var kit_cap: VBoxContainer = Icons.captioned(_kit, tr("Toolkit"), DOCK_CELL)
 	kit_cap.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_dock_row.add_child(kit_cap)
+	bottom.add_child(kit_cap)
 	_kit_dot = _dot("!")  # (something waits inside: an order to hand over, things ready on the farm)
 	_kit_dot.visible = false
 	_kit.add_child(_kit_dot)
