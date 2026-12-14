@@ -7725,3 +7725,11 @@ the ground's drift there. The ground (and the grass) keep their drifts (snow_on)
 roofs, parasols, lanterns, carts, trees) get their own (snow_on_part): a finer pattern that moves with the height,
 settling evenly on flat tops first and thinning on slopes, with small soft clumps at its edge, a touch blue where it
 curves away from the sky. Under shelter still nothing lands.
+
+## D670 — The skill tree in a Japanese style (14 Dec 2026)
+The owner: "redraw the skill tree; keep the nodes and the look, just make it Japanese style". The nodes, their places,
+zoom and pan are as they were. Around them: a faint seigaiha (wave) pattern behind; an ensō (a brushed ink circle) round
+the tree; the branches in traditional colours (young bamboo, sakura, yamabuki, vermilion, indigo, chestnut), each sector an
+ink wash with thin gold edges; the tier rings as rows of small gold beads; the links as tapering brush strokes (ink
+under, gold once learned); the hub a lacquered crest with a vermilion ring, a gold double rim and eight cherry petals;
+each branch's name on a vermilion seal tag with a gold edge.
