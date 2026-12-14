@@ -7733,3 +7733,8 @@ the tree; the branches in traditional colours (young bamboo, sakura, yamabuki, v
 ink wash with thin gold edges; the tier rings as rows of small gold beads; the links as tapering brush strokes (ink
 under, gold once learned); the hub a lacquered crest with a vermilion ring, a gold double rim and eight cherry petals;
 each branch's name on a vermilion seal tag with a gold edge.
+
+## D672 — No snow on umbrellas and parasols (14 Dec 2026)
+The owner: "the snow on the umbrella doesn't look good: remove it, keep it as it was". Umbrellas and parasols (models
+named parasol, umbrella, wagasa, karakasa, bangasa, nodate: the umbrella shop's stall, the beach parasol…) get their own
+copies of their materials with no snow (ToonMaterials.CLEAN_OF_SNOW); everything else keeps D669's snow.

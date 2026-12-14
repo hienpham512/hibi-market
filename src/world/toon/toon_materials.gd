@@ -234,10 +234,18 @@ static func parse(material_name: String) -> Look:
 
 ## Replaces every material under `root`. Returns the world positions of
 ## glowing parts (where lantern lights go).
+const CLEAN_OF_SNOW: Array[String] = ["parasol", "umbrella", "wagasa", "karakasa", "bangasa", "nodate"]
+static var _clean_copies: Dictionary = {}  # shared material -> its copy without snow (D672)
+
+
 static func apply(root: Node, allow_soft: bool = true) -> Array[Vector3]:
 	var was: bool = soft_world
 	soft_world = soft_world and allow_soft  # (characters and item icons keep the toon look: D115)
 	var glows: Array[Vector3] = []
+	# D672 (the owner: "the snow on the umbrella doesn't look good: remove it, keep it as it was"): umbrellas and
+	# parasols never take snow
+	var path: String = (String(root.scene_file_path) + " " + String(root.name)).to_lower()
+	var clean: bool = CLEAN_OF_SNOW.any(func(w: String) -> bool: return path.contains(w))
 	for node: Node in [root] + root.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
 		if mesh_instance == null or mesh_instance.mesh == null:
@@ -254,7 +262,14 @@ static func apply(root: Node, allow_soft: bool = true) -> Array[Vector3]:
 				mesh_instance.set_surface_override_material(surface, natural_base())
 				parsed += 1
 				continue
-			mesh_instance.set_surface_override_material(surface, material_for(look, source))
+			var made: Material = material_for(look, source)
+			if clean and made is ShaderMaterial:  # (D672: an umbrella or a parasol: no snow on it)
+				if not _clean_copies.has(made):
+					var copy := (made as ShaderMaterial).duplicate() as ShaderMaterial
+					copy.set_shader_parameter(&"snow_take", 0.0)
+					_clean_copies[made] = copy
+				made = _clean_copies[made]
+			mesh_instance.set_surface_override_material(surface, made)
 			casts_shadow = casts_shadow or look.shadow
 			parsed += 1
 			if look.bill:  # (camera-facing cards reach past the mesh's own bounds: don't cull them early)
