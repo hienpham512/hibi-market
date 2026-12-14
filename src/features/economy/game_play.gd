@@ -4263,7 +4263,7 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 		hud.toast(tr("%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning.") % name_text)
 	if int(r.data.tip) > 0:
 		_kokorozuke_tip(p, c, profile, int(r.data.tip))
-	_rare_found(r.data.get("rare", {}), name_text)
+	_rare_found(r.data.get("rare", {}), name_text, String(profile.id))
 	var gift := String(r.data.gift)
 	if gift.is_empty():
 		return
@@ -5340,7 +5340,7 @@ func _deliver(id: String) -> void:
 		text += Money.t("  +%d心付") % int(r.data.fox)
 	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
 	_heart_gift_told(who, r.data.get("heart_gift", {}))
-	_rare_found(r.data.get("rare", {}), _who_name(who))
+	_rare_found(r.data.get("rare", {}), _who_name(who), who)
 	_check_new_chapter(who)
 	hold_overlays(1.4)
 	var c := _character(who)
@@ -9180,11 +9180,11 @@ var _ready_told: Dictionary = {}     # workshop or field key -> true once "ready
 
 
 ## Tell the player something (a notification, top right). `target` is called when it is tapped.
-func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "") -> void:
+func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "", icon2: String = "") -> void:
 	if notes == null:
 		hud.toast(text)
 		return
-	var note: Dictionary = notes.post(type, text, target, icon, merge_text)
+	var note: Dictionary = notes.post(type, text, target, icon, merge_text, -1, icon2)
 	if not note.is_empty() and notes.os_alerts() and type in ["ship", "out_of_stock"] \
 			and not DisplayServer.window_is_focused():
 		DisplayServer.window_request_attention()  # (the Dock icon bounces: the closest a desktop game gets, D251)
@@ -9362,6 +9362,8 @@ func _note_row(note: Dictionary) -> Control:
 	dot.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(dot)
 	row.add_child(note_picture(String(note.icon), String(note.type)))
+	if not String(note.get("icon2", "")).is_empty():  # (D598: who, then what: a customer's face and the thing they left)
+		row.add_child(note_picture(String(note.icon2), String(note.type)))
 	var words: Label = _plain(String(note.text), 11, UiPanel.TEXT if unread else Color(UiPanel.TEXT, 0.6))
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -10815,19 +10817,28 @@ func _plate_ready() -> void:
 
 
 ## D254: a rare seed or tree came with a customer: a notification (tap: the storehouse's seeds, or build mode).
-func _rare_found(drop: Variant, from: String) -> void:
+## D598 (the owner: "this notification should show the customer's face and the item's picture"): `who` (a customer's
+## id) gives the face first, then the seed's or the tree's own picture.
+func _rare_found(drop: Variant, from: String, who: String = "") -> void:
 	if not (drop is Dictionary) or (drop as Dictionary).is_empty():
 		return
 	var d: Dictionary = drop
 	_sound(&"chime")
+	var face: String = ("portrait:" + who) if not who.is_empty() else ""
 	if String(d.kind) == "seed":
 		var crop: ItemData = game.items.get(StringName(String(d.id))) as ItemData
+		var seed_pic: String = String(d.id) if Icons.get_icon(String(d.id)) != null else "seed_rare"
 		notify("rare_find", tr("%s left a rare seed: %s ×%d") % [from, tr(crop.display_name) if crop != null else String(d.id), int(d.count)],
-			open_storehouse, "", "seed_rare")
+			open_storehouse, "", face if not face.is_empty() else seed_pic, seed_pic if not face.is_empty() else "")
 	else:
 		var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(d.id)))
+		var tree_pic: String = "sapling"
+		for pic: String in [String(d.id), "catalog_" + String(d.id), "build:" + String(d.id)]:
+			if Icons.get_icon(pic) != null:
+				tree_pic = pic
+				break
 		notify("rare_find", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
-			null, "", "sapling")
+			null, "", face if not face.is_empty() else tree_pic, tree_pic if not face.is_empty() else "")
 
 
 # --- NPC cards, stories, homes (D255, D256) -----------------------------------------------------------------------------

@@ -82,10 +82,20 @@ func set_os_alerts(on: bool) -> void:
 
 ## Tell something. `merge_text` is the words for several at once ("%d tips"); `target` is called when it is tapped.
 ## Returns the note (merged into an earlier one when close in time), or {} when its type is off.
-func post(type: String, text: String, target: Variant = null, icon: String = "", merge_text: String = "", now: int = -1) -> Dictionary:
+## `icon2` (D598): a second picture beside the first (a customer's face, then what they left).
+func post(type: String, text: String, target: Variant = null, icon: String = "", merge_text: String = "", now: int = -1, icon2: String = "") -> Dictionary:
 	if not is_on(type):
 		return {}
 	var at: int = now if now >= 0 else (game.now() if game != null else int(Time.get_unix_time_from_system()))
+	if POP_UP.has(type):
+		# D598 (the owner: "not '10 things found': a pushed notice each time something is found, at most 3 on the
+		# screen; and take them out of the notification list"): a find pops up on its own, never merged, never listed
+		var pop: Dictionary = {"id": _next_id, "type": type, "icon": icon if not icon.is_empty() else String(TYPES.get(type, ["bell"])[0]),
+			"text": text, "count": 1, "at": at, "read": true, "target": target, "merge_text": "", "icon2": icon2}
+		_next_id += 1
+		if not dnd():
+			posted.emit(pop)
+		return pop
 	if not merge_text.is_empty() and not list.is_empty():
 		var last: Dictionary = list[0]
 		if String(last.type) == type and not bool(last.read) and at - int(last.at) <= MERGE_SECONDS:
@@ -99,7 +109,7 @@ func post(type: String, text: String, target: Variant = null, icon: String = "",
 				posted.emit(last)
 			return last
 	var note: Dictionary = {"id": _next_id, "type": type, "icon": icon if not icon.is_empty() else String(TYPES.get(type, ["bell"])[0]),
-		"text": text, "count": 1, "at": at, "read": false, "target": target, "merge_text": merge_text}
+		"text": text, "count": 1, "at": at, "read": false, "target": target, "merge_text": merge_text, "icon2": icon2}
 	_next_id += 1
 	list.push_front(note)
 	if list.size() > KEPT:

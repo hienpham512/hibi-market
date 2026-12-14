@@ -7230,3 +7230,10 @@ rare corner; a fruit's sapling and its price; every workshop or stall that makes
 how long, the recipe's level and where the workshop is bought; an animal product's pen; a forest find's tool and
 Iwao's shop; a fish's water and the fish trap; the merchant ship's imports; its level when still locked; where it
 sells. 54 new lines translated into the 9 languages.
+
+## D598 — Finds pop up one by one and leave the list; a rare gift shows who and what (14 Dec 2026)
+The owner: "not '10 things found': a pushed notice each time something is found, at most 3 on the screen", "remove
+these from the notification list" (rows of "N things found"), and "this notification (Tsuru left a rare sapling) should
+show the customer's face and the item's picture". Notifications.post: a POP_UP kind (finds) is never merged and never
+listed: it only pops up in NotificationStack (three at most, newest on top, each fading after 5 s). A note may carry a
+second picture (icon2): a rare seed or sapling left by a customer shows their face, then the seed's or tree's picture.
