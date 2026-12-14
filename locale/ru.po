@@ -336,6 +336,9 @@ msgstr "Корзина, что собирает дерево, бамбук и к
 msgid "A bigger town"
 msgstr "Город растёт"
 
+msgid "A bridge stands on water: buy that water first (the land office, Waters)."
+msgstr "Мост стоит на воде: сначала купите эту воду (земельная контора, «Воды»)."
+
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Метла, что всю ночь метёт под фруктовыми деревьями."
 
@@ -372,11 +375,17 @@ msgstr "Рыба"
 msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
 msgstr "Верша (лавка Тамы, «Для фермы») ловит сама"
 
+msgid "A fish trap catches by itself: empty it when you pass by."
+msgstr "Верша ловит сама: опустошайте её, проходя мимо."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
 
 msgid "A fisherman"
 msgstr "Рыбак"
+
+msgid "A fisherman fishes only the waters you have bought."
+msgstr "Рыбак ловит только в купленных водах."
 
 msgid "A fisherman's catch: %s"
 msgstr "Улов рыбака: %s"
@@ -444,6 +453,9 @@ msgstr "Новый уровень"
 msgid "A new order instead."
 msgstr "Вместо него новый заказ."
 
+msgid "A new place needs a way to the road: a dirt path is laid for it when there is one."
+msgstr "Новому месту нужен выход к дороге: если есть проход, проложат тропинку."
+
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "Новый сезон: %d заказов заменены на выполнимые сейчас."
 
@@ -485,6 +497,9 @@ msgstr "Редкий гость"
 
 msgid "A rare seed"
 msgstr "Редкое семя"
+
+msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
+msgstr "Харчевня готовит из продуктов: держите их на складе."
 
 msgid "A rice bale who keeps the animals company at night."
 msgstr "Рисовый тюк, что ночью составляет компанию животным."
@@ -540,6 +555,9 @@ msgstr "Вспаханная грядка готова к посеву."
 msgid "A town of friends"
 msgstr "Город друзей"
 
+msgid "A tree bears again and again for as long as it stands: plant early."
+msgstr "Дерево плодоносит снова и снова, пока стоит: сажайте раньше."
+
 msgid "A tree can't grow here: choose open grass."
 msgstr "Здесь дерево не вырастет: выберите свободную траву."
 
@@ -549,11 +567,17 @@ msgstr "Цукумогами (дух вещи): сам выполняет одн
 msgid "A visitor"
 msgstr "Гость"
 
+msgid "A water you buy may also have things placed on it, on the farm and at the market."
+msgstr "На купленной воде можно и ставить вещи — на ферме и на рынке."
+
 msgid "A watering can who keeps the fields wet all night."
 msgstr "Лейка, что всю ночь поливает поля."
 
 msgid "A workshop"
 msgstr "Мастерская"
+
+msgid "A workshop works through its line by itself: queue several before you go."
+msgstr "Мастерская сама идёт по очереди: поставьте несколько перед уходом."
 
 msgid "Aburaage"
 msgstr "Абураагэ"
@@ -659,6 +683,9 @@ msgstr "Эпический гость"
 
 msgid "An orchard"
 msgstr "Сад"
+
+msgid "An order of goods out of their season pays half as much again."
+msgstr "Заказ на товары не по сезону платит в полтора раза больше."
 
 msgid "An umbrella shop in town means more customers carry one."
 msgstr "Лавка зонтов в городе — больше покупателей с зонтом."
@@ -1890,6 +1917,9 @@ msgstr "Красильня"
 msgid "Dyed cloth"
 msgstr "Крашеная ткань"
 
+msgid "Each helper has a favourite job (★): give it to them."
+msgstr "У каждого помощника есть любимая работа (★): дайте её."
+
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "Каждый дом приводит жителей (в городе не больше 24)."
 
@@ -1907,6 +1937,9 @@ msgstr "Каждый ест %s и даёт %s каждые %s."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
+
+msgid "Each seed packet sows one plot. A crop out of its season can't be sown: its card says when."
+msgstr "Один пакетик — одна грядка. Не в сезон сеять нельзя: когда — сказано на карточке."
 
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "Каждый инструмент изнашивается после своих применений; его заменяет следующий из запаса."
@@ -2219,6 +2252,9 @@ msgstr "Выполняйте мои заказы — заплачу щедро. 
 
 msgid "Fill shelf"
 msgstr "Заполнить полку"
+
+msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
+msgstr "«Заполнить полку» выкладывает всё, что продаётся, по максимуму, спецпредложения первыми."
 
 msgid "Fill the order"
 msgstr "Выполнить заказ"
@@ -2802,6 +2838,9 @@ msgstr "Собрано сегодня"
 msgid "Harvested: %d"
 msgstr "Собрано: %d"
 
+msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
+msgstr "При сборе иногда находятся доски, гвозди или верёвка: берегите для улучшений."
+
 msgid "Has no job: rests at home."
 msgstr "Без работы: отдыхает дома."
 
@@ -3081,6 +3120,9 @@ msgstr "Привозные товары"
 msgid "In %s"
 msgstr "Сезон: %s"
 
+msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
+msgstr "Спешите? Щёлкните карточку времени вверху и за монеты переведите время на закат."
+
 msgid "In season"
 msgstr "По сезону"
 
@@ -3279,6 +3321,9 @@ msgstr "Оставить питомцем"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Играйте дальше: выращивайте на ферме, продавайте на рынке."
 
+msgid "Keep the land deeds you find: renting land takes them."
+msgstr "Храните найденные грамоты: для аренды земли они нужны."
+
 msgid "Keep the market open and stocked."
 msgstr "Держите рынок открытым и полным товаров."
 
@@ -3458,6 +3503,9 @@ msgstr "Фонари в сумерках"
 
 msgid "Lanterns bring more of them."
 msgstr "Фонари привлекают их больше."
+
+msgid "Lanterns near your stalls bring more spirits at night."
+msgstr "Фонари у прилавков ночью привлекают больше духов."
 
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Фонари на воде / старый город проснулся / пар чая в луне"
@@ -3707,6 +3755,9 @@ msgstr "Матча"
 
 msgid "Matcha latte"
 msgstr "Матча-латте"
+
+msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
+msgstr "Подходящие украшения составляют набор и дают бонус: см. «Наборы» в меню «Ещё» режима «Строить» на рынке."
 
 msgid "Materials"
 msgstr "Материалы"
@@ -4395,6 +4446,9 @@ msgstr "В ночь полнолуния он читает вам стихотв
 msgid "On the water"
 msgstr "На воде"
 
+msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
+msgstr "Наймите смотрителя посевов («Работники»): он вскопает, посадит и соберёт за вас."
+
 msgid "One more from each gathering"
 msgstr "Ещё один с каждого сбора"
 
@@ -4518,6 +4572,9 @@ msgstr "Заказы платят на 4% больше за ранг."
 msgid "Orders running out"
 msgstr "Истекающие заказы"
 
+msgid "Orders, upgrades and harvests give the most experience."
+msgstr "Больше всего опыта дают заказы, улучшения и урожай."
+
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
 
@@ -4538,6 +4595,9 @@ msgstr "Обзор"
 
 msgid "Owned"
 msgstr "Есть"
+
+msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
+msgstr "На рисовых полях растёт только рис. Ещё полей: «Строить» на ферме → «Земля»."
 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Оплата каждый день в полночь; контракт продлевается сам, пока вы не отпустите."
@@ -6072,6 +6132,9 @@ msgstr "Праздник Великого фонаря"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Великий фонарь снова горит над озером. Спасибо. Теперь это ваш город."
 
+msgid "The animals eat feed from the storehouse: have some before you fill the pen."
+msgstr "Животные едят корм со склада: запаситесь до заселения загона."
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Чаша принадлежала его покойной жене. Сорок лет она каждое утро заваривала чай; теперь он заваривает его для неё."
 
@@ -6092,6 +6155,9 @@ msgstr "Пещера"
 
 msgid "The chapters' book"
 msgstr "Книга глав"
+
+msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
+msgstr "Верстак делает доски, гвозди и верёвку; они иногда находятся и за работой."
 
 msgid "The dog"
 msgstr "Собака"
@@ -6156,11 +6222,17 @@ msgstr "Последние дни"
 msgid "The last seven markets"
 msgstr "Последние семь рынков"
 
+msgid "The less time is left, the less a rush costs."
+msgstr "Чем меньше осталось времени, тем дешевле ускорение."
+
 msgid "The line waits 30% longer"
 msgstr "Очередь ждёт на 30% дольше"
 
 msgid "The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls."
 msgstr "Маленькие духи вещей, цукумо, работают ночью. Пусть присмотрят за фермой и прилавками."
+
+msgid "The locked plots beside your field can be clicked and bought too."
+msgstr "Закрытые грядки рядом с полем тоже можно купить щелчком."
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Рынок закрыт: ожидающие заказы отменены (они придут снова)."
@@ -6269,6 +6341,9 @@ msgstr "С тех пор как прекратился праздник фона
 
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
+
+msgid "The town holds 24 citizens at most, and every citizen is also a customer."
+msgstr "В городе не больше 24 жителей, и каждый житель — ещё и покупатель."
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "Городок у воды: лавки, магазины и покупатели днём и ночью."
@@ -6390,6 +6465,9 @@ msgstr "Вскапывает голые грядки, сажает то, что 
 msgid "Time of day"
 msgstr "Время суток"
 
+msgid "Tip"
+msgstr "Совет"
+
 msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
 msgstr "Совет: урожай растёт, пока вы на рынке, — помощники присматривают за фермой."
 
@@ -6428,6 +6506,9 @@ msgstr "Сегодня Аса пришла вместе с отцом, они ш
 
 msgid "Today's special: %s sells for double."
 msgstr "Особое предложение: %s продаётся вдвое дороже."
+
+msgid "Today's specials sell for more: look for the ×2 or ×3 on the top bar."
+msgstr "Спецпредложения дня продаются дороже: ищите ×2 или ×3 вверху."
 
 msgid "Today's tasks"
 msgstr "Задания на сегодня"

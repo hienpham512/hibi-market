@@ -336,6 +336,9 @@ msgstr "在月光下收集木头、竹子和石头的篮子。"
 msgid "A bigger town"
 msgstr "更大的小镇"
 
+msgid "A bridge stands on water: buy that water first (the land office, Waters)."
+msgstr "桥建在水面上：先买下那片水域（地政所的“水域”）。"
+
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "整夜清扫果树下的扫帚。"
 
@@ -372,11 +375,17 @@ msgstr "一条鱼"
 msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
 msgstr "鱼笼（玉的农具店·农用品）会自己捕到一些"
 
+msgid "A fish trap catches by itself: empty it when you pass by."
+msgstr "鱼笼会自己捕鱼：路过时记得清空。"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
 
 msgid "A fisherman"
 msgstr "渔夫"
+
+msgid "A fisherman fishes only the waters you have bought."
+msgstr "渔夫只在你买下的水域钓鱼。"
 
 msgid "A fisherman's catch: %s"
 msgstr "渔夫的渔获：%s"
@@ -444,6 +453,9 @@ msgstr "新的等级"
 msgid "A new order instead."
 msgstr "换成了新订单。"
 
+msgid "A new place needs a way to the road: a dirt path is laid for it when there is one."
+msgstr "新建筑需要通往大路的路：有路可走时会铺一条小路。"
+
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "新季节：%d 个订单已换成现在能做的。"
 
@@ -485,6 +497,9 @@ msgstr "稀有客人"
 
 msgid "A rare seed"
 msgstr "稀有种子"
+
+msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
+msgstr "餐馆用食材做菜：仓库里要备好食材。"
 
 msgid "A rice bale who keeps the animals company at night."
 msgstr "夜里陪着动物们的米袋。"
@@ -540,6 +555,9 @@ msgstr "翻好的地块就可以播种了。"
 msgid "A town of friends"
 msgstr "朋友之镇"
 
+msgid "A tree bears again and again for as long as it stands: plant early."
+msgstr "树只要还在就会一次次结果：早点种吧。"
+
 msgid "A tree can't grow here: choose open grass."
 msgstr "这里不能种树：请选择空草地。"
 
@@ -549,11 +567,17 @@ msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
 msgid "A visitor"
 msgstr "一位旅客"
 
+msgid "A water you buy may also have things placed on it, on the farm and at the market."
+msgstr "买下的水域上也能放东西（农场和集市都行）。"
+
 msgid "A watering can who keeps the fields wet all night."
 msgstr "整夜浇灌田地的水壶。"
 
 msgid "A workshop"
 msgstr "工坊"
+
+msgid "A workshop works through its line by itself: queue several before you go."
+msgstr "作坊会自己按顺序做：出门前多排几个。"
 
 msgid "Aburaage"
 msgstr "油豆腐皮"
@@ -659,6 +683,9 @@ msgstr "史诗级客人"
 
 msgid "An orchard"
 msgstr "果园"
+
+msgid "An order of goods out of their season pays half as much again."
+msgstr "过季商品的订单多付五成。"
 
 msgid "An umbrella shop in town means more customers carry one."
 msgstr "镇上有伞店，带伞的顾客就更多。"
@@ -1890,6 +1917,9 @@ msgstr "染坊"
 msgid "Dyed cloth"
 msgstr "染色布"
 
+msgid "Each helper has a favourite job (★): give it to them."
+msgstr "每个帮手都有最拿手的工作（★）：交给他们吧。"
+
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "每座住宅都会带来居民（小镇最多24人）。"
 
@@ -1907,6 +1937,9 @@ msgstr "每只吃%s，产出%s（每%s一次）。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
+
+msgid "Each seed packet sows one plot. A crop out of its season can't be sown: its card says when."
+msgstr "一包种子种一块地。不当季的作物不能种：卡片上写着何时可种。"
 
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "工具用够次数就会坏，接着换用你的下一把。"
@@ -2219,6 +2252,9 @@ msgstr "完成我的订单，我会付好价钱。再养些鸡吧：鸡蛋在每
 
 msgid "Fill shelf"
 msgstr "摆满货架"
+
+msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
+msgstr "“补满货架”会把能卖的全摆上，每样尽量多，特价品优先。"
 
 msgid "Fill the order"
 msgstr "完成订单"
@@ -2802,6 +2838,9 @@ msgstr "今日收获"
 msgid "Harvested: %d"
 msgstr "收获：%d"
 
+msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
+msgstr "收获时偶尔会找到木板、钉子或绳子：留着升级用。"
+
 msgid "Has no job: rests at home."
 msgstr "没有工作：在家休息。"
 
@@ -3081,6 +3120,9 @@ msgstr "进口商品"
 msgid "In %s"
 msgstr "%s可种"
 
+msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
+msgstr "着急？点上方的时间卡片，花钱把时间拨到黄昏。"
+
 msgid "In season"
 msgstr "当季"
 
@@ -3279,6 +3321,9 @@ msgstr "当作宠物"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "继续玩吧：在农场种植，在市场出售。"
 
+msgid "Keep the land deeds you find: renting land takes them."
+msgstr "找到的地契留着：租地要用。"
+
 msgid "Keep the market open and stocked."
 msgstr "保持市场营业并备足货。"
 
@@ -3458,6 +3503,9 @@ msgstr "黄昏的灯笼"
 
 msgid "Lanterns bring more of them."
 msgstr "灯笼会引来更多。"
+
+msgid "Lanterns near your stalls bring more spirits at night."
+msgstr "摊位附近的灯笼夜里会引来更多妖怪。"
 
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "灯映水面 / 古镇重又苏醒 / 月下茶烟"
@@ -3707,6 +3755,9 @@ msgstr "抹茶"
 
 msgid "Matcha latte"
 msgstr "抹茶拿铁"
+
+msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
+msgstr "成套的装饰能组成套装并有加成：在集市“建造”的“更多”菜单里查看装饰套装。"
 
 msgid "Materials"
 msgstr "材料"
@@ -4395,6 +4446,9 @@ msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上
 msgid "On the water"
 msgstr "在水上"
 
+msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
+msgstr "雇了作物管理员（员工）后，他会替你翻地、种植和收获。"
+
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
 
@@ -4518,6 +4572,9 @@ msgstr "每级订单多付4%。"
 msgid "Orders running out"
 msgstr "即将到期的订单"
 
+msgid "Orders, upgrades and harvests give the most experience."
+msgstr "订单、升级和收获给的经验最多。"
+
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s种子用完了：阿珠的商店还有。"
 
@@ -4538,6 +4595,9 @@ msgstr "概览"
 
 msgid "Owned"
 msgstr "已拥有"
+
+msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
+msgstr "稻田只能种稻。要更多稻田：在农场点“建造”→“土地”。"
 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "每天午夜付薪；合同自动续约，直到你辞退。"
@@ -6072,6 +6132,9 @@ msgstr "大灯笼节"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小镇了。"
 
+msgid "The animals eat feed from the storehouse: have some before you fill the pen."
+msgstr "动物吃仓库里的饲料：养之前先备好。"
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
 
@@ -6092,6 +6155,9 @@ msgstr "山洞"
 
 msgid "The chapters' book"
 msgstr "章节之书"
+
+msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
+msgstr "工作台能做木板、钉子和绳子；干活时也偶尔会找到。"
 
 msgid "The dog"
 msgstr "狗狗"
@@ -6156,11 +6222,17 @@ msgstr "最近几天"
 msgid "The last seven markets"
 msgstr "最近七次市集"
 
+msgid "The less time is left, the less a rush costs."
+msgstr "剩余时间越少，加速越便宜。"
+
 msgid "The line waits 30% longer"
 msgstr "队伍多等30%"
 
 msgid "The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls."
 msgstr "小小的器物之灵——付丧神，上夜班。让它们照看农场和摊位吧。"
+
+msgid "The locked plots beside your field can be clicked and bought too."
+msgstr "田边锁着的地也能点击购买。"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
@@ -6269,6 +6341,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
+
+msgid "The town holds 24 citizens at most, and every citizen is also a customer."
+msgstr "小镇最多住24位居民，每位居民也是客人。"
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "水上的小镇：摊位、商店，日夜都有顾客。"
@@ -6390,6 +6465,9 @@ msgstr "翻裸土，种订单需要的（或原来种的），收获所有成熟
 msgid "Time of day"
 msgstr "时段"
 
+msgid "Tip"
+msgstr "提示"
+
 msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
 msgstr "提示：你在市场时作物也在生长，帮手会照看农场。"
 
@@ -6428,6 +6506,9 @@ msgstr "今天小朝和爸爸一起慢慢走来了。她再也不需要那张清
 
 msgid "Today's special: %s sells for double."
 msgstr "今日特价：%s 售价翻倍。"
+
+msgid "Today's specials sell for more: look for the ×2 or ×3 on the top bar."
+msgstr "今天的特价品卖得更贵：看上方栏的×2或×3。"
 
 msgid "Today's tasks"
 msgstr "今日任务"

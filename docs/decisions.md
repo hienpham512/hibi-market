@@ -7444,3 +7444,11 @@ minutes to GameState.time_shift (saved), which moves GameClock (player_offset_mi
 (MarketRules.time_shift in game_day / day_start) together, so a market day still ends at the clock's midnight. Growing,
 making and every timer run on real time (rule 5): only the light, the customers (spirits by night) and the market day
 move. No dry-run confirmation (it would move the clock); the price is on the card.
+
+## D628 — A tip in every task's guide; the night task offers the time card (14 Dec 2026)
+The owner (the night-sales guide and the chapter card): "update it with the change-time option; add tips for players,
+in every task". GoalGuide.tip gives each kind of task a short true tip (a crop keeper tills for you; Fill shelf puts the
+specials first; today's specials sell for more; 24 citizens at most; out-of-season orders pay half again; the craft table
+makes the upgrade materials; a helper's favourite job; a bridge needs its water bought; a rush costs less near the
+end…), shown under the steps as "Tip". The night-sales task by day says "In a hurry? Click the time card at the top to
+move the time to dusk, for coins" and has a "Change the time" button beside Go to the market.

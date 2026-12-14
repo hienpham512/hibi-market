@@ -336,6 +336,9 @@ msgstr "Ein Korb, der im Mondlicht Holz, Bambus und Stein sammelt."
 msgid "A bigger town"
 msgstr "Eine größere Stadt"
 
+msgid "A bridge stands on water: buy that water first (the land office, Waters)."
+msgstr "Eine Brücke steht auf Wasser: kauf zuerst dieses Wasser (Grundbuchamt, Gewässer)."
+
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Ein Besen, der die ganze Nacht unter den Obstbäumen fegt."
 
@@ -372,11 +375,17 @@ msgstr "Ein Fisch"
 msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
 msgstr "Eine Reuse (Tamas Hofladen, Hofbedarf) fängt einige von selbst"
 
+msgid "A fish trap catches by itself: empty it when you pass by."
+msgstr "Eine Reuse fängt von selbst: leer sie, wenn du vorbeikommst."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Eine Reuse in der Hand: Klicke auf eine Angelstelle, um sie aufzustellen."
 
 msgid "A fisherman"
 msgstr "Ein Fischer"
+
+msgid "A fisherman fishes only the waters you have bought."
+msgstr "Ein Fischer angelt nur in gekauften Gewässern."
 
 msgid "A fisherman's catch: %s"
 msgstr "Der Fang des Fischers: %s"
@@ -444,6 +453,9 @@ msgstr "Eine neue Stufe"
 msgid "A new order instead."
 msgstr "Ein neuer Auftrag stattdessen."
 
+msgid "A new place needs a way to the road: a dirt path is laid for it when there is one."
+msgstr "Ein neuer Ort braucht einen Weg zur Straße: ein Feldweg wird angelegt, wenn es einen gibt."
+
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "Neue Jahreszeit: %d Aufträge gegen machbare getauscht."
 
@@ -485,6 +497,9 @@ msgstr "Ein seltener Gast"
 
 msgid "A rare seed"
 msgstr "Ein seltener Samen"
+
+msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
+msgstr "Ein Restaurant kocht aus seinen Zutaten: halte sie im Lager."
 
 msgid "A rice bale who keeps the animals company at night."
 msgstr "Ein Reisballen, der nachts bei den Tieren bleibt."
@@ -540,6 +555,9 @@ msgstr "Ein gepflügtes Beet ist bereit für einen Samen."
 msgid "A town of friends"
 msgstr "Eine Stadt voller Freunde"
 
+msgid "A tree bears again and again for as long as it stands: plant early."
+msgstr "Ein Baum trägt immer wieder, solange er steht: früh pflanzen."
+
 msgid "A tree can't grow here: choose open grass."
 msgstr "Hier kann kein Baum wachsen: Wähle freies Gras."
 
@@ -549,11 +567,17 @@ msgstr "Ein Tsukumogami (Werkzeuggeist): erledigt eine Arbeit von selbst: %s."
 msgid "A visitor"
 msgstr "Ein Besucher"
 
+msgid "A water you buy may also have things placed on it, on the farm and at the market."
+msgstr "Auf gekauftem Wasser darf man auch etwas aufstellen, auf dem Hof und am Markt."
+
 msgid "A watering can who keeps the fields wet all night."
 msgstr "Eine Gießkanne, die die Felder die ganze Nacht feucht hält."
 
 msgid "A workshop"
 msgstr "Eine Werkstatt"
+
+msgid "A workshop works through its line by itself: queue several before you go."
+msgstr "Eine Werkstatt arbeitet ihre Reihe selbst ab: reih mehrere ein, bevor du gehst."
 
 msgid "Aburaage"
 msgstr "Aburaage"
@@ -659,6 +683,9 @@ msgstr "Ein epischer Gast"
 
 msgid "An orchard"
 msgstr "Ein Obstgarten"
+
+msgid "An order of goods out of their season pays half as much again."
+msgstr "Ein Auftrag für Waren außerhalb ihrer Saison zahlt die Hälfte mehr."
 
 msgid "An umbrella shop in town means more customers carry one."
 msgstr "Ein Schirmladen in der Stadt: mehr Kunden haben einen Schirm."
@@ -1890,6 +1917,9 @@ msgstr "Färberei"
 msgid "Dyed cloth"
 msgstr "Gefärbter Stoff"
 
+msgid "Each helper has a favourite job (★): give it to them."
+msgstr "Jeder Helfer hat eine Lieblingsarbeit (★): gib sie ihm."
+
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "Jedes Haus bringt Bewohner (die Stadt fasst höchstens 24)."
 
@@ -1907,6 +1937,9 @@ msgstr "Jedes frisst %s und gibt %s, alle %s."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Jeder Verkauf dauert hier %s s (Stufe %d). Ein Ausbau oder ein Verkäufer macht ihn schneller; eine lange Schlange in einer belebten Stadt heißt: einen weiteren Stand eröffnen."
+
+msgid "Each seed packet sows one plot. A crop out of its season can't be sown: its card says when."
+msgstr "Eine Samentüte sät ein Beet. Außerhalb der Saison geht es nicht: die Karte sagt, wann."
 
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "Jedes Werkzeug nutzt sich nach seinen Einsätzen ab; das nächste aus deinem Vorrat übernimmt."
@@ -2219,6 +2252,9 @@ msgstr "Erfülle meine Aufträge und ich zahle gut. Und halte Hühner: Eier verk
 
 msgid "Fill shelf"
 msgstr "Regal füllen"
+
+msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
+msgstr "Regal füllen stellt alles aus, was der Ort verkauft, so viel wie geht, die Angebote zuerst."
 
 msgid "Fill the order"
 msgstr "Auftrag erfüllen"
@@ -2802,6 +2838,9 @@ msgstr "Heute geerntet"
 msgid "Harvested: %d"
 msgstr "Geerntet: %d"
 
+msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
+msgstr "Beim Ernten finden sich ab und zu Bretter, Nägel oder Seil: heb sie für Ausbauten auf."
+
 msgid "Has no job: rests at home."
 msgstr "Keine Arbeit: ruht sich zu Hause aus."
 
@@ -3081,6 +3120,9 @@ msgstr "Importwaren"
 msgid "In %s"
 msgstr "Im %s"
 
+msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
+msgstr "Eilig? Klicke oben die Uhrzeit-Karte an und stell die Zeit für Münzen auf die Dämmerung."
+
 msgid "In season"
 msgstr "Saisonal"
 
@@ -3279,6 +3321,9 @@ msgstr "Als Haustier behalten"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Spiel weiter: auf dem Hof anbauen, auf dem Markt verkaufen."
 
+msgid "Keep the land deeds you find: renting land takes them."
+msgstr "Heb gefundene Urkunden auf: Land pachten braucht sie."
+
 msgid "Keep the market open and stocked."
 msgstr "Halte den Markt offen und gefüllt."
 
@@ -3458,6 +3503,9 @@ msgstr "Laternen in der Dämmerung"
 
 msgid "Lanterns bring more of them."
 msgstr "Laternen locken mehr von ihnen an."
+
+msgid "Lanterns near your stalls bring more spirits at night."
+msgstr "Laternen bei deinen Ständen locken nachts mehr Geister an."
 
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Laternen im Wasser / die alte Stadt erwacht neu / Teedampf im Mondlicht"
@@ -3707,6 +3755,9 @@ msgstr "Matcha"
 
 msgid "Matcha latte"
 msgstr "Matcha Latte"
+
+msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
+msgstr "Passende Dekorationen bilden ein Set mit Bonus: siehe Deko-Sets im Mehr-Menü von Bauen am Markt."
 
 msgid "Materials"
 msgstr "Materialien"
@@ -4395,6 +4446,9 @@ msgstr "In der Vollmondnacht liest er dir das Gedicht vor. Es handelt von deinen
 msgid "On the water"
 msgstr "Auf dem Wasser"
 
+msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
+msgstr "Stellst du einen Feldhüter ein (Personal), gräbt, pflanzt und erntet er für dich."
+
 msgid "One more from each gathering"
 msgstr "Eins mehr bei jedem Sammeln"
 
@@ -4518,6 +4572,9 @@ msgstr "Aufträge zahlen je Rang 4 % mehr."
 msgid "Orders running out"
 msgstr "Ablaufende Bestellungen"
 
+msgid "Orders, upgrades and harvests give the most experience."
+msgstr "Aufträge, Ausbauten und Ernten geben die meiste Erfahrung."
+
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Kein %s-Saatgut mehr: Tamas Hofladen hat welches."
 
@@ -4538,6 +4595,9 @@ msgstr "Überblick"
 
 msgid "Owned"
 msgstr "Im Besitz"
+
+msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
+msgstr "Reisfelder tragen nur Reis. Mehr Reisfelder: Bauen auf dem Hof, dann Land."
 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Täglich um Mitternacht bezahlt; der Vertrag verlängert sich, bis du entlässt."
@@ -6072,6 +6132,9 @@ msgstr "Das Große Laternenfest"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Die Große Laterne brennt wieder über dem See. Danke. Das ist jetzt deine Stadt."
 
+msgid "The animals eat feed from the storehouse: have some before you fill the pen."
+msgstr "Die Tiere fressen Futter aus dem Lager: hab welches, bevor du das Gehege füllst."
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Die Schale gehörte seiner verstorbenen Frau. Vierzig Jahre lang machte sie jeden Morgen Tee; jetzt macht er ihn für sie."
 
@@ -6092,6 +6155,9 @@ msgstr "Die Höhle"
 
 msgid "The chapters' book"
 msgstr "Das Buch der Kapitel"
+
+msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
+msgstr "Die Werkbank macht Bretter, Nägel und Seil; bei der Arbeit findet man sie auch ab und zu."
 
 msgid "The dog"
 msgstr "Der Hund"
@@ -6156,11 +6222,17 @@ msgstr "Die letzten Tage"
 msgid "The last seven markets"
 msgstr "Die letzten sieben Märkte"
 
+msgid "The less time is left, the less a rush costs."
+msgstr "Je weniger Zeit bleibt, desto billiger das Beschleunigen."
+
 msgid "The line waits 30% longer"
 msgstr "Die Schlange wartet 30 % länger"
 
 msgid "The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls."
 msgstr "Die kleinen Werkzeuggeister, die Tsukumo, arbeiten nachts. Lass sie Hof und Stände hüten."
+
+msgid "The locked plots beside your field can be clicked and bought too."
+msgstr "Die gesperrten Beete neben deinem Feld kann man auch anklicken und kaufen."
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Der Markt ist vorbei: Wartende Aufträge entfallen (sie kommen wieder)."
@@ -6269,6 +6341,9 @@ msgstr "Seit das Laternenfest aufhörte, ist die Stadt unten still geworden. Lä
 
 msgid "The town has one already."
 msgstr "Die Stadt hat schon eins."
+
+msgid "The town holds 24 citizens at most, and every citizen is also a customer."
+msgstr "Die Stadt fasst höchstens 24 Bewohner, und jeder Bewohner ist auch Kunde."
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "Die Stadt am Wasser: Stände, Läden und Kunden bei Tag und Nacht."
@@ -6390,6 +6465,9 @@ msgstr "Gräbt kahle Beete um, pflanzt, was Aufträge brauchen (oder was dort wu
 msgid "Time of day"
 msgstr "Tageszeit"
 
+msgid "Tip"
+msgstr "Tipp"
+
 msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
 msgstr "Tipp: Die Pflanzen wachsen, während du auf dem Markt bist – Helfer kümmern sich um den Hof."
 
@@ -6428,6 +6506,9 @@ msgstr "Heute kam Asa mit ihrem Vater, gemeinsam langsam gehend. Die Liste brauc
 
 msgid "Today's special: %s sells for double."
 msgstr "Spezial des Tages: %s bringt das Doppelte."
+
+msgid "Today's specials sell for more: look for the ×2 or ×3 on the top bar."
+msgstr "Die Angebote des Tages bringen mehr: achte oben auf ×2 oder ×3."
 
 msgid "Today's tasks"
 msgstr "Heutige Aufgaben"

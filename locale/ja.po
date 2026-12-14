@@ -336,6 +336,9 @@ msgstr "月明かりで木や竹や石を集めるかご。"
 msgid "A bigger town"
 msgstr "大きくなる町"
 
+msgid "A bridge stands on water: buy that water first (the land office, Waters)."
+msgstr "橋は水の上に建ちます：先にその水辺を買いましょう（土地役所の「水辺」）。"
+
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "夜じゅう果樹の下を掃くほうき。"
 
@@ -372,11 +375,17 @@ msgstr "魚を1匹"
 msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
 msgstr "魚の罠（タマの農具店・農業用品）を置くと勝手にかかります"
 
+msgid "A fish trap catches by itself: empty it when you pass by."
+msgstr "魚の罠は勝手にかかります：通りがかりに空けましょう。"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛けます。"
 
 msgid "A fisherman"
 msgstr "漁師さん"
+
+msgid "A fisherman fishes only the waters you have bought."
+msgstr "漁師が釣るのは買った水辺だけです。"
 
 msgid "A fisherman's catch: %s"
 msgstr "漁師の獲物：%s"
@@ -444,6 +453,9 @@ msgstr "新しいレベル"
 msgid "A new order instead."
 msgstr "新しい注文に替わりました。"
 
+msgid "A new place needs a way to the road: a dirt path is laid for it when there is one."
+msgstr "新しい建物には道へ出る通り道が要ります：通れるなら小道が敷かれます。"
+
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "新しい季節：注文%d件を今作れるものに替えました。"
 
@@ -485,6 +497,9 @@ msgstr "珍しいお客さん"
 
 msgid "A rare seed"
 msgstr "珍しい種"
+
+msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
+msgstr "食事処は材料から料理します：蔵に材料を置いておきましょう。"
 
 msgid "A rice bale who keeps the animals company at night."
 msgstr "夜、動物たちに寄り添う米俵。"
@@ -540,6 +555,9 @@ msgstr "耕した区画には種をまけます。"
 msgid "A town of friends"
 msgstr "仲間の町"
 
+msgid "A tree bears again and again for as long as it stands: plant early."
+msgstr "木は立っている限り何度も実をつけます：早めに植えましょう。"
+
 msgid "A tree can't grow here: choose open grass."
 msgstr "ここには木を植えられません：空いた草地を選んでください。"
 
@@ -549,11 +567,17 @@ msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなしま
 msgid "A visitor"
 msgstr "旅のお客さん"
 
+msgid "A water you buy may also have things placed on it, on the farm and at the market."
+msgstr "買った水辺には物も置けます（農場でも市場でも）。"
+
 msgid "A watering can who keeps the fields wet all night."
 msgstr "夜じゅう畑を潤すじょうろ。"
 
 msgid "A workshop"
 msgstr "工房"
+
+msgid "A workshop works through its line by itself: queue several before you go."
+msgstr "作業場は順番どおりに作ります：出かける前にいくつか並べておきましょう。"
 
 msgid "Aburaage"
 msgstr "油揚げ"
@@ -659,6 +683,9 @@ msgstr "すごいお客さん"
 
 msgid "An orchard"
 msgstr "果樹園"
+
+msgid "An order of goods out of their season pays half as much again."
+msgstr "季節外れの品の注文は5割増しで払われます。"
 
 msgid "An umbrella shop in town means more customers carry one."
 msgstr "町に傘屋があれば、傘を持つお客さんが増えます。"
@@ -1890,6 +1917,9 @@ msgstr "染め物小屋"
 msgid "Dyed cloth"
 msgstr "染めた布"
 
+msgid "Each helper has a favourite job (★): give it to them."
+msgstr "手伝いにはそれぞれ得意な仕事（★）があります：それを任せましょう。"
+
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "家ごとに住人が来ます（町は最大24人）。"
 
@@ -1907,6 +1937,9 @@ msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "ここでは1回の販売に%s秒かかります（レベル%d）。お店を強化したり売り子を雇ったりすると早くなります。にぎやかな町で列が長いなら、もう一軒開きましょう。"
+
+msgid "Each seed packet sows one plot. A crop out of its season can't be sown: its card says when."
+msgstr "種1袋で1区画にまけます。季節外れの作物はまけません：いつかはカードに書いてあります。"
 
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "道具は決まった回数で壊れ、手持ちの次の1つに替わります。"
@@ -2219,6 +2252,9 @@ msgstr "注文に応えてくれたら、たっぷり払うよ。それに鶏を
 
 msgid "Fill shelf"
 msgstr "棚をいっぱいに"
+
+msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
+msgstr "「棚を満たす」で売る物をすべて、できるだけ多く、特売品から並べます。"
 
 msgid "Fill the order"
 msgstr "注文に応える"
@@ -2802,6 +2838,9 @@ msgstr "今日の収穫"
 msgid "Harvested: %d"
 msgstr "収穫：%d"
 
+msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
+msgstr "収穫するとときどき板や釘や縄が見つかります：改築用にとっておきましょう。"
+
 msgid "Has no job: rests at home."
 msgstr "仕事なし：家で休みます。"
 
@@ -3081,6 +3120,9 @@ msgstr "舶来品"
 msgid "In %s"
 msgstr "%sに"
 
+msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
+msgstr "急ぐなら？上の時刻のカードをクリックして、銭で夕暮れまで時間を進めましょう。"
+
 msgid "In season"
 msgstr "旬"
 
@@ -3279,6 +3321,9 @@ msgstr "ペットにする"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "遊び続けましょう：畑で育て、市場で売ります。"
 
+msgid "Keep the land deeds you find: renting land takes them."
+msgstr "見つけた地券はとっておきましょう：土地を借りるのに要ります。"
+
 msgid "Keep the market open and stocked."
 msgstr "市場を開けて、品物を切らさないように。"
 
@@ -3458,6 +3503,9 @@ msgstr "夕暮れの提灯"
 
 msgid "Lanterns bring more of them."
 msgstr "提灯があるともっと来ます。"
+
+msgid "Lanterns near your stalls bring more spirits at night."
+msgstr "屋台の近くの灯りは夜に妖怪をもっと呼びます。"
 
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "水に灯 / 古き町また / 目を覚ます / 月夜の茶湯気"
@@ -3707,6 +3755,9 @@ msgstr "抹茶"
 
 msgid "Matcha latte"
 msgstr "抹茶ラテ"
+
+msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
+msgstr "そろいの飾りはセットになりボーナスがあります：市場の「建てる」の「その他」メニューで飾りセットを見ましょう。"
 
 msgid "Materials"
 msgstr "資材"
@@ -4395,6 +4446,9 @@ msgstr "満月の夜、彼はその詩を読んでくれます。水に映るあ
 msgid "On the water"
 msgstr "水の上"
 
+msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
+msgstr "作物番（働き手）を雇えば、耕して植えて収穫してくれます。"
+
 msgid "One more from each gathering"
 msgstr "採集ごとにもう1つ"
 
@@ -4518,6 +4572,9 @@ msgstr "ランクごとに注文の報酬が4%増えます。"
 msgid "Orders running out"
 msgstr "期限が近い注文"
 
+msgid "Orders, upgrades and harvests give the most experience."
+msgstr "注文、改築、収穫がいちばん経験になります。"
+
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%sの種がなくなりました。たまの店にあります。"
 
@@ -4538,6 +4595,9 @@ msgstr "概要"
 
 msgid "Owned"
 msgstr "持ち物"
+
+msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
+msgstr "田んぼで育つのは米だけ。田んぼを増やすには農場で「建てる」→「土地」。"
 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "毎日真夜中に支払い。辞めてもらうまで契約は自動で続きます。"
@@ -6072,6 +6132,9 @@ msgstr "大灯籠祭り"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはもう君の町だ。"
 
+msgid "The animals eat feed from the storehouse: have some before you fill the pen."
+msgstr "動物は蔵の餌を食べます：小屋を満たす前に用意しましょう。"
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "その茶碗は亡くなった奥さんのものでした。四十年、毎朝お茶をいれてくれた人。今は彼が彼女のためにいれています。"
 
@@ -6092,6 +6155,9 @@ msgstr "洞窟"
 
 msgid "The chapters' book"
 msgstr "章の本"
+
+msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
+msgstr "工作台で板・釘・縄を作れます。働くうちにときどき見つかることも。"
 
 msgid "The dog"
 msgstr "イヌ"
@@ -6156,11 +6222,17 @@ msgstr "最近の日々"
 msgid "The last seven markets"
 msgstr "最近7回の市"
 
+msgid "The less time is left, the less a rush costs."
+msgstr "残り時間が少ないほど、急ぐのは安くなります。"
+
 msgid "The line waits 30% longer"
 msgstr "行列が30%長く待つ"
 
 msgid "The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls."
 msgstr "小さな道具の精、付喪神は夜番で働く。農場と屋台を任せるといい。"
+
+msgid "The locked plots beside your field can be clicked and bought too."
+msgstr "畑の横の閉じた区画もクリックして買えます。"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市が終わりました。待っていた注文は取り消しです（また来てくれます）。"
@@ -6269,6 +6341,9 @@ msgstr "灯籠祭りがなくなってから、下の町はすっかり静かに
 
 msgid "The town has one already."
 msgstr "町にはもうあります。"
+
+msgid "The town holds 24 citizens at most, and every citizen is also a customer."
+msgstr "町の住人は最大24人。住人はみな客にもなります。"
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "水辺の町：屋台やお店、昼も夜もお客さん。"
@@ -6390,6 +6465,9 @@ msgstr "むき出しの畑を耕し、注文に要る物（または前の作物
 msgid "Time of day"
 msgstr "時間帯"
 
+msgid "Tip"
+msgstr "ヒント"
+
 msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
 msgstr "ヒント：市場にいる間も作物は育ちます。手伝いが畑を見てくれます。"
 
@@ -6428,6 +6506,9 @@ msgstr "今日、朝はお父さんと一緒にゆっくり歩いてやって来
 
 msgid "Today's special: %s sells for double."
 msgstr "本日の品：%sが2倍で売れます。"
+
+msgid "Today's specials sell for more: look for the ×2 or ×3 on the top bar."
+msgstr "今日の特売品は高く売れます：上のバーの×2や×3を見ましょう。"
 
 msgid "Today's tasks"
 msgstr "きょうのお題"

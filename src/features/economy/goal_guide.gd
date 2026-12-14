@@ -93,6 +93,7 @@ static func steps(g: GoalData) -> Array:
 				return [["moon", GameLanguage.t("It is still day: night comes at 7 pm, in about %d minutes.") % wait],
 					["farm", GameLanguage.t("Meanwhile, go to the farm: grow crops and make goods for the night.")],
 					["shop", GameLanguage.t("Stock your stalls before dusk, so they are full when the spirits come.")],
+					["clock", GameLanguage.t("In a hurry? Click the time card at the top to move the time to dusk, for coins.")],
 					["coin", GameLanguage.t("They pay in coins, and sometimes leave a tip of kokorozuke.")]]
 			return [["shop", GameLanguage.t("Keep your stalls stocked after 7 pm: spirits shop at night.")],
 				["coin", GameLanguage.t("They pay in coins, and sometimes leave a tip of kokorozuke.")],
@@ -185,3 +186,64 @@ static func steps(g: GoalData) -> Array:
 			["shop", GameLanguage.t("Pick it and click where you want it on land you own: a path to the road is laid for it.")],
 			["storehouse", GameLanguage.t("Then click it and open Setup to stock its shelves.")]]
 	return [["goals", GameLanguage.t("Keep playing: grow at the farm, sell at the market.")]]
+
+
+## D628 (the owner: "add tips for players, in every task"): a short tip for the goal's kind, "" for none.
+static func tip(g: GoalData) -> String:
+	var kind := String(g.kind)
+	if kind.begins_with("make_"):
+		return GameLanguage.t("A workshop works through its line by itself: queue several before you go.")
+	if kind.begins_with("plant_") and kind not in ["plant_rice", "plant_tree"]:
+		return GameLanguage.t("Each seed packet sows one plot. A crop out of its season can't be sown: its card says when.")
+	if kind.begins_with("grow_") or kind == "harvest":
+		return GameLanguage.t("Harvesting now and then turns up planks, nails or rope: keep them for upgrades.")
+	if kind.begins_with("build_") and kind not in ["build_home", "build_attraction", "build_chicken_coop"]:
+		return GameLanguage.t("A new place needs a way to the road: a dirt path is laid for it when there is one.")
+	match kind:
+		"till":
+			return GameLanguage.t("Once you hire a crop keeper (Staff), they till, plant and harvest for you.")
+		"plant":
+			return GameLanguage.t("Each seed packet sows one plot. A crop out of its season can't be sown: its card says when.")
+		"plant_rice":
+			return GameLanguage.t("Paddies grow rice only. More paddies: Build at the farm, then Land.")
+		"stock":
+			return GameLanguage.t("Fill shelf puts out everything the place sells, the most of each, the specials first.")
+		"sell", "collect":
+			return GameLanguage.t("Today's specials sell for more: look for the ×2 or ×3 on the top bar.")
+		"sell_night":
+			return GameLanguage.t("Lanterns near your stalls bring more spirits at night.")
+		"build_home", "resident", "residents":
+			return GameLanguage.t("The town holds 24 citizens at most, and every citizen is also a customer.")
+		"place_decor", "place_lantern", "atmosphere", "build_attraction", "buy_decor":
+			return GameLanguage.t("Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market.")
+		"order":
+			return GameLanguage.t("An order of goods out of their season pays half as much again.")
+		"upgrade", "stall_level":
+			return GameLanguage.t("The craft table makes planks, nails and rope; they also turn up now and then as you work.")
+		"level":
+			return GameLanguage.t("Orders, upgrades and harvests give the most experience.")
+		"plant_tree":
+			return GameLanguage.t("A tree bears again and again for as long as it stands: plant early.")
+		"pens", "build_chicken_coop":
+			return GameLanguage.t("The animals eat feed from the storehouse: have some before you fill the pen.")
+		"farm_plots":
+			return GameLanguage.t("The locked plots beside your field can be clicked and bought too.")
+		"helpers_day", "helpers_night":
+			return GameLanguage.t("Each helper has a favourite job (★): give it to them.")
+		"fishers":
+			return GameLanguage.t("A fisherman fishes only the waters you have bought.")
+		"waters":
+			return GameLanguage.t("A water you buy may also have things placed on it, on the farm and at the market.")
+		"fish":
+			return GameLanguage.t("A fish trap catches by itself: empty it when you pass by.")
+		"bridges":
+			return GameLanguage.t("A bridge stands on water: buy that water first (the land office, Waters).")
+		"restaurants":
+			return GameLanguage.t("A restaurant cooks from its ingredients: keep them in the storehouse.")
+		"market_land":
+			return GameLanguage.t("Keep the land deeds you find: renting land takes them.")
+		"rush_field", "rush_make":
+			return GameLanguage.t("The less time is left, the less a rush costs.")
+		"meet":
+			return GameLanguage.t("Customers come more often for the decorations they like.")
+	return ""

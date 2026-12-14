@@ -336,6 +336,9 @@ msgstr "달빛 아래 나무, 대나무, 돌을 모으는 바구니."
 msgid "A bigger town"
 msgstr "더 큰 마을"
 
+msgid "A bridge stands on water: buy that water first (the land office, Waters)."
+msgstr "다리는 물 위에 서요: 먼저 그 물가를 사세요(토지 사무소, 물가)."
+
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "밤새 과일나무 아래를 쓰는 빗자루."
 
@@ -372,11 +375,17 @@ msgstr "물고기 한 마리"
 msgid "A fish trap (Tama's farm store, Farming items) catches some by itself"
 msgstr "통발(타마의 농장 상점, 농사 용품)을 두면 저절로 잡혀요"
 
+msgid "A fish trap catches by itself: empty it when you pass by."
+msgstr "통발은 저절로 잡혀요: 지나갈 때 비워 주세요."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
 
 msgid "A fisherman"
 msgstr "어부"
+
+msgid "A fisherman fishes only the waters you have bought."
+msgstr "어부는 산 물가에서만 낚시해요."
 
 msgid "A fisherman's catch: %s"
 msgstr "어부의 수확: %s"
@@ -444,6 +453,9 @@ msgstr "새 레벨"
 msgid "A new order instead."
 msgstr "새 주문으로 바뀌었어요."
 
+msgid "A new place needs a way to the road: a dirt path is laid for it when there is one."
+msgstr "새 건물엔 길로 나가는 길이 필요해요: 갈 수 있으면 오솔길이 깔려요."
+
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "새 계절: 주문 %d건을 지금 만들 수 있는 것으로 바꿨어요."
 
@@ -485,6 +497,9 @@ msgstr "희귀 손님"
 
 msgid "A rare seed"
 msgstr "희귀한 씨앗"
+
+msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
+msgstr "식당은 재료로 요리해요: 창고에 재료를 두세요."
 
 msgid "A rice bale who keeps the animals company at night."
 msgstr "밤에 동물들 곁을 지키는 쌀가마."
@@ -540,6 +555,9 @@ msgstr "갈아 둔 밭에는 씨앗을 심을 수 있어요."
 msgid "A town of friends"
 msgstr "친구들의 마을"
 
+msgid "A tree bears again and again for as long as it stands: plant early."
+msgstr "나무는 서 있는 한 계속 열매를 맺어요: 일찍 심으세요."
+
 msgid "A tree can't grow here: choose open grass."
 msgstr "여기에는 나무를 심을 수 없어요: 빈 풀밭을 고르세요."
 
@@ -549,11 +567,17 @@ msgstr "쓰쿠모가미(도구의 정령): 한 가지 일을 스스로 해요: %
 msgid "A visitor"
 msgstr "방문객"
 
+msgid "A water you buy may also have things placed on it, on the farm and at the market."
+msgstr "산 물가에는 물건도 놓을 수 있어요(농장·시장 모두)."
+
 msgid "A watering can who keeps the fields wet all night."
 msgstr "밤새 밭을 적시는 물뿌리개."
 
 msgid "A workshop"
 msgstr "공방"
+
+msgid "A workshop works through its line by itself: queue several before you go."
+msgstr "작업장은 순서대로 알아서 만들어요: 떠나기 전에 여러 개 걸어 두세요."
 
 msgid "Aburaage"
 msgstr "유부"
@@ -659,6 +683,9 @@ msgstr "에픽 손님"
 
 msgid "An orchard"
 msgstr "과수원"
+
+msgid "An order of goods out of their season pays half as much again."
+msgstr "제철이 아닌 물건 주문은 5할을 더 쳐줘요."
 
 msgid "An umbrella shop in town means more customers carry one."
 msgstr "마을에 우산 가게가 있으면 우산을 든 손님이 늘어요."
@@ -1890,6 +1917,9 @@ msgstr "염색 공방"
 msgid "Dyed cloth"
 msgstr "염색 천"
 
+msgid "Each helper has a favourite job (★): give it to them."
+msgstr "도우미마다 좋아하는 일(★)이 있어요: 그 일을 맡기세요."
+
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "집마다 주민이 와요(마을은 최대 24명)."
 
@@ -1907,6 +1937,9 @@ msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 업그레이드하거나 점원을 고용하면 빨라져요. 붐비는 마을에서 줄이 길면 가게를 하나 더 여세요."
+
+msgid "Each seed packet sows one plot. A crop out of its season can't be sown: its card says when."
+msgstr "씨앗 한 봉지로 밭 하나를 심어요. 제철이 아닌 작물은 못 심어요: 카드에 언제인지 나와요."
 
 msgid "Each tool wears out after its uses; the next one of your stack takes over."
 msgstr "도구는 정해진 횟수를 쓰면 닳고, 가진 다음 것이 이어받아요."
@@ -2219,6 +2252,9 @@ msgstr "내 주문을 채워 주면 후하게 쳐 주지. 닭도 길러 봐요. 
 
 msgid "Fill shelf"
 msgstr "선반 채우기"
+
+msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
+msgstr "‘선반 채우기’는 파는 물건을 모두, 최대한 많이, 특가품부터 진열해요."
 
 msgid "Fill the order"
 msgstr "주문 처리"
@@ -2802,6 +2838,9 @@ msgstr "오늘 수확"
 msgid "Harvested: %d"
 msgstr "수확: %d"
 
+msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
+msgstr "수확하다 보면 가끔 판자, 못, 밧줄이 나와요: 업그레이드용으로 두세요."
+
 msgid "Has no job: rests at home."
 msgstr "일이 없어요: 집에서 쉬어요."
 
@@ -3081,6 +3120,9 @@ msgstr "수입품"
 msgid "In %s"
 msgstr "%s에"
 
+msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
+msgstr "급하다면? 위의 시간 카드를 클릭해 돈을 내고 해 질 녘으로 시간을 옮기세요."
+
 msgid "In season"
 msgstr "제철"
 
@@ -3279,6 +3321,9 @@ msgstr "반려동물로 키우기"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "계속 플레이하세요: 밭에서 키우고 시장에서 팔아요."
 
+msgid "Keep the land deeds you find: renting land takes them."
+msgstr "찾은 토지 증서는 모아 두세요: 땅을 빌릴 때 필요해요."
+
 msgid "Keep the market open and stocked."
 msgstr "시장을 열고 물건을 채워 두세요."
 
@@ -3458,6 +3503,9 @@ msgstr "해 질 녘의 등불"
 
 msgid "Lanterns bring more of them."
 msgstr "등불이 있으면 더 많이 와요."
+
+msgid "Lanterns near your stalls bring more spirits at night."
+msgstr "가판대 근처의 등불은 밤에 요괴를 더 불러요."
 
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "물 위의 등불 / 옛 마을 다시 깨어나 / 달빛 속 찻김"
@@ -3707,6 +3755,9 @@ msgstr "말차"
 
 msgid "Matcha latte"
 msgstr "말차 라테"
+
+msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
+msgstr "어울리는 장식은 세트가 되어 보너스를 줘요: 시장 건설의 더보기 메뉴에서 장식 세트를 보세요."
 
 msgid "Materials"
 msgstr "재료"
@@ -4395,6 +4446,9 @@ msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신
 msgid "On the water"
 msgstr "물 위에"
 
+msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
+msgstr "작물 관리인(직원)을 고용하면 갈고 심고 수확해 줘요."
+
 msgid "One more from each gathering"
 msgstr "채집할 때마다 하나 더"
 
@@ -4518,6 +4572,9 @@ msgstr "랭크마다 주문 보수가 4% 늘어나요."
 msgid "Orders running out"
 msgstr "곧 끝나는 주문"
 
+msgid "Orders, upgrades and harvests give the most experience."
+msgstr "주문, 업그레이드, 수확이 경험치를 가장 많이 줘요."
+
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
 
@@ -4538,6 +4595,9 @@ msgstr "개요"
 
 msgid "Owned"
 msgstr "보유"
+
+msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
+msgstr "논에는 벼만 자라요. 논을 늘리려면 농장에서 건설 → 땅."
 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "매일 자정에 급여를 지급해요. 내보내기 전까지 계약은 자동으로 이어져요."
@@ -6072,6 +6132,9 @@ msgstr "대등롱 축제"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이제 여긴 너의 마을이야."
 
+msgid "The animals eat feed from the storehouse: have some before you fill the pen."
+msgstr "동물은 창고 사료를 먹어요: 우리를 채우기 전에 준비하세요."
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "그 사발은 돌아가신 아내의 것이었어요. 40년 동안 매일 아침 차를 끓여 준 사람. 이제는 그가 아내를 위해 끓여요."
 
@@ -6092,6 +6155,9 @@ msgstr "동굴"
 
 msgid "The chapters' book"
 msgstr "장의 책"
+
+msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
+msgstr "공작대에서 판자, 못, 밧줄을 만들어요. 일하다가 가끔 나오기도 해요."
 
 msgid "The dog"
 msgstr "강아지"
@@ -6156,11 +6222,17 @@ msgstr "지난 며칠"
 msgid "The last seven markets"
 msgstr "최근 일곱 번의 장"
 
+msgid "The less time is left, the less a rush costs."
+msgstr "남은 시간이 적을수록 서두르기가 싸져요."
+
 msgid "The line waits 30% longer"
 msgstr "줄이 30% 더 기다려요"
 
 msgid "The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls."
 msgstr "작은 도구 정령 쓰쿠모는 밤에 일해. 농장과 가판대를 맡겨."
+
+msgid "The locked plots beside your field can be clicked and bought too."
+msgstr "밭 옆의 잠긴 구획도 클릭해서 살 수 있어요."
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "장이 끝났어요. 기다리던 주문은 취소돼요(다시 올 거예요)."
@@ -6269,6 +6341,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
+
+msgid "The town holds 24 citizens at most, and every citizen is also a customer."
+msgstr "마을 주민은 최대 24명이고, 주민은 모두 손님이기도 해요."
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "물가의 마을: 노점과 가게, 밤낮으로 손님."
@@ -6390,6 +6465,9 @@ msgstr "맨땅을 갈고, 주문에 필요한 것(또는 전에 자란 것)을 �
 msgid "Time of day"
 msgstr "시간대"
 
+msgid "Tip"
+msgstr "팁"
+
 msgid "Tip: Crops grow while you are at the market: helpers keep the farm going."
 msgstr "팁: 시장에 있는 동안에도 작물은 자랍니다. 도우미가 농장을 돌봐요."
 
@@ -6428,6 +6506,9 @@ msgstr "오늘 아사는 아빠와 함께 천천히 걸어왔어요. 쪽지는 �
 
 msgid "Today's special: %s sells for double."
 msgstr "오늘의 상품: %s 두 배로 팔려요."
+
+msgid "Today's specials sell for more: look for the ×2 or ×3 on the top bar."
+msgstr "오늘의 특가품은 더 비싸게 팔려요: 위쪽 바의 ×2, ×3을 보세요."
 
 msgid "Today's tasks"
 msgstr "오늘의 과제"

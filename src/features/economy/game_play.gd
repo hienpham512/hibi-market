@@ -449,9 +449,31 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		line.add_child(text)
 		w.row(line)
+	var tip_text: String = GoalGuide.tip(g)  # (D628, the owner: "add tips for players, in every task")
+	if not tip_text.is_empty():
+		var tip_row := HBoxContainer.new()
+		tip_row.add_theme_constant_override(&"separation", 10)
+		var tip_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
+		tip_head.custom_minimum_size = Vector2(66, 0)
+		tip_row.add_child(tip_head)
+		var tip_words: Label = UiStyle.label(tip_text, 10, Color(UiPanel.TEXT, 0.85))
+		tip_words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		tip_words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tip_words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tip_words.custom_minimum_size = Vector2(440, 0)
+		tip_row.add_child(tip_words)
+		w.row(tip_row)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override(&"separation", 12)
 	buttons.alignment = BoxContainer.ALIGNMENT_END
+	if String(g.kind) == "sell_night" and GameClock.hour() >= 5.0 and GameClock.hour() < 19.0:  # (D628: by day, to dusk)
+		var to_dusk: Button = UiStyle.button(tr("Change the time"), 11)
+		to_dusk.icon = Icons.best("clock")
+		to_dusk.add_theme_constant_override(&"icon_max_width", 24)
+		to_dusk.pressed.connect(func() -> void:
+			w.close()
+			open_time())
+		buttons.add_child(to_dusk)
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
 		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else tr("Go to the market"), 11)
