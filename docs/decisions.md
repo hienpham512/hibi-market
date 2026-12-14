@@ -7767,3 +7767,13 @@ plots; catch something never caught (the Fish Book) or a wild animal never caugh
 and, often, place decorations (market and farm) or furnish the farmhouse. Day after day they lead to a full, upgraded,
 staffed, cozy town and a complete collection.
 And (Old Tetsu's night fishing needs): "the icons are too small to see": the needs' pictures are 34 px now.
+
+## D674 — The 55 new catches modelled (not rendered yet) (14 Dec 2026)
+The owner asked for the new catches "drawn in the realistic style of our fish"; renders wait until the owner isn't
+playing (Blender lags the Mac). tools/blender/item_icons_real.py now builds all of them: 28 fish as D303's real fish
+(SPECIES entries for fish2: each its own body profile, back/side/belly colours, scales, spots or marks, barbels,
+adipose fin, spines: the eel and the loach long and low, the catfish broad-headed, the flounder and halibut deep and
+flat, the puffer round, the koi orange and white, the snow-white koi with its red crown, the golden ayu gold), and the
+creatures and junk part by part (the crab, prawns, frog, turtles, salamander, snails, mussel, abalone, moss ball, squid,
+urchin; the sandal, driftwood, broken umbrella, koban, clog, hairpin, sunken lantern, pearl in its shell, kelp, glass float,
+anchor, treasure chest). NEW_CATCHES lists them for one render run.
