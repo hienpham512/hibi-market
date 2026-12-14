@@ -7452,3 +7452,11 @@ specials first; today's specials sell for more; 24 citizens at most; out-of-seas
 makes the upgrade materials; a helper's favourite job; a bridge needs its water bought; a rush costs less near the
 end…), shown under the steps as "Tip". The night-sales task by day says "In a hurry? Click the time card at the top to
 move the time to dusk, for coins" and has a "Change the time" button beside Go to the market.
+
+## D629 — "Ready to collect" notices for workshops and pens, opening them from anywhere (14 Dec 2026)
+The owner (the out-of-stock notices): "add this kind of notification for the factories and the animal pens too, like
+'ready to collect', and the player can open its window from anywhere". A new kind, "Ready to collect" (on in Settings
+like the others): a workshop with a batch done, or a pen with an animal ready, is told once ("<workshop> is ready to
+collect · click to open it", "<pen>: the animals are ready to collect"), again only after it was collected and is ready
+anew; clicking it opens that building's window (GamePlay.open_farm_building) wherever the player is. A stall's
+kitchen is not counted (it cooks as customers order).

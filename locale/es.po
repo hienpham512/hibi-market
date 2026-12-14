@@ -186,6 +186,9 @@ msgstr "%s se ha agotado"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s está agotado: haz clic para reponer"
 
+msgid "%s is ready to collect"
+msgstr "%s está listo para recoger"
+
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s está tan feliz que bendice tu granja: hasta la mañana los cultivos crecen más rápido y los peces pican antes."
 
@@ -281,6 +284,9 @@ msgstr "%s: cosechar %d"
 
 msgid "%s: make %d"
 msgstr "%s: hacer %d"
+
+msgid "%s: the animals are ready to collect"
+msgstr "%s: los animales están listos para recoger"
 
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: recuperas %d銭. No se puede deshacer."
@@ -5013,6 +5019,9 @@ msgstr "Listo"
 msgid "Ready to check!"
 msgstr "¡Listo para revisar!"
 
+msgid "Ready to collect"
+msgstr "Listo para recoger"
+
 msgid "Ready to harvest"
 msgstr "Listo para cosechar"
 
@@ -7286,6 +7295,9 @@ msgstr "amuletos"
 
 msgid "circle the mouse to pet"
 msgstr "haz círculos para acariciar"
+
+msgid "click to open it"
+msgstr "haz clic para abrir"
 
 msgid "each"
 msgstr "cada uno"

@@ -186,6 +186,9 @@ msgstr "%s缺货了"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s卖光了：点击补货"
 
+msgid "%s is ready to collect"
+msgstr "%s的成品可以收取了"
+
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
 
@@ -281,6 +284,9 @@ msgstr "%s：收获 %d"
 
 msgid "%s: make %d"
 msgstr "%s：制作 %d"
+
+msgid "%s: the animals are ready to collect"
+msgstr "%s：动物的产出可以收取了"
 
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s：退还 %d銭。无法撤销。"
@@ -5013,6 +5019,9 @@ msgstr "完成"
 msgid "Ready to check!"
 msgstr "可以查看了！"
 
+msgid "Ready to collect"
+msgstr "可以收取"
+
 msgid "Ready to harvest"
 msgstr "可收获"
 
@@ -7286,6 +7295,9 @@ msgstr "御守"
 
 msgid "circle the mouse to pet"
 msgstr "用鼠标画圈抚摸"
+
+msgid "click to open it"
+msgstr "点击打开"
 
 msgid "each"
 msgstr "每个"

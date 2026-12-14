@@ -186,6 +186,9 @@ msgstr "%s 품절"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s 품절: 클릭해서 채우기"
 
+msgid "%s is ready to collect"
+msgstr "%s에서 받을 수 있어요"
+
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s이(가) 너무 기뻐서 농장을 축복했어요: 아침까지 작물이 빨리 자라고 물고기도 잘 물어요."
 
@@ -281,6 +284,9 @@ msgstr "%s: %d개 수확"
 
 msgid "%s: make %d"
 msgstr "%s: %d개 만들기"
+
+msgid "%s: the animals are ready to collect"
+msgstr "%s: 동물에게서 받을 수 있어요"
 
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: %d銭를 돌려받아요. 되돌릴 수 없어요."
@@ -5013,6 +5019,9 @@ msgstr "완성"
 msgid "Ready to check!"
 msgstr "확인할 수 있어요!"
 
+msgid "Ready to collect"
+msgstr "받을 수 있어요"
+
 msgid "Ready to harvest"
 msgstr "수확 가능"
 
@@ -7286,6 +7295,9 @@ msgstr "부적"
 
 msgid "circle the mouse to pet"
 msgstr "마우스를 돌려 쓰다듬기"
+
+msgid "click to open it"
+msgstr "클릭해서 열기"
 
 msgid "each"
 msgstr "개당"

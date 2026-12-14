@@ -186,6 +186,9 @@ msgstr "%s: всё распродано"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s: товар закончился — щёлкните, чтобы пополнить"
 
+msgid "%s is ready to collect"
+msgstr "%s: можно забрать"
+
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
 
@@ -281,6 +284,9 @@ msgstr "%s: собрать %d"
 
 msgid "%s: make %d"
 msgstr "%s: сделать %d"
+
+msgid "%s: the animals are ready to collect"
+msgstr "%s: можно забрать у животных"
 
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: вы получите %d銭. Отменить нельзя."
@@ -5013,6 +5019,9 @@ msgstr "Готово"
 msgid "Ready to check!"
 msgstr "Можно проверить!"
 
+msgid "Ready to collect"
+msgstr "Можно забрать"
+
 msgid "Ready to harvest"
 msgstr "Готово к сбору"
 
@@ -7286,6 +7295,9 @@ msgstr "обереги"
 
 msgid "circle the mouse to pet"
 msgstr "водите мышью по кругу"
+
+msgid "click to open it"
+msgstr "щёлкните, чтобы открыть"
 
 msgid "each"
 msgstr "за штуку"

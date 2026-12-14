@@ -186,6 +186,9 @@ msgstr "%s đã hết hàng"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s hết hàng: nhấn để bổ sung"
 
+msgid "%s is ready to collect"
+msgstr "%s đã sẵn sàng để nhận"
+
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
 
@@ -281,6 +284,9 @@ msgstr "%s: thu hoạch %d"
 
 msgid "%s: make %d"
 msgstr "%s: làm %d"
+
+msgid "%s: the animals are ready to collect"
+msgstr "%s: vật nuôi đã sẵn sàng để nhận"
 
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: bạn nhận lại %d銭. Không thể hoàn tác."
@@ -5013,6 +5019,9 @@ msgstr "Xong"
 msgid "Ready to check!"
 msgstr "Có thể kiểm tra!"
 
+msgid "Ready to collect"
+msgstr "Sẵn sàng để nhận"
+
 msgid "Ready to harvest"
 msgstr "Sẵn sàng thu hoạch"
 
@@ -7286,6 +7295,9 @@ msgstr "bùa"
 
 msgid "circle the mouse to pet"
 msgstr "di chuột vòng tròn để vuốt ve"
+
+msgid "click to open it"
+msgstr "nhấn để mở"
 
 msgid "each"
 msgstr "mỗi cái"

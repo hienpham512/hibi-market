@@ -9331,6 +9331,55 @@ func _look_at(node: Variant) -> void:
 
 ## Watches what the player would want told: orders with under a minute left, workshops done, crops ripe (D251).
 ## Called each second.
+## D629 (the owner, the out-of-stock notices: "the same kind of notification for the factories and the animal pens:
+## ready to collect, and the player can open its window from anywhere"): a workshop with goods done or a pen with an
+## animal ready is told once (again only after it is collected and ready anew); the notice opens its window wherever
+## the player is.
+var _ready_told: Dictionary = {}
+
+
+func _ready_notes() -> void:
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	if farm == null or farm.layout == null:
+		return
+	for slot: BuildingSlot in farm.layout.buildings:
+		var id := String(slot.id)
+		var pen: bool = MarketRules.ANIMALS.has(id)
+		var done: bool = false
+		if pen:
+			for i: int in MarketRules.pen(game, id).size():
+				if MarketRules.animal_state(game, id, i) == "ready":
+					done = true
+					break
+		elif not id.begins_with(StallKitchen.COOKING):
+			for job: Variant in MarketRules._jobs(game, id):
+				if game.now() >= int((job as Dictionary).get("start", 0)) + int((job as Dictionary).get("seconds", 0)):
+					done = true
+					break
+		if not done:
+			_ready_told.erase(id)
+			continue
+		if _ready_told.has(id):
+			continue
+		_ready_told[id] = true
+		var name_text: String = tr(String(FARM_NAMES.get(MarketRules.base_of(id), slot.display_name)))
+		var line: String = (tr("%s: the animals are ready to collect") if pen else tr("%s is ready to collect")) % name_text
+		notify("ready", line + "  ·  " + tr("click to open it"), func() -> void: open_farm_building(id), "",
+			String(FARM_ICONS.get(MarketRules.base_of(id), "star")))
+
+
+## D629: a farm building's window, from wherever the player is (its pen, or its workshop).
+func open_farm_building(id: String) -> void:
+	var farm := places.places.get(&"farm") as FarmBase
+	var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null and farm.layout != null else null
+	if slot == null:
+		return
+	if MarketRules.ANIMALS.has(id):
+		open_pen(farm, slot)
+	else:
+		open_workshop(farm, slot)
+
+
 func _notify_tick() -> void:
 	_water_signs_tick()  # (D619)
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
@@ -9359,6 +9408,7 @@ func _notify_tick() -> void:
 	if places != null and places.switch_ui != null:
 		places.switch_ui.set_farm_ready(ready)
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
+	_ready_notes()  # (D629)
 	for o: Variant in game.taken:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()

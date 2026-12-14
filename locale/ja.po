@@ -186,6 +186,9 @@ msgstr "%sが売り切れ"
 msgid "%s is out of stock: click to fill it"
 msgstr "%sの品切れ：クリックで補充"
 
+msgid "%s is ready to collect"
+msgstr "%sの品を受け取れます"
+
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
 
@@ -281,6 +284,9 @@ msgstr "%s：%d個収穫"
 
 msgid "%s: make %d"
 msgstr "%s：%d個作る"
+
+msgid "%s: the animals are ready to collect"
+msgstr "%s：動物の恵みを受け取れます"
 
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s：%d銭が戻ります。取り消せません。"
@@ -5013,6 +5019,9 @@ msgstr "できあがり"
 msgid "Ready to check!"
 msgstr "確認できます！"
 
+msgid "Ready to collect"
+msgstr "受け取れます"
+
 msgid "Ready to harvest"
 msgstr "収穫できる"
 
@@ -7286,6 +7295,9 @@ msgstr "お守り"
 
 msgid "circle the mouse to pet"
 msgstr "マウスをくるくるでなでる"
+
+msgid "click to open it"
+msgstr "クリックで開く"
 
 msgid "each"
 msgstr "ずつ"
