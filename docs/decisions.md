@@ -7141,3 +7141,9 @@ The owner: "why does it keep showing on Continue?" (Kuroda's last lines). After 
 the story over (-1 in story_seen), but the check that plays a chapter's ending never looked at it, so every load played
 it again. Now it does, and with the story over the empty chapter card is hidden. "The level card overflows the screen":
 its staff and items scroll in a box that leaves the title and Got it on screen (checked at 1024x576).
+
+## D587 — No buttons on a dragged piece; the Hired filters under Farm / Market (14 Dec 2026)
+The owner: "when dragging an object in build mode, don't show Sell, Put back or ✕: those only when it is selected". A
+piece being dragged (market and farm) shows no pill and no ✕; picked up with Move (not dragged) it keeps Sell and Put
+back. "These three (All / By day / By night) under Farm and Market, not beside them": a second row, the chosen button lit
+in both rows.

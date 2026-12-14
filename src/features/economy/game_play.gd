@@ -8233,11 +8233,12 @@ func _hired_of(role: int) -> Array:
 func _staff_hired(w: CatalogWindow) -> void:
 	# D584 (the owner: "in Hired, tabs on top for farm and market, each with day, night and all"): the farm's helpers
 	# or the market's sellers, then everyone, by day or by night
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override(&"separation", 18)
+	var bar := VBoxContainer.new()  # (D587, the owner: "these three under Farm and Market, not beside them")
+	bar.add_theme_constant_override(&"separation", 6)
 	bar.add_child(_seg([["farm", tr("Farm")], ["shop", tr("Market")]], _hired_side, func(i: int) -> void: _hired_side = i))
-	bar.add_child(_seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
-		func(i: int) -> void: _hired_shift = i))
+	var shifts: HBoxContainer = _seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
+		func(i: int) -> void: _hired_shift = i, 10)
+	bar.add_child(shifts)
 	w.header(bar)
 	var role: int = StaffData.Role.HELPER if _hired_side == 0 else StaffData.Role.SELLER
 	var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
@@ -8255,12 +8256,14 @@ var _hired_shift: int = 0  # (D584: 0 all, 1 by day, 2 by night)
 
 
 ## D584: a row of buttons, the chosen one lit; `chose(i)` then the window refreshed.
-func _seg(items: Array, chosen: int, chose: Callable) -> HBoxContainer:
+func _seg(items: Array, chosen: int, chose: Callable, font: int = 11) -> HBoxContainer:
 	var seg := HBoxContainer.new()
 	seg.add_theme_constant_override(&"separation", 6)
 	for i: int in items.size():
 		var label: String = String(items[i][1])
-		var b: Button = UiStyle.button(label, 11) if i == chosen else UiStyle.night_button(label, 11)
+		var b: Button = UiStyle.button(label, font) if i == chosen else UiStyle.night_button(label, font)
+		if i == chosen:  # (D587: the chosen one lit, as a primary button)
+			UiStyle.kind(b, &"primary")
 		b.icon = Icons.best(String(items[i][0]))
 		b.add_theme_constant_override(&"icon_max_width", 18)
 		var k: int = i

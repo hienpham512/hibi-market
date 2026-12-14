@@ -767,8 +767,10 @@ func _process(_delta: float) -> void:
 		or session.left(String(held.entry.key), _owned(String(held.entry.key))) > 0
 	_valid = in_stock and _room(p, at)
 	_show_ring(p, at)
-	_bar.show_x(_screen_top(node))
-	if String(held.type) == "piece":  # (D572: Sell and Put back over a placed piece being moved)
+	_bar.show_x(Vector2.INF if _dragging else _screen_top(node))  # (D587, the owner: "while dragging, no Sell, Put back or ✕")
+	if _dragging and _bar._pill.visible:
+		_bar.hide_pill()
+	if String(held.type) == "piece" and not _dragging:  # (D572: Sell and Put back over a placed piece being moved)
 		var top: Vector2 = _screen_top(node)
 		if not _bar._pill.visible:
 			var piece: PlacePiece = p.layout.pieces[int(held.index)]

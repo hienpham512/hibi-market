@@ -1258,7 +1258,7 @@ func _process(_delta: float) -> void:
 			_update_chip()  # (how many are left, kept true: green while one is, red at none)
 	if not chosen.is_empty():
 		_bar.place_pill(_screen_top(chosen))
-	elif moving != "" and _move_pill:  # (D572: Sell and Put back over the piece being moved)
+	elif moving != "" and _move_pill and not _dragging:  # (D572: Sell and Put back over the piece being moved; D587: not while dragged)
 		var top: Vector2 = _ghost_top()
 		_bar.place_pill(top - Vector2(0, 44) if top != Vector2.INF else top)
 	elif _move_pill:
@@ -1266,7 +1266,7 @@ func _process(_delta: float) -> void:
 		_bar.hide_pill()
 		_update_keys_hint()
 	_outline_chosen()
-	_bar.show_x(_ghost_top())
+	_bar.show_x(Vector2.INF if _dragging else _ghost_top())  # (D587, the owner: "while dragging, no Sell, Put back or ✕")
 	_bar.show_session_xs(_session_spots())
 
 
