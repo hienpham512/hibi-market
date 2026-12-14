@@ -5,10 +5,12 @@ extends CanvasLayer
 ## you hire with what each does (polish-04 #36). Got it, its ✕, a click beside it or a key closes it.
 
 signal closed
+## D583: "Hire one now" pressed (the game opens the staff window to hire).
+signal hire_pressed
 
 var level: int = 1
 var unlocked: Array = []  # [icon id, name]
-## Polish-04 #36: staff this level lets you hire: [portrait path, name, what they do].
+## Polish-04 #36: staff this level lets you hire: [portrait path, name, what they do, role]; shown first (D583).
 var staff: Array = []
 
 
@@ -56,32 +58,20 @@ func _ready() -> void:
 	var title: Label = UiStyle.title(tr("Town level %d!") % level, 20)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
-	if not unlocked.is_empty():
-		var sub: Label = UiStyle.label(tr("New to try:"), 11, UiStyle.MUTED)
-		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		col.add_child(sub)
-		var grid := GridContainer.new()
-		grid.columns = mini(7, unlocked.size())
-		grid.add_theme_constant_override(&"h_separation", 14)
-		grid.add_theme_constant_override(&"v_separation", 8)
-		col.add_child(grid)
-		for u: Array in unlocked.slice(0, 14):
-			var cell := VBoxContainer.new()
-			cell.add_theme_constant_override(&"separation", 2)
-			var icon := TextureRect.new()
-			icon.texture = Icons.get_icon(String(u[0]))
-			icon.custom_minimum_size = Vector2(42, 42)
-			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			cell.add_child(icon)
-			var name_label: Label = UiStyle.label(String(u[1]), 8, UiStyle.TEXT)
-			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			Icons.fit_caption(name_label, 70.0)  # (polish-04 #5)
-			cell.add_child(name_label)
-			grid.add_child(cell)
+	# D586 (the owner: "the level card overflows the screen"): the staff and the items in a box that scrolls when they
+	# are more than the screen holds; the title and Got it always on screen
+	var outer: VBoxContainer = col
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(scroll)
+	col = VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(col)
 	if not staff.is_empty():  # (polish-04 #36: who can be hired now, and what they do)
-		var hire: Label = UiStyle.label(tr("New staff to hire (Menu → Staff):"), 11, UiStyle.MUTED)
+		# D583 (the owner: "when a level unlocks hiring a seller or a farm helper, tell them to hire one; the special
+		# unlock first, the items after"): the staff first, with a button that opens the staff window to hire
+		var hire: Label = UiStyle.title(tr("New: you can hire staff!"), 14)
 		hire.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(hire)
 		var people := GridContainer.new()  # (two to a row: the card stays on screen)
@@ -112,6 +102,42 @@ func _ready() -> void:
 			words.add_child(what)
 			row.add_child(words)
 			people.add_child(row)
+		var go: Button = UiStyle.button(tr("Hire one now"), 12)
+		UiStyle.kind(go, &"primary")
+		go.name = "HireNow"
+		go.custom_minimum_size = Vector2(180, 34)
+		go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		go.pressed.connect(func() -> void:
+			hire_pressed.emit()
+			_close())
+		col.add_child(go)
+		col.add_child(HSeparator.new())
+	if not unlocked.is_empty():
+		var sub: Label = UiStyle.label(tr("New to try:"), 11, UiStyle.MUTED)
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(sub)
+		var grid := GridContainer.new()
+		grid.columns = mini(7, unlocked.size())
+		grid.add_theme_constant_override(&"h_separation", 14)
+		grid.add_theme_constant_override(&"v_separation", 8)
+		col.add_child(grid)
+		for u: Array in unlocked.slice(0, 14):
+			var cell := VBoxContainer.new()
+			cell.add_theme_constant_override(&"separation", 2)
+			var icon := TextureRect.new()
+			icon.texture = Icons.get_icon(String(u[0]))
+			icon.custom_minimum_size = Vector2(42, 42)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			cell.add_child(icon)
+			var name_label: Label = UiStyle.label(String(u[1]), 8, UiStyle.TEXT)
+			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			Icons.fit_caption(name_label, 70.0)  # (polish-04 #5)
+			cell.add_child(name_label)
+			grid.add_child(cell)
+	col = outer
+	_fit_scroll.call_deferred(scroll)
 	var got: Button = UiStyle.button(tr("Got it"), 13)  # (polish-04 #36: a button to close it)
 	UiStyle.kind(got, &"primary")
 	got.name = "GotIt"
@@ -132,3 +158,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _close() -> void:
 	closed.emit()
 	queue_free()
+
+
+## D586: the scroll box as tall as its contents, at most what leaves the title and Got it on screen.
+func _fit_scroll(scroll: ScrollContainer) -> void:
+	if not is_instance_valid(scroll) or scroll.get_child_count() == 0:
+		return
+	var inner := scroll.get_child(0) as Control
+	var room: float = get_viewport().get_visible_rect().size.y - 260.0
+	var want: Vector2 = inner.get_combined_minimum_size()
+	scroll.custom_minimum_size = Vector2(want.x, minf(want.y, maxf(160.0, room)))

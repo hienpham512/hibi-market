@@ -1044,6 +1044,9 @@ func _on_action(id: String) -> void:
 var _drag_from: Vector2 = Vector2.INF
 var _dragging: bool = false
 const DRAG_PX: float = 8.0
+## D581: where the left button went down with nothing in hand (a click chooses, a drag pans).
+var _press_at: Vector2 = Vector2.INF
+const CLICK_PX: float = 6.0
 
 
 func _input(event: InputEvent) -> void:
@@ -1156,6 +1159,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		# (D581, the owner: "in build mode I can't move the view with the left button"): with nothing in hand the press
+		# is left to the camera (a drag pans) and a click (a press and release in place) chooses what is there
+		if selected == null and moving == "":
+			if mb.pressed:
+				_press_at = mb.position
+			else:
+				if _press_at != Vector2.INF and mb.position.distance_to(_press_at) < CLICK_PX:
+					_mouse = mb.position
+					_click()
+					get_viewport().set_input_as_handled()
+				_press_at = Vector2.INF
+				_painting = false
+			return
 		if mb.pressed:
 			_click()
 		else:

@@ -777,3 +777,8 @@ Cute stylized chibi 3D creature for a cozy Japanese countryside market game. Sim
 Cute stylized chibi 3D creature for a cozy Japanese countryside market game. Simple soft rounded shapes, clear readable silhouette, soft flat hand-painted colours, a smooth blank face area (no eyes, no mouth; the face is painted later), standing pose, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a chibi grey heron. Outfit: a soft grey and white body on long thin legs, a slim beak. Hair/headwear: a thin black crest feather. Small details: none. Mood: calm. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.
 ```
 
+
+## 8. The player's hero (D578, D579)
+
+The player, walking in third person (the Walk button, V), is **Hana** (`c01_hana`, the cast standard): no new
+character is made (the owner: "use a character we have"). While you walk as her, her own character is hidden.

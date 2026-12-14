@@ -375,12 +375,13 @@ def main():
               {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 4, "price": price, "colour": col(c), "unlock_level": unlock,
                "xp": xp, "store": '&"fish"', "water": f'&"{water}"'})
     os.makedirs("data/orchard", exist_ok=True)
+    TREE_ALSO = {"bamboo_grove": ("bamboo", 2)}  # (D583: the grove gives bamboo canes too)
     for tid, name, fruit, cost, unlock, first, regrow, n, model in TREES:
         kind, care = TREE_KIND[tid]
         write(f"data/orchard/{tid}.tres", "res://src/features/orchard/tree_data.gd", "TreeData",
               {"id": f'&"{tid}"', "display_name": f'"{name}"', "fruit": f'&"{fruit}"', "sapling_cost": cost, "unlock_level": unlock,
                "first_seconds": first, "regrow_seconds": regrow, "fruit_count": n, "model": f'"{model}"',
-               "kind": f'"{kind}"', "care": f'&"{care}"'})
+               "kind": f'"{kind}"', "care": f'&"{care}"', **({"also": f'&"{TREE_ALSO[tid][0]}"', "also_count": TREE_ALSO[tid][1]} if tid in TREE_ALSO else {})})
     for f in os.listdir("data/recipes"):  # (recipes taken out, D253, go)
         if f.endswith(".tres"):
             os.remove(os.path.join("data/recipes", f))

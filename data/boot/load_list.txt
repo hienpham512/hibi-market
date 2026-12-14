@@ -1172,7 +1172,6 @@ res://data/goals/c3_residents.tres
 res://data/goals/c4_green_tea.tres
 res://data/goals/c4_sell.tres
 res://data/goals/c4_tea_house.tres
-res://data/goals/c5_atmosphere.tres
 res://data/goals/c5_lanterns.tres
 res://data/goals/c5_night.tres
 res://data/goals/c6_coop.tres
@@ -1181,7 +1180,6 @@ res://data/goals/c6_orders.tres
 res://data/goals/c7_attractions.tres
 res://data/goals/c7_residents.tres
 res://data/goals/c7_upgrade.tres
-res://data/goals/c8_atmosphere.tres
 res://data/goals/c8_level.tres
 res://data/goals/c8_residents.tres
 res://data/goals/c8_sell.tres

@@ -13,6 +13,7 @@ hire_cost = 380
 start_level = 1
 special = "fox_fire"
 shift = "night"
+size = 2.0
 wage = 10
 unlock_level = 4
 description = "A stone lantern who lights the counter and keeps the night customers."

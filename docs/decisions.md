@@ -7077,3 +7077,67 @@ not a crown or eaves), worked out once in the object's own space, then turned an
 legs' share on the chest, root, spine or head fell from 6–57% to 0–4%; four keep some (kitsune lady 31%, ferryman 27%,
 nekomata 11%, Iwao 8%): their feet follow only the leg bones, the rest is long robes, hems and hanging sleeves on the
 spine, as it should. Before/after walking renders: docs/screenshots/rerig_walk_0..2.png (local).
+
+## D578 — Walking as the hero, third person (14 Dec 2026)
+The owner: "the player can become a character in third person and walk on the map". Changes the GDD's "no walking
+avatar" (CLAUDE.md updated); still no customization. Chosen: a new fixed hero (the grandchild who took on grandmother's
+farm: docs/cast.md p00_hero, its Tripo prompt), a Walk button (Toolkit, and V) switching from the usual overhead camera,
+walking and exploring first (interactions later), WASD and the mouse. WalkMode (src/features/walk/walk_mode.gd): the hero
+appears where the camera looks; a camera follows behind; WASD walks relative to the view, Shift runs, the right mouse
+button turns the view, the wheel zooms; V or Esc back to the usual view (the view comes back over the hero); the hero
+walks on the ground, bridges and piers (walk_height), never into deep water or through a building or a stall (their
+ground outlines, Footprint.object_rect), sliding along walls; switching places or opening build mode ends it.
+data/player/hero.tres: Ren's model as a stand-in until the hero's own is made. Probe tools/smoke/walk_probe.gd.
+Not yet: the camera kept clear of things between it and the hero; interactions while walking.
+
+## D579 — The hero is Hana; E uses what is in front; the camera keeps clear (14 Dec 2026)
+The owner: "use a character we have, don't make a new one". The walking hero is Hana (c01_hana, the cast standard);
+her own character (a customer or a resident) is hidden while you walk as her (never two of her); docs/cast.md's p00
+prompt replaced by that note; data/player/hero.tres removed. E uses what is 1.6 m in front of her as a click there
+would (a stall opened its window in the probe). The camera comes in front of the nearest building or piece between it
+and her (the game's mesh ray test on what stands near, ten times a second). Probe tools/smoke/walk_probe.gd.
+
+## D580 — Walking never starts in the water, and she can always walk out (14 Dec 2026)
+The owner (Hana waist-deep in the lake): "I'm under water and can't walk out". Walking started where the camera
+looked (the lake), and a step was allowed only onto ground she may stand on, so from too deep every step was refused.
+WalkMode: she appears on the nearest dry ground to where the camera looks (rings outward); in water too deep, any step
+that takes her shallower is allowed (never into a building); wading at most 12 cm (was 25: knee-deep at the game's
+scale). Probe tools/smoke/walk_water_probe.gd: the camera over 1 m of water, she started on the shore; from deep water a
+step toward the shore is allowed, one further out refused.
+
+## D581 — Build mode: a left drag pans the view again (14 Dec 2026)
+The owner: "in build mode I can't use left click to move the screen". The market builder took every left press (a press
+chose), so the camera never saw a drag; on the farm, a chosen tree counted any press on bare ground as a press on it.
+Now, with nothing in hand, the market builder leaves the press to the camera and chooses only on a click (press and
+release within 6 px); a tree is pressed only within 1.5 m of its trunk. Probe tools/smoke/build_pan_probe.gd: a drag
+panned 5.7 m in the market's build mode (was 0), 5.2 m on the farm, 5.2 m with a tree chosen (was 0.3).
+
+## D582 — Free placement only on land you have bought (14 Dec 2026)
+The owner: "the player can put objects anywhere they want, on condition they have bought that land". D570's free
+placement now asks that a piece's middle stands on land the player owns: in the market an owned plot (MarketGrid.check,
+outside_land, "Not your land yet"); on the farm the base land or a bought meadow (FarmLandRules.on_farm_land: build
+mode's preview, and the rules for a farm building, planting and moving a tree). Over the open water a bridge, a boat and
+a floating decoration still need no land (the water is no one's; D509). Tests in test_free_placement.gd.
+
+## D583 — Chapter tasks, the level-up card, the bamboo grove (14 Dec 2026)
+The owner: (1) "remove this type of task" (Raise the town's atmosphere): c5_atmosphere and c8_atmosphere removed;
+(2) "Upgrade 5 times" becomes "Upgrade the vegetable stall to its top level" (c7_upgrade, kind stall_level, counted from
+the game's state: GameState.top_level_of); (3) "when a level unlocks hiring a seller or a farm helper, tell them to hire
+one; the special unlock first, the items after": the level-up card shows the staff first with "Hire one now" (opens the
+staff window, the sellers' tab for a seller), then the items; (4) "the bamboo grove can also give bamboo": TreeData
+also/also_count; the grove gives 4 shoots and 2 bamboo each picking (rules, pops, info). Probe tools/smoke/d583_probe.gd.
+
+## D584 — Hired staff: Farm / Market tabs, All / By day / By night (14 Dec 2026)
+The owner: "in the staff window's Hired section, tabs on top for farm and market, each with day, night and all". Hired
+shows the farm's helpers or the market's sellers (the Farm / Market buttons), filtered All, By day or By night.
+
+## D585 — The night's sellers at their own size; the small ones 2x (14 Dec 2026)
+The owner: "reduce every night seller to its original size; only the ones too small get x2". The night's 2.5x is no
+longer theirs: Chōchin 1x (0.7 m); Kyūsu (0.45 m), the rice tub (0.5 m) and the lantern (0.55 m) would stand smaller
+than it, so 2x (StaffData.size, tools/data/staff_data.py). The night's farm helpers keep 2.5x.
+
+## D586 — The story's ending plays once; the level-up card fits the screen (14 Dec 2026)
+The owner: "why does it keep showing on Continue?" (Kuroda's last lines). After the last chapter's ending the game marks
+the story over (-1 in story_seen), but the check that plays a chapter's ending never looked at it, so every load played
+it again. Now it does, and with the story over the empty chapter card is hidden. "The level card overflows the screen":
+its staff and items scroll in a box that leaves the title and Got it on screen (checked at 1024x576).

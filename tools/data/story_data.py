@@ -61,7 +61,6 @@ CHAPTERS = [
     ], [
         ("c5_lanterns", "Place 3 lanterns", "place_lantern", 3, 60, 3, 12, False),
         ("c5_night", "Sell 3 goods to spirits at night", "sell_night", 3, 0, 10, 15, False),
-        ("c5_atmosphere", "Raise the town's atmosphere to 220", "atmosphere", 220, 120, 5, 20, True),
     ], ["x06_ferryman|(The lantern ferryman bows without a word. The spirits have come home.)"]),
     ("The merchant boat", [
         "x03_kinzo|Kinzo, trader of the seven ports! Word is this market is waking up.",
@@ -77,7 +76,8 @@ CHAPTERS = [
     ], [
         ("c7_attractions", "Build 3 attractions in all", "build_attraction", 3, 200, 8, 25, False),
         ("c7_residents", "Have 8 residents", "residents", 8, 200, 8, 25, True),
-        ("c7_upgrade", "Upgrade 5 times", "upgrade", 5, 200, 8, 25, False),
+        # D583 (the owner): one stall raised all the way, not five upgrades of anything; the atmosphere goals removed
+        ("c7_upgrade", "Upgrade the vegetable stall to its top level", "stall_level", 4, 200, 8, 25, True),
     ], ["c13_akane|Did you hear? The temple bell rang by itself last night. The spirits are pleased."]),
     ("The Great Lantern Festival", [
         "x04_matsuri|Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!",
@@ -85,7 +85,6 @@ CHAPTERS = [
     ], [
         ("c8_level", "Reach town level 8", "level", 8, 500, 20, 0, True),
         ("c8_residents", "Have 16 residents", "residents", 16, 500, 20, 40, True),
-        ("c8_atmosphere", "Raise the town's atmosphere to 450", "atmosphere", 450, 500, 20, 40, True),
         ("c8_sell", "Sell 300 goods", "sell", 300, 800, 30, 60, False),
     ], [
         "x01_kuroda|The Great Lantern burns over the lake again. Thank you. This is your town now.",

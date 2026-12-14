@@ -17,3 +17,6 @@ extends Resource
 ## care it may need after a harvest before it bears again (water, worms, prune, clear_shoots).
 @export var kind: String = "fruit_tree"
 @export var care: StringName = &"worms"
+## D583 (the owner: "the bamboo grove can also give bamboo"): a second thing each picking gives, and how many.
+@export var also: StringName = &""
+@export var also_count: int = 0

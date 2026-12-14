@@ -621,6 +621,9 @@ msgstr "Разрешить ускорять за монеты"
 msgid "Already at its highest level."
 msgstr "Уже максимальный уровень."
 
+msgid "Also gives"
+msgstr "Также даёт"
+
 msgid "Amabie"
 msgstr "Амабиэ"
 
@@ -2118,6 +2121,9 @@ msgstr "Тонкая отделка"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
 
+msgid "Finish building first"
+msgstr "Сначала закончите стройку"
+
 msgid "Firefly"
 msgstr "Светлячок"
 
@@ -2756,6 +2762,9 @@ msgstr "Нанять за"
 
 msgid "Hire for here"
 msgstr "Нанять сюда"
+
+msgid "Hire one now"
+msgstr "Нанять сейчас"
 
 msgid "Hire staff"
 msgstr "Нанять работников"
@@ -3786,9 +3795,6 @@ msgstr "Новые жители"
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "Новые работники для найма (Меню → Персонал):"
-
 msgid "New tasks every day."
 msgstr "Новые задания каждый день."
 
@@ -3797,6 +3803,9 @@ msgstr "Новый титул: %s"
 
 msgid "New to try:"
 msgstr "Новое:"
+
+msgid "New: you can hire staff!"
+msgstr "Новое: можно нанимать работников!"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Здесь собираются новости с фермы и рынка.\nВыберите нужные виды в настройках или включите «Не беспокоить»."
@@ -3855,8 +3864,8 @@ msgstr "Больше здесь не работает."
 msgid "No more room on that"
 msgstr "Там больше нет места"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "Пока никого не наняли: выберите в «Продавцы» или «Помощники фермы»."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "Здесь пока никого: выберите в разделе «Продавцы» или «Помощники на ферме»."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
@@ -4607,12 +4616,6 @@ msgstr "Бочка для дождя"
 
 msgid "Rainy nights more often"
 msgstr "Чаще в дождливые ночи"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "Поднимите атмосферу города до 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "Поднимите атмосферу города до 450"
 
 msgid "Raise:"
 msgstr "Разводить:"
@@ -6261,11 +6264,11 @@ msgstr "До"
 msgid "Upgrade"
 msgstr "Улучшить"
 
-msgid "Upgrade 5 times"
-msgstr "Улучшите 5 раз"
-
 msgid "Upgrade it fully first"
 msgstr "Сначала улучшите до конца"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "Улучшить овощной прилавок до максимума"
 
 msgid "Upgrade to level %d"
 msgstr "Улучшить до уровня %d"
@@ -6324,11 +6327,17 @@ msgstr "Подождите, пока первый покупатель подо�
 msgid "Waking the farm…"
 msgstr "Будим ферму…"
 
+msgid "Walk (V)"
+msgstr "Гулять (V)"
+
 msgid "Walked away from a line"
 msgstr "Ушли из очереди"
 
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"
+
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Прогулка: WASD — идти · Shift — бежать · E — использовать · правая кнопка — поворот вида · колесо — приближение · V или Esc — выйти"
 
 msgid "Walls"
 msgstr "Стены"

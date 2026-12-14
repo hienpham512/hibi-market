@@ -15,3 +15,5 @@ fruit_count = 4
 model = "res://assets/models/world/nature_bamboo_a.glb"
 kind = "bamboo"
 care = &"clear_shoots"
+also = &"bamboo"
+also_count = 2

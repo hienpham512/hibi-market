@@ -621,6 +621,9 @@ msgstr "Autoriser à accélérer avec des pièces"
 msgid "Already at its highest level."
 msgstr "Déjà au niveau maximum."
 
+msgid "Also gives"
+msgstr "Donne aussi"
+
 msgid "Amabie"
 msgstr "Amabie"
 
@@ -2118,6 +2121,9 @@ msgstr "Finition soignée"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "De bons produits, de bonnes gens. Je reviendrai chaque semaine !"
 
+msgid "Finish building first"
+msgstr "Terminez d'abord la construction"
+
 msgid "Firefly"
 msgstr "Luciole"
 
@@ -2756,6 +2762,9 @@ msgstr "Embaucher pour"
 
 msgid "Hire for here"
 msgstr "Engager ici"
+
+msgid "Hire one now"
+msgstr "En embaucher un"
 
 msgid "Hire staff"
 msgstr "Embaucher"
@@ -3786,9 +3795,6 @@ msgstr "Nouveaux habitants"
 msgid "New residents move in by themselves when there is room."
 msgstr "De nouveaux habitants s'installent seuls quand il y a de la place."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "Nouveau personnel à embaucher (Menu → Personnel) :"
-
 msgid "New tasks every day."
 msgstr "De nouvelles tâches chaque jour."
 
@@ -3797,6 +3803,9 @@ msgstr "Nouveau titre : %s"
 
 msgid "New to try:"
 msgstr "À essayer :"
+
+msgid "New: you can hire staff!"
+msgstr "Nouveau : vous pouvez embaucher !"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Les nouvelles de la ferme et du marché s'affichent ici.\nChoisissez les types voulus dans les réglages, ou activez Ne pas déranger."
@@ -3855,8 +3864,8 @@ msgstr "Ne travaille plus ici."
 msgid "No more room on that"
 msgstr "Plus de place là-dessus"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "Personne n'est encore engagé : choisissez dans Vendeurs ou Aides de ferme."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "Personne d'embauché ici : choisissez dans Vendeurs ou Aides de ferme."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Aucune commande pour l'instant : le bateau en apportera bientôt."
@@ -4607,12 +4616,6 @@ msgstr "Récupérateur d'eau"
 
 msgid "Rainy nights more often"
 msgstr "Plus souvent les nuits de pluie"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "Porter l'ambiance de la ville à 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "Porter l'ambiance de la ville à 450"
 
 msgid "Raise:"
 msgstr "Élever :"
@@ -6261,11 +6264,11 @@ msgstr "Jusqu'à"
 msgid "Upgrade"
 msgstr "Améliorer"
 
-msgid "Upgrade 5 times"
-msgstr "Améliorer 5 fois"
-
 msgid "Upgrade it fully first"
 msgstr "Améliorez-le d'abord à fond"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "Amener l'étal de légumes au niveau maximum"
 
 msgid "Upgrade to level %d"
 msgstr "Améliorer au niveau %d"
@@ -6324,11 +6327,17 @@ msgstr "Attendez que le premier client arrive au comptoir."
 msgid "Waking the farm…"
 msgstr "Réveil de la ferme…"
 
+msgid "Walk (V)"
+msgstr "Marcher (V)"
+
 msgid "Walked away from a line"
 msgstr "Partis de la file"
 
 msgid "Walked away from a line: %d"
 msgstr "Partis d'une file : %d"
+
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Marche : WASD pour marcher · Maj pour courir · E pour utiliser · clic droit pour tourner la vue · molette pour zoomer · V ou Échap pour arrêter"
 
 msgid "Walls"
 msgstr "Murs"

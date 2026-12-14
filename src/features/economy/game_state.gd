@@ -391,6 +391,8 @@ func goal_have(g: GoalData) -> int:
 				return residents.size()
 			"atmosphere":
 				return atmosphere
+			"stall_level":  # (D583: the vegetable stall's level, the highest of them)
+				return top_level_of(&"vegetable_store", &"vegetable_stall")
 	var have: int = int(goal_progress.get(String(g.id), 0))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind
@@ -405,6 +407,21 @@ func goal_have(g: GoalData) -> int:
 
 ## Polish-02 #9: how many of a kind stand now: a farm building (chicken_coop, cow_barn…), a town building type
 ## (sweets_store…), or a family of them (shop, home, attraction).
+## D583: the highest level of a kind of shop in the market (by its town type or its piece id); 0 if none stands.
+func top_level_of(town_type: StringName, piece_id: StringName) -> int:
+	var slots: Array[String] = []
+	for slot: Variant in lots:
+		if String(lots[slot]) == String(town_type):
+			slots.append(String(slot))
+	for p: Variant in market_pieces:
+		if String((p as Dictionary).get("id", "")) == String(piece_id) and not bool((p as Dictionary).get("bp", false)):
+			slots.append(String((p as Dictionary).get("uid", "")))
+	var top: int = 0
+	for slot: String in slots:
+		top = maxi(top, int(building_levels.get("market:" + slot, 1)))
+	return top
+
+
 func built_now(what: String) -> int:
 	if farm_built.has(what):
 		return 1

@@ -60,6 +60,11 @@ func _ready() -> void:
 	hud.today_pressed.connect(open_today)
 	hud.map_pressed.connect(func() -> void: places.open_world_map())  # (D493: the Map in the bottom bar)
 	hud.photo_pressed.connect(open_photo)
+	walk = WalkMode.new()  # (D578: walking as the hero)
+	walk.name = "WalkMode"
+	walk.play = self
+	add_child(walk)
+	hud.walk_pressed.connect(walk.toggle)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
@@ -101,6 +106,12 @@ func _level_card(lv: int) -> void:
 	if lv >= 2:  # (polish-03 #24: a skill point to spend, in Your town → Skills)
 		card.unlocked.push_front(["star", tr("A skill point: learn a skill in Your town (Skills)")])
 	card.staff = staff_unlocked_at(lv)
+	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
+		var seller: bool = card.staff.any(func(x: Array) -> bool: return x.size() > 3 and int(x[3]) == StaffData.Role.SELLER)
+		Later.after(self, 0.2).connect(func() -> void:
+			open_staff()
+			if seller and _window != null and is_instance_valid(_window):
+				_window.show_tab(1)))
 	_show_overlay(card, card.closed)
 
 
@@ -119,7 +130,7 @@ func staff_unlocked_at(lv: int) -> Array:
 				what = tr("A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s.") % _job_name(d.favourite)
 			_:
 				what = tr("A tsukumogami (a tool spirit): does one job by itself: %s.") % _job_name(d.fixed_job)
-		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what])
+		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what, int(d.role)])
 	return out
 
 
@@ -215,8 +226,14 @@ func _show_goals() -> void:
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
+	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over: no empty chapter card)
+		hud.show_goals([])
+		return
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
-	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter):
+	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
+	# once the story has ended (-1 seen) it never plays again)
+	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter) \
+			and not game.story_seen.has(-1):
 		_finish_chapter()
 
 
@@ -527,7 +544,7 @@ static func goal_icon(g: GoalData) -> String:
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
-		"upgrade": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"upgrade": "star", "stall_level": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
@@ -4637,6 +4654,10 @@ func _build_shot(name: String) -> void:
 
 # --- labels over things ------------------------------------------------------------------------------------------------
 
+## D578: walking as the hero, third person (WalkMode).
+var walk: WalkMode
+
+
 func _process(delta: float) -> void:
 	MarketCharacter.hidden_for_build = build.active or (builder != null and builder.active)  # (D575)
 	_session_light()
@@ -6335,6 +6356,9 @@ func _tree_info(t: TreeData) -> bool:
 	var fruit: ItemData = game.items.get(t.fruit) as ItemData
 	var lines: Array = []
 	lines.append([String(t.fruit), tr("Bears"), "%s ×%d" % [tr(fruit.display_name) if fruit != null else String(t.fruit), t.fruit_count]])
+	var also_item: ItemData = game.items.get(t.also) as ItemData
+	if also_item != null and t.also_count > 0:  # (D583)
+		lines.append([String(t.also), tr("Also gives"), "%s ×%d" % [tr(also_item.display_name), t.also_count]])
 	lines.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(t.first_seconds), _time_words(t.regrow_seconds)]])
 	lines.append(["coin", tr("A sapling"), Money.t("%d銭") % t.sapling_cost])
 	lines.append(["storehouse", tr("You have"), "×%d" % int(game.saplings.get(String(t.id), 0))])
@@ -6949,6 +6973,9 @@ func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
 	_sound(&"pop")
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	if not String(r.data.get("also", "")).is_empty():  # (D583: the bamboo grove's bamboo too)
+		p.float_pop(at + Vector3(0.6, 0.3, 0), String(r.data.also), "+%d" % int(r.data.also_count))
+		_fly_from(p, at, String(r.data.also), "storehouse", int(r.data.also_count))
 	_show_orchard(p)
 
 
@@ -7034,6 +7061,9 @@ func _pick(p: PlaceBase, index: int) -> void:
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 2.2, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	if not String(r.data.get("also", "")).is_empty():  # (D583: the bamboo grove's bamboo too)
+		p.float_pop(at + Vector3(0.6, 0.3, 0), String(r.data.also), "+%d" % int(r.data.also_count))
+		_fly_from(p, at, String(r.data.also), "storehouse", int(r.data.also_count))
 	_show_orchard(p)
 
 
@@ -8201,20 +8231,44 @@ func _hired_of(role: int) -> Array:
 
 ## D470: everyone hired, by kind (sellers, farm helpers, tsukumo), each with their job, wage, Details and Let go.
 func _staff_hired(w: CatalogWindow) -> void:
-	var any: bool = false
-	for role: int in 2:  # (D530: sellers and farm helpers, each by day and by night)
-		for night: bool in [false, true]:
-			var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
-				return (game.staff_type(String(k)).shift == "night") == night)
-			if hired.is_empty():
-				continue
-			any = true
-			w.row(_plain("%s  ·  %s  ·  %d" % [tr(String(STAFF_TABS[role][1])), tr("By night") if night else tr("By day"), hired.size()], 12, Color("ffd59a")))
-			for who: Variant in hired:
-				w.row(_staff_row(String(who)))
-	if not any:
-		w.note(tr("No one is hired yet: choose someone in Sellers or Farm helpers."))
+	# D584 (the owner: "in Hired, tabs on top for farm and market, each with day, night and all"): the farm's helpers
+	# or the market's sellers, then everyone, by day or by night
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override(&"separation", 18)
+	bar.add_child(_seg([["farm", tr("Farm")], ["shop", tr("Market")]], _hired_side, func(i: int) -> void: _hired_side = i))
+	bar.add_child(_seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
+		func(i: int) -> void: _hired_shift = i))
+	w.header(bar)
+	var role: int = StaffData.Role.HELPER if _hired_side == 0 else StaffData.Role.SELLER
+	var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
+		var night: bool = game.staff_type(String(k)).shift == "night"
+		return _hired_shift == 0 or night == (_hired_shift == 2))
+	for who: Variant in hired:
+		w.row(_staff_row(String(who)))
+	if hired.is_empty():
+		w.note(tr("No one hired here yet: choose someone in Sellers or Farm helpers."))
 	w.note(tr("Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."))
+
+
+var _hired_side: int = 0  # (D584: 0 the farm's helpers, 1 the market's sellers)
+var _hired_shift: int = 0  # (D584: 0 all, 1 by day, 2 by night)
+
+
+## D584: a row of buttons, the chosen one lit; `chose(i)` then the window refreshed.
+func _seg(items: Array, chosen: int, chose: Callable) -> HBoxContainer:
+	var seg := HBoxContainer.new()
+	seg.add_theme_constant_override(&"separation", 6)
+	for i: int in items.size():
+		var label: String = String(items[i][1])
+		var b: Button = UiStyle.button(label, 11) if i == chosen else UiStyle.night_button(label, 11)
+		b.icon = Icons.best(String(items[i][0]))
+		b.add_theme_constant_override(&"icon_max_width", 18)
+		var k: int = i
+		b.pressed.connect(func() -> void:
+			chose.call(k)
+			_refresh_window())
+		seg.add_child(b)
+	return seg
 
 
 func _staff_row(who: String) -> Control:
@@ -12396,6 +12450,8 @@ func _item_story(item: ItemData) -> Array:
 					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
 					out.append(["sickle", tr("Fruit per picking"), "×%d" % tree.fruit_count])
+					if tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
+						out.append([String(tree.also), tr("Also gives"), "%s ×%d" % [tr((game.items[tree.also] as ItemData).display_name), tree.also_count]])
 		ItemData.Kind.PRODUCT:
 			# D504 (the owner: "it should tell which workshop makes it, specifically"): where it is made or cooked, from
 			# what, how long

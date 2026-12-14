@@ -13,6 +13,7 @@ hire_cost = 450
 start_level = 1
 special = "cats_eyes"
 shift = "night"
+size = 2.0
 wage = 12
 unlock_level = 4
 description = "A teapot who pours and serves in a blink."

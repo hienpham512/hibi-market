@@ -4,7 +4,7 @@
 HIBI Market is a cozy farm + market management game for PC (Steam), a sister game to Hibi Town.
 It mixes Hay Day (farm → products → orders, player trading) with a Japanese spirit market:
 humans shop by day, spirits (妖怪) by night. The player owns a farm in the hills and a market on the water (river, lake and beach), two places they switch between at any time, seen from a Hay Day-style camera they can zoom, pan and rotate.
-No character customization and no walking avatar.
+No character customization. A fixed hero can walk the map in third person (Walk, V; D578); the overhead camera stays the main view.
 
 - Premium, buy once. No real-money currency, no gacha, no betting, no pay-to-win.
 - Japanese-styled UI; 10 languages: English, Japanese, Simplified Chinese, Korean, French, German, Spanish, Italian, Russian, Vietnamese.

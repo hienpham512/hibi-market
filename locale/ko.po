@@ -621,6 +621,9 @@ msgstr "코인으로 서두르기 허용"
 msgid "Already at its highest level."
 msgstr "이미 최고 레벨이에요."
 
+msgid "Also gives"
+msgstr "함께 나오는 것"
+
 msgid "Amabie"
 msgstr "아마비에"
 
@@ -2118,6 +2121,9 @@ msgstr "섬세한 마무리"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
 
+msgid "Finish building first"
+msgstr "먼저 건설을 마치세요"
+
 msgid "Firefly"
 msgstr "반딧불이"
 
@@ -2756,6 +2762,9 @@ msgstr "고용 비용"
 
 msgid "Hire for here"
 msgstr "여기로 고용"
+
+msgid "Hire one now"
+msgstr "지금 고용하기"
 
 msgid "Hire staff"
 msgstr "직원 고용"
@@ -3786,9 +3795,6 @@ msgstr "새 주민"
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "새로 고용할 수 있는 직원(메뉴 → 직원):"
-
 msgid "New tasks every day."
 msgstr "매일 새 과제가 있어요."
 
@@ -3797,6 +3803,9 @@ msgstr "새 칭호: %s"
 
 msgid "New to try:"
 msgstr "새로 해 볼 것:"
+
+msgid "New: you can hire staff!"
+msgstr "새로 열림: 일꾼을 고용할 수 있어요!"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "농장과 시장 소식이 여기 모여요.\n설정에서 받을 종류를 고르거나 방해 금지를 켤 수 있어요."
@@ -3855,8 +3864,8 @@ msgstr "더 이상 여기서 일하지 않아요."
 msgid "No more room on that"
 msgstr "거기엔 더 놓을 자리가 없어요"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "아직 아무도 고용하지 않았어요: 점원이나 농장 일꾼 중에서 골라요."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "아직 고용한 사람이 없어요: 판매원이나 농장 도우미에서 골라 보세요."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
@@ -4607,12 +4616,6 @@ msgstr "빗물통"
 
 msgid "Rainy nights more often"
 msgstr "비 오는 밤에 더 자주"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "마을 분위기를 220까지"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "마을 분위기를 450까지"
 
 msgid "Raise:"
 msgstr "키울 물고기:"
@@ -6261,11 +6264,11 @@ msgstr "최대"
 msgid "Upgrade"
 msgstr "업그레이드"
 
-msgid "Upgrade 5 times"
-msgstr "5번 업그레이드하기"
-
 msgid "Upgrade it fully first"
 msgstr "먼저 끝까지 업그레이드해요"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "채소 가판대를 최고 레벨까지 올리기"
 
 msgid "Upgrade to level %d"
 msgstr "레벨 %d로 업그레이드"
@@ -6324,11 +6327,17 @@ msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 msgid "Waking the farm…"
 msgstr "농장을 깨우는 중…"
 
+msgid "Walk (V)"
+msgstr "걷기 (V)"
+
 msgid "Walked away from a line"
 msgstr "줄에서 떠난 손님"
 
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"
+
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "걷기: WASD 걷기 · Shift 달리기 · E 사용 · 오른쪽 마우스로 시점 돌리기 · 휠로 확대 · V 또는 Esc로 끝내기"
 
 msgid "Walls"
 msgstr "벽"

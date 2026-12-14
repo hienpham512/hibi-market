@@ -621,6 +621,9 @@ msgstr "允许用金币加速"
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
 
+msgid "Also gives"
+msgstr "还产出"
+
 msgid "Amabie"
 msgstr "阿玛比埃"
 
@@ -2118,6 +2121,9 @@ msgstr "精工细作"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "好货，好人。我每周都会来！"
 
+msgid "Finish building first"
+msgstr "请先完成建造"
+
 msgid "Firefly"
 msgstr "萤火虫"
 
@@ -2756,6 +2762,9 @@ msgstr "雇用费用"
 
 msgid "Hire for here"
 msgstr "雇来这里"
+
+msgid "Hire one now"
+msgstr "现在就雇一个"
 
 msgid "Hire staff"
 msgstr "雇用员工"
@@ -3786,9 +3795,6 @@ msgstr "新居民"
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "可雇用的新员工（菜单 → 员工）："
-
 msgid "New tasks every day."
 msgstr "每天都有新任务。"
 
@@ -3797,6 +3803,9 @@ msgstr "新称号：%s"
 
 msgid "New to try:"
 msgstr "新解锁："
+
+msgid "New: you can hire staff!"
+msgstr "新内容：可以雇人了！"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "农场和集市的消息会汇集在这里。\n可在设置中选择想要的类型，或开启勿扰模式。"
@@ -3855,8 +3864,8 @@ msgstr "已不在这里工作了。"
 msgid "No more room on that"
 msgstr "那里已经放不下了"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "还没雇人：从店员或农场帮手中选一位吧。"
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "这里还没有雇人：在“售货员”或“农场帮手”中挑选。"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
@@ -4607,12 +4616,6 @@ msgstr "雨水桶"
 
 msgid "Rainy nights more often"
 msgstr "雨夜更常来"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "将城镇氛围提升到 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "将城镇氛围提升到 450"
 
 msgid "Raise:"
 msgstr "养殖："
@@ -6261,11 +6264,11 @@ msgstr "最多"
 msgid "Upgrade"
 msgstr "升级"
 
-msgid "Upgrade 5 times"
-msgstr "升级 5 次"
-
 msgid "Upgrade it fully first"
 msgstr "先完全升级"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "把蔬菜摊升到最高级"
 
 msgid "Upgrade to level %d"
 msgstr "升级到等级 %d"
@@ -6324,11 +6327,17 @@ msgstr "等第一位顾客走到柜台。"
 msgid "Waking the farm…"
 msgstr "正在唤醒农场…"
 
+msgid "Walk (V)"
+msgstr "行走 (V)"
+
 msgid "Walked away from a line"
 msgstr "离开队伍的人"
 
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"
+
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "行走：WASD 走动 · Shift 奔跑 · E 使用 · 右键拖动转视角 · 滚轮缩放 · V 或 Esc 结束"
 
 msgid "Walls"
 msgstr "墙"

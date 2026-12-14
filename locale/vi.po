@@ -621,6 +621,9 @@ msgstr "Cho phép tăng tốc bằng xu"
 msgid "Already at its highest level."
 msgstr "Đã ở cấp cao nhất."
 
+msgid "Also gives"
+msgstr "Cũng cho"
+
 msgid "Amabie"
 msgstr "Amabie"
 
@@ -2118,6 +2121,9 @@ msgstr "Hoàn thiện tinh xảo"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
 
+msgid "Finish building first"
+msgstr "Hãy xây xong trước"
+
 msgid "Firefly"
 msgstr "Đom đóm"
 
@@ -2756,6 +2762,9 @@ msgstr "Thuê với giá"
 
 msgid "Hire for here"
 msgstr "Thuê cho chỗ này"
+
+msgid "Hire one now"
+msgstr "Thuê ngay"
 
 msgid "Hire staff"
 msgstr "Thuê nhân viên"
@@ -3786,9 +3795,6 @@ msgstr "Cư dân mới"
 msgid "New residents move in by themselves when there is room."
 msgstr "Cư dân mới tự dọn đến khi còn chỗ."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "Nhân viên mới có thể thuê (Menu → Nhân viên):"
-
 msgid "New tasks every day."
 msgstr "Ngày nào cũng có việc mới."
 
@@ -3797,6 +3803,9 @@ msgstr "Danh hiệu mới: %s"
 
 msgid "New to try:"
 msgstr "Mới mở khóa:"
+
+msgid "New: you can hire staff!"
+msgstr "Mới: bạn có thể thuê người!"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Tin tức từ nông trại và khu chợ được gom ở đây.\nChọn loại bạn muốn trong phần cài đặt, hoặc bật Không làm phiền."
@@ -3855,8 +3864,8 @@ msgstr "Không còn làm việc ở đây."
 msgid "No more room on that"
 msgstr "Chỗ đó hết chỗ rồi"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "Chưa thuê ai: hãy chọn trong Người bán hoặc Người giúp nông trại."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "Chưa thuê ai ở đây: chọn trong Người bán hoặc Người giúp trang trại."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
@@ -4607,12 +4616,6 @@ msgstr "Thùng nước mưa"
 
 msgid "Rainy nights more often"
 msgstr "Hay đến hơn vào đêm mưa"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "Nâng không khí thị trấn lên 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "Nâng không khí thị trấn lên 450"
 
 msgid "Raise:"
 msgstr "Nuôi:"
@@ -6261,11 +6264,11 @@ msgstr "Tối đa"
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
-msgid "Upgrade 5 times"
-msgstr "Nâng cấp 5 lần"
-
 msgid "Upgrade it fully first"
 msgstr "Nâng cấp tối đa trước"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "Nâng sạp rau lên cấp cao nhất"
 
 msgid "Upgrade to level %d"
 msgstr "Nâng lên cấp %d"
@@ -6324,11 +6327,17 @@ msgstr "Chờ khách đầu tiên tới quầy."
 msgid "Waking the farm…"
 msgstr "Đang đánh thức nông trại…"
 
+msgid "Walk (V)"
+msgstr "Đi bộ (V)"
+
 msgid "Walked away from a line"
 msgstr "Bỏ hàng đi về"
 
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"
+
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Đi bộ: WASD để đi · Shift để chạy · E để dùng · chuột phải xoay góc nhìn · con lăn phóng to · V hoặc Esc để dừng"
 
 msgid "Walls"
 msgstr "Tường"
