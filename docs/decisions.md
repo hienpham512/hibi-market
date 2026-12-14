@@ -6961,3 +6961,9 @@ parts freed meanwhile. Later.after(owner, seconds) (src/core/utils/later.gd): a 
 with it, so it never fires into nothing; every create_timer lambda uses it (GamePlay itself, or the character or bowl
 it touches). Places listens to size_changed with a method (dropped when it is freed). _build_decks_in stops when its
 place has left the tree and skips a freed part. Checked: a test play and the dev account's build and reload, clean.
+
+## D562 — The staff's rounds stop when the game is reloaded (14 Dec 2026)
+The owner's log: "_staff_work: Parameter data.tree is null … process_frame on a null instance". The staff's and
+helpers' rounds wait a frame between turns; after a reload (to the title, New game, the dev account) the old GamePlay
+resumed outside the tree. _staff_work and _helper_turn check is_inside_tree() before and after each wait (and the farm
+still being there) and stop. Checked: tests, a test play and the dev account's reload, clean.

@@ -7286,7 +7286,11 @@ func _staff_work() -> void:
 		if job == "take_orders":
 			_take_orders_work(String(who))  # (D433: on their own: walking to a customer takes its time)
 			continue
+		if not is_inside_tree():
+			return  # (D562: the game reloaded while this round ran: it stops here)
 		await get_tree().process_frame  # (D458: each one's turn in a frame of its own: the round was a 12-29 ms frame)
+		if not is_inside_tree():
+			return
 		if not game.staff.has(who):
 			continue
 		for t: int in times:
@@ -7399,9 +7403,15 @@ func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
 	_helper_busy[who] = true
 	_helper_stagger += 1  # (D456: each helper's turn in a frame of its own, not all of them in one: a hitch every round)
 	for f: int in _helper_stagger:
+		if not is_inside_tree():
+			return  # (D562: the game reloaded meanwhile)
 		await get_tree().process_frame
 	for t: int in times:
+		if not is_inside_tree() or not is_instance_valid(farm):
+			return
 		await _helper_work(who, job, farm)
+	if not is_inside_tree() or not is_instance_valid(farm):
+		return
 	if farm.life != null:
 		farm.life.release(who)
 	_claims.erase(who)
