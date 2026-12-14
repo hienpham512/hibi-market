@@ -6678,6 +6678,9 @@ msgstr "市集大门上的称号：%s"
 msgid "Your town"
 msgstr "你的小镇"
 
+msgid "Your town is full: %d citizens at most. This home brings no one new."
+msgstr "小镇已满：最多%d位居民。这座房子不会带来新居民。"
+
 msgid "Your town: citizens, progress, market and farm"
 msgstr "你的小镇：居民、进度、集市和农场"
 

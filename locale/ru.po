@@ -6678,6 +6678,9 @@ msgstr "Ваш титул на воротах рынка: %s"
 msgid "Your town"
 msgstr "Ваш город"
 
+msgid "Your town is full: %d citizens at most. This home brings no one new."
+msgstr "Город заполнен: не больше %d жителей. В этот дом никто новый не въедет."
+
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Ваш город: жители, прогресс, рынок и ферма"
 

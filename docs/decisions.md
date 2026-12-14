@@ -7180,3 +7180,13 @@ and out; the thing rides on the right hand (BoneAttachment3D), kept upright and 
 MarketCharacter.hold_item(container, thing, …) moves it there when the character has an arm and a hand (else it stays
 by the body as before); the hand lets go when the container goes. Used for a bought or brought umbrella, a carried
 good, and the dish or drink while eating. Probe tools/smoke/hold_probe.gd (all three held: Hana, Genzo, Akane).
+
+## D592 — The crowd comes from the town's buildings, at most 48; citizens at most 24 (14 Dec 2026)
+The owner: "the customers in town depend on the stalls, stores, restaurants and attractions, each bringing some by its
+kind (a home's 2 citizens, 2 customers; a level 1 vegetable stall 3, a level more +1); at most 48 at once; done buying
+or eating they go, and others come; citizens at most 24, and building more homes tells the player the citizens are
+full". MarketVisitors.max_visitors: each citizen 1, a stall 3, a store 4, a restaurant 4 (+1 a level above the first),
+each attraction 2 (CUSTOMERS_BY), at most MAX_IN_TOWN 48; a town under half of it fills twice as fast.
+GameState.housing() is at most MAX_CITIZENS 24 (housing_built() the homes' own room); a home placed past it: "Your town
+is full: 24 citizens at most. This home brings no one new." Probe tools/smoke/crowd_probe.gd: the owner's town draws
+113, held at 48; 19 citizens of 19.

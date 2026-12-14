@@ -1565,6 +1565,10 @@ func _try_place(from_click: bool) -> void:
 			_cart_uids.append(String(r.data.uid))
 		if not (r.data.get("path", []) as Array).is_empty():
 			play.hud.toast(tr("A path to the road was laid for it"))
+		var town_t: TownBuildingData = game.town_types.get(selected.town) as TownBuildingData if selected.town != &"" else null
+		if town_t != null and town_t.kind == TownBuildingData.Kind.HOME and game.housing_built() > GameState.MAX_CITIZENS:
+			# (D592, the owner: "when more homes are built, tell the player if the citizens are full")
+			play.hud.toast(tr("Your town is full: %d citizens at most. This home brings no one new.") % GameState.MAX_CITIZENS)
 		_record({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": not own, "q": q,
 			"replaced": r.data.get("replaced", {}), "cart": not own})
 		_after_change()

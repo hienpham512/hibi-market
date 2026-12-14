@@ -6678,6 +6678,9 @@ msgstr "Danh hiệu trên cổng chợ: %s"
 msgid "Your town"
 msgstr "Thị trấn của bạn"
 
+msgid "Your town is full: %d citizens at most. This home brings no one new."
+msgstr "Thị trấn đã đầy: tối đa %d cư dân. Ngôi nhà này không có thêm ai."
+
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Thị trấn của bạn: cư dân, tiến độ, chợ và nông trại"
 

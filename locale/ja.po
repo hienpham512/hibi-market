@@ -6678,6 +6678,9 @@ msgstr "市の門の称号：%s"
 msgid "Your town"
 msgstr "あなたの町"
 
+msgid "Your town is full: %d citizens at most. This home brings no one new."
+msgstr "町はいっぱいです：住人は最大%d人。この家に新しい人は来ません。"
+
 msgid "Your town: citizens, progress, market and farm"
 msgstr "あなたの町：住人、進み具合、市場、農園"
 

@@ -354,7 +354,16 @@ func family_of(store: String) -> String:
 
 
 ## How many people the town's homes can house.
+## D592 (the owner: "citizens at most 24"): homes beyond that bring no one more.
+const MAX_CITIZENS: int = 24
+
+
 func housing() -> int:
+	return mini(housing_built(), MAX_CITIZENS)
+
+
+## The room every home standing gives, before the town's limit (D592: the builder tells when it is past it).
+func housing_built() -> int:
 	var total: int = 0
 	for slot_id: Variant in lots:
 		var t: TownBuildingData = lot_type(StringName(slot_id))

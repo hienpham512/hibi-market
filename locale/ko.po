@@ -6678,6 +6678,9 @@ msgstr "시장 문의 칭호: %s"
 msgid "Your town"
 msgstr "당신의 마을"
 
+msgid "Your town is full: %d citizens at most. This home brings no one new."
+msgstr "마을이 가득 찼어요: 주민은 최대 %d명이에요. 이 집에는 새로 오는 사람이 없어요."
+
 msgid "Your town: citizens, progress, market and farm"
 msgstr "나의 마을: 주민, 진행, 시장, 농장"
 

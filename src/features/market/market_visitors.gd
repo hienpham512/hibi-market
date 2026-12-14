@@ -76,6 +76,8 @@ func _process(delta: float) -> void:
 		_next_in = 1.0
 	elif _next_in <= 0.0:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) * 3.0 / (1.0 + pull() / 6.0) / _crowd()  # (v5: a bigger town draws more, more often)
+		if walking.size() * 2 < max_visitors():
+			_next_in *= 0.5  # (D592: a town far under what it draws fills again sooner)
 		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null and not market.busy_ids.has(profile.character.id):  # (not one already at work: D293)
@@ -116,11 +118,41 @@ func send_home() -> void:
 ## v5 (D219, the owner: "the more homes, stalls and decorations, the more customers come"): the town's pull is its
 ## places to buy (stalls, stores, restaurants), its residents and its atmosphere; the crowd and how often people come
 ## grow with it.
+## D592 (the owner: "the customers in town depend on the stalls, stores, restaurants and attractions, each bringing
+## some by its kind: a home's 2 citizens, 2 customers; a level 1 vegetable stall 3, each level +1; at most 48 at once;
+## when one is done buying or eating they go, and another comes"): each place to buy brings CUSTOMERS_BY[kind] and
+## one more a level above the first, each attraction its share, each citizen one; never more than MAX_IN_TOWN.
+const MAX_IN_TOWN: int = 48
+const CUSTOMERS_BY: Dictionary = {"stall": 3, "store": 4, "restaurant": 4, "attraction": 2}
+const CUSTOMERS_A_LEVEL: int = 1
+static var _kind_of_town: Dictionary = {}  # town type id -> "stall" | "store" | "restaurant"
+
+
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	var fair: int = 3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0
-	return clampi(2 + roundi(pull()) + fair, 2, 30)
+	return clampi(customers_drawn(), 2, MAX_IN_TOWN)
+
+
+## How many customers the town draws now (before the limit): its places, attractions and citizens.
+func customers_drawn() -> int:
+	var game: GameState = market.game
+	if _kind_of_town.is_empty():
+		for d: BuildPieceData in MarketGrid.all_pieces():
+			if d.town != &"":
+				match int(d.category):
+					BuildPieceData.Category.STALL: _kind_of_town[d.town] = "stall"
+					BuildPieceData.Category.STORE: _kind_of_town[d.town] = "store"
+					BuildPieceData.Category.RESTAURANT: _kind_of_town[d.town] = "restaurant"
+	var n: int = game.residents.size()
+	for slot: BuildingSlot in market.layout.buildings:
+		var t: TownBuildingData = game.lot_type(slot.id)
+		if t == null or t.kind != TownBuildingData.Kind.SHOP:
+			continue
+		var kind: String = String(_kind_of_town.get(t.id, "restaurant" if MarketRules.RESTAURANTS.has(String(t.id)) else "stall"))
+		n += int(CUSTOMERS_BY[kind]) + CUSTOMERS_A_LEVEL * maxi(0, game.building_level(&"market", slot.id, 1) - 1)
+	n += int(CUSTOMERS_BY["attraction"]) * game.built_now("attraction")
+	return n
 
 
 ## The town's pull: each place to buy 1.5, each resident 1, each 15 atmosphere 1.

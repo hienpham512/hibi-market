@@ -6678,6 +6678,9 @@ msgstr "Votre titre sur la porte du marché : %s"
 msgid "Your town"
 msgstr "Votre ville"
 
+msgid "Your town is full: %d citizens at most. This home brings no one new."
+msgstr "Votre ville est pleine : %d habitants au plus. Cette maison n'amène personne de plus."
+
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Votre ville : habitants, progression, marché et ferme"
 
