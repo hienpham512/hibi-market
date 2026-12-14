@@ -7837,3 +7837,10 @@ compact smooth body (narrow rump, broad flat head, a rounded snout, cream undern
 line under it painted on the skin (a new "frog" pattern), big green-lidded eyes high on the head showing the gold iris
 and black horizontal pupil on their outer side, hind legs folded tight (thigh, shin, foot, five toes with pads), short
 bent front legs.
+
+## D681 — Hiro is ヒロ in Japanese; day-order sales sized to the town (14 Dec 2026)
+The owner left both to me. Hiro's Japanese name is ヒロ everywhere (his line already says ヒロです; a young helper's name in
+katakana; the voice script regenerated). The orders of the day: selling at one kind of place asks (20 + 4 a level) for
+each place of that kind the town has (a street of five vegetable stalls: five times one stall's); selling anything asks
+(40 + 6 a level) for each two places the town has. So the targets grow with the town, as the owner's "sell 1000
+vegetables" example implied, without asking a small town for the impossible. All 445 tests pass.

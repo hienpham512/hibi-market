@@ -134,8 +134,14 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 			add.call("sell_item", "sold_item_" + id, id, clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4), 2)
 	for k: Variant in life:
 		if String(k).begins_with("sold_in_") and int(life[k]) > 20:
-			add.call("sell_family", String(k), String(k).trim_prefix("sold_in_"), 30 + lv * 6 + rng.randi_range(0, 20))
-	add.call("sell_any", "sell", "", 60 + lv * 12 + rng.randi_range(0, 30), 1)
+			# (D681: sized to how many places of that kind the town has: a street of vegetable stalls sells far more)
+			var fam: String = String(k).trim_prefix("sold_in_")
+			var places: int = 0
+			for slot: Variant in game.lots:
+				if game.family_of(String(slot)) == fam:
+					places += 1
+			add.call("sell_family", String(k), fam, (20 + lv * 4) * maxi(1, places) + rng.randi_range(0, 15))
+	add.call("sell_any", "sell", "", (40 + lv * 6) * maxi(1, game.lots.size() / 2) + rng.randi_range(0, 30), 1)  # (D681: by the town's size)
 	add.call("earn", "sales_coins", "", (1200 + lv * 260) / 100 * 100)
 	# making, growing
 	var made: Array = []

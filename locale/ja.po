@@ -3151,7 +3151,7 @@ msgid "Hiring"
 msgstr "雇い入れ"
 
 msgid "Hiro"
-msgstr "浩"
+msgstr "ヒロ"
 
 msgid "Holds"
 msgstr "置ける物"

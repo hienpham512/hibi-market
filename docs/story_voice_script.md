@@ -24,7 +24,7 @@ Lines in parentheses are a narrator's description (no voice needed, or a soft na
    *Start here. Grow something. A town lives on what its fields give.*  
    file: `ch01_intro_03`
 
-4. **浩** (Hiro)  
+4. **ヒロ** (Hiro)  
    ヒロです！畑の手伝いをしています。畑をクリックして植えて、実ったらまた来てね。  
    *I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready.*  
    file: `ch01_intro_04`
@@ -186,7 +186,7 @@ Lines in parentheses are a narrator's description (no voice needed, or a soft na
    *Animals give every day, and more plots mean more crops. Hands to help would not hurt either.*  
    file: `ch08_intro_02`
 
-3. **浩** (Hiro)  
+3. **ヒロ** (Hiro)  
    ひとりじゃ全部耕せないよ！昼の手伝いを何人か雇って。  
    *I can't till all of it alone! Hire a few of us for the day.*  
    file: `ch08_intro_03`
