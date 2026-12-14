@@ -621,6 +621,9 @@ msgstr "코인으로 서두르기 허용"
 msgid "Already at its highest level."
 msgstr "이미 최고 레벨이에요."
 
+msgid "Also gives"
+msgstr "함께 나오는 것"
+
 msgid "Amabie"
 msgstr "아마비에"
 
@@ -2760,6 +2763,9 @@ msgstr "고용 비용"
 msgid "Hire for here"
 msgstr "여기로 고용"
 
+msgid "Hire one now"
+msgstr "지금 고용하기"
+
 msgid "Hire staff"
 msgstr "직원 고용"
 
@@ -3789,9 +3795,6 @@ msgstr "새 주민"
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "새로 고용할 수 있는 직원(메뉴 → 직원):"
-
 msgid "New tasks every day."
 msgstr "매일 새 과제가 있어요."
 
@@ -3800,6 +3803,9 @@ msgstr "새 칭호: %s"
 
 msgid "New to try:"
 msgstr "새로 해 볼 것:"
+
+msgid "New: you can hire staff!"
+msgstr "새로 열림: 일꾼을 고용할 수 있어요!"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "농장과 시장 소식이 여기 모여요.\n설정에서 받을 종류를 고르거나 방해 금지를 켤 수 있어요."
@@ -4610,12 +4616,6 @@ msgstr "빗물통"
 
 msgid "Rainy nights more often"
 msgstr "비 오는 밤에 더 자주"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "마을 분위기를 220까지"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "마을 분위기를 450까지"
 
 msgid "Raise:"
 msgstr "키울 물고기:"
@@ -6264,11 +6264,11 @@ msgstr "최대"
 msgid "Upgrade"
 msgstr "업그레이드"
 
-msgid "Upgrade 5 times"
-msgstr "5번 업그레이드하기"
-
 msgid "Upgrade it fully first"
 msgstr "먼저 끝까지 업그레이드해요"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "채소 가판대를 최고 레벨까지 올리기"
 
 msgid "Upgrade to level %d"
 msgstr "레벨 %d로 업그레이드"

@@ -621,6 +621,9 @@ msgstr "お金で急がせてよい"
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
 
+msgid "Also gives"
+msgstr "ほかに"
+
 msgid "Amabie"
 msgstr "アマビエ"
 
@@ -2760,6 +2763,9 @@ msgstr "雇う費用"
 msgid "Hire for here"
 msgstr "ここ用に雇う"
 
+msgid "Hire one now"
+msgstr "今すぐ雇う"
+
 msgid "Hire staff"
 msgstr "スタッフを雇う"
 
@@ -3789,9 +3795,6 @@ msgstr "新しい住人"
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "雇える新しい仲間（メニュー → スタッフ）："
-
 msgid "New tasks every day."
 msgstr "毎日新しいお題があります。"
 
@@ -3800,6 +3803,9 @@ msgstr "新しい称号：%s"
 
 msgid "New to try:"
 msgstr "新しく試せるもの："
+
+msgid "New: you can hire staff!"
+msgstr "新しく：働き手を雇えます！"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "農園と市場のお知らせがここに集まります。\n設定で受け取る種類を選んだり、「通知を切る」にしたりできます。"
@@ -4610,12 +4616,6 @@ msgstr "雨水桶"
 
 msgid "Rainy nights more often"
 msgstr "雨の夜によく来る"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "町の雰囲気を220に"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "町の雰囲気を450に"
 
 msgid "Raise:"
 msgstr "育てる魚："
@@ -6264,11 +6264,11 @@ msgstr "上限"
 msgid "Upgrade"
 msgstr "アップグレード"
 
-msgid "Upgrade 5 times"
-msgstr "5回強化する"
-
 msgid "Upgrade it fully first"
 msgstr "先に最大まで強化して"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "八百屋を最大レベルまで上げる"
 
 msgid "Upgrade to level %d"
 msgstr "レベル%dに強化"

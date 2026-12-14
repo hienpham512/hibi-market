@@ -12,7 +12,7 @@ const NEEDS: Dictionary = {
 	"sell": ["stock"], "sell_night": ["sell"], "build_home": ["start"], "resident": ["build_home"],
 	"residents": ["resident", "build_home"], "place_decor": ["start"], "place_lantern": ["start"],
 	"atmosphere": ["place_decor", "place_lantern"], "order": ["sell"], "build_chicken_coop": ["start"],
-	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"],
+	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"], "stall_level": ["start"],
 }
 
 

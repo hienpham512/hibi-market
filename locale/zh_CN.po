@@ -621,6 +621,9 @@ msgstr "允许用金币加速"
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
 
+msgid "Also gives"
+msgstr "还产出"
+
 msgid "Amabie"
 msgstr "阿玛比埃"
 
@@ -2760,6 +2763,9 @@ msgstr "雇用费用"
 msgid "Hire for here"
 msgstr "雇来这里"
 
+msgid "Hire one now"
+msgstr "现在就雇一个"
+
 msgid "Hire staff"
 msgstr "雇用员工"
 
@@ -3789,9 +3795,6 @@ msgstr "新居民"
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "可雇用的新员工（菜单 → 员工）："
-
 msgid "New tasks every day."
 msgstr "每天都有新任务。"
 
@@ -3800,6 +3803,9 @@ msgstr "新称号：%s"
 
 msgid "New to try:"
 msgstr "新解锁："
+
+msgid "New: you can hire staff!"
+msgstr "新内容：可以雇人了！"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "农场和集市的消息会汇集在这里。\n可在设置中选择想要的类型，或开启勿扰模式。"
@@ -4610,12 +4616,6 @@ msgstr "雨水桶"
 
 msgid "Rainy nights more often"
 msgstr "雨夜更常来"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "将城镇氛围提升到 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "将城镇氛围提升到 450"
 
 msgid "Raise:"
 msgstr "养殖："
@@ -6264,11 +6264,11 @@ msgstr "最多"
 msgid "Upgrade"
 msgstr "升级"
 
-msgid "Upgrade 5 times"
-msgstr "升级 5 次"
-
 msgid "Upgrade it fully first"
 msgstr "先完全升级"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "把蔬菜摊升到最高级"
 
 msgid "Upgrade to level %d"
 msgstr "升级到等级 %d"

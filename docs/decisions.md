@@ -7118,3 +7118,11 @@ placement now asks that a piece's middle stands on land the player owns: in the 
 outside_land, "Not your land yet"); on the farm the base land or a bought meadow (FarmLandRules.on_farm_land: build
 mode's preview, and the rules for a farm building, planting and moving a tree). Over the open water a bridge, a boat and
 a floating decoration still need no land (the water is no one's; D509). Tests in test_free_placement.gd.
+
+## D583 — Chapter tasks, the level-up card, the bamboo grove (14 Dec 2026)
+The owner: (1) "remove this type of task" (Raise the town's atmosphere): c5_atmosphere and c8_atmosphere removed;
+(2) "Upgrade 5 times" becomes "Upgrade the vegetable stall to its top level" (c7_upgrade, kind stall_level, counted from
+the game's state: GameState.top_level_of); (3) "when a level unlocks hiring a seller or a farm helper, tell them to hire
+one; the special unlock first, the items after": the level-up card shows the staff first with "Hire one now" (opens the
+staff window, the sellers' tab for a seller), then the items; (4) "the bamboo grove can also give bamboo": TreeData
+also/also_count; the grove gives 4 shoots and 2 bamboo each picking (rules, pops, info). Probe tools/smoke/d583_probe.gd.

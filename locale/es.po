@@ -621,6 +621,9 @@ msgstr "Permitir acelerar con monedas"
 msgid "Already at its highest level."
 msgstr "Ya está al nivel máximo."
 
+msgid "Also gives"
+msgstr "También da"
+
 msgid "Amabie"
 msgstr "Amabie"
 
@@ -2760,6 +2763,9 @@ msgstr "Contratar por"
 msgid "Hire for here"
 msgstr "Contratar aquí"
 
+msgid "Hire one now"
+msgstr "Contratar ahora"
+
 msgid "Hire staff"
 msgstr "Contratar personal"
 
@@ -3789,9 +3795,6 @@ msgstr "Nuevos vecinos"
 msgid "New residents move in by themselves when there is room."
 msgstr "Los nuevos vecinos se mudan solos cuando hay sitio."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "Nuevo personal para contratar (Menú → Personal):"
-
 msgid "New tasks every day."
 msgstr "Tareas nuevas cada día."
 
@@ -3800,6 +3803,9 @@ msgstr "Nuevo título: %s"
 
 msgid "New to try:"
 msgstr "Novedades:"
+
+msgid "New: you can hire staff!"
+msgstr "¡Novedad: puedes contratar personal!"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Aquí se reúnen las noticias de la granja y del mercado.\nElige en los ajustes qué tipos quieres, o activa No molestar."
@@ -4610,12 +4616,6 @@ msgstr "Barril de lluvia"
 
 msgid "Rainy nights more often"
 msgstr "Más a menudo en noches de lluvia"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "Sube el ambiente del pueblo a 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "Sube el ambiente del pueblo a 450"
 
 msgid "Raise:"
 msgstr "Criar:"
@@ -6264,11 +6264,11 @@ msgstr "Hasta"
 msgid "Upgrade"
 msgstr "Mejorar"
 
-msgid "Upgrade 5 times"
-msgstr "Mejora 5 veces"
-
 msgid "Upgrade it fully first"
 msgstr "Mejóralo al máximo primero"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "Mejora el puesto de verduras al nivel máximo"
 
 msgid "Upgrade to level %d"
 msgstr "Mejorar al nivel %d"

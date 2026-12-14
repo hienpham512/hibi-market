@@ -621,6 +621,9 @@ msgstr "Разрешить ускорять за монеты"
 msgid "Already at its highest level."
 msgstr "Уже максимальный уровень."
 
+msgid "Also gives"
+msgstr "Также даёт"
+
 msgid "Amabie"
 msgstr "Амабиэ"
 
@@ -2760,6 +2763,9 @@ msgstr "Нанять за"
 msgid "Hire for here"
 msgstr "Нанять сюда"
 
+msgid "Hire one now"
+msgstr "Нанять сейчас"
+
 msgid "Hire staff"
 msgstr "Нанять работников"
 
@@ -3789,9 +3795,6 @@ msgstr "Новые жители"
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
 
-msgid "New staff to hire (Menu → Staff):"
-msgstr "Новые работники для найма (Меню → Персонал):"
-
 msgid "New tasks every day."
 msgstr "Новые задания каждый день."
 
@@ -3800,6 +3803,9 @@ msgstr "Новый титул: %s"
 
 msgid "New to try:"
 msgstr "Новое:"
+
+msgid "New: you can hire staff!"
+msgstr "Новое: можно нанимать работников!"
 
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Здесь собираются новости с фермы и рынка.\nВыберите нужные виды в настройках или включите «Не беспокоить»."
@@ -4610,12 +4616,6 @@ msgstr "Бочка для дождя"
 
 msgid "Rainy nights more often"
 msgstr "Чаще в дождливые ночи"
-
-msgid "Raise the town's atmosphere to 220"
-msgstr "Поднимите атмосферу города до 220"
-
-msgid "Raise the town's atmosphere to 450"
-msgstr "Поднимите атмосферу города до 450"
 
 msgid "Raise:"
 msgstr "Разводить:"
@@ -6264,11 +6264,11 @@ msgstr "До"
 msgid "Upgrade"
 msgstr "Улучшить"
 
-msgid "Upgrade 5 times"
-msgstr "Улучшите 5 раз"
-
 msgid "Upgrade it fully first"
 msgstr "Сначала улучшите до конца"
+
+msgid "Upgrade the vegetable stall to its top level"
+msgstr "Улучшить овощной прилавок до максимума"
 
 msgid "Upgrade to level %d"
 msgstr "Улучшить до уровня %d"

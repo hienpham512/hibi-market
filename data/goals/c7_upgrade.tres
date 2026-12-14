@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c7_upgrade"
-order = 23
-text = "Upgrade 5 times"
-kind = &"upgrade"
-target = 5
+order = 22
+text = "Upgrade the vegetable stall to its top level"
+kind = &"stall_level"
+target = 4
 coins = 200
 fox = 8
 xp = 25
 chapter = 7
-state = false
+state = true

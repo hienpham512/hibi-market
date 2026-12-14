@@ -58,7 +58,7 @@ static func steps(g: GoalData) -> Array:
 			return [["shop", GameLanguage.t("Keep your stalls stocked into the evening.")],
 				["kokorozuke", GameLanguage.t("Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often.")],
 				["lantern", GameLanguage.t("Lanterns bring more of them.")]]
-		"upgrade":
+		"upgrade", "stall_level":
 			return [["market", GameLanguage.t("Open the map (bottom left) and travel to the market.")],
 				["shop", GameLanguage.t("Tap a stall and choose Upgrade.")],
 				["star", GameLanguage.t("Bigger stalls hold more and sell faster.")]]

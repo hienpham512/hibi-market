@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c7_residents"
-order = 22
+order = 21
 text = "Have 8 residents"
 kind = &"residents"
 target = 8

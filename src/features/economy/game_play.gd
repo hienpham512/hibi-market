@@ -106,6 +106,12 @@ func _level_card(lv: int) -> void:
 	if lv >= 2:  # (polish-03 #24: a skill point to spend, in Your town → Skills)
 		card.unlocked.push_front(["star", tr("A skill point: learn a skill in Your town (Skills)")])
 	card.staff = staff_unlocked_at(lv)
+	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
+		var seller: bool = card.staff.any(func(x: Array) -> bool: return x.size() > 3 and int(x[3]) == StaffData.Role.SELLER)
+		Later.after(self, 0.2).connect(func() -> void:
+			open_staff()
+			if seller and _window != null and is_instance_valid(_window):
+				_window.show_tab(1)))
 	_show_overlay(card, card.closed)
 
 
@@ -124,7 +130,7 @@ func staff_unlocked_at(lv: int) -> Array:
 				what = tr("A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s.") % _job_name(d.favourite)
 			_:
 				what = tr("A tsukumogami (a tool spirit): does one job by itself: %s.") % _job_name(d.fixed_job)
-		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what])
+		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what, int(d.role)])
 	return out
 
 
@@ -532,7 +538,7 @@ static func goal_icon(g: GoalData) -> String:
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
-		"upgrade": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"upgrade": "star", "stall_level": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
@@ -6344,6 +6350,9 @@ func _tree_info(t: TreeData) -> bool:
 	var fruit: ItemData = game.items.get(t.fruit) as ItemData
 	var lines: Array = []
 	lines.append([String(t.fruit), tr("Bears"), "%s ×%d" % [tr(fruit.display_name) if fruit != null else String(t.fruit), t.fruit_count]])
+	var also_item: ItemData = game.items.get(t.also) as ItemData
+	if also_item != null and t.also_count > 0:  # (D583)
+		lines.append([String(t.also), tr("Also gives"), "%s ×%d" % [tr(also_item.display_name), t.also_count]])
 	lines.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(t.first_seconds), _time_words(t.regrow_seconds)]])
 	lines.append(["coin", tr("A sapling"), Money.t("%d銭") % t.sapling_cost])
 	lines.append(["storehouse", tr("You have"), "×%d" % int(game.saplings.get(String(t.id), 0))])
@@ -6958,6 +6967,9 @@ func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
 	_sound(&"pop")
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	if not String(r.data.get("also", "")).is_empty():  # (D583: the bamboo grove's bamboo too)
+		p.float_pop(at + Vector3(0.6, 0.3, 0), String(r.data.also), "+%d" % int(r.data.also_count))
+		_fly_from(p, at, String(r.data.also), "storehouse", int(r.data.also_count))
 	_show_orchard(p)
 
 
@@ -7043,6 +7055,9 @@ func _pick(p: PlaceBase, index: int) -> void:
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 2.2, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	if not String(r.data.get("also", "")).is_empty():  # (D583: the bamboo grove's bamboo too)
+		p.float_pop(at + Vector3(0.6, 0.3, 0), String(r.data.also), "+%d" % int(r.data.also_count))
+		_fly_from(p, at, String(r.data.also), "storehouse", int(r.data.also_count))
 	_show_orchard(p)
 
 
@@ -12405,6 +12420,8 @@ func _item_story(item: ItemData) -> Array:
 					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
 					out.append(["sickle", tr("Fruit per picking"), "×%d" % tree.fruit_count])
+					if tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
+						out.append([String(tree.also), tr("Also gives"), "%s ×%d" % [tr((game.items[tree.also] as ItemData).display_name), tree.also_count]])
 		ItemData.Kind.PRODUCT:
 			# D504 (the owner: "it should tell which workshop makes it, specifically"): where it is made or cooked, from
 			# what, how long

@@ -3402,9 +3402,13 @@ func _pick_fruit(r: BackendRequest) -> BackendResult:
 	if fruit_progress(game, plot) < 1.0:
 		return _no(&"not_ready")
 	var t: TreeData = game.tree_types.get(StringName(game.orchard[plot].tree)) as TreeData
-	if not has_room(t.fruit_count):
+	var also: bool = not String(t.also).is_empty() and t.also_count > 0 and game.items.has(t.also)
+	if not has_room(t.fruit_count + (t.also_count if also else 0)):
 		return _no(&"storehouse_full")
 	game.add_item(t.fruit, t.fruit_count)
+	if also:  # (D583: the bamboo grove gives bamboo too)
+		game.add_item(t.also, t.also_count)
+		game.record(StringName("grow_" + String(t.also)), t.also_count)
 	var fruit: ItemData = game.items.get(t.fruit) as ItemData
 	game.add_xp((fruit.xp if fruit != null else 2) * t.fruit_count)
 	game.record(StringName("grow_" + String(t.fruit)), t.fruit_count)
@@ -3416,7 +3420,7 @@ func _pick_fruit(r: BackendRequest) -> BackendResult:
 	game.record(&"harvest")
 	game.tally("harvests", t.fruit_count)
 	var out := _ok()
-	out.data = {"item": String(t.fruit), "count": t.fruit_count}
+	out.data = {"item": String(t.fruit), "count": t.fruit_count, "also": String(t.also) if also else "", "also_count": t.also_count if also else 0}
 	return out
 
 
