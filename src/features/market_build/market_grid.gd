@@ -387,7 +387,6 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 	var length: int = s.y if along_z else s.x
 	var width: int = s.x if along_z else s.y
 	var wet_rows: int = 0
-	var runs_on: bool = false
 	for a: int in length:
 		var wet: int = 0
 		for w: int in width:
@@ -402,10 +401,6 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 		if a == 0 or a == length - 1 or wet < width:
 			continue
 		wet_rows += 1
-		var side_a: Vector2i = at + (Vector2i(-1, a) if along_z else Vector2i(a, -1))
-		var side_b: Vector2i = at + (Vector2i(width, a) if along_z else Vector2i(a, width))
-		if kind(side_a) in ["shallow", "deep"] and kind(side_b) in ["shallow", "deep"]:
-			runs_on = true
 	# D507 (the owner: "can't place the bridge across the river, or on the lake to decorate: its footprint is on
 	# water"): over water, whatever the water's width or shape (a river crossed, a lake's middle, a pond's corner);
 	# never across dry land only

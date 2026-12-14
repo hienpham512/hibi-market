@@ -7404,3 +7404,13 @@ docs/screenshots/sounds_harvest_make.m4a (old pop, harvest ×2, make ×2).
 The owner: "level up 8 overflows the screen". D608's skill-point part stood above D586's scrolling box, outside the
 height it is given: with staff and many unlocks the card ran past the screen. The skill point is now the first thing
 inside the scrolling box, and the box leaves room for the star, the title and Got it (the screen less 300 px).
+
+## D623 — No GDScript warnings (14 Dec 2026)
+The owner: "there are 208 warnings in Godot, fix them". Read from Godot's own language server (every script under
+src/, 235 warnings). Fixed in the code: unused variables, parameters (now _named), class variables and a dead flag;
+the ternaries whose value was thrown away (if / else now); mixed String / StringName ternaries (String()); the names
+declared twice in nested blocks (renamed); the editor-only redundant awaits and the signals other classes emit, marked as
+meant. Switched off in project.godot as the project's own style, not mistakes: integer division (whole-number maths is
+meant: minutes, columns, days), the three shadowing warnings (locals named like a built-in or an inherited property:
+name, size, ready, seed) and a static function called through an autoload (GameClock has no class name to call it by).
+After: 0 warnings, 0 errors over 241 scripts.

@@ -525,8 +525,8 @@ func _model_of(entry: Dictionary) -> Node3D:
 		"building":
 			path = String((entry.building as FarmBuildingData).models[0])
 		"plot":
-			var scene: PackedScene = play._plot_model(play.place(), String(entry.plot_kind) == "paddy", String(entry.plot_kind))
-			return scene.instantiate() as Node3D if scene != null else null
+			var plot_scene: PackedScene = play._plot_model(play.place(), String(entry.plot_kind) == "paddy", String(entry.plot_kind))
+			return plot_scene.instantiate() as Node3D if plot_scene != null else null
 		_:
 			path = String((entry.entry.levels as Array)[0])
 	var scene := load(path) as PackedScene
@@ -1261,7 +1261,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_resize(-1)
 	elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_undo"):
 		if active:
-			session.redo() if key.shift_pressed else session.undo()
+			if key.shift_pressed:
+				session.redo()
+			else:
+				session.undo()
 	elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_redo"):
 		if active:
 			session.redo()

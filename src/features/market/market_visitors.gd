@@ -35,7 +35,6 @@ var _serve_total: Dictionary = {}  # store -> this sale's full time
 var queues: Dictionary = {}
 var _serve_in: Dictionary = {}
 var _serve_for: Dictionary = {}  # store -> the customer this sale is for (the owner, 12 Dec: the bar was not right)
-var _paused: bool = false  # store id -> seconds until its sellers serve the next
 ## A customer walked away from a line (the game counts it): store id.
 signal walked_away(store: String, c: MarketCharacter)
 ## A customer was served at a store's counter (the game sells to them): store slot, profile, character.

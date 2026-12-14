@@ -135,8 +135,8 @@ func _herbal_new(_r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"not_ready")
 	var can: Array[String] = []
 	for id: String in HERBS:
-		var item: ItemData = game.items.get(StringName(id)) as ItemData
-		if item != null and OrderRules.orderable(game, item):
+		var herb: ItemData = game.items.get(StringName(id)) as ItemData
+		if herb != null and OrderRules.orderable(game, herb):
 			can.append(id)
 	if can.is_empty():
 		can.append("tea_leaves")

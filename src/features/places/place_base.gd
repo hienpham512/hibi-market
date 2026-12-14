@@ -101,6 +101,7 @@ func _ready() -> void:
 		env.fog_depth_curve = 1.3
 		lighting.depth_fog = true
 		lighting.apply_now()
+	@warning_ignore("redundant_await")  # (a place may build over several frames: its override awaits)
 	await _finish_build()
 	is_built = true
 
@@ -153,6 +154,7 @@ func _build_props() -> Array[Vector3]:
 	# them again here drew a second copy of every one under the market, left standing when the first was moved.
 	var own_pieces: Array[PlacePiece] = layout.pieces.duplicate() if layout != null else []
 	var own_buildings: Array[BuildingSlot] = layout.buildings.duplicate() if layout != null else []
+	@warning_ignore("redundant_await")  # (a place may build over several frames: its override awaits)
 	glows.append_array(await _build_place())
 	await BuildBudget.pause()
 	await _grow_forest()
@@ -1114,7 +1116,6 @@ func _build_decks_in(pausing: bool) -> void:
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
 			continue
-		var t: Transform3D = mi.global_transform
 		# (D575: each deck's cells kept while it stays where it is: setting one thing down took 0.7 s, rasterising all
 		# 145,000 deck triangles again; now only what moved or is new)
 		var key: int = mi.get_instance_id()

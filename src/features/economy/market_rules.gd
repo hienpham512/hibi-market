@@ -3318,7 +3318,6 @@ func _care_plant(r: BackendRequest) -> BackendResult:
 	if care_needed(game, plot).is_empty():
 		return _no(&"bad_request")
 	var o: Dictionary = game.orchard[plot]
-	var t: TreeData = game.tree_types.get(StringName(o.tree)) as TreeData
 	var care: String = String(o.care)
 	o.erase("care")
 	game.add_xp(2)
@@ -3816,7 +3815,8 @@ func _let_go(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	game.staff.erase(who)
 	for o: Variant in game.taken:  # (their order comes back to the player)
-		(o as Dictionary).erase("staff") if String((o as Dictionary).get("staff", "")) == who else null
+		if String((o as Dictionary).get("staff", "")) == who:
+			(o as Dictionary).erase("staff")
 	return _ok()
 
 

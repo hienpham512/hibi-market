@@ -1113,7 +1113,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				ask_discard()
 		elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_undo"):
-			session.redo() if key.shift_pressed else session.undo()
+			if key.shift_pressed:
+				session.redo()
+			else:
+				session.undo()
 		elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_redo"):
 			session.redo()
 		elif Controls.pressed(event, &"hibi_toolkit"):

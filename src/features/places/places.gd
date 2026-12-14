@@ -144,9 +144,9 @@ func _ready() -> void:
 		title = TitleOverlay.new()
 		title.has_save = had_save
 		title.continue_pressed.connect(_start)
-		title.dev_account_pressed.connect(func(fresh: bool) -> void:  # (D557)
+		title.dev_account_pressed.connect(func(fresh_start: bool) -> void:  # (D557)
 			DevAccount.active = true
-			if fresh:
+			if fresh_start:
 				DirAccess.make_dir_recursive_absolute(DevAccount.SAVE_DIR)
 				DirAccess.remove_absolute(DevAccount.SAVE_DIR + SaveSystem.slot_path(SaveSystem.MAIN_SLOT).get_file())
 			_discard = true  # (the player's own game is saved as it was, not again)

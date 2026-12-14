@@ -149,9 +149,9 @@ func _spawn(p: Dictionary) -> void:
 		slot.id = StringName(uid)
 		slot.display_name = d.display_name
 		for path: String in d.models:
-			var scene := load(path) as PackedScene
-			if scene != null:
-				slot.levels.append(scene)
+			var lv_scene := load(path) as PackedScene
+			if lv_scene != null:
+				slot.levels.append(lv_scene)
 		slot.position = center
 		slot.yaw_degrees = yaw
 		slot.level = clampi(game.building_level(&"market", StringName(uid), 1), 1, slot.levels.size())

@@ -49,7 +49,8 @@ func run(on: Places, to_folder: String) -> void:
 		var at: Vector2 = cam.unproject_position(farm.piece_nodes[i].global_position + Vector3(0, 1.5, 0))
 		play._mouse = at
 		Input.warp_mouse(at)
-		await play.use_held(farm, i) if play.fits_held(farm, i) else null
+		if play.fits_held(farm, i):
+			await play.use_held(farm, i)
 		await _wait(0.2)
 	play.empty_hands()
 	await _wait(0.6)

@@ -1671,7 +1671,7 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 	return result
 
 
-func _confirm(action: StringName, pv: Dictionary) -> bool:
+func _confirm(_action: StringName, pv: Dictionary) -> bool:
 	var changes: Array = pv.changes
 	var coins_lost: bool = changes.any(func(c: Array) -> bool: return String(c[0]) in ["coins", "kokorozuke"] and int(c[2]) < 0)
 	var goods_lost: bool = changes.any(func(c: Array) -> bool: return not String(c[0]) in ["coins", "kokorozuke"] and int(c[2]) < 0)
@@ -2188,7 +2188,6 @@ func open_land_office(m: MarketBase) -> void:
 
 
 var _office_photo: Texture2D = null
-var _office_photo_at: int = 0
 
 
 ## Polish-02 #25: a picture of the market from straight above (an orthographic camera in its own world, drawn once and
@@ -3612,7 +3611,7 @@ func _fill_stall_front(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 ## pictures: a tap puts one out (as many as fit). One line on top: how full, what it earns if all sells, how long it
 ## lasts, and Fill shelf (or Same as last market). Goods are reserved from the storehouse; what isn't sold goes back
 ## after the market. Works before and while the market runs; the card stays open.
-func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
 	var family: String = game.family_of(store)
 	var wanted_here: Array[String] = []  # (D221: what this weather and season call for, among this place's goods)
@@ -3690,7 +3689,7 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 
 
 ## Is there anything Fill shelf would change (room on the shelf or below its most, and goods in the storehouse)?
-func _can_fill(store: String, space: Vector2i, plan: Array, shelf: Dictionary) -> bool:
+func _can_fill(store: String, space: Vector2i, plan: Array, _shelf: Dictionary) -> bool:
 	for g: Array in plan:
 		if int(g[1]) < space.y and game.count(StringName(String(g[0]))) > 0:
 			return true
@@ -4227,7 +4226,6 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
 	var r: BackendResult
 	if slot.in_menu:  # (served at the counter, D102: they pick one or two goods from the shelf, if the price suits them)
-		var shelf: Dictionary = game.stock.get(String(slot.id), {})
 		var picks: Array = _menu_of(String(slot.id)).filter(func(k: Variant) -> bool:
 			return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
 		if picks.is_empty():
@@ -4628,12 +4626,12 @@ func _build_shot(name: String) -> void:
 					await get_tree().create_timer(1.2).timeout
 					print("SHOT plate on screen at ", get_viewport().get_camera_3d().unproject_position(plate.global_position))
 					print("SHOT plate parent scale ", plate.global_transform.basis.get_scale())
-					var f: Font = plate.label.font
-					var fit: Array = RarityPlate.fit_text(plate.label.text, f)
+					var pf: Font = plate.label.font
+					var fit: Array = RarityPlate.fit_text(plate.label.text, pf)
 					print("SHOT measure: fit %.1fpx aabb %.1fpx string %.1fpx back %.1fpx; font %s base %s fallbacks %d" % [(fit[2] as Vector2).x,
-						plate.label.get_aabb().size.x / RarityPlate.PIXEL_SIZE, f.get_string_size(plate.label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, plate.label.font_size).x,
-						(plate.back.mesh as QuadMesh).size.x / RarityPlate.PIXEL_SIZE, f, (f as FontVariation).base_font.resource_path if f is FontVariation and (f as FontVariation).base_font != null else "-",
-						(f as FontVariation).fallbacks.size() if f is FontVariation else -1])
+						plate.label.get_aabb().size.x / RarityPlate.PIXEL_SIZE, pf.get_string_size(plate.label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, plate.label.font_size).x,
+						(plate.back.mesh as QuadMesh).size.x / RarityPlate.PIXEL_SIZE, pf, (pf as FontVariation).base_font.resource_path if pf is FontVariation and (pf as FontVariation).base_font != null else "-",
+						(pf as FontVariation).fallbacks.size() if pf is FontVariation else -1])
 		mg.camera.target_zoom = 0.15
 		return
 	if name == "b5_stall_front":  # (the owner, 12 Dec: "what is this in front of every stall?")
@@ -6027,14 +6025,14 @@ func _show_held() -> void:
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ring.name = "Ring"
 		_held_badge.add_child(ring)
-		var pic := TextureRect.new()
-		pic.name = "Pic"
-		pic.position = Vector2(6, 6)
-		pic.size = Vector2(32, 32)
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_held_badge.add_child(pic)
+		var badge_pic := TextureRect.new()
+		badge_pic.name = "Pic"
+		badge_pic.position = Vector2(6, 6)
+		badge_pic.size = Vector2(32, 32)
+		badge_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		badge_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		badge_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_held_badge.add_child(badge_pic)
 		var words: Label = UiStyle.label(tr("Right-click to put it away"), 8, UiPanel.TEXT)
 		words.position = Vector2(50, 14)
 		words.add_theme_constant_override(&"outline_size", 4)
@@ -7176,6 +7174,7 @@ func _show_orchard(p: PlaceBase) -> void:
 			continue
 		var node: Node3D = p.piece_nodes[i]
 		if piece.kind == PlacePiece.Kind.GATHER:
+			@warning_ignore("confusable_local_declaration")
 			var key: String = gather_key(i, p.place_id)
 			var grown: bool = MarketRules.gather_left(game, key) <= 0
 			var group: String = MarketRules.group_of(piece)
@@ -7597,7 +7596,6 @@ func _staff_ask(action: StringName, payload: Dictionary, who: String) -> Backend
 	payload["by"] = who
 	var r: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
 	if r.accepted and r.data.has("levelled"):
-		var d: StaffData = game.staff_type(String(r.data.levelled))
 		_sound(&"chime")
 		hud.toast(tr("%s learned a lot: level %d!") % [game.staff_name(String(r.data.levelled)),
 			int(game.staff[String(r.data.levelled)].level)])
@@ -9006,8 +9004,6 @@ func open_sets() -> void:
 
 func _sets_tab(w: CatalogWindow) -> void:
 	var counts: Dictionary = Attraction.piece_counts(game)
-	var market := places.places.get(&"market") as MarketBase
-	var profiles: Array[CustomerProfile] = market.visitors.profiles if market != null and market.visitors != null else []
 	for s: DecorSetData in Attraction.all_sets():
 		var row := VBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 4)
@@ -9249,7 +9245,6 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 
 var notes: Notifications
 var _warned_orders: Dictionary = {}  # order id -> true once "about to run out" was told
-var _ready_told: Dictionary = {}     # workshop or field key -> true once "ready" was told
 
 
 ## Tell the player something (a notification, top right). `target` is called when it is tapped.
@@ -10032,7 +10027,6 @@ func overnight_shot(name: String) -> void:
 			Later.after(self, 1.5).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var grid: MarketGrid = game.rules.market_grid()
-				var lamp: BuildPieceData = MarketGrid.piece_data(&"decor_lantern_post")
 				var placed: int = 0
 				var focus := Vector3.ZERO
 				for uid: Variant in grid.pieces:
@@ -10317,7 +10311,7 @@ func overnight_shot(name: String) -> void:
 					var cows: Array = fb.find_children("*", "Node3D", true, false).filter(func(n: Node) -> bool: return n.scene_file_path.ends_with(model))
 					for c: Node in cows:
 						var ap: AnimationPlayer = AnimalMotion.player_of(c)
-						print("SHOT cow at ", (c as Node3D).global_position, " playing ", ap.current_animation if ap != null else "none")
+						print("SHOT cow at ", (c as Node3D).global_position, " playing ", str(ap.current_animation) if ap != null else "none")
 					if name in ["i4_cows", "i4_hens"] and not cows.is_empty():
 						fb.camera.target_position = (cows[0] as Node3D).global_position + (Vector3(1.0, 0, 0.5) if name == "i4_cows" else Vector3(0.4, 0, 0.2))
 						fb.camera.target_zoom = 0.03 if name == "i4_cows" else 0.015)
@@ -10433,7 +10427,7 @@ func overnight_shot(name: String) -> void:
 					f2.set_hour(11.0)
 				return
 			var bd: Node3D = f2.get_meta(&"field_board") if f2.has_meta(&"field_board") else null
-			print("SHOT board ", bd.global_position if bd != null else "none", " land ", game.farm_land, " paddy ", game.paddy_land)
+			print("SHOT board ", str(bd.global_position) if bd != null else "none", " land ", game.farm_land, " paddy ", game.paddy_land)
 			f2.camera.target_position = bd.global_position if bd != null else Vector3(-26, 0, -3)
 			if f2.has_method("set_hour"):
 				f2.set_hour(11.0)
@@ -10537,7 +10531,7 @@ func _board_under(p: PlaceBase, at: Vector2) -> Array:
 
 
 ## The board's card: the next block of the fenced land; once all is bought, a new plot to place anywhere on the farm.
-func open_land_board(p: FarmBase, paddy: bool) -> void:
+func open_land_board(_p: FarmBase, paddy: bool) -> void:
 	guide("land_board")
 	open_land_sale(paddy)  # (polish-02 #24: the board opens the land sale window on its section)
 
@@ -10850,7 +10844,7 @@ func _fill_stall_cook(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> voi
 	w.row(pick)
 
 
-func _cook_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, portions: int, busy: bool) -> Control:
+func _cook_row(_p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, portions: int, busy: bool) -> Control:
 	var out: ItemData = game.items.get(recipe.output) as ItemData
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 10)
@@ -11521,7 +11515,7 @@ func _add_fisher(market: MarketBase, id: String, seat: Vector3, dir: Vector3) ->
 	_fishers[id] = c
 
 
-func _fisher_at(market: MarketBase, point: Vector3) -> String:
+func _fisher_at(_market: MarketBase, _point: Vector3) -> String:
 	return _id_under(_fishers)
 
 
@@ -11817,7 +11811,7 @@ func open_boats() -> void:
 	open_window(w)
 
 
-func _ship_at(point: Vector3) -> String:
+func _ship_at(_point: Vector3) -> String:
 	return _id_under(_ship_nodes)
 
 
@@ -11905,7 +11899,7 @@ func open_farmhouse(p: PlaceBase) -> void:
 	add_child(_interior)
 
 
-func _buy_farm_area(p: FarmBase, area: String) -> void:
+func _buy_farm_area(_p: FarmBase, area: String) -> void:
 	var r: BackendResult = await ask(&"buy_farm_area", {"area": area})
 	if r.accepted:
 		hud.bubble.close()
@@ -12740,7 +12734,7 @@ func _decor_id(piece: PlacePiece) -> String:
 
 
 ## Polish-01 item 13: the seats a stall bought, as little benches out to the sides of its line (made once per count).
-func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
+func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 	if market == null or market.visitors == null:
 		return
 	# D487: a restaurant's seats are real benches too (they sat on the air), full height (the sitting pose's)

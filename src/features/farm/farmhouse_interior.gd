@@ -1218,7 +1218,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					_put_away()
 			KEY_Z:
 				if key.ctrl_pressed or key.meta_pressed:
-					session.redo() if key.shift_pressed else session.undo()
+					if key.shift_pressed:
+						session.redo()
+					else:
+						session.undo()
 			KEY_Y:
 				if key.ctrl_pressed or key.meta_pressed:
 					session.redo()

@@ -12,12 +12,14 @@ signal build_pressed
 signal orders_pressed
 signal book_pressed
 signal staff_pressed
+@warning_ignore("unused_signal")
 signal today_pressed
 signal menu_pressed
 signal photo_pressed
 ## The market's sign: open the market, or close it (D102).
 signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
+@warning_ignore("unused_signal")
 signal turn_pressed(direction: int)
 signal bell_pressed  # (D247: the notification list)
 signal town_pressed  # (polish-01 item 44: the level badge opens the town overview)
@@ -59,8 +61,6 @@ var rings: OrderRings
 var _dock: Dictionary = {}
 var _more_row: GridContainer
 var _more_card: UiPanel
-var _more_button: Button
-var _more_badge: Control
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
 ## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by

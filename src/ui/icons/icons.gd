@@ -17,7 +17,7 @@ const NAME_WIDTH: float = 1.7
 
 ## The item's name in the player's language ("" when the id is not an item: currencies, tools, symbols).
 static func name_of(id: String) -> String:
-	return TranslationServer.translate(String(item_names[id])) if item_names.has(id) else ""
+	return String(TranslationServer.translate(String(item_names[id]))) if item_names.has(id) else ""
 
 
 static func get_icon(id: String) -> Texture2D:
@@ -176,7 +176,7 @@ static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 
 
 ## An icon and a number side by side (a counter, an ingredient: "[icon] 3/5").
-static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT, art: bool = false) -> HBoxContainer:
+static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT, _art: bool = false) -> HBoxContainer:
 	# (D505: a tile's corner badge holds a count ("×3", "2/5", "12"); a sentence beside a good's picture stays a
 	# sentence, never squeezed into the badge)
 	# (the owner's screenshot: "Woollen cloth" beside its picture while "Bamboo" sat under its own: a good's name, or a

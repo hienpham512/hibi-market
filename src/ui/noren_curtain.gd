@@ -33,9 +33,9 @@ func _ready() -> void:
 func play() -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
 	if UiMotion.is_reduced():
-		var t := create_tween()
-		t.tween_property(_fade, ^"color:a", 1.0, 0.25)
-		await t.finished
+		var fade_t := create_tween()
+		fade_t.tween_property(_fade, ^"color:a", 1.0, 0.25)
+		await fade_t.finished
 		covered.emit()
 		await get_tree().process_frame
 		await get_tree().process_frame

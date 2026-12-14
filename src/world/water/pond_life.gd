@@ -35,13 +35,13 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 		var hz: float = water_mesh.get_aabb().size.z * 0.5 * model.global_transform.basis.get_scale().z * 0.97
 		var holes: Array = ground.get_shader_parameter(&"holes") if ground.get_shader_parameter(&"holes") != null else []
 		var yaws: Array = ground.get_shader_parameter(&"hole_yaw") if ground.get_shader_parameter(&"hole_yaw") != null else []
-		var count: int = int(ground.get_shader_parameter(&"hole_count")) if ground.get_shader_parameter(&"hole_count") != null else 0
+		var hole_n: int = int(ground.get_shader_parameter(&"hole_count")) if ground.get_shader_parameter(&"hole_count") != null else 0
 		holes.resize(4)
 		yaws.resize(4)
-		if count < 4:
-			holes[count] = Vector4(c.x, c.z, hx, hz)
-			yaws[count] = yaw
-			count += 1
+		if hole_n < 4:
+			holes[hole_n] = Vector4(c.x, c.z, hx, hz)
+			yaws[hole_n] = yaw
+			hole_n += 1
 		for i: int in 4:
 			if holes[i] == null:
 				holes[i] = Vector4.ZERO
@@ -49,7 +49,7 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 				yaws[i] = 0.0
 		ground.set_shader_parameter(&"holes", holes)
 		ground.set_shader_parameter(&"hole_yaw", PackedFloat32Array(yaws))
-		ground.set_shader_parameter(&"hole_count", count)
+		ground.set_shader_parameter(&"hole_count", hole_n)
 	position = area.position
 	half = Vector2(absf(area.scale.x), absf(area.scale.z))
 	var water := model.find_child("PondWater", true, false) as MeshInstance3D

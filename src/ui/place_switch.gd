@@ -3,13 +3,13 @@ extends CanvasLayer
 ## The places' switch (world.md 3.1). Polish-04 #33: only the Map button now (the World Map's Travel moves between
 ## places). A view only: it asks (map_requested), the Places scene opens the map.
 
+@warning_ignore("unused_signal")
 signal switch_requested(place: StringName)
 signal map_requested  # (polish-03 #38: the World Map)
 
 var _buttons: Dictionary = {}
 
 
-var _forest_dot: Label
 
 
 func _ready() -> void:
