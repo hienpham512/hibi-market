@@ -11997,10 +11997,21 @@ func _lost_found_tab(w: CatalogWindow) -> void:
 		w.note(tr("Returned"))
 		for e: Variant in game.lost_returned.slice(0, 6):
 			var d: Dictionary = e
-			var line: String = tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter")))
-			if not String(d.get("owner", "")).is_empty():
-				line += "  →  " + _who_name(String(d.owner))
-			w.row(_plain(line + "  ·  " + tr("returned, thanked"), 9, UiStyle.GOOD))
+			# (D661, the owner: "show the items and the avatar": the thing's picture, then whose face it went back to)
+			var done := HBoxContainer.new()
+			done.add_theme_constant_override(&"separation", 10)
+			var thing: String = "lost_" + String(d.item)
+			done.add_child(_row_picture(Icons.best(thing) if Icons.get_icon(thing) != null else Icons.best("bundle"), 34.0))
+			done.add_child(_plain(tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter"))), 10, UiStyle.GOOD))
+			var owner: String = String(d.get("owner", ""))
+			if not owner.is_empty():
+				done.add_child(_plain("→", 10, Color(UiPanel.TEXT, 0.6)))
+				var face := "res://assets/textures/portraits/%s.png" % owner
+				if ResourceLoader.exists(face):
+					done.add_child(_row_picture(load(face) as Texture2D, 34.0, Color("ffd27a")))
+				done.add_child(_plain(_who_name(owner), 10, UiStyle.GOOD))
+			done.add_child(_plain("·  " + tr("returned, thanked"), 9, Color(UiStyle.GOOD, 0.8)))
+			w.row(done)
 
 
 func _return_lost(id: String = "") -> void:

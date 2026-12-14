@@ -7655,3 +7655,7 @@ Old Tetsu: 18 / 13 / 8 s at levels 1–3. A farm helper fishing the water parts:
 ## D660 — The order keeper's rush limit can be typed any time (14 Dec 2026)
 The owner (the "Up to … a day" box): "can't type in this input, it isn't focused". The box was locked while "Allow
 rushing with coins" was off; it is always editable now (the limit is kept either way).
+
+## D661 — Lost & Found's returned list shows the thing and its owner's face (14 Dec 2026)
+The owner (Returned: "Coin pouch → Hayate · returned, thanked" in plain words): "it should show the items and the
+avatar". Each returned line: the belonging's picture and name, an arrow, its owner's portrait (gold ring) and name.
