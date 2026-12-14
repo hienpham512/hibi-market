@@ -352,6 +352,7 @@ func _despawn(uid: String) -> void:
 		_pieces.erase(uid)
 	var n: Node3D = nodes.get(uid) as Node3D
 	if n != null and is_instance_valid(n):
+		market.unbank_bridge(n)  # (D650: a bridge's ramps go with it; nothing for any other piece)
 		n.queue_free()
 	nodes.erase(uid)
 	var keeper := _keepers.get(uid) as Node3D

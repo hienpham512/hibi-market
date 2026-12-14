@@ -1299,12 +1299,31 @@ func bank_bridge(model: Node3D) -> void:
 		var out_dir: Vector3 = (model.global_transform.basis * Vector3(sx, 0, 0)).normalized()
 		var a := Vector2(end_world.x, end_world.z) - Vector2(out_dir.x, out_dir.z) * 0.4
 		var b := Vector2(end_world.x, end_world.z) + Vector2(out_dir.x, out_dir.z) * BANK_LENGTH
+		if terrain.height_without_banks(b.x, b.y) < LookDev.WATER_LEVEL:
+			continue  # (D650: no land beyond this end, only water: no ramp of earth standing in it)
 		terrain.banks[key] = [a, b, half_width, deck - 0.04]
 	if _land_dirty:
 		decks_changed()
 		# (D462: while loading, once after the whole build: the bridges are placed over several frames, and each
 		# frame's redraw rebuilt all the land, 0.3-0.6 s a bridge)
 		BuildBudget.defer(_redraw_land)
+
+
+## D650 (the owner: "what is this on the water, over the bridge's footprint? remove it"): a bridge moved or taken away
+## takes its banks (the land raised to meet its ends) with it; before, the old ramp stayed standing in the water.
+func unbank_bridge(model: Node3D) -> void:
+	if model == null or terrain == null:
+		return
+	var prefix: String = "%d:%d:" % [roundi(model.global_position.x * 10.0), roundi(model.global_position.z * 10.0)]
+	var gone: bool = false
+	for key: Variant in terrain.banks.keys():
+		if String(key).begins_with(prefix):
+			terrain.banks.erase(key)
+			gone = true
+	if gone:
+		_land_dirty = true
+		decks_changed()
+		_redraw_land()
 
 
 ## The deck's own height at (x, z) (a bridge's, pier's or boardwalk's walkable top), -INF where there is none.

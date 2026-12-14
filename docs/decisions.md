@@ -7580,3 +7580,9 @@ pointer (1× to 5×), a drag (any button) pans, a click without dragging picks; 
 opening inside the frame, the compass over them. A part or plot clicked in the world (its water, its board, an unowned
 plot's "Open land office") opens with the map close on it; picking on the map keeps the zoom while the window is open; a
 new window starts from the whole map. The tooltip says how.
+
+## D650 — No leftover earth ramps in the water by bridges (14 Dec 2026)
+The owner (a pale square of land standing in the river beside a bridge's end): "what is this on the water, over the
+bridge's footprint? remove it". A bridge raises a short bank where each end meets the shore (D218); moving or removing a
+bridge left its old banks standing in the water. Now a bridge's banks go with it (PlaceBase.unbank_bridge, from
+MarketWorld's despawn), and no bank is built where the ground beyond the end is still water.
