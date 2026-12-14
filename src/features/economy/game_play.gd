@@ -512,7 +512,7 @@ func play_intro() -> void:
 	if ch == null or game.story_seen.has(game.chapter) or _story_busy:
 		return
 	_story_busy = true
-	await _scene(ch.title, ch.intro)
+	await _scene(ch.title, ch.intro, "ch%02d_intro" % game.chapter)
 	game.story_seen.append(game.chapter)
 	_story_busy = false
 	_show_goals()
@@ -525,7 +525,7 @@ func _finish_chapter() -> void:
 		return
 	_story_busy = true
 	await get_tree().create_timer(1.0).timeout
-	await _scene("", ch.outro)
+	await _scene("", ch.outro, "ch%02d_outro" % game.chapter)
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"next_chapter", {}))
 	_story_busy = false
 	if r.accepted:
@@ -536,10 +536,11 @@ func _finish_chapter() -> void:
 		_show_goals()  # (D593: the card says the story is complete)
 
 
-func _scene(title: String, lines: PackedStringArray) -> void:
+func _scene(title: String, lines: PackedStringArray, voice_prefix: String = "") -> void:
 	var scene := StoryScene.new()
 	scene.title = title
 	scene.lines = lines
+	scene.voice_prefix = voice_prefix  # (D642: the chapter's recorded lines)
 	await _show_overlay(scene, scene.finished)
 
 

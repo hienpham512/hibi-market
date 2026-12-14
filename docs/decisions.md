@@ -7535,3 +7535,10 @@ fishing). On the farm a thing on water needs its part bought (build mode, a plan
 parts as cards ("The lake · part 3", its price, level or "Yours"; the one clicked in the world first). Each unbought part
 has its board; a board or a click on an unbought part opens that list. A save that bought whole waters before gets all
 their parts, at the market and on the farm, once (GameState.water_parts_given).
+
+## D642 — The chapters' Japanese voice script, and their recordings played (14 Dec 2026)
+The owner: "give me all the chapters' dialogue in Japanese; I will make voices, so they are heard in Japanese and the text
+shows in the chosen language". tools/data/story_voice_script.py writes docs/story_voice_script.md: every chapter's lines
+in order (42), the speaker's Japanese name, the Japanese line (locale/ja.po), the English, and its file name
+(ch<NN>_<intro|outro>_<NN>). StoryScene plays assets/audio/voice/story/<that>.ogg (.wav, .mp3) when its line shows (the
+one before stops); the words stay in the player's language; a line without a recording just shows.
