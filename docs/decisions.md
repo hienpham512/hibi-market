@@ -7565,3 +7565,10 @@ only its own line, so the text runs down the whole page and scrolls only past it
 
 ## D647 — "Open the skill tree" at the top of the Skills tab (14 Dec 2026)
 The owner: "put this button on top". In Your town → Skills the button comes first, above the points and the branches.
+
+## D648 — A rush task goes once its thing is ready without rushing (14 Dec 2026)
+The owner: "for the rush tasks with tea leaves and the tea factory, if the player waits until it's ready to collect,
+the task goes away after that". When the player harvests what the chapter asks to grow (grow_ goal, the tea leaves) or
+collects what it asks to make (make_ goal, the green tea) while its rush task is open and not reached, the rush task is
+done, without its reward (nothing was rushed); the list redraws and the chapter can end. A rush done first stays to
+claim as before.

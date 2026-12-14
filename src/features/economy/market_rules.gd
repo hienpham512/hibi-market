@@ -528,6 +528,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.record(&"harvest")
 	game.record(StringName("grow_" + String(crop.id)), crop.harvest)  # (the Harvest Book: D98)
 	game.tally("harvests", crop.harvest)
+	_pass_rush_goal(&"rush_field", "grow_" + String(crop.id))
 	var out := _ok()
 	out.data = {"item": String(crop.id), "count": got}
 	_drop(out, "harvest", r)
@@ -776,6 +777,7 @@ func _collect(r: BackendRequest) -> BackendResult:
 		game.add_xp(product.xp * 2 if product != null else 2)
 		game.record(&"collect")
 		game.record(StringName("make_" + String(recipe.output)))
+		_pass_rush_goal(&"rush_make", "make_" + String(recipe.output))
 	_set_jobs(ws, still)
 	var out := _ok()
 	out.data = {"item": String(recipe.output), "count": made}
@@ -1078,6 +1080,32 @@ func _store_decor(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 	return _ok()
+
+
+## D648 (the owner: "for the rush tasks, if the player waits until it's ready to collect, the task goes away after
+## that"): a chapter's open rush task of this kind, not done, leaves the list when the player harvests (or collects)
+## without rushing: done, without its reward (nothing was rushed). A rush counted first keeps it claimable.
+## Only for what the chapter asks to grow or make ("grow_tea_leaves", "make_green_tea"), not any harvest.
+func _pass_rush_goal(kind: StringName, done_kind: String) -> void:
+	if not _goals().any(func(g: GoalData) -> bool: return g.chapter == game.chapter and String(g.kind) == done_kind):
+		return
+	for goal: GoalData in _goals():
+		if goal.kind == kind and goal.chapter == game.chapter and not game.goals_done.has(String(goal.id)) \
+				and game.goal_have(goal) < goal.target:
+			game.goals_done.append(String(goal.id))
+			game.record(&"rush_passed")  # (the goals list redraws; the chapter ends if that was its last task)
+
+
+static var _all_goals: Array[GoalData] = []
+
+
+func _goals() -> Array[GoalData]:
+	if _all_goals.is_empty():
+		for file: String in ResourceLoader.list_directory("res://data/goals"):
+			var g := load("res://data/goals".path_join(file)) as GoalData
+			if g != null:
+				_all_goals.append(g)
+	return _all_goals
 
 
 ## A goal's reward, once its count is reached (GoalData: data/goals).
