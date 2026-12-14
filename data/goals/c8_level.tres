@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c8_level"
-order = 40
+order = 42
 text = "Reach town level 8"
 kind = &"level"
 target = 8

@@ -1113,6 +1113,9 @@ msgstr "구매가"
 msgid "Buy it outright"
 msgstr "완전히 사기"
 
+msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
+msgstr "씨앗은 타마의 농장 상점에서 사요(도구함의 상점 → 씨앗)."
+
 msgid "Buy one more"
 msgstr "하나 더 사기"
 
@@ -1388,6 +1391,9 @@ msgstr "가판대를 클릭하고 준비를 여세요: 진열할 물건을 고�
 
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "갈아 둔 밭을 클릭하고 씨앗을 고르면 손에 들어요."
+
+msgid "Click a tilled plot and choose those seeds: they go in your hand."
+msgstr "갈아 둔 밭을 클릭하고 그 씨앗을 고르면 손에 들어요."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "동물을 클릭해 먹이를 주고, 준비되면 다시 클릭해 거두세요.\n먹이나 바구니를 든 채 동물 위로 움직이면 한꺼번에 할 수 있어요."
@@ -2756,6 +2762,9 @@ msgstr "밭 2곳 수확하기"
 
 msgid "Harvest 30 times"
 msgstr "30번 수확하기"
+
+msgid "Harvest 6 tea leaves"
+msgstr "찻잎 6장 수확하기"
 
 msgid "Harvest Book"
 msgstr "수확 도감"
@@ -4703,6 +4712,9 @@ msgstr "빈 풀밭 어디에나 심을 수 있어요. %s 후 첫 열매, 그 뒤
 
 msgid "Plant rice in a paddy"
 msgstr "논에 벼 심기"
+
+msgid "Plant tea leaves on 2 plots"
+msgstr "찻잎을 밭 2곳에 심기"
 
 msgid "Plant trees"
 msgstr "나무 심기"

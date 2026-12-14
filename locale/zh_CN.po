@@ -1113,6 +1113,9 @@ msgstr "购买价"
 msgid "Buy it outright"
 msgstr "直接买下"
 
+msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
+msgstr "在玉的农具店买种子（工具箱的“商店”→“种子”）。"
+
 msgid "Buy one more"
 msgstr "再买一个"
 
@@ -1388,6 +1391,9 @@ msgstr "点一个摊位，打开“布置”：选货架上的货，或点“补
 
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "点一块翻好的地，选种子：拿在手里。"
+
+msgid "Click a tilled plot and choose those seeds: they go in your hand."
+msgstr "点一块翻好的地，选那种种子：拿在手里。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "点击动物喂食；准备好后再次点击收取。\n手拿饲料或篮子时，在动物上移动即可全部完成。"
@@ -2756,6 +2762,9 @@ msgstr "收获2块田"
 
 msgid "Harvest 30 times"
 msgstr "收获30次"
+
+msgid "Harvest 6 tea leaves"
+msgstr "收获6片茶叶"
 
 msgid "Harvest Book"
 msgstr "收获图鉴"
@@ -4703,6 +4712,9 @@ msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个�
 
 msgid "Plant rice in a paddy"
 msgstr "在稻田里种稻"
+
+msgid "Plant tea leaves on 2 plots"
+msgstr "在2块地上种茶叶"
 
 msgid "Plant trees"
 msgstr "种树"

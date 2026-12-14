@@ -51,6 +51,9 @@ CHAPTERS = [
         "s03_shizu|Grow tea leaves and roast them at the farm, and I will open the tea house again.",
     ], [
         ("c4_tea_house", "Build your first tea house", "build_tea_store", 1, 80, 2, 15, False),
+        # D624 (the owner: "add planting tea leaves too, so the player harvests them and makes tea")
+        ("c4_plant_tea", "Plant tea leaves on 2 plots", "plant_tea_leaves", 2, 40, 0, 10, False),
+        ("c4_harvest_tea", "Harvest 6 tea leaves", "grow_tea_leaves", 6, 50, 0, 10, False),
         ("c4_green_tea", "Make green tea", "make_green_tea", 2, 60, 0, 12, False),
         ("c4_sell", "Sell 25 goods", "sell", 25, 100, 3, 20, False),
     ], ["s03_shizu|Grandpa Genzo came this morning for his cup. He says it tastes like the old days."]),

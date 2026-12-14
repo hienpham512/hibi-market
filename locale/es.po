@@ -1113,6 +1113,9 @@ msgstr "Precio de compra"
 msgid "Buy it outright"
 msgstr "Comprarla del todo"
 
+msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
+msgstr "Compra sus semillas en la tienda de Tama (Tienda en la Caja de herramientas, Semillas)."
+
 msgid "Buy one more"
 msgstr "Comprar uno más"
 
@@ -1388,6 +1391,9 @@ msgstr "Haz clic en un puesto y abre Preparar: elige productos o Llenar estante.
 
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Haz clic en una parcela labrada y elige una semilla: va a tu mano."
+
+msgid "Click a tilled plot and choose those seeds: they go in your hand."
+msgstr "Haz clic en una parcela labrada y elige esas semillas: van a tu mano."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Haz clic en un animal para alimentarlo; cuando esté listo, vuelve a hacer clic para recoger.\nCon comida o la cesta en la mano, pasa sobre los animales para hacerlos todos."
@@ -2756,6 +2762,9 @@ msgstr "Cosechar 2 campos"
 
 msgid "Harvest 30 times"
 msgstr "Cosechar 30 veces"
+
+msgid "Harvest 6 tea leaves"
+msgstr "Cosechar 6 hojas de té"
 
 msgid "Harvest Book"
 msgstr "Libro de cosechas"
@@ -4703,6 +4712,9 @@ msgstr "Plántalo en cualquier hierba libre: primer fruto en %s, luego %d frutos
 
 msgid "Plant rice in a paddy"
 msgstr "Planta arroz en un arrozal"
+
+msgid "Plant tea leaves on 2 plots"
+msgstr "Plantar hojas de té en 2 parcelas"
 
 msgid "Plant trees"
 msgstr "Plantar árboles"

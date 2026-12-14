@@ -547,6 +547,8 @@ static func goal_icon(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
+	if (kind.begins_with("plant_") or kind.begins_with("grow_")) and kind not in ["plant_rice", "plant_tree"]:
+		return kind.trim_prefix("plant_").trim_prefix("grow_")  # (D624: the crop's own picture)
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "pens": "egg", "farm_plots": "seed_bag",
 		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",

@@ -1113,6 +1113,9 @@ msgstr "買値"
 msgid "Buy it outright"
 msgstr "買い取る"
 
+msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
+msgstr "種はタマの農具店で買います（道具箱の「店」→「種」）。"
+
 msgid "Buy one more"
 msgstr "もうひとつ買う"
 
@@ -1388,6 +1391,9 @@ msgstr "屋台をクリックし「準備」を開きます：棚の品を選ぶ
 
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "耕した畑をクリックし種を選ぶと手に持ちます。"
+
+msgid "Click a tilled plot and choose those seeds: they go in your hand."
+msgstr "耕した畑をクリックしてその種を選ぶと手に持ちます。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "動物をクリックしてえさをあげ、準備ができたらもう一度クリックして集めます。\nえさやかごを手に持ったまま動物の上を動かすと、まとめてできます。"
@@ -2756,6 +2762,9 @@ msgstr "畑を2つ収穫する"
 
 msgid "Harvest 30 times"
 msgstr "30回収穫する"
+
+msgid "Harvest 6 tea leaves"
+msgstr "茶の葉を6枚収穫する"
 
 msgid "Harvest Book"
 msgstr "収穫図鑑"
@@ -4703,6 +4712,9 @@ msgstr "空いている草地ならどこでも植えられます。%sで最初�
 
 msgid "Plant rice in a paddy"
 msgstr "田んぼに稲を植える"
+
+msgid "Plant tea leaves on 2 plots"
+msgstr "茶の葉を2区画に植える"
 
 msgid "Plant trees"
 msgstr "木を植える"

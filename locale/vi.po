@@ -1113,6 +1113,9 @@ msgstr "Giá mua"
 msgid "Buy it outright"
 msgstr "Mua hẳn"
 
+msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
+msgstr "Mua hạt ở cửa hàng của Tama (Cửa hàng trong Hộp đồ, Hạt giống)."
+
 msgid "Buy one more"
 msgstr "Mua thêm một cái"
 
@@ -1388,6 +1391,9 @@ msgstr "Nhấn vào sạp và mở Bày hàng: chọn hàng lên kệ, hoặc L�
 
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Nhấn vào ô đã xới và chọn hạt: hạt vào tay."
+
+msgid "Click a tilled plot and choose those seeds: they go in your hand."
+msgstr "Nhấn vào ô đã xới và chọn loại hạt đó: hạt vào tay."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Bấm vào con vật để cho ăn; khi sẵn sàng, bấm lần nữa để thu.\nCầm thức ăn hoặc giỏ trong tay, lướt qua các con vật để làm hết."
@@ -2756,6 +2762,9 @@ msgstr "Thu hoạch 2 ô ruộng"
 
 msgid "Harvest 30 times"
 msgstr "Thu hoạch 30 lần"
+
+msgid "Harvest 6 tea leaves"
+msgstr "Thu hoạch 6 lá trà"
 
 msgid "Harvest Book"
 msgstr "Sổ thu hoạch"
@@ -4703,6 +4712,9 @@ msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau 
 
 msgid "Plant rice in a paddy"
 msgstr "Cấy lúa trên ruộng"
+
+msgid "Plant tea leaves on 2 plots"
+msgstr "Trồng lá trà trên 2 ô đất"
 
 msgid "Plant trees"
 msgstr "Trồng cây"

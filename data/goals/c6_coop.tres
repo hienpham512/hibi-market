@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c6_coop"
-order = 18
+order = 20
 text = "Build your first chicken coop"
 kind = &"build_chicken_coop"
 target = 1

@@ -1113,6 +1113,9 @@ msgstr "Цена покупки"
 msgid "Buy it outright"
 msgstr "Выкупить"
 
+msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
+msgstr "Купите семена в лавке Тамы («Магазин» в наборе инструментов, «Семена»)."
+
 msgid "Buy one more"
 msgstr "Купить ещё один"
 
@@ -1388,6 +1391,9 @@ msgstr "Щёлкните прилавок и откройте «Подготов
 
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Щёлкните вскопанную грядку и выберите семена: они в руке."
+
+msgid "Click a tilled plot and choose those seeds: they go in your hand."
+msgstr "Щёлкните вскопанную грядку и выберите эти семена: они в руке."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Нажмите на животное, чтобы покормить его; когда оно готово, нажмите снова, чтобы собрать.\nС кормом или корзиной в руке проведите над животными, чтобы обойти всех."
@@ -2756,6 +2762,9 @@ msgstr "Собрать урожай с 2 грядок"
 
 msgid "Harvest 30 times"
 msgstr "Собрать урожай 30 раз"
+
+msgid "Harvest 6 tea leaves"
+msgstr "Собрать 6 чайных листьев"
 
 msgid "Harvest Book"
 msgstr "Книга урожая"
@@ -4703,6 +4712,9 @@ msgstr "Сажайте на любую свободную траву: первы
 
 msgid "Plant rice in a paddy"
 msgstr "Посадите рис на рисовом поле"
+
+msgid "Plant tea leaves on 2 plots"
+msgstr "Посадить чай на 2 грядках"
 
 msgid "Plant trees"
 msgstr "Сажать деревья"

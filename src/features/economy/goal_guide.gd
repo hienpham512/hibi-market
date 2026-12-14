@@ -9,6 +9,7 @@ extends RefCounted
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish"] \
+			or kind.begins_with("plant_") or kind.begins_with("grow_") \
 			or kind.begins_with("make_"):
 		return "farm"
 	if kind in ["level", "helpers_day", "helpers_night", "fishers"]:
@@ -25,6 +26,16 @@ static func steps(g: GoalData) -> Array:
 	var kind := String(g.kind)
 	var to_farm: Array = ["farm", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the farm.")]
 	var to_market: Array = ["market", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the market.")]
+	if kind.begins_with("plant_") and kind not in ["plant_rice", "plant_tree"]:  # (D624: a crop by name: "Plant tea leaves")
+		return [to_farm,
+			["shop", GameLanguage.t("Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds).")],
+			["seed_bag", GameLanguage.t("Click a tilled plot and choose those seeds: they go in your hand.")],
+			["seed_bag", GameLanguage.t("Move over the other tilled plots and click: each one is planted.")]]
+	if kind.begins_with("grow_"):  # (D624: "Harvest 6 tea leaves")
+		return [to_farm,
+			["clock", GameLanguage.t("Wait until a crop's picture bounces over its field.")],
+			["sickle", GameLanguage.t("Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields.")],
+			["storehouse", GameLanguage.t("The harvest goes to your storehouse.")]]
 	if kind.begins_with("make_"):
 		return [to_farm,
 			["build", GameLanguage.t("Click the workshop that makes it: its sign shows what it makes.")],

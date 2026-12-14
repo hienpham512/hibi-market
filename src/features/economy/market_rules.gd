@@ -299,6 +299,8 @@ func _plant(r: BackendRequest) -> BackendResult:
 	game.seeds[String(crop.id)] = int(game.seeds[String(crop.id)]) - 1
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
 	game.record(&"plant")
+	if not crop.paddy:
+		game.record(StringName("plant_" + String(crop.id)))  # (D624: "Plant tea leaves": which crop was sown)
 	if crop.paddy:
 		game.record(&"plant_rice")  # (polish-04 #17: the chapter's "Plant rice in a paddy")
 	return _ok()

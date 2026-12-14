@@ -7414,3 +7414,10 @@ meant. Switched off in project.godot as the project's own style, not mistakes: i
 meant: minutes, columns, days), the three shadowing warnings (locals named like a built-in or an inherited property:
 name, size, ready, seed) and a static function called through an autoload (GameClock has no class name to call it by).
 After: 0 warnings, 0 errors over 241 scripts.
+
+## D624 — Chapter 4 grows the tea before making it (14 Dec 2026)
+The owner (chapter 4: build the tea house, make green tea): "add planting tea leaves too, so the player harvests them
+and makes tea". Chapter 4: Build your first tea house; Plant tea leaves on 2 plots (plant_tea_leaves); Harvest 6 tea
+leaves (grow_tea_leaves: the leaves harvested, by the player or a crop keeper); Make green tea (2); Sell 25 goods. The
+rules record which crop is sown ("plant_<crop>", plots only); a goal of a crop by name (plant_ / grow_) has its guide
+(buy its seeds, plant them; wait, harvest) and its crop's picture. Tea leaves open at level 2 and have no season.

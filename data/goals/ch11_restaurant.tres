@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch11_restaurant"
-order = 36
+order = 38
 text = "Build a restaurant"
 kind = &"restaurants"
 target = 1
