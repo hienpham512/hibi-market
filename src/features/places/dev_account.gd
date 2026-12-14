@@ -41,6 +41,9 @@ func run(on: Places) -> bool:
 	for id: Variant in MarketRules.FARM_BUILD.keys():
 		if not String(id).contains("#") and not game.farm_built.has(String(id)):
 			await _ask(&"build_farm", {"id": String(id)})
+	for area: Variant in FarmLandRules.AREAS:  # (the east and south meadows: room for the buildings)
+		await _ask(&"buy_farm_area", {"area": String(area)})
+	_lay_out_farm(game)
 	for i: int in 40:
 		if not await _ask(&"buy_land", {}, false):
 			break
@@ -53,9 +56,13 @@ func run(on: Places) -> bool:
 			if not game.land_plots.has(String(id)):
 				await _ask(&"buy_plot", {"plot": String(id)}, pass_i == 2)
 	var centre: Vector2i = _market_centre(game)
+	for p: Variant in game.market_pieces:  # (the shops already there count as taken)
+		var pd: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+		if pd != null and SELLING.has(int(pd.category)):
+			_shop_spots.append(Vector2i(int(p.get("x", 0)), int(p.get("z", 0))))
 	for d: BuildPieceData in MarketGrid.all_pieces():
 		if SELLING.has(int(d.category)) and not d.fixed:
-			if not await _place_near(d, centre, 45):
+			if not await _place_near(d, centre, 60):
 				_log.append("no room for " + String(d.id))
 	# the staff: one of every kind; the sellers to the shops (one by day, one by night), the helpers to the farm's jobs
 	for d: Variant in game.staff_types.values():
@@ -67,6 +74,48 @@ func run(on: Places) -> bool:
 	game.save_game()
 	print("DEV account built. ", "; ".join(_log) if not _log.is_empty() else "everything placed")
 	return true
+
+
+## D557 (the owner: "all in one place on the farm"): every farm building set out on its own spot, 10 m apart, over the
+## meadows (then the base land's free edge), never on water; the craft table keeps its place.
+const FARM_SPACING: float = 10.0
+
+
+func _lay_out_farm(game: GameState) -> void:
+	var spots: Array[Vector2] = []
+	for area: Variant in FarmLandRules.AREAS:
+		var r: Rect2 = FarmLandRules.AREAS[area][0]
+		var x: float = r.position.x + 5.0
+		while x < r.end.x - 4.0:
+			var z: float = r.position.y + 5.0
+			while z < r.end.y - 4.0:
+				spots.append(Vector2(x, z))
+				z += FARM_SPACING
+			x += FARM_SPACING
+	for z: float in [-26.0, 16.0, 26.0]:  # (the base land's edges, clear of the fields and the house)
+		for x: float in [-36.0, -26.0, -16.0, -6.0, 4.0]:
+			spots.append(Vector2(x, z))
+	var farm := places.places.get(&"farm") as PlaceBase
+	var edits: Dictionary = game.place_edits(&"farm")
+	var taken: Array[Vector2] = []
+	for id: Variant in edits.buildings:
+		var v: Array = edits.buildings[id]
+		taken.append(Vector2(float(v[0]), float(v[1])))
+	var ids: Array = game.farm_built.keys()
+	ids.sort()
+	for id: Variant in ids:
+		if String(id) == "craft_table" or edits.buildings.has(String(id)):
+			continue
+		for i: int in spots.size():
+			var at: Vector2 = spots[i]
+			if farm != null and farm.terrain != null and farm.terrain.height(at.x, at.y) < LookDev.WATER_LEVEL + 0.3:
+				continue
+			if taken.any(func(t: Vector2) -> bool: return t.distance_to(at) < FARM_SPACING - 1.0):
+				continue
+			edits.buildings[String(id)] = [at.x, at.y, 0.0]
+			taken.append(at)
+			spots.remove_at(i)
+			break
 
 
 ## The highest level anything opens at (so everything is open).
@@ -96,6 +145,12 @@ func _market_centre(game: GameState) -> Vector2i:
 
 
 ## The nearest spot round `near` the rules accept for `d` (facing a path), placed there.
+## D557 (the owner: "all the stalls together in one place"): a spot at least SHOP_GAP cells from every shop already
+## standing, so they spread out round the market's paths with room between them.
+const SHOP_GAP: int = 5
+var _shop_spots: Array[Vector2i] = []
+
+
 func _place_near(d: BuildPieceData, near: Vector2i, radius: int) -> bool:
 	var grid: MarketGrid = (places.game.rules as MarketRules).market_grid()
 	for dist: int in radius:
@@ -104,9 +159,13 @@ func _place_near(d: BuildPieceData, near: Vector2i, radius: int) -> bool:
 				if maxi(absi(dx), absi(dy)) != dist:
 					continue
 				var at: Vector2i = near + Vector2i(dx, dy)
+				if _shop_spots.any(func(o: Vector2i) -> bool: return maxi(absi(o.x - at.x), absi(o.y - at.y)) < SHOP_GAP):
+					continue
 				for t: int in 4:
-					if grid.check(d, at, t) == &"":
+					var why: StringName = grid.check(d, at, t)
+					if why == &"" or why == &"no_path":  # (no path yet: the rules lay one to the road)
 						if await _ask(&"place_piece", {"id": String(d.id), "x": at.x, "z": at.y, "turn": t}):
+							_shop_spots.append(at)
 							return true
 	return false
 

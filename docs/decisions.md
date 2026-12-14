@@ -6942,3 +6942,13 @@ with a ✕ and a click outside to close; a card chosen closes it. Used for the j
 each shop's own picture, the farm jobs' tools: GamePlay._job_cards) and in Settings (language, graphics). Also fixed:
 D557 had reset the save folder for probes too; it now returns to the player's folder only when leaving the dev account.
 Probe windows_shot --only=job_picker.
+
+## D560 — The dev account spread out; two reload bugs fixed (14 Dec 2026)
+The owner: "the dev account errors on entering: all the stalls together in one place, the same on the farm". DevAccount:
+the farm buildings set out 10 m apart over the east and south meadows (bought first), then the base land's edges,
+never on water (FarmLandRules.AREAS; their positions in the farm's edits); the market's shops each at least 5 cells from
+any other, a path laid to the road when there is none yet (place_piece's route). All 28 placed.
+Found on the way, for every player: (1) DetailCull.watch held the place in a lambda on the tree's node_added: after a
+reload (New game, the dev account) every new node raised "Lambda capture was freed"; it holds a WeakRef now and lets go
+of itself. (2) story_seen came back from JSON as 1.0, so story_seen.has(1) missed it and a chapter's opening scene
+played again after every load; loaded as whole numbers now.

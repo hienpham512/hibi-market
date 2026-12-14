@@ -13,9 +13,20 @@ const ONLY_UNDER: float = 0.2  # (radius in metres: bigger things are drawn at e
 ## Watches a place: every small mesh in it now and each one added later gets its range.
 static func watch(place: Node3D) -> void:
 	apply(place)
-	(Engine.get_main_loop() as SceneTree).node_added.connect(func(n: Node) -> void:  # (a place may be built off screen)
-		if n is MeshInstance3D and is_instance_valid(place) and place.is_ancestor_of(n):
+	# (D557: the place held loosely: after a reload (New game, the dev account) the old place is gone, and holding it
+	# directly made every node added afterwards an engine error; the listener lets go of itself then)
+	var tree := Engine.get_main_loop() as SceneTree
+	var ref: WeakRef = weakref(place)
+	var listener: Array = []
+	listener.append(func(n: Node) -> void:  # (a place may be built off screen)
+		var pl := ref.get_ref() as Node3D
+		if pl == null:
+			if tree.node_added.is_connected(listener[0]):
+				tree.node_added.disconnect(listener[0])
+			return
+		if n is MeshInstance3D and pl.is_ancestor_of(n):
 			_set_range(n as MeshInstance3D))
+	tree.node_added.connect(listener[0])
 
 
 static func apply(root: Node) -> void:

@@ -44,7 +44,7 @@ func _process(_delta: float) -> bool:
 		pl.switch_to(&"farm")
 	if stage == 2 and frame == 320:
 		pl.places[&"farm"].set_hour(11.0)
-		pl.places[&"farm"].camera.target_zoom = 0.6
+		pl.places[&"farm"].camera.target_zoom = 0.9
 	if stage == 2 and frame == 450:
 		root.get_texture().get_image().save_png("res://docs/screenshots/dev_farm.png")
 		return true

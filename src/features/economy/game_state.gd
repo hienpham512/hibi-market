@@ -713,7 +713,9 @@ func from_dict(d: Dictionary) -> void:
 	traps = d.get("traps", {})
 	animals_bought = _ints(d.get("animals_bought", {}))
 	chapter = int(d.get("chapter", 1))
-	story_seen = d.get("story_seen", [])
+	story_seen = []  # (D557: whole numbers again: JSON gives 1.0, and story_seen.has(1) missed it, so a scene came back)
+	for c: Variant in d.get("story_seen", []):
+		story_seen.append(int(c))
 	market_pieces = d.get("market_pieces", market_pieces)
 	market_pieces = market_pieces.filter(func(mp: Variant) -> bool:  # (polish-01: the market's obstacles are gone)
 		return not (mp is Dictionary and String((mp as Dictionary).get("id", "")).begins_with("obstacle_")))
