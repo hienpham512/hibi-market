@@ -1,11 +1,10 @@
 # HANDOFF — start here
 
-## Latest — 14 Dec, night (D578-D674, branch `feature/build-polish`, not merged or pushed)
-**Not run since the afternoon:** the tests and smoke play (the owner was playing all evening: no Godot or Blender runs
-while they play). Every change passed the headless LSP check (0 errors, 0 warnings); shaders (D669, D672) aren't
-covered by it. **Waiting for the owner to stop playing:** (1) the full tests: expect a few old fishing tests to need
-updating (catches now rolled by rarity, D662; the cast and strike, D665); (2) render the 55 new catches' pictures:
-`tools/capture_icons.sh` with the names in item_icons_real.py's NEW_CATCHES (D674), then look at them.
+## Latest — 14 Dec, late night (D578-D680, branch `feature/build-polish`, not merged or pushed)
+**All 445 tests pass** (D676: the tests brought up to today's game; trap catches, CJK fonts, line icons fixed). The 61
+catches are rendered and finished like photos (D674, D677-D680: real shapes, traced occlusion, gloss; the frog rebuilt).
+Every building wears a name banner with its picture, glowing at night (D675; the night glow not yet seen in a capture:
+the capture tool can't move the game clock).
 Done today, by area:
 - Water: bought in parts like land at the market and on the farm, maps with parts, zoom and pan, the part clicked
   opened close up, fishing helpers at the parts (D640-D654). Old Tetsu at each market part: hired, levelled, night
