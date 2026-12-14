@@ -844,24 +844,13 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 		var pnode: Node3D = held.node
 		pnode.remove_meta(&"foot_key")
 		return Overlap.has_room(p, Overlap.footprint(pnode), [pnode])
-	if held.type == "tree":  # (polish-04 #12: a planted tree moved: where a tree can grow, not on another)
-		if play.free_ground(p, at) != &"":
+	if held.type == "tree" or (held.type == "new" and String(held.entry.kind) == "sapling"):
+		# D630 (the owner: "why can't a tree be planted anywhere like the objects? change it"): a tree goes anywhere on
+		# the farm's land like any object (no tree meadow, no room round it); on water only a bought water
+		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
 			return false
-		for key: String in game.orchard:
-			if key.begins_with("tree:") and key != String(held.key):
-				var o: Vector3 = MarketRules.free_tree_position(key)
-				if Vector2(o.x - at.x, o.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
-					return false
-		return MarketRules.FREE_TREE_AREA.has_point(Vector2(at.x, at.z)) and FarmLandRules.on_farm_land(game, Vector2(at.x, at.z))
-	if held.type == "new" and String(held.entry.kind) == "sapling":
-		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):  # (D582)
-			return false
-		if play.free_ground(p, at) != &"" or not play.free_tree_at(at).is_empty():
-			return false
-		for op: Dictionary in _ops:  # (nor beside another sapling set down this session)
-			if bool(op.alive) and String(op.kind) == "tree" and Vector2(op.at.x - at.x, op.at.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
-				return false
-		return true
+		return not (p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL
+			and not game.waters_open.has(GamePlay.farm_water_at(at.x, at.z)))
 	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
 	# D582 (the owner: "anywhere they want, on condition they have bought that land"): on the farm's own land (the
 	# base land and the meadows bought)

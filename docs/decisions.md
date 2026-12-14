@@ -7460,3 +7460,9 @@ like the others): a workshop with a batch done, or a pen with an animal ready, i
 collect · click to open it", "<pen>: the animals are ready to collect"), again only after it was collected and is ready
 anew; clicking it opens that building's window (GamePlay.open_farm_building) wherever the player is. A stall's
 kitchen is not counted (it cooks as customers order).
+
+## D630 — Trees go anywhere on the farm's land, like objects (14 Dec 2026)
+The owner: "why can't trees be planted anywhere like the objects? change it". A sapling planted (from the hand or in
+build mode) or a tree moved now goes anywhere on the farm's own land (the base land and bought meadows), like any
+object: no tree meadow, no room kept round each tree, no checks against fields or paths; on water only a bought water
+(D619); never two on the same spot. Rules (plant_tree, move_tree) and both clients follow; test_orchard updated.

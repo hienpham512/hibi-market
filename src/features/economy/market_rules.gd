@@ -3417,16 +3417,14 @@ func _plant_tree(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if game.orchard.has(plot):
 		return _no(&"field_busy")
-	if plot.begins_with("tree:"):  # (free ground: in the meadow, room round it)
+	if plot.begins_with("tree:"):  # (free ground)
+		# D630 (the owner: "why can't a tree be planted anywhere like the objects? change it"): anywhere on the farm's
+		# own land, like any object (no tree meadow, no room kept round it); on water only a bought water
 		var at: Vector3 = free_tree_position(plot)
-		if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
+		if at == Vector3.INF:
 			return _no(&"not_here")
 		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
 			return _no(&"outside_land")  # (D582)
-		for other: String in game.orchard:
-			var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
-			if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
-				return _no(&"too_close")
 	if int(game.saplings.get(tree, 0)) <= 0:
 		return _no(&"no_saplings")
 	game.saplings[tree] = int(game.saplings[tree]) - 1
@@ -3450,16 +3448,10 @@ func _move_tree(r: BackendRequest) -> BackendResult:
 	if game.orchard.has(to):
 		return _no(&"field_busy")
 	var at: Vector3 = free_tree_position(to)
-	if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
+	if at == Vector3.INF:
 		return _no(&"not_here")
 	if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
-		return _no(&"outside_land")  # (D582)
-	for other: String in game.orchard:
-		if other == from:
-			continue
-		var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
-		if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
-			return _no(&"too_close")
+		return _no(&"outside_land")  # (D582; D630: anywhere on the farm's land, like any object)
 	game.orchard[to] = game.orchard[from]
 	game.orchard.erase(from)
 	return _ok()

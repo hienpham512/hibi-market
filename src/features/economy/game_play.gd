@@ -1760,6 +1760,8 @@ func _reason(error: StringName) -> String:
 		var tool: FarmItemData = game.farm_item_types[StringName(String(error).trim_prefix("needs_"))]
 		return tr("This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses.") % [tr(tool.display_name), tool.uses]
 	match error:
+		&"outside_land":  # (D630: a tree off the farm's land)
+			return tr("Not your land yet")
 		&"not_enough_coins", &"not_enough":
 			return tr("Not enough money yet.")
 		&"not_enough_fox":
@@ -6022,11 +6024,8 @@ func _plant_ring(p: PlaceBase, point: Vector3) -> void:
 	_ring.visible = point != Vector3.INF and held.begins_with("sapling:")
 	if not _ring.visible:
 		return
-	var ok: bool = free_ground(p, point) == &"" and free_tree_at(point).is_empty()
-	for key: String in game.orchard:
-		if ok and key.begins_with("tree:"):
-			var at: Vector3 = MarketRules.free_tree_position(key)
-			ok = Vector2(at.x - point.x, at.z - point.z).length() >= MarketRules.FREE_TREE_SPACING
+	# (D630: a tree goes anywhere on the farm's own land, like any object)
+	var ok: bool = FarmLandRules.on_farm_land(game, Vector2(point.x, point.z)) and not game.orchard.has(MarketRules.free_tree_key(point))
 	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if ok else Footprint.BAD
 	_ring.global_position = point + Vector3(0, 0.05, 0)
 
@@ -7038,7 +7037,7 @@ func free_ground(p: PlaceBase, point: Vector3) -> StringName:
 
 func _plant_free(p: PlaceBase, point: Vector3) -> void:
 	var tree: String = held.trim_prefix("sapling:")
-	var why: StringName = free_ground(p, point)
+	var why: StringName = &"" if FarmLandRules.on_farm_land(game, Vector2(point.x, point.z)) else &"outside_land"  # (D630)
 	if why != &"":
 		hud.toast(_reason(why))
 		return

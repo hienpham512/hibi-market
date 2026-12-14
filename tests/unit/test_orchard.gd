@@ -77,10 +77,10 @@ func test_trees_planted_anywhere() -> void:  # (D129, like Hibi Town)
 	assert_eq(here, "tree:-52:214")
 	assert_eq(MarketRules.free_tree_position(here), Vector3(-5.2, 0, 21.4), "the key gives the place back")
 	assert_true(_ask(&"plant_tree", {"plot": here, "tree": "persimmon"}).accepted, "planted on open grass")
-	assert_eq(_ask(&"plant_tree", {"plot": MarketRules.free_tree_key(Vector3(-4.0, 0, 21.4)), "tree": "persimmon"}).error,
-		&"too_close", "room round each tree")
+	assert_true(_ask(&"plant_tree", {"plot": MarketRules.free_tree_key(Vector3(-4.0, 0, 21.4)), "tree": "persimmon"}).accepted,
+		"D630: anywhere on the farm's land, like any object (no room kept round a tree)")
 	assert_eq(_ask(&"plant_tree", {"plot": MarketRules.free_tree_key(Vector3(90, 0, 0)), "tree": "persimmon"}).error,
-		&"not_here", "only on the farm's meadow")
+		&"outside_land", "never off the farm's land")
 	clock.time += (game.tree_types[&"persimmon"] as TreeData).first_seconds
 	assert_true(_ask(&"pick_fruit", {"plot": here}).accepted, "it bears like an orchard tree")
 	_teardown()
