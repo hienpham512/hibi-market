@@ -52,6 +52,8 @@ var tetsu: Dictionary = {}
 var seller_fixed: Dictionary = {}
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
 var day_orders: Dictionary = {}
+## D688: the past days' challenges, newest first: [{day, done (n), of (n), pack ("" none)}], 30 kept.
+var day_log: Array = []
 var fishers_refunded: bool = false  # (D656: the old waterside fishermen's hire paid back, once)
 var fishers_hired: Dictionary = {}  # plot -> UTC hired: the fishermen hired at the plots by the water (polish-02 #33)
 var boat_bought: Dictionary = {}  # cargo ship's away visit -> {fish: bought from the fishing boats} (polish-02 #36)
@@ -648,6 +650,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"tetsu": {},            # market water part -> Old Tetsu hired there (D656)
 	"seller_fixed": {},     # store -> true: its seller keeps the list as set (D668)
 	"day_orders": {},       # the orders of the day after the story (D671)
+	"day_log": [],          # the past days' challenges (D688)
 	"fishers_refunded": false,  # (D656)
 	"boat_bought": {},      # what was bought from the fishing boats this time (polish-02 #36)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)

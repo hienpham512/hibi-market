@@ -7882,3 +7882,23 @@ it, sized to the roof, carries the building's picture and name on both faces, an
 a shop's wooden kanban under a tiled cap; a restaurant's indigo noren on a bamboo pole; a farm workshop's charred board
 with a straw rope; a service's black lacquer, gold frame and letters, small gable; an attraction's vermilion frame with a
 torii-like beam. Lanterns glow at night.
+
+## D688 — Challenges get their own button, book and guides; Chapters shows its check (15 Dec 2026)
+The owner: "fix this UI" (the card's three buttons each a different look); "show what finishing them all gives"; "when
+the chapters are done, show the done check on the Chapters button; the challenges have their own button like Menu and
+Chapters"; "clicking a challenge opens its guide like a chapter's; the challenges' book button shows the challenges'
+book". The card's "?", book and fold are one look (round, line icons: help, book, minus/plus). Story over: Chapters
+wears a check and opens the chapters' book; a Challenges button shows or hides the day's list; the list ends with what
+finishing it all gives; a challenge row (and "?", for the first not done) opens its guide (what it asks, progress,
+reward, how to do it, Claim); the book button opens the challenges' book (Today, Past days from GameState.day_log, and
+what each pack can hold, with its odds).
+
+## D689 — The waters fish on and on (15 Dec 2026)
+The owner: "the waters can be fished continually, no cooldown". A water part never rests (only a pond's spot does); the
+helper's rod isn't drawn on the farm while the player is elsewhere (it spammed errors).
+
+## D690 — Old Tetsu catches what the player orders, from their Fish Book (15 Dec 2026)
+The owner: "the player can only order what is in their collection book; the fisherman's level decides how many kinds at
+once, so the player has to fish to fill the book". His card shows what he's catching and "What to catch": his water's
+catches as cards: those caught by the player can be chosen, up to 1/2/3 kinds at levels 1/2/3; the rest show "？ ·
+Catch it yourself first". He catches one of the ordered kinds each time (no order: his usual mostly-common catch).

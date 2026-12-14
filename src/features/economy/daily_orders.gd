@@ -88,6 +88,7 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"already")
 	if bool(game.day_orders.get("done", false)) and not bool(game.day_orders.get("claimed", false)):
 		return BackendResult.refuse("", &"claim_first")  # (a pack earned is never lost to the next day)
+	_log_day()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("daily" + str(day) + str(game.next_uid))
 	var pool: Array = _candidates(rng)
@@ -215,6 +216,19 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 
 # --- D683 (the owner: "a reward for each too, not just coins: it can be anything") ----------------------------------
 
+## D688: the list that ends goes into the challenges' book: how many were done, the pack it gave.
+func _log_day() -> void:
+	var d: Dictionary = game.day_orders
+	if d.is_empty() or d.get("logged", false):
+		return
+	var tasks: Array = d.get("tasks", [])
+	var done: int = tasks.filter(func(t: Dictionary) -> bool: return progress(game, t) >= int(t.target)).size()
+	game.day_log.push_front({"day": int(d.get("day", 0)), "done": done, "of": tasks.size(), "pack": String(d.get("pack", ""))})
+	if game.day_log.size() > 30:
+		game.day_log.resize(30)
+	d["logged"] = true
+
+
 ## A challenge's own reward: kokorozuke, materials, seeds, a farm item (fertilizer, a fish trap), a land deed (rare) or a
 ## decoration; {kind, id, n}.
 func _task_reward(rng: RandomNumberGenerator) -> Dictionary:
@@ -329,6 +343,7 @@ func _daily_claim(_r: BackendRequest) -> BackendResult:
 			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 			decor.append(model)
 	game.day_orders["claimed"] = true
+	game.day_orders["pack"] = kind
 	game.record(&"daily_pack")
 	game.notify()
 	return BackendResult.accept("", {"pack": kind, "coins": coins, "kokoro": kokoro, "items": items, "decor": decor})

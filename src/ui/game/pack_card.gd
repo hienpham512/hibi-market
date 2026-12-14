@@ -8,6 +8,7 @@ extends CanvasLayer
 signal closed
 
 const COLOURS: Dictionary = {"normal": Color(1.0, 0.82, 0.48), "fine": Color(0.48, 0.74, 1.0), "grand": Color(1.0, 0.62, 0.86)}
+const NAMES: Dictionary = {"normal": "Reward pack", "fine": "Fine reward pack", "grand": "Grand reward pack"}
 const _WORDS: Array = ["Reward pack", "Fine reward pack", "Grand reward pack", "Orders of the day: all done!"]  # i18n
 
 var pack: String = "normal"

@@ -4256,10 +4256,11 @@ func _fish(r: BackendRequest) -> BackendResult:
 	if not part.is_valid_int() and not game.water_plots.has(part):  # (D656: the market's parts too)
 		return _no(&"water_closed")
 	var by: String = String(r.payload.get("by", ""))
-	if by.is_empty() or part.is_valid_int():
+	# (D689, the owner: "the waters can be fished on and on, no cooldown": only a pond spot rests; a water part never)
+	if part.is_valid_int():
 		if fish_left(game, spot, water) > 0:
 			return _no(&"not_ready")
-	elif helper_fish_left(game, by) > 0:  # (D659: a helper at a water part: their own catch time)
+	elif not by.is_empty() and helper_fish_left(game, by) > 0:  # (D659: a helper at a water part: their own catch time)
 		return _no(&"not_ready")
 	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
 		return _no(&"no_tool")

@@ -106,7 +106,10 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	if level <= 1 and basket_count(t) >= TETSU_BASKET:
 		return BackendResult.refuse("", &"basket_full")
 	var roll: int = hash(part + str(game.now()))
-	var caught: ItemData = CatchRoll.roll(game, String(info.water), CatchRoll.HELPER, roll)  # (D662: mostly the common fish)
+	# (D690: what the player ordered (from their Fish Book), one of them each time; no order: his own mostly-common catch)
+	var order: Array = t.get("order", [])
+	var caught: ItemData = game.items.get(StringName(String(order[posmod(roll, order.size())]))) as ItemData if not order.is_empty() \
+		else CatchRoll.roll(game, String(info.water), CatchRoll.HELPER, roll)  # (D662: mostly the common fish)
 	if caught == null:
 		return BackendResult.refuse("", &"bad_request")
 	var fish: String = String(caught.id)
@@ -178,6 +181,33 @@ func _tetsu_night(r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {})
 
 
+## D690 (the owner: "the player can only order what is in their collection book, and the fisherman's level decides how
+## many kinds can be ordered at once: so the player has to fish to fill the book"): tetsu_order {part, fish: [ids]}.
+static func tetsu_kinds(level: int) -> int:
+	return clampi(level, 1, 3)
+
+
+func _tetsu_order(r: BackendRequest) -> BackendResult:
+	var part := String(r.payload.get("part", ""))
+	var t: Dictionary = game.tetsu.get(part, {})
+	var info: Dictionary = _market_part(part)
+	if t.is_empty() or info.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	var want: Array = r.payload.get("fish", [])
+	if want.size() > tetsu_kinds(int(t.get("level", 1))):
+		return BackendResult.refuse("", &"too_many")
+	for id: Variant in want:
+		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if it == null or it.kind != ItemData.Kind.FISH or String(it.water) != String(info.water):
+			return BackendResult.refuse("", &"bad_request")
+		if int(game.lifetime.get("catch_" + String(id), 0)) <= 0:
+			return BackendResult.refuse("", &"not_in_book")
+	t["order"] = want.duplicate()
+	game.tetsu[part] = t
+	game.notify()
+	return BackendResult.accept("", {"order": want})
+
+
 ## The old waterside fishermen's hires paid back (they are gone), once.
 func _refund_fishers(_r: BackendRequest) -> BackendResult:
 	if game.fishers_refunded:
@@ -201,7 +231,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"drop_lost", &"pick_lost", &"return_lost", &"herbal_new", &"deliver_herbal", &"buy_fish", &"hire_fisher",
-			&"hire_tetsu", &"tetsu_catch", &"tetsu_collect", &"tetsu_level", &"tetsu_night", &"refund_fishers"]:
+			&"hire_tetsu", &"tetsu_catch", &"tetsu_collect", &"tetsu_level", &"tetsu_night", &"refund_fishers", &"tetsu_order"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 

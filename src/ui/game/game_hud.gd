@@ -105,8 +105,16 @@ var _burger: Button                    # (polish-02 #17)
 var _burger_card: UiPanel
 var _chapters: Button
 ## D594: every chapter done: the Chapters button opens their book.
-var story_done: bool = false
+var story_done: bool = false:
+	set(v):
+		story_done = v
+		_refresh_story_buttons()
 signal chapters_book_pressed
+## D688: the end game's own book (the days' challenges, their packs).
+signal challenges_book_pressed
+var _challenges: Button
+var _hint_b: Button
+var _book_b: Button
 var _goals_hidden: bool = false        # (Chapters hides or shows the chapter's goals)
 var _customers: HBoxContainer          # (polish-02 #19: customers in town now)
 ## D247: the interface is hidden (Hide UI): only the notifications and a small eye to bring it back.
@@ -294,6 +302,15 @@ func _ready() -> void:
 			return
 		_goals_hidden = not _goals_hidden)
 	row2.add_child(_chapters)
+	# D688 (the owner: "when the chapters are done, show the done check on Chapters; the challenges have their own
+	# button like Menu and Chapters"): Challenges shows or hides the day's list
+	_challenges = _labelled_button("star", tr("Challenges"))
+	_challenges.tooltip_text = tr("The orders of the day")
+	_challenges.visible = false
+	_challenges.pressed.connect(func() -> void:
+		_burger_card.visible = false
+		_goals_hidden = not _goals_hidden)
+	row2.add_child(_challenges)
 	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_burger_card.name = "BurgerMenu"
 	_burger_card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -465,33 +482,37 @@ func _ready() -> void:
 	head.add_child(_goals_title)
 	# polish-04 #38 (the owner: "a chapter hint button: a hint for the current step; it can point at the right building
 	# or button"): a small round "?" at the card's top right
-	var hint_b: Button = UiStyle.button("?", 12)
+	# (D688, the owner: "fix this UI": the three buttons one look: round, a line icon each)
+	var hint_b: Button = Icons.round_button("help", tr("Hint: what to do next"), 30.0)
 	hint_b.name = "Hint"
-	hint_b.tooltip_text = tr("Hint: what to do next")
-	hint_b.custom_minimum_size = Vector2(26, 26)
 	hint_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	hint_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint_b.pressed.connect(func() -> void: hint_pressed.emit())
 	head.add_child(hint_b)
+	_hint_b = hint_b
 	# D606 (the owner: "clicking Chapters should give the option to view the chapters' book, even before it is done"):
 	# a book beside the "?" opens it
-	var book_b: Button = Icons.round_button("book", tr("The chapters' book"), 26.0)
+	var book_b: Button = Icons.round_button("book", tr("The chapters' book"), 30.0)
 	book_b.name = "ChaptersBook"
 	book_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	book_b.mouse_filter = Control.MOUSE_FILTER_STOP
-	book_b.pressed.connect(func() -> void: chapters_book_pressed.emit())
+	book_b.pressed.connect(func() -> void:
+		if story_done:  # (D688: the challenges' own book once the story is over)
+			challenges_book_pressed.emit()
+		else:
+			chapters_book_pressed.emit())
 	head.add_child(book_b)
+	_book_b = book_b
 	# D682 (the owner, the orders of the day's card: "this should be foldable"): a fold button: the list hides, the
 	# title (the chapter, or the day's time left) stays
-	var fold_b: Button = UiStyle.button("-", 12)  # (plain signs: every font has them)
+	var fold_b: Button = Icons.round_button("minus", tr("Fold or unfold the list"), 30.0)
 	fold_b.name = "Fold"
-	fold_b.tooltip_text = tr("Fold or unfold the list")
-	fold_b.custom_minimum_size = Vector2(26, 26)
 	fold_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	fold_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	fold_b.pressed.connect(func() -> void:
 		_goals_folded = not _goals_folded
-		fold_b.text = "+" if _goals_folded else "-"
+		for pic: Node in fold_b.find_children("*", "TextureRect", true, false):
+			(pic as TextureRect).texture = Icons.line_texture("plus" if _goals_folded else "minus")
 		_goals.visible = not _goals_folded
 		_goals_card.reset_size())
 	head.add_child(fold_b)
@@ -575,6 +596,17 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 
 
 ## D463: a button with its line icon and its name side by side (Menu, Chapters), in the lantern-night look.
+## D688: the story over: Chapters wears its check (and opens the chapters' book), Challenges appears.
+func _refresh_story_buttons() -> void:
+	if _chapters == null:
+		return
+	_chapters.text = tr("Chapters") + ("  ✓" if story_done else "")
+	_chapters.icon = Icons.line_texture("check" if story_done else "book")
+	_challenges.visible = story_done
+	if _book_b != null:
+		_book_b.tooltip_text = tr("The challenges' book") if story_done else tr("The chapters' book")
+
+
 func _labelled_button(icon_id: String, text: String) -> Button:
 	var b: Button = UiStyle.night_button(text, 11)
 	b.icon = Icons.line_texture(icon_id)

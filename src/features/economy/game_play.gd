@@ -66,6 +66,7 @@ func _ready() -> void:
 	add_child(walk)
 	hud.walk_pressed.connect(walk.toggle)
 	hud.chapters_book_pressed.connect(func() -> void: open_chapters_book())  # (D594)
+	hud.challenges_book_pressed.connect(open_challenges_book)  # (D688)
 	hud.time_pressed.connect(open_time)  # (D627; its price is on the card: no dry-run confirmation, which would move the clock)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
@@ -258,6 +259,14 @@ func show_chapter_hint() -> void:
 			if g == null:
 				g = goal
 	if g == null:
+		if game.story_seen.has(-1):  # (D688: the day's challenges: the first one not done, its guide)
+			var tasks: Array = game.day_orders.get("tasks", [])
+			for i: int in tasks.size():
+				if DailyOrders.progress(game, tasks[i]) < int((tasks[i] as Dictionary).target):
+					open_day_task_guide(i)
+					return
+			hud.toast(tr("Every challenge is done today."))
+			return
 		hud.toast(tr("Nothing left in this chapter: the next one starts soon."))
 		return
 	var where: String = GoalGuide.where(g)
@@ -9461,6 +9470,8 @@ func _part_shore(farm: PlaceBase, part: String) -> Vector3:
 ## D651: a fishing rod in someone's hands, its line out to a float on the water at `into` (a few metres out).
 ## `who`: a helper's id, or "player" (Hana when walking, else the shore itself).
 func _cast_rod(farm: PlaceBase, who: String, into: Vector3, shore: Vector3 = Vector3.INF) -> Node3D:
+	if farm == null or not farm.is_inside_tree():
+		return null  # (D689: the helper fishes on while the player is elsewhere: nothing to show)
 	var fb := farm as FarmBase
 	var c: Node3D = fb.life.helpers.get(who) as Node3D if fb != null and fb.life != null and who != "player" else null
 	if who == "player" and walk != null and walk.active and walk.hero != null:
@@ -9525,11 +9536,7 @@ func _fish_part(farm: PlaceBase, part: String) -> void:
 	if MarketRules.tool_uses(game, "tool_rod") <= 0:
 		hud.toast(tr("You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."))
 		return
-	var left: int = MarketRules.fish_left(game, key, water)
-	if left > 0:
-		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
-		return
-	var c2: Vector2 = info.centre
+	var c2: Vector2 = info.centre  # (D689: a water part fishes on and on: no waiting)
 	var shore: Vector3 = _part_shore(farm, part)
 	var stand: Vector3 = walk.hero.global_position if walk != null and walk.active and walk.hero != null else shore
 	if stand == Vector3.INF:
@@ -9940,8 +9947,9 @@ func _show_day_orders() -> void:
 		elif String(task.kind) == "build_town":
 			var tt: TownBuildingData = game.town_types.get(StringName(String(task.item))) as TownBuildingData
 			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
+		var guide_at: int = ti
 		var row: Dictionary = {"icon": pic, "text": day_task_text(task) + _reward_text(task), "have": have, "target": int(task.target),
-			"done": have >= int(task.target)}
+			"done": have >= int(task.target), "guide": func() -> void: open_day_task_guide(guide_at)}  # (D688: like a chapter's)
 		if have >= int(task.target) and task.has("reward") and not bool(task.get("claimed", false)):
 			var at: int = ti
 			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
@@ -9955,6 +9963,9 @@ func _show_day_orders() -> void:
 	elif bool(d.get("claimed", false)):
 		rows = [{"icon": "bundle", "text": tr("Today's orders are done. A new list comes with the next day."), "have": 1, "target": 1,
 			"done": false, "note": true}]
+	else:  # (D688, the owner: "show the player what they get for finishing them all")
+		rows.append({"icon": "bundle", "text": tr("Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"),
+			"have": 0, "target": 1, "done": false, "note": true})
 	var left: int = maxi(0, DailyOrders.seconds_left(game))
 	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
 	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s" % [r.text, int(r.have), str(r.has("claim"))]))
@@ -9997,6 +10008,120 @@ func _claim_day_task(i: int) -> void:
 	hud.fly(icon, get_viewport().get_visible_rect().size * 0.3, "storehouse" if String(rw.kind) != "kokoro" else "kitsunebi", mini(4, int(rw.n)))
 	_day_sig = ""
 	_show_goals()
+
+
+## D688 (the owner: "clicking a challenge opens its guide, like a chapter's"): the day's challenges in one window, a
+## tab each: what it asks, how far it is, what it gives, how to do it, and where.
+const DAY_STEPS: Dictionary = {
+	"sell_item": ["Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it).", "Each one a customer buys counts."],  # i18n
+	"sell_family": ["Keep those places stocked (Setup), and their sellers working.", "Every good sold there counts."],  # i18n
+	"sell_any": ["Keep every stall and store stocked; more places, more sales.", "Every good sold counts, by day and by night."],  # i18n
+	"earn": ["Sell your dearer goods and dishes: what customers pay counts.", "Tips and today's special prices help."],  # i18n
+	"make_item": ["Click the workshop that makes it, choose its recipe, collect it when done.", "No workshop yet? Tama's store, Factories."],  # i18n
+	"grow_item": ["Plant its seeds on your plots (seeds at Tama's store).", "Harvest when ripe: each one counts."],  # i18n
+	"catch": ["Click water you own with a rod, wait for the bite, click.", "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."],  # i18n
+	"catch_rare": ["Fish the waters: bigger shadows are more often rare.", "A perfect strike gives better odds."],  # i18n
+	"gather": ["Travel to the forest or the mountain (Map) and gather with the right tool.", "Tools at Iwao's shop."],  # i18n
+	"export": ["When the trade ship is in port, load its crates (Orders, Ships).", "Each crate counts."],  # i18n
+	"import": ["When the trade ship is in port, buy its goods.", "Each good bought counts."],  # i18n
+	"orders": ["Take customers' orders in the market and deliver them.", "Each order delivered counts."],  # i18n
+	"sell_night": ["Keep your stalls open after dusk: spirits come to buy.", "A night seller helps."],  # i18n
+	"requests": ["Neighbours with a wish show it over their heads: bring what they ask.", "Each one counts."],  # i18n
+	"feed": ["Feed your animals at their pens (feed from the feed mill).", "Each feeding counts."],  # i18n
+	"care": ["Water, prune or brush your trees and flowers after picking.", "Each care counts."],  # i18n
+	"build_farm": ["Buy it at Tama's store (Factories or Animal pens) and place it on your farm."],  # i18n
+	"build_town": ["Open Build (B) in the market and place it on your land."],  # i18n
+	"upgrade_town": ["Click the place and open its Upgrade tab."],  # i18n
+	"hire_seller": ["Hire a seller (Staff) and set them to that place."],  # i18n
+	"plots": ["Buy plots at Tama's store (Land), or click a locked plot."],  # i18n
+	"new_fish": ["Fish other waters and parts: each has its own catches.", "The Fish Book shows what you haven't caught."],  # i18n
+	"new_animal": ["Set traps in the forest's lake or cave, or chase animals in the woods."],  # i18n
+	"atmosphere": ["Place decorations, lanterns and attractions in the market."],  # i18n
+	"decorate": ["Place decorations with Build, in the market or on the farm."],  # i18n
+	"furnish": ["Open the farmhouse and its Build: place furniture."],  # i18n
+}
+
+
+func open_day_task_guide(at: int = 0) -> void:
+	var tasks: Array = game.day_orders.get("tasks", [])
+	if tasks.is_empty():
+		return
+	var w := CatalogWindow.new()
+	w.title = tr("Orders of the day")
+	for i: int in tasks.size():
+		var t: Dictionary = tasks[i]
+		var idx: int = i
+		w.tabs.append([String(DAY_ICONS.get(String(t.kind), "star")), day_task_text(t), func(win: CatalogWindow) -> void: _fill_day_task(win, idx)])
+	w.tab = clampi(at, 0, tasks.size() - 1)
+	open_window(w)
+
+
+func _fill_day_task(w: CatalogWindow, i: int) -> void:
+	var tasks: Array = game.day_orders.get("tasks", [])
+	if i >= tasks.size():
+		return
+	var t: Dictionary = tasks[i]
+	var have: int = DailyOrders.progress(game, t)
+	w.row(_plain(day_task_text(t), 14, Color("ffd27a")))
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 18)
+	line.add_child(Icons.amount("star", "%d/%d" % [have, int(t.target)], 26.0, UiStyle.GOOD if have >= int(t.target) else UiPanel.TEXT))
+	if t.has("reward"):
+		line.add_child(Icons.amount("bundle", _reward_words(t.reward) + ("  ✓" if bool(t.get("claimed", false)) else ""), 26.0, Color("ffd27a")))
+	line.add_child(Icons.amount("clock", tr("%s left") % OrderRings.time_text(maxi(0, DailyOrders.seconds_left(game))), 26.0, UiPanel.TEXT))
+	w.row(line)
+	w.row(_plain(tr("How to do it"), 11, Color(UiPanel.TEXT, 0.7)))
+	for step: Variant in DAY_STEPS.get(String(t.kind), []):
+		var r := HBoxContainer.new()
+		r.add_theme_constant_override(&"separation", 10)
+		r.add_child(_plain("•", 12, Color("ffd27a")))
+		r.add_child(_wrapped(tr(String(step)), 10, UiPanel.TEXT))
+		w.row(r)
+	if have >= int(t.target) and t.has("reward") and not bool(t.get("claimed", false)):
+		var claim: Button = UiStyle.button(tr("Claim"), 11)
+		claim.icon = Icons.best("coin")
+		claim.add_theme_constant_override(&"icon_max_width", 24)
+		claim.pressed.connect(func() -> void:
+			await _claim_day_task(i)
+			_refresh_window())
+		w.row(claim)
+
+
+## D688 (the owner: "the challenges' book button shows the challenges' book, not the chapters'"): today's list, the past
+## days (how many done, the pack), and what a pack can hold.
+func open_challenges_book() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("The challenges' book")
+	w.tabs = [["star", tr("Today"), _book_today], ["clock", tr("Past days"), _book_past], ["bundle", tr("Reward packs"), _book_packs]]
+	open_window(w)
+
+
+func _book_today(win: CatalogWindow) -> void:
+	var tasks: Array = game.day_orders.get("tasks", [])
+	for i: int in tasks.size():
+		var t: Dictionary = tasks[i]
+		var idx: int = i
+		var have: int = DailyOrders.progress(game, t)
+		win.card(String(DAY_ICONS.get(String(t.kind), "star")), day_task_text(t), "%d/%d" % [have, int(t.target)] + _reward_text(t),
+			true, func() -> void: open_day_task_guide(idx), UiStyle.GOOD if have >= int(t.target) else Color("ffd27a"))
+
+
+func _book_past(win: CatalogWindow) -> void:
+	if game.day_log.is_empty():
+		win.note(tr("No day has ended yet."))
+	for e: Variant in game.day_log:
+		var d: Dictionary = e
+		var pack: String = String(d.get("pack", ""))
+		win.row(_plain(tr("Day %d") % int(d.day) + "  ·  " + tr("%d of %d done") % [int(d.done), int(d.of)] + "  ·  "
+			+ (tr(String(PackCard.NAMES.get(pack, "Reward pack"))) if not pack.is_empty() else tr("no pack")), 11,
+			UiStyle.GOOD if int(d.done) >= int(d.of) else UiPanel.TEXT))
+
+
+func _book_packs(win: CatalogWindow) -> void:
+	win.note(tr("Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."))
+	win.card("bundle", tr("Reward pack"), tr("7 in 10"), true, func() -> void: pass, PackCard.COLOURS["normal"])
+	win.card("bundle", tr("Fine reward pack"), tr("1 in 4: twice as much, a finer decoration"), true, func() -> void: pass, PackCard.COLOURS["fine"])
+	win.card("bundle", tr("Grand reward pack"), tr("1 in 20: three times as much, land deeds"), true, func() -> void: pass, PackCard.COLOURS["grand"])
 
 
 func day_task_text(t: Dictionary) -> String:
@@ -12690,6 +12815,12 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 					hud.bubble.close()
 					hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level)),
 				game.coins >= cost, Money.t("%d銭") % cost, &"buy")
+		var order: Array = t.get("order", [])  # (D690: what he catches: the player's choice from their Fish Book)
+		b.text(tr("Catching: %s") % (", ".join(order.map(func(id: Variant) -> String: return _thing_name(String(id)))) if not order.is_empty()
+			else tr("whatever bites")))
+		b.action("ayu", tr("What to catch"), func() -> void:
+			hud.bubble.close()
+			open_tetsu_order(market, part), true, "%d/%d" % [order.size(), TownServices.tetsu_kinds(level)])
 		if not bool(t.get("night", false)):
 			# (D666, the owner: "show how many there are and how many are missing": each with its picture, have / need,
 			# red while short, and how many more)
@@ -12750,6 +12881,45 @@ func _shore_seat(market: MarketBase, near: Vector2) -> Array:
 
 func _fisher_at(_market: MarketBase, _point: Vector3) -> String:
 	return _id_under(_fishers)
+
+
+## D690 (the owner: "order only what is in the collection book; his level decides how many kinds at once"): his water's
+## catches as cards: those the player has caught can be chosen (up to his level's number), the others shown as "？"
+## ("catch it yourself first").
+var _tetsu_pick: Array = []
+
+
+func open_tetsu_order(market: MarketBase, part: String) -> void:
+	_tetsu_pick = (game.tetsu.get(part, {}) as Dictionary).get("order", []).duplicate()
+	var w := CatalogWindow.new()
+	w.title = tr("Old Tetsu") + "  ·  " + tr("What to catch")
+	w.tabs = [["ayu", tr("What to catch"), func(win: CatalogWindow) -> void: _fill_tetsu_order(win, market, part)]]
+	open_window(w)
+
+
+func _fill_tetsu_order(w: CatalogWindow, market: MarketBase, part: String) -> void:
+	var t: Dictionary = game.tetsu.get(part, {})
+	var info: Dictionary = MarketRules.water_plots(market.terrain).get(part, {})
+	var most: int = TownServices.tetsu_kinds(int(t.get("level", 1)))
+	w.note(tr("Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first.") % most
+		+ "  " + tr("Chosen: %d/%d") % [_tetsu_pick.size(), most])
+	for item: ItemData in _sorted_items(ItemData.Kind.FISH):
+		if String(item.water) != String(info.get("water", "")):
+			continue
+		var known: bool = int(game.lifetime.get("catch_" + String(item.id), 0)) > 0
+		var id: String = String(item.id)
+		var chosen: bool = _tetsu_pick.has(id)
+		var c: Button = w.card(id, tr(item.display_name) if known else "？", (tr("Chosen") if chosen else tr("Choose")) if known
+			else tr("Catch it yourself first"), known and (chosen or _tetsu_pick.size() < most), func() -> void:
+				if _tetsu_pick.has(id):
+					_tetsu_pick.erase(id)
+				elif _tetsu_pick.size() < most:
+					_tetsu_pick.append(id)
+				await ask(&"tetsu_order", {"part": part, "fish": _tetsu_pick})
+				_refresh_window(), UiStyle.GOOD if chosen else (FishCatchCard.RARITY_COLOURS.get(item.rarity, Color.WHITE) as Color))
+		if not known:
+			for pic: Node in c.find_children("*", "TextureRect", true, false):
+				(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
 
 
 # --- the sea's ships (D259) ---------------------------------------------------------------------------------------------
