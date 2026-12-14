@@ -435,6 +435,9 @@ msgstr "씨앗 백 개 심기"
 msgid "A hundred sold"
 msgstr "백 개 판매"
 
+msgid "A legendary catch!"
+msgstr "전설의 대물!"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
 
@@ -500,6 +503,9 @@ msgstr "토끼 한 마리"
 
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
+
+msgid "A rare catch!"
+msgstr "희귀한 대물!"
 
 msgid "A rare customer"
 msgstr "희귀 손님"
@@ -692,6 +698,9 @@ msgstr "명소: 사람들이 즐기러 오는 곳"
 
 msgid "An empty orchard plot"
 msgstr "빈 과수원 자리"
+
+msgid "An epic catch!"
+msgstr "굉장한 대물!"
 
 msgid "An epic customer"
 msgstr "에픽 손님"
@@ -1298,6 +1307,9 @@ msgstr "%s에서 잡혀요: 그곳의 낚시터를 클릭하세요(먼저 물가
 
 msgid "Caught at the farm's waters: click a fishing spot"
 msgstr "농장 물가에서 잡혀요: 낚시터를 클릭하세요"
+
+msgid "Caught!"
+msgstr "잡았다!"
 
 msgid "Change"
 msgstr "바꾸기"
@@ -4212,6 +4224,9 @@ msgstr "새 칭호: %s"
 msgid "New to try:"
 msgstr "새로 해 볼 것:"
 
+msgid "New!"
+msgstr "새로운!"
+
 msgid "New: you can hire staff!"
 msgstr "새로 열림: 일꾼을 고용할 수 있어요!"
 
@@ -4478,6 +4493,9 @@ msgstr "알림"
 
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "지금은 %s. 작물과 작업장은 제 시간대로 가고, 빛·손님·시장의 하루가 옮겨져요."
+
+msgid "Now! Click!"
+msgstr "지금! 클릭!"
 
 msgid "Now: %s"
 msgstr "지금: %s"
@@ -6750,6 +6768,12 @@ msgstr "내일"
 msgid "Too close to another tree."
 msgstr "다른 나무와 너무 가까워요."
 
+msgid "Too early: it swam off."
+msgstr "너무 빨랐어요: 헤엄쳐 가 버렸어요."
+
+msgid "Too late: it got away."
+msgstr "너무 늦었어요: 놓쳤어요."
+
 msgid "Too late: that order ran out."
 msgstr "늦었어요: 주문 시간이 끝났어요."
 
@@ -7058,6 +7082,9 @@ msgstr "임금"
 
 msgid "Wages"
 msgstr "급료"
+
+msgid "Wait for the bite, then click!  (right-click: reel in)"
+msgstr "입질을 기다렸다가 클릭! (우클릭: 줄 감기)"
 
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
@@ -7721,6 +7748,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕"
+msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

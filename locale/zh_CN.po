@@ -435,6 +435,9 @@ msgstr "播种一百次"
 msgid "A hundred sold"
 msgstr "卖出一百件"
 
+msgid "A legendary catch!"
+msgstr "传说级渔获！"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
 
@@ -500,6 +503,9 @@ msgstr "一只兔子"
 
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
+
+msgid "A rare catch!"
+msgstr "稀有渔获！"
 
 msgid "A rare customer"
 msgstr "稀有客人"
@@ -692,6 +698,9 @@ msgstr "名胜：人们来游玩的地方"
 
 msgid "An empty orchard plot"
 msgstr "空的果园地块"
+
+msgid "An epic catch!"
+msgstr "史诗级渔获！"
 
 msgid "An epic customer"
 msgstr "史诗级客人"
@@ -1298,6 +1307,9 @@ msgstr "在%s钓到：点那里的钓点（先开放水域：水域）"
 
 msgid "Caught at the farm's waters: click a fishing spot"
 msgstr "在农场的水域钓到：点一个钓点"
+
+msgid "Caught!"
+msgstr "钓到了！"
 
 msgid "Change"
 msgstr "更换"
@@ -4212,6 +4224,9 @@ msgstr "新称号：%s"
 msgid "New to try:"
 msgstr "新解锁："
 
+msgid "New!"
+msgstr "新！"
+
 msgid "New: you can hire staff!"
 msgstr "新内容：可以雇人了！"
 
@@ -4478,6 +4493,9 @@ msgstr "通知"
 
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "现在是%s。作物和作坊按自己的时间走；光线、客人和集市的一天会变动。"
+
+msgid "Now! Click!"
+msgstr "就是现在！点击！"
 
 msgid "Now: %s"
 msgstr "现在：%s"
@@ -6750,6 +6768,12 @@ msgstr "明天"
 msgid "Too close to another tree."
 msgstr "离另一棵树太近了。"
 
+msgid "Too early: it swam off."
+msgstr "太早了：它游走了。"
+
+msgid "Too late: it got away."
+msgstr "太晚了：它跑了。"
+
 msgid "Too late: that order ran out."
 msgstr "太晚了：订单已超时。"
 
@@ -7058,6 +7082,9 @@ msgstr "工资"
 
 msgid "Wages"
 msgstr "工钱"
+
+msgid "Wait for the bite, then click!  (right-click: reel in)"
+msgstr "等鱼咬钩，然后点击！（右键：收线）"
 
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "等作物图标在田地上方跳动。"
@@ -7721,6 +7748,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"
+
+msgid "✕"
+msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

@@ -435,6 +435,9 @@ msgstr "Сто посевов"
 msgid "A hundred sold"
 msgstr "Сто продаж"
 
+msgid "A legendary catch!"
+msgstr "Легендарный улов!"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Прибыл легендарный гость: %s"
 
@@ -500,6 +503,9 @@ msgstr "Кролик"
 
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
+
+msgid "A rare catch!"
+msgstr "Редкий улов!"
 
 msgid "A rare customer"
 msgstr "Редкий гость"
@@ -692,6 +698,9 @@ msgstr "Достопримечательность: сюда приходят о
 
 msgid "An empty orchard plot"
 msgstr "Пустой участок сада"
+
+msgid "An epic catch!"
+msgstr "Эпический улов!"
 
 msgid "An epic customer"
 msgstr "Эпический гость"
@@ -1298,6 +1307,9 @@ msgstr "Ловится: %s; щёлкните место для рыбалки (�
 
 msgid "Caught at the farm's waters: click a fishing spot"
 msgstr "Ловится в водах фермы: щёлкните место для рыбалки"
+
+msgid "Caught!"
+msgstr "Поймал!"
 
 msgid "Change"
 msgstr "Сменить"
@@ -4212,6 +4224,9 @@ msgstr "Новый титул: %s"
 msgid "New to try:"
 msgstr "Новое:"
 
+msgid "New!"
+msgstr "Новое!"
+
 msgid "New: you can hire staff!"
 msgstr "Новое: можно нанимать работников!"
 
@@ -4478,6 +4493,9 @@ msgstr "Уведомления"
 
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "Сейчас %s. Посевы и мастерские идут своим временем; меняются свет, покупатели и рыночный день."
+
+msgid "Now! Click!"
+msgstr "Сейчас! Жмите!"
 
 msgid "Now: %s"
 msgstr "Сейчас: %s"
@@ -6750,6 +6768,12 @@ msgstr "Завтра"
 msgid "Too close to another tree."
 msgstr "Слишком близко к другому дереву."
 
+msgid "Too early: it swam off."
+msgstr "Слишком рано: уплыла."
+
+msgid "Too late: it got away."
+msgstr "Слишком поздно: ушла."
+
 msgid "Too late: that order ran out."
 msgstr "Поздно: заказ истёк."
 
@@ -7058,6 +7082,9 @@ msgstr "Жалованье"
 
 msgid "Wages"
 msgstr "Жалованье"
+
+msgid "Wait for the bite, then click!  (right-click: reel in)"
+msgstr "Дождитесь поклёвки и жмите! (ПКМ: смотать)"
 
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "Ждите, пока над грядкой не запрыгает картинка урожая."
@@ -7721,6 +7748,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕"
+msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

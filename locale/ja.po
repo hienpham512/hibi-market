@@ -435,6 +435,9 @@ msgstr "種まき百回"
 msgid "A hundred sold"
 msgstr "百個売れた"
 
+msgid "A legendary catch!"
+msgstr "伝説の大物！"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "伝説のお客さまがいらっしゃいました：%s"
 
@@ -500,6 +503,9 @@ msgstr "ウサギを1羽"
 
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
+
+msgid "A rare catch!"
+msgstr "珍しい獲物！"
 
 msgid "A rare customer"
 msgstr "珍しいお客さん"
@@ -692,6 +698,9 @@ msgstr "名所：人が楽しみに訪れる場所"
 
 msgid "An empty orchard plot"
 msgstr "空いた果樹の区画"
+
+msgid "An epic catch!"
+msgstr "すごい大物！"
 
 msgid "An epic customer"
 msgstr "すごいお客さん"
@@ -1298,6 +1307,9 @@ msgstr "%sで釣れます：釣り場をクリック（先に水辺を開放：�
 
 msgid "Caught at the farm's waters: click a fishing spot"
 msgstr "農場の水辺で釣れます：釣り場をクリック"
+
+msgid "Caught!"
+msgstr "釣れた！"
 
 msgid "Change"
 msgstr "交換"
@@ -4212,6 +4224,9 @@ msgstr "新しい称号：%s"
 msgid "New to try:"
 msgstr "新しく試せるもの："
 
+msgid "New!"
+msgstr "初めて！"
+
 msgid "New: you can hire staff!"
 msgstr "新しく：働き手を雇えます！"
 
@@ -4478,6 +4493,9 @@ msgstr "お知らせ"
 
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "今は%s。作物と作業場は自分の時間で進みます。光、客、市場の一日が動きます。"
+
+msgid "Now! Click!"
+msgstr "今だ！クリック！"
 
 msgid "Now: %s"
 msgstr "いま：%s"
@@ -6750,6 +6768,12 @@ msgstr "明日"
 msgid "Too close to another tree."
 msgstr "ほかの木に近すぎます。"
 
+msgid "Too early: it swam off."
+msgstr "早すぎた：逃げてしまった。"
+
+msgid "Too late: it got away."
+msgstr "遅すぎた：逃げられた。"
+
 msgid "Too late: that order ran out."
 msgstr "間に合いませんでした。注文は時間切れです。"
 
@@ -7058,6 +7082,9 @@ msgstr "給料"
 
 msgid "Wages"
 msgstr "給金"
+
+msgid "Wait for the bite, then click!  (right-click: reel in)"
+msgstr "食いつくまで待って、クリック！（右クリック：糸を巻く）"
 
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "作物の絵が畑の上で跳ねるまで待ちます。"
@@ -7721,6 +7748,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"
+
+msgid "✕"
+msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

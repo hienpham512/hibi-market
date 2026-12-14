@@ -2084,11 +2084,30 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			b.pressed.connect(func() -> void: _claim_book(book, st))
 			line.add_child(b)
 		w.row(line)
+	if book == "fish":  # (D665: the river's, the lake's, the sea's; each by rarity, its card in the rarity's colour)
+		var waters: Array = ["river", "lake", "sea"]
+		var rank := func(pg: Dictionary) -> int:
+			var it: ItemData = game.items.get(StringName(String(pg.get("id", "")))) as ItemData
+			return CatchRoll.rank(it) + 10 * maxi(0, waters.find(String(it.water) if it != null else ""))
+		list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank.call(a) < rank.call(b))
+	var water_was: String = "-"
 	for page: Dictionary in list:
 		var n: int = int(page.n)
 		var known: bool = n > 0
 		var title: String = output_name(page.output) if page.has("output") else tr(String(page.name))
 		var icon: String = output_icon(page.output) if page.has("output") else String(page.icon)
+		var caught: ItemData = game.items.get(StringName(String(page.get("id", "")))) as ItemData if book == "fish" else null
+		if caught != null:
+			if String(caught.water) != water_was:
+				water_was = String(caught.water)
+				w.note(tr(String(WATER_NAMES.get(water_was, water_was))))
+			var colour: Color = FishCatchCard.RARITY_COLOURS.get(caught.rarity, Color.WHITE)
+			var stars: String = "★".repeat(CatchRoll.rank(caught) + 1)
+			var fc: Button = w.card(icon, title if known else "？", (stars + "  ×%d" % n) if known else stars, known, func() -> void: pass, colour)
+			if not known:
+				for pic: Node in fc.find_children("*", "TextureRect", true, false):
+					(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
+			continue
 		var c: Button = w.card(icon, title if known else "？", ("×%d" % n) if known else tr("Not yet"), known, func() -> void: pass)
 		if not known:  # (not found yet: its shape only)
 			for pic: Node in c.find_children("*", "TextureRect", true, false):
@@ -9305,19 +9324,56 @@ func _fishing(p: PlaceBase, index: int) -> void:
 	if left > 0:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
 		return
-	var game_ui := FishingCatch.new()  # (the timing catch: D100)
-	add_child(game_ui)
-	var quality: String = await game_ui.finished
-	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water, "timing": quality})
+	var spot_at: Vector3 = p.piece_nodes[index].position  # (D665: the line cast from its edge into its middle)
+	await _play_cast(p, key, water, spot_at + Vector3(0, 0, 2.2), spot_at, false)
+
+
+## D665 (the owner: "fishing like Hibi Town: fish shadows, a collection; for the player it is the fun part, with a
+## celebration for a rare catch or better"): the rules choose what will bite (cast_line, its shadow's size); the line
+## plays out in the world (FishingCast: the shadow, its nibbles and tugs, the bite); a strike in time lands it and its
+## card shows (FishCatchCard: rays and sparkles for rare and better, "New!" the first time); too early or too late it
+## gets away.
+var _casting: bool = false
+
+
+func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into: Vector3, rod: bool) -> void:
+	if _casting:
+		return
+	var c: BackendResult = await ask(&"cast_line", {"spot": spot, "water": water, "rod": rod})
+	if not c.accepted:
+		return
+	_casting = true
+	_sound(&"pop")
+	var cast := FishingCast.new()
+	cast.stand = Vector3(stand.x, p.terrain.height(stand.x, stand.z) if p.terrain != null else stand.y, stand.z)
+	cast.into = into
+	cast.shadow_size = String(c.data.shadow)
+	p.add_child(cast)
+	var result: String = await cast.finished
+	_casting = false
+	if result == "cancel":
+		return
+	if result in ["early", "late"]:
+		await Backend.submit(BackendRequest.new(&"fish", {"spot": spot, "water": water, "timing": "miss", "rod": rod}))  # (it got away)
+		hud.toast(tr("Too early: it swam off.") if result == "early" else tr("Too late: it got away."))
+		return
+	var r: BackendResult = await ask(&"fish", {"spot": spot, "water": water, "timing": result, "rod": rod})
 	if not r.accepted:
 		return
-	if quality == "perfect":  # (D247: no floating words; the stars say it)
-		p.float_pop(p.piece_nodes[index].position + Vector3(0, 2.0, 0), "star", "★★★", Color("ffe08a"))
-	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"harvest")  # (D621: a picking is a harvest)
-	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
+	var item: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData
+	if item == null:
+		return
+	var rare: bool = CatchRoll.is_rare(item)
+	_sound(&"fanfare" if rare else &"harvest")
+	var at: Vector3 = into + Vector3(0, 1.2, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
-	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	var card := FishCatchCard.new()
+	card.item = item
+	card.count = int(r.data.count)
+	card.first = bool(r.data.get("new", false))
+	card.picture = Icons.best(String(item.id)) if Icons.get_icon(String(item.id)) != null else Icons.best("fish_trap")
+	await _show_overlay(card, card.closed)
+	_fly_from(p, at, String(item.id), "storehouse", mini(4, int(r.data.count)))
 
 
 ## D651: the farm's water parts the player owns.
@@ -9436,21 +9492,14 @@ func _fish_part(farm: PlaceBase, part: String) -> void:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
 		return
 	var c2: Vector2 = info.centre
-	var into := Vector3(c2.x, LookDev.WATER_LEVEL, c2.y)
-	var rod: Node3D = _cast_rod(farm, "player", into, _part_shore(farm, part))
-	var game_ui := FishingCatch.new()  # (the timing catch: D100)
-	add_child(game_ui)
-	var quality: String = await game_ui.finished
-	if rod != null and is_instance_valid(rod):
-		rod.queue_free()
-	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water, "timing": quality, "rod": true})
-	if not r.accepted:
+	var shore: Vector3 = _part_shore(farm, part)
+	var stand: Vector3 = walk.hero.global_position if walk != null and walk.active and walk.hero != null else shore
+	if stand == Vector3.INF:
 		return
-	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"harvest")
-	var at := Vector3(c2.x, LookDev.WATER_LEVEL + 1.2, c2.y)
-	farm.float_pop(at, String(item.id), "+%d" % int(r.data.count))
-	_fly_from(farm, at, String(item.id), "storehouse", int(r.data.count))
+	# (D665: the float lands a few metres out from the shore, toward the part's middle)
+	var out: Vector3 = Vector3(c2.x - stand.x, 0, c2.y - stand.z)
+	var into: Vector3 = stand + (out.normalized() * minf(out.length(), 4.0) if out.length() > 0.1 else Vector3.FORWARD * 3.0)
+	await _play_cast(farm, key, water, stand, into, true)
 
 
 const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea": "The sea cove"}

@@ -7681,3 +7681,17 @@ takes land deeds.
 The owner: "clicking the question mark should zoom in, with the pointer, to the land office". The hint's arrow over a
 thing in the world now also brings the camera close (zoom 0.3 at most), and a market land task points at the land
 office.
+
+## D665 — Fishing like Hibi Town: a shadow, nibbles, a bite, a strike; a catch card that celebrates (14 Dec 2026)
+The owner: "fishing like Hibi Town, with fish shadows and a collection; for the player it is the fun part, with an
+animation celebrating a rare catch or better". Step 2 (after D662's catches). The player's line (a water part with a rod,
+or a pond spot) asks cast_line, which chooses the catch and returns its shadow's size; FishingCast plays it in the world:
+the rod and a sagging line, the float landing with a ripple and bobbing; after 1.6–4 s a dark oval shadow (tiny … huge)
+fades in nearby and glides to the float; it nibbles 1–3 times (dip and ripple), sometimes tugs and lets go; then bites:
+the float goes under, a "!" pops, a hint says "Now! Click!". A click (or Space / E) within 1 s lands it ("perfect"
+within 0.35 s: a better count); too early it swims off, too late it gets away (a quiet "miss" ends the cast);
+right-click or Esc reels in. The whole screen is the strike button while the line is in. A catch shows FishCatchCard
+(one at a time, closes on a click or ✕): its picture, name ×count, stars and rarity in its colour, fish / creature /
+junk, price, "New!" the first time; rare, epic and legendary pop in bigger, with turning rays, sparkles, a coloured glow
+and the fanfare. The Fish Book groups the catches by river, lake and sea, rarest last, stars in the rarity's colour.
+(The new catches' pictures are rendered later, when the owner isn't playing: until then the card shows the trap's.)

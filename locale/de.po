@@ -435,6 +435,9 @@ msgstr "Hundert Saaten"
 msgid "A hundred sold"
 msgstr "Hundert verkauft"
 
+msgid "A legendary catch!"
+msgstr "Ein legendärer Fang!"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Ein legendärer Gast ist da: %s"
 
@@ -500,6 +503,9 @@ msgstr "Ein Kaninchen"
 
 msgid "A random one of a tier:"
 msgstr "Zufällig aus einem Rang:"
+
+msgid "A rare catch!"
+msgstr "Ein seltener Fang!"
 
 msgid "A rare customer"
 msgstr "Ein seltener Gast"
@@ -692,6 +698,9 @@ msgstr "Eine Attraktion: Leute kommen, um sie zu genießen"
 
 msgid "An empty orchard plot"
 msgstr "Ein leeres Obstbeet"
+
+msgid "An epic catch!"
+msgstr "Ein epischer Fang!"
 
 msgid "An epic customer"
 msgstr "Ein epischer Gast"
@@ -1298,6 +1307,9 @@ msgstr "Gefangen am Ort %s: klicke dort eine Angelstelle an (zuerst das Gewässe
 
 msgid "Caught at the farm's waters: click a fishing spot"
 msgstr "Gefangen in den Gewässern des Hofs: klicke eine Angelstelle an"
+
+msgid "Caught!"
+msgstr "Gefangen!"
 
 msgid "Change"
 msgstr "Tauschen"
@@ -4212,6 +4224,9 @@ msgstr "Neuer Titel: %s"
 msgid "New to try:"
 msgstr "Neu zum Ausprobieren:"
 
+msgid "New!"
+msgstr "Neu!"
+
 msgid "New: you can hire staff!"
 msgstr "Neu: Du kannst Personal einstellen!"
 
@@ -4478,6 +4493,9 @@ msgstr "Benachrichtigungen"
 
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "Jetzt %s. Feldfrüchte und Werkstätten behalten ihre Zeit; Licht, Kunden und der Markttag verschieben sich."
+
+msgid "Now! Click!"
+msgstr "Jetzt! Klicken!"
 
 msgid "Now: %s"
 msgstr "Jetzt: %s"
@@ -6750,6 +6768,12 @@ msgstr "Morgen"
 msgid "Too close to another tree."
 msgstr "Zu nah an einem anderen Baum."
 
+msgid "Too early: it swam off."
+msgstr "Zu früh: Er ist weggeschwommen."
+
+msgid "Too late: it got away."
+msgstr "Zu spät: Er ist entkommen."
+
 msgid "Too late: that order ran out."
 msgstr "Zu spät: Die Bestellung ist abgelaufen."
 
@@ -7058,6 +7082,9 @@ msgstr "Lohn"
 
 msgid "Wages"
 msgstr "Löhne"
+
+msgid "Wait for the bite, then click!  (right-click: reel in)"
+msgstr "Warte auf den Biss, dann klicke! (Rechtsklick: einholen)"
 
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "Warte, bis das Bild der Pflanze über dem Feld hüpft."
@@ -7721,6 +7748,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕"
+msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

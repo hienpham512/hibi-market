@@ -435,6 +435,9 @@ msgstr "Cento semi piantati"
 msgid "A hundred sold"
 msgstr "Cento vendite"
 
+msgid "A legendary catch!"
+msgstr "Una cattura leggendaria!"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "È arrivato un ospite leggendario: %s"
 
@@ -500,6 +503,9 @@ msgstr "Un coniglio"
 
 msgid "A random one of a tier:"
 msgstr "Uno a caso di un grado:"
+
+msgid "A rare catch!"
+msgstr "Una cattura rara!"
 
 msgid "A rare customer"
 msgstr "Un cliente raro"
@@ -692,6 +698,9 @@ msgstr "Un'attrazione: la gente viene a godersela"
 
 msgid "An empty orchard plot"
 msgstr "Un posto libero del frutteto"
+
+msgid "An epic catch!"
+msgstr "Una cattura epica!"
 
 msgid "An epic customer"
 msgstr "Un cliente epico"
@@ -1298,6 +1307,9 @@ msgstr "Si pesca in: %s; clicca un punto di pesca (prima apri l'acqua: Acque)"
 
 msgid "Caught at the farm's waters: click a fishing spot"
 msgstr "Si pesca nelle acque della fattoria: clicca un punto di pesca"
+
+msgid "Caught!"
+msgstr "Preso!"
 
 msgid "Change"
 msgstr "Cambia"
@@ -4212,6 +4224,9 @@ msgstr "Nuovo titolo: %s"
 msgid "New to try:"
 msgstr "Da provare:"
 
+msgid "New!"
+msgstr "Nuovo!"
+
 msgid "New: you can hire staff!"
 msgstr "Novità: puoi assumere personale!"
 
@@ -4478,6 +4493,9 @@ msgstr "Notifiche"
 
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "Ora sono le %s. Colture e laboratori seguono il loro tempo; la luce, i clienti e la giornata del mercato si spostano."
+
+msgid "Now! Click!"
+msgstr "Ora! Clicca!"
 
 msgid "Now: %s"
 msgstr "Ora: %s"
@@ -6750,6 +6768,12 @@ msgstr "Domani"
 msgid "Too close to another tree."
 msgstr "Troppo vicino a un altro albero."
 
+msgid "Too early: it swam off."
+msgstr "Troppo presto: è scappato."
+
+msgid "Too late: it got away."
+msgstr "Troppo tardi: è scappato."
+
 msgid "Too late: that order ran out."
 msgstr "Troppo tardi: l'ordine è scaduto."
 
@@ -7058,6 +7082,9 @@ msgstr "Paga"
 
 msgid "Wages"
 msgstr "Paghe"
+
+msgid "Wait for the bite, then click!  (right-click: reel in)"
+msgstr "Aspetta l'abboccata, poi clicca! (clic destro: riavvolgi)"
 
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "Aspetta che l'immagine del raccolto salti sopra il campo."
@@ -7721,6 +7748,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕"
+msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"
