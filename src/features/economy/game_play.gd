@@ -7065,7 +7065,8 @@ func open_free_tree(p: PlaceBase, key: String) -> void:
 			var icon: String = "care_" + care.replace("clear_shoots", "shoots")
 			b.header(icon, tr("It needs care before it bears again: no fruit until then."))
 			b.new_row()
-			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, care))), func() -> void: _care(p, key, holder))
+			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, care))) + "  ·  " + Money.t("%d銭") % MarketRules.CARE_COINS,
+				func() -> void: _care(p, key, holder), game.coins >= MarketRules.CARE_COINS)  # (D631: a few coins)
 			return
 		var g: float = MarketRules.fruit_progress(game, key)
 		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
@@ -7079,6 +7080,10 @@ func open_free_tree(p: PlaceBase, key: String) -> void:
 func _care(p: PlaceBase, key: String, holder: Node3D) -> void:
 	var r: BackendResult = await ask(&"care_plant", {"plot": key})
 	if not r.accepted:
+		return
+	if String(r.data.get("care", "")).is_empty():  # (D631: already done, by a keeper: nothing more to do)
+		_show_orchard(p)
+		hud.bubble.close()
 		return
 	_sound(&"chime")
 	p.float_pop(holder.position + Vector3(0, 2.2, 0), "care_" + String(r.data.care).replace("clear_shoots", "shoots"), "")
@@ -9299,10 +9304,8 @@ func rare_arrived(_profile: CustomerProfile, _c: Node3D) -> void:
 
 
 ## Someone has moved into a home (D251, D255): a notification and their welcome card.
-func moved_in(pick: CustomerProfile) -> void:
-	notify("resident", tr("%s moved into town!") % tr(pick.character.display_name), func() -> void: open_resident_card(String(pick.id)), "",
-		"portrait:" + String(pick.character.id))  # (D432, the owner 13 Dec: "stop showing the window of who moved in": the
-	# notification stays; tapping it opens their card)
+func moved_in(_pick: CustomerProfile) -> void:
+	pass  # (D632, the owner: "remove this notification" (who moved into town): no notice; the Residents list shows them)
 
 
 ## The camera goes to a node in the place shown (a notification tapped).

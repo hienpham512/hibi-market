@@ -3362,10 +3362,26 @@ static func care_needed(state: GameState, plot: String) -> String:
 ## (its timer restarted from the care before): the fruit grows on from the last harvest, ripe at once if its time has
 ## passed.
 ##   care_plant {plot}
+## D631 (the owner, "Not possible right now" on Clear the old shoots: "the care after a harvest should always work, with
+## no time limit; and it costs a few coins"): asked when there is nothing left to do (an orchard keeper got there
+## first) it is no refusal, nothing happens; the player's own care costs CARE_COINS (a keeper's is part of their wage).
+const CARE_COINS: int = 5
+
+
 func _care_plant(r: BackendRequest) -> BackendResult:
 	var plot := String(r.payload.get("plot", ""))
-	if care_needed(game, plot).is_empty():
+	if not game.orchard.has(plot):
 		return _no(&"bad_request")
+	if care_needed(game, plot).is_empty():
+		var nothing := _ok()
+		nothing.data = {"care": ""}
+		return nothing
+	var by_staff: bool = r.payload.has("by")
+	if not by_staff and game.coins < CARE_COINS:
+		return _no(&"not_enough_coins")
+	if not by_staff:
+		game.coins -= CARE_COINS
+		game.spend("trees", CARE_COINS)
 	var o: Dictionary = game.orchard[plot]
 	var care: String = String(o.care)
 	o.erase("care")

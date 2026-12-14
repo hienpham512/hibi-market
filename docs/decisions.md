@@ -7466,3 +7466,13 @@ The owner: "why can't trees be planted anywhere like the objects? change it". A 
 build mode) or a tree moved now goes anywhere on the farm's own land (the base land and bought meadows), like any
 object: no tree meadow, no room kept round each tree, no checks against fields or paths; on water only a bought water
 (D619); never two on the same spot. Rules (plant_tree, move_tree) and both clients follow; test_orchard updated.
+
+## D631 — A tree's care always works, for a few coins (14 Dec 2026)
+The owner ("Not possible right now" on "Clear the old shoots"): "the actions after a harvest for trees, bushes and
+flowers should always work, with no time limit; and the action costs a few coins". care_plant asked when the care was
+already given (an orchard keeper got there first, the bubble still open) is no longer refused: nothing happens and the
+bubble closes. The player's own care costs 5 coins (MarketRules.CARE_COINS, on the button); a keeper's is free.
+
+## D632 — No "moved into town" notices (14 Dec 2026)
+The owner: "remove this notification" (a list of "<name> moved into town!"). GamePlay.moved_in posts nothing now; the
+residents are in the town's Residents list as before.
