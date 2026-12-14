@@ -204,9 +204,6 @@ msgstr "%s还有5分钟起航"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s送你一份礼物：%d 包%s种子。"
 
-msgid "%s leaves you a gift: %d心付"
-msgstr "%s送你一份礼物：%d心付"
-
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
 
@@ -335,9 +332,6 @@ msgstr "温馨的农场与妖怪集市"
 
 msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
 msgstr "作物：在翻好的地里播种，用镰刀收获。"
-
-msgid "A customer"
-msgstr "一位客人"
 
 msgid "A customer's card"
 msgstr "顾客卡片"
@@ -1650,8 +1644,8 @@ msgstr "白天"
 msgid "Day %d"
 msgstr "第%d天"
 
-msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
-msgstr "第%d天结束了：收入 %s，售出 %d 件，工钱 %s。点击市集招牌查看报告。"
+msgid "Day %d is over"
+msgstr "第%d天结束了"
 
 msgid "Day / night preview (N)"
 msgstr "昼夜预览 (N)"
@@ -1820,6 +1814,9 @@ msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼
 
 msgid "Early riser"
 msgstr "早起"
+
+msgid "Earned"
+msgstr "收入"
 
 msgid "Earned today"
 msgstr "今日收入"
@@ -4950,6 +4947,9 @@ msgstr "季节"
 msgid "Seats: %d"
 msgstr "座位：%d"
 
+msgid "See the report"
+msgstr "查看报告"
+
 msgid "See their order"
 msgstr "查看订单"
 
@@ -6317,6 +6317,9 @@ msgstr "来访：%d次"
 
 msgid "Wage"
 msgstr "工资"
+
+msgid "Wages"
+msgstr "工钱"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "等它做好，然后点击工坊收取。"

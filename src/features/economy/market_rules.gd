@@ -765,7 +765,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 	game.add_xp(1)
 	game.sold_today += 1
 	game.tally_in("sold", key)
-	_log_sale(store, String(r.payload.get("who", "")), int(r.payload.get("tier", 0)), key, paid, night)
+	_log_sale(store, String(r.payload.get("who", "")), int(r.payload.get("tier", 0)), key, paid, night, tipped)
 	game.record(&"sell")
 	if night:
 		game.record(&"sell_night")
@@ -1040,7 +1040,9 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 const SALES_KEPT: int = 300
 
 
-func _log_sale(store: String, who: String, tier: int, item: String, paid: int, night: bool) -> void:
+## D589 (the owner: "spirits pay coins, but the Sales tab shows the wrong currency"): every sale is coins ("paid"); a
+## tip beside it ("tip", kokorozuke). "fox" only tells it was by night.
+func _log_sale(store: String, who: String, tier: int, item: String, paid: int, night: bool, tip: int = 0) -> void:
 	var entries: Array = game.today.get("sales", [])
 	var at: int = game.now() - game.market_open_at if game.market_open_at > 0 else 0
 	var last: Dictionary = entries.back() if not entries.is_empty() else {}
@@ -1051,9 +1053,10 @@ func _log_sale(store: String, who: String, tier: int, item: String, paid: int, n
 		items.append(item)
 		last["items"] = items
 		last["paid"] = int(last.paid) + paid
+		last["tip"] = int(last.get("tip", 0)) + tip
 		game.today["sales"] = entries
 		return
-	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "items": [item], "paid": paid, "fox": night})
+	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "items": [item], "paid": paid, "fox": night, "tip": tip})
 	if entries.size() > SALES_KEPT:
 		entries = entries.slice(entries.size() - SALES_KEPT)
 	game.today["sales"] = entries

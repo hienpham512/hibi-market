@@ -3289,11 +3289,9 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 	var coins: int = 0
 	var fox: int = 0
 	var counts: Dictionary = {}
-	for e: Variant in sales:
-		if bool(e.fox):
-			fox += int(e.paid)
-		else:
-			coins += int(e.paid)
+	for e: Variant in sales:  # (D589: sales are coins, day or night; tips apart)
+		coins += int(e.paid)
+		fox += int((e as Dictionary).get("tip", 0))
 		for id: Variant in (e as Dictionary).get("items", [e.item]):
 			counts[String(id)] = int(counts.get(String(id), 0)) + 1
 	var best: String = ""
@@ -3351,7 +3349,8 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
-		row.add_child(_plain((Money.t("+%d心付") if bool(e.fox) else Money.t("+%d銭")) % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
+		var tip: int = int((e as Dictionary).get("tip", 0))  # (D589: the coins paid, and a tip beside them when one was left)
+		row.add_child(_plain(Money.t("+%d銭") % int(e.paid) + (Money.t("  +%d心付") % tip if tip > 0 else ""), 12, Color("ffd27a")))
 		w.row(row)
 
 
@@ -4266,8 +4265,8 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 		return
 	_sound(&"chime")
 	c.play_action(&"wave")
-	if gift == "kokorozuke":
-		notify("tip", Money.t(tr("%s leaves you a gift: %d心付")) % [name_text, int(r.data.count)])
+	if gift == "kokorozuke":  # (D589: no notification, a pop over them)
+		p.float_pop(c.position + Vector3(0, 2.4, 0), "kokorozuke", "+%d" % int(r.data.count), Color(1.0, 0.85, 0.4))
 	elif gift.begins_with("seeds:"):
 		var crop: ItemData = game.items.get(StringName(gift.trim_prefix("seeds:"))) as ItemData
 		hud.toast(tr("%s leaves you a gift: %d %s seeds.") % [name_text, int(r.data.count), tr(crop.display_name) if crop != null else ""])
@@ -5196,7 +5195,7 @@ func open_offer(p: PlaceBase, who: String) -> void:
 			var have: int = game.count(StringName(id))
 			var need: int = int(offer.items[id])
 			goods.append([String(id), "%d/%d" % [have, need], UiStyle.GOOD if have >= need else UiStyle.MUTED])
-		b.amounts(goods)
+		b.amounts(goods, 44.0)
 		var reward: Array = [["coin", "+%d" % int(offer.coins)], ["star", "+%d" % int(offer.xp)], ["heart", "+1"]]
 		if int(offer.fox) > 0:
 			reward.insert(1, ["kokorozuke", "+%d" % int(offer.fox)])
@@ -5434,9 +5433,16 @@ func _end_days() -> void:
 		var earned: String = Money.t("%d銭") % DayRecord.income(last)
 		if int(last.get("fox_in", 0)) > 0:  # (D239: the night's spirits pay in kitsunebi, counted too)
 			earned += " + " + Money.t("%d心付") % int(last.fox_in)
-		hud.toast(tr("Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report.") % [int(last.day) + 1,
-			earned, DayRecord.total(last.get("sold", {})), Money.t("%d銭") % wages])
+		# (D589, the owner: "make it a modal shown to the player": a card, See the report on it)
+		var card := DayOverCard.new()
+		card.day = int(last.day) + 1
+		card.earned = earned
+		card.sold = DayRecord.total(last.get("sold", {}))
+		card.wages = Money.t("%d銭") % wages
+		var report: Dictionary = last
+		card.report_pressed.connect(func() -> void: Later.after(self, 0.3).connect(func() -> void: _show_report(report)))
 		_sound(&"chime")
+		_show_overlay(card, card.closed)
 
 
 ## The last finished day's record (the market sign opens its report).
@@ -9178,14 +9184,12 @@ func notify(type: String, text: String, target: Variant = null, merge_text: Stri
 
 
 ## A tip of kokorozuke from a customer (D250): its picture over them and a notification.
-func _kokorozuke_tip(p: PlaceBase, c: Node3D, profile: CustomerProfile, n: int) -> void:
+func _kokorozuke_tip(p: PlaceBase, c: Node3D, _profile: CustomerProfile, n: int) -> void:
 	if n <= 0:
 		return
 	if is_instance_valid(c):
 		p.float_pop(c.position + Vector3(0, 2.1, 0), "kokorozuke", "+%d" % n, Color(1.0, 0.85, 0.4))
-	var who: String = tr(profile.character.display_name) if profile != null and profile.character != null else tr("A customer")
-	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, Money.t(tr("%d心付 today")),
-		("portrait:" + String(profile.character.id)) if profile != null and profile.character != null else "")  # (#22: their face)
+	# (D589, the owner: "remove the notification that a customer left a tip": the tip's pop over them is enough)
 
 
 ## A Rare (or rarer) customer has come to the market (D251). Polish-03 #28 (D353, the owner: "remove the 'rare customer

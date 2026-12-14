@@ -182,12 +182,13 @@ func progress(fraction: float, text: String) -> void:
 
 
 ## A line of icons with numbers (what a shelf holds, what a recipe needs).
-func amounts(pairs: Array) -> void:
+## `size`: the pictures' size (D589, the owner: "the icon is too small": an order's goods at 44).
+func amounts(pairs: Array, size: float = 22.0) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override(&"separation", 8)
+	row.add_theme_constant_override(&"separation", 8 if size < 30.0 else 12)
 	for pair: Array in pairs:
-		row.add_child(Icons.amount(String(pair[0]), String(pair[1]), 22.0, pair[2] if pair.size() > 2 else UiStyle.TEXT))
+		row.add_child(Icons.amount(String(pair[0]), String(pair[1]), size, pair[2] if pair.size() > 2 else UiStyle.TEXT))
 	_top.add_child(row)
 	_row = null
 

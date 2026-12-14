@@ -204,9 +204,6 @@ msgstr "%s이(가) 5분 후에 출항해요"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s의 선물: 씨앗 %d봉지 (%s)."
 
-msgid "%s leaves you a gift: %d心付"
-msgstr "%s의 선물: %d心付"
-
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
 
@@ -335,9 +332,6 @@ msgstr "아늑한 농장과 요괴 시장"
 
 msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
 msgstr "작물: 갈아 둔 밭에 씨앗을 심고 낫으로 수확해요."
-
-msgid "A customer"
-msgstr "손님"
 
 msgid "A customer's card"
 msgstr "손님 카드"
@@ -1650,8 +1644,8 @@ msgstr "낮"
 msgid "Day %d"
 msgstr "%d일째"
 
-msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
-msgstr "%d일째가 끝났어요: 수입 %s, 판매 %d개, 급료 %s. 시장 간판을 누르면 보고서를 볼 수 있어요."
+msgid "Day %d is over"
+msgstr "%d일째가 끝났어요"
 
 msgid "Day / night preview (N)"
 msgstr "낮 / 밤 미리보기 (N)"
@@ -1820,6 +1814,9 @@ msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있�
 
 msgid "Early riser"
 msgstr "일찍 일어나기"
+
+msgid "Earned"
+msgstr "번 돈"
 
 msgid "Earned today"
 msgstr "오늘 번 돈"
@@ -4950,6 +4947,9 @@ msgstr "계절"
 msgid "Seats: %d"
 msgstr "좌석: %d"
 
+msgid "See the report"
+msgstr "보고서 보기"
+
 msgid "See their order"
 msgstr "주문 보기"
 
@@ -6317,6 +6317,9 @@ msgstr "방문: %d회"
 
 msgid "Wage"
 msgstr "임금"
+
+msgid "Wages"
+msgstr "급료"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "완성될 때까지 기다렸다가 공방을 탭해 받아요."

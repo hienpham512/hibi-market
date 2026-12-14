@@ -92,10 +92,8 @@ static func by_place(record: Dictionary) -> Dictionary:
 		var s := String((e as Dictionary).s)
 		var d: Dictionary = out.get(s, {"sold": 0, "coins": 0, "fox": 0})
 		d.sold = int(d.sold) + ((e as Dictionary).get("items", [0]) as Array).size()  # (D224: a customer's goods, each counted)
-		if bool(e.fox):
-			d.fox = int(d.fox) + int(e.paid)
-		else:
-			d.coins = int(d.coins) + int(e.paid)
+		d.coins = int(d.coins) + int(e.paid)  # (D589: every sale is coins; its tip apart)
+		d.fox = int(d.fox) + int((e as Dictionary).get("tip", 0))
 		out[s] = d
 	return out
 

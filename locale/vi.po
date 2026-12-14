@@ -204,9 +204,6 @@ msgstr "%s sẽ rời cảng sau 5 phút"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s để lại quà: %d gói hạt %s."
 
-msgid "%s leaves you a gift: %d心付"
-msgstr "%s tặng bạn một món quà: %d心付"
-
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)."
 
@@ -335,9 +332,6 @@ msgstr "Nông trại ấm cúng và chợ yêu quái"
 
 msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
 msgstr "Cây trồng: gieo hạt trên ô đất đã cày, thu hoạch bằng liềm."
-
-msgid "A customer"
-msgstr "Một vị khách"
 
 msgid "A customer's card"
 msgstr "Thẻ khách hàng"
@@ -1650,8 +1644,8 @@ msgstr "Ngày"
 msgid "Day %d"
 msgstr "Ngày %d"
 
-msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
-msgstr "Ngày %d đã kết thúc: thu %s, bán %d món, tiền công %s. Chạm vào biển chợ để xem báo cáo."
+msgid "Day %d is over"
+msgstr "Ngày %d đã kết thúc"
 
 msgid "Day / night preview (N)"
 msgstr "Xem ngày / đêm (N)"
@@ -1820,6 +1814,9 @@ msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ c
 
 msgid "Early riser"
 msgstr "Dậy sớm"
+
+msgid "Earned"
+msgstr "Thu được"
 
 msgid "Earned today"
 msgstr "Hôm nay kiếm được"
@@ -4950,6 +4947,9 @@ msgstr "Mùa"
 msgid "Seats: %d"
 msgstr "Chỗ ngồi: %d"
 
+msgid "See the report"
+msgstr "Xem báo cáo"
+
 msgid "See their order"
 msgstr "Xem đơn hàng"
 
@@ -6317,6 +6317,9 @@ msgstr "Lượt ghé: %d"
 
 msgid "Wage"
 msgstr "Lương"
+
+msgid "Wages"
+msgstr "Tiền công"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "Đợi làm xong, rồi chạm xưởng để nhận."

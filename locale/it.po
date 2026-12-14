@@ -204,9 +204,6 @@ msgstr "%s salpa tra 5 minuti"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s ti lascia un regalo: %d semi di %s."
 
-msgid "%s leaves you a gift: %d心付"
-msgstr "%s ti lascia un regalo: %d心付"
-
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s ti lascia un regalo raro: %s (in deposito, in modalità costruzione)."
 
@@ -335,9 +332,6 @@ msgstr "Una fattoria accogliente e un mercato degli spiriti"
 
 msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
 msgstr "Una coltura: semina su un campo arato, raccogli con la falce."
-
-msgid "A customer"
-msgstr "Un cliente"
 
 msgid "A customer's card"
 msgstr "La scheda di un cliente"
@@ -1650,8 +1644,8 @@ msgstr "Giorno"
 msgid "Day %d"
 msgstr "Giorno %d"
 
-msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
-msgstr "Il giorno %d è finito: %s guadagnati, %d venduti, %s di paghe. Tocca l'insegna del mercato per il resoconto."
+msgid "Day %d is over"
+msgstr "Il giorno %d è finito"
 
 msgid "Day / night preview (N)"
 msgstr "Anteprima giorno / notte (N)"
@@ -1820,6 +1814,9 @@ msgstr "Ogni acqua aperta permette allo stagno di allevare i suoi pesci: il lago
 
 msgid "Early riser"
 msgstr "Mattiniero"
+
+msgid "Earned"
+msgstr "Guadagnato"
 
 msgid "Earned today"
 msgstr "Guadagnato oggi"
@@ -4950,6 +4947,9 @@ msgstr "Stagione"
 msgid "Seats: %d"
 msgstr "Posti: %d"
 
+msgid "See the report"
+msgstr "Vedi il resoconto"
+
 msgid "See their order"
 msgstr "Vedi l'ordine"
 
@@ -6317,6 +6317,9 @@ msgstr "Visite: %d"
 
 msgid "Wage"
 msgstr "Paga"
+
+msgid "Wages"
+msgstr "Paghe"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "Aspetta che finisca, poi tocca il laboratorio per ritirare."

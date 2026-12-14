@@ -199,7 +199,12 @@ func _ready() -> void:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override(&"separation", 8)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(content)
+	# (D589, the owner: "no space between the content and the scroll bar": a gap on its right)
+	var gap := MarginContainer.new()
+	gap.add_theme_constant_override(&"margin_right", 16)
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.add_child(content)
+	_scroll.add_child(gap)
 	_grid = GridContainer.new()
 	_grid.columns = COLUMNS
 	_grid.add_theme_constant_override(&"h_separation", 8)

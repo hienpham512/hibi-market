@@ -7154,3 +7154,11 @@ to Icons.amount with the coin id became an item tile (a big coin) beside text th
 never a tile now, and when the mark is in the text no second picture is added. The coins flying to the counter after a
 sale passed over an open bubble: they fly under it now. "This list should split in two, day and night": a stall's Staff
 tab lists "Hire for the day (5 am to 7 pm)", then "Hire for the night (7 pm to 5 am)", cheapest first in each.
+
+## D589 — Sales in coins with tips apart; no tip notifications; bigger order goods; the day-over card (14 Dec 2026)
+The owner: "spirit customers pay coins, but it shows the wrong currency; show coins, and coins and tips when there is a
+tip; remove the 'customer left a tip' notification". The sales log kept night sales as tips (from before D250): each sale
+now logs its coins ("paid") and its tip ("tip"); the Sales tab and the day's report count coins and tips apart, a row
+"+n銭  +n心付". Tips and kokorozuke gifts show only as a pop over the customer. "The icon is too small": an order
+bubble's goods at 44 (ActionBubble.amounts size). "No space between the content and the scroll bar": a 16 px gap in
+every catalogue window. "Make it a modal" (Day N is over…): DayOverCard: earned, sold, wages, See the report, Got it.

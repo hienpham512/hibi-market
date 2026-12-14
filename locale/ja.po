@@ -204,9 +204,6 @@ msgstr "%sはあと5分で出航します"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%sからの贈り物：%d袋の%sの種。"
 
-msgid "%s leaves you a gift: %d心付"
-msgstr "%sから贈り物：%d心付"
-
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあります）。"
 
@@ -335,9 +332,6 @@ msgstr "のんびり畑と妖怪の市"
 
 msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
 msgstr "作物：耕した畑に種をまき、鎌で収穫します。"
-
-msgid "A customer"
-msgstr "お客さん"
 
 msgid "A customer's card"
 msgstr "お客さんのカード"
@@ -1650,8 +1644,8 @@ msgstr "昼"
 msgid "Day %d"
 msgstr "%d日目"
 
-msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
-msgstr "%d日目が終わりました：売上 %s、販売 %d 個、給金 %s。市の看板をタップすると報告が見られます。"
+msgid "Day %d is over"
+msgstr "%d日目が終わりました"
 
 msgid "Day / night preview (N)"
 msgstr "昼 / 夜の確認 (N)"
@@ -1820,6 +1814,9 @@ msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は
 
 msgid "Early riser"
 msgstr "早起き"
+
+msgid "Earned"
+msgstr "売上"
 
 msgid "Earned today"
 msgstr "今日の稼ぎ"
@@ -4950,6 +4947,9 @@ msgstr "季節"
 msgid "Seats: %d"
 msgstr "席：%d"
 
+msgid "See the report"
+msgstr "報告を見る"
+
 msgid "See their order"
 msgstr "注文を見る"
 
@@ -6317,6 +6317,9 @@ msgstr "来店：%d回"
 
 msgid "Wage"
 msgstr "給料"
+
+msgid "Wages"
+msgstr "給金"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "できあがるのを待って、工房をタップして受け取ります。"

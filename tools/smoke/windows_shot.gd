@@ -73,6 +73,13 @@ func _open(name: String) -> void:
 					mo.camera.target_position = mo.present_ids[StringName(who)].position
 					create_timer(0.5).timeout.connect(func() -> void: p.open_offer(mo, String(who)))
 					break
+		"day_over":  # (D589: the card when a market day closes)
+			var card = load("res://src/ui/game/day_over_card.gd").new()
+			card.day = 89
+			card.earned = Money.t("5347銭 + 10心付")
+			card.sold = 11
+			card.wages = Money.t("570銭")
+			p.add_child(card)
 		"achievements": p.open_achievements()
 		"books": p.open_books()
 		"notifications": p.open_notifications()
