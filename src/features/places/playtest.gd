@@ -99,7 +99,7 @@ func run(on: Places, to_folder: String) -> void:
 	play._update_hover(0.1)
 	await _wait(0.3)
 	await _shot("t06b_hover_glow")
-	_log("hover: %s" % (play._hover_node.name if play._hover_node != null else "nothing"))
+	_log("hover: %s" % (String(play._hover_node.name) if play._hover_node != null else "nothing"))
 	play.open_workshop(farm, kitchen)
 	var r1: BackendResult = await play.ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": kitchen.level})
 	_log("craft mochi: %s" % r1.accepted)

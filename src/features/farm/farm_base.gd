@@ -113,11 +113,11 @@ func _build_place() -> Array[Vector3]:
 		fall.width = 3.2
 		add_child(fall)
 		fall.build()
-		var water := WaterLife.new()
-		water.name = "WaterLife"
-		water.place = self
-		water.routes = BOAT_ROUTES
-		add_child(water)
+		var water_life := WaterLife.new()
+		water_life.name = "WaterLife"
+		water_life.place = self
+		water_life.routes = BOAT_ROUTES
+		add_child(water_life)
 		return []
 	var water := MeshInstance3D.new()
 	water.name = "Stream"

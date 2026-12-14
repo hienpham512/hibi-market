@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"lake_namazu"
+display_name = "Lake lord catfish"
+kind = 4
+price = 480
+colour = Color(0.28, 0.28, 0.24, 1)
+unlock_level = 14
+xp = 32
+store = &"fish"
+water = &"lake"
+rarity = &"legendary"
+catch_kind = &"fish"
+shadow = &"huge"

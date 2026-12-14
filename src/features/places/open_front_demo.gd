@@ -239,7 +239,7 @@ func _want(shot: String) -> bool:
 	return only.is_empty() or only.has(shot)
 
 
-func _kind(market: MarketBase, s: BuildingSlot) -> String:
+func _kind(_market: MarketBase, s: BuildingSlot) -> String:
 	var d: Variant = s.get_meta(&"piece") if s.has_meta(&"piece") else null
 	return String((d as BuildPieceData).id) if d is BuildPieceData else String(s.id)
 

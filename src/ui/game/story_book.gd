@@ -24,7 +24,9 @@ var who_name: String = ""
 var portrait: Texture2D
 var hearts: int = 0
 var likes: Array = []
-var chapters: Array = []
+var chapters: Array = []  # [number, text, hearts, opened, (title: D594)]
+## D594: the town's own story (the chapters' book): no hearts on the title page; `book_title` over its contents.
+var book_title: String = ""
 var start_at: int = 0  # 0: the contents; n: chapter n
 
 var _spread: int = 0
@@ -144,13 +146,20 @@ func _fill() -> void:
 	_next.visible = _spread < chapters.size()
 	for c: Node in _ribbons.get_children():
 		c.queue_free()
-	for i: int in chapters.size() + 1:
+	# (D612, the owner: twelve chapters' ribbons ran off the book: "find a solution when there are many chapters"): the
+	# ribbons share the book's height, smaller (and closer) as chapters are added, never past the bottom
+	var count: int = chapters.size() + 1
+	var room: float = PAGE.y - 40.0
+	var gap: int = 6 if count <= 9 else 3
+	var tall: float = clampf((room - gap * (count - 1)) / count, 18.0, 34.0)
+	_ribbons.add_theme_constant_override(&"separation", gap)
+	for i: int in count:
 		var r := Button.new()
 		r.text = "◆" if i == 0 else str(i)
-		r.custom_minimum_size = Vector2(30, 34)
+		r.custom_minimum_size = Vector2(30, tall)
 		r.focus_mode = Control.FOCUS_NONE
 		r.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
-		r.add_theme_font_size_override(&"font_size", 12)
+		r.add_theme_font_size_override(&"font_size", 12 if tall >= 28.0 else 10)
 		var chosen: bool = i == _spread
 		var opened: bool = i == 0 or bool((chapters[i - 1] as Array)[3])
 		for state: StringName in [&"normal", &"hover", &"pressed", &"focus"]:
@@ -162,6 +171,8 @@ func _fill() -> void:
 			box.corner_radius_bottom_right = 8
 			box.content_margin_left = 6
 			box.content_margin_right = 4
+			box.content_margin_top = 0  # (D612: as short as the room needs)
+			box.content_margin_bottom = 0
 			box.draw_center = state != &"focus"
 			r.add_theme_stylebox_override(state, box)
 		r.add_theme_color_override(&"font_color", Color("fbeed4") if opened else Color(1, 1, 1, 0.5))
@@ -181,12 +192,14 @@ func _fill_title() -> void:
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(pic)
 	col.add_child(_text(who_name, 22, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
-	col.add_child(_text("♥".repeat(clampi(hearts, 0, 10)) + "♡".repeat(maxi(0, 10 - hearts)), 16, Color("c8402a"), false,
-		HORIZONTAL_ALIGNMENT_CENTER))
+	if hearts >= 0:  # (D594: the chapters' book has none)
+		col.add_child(_text("♥".repeat(clampi(hearts, 0, 10)) + "♡".repeat(maxi(0, 10 - hearts)), 16, Color("c8402a"), false,
+			HORIZONTAL_ALIGNMENT_CENTER))
 	col.add_child(_ornament())
 	var right := _page_column(_right)
-	right.add_child(_text(GameLanguage.t("Story"), 20, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
+	right.add_child(_text(book_title if not book_title.is_empty() else GameLanguage.t("Story"), 20, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
 	right.add_child(_ornament())
+	var list: VBoxContainer = _scroll_in(right)  # (D618)
 	for c: Array in chapters:
 		var line := Button.new()
 		line.flat = true
@@ -194,7 +207,11 @@ func _fill_title() -> void:
 		line.focus_mode = Control.FOCUS_NONE
 		var opened: bool = bool(c[3])
 		line.text = "%s %d   ·   %s" % [GameLanguage.t("Chapter"), int(c[0]),
-			GameLanguage.t("Read") if opened else GameLanguage.t("Opens at %d hearts") % int(c[2])]
+			(String(c[4]) if c.size() > 4 else GameLanguage.t("Read")) if opened
+			else (String(c[7]) if c.size() > 7 else GameLanguage.t("Opens at %d hearts") % int(c[2]))]
+		# (D594: a chapter's title may be long; D658, the owner: "text truncated, it should wrap": on two lines, never cut)
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_theme_font_override(&"font", UiStyle.BODY_FONT)
 		line.add_theme_font_size_override(&"font_size", 13)
 		for k: StringName in [&"font_color", &"font_focus_color", &"font_pressed_color"]:
@@ -202,7 +219,7 @@ func _fill_title() -> void:
 		line.add_theme_color_override(&"font_hover_color", Color("c8402a"))
 		var go: int = int(c[0])
 		line.pressed.connect(func() -> void: turn(0, go))
-		right.add_child(line)
+		list.add_child(line)
 
 
 func _fill_chapter(c: Array) -> void:
@@ -211,13 +228,34 @@ func _fill_chapter(c: Array) -> void:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_text(GameLanguage.t("Chapter"), 16, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
 	col.add_child(_text("第%s章" % _kanji_number(int(c[0])), 44, INK, true, HORIZONTAL_ALIGNMENT_CENTER))  # (a lone 一 read as a dash)
+	if c.size() > 4:  # (D594: the chapter's title)
+		var title: Label = _text(String(c[4]), 18, INK, true, HORIZONTAL_ALIGNMENT_CENTER)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(title)
 	col.add_child(_ornament())
 	var things := HBoxContainer.new()
 	things.alignment = BoxContainer.ALIGNMENT_CENTER
 	things.add_theme_constant_override(&"separation", 10)
-	for id: Variant in likes.slice(0, 3):
+	if c.size() > 6:  # (D606: the chapter's people, their faces)
+		var faces := HBoxContainer.new()
+		faces.alignment = BoxContainer.ALIGNMENT_CENTER
+		faces.add_theme_constant_override(&"separation", 6)
+		for who: Variant in (c[5] as PackedStringArray).slice(0, 4):
+			var f := TextureRect.new()
+			f.texture = CustomerBook.portrait(StringName(String(who)))
+			f.custom_minimum_size = Vector2(58, 58)
+			f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			f.modulate = Color.WHITE if opened else Color(1, 1, 1, 0.35)
+			faces.add_child(f)
+		col.add_child(faces)
+	var shown: Array = []  # (D609, the owner: "no outline icons in anyone's story book": full pictures only)
+	for id: Variant in ((c[6] as PackedStringArray) if c.size() > 6 else PackedStringArray(likes)):
+		if Icons.get_icon(String(id)) != null and not Icons.is_line(String(id)) and shown.size() < 4:
+			shown.append(String(id))
+	for id: Variant in shown:
 		var p := TextureRect.new()
-		p.texture = Icons.best(String(id))
+		p.texture = Icons.get_icon(String(id))
 		p.custom_minimum_size = Vector2(54, 54)
 		p.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		p.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -226,10 +264,15 @@ func _fill_chapter(c: Array) -> void:
 	col.add_child(things)
 	var right := _page_column(_right)
 	if opened:
-		var body: Label = _text(String(c[1]), 15, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
+		var body: Label = _text(String(c[1]), 15 if c.size() <= 4 else 12, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_theme_constant_override(&"line_spacing", 6)
-		right.add_child(body)
+		body.custom_minimum_size.x = PAGE.x - 70.0  # (wraps inside the scrolling part, D618)
+		_scroll_in(right).add_child(body)
+	elif c.size() > 7:  # (D606: a chapter not reached yet)
+		right.alignment = BoxContainer.ALIGNMENT_CENTER
+		right.add_child(_text("◇", 40, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
+		right.add_child(_text(String(c[7]), 15, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		right.alignment = BoxContainer.ALIGNMENT_CENTER
 		right.add_child(_text("♡", 48, Color("c8402a"), false, HORIZONTAL_ALIGNMENT_CENTER))
@@ -237,7 +280,9 @@ func _fill_chapter(c: Array) -> void:
 		right.add_child(_text(GameLanguage.t("Hearts come from delivered orders and wishes given."), 12, INK_SOFT, false,
 			HORIZONTAL_ALIGNMENT_CENTER))
 	var folio: Label = _text("— %d —" % int(c[0]), 11, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER)
-	folio.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	# (D646, the owner: "the whole page before it scrolls": with the scrolling text the folio takes only its line, so
+	# the text fills the page; on the other pages it still sits at the bottom)
+	folio.size_flags_vertical = Control.SIZE_SHRINK_END if opened else Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
 	right.add_child(folio)
 
 
@@ -255,6 +300,20 @@ func _page_column(page: Control) -> VBoxContainer:
 	col.add_theme_constant_override(&"separation", 10)
 	m.add_child(col)
 	return col
+
+
+## D618 (the owner, the chapters' contents cut off at chapter 8: "it should scroll"): a part of a page that scrolls
+## up and down when it holds more than the page (the contents, a long chapter), the rest of the page staying.
+func _scroll_in(col: VBoxContainer) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(scroll)
+	var inner := VBoxContainer.new()
+	inner.add_theme_constant_override(&"separation", 6)
+	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(inner)
+	return inner
 
 
 ## Words in ink on the paper (not the night interface's colours).

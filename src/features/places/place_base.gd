@@ -101,6 +101,7 @@ func _ready() -> void:
 		env.fog_depth_curve = 1.3
 		lighting.depth_fog = true
 		lighting.apply_now()
+	@warning_ignore("redundant_await")  # (a place may build over several frames: its override awaits)
 	await _finish_build()
 	is_built = true
 
@@ -153,6 +154,7 @@ func _build_props() -> Array[Vector3]:
 	# them again here drew a second copy of every one under the market, left standing when the first was moved.
 	var own_pieces: Array[PlacePiece] = layout.pieces.duplicate() if layout != null else []
 	var own_buildings: Array[BuildingSlot] = layout.buildings.duplicate() if layout != null else []
+	@warning_ignore("redundant_await")  # (a place may build over several frames: its override awaits)
 	glows.append_array(await _build_place())
 	await BuildBudget.pause()
 	await _grow_forest()
@@ -409,6 +411,26 @@ static func _fit_to_footprint(model: Node3D, d: BuildPieceData, level: int) -> v
 	model.position -= model.basis * mid  # (its middle onto the footprint's middle: the basis turns and scales it)
 
 
+## D675: the banner a building wears: a market place (not a home) by its kind's name and its goods' picture, a farm
+## building by its own name and picture; null for none.
+func _banner_for(slot: BuildingSlot) -> NameBanner:
+	var t: TownBuildingData = slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
+	if t != null:
+		if t.kind == TownBuildingData.Kind.HOME:
+			return null
+		var pic: Texture2D = Icons.get_icon(BuildingEmblem._family_item(game, String(t.sells))) if t.kind == TownBuildingData.Kind.SHOP else null
+		if pic == null and not t.icon.is_empty():
+			pic = Icons.best(t.icon)
+		return NameBanner.make(t.display_name, pic)
+	if self is FarmBase and not slot.has_meta(&"site"):
+		var base: String = MarketRules.base_of(String(slot.id))
+		var title: String = String(GamePlay.FARM_NAMES.get(base, slot.display_name))
+		if title.is_empty():
+			return null
+		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))))
+	return null
+
+
 func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var model: Node3D = null
 	var glows: Array[Vector3] = await _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
@@ -444,6 +466,11 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 			yard.queue_free()
 		for edge: Node in model.find_children("EdgeStone*", "", true, false):
 			edge.queue_free()
+	if model != null and game != null:  # (D675: its name and picture on a banner over it, glowing at night)
+		var banner: NameBanner = _banner_for(slot)
+		if banner != null:
+			model.add_child(banner)
+			banner.fit_over.call_deferred(model)
 	if model != null and not (self is FarmBase):  # (its own iconic sign over the roof: D88; the market's only, D209)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
@@ -1114,7 +1141,6 @@ func _build_decks_in(pausing: bool) -> void:
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
 			continue
-		var t: Transform3D = mi.global_transform
 		# (D575: each deck's cells kept while it stays where it is: setting one thing down took 0.7 s, rasterising all
 		# 145,000 deck triangles again; now only what moved or is new)
 		var key: int = mi.get_instance_id()
@@ -1298,12 +1324,31 @@ func bank_bridge(model: Node3D) -> void:
 		var out_dir: Vector3 = (model.global_transform.basis * Vector3(sx, 0, 0)).normalized()
 		var a := Vector2(end_world.x, end_world.z) - Vector2(out_dir.x, out_dir.z) * 0.4
 		var b := Vector2(end_world.x, end_world.z) + Vector2(out_dir.x, out_dir.z) * BANK_LENGTH
+		if terrain.height_without_banks(b.x, b.y) < LookDev.WATER_LEVEL:
+			continue  # (D650: no land beyond this end, only water: no ramp of earth standing in it)
 		terrain.banks[key] = [a, b, half_width, deck - 0.04]
 	if _land_dirty:
 		decks_changed()
 		# (D462: while loading, once after the whole build: the bridges are placed over several frames, and each
 		# frame's redraw rebuilt all the land, 0.3-0.6 s a bridge)
 		BuildBudget.defer(_redraw_land)
+
+
+## D650 (the owner: "what is this on the water, over the bridge's footprint? remove it"): a bridge moved or taken away
+## takes its banks (the land raised to meet its ends) with it; before, the old ramp stayed standing in the water.
+func unbank_bridge(model: Node3D) -> void:
+	if model == null or terrain == null:
+		return
+	var prefix: String = "%d:%d:" % [roundi(model.global_position.x * 10.0), roundi(model.global_position.z * 10.0)]
+	var gone: bool = false
+	for key: Variant in terrain.banks.keys():
+		if String(key).begins_with(prefix):
+			terrain.banks.erase(key)
+			gone = true
+	if gone:
+		_land_dirty = true
+		decks_changed()
+		_redraw_land()
 
 
 ## The deck's own height at (x, z) (a bridge's, pier's or boardwalk's walkable top), -INF where there is none.

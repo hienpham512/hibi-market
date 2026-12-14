@@ -45,7 +45,29 @@ def _plant_start(seed):
     return random.Random(seed)
 
 
+_REAL_NAMES = set()
+
+
+## D679: which parts shine, per catch (name prefixes, gloss).
+GLOSSY = {"tenagaebi": [(("Shell", "Fan", "Rostrum", "Scale"), 0.7), (("Eye",), 1.0)],
+          "kurumaebi": [(("Shell", "Fan", "Rostrum", "Scale"), 0.7), (("Eye",), 1.0)],
+          "kaeru": [(("Body", "Throat", "Stripe", "Hind", "Arm"), 0.75), (("EyeDome", "Iris", "Pupil"), 1.0)],
+          "sanshouo": [(("Body",), 0.55), (("Eye",), 1.0)], "ika": [(("Mantle", "Head", "Fin", "Arm"), 0.7), (("Eye",), 1.0)],
+          "tanishi": [(("Shell",), 0.3)], "sazae": [(("Shell", "Spine"), 0.25)], "ikechogai": [(("Valve",), 0.45), (("Nacre",), 0.9)],
+          "pearl": [(("Valve",), 0.45), (("Nacre",), 0.9), (("Pearl",), 1.0)], "awabi": [(("Shell",), 0.25), (("Nacre",), 1.0)],
+          "uni": [(("Test", "Spine"), 0.35)], "marimo": [(("Moss",), 0.25)], "kelp_tangle": [(("Kelp",), 0.65)],
+          "ukidama": [(("Glass", "Seal"), 1.0)], "sawagani": [(("Shell", "Palm", "Claw", "Leg", "Arm", "Fixed", "Moving"), 0.5)],
+          "suppon": [(("Carapace",), 0.45), (("Eye",), 1.0)], "ishigame": [(("Carapace",), 0.35), (("Eye",), 1.0)],
+          "umigame": [(("Carapace",), 0.35), (("Eye",), 1.0)], "koban": [(("Coin", "Face", "Rim", "Seal"), 0.8)],
+          "treasure_box": [(("Koban", "Coin", "Pearl"), 0.8)], "tako": [(("Head", "Arm"), 0.6)], "shijimi": [(("Shell",), 0.5)]}
+
+
 def _plant_finish(name, tilt=0.0):
+    REAL_LIGHT[0] = name in _REAL_NAMES
+    for prefixes, g in GLOSSY.get(name, []):
+        for o_, _ in cp.PARTS:
+            if o_.name.startswith(prefixes):
+                o_["gloss"] = g
     height = max((o.location.z + o.dimensions.z / 2) for o, _ in cp.PARTS)
     cp.RADIUS[0] = max(0.08, max(max(abs(o.location.x) + o.dimensions.x / 2, abs(o.location.y) + o.dimensions.y / 2)
                                  for o, _ in cp.PARTS))
@@ -218,6 +240,20 @@ def _pattern(c, pl, kw, nrm):
             nn = _n(pl, 50.0, seed)
             c = c * (1.0 - 0.25 * float(char)) if nn < 0 else c.lerp(Vector((0.22, 0.12, 0.06)), min(0.8, nn * 2.0 * float(char)))
         return c * (1.0 + 0.05 * _n(pl, 220.0, seed))
+    if kind == "frog":  # (D680: a tree frog's skin: fine dark flecks, and its dark stripe from the snout through the eye)
+        nn = _n(pl, 420.0, seed)
+        if nn > 0.45:
+            c = c * 0.75
+        x0, x1 = float(kw.get("x0", 0.08)), float(kw.get("x1", 0.02))
+        if x1 < pl.x < x0 and abs(pl.y) > float(kw.get("y_min", 0.01)):
+            t = (x0 - pl.x) / (x0 - x1)
+            zl = float(kw.get("z0", 0.042)) + float(kw.get("dz", 0.012)) * math.sin(t * math.pi * 0.8)
+            w = float(kw.get("w", 0.004)) * (0.6 + 0.8 * t) * (1.0 + 0.3 * _n(pl, 90.0, seed))
+            if abs(pl.z - zl) < w:
+                c = c.lerp(Vector(kw.get("stripe", (0.27, 0.22, 0.16))), 0.9)
+            elif abs(pl.z - zl) < w * 1.6 and pl.z < zl:  # (a thin pale line under it, as tree frogs have)
+                c = c.lerp(Vector((0.92, 0.9, 0.78)), 0.5)
+        return c * (1.0 + 0.05 * _n(pl, 40.0, seed))
     if kind == "fin":  # (a fin: membranes paler and see-through-looking between darker rays, a pale edge)
         return c * (1.0 + 0.06 * _n(pl, 300.0, seed))
     if kind == "none":
@@ -276,6 +312,70 @@ def _densify(o, target=0.006):
 
 
 DENSIFY = [True]  # (off for the crops' own plants: their leaves are fine already)
+## D679: the icon camera's direction (icon_capture.gd: 24° round, 30° up; glTF's Y-up turned back to Blender's Z-up).
+ICON_VIEW = Vector((math.sin(math.radians(24)) * math.cos(math.radians(30)), -math.cos(math.radians(24)) * math.cos(math.radians(30)),
+                    math.sin(math.radians(30)))).normalized()
+REAL_LIGHT = [False]
+
+
+def _real_light(o):
+    """D679 (the owner: "it still looks AI-made: more detail, look like the real one"): light as a photo has it, baked
+    into the colours: ambient occlusion traced from every vertex (each darkened by how much of the sky it really sees:
+    between legs, under a shell, in a seam), and cavity (creases darker, ridges and edges a little lighter, worn)."""
+    from mathutils.bvhtree import BVHTree
+    import bmesh as _bm
+    me = o.data
+    bm = _bm.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bm.normal_update()
+    tree = BVHTree.FromBMesh(bm)
+    mw = o.matrix_world
+    nv = len(bm.verts)
+    rays = 14 if nv < 60000 else (8 if nv < 160000 else 4)
+    rnd = random.Random(7)
+    dirs = []
+    for i in range(rays):  # (cosine-weighted directions round the up axis, turned to each normal below)
+        u, v = (i + 0.5) / rays, rnd.random()
+        r_, th = math.sqrt(u), v * math.tau
+        dirs.append(Vector((r_ * math.cos(th), r_ * math.sin(th), math.sqrt(max(0.0, 1.0 - u)))))
+    size = max(o.dimensions) or 0.2
+    reach = size * 0.35
+    ao = [1.0] * nv
+    cav = [0.0] * nv
+    for v in bm.verts:
+        n = v.normal
+        if n.length < 0.5:
+            continue
+        t1 = n.orthogonal().normalized()
+        t2 = n.cross(t1)
+        hit = 0
+        for d in dirs:
+            w = t1 * d.x + t2 * d.y + n * d.z
+            if tree.ray_cast(v.co + n * size * 0.002, w, reach)[0] is not None:
+                hit += 1
+        ao[v.index] = 1.0 - hit / rays
+        if v.link_edges:  # (cavity: how far the neighbours sit above or below the surface here)
+            avg = Vector((0.0, 0.0, 0.0))
+            ln = 0.0
+            for e in v.link_edges:
+                ov = e.other_vert(v)
+                avg += ov.co
+                ln += e.calc_length()
+            avg /= len(v.link_edges)
+            ln /= len(v.link_edges)
+            cav[v.index] = max(-1.0, min(1.0, (avg - v.co).dot(n) / max(1e-6, ln) * 3.0))
+    attr = me.color_attributes.get("Col")
+    if attr is None:
+        bm.free()
+        return
+    for li, loop in enumerate(me.loops):
+        vi = loop.vertex_index
+        c = Vector(attr.data[li].color_srgb[0:3])
+        k = (0.45 + 0.55 * ao[vi] ** 1.4) * (1.0 - 0.22 * max(0.0, cav[vi])) * (1.0 + 0.08 * max(0.0, -cav[vi]))
+        c = c * k
+        attr.data[li].color_srgb = (min(1.0, c.x), min(1.0, c.y), min(1.0, c.z), 1.0)
+    bm.free()
 
 
 def dfinish(height):
@@ -317,10 +417,17 @@ def dfinish(height):
                 t = max(0.0, min(1.0, (p - fr).length / max(0.01, float(o["gradient_len"]))))
                 c = base.lerp(Vector(cp.TIP_YELLOW), t ** 1.5 * float(o.get("tip_mix", 0.45)))
             c = _pattern(Vector(c), p if kw.get("world") else (o.matrix_world @ pl), kw, n) * light
+            gloss = float(o.get("gloss", 0.0))
+            if gloss > 0.0:  # (D679: wet skin, shell, glass: a sharp highlight toward the icon's camera, a softer sheen)
+                hv = (sun_dir + ICON_VIEW).normalized()
+                nh = max(0.0, n.dot(hv))
+                c = c + Vector((1.0, 1.0, 1.0)) * gloss * (0.55 * nh ** 60 + 0.12 * nh ** 8)
             attr.data[li].color_srgb = (min(1.0, max(0.0, c.x)), min(1.0, max(0.0, c.y)), min(1.0, max(0.0, c.z)), 1.0)
         me.color_attributes.active_color = attr
     bpy.ops.object.join()
     bpy.context.view_layer.objects.active.name = "Item"
+    if REAL_LIGHT[0]:
+        _real_light(bpy.context.view_layer.objects.active)
 
 
 def rice():
@@ -3056,6 +3163,7 @@ def fish2(kind, x0=0.0, zc=0.07, extra=None, name="Fish"):
                                                      "gill", "scale_dark", "mark", "spots", "char", "lat")}
     kw.update(x0=x0, zc=zc)
     pat(P(body, sp["mid"]), "fish", **kw)
+    body["gloss"] = 0.55  # (D679: a fish fresh from the water shines)
     X = lambda t: x0 + (t - 0.5) * L
     top_at = lambda t: _ring_point(sp, t, math.pi / 2, x0, zc)
     bot_at = lambda t: _ring_point(sp, t, -math.pi / 2, x0, zc)
@@ -5323,6 +5431,1516 @@ ALL.update({"wagasa": wagasa3, "janome": janome3, "omamori": omamori3, "ema": em
             "chochin_lantern": chochin_lantern3, "andon_lamp": andon_lamp3, "yunomi": yunomi3, "donburi": donburi3,
             "sake_bottle": sake_bottle3, "umeshu": umeshu3, "uchiwa": uchiwa3, "kite": kite3})
 
+
+# === D674 (the owner: "fishing like Hibi Town: the river's, lake's and sea's fish, creatures, junk too, drawn in the
+# realistic style of our fish"): the 55 new catches. The fish are D303's real fish (fish2: a lofted body with its own
+# profile, painted skin, membrane fins), each its own species; the creatures and the junk are built part by part in the
+# same painted way. ==================================================================================================
+
+SPECIES.update({
+    # the river
+    "ugui": dict(L=0.3, H=0.075, W=0.036, deep=0.5, stalk=0.22, front=0.55, top=0.56, back=rgb(84, 88, 70), mid=rgb(160, 160, 132),
+                 belly=rgb(236, 228, 214), fin=rgb(176, 120, 90), fin_tip=rgb(214, 110, 80), scale=150.0, gill=0.8,
+                 dorsal=(0.4, 0.58, 0.05), anal=(0.14, 0.3, 0.035)),
+    "oikawa": dict(L=0.28, H=0.08, W=0.032, deep=0.5, stalk=0.2, front=0.5, top=0.55, back=rgb(70, 96, 110), mid=rgb(150, 176, 188),
+                   belly=rgb(240, 236, 228), fin=rgb(214, 140, 110), fin_tip=rgb(230, 120, 96), scale=160.0, gill=0.8,
+                   spots=rgb(120, 170, 190), dorsal=(0.38, 0.56, 0.05), anal=(0.08, 0.32, 0.06)),
+    "dojo": dict(L=0.26, H=0.04, W=0.032, deep=0.55, stalk=0.6, front=0.4, rear=0.6, top=0.5, back=rgb(98, 82, 56),
+                 mid=rgb(150, 128, 90), belly=rgb(210, 192, 150), fin=rgb(150, 124, 86), fin_tip=rgb(120, 96, 64), scale=260.0,
+                 gill=0.88, spots=rgb(70, 56, 36), barbels=True, dorsal=(0.36, 0.48, 0.02), anal=(0.16, 0.26, 0.016)),
+    "yamame": dict(L=0.3, H=0.08, W=0.036, deep=0.52, stalk=0.22, front=0.5, top=0.56, back=rgb(86, 92, 66), mid=rgb(176, 170, 140),
+                   belly=rgb(240, 232, 220), fin=rgb(180, 160, 120), fin_tip=rgb(210, 190, 140), scale=170.0, gill=0.8,
+                   spots=rgb(70, 80, 72), mark=(*rgb(220, 130, 120), 0.55), adipose=True, dorsal=(0.42, 0.6, 0.05),
+                   anal=(0.12, 0.28, 0.035)),
+    "kawamutsu": dict(L=0.3, H=0.08, W=0.036, deep=0.5, stalk=0.22, front=0.55, top=0.56, back=rgb(64, 74, 58), mid=rgb(130, 140, 110),
+                      belly=rgb(230, 224, 200), fin=rgb(150, 140, 100), fin_tip=rgb(220, 160, 70), scale=150.0, gill=0.8,
+                      lat=0.0, mark=(*rgb(40, 50, 60), 0.5), dorsal=(0.4, 0.58, 0.05), anal=(0.1, 0.3, 0.045)),
+    "iwana": dict(L=0.34, H=0.085, W=0.04, deep=0.5, stalk=0.24, front=0.5, top=0.56, back=rgb(72, 78, 62), mid=rgb(130, 128, 104),
+                  belly=rgb(226, 196, 160), fin=rgb(150, 120, 90), fin_tip=rgb(232, 230, 220), scale=220.0, gill=0.8,
+                  spots=rgb(236, 230, 214), adipose=True, dorsal=(0.42, 0.6, 0.05), anal=(0.12, 0.28, 0.035)),
+    "unagi": dict(L=0.46, H=0.065, W=0.05, deep=0.6, stalk=0.75, front=0.45, rear=0.4, top=0.5, back=rgb(46, 50, 36),
+                  mid=rgb(90, 92, 62), belly=rgb(210, 200, 150), fin=rgb(80, 82, 56), fin_tip=rgb(60, 62, 42), scale=400.0,
+                  scale_dark=0.2, gill=0.9, dorsal=(0.02, 0.6, 0.012), anal=(0.02, 0.48, 0.012)),
+    "namazu": dict(L=0.42, H=0.085, W=0.07, deep=0.72, stalk=0.3, front=0.75, top=0.5, back=rgb(64, 62, 52), mid=rgb(110, 104, 88),
+                   belly=rgb(214, 206, 186), fin=rgb(90, 84, 70), fin_tip=rgb(70, 64, 54), scale=500.0, scale_dark=0.1, gill=0.86,
+                   spots=rgb(50, 48, 40), barbels=True, dorsal=(0.62, 0.7, 0.02), anal=(0.04, 0.5, 0.025)),
+    "golden_ayu": dict(L=0.32, H=0.072, W=0.034, deep=0.55, stalk=0.2, front=0.5, top=0.55, back=rgb(176, 130, 40),
+                       mid=rgb(236, 196, 90), belly=rgb(252, 240, 196), fin=rgb(232, 190, 80), fin_tip=rgb(255, 230, 140),
+                       scale=170.0, gill=0.8, mark=(*rgb(255, 236, 150), 0.72), adipose=True, dorsal=(0.42, 0.6, 0.06),
+                       anal=(0.12, 0.3, 0.035)),
+    # the lake
+    "funa": dict(L=0.3, H=0.12, W=0.05, deep=0.5, stalk=0.26, front=0.55, top=0.6, back=rgb(98, 96, 66), mid=rgb(170, 160, 112),
+                 belly=rgb(230, 222, 186), fin=rgb(130, 120, 84), fin_tip=rgb(100, 92, 64), scale=95.0, gill=0.8, scale_dark=1.4,
+                 dorsal=(0.22, 0.62, 0.04), anal=(0.12, 0.26, 0.035)),
+    "wakasagi": dict(L=0.22, H=0.045, W=0.024, deep=0.52, stalk=0.2, front=0.5, top=0.55, back=rgb(130, 150, 140),
+                     mid=rgb(200, 210, 206), belly=rgb(244, 244, 240), fin=rgb(200, 206, 200), fin_tip=rgb(230, 232, 228),
+                     scale=240.0, gill=0.8, mark=(*rgb(170, 190, 200), 0.5), adipose=True, dorsal=(0.45, 0.58, 0.035),
+                     anal=(0.14, 0.3, 0.025)),
+    "moroko": dict(L=0.2, H=0.05, W=0.026, deep=0.52, stalk=0.24, front=0.55, top=0.56, back=rgb(110, 104, 80), mid=rgb(170, 164, 136),
+                   belly=rgb(236, 230, 216), fin=rgb(180, 170, 140), fin_tip=rgb(210, 200, 170), scale=220.0, gill=0.8,
+                   spots=rgb(90, 84, 70), barbels=True, dorsal=(0.42, 0.58, 0.035), anal=(0.16, 0.28, 0.025)),
+    "hasu": dict(L=0.34, H=0.08, W=0.036, deep=0.5, stalk=0.2, front=0.45, top=0.55, back=rgb(70, 100, 110), mid=rgb(160, 186, 196),
+                 belly=rgb(240, 240, 236), fin=rgb(190, 170, 150), fin_tip=rgb(220, 150, 120), scale=160.0, gill=0.78,
+                 dorsal=(0.4, 0.56, 0.05), anal=(0.1, 0.34, 0.05)),
+    "biwa_goby": dict(L=0.2, H=0.045, W=0.034, deep=0.65, stalk=0.38, front=0.7, top=0.5, back=rgb(110, 96, 70),
+                      mid=rgb(160, 144, 110), belly=rgb(224, 214, 186), fin=rgb(150, 136, 104), fin_tip=rgb(190, 170, 130),
+                      scale=220.0, gill=0.78, spots=rgb(80, 66, 46), dorsal=(0.2, 0.62, 0.03), anal=(0.12, 0.36, 0.022)),
+    "nishikigoi": dict(L=0.38, H=0.115, W=0.056, deep=0.5, stalk=0.26, front=0.6, top=0.6, back=rgb(226, 90, 46),
+                       mid=rgb(244, 236, 224), belly=rgb(250, 246, 238), fin=rgb(240, 232, 220), fin_tip=rgb(250, 244, 236),
+                       scale=95.0, gill=0.8, scale_dark=0.6, spots=rgb(230, 80, 40), barbels=True, dorsal=(0.2, 0.62, 0.04),
+                       anal=(0.12, 0.26, 0.04)),
+    "biwamasu": dict(L=0.4, H=0.1, W=0.046, deep=0.5, stalk=0.22, front=0.5, top=0.56, back=rgb(90, 100, 100), mid=rgb(180, 186, 186),
+                     belly=rgb(240, 238, 232), fin=rgb(150, 150, 140), fin_tip=rgb(110, 110, 104), scale=190.0, gill=0.8,
+                     spots=rgb(70, 76, 80), mark=(*rgb(220, 150, 140), 0.55), adipose=True, dorsal=(0.42, 0.6, 0.06),
+                     anal=(0.12, 0.28, 0.04)),
+    "white_koi": dict(L=0.38, H=0.115, W=0.056, deep=0.5, stalk=0.26, front=0.6, top=0.6, back=rgb(250, 250, 248),
+                      mid=rgb(248, 248, 246), belly=rgb(252, 252, 250), fin=rgb(246, 244, 240), fin_tip=rgb(252, 250, 248),
+                      scale=95.0, gill=0.8, scale_dark=0.5, mark=(*rgb(220, 40, 40), 0.9), barbels=True, dorsal=(0.2, 0.62, 0.04),
+                      anal=(0.12, 0.26, 0.04)),
+    "lake_namazu": dict(L=0.5, H=0.1, W=0.085, deep=0.72, stalk=0.3, front=0.75, top=0.5, back=rgb(40, 40, 34), mid=rgb(80, 78, 64),
+                        belly=rgb(200, 194, 176), fin=rgb(60, 58, 48), fin_tip=rgb(40, 38, 32), scale=500.0, scale_dark=0.1,
+                        gill=0.86, spots=rgb(30, 30, 26), barbels=True, dorsal=(0.62, 0.7, 0.02), anal=(0.04, 0.5, 0.03)),
+    # the sea
+    "aji": dict(L=0.3, H=0.085, W=0.038, deep=0.5, stalk=0.16, front=0.5, top=0.56, back=rgb(90, 110, 106), mid=rgb(186, 196, 190),
+                belly=rgb(240, 238, 230), fin=rgb(190, 180, 120), fin_tip=rgb(220, 210, 140), scale=200.0, gill=0.8, lat=0.0,
+                dorsal=(0.3, 0.64, 0.05), anal=(0.1, 0.36, 0.035)),
+    "iwashi": dict(L=0.24, H=0.055, W=0.03, deep=0.52, stalk=0.2, front=0.5, top=0.55, back=rgb(46, 76, 110), mid=rgb(170, 190, 204),
+                   belly=rgb(244, 244, 242), fin=rgb(170, 180, 186), fin_tip=rgb(210, 216, 220), scale=220.0, gill=0.8,
+                   mark=(*rgb(30, 40, 60), 0.6), dorsal=(0.42, 0.56, 0.035), anal=(0.12, 0.28, 0.025)),
+    "saba": dict(L=0.34, H=0.075, W=0.042, deep=0.52, stalk=0.15, front=0.5, top=0.56, back=rgb(46, 90, 84), mid=rgb(150, 176, 170),
+                 belly=rgb(240, 240, 236), fin=rgb(110, 130, 120), fin_tip=rgb(80, 96, 90), scale=300.0, gill=0.8,
+                 spots=rgb(30, 50, 48), dorsal=(0.48, 0.66, 0.035), anal=(0.14, 0.3, 0.025)),
+    "karei": dict(L=0.3, H=0.17, W=0.026, deep=0.5, stalk=0.2, front=0.5, top=0.5, back=rgb(120, 100, 70), mid=rgb(150, 128, 92),
+                  belly=rgb(180, 156, 112), fin=rgb(140, 116, 80), fin_tip=rgb(170, 146, 104), scale=260.0, gill=0.8,
+                  spots=rgb(90, 72, 46), dorsal=(0.08, 0.86, 0.025), anal=(0.08, 0.7, 0.025)),
+    "kasago": dict(L=0.28, H=0.11, W=0.05, deep=0.6, stalk=0.26, front=0.7, top=0.58, back=rgb(150, 56, 40), mid=rgb(204, 96, 70),
+                   belly=rgb(240, 196, 170), fin=rgb(196, 80, 60), fin_tip=rgb(230, 150, 120), scale=150.0, gill=0.72,
+                   spots=rgb(110, 40, 30), spines=True, dorsal=(0.2, 0.74, 0.05), anal=(0.12, 0.3, 0.035)),
+    "hirame": dict(L=0.4, H=0.2, W=0.03, deep=0.55, stalk=0.18, front=0.5, top=0.5, back=rgb(100, 90, 64), mid=rgb(136, 120, 86),
+                   belly=rgb(170, 150, 108), fin=rgb(124, 108, 76), fin_tip=rgb(150, 132, 96), scale=280.0, gill=0.78,
+                   spots=rgb(70, 62, 42), dorsal=(0.08, 0.86, 0.03), anal=(0.08, 0.7, 0.03)),
+    "fugu": dict(L=0.28, H=0.13, W=0.11, deep=0.6, stalk=0.24, front=0.9, rear=1.0, top=0.55, back=rgb(120, 120, 96),
+                 mid=rgb(190, 186, 150), belly=rgb(244, 242, 234), fin=rgb(200, 190, 140), fin_tip=rgb(230, 220, 170),
+                 scale=600.0, scale_dark=0.1, gill=0.86, spots=rgb(60, 58, 50), dorsal=(0.26, 0.36, 0.03), anal=(0.2, 0.3, 0.03)),
+    "buri": dict(L=0.42, H=0.1, W=0.05, deep=0.5, stalk=0.14, front=0.5, top=0.56, back=rgb(70, 96, 100), mid=rgb(190, 200, 196),
+                 belly=rgb(246, 246, 242), fin=rgb(214, 190, 90), fin_tip=rgb(236, 210, 110), scale=300.0, gill=0.8, lat=0.12,
+                 mark=(*rgb(226, 200, 80), 0.4), dorsal=(0.5, 0.66, 0.04), anal=(0.12, 0.3, 0.03)),
+    "katsuo": dict(L=0.4, H=0.11, W=0.06, deep=0.52, stalk=0.12, front=0.5, top=0.56, back=rgb(40, 50, 80), mid=rgb(120, 136, 160),
+                   belly=rgb(232, 236, 240), fin=rgb(60, 70, 96), fin_tip=rgb(40, 48, 70), scale=400.0, scale_dark=0.2, gill=0.8,
+                   spots=rgb(60, 70, 96), dorsal=(0.5, 0.66, 0.05), anal=(0.12, 0.28, 0.03)),
+    "maguro": dict(L=0.5, H=0.14, W=0.08, deep=0.52, stalk=0.1, front=0.5, top=0.56, back=rgb(26, 36, 66), mid=rgb(110, 126, 150),
+                   belly=rgb(232, 236, 240), fin=rgb(220, 196, 80), fin_tip=rgb(240, 220, 110), scale=500.0, scale_dark=0.1,
+                   gill=0.8, dorsal=(0.5, 0.68, 0.07), anal=(0.12, 0.3, 0.05)),
+})
+
+_NEW_FISH = ["ugui", "oikawa", "dojo", "yamame", "kawamutsu", "iwana", "unagi", "namazu", "golden_ayu", "funa", "wakasagi", "moroko",
+             "hasu", "biwa_goby", "nishikigoi", "biwamasu", "white_koi", "lake_namazu", "aji", "iwashi", "saba", "karei", "kasago",
+             "hirame", "fugu", "buri", "katsuo", "maguro"]
+
+
+def _fish_maker(kind):
+    def make():
+        _plant_start(400 + _NEW_FISH.index(kind))
+        sp = SPECIES[kind]
+        fish2(kind, zc=0.02 + sp["H"] * 0.62)
+        _plant_finish(kind)
+    return make
+
+
+ALL.update({k_: _fish_maker(k_) for k_ in _NEW_FISH})
+
+
+# --- creatures -----------------------------------------------------------------------------------------------------
+
+def _legs(name, at, n, length, c, spread=0.9, z=0.02, r=0.004, bend=0.4):
+    """Jointed legs either side (a crab's, a prawn's): each two segments, the knee raised."""
+    for side in (-1, 1):
+        for i in range(n):
+            a = (i - (n - 1) / 2) * spread / max(1, n - 1)
+            hip = Vector(at) + Vector((a * 0.06, side * 0.03, z))
+            knee = hip + Vector((a * length * 0.5, side * length * 0.55, length * bend))
+            foot = knee + Vector((a * length * 0.6, side * length * 0.5, -length * (bend + 0.25)))
+            rod(f"{name}Leg{side}{i}a", tuple(hip), tuple(knee), r, c)
+            rod(f"{name}Leg{side}{i}b", tuple(knee), tuple(foot), r * 0.8, c)
+
+
+def sawagani():
+    """A freshwater crab: a wide red-orange shell, two claws held up, four legs each side, stalked eyes."""
+    _plant_start(460)
+    shell = rgb(196, 86, 46)
+    pat(ball("Shell", 0.07, (0, 0, 0.05), shell, sc=(1.0, 1.25, 0.55), bump=0.02), "speckle", f=200.0, dark=tuple(Vector(shell) * 0.7))
+    _legs("Crab", (0, 0, 0), 4, 0.08, tuple(Vector(shell) * 0.9), z=0.04)
+    for side in (-1, 1):
+        rod(f"Arm{side}", (0.05, side * 0.06, 0.05), (0.1, side * 0.1, 0.08), 0.008, shell)
+        ball(f"Claw{side}", 0.026, (0.12, side * 0.11, 0.09), rgb(214, 100, 60), sc=(1.3, 0.8, 0.9))
+        ball(f"Eye{side}", 0.009, (0.07, side * 0.025, 0.09), rgb(20, 16, 14))
+    _plant_finish("sawagani")
+
+
+def _prawn(name, colour, length, seed, stripes=None):
+    """A prawn: a curved body of overlapping segments, the fan tail, long feelers and thin claws."""
+    _plant_start(seed)
+    segs = 8
+    for i in range(segs):
+        t = i / (segs - 1)
+        a = t * 1.6
+        x = math.cos(a) * length * 0.45 - length * 0.1
+        z = 0.05 + math.sin(a) * length * 0.25
+        r_ = length * (0.16 - 0.08 * t)
+        c = colour if not stripes or i % 2 else stripes
+        pat(ball(f"Shell{i}", r_, (x, 0, z), c, sc=(1.0, 0.85, 0.9)), "speckle", f=260.0, dark=tuple(Vector(c) * 0.7))
+    ball("Fan", length * 0.06, (-length * 0.14, 0, 0.05 + length * 0.25), colour, sc=(0.4, 1.5, 1.0))
+    head = Vector((length * 0.45 - length * 0.1, 0, 0.05))
+    for side in (-1, 1):
+        rod(f"Feeler{side}", tuple(head), tuple(head + Vector((length * 0.6, side * length * 0.25, length * 0.12))), 0.0015, colour,
+            curve=True)
+        rod(f"Claw{side}", tuple(head - Vector((0, 0, 0.01))), tuple(head + Vector((length * 0.5, side * length * 0.2, -0.02))), 0.003,
+            colour)
+        ball(f"Eye{side}", 0.006, tuple(head + Vector((0.01, side * 0.012, 0.012))), rgb(16, 14, 12))
+    _legs(name, tuple(head - Vector((length * 0.2, 0, 0))), 4, 0.022, tuple(Vector(colour) * 0.85), z=0.03, r=0.0025)
+    _plant_finish(name)
+
+
+def tenagaebi():
+    _prawn("tenagaebi", rgb(150, 136, 100), 0.26, 461)
+
+
+def kurumaebi():
+    _prawn("kurumaebi", rgb(214, 120, 86), 0.3, 462, stripes=rgb(80, 60, 50))
+
+
+def kaeru():
+    """A small tree frog: bright green, a pale throat, big round eyes, legs folded, toe pads."""
+    _plant_start(463)
+    g = rgb(96, 172, 70)
+    pat(ball("Body", 0.06, (0, 0, 0.05), g, sc=(1.25, 1.0, 0.75), bump=0.01), "speckle", f=200.0, dark=tuple(Vector(g) * 0.8))
+    ball("Throat", 0.04, (0.04, 0, 0.035), rgb(226, 230, 196), sc=(1.0, 1.2, 0.6))
+    for side in (-1, 1):
+        ball(f"Eye{side}", 0.018, (0.05, side * 0.035, 0.085), rgb(40, 36, 24))
+        ball(f"Glint{side}", 0.005, (0.062, side * 0.04, 0.095), rgb(250, 250, 250))
+        ball(f"Thigh{side}", 0.03, (-0.05, side * 0.05, 0.03), g, sc=(1.4, 0.8, 0.7))
+        ball(f"Hand{side}", 0.014, (0.06, side * 0.045, 0.012), g, sc=(1.2, 1.0, 0.6))
+        for j in range(3):
+            ball(f"Toe{side}{j}", 0.006, (0.072 + j * 0.006, side * (0.04 + j * 0.008), 0.008), rgb(150, 200, 110))
+    _plant_finish("kaeru")
+
+
+def _turtle(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
+    """A turtle: a domed shell (plates, or soft and smooth), the head out front, four legs (or flippers), a short tail."""
+    _plant_start(seed)
+    dome = ball("Shell", size, (0, 0, size * 0.42), shell_c, sc=(1.25, 1.0, 0.5), bump=0.0 if soft else 0.02)
+    pat(dome, "mottle" if soft else "speckle", f=60.0, dark=tuple(Vector(shell_c) * 0.7))
+    if not soft:
+        for i in range(5):
+            a = i * math.tau / 5
+            ball(f"Plate{i}", size * 0.3, (math.cos(a) * size * 0.55, math.sin(a) * size * 0.45, size * 0.62), shell_c,
+                 sc=(1.0, 1.0, 0.3))
+        ball("PlateTop", size * 0.32, (0, 0, size * 0.7), tuple(Vector(shell_c) * 1.1), sc=(1.0, 1.0, 0.3))
+    ball("Head", size * 0.26, (size * 1.3, 0, size * 0.4), skin_c, sc=(1.4, 1.0, 0.9))
+    for side in (-1, 1):
+        ball(f"Eye{side}", size * 0.05, (size * 1.5, side * size * 0.12, size * 0.48), rgb(16, 14, 12))
+        for front in (1, -1):
+            if flippers:
+                ball(f"Flipper{side}{front}", size * 0.3, (front * size * 0.7, side * size * 1.05, size * 0.2), skin_c,
+                     sc=(1.8 if front > 0 else 1.0, 0.6, 0.18))
+            else:
+                ball(f"Leg{side}{front}", size * 0.16, (front * size * 0.75, side * size * 0.85, size * 0.12), skin_c, sc=(1.0, 1.0, 0.8))
+    ball("Tail", size * 0.1, (-size * 1.3, 0, size * 0.25), skin_c, sc=(1.6, 0.8, 0.8))
+    _plant_finish(name)
+
+
+def suppon():
+    _turtle("suppon", rgb(120, 118, 84), rgb(140, 136, 100), 0.09, 464, soft=True)
+
+
+def ishigame():
+    _turtle("ishigame", rgb(120, 96, 56), rgb(106, 100, 70), 0.085, 465)
+
+
+def umigame():
+    _turtle("umigame", rgb(110, 86, 52), rgb(130, 140, 110), 0.11, 466, flippers=True)
+
+
+def sanshouo():
+    """A giant salamander: a long, flat, wrinkled brown body, a broad flat head with tiny eyes, four stubby legs, a
+    paddle tail; mottled darker all over."""
+    _plant_start(467)
+    skin = rgb(96, 80, 56)
+    for i in range(9):
+        t = i / 8
+        r_ = 0.045 * (1.0 - 0.45 * abs(t - 0.35) * 2) if t < 0.7 else 0.045 * (1.0 - (t - 0.35)) * 0.9
+        pat(ball(f"Body{i}", max(0.015, r_), (0.2 - t * 0.42, 0.01 * math.sin(t * 6), 0.03), skin, sc=(1.4, 1.2, 0.55), bump=0.015),
+            "mottle", f=90.0, amp=0.18)
+    ball("Head", 0.055, (0.22, 0, 0.03), skin, sc=(1.1, 1.3, 0.5), bump=0.01)
+    for side in (-1, 1):
+        ball(f"Eye{side}", 0.006, (0.25, side * 0.035, 0.05), rgb(20, 18, 14))
+        for front in (1, -1):
+            rod(f"Leg{side}{front}", (front * 0.1 + 0.02, side * 0.04, 0.02), (front * 0.12 + 0.02, side * 0.08, 0.005), 0.012, skin)
+    _plant_finish("sanshouo")
+
+
+def _snail(name, colour, size, seed, spiky=False):
+    """A spiral shell: whorls wound to a point, the opening below, the turban's knobs."""
+    _plant_start(seed)
+    for i in range(6):
+        t = i / 5
+        r_ = size * (1.0 - t * 0.8)
+        pat(ball(f"Whorl{i}", r_, (math.cos(t * 5) * size * 0.15 * t, math.sin(t * 5) * size * 0.15 * t, size * 0.6 + t * size * 1.1),
+                 colour, sc=(1.0, 1.0, 0.7), bump=0.02), "speckle", f=120.0, dark=tuple(Vector(colour) * 0.65))
+        if spiky:
+            for j in range(6):
+                a = j * math.tau / 6 + i
+                rod(f"Knob{i}{j}", (math.cos(a) * r_ * 0.9, math.sin(a) * r_ * 0.9, size * 0.6 + t * size * 1.1),
+                    (math.cos(a) * r_ * 1.35, math.sin(a) * r_ * 1.35, size * 0.6 + t * size * 1.1 + 0.01), 0.004, colour)
+    ball("Opening", size * 0.5, (size * 0.6, 0, size * 0.4), rgb(214, 196, 160), sc=(0.6, 1.0, 1.0))
+    _plant_finish(name)
+
+
+def tanishi():
+    _snail("tanishi", rgb(70, 66, 46), 0.05, 468)
+
+
+def sazae():
+    _snail("sazae", rgb(110, 100, 76), 0.065, 469, spiky=True)
+
+
+def _bivalve(name, colour, size, seed, open_=0.0, inside=rgb(220, 214, 220), pearl=False):
+    """Two shells hinged at the back (a mussel, an abalone's one), growth rings across them; open a little to show
+    the nacre, a pearl in it."""
+    _plant_start(seed)
+    lower = ball("Shell", size, (0, 0, size * 0.25), colour, sc=(1.4, 1.0, 0.32), bump=0.01)
+    pat(lower, "speckle", f=90.0, dark=tuple(Vector(colour) * 0.7))
+    if open_ > 0:
+        ball("Nacre", size * 0.9, (0, 0, size * 0.32), inside, sc=(1.3, 0.92, 0.12))
+        top = ball("ShellTop", size, (-size * 0.2, 0, size * 0.55 + open_), colour, sc=(1.4, 1.0, 0.3))
+        top.rotation_euler = (0, -0.5, 0)
+    if pearl:
+        pat(ball("Pearl", size * 0.26, (0.0, 0, size * 0.42), rgb(240, 236, 232)), "none")
+    _plant_finish(name)
+
+
+def ikechogai():
+    _bivalve("ikechogai", rgb(70, 64, 50), 0.09, 470, open_=0.02)
+
+
+def awabi():
+    """An abalone: one ear-shaped shell, rough outside with a row of holes, the rainbow nacre showing at its rim."""
+    _plant_start(471)
+    shell = rgb(120, 100, 84)
+    pat(ball("Shell", 0.1, (0, 0, 0.035), shell, sc=(1.35, 1.0, 0.38), bump=0.03), "mottle", f=60.0, amp=0.2)
+    ball("Nacre", 0.095, (0.0, 0, 0.02), rgb(170, 200, 190), sc=(1.32, 0.98, 0.18))
+    for i in range(6):
+        ball(f"Hole{i}", 0.007, (-0.08 + i * 0.03, 0.06, 0.05), rgb(30, 26, 22))
+    _plant_finish("awabi")
+
+
+def marimo():
+    """A moss ball: a soft round ball of fine green filaments, a little water shine."""
+    rnd = _plant_start(472)
+    b = pat(ball("Moss", 0.07, (0, 0, 0.07), rgb(60, 120, 56), bump=0.015), "mottle", f=200.0, amp=0.25)
+    bpy.context.view_layer.update()
+    grains("Fuzz", surface_points(b, 260, rnd), 0.004, rgb(90, 150, 70), rnd, jitter=0.2)
+    _plant_finish("marimo")
+
+
+def ika():
+    """A squid: a long pale mantle with its two fins, big eyes, ten arms trailing, a pink-brown speckle."""
+    _plant_start(473)
+    skin = rgb(236, 222, 214)
+    pat(ball("Mantle", 0.07, (-0.08, 0, 0.06), skin, sc=(2.3, 1.0, 0.85)), "speckle", f=200.0, dark=rgb(200, 120, 110))
+    ball("Head", 0.04, (0.07, 0, 0.055), skin, sc=(1.0, 1.0, 0.9))
+    for side in (-1, 1):
+        ball(f"Fin{side}", 0.05, (-0.22, side * 0.045, 0.06), skin, sc=(1.0, 1.2, 0.15))
+        ball(f"Eye{side}", 0.014, (0.07, side * 0.03, 0.06), rgb(30, 30, 40))
+    for i in range(10):
+        a = (i - 4.5) * 0.08
+        rod(f"Arm{i}", (0.1, a * 0.2, 0.05), (0.18 + (0.05 if i in (3, 6) else 0), a * 0.6, 0.025 + (i % 3) * 0.008), 0.008, skin,
+            curve=True)
+    _plant_finish("ika")
+
+
+def uni():
+    """A sea urchin: a dark purple ball bristling with long spines all round."""
+    rnd = _plant_start(474)
+    pat(ball("Test", 0.06, (0, 0, 0.055), rgb(50, 30, 50), sc=(1.0, 1.0, 0.8)), "speckle", f=100.0)
+    for i in range(90):
+        a = rnd.uniform(0, math.tau)
+        e = rnd.uniform(-0.2, 1.3)
+        d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
+        rod(f"Spine{i}", tuple(Vector((0, 0, 0.055)) + d * 0.05), tuple(Vector((0, 0, 0.055)) + d * 0.12), 0.0025, rgb(70, 40, 76))
+    _plant_finish("uni")
+
+
+# --- junk ------------------------------------------------------------------------------------------------------------
+
+def zori():
+    """A lost straw sandal: a woven sole, its red cloth thong, wet and a little bent."""
+    _plant_start(480)
+    pat(box("Sole", (0.22, 0.09, 0.014), (0, 0, 0.01), rgb(196, 170, 110), bevel=0.02, rot=(0, 0.06, 0.1)), "fibre")
+    for side in (-1, 1):
+        rod(f"Strap{side}", (0.05, 0.0, 0.02), (-0.02, side * 0.04, 0.02), 0.005, rgb(180, 50, 44), curve=True)
+    ball("Knot", 0.008, (0.05, 0, 0.022), rgb(180, 50, 44))
+    _plant_finish("zori")
+
+
+def driftwood():
+    """Driftwood: a pale silvery branch worn smooth, a stub of a side branch, the grain showing."""
+    _plant_start(481)
+    rod("Wood", (-0.2, 0.0, 0.03), (0.2, 0.03, 0.04), 0.03, rgb(186, 176, 158), wood=True)
+    rod("Branch", (0.05, 0.01, 0.04), (0.12, 0.09, 0.06), 0.014, rgb(176, 166, 150), wood=True)
+    _plant_finish("driftwood")
+
+
+def broken_kasa():
+    """A broken paper umbrella: its red oiled paper torn, ribs bent out, the bamboo handle snapped."""
+    _plant_start(482)
+    canopy = ball("Paper", 0.16, (0, 0, 0.05), rgb(186, 60, 46), sc=(1.0, 1.0, 0.25))
+    pat(canopy, "fibre")
+    for i in range(12):
+        a = i * math.tau / 12
+        bend = 0.03 if i % 4 == 0 else 0.0
+        rod(f"Rib{i}", (0, 0, 0.09), (math.cos(a) * 0.17, math.sin(a) * 0.17, 0.04 + bend), 0.002, rgb(160, 130, 80))
+    rod("Handle", (0, 0, 0.07), (0.12, -0.05, 0.02), 0.007, rgb(170, 140, 90), wood=True)
+    _plant_finish("broken_kasa")
+
+
+def koban():
+    """A gold koban: an oval coin of soft gold, hammered across in fine lines, its stamps."""
+    _plant_start(483)
+    coin = ball("Coin", 0.08, (0, 0, 0.012), rgb(232, 196, 90), sc=(1.4, 0.85, 0.12))
+    pat(coin, "metal")
+    for i in range(7):
+        box(f"Line{i}", (0.002, 0.11, 0.002), (-0.06 + i * 0.02, 0, 0.022), rgb(196, 156, 60), bevel=0.0005)
+    for s_ in (-1, 1):
+        cyl(f"Stamp{s_}", 0.014, 0.003, (s_ * 0.06, 0, 0.024), rgb(180, 140, 50), verts=16)
+    _plant_finish("koban")
+
+
+def old_geta():
+    """An old wooden clog: a grey-worn block, two teeth under it, its frayed cloth thong."""
+    _plant_start(484)
+    box("Board", (0.22, 0.1, 0.022), (0, 0, 0.05), rgb(150, 128, 98), bevel=0.01)
+    for x in (-0.06, 0.06):
+        box(f"Tooth{x}", (0.02, 0.09, 0.035), (x, 0, 0.02), rgb(130, 110, 84), bevel=0.004)
+    for side in (-1, 1):
+        rod(f"Strap{side}", (0.06, 0.0, 0.065), (-0.02, side * 0.045, 0.065), 0.005, rgb(70, 60, 80), curve=True)
+    _plant_finish("old_geta")
+
+
+def lost_kanzashi():
+    """A lost hairpin: a slim lacquered pin, a cluster of tiny silk flowers and a dangle of beads."""
+    _plant_start(485)
+    rod("Pin", (-0.17, 0.0, 0.015), (0.08, 0.0, 0.02), 0.004, rgb(60, 30, 26))
+    for i in range(5):
+        a = i * math.tau / 5
+        ball(f"Petal{i}", 0.018, (0.11 + math.cos(a) * 0.022, math.sin(a) * 0.022, 0.03), rgb(236, 140, 160), sc=(1.0, 1.0, 0.4))
+    ball("Centre", 0.01, (0.11, 0, 0.035), rgb(240, 210, 100))
+    for j in range(4):
+        ball(f"Bead{j}", 0.006, (0.11, 0.04 + j * 0.014, 0.012), rgb(220, 60, 60) if j % 2 else rgb(240, 230, 220))
+    _plant_finish("lost_kanzashi")
+
+
+def broken_lantern():
+    """A sunken paper lantern: its frame squashed, the paper torn and stained, the dark wooden top."""
+    _plant_start(486)
+    body = ball("Paper", 0.08, (0, 0, 0.07), rgb(226, 196, 150), sc=(1.0, 1.0, 0.8), bump=0.03)
+    pat(body, "fibre")
+    for i in range(5):
+        cyl(f"Rib{i}", 0.081 * math.sin(math.pi * (0.2 + i * 0.15)), 0.003, (0, 0, 0.02 + i * 0.024), rgb(110, 80, 50), verts=24)
+    cyl("Top", 0.035, 0.016, (0, 0, 0.135), rgb(50, 36, 26))
+    cyl("Base", 0.035, 0.012, (0, 0, 0.012), rgb(50, 36, 26))
+    _plant_finish("broken_lantern")
+
+
+def pearl():
+    """A lake pearl: a round lustrous pearl sitting in its open mussel, the nacre's rainbow sheen."""
+    _bivalve("pearl", rgb(80, 72, 56), 0.08, 487, open_=0.03, pearl=True)
+
+
+def kelp_tangle():
+    """A tangle of kelp: long dark olive ribbons, wet and twisted, a few holdfast roots."""
+    rnd = _plant_start(488)
+    for i in range(6):
+        a = rnd.uniform(0, math.tau)
+        leaf(f"Kelp{i}", (0, 0, 0.02), a, 0.1, rnd.uniform(0.18, 0.28), 0.05, rgb(70, 76, 36), bend=0.6)
+    for i in range(5):
+        rod(f"Root{i}", (0, 0, 0.02), (rnd.uniform(-0.04, 0.04), rnd.uniform(-0.04, 0.04), 0.0), 0.003, rgb(96, 80, 50))
+    _plant_finish("kelp_tangle")
+
+
+def ukidama():
+    """A glass fishing float: a sea-green glass ball, bubbles in it, held in its knotted rope net."""
+    _plant_start(489)
+    g = ball("Glass", 0.08, (0, 0, 0.08), rgb(110, 180, 160))
+    pat(g, "none")
+    for i in range(6):
+        a = i * math.pi / 6
+        for s_ in range(9):  # (each cord over the ball: short straight pieces round it)
+            t0, t1 = s_ / 9 * math.pi, (s_ + 1) / 9 * math.pi
+            p0 = Vector((math.cos(a) * math.sin(t0), math.sin(a) * math.sin(t0), math.cos(t0))) * 0.083 + Vector((0, 0, 0.08))
+            p1 = Vector((math.cos(a) * math.sin(t1), math.sin(a) * math.sin(t1), math.cos(t1))) * 0.083 + Vector((0, 0, 0.08))
+            rod(f"Net{i}_{s_}", tuple(p0), tuple(p1), 0.004, rgb(150, 120, 76))
+    rod("Loop", (0, 0, 0.16), (0.02, 0, 0.2), 0.003, rgb(186, 160, 106), curve=True)
+    _plant_finish("ukidama")
+
+
+def old_anchor():
+    """An old iron anchor: the shank, the curved arms with their flukes, the ring, rust and a crust of barnacles."""
+    _plant_start(490)
+    iron = rgb(96, 80, 66)
+    rod("Shank", (0, 0, 0.03), (0, 0, 0.24), 0.012, iron)
+    for side in (-1, 1):
+        rod(f"Arm{side}", (0, 0, 0.03), (side * 0.1, 0, 0.09), 0.011, iron, curve=True)
+        ball(f"Fluke{side}", 0.025, (side * 0.11, 0, 0.1), iron, sc=(0.6, 0.3, 1.0))
+    rod("Stock", (0, -0.08, 0.21), (0, 0.08, 0.21), 0.008, rgb(110, 90, 70))
+    cyl("Ring", 0.025, 0.008, (0, 0, 0.26), iron, rot=(math.pi / 2, 0, 0))
+    for i in range(10):
+        ball(f"Barnacle{i}", 0.007, (0.012 * ((i % 3) - 1), 0.01, 0.06 + i * 0.016), rgb(214, 206, 190))
+    _plant_finish("old_anchor")
+
+
+def treasure_box():
+    """A sunken treasure chest: dark wood bound in iron, its lid ajar, gold coins and a string of pearls spilling."""
+    rnd = _plant_start(491)
+    box("Box", (0.22, 0.14, 0.1), (0, 0, 0.05), rgb(96, 64, 40), bevel=0.006)
+    lid = box("Lid", (0.22, 0.14, 0.04), (-0.03, 0, 0.13), rgb(96, 64, 40), bevel=0.01, rot=(0, -0.5, 0))
+    for x in (-0.08, 0.0, 0.08):
+        box(f"Hoop{x}", (0.014, 0.145, 0.105), (x, 0, 0.05), rgb(70, 66, 60), bevel=0.002)
+    for i in range(14):
+        cyl(f"Coin{i}", 0.014, 0.003, (rnd.uniform(-0.08, 0.12), rnd.uniform(-0.05, 0.08), 0.1 + rnd.uniform(0, 0.02)),
+            rgb(236, 196, 80), verts=16, rot=(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6), 0))
+    for j in range(8):
+        ball(f"Pearl{j}", 0.008, (0.1 + j * 0.012, -0.06 + j * 0.006, 0.03 + abs(j - 4) * 0.008), rgb(244, 240, 236))
+    _plant_finish("treasure_box")
+
+
+ALL.update({"sawagani": sawagani, "tenagaebi": tenagaebi, "kurumaebi": kurumaebi, "kaeru": kaeru, "suppon": suppon,
+            "ishigame": ishigame, "umigame": umigame, "sanshouo": sanshouo, "tanishi": tanishi, "sazae": sazae,
+            "ikechogai": ikechogai, "awabi": awabi, "marimo": marimo, "ika": ika, "uni": uni, "zori": zori, "driftwood": driftwood,
+            "broken_kasa": broken_kasa, "koban": koban, "old_geta": old_geta, "lost_kanzashi": lost_kanzashi,
+            "broken_lantern": broken_lantern, "pearl": pearl, "kelp_tangle": kelp_tangle, "ukidama": ukidama,
+            "old_anchor": old_anchor, "treasure_box": treasure_box})
+# --- D677 (the owner: "the catches' art isn't realistic like the crops, trees and our fish: make them look real") ---
+
+def _limb(name, pts, r0, r1, c, dark):
+    """A jointed limb: tapering segments through the points, each joint a darker knuckle."""
+    n = len(pts) - 1
+    for i in range(n):
+        ra = r0 + (r1 - r0) * i / n
+        rb = r0 + (r1 - r0) * (i + 1) / n
+        cp.stem(f"{name}{i}", tuple(pts[i]), tuple(pts[i + 1]), ra, rb, c, verts=10, curve=False)
+        o = cp.PARTS[-1][0]
+        o["vgrad"] = [*dark, *c, min(pts[i].z, pts[i + 1].z) - ra, max(pts[i].z, pts[i + 1].z) + ra]
+        pat(o, "speckle", f=320.0, dark=tuple(Vector(dark) * 0.9), seed=i)
+        if 0 < i:
+            ball(f"{name}Knuckle{i}", ra * 1.05, tuple(pts[i]), dark, segs=12)
+
+
+def sawagani2():
+    """A freshwater crab, sideways on: a broad, slightly squared shell domed in the middle with its grooves and a
+    crenellated front, deep red-orange above fading to cream below; two big pincers, each two fingers (the lower fixed,
+    the upper hinged) with dark tips; four jointed walking legs a side, bent at the knee, tapering to points; stalked
+    eyes."""
+    _plant_start(560)
+    shell, dark, pale = rgb(186, 74, 38), rgb(120, 40, 22), rgb(238, 214, 176)
+    body = ball("Shell", 0.07, (0, 0, 0.055), shell, sc=(1.0, 1.28, 0.5), bump=0.015)
+    body["vgrad"] = [*pale, *shell, 0.03, 0.075]
+    pat(body, "speckle", f=220.0, dark=dark)
+    for side in (-1, 1):  # (the H-shaped grooves and the notched front edge)
+        rod(f"Groove{side}", (0.0, side * 0.03, 0.082), (0.035, side * 0.06, 0.075), 0.0018, dark, curve=True)
+        for k_ in range(3):
+            ball(f"Notch{side}{k_}", 0.008, (0.06 - k_ * 0.012, side * (0.055 + k_ * 0.012), 0.06), shell, sc=(1.0, 1.0, 0.6))
+    for side in (-1, 1):
+        for i in range(4):  # (walking legs: hip, raised knee, tip on the ground)
+            x = 0.03 - i * 0.025
+            hip = Vector((x, side * 0.075, 0.05))
+            knee = Vector((x - 0.01 * i, side * 0.13, 0.085))
+            ankle = Vector((x - 0.02 * i, side * 0.17, 0.04))
+            tip = Vector((x - 0.025 * i, side * 0.185, 0.004))
+            _limb(f"Leg{side}{i}", [hip, knee, ankle, tip], 0.009, 0.003, shell, dark)
+        arm0 = Vector((0.06, side * 0.05, 0.05))
+        arm1 = Vector((0.1, side * 0.085, 0.07))
+        _limb(f"Arm{side}", [arm0, arm1], 0.011, 0.012, shell, dark)
+        palm = ball(f"Palm{side}", 0.026, (0.13, side * 0.095, 0.075), shell, sc=(1.4, 0.75, 0.9), bump=0.01)
+        palm["vgrad"] = [*pale, *shell, 0.05, 0.1]
+        pat(palm, "speckle", f=260.0, dark=dark)
+        base = Vector((0.16, side * 0.095, 0.072))
+        cp.stem(f"FixedFinger{side}", tuple(base), tuple(base + Vector((0.045, side * 0.004, -0.012))), 0.009, 0.002, shell, verts=10)
+        cp.stem(f"MovingFinger{side}", tuple(base + Vector((0, 0, 0.012))), tuple(base + Vector((0.04, side * 0.006, 0.016))), 0.008, 0.002,
+                shell, verts=10)
+        ball(f"Tip{side}", 0.004, tuple(base + Vector((0.045, side * 0.004, -0.012))), rgb(40, 24, 18))
+        rod(f"EyeStalk{side}", (0.065, side * 0.022, 0.075), (0.075, side * 0.026, 0.1), 0.004, shell)
+        ball(f"Eye{side}", 0.008, (0.077, side * 0.026, 0.104), rgb(18, 14, 12))
+    _plant_finish("sawagani")
+
+
+def _scute_shell(size, shell_c, seams, soft=False):
+    """A carapace: a dome, its scutes laid on it as low six-sided plates in rings (the centre row, the side rows, the
+    marginal ring), each with its growth rings and darker seams; a soft-shell's smooth leathery dome instead."""
+    dome = ball("Carapace", size, (0, 0, size * 0.36), shell_c, sc=(1.25, 1.0, 0.48), bump=0.0 if soft else 0.008)
+    dome["vgrad"] = [*seams, *shell_c, 0.0, size * 0.85]
+    pat(dome, "mottle" if soft else "speckle", f=70.0, amp=0.15, dark=tuple(Vector(shell_c) * 0.7))
+    if soft:
+        return
+    rings = [(0.0, 1, 0.0), (0.42, 6, 0.0), (0.82, 12, 0.26)]
+    for rr, n, off in rings:
+        for k_ in range(n):
+            a = k_ * math.tau / n + off
+            x, y = math.cos(a) * size * rr * 1.2, math.sin(a) * size * rr
+            # (height on the dome at that point)
+            z = size * 0.36 + size * 0.48 * math.sqrt(max(0.0, 1.0 - (x / (size * 1.25)) ** 2 - (y / size) ** 2))
+            # (each plate lies on the dome: tilted to its slope only, never spun after: D677)
+            nx = x / (size * 1.25)
+            ny = y / size
+            plate = cyl(f"Scute{rr}_{k_}", size * (0.26 if rr < 0.8 else 0.17), size * 0.025, (x, y, z - size * 0.01), shell_c, verts=6,
+                        rot=(-math.asin(max(-0.95, min(0.95, ny))) * 0.85, math.asin(max(-0.95, min(0.95, nx))) * 0.85, 0.0))
+            plate["vgrad"] = [*seams, *tuple(Vector(shell_c) * 1.12), z - size * 0.03, z + size * 0.03]
+            pat(plate, "speckle", f=160.0, dark=seams, seed=k_)
+
+
+def _turtle2(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
+    _plant_start(seed)
+    seams = tuple(Vector(shell_c) * 0.55)
+    _scute_shell(size, shell_c, seams, soft)
+    skin_dark = tuple(Vector(skin_c) * 0.7)
+    neck = [Vector((size * 0.95, 0, size * 0.32)), Vector((size * 1.25, 0, size * 0.4))]
+    _limb("Neck", neck, size * 0.15, size * 0.13, skin_c, skin_dark)
+    head = ball("HeadSkin", size * 0.17, (size * 1.38, 0, size * 0.43), skin_c, sc=(1.5, 1.0, 0.85), bump=0.005)
+    pat(head, "speckle", f=300.0, dark=skin_dark)
+    if soft:  # (the soft-shell's snorkel snout)
+        cp.stem("Snout", (size * 1.6, 0, size * 0.44), (size * 1.75, 0, size * 0.45), size * 0.05, size * 0.025, skin_c, verts=10)
+    for side in (-1, 1):
+        ball(f"Eye{side}", size * 0.035, (size * 1.5, side * size * 0.1, size * 0.5), rgb(14, 12, 10))
+        ball(f"Glint{side}", size * 0.01, (size * 1.52, side * size * 0.11, size * 0.52), rgb(250, 250, 250))
+        for front in (1, -1):
+            hip = Vector((front * size * 0.6, side * size * 0.75, size * 0.25))
+            if flippers:
+                fl = ball(f"Flipper{side}{front}", size * 0.32, tuple(hip + Vector((front * size * 0.15, side * size * 0.3, -size * 0.12))),
+                          skin_c, sc=(1.9 if front > 0 else 1.1, 0.55, 0.14))
+                fl.rotation_euler = (0, 0, side * front * 0.5)
+                pat(fl, "speckle", f=180.0, dark=skin_dark)
+            else:
+                _limb(f"Leg{side}{front}", [hip, hip + Vector((front * size * 0.12, side * size * 0.22, -size * 0.12)),
+                                             hip + Vector((front * size * 0.2, side * size * 0.3, -size * 0.24))], size * 0.11, size * 0.08,
+                      skin_c, skin_dark)
+                for c_ in range(3):
+                    ball(f"Claw{side}{front}{c_}", size * 0.02,
+                         tuple(hip + Vector((front * size * (0.24 + c_ * 0.03), side * size * (0.3 + c_ * 0.02), -size * 0.25))), rgb(60, 50, 36))
+    cp.stem("Tail", (-size * 1.05, 0, size * 0.25), (-size * 1.3, 0, size * 0.18), size * 0.07, size * 0.02, skin_c, verts=10)
+    _plant_finish(name)
+
+
+def suppon2():
+    _turtle2("suppon", rgb(118, 116, 80), rgb(136, 132, 98), 0.09, 564, soft=True)
+
+
+def ishigame2():
+    _turtle2("ishigame", rgb(124, 98, 58), rgb(110, 104, 72), 0.085, 565)
+
+
+def umigame2():
+    _turtle2("umigame", rgb(112, 84, 50), rgb(128, 136, 104), 0.11, 566, flippers=True)
+
+
+def koban2():
+    """A gold koban: a tall oval of soft hammered gold with a raised rim, fine hammered grooves across its face (goza-me),
+    two stamped seals and a little wear; warm gold graded light to deep."""
+    _plant_start(583)
+    gold, deep = rgb(226, 182, 76), rgb(150, 104, 36)
+    coin = cyl("Coin", 0.1, 0.012, (0, 0, 0.008), gold, verts=48)
+    coin.scale = (1.35, 0.8, 1.0)
+    coin["vgrad"] = [*deep, *gold, 0.0, 0.016]
+    pat(coin, "metal")
+    rim = cyl("Rim", 0.102, 0.004, (0, 0, 0.016), deep, verts=48)
+    rim.scale = (1.35, 0.8, 1.0)
+    face = cyl("Face", 0.093, 0.004, (0, 0, 0.017), gold, verts=48)
+    face.scale = (1.35, 0.8, 1.0)
+    pat(face, "metal")
+    for i in range(15):  # (the hammered grooves)
+        x = -0.11 + i * 0.0157
+        hgt = 0.075 * math.sqrt(max(0.0, 1.0 - (x / 0.125) ** 2))
+        box(f"Groove{i}", (0.0022, hgt * 2, 0.0015), (x, 0, 0.0195), deep, bevel=0.0006)
+    for sx in (-1, 1):  # (two round seals stamped top and bottom)
+        seal = cyl(f"Seal{sx}", 0.016, 0.003, (0, sx * 0.045, 0.021), tuple(Vector(gold) * 1.08), verts=24)
+        pat(seal, "metal")
+        ball(f"SealMark{sx}", 0.007, (0, sx * 0.045, 0.023), deep, sc=(1.0, 1.0, 0.3))
+    _plant_finish("koban")
+
+
+ALL.update({"sawagani": sawagani2, "suppon": suppon2, "ishigame": ishigame2, "umigame": umigame2, "koban": koban2})
+def _gloss_parts(prefixes, g):
+    for o_, _ in cp.PARTS:
+        if o_.name.startswith(prefixes):
+            o_["gloss"] = g
+
+
+NEW_CATCHES = _NEW_FISH + ["sawagani", "tenagaebi", "kurumaebi", "kaeru", "suppon", "ishigame", "umigame", "sanshouo", "tanishi",
+                           "sazae", "ikechogai", "awabi", "marimo", "ika", "uni", "zori", "driftwood", "broken_kasa", "koban",
+                           "old_geta", "lost_kanzashi", "broken_lantern", "pearl", "kelp_tangle", "ukidama", "old_anchor",
+                           "treasure_box"]
+
+# === D678 (the owner: "not enough detail: compare with the real ones and redraw them all, make them look as real as
+# possible"): every creature and junk catch rebuilt from real shapes: lofted bodies along their own paths, true spiral
+# shells, ridged valves, jointed limbs, dense meshes painted with the real surfaces. =====================================
+
+def _mesh_obj(name, verts, faces, c, smooth=True):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    me.validate()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    for f in me.polygons:
+        f.use_smooth = smooth
+    me.materials.append(M())
+    return P(o, c)
+
+
+def tube(name, pts, prof, c, ring=20, steps=None, shape=None, caps=True, rough=0.0, gloss=0.0):
+    """A smooth body lofted along a path (a list of points, smoothed): `prof(t)` gives its half width and half height at
+    t (0 the start .. 1 the end); `shape(t, a)` may push the surface in or out (segments, wrinkles, ridges). The section
+    keeps its width level (its height up): a body lying on the ground."""
+    pts = [Vector(p_) for p_ in pts]
+    n = steps or max(24, len(pts) * 10)
+    # a Catmull-Rom curve through the points
+    def at(t):
+        f = t * (len(pts) - 1)
+        i = min(int(f), len(pts) - 2)
+        u = f - i
+        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(len(pts) - 1, i + 2)]
+        return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u)
+    verts, faces = [], []
+    for i in range(n + 1):
+        t = i / n
+        p_ = at(t)
+        tan = (at(min(1.0, t + 0.01)) - at(max(0.0, t - 0.01))).normalized()
+        side = tan.cross(Vector((0, 0, 1)))
+        if side.length < 1e-4:
+            side = Vector((0, 1, 0))
+        side.normalize()
+        up = side.cross(tan).normalized()
+        w, h = prof(t)
+        for j in range(ring):
+            a = j / ring * math.tau
+            k_ = 1.0 + (shape(t, a) if shape else 0.0)
+            if rough:  # (D679: skin is never perfectly smooth: fine bumps of two sizes)
+                q = Vector((t * 37.0, math.cos(a) * 3.1, math.sin(a) * 3.1))
+                k_ += rough * (noise.noise(q * 4.0) * 0.6 + noise.noise(q * 13.0) * 0.4)
+            verts.append(p_ + side * math.cos(a) * w * k_ + up * math.sin(a) * h * k_)
+    for i in range(n):  # (D678: wound so the faces look outward)
+        for j in range(ring):
+            a_, b_ = i * ring + j, i * ring + (j + 1) % ring
+            faces.append([a_, a_ + ring, b_ + ring, b_])
+    if caps:
+        for end, i in ((0, 0), (1, n)):
+            ctr = len(verts)
+            verts.append(at(float(end)))
+            for j in range(ring):
+                a_, b_ = i * ring + j, i * ring + (j + 1) % ring
+                faces.append([a_, b_, ctr] if end == 0 else [b_, a_, ctr])
+    o = _mesh_obj(name, verts, faces, c)
+    if gloss:
+        o["gloss"] = gloss
+    return o
+
+
+def spiral_shell(name, c, turns=4.5, r0=0.006, grow=0.11, drop=0.9, tube_k=0.55, loc=(0, 0, 0), knobs=0.0, seed=0, res=26):
+    """A gastropod's shell, as it grows: a tube winding round an axis and down it, widening each turn (`grow` per
+    radian), its whorls touching; the last whorl ends in the open aperture. `knobs`: the turban's spines along the
+    shoulder."""
+    verts, faces = [], []
+    N = int(turns * 40)
+    for i in range(N + 1):
+        th = i / N * turns * math.tau
+        R = r0 * math.exp(grow * th)
+        rt = R * tube_k
+        ctr = Vector((math.cos(th) * R, math.sin(th) * R, -drop * R * 1.6))
+        out = Vector((math.cos(th), math.sin(th), 0))
+        for j in range(res):
+            a = j / res * math.tau
+            bump = 0.0
+            if knobs and math.sin(a) > 0.2:  # (the shoulder: spines in a row, one every so often)
+                bump = knobs * max(0.0, math.sin(th * 1.5)) ** 8 * max(0.0, math.sin(a)) ** 3
+            ridge = 0.04 * math.sin(th * 14.0) ** 2  # (growth lines across each whorl)
+            r_ = rt * (1.0 + bump + ridge)
+            verts.append(ctr + out * math.cos(a) * r_ + Vector((0, 0, 1)) * math.sin(a) * r_)
+    for i in range(N):
+        for j in range(res):
+            a_, b_ = i * res + j, i * res + (j + 1) % res
+            faces.append([a_, a_ + res, b_ + res, b_])
+    o = _mesh_obj(name, verts, faces, c)
+    o.location = loc
+    return o
+
+
+def valve(name, c, L=0.12, W=0.08, D=0.025, loc=(0, 0, 0), ridges=40.0, skew=0.25, flip=False, rot=(0, 0, 0)):
+    """One half of a bivalve's shell: an oval dome, its hinge (the umbo) pushed toward one end, growth ridges in rings
+    round the umbo."""
+    verts, faces = [], []
+    R, A = 22, 40
+    umbo = Vector((-L * skew, 0, 0))
+    verts.append(Vector((umbo.x, 0, D * (1.05 if not flip else -1.05))))
+    for i in range(1, R + 1):
+        r = i / R
+        for j in range(A):
+            a = j / A * math.tau
+            x = umbo.x + math.cos(a) * L * 0.5 * r + L * skew * r
+            y = math.sin(a) * W * 0.5 * r
+            dome = D * (1.0 - r * r) ** 0.8
+            dome *= 1.0 + 0.06 * math.sin(r * ridges) ** 2  # (the rings of growth)
+            verts.append(Vector((x, y, -dome if flip else dome)))
+    for j in range(A):
+        faces.append([0, 1 + j, 1 + (j + 1) % A] if not flip else [0, 1 + (j + 1) % A, 1 + j])
+    for i in range(R - 1):
+        for j in range(A):
+            a_, b_ = 1 + i * A + j, 1 + i * A + (j + 1) % A
+            faces.append([a_, a_ + A, b_ + A, b_] if not flip else [a_, b_, b_ + A, a_ + A])
+    o = _mesh_obj(name, verts, faces, c)
+    o.location = loc
+    o.rotation_euler = rot
+    o.modifiers.new("T", "SOLIDIFY").thickness = 0.003
+    return o
+
+
+def _vg(o, lo, hi, z0, z1):
+    o["vgrad"] = [*lo, *hi, z0, z1]
+    return o
+
+
+# --- the prawns -----------------------------------------------------------------------------------------------------
+
+def _prawn3(name, base, band, seed, L=0.3, clawed=False):
+    """A prawn side on, the way it lies: the smooth carapace with its saw-edged rostrum and the eye on its stalk, the
+    abdomen's six segments arching down (each its own overlapping plate), the fan tail; five pairs of slender jointed
+    walking legs (the river prawn's second pair very long, with pincers), the swimmerets under the abdomen, two long
+    whip feelers and two short ones."""
+    _plant_start(seed)
+    dark = tuple(Vector(base) * 0.6)
+    pale = tuple(Vector(base).lerp(Vector((0.95, 0.93, 0.88)), 0.45))
+    # the body's path: head (+x) to tail, arching
+    path = [(L * 0.42, 0, 0.06), (L * 0.18, 0, 0.068), (-L * 0.05, 0, 0.07), (-L * 0.24, 0, 0.058), (-L * 0.38, 0, 0.038),
+            (-L * 0.46, 0, 0.022)]
+    def prof(t):
+        w = L * (0.075 if t < 0.35 else 0.075 * (1.0 - (t - 0.35) * 0.95))
+        return w, w * 1.15
+    def seg(t, a):  # (the abdomen's plates: each overlapping the next, a ridge at its back edge)
+        if t < 0.38:
+            return 0.0
+        u = (t - 0.38) / 0.62 * 6.0
+        return 0.07 * (u - math.floor(u)) ** 2
+    body = tube("Shell", path, prof, base, ring=28, steps=120, shape=seg, rough=0.012)
+    _vg(body, pale, base, 0.02, 0.1)
+    if band:
+        pat(body, "chitin", f=600.0, bands=[[x_, 0.008, *band] for x_ in (0.02, 0.06, 0.1, 0.14)], cx=0.0, w=0.02, z0=0.04, h=0.05)
+    else:
+        pat(body, "chitin", f=600.0, cx=0.0, w=0.02, z0=0.04, h=0.05, hi=tuple(Vector(base) * 1.6))
+    # rostrum: a thin blade with teeth along its top
+    rb = Vector((L * 0.44, 0, 0.075))
+    cp.stem("Rostrum", tuple(rb), tuple(rb + Vector((L * 0.2, 0, 0.012))), 0.004, 0.0015, base, verts=8, curve=False)
+    for k_ in range(6):
+        cp.stem(f"Tooth{k_}", tuple(rb + Vector((L * 0.03 * k_, 0, 0.004))), tuple(rb + Vector((L * 0.03 * k_ + 0.004, 0, 0.011))),
+                0.0012, 0.0005, base, verts=6, curve=False)
+    for side in (-1, 1):  # (the eye on its stalk)
+        cp.stem(f"EyeStalk{side}", (L * 0.42, side * 0.012, 0.075), (L * 0.46, side * 0.028, 0.082), 0.004, 0.004, base, verts=8)
+        pat(ball(f"Eye{side}", 0.008, (L * 0.47, side * 0.031, 0.083), rgb(18, 16, 14)), "none")
+        pat(ball(f"EyeGlint{side}", 0.002, (L * 0.475, side * 0.035, 0.087), rgb(240, 240, 240)), "none")
+        # feelers: two long whips, two short with their flat scale
+        whip = [Vector((L * 0.45, side * 0.012, 0.065))]
+        for k_ in range(1, 9):
+            whip.append(whip[-1] + Vector((L * 0.11, side * L * 0.02 * k_ * 0.4, -0.004 + 0.002 * k_)))
+        for k_ in range(8):
+            cp.stem(f"Whip{side}{k_}", tuple(whip[k_]), tuple(whip[k_ + 1]), 0.0022 * (1 - k_ / 9) + 0.0008, 0.0008, base, verts=6, curve=False)
+        cp.stem(f"Scale{side}", (L * 0.45, side * 0.018, 0.06), (L * 0.6, side * 0.03, 0.058), 0.006, 0.002, pale, verts=8)
+        # walking legs: hip under the carapace, knee, foot
+        for i in range(5):
+            x = L * (0.3 - i * 0.06)
+            long_ = clawed and i == 1
+            reach = L * (0.42 if long_ else 0.12)
+            hip = Vector((x, side * 0.014, 0.035))
+            knee = hip + Vector((reach * 0.45, side * 0.022, -0.004 + (0.03 if long_ else 0.0)))
+            foot = knee + Vector((reach * 0.55, side * 0.01, -0.03 if not long_ else 0.0))
+            _limb(f"Leg{side}{i}", [hip, knee, foot], 0.0028 if not long_ else 0.004, 0.0015, base, dark)
+            if long_ or (not clawed and i < 2):
+                for f_ in (-1, 1):
+                    cp.stem(f"Pincer{side}{i}{f_}", tuple(foot), tuple(foot + Vector((0.018 if long_ else 0.008, 0, f_ * 0.004))),
+                            0.0026 if long_ else 0.0014, 0.0008, base, verts=6, curve=False)
+        for i in range(5):  # (swimmerets under the abdomen)
+            x = -L * (0.05 + i * 0.07)
+            cp.stem(f"Swim{side}{i}", (x, side * 0.01, 0.035), (x - 0.006, side * 0.016, 0.018), 0.0025, 0.001, pale, verts=6)
+    # the tail fan: a middle spike and two pairs of paddles
+    t0 = Vector((-L * 0.46, 0, 0.022))
+    for k_, (dy, ln) in enumerate(((0.0, 0.05), (0.018, 0.045), (-0.018, 0.045), (0.032, 0.04), (-0.032, 0.04))):
+        fan = ball(f"Fan{k_}", ln * 0.5, tuple(t0 + Vector((-ln * 0.5, dy, -0.006))), base if k_ == 0 else band or base,
+                   sc=(1.0, 0.36, 0.08))
+        fan.rotation_euler = (0, 0.25, math.atan2(dy, -ln) + math.pi)
+        pat(fan, "rays", ox=t0.x, oz=t0.z, n=60.0)
+    _plant_finish(name)
+
+
+def tenagaebi3():
+    _prawn3("tenagaebi", rgb(132, 120, 86), None, 661, L=0.3, clawed=True)
+
+
+def kurumaebi3():
+    _prawn3("kurumaebi", rgb(214, 170, 140), (*rgb(96, 70, 80),), 662, L=0.32)
+
+
+# --- the frog -------------------------------------------------------------------------------------------------------
+
+def kaeru3():
+    """A Japanese tree frog sitting: a smooth rounded body sloping from the head, leaf-green above, a dark brown stripe
+    from the nostril through the eye to the shoulder, a creamy white throat and belly; big domed eyes with gold irises
+    and a horizontal pupil, the eardrum behind; the hind legs folded (thigh, shin, long foot) with round toe pads, the
+    front legs short with four toes."""
+    _plant_start(663)
+    g, belly, stripe = rgb(88, 158, 62), rgb(232, 230, 200), rgb(76, 60, 40)
+    path = [(-0.06, 0, 0.042), (-0.02, 0, 0.05), (0.03, 0, 0.052), (0.065, 0, 0.044), (0.085, 0, 0.034)]
+    def prof(t):
+        w = 0.042 * math.sin(math.pi * min(1.0, 0.12 + t * 0.92)) ** 0.6
+        return w, w * 0.82
+    body = tube("Body", path, prof, g, ring=40, steps=90, rough=0.02)
+    _vg(body, belly, g, 0.02, 0.05)
+    pat(body, "speckle", f=380.0, dark=tuple(Vector(g) * 0.75))
+    for side in (-1, 1):
+        for k_, (x_, z_) in enumerate(((0.078, 0.045), (0.05, 0.05), (0.03, 0.046))):  # (the dark stripe on its skin)
+            st = ball(f"Stripe{side}{k_}", 0.012, (x_, side * (0.03 + 0.004 * k_), z_), stripe, sc=(1.4, 0.25, 0.4))
+            pat(st, "speckle", f=400.0)
+        eye = ball(f"EyeDome{side}", 0.016, (0.06, side * 0.027, 0.07), g, sc=(1.0, 1.0, 0.9))
+        pat(eye, "speckle", f=300.0)
+        pat(ball(f"Iris{side}", 0.0125, (0.064, side * 0.036, 0.072), rgb(196, 160, 70), sc=(0.8, 0.6, 0.8)), "speckle", f=900.0,
+            dark=rgb(120, 90, 40))
+        pat(ball(f"Pupil{side}", 0.007, (0.068, side * 0.041, 0.073), rgb(10, 8, 8), sc=(0.5, 0.4, 0.35)), "none")
+        pat(ball(f"Glint{side}", 0.0025, (0.07, side * 0.043, 0.079), rgb(250, 250, 250)), "none")
+        pat(ball(f"Drum{side}", 0.006, (0.035, side * 0.036, 0.052), tuple(Vector(stripe) * 1.3), sc=(1.0, 0.3, 1.0)), "none")
+        # hind leg folded: thigh forward along the body, shin back, long foot forward on the ground
+        hip = Vector((-0.045, side * 0.03, 0.035))
+        kn = Vector((0.0, side * 0.048, 0.03))
+        an = Vector((-0.04, side * 0.055, 0.01))
+        _limb(f"Hind{side}", [hip, kn, an], 0.013, 0.007, g, tuple(Vector(g) * 0.8))
+        toe_root = an + Vector((0.015, 0, -0.004))
+        cp.stem(f"Foot{side}", tuple(an), tuple(toe_root), 0.006, 0.005, g, verts=8)
+        for t_ in range(5):
+            a = -0.6 + t_ * 0.3
+            tip = toe_root + Vector((math.cos(a) * 0.026, side * math.sin(a) * 0.02 + side * 0.008, -0.002))
+            cp.stem(f"Toe{side}{t_}", tuple(toe_root), tuple(tip), 0.0025, 0.002, g, verts=6)
+            pat(ball(f"Pad{side}{t_}", 0.0034, tuple(tip), tuple(Vector(g) * 1.15)), "none")
+        sh = Vector((0.05, side * 0.03, 0.03))
+        hand = Vector((0.07, side * 0.038, 0.004))
+        _limb(f"Arm{side}", [sh, sh + Vector((0.01, side * 0.008, -0.014)), hand], 0.007, 0.005, g, tuple(Vector(g) * 0.8))
+        for t_ in range(4):
+            a = -0.5 + t_ * 0.33
+            tip = hand + Vector((math.cos(a) * 0.014, side * (math.sin(a) * 0.012 + 0.004), 0.0))
+            cp.stem(f"Finger{side}{t_}", tuple(hand), tuple(tip), 0.0018, 0.0016, g, verts=6)
+            pat(ball(f"FPad{side}{t_}", 0.0026, tuple(tip), tuple(Vector(g) * 1.15)), "none")
+    pat(ball("Throat", 0.026, (0.068, 0, 0.026), belly, sc=(1.0, 1.2, 0.55)), "speckle", f=500.0)
+    rod("Mouth", (0.086, -0.02, 0.036), (0.086, 0.02, 0.036), 0.0012, stripe, curve=True)
+    _plant_finish("kaeru")
+
+
+# --- the salamander -------------------------------------------------------------------------------------------------
+
+def sanshouo3():
+    """A Japanese giant salamander: a long, low, flattened body, the head broad and flat with tiny eyes set far forward
+    and a wide mouth, loose wrinkled folds of skin along each flank, four stubby legs with blunt toes splayed, the tail
+    flattened sideways into a paddle; brown mottled with black blotches, its skin warty."""
+    _plant_start(664)
+    skin, blot = rgb(104, 86, 58), (0.18, 0.15, 0.10)
+    path = [(0.22, 0.0, 0.022), (0.16, 0.004, 0.026), (0.07, -0.01, 0.028), (-0.03, 0.008, 0.026), (-0.12, -0.006, 0.022),
+            (-0.2, 0.01, 0.02), (-0.27, 0.0, 0.02)]
+    def prof(t):
+        if t < 0.18:
+            w = 0.05 + 0.01 * math.sin(t / 0.18 * math.pi / 2)
+            return w, w * 0.4
+        if t < 0.62:
+            return 0.058, 0.026
+        u = (t - 0.62) / 0.38
+        return 0.046 * (1.0 - 0.75 * u) * 0.75, 0.024 + 0.012 * math.sin(u * math.pi)  # (the tail: narrow, deep)
+    def folds(t, a):
+        side = abs(math.cos(a))
+        return 0.08 * side ** 3 * (0.5 + 0.5 * math.sin(t * 90.0)) * (1.0 if 0.18 < t < 0.62 else 0.0) \
+            + 0.03 * noise.noise(Vector((t * 40, a * 3, 0.5)))
+    body = tube("Body", path, prof, skin, ring=44, steps=180, shape=folds, rough=0.06)
+    pat(body, "speckle", f=140.0, dark=blot)
+    for side in (-1, 1):
+        pat(ball(f"Eye{side}", 0.004, (0.2, side * 0.03, 0.032), rgb(20, 18, 14)), "none")
+        for front, x in ((1, 0.13), (-1, -0.08)):
+            hip = Vector((x, side * 0.04, 0.02))
+            el = hip + Vector((front * 0.012, side * 0.022, -0.006))
+            ft = el + Vector((front * 0.006, side * 0.012, -0.012))
+            _limb(f"Leg{side}{front}", [hip, el, ft], 0.011, 0.008, skin, tuple(Vector(skin) * 0.7))
+            for t_ in range(4 if front > 0 else 5):
+                a = -0.7 + t_ * 0.45
+                cp.stem(f"Toe{side}{front}{t_}", tuple(ft), tuple(ft + Vector((math.cos(a) * 0.011 * front, side * (0.006 + math.sin(a) * 0.006), -0.001))),
+                        0.0035, 0.003, skin, verts=6)
+    rod("Mouth", (0.25, -0.032, 0.016), (0.25, 0.032, 0.016), 0.0016, (0.2, 0.15, 0.1), curve=True)
+    _plant_finish("sanshouo")
+
+
+# --- shells -----------------------------------------------------------------------------------------------------------
+
+def tanishi3():
+    """A pond snail (tanishi): a tall dark olive-brown conical shell of five rounded whorls with fine growth lines, the
+    apex worn pale; the round aperture closed by its horny operculum, the soft grey foot just showing."""
+    _plant_start(665)
+    c = rgb(78, 70, 46)
+    sh = spiral_shell("Shell", c, turns=5.0, r0=0.0035, grow=0.105, drop=0.7, tube_k=0.62)
+    rmax = 0.0035 * math.exp(0.105 * 5.0 * math.tau)
+    sh.location = (0, 0, 0.7 * 1.6 * rmax + rmax * 0.62)  # (standing on its last whorl, the point up)
+    sh.rotation_euler = (0.35, 0, 0)
+    _vg(sh, tuple(Vector(c) * 0.8), tuple(Vector(c) * 1.25), 0.0, 0.12)  # (dark olive, the point a little worn)
+    pat(sh, "ridges", f=900.0, hinge=(0, 0, 0.12))
+    _plant_finish("tanishi")
+
+
+def sazae3():
+    """A turban shell (sazae): heavy and rough, dark greenish-brown, its whorls stepped, a row of curved hollow spines
+    standing along the shoulder of the last whorls, a pale pearly lip at the aperture."""
+    _plant_start(666)
+    c = rgb(98, 92, 70)
+    turns, r0, grow, drop, tk = 3.4, 0.009, 0.12, 0.55, 0.66
+    sh = spiral_shell("Shell", c, turns=turns, r0=r0, grow=grow, drop=drop, tube_k=tk, res=40)
+    rmax = r0 * math.exp(grow * turns * math.tau)
+    sh.location = (0, 0, drop * 1.6 * rmax + rmax * tk)
+    sh.rotation_euler = (0.3, 0, 0)
+    _vg(sh, tuple(Vector(c) * 0.75), tuple(Vector(c) * 1.15), 0.0, 0.12)
+    pat(sh, "speckle", f=180.0, dark=(0.22, 0.24, 0.18))
+    bpy.context.view_layer.update()
+    mw = sh.matrix_world
+    spine_c = tuple(Vector(c) * 0.9)
+    for k_ in range(14):  # (the spines on the shoulder of the last one and a half whorls)
+        th = (turns - 1.5) * math.tau + k_ / 14 * 1.5 * math.tau
+        R = r0 * math.exp(grow * th)
+        rt = R * tk
+        ctr = Vector((math.cos(th) * R, math.sin(th) * R, -drop * R * 1.6))
+        out = Vector((math.cos(th), math.sin(th), 0))
+        a = 1.05  # (the shoulder: up and out)
+        root = ctr + out * math.cos(a) * rt + Vector((0, 0, 1)) * math.sin(a) * rt
+        tip = root + (out * 0.8 + Vector((0, 0, 0.6))).normalized() * rt * 0.8
+        cp.stem(f"Spine{k_}", tuple(mw @ root), tuple(mw @ tip), rt * 0.16, rt * 0.05, spine_c, verts=8)
+        _vg(cp.PARTS[-1][0], tuple(Vector(c) * 0.6), (0.62, 0.6, 0.5), (mw @ root).z, (mw @ tip).z)
+    _plant_finish("sazae")
+
+
+def ikechogai3():
+    """A pearl mussel (ikechogai): a long flattened oval shell, dark olive-brown and glossy with close growth rings,
+    lying a little open to show the nacre inside, white with blue and pink lustre."""
+    _plant_start(667)
+    c = rgb(70, 64, 40)
+    low = valve("Valve", c, L=0.2, W=0.1, D=0.022, loc=(0, 0, 0.022), ridges=55.0, skew=0.3, flip=True)
+    _vg(low, (0.2, 0.18, 0.1), c, 0.0, 0.03)
+    pat(low, "ridges", f=700.0, hinge=(-0.06, 0, 0.02))
+    nac = valve("Nacre", rgb(226, 222, 232), L=0.19, W=0.093, D=0.018, loc=(0, 0, 0.024), ridges=0.0, skew=0.3, flip=True)
+    pat(nac, "speckle", f=200.0, dark=(0.74, 0.8, 0.9))
+    up = valve("ValveTop", c, L=0.2, W=0.1, D=0.022, loc=(-0.06, 0, 0.03), ridges=55.0, skew=0.3, rot=(0, -0.35, 0))
+    _vg(up, c, (0.42, 0.38, 0.22), 0.03, 0.09)
+    pat(up, "ridges", f=700.0, hinge=(-0.09, 0, 0.03))
+    _plant_finish("ikechogai")
+
+
+def pearl3():
+    """A lake pearl: a round lustrous pearl, pale with a pink-silver sheen, sitting in the open mussel's nacre."""
+    _plant_start(668)
+    c = rgb(70, 64, 40)
+    low = valve("Valve", c, L=0.18, W=0.1, D=0.022, loc=(0, 0, 0.022), ridges=55.0, skew=0.3, flip=True)
+    pat(low, "ridges", f=700.0, hinge=(-0.05, 0, 0.02))
+    nac = valve("Nacre", rgb(230, 226, 236), L=0.17, W=0.093, D=0.018, loc=(0, 0, 0.024), ridges=0.0, skew=0.3, flip=True)
+    pat(nac, "speckle", f=200.0, dark=(0.76, 0.82, 0.92))
+    up = valve("ValveTop", c, L=0.18, W=0.1, D=0.022, loc=(-0.07, 0, 0.034), ridges=55.0, skew=0.3, rot=(0, -0.7, 0))
+    pat(up, "ridges", f=700.0, hinge=(-0.09, 0, 0.03))
+    pr = ball("Pearl", 0.022, (0.02, 0, 0.042), rgb(246, 240, 236), segs=48)
+    _vg(pr, (0.86, 0.8, 0.84), (1.0, 0.98, 0.96), 0.02, 0.065)
+    pat(pr, "none")
+    pat(ball("PearlGlint", 0.006, (0.026, -0.008, 0.058), rgb(255, 255, 255)), "none")
+    _plant_finish("pearl")
+
+
+def awabi3():
+    """An abalone: one ear-shaped shell, a low oval dome with its spire tucked at one end, rough reddish-brown with
+    spiral ridges and a crust of tiny growths, a curving row of raised respiratory holes along one side; under its rim
+    the rainbow nacre shows."""
+    _plant_start(669)
+    c = rgb(132, 96, 70)
+    nac = valve("Nacre", rgb(150, 196, 196), L=0.215, W=0.155, D=0.006, loc=(0, 0, 0.004), ridges=0.0, skew=0.4)
+    pat(nac, "speckle", f=120.0, dark=(0.72, 0.6, 0.78))
+    sh = valve("Shell", c, L=0.2, W=0.145, D=0.05, loc=(0, 0, 0.008), ridges=70.0, skew=0.42)
+    _vg(sh, (0.36, 0.24, 0.18), c, 0.0, 0.06)
+    pat(sh, "ridges", f=500.0, hinge=(-0.084, 0.0, 0.05))
+    for i in range(8):  # (the holes, along one side, from the spire outward)
+        t = i / 7
+        x = -0.07 + t * 0.15
+        y = 0.04 + 0.012 * math.sin(t * math.pi)
+        r = 1.0 - ((x - 0.0) / 0.1) ** 2 - (y / 0.0725) ** 2
+        z = 0.008 + 0.05 * max(0.0, r) ** 0.8
+        pat(cyl(f"HoleRim{i}", 0.0055, 0.006, (x, y, z), tuple(Vector(c) * 1.1), verts=16), "speckle", f=300.0)
+        pat(cyl(f"Hole{i}", 0.0032, 0.007, (x, y, z + 0.001), rgb(30, 22, 20), verts=12), "none")
+    _plant_finish("awabi")
+
+
+def uni3():
+    """A purple sea urchin: a flattened dome of a test, its ten bands of pores, bristling all over with long tapering
+    spines, purple-black, paler at their tips, the shortest at the top."""
+    rnd = _plant_start(670)
+    test = ball("Test", 0.055, (0, 0, 0.045), rgb(60, 30, 56), sc=(1.0, 1.0, 0.72), segs=48)
+    pat(test, "speckle", f=420.0, dark=(0.12, 0.06, 0.12))
+    for i in range(260):
+        u = rnd.uniform(-0.25, 1.0)
+        a = rnd.uniform(0, math.tau)
+        d = Vector((math.cos(a) * math.sqrt(1 - u * u), math.sin(a) * math.sqrt(1 - u * u), u))
+        root = Vector((0, 0, 0.045)) + Vector((d.x * 0.055, d.y * 0.055, d.z * 0.04))
+        ln = 0.06 + 0.05 * (1.0 - max(0.0, u)) + rnd.uniform(-0.01, 0.01)
+        cp.stem(f"Spine{i}", tuple(root), tuple(root + d * ln), 0.0026, 0.0007, rgb(74, 34, 72), verts=6, curve=False)
+        _vg(cp.PARTS[-1][0], (0.24, 0.1, 0.24), (0.62, 0.42, 0.62), root.z, root.z + d.z * ln + 0.001)
+    _plant_finish("uni")
+
+
+def marimo3():
+    """A marimo moss ball: a soft sphere of fine green filaments: its surface tufted all over (tiny bumps of every size),
+    darker green in the hollows, lighter at the tips, a wet glint."""
+    _plant_start(671)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=0.065, location=(0, 0, 0.066))
+    o = bpy.context.active_object
+    o.name = "Moss"
+    for v in o.data.vertices:
+        d = v.co.normalized()
+        tuft = 0.5 * noise.noise(d * 18.0) + 0.3 * noise.noise(d * 45.0) + 0.2 * noise.noise(d * 110.0)
+        v.co = d * 0.065 * (1.0 + 0.07 * tuft)
+    for f in o.data.polygons:
+        f.use_smooth = True
+    o.data.materials.append(M())
+    P(o, rgb(62, 118, 52))
+    pat(o, "speckle", f=900.0, dark=(0.12, 0.26, 0.1))
+    pat(ball("Glint", 0.01, (-0.025, -0.04, 0.1), rgb(200, 230, 190), sc=(1.0, 0.5, 0.7)), "none")
+    _plant_finish("marimo")
+
+
+def ika3():
+    """A spear squid (yari-ika): a long tapering mantle, translucent white flushed with red-brown speckles of
+    chromatophores, the two triangular fins at its tip; the head with big silver-ringed eyes; eight arms with rows of
+    suckers and two longer tentacles ending in clubs."""
+    _plant_start(672)
+    skin = rgb(232, 214, 206)
+    path = [(0.08, 0, 0.04), (0.0, 0, 0.042), (-0.09, 0, 0.04), (-0.17, 0, 0.034), (-0.22, 0, 0.028)]
+    def prof(t):
+        w = 0.032 * (1.0 - t ** 1.6 * 0.85)
+        return w, w * 0.95
+    mantle = tube("Mantle", path, prof, skin, ring=36, steps=110, rough=0.008)
+    pat(mantle, "speckle", f=260.0, dark=(0.62, 0.34, 0.3))
+    for side in (-1, 1):
+        fin = ball(f"Fin{side}", 0.045, (-0.18, side * 0.03, 0.03), skin, sc=(1.0, 0.75, 0.08))
+        fin.rotation_euler = (0, 0, side * 0.35)
+        pat(fin, "speckle", f=300.0, dark=(0.7, 0.42, 0.38))
+        pat(ball(f"EyeRing{side}", 0.014, (0.1, side * 0.022, 0.045), rgb(200, 200, 206)), "none")
+        pat(ball(f"Eye{side}", 0.009, (0.102, side * 0.029, 0.046), rgb(16, 14, 22)), "none")
+    head = tube("Head", [(0.08, 0, 0.04), (0.11, 0, 0.04), (0.125, 0, 0.038)], lambda t: (0.024, 0.022), skin, ring=24)
+    pat(head, "speckle", f=280.0, dark=(0.62, 0.34, 0.3))
+    for i in range(10):
+        a = (i - 4.5) / 4.5
+        long_ = i in (2, 7)
+        ln = 0.16 if long_ else 0.075
+        pts = [Vector((0.125, a * 0.014, 0.035 + (i % 2) * 0.006))]
+        for k_ in range(1, 6):
+            pts.append(pts[-1] + Vector((ln / 5, a * 0.012, -0.004 + 0.001 * k_)))
+        for k_ in range(5):
+            w = 0.0045 * (1 - k_ / 6) + 0.001
+            cp.stem(f"Arm{i}{k_}", tuple(pts[k_]), tuple(pts[k_ + 1]), w, w * 0.85, skin, verts=8, curve=False)
+            pat(cp.PARTS[-1][0], "speckle", f=400.0, dark=(0.66, 0.38, 0.34))
+            if not long_ or k_ >= 3:
+                pat(ball(f"Sucker{i}{k_}", w * 0.5, tuple(pts[k_].lerp(pts[k_ + 1], 0.5) - Vector((0, 0, w * 0.8))), rgb(244, 232, 226), segs=8), "none")
+        if long_:
+            pat(ball(f"Club{i}", 0.008, tuple(pts[-1]), skin, sc=(1.8, 0.8, 0.6)), "speckle", f=400.0, dark=(0.66, 0.38, 0.34))
+    _plant_finish("ika")
+
+
+# --- the junk ---------------------------------------------------------------------------------------------------------
+
+def zori3():
+    """A lost straw zori: a flat oval sole of tightly braided rice straw in rows (each row a twisted rope), worn and
+    damp-darkened at the heel, a little warped; the thong of red cloth twisted and knotted at the toe."""
+    _plant_start(673)
+    straw = rgb(196, 168, 106)
+    for r_ in range(9):  # (rows of braid across the sole)
+        y = -0.045 + r_ * 0.0112
+        half = 0.105 * math.sqrt(max(0.05, 1.0 - (y / 0.05) ** 2))
+        braid = tube(f"Braid{r_}", [(-half, y, 0.008), (0.0, y, 0.0095 + 0.001 * math.sin(r_)), (half, y, 0.008)],
+                     lambda t: (0.006, 0.0045), straw, ring=12, steps=50, shape=lambda t, a: 0.12 * math.sin(t * 60.0 + a) ** 2)
+        _vg(braid, (0.5, 0.42, 0.26), straw, 0.0, 0.012)
+        pat(braid, "fibre")
+    red, dark_red = rgb(186, 48, 40), rgb(120, 26, 24)
+    for side in (-1, 1):
+        tube(f"Strap{side}", [(0.07, 0, 0.014), (0.04, side * 0.02, 0.03), (-0.01, side * 0.04, 0.026), (-0.03, side * 0.046, 0.012)],
+             lambda t: (0.0045, 0.004), red, ring=12, steps=40, shape=lambda t, a: 0.15 * math.sin(t * 40 + a * 2) ** 2)
+        pat(cp.PARTS[-1][0], "fibre", weave=True)
+    pat(ball("Knot", 0.008, (0.07, 0, 0.016), dark_red, sc=(1.0, 1.0, 0.7)), "fibre", weave=True)
+    _plant_finish("zori")
+
+
+def driftwood3():
+    """Driftwood: a weathered branch worn silver-grey by the water, its bark long gone, the grain standing out in
+    ridges, a broken stub of a side branch and a knot, the ends rounded."""
+    _plant_start(674)
+    c = rgb(178, 170, 154)
+    path = [(-0.22, -0.01, 0.024), (-0.1, 0.012, 0.03), (0.02, -0.006, 0.032), (0.14, 0.01, 0.028), (0.22, 0.0, 0.022)]
+    grain = lambda t, a: 0.06 * math.sin(a * 9.0 + t * 6.0) ** 2 + 0.05 * noise.noise(Vector((t * 30.0, a, 0.3)))
+    w = tube("Wood", path, lambda t: (0.026 * (1.0 - 0.3 * t), 0.024 * (1.0 - 0.3 * t)), c, ring=36, steps=160, shape=grain, rough=0.03)
+    _vg(w, (0.5, 0.48, 0.44), c, 0.0, 0.05)
+    pat(w, "grain", axis="x")
+    b = tube("Branch", [(0.04, -0.004, 0.034), (0.08, 0.04, 0.05), (0.1, 0.07, 0.054)], lambda t: (0.012 * (1 - 0.4 * t), 0.011 * (1 - 0.4 * t)),
+             c, ring=18, steps=40, shape=grain)
+    pat(b, "grain", axis="y")
+    pat(ball("Knot", 0.012, (-0.08, 0.0, 0.052), tuple(Vector(c) * 0.7), sc=(1.0, 1.0, 0.4)), "ridges", f=900.0, hinge=(-0.08, 0, 0.052))
+    _plant_finish("driftwood")
+
+
+def broken_kasa3():
+    """A broken wagasa: the oiled paper canopy in red, half closed and crumpled, one panel torn away showing the bamboo
+    ribs, a few ribs snapped and sticking out; the white central ring, the bamboo shaft snapped with splinters."""
+    _plant_start(675)
+    paper, rib = rgb(178, 56, 44), rgb(176, 146, 96)
+    n = 24
+    top = Vector((0, 0, 0.1))
+    for i in range(n):
+        a0, a1 = i / n * math.tau, (i + 1) / n * math.tau
+        torn = i in (5, 6, 7)
+        r_out = 0.16 if i % 7 else 0.13
+        droop = 0.05 + 0.012 * math.sin(i * 1.7)
+        if not torn:
+            p0 = top
+            p1 = Vector((math.cos(a0) * r_out, math.sin(a0) * r_out, top.z - droop))
+            p2 = Vector((math.cos(a1) * r_out, math.sin(a1) * r_out, top.z - droop))
+            mid = (p1 + p2) / 2 + Vector((0, 0, 0.012))
+            o = _mesh_obj(f"Paper{i}", [p0, p1, mid, p2], [[0, 1, 2], [0, 2, 3]], paper, smooth=False)
+            o.modifiers.new("T", "SOLIDIFY").thickness = 0.0015
+            _vg(o, tuple(Vector(paper) * 0.7), paper, top.z - 0.06, top.z)
+            pat(o, "fibre")
+        tip = Vector((math.cos(a0) * (0.17 if i % 6 else 0.2), math.sin(a0) * (0.17 if i % 6 else 0.2), top.z - droop - 0.004))
+        cp.stem(f"Rib{i}", tuple(top), tuple(tip), 0.0022, 0.0016, rib, verts=6, curve=False)
+    pat(cyl("Ring", 0.022, 0.012, (0, 0, 0.1), rgb(236, 228, 210), verts=24), "fibre")
+    pat(cyl("Cap", 0.012, 0.02, (0, 0, 0.115), rgb(40, 30, 24), verts=16), "none")
+    cp.stem("Shaft", (0, 0, 0.1), (0.1, -0.05, 0.03), 0.006, 0.006, rib, verts=10, curve=False)
+    for k_ in range(4):
+        cp.stem(f"Splinter{k_}", (0.1, -0.05, 0.03), (0.11 + 0.008 * k_, -0.052 + 0.004 * k_, 0.022 + 0.004 * (k_ % 2)), 0.0018, 0.0005,
+                rgb(210, 186, 140), verts=5, curve=False)
+    _plant_finish("broken_kasa")
+
+
+def old_geta3():
+    """An old geta: a block of paulownia wood worn grey-brown, its grain showing, rounded at the corners and scuffed at
+    the toe; two tall teeth under it; the hanao thong of faded indigo velvet, its knot at the front hole."""
+    _plant_start(676)
+    wood, dark = rgb(150, 128, 98), rgb(96, 78, 56)
+    board = box("Board", (0.22, 0.095, 0.02), (0, 0, 0.055), wood, bevel=0.01)
+    _vg(board, dark, wood, 0.045, 0.066)
+    pat(board, "grain", axis="x")
+    for x in (-0.06, 0.055):
+        t_ = box(f"Tooth{x}", (0.018, 0.09, 0.04), (x, 0, 0.025), tuple(Vector(wood) * 0.9), bevel=0.004)
+        _vg(t_, dark, wood, 0.0, 0.045)
+        pat(t_, "grain", axis="y")
+    ind = rgb(54, 60, 92)
+    for side in (-1, 1):
+        tube(f"Hanao{side}", [(0.075, 0, 0.066), (0.04, side * 0.03, 0.086), (-0.01, side * 0.046, 0.08), (-0.03, side * 0.047, 0.066)],
+             lambda t: (0.006, 0.005), ind, ring=14, steps=40)
+        pat(cp.PARTS[-1][0], "fibre", weave=True)
+    pat(ball("Knot", 0.007, (0.075, 0, 0.068), tuple(Vector(ind) * 0.7)), "fibre")
+    _plant_finish("old_geta")
+
+
+def broken_lantern3():
+    """A sunken chochin: the paper lantern's ribbed body half collapsed, its washi stained and torn open on one side,
+    the bamboo rings showing through, a black lacquered cap and base, a little mud."""
+    rnd = _plant_start(677)
+    paper = rgb(226, 200, 156)
+    def prof(t):
+        w = 0.07 * math.sin(math.pi * (0.12 + t * 0.76))
+        return w, w * (0.85 if t < 0.5 else 0.7)
+    def ribs(t, a):
+        dent = -0.25 * max(0.0, math.cos(a - 0.6)) ** 6 * math.sin(math.pi * t)  # (the side caved in)
+        return 0.035 * math.cos(t * math.pi * 26.0) ** 8 + dent
+    body = tube("Paper", [(0, 0, 0.02), (0, 0, 0.07), (0, 0.004, 0.12)], prof, paper, ring=40, steps=110, shape=ribs, caps=False)
+    _vg(body, (0.5, 0.4, 0.28), paper, 0.0, 0.13)
+    pat(body, "fibre")
+    for z in (0.02, 0.122):
+        c_ = cyl(f"Cap{z}", 0.034, 0.016, (0, 0, z), rgb(30, 24, 20), verts=28)
+        pat(c_, "glaze")
+    for k_ in range(6):  # (a few torn flaps)
+        a = 0.3 + k_ * 0.12
+        p_ = Vector((math.cos(a) * 0.06, math.sin(a) * 0.06, 0.05 + k_ * 0.008))
+        o = _mesh_obj(f"Flap{k_}", [p_, p_ + Vector((0.01, 0.004, -0.012)), p_ + Vector((0.004, 0.012, -0.016))], [[0, 1, 2]], paper, smooth=False)
+        o.modifiers.new("T", "SOLIDIFY").thickness = 0.001
+        pat(o, "fibre")
+    _plant_finish("broken_lantern")
+
+
+def kelp_tangle3():
+    """A tangle of kelp (kombu): long broad olive-brown ribbons with ruffled wavy edges, glossy and wet, twisted over
+    each other, the paler stipes and a knotted holdfast of root-like claws."""
+    rnd = _plant_start(678)
+    olive = rgb(84, 82, 38)
+    for i in range(7):
+        a0 = rnd.uniform(0, math.tau)
+        pts = [(0, 0, 0.012)]
+        for k_ in range(1, 6):
+            a = a0 + 0.35 * math.sin(k_ * 1.3 + i)
+            r_ = k_ * 0.03
+            pts.append((math.cos(a) * r_, math.sin(a) * r_, 0.006 + 0.012 * abs(math.sin(k_ + i))))
+        frond = tube(f"Kelp{i}", pts, lambda t: (0.032 * min(1.0, 0.3 + t * 2.0) * (1.0 - 0.3 * t), 0.002), olive, ring=16, steps=80,
+                     shape=lambda t, a, i=i: 0.5 * math.sin(t * 50.0 + i) * abs(math.cos(a)) ** 3)
+        _vg(frond, tuple(Vector(olive) * 0.55), tuple(Vector(olive) * 1.25), 0.0, 0.03)
+        pat(frond, "speckle", f=200.0, dark=(0.18, 0.18, 0.08))
+    for i in range(9):
+        a = rnd.uniform(0, math.tau)
+        tube(f"Hold{i}", [(0, 0, 0.012), (math.cos(a) * 0.012, math.sin(a) * 0.012, 0.004), (math.cos(a) * 0.024, math.sin(a) * 0.024, 0.0)],
+             lambda t: (0.003 * (1 - 0.5 * t), 0.003 * (1 - 0.5 * t)), rgb(110, 96, 60), ring=8, steps=12)
+    _plant_finish("kelp_tangle")
+
+
+def ukidama3():
+    """A glass fishing float (ukidama): a ball of hand-blown sea-green glass, a little uneven, tiny bubbles and a darker
+    seal button where it was closed, light passing through (a bright side and a dark rim), held in a diamond net of
+    knotted hemp rope with a loop on top."""
+    rnd = _plant_start(679)
+    g = rgb(96, 170, 150)
+    glass = ball("Glass", 0.08, (0, 0, 0.08), g, segs=64, bump=0.008)
+    _vg(glass, tuple(Vector(g) * 0.55), tuple(Vector(g).lerp(Vector((0.92, 1.0, 0.96)), 0.5)), 0.0, 0.16)
+    pat(glass, "none")
+    pat(ball("Seal", 0.012, (0.0, -0.076, 0.1), tuple(Vector(g) * 0.75), sc=(1.0, 0.4, 1.0)), "none")
+    pat(ball("Shine", 0.016, (-0.028, -0.06, 0.12), rgb(236, 250, 246), sc=(1.0, 0.4, 0.7)), "none")
+    rope = rgb(170, 140, 92)
+    # a diamond net: rope segments between knots on the sphere
+    knots = []
+    for i in range(5):
+        lat = -0.6 + i * 0.35
+        row = []
+        for j in range(10):
+            lon = j / 10 * math.tau + (0.31 if i % 2 else 0.0)
+            row.append(Vector((math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat))) * 0.083 + Vector((0, 0, 0.08)))
+        knots.append(row)
+    for i in range(4):
+        for j in range(10):
+            a_ = knots[i][j]
+            for b_ in (knots[i + 1][j], knots[i + 1][(j + (1 if i % 2 else -1)) % 10]):
+                cp.stem(f"Net{i}{j}{b_.x:.3f}", tuple(a_), tuple(b_), 0.0028, 0.0028, rope, verts=6, curve=False)
+                pat(cp.PARTS[-1][0], "fibre")
+            pat(ball(f"Knot{i}{j}", 0.004, tuple(a_), tuple(Vector(rope) * 0.8)), "fibre")
+    tube("Loop", [(0, 0, 0.16), (0.014, 0, 0.19), (0.0, 0, 0.205), (-0.014, 0, 0.19), (0, 0, 0.16)], lambda t: (0.003, 0.003), rope, ring=8,
+         steps=30)
+    _plant_finish("ukidama")
+
+
+def old_anchor3():
+    """An old Japanese iron grapnel (yotsume-ikari): a thick shank, four curved arms with spade flukes, the ring at the
+    top; heavy rust in orange and brown over black iron, a crust of white barnacles and a strand of weed."""
+    rnd = _plant_start(680)
+    iron = rgb(84, 70, 60)
+    shank = tube("Shank", [(0, 0, 0.03), (0, 0, 0.14), (0, 0, 0.25)], lambda t: (0.011, 0.011), iron, ring=16, steps=40)
+    pat(shank, "metal", rust=True)
+    for k_ in range(4):
+        a = k_ * math.pi / 2 + 0.4
+        d = Vector((math.cos(a), math.sin(a), 0))
+        arm = tube(f"Arm{k_}", [(0, 0, 0.034), tuple(d * 0.06 + Vector((0, 0, 0.02))), tuple(d * 0.1 + Vector((0, 0, 0.05))),
+                                  tuple(d * 0.11 + Vector((0, 0, 0.08)))], lambda t: (0.009 * (1 - 0.3 * t), 0.009 * (1 - 0.3 * t)), iron, ring=14, steps=40)
+        pat(arm, "metal", rust=True)
+        fl = ball(f"Fluke{k_}", 0.02, tuple(d * 0.112 + Vector((0, 0, 0.085))), iron, sc=(0.5, 0.5, 1.0))
+        fl.rotation_euler = (0, 0, a)
+        pat(fl, "metal", rust=True)
+    ring = tube("Ring", [(0, 0, 0.25), (0.022, 0, 0.268), (0.0, 0, 0.29), (-0.022, 0, 0.268), (0, 0, 0.25)], lambda t: (0.006, 0.006), iron,
+                ring=12, steps=40)
+    pat(ring, "metal", rust=True)
+    for i in range(26):
+        z = rnd.uniform(0.04, 0.2)
+        a = rnd.uniform(0, math.tau)
+        b = lath(f"Barnacle{i}", [(0.0, 0.0), (0.004, 0.0), (0.003, 0.004), (0.0015, 0.006)], (math.cos(a) * 0.011, math.sin(a) * 0.011, z),
+                 rgb(214, 208, 192), verts=8)
+        b.rotation_euler = (math.pi / 2, 0, a + math.pi / 2)
+        pat(b, "ridges", f=2000.0)
+    tube("Weed", [(0.0, 0.012, 0.16), (0.03, 0.03, 0.12), (0.02, 0.05, 0.06), (0.04, 0.06, 0.02)], lambda t: (0.004, 0.0012), rgb(60, 90, 50),
+         ring=8, steps=30)
+    _plant_finish("old_anchor")
+
+
+def treasure_box3():
+    """A sunken treasure chest (sengoku-bune's strongbox): thick dark-brown wood planks with their grain, bound in iron
+    bands with round rivets, corner plates and a hasp; the lid ajar, gold koban and coins heaped inside and spilling,
+    a string of pearls and a red coral sprig."""
+    rnd = _plant_start(681)
+    wood, iron, gold = rgb(92, 60, 38), rgb(64, 60, 56), rgb(232, 188, 80)
+    for k_ in range(4):
+        pl = box(f"Plank{k_}", (0.22, 0.14, 0.026), (0, 0, 0.013 + k_ * 0.026), tuple(Vector(wood) * (0.92 + 0.06 * (k_ % 2))), bevel=0.003)
+        pat(pl, "grain", axis="x")
+    lid = box("Lid", (0.22, 0.14, 0.04), (-0.05, 0, 0.14), wood, bevel=0.012, rot=(0, -0.65, 0))
+    pat(lid, "grain", axis="x")
+    for x in (-0.085, 0.0, 0.085):
+        band = box(f"Band{x}", (0.016, 0.146, 0.106), (x, 0, 0.052), iron, bevel=0.002)
+        pat(band, "metal", rust=True)
+        for y in (-0.072, 0.072):
+            for z in (0.015, 0.05, 0.085):
+                pat(ball(f"Rivet{x}{y}{z}", 0.0035, (x, y, z), tuple(Vector(iron) * 1.2)), "metal")
+    pat(box("Hasp", (0.006, 0.03, 0.04), (0.112, 0, 0.08), iron, bevel=0.002), "metal", rust=True)
+    for i in range(40):  # (the coins heaped inside and over the edge)
+        x, y = rnd.uniform(-0.09, 0.12), rnd.uniform(-0.05, 0.08)
+        z = 0.1 + 0.025 * math.exp(-((x - 0.02) ** 2 + y ** 2) * 200) + rnd.uniform(0, 0.008) if x < 0.1 else rnd.uniform(0.004, 0.02)
+        if i % 5 == 0:
+            c_ = cyl(f"Koban{i}", 0.016, 0.003, (x, y, z), gold, verts=24, rot=(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), 0))
+            c_.scale = (1.4, 0.8, 1.0)
+        else:
+            c_ = cyl(f"Coin{i}", 0.011, 0.0025, (x, y, z), gold, verts=20, rot=(rnd.uniform(-0.7, 0.7), rnd.uniform(-0.7, 0.7), 0))
+        pat(c_, "metal")
+    for j in range(14):
+        a = j / 13
+        pat(ball(f"Pearl{j}", 0.0055, (0.12 + 0.04 * math.sin(a * 3), -0.07 + a * 0.06, 0.006 + 0.02 * math.sin(a * math.pi)),
+                 rgb(244, 240, 236)), "none")
+    coral = rgb(210, 70, 60)
+    for b in range(5):
+        a = b * 1.2
+        cp.stem(f"Coral{b}", (-0.04, 0.03, 0.11), (-0.04 + math.cos(a) * 0.03, 0.03 + math.sin(a) * 0.02, 0.15 + 0.01 * b), 0.004, 0.002, coral, verts=8)
+    _plant_finish("treasure_box")
+
+
+def _turtle3(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
+    """A turtle, seen from above and the side: the carapace a dome lofted from front to back, its scutes (the centre
+    row, the side rows, the marginal plates) each a raised plate with growth rings and dark seams between, the edge
+    flaring at the back; the head with its scaly skin, beak and eye on a wrinkled neck; legs scaled with claws (or the
+    sea turtle's long flippers); the short tail. The soft-shell: a smooth leathery disc, its snorkel snout."""
+    _plant_start(seed)
+    seams = tuple(Vector(shell_c) * 0.45)
+    path = [(size * 1.0, 0, size * 0.26), (size * 0.5, 0, size * 0.3), (-size * 0.3, 0, size * 0.3), (-size * 1.0, 0, size * 0.24)]
+    def prof(t):
+        w = size * (0.95 * math.sin(math.pi * (0.08 + t * 0.84)) ** 0.5)
+        return w, w * (0.62 if not soft else 0.36)
+    def plates(t, a):
+        if soft:
+            return 0.0
+        # (the scutes: a grid on the dome, sunk at the seams)
+        u = t * 5.0
+        v = (a / math.tau) * 10.0
+        seam = min(u - math.floor(u), 1 - (u - math.floor(u)), v - math.floor(v), 1 - (v - math.floor(v)))
+        top = max(0.0, math.sin(a))  # (the scutes on the top only; the marginal plates round the edge)
+        return -0.07 * max(0.0, 1.0 - seam * 10.0) * (0.3 + 0.7 * top) + 0.025 * math.sin(u * math.pi * 2) ** 2 * top
+    shell = tube("Carapace", path, prof, shell_c, ring=64, steps=170, shape=plates, rough=0.012)
+    _vg(shell, seams, shell_c, 0.0, size * 0.85)
+    pat(shell, "ridges" if not soft else "speckle", f=380.0, hinge=(0, 0, size * 0.9), dark=seams)
+    plastron = ball("Plastron", size * 0.9, (0, 0, size * 0.22), tuple(Vector(shell_c).lerp(Vector((0.9, 0.82, 0.6)), 0.5)), sc=(1.15, 0.85, 0.18))
+    pat(plastron, "speckle", f=200.0)
+    skin_dark = tuple(Vector(skin_c) * 0.65)
+    neck = tube("Neck", [(size * 0.8, 0, size * 0.28), (size * 1.15, 0, size * 0.36), (size * 1.3, 0, size * 0.4)],
+                lambda t: (size * 0.14 * (1 - 0.2 * t), size * 0.12 * (1 - 0.2 * t)), skin_c, ring=20, steps=30,
+                shape=lambda t, a: 0.06 * math.sin(t * 40.0) ** 2, rough=0.05)
+    pat(neck, "speckle", f=260.0, dark=skin_dark)
+    head = tube("HeadSkin", [(size * 1.25, 0, size * 0.4), (size * 1.42, 0, size * 0.43), (size * 1.58, 0, size * 0.41)],
+                lambda t: (size * 0.13 * (1.0 - 0.55 * t ** 2), size * 0.11 * (1.0 - 0.5 * t ** 2)), skin_c, ring=24, steps=30)
+    pat(head, "speckle", f=340.0, dark=skin_dark)
+    if soft:
+        cp.stem("Snout", (size * 1.56, 0, size * 0.42), (size * 1.72, 0, size * 0.43), size * 0.04, size * 0.022, skin_c, verts=10)
+    else:
+        rod("Beak", (size * 1.56, -size * 0.06, size * 0.38), (size * 1.56, size * 0.06, size * 0.38), 0.0016, (0.2, 0.17, 0.12), curve=True)
+    for side in (-1, 1):
+        pat(ball(f"Eye{side}", size * 0.04, (size * 1.45, side * size * 0.09, size * 0.47), rgb(16, 14, 10)), "none")
+        pat(ball(f"Glint{side}", size * 0.012, (size * 1.47, side * size * 0.105, size * 0.49), rgb(250, 250, 250)), "none")
+        for front in (1, -1):
+            hip = Vector((front * size * 0.55, side * size * 0.72, size * 0.24))
+            if flippers:
+                fl = tube(f"Flipper{side}{front}", [tuple(hip), tuple(hip + Vector((front * size * 0.25, side * size * 0.45, -size * 0.12))),
+                                                    tuple(hip + Vector((front * size * (0.3 if front < 0 else 0.6), side * size * (0.6 if front < 0 else 0.9), -size * 0.18)))],
+                          lambda t: (size * 0.16 * (1 - 0.6 * t), size * 0.03), skin_c, ring=16, steps=30)
+                pat(fl, "speckle", f=200.0, dark=skin_dark)
+            else:
+                leg = tube(f"Leg{side}{front}", [tuple(hip), tuple(hip + Vector((front * size * 0.1, side * size * 0.22, -size * 0.12))),
+                                                 tuple(hip + Vector((front * size * 0.18, side * size * 0.3, -size * 0.24)))],
+                           lambda t: (size * 0.1 * (1 - 0.2 * t), size * 0.09 * (1 - 0.2 * t)), skin_c, ring=16, steps=30,
+                           shape=lambda t, a: 0.08 * math.sin(t * 30.0 + a * 4) ** 2, rough=0.06)
+                pat(leg, "speckle", f=300.0, dark=skin_dark)
+                for c_ in range(4):
+                    foot = hip + Vector((front * size * 0.18, side * size * 0.3, -size * 0.24))
+                    cp.stem(f"Claw{side}{front}{c_}", tuple(foot), tuple(foot + Vector((front * size * 0.06, side * size * (0.02 * c_ - 0.03), -size * 0.02))),
+                            size * 0.015, size * 0.004, (0.22, 0.18, 0.12), verts=6)
+    tube("Tail", [(-size * 0.95, 0, size * 0.26), (-size * 1.2, 0, size * 0.2), (-size * 1.32, 0, size * 0.16)],
+         lambda t: (size * 0.06 * (1 - 0.8 * t), size * 0.05 * (1 - 0.8 * t)), skin_c, ring=12, steps=20)
+    _plant_finish(name)
+
+
+def suppon3():
+    _turtle3("suppon", rgb(112, 112, 78), rgb(130, 128, 96), 0.09, 684, soft=True)
+
+
+def ishigame3():
+    _turtle3("ishigame", rgb(120, 96, 58), rgb(104, 98, 70), 0.085, 685)
+
+
+def umigame3():
+    _turtle3("umigame", rgb(116, 82, 48), rgb(124, 132, 100), 0.11, 686, flippers=True)
+
+
+ALL.update({"tenagaebi": tenagaebi3, "kurumaebi": kurumaebi3, "kaeru": kaeru3, "sanshouo": sanshouo3, "tanishi": tanishi3,
+            "sazae": sazae3, "ikechogai": ikechogai3, "pearl": pearl3, "awabi": awabi3, "uni": uni3, "marimo": marimo3, "ika": ika3,
+            "zori": zori3, "driftwood": driftwood3, "broken_kasa": broken_kasa3, "old_geta": old_geta3,
+            "broken_lantern": broken_lantern3, "kelp_tangle": kelp_tangle3, "ukidama": ukidama3, "old_anchor": old_anchor3,
+            "treasure_box": treasure_box3, "suppon": suppon3, "ishigame": ishigame3, "umigame": umigame3})
+
+
+def kaeru4():
+    """D680 (the owner: "this looks weird", the frog): a Japanese tree frog sitting, as in a photo: one compact smooth
+    body, the rump low and the head raised, leaf-green above with fine flecks, creamy white underneath; the dark stripe
+    from the nostril through the eye to the shoulder painted on its skin with a pale line under it; big domed eyes on
+    top of the head, green-lidded, the gold iris showing on their outer side with its black horizontal pupil; the hind
+    legs folded tight against the body, the front legs short, the toes slender with round pads."""
+    _plant_start(690)
+    g, belly = rgb(92, 146, 58), rgb(234, 230, 204)
+    path = [(-0.046, 0, 0.03), (-0.022, 0, 0.04), (0.008, 0, 0.044), (0.038, 0, 0.044), (0.062, 0, 0.04), (0.084, 0, 0.033)]
+    def prof(t):  # (the rump narrow, the widest at the hips and again across the broad flat head, the snout rounded)
+        if t < 0.3:
+            w = 0.026 + 0.012 * math.sin(t / 0.3 * math.pi / 2)
+        elif t < 0.85:
+            w = 0.038 + 0.003 * math.sin((t - 0.3) / 0.55 * math.pi)
+        else:
+            u = (t - 0.85) / 0.15
+            w = 0.038 * math.sqrt(max(0.0, 1.0 - u * u)) * 0.92 + 0.0015  # (a round snout, never cut flat)
+        return w, w * (0.66 if t > 0.5 else 0.72)
+    body = tube("Body", path, prof, g, ring=56, steps=110, shape=lambda t, a: -0.1 * max(0.0, -math.sin(a)) ** 3, rough=0.006)
+    body["vgrad"] = [*belly, *g, 0.022, 0.04]
+    pat(body, "frog", x0=0.078, x1=0.01, z0=0.04, dz=0.006, w=0.0052, y_min=0.012)
+    for side in (-1, 1):
+        e = Vector((0.05, side * 0.025, 0.06))
+        pat(ball(f"Lid{side}", 0.0155, tuple(e), g, sc=(1.0, 1.0, 0.9), segs=48), "frog", x0=0.0, x1=0.0)
+        iris = ball(f"Iris{side}", 0.0115, tuple(e + Vector((0.004, side * 0.0075, 0.0))), rgb(196, 162, 70), segs=48)
+        pat(iris, "speckle", f=1400.0, dark=rgb(110, 84, 36))
+        pat(ball(f"Pupil{side}", 0.0062, tuple(e + Vector((0.0062, side * 0.0175, 0.0))), rgb(10, 8, 8), sc=(1.0, 0.22, 0.42)), "none")
+        hip = Vector((-0.032, side * 0.026, 0.028))
+        knee = Vector((0.014, side * 0.043, 0.024))
+        heel = Vector((-0.026, side * 0.05, 0.011))
+        thigh = tube(f"Thigh{side}", [tuple(hip), tuple(hip.lerp(knee, 0.5) + Vector((0, side * 0.006, 0.004))), tuple(knee)],
+                     lambda t: (0.016 * (1 - 0.35 * t), 0.0135 * (1 - 0.35 * t)), g, ring=24, steps=24, rough=0.005)
+        _vg(thigh, belly, g, 0.012, 0.034)
+        pat(thigh, "frog", x0=0.0, x1=0.0)
+        shin = tube(f"Shin{side}", [tuple(knee), tuple(knee.lerp(heel, 0.5) + Vector((0, side * 0.005, 0.003))), tuple(heel)],
+                    lambda t: (0.0105 * (1 - 0.3 * t), 0.009 * (1 - 0.3 * t)), g, ring=20, steps=20, rough=0.005)
+        _vg(shin, belly, g, 0.006, 0.028)
+        pat(shin, "frog", x0=0.0, x1=0.0)
+        toe_root = heel + Vector((0.02, side * 0.004, -0.006))
+        foot = tube(f"Foot{side}", [tuple(heel), tuple(toe_root)], lambda t: (0.0055, 0.0038), g, ring=14, steps=10)
+        pat(foot, "frog", x0=0.0, x1=0.0)
+        for t_ in range(5):
+            a = -0.55 + t_ * 0.27
+            tip = toe_root + Vector((math.cos(a) * (0.016 + 0.004 * (t_ == 3)), side * (math.sin(a) * 0.014 + 0.005), -0.001))
+            tube(f"Toe{side}{t_}", [tuple(toe_root), tuple(toe_root.lerp(tip, 0.5) + Vector((0, 0, 0.0015))), tuple(tip)],
+                 lambda t: (0.0019, 0.0015), g, ring=10, steps=10)
+            pat(ball(f"Pad{side}{t_}", 0.003, tuple(tip), tuple(Vector(g) * 1.1), sc=(1.0, 1.0, 0.7)), "none")
+        sh = Vector((0.04, side * 0.028, 0.024))
+        el = Vector((0.036, side * 0.04, 0.011))
+        hand = Vector((0.052, side * 0.042, 0.003))
+        arm = tube(f"Arm{side}", [tuple(sh), tuple(el), tuple(hand)], lambda t: (0.0075 * (1 - 0.3 * t), 0.007 * (1 - 0.3 * t)), g,
+                   ring=16, steps=20, rough=0.005)
+        _vg(arm, belly, g, 0.004, 0.028)
+        for t_ in range(4):
+            a = -0.45 + t_ * 0.3
+            tip = hand + Vector((math.cos(a) * 0.011, side * (math.sin(a) * 0.01 + 0.003), 0.0))
+            tube(f"Finger{side}{t_}", [tuple(hand), tuple(tip)], lambda t: (0.0016, 0.0013), g, ring=8, steps=6)
+            pat(ball(f"FPad{side}{t_}", 0.0025, tuple(tip), tuple(Vector(g) * 1.1), sc=(1.0, 1.0, 0.7)), "none")
+        pat(ball(f"Nostril{side}", 0.0011, (0.073, side * 0.006, 0.041), rgb(30, 26, 20)), "none")
+    _plant_finish("kaeru")
+
+
+ALL.update({"kaeru": kaeru4})
+GLOSSY["kaeru"] = [(("Body", "Thigh", "Shin", "Foot", "Arm", "Lid"), 0.6), (("Iris", "Pupil"), 1.0)]
+
+_REAL_NAMES.update(NEW_CATCHES + ["ayu", "carp", "tai", "tako", "shijimi", "nori"])  # (D679: every catch lit as a photo is)
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

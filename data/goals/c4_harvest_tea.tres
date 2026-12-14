@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c4_harvest_tea"
+order = 15
+text = "Harvest 6 tea leaves"
+kind = &"grow_tea_leaves"
+target = 6
+coins = 50
+fox = 0
+xp = 10
+chapter = 4
+state = false

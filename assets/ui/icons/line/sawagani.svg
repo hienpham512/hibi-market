@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="32" cy="36" rx="14" ry="9" transform="rotate(0 32 36)"/>
+  <polyline points="18,34 10,28"/>
+  <polyline points="46,34 54,28"/>
+  <circle cx="10" cy="24" r="4"/>
+  <circle cx="54" cy="24" r="4"/>
+  <polyline points="22,44 16,52"/>
+  <polyline points="42,44 48,52"/>
+  <polyline points="28,46 26,54"/>
+  <polyline points="36,46 38,54"/>
+</svg>

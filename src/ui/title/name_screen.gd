@@ -21,7 +21,6 @@ var _preview: Label
 var _note: Label
 var _ok: Button
 var _step: Control
-var _ask: Control
 
 
 static func check(text: String) -> StringName:

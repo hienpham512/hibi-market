@@ -65,6 +65,8 @@ func _ready() -> void:
 	walk.play = self
 	add_child(walk)
 	hud.walk_pressed.connect(walk.toggle)
+	hud.chapters_book_pressed.connect(func() -> void: open_chapters_book())  # (D594)
+	hud.time_pressed.connect(open_time)  # (D627; its price is on the card: no dry-run confirmation, which would move the clock)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
@@ -103,8 +105,10 @@ func _level_card(lv: int) -> void:
 	var card := LevelUpCard.new()
 	card.level = lv
 	card.unlocked = unlocks_at(lv)
-	if lv >= 2:  # (polish-03 #24: a skill point to spend, in Your town → Skills)
-		card.unlocked.push_front(["star", tr("A skill point: learn a skill in Your town (Skills)")])
+	# (polish-03 #24; D608: its own part of the card, with the way to the tree; D633, the owner: "only for levels 1 to 3:
+	# after that don't show it on the level card": the first level-ups teach it, K and Your town keep it after)
+	card.skill_point = lv >= 2 and lv <= 3
+	card.skills_pressed.connect(func() -> void: Later.after(self, 0.2).connect(open_skill_tree))
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		var seller: bool = card.staff.any(func(x: Array) -> bool: return x.size() > 3 and int(x[3]) == StaffData.Role.SELLER)
@@ -226,8 +230,10 @@ func _show_goals() -> void:
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
-	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over: no empty chapter card)
-		hud.show_goals([])
+	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
+	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over; D593: the card stays; D671: the orders of
+		# the day in its place)
+		_show_day_orders()
 		return
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
 	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
@@ -256,7 +262,8 @@ func show_chapter_hint() -> void:
 		return
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
-		hud.toast(tr("Open the map (bottom left) and travel to the farm.") if where == "farm" else tr("Open the map (bottom left) and travel to the market."))
+		hud.toast(tr("Press M (or the Map button, bottom right) and travel to the farm.") if where == "farm"
+			else tr("Press M (or the Map button, bottom right) and travel to the market."))  # (D626: the Map is beside the Toolkit now)
 		hud.point_at(places.switch_ui._map_button if places.switch_ui != null else null)
 		return
 	var target: Variant = hint_target(g)
@@ -279,6 +286,10 @@ func hint_target(g: GoalData) -> Variant:
 	var p: PlaceBase = place()
 	if p == null:
 		return null
+	if kind == "market_land" and p is MarketBase and p.layout != null:  # (D664: the land office, pointed at)
+		for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+			if p.layout.pieces[i].has_meta(&"land_office") and p.piece_nodes[i] != null:
+				return p.piece_nodes[i]
 	if kind == "plant" or kind == "till" or kind == "plant_rice" or kind == "harvest":
 		var has_seeds: bool = game.seeds.values().any(func(v: Variant) -> bool: return int(v) > 0)
 		if kind == "plant" and not has_seeds and p.building_nodes.has(&"farm_store"):
@@ -336,6 +347,7 @@ func _point_world(node: Node3D) -> void:
 	var p: PlaceBase = place()
 	if p != null and p.camera != null:  # (the camera glides to it: it may be off screen)
 		p.camera.target_position = Vector3(node.global_position.x, p.camera.target_position.y, node.global_position.z)
+		p.camera.target_zoom = minf(p.camera.target_zoom, 0.3)  # (D664, the owner: "zoom in, with the pointer": close)
 	var arrow: Sprite3D = _hint_arrow
 	var t := arrow.create_tween().set_loops(5)
 	t.tween_property(arrow, ^"position:y", top + 0.6, 0.6).set_trans(Tween.TRANS_SINE)
@@ -443,9 +455,31 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		line.add_child(text)
 		w.row(line)
+	var tip_text: String = GoalGuide.tip(g)  # (D628, the owner: "add tips for players, in every task")
+	if not tip_text.is_empty():
+		var tip_row := HBoxContainer.new()
+		tip_row.add_theme_constant_override(&"separation", 10)
+		var tip_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
+		tip_head.custom_minimum_size = Vector2(66, 0)
+		tip_row.add_child(tip_head)
+		var tip_words: Label = UiStyle.label(tip_text, 10, Color(UiPanel.TEXT, 0.85))
+		tip_words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		tip_words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tip_words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tip_words.custom_minimum_size = Vector2(440, 0)
+		tip_row.add_child(tip_words)
+		w.row(tip_row)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override(&"separation", 12)
 	buttons.alignment = BoxContainer.ALIGNMENT_END
+	if String(g.kind) == "sell_night" and GameClock.hour() >= 5.0 and GameClock.hour() < 19.0:  # (D628: by day, to dusk)
+		var to_dusk: Button = UiStyle.button(tr("Change the time"), 11)
+		to_dusk.icon = Icons.best("clock")
+		to_dusk.add_theme_constant_override(&"icon_max_width", 24)
+		to_dusk.pressed.connect(func() -> void:
+			w.close()
+			open_time())
+		buttons.add_child(to_dusk)
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
 		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else tr("Go to the market"), 11)
@@ -482,7 +516,7 @@ func play_intro() -> void:
 	if ch == null or game.story_seen.has(game.chapter) or _story_busy:
 		return
 	_story_busy = true
-	await _scene(ch.title, ch.intro)
+	await _scene(ch.title, ch.intro, "ch%02d_intro" % game.chapter)
 	game.story_seen.append(game.chapter)
 	_story_busy = false
 	_show_goals()
@@ -495,7 +529,7 @@ func _finish_chapter() -> void:
 		return
 	_story_busy = true
 	await get_tree().create_timer(1.0).timeout
-	await _scene("", ch.outro)
+	await _scene("", ch.outro, "ch%02d_outro" % game.chapter)
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"next_chapter", {}))
 	_story_busy = false
 	if r.accepted:
@@ -503,13 +537,14 @@ func _finish_chapter() -> void:
 		play_intro()
 	else:
 		game.story_seen.append(-1)  # (the story's end: free play from here)
-		hud.show_goals([])
+		_show_goals()  # (D593: the card says the story is complete)
 
 
-func _scene(title: String, lines: PackedStringArray) -> void:
+func _scene(title: String, lines: PackedStringArray, voice_prefix: String = "") -> void:
 	var scene := StoryScene.new()
 	scene.title = title
 	scene.lines = lines
+	scene.voice_prefix = voice_prefix  # (D642: the chapter's recorded lines)
 	await _show_overlay(scene, scene.finished)
 
 
@@ -543,8 +578,12 @@ static func goal_icon(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
+	if (kind.begins_with("plant_") or kind.begins_with("grow_")) and kind not in ["plant_rice", "plant_tree"]:
+		return kind.trim_prefix("plant_").trim_prefix("grow_")  # (D624: the crop's own picture)
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
-		"upgrade": "star", "stall_level": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "rush_field": "clock", "rush_make": "clock", "pens": "egg", "farm_plots": "seed_bag",
+		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
+		"restaurants": "shop", "market_land": "land", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
@@ -782,7 +821,9 @@ const JOB_ICONS: Dictionary = {"": "person", "fields": "seed_bag", "orchard": "p
 	"storehouse": "bundle", "errands": "bundle"}
 
 
-func _job_cards(jobs: Array[String]) -> Array:
+## D607 (the owner: "this card should tell what each job does, in detail; the same for the stalls and stores"): each
+## job's card: its name (a star on the favourite), its picture and what they will do there.
+func _job_cards(jobs: Array[String], favourite: String = "") -> Array:
 	var out: Array = []
 	for j: String in jobs:
 		var icon: String = String(JOB_ICONS.get(j, "person"))
@@ -790,8 +831,47 @@ func _job_cards(jobs: Array[String]) -> Array:
 			var t: TownBuildingData = game.lot_type(StringName(j.trim_prefix("store:")))
 			if t != null and not t.icon.is_empty():
 				icon = t.icon
-		out.append([_job_name(j), icon])
+		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j)])
 	return out
+
+
+const JOB_DETAILS: Dictionary = {
+	"": "Has no job: rests at home.",
+	"fields": "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field.",
+	"animals": "Feeds every pen from the storehouse and collects the eggs, milk and wool.",
+	"orchard": "Picks ripe fruit and gives the trees the care they ask for.",
+	"factories": "Starts the workshops' recipes from the storehouse and collects what they make.",
+	"orders": "Fills orders on the board with what is in the storehouse; may rush what an order waits on.",
+	"take_orders": "Takes the customers' orders for you.",
+	"fishing": "Fishes the waters you have opened and empties the fish traps.",
+	"gather": "Gathers wood, stone, bamboo and herbs in the forest and on the mountain.",
+	"storehouse": "Keeps the storehouse tidy and carries goods where they are needed.",
+	"errands": "Runs errands: carries goods between the farm and the market.",
+	"atmosphere": "Looks after the town's decorations: the atmosphere stays high."}
+const _WORDS_JOB_DETAILS: Array = ["Has no job: rests at home.",  # i18n
+	"Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field.",  # i18n
+	"Feeds every pen from the storehouse and collects the eggs, milk and wool.",  # i18n
+	"Picks ripe fruit and gives the trees the care they ask for.",  # i18n
+	"Starts the workshops' recipes from the storehouse and collects what they make.",  # i18n
+	"Fills orders on the board with what is in the storehouse; may rush what an order waits on.",  # i18n
+	"Takes the customers' orders for you.", "Fishes the waters you have opened and empties the fish traps.",  # i18n
+	"Gathers wood, stone, bamboo and herbs in the forest and on the mountain.",  # i18n
+	"Keeps the storehouse tidy and carries goods where they are needed.",  # i18n
+	"Runs errands: carries goods between the farm and the market.",  # i18n
+	"Looks after the town's decorations: the atmosphere stays high."]  # i18n
+
+
+func _job_details(job: String) -> String:
+	if job.begins_with("store:"):  # (a stall, store or restaurant: what it sells, who is there)
+		var id: String = job.trim_prefix("store:")
+		var t: TownBuildingData = game.lot_type(StringName(id))
+		var sells: String = tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells)))) if t != null and t.sells != &"" else ""
+		var line: String = (tr("Sells %s, restocks the shelves from the storehouse and serves the customers.") % sells) if not sells.is_empty() \
+			else tr("Serves the customers and restocks from the storehouse.")
+		if game.sellers_at(id, true).is_empty():
+			line += "  " + tr("No seller there yet.")
+		return line
+	return tr(String(JOB_DETAILS.get(job, "")))
 
 
 static func _hearts_text_for(n: int) -> String:
@@ -1039,6 +1119,25 @@ func _helpers_restock() -> void:
 				if put > 0:
 					game.tally_in("restocked", key, put)  # (shown in the stall's Staff tab)
 					_sellers_act(key, &"buy")  # (D413: reaching to the shelf: stock put out)
+		# (D668: the switch on, one sold-out good on the list with none in the storehouse gives its place to another of the
+		# stall's goods the storehouse has, the dearest first)
+		if set_up and not game.seller_fixed.has(key):
+			var gone: String = ""
+			for id: Variant in planned:
+				if int(shelf.get(String(id), 0)) <= 0 and game.count(StringName(String(id))) <= 0:
+					gone = String(id)
+					break
+			if not gone.is_empty():
+				var best: ItemData = null
+				for item: ItemData in game.items.values():
+					if String(item.store) == game.family_of(key) and not planned.has(String(item.id)) \
+							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and (best == null or item.price > best.price):
+						best = item
+				if best != null:
+					var sw: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": gone,
+						"in": String(best.id), "by": sellers[0]}))
+					if sw.accepted:
+						_sellers_act(key, &"buy")
 		# (D453: the D411 extras are gone: a seller never adds goods the player didn't put on the list; a good taken off
 		# the list was put straight back through the free place it left)
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
@@ -1222,8 +1321,11 @@ func _update_hover(delta: float) -> void:
 		target = null  # (D569: a building rebuilt by an upgrade under the mouse: the old one is gone)
 	if target == _hover_node:
 		return
-	_set_glow(_hover_node, false)
-	_tool_hint(p, _hover_node, false)
+	# (D602, the owner's log: picking up a lost item while walking freed it between the checks above and here: never
+	# hand on a freed node)
+	if _hover_node != null and is_instance_valid(_hover_node):
+		_set_glow(_hover_node, false)
+		_tool_hint(p, _hover_node, false)
 	_hover_node = target
 	_set_glow(target, true)
 	_tool_hint(p, target, true)
@@ -1372,8 +1474,7 @@ func _glows(mi: MeshInstance3D, owner_node: Node3D) -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if (photo != null and is_instance_valid(photo)) or (front != null and is_instance_valid(front)):
 		return  # (photo mode, the front view: the world is only looked at)
-	var pk := event as InputEventKey
-	if pk != null and pk.pressed and not pk.echo and pk.keycode == KEY_P and not (builder != null and builder.active) \
+	if Controls.pressed(event, &"hibi_photo") and not (builder != null and builder.active) \
 			and get_viewport().gui_get_focus_owner() == null:
 		open_photo()
 		get_viewport().set_input_as_handled()
@@ -1385,7 +1486,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if held.begins_with("place_plot:"):  # (D252: R turns the plot 15°; with Shift, 1° at a time)
 		var rk := event as InputEventKey
-		if rk != null and rk.pressed and rk.keycode == KEY_R:
+		if rk != null and rk.pressed and event.is_action_pressed(&"hibi_turn", true):
 			_plot_turn = fposmod(_plot_turn + (1.0 if rk.shift_pressed else 15.0), 360.0)
 			get_viewport().set_input_as_handled()
 			return
@@ -1433,13 +1534,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var fisher: String = _fisher_at(p as MarketBase, point)
 		if not fisher.is_empty():
-			open_fisherman(p as MarketBase, fisher)
+			open_tetsu(p as MarketBase, fisher.trim_prefix("tetsu_"))  # (D656: Old Tetsu at his part)
 			return
-		for plot: Variant in _fisher_wanted:  # (#33: a spot waiting for a fisherman)
-			var mark: Node3D = _fisher_wanted[plot] as Node3D
-			if mark != null and is_instance_valid(mark) and Vector2(mark.global_position.x - point.x, mark.global_position.z - point.z).length() < 1.6:
-				_open_fisher_hire(p as MarketBase, String(plot), mark)
-				return
 		var ship: String = _ship_at(point)
 		if not ship.is_empty():
 			open_ship(ship)
@@ -1461,6 +1557,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var market_here := p as MarketBase
 	var board_hit: Array = _board_under(p, mb.position)  # (the owner, 11 Dec: the board itself, not the ground round it)
+	if not board_hit.is_empty() and String(board_hit[1]).begins_with("water:"):  # (D619: a water for sale)
+		var which: String = String(board_hit[1]).trim_prefix("water:")
+		if market_here != null:  # (D640: the part, at the land office)
+			_office_water = which
+			_map_focus = which
+			open_land_office(market_here)
+			if is_instance_valid(_window):
+				_window.show_tab(1)
+		else:
+			_farm_water_pick = which
+			_map_focus = which
+			open_waters()
+		return
 	if market_here != null and not board_hit.is_empty():  # (D216: a board on land to rent)
 		open_rent(market_here, String(board_hit[1]))
 		return
@@ -1472,6 +1581,27 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_land_board(farm_here, String(board_hit[1]) == "paddy")
 		return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
+	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
+			and p.terrain.height(point.x, point.z) < LookDev.WATER_LEVEL:
+		# D639 (the owner: "clicking the river, the lake or the sea not bought yet opens the land office's waters")
+		var body: String = MarketRules.water_plot_at(p.terrain, point.x, point.z) if p is MarketBase \
+			else MarketRules.farm_water_plot_at(p.terrain, point.x, point.z)
+		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
+		if not body.is_empty() and owned_it:  # (D651: your water: fish it; D656: the market's too)
+			_fish_part(p, body)
+			return
+		if not body.is_empty() and not owned_it:
+			if p is MarketBase:
+				_office_water = body  # (D640: the part clicked)
+				_map_focus = body
+				open_land_office(p as MarketBase)
+				if is_instance_valid(_window):
+					_window.show_tab(1)
+			else:
+				_farm_water_pick = body
+				_map_focus = body
+				open_waters()
+			return
 	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
 	var near: Dictionary = _farm_nearest(p) if farm_here != null and point != Vector3.INF else {}
 	if not near.is_empty() and (hit.is_empty() or float(near.d) <= float(hit.get("d", INF))):
@@ -1619,7 +1749,7 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 	return result
 
 
-func _confirm(action: StringName, pv: Dictionary) -> bool:
+func _confirm(_action: StringName, pv: Dictionary) -> bool:
 	var changes: Array = pv.changes
 	var coins_lost: bool = changes.any(func(c: Array) -> bool: return String(c[0]) in ["coins", "kokorozuke"] and int(c[2]) < 0)
 	var goods_lost: bool = changes.any(func(c: Array) -> bool: return not String(c[0]) in ["coins", "kokorozuke"] and int(c[2]) < 0)
@@ -1682,6 +1812,8 @@ func _reason(error: StringName) -> String:
 		var tool: FarmItemData = game.farm_item_types[StringName(String(error).trim_prefix("needs_"))]
 		return tr("This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses.") % [tr(tool.display_name), tool.uses]
 	match error:
+		&"outside_land":  # (D630: a tree off the farm's land)
+			return tr("Not your land yet")
 		&"not_enough_coins", &"not_enough":
 			return tr("Not enough money yet.")
 		&"not_enough_fox":
@@ -1970,11 +2102,30 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			b.pressed.connect(func() -> void: _claim_book(book, st))
 			line.add_child(b)
 		w.row(line)
+	if book == "fish":  # (D665: the river's, the lake's, the sea's; each by rarity, its card in the rarity's colour)
+		var waters: Array = ["river", "lake", "sea"]
+		var rank := func(pg: Dictionary) -> int:
+			var it: ItemData = game.items.get(StringName(String(pg.get("id", "")))) as ItemData
+			return CatchRoll.rank(it) + 10 * maxi(0, waters.find(String(it.water) if it != null else ""))
+		list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank.call(a) < rank.call(b))
+	var water_was: String = "-"
 	for page: Dictionary in list:
 		var n: int = int(page.n)
 		var known: bool = n > 0
 		var title: String = output_name(page.output) if page.has("output") else tr(String(page.name))
 		var icon: String = output_icon(page.output) if page.has("output") else String(page.icon)
+		var caught: ItemData = game.items.get(StringName(String(page.get("id", "")))) as ItemData if book == "fish" else null
+		if caught != null:
+			if String(caught.water) != water_was:
+				water_was = String(caught.water)
+				w.note(tr(String(WATER_NAMES.get(water_was, water_was))))
+			var colour: Color = FishCatchCard.RARITY_COLOURS.get(caught.rarity, Color.WHITE)
+			var stars: String = "★".repeat(CatchRoll.rank(caught) + 1)
+			var fc: Button = w.card(icon, title if known else "？", (stars + "  ×%d" % n) if known else stars, known, func() -> void: pass, colour)
+			if not known:
+				for pic: Node in fc.find_children("*", "TextureRect", true, false):
+					(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
+			continue
 		var c: Button = w.card(icon, title if known else "？", ("×%d" % n) if known else tr("Not yet"), known, func() -> void: pass)
 		if not known:  # (not found yet: its shape only)
 			for pic: Node in c.find_children("*", "TextureRect", true, false):
@@ -2083,9 +2234,9 @@ func _show_drop(r: BackendResult) -> void:
 		return
 	var id := String(r.data.drop)
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
-	notify("find", tr("Found: %s!") % (tr(item.display_name) if item != null else id), null, tr("%d things found"), id)  # (D471)
+	notify("find", tr("Found: %s!") % (tr(item.display_name) if item != null else id), null, "", id)  # (D471; D598: a pop-up of its own, never in the list)
 	var p: PlaceBase = place()
-	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if p != null and cam != null:
 		var target: Vector3 = p.camera.target_position if p.camera != null else Vector3.ZERO
 		_fly_from(p, target + Vector3(0, 1.5, 0), id, "storehouse", 1)
@@ -2106,6 +2257,7 @@ func open_land_office(m: MarketBase) -> void:
 				break
 	# polish-02 #25 (the owner: "a modal with a beautiful, realistic map of the market showing owned land, land for rent
 	# and the price of each plot"): the market itself from above, the plots over it; pick one, rent or buy it beside
+	_map_views.clear()
 	var w := CatalogWindow.new()
 	w.title = tr("Land office")
 	w.face = load("res://assets/textures/portraits/s12_ishida.png") as Texture2D if ResourceLoader.exists("res://assets/textures/portraits/s12_ishida.png") else null
@@ -2130,12 +2282,27 @@ func open_land_office(m: MarketBase) -> void:
 	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)  # (north up, as the plots are drawn)
 	cam.current = true
 	_office_photo = live.get_texture()
-	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)]]
+	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)],
+		["ayu", tr("Waters"), func(win: CatalogWindow) -> void: _office_waters(win, m)]]  # (D619; D639: like the land)
 	open_window(w)
 
 
 var _office_photo: Texture2D = null
-var _office_photo_at: int = 0
+
+## D649 (the owner: "the land and water maps zoom in and out; the part clicked shown close when the window opens"):
+## each map's zoom and place kept while its window is open (a pick rebuilds the tab), and the part clicked in the
+## world (_map_focus) opened close up.
+var _map_views: Dictionary = {}
+var _map_focus: String = ""
+
+
+func _map_view(map: LandMap, key: String, part_rect: Rect2) -> void:
+	if not _map_focus.is_empty() and map.selected == _map_focus and part_rect.has_area():
+		map.focus_rect = part_rect
+		_map_focus = ""
+	else:
+		map.view = _map_views.get(key, Vector3.ZERO)
+	map.viewed.connect(func(v: Vector3) -> void: _map_views[key] = v)
 
 
 ## Polish-02 #25: a picture of the market from straight above (an orthographic camera in its own world, drawn once and
@@ -2166,6 +2333,91 @@ func _market_photo(m: MarketBase, area: Rect2) -> Texture2D:
 var _office_plots_shown: bool = true  # (D455)
 
 
+## D639 (the owner: "the waters' section like the land's: the parts of the river, lake and sea to buy, not the fish"):
+## the market's picture with each water on it (WaterMap); the chosen one's name, price or level, and Buy beside it.
+var _office_water: String = ""  # (D640: a part of the water, MarketRules.water_plots)
+
+
+func _office_waters(w: CatalogWindow, m: MarketBase) -> void:
+	var parts: Dictionary = MarketRules.water_plots(m.terrain)
+	var ids: Array = parts.keys()
+	ids.sort_custom(func(a: Variant, b: Variant) -> bool:  # (the river first, then the lake and the sea; west to east)
+		var wa: int = MarketRules.WATER_ORDER.find(String(parts[a].water))
+		var wb: int = MarketRules.WATER_ORDER.find(String(parts[b].water))
+		return wa < wb or (wa == wb and (parts[a].rect as Rect2).position.x < (parts[b].rect as Rect2).position.x))
+	if not parts.has(_office_water) or game.water_plots.has(_office_water):
+		_office_water = ""
+		for id: Variant in ids:
+			if not game.water_plots.has(String(id)):
+				_office_water = String(id)
+				break
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	var map := WaterMap.new()
+	map.game = game
+	map.terrain = m.terrain
+	map.selected = _office_water
+	map.photo = _office_photo
+	map.photo_rect = LandMap.area()
+	map.custom_minimum_size = LandMap.size_for(300.0)  # (D640, the owner: "it overflows the screen")
+	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_map_view(map, "office_water", (parts[_office_water].rect as Rect2) if parts.has(_office_water) else Rect2())
+	map.picked.connect(func(chosen: String) -> void:
+		_office_water = chosen
+		w._refresh = 0.0)
+	row.add_child(map)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 8)
+	side.custom_minimum_size = Vector2(200, 0)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(side)
+	w.row(row)
+	var owned_n: int = ids.filter(func(id: Variant) -> bool: return game.water_plots.has(String(id))).size()
+	side.add_child(_wrapped(tr("%d of %d parts of the water are yours.") % [owned_n, ids.size()], 9, Color(UiPanel.TEXT, 0.7)))
+	if _office_water.is_empty():
+		side.add_child(_wrapped(tr("All the waters are yours."), 12, UiPanel.TEXT))
+		return
+	var part: String = _office_water
+	var water: String = String(parts[part].water)
+	var spec: Array = MarketRules.WATERS[water]
+	var nth: int = ids.filter(func(id: Variant) -> bool: return String(parts[id].water) == water).find(part) + 1
+	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), nth], 14, Color("ffd27a")))
+	if game.water_plots.has(part):
+		side.add_child(_wrapped(tr("This part of the water is yours: things may go on it."), 10, UiPanel.TEXT))
+		return
+	var open_now: bool = game.level >= int(spec[0])
+	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 24.0, Color("ffd27a")))
+	if not open_now:
+		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[0]), 24.0, UiStyle.MUTED))
+	side.add_child(_wrapped(tr("Once yours, things may go on this part of the water; its first part also opens its fishing."), 9,
+		Color(UiPanel.TEXT, 0.7)))
+	var buy_b: Button = UiStyle.button(tr("Buy this part"), 11)
+	buy_b.disabled = not (open_now and game.coins >= int(spec[1]))
+	buy_b.pressed.connect(func() -> void: _buy_water_part(m, part))
+	side.add_child(buy_b)
+
+
+## A line that wraps inside the side panel (D640: nothing runs off the window).
+func _wrapped(text: String, size: int, colour: Color) -> Label:
+	var l: Label = _plain(text, size, colour)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(190, 0)
+	return l
+
+
+func _buy_water_part(m: MarketBase, part: String) -> void:
+	var r: BackendResult = await ask(&"buy_water_plot", {"plot": part})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	hud.toast(tr("This part of %s is yours: things may go on it now.") % tr(String(WATER_NAMES.get(String(r.data.water), ""))).to_lower())
+	if m.world != null:
+		m.world.sync()
+	_water_signs_tick(true)
+	_refresh_window()
+
+
 func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 16)
@@ -2180,6 +2432,7 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	for id: String in MarketGrid.PLOTS:
 		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
 	map.show_plots = _office_plots_shown
+	_map_view(map, "office_land", (MarketGrid.PLOTS[_office_pick][0] as Rect2) if MarketGrid.PLOTS.has(_office_pick) else Rect2())
 	map.picked.connect(func(id: String) -> void:
 		_office_pick = id
 		w._refresh = 0.0)
@@ -2276,6 +2529,7 @@ func open_unowned(m: MarketBase, plot: String, at: Vector3) -> void:
 		b.action("land", tr("Open land office"), func() -> void:
 			hud.bubble.close()
 			_office_pick = plot
+			_map_focus = plot
 			open_land_office(m), true, "", &"primary", 48.0, true))
 
 
@@ -2511,7 +2765,7 @@ func _collect_animal(p: PlaceBase, id: String, index: int) -> void:
 		hold_overlays(0.9)
 		var at: Vector3 = _animal_spot(p, id, index)
 		p.float_text(at + Vector3(0, 1.2, 0), "+%d" % int(r.data.count), Color("fff1d6"))
-		var cam: Camera3D = p.get_viewport().get_camera_3d()
+		var cam: Camera3D = p.get_viewport().get_camera_3d() if p.is_inside_tree() else null  # (D636: collected from a notice, the farm not shown)
 		if cam != null:
 			var got: Dictionary = r.data.get("items", {String(r.data.item): int(r.data.count)})
 			for item_id: Variant in got:  # (the pond's fish can differ: each kind flies, D242)
@@ -2570,7 +2824,7 @@ func _pet(farm: FarmBase, id: String) -> void:
 		var what: String = Money.t("%d銭") % int(g.count) if String(g.kind) == "coins" else "%s ×%d" % [_name_of(String(g.item)), int(g.count)]
 		var who: String = _pet_name(id) if wild_node != null else (tr("The cat") if id == "a04_cat" else tr("The dog"))
 		hud.toast(tr("%s brought you a gift: %s") % [who, what])
-		var cam: Camera3D = farm.get_viewport().get_camera_3d()
+		var cam: Camera3D = farm.get_viewport().get_camera_3d() if farm.is_inside_tree() else null  # (D636)
 		if cam != null:
 			hud.fly(String(g.item) if String(g.kind) != "seeds" else "seed_bag", cam.unproject_position(at), "coin" if String(g.kind) == "coins" else "storehouse", 2)
 
@@ -2853,7 +3107,7 @@ func _harvest(p: PlaceBase, index: int) -> void:
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_pop(p.piece_nodes[index].position + Vector3(0, 1.0, 0), String(item.id), "+%d" % int(r.data.count))
-		_sound(&"pop")
+		_sound(&"harvest")  # (D621: lighter, softer)
 		_fly_from(p, p.piece_nodes[index].position + Vector3(0, 0.6, 0), String(item.id), "storehouse", int(r.data.count))
 
 
@@ -2995,6 +3249,12 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	col.add_child(_plain(output_name(recipe) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
 	col.add_child(_plain(_time(MarketRules.craft_seconds_for(game, recipe, step)) + ("  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out)
 		if out != null else "  ·  " + tr("for you to use")), 9, Color(UiPanel.TEXT, 0.65)))  # (polish-01 item 5: time, ingredients beside, sell price)
+	var sold_at: String = sold_at_names(out) if out != null else ""
+	if not sold_at.is_empty():  # (D635, the owner: "if it can be put in a stall or store, say: can sell at X")
+		var at_line: Label = _plain(tr("Sold at") + ": " + sold_at, 9, Color("ffd27a"))
+		at_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		at_line.custom_minimum_size = Vector2(170, 0)
+		col.add_child(at_line)
 	row.add_child(col)
 	var needs := HBoxContainer.new()
 	needs.add_theme_constant_override(&"separation", 10)
@@ -3121,7 +3381,7 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 		made.output = StringName(String(r.data.item))
 		var icon: String = output_icon(made)
 		p.float_pop((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), icon, "+%d" % int(r.data.count))
-		_sound(&"pop")
+		_sound(&"make")  # (D621: a soft small bell)
 		_fly_from(p, (p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.0, 0), icon, "storehouse", int(r.data.count))
 
 
@@ -3153,7 +3413,8 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	else:
 		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void:
 			_stall_name_row(win, slot)
-			_fill_stall_stock(win, p, slot)])
+			_fill_stall_stock(win, p, slot)
+			_seller_swap_row(win, slot)])
 	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
 	w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_stall_upgrade(win, p, slot)])
 	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
@@ -3289,11 +3550,9 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 	var coins: int = 0
 	var fox: int = 0
 	var counts: Dictionary = {}
-	for e: Variant in sales:
-		if bool(e.fox):
-			fox += int(e.paid)
-		else:
-			coins += int(e.paid)
+	for e: Variant in sales:  # (D589: sales are coins, day or night; tips apart)
+		coins += int(e.paid)
+		fox += int((e as Dictionary).get("tip", 0))
 		for id: Variant in (e as Dictionary).get("items", [e.item]):
 			counts[String(id)] = int(counts.get(String(id), 0)) + 1
 	var best: String = ""
@@ -3351,7 +3610,8 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
-		row.add_child(_plain((Money.t("+%d心付") if bool(e.fox) else Money.t("+%d銭")) % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
+		var tip: int = int((e as Dictionary).get("tip", 0))  # (D589: the coins paid, and a tip beside them when one was left)
+		row.add_child(_plain(Money.t("+%d銭") % int(e.paid) + (Money.t("  +%d心付") % tip if tip > 0 else ""), 12, Color("ffd27a")))
 		w.row(row)
 
 
@@ -3486,10 +3746,21 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 				_refresh_window())
 			row.add_child(put)
 			w.row(row)
-	w.row(_plain(tr("Hire a seller for this place"), 12, Color("ffd27a")))
+	# D588 (the owner: "this list should split in two, day and night"): the day's sellers, then the night's
+	var hireable: Array[StaffData] = []
 	for d: StaffData in game.staff_types.values():
-		if d.role != StaffData.Role.SELLER or not d.fixed_job.is_empty() or d.unlock_level > game.level:
-			continue
+		if d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and d.unlock_level <= game.level:
+			hireable.append(d)
+	hireable.sort_custom(func(a: StaffData, b: StaffData) -> bool:  # (the day first; cheapest first in each)
+		return (1000000 if a.shift == "night" else 0) + a.hire_cost < (1000000 if b.shift == "night" else 0) + b.hire_cost)
+	var shown_night: int = -1
+	for d: StaffData in hireable:
+		var night_d: int = 1 if d.shift == "night" else 0
+		if night_d != shown_night:
+			shown_night = night_d
+			var head: HBoxContainer = Icons.amount("moon" if night_d == 1 else "day",
+				tr("Hire for the night (7 pm to 5 am)") if night_d == 1 else tr("Hire for the day (5 am to 7 pm)"), 20.0, Color("ffd27a"))
+			w.row(head)
 		var dd: StaffData = d
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
@@ -3501,7 +3772,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		col.add_child(_plain(tr(d.display_name) + "  ·  " + (tr("By night") if d.shift == "night" else tr("By day")), 12))
 		if not d.special.is_empty():
 			col.add_child(_plain("★ " + StaffSkills.words(d.special)[0], 9, Color("ffd27a")))
-		row.add_child(Icons.amount("coin", Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 20.0, UiPanel.TEXT))
+		row.add_child(_plain(Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 11))  # (D588: one coin mark, in the text)
 		var info_b: Button = UiStyle.night_button(tr("Details"), 9)
 		info_b.pressed.connect(func() -> void: open_staff_type_info(dd))
 		row.add_child(info_b)
@@ -3549,7 +3820,7 @@ func _fill_stall_front(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 ## pictures: a tap puts one out (as many as fit). One line on top: how full, what it earns if all sells, how long it
 ## lasts, and Fill shelf (or Same as last market). Goods are reserved from the storehouse; what isn't sold goes back
 ## after the market. Works before and while the market runs; the card stays open.
-func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
 	var family: String = game.family_of(store)
 	var wanted_here: Array[String] = []  # (D221: what this weather and season call for, among this place's goods)
@@ -3627,14 +3898,14 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 
 
 ## Is there anything Fill shelf would change (room on the shelf or below its most, and goods in the storehouse)?
-func _can_fill(store: String, space: Vector2i, plan: Array, shelf: Dictionary) -> bool:
+func _can_fill(store: String, space: Vector2i, plan: Array, _shelf: Dictionary) -> bool:
 	for g: Array in plan:
 		if int(g[1]) < space.y and game.count(StringName(String(g[0]))) > 0:
 			return true
-	if plan.size() < space.x:
-		for item: ItemData in game.items.values():
-			if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0:
-				return true
+	for item: ItemData in game.items.values():  # (D601: room for another, or a special waiting to go up front)
+		if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0 \
+				and (plan.size() < space.x or MarketRules.special(game, String(item.id)) > 1):
+			return true
 	return false
 
 
@@ -3783,6 +4054,24 @@ func _moved(plan: Array, at: int, by: int) -> Array:
 	return out
 
 
+## D668 (the owner: "in setup, a switch letting the seller change the list to restock, with a short explanation: off,
+## the seller keeps the player's list; on by default").
+func _seller_swap_row(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 10)
+	var sw := CheckButton.new()
+	sw.text = tr("Let the seller change the list to restock")
+	sw.button_pressed = not game.seller_fixed.has(store)
+	sw.focus_mode = Control.FOCUS_NONE
+	sw.toggled.connect(func(on: bool) -> void:
+		await ask(&"set_seller_swap", {"store": store, "on": on})
+		_refresh_window())
+	line.add_child(sw)
+	w.row(line)
+	w.note(tr("On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."))
+
+
 func _set_plan(slot: BuildingSlot, plan: Array) -> void:
 	var r: BackendResult = await ask(&"setup_stall", {"store": String(slot.id), "level": slot.level, "goods": plan})
 	if r.accepted:
@@ -3810,23 +4099,39 @@ func _lasts_text(store: String, total: int) -> String:
 
 ## "Fill from storehouse" (game-flow 3.1): the goods already out first, then the most plentiful in the storehouse, up
 ## to the room; each as many as fit.
+## D601 (the owner: "Fill shelf fills everything: every place on the shelf, the most of each it can, the specials
+## first"): every good this place sells that there is some of (on the shelf or in the storehouse), the ones on special
+## first (the bigger special first), then those already on the shelf (in their order), then the rest by how many there
+## are; as many as the shelf has places, each at the most a place holds (or all there is).
 func _restock_all(slot: BuildingSlot) -> void:
 	var store := String(slot.id)
 	var space: Vector2i = MarketRules.room(game, store, slot.level)
 	var shelf: Dictionary = game.stock.get(store, {})
 	var plan: Array = _plan_of(store)
-	var extra: Array[ItemData] = []
-	for item: ItemData in _sorted_items(-1):
-		if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0:
-			extra.append(item)
-	extra.sort_custom(func(a: ItemData, b: ItemData) -> bool: return game.count(a.id) > game.count(b.id))
-	for item: ItemData in extra:
-		if plan.size() >= space.x:
-			break
-		plan.append([String(item.id), 0])
+	var was: Array[String] = []
 	for g: Array in plan:
-		g[1] = mini(space.y, int(shelf.get(String(g[0]), 0)) + game.count(StringName(String(g[0]))))
-	await _set_plan(slot, plan)
+		was.append(String(g[0]))
+	var have := func(id: String) -> int: return int(shelf.get(id, 0)) + game.count(StringName(id))
+	var goods: Array[ItemData] = []
+	for item: ItemData in _sorted_items(-1):
+		if String(item.store) == game.family_of(store) and int(have.call(String(item.id))) > 0:
+			goods.append(item)
+	goods.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		var sa: int = MarketRules.special(game, String(a.id))
+		var sb: int = MarketRules.special(game, String(b.id))
+		if sa != sb:
+			return sa > sb
+		var wa: int = was.find(String(a.id))
+		var wb: int = was.find(String(b.id))
+		if (wa >= 0) != (wb >= 0):
+			return wa >= 0
+		if wa >= 0:
+			return wa < wb
+		return int(have.call(String(a.id))) > int(have.call(String(b.id))))
+	var out: Array = []
+	for item: ItemData in goods.slice(0, space.x):
+		out.append([String(item.id), mini(space.y, int(have.call(String(item.id))))])
+	await _set_plan(slot, out)
 
 
 # --- the town: lots, homes, residents ---------------------------------------------------------------------------------
@@ -3981,7 +4286,7 @@ func _welcome_at(m: MarketBase, uid: String, came: Array[CustomerProfile]) -> vo
 	var along: Vector3 = forward.cross(Vector3.UP).normalized()
 	var depth: float = float(d.size.y) * MarketGrid.CELL
 	var mid: Vector3 = door + forward * (depth * 0.5 + 1.3)
-	var cam: Camera3D = m.get_viewport().get_camera_3d()
+	var cam: Camera3D = m.get_viewport().get_camera_3d() if m.is_inside_tree() else null  # (D636)
 	var people: Array[MarketCharacter] = []
 	for i: int in came.size():
 		var data: CastCharacterData = came[i].character
@@ -4130,9 +4435,15 @@ func _sell_while_away() -> void:
 	var here: PlaceBase = place()
 	var night: bool = here.is_night() if here != null and here.lighting != null else false
 	var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)
+	# (D614, the owner: the Sales tab full of "A visitor" with a blank face: sales while the player is away were nobody's;
+	# now one of the town's customers who could come at this hour buys, as one walking in would)
+	var buyer: CustomerProfile = market.visitors.pick_profile(night) if market.visitors != null else null
+	var who: String = String(buyer.id) if buyer != null else ""
+	var tier: int = int(buyer.tier.tier) if buyer != null and buyer.tier != null else 0
+	var spend: float = buyer.tier.spend_multiplier if buyer != null and buyer.tier != null else 1.0
 	for k: Variant in picks.slice(0, take):
 		var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": store, "item": String(k), "night": night,
-			"spend": 1.0, "who": "", "tier": 0}))
+			"spend": spend, "who": who, "tier": tier}))
 		if one.accepted:
 			game.tally_in("sold_at", store)
 
@@ -4142,7 +4453,6 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
 	var r: BackendResult
 	if slot.in_menu:  # (served at the counter, D102: they pick one or two goods from the shelf, if the price suits them)
-		var shelf: Dictionary = game.stock.get(String(slot.id), {})
 		var picks: Array = _menu_of(String(slot.id)).filter(func(k: Variant) -> bool:
 			return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
 		if picks.is_empty():
@@ -4249,14 +4559,14 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 		hud.toast(tr("%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning.") % name_text)
 	if int(r.data.tip) > 0:
 		_kokorozuke_tip(p, c, profile, int(r.data.tip))
-	_rare_found(r.data.get("rare", {}), name_text)
+	_rare_found(r.data.get("rare", {}), name_text, String(profile.id))
 	var gift := String(r.data.gift)
 	if gift.is_empty():
 		return
 	_sound(&"chime")
 	c.play_action(&"wave")
-	if gift == "kokorozuke":
-		notify("tip", Money.t(tr("%s leaves you a gift: %d心付")) % [name_text, int(r.data.count)])
+	if gift == "kokorozuke":  # (D589: no notification, a pop over them)
+		p.float_pop(c.position + Vector3(0, 2.4, 0), "kokorozuke", "+%d" % int(r.data.count), Color(1.0, 0.85, 0.4))
 	elif gift.begins_with("seeds:"):
 		var crop: ItemData = game.items.get(StringName(gift.trim_prefix("seeds:"))) as ItemData
 		hud.toast(tr("%s leaves you a gift: %d %s seeds.") % [name_text, int(r.data.count), tr(crop.display_name) if crop != null else ""])
@@ -4543,12 +4853,12 @@ func _build_shot(name: String) -> void:
 					await get_tree().create_timer(1.2).timeout
 					print("SHOT plate on screen at ", get_viewport().get_camera_3d().unproject_position(plate.global_position))
 					print("SHOT plate parent scale ", plate.global_transform.basis.get_scale())
-					var f: Font = plate.label.font
-					var fit: Array = RarityPlate.fit_text(plate.label.text, f)
+					var pf: Font = plate.label.font
+					var fit: Array = RarityPlate.fit_text(plate.label.text, pf)
 					print("SHOT measure: fit %.1fpx aabb %.1fpx string %.1fpx back %.1fpx; font %s base %s fallbacks %d" % [(fit[2] as Vector2).x,
-						plate.label.get_aabb().size.x / RarityPlate.PIXEL_SIZE, f.get_string_size(plate.label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, plate.label.font_size).x,
-						(plate.back.mesh as QuadMesh).size.x / RarityPlate.PIXEL_SIZE, f, (f as FontVariation).base_font.resource_path if f is FontVariation and (f as FontVariation).base_font != null else "-",
-						(f as FontVariation).fallbacks.size() if f is FontVariation else -1])
+						plate.label.get_aabb().size.x / RarityPlate.PIXEL_SIZE, pf.get_string_size(plate.label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, plate.label.font_size).x,
+						(plate.back.mesh as QuadMesh).size.x / RarityPlate.PIXEL_SIZE, pf, (pf as FontVariation).base_font.resource_path if pf is FontVariation and (pf as FontVariation).base_font != null else "-",
+						(pf as FontVariation).fallbacks.size() if pf is FontVariation else -1])
 		mg.camera.target_zoom = 0.15
 		return
 	if name == "b5_stall_front":  # (the owner, 12 Dec: "what is this in front of every stall?")
@@ -4874,7 +5184,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	_tuck_badge(sprite)
 	var p: PlaceBase = place()
 	var far: float = 0.0
-	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if cam != null and not keep_far:
 		far = smoothstep(LABEL_NEAR, LABEL_FAR, cam.global_position.distance_to(node.global_position))
 	sprite.modulate.a = 1.0 - far
@@ -5185,7 +5495,7 @@ func open_offer(p: PlaceBase, who: String) -> void:
 			var have: int = game.count(StringName(id))
 			var need: int = int(offer.items[id])
 			goods.append([String(id), "%d/%d" % [have, need], UiStyle.GOOD if have >= need else UiStyle.MUTED])
-		b.amounts(goods)
+		b.amounts(goods, 44.0)
 		var reward: Array = [["coin", "+%d" % int(offer.coins)], ["star", "+%d" % int(offer.xp)], ["heart", "+1"]]
 		if int(offer.fox) > 0:
 			reward.insert(1, ["kokorozuke", "+%d" % int(offer.fox)])
@@ -5326,7 +5636,7 @@ func _deliver(id: String) -> void:
 		text += Money.t("  +%d心付") % int(r.data.fox)
 	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
 	_heart_gift_told(who, r.data.get("heart_gift", {}))
-	_rare_found(r.data.get("rare", {}), _who_name(who))
+	_rare_found(r.data.get("rare", {}), _who_name(who), who)
 	_check_new_chapter(who)
 	hold_overlays(1.4)
 	var c := _character(who)
@@ -5423,9 +5733,16 @@ func _end_days() -> void:
 		var earned: String = Money.t("%d銭") % DayRecord.income(last)
 		if int(last.get("fox_in", 0)) > 0:  # (D239: the night's spirits pay in kitsunebi, counted too)
 			earned += " + " + Money.t("%d心付") % int(last.fox_in)
-		hud.toast(tr("Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report.") % [int(last.day) + 1,
-			earned, DayRecord.total(last.get("sold", {})), Money.t("%d銭") % wages])
+		# (D589, the owner: "make it a modal shown to the player": a card, See the report on it)
+		var card := DayOverCard.new()
+		card.day = int(last.day) + 1
+		card.earned = earned
+		card.sold = DayRecord.total(last.get("sold", {}))
+		card.wages = Money.t("%d銭") % wages
+		var report: Dictionary = last
+		card.report_pressed.connect(func() -> void: Later.after(self, 0.3).connect(func() -> void: _show_report(report)))
 		_sound(&"chime")
+		_show_overlay(card, card.closed)
 
 
 ## The last finished day's record (the market sign opens its report).
@@ -5906,11 +6223,8 @@ func _plant_ring(p: PlaceBase, point: Vector3) -> void:
 	_ring.visible = point != Vector3.INF and held.begins_with("sapling:")
 	if not _ring.visible:
 		return
-	var ok: bool = free_ground(p, point) == &"" and free_tree_at(point).is_empty()
-	for key: String in game.orchard:
-		if ok and key.begins_with("tree:"):
-			var at: Vector3 = MarketRules.free_tree_position(key)
-			ok = Vector2(at.x - point.x, at.z - point.z).length() >= MarketRules.FREE_TREE_SPACING
+	# (D630: a tree goes anywhere on the farm's own land, like any object)
+	var ok: bool = FarmLandRules.on_farm_land(game, Vector2(point.x, point.z)) and not game.orchard.has(MarketRules.free_tree_key(point))
 	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if ok else Footprint.BAD
 	_ring.global_position = point + Vector3(0, 0.05, 0)
 
@@ -5935,14 +6249,14 @@ func _show_held() -> void:
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ring.name = "Ring"
 		_held_badge.add_child(ring)
-		var pic := TextureRect.new()
-		pic.name = "Pic"
-		pic.position = Vector2(6, 6)
-		pic.size = Vector2(32, 32)
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_held_badge.add_child(pic)
+		var badge_pic := TextureRect.new()
+		badge_pic.name = "Pic"
+		badge_pic.position = Vector2(6, 6)
+		badge_pic.size = Vector2(32, 32)
+		badge_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		badge_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		badge_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_held_badge.add_child(badge_pic)
 		var words: Label = UiStyle.label(tr("Right-click to put it away"), 8, UiPanel.TEXT)
 		words.position = Vector2(50, 14)
 		words.add_theme_constant_override(&"outline_size", 4)
@@ -5995,7 +6309,8 @@ const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoa
 ## Polish-03 #13–14 (the owner: "Tama's store: seeds, trees, tools, farming items, decorations, factories, animal pens;
 ## a Staff button to hire staff"): factories and pens are bought here and placed with build mode (Place…).
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["sickle", "Tools"], ["fertilizer", "Farming items"],
-	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"]]  # (D505: no Staff: the Staff button)
+	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"],  # (D505: no Staff: the Staff button)
+	["ayu", "Waters"]]  # (D617, the owner: "Open the river: not working": the waters were reached only by a closed water's spot)
 const _WORDS_STORE_3: Array = ["Tools", "Factories", "Animal pens", "Staff"]  # i18n
 const BUILD_TABS: Array = [["star", "Workshops"], ["egg", "Animals"], ["ayu", "Waters"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -6012,7 +6327,8 @@ func open_farm_store(tab: int = -1) -> void:
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
 	w.info_for = open_info  # (polish-01 item 38: every item's details)
-	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals,
+		_store_waters]
 	_store_tab = clampi(_store_tab, 0, STORE_TABS.size() - 1)
 	w.tab = _store_tab
 	for i: int in STORE_TABS.size():
@@ -6454,11 +6770,16 @@ func _gather(p: PlaceBase, index: int) -> void:
 		_sound(&"chime")
 	_sound(&"pop")
 	if p.place_id in [&"forest", &"mountain"]:  # (D471: what the forest and the mountain give, in a find card)
-		notify("find", "%s ×%d" % [Icons.name_of(material), int(r.data.count)], null, tr("%d things found"), material)
+		notify("find", "%s ×%d" % [Icons.name_of(material), int(r.data.count)], null, "", material)  # (D598)
 	_shake(p.piece_nodes[index])  # (the spot rustles as it gives: after the rule said yes)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
 	p.float_pop(at, material, "+%d" % int(r.data.count))
 	_fly_from(p, at, material, "storehouse", int(r.data.count))
+	var extra: String = String(r.data.get("extra", ""))
+	if not extra.is_empty():  # (D599: an iron ore or clay with the stones)
+		notify("find", "%s ×1" % Icons.name_of(extra), null, "", extra)
+		p.float_pop(at + Vector3(0.5, 0.4, 0), extra, "+1")
+		_fly_from(p, at, extra, "storehouse", 1)
 
 
 # --- D511 (the owner: "hovering shows the tool for that object; a click shows the tool working on it, then it goes
@@ -6915,7 +7236,7 @@ func free_ground(p: PlaceBase, point: Vector3) -> StringName:
 
 func _plant_free(p: PlaceBase, point: Vector3) -> void:
 	var tree: String = held.trim_prefix("sapling:")
-	var why: StringName = free_ground(p, point)
+	var why: StringName = &"" if FarmLandRules.on_farm_land(game, Vector2(point.x, point.z)) else &"outside_land"  # (D630)
 	if why != &"":
 		hud.toast(_reason(why))
 		return
@@ -6943,7 +7264,8 @@ func open_free_tree(p: PlaceBase, key: String) -> void:
 			var icon: String = "care_" + care.replace("clear_shoots", "shoots")
 			b.header(icon, tr("It needs care before it bears again: no fruit until then."))
 			b.new_row()
-			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, care))), func() -> void: _care(p, key, holder))
+			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, care))) + "  ·  " + Money.t("%d銭") % MarketRules.CARE_COINS,
+				func() -> void: _care(p, key, holder), game.coins >= MarketRules.CARE_COINS)  # (D631: a few coins)
 			return
 		var g: float = MarketRules.fruit_progress(game, key)
 		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
@@ -6958,6 +7280,10 @@ func _care(p: PlaceBase, key: String, holder: Node3D) -> void:
 	var r: BackendResult = await ask(&"care_plant", {"plot": key})
 	if not r.accepted:
 		return
+	if String(r.data.get("care", "")).is_empty():  # (D631: already done, by a keeper: nothing more to do)
+		_show_orchard(p)
+		hud.bubble.close()
+		return
 	_sound(&"chime")
 	p.float_pop(holder.position + Vector3(0, 2.2, 0), "care_" + String(r.data.care).replace("clear_shoots", "shoots"), "")
 	_shake(holder.get_node_or_null("Tree") as Node3D)
@@ -6970,7 +7296,7 @@ func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
 	if not r.accepted:
 		return
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"pop")
+	_sound(&"harvest")  # (D621: a picking is a harvest)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
 	if not String(r.data.get("also", "")).is_empty():  # (D583: the bamboo grove's bamboo too)
@@ -7057,7 +7383,7 @@ func _pick(p: PlaceBase, index: int) -> void:
 	if not r.accepted:
 		return
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"pop")
+	_sound(&"harvest")  # (D621: a picking is a harvest)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 2.2, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
@@ -7077,6 +7403,7 @@ func _show_orchard(p: PlaceBase) -> void:
 			continue
 		var node: Node3D = p.piece_nodes[i]
 		if piece.kind == PlacePiece.Kind.GATHER:
+			@warning_ignore("confusable_local_declaration")
 			var key: String = gather_key(i, p.place_id)
 			var grown: bool = MarketRules.gather_left(game, key) <= 0
 			var group: String = MarketRules.group_of(piece)
@@ -7498,7 +7825,6 @@ func _staff_ask(action: StringName, payload: Dictionary, who: String) -> Backend
 	payload["by"] = who
 	var r: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
 	if r.accepted and r.data.has("levelled"):
-		var d: StaffData = game.staff_type(String(r.data.levelled))
 		_sound(&"chime")
 		hud.toast(tr("%s learned a lot: level %d!") % [game.staff_name(String(r.data.levelled)),
 			int(game.staff[String(r.data.levelled)].level)])
@@ -7675,6 +8001,27 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r3.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r3.data.count))
 						return
+			# D651 (the owner: "a farm helper hired for fishing just stands there, I don't see any fishing"): the farm
+			# has no fishing spots but ponds; the parts of its water the player owns are, fished from their shore
+			for part: String in _owned_farm_parts():
+				var water: String = String(MarketRules.farm_water_plots(farm.terrain)[part].water)
+				var key: String = "fishing:" + part
+				if not game.waters_open.has(water) or MarketRules.helper_fish_left(game, who) > 0:
+					continue  # (D659: each helper's own catch time, shorter with their level, not the spot's rest)
+				var shore: Vector3 = _part_shore(farm, part)
+				if shore == Vector3.INF or not _claim_spot(who, shore):
+					continue
+				var c2: Vector2 = MarketRules.farm_water_plots(farm.terrain)[part].centre
+				var into: Vector3 = Vector3(c2.x, LookDev.WATER_LEVEL, c2.y)
+				await _go_work(who, farm, shore, into)
+				var rod: Node3D = _cast_rod(farm, who, into, shore)
+				await get_tree().create_timer(3.5).timeout  # (the float on the water a while: the fishing seen)
+				if rod != null and is_instance_valid(rod):
+					rod.queue_free()
+				var r4: BackendResult = await _staff_ask(&"fish", {"spot": key, "water": water}, who)
+				if r4.accepted:
+					_staff_float(farm, shore + Vector3(0, 1.8, 0), "+%d" % int(r4.data.count))
+					return
 		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
 			var forest := places.places.get(&"forest") as PlaceBase if places != null else null
 			var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
@@ -8183,19 +8530,11 @@ static func staff_portrait(id: String) -> String:
 
 
 func _staff_tab(w: CatalogWindow, role: int) -> void:
-	var seg := HBoxContainer.new()  # (D530: By day | By night, kept over the list)
-	seg.add_theme_constant_override(&"separation", 8)
+	# (D530: By day | By night, kept over the list; D638, the owner: "it should show which one is chosen": the chosen
+	# one lit, as Hired's filters)
+	var seg: HBoxContainer = _seg([["day", tr("By day")], ["moon", tr("By night")]], 1 if _staff_night else 0,
+		func(i: int) -> void: _staff_night = i == 1)
 	seg.set_meta(&"state", _staff_night)
-	for night: bool in [false, true]:
-		var label: String = tr("By night") if night else tr("By day")
-		var b: Button = UiStyle.button(label, 11) if night == _staff_night else UiStyle.night_button(label, 11)
-		b.icon = Icons.best("moon" if night else "day")
-		b.add_theme_constant_override(&"icon_max_width", 18)
-		var nt: bool = night
-		b.pressed.connect(func() -> void:
-			_staff_night = nt
-			_refresh_window())
-		seg.add_child(b)
 	w.header(seg)
 	var list: Array[StaffData] = []
 	for d: StaffData in game.staff_types.values():
@@ -8233,11 +8572,15 @@ func _hired_of(role: int) -> Array:
 func _staff_hired(w: CatalogWindow) -> void:
 	# D584 (the owner: "in Hired, tabs on top for farm and market, each with day, night and all"): the farm's helpers
 	# or the market's sellers, then everyone, by day or by night
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override(&"separation", 18)
+	var bar := VBoxContainer.new()  # (D587, the owner: "these three under Farm and Market, not beside them")
+	bar.add_theme_constant_override(&"separation", 6)
+	# (D596, the owner: "clicking Market, the chosen button doesn't change"): the window keeps a header whose state is
+	# unchanged; the choice is its state, so a new choice builds it again
+	bar.set_meta(&"state", "%d/%d" % [_hired_side, _hired_shift])
 	bar.add_child(_seg([["farm", tr("Farm")], ["shop", tr("Market")]], _hired_side, func(i: int) -> void: _hired_side = i))
-	bar.add_child(_seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
-		func(i: int) -> void: _hired_shift = i))
+	var shifts: HBoxContainer = _seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
+		func(i: int) -> void: _hired_shift = i, 10)
+	bar.add_child(shifts)
 	w.header(bar)
 	var role: int = StaffData.Role.HELPER if _hired_side == 0 else StaffData.Role.SELLER
 	var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
@@ -8255,12 +8598,14 @@ var _hired_shift: int = 0  # (D584: 0 all, 1 by day, 2 by night)
 
 
 ## D584: a row of buttons, the chosen one lit; `chose(i)` then the window refreshed.
-func _seg(items: Array, chosen: int, chose: Callable) -> HBoxContainer:
+func _seg(items: Array, chosen: int, chose: Callable, font: int = 11) -> HBoxContainer:
 	var seg := HBoxContainer.new()
 	seg.add_theme_constant_override(&"separation", 6)
 	for i: int in items.size():
 		var label: String = String(items[i][1])
-		var b: Button = UiStyle.button(label, 11) if i == chosen else UiStyle.night_button(label, 11)
+		var b: Button = UiStyle.button(label, font) if i == chosen else UiStyle.night_button(label, font)
+		if i == chosen:  # (D587: the chosen one lit, as a primary button)
+			UiStyle.kind(b, &"primary")
 		b.icon = Icons.best(String(items[i][0]))
 		b.add_theme_constant_override(&"icon_max_width", 18)
 		var k: int = i
@@ -8305,7 +8650,7 @@ func _staff_row(who: String) -> Control:
 	row.add_child(col)
 	if d.fixed_job.is_empty():
 		var jobs: Array[String] = _jobs_for(d)  # (D559: the game's own picker of cards, not a system dropdown)
-		var pick: Button = CardPicker.button(_job_cards(jobs), jobs.find(String(s.job)),
+		var pick: Button = CardPicker.button(_job_cards(jobs, d.favourite), jobs.find(String(s.job)),
 			func(i: int) -> void: _assign(who, jobs[i]), tr("Job") + "  ·  " + game.staff_name(who), 170.0)
 		row.add_child(pick)
 	else:
@@ -8342,6 +8687,33 @@ const WORK_VERBS: Dictionary = {"harvest": "Harvested", "plant": "Planted", "til
 const _WORDS_VERBS: Array = ["Harvested", "Planted", "Tilled", "Started making", "Collected", "Picked", "Caught", "Gathered",  # i18n
 	"Fed the animals", "Collected from the animals", "Restocked", "Sold", "Delivered an order", "Bought seeds",  # i18n
 	"Cared for", "Took an order", "Brought a neighbour's request", "Filled a board order", "Rushed", "Did some work"]  # i18n
+
+
+const WORK_ICONS: Dictionary = {"harvest": "sickle", "plant": "seed_bag", "till": "hoe", "craft": "build", "collect": "storehouse",
+	"pick_fruit": "sapling", "fish": "fish_trap", "gather": "pickaxe", "feed_animal": "egg", "collect_animal": "egg", "stock": "shop",
+	"sell": "coin", "deliver_order": "orders", "buy_seeds": "seed_bag", "care_plant": "care_water", "take_order": "orders",
+	"give_request": "heart", "fill_order": "orders", "rush": "rush"}
+
+
+## D657: any thing's picture and name: a good, a farm item (feed, fertilizer, a tool) or a decoration ("decor:<key>").
+func _thing_icon(id: String) -> String:
+	if id.begins_with("decor:"):
+		return "catalog_" + String(_entry_for_key(id.trim_prefix("decor:")).get("id", ""))
+	var tool: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	return tool.icon if tool != null else id
+
+
+func _thing_name(id: String) -> String:
+	if id.begins_with("decor:"):
+		return tr(String(_entry_for_key(id.trim_prefix("decor:")).get("name", "Decoration")))
+	var tool: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	if tool != null:
+		return tr(tool.display_name)
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item != null:
+		return tr(item.display_name)
+	var recipe: RecipeData = game.recipes.get(StringName(id)) as RecipeData  # (a recipe's id logged: what it makes)
+	return output_name(recipe) if recipe != null else Icons.name_of(id)
 
 
 ## D505 (the owner: "give_request ×14" in the order keeper's details: "make sure this never happens anywhere"): the
@@ -8448,7 +8820,10 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		amount.max_value = MarketRules.KEEPER_RUSH_CAP_MAX
 		amount.step = 10
 		amount.value = cap
-		amount.editable = on
+		# (D660, the owner: "can't type in this input, it doesn't focus": it was locked while rushing was off; the
+		# limit may be set any time, rushing on or off)
+		amount.editable = true
+		amount.get_line_edit().focus_mode = Control.FOCUS_ALL
 		amount.select_all_on_focus = true
 		amount.custom_minimum_size = Vector2(110, 30)
 		amount.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -8477,7 +8852,7 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	actions.add_theme_constant_override(&"separation", 10)
 	if d.fixed_job.is_empty():
 		var jobs: Array[String] = _jobs_for(d)  # (D559)
-		var pick: Button = CardPicker.button(_job_cards(jobs), jobs.find(String(s.get("job", ""))),
+		var pick: Button = CardPicker.button(_job_cards(jobs, d.favourite), jobs.find(String(s.get("job", ""))),
 			func(i: int) -> void:
 				await _assign(who, jobs[i])
 				_refresh_name_plates()
@@ -8532,14 +8907,20 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 10)
 		var pic := TextureRect.new()
-		pic.texture = Icons.best(item if not item.is_empty() else "goals")
+		# (D657, the owner: "Collected ×2", "Started making ×2" with no picture or name: a decoration, a farm item or
+		# a good the log couldn't name; now each its own, and the job's own picture when there is no thing)
+		var icon_id: String = _thing_icon(item) if not item.is_empty() else ""
+		pic.texture = Icons.best(icon_id) if not icon_id.is_empty() and Icons.best(icon_id) != null \
+			else Icons.best(String(WORK_ICONS.get(action, "goals")))
+		if Icons.is_line(icon_id if not icon_id.is_empty() and Icons.best(icon_id) != null else String(WORK_ICONS.get(action, "goals"))):
+			pic.material = Icons.glow_material(&"default")
 		pic.custom_minimum_size = Vector2(36, 36)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(pic)
 		var what: String = tr(work_words(action))
 		if not item.is_empty():
-			what += "  " + Icons.name_of(item)
+			what += "  " + _thing_name(item)
 		row.add_child(_plain("%s  ×%d" % [what, int(sums[key])], 11))
 		w.row(row)
 
@@ -8589,77 +8970,28 @@ func _hire(d: StaffData, job: String = "") -> void:
 
 ## D524: the jobs a new hire can do, one button each (the places still without a seller first), and Later.
 func _pick_job(who: String, d: StaffData) -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 45
-	ModalGate.join(layer)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.02, 0.06, 0.55)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(shade)
-	var card: UiPanel = UiPanel.make(&"sheet", Vector4(22, 14, 22, 18))
-	card.anchor_left = 0.5
-	card.anchor_right = 0.5
-	card.anchor_top = 0.5
-	card.anchor_bottom = 0.5
-	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	card.grow_vertical = Control.GROW_DIRECTION_BOTH
-	card.custom_minimum_size = Vector2(420, 0)
-	layer.add_child(card)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override(&"separation", 8)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override(&"separation", 10)
-	col.add_child(head)
-	var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(who)))
-	head.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0, Color("ffd27a")))
-	var t: Label = UiStyle.title(tr("%s joins! Their job:") % game.staff_name(who), 15)
-	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	head.add_child(t)
+	# D607 (the owner: "improve the second like the first"): the same cards as the job field: each job's picture, name
+	# (a star on their favourite) and what they will do; the places with nobody yet first; ✕ for later
 	var jobs: Array[String] = _jobs_for(d).filter(func(j: String) -> bool: return not j.is_empty())
 	jobs.sort_custom(func(a: String, b: String) -> bool:  # (the places with nobody yet first)
 		var ea: bool = a.begins_with("store:") and game.sellers_at(a.trim_prefix("store:"), true).is_empty()
 		var eb: bool = b.begins_with("store:") and game.sellers_at(b.trim_prefix("store:"), true).is_empty()
 		return ea and not eb)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(380, mini(jobs.size(), 7) * 40)
-	col.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override(&"separation", 4)
-	scroll.add_child(list)
-	for job: String in jobs:
-		var label: String = _job_name(job)
-		if job.begins_with("store:") and game.sellers_at(job.trim_prefix("store:"), true).is_empty():
-			label += "  ·  " + tr("no seller yet")
-		var b: Button = UiStyle.night_button(label, 11)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 34)
-		if job == d.favourite:
-			b.icon = Icons.best("star")
-			b.add_theme_constant_override(&"icon_max_width", 18)
-		var jb: String = job
-		b.pressed.connect(func() -> void:
-			layer.queue_free()
-			var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": jb})
-			if a.accepted:
-				_sound(&"knock")
-				hud.toast(tr("%s starts work: %s.") % [game.staff_name(who), _job_name(jb)])
-			else:
-				_show_drop(a)
-			_refresh_window())
-		list.add_child(b)
-	var later: Button = UiStyle.button(tr("Later"), 11)
-	later.pressed.connect(func() -> void:
-		layer.queue_free()
-		_refresh_window())
-	col.add_child(later)
-	add_child(layer)
-	UiMotion.pop_in(card, 0.92)
+	var picker := CardPicker.new()
+	picker.title_text = tr("%s joins! Their job:") % game.staff_name(who)
+	picker.face = CustomerBook.portrait(StringName(GameState.staff_base(who)))
+	picker.options = _job_cards(jobs, d.favourite)
+	picker.current = -1
+	picker.on_pick = func(i: int) -> void:
+		var jb: String = jobs[i]
+		var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": jb})
+		if a.accepted:
+			_sound(&"knock")
+			hud.toast(tr("%s starts work: %s.") % [game.staff_name(who), _job_name(jb)])
+		else:
+			_show_drop(a)
+		_refresh_window()
+	get_tree().root.add_child(picker)
 
 
 func _assign(who: String, job: String) -> void:
@@ -8950,8 +9282,6 @@ func open_sets() -> void:
 
 func _sets_tab(w: CatalogWindow) -> void:
 	var counts: Dictionary = Attraction.piece_counts(game)
-	var market := places.places.get(&"market") as MarketBase
-	var profiles: Array[CustomerProfile] = market.visitors.profiles if market != null and market.visitors != null else []
 	for s: DecorSetData in Attraction.all_sets():
 		var row := VBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 4)
@@ -8989,9 +9319,14 @@ static func fishing_key(index: int) -> String:
 
 ## Which water a fishing spot is on: the stream is the river; the lower shore the lake (west) and the cove (east).
 static func water_of(piece: PlacePiece) -> String:
-	if piece.position.z < 30.0:
+	return farm_water_at(piece.position.x, piece.position.z)
+
+
+## The farm's water at a point (D619): the stream is the river; below it the lake (west) and the sea cove (east).
+static func farm_water_at(x: float, z: float) -> String:
+	if z < 30.0:
 		return "river"
-	return "lake" if piece.position.x < 0.0 else "sea"
+	return "lake" if x < 0.0 else "sea"
 
 
 func _catch_icon(water: String) -> String:
@@ -9026,36 +9361,322 @@ func _fishing(p: PlaceBase, index: int) -> void:
 	if left > 0:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
 		return
-	var game_ui := FishingCatch.new()  # (the timing catch: D100)
-	add_child(game_ui)
-	var quality: String = await game_ui.finished
-	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water, "timing": quality})
+	var spot_at: Vector3 = p.piece_nodes[index].position  # (D665: the line cast from its edge into its middle)
+	await _play_cast(p, key, water, spot_at + Vector3(0, 0, 2.2), spot_at, false)
+
+
+## D665 (the owner: "fishing like Hibi Town: fish shadows, a collection; for the player it is the fun part, with a
+## celebration for a rare catch or better"): the rules choose what will bite (cast_line, its shadow's size); the line
+## plays out in the world (FishingCast: the shadow, its nibbles and tugs, the bite); a strike in time lands it and its
+## card shows (FishCatchCard: rays and sparkles for rare and better, "New!" the first time); too early or too late it
+## gets away.
+var _casting: bool = false
+
+
+func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into: Vector3, rod: bool) -> void:
+	if _casting:
+		return
+	var c: BackendResult = await ask(&"cast_line", {"spot": spot, "water": water, "rod": rod})
+	if not c.accepted:
+		return
+	_casting = true
+	_sound(&"pop")
+	var cast := FishingCast.new()
+	cast.stand = Vector3(stand.x, p.terrain.height(stand.x, stand.z) if p.terrain != null else stand.y, stand.z)
+	cast.into = into
+	cast.shadow_size = String(c.data.shadow)
+	p.add_child(cast)
+	var result: String = await cast.finished
+	_casting = false
+	if result == "cancel":
+		return
+	if result in ["early", "late"]:
+		await Backend.submit(BackendRequest.new(&"fish", {"spot": spot, "water": water, "timing": "miss", "rod": rod}))  # (it got away)
+		hud.toast(tr("Too early: it swam off.") if result == "early" else tr("Too late: it got away."))
+		return
+	var r: BackendResult = await ask(&"fish", {"spot": spot, "water": water, "timing": result, "rod": rod})
 	if not r.accepted:
 		return
-	if quality == "perfect":  # (D247: no floating words; the stars say it)
-		p.float_pop(p.piece_nodes[index].position + Vector3(0, 2.0, 0), "star", "★★★", Color("ffe08a"))
-	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-	_sound(&"pop")
-	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
+	var item: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData
+	if item == null:
+		return
+	var rare: bool = CatchRoll.is_rare(item)
+	_sound(&"fanfare" if rare else &"harvest")
+	var at: Vector3 = into + Vector3(0, 1.2, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
-	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	var card := FishCatchCard.new()
+	card.item = item
+	card.count = int(r.data.count)
+	card.first = bool(r.data.get("new", false))
+	card.picture = Icons.best(String(item.id)) if Icons.get_icon(String(item.id)) != null else Icons.best("fish_trap")
+	await _show_overlay(card, card.closed)
+	_fly_from(p, at, String(item.id), "storehouse", mini(4, int(r.data.count)))
+
+
+## D651: the farm's water parts the player owns.
+func _owned_farm_parts() -> Array[String]:
+	var out: Array[String] = []
+	for part: Variant in game.water_plots:
+		if String(part).begins_with("farm_"):
+			out.append(String(part))
+	return out
+
+
+## D651: where to fish a part from: the dry ground nearest its middle (found once).
+var _shores: Dictionary = {}
+
+
+## D656: a place's water parts (the farm's or the market's).
+static func parts_of(p: PlaceBase) -> Dictionary:
+	return MarketRules.water_plots(p.terrain) if p is MarketBase else MarketRules.farm_water_plots(p.terrain)
+
+
+func _part_shore(farm: PlaceBase, part: String) -> Vector3:
+	if _shores.has(part):
+		return _shores[part]
+	var info: Dictionary = parts_of(farm).get(part, {})
+	var best := Vector3.INF
+	if info.is_empty() or farm.terrain == null:
+		return best
+	var c: Vector2 = info.centre
+	var best_d: float = INF
+	var r: Rect2 = (info.rect as Rect2).grow(10.0)
+	var x: float = r.position.x
+	while x < r.end.x:
+		var z: float = r.position.y
+		while z < r.end.y:
+			var h: float = farm.terrain.height(x, z)
+			if h > LookDev.WATER_LEVEL + 0.08 and h < LookDev.WATER_LEVEL + 1.2:
+				var d: float = Vector2(x, z).distance_to(c)
+				if d < best_d:
+					best_d = d
+					best = Vector3(x, h, z)
+			z += 1.0
+		x += 1.0
+	_shores[part] = best
+	return best
+
+
+## D651: a fishing rod in someone's hands, its line out to a float on the water at `into` (a few metres out).
+## `who`: a helper's id, or "player" (Hana when walking, else the shore itself).
+func _cast_rod(farm: PlaceBase, who: String, into: Vector3, shore: Vector3 = Vector3.INF) -> Node3D:
+	var fb := farm as FarmBase
+	var c: Node3D = fb.life.helpers.get(who) as Node3D if fb != null and fb.life != null and who != "player" else null
+	if who == "player" and walk != null and walk.active and walk.hero != null:
+		c = walk.hero
+	var stand: Vector3 = c.global_position if c != null else shore
+	if stand == Vector3.INF:
+		return null
+	var root := Node3D.new()
+	root.name = "FishingRod"
+	farm.add_child(root)
+	var hand: Vector3 = stand + Vector3(0, 0.75, 0)
+	var dir: Vector3 = Vector3(into.x - hand.x, 0, into.z - hand.z)
+	dir = dir.normalized() if dir.length() > 0.1 else Vector3.FORWARD
+	var tip: Vector3 = hand + dir * 1.6 + Vector3(0, 1.1, 0)
+	var bob: Vector3 = Vector3(hand.x, LookDev.WATER_LEVEL + 0.02, hand.z) + dir * 3.2
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.45, 0.30, 0.16)
+	_stick(root, hand, tip, 0.025, wood)
+	var line := StandardMaterial3D.new()
+	line.albedo_color = Color(0.92, 0.92, 0.88)
+	line.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_stick(root, tip, bob, 0.006, line)
+	var f := MeshInstance3D.new()
+	var ball := SphereMesh.new()
+	ball.radius = 0.07
+	ball.height = 0.14
+	f.mesh = ball
+	var red := StandardMaterial3D.new()
+	red.albedo_color = Color(0.85, 0.2, 0.15)
+	f.material_override = red
+	root.add_child(f)
+	f.global_position = bob
+	var t := f.create_tween().set_loops(4)  # (the float bobs: a bite)
+	t.tween_property(f, "position:y", bob.y - 0.06, 0.4)
+	t.tween_property(f, "position:y", bob.y, 0.4)
+	return root
+
+
+func _stick(root: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material) -> void:
+	var m := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius * 0.6
+	cyl.bottom_radius = radius
+	cyl.height = a.distance_to(b)
+	m.mesh = cyl
+	m.material_override = mat
+	root.add_child(m)
+	m.global_position = (a + b) * 0.5
+	var up: Vector3 = (b - a).normalized()
+	var side: Vector3 = up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.FORWARD).normalized()
+	m.global_basis = Basis(side, up, side.cross(up)).orthonormalized()
+
+
+## D651 (the owner: "the player can fish too, with a rod"): a click on a part of the farm's water the player owns:
+## with a rod, the timing catch, the line out from the shore; without one, where to buy one.
+func _fish_part(farm: PlaceBase, part: String) -> void:
+	var info: Dictionary = parts_of(farm).get(part, {})
+	if info.is_empty():
+		return
+	var water: String = String(info.water)
+	var key: String = "fishing:" + part
+	if MarketRules.tool_uses(game, "tool_rod") <= 0:
+		hud.toast(tr("You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."))
+		return
+	var left: int = MarketRules.fish_left(game, key, water)
+	if left > 0:
+		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
+		return
+	var c2: Vector2 = info.centre
+	var shore: Vector3 = _part_shore(farm, part)
+	var stand: Vector3 = walk.hero.global_position if walk != null and walk.active and walk.hero != null else shore
+	if stand == Vector3.INF:
+		return
+	# (D665: the float lands a few metres out from the shore, toward the part's middle)
+	var out: Vector3 = Vector3(c2.x - stand.x, 0, c2.y - stand.z)
+	var into: Vector3 = stand + (out.normalized() * minf(out.length(), 4.0) if out.length() > 0.1 else Vector3.FORWARD * 3.0)
+	await _play_cast(farm, key, water, stand, into, true)
 
 
 const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea": "The sea cove"}
 const _WORDS_WATERS: Array = ["The river", "The lake", "The sea cove", "Waters", "Fishing"]  # i18n
 
 
+## D641 (the owner: "continue for the farm"): the farm's water in parts, bought like its land: each part a card (its
+## water and number, its price or the level it opens at, yours or not); the part clicked in the world first.
+var _farm_water_pick: String = ""
+
+
 func _store_waters(w: CatalogWindow) -> void:
-	for water: String in MarketRules.WATER_ORDER:
-		var spec: Array = MarketRules.WATERS[water]
-		var open: bool = game.waters_open.has(water)
-		var before: int = MarketRules.WATER_ORDER.find(water) - 1
-		var ready: bool = before < 0 or game.waters_open.has(MarketRules.WATER_ORDER[before])
-		var sub: String = tr("Open") if open else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else Money.t("%d銭") % int(spec[1]))
-		var which := water
-		w.card(_catch_icon(water), tr(String(WATER_NAMES[water])), sub, not open and ready and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
-			func() -> void: _open_water(which), Color("8fd694") if open else Color("ffd27a"))
-	w.note(tr("Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."))
+	# D645 (the owner, the parts as cards: "show the parts like the land office, which part"): the farm's water on a
+	# map, each part painted and outlined (yours blue, for sale gold, later grey); pick one, buy it beside the map
+	var terrain: WorldTerrain = _farm_terrain()
+	var parts: Dictionary = MarketRules.farm_water_plots(terrain)
+	var ids: Array = parts.keys()
+	var by_x: Array = ids.duplicate()
+	by_x.sort_custom(func(a: Variant, b: Variant) -> bool: return (parts[a].rect as Rect2).position.x < (parts[b].rect as Rect2).position.x)
+	var numbers: Dictionary = {}
+	var count: Dictionary = {}
+	for id: Variant in by_x:  # (each water's parts numbered west to east)
+		var wn: String = String(parts[id].water)
+		count[wn] = int(count.get(wn, 0)) + 1
+		numbers[id] = count[wn]
+	if not parts.has(_farm_water_pick) or game.water_plots.has(_farm_water_pick):
+		_farm_water_pick = ""
+		by_x.sort_custom(func(a: Variant, b: Variant) -> bool:
+			return MarketRules.WATER_ORDER.find(String(parts[a].water)) < MarketRules.WATER_ORDER.find(String(parts[b].water)))
+		for id: Variant in by_x:
+			if not game.water_plots.has(String(id)):
+				_farm_water_pick = String(id)
+				break
+	var area: Rect2 = _farm_water_area(parts)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	var map := WaterMap.new()
+	map.game = game
+	map.terrain = terrain
+	map.parts = parts
+	map.part_at = func(x: float, z: float) -> String: return MarketRules.farm_water_plot_at(terrain, x, z)
+	map.map_area = area
+	map.photo = _farm_photo
+	map.photo_rect = area
+	map.selected = _farm_water_pick
+	var size: Vector2 = WaterMap.size_for_area(area, 300.0)
+	if size.x > 520.0:  # (a wide farm: as wide as fits, less tall)
+		size = WaterMap.size_for_area(area, 300.0 * 520.0 / size.x + 20.0)
+	map.custom_minimum_size = size
+	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_map_view(map, "farm_water", (parts[_farm_water_pick].rect as Rect2) if parts.has(_farm_water_pick) else Rect2())
+	map.picked.connect(func(chosen: String) -> void:
+		_farm_water_pick = chosen
+		w._refresh = 0.0)
+	row.add_child(map)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 8)
+	side.custom_minimum_size = Vector2(200, 0)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(side)
+	w.row(row)
+	_rod_row(w)
+	var owned_n: int = ids.filter(func(id: Variant) -> bool: return game.water_plots.has(String(id))).size()
+	side.add_child(_wrapped(tr("%d of %d parts of the water are yours.") % [owned_n, ids.size()], 9, Color(UiPanel.TEXT, 0.7)))
+	if _farm_water_pick.is_empty():
+		side.add_child(_wrapped(tr("All the waters are yours."), 12, UiPanel.TEXT))
+		return
+	var part: String = _farm_water_pick
+	var water: String = String(parts[part].water)
+	var spec: Array = MarketRules.WATERS[water]
+	side.add_child(_wrapped(tr("%s · part %d") % [tr(String(WATER_NAMES.get(water, water))), int(numbers[part])], 14, Color("ffd27a")))
+	var open_now: bool = game.level >= int(spec[0])
+	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 24.0, Color("ffd27a")))
+	if not open_now:
+		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[0]), 24.0, UiStyle.MUTED))
+	side.add_child(_wrapped(tr("Once yours, things may go on this part of the water; its first part also opens its fishing."), 9,
+		Color(UiPanel.TEXT, 0.7)))
+	var buy_b: Button = UiStyle.button(tr("Buy this part"), 11)
+	buy_b.disabled = not (open_now and game.coins >= int(spec[1]))
+	buy_b.pressed.connect(func() -> void: _buy_farm_water_part(part))
+	side.add_child(buy_b)
+
+
+## D655 (the owner: "buying the rod in Tama's store too"): under the waters' map, the fishing rod: uses left and Buy
+## (the same rod as the Tools tab and Iwao's).
+func _rod_row(w: CatalogWindow) -> void:
+	var rod: FarmItemData = game.farm_item_types.get(&"tool_rod") as FarmItemData
+	if rod == null:
+		return
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 10)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(rod.icon)
+	pic.custom_minimum_size = Vector2(30, 30)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if Icons.is_line(rod.icon):
+		pic.material = Icons.glow_material(&"default")
+	line.add_child(pic)
+	var left: int = MarketRules.tool_uses(game, "tool_rod")
+	var words: String = tr(rod.display_name) + "  ·  " + (tr("%d uses left") % left if left > 0 else tr("Fish from the shore of the farm's waters you own: click the water."))
+	var l: Label = _wrapped(words, 10, UiPanel.TEXT)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(l)
+	var buy_b: Button = UiStyle.button(Money.t(tr("Buy · %d銭")) % rod.price, 10)
+	buy_b.disabled = game.coins < rod.price or rod.unlock_level > game.level
+	buy_b.pressed.connect(func() -> void:
+		BuyPopup.ask(hud, {"icon": rod.icon, "title": tr(rod.display_name), "owned": int(game.farm_items.get("tool_rod", 0)),
+			"price": rod.price, "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 each · %d uses")) % [rod.price, rod.uses],
+			"note": tr(rod.description)}, func(n: int) -> void: _buy_item(rod, n)))
+	line.add_child(buy_b)
+	w.row(line)
+
+
+func _farm_terrain() -> WorldTerrain:
+	var farm := places.places.get(&"farm") as PlaceBase
+	return farm.terrain if farm != null and farm.terrain != null else load(FarmBase.TERRAIN) as WorldTerrain
+
+
+## D645: the farm's ground the waters' map shows: every part, with a little land around.
+func _farm_water_area(parts: Dictionary) -> Rect2:
+	var r := Rect2()
+	for id: Variant in parts:
+		r = (parts[id].rect as Rect2) if not r.has_area() else r.merge(parts[id].rect as Rect2)
+	return r.grow(12.0)
+
+
+var _farm_photo: Texture2D = null
+
+
+func _buy_farm_water_part(part: String) -> void:
+	var r: BackendResult = await ask(&"buy_water_plot", {"plot": part})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	hud.toast(tr("This part of %s is yours: things may go on it now.") % tr(String(WATER_NAMES.get(String(r.data.water), ""))).to_lower())
+	_farm_water_pick = ""
+	_water_signs_tick(true)
+	_refresh_window()
 
 
 func _open_water(water: String) -> void:
@@ -9063,7 +9684,81 @@ func _open_water(water: String) -> void:
 	if r.accepted:
 		_sound(&"fanfare")
 		close_window()
-		hud.toast(tr("%s is open!") % tr(String(WATER_NAMES[water])))
+		hud.toast(tr("%s is yours: things may go on it now.") % tr(String(WATER_NAMES[water])))
+		_water_signs_tick(true)
+
+
+## D619: the waters to buy (a water's sale board, the guide).
+func open_waters() -> void:
+	_map_views.erase("farm_water")
+	var w := CatalogWindow.new()
+	w.title = tr("Waters")
+	# D645: the farm itself, live from above, under the waters' map (as the land office shows the market)
+	_farm_photo = null
+	var farm := places.places.get(&"farm") as PlaceBase
+	if farm != null and farm.is_inside_tree():
+		var area: Rect2 = _farm_water_area(MarketRules.farm_water_plots(_farm_terrain()))
+		var live := SubViewport.new()
+		live.name = "LiveMap"
+		live.size = Vector2i(int(round(720.0 * area.size.x / area.size.y)), 720)
+		live.world_3d = farm.get_world_3d()
+		live.msaa_3d = Viewport.MSAA_2X
+		live.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var cam := Camera3D.new()
+		cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+		cam.size = area.size.y
+		cam.near = 1.0
+		cam.far = 300.0
+		live.add_child(cam)
+		w.add_child(live)
+		cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
+		cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+		cam.current = true
+		_farm_photo = live.get_texture()
+	w.tabs = [["ayu", tr("Waters"), _store_waters]]
+	open_window(w)
+
+
+## D619: each place's sale boards in the waters not bought yet (made once, then kept up to date).
+var _water_signs_t: float = 0.0
+
+
+func _water_signs_tick(now: bool = false) -> void:
+	_water_signs_t -= 1.0
+	if not now and _water_signs_t > 0.0:
+		return
+	_water_signs_t = 5.0
+	var mk := places.places.get(&"market") as PlaceBase
+	if mk != null and mk.terrain != null and not game.water_parts_given:
+		# (D640, D641: a save that bought a whole water before the parts has every part of it, at the market and on the
+		# farm; once)
+		game.water_parts_given = true
+		var all_parts: Dictionary = MarketRules.water_plots(mk.terrain).duplicate()
+		all_parts.merge(MarketRules.farm_water_plots(load(FarmBase.TERRAIN) as WorldTerrain))
+		for part: Variant in all_parts:
+			if game.waters_open.has(String(all_parts[part].water)) and not game.water_plots.has(String(part)):
+				game.water_plots.append(String(part))
+	for id: StringName in [&"market", &"farm"]:
+		var p := places.places.get(id) as PlaceBase
+		if p == null or p.terrain == null:
+			continue
+		var ws := p.get_node_or_null("WaterSigns") as WaterSigns
+		if ws == null:
+			ws = WaterSigns.new()
+			ws.name = "WaterSigns"
+			ws.place = p
+			ws.game = game
+			if p is MarketBase:
+				var t: WorldTerrain = p.terrain
+				ws.water_at = func(x: float, z: float) -> String: return t.water_body(x, z)
+				ws.middle = (MarketGrid.PLOTS["west_town"][0] as Rect2).get_center()
+				ws.parts = MarketRules.water_plots(t)  # (D640: a board for each part)
+			else:
+				ws.water_at = func(x: float, z: float) -> String: return farm_water_at(x, z)
+				ws.middle = Vector2(-15.0, 0.0)
+				ws.parts = MarketRules.farm_water_plots(p.terrain)  # (D641: a board for each part)
+			p.add_child(ws)
+		ws.refresh()
 
 
 # --- extras (game-flow.md v3 section 13; D93) -------------------------------------------------------------------------
@@ -9149,29 +9844,26 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 
 var notes: Notifications
 var _warned_orders: Dictionary = {}  # order id -> true once "about to run out" was told
-var _ready_told: Dictionary = {}     # workshop or field key -> true once "ready" was told
 
 
 ## Tell the player something (a notification, top right). `target` is called when it is tapped.
-func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "") -> void:
+func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "", icon2: String = "") -> void:
 	if notes == null:
 		hud.toast(text)
 		return
-	var note: Dictionary = notes.post(type, text, target, icon, merge_text)
+	var note: Dictionary = notes.post(type, text, target, icon, merge_text, -1, icon2)
 	if not note.is_empty() and notes.os_alerts() and type in ["ship", "out_of_stock"] \
 			and not DisplayServer.window_is_focused():
 		DisplayServer.window_request_attention()  # (the Dock icon bounces: the closest a desktop game gets, D251)
 
 
 ## A tip of kokorozuke from a customer (D250): its picture over them and a notification.
-func _kokorozuke_tip(p: PlaceBase, c: Node3D, profile: CustomerProfile, n: int) -> void:
+func _kokorozuke_tip(p: PlaceBase, c: Node3D, _profile: CustomerProfile, n: int) -> void:
 	if n <= 0:
 		return
 	if is_instance_valid(c):
 		p.float_pop(c.position + Vector3(0, 2.1, 0), "kokorozuke", "+%d" % n, Color(1.0, 0.85, 0.4))
-	var who: String = tr(profile.character.display_name) if profile != null and profile.character != null else tr("A customer")
-	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, Money.t(tr("%d心付 today")),
-		("portrait:" + String(profile.character.id)) if profile != null and profile.character != null else "")  # (#22: their face)
+	# (D589, the owner: "remove the notification that a customer left a tip": the tip's pop over them is enough)
 
 
 ## A Rare (or rarer) customer has come to the market (D251). Polish-03 #28 (D353, the owner: "remove the 'rare customer
@@ -9181,13 +9873,25 @@ func rare_arrived(_profile: CustomerProfile, _c: Node3D) -> void:
 
 
 ## Someone has moved into a home (D251, D255): a notification and their welcome card.
-func moved_in(pick: CustomerProfile) -> void:
-	notify("resident", tr("%s moved into town!") % tr(pick.character.display_name), func() -> void: open_resident_card(String(pick.id)), "",
-		"portrait:" + String(pick.character.id))  # (D432, the owner 13 Dec: "stop showing the window of who moved in": the
-	# notification stays; tapping it opens their card)
+func moved_in(_pick: CustomerProfile) -> void:
+	pass  # (D632, the owner: "remove this notification" (who moved into town): no notice; the Residents list shows them)
 
 
 ## The camera goes to a node in the place shown (a notification tapped).
+## D602 (the owner: "clicking the lost and found notification moves to the market if the player isn't there"): to the
+## market first (out of walking), then the camera to where it lies.
+func _go_to_lost(id: String) -> void:
+	if walk != null and walk.active:
+		walk.stop()
+	if places.current != &"market":
+		places.switch_to(&"market")
+		await Later.after(self, 0.6)
+	var market := places.places.get(&"market") as MarketBase
+	if market != null:
+		_show_lost(market)
+	_look_at(_lost_nodes.get(id))
+
+
 func _look_at(node: Variant) -> void:
 	if node == null or not is_instance_valid(node):
 		return
@@ -9196,9 +9900,304 @@ func _look_at(node: Variant) -> void:
 		p.camera.target_position = (node as Node3D).global_position
 
 
+## D671 (the owner: "after all the chapters, the orders of the day for 24 minutes: challenges with what the player's
+## level can do; finished in time, a reward pack; the end game, make it good"): the chapter card shows the day's list,
+## the time left in its title; each challenge green once done; all done, its pack to open. A new list each game day.
+var _day_asking: bool = false
+var _day_sig: String = ""
+const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn": "coin", "catch": "ayu", "catch_rare": "star",
+	"gather": "pickaxe", "export": "orders", "import": "bundle", "orders": "orders", "sell_night": "daynight", "requests": "heart",
+	"feed": "egg", "care": "care_water", "upgrade_town": "star", "hire_seller": "person", "plots": "seed_bag", "new_fish": "ayu",
+	"new_animal": "net", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home"}
+
+
+func _chapter_goals_left() -> int:
+	var n: int = 0
+	for g: GoalData in goals:
+		if g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
+			n += 1
+	return n
+
+
+func _show_day_orders() -> void:
+	var d: Dictionary = game.day_orders
+	if int(d.get("day", -1)) != DailyOrders.today(game) and not (bool(d.get("done", false)) and not bool(d.get("claimed", false))):
+		if not _day_asking:
+			_day_asking = true
+			await Backend.submit(BackendRequest.new(&"daily_new", {}))
+			_day_asking = false
+		d = game.day_orders
+	var rows: Array = []
+	for t: Variant in d.get("tasks", []):
+		var task: Dictionary = t
+		var have: int = DailyOrders.progress(game, task)
+		var pic: String = String(task.item) if not String(task.item).is_empty() and Icons.get_icon(String(task.item)) != null \
+			else String(DAY_ICONS.get(String(task.kind), "goals"))
+		if String(task.kind) == "build_farm":
+			pic = String(FARM_ICONS.get(String(task.item), "build"))
+		elif String(task.kind) == "build_town":
+			var tt: TownBuildingData = game.town_types.get(StringName(String(task.item))) as TownBuildingData
+			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
+		rows.append({"icon": pic, "text": day_task_text(task), "have": have, "target": int(task.target), "done": have >= int(task.target)})
+	var all: bool = DailyOrders.all_done(game)
+	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
+		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
+	if bool(d.get("done", false)) and not bool(d.get("claimed", false)):
+		rows.append({"icon": "bundle", "text": tr("Every order done: open your reward pack!"), "have": 1, "target": 1, "done": true,
+			"claim": _open_day_pack})
+	elif bool(d.get("claimed", false)):
+		rows = [{"icon": "bundle", "text": tr("Today's orders are done. A new list comes with the next day."), "have": 1, "target": 1,
+			"done": false, "note": true}]
+	var left: int = maxi(0, DailyOrders.seconds_left(game))
+	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
+	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s" % [r.text, int(r.have), str(r.has("claim"))]))
+	if sig == _day_sig:  # (each second: the time only; the rows when they change, so a click is never lost)
+		hud.set_goals_title(title)
+		return
+	_day_sig = sig
+	hud.show_goals(rows, title)
+
+
+func day_task_text(t: Dictionary) -> String:
+	var n: int = int(t.target)
+	var item: String = String(t.item)
+	match String(t.kind):
+		"sell_item":
+			return tr("Sell %d %s") % [n, _thing_name(item)]
+		"sell_family":
+			return tr("Sell %d goods at your %s places") % [n, tr(item.capitalize()).to_lower()]
+		"sell_any":
+			return tr("Sell %d goods today") % n
+		"earn":
+			return Money.t(tr("Earn %d銭 from sales")) % n
+		"make_item":
+			return tr("Make %d %s") % [n, _thing_name(item)]
+		"grow_item":
+			return tr("Harvest %d %s") % [n, _thing_name(item)]
+		"catch":
+			return tr("Catch %d things in the waters") % n
+		"catch_rare":
+			return tr("Land a rare catch or better")
+		"gather":
+			return tr("Gather %d times in the forest or the mountain") % n
+		"export":
+			return tr("Load %d crates on the trade ship") % n
+		"import":
+			return tr("Buy %d goods from the trade ship") % n
+		"orders":
+			return tr("Deliver %d customers' orders") % n
+		"sell_night":
+			return tr("Sell %d goods to the spirits at night") % n
+		"requests":
+			return tr("Fill %d neighbours' requests") % n
+		"feed":
+			return tr("Feed the animals %d times") % n
+		"care":
+			return tr("Care for plants %d times") % n
+		# (D673: what the town still lacks)
+		"build_farm":
+			return tr("Build a %s on the farm (you have none yet)") % tr(String(FARM_NAMES.get(item, item))).to_lower()
+		"build_town":
+			var tt: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
+			return tr("Build a %s in the market (you have none yet)") % (tr(tt.display_name).to_lower() if tt != null else item)
+		"upgrade_town":
+			var tu: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
+			return tr("Upgrade your %s one level") % (tr(tu.display_name).to_lower() if tu != null else item)
+		"hire_seller":
+			return tr("Hire a seller for %s") % String(_place_names().get(item, item))
+		"plots":
+			return tr("Buy %d more farm plots") % n
+		"new_fish":
+			return tr("Catch something you have never caught (the Fish Book)")
+		"new_animal":
+			return tr("Catch a wild animal you have never caught")
+		"atmosphere":
+			return tr("Raise the market's atmosphere by %d") % n
+		"decorate":
+			return tr("Place %d decorations: make the market and the farm cozy") % n
+		"furnish":
+			return tr("Furnish the farmhouse: place %d pieces") % n
+	return tr("Do some work")
+
+
+func _open_day_pack() -> void:
+	var r: BackendResult = await ask(&"daily_claim", {})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	var card := PackCard.new()
+	card.pack = String(r.data.pack)
+	card.coins = int(r.data.coins)
+	card.kokoro = int(r.data.kokoro)
+	card.items = r.data.items
+	for model: Variant in r.data.decor:
+		var e: Dictionary = _entry_for_key(String(model))
+		card.decor.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+	await _show_overlay(card, card.closed)
+	_show_goals()
+
+
+## D667 (the owner: "when a taken order can't be delivered, the notification should say why: missing items -> find the
+## reason: can't make a matcha latte because there's no milk -> because there's no cow barn yet -> build a cow barn; so
+## the player learns what more they can do in the game"): an order's first missing good, and why, back to the first
+## thing the player can do. "" when everything is there.
+func order_short_reason(order: Dictionary) -> String:
+	for id: Variant in (order.get("items", {}) as Dictionary):
+		var need: int = int(order.items[id])
+		var have: int = game.count(StringName(String(id)))
+		if have < need:
+			return tr("Missing %s ×%d") % [_thing_name(String(id)), need - have] + " → " + why_short(String(id))
+	return ""
+
+
+## Why there isn't a good, as far back as the first thing to do (at most three steps).
+func why_short(id: String, depth: int = 0) -> String:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item == null:
+		return tr("find it")
+	if item.unlock_level > game.level:
+		return tr("it opens at level %d") % item.unlock_level
+	for pen: Variant in MarketRules.ANIMALS:  # (an animal's good: its pen)
+		if String(MarketRules.ANIMALS[pen].product) == id:
+			var pen_name: String = tr(String(FARM_NAMES.get(String(pen), String(pen))))
+			if not _farm_has(String(pen)):
+				return tr("no %s yet: build one (Tama's store · Animal pens)") % pen_name.to_lower()
+			return tr("collect it at the %s (feed the animals: %s)") % [pen_name.to_lower(), _thing_name(String(MarketRules.ANIMALS[pen].feed))]
+	match item.kind:
+		ItemData.Kind.CROP:
+			return tr("plant it at the farm (seeds at Tama's store)") if int(game.seeds.get(id, 0)) <= 0 else tr("plant your seeds and harvest")
+		ItemData.Kind.FRUIT:
+			for t: TreeData in game.tree_types.values():
+				if t.fruit == item.id:
+					return tr("plant a %s (Tama's store · Trees) and pick its fruit") % tr(t.display_name).to_lower()
+			return tr("pick it from the orchard")
+		ItemData.Kind.FISH:
+			if not game.waters_open.has(String(item.water)):
+				return tr("buy a part of %s (Tama's store · Waters, or the land office)") % tr(String(WATER_NAMES.get(String(item.water), ""))).to_lower()
+			return tr("fish in %s (a rod, or a fisher)") % tr(String(WATER_NAMES.get(String(item.water), ""))).to_lower()
+		ItemData.Kind.MATERIAL:
+			return tr("gather it in the forest or the mountain")
+	var recipe: RecipeData = null
+	for r: RecipeData in game.recipes.values():
+		if r.output == item.id:
+			recipe = r
+			break
+	if recipe == null:
+		return tr("buy it from the trade ships")
+	if recipe.unlock_level > game.level:
+		return tr("its recipe opens at level %d") % recipe.unlock_level
+	var ws: String = String(recipe.workshop)
+	if not ws.is_empty() and not _farm_has(ws):
+		return tr("no %s yet: build one (Tama's store · Factories)") % tr(String(FARM_NAMES.get(ws, ws))).to_lower()
+	for input: Variant in recipe.inputs:
+		var short: int = int(recipe.inputs[input]) - game.count(StringName(String(input)))
+		if short > 0:
+			var why: String = tr("make it: it needs %s ×%d") % [_thing_name(String(input)), short]
+			return why + (" → " + why_short(String(input), depth + 1) if depth < 2 else "")
+	return tr("make it at the %s") % tr(String(FARM_NAMES.get(ws, ws))).to_lower() if not ws.is_empty() else tr("make it")
+
+
+var _short_told: Dictionary = {}  # taken order id -> the reason told (D667)
+
+
+## D667: no order keeper at work now (they'd see to it themselves).
+func _no_keeper_for(_order: Dictionary) -> bool:
+	return _cover(["orders", "errands"]) != "now"
+
+
+func _farm_has(building: String) -> bool:
+	for k: Variant in game.farm_built:
+		if MarketRules.base_of(String(k)) == building:
+			return true
+	return false
+
+
 ## Watches what the player would want told: orders with under a minute left, workshops done, crops ripe (D251).
 ## Called each second.
+## D629 (the owner, the out-of-stock notices: "the same kind of notification for the factories and the animal pens:
+## ready to collect, and the player can open its window from anywhere"): a workshop with goods done or a pen with an
+## animal ready is told once (again only after it is collected and ready anew); the notice opens its window wherever
+## the player is.
+var _ready_told: Dictionary = {}
+
+
+func _ready_notes() -> void:
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	if farm == null or farm.layout == null:
+		return
+	for slot: BuildingSlot in farm.layout.buildings:
+		var id := String(slot.id)
+		var pen: bool = MarketRules.ANIMALS.has(id)
+		var done: bool = false
+		var pic: String = ""  # (D637, the owner: "the icons are not right" (a star): what is ready, its own picture)
+		if pen:
+			for i: int in MarketRules.pen(game, id).size():
+				if MarketRules.animal_state(game, id, i) == "ready":
+					done = true
+					pic = String(MarketRules.ANIMALS[id].get("product", ""))
+					break
+		elif not id.begins_with(StallKitchen.COOKING):
+			for job: Variant in MarketRules._jobs(game, id):
+				if game.now() >= int((job as Dictionary).get("start", 0)) + int((job as Dictionary).get("seconds", 0)):
+					done = true
+					var recipe: RecipeData = game.recipes.get(StringName(String((job as Dictionary).get("recipe", "")))) as RecipeData
+					pic = output_icon(recipe) if recipe != null else ""
+					break
+		if not done:
+			_ready_told.erase(id)
+			continue
+		# D653 (the owner: "with a factory keeper on the farm there's no ready notice, and the same for the animals,
+		# stalls, stores and restaurants; but when nobody works at this hour (day or night) the player still gets it,
+		# saying no staff is on at night"): nothing while a helper for it is on their shift; else told, with why
+		var cover: String = _cover(["animals"] if pen else ["factories", "workshop:" + id])
+		if cover == "now" or _ready_told.has(id):
+			continue
+		_ready_told[id] = true
+		var name_text: String = tr(String(FARM_NAMES.get(MarketRules.base_of(id), slot.display_name)))
+		var line: String = (tr("%s: the animals are ready to collect") if pen else tr("%s is ready to collect")) % name_text
+		line += _cover_why(cover)
+		if pic.is_empty() or Icons.get_icon(pic) == null:
+			pic = String(FARM_ICONS.get(MarketRules.base_of(id), "star"))
+		notify("ready", line + "  ·  " + tr("click to open it"), func() -> void: open_farm_building(id), "", pic)
+
+
+## D653: whether a job is covered: "now" (one of these jobs' staff is on shift now), "off" (they have someone, not on at
+## this hour), "" (nobody).
+func _cover(jobs: Array) -> String:
+	var any: bool = false
+	for who: Variant in game.staff:
+		var job: String = String((game.staff[who] as Dictionary).get("job", ""))
+		var d: StaffData = game.staff_type(String(who))
+		if not (jobs.has(job) or (d != null and jobs.has(d.fixed_job))):
+			continue
+		if game.on_shift(String(who)):
+			return "now"
+		any = true
+	return "off" if any else ""
+
+
+## D653: the reason told with a notice: nobody on at this hour, or nobody for it at all.
+func _cover_why(cover: String) -> String:
+	var night: bool = not GameState.is_day_hour(GameClock.hour())
+	if cover == "off":
+		return "  ·  " + (tr("no staff on the night shift") if night else tr("no staff on the day shift"))
+	return "  ·  " + (tr("no staff for it at night") if night else tr("no staff for it by day"))
+
+
+## D629: a farm building's window, from wherever the player is (its pen, or its workshop).
+func open_farm_building(id: String) -> void:
+	var farm := places.places.get(&"farm") as FarmBase
+	var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null and farm.layout != null else null
+	if slot == null:
+		return
+	if MarketRules.ANIMALS.has(id):
+		open_pen(farm, slot)
+	else:
+		open_workshop(farm, slot)
+
+
 func _notify_tick() -> void:
+	_water_signs_tick()  # (D619)
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
 	if not game.moved_out.is_empty():  # (D526: a home put back: its people moved out)
 		var names: Array = []
@@ -9225,13 +10224,27 @@ func _notify_tick() -> void:
 	if places != null and places.switch_ui != null:
 		places.switch_ui.set_farm_ready(ready)
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
+	_ready_notes()  # (D629)
+	if game.story_seen.has(-1) and _chapter_goals_left() == 0:
+		_show_day_orders()  # (D671: its time left, its progress)
 	for o: Variant in game.taken:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()
 		var id: String = str(order.get("id", ""))
+		# (D667: a taken order that can't be delivered now and won't come by itself: told once, with why, so the player
+		# knows what to do; again only if it changes)
+		if not order.has("staff") and left > 60:
+			var short: String = order_short_reason(order)
+			if short.is_empty():
+				_short_told.erase(id)
+			elif String(_short_told.get(id, "")) != short and _no_keeper_for(order):
+				_short_told[id] = short
+				notify("order_short", tr("%s's order can't be delivered yet") % _who_name(String(order.get("who", ""))) + ":  " + short,
+					open_orders, "", "portrait:" + String(order.get("who", "")))
 		if left > 0 and left <= 60 and not _warned_orders.has(id) and not order.has("staff"):
 			_warned_orders[id] = true
-			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders, "",
+			var why: String = order_short_reason(order)  # (D667: what is missing, and what to do about it)
+			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))) + ("  ·  " + why if not why.is_empty() else ""), open_orders, "",
 				"portrait:" + String(order.get("who", "")))
 	# polish-01 item 9: a stall that sold out while the market is open (told once until it is restocked)
 	var market := places.places.get(&"market") as MarketBase if places != null else null
@@ -9241,11 +10254,16 @@ func _notify_tick() -> void:
 				continue
 			var key: String = String(slot.id)
 			var empty: bool = game.stock_total(slot.id) <= 0
-			var staffed: bool = not game.sellers_at(key, true).is_empty()  # (D473: its seller sees to it: no notification)
+			# (D473: its seller sees to it: no notification; D653: only while that seller is on their shift)
+			var staffed: bool = not game.sellers_at(key).is_empty()
 			if empty and _stocked.has(key) and not _out_told.has(key) and not staffed:
 				_out_told[key] = true
-				notify("out_of_stock", tr("%s is out of stock") % String(_place_names().get(key, tr(slot.display_name))),
-					func() -> void: open_store(market, slot, stall_tab("setup")), tr("%d stalls out of stock"))
+				# (D600, the owner: "show which stall, so the player clicks it and it opens to fill the stock"): one note a
+				# stall, its name and picture, never merged; a click opens its Setup
+				var kind_t: TownBuildingData = game.lot_type(slot.id)
+				var why: String = _cover_why("off" if not game.sellers_at(key, true).is_empty() else "")
+				notify("out_of_stock", tr("%s is out of stock: click to fill it") % String(_place_names().get(key, tr(slot.display_name))) + why,
+					func() -> void: open_store(market, slot, stall_tab("setup")), "", ("town_" + String(kind_t.id)) if kind_t != null else "")
 			elif not empty:
 				_stocked[key] = true
 				_out_told.erase(key)
@@ -9337,6 +10355,8 @@ func _note_row(note: Dictionary) -> Control:
 	dot.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(dot)
 	row.add_child(note_picture(String(note.icon), String(note.type)))
+	if not String(note.get("icon2", "")).is_empty():  # (D598: who, then what: a customer's face and the thing they left)
+		row.add_child(note_picture(String(note.icon2), String(note.type)))
 	var words: Label = _plain(String(note.text), 11, UiPanel.TEXT if unread else Color(UiPanel.TEXT, 0.6))
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -9914,7 +10934,6 @@ func overnight_shot(name: String) -> void:
 			Later.after(self, 1.5).connect(func() -> void:
 				var m: MarketBase = places.places[&"market"]
 				var grid: MarketGrid = game.rules.market_grid()
-				var lamp: BuildPieceData = MarketGrid.piece_data(&"decor_lantern_post")
 				var placed: int = 0
 				var focus := Vector3.ZERO
 				for uid: Variant in grid.pieces:
@@ -10199,7 +11218,7 @@ func overnight_shot(name: String) -> void:
 					var cows: Array = fb.find_children("*", "Node3D", true, false).filter(func(n: Node) -> bool: return n.scene_file_path.ends_with(model))
 					for c: Node in cows:
 						var ap: AnimationPlayer = AnimalMotion.player_of(c)
-						print("SHOT cow at ", (c as Node3D).global_position, " playing ", ap.current_animation if ap != null else "none")
+						print("SHOT cow at ", (c as Node3D).global_position, " playing ", str(ap.current_animation) if ap != null else "none")
 					if name in ["i4_cows", "i4_hens"] and not cows.is_empty():
 						fb.camera.target_position = (cows[0] as Node3D).global_position + (Vector3(1.0, 0, 0.5) if name == "i4_cows" else Vector3(0.4, 0, 0.2))
 						fb.camera.target_zoom = 0.03 if name == "i4_cows" else 0.015)
@@ -10315,7 +11334,7 @@ func overnight_shot(name: String) -> void:
 					f2.set_hour(11.0)
 				return
 			var bd: Node3D = f2.get_meta(&"field_board") if f2.has_meta(&"field_board") else null
-			print("SHOT board ", bd.global_position if bd != null else "none", " land ", game.farm_land, " paddy ", game.paddy_land)
+			print("SHOT board ", str(bd.global_position) if bd != null else "none", " land ", game.farm_land, " paddy ", game.paddy_land)
 			f2.camera.target_position = bd.global_position if bd != null else Vector3(-26, 0, -3)
 			if f2.has_method("set_hour"):
 				f2.set_hour(11.0)
@@ -10389,10 +11408,14 @@ func _board_spot(p: PlaceBase, paddy: bool) -> Vector3:
 ## The sale board the mouse is on, by the board's own model (the owner, 11 Dec: "hover on the object, not the
 ## footprint"): [board, "field" / "paddy"] on the farm, [board, plot id] at the market; [] for none.
 func _board_under(p: PlaceBase, at: Vector2) -> Array:
-	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if cam == null or at.x < 0.0:
 		return []
 	var boards: Array = []
+	var wsigns := p.get_node_or_null("WaterSigns") as WaterSigns if p != null else null
+	if wsigns != null:  # (D619: a water's sale board)
+		for water: String in wsigns.signs:
+			boards.append([wsigns.signs[water], "water:" + water])
 	if p is FarmBase:
 		for kind: String in ["field", "paddy"]:
 			var key := StringName(kind + "_board")
@@ -10415,7 +11438,7 @@ func _board_under(p: PlaceBase, at: Vector2) -> Array:
 
 
 ## The board's card: the next block of the fenced land; once all is bought, a new plot to place anywhere on the farm.
-func open_land_board(p: FarmBase, paddy: bool) -> void:
+func open_land_board(_p: FarmBase, paddy: bool) -> void:
 	guide("land_board")
 	open_land_sale(paddy)  # (polish-02 #24: the board opens the land sale window on its section)
 
@@ -10669,10 +11692,12 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
 		row.add_child(_good_link(Icons.amount(String(id), tr(it.display_name), 30.0), String(id)))  # (D454)
+		var counts: Label = _plain(tr("on the shelf %d  ·  stored %d") % [int(shelf.get(String(id), 0)), game.count(StringName(id))], 10)
+		counts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(counts)  # (D590: the counts beside the good, the buttons at the right)
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
-		row.add_child(_plain(tr("on the shelf %d  ·  stored %d") % [int(shelf.get(String(id), 0)), game.count(StringName(id))], 10))
 		for k: int in [5, -1]:
 			var count: int = game.count(StringName(id)) if k < 0 else mini(k, game.count(StringName(id)))
 			var b: Button = UiStyle.button(tr("Load all") if k < 0 else tr("Load %d") % k, 10)
@@ -10726,7 +11751,7 @@ func _fill_stall_cook(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> voi
 	w.row(pick)
 
 
-func _cook_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, portions: int, busy: bool) -> Control:
+func _cook_row(_p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, portions: int, busy: bool) -> Control:
 	var out: ItemData = game.items.get(recipe.output) as ItemData
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 10)
@@ -10788,19 +11813,28 @@ func _plate_ready() -> void:
 
 
 ## D254: a rare seed or tree came with a customer: a notification (tap: the storehouse's seeds, or build mode).
-func _rare_found(drop: Variant, from: String) -> void:
+## D598 (the owner: "this notification should show the customer's face and the item's picture"): `who` (a customer's
+## id) gives the face first, then the seed's or the tree's own picture.
+func _rare_found(drop: Variant, from: String, who: String = "") -> void:
 	if not (drop is Dictionary) or (drop as Dictionary).is_empty():
 		return
 	var d: Dictionary = drop
 	_sound(&"chime")
+	var face: String = ("portrait:" + who) if not who.is_empty() else ""
 	if String(d.kind) == "seed":
 		var crop: ItemData = game.items.get(StringName(String(d.id))) as ItemData
+		var seed_pic: String = String(d.id) if Icons.get_icon(String(d.id)) != null else "seed_rare"
 		notify("rare_find", tr("%s left a rare seed: %s ×%d") % [from, tr(crop.display_name) if crop != null else String(d.id), int(d.count)],
-			open_storehouse, "", "seed_rare")
+			open_storehouse, "", face if not face.is_empty() else seed_pic, seed_pic if not face.is_empty() else "")
 	else:
 		var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(d.id)))
+		var tree_pic: String = "sapling"
+		for pic: String in [String(d.id), "catalog_" + String(d.id), "build:" + String(d.id)]:
+			if Icons.get_icon(pic) != null:
+				tree_pic = pic
+				break
 		notify("rare_find", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
-			null, "", "sapling")
+			null, "", face if not face.is_empty() else tree_pic, tree_pic if not face.is_empty() else "")
 
 
 # --- NPC cards, stories, homes (D255, D256) -----------------------------------------------------------------------------
@@ -10913,8 +11947,89 @@ func _npc_story(w: CatalogWindow, who: String) -> void:
 	w.note(tr("Hearts come from delivered orders and wishes given."))
 
 
+## D627 (the owner: "the player can move the time forward or back by clicking the time card, paying coins"): the
+## parts of the day to go to: forward (the next dawn, morning, noon, afternoon, dusk, night: past midnight is a new day)
+## or back to an earlier hour of today; each with its price. Growing and making run on real time: only the day's light,
+## its customers and its market day move.
+const TIME_STOPS: Array = [[5.0, "Dawn"], [8.0, "Morning"], [12.0, "Noon"], [16.0, "Afternoon"], [19.0, "Dusk"], [22.0, "Night"]]
+const _WORDS_TIME: Array = ["Dawn", "Morning", "Noon", "Afternoon", "Dusk", "Night", "Change the time", "Forward", "Back"]  # i18n
+
+
+func open_time() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Change the time")
+	w.tabs = [["clock", tr("Forward"), func(win: CatalogWindow) -> void: _time_tab(win, true)],
+		["clock", tr("Back"), func(win: CatalogWindow) -> void: _time_tab(win, false)]]
+	open_window(w)
+
+
+func _time_tab(w: CatalogWindow, forward: bool) -> void:
+	var now: float = GameClock.minute_of_day()
+	w.note(tr("Now %s. Crops and workshops keep their own time; the light, the customers and the market day move.")
+		% GameClock.clock_text(now, GameLanguage.current()))
+	var any: bool = false
+	for stop: Array in TIME_STOPS:
+		var minutes: float = MarketRules.shift_minutes(now, float(stop[0]), forward)
+		if minutes == 0.0:
+			continue
+		any = true
+		var cost: int = MarketRules.shift_price(game, minutes)
+		var hours: int = ceili(absf(minutes) / 60.0)
+		var to_hour: float = float(stop[0])
+		var label: String = "%s · %s" % [tr(String(stop[1])), GameClock.clock_text(to_hour * 60.0, GameLanguage.current())]
+		var sub: String = (tr("%d hours on") if forward else tr("%d hours back")) % hours + "  ·  " + Money.t("%d銭") % cost
+		if forward and now + minutes >= 1440.0:
+			sub += "  ·  " + tr("a new day")
+		w.card("moon" if to_hour >= 19.0 or to_hour < 5.0 else "day", label, sub, game.coins >= cost, func() -> void:
+			var r: BackendResult = await ask(&"shift_time", {"to_hour": to_hour, "forward": forward})
+			if r.accepted:
+				_sound(&"chime")
+				close_window()
+				hud.toast(tr("The time moves to %s.") % GameClock.clock_text(to_hour * 60.0, GameLanguage.current())))
+	if not any:
+		w.note(tr("Nothing earlier today to go back to.") if not forward else tr("Nothing to move to."))
+
+
 ## D497 (the owner: "the character story like a book with pages"): someone's story as a book (StoryBook), at chapter
 ## `at` (0: its first spread, the contents).
+## D594 (the owner: "when every chapter is finished, Chapters shows the book of chapters, like the people's"): the
+## town's story as a book: a page for each chapter read (its number, its title, its scenes' words, who said them).
+func open_chapters_book(at: int = 0) -> void:
+	# D606 (the owner: "the book even before the chapter is done, with details: characters and decorations"): every
+	# chapter has its page: its people's faces and its pictures, its words (a chapter under way: only how it begins), and
+	# its tasks, each ticked when done; a chapter not reached yet is closed until then
+	var book := StoryBook.new()
+	book.who_name = tr("HIBI Market")
+	book.book_title = tr("The story")
+	book.portrait = CustomerBook.portrait(&"x01_kuroda")
+	book.hearts = -1
+	var finished: bool = game.story_seen.has(-1)
+	var n: int = 1
+	while _chapter(n) != null:
+		var ch: StoryChapter = _chapter(n)
+		var done: bool = finished or n < game.chapter
+		var open: bool = done or n == game.chapter
+		var words: PackedStringArray = PackedStringArray()
+		for line: String in (Array(ch.intro) + Array(ch.outro)) if done else Array(ch.intro):
+			var parts: PackedStringArray = line.split("|", true, 1)
+			var said: String = tr(parts[1] if parts.size() > 1 else parts[0])
+			var who_path: String = "res://data/characters/%s.tres" % parts[0] if parts.size() > 1 else ""
+			var data := load(who_path) as CastCharacterData if not who_path.is_empty() and ResourceLoader.exists(who_path) else null
+			words.append(("%s:  %s" % [tr(data.display_name), said]) if data != null else said)
+		var tasks: PackedStringArray = PackedStringArray()
+		for g: GoalData in goals:
+			if g.chapter == n:
+				var ticked: bool = done or game.goals_done.has(String(g.id))
+				tasks.append(("✓  " if ticked else "○  ") + tr(g.text))
+		var text: String = "\n\n".join(words) + ("\n\n" + tr("Tasks") + "\n" + "\n".join(tasks) if not tasks.is_empty() else "")
+		book.chapters.append([n, text, 0, open, tr(ch.title), ch.people, ch.pictures,
+			tr("Opens after chapter %d") % (n - 1)])
+		n += 1
+	book.start_at = at
+	hud.close_popups()
+	add_child(book)
+
+
 func open_story_book(who: String, at: int = 0) -> void:
 	var pr: CustomerProfile = _profile(who)
 	var book := StoryBook.new()
@@ -11048,11 +12163,6 @@ var _lost_nodes: Dictionary = {}   # lost id -> Node3D (the glowing bundle)
 var _fishers: Dictionary = {}      # fisherman id -> MarketCharacter
 var _services_wait: float = 0.0
 const LOST_CHANCE: float = 0.25    # (each check, every 20 s while customers are about)
-const FISHER_MODEL: String = "res://assets/models/char_customer_male.glb"
-## Polish-01 item 30 (D293): the fishermen are cast members (docs/cast.md), not the plain townsperson: Old Tetsu, the
-## old fisherman, by the lake; Sota, the schoolboy saving for a rod, tries his luck on the river.
-const FISHER_CAST: Dictionary = {"fisher_lake": "res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu.glb",
-	"fisher_river": "res://assets/models/characters/c07_sota/char_customer_c07_sota.glb"}
 
 
 func _services_tick() -> void:
@@ -11081,7 +12191,7 @@ func _services_tick() -> void:
 			if r.accepted:
 				var e: Dictionary = r.data.entry
 				notify("lost_item", tr("%s dropped something: a %s. It glows where it fell.") % [_who_name(who), tr(String(TownServices.BELONGINGS[item])).to_lower()],
-					func() -> void: _look_at(_lost_nodes.get(String(e.id))), "", "portrait:" + String(who))
+					func() -> void: _go_to_lost(String(e.id)), "", "portrait:" + String(who))
 
 
 ## The lost belongings lying in the market, each a softly glowing bundle that bobs (a line icon: nothing heavy).
@@ -11203,10 +12313,21 @@ func _lost_found_tab(w: CatalogWindow) -> void:
 		w.note(tr("Returned"))
 		for e: Variant in game.lost_returned.slice(0, 6):
 			var d: Dictionary = e
-			var line: String = tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter")))
-			if not String(d.get("owner", "")).is_empty():
-				line += "  →  " + _who_name(String(d.owner))
-			w.row(_plain(line + "  ·  " + tr("returned, thanked"), 9, UiStyle.GOOD))
+			# (D661, the owner: "show the items and the avatar": the thing's picture, then whose face it went back to)
+			var done := HBoxContainer.new()
+			done.add_theme_constant_override(&"separation", 10)
+			var thing: String = "lost_" + String(d.item)
+			done.add_child(_row_picture(Icons.best(thing) if Icons.get_icon(thing) != null else Icons.best("bundle"), 34.0))
+			done.add_child(_plain(tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter"))), 10, UiStyle.GOOD))
+			var owner: String = String(d.get("owner", ""))
+			if not owner.is_empty():
+				done.add_child(_plain("→", 10, Color(UiPanel.TEXT, 0.6)))
+				var face := "res://assets/textures/portraits/%s.png" % owner
+				if ResourceLoader.exists(face):
+					done.add_child(_row_picture(load(face) as Texture2D, 34.0, Color("ffd27a")))
+				done.add_child(_plain(_who_name(owner), 10, UiStyle.GOOD))
+			done.add_child(_plain("·  " + tr("returned, thanked"), 9, Color(UiStyle.GOOD, 0.8)))
+			w.row(done)
 
 
 func _return_lost(id: String = "") -> void:
@@ -11259,43 +12380,273 @@ func _pharmacy_tab(w: CatalogWindow) -> void:
 ## with his rod (FisherRig), his creel, net rack and boat round him; the two from the start by the lake's lanterns,
 ## one more at each plot by the water once the player hires him; an empty spot waits at owned plots ("Fisherman
 ## wanted"). They sell part of the day's catch cheaply.
-var _fisher_wanted: Dictionary = {}  # plot -> Node3D (the spot's marker)
 
 
 func _show_fishers(market: MarketBase) -> void:
-	if market.world == null or market.world.grid == null or market.lake_lamps == null or market.lake_lamps.lamps.size() < 2:
+	# D656 (the owner: "remove the market's fishermen; Old Tetsu at every water part bought, hired there, one a part"):
+	# the old sellers by the water are gone (paid back once); Old Tetsu stands at each part, or fishes there once hired
+	if not game.fishers_refunded:
+		var rf: BackendResult = await ask(&"refund_fishers", {})
+		if rf.accepted and int(rf.data.coins) > 0:
+			hud.toast(Money.t(tr("The old fishermen have gone: their hire, %d銭, is paid back.")) % int(rf.data.coins))
+	_show_tetsu(market)
+
+
+# --- Old Tetsu at the market's water parts (D656) ------------------------------------------------------------------
+
+const TETSU_MODEL: String = "res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu.glb"
+const TETSU_LINES: Array = ["I'm Old Tetsu, a fisherman.", "Hire me: I'll fish this water for you.", "The fish are biting today!",
+	"Forty years on this water. I know where they hide."]  # i18n
+var _tetsu: Dictionary = {}        # part -> {node, rig, state, seat, dir, busy}
+
+
+func _show_tetsu(market: MarketBase) -> void:
+	if market.terrain == null:
 		return
-	var crew: Dictionary = TownServices.fishermen(game)
-	for id: Variant in crew:
-		if _fishers.has(String(id)):
+	var parts: Dictionary = MarketRules.water_plots(market.terrain)
+	for part: Variant in _tetsu.keys():
+		if not game.water_plots.has(String(part)):
+			_drop_tetsu(String(part))
+	for id: Variant in game.water_plots:
+		var part: String = String(id)
+		if part.begins_with("farm_") or not parts.has(part):
 			continue
-		var near: Vector2
-		if String(id) == "fisher_lake" or String(id) == "fisher_river":
-			var lamp: Vector3 = market.lake_lamps.lamps[0 if String(id) == "fisher_lake" else market.lake_lamps.lamps.size() - 1].global_position
-			near = Vector2(lamp.x, lamp.z)
-		else:
-			near = (MarketGrid.PLOTS[String(id).trim_prefix("fisher_")][0] as Rect2).get_center()
-		var seat: Array = _shore_seat(market, near)
-		if seat.is_empty():
-			continue
-		_add_fisher(market, String(id), seat[0], seat[1])
-	for plot: String in TownServices.FISHER_PLOTS:  # (#33: a spot waiting for a fisherman)
-		var wanted: bool = game.land_plots.has(plot) and not game.fishers_hired.has(plot)
-		var mark: Node3D = _fisher_wanted.get(plot) as Node3D
-		if wanted and (mark == null or not is_instance_valid(mark)):
-			var spot: Array = _shore_seat(market, (MarketGrid.PLOTS[plot][0] as Rect2).get_center())
-			if spot.is_empty():
+		var state: String = "hired" if game.tetsu.has(part) else "free"
+		var e: Dictionary = _tetsu.get(part, {})
+		if not e.is_empty() and String(e.state) != state:
+			_drop_tetsu(part)
+			e = {}
+		if e.is_empty():
+			var seat: Array = _shore_seat(market, parts[part].centre)
+			if seat.is_empty():
 				continue
-			mark = Node3D.new()
-			mark.name = "FisherWanted_" + plot
-			market.add_child(mark)
-			mark.global_position = spot[0]
-			mark.set_meta(&"tooltip", tr("Fisherman wanted"))
-			_marker(mark, "net", 1.6, "", false, true)
-			_fisher_wanted[plot] = mark
-		elif not wanted and mark != null and is_instance_valid(mark):
-			mark.queue_free()
-			_fisher_wanted.erase(plot)
+			e = _add_tetsu(market, part, state, seat[0], seat[1])
+			_tetsu[part] = e
+		_tetsu_look(market, part, e)
+	market.busy_ids[&"c08_tetsu"] = true  # (at the water: never also a customer)
+
+
+func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3) -> Dictionary:
+	var c := MarketCharacter.new()
+	c.name = "tetsu_" + part
+	c.model_scene = load(TETSU_MODEL) as PackedScene
+	c.lighting = market.lighting
+	c.pause_seconds = 0.0
+	c.shown = MarketCharacter.Shown.ALWAYS
+	c.position = seat
+	market.add_child(c)
+	c.rotation.y = atan2(dir.x, dir.z)
+	c.face_point = seat + dir * 5.0
+	var e: Dictionary = {"node": c, "rig": null, "state": state, "seat": seat, "dir": dir, "busy": false, "chat": null, "line": 0, "t": 0.0}
+	if state == "hired":
+		c.play_action(&"sit_ground")
+		var rig := FisherRig.new()
+		rig.name = "Rig_tetsu_" + part
+		rig.character = c
+		rig.water_dir = dir
+		rig.water_level = LookDev.WATER_LEVEL
+		market.add_child(rig)
+		rig.build(seat, market.walk_height)
+		e.rig = rig
+	else:
+		c.face_point = seat - dir * 5.0  # (facing the town: he calls to the player)
+		var chat := Label3D.new()
+		chat.name = "Chat"
+		chat.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		chat.font = UiStyle.BODY_FONT
+		chat.font_size = 40
+		chat.pixel_size = 0.006
+		chat.outline_size = 14
+		chat.modulate = Color(1.0, 0.97, 0.88)
+		chat.outline_modulate = Color(0.16, 0.10, 0.07, 0.92)
+		chat.position = Vector3(0, 2.25, 0)
+		chat.width = 420.0
+		chat.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		chat.text = tr(String(TETSU_LINES[0]))
+		c.add_child(chat)
+		e.chat = chat
+	_fishers["tetsu_" + part] = c
+	return e
+
+
+func _drop_tetsu(part: String) -> void:
+	var e: Dictionary = _tetsu.get(part, {})
+	for key: String in ["node", "rig"]:
+		var n := e.get(key) as Node
+		if n != null and is_instance_valid(n):
+			n.queue_free()
+	_fishers.erase("tetsu_" + part)
+	_tetsu.erase(part)
+
+
+## What shows on him: the chat lines while free; at work by day (or at night with the skill), away at night without it;
+## his basket's count over him (level 1).
+func _tetsu_look(market: MarketBase, part: String, e: Dictionary) -> void:
+	var c := e.node as MarketCharacter
+	if c == null or not is_instance_valid(c):
+		return
+	if String(e.state) == "free":
+		e.t = float(e.t) + 1.0
+		if float(e.t) >= 6.0 and e.chat != null and is_instance_valid(e.chat):
+			e.t = 0.0
+			e.line = (int(e.line) + 1) % TETSU_LINES.size()
+			(e.chat as Label3D).text = tr(String(TETSU_LINES[int(e.line)]))
+		return
+	var at_work: bool = TownServices.tetsu_at_work(game, part)
+	if not bool(e.busy):
+		c.visible = at_work or TownServices.basket_count(game.tetsu[part]) > 0
+	var n: int = TownServices.basket_count(game.tetsu[part])
+	var basket: Dictionary = game.tetsu[part].get("basket", {})
+	_marker(c, String(basket.keys()[0]) if n > 0 else "", 2.5, str(n) if n > 0 else "")
+	if at_work and not bool(e.busy) and game.now() >= int(game.tetsu[part].get("next", 0)):
+		_tetsu_fish(market, part, e)
+
+
+func _tetsu_fish(market: MarketBase, part: String, e: Dictionary) -> void:
+	e.busy = true
+	var r: BackendResult = await ask(&"tetsu_catch", {"part": part})
+	var c := e.node as MarketCharacter
+	if not r.accepted or c == null or not is_instance_valid(c):
+		e.busy = false
+		return
+	var fish: String = String(r.data.fish)
+	if places.current == &"market":
+		market.float_pop(c.position + Vector3(0, 1.8, 0), fish, "+%d" % int(r.data.count))
+	if bool(r.data.stored) and int(game.tetsu[part].get("level", 1)) >= 3:
+		await _tetsu_deliver(market, part, e, fish, int(r.data.count))
+	e.busy = false
+
+
+## Level 3: he walks his catch to the nearest store, stall or restaurant that sells it (or cooks with it), shelves it,
+## and walks back to his rod.
+func _tetsu_deliver(market: MarketBase, _part: String, e: Dictionary, fish: String, n: int) -> void:
+	var item: ItemData = game.items.get(StringName(fish)) as ItemData
+	var c := e.node as MarketCharacter
+	if item == null or market.layout == null:
+		return
+	var best: BuildingSlot = null
+	var best_d: float = INF
+	for slot: BuildingSlot in market.layout.buildings:
+		var t: TownBuildingData = game.lot_type(slot.id)
+		if t == null or not slot.in_menu:
+			continue
+		var takes: bool = game.family_of(String(slot.id)) == String(item.store) \
+			or (StallKitchen.is_kitchen(game, t.id) and StallKitchen.ingredients(game, t.id).has(fish))
+		if not takes:
+			continue
+		var d: float = slot.buy_spot(slot.level).distance_to(c.position)
+		if d < best_d:
+			best_d = d
+			best = slot
+	if best == null:
+		return
+	var rig := e.rig as FisherRig
+	if rig != null:
+		rig.paused = true
+	c.stop_action()
+	var door: Vector3 = best.buy_spot(best.level)
+	if await _tetsu_walk(market, c, door):
+		var r: BackendResult = await ask(&"stock", {"store": String(best.id), "item": fish, "count": n, "level": best.level, "by": "tetsu"})
+		if r.accepted and places.current == &"market":
+			market.float_pop(door + Vector3(0, 1.8, 0), fish, "+%d" % n)
+	await _tetsu_walk(market, c, e.seat as Vector3)
+	if is_instance_valid(c):
+		c.position = e.seat
+		c.rotation.y = atan2((e.dir as Vector3).x, (e.dir as Vector3).z)
+		c.face_point = (e.seat as Vector3) + (e.dir as Vector3) * 5.0
+		c.play_action(&"sit_ground")
+	if rig != null and is_instance_valid(rig):
+		rig.paused = false
+
+
+func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
+	var way: PackedVector3Array = market.dry_route(c.position, to)
+	if way.is_empty():
+		return false
+	c.walk(way, true)
+	var waited: float = 0.0
+	while waited < 40.0 and is_instance_valid(c) and Vector2(c.position.x - to.x, c.position.z - to.z).length() > 1.0:
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+	if is_instance_valid(c):
+		c.walk(PackedVector3Array())
+	return waited < 40.0
+
+
+## His card: free, hire him; hired, his basket to collect, what his level does, training and night fishing.
+func open_tetsu(market: MarketBase, part: String) -> void:
+	var e: Dictionary = _tetsu.get(part, {})
+	var c := e.get("node") as Node3D
+	if c == null:
+		return
+	var info: Dictionary = MarketRules.water_plots(market.terrain).get(part, {})
+	var water: String = tr(String(WATER_NAMES.get(String(info.get("water", "")), "")))
+	hud.bubble.open(c.position + Vector3(0, 2.4, 0), market.camera, func(b: ActionBubble) -> void:
+		b.header("portrait:c08_tetsu", tr("Old Tetsu") + " · " + water)
+		if not game.tetsu.has(part):
+			b.text(tr("A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."))
+			b.action("person", tr("Hire"), func() -> void:
+				var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
+				if r.accepted:
+					_sound(&"chime")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu fishes here now.")),
+				game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
+			return
+		var t: Dictionary = game.tetsu[part]
+		var level: int = int(t.get("level", 1))
+		var does: String = [tr("Level 1: his catch waits in his basket for you."), tr("Level 2: he brings his catch to the storehouse himself."),
+			tr("Level 3: he also walks his catch to the stores, stalls and restaurants that sell it.")][level - 1]
+		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
+		var n: int = TownServices.basket_count(t)
+		if n > 0:
+			b.action("storehouse", tr("Collect"), func() -> void:
+				var rc: BackendResult = await ask(&"tetsu_collect", {"part": part})
+				if rc.accepted:
+					_sound(&"harvest")
+					hud.bubble.close()
+					for f: Variant in (rc.data.items as Dictionary):
+						_fly_from(market, c.position + Vector3(0, 1.4, 0), String(f), "storehouse", mini(4, int(rc.data.items[f])))
+				, true, "×%d" % n, &"primary")
+		if level < 3:
+			var cost: int = TownServices.TETSU_LEVEL_COST[level + 1]
+			b.action("star", tr("Train to level %d") % (level + 1), func() -> void:
+				var rl: BackendResult = await ask(&"tetsu_level", {"part": part})
+				if rl.accepted:
+					_sound(&"fanfare")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level)),
+				game.coins >= cost, Money.t("%d銭") % cost, &"buy")
+		if not bool(t.get("night", false)):
+			# (D666, the owner: "show how many there are and how many are missing": each with its picture, have / need,
+			# red while short, and how many more)
+			var can: bool = game.fox >= TownServices.TETSU_NIGHT_FOX and TownServices.TETSU_NIGHT_ITEMS.keys().all(func(id: Variant) -> bool:
+				return game.count(StringName(String(id))) >= int(TownServices.TETSU_NIGHT_ITEMS[id]))
+			b.text(tr("Night fishing needs:"))
+			var pairs: Array = [["kokorozuke", "%d/%d" % [mini(game.fox, TownServices.TETSU_NIGHT_FOX), TownServices.TETSU_NIGHT_FOX],
+				UiStyle.GOOD if game.fox >= TownServices.TETSU_NIGHT_FOX else Color(1.0, 0.5, 0.45)]]
+			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+				var have: int = game.count(StringName(String(id)))
+				var want: int = int(TownServices.TETSU_NIGHT_ITEMS[id])
+				pairs.append([String(id), "%d/%d" % [mini(have, want), want], UiStyle.GOOD if have >= want else Color(1.0, 0.5, 0.45)])
+			b.amounts(pairs.slice(0, 3), 34.0)  # (D673, the owner: "the icons are too small to see")
+			b.amounts(pairs.slice(3), 34.0)
+			var short: Array = []
+			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+				var miss: int = int(TownServices.TETSU_NIGHT_ITEMS[id]) - game.count(StringName(String(id)))
+				if miss > 0:
+					short.append("%s ×%d" % [Icons.name_of(String(id)), miss])
+			if game.fox < TownServices.TETSU_NIGHT_FOX:
+				short.push_front(Money.t("%d心付") % (TownServices.TETSU_NIGHT_FOX - game.fox))
+			if not short.is_empty():
+				b.text(tr("Still missing: %s") % ", ".join(short))
+			b.action("daynight", tr("Teach night fishing"), func() -> void:
+				var rn: BackendResult = await ask(&"tetsu_night", {"part": part})
+				if rn.accepted:
+					_sound(&"fanfare")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu fishes by lantern light at night now.")),
+				can, Money.t("%d心付") % TownServices.TETSU_NIGHT_FOX, &"buy"))
 
 
 ## Where to sit by the water near a point: [seat (on dry land at the very edge), the flat way to the water]; [] none.
@@ -11324,68 +12675,8 @@ func _shore_seat(market: MarketBase, near: Vector2) -> Array:
 	return best
 
 
-func _add_fisher(market: MarketBase, id: String, seat: Vector3, dir: Vector3) -> void:
-	var scene := load(FISHER_MODEL) as PackedScene
-	var c := MarketCharacter.new()
-	c.name = id
-	var cast := load(String(FISHER_CAST.get(id, ""))) as PackedScene if FISHER_CAST.has(id) else null
-	c.model_scene = cast if cast != null else scene
-	if cast != null:  # (at work by the water: not also a customer, D293)
-		market.busy_ids[StringName(String(FISHER_CAST[id]).get_file().get_basename().trim_prefix("char_customer_"))] = true
-	c.lighting = market.lighting
-	c.pause_seconds = 0.0
-	c.shown = MarketCharacter.Shown.DAY
-	c.position = seat
-	market.add_child(c)
-	c.rotation.y = atan2(dir.x, dir.z)
-	c.face_point = seat + dir * 5.0
-	c.play_action(&"sit_ground")
-	var rig := FisherRig.new()  # (#32: his rod, line and float, his creel, net rack and boat)
-	rig.name = "Rig_" + id
-	rig.character = c
-	rig.water_dir = dir
-	rig.water_level = LookDev.WATER_LEVEL
-	market.add_child(rig)
-	rig.build(seat, market.walk_height)
-	_fishers[id] = c
-
-
-func _fisher_at(market: MarketBase, point: Vector3) -> String:
+func _fisher_at(_market: MarketBase, _point: Vector3) -> String:
 	return _id_under(_fishers)
-
-
-func _open_fisher_hire(market: MarketBase, plot: String, mark: Node3D) -> void:
-	var spec: Array = TownServices.FISHER_PLOTS[plot]
-	hud.bubble.open(mark.global_position + Vector3(0, 2.0, 0), market.camera, func(b: ActionBubble) -> void:
-		b.header("net", tr("Fisherman wanted") + " · " + tr(String(WATER_NAMES.get(String(spec[0]), String(spec[0])))))
-		b.action("person", tr("Hire %s") % tr(String(spec[1])), func() -> void:
-			var r: BackendResult = await ask(&"hire_fisher", {"plot": plot})
-			if r.accepted:
-				_sound(&"chime")
-				hud.bubble.close()
-				hud.toast(tr("%s fishes here now: his catch is for sale every day.") % tr(String(spec[1]))),
-			game.coins >= TownServices.FISHER_HIRE, Money.t("%d銭") % TownServices.FISHER_HIRE, &"buy"))
-
-
-func open_fisherman(market: MarketBase, who: String) -> void:
-	guide("fisherman")
-	var c := _fishers[who] as Node3D
-	var catch: Dictionary = TownServices.catch_of(game, who)
-	var item: ItemData = game.items.get(StringName(String(catch.fish))) as ItemData
-	hud.bubble.open(c.position + Vector3(0, 2.2, 0), market.camera, func(b: ActionBubble) -> void:
-		b.header(String(catch.fish), tr("A fisherman's catch: %s") % (tr(item.display_name) if item != null else String(catch.fish)))
-		b.amounts([[String(catch.fish), "×%d" % int(catch.count)], ["coin", Money.t("%d銭") % int(catch.price)]])
-		for n: int in [1, int(catch.count)]:
-			if n <= 0:
-				continue
-			var k: int = n
-			b.action("coin", tr("Buy %d") % k, func() -> void:
-				var r: BackendResult = await ask(&"buy_fish", {"who": who, "count": k})
-				if r.accepted:
-					_sound(&"coin")
-					hud.bubble.close()
-					_fly_from(market, c.position + Vector3(0, 1.4, 0), String(r.data.fish), "storehouse", mini(4, k)),
-				game.coins >= int(catch.price) * k, Money.t("%d銭") % (int(catch.price) * k), &"buy"))
 
 
 # --- the sea's ships (D259) ---------------------------------------------------------------------------------------------
@@ -11646,7 +12937,7 @@ func open_boats() -> void:
 	open_window(w)
 
 
-func _ship_at(point: Vector3) -> String:
+func _ship_at(_point: Vector3) -> String:
 	return _id_under(_ship_nodes)
 
 
@@ -11734,7 +13025,7 @@ func open_farmhouse(p: PlaceBase) -> void:
 	add_child(_interior)
 
 
-func _buy_farm_area(p: FarmBase, area: String) -> void:
+func _buy_farm_area(_p: FarmBase, area: String) -> void:
 	var r: BackendResult = await ask(&"buy_farm_area", {"area": area})
 	if r.accepted:
 		hud.bubble.close()
@@ -11921,9 +13212,7 @@ const _WORDS_SKILLS: Array = ["Farming", "Orchard", "Animals", "Market", "Crafti
 func _town_skills(w: CatalogWindow) -> void:
 	# (D409, the owner: "the window overflows; the tree zooms and drags like Path of Exile": the tree opens on its own
 	# full screen; this tab says what there is to spend and opens it)
-	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
-	for b: Array in SKILL_BRANCHES:
-		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
+	# (D647, the owner: "put this button on top": first, above the points and the branches)
 	var open_tree: Button = UiStyle.button(tr("Open the skill tree"), 12)
 	open_tree.icon = Icons.best("star")
 	open_tree.add_theme_constant_override(&"icon_max_width", 24)
@@ -11932,6 +13221,9 @@ func _town_skills(w: CatalogWindow) -> void:
 	var holder := CenterContainer.new()
 	holder.add_child(open_tree)
 	w.row(holder)
+	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
+	for b: Array in SKILL_BRANCHES:
+		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
 
 
 var _skill_screen: SkillTreeScreen
@@ -12437,51 +13729,61 @@ func open_staff_type_info(d: StaffData) -> void:
 ## Polish-03 #34 (the owner: "details modals say everything: what the item does and how it's used, times and yields,
 ## where it's sold or used"): the story of a good, before its prices: what it is, where it comes from (a crop's plot, a
 ## tree, an animal, the forest and its tool, the sea or a river), how long, how many, and where it sells.
+## D597: a fish's water, on its card.
+const _WORDS_WATER_PLAIN: Array = ["river", "lake", "sea"]  # i18n
+
+
 func _item_story(item: ItemData) -> Array:
+	# D597 (the owner: "the item window that tells how and where to get it should be full details"): everything that
+	# brings it: seeds and their ground, season, time and yield; saplings; every workshop or stall that makes it, from
+	# what and how long, and where that workshop is bought; animals; the woods; waters and traps; the merchant ship;
+	# the rare corner; then its level, its price and where it sells.
 	var out: Array = []
 	var id := String(item.id)
 	match item.kind:
 		ItemData.Kind.CROP:
-			out.append(["seed_bag", tr("A crop: plant its seeds on a tilled plot, harvest it with the sickle."), ""])
+			out.append(["shop", tr("Seeds at Tama's farm store (Shop at the farm)"), ""])
+			out.append(["rice" if item.paddy else "seed_bag", tr("Sown in a rice paddy") if item.paddy else tr("Sown on a tilled plot"), ""])
+			if item.rare:
+				out.append(["kokorozuke", tr("Rare seeds: in the farm store's rare corner, paid with kokorozuke"), ""])
 		ItemData.Kind.FRUIT:
 			for t: Variant in game.tree_types.values():
 				var tree: TreeData = t
-				if tree.fruit == item.id:
+				if tree.fruit == item.id or tree.also == item.id:
 					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
+					out.append(["shop", tr("Saplings at Tama's farm store (Trees)"), Money.t("%d銭") % tree.sapling_cost])
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
-					out.append(["sickle", tr("Fruit per picking"), "×%d" % tree.fruit_count])
-					if tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
+					out.append(["sickle", tr("Fruit per picking"), "×%d" % (tree.fruit_count if tree.fruit == item.id else tree.also_count)])
+					if tree.fruit == item.id and tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
 						out.append([String(tree.also), tr("Also gives"), "%s ×%d" % [tr((game.items[tree.also] as ItemData).display_name), tree.also_count]])
-		ItemData.Kind.PRODUCT:
-			# D504 (the owner: "it should tell which workshop makes it, specifically"): where it is made or cooked, from
-			# what, how long
-			var told: bool = false
-			for r: RecipeData in game.recipes.values():
-				if r.output != item.id:
-					continue
-				var parts: Array[String] = []
-				for k: Variant in r.inputs:
-					var it: ItemData = game.items.get(StringName(String(k))) as ItemData
-					parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
-				if r.stall != &"":
-					var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
-					out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
-				else:
-					var ws: String = String(r.workshop)
-					out.append(["build", tr("Made at the %s") % tr(String(FARM_NAMES.get(ws, ws))),
-						_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
-				if not parts.is_empty():
-					out.append(["storehouse", tr("From"), ", ".join(parts)])
-				told = true
-			if not told and Ships.IMPORTS.has(id):
-				out.append(["ship", tr("Brought by the merchant ship"), ""])
-				told = true
-			if not told:
-				out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
 		ItemData.Kind.FISH:
-			out.append(["fish", tr("Caught by your fishermen, raised in the fish pond or brought by the fishing boats."), ""])
-		ItemData.Kind.MATERIAL:
-			out.append(["wood", tr("A material: for building, upgrades and crafting."), ""])
+			if item.water != &"":
+				out.append(["ayu", tr("Caught at the %s: click a fishing spot there (open the water first: Waters)") % tr(String(item.water)), ""])
+			else:
+				out.append(["ayu", tr("Caught at the farm's waters: click a fishing spot"), ""])
+			out.append(["fish_trap" if Icons.best("fish_trap") != null else "ayu", tr("A fish trap (Tama's farm store, Farming items) catches some by itself"), ""])
+	if item.kind != ItemData.Kind.CROP:
+		# (D504: which workshop makes it, specifically; D597: every one, and where the workshop is bought)
+		for r: RecipeData in game.recipes.values():
+			if r.output != item.id:
+				continue
+			var parts: Array[String] = []
+			for k: Variant in r.inputs:
+				var it: ItemData = game.items.get(StringName(String(k))) as ItemData
+				parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
+			if r.stall != &"":
+				var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
+				out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
+			else:
+				var ws: String = String(r.workshop)
+				out.append(["build", tr("Made at the %s") % tr(String(FARM_NAMES.get(ws, ws))),
+					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
+				if ws != "craft_table" and MarketRules.FARM_BUILD.has(ws):
+					out.append(["star", tr("The workshop: Tama's farm store (Factories), placed with Build"), ""])
+			if not parts.is_empty():
+				out.append(["storehouse", tr("From"), ", ".join(parts)])
+			if r.unlock_level > game.level:
+				out.append(["star", tr("The recipe opens at"), tr("Level %d") % r.unlock_level])
 	for pen: Variant in MarketRules.ANIMALS:  # (an animal's product)
 		if String(pen).contains("@"):
 			continue  # (D510: a copy says nothing new)
@@ -12490,22 +13792,55 @@ func _item_story(item: ItemData) -> Array:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
 			out.append(["egg", tr("Given by the animals of the %s") % tr(String(FARM_NAMES.get(String(pen), String(pen)))), ""])
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
+			out.append(["shop", tr("The pen: Tama's farm store (Animal pens), placed with Build"), ""])
 	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
 			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),
 				tr(tool.display_name) if tool != null else String(f.tool)], ""])
+			out.append(["shop", tr("Tools at Iwao's shop in the forest and on the mountain"), ""])
 			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
 			break
+	if Ships.IMPORTS.has(id):
+		out.append(["ship", tr("Brought by the merchant ship"), ""])
+	if Materials.DROPS.has(id):  # (D604: the farm's chance finds)
+		out.append(["star", tr("Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"), ""])
+	if item.kind in WishRules.KINDS and not item.rare and item.price > 0:
+		# (D604, the owner: "for materials, add that they can be wished for at the temple; every way, how and where")
+		out.append(["kokorozuke", tr("Wish for it at the old temple (the market), %d a day") % WishRules.WISHES_A_DAY,
+			Money.t("%d心付") % WishRules.price(item)])  # (the currency's own sign, never its word by a number)
+	var upgrades: Array[String] = []
+	for lv: int in Materials.UPGRADE_ITEMS.size():
+		if (Materials.UPGRADE_ITEMS[lv] as Dictionary).has(id):
+			upgrades.append(str(lv + 2))
+	if not upgrades.is_empty():  # (D604: what it is for)
+		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades)])
+	if id == "land_deed":
+		out.append(["land", tr("Needed to rent more land at the market"), ""])
+	if out.is_empty():
+		match item.kind:
+			ItemData.Kind.MATERIAL:
+				out.append(["wood", tr("A material: for building, upgrades and crafting."), ""])
+			ItemData.Kind.PRODUCT:
+				out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
+	if item.unlock_level > game.level:
+		out.append(["star", tr("Opens at"), tr("Level %d") % item.unlock_level])
+	# (its price, a crop's seeds, time, yield and season: the item window adds them after this)
 	if not String(item.store).is_empty():
-		# (D504: the places that sell it, by name: "Fishmonger", not the family's id)
-		var sellers: Array[String] = []
-		for t: Variant in game.town_types.values():
-			var tt: TownBuildingData = t
-			if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 2:
-				sellers.append(tr(tt.display_name))
-		out.append(["shop", tr("Sold at"), ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))])
+		out.append(["shop", tr("Sold at"), sold_at_names(item)])
 	return out
+
+
+## D504, D635: the places that sell `item`, by name ("Vegetable stall, Farm stand"; at most three), "" for none.
+func sold_at_names(item: ItemData) -> String:
+	if item == null or String(item.store).is_empty():
+		return ""
+	var sellers: Array[String] = []
+	for t: Variant in game.town_types.values():
+		var tt: TownBuildingData = t
+		if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 3:
+			sellers.append(tr(tt.display_name))
+	return ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))
 
 
 ## Polish-02 #42: the surfaces a piece stands on or holds, in words.
@@ -12532,7 +13867,7 @@ func _decor_id(piece: PlacePiece) -> String:
 
 
 ## Polish-01 item 13: the seats a stall bought, as little benches out to the sides of its line (made once per count).
-func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
+func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 	if market == null or market.visitors == null:
 		return
 	# D487: a restaurant's seats are real benches too (they sat on the air), full height (the sitting pose's)

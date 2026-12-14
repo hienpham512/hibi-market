@@ -176,18 +176,19 @@ const OPEN_PLOTS: int = 15
 ## Polish-04 #18 (the owner: "start with 15 plots; a plot group holds at most 50"; replaces polish-01 #19, keeping
 ## Hibi Town's buying flow from polish-03 #30): 15 open, then one plot at a time, each a little dearer and some a level
 ## later, up to the field's 50; then plots are placed anywhere (at most 50 of them). [coins, level, plots] per step.
-const LAND_BLOCKS: Array = [[60, 1, 1], [80, 1, 1], [102, 1, 1], [124, 1, 1], [148, 2, 1], [172, 2, 1], [198, 2, 1],
-	[224, 2, 1], [252, 3, 1], [280, 3, 1], [310, 3, 1], [340, 3, 1], [372, 4, 1], [404, 4, 1], [438, 4, 1], [472, 4, 1],
-	[508, 5, 1], [544, 5, 1], [582, 5, 1], [620, 5, 1], [660, 6, 1], [700, 6, 1], [742, 6, 1], [784, 6, 1], [828, 7, 1],
-	[872, 7, 1], [918, 7, 1], [964, 7, 1], [1012, 8, 1], [1060, 8, 1], [1110, 8, 1], [1160, 8, 1], [1212, 9, 1],
-	[1264, 9, 1], [1318, 9, 1]]
+# D620 (the owner: "plots ×2"): each field plot and paddy twice the price.
+const LAND_BLOCKS: Array = [[120, 1, 1], [160, 1, 1], [204, 1, 1], [248, 1, 1], [296, 2, 1], [344, 2, 1], [396, 2, 1],
+	[448, 2, 1], [504, 3, 1], [560, 3, 1], [620, 3, 1], [680, 3, 1], [744, 4, 1], [808, 4, 1], [876, 4, 1], [944, 4, 1],
+	[1016, 5, 1], [1088, 5, 1], [1164, 5, 1], [1240, 5, 1], [1320, 6, 1], [1400, 6, 1], [1484, 6, 1], [1568, 6, 1], [1656, 7, 1],
+	[1744, 7, 1], [1836, 7, 1], [1928, 7, 1], [2024, 8, 1], [2120, 8, 1], [2220, 8, 1], [2320, 8, 1], [2424, 9, 1],
+	[2528, 9, 1], [2636, 9, 1]]
 ## The field's own plots (fixed places: 10 × 5).
 const FIELD_PLOTS: int = 50
 ## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
 ## level, paddies] opens more.
 const PADDIES_OPEN: int = 4
 ## Polish-02 #14: paddies are bought one at a time (the clicked one), like plots: [cost, level, 1] for each of the 8.
-const PADDY_BLOCKS: Array = [[150, 3, 1], [180, 3, 1], [400, 6, 1], [450, 6, 1], [750, 8, 1], [800, 8, 1], [1200, 10, 1], [1300, 10, 1]]
+const PADDY_BLOCKS: Array = [[300, 3, 1], [360, 3, 1], [800, 6, 1], [900, 6, 1], [1500, 8, 1], [1600, 8, 1], [2400, 10, 1], [2600, 10, 1]]
 ## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
 ## closes with its record; the player may close it earlier.
 const MARKET_SECONDS: int = 1440
@@ -244,17 +245,17 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line", &"set_seller_swap", &"seller_swap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			game.xp_off = r.payload.has("by")  # (D404: staff work gives the player no XP)
@@ -272,6 +273,175 @@ func _ok() -> BackendResult:
 
 func _no(reason: StringName) -> BackendResult:
 	return BackendResult.refuse("", reason)
+
+
+## D640 (the owner: "the river, the lake and the sea are divided into several parts, each bought like the land"): the
+## market's water cut into parts: each water (WorldTerrain.water_body) within a WATER_TILE square is one part
+## ("<water>_<i>_<j>", the square counted from WATER_ORIGIN). A part costs its water's price (WATERS) and opens at its
+## level; buying the first part of a water also opens its fishing (waters_open).
+const WATER_TILE: float = 40.0
+const WATER_ORIGIN: Vector2 = Vector2(-110.0, -106.0)
+static var _water_plot_cache: Dictionary = {}
+
+
+## The part of the water at (x, z), "" on land.
+static func water_plot_at(terrain: WorldTerrain, x: float, z: float) -> String:
+	if terrain == null or terrain.height(x, z) >= LookDev.WATER_LEVEL:
+		return ""
+	var body: String = terrain.water_body(x, z)
+	if body.is_empty():
+		return ""
+	return "%s_%d_%d" % [body, int(floor((x - WATER_ORIGIN.x) / WATER_TILE)), int(floor((z - WATER_ORIGIN.y) / WATER_TILE))]
+
+
+## Every part of the market's water: id -> {water, rect (its cells' bounds), centre (a cell nearest its middle), cells}.
+static func water_plots(terrain: WorldTerrain) -> Dictionary:
+	if not _water_plot_cache.is_empty() or terrain == null:
+		return _water_plot_cache
+	var bounds := Rect2()
+	var first := true
+	for id: String in MarketGrid.PLOTS:
+		bounds = MarketGrid.PLOTS[id][0] if first else bounds.merge(MarketGrid.PLOTS[id][0])
+		first = false
+	bounds = bounds.grow(6.0)
+	var cells: Dictionary = {}  # id -> Array[Vector2]
+	var x: float = bounds.position.x + 1.0
+	while x < bounds.end.x:
+		var z: float = bounds.position.y + 1.0
+		while z < bounds.end.y:
+			var id: String = water_plot_at(terrain, x, z)
+			if not id.is_empty():
+				if not cells.has(id):
+					cells[id] = []
+				(cells[id] as Array).append(Vector2(x, z))
+			z += 2.0
+		x += 2.0
+	for id: String in cells:
+		var pts: Array = cells[id]
+		if pts.size() < 6:
+			continue  # (a sliver of water at a square's edge: not a part of its own)
+		var r := Rect2(pts[0], Vector2.ZERO)
+		var sum := Vector2.ZERO
+		for p: Vector2 in pts:
+			r = r.expand(p)
+			sum += p
+		var mid: Vector2 = sum / pts.size()
+		var best: Vector2 = pts[0]
+		for p: Vector2 in pts:
+			if p.distance_squared_to(mid) < best.distance_squared_to(mid):
+				best = p
+		_water_plot_cache[id] = {"water": id.get_slice("_", 0), "rect": r.grow(1.0), "centre": best, "cells": pts.size()}
+	return _water_plot_cache
+
+
+## D641 (the owner: "continue for the farm"): the farm's water in parts too, its waters as its fishing knows them
+## (GamePlay.farm_water_at: the stream the river, the lake west, the sea cove east): "farm_<water>_<i>_<j>".
+const FARM_WATER_ORIGIN: Vector2 = Vector2(-240.0, -240.0)
+static var _farm_water_cache: Dictionary = {}
+
+
+static func farm_water_plot_at(terrain: WorldTerrain, x: float, z: float) -> String:
+	if terrain == null or terrain.height(x, z) >= LookDev.WATER_LEVEL:
+		return ""
+	return "farm_%s_%d_%d" % [GamePlay.farm_water_at(x, z), int(floor((x - FARM_WATER_ORIGIN.x) / WATER_TILE)),
+		int(floor((z - FARM_WATER_ORIGIN.y) / WATER_TILE))]
+
+
+## Every part of the farm's water (as water_plots: id -> {water, rect, centre, cells}).
+static func farm_water_plots(terrain: WorldTerrain) -> Dictionary:
+	if not _farm_water_cache.is_empty() or terrain == null:
+		return _farm_water_cache
+	var cells: Dictionary = {}
+	var half: Vector2 = terrain.size * 0.5
+	var x: float = terrain.centre.x - half.x + 1.0
+	while x < terrain.centre.x + half.x:
+		var z: float = terrain.centre.y - half.y + 1.0
+		while z < terrain.centre.y + half.y:
+			var id: String = farm_water_plot_at(terrain, x, z)
+			if not id.is_empty():
+				if not cells.has(id):
+					cells[id] = []
+				(cells[id] as Array).append(Vector2(x, z))
+			z += 2.0
+		x += 2.0
+	for id: String in cells:
+		var pts: Array = cells[id]
+		if pts.size() < 6:
+			continue
+		var r := Rect2(pts[0], Vector2.ZERO)
+		var sum := Vector2.ZERO
+		for p: Vector2 in pts:
+			r = r.expand(p)
+			sum += p
+		var mid: Vector2 = sum / pts.size()
+		var best: Vector2 = pts[0]
+		for p: Vector2 in pts:
+			if p.distance_squared_to(mid) < best.distance_squared_to(mid):
+				best = p
+		_farm_water_cache[id] = {"water": id.get_slice("_", 1), "rect": r.grow(1.0), "centre": best, "cells": pts.size()}
+	return _farm_water_cache
+
+
+func _buy_water_plot(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("plot", ""))
+	var plots: Dictionary = farm_water_plots(load(FarmBase.TERRAIN) as WorldTerrain) if id.begins_with("farm_") \
+		else water_plots(market_grid().terrain)
+	if not plots.has(id) or game.water_plots.has(id):
+		return _no(&"bad_request")
+	var water: String = String(plots[id].water)
+	var spec: Array = WATERS[water]
+	if game.level < int(spec[0]):
+		return _no(&"locked")
+	if game.coins < int(spec[1]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(spec[1])
+	game.spend("land", int(spec[1]))
+	game.water_plots.append(id)
+	if not game.waters_open.has(water):
+		game.waters_open.append(water)  # (its fishing opens with its first part)
+	game.add_xp(15)
+	var out := _ok()
+	out.data = {"plot": id, "water": water}
+	return out
+
+
+## D627 (the owner: "the player can move the time forward or back by clicking the time card, but pays coins"):
+##   shift_time {to_hour (0..24), forward: bool}  forward: to that hour's next coming (past midnight is a new day,
+##   which ends the market day as time would); back: only to an earlier hour of today (a day is never opened again).
+## Coins for every game hour moved (SHIFT_HOUR_COINS + SHIFT_LEVEL_COINS a level). Only looks, the light, the music
+## and which customers come follow the clock: growing and making run on real time (rule 5).
+const SHIFT_HOUR_COINS: int = 15
+const SHIFT_LEVEL_COINS: int = 5
+
+
+static func shift_price(state: GameState, minutes: float) -> int:
+	return ceili(absf(minutes) / 60.0) * (SHIFT_HOUR_COINS + SHIFT_LEVEL_COINS * state.level)
+
+
+## The minutes from now to `to_hour` (forward: its next coming; back: earlier today, negative), 0 if none.
+static func shift_minutes(now_minute: float, to_hour: float, forward: bool) -> float:
+	var target: float = clampf(to_hour, 0.0, 24.0) * 60.0
+	if forward:
+		var ahead: float = fposmod(target - now_minute, 1440.0)
+		return ahead if ahead >= 1.0 else 0.0
+	return target - now_minute if target < now_minute - 1.0 else 0.0
+
+
+func _shift_time(r: BackendRequest) -> BackendResult:
+	var forward: bool = bool(r.payload.get("forward", true))
+	var minutes: float = shift_minutes(GameClock.minute_of_day(), float(r.payload.get("to_hour", -1.0)), forward)
+	if minutes == 0.0 or float(r.payload.get("to_hour", -1.0)) < 0.0:
+		return _no(&"bad_request")
+	var cost: int = shift_price(game, minutes)
+	if game.coins < cost:
+		return _no(&"not_enough_coins")
+	game.coins -= cost
+	game.spend("time", cost)
+	game.time_shift += int(round(minutes))
+	game.apply_time_shift()
+	var out := _ok()
+	out.data = {"minutes": int(round(minutes)), "paid": cost}
+	return out
 
 
 func _plant(r: BackendRequest) -> BackendResult:
@@ -298,6 +468,8 @@ func _plant(r: BackendRequest) -> BackendResult:
 	game.seeds[String(crop.id)] = int(game.seeds[String(crop.id)]) - 1
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
 	game.record(&"plant")
+	if not crop.paddy:
+		game.record(StringName("plant_" + String(crop.id)))  # (D624: "Plant tea leaves": which crop was sown)
 	if crop.paddy:
 		game.record(&"plant_rice")  # (polish-04 #17: the chapter's "Plant rice in a paddy")
 	return _ok()
@@ -356,6 +528,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.record(&"harvest")
 	game.record(StringName("grow_" + String(crop.id)), crop.harvest)  # (the Harvest Book: D98)
 	game.tally("harvests", crop.harvest)
+	_pass_rush_goal(&"rush_field", "grow_" + String(crop.id))
 	var out := _ok()
 	out.data = {"item": String(crop.id), "count": got}
 	_drop(out, "harvest", r)
@@ -604,6 +777,7 @@ func _collect(r: BackendRequest) -> BackendResult:
 		game.add_xp(product.xp * 2 if product != null else 2)
 		game.record(&"collect")
 		game.record(StringName("make_" + String(recipe.output)))
+		_pass_rush_goal(&"rush_make", "make_" + String(recipe.output))
 	_set_jobs(ws, still)
 	var out := _ok()
 	out.data = {"item": String(recipe.output), "count": made}
@@ -765,8 +939,12 @@ func _sell(r: BackendRequest) -> BackendResult:
 	game.add_xp(1)
 	game.sold_today += 1
 	game.tally_in("sold", key)
-	_log_sale(store, String(r.payload.get("who", "")), int(r.payload.get("tier", 0)), key, paid, night)
+	_log_sale(store, String(r.payload.get("who", "")), int(r.payload.get("tier", 0)), key, paid, night, tipped)
 	game.record(&"sell")
+	# (D671: what the orders of the day count: each good sold, each kind of goods, the coins they brought)
+	game.record(StringName("sold_item_" + key))
+	game.record(StringName("sold_in_" + game.family_of(store)))
+	game.record(&"sales_coins", paid)
 	if night:
 		game.record(&"sell_night")
 	var out := _ok()
@@ -868,6 +1046,9 @@ func _use_decor(r: BackendRequest) -> BackendResult:
 	if int(game.decor_owned[model]) <= 0:
 		game.decor_owned.erase(model)
 	game.record(&"place_decor")
+	var file: String = model.get_file().to_lower()
+	if file.contains("lantern") or file.contains("andon") or file.contains("toro") or file.contains("chochin"):
+		game.record(&"place_lantern")  # (D610: a lantern set down on the farm is a lantern too)
 	return _ok()
 
 
@@ -903,6 +1084,32 @@ func _store_decor(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 	return _ok()
+
+
+## D648 (the owner: "for the rush tasks, if the player waits until it's ready to collect, the task goes away after
+## that"): a chapter's open rush task of this kind, not done, leaves the list when the player harvests (or collects)
+## without rushing: done, without its reward (nothing was rushed). A rush counted first keeps it claimable.
+## Only for what the chapter asks to grow or make ("grow_tea_leaves", "make_green_tea"), not any harvest.
+func _pass_rush_goal(kind: StringName, done_kind: String) -> void:
+	if not _goals().any(func(g: GoalData) -> bool: return g.chapter == game.chapter and String(g.kind) == done_kind):
+		return
+	for goal: GoalData in _goals():
+		if goal.kind == kind and goal.chapter == game.chapter and not game.goals_done.has(String(goal.id)) \
+				and game.goal_have(goal) < goal.target:
+			game.goals_done.append(String(goal.id))
+			game.record(&"rush_passed")  # (the goals list redraws; the chapter ends if that was its last task)
+
+
+static var _all_goals: Array[GoalData] = []
+
+
+func _goals() -> Array[GoalData]:
+	if _all_goals.is_empty():
+		for file: String in ResourceLoader.list_directory("res://data/goals"):
+			var g := load("res://data/goals".path_join(file)) as GoalData
+			if g != null:
+				_all_goals.append(g)
+	return _all_goals
 
 
 ## A goal's reward, once its count is reached (GoalData: data/goals).
@@ -1040,7 +1247,9 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 const SALES_KEPT: int = 300
 
 
-func _log_sale(store: String, who: String, tier: int, item: String, paid: int, night: bool) -> void:
+## D589 (the owner: "spirits pay coins, but the Sales tab shows the wrong currency"): every sale is coins ("paid"); a
+## tip beside it ("tip", kokorozuke). "fox" only tells it was by night.
+func _log_sale(store: String, who: String, tier: int, item: String, paid: int, night: bool, tip: int = 0) -> void:
 	var entries: Array = game.today.get("sales", [])
 	var at: int = game.now() - game.market_open_at if game.market_open_at > 0 else 0
 	var last: Dictionary = entries.back() if not entries.is_empty() else {}
@@ -1051,9 +1260,10 @@ func _log_sale(store: String, who: String, tier: int, item: String, paid: int, n
 		items.append(item)
 		last["items"] = items
 		last["paid"] = int(last.paid) + paid
+		last["tip"] = int(last.get("tip", 0)) + tip
 		game.today["sales"] = entries
 		return
-	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "items": [item], "paid": paid, "fox": night})
+	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "items": [item], "paid": paid, "fox": night, "tip": tip})
 	if entries.size() > SALES_KEPT:
 		entries = entries.slice(entries.size() - SALES_KEPT)
 	game.today["sales"] = entries
@@ -1086,12 +1296,16 @@ static func full_moon(day: int) -> bool:
 ## market's day is the game clock's day (GameClock: one real second a game minute; the day starts at midnight).
 ## These are pure functions of UTC, like the clock (the rules never read the clock's node).
 static func game_day(unix: int) -> int:
-	return int(floor(float(unix - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE) / float(MARKET_SECONDS))) + 1
+	return int(floor(float(unix + time_shift - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE) / float(MARKET_SECONDS))) + 1
+
+
+## D627: the player's moved clock (game minutes = real seconds), so a market day ends at the clock's midnight.
+static var time_shift: int = 0
 
 
 ## When a game day began (UTC).
 static func day_start(day: int) -> int:
-	return GameClock.DEFAULT_EPOCH - GameClock.DEFAULT_START_MINUTE + (day - 1) * MARKET_SECONDS
+	return GameClock.DEFAULT_EPOCH - GameClock.DEFAULT_START_MINUTE + (day - 1) * MARKET_SECONDS - time_shift
 
 
 ## The hour of the game day at `unix` (0..24).
@@ -1323,6 +1537,48 @@ func _setup_stall(r: BackendRequest) -> BackendResult:
 		game.record(&"stock", put)
 	var out := _ok()
 	out.data = {"shelf": fresh, "put": put}
+	return out
+
+
+## D668 (the owner: "the goods stay on the list at 0 and the stall sells nothing when all of them are out; in setup, a
+## switch letting the seller change the list to restock, on by default, with a short explanation that off, the seller
+## keeps the player's list"): set_seller_swap {store, on}; seller_swap {store, out, in, by}: a good on the list sold out
+## (none on the shelf, none in the storehouse) gives its place, and its quantity, to another of the store's goods the
+## storehouse has, not on the list yet.
+func _set_seller_swap(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if store.is_empty():
+		return _no(&"bad_request")
+	if bool(r.payload.get("on", true)):
+		game.seller_fixed.erase(store)
+	else:
+		game.seller_fixed[store] = true
+	return _ok()
+
+
+func _seller_swap(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var out_id := String(r.payload.get("out", ""))
+	var in_id := String(r.payload.get("in", ""))
+	if game.seller_fixed.has(store) or game.sellers_at(store, true).is_empty():
+		return _no(&"bad_request")
+	var setup: Dictionary = game.setups.get(store, {})
+	var order: Array = setup.get("order", [])
+	var qty: Dictionary = setup.get("qty", {})
+	var shelf: Dictionary = game.stock.get(store, {})
+	var item: ItemData = game.items.get(StringName(in_id)) as ItemData
+	if not order.has(out_id) or order.has(in_id) or item == null or String(item.store) != game.family_of(store):
+		return _no(&"bad_request")
+	if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
+		return _no(&"not_ready")
+	order[order.find(out_id)] = in_id
+	qty[in_id] = maxi(1, int(qty.get(out_id, 1)))
+	qty.erase(out_id)
+	shelf.erase(out_id)
+	game.stock[store] = shelf
+	game.setups[store] = {"order": order, "qty": qty}
+	var out := _ok()
+	out.data = {"out": out_id, "in": in_id}
 	return out
 
 
@@ -1892,6 +2148,7 @@ func market_grid() -> MarketGrid:
 		_grid = MarketGrid.new(load(MARKET_TERRAIN) as WorldTerrain)
 	_grid.clear_pieces()
 	_grid.owned = game.land_plots
+	_grid.waters = game.water_plots  # (D619; D640: the parts bought)
 	for p: Variant in game.market_pieces:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
 		if d != null:
@@ -2025,6 +2282,14 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 
 ## The free dirt path to a building placed away from the paths (its cells; each piece can be moved or stored later).
 ## `for_uid`: the building it was laid for (undoing that building takes its path away too).
+## D605 (the owner: "moving a stall, store, home or restaurant should take its path away too"): the dirt path laid to
+## the road for `for_uid` goes (when it moves, is put back or sold); a move lays a new one if it needs one.
+func _drop_laid_path(for_uid: String) -> void:
+	for q: Variant in game.market_pieces.duplicate():
+		if String((q as Dictionary).get("laid_for", "")) == for_uid:
+			game.market_pieces.erase(q)
+
+
 func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
 	var laid: Array = []
 	for c: Vector2i in route:
@@ -2081,6 +2346,9 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 		return _no(&"fixed")
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
+	var old_path: Array = game.market_pieces.filter(func(piece: Variant) -> bool:
+		return String((piece as Dictionary).get("laid_for", "")) == String(p.uid))
+	_drop_laid_path(String(p.uid))  # (D605: its old path goes; a new one is laid below when it needs one)
 	var grid: MarketGrid = market_grid()
 	var q: int = grid.free_quarter(d, at, turn, String(p.uid), clampi(int(r.payload.get("q", -1)), -1, 3))
 	var spot: Dictionary = grid.place_check(d, at, turn, String(p.uid), q)  # (polish-01 item 39)
@@ -2090,6 +2358,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 		route = grid.route_to_road(d, at, turn, 24, String(p.uid), q)
 		why = &""
 	if why != &"":
+		game.market_pieces.append_array(old_path)  # (refused: it stays, and so does its path)
 		return _no(why)
 	var from := Vector2i(int(p.x), int(p.z))
 	var from_turn: int = int(p.turn)
@@ -2151,6 +2420,7 @@ func _store_piece(r: BackendRequest) -> BackendResult:
 		return _no(&"fixed")
 	_store_riders(String(p.uid))  # (polish-01 item 39: what sits on it goes to storage first)
 	game.market_pieces.erase(p)
+	_drop_laid_path(String(p.uid))  # (D605)
 	if not bool(p.get("bp", false)):
 		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
 	_sync_lots()
@@ -2266,6 +2536,10 @@ func _rush(r: BackendRequest) -> BackendResult:
 			all[j]["start"] = int(all[j].start) - left
 			_set_jobs(ws, all)
 	game.record(&"rush")
+	if kind == "field":  # (D625: the chapter's "Rush the growing tea" and "Rush the green tea being made")
+		game.record(&"rush_field")
+	elif kind in ["craft", "job"]:
+		game.record(&"rush_make")
 	var out := _ok()
 	out.data = {"seconds": left}
 	return out
@@ -2290,6 +2564,7 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(String(item)), int(game.stock[uid][item]))
 	game.stock.erase(uid)
 	game.market_pieces.erase(p)
+	_drop_laid_path(uid)  # (D605)
 	var back: int = 0 if bool(p.get("bp", false)) else int(floor(d.cost * RESELL_SHARE))
 	game.coins += back
 	game.earn("resale", back)
@@ -2660,9 +2935,7 @@ func _undo_place(r: BackendRequest) -> BackendResult:
 	if d == null or d.fixed:
 		return _no(&"fixed")
 	game.market_pieces.erase(p)
-	for q: Variant in game.market_pieces.duplicate():  # (the path laid for it goes too)
-		if String((q as Dictionary).get("laid_for", "")) == String(p.uid):
-			game.market_pieces.erase(q)
+	_drop_laid_path(String(p.uid))  # (the path laid for it goes too)
 	if int(p.get("paid", 0)) > 0:
 		game.coins += int(p.paid)
 		game.spend("buildings", -int(p.paid))
@@ -3293,12 +3566,27 @@ static func care_needed(state: GameState, plot: String) -> String:
 ## (its timer restarted from the care before): the fruit grows on from the last harvest, ripe at once if its time has
 ## passed.
 ##   care_plant {plot}
+## D631 (the owner, "Not possible right now" on Clear the old shoots: "the care after a harvest should always work, with
+## no time limit; and it costs a few coins"): asked when there is nothing left to do (an orchard keeper got there
+## first) it is no refusal, nothing happens; the player's own care costs CARE_COINS (a keeper's is part of their wage).
+const CARE_COINS: int = 5
+
+
 func _care_plant(r: BackendRequest) -> BackendResult:
 	var plot := String(r.payload.get("plot", ""))
-	if care_needed(game, plot).is_empty():
+	if not game.orchard.has(plot):
 		return _no(&"bad_request")
+	if care_needed(game, plot).is_empty():
+		var nothing := _ok()
+		nothing.data = {"care": ""}
+		return nothing
+	var by_staff: bool = r.payload.has("by")
+	if not by_staff and game.coins < CARE_COINS:
+		return _no(&"not_enough_coins")
+	if not by_staff:
+		game.coins -= CARE_COINS
+		game.spend("trees", CARE_COINS)
 	var o: Dictionary = game.orchard[plot]
-	var t: TreeData = game.tree_types.get(StringName(o.tree)) as TreeData
 	var care: String = String(o.care)
 	o.erase("care")
 	game.add_xp(2)
@@ -3349,16 +3637,14 @@ func _plant_tree(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if game.orchard.has(plot):
 		return _no(&"field_busy")
-	if plot.begins_with("tree:"):  # (free ground: in the meadow, room round it)
+	if plot.begins_with("tree:"):  # (free ground)
+		# D630 (the owner: "why can't a tree be planted anywhere like the objects? change it"): anywhere on the farm's
+		# own land, like any object (no tree meadow, no room kept round it); on water only a bought water
 		var at: Vector3 = free_tree_position(plot)
-		if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
+		if at == Vector3.INF:
 			return _no(&"not_here")
 		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
 			return _no(&"outside_land")  # (D582)
-		for other: String in game.orchard:
-			var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
-			if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
-				return _no(&"too_close")
 	if int(game.saplings.get(tree, 0)) <= 0:
 		return _no(&"no_saplings")
 	game.saplings[tree] = int(game.saplings[tree]) - 1
@@ -3382,16 +3668,10 @@ func _move_tree(r: BackendRequest) -> BackendResult:
 	if game.orchard.has(to):
 		return _no(&"field_busy")
 	var at: Vector3 = free_tree_position(to)
-	if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
+	if at == Vector3.INF:
 		return _no(&"not_here")
 	if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
-		return _no(&"outside_land")  # (D582)
-	for other: String in game.orchard:
-		if other == from:
-			continue
-		var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
-		if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
-			return _no(&"too_close")
+		return _no(&"outside_land")  # (D582; D630: anywhere on the farm's land, like any object)
 	game.orchard[to] = game.orchard[from]
 	game.orchard.erase(from)
 	return _ok()
@@ -3627,13 +3907,23 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		n *= 2
 	if n > 0:
 		game.add_item(find.item, n)
+	var extra: String = ""  # (D599: rocks may give an iron ore or a lump of clay too)
+	if n > 0 and not find.extras.is_empty():
+		var pick: float = rng.randf()
+		for k: Variant in find.extras:
+			pick -= float(find.extras[k])
+			if pick < 0.0 and game.items.has(StringName(String(k))):
+				extra = String(k)
+				game.add_item(StringName(extra), 1)
+				break
 	game.gathered[spot] = game.now()
 	game.gather_wait[spot] = find.respawn_seconds
 	game.add_xp(2 + 2 * int(find.tier))
 	game.record(&"gather")
 	game.record(StringName("find_" + String(find.id)))
 	var out := _ok()
-	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus}
+	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus,
+		"extra": extra}
 	if not nothing:
 		_drop(out, "gather", r)
 	return out
@@ -3786,7 +4076,8 @@ func _let_go(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	game.staff.erase(who)
 	for o: Variant in game.taken:  # (their order comes back to the player)
-		(o as Dictionary).erase("staff") if String((o as Dictionary).get("staff", "")) == who else null
+		if String((o as Dictionary).get("staff", "")) == who:
+			(o as Dictionary).erase("staff")
 	return _ok()
 
 
@@ -3933,6 +4224,16 @@ func _open_water(r: BackendRequest) -> BackendResult:
 	return _ok()
 
 
+## D659 (the owner: "for the farm helper and the fisherman, a time for each fish: about 18 s, shorter as they level up,
+## to 8 s"): a helper's seconds a catch at their level (1–5).
+static func helper_fish_seconds(level: int) -> int:
+	return int(round(lerpf(18.0, 8.0, clampf((level - 1) / float(STAFF_MAX_LEVEL - 1), 0.0, 1.0))))
+
+
+static func helper_fish_left(state: GameState, who: String) -> int:
+	return maxi(0, int((state.staff.get(who, {}) as Dictionary).get("fish_next", 0)) - state.now())
+
+
 static func fish_left(state: GameState, spot: String, water: String) -> int:
 	if not state.fished.has(spot):
 		return 0
@@ -3948,33 +4249,86 @@ func _fish(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if not game.waters_open.has(water):
 		return _no(&"water_closed")
-	if fish_left(game, spot, water) > 0:
+	# D651 (the owner: "a farm helper hired for fishing just stands there; the player can fish too, with a rod from
+	# Tama's store or Iwao's"): a part of the farm's water the player owns is a spot ("fishing:<part>"); the player's
+	# own catch there wears their rod (a helper brings their own)
+	var part: String = spot.trim_prefix("fishing:")
+	if not part.is_valid_int() and not game.water_plots.has(part):  # (D656: the market's parts too)
+		return _no(&"water_closed")
+	var by: String = String(r.payload.get("by", ""))
+	if by.is_empty() or part.is_valid_int():
+		if fish_left(game, spot, water) > 0:
+			return _no(&"not_ready")
+	elif helper_fish_left(game, by) > 0:  # (D659: a helper at a water part: their own catch time)
 		return _no(&"not_ready")
-	var pool: Array[ItemData] = []
-	for item: ItemData in game.items.values():
-		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
-			pool.append(item)
-	if pool.is_empty():
-		return _no(&"bad_request")
-	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
-	var roll: int = hash(spot + str(game.now()))
-	# (the timing catch, D100: "perfect" 2–3 and the finer catch two times in three; "good" 1–2, a third; "miss" 1, the plain)
+	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
+		return _no(&"no_tool")
+	var roll: int = hash(spot + str(game.now()) + by)
 	var quality := String(r.payload.get("timing", "good"))
-	var finer: bool = pool.size() > 1 and (posmod(roll, 3) < 2 if quality == "perfect" else (posmod(roll, 3) == 2 if quality == "good" else false))
-	var catch: ItemData = pool[pool.size() - 1] if finer else pool[0]
-	var n: int = 1 + posmod(roll >> 3, 2) + (1 if quality == "perfect" else 0)
-	if quality == "miss":
-		n = 1
+	# D662 (the owner: "fishing like Hibi Town"): what bites was chosen when the line went in (cast_line: its shadow
+	# showed its size); a strike too early or too late and it gets away. Helpers, Tetsu and the old timing catch: a roll
+	# now (helpers mostly the common fish).
+	var catch: ItemData = null
+	var cast: Dictionary = _casts.get(spot, {})
+	if by.is_empty() and not cast.is_empty():
+		_casts.erase(spot)
+		if quality == "miss" or game.now() > int(cast.until):
+			if part.is_valid_int():
+				game.fished[spot] = game.now()  # (a pond spot rests anyway)
+			return _no(&"got_away")
+		catch = game.items.get(StringName(String(cast.item))) as ItemData
+	if catch == null:
+		catch = CatchRoll.roll(game, water, CatchRoll.HELPER if not by.is_empty() else (CatchRoll.PERFECT if quality == "perfect" else CatchRoll.PLAYER), roll)
+	if catch == null:
+		return _no(&"bad_request")
+	# (how many: the common ones 1–2, a perfect strike one more; a rare one or better, junk: just the one)
+	var n: int = 1 if CatchRoll.rank(catch) >= 2 or catch.catch_kind == &"junk" else 1 + posmod(roll >> 3, 2) + (1 if quality == "perfect" else 0)
+	var first: bool = int(game.lifetime.get("catch_" + String(catch.id), 0)) == 0
 	if not has_room(n):
 		return _no(&"storehouse_full")
 	game.add_item(catch.id, n)
 	game.record(StringName("catch_" + String(catch.id)), n)  # (the Fish Book: D98)
-	game.fished[spot] = game.now()
+	if by.is_empty() and CatchRoll.is_rare(catch):
+		game.record(&"catch_rare")  # (D671: a day's challenge)
+	if by.is_empty() or part.is_valid_int():
+		game.fished[spot] = game.now()
+	elif game.staff.has(by):
+		game.staff[by]["fish_next"] = game.now() + helper_fish_seconds(int(game.staff[by].get("level", 1)))
+	if bool(r.payload.get("rod", false)):
+		use_tool(game, "tool_rod")
 	game.add_xp(catch.xp * n)
 	game.record(&"fish")
 	game.tally("harvests", n)
 	var out := _ok()
-	out.data = {"item": String(catch.id), "count": n}
+	out.data = {"item": String(catch.id), "count": n, "rarity": String(catch.rarity), "kind": String(catch.catch_kind), "new": first}
+	return out
+
+
+## D662: the player's line goes in: what will bite is chosen now (its shadow's size is shown, a hint, never a promise);
+## the strike must come within its time (reel_in through _fish with "cast"). One cast a spot at a time.
+const CAST_WINDOW: int = 40
+var _casts: Dictionary = {}  # spot -> {item, until}
+
+
+func _cast_line(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	var water := String(r.payload.get("water", ""))
+	var part: String = spot.trim_prefix("fishing:")
+	if not spot.begins_with("fishing:") or not WATERS.has(water) or not game.waters_open.has(water):
+		return _no(&"water_closed")
+	if not part.is_valid_int() and not game.water_plots.has(part):
+		return _no(&"water_closed")
+	if part.is_valid_int() and fish_left(game, spot, water) > 0:
+		return _no(&"not_ready")
+	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
+		return _no(&"no_tool")
+	var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.PLAYER, hash(spot + str(game.now()) + str(game.next_uid)))
+	if catch == null:
+		return _no(&"bad_request")
+	game.next_uid += 1
+	_casts[spot] = {"item": String(catch.id), "until": game.now() + CAST_WINDOW}
+	var out := _ok()
+	out.data = {"shadow": String(catch.shadow)}
 	return out
 
 
@@ -4014,25 +4368,21 @@ func _empty_trap(r: BackendRequest) -> BackendResult:
 	if trap_left(game, spot) != 0:
 		return _no(&"not_ready")
 	var water := String(game.traps[spot].water)
-	var pool: Array[ItemData] = []
-	for item: ItemData in game.items.values():
-		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
-			pool.append(item)
-	if pool.is_empty():
-		return _no(&"bad_request")
 	if not has_room(TRAP_CATCH):
 		return _no(&"storehouse_full")
-	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
-	var roll: int = hash("trap" + spot + str(game.traps[spot].ready))
-	var catch: ItemData = pool[0] if pool.size() == 1 or posmod(roll, 3) < 2 else pool[pool.size() - 1]
+	# (D662: a trap catches as the helpers do, mostly the common fish: three of one, or a single rarer thing)
+	var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.HELPER, hash("trap" + spot + str(game.traps[spot].ready)))
+	if catch == null:
+		return _no(&"bad_request")
+	var n: int = TRAP_CATCH if CatchRoll.rank(catch) == 0 and catch.catch_kind != &"junk" else 1
 	game.traps.erase(spot)
-	game.add_item(catch.id, TRAP_CATCH)
-	game.record(StringName("catch_" + String(catch.id)), TRAP_CATCH)
+	game.add_item(catch.id, n)
+	game.record(StringName("catch_" + String(catch.id)), n)
 	game.record(&"fish")
-	game.add_xp(catch.xp * TRAP_CATCH)
-	game.tally("harvests", TRAP_CATCH)
+	game.add_xp(catch.xp * n)
+	game.tally("harvests", n)
 	var out := _ok()
-	out.data = {"item": String(catch.id), "count": TRAP_CATCH}
+	out.data = {"item": String(catch.id), "count": n}
 	return out
 
 

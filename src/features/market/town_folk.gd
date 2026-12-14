@@ -99,11 +99,17 @@ func _top_up() -> void:
 		if data != null and for_night == night and not market.present_ids.has(id) and not market.busy_ids.has(id):
 			_spawn(id, night, data)
 			return
-	var wanted: int = NIGHT_COUNT if night else DAY_COUNT
+	var wanted: int = _wanted(night)
 	var out: int = _loading.size()
 	for c: MarketCharacter in folk.keys():
 		if is_instance_valid(c) and c.shown == (MarketCharacter.Shown.NIGHT if night else MarketCharacter.Shown.DAY):
 			out += 1
+	if out > wanted:  # (D595: more out than the town has citizens for: one goes home, a check at a time)
+		for c: MarketCharacter in folk.keys():
+			if is_instance_valid(c) and c.shown == (MarketCharacter.Shown.NIGHT if night else MarketCharacter.Shown.DAY):
+				c.leaving = true
+				_leave(c)
+				return
 	if out >= wanted:
 		return
 	var pool: Array[StringName] = (_night_ids if night else _day_ids).filter(func(id: StringName) -> bool:
@@ -115,6 +121,16 @@ func _top_up() -> void:
 		_spawn(pick, night)
 	elif ResourceLoader.load_threaded_request(_path_of(pick), "", true) == OK:
 		_loading[pick] = night
+
+
+## D595 (the owner: "why so many people in town when there are no stalls, stores or homes yet?"): the strolling crowd
+## is the town's own: by day one walker a citizen (at most DAY_COUNT), by night half as many spirits (at most
+## NIGHT_COUNT); an empty town has no one strolling. Without a game (look-dev, captures) the full crowd.
+func _wanted(night: bool) -> int:
+	if market == null or market.game == null:
+		return NIGHT_COUNT if night else DAY_COUNT
+	var citizens: int = market.game.residents.size()
+	return mini(NIGHT_COUNT, citizens / 2) if night else mini(DAY_COUNT, citizens)
 
 
 ## walker id -> for the night (their model being read in the background)

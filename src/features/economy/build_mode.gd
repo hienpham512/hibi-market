@@ -174,6 +174,28 @@ func shop_sections() -> Array:
 			var kb: int = 2 if int(b.unlock) > game.level else (1 if not String(b.get("blocked", "")).is_empty() else 0)
 			return ka < kb or (ka == kb and int(a.unlock) < int(b.unlock)))
 	var land: Array = []
+	# D611 (the owner, the Land tab empty: "this is so wrong"): it showed plots to place only once every plot of the
+	# field and the paddies was bought; now the field's next plot, the next paddy and the meadows (each opening the land
+	# for sale at its tab), then the plots to place anywhere once those are all yours
+	for paddy: bool in [false, true]:
+		var steps: Array = MarketRules.PADDY_BLOCKS if paddy else MarketRules.LAND_BLOCKS
+		var bought: int = game.paddy_land if paddy else game.farm_land
+		if bought < steps.size():
+			var tab_paddy: bool = paddy
+			land.append({"key": "land:" + ("paddy" if paddy else "field"), "icon": "rice" if paddy else "seed_bag",
+				"name": tr("Next paddy · joins your paddies") if paddy else tr("Next plot · joins your field"),
+				"price": int(steps[bought][0]), "unlock": int(steps[bought][1]), "owned": 0,
+				"what": tr("%d of %d bought") % [bought, steps.size()],
+				"open": func() -> void: play.open_land_sale(tab_paddy)})
+	var areas_left: int = FarmLandRules.AREAS.keys().filter(func(a: Variant) -> bool: return not game.farm_areas.has(String(a))).size()
+	if areas_left > 0:
+		var first_area: Array = FarmLandRules.AREAS[FarmLandRules.AREAS.keys().filter(func(a: Variant) -> bool: return not game.farm_areas.has(String(a)))[0]]
+		land.append({"key": "land:area", "icon": "land", "name": tr("More land: a meadow for the farm"), "price": int(first_area[1]),
+			"unlock": int(first_area[2]), "owned": 0, "what": tr("%d meadows left") % areas_left,
+			"open": func() -> void:
+				play.open_land_sale(false)
+				if is_instance_valid(play._window):
+					play._window.show_tab(2)})
 	for kind: String in ["plot", "paddy"]:  # (D489: no ponds to fish in for sale)
 		if FarmLandRules.can_place_more(game, kind == "paddy"):
 			land.append(plot_entry(kind))
@@ -452,11 +474,11 @@ func _update_hint() -> void:
 	elif held.is_empty() and tree_mode:
 		hud.hint(tr("Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"))
 	elif held.is_empty() and not chosen.is_empty():  # (D572: the keys for the chosen thing)
-		hud.hint(tr("Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"))
+		hud.hint(tr("Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615: the player's keys)
 	elif held.is_empty():
 		hud.hint(tr("Click something to move it, or Place... · Done keeps it all, Discard undoes it"))
 	else:
-		hud.hint(tr("Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"))
+		hud.hint(tr("Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615)
 
 
 # --- placing --------------------------------------------------------------------------------------------------------
@@ -503,8 +525,8 @@ func _model_of(entry: Dictionary) -> Node3D:
 		"building":
 			path = String((entry.building as FarmBuildingData).models[0])
 		"plot":
-			var scene: PackedScene = play._plot_model(play.place(), String(entry.plot_kind) == "paddy", String(entry.plot_kind))
-			return scene.instantiate() as Node3D if scene != null else null
+			var plot_scene: PackedScene = play._plot_model(play.place(), String(entry.plot_kind) == "paddy", String(entry.plot_kind))
+			return plot_scene.instantiate() as Node3D if plot_scene != null else null
 		_:
 			path = String((entry.entry.levels as Array)[0])
 	var scene := load(path) as PackedScene
@@ -767,8 +789,10 @@ func _process(_delta: float) -> void:
 		or session.left(String(held.entry.key), _owned(String(held.entry.key))) > 0
 	_valid = in_stock and _room(p, at)
 	_show_ring(p, at)
-	_bar.show_x(_screen_top(node))
-	if String(held.type) == "piece":  # (D572: Sell and Put back over a placed piece being moved)
+	_bar.show_x(Vector2.INF if _dragging else _screen_top(node))  # (D587, the owner: "while dragging, no Sell, Put back or ✕")
+	if _dragging and _bar._pill.visible:
+		_bar.hide_pill()
+	if String(held.type) == "piece" and not _dragging:  # (D572: Sell and Put back over a placed piece being moved)
 		var top: Vector2 = _screen_top(node)
 		if not _bar._pill.visible:
 			var piece: PlacePiece = p.layout.pieces[int(held.index)]
@@ -820,28 +844,21 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 		var pnode: Node3D = held.node
 		pnode.remove_meta(&"foot_key")
 		return Overlap.has_room(p, Overlap.footprint(pnode), [pnode])
-	if held.type == "tree":  # (polish-04 #12: a planted tree moved: where a tree can grow, not on another)
-		if play.free_ground(p, at) != &"":
+	if held.type == "tree" or (held.type == "new" and String(held.entry.kind) == "sapling"):
+		# D630 (the owner: "why can't a tree be planted anywhere like the objects? change it"): a tree goes anywhere on
+		# the farm's land like any object (no tree meadow, no room round it); on water only a bought water
+		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
 			return false
-		for key: String in game.orchard:
-			if key.begins_with("tree:") and key != String(held.key):
-				var o: Vector3 = MarketRules.free_tree_position(key)
-				if Vector2(o.x - at.x, o.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
-					return false
-		return MarketRules.FREE_TREE_AREA.has_point(Vector2(at.x, at.z)) and FarmLandRules.on_farm_land(game, Vector2(at.x, at.z))
-	if held.type == "new" and String(held.entry.kind) == "sapling":
-		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):  # (D582)
-			return false
-		if play.free_ground(p, at) != &"" or not play.free_tree_at(at).is_empty():
-			return false
-		for op: Dictionary in _ops:  # (nor beside another sapling set down this session)
-			if bool(op.alive) and String(op.kind) == "tree" and Vector2(op.at.x - at.x, op.at.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
-				return false
-		return true
+		return not (p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL
+			and not game.water_plots.has(MarketRules.farm_water_plot_at(p.terrain, at.x, at.z)))  # (D641)
 	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
 	# D582 (the owner: "anywhere they want, on condition they have bought that land"): on the farm's own land (the
 	# base land and the meadows bought)
 	if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
+		return false
+	# D619 (the owner: "the water must be bought too, then things may go on it"): on the water, that water bought
+	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL \
+			and not game.water_plots.has(MarketRules.farm_water_plot_at(p.terrain, at.x, at.z)):  # (D641: that part bought)
 		return false
 	if tile:
 		return true
@@ -1214,35 +1231,39 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
-	match key.keycode:
-		KEY_G:
-			if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
-				toggle()
-		KEY_R:
-			if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":
-				_on_action("move")  # (D572: R on a chosen thing picks it up to turn it)
-			if active and not held.is_empty():
-				# (D252: decorations and trees turn 15° a press, buildings a quarter; D572: Shift+R turns back)
-				var step: float = 90.0 if held.type == "building" else 15.0
-				held.yaw = fposmod(float(held.yaw) + (-step if key.shift_pressed else step), 360.0)
-		KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:  # (D572: + and − step through the sizes)
-			if active:
-				_resize(1)
-		KEY_MINUS, KEY_KP_SUBTRACT:
-			if active:
-				_resize(-1)
-		KEY_Z:
-			if active and (key.ctrl_pressed or key.meta_pressed):
-				session.redo() if key.shift_pressed else session.undo()
-		KEY_Y:
-			if active and (key.ctrl_pressed or key.meta_pressed):
+	# (D615: the player's own keys, Controls)
+	if Controls.pressed(event, &"hibi_build"):
+		if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
+			toggle()
+	elif Controls.pressed(event, &"hibi_turn"):
+		if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":
+			_on_action("move")  # (D572: R on a chosen thing picks it up to turn it)
+		if active and not held.is_empty():
+			# (D252: decorations and trees turn 15° a press, buildings a quarter; D572: Shift+R turns back)
+			var step: float = 90.0 if held.type == "building" else 15.0
+			held.yaw = fposmod(float(held.yaw) + (-step if key.shift_pressed else step), 360.0)
+	elif Controls.pressed(event, &"hibi_bigger"):  # (D572: + and − step through the sizes)
+		if active:
+			_resize(1)
+	elif Controls.pressed(event, &"hibi_smaller"):
+		if active:
+			_resize(-1)
+	elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_undo"):
+		if active:
+			if key.shift_pressed:
 				session.redo()
-		KEY_X:  # (D572: X puts it back, Delete sells it)
-			if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
-				_on_action("store")
-		KEY_DELETE, KEY_BACKSPACE:
-			if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
-				_on_action("sell")
+			else:
+				session.undo()
+	elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_redo"):
+		if active:
+			session.redo()
+	elif Controls.pressed(event, &"hibi_put_back"):  # (D572: X puts it back, Delete sells it)
+		if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
+			_on_action("store")
+	elif Controls.pressed(event, &"hibi_sell"):
+		if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
+			_on_action("sell")
+	match key.keycode:
 		KEY_ESCAPE:
 			if active and not held.is_empty():
 				_cancel_hand()

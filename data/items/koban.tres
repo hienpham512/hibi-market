@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"koban"
+display_name = "Gold koban coin"
+kind = 4
+price = 300
+colour = Color(0.96, 0.82, 0.36, 1)
+unlock_level = 10
+xp = 20
+store = &""
+water = &"river"
+rarity = &"legendary"
+catch_kind = &"junk"
+shadow = &"tiny"

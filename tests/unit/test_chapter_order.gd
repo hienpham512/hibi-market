@@ -13,6 +13,10 @@ const NEEDS: Dictionary = {
 	"residents": ["resident", "build_home"], "place_decor": ["start"], "place_lantern": ["start"],
 	"atmosphere": ["place_decor", "place_lantern"], "order": ["sell"], "build_chicken_coop": ["start"],
 	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"], "stall_level": ["start"],
+	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "helpers_night": ["start"],  # (D606)
+	"plant_tea_leaves": ["start"], "grow_tea_leaves": ["plant_tea_leaves"],  # (D624)
+	"rush_field": ["plant", "plant_tea_leaves"], "rush_make": ["make_mochi", "make_green_tea"],  # (D625)
+	"fishers": ["start"], "waters": ["start"], "fish": ["waters"], "bridges": ["start"], "restaurants": ["start"], "market_land": ["start"],
 }
 
 

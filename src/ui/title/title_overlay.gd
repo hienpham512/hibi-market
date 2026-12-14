@@ -155,6 +155,7 @@ func _build_settings() -> void:
 	scroll_auto.button_pressed = DayRecordScroll.auto_close()
 	scroll_auto.toggled.connect(func(on: bool) -> void: DayRecordScroll.set_auto_close(on))
 	_settings.add_child(scroll_auto)
+	_build_controls()
 	if OS.is_debug_build():  # (the owner's tools: never in a release build; not translated)
 		var dev_word: String = "Developer"  # (not a game text: kept out of the translations)
 		var dev: Label = UiStyle.label(dev_word, 10, UiStyle.MUTED)
@@ -242,6 +243,71 @@ func _unhandled_input(event: InputEvent) -> void:
 			_main.visible = true
 		else:
 			queue_free()
+
+
+## D615 (the owner: "control options in Settings so the player can set the shortcuts themselves"): every shortcut by
+## its group, its key on a button: click it, press the new key (Esc keeps the old one); Reset brings the default keys.
+var _key_buttons: Dictionary = {}  # action -> its button
+var _listening: StringName = &""
+
+
+func _build_controls() -> void:
+	_settings.add_child(UiStyle.label(tr("Controls"), 10, UiStyle.MUTED))
+	var group: String = ""
+	var grid: GridContainer = null
+	for a: Array in Controls.ACTIONS:
+		if String(a[2]) != group:
+			group = String(a[2])
+			var g: Label = UiStyle.label(tr(group), 9, Color("ffd27a"))
+			_settings.add_child(g)
+			grid = GridContainer.new()
+			grid.columns = 2
+			grid.add_theme_constant_override(&"h_separation", 12)
+			grid.add_theme_constant_override(&"v_separation", 4)
+			_settings.add_child(grid)
+		var words: Label = UiStyle.label(tr(String(a[1])), 10, UiStyle.TEXT)
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(words)
+		var action: StringName = a[0]
+		var b: Button = UiStyle.button(Controls.key_text(action), 10)
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		b.custom_minimum_size = Vector2(110, 28)
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(func() -> void: _listen(action))
+		grid.add_child(b)
+		_key_buttons[action] = b
+	var reset: Button = UiStyle.button(tr("Reset to the default keys"), 10)
+	reset.focus_mode = Control.FOCUS_NONE
+	reset.pressed.connect(func() -> void:
+		Controls.reset()
+		_listening = &""
+		_show_keys())
+	_settings.add_child(reset)
+
+
+func _listen(action: StringName) -> void:
+	_listening = action
+	_show_keys()
+
+
+func _show_keys() -> void:
+	for action: Variant in _key_buttons:
+		var b: Button = _key_buttons[action]
+		if is_instance_valid(b):
+			b.text = tr("Press a key…") if action == _listening else Controls.key_text(action)
+
+
+func _input(event: InputEvent) -> void:
+	if _listening == &"":
+		return
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	get_viewport().set_input_as_handled()  # (the key is the new shortcut, not a command)
+	if key.keycode != KEY_ESCAPE:
+		Controls.set_key(_listening, key.keycode if key.keycode != KEY_NONE else key.physical_keycode)
+	_listening = &""
+	_show_keys()
 
 
 ## D556: the settings list as tall as its rows, never taller than the screen allows (it scrolls past that).

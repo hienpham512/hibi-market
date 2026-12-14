@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"ukidama"
+display_name = "Glass fishing float"
+kind = 4
+price = 8
+colour = Color(0.46, 0.72, 0.66, 1)
+unlock_level = 12
+xp = 2
+store = &""
+water = &"sea"
+rarity = &"uncommon"
+catch_kind = &"junk"
+shadow = &"small"

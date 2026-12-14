@@ -13,3 +13,6 @@ unlock_level = 8
 xp = 5
 store = &"fish"
 water = &"lake"
+rarity = &"common"
+catch_kind = &"creature"
+shadow = &"tiny"

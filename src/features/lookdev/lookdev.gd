@@ -85,6 +85,7 @@ func _ready() -> void:
 	await BuildBudget.pause()  # (D462: while loading, the screen gets its frames between the steps)
 	await _build_ground()
 	await BuildBudget.pause()
+	@warning_ignore("redundant_await")  # (a place may build over several frames: its override awaits)
 	var lanterns: Array[Vector3] = merge_points(await _build_props(), 0.8)
 	for at: Vector3 in lanterns:
 		lighting.add_lantern(at)

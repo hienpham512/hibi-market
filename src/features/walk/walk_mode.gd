@@ -69,7 +69,10 @@ func start() -> void:
 	place.camera.input_enabled = false
 	yaw = 0.0
 	active = true
-	play.hud.hint(tr("Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"))
+	var moves: String = "".join([Controls.key_text(&"hibi_walk_forward"), Controls.key_text(&"hibi_walk_left"),
+		Controls.key_text(&"hibi_walk_back"), Controls.key_text(&"hibi_walk_right")])  # (D615: the player's keys)
+	play.hud.hint(tr("Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop")
+		% [moves, Controls.key_text(&"hibi_use"), Controls.key_text(&"hibi_walk")])
 	_place_camera()
 
 
@@ -174,8 +177,8 @@ func _process(delta: float) -> void:
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 	var want := Vector3.ZERO
 	if not _typing():
-		want += fwd * (float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)) - float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)))
-		want += right * (float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)))
+		want += fwd * Input.get_axis(&"hibi_walk_back", &"hibi_walk_forward")  # (D615: the player's keys)
+		want += right * Input.get_axis(&"hibi_walk_left", &"hibi_walk_right")
 	var moving: bool = want.length() > 0.01
 	if moving:
 		var speed: float = RUN_SPEED if Input.is_key_pressed(KEY_SHIFT) else WALK_SPEED
@@ -271,7 +274,7 @@ func _place_camera() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_V and not _typing() and play.place() != null \
+	if Controls.pressed(event, &"hibi_walk") and not _typing() and play.place() != null \
 			and not play.build.active and not (play.builder != null and play.builder.active):
 		toggle()
 		get_viewport().set_input_as_handled()
@@ -282,7 +285,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		stop()
 		get_viewport().set_input_as_handled()
 		return
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_E and not _typing():
+	if Controls.pressed(event, &"hibi_use") and not _typing():
 		_use_in_front()  # (D579)
 		get_viewport().set_input_as_handled()
 		return

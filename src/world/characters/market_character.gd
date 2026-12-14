@@ -304,6 +304,30 @@ func _process(delta: float) -> void:
 		_set_state(&"idle")
 
 
+## D591 (the owner: "customers with hands hold the umbrella, food or drink in one hand, sitting, standing and
+## walking"): `thing`, inside `container` (the old placement by the body, kept for those without hands), goes into the
+## right hand instead when the character has one (HandHold), the arm raised to hold it; when `container` goes, the hand
+## lets go. `size`: its scale in the world; `offset` from the hand; `high`: the forearm up (an umbrella).
+func hold_item(container: Node3D, thing: Node3D, size: float = 1.0, offset: Vector3 = Vector3.ZERO, high: bool = false) -> void:
+	if not is_node_ready():
+		ready.connect(func() -> void: hold_item(container, thing, size, offset, high), CONNECT_ONE_SHOT)
+		return
+	if not is_instance_valid(container) or not is_instance_valid(thing):
+		return
+	var h: HandHold = HandHold.of(self, model)
+	if h == null:
+		return  # (no hands: it stays where it was put)
+	var keep_turn: Vector3 = thing.rotation
+	if thing.get_parent() != null:
+		thing.get_parent().remove_child(thing)
+	thing.scale = Vector3.ONE
+	thing.rotation = keep_turn
+	h.hold(thing, size, offset, high)
+	container.tree_exiting.connect(func() -> void:
+		if is_instance_valid(h) and h.held() == thing:
+			h.release())
+
+
 func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 	var form := Form.new()
 	form.model = scene.instantiate() as Node3D

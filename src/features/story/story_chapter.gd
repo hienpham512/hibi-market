@@ -8,3 +8,7 @@ extends Resource
 @export var title: String = ""
 @export var intro: PackedStringArray = PackedStringArray()
 @export var outro: PackedStringArray = PackedStringArray()
+## D606 (the owner: "the chapters' book with details: characters and decorations"): who is in it (character ids) and
+## what it is about (icon ids), shown on its page.
+@export var people: PackedStringArray = PackedStringArray()
+@export var pictures: PackedStringArray = PackedStringArray()

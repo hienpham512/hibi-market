@@ -8,82 +8,119 @@ extends RefCounted
 ## Where a goal is done: "farm", "market" or "".
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
-	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop"] or kind.begins_with("make_"):
+	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish",
+			"rush_field", "rush_make"] \
+			or kind.begins_with("plant_") or kind.begins_with("grow_") \
+			or kind.begins_with("make_"):
 		return "farm"
-	if kind in ["level"]:
+	if kind in ["level", "helpers_day", "helpers_night", "fishers"]:
 		return ""
 	return "market"
 
 
 ## The steps, as [icon id, line] (lines already translated).
+## D597 (the owner: "a lot of the task instructions are wrong since we changed many things"): every guide written
+## again for the game as it is now: the Map button (bottom right, M), farm buildings bought at Tama's farm
+## store and placed with Build anywhere on your land, stalls set up from their Setup tab, customers' orders taken and
+## delivered from Orders, spirits paying coins and tips.
 static func steps(g: GoalData) -> Array:
 	var kind := String(g.kind)
+	var to_farm: Array = ["farm", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the farm.")]
+	var to_market: Array = ["market", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the market.")]
+	if kind == "rush_field":  # (D625)
+		return [to_farm,
+			["clock", GameLanguage.t("Click a field that is still growing: its bubble shows the time left.")],
+			["coin", GameLanguage.t("Press Rush: pay a few coins (or kokorozuke) and it is ready at once.")]]
+	if kind == "rush_make":  # (D625)
+		return [to_farm,
+			["build", GameLanguage.t("Start the recipe at the workshop, then click the workshop while it is making it.")],
+			["coin", GameLanguage.t("Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once.")]]
+	if kind.begins_with("plant_") and kind not in ["plant_rice", "plant_tree"]:  # (D624: a crop by name: "Plant tea leaves")
+		return [to_farm,
+			["shop", GameLanguage.t("Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds).")],
+			["seed_bag", GameLanguage.t("Click a tilled plot and choose those seeds: they go in your hand.")],
+			["seed_bag", GameLanguage.t("Move over the other tilled plots and click: each one is planted.")]]
+	if kind.begins_with("grow_"):  # (D624: "Harvest 6 tea leaves")
+		return [to_farm,
+			["clock", GameLanguage.t("Wait until a crop's picture bounces over its field.")],
+			["sickle", GameLanguage.t("Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields.")],
+			["storehouse", GameLanguage.t("The harvest goes to your storehouse.")]]
 	if kind.begins_with("make_"):
-		return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
-			["build", GameLanguage.t("Tap the workshop that makes it (its sign shows what it makes).")],
-			[kind.trim_prefix("make_"), GameLanguage.t("Choose the recipe: it needs the goods shown under it, from your storehouse.")],
-			["clock", GameLanguage.t("Wait for it to finish, then tap the workshop to collect.")]]
+		return [to_farm,
+			["build", GameLanguage.t("Click the workshop that makes it: its sign shows what it makes.")],
+			[kind.trim_prefix("make_"), GameLanguage.t("Choose the recipe: it takes the goods shown under it, from your storehouse.")],
+			["clock", GameLanguage.t("When it is done, click the workshop to collect it.")],
+			["shop", GameLanguage.t("No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G).")]]
 	match kind:
 		"plant":
-			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
-				["shop", GameLanguage.t("Tap Shop and buy seeds at Tama's farm store: they go in your hand.")],
-				["seed_bag", GameLanguage.t("Move over the empty fields and click: each one is planted.")],
+			return [to_farm,
+				["shop", GameLanguage.t("Tap Shop in the Toolkit: Tama's farm store sells seed packets.")],
+				["seed_bag", GameLanguage.t("Click a tilled plot and choose a seed: it goes in your hand.")],
+				["seed_bag", GameLanguage.t("Move over the other tilled plots and click: each one is planted.")],
 				["close", GameLanguage.t("Right-click or Esc to empty your hand.")]]
 		"till":  # (polish-04 #17: plots start as bare soil)
-			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
-				["hoe", GameLanguage.t("Click a bare plot: the hoe comes to hand and tills it.")],
+			return [to_farm,
+				["hoe", GameLanguage.t("Click a bare plot and choose Till with the hoe.")],
 				["seed_bag", GameLanguage.t("A tilled plot is ready for a seed.")]]
 		"plant_rice":
-			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
-				["shop", GameLanguage.t("Buy rice seedlings at Tama's farm store.")],
-				["rice", GameLanguage.t("Click a rice paddy (the flooded squares) to plant them: paddies need no hoe.")]]
+			return [to_farm,
+				["shop", GameLanguage.t("Buy rice seeds at Tama's farm store (Shop in the Toolkit).")],
+				["rice", GameLanguage.t("Click an empty rice paddy (the flooded squares) and choose rice: paddies need no hoe.")]]
 		"harvest":
-			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
+			return [to_farm,
 				["clock", GameLanguage.t("Wait until a crop's picture bounces over its field.")],
-				["sickle", GameLanguage.t("Tap a ready field and take the sickle, then move over the ready fields.")],
+				["sickle", GameLanguage.t("Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields.")],
 				["storehouse", GameLanguage.t("The harvest goes to your storehouse.")]]
 		"build_chicken_coop":
-			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
-				["egg", GameLanguage.t("Tap the empty coop plot beside the fields and build it.")],
-				["coin", GameLanguage.t("It costs coins: sell goods at the market to earn them.")]]
+			return [to_farm,
+				["shop", GameLanguage.t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop.")],
+				["build", GameLanguage.t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
+				["egg", GameLanguage.t("Feed the hens: eggs come after each meal.")]]
 		"stock":
-			return [["market", GameLanguage.t("Open the map (bottom left) and travel to the market.")],
-				["shop", GameLanguage.t("Tap a stall and choose goods to put on its shelves.")],
+			return [to_market,
+				["shop", GameLanguage.t("Click a stall and open Setup: choose goods for its shelves, or Fill shelf.")],
 				["storehouse", GameLanguage.t("Goods come from your storehouse: grow and make them at the farm.")]]
 		"sell", "collect":
-			return [["shop", GameLanguage.t("Put goods on your stalls' shelves.")],
-				["person", GameLanguage.t("Customers walk by and buy what they like.")],
-				["coin", GameLanguage.t("Coins come in by themselves; some customers ask for a thing: tap them to give it.")]]
+			return [["shop", GameLanguage.t("Stock your stalls: click a stall and open Setup.")],
+				["person", GameLanguage.t("Customers walk by and buy what they like: the coins come in by themselves.")],
+				["orders", GameLanguage.t("Some customers ask for something: click them, Take the order, then deliver it from Orders.")]]
 		"sell_night":
-			return [["shop", GameLanguage.t("Keep your stalls stocked into the evening.")],
-				["kokorozuke", GameLanguage.t("Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often.")],
+			# D626 (the owner: "if it isn't night yet, tell the player to go to the farm, grow and make things, and prepare
+			# to sell when the night comes"): by day, how long until 7 pm, and what to do meanwhile
+			var hour: float = GameClock.hour()
+			if hour >= 5.0 and hour < 19.0:
+				var wait: int = maxi(1, ceili((19.0 - hour) * 60.0 / 60.0))  # (a game hour is a real minute)
+				return [["moon", GameLanguage.t("It is still day: night comes at 7 pm, in about %d minutes.") % wait],
+					["farm", GameLanguage.t("Meanwhile, go to the farm: grow crops and make goods for the night.")],
+					["shop", GameLanguage.t("Stock your stalls before dusk, so they are full when the spirits come.")],
+					["clock", GameLanguage.t("In a hurry? Click the time card at the top to move the time to dusk, for coins.")],
+					["coin", GameLanguage.t("They pay in coins, and sometimes leave a tip of kokorozuke.")]]
+			return [["shop", GameLanguage.t("Keep your stalls stocked after 7 pm: spirits shop at night.")],
+				["coin", GameLanguage.t("They pay in coins, and sometimes leave a tip of kokorozuke.")],
 				["lantern", GameLanguage.t("Lanterns bring more of them.")]]
 		"upgrade", "stall_level":
-			return [["market", GameLanguage.t("Open the map (bottom left) and travel to the market.")],
-				["shop", GameLanguage.t("Tap a stall and choose Upgrade.")],
+			return [to_market,
+				["shop", GameLanguage.t("Click the stall and open Upgrade.")],
+				["wood", GameLanguage.t("Each level takes coins and materials (planks, nails, rope): make them at the craft table.")],
 				["star", GameLanguage.t("Bigger stalls hold more and sell faster.")]]
 		"buy_decor", "place_decor":
-			return [["build", GameLanguage.t("Tap Build (G) on the dock.")],
-				["lantern", GameLanguage.t("Pick a decoration from the catalogue.")],
-				["build", GameLanguage.t("Move it where you like and click to place it.")]]
+			return [["build", GameLanguage.t("Tap Build (G) in the Toolkit.")],
+				["category_decor", GameLanguage.t("Open Decorations and pick one (what you own waits in Owned).")],
+				["build", GameLanguage.t("Move it anywhere on land you own and click to place it; Done pays for what you placed.")]]
 		"place_lantern":
-			return [["build", GameLanguage.t("Tap Build (G) on the dock.")],
-				["lantern", GameLanguage.t("Open the lanterns tab and pick one.")],
-				["build", GameLanguage.t("Click to place it; lanterns glow at night and bring spirits.")]]
+			return [["build", GameLanguage.t("Tap Build (G) in the Toolkit.")],
+				["lantern", GameLanguage.t("Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post.")],
+				["build", GameLanguage.t("Click to place it on land you own; lanterns glow at night and bring spirits.")]]
 		"build_home":
-			return [["build", GameLanguage.t("Tap Build (G) on the dock.")],
-				["home", GameLanguage.t("Open the homes tab and pick a home.")],
-				["build", GameLanguage.t("Click where you want it: it stands on its own, no lot needed.")]]
-		"build_shop", "build_sweets_store", "build_tea_store":
-			return [["build", GameLanguage.t("Tap Build (G) on the dock.")],
-				["shop", GameLanguage.t("Open the shops tab and pick the shop.")],
-				["build", GameLanguage.t("Click where you want it, then stock its shelves.")]]
+			return [["build", GameLanguage.t("At the market, tap Build (G) and open Homes.")],
+				["home", GameLanguage.t("Click anywhere on land you own: it stands on its own.")],
+				["person", GameLanguage.t("Each home brings citizens (the town holds 24 at most).")]]
 		"build_attraction":
-			return [["build", GameLanguage.t("Tap Build (G) on the dock.")],
+			return [["build", GameLanguage.t("At the market, tap Build (G).")],
 				["lantern", GameLanguage.t("Pick anything tagged Attraction: the Inari shrine, the bathhouse, the inn or the rest pavilion (Services), or a small shrine, a jizō, a well or a koi pond (Decorations).")],
 				["build", GameLanguage.t("Place it: every attraction standing in the town counts, and raises its atmosphere.")]]
 		"resident", "residents":
-			return [["home", GameLanguage.t("Build homes: each gives room for new residents.")],
+			return [["home", GameLanguage.t("Build homes: each gives room for citizens (24 at most).")],
 				["person", GameLanguage.t("New residents move in by themselves when there is room.")],
 				["lantern", GameLanguage.t("A nicer town (atmosphere) draws them sooner.")]]
 		"atmosphere":
@@ -91,14 +128,122 @@ static func steps(g: GoalData) -> Array:
 				["build", GameLanguage.t("Tap Build (G): lanterns, gardens, shrines, sets.")],
 				["star", GameLanguage.t("Sets of matching decorations give a bonus.")]]
 		"order":
-			return [["orders", GameLanguage.t("Tap Orders on the dock to see the merchant boat's orders.")],
+			return [["orders", GameLanguage.t("Tap Orders in the Toolkit and open the Order board: the merchant boat's orders.")],
 				["storehouse", GameLanguage.t("Have the goods it asks for in your storehouse.")],
-				["coin", GameLanguage.t("Tap Fill: you get coins and experience.")]]
+				["coin", GameLanguage.t("Tap Fill: you get coins and experience. Customers' orders you deliver count too.")]]
 		"meet":
 			return [["person", GameLanguage.t("Keep the market open and stocked.")],
 				["lantern", GameLanguage.t("Customers come more often for the decorations they like.")]]
+		# D606: the new chapters' kinds
+		"plant_tree":
+			return [to_farm,
+				["shop", GameLanguage.t("Buy saplings at Tama's farm store (Shop in the Toolkit, Trees).")],
+				["build", GameLanguage.t("Tap Build (G), open Owned and plant them on open grass on your farm land.")],
+				["clock", GameLanguage.t("They grow up, then bear fruit again and again: click to pick it.")]]
+		"pens":
+			return [to_farm,
+				["shop", GameLanguage.t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one.")],
+				["build", GameLanguage.t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
+				["egg", GameLanguage.t("Feed the animals: they give after each meal.")]]
+		"farm_plots":
+			return [to_farm,
+				["build", GameLanguage.t("Tap Build (G) and open Land: buy a field plot.")],
+				["seed_bag", GameLanguage.t("Place it on your farm land, then till and plant it.")]]
+		"helpers_day", "helpers_night":
+			return [["person", GameLanguage.t("Tap Staff in the Toolkit and open Farm helpers.")],
+				["moon" if kind == "helpers_night" else "day", GameLanguage.t("Choose By night: the tsukumo work from 7 pm to 5 am.") if kind == "helpers_night"
+					else GameLanguage.t("Choose By day: they work from 5 am to 7 pm.")],
+				["build", GameLanguage.t("Hire one, then give them a job: fields, animals, orchard, factories, fishing, gathering.")]]
+		"fishers":
+			return [["person", GameLanguage.t("Tap Staff in the Toolkit and hire a farm helper.")],
+				["ayu", GameLanguage.t("Give them the Fishing job: they fish the waters you have opened.")]]
+		"waters":
+			return [to_farm,
+				["shop", GameLanguage.t("Tap Shop in the Toolkit: in Tama's farm store, open Waters.")],
+				["coin", GameLanguage.t("Open the river (then the lake and the sea) for coins, once your level allows.")]]
+		"fish":
+			return [to_farm,
+				["ayu", GameLanguage.t("Click a fishing spot on an opened water and catch, or set a fish trap.")],
+				["person", GameLanguage.t("A helper on Fishing catches for you.")]]
+		"bridges":
+			return [to_market,
+				["build", GameLanguage.t("Tap Build (G) and open Bridges.")],
+				["build", GameLanguage.t("Place it across the water: its ends on the banks.")]]
+		"restaurants":
+			return [to_market,
+				["build", GameLanguage.t("Tap Build (G) and open Restaurants.")],
+				["shop", GameLanguage.t("Place it on land you own, then click it and set its menu.")]]
+		"market_land":
+			return [to_market,
+				["land", GameLanguage.t("Click the land office, or a For sale sign on the land around the town.")],
+				["storehouse", GameLanguage.t("Land takes coins and land deeds: deeds turn up now and then as you work.")]]
 		"level":
 			return [["star", GameLanguage.t("Everything you do gives experience: growing, making, selling, orders.")],
 				["orders", GameLanguage.t("Merchant boat orders give the most.")],
 				["lantern", GameLanguage.t("Each new level opens new crops, shops and decorations.")]]
+	if kind.begins_with("build_"):  # (a stall, a store, a restaurant: "build_vegetable_store", "build_tea_store"…)
+		return [["build", GameLanguage.t("At the market, tap Build (G) and open Stalls, Stores or Restaurants.")],
+			["shop", GameLanguage.t("Pick it and click where you want it on land you own: a path to the road is laid for it.")],
+			["storehouse", GameLanguage.t("Then click it and open Setup to stock its shelves.")]]
 	return [["goals", GameLanguage.t("Keep playing: grow at the farm, sell at the market.")]]
+
+
+## D628 (the owner: "add tips for players, in every task"): a short tip for the goal's kind, "" for none.
+static func tip(g: GoalData) -> String:
+	var kind := String(g.kind)
+	if kind.begins_with("make_"):
+		return GameLanguage.t("A workshop works through its line by itself: queue several before you go.")
+	if kind.begins_with("plant_") and kind not in ["plant_rice", "plant_tree"]:
+		return GameLanguage.t("Each seed packet sows one plot. A crop out of its season can't be sown: its card says when.")
+	if kind.begins_with("grow_") or kind == "harvest":
+		return GameLanguage.t("Harvesting now and then turns up planks, nails or rope: keep them for upgrades.")
+	if kind.begins_with("build_") and kind not in ["build_home", "build_attraction", "build_chicken_coop"]:
+		return GameLanguage.t("A new place needs a way to the road: a dirt path is laid for it when there is one.")
+	match kind:
+		"till":
+			return GameLanguage.t("Once you hire a crop keeper (Staff), they till, plant and harvest for you.")
+		"plant":
+			return GameLanguage.t("Each seed packet sows one plot. A crop out of its season can't be sown: its card says when.")
+		"plant_rice":
+			return GameLanguage.t("Paddies grow rice only. More paddies: Build at the farm, then Land.")
+		"stock":
+			return GameLanguage.t("Fill shelf puts out everything the place sells, the most of each, the specials first.")
+		"sell", "collect":
+			return GameLanguage.t("Today's specials sell for more: look for the ×2 or ×3 on the top bar.")
+		"sell_night":
+			return GameLanguage.t("Lanterns near your stalls bring more spirits at night.")
+		"build_home", "resident", "residents":
+			return GameLanguage.t("The town holds 24 citizens at most, and every citizen is also a customer.")
+		"place_decor", "place_lantern", "atmosphere", "build_attraction", "buy_decor":
+			return GameLanguage.t("Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market.")
+		"order":
+			return GameLanguage.t("An order of goods out of their season pays half as much again.")
+		"upgrade", "stall_level":
+			return GameLanguage.t("The craft table makes planks, nails and rope; they also turn up now and then as you work.")
+		"level":
+			return GameLanguage.t("Orders, upgrades and harvests give the most experience.")
+		"plant_tree":
+			return GameLanguage.t("A tree bears again and again for as long as it stands: plant early.")
+		"pens", "build_chicken_coop":
+			return GameLanguage.t("The animals eat feed from the storehouse: have some before you fill the pen.")
+		"farm_plots":
+			return GameLanguage.t("The locked plots beside your field can be clicked and bought too.")
+		"helpers_day", "helpers_night":
+			return GameLanguage.t("Each helper has a favourite job (★): give it to them.")
+		"fishers":
+			return GameLanguage.t("A fisherman fishes only the waters you have bought.")
+		"waters":
+			return GameLanguage.t("A water you buy may also have things placed on it, on the farm and at the market.")
+		"fish":
+			return GameLanguage.t("A fish trap catches by itself: empty it when you pass by.")
+		"bridges":
+			return GameLanguage.t("A bridge stands on water: buy that water first (the land office, Waters).")
+		"restaurants":
+			return GameLanguage.t("A restaurant cooks from its ingredients: keep them in the storehouse.")
+		"market_land":
+			return GameLanguage.t("Keep the land deeds you find: buying land takes them.")
+		"rush_field", "rush_make":
+			return GameLanguage.t("The less time is left, the less a rush costs.")
+		"meet":
+			return GameLanguage.t("Customers come more often for the decorations they like.")
+	return ""

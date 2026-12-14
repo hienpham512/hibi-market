@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 8
-title = "The Great Lantern Festival"
-intro = PackedStringArray("x04_matsuri|Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!", "x01_kuroda|Make the town as beautiful as it ever was, and we will light the Great Lantern again.")
-outro = PackedStringArray("x01_kuroda|The Great Lantern burns over the lake again. Thank you. This is your town now.", "x04_matsuri|And the festival goes on! Keep growing, keep building. Who knows who will come next?")
+title = "The farm grows"
+intro = PackedStringArray("f05_tama|Tama from the farm store! The market eats everything your fields give. Time to grow the farm.", "f05_tama|Animals give every day, and more plots mean more crops. Hands to help would not hurt either.", "f01_hiro|I can't till all of it alone! Hire a few of us for the day.")
+outro = PackedStringArray("f05_tama|Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud.")
+people = PackedStringArray("f05_tama", "f01_hiro", "f02_ume")
+pictures = PackedStringArray("egg", "milk", "daikon", "persimmon")

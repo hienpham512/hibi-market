@@ -31,6 +31,7 @@ const CATEGORIES: Array = [  # [name, line icon, piece categories]
 ]
 const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, words]
 	&"outside_map": ["close", "Outside the map"], &"outside_land": ["land", "Not your land yet"],
+	&"water_closed": ["ayu", "This water isn't yours yet: buy it at the land office"],
 	&"deep_water": ["fish", "Deep water"], &"not_on_water": ["boat_stall", "Boats go on the water"],
 	&"on_slope": ["close", "Too steep"], &"wrong_ground": ["close", "Can't stand here"],
 	&"occupied": ["close", "Something is already here"], &"blocks_path": ["dirt_path", "It would block a path"],
@@ -44,7 +45,7 @@ const _WORDS_REASONS_3: Array = ["None left: buy more in the Shop"]  # i18n
 
 ## (the words of the tables above, for the translation tool)
 const _WORDS_CATEGORIES: Array = ["You have", "Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
-const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
+const _WORDS_REASONS: Array = ["This water isn't yours yet: buy it at the land office", "Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
 const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Sell for half", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
 const _WORDS_TOOLS_3: Array = ["Pieces (Tab)", "Move: click a piece", "More tools", "Put it back (Esc)", "Close (Esc)", "Build", "Stored: %d",  # i18n
@@ -946,9 +947,9 @@ func _update_keys_hint() -> void:
 	if not active:
 		return
 	if moving != "" or selected != null:
-		hud.hint(tr("Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"))
+		hud.hint(tr("Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615)
 	elif not chosen.is_empty():
-		hud.hint(tr("Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"))
+		hud.hint(tr("Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615: the player's keys)
 	else:
 		hud.hint("")
 
@@ -1088,7 +1089,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
-		if key.keycode == KEY_G:
+		if Controls.pressed(event, &"hibi_build"):  # (D615: the player's keys)
 			if active:
 				ask_done()
 			else:
@@ -1104,38 +1105,38 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if catalogue_open():
 			return
-		match key.keycode:
-			KEY_TAB:
-				open_catalogue()
-			KEY_R:  # (D572: R turns, Shift+R turns back; a chosen thing is picked up to turn)
-				if selected == null and moving == "" and not chosen.is_empty():
-					_start_move(chosen)
-				_turn(key.shift_pressed)
-			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:  # (D572: + and − step through the sizes)
-				_resize(1)
-			KEY_MINUS, KEY_KP_SUBTRACT:
-				_resize(-1)
-			KEY_N:
-				_toggle_night()
-			KEY_X:  # (D572: X puts it back, Delete sells it)
-				if not chosen.is_empty() or moving != "":
-					_on_action("store")
-			KEY_DELETE, KEY_BACKSPACE:
-				if not chosen.is_empty() or moving != "":
-					_on_action("sell")
-			KEY_ESCAPE:
-				if selected != null or moving != "":
-					_cancel()
-				elif not chosen.is_empty():
-					_choose("")
-				else:
-					ask_discard()
-			KEY_Z:
-				if key.ctrl_pressed or key.meta_pressed:
-					session.redo() if key.shift_pressed else session.undo()
-			KEY_Y:
-				if key.ctrl_pressed or key.meta_pressed:
-					session.redo()
+		if key.keycode == KEY_ESCAPE:
+			if selected != null or moving != "":
+				_cancel()
+			elif not chosen.is_empty():
+				_choose("")
+			else:
+				ask_discard()
+		elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_undo"):
+			if key.shift_pressed:
+				session.redo()
+			else:
+				session.undo()
+		elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_redo"):
+			session.redo()
+		elif Controls.pressed(event, &"hibi_toolkit"):
+			open_catalogue()
+		elif Controls.pressed(event, &"hibi_turn"):  # (D572: R turns, Shift+R turns back; a chosen thing is picked up to turn)
+			if selected == null and moving == "" and not chosen.is_empty():
+				_start_move(chosen)
+			_turn(key.shift_pressed)
+		elif Controls.pressed(event, &"hibi_bigger"):  # (D572: + and − step through the sizes)
+			_resize(1)
+		elif Controls.pressed(event, &"hibi_smaller"):
+			_resize(-1)
+		elif key.keycode == KEY_N:
+			_toggle_night()
+		elif Controls.pressed(event, &"hibi_put_back"):  # (D572: X puts it back, Delete sells it)
+			if not chosen.is_empty() or moving != "":
+				_on_action("store")
+		elif Controls.pressed(event, &"hibi_sell"):
+			if not chosen.is_empty() or moving != "":
+				_on_action("sell")
 		get_viewport().set_input_as_handled()
 		return
 	if not active:
@@ -1258,7 +1259,7 @@ func _process(_delta: float) -> void:
 			_update_chip()  # (how many are left, kept true: green while one is, red at none)
 	if not chosen.is_empty():
 		_bar.place_pill(_screen_top(chosen))
-	elif moving != "" and _move_pill:  # (D572: Sell and Put back over the piece being moved)
+	elif moving != "" and _move_pill and not _dragging:  # (D572: Sell and Put back over the piece being moved; D587: not while dragged)
 		var top: Vector2 = _ghost_top()
 		_bar.place_pill(top - Vector2(0, 44) if top != Vector2.INF else top)
 	elif _move_pill:
@@ -1266,7 +1267,7 @@ func _process(_delta: float) -> void:
 		_bar.hide_pill()
 		_update_keys_hint()
 	_outline_chosen()
-	_bar.show_x(_ghost_top())
+	_bar.show_x(Vector2.INF if _dragging else _ghost_top())  # (D587, the owner: "while dragging, no Sell, Put back or ✕")
 	_bar.show_session_xs(_session_spots())
 
 
@@ -1565,6 +1566,10 @@ func _try_place(from_click: bool) -> void:
 			_cart_uids.append(String(r.data.uid))
 		if not (r.data.get("path", []) as Array).is_empty():
 			play.hud.toast(tr("A path to the road was laid for it"))
+		var town_t: TownBuildingData = game.town_types.get(selected.town) as TownBuildingData if selected.town != &"" else null
+		if town_t != null and town_t.kind == TownBuildingData.Kind.HOME and game.housing_built() > GameState.MAX_CITIZENS:
+			# (D592, the owner: "when more homes are built, tell the player if the citizens are full")
+			play.hud.toast(tr("Your town is full: %d citizens at most. This home brings no one new.") % GameState.MAX_CITIZENS)
 		_record({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": not own, "q": q,
 			"replaced": r.data.get("replaced", {}), "cart": not own})
 		_after_change()

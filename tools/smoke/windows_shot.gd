@@ -65,6 +65,21 @@ func _open(name: String) -> void:
 		"staff_hire":  # (D500: the Sellers to hire, their start level)
 			p.open_staff()
 			p._window.show_tab(1)
+		"offer":  # (D588: a customer's order bubble)
+			pl.switch_to(&"market")
+			var mo = pl.places[&"market"]
+			for who in pl.game.offers:
+				if mo.present_ids.has(StringName(who)):
+					mo.camera.target_position = mo.present_ids[StringName(who)].position
+					create_timer(0.5).timeout.connect(func() -> void: p.open_offer(mo, String(who)))
+					break
+		"day_over":  # (D589: the card when a market day closes)
+			var card = load("res://src/ui/game/day_over_card.gd").new()
+			card.day = 89
+			card.earned = Money.t("5347銭 + 10心付")
+			card.sold = 11
+			card.wages = Money.t("570銭")
+			p.add_child(card)
 		"achievements": p.open_achievements()
 		"books": p.open_books()
 		"notifications": p.open_notifications()
@@ -169,6 +184,9 @@ func _process(_delta: float) -> bool:
 				n.queue_free()
 		_open(String(list[at]))
 	elif k == 50:
+		var w = pl.play._window
+		if w != null and is_instance_valid(w) and w._sheet != null:  # (D590: every window the same size)
+			print("SHEET %-22s %s" % [String(list[at]), w._sheet.size])
 		root.get_texture().get_image().save_png("res://docs/screenshots/win_%s.png" % String(list[at]))
 		at += 1
 	return false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"uni"
+display_name = "Sea urchin"
+kind = 4
+price = 80
+colour = Color(0.3, 0.22, 0.3, 1)
+unlock_level = 12
+xp = 10
+store = &"fish"
+water = &"sea"
+rarity = &"rare"
+catch_kind = &"creature"
+shadow = &"small"

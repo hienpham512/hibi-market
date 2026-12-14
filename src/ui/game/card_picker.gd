@@ -6,10 +6,14 @@ extends CanvasLayer
 ## a card chosen closes it and calls back. Used in place of every OptionButton in the game.
 
 const CARD: Vector2 = Vector2(132, 92)
+const CARD_DETAILED: Vector2 = Vector2(176, 150)  # (D607: room for what each one is)
+var _card_size: Vector2 = CARD
 const COLUMNS: int = 4
 
 var title_text: String = ""
-var options: Array = []  # [[label, icon id or ""], …]
+var options: Array = []  # [[label, icon id or "", (what it is: D607)], …]
+## D607: a face beside the title (who is being given a job).
+var face: Texture2D
 var current: int = -1
 var on_pick: Callable
 
@@ -24,11 +28,13 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 	_show(b, choices, chosen)
 	# (D563, the owner's log: picking a job refreshed the window, which freed this field while its picker still held it:
 	# the field held loosely; the choice made first, the field updated only if it is still there)
-	var ref: WeakRef = weakref(b)
-	b.pressed.connect(func() -> void:
-		var field := ref.get_ref() as Button
-		if field == null or not field.is_inside_tree():
+	# (D603, the owner: "clicking the job field does nothing" on a staff card: a window that patches its rows in place
+	# moved this press onto the button on screen while it still named the copy, freed at once; bound to its own
+	# button, the press stays with that button and opens from it)
+	var open_from := func(field: Button) -> void:
+		if field == null or not is_instance_valid(field) or not field.is_inside_tree():
 			return
+		var ref: WeakRef = weakref(field)
 		var p := CardPicker.new()
 		p.title_text = sheet_title
 		p.options = choices
@@ -39,7 +45,8 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 				still.set_meta(&"chosen", i)
 				_show(still, choices, i)
 			picked.call(i)
-		field.get_tree().root.add_child(p))
+		field.get_tree().root.add_child(p)
+	b.pressed.connect(open_from.bind(b))
 	return b
 
 
@@ -74,6 +81,14 @@ func _ready() -> void:
 	col.add_theme_constant_override(&"separation", 10)
 	panel.add_child(col)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	if face != null:
+		var f := TextureRect.new()
+		f.texture = face
+		f.custom_minimum_size = Vector2(44, 44)
+		f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		head.add_child(f)
 	var t: Label = UiStyle.title(title_text, 16)
 	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -82,6 +97,7 @@ func _ready() -> void:
 	x.pressed.connect(queue_free)
 	head.add_child(x)
 	col.add_child(head)
+	_card_size = CARD_DETAILED if options.any(func(o: Array) -> bool: return o.size() > 2 and not String(o[2]).is_empty()) else CARD
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var grid := GridContainer.new()
@@ -94,7 +110,7 @@ func _ready() -> void:
 		grid.add_child(_card(i))
 	var rows: int = ceili(float(options.size()) / grid.columns)
 	var room: float = get_viewport().get_visible_rect().size.y - 160.0
-	scroll.custom_minimum_size = Vector2(grid.columns * (CARD.x + 8), minf(rows * (CARD.y + 8), room))
+	scroll.custom_minimum_size = Vector2(grid.columns * (_card_size.x + 8), minf(rows * (_card_size.y + 8), room))
 	panel.offset_left = -(scroll.custom_minimum_size.x + 40) / 2.0
 	panel.offset_right = -panel.offset_left
 	panel.offset_top = -(scroll.custom_minimum_size.y + 90) / 2.0
@@ -104,7 +120,7 @@ func _ready() -> void:
 func _card(i: int) -> Button:
 	var item: Array = options[i]
 	var b := Button.new()
-	b.custom_minimum_size = CARD
+	b.custom_minimum_size = _card_size
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var chosen: bool = i == current
@@ -139,9 +155,17 @@ func _card(i: int) -> Button:
 	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	n.custom_minimum_size = Vector2(CARD.x - 12, 0)
+	n.custom_minimum_size = Vector2(_card_size.x - 12, 0)
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_child(n)
+	if item.size() > 2 and not String(item[2]).is_empty():  # (D607: what it is, in a few words)
+		var what: Label = UiStyle.label(String(item[2]), 8, Color(UiPanel.TEXT, 0.72))
+		what.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		what.custom_minimum_size = Vector2(_card_size.x - 14, 0)
+		what.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(what)
 	b.pressed.connect(func() -> void:
 		queue_free()
 		if i != current and on_pick.is_valid():

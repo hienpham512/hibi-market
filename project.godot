@@ -32,6 +32,11 @@ Backend="*res://src/autoload/backend.gd"
 [debug]
 
 gdscript/warnings/untyped_declaration=1
+gdscript/warnings/shadowed_variable=0
+gdscript/warnings/shadowed_variable_base_class=0
+gdscript/warnings/shadowed_global_identifier=0
+gdscript/warnings/integer_division=0
+gdscript/warnings/static_called_on_instance=0
 
 [display]
 

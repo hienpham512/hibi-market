@@ -138,7 +138,6 @@ func _build_small_market(game: GameState) -> void:
 		if await _place_near(String(entry[0]), entry[1], 8, true):
 			plans += 1
 	_log("blueprints %d" % plans)
-	var island: Vector2i = Vector2i(30, 48)  # (a house with its own bit of path, not joined to the road: the red glow)
 	for x: int in range(28, 32):
 		await _place("dirt_path", Vector2i(x, 48), 0)
 	var lonely: bool = await _place_near("townhouse", Vector2i(29, 45), 3)

@@ -74,6 +74,8 @@ func _ready() -> void:
 
 ## Registers the camera's input actions if the project has none yet.
 static func ensure_actions() -> void:
+	if not InputMap.has_action(&"hibi_map"):
+		Controls.apply()  # (D615: every action with the player's own keys)
 	for action: StringName in ACTIONS:
 		if InputMap.has_action(action):
 			continue

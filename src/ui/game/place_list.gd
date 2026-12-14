@@ -10,11 +10,11 @@ extends RefCounted
 const PLACES: Dictionary = {
 	&"farm": ["Farm", "daikon", "Your fields, animals, orchard and workshops, and the farmhouse.", 0],
 	&"market": ["Market", "shop", "The town on the water: stalls, stores and customers by day and night.", 0],
-	&"forest": ["Woods", "matsutake", "Wood, stone, herbs and little creatures, gathered with tools.", 0],
+	&"forest": ["Forest", "matsutake", "Wood, stone, herbs and little creatures, gathered with tools.", 0],
 	&"mountain": ["Mountain", "iron_ore", "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain.", MarketRules.MOUNTAIN_LEVEL],
 	&"island": ["Island", "ship", "A green island across the sea. Not open yet: later.", -1],
 }
-const _WORDS: Array = ["Farm", "Market", "Woods", "Mountain", "Island", "Places", "You are here", "Travel", "Later",  # i18n
+const _WORDS: Array = ["Farm", "Market", "Forest", "Mountain", "Island", "Places", "You are here", "Travel", "Later",  # i18n
 	"Your fields, animals, orchard and workshops, and the farmhouse.", "The town on the water: stalls, stores and customers by day and night.",  # i18n
 	"Wood, stone, herbs and little creatures, gathered with tools.",  # i18n
 	"Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain.",  # i18n

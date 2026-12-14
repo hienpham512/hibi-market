@@ -8,3 +8,5 @@ number = 4
 title = "The tea house"
 intro = PackedStringArray("s03_shizu|I am Shizu. My family served tea by this lake for generations.", "s03_shizu|Grow tea leaves and roast them at the farm, and I will open the tea house again.")
 outro = PackedStringArray("s03_shizu|Grandpa Genzo came this morning for his cup. He says it tastes like the old days.")
+people = PackedStringArray("s03_shizu")
+pictures = PackedStringArray("green_tea", "town_tea_store", "hojicha", "matcha")

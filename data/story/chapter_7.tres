@@ -8,3 +8,5 @@ number = 7
 title = "The temple bell"
 intro = PackedStringArray("c13_akane|I'm Akane, from the hill shrine. The town feels alive again.", "c13_akane|Bring life to every corner: stalls, games, music. The spirits love a lively street.")
 outro = PackedStringArray("c13_akane|Did you hear? The temple bell rang by itself last night. The spirits are pleased.")
+people = PackedStringArray("c13_akane")
+pictures = PackedStringArray("catalog_shrine_mini_a", "persimmon", "tree_peach_tree", "catalog_jizo_statue_a")

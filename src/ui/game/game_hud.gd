@@ -12,15 +12,18 @@ signal build_pressed
 signal orders_pressed
 signal book_pressed
 signal staff_pressed
+@warning_ignore("unused_signal")
 signal today_pressed
 signal menu_pressed
 signal photo_pressed
 ## The market's sign: open the market, or close it (D102).
 signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
+@warning_ignore("unused_signal")
 signal turn_pressed(direction: int)
 signal bell_pressed  # (D247: the notification list)
 signal town_pressed  # (polish-01 item 44: the level badge opens the town overview)
+signal time_pressed  # (D627: the time card: move the time for coins)
 signal achievements_pressed  # (D247: the achievements book)
 signal news_pressed  # (D247: the town news board)
 signal hint_pressed  # (polish-04 #38: the chapter's hint for the current step)
@@ -59,8 +62,6 @@ var rings: OrderRings
 var _dock: Dictionary = {}
 var _more_row: GridContainer
 var _more_card: UiPanel
-var _more_button: Button
-var _more_badge: Control
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
 ## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by
@@ -103,6 +104,9 @@ const DOCK_CELL: float = 70.0
 var _burger: Button                    # (polish-02 #17)
 var _burger_card: UiPanel
 var _chapters: Button
+## D594: every chapter done: the Chapters button opens their book.
+var story_done: bool = false
+signal chapters_book_pressed
 var _goals_hidden: bool = false        # (Chapters hides or shows the chapter's goals)
 var _customers: HBoxContainer          # (polish-02 #19: customers in town now)
 ## D247: the interface is hidden (Hide UI): only the notifications and a small eye to bring it back.
@@ -219,6 +223,12 @@ func _ready() -> void:
 	# the time large, the part of the day beside it; under them the day and the weather (its tooltip: the rest, D247)
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 5, 14, 5))
 	_clock_pill = clock_pill
+	clock_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND  # (D627: a click moves the time, for coins)
+	clock_pill.tooltip_text = tr("Click to move the time forward or back (for coins)")
+	clock_pill.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			time_pressed.emit())
 	_corner.add_child(clock_pill)
 	var clock_row := HBoxContainer.new()
 	clock_row.add_theme_constant_override(&"separation", 8)
@@ -278,8 +288,11 @@ func _ready() -> void:
 	_chapters = _labelled_button("book", tr("Chapters"))
 	_chapters.tooltip_text = tr("Chapters: this chapter's goals")
 	_chapters.pressed.connect(func() -> void:
-		_goals_hidden = not _goals_hidden
-		_burger_card.visible = false)
+		_burger_card.visible = false
+		if story_done:  # (D594, the owner: "once every chapter is done, Chapters shows the book of chapters")
+			chapters_book_pressed.emit()
+			return
+		_goals_hidden = not _goals_hidden)
 	row2.add_child(_chapters)
 	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_burger_card.name = "BurgerMenu"
@@ -294,9 +307,9 @@ func _ready() -> void:
 	burger_grid.columns = 4
 	# (D493: the Storehouse and Staff are in the bottom bar now)
 	burger_grid.columns = 3
-	for entry: Array in [["settings", tr("Settings"), menu_pressed], ["eye", tr("Hide the interface (H)"), Signal()],
+	for entry: Array in [["settings", tr("Settings"), menu_pressed], ["eye", Controls.with_key(tr("Hide the interface"), &"hibi_hide_ui"), Signal()],
 			["book", tr("Collection book"), book_pressed], ["medal", tr("Achievements"), achievements_pressed],
-			["camera", tr("Photo"), photo_pressed], ["news", tr("Town news"), news_pressed]]:
+			["camera", Controls.with_key(tr("Photo"), &"hibi_photo"), photo_pressed], ["news", tr("Town news"), news_pressed]]:
 		var b: Button = Icons.round_button(String(entry[0]), String(entry[1]), 42.0, &"default", "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
@@ -348,13 +361,13 @@ func _ready() -> void:
 	add_child(_more_card)
 	_more_row = GridContainer.new()
 	_more_card.add_child(_more_row)
-	for entry: Array in [["map", tr("Map") + " (M)", map_pressed, &"default", DOCK_BUTTON],
-			["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
+	# D613 (the owner: "put the Map button outside the Toolkit, left of the Toolkit button"; its green count removed)
+	for entry: Array in [["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
 			["shop", tr("Shop"), shop_pressed, &"buy", DOCK_BUTTON],
-			["build", tr("Build (G)"), build_pressed, &"default", DOCK_BUTTON],
+			["build", Controls.with_key(tr("Build"), &"hibi_build"), build_pressed, &"default", DOCK_BUTTON],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
 			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON],
-			["catalog_stepping_stones_a", tr("Walk (V)"), walk_pressed, &"default", DOCK_BUTTON]]:  # (D578)
+			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON]]:  # (D578)
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
@@ -369,27 +382,28 @@ func _ready() -> void:
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
-		if entry[0] == "map":  # (the farm's waiting count: ripe plots, goods made, a pond's fish)
-			_map_badge = UiStyle.label("", 8, Color(1, 0.97, 0.9))
-			_map_badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			_map_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			var green := StyleBoxFlat.new()
-			green.bg_color = Color("6bbf59")
-			green.set_corner_radius_all(9)
-			green.content_margin_left = 5
-			green.content_margin_right = 5
-			_map_badge.add_theme_stylebox_override(&"normal", green)
-			_map_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_map_badge.position = Vector2(DOCK_BUTTON - 14.0, -6)
-			_map_badge.tooltip_text = tr("Things ready on the farm")
-			_map_badge.visible = false
-			b.add_child(_map_badge)
 	_dock["goals"] = _dock["orders"]  # (D493: the day's tasks are in the Orders window)
-	_kit = Icons.round_button("bundle", tr("Toolkit (Tab)"), DOCK_BUTTON, &"primary", "", "", false, true)
+	var map_b: Button = Icons.round_button("map", Controls.with_key(tr("Map"), &"hibi_map"), DOCK_BUTTON, &"default", "", "", false, true)
+	_dock["map"] = map_b
+	map_b.pressed.connect(func() -> void:
+		if kit_open:
+			toggle_kit()
+		map_pressed.emit())
+	var map_cap: VBoxContainer = Icons.captioned(map_b, tr("Map"), DOCK_CELL)
+	map_cap.size_flags_vertical = Control.SIZE_SHRINK_END
+	# (D613b, the owner: "no: the Map on the LEFT of the Toolkit, apart": the two side by side at the bottom; the
+	# Toolkit's panel still opens above them)
+	var bottom := HBoxContainer.new()
+	bottom.name = "MapAndKit"
+	bottom.add_theme_constant_override(&"separation", -12)  # (the owner: "put them closer": the cells' spare width overlaps)
+	bottom.size_flags_horizontal = Control.SIZE_SHRINK_END
+	bottom.add_child(map_cap)
+	_dock_row.add_child(bottom)
+	_kit = Icons.round_button("bundle", Controls.with_key(tr("Toolkit"), &"hibi_toolkit"), DOCK_BUTTON, &"primary", "", "", false, true)
 	_kit.pressed.connect(toggle_kit)
 	var kit_cap: VBoxContainer = Icons.captioned(_kit, tr("Toolkit"), DOCK_CELL)
 	kit_cap.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_dock_row.add_child(kit_cap)
+	bottom.add_child(kit_cap)
 	_kit_dot = _dot("!")  # (something waits inside: an order to hand over, things ready on the farm)
 	_kit_dot.visible = false
 	_kit.add_child(_kit_dot)
@@ -459,6 +473,14 @@ func _ready() -> void:
 	hint_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint_b.pressed.connect(func() -> void: hint_pressed.emit())
 	head.add_child(hint_b)
+	# D606 (the owner: "clicking Chapters should give the option to view the chapters' book, even before it is done"):
+	# a book beside the "?" opens it
+	var book_b: Button = Icons.round_button("book", tr("The chapters' book"), 26.0)
+	book_b.name = "ChaptersBook"
+	book_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	book_b.mouse_filter = Control.MOUSE_FILTER_STOP
+	book_b.pressed.connect(func() -> void: chapters_book_pressed.emit())
+	head.add_child(book_b)
 	_goals = VBoxContainer.new()
 	_goals.add_theme_constant_override(&"separation", 6)
 	col.add_child(_goals)
@@ -951,6 +973,12 @@ func show_goals(entries: Array, title: String = "") -> void:
 	_fill_goals()
 
 
+## D671: only the card's title (the time left on the orders of the day), its rows as they are.
+func set_goals_title(title: String) -> void:
+	if _goals_title != null:
+		_goals_title.text = title
+
+
 func _fill_goals() -> void:
 	if _goals == null:
 		return
@@ -985,6 +1013,10 @@ func _fill_goals() -> void:
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.custom_minimum_size = Vector2(150, 0)
 		col.add_child(text)
+		if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
+			text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+			_goals.add_child(row)
+			continue
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 6)
 		col.add_child(line)
@@ -996,7 +1028,7 @@ func _fill_goals() -> void:
 		var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
 		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		line.add_child(count)
-		if e.done:
+		if e.done and e.has("claim"):  # (D671: a challenge of the day turns green; only the pack is claimed)
 			var claim: Callable = e.claim
 			var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
 			b.pressed.connect(func() -> void: claim.call())
@@ -1023,6 +1055,8 @@ func fly(icon_id: String, from: Vector2, to: String, count: int = 3) -> void:
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.position = from + Vector2(randf_range(-18, 18), randf_range(-12, 12)) - Vector2(15, 15)
 		add_child(pic)
+		if bubble != null and bubble.get_parent() == self:  # (D588, the owner's picture: coins flew over an open bubble)
+			move_child(pic, bubble.get_index())
 		var mid: Vector2 = pic.position + Vector2(randf_range(-40, 40), -70.0 - randf() * 40.0)
 		var t := create_tween()
 		t.tween_interval(i * 0.07)
@@ -1081,7 +1115,7 @@ func set_hidden_ui(on: bool) -> void:
 				(c as Control).visible = bool(c.get_meta(&"was_visible"))
 				c.remove_meta(&"was_visible")
 	if _show_again == null:
-		_show_again = Icons.round_button("eye_off", tr("Show the interface (H)"), 34.0, &"default", "", "", false, true)
+		_show_again = Icons.round_button("eye_off", Controls.with_key(tr("Show the interface"), &"hibi_hide_ui"), 34.0, &"default", "", "", false, true)
 		_show_again.anchor_left = 1.0
 		_show_again.anchor_right = 1.0
 		_show_again.offset_left = -48
@@ -1181,10 +1215,10 @@ func set_unread(n: int) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
-	if k != null and k.pressed and not k.echo and k.keycode == KEY_H and not k.ctrl_pressed and not k.meta_pressed:
+	if Controls.pressed(event, &"hibi_hide_ui") and not k.ctrl_pressed and not k.meta_pressed:  # (D615: the player's key)
 		set_hidden_ui(not hidden_ui)
 		get_viewport().set_input_as_handled()
-	elif k != null and k.pressed and not k.echo and k.keycode == KEY_TAB and _dock_row != null and _dock_row.visible:
+	elif Controls.pressed(event, &"hibi_toolkit") and _dock_row != null and _dock_row.visible:
 		toggle_kit()  # (D506)
 		get_viewport().set_input_as_handled()
 

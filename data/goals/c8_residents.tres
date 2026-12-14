@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c8_residents"
-order = 24
+order = 45
 text = "Have 16 residents"
 kind = &"residents"
 target = 16
 coins = 500
 fox = 20
 xp = 40
-chapter = 8
+chapter = 12
 state = true

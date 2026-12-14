@@ -188,13 +188,76 @@ IMPORTS = [
     ("kokuto", "Ryukyu brown sugar", 48, (0.36, 0.22, 0.12), 4, "imported"),
 ]
 # The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
+# D662 (the owner: "fishing like Hibi Town: fish shadows, a collection, the river's, lake's and sea's fish, creatures,
+# junk too, drawn in the realistic style of our fish"): every catch has its rarity (common, uncommon, rare, epic,
+# legendary), what it is (fish, creature, junk), the size of its shadow in the water (tiny … huge: bigger is rarer more
+# often, but any size can be anything) and where it sells ("fish": the fishmonger and the cooks; "": kept or sold off).
+# id, name, price, colour, unlock, xp, water, rarity, kind, shadow, store
 CATCH = [
-    ("ayu", "Ayu", 14, (0.62, 0.72, 0.70), 4, 4, "river"),
-    ("shijimi", "Shijimi clams", 18, (0.36, 0.30, 0.26), 8, 5, "lake"),
-    ("carp", "Carp", 24, (0.86, 0.56, 0.30), 8, 6, "lake"),
-    ("nori", "Nori", 20, (0.20, 0.30, 0.22), 12, 6, "sea"),
-    ("tai", "Sea bream", 42, (0.94, 0.48, 0.44), 12, 9, "sea"),
-    ("tako", "Octopus", 30, (0.80, 0.36, 0.34), 6, 6, "sea"),   # (D253: the fishermen sell it; the takoyaki stand's)
+    # the river
+    ("ayu", "Ayu", 14, (0.62, 0.72, 0.70), 4, 4, "river", "common", "fish", "small", "fish"),
+    ("ugui", "Japanese dace", 10, (0.58, 0.60, 0.52), 4, 3, "river", "common", "fish", "small", "fish"),
+    ("oikawa", "Pale chub", 12, (0.62, 0.66, 0.74), 4, 3, "river", "common", "fish", "small", "fish"),
+    ("dojo", "Loach", 11, (0.52, 0.44, 0.30), 4, 3, "river", "common", "fish", "tiny", "fish"),
+    ("sawagani", "Freshwater crab", 16, (0.78, 0.40, 0.26), 4, 4, "river", "common", "creature", "tiny", "fish"),
+    ("zori", "Lost straw sandal", 2, (0.74, 0.64, 0.40), 4, 1, "river", "common", "junk", "small", ""),
+    ("driftwood", "Driftwood", 3, (0.62, 0.54, 0.42), 4, 1, "river", "common", "junk", "medium", ""),
+    ("yamame", "Masu trout", 32, (0.60, 0.62, 0.50), 4, 6, "river", "uncommon", "fish", "medium", "fish"),
+    ("kawamutsu", "Dark chub", 28, (0.40, 0.46, 0.38), 4, 5, "river", "uncommon", "fish", "medium", "fish"),
+    ("tenagaebi", "River prawn", 30, (0.66, 0.58, 0.44), 4, 5, "river", "uncommon", "creature", "tiny", "fish"),
+    ("kaeru", "Tree frog", 20, (0.46, 0.70, 0.30), 4, 4, "river", "uncommon", "creature", "tiny", ""),
+    ("broken_kasa", "Broken umbrella", 4, (0.70, 0.30, 0.24), 4, 1, "river", "uncommon", "junk", "large", ""),
+    ("iwana", "Whitespotted char", 65, (0.48, 0.52, 0.44), 8, 9, "river", "rare", "fish", "medium", "fish"),
+    ("unagi", "Eel", 80, (0.30, 0.30, 0.24), 8, 10, "river", "rare", "fish", "large", "fish"),
+    ("suppon", "Softshell turtle", 90, (0.48, 0.46, 0.34), 8, 10, "river", "rare", "creature", "large", "fish"),
+    ("namazu", "Catfish", 140, (0.34, 0.32, 0.28), 10, 14, "river", "epic", "fish", "huge", "fish"),
+    ("golden_ayu", "Golden ayu", 220, (0.96, 0.80, 0.34), 10, 18, "river", "epic", "fish", "small", "fish"),
+    ("sanshouo", "Giant salamander", 420, (0.36, 0.30, 0.22), 14, 30, "river", "legendary", "creature", "huge", ""),
+    ("koban", "Gold koban coin", 300, (0.96, 0.82, 0.36), 10, 20, "river", "legendary", "junk", "tiny", ""),
+    # the lake
+    ("shijimi", "Shijimi clams", 18, (0.36, 0.30, 0.26), 8, 5, "lake", "common", "creature", "tiny", "fish"),
+    ("carp", "Carp", 24, (0.86, 0.56, 0.30), 8, 6, "lake", "common", "fish", "large", "fish"),
+    ("funa", "Crucian carp", 14, (0.70, 0.62, 0.42), 8, 4, "lake", "common", "fish", "medium", "fish"),
+    ("wakasagi", "Pond smelt", 12, (0.76, 0.80, 0.82), 8, 3, "lake", "common", "fish", "tiny", "fish"),
+    ("moroko", "Gudgeon", 11, (0.66, 0.64, 0.56), 8, 3, "lake", "common", "fish", "tiny", "fish"),
+    ("tanishi", "Pond snail", 9, (0.40, 0.38, 0.30), 8, 3, "lake", "common", "creature", "tiny", "fish"),
+    ("old_geta", "Old wooden clog", 2, (0.58, 0.44, 0.30), 8, 1, "lake", "common", "junk", "small", ""),
+    ("hasu", "Hasu chub", 30, (0.60, 0.66, 0.70), 8, 6, "lake", "uncommon", "fish", "medium", "fish"),
+    ("biwa_goby", "Lake goby", 26, (0.56, 0.50, 0.40), 8, 5, "lake", "uncommon", "fish", "small", "fish"),
+    ("ishigame", "Pond turtle", 38, (0.50, 0.48, 0.32), 8, 6, "lake", "uncommon", "creature", "medium", ""),
+    ("lost_kanzashi", "Lost hairpin", 6, (0.86, 0.48, 0.52), 8, 1, "lake", "uncommon", "junk", "tiny", ""),
+    ("nishikigoi", "Koi", 90, (0.96, 0.62, 0.40), 10, 11, "lake", "rare", "fish", "large", "fish"),
+    ("ikechogai", "Pearl mussel", 75, (0.50, 0.44, 0.40), 10, 10, "lake", "rare", "creature", "small", "fish"),
+    ("marimo", "Moss ball", 70, (0.36, 0.60, 0.30), 10, 9, "lake", "rare", "creature", "tiny", ""),
+    ("broken_lantern", "Sunken lantern", 5, (0.84, 0.66, 0.40), 10, 1, "lake", "rare", "junk", "medium", ""),
+    ("biwamasu", "Biwa trout", 170, (0.62, 0.64, 0.60), 12, 16, "lake", "epic", "fish", "large", "fish"),
+    ("white_koi", "Snow-white koi", 260, (0.96, 0.96, 0.94), 12, 20, "lake", "epic", "fish", "large", "fish"),
+    ("lake_namazu", "Lake lord catfish", 480, (0.28, 0.28, 0.24), 14, 32, "lake", "legendary", "fish", "huge", "fish"),
+    ("pearl", "Lake pearl", 360, (0.94, 0.92, 0.90), 14, 24, "lake", "legendary", "junk", "tiny", ""),
+    # the sea cove
+    ("nori", "Nori", 20, (0.20, 0.30, 0.22), 12, 6, "sea", "common", "creature", "small", "fish"),
+    ("aji", "Horse mackerel", 18, (0.62, 0.68, 0.62), 12, 5, "sea", "common", "fish", "small", "fish"),
+    ("iwashi", "Sardine", 12, (0.56, 0.66, 0.76), 12, 4, "sea", "common", "fish", "tiny", "fish"),
+    ("saba", "Mackerel", 22, (0.40, 0.56, 0.54), 12, 5, "sea", "common", "fish", "medium", "fish"),
+    ("tako", "Octopus", 30, (0.80, 0.36, 0.34), 6, 6, "sea", "common", "creature", "medium", "fish"),
+    ("kelp_tangle", "Tangle of kelp", 2, (0.30, 0.36, 0.22), 12, 1, "sea", "common", "junk", "medium", ""),
+    ("tai", "Sea bream", 42, (0.94, 0.48, 0.44), 12, 9, "sea", "uncommon", "fish", "medium", "fish"),
+    ("karei", "Flounder", 36, (0.62, 0.54, 0.40), 12, 7, "sea", "uncommon", "fish", "medium", "fish"),
+    ("kasago", "Scorpionfish", 34, (0.78, 0.40, 0.30), 12, 7, "sea", "uncommon", "fish", "small", "fish"),
+    ("ika", "Squid", 32, (0.92, 0.88, 0.84), 12, 6, "sea", "uncommon", "creature", "medium", "fish"),
+    ("sazae", "Turban shell", 28, (0.52, 0.46, 0.36), 12, 6, "sea", "uncommon", "creature", "tiny", "fish"),
+    ("ukidama", "Glass fishing float", 8, (0.46, 0.72, 0.66), 12, 2, "sea", "uncommon", "junk", "small", ""),
+    ("hirame", "Halibut", 85, (0.58, 0.52, 0.38), 12, 11, "sea", "rare", "fish", "large", "fish"),
+    ("fugu", "Pufferfish", 95, (0.76, 0.72, 0.56), 12, 12, "sea", "rare", "fish", "medium", "fish"),
+    ("uni", "Sea urchin", 80, (0.30, 0.22, 0.30), 12, 10, "sea", "rare", "creature", "small", "fish"),
+    ("awabi", "Abalone", 110, (0.56, 0.48, 0.42), 12, 12, "sea", "rare", "creature", "small", "fish"),
+    ("old_anchor", "Old anchor", 12, (0.38, 0.36, 0.34), 12, 3, "sea", "rare", "junk", "huge", ""),
+    ("buri", "Yellowtail", 160, (0.62, 0.66, 0.50), 14, 16, "sea", "epic", "fish", "large", "fish"),
+    ("katsuo", "Skipjack tuna", 150, (0.38, 0.44, 0.56), 14, 15, "sea", "epic", "fish", "large", "fish"),
+    ("kurumaebi", "Kuruma prawn", 130, (0.86, 0.52, 0.40), 14, 14, "sea", "epic", "creature", "small", "fish"),
+    ("maguro", "Bluefin tuna", 500, (0.30, 0.36, 0.48), 16, 34, "sea", "legendary", "fish", "huge", "fish"),
+    ("umigame", "Sea turtle", 440, (0.44, 0.50, 0.38), 16, 30, "sea", "legendary", "creature", "huge", ""),
+    ("treasure_box", "Sunken treasure chest", 400, (0.56, 0.40, 0.24), 16, 28, "sea", "legendary", "junk", "large", ""),
 ]
 # Orchard trees: id, name, fruit, sapling cost, unlock, first fruit s, regrow s, fruit each time, model
 TREES = [
@@ -370,10 +433,11 @@ def main():
     for mid, name, price, c in MATERIALS:
         write(f"data/items/{mid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
               {"id": f'&"{mid}"', "display_name": f'"{name}"', "kind": 3, "price": price, "colour": col(c), "xp": 1, "store": '&""'})
-    for cid, name, price, c, unlock, xp, water in CATCH:
+    for cid, name, price, c, unlock, xp, water, rarity, ckind, shadow, store in CATCH:
         write(f"data/items/{cid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
               {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 4, "price": price, "colour": col(c), "unlock_level": unlock,
-               "xp": xp, "store": '&"fish"', "water": f'&"{water}"'})
+               "xp": xp, "store": f'&"{store}"', "water": f'&"{water}"', "rarity": f'&"{rarity}"', "catch_kind": f'&"{ckind}"',
+               "shadow": f'&"{shadow}"'})
     os.makedirs("data/orchard", exist_ok=True)
     TREE_ALSO = {"bamboo_grove": ("bamboo", 2)}  # (D583: the grove gives bamboo canes too)
     for tid, name, fruit, cost, unlock, first, regrow, n, model in TREES:

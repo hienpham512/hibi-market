@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryChapter" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_chapter.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+number = 10
+title = "Down to the river"
+intro = PackedStringArray("x06_ferryman|...The river remembers the boats. Open the water, and the fish will come to your nets.", "x02_funaki|Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank.")
+outro = PackedStringArray("x02_funaki|Boats on the river again, and a bridge to cross it. Now the town can grow past the water.")
+people = PackedStringArray("x06_ferryman", "x02_funaki")
+pictures = PackedStringArray("ayu", "smoked_ayu", "catalog_arched_bridge", "catalog_lantern_boat_stall")

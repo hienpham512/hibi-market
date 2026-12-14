@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"broken_lantern"
+display_name = "Sunken lantern"
+kind = 4
+price = 5
+colour = Color(0.84, 0.66, 0.4, 1)
+unlock_level = 10
+xp = 1
+store = &""
+water = &"lake"
+rarity = &"rare"
+catch_kind = &"junk"
+shadow = &"medium"

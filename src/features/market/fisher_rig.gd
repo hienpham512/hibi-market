@@ -13,6 +13,7 @@ const ROD_LENGTH: float = 3.6
 const WAIT: Vector2 = Vector2(6.0, 13.0)
 
 var character: MarketCharacter
+var paused: bool = false
 var water_dir: Vector3 = Vector3.FORWARD  # (flat, toward the water)
 var water_level: float = -0.75
 var _rod: Node3D
@@ -96,7 +97,7 @@ func _put(model: String, at: Vector3, ground: Callable, yaw: float, floor_y: flo
 func _process(delta: float) -> void:
 	if character == null or not is_instance_valid(character) or _pivot == null:
 		return
-	if not character.visible:
+	if not character.visible or paused:  # (D656: put away while he walks his catch to a store)
 		visible = false
 		return
 	visible = true

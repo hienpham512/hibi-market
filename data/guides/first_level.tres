@@ -7,4 +7,4 @@ script = ExtResource("1_g")
 id = &"first_level"
 icon = "star"
 title = "A new level"
-text = "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+text = "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."

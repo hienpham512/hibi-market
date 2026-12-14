@@ -132,6 +132,16 @@ func header(icon_id: String, text: String) -> void:
 	_row = null
 
 
+## D656: a short line of words, wrapping (what someone does, what something needs).
+func text(words: String) -> void:
+	var l: Label = UiStyle.label(words, 9, Color(UiStyle.TEXT, 0.85))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(260, 0)
+	_top.add_child(l)
+	_row = null
+
+
 ## A round picture button in the current row.
 ## After an action the bubble stays (the owner, 8 Dec: "no need to close every action, it depends on the situation"):
 ## it refreshes, and closes by itself only when nothing is left to do there (no button that can be pressed). `close`:
@@ -182,12 +192,13 @@ func progress(fraction: float, text: String) -> void:
 
 
 ## A line of icons with numbers (what a shelf holds, what a recipe needs).
-func amounts(pairs: Array) -> void:
+## `size`: the pictures' size (D589, the owner: "the icon is too small": an order's goods at 44).
+func amounts(pairs: Array, size: float = 22.0) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override(&"separation", 8)
+	row.add_theme_constant_override(&"separation", 8 if size < 30.0 else 12)
 	for pair: Array in pairs:
-		row.add_child(Icons.amount(String(pair[0]), String(pair[1]), 22.0, pair[2] if pair.size() > 2 else UiStyle.TEXT))
+		row.add_child(Icons.amount(String(pair[0]), String(pair[1]), size, pair[2] if pair.size() > 2 else UiStyle.TEXT))
 	_top.add_child(row)
 	_row = null
 

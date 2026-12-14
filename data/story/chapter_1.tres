@@ -8,3 +8,5 @@ number = 1
 title = "Grandmother's farm"
 intro = PackedStringArray("x01_kuroda|So you came. Your grandmother's farm has been waiting for you.", "x01_kuroda|The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away.", "x01_kuroda|Start here. Grow something. A town lives on what its fields give.", "f01_hiro|I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready.")
 outro = PackedStringArray("f05_tama|The kitchen smells of mochi again! Take it to the market: Okane-san is waiting.")
+people = PackedStringArray("f01_hiro", "f05_tama", "x01_kuroda")
+pictures = PackedStringArray("daikon", "rice", "cabbage", "mochi")

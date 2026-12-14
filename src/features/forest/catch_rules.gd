@@ -37,7 +37,7 @@ static func _no(reason: StringName) -> BackendResult:
 
 ## The animals chased like this (the woods' and the mountain's "animal" spots; the serow and the like are calmed with
 ## food instead).
-static func is_chased(state: GameState, spot: String) -> bool:
+static func is_chased(_state: GameState, spot: String) -> bool:
 	var place: String = MarketRules.gather_place(spot)
 	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) == "animal"
 

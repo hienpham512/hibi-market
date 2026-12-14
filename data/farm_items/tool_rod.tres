@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FarmItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm_store/farm_item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"tool_rod"
+display_name = "Fishing rod"
+icon = "fishing_rod"
+price = 35
+unlock_level = 1
+effect = 2
+amount = 0.0
+uses = 15
+description = "Fish from the shore of the farm's waters you own: click the water."

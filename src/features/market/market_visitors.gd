@@ -35,7 +35,6 @@ var _serve_total: Dictionary = {}  # store -> this sale's full time
 var queues: Dictionary = {}
 var _serve_in: Dictionary = {}
 var _serve_for: Dictionary = {}  # store -> the customer this sale is for (the owner, 12 Dec: the bar was not right)
-var _paused: bool = false  # store id -> seconds until its sellers serve the next
 ## A customer walked away from a line (the game counts it): store id.
 signal walked_away(store: String, c: MarketCharacter)
 ## A customer was served at a store's counter (the game sells to them): store slot, profile, character.
@@ -76,6 +75,8 @@ func _process(delta: float) -> void:
 		_next_in = 1.0
 	elif _next_in <= 0.0:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) * 3.0 / (1.0 + pull() / 6.0) / _crowd()  # (v5: a bigger town draws more, more often)
+		if walking.size() * 2 < max_visitors():
+			_next_in *= 0.5  # (D592: a town far under what it draws fills again sooner)
 		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null and not market.busy_ids.has(profile.character.id):  # (not one already at work: D293)
@@ -116,11 +117,41 @@ func send_home() -> void:
 ## v5 (D219, the owner: "the more homes, stalls and decorations, the more customers come"): the town's pull is its
 ## places to buy (stalls, stores, restaurants), its residents and its atmosphere; the crowd and how often people come
 ## grow with it.
+## D592 (the owner: "the customers in town depend on the stalls, stores, restaurants and attractions, each bringing
+## some by its kind: a home's 2 citizens, 2 customers; a level 1 vegetable stall 3, each level +1; at most 48 at once;
+## when one is done buying or eating they go, and another comes"): each place to buy brings CUSTOMERS_BY[kind] and
+## one more a level above the first, each attraction its share, each citizen one; never more than MAX_IN_TOWN.
+const MAX_IN_TOWN: int = 48
+const CUSTOMERS_BY: Dictionary = {"stall": 3, "store": 4, "restaurant": 4, "attraction": 2}
+const CUSTOMERS_A_LEVEL: int = 1
+static var _kind_of_town: Dictionary = {}  # town type id -> "stall" | "store" | "restaurant"
+
+
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	var fair: int = 3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0
-	return clampi(2 + roundi(pull()) + fair, 2, 30)
+	return clampi(customers_drawn(), 0, MAX_IN_TOWN)  # (D595: nothing built, no one comes)
+
+
+## How many customers the town draws now (before the limit): its places, attractions and citizens.
+func customers_drawn() -> int:
+	var game: GameState = market.game
+	if _kind_of_town.is_empty():
+		for d: BuildPieceData in MarketGrid.all_pieces():
+			if d.town != &"":
+				match int(d.category):
+					BuildPieceData.Category.STALL: _kind_of_town[d.town] = "stall"
+					BuildPieceData.Category.STORE: _kind_of_town[d.town] = "store"
+					BuildPieceData.Category.RESTAURANT: _kind_of_town[d.town] = "restaurant"
+	var n: int = game.residents.size()
+	for slot: BuildingSlot in market.layout.buildings:
+		var t: TownBuildingData = game.lot_type(slot.id)
+		if t == null or t.kind != TownBuildingData.Kind.SHOP:
+			continue
+		var kind: String = String(_kind_of_town.get(t.id, "restaurant" if MarketRules.RESTAURANTS.has(String(t.id)) else "stall"))
+		n += int(CUSTOMERS_BY[kind]) + CUSTOMERS_A_LEVEL * maxi(0, game.building_level(&"market", slot.id, 1) - 1)
+	n += int(CUSTOMERS_BY["attraction"]) * game.built_now("attraction")
+	return n
 
 
 ## The town's pull: each place to buy 1.5, each resident 1, each 15 atmosphere 1.
@@ -316,6 +347,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		bought.name = "Bought"  # (D535: they came with it: nothing more to open)
 		bought.add_child(held)
 		c.add_child(bought)
+		_umbrella_in_hand(c, held, profile.character.height_m)  # (D591)
 	if rng.randf() < SIT_CHANCE:  # (#39: in rain or snow, only a sheltered bench unless they brought an umbrella)
 		plan.append_array(_sit_on_a_bench(c, not carry and market.game != null and not WeatherRules.open_seats(market.game.now())))
 	var out_to := Vector2(layout.gate_point.x, layout.gate_point.z)
@@ -557,9 +589,11 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 	var tall: float = (v.profile as CustomerProfile).character.height_m if v.has("profile") else 1.0
 	var u := Node3D.new()
 	u.name = "Bought"
+	var in_hand: Node3D = null  # (D591: the umbrella or the carried good goes in the hand)
 	if style == "umbrella":
 		v["carry"] = true  # (sheltered: they may sit out in the rain)
-		u.add_child(_held_umbrella(tall))
+		in_hand = _held_umbrella(tall)
+		u.add_child(in_hand)
 	else:
 		var sp := Sprite3D.new()
 		sp.texture = Icons.get_icon(item)
@@ -577,12 +611,25 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 				t2.tween_property(sp, ^"position:x", 0.22, 0.18).set_trans(Tween.TRANS_SINE)
 			_:  # (in the hand)
 				sp.position = Vector3(0.3, tall * 0.45, 0.12)
+				in_hand = sp
 		if String(t.id) == "lantern_shop" and market.lighting != null and market.lighting.current != null and market.lighting.current.lantern_glow > 0.3:
 			sp.modulate = Color(1.4, 1.2, 0.9)  # (lit by night)
 		u.add_child(sp)
 	c.add_child(u)
 	u.scale = Vector3.ONE * 0.05
 	u.create_tween().tween_property(u, ^"scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if in_hand != null and style == "umbrella":
+		_umbrella_in_hand(c, in_hand, tall)
+	elif in_hand != null:
+		in_hand.position = Vector3(0.0, 0.1, 0.06)  # (the good just above the fist)
+		c.hold_item(u, in_hand, 1.0)
+
+
+## D591: the wagasa in the hand: its grip in the fist, the forearm up, the canopy over the head.
+func _umbrella_in_hand(c: MarketCharacter, umbrella: Node3D, tall: float) -> void:
+	var k: float = maxf(0.9, tall * 0.95)
+	umbrella.position = Vector3(0.0, -0.09, 0.0)
+	c.hold_item(umbrella.get_parent() as Node3D, umbrella, k, Vector3.ZERO, true)
 
 
 ## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.
@@ -619,13 +666,16 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 	bowl.name = "MealBowl"
 	bowl.position = Vector3(0.0, height * 0.42, 0.24)
 	var item: String = String((walking[c] as Dictionary).get("meal_item", "")) if walking.has(c) else ""
+	var dish := Node3D.new()  # (D591: what they eat or drink, in the hand when they have one)
+	dish.name = "Dish"
+	bowl.add_child(dish)
 	if not item.is_empty() and Icons.get_icon(item) != null:  # (D536: the very dish or drink they bought, in hand)
 		var sp := Sprite3D.new()
 		sp.texture = Icons.get_icon(item)
 		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		sp.shaded = false
 		sp.pixel_size = 0.3 / 256.0
-		bowl.add_child(sp)
+		dish.add_child(sp)
 	else:
 		var cup := MeshInstance3D.new()
 		var shape := CylinderMesh.new()
@@ -634,7 +684,7 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 		shape.height = 0.08
 		cup.mesh = shape
 		cup.material_override = _bowl_mat(Color(0.70, 0.18, 0.16))
-		bowl.add_child(cup)
+		dish.add_child(cup)
 		var food := MeshInstance3D.new()
 		var top := CylinderMesh.new()
 		top.top_radius = 0.095
@@ -643,8 +693,10 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 		food.mesh = top
 		food.position = Vector3(0, 0.04, 0)
 		food.material_override = _bowl_mat(Color(0.96, 0.90, 0.74))
-		bowl.add_child(food)
+		dish.add_child(food)
 	c.add_child(bowl)
+	dish.position = Vector3(0.0, 0.08, 0.05)
+	c.hold_item(bowl, dish, 1.0)
 	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
 	var bob := bowl.create_tween().set_loops(int(seconds / 0.8))  # (bowl up to the mouth and down)
 	bob.tween_property(bowl, ^"position:y", height * 0.5, 0.4).set_trans(Tween.TRANS_SINE)

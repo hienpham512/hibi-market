@@ -154,8 +154,8 @@ static func text_of(state: GameState, q: Dictionary) -> String:
 	var words := String(q.text)
 	if q.has("item"):
 		var item: ItemData = state.items.get(StringName(String(q.item))) as ItemData
-		return TranslationServer.translate(words) % [TranslationServer.translate(item.display_name) if item != null else String(q.item), int(q.target)]
-	return TranslationServer.translate(words) % int(q.target) if words.contains("%d") else TranslationServer.translate(words)
+		return TranslationServer.translate(words) % [String(TranslationServer.translate(item.display_name)) if item != null else String(q.item), int(q.target)]
+	return String(TranslationServer.translate(words)) % int(q.target) if words.contains("%d") else String(TranslationServer.translate(words))
 
 
 static func have(state: GameState, q: Dictionary) -> int:

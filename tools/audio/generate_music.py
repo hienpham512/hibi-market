@@ -562,7 +562,27 @@ def sfx_legendary():  # (a legendary guest: a deep gong swelling, and a shimmer 
     return gong
 
 
-SFX = {"coin": (sfx_coin, 0.6), "pop": (sfx_pop, 0.35), "chime": (sfx_chime, 1.8), "knock": (sfx_knock, 0.35),
+def _soft_attack(x, ms=12.0):
+    n = min(len(x), int(ms / 1000.0 * RATE))
+    x[:n] *= np.linspace(0, 1, n)
+    return x
+
+
+def sfx_harvest():  # (D621, the owner: "the harvest sound: lighter, softer"): a leafy brush and a soft high G
+    t = t_axis(0.42)
+    note = (np.sin(2 * np.pi * 783.99 * t) + 0.18 * np.sin(2 * np.pi * 1567.98 * t)) * np.exp(-t * 9.0) * 0.22
+    leaves = _lowpass(breath(len(t), 83, 0.2, 0.6), 0.35) * np.exp(-t * 10.0) * 0.07
+    return _soft_attack(note + leaves, 14.0)
+
+
+def sfx_make():  # (D621: a workshop's goods collected: a small soft bell on E, a breath of C under it)
+    t = t_axis(0.55)
+    ting = (np.sin(2 * np.pi * 1318.51 * t) + 0.3 * np.sin(2 * np.pi * 2637.02 * t) * np.exp(-t * 6)) * np.exp(-t * 6.5) * 0.16
+    under = np.sin(2 * np.pi * 523.25 * t) * np.exp(-t * 8.0) * 0.08
+    return _soft_attack(ting + under, 10.0)
+
+
+SFX = {"harvest": (sfx_harvest, 0.42), "make": (sfx_make, 0.55), "coin": (sfx_coin, 0.6), "pop": (sfx_pop, 0.35), "chime": (sfx_chime, 1.8), "knock": (sfx_knock, 0.35),
        "fanfare": (sfx_fanfare, 1.6), "click": (sfx_click, 0.06), "bell": (sfx_bell, 1.6), "wind_chime": (sfx_wind_chime, 2.2),
        "rin": (sfx_rin, 3.0), "legendary": (sfx_legendary, 3.5)}
 

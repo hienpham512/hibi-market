@@ -92,6 +92,7 @@ func rebuild_all() -> void:
 		_despawn(uid)
 	grid.clear_pieces()
 	grid.owned = game.land_plots
+	grid.waters = game.water_plots  # (D619; D640: the parts bought)
 	for p: Variant in game.market_pieces.duplicate():  # (D462: a copy: while loading, the loop pauses between pieces)
 		await _spawn(p)
 		await BuildBudget.pause()
@@ -101,6 +102,7 @@ func rebuild_all() -> void:
 ## Brings the scene in line with the save after a change (cheap: only the pieces that differ are rebuilt).
 func sync() -> void:
 	grid.owned = game.land_plots
+	grid.waters = game.water_plots  # (D619; D640: the parts bought)
 	var wanted: Dictionary = {}
 	for p: Variant in game.market_pieces:
 		wanted[String(p.uid)] = p
@@ -147,9 +149,9 @@ func _spawn(p: Dictionary) -> void:
 		slot.id = StringName(uid)
 		slot.display_name = d.display_name
 		for path: String in d.models:
-			var scene := load(path) as PackedScene
-			if scene != null:
-				slot.levels.append(scene)
+			var lv_scene := load(path) as PackedScene
+			if lv_scene != null:
+				slot.levels.append(lv_scene)
 		slot.position = center
 		slot.yaw_degrees = yaw
 		slot.level = clampi(game.building_level(&"market", StringName(uid), 1), 1, slot.levels.size())
@@ -192,6 +194,11 @@ func _spawn(p: Dictionary) -> void:
 		if d.bridge:
 			await market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
+	if not bp and (d.category == BuildPieceData.Category.SERVICE or d.id in [&"ruin_temple", &"inari_shrine"]):
+		# (D675: the pharmacy, the guard post, the land office, the temple…: their name and picture over them)
+		var banner := NameBanner.make(d.display_name, Icons.best(d.icon) if not d.icon.is_empty() else null)
+		model.add_child(banner)
+		banner.fit_over.call_deferred(model)
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE or d.id == &"ruin_temple"):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
 		if d.id == &"land_office":
@@ -350,6 +357,7 @@ func _despawn(uid: String) -> void:
 		_pieces.erase(uid)
 	var n: Node3D = nodes.get(uid) as Node3D
 	if n != null and is_instance_valid(n):
+		market.unbank_bridge(n)  # (D650: a bridge's ramps go with it; nothing for any other piece)
 		n.queue_free()
 	nodes.erase(uid)
 	var keeper := _keepers.get(uid) as Node3D

@@ -102,5 +102,5 @@ func test_a_planted_tree_moves() -> void:
 	assert_true(_ask(&"move_tree", {"from": "tree:0:0", "to": "tree:50:0"}).accepted, "moved 5 m")
 	assert_true(game.orchard.has("tree:50:0") and not game.orchard.has("tree:0:0"), "it stands at the new spot")
 	assert_eq(int(game.orchard["tree:50:0"].planted_at), planted, "same tree: its age kept")
-	assert_eq(_ask(&"move_tree", {"from": "tree:50:0", "to": "tree:9000:0"}).error, &"not_here", "not off the meadow")
+	assert_eq(_ask(&"move_tree", {"from": "tree:50:0", "to": "tree:9000:0"}).error, &"outside_land", "D630: anywhere on the player's land, not off it")
 	_teardown()

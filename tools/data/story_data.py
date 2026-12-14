@@ -51,7 +51,12 @@ CHAPTERS = [
         "s03_shizu|Grow tea leaves and roast them at the farm, and I will open the tea house again.",
     ], [
         ("c4_tea_house", "Build your first tea house", "build_tea_store", 1, 80, 2, 15, False),
+        # D624 (the owner: "add planting tea leaves too, so the player harvests them and makes tea")
+        ("c4_plant_tea", "Plant tea leaves on 2 plots", "plant_tea_leaves", 2, 40, 0, 10, False),
+        ("c4_rush_tea", "Rush the growing tea", "rush_field", 1, 30, 0, 8, False),  # (D625: the owner: "use rush too")
+        ("c4_harvest_tea", "Harvest 6 tea leaves", "grow_tea_leaves", 6, 50, 0, 10, False),
         ("c4_green_tea", "Make green tea", "make_green_tea", 2, 60, 0, 12, False),
+        ("c4_rush_make", "Rush the green tea being made", "rush_make", 1, 30, 0, 8, False),
         ("c4_sell", "Sell 25 goods", "sell", 25, 100, 3, 20, False),
     ], ["s03_shizu|Grandpa Genzo came this morning for his cup. He says it tastes like the old days."]),
     ("Lanterns at dusk", [
@@ -77,8 +82,53 @@ CHAPTERS = [
         ("c7_attractions", "Build 3 attractions in all", "build_attraction", 3, 200, 8, 25, False),
         ("c7_residents", "Have 8 residents", "residents", 8, 200, 8, 25, True),
         # D583 (the owner): one stall raised all the way, not five upgrades of anything; the atmosphere goals removed
-        ("c7_upgrade", "Upgrade the vegetable stall to its top level", "stall_level", 4, 200, 8, 25, True),
+        ("c7_upgrade", "Upgrade the vegetable stall to level 2", "stall_level", 2, 200, 8, 25, True),  # (D644: level 2 is enough)
+        ("c7_trees", "Plant 3 trees at the farm", "plant_tree", 3, 150, 5, 20, False),  # (D606)
     ], ["c13_akane|Did you hear? The temple bell rang by itself last night. The spirits are pleased."]),
+    # D606 (the owner: "from chapter 7 to 8 is too short for level 5 to 8: more chapters: animal pens, more plots, day
+    # and night farm helpers, trees, harvests, a restaurant, more land, a bridge, a fisherman"): chapters 8 to 11, then
+    # the festival (12). Ids "ch<n>_…" (the festival keeps its c8_ ids, so a save that claimed them keeps them).
+    ("The farm grows", [
+        "f05_tama|Tama from the farm store! The market eats everything your fields give. Time to grow the farm.",
+        "f05_tama|Animals give every day, and more plots mean more crops. Hands to help would not hurt either.",
+        "f01_hiro|I can't till all of it alone! Hire a few of us for the day.",
+    ], [
+        ("ch8_pens", "Have 2 animal pens", "pens", 2, 250, 8, 30, True),
+        ("ch8_plots", "Buy 2 more field plots", "farm_plots", 2, 200, 6, 25, True),
+        ("ch8_helpers", "Hire 2 farm helpers for the day", "helpers_day", 2, 200, 6, 25, True),
+        ("ch8_harvest", "Harvest 30 times", "harvest", 30, 250, 8, 30, False),
+    ], ["f05_tama|Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."],
+        ["f05_tama", "f01_hiro", "f02_ume"], ["egg", "milk", "daikon", "persimmon"]),
+    ("Lanterns all night", [
+        "x01_kuroda|The spirits have heard of you. They come after dusk, and the town must not sleep.",
+        "x01_kuroda|The little tool spirits, the tsukumo, work the night shift. Let them keep the farm and the stalls.",
+    ], [
+        ("ch9_day", "Have 3 farm helpers by day", "helpers_day", 3, 250, 8, 30, True),
+        ("ch9_night", "Have 3 farm helpers by night", "helpers_night", 3, 300, 12, 30, True),
+        ("ch9_spirits", "Sell 40 goods to spirits at night", "sell_night", 40, 300, 15, 35, False),
+        ("ch9_level", "Reach town level 6", "level", 6, 300, 10, 0, True),
+    ], ["x06_ferryman|(The ferryman's lantern dips once, a bow. The night market is alive.)"],
+        ["x01_kuroda", "x06_ferryman"], ["catalog_andon", "catalog_lantern_string_a", "dango", "mochi"]),
+    ("Down to the river", [
+        "x06_ferryman|...The river remembers the boats. Open the water, and the fish will come to your nets.",
+        "x02_funaki|Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank.",
+    ], [
+        ("ch10_water", "Open the river", "waters", 1, 250, 8, 30, True),
+        ("ch10_fisher", "Hire a fisherman (a helper on Fishing)", "fishers", 1, 250, 8, 30, True),
+        ("ch10_fish", "Catch 10 fish", "fish", 10, 300, 10, 35, False),
+        ("ch10_bridge", "Build a bridge", "bridges", 1, 300, 10, 35, True),
+    ], ["x02_funaki|Boats on the river again, and a bridge to cross it. Now the town can grow past the water."],
+        ["x06_ferryman", "x02_funaki"], ["ayu", "smoked_ayu", "catalog_arched_bridge", "catalog_lantern_boat_stall"]),
+    ("A bigger town", [
+        "x03_kinzo|Kinzo again! Every port asks about your market. Give them somewhere to sit and eat, and room to stay.",
+        "x01_kuroda|Rent more land by the water, and make every building the best it can be.",
+    ], [
+        ("ch11_restaurant", "Build a restaurant", "restaurants", 1, 400, 12, 40, True),
+        ("ch11_land", "Buy 2 more plots of market land", "market_land", 3, 400, 12, 40, True),
+        ("ch11_upgrade", "Upgrade 5 times", "upgrade", 5, 400, 12, 40, False),
+        ("ch11_level", "Reach town level 7", "level", 7, 400, 15, 0, True),
+    ], ["x03_kinzo|Food, beds, streets full of people. The ships will be lining up to reach you."],
+        ["x03_kinzo", "x01_kuroda"], ["town_noodle", "town_sushi", "town_dango_cafe", "udon"]),
     ("The Great Lantern Festival", [
         "x04_matsuri|Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!",
         "x01_kuroda|Make the town as beautiful as it ever was, and we will light the Great Lantern again.",
@@ -93,6 +143,14 @@ CHAPTERS = [
 ]
 
 
+# D606: what each chapter's page in the book shows (decorations and things of that chapter), when not given above.
+PICTURES = {1: ["daikon", "rice", "cabbage", "mochi"], 2: ["town_vegetable_store", "daikon", "mochi", "castella"],
+            3: ["catalog_andon", "catalog_planter_wood_a", "catalog_bench_wood", "catalog_stone_lantern_tall_a"],
+            4: ["green_tea", "town_tea_store", "hojicha", "matcha"], 5: ["catalog_andon", "catalog_lantern_string_a", "catalog_toro"],
+            6: ["egg", "fac_chicken_coop", "soy_sauce", "tofu"], 7: ["catalog_shrine_mini_a", "persimmon", "tree_peach_tree", "catalog_jizo_statue_a"],
+            12: ["catalog_lantern_string_a", "catalog_andon", "mochi", "dango"]}
+
+
 def q(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
@@ -104,7 +162,10 @@ def main():
         if f.endswith(".tres"):
             os.remove(os.path.join("data/goals", f))
     order = 0
-    for n, (title, intro, goals, outro) in enumerate(CHAPTERS, 1):
+    for n, chapter in enumerate(CHAPTERS, 1):
+        title, intro, goals, outro = chapter[:4]
+        people = chapter[4] if len(chapter) > 4 else sorted({line.split("|")[0] for line in intro + outro if "|" in line})
+        pictures = chapter[5] if len(chapter) > 5 else PICTURES.get(n, [])
         arr = lambda lines: "PackedStringArray(" + ", ".join(f'"{q(x)}"' for x in lines) + ")"
         open(f"data/story/chapter_{n}.tres", "w").write(f'''[gd_resource type="Resource" script_class="StoryChapter" load_steps=2 format=3]
 
@@ -116,6 +177,8 @@ number = {n}
 title = "{q(title)}"
 intro = {arr(intro)}
 outro = {arr(outro)}
+people = {arr(people)}
+pictures = {arr(pictures)}
 ''')
         for gid, text, kind, target, coins, fox, xp, state in goals:
             open(f"data/goals/{gid}.tres", "w").write(f'''[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]

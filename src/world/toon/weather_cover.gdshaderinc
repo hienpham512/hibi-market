@@ -45,10 +45,10 @@ float snow_patch(vec3 world_pos) {
 	return smoothstep(1.0 - snow_cover, 1.3 - snow_cover, drift);
 }
 
-// `take`: how much snow this surface holds (plants and crops a light dusting; goods and characters none).
+// The ground's snow (and the grass's, which matches it): drifts in patches across the land.
 // Light snow is a thin powder that lets the colour through; drifts gather in patches as it goes on.
-vec3 snow_on_part(vec3 base, vec3 world_normal, vec3 world_pos, float take) {
-	if (snow_cover <= 0.001 || take <= 0.0) {
+vec3 snow_on(vec3 base, vec3 world_normal, vec3 world_pos) {
+	if (snow_cover <= 0.001) {
 		return base;
 	}
 	float up = smoothstep(0.45, 0.85, world_normal.y);
@@ -57,13 +57,33 @@ vec3 snow_on_part(vec3 base, vec3 world_normal, vec3 world_pos, float take) {
 	}
 	float sky = open_sky(world_pos);
 	float powder = 0.12 * snow_cover;  // (a faint dusting between the patches)
-	float amount = clamp(max(snow_patch(world_pos) * 0.92, powder), 0.0, 1.0) * up * sky * take;
+	float amount = clamp(max(snow_patch(world_pos) * 0.92, powder), 0.0, 1.0) * up * sky;
 	vec3 snow = vec3(0.90, 0.92, 0.96) * (0.94 + 0.06 * wc_noise(world_pos.xz * 23.0));
 	return mix(base, snow, amount);
 }
 
-vec3 snow_on(vec3 base, vec3 world_normal, vec3 world_pos) {
-	return snow_on_part(base, world_normal, world_pos, 1.0);
+// D669 (the owner: "the snow on the parasol mirrors the ground's snow; it should have its own art"): what lies on a
+// thing (a roof, a parasol, a lantern, a cart, a tree): its own snow, never the ground's pattern seen from above. Its
+// pattern moves with the height (a raised surface never copies the ground under it) and is finer (a thing's size): it
+// settles evenly on flat tops first, thins on the slopes where it slides off, with small soft clumps at its edge.
+// `take`: how much snow this surface holds (plants and crops a light dusting; goods and characters none).
+vec3 snow_on_part(vec3 base, vec3 world_normal, vec3 world_pos, float take) {
+	if (snow_cover <= 0.001 || take <= 0.0) {
+		return base;
+	}
+	float up = smoothstep(0.35, 0.95, world_normal.y);
+	if (up <= 0.0) {
+		return base;
+	}
+	float sky = open_sky(world_pos);
+	vec2 p = world_pos.xz * 2.3 + vec2(world_pos.y * 4.7, -world_pos.y * 3.1);  // (its own pattern, by height too)
+	float clumps = wc_noise(p) * 0.55 + wc_noise(p * 3.7) * 0.3 + wc_noise(p * 11.0) * 0.15;
+	float flat_top = up * up;  // (fullest where it is flattest)
+	float lie = smoothstep(1.05 - snow_cover * 1.1, 1.25 - snow_cover * 1.1, clumps * 0.6 + flat_top * 0.55);
+	float amount = clamp(max(lie, 0.1 * snow_cover * up), 0.0, 1.0) * sky * take;
+	// (fresh snow: a touch blue where it curves away from the sky, a little sparkle of grain)
+	vec3 snow = mix(vec3(0.80, 0.85, 0.94), vec3(0.94, 0.95, 0.98), flat_top) * (0.95 + 0.05 * wc_noise(p * 19.0));
+	return mix(base, snow, amount);
 }
 
 // Rain: open surfaces a little darker, as wet things are.

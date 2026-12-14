@@ -24,7 +24,11 @@ const VIEW_MAX: Vector2 = Vector2(900, 560)
 const VIEW_MIN: Vector2 = Vector2(300, 200)
 const ZOOM_LIMITS: Vector2 = Vector2(0.3, 2.0)  # (D484: further out to see it whole, closer in to read)
 ## Each branch's soft colour, in SKILL_BRANCHES' order (farming, orchard, animals, market, crafting, gathering).
-const BRANCH_COLOURS: Array[Color] = [Color("8fd17a"), Color("f2a5c8"), Color("f4c35e"), Color("f08a6a"), Color("7ab8f0"), Color("c9a27a")]
+## D670 (the owner: "redraw the skill tree: keep the nodes and the look, just make it Japanese style"): the branches in
+## traditional colours (wakatake young bamboo, sakura, yamabuki, shu vermilion, hanada indigo, kuri chestnut).
+const BRANCH_COLOURS: Array[Color] = [Color("86c07a"), Color("f0a8bc"), Color("f2b54c"), Color("e8704e"), Color("6f9fd8"), Color("c09468")]
+const SHU: Color = Color(0.78, 0.22, 0.16)
+const LACQUER: Color = Color(0.10, 0.05, 0.05)
 
 var skills: Array = []          # SkillData of every branch
 var ranks: Dictionary = {}      # id -> rank learned
@@ -118,9 +122,36 @@ func _place_canvas() -> void:
 func _draw() -> void:
 	if _canvas == null:
 		return
+	# (D670: a faint seigaiha, the wave pattern, behind it all, still as the tree pans)
+	draw_texture_rect(_seigaiha(), Rect2(Vector2.ZERO, size), true, Color(1, 1, 1, 0.05))
 	draw_set_transform(_canvas.position, 0.0, _canvas.scale)
 	_draw_tree()
 	draw_set_transform(Vector2.ZERO)
+
+
+static var _wave_tex: ImageTexture
+
+
+## D670: one tile of seigaiha (overlapping half rings), white lines on clear.
+static func _seigaiha() -> ImageTexture:
+	if _wave_tex != null:
+		return _wave_tex
+	var w: int = 64
+	var h: int = 32
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var centres: Array[Vector2] = [Vector2(0, 32), Vector2(64, 32), Vector2(32, 16), Vector2(0, 0), Vector2(64, 0), Vector2(32, 48)]
+	for y: int in h:
+		for x: int in w:
+			var a: float = 0.0
+			for c: Vector2 in centres:  # (the nearest wave in front decides)
+				var d: float = Vector2(x, y).distance_to(c)
+				if d < 32.0 and y <= c.y:
+					var ring: float = fmod(d, 8.0)
+					a = 1.0 if ring < 1.4 else 0.0
+					break
+			img.set_pixel(x, y, Color(1, 1, 1, a))
+	_wave_tex = ImageTexture.create_from_image(img)
+	return _wave_tex
 
 
 func _notification(what: int) -> void:
@@ -174,20 +205,30 @@ func _gui_input(event: InputEvent) -> void:
 
 func _draw_tree() -> void:
 	var c: CanvasItem = self
-	for i: int in branches.size():  # (each branch's sector: a soft wedge of its colour, its name by the outer ring)
+	var outer: float = RING0 + 4.0 * RING_STEP + 60.0
+	# (D670: an ensō, a brushed ink circle, round the whole tree)
+	for k: int in 3:
+		c.draw_arc(Vector2.ZERO, outer + 14.0 + k * 3.0, 0.3 + k * 0.4, TAU - 0.2 + k * 0.1, 96, Color(0, 0, 0, 0.22 - k * 0.05), 9.0 - k * 2.0, true)
+	c.draw_arc(Vector2.ZERO, outer + 14.0, 0.4, TAU - 0.3, 96, Color(GOLD, 0.25), 2.0, true)
+	for i: int in branches.size():  # (each branch's sector: an ink wash of its colour, a thin gold edge)
 		var col: Color = BRANCH_COLOURS[i % BRANCH_COLOURS.size()]
 		var a: float = sector_angle(i)
 		var half: float = PI / float(branches.size()) * 0.9
-		var outer: float = RING0 + 4.0 * RING_STEP + 60.0
 		var poly: PackedVector2Array = [Vector2(cos(a - half), sin(a - half)) * (HUB_R + 10.0)]
 		for k: int in 17:
 			var aa: float = a - half + 2.0 * half * float(k) / 16.0
 			poly.append(Vector2(cos(aa), sin(aa)) * outer)
 		poly.append(Vector2(cos(a + half), sin(a + half)) * (HUB_R + 10.0))
-		c.draw_colored_polygon(poly, Color(col, 0.07))
-		for tier: int in 5:  # (the rings of this sector)
-			c.draw_arc(Vector2.ZERO, RING0 + tier * RING_STEP, a - half, a + half, 24, Color(col, 0.16), 2.0, true)
-	for s: SkillData in skills:  # (lines: the hub to each first skill; a skill to the ones it opens)
+		c.draw_colored_polygon(poly, Color(col, 0.08))
+		for edge: float in [a - half, a + half]:
+			c.draw_line(Vector2(cos(edge), sin(edge)) * (HUB_R + 14.0), Vector2(cos(edge), sin(edge)) * outer, Color(GOLD, 0.12), 1.0, true)
+		for tier: int in 5:  # (the rings: a row of small gold beads)
+			var r: float = RING0 + tier * RING_STEP
+			var beads: int = int(2.0 * half * r / 14.0)
+			for k: int in beads + 1:
+				var aa: float = a - half + 2.0 * half * float(k) / maxf(beads, 1)
+				c.draw_circle(Vector2(cos(aa), sin(aa)) * r, 1.6, Color(col.lerp(GOLD, 0.5), 0.35))
+	for s: SkillData in skills:  # (links: brush strokes, ink under, gold when learned)
 		var to: Vector2 = centre(s)
 		var col: Color = BRANCH_COLOURS[branch_index(s) % BRANCH_COLOURS.size()]
 		var froms: Array = []
@@ -200,15 +241,47 @@ func _draw_tree() -> void:
 		for f: Array in froms:
 			var a: Vector2 = f[0]
 			var lit: bool = f[1]
-			c.draw_line(a, to, Color(0, 0, 0, 0.45), 7.0, true)
-			c.draw_line(a, to, Color(GOLD, 0.95) if lit else Color(col, 0.35), 3.0 if lit else 2.0, true)
+			_brush(c, a, to, 8.0, Color(0, 0, 0, 0.45))
+			_brush(c, a, to, 4.0 if lit else 2.6, Color(GOLD, 0.95) if lit else Color(col, 0.4))
 	for s: SkillData in skills:  # (a soft glow under nodes ready for a point)
 		if open_why.get(String(s.id), &"x") == &"":
 			var pulse: float = 0.5 + 0.5 * sin(_t * 3.0)
 			c.draw_circle(centre(s), NODE * 0.62 + pulse * 4.0, Color(GOLD, 0.12 + 0.12 * pulse))
-	c.draw_circle(Vector2.ZERO, HUB_R + 6.0, Color(0, 0, 0, 0.35))  # (the hub)
-	c.draw_circle(Vector2.ZERO, HUB_R, Color(0.08, 0.08, 0.16, 0.95))
-	c.draw_arc(Vector2.ZERO, HUB_R, 0.0, TAU, 64, Color(GOLD, 0.9 if points > 0 else 0.45), 3.0, true)
+	# (the hub: a lacquered crest, a vermilion ring, a gold double rim, eight cherry petals round it)
+	c.draw_circle(Vector2.ZERO, HUB_R + 14.0, Color(0, 0, 0, 0.35))
+	for k: int in 8:
+		var pa: float = TAU * k / 8.0 + PI / 8.0
+		_petal(c, Vector2(cos(pa), sin(pa)) * (HUB_R + 15.0), pa, Color(BRANCH_COLOURS[1], 0.85))
+	c.draw_circle(Vector2.ZERO, HUB_R + 6.0, SHU)
+	c.draw_circle(Vector2.ZERO, HUB_R, LACQUER)
+	c.draw_arc(Vector2.ZERO, HUB_R + 6.0, 0.0, TAU, 64, Color(GOLD, 0.9 if points > 0 else 0.5), 2.0, true)
+	c.draw_arc(Vector2.ZERO, HUB_R - 3.0, 0.0, TAU, 64, Color(GOLD, 0.9 if points > 0 else 0.45), 2.5, true)
+
+
+## D670: a brush stroke from a to b: thin at its ends, full in its middle.
+func _brush(c: CanvasItem, a: Vector2, b: Vector2, width: float, colour: Color) -> void:
+	var d: Vector2 = b - a
+	if d.length() < 1.0:
+		return
+	var n: Vector2 = Vector2(-d.y, d.x).normalized()
+	var pts := PackedVector2Array()
+	var back := PackedVector2Array()
+	for k: int in 9:
+		var f: float = k / 8.0
+		var w: float = width * (0.45 + 0.55 * sin(f * PI)) * 0.5
+		pts.append(a + d * f + n * w)
+		back.append(a + d * f - n * w)
+	back.reverse()
+	pts.append_array(back)
+	c.draw_colored_polygon(pts, colour)
+
+
+## D670: one cherry petal, its notch outward.
+func _petal(c: CanvasItem, at: Vector2, angle: float, colour: Color) -> void:
+	var out := Vector2(cos(angle), sin(angle))
+	var side := Vector2(-out.y, out.x)
+	c.draw_colored_polygon(PackedVector2Array([at - out * 7.0, at + side * 5.0, at + out * 6.0 + side * 2.5, at + out * 4.0,
+		at + out * 6.0 - side * 2.5, at - side * 5.0]), colour)
 
 
 func _add_hub() -> void:
@@ -228,9 +301,22 @@ func _add_hub() -> void:
 	for i: int in branches.size():  # (each branch's name and picture beyond its outer ring)
 		var a: float = sector_angle(i)
 		var at: Vector2 = Vector2(cos(a), sin(a)) * (RING0 + 4.0 * RING_STEP + 72.0)
+		var tag := PanelContainer.new()  # (D670: on a vermilion seal tag, a gold edge)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var seal := StyleBoxFlat.new()
+		seal.bg_color = Color(SHU, 0.92)
+		seal.border_color = Color(GOLD, 0.8)
+		seal.set_border_width_all(1)
+		seal.set_corner_radius_all(4)
+		seal.content_margin_left = 10
+		seal.content_margin_right = 12
+		seal.content_margin_top = 3
+		seal.content_margin_bottom = 3
+		tag.add_theme_stylebox_override(&"panel", seal)
 		var box := HBoxContainer.new()
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_theme_constant_override(&"separation", 6)
+		tag.add_child(box)
 		var pic := TextureRect.new()
 		pic.texture = Icons.best(String(branches[i][2]))
 		pic.custom_minimum_size = Vector2(26, 26)
@@ -238,13 +324,14 @@ func _add_hub() -> void:
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(pic)
-		var l: Label = UiStyle.label(String(branches[i][1]), 13, BRANCH_COLOURS[i % BRANCH_COLOURS.size()].lightened(0.15))
+		var l: Label = UiStyle.label(String(branches[i][1]), 13, Color(1.0, 0.95, 0.86))
+		l.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
 		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(l)
-		_canvas.add_child(box)
-		box.reset_size()
-		box.position = at - box.get_combined_minimum_size() / 2.0
+		_canvas.add_child(tag)
+		tag.reset_size()
+		tag.position = at - tag.get_combined_minimum_size() / 2.0
 
 
 func _find(id: String) -> SkillData:

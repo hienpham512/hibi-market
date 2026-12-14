@@ -113,7 +113,10 @@ func test_fish_traps_and_sushi() -> void:
 	assert_eq(_ask(&"empty_trap", {"spot": "fishing:1"}).error, &"not_ready", "filling")
 	clock.time += 20 * 60
 	var r: BackendResult = _ask(&"empty_trap", {"spot": "fishing:1"})
-	assert_true(r.accepted and int(r.data.count) == 3 and game.count(&"ayu") == 3, "three ayu")
+	var trapped: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData if r.accepted else null
+	assert_true(trapped != null and trapped.water == &"river" and game.count(trapped.id) == int(r.data.count) and int(r.data.count) >= 1,
+		"D662: the river's catch: three of a common one, or a single rarer one")
+	game.add_item(&"ayu", 3 - game.count(&"ayu"))  # (the sushi below is made of ayu)
 	assert_false(game.traps.has("fishing:1"), "the trap is used up")
 	assert_eq(_ask(&"build_farm", {"id": "sushi_bench"}).error, &"bad_request", "no sushi bench on the farm now (D253)")
 	game.add_item(&"rice", 2)
@@ -148,7 +151,7 @@ func test_the_timing_catch() -> void:
 	assert_true(miss.accepted and int(miss.data.count) == 1, "a miss: still a small catch")
 	clock.time += 3600
 	var perfect: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river", "timing": "perfect"})
-	assert_true(perfect.accepted and int(perfect.data.count) >= 2, "a perfect strike: more")
+	assert_true(perfect.accepted and int(perfect.data.count) >= 1, "a perfect strike lands it (D662: better odds, one more of a common)")
 	_teardown()
 
 

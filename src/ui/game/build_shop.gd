@@ -81,6 +81,12 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 	var sub: String = (GameLanguage.t("Level %d") % int(e.unlock)) if locked else (blocked if not blocked.is_empty() else Money.t("%d銭") % int(e.price))
 	if not locked and blocked.is_empty() and int(e.get("owned", 0)) > 0:
 		sub += "  ·  " + GameLanguage.t("owned ×%d") % int(e.owned)
+	if e.has("open"):  # (D611: a card that opens where it is bought: the land for sale)
+		var opens: Callable = e.open
+		var oc: Button = win.card(String(e.icon), String(e.name), sub, not locked, func() -> void: opens.call(), Color("ffd27a"))
+		if not String(e.get("what", "")).is_empty():
+			what_line(oc, String(e.what))
+		return
 	var c: Button = win.card(String(e.icon), String(e.name), sub, not locked and blocked.is_empty(), func() -> void:
 		BuyPopup.ask(play.hud, {"icon": String(entry.icon), "title": String(entry.name), "owned": int(entry.get("owned", 0)),
 			"price": int(entry.price), "coins": play.game.coins, "most": 1 if String(entry.key).get_slice(":", 0) in ["building", "plot"] else 99,

@@ -9,6 +9,12 @@ signal finished
 const PORTRAITS: String = "res://assets/textures/portraits/"
 var title: String = ""
 var lines: PackedStringArray = PackedStringArray()
+## D642 (the owner: "I will record the chapters' voices in Japanese; they play while the text shows in the chosen
+## language"): each line's recording, if there is one: VOICE_DIR + voice_prefix + "_NN" (.ogg, .wav or .mp3), NN its
+## number from 1 (docs/story_voice_script.md lists them). "" for no voices.
+var voice_prefix: String = ""
+const VOICE_DIR: String = "res://assets/audio/voice/story/"
+var _voice: AudioStreamPlayer
 var _at: int = -1
 var _portrait: TextureRect
 var _name: Label
@@ -131,6 +137,25 @@ func _next() -> void:
 	_shown = 0.0
 	_text.visible_characters = 0
 	UiMotion.pop_in(_portrait)
+	_play_voice(_at + 1)
+
+
+## D642: the line's own recording (the one before stops).
+func _play_voice(n: int) -> void:
+	if _voice != null:
+		_voice.stop()
+	if voice_prefix.is_empty():
+		return
+	for ext: String in ["ogg", "wav", "mp3"]:
+		var path: String = VOICE_DIR + "%s_%02d.%s" % [voice_prefix, n, ext]
+		if ResourceLoader.exists(path):
+			if _voice == null:
+				_voice = AudioStreamPlayer.new()
+				_voice.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+				add_child(_voice)
+			_voice.stream = load(path) as AudioStream
+			_voice.play()
+			return
 
 
 ## D478: a thin gold line fading out to both sides, with a small diamond in the middle (the noren's emblem).

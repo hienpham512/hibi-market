@@ -7,6 +7,10 @@ extends CanvasLayer
 signal closed
 ## D583: "Hire one now" pressed (the game opens the staff window to hire).
 signal hire_pressed
+## D608: "Open the skill tree" pressed.
+signal skills_pressed
+## D608 (the owner: "on the first level up, tell the player to fill the skill tree"): a skill point came with it.
+var skill_point: bool = false
 
 var level: int = 1
 var unlocked: Array = []  # [icon id, name]
@@ -68,6 +72,25 @@ func _ready() -> void:
 	col.add_theme_constant_override(&"separation", 6)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(col)
+	if skill_point:  # (D608: the skill point first; D622: inside the scrolling part, with the way to the tree)
+		var sp: Label = UiStyle.title(tr("A skill point to spend!"), 14)
+		sp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(sp)
+		var why: Label = UiStyle.label(tr("Learn a skill in the skill tree: each one makes your farm or market better."), 10, UiStyle.MUTED)
+		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		why.custom_minimum_size = Vector2(420, 0)
+		col.add_child(why)
+		var tree_b: Button = UiStyle.button(tr("Open the skill tree (K)"), 12)
+		UiStyle.kind(tree_b, &"primary")
+		tree_b.name = "SkillTree"
+		tree_b.custom_minimum_size = Vector2(220, 34)
+		tree_b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		tree_b.pressed.connect(func() -> void:
+			skills_pressed.emit()
+			_close())
+		col.add_child(tree_b)
+		col.add_child(HSeparator.new())
 	if not staff.is_empty():  # (polish-04 #36: who can be hired now, and what they do)
 		# D583 (the owner: "when a level unlocks hiring a seller or a farm helper, tell them to hire one; the special
 		# unlock first, the items after"): the staff first, with a button that opens the staff window to hire
@@ -165,6 +188,6 @@ func _fit_scroll(scroll: ScrollContainer) -> void:
 	if not is_instance_valid(scroll) or scroll.get_child_count() == 0:
 		return
 	var inner := scroll.get_child(0) as Control
-	var room: float = get_viewport().get_visible_rect().size.y - 260.0
+	var room: float = get_viewport().get_visible_rect().size.y - 300.0  # (D622: the star, title and Got it stay on screen)
 	var want: Vector2 = inner.get_combined_minimum_size()
 	scroll.custom_minimum_size = Vector2(want.x, minf(want.y, maxf(160.0, room)))
