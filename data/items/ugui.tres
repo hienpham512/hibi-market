@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"ugui"
+display_name = "Japanese dace"
+kind = 4
+price = 10
+colour = Color(0.58, 0.6, 0.52, 1)
+unlock_level = 4
+xp = 3
+store = &"fish"
+water = &"river"
+rarity = &"common"
+catch_kind = &"fish"
+shadow = &"small"

@@ -588,6 +588,9 @@ msgstr "Eine Werkstatt"
 msgid "A workshop works through its line by itself: queue several before you go."
 msgstr "Eine Werkstatt arbeitet ihre Reihe selbst ab: reih mehrere ein, bevor du gehst."
 
+msgid "Abalone"
+msgstr "Abalone"
+
 msgid "Aburaage"
 msgstr "Aburaage"
 
@@ -966,6 +969,9 @@ msgstr "Größerer Teich"
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Größere Stände fassen mehr und verkaufen schneller."
 
+msgid "Biwa trout"
+msgstr "Biwa-Forelle"
+
 msgid "Black soybeans"
 msgstr "Schwarze Sojabohnen"
 
@@ -983,6 +989,9 @@ msgstr "Heidelbeeren"
 
 msgid "Blueberry bush"
 msgstr "Heidelbeerstrauch"
+
+msgid "Bluefin tuna"
+msgstr "Roter Thun"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Planmodus (B): kostenlos planen, später bauen"
@@ -1061,6 +1070,9 @@ msgstr "Bring Leben in jede Ecke: Stände, Spiele, Musik. Die Geister lieben leb
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Bring deine Waren, ich verkaufe sie an alle, die noch kommen. Meine Regale füllen sich aus deinem Lager."
+
+msgid "Broken umbrella"
+msgstr "Kaputter Schirm"
 
 msgid "Brought a neighbour's request"
 msgstr "Bitte eines Nachbarn erfüllt"
@@ -1268,6 +1280,9 @@ msgstr "Fängt Insekten an den alten Waldbäumen."
 
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Fängt kleine Tiere sanft; keinem geschieht etwas."
+
+msgid "Catfish"
+msgstr "Wels"
 
 msgid "Cats"
 msgstr "Katzen"
@@ -1689,6 +1704,9 @@ msgstr "Ernte verkauft sich je Rang 2 % teurer."
 msgid "Crowd puller"
 msgstr "Publikumsmagnet"
 
+msgid "Crucian carp"
+msgstr "Karausche"
+
 msgid "Cucumbers"
 msgstr "Gurken"
 
@@ -1763,6 +1781,9 @@ msgstr "Dango-Café"
 
 msgid "Dark cedar boards"
 msgstr "Dunkle Zedernbretter"
+
+msgid "Dark chub"
+msgstr "Dunkler Döbel"
 
 msgid "Daruma doll"
 msgstr "Daruma-Puppe"
@@ -1905,6 +1926,9 @@ msgstr "Ziehen zum Drehen"
 msgid "Draws visitors to the market"
 msgstr "Lockt Besucher auf den Markt"
 
+msgid "Driftwood"
+msgstr "Treibholz"
+
 msgid "Duck eggs"
 msgstr "Enteneier"
 
@@ -1994,6 +2018,9 @@ msgstr "Edamame"
 
 msgid "Edging stones"
 msgstr "Randsteine"
+
+msgid "Eel"
+msgstr "Aal"
 
 msgid "Eggplants"
 msgstr "Auberginen"
@@ -2379,6 +2406,9 @@ msgstr "Schwimmende Laternen"
 msgid "Floor cushions"
 msgstr "Sitzkissen"
 
+msgid "Flounder"
+msgstr "Flunder"
+
 msgid "Flower bed"
 msgstr "Blumenbeet"
 
@@ -2484,6 +2514,9 @@ msgstr "Frische Eier"
 msgid "Fresh from the sea: %d left"
 msgstr "Frisch aus dem Meer: noch %d"
 
+msgid "Freshwater crab"
+msgstr "Süßwasserkrabbe"
+
 msgid "From"
 msgstr "Aus"
 
@@ -2583,6 +2616,9 @@ msgstr "Sanfte Hände"
 msgid "Geta"
 msgstr "Geta"
 
+msgid "Giant salamander"
+msgstr "Riesensalamander"
+
 msgid "Gifts"
 msgstr "Geschenke"
 
@@ -2606,6 +2642,9 @@ msgstr "Gibt"
 
 msgid "Gives %s"
 msgstr "Gibt %s"
+
+msgid "Glass fishing float"
+msgstr "Glasschwimmer"
 
 msgid "Go board"
 msgstr "Go-Brett"
@@ -2642,6 +2681,12 @@ msgstr "Ziegen"
 
 msgid "Goats give milk after their feed."
 msgstr "Ziegen geben nach dem Futter Milch."
+
+msgid "Gold koban coin"
+msgstr "Goldene Koban-Münze"
+
+msgid "Golden ayu"
+msgstr "Goldener Ayu"
 
 msgid "Golden hour"
 msgstr "Goldene Stunde"
@@ -2781,6 +2826,9 @@ msgstr "Wächst an: %s"
 msgid "Guard post"
 msgstr "Wachposten"
 
+msgid "Gudgeon"
+msgstr "Gründling"
+
 msgid "Guest room"
 msgstr "Gästezimmer"
 
@@ -2804,6 +2852,9 @@ msgstr "Haarkamm"
 
 msgid "Half the book"
 msgstr "Das halbe Buch"
+
+msgid "Halibut"
+msgstr "Heilbutt"
 
 msgid "Hana"
 msgstr "Hana"
@@ -2870,6 +2921,9 @@ msgstr "Beim Ernten finden sich ab und zu Bretter, Nägel oder Seil: heb sie fü
 
 msgid "Has no job: rests at home."
 msgstr "Keine Arbeit: ruht sich zu Hause aus."
+
+msgid "Hasu chub"
+msgstr "Hasu-Döbel"
 
 msgid "Have 16 residents"
 msgstr "Habe 16 Bewohner"
@@ -3050,6 +3104,9 @@ msgstr "Honigpresse"
 
 msgid "Honeycomb"
 msgstr "Honigwabe"
+
+msgid "Horse mackerel"
+msgstr "Stöcker"
 
 msgid "Hot"
 msgstr "Heiß"
@@ -3279,6 +3336,9 @@ msgstr "Marmeladenküche"
 msgid "Jam maker"
 msgstr "Marmeladenkocher"
 
+msgid "Japanese dace"
+msgstr "Japanischer Hasel"
+
 msgid "Jewel beetle"
 msgstr "Prachtkäfer"
 
@@ -3417,6 +3477,9 @@ msgstr "Kodama"
 msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
 msgstr "Kodama ist ein winziger Baumgeist vom Waldrand. Wenn sie glücklich ist, klappert sie leise."
 
+msgid "Koi"
+msgstr "Koi"
+
 msgid "Koi pond"
 msgstr "Koiteich"
 
@@ -3456,6 +3519,9 @@ msgstr "Kurobane"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "Kurobane prahlt, er sei in einem Atemzug über die Berge geflogen. Seine Federn sind noch vom Wind zerzaust."
 
+msgid "Kuruma prawn"
+msgstr "Kuruma-Garnele"
+
 msgid "Kyūsu"
 msgstr "Kyūsu"
 
@@ -3464,6 +3530,15 @@ msgstr "Herrin Byakko"
 
 msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
 msgstr "Frau Byakko ist eine Botin Inaris. Sie kauft frittierten Tofu für die Schreinfüchse, und ein wenig für sich."
+
+msgid "Lake goby"
+msgstr "Seegrundel"
+
+msgid "Lake lord catfish"
+msgstr "Seeherr-Wels"
+
+msgid "Lake pearl"
+msgstr "Seeperle"
 
 msgid "Lakeside, north"
 msgstr "Seeufer, Nord"
@@ -3648,6 +3723,9 @@ msgstr "Lebendiges Handwerk"
 msgid "Living room"
 msgstr "Wohnzimmer"
 
+msgid "Loach"
+msgstr "Schmerle"
+
 msgid "Load %d"
 msgstr "%d laden"
 
@@ -3678,8 +3756,14 @@ msgstr "Herr des Marktes"
 msgid "Lost & Found"
 msgstr "Fundbüro"
 
+msgid "Lost hairpin"
+msgstr "Verlorene Haarnadel"
+
 msgid "Lost items"
 msgstr "Fundsachen"
+
+msgid "Lost straw sandal"
+msgstr "Verlorene Strohsandale"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
 msgstr "Fundsachen werden hier zurückgegeben.\nJede Fundsache hat ihr eigenes Zurückgeben (oder Alles zurückgeben): das Herz des Besitzers, Geld und manchmal Trinkgeld."
@@ -3713,6 +3797,9 @@ msgstr "St.%d"
 
 msgid "Lv%d · %d%% faster"
 msgstr "St.%d · %d%% schneller"
+
+msgid "Mackerel"
+msgstr "Makrele"
 
 msgid "Made at the %s"
 msgstr "Hergestellt im %s"
@@ -3785,6 +3872,9 @@ msgstr "Gesamtlautstärke"
 
 msgid "Master's tools"
 msgstr "Meisterwerkzeug"
+
+msgid "Masu trout"
+msgstr "Masu-Forelle"
 
 msgid "Matcha"
 msgstr "Matcha"
@@ -3932,6 +4022,9 @@ msgstr "Morgens, auf Besorgungen"
 
 msgid "Moss"
 msgstr "Moos"
+
+msgid "Moss ball"
+msgstr "Mooskugel"
 
 msgid "Mossy rock"
 msgstr "Bemooster Fels"
@@ -4455,6 +4548,9 @@ msgstr "Der alte Tetsu ist jetzt Stufe %d."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Der alte Tetsu tauscht eine Geschichte gegen eine Tasse Tee. Heute die vom Karpfen, so groß wie ein Boot."
 
+msgid "Old anchor"
+msgstr "Alter Anker"
+
 msgid "Old bees' nest"
 msgstr "Altes Bienennest"
 
@@ -4475,6 +4571,9 @@ msgstr "Alte Wurzeln"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Alter Tofumacher, jeden Tag vor dem Morgengrauen auf."
+
+msgid "Old wooden clog"
+msgstr "Alter Holzschuh"
 
 msgid "Omamori charm"
 msgstr "Omamori-Amulett"
@@ -4650,6 +4749,9 @@ msgstr "Reisfelder tragen nur Reis. Mehr Reisfelder: Bauen auf dem Hof, dann Lan
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Täglich um Mitternacht bezahlt; der Vertrag verlängert sich, bis du entlässt."
 
+msgid "Pale chub"
+msgstr "Blasser Döbel"
+
 msgid "Pampas grass"
 msgstr "Pampasgras"
 
@@ -4697,6 +4799,9 @@ msgstr "Pfirsichbaum"
 
 msgid "Peaches"
 msgstr "Pfirsiche"
+
+msgid "Pearl mussel"
+msgstr "Perlmuschel"
 
 msgid "Pendulum clock"
 msgstr "Pendeluhr"
@@ -4890,6 +4995,15 @@ msgstr "Pochi"
 msgid "Point at a piece first, then Sell for half."
 msgstr "Zeig zuerst auf ein Teil, dann Zum halben Preis verkaufen."
 
+msgid "Pond smelt"
+msgstr "Stint"
+
+msgid "Pond snail"
+msgstr "Teichschnecke"
+
+msgid "Pond turtle"
+msgstr "Teichschildkröte"
+
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
@@ -4937,6 +5051,9 @@ msgstr "Beschneiden"
 
 msgid "Pruner"
 msgstr "Baumschneider"
+
+msgid "Pufferfish"
+msgstr "Kugelfisch"
 
 msgid "Purin"
 msgstr "Purin"
@@ -5226,6 +5343,9 @@ msgstr "Riku, der Stadtschreiber, isst im Stehen. Setzt er sich, vermissen ihn d
 msgid "River nights"
 msgstr "Nächte am Fluss"
 
+msgid "River prawn"
+msgstr "Flussgarnele"
+
 msgid "Riverside"
 msgstr "am Fluss"
 
@@ -5334,6 +5454,9 @@ msgstr "Setzlinge in Tamas Hofladen (Bäume)"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Setzlinge warten im Lager: pflanze sie mit Bauen (Platzieren …). Jeder wächst und trägt dann immer wieder Früchte."
 
+msgid "Sardine"
+msgstr "Sardine"
+
 msgid "Save"
 msgstr "Speichern"
 
@@ -5352,6 +5475,9 @@ msgstr "Säge"
 msgid "Scarf"
 msgstr "Schal"
 
+msgid "Scorpionfish"
+msgstr "Drachenkopf"
+
 msgid "Sea and river fish"
 msgstr "Meeres- und Flussfische"
 
@@ -5360,6 +5486,12 @@ msgstr "Seebrasse"
 
 msgid "Sea bream nigiri"
 msgstr "Meerbrassen-Nigiri"
+
+msgid "Sea turtle"
+msgstr "Meeresschildkröte"
+
+msgid "Sea urchin"
+msgstr "Seeigel"
 
 msgid "Seaside"
 msgstr "am Meer"
@@ -5616,6 +5748,9 @@ msgstr "Fertigkeitenbaum"
 msgid "Skills"
 msgstr "Fertigkeiten"
 
+msgid "Skipjack tuna"
+msgstr "Echter Bonito"
+
 msgid "Small lantern"
 msgstr "Kleine Laterne"
 
@@ -5649,6 +5784,9 @@ msgstr "Schneelaterne"
 msgid "Snow monkey"
 msgstr "Schneeaffe"
 
+msgid "Snow-white koi"
+msgstr "Schneeweißer Koi"
+
 msgid "Snowshoe hare"
 msgstr "Schneehase"
 
@@ -5657,6 +5795,9 @@ msgstr "Da bist du ja. Der Hof deiner Großmutter hat auf dich gewartet."
 
 msgid "Soap workshop"
 msgstr "Seifenwerkstatt"
+
+msgid "Softshell turtle"
+msgstr "Weichschildkröte"
 
 msgid "Sold"
 msgstr "Verkauft"
@@ -5774,6 +5915,9 @@ msgstr "Heute Nacht bediente Geister"
 
 msgid "Spring"
 msgstr "Frühling"
+
+msgid "Squid"
+msgstr "Tintenfisch"
 
 msgid "Squirrel"
 msgstr "Eichhörnchen"
@@ -5931,6 +6075,12 @@ msgstr "Sommer"
 msgid "Sunflower bed"
 msgstr "Sonnenblumenbeet"
 
+msgid "Sunken lantern"
+msgstr "Versunkene Laterne"
+
+msgid "Sunken treasure chest"
+msgstr "Versunkene Schatztruhe"
+
 msgid "Sushi bench"
 msgstr "Sushi-Theke"
 
@@ -6029,6 +6179,9 @@ msgstr "Tama-neko liebt Fisch über alles. Sie schnurrt am Fischstand, bis der H
 
 msgid "Tamagoyaki"
 msgstr "Tamagoyaki"
+
+msgid "Tangle of kelp"
+msgstr "Seetanggewirr"
 
 msgid "Tansu chest"
 msgstr "Tansu-Truhe"
@@ -6699,6 +6852,9 @@ msgstr "Reisetage (Fähre)"
 msgid "Tree cleared: %d銭 back"
 msgstr "Baum entfernt: %d銭 zurück"
 
+msgid "Tree frog"
+msgstr "Laubfrosch"
+
 msgid "Trees"
 msgstr "Bäume"
 
@@ -6746,6 +6902,9 @@ msgstr "Tsuru"
 
 msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
 msgstr "Tsuru webt im Mondlicht. Sie bringt ein kleines Stück Stoff, weich wie Schnee, als Dank für den Reis."
+
+msgid "Turban shell"
+msgstr "Turbanschnecke"
 
 msgid "Turn"
 msgstr "Drehen"
@@ -7047,6 +7206,9 @@ msgstr "Weißes Banner"
 msgid "White strawberries"
 msgstr "Weiße Erdbeeren"
 
+msgid "Whitespotted char"
+msgstr "Weißfleckensaibling"
+
 msgid "Wild bees' nest"
 msgstr "Wildbienennest"
 
@@ -7184,6 +7346,9 @@ msgstr "Gegrilltes Onigiri"
 
 msgid "Yakitori stall"
 msgstr "Yakitori-Stand"
+
+msgid "Yellowtail"
+msgstr "Gelbschwanz"
 
 msgid "Yomogi herbs"
 msgstr "Yomogi-Kräuter"

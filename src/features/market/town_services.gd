@@ -105,10 +105,12 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	var level: int = int(t.get("level", 1))
 	if level <= 1 and basket_count(t) >= TETSU_BASKET:
 		return BackendResult.refuse("", &"basket_full")
-	var pool: Array = CATCH.get(String(info.water), ["ayu"])
 	var roll: int = hash(part + str(game.now()))
-	var fish: String = String(pool[posmod(roll, pool.size())])
-	var n: int = 1 + posmod(roll >> 4, 2)
+	var caught: ItemData = CatchRoll.roll(game, String(info.water), CatchRoll.HELPER, roll)  # (D662: mostly the common fish)
+	if caught == null:
+		return BackendResult.refuse("", &"bad_request")
+	var fish: String = String(caught.id)
+	var n: int = 1 if CatchRoll.rank(caught) >= 2 or caught.catch_kind == &"junk" else 1 + posmod(roll >> 4, 2)
 	t["next"] = game.now() + TETSU_EVERY[clampi(level, 1, 3)]
 	var stored: bool = level >= 2
 	if stored:

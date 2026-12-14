@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"fugu"
+display_name = "Pufferfish"
+kind = 4
+price = 95
+colour = Color(0.76, 0.72, 0.56, 1)
+unlock_level = 12
+xp = 12
+store = &"fish"
+water = &"sea"
+rarity = &"rare"
+catch_kind = &"fish"
+shadow = &"medium"

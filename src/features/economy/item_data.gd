@@ -27,6 +27,11 @@ enum Kind { CROP, PRODUCT, FRUIT, MATERIAL, FISH }  # (FRUIT from the orchard, M
 @export var season: StringName = &""
 ## D254: a rare seed: never in the seed shop; it drops from orders and customers (the trader ship sells some).
 @export var rare: bool = false
+## D662: a catch's rarity (common, uncommon, rare, epic, legendary), what it is (fish, creature, junk) and the size of its
+## shadow in the water (tiny, small, medium, large, huge).
+@export var rarity: StringName = &"common"
+@export var catch_kind: StringName = &"fish"
+@export var shadow: StringName = &"small"
 
 
 ## What a spirit pays at night.

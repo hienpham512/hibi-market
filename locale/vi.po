@@ -588,6 +588,9 @@ msgstr "Một xưởng"
 msgid "A workshop works through its line by itself: queue several before you go."
 msgstr "Xưởng tự làm theo hàng đợi: xếp vài món trước khi đi."
 
+msgid "Abalone"
+msgstr "Bào ngư"
+
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
 
@@ -966,6 +969,9 @@ msgstr "Ao rộng hơn"
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Sạp lớn hơn chứa nhiều hơn và bán nhanh hơn."
 
+msgid "Biwa trout"
+msgstr "Cá hồi Biwa"
+
 msgid "Black soybeans"
 msgstr "Đậu nành đen"
 
@@ -983,6 +989,9 @@ msgstr "Việt quất"
 
 msgid "Blueberry bush"
 msgstr "Bụi việt quất"
+
+msgid "Bluefin tuna"
+msgstr "Cá ngừ vây xanh"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Chế độ thiết kế (B): lên kế hoạch miễn phí, xây sau"
@@ -1061,6 +1070,9 @@ msgstr "Mang sức sống đến mọi góc phố: quầy hàng, trò chơi, âm
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Mang hàng tới, tôi sẽ bán cho khách còn ghé. Kệ của tôi lấy hàng từ kho của bạn."
+
+msgid "Broken umbrella"
+msgstr "Ô gãy"
 
 msgid "Brought a neighbour's request"
 msgstr "Mang yêu cầu cho hàng xóm"
@@ -1268,6 +1280,9 @@ msgstr "Bắt côn trùng trên những cây cổ thụ trong rừng."
 
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Bắt thú nhỏ nhẹ nhàng; không con nào bị thương."
+
+msgid "Catfish"
+msgstr "Cá trê"
 
 msgid "Cats"
 msgstr "Mèo"
@@ -1689,6 +1704,9 @@ msgstr "Mỗi bậc nông sản bán đắt hơn 2%."
 msgid "Crowd puller"
 msgstr "Hút khách"
 
+msgid "Crucian carp"
+msgstr "Cá diếc"
+
 msgid "Cucumbers"
 msgstr "Dưa chuột"
 
@@ -1763,6 +1781,9 @@ msgstr "Quán dango"
 
 msgid "Dark cedar boards"
 msgstr "Ván tuyết tùng sẫm"
+
+msgid "Dark chub"
+msgstr "Cá chày tối"
 
 msgid "Daruma doll"
 msgstr "Búp bê daruma"
@@ -1905,6 +1926,9 @@ msgstr "Kéo để xoay"
 msgid "Draws visitors to the market"
 msgstr "Thu hút khách đến chợ"
 
+msgid "Driftwood"
+msgstr "Gỗ trôi"
+
 msgid "Duck eggs"
 msgstr "Trứng vịt"
 
@@ -1994,6 +2018,9 @@ msgstr "Đậu nành non"
 
 msgid "Edging stones"
 msgstr "Đá viền"
+
+msgid "Eel"
+msgstr "Lươn"
 
 msgid "Eggplants"
 msgstr "Cà tím"
@@ -2379,6 +2406,9 @@ msgstr "Đèn lồng thả nước"
 msgid "Floor cushions"
 msgstr "Đệm ngồi"
 
+msgid "Flounder"
+msgstr "Cá bơn"
+
 msgid "Flower bed"
 msgstr "Bồn hoa"
 
@@ -2484,6 +2514,9 @@ msgstr "Trứng tươi"
 msgid "Fresh from the sea: %d left"
 msgstr "Tươi từ biển: còn %d"
 
+msgid "Freshwater crab"
+msgstr "Cua suối"
+
 msgid "From"
 msgstr "Từ"
 
@@ -2583,6 +2616,9 @@ msgstr "Bàn tay dịu dàng"
 msgid "Geta"
 msgstr "Geta"
 
+msgid "Giant salamander"
+msgstr "Kỳ giông khổng lồ"
+
 msgid "Gifts"
 msgstr "Quà"
 
@@ -2606,6 +2642,9 @@ msgstr "Cho ra"
 
 msgid "Gives %s"
 msgstr "Cho %s"
+
+msgid "Glass fishing float"
+msgstr "Phao thủy tinh"
 
 msgid "Go board"
 msgstr "Bàn cờ vây"
@@ -2642,6 +2681,12 @@ msgstr "Dê"
 
 msgid "Goats give milk after their feed."
 msgstr "Dê cho sữa sau khi ăn."
+
+msgid "Gold koban coin"
+msgstr "Đồng koban vàng"
+
+msgid "Golden ayu"
+msgstr "Cá ayu vàng"
 
 msgid "Golden hour"
 msgstr "Hoàng hôn vàng"
@@ -2781,6 +2826,9 @@ msgstr "Mọc trên %s"
 msgid "Guard post"
 msgstr "Trạm canh"
 
+msgid "Gudgeon"
+msgstr "Cá đục"
+
 msgid "Guest room"
 msgstr "Phòng khách trọ"
 
@@ -2804,6 +2852,9 @@ msgstr "Lược"
 
 msgid "Half the book"
 msgstr "Nửa cuốn sổ"
+
+msgid "Halibut"
+msgstr "Cá bơn lớn"
 
 msgid "Hana"
 msgstr "Hana"
@@ -2870,6 +2921,9 @@ msgstr "Thu hoạch đôi khi tìm được ván, đinh hoặc dây: giữ lại
 
 msgid "Has no job: rests at home."
 msgstr "Không có việc: nghỉ ở nhà."
+
+msgid "Hasu chub"
+msgstr "Cá hasu"
 
 msgid "Have 16 residents"
 msgstr "Có 16 cư dân"
@@ -3050,6 +3104,9 @@ msgstr "Máy ép mật ong"
 
 msgid "Honeycomb"
 msgstr "Tổ ong mật"
+
+msgid "Horse mackerel"
+msgstr "Cá sòng"
 
 msgid "Hot"
 msgstr "Nóng"
@@ -3279,6 +3336,9 @@ msgstr "Bếp mứt"
 msgid "Jam maker"
 msgstr "Thợ làm mứt"
 
+msgid "Japanese dace"
+msgstr "Cá dace Nhật"
+
 msgid "Jewel beetle"
 msgstr "Bọ ngọc"
 
@@ -3417,6 +3477,9 @@ msgstr "Kodama"
 msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
 msgstr "Kodama là linh hồn cây bé xíu đến từ bìa rừng. Cô bé lách cách khe khẽ mỗi khi vui."
 
+msgid "Koi"
+msgstr "Cá koi"
+
 msgid "Koi pond"
 msgstr "Ao cá koi"
 
@@ -3456,6 +3519,9 @@ msgstr "Kurobane"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "Kurobane khoe đã bay qua núi trong một hơi. Lông cánh cậu vẫn còn rối vì gió."
 
+msgid "Kuruma prawn"
+msgstr "Tôm he Nhật"
+
 msgid "Kyūsu"
 msgstr "Kyūsu"
 
@@ -3464,6 +3530,15 @@ msgstr "Bạch Hồ phu nhân"
 
 msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
 msgstr "Bạch Hồ phu nhân là sứ giả của thần Inari. Bà mua đậu phụ chiên cho bầy cáo ở đền, và một ít cho mình."
+
+msgid "Lake goby"
+msgstr "Cá bống hồ"
+
+msgid "Lake lord catfish"
+msgstr "Cá trê chúa hồ"
+
+msgid "Lake pearl"
+msgstr "Ngọc trai hồ"
 
 msgid "Lakeside, north"
 msgstr "Bờ hồ, phía bắc"
@@ -3648,6 +3723,9 @@ msgstr "Nghề thủ công sống động"
 msgid "Living room"
 msgstr "Phòng khách"
 
+msgid "Loach"
+msgstr "Cá chạch"
+
 msgid "Load %d"
 msgstr "Chất %d"
 
@@ -3678,8 +3756,14 @@ msgstr "Chủ nhân khu chợ"
 msgid "Lost & Found"
 msgstr "Đồ thất lạc"
 
+msgid "Lost hairpin"
+msgstr "Trâm cài bị rơi"
+
 msgid "Lost items"
 msgstr "Đồ thất lạc"
+
+msgid "Lost straw sandal"
+msgstr "Dép rơm bị trôi"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
 msgstr "Đồ thất lạc được trả lại ở đây.\nMỗi món nhặt được có nút Trả lại riêng (hoặc Trả lại tất cả): tim của chủ, tiền và đôi khi tiền boa."
@@ -3713,6 +3797,9 @@ msgstr "Cấp %d"
 
 msgid "Lv%d · %d%% faster"
 msgstr "Cấp %d · nhanh hơn %d%%"
+
+msgid "Mackerel"
+msgstr "Cá thu"
 
 msgid "Made at the %s"
 msgstr "Làm tại %s"
@@ -3785,6 +3872,9 @@ msgstr "Âm lượng chung"
 
 msgid "Master's tools"
 msgstr "Đồ nghề của thợ cả"
+
+msgid "Masu trout"
+msgstr "Cá hồi masu"
 
 msgid "Matcha"
 msgstr "Matcha"
@@ -3932,6 +4022,9 @@ msgstr "Buổi sáng, đi việc vặt"
 
 msgid "Moss"
 msgstr "Rêu"
+
+msgid "Moss ball"
+msgstr "Tảo cầu"
 
 msgid "Mossy rock"
 msgstr "Đá phủ rêu"
@@ -4455,6 +4548,9 @@ msgstr "Ông Tetsu giờ đạt cấp %d."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
 
+msgid "Old anchor"
+msgstr "Mỏ neo cũ"
+
 msgid "Old bees' nest"
 msgstr "Tổ ong cũ"
 
@@ -4475,6 +4571,9 @@ msgstr "Rễ già"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Ông thợ đậu phụ già, dậy trước bình minh."
+
+msgid "Old wooden clog"
+msgstr "Guốc gỗ cũ"
 
 msgid "Omamori charm"
 msgstr "Bùa omamori"
@@ -4650,6 +4749,9 @@ msgstr "Ruộng lúa chỉ trồng lúa. Thêm ruộng: Xây ở trang trại, r
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Trả lương mỗi ngày lúc nửa đêm; hợp đồng tự gia hạn cho đến khi bạn cho nghỉ."
 
+msgid "Pale chub"
+msgstr "Cá mại"
+
 msgid "Pampas grass"
 msgstr "Cỏ lau"
 
@@ -4697,6 +4799,9 @@ msgstr "Cây đào"
 
 msgid "Peaches"
 msgstr "Quả đào"
+
+msgid "Pearl mussel"
+msgstr "Trai ngọc"
 
 msgid "Pendulum clock"
 msgstr "Đồng hồ quả lắc"
@@ -4890,6 +4995,15 @@ msgstr "Pochi"
 msgid "Point at a piece first, then Sell for half."
 msgstr "Trỏ vào một món trước, rồi bấm Bán nửa giá."
 
+msgid "Pond smelt"
+msgstr "Cá ốt mờ"
+
+msgid "Pond snail"
+msgstr "Ốc ruộng"
+
+msgid "Pond turtle"
+msgstr "Rùa ao"
+
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
@@ -4937,6 +5051,9 @@ msgstr "Tỉa cành"
 
 msgid "Pruner"
 msgstr "Người tỉa cây"
+
+msgid "Pufferfish"
+msgstr "Cá nóc"
 
 msgid "Purin"
 msgstr "Bánh flan"
@@ -5226,6 +5343,9 @@ msgstr "Riku, viên thư ký thị trấn, ăn trưa đứng. Anh bảo hễ ng�
 msgid "River nights"
 msgstr "Những đêm bên sông"
 
+msgid "River prawn"
+msgstr "Tôm càng sông"
+
 msgid "Riverside"
 msgstr "ven sông"
 
@@ -5334,6 +5454,9 @@ msgstr "Cây giống ở cửa hàng của Tama (Cây)"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Cây con chờ trong kho: trồng chúng bằng Xây dựng (Đặt…). Mỗi cây lớn lên rồi ra quả hết lần này đến lần khác."
 
+msgid "Sardine"
+msgstr "Cá mòi"
+
 msgid "Save"
 msgstr "Lưu"
 
@@ -5352,6 +5475,9 @@ msgstr "Cưa"
 msgid "Scarf"
 msgstr "Khăn quàng"
 
+msgid "Scorpionfish"
+msgstr "Cá mù làn"
+
 msgid "Sea and river fish"
 msgstr "Cá biển và cá sông"
 
@@ -5360,6 +5486,12 @@ msgstr "Cá tráp"
 
 msgid "Sea bream nigiri"
 msgstr "Nigiri cá tráp"
+
+msgid "Sea turtle"
+msgstr "Rùa biển"
+
+msgid "Sea urchin"
+msgstr "Nhím biển"
 
 msgid "Seaside"
 msgstr "ven biển"
@@ -5616,6 +5748,9 @@ msgstr "Cây kỹ năng"
 msgid "Skills"
 msgstr "Kỹ năng"
 
+msgid "Skipjack tuna"
+msgstr "Cá ngừ vằn"
+
 msgid "Small lantern"
 msgstr "Đèn đá nhỏ"
 
@@ -5649,6 +5784,9 @@ msgstr "Đèn ngắm tuyết"
 msgid "Snow monkey"
 msgstr "Khỉ tuyết"
 
+msgid "Snow-white koi"
+msgstr "Cá koi trắng tuyết"
+
 msgid "Snowshoe hare"
 msgstr "Thỏ tuyết"
 
@@ -5657,6 +5795,9 @@ msgstr "Cháu đến rồi. Trang trại của bà vẫn đang chờ cháu."
 
 msgid "Soap workshop"
 msgstr "Xưởng xà phòng"
+
+msgid "Softshell turtle"
+msgstr "Ba ba"
 
 msgid "Sold"
 msgstr "Đã bán"
@@ -5774,6 +5915,9 @@ msgstr "Yêu quái đã phục vụ đêm nay"
 
 msgid "Spring"
 msgstr "Mùa xuân"
+
+msgid "Squid"
+msgstr "Mực"
 
 msgid "Squirrel"
 msgstr "Sóc"
@@ -5931,6 +6075,12 @@ msgstr "Mùa hè"
 msgid "Sunflower bed"
 msgstr "Bồn hướng dương"
 
+msgid "Sunken lantern"
+msgstr "Đèn lồng chìm"
+
+msgid "Sunken treasure chest"
+msgstr "Rương báu chìm"
+
 msgid "Sushi bench"
 msgstr "Quầy sushi"
 
@@ -6029,6 +6179,9 @@ msgstr "Tama-neko mê cá hơn tất cả. Cô mèo rừ rừ trước quầy c�
 
 msgid "Tamagoyaki"
 msgstr "Trứng cuộn tamagoyaki"
+
+msgid "Tangle of kelp"
+msgstr "Mớ tảo bẹ"
 
 msgid "Tansu chest"
 msgstr "Tủ tansu"
@@ -6699,6 +6852,9 @@ msgstr "Ngày của lữ khách (đò ngang)"
 msgid "Tree cleared: %d銭 back"
 msgstr "Đã dọn cây: nhận lại %d銭"
 
+msgid "Tree frog"
+msgstr "Ếch cây"
+
 msgid "Trees"
 msgstr "Cây"
 
@@ -6746,6 +6902,9 @@ msgstr "Tsuru"
 
 msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
 msgstr "Hạc dệt vải dưới ánh trăng. Nàng mang đến một mảnh vải nhỏ mềm như tuyết để cảm ơn bạn vì chỗ gạo."
+
+msgid "Turban shell"
+msgstr "Ốc xà cừ"
 
 msgid "Turn"
 msgstr "Xoay"
@@ -7047,6 +7206,9 @@ msgstr "Cờ trắng"
 msgid "White strawberries"
 msgstr "Dâu tây trắng"
 
+msgid "Whitespotted char"
+msgstr "Cá hồi suối đốm trắng"
+
 msgid "Wild bees' nest"
 msgstr "Tổ ong rừng"
 
@@ -7184,6 +7346,9 @@ msgstr "Cơm nắm nướng"
 
 msgid "Yakitori stall"
 msgstr "Sạp yakitori"
+
+msgid "Yellowtail"
+msgstr "Cá cam"
 
 msgid "Yomogi herbs"
 msgstr "Ngải cứu"

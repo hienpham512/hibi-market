@@ -588,6 +588,9 @@ msgstr "공방"
 msgid "A workshop works through its line by itself: queue several before you go."
 msgstr "작업장은 순서대로 알아서 만들어요: 떠나기 전에 여러 개 걸어 두세요."
 
+msgid "Abalone"
+msgstr "전복"
+
 msgid "Aburaage"
 msgstr "유부"
 
@@ -966,6 +969,9 @@ msgstr "연못 넓히기"
 msgid "Bigger stalls hold more and sell faster."
 msgstr "큰 가게는 더 많이 진열하고 더 빨리 팔아요."
 
+msgid "Biwa trout"
+msgstr "비와송어"
+
 msgid "Black soybeans"
 msgstr "검은콩"
 
@@ -983,6 +989,9 @@ msgstr "블루베리"
 
 msgid "Blueberry bush"
 msgstr "블루베리 나무"
+
+msgid "Bluefin tuna"
+msgstr "참다랑어"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "설계도 모드 (B): 무료로 계획, 나중에 건설"
@@ -1061,6 +1070,9 @@ msgstr "구석구석 활기를 불어넣어요: 노점, 놀이, 음악. 요괴�
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "물건을 가져오면 아직 오는 손님들에게 팔게요. 선반은 당신의 창고에서 채워요."
+
+msgid "Broken umbrella"
+msgstr "부서진 우산"
 
 msgid "Brought a neighbour's request"
 msgstr "이웃의 부탁을 전했어요"
@@ -1268,6 +1280,9 @@ msgstr "숲의 오래된 나무에 있는 곤충을 잡아요."
 
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "작은 동물을 살며시 잡아요. 다치지 않아요."
+
+msgid "Catfish"
+msgstr "메기"
 
 msgid "Cats"
 msgstr "고양이"
@@ -1689,6 +1704,9 @@ msgstr "랭크마다 작물이 2% 더 비싸게 팔려요."
 msgid "Crowd puller"
 msgstr "손님 끌기"
 
+msgid "Crucian carp"
+msgstr "붕어"
+
 msgid "Cucumbers"
 msgstr "오이"
 
@@ -1763,6 +1781,9 @@ msgstr "당고 찻집"
 
 msgid "Dark cedar boards"
 msgstr "짙은 삼나무 판"
+
+msgid "Dark chub"
+msgstr "갈겨니"
 
 msgid "Daruma doll"
 msgstr "다루마 인형"
@@ -1905,6 +1926,9 @@ msgstr "드래그해서 돌리기"
 msgid "Draws visitors to the market"
 msgstr "시장에 손님을 불러요"
 
+msgid "Driftwood"
+msgstr "유목"
+
 msgid "Duck eggs"
 msgstr "오리알"
 
@@ -1994,6 +2018,9 @@ msgstr "풋콩"
 
 msgid "Edging stones"
 msgstr "경계석"
+
+msgid "Eel"
+msgstr "장어"
 
 msgid "Eggplants"
 msgstr "가지"
@@ -2379,6 +2406,9 @@ msgstr "물 위 등불"
 msgid "Floor cushions"
 msgstr "방석"
 
+msgid "Flounder"
+msgstr "가자미"
+
 msgid "Flower bed"
 msgstr "화단"
 
@@ -2484,6 +2514,9 @@ msgstr "신선한 달걀"
 msgid "Fresh from the sea: %d left"
 msgstr "바다에서 갓 잡은: %d 남음"
 
+msgid "Freshwater crab"
+msgstr "민물게"
+
 msgid "From"
 msgstr "재료"
 
@@ -2583,6 +2616,9 @@ msgstr "다정한 손"
 msgid "Geta"
 msgstr "게타"
 
+msgid "Giant salamander"
+msgstr "장수도롱뇽"
+
 msgid "Gifts"
 msgstr "선물"
 
@@ -2606,6 +2642,9 @@ msgstr "얻는 것"
 
 msgid "Gives %s"
 msgstr "%s 생산"
+
+msgid "Glass fishing float"
+msgstr "유리 부표"
 
 msgid "Go board"
 msgstr "바둑판"
@@ -2642,6 +2681,12 @@ msgstr "염소"
 
 msgid "Goats give milk after their feed."
 msgstr "염소는 먹이를 먹으면 젖을 줘요."
+
+msgid "Gold koban coin"
+msgstr "금 고반"
+
+msgid "Golden ayu"
+msgstr "황금 은어"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
@@ -2781,6 +2826,9 @@ msgstr "%s에 열려요"
 msgid "Guard post"
 msgstr "번소"
 
+msgid "Gudgeon"
+msgstr "모래무지"
+
 msgid "Guest room"
 msgstr "손님방"
 
@@ -2804,6 +2852,9 @@ msgstr "빗"
 
 msgid "Half the book"
 msgstr "도감의 절반"
+
+msgid "Halibut"
+msgstr "넙치"
 
 msgid "Hana"
 msgstr "하나"
@@ -2870,6 +2921,9 @@ msgstr "수확하다 보면 가끔 판자, 못, 밧줄이 나와요: 업그레�
 
 msgid "Has no job: rests at home."
 msgstr "일이 없어요: 집에서 쉬어요."
+
+msgid "Hasu chub"
+msgstr "끄리"
 
 msgid "Have 16 residents"
 msgstr "주민 16명"
@@ -3050,6 +3104,9 @@ msgstr "꿀 압착장"
 
 msgid "Honeycomb"
 msgstr "벌집"
+
+msgid "Horse mackerel"
+msgstr "전갱이"
 
 msgid "Hot"
 msgstr "더위"
@@ -3279,6 +3336,9 @@ msgstr "잼 공방"
 msgid "Jam maker"
 msgstr "잼 장인"
 
+msgid "Japanese dace"
+msgstr "황어"
+
 msgid "Jewel beetle"
 msgstr "비단벌레"
 
@@ -3417,6 +3477,9 @@ msgstr "고다마"
 msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
 msgstr "코다마는 숲 가장자리에서 온 작은 나무 정령이에요. 기쁠 때면 달그락달그락 작게 울려요."
 
+msgid "Koi"
+msgstr "비단잉어"
+
 msgid "Koi pond"
 msgstr "잉어 연못"
 
@@ -3456,6 +3519,9 @@ msgstr "구로바네"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "쿠로바네는 단숨에 산을 넘었다고 자랑해요. 깃털이 아직 바람에 헝클어져 있어요."
 
+msgid "Kuruma prawn"
+msgstr "보리새우"
+
 msgid "Kyūsu"
 msgstr "큐스"
 
@@ -3464,6 +3530,15 @@ msgstr "뱌코 님"
 
 msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
 msgstr "백호 님은 이나리 신의 사자예요. 신사의 여우들을 위해 유부를 사고, 자기 몫도 조금 사요."
+
+msgid "Lake goby"
+msgstr "밀어"
+
+msgid "Lake lord catfish"
+msgstr "호수의 주인 메기"
+
+msgid "Lake pearl"
+msgstr "호수 진주"
 
 msgid "Lakeside, north"
 msgstr "호숫가 (북쪽)"
@@ -3648,6 +3723,9 @@ msgstr "살아 있는 공예"
 msgid "Living room"
 msgstr "거실"
 
+msgid "Loach"
+msgstr "미꾸라지"
+
 msgid "Load %d"
 msgstr "%d개"
 
@@ -3678,8 +3756,14 @@ msgstr "시장의 주인"
 msgid "Lost & Found"
 msgstr "분실물 센터"
 
+msgid "Lost hairpin"
+msgstr "잃어버린 비녀"
+
 msgid "Lost items"
 msgstr "분실물"
+
+msgid "Lost straw sandal"
+msgstr "잃어버린 짚신"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
 msgstr "분실물은 여기서 돌려줘요.\n주운 물건마다 '돌려주기'(또는 '모두 돌려주기')가 있어요. 주인의 하트, 돈, 가끔 팁도요."
@@ -3713,6 +3797,9 @@ msgstr "Lv%d"
 
 msgid "Lv%d · %d%% faster"
 msgstr "Lv%d · %d%% 더 빠름"
+
+msgid "Mackerel"
+msgstr "고등어"
 
 msgid "Made at the %s"
 msgstr "%s에서 만들어요"
@@ -3785,6 +3872,9 @@ msgstr "전체 음량"
 
 msgid "Master's tools"
 msgstr "장인의 도구"
+
+msgid "Masu trout"
+msgstr "산천어"
 
 msgid "Matcha"
 msgstr "말차"
@@ -3932,6 +4022,9 @@ msgstr "아침, 심부름"
 
 msgid "Moss"
 msgstr "이끼"
+
+msgid "Moss ball"
+msgstr "마리모"
 
 msgid "Mossy rock"
 msgstr "이끼 낀 바위"
@@ -4455,6 +4548,9 @@ msgstr "테츠 할아버지가 이제 레벨 %d예요."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
 
+msgid "Old anchor"
+msgstr "낡은 닻"
+
 msgid "Old bees' nest"
 msgstr "오래된 벌집"
 
@@ -4475,6 +4571,9 @@ msgstr "오래된 뿌리"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "매일 새벽 전에 일어나는 두부 장인."
+
+msgid "Old wooden clog"
+msgstr "낡은 게타"
 
 msgid "Omamori charm"
 msgstr "부적"
@@ -4650,6 +4749,9 @@ msgstr "논에는 벼만 자라요. 논을 늘리려면 농장에서 건설 → 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "매일 자정에 급여를 지급해요. 내보내기 전까지 계약은 자동으로 이어져요."
 
+msgid "Pale chub"
+msgstr "피라미"
+
 msgid "Pampas grass"
 msgstr "억새"
 
@@ -4697,6 +4799,9 @@ msgstr "복숭아나무"
 
 msgid "Peaches"
 msgstr "복숭아"
+
+msgid "Pearl mussel"
+msgstr "대칭이"
 
 msgid "Pendulum clock"
 msgstr "괘종시계"
@@ -4890,6 +4995,15 @@ msgstr "포치"
 msgid "Point at a piece first, then Sell for half."
 msgstr "먼저 물건을 가리킨 다음 반값에 팔기를 누르세요."
 
+msgid "Pond smelt"
+msgstr "빙어"
+
+msgid "Pond snail"
+msgstr "우렁이"
+
+msgid "Pond turtle"
+msgstr "남생이"
+
 msgid "Ponkichi"
 msgstr "폰키치"
 
@@ -4937,6 +5051,9 @@ msgstr "가지치기하기"
 
 msgid "Pruner"
 msgstr "가지치기꾼"
+
+msgid "Pufferfish"
+msgstr "복어"
 
 msgid "Purin"
 msgstr "푸딩"
@@ -5226,6 +5343,9 @@ msgstr "마을 서기 리쿠는 서서 점심을 먹어요. 앉으면 서류가 
 msgid "River nights"
 msgstr "강가의 밤"
 
+msgid "River prawn"
+msgstr "징거미새우"
+
 msgid "Riverside"
 msgstr "강변의"
 
@@ -5334,6 +5454,9 @@ msgstr "묘목은 타마의 농장 상점(나무)에서"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "묘목은 창고에 있어요: 건설(배치…)로 심으세요. 자라면 열매를 계속 맺어요."
 
+msgid "Sardine"
+msgstr "정어리"
+
 msgid "Save"
 msgstr "저장"
 
@@ -5352,6 +5475,9 @@ msgstr "톱"
 msgid "Scarf"
 msgstr "목도리"
 
+msgid "Scorpionfish"
+msgstr "쏨뱅이"
+
 msgid "Sea and river fish"
 msgstr "바다와 강의 물고기"
 
@@ -5360,6 +5486,12 @@ msgstr "도미"
 
 msgid "Sea bream nigiri"
 msgstr "도미 초밥"
+
+msgid "Sea turtle"
+msgstr "바다거북"
+
+msgid "Sea urchin"
+msgstr "성게"
 
 msgid "Seaside"
 msgstr "바닷가의"
@@ -5616,6 +5748,9 @@ msgstr "스킬 트리"
 msgid "Skills"
 msgstr "스킬"
 
+msgid "Skipjack tuna"
+msgstr "가다랑어"
+
 msgid "Small lantern"
 msgstr "작은 석등"
 
@@ -5649,6 +5784,9 @@ msgstr "눈 구경 석등"
 msgid "Snow monkey"
 msgstr "일본원숭이"
 
+msgid "Snow-white koi"
+msgstr "설백 비단잉어"
+
 msgid "Snowshoe hare"
 msgstr "눈토끼"
 
@@ -5657,6 +5795,9 @@ msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
 
 msgid "Soap workshop"
 msgstr "비누 공방"
+
+msgid "Softshell turtle"
+msgstr "자라"
 
 msgid "Sold"
 msgstr "판매함"
@@ -5774,6 +5915,9 @@ msgstr "오늘 밤 응대한 요괴"
 
 msgid "Spring"
 msgstr "봄"
+
+msgid "Squid"
+msgstr "오징어"
 
 msgid "Squirrel"
 msgstr "다람쥐"
@@ -5931,6 +6075,12 @@ msgstr "여름"
 msgid "Sunflower bed"
 msgstr "해바라기 화단"
 
+msgid "Sunken lantern"
+msgstr "가라앉은 등불"
+
+msgid "Sunken treasure chest"
+msgstr "가라앉은 보물상자"
+
 msgid "Sushi bench"
 msgstr "초밥대"
 
@@ -6029,6 +6179,9 @@ msgstr "타마네코는 무엇보다 생선을 좋아해요. 생선가게 앞에
 
 msgid "Tamagoyaki"
 msgstr "다마고야키"
+
+msgid "Tangle of kelp"
+msgstr "엉킨 다시마"
 
 msgid "Tansu chest"
 msgstr "장롱"
@@ -6699,6 +6852,9 @@ msgstr "여행자의 날 (나룻배)"
 msgid "Tree cleared: %d銭 back"
 msgstr "나무를 치웠어요: %d銭 돌려받음"
 
+msgid "Tree frog"
+msgstr "청개구리"
+
 msgid "Trees"
 msgstr "나무"
 
@@ -6746,6 +6902,9 @@ msgstr "츠루"
 
 msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
 msgstr "츠루는 달빛 아래서 천을 짜요. 쌀에 대한 답례로 눈처럼 부드러운 작은 천을 가져왔어요."
+
+msgid "Turban shell"
+msgstr "소라"
 
 msgid "Turn"
 msgstr "회전"
@@ -7047,6 +7206,9 @@ msgstr "흰 깃발"
 msgid "White strawberries"
 msgstr "흰 딸기"
 
+msgid "Whitespotted char"
+msgstr "곤들매기"
+
 msgid "Wild bees' nest"
 msgstr "야생 벌집"
 
@@ -7184,6 +7346,9 @@ msgstr "구운 주먹밥"
 
 msgid "Yakitori stall"
 msgstr "야키토리 노점"
+
+msgid "Yellowtail"
+msgstr "방어"
 
 msgid "Yomogi herbs"
 msgstr "쑥"

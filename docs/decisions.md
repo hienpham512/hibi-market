@@ -7659,3 +7659,14 @@ rushing with coins" was off; it is always editable now (the limit is kept either
 ## D661 — Lost & Found's returned list shows the thing and its owner's face (14 Dec 2026)
 The owner (Returned: "Coin pouch → Hayate · returned, thanked" in plain words): "it should show the items and the
 avatar". Each returned line: the belonging's picture and name, an arrow, its owner's portrait (gold ring) and name.
+
+## D662 — Sixty catches with rarity, kind and shadow; a rarity-weighted catch (14 Dec 2026)
+The owner: "fishing like Hibi Town: fish shadows, fish collections, the river's, lake's and sea's fish, creatures, junk
+too, in the realistic style of our fish" (about 60, the pictures rendered later, when the owner isn't playing). Step 1:
+61 catches (tools/data/economy_data.py CATCH, 55 new), about 20 a water, each with a rarity (common … legendary), a kind
+(fish, creature, junk) and a shadow size (tiny … huge: bigger is rarer more often, never certain); edible ones sell at
+the fishmonger and the cooks, the others are kept or sold off. CatchRoll picks by rarity weight among those open at the
+player's level: the player's line (a perfect strike better), helpers and Old Tetsu mostly commons and never a legendary.
+cast_line chooses what will bite when the line goes in (its shadow's size returned); the strike (fish with "cast") must
+come in time or it gets away. A rare catch or better, or junk, is one; commons 1–2. Names in all ten languages.
+(The generator is behind some hand-made store changes: only the catches' files were rewritten.)

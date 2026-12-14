@@ -255,7 +255,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			game.xp_off = r.payload.has("by")  # (D404: staff work gives the player no XP)
@@ -4217,21 +4217,27 @@ func _fish(r: BackendRequest) -> BackendResult:
 		return _no(&"not_ready")
 	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
 		return _no(&"no_tool")
-	var pool: Array[ItemData] = []
-	for item: ItemData in game.items.values():
-		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
-			pool.append(item)
-	if pool.is_empty():
-		return _no(&"bad_request")
-	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
-	var roll: int = hash(spot + str(game.now()))
-	# (the timing catch, D100: "perfect" 2–3 and the finer catch two times in three; "good" 1–2, a third; "miss" 1, the plain)
+	var roll: int = hash(spot + str(game.now()) + by)
 	var quality := String(r.payload.get("timing", "good"))
-	var finer: bool = pool.size() > 1 and (posmod(roll, 3) < 2 if quality == "perfect" else (posmod(roll, 3) == 2 if quality == "good" else false))
-	var catch: ItemData = pool[pool.size() - 1] if finer else pool[0]
-	var n: int = 1 + posmod(roll >> 3, 2) + (1 if quality == "perfect" else 0)
-	if quality == "miss":
-		n = 1
+	# D662 (the owner: "fishing like Hibi Town"): what bites was chosen when the line went in (cast_line: its shadow
+	# showed its size); a strike too early or too late and it gets away. Helpers, Tetsu and the old timing catch: a roll
+	# now (helpers mostly the common fish).
+	var catch: ItemData = null
+	var cast: Dictionary = _casts.get(spot, {})
+	if by.is_empty() and not cast.is_empty():
+		_casts.erase(spot)
+		if quality == "miss" or game.now() > int(cast.until):
+			if part.is_valid_int():
+				game.fished[spot] = game.now()  # (a pond spot rests anyway)
+			return _no(&"got_away")
+		catch = game.items.get(StringName(String(cast.item))) as ItemData
+	if catch == null:
+		catch = CatchRoll.roll(game, water, CatchRoll.HELPER if not by.is_empty() else (CatchRoll.PERFECT if quality == "perfect" else CatchRoll.PLAYER), roll)
+	if catch == null:
+		return _no(&"bad_request")
+	# (how many: the common ones 1–2, a perfect strike one more; a rare one or better, junk: just the one)
+	var n: int = 1 if CatchRoll.rank(catch) >= 2 or catch.catch_kind == &"junk" else 1 + posmod(roll >> 3, 2) + (1 if quality == "perfect" else 0)
+	var first: bool = int(game.lifetime.get("catch_" + String(catch.id), 0)) == 0
 	if not has_room(n):
 		return _no(&"storehouse_full")
 	game.add_item(catch.id, n)
@@ -4246,7 +4252,35 @@ func _fish(r: BackendRequest) -> BackendResult:
 	game.record(&"fish")
 	game.tally("harvests", n)
 	var out := _ok()
-	out.data = {"item": String(catch.id), "count": n}
+	out.data = {"item": String(catch.id), "count": n, "rarity": String(catch.rarity), "kind": String(catch.catch_kind), "new": first}
+	return out
+
+
+## D662: the player's line goes in: what will bite is chosen now (its shadow's size is shown, a hint, never a promise);
+## the strike must come within its time (reel_in through _fish with "cast"). One cast a spot at a time.
+const CAST_WINDOW: int = 40
+var _casts: Dictionary = {}  # spot -> {item, until}
+
+
+func _cast_line(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	var water := String(r.payload.get("water", ""))
+	var part: String = spot.trim_prefix("fishing:")
+	if not spot.begins_with("fishing:") or not WATERS.has(water) or not game.waters_open.has(water):
+		return _no(&"water_closed")
+	if not part.is_valid_int() and not game.water_plots.has(part):
+		return _no(&"water_closed")
+	if part.is_valid_int() and fish_left(game, spot, water) > 0:
+		return _no(&"not_ready")
+	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
+		return _no(&"no_tool")
+	var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.PLAYER, hash(spot + str(game.now()) + str(game.next_uid)))
+	if catch == null:
+		return _no(&"bad_request")
+	game.next_uid += 1
+	_casts[spot] = {"item": String(catch.id), "until": game.now() + CAST_WINDOW}
+	var out := _ok()
+	out.data = {"shadow": String(catch.shadow)}
 	return out
 
 

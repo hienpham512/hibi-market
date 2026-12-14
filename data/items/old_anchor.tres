@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"old_anchor"
+display_name = "Old anchor"
+kind = 4
+price = 12
+colour = Color(0.38, 0.36, 0.34, 1)
+unlock_level = 12
+xp = 3
+store = &""
+water = &"sea"
+rarity = &"rare"
+catch_kind = &"junk"
+shadow = &"huge"

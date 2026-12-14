@@ -588,6 +588,9 @@ msgstr "工坊"
 msgid "A workshop works through its line by itself: queue several before you go."
 msgstr "作坊会自己按顺序做：出门前多排几个。"
 
+msgid "Abalone"
+msgstr "鲍鱼"
+
 msgid "Aburaage"
 msgstr "油豆腐皮"
 
@@ -966,6 +969,9 @@ msgstr "扩大池塘"
 msgid "Bigger stalls hold more and sell faster."
 msgstr "更大的摊位能放更多货，卖得更快。"
 
+msgid "Biwa trout"
+msgstr "琵琶鳟"
+
 msgid "Black soybeans"
 msgstr "黑豆"
 
@@ -983,6 +989,9 @@ msgstr "蓝莓"
 
 msgid "Blueberry bush"
 msgstr "蓝莓丛"
+
+msgid "Bluefin tuna"
+msgstr "蓝鳍金枪鱼"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "蓝图模式 (B)：免费规划，稍后建造"
@@ -1061,6 +1070,9 @@ msgstr "让每个角落都热闹起来：小摊、游戏、音乐。妖怪们最
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "把货带来，我卖给还会来的客人。我的货架会从你的仓库补货。"
+
+msgid "Broken umbrella"
+msgstr "破伞"
 
 msgid "Brought a neighbour's request"
 msgstr "送去了邻居的请求"
@@ -1268,6 +1280,9 @@ msgstr "捕捉森林老树上的昆虫。"
 
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "轻轻地捉小动物，不会伤到它们。"
+
+msgid "Catfish"
+msgstr "鲶鱼"
 
 msgid "Cats"
 msgstr "猫"
@@ -1689,6 +1704,9 @@ msgstr "每级作物售价高2%。"
 msgid "Crowd puller"
 msgstr "招客高手"
 
+msgid "Crucian carp"
+msgstr "鲫鱼"
+
 msgid "Cucumbers"
 msgstr "黄瓜"
 
@@ -1763,6 +1781,9 @@ msgstr "团子茶屋"
 
 msgid "Dark cedar boards"
 msgstr "深色杉木板"
+
+msgid "Dark chub"
+msgstr "暗色鱲"
 
 msgid "Daruma doll"
 msgstr "达摩不倒翁"
@@ -1905,6 +1926,9 @@ msgstr "拖动旋转"
 msgid "Draws visitors to the market"
 msgstr "为市场招来游客"
 
+msgid "Driftwood"
+msgstr "浮木"
+
 msgid "Duck eggs"
 msgstr "鸭蛋"
 
@@ -1994,6 +2018,9 @@ msgstr "毛豆"
 
 msgid "Edging stones"
 msgstr "路缘石"
+
+msgid "Eel"
+msgstr "鳗鱼"
 
 msgid "Eggplants"
 msgstr "茄子"
@@ -2379,6 +2406,9 @@ msgstr "水上灯笼"
 msgid "Floor cushions"
 msgstr "坐垫"
 
+msgid "Flounder"
+msgstr "鲽鱼"
+
 msgid "Flower bed"
 msgstr "花坛"
 
@@ -2484,6 +2514,9 @@ msgstr "新鲜鸡蛋"
 msgid "Fresh from the sea: %d left"
 msgstr "刚从海里打来：剩 %d"
 
+msgid "Freshwater crab"
+msgstr "溪蟹"
+
 msgid "From"
 msgstr "原料"
 
@@ -2583,6 +2616,9 @@ msgstr "温柔的手"
 msgid "Geta"
 msgstr "木屐"
 
+msgid "Giant salamander"
+msgstr "大鲵"
+
 msgid "Gifts"
 msgstr "礼物"
 
@@ -2606,6 +2642,9 @@ msgstr "产出"
 
 msgid "Gives %s"
 msgstr "产出%s"
+
+msgid "Glass fishing float"
+msgstr "玻璃浮球"
 
 msgid "Go board"
 msgstr "围棋盘"
@@ -2642,6 +2681,12 @@ msgstr "山羊"
 
 msgid "Goats give milk after their feed."
 msgstr "山羊吃了饲料就产奶。"
+
+msgid "Gold koban coin"
+msgstr "小判金币"
+
+msgid "Golden ayu"
+msgstr "金色香鱼"
 
 msgid "Golden hour"
 msgstr "黄金时刻"
@@ -2781,6 +2826,9 @@ msgstr "结在%s上"
 msgid "Guard post"
 msgstr "番所"
 
+msgid "Gudgeon"
+msgstr "麦穗鱼"
+
 msgid "Guest room"
 msgstr "客房"
 
@@ -2804,6 +2852,9 @@ msgstr "梳子"
 
 msgid "Half the book"
 msgstr "图鉴的一半"
+
+msgid "Halibut"
+msgstr "比目鱼"
 
 msgid "Hana"
 msgstr "花"
@@ -2870,6 +2921,9 @@ msgstr "收获时偶尔会找到木板、钉子或绳子：留着升级用。"
 
 msgid "Has no job: rests at home."
 msgstr "没有工作：在家休息。"
+
+msgid "Hasu chub"
+msgstr "鳡鱼"
 
 msgid "Have 16 residents"
 msgstr "拥有 16 位居民"
@@ -3050,6 +3104,9 @@ msgstr "蜂蜜压榨坊"
 
 msgid "Honeycomb"
 msgstr "蜂巢"
+
+msgid "Horse mackerel"
+msgstr "竹荚鱼"
 
 msgid "Hot"
 msgstr "炎热"
@@ -3279,6 +3336,9 @@ msgstr "果酱坊"
 msgid "Jam maker"
 msgstr "果酱师傅"
 
+msgid "Japanese dace"
+msgstr "珠星三块鱼"
+
 msgid "Jewel beetle"
 msgstr "吉丁虫"
 
@@ -3417,6 +3477,9 @@ msgstr "木灵"
 msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
 msgstr "木灵是来自森林边缘的小小树精。她开心时会轻轻地咔啦作响。"
 
+msgid "Koi"
+msgstr "锦鲤"
+
 msgid "Koi pond"
 msgstr "锦鲤池"
 
@@ -3456,6 +3519,9 @@ msgstr "黑羽"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "黑羽吹嘘自己一口气飞过了群山。他的羽毛还被风吹得乱糟糟的。"
 
+msgid "Kuruma prawn"
+msgstr "日本对虾"
+
 msgid "Kyūsu"
 msgstr "急须"
 
@@ -3464,6 +3530,15 @@ msgstr "白狐夫人"
 
 msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
 msgstr "白狐大人是稻荷神的使者。她为神社的狐狸们买油豆腐，也给自己留一点。"
+
+msgid "Lake goby"
+msgstr "湖虾虎鱼"
+
+msgid "Lake lord catfish"
+msgstr "湖主大鲶"
+
+msgid "Lake pearl"
+msgstr "湖珍珠"
 
 msgid "Lakeside, north"
 msgstr "湖畔（北）"
@@ -3648,6 +3723,9 @@ msgstr "灵动工艺"
 msgid "Living room"
 msgstr "起居室"
 
+msgid "Loach"
+msgstr "泥鳅"
+
 msgid "Load %d"
 msgstr "放入 %d"
 
@@ -3678,8 +3756,14 @@ msgstr "集市之主"
 msgid "Lost & Found"
 msgstr "失物招领"
 
+msgid "Lost hairpin"
+msgstr "遗落的发簪"
+
 msgid "Lost items"
 msgstr "失物"
+
+msgid "Lost straw sandal"
+msgstr "遗失的草鞋"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
 msgstr "失物在这里归还。\n每件捡到的东西都有自己的“归还”（或“全部归还”）：失主的好感、金钱，有时还有小费。"
@@ -3713,6 +3797,9 @@ msgstr "Lv%d"
 
 msgid "Lv%d · %d%% faster"
 msgstr "Lv%d · 快%d%%"
+
+msgid "Mackerel"
+msgstr "鲭鱼"
 
 msgid "Made at the %s"
 msgstr "在%s制作"
@@ -3785,6 +3872,9 @@ msgstr "总音量"
 
 msgid "Master's tools"
 msgstr "大师的工具"
+
+msgid "Masu trout"
+msgstr "山女鳟"
 
 msgid "Matcha"
 msgstr "抹茶"
@@ -3932,6 +4022,9 @@ msgstr "早晨，跑腿"
 
 msgid "Moss"
 msgstr "苔藓"
+
+msgid "Moss ball"
+msgstr "绿球藻"
 
 msgid "Mossy rock"
 msgstr "长苔的岩石"
@@ -4455,6 +4548,9 @@ msgstr "铁爷爷现在是%d级了。"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
 
+msgid "Old anchor"
+msgstr "旧锚"
+
 msgid "Old bees' nest"
 msgstr "旧蜂巢"
 
@@ -4475,6 +4571,9 @@ msgstr "老根"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "每天天亮前就起床的老豆腐师傅。"
+
+msgid "Old wooden clog"
+msgstr "旧木屐"
 
 msgid "Omamori charm"
 msgstr "御守"
@@ -4650,6 +4749,9 @@ msgstr "稻田只能种稻。要更多稻田：在农场点“建造”→“土
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "每天午夜付薪；合同自动续约，直到你辞退。"
 
+msgid "Pale chub"
+msgstr "宽鳍鱲"
+
 msgid "Pampas grass"
 msgstr "芒草"
 
@@ -4697,6 +4799,9 @@ msgstr "桃树"
 
 msgid "Peaches"
 msgstr "桃子"
+
+msgid "Pearl mussel"
+msgstr "池蝶蚌"
 
 msgid "Pendulum clock"
 msgstr "挂钟"
@@ -4890,6 +4995,15 @@ msgstr "波奇"
 msgid "Point at a piece first, then Sell for half."
 msgstr "先指向一个物件，再点“半价卖出”。"
 
+msgid "Pond smelt"
+msgstr "西太公鱼"
+
+msgid "Pond snail"
+msgstr "田螺"
+
+msgid "Pond turtle"
+msgstr "石龟"
+
 msgid "Ponkichi"
 msgstr "阿狸吉"
 
@@ -4937,6 +5051,9 @@ msgstr "修剪"
 
 msgid "Pruner"
 msgstr "修剪师"
+
+msgid "Pufferfish"
+msgstr "河豚"
 
 msgid "Purin"
 msgstr "布丁"
@@ -5226,6 +5343,9 @@ msgstr "镇公所职员陆站着吃午饭。他说一坐下，文件就会想他
 msgid "River nights"
 msgstr "河边的夜晚"
 
+msgid "River prawn"
+msgstr "沼虾"
+
 msgid "Riverside"
 msgstr "河畔的"
 
@@ -5334,6 +5454,9 @@ msgstr "树苗在玉的农具店（树木）"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "树苗放在仓库：用建造（摆放…）来种。长大后会一次次结果。"
 
+msgid "Sardine"
+msgstr "沙丁鱼"
+
 msgid "Save"
 msgstr "保存"
 
@@ -5352,6 +5475,9 @@ msgstr "锯子"
 msgid "Scarf"
 msgstr "围巾"
 
+msgid "Scorpionfish"
+msgstr "石狗公"
+
 msgid "Sea and river fish"
 msgstr "海鱼与河鱼"
 
@@ -5360,6 +5486,12 @@ msgstr "鲷鱼"
 
 msgid "Sea bream nigiri"
 msgstr "鲷鱼握寿司"
+
+msgid "Sea turtle"
+msgstr "海龟"
+
+msgid "Sea urchin"
+msgstr "海胆"
 
 msgid "Seaside"
 msgstr "海边的"
@@ -5616,6 +5748,9 @@ msgstr "技能树"
 msgid "Skills"
 msgstr "技能"
 
+msgid "Skipjack tuna"
+msgstr "鲣鱼"
+
 msgid "Small lantern"
 msgstr "小石灯笼"
 
@@ -5649,6 +5784,9 @@ msgstr "雪见灯笼"
 msgid "Snow monkey"
 msgstr "日本猕猴"
 
+msgid "Snow-white koi"
+msgstr "雪白锦鲤"
+
 msgid "Snowshoe hare"
 msgstr "雪兔"
 
@@ -5657,6 +5795,9 @@ msgstr "你来了。你奶奶的农田一直在等你。"
 
 msgid "Soap workshop"
 msgstr "肥皂坊"
+
+msgid "Softshell turtle"
+msgstr "鳖"
 
 msgid "Sold"
 msgstr "售出"
@@ -5774,6 +5915,9 @@ msgstr "今晚接待的妖怪"
 
 msgid "Spring"
 msgstr "春"
+
+msgid "Squid"
+msgstr "鱿鱼"
 
 msgid "Squirrel"
 msgstr "松鼠"
@@ -5931,6 +6075,12 @@ msgstr "夏"
 msgid "Sunflower bed"
 msgstr "向日葵花坛"
 
+msgid "Sunken lantern"
+msgstr "沉没的灯笼"
+
+msgid "Sunken treasure chest"
+msgstr "沉没的宝箱"
+
 msgid "Sushi bench"
 msgstr "寿司台"
 
@@ -6029,6 +6179,9 @@ msgstr "玉猫最爱鱼了。她在鱼摊前呼噜呼噜，直到老板投降。
 
 msgid "Tamagoyaki"
 msgstr "玉子烧"
+
+msgid "Tangle of kelp"
+msgstr "一团海带"
 
 msgid "Tansu chest"
 msgstr "和式柜"
@@ -6699,6 +6852,9 @@ msgstr "旅人之日（渡船）"
 msgid "Tree cleared: %d銭 back"
 msgstr "树已清除：退回 %d銭"
 
+msgid "Tree frog"
+msgstr "树蛙"
+
 msgid "Trees"
 msgstr "树木"
 
@@ -6746,6 +6902,9 @@ msgstr "鹤"
 
 msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
 msgstr "鹤在月光下织布。她带来一小块雪一样柔软的布，感谢你的米。"
+
+msgid "Turban shell"
+msgstr "蝾螺"
 
 msgid "Turn"
 msgstr "旋转"
@@ -7047,6 +7206,9 @@ msgstr "白旗"
 msgid "White strawberries"
 msgstr "白草莓"
 
+msgid "Whitespotted char"
+msgstr "白斑红点鲑"
+
 msgid "Wild bees' nest"
 msgstr "野蜂巢"
 
@@ -7184,6 +7346,9 @@ msgstr "烤饭团"
 
 msgid "Yakitori stall"
 msgstr "烤鸡串摊"
+
+msgid "Yellowtail"
+msgstr "鰤鱼"
 
 msgid "Yomogi herbs"
 msgstr "艾草"

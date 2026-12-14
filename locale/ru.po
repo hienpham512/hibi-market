@@ -588,6 +588,9 @@ msgstr "Мастерская"
 msgid "A workshop works through its line by itself: queue several before you go."
 msgstr "Мастерская сама идёт по очереди: поставьте несколько перед уходом."
 
+msgid "Abalone"
+msgstr "Морское ушко"
+
 msgid "Aburaage"
 msgstr "Абураагэ"
 
@@ -966,6 +969,9 @@ msgstr "Пруд побольше"
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Большие лавки вмещают больше и продают быстрее."
 
+msgid "Biwa trout"
+msgstr "Форель Бива"
+
 msgid "Black soybeans"
 msgstr "Чёрная соя"
 
@@ -983,6 +989,9 @@ msgstr "Черника"
 
 msgid "Blueberry bush"
 msgstr "Куст черники"
+
+msgid "Bluefin tuna"
+msgstr "Голубой тунец"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Режим плана (B): планируйте бесплатно, стройте позже"
@@ -1061,6 +1070,9 @@ msgstr "Оживите каждый уголок: лавки, игры, музы
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Привозите товар — я продам его тем, кто ещё приходит. Полки пополняются с вашего склада."
+
+msgid "Broken umbrella"
+msgstr "Сломанный зонт"
 
 msgid "Brought a neighbour's request"
 msgstr "Выполнил просьбу соседа"
@@ -1268,6 +1280,9 @@ msgstr "Ловит насекомых на старых деревьях лес�
 
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Бережно ловит зверьков; никто не пострадает."
+
+msgid "Catfish"
+msgstr "Сом"
 
 msgid "Cats"
 msgstr "Кошки"
@@ -1689,6 +1704,9 @@ msgstr "Урожай продаётся на 2% дороже за ранг."
 msgid "Crowd puller"
 msgstr "Зазывала"
 
+msgid "Crucian carp"
+msgstr "Карась"
+
 msgid "Cucumbers"
 msgstr "Огурцы"
 
@@ -1763,6 +1781,9 @@ msgstr "Кафе данго"
 
 msgid "Dark cedar boards"
 msgstr "Тёмные кедровые доски"
+
+msgid "Dark chub"
+msgstr "Тёмный голавль"
 
 msgid "Daruma doll"
 msgstr "Кукла дарума"
@@ -1905,6 +1926,9 @@ msgstr "Тяните, чтобы повернуть"
 msgid "Draws visitors to the market"
 msgstr "Привлекает гостей на рынок"
 
+msgid "Driftwood"
+msgstr "Коряга"
+
 msgid "Duck eggs"
 msgstr "Утиные яйца"
 
@@ -1994,6 +2018,9 @@ msgstr "Эдамамэ"
 
 msgid "Edging stones"
 msgstr "Бордюрные камни"
+
+msgid "Eel"
+msgstr "Угорь"
 
 msgid "Eggplants"
 msgstr "Баклажаны"
@@ -2379,6 +2406,9 @@ msgstr "Плавучие фонарики"
 msgid "Floor cushions"
 msgstr "Подушки для сидения"
 
+msgid "Flounder"
+msgstr "Камбала"
+
 msgid "Flower bed"
 msgstr "Клумба"
 
@@ -2484,6 +2514,9 @@ msgstr "Свежие яйца"
 msgid "Fresh from the sea: %d left"
 msgstr "Прямо из моря: осталось %d"
 
+msgid "Freshwater crab"
+msgstr "Пресноводный краб"
+
 msgid "From"
 msgstr "Из"
 
@@ -2583,6 +2616,9 @@ msgstr "Нежные руки"
 msgid "Geta"
 msgstr "Гэта"
 
+msgid "Giant salamander"
+msgstr "Исполинская саламандра"
+
 msgid "Gifts"
 msgstr "Подарки"
 
@@ -2606,6 +2642,9 @@ msgstr "Даёт"
 
 msgid "Gives %s"
 msgstr "Даёт: %s"
+
+msgid "Glass fishing float"
+msgstr "Стеклянный поплавок"
 
 msgid "Go board"
 msgstr "Доска для го"
@@ -2642,6 +2681,12 @@ msgstr "Козы"
 
 msgid "Goats give milk after their feed."
 msgstr "Козы дают молоко после корма."
+
+msgid "Gold koban coin"
+msgstr "Золотой кобан"
+
+msgid "Golden ayu"
+msgstr "Золотая аю"
 
 msgid "Golden hour"
 msgstr "Золотой час"
@@ -2781,6 +2826,9 @@ msgstr "Растёт на: %s"
 msgid "Guard post"
 msgstr "Сторожевой пост"
 
+msgid "Gudgeon"
+msgstr "Пескарь"
+
 msgid "Guest room"
 msgstr "Гостевая"
 
@@ -2804,6 +2852,9 @@ msgstr "Гребень"
 
 msgid "Half the book"
 msgstr "Половина книги"
+
+msgid "Halibut"
+msgstr "Палтус"
 
 msgid "Hana"
 msgstr "Хана"
@@ -2870,6 +2921,9 @@ msgstr "При сборе иногда находятся доски, гвозд
 
 msgid "Has no job: rests at home."
 msgstr "Без работы: отдыхает дома."
+
+msgid "Hasu chub"
+msgstr "Хасу"
 
 msgid "Have 16 residents"
 msgstr "16 жителей"
@@ -3050,6 +3104,9 @@ msgstr "Медовый пресс"
 
 msgid "Honeycomb"
 msgstr "Соты"
+
+msgid "Horse mackerel"
+msgstr "Ставрида"
 
 msgid "Hot"
 msgstr "Жара"
@@ -3279,6 +3336,9 @@ msgstr "Варенная кухня"
 msgid "Jam maker"
 msgstr "Варщик варенья"
 
+msgid "Japanese dace"
+msgstr "Японская краснопёрка"
+
 msgid "Jewel beetle"
 msgstr "Златка"
 
@@ -3417,6 +3477,9 @@ msgstr "Кодама"
 msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
 msgstr "Кодама — крошечный древесный дух с опушки леса. Когда она рада, она тихонько постукивает."
 
+msgid "Koi"
+msgstr "Кои"
+
 msgid "Koi pond"
 msgstr "Пруд с карпами кои"
 
@@ -3456,6 +3519,9 @@ msgstr "Куробанэ"
 msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
 msgstr "Куробанэ хвастается, что перелетел горы на одном дыхании. Его перья всё ещё взъерошены ветром."
 
+msgid "Kuruma prawn"
+msgstr "Креветка курума"
+
 msgid "Kyūsu"
 msgstr "Кюсу"
 
@@ -3464,6 +3530,15 @@ msgstr "Госпожа Бякко"
 
 msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
 msgstr "Госпожа Бякко — посланница Инари. Она покупает жареный тофу для храмовых лис и немного для себя."
+
+msgid "Lake goby"
+msgstr "Озёрный бычок"
+
+msgid "Lake lord catfish"
+msgstr "Сом — хозяин озера"
+
+msgid "Lake pearl"
+msgstr "Озёрная жемчужина"
 
 msgid "Lakeside, north"
 msgstr "Берег озера, север"
@@ -3648,6 +3723,9 @@ msgstr "Живое ремесло"
 msgid "Living room"
 msgstr "Гостиная"
 
+msgid "Loach"
+msgstr "Вьюн"
+
 msgid "Load %d"
 msgstr "Загрузить %d"
 
@@ -3678,8 +3756,14 @@ msgstr "Хозяин рынка"
 msgid "Lost & Found"
 msgstr "Бюро находок"
 
+msgid "Lost hairpin"
+msgstr "Потерянная шпилька"
+
 msgid "Lost items"
 msgstr "Потерянные вещи"
+
+msgid "Lost straw sandal"
+msgstr "Потерянная соломенная сандалия"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
 msgstr "Здесь возвращают потерянные вещи.\nУ каждой находки своя кнопка «Вернуть» (или «Вернуть всё»): сердце владельца, деньги, а иногда и чаевые."
@@ -3713,6 +3797,9 @@ msgstr "Ур.%d"
 
 msgid "Lv%d · %d%% faster"
 msgstr "Ур.%d · на %d%% быстрее"
+
+msgid "Mackerel"
+msgstr "Скумбрия"
 
 msgid "Made at the %s"
 msgstr "Делают в «%s»"
@@ -3785,6 +3872,9 @@ msgstr "Общая громкость"
 
 msgid "Master's tools"
 msgstr "Инструменты мастера"
+
+msgid "Masu trout"
+msgstr "Сима"
 
 msgid "Matcha"
 msgstr "Матча"
@@ -3932,6 +4022,9 @@ msgstr "По утрам, с поручениями"
 
 msgid "Moss"
 msgstr "Мох"
+
+msgid "Moss ball"
+msgstr "Шар мха"
 
 msgid "Mossy rock"
 msgstr "Замшелый камень"
@@ -4455,6 +4548,9 @@ msgstr "Старый Тэцу теперь уровня %d."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
 
+msgid "Old anchor"
+msgstr "Старый якорь"
+
 msgid "Old bees' nest"
 msgstr "Старое пчелиное гнездо"
 
@@ -4475,6 +4571,9 @@ msgstr "Старые корни"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Старый мастер тофу, встаёт до рассвета."
+
+msgid "Old wooden clog"
+msgstr "Старая гэта"
 
 msgid "Omamori charm"
 msgstr "Оберег омамори"
@@ -4650,6 +4749,9 @@ msgstr "На рисовых полях растёт только рис. Ещё 
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Оплата каждый день в полночь; контракт продлевается сам, пока вы не отпустите."
 
+msgid "Pale chub"
+msgstr "Бледный голавль"
+
 msgid "Pampas grass"
 msgstr "Пампасная трава"
 
@@ -4697,6 +4799,9 @@ msgstr "Персиковое дерево"
 
 msgid "Peaches"
 msgstr "Персики"
+
+msgid "Pearl mussel"
+msgstr "Жемчужница"
 
 msgid "Pendulum clock"
 msgstr "Часы с маятником"
@@ -4890,6 +4995,15 @@ msgstr "Поти"
 msgid "Point at a piece first, then Sell for half."
 msgstr "Сначала наведите на предмет, затем «Продать за полцены»."
 
+msgid "Pond smelt"
+msgstr "Корюшка"
+
+msgid "Pond snail"
+msgstr "Прудовик"
+
+msgid "Pond turtle"
+msgstr "Прудовая черепаха"
+
 msgid "Ponkichi"
 msgstr "Понкити"
 
@@ -4937,6 +5051,9 @@ msgstr "Обрезать"
 
 msgid "Pruner"
 msgstr "Садовник-обрезчик"
+
+msgid "Pufferfish"
+msgstr "Иглобрюх"
 
 msgid "Purin"
 msgstr "Пурин"
@@ -5226,6 +5343,9 @@ msgstr "Рику, городской писарь, обедает стоя. Го
 msgid "River nights"
 msgstr "Ночи у реки"
 
+msgid "River prawn"
+msgstr "Речная креветка"
+
 msgid "Riverside"
 msgstr "у реки"
 
@@ -5334,6 +5454,9 @@ msgstr "Саженцы в лавке Тамы («Деревья»)"
 msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
 msgstr "Саженцы ждут на складе: сажайте их через «Строить» («Поставить…»). Каждый вырастет и будет плодоносить снова и снова."
 
+msgid "Sardine"
+msgstr "Сардина"
+
 msgid "Save"
 msgstr "Сохранить"
 
@@ -5352,6 +5475,9 @@ msgstr "Пила"
 msgid "Scarf"
 msgstr "Шарф"
 
+msgid "Scorpionfish"
+msgstr "Скорпена"
+
 msgid "Sea and river fish"
 msgstr "Морская и речная рыба"
 
@@ -5360,6 +5486,12 @@ msgstr "Морской лещ"
 
 msgid "Sea bream nigiri"
 msgstr "Нигири с дорадой"
+
+msgid "Sea turtle"
+msgstr "Морская черепаха"
+
+msgid "Sea urchin"
+msgstr "Морской ёж"
 
 msgid "Seaside"
 msgstr "приморский"
@@ -5616,6 +5748,9 @@ msgstr "Древо навыков"
 msgid "Skills"
 msgstr "Навыки"
 
+msgid "Skipjack tuna"
+msgstr "Полосатый тунец"
+
 msgid "Small lantern"
 msgstr "Малый фонарь"
 
@@ -5649,6 +5784,9 @@ msgstr "Снежный фонарь"
 msgid "Snow monkey"
 msgstr "Японский макак"
 
+msgid "Snow-white koi"
+msgstr "Белоснежный кои"
+
 msgid "Snowshoe hare"
 msgstr "Заяц-беляк"
 
@@ -5657,6 +5795,9 @@ msgstr "Вот и вы. Бабушкина ферма ждала вас."
 
 msgid "Soap workshop"
 msgstr "Мыловарня"
+
+msgid "Softshell turtle"
+msgstr "Трионикс"
 
 msgid "Sold"
 msgstr "Продано"
@@ -5774,6 +5915,9 @@ msgstr "Духов обслужено ночью"
 
 msgid "Spring"
 msgstr "Весна"
+
+msgid "Squid"
+msgstr "Кальмар"
 
 msgid "Squirrel"
 msgstr "Белка"
@@ -5931,6 +6075,12 @@ msgstr "Лето"
 msgid "Sunflower bed"
 msgstr "Клумба с подсолнухами"
 
+msgid "Sunken lantern"
+msgstr "Затонувший фонарь"
+
+msgid "Sunken treasure chest"
+msgstr "Затонувший сундук"
+
 msgid "Sushi bench"
 msgstr "Суши-стойка"
 
@@ -6029,6 +6179,9 @@ msgstr "Тама-нэко любит рыбу больше всего на св�
 
 msgid "Tamagoyaki"
 msgstr "Тамагояки"
+
+msgid "Tangle of kelp"
+msgstr "Клубок ламинарии"
 
 msgid "Tansu chest"
 msgstr "Комод тансу"
@@ -6699,6 +6852,9 @@ msgstr "Дни путников (паром)"
 msgid "Tree cleared: %d銭 back"
 msgstr "Дерево убрано: возвращено %d銭"
 
+msgid "Tree frog"
+msgstr "Квакша"
+
 msgid "Trees"
 msgstr "Деревья"
 
@@ -6746,6 +6902,9 @@ msgstr "Цуру"
 
 msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
 msgstr "Цуру ткёт при лунном свете. Она приносит маленький лоскут, мягкий как снег, в благодарность за рис."
+
+msgid "Turban shell"
+msgstr "Тюрбо"
 
 msgid "Turn"
 msgstr "Повернуть"
@@ -7047,6 +7206,9 @@ msgstr "Белое знамя"
 msgid "White strawberries"
 msgstr "Белая клубника"
 
+msgid "Whitespotted char"
+msgstr "Кунджа"
+
 msgid "Wild bees' nest"
 msgstr "Дикое пчелиное гнездо"
 
@@ -7184,6 +7346,9 @@ msgstr "Жареный онигири"
 
 msgid "Yakitori stall"
 msgstr "Прилавок якитори"
+
+msgid "Yellowtail"
+msgstr "Желтохвост"
 
 msgid "Yomogi herbs"
 msgstr "Трава ёмоги"

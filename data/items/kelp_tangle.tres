@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kelp_tangle"
+display_name = "Tangle of kelp"
+kind = 4
+price = 2
+colour = Color(0.3, 0.36, 0.22, 1)
+unlock_level = 12
+xp = 1
+store = &""
+water = &"sea"
+rarity = &"common"
+catch_kind = &"junk"
+shadow = &"medium"
