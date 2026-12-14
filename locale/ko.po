@@ -1374,6 +1374,9 @@ msgstr "건설 모드에서 내 땅의 나무나 바위를 치워요. 나무는 
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "맨땅 밭을 클릭하고 ‘괭이로 갈기’를 고르세요."
 
+msgid "Click a field that is still growing: its bubble shows the time left."
+msgstr "아직 자라는 밭을 클릭하세요: 말풍선에 남은 시간이 보여요."
+
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "열린 물가의 낚시터를 클릭해 낚거나 통발을 놓으세요."
 
@@ -4770,6 +4773,12 @@ msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 농장으로 가세�
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 시장으로 가세요."
 
+msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
+msgstr "만드는 중인 것의 서두르기를 누르세요: 돈(또는 고코로즈케)을 조금 내면 바로 완성돼요."
+
+msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
+msgstr "서두르기를 누르세요: 돈(또는 고코로즈케)을 조금 내면 바로 다 자라요."
+
 msgid "Press a key…"
 msgstr "키를 누르세요…"
 
@@ -5114,6 +5123,12 @@ msgstr "랭크마다 서두르기 비용이 5% 줄어요."
 
 msgid "Rush hour"
 msgstr "붐비는 시간"
+
+msgid "Rush the green tea being made"
+msgstr "만드는 중인 녹차를 서두르기"
+
+msgid "Rush the growing tea"
+msgstr "자라는 차를 서두르기"
 
 msgid "Rush with kokorozuke"
 msgstr "고코로즈케로 서두르기"
@@ -5657,6 +5672,9 @@ msgstr "놓을 수 있는 곳"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 것으로 살아간단다."
+
+msgid "Start the recipe at the workshop, then click the workshop while it is making it."
+msgstr "작업장에서 레시피를 시작하고, 만드는 동안 작업장을 클릭하세요."
 
 msgid "Started making"
 msgstr "만들기 시작"

@@ -1374,6 +1374,9 @@ msgstr "建築モードで自分の土地の木や岩を片付ける。木なら
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "むき出しの畑をクリックし「鍬で耕す」を選びます。"
 
+msgid "Click a field that is still growing: its bubble shows the time left."
+msgstr "育っている畑をクリック：吹き出しに残り時間が出ます。"
+
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "開いた水辺の釣り場をクリックして釣るか、魚の罠を置きます。"
 
@@ -4770,6 +4773,12 @@ msgstr "M（または右下の「地図」）を押して農場へ。"
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "M（または右下の「地図」）を押して市場へ。"
 
+msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
+msgstr "作っている物の「急ぐ」を押す：少しの銭（または心付け）ですぐにできます。"
+
+msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
+msgstr "「急ぐ」を押す：少しの銭（または心付け）ですぐに実ります。"
+
 msgid "Press a key…"
 msgstr "キーを押す…"
 
@@ -5114,6 +5123,12 @@ msgstr "ランクごとに急ぎの代金が5%安くなります。"
 
 msgid "Rush hour"
 msgstr "混雑時"
+
+msgid "Rush the green tea being made"
+msgstr "作っている緑茶を急がせる"
+
+msgid "Rush the growing tea"
+msgstr "育っている茶を急がせる"
 
 msgid "Rush with kokorozuke"
 msgstr "心付けで急ぐ"
@@ -5657,6 +5672,9 @@ msgstr "置ける場所"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "まずはここから。何か育ててごらん。町は畑の恵みで生きるものだ。"
+
+msgid "Start the recipe at the workshop, then click the workshop while it is making it."
+msgstr "作業場でレシピを始め、作っている間に作業場をクリックします。"
 
 msgid "Started making"
 msgstr "作り始めた"

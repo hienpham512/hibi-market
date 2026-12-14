@@ -7421,3 +7421,9 @@ and makes tea". Chapter 4: Build your first tea house; Plant tea leaves on 2 plo
 leaves (grow_tea_leaves: the leaves harvested, by the player or a crop keeper); Make green tea (2); Sell 25 goods. The
 rules record which crop is sown ("plant_<crop>", plots only); a goal of a crop by name (plant_ / grow_) has its guide
 (buy its seeds, plant them; wait, harvest) and its crop's picture. Tea leaves open at level 2 and have no season.
+
+## D625 — Chapter 4 teaches rushing (14 Dec 2026)
+The owner: "maybe add using rush too, for the tea plant and making tea". Chapter 4: plant the tea, "Rush the growing
+tea" (rush_field), harvest it, make green tea, "Rush the green tea being made" (rush_make), sell. The rush rule records
+which kind was rushed (a field, or a workshop's batch or job); each task has its guide (the growing field's or the
+working workshop's Rush, for a few coins or kokorozuke).

@@ -1374,6 +1374,9 @@ msgstr "Убирает дерево или камень на своей земл
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Щёлкните голую грядку и выберите «Вскопать мотыгой»."
 
+msgid "Click a field that is still growing: its bubble shows the time left."
+msgstr "Щёлкните ещё растущее поле: в облачке видно оставшееся время."
+
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Щёлкните место для рыбалки на открытой воде и ловите или поставьте вершу."
 
@@ -4770,6 +4773,12 @@ msgstr "Нажмите M (или кнопку «Карта» справа вни
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на рынок."
 
+msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
+msgstr "Нажмите «Ускорить» у того, что делается: немного монет (или кокородзукэ) — и готово."
+
+msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
+msgstr "Нажмите «Ускорить»: немного монет (или кокородзукэ) — и сразу готово."
+
 msgid "Press a key…"
 msgstr "Нажмите клавишу…"
 
@@ -5114,6 +5123,12 @@ msgstr "Ускорение дешевле на 5% за ранг."
 
 msgid "Rush hour"
 msgstr "Час пик"
+
+msgid "Rush the green tea being made"
+msgstr "Ускорить зелёный чай в работе"
+
+msgid "Rush the growing tea"
+msgstr "Ускорить растущий чай"
 
 msgid "Rush with kokorozuke"
 msgstr "Ускорить за кокородзукэ"
@@ -5657,6 +5672,9 @@ msgstr "Ставится на"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Начните здесь. Вырастите что-нибудь. Город живёт тем, что дают поля."
+
+msgid "Start the recipe at the workshop, then click the workshop while it is making it."
+msgstr "Запустите рецепт в мастерской и щёлкните её, пока идёт работа."
 
 msgid "Started making"
 msgstr "Начато"

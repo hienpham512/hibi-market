@@ -1374,6 +1374,9 @@ msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây d
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Nhấn vào ô đất trống và chọn Xới bằng cuốc."
 
+msgid "Click a field that is still growing: its bubble shows the time left."
+msgstr "Nhấn vào ruộng đang lớn: bong bóng cho thấy thời gian còn lại."
+
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Nhấn chỗ câu ở vùng nước đã mở và câu, hoặc đặt bẫy cá."
 
@@ -4770,6 +4773,12 @@ msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và đến trang
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và đến chợ."
 
+msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
+msgstr "Nhấn Thúc ở món đang làm: trả ít tiền (hoặc kokorozuke) là xong ngay."
+
+msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
+msgstr "Nhấn Thúc: trả ít tiền (hoặc kokorozuke) là xong ngay."
+
 msgid "Press a key…"
 msgstr "Nhấn một phím…"
 
@@ -5114,6 +5123,12 @@ msgstr "Mỗi bậc làm gấp rẻ hơn 5%."
 
 msgid "Rush hour"
 msgstr "Giờ cao điểm"
+
+msgid "Rush the green tea being made"
+msgstr "Thúc trà xanh đang làm"
+
+msgid "Rush the growing tea"
+msgstr "Thúc trà đang lớn"
 
 msgid "Rush with kokorozuke"
 msgstr "Làm nhanh bằng kokorozuke"
@@ -5657,6 +5672,9 @@ msgstr "Đặt trên"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nhờ những gì ruộng đồng mang lại."
+
+msgid "Start the recipe at the workshop, then click the workshop while it is making it."
+msgstr "Bắt đầu công thức ở xưởng, rồi nhấn vào xưởng khi đang làm."
 
 msgid "Started making"
 msgstr "Bắt đầu làm"

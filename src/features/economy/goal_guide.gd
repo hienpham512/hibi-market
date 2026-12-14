@@ -8,7 +8,8 @@ extends RefCounted
 ## Where a goal is done: "farm", "market" or "".
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
-	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish"] \
+	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish",
+			"rush_field", "rush_make"] \
 			or kind.begins_with("plant_") or kind.begins_with("grow_") \
 			or kind.begins_with("make_"):
 		return "farm"
@@ -26,6 +27,14 @@ static func steps(g: GoalData) -> Array:
 	var kind := String(g.kind)
 	var to_farm: Array = ["farm", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the farm.")]
 	var to_market: Array = ["market", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the market.")]
+	if kind == "rush_field":  # (D625)
+		return [to_farm,
+			["clock", GameLanguage.t("Click a field that is still growing: its bubble shows the time left.")],
+			["coin", GameLanguage.t("Press Rush: pay a few coins (or kokorozuke) and it is ready at once.")]]
+	if kind == "rush_make":  # (D625)
+		return [to_farm,
+			["build", GameLanguage.t("Start the recipe at the workshop, then click the workshop while it is making it.")],
+			["coin", GameLanguage.t("Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once.")]]
 	if kind.begins_with("plant_") and kind not in ["plant_rice", "plant_tree"]:  # (D624: a crop by name: "Plant tea leaves")
 		return [to_farm,
 			["shop", GameLanguage.t("Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds).")],

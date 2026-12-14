@@ -1374,6 +1374,9 @@ msgstr "在建造模式下清除自己土地上的树或石头；树可退回一
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "点一块裸土，选“用锄头翻地”。"
 
+msgid "Click a field that is still growing: its bubble shows the time left."
+msgstr "点一块还在生长的田：气泡里显示剩余时间。"
+
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
 
@@ -4770,6 +4773,12 @@ msgstr "按M（或右下的“地图”按钮），前往农场。"
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "按M（或右下的“地图”按钮），前往集市。"
 
+msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
+msgstr "在正在制作的东西上按“加速”：付一点钱（或心付），立刻完成。"
+
+msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
+msgstr "按“加速”：付一点钱（或心付），立刻成熟。"
+
 msgid "Press a key…"
 msgstr "按一个键…"
 
@@ -5114,6 +5123,12 @@ msgstr "每级加速花费少5%。"
 
 msgid "Rush hour"
 msgstr "高峰时段"
+
+msgid "Rush the green tea being made"
+msgstr "加速正在制作的绿茶"
+
+msgid "Rush the growing tea"
+msgstr "加速正在生长的茶"
 
 msgid "Rush with kokorozuke"
 msgstr "用心付加速"
@@ -5657,6 +5672,9 @@ msgstr "可放在"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
+
+msgid "Start the recipe at the workshop, then click the workshop while it is making it."
+msgstr "在作坊开始配方，制作时点击作坊。"
 
 msgid "Started making"
 msgstr "开始制作"

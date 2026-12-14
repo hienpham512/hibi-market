@@ -1374,6 +1374,9 @@ msgstr "Sgombra un albero o una roccia sul tuo terreno in modalità costruzione;
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Clicca un appezzamento nudo e scegli Zappa."
 
+msgid "Click a field that is still growing: its bubble shows the time left."
+msgstr "Clicca un campo che sta ancora crescendo: la sua nuvoletta mostra il tempo rimasto."
+
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Clicca un punto di pesca su un'acqua aperta e pesca, o metti una nassa."
 
@@ -4770,6 +4773,12 @@ msgstr "Premi M (o il pulsante Mappa in basso a destra) e vai alla fattoria."
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Premi M (o il pulsante Mappa in basso a destra) e vai al mercato."
 
+msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
+msgstr "Premi Accelera su ciò che si sta facendo: qualche moneta (o kokorozuke) ed è fatto."
+
+msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
+msgstr "Premi Accelera: qualche moneta (o kokorozuke) ed è pronto subito."
+
 msgid "Press a key…"
 msgstr "Premi un tasto…"
 
@@ -5114,6 +5123,12 @@ msgstr "Accelerare costa il 5% in meno per grado."
 
 msgid "Rush hour"
 msgstr "Ora di punta"
+
+msgid "Rush the green tea being made"
+msgstr "Accelerare il tè verde in preparazione"
+
+msgid "Rush the growing tea"
+msgstr "Accelerare il tè che cresce"
 
 msgid "Rush with kokorozuke"
 msgstr "Accelera con i kokorozuke"
@@ -5657,6 +5672,9 @@ msgstr "Sta su"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Comincia da qui. Coltiva qualcosa. Una città vive di ciò che danno i suoi campi."
+
+msgid "Start the recipe at the workshop, then click the workshop while it is making it."
+msgstr "Avvia la ricetta al laboratorio, poi clicca il laboratorio mentre la prepara."
 
 msgid "Started making"
 msgstr "Avviato"

@@ -2289,6 +2289,10 @@ func _rush(r: BackendRequest) -> BackendResult:
 			all[j]["start"] = int(all[j].start) - left
 			_set_jobs(ws, all)
 	game.record(&"rush")
+	if kind == "field":  # (D625: the chapter's "Rush the growing tea" and "Rush the green tea being made")
+		game.record(&"rush_field")
+	elif kind in ["craft", "job"]:
+		game.record(&"rush_make")
 	var out := _ok()
 	out.data = {"seconds": left}
 	return out
