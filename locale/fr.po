@@ -7401,6 +7401,18 @@ msgstr "fabriquez-en au moulin à fourrage."
 msgid "masks"
 msgstr "masques"
 
+msgid "no staff for it at night"
+msgstr "personne ne s'en occupe la nuit"
+
+msgid "no staff for it by day"
+msgstr "personne ne s'en occupe le jour"
+
+msgid "no staff on the day shift"
+msgstr "personne de l'équipe de jour"
+
+msgid "no staff on the night shift"
+msgstr "personne de l'équipe de nuit"
+
 msgid "nobody: the place serves by itself"
 msgstr "personne : le lieu vend tout seul"
 

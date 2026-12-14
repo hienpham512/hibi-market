@@ -7401,6 +7401,18 @@ msgstr "hazlo en el molino de pienso."
 msgid "masks"
 msgstr "máscaras"
 
+msgid "no staff for it at night"
+msgstr "nadie se ocupa de noche"
+
+msgid "no staff for it by day"
+msgstr "nadie se ocupa de día"
+
+msgid "no staff on the day shift"
+msgstr "nadie en el turno de día"
+
+msgid "no staff on the night shift"
+msgstr "nadie en el turno de noche"
+
 msgid "nobody: the place serves by itself"
 msgstr "nadie: el lugar vende solo"
 

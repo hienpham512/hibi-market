@@ -7401,6 +7401,18 @@ msgstr "hãy làm ở cối xay thức ăn."
 msgid "masks"
 msgstr "mặt nạ"
 
+msgid "no staff for it at night"
+msgstr "ban đêm không ai phụ trách"
+
+msgid "no staff for it by day"
+msgstr "ban ngày không ai phụ trách"
+
+msgid "no staff on the day shift"
+msgstr "không có nhân viên ca ngày"
+
+msgid "no staff on the night shift"
+msgstr "không có nhân viên ca đêm"
+
 msgid "nobody: the place serves by itself"
 msgstr "không có ai: chỗ này tự bán"
 

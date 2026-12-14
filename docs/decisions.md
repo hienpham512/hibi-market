@@ -7602,3 +7602,12 @@ stand out". A window's refresh keeps the map on screen and patches it (CatalogWi
 now the patch hands it the fresh choice and redraws it (LandMap.patch_from), so a bought part turns blue at once. The
 chosen part: brighter fill, the other parts paler, a thick vermilion outline on a dark band with a soft outer line, and a
 vermilion pin at its middle, drawn over its neighbours.
+
+## D653 — Ready and out-of-stock notices only when nobody covers it at this hour, saying why (14 Dec 2026)
+The owner: "with a factory keeper on the farm, the player doesn't get the factory's ready notice, and the same for the
+animals, stalls, stores and restaurants; but at a time of day (or night) with no staff or helper on, the player still
+gets it, with the notice saying there is no staff at night". A workshop's "ready to collect" is not told while a factory
+keeper (or that workshop's own helper) is on their shift; a pen's while an Animals helper is; a stall's, store's or
+restaurant's "out of stock" while its seller is (before, any seller hired stopped it, whatever the hour). Otherwise it
+is told as before, with why: "no staff on the night (day) shift" when its staff work the other shift, "no staff for it at
+night (by day)" when it has none.

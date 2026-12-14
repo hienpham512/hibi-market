@@ -7401,6 +7401,18 @@ msgstr "去饲料磨坊制作吧。"
 msgid "masks"
 msgstr "面具"
 
+msgid "no staff for it at night"
+msgstr "夜里没有人负责"
+
+msgid "no staff for it by day"
+msgstr "白天没有人负责"
+
+msgid "no staff on the day shift"
+msgstr "白班没有员工"
+
+msgid "no staff on the night shift"
+msgstr "夜班没有员工"
+
 msgid "nobody: the place serves by itself"
 msgstr "没有人：店铺自己卖"
 

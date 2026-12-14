@@ -7401,6 +7401,18 @@ msgstr "stelle es in der Futtermühle her."
 msgid "masks"
 msgstr "Masken"
 
+msgid "no staff for it at night"
+msgstr "nachts kümmert sich niemand darum"
+
+msgid "no staff for it by day"
+msgstr "tagsüber kümmert sich niemand darum"
+
+msgid "no staff on the day shift"
+msgstr "niemand in der Tagschicht"
+
+msgid "no staff on the night shift"
+msgstr "niemand in der Nachtschicht"
+
 msgid "nobody: the place serves by itself"
 msgstr "niemand: der Ort verkauft selbst"
 

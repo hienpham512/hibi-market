@@ -7401,6 +7401,18 @@ msgstr "preparalo al mulino del mangime."
 msgid "masks"
 msgstr "maschere"
 
+msgid "no staff for it at night"
+msgstr "di notte non se ne occupa nessuno"
+
+msgid "no staff for it by day"
+msgstr "di giorno non se ne occupa nessuno"
+
+msgid "no staff on the day shift"
+msgstr "nessuno nel turno di giorno"
+
+msgid "no staff on the night shift"
+msgstr "nessuno nel turno di notte"
+
 msgid "nobody: the place serves by itself"
 msgstr "nessuno: il posto vende da solo"
 

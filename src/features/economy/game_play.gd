@@ -9774,14 +9774,42 @@ func _ready_notes() -> void:
 		if not done:
 			_ready_told.erase(id)
 			continue
-		if _ready_told.has(id):
+		# D653 (the owner: "with a factory keeper on the farm there's no ready notice, and the same for the animals,
+		# stalls, stores and restaurants; but when nobody works at this hour (day or night) the player still gets it,
+		# saying no staff is on at night"): nothing while a helper for it is on their shift; else told, with why
+		var cover: String = _cover(["animals"] if pen else ["factories", "workshop:" + id])
+		if cover == "now" or _ready_told.has(id):
 			continue
 		_ready_told[id] = true
 		var name_text: String = tr(String(FARM_NAMES.get(MarketRules.base_of(id), slot.display_name)))
 		var line: String = (tr("%s: the animals are ready to collect") if pen else tr("%s is ready to collect")) % name_text
+		line += _cover_why(cover)
 		if pic.is_empty() or Icons.get_icon(pic) == null:
 			pic = String(FARM_ICONS.get(MarketRules.base_of(id), "star"))
 		notify("ready", line + "  ·  " + tr("click to open it"), func() -> void: open_farm_building(id), "", pic)
+
+
+## D653: whether a job is covered: "now" (one of these jobs' staff is on shift now), "off" (they have someone, not on at
+## this hour), "" (nobody).
+func _cover(jobs: Array) -> String:
+	var any: bool = false
+	for who: Variant in game.staff:
+		var job: String = String((game.staff[who] as Dictionary).get("job", ""))
+		var d: StaffData = game.staff_type(String(who))
+		if not (jobs.has(job) or (d != null and jobs.has(d.fixed_job))):
+			continue
+		if game.on_shift(String(who)):
+			return "now"
+		any = true
+	return "off" if any else ""
+
+
+## D653: the reason told with a notice: nobody on at this hour, or nobody for it at all.
+func _cover_why(cover: String) -> String:
+	var night: bool = not GameState.is_day_hour(GameClock.hour())
+	if cover == "off":
+		return "  ·  " + (tr("no staff on the night shift") if night else tr("no staff on the day shift"))
+	return "  ·  " + (tr("no staff for it at night") if night else tr("no staff for it by day"))
 
 
 ## D629: a farm building's window, from wherever the player is (its pen, or its workshop).
@@ -9841,13 +9869,15 @@ func _notify_tick() -> void:
 				continue
 			var key: String = String(slot.id)
 			var empty: bool = game.stock_total(slot.id) <= 0
-			var staffed: bool = not game.sellers_at(key, true).is_empty()  # (D473: its seller sees to it: no notification)
+			# (D473: its seller sees to it: no notification; D653: only while that seller is on their shift)
+			var staffed: bool = not game.sellers_at(key).is_empty()
 			if empty and _stocked.has(key) and not _out_told.has(key) and not staffed:
 				_out_told[key] = true
 				# (D600, the owner: "show which stall, so the player clicks it and it opens to fill the stock"): one note a
 				# stall, its name and picture, never merged; a click opens its Setup
 				var kind_t: TownBuildingData = game.lot_type(slot.id)
-				notify("out_of_stock", tr("%s is out of stock: click to fill it") % String(_place_names().get(key, tr(slot.display_name))),
+				var why: String = _cover_why("off" if not game.sellers_at(key, true).is_empty() else "")
+				notify("out_of_stock", tr("%s is out of stock: click to fill it") % String(_place_names().get(key, tr(slot.display_name))) + why,
 					func() -> void: open_store(market, slot, stall_tab("setup")), "", ("town_" + String(kind_t.id)) if kind_t != null else "")
 			elif not empty:
 				_stocked[key] = true

@@ -7401,6 +7401,18 @@ msgstr "飼料小屋で作りましょう。"
 msgid "masks"
 msgstr "お面"
 
+msgid "no staff for it at night"
+msgstr "夜はこの担当がいません"
+
+msgid "no staff for it by day"
+msgstr "昼はこの担当がいません"
+
+msgid "no staff on the day shift"
+msgstr "昼番の店員がいません"
+
+msgid "no staff on the night shift"
+msgstr "夜番の店員がいません"
+
 msgid "nobody: the place serves by itself"
 msgstr "誰もいません：店が自分で売ります"
 

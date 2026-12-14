@@ -7401,6 +7401,18 @@ msgstr "사료 방앗간에서 만드세요."
 msgid "masks"
 msgstr "가면"
 
+msgid "no staff for it at night"
+msgstr "밤에는 담당자가 없어요"
+
+msgid "no staff for it by day"
+msgstr "낮에는 담당자가 없어요"
+
+msgid "no staff on the day shift"
+msgstr "주간 근무 직원 없음"
+
+msgid "no staff on the night shift"
+msgstr "야간 근무 직원 없음"
+
 msgid "nobody: the place serves by itself"
 msgstr "아무도 없음: 가게가 스스로 팔아요"
 

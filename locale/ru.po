@@ -7401,6 +7401,18 @@ msgstr "сделайте его на кормовой мельнице."
 msgid "masks"
 msgstr "маски"
 
+msgid "no staff for it at night"
+msgstr "ночью этим никто не занимается"
+
+msgid "no staff for it by day"
+msgstr "днём этим никто не занимается"
+
+msgid "no staff on the day shift"
+msgstr "нет никого в дневную смену"
+
+msgid "no staff on the night shift"
+msgstr "нет никого в ночную смену"
+
 msgid "nobody: the place serves by itself"
 msgstr "никого: место продаёт само"
 
