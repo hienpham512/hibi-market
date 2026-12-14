@@ -7351,3 +7351,9 @@ by their tiers) is the buyer: the log shows their face, name and tier, and their
 customers in town. Sales logged before stay "A visitor".
 (D613b) The owner, the Map stacked above the Toolkit: "no, on the left of the Toolkit, apart": the Map and the Toolkit
 sit side by side in one row at the bottom right, the Map on the left; the Toolkit's panel opens above them.
+
+## D616 — "Build a bridge / a restaurant" count only what the player built (14 Dec 2026)
+The owner (Build a bridge 1/1 at once): "they must build it themselves; don't count the default". The town's starting
+bridges are set down by the town (market_world's seeding), not marked fixed, so D610's filter missed them. The two
+tasks now count the player's own placements of bridge and restaurant pieces (lifetime "place_<id>", recorded only when
+the rules accept a placement). Also: the Map and the Toolkit buttons sit closer (the owner: "put them closer").

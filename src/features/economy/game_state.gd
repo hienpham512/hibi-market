@@ -424,11 +424,14 @@ func goal_have(g: GoalData) -> int:
 			"market_land":
 				return land_plots.size()
 			"bridges", "restaurants":
+				# (D616, the owner: "they must build it themselves; the town's own don't count": what the player placed,
+				# from their placements' record: the town's starting bridges are set down without one)
 				var want_bridge: bool = g.kind == &"bridges"
-				return market_pieces.filter(func(p: Variant) -> bool:
-					var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
-					return d != null and not d.fixed and not bool((p as Dictionary).get("bp", false)) \
-						and (d.bridge if want_bridge else d.category == BuildPieceData.Category.RESTAURANT)).size()
+				var n: int = 0
+				for d: BuildPieceData in MarketGrid.all_pieces():
+					if (d.bridge if want_bridge else d.category == BuildPieceData.Category.RESTAURANT):
+						n += int(lifetime.get("place_" + String(d.id), 0))
+				return n
 	var have: int = int(goal_progress.get(String(g.id), 0))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind
