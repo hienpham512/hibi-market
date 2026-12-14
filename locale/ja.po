@@ -2754,14 +2754,17 @@ msgstr "ヒント：次にすること"
 msgid "Hire %s"
 msgstr "%sを雇う"
 
-msgid "Hire a seller for this place"
-msgstr "この店の売り子を雇う"
-
 msgid "Hire for"
 msgstr "雇う費用"
 
 msgid "Hire for here"
 msgstr "ここ用に雇う"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "昼に雇う（朝5時〜夜7時）"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "夜に雇う（夜7時〜朝5時）"
 
 msgid "Hire one now"
 msgstr "今すぐ雇う"

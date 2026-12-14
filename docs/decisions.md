@@ -7147,3 +7147,10 @@ The owner: "when dragging an object in build mode, don't show Sell, Put back or 
 piece being dragged (market and farm) shows no pill and no ✕; picked up with Move (not dragged) it keeps Sell and Put
 back. "These three (All / By day / By night) under Farm and Market, not beside them": a second row, the chosen button lit
 in both rows.
+
+## D588 — No stray coins on windows; a stall's sellers to hire split by day and night (14 Dec 2026)
+The owner's pictures ("still a UI problem"): big gold coins sat beside prices and over the order bubble. A price given
+to Icons.amount with the coin id became an item tile (a big coin) beside text that already holds the coin mark: money is
+never a tile now, and when the mark is in the text no second picture is added. The coins flying to the counter after a
+sale passed over an open bubble: they fly under it now. "This list should split in two, day and night": a stall's Staff
+tab lists "Hire for the day (5 am to 7 pm)", then "Hire for the night (7 pm to 5 am)", cheapest first in each.

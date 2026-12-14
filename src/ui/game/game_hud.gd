@@ -1023,6 +1023,8 @@ func fly(icon_id: String, from: Vector2, to: String, count: int = 3) -> void:
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.position = from + Vector2(randf_range(-18, 18), randf_range(-12, 12)) - Vector2(15, 15)
 		add_child(pic)
+		if bubble != null and bubble.get_parent() == self:  # (D588, the owner's picture: coins flew over an open bubble)
+			move_child(pic, bubble.get_index())
 		var mid: Vector2 = pic.position + Vector2(randf_range(-40, 40), -70.0 - randf() * 40.0)
 		var t := create_tween()
 		t.tween_interval(i * 0.07)

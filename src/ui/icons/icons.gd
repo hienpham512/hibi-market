@@ -181,11 +181,17 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 	# sentence, never squeezed into the badge)
 	# (the owner's screenshot: "Woollen cloth" beside its picture while "Bamboo" sat under its own: a good's name, or a
 	# count, is a tile; only a sentence ("Best seller: Daikon (13)") sits beside the picture)
-	if not name_of(id).is_empty() and not text.contains(": ") and text.length() <= 24:
+	# (D588, the owner's picture: "450 · 12 a day" beside a big coin tile: money is a mark before its amount, never a tile)
+	if not name_of(id).is_empty() and not text.contains(": ") and text.length() <= 24 and not id in ["coin", "kokorozuke", "fox"]:
 		return item_tile(id, text, size, colour)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if id in ["coin", "kokorozuke", "fox"] and (text.contains(CurrencyGlyphs.COIN) or text.contains(CurrencyGlyphs.TIP)):
+		var only: Label = UiStyle.label(text, 10 if size < 26.0 else 13, colour)  # (D588: the mark is in the text already)
+		only.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		row.add_child(only)
+		return row
 	var full: Texture2D = null if is_line(id) else get_icon(id)  # (the full art first: D87; an interface id's line: D495)
 	var line_tex: Texture2D = null if full != null else line_texture(id)
 	var tex: Texture2D = full if full != null else line_tex

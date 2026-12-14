@@ -2754,14 +2754,17 @@ msgstr "提示：下一步做什么"
 msgid "Hire %s"
 msgstr "雇用 %s"
 
-msgid "Hire a seller for this place"
-msgstr "为这家店雇店员"
-
 msgid "Hire for"
 msgstr "雇用费用"
 
 msgid "Hire for here"
 msgstr "雇来这里"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "雇白天的（早5点至晚7点）"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "雇夜里的（晚7点至早5点）"
 
 msgid "Hire one now"
 msgstr "现在就雇一个"

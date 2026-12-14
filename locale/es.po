@@ -2754,14 +2754,17 @@ msgstr "Pista: qué hacer ahora"
 msgid "Hire %s"
 msgstr "Contratar a %s"
 
-msgid "Hire a seller for this place"
-msgstr "Contratar un vendedor para este lugar"
-
 msgid "Hire for"
 msgstr "Contratar por"
 
 msgid "Hire for here"
 msgstr "Contratar aquí"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "Contratar para el día (5 a 19 h)"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "Contratar para la noche (19 a 5 h)"
 
 msgid "Hire one now"
 msgstr "Contratar ahora"

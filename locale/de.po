@@ -2754,14 +2754,17 @@ msgstr "Tipp: was als Nächstes zu tun ist"
 msgid "Hire %s"
 msgstr "%s anstellen"
 
-msgid "Hire a seller for this place"
-msgstr "Einen Verkäufer für diesen Ort anstellen"
-
 msgid "Hire for"
 msgstr "Einstellen für"
 
 msgid "Hire for here"
 msgstr "Hierfür anstellen"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "Für den Tag einstellen (5 bis 19 Uhr)"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "Für die Nacht einstellen (19 bis 5 Uhr)"
 
 msgid "Hire one now"
 msgstr "Jetzt einstellen"

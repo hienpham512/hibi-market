@@ -3486,10 +3486,21 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 				_refresh_window())
 			row.add_child(put)
 			w.row(row)
-	w.row(_plain(tr("Hire a seller for this place"), 12, Color("ffd27a")))
+	# D588 (the owner: "this list should split in two, day and night"): the day's sellers, then the night's
+	var hireable: Array[StaffData] = []
 	for d: StaffData in game.staff_types.values():
-		if d.role != StaffData.Role.SELLER or not d.fixed_job.is_empty() or d.unlock_level > game.level:
-			continue
+		if d.role == StaffData.Role.SELLER and d.fixed_job.is_empty() and d.unlock_level <= game.level:
+			hireable.append(d)
+	hireable.sort_custom(func(a: StaffData, b: StaffData) -> bool:  # (the day first; cheapest first in each)
+		return (1000000 if a.shift == "night" else 0) + a.hire_cost < (1000000 if b.shift == "night" else 0) + b.hire_cost)
+	var shown_night: int = -1
+	for d: StaffData in hireable:
+		var night_d: int = 1 if d.shift == "night" else 0
+		if night_d != shown_night:
+			shown_night = night_d
+			var head: HBoxContainer = Icons.amount("moon" if night_d == 1 else "day",
+				tr("Hire for the night (7 pm to 5 am)") if night_d == 1 else tr("Hire for the day (5 am to 7 pm)"), 20.0, Color("ffd27a"))
+			w.row(head)
 		var dd: StaffData = d
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
@@ -3501,7 +3512,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		col.add_child(_plain(tr(d.display_name) + "  ·  " + (tr("By night") if d.shift == "night" else tr("By day")), 12))
 		if not d.special.is_empty():
 			col.add_child(_plain("★ " + StaffSkills.words(d.special)[0], 9, Color("ffd27a")))
-		row.add_child(Icons.amount("coin", Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 20.0, UiPanel.TEXT))
+		row.add_child(_plain(Money.t("%d銭") % d.hire_cost + "  ·  " + tr("%d a day") % d.wage, 11))  # (D588: one coin mark, in the text)
 		var info_b: Button = UiStyle.night_button(tr("Details"), 9)
 		info_b.pressed.connect(func() -> void: open_staff_type_info(dd))
 		row.add_child(info_b)

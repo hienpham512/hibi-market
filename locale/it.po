@@ -2754,14 +2754,17 @@ msgstr "Suggerimento: cosa fare ora"
 msgid "Hire %s"
 msgstr "Assumi %s"
 
-msgid "Hire a seller for this place"
-msgstr "Assumi un venditore per questo posto"
-
 msgid "Hire for"
 msgstr "Assumi per"
 
 msgid "Hire for here"
 msgstr "Assumi qui"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "Assumi per il giorno (dalle 5 alle 19)"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "Assumi per la notte (dalle 19 alle 5)"
 
 msgid "Hire one now"
 msgstr "Assumine uno ora"

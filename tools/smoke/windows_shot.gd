@@ -65,6 +65,14 @@ func _open(name: String) -> void:
 		"staff_hire":  # (D500: the Sellers to hire, their start level)
 			p.open_staff()
 			p._window.show_tab(1)
+		"offer":  # (D588: a customer's order bubble)
+			pl.switch_to(&"market")
+			var mo = pl.places[&"market"]
+			for who in pl.game.offers:
+				if mo.present_ids.has(StringName(who)):
+					mo.camera.target_position = mo.present_ids[StringName(who)].position
+					create_timer(0.5).timeout.connect(func() -> void: p.open_offer(mo, String(who)))
+					break
 		"achievements": p.open_achievements()
 		"books": p.open_books()
 		"notifications": p.open_notifications()

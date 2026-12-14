@@ -2754,14 +2754,17 @@ msgstr "Gợi ý: việc tiếp theo"
 msgid "Hire %s"
 msgstr "Thuê %s"
 
-msgid "Hire a seller for this place"
-msgstr "Thuê người bán cho chỗ này"
-
 msgid "Hire for"
 msgstr "Thuê với giá"
 
 msgid "Hire for here"
 msgstr "Thuê cho chỗ này"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "Thuê ca ngày (5 giờ sáng đến 7 giờ tối)"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "Thuê ca đêm (7 giờ tối đến 5 giờ sáng)"
 
 msgid "Hire one now"
 msgstr "Thuê ngay"

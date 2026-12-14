@@ -2754,14 +2754,17 @@ msgstr "힌트: 다음에 할 일"
 msgid "Hire %s"
 msgstr "%s 고용"
 
-msgid "Hire a seller for this place"
-msgstr "이 가게의 점원 고용"
-
 msgid "Hire for"
 msgstr "고용 비용"
 
 msgid "Hire for here"
 msgstr "여기로 고용"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "낮 근무 고용 (오전 5시~오후 7시)"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "밤 근무 고용 (오후 7시~오전 5시)"
 
 msgid "Hire one now"
 msgstr "지금 고용하기"

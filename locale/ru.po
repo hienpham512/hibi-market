@@ -2754,14 +2754,17 @@ msgstr "Подсказка: что делать дальше"
 msgid "Hire %s"
 msgstr "Нанять: %s"
 
-msgid "Hire a seller for this place"
-msgstr "Нанять продавца сюда"
-
 msgid "Hire for"
 msgstr "Нанять за"
 
 msgid "Hire for here"
 msgstr "Нанять сюда"
+
+msgid "Hire for the day (5 am to 7 pm)"
+msgstr "Нанять на день (с 5:00 до 19:00)"
+
+msgid "Hire for the night (7 pm to 5 am)"
+msgstr "Нанять на ночь (с 19:00 до 5:00)"
 
 msgid "Hire one now"
 msgstr "Нанять сейчас"
