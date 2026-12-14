@@ -282,6 +282,12 @@ func piece_center(d: BuildPieceData, at: Vector2i, turn: int, q: int = -1) -> Ve
 	return Vector3(c.x, 0.0, c.y)
 
 
+## The cell under a piece's middle (D582: free placement asks only that its middle is on owned land).
+func _middle_cell(d: BuildPieceData, at: Vector2i, turn: int) -> Vector2i:
+	var s: Vector2i = d.turned_size(turn)
+	return at + Vector2i(s.x / 2, s.y / 2)
+
+
 func owned_cell(cell: Vector2i) -> bool:
 	var c: Vector2 = center(cell)
 	for id: String in owned:
@@ -418,6 +424,11 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 		for c: Vector2i in d.footprint(at, turn):
 			if not inside(c):
 				return &"outside_map"
+		# D582 (the owner: "anywhere they want, on condition they have bought that land"): its middle on an owned plot;
+		# a bridge, a boat and a floating decoration over water need none (the water is no one's land; D509)
+		var over_water: bool = (d.bridge or d.on_water) and kind(_middle_cell(d, at, turn)) in ["shallow", "deep"]
+		if not over_water and not owned_cell(_middle_cell(d, at, turn)):
+			return &"outside_land"
 		if d.needs_path:
 			for c: Vector2i in d.front_cells(at, turn):
 				if walkable(c):

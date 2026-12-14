@@ -7111,3 +7111,10 @@ chose), so the camera never saw a drag; on the farm, a chosen tree counted any p
 Now, with nothing in hand, the market builder leaves the press to the camera and chooses only on a click (press and
 release within 6 px); a tree is pressed only within 1.5 m of its trunk. Probe tools/smoke/build_pan_probe.gd: a drag
 panned 5.7 m in the market's build mode (was 0), 5.2 m on the farm, 5.2 m with a tree chosen (was 0.3).
+
+## D582 — Free placement only on land you have bought (14 Dec 2026)
+The owner: "the player can put objects anywhere they want, on condition they have bought that land". D570's free
+placement now asks that a piece's middle stands on land the player owns: in the market an owned plot (MarketGrid.check,
+outside_land, "Not your land yet"); on the farm the base land or a bought meadow (FarmLandRules.on_farm_land: build
+mode's preview, and the rules for a farm building, planting and moving a tree). Over the open water a bridge, a boat and
+a floating decoration still need no land (the water is no one's; D509). Tests in test_free_placement.gd.

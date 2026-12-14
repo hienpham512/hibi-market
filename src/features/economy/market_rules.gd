@@ -2574,6 +2574,8 @@ func _place_farm_building(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if int(game.decor_owned.get(key, 0)) <= 0:
 		return _no(&"none_owned")
+	if not FarmLandRules.on_farm_land(game, Vector2(float(r.payload.get("x", 0.0)), float(r.payload.get("z", 0.0)))):
+		return _no(&"outside_land")  # (D582: only on farm land the player owns)
 	var id: String = next_copy_id(game, base)  # (D510: the first, or the next copy)
 	game.decor_owned[key] = int(game.decor_owned[key]) - 1
 	if int(game.decor_owned[key]) <= 0:
@@ -3351,6 +3353,8 @@ func _plant_tree(r: BackendRequest) -> BackendResult:
 		var at: Vector3 = free_tree_position(plot)
 		if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
 			return _no(&"not_here")
+		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
+			return _no(&"outside_land")  # (D582)
 		for other: String in game.orchard:
 			var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
 			if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
@@ -3380,6 +3384,8 @@ func _move_tree(r: BackendRequest) -> BackendResult:
 	var at: Vector3 = free_tree_position(to)
 	if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
 		return _no(&"not_here")
+	if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
+		return _no(&"outside_land")  # (D582)
 	for other: String in game.orchard:
 		if other == from:
 			continue

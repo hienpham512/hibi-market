@@ -828,8 +828,10 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 				var o: Vector3 = MarketRules.free_tree_position(key)
 				if Vector2(o.x - at.x, o.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
 					return false
-		return MarketRules.FREE_TREE_AREA.has_point(Vector2(at.x, at.z))
+		return MarketRules.FREE_TREE_AREA.has_point(Vector2(at.x, at.z)) and FarmLandRules.on_farm_land(game, Vector2(at.x, at.z))
 	if held.type == "new" and String(held.entry.kind) == "sapling":
+		if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):  # (D582)
+			return false
 		if play.free_ground(p, at) != &"" or not play.free_tree_at(at).is_empty():
 			return false
 		for op: Dictionary in _ops:  # (nor beside another sapling set down this session)
@@ -837,6 +839,10 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 				return false
 		return true
 	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
+	# D582 (the owner: "anywhere they want, on condition they have bought that land"): on the farm's own land (the
+	# base land and the meadows bought)
+	if not FarmLandRules.on_farm_land(game, Vector2(at.x, at.z)):
+		return false
 	if tile:
 		return true
 	# D570 (the owner: "the footprint isn't important: the player puts things anywhere, even on water"): anywhere on the
