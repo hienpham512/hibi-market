@@ -659,8 +659,12 @@ func _input(event: InputEvent) -> void:
 func _over_chosen(at: Vector2) -> bool:
 	var p: PlaceBase = play.place()
 	var hit: Dictionary = play._object_under(p, at)
-	if hit.is_empty():
-		return String(chosen.type) == "tree"  # (a tree: picked by the ground under it)
+	if hit.is_empty():  # (a tree: by the ground under the mouse, close to its trunk; D581: not anywhere)
+		if String(chosen.type) != "tree" or not is_instance_valid(chosen.node):
+			return false
+		var g: Vector3 = p.ground_point(at)
+		var t: Vector3 = (chosen.node as Node3D).global_position
+		return g != Vector3.INF and Vector2(g.x - t.x, g.z - t.z).length() < 1.5
 	if String(hit.type) == "piece" and String(chosen.type) == "piece":
 		return int(hit.index) == int(chosen.index)
 	if String(hit.type) == "building" and String(chosen.type) == "building":

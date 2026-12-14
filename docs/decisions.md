@@ -7104,3 +7104,10 @@ WalkMode: she appears on the nearest dry ground to where the camera looks (rings
 that takes her shallower is allowed (never into a building); wading at most 12 cm (was 25: knee-deep at the game's
 scale). Probe tools/smoke/walk_water_probe.gd: the camera over 1 m of water, she started on the shore; from deep water a
 step toward the shore is allowed, one further out refused.
+
+## D581 — Build mode: a left drag pans the view again (14 Dec 2026)
+The owner: "in build mode I can't use left click to move the screen". The market builder took every left press (a press
+chose), so the camera never saw a drag; on the farm, a chosen tree counted any press on bare ground as a press on it.
+Now, with nothing in hand, the market builder leaves the press to the camera and chooses only on a click (press and
+release within 6 px); a tree is pressed only within 1.5 m of its trunk. Probe tools/smoke/build_pan_probe.gd: a drag
+panned 5.7 m in the market's build mode (was 0), 5.2 m on the farm, 5.2 m with a tree chosen (was 0.3).
