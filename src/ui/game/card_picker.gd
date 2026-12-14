@@ -24,11 +24,13 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 	_show(b, choices, chosen)
 	# (D563, the owner's log: picking a job refreshed the window, which freed this field while its picker still held it:
 	# the field held loosely; the choice made first, the field updated only if it is still there)
-	var ref: WeakRef = weakref(b)
-	b.pressed.connect(func() -> void:
-		var field := ref.get_ref() as Button
-		if field == null or not field.is_inside_tree():
+	# (D603, the owner: "clicking the job field does nothing" on a staff card: a window that patches its rows in place
+	# moved this press onto the button on screen while it still named the copy, freed at once; bound to its own
+	# button, the press stays with that button and opens from it)
+	var open_from := func(field: Button) -> void:
+		if field == null or not is_instance_valid(field) or not field.is_inside_tree():
 			return
+		var ref: WeakRef = weakref(field)
 		var p := CardPicker.new()
 		p.title_text = sheet_title
 		p.options = choices
@@ -39,7 +41,8 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 				still.set_meta(&"chosen", i)
 				_show(still, choices, i)
 			picked.call(i)
-		field.get_tree().root.add_child(p))
+		field.get_tree().root.add_child(p)
+	b.pressed.connect(open_from.bind(b))
 	return b
 
 

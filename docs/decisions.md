@@ -7261,3 +7261,11 @@ The owner's log: "_tool_hint: argument 2 (previously freed)" after picking up a 
 the mouse was freed between the hover's checks; it is checked again before it is used. "Clicking the lost and found
 notification moves to the market if the player isn't there": the notice leaves walking, travels to the market when
 elsewhere, then turns the camera to where the thing lies.
+
+## D603 — A staff card's job field and the order keeper's amount work again (14 Dec 2026)
+The owner: "clicking this (the job field on Hiro's card) does nothing" and "can't type the amount on the order keeper".
+A window whose rows change each second (the contract countdown) patches them in place (CatalogWindow._patch): it moved
+the job field's press onto the button on screen while that press still named the new copy, freed at once, so nothing
+opened (CardPicker now binds the press to its own button, which _patch leaves alone). _patch never carried a SpinBox's
+or a LineEdit's editable, nor a switch's state: a rush amount opened locked stayed locked after rushing was allowed;
+now both follow.

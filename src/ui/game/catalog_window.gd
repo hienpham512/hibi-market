@@ -379,6 +379,10 @@ static func _patch(old: Node, fresh: Node) -> void:
 	elif old is Range:
 		(old as Range).max_value = (fresh as Range).max_value
 		(old as Range).value = (fresh as Range).value
+		if old is SpinBox:  # (D603, the owner: "can't type the amount": a box opened locked stayed locked)
+			(old as SpinBox).editable = (fresh as SpinBox).editable
+	elif old is LineEdit:
+		(old as LineEdit).editable = (fresh as LineEdit).editable
 	if old is BaseButton:
 		var ob := old as BaseButton
 		var fb := fresh as BaseButton
@@ -386,6 +390,8 @@ static func _patch(old: Node, fresh: Node) -> void:
 		if ob is Button:
 			(ob as Button).text = (fb as Button).text
 			(ob as Button).icon = (fb as Button).icon
+		if ob.toggle_mode and ob.button_pressed != fb.button_pressed:  # (D603: a switch shows what it is now)
+			ob.set_pressed_no_signal(fb.button_pressed)
 		for sig: StringName in [&"pressed", &"toggled"]:  # (what it does; its hover and press look stay its own)
 			for c: Dictionary in ob.get_signal_connection_list(sig):
 				if not _bound_to_node(c.callable):
