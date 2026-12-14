@@ -2028,6 +2028,14 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 
 ## The free dirt path to a building placed away from the paths (its cells; each piece can be moved or stored later).
 ## `for_uid`: the building it was laid for (undoing that building takes its path away too).
+## D605 (the owner: "moving a stall, store, home or restaurant should take its path away too"): the dirt path laid to
+## the road for `for_uid` goes (when it moves, is put back or sold); a move lays a new one if it needs one.
+func _drop_laid_path(for_uid: String) -> void:
+	for q: Variant in game.market_pieces.duplicate():
+		if String((q as Dictionary).get("laid_for", "")) == for_uid:
+			game.market_pieces.erase(q)
+
+
 func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
 	var laid: Array = []
 	for c: Vector2i in route:
@@ -2084,6 +2092,9 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 		return _no(&"fixed")
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
+	var old_path: Array = game.market_pieces.filter(func(piece: Variant) -> bool:
+		return String((piece as Dictionary).get("laid_for", "")) == String(p.uid))
+	_drop_laid_path(String(p.uid))  # (D605: its old path goes; a new one is laid below when it needs one)
 	var grid: MarketGrid = market_grid()
 	var q: int = grid.free_quarter(d, at, turn, String(p.uid), clampi(int(r.payload.get("q", -1)), -1, 3))
 	var spot: Dictionary = grid.place_check(d, at, turn, String(p.uid), q)  # (polish-01 item 39)
@@ -2093,6 +2104,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 		route = grid.route_to_road(d, at, turn, 24, String(p.uid), q)
 		why = &""
 	if why != &"":
+		game.market_pieces.append_array(old_path)  # (refused: it stays, and so does its path)
 		return _no(why)
 	var from := Vector2i(int(p.x), int(p.z))
 	var from_turn: int = int(p.turn)
@@ -2154,6 +2166,7 @@ func _store_piece(r: BackendRequest) -> BackendResult:
 		return _no(&"fixed")
 	_store_riders(String(p.uid))  # (polish-01 item 39: what sits on it goes to storage first)
 	game.market_pieces.erase(p)
+	_drop_laid_path(String(p.uid))  # (D605)
 	if not bool(p.get("bp", false)):
 		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
 	_sync_lots()
@@ -2293,6 +2306,7 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(String(item)), int(game.stock[uid][item]))
 	game.stock.erase(uid)
 	game.market_pieces.erase(p)
+	_drop_laid_path(uid)  # (D605)
 	var back: int = 0 if bool(p.get("bp", false)) else int(floor(d.cost * RESELL_SHARE))
 	game.coins += back
 	game.earn("resale", back)
@@ -2663,9 +2677,7 @@ func _undo_place(r: BackendRequest) -> BackendResult:
 	if d == null or d.fixed:
 		return _no(&"fixed")
 	game.market_pieces.erase(p)
-	for q: Variant in game.market_pieces.duplicate():  # (the path laid for it goes too)
-		if String((q as Dictionary).get("laid_for", "")) == String(p.uid):
-			game.market_pieces.erase(q)
+	_drop_laid_path(String(p.uid))  # (the path laid for it goes too)
 	if int(p.get("paid", 0)) > 0:
 		game.coins += int(p.paid)
 		game.spend("buildings", -int(p.paid))

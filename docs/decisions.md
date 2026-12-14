@@ -7276,3 +7276,9 @@ that can be wished for (crops, fruit, goods, fish, materials; not rare ones) say
 market), 3 a day" with its price in kokorozuke; planks, nails, rope and deeds say they are found now and then when
 harvesting, collecting, serving or gathering; a material says which building upgrades need it (levels), a deed that it
 rents land at the market.
+
+## D605 — A building's own path goes with it (14 Dec 2026)
+The owner: "when a stall, store, home or restaurant is moved, its path should go as well". The dirt path the rules lay
+to the road for a building (pieces with "laid_for") is taken up when that building moves (a new one is laid from its
+new place when it needs one; a refused move keeps the old path), is put back or is sold, as an undo already did
+(MarketRules._drop_laid_path). Paths the player laid themselves are never touched.
