@@ -131,7 +131,7 @@ static var _kind_of_town: Dictionary = {}  # town type id -> "stall" | "store" |
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	return clampi(customers_drawn(), 2, MAX_IN_TOWN)
+	return clampi(customers_drawn(), 0, MAX_IN_TOWN)  # (D595: nothing built, no one comes)
 
 
 ## How many customers the town draws now (before the limit): its places, attractions and citizens.

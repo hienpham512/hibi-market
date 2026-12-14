@@ -7203,3 +7203,10 @@ books". StoryBook gained a title over its contents and an optional chapter title
 spread for each chapter: its number in kanji, its title, and its scenes' words with who said them. With the story over
 (story_seen -1) the HUD's Chapters button opens it (GameHud.story_done, chapters_book_pressed); before, it still shows
 the chapter's goals.
+
+## D595 — The strolling crowd is the town's own (14 Dec 2026)
+The owner: "why are there so many people in town when there are no stalls, stores or homes yet?". TownFolk always kept
+20 walkers by day and 14 spirits by night (D, 7 Dec: "a crowded ancient town"), whatever stood; customers had a floor
+of 2. Now the strollers follow the citizens: one a citizen by day (at most 20), half as many spirits by night (at most
+14); when there are more out than that, one goes home each half second. Customers: none when nothing draws them
+(D592's count, from 0). An empty town is quiet until homes and stalls bring people.
