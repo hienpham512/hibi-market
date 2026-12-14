@@ -7481,3 +7481,9 @@ residents are in the town's Residents list as before.
 The owner: "the skill tree is only for levels 1 to 3; after that don't show it in the level-up card". The card's "A
 skill point to spend!" part shows on reaching levels 2 and 3 only; later the skill points still come, and the tree is
 still opened with K or from Your town.
+
+## D634 — Windows leave the top bar (the coins) in view (14 Dec 2026)
+The owner (Land for sale over the whole screen): "make the window smaller so the currency card shows and the player
+sees the coins change". Every CatalogWindow is 900 × 448 now (was 500) and sits under the top bar (TOP_BAR 54 kept clear
+above it); its dimming starts below the bar, so the coins, the time and the level stay bright and visible while a window
+is open.

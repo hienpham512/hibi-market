@@ -48,6 +48,7 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.5)  # (D494: the world quieter behind a window)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.offset_top = TOP_BAR - 6.0  # (D634: the top bar, the coins, left bright above the window)
 	shade.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			close())
@@ -540,7 +541,7 @@ func _fit() -> void:
 	var head_h: float = _head_row.get_combined_minimum_size().y + 21.0
 	# D590 (the owner: "every window the same size, everything fitting inside, no sideways scroll, professional"): one
 	# sheet size for all (SHEET, less on a small screen); the list fills what is left inside it
-	var sheet_size := Vector2(minf(SHEET.x, vp.x - SCREEN_MARGIN * 2.0), minf(SHEET.y, vp.y - SCREEN_MARGIN * 2.0 - 20.0))
+	var sheet_size := Vector2(minf(SHEET.x, vp.x - SCREEN_MARGIN * 2.0), minf(SHEET.y, vp.y - SCREEN_MARGIN * 2.0 - TOP_BAR))
 	var room := Vector2(sheet_size.x - pad.x - side_w, sheet_size.y - pad.y - head_h - 20.0
 		- (_head_box.get_combined_minimum_size().y + 8.0 if _head_box != null and _head_box.get_child_count() > 0 else 0.0))
 	var want := Vector2(maxf(room.x, 200.0), maxf(room.y, 160.0))
@@ -560,13 +561,16 @@ func _fit() -> void:
 	if not is_equal_approx(_sheet.offset_right - _sheet.offset_left, m.x) or not is_equal_approx(_sheet.offset_bottom - _sheet.offset_top, m.y):
 		_sheet.offset_left = -m.x * 0.5
 		_sheet.offset_right = m.x * 0.5
-		_sheet.offset_top = -m.y * 0.5 + 10.0
-		_sheet.offset_bottom = m.y * 0.5 + 10.0
+		_sheet.offset_top = -m.y * 0.5 + TOP_BAR * 0.5
+		_sheet.offset_bottom = m.y * 0.5 + TOP_BAR * 0.5
 
 
 const BASE_WIDTH: float = CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16
 ## D590: every window's sheet (a smaller screen: as much as it has).
-const SHEET: Vector2 = Vector2(900.0, 500.0)  # (the interface's own 960 x 540: every window this, whatever it holds)
+const SHEET: Vector2 = Vector2(900.0, 448.0)  # (the interface's own 960 x 540: every window this, whatever it holds)
+## D634 (the owner: "make the window smaller so the currency card shows: the player sees the coins change"): the top
+## bar's height kept clear above every window (the window sits under it).
+const TOP_BAR: float = 54.0
 var _side_list: VBoxContainer
 
 
