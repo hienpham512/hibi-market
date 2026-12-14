@@ -19,3 +19,6 @@ extends Resource
 ## Polish-04 #22: what stands at its spot while it is there (an animal or a bug, assets/models/animals), "" for the
 ## spot's own model.
 @export var model: String = ""
+## D599 (the owner: "picking the stones in the forest and on the mountain can also give iron or clay"): one more thing
+## it may give with what it gives: item id -> chance (0..1); at most one of them a time.
+@export var extras: Dictionary = {}

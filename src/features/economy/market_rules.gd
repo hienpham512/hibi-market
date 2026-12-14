@@ -3630,13 +3630,23 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		n *= 2
 	if n > 0:
 		game.add_item(find.item, n)
+	var extra: String = ""  # (D599: rocks may give an iron ore or a lump of clay too)
+	if n > 0 and not find.extras.is_empty():
+		var pick: float = rng.randf()
+		for k: Variant in find.extras:
+			pick -= float(find.extras[k])
+			if pick < 0.0 and game.items.has(StringName(String(k))):
+				extra = String(k)
+				game.add_item(StringName(extra), 1)
+				break
 	game.gathered[spot] = game.now()
 	game.gather_wait[spot] = find.respawn_seconds
 	game.add_xp(2 + 2 * int(find.tier))
 	game.record(&"gather")
 	game.record(StringName("find_" + String(find.id)))
 	var out := _ok()
-	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus}
+	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus,
+		"extra": extra}
 	if not nothing:
 		_drop(out, "gather", r)
 	return out

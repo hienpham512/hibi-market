@@ -14,3 +14,4 @@ tier = 0
 respawn_seconds = 600
 weight = 50.0
 model = ""
+extras = {"iron_ore": 0.12, "clay": 0.18}

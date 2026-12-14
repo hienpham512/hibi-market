@@ -7237,3 +7237,10 @@ these from the notification list" (rows of "N things found"), and "this notifica
 show the customer's face and the item's picture". Notifications.post: a POP_UP kind (finds) is never merged and never
 listed: it only pops up in NotificationStack (three at most, newest on top, each fading after 5 s). A note may carry a
 second picture (icon2): a rare seed or sapling left by a customer shows their face, then the seed's or tree's picture.
+
+## D599 — Rocks may give iron or clay; the Woods is the Forest (14 Dec 2026)
+The owner: "picking the stones in the woods and on the mountain can also give iron or clay" and "change the name Woods
+to Forest so it fits". ForestFindData.extras (item -> chance, at most one a time): forest rocks iron ore 12%, clay 18%;
+mountain rocks iron ore 20%, clay 12% (tools/data/forest_finds.py, data/mountain/finds/mountain_rocks.tres); the rules
+add it and say so ("extra"), shown as a find notice and a +1 pop. The place is called "Forest" on the map and in its
+list (it was "Woods"), and the item cards say "Iwao's shop in the forest".

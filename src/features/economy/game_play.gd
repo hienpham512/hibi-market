@@ -6480,6 +6480,11 @@ func _gather(p: PlaceBase, index: int) -> void:
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
 	p.float_pop(at, material, "+%d" % int(r.data.count))
 	_fly_from(p, at, material, "storehouse", int(r.data.count))
+	var extra: String = String(r.data.get("extra", ""))
+	if not extra.is_empty():  # (D599: an iron ore or clay with the stones)
+		notify("find", "%s ×1" % Icons.name_of(extra), null, "", extra)
+		p.float_pop(at + Vector3(0.5, 0.4, 0), extra, "+1")
+		_fly_from(p, at, extra, "storehouse", 1)
 
 
 # --- D511 (the owner: "hovering shows the tool for that object; a click shows the tool working on it, then it goes
@@ -12570,7 +12575,7 @@ func _item_story(item: ItemData) -> Array:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
 			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),
 				tr(tool.display_name) if tool != null else String(f.tool)], ""])
-			out.append(["shop", tr("Tools at Iwao's shop in the woods and on the mountain"), ""])
+			out.append(["shop", tr("Tools at Iwao's shop in the forest and on the mountain"), ""])
 			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
 			break
 	if Ships.IMPORTS.has(id):

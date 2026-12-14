@@ -64,6 +64,10 @@ FINDS = [
 ]
 
 
+# D599 (the owner: "picking the stones can also give iron or clay"): one more thing a find may give, with its chance.
+EXTRAS = {"rocks": {"iron_ore": 0.12, "clay": 0.18}}
+
+
 def main():
     out = "data/forest/finds"
     os.makedirs(out, exist_ok=True)
@@ -77,6 +81,8 @@ def main():
                  f'group = &"{group}"', f'tool = &"{tool}"', f'item = &"{item}"', f"amount = Vector2i({a}, {b})",
                  f"tier = {tier}", f"respawn_seconds = {RESPAWN[tier]}", f"weight = {float(SHARE[tier])}",
                  f'model = "{MODELS.get(fid, "")}"']
+        if fid in EXTRAS:  # (D599)
+            lines.append("extras = {" + ", ".join(f'"{k}": {v}' for k, v in EXTRAS[fid].items()) + "}")
         open(os.path.join(out, fid + ".tres"), "w").write("\n".join(lines) + "\n")
     print(len(FINDS), "forest finds")
 

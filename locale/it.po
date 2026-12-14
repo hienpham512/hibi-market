@@ -2271,6 +2271,9 @@ msgstr "Raccoglitore"
 msgid "Forager's basket"
 msgstr "Cesto da raccolta"
 
+msgid "Forest"
+msgstr "Foresta"
+
 msgid "Forest finds"
 msgstr "Scoperte nel bosco"
 
@@ -6120,8 +6123,8 @@ msgstr "Attrezzi"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Gli attrezzi si comprano una volta e restano: quello per pulire toglie alberi, il retino cattura scarabei."
 
-msgid "Tools at Iwao's shop in the woods and on the mountain"
-msgstr "Attrezzi al negozio di Iwao, nel bosco e sulla montagna"
+msgid "Tools at Iwao's shop in the forest and on the mountain"
+msgstr "Attrezzi al negozio di Iwao, nella foresta e sulla montagna"
 
 msgid "Tools last 5% longer a rank."
 msgstr "Gli attrezzi durano il 5% in più per grado."
@@ -6605,9 +6608,6 @@ msgstr "Panca di legno"
 
 msgid "Wooden fence"
 msgstr "Steccato di legno"
-
-msgid "Woods"
-msgstr "Bosco"
 
 msgid "Woodsman"
 msgstr "Uomo dei boschi"

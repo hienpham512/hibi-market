@@ -13,3 +13,4 @@ amount = Vector2i(2, 3)
 tier = 0
 respawn_seconds = 900
 weight = 60.0
+extras = {"iron_ore": 0.2, "clay": 0.12}

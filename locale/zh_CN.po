@@ -2271,6 +2271,9 @@ msgstr "采集者"
 msgid "Forager's basket"
 msgstr "采集篮"
 
+msgid "Forest"
+msgstr "森林"
+
 msgid "Forest finds"
 msgstr "森林收获"
 
@@ -6120,8 +6123,8 @@ msgstr "工具"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "工具买一次永久保留：清理工具清除树木，网捉甲虫。"
 
-msgid "Tools at Iwao's shop in the woods and on the mountain"
-msgstr "工具在树林和山上的岩男的店"
+msgid "Tools at Iwao's shop in the forest and on the mountain"
+msgstr "工具在森林和山上的岩男的店"
 
 msgid "Tools last 5% longer a rank."
 msgstr "每级工具多用5%。"
@@ -6605,9 +6608,6 @@ msgstr "木长椅"
 
 msgid "Wooden fence"
 msgstr "木栅栏"
-
-msgid "Woods"
-msgstr "树林"
 
 msgid "Woodsman"
 msgstr "林中老手"

@@ -2271,6 +2271,9 @@ msgstr "Собиратель"
 msgid "Forager's basket"
 msgstr "Корзинка собирателя"
 
+msgid "Forest"
+msgstr "Лес"
+
 msgid "Forest finds"
 msgstr "Лесные находки"
 
@@ -6120,7 +6123,7 @@ msgstr "Инструменты"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Инструменты покупаются один раз и остаются: инструмент для расчистки убирает деревья, сачок ловит жуков."
 
-msgid "Tools at Iwao's shop in the woods and on the mountain"
+msgid "Tools at Iwao's shop in the forest and on the mountain"
 msgstr "Инструменты в лавке Ивао в лесу и в горах"
 
 msgid "Tools last 5% longer a rank."
@@ -6605,9 +6608,6 @@ msgstr "Деревянная скамья"
 
 msgid "Wooden fence"
 msgstr "Деревянный забор"
-
-msgid "Woods"
-msgstr "Лес"
 
 msgid "Woodsman"
 msgstr "Лесовик"

@@ -2271,6 +2271,9 @@ msgstr "採集名人"
 msgid "Forager's basket"
 msgstr "採集かご"
 
+msgid "Forest"
+msgstr "森"
+
 msgid "Forest finds"
 msgstr "森の見つけもの"
 
@@ -6120,7 +6123,7 @@ msgstr "道具"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "道具は一度買えばずっと使えます。掃除道具は木を、網はカブトムシを。"
 
-msgid "Tools at Iwao's shop in the woods and on the mountain"
+msgid "Tools at Iwao's shop in the forest and on the mountain"
 msgstr "道具は森と山の岩男の店で"
 
 msgid "Tools last 5% longer a rank."
@@ -6605,9 +6608,6 @@ msgstr "木のベンチ"
 
 msgid "Wooden fence"
 msgstr "木の柵"
-
-msgid "Woods"
-msgstr "森"
 
 msgid "Woodsman"
 msgstr "森の達人"
