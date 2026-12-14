@@ -3864,8 +3864,8 @@ msgstr "더 이상 여기서 일하지 않아요."
 msgid "No more room on that"
 msgstr "거기엔 더 놓을 자리가 없어요"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "아직 아무도 고용하지 않았어요: 점원이나 농장 일꾼 중에서 골라요."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "아직 고용한 사람이 없어요: 판매원이나 농장 도우미에서 골라 보세요."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."

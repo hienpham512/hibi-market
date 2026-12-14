@@ -3864,8 +3864,8 @@ msgstr "Non lavora più qui."
 msgid "No more room on that"
 msgstr "Lì non c'è più posto"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "Nessuno ancora assunto: scegli tra Venditori o Aiutanti della fattoria."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "Ancora nessuno assunto qui: scegli tra Venditori o Aiutanti della fattoria."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Nessun ordine ora: la barca ne porterà presto di nuovi."

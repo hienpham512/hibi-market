@@ -6,6 +6,10 @@ to hire (game-flow.md v3 section 4). Balance here; the .tres files are rewritten
 """
 import os
 
+# D585 (the owner: "the night's sellers at their own size; only those too small at it get x2"): drawn at 1x their
+# cast height, except the ones under the chochin's 0.7 m there (teapot 0.45, rice tub 0.5, lantern 0.55): 2x.
+SELLER_SIZE = {"h09_chochin": "1.0", "h02_teapot": "2.0", "h08_ricetub": "2.0", "h05_lantern": "2.0"}
+
 # id, name, role, fixed job, favourite, hire, wage, unlock, description
 STAFF = [
     ("s01_okane", "Okane-san", "SELLER", "", "vegetable", 300, 25, 5, "Loud, warm, gives everyone an extra daikon."),
@@ -76,7 +80,7 @@ favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 start_level = {start_level(role, hire)}
 special = "{SPECIAL.get(sid, "")}"
-shift = "{'night' if sid.startswith('h') else 'day'}"{chr(10) + 'size = 1.0' if sid == 'h09_chochin' else ''}
+shift = "{'night' if sid.startswith('h') else 'day'}"{(chr(10) + 'size = %s' % SELLER_SIZE[sid]) if sid in SELLER_SIZE else ''}
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

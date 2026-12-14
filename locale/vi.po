@@ -3864,8 +3864,8 @@ msgstr "Không còn làm việc ở đây."
 msgid "No more room on that"
 msgstr "Chỗ đó hết chỗ rồi"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "Chưa thuê ai: hãy chọn trong Người bán hoặc Người giúp nông trại."
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "Chưa thuê ai ở đây: chọn trong Người bán hoặc Người giúp trang trại."
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."

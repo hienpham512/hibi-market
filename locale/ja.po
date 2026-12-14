@@ -3864,8 +3864,8 @@ msgstr "もうここでは働いていません。"
 msgid "No more room on that"
 msgstr "そこにはもう置けません"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "まだ誰も雇っていません：売り子か農場手伝いから選びましょう。"
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "ここにはまだ誰もいません：「売り子」か「畑の手伝い」から選んでください。"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"

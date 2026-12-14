@@ -8225,20 +8225,44 @@ func _hired_of(role: int) -> Array:
 
 ## D470: everyone hired, by kind (sellers, farm helpers, tsukumo), each with their job, wage, Details and Let go.
 func _staff_hired(w: CatalogWindow) -> void:
-	var any: bool = false
-	for role: int in 2:  # (D530: sellers and farm helpers, each by day and by night)
-		for night: bool in [false, true]:
-			var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
-				return (game.staff_type(String(k)).shift == "night") == night)
-			if hired.is_empty():
-				continue
-			any = true
-			w.row(_plain("%s  ·  %s  ·  %d" % [tr(String(STAFF_TABS[role][1])), tr("By night") if night else tr("By day"), hired.size()], 12, Color("ffd59a")))
-			for who: Variant in hired:
-				w.row(_staff_row(String(who)))
-	if not any:
-		w.note(tr("No one is hired yet: choose someone in Sellers or Farm helpers."))
+	# D584 (the owner: "in Hired, tabs on top for farm and market, each with day, night and all"): the farm's helpers
+	# or the market's sellers, then everyone, by day or by night
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override(&"separation", 18)
+	bar.add_child(_seg([["farm", tr("Farm")], ["shop", tr("Market")]], _hired_side, func(i: int) -> void: _hired_side = i))
+	bar.add_child(_seg([["goals", tr("All")], ["day", tr("By day")], ["moon", tr("By night")]], _hired_shift,
+		func(i: int) -> void: _hired_shift = i))
+	w.header(bar)
+	var role: int = StaffData.Role.HELPER if _hired_side == 0 else StaffData.Role.SELLER
+	var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
+		var night: bool = game.staff_type(String(k)).shift == "night"
+		return _hired_shift == 0 or night == (_hired_shift == 2))
+	for who: Variant in hired:
+		w.row(_staff_row(String(who)))
+	if hired.is_empty():
+		w.note(tr("No one hired here yet: choose someone in Sellers or Farm helpers."))
 	w.note(tr("Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."))
+
+
+var _hired_side: int = 0  # (D584: 0 the farm's helpers, 1 the market's sellers)
+var _hired_shift: int = 0  # (D584: 0 all, 1 by day, 2 by night)
+
+
+## D584: a row of buttons, the chosen one lit; `chose(i)` then the window refreshed.
+func _seg(items: Array, chosen: int, chose: Callable) -> HBoxContainer:
+	var seg := HBoxContainer.new()
+	seg.add_theme_constant_override(&"separation", 6)
+	for i: int in items.size():
+		var label: String = String(items[i][1])
+		var b: Button = UiStyle.button(label, 11) if i == chosen else UiStyle.night_button(label, 11)
+		b.icon = Icons.best(String(items[i][0]))
+		b.add_theme_constant_override(&"icon_max_width", 18)
+		var k: int = i
+		b.pressed.connect(func() -> void:
+			chose.call(k)
+			_refresh_window())
+		seg.add_child(b)
+	return seg
 
 
 func _staff_row(who: String) -> Control:

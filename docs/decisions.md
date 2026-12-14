@@ -7126,3 +7126,12 @@ the game's state: GameState.top_level_of); (3) "when a level unlocks hiring a se
 one; the special unlock first, the items after": the level-up card shows the staff first with "Hire one now" (opens the
 staff window, the sellers' tab for a seller), then the items; (4) "the bamboo grove can also give bamboo": TreeData
 also/also_count; the grove gives 4 shoots and 2 bamboo each picking (rules, pops, info). Probe tools/smoke/d583_probe.gd.
+
+## D584 — Hired staff: Farm / Market tabs, All / By day / By night (14 Dec 2026)
+The owner: "in the staff window's Hired section, tabs on top for farm and market, each with day, night and all". Hired
+shows the farm's helpers or the market's sellers (the Farm / Market buttons), filtered All, By day or By night.
+
+## D585 — The night's sellers at their own size; the small ones 2x (14 Dec 2026)
+The owner: "reduce every night seller to its original size; only the ones too small get x2". The night's 2.5x is no
+longer theirs: Chōchin 1x (0.7 m); Kyūsu (0.45 m), the rice tub (0.5 m) and the lantern (0.55 m) would stand smaller
+than it, so 2x (StaffData.size, tools/data/staff_data.py). The night's farm helpers keep 2.5x.

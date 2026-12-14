@@ -3864,8 +3864,8 @@ msgstr "已不在这里工作了。"
 msgid "No more room on that"
 msgstr "那里已经放不下了"
 
-msgid "No one is hired yet: choose someone in Sellers or Farm helpers."
-msgstr "还没雇人：从店员或农场帮手中选一位吧。"
+msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
+msgstr "这里还没有雇人：在“售货员”或“农场帮手”中挑选。"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
