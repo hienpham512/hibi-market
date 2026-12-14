@@ -8,6 +8,7 @@ before release (docs/decisions.md D231).
 Writes assets/audio/voice/<set>/<line>.ogg (needs macOS `say` and ffmpeg).
 """
 import os
+import re
 import subprocess
 import tempfile
 
@@ -48,7 +49,9 @@ SETS = {
     # sing-song intonation ([[pbas]] [[pmod]]: clearer than shifting the recording), the children a touch smaller
     # D551 (the owner: "the voice sounds weird: like a real human voice; keep only the young girl and the young boy"):
     # the voices as they are, no pitch commands, no stretching (that sounded robotic); the long endings in the text
-    "young_girl": ["Flo (Japanese (Japan))", 1.0, False, "", "natural"],
+    # D556 (the owner: "a young girl about 18, a high tone, talking like hellooooo, thank youuuuu"): the voice's own
+    # pitch raised (no sing-song), every line ending in a held vowel the voice reads itself (ーーー)
+    "young_girl": ["Flo (Japanese (Japan))", 1.0, False, "[[pbas 57]]", "natural", "held"],  # (D556: "clarity": a touch lower, slower)
     "young_boy": ["Reed (Japanese (Japan))", 1.0, False, "", "natural"],
     "little_girl": ["Flo (Japanese (Japan))", 1.05, False, "[[pbas 64]][[pmod 90]]"],
     "little_boy": ["Reed (Japanese (Japan))", 1.06, False, "[[pbas 60]][[pmod 85]]"],
@@ -94,7 +97,10 @@ def main():
         os.makedirs(os.path.join(OUT, name), exist_ok=True)
         for line, text in LINES.items():
             raw = os.path.join(tmp, f"{name}_{line}.aiff")
-            subprocess.run(["say", "-v", voice, "-r", "195" if natural else "240", "-o", raw, embed + text], check=True)
+            said = text
+            if len(spec) > 5 and spec[5] == "held":  # (D556: the last vowel held: こんにちはーーー！)
+                said = re.sub(r"ー*[！!]$", "ーーー！", text)
+            subprocess.run(["say", "-v", voice, "-r", "160" if natural else "240", "-o", raw, embed + said], check=True)
             if drawn:
                 raw = draw_out(raw, tmp)  # (D544 clear; D545, D546 the owner: "faster")
             filters = [f"asetrate=22050*{pitch}", "aresample=32000", f"atempo={1 / pitch:.3f}"] if pitch != 1.0 else ["aresample=32000"]

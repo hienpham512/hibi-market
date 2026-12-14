@@ -6910,3 +6910,9 @@ follow. The other night helpers stay 2.5x.
 The owner (a screenshot of a home's resident cards: "fix this UI"): the hearts were ten tiny ♡ characters far under the
 name. GamePlay._hearts_on_card: a heart picture with "4/10" right under the name (its empty second line removed), the
 wish or likes under it, up to two lines. Probe windows_shot --only=home.
+
+## D556 — The settings fit the screen; the young girl's voice higher, held, clear and slower (14 Dec 2026)
+The owner's screenshot: the settings ran off the screen (D537's developer rows). TitleOverlay: the panel centred
+(offset_bottom), the settings in a scroll list never taller than the screen less SETTINGS_SPARE. "A young girl about
+18, a high tone, talking like hellooooo, thank youuuuu"; "clarity"; "slower": the young girl's voice its own pitch a
+little raised ([[pbas 57]]), every line's last vowel held by the voice itself (ーーー), at rate 160, no other effects.

@@ -22,6 +22,9 @@ var has_save: bool = false
 var in_game: bool = false
 var _main: VBoxContainer
 var _settings: VBoxContainer
+var _settings_scroll: ScrollContainer
+## D556: the room the panel leaves for the settings list (its title, padding and margins round the screen).
+const SETTINGS_SPARE: float = 250.0
 
 
 func _ready() -> void:
@@ -39,6 +42,7 @@ func _ready() -> void:
 	panel.offset_left = -170
 	panel.offset_right = 170
 	panel.offset_top = -170
+	panel.offset_bottom = 170  # (D556: centred: it grows from the middle both ways)
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(panel)
 	var col := VBoxContainer.new()
@@ -58,8 +62,13 @@ func _ready() -> void:
 	col.add_child(_main)
 	_settings = VBoxContainer.new()
 	_settings.add_theme_constant_override(&"separation", 6)
+	_settings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_settings.visible = false
-	col.add_child(_settings)
+	# (D556, the owner's screenshot: the settings ran off the screen: they scroll inside the screen's height)
+	_settings_scroll = ScrollContainer.new()
+	_settings_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_settings_scroll.add_child(_settings)
+	col.add_child(_settings_scroll)
 	_build_main()
 	_build_settings()
 
@@ -218,3 +227,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			_main.visible = true
 		else:
 			queue_free()
+
+
+## D556: the settings list as tall as its rows, never taller than the screen allows (it scrolls past that).
+func _process(_delta: float) -> void:
+	if _settings_scroll == null:
+		return
+	var want: float = 0.0
+	if _settings.visible:
+		want = minf(_settings.get_combined_minimum_size().y, get_viewport().get_visible_rect().size.y - SETTINGS_SPARE)
+	if not is_equal_approx(_settings_scroll.custom_minimum_size.y, want):
+		_settings_scroll.custom_minimum_size.y = want
