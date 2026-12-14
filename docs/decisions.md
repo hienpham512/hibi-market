@@ -7331,3 +7331,8 @@ once every plot of the field and every paddy was bought, so for most of the game
 sent the player there). Now it shows the field's next plot and the next paddy (price, level, how many bought) and a
 meadow while any is left, each opening the Land for sale window at its tab (BuildShop: an entry with "open"); then the
 plots and paddies to place anywhere, as before.
+
+## D612 — The book's ribbons fit however many chapters there are (14 Dec 2026)
+The owner (twelve ribbons running past the book's bottom): "find a solution when there are many chapters". The
+ribbons share the book's height: up to 9 they keep their size; past that they grow shorter and closer (18–34 px tall,
+3 px apart, a smaller number), so a book of any length keeps them all on its edge.

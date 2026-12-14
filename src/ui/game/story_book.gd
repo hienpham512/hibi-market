@@ -146,13 +146,20 @@ func _fill() -> void:
 	_next.visible = _spread < chapters.size()
 	for c: Node in _ribbons.get_children():
 		c.queue_free()
-	for i: int in chapters.size() + 1:
+	# (D612, the owner: twelve chapters' ribbons ran off the book: "find a solution when there are many chapters"): the
+	# ribbons share the book's height, smaller (and closer) as chapters are added, never past the bottom
+	var count: int = chapters.size() + 1
+	var room: float = PAGE.y - 40.0
+	var gap: int = 6 if count <= 9 else 3
+	var tall: float = clampf((room - gap * (count - 1)) / count, 18.0, 34.0)
+	_ribbons.add_theme_constant_override(&"separation", gap)
+	for i: int in count:
 		var r := Button.new()
 		r.text = "◆" if i == 0 else str(i)
-		r.custom_minimum_size = Vector2(30, 34)
+		r.custom_minimum_size = Vector2(30, tall)
 		r.focus_mode = Control.FOCUS_NONE
 		r.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
-		r.add_theme_font_size_override(&"font_size", 12)
+		r.add_theme_font_size_override(&"font_size", 12 if tall >= 28.0 else 10)
 		var chosen: bool = i == _spread
 		var opened: bool = i == 0 or bool((chapters[i - 1] as Array)[3])
 		for state: StringName in [&"normal", &"hover", &"pressed", &"focus"]:
@@ -164,6 +171,8 @@ func _fill() -> void:
 			box.corner_radius_bottom_right = 8
 			box.content_margin_left = 6
 			box.content_margin_right = 4
+			box.content_margin_top = 0  # (D612: as short as the room needs)
+			box.content_margin_bottom = 0
 			box.draw_center = state != &"focus"
 			r.add_theme_stylebox_override(state, box)
 		r.add_theme_color_override(&"font_color", Color("fbeed4") if opened else Color(1, 1, 1, 0.5))
