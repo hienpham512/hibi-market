@@ -48,6 +48,9 @@ msgstr "ушли: %d"
 msgid "%d lying about"
 msgstr "%d лежат где-то"
 
+msgid "%d meadows left"
+msgstr "Осталось лугов: %d"
+
 msgid "%d min"
 msgstr "%d мин"
 
@@ -56,6 +59,9 @@ msgstr "Ещё %d опыта до уровня %d."
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Ещё %d опыта до уровня %d: собирайте урожай, делайте товары, обслуживайте покупателей и выполняйте заказы."
+
+msgid "%d of %d bought"
+msgstr "Куплено %d из %d"
 
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
@@ -3770,6 +3776,9 @@ msgstr "Больше ульев"
 
 msgid "More land"
 msgstr "Ещё земля"
+
+msgid "More land: a meadow for the farm"
+msgstr "Больше земли: луг для фермы"
 
 msgid "More tools"
 msgstr "Ещё инструменты"

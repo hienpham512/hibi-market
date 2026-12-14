@@ -48,6 +48,9 @@ msgstr "%d se fueron"
 msgid "%d lying about"
 msgstr "%d por ahí"
 
+msgid "%d meadows left"
+msgstr "Quedan %d prados"
+
 msgid "%d min"
 msgstr "%d min"
 
@@ -56,6 +59,9 @@ msgstr "Faltan %d de experiencia para el nivel %d."
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Faltan %d de experiencia para el nivel %d: cosecha, haz productos, atiende clientes y cumple pedidos."
+
+msgid "%d of %d bought"
+msgstr "%d de %d comprados"
 
 msgid "%d of %d pasted"
 msgstr "%d de %d pegados"
@@ -3770,6 +3776,9 @@ msgstr "Más colmenas"
 
 msgid "More land"
 msgstr "Más terreno"
+
+msgid "More land: a meadow for the farm"
+msgstr "Más tierra: un prado para la granja"
 
 msgid "More tools"
 msgstr "Más herramientas"

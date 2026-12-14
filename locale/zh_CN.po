@@ -48,6 +48,9 @@ msgstr "%d人离开"
 msgid "%d lying about"
 msgstr "还有%d件散落各处"
 
+msgid "%d meadows left"
+msgstr "还剩%d片草地"
+
 msgid "%d min"
 msgstr "%d分钟"
 
@@ -56,6 +59,9 @@ msgstr "还差 %d 经验升到 %d 级。"
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客、完成订单都能获得。"
+
+msgid "%d of %d bought"
+msgstr "已买%d/%d"
 
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
@@ -3770,6 +3776,9 @@ msgstr "增加蜂箱"
 
 msgid "More land"
 msgstr "更多土地"
+
+msgid "More land: a meadow for the farm"
+msgstr "更多土地：给农场的一片草地"
 
 msgid "More tools"
 msgstr "更多工具"

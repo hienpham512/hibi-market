@@ -48,6 +48,9 @@ msgstr "%d人帰った"
 msgid "%d lying about"
 msgstr "%d個が落ちています"
 
+msgid "%d meadows left"
+msgstr "残りの草地 %d"
+
 msgid "%d min"
 msgstr "%d分"
 
@@ -56,6 +59,9 @@ msgstr "あと経験値%dでレベル%dになります。"
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客、注文で貯まります。"
+
+msgid "%d of %d bought"
+msgstr "%d／%d 購入済み"
 
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
@@ -3770,6 +3776,9 @@ msgstr "巣箱を増やす"
 
 msgid "More land"
 msgstr "ほかの土地"
+
+msgid "More land: a meadow for the farm"
+msgstr "土地を広げる：農場の草地"
 
 msgid "More tools"
 msgstr "その他の道具"

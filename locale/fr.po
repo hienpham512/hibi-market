@@ -48,6 +48,9 @@ msgstr "%d partis"
 msgid "%d lying about"
 msgstr "%d qui traînent"
 
+msgid "%d meadows left"
+msgstr "%d prés restants"
+
 msgid "%d min"
 msgstr "%d min"
 
@@ -56,6 +59,9 @@ msgstr "Encore %d d'expérience pour le niveau %d."
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Encore %d d'expérience pour le niveau %d : récoltez, fabriquez, servez les clients et remplissez les commandes."
+
+msgid "%d of %d bought"
+msgstr "%d sur %d achetés"
 
 msgid "%d of %d pasted"
 msgstr "%d sur %d collés"
@@ -3770,6 +3776,9 @@ msgstr "Plus de ruches"
 
 msgid "More land"
 msgstr "Plus de terrain"
+
+msgid "More land: a meadow for the farm"
+msgstr "Plus de terre : un pré pour la ferme"
 
 msgid "More tools"
 msgstr "Plus d'outils"

@@ -174,6 +174,28 @@ func shop_sections() -> Array:
 			var kb: int = 2 if int(b.unlock) > game.level else (1 if not String(b.get("blocked", "")).is_empty() else 0)
 			return ka < kb or (ka == kb and int(a.unlock) < int(b.unlock)))
 	var land: Array = []
+	# D611 (the owner, the Land tab empty: "this is so wrong"): it showed plots to place only once every plot of the
+	# field and the paddies was bought; now the field's next plot, the next paddy and the meadows (each opening the land
+	# for sale at its tab), then the plots to place anywhere once those are all yours
+	for paddy: bool in [false, true]:
+		var steps: Array = MarketRules.PADDY_BLOCKS if paddy else MarketRules.LAND_BLOCKS
+		var bought: int = game.paddy_land if paddy else game.farm_land
+		if bought < steps.size():
+			var tab_paddy: bool = paddy
+			land.append({"key": "land:" + ("paddy" if paddy else "field"), "icon": "rice" if paddy else "seed_bag",
+				"name": tr("Next paddy · joins your paddies") if paddy else tr("Next plot · joins your field"),
+				"price": int(steps[bought][0]), "unlock": int(steps[bought][1]), "owned": 0,
+				"what": tr("%d of %d bought") % [bought, steps.size()],
+				"open": func() -> void: play.open_land_sale(tab_paddy)})
+	var areas_left: int = FarmLandRules.AREAS.keys().filter(func(a: Variant) -> bool: return not game.farm_areas.has(String(a))).size()
+	if areas_left > 0:
+		var first_area: Array = FarmLandRules.AREAS[FarmLandRules.AREAS.keys().filter(func(a: Variant) -> bool: return not game.farm_areas.has(String(a)))[0]]
+		land.append({"key": "land:area", "icon": "land", "name": tr("More land: a meadow for the farm"), "price": int(first_area[1]),
+			"unlock": int(first_area[2]), "owned": 0, "what": tr("%d meadows left") % areas_left,
+			"open": func() -> void:
+				play.open_land_sale(false)
+				if is_instance_valid(play._window):
+					play._window.show_tab(2)})
 	for kind: String in ["plot", "paddy"]:  # (D489: no ponds to fish in for sale)
 		if FarmLandRules.can_place_more(game, kind == "paddy"):
 			land.append(plot_entry(kind))

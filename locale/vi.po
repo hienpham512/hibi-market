@@ -48,6 +48,9 @@ msgstr "%d người bỏ đi"
 msgid "%d lying about"
 msgstr "%d món đang rơi đâu đó"
 
+msgid "%d meadows left"
+msgstr "Còn %d đồng cỏ"
+
 msgid "%d min"
 msgstr "%d phút"
 
@@ -56,6 +59,9 @@ msgstr "Còn %d kinh nghiệm nữa để lên cấp %d."
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Còn %d kinh nghiệm nữa lên cấp %d: thu hoạch, làm hàng, phục vụ khách và hoàn thành đơn."
+
+msgid "%d of %d bought"
+msgstr "Đã mua %d/%d"
 
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
@@ -3770,6 +3776,9 @@ msgstr "Thêm tổ ong"
 
 msgid "More land"
 msgstr "Thêm đất"
+
+msgid "More land: a meadow for the farm"
+msgstr "Thêm đất: một đồng cỏ cho trang trại"
 
 msgid "More tools"
 msgstr "Thêm công cụ"

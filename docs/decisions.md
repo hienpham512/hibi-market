@@ -7324,3 +7324,10 @@ what the player built (not the town's own fixed ones); a lantern set down on the
 the market. Market land counts rented and bought plots alike (land_plots); pens, helpers, waters, residents, levels and
 the vegetable stall's level are read from what the game has now. Things done (harvests, sales, fish, trees planted,
 upgrades, orders) count from the moment their chapter's task appears, by the player or by staff alike.
+
+## D611 — The farm's Land tab always has something to buy (14 Dec 2026)
+The owner (Build's Land tab empty): "this is so wrong, fix it". The tab only offered plots to place anywhere, and only
+once every plot of the field and every paddy was bought, so for most of the game it was empty (while the chapter's guide
+sent the player there). Now it shows the field's next plot and the next paddy (price, level, how many bought) and a
+meadow while any is left, each opening the Land for sale window at its tab (BuildShop: an entry with "open"); then the
+plots and paddies to place anywhere, as before.

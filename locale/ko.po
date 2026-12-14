@@ -48,6 +48,9 @@ msgstr "%d명 떠남"
 msgid "%d lying about"
 msgstr "%d개가 떨어져 있어요"
 
+msgid "%d meadows left"
+msgstr "남은 초원 %d"
+
 msgid "%d min"
 msgstr "%d분"
 
@@ -56,6 +59,9 @@ msgstr "경험치 %d을 더 모으면 레벨 %d이 돼요."
 
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기, 손님 응대, 주문으로 모여요."
+
+msgid "%d of %d bought"
+msgstr "%d/%d 구입"
 
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
@@ -3770,6 +3776,9 @@ msgstr "벌통 늘리기"
 
 msgid "More land"
 msgstr "더 많은 땅"
+
+msgid "More land: a meadow for the farm"
+msgstr "더 많은 땅: 농장의 초원"
 
 msgid "More tools"
 msgstr "도구 더 보기"
