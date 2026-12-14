@@ -8,7 +8,6 @@ var rules: MarketRules
 
 
 func _setup() -> void:
-	MarketGrid.free_placement = true
 	game = GameState.new()
 	game.saving = false
 	game.load_data()
