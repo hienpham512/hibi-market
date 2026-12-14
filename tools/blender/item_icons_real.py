@@ -5333,7 +5333,7 @@ SPECIES.update({
     # the river
     "ugui": dict(L=0.3, H=0.075, W=0.036, deep=0.5, stalk=0.22, front=0.55, top=0.56, back=rgb(84, 88, 70), mid=rgb(160, 160, 132),
                  belly=rgb(236, 228, 214), fin=rgb(176, 120, 90), fin_tip=rgb(214, 110, 80), scale=150.0, gill=0.8,
-                 mark=(*rgb(214, 84, 60), 0.45), dorsal=(0.4, 0.58, 0.05), anal=(0.14, 0.3, 0.035)),
+                 dorsal=(0.4, 0.58, 0.05), anal=(0.14, 0.3, 0.035)),
     "oikawa": dict(L=0.28, H=0.08, W=0.032, deep=0.5, stalk=0.2, front=0.5, top=0.55, back=rgb(70, 96, 110), mid=rgb(150, 176, 188),
                    belly=rgb(240, 236, 228), fin=rgb(214, 140, 110), fin_tip=rgb(230, 120, 96), scale=160.0, gill=0.8,
                    spots=rgb(120, 170, 190), dorsal=(0.38, 0.56, 0.05), anal=(0.08, 0.32, 0.06)),
@@ -5395,7 +5395,7 @@ SPECIES.update({
     # the sea
     "aji": dict(L=0.3, H=0.085, W=0.038, deep=0.5, stalk=0.16, front=0.5, top=0.56, back=rgb(90, 110, 106), mid=rgb(186, 196, 190),
                 belly=rgb(240, 238, 230), fin=rgb(190, 180, 120), fin_tip=rgb(220, 210, 140), scale=200.0, gill=0.8, lat=0.0,
-                mark=(*rgb(40, 44, 44), 0.78), dorsal=(0.3, 0.64, 0.05), anal=(0.1, 0.36, 0.035)),
+                dorsal=(0.3, 0.64, 0.05), anal=(0.1, 0.36, 0.035)),
     "iwashi": dict(L=0.24, H=0.055, W=0.03, deep=0.52, stalk=0.2, front=0.5, top=0.55, back=rgb(46, 76, 110), mid=rgb(170, 190, 204),
                    belly=rgb(244, 244, 242), fin=rgb(170, 180, 186), fin_tip=rgb(210, 216, 220), scale=220.0, gill=0.8,
                    mark=(*rgb(30, 40, 60), 0.6), dorsal=(0.42, 0.56, 0.035), anal=(0.12, 0.28, 0.025)),
@@ -5812,6 +5812,154 @@ ALL.update({"sawagani": sawagani, "tenagaebi": tenagaebi, "kurumaebi": kurumaebi
             "broken_kasa": broken_kasa, "koban": koban, "old_geta": old_geta, "lost_kanzashi": lost_kanzashi,
             "broken_lantern": broken_lantern, "pearl": pearl, "kelp_tangle": kelp_tangle, "ukidama": ukidama,
             "old_anchor": old_anchor, "treasure_box": treasure_box})
+# --- D677 (the owner: "the catches' art isn't realistic like the crops, trees and our fish: make them look real") ---
+
+def _limb(name, pts, r0, r1, c, dark):
+    """A jointed limb: tapering segments through the points, each joint a darker knuckle."""
+    n = len(pts) - 1
+    for i in range(n):
+        ra = r0 + (r1 - r0) * i / n
+        rb = r0 + (r1 - r0) * (i + 1) / n
+        cp.stem(f"{name}{i}", tuple(pts[i]), tuple(pts[i + 1]), ra, rb, c, verts=10, curve=False)
+        o = cp.PARTS[-1][0]
+        o["vgrad"] = [*dark, *c, min(pts[i].z, pts[i + 1].z) - ra, max(pts[i].z, pts[i + 1].z) + ra]
+        pat(o, "speckle", f=320.0, dark=tuple(Vector(dark) * 0.9), seed=i)
+        if 0 < i:
+            ball(f"{name}Knuckle{i}", ra * 1.05, tuple(pts[i]), dark, segs=12)
+
+
+def sawagani2():
+    """A freshwater crab, sideways on: a broad, slightly squared shell domed in the middle with its grooves and a
+    crenellated front, deep red-orange above fading to cream below; two big pincers, each two fingers (the lower fixed,
+    the upper hinged) with dark tips; four jointed walking legs a side, bent at the knee, tapering to points; stalked
+    eyes."""
+    _plant_start(560)
+    shell, dark, pale = rgb(186, 74, 38), rgb(120, 40, 22), rgb(238, 214, 176)
+    body = ball("Shell", 0.07, (0, 0, 0.055), shell, sc=(1.0, 1.28, 0.5), bump=0.015)
+    body["vgrad"] = [*pale, *shell, 0.03, 0.075]
+    pat(body, "speckle", f=220.0, dark=dark)
+    for side in (-1, 1):  # (the H-shaped grooves and the notched front edge)
+        rod(f"Groove{side}", (0.0, side * 0.03, 0.082), (0.035, side * 0.06, 0.075), 0.0018, dark, curve=True)
+        for k_ in range(3):
+            ball(f"Notch{side}{k_}", 0.008, (0.06 - k_ * 0.012, side * (0.055 + k_ * 0.012), 0.06), shell, sc=(1.0, 1.0, 0.6))
+    for side in (-1, 1):
+        for i in range(4):  # (walking legs: hip, raised knee, tip on the ground)
+            x = 0.03 - i * 0.025
+            hip = Vector((x, side * 0.075, 0.05))
+            knee = Vector((x - 0.01 * i, side * 0.13, 0.085))
+            ankle = Vector((x - 0.02 * i, side * 0.17, 0.04))
+            tip = Vector((x - 0.025 * i, side * 0.185, 0.004))
+            _limb(f"Leg{side}{i}", [hip, knee, ankle, tip], 0.009, 0.003, shell, dark)
+        arm0 = Vector((0.06, side * 0.05, 0.05))
+        arm1 = Vector((0.1, side * 0.085, 0.07))
+        _limb(f"Arm{side}", [arm0, arm1], 0.011, 0.012, shell, dark)
+        palm = ball(f"Palm{side}", 0.026, (0.13, side * 0.095, 0.075), shell, sc=(1.4, 0.75, 0.9), bump=0.01)
+        palm["vgrad"] = [*pale, *shell, 0.05, 0.1]
+        pat(palm, "speckle", f=260.0, dark=dark)
+        base = Vector((0.16, side * 0.095, 0.072))
+        cp.stem(f"FixedFinger{side}", tuple(base), tuple(base + Vector((0.045, side * 0.004, -0.012))), 0.009, 0.002, shell, verts=10)
+        cp.stem(f"MovingFinger{side}", tuple(base + Vector((0, 0, 0.012))), tuple(base + Vector((0.04, side * 0.006, 0.016))), 0.008, 0.002,
+                shell, verts=10)
+        ball(f"Tip{side}", 0.004, tuple(base + Vector((0.045, side * 0.004, -0.012))), rgb(40, 24, 18))
+        rod(f"EyeStalk{side}", (0.065, side * 0.022, 0.075), (0.075, side * 0.026, 0.1), 0.004, shell)
+        ball(f"Eye{side}", 0.008, (0.077, side * 0.026, 0.104), rgb(18, 14, 12))
+    _plant_finish("sawagani")
+
+
+def _scute_shell(size, shell_c, seams, soft=False):
+    """A carapace: a dome, its scutes laid on it as low six-sided plates in rings (the centre row, the side rows, the
+    marginal ring), each with its growth rings and darker seams; a soft-shell's smooth leathery dome instead."""
+    dome = ball("Carapace", size, (0, 0, size * 0.36), shell_c, sc=(1.25, 1.0, 0.48), bump=0.0 if soft else 0.008)
+    dome["vgrad"] = [*seams, *shell_c, 0.0, size * 0.85]
+    pat(dome, "mottle" if soft else "speckle", f=70.0, amp=0.15, dark=tuple(Vector(shell_c) * 0.7))
+    if soft:
+        return
+    rings = [(0.0, 1, 0.0), (0.42, 6, 0.0), (0.82, 12, 0.26)]
+    for rr, n, off in rings:
+        for k_ in range(n):
+            a = k_ * math.tau / n + off
+            x, y = math.cos(a) * size * rr * 1.2, math.sin(a) * size * rr
+            # (height on the dome at that point)
+            z = size * 0.36 + size * 0.48 * math.sqrt(max(0.0, 1.0 - (x / (size * 1.25)) ** 2 - (y / size) ** 2))
+            # (each plate lies on the dome: tilted to its slope only, never spun after: D677)
+            nx = x / (size * 1.25)
+            ny = y / size
+            plate = cyl(f"Scute{rr}_{k_}", size * (0.26 if rr < 0.8 else 0.17), size * 0.025, (x, y, z - size * 0.01), shell_c, verts=6,
+                        rot=(-math.asin(max(-0.95, min(0.95, ny))) * 0.85, math.asin(max(-0.95, min(0.95, nx))) * 0.85, 0.0))
+            plate["vgrad"] = [*seams, *tuple(Vector(shell_c) * 1.12), z - size * 0.03, z + size * 0.03]
+            pat(plate, "speckle", f=160.0, dark=seams, seed=k_)
+
+
+def _turtle2(name, shell_c, skin_c, size, seed, flippers=False, soft=False):
+    _plant_start(seed)
+    seams = tuple(Vector(shell_c) * 0.55)
+    _scute_shell(size, shell_c, seams, soft)
+    skin_dark = tuple(Vector(skin_c) * 0.7)
+    neck = [Vector((size * 0.95, 0, size * 0.32)), Vector((size * 1.25, 0, size * 0.4))]
+    _limb("Neck", neck, size * 0.15, size * 0.13, skin_c, skin_dark)
+    head = ball("HeadSkin", size * 0.17, (size * 1.38, 0, size * 0.43), skin_c, sc=(1.5, 1.0, 0.85), bump=0.005)
+    pat(head, "speckle", f=300.0, dark=skin_dark)
+    if soft:  # (the soft-shell's snorkel snout)
+        cp.stem("Snout", (size * 1.6, 0, size * 0.44), (size * 1.75, 0, size * 0.45), size * 0.05, size * 0.025, skin_c, verts=10)
+    for side in (-1, 1):
+        ball(f"Eye{side}", size * 0.035, (size * 1.5, side * size * 0.1, size * 0.5), rgb(14, 12, 10))
+        ball(f"Glint{side}", size * 0.01, (size * 1.52, side * size * 0.11, size * 0.52), rgb(250, 250, 250))
+        for front in (1, -1):
+            hip = Vector((front * size * 0.6, side * size * 0.75, size * 0.25))
+            if flippers:
+                fl = ball(f"Flipper{side}{front}", size * 0.32, tuple(hip + Vector((front * size * 0.15, side * size * 0.3, -size * 0.12))),
+                          skin_c, sc=(1.9 if front > 0 else 1.1, 0.55, 0.14))
+                fl.rotation_euler = (0, 0, side * front * 0.5)
+                pat(fl, "speckle", f=180.0, dark=skin_dark)
+            else:
+                _limb(f"Leg{side}{front}", [hip, hip + Vector((front * size * 0.12, side * size * 0.22, -size * 0.12)),
+                                             hip + Vector((front * size * 0.2, side * size * 0.3, -size * 0.24))], size * 0.11, size * 0.08,
+                      skin_c, skin_dark)
+                for c_ in range(3):
+                    ball(f"Claw{side}{front}{c_}", size * 0.02,
+                         tuple(hip + Vector((front * size * (0.24 + c_ * 0.03), side * size * (0.3 + c_ * 0.02), -size * 0.25))), rgb(60, 50, 36))
+    cp.stem("Tail", (-size * 1.05, 0, size * 0.25), (-size * 1.3, 0, size * 0.18), size * 0.07, size * 0.02, skin_c, verts=10)
+    _plant_finish(name)
+
+
+def suppon2():
+    _turtle2("suppon", rgb(118, 116, 80), rgb(136, 132, 98), 0.09, 564, soft=True)
+
+
+def ishigame2():
+    _turtle2("ishigame", rgb(124, 98, 58), rgb(110, 104, 72), 0.085, 565)
+
+
+def umigame2():
+    _turtle2("umigame", rgb(112, 84, 50), rgb(128, 136, 104), 0.11, 566, flippers=True)
+
+
+def koban2():
+    """A gold koban: a tall oval of soft hammered gold with a raised rim, fine hammered grooves across its face (goza-me),
+    two stamped seals and a little wear; warm gold graded light to deep."""
+    _plant_start(583)
+    gold, deep = rgb(226, 182, 76), rgb(150, 104, 36)
+    coin = cyl("Coin", 0.1, 0.012, (0, 0, 0.008), gold, verts=48)
+    coin.scale = (1.35, 0.8, 1.0)
+    coin["vgrad"] = [*deep, *gold, 0.0, 0.016]
+    pat(coin, "metal")
+    rim = cyl("Rim", 0.102, 0.004, (0, 0, 0.016), deep, verts=48)
+    rim.scale = (1.35, 0.8, 1.0)
+    face = cyl("Face", 0.093, 0.004, (0, 0, 0.017), gold, verts=48)
+    face.scale = (1.35, 0.8, 1.0)
+    pat(face, "metal")
+    for i in range(15):  # (the hammered grooves)
+        x = -0.11 + i * 0.0157
+        hgt = 0.075 * math.sqrt(max(0.0, 1.0 - (x / 0.125) ** 2))
+        box(f"Groove{i}", (0.0022, hgt * 2, 0.0015), (x, 0, 0.0195), deep, bevel=0.0006)
+    for sx in (-1, 1):  # (two round seals stamped top and bottom)
+        seal = cyl(f"Seal{sx}", 0.016, 0.003, (0, sx * 0.045, 0.021), tuple(Vector(gold) * 1.08), verts=24)
+        pat(seal, "metal")
+        ball(f"SealMark{sx}", 0.007, (0, sx * 0.045, 0.023), deep, sc=(1.0, 1.0, 0.3))
+    _plant_finish("koban")
+
+
+ALL.update({"sawagani": sawagani2, "suppon": suppon2, "ishigame": ishigame2, "umigame": umigame2, "koban": koban2})
 NEW_CATCHES = _NEW_FISH + ["sawagani", "tenagaebi", "kurumaebi", "kaeru", "suppon", "ishigame", "umigame", "sanshouo", "tanishi",
                            "sazae", "ikechogai", "awabi", "marimo", "ika", "uni", "zori", "driftwood", "broken_kasa", "koban",
                            "old_geta", "lost_kanzashi", "broken_lantern", "pearl", "kelp_tangle", "ukidama", "old_anchor",

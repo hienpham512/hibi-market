@@ -7798,3 +7798,12 @@ to the new width when the language changes). At night a warm halo behind it and 
 place but homes (stalls, stores, restaurants, attractions), every built farm building (factories, pens; not a
 construction site), and the services (pharmacy, guard post, land office, the temple, the Inari shrine). Seen in captures
 (docs/screenshots/banners); all 445 tests pass.
+
+## D677 — The weakest catches redrawn more realistically (14 Dec 2026)
+The owner: "the catches' art isn't realistic like the crops, trees and our fish: redraw them, make them look real". The
+new fish already matched the old ones (fish2); two marks read as blocks and are gone (dace, horse mackerel). Redone
+part by part: the crab (a broad domed shell with its grooves and notched front, two-fingered pincers with dark tips,
+jointed tapering legs, stalked eyes, red above to cream below); the three turtles (a carapace of scutes laid on the dome
+in rings with darker seams, a scaly head, jointed legs with claws or flippers, the soft-shell's smooth leathery dome and
+snorkel snout); the koban (a hammered gold oval with a raised rim, fine grooves and two stamped seals). The prawns,
+squid, frog, eel and glass float were redone in D674.
