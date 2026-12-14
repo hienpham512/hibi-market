@@ -45,9 +45,6 @@ msgstr "%d時間戻す"
 msgid "%d hours on"
 msgstr "%d時間進める"
 
-msgid "%d kokorozuke each"
-msgstr "1つ心付け%d"
-
 msgid "%d left"
 msgstr "%d人帰った"
 

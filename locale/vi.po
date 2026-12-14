@@ -45,9 +45,6 @@ msgstr "lùi %d giờ"
 msgid "%d hours on"
 msgstr "tiến %d giờ"
 
-msgid "%d kokorozuke each"
-msgstr "%d kokorozuke mỗi cái"
-
 msgid "%d left"
 msgstr "%d người bỏ đi"
 
@@ -55,7 +52,7 @@ msgid "%d lying about"
 msgstr "%d món đang rơi đâu đó"
 
 msgid "%d meadows left"
-msgstr "Còn %d đồng cỏ"
+msgstr "Còn %d bãi cỏ"
 
 msgid "%d min"
 msgstr "%d phút"

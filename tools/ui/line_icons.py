@@ -406,6 +406,67 @@ def catalogue_ids():
     return ids
 
 
+# D675: the new catches (D662): fish by their own outline, creatures and junk by a few strokes each
+def _long_fish():
+    return [P("M6,34 Q20,26 46,30 Q54,32 56,34 Q54,36 46,38 Q20,42 6,34 Z"), C(50, 33, 1.5)]
+
+
+def _flat_fish():
+    return [E(30, 32, 20, 14), G((10, 32), (2, 24), (2, 40)), C(40, 28, 2)]
+
+
+def _crab():
+    return [E(32, 36, 14, 9), L((18, 34), (10, 28)), L((46, 34), (54, 28)), C(10, 24, 4), C(54, 24, 4), L((22, 44), (16, 52)),
+            L((42, 44), (48, 52)), L((28, 46), (26, 54)), L((36, 46), (38, 54))]
+
+
+def _prawn():
+    return [P("M14,24 Q34,16 46,30 Q52,40 42,48"), P("M18,30 Q34,24 42,34"), L((42, 48), (36, 54), (48, 54), (42, 48)),
+            L((14, 24), (6, 14)), L((14, 24), (4, 22))]
+
+
+def _turtle():
+    return [E(32, 34, 18, 12), L((20, 30), (44, 30)), L((26, 24), (26, 44)), L((38, 24), (38, 44)), C(54, 34, 4), C(16, 46, 3),
+            C(48, 46, 3), C(16, 22, 3), C(48, 22, 3)]
+
+
+def _shell_spiral():
+    return [P("M16,48 Q12,28 32,16 Q50,24 46,40 Q38,50 28,44 Q22,36 32,32"), L((16, 48), (50, 48))]
+
+
+def _bivalve():
+    return [P("M10,38 Q12,18 32,16 Q52,18 54,38 Z"), L((20, 36), (24, 22)), L((32, 36), (32, 18)), L((44, 36), (40, 22))]
+
+
+ICONS.update({k: [*fish()] for k in ["ugui", "oikawa", "yamame", "kawamutsu", "iwana", "golden_ayu", "funa", "wakasagi", "moroko",
+                                      "hasu", "biwa_goby", "nishikigoi", "biwamasu", "white_koi", "aji", "iwashi", "saba", "kasago",
+                                      "fugu", "buri", "katsuo", "maguro"]})
+ICONS.update({k: _long_fish() for k in ["dojo", "unagi", "namazu", "lake_namazu"]})
+ICONS.update({k: _flat_fish() for k in ["karei", "hirame"]})
+ICONS.update({"sawagani": _crab(), "tenagaebi": _prawn(), "kurumaebi": _prawn(), "suppon": _turtle(), "ishigame": _turtle(),
+              "umigame": _turtle(), "tanishi": _shell_spiral(), "sazae": _shell_spiral(), "ikechogai": _bivalve(), "awabi": _bivalve(),
+              "pearl": _bivalve() + [C(32, 30, 4)],
+              "kaeru": [E(32, 38, 16, 11), C(24, 24, 5), C(40, 24, 5), L((18, 46), (10, 52)), L((46, 46), (54, 52))],
+              "sanshouo": [P("M6,36 Q20,28 40,32 Q50,34 58,30"), P("M6,36 Q20,42 40,38 Q50,36 58,30"), L((20, 34), (14, 44)),
+                           L((36, 36), (42, 46)), L((22, 32), (16, 22)), L((38, 32), (44, 22))],
+              "marimo": [C(32, 34, 18), C(26, 28, 3), C(38, 36, 3), C(30, 42, 2)],
+              "ika": [P("M8,32 Q22,22 40,26 L40,38 Q22,42 8,32 Z"), L((40, 26), (56, 22)), L((40, 30), (58, 30)), L((40, 34), (58, 36)),
+                      L((40, 38), (56, 44))],
+              "uni": [C(32, 34, 12)] + [L((32 + 13 * math.cos(a_ * math.pi / 6), 34 + 13 * math.sin(a_ * math.pi / 6)),
+                                          (32 + 22 * math.cos(a_ * math.pi / 6), 34 + 22 * math.sin(a_ * math.pi / 6))) for a_ in range(12)],
+              "zori": [E(32, 32, 12, 24), L((32, 20), (24, 30)), L((32, 20), (40, 30))],
+              "driftwood": [P("M6,38 Q30,30 58,34"), P("M6,44 Q30,38 58,40"), L((36, 34), (46, 22))],
+              "broken_kasa": [P("M6,36 Q32,8 58,36"), L((32, 16), (32, 56)), L((32, 16), (14, 34)), L((32, 16), (50, 30))],
+              "koban": [E(32, 32, 24, 15), L((20, 24), (20, 40)), L((28, 20), (28, 44)), L((36, 20), (36, 44)), L((44, 24), (44, 40))],
+              "old_geta": [R(10, 22, 44, 14, 3), R(16, 36, 6, 10, 1), R(42, 36, 6, 10, 1), L((32, 22), (24, 14)), L((32, 22), (40, 14))],
+              "lost_kanzashi": [L((8, 52), (40, 20)), C(46, 16, 6), C(40, 30, 2), C(40, 38, 2)],
+              "broken_lantern": [E(32, 34, 16, 18), R(24, 12, 16, 6, 2), R(24, 50, 16, 6, 2), L((18, 28), (46, 28)), L((16, 40), (48, 40))],
+              "kelp_tangle": [P("M20,56 Q12,36 22,10"), P("M32,56 Q40,34 30,8"), P("M44,56 Q52,38 44,14")],
+              "ukidama": [C(32, 34, 20), L((14, 26), (50, 26)), L((12, 38), (52, 38)), L((32, 14), (32, 54)), L((32, 14), (32, 6))],
+              "old_anchor": [L((32, 8), (32, 54)), C(32, 8, 4), L((20, 18), (44, 18)), P("M12,40 Q16,56 32,54 Q48,56 52,40")],
+              "treasure_box": [R(10, 28, 44, 24, 2), P("M10,28 Q32,10 54,28"), L((32, 28), (32, 52)), R(28, 34, 8, 8, 1)]})
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):

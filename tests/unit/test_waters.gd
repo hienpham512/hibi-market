@@ -45,7 +45,8 @@ func test_fishing() -> void:
 	assert_eq(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).error, &"water_closed", "not before it opens")
 	_ask(&"open_water", {"water": "river"})
 	var r: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river"})
-	assert_true(r.accepted and String(r.data.item) == "ayu" and game.count(&"ayu") >= 1, "ayu from the river")
+	var caught: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData if r.accepted else null
+	assert_true(caught != null and caught.water == &"river" and game.count(caught.id) >= 1, "D662: one of the river's catches")
 	assert_eq(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).error, &"not_ready", "the spot rests")
 	clock.time += int(MarketRules.FISH_SECONDS["river"])
 	assert_true(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).accepted, "then bites again")

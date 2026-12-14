@@ -45,9 +45,6 @@ msgstr "на %d ч назад"
 msgid "%d hours on"
 msgstr "на %d ч вперёд"
 
-msgid "%d kokorozuke each"
-msgstr "по %d кокородзукэ"
-
 msgid "%d left"
 msgstr "ушли: %d"
 

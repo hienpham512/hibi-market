@@ -4368,25 +4368,21 @@ func _empty_trap(r: BackendRequest) -> BackendResult:
 	if trap_left(game, spot) != 0:
 		return _no(&"not_ready")
 	var water := String(game.traps[spot].water)
-	var pool: Array[ItemData] = []
-	for item: ItemData in game.items.values():
-		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
-			pool.append(item)
-	if pool.is_empty():
-		return _no(&"bad_request")
 	if not has_room(TRAP_CATCH):
 		return _no(&"storehouse_full")
-	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
-	var roll: int = hash("trap" + spot + str(game.traps[spot].ready))
-	var catch: ItemData = pool[0] if pool.size() == 1 or posmod(roll, 3) < 2 else pool[pool.size() - 1]
+	# (D662: a trap catches as the helpers do, mostly the common fish: three of one, or a single rarer thing)
+	var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.HELPER, hash("trap" + spot + str(game.traps[spot].ready)))
+	if catch == null:
+		return _no(&"bad_request")
+	var n: int = TRAP_CATCH if CatchRoll.rank(catch) == 0 and catch.catch_kind != &"junk" else 1
 	game.traps.erase(spot)
-	game.add_item(catch.id, TRAP_CATCH)
-	game.record(StringName("catch_" + String(catch.id)), TRAP_CATCH)
+	game.add_item(catch.id, n)
+	game.record(StringName("catch_" + String(catch.id)), n)
 	game.record(&"fish")
-	game.add_xp(catch.xp * TRAP_CATCH)
-	game.tally("harvests", TRAP_CATCH)
+	game.add_xp(catch.xp * n)
+	game.tally("harvests", n)
 	var out := _ok()
-	out.data = {"item": String(catch.id), "count": TRAP_CATCH}
+	out.data = {"item": String(catch.id), "count": n}
 	return out
 
 

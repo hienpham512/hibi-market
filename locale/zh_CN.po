@@ -45,9 +45,6 @@ msgstr "后退%d小时"
 msgid "%d hours on"
 msgstr "前进%d小时"
 
-msgid "%d kokorozuke each"
-msgstr "每个%d心付"
-
 msgid "%d left"
 msgstr "%d人离开"
 

@@ -45,9 +45,6 @@ msgstr "%d Std. zurück"
 msgid "%d hours on"
 msgstr "%d Std. weiter"
 
-msgid "%d kokorozuke each"
-msgstr "je %d Kokorozuke"
-
 msgid "%d left"
 msgstr "%d gegangen"
 

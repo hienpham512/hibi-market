@@ -7777,3 +7777,14 @@ flat, the puffer round, the koi orange and white, the snow-white koi with its re
 creatures and junk part by part (the crab, prawns, frog, turtles, salamander, snails, mussel, abalone, moss ball, squid,
 urchin; the sandal, driftwood, broken umbrella, koban, clog, hairpin, sunken lantern, pearl in its shell, kelp, glass float,
 anchor, treasure chest). NEW_CATCHES lists them for one render run.
+
+## D676 — The tests brought up to today's game; the trap's catch; fonts and line icons for the catches (14 Dec 2026)
+The full run after the evening's work (the owner stopped playing): 434 passed, 11 failed; now all 445 pass.
+- Real fixes: a fish trap gave a water's cheapest catch (junk now) or its dearest (a legendary, three at once): it rolls
+  like the helpers now (CatchRoll.HELPER), three of a common catch or one of anything rarer. The Chinese font rebuilt
+  for the new fish names' characters (subset_cjk_fonts.py). Line icons for the 55 catches (line_icons.py; the
+  generator would have deleted the hand-made icons it doesn't know: only the new ones were kept). A temple-wish line
+  showed "kokorozuke" by its number: its sign now. Vietnamese "%d meadows left" no longer reads as money.
+- Tests that described behaviour changed on purpose: the fishermen (D656: Old Tetsu's own test now: hire, basket,
+  collect, level 2 to the storehouse, night fishing's price), catches by rarity (D662), ready notices (D629), trees
+  anywhere on the player's land (D630).

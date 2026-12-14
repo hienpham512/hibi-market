@@ -103,19 +103,30 @@ func test_sea_trade_imports() -> void:  # (polish-02 #34)
 	UtcClock.set_shared(null)
 
 
-func test_hiring_more_fishermen() -> void:  # (polish-02 #33)
+func test_old_tetsu() -> void:  # (D656, D659: Old Tetsu at a market water part)
 	var game := GameState.new()
 	game.saving = false
 	game.load_data()
-	game.coins = 1000
+	game.coins = 5000
+	var was: bool = GameState.shifts_on
+	GameState.shifts_on = false  # (at work whatever the hour)
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
-	assert_eq(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "far_bank"})).error, &"outside_land", "the land first")
-	game.land_plots.append("far_bank")
-	assert_true(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "far_bank"})).accepted, "a fisherman for the far bank")
-	assert_true(TownServices.fishermen(game).has("fisher_far_bank"), "at work now")
-	assert_eq(String(TownServices.catch_of(game, "fisher_far_bank").fish), "ayu", "the river's fish")
-	assert_eq(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "far_bank"})).error, &"bad_request", "one a spot")
-	game.land_plots.append("port")
-	assert_eq(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "port"})).error, &"water_closed", "the sea open first")
+	var parts: Dictionary = MarketRules.water_plots(load(MarketRules.MARKET_TERRAIN) as WorldTerrain)
+	var part: String = String(parts.keys()[0])
+	assert_eq(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).error, &"water_closed", "the water part bought first")
+	game.water_plots.append(part)
+	assert_true(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).accepted, "hired at his part")
+	assert_eq(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).error, &"bad_request", "one a part")
+	assert_eq(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).error, &"not_ready", "18 s a catch at level 1")
+	game.tetsu[part]["next"] = 0
+	var c: BackendResult = backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
+	assert_true(c.accepted and not bool(c.data.stored) and TownServices.basket_count(game.tetsu[part]) >= 1, "level 1: into his basket")
+	assert_true(backend.submit(BackendRequest.new(&"tetsu_collect", {"part": part})).accepted, "collected by the player")
+	assert_true(backend.submit(BackendRequest.new(&"tetsu_level", {"part": part})).accepted, "level 2")
+	game.tetsu[part]["next"] = 0
+	var c2: BackendResult = backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
+	assert_true(c2.accepted and bool(c2.data.stored), "level 2: straight to the storehouse")
+	assert_eq(backend.submit(BackendRequest.new(&"tetsu_night", {"part": part})).error, &"not_enough_fox", "night fishing has its price")
+	GameState.shifts_on = was
 	game.free()

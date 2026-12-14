@@ -45,9 +45,6 @@ msgstr "%d h en arrière"
 msgid "%d hours on"
 msgstr "%d h plus tard"
 
-msgid "%d kokorozuke each"
-msgstr "%d kokorozuke chacun"
-
 msgid "%d left"
 msgstr "%d partis"
 

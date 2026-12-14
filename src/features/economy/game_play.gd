@@ -13808,7 +13808,7 @@ func _item_story(item: ItemData) -> Array:
 	if item.kind in WishRules.KINDS and not item.rare and item.price > 0:
 		# (D604, the owner: "for materials, add that they can be wished for at the temple; every way, how and where")
 		out.append(["kokorozuke", tr("Wish for it at the old temple (the market), %d a day") % WishRules.WISHES_A_DAY,
-			tr("%d kokorozuke each") % WishRules.price(item)])
+			Money.t("%d心付") % WishRules.price(item)])  # (the currency's own sign, never its word by a number)
 	var upgrades: Array[String] = []
 	for lv: int in Materials.UPGRADE_ITEMS.size():
 		if (Materials.UPGRADE_ITEMS[lv] as Dictionary).has(id):

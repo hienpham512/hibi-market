@@ -90,10 +90,7 @@ func test_rent_lost_and_found_pharmacy_fishermen() -> void:
 	assert_true(backend.submit(BackendRequest.new(&"herbal_new", {})).accepted, "a herbal request")
 	game.add_item(StringName(String(game.herbal.item)), int(game.herbal.count))
 	assert_true(backend.submit(BackendRequest.new(&"deliver_herbal", {})).accepted, "delivered to the pharmacy")
-	var catch: Dictionary = TownServices.catch_of(game, "fisher_river")
-	var coins: int = game.coins
-	assert_true(backend.submit(BackendRequest.new(&"buy_fish", {"who": "fisher_river", "count": 2})).accepted, "bought from the fisherman")
-	assert_eq(game.coins, coins - int(catch.price) * 2, "cheaply")
+	assert_true(TownServices.fishermen(game).is_empty(), "D656: the old fishermen selling their catch are gone (Old Tetsu instead)")
 	UtcClock.set_shared(null)
 
 

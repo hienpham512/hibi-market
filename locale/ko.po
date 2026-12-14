@@ -45,9 +45,6 @@ msgstr "%d시간 되돌리기"
 msgid "%d hours on"
 msgstr "%d시간 앞으로"
 
-msgid "%d kokorozuke each"
-msgstr "하나에 고코로즈케 %d"
-
 msgid "%d left"
 msgstr "%d명 떠남"
 

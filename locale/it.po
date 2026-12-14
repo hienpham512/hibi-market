@@ -45,9 +45,6 @@ msgstr "%d ore indietro"
 msgid "%d hours on"
 msgstr "%d ore avanti"
 
-msgid "%d kokorozuke each"
-msgstr "%d kokorozuke l'uno"
-
 msgid "%d left"
 msgstr "%d andati via"
 
