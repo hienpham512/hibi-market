@@ -64,6 +64,14 @@ func _open(name: String) -> void:
 		"town": p.open_town()
 		"farm_store": p.open_farm_store()
 		"temple": p.open_temple()  # (D517: wishes)
+		"home":  # (D555: a home's residents: the hearts and likes on their cards)
+			pl.switch_to(&"market")
+			var mh = pl.places[&"market"]
+			for slot in mh.layout.buildings:
+				var th = pl.game.lot_type(slot.id)
+				if th != null and int(th.kind) == 1 and not p._home_residents(slot).is_empty():
+					p.open_home_info(slot, mh)
+					break
 		"stall_staff":  # (D524: a stall's Staff tab: its staff listed right there)
 			pl.switch_to(&"market")
 			var m = pl.places[&"market"]

@@ -6905,3 +6905,8 @@ morning and night follow once the owner likes this one.
 The owner: "reduce Chōchin to x1: it is big already". StaffData.size (0: the shift's size, the night's tsukumo 2.5x;
 FarmLife.size_of): Chōchin's is 1.0 (data/staff/h09_chochin.tres, tools/data/staff_data.py); its shadow and name tag
 follow. The other night helpers stay 2.5x.
+
+## D555 — Resident cards: one heart with the count, no gap (14 Dec 2026)
+The owner (a screenshot of a home's resident cards: "fix this UI"): the hearts were ten tiny ♡ characters far under the
+name. GamePlay._hearts_on_card: a heart picture with "4/10" right under the name (its empty second line removed), the
+wish or likes under it, up to two lines. Probe windows_shot --only=home.

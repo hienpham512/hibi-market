@@ -10928,12 +10928,39 @@ func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
 			for tag: String in pr.likes:
 				likes.append(Attraction.tag_name(tag))
 		# (polish-02 #21: short: their hearts, and their wish if they have one, else what they like)
-		var sub: String = _hearts_text(who) + ("\n" + need if not need.is_empty() else ("\n" + tr("Likes: %s") % ", ".join(likes) if not likes.is_empty() else ""))
+		var sub: String = need if not need.is_empty() else (tr("Likes: %s") % ", ".join(likes) if not likes.is_empty() else "")
 		var id: String = who
 		var face: String = "res://assets/textures/portraits/%s.png" % (String(pr.character.id) if pr != null else who)
-		w.card(face if ResourceLoader.exists(face) else "person", tr(pr.character.display_name) if pr != null else who, sub, true, func() -> void:
-			close_window()
-			open_npc_card(id))
+		var card: Button = w.card(face if ResourceLoader.exists(face) else "person", tr(pr.character.display_name) if pr != null else who, sub, true,
+			func() -> void:
+				close_window()
+				open_npc_card(id))
+		_hearts_on_card(card, int(game.hearts.get(who, 0)))
+
+
+## The owner's screenshot (D555: a row of tiny ♡ characters, a gap under the name): a resident card's hearts as one heart
+## picture with the count, right under the name; their wish or likes under it, up to two lines.
+func _hearts_on_card(card: Button, hearts: int) -> void:
+	var col: VBoxContainer = null
+	for c: Node in card.get_children():
+		if c is VBoxContainer:
+			col = c
+	if col == null or col.get_child_count() < 3:
+		return
+	(col.get_child(1) as Control).custom_minimum_size.y = 0.0  # (the name: no empty second line)
+	var sub := col.get_child(2) as Label
+	sub.clip_text = false
+	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.max_lines_visible = 2
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var badge: HBoxContainer = Icons.amount("heart", "%d/10" % clampi(hearts, 0, 10), 18.0, Color("ff8a8a"))
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(badge)
+	col.add_child(row)
+	col.move_child(row, 2)
 
 
 # --- the guard post, lost items, the pharmacy, the fishermen (D258) ------------------------------------------------------
