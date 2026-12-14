@@ -39,6 +39,9 @@ msgstr "%d trái tim"
 msgid "%d hired: see Hired."
 msgstr "Đã thuê %d: xem Đã thuê."
 
+msgid "%d kokorozuke each"
+msgstr "%d kokorozuke mỗi cái"
+
 msgid "%d left"
 msgstr "%d người bỏ đi"
 
@@ -2292,6 +2295,9 @@ msgstr "Bốn mươi năm tôi tìm cái mồi ấy. Hồ giữ kín bí mật c
 msgid "Found %d of %d"
 msgstr "Đã tìm %d / %d"
 
+msgid "Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"
+msgstr "Thỉnh thoảng tìm được khi thu hoạch, nhận hàng của xưởng, phục vụ khách hoặc hái lượm"
+
 msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
 msgstr "Nhặt được gì ở chợ? Hãy mang đến đây. Đồ thất lạc hay nằm trên phố, bên bờ nước và gần các sạp. Mỗi lần trả lại được %d銭 và lời cảm ơn của chủ (♥ +1)."
 
@@ -3770,6 +3776,12 @@ msgstr "Thiên nhiên"
 
 msgid "Need %d more %s"
 msgstr "Cần thêm %d %s"
+
+msgid "Needed to rent more land at the market"
+msgstr "Cần để thuê thêm đất ở chợ"
+
+msgid "Needed to upgrade a building to level"
+msgstr "Cần để nâng công trình lên cấp"
 
 msgid "Needs level %d"
 msgstr "Cần cấp %d"
@@ -6578,6 +6590,9 @@ msgstr "Mùa đông, những đêm tuyết rơi"
 
 msgid "Wish"
 msgstr "Ước"
+
+msgid "Wish for it at the old temple (the market), %d a day"
+msgstr "Cầu ở ngôi chùa cũ (ở chợ), %d lần mỗi ngày"
 
 msgid "Wishes"
 msgstr "Điều ước"

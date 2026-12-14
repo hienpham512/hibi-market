@@ -39,6 +39,9 @@ msgstr "%d Herzen"
 msgid "%d hired: see Hired."
 msgstr "%d eingestellt: siehe Eingestellt."
 
+msgid "%d kokorozuke each"
+msgstr "je %d Kokorozuke"
+
 msgid "%d left"
 msgstr "%d gegangen"
 
@@ -2292,6 +2295,9 @@ msgstr "Vierzig Jahre suche ich den Köder. Der See bewahrt seine Geheimnisse."
 msgid "Found %d of %d"
 msgstr "%d von %d gefunden"
 
+msgid "Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"
+msgstr "Ab und zu gefunden beim Ernten, beim Abholen aus einer Werkstatt, beim Bedienen eines Kunden oder beim Sammeln"
+
 msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
 msgstr "Etwas auf dem Markt gefunden? Bring es her. Fundsachen liegen auf den Straßen, am Wasser und bei den Ständen. Jede Rückgabe bringt %d銭 und den Dank des Besitzers (♥ +1)."
 
@@ -3770,6 +3776,12 @@ msgstr "Natur"
 
 msgid "Need %d more %s"
 msgstr "Noch %d %s nötig"
+
+msgid "Needed to rent more land at the market"
+msgstr "Nötig, um am Markt mehr Land zu pachten"
+
+msgid "Needed to upgrade a building to level"
+msgstr "Nötig, um ein Gebäude auszubauen auf Stufe"
 
 msgid "Needs level %d"
 msgstr "Braucht Stufe %d"
@@ -6578,6 +6590,9 @@ msgstr "Winter, verschneite Nächte"
 
 msgid "Wish"
 msgstr "Wünschen"
+
+msgid "Wish for it at the old temple (the market), %d a day"
+msgstr "Am alten Tempel (am Markt) erwünschen, %d am Tag"
 
 msgid "Wishes"
 msgstr "Wünsche"

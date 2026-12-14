@@ -7269,3 +7269,10 @@ the job field's press onto the button on screen while that press still named the
 opened (CardPicker now binds the press to its own button, which _patch leaves alone). _patch never carried a SpinBox's
 or a LineEdit's editable, nor a switch's state: a rush amount opened locked stayed locked after rushing was allowed;
 now both follow.
+
+## D604 — The item card: wishes, chance finds and what a material is for (14 Dec 2026)
+The owner: "for materials, add that they can be wished for at the temple; put every way in, how and where". Every item
+that can be wished for (crops, fruit, goods, fish, materials; not rare ones) says "Wish for it at the old temple (the
+market), 3 a day" with its price in kokorozuke; planks, nails, rope and deeds say they are found now and then when
+harvesting, collecting, serving or gathering; a material says which building upgrades need it (levels), a deed that it
+rents land at the market.

@@ -39,6 +39,9 @@ msgstr "하트 %d"
 msgid "%d hired: see Hired."
 msgstr "%d명 고용됨: '고용됨'을 보세요."
 
+msgid "%d kokorozuke each"
+msgstr "하나에 고코로즈케 %d"
+
 msgid "%d left"
 msgstr "%d명 떠남"
 
@@ -2292,6 +2295,9 @@ msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
 msgid "Found %d of %d"
 msgstr "%d / %d 발견"
 
+msgid "Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"
+msgstr "수확, 작업장 물건 받기, 손님 응대, 채집할 때 가끔 찾아요"
+
 msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
 msgstr "시장에서 뭔가 주웠나요? 여기로 가져오세요. 분실물은 거리, 물가, 노점 근처에서 나와요. 돌려줄 때마다 %d銭과 주인의 감사(♥ +1)를 받아요."
 
@@ -3770,6 +3776,12 @@ msgstr "자연"
 
 msgid "Need %d more %s"
 msgstr "%d개 더 필요해요: %s"
+
+msgid "Needed to rent more land at the market"
+msgstr "시장에서 땅을 더 빌릴 때 필요해요"
+
+msgid "Needed to upgrade a building to level"
+msgstr "건물을 이 레벨로 올릴 때 필요해요"
 
 msgid "Needs level %d"
 msgstr "레벨 %d 필요"
@@ -6578,6 +6590,9 @@ msgstr "겨울, 눈 오는 밤"
 
 msgid "Wish"
 msgstr "빌기"
+
+msgid "Wish for it at the old temple (the market), %d a day"
+msgstr "시장의 옛 절에서 빌 수 있어요(하루 %d번)"
 
 msgid "Wishes"
 msgstr "소원"

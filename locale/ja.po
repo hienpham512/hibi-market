@@ -39,6 +39,9 @@ msgstr "ハート%d"
 msgid "%d hired: see Hired."
 msgstr "%d人雇用中：「雇用中」を見てね。"
 
+msgid "%d kokorozuke each"
+msgstr "1つ心付け%d"
+
 msgid "%d left"
 msgstr "%d人帰った"
 
@@ -2292,6 +2295,9 @@ msgstr "四十年探しておる。湖は秘密を守るものじゃ。"
 msgid "Found %d of %d"
 msgstr "%d / %d 発見"
 
+msgid "Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"
+msgstr "収穫、作業場の品の受け取り、接客、採集のときにときどき見つかる"
+
 msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
 msgstr "市場で何か拾いましたか？ここへ届けてください。落とし物は通りや水辺、屋台のそばで見つかります。届けるたびに%d銭と持ち主の感謝（♥ +1）がもらえます。"
 
@@ -3770,6 +3776,12 @@ msgstr "自然"
 
 msgid "Need %d more %s"
 msgstr "あと%d個の%sが必要"
+
+msgid "Needed to rent more land at the market"
+msgstr "市場で土地を借りるのに必要"
+
+msgid "Needed to upgrade a building to level"
+msgstr "建物をこのレベルに上げるのに必要"
 
 msgid "Needs level %d"
 msgstr "レベル%dが必要"
@@ -6578,6 +6590,9 @@ msgstr "冬、雪の夜"
 
 msgid "Wish"
 msgstr "願う"
+
+msgid "Wish for it at the old temple (the market), %d a day"
+msgstr "市場の古い寺で願える（1日%d回）"
 
 msgid "Wishes"
 msgstr "願いごと"

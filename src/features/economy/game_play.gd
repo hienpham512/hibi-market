@@ -12616,6 +12616,20 @@ func _item_story(item: ItemData) -> Array:
 			break
 	if Ships.IMPORTS.has(id):
 		out.append(["ship", tr("Brought by the merchant ship"), ""])
+	if Materials.DROPS.has(id):  # (D604: the farm's chance finds)
+		out.append(["star", tr("Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"), ""])
+	if item.kind in WishRules.KINDS and not item.rare and item.price > 0:
+		# (D604, the owner: "for materials, add that they can be wished for at the temple; every way, how and where")
+		out.append(["kokorozuke", tr("Wish for it at the old temple (the market), %d a day") % WishRules.WISHES_A_DAY,
+			tr("%d kokorozuke each") % WishRules.price(item)])
+	var upgrades: Array[String] = []
+	for lv: int in Materials.UPGRADE_ITEMS.size():
+		if (Materials.UPGRADE_ITEMS[lv] as Dictionary).has(id):
+			upgrades.append(str(lv + 2))
+	if not upgrades.is_empty():  # (D604: what it is for)
+		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades)])
+	if id == "land_deed":
+		out.append(["land", tr("Needed to rent more land at the market"), ""])
 	if out.is_empty():
 		match item.kind:
 			ItemData.Kind.MATERIAL:
