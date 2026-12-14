@@ -7595,3 +7595,10 @@ spot): a fishing helper walks to the dry shore nearest its middle, casts a rod (
 water, 3.5 s), then catches. The player clicks their own water to fish it: with a Fishing rod (tool_rod, Iwao's Tools,
 35銭, 15 uses, one use a catch) the timing catch, the line cast from Hana when walking or from the shore; without one, a
 notice says where to buy one.
+
+## D652 — The water maps update after a purchase; the chosen part stands out (14 Dec 2026)
+The owner: "after buying a water part the map doesn't update, and the chosen part isn't really highlighted: make it
+stand out". A window's refresh keeps the map on screen and patches it (CatalogWindow._patch), and the map never redrew:
+now the patch hands it the fresh choice and redraws it (LandMap.patch_from), so a bought part turns blue at once. The
+chosen part: brighter fill, the other parts paler, a thick vermilion outline on a dark band with a soft outer line, and a
+vermilion pin at its middle, drawn over its neighbours.

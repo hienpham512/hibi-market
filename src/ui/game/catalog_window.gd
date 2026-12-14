@@ -375,6 +375,8 @@ static func _same_node_shape(a: Node, b: Node) -> bool:
 ## The on-screen node takes what the fresh one says and does: texts, pictures, colours, enabled, tooltip, and its
 ## buttons' actions (the fresh closures, with the fresh state).
 static func _patch(old: Node, fresh: Node) -> void:
+	if old is LandMap and fresh is LandMap:  # (D652: the map shows what was just bought and picked)
+		(old as LandMap).patch_from(fresh as LandMap)
 	if old is CanvasItem:
 		(old as CanvasItem).modulate = (fresh as CanvasItem).modulate
 		(old as CanvasItem).visible = (fresh as CanvasItem).visible

@@ -467,6 +467,17 @@ func _gui_input(event: InputEvent) -> void:
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
+## D652 (the owner: "after buying a part the map doesn't update"): a window's refresh keeps this map (CatalogWindow's
+## patch) and hands it the fresh one's choice; it redraws with the game as it is now (a part bought: blue).
+func patch_from(fresh: LandMap) -> void:
+	selected = fresh.selected
+	show_plots = fresh.show_plots
+	queue_redraw()
+	if _cv != null:
+		_cv.queue_redraw()
+	_redraw_layers()
+
+
 ## A click (not a drag) on the map: the plot under it.
 func _pick_at(at: Vector2) -> void:
 	for id: String in MarketGrid.PLOTS:

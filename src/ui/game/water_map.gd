@@ -73,7 +73,12 @@ func _colour(id: String) -> Color:
 		c = FOR_RENT
 	else:
 		c = LATER
-	c.a = 0.75 if id == selected else 0.4
+	# (D652, the owner: "the chosen part doesn't really stand out": the others paler, the chosen one bright)
+	if id == selected:
+		c = c.lightened(0.25)
+		c.a = 0.85
+	else:
+		c.a = 0.3
 	return c
 
 
@@ -96,10 +101,22 @@ func _draw_waters() -> void:
 		var r: Rect2 = _parts[id].rect
 		var p0: Vector2 = _to_map(r.position)
 		var box := Rect2(p0, _to_map(r.end) - p0)
-		var line: Color = GOLD if id == selected else Color(1, 1, 1, 0.45)
+		if id == selected:
+			continue  # (drawn last, over its neighbours)
 		var pts: Array[Vector2] = [box.position, Vector2(box.end.x, box.position.y), box.end, Vector2(box.position.x, box.end.y), box.position]
 		for n: int in 4:
-			_layer.draw_dashed_line(pts[n], pts[n + 1], line, 2.0 if id == selected else 1.0, 6.0)
+			_layer.draw_dashed_line(pts[n], pts[n + 1], Color(1, 1, 1, 0.45), 1.0, 6.0)
+	if _parts.has(selected):  # (D652: the chosen part: a dark band and a thick vermilion line, a pin at its middle)
+		var r2: Rect2 = _parts[selected].rect
+		var q0: Vector2 = _to_map(r2.position)
+		var sel := Rect2(q0, _to_map(r2.end) - q0)
+		_layer.draw_rect(sel.grow(3.0), Color(0.1, 0.05, 0.03, 0.8), false, 6.0)
+		_layer.draw_rect(sel.grow(3.0), VERMILION, false, 3.0)
+		_layer.draw_rect(sel.grow(7.0), Color(VERMILION, 0.4), false, 2.0)
+		var mid: Vector2 = _to_map(_parts[selected].centre)
+		_layer.draw_circle(mid + Vector2(1.5, 2), 9.0, Color(0, 0, 0, 0.35))
+		_layer.draw_circle(mid, 9.0, VERMILION)
+		_layer.draw_circle(mid, 3.5, SLIP)
 
 
 func refresh_waters() -> void:
