@@ -7915,3 +7915,10 @@ section tabs at the left (General: language; Sound: master, music and sounds as 
 left them, with their percent; Graphics: quality, reduce motion; Gameplay: relaxed orders, weather tips, the day's
 record closing by itself; Controls: every key, reassignable; Developer in debug builds), the chosen section at the right,
 Back below. (The sliders used to start at the defaults whatever the player had set.)
+
+## D693 — The catch card in our own Japanese style (15 Dec 2026)
+The owner: "the rare-catch celebration UI needs to be our own art, Japanese style: redraw it". FishCatchCard is a sheet
+of washi (deckled edges, fibres, a soft shadow), an ink-brushed border (a gold band inside it from rare up), the catch
+on an ink-wash ensō, its name in ink, a red hanko seal with its rarity's kanji (並 良 稀 極 伝) beside the rarity and kind,
+its price, "New!" stamped in red, a little crooked. From rare up the sheet pops in from a tilt, sakura petals drift down
+the screen, and from epic up gold leaf falls with them (the light rays are gone; PackCard keeps its own).
