@@ -124,7 +124,7 @@ CHAPTERS = [
         "x01_kuroda|Rent more land by the water, and make every building the best it can be.",
     ], [
         ("ch11_restaurant", "Build a restaurant", "restaurants", 1, 400, 12, 40, True),
-        ("ch11_land", "Rent 2 more plots of market land", "market_land", 3, 400, 12, 40, True),
+        ("ch11_land", "Buy 2 more plots of market land", "market_land", 3, 400, 12, 40, True),
         ("ch11_upgrade", "Upgrade 5 times", "upgrade", 5, 400, 12, 40, False),
         ("ch11_level", "Reach town level 7", "level", 7, 400, 15, 0, True),
     ], ["x03_kinzo|Food, beds, streets full of people. The ships will be lining up to reach you."],

@@ -386,7 +386,8 @@ func _draw_plot(id: String) -> void:
 func _price_tag(at: Vector2, price: int, _rent: int, room: float) -> void:
 	var font: Font = UiStyle.BODY_FONT
 	var top: String = Money.t("%d銭") % price
-	var w: float = minf(font.get_string_size(top, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 16, maxf(room, 50.0))
+	# (D663, the owner: "the number is cut": the tag always as wide as its price, whatever the plot's width)
+	var w: float = maxf(font.get_string_size(top, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20, minf(room, 50.0))
 	var body := Rect2(at - Vector2(w * 0.5, 6), Vector2(w, 24))
 	_cv.draw_line(at - Vector2(0, 16), body.position + Vector2(w * 0.5, 0), Color(INK, 0.8), 1.5)
 	_cv.draw_circle(at - Vector2(0, 16), 2.0, Color(INK, 0.9))

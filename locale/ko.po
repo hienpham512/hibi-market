@@ -1158,6 +1158,9 @@ msgstr "사기"
 msgid "Buy 2 more field plots"
 msgstr "밭 2개 더 사기"
 
+msgid "Buy 2 more plots of market land"
+msgstr "시장 땅 2구획 더 사기"
+
 msgid "Buy a seat"
 msgstr "좌석 사기"
 
@@ -1482,8 +1485,8 @@ msgstr "클릭하면 손에 들어요."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "클릭해서 옮기거나 배치… · 완료는 저장, 취소는 되돌리기"
 
-msgid "Click the land office, or a For rent sign on the land around the town."
-msgstr "토지 사무소나 마을 주변 땅의 ‘임대’ 팻말을 클릭하세요."
+msgid "Click the land office, or a For sale sign on the land around the town."
+msgstr "토지 사무소나 마을 주변 땅의 '판매 중' 팻말을 클릭하세요."
 
 msgid "Click the stall and open Upgrade."
 msgstr "가판대를 클릭하고 업그레이드를 여세요."
@@ -3408,8 +3411,8 @@ msgstr "반려동물로 키우기"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "계속 플레이하세요: 밭에서 키우고 시장에서 팔아요."
 
-msgid "Keep the land deeds you find: renting land takes them."
-msgstr "찾은 토지 증서는 모아 두세요: 땅을 빌릴 때 필요해요."
+msgid "Keep the land deeds you find: buying land takes them."
+msgstr "찾은 토지 증서는 모아 두세요: 땅을 살 때 필요해요."
 
 msgid "Keep the market open and stocked."
 msgstr "시장을 열고 물건을 채워 두세요."
@@ -5231,9 +5234,6 @@ msgstr "이름 바꾸기"
 
 msgid "Renowned"
 msgstr "이름난"
-
-msgid "Rent 2 more plots of market land"
-msgstr "시장 땅 2구획 더 빌리기"
 
 msgid "Rent more land by the water, and make every building the best it can be."
 msgstr "물가 땅을 더 빌리고, 건물마다 최고로 만들자."

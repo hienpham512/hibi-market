@@ -7670,3 +7670,14 @@ player's level: the player's line (a perfect strike better), helpers and Old Tet
 cast_line chooses what will bite when the line goes in (its shadow's size returned); the strike (fish with "cast") must
 come in time or it gets away. A rare catch or better, or junk, is one; commons 1–2. Names in all ten languages.
 (The generator is behind some hand-made store changes: only the catches' files were rewritten.)
+
+## D663 — The land map's price tag fits its number; land is bought, not rented, in the words (14 Dec 2026)
+The owner (a plot's price tag cut, "1050" showing "105"): "the number is cut". The wooden tag is as wide as its price
+now, whatever the plot's width. And (chapter 11, "Rent 2 more plots of market land"): "no renting any more: change the
+text and the guide". The task is "Buy 2 more plots of market land"; its guide says For sale signs and that buying land
+takes land deeds.
+
+## D664 — The hint's pointer zooms in on what it points at; the land office for land tasks (14 Dec 2026)
+The owner: "clicking the question mark should zoom in, with the pointer, to the land office". The hint's arrow over a
+thing in the world now also brings the camera close (zoom 0.3 at most), and a market land task points at the land
+office.

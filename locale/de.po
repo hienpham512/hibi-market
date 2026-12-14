@@ -1158,6 +1158,9 @@ msgstr "Kaufen"
 msgid "Buy 2 more field plots"
 msgstr "2 weitere Beete kaufen"
 
+msgid "Buy 2 more plots of market land"
+msgstr "Kaufe 2 weitere Marktgrundstücke"
+
 msgid "Buy a seat"
 msgstr "Einen Sitz kaufen"
 
@@ -1482,8 +1485,8 @@ msgstr "Klicken, um es in die Hand zu nehmen."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Klicke etwas an, um es zu bewegen, oder Platzieren … · Fertig behält alles, Verwerfen macht es rückgängig"
 
-msgid "Click the land office, or a For rent sign on the land around the town."
-msgstr "Klicke das Grundbuchamt an oder ein Zu-vermieten-Schild auf dem Land um die Stadt."
+msgid "Click the land office, or a For sale sign on the land around the town."
+msgstr "Klicke auf das Grundbuchamt oder ein Zu-verkaufen-Schild auf dem Land rund um die Stadt."
 
 msgid "Click the stall and open Upgrade."
 msgstr "Klicke den Stand an und öffne Ausbauen."
@@ -3408,8 +3411,8 @@ msgstr "Als Haustier behalten"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Spiel weiter: auf dem Hof anbauen, auf dem Markt verkaufen."
 
-msgid "Keep the land deeds you find: renting land takes them."
-msgstr "Heb gefundene Urkunden auf: Land pachten braucht sie."
+msgid "Keep the land deeds you find: buying land takes them."
+msgstr "Behalte gefundene Grundbriefe: Land kaufen braucht sie."
 
 msgid "Keep the market open and stocked."
 msgstr "Halte den Markt offen und gefüllt."
@@ -5231,9 +5234,6 @@ msgstr "Umbenennen"
 
 msgid "Renowned"
 msgstr "Berühmt"
-
-msgid "Rent 2 more plots of market land"
-msgstr "2 weitere Marktgrundstücke pachten"
 
 msgid "Rent more land by the water, and make every building the best it can be."
 msgstr "Pachte mehr Land am Wasser und mach jedes Gebäude so gut wie möglich."

@@ -1158,6 +1158,9 @@ msgstr "買う"
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
 
+msgid "Buy 2 more plots of market land"
+msgstr "市場の土地をあと2区画買う"
+
 msgid "Buy a seat"
 msgstr "席を買う"
 
@@ -1482,8 +1485,8 @@ msgstr "クリックで手に持ちます。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "クリックして動かすか「置く…」· 完了で確定、破棄で元に戻す"
 
-msgid "Click the land office, or a For rent sign on the land around the town."
-msgstr "土地役所か、町のまわりの「貸し地」の札をクリックします。"
+msgid "Click the land office, or a For sale sign on the land around the town."
+msgstr "土地役所か、町の周りの「売り地」の札をクリック。"
 
 msgid "Click the stall and open Upgrade."
 msgstr "屋台をクリックし「改築」を開きます。"
@@ -3408,8 +3411,8 @@ msgstr "ペットにする"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "遊び続けましょう：畑で育て、市場で売ります。"
 
-msgid "Keep the land deeds you find: renting land takes them."
-msgstr "見つけた地券はとっておきましょう：土地を借りるのに要ります。"
+msgid "Keep the land deeds you find: buying land takes them."
+msgstr "見つけた土地の権利書は取っておいて。土地を買うときに使います。"
 
 msgid "Keep the market open and stocked."
 msgstr "市場を開けて、品物を切らさないように。"
@@ -5231,9 +5234,6 @@ msgstr "名前を変える"
 
 msgid "Renowned"
 msgstr "名高い"
-
-msgid "Rent 2 more plots of market land"
-msgstr "市場の土地を2区画借り足す"
 
 msgid "Rent more land by the water, and make every building the best it can be."
 msgstr "水辺の土地をもっと借りて、建物をどれも最高にしよう。"

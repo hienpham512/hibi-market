@@ -287,6 +287,10 @@ func hint_target(g: GoalData) -> Variant:
 	var p: PlaceBase = place()
 	if p == null:
 		return null
+	if kind == "market_land" and p is MarketBase and p.layout != null:  # (D664: the land office, pointed at)
+		for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+			if p.layout.pieces[i].has_meta(&"land_office") and p.piece_nodes[i] != null:
+				return p.piece_nodes[i]
 	if kind == "plant" or kind == "till" or kind == "plant_rice" or kind == "harvest":
 		var has_seeds: bool = game.seeds.values().any(func(v: Variant) -> bool: return int(v) > 0)
 		if kind == "plant" and not has_seeds and p.building_nodes.has(&"farm_store"):
@@ -344,6 +348,7 @@ func _point_world(node: Node3D) -> void:
 	var p: PlaceBase = place()
 	if p != null and p.camera != null:  # (the camera glides to it: it may be off screen)
 		p.camera.target_position = Vector3(node.global_position.x, p.camera.target_position.y, node.global_position.z)
+		p.camera.target_zoom = minf(p.camera.target_zoom, 0.3)  # (D664, the owner: "zoom in, with the pointer": close)
 	var arrow: Sprite3D = _hint_arrow
 	var t := arrow.create_tween().set_loops(5)
 	t.tween_property(arrow, ^"position:y", top + 0.6, 0.6).set_trans(Tween.TRANS_SINE)

@@ -1158,6 +1158,9 @@ msgstr "购买"
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
+msgid "Buy 2 more plots of market land"
+msgstr "再买2块市场土地"
+
 msgid "Buy a seat"
 msgstr "购买座位"
 
@@ -1482,8 +1485,8 @@ msgstr "点击即可拿在手上。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
 
-msgid "Click the land office, or a For rent sign on the land around the town."
-msgstr "点地政所，或小镇周围土地上的“出租”牌子。"
+msgid "Click the land office, or a For sale sign on the land around the town."
+msgstr "点击土地所，或城镇周围土地上的“出售”牌。"
 
 msgid "Click the stall and open Upgrade."
 msgstr "点摊位，打开“升级”。"
@@ -3408,8 +3411,8 @@ msgstr "当作宠物"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "继续玩吧：在农场种植，在市场出售。"
 
-msgid "Keep the land deeds you find: renting land takes them."
-msgstr "找到的地契留着：租地要用。"
+msgid "Keep the land deeds you find: buying land takes them."
+msgstr "留好找到的地契：买地要用。"
 
 msgid "Keep the market open and stocked."
 msgstr "保持市场营业并备足货。"
@@ -5231,9 +5234,6 @@ msgstr "改名"
 
 msgid "Renowned"
 msgstr "声名远扬"
-
-msgid "Rent 2 more plots of market land"
-msgstr "再租2块集市土地"
 
 msgid "Rent more land by the water, and make every building the best it can be."
 msgstr "在水边多租些地，把每栋建筑都升到最好。"

@@ -1158,6 +1158,9 @@ msgstr "Mua"
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
 
+msgid "Buy 2 more plots of market land"
+msgstr "Mua thêm 2 mảnh đất chợ"
+
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"
 
@@ -1482,8 +1485,8 @@ msgstr "Bấm để cầm lên tay."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại tất cả, Hủy hoàn tác"
 
-msgid "Click the land office, or a For rent sign on the land around the town."
-msgstr "Nhấn vào văn phòng đất đai, hoặc biển Cho thuê trên đất quanh thị trấn."
+msgid "Click the land office, or a For sale sign on the land around the town."
+msgstr "Nhấn văn phòng đất đai, hoặc biển Đang bán trên đất quanh thị trấn."
 
 msgid "Click the stall and open Upgrade."
 msgstr "Nhấn vào sạp và mở Nâng cấp."
@@ -3408,8 +3411,8 @@ msgstr "Nuôi làm thú cưng"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Cứ chơi tiếp: trồng ở nông trại, bán ở chợ."
 
-msgid "Keep the land deeds you find: renting land takes them."
-msgstr "Giữ các giấy chứng nhận đất tìm được: thuê đất cần đến."
+msgid "Keep the land deeds you find: buying land takes them."
+msgstr "Giữ lại giấy tờ đất tìm được: mua đất cần chúng."
 
 msgid "Keep the market open and stocked."
 msgstr "Giữ chợ mở cửa và đầy hàng."
@@ -5231,9 +5234,6 @@ msgstr "Đổi tên"
 
 msgid "Renowned"
 msgstr "Lừng danh"
-
-msgid "Rent 2 more plots of market land"
-msgstr "Thuê thêm 2 khu đất chợ"
 
 msgid "Rent more land by the water, and make every building the best it can be."
 msgstr "Thuê thêm đất ven nước, và làm mỗi công trình tốt nhất có thể."

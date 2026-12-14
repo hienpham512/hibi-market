@@ -1158,6 +1158,9 @@ msgstr "Купить"
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
 
+msgid "Buy 2 more plots of market land"
+msgstr "Купить ещё 2 участка земли рынка"
+
 msgid "Buy a seat"
 msgstr "Купить место"
 
@@ -1482,8 +1485,8 @@ msgstr "Нажмите, чтобы взять в руку."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Щёлкните предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет, «Отменить» всё возвращает"
 
-msgid "Click the land office, or a For rent sign on the land around the town."
-msgstr "Щёлкните земельную контору или табличку «Сдаётся» на земле вокруг города."
+msgid "Click the land office, or a For sale sign on the land around the town."
+msgstr "Щёлкните земельную контору или табличку «Продаётся» на земле вокруг города."
 
 msgid "Click the stall and open Upgrade."
 msgstr "Щёлкните прилавок и откройте «Улучшение»."
@@ -3408,8 +3411,8 @@ msgstr "Оставить питомцем"
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Играйте дальше: выращивайте на ферме, продавайте на рынке."
 
-msgid "Keep the land deeds you find: renting land takes them."
-msgstr "Храните найденные грамоты: для аренды земли они нужны."
+msgid "Keep the land deeds you find: buying land takes them."
+msgstr "Храните найденные купчие: они нужны для покупки земли."
 
 msgid "Keep the market open and stocked."
 msgstr "Держите рынок открытым и полным товаров."
@@ -5231,9 +5234,6 @@ msgstr "Переименовать"
 
 msgid "Renowned"
 msgstr "Знаменитый"
-
-msgid "Rent 2 more plots of market land"
-msgstr "Арендовать ещё 2 участка рынка"
 
 msgid "Rent more land by the water, and make every building the best it can be."
 msgstr "Арендуйте больше земли у воды и сделайте каждое здание лучшим."

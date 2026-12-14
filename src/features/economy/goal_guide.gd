@@ -175,7 +175,7 @@ static func steps(g: GoalData) -> Array:
 				["shop", GameLanguage.t("Place it on land you own, then click it and set its menu.")]]
 		"market_land":
 			return [to_market,
-				["land", GameLanguage.t("Click the land office, or a For rent sign on the land around the town.")],
+				["land", GameLanguage.t("Click the land office, or a For sale sign on the land around the town.")],
 				["storehouse", GameLanguage.t("Land takes coins and land deeds: deeds turn up now and then as you work.")]]
 		"level":
 			return [["star", GameLanguage.t("Everything you do gives experience: growing, making, selling, orders.")],
@@ -241,7 +241,7 @@ static func tip(g: GoalData) -> String:
 		"restaurants":
 			return GameLanguage.t("A restaurant cooks from its ingredients: keep them in the storehouse.")
 		"market_land":
-			return GameLanguage.t("Keep the land deeds you find: renting land takes them.")
+			return GameLanguage.t("Keep the land deeds you find: buying land takes them.")
 		"rush_field", "rush_make":
 			return GameLanguage.t("The less time is left, the less a rush costs.")
 		"meet":
