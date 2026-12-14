@@ -7096,3 +7096,11 @@ her own character (a customer or a resident) is hidden while you walk as her (ne
 prompt replaced by that note; data/player/hero.tres removed. E uses what is 1.6 m in front of her as a click there
 would (a stall opened its window in the probe). The camera comes in front of the nearest building or piece between it
 and her (the game's mesh ray test on what stands near, ten times a second). Probe tools/smoke/walk_probe.gd.
+
+## D580 — Walking never starts in the water, and she can always walk out (14 Dec 2026)
+The owner (Hana waist-deep in the lake): "I'm under water and can't walk out". Walking started where the camera
+looked (the lake), and a step was allowed only onto ground she may stand on, so from too deep every step was refused.
+WalkMode: she appears on the nearest dry ground to where the camera looks (rings outward); in water too deep, any step
+that takes her shallower is allowed (never into a building); wading at most 12 cm (was 25: knee-deep at the game's
+scale). Probe tools/smoke/walk_water_probe.gd: the camera over 1 m of water, she started on the shore; from deep water a
+step toward the shore is allowed, one further out refused.

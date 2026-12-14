@@ -19,7 +19,7 @@ const DIST_MIN: float = 2.5
 const DIST_MAX: float = 10.0
 const PITCH_MIN: float = 0.08
 const PITCH_MAX: float = 1.1
-const DEEP: float = 0.25  # (deeper than this under the water's top: no wading)
+const DEEP: float = 0.12  # (deeper than this under the water's top: no wading; D580: ankle-deep at most)
 
 var play: GamePlay
 var active: bool = false
@@ -55,7 +55,8 @@ func start() -> void:
 	hero.lighting = place.lighting
 	hero.shadow_size = 0.42 * data.height_m
 	hero.pause_seconds = 0.0
-	var at: Vector3 = place.camera.target_position
+	_gather_blockers()
+	var at: Vector3 = _dry_spot_near(place.camera.target_position)  # (D580: never in the water)
 	at.y = place.walk_height(at.x, at.z)
 	hero.position = at
 	place.add_child(hero)
@@ -67,7 +68,6 @@ func start() -> void:
 	cam.make_current()
 	place.camera.input_enabled = false
 	yaw = 0.0
-	_gather_blockers()
 	active = true
 	play.hud.hint(tr("Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"))
 	_place_camera()
@@ -120,6 +120,39 @@ func _add_blocker(n: Node3D) -> void:
 		_blockers.append(r)
 
 
+## D580 (the owner: "I'm under water and can't walk out"): the nearest spot to `near` she may stand on (out from it in
+## rings, half a metre apart), else `near` itself.
+func _dry_spot_near(near: Vector3) -> Vector3:
+	if _can_stand(near) and place.walk_height(near.x, near.z) >= LookDev.WATER_LEVEL:
+		return near
+	for ring: int in range(1, 80):
+		var r: float = ring * 0.5
+		var steps: int = maxi(8, ring * 6)
+		for i: int in steps:
+			var a: float = TAU * i / steps
+			var p := Vector3(near.x + cos(a) * r, 0.0, near.z + sin(a) * r)
+			if _can_stand(p) and place.walk_height(p.x, p.z) >= LookDev.WATER_LEVEL:
+				return p
+	return near
+
+
+## A step from `from` to `to`: onto ground she may stand on, or (D580: if she is in water too deep) any step that takes
+## her shallower, so she can always walk out.
+func _can_step(from: Vector3, to: Vector3) -> bool:
+	if _can_stand(to):
+		return true
+	return not _can_stand(from) and place.walk_height(to.x, to.z) > place.walk_height(from.x, from.z) \
+		and not _in_building(to)
+
+
+func _in_building(p: Vector3) -> bool:
+	var at := Vector2(p.x, p.z)
+	for r: Rect2 in _blockers:
+		if r.has_point(at):
+			return true
+	return false
+
+
 func _can_stand(p: Vector3) -> bool:
 	if place.walk_height(p.x, p.z) < LookDev.WATER_LEVEL - DEEP:
 		return false  # (deep water, no deck over it)
@@ -148,11 +181,12 @@ func _process(delta: float) -> void:
 		var speed: float = RUN_SPEED if Input.is_key_pressed(KEY_SHIFT) else WALK_SPEED
 		var step: Vector3 = want.normalized() * speed * delta
 		var next: Vector3 = hero.position + step
-		if _can_stand(next):
+		var here: Vector3 = hero.position
+		if _can_step(here, next):
 			hero.position = next
-		elif _can_stand(hero.position + Vector3(step.x, 0, 0)):  # (slides along a wall)
+		elif _can_step(here, here + Vector3(step.x, 0, 0)):  # (slides along a wall)
 			hero.position += Vector3(step.x, 0, 0)
-		elif _can_stand(hero.position + Vector3(0, 0, step.z)):
+		elif _can_step(here, here + Vector3(0, 0, step.z)):
 			hero.position += Vector3(0, 0, step.z)
 		hero.rotation.y = lerp_angle(hero.rotation.y, atan2(want.x, want.z), 1.0 - exp(-12.0 * delta))  # (the model's front is +Z)
 		hero.pace = 1.9 if Input.is_key_pressed(KEY_SHIFT) else 1.0
