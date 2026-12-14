@@ -4728,11 +4728,11 @@ msgstr "인분"
 msgid "Pottery stall"
 msgstr "도자기 노점"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
-msgstr "M(또는 오른쪽 아래 도구함의 지도)을 눌러 농장으로 가세요."
+msgid "Press M (or the Map button, bottom right) and travel to the farm."
+msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 농장으로 가세요."
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
-msgstr "M(또는 오른쪽 아래 도구함의 지도)을 눌러 시장으로 가세요."
+msgid "Press M (or the Map button, bottom right) and travel to the market."
+msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 시장으로 가세요."
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "벌집을 짜서 꿀과 밀랍을 만들어요."

@@ -4728,11 +4728,11 @@ msgstr "Portionen"
 msgid "Pottery stall"
 msgstr "Töpferstand"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
-msgstr "Drücke M (oder Karte in der Werkzeugkiste unten rechts) und reise zum Hof."
+msgid "Press M (or the Map button, bottom right) and travel to the farm."
+msgstr "Drücke M (oder die Karte unten rechts) und reise zum Hof."
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
-msgstr "Drücke M (oder Karte in der Werkzeugkiste unten rechts) und reise zum Markt."
+msgid "Press M (or the Map button, bottom right) and travel to the market."
+msgstr "Drücke M (oder die Karte unten rechts) und reise zum Markt."
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Presst Waben zu Honig und Wachs."

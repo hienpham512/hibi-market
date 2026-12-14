@@ -354,8 +354,8 @@ func _ready() -> void:
 	add_child(_more_card)
 	_more_row = GridContainer.new()
 	_more_card.add_child(_more_row)
-	for entry: Array in [["map", tr("Map") + " (M)", map_pressed, &"default", DOCK_BUTTON],
-			["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
+	# D613 (the owner: "put the Map button outside the Toolkit, left of the Toolkit button"; its green count removed)
+	for entry: Array in [["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
 			["shop", tr("Shop"), shop_pressed, &"buy", DOCK_BUTTON],
 			["build", tr("Build (G)"), build_pressed, &"default", DOCK_BUTTON],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
@@ -375,22 +375,16 @@ func _ready() -> void:
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
-		if entry[0] == "map":  # (the farm's waiting count: ripe plots, goods made, a pond's fish)
-			_map_badge = UiStyle.label("", 8, Color(1, 0.97, 0.9))
-			_map_badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			_map_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			var green := StyleBoxFlat.new()
-			green.bg_color = Color("6bbf59")
-			green.set_corner_radius_all(9)
-			green.content_margin_left = 5
-			green.content_margin_right = 5
-			_map_badge.add_theme_stylebox_override(&"normal", green)
-			_map_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_map_badge.position = Vector2(DOCK_BUTTON - 14.0, -6)
-			_map_badge.tooltip_text = tr("Things ready on the farm")
-			_map_badge.visible = false
-			b.add_child(_map_badge)
 	_dock["goals"] = _dock["orders"]  # (D493: the day's tasks are in the Orders window)
+	var map_b: Button = Icons.round_button("map", tr("Map") + " (M)", DOCK_BUTTON, &"default", "", "", false, true)
+	_dock["map"] = map_b
+	map_b.pressed.connect(func() -> void:
+		if kit_open:
+			toggle_kit()
+		map_pressed.emit())
+	var map_cap: VBoxContainer = Icons.captioned(map_b, tr("Map"), DOCK_CELL)
+	map_cap.size_flags_vertical = Control.SIZE_SHRINK_END
+	_dock_row.add_child(map_cap)
 	_kit = Icons.round_button("bundle", tr("Toolkit (Tab)"), DOCK_BUTTON, &"primary", "", "", false, true)
 	_kit.pressed.connect(toggle_kit)
 	var kit_cap: VBoxContainer = Icons.captioned(_kit, tr("Toolkit"), DOCK_CELL)

@@ -4728,11 +4728,11 @@ msgstr "人前"
 msgid "Pottery stall"
 msgstr "焼き物屋台"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
-msgstr "M（または右下の道具箱の「地図」）を押して農場へ。"
+msgid "Press M (or the Map button, bottom right) and travel to the farm."
+msgstr "M（または右下の「地図」）を押して農場へ。"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
-msgstr "M（または右下の道具箱の「地図」）を押して市場へ。"
+msgid "Press M (or the Map button, bottom right) and travel to the market."
+msgstr "M（または右下の「地図」）を押して市場へ。"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "ハチの巣を絞って蜜と蜜ろうにします。"

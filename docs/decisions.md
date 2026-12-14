@@ -7336,3 +7336,9 @@ plots and paddies to place anywhere, as before.
 The owner (twelve ribbons running past the book's bottom): "find a solution when there are many chapters". The
 ribbons share the book's height: up to 9 they keep their size; past that they grow shorter and closer (18–34 px tall,
 3 px apart, a smaller number), so a book of any length keeps them all on its edge.
+
+## D613 — The Map button beside the Toolkit, no count on it (14 Dec 2026)
+The owner (the Map button's green "28"): "remove this notice, we don't need it any more; put the Map button outside the
+Toolkit, on the left of the Toolkit button". The Map is its own button in the bottom-right row, left of the Toolkit (M
+still opens it); the count of things ready on the farm is gone (set_map_badge does nothing now). The guides say "the Map
+button, bottom right".

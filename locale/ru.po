@@ -4728,11 +4728,11 @@ msgstr "Порции"
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
-msgstr "Нажмите M (или «Карта» в наборе инструментов справа внизу) и отправляйтесь на ферму."
+msgid "Press M (or the Map button, bottom right) and travel to the farm."
+msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на ферму."
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
-msgstr "Нажмите M (или «Карта» в наборе инструментов справа внизу) и отправляйтесь на рынок."
+msgid "Press M (or the Map button, bottom right) and travel to the market."
+msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на рынок."
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Отжимает соты в мёд и воск."

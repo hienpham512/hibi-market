@@ -4728,11 +4728,11 @@ msgstr "Raciones"
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
-msgstr "Pulsa M (o Mapa en la Caja de herramientas, abajo a la derecha) y ve a la granja."
+msgid "Press M (or the Map button, bottom right) and travel to the farm."
+msgstr "Pulsa M (o el botón Mapa, abajo a la derecha) y ve a la granja."
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
-msgstr "Pulsa M (o Mapa en la Caja de herramientas, abajo a la derecha) y ve al mercado."
+msgid "Press M (or the Map button, bottom right) and travel to the market."
+msgstr "Pulsa M (o el botón Mapa, abajo a la derecha) y ve al mercado."
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Prensa los panales en miel y cera."

@@ -4728,11 +4728,11 @@ msgstr "份数"
 msgid "Pottery stall"
 msgstr "陶器摊"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the farm."
-msgstr "按M（或右下工具箱里的“地图”），前往农场。"
+msgid "Press M (or the Map button, bottom right) and travel to the farm."
+msgstr "按M（或右下的“地图”按钮），前往农场。"
 
-msgid "Press M (or Map in the Toolkit, bottom right) and travel to the market."
-msgstr "按M（或右下工具箱里的“地图”），前往集市。"
+msgid "Press M (or the Map button, bottom right) and travel to the market."
+msgstr "按M（或右下的“地图”按钮），前往集市。"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "把蜂巢压成蜂蜜和蜂蜡。"

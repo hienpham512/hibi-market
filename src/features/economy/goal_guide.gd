@@ -18,13 +18,13 @@ static func where(g: GoalData) -> String:
 
 ## The steps, as [icon id, line] (lines already translated).
 ## D597 (the owner: "a lot of the task instructions are wrong since we changed many things"): every guide written
-## again for the game as it is now: the Map in the Toolkit (bottom right, M), farm buildings bought at Tama's farm
+## again for the game as it is now: the Map button (bottom right, M), farm buildings bought at Tama's farm
 ## store and placed with Build anywhere on your land, stalls set up from their Setup tab, customers' orders taken and
 ## delivered from Orders, spirits paying coins and tips.
 static func steps(g: GoalData) -> Array:
 	var kind := String(g.kind)
-	var to_farm: Array = ["farm", GameLanguage.t("Press M (or Map in the Toolkit, bottom right) and travel to the farm.")]
-	var to_market: Array = ["market", GameLanguage.t("Press M (or Map in the Toolkit, bottom right) and travel to the market.")]
+	var to_farm: Array = ["farm", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the farm.")]
+	var to_market: Array = ["market", GameLanguage.t("Press M (or the Map button, bottom right) and travel to the market.")]
 	if kind.begins_with("make_"):
 		return [to_farm,
 			["build", GameLanguage.t("Click the workshop that makes it: its sign shows what it makes.")],
