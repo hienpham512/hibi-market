@@ -7077,3 +7077,15 @@ not a crown or eaves), worked out once in the object's own space, then turned an
 legs' share on the chest, root, spine or head fell from 6–57% to 0–4%; four keep some (kitsune lady 31%, ferryman 27%,
 nekomata 11%, Iwao 8%): their feet follow only the leg bones, the rest is long robes, hems and hanging sleeves on the
 spine, as it should. Before/after walking renders: docs/screenshots/rerig_walk_0..2.png (local).
+
+## D578 — Walking as the hero, third person (14 Dec 2026)
+The owner: "the player can become a character in third person and walk on the map". Changes the GDD's "no walking
+avatar" (CLAUDE.md updated); still no customization. Chosen: a new fixed hero (the grandchild who took on grandmother's
+farm: docs/cast.md p00_hero, its Tripo prompt), a Walk button (Toolkit, and V) switching from the usual overhead camera,
+walking and exploring first (interactions later), WASD and the mouse. WalkMode (src/features/walk/walk_mode.gd): the hero
+appears where the camera looks; a camera follows behind; WASD walks relative to the view, Shift runs, the right mouse
+button turns the view, the wheel zooms; V or Esc back to the usual view (the view comes back over the hero); the hero
+walks on the ground, bridges and piers (walk_height), never into deep water or through a building or a stall (their
+ground outlines, Footprint.object_rect), sliding along walls; switching places or opening build mode ends it.
+data/player/hero.tres: Ren's model as a stand-in until the hero's own is made. Probe tools/smoke/walk_probe.gd.
+Not yet: the camera kept clear of things between it and the hero; interactions while walking.

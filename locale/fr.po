@@ -2118,6 +2118,9 @@ msgstr "Finition soignée"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "De bons produits, de bonnes gens. Je reviendrai chaque semaine !"
 
+msgid "Finish building first"
+msgstr "Terminez d'abord la construction"
+
 msgid "Firefly"
 msgstr "Luciole"
 
@@ -6324,11 +6327,17 @@ msgstr "Attendez que le premier client arrive au comptoir."
 msgid "Waking the farm…"
 msgstr "Réveil de la ferme…"
 
+msgid "Walk (V)"
+msgstr "Marcher (V)"
+
 msgid "Walked away from a line"
 msgstr "Partis de la file"
 
 msgid "Walked away from a line: %d"
 msgstr "Partis d'une file : %d"
+
+msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Marche : WASD pour marcher · Maj pour courir · clic droit pour tourner la vue · molette pour zoomer · V ou Échap pour arrêter"
 
 msgid "Walls"
 msgstr "Murs"
@@ -6584,6 +6593,9 @@ msgstr "Yoshi a décidé ce qu'il veut devenir : marchand, comme vous. Il demand
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dit qu'il n'est qu'un garçon ordinaire, mais ses sandales ordinaires sont en soie."
+
+msgid "You"
+msgstr "Vous"
 
 msgid "You are here"
 msgstr "Vous êtes ici"

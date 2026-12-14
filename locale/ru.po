@@ -2118,6 +2118,9 @@ msgstr "Тонкая отделка"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
 
+msgid "Finish building first"
+msgstr "Сначала закончите стройку"
+
 msgid "Firefly"
 msgstr "Светлячок"
 
@@ -6324,11 +6327,17 @@ msgstr "Подождите, пока первый покупатель подо�
 msgid "Waking the farm…"
 msgstr "Будим ферму…"
 
+msgid "Walk (V)"
+msgstr "Гулять (V)"
+
 msgid "Walked away from a line"
 msgstr "Ушли из очереди"
 
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"
+
+msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Прогулка: WASD — идти · Shift — бежать · правая кнопка — поворот вида · колесо — приближение · V или Esc — выйти"
 
 msgid "Walls"
 msgstr "Стены"
@@ -6584,6 +6593,9 @@ msgstr "Ёси решил, кем хочет стать: торговцем, к�
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Ёси говорит, что он обычный мальчик, но его обычные сандалии сшиты из шёлка."
+
+msgid "You"
+msgstr "Вы"
 
 msgid "You are here"
 msgstr "Вы здесь"

@@ -60,6 +60,11 @@ func _ready() -> void:
 	hud.today_pressed.connect(open_today)
 	hud.map_pressed.connect(func() -> void: places.open_world_map())  # (D493: the Map in the bottom bar)
 	hud.photo_pressed.connect(open_photo)
+	walk = WalkMode.new()  # (D578: walking as the hero)
+	walk.name = "WalkMode"
+	walk.play = self
+	add_child(walk)
+	hud.walk_pressed.connect(walk.toggle)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
@@ -4636,6 +4641,10 @@ func _build_shot(name: String) -> void:
 
 
 # --- labels over things ------------------------------------------------------------------------------------------------
+
+## D578: walking as the hero, third person (WalkMode).
+var walk: WalkMode
+
 
 func _process(delta: float) -> void:
 	MarketCharacter.hidden_for_build = build.active or (builder != null and builder.active)  # (D575)

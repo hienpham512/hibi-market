@@ -777,3 +777,18 @@ Cute stylized chibi 3D creature for a cozy Japanese countryside market game. Sim
 Cute stylized chibi 3D creature for a cozy Japanese countryside market game. Simple soft rounded shapes, clear readable silhouette, soft flat hand-painted colours, a smooth blank face area (no eyes, no mouth; the face is painted later), standing pose, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a chibi grey heron. Outfit: a soft grey and white body on long thin legs, a slim beak. Hair/headwear: a thin black crest feather. Small details: none. Mood: calm. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.
 ```
 
+
+## 8. The player's hero — 1 (D578)
+
+The player, walking in third person (the Walk button, V). No customization: one fixed hero. Until this model is made,
+`data/player/hero.tres` uses Ren's model as a stand-in; when it is generated and set up like the cast, point that file
+at `assets/models/characters/p00_hero/char_hero_p00_hero.glb`.
+
+### p00_hero — the grandchild (you)
+*The player.* The grandchild who came from the city to take on grandmother's farm and bring the town back to life.
+Proportion class: **adult** (4.25 heads, about 1.35 m). Polycount in Tripo: **10,000**. Save as
+`art_source/characters/p00_hero/raw/p00_hero_raw.glb`.
+
+```
+Stylized anime chibi 3D game character for a cozy Japanese countryside market game. Round head with soft rounded cheeks and a smooth blank face (no eyes, no nose, no mouth), full soft hair volume in a few large clumps, simple hands. Proportions (adult, fixed for the whole cast): exactly 4.25 heads tall; the head is about 24% of the total height; the head is narrower than the shoulders; an adult body with a clear waist; legs about 1.7 heads long; total height about 1.35 m in a cast where an average adult is 1.35 m. Like a soft stylized collectible figure: a round head that is big but not huge, a natural small body with visible neck, simple hands with fingers. The head is never oversized or tiny for the age. Hand-painted look with soft flat colours in a warm earthy palette: cream, straw yellow, indigo, vermilion, moss green, warm brown. Clothes as simple volumes with few folds and painted patterns. Clear readable silhouette, simple soft shapes, no fine detail. T-pose with arms straight out to the sides and palms down, legs slightly apart, feet flat, empty hands, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a young adult newcomer from the city, slim, friendly, a little sporty. Outfit: an indigo work jacket (noragi) with rolled sleeves over a cream shirt, loose straw-yellow work trousers tied at the ankle, sturdy brown sandals with tabi socks, a small cloth satchel on a strap across the body. Hair/headwear: short soft dark brown hair with a side fringe; a cream tenugui towel tied loosely round the neck. Small details: grandmother's little red omamori charm hanging from the satchel. Mood: cheerful and curious. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.
+```

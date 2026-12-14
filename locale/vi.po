@@ -2118,6 +2118,9 @@ msgstr "Hoàn thiện tinh xảo"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
 
+msgid "Finish building first"
+msgstr "Hãy xây xong trước"
+
 msgid "Firefly"
 msgstr "Đom đóm"
 
@@ -6324,11 +6327,17 @@ msgstr "Chờ khách đầu tiên tới quầy."
 msgid "Waking the farm…"
 msgstr "Đang đánh thức nông trại…"
 
+msgid "Walk (V)"
+msgstr "Đi bộ (V)"
+
 msgid "Walked away from a line"
 msgstr "Bỏ hàng đi về"
 
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"
+
+msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Đi bộ: WASD để đi · Shift để chạy · chuột phải xoay góc nhìn · con lăn phóng to · V hoặc Esc để dừng"
 
 msgid "Walls"
 msgstr "Tường"
@@ -6584,6 +6593,9 @@ msgstr "Yoshi đã quyết định mình muốn làm gì: một người buôn, 
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép bình thường của cậu lại làm bằng lụa."
+
+msgid "You"
+msgstr "Bạn"
 
 msgid "You are here"
 msgstr "Bạn đang ở đây"

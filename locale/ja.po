@@ -2118,6 +2118,9 @@ msgstr "丁寧な仕上げ"
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
 
+msgid "Finish building first"
+msgstr "先に建築を終えましょう"
+
 msgid "Firefly"
 msgstr "蛍"
 
@@ -6324,11 +6327,17 @@ msgstr "先頭のお客さんがカウンターに着くまで待ちましょう
 msgid "Waking the farm…"
 msgstr "畑を起こしています…"
 
+msgid "Walk (V)"
+msgstr "歩く (V)"
+
 msgid "Walked away from a line"
 msgstr "列から帰った人"
 
 msgid "Walked away from a line: %d"
 msgstr "行列から帰った人：%d"
+
+msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "歩く：WASDで歩く · Shiftで走る · 右ドラッグで向きを変える · ホイールで近く・遠く · VかEscで終わる"
 
 msgid "Walls"
 msgstr "壁"
@@ -6584,6 +6593,9 @@ msgstr "義は将来の夢を決めました。あなたのような商人にな
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "義はただの普通の男の子だと言いますが、その普通の草履は絹でできています。"
+
+msgid "You"
+msgstr "あなた"
 
 msgid "You are here"
 msgstr "現在地"
