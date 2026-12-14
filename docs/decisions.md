@@ -7089,3 +7089,10 @@ walks on the ground, bridges and piers (walk_height), never into deep water or t
 ground outlines, Footprint.object_rect), sliding along walls; switching places or opening build mode ends it.
 data/player/hero.tres: Ren's model as a stand-in until the hero's own is made. Probe tools/smoke/walk_probe.gd.
 Not yet: the camera kept clear of things between it and the hero; interactions while walking.
+
+## D579 — The hero is Hana; E uses what is in front; the camera keeps clear (14 Dec 2026)
+The owner: "use a character we have, don't make a new one". The walking hero is Hana (c01_hana, the cast standard);
+her own character (a customer or a resident) is hidden while you walk as her (never two of her); docs/cast.md's p00
+prompt replaced by that note; data/player/hero.tres removed. E uses what is 1.6 m in front of her as a click there
+would (a stall opened its window in the probe). The camera comes in front of the nearest building or piece between it
+and her (the game's mesh ray test on what stands near, ten times a second). Probe tools/smoke/walk_probe.gd.

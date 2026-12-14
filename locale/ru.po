@@ -6336,8 +6336,8 @@ msgstr "Ушли из очереди"
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"
 
-msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Прогулка: WASD — идти · Shift — бежать · правая кнопка — поворот вида · колесо — приближение · V или Esc — выйти"
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Прогулка: WASD — идти · Shift — бежать · E — использовать · правая кнопка — поворот вида · колесо — приближение · V или Esc — выйти"
 
 msgid "Walls"
 msgstr "Стены"
@@ -6593,9 +6593,6 @@ msgstr "Ёси решил, кем хочет стать: торговцем, к�
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Ёси говорит, что он обычный мальчик, но его обычные сандалии сшиты из шёлка."
-
-msgid "You"
-msgstr "Вы"
 
 msgid "You are here"
 msgstr "Вы здесь"

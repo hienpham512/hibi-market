@@ -6336,8 +6336,8 @@ msgstr "Aus der Schlange gegangen"
 msgid "Walked away from a line: %d"
 msgstr "Aus der Schlange gegangen: %d"
 
-msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Gehen: WASD gehen · Umschalt rennen · rechte Maustaste dreht die Sicht · Mausrad zoomt · V oder Esc beendet"
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Gehen: WASD gehen · Umschalt rennen · E benutzen · rechte Maustaste dreht die Sicht · Mausrad zoomt · V oder Esc beendet"
 
 msgid "Walls"
 msgstr "Wände"
@@ -6593,9 +6593,6 @@ msgstr "Yoshi weiß jetzt, was er werden will: Händler, wie du. Er fragt, ob er
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi sagt, er sei nur ein gewöhnlicher Junge, aber seine gewöhnlichen Sandalen sind aus Seide."
-
-msgid "You"
-msgstr "Du"
 
 msgid "You are here"
 msgstr "Du bist hier"

@@ -6336,8 +6336,8 @@ msgstr "Partis de la file"
 msgid "Walked away from a line: %d"
 msgstr "Partis d'une file : %d"
 
-msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Marche : WASD pour marcher · Maj pour courir · clic droit pour tourner la vue · molette pour zoomer · V ou Échap pour arrêter"
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Marche : WASD pour marcher · Maj pour courir · E pour utiliser · clic droit pour tourner la vue · molette pour zoomer · V ou Échap pour arrêter"
 
 msgid "Walls"
 msgstr "Murs"
@@ -6593,9 +6593,6 @@ msgstr "Yoshi a décidé ce qu'il veut devenir : marchand, comme vous. Il demand
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dit qu'il n'est qu'un garçon ordinaire, mais ses sandales ordinaires sont en soie."
-
-msgid "You"
-msgstr "Vous"
 
 msgid "You are here"
 msgstr "Vous êtes ici"

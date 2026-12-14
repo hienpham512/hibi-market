@@ -6336,8 +6336,8 @@ msgstr "줄에서 떠난 손님"
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"
 
-msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "걷기: WASD 걷기 · Shift 달리기 · 오른쪽 마우스로 시점 돌리기 · 휠로 확대 · V 또는 Esc로 끝내기"
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "걷기: WASD 걷기 · Shift 달리기 · E 사용 · 오른쪽 마우스로 시점 돌리기 · 휠로 확대 · V 또는 Esc로 끝내기"
 
 msgid "Walls"
 msgstr "벽"
@@ -6593,9 +6593,6 @@ msgstr "요시는 되고 싶은 걸 정했어요. 당신 같은 상인이요. �
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚신은 비단으로 만들어졌어요."
-
-msgid "You"
-msgstr "나"
 
 msgid "You are here"
 msgstr "현재 위치"

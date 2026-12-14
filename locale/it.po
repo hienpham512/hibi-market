@@ -6336,8 +6336,8 @@ msgstr "Andati via dalla fila"
 msgid "Walked away from a line: %d"
 msgstr "Andati via da una fila: %d"
 
-msgid "Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Camminare: WASD per camminare · Maiusc per correre · tasto destro ruota la vista · rotella per lo zoom · V o Esc per smettere"
+msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
+msgstr "Camminare: WASD per camminare · Maiusc per correre · E per usare · tasto destro ruota la vista · rotella per lo zoom · V o Esc per smettere"
 
 msgid "Walls"
 msgstr "Muri"
@@ -6593,9 +6593,6 @@ msgstr "Yoshi ha deciso cosa vuole fare: il mercante, come te. Chiede di aiutare
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dice di essere solo un ragazzo qualunque, ma i suoi sandali qualunque sono di seta."
-
-msgid "You"
-msgstr "Tu"
 
 msgid "You are here"
 msgstr "Sei qui"

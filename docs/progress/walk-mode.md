@@ -7,7 +7,8 @@ Branch: `feature/walk-mode`.
   behind; WASD (relative to the view), Shift to run, right mouse to turn the view, wheel to zoom; V or Esc to stop.
 - Walks on ground, bridges and piers; not into deep water or through buildings and stalls (slides along them).
 - Ends on switching places or opening build mode.
-- Hero data `data/player/hero.tres` with a stand-in model (Ren); the hero's Tripo prompt in `docs/cast.md` (p00_hero).
+- The hero is Hana (D579); her own character hides while you walk as her.
+- E uses what is in front of her (as a click there); the camera comes in front of whatever is between it and her.
 - Translations for the new texts; tests 444 passed; smoke play clean; probe `tools/smoke/walk_probe.gd` (walked 3.9 m).
 
 ## How to test
@@ -15,7 +16,5 @@ Load a game, open the Toolkit, press Walk (or press V). Walk with WASD, run with
 turn the view, scroll to zoom. Press V or Esc to go back.
 
 ## Not done yet
-- The hero's own model (generate p00_hero in Tripo from docs/cast.md, set it up like the cast, point hero.tres at it).
-- The camera does not yet move in front of things between it and the hero (a parasol can hide them).
-- No interactions while walking (planned next: using fields, stalls and people from the walking view).
+- E reaches what is straight in front of her: no highlight yet of what E would use.
 - Not seen with a real keyboard and mouse yet, only through the probe.

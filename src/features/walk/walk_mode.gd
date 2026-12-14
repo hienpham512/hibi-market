@@ -5,9 +5,13 @@ extends Node
 ## The hero stands where the camera looks; a camera follows behind; WASD walks (relative to the view), Shift runs, the
 ## right mouse button turns the view, the wheel zooms; V or Esc goes back to the usual view. The hero walks on the ground,
 ## bridges and piers, never into deep water or through a building. Switching places or opening build mode ends it.
-## The hero's look: data/player/hero.tres (a stand-in until the hero's own model is made).
+## D579 (the owner: "use a character we have, don't make a new one"): the hero is Hana (the cast standard); her own
+## character is hidden while you walk as her, so there is never two of her. E uses what is in front of her (as a click
+## there would); the camera comes in front of a wall or a stall between it and her.
 
-const HERO: String = "res://data/player/hero.tres"
+const HERO: String = "res://data/characters/c01_hana.tres"
+const HERO_ID: StringName = &"c01_hana"
+const USE_REACH: float = 1.6  # (metres in front of her that E reaches)
 const WALK_SPEED: float = 2.4  # (metres a second, at the world's scale)
 const RUN_SPEED: float = 4.6
 const TURN_RADIANS_PER_PIXEL: float = 0.006
@@ -65,7 +69,7 @@ func start() -> void:
 	yaw = 0.0
 	_gather_blockers()
 	active = true
-	play.hud.hint(tr("Walking: WASD to walk · Shift to run · right mouse turns the view · wheel zooms · V or Esc to stop"))
+	play.hud.hint(tr("Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"))
 	_place_camera()
 
 
@@ -84,6 +88,7 @@ func stop() -> void:
 		hero.queue_free()
 	if cam != null and is_instance_valid(cam):
 		cam.queue_free()
+	_show_her_twin(true)
 	hero = null
 	cam = null
 	play.hud.hint("")
@@ -153,7 +158,69 @@ func _process(delta: float) -> void:
 		hero.pace = 1.9 if Input.is_key_pressed(KEY_SHIFT) else 1.0
 	hero.walk_in_place = moving
 	hero.position.y = place.walk_height(hero.position.x, hero.position.z)
+	_show_her_twin(false)
+	_clear_t -= delta
+	if _clear_t <= 0.0:
+		_clear_t = 0.1
+		_clear_dist = _camera_room()
 	_place_camera()
+
+
+## Hana's own character (a customer, a resident) out of sight while you walk as her; back after.
+func _show_her_twin(on: bool) -> void:
+	var market := place as MarketBase if place != null and is_instance_valid(place) else null
+	if market == null:
+		return
+	var twin: Variant = market.present_ids.get(HERO_ID)
+	if twin is Node3D and is_instance_valid(twin):
+		(twin as Node3D).visible = on
+
+
+## How far the camera may stand behind her: in front of the nearest building or piece between them (the game's own
+## ray test on the meshes of what stands near; a few times a second).
+var _clear_t: float = 0.0
+var _clear_dist: float = DIST_MAX
+
+
+func _camera_room() -> float:
+	if hero == null:
+		return dist
+	var target: Vector3 = hero.position + Vector3(0, 1.2, 0)
+	var back := Vector3(sin(yaw), 0.0, cos(yaw)) * cos(pitch) + Vector3.UP * sin(pitch)
+	var nearest: float = dist
+	var near: Array = place.building_nodes.values()
+	var market := place as MarketBase
+	if market != null and market.world != null:
+		near.append_array(market.world.nodes.values())
+	var reach2: float = (dist + 4.0) * (dist + 4.0)
+	for n: Variant in near:
+		if not (n is Node3D) or not is_instance_valid(n) or not (n as Node3D).visible:
+			continue
+		var p: Vector3 = (n as Node3D).global_position
+		if Vector2(p.x - hero.position.x, p.z - hero.position.z).length_squared() > reach2:
+			continue
+		var hit: float = play._ray_hits(n as Node3D, target, back)
+		if hit < nearest:
+			nearest = hit
+	return maxf(DIST_MIN * 0.5, nearest - 0.35)
+
+
+## E: what is just in front of her, used as if clicked there (a field, a stall, a person, a tree…).
+func _use_in_front() -> void:
+	if hero == null or cam == null:
+		return
+	var front := Vector3(sin(hero.rotation.y), 0.0, cos(hero.rotation.y))
+	var spot: Vector3 = hero.position + front * USE_REACH + Vector3(0, 0.6, 0)
+	if cam.is_position_behind(spot):
+		return
+	var at: Vector2 = cam.unproject_position(spot)
+	for down: bool in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		e.position = at
+		e.global_position = at
+		get_viewport().push_input(e)
 
 
 func _place_camera() -> void:
@@ -161,7 +228,7 @@ func _place_camera() -> void:
 		return
 	var target: Vector3 = hero.position + Vector3(0, 1.2, 0)
 	var back := Vector3(sin(yaw), 0.0, cos(yaw)) * cos(pitch) + Vector3.UP * sin(pitch)
-	var at: Vector3 = target + back * dist
+	var at: Vector3 = target + back * minf(dist, _clear_dist)  # (D579: in front of what is in the way)
 	var ground: float = place.walk_height(at.x, at.z) + 0.4
 	at.y = maxf(at.y, ground)  # (never under the ground on a slope)
 	cam.global_position = at
@@ -179,6 +246,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
 		stop()
+		get_viewport().set_input_as_handled()
+		return
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_E and not _typing():
+		_use_in_front()  # (D579)
 		get_viewport().set_input_as_handled()
 		return
 	var mm := event as InputEventMouseMotion

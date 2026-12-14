@@ -48,6 +48,13 @@ func _process(_delta: float) -> bool:
 		var h = pl.play.walk.hero
 		print("WALK moved %.2f m, standing at y %.2f" % [Vector2(h.position.x - from.x, h.position.z - from.z).length(), h.position.y])
 		pl.play.walk.yaw += 1.2
+	if frame == 400:
+		print("WALK hero is ", pl.play.walk.hero.model_scene.resource_path.get_file(), "; camera room %.2f m of %.2f" % [pl.play.walk._clear_dist, pl.play.walk.dist])
+		_key(KEY_E, true)
+		_key(KEY_E, false)
+	if frame == 420:
+		var w = pl.play._window
+		print("WALK after E: window ", (w.title if w != null and is_instance_valid(w) else "none"), ", panel ", pl.hud.panel.visible)
 	if frame == 430:
 		root.get_texture().get_image().save_png("res://docs/screenshots/walk_moved.png")
 		pl.play.walk.stop()
