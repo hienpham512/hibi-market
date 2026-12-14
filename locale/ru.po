@@ -3147,6 +3147,9 @@ msgstr "Холодно: покупатели едят быстро и уходя
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "Жарко: покупатели ищут тень и места у воды."
 
+msgid "It is still day: night comes at 7 pm, in about %d minutes."
+msgstr "Ещё день: ночь наступит в 19:00, примерно через %d мин."
+
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Ветрено: лёгкие сиденья и зонтики не используются."
 
@@ -3710,6 +3713,9 @@ msgstr "Макс."
 
 msgid "Max level"
 msgstr "Максимальный уровень"
+
+msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
+msgstr "А пока отправляйтесь на ферму: выращивайте и делайте товары к ночи."
 
 msgid "Medium"
 msgstr "Среднее"
@@ -4406,12 +4412,6 @@ msgstr "Открыть книгу покупателей"
 
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
-
-msgid "Open the map (bottom left) and travel to the farm."
-msgstr "Откройте карту (внизу слева) и отправляйтесь на ферму."
-
-msgid "Open the map (bottom left) and travel to the market."
-msgstr "Откройте карту (внизу слева) и отправляйтесь на рынок."
 
 msgid "Open the market once to see your places here."
 msgstr "Откройте рынок хотя бы раз, чтобы увидеть здесь свои лавки."
@@ -5705,6 +5705,9 @@ msgstr "Ступень %d: %d мест, на %d%% быстрее · уровен
 
 msgid "Stepping stones"
 msgstr "Камни-ступени"
+
+msgid "Stock your stalls before dusk, so they are full when the spirits come."
+msgstr "Наполните прилавки до заката, чтобы к приходу духов всё было."
 
 msgid "Stock your stalls: click a stall and open Setup."
 msgstr "Наполните прилавки: щёлкните прилавок и откройте «Подготовка»."

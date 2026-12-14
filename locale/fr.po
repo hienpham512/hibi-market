@@ -3147,6 +3147,9 @@ msgstr "Il fait froid : les clients mangent vite et partent tôt, sauf à l'abri
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "Il fait chaud : les clients veulent de l'ombre et des places au bord de l'eau."
 
+msgid "It is still day: night comes at 7 pm, in about %d minutes."
+msgstr "Il fait encore jour : la nuit tombe à 19 h, dans environ %d minutes."
+
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Il y a du vent : sièges légers et parasols sont inutilisables."
 
@@ -3710,6 +3713,9 @@ msgstr "Max"
 
 msgid "Max level"
 msgstr "Niveau max"
+
+msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
+msgstr "En attendant, allez à la ferme : cultivez et fabriquez pour la nuit."
 
 msgid "Medium"
 msgstr "Moyen"
@@ -4406,12 +4412,6 @@ msgstr "Ouvrir le livre des clients"
 
 msgid "Open the Customer Book (B)"
 msgstr "Ouvrir le livre des clients (B)"
-
-msgid "Open the map (bottom left) and travel to the farm."
-msgstr "Ouvrez la carte (en bas à gauche) et allez à la ferme."
-
-msgid "Open the map (bottom left) and travel to the market."
-msgstr "Ouvrez la carte (en bas à gauche) et allez au marché."
 
 msgid "Open the market once to see your places here."
 msgstr "Ouvrez le marché une fois pour voir vos stands ici."
@@ -5705,6 +5705,9 @@ msgstr "Étape %d : %d places, %d%% plus rapide · niveau %d"
 
 msgid "Stepping stones"
 msgstr "Pas japonais"
+
+msgid "Stock your stalls before dusk, so they are full when the spirits come."
+msgstr "Garnissez vos étals avant le crépuscule, pour qu'ils soient pleins à l'arrivée des esprits."
 
 msgid "Stock your stalls: click a stall and open Setup."
 msgstr "Garnissez vos étals : cliquez un étal et ouvrez Préparation."

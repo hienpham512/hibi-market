@@ -85,6 +85,15 @@ static func steps(g: GoalData) -> Array:
 				["person", GameLanguage.t("Customers walk by and buy what they like: the coins come in by themselves.")],
 				["orders", GameLanguage.t("Some customers ask for something: click them, Take the order, then deliver it from Orders.")]]
 		"sell_night":
+			# D626 (the owner: "if it isn't night yet, tell the player to go to the farm, grow and make things, and prepare
+			# to sell when the night comes"): by day, how long until 7 pm, and what to do meanwhile
+			var hour: float = GameClock.hour()
+			if hour >= 5.0 and hour < 19.0:
+				var wait: int = maxi(1, ceili((19.0 - hour) * 60.0 / 60.0))  # (a game hour is a real minute)
+				return [["moon", GameLanguage.t("It is still day: night comes at 7 pm, in about %d minutes.") % wait],
+					["farm", GameLanguage.t("Meanwhile, go to the farm: grow crops and make goods for the night.")],
+					["shop", GameLanguage.t("Stock your stalls before dusk, so they are full when the spirits come.")],
+					["coin", GameLanguage.t("They pay in coins, and sometimes leave a tip of kokorozuke.")]]
 			return [["shop", GameLanguage.t("Keep your stalls stocked after 7 pm: spirits shop at night.")],
 				["coin", GameLanguage.t("They pay in coins, and sometimes leave a tip of kokorozuke.")],
 				["lantern", GameLanguage.t("Lanterns bring more of them.")]]

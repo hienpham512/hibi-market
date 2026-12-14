@@ -3147,6 +3147,9 @@ msgstr "寒い：屋根のある所か暖かい所に座れないと、お客さ
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "暑い：お客さんは日陰と水辺の席を求めます。"
 
+msgid "It is still day: night comes at 7 pm, in about %d minutes."
+msgstr "まだ昼です：夜は夜7時、あと約%d分で来ます。"
+
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "風が強い：軽い席や日傘は使えません。"
 
@@ -3710,6 +3713,9 @@ msgstr "最大"
 
 msgid "Max level"
 msgstr "最大レベル"
+
+msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
+msgstr "その間に農場へ：夜に向けて作物を育て、品を作りましょう。"
 
 msgid "Medium"
 msgstr "中"
@@ -4406,12 +4412,6 @@ msgstr "お客さん図鑑を開く"
 
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
-
-msgid "Open the map (bottom left) and travel to the farm."
-msgstr "地図（左下）を開いて畑へ移動しましょう。"
-
-msgid "Open the map (bottom left) and travel to the market."
-msgstr "地図（左下）を開いて市場へ移動しましょう。"
 
 msgid "Open the market once to see your places here."
 msgstr "一度市場を開くと、ここに表示されます。"
@@ -5705,6 +5705,9 @@ msgstr "段階%d：%d枠、%d%%速い・レベル%d"
 
 msgid "Stepping stones"
 msgstr "飛び石"
+
+msgid "Stock your stalls before dusk, so they are full when the spirits come."
+msgstr "日暮れ前に屋台を満たし、妖怪が来たときに品が揃っているように。"
 
 msgid "Stock your stalls: click a stall and open Setup."
 msgstr "屋台に品を置きます：屋台をクリックして「準備」。"

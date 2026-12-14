@@ -3147,6 +3147,9 @@ msgstr "天冷：顾客若坐不到有顶或暖和的地方，就会吃得快、
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "天热：顾客想要阴凉和水边的座位。"
 
+msgid "It is still day: night comes at 7 pm, in about %d minutes."
+msgstr "现在还是白天：晚上7点入夜，大约还有%d分钟。"
+
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "风大：轻便座椅和阳伞不能用。"
 
@@ -3710,6 +3713,9 @@ msgstr "最多"
 
 msgid "Max level"
 msgstr "最高等级"
+
+msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
+msgstr "这段时间去农场：为夜里种作物、做货物。"
 
 msgid "Medium"
 msgstr "中"
@@ -4406,12 +4412,6 @@ msgstr "打开顾客图鉴"
 
 msgid "Open the Customer Book (B)"
 msgstr "打开客人图鉴（B）"
-
-msgid "Open the map (bottom left) and travel to the farm."
-msgstr "打开地图（左下角），前往农场。"
-
-msgid "Open the map (bottom left) and travel to the market."
-msgstr "打开地图（左下角），前往市集。"
 
 msgid "Open the market once to see your places here."
 msgstr "打开一次集市，这里就会显示你的店铺。"
@@ -5705,6 +5705,9 @@ msgstr "阶段 %d：%d 个位置，快 %d%% · 等级 %d"
 
 msgid "Stepping stones"
 msgstr "踏脚石"
+
+msgid "Stock your stalls before dusk, so they are full when the spirits come."
+msgstr "黄昏前给摊位上满货，妖怪来时货架是满的。"
 
 msgid "Stock your stalls: click a stall and open Setup."
 msgstr "给摊位上货：点一个摊位，打开“布置”。"

@@ -260,7 +260,8 @@ func show_chapter_hint() -> void:
 		return
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
-		hud.toast(tr("Open the map (bottom left) and travel to the farm.") if where == "farm" else tr("Open the map (bottom left) and travel to the market."))
+		hud.toast(tr("Press M (or the Map button, bottom right) and travel to the farm.") if where == "farm"
+			else tr("Press M (or the Map button, bottom right) and travel to the market."))  # (D626: the Map is beside the Toolkit now)
 		hud.point_at(places.switch_ui._map_button if places.switch_ui != null else null)
 		return
 	var target: Variant = hint_target(g)

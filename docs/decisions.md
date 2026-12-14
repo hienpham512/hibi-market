@@ -7427,3 +7427,10 @@ The owner: "maybe add using rush too, for the tea plant and making tea". Chapter
 tea" (rush_field), harvest it, make green tea, "Rush the green tea being made" (rush_make), sell. The rush rule records
 which kind was rushed (a field, or a workshop's batch or job); each task has its guide (the growing field's or the
 working workshop's Rush, for a few coins or kokorozuke).
+
+## D626 — "Sell to spirits at night" says what to do by day (14 Dec 2026)
+The owner (chapter 5's night task in daytime): "if it isn't night yet, tell the player to go to the farm, grow and make
+things, and prepare to sell when night comes". The task's guide (and its "?" hint) by day: "It is still day: night
+comes at 7 pm, in about N minutes" (a game hour is a real minute), then go to the farm to grow and make, and stock the
+stalls before dusk; at night, as before. The "?" hint's travel line says "the Map button, bottom right" (it still said
+"bottom left").

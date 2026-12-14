@@ -3147,6 +3147,9 @@ msgstr "Trời lạnh: khách ăn nhanh và về sớm nếu không ngồi đư�
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "Trời nóng: khách muốn bóng râm và chỗ ngồi gần nước."
 
+msgid "It is still day: night comes at 7 pm, in about %d minutes."
+msgstr "Vẫn đang ban ngày: đêm đến lúc 7 giờ tối, khoảng %d phút nữa."
+
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Trời gió: không dùng được ghế nhẹ và dù che."
 
@@ -3710,6 +3713,9 @@ msgstr "Tối đa"
 
 msgid "Max level"
 msgstr "Cấp tối đa"
+
+msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
+msgstr "Trong lúc đó, hãy về trang trại: trồng trọt và làm hàng cho buổi tối."
 
 msgid "Medium"
 msgstr "Trung bình"
@@ -4406,12 +4412,6 @@ msgstr "Mở sổ khách hàng"
 
 msgid "Open the Customer Book (B)"
 msgstr "Mở sổ tay khách hàng (B)"
-
-msgid "Open the map (bottom left) and travel to the farm."
-msgstr "Mở bản đồ (góc dưới bên trái) và đi tới nông trại."
-
-msgid "Open the map (bottom left) and travel to the market."
-msgstr "Mở bản đồ (góc dưới bên trái) và đi tới chợ."
 
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
@@ -5705,6 +5705,9 @@ msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
 
 msgid "Stepping stones"
 msgstr "Đá bước"
+
+msgid "Stock your stalls before dusk, so they are full when the spirits come."
+msgstr "Bày đầy sạp trước hoàng hôn, để khi yêu quái tới là có hàng."
 
 msgid "Stock your stalls: click a stall and open Setup."
 msgstr "Bày hàng lên sạp: nhấn vào sạp và mở Bày hàng."

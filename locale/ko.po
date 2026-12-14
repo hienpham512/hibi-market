@@ -3147,6 +3147,9 @@ msgstr "추워요: 지붕 있거나 따뜻한 곳에 앉지 못하면 손님들�
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "더워요: 손님들은 그늘과 물가 자리를 원해요."
 
+msgid "It is still day: night comes at 7 pm, in about %d minutes."
+msgstr "아직 낮이에요: 밤은 오후 7시, 약 %d분 뒤에 와요."
+
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
 
@@ -3710,6 +3713,9 @@ msgstr "최대"
 
 msgid "Max level"
 msgstr "최대 레벨"
+
+msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
+msgstr "그동안 농장에 가서 밤을 위해 작물을 키우고 물건을 만드세요."
 
 msgid "Medium"
 msgstr "보통"
@@ -4406,12 +4412,6 @@ msgstr "손님 도감 열기"
 
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
-
-msgid "Open the map (bottom left) and travel to the farm."
-msgstr "지도(왼쪽 아래)를 열고 농장으로 이동하세요."
-
-msgid "Open the map (bottom left) and travel to the market."
-msgstr "지도(왼쪽 아래)를 열고 시장으로 이동하세요."
 
 msgid "Open the market once to see your places here."
 msgstr "시장을 한 번 열면 여기에 보여요."
@@ -5705,6 +5705,9 @@ msgstr "%d단계: %d칸, %d%% 빠름 · 레벨 %d"
 
 msgid "Stepping stones"
 msgstr "징검돌"
+
+msgid "Stock your stalls before dusk, so they are full when the spirits come."
+msgstr "해 질 녘 전에 가판대를 채워 두면 요괴가 올 때 가득해요."
 
 msgid "Stock your stalls: click a stall and open Setup."
 msgstr "가판대를 채우세요: 가판대를 클릭하고 준비를 여세요."
