@@ -7497,3 +7497,8 @@ sells it (GamePlay.sold_at_names, shared with the item cards).
 The owner's log: "_collect_animal: get_camera_3d on a null value" collecting eggs from the ready notice (D629) while at
 the market. The farm is not in the scene then; every place's camera is asked only while that place is shown (the
 animals, a pet's gift, a home's welcome and three more), the rest of the collecting goes through as before.
+
+## D637 — A ready notice shows what is ready (14 Dec 2026)
+The owner (Tofu press, Tea roaster ready, each with a star): "the icons are not right". The buildings' own icons are
+not full pictures, so the notices fell back to the star. A workshop's notice now shows the picture of what it made (its
+done job's recipe output), a pen's what its animals give (eggs, milk, wool); the building's icon only if neither has one.

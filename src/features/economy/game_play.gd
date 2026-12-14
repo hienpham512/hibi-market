@@ -9356,15 +9356,19 @@ func _ready_notes() -> void:
 		var id := String(slot.id)
 		var pen: bool = MarketRules.ANIMALS.has(id)
 		var done: bool = false
+		var pic: String = ""  # (D637, the owner: "the icons are not right" (a star): what is ready, its own picture)
 		if pen:
 			for i: int in MarketRules.pen(game, id).size():
 				if MarketRules.animal_state(game, id, i) == "ready":
 					done = true
+					pic = String(MarketRules.ANIMALS[id].get("product", ""))
 					break
 		elif not id.begins_with(StallKitchen.COOKING):
 			for job: Variant in MarketRules._jobs(game, id):
 				if game.now() >= int((job as Dictionary).get("start", 0)) + int((job as Dictionary).get("seconds", 0)):
 					done = true
+					var recipe: RecipeData = game.recipes.get(StringName(String((job as Dictionary).get("recipe", "")))) as RecipeData
+					pic = output_icon(recipe) if recipe != null else ""
 					break
 		if not done:
 			_ready_told.erase(id)
@@ -9374,8 +9378,9 @@ func _ready_notes() -> void:
 		_ready_told[id] = true
 		var name_text: String = tr(String(FARM_NAMES.get(MarketRules.base_of(id), slot.display_name)))
 		var line: String = (tr("%s: the animals are ready to collect") if pen else tr("%s is ready to collect")) % name_text
-		notify("ready", line + "  ·  " + tr("click to open it"), func() -> void: open_farm_building(id), "",
-			String(FARM_ICONS.get(MarketRules.base_of(id), "star")))
+		if pic.is_empty() or Icons.get_icon(pic) == null:
+			pic = String(FARM_ICONS.get(MarketRules.base_of(id), "star"))
+		notify("ready", line + "  ·  " + tr("click to open it"), func() -> void: open_farm_building(id), "", pic)
 
 
 ## D629: a farm building's window, from wherever the player is (its pen, or its workshop).
