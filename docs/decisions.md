@@ -7249,3 +7249,9 @@ list (it was "Woods"), and the item cards say "Iwao's shop in the forest".
 The owner (a picture of "2 stalls out of stock"): "show which stall, so the player can click it and it opens to fill
 the stock". The notices no longer merge: each stall that runs out (with no seller) has its own, "<its name> is out of
 stock: click to fill it", with its own picture; a click opens its Setup.
+
+## D601 — Fill shelf fills every place, the most it can, specials first (14 Dec 2026)
+The owner: "Fill shelf fills everything: every place on the shelf, the most of each, the specials first". It now
+takes every good the place sells that there is some of (shelf or storehouse): the ones on special first (×3 before
+×2), then those already on the shelf in their order, then the rest by how many there are; as many as the shelf has
+places, each at the most a place holds; goods with none left make room. The button stays on while a special waits.

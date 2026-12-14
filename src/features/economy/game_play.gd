@@ -3645,10 +3645,10 @@ func _can_fill(store: String, space: Vector2i, plan: Array, shelf: Dictionary) -
 	for g: Array in plan:
 		if int(g[1]) < space.y and game.count(StringName(String(g[0]))) > 0:
 			return true
-	if plan.size() < space.x:
-		for item: ItemData in game.items.values():
-			if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0:
-				return true
+	for item: ItemData in game.items.values():  # (D601: room for another, or a special waiting to go up front)
+		if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0 \
+				and (plan.size() < space.x or MarketRules.special(game, String(item.id)) > 1):
+			return true
 	return false
 
 
@@ -3824,23 +3824,39 @@ func _lasts_text(store: String, total: int) -> String:
 
 ## "Fill from storehouse" (game-flow 3.1): the goods already out first, then the most plentiful in the storehouse, up
 ## to the room; each as many as fit.
+## D601 (the owner: "Fill shelf fills everything: every place on the shelf, the most of each it can, the specials
+## first"): every good this place sells that there is some of (on the shelf or in the storehouse), the ones on special
+## first (the bigger special first), then those already on the shelf (in their order), then the rest by how many there
+## are; as many as the shelf has places, each at the most a place holds (or all there is).
 func _restock_all(slot: BuildingSlot) -> void:
 	var store := String(slot.id)
 	var space: Vector2i = MarketRules.room(game, store, slot.level)
 	var shelf: Dictionary = game.stock.get(store, {})
 	var plan: Array = _plan_of(store)
-	var extra: Array[ItemData] = []
-	for item: ItemData in _sorted_items(-1):
-		if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0:
-			extra.append(item)
-	extra.sort_custom(func(a: ItemData, b: ItemData) -> bool: return game.count(a.id) > game.count(b.id))
-	for item: ItemData in extra:
-		if plan.size() >= space.x:
-			break
-		plan.append([String(item.id), 0])
+	var was: Array[String] = []
 	for g: Array in plan:
-		g[1] = mini(space.y, int(shelf.get(String(g[0]), 0)) + game.count(StringName(String(g[0]))))
-	await _set_plan(slot, plan)
+		was.append(String(g[0]))
+	var have := func(id: String) -> int: return int(shelf.get(id, 0)) + game.count(StringName(id))
+	var goods: Array[ItemData] = []
+	for item: ItemData in _sorted_items(-1):
+		if String(item.store) == game.family_of(store) and int(have.call(String(item.id))) > 0:
+			goods.append(item)
+	goods.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		var sa: int = MarketRules.special(game, String(a.id))
+		var sb: int = MarketRules.special(game, String(b.id))
+		if sa != sb:
+			return sa > sb
+		var wa: int = was.find(String(a.id))
+		var wb: int = was.find(String(b.id))
+		if (wa >= 0) != (wb >= 0):
+			return wa >= 0
+		if wa >= 0:
+			return wa < wb
+		return int(have.call(String(a.id))) > int(have.call(String(b.id))))
+	var out: Array = []
+	for item: ItemData in goods.slice(0, space.x):
+		out.append([String(item.id), mini(space.y, int(have.call(String(item.id))))])
+	await _set_plan(slot, out)
 
 
 # --- the town: lots, homes, residents ---------------------------------------------------------------------------------
