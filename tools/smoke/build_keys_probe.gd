@@ -67,5 +67,14 @@ func _process(_delta: float) -> bool:
 		f.camera.target_zoom = 0.22
 	if frame == 680:
 		root.get_texture().get_image().save_png("res://docs/screenshots/keys_farm.png")
+		for k in pl.game.orchard:
+			if String(k).begins_with("tree:"):
+				var holder = pl.play._free_tree_node(f, String(k))
+				if holder != null:
+					pl.play.build._choose({"type": "tree", "key": String(k), "node": holder})
+					f.camera.target_position = holder.global_position
+					break
+	if frame == 800:
+		root.get_texture().get_image().save_png("res://docs/screenshots/keys_tree.png")
 		return true
 	return false

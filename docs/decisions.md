@@ -7067,3 +7067,13 @@ cell and how far from its middle they were set down (ox, oz, at most 3 m: Market
 ghost follows the mouse exactly. The farm's placing steps 1 cm. Over water a thing rests on the bed unless the Water
 button sets it afloat (market and farm). Footprint: a thin line (a shader, the same width however big) tracing the whole
 object's base, green or red, no fill.
+
+## D577 — The old soft patch, under what touches the ground; 27 more of the cast re-rigged (14 Dec 2026)
+The owner: "I don't like the new green square; use the old one; why is it larger than what touches the ground?" (a
+tree's patch spread under its whole crown). Footprint: the old soft patch again, sized by object_rect to the object's
+points within 0.5 m of its base (from the meshes' own vertices, as models are merged: a tree's trunk, a house's walls,
+not a crown or eaves), worked out once in the object's own space, then turned and moved with it.
+"Re-rig the other 27": the re-rig tool of D574 run on the 27 the scan found (each backed up in its work folder): their
+legs' share on the chest, root, spine or head fell from 6–57% to 0–4%; four keep some (kitsune lady 31%, ferryman 27%,
+nekomata 11%, Iwao 8%): their feet follow only the leg bones, the rest is long robes, hems and hanging sleeves on the
+spine, as it should. Before/after walking renders: docs/screenshots/rerig_walk_0..2.png (local).

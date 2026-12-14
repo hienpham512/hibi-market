@@ -4,29 +4,12 @@ extends RefCounted
 ## both build modes: soft see-through patches on the ground, green where it fits, red where not, a pale gold for the
 ## cells in front that need a path. The market draws them per grid cell; the farm (no grid) one rounded patch.
 
-## D571, D576 (the owner: "a thin line round its base"): a thin line tracing the whole object's base (object_rect), no
-## fill: green where it may stand, red where not.
-const OK: Color = Color(0.45, 1.0, 0.55, 0.95)
-const BAD: Color = Color(1.0, 0.36, 0.3, 0.95)
-const LINE_M: float = 0.07  # (the line's width, metres: the same however big the thing)
-const OUTLINE_SHADER: String = """
-shader_type spatial;
-render_mode unshaded, cull_disabled, shadows_disabled, depth_draw_never;
-uniform vec4 tint : source_color = vec4(0.45, 1.0, 0.55, 0.95);
-uniform float line_m = 0.07;
-varying vec2 size_m;
-void vertex() {
-	size_m = vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[2].xyz));
-}
-void fragment() {
-	vec2 d2 = min(UV, 1.0 - UV) * size_m;
-	float d = min(d2.x, d2.y);
-	float line = 1.0 - smoothstep(line_m * 0.6, line_m, d);
-	ALBEDO = tint.rgb;
-	ALPHA = tint.a * line;
-}
-"""
-static var _outline: Shader
+## D577 (the owner: "use the old one (the soft patch); why is it larger than what touches the ground?"): the old soft
+## patch, sized to what stands on the ground (object_rect: a tree's trunk, a house's walls, not its crown or eaves).
+const OK: Color = Color(0.55, 1.0, 0.62, 0.2)
+const BAD: Color = Color(1.0, 0.42, 0.36, 0.26)
+## How high above an object's lowest point a part may start and still count as standing on the ground.
+const GROUND_REACH: float = 0.5
 const FRONT: Color = Color(1.0, 0.86, 0.5, 0.16)
 const PICK: Color = Color(1.0, 0.88, 0.5, 0.16)  # (copying: the area chosen)
 
@@ -42,21 +25,58 @@ static func tint(mi: MeshInstance3D, colour: Color) -> void:
 		(mi.material_override as StandardMaterial3D).albedo_color = colour
 
 
-## D571: the ground under a whole object (all its meshes but its sign and ground shade), seen from above, world x/z.
+## D571, D577: the ground an object stands on, world x/z: its points reaching down to its base (within GROUND_REACH),
+## not what hangs over it (a crown, eaves, a sign), read from the meshes' own vertices (models are merged: a tree's
+## trunk and crown are one mesh); its ground shade and sign left out. Kept while the object stays where it is.
 static func object_rect(node: Node3D) -> Rect2:
+	var local: Rect2 = _local_base(node)
+	var t: Transform3D = node.global_transform
 	var r := Rect2()
 	var first: bool = true
+	for c: Vector2 in [local.position, Vector2(local.end.x, local.position.y), local.end, Vector2(local.position.x, local.end.y)]:
+		var w: Vector3 = t * Vector3(c.x, 0.0, c.y)
+		if first:
+			r = Rect2(w.x, w.z, 0, 0)
+			first = false
+		else:
+			r = r.expand(Vector2(w.x, w.z))
+	return r
+
+
+## The base in the object's own space, worked out once (it moves and turns every frame while held).
+static func _local_base(node: Node3D) -> Rect2:
+	var key: int = node.get_child_count()
+	if node.has_meta(&"base_key") and int(node.get_meta(&"base_key")) == key:
+		return node.get_meta(&"base_rect")
+	var inv: Transform3D = node.global_transform.affine_inverse()
+	var pts: PackedVector3Array = PackedVector3Array()
+	var base: float = INF
 	for mi: Node in node.find_children("*", "MeshInstance3D", true, false):
 		var top: Node = mi
 		while top.get_parent() != node and top.get_parent() != null:
 			top = top.get_parent()
-		if String(top.name).begins_with("Contact") or String(top.name).begins_with("Emblem"):
+		if String(top.name).begins_with("Contact") or String(top.name).begins_with("Emblem") or (mi as MeshInstance3D).mesh == null:
 			continue
-		var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
-		var br := Rect2(b.position.x, b.position.z, b.size.x, b.size.z)
-		r = br if first else r.merge(br)
-		first = false
-	return r if not first else Rect2(node.global_position.x, node.global_position.z, 0, 0)
+		var t: Transform3D = inv * (mi as MeshInstance3D).global_transform
+		var faces: PackedVector3Array = PlaceBase._faces_of((mi as MeshInstance3D).mesh)
+		for i: int in range(0, faces.size(), 3):  # (a point a triangle: enough for its outline)
+			var w: Vector3 = t * faces[i]
+			pts.append(w)
+			base = minf(base, w.y)
+	var r := Rect2()
+	var first: bool = true
+	var reach: float = GROUND_REACH / maxf(node.global_transform.basis.get_scale().y, 0.01)
+	for w: Vector3 in pts:
+		if w.y > base + reach:
+			continue
+		if first:
+			r = Rect2(w.x, w.z, 0, 0)
+			first = false
+		else:
+			r = r.expand(Vector2(w.x, w.z))
+	node.set_meta(&"base_key", key)
+	node.set_meta(&"base_rect", r)
+	return r
 
 
 static func soft_texture() -> ImageTexture:
@@ -78,12 +98,11 @@ static func soft_texture() -> ImageTexture:
 static func patch() -> MeshInstance3D:
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE
-	if _outline == null:
-		_outline = Shader.new()
-		_outline.code = OUTLINE_SHADER
-	var m := ShaderMaterial.new()
-	m.shader = _outline
-	m.set_shader_parameter(&"line_m", LINE_M)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_texture = soft_texture()
+	m.disable_receive_shadows = true
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
 	mi.material_override = m
