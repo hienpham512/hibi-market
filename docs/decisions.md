@@ -7902,3 +7902,9 @@ The owner: "the player can only order what is in their collection book; the fish
 once, so the player has to fish to fill the book". His card shows what he's catching and "What to catch": his water's
 catches as cards: those caught by the player can be chosen, up to 1/2/3 kinds at levels 1/2/3; the rest show "？ ·
 Catch it yourself first". He catches one of the ordered kinds each time (no order: his usual mostly-common catch).
+
+## D691 — Land deeds: their card from the land office, and where they come from (15 Dec 2026)
+The owner: "where do I get land deeds? Clicking one in the land office should open its details like other items". The
+deeds count in the office is clickable (its item card, like every item's); the card says they buy more market land
+(not rent: D663) and where they come from: found now and then (harvests, workshops, customers, gathering: Materials
+DROPS), the day's challenges' rewards and the grand reward packs.

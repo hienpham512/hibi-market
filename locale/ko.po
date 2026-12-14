@@ -705,6 +705,9 @@ msgstr "코인으로 서두르기 허용"
 msgid "Already at its highest level."
 msgstr "이미 최고 레벨이에요."
 
+msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
+msgstr "오늘의 도전(가끔 보상)과 특상 보상 꾸러미에서도"
+
 msgid "Also gives"
 msgstr "함께 나오는 것"
 
@@ -1562,6 +1565,9 @@ msgstr "내 땅 어디든 클릭하세요: 혼자 서 있어요."
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "맨땅을 클릭하면 괭이로 갈아요.\n갈아 둔 땅을 클릭하면 심을 씨앗을 골라요.\n자라는 작물을 클릭하면 남은 시간을, 다 익은 작물을 클릭하면 낫으로 수확해요.\n괭이나 낫을 든 채 다른 밭 위로 움직이면 계속돼요. 오른쪽 클릭으로 내려놓아요."
+
+msgid "Click for details"
+msgstr "클릭하면 자세히"
 
 msgid "Click one to take it in hand."
 msgstr "클릭하면 손에 들어요."
@@ -4350,8 +4356,8 @@ msgstr "자연"
 msgid "Need %d more %s"
 msgstr "%d개 더 필요해요: %s"
 
-msgid "Needed to rent more land at the market"
-msgstr "시장에서 땅을 더 빌릴 때 필요해요"
+msgid "Needed to buy more land at the market (the land office)"
+msgstr "시장에서 땅을 더 살 때 필요 (토지 사무소)"
 
 msgid "Needed to upgrade a building to level"
 msgstr "건물을 이 레벨로 올릴 때 필요해요"

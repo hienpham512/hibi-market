@@ -705,6 +705,9 @@ msgstr "允许用金币加速"
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
 
+msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
+msgstr "也来自每日挑战（不时的奖励）和豪华奖励包"
+
 msgid "Also gives"
 msgstr "还产出"
 
@@ -1562,6 +1565,9 @@ msgstr "在自己的土地上任意点击：它会单独立着。"
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "点击空地：用锄头翻土。\n点击翻好的土：选择要种的种子。\n点击生长中的作物查看剩余时间；点击成熟的作物用镰刀收获。\n手持锄头或镰刀时，在其他地块上移动即可继续。右键收起。"
+
+msgid "Click for details"
+msgstr "点击查看详情"
 
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
@@ -4350,8 +4356,8 @@ msgstr "自然"
 msgid "Need %d more %s"
 msgstr "还需要 %d 个%s"
 
-msgid "Needed to rent more land at the market"
-msgstr "在集市租更多土地时需要"
+msgid "Needed to buy more land at the market (the land office)"
+msgstr "在市场购买更多土地时需要（土地所）"
 
 msgid "Needed to upgrade a building to level"
 msgstr "把建筑升到这一级时需要"

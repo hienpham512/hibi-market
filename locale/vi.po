@@ -705,6 +705,9 @@ msgstr "Cho phép tăng tốc bằng xu"
 msgid "Already at its highest level."
 msgstr "Đã ở cấp cao nhất."
 
+msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
+msgstr "Cũng từ thử thách trong ngày (thỉnh thoảng làm phần thưởng) và gói thưởng thượng hạng"
+
 msgid "Also gives"
 msgstr "Cũng cho"
 
@@ -1562,6 +1565,9 @@ msgstr "Nhấn bất kỳ đâu trên đất của bạn: nó tự đứng."
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "Bấm vào đất trống: cuốc sẽ xới đất.\nBấm vào đất đã xới: chọn hạt giống để gieo.\nBấm vào cây đang lớn để xem còn bao lâu; bấm vào cây đã chín để thu hoạch bằng liềm.\nCầm cuốc hoặc liềm trong tay, lướt qua các ô khác để làm tiếp. Bấm chuột phải để cất đi."
+
+msgid "Click for details"
+msgstr "Nhấn để xem chi tiết"
 
 msgid "Click one to take it in hand."
 msgstr "Bấm để cầm lên tay."
@@ -4350,8 +4356,8 @@ msgstr "Thiên nhiên"
 msgid "Need %d more %s"
 msgstr "Cần thêm %d %s"
 
-msgid "Needed to rent more land at the market"
-msgstr "Cần để thuê thêm đất ở chợ"
+msgid "Needed to buy more land at the market (the land office)"
+msgstr "Cần để mua thêm đất ở chợ (văn phòng đất đai)"
 
 msgid "Needed to upgrade a building to level"
 msgstr "Cần để nâng công trình lên cấp"

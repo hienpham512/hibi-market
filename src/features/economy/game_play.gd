@@ -2483,7 +2483,7 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 		return
 	var open_now: bool = game.level >= int(spec[2])
 	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 26.0, Color("ffd27a")))
-	side.add_child(Icons.amount("land_deed", "%d/%d" % [game.count(&"land_deed"), deeds], 26.0, UiPanel.TEXT))
+	side.add_child(_info_amount("land_deed", "%d/%d" % [game.count(&"land_deed"), deeds]))  # (D691: its card on a click)
 	if not open_now:
 		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[2]), 26.0, UiStyle.MUTED))
 	var buy_b: Button = UiStyle.button(tr("Buy this land"), 11)  # (polish-04 #28: land is only bought)
@@ -10273,6 +10273,23 @@ func _no_keeper_for(_order: Dictionary) -> bool:
 	return _cover(["orders", "errands"]) != "now"
 
 
+## D691: an amount (a picture and its count) that opens the thing's card when clicked, as every item's does.
+func _info_amount(id: String, text: String) -> Control:
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = tr("Click for details")
+	var a: HBoxContainer = Icons.amount(id, text, 26.0, UiPanel.TEXT)
+	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for n: Node in a.find_children("*", "Control", true, false):
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(a)
+	b.custom_minimum_size = a.get_combined_minimum_size()
+	b.pressed.connect(func() -> void: open_info(id))
+	return b
+
+
 ## D686: an id as plain words when it has no name of its own ("tea_roaster" → "Tea roaster"): never an underscore shown.
 static func plain_words(id: Variant) -> String:
 	var t: String = String(id)
@@ -14058,8 +14075,9 @@ func _item_story(item: ItemData) -> Array:
 			upgrades.append(str(lv + 2))
 	if not upgrades.is_empty():  # (D604: what it is for)
 		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades)])
-	if id == "land_deed":
-		out.append(["land", tr("Needed to rent more land at the market"), ""])
+	if id == "land_deed":  # (D691, the owner: "where do I get land deeds?")
+		out.append(["land", tr("Needed to buy more land at the market (the land office)"), ""])
+		out.append(["star", tr("Also from the day's challenges (a reward now and then) and the grand reward packs"), ""])
 	if out.is_empty():
 		match item.kind:
 			ItemData.Kind.MATERIAL:

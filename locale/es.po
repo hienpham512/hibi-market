@@ -705,6 +705,9 @@ msgstr "Permitir acelerar con monedas"
 msgid "Already at its highest level."
 msgstr "Ya está al nivel máximo."
 
+msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
+msgstr "También de los desafíos del día (a veces como recompensa) y de los grandes paquetes"
+
 msgid "Also gives"
 msgstr "También da"
 
@@ -1562,6 +1565,9 @@ msgstr "Haz clic en cualquier parte de tu terreno: se sostiene sola."
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "Haz clic en la tierra desnuda: la azada la labra.\nHaz clic en la tierra labrada: elige una semilla para plantar.\nHaz clic en un cultivo que crece para ver cuánto le falta; en uno maduro para cosecharlo con la hoz.\nCon la azada o la hoz en la mano, pasa sobre más parcelas para seguir. Clic derecho para guardarla."
+
+msgid "Click for details"
+msgstr "Haz clic para ver detalles"
 
 msgid "Click one to take it in hand."
 msgstr "Haz clic para tomarlo en la mano."
@@ -4350,8 +4356,8 @@ msgstr "Naturaleza"
 msgid "Need %d more %s"
 msgstr "Faltan %d %s"
 
-msgid "Needed to rent more land at the market"
-msgstr "Necesario para alquilar más terreno en el mercado"
+msgid "Needed to buy more land at the market (the land office)"
+msgstr "Necesario para comprar más tierra en el mercado (oficina de tierras)"
 
 msgid "Needed to upgrade a building to level"
 msgstr "Necesario para mejorar un edificio al nivel"

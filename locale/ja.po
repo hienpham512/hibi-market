@@ -705,6 +705,9 @@ msgstr "お金で急がせてよい"
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
 
+msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
+msgstr "本日のお題（ときどきのご褒美）や特上のご褒美の包みからも"
+
 msgid "Also gives"
 msgstr "ほかに"
 
@@ -1562,6 +1565,9 @@ msgstr "自分の土地のどこでもクリック：単独で建ちます。"
 
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "何もない土をクリック：くわで耕します。\n耕した土をクリック：植える種を選びます。\n育っている作物をクリックすると残り時間がわかり、実った作物をクリックすると鎌で収穫します。\nくわや鎌を持ったまま他の畑の上を動かすと続けられます。右クリックでしまいます。"
+
+msgid "Click for details"
+msgstr "クリックで詳細"
 
 msgid "Click one to take it in hand."
 msgstr "クリックで手に持ちます。"
@@ -4350,8 +4356,8 @@ msgstr "自然"
 msgid "Need %d more %s"
 msgstr "あと%d個の%sが必要"
 
-msgid "Needed to rent more land at the market"
-msgstr "市場で土地を借りるのに必要"
+msgid "Needed to buy more land at the market (the land office)"
+msgstr "市場でさらに土地を買うのに必要（土地役所）"
 
 msgid "Needed to upgrade a building to level"
 msgstr "建物をこのレベルに上げるのに必要"
