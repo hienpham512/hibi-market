@@ -7572,3 +7572,11 @@ the task goes away after that". When the player harvests what the chapter asks t
 collects what it asks to make (make_ goal, the green tea) while its rush task is open and not reached, the rush task is
 done, without its reward (nothing was rushed); the list redraws and the chapter can end. A rush done first stays to
 claim as before.
+
+## D649 — The land and water maps zoom and pan; a part clicked in the world opens close up (14 Dec 2026)
+The owner: "the farm's water map and the land office's land and water maps zoom in and out; when the player clicks a
+part, that part is shown closer when the window opens". LandMap (and WaterMap with it): the mouse wheel zooms round the
+pointer (1× to 5×), a drag (any button) pans, a click without dragging picks; the map's contents draw in a clipped
+opening inside the frame, the compass over them. A part or plot clicked in the world (its water, its board, an unowned
+plot's "Open land office") opens with the map close on it; picking on the map keeps the zoom while the window is open; a
+new window starts from the whole map. The tooltip says how.

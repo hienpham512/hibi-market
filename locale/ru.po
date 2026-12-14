@@ -6981,6 +6981,9 @@ msgstr "Покупки ждут на складе: ставьте их чере�
 msgid "Wheat"
 msgstr "Пшеница"
 
+msgid "Wheel to zoom · drag to move · click a part to choose it"
+msgstr "Колесо — масштаб · перетаскивание — сдвиг · щелчок — выбрать участок"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Если разрешено, хранитель заказов ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), не больше этой суммы в день."
 

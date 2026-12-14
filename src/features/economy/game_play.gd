@@ -1543,11 +1543,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		var which: String = String(board_hit[1]).trim_prefix("water:")
 		if market_here != null:  # (D640: the part, at the land office)
 			_office_water = which
+			_map_focus = which
 			open_land_office(market_here)
 			if is_instance_valid(_window):
 				_window.show_tab(1)
 		else:
 			_farm_water_pick = which
+			_map_focus = which
 			open_waters()
 		return
 	if market_here != null and not board_hit.is_empty():  # (D216: a board on land to rent)
@@ -1570,11 +1572,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not body.is_empty() and not owned_it:
 			if p is MarketBase:
 				_office_water = body  # (D640: the part clicked)
+				_map_focus = body
 				open_land_office(p as MarketBase)
 				if is_instance_valid(_window):
 					_window.show_tab(1)
 			else:
 				_farm_water_pick = body
+				_map_focus = body
 				open_waters()
 			return
 	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
@@ -2213,6 +2217,7 @@ func open_land_office(m: MarketBase) -> void:
 				break
 	# polish-02 #25 (the owner: "a modal with a beautiful, realistic map of the market showing owned land, land for rent
 	# and the price of each plot"): the market itself from above, the plots over it; pick one, rent or buy it beside
+	_map_views.clear()
 	var w := CatalogWindow.new()
 	w.title = tr("Land office")
 	w.face = load("res://assets/textures/portraits/s12_ishida.png") as Texture2D if ResourceLoader.exists("res://assets/textures/portraits/s12_ishida.png") else null
@@ -2243,6 +2248,21 @@ func open_land_office(m: MarketBase) -> void:
 
 
 var _office_photo: Texture2D = null
+
+## D649 (the owner: "the land and water maps zoom in and out; the part clicked shown close when the window opens"):
+## each map's zoom and place kept while its window is open (a pick rebuilds the tab), and the part clicked in the
+## world (_map_focus) opened close up.
+var _map_views: Dictionary = {}
+var _map_focus: String = ""
+
+
+func _map_view(map: LandMap, key: String, part_rect: Rect2) -> void:
+	if not _map_focus.is_empty() and map.selected == _map_focus and part_rect.has_area():
+		map.focus_rect = part_rect
+		_map_focus = ""
+	else:
+		map.view = _map_views.get(key, Vector3.ZERO)
+	map.viewed.connect(func(v: Vector3) -> void: _map_views[key] = v)
 
 
 ## Polish-02 #25: a picture of the market from straight above (an orthographic camera in its own world, drawn once and
@@ -2302,6 +2322,7 @@ func _office_waters(w: CatalogWindow, m: MarketBase) -> void:
 	map.custom_minimum_size = LandMap.size_for(300.0)  # (D640, the owner: "it overflows the screen")
 	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_map_view(map, "office_water", (parts[_office_water].rect as Rect2) if parts.has(_office_water) else Rect2())
 	map.picked.connect(func(chosen: String) -> void:
 		_office_water = chosen
 		w._refresh = 0.0)
@@ -2371,6 +2392,7 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	for id: String in MarketGrid.PLOTS:
 		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
 	map.show_plots = _office_plots_shown
+	_map_view(map, "office_land", (MarketGrid.PLOTS[_office_pick][0] as Rect2) if MarketGrid.PLOTS.has(_office_pick) else Rect2())
 	map.picked.connect(func(id: String) -> void:
 		_office_pick = id
 		w._refresh = 0.0)
@@ -2467,6 +2489,7 @@ func open_unowned(m: MarketBase, plot: String, at: Vector3) -> void:
 		b.action("land", tr("Open land office"), func() -> void:
 			hud.bubble.close()
 			_office_pick = plot
+			_map_focus = plot
 			open_land_office(m), true, "", &"primary", 48.0, true))
 
 
@@ -9286,6 +9309,7 @@ func _store_waters(w: CatalogWindow) -> void:
 	map.custom_minimum_size = size
 	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_map_view(map, "farm_water", (parts[_farm_water_pick].rect as Rect2) if parts.has(_farm_water_pick) else Rect2())
 	map.picked.connect(func(chosen: String) -> void:
 		_farm_water_pick = chosen
 		w._refresh = 0.0)
@@ -9355,6 +9379,7 @@ func _open_water(water: String) -> void:
 
 ## D619: the waters to buy (a water's sale board, the guide).
 func open_waters() -> void:
+	_map_views.erase("farm_water")
 	var w := CatalogWindow.new()
 	w.title = tr("Waters")
 	# D645: the farm itself, live from above, under the waters' map (as the land office shows the market)

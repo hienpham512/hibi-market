@@ -6981,6 +6981,9 @@ msgstr "산 물건은 창고에 있어요: 건설(배치…)로 배치하세요.
 msgid "Wheat"
 msgstr "밀"
 
+msgid "Wheel to zoom · drag to move · click a part to choose it"
+msgstr "휠로 확대 · 드래그로 이동 · 클릭해서 구역 선택"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 가공품, 동물, 나무)을 서두르게 해요. 하루에 이 금액을 넘지 않아요."
 

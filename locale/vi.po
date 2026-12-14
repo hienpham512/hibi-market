@@ -6981,6 +6981,9 @@ msgstr "Đồ bạn mua chờ trong kho: đặt chúng bằng Xây dựng (Đặ
 msgid "Wheat"
 msgstr "Lúa mì"
 
+msgid "Wheel to zoom · drag to move · click a part to choose it"
+msgstr "Cuộn để phóng to · kéo để di chuyển · nhấn để chọn phần"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Khi được phép, người lo đơn hàng sẽ tăng tốc thứ mà đơn đang chờ (cây trồng, mẻ hàng, vật nuôi, cây ăn quả), không quá số này mỗi ngày."
 

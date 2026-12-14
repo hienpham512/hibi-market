@@ -6981,6 +6981,9 @@ msgstr "Lo que compras espera en tu almac茅n: col贸calo con Construir (Colocar鈥
 msgid "Wheat"
 msgstr "Trigo"
 
+msgid "Wheel to zoom 路 drag to move 路 click a part to choose it"
+msgstr "Rueda para acercar 路 arrastra para mover 路 haz clic para elegir una parte"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Si se permite, el encargado de pedidos acelera lo que espera un pedido (cultivo, tanda, animal, 谩rbol), nunca m谩s que esto al d铆a."
 

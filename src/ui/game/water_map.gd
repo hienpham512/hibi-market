@@ -25,16 +25,24 @@ var _layer: Control
 func _ready() -> void:
 	show_plots = false
 	super._ready()
-	if map_area.has_area():
-		_area = map_area
-		_place_photo()
-	_sample()
 	_layer = Control.new()
 	_layer.name = "Waters"
 	_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_layer.draw.connect(_draw_waters)
-	add_child(_layer)
+	_clip.add_child(_layer)
+	_top.move_to_front()  # (the compass over the parts)
+	if map_area.has_area():
+		_area = map_area
+		reset_view()
+	_sample()
+	_place_photo()
+
+
+## D649: the parts redraw with the map's zoom and pan.
+func _redraw_layers() -> void:
+	if _layer != null:
+		_layer.size = _inner().size
+		_layer.queue_redraw()
 
 
 func _sample() -> void:
@@ -72,6 +80,7 @@ func _colour(id: String) -> Color:
 func _draw_waters() -> void:
 	if _codes.is_empty():
 		return
+	_layer.draw_set_transform(-_inner().position)
 	var a: Rect2 = _area
 	var colours: Array[Color] = []
 	for id: String in _ids:
@@ -98,15 +107,13 @@ func refresh_waters() -> void:
 		_layer.queue_redraw()
 
 
-func _gui_input(event: InputEvent) -> void:
-	var mb := event as InputEventMouseButton
-	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT or _codes.is_empty():
+## D649: a click (not a drag) on the map: the part under it.
+func _pick_at(at: Vector2) -> void:
+	if _codes.is_empty():
 		return
-	var a: Rect2 = _area
-	var origin: Vector2 = _to_map(a.position)
-	var per: Vector2 = _to_map(a.position + Vector2(STEP, STEP)) - origin
-	var i: int = int(floor((mb.position.x - origin.x) / per.x))
-	var j: int = int(floor((mb.position.y - origin.y) / per.y))
+	var w: Vector2 = _from_map(at) - _area.position
+	var i: int = int(floor(w.x / STEP))
+	var j: int = int(floor(w.y / STEP))
 	if i < 0 or j < 0 or i >= _w or j >= _h:
 		return
 	var k: int = _codes[j * _w + i]
@@ -115,7 +122,6 @@ func _gui_input(event: InputEvent) -> void:
 	selected = _ids[k]
 	refresh_waters()
 	picked.emit(selected)
-	accept_event()
 
 
 ## D645: without a picture of the place, plain washi paper (not the market's painted waters).
@@ -123,7 +129,7 @@ func _draw_paper(inner: Rect2) -> void:
 	if not map_area.has_area():
 		super._draw_paper(inner)
 		return
-	draw_rect(inner, Color(0.93, 0.88, 0.76), true)
+	_cv.draw_rect(inner, Color(0.93, 0.88, 0.76), true)
 
 
 ## D645: the size that fits `area` at this height, with LandMap's frame and legend.

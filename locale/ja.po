@@ -6981,6 +6981,9 @@ msgstr "買ったものは倉庫に入ります：建築（置く…）で置き
 msgid "Wheat"
 msgstr "小麦"
 
+msgid "Wheel to zoom · drag to move · click a part to choose it"
+msgstr "ホイールで拡大・ドラッグで移動・クリックで区画を選ぶ"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "許可すると、注文番は注文が待っているもの（作物、加工品、動物、木）を急がせます。1日にこれ以上は使いません。"
 

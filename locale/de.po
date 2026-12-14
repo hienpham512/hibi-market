@@ -6981,6 +6981,9 @@ msgstr "Was du kaufst, wartet im Lager: platziere es mit Bauen (Platzieren …).
 msgid "Wheat"
 msgstr "Weizen"
 
+msgid "Wheel to zoom · drag to move · click a part to choose it"
+msgstr "Mausrad zum Zoomen · Ziehen zum Verschieben · Klicken wählt einen Teil"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Wenn erlaubt, beschleunigt der Auftragshelfer, worauf ein Auftrag wartet (Feldfrucht, Charge, Tier, Baum), nie mehr als dies pro Tag."
 

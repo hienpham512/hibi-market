@@ -6981,6 +6981,9 @@ msgstr "Ciò che compri aspetta in magazzino: posizionalo con Costruisci (Posizi
 msgid "Wheat"
 msgstr "Grano"
 
+msgid "Wheel to zoom · drag to move · click a part to choose it"
+msgstr "Rotella per lo zoom · trascina per spostare · clic per scegliere una parte"
+
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Se permesso, il responsabile ordini accelera ciò che un ordine aspetta (raccolto, lotto, animale, albero), mai più di questo al giorno."
 
