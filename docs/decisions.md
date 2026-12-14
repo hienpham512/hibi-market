@@ -7342,3 +7342,10 @@ The owner (the Map button's green "28"): "remove this notice, we don't need it a
 Toolkit, on the left of the Toolkit button". The Map is its own button in the bottom-right row, left of the Toolkit (M
 still opens it); the count of things ready on the farm is gone (set_map_badge does nothing now). The guides say "the Map
 button, bottom right".
+
+## D614 — Sales while away have a customer (14 Dec 2026)
+The owner (a stall's Sales tab: every line "A visitor" with an empty face): "why?". While the player is elsewhere (the
+farm, the forest) the market keeps selling (_sell_while_away) with no one walking in town, and those sales had no buyer.
+Now one of the customers who could come at that hour (MarketVisitors.pick_profile: residents by day, spirits by night,
+by their tiers) is the buyer: the log shows their face, name and tier, and their tier's spending applies as it does for
+customers in town. Sales logged before stay "A visitor".

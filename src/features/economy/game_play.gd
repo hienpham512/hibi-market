@@ -4206,9 +4206,15 @@ func _sell_while_away() -> void:
 	var here: PlaceBase = place()
 	var night: bool = here.is_night() if here != null and here.lighting != null else false
 	var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)
+	# (D614, the owner: the Sales tab full of "A visitor" with a blank face: sales while the player is away were nobody's;
+	# now one of the town's customers who could come at this hour buys, as one walking in would)
+	var buyer: CustomerProfile = market.visitors.pick_profile(night) if market.visitors != null else null
+	var who: String = String(buyer.id) if buyer != null else ""
+	var tier: int = int(buyer.tier.tier) if buyer != null and buyer.tier != null else 0
+	var spend: float = buyer.tier.spend_multiplier if buyer != null and buyer.tier != null else 1.0
 	for k: Variant in picks.slice(0, take):
 		var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": store, "item": String(k), "night": night,
-			"spend": 1.0, "who": "", "tier": 0}))
+			"spend": spend, "who": who, "tier": tier}))
 		if one.accepted:
 			game.tally_in("sold_at", store)
 
