@@ -1893,6 +1893,9 @@ msgstr "Вечера у моста"
 msgid "Every chapter"
 msgstr "Все главы"
 
+msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
+msgstr "Все главы пройдены: Великий фонарь снова горит. Продолжайте растить свой город!"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Все ящики погружены! Награда — кокородзукэ."
 
@@ -5852,6 +5855,9 @@ msgstr "Склад пуст."
 
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "Склад полон: продайте, используйте или расширьте."
+
+msgid "The story"
+msgstr "История"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "Ученик приезжает в гости. Мидори-сэнсэй просит ваш лучший чай и дважды поправляет причёску."

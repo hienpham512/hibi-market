@@ -1893,6 +1893,9 @@ msgstr "다리 근처의 저녁"
 msgid "Every chapter"
 msgstr "모든 장"
 
+msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
+msgstr "모든 장을 마쳤어요: 큰 등롱이 다시 밝혀졌어요. 계속 마을을 키워 보세요!"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "모든 상자를 실었어요! 고코로즈케 보너스예요."
 
@@ -5852,6 +5855,9 @@ msgstr "창고가 비었어요."
 
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "창고가 가득 찼어요. 팔거나 쓰거나 넓혀요."
+
+msgid "The story"
+msgstr "이야기"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "그 제자가 찾아온대요. 미도리 선생님은 가장 좋은 차를 주문하고 머리를 두 번이나 매만졌어요."

@@ -1893,6 +1893,9 @@ msgstr "橋のそばの夕方"
 msgid "Every chapter"
 msgstr "すべての章"
 
+msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
+msgstr "すべての章を終えました：大灯籠がまた灯りました。これからも町を育てましょう！"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "全部の荷箱を積みました！心付けのご褒美です。"
 
@@ -5852,6 +5855,9 @@ msgstr "蔵は空っぽです。"
 
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "蔵がいっぱいです。売るか使うか、広くしましょう。"
+
+msgid "The story"
+msgstr "物語"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "その教え子が訪ねてくるそうです。翠先生はいちばんいいお茶を頼み、髪を二度直しました。"

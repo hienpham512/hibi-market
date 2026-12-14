@@ -1893,6 +1893,9 @@ msgstr "Le sere vicino al ponte"
 msgid "Every chapter"
 msgstr "Tutti i capitoli"
 
+msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
+msgstr "Tutti i capitoli sono completi: la Grande Lanterna arde di nuovo. Continua a far crescere il tuo paese!"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Tutte le casse caricate! Un premio in kokorozuke."
 
@@ -5852,6 +5855,9 @@ msgstr "Il magazzino è vuoto."
 
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "Il magazzino è pieno: vendi, usa o ingrandiscilo."
+
+msgid "The story"
+msgstr "La storia"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "L'alunno verrà a trovarla. Midori-sensei chiede il tuo tè migliore e si sistema i capelli due volte."

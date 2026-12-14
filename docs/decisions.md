@@ -7190,3 +7190,8 @@ each attraction 2 (CUSTOMERS_BY), at most MAX_IN_TOWN 48; a town under half of i
 GameState.housing() is at most MAX_CITIZENS 24 (housing_built() the homes' own room); a home placed past it: "Your town
 is full: 24 citizens at most. This home brings no one new." Probe tools/smoke/crowd_probe.gd: the owner's town draws
 113, held at 48; 19 citizens of 19.
+
+## D593 — The Chapters card after the story's end (14 Dec 2026)
+The owner: "why can't I open Chapters any more?" (every chapter done). D586 hid the empty card once the story was over,
+and the Chapters button only shows or hides that card, so it showed nothing. Now the card says "Every chapter is
+complete: the Great Lantern burns again. Keep growing your town!" (a line of words, no bar, no Claim).

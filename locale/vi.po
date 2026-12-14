@@ -1893,6 +1893,9 @@ msgstr "Buổi tối gần cây cầu"
 msgid "Every chapter"
 msgstr "Mọi chương"
 
+msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
+msgstr "Đã xong mọi chương: Đại Đèn Lồng lại sáng. Hãy tiếp tục phát triển thị trấn nhé!"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Đã chất xong mọi thùng! Thưởng thêm kokorozuke."
 
@@ -5852,6 +5855,9 @@ msgstr "Kho trống."
 
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "Kho đầy rồi: bán, dùng bớt hoặc mở rộng."
+
+msgid "The story"
+msgstr "Câu chuyện"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "Người học trò sắp đến thăm. Cô Midori gọi loại trà ngon nhất của bạn và chỉnh tóc hai lần."

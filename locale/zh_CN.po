@@ -1893,6 +1893,9 @@ msgstr "桥边的傍晚"
 msgid "Every chapter"
 msgstr "所有章节"
 
+msgid "Every chapter is complete: the Great Lantern burns again. Keep growing your town!"
+msgstr "所有章节都完成了：大灯笼再次点亮。继续让小镇成长吧！"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "所有货箱都装好了！奖励心付。"
 
@@ -5852,6 +5855,9 @@ msgstr "仓库是空的。"
 
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "仓库满了：卖掉或用掉一些，或者扩建。"
+
+msgid "The story"
+msgstr "故事"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "那位学生要来拜访了。翠老师点了你最好的茶，还理了两次头发。"

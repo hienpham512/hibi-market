@@ -985,6 +985,10 @@ func _fill_goals() -> void:
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.custom_minimum_size = Vector2(150, 0)
 		col.add_child(text)
+		if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
+			text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+			_goals.add_child(row)
+			continue
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 6)
 		col.add_child(line)

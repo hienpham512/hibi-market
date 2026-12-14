@@ -226,8 +226,10 @@ func _show_goals() -> void:
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
-	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over: no empty chapter card)
-		hud.show_goals([])
+	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over; D593, the owner: "why can't I open
+		# Chapters any more": an empty card never showed: now it says the story is complete)
+		hud.show_goals([{"icon": "book", "text": tr("Every chapter is complete: the Great Lantern burns again. Keep growing your town!"),
+			"have": 1, "target": 1, "done": false, "note": true}], tr("The story"))
 		return
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
 	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
@@ -503,7 +505,7 @@ func _finish_chapter() -> void:
 		play_intro()
 	else:
 		game.story_seen.append(-1)  # (the story's end: free play from here)
-		hud.show_goals([])
+		_show_goals()  # (D593: the card says the story is complete)
 
 
 func _scene(title: String, lines: PackedStringArray) -> void:
