@@ -413,7 +413,7 @@ func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
 ## the look"): anything (but the town's fixed pieces) may stand anywhere on the map: over others, off owned land, on any
 ## ground or water. A shop still asks for a path (no_path): the rules then lay one to the road when there is a way.
 static var free_placement: bool = true
-## D619: the waters the player has bought ("river", "lake", "sea"): only on these may anything stand on the water.
+## D619, D640: the parts of the water the player has bought (MarketRules.water_plots): only on these may anything stand.
 var waters: Array = []
 
 
@@ -429,8 +429,8 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 		var mid: Vector2i = _middle_cell(d, at, turn)
 		if kind(mid) in ["shallow", "deep"]:
 			var c: Vector2 = center(mid)
-			var body: String = terrain.water_body(c.x, c.y) if terrain != null else ""
-			if not body.is_empty() and not waters.has(body):
+			var part: String = MarketRules.water_plot_at(terrain, c.x, c.y)  # (D640: that part of the water bought)
+			if not part.is_empty() and not waters.has(part):
 				return &"water_closed"
 		elif not owned_cell(mid):
 			return &"outside_land"

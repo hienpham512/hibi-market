@@ -92,7 +92,7 @@ func rebuild_all() -> void:
 		_despawn(uid)
 	grid.clear_pieces()
 	grid.owned = game.land_plots
-	grid.waters = game.waters_open  # (D619)
+	grid.waters = game.water_plots  # (D619; D640: the parts bought)
 	for p: Variant in game.market_pieces.duplicate():  # (D462: a copy: while loading, the loop pauses between pieces)
 		await _spawn(p)
 		await BuildBudget.pause()
@@ -102,7 +102,7 @@ func rebuild_all() -> void:
 ## Brings the scene in line with the save after a change (cheap: only the pieces that differ are rebuilt).
 func sync() -> void:
 	grid.owned = game.land_plots
-	grid.waters = game.waters_open  # (D619)
+	grid.waters = game.water_plots  # (D619; D640: the parts bought)
 	var wanted: Dictionary = {}
 	for p: Variant in game.market_pieces:
 		wanted[String(p.uid)] = p

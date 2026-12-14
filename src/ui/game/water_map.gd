@@ -1,19 +1,20 @@
 class_name WaterMap
 extends LandMap
-## D639 (the owner: "the waters' section should be like the land's: the parts of the river, the lake and the sea the
-## player can buy, not the fish"): the land office's market picture (LandMap's frame and photo) with each water painted
-## over it from the terrain's own shapes (WorldTerrain.water_body): yours in blue, for sale in gold, not open yet in
-## grey, the chosen one brighter. A click on a water picks it (picked(water)).
+## D639, D640 (the owner: "the waters' section like the land's: the river, the lake and the sea divided into parts,
+## each bought like the land"): the land office's market picture (LandMap's frame and photo) with each part of the
+## water (MarketRules.water_plots) painted on it from the terrain's shapes and outlined like a plot: yours in blue, for
+## sale in gold, not open yet in grey, the chosen part brighter. A click picks a part (picked(part id)).
 
 const OWNED := Color(0.36, 0.62, 0.96)
 const STEP: float = 2.0
 
 var terrain: WorldTerrain
-var _codes: PackedByteArray = PackedByteArray()  # 0 land, 1 river, 2 lake, 3 sea (a cell every STEP metres)
+var _parts: Dictionary = {}
+var _ids: Array[String] = []
+var _codes: PackedInt32Array = PackedInt32Array()  # -1 land, else the part's index in _ids (a cell every STEP metres)
 var _w: int = 0
 var _h: int = 0
 var _layer: Control
-const BODIES: Array[String] = ["", "river", "lake", "sea"]
 
 
 func _ready() -> void:
@@ -28,33 +29,33 @@ func _ready() -> void:
 	add_child(_layer)
 
 
-## Which water each cell of the map's area is (once).
 func _sample() -> void:
 	if terrain == null:
 		return
+	_parts = MarketRules.water_plots(terrain)
+	_ids.clear()
+	for id: Variant in _parts:
+		_ids.append(String(id))
 	var a: Rect2 = LandMap.area()
 	_w = int(ceil(a.size.x / STEP))
 	_h = int(ceil(a.size.y / STEP))
 	_codes.resize(_w * _h)
 	for j: int in _h:
 		for i: int in _w:
-			var x: float = a.position.x + (i + 0.5) * STEP
-			var z: float = a.position.y + (j + 0.5) * STEP
-			var code: int = 0
-			if terrain.height(x, z) < LookDev.WATER_LEVEL:
-				code = maxi(0, BODIES.find(terrain.water_body(x, z)))
-			_codes[j * _w + i] = code
+			var id: String = MarketRules.water_plot_at(terrain, a.position.x + (i + 0.5) * STEP, a.position.y + (j + 0.5) * STEP)
+			_codes[j * _w + i] = _ids.find(id) if not id.is_empty() else -1
 
 
-func _colour(water: String) -> Color:
+func _colour(id: String) -> Color:
+	var water: String = String(_parts[id].water)
 	var c: Color
-	if game != null and game.waters_open.has(water):
+	if game != null and game.water_plots.has(id):
 		c = OWNED
 	elif game != null and game.level >= int(MarketRules.WATERS[water][0]):
 		c = FOR_RENT
 	else:
 		c = LATER
-	c.a = 0.72 if water == selected else 0.42
+	c.a = 0.75 if id == selected else 0.4
 	return c
 
 
@@ -62,16 +63,24 @@ func _draw_waters() -> void:
 	if _codes.is_empty():
 		return
 	var a: Rect2 = LandMap.area()
-	var colours: Array[Color] = [Color.TRANSPARENT]
-	for k: int in range(1, BODIES.size()):
-		colours.append(_colour(BODIES[k]))
+	var colours: Array[Color] = []
+	for id: String in _ids:
+		colours.append(_colour(id))
 	var cell: Vector2 = _to_map(a.position + Vector2(STEP, STEP)) - _to_map(a.position)
 	for j: int in _h:
 		for i: int in _w:
-			var code: int = _codes[j * _w + i]
-			if code == 0:
+			var k: int = _codes[j * _w + i]
+			if k < 0:
 				continue
-			_layer.draw_rect(Rect2(_to_map(a.position + Vector2(i * STEP, j * STEP)), cell + Vector2(0.5, 0.5)), colours[code], true)
+			_layer.draw_rect(Rect2(_to_map(a.position + Vector2(i * STEP, j * STEP)), cell + Vector2(0.5, 0.5)), colours[k], true)
+	for id: String in _ids:  # (each part outlined like a plot of land)
+		var r: Rect2 = _parts[id].rect
+		var p0: Vector2 = _to_map(r.position)
+		var box := Rect2(p0, _to_map(r.end) - p0)
+		var line: Color = GOLD if id == selected else Color(1, 1, 1, 0.45)
+		var pts: Array[Vector2] = [box.position, Vector2(box.end.x, box.position.y), box.end, Vector2(box.position.x, box.end.y), box.position]
+		for n: int in 4:
+			_layer.draw_dashed_line(pts[n], pts[n + 1], line, 2.0 if id == selected else 1.0, 6.0)
 
 
 func refresh_waters() -> void:
@@ -85,15 +94,15 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	var a: Rect2 = LandMap.area()
 	var origin: Vector2 = _to_map(a.position)
-	var per: Vector2 = (_to_map(a.position + Vector2(STEP, STEP)) - origin)
+	var per: Vector2 = _to_map(a.position + Vector2(STEP, STEP)) - origin
 	var i: int = int(floor((mb.position.x - origin.x) / per.x))
 	var j: int = int(floor((mb.position.y - origin.y) / per.y))
 	if i < 0 or j < 0 or i >= _w or j >= _h:
 		return
-	var code: int = _codes[j * _w + i]
-	if code == 0:
+	var k: int = _codes[j * _w + i]
+	if k < 0:
 		return
-	selected = BODIES[code]
+	selected = _ids[k]
 	refresh_waters()
 	picked.emit(selected)
 	accept_event()

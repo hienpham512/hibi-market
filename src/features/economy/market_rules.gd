@@ -249,7 +249,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -273,6 +273,87 @@ func _ok() -> BackendResult:
 
 func _no(reason: StringName) -> BackendResult:
 	return BackendResult.refuse("", reason)
+
+
+## D640 (the owner: "the river, the lake and the sea are divided into several parts, each bought like the land"): the
+## market's water cut into parts: each water (WorldTerrain.water_body) within a WATER_TILE square is one part
+## ("<water>_<i>_<j>", the square counted from WATER_ORIGIN). A part costs its water's price (WATERS) and opens at its
+## level; buying the first part of a water also opens its fishing (waters_open).
+const WATER_TILE: float = 40.0
+const WATER_ORIGIN: Vector2 = Vector2(-110.0, -106.0)
+static var _water_plot_cache: Dictionary = {}
+
+
+## The part of the water at (x, z), "" on land.
+static func water_plot_at(terrain: WorldTerrain, x: float, z: float) -> String:
+	if terrain == null or terrain.height(x, z) >= LookDev.WATER_LEVEL:
+		return ""
+	var body: String = terrain.water_body(x, z)
+	if body.is_empty():
+		return ""
+	return "%s_%d_%d" % [body, int(floor((x - WATER_ORIGIN.x) / WATER_TILE)), int(floor((z - WATER_ORIGIN.y) / WATER_TILE))]
+
+
+## Every part of the market's water: id -> {water, rect (its cells' bounds), centre (a cell nearest its middle), cells}.
+static func water_plots(terrain: WorldTerrain) -> Dictionary:
+	if not _water_plot_cache.is_empty() or terrain == null:
+		return _water_plot_cache
+	var bounds := Rect2()
+	var first := true
+	for id: String in MarketGrid.PLOTS:
+		bounds = MarketGrid.PLOTS[id][0] if first else bounds.merge(MarketGrid.PLOTS[id][0])
+		first = false
+	bounds = bounds.grow(6.0)
+	var cells: Dictionary = {}  # id -> Array[Vector2]
+	var x: float = bounds.position.x + 1.0
+	while x < bounds.end.x:
+		var z: float = bounds.position.y + 1.0
+		while z < bounds.end.y:
+			var id: String = water_plot_at(terrain, x, z)
+			if not id.is_empty():
+				if not cells.has(id):
+					cells[id] = []
+				(cells[id] as Array).append(Vector2(x, z))
+			z += 2.0
+		x += 2.0
+	for id: String in cells:
+		var pts: Array = cells[id]
+		if pts.size() < 6:
+			continue  # (a sliver of water at a square's edge: not a part of its own)
+		var r := Rect2(pts[0], Vector2.ZERO)
+		var sum := Vector2.ZERO
+		for p: Vector2 in pts:
+			r = r.expand(p)
+			sum += p
+		var mid: Vector2 = sum / pts.size()
+		var best: Vector2 = pts[0]
+		for p: Vector2 in pts:
+			if p.distance_squared_to(mid) < best.distance_squared_to(mid):
+				best = p
+		_water_plot_cache[id] = {"water": id.get_slice("_", 0), "rect": r.grow(1.0), "centre": best, "cells": pts.size()}
+	return _water_plot_cache
+
+
+func _buy_water_plot(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("plot", ""))
+	var plots: Dictionary = water_plots(market_grid().terrain)
+	if not plots.has(id) or game.water_plots.has(id):
+		return _no(&"bad_request")
+	var water: String = String(plots[id].water)
+	var spec: Array = WATERS[water]
+	if game.level < int(spec[0]):
+		return _no(&"locked")
+	if game.coins < int(spec[1]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(spec[1])
+	game.spend("land", int(spec[1]))
+	game.water_plots.append(id)
+	if not game.waters_open.has(water):
+		game.waters_open.append(water)  # (its fishing opens with its first part)
+	game.add_xp(15)
+	var out := _ok()
+	out.data = {"plot": id, "water": water}
+	return out
 
 
 ## D627 (the owner: "the player can move the time forward or back by clicking the time card, but pays coins"):
@@ -1944,7 +2025,7 @@ func market_grid() -> MarketGrid:
 		_grid = MarketGrid.new(load(MARKET_TERRAIN) as WorldTerrain)
 	_grid.clear_pieces()
 	_grid.owned = game.land_plots
-	_grid.waters = game.waters_open  # (D619)
+	_grid.waters = game.water_plots  # (D619; D640: the parts bought)
 	for p: Variant in game.market_pieces:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
 		if d != null:

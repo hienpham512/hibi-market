@@ -69,6 +69,9 @@ msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客�
 msgid "%d of %d bought"
 msgstr "已买%d/%d"
 
+msgid "%d of %d parts of the water are yours."
+msgstr "水域的%d/%d块归你所有。"
+
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
 
@@ -257,6 +260,9 @@ msgstr "%s 接下了 %s 的订单。"
 
 msgid "%s · %s"
 msgstr "%s · %s"
+
+msgid "%s · part %d"
+msgstr "%s·第%d块"
 
 msgid "%s × %s m"
 msgstr "%s × %s 米"
@@ -1143,9 +1149,6 @@ msgstr "购买"
 msgid "Buy %d"
 msgstr "买%d个"
 
-msgid "Buy %s first."
-msgstr "先买下%s。"
-
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
@@ -1182,8 +1185,8 @@ msgstr "买下这块地"
 msgid "Buy this land first."
 msgstr "请先买下这块地。"
 
-msgid "Buy this water"
-msgstr "买下这片水域"
+msgid "Buy this part"
+msgstr "买下这一块"
 
 msgid "Buy?"
 msgstr "要购买吗？"
@@ -4464,8 +4467,8 @@ msgstr "在水上"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "雇了作物管理员（员工）后，他会替你翻地、种植和收获。"
 
-msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
-msgstr "买下后，这里和农场都能在上面放东西，也能钓它的鱼。"
+msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
+msgstr "买下后可在这块水面放东西；该水域的第一块还会开放钓鱼。"
 
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
@@ -6441,6 +6444,12 @@ msgstr "这块地还不属于你"
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "需要%s：在多摩的商店（工具）购买。用%d次后会坏。"
 
+msgid "This part of %s is yours: things may go on it now."
+msgstr "%s的这一块归你了：现在可以在上面放东西。"
+
+msgid "This part of the water is yours: things may go on it."
+msgstr "这块水域归你了：可以在上面放东西。"
+
 msgid "This piece belongs in another room"
 msgstr "这件家具属于另一个房间"
 
@@ -6452,9 +6461,6 @@ msgstr "这需要清理工具，在多摩的店里买。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
-
-msgid "This water is yours: things may go on it, here and on the farm."
-msgstr "这片水域归你了：这里和农场都能在上面放东西。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "这片水域还不是你的：去地政所买下"

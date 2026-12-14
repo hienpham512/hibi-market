@@ -69,6 +69,9 @@ msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기
 msgid "%d of %d bought"
 msgstr "%d/%d 구입"
 
+msgid "%d of %d parts of the water are yours."
+msgstr "물가 %d/%d구역이 당신 것이에요."
+
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
 
@@ -257,6 +260,9 @@ msgstr "%s 님이 %s 님의 주문을 받았습니다."
 
 msgid "%s · %s"
 msgstr "%s · %s"
+
+msgid "%s · part %d"
+msgstr "%s · %d구역"
 
 msgid "%s × %s m"
 msgstr "%s × %s m"
@@ -1143,9 +1149,6 @@ msgstr "사기"
 msgid "Buy %d"
 msgstr "%d개 사기"
 
-msgid "Buy %s first."
-msgstr "먼저 %s을(를) 사세요."
-
 msgid "Buy 2 more field plots"
 msgstr "밭 2개 더 사기"
 
@@ -1182,8 +1185,8 @@ msgstr "이 땅 사기"
 msgid "Buy this land first."
 msgstr "먼저 이 땅을 사세요."
 
-msgid "Buy this water"
-msgstr "이 물가 사기"
+msgid "Buy this part"
+msgstr "이 구역 사기"
 
 msgid "Buy?"
 msgstr "살까요?"
@@ -4464,8 +4467,8 @@ msgstr "물 위에"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "작물 관리인(직원)을 고용하면 갈고 심고 수확해 줘요."
 
-msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
-msgstr "사면 여기서도 농장에서도 물건을 놓을 수 있고 물고기도 잡을 수 있어요."
+msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
+msgstr "사면 이 구역에 물건을 놓을 수 있어요. 그 물가의 첫 구역은 낚시도 열려요."
 
 msgid "One more from each gathering"
 msgstr "채집할 때마다 하나 더"
@@ -6441,6 +6444,12 @@ msgstr "이 땅은 아직 당신 것이 아니에요"
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "%s이(가) 필요해요: 타마의 가게(도구)에서 사세요. %d회 쓰면 닳아요."
 
+msgid "This part of %s is yours: things may go on it now."
+msgstr "%s의 이 구역은 당신 것: 이제 물건을 놓을 수 있어요."
+
+msgid "This part of the water is yours: things may go on it."
+msgstr "이 구역은 당신 것: 물건을 놓을 수 있어요."
+
 msgid "This piece belongs in another room"
 msgstr "이 가구는 다른 방에 둬야 해요"
 
@@ -6452,9 +6461,6 @@ msgstr "이건 정리 도구가 필요해요. 타마의 가게에서."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."
-
-msgid "This water is yours: things may go on it, here and on the farm."
-msgstr "이 물가는 당신 것: 여기서도 농장에서도 물건을 놓을 수 있어요."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "이 물가는 아직 당신 것이 아니에요: 토지 사무소에서 사세요"

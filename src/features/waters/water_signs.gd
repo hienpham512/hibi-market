@@ -15,11 +15,16 @@ var game: GameState
 var water_at: Callable
 ## Where to look for each water's spot from (the town's or the farm's middle).
 var middle: Vector2 = Vector2.ZERO
-var signs: Dictionary = {}  # water -> its board
+var signs: Dictionary = {}  # water (or, with parts, a part's id) -> its board
+## D640: the market's parts of the water (MarketRules.water_plots): a board for each part not bought, at its middle.
+var parts: Dictionary = {}
 var _spots: Dictionary = {}  # water -> Vector3 (found once)
 
 
 func refresh() -> void:
+	if not parts.is_empty():
+		_refresh_parts()
+		return
 	for water: String in signs.keys():
 		if game.waters_open.has(water):
 			(signs[water] as Node3D).queue_free()
@@ -43,6 +48,28 @@ func refresh() -> void:
 		ToonMaterials.apply(board)
 		_write(board, water)
 		signs[water] = board
+
+
+func _refresh_parts() -> void:
+	for id: String in signs.keys():
+		if game.water_plots.has(id):
+			(signs[id] as Node3D).queue_free()
+			signs.erase(id)
+	for id: Variant in parts:
+		if game.water_plots.has(String(id)) or signs.has(String(id)):
+			continue
+		var c: Vector2 = parts[id].centre
+		var scene := load(MODEL) as PackedScene
+		if scene == null:
+			return
+		var board: Node3D = scene.instantiate()
+		board.name = "WaterSign_%s" % String(id)
+		add_child(board)
+		board.position = Vector3(c.x, LookDev.WATER_LEVEL - 0.25, c.y)
+		board.rotation.y = atan2(middle.x - c.x, middle.y - c.y)
+		ToonMaterials.apply(board)
+		_write(board, String(parts[id].water))
+		signs[String(id)] = board
 
 
 ## The water whose board is at `point`, "" for none.

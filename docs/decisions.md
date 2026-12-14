@@ -7514,3 +7514,15 @@ Waters tab is a WaterMap (LandMap's market picture with each water painted from 
 sale gold, later grey, the chosen one brighter; a click picks one) and, beside it, the chosen water's name, price, level,
 what must be bought before it, and "Buy this water". A click on an unbought water in the market (nothing else under the
 mouse) opens the land office on that water; on the farm, the waters window.
+
+## D640 — The market's water in parts, bought like the land; the office's waters fit the window (14 Dec 2026)
+The owner (the Waters tab running off the screen): "it overflows; the river will be divided into several parts, not
+bought once: it is like the land, and should show like the land". The market's water is cut into parts
+(MarketRules.water_plots): each water (WorldTerrain.water_body) inside a 40 m square from WATER_ORIGIN is one part
+("<water>_<i>_<j>"; slivers under 6 cells left out). A part costs its water's price and opens at its level
+(buy_water_plot); a water's first part also opens its fishing. In the market a piece on water needs its part bought
+(MarketGrid.waters = GameState.water_plots). The office's Waters tab: the map (300 tall now) paints and outlines each part
+like a plot (yours blue, for sale gold, later grey, the chosen brighter), and beside it "how many parts are yours", the
+part's name ("The river · part 2"), price, level and "Buy this part", every line wrapping. Each unbought part has its own
+sale board; a board or a click on an unbought part opens the office on that part. A save that bought a whole water
+before has all its parts. The farm still buys a whole water (Tama's store, its boards).

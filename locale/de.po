@@ -69,6 +69,9 @@ msgstr "Noch %d Erfahrung bis Stufe %d: ernten, Waren herstellen, Kunden bediene
 msgid "%d of %d bought"
 msgstr "%d von %d gekauft"
 
+msgid "%d of %d parts of the water are yours."
+msgstr "%d von %d Wasserteilen gehören dir."
+
 msgid "%d of %d pasted"
 msgstr "%d von %d eingefügt"
 
@@ -257,6 +260,9 @@ msgstr "%s hat einen Auftrag von %s angenommen."
 
 msgid "%s · %s"
 msgstr "%s · %s"
+
+msgid "%s · part %d"
+msgstr "%s · Teil %d"
 
 msgid "%s × %s m"
 msgstr "%s × %s m"
@@ -1143,9 +1149,6 @@ msgstr "Kaufen"
 msgid "Buy %d"
 msgstr "%d kaufen"
 
-msgid "Buy %s first."
-msgstr "Kauf zuerst: %s."
-
 msgid "Buy 2 more field plots"
 msgstr "2 weitere Beete kaufen"
 
@@ -1182,8 +1185,8 @@ msgstr "Dieses Land kaufen"
 msgid "Buy this land first."
 msgstr "Kauf zuerst dieses Land."
 
-msgid "Buy this water"
-msgstr "Dieses Wasser kaufen"
+msgid "Buy this part"
+msgstr "Diesen Teil kaufen"
 
 msgid "Buy?"
 msgstr "Kaufen?"
@@ -4464,8 +4467,8 @@ msgstr "Auf dem Wasser"
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Stellst du einen Feldhüter ein (Personal), gräbt, pflanzt und erntet er für dich."
 
-msgid "Once yours, things may go on it, here and on the farm, and its fish may be caught."
-msgstr "Einmal deins, darf dort etwas stehen, hier und auf dem Hof, und man kann dort angeln."
+msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
+msgstr "Einmal deins, darf auf diesem Teil etwas stehen; der erste Teil eines Gewässers öffnet auch sein Angeln."
 
 msgid "One more from each gathering"
 msgstr "Eins mehr bei jedem Sammeln"
@@ -6441,6 +6444,12 @@ msgstr "Dieses Land gehört dir noch nicht"
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Dafür brauchst du: %s. Gibt es bei Tama (Werkzeuge). Jedes nutzt sich nach %d Einsätzen ab."
 
+msgid "This part of %s is yours: things may go on it now."
+msgstr "Dieser Teil von %s gehört dir: jetzt darf etwas darauf stehen."
+
+msgid "This part of the water is yours: things may go on it."
+msgstr "Dieser Wasserteil gehört dir: darauf darf etwas stehen."
+
 msgid "This piece belongs in another room"
 msgstr "Dieses Stück gehört in einen anderen Raum"
 
@@ -6452,9 +6461,6 @@ msgstr "Dafür braucht es das Rodungswerkzeug, aus Tamas Laden."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Dieser Tee... meine verstorbene Frau hat ihn genau so gemacht."
-
-msgid "This water is yours: things may go on it, here and on the farm."
-msgstr "Dieses Wasser gehört dir: hier und auf dem Hof darf etwas darauf stehen."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Dieses Wasser gehört dir noch nicht: kauf es im Grundbuchamt"
