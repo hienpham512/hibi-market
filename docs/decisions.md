@@ -7255,3 +7255,9 @@ The owner: "Fill shelf fills everything: every place on the shelf, the most of e
 takes every good the place sells that there is some of (shelf or storehouse): the ones on special first (×3 before
 ×2), then those already on the shelf in their order, then the rest by how many there are; as many as the shelf has
 places, each at the most a place holds; goods with none left make room. The button stays on while a special waits.
+
+## D602 — A freed hover target; the lost-item notice goes to the market (14 Dec 2026)
+The owner's log: "_tool_hint: argument 2 (previously freed)" after picking up a lost item while walking: the node under
+the mouse was freed between the hover's checks; it is checked again before it is used. "Clicking the lost and found
+notification moves to the market if the player isn't there": the notice leaves walking, travels to the market when
+elsewhere, then turns the camera to where the thing lies.

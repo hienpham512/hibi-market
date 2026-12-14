@@ -1226,8 +1226,11 @@ func _update_hover(delta: float) -> void:
 		target = null  # (D569: a building rebuilt by an upgrade under the mouse: the old one is gone)
 	if target == _hover_node:
 		return
-	_set_glow(_hover_node, false)
-	_tool_hint(p, _hover_node, false)
+	# (D602, the owner's log: picking up a lost item while walking freed it between the checks above and here: never
+	# hand on a freed node)
+	if _hover_node != null and is_instance_valid(_hover_node):
+		_set_glow(_hover_node, false)
+		_tool_hint(p, _hover_node, false)
 	_hover_node = target
 	_set_glow(target, true)
 	_tool_hint(p, target, true)
@@ -9234,6 +9237,20 @@ func moved_in(pick: CustomerProfile) -> void:
 
 
 ## The camera goes to a node in the place shown (a notification tapped).
+## D602 (the owner: "clicking the lost and found notification moves to the market if the player isn't there"): to the
+## market first (out of walking), then the camera to where it lies.
+func _go_to_lost(id: String) -> void:
+	if walk != null and walk.active:
+		walk.stop()
+	if places.current != &"market":
+		places.switch_to(&"market")
+		await Later.after(self, 0.6)
+	var market := places.places.get(&"market") as MarketBase
+	if market != null:
+		_show_lost(market)
+	_look_at(_lost_nodes.get(id))
+
+
 func _look_at(node: Variant) -> void:
 	if node == null or not is_instance_valid(node):
 		return
@@ -11169,7 +11186,7 @@ func _services_tick() -> void:
 			if r.accepted:
 				var e: Dictionary = r.data.entry
 				notify("lost_item", tr("%s dropped something: a %s. It glows where it fell.") % [_who_name(who), tr(String(TownServices.BELONGINGS[item])).to_lower()],
-					func() -> void: _look_at(_lost_nodes.get(String(e.id))), "", "portrait:" + String(who))
+					func() -> void: _go_to_lost(String(e.id)), "", "portrait:" + String(who))
 
 
 ## The lost belongings lying in the market, each a softly glowing bundle that bobs (a line icon: nothing heavy).
