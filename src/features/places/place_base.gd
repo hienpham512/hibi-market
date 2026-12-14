@@ -351,6 +351,23 @@ static func _size_of(node: Node3D) -> Vector3:
 	return box.size if not first else Vector3(3, 4, 3)
 
 
+## D564 (the owner: "after an upgrade the stalls, stores and restaurants get much bigger than their footprint"): a
+## market building drawn within its footprint: its widest side at most this share of the footprint's narrower side
+## (lv1, lv2, lv3 and up), so an upgrade still grows but never spills over (measured: lv3 stalls 4.4–7 m on 4 m).
+const FOOTPRINT_SHARE: Array[float] = [0.75, 0.9, 1.0, 1.0]
+
+
+static func _fit_to_footprint(model: Node3D, d: BuildPieceData, level: int) -> void:
+	if d == null:
+		return
+	var foot: float = float(mini(d.size.x, d.size.y)) * MarketGrid.CELL
+	var cap: float = foot * FOOTPRINT_SHARE[clampi(level - 1, 0, FOOTPRINT_SHARE.size() - 1)]
+	var size: Vector3 = _size_of(model)  # (in its own units: before any scale)
+	var widest: float = maxf(size.x, size.z)
+	if widest > cap and widest > 0.0:
+		model.scale = Vector3.ONE * (cap / widest)
+
+
 func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var model: Node3D = null
 	var glows: Array[Vector3] = await _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
@@ -358,6 +375,8 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	building_nodes[slot.id] = model
 	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
 		model.scale = Vector3.ONE * FARM_SITE_SCALE  # (D214: a farm building's site only as big as what goes there)
+	if model != null and slot.has_meta(&"piece"):
+		_fit_to_footprint(model, slot.get_meta(&"piece") as BuildPieceData, slot.level)
 	ground_contact(model, "")
 	if model != null and game != null and MarketRules.FACTORY_PRICE.has(MarketRules.base_of(String(slot.id))):  # (D190: a workshop at work)
 		var life_ws := WorkshopLife.new()

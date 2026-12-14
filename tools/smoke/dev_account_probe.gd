@@ -38,7 +38,7 @@ func _process(_delta: float) -> bool:
 		frame = 0
 	if stage == 2 and frame == 90:
 		pl.places[&"market"].set_hour(11.0)
-		pl.places[&"market"].camera.target_zoom = 0.6
+		pl.places[&"market"].camera.target_zoom = 0.32
 	if stage == 2 and frame == 220:
 		root.get_texture().get_image().save_png("res://docs/screenshots/dev_market.png")
 		pl.switch_to(&"farm")

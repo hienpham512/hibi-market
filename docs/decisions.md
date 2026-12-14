@@ -6973,3 +6973,12 @@ The owner's log ("Lambda capture at index 3 was freed … card_picker.gd:29 get_
 choosing a job refreshes the window, which rebuilds the row and frees the field the picker held. CardPicker.button holds
 its field by a WeakRef: the choice is made first, the field updated only if it is still there; a press on a field no
 longer in the tree does nothing. Probe tools/smoke/picker_probe.gd (a job chosen twice, the window refreshed): clean.
+
+## D564 — Market buildings fit their footprint at every level; the dev account's shops at their top level (14 Dec 2026)
+The owner: "after an upgrade the stalls, stores, shops and restaurants become much bigger than the footprint". Measured:
+on a 4 m stall footprint the lv3 models are 4.4–5 m and the vegetable, sweets and tea shops 6–7 m at lv3–4; on 6 m
+stores lv3 6.2–7.4 m. PlaceBase._fit_to_footprint (every market building, every level, upgrades too): its widest side
+at most 75% / 90% / 100% of the footprint's narrower side at lv1 / lv2 / lv3+, so an upgrade still grows and never
+spills over. The dev account raises every shop to its top level (DevAccount._upgrade_shops).
+Still to do (the owner: "half open"): the two-storey townhouse designs (izakaya, noodle, dango lv2–3; vegetable, sweets,
+tea lv3–4) still read as homes; they need a redesign as open one-storey shops.

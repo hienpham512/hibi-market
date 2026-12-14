@@ -64,6 +64,7 @@ func run(on: Places) -> bool:
 		if SELLING.has(int(d.category)) and not d.fixed:
 			if not await _place_near(d, centre, 60):
 				_log.append("no room for " + String(d.id))
+	await _upgrade_shops(game)
 	# the staff: one of every kind; the sellers to the shops (one by day, one by night), the helpers to the farm's jobs
 	for d: Variant in game.staff_types.values():
 		await _ask(&"hire_staff", {"who": String((d as StaffData).id)})
@@ -116,6 +117,21 @@ func _lay_out_farm(game: GameState) -> void:
 			taken.append(at)
 			spots.remove_at(i)
 			break
+
+
+## D564: every shop raised to its top level (the materials given first), to test the biggest models.
+func _upgrade_shops(game: GameState) -> void:
+	for lvl: int in 4:
+		for id: Variant in Materials.upgrade_items(lvl + 1):
+			game.storehouse[String(id)] = 999
+	for p: Variant in game.market_pieces.duplicate():
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+		if d == null or not SELLING.has(int(d.category)):
+			continue
+		var key: String = "market:%s" % String(p.uid)
+		for lvl: int in range(1, d.models.size()):
+			if not await _ask(&"upgrade", {"key": key, "level": lvl, "max": d.models.size()}):
+				break
 
 
 ## The highest level anything opens at (so everything is open).
