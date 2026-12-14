@@ -1511,13 +1511,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var fisher: String = _fisher_at(p as MarketBase, point)
 		if not fisher.is_empty():
-			open_fisherman(p as MarketBase, fisher)
+			open_tetsu(p as MarketBase, fisher.trim_prefix("tetsu_"))  # (D656: Old Tetsu at his part)
 			return
-		for plot: Variant in _fisher_wanted:  # (#33: a spot waiting for a fisherman)
-			var mark: Node3D = _fisher_wanted[plot] as Node3D
-			if mark != null and is_instance_valid(mark) and Vector2(mark.global_position.x - point.x, mark.global_position.z - point.z).length() < 1.6:
-				_open_fisher_hire(p as MarketBase, String(plot), mark)
-				return
 		var ship: String = _ship_at(point)
 		if not ship.is_empty():
 			open_ship(ship)
@@ -1569,8 +1564,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var body: String = MarketRules.water_plot_at(p.terrain, point.x, point.z) if p is MarketBase \
 			else MarketRules.farm_water_plot_at(p.terrain, point.x, point.z)
 		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
-		if not body.is_empty() and owned_it and farm_here != null:  # (D651: your water: fish it)
-			_fish_part(farm_here, body)
+		if not body.is_empty() and owned_it:  # (D651: your water: fish it; D656: the market's too)
+			_fish_part(p, body)
 			return
 		if not body.is_empty() and not owned_it:
 			if p is MarketBase:
@@ -7950,8 +7945,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			for part: String in _owned_farm_parts():
 				var water: String = String(MarketRules.farm_water_plots(farm.terrain)[part].water)
 				var key: String = "fishing:" + part
-				if not game.waters_open.has(water) or MarketRules.fish_left(game, key, water) > 0:
-					continue
+				if not game.waters_open.has(water) or MarketRules.helper_fish_left(game, who) > 0:
+					continue  # (D659: each helper's own catch time, shorter with their level, not the spot's rest)
 				var shore: Vector3 = _part_shore(farm, part)
 				if shore == Vector3.INF or not _claim_spot(who, shore):
 					continue
@@ -9330,10 +9325,15 @@ func _owned_farm_parts() -> Array[String]:
 var _shores: Dictionary = {}
 
 
+## D656: a place's water parts (the farm's or the market's).
+static func parts_of(p: PlaceBase) -> Dictionary:
+	return MarketRules.water_plots(p.terrain) if p is MarketBase else MarketRules.farm_water_plots(p.terrain)
+
+
 func _part_shore(farm: PlaceBase, part: String) -> Vector3:
 	if _shores.has(part):
 		return _shores[part]
-	var info: Dictionary = MarketRules.farm_water_plots(farm.terrain).get(part, {})
+	var info: Dictionary = parts_of(farm).get(part, {})
 	var best := Vector3.INF
 	if info.is_empty() or farm.terrain == null:
 		return best
@@ -9358,8 +9358,9 @@ func _part_shore(farm: PlaceBase, part: String) -> Vector3:
 
 ## D651: a fishing rod in someone's hands, its line out to a float on the water at `into` (a few metres out).
 ## `who`: a helper's id, or "player" (Hana when walking, else the shore itself).
-func _cast_rod(farm: FarmBase, who: String, into: Vector3, shore: Vector3 = Vector3.INF) -> Node3D:
-	var c: Node3D = farm.life.helpers.get(who) as Node3D if farm.life != null and who != "player" else null
+func _cast_rod(farm: PlaceBase, who: String, into: Vector3, shore: Vector3 = Vector3.INF) -> Node3D:
+	var fb := farm as FarmBase
+	var c: Node3D = fb.life.helpers.get(who) as Node3D if fb != null and fb.life != null and who != "player" else null
 	if who == "player" and walk != null and walk.active and walk.hero != null:
 		c = walk.hero
 	var stand: Vector3 = c.global_position if c != null else shore
@@ -9413,8 +9414,8 @@ func _stick(root: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material) 
 
 ## D651 (the owner: "the player can fish too, with a rod"): a click on a part of the farm's water the player owns:
 ## with a rod, the timing catch, the line out from the shore; without one, where to buy one.
-func _fish_part(farm: FarmBase, part: String) -> void:
-	var info: Dictionary = MarketRules.farm_water_plots(farm.terrain).get(part, {})
+func _fish_part(farm: PlaceBase, part: String) -> void:
+	var info: Dictionary = parts_of(farm).get(part, {})
 	if info.is_empty():
 		return
 	var water: String = String(info.water)
@@ -11843,11 +11844,6 @@ var _lost_nodes: Dictionary = {}   # lost id -> Node3D (the glowing bundle)
 var _fishers: Dictionary = {}      # fisherman id -> MarketCharacter
 var _services_wait: float = 0.0
 const LOST_CHANCE: float = 0.25    # (each check, every 20 s while customers are about)
-const FISHER_MODEL: String = "res://assets/models/char_customer_male.glb"
-## Polish-01 item 30 (D293): the fishermen are cast members (docs/cast.md), not the plain townsperson: Old Tetsu, the
-## old fisherman, by the lake; Sota, the schoolboy saving for a rod, tries his luck on the river.
-const FISHER_CAST: Dictionary = {"fisher_lake": "res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu.glb",
-	"fisher_river": "res://assets/models/characters/c07_sota/char_customer_c07_sota.glb"}
 
 
 func _services_tick() -> void:
@@ -12054,43 +12050,257 @@ func _pharmacy_tab(w: CatalogWindow) -> void:
 ## with his rod (FisherRig), his creel, net rack and boat round him; the two from the start by the lake's lanterns,
 ## one more at each plot by the water once the player hires him; an empty spot waits at owned plots ("Fisherman
 ## wanted"). They sell part of the day's catch cheaply.
-var _fisher_wanted: Dictionary = {}  # plot -> Node3D (the spot's marker)
 
 
 func _show_fishers(market: MarketBase) -> void:
-	if market.world == null or market.world.grid == null or market.lake_lamps == null or market.lake_lamps.lamps.size() < 2:
+	# D656 (the owner: "remove the market's fishermen; Old Tetsu at every water part bought, hired there, one a part"):
+	# the old sellers by the water are gone (paid back once); Old Tetsu stands at each part, or fishes there once hired
+	if not game.fishers_refunded:
+		var rf: BackendResult = await ask(&"refund_fishers", {})
+		if rf.accepted and int(rf.data.coins) > 0:
+			hud.toast(Money.t(tr("The old fishermen have gone: their hire, %d銭, is paid back.")) % int(rf.data.coins))
+	_show_tetsu(market)
+
+
+# --- Old Tetsu at the market's water parts (D656) ------------------------------------------------------------------
+
+const TETSU_MODEL: String = "res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu.glb"
+const TETSU_LINES: Array = ["I'm Old Tetsu, a fisherman.", "Hire me: I'll fish this water for you.", "The fish are biting today!",
+	"Forty years on this water. I know where they hide."]  # i18n
+var _tetsu: Dictionary = {}        # part -> {node, rig, state, seat, dir, busy}
+
+
+func _show_tetsu(market: MarketBase) -> void:
+	if market.terrain == null:
 		return
-	var crew: Dictionary = TownServices.fishermen(game)
-	for id: Variant in crew:
-		if _fishers.has(String(id)):
+	var parts: Dictionary = MarketRules.water_plots(market.terrain)
+	for part: Variant in _tetsu.keys():
+		if not game.water_plots.has(String(part)):
+			_drop_tetsu(String(part))
+	for id: Variant in game.water_plots:
+		var part: String = String(id)
+		if part.begins_with("farm_") or not parts.has(part):
 			continue
-		var near: Vector2
-		if String(id) == "fisher_lake" or String(id) == "fisher_river":
-			var lamp: Vector3 = market.lake_lamps.lamps[0 if String(id) == "fisher_lake" else market.lake_lamps.lamps.size() - 1].global_position
-			near = Vector2(lamp.x, lamp.z)
-		else:
-			near = (MarketGrid.PLOTS[String(id).trim_prefix("fisher_")][0] as Rect2).get_center()
-		var seat: Array = _shore_seat(market, near)
-		if seat.is_empty():
-			continue
-		_add_fisher(market, String(id), seat[0], seat[1])
-	for plot: String in TownServices.FISHER_PLOTS:  # (#33: a spot waiting for a fisherman)
-		var wanted: bool = game.land_plots.has(plot) and not game.fishers_hired.has(plot)
-		var mark: Node3D = _fisher_wanted.get(plot) as Node3D
-		if wanted and (mark == null or not is_instance_valid(mark)):
-			var spot: Array = _shore_seat(market, (MarketGrid.PLOTS[plot][0] as Rect2).get_center())
-			if spot.is_empty():
+		var state: String = "hired" if game.tetsu.has(part) else "free"
+		var e: Dictionary = _tetsu.get(part, {})
+		if not e.is_empty() and String(e.state) != state:
+			_drop_tetsu(part)
+			e = {}
+		if e.is_empty():
+			var seat: Array = _shore_seat(market, parts[part].centre)
+			if seat.is_empty():
 				continue
-			mark = Node3D.new()
-			mark.name = "FisherWanted_" + plot
-			market.add_child(mark)
-			mark.global_position = spot[0]
-			mark.set_meta(&"tooltip", tr("Fisherman wanted"))
-			_marker(mark, "net", 1.6, "", false, true)
-			_fisher_wanted[plot] = mark
-		elif not wanted and mark != null and is_instance_valid(mark):
-			mark.queue_free()
-			_fisher_wanted.erase(plot)
+			e = _add_tetsu(market, part, state, seat[0], seat[1])
+			_tetsu[part] = e
+		_tetsu_look(market, part, e)
+	market.busy_ids[&"c08_tetsu"] = true  # (at the water: never also a customer)
+
+
+func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3) -> Dictionary:
+	var c := MarketCharacter.new()
+	c.name = "tetsu_" + part
+	c.model_scene = load(TETSU_MODEL) as PackedScene
+	c.lighting = market.lighting
+	c.pause_seconds = 0.0
+	c.shown = MarketCharacter.Shown.ALWAYS
+	c.position = seat
+	market.add_child(c)
+	c.rotation.y = atan2(dir.x, dir.z)
+	c.face_point = seat + dir * 5.0
+	var e: Dictionary = {"node": c, "rig": null, "state": state, "seat": seat, "dir": dir, "busy": false, "chat": null, "line": 0, "t": 0.0}
+	if state == "hired":
+		c.play_action(&"sit_ground")
+		var rig := FisherRig.new()
+		rig.name = "Rig_tetsu_" + part
+		rig.character = c
+		rig.water_dir = dir
+		rig.water_level = LookDev.WATER_LEVEL
+		market.add_child(rig)
+		rig.build(seat, market.walk_height)
+		e.rig = rig
+	else:
+		c.face_point = seat - dir * 5.0  # (facing the town: he calls to the player)
+		var chat := Label3D.new()
+		chat.name = "Chat"
+		chat.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		chat.font = UiStyle.BODY_FONT
+		chat.font_size = 40
+		chat.pixel_size = 0.006
+		chat.outline_size = 14
+		chat.modulate = Color(1.0, 0.97, 0.88)
+		chat.outline_modulate = Color(0.16, 0.10, 0.07, 0.92)
+		chat.position = Vector3(0, 2.25, 0)
+		chat.width = 420.0
+		chat.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		chat.text = tr(String(TETSU_LINES[0]))
+		c.add_child(chat)
+		e.chat = chat
+	_fishers["tetsu_" + part] = c
+	return e
+
+
+func _drop_tetsu(part: String) -> void:
+	var e: Dictionary = _tetsu.get(part, {})
+	for key: String in ["node", "rig"]:
+		var n := e.get(key) as Node
+		if n != null and is_instance_valid(n):
+			n.queue_free()
+	_fishers.erase("tetsu_" + part)
+	_tetsu.erase(part)
+
+
+## What shows on him: the chat lines while free; at work by day (or at night with the skill), away at night without it;
+## his basket's count over him (level 1).
+func _tetsu_look(market: MarketBase, part: String, e: Dictionary) -> void:
+	var c := e.node as MarketCharacter
+	if c == null or not is_instance_valid(c):
+		return
+	if String(e.state) == "free":
+		e.t = float(e.t) + 1.0
+		if float(e.t) >= 6.0 and e.chat != null and is_instance_valid(e.chat):
+			e.t = 0.0
+			e.line = (int(e.line) + 1) % TETSU_LINES.size()
+			(e.chat as Label3D).text = tr(String(TETSU_LINES[int(e.line)]))
+		return
+	var at_work: bool = TownServices.tetsu_at_work(game, part)
+	if not bool(e.busy):
+		c.visible = at_work or TownServices.basket_count(game.tetsu[part]) > 0
+	var n: int = TownServices.basket_count(game.tetsu[part])
+	var basket: Dictionary = game.tetsu[part].get("basket", {})
+	_marker(c, String(basket.keys()[0]) if n > 0 else "", 2.5, str(n) if n > 0 else "")
+	if at_work and not bool(e.busy) and game.now() >= int(game.tetsu[part].get("next", 0)):
+		_tetsu_fish(market, part, e)
+
+
+func _tetsu_fish(market: MarketBase, part: String, e: Dictionary) -> void:
+	e.busy = true
+	var r: BackendResult = await ask(&"tetsu_catch", {"part": part})
+	var c := e.node as MarketCharacter
+	if not r.accepted or c == null or not is_instance_valid(c):
+		e.busy = false
+		return
+	var fish: String = String(r.data.fish)
+	if places.current == &"market":
+		market.float_pop(c.position + Vector3(0, 1.8, 0), fish, "+%d" % int(r.data.count))
+	if bool(r.data.stored) and int(game.tetsu[part].get("level", 1)) >= 3:
+		await _tetsu_deliver(market, part, e, fish, int(r.data.count))
+	e.busy = false
+
+
+## Level 3: he walks his catch to the nearest store, stall or restaurant that sells it (or cooks with it), shelves it,
+## and walks back to his rod.
+func _tetsu_deliver(market: MarketBase, _part: String, e: Dictionary, fish: String, n: int) -> void:
+	var item: ItemData = game.items.get(StringName(fish)) as ItemData
+	var c := e.node as MarketCharacter
+	if item == null or market.layout == null:
+		return
+	var best: BuildingSlot = null
+	var best_d: float = INF
+	for slot: BuildingSlot in market.layout.buildings:
+		var t: TownBuildingData = game.lot_type(slot.id)
+		if t == null or not slot.in_menu:
+			continue
+		var takes: bool = game.family_of(String(slot.id)) == String(item.store) \
+			or (StallKitchen.is_kitchen(game, t.id) and StallKitchen.ingredients(game, t.id).has(fish))
+		if not takes:
+			continue
+		var d: float = slot.buy_spot(slot.level).distance_to(c.position)
+		if d < best_d:
+			best_d = d
+			best = slot
+	if best == null:
+		return
+	var rig := e.rig as FisherRig
+	if rig != null:
+		rig.paused = true
+	c.stop_action()
+	var door: Vector3 = best.buy_spot(best.level)
+	if await _tetsu_walk(market, c, door):
+		var r: BackendResult = await ask(&"stock", {"store": String(best.id), "item": fish, "count": n, "level": best.level, "by": "tetsu"})
+		if r.accepted and places.current == &"market":
+			market.float_pop(door + Vector3(0, 1.8, 0), fish, "+%d" % n)
+	await _tetsu_walk(market, c, e.seat as Vector3)
+	if is_instance_valid(c):
+		c.position = e.seat
+		c.rotation.y = atan2((e.dir as Vector3).x, (e.dir as Vector3).z)
+		c.face_point = (e.seat as Vector3) + (e.dir as Vector3) * 5.0
+		c.play_action(&"sit_ground")
+	if rig != null and is_instance_valid(rig):
+		rig.paused = false
+
+
+func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
+	var way: PackedVector3Array = market.dry_route(c.position, to)
+	if way.is_empty():
+		return false
+	c.walk(way, true)
+	var waited: float = 0.0
+	while waited < 40.0 and is_instance_valid(c) and Vector2(c.position.x - to.x, c.position.z - to.z).length() > 1.0:
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+	if is_instance_valid(c):
+		c.walk(PackedVector3Array())
+	return waited < 40.0
+
+
+## His card: free, hire him; hired, his basket to collect, what his level does, training and night fishing.
+func open_tetsu(market: MarketBase, part: String) -> void:
+	var e: Dictionary = _tetsu.get(part, {})
+	var c := e.get("node") as Node3D
+	if c == null:
+		return
+	var info: Dictionary = MarketRules.water_plots(market.terrain).get(part, {})
+	var water: String = tr(String(WATER_NAMES.get(String(info.get("water", "")), "")))
+	hud.bubble.open(c.position + Vector3(0, 2.4, 0), market.camera, func(b: ActionBubble) -> void:
+		b.header("portrait:c08_tetsu", tr("Old Tetsu") + " · " + water)
+		if not game.tetsu.has(part):
+			b.text(tr("A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."))
+			b.action("person", tr("Hire"), func() -> void:
+				var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
+				if r.accepted:
+					_sound(&"chime")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu fishes here now.")),
+				game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
+			return
+		var t: Dictionary = game.tetsu[part]
+		var level: int = int(t.get("level", 1))
+		var does: String = [tr("Level 1: his catch waits in his basket for you."), tr("Level 2: he brings his catch to the storehouse himself."),
+			tr("Level 3: he also walks his catch to the stores, stalls and restaurants that sell it.")][level - 1]
+		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
+		var n: int = TownServices.basket_count(t)
+		if n > 0:
+			b.action("storehouse", tr("Collect"), func() -> void:
+				var rc: BackendResult = await ask(&"tetsu_collect", {"part": part})
+				if rc.accepted:
+					_sound(&"harvest")
+					hud.bubble.close()
+					for f: Variant in (rc.data.items as Dictionary):
+						_fly_from(market, c.position + Vector3(0, 1.4, 0), String(f), "storehouse", mini(4, int(rc.data.items[f])))
+				, true, "×%d" % n, &"primary")
+		if level < 3:
+			var cost: int = TownServices.TETSU_LEVEL_COST[level + 1]
+			b.action("star", tr("Train to level %d") % (level + 1), func() -> void:
+				var rl: BackendResult = await ask(&"tetsu_level", {"part": part})
+				if rl.accepted:
+					_sound(&"fanfare")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level)),
+				game.coins >= cost, Money.t("%d銭") % cost, &"buy")
+		if not bool(t.get("night", false)):
+			var need: Array = []
+			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+				need.append("%s ×%d" % [Icons.name_of(String(id)), int(TownServices.TETSU_NIGHT_ITEMS[id])])
+			var can: bool = game.fox >= TownServices.TETSU_NIGHT_FOX and TownServices.TETSU_NIGHT_ITEMS.keys().all(func(id: Variant) -> bool:
+				return game.count(StringName(String(id))) >= int(TownServices.TETSU_NIGHT_ITEMS[id]))
+			b.text(tr("Night fishing needs: %s") % (Money.t("%d心付") % TownServices.TETSU_NIGHT_FOX + ", " + ", ".join(need)))
+			b.action("daynight", tr("Teach night fishing"), func() -> void:
+				var rn: BackendResult = await ask(&"tetsu_night", {"part": part})
+				if rn.accepted:
+					_sound(&"fanfare")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu fishes by lantern light at night now.")),
+				can, Money.t("%d心付") % TownServices.TETSU_NIGHT_FOX, &"buy"))
 
 
 ## Where to sit by the water near a point: [seat (on dry land at the very edge), the flat way to the water]; [] none.
@@ -12119,68 +12329,8 @@ func _shore_seat(market: MarketBase, near: Vector2) -> Array:
 	return best
 
 
-func _add_fisher(market: MarketBase, id: String, seat: Vector3, dir: Vector3) -> void:
-	var scene := load(FISHER_MODEL) as PackedScene
-	var c := MarketCharacter.new()
-	c.name = id
-	var cast := load(String(FISHER_CAST.get(id, ""))) as PackedScene if FISHER_CAST.has(id) else null
-	c.model_scene = cast if cast != null else scene
-	if cast != null:  # (at work by the water: not also a customer, D293)
-		market.busy_ids[StringName(String(FISHER_CAST[id]).get_file().get_basename().trim_prefix("char_customer_"))] = true
-	c.lighting = market.lighting
-	c.pause_seconds = 0.0
-	c.shown = MarketCharacter.Shown.DAY
-	c.position = seat
-	market.add_child(c)
-	c.rotation.y = atan2(dir.x, dir.z)
-	c.face_point = seat + dir * 5.0
-	c.play_action(&"sit_ground")
-	var rig := FisherRig.new()  # (#32: his rod, line and float, his creel, net rack and boat)
-	rig.name = "Rig_" + id
-	rig.character = c
-	rig.water_dir = dir
-	rig.water_level = LookDev.WATER_LEVEL
-	market.add_child(rig)
-	rig.build(seat, market.walk_height)
-	_fishers[id] = c
-
-
 func _fisher_at(_market: MarketBase, _point: Vector3) -> String:
 	return _id_under(_fishers)
-
-
-func _open_fisher_hire(market: MarketBase, plot: String, mark: Node3D) -> void:
-	var spec: Array = TownServices.FISHER_PLOTS[plot]
-	hud.bubble.open(mark.global_position + Vector3(0, 2.0, 0), market.camera, func(b: ActionBubble) -> void:
-		b.header("net", tr("Fisherman wanted") + " · " + tr(String(WATER_NAMES.get(String(spec[0]), String(spec[0])))))
-		b.action("person", tr("Hire %s") % tr(String(spec[1])), func() -> void:
-			var r: BackendResult = await ask(&"hire_fisher", {"plot": plot})
-			if r.accepted:
-				_sound(&"chime")
-				hud.bubble.close()
-				hud.toast(tr("%s fishes here now: his catch is for sale every day.") % tr(String(spec[1]))),
-			game.coins >= TownServices.FISHER_HIRE, Money.t("%d銭") % TownServices.FISHER_HIRE, &"buy"))
-
-
-func open_fisherman(market: MarketBase, who: String) -> void:
-	guide("fisherman")
-	var c := _fishers[who] as Node3D
-	var catch: Dictionary = TownServices.catch_of(game, who)
-	var item: ItemData = game.items.get(StringName(String(catch.fish))) as ItemData
-	hud.bubble.open(c.position + Vector3(0, 2.2, 0), market.camera, func(b: ActionBubble) -> void:
-		b.header(String(catch.fish), tr("A fisherman's catch: %s") % (tr(item.display_name) if item != null else String(catch.fish)))
-		b.amounts([[String(catch.fish), "×%d" % int(catch.count)], ["coin", Money.t("%d銭") % int(catch.price)]])
-		for n: int in [1, int(catch.count)]:
-			if n <= 0:
-				continue
-			var k: int = n
-			b.action("coin", tr("Buy %d") % k, func() -> void:
-				var r: BackendResult = await ask(&"buy_fish", {"who": who, "count": k})
-				if r.accepted:
-					_sound(&"coin")
-					hud.bubble.close()
-					_fly_from(market, c.position + Vector3(0, 1.4, 0), String(r.data.fish), "storehouse", mini(4, k)),
-				game.coins >= int(catch.price) * k, Money.t("%d銭") % (int(catch.price) * k), &"buy"))
 
 
 # --- the sea's ships (D259) ---------------------------------------------------------------------------------------------

@@ -162,9 +162,6 @@ msgstr "%s 님이 주문판의 주문을 채웠습니다."
 msgid "%s find: %s!"
 msgstr "%s 발견: %s!"
 
-msgid "%s fishes here now: his catch is for sale every day."
-msgstr "%s이(가) 이제 여기서 낚시해요. 매일 잡은 고기를 팔아요."
-
 msgid "%s gave %s their request."
 msgstr "%s 님이 %s 님에게 부탁한 물건을 전했습니다."
 
@@ -399,8 +396,8 @@ msgstr "어부"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "어부는 산 물가에서만 낚시해요."
 
-msgid "A fisherman's catch: %s"
-msgstr "어부의 수확: %s"
+msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
+msgstr "어부예요. 고용하면 낮에 이 물가에서 낚시해요. 잡은 물고기는 당신이 거둬요."
 
 msgid "A furnished room"
 msgstr "가구를 들인 방"
@@ -1146,9 +1143,6 @@ msgstr "바쁨: 긴 줄"
 msgid "Buy"
 msgstr "사기"
 
-msgid "Buy %d"
-msgstr "%d개 사기"
-
 msgid "Buy 2 more field plots"
 msgstr "밭 2개 더 사기"
 
@@ -1541,6 +1535,9 @@ msgstr "추위"
 
 msgid "Cold or rainy days"
 msgstr "춥거나 비 오는 날"
+
+msgid "Collect"
+msgstr "거두기"
 
 msgid "Collect %d goods from workshops and animals"
 msgstr "공방과 동물에게서 물건 %d개 모으기"
@@ -2343,8 +2340,11 @@ msgstr "통발: 열린 물가의 낚시터에 설치하면 잠시 뒤 그 물의
 msgid "Fisher"
 msgstr "낚시꾼"
 
-msgid "Fisherman wanted"
-msgstr "어부 구함"
+msgid "Fishes by day and night."
+msgstr "낮에도 밤에도 낚시해요."
+
+msgid "Fishes by day only."
+msgstr "낮에만 낚시해요."
 
 msgid "Fishes the waters you have opened and empties the fish traps."
 msgstr "열린 물가에서 낚시하고 통발을 비워요."
@@ -2447,6 +2447,9 @@ msgstr "운세 부스"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
+
+msgid "Forty years on this water. I know where they hide."
+msgstr "이 물에서 사십 년. 물고기가 숨는 곳을 알지."
 
 msgid "Forward"
 msgstr "앞으로"
@@ -2979,8 +2982,8 @@ msgstr "힌트: %s"
 msgid "Hint: what to do next"
 msgstr "힌트: 다음에 할 일"
 
-msgid "Hire %s"
-msgstr "%s 고용"
+msgid "Hire"
+msgstr "고용"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "낮 농장 도우미 2명 고용하기"
@@ -3600,6 +3603,15 @@ msgstr "레벨 %d/%d"
 msgid "Level %d: %s"
 msgstr "레벨 %d: %s"
 
+msgid "Level 1: his catch waits in his basket for you."
+msgstr "레벨 1: 잡은 물고기는 바구니에서 당신을 기다려요."
+
+msgid "Level 2: he brings his catch to the storehouse himself."
+msgstr "레벨 2: 잡은 물고기를 직접 창고로 가져가요."
+
+msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
+msgstr "레벨 3: 그 물고기를 파는 가게, 노점, 식당까지 직접 가져다줘요."
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 
@@ -4140,6 +4152,9 @@ msgstr "밤 손님"
 msgid "Night customers give 20% more"
 msgstr "밤 손님이 20% 더 줘요"
 
+msgid "Night fishing needs: %s"
+msgstr "밤낚시 필요: %s"
+
 msgid "Night owl"
 msgstr "올빼미"
 
@@ -4427,6 +4442,15 @@ msgstr "무지나 할아범은 가게 옆 벤치에서 낮잠을 자요. 요괴 
 
 msgid "Old Tetsu"
 msgstr "테츠 영감"
+
+msgid "Old Tetsu fishes by lantern light at night now."
+msgstr "테츠 할아버지가 이제 밤에도 등불 아래 낚시해요."
+
+msgid "Old Tetsu fishes here now."
+msgstr "테츠 할아버지가 이제 여기서 낚시해요."
+
+msgid "Old Tetsu is level %d now."
+msgstr "테츠 할아버지가 이제 레벨 %d예요."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
@@ -6105,6 +6129,9 @@ msgstr "다기"
 msgid "Tea stall"
 msgstr "찻집 노점"
 
+msgid "Teach night fishing"
+msgstr "밤낚시 가르치기"
+
 msgid "Temple hill"
 msgstr "절 언덕"
 
@@ -6290,6 +6317,9 @@ msgstr "상선이 항구에서 상자 주문을 기다려요"
 
 msgid "The old bridge"
 msgstr "옛 다리"
+
+msgid "The old fishermen have gone: their hire, %d銭, is paid back."
+msgstr "예전 어부들이 떠났어요: 고용비 %d銭을 돌려받았어요."
 
 msgid "The old road"
 msgstr "옛길"
@@ -6650,6 +6680,9 @@ msgstr "상인의 약속"
 
 msgid "Trail map"
 msgstr "오솔길 지도"
+
+msgid "Train to level %d"
+msgstr "레벨 %d로 훈련"
 
 msgid "Trap set · %s"
 msgstr "덫 설치됨 · %s"

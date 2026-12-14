@@ -4178,6 +4178,16 @@ func _open_water(r: BackendRequest) -> BackendResult:
 	return _ok()
 
 
+## D659 (the owner: "for the farm helper and the fisherman, a time for each fish: about 18 s, shorter as they level up,
+## to 8 s"): a helper's seconds a catch at their level (1–5).
+static func helper_fish_seconds(level: int) -> int:
+	return int(round(lerpf(18.0, 8.0, clampf((level - 1) / float(STAFF_MAX_LEVEL - 1), 0.0, 1.0))))
+
+
+static func helper_fish_left(state: GameState, who: String) -> int:
+	return maxi(0, int((state.staff.get(who, {}) as Dictionary).get("fish_next", 0)) - state.now())
+
+
 static func fish_left(state: GameState, spot: String, water: String) -> int:
 	if not state.fished.has(spot):
 		return 0
@@ -4197,9 +4207,13 @@ func _fish(r: BackendRequest) -> BackendResult:
 	# Tama's store or Iwao's"): a part of the farm's water the player owns is a spot ("fishing:<part>"); the player's
 	# own catch there wears their rod (a helper brings their own)
 	var part: String = spot.trim_prefix("fishing:")
-	if part.begins_with("farm_") and not game.water_plots.has(part):
+	if not part.is_valid_int() and not game.water_plots.has(part):  # (D656: the market's parts too)
 		return _no(&"water_closed")
-	if fish_left(game, spot, water) > 0:
+	var by: String = String(r.payload.get("by", ""))
+	if by.is_empty() or part.is_valid_int():
+		if fish_left(game, spot, water) > 0:
+			return _no(&"not_ready")
+	elif helper_fish_left(game, by) > 0:  # (D659: a helper at a water part: their own catch time)
 		return _no(&"not_ready")
 	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
 		return _no(&"no_tool")
@@ -4222,7 +4236,10 @@ func _fish(r: BackendRequest) -> BackendResult:
 		return _no(&"storehouse_full")
 	game.add_item(catch.id, n)
 	game.record(StringName("catch_" + String(catch.id)), n)  # (the Fish Book: D98)
-	game.fished[spot] = game.now()
+	if by.is_empty() or part.is_valid_int():
+		game.fished[spot] = game.now()
+	elif game.staff.has(by):
+		game.staff[by]["fish_next"] = game.now() + helper_fish_seconds(int(game.staff[by].get("level", 1)))
 	if bool(r.payload.get("rod", false)):
 		use_tool(game, "tool_rod")
 	game.add_xp(catch.xp * n)

@@ -7630,3 +7630,24 @@ any thing (a good, a farm item, a decoration, a recipe's output), and when a job
 ## D658 — The chapters' list in the book wraps (14 Dec 2026)
 The owner (Chapter 11 · Opens after chapter 1…): "text truncated, it should wrap". A chapter's line in the book's
 contents wraps onto two lines instead of being cut.
+
+## D656 — Old Tetsu at every market water part; the old waterside fishermen gone (14 Dec 2026)
+The owner: "remove the market's fishermen (we hire a fisherman as a farm helper); the player can fish the market's water
+parts too; Old Tetsu at every water part: once the water is bought he stands near it with a chat on top (I'm a
+fisherman, I can fish for you…); the player hires him, one a part; the player collects his fish; he levels up twice: he
+brings his fish in himself, or walks it to the stores, stalls and restaurants and goes back to fishing; by day only, at
+night only with a skill bought with kokorozuke and a lot of materials".
+- Gone: the two fishermen from the start (Tetsu at the lake, Sota on the river: customers again), the three waterside
+  hires and buying their catch. Hires already paid are paid back once (refund_fishers).
+- Old Tetsu stands at the shore of each market water part the player owns, facing the town, a chat line over him
+  (four lines in turn). Click: hire him (300銭, TownServices.hire_tetsu). Hired, he sits with his rod (FisherRig) and
+  catches 1–2 of his water's fish each time (tetsu_catch). Level 1: into his basket (8 at most; its count over him;
+  Collect in his card). Level 2 (800銭): straight into the storehouse. Level 3 (2000銭): also walks the catch to the
+  nearest store, stall or restaurant that sells or cooks it, shelves it (stock), walks back. By day only; night fishing
+  (tetsu_night): 30心付, 20 wood, 10 planks, 10 rope, 10 iron ore, 2 paper lanterns. Away at night without it.
+- The player fishes the market's own water parts with a rod, as on the farm. Hiring Tetsu counts for "hire a fisherman".
+
+## D659 — A catch every 18 s, down to 8 s with level (14 Dec 2026)
+The owner: "for the farm helper and the fisherman, a time for each fish, about 18 s; levelling up shortens it, to 8 s".
+Old Tetsu: 18 / 13 / 8 s at levels 1–3. A farm helper fishing the water parts: their own catch time, 18 s at level 1 to
+8 s at level 5 (MarketRules.helper_fish_seconds), instead of the spot's rest.

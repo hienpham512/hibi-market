@@ -162,9 +162,6 @@ msgstr "%s đã hoàn thành một đơn trên bảng."
 msgid "%s find: %s!"
 msgstr "Phát hiện %s: %s!"
 
-msgid "%s fishes here now: his catch is for sale every day."
-msgstr "%s giờ câu cá ở đây: mẻ cá của ông được bán mỗi ngày."
-
 msgid "%s gave %s their request."
 msgstr "%s đã giao yêu cầu cho %s."
 
@@ -399,8 +396,8 @@ msgstr "Một ngư dân"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Ngư dân chỉ câu ở vùng nước bạn đã mua."
 
-msgid "A fisherman's catch: %s"
-msgstr "Mẻ cá của ngư dân: %s"
+msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
+msgstr "Một ngư dân. Thuê ông ấy để câu cá ở phần nước này vào ban ngày; bạn thu hoạch mẻ cá."
 
 msgid "A furnished room"
 msgstr "Một căn phòng có nội thất"
@@ -1146,9 +1143,6 @@ msgstr "Bận rộn: hàng dài"
 msgid "Buy"
 msgstr "Mua"
 
-msgid "Buy %d"
-msgstr "Mua %d"
-
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
 
@@ -1541,6 +1535,9 @@ msgstr "Lạnh"
 
 msgid "Cold or rainy days"
 msgstr "Những ngày lạnh hoặc mưa"
+
+msgid "Collect"
+msgstr "Thu"
 
 msgid "Collect %d goods from workshops and animals"
 msgstr "Thu %d món từ xưởng và vật nuôi"
@@ -2343,8 +2340,11 @@ msgstr "Lờ cá: đặt ở chỗ câu của vùng nước đã mở; một lú
 msgid "Fisher"
 msgstr "Người câu cá"
 
-msgid "Fisherman wanted"
-msgstr "Cần người câu cá"
+msgid "Fishes by day and night."
+msgstr "Câu cả ngày lẫn đêm."
+
+msgid "Fishes by day only."
+msgstr "Chỉ câu ban ngày."
 
 msgid "Fishes the waters you have opened and empties the fish traps."
 msgstr "Câu ở các vùng nước đã mở và dọn bẫy cá."
@@ -2447,6 +2447,9 @@ msgstr "Quầy xin quẻ"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Bốn mươi năm tôi tìm cái mồi ấy. Hồ giữ kín bí mật của nó."
+
+msgid "Forty years on this water. I know where they hide."
+msgstr "Bốn mươi năm trên mặt nước này. Ta biết cá trốn ở đâu."
 
 msgid "Forward"
 msgstr "Tiến tới"
@@ -2979,8 +2982,8 @@ msgstr "Gợi ý: %s"
 msgid "Hint: what to do next"
 msgstr "Gợi ý: việc tiếp theo"
 
-msgid "Hire %s"
-msgstr "Thuê %s"
+msgid "Hire"
+msgstr "Thuê"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Thuê 2 người giúp ca ngày"
@@ -3600,6 +3603,15 @@ msgstr "Cấp %d/%d"
 msgid "Level %d: %s"
 msgstr "Cấp %d: %s"
 
+msgid "Level 1: his catch waits in his basket for you."
+msgstr "Cấp 1: mẻ cá chờ bạn trong giỏ của ông ấy."
+
+msgid "Level 2: he brings his catch to the storehouse himself."
+msgstr "Cấp 2: ông ấy tự mang cá vào kho."
+
+msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
+msgstr "Cấp 3: ông ấy còn mang cá đến cửa hàng, quầy và quán ăn bán nó."
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng hôn."
 
@@ -4140,6 +4152,9 @@ msgstr "Khách ban đêm"
 msgid "Night customers give 20% more"
 msgstr "Khách đêm trả thêm 20%"
 
+msgid "Night fishing needs: %s"
+msgstr "Câu đêm cần: %s"
+
 msgid "Night owl"
 msgstr "Cú đêm"
 
@@ -4427,6 +4442,15 @@ msgstr "Ông lửng Mujina ngủ gật trên băng ghế cạnh quầy của b�
 
 msgid "Old Tetsu"
 msgstr "Lão Tetsu"
+
+msgid "Old Tetsu fishes by lantern light at night now."
+msgstr "Ông Tetsu giờ câu đêm dưới ánh đèn lồng."
+
+msgid "Old Tetsu fishes here now."
+msgstr "Ông Tetsu giờ câu cá ở đây."
+
+msgid "Old Tetsu is level %d now."
+msgstr "Ông Tetsu giờ đạt cấp %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
@@ -6105,6 +6129,9 @@ msgstr "Bộ ấm trà"
 msgid "Tea stall"
 msgstr "Sạp trà"
 
+msgid "Teach night fishing"
+msgstr "Dạy câu đêm"
+
 msgid "Temple hill"
 msgstr "Đồi chùa"
 
@@ -6290,6 +6317,9 @@ msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
 
 msgid "The old bridge"
 msgstr "Cây cầu cũ"
+
+msgid "The old fishermen have gone: their hire, %d銭, is paid back."
+msgstr "Các ngư dân cũ đã đi: tiền thuê %d銭 được hoàn lại."
 
 msgid "The old road"
 msgstr "Con đường cũ"
@@ -6650,6 +6680,9 @@ msgstr "Lời hứa thương nhân"
 
 msgid "Trail map"
 msgstr "Bản đồ đường mòn"
+
+msgid "Train to level %d"
+msgstr "Huấn luyện lên cấp %d"
 
 msgid "Trap set · %s"
 msgstr "Đã đặt bẫy · %s"

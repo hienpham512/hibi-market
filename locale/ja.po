@@ -162,9 +162,6 @@ msgstr "%s が注文板の注文を納めました。"
 msgid "%s find: %s!"
 msgstr "%sの発見：%s！"
 
-msgid "%s fishes here now: his catch is for sale every day."
-msgstr "%sがここで釣りを始めました。毎日、釣果を売ってくれます。"
-
 msgid "%s gave %s their request."
 msgstr "%s が %s に頼まれた品を届けました。"
 
@@ -399,8 +396,8 @@ msgstr "漁師さん"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "漁師が釣るのは買った水辺だけです。"
 
-msgid "A fisherman's catch: %s"
-msgstr "漁師の獲物：%s"
+msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
+msgstr "漁師です。雇うと昼間この水辺で釣りをします。釣った魚はあなたが受け取ります。"
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
@@ -1146,9 +1143,6 @@ msgstr "大忙し：長い行列"
 msgid "Buy"
 msgstr "買う"
 
-msgid "Buy %d"
-msgstr "%d個買う"
-
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
 
@@ -1541,6 +1535,9 @@ msgstr "寒い"
 
 msgid "Cold or rainy days"
 msgstr "寒い日や雨の日"
+
+msgid "Collect"
+msgstr "受け取る"
 
 msgid "Collect %d goods from workshops and animals"
 msgstr "工房や動物から品物を%d個集める"
@@ -2343,8 +2340,11 @@ msgstr "魚わな：開いた水辺の釣り場に仕掛けると、しばらく
 msgid "Fisher"
 msgstr "釣り人"
 
-msgid "Fisherman wanted"
-msgstr "漁師募集"
+msgid "Fishes by day and night."
+msgstr "昼も夜も釣ります。"
+
+msgid "Fishes by day only."
+msgstr "昼だけ釣ります。"
 
 msgid "Fishes the waters you have opened and empties the fish traps."
 msgstr "開いた水辺で釣り、魚の罠を空けます。"
@@ -2447,6 +2447,9 @@ msgstr "おみくじ屋"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "四十年探しておる。湖は秘密を守るものじゃ。"
+
+msgid "Forty years on this water. I know where they hide."
+msgstr "この水で四十年。魚の隠れ場所なら知っとる。"
 
 msgid "Forward"
 msgstr "進める"
@@ -2979,8 +2982,8 @@ msgstr "ヒント：%s"
 msgid "Hint: what to do next"
 msgstr "ヒント：次にすること"
 
-msgid "Hire %s"
-msgstr "%sを雇う"
+msgid "Hire"
+msgstr "雇う"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "昼の手伝いを2人雇う"
@@ -3600,6 +3603,15 @@ msgstr "レベル %d/%d"
 msgid "Level %d: %s"
 msgstr "レベル %d：%s"
 
+msgid "Level 1: his catch waits in his basket for you."
+msgstr "レベル1：釣った魚はびくに入れてあなたを待ちます。"
+
+msgid "Level 2: he brings his catch to the storehouse himself."
+msgstr "レベル2：自分で蔵に魚を運びます。"
+
+msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
+msgstr "レベル3：魚を扱う店・屋台・食堂にも自分で届けます。"
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
 
@@ -4140,6 +4152,9 @@ msgstr "夜のお客さま"
 msgid "Night customers give 20% more"
 msgstr "夜のお客さんが20%多くはずむ"
 
+msgid "Night fishing needs: %s"
+msgstr "夜釣りに必要：%s"
+
 msgid "Night owl"
 msgstr "夜ふかし"
 
@@ -4427,6 +4442,15 @@ msgstr "狢じいさんはお店のそばの縁台で昼寝をします。あや
 
 msgid "Old Tetsu"
 msgstr "鉄じい"
+
+msgid "Old Tetsu fishes by lantern light at night now."
+msgstr "鉄じいは夜も提灯の灯りで釣るようになりました。"
+
+msgid "Old Tetsu fishes here now."
+msgstr "鉄じいがここで釣りを始めました。"
+
+msgid "Old Tetsu is level %d now."
+msgstr "鉄じいはレベル%dになりました。"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟ほどもある鯉の話です。"
@@ -6105,6 +6129,9 @@ msgstr "茶器"
 msgid "Tea stall"
 msgstr "お茶の屋台"
 
+msgid "Teach night fishing"
+msgstr "夜釣りを教える"
+
 msgid "Temple hill"
 msgstr "寺の丘"
 
@@ -6290,6 +6317,9 @@ msgstr "商船が港で木箱の注文を待っています"
 
 msgid "The old bridge"
 msgstr "古い橋"
+
+msgid "The old fishermen have gone: their hire, %d銭, is paid back."
+msgstr "昔の漁師たちは去りました。雇い賃%d銭は払い戻されました。"
 
 msgid "The old road"
 msgstr "古い道"
@@ -6650,6 +6680,9 @@ msgstr "商人の約束"
 
 msgid "Trail map"
 msgstr "山道の地図"
+
+msgid "Train to level %d"
+msgstr "レベル%dに鍛える"
 
 msgid "Trap set · %s"
 msgstr "罠を仕掛け中 · %s"

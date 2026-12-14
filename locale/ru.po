@@ -162,9 +162,6 @@ msgstr "%s выполнил(а) заказ с доски."
 msgid "%s find: %s!"
 msgstr "Находка (%s): %s!"
 
-msgid "%s fishes here now: his catch is for sale every day."
-msgstr "%s теперь рыбачит здесь: его улов продаётся каждый день."
-
 msgid "%s gave %s their request."
 msgstr "%s отдал(а) просьбу: %s."
 
@@ -399,8 +396,8 @@ msgstr "Рыбак"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Рыбак ловит только в купленных водах."
 
-msgid "A fisherman's catch: %s"
-msgstr "Улов рыбака: %s"
+msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
+msgstr "Рыбак. Наймите его — он будет днём рыбачить на этом участке; улов забираете вы."
 
 msgid "A furnished room"
 msgstr "Обставленная комната"
@@ -1146,9 +1143,6 @@ msgstr "Завал: длинная очередь"
 msgid "Buy"
 msgstr "Купить"
 
-msgid "Buy %d"
-msgstr "Купить %d"
-
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
 
@@ -1541,6 +1535,9 @@ msgstr "Холод"
 
 msgid "Cold or rainy days"
 msgstr "Холодные или дождливые дни"
+
+msgid "Collect"
+msgstr "Забрать"
 
 msgid "Collect %d goods from workshops and animals"
 msgstr "Собрать товаров из мастерских и от животных: %d"
@@ -2343,8 +2340,11 @@ msgstr "Ловушка: поставьте её у места рыбалки н�
 msgid "Fisher"
 msgstr "Рыбак"
 
-msgid "Fisherman wanted"
-msgstr "Нужен рыбак"
+msgid "Fishes by day and night."
+msgstr "Рыбачит днём и ночью."
+
+msgid "Fishes by day only."
+msgstr "Рыбачит только днём."
 
 msgid "Fishes the waters you have opened and empties the fish traps."
 msgstr "Ловит в открытых водах и опустошает верши."
@@ -2447,6 +2447,9 @@ msgstr "Палатка гаданий"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Сорок лет ищу ту блесну. Озеро хранит свои тайны."
+
+msgid "Forty years on this water. I know where they hide."
+msgstr "Сорок лет на этой воде. Я знаю, где они прячутся."
 
 msgid "Forward"
 msgstr "Вперёд"
@@ -2979,8 +2982,8 @@ msgstr "Подсказка: %s"
 msgid "Hint: what to do next"
 msgstr "Подсказка: что делать дальше"
 
-msgid "Hire %s"
-msgstr "Нанять: %s"
+msgid "Hire"
+msgstr "Нанять"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Нанять 2 дневных помощника"
@@ -3600,6 +3603,15 @@ msgstr "Уровень %d/%d"
 msgid "Level %d: %s"
 msgstr "Уровень %d: %s"
 
+msgid "Level 1: his catch waits in his basket for you."
+msgstr "Уровень 1: улов ждёт вас в его корзине."
+
+msgid "Level 2: he brings his catch to the storehouse himself."
+msgstr "Уровень 2: сам относит улов на склад."
+
+msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
+msgstr "Уровень 3: ещё и относит улов в лавки, прилавки и рестораны, где его продают."
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
 
@@ -4140,6 +4152,9 @@ msgstr "Ночные гости"
 msgid "Night customers give 20% more"
 msgstr "Ночные покупатели дают на 20% больше"
 
+msgid "Night fishing needs: %s"
+msgstr "Для ночной рыбалки нужно: %s"
+
 msgid "Night owl"
 msgstr "Сова"
 
@@ -4427,6 +4442,15 @@ msgstr "Старый Мудзина дремлет на скамейке у ва
 
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
+
+msgid "Old Tetsu fishes by lantern light at night now."
+msgstr "Старый Тэцу теперь рыбачит ночью при свете фонаря."
+
+msgid "Old Tetsu fishes here now."
+msgstr "Старый Тэцу теперь рыбачит здесь."
+
+msgid "Old Tetsu is level %d now."
+msgstr "Старый Тэцу теперь уровня %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
@@ -6105,6 +6129,9 @@ msgstr "Чайный набор"
 msgid "Tea stall"
 msgstr "Чайный прилавок"
 
+msgid "Teach night fishing"
+msgstr "Научить ночной рыбалке"
+
 msgid "Temple hill"
 msgstr "Храмовый холм"
 
@@ -6290,6 +6317,9 @@ msgstr "Торговый корабль ждёт в порту с заказам
 
 msgid "The old bridge"
 msgstr "Старый мост"
+
+msgid "The old fishermen have gone: their hire, %d銭, is paid back."
+msgstr "Прежние рыбаки ушли: плата за наём, %d銭, возвращена."
 
 msgid "The old road"
 msgstr "Старая дорога"
@@ -6650,6 +6680,9 @@ msgstr "Слово торговца"
 
 msgid "Trail map"
 msgstr "Карта троп"
+
+msgid "Train to level %d"
+msgstr "Обучить до уровня %d"
 
 msgid "Trap set · %s"
 msgstr "Ловушка стоит · %s"

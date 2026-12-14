@@ -132,6 +132,16 @@ func header(icon_id: String, text: String) -> void:
 	_row = null
 
 
+## D656: a short line of words, wrapping (what someone does, what something needs).
+func text(words: String) -> void:
+	var l: Label = UiStyle.label(words, 9, Color(UiStyle.TEXT, 0.85))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(260, 0)
+	_top.add_child(l)
+	_row = null
+
+
 ## A round picture button in the current row.
 ## After an action the bubble stays (the owner, 8 Dec: "no need to close every action, it depends on the situation"):
 ## it refreshes, and closes by itself only when nothing is left to do there (no button that can be pressed). `close`:

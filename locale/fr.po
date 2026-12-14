@@ -162,9 +162,6 @@ msgstr "%s a rempli une commande du tableau."
 msgid "%s find: %s!"
 msgstr "Trouvaille %s : %s !"
 
-msgid "%s fishes here now: his catch is for sale every day."
-msgstr "%s pêche ici maintenant : sa prise est en vente chaque jour."
-
 msgid "%s gave %s their request."
 msgstr "%s a remis sa demande à %s."
 
@@ -399,8 +396,8 @@ msgstr "Un pêcheur"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Un pêcheur ne pêche que dans les eaux achetées."
 
-msgid "A fisherman's catch: %s"
-msgstr "La pêche du pêcheur : %s"
+msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
+msgstr "Un pêcheur. Engagez-le : il pêche cette partie de l'eau le jour ; vous récoltez sa prise."
 
 msgid "A furnished room"
 msgstr "Une pièce meublée"
@@ -1146,9 +1143,6 @@ msgstr "Débordé : longue file"
 msgid "Buy"
 msgstr "Acheter"
 
-msgid "Buy %d"
-msgstr "En acheter %d"
-
 msgid "Buy 2 more field plots"
 msgstr "Acheter 2 parcelles de plus"
 
@@ -1541,6 +1535,9 @@ msgstr "Froid"
 
 msgid "Cold or rainy days"
 msgstr "Les jours froids ou pluvieux"
+
+msgid "Collect"
+msgstr "Récolter"
 
 msgid "Collect %d goods from workshops and animals"
 msgstr "Récolter %d produits des ateliers et des animaux"
@@ -2343,8 +2340,11 @@ msgstr "Nasse : posez-la à un coin de pêche d'une eau ouverte ; au bout d'un m
 msgid "Fisher"
 msgstr "Pêcheur"
 
-msgid "Fisherman wanted"
-msgstr "Pêcheur recherché"
+msgid "Fishes by day and night."
+msgstr "Pêche le jour et la nuit."
+
+msgid "Fishes by day only."
+msgstr "Ne pêche que le jour."
 
 msgid "Fishes the waters you have opened and empties the fish traps."
 msgstr "Pêche dans les eaux ouvertes et vide les nasses."
@@ -2447,6 +2447,9 @@ msgstr "Stand de bonne aventure"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Quarante ans que je cherche ce leurre. Le lac garde ses secrets."
+
+msgid "Forty years on this water. I know where they hide."
+msgstr "Quarante ans sur cette eau. Je sais où ils se cachent."
 
 msgid "Forward"
 msgstr "En avant"
@@ -2979,8 +2982,8 @@ msgstr "Indice : %s"
 msgid "Hint: what to do next"
 msgstr "Indice : que faire ensuite"
 
-msgid "Hire %s"
-msgstr "Engager %s"
+msgid "Hire"
+msgstr "Engager"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Engager 2 aides de ferme pour le jour"
@@ -3600,6 +3603,15 @@ msgstr "Niveau %d/%d"
 msgid "Level %d: %s"
 msgstr "Niveau %d : %s"
 
+msgid "Level 1: his catch waits in his basket for you."
+msgstr "Niveau 1 : sa prise vous attend dans son panier."
+
+msgid "Level 2: he brings his catch to the storehouse himself."
+msgstr "Niveau 2 : il porte lui-même sa prise à l'entrepôt."
+
+msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
+msgstr "Niveau 3 : il apporte aussi sa prise aux boutiques, étals et restaurants qui la vendent."
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Illuminez la ville de lanternes et restez ouvert après le crépuscule."
 
@@ -4140,6 +4152,9 @@ msgstr "Clients de la nuit"
 msgid "Night customers give 20% more"
 msgstr "Les clients de nuit donnent 20 % de plus"
 
+msgid "Night fishing needs: %s"
+msgstr "La pêche de nuit demande : %s"
+
 msgid "Night owl"
 msgstr "Oiseau de nuit"
 
@@ -4427,6 +4442,15 @@ msgstr "Le vieux Mujina fait la sieste sur le banc près de votre étal. Il dit 
 
 msgid "Old Tetsu"
 msgstr "Le vieux Tetsu"
+
+msgid "Old Tetsu fishes by lantern light at night now."
+msgstr "Le vieux Tetsu pêche maintenant la nuit à la lanterne."
+
+msgid "Old Tetsu fishes here now."
+msgstr "Le vieux Tetsu pêche ici maintenant."
+
+msgid "Old Tetsu is level %d now."
+msgstr "Le vieux Tetsu est maintenant niveau %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Le vieux Tetsu échange une histoire contre une tasse de thé. Aujourd'hui, c'est celle de la carpe grande comme un bateau."
@@ -6105,6 +6129,9 @@ msgstr "Service à thé"
 msgid "Tea stall"
 msgstr "Étal de thé"
 
+msgid "Teach night fishing"
+msgstr "Apprendre la pêche de nuit"
+
 msgid "Temple hill"
 msgstr "Colline du temple"
 
@@ -6290,6 +6317,9 @@ msgstr "Le navire marchand attend au port avec des commandes de caisses"
 
 msgid "The old bridge"
 msgstr "Le vieux pont"
+
+msgid "The old fishermen have gone: their hire, %d銭, is paid back."
+msgstr "Les anciens pêcheurs sont partis : leur embauche, %d銭, est remboursée."
 
 msgid "The old road"
 msgstr "La vieille route"
@@ -6650,6 +6680,9 @@ msgstr "Parole de marchand"
 
 msgid "Trail map"
 msgstr "Carte des sentiers"
+
+msgid "Train to level %d"
+msgstr "Former au niveau %d"
 
 msgid "Trap set · %s"
 msgstr "Piège posé · %s"

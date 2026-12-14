@@ -162,9 +162,6 @@ msgstr "%s 完成了订单板上的订单。"
 msgid "%s find: %s!"
 msgstr "%s发现：%s！"
 
-msgid "%s fishes here now: his catch is for sale every day."
-msgstr "%s 现在在这里钓鱼：他的渔获每天都出售。"
-
 msgid "%s gave %s their request."
 msgstr "%s 把请求的东西交给了 %s。"
 
@@ -399,8 +396,8 @@ msgstr "渔夫"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "渔夫只在你买下的水域钓鱼。"
 
-msgid "A fisherman's catch: %s"
-msgstr "渔夫的渔获：%s"
+msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
+msgstr "一位渔夫。雇用后他白天在这片水域钓鱼，渔获由你来收。"
 
 msgid "A furnished room"
 msgstr "布置好的房间"
@@ -1146,9 +1143,6 @@ msgstr "忙碌：排长队"
 msgid "Buy"
 msgstr "购买"
 
-msgid "Buy %d"
-msgstr "买%d个"
-
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
@@ -1541,6 +1535,9 @@ msgstr "寒冷"
 
 msgid "Cold or rainy days"
 msgstr "寒冷或下雨的日子"
+
+msgid "Collect"
+msgstr "收取"
 
 msgid "Collect %d goods from workshops and animals"
 msgstr "从工坊和动物处收取 %d 件货物"
@@ -2343,8 +2340,11 @@ msgstr "鱼笼：放在已开放水域的钓鱼点，过一会儿就会装着 3 
 msgid "Fisher"
 msgstr "钓鱼人"
 
-msgid "Fisherman wanted"
-msgstr "招募渔夫"
+msgid "Fishes by day and night."
+msgstr "白天黑夜都钓鱼。"
+
+msgid "Fishes by day only."
+msgstr "只在白天钓鱼。"
 
 msgid "Fishes the waters you have opened and empties the fish traps."
 msgstr "在开放的水域钓鱼，并清空鱼笼。"
@@ -2447,6 +2447,9 @@ msgstr "求签摊"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "那鱼饵我找了四十年。湖总守着它的秘密。"
+
+msgid "Forty years on this water. I know where they hide."
+msgstr "在这片水上四十年了，鱼藏在哪我都知道。"
 
 msgid "Forward"
 msgstr "前进"
@@ -2979,8 +2982,8 @@ msgstr "提示：%s"
 msgid "Hint: what to do next"
 msgstr "提示：下一步做什么"
 
-msgid "Hire %s"
-msgstr "雇用 %s"
+msgid "Hire"
+msgstr "雇用"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "雇2个白天的农场帮手"
@@ -3600,6 +3603,15 @@ msgstr "等级 %d/%d"
 msgid "Level %d: %s"
 msgstr "等级 %d：%s"
 
+msgid "Level 1: his catch waits in his basket for you."
+msgstr "1级：渔获放在鱼篓里等你来收。"
+
+msgid "Level 2: he brings his catch to the storehouse himself."
+msgstr "2级：他自己把渔获送进仓库。"
+
+msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
+msgstr "3级：他还会把渔获送到售卖它的商店、摊位和餐馆。"
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
 
@@ -4140,6 +4152,9 @@ msgstr "夜晚的客人"
 msgid "Night customers give 20% more"
 msgstr "夜间客人多给20%"
 
+msgid "Night fishing needs: %s"
+msgstr "夜钓需要：%s"
+
 msgid "Night owl"
 msgstr "夜猫子"
 
@@ -4427,6 +4442,15 @@ msgstr "老貉在你摊位旁的长凳上打盹。他说那是妖怪世界里最
 
 msgid "Old Tetsu"
 msgstr "老铁"
+
+msgid "Old Tetsu fishes by lantern light at night now."
+msgstr "铁爷爷现在夜里也提着灯笼钓鱼了。"
+
+msgid "Old Tetsu fishes here now."
+msgstr "铁爷爷现在在这里钓鱼了。"
+
+msgid "Old Tetsu is level %d now."
+msgstr "铁爷爷现在是%d级了。"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
@@ -6105,6 +6129,9 @@ msgstr "茶具"
 msgid "Tea stall"
 msgstr "茶摊"
 
+msgid "Teach night fishing"
+msgstr "教他夜钓"
+
 msgid "Temple hill"
 msgstr "寺丘"
 
@@ -6290,6 +6317,9 @@ msgstr "商船在港口等着木箱订单"
 
 msgid "The old bridge"
 msgstr "旧桥"
+
+msgid "The old fishermen have gone: their hire, %d銭, is paid back."
+msgstr "以前的渔夫们离开了：雇用费%d銭已退还。"
 
 msgid "The old road"
 msgstr "旧路"
@@ -6650,6 +6680,9 @@ msgstr "商人之言"
 
 msgid "Trail map"
 msgstr "小径地图"
+
+msgid "Train to level %d"
+msgstr "训练到%d级"
 
 msgid "Trap set · %s"
 msgstr "陷阱已设 · %s"
