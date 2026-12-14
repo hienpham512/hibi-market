@@ -8633,6 +8633,33 @@ const _WORDS_VERBS: Array = ["Harvested", "Planted", "Tilled", "Started making",
 	"Cared for", "Took an order", "Brought a neighbour's request", "Filled a board order", "Rushed", "Did some work"]  # i18n
 
 
+const WORK_ICONS: Dictionary = {"harvest": "sickle", "plant": "seed_bag", "till": "hoe", "craft": "build", "collect": "storehouse",
+	"pick_fruit": "sapling", "fish": "fish_trap", "gather": "pickaxe", "feed_animal": "egg", "collect_animal": "egg", "stock": "shop",
+	"sell": "coin", "deliver_order": "orders", "buy_seeds": "seed_bag", "care_plant": "care_water", "take_order": "orders",
+	"give_request": "heart", "fill_order": "orders", "rush": "rush"}
+
+
+## D657: any thing's picture and name: a good, a farm item (feed, fertilizer, a tool) or a decoration ("decor:<key>").
+func _thing_icon(id: String) -> String:
+	if id.begins_with("decor:"):
+		return "catalog_" + String(_entry_for_key(id.trim_prefix("decor:")).get("id", ""))
+	var tool: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	return tool.icon if tool != null else id
+
+
+func _thing_name(id: String) -> String:
+	if id.begins_with("decor:"):
+		return tr(String(_entry_for_key(id.trim_prefix("decor:")).get("name", "Decoration")))
+	var tool: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	if tool != null:
+		return tr(tool.display_name)
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item != null:
+		return tr(item.display_name)
+	var recipe: RecipeData = game.recipes.get(StringName(id)) as RecipeData  # (a recipe's id logged: what it makes)
+	return output_name(recipe) if recipe != null else Icons.name_of(id)
+
+
 ## D505 (the owner: "give_request ×14" in the order keeper's details: "make sure this never happens anywhere"): the
 ## words for a job in the work log; a job without words of its own says "Did some work", never its id.
 static func work_words(action: String) -> String:
@@ -8821,14 +8848,20 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 10)
 		var pic := TextureRect.new()
-		pic.texture = Icons.best(item if not item.is_empty() else "goals")
+		# (D657, the owner: "Collected ×2", "Started making ×2" with no picture or name: a decoration, a farm item or
+		# a good the log couldn't name; now each its own, and the job's own picture when there is no thing)
+		var icon_id: String = _thing_icon(item) if not item.is_empty() else ""
+		pic.texture = Icons.best(icon_id) if not icon_id.is_empty() and Icons.best(icon_id) != null \
+			else Icons.best(String(WORK_ICONS.get(action, "goals")))
+		if Icons.is_line(icon_id if not icon_id.is_empty() and Icons.best(icon_id) != null else String(WORK_ICONS.get(action, "goals"))):
+			pic.material = Icons.glow_material(&"default")
 		pic.custom_minimum_size = Vector2(36, 36)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(pic)
 		var what: String = tr(work_words(action))
 		if not item.is_empty():
-			what += "  " + Icons.name_of(item)
+			what += "  " + _thing_name(item)
 		row.add_child(_plain("%s  ×%d" % [what, int(sums[key])], 11))
 		w.row(row)
 

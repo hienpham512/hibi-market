@@ -209,7 +209,9 @@ func _fill_title() -> void:
 		line.text = "%s %d   ·   %s" % [GameLanguage.t("Chapter"), int(c[0]),
 			(String(c[4]) if c.size() > 4 else GameLanguage.t("Read")) if opened
 			else (String(c[7]) if c.size() > 7 else GameLanguage.t("Opens at %d hearts") % int(c[2]))]
-		line.clip_text = true  # (D594: a chapter's title may be long)
+		# (D594: a chapter's title may be long; D658, the owner: "text truncated, it should wrap": on two lines, never cut)
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_theme_font_override(&"font", UiStyle.BODY_FONT)
 		line.add_theme_font_size_override(&"font_size", 13)
 		for k: StringName in [&"font_color", &"font_focus_color", &"font_pressed_color"]:

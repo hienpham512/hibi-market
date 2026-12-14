@@ -7621,3 +7621,12 @@ middle where two squares meet).
 The owner: "add buying the rod in Tama's store too". Tama's Tools tab already listed it (every tool); now her Waters tab
 also has the rod under the map: its uses left (or how to fish) and Buy, with the usual quantity pop-up. The notice
 without a rod names both shops.
+
+## D657 — A helper's work log names and pictures everything it did (14 Dec 2026)
+The owner (a factory keeper's log: "Collected ×2", "Started making ×2", no picture, no name): "bug". The log could only
+name goods; a decoration ("decor:…") or a farm item made at a factory showed nothing. Now each line pictures and names
+any thing (a good, a farm item, a decoration, a recipe's output), and when a job has no thing, the job's own picture.
+
+## D658 — The chapters' list in the book wraps (14 Dec 2026)
+The owner (Chapter 11 · Opens after chapter 1…): "text truncated, it should wrap". A chapter's line in the book's
+contents wraps onto two lines instead of being cut.
