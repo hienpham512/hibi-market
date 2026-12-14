@@ -8318,19 +8318,11 @@ static func staff_portrait(id: String) -> String:
 
 
 func _staff_tab(w: CatalogWindow, role: int) -> void:
-	var seg := HBoxContainer.new()  # (D530: By day | By night, kept over the list)
-	seg.add_theme_constant_override(&"separation", 8)
+	# (D530: By day | By night, kept over the list; D638, the owner: "it should show which one is chosen": the chosen
+	# one lit, as Hired's filters)
+	var seg: HBoxContainer = _seg([["day", tr("By day")], ["moon", tr("By night")]], 1 if _staff_night else 0,
+		func(i: int) -> void: _staff_night = i == 1)
 	seg.set_meta(&"state", _staff_night)
-	for night: bool in [false, true]:
-		var label: String = tr("By night") if night else tr("By day")
-		var b: Button = UiStyle.button(label, 11) if night == _staff_night else UiStyle.night_button(label, 11)
-		b.icon = Icons.best("moon" if night else "day")
-		b.add_theme_constant_override(&"icon_max_width", 18)
-		var nt: bool = night
-		b.pressed.connect(func() -> void:
-			_staff_night = nt
-			_refresh_window())
-		seg.add_child(b)
 	w.header(seg)
 	var list: Array[StaffData] = []
 	for d: StaffData in game.staff_types.values():

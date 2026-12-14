@@ -7502,3 +7502,7 @@ animals, a pet's gift, a home's welcome and three more), the rest of the collect
 The owner (Tofu press, Tea roaster ready, each with a star): "the icons are not right". The buildings' own icons are
 not full pictures, so the notices fell back to the star. A workshop's notice now shows the picture of what it made (its
 done job's recipe output), a pen's what its animals give (eggs, milk, wool); the building's icon only if neither has one.
+
+## D638 — The staff tabs' By day / By night light the one chosen (14 Dec 2026)
+The owner (Sellers / Farm helpers: By day and By night alike): "it should show which one is chosen". They use the same
+row as Hired's filters (D587/D596): the chosen one lit as a primary button, the window's header state its choice.
