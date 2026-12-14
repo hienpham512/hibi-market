@@ -85,11 +85,13 @@ def weld_seams(body):
 
 def auto_weights(rig, bodies):
     """The skin weights made again from the new joints (Blender's bone heat, as the cast pipeline does)."""
+    if "root" in rig.data.bones:  # (D574: the root stays on the ground: it moves nothing, or the legs lag behind it)
+        rig.data.bones["root"].use_deform = False
     deform = {b.name for b in rig.data.bones if b.use_deform}
     for body in bodies:
         print("WELDED", body.name, weld_seams(body))
         for g in list(body.vertex_groups):
-            if g.name in deform:
+            if g.name in rig.data.bones:  # (every bone's old weights, the root's too: made again below)
                 body.vertex_groups.remove(g)
         for m in list(body.modifiers):
             if m.type == "ARMATURE":
@@ -235,6 +237,11 @@ def hair_locks(rig, bodies):
     m = rig.matrix_world
     neck = (m @ bones["head"].head_local).z
     shoulder = abs((m @ bones["upperarm.l"].head_local).x)
+    # (D574, the owner: "Hana's feet are sticky": her dark legs and shoes matched her hair's colour, so the legs and feet
+    # were given to the chest (29% of the feet, 60% of the thighs) and stayed behind as she walked; hair hangs over
+    # the chest, never down the legs: nothing below the top of the legs)
+    legs_top = max((m @ bones[b].head_local).z for b in ("upperleg.l", "upperleg.r") if b in bones) \
+        if any(b in bones for b in ("upperleg.l", "upperleg.r")) else -1.0
     fade = 0.05
     done = 0
     for body in bodies:
@@ -253,7 +260,7 @@ def hair_locks(rig, bodies):
         deform = {g.index for g in body.vertex_groups if g.name in bones}
         for v in body.data.vertices:
             p = ws[v.index]
-            if p.z >= neck or abs(p.x) > shoulder * 1.7 or v.index not in col:
+            if p.z >= neck or p.z <= legs_top or abs(p.x) > shoulder * 1.7 or v.index not in col:
                 continue
             c = col[v.index]
             if max(abs(c[k] - hair[k]) for k in range(3)) > 0.12:

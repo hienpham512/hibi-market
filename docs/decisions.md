@@ -7040,3 +7040,13 @@ The owner (a moved farmhouse left a bare patch; a stall's edge "isolated"): "the
 the object is just on top". PlaceBase.objects_clear_grass off: standing things leave the grass, on the farm and in the
 market (only paths and ground tiles replace it); a thing set down on the farm gathers the snow's shelter and the decks
 again (decks_changed). Probe tools/smoke/build_keys_probe.gd.
+
+## D574 — Hana's sticky feet: the legs follow only the leg bones (14 Dec 2026)
+The owner: "fix the rig of Hana's legs: the feet are sticky". Measured: the chest bone held 29% of her feet, 41% of her
+shins and 60% of her thighs, the root a few per cent more: the hair-locks step (hair hanging over the chest follows the
+chest, found by colour) took her dark legs and shoes for hair, and the root (on the ground, never moving) kept old
+weights; mid-stride her shoes smeared toward each other. tools/blender/rerig_character.py: hair locks only above the
+top of the legs; the root deforms nothing; every bone's old weights cleared before the bone heat. Re-rigged
+(backup in art_source/characters/c01_hana/work/): the feet, shins and thighs now follow only their own leg bones;
+mid-stride her shoes step whole (docs/screenshots/hana_walk_before_after.png, local).
+A scan found 27 more of the cast with some leg weight on the chest, root, spine or head (6–57%): not re-rigged yet.
