@@ -7562,3 +7562,6 @@ how many parts are yours, the chosen part's name, price, level and "Buy this par
 The owner (a chapter's words scrolling in the top half of the page, the bottom half empty): "make it the full page
 before it scrolls". The page number shared the page's free height with the scrolling text; on a read chapter it now takes
 only its own line, so the text runs down the whole page and scrolls only past it.
+
+## D647 — "Open the skill tree" at the top of the Skills tab (14 Dec 2026)
+The owner: "put this button on top". In Your town → Skills the button comes first, above the points and the branches.

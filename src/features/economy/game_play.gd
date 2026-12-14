@@ -12445,9 +12445,7 @@ const _WORDS_SKILLS: Array = ["Farming", "Orchard", "Animals", "Market", "Crafti
 func _town_skills(w: CatalogWindow) -> void:
 	# (D409, the owner: "the window overflows; the tree zooms and drags like Path of Exile": the tree opens on its own
 	# full screen; this tab says what there is to spend and opens it)
-	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
-	for b: Array in SKILL_BRANCHES:
-		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
+	# (D647, the owner: "put this button on top": first, above the points and the branches)
 	var open_tree: Button = UiStyle.button(tr("Open the skill tree"), 12)
 	open_tree.icon = Icons.best("star")
 	open_tree.add_theme_constant_override(&"icon_max_width", 24)
@@ -12456,6 +12454,9 @@ func _town_skills(w: CatalogWindow) -> void:
 	var holder := CenterContainer.new()
 	holder.add_child(open_tree)
 	w.row(holder)
+	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
+	for b: Array in SKILL_BRANCHES:
+		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
 
 
 var _skill_screen: SkillTreeScreen
