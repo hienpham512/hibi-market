@@ -4193,8 +4193,16 @@ func _fish(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if not game.waters_open.has(water):
 		return _no(&"water_closed")
+	# D651 (the owner: "a farm helper hired for fishing just stands there; the player can fish too, with a rod from
+	# Tama's store or Iwao's"): a part of the farm's water the player owns is a spot ("fishing:<part>"); the player's
+	# own catch there wears their rod (a helper brings their own)
+	var part: String = spot.trim_prefix("fishing:")
+	if part.begins_with("farm_") and not game.water_plots.has(part):
+		return _no(&"water_closed")
 	if fish_left(game, spot, water) > 0:
 		return _no(&"not_ready")
+	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
+		return _no(&"no_tool")
 	var pool: Array[ItemData] = []
 	for item: ItemData in game.items.values():
 		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
@@ -4215,6 +4223,8 @@ func _fish(r: BackendRequest) -> BackendResult:
 	game.add_item(catch.id, n)
 	game.record(StringName("catch_" + String(catch.id)), n)  # (the Fish Book: D98)
 	game.fished[spot] = game.now()
+	if bool(r.payload.get("rod", false)):
+		use_tool(game, "tool_rod")
 	game.add_xp(catch.xp * n)
 	game.record(&"fish")
 	game.tally("harvests", n)

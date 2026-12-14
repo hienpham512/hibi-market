@@ -1569,6 +1569,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var body: String = MarketRules.water_plot_at(p.terrain, point.x, point.z) if p is MarketBase \
 			else MarketRules.farm_water_plot_at(p.terrain, point.x, point.z)
 		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
+		if not body.is_empty() and owned_it and farm_here != null:  # (D651: your water: fish it)
+			_fish_part(farm_here, body)
+			return
 		if not body.is_empty() and not owned_it:
 			if p is MarketBase:
 				_office_water = body  # (D640: the part clicked)
@@ -7942,6 +7945,27 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r3.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r3.data.count))
 						return
+			# D651 (the owner: "a farm helper hired for fishing just stands there, I don't see any fishing"): the farm
+			# has no fishing spots but ponds; the parts of its water the player owns are, fished from their shore
+			for part: String in _owned_farm_parts():
+				var water: String = String(MarketRules.farm_water_plots(farm.terrain)[part].water)
+				var key: String = "fishing:" + part
+				if not game.waters_open.has(water) or MarketRules.fish_left(game, key, water) > 0:
+					continue
+				var shore: Vector3 = _part_shore(farm, part)
+				if shore == Vector3.INF or not _claim_spot(who, shore):
+					continue
+				var c2: Vector2 = MarketRules.farm_water_plots(farm.terrain)[part].centre
+				var into: Vector3 = Vector3(c2.x, LookDev.WATER_LEVEL, c2.y)
+				await _go_work(who, farm, shore, into)
+				var rod: Node3D = _cast_rod(farm, who, into, shore)
+				await get_tree().create_timer(3.5).timeout  # (the float on the water a while: the fishing seen)
+				if rod != null and is_instance_valid(rod):
+					rod.queue_free()
+				var r4: BackendResult = await _staff_ask(&"fish", {"spot": key, "water": water}, who)
+				if r4.accepted:
+					_staff_float(farm, shore + Vector3(0, 1.8, 0), "+%d" % int(r4.data.count))
+					return
 		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
 			var forest := places.places.get(&"forest") as PlaceBase if places != null else null
 			var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
@@ -9258,6 +9282,133 @@ func _fishing(p: PlaceBase, index: int) -> void:
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
 	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+
+
+## D651: the farm's water parts the player owns.
+func _owned_farm_parts() -> Array[String]:
+	var out: Array[String] = []
+	for part: Variant in game.water_plots:
+		if String(part).begins_with("farm_"):
+			out.append(String(part))
+	return out
+
+
+## D651: where to fish a part from: the dry ground nearest its middle (found once).
+var _shores: Dictionary = {}
+
+
+func _part_shore(farm: PlaceBase, part: String) -> Vector3:
+	if _shores.has(part):
+		return _shores[part]
+	var info: Dictionary = MarketRules.farm_water_plots(farm.terrain).get(part, {})
+	var best := Vector3.INF
+	if info.is_empty() or farm.terrain == null:
+		return best
+	var c: Vector2 = info.centre
+	var best_d: float = INF
+	var r: Rect2 = (info.rect as Rect2).grow(10.0)
+	var x: float = r.position.x
+	while x < r.end.x:
+		var z: float = r.position.y
+		while z < r.end.y:
+			var h: float = farm.terrain.height(x, z)
+			if h > LookDev.WATER_LEVEL + 0.08 and h < LookDev.WATER_LEVEL + 1.2:
+				var d: float = Vector2(x, z).distance_to(c)
+				if d < best_d:
+					best_d = d
+					best = Vector3(x, h, z)
+			z += 1.0
+		x += 1.0
+	_shores[part] = best
+	return best
+
+
+## D651: a fishing rod in someone's hands, its line out to a float on the water at `into` (a few metres out).
+## `who`: a helper's id, or "player" (Hana when walking, else the shore itself).
+func _cast_rod(farm: FarmBase, who: String, into: Vector3, shore: Vector3 = Vector3.INF) -> Node3D:
+	var c: Node3D = farm.life.helpers.get(who) as Node3D if farm.life != null and who != "player" else null
+	if who == "player" and walk != null and walk.active and walk.hero != null:
+		c = walk.hero
+	var stand: Vector3 = c.global_position if c != null else shore
+	if stand == Vector3.INF:
+		return null
+	var root := Node3D.new()
+	root.name = "FishingRod"
+	farm.add_child(root)
+	var hand: Vector3 = stand + Vector3(0, 0.75, 0)
+	var dir: Vector3 = Vector3(into.x - hand.x, 0, into.z - hand.z)
+	dir = dir.normalized() if dir.length() > 0.1 else Vector3.FORWARD
+	var tip: Vector3 = hand + dir * 1.6 + Vector3(0, 1.1, 0)
+	var bob: Vector3 = Vector3(hand.x, LookDev.WATER_LEVEL + 0.02, hand.z) + dir * 3.2
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.45, 0.30, 0.16)
+	_stick(root, hand, tip, 0.025, wood)
+	var line := StandardMaterial3D.new()
+	line.albedo_color = Color(0.92, 0.92, 0.88)
+	line.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_stick(root, tip, bob, 0.006, line)
+	var f := MeshInstance3D.new()
+	var ball := SphereMesh.new()
+	ball.radius = 0.07
+	ball.height = 0.14
+	f.mesh = ball
+	var red := StandardMaterial3D.new()
+	red.albedo_color = Color(0.85, 0.2, 0.15)
+	f.material_override = red
+	root.add_child(f)
+	f.global_position = bob
+	var t := f.create_tween().set_loops(4)  # (the float bobs: a bite)
+	t.tween_property(f, "position:y", bob.y - 0.06, 0.4)
+	t.tween_property(f, "position:y", bob.y, 0.4)
+	return root
+
+
+func _stick(root: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material) -> void:
+	var m := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius * 0.6
+	cyl.bottom_radius = radius
+	cyl.height = a.distance_to(b)
+	m.mesh = cyl
+	m.material_override = mat
+	root.add_child(m)
+	m.global_position = (a + b) * 0.5
+	var up: Vector3 = (b - a).normalized()
+	var side: Vector3 = up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.FORWARD).normalized()
+	m.global_basis = Basis(side, up, side.cross(up)).orthonormalized()
+
+
+## D651 (the owner: "the player can fish too, with a rod"): a click on a part of the farm's water the player owns:
+## with a rod, the timing catch, the line out from the shore; without one, where to buy one.
+func _fish_part(farm: FarmBase, part: String) -> void:
+	var info: Dictionary = MarketRules.farm_water_plots(farm.terrain).get(part, {})
+	if info.is_empty():
+		return
+	var water: String = String(info.water)
+	var key: String = "fishing:" + part
+	if MarketRules.tool_uses(game, "tool_rod") <= 0:
+		hud.toast(tr("You need a fishing rod: Iwao's tool shop sells them (Tools)."))
+		return
+	var left: int = MarketRules.fish_left(game, key, water)
+	if left > 0:
+		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
+		return
+	var c2: Vector2 = info.centre
+	var into := Vector3(c2.x, LookDev.WATER_LEVEL, c2.y)
+	var rod: Node3D = _cast_rod(farm, "player", into, _part_shore(farm, part))
+	var game_ui := FishingCatch.new()  # (the timing catch: D100)
+	add_child(game_ui)
+	var quality: String = await game_ui.finished
+	if rod != null and is_instance_valid(rod):
+		rod.queue_free()
+	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water, "timing": quality, "rod": true})
+	if not r.accepted:
+		return
+	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
+	_sound(&"harvest")
+	var at := Vector3(c2.x, LookDev.WATER_LEVEL + 1.2, c2.y)
+	farm.float_pop(at, String(item.id), "+%d" % int(r.data.count))
+	_fly_from(farm, at, String(item.id), "storehouse", int(r.data.count))
 
 
 const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea": "The sea cove"}

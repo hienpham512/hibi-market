@@ -2325,6 +2325,9 @@ msgstr "물고기 도감"
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "콩을 먹인 물고기는 은어, 잉어, 재첩으로 자라요."
 
+msgid "Fish from the shore of the farm's waters you own: click the water."
+msgstr "내 농장 물가에서 낚시해요: 물을 클릭하세요."
+
 msgid "Fish pond"
 msgstr "연못"
 
@@ -2348,6 +2351,9 @@ msgstr "낚시"
 
 msgid "Fishing boats"
 msgstr "어선"
+
+msgid "Fishing rod"
+msgstr "낚싯대"
 
 msgid "Fishmonger"
 msgstr "생선 가게"
@@ -7178,6 +7184,9 @@ msgstr "%d/%d마리 · 한 마리마다 더 비싸요"
 
 msgid "You haven't found anything yet."
 msgstr "아직 아무것도 줍지 않았어요."
+
+msgid "You need a fishing rod: Iwao's tool shop sells them (Tools)."
+msgstr "낚싯대가 필요해요: 이와오의 도구점(도구)에서 팔아요."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가끔 나와요."

@@ -2325,6 +2325,9 @@ msgstr "Libro dei pesci"
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "I pesci nutriti di soia crescono in ayu, carpe o vongole."
 
+msgid "Fish from the shore of the farm's waters you own: click the water."
+msgstr "Pesca dalla riva delle acque della fattoria che possiedi: clicca sull'acqua."
+
 msgid "Fish pond"
 msgstr "Laghetto dei pesci"
 
@@ -2348,6 +2351,9 @@ msgstr "Pesca"
 
 msgid "Fishing boats"
 msgstr "Pescherecci"
+
+msgid "Fishing rod"
+msgstr "Canna da pesca"
 
 msgid "Fishmonger"
 msgstr "Pescheria"
@@ -7178,6 +7184,9 @@ msgstr "Ne hai %d su %d · ognuno costa di più"
 
 msgid "You haven't found anything yet."
 msgstr "Non hai ancora trovato nulla."
+
+msgid "You need a fishing rod: Iwao's tool shop sells them (Tools)."
+msgstr "Ti serve una canna da pesca: la bottega di Iwao le vende (Attrezzi)."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Ti serve l'attrezzo giusto: salta fuori di tanto in tanto coltivando e vendendo."

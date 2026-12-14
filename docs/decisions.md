@@ -7586,3 +7586,12 @@ The owner (a pale square of land standing in the river beside a bridge's end): "
 bridge's footprint? remove it". A bridge raises a short bank where each end meets the shore (D218); moving or removing a
 bridge left its old banks standing in the water. Now a bridge's banks go with it (PlaceBase.unbank_bridge, from
 MarketWorld's despawn), and no bank is built where the ground beyond the end is still water.
+
+## D651 — Helpers fish the farm's waters; the player fishes with a rod (14 Dec 2026)
+The owner: "a farm helper hired for fishing just stands there, I don't see any fishing; and the player can fish too,
+with a rod bought at Tama's store or Iwao's". The farm's layout had no fishing spots (only built ponds), so the Fishing
+job found nothing. Now each part of the farm's water the player owns is a spot ("fishing:<part>", resting like any
+spot): a fishing helper walks to the dry shore nearest its middle, casts a rod (a rod, a line and a bobbing float on the
+water, 3.5 s), then catches. The player clicks their own water to fish it: with a Fishing rod (tool_rod, Iwao's Tools,
+35銭, 15 uses, one use a catch) the timing catch, the line cast from Hana when walking or from the shore; without one, a
+notice says where to buy one.
