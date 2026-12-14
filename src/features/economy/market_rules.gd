@@ -868,6 +868,9 @@ func _use_decor(r: BackendRequest) -> BackendResult:
 	if int(game.decor_owned[model]) <= 0:
 		game.decor_owned.erase(model)
 	game.record(&"place_decor")
+	var file: String = model.get_file().to_lower()
+	if file.contains("lantern") or file.contains("andon") or file.contains("toro") or file.contains("chochin"):
+		game.record(&"place_lantern")  # (D610: a lantern set down on the farm is a lantern too)
 	return _ok()
 
 

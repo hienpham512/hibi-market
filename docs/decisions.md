@@ -7314,3 +7314,13 @@ guide says so too.
 The owner (a picture of white outline icons on a book page: a house, a person, a pin): "I don't want these icons in
 anyone's story book". StoryBook shows only full pictures (Icons.get_icon, never a line icon); the chapters' pictures are
 goods, buildings and decorations that have full art (checked against assets/ui/art/items).
+
+## D610 — Every chapter task counts however it was done (14 Dec 2026)
+The owner (Buy 2 more field plots: 0/2 after buying plots by clicking the locked ones): "however I buy it, it should
+count; check this carefully for every task". Field plots now count every way: a locked plot or paddy clicked and bought
+(field_bought, paddy_bought) and plots or paddies bought in Build and set down (extra_plots; ponds not). Checked the
+others: fishermen count helpers on Fishing and tool spirits whose own job is fishing; bridges and restaurants count only
+what the player built (not the town's own fixed ones); a lantern set down on the farm counts for "Place lanterns" as on
+the market. Market land counts rented and bought plots alike (land_plots); pens, helpers, waters, residents, levels and
+the vegetable stall's level are read from what the game has now. Things done (harvests, sales, fish, trees planted,
+upgrades, orders) count from the moment their chapter's task appears, by the player or by staff alike.

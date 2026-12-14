@@ -406,15 +406,19 @@ func goal_have(g: GoalData) -> int:
 			# bridge, a fisherman"): what the town has now
 			"pens":
 				return farm_built.keys().filter(func(k: Variant) -> bool: return MarketRules.ANIMALS.has(MarketRules.base_of(String(k)))).size()
-			"farm_plots":
-				return extra_plots.size()
+			"farm_plots":  # (D610, the owner: "however I buy it, it counts": a locked plot or paddy clicked and bought,
+				# or a plot or paddy bought in Build and set down; not ponds)
+				return field_bought.size() + paddy_bought.size() \
+					+ extra_plots.filter(func(e: Variant) -> bool: return String((e as Dictionary).get("kind", "plot")) != "pond").size()
 			"helpers_day", "helpers_night":
 				var night: bool = g.kind == &"helpers_night"
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
 					return d != null and d.role == StaffData.Role.HELPER and (d.shift == "night") == night).size()
-			"fishers":
-				return staff.keys().filter(func(k: Variant) -> bool: return String((staff[k] as Dictionary).get("job", "")) == "fishing").size()
+			"fishers":  # (D610: on the Fishing job, or a tool spirit whose own job is fishing)
+				return staff.keys().filter(func(k: Variant) -> bool:
+					var d: StaffData = staff_type(String(k))
+					return String((staff[k] as Dictionary).get("job", "")) == "fishing" or (d != null and d.fixed_job == "fishing")).size()
 			"waters":
 				return waters_open.size()
 			"market_land":
@@ -423,7 +427,7 @@ func goal_have(g: GoalData) -> int:
 				var want_bridge: bool = g.kind == &"bridges"
 				return market_pieces.filter(func(p: Variant) -> bool:
 					var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
-					return d != null and not bool((p as Dictionary).get("bp", false)) \
+					return d != null and not d.fixed and not bool((p as Dictionary).get("bp", false)) \
 						and (d.bridge if want_bridge else d.category == BuildPieceData.Category.RESTAURANT)).size()
 	var have: int = int(goal_progress.get(String(g.id), 0))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
