@@ -54,6 +54,8 @@ var seller_fixed: Dictionary = {}
 var day_orders: Dictionary = {}
 ## D688: the past days' challenges, newest first: [{day, done (n), of (n), pack ("" none)}], 30 kept.
 var day_log: Array = []
+## D695: the forest's and the mountain's day: {day, forage [...], digs [...], chest {...}, kodama {...}}.
+var wilds: Dictionary = {}
 var fishers_refunded: bool = false  # (D656: the old waterside fishermen's hire paid back, once)
 var fishers_hired: Dictionary = {}  # plot -> UTC hired: the fishermen hired at the plots by the water (polish-02 #33)
 var boat_bought: Dictionary = {}  # cargo ship's away visit -> {fish: bought from the fishing boats} (polish-02 #36)
@@ -651,6 +653,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"seller_fixed": {},     # store -> true: its seller keeps the list as set (D668)
 	"day_orders": {},       # the orders of the day after the story (D671)
 	"day_log": [],          # the past days' challenges (D688)
+	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)
 	"fishers_refunded": false,  # (D656)
 	"boat_bought": {},      # what was bought from the fishing boats this time (polish-02 #36)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)

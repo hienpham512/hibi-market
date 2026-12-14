@@ -438,6 +438,12 @@ msgstr "开心的客人"
 msgid "A helper on Fishing catches for you."
 msgstr "做“钓鱼”工作的帮手会替你钓。"
 
+msgid "A hidden chest"
+msgstr "隐藏的宝箱"
+
+msgid "A hidden chest! %s, %s and more."
+msgstr "隐藏的宝箱！%s、%s 等等。"
+
 msgid "A hive"
 msgstr "一个蜂箱"
 
@@ -452,6 +458,9 @@ msgstr "播种一百次"
 
 msgid "A hundred sold"
 msgstr "卖出一百件"
+
+msgid "A kodama, a tree spirit"
+msgstr "木灵，树之精灵"
 
 msgid "A legendary catch!"
 msgstr "传说级渔获！"
@@ -533,6 +542,9 @@ msgstr "稀有渔获！"
 
 msgid "A rare customer"
 msgstr "稀有客人"
+
+msgid "A rare find: %s!"
+msgstr "稀有发现：%s！"
 
 msgid "A rare seed"
 msgstr "稀有种子"
@@ -5424,6 +5436,9 @@ msgstr "稀有发现"
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "稀有种子：在农具店的稀有角，用心付购买"
 
+msgid "Rare!"
+msgstr "稀有！"
+
 msgid "Reach town level 4"
 msgstr "小镇达到等级 4"
 
@@ -6132,6 +6147,9 @@ msgstr "这是镇上某人掉的东西。捡起来就能妥善保管。\n把它�
 msgid "Someone new…"
 msgstr "新面孔…"
 
+msgid "Something buried here (dig with a shovel)"
+msgstr "这里埋着东西（用铲子挖）"
+
 msgid "Something in it moves."
 msgstr "里面有东西会动。"
 
@@ -6140,6 +6158,9 @@ msgstr "这里已经有建筑了。"
 
 msgid "Something is already here"
 msgstr "这里已经有东西了"
+
+msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
+msgstr "这里埋着东西：用铲子挖出来（岩男的工具店）。"
 
 msgid "Something lost"
 msgstr "失物"
@@ -6728,6 +6749,9 @@ msgstr "城镇等级%d起可扩建房子。"
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
+
+msgid "The kodama bows and leaves you a gift: %s and %s."
+msgstr "木灵鞠了一躬，留给你礼物：%s 和 %s。"
 
 msgid "The lake"
 msgstr "湖"
@@ -7727,6 +7751,9 @@ msgstr "这些是建造时在商店买的。付款即可保留；不付款，已
 
 msgid "You caught a %s!"
 msgstr "你抓到了%s！"
+
+msgid "You dug up %s!"
+msgstr "你挖到了 %s！"
 
 msgid "You have"
 msgstr "已拥有"

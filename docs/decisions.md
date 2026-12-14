@@ -7929,3 +7929,15 @@ player's own eyes on the shore (a camera of the cast's own, the HUD away), looki
 of the view to the float; the shadow, nibbles and bite play out there. A strike in time brings the catch up out of the
 water on the line toward the player, swaying, a splash under it (its picture), then its card; the player's own view and
 the HUD come back when the line is in. (Captures: docs/screenshots/fpp_wait.png, fpp_catch.png.)
+
+## D695 — The forest and the mountain change every day: forage, digs, a hidden chest, a kodama (15 Dec 2026)
+The owner: "make the forest and the mountain better, more interesting to play; check Stardew Valley, how it draws players
+back". What brings Stardew players back to its woods each day is that they are never the same: fresh forage lying about by
+the season, artifact spots wriggling in the dirt, hidden things, a shy spirit to meet. WildsRules (src/features/wilds)
+makes each game day (once, a request): 8 wild things lying about the forest and 8 on the mountain (by the season: bamboo
+shoots, mugwort and ume in spring; berries in summer; matsutake, persimmons, chestnuts and kiku in autumn; yuzu in winter;
+moss and honey any time; 1 in 12 a rare one: a whole honeycomb in the forest, ancient tea on the mountain), picked by hand
+with one click; 3 twitching mounds in each, dug with a shovel (clay, iron, stone, moss, a lost kanzashi; rarely a gold
+koban or a land deed); one hidden chest (coins, kokorozuke, materials) in one of the two; and 2 days in 3 a kodama in
+the forest who bows and leaves kokorozuke and a seasonal gift. WildsView shows them on glowing rings (gold for rare);
+everything is on dry, gentle ground. Saved in GameState.wilds; tests/unit/test_wilds.gd.

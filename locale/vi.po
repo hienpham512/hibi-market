@@ -438,6 +438,12 @@ msgstr "Một vị khách vui vẻ"
 msgid "A helper on Fishing catches for you."
 msgstr "Người giúp làm Câu cá sẽ câu thay bạn."
 
+msgid "A hidden chest"
+msgstr "Rương bị giấu"
+
+msgid "A hidden chest! %s, %s and more."
+msgstr "Rương bị giấu! %s, %s và hơn nữa."
+
 msgid "A hive"
 msgstr "Một tổ ong"
 
@@ -452,6 +458,9 @@ msgstr "Gieo một trăm hạt"
 
 msgid "A hundred sold"
 msgstr "Bán được một trăm"
+
+msgid "A kodama, a tree spirit"
+msgstr "Kodama, tinh linh cây"
 
 msgid "A legendary catch!"
 msgstr "Mẻ cá huyền thoại!"
@@ -533,6 +542,9 @@ msgstr "Mẻ cá hiếm!"
 
 msgid "A rare customer"
 msgstr "Một vị khách hiếm"
+
+msgid "A rare find: %s!"
+msgstr "Phát hiện hiếm: %s!"
 
 msgid "A rare seed"
 msgstr "Một hạt giống hiếm"
@@ -5424,6 +5436,9 @@ msgstr "Đồ hiếm tìm được"
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "Hạt hiếm: ở góc hàng hiếm của cửa hàng, trả bằng kokorozuke"
 
+msgid "Rare!"
+msgstr "Hiếm!"
+
 msgid "Reach town level 4"
 msgstr "Đưa thị trấn lên cấp 4"
 
@@ -6132,6 +6147,9 @@ msgstr "Có người trong thị trấn đánh rơi món này. Nhặt lên sẽ 
 msgid "Someone new…"
 msgstr "Một người mới…"
 
+msgid "Something buried here (dig with a shovel)"
+msgstr "Có gì đó chôn ở đây (đào bằng xẻng)"
+
 msgid "Something in it moves."
 msgstr "Có thứ gì đó chuyển động trong đó."
 
@@ -6140,6 +6158,9 @@ msgstr "Ở đây đã có công trình."
 
 msgid "Something is already here"
 msgstr "Ở đây đã có đồ"
+
+msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
+msgstr "Có gì đó chôn ở đây: đào bằng xẻng (tiệm dụng cụ của Iwao)."
 
 msgid "Something lost"
 msgstr "Đồ bị đánh rơi"
@@ -6728,6 +6749,9 @@ msgstr "Ngôi nhà mở rộng được từ cấp thị trấn %d."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "Bếp lại thơm mùi mochi! Mang ra chợ nhé: cô Okane đang đợi."
+
+msgid "The kodama bows and leaves you a gift: %s and %s."
+msgstr "Kodama cúi chào và để lại quà: %s và %s."
 
 msgid "The lake"
 msgstr "Hồ"
@@ -7727,6 +7751,9 @@ msgstr "Bạn đã mua những thứ này ở cửa hàng khi đang xây. Trả 
 
 msgid "You caught a %s!"
 msgstr "Bạn bắt được %s!"
+
+msgid "You dug up %s!"
+msgstr "Bạn đào được %s!"
 
 msgid "You have"
 msgstr "Bạn có"

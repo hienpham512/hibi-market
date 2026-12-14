@@ -438,6 +438,12 @@ msgstr "うれしいお客さん"
 msgid "A helper on Fishing catches for you."
 msgstr "「釣り」の手伝いが代わりに釣ります。"
 
+msgid "A hidden chest"
+msgstr "隠された宝箱"
+
+msgid "A hidden chest! %s, %s and more."
+msgstr "隠された宝箱！%s、%s ほか。"
+
 msgid "A hive"
 msgstr "巣箱を1つ"
 
@@ -452,6 +458,9 @@ msgstr "種まき百回"
 
 msgid "A hundred sold"
 msgstr "百個売れた"
+
+msgid "A kodama, a tree spirit"
+msgstr "木霊、木の精"
 
 msgid "A legendary catch!"
 msgstr "伝説の大物！"
@@ -533,6 +542,9 @@ msgstr "珍しい獲物！"
 
 msgid "A rare customer"
 msgstr "珍しいお客さん"
+
+msgid "A rare find: %s!"
+msgstr "珍しい見つけ物：%s！"
 
 msgid "A rare seed"
 msgstr "珍しい種"
@@ -5424,6 +5436,9 @@ msgstr "珍しい掘り出し物"
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "珍しい種：農具店の珍品コーナーで、心付けで買えます"
 
+msgid "Rare!"
+msgstr "珍しい！"
+
 msgid "Reach town level 4"
 msgstr "町のレベル4にする"
 
@@ -6132,6 +6147,9 @@ msgstr "町の誰かが落とした物です。拾っておけば安心です。
 msgid "Someone new…"
 msgstr "新しいお客さん…"
 
+msgid "Something buried here (dig with a shovel)"
+msgstr "何か埋まっている（シャベルで掘る）"
+
 msgid "Something in it moves."
 msgstr "中で何かが動きます。"
 
@@ -6140,6 +6158,9 @@ msgstr "ここにはもう建物があります。"
 
 msgid "Something is already here"
 msgstr "もう何か置いてあります"
+
+msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
+msgstr "何か埋まっています：シャベルで掘りましょう（巌の道具屋）。"
 
 msgid "Something lost"
 msgstr "落とし物"
@@ -6728,6 +6749,9 @@ msgstr "町レベル%dから家を広げられます。"
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
+
+msgid "The kodama bows and leaves you a gift: %s and %s."
+msgstr "木霊がおじぎをして贈り物を置いていきました：%s と %s。"
 
 msgid "The lake"
 msgstr "湖"
@@ -7727,6 +7751,9 @@ msgstr "建築中にショップで買ったものです。支払えば確定し
 
 msgid "You caught a %s!"
 msgstr "%sをつかまえた！"
+
+msgid "You dug up %s!"
+msgstr "%s を掘り当てた！"
 
 msgid "You have"
 msgstr "持っている物"

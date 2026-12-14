@@ -438,6 +438,12 @@ msgstr "Довольный покупатель"
 msgid "A helper on Fishing catches for you."
 msgstr "Помощник на «Рыбалке» ловит за вас."
 
+msgid "A hidden chest"
+msgstr "Спрятанный сундук"
+
+msgid "A hidden chest! %s, %s and more."
+msgstr "Спрятанный сундук! %s, %s и ещё."
+
 msgid "A hive"
 msgstr "Улей"
 
@@ -452,6 +458,9 @@ msgstr "Сто посевов"
 
 msgid "A hundred sold"
 msgstr "Сто продаж"
+
+msgid "A kodama, a tree spirit"
+msgstr "Кодама, дух деревьев"
 
 msgid "A legendary catch!"
 msgstr "Легендарный улов!"
@@ -533,6 +542,9 @@ msgstr "Редкий улов!"
 
 msgid "A rare customer"
 msgstr "Редкий гость"
+
+msgid "A rare find: %s!"
+msgstr "Редкая находка: %s!"
 
 msgid "A rare seed"
 msgstr "Редкое семя"
@@ -5424,6 +5436,9 @@ msgstr "Редкие находки"
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "Редкие семена: в редком уголке лавки, за кокородзукэ"
 
+msgid "Rare!"
+msgstr "Редкое!"
+
 msgid "Reach town level 4"
 msgstr "Достигните 4-го уровня города"
 
@@ -6132,6 +6147,9 @@ msgstr "Кто-то в городе это обронил. Подберите �
 msgid "Someone new…"
 msgstr "Кто-то новый…"
 
+msgid "Something buried here (dig with a shovel)"
+msgstr "Здесь что-то зарыто (копайте лопатой)"
+
 msgid "Something in it moves."
 msgstr "В нём что-то движется."
 
@@ -6140,6 +6158,9 @@ msgstr "Здесь уже что-то построено."
 
 msgid "Something is already here"
 msgstr "Здесь уже что-то есть"
+
+msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
+msgstr "Здесь что-то зарыто: выкопайте лопатой (лавка инструментов Ивао)."
 
 msgid "Something lost"
 msgstr "Потерянная вещь"
@@ -6728,6 +6749,9 @@ msgstr "Дом можно расширить с уровня города %d."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "На кухне снова пахнет моти! Несите на рынок: Оканэ-сан ждёт."
+
+msgid "The kodama bows and leaves you a gift: %s and %s."
+msgstr "Кодама кланяется и оставляет подарок: %s и %s."
 
 msgid "The lake"
 msgstr "Озеро"
@@ -7727,6 +7751,9 @@ msgstr "Это куплено в магазине во время стройки
 
 msgid "You caught a %s!"
 msgstr "Вы поймали: %s!"
+
+msgid "You dug up %s!"
+msgstr "Вы выкопали %s!"
 
 msgid "You have"
 msgstr "У вас есть"

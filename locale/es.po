@@ -438,6 +438,12 @@ msgstr "Un cliente feliz"
 msgid "A helper on Fishing catches for you."
 msgstr "Un ayudante en Pesca pesca por ti."
 
+msgid "A hidden chest"
+msgstr "Un cofre escondido"
+
+msgid "A hidden chest! %s, %s and more."
+msgstr "¡Un cofre escondido! %s, %s y más."
+
 msgid "A hive"
 msgstr "Una colmena"
 
@@ -452,6 +458,9 @@ msgstr "Cien semillas sembradas"
 
 msgid "A hundred sold"
 msgstr "Cien vendidos"
+
+msgid "A kodama, a tree spirit"
+msgstr "Un kodama, un espíritu del árbol"
 
 msgid "A legendary catch!"
 msgstr "¡Una captura legendaria!"
@@ -533,6 +542,9 @@ msgstr "¡Una captura rara!"
 
 msgid "A rare customer"
 msgstr "Un cliente raro"
+
+msgid "A rare find: %s!"
+msgstr "¡Un hallazgo raro: %s!"
 
 msgid "A rare seed"
 msgstr "Una semilla rara"
@@ -5424,6 +5436,9 @@ msgstr "Hallazgos raros"
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "Semillas raras: en el rincón raro de la tienda, pagadas con kokorozuke"
 
+msgid "Rare!"
+msgstr "¡Raro!"
+
 msgid "Reach town level 4"
 msgstr "Alcanza el nivel de pueblo 4"
 
@@ -6132,6 +6147,9 @@ msgstr "Alguien del pueblo ha perdido esto. Si lo recoges, queda a salvo.\nLlév
 msgid "Someone new…"
 msgstr "Alguien nuevo…"
 
+msgid "Something buried here (dig with a shovel)"
+msgstr "Algo enterrado aquí (cava con una pala)"
+
 msgid "Something in it moves."
 msgstr "Algo se mueve en él."
 
@@ -6140,6 +6158,9 @@ msgstr "Ya hay algo construido aquí."
 
 msgid "Something is already here"
 msgstr "Ya hay algo aquí"
+
+msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
+msgstr "Algo está enterrado aquí: cávalo con una pala (herramientas de Iwao)."
 
 msgid "Something lost"
 msgstr "Algo perdido"
@@ -6728,6 +6749,9 @@ msgstr "La casa crece desde el nivel de pueblo %d."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "¡La cocina vuelve a oler a mochi! Llévalo al mercado: Okane-san te espera."
+
+msgid "The kodama bows and leaves you a gift: %s and %s."
+msgstr "El kodama se inclina y te deja un regalo: %s y %s."
 
 msgid "The lake"
 msgstr "El lago"
@@ -7727,6 +7751,9 @@ msgstr "Los compraste en la tienda mientras construías. Paga para quedártelos;
 
 msgid "You caught a %s!"
 msgstr "¡Atrapaste: %s!"
+
+msgid "You dug up %s!"
+msgstr "¡Desenterraste %s!"
 
 msgid "You have"
 msgstr "Tienes"

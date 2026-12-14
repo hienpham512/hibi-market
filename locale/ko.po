@@ -438,6 +438,12 @@ msgstr "기쁜 손님"
 msgid "A helper on Fishing catches for you."
 msgstr "‘낚시’ 일을 맡은 도우미가 대신 잡아요."
 
+msgid "A hidden chest"
+msgstr "숨겨진 상자"
+
+msgid "A hidden chest! %s, %s and more."
+msgstr "숨겨진 상자! %s, %s 그리고 더."
+
 msgid "A hive"
 msgstr "벌통 하나"
 
@@ -452,6 +458,9 @@ msgstr "씨앗 백 개 심기"
 
 msgid "A hundred sold"
 msgstr "백 개 판매"
+
+msgid "A kodama, a tree spirit"
+msgstr "고다마, 나무의 정령"
 
 msgid "A legendary catch!"
 msgstr "전설의 대물!"
@@ -533,6 +542,9 @@ msgstr "희귀한 대물!"
 
 msgid "A rare customer"
 msgstr "희귀 손님"
+
+msgid "A rare find: %s!"
+msgstr "희귀한 발견: %s!"
 
 msgid "A rare seed"
 msgstr "희귀한 씨앗"
@@ -5424,6 +5436,9 @@ msgstr "희귀한 발견"
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "희귀 씨앗: 농장 상점의 희귀 코너에서 고코로즈케로 사요"
 
+msgid "Rare!"
+msgstr "희귀!"
+
 msgid "Reach town level 4"
 msgstr "마을 레벨 4 달성"
 
@@ -6132,6 +6147,9 @@ msgstr "마을의 누군가가 떨어뜨린 물건이에요. 주워 두면 안�
 msgid "Someone new…"
 msgstr "새로운 손님…"
 
+msgid "Something buried here (dig with a shovel)"
+msgstr "무언가 묻혀 있어요 (삽으로 파기)"
+
 msgid "Something in it moves."
 msgstr "안에서 무언가 움직여요."
 
@@ -6140,6 +6158,9 @@ msgstr "여기에는 이미 건물이 있어요."
 
 msgid "Something is already here"
 msgstr "이미 무언가 있어요"
+
+msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
+msgstr "무언가 묻혀 있어요: 삽으로 파세요 (이와오의 도구점)."
 
 msgid "Something lost"
 msgstr "분실물"
@@ -6728,6 +6749,9 @@ msgstr "마을 레벨 %d부터 집을 넓힐 수 있어요."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
+
+msgid "The kodama bows and leaves you a gift: %s and %s."
+msgstr "고다마가 인사하고 선물을 남겼어요: %s 와 %s."
 
 msgid "The lake"
 msgstr "호수"
@@ -7727,6 +7751,9 @@ msgstr "건설 중에 상점에서 산 물건이에요. 결제하면 남고, 결
 
 msgid "You caught a %s!"
 msgstr "%s을(를) 잡았어요!"
+
+msgid "You dug up %s!"
+msgstr "%s 을(를) 캐냈어요!"
 
 msgid "You have"
 msgstr "가진 것"

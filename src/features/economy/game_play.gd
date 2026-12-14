@@ -1589,6 +1589,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if farm_here != null and held.is_empty() and not board_hit.is_empty():
 		open_land_board(farm_here, String(board_hit[1]) == "paddy")
 		return
+	if point != Vector3.INF and held.is_empty() and p.place_id in [&"forest", &"mountain"]:  # (D695: the day's wilds)
+		var wv := p.get_node_or_null("Wilds") as WildsView
+		var wh: Array = wv.hit(point) if wv != null else []
+		if not wh.is_empty():
+			_wilds_click(p, wv, String(wh[0]), String(wh[1]))
+			return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
 	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
 			and p.terrain.height(point.x, point.z) < LookDev.WATER_LEVEL:
@@ -10422,7 +10428,74 @@ func open_farm_building(id: String) -> void:
 		open_workshop(farm, slot)
 
 
+## D695: the forest's and the mountain's day (WildsRules): made once a game day, shown where the player is.
+var _wilds_asking: bool = false
+
+
+func _wilds_tick() -> void:
+	if places == null or not (places.current in [&"forest", &"mountain"]):
+		return
+	if int(game.wilds.get("day", -1)) != WildsRules.today(game) and not _wilds_asking:
+		_wilds_asking = true
+		await Backend.submit(BackendRequest.new(&"wilds_new", {}))
+		_wilds_asking = false
+	var p: PlaceBase = place()
+	if p == null or p.terrain == null:
+		return
+	var wv := p.get_node_or_null("Wilds") as WildsView
+	if wv == null:
+		wv = WildsView.new()
+		wv.name = "Wilds"
+		wv.place_id = String(p.place_id)
+		wv.place = p
+		wv.game = game
+		p.add_child(wv)
+	wv.sync()
+
+
+func _wilds_click(p: PlaceBase, wv: WildsView, kind: String, id: String) -> void:
+	var n: Node3D = wv.node_of(id)
+	var at: Vector3 = (n.global_position if n != null else Vector3.ZERO) + Vector3(0, 1.2, 0)
+	match kind:
+		"forage":
+			var r: BackendResult = await ask(&"wilds_pick", {"id": id})
+			if r.accepted:
+				_sound(&"fanfare" if bool(r.data.rare) else &"harvest")
+				p.float_pop(at, String(r.data.item), "+%d" % int(r.data.count))
+				_fly_from(p, at, String(r.data.item), "storehouse", int(r.data.count))
+				if bool(r.data.rare):
+					hud.toast(tr("A rare find: %s!") % _thing_name(String(r.data.item)))
+		"dig":
+			if MarketRules.tool_uses(game, "tool_shovel") <= 0:
+				hud.toast(tr("Something is buried here: dig it with a shovel (Iwao's tool shop)."))
+				return
+			var r2: BackendResult = await ask(&"wilds_dig", {"id": id})
+			if r2.accepted:
+				_sound(&"pop")
+				p.float_pop(at, String(r2.data.item), "+%d" % int(r2.data.count))
+				_fly_from(p, at, String(r2.data.item), "storehouse", int(r2.data.count))
+				if bool(r2.data.rare):
+					_sound(&"fanfare")
+					hud.toast(tr("You dug up %s!") % _thing_name(String(r2.data.item)))
+		"chest":
+			var r3: BackendResult = await ask(&"wilds_chest", {})
+			if r3.accepted:
+				_sound(&"fanfare")
+				p.float_pop(at, "coin", Money.t("+%d銭") % int(r3.data.coins))
+				hud.toast(tr("A hidden chest! %s, %s and more.") % [Money.t("%d銭") % int(r3.data.coins), Money.t("%d心付") % int(r3.data.kokoro)])
+				for id2: Variant in (r3.data.items as Dictionary):
+					_fly_from(p, at, String(id2), "storehouse", mini(4, int(r3.data.items[id2])))
+		"kodama":
+			var r4: BackendResult = await ask(&"wilds_kodama", {})
+			if r4.accepted:
+				_sound(&"rin")
+				p.float_pop(at, String(r4.data.item), "+%d" % int(r4.data.count))
+				hud.toast(tr("The kodama bows and leaves you a gift: %s and %s.") % [Money.t("%d心付") % int(r4.data.kokoro), _thing_name(String(r4.data.item))])
+	wv.sync()
+
+
 func _notify_tick() -> void:
+	_wilds_tick()  # (D695)
 	_water_signs_tick()  # (D619)
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
 	if not game.moved_out.is_empty():  # (D526: a home put back: its people moved out)

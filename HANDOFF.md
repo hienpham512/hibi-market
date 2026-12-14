@@ -1,6 +1,27 @@
 # HANDOFF — start here
 
-## Latest — 14 Dec, late night (D578-D680, branch `feature/build-polish`, not merged or pushed)
+## Latest — 15 Dec, overnight (D681-D695, branch `feature/build-polish`, not merged or pushed)
+**All 449 tests pass.** Worked through the owner's night list:
+- Challenges (the orders of the day): sales targets grow with the town, Hiro is ヒロ (D681); the card folds (D682); a
+  reward for each task plus a preview of the full-list pack (D683, D688); a Challenges button like Menu/Chapters, a
+  check on Chapters when the story is done; clicking a task opens its guide; the book shows a challenges book (today,
+  past days, packs) (D688). The "?" crash and the farmhouse "Place" crash could not be reproduced on a copy of the
+  owner's save; guards were added where a freed farm could be touched (D688). Gift notices show avatars (D684).
+- No "_" names anywhere: every id falls back to plain words (GamePlay.plain_words, D686).
+- Building banners redrawn as real signboards on the roof ridge, two faces, each fitted to its building, five styles
+  (shop, restaurant noren, workshop, service, shrine), lanterns at night (D685, D687).
+- Waters fish without a cooldown (D689); Tetsu's orders only from Fish Book species, kinds by his level (D690).
+- Land deeds: where to get them, and a details card in the land office (D691).
+- Settings in sections: General, Sound, Graphics, Gameplay, Controls (+ Developer in dev builds) (D692).
+- Fishing: the catch card redrawn on washi with an ink border, ensō, hanko seal, sakura and gold leaf (D693); first-person
+  casting with the rod and the catch pulled up on the line (D694).
+- Forest and mountain (Stardew-style daily reasons to visit): seasonal forage, twitching dig spots, a hidden chest, a
+  kodama to meet, new every game day (D695).
+Captures (local only): docs/screenshots/catch_card_*.png, fpp_wait.png, fpp_catch.png, wilds_forest.png.
+**Open for the owner:** merging to main; the day orders' sales targets; how often the wilds' rare finds and the kodama
+should come (now 1 in 12 and 2 days in 3).
+
+## Earlier — 14 Dec, late night (D578-D680, branch `feature/build-polish`, not merged or pushed)
 **All 445 tests pass** (D676: the tests brought up to today's game; trap catches, CJK fonts, line icons fixed). The 61
 catches are rendered and finished like photos (D674, D677-D680: real shapes, traced occlusion, gloss; the frog rebuilt).
 Every building wears a name banner with its picture, glowing at night (D675; the night glow not yet seen in a capture:
