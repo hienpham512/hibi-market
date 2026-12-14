@@ -30,7 +30,37 @@ static func today(state: GameState) -> int:
 
 
 static func progress(state: GameState, task: Dictionary) -> int:
+	if task.has("measure"):  # (D673: the town as it stands, counted from where it was)
+		return mini(int(task.target), maxi(0, measure(state, String(task.measure), String(task.item)) - int(task.from)))
 	return mini(int(task.target), maxi(0, int(state.lifetime.get(String(task.key), 0)) - int(task.from)))
+
+
+## D673 (the owner: "the end-game challenges also add what the player hasn't done: missing stalls, pens, factories…;
+## build what is missing, upgrade all to the top level, hire staff for them, a full farm, full plots, every factory,
+## pen, stall, restaurant and store, all upgraded; every wild animal; decorate the farm, the farmhouse and the market,
+## cozy; the whole fishing collection"): how far the town has got, for the growth challenges.
+static func measure(state: GameState, what: String, arg: String) -> int:
+	match what:
+		"farm_built":  # (a farm building, its kind: 1 once one stands)
+			for k: Variant in state.farm_built:
+				if MarketRules.base_of(String(k)) == arg:
+					return 1
+			return 0
+		"town_built":
+			return mini(1, state.built_now(arg))
+		"town_level":  # (the best of that kind of place)
+			return state.top_level_of(StringName(arg), &"")
+		"staffed":  # (that place has a seller)
+			return 1 if not state.sellers_at(arg, true).is_empty() else 0
+		"plots":
+			return state.field_bought.size() + state.paddy_bought.size() + state.extra_plots.size()
+		"fish_kinds":
+			return Books.found(state, "fish")
+		"animal_kinds":
+			return Books.found(state, "animals")
+		"atmosphere":
+			return state.atmosphere
+	return 0
 
 
 static func all_done(state: GameState) -> bool:
@@ -70,8 +100,12 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 		var k: String = String(t.kind)
 		if int(kinds.get(k, 0)) >= (2 if k in ["sell_item", "make_item"] else 1):
 			continue
+		if t.has("measure") and int(kinds.get("_growth", 0)) >= 2:
+			continue  # (D673: two of what the town lacks a day, the rest its everyday trade)
+		if t.has("measure"):
+			kinds["_growth"] = int(kinds.get("_growth", 0)) + 1
 		kinds[k] = int(kinds.get(k, 0)) + 1
-		t["from"] = int(game.lifetime.get(String(t.key), 0))
+		t["from"] = measure(game, String(t.measure), String(t.item)) if t.has("measure") else int(game.lifetime.get(String(t.key), 0))
 		t.erase("first")
 		tasks.append(t)
 		if tasks.size() >= TASKS_A_DAY:
@@ -139,7 +173,37 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		add.call("feed", "feed", "", rng.randi_range(8, 16))
 	if int(life.get("care", 0)) > 0:
 		add.call("care", "care", "", rng.randi_range(6, 14))
+	_growth(out, rng)
 	return out
+
+
+## D673: what the town still lacks, as challenges (one or two of them a day: "first" puts them on the list).
+func _growth(out: Array, rng: RandomNumberGenerator) -> void:
+	var lv: int = maxi(game.level, 1)
+	var grow := func(kind: String, what: String, arg: String, target: int) -> void:
+		out.append({"kind": kind, "key": "", "measure": what, "item": arg, "target": target, "first": 3 if rng.randf() < 0.55 else 0})
+	for d: FarmBuildingData in MarketRules.farm_buildings():  # (a farm building of a kind not built yet)
+		if d.unlock_level <= lv and measure(game, "farm_built", String(d.id)) == 0:
+			grow.call("build_farm", "farm_built", String(d.id), 1)
+	for t: TownBuildingData in game.town_types.values():  # (a kind of shop, restaurant or attraction not built yet)
+		if t.kind != TownBuildingData.Kind.HOME and t.unlock_level <= lv and game.built_now(String(t.id)) == 0:
+			grow.call("build_town", "town_built", String(t.id), 1)
+	for t: TownBuildingData in game.town_types.values():  # (one standing, below its top level: one level more)
+		var at: int = game.top_level_of(t.id, &"")
+		if t.kind == TownBuildingData.Kind.SHOP and at > 0 and at < t.levels.size():
+			grow.call("upgrade_town", "town_level", String(t.id), 1)
+	for slot: Variant in game.lots:  # (a place with no seller)
+		var lt: TownBuildingData = game.lot_type(StringName(String(slot)))
+		if lt != null and lt.kind == TownBuildingData.Kind.SHOP and game.sellers_at(String(slot), true).is_empty():
+			grow.call("hire_seller", "staffed", String(slot), 1)
+	grow.call("plots", "plots", "", 2)
+	if not game.waters_open.is_empty():
+		grow.call("new_fish", "fish_kinds", "", 1)
+	grow.call("new_animal", "animal_kinds", "", 1)
+	grow.call("atmosphere", "atmosphere", "", 5 + lv / 2)
+	out.append({"kind": "decorate", "key": "place_decor", "item": "", "target": rng.randi_range(3, 6), "first": 2 if rng.randf() < 0.5 else 0})
+	if int(game.lifetime.get("furniture", 0)) > 0 or lv >= 6:
+		out.append({"kind": "furnish", "key": "furniture", "item": "", "target": rng.randi_range(2, 4)})
 
 
 # --- finished in time, and the pack --------------------------------------------------------------------------------------

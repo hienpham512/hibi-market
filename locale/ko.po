@@ -1104,6 +1104,12 @@ msgstr "건설"
 msgid "Build 3 attractions in all"
 msgstr "명소를 모두 3곳 짓기"
 
+msgid "Build a %s in the market (you have none yet)"
+msgstr "시장에 %s 짓기 (아직 없음)"
+
+msgid "Build a %s on the farm (you have none yet)"
+msgstr "농장에 %s 짓기 (아직 없음)"
+
 msgid "Build a bridge"
 msgstr "다리 짓기"
 
@@ -1172,6 +1178,9 @@ msgstr "사기"
 
 msgid "Buy %d goods from the trade ship"
 msgstr "무역선에서 물건 %d개 사기"
+
+msgid "Buy %d more farm plots"
+msgstr "밭을 %d칸 더 사기"
 
 msgid "Buy 2 more field plots"
 msgstr "밭 2개 더 사기"
@@ -1301,6 +1310,12 @@ msgstr "물에서 %d번 낚기"
 
 msgid "Catch 10 fish"
 msgstr "물고기 10마리 잡기"
+
+msgid "Catch a wild animal you have never caught"
+msgstr "한 번도 잡지 못한 야생 동물 잡기"
+
+msgid "Catch something you have never caught (the Fish Book)"
+msgstr "한 번도 낚지 못한 것 낚기 (물고기 도감)"
 
 msgid "Catches insects on the forest's old trees."
 msgstr "숲의 오래된 나무에 있는 곤충을 잡아요."
@@ -2616,6 +2631,9 @@ msgstr "최대 업그레이드: 가장 긴 대기열과 가장 빠른 작업이�
 msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
 msgstr "배를 다루는 후나키야. 좋은 어부 하나면 거리 하나를 먹여 살려. 고용하고, 건너편 기슭까지 다리를 놔."
 
+msgid "Furnish the farmhouse: place %d pieces"
+msgstr "농가 꾸미기: 가구 %d개 놓기"
+
 msgid "Furniture"
 msgstr "가구"
 
@@ -3101,6 +3119,9 @@ msgstr "낮 농장 도우미 2명 고용하기"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "어부 고용하기(‘낚시’ 도우미)"
+
+msgid "Hire a seller for %s"
+msgstr "%s에 판매원 고용"
 
 msgid "Hire for"
 msgstr "고용 비용"
@@ -4983,6 +5004,9 @@ msgstr "놓기"
 msgid "Place %d decorations"
 msgstr "장식 %d개 놓기"
 
+msgid "Place %d decorations: make the market and the farm cozy"
+msgstr "장식 %d개 놓기: 시장과 농장을 아늑하게"
+
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
 
@@ -5210,6 +5234,9 @@ msgstr "빗물통"
 
 msgid "Rainy nights more often"
 msgstr "비 오는 밤에 더 자주"
+
+msgid "Raise the market's atmosphere by %d"
+msgstr "시장 분위기를 %d 올리기"
 
 msgid "Raise:"
 msgstr "키울 물고기:"
@@ -7118,6 +7145,9 @@ msgstr "채소 가판대를 레벨 2로 올리기"
 
 msgid "Upgrade to level %d"
 msgstr "레벨 %d로 업그레이드"
+
+msgid "Upgrade your %s one level"
+msgstr "%s 한 단계 업그레이드"
 
 msgid "Upgraded!"
 msgstr "업그레이드 완료!"

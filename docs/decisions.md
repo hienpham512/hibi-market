@@ -7755,3 +7755,15 @@ of rewards with kokorozuke, decorations, materials; sometimes better, at random"
   waits for it). The pack: normal 70%, fine 25%, grand 5%: coins (500 + 40/level, ×2, ×3), kokorozuke (15/40/90),
   2–4 materials, one to three decorations (finer ones for the better packs), and land deeds in a grand one. PackCard
   shows it: its colour, turning rays (sparkles for the better ones), each thing coming out of it in turn.
+
+## D673 — The orders of the day also ask for what the town still lacks; night fishing's needs larger (14 Dec 2026)
+The owner: "the end-game challenges also add what the player hasn't done: missing stalls, pens, factories; build what
+is missing, upgrade all to the top level, hire staff; a full farm, full plots, every factory, pen, stall, restaurant and
+store, all upgraded; every wild animal; decorate the farm, the farmhouse and the market, cozy; the whole fishing
+collection". Besides the everyday trade, each day's list has up to two growth challenges, measured from the town as it
+stands (DailyOrders.measure): build a farm building of a kind not built yet; build a kind of shop, restaurant or
+attraction not built yet; upgrade a place one level (below its top); hire a seller for a place with none; buy 2 more farm
+plots; catch something never caught (the Fish Book) or a wild animal never caught; raise the market's atmosphere;
+and, often, place decorations (market and farm) or furnish the farmhouse. Day after day they lead to a full, upgraded,
+staffed, cozy town and a complete collection.
+And (Old Tetsu's night fishing needs): "the icons are too small to see": the needs' pictures are 34 px now.

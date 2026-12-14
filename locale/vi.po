@@ -1104,6 +1104,12 @@ msgstr "Xây"
 msgid "Build 3 attractions in all"
 msgstr "Xây tổng cộng 3 điểm tham quan"
 
+msgid "Build a %s in the market (you have none yet)"
+msgstr "Xây %s ở chợ (bạn chưa có)"
+
+msgid "Build a %s on the farm (you have none yet)"
+msgstr "Xây %s ở nông trại (bạn chưa có)"
+
 msgid "Build a bridge"
 msgstr "Xây một cây cầu"
 
@@ -1172,6 +1178,9 @@ msgstr "Mua"
 
 msgid "Buy %d goods from the trade ship"
 msgstr "Mua %d món từ tàu buôn"
+
+msgid "Buy %d more farm plots"
+msgstr "Mua thêm %d ô đất"
 
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
@@ -1301,6 +1310,12 @@ msgstr "Câu được %d lần"
 
 msgid "Catch 10 fish"
 msgstr "Câu 10 con cá"
+
+msgid "Catch a wild animal you have never caught"
+msgstr "Bắt một con thú hoang chưa từng bắt"
+
+msgid "Catch something you have never caught (the Fish Book)"
+msgstr "Câu thứ chưa từng câu được (sổ cá)"
 
 msgid "Catches insects on the forest's old trees."
 msgstr "Bắt côn trùng trên những cây cổ thụ trong rừng."
@@ -2616,6 +2631,9 @@ msgstr "Đã nâng cấp tối đa: hàng chờ dài nhất và làm nhanh nhấ
 msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
 msgstr "Funaki, người lo thuyền đây. Một ngư dân giỏi nuôi cả một con phố. Thuê một người, và bắc cầu sang bờ bên kia."
 
+msgid "Furnish the farmhouse: place %d pieces"
+msgstr "Trang trí nhà nông: đặt %d món"
+
 msgid "Furniture"
 msgstr "Nội thất"
 
@@ -3101,6 +3119,9 @@ msgstr "Thuê 2 người giúp ca ngày"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Thuê một ngư dân (người giúp làm Câu cá)"
+
+msgid "Hire a seller for %s"
+msgstr "Thuê người bán cho %s"
 
 msgid "Hire for"
 msgstr "Thuê với giá"
@@ -4983,6 +5004,9 @@ msgstr "Đặt"
 msgid "Place %d decorations"
 msgstr "Đặt %d đồ trang trí"
 
+msgid "Place %d decorations: make the market and the farm cozy"
+msgstr "Đặt %d đồ trang trí: làm chợ và nông trại ấm cúng"
+
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
@@ -5210,6 +5234,9 @@ msgstr "Thùng nước mưa"
 
 msgid "Rainy nights more often"
 msgstr "Hay đến hơn vào đêm mưa"
+
+msgid "Raise the market's atmosphere by %d"
+msgstr "Nâng không khí chợ thêm %d"
 
 msgid "Raise:"
 msgstr "Nuôi:"
@@ -7118,6 +7145,9 @@ msgstr "Nâng sạp rau lên cấp 2"
 
 msgid "Upgrade to level %d"
 msgstr "Nâng lên cấp %d"
+
+msgid "Upgrade your %s one level"
+msgstr "Nâng cấp %s thêm một cấp"
 
 msgid "Upgraded!"
 msgstr "Đã nâng cấp!"

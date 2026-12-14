@@ -1104,6 +1104,12 @@ msgstr "Стройка"
 msgid "Build 3 attractions in all"
 msgstr "Постройте всего 3 достопримечательности"
 
+msgid "Build a %s in the market (you have none yet)"
+msgstr "Постройте на рынке: %s (у вас ещё нет)"
+
+msgid "Build a %s on the farm (you have none yet)"
+msgstr "Постройте на ферме: %s (у вас ещё нет)"
+
 msgid "Build a bridge"
 msgstr "Построить мост"
 
@@ -1172,6 +1178,9 @@ msgstr "Купить"
 
 msgid "Buy %d goods from the trade ship"
 msgstr "Купите %d товаров у торгового корабля"
+
+msgid "Buy %d more farm plots"
+msgstr "Купите ещё %d грядок"
 
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
@@ -1301,6 +1310,12 @@ msgstr "Выловите %d раз"
 
 msgid "Catch 10 fish"
 msgstr "Поймать 10 рыб"
+
+msgid "Catch a wild animal you have never caught"
+msgstr "Поймайте дикое животное, которого ещё не ловили"
+
+msgid "Catch something you have never caught (the Fish Book)"
+msgstr "Поймайте то, чего ещё не ловили (книга рыб)"
 
 msgid "Catches insects on the forest's old trees."
 msgstr "Ловит насекомых на старых деревьях леса."
@@ -2616,6 +2631,9 @@ msgstr "Полностью улучшено: самая длинная очер�
 msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
 msgstr "Фунаки, лодочник. Хороший рыбак кормит целую улицу. Наймите его и постройте мост на тот берег."
 
+msgid "Furnish the farmhouse: place %d pieces"
+msgstr "Обставьте дом: поставьте %d предметов"
+
 msgid "Furniture"
 msgstr "Мебель"
 
@@ -3101,6 +3119,9 @@ msgstr "Нанять 2 дневных помощника"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Нанять рыбака (помощник на «Рыбалке»)"
+
+msgid "Hire a seller for %s"
+msgstr "Наймите продавца в: %s"
 
 msgid "Hire for"
 msgstr "Нанять за"
@@ -4983,6 +5004,9 @@ msgstr "Поставить"
 msgid "Place %d decorations"
 msgstr "Поставить украшений: %d"
 
+msgid "Place %d decorations: make the market and the farm cozy"
+msgstr "Поставьте %d украшений: сделайте рынок и ферму уютными"
+
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
@@ -5210,6 +5234,9 @@ msgstr "Бочка для дождя"
 
 msgid "Rainy nights more often"
 msgstr "Чаще в дождливые ночи"
+
+msgid "Raise the market's atmosphere by %d"
+msgstr "Поднимите атмосферу рынка на %d"
 
 msgid "Raise:"
 msgstr "Разводить:"
@@ -7118,6 +7145,9 @@ msgstr "Улучшить овощной прилавок до 2-го уровн�
 
 msgid "Upgrade to level %d"
 msgstr "Улучшить до уровня %d"
+
+msgid "Upgrade your %s one level"
+msgstr "Улучшите %s на уровень"
 
 msgid "Upgraded!"
 msgstr "Улучшено!"

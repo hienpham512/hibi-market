@@ -9907,7 +9907,8 @@ var _day_asking: bool = false
 var _day_sig: String = ""
 const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn": "coin", "catch": "ayu", "catch_rare": "star",
 	"gather": "pickaxe", "export": "orders", "import": "bundle", "orders": "orders", "sell_night": "daynight", "requests": "heart",
-	"feed": "egg", "care": "care_water"}
+	"feed": "egg", "care": "care_water", "upgrade_town": "star", "hire_seller": "person", "plots": "seed_bag", "new_fish": "ayu",
+	"new_animal": "net", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home"}
 
 
 func _chapter_goals_left() -> int:
@@ -9930,9 +9931,14 @@ func _show_day_orders() -> void:
 	for t: Variant in d.get("tasks", []):
 		var task: Dictionary = t
 		var have: int = DailyOrders.progress(game, task)
-		rows.append({"icon": String(task.item) if not String(task.item).is_empty() and Icons.get_icon(String(task.item)) != null
-			else String(DAY_ICONS.get(String(task.kind), "goals")), "text": day_task_text(task), "have": have,
-			"target": int(task.target), "done": have >= int(task.target)})
+		var pic: String = String(task.item) if not String(task.item).is_empty() and Icons.get_icon(String(task.item)) != null \
+			else String(DAY_ICONS.get(String(task.kind), "goals"))
+		if String(task.kind) == "build_farm":
+			pic = String(FARM_ICONS.get(String(task.item), "build"))
+		elif String(task.kind) == "build_town":
+			var tt: TownBuildingData = game.town_types.get(StringName(String(task.item))) as TownBuildingData
+			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
+		rows.append({"icon": pic, "text": day_task_text(task), "have": have, "target": int(task.target), "done": have >= int(task.target)})
 	var all: bool = DailyOrders.all_done(game)
 	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
 		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
@@ -9988,6 +9994,29 @@ func day_task_text(t: Dictionary) -> String:
 			return tr("Feed the animals %d times") % n
 		"care":
 			return tr("Care for plants %d times") % n
+		# (D673: what the town still lacks)
+		"build_farm":
+			return tr("Build a %s on the farm (you have none yet)") % tr(String(FARM_NAMES.get(item, item))).to_lower()
+		"build_town":
+			var tt: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
+			return tr("Build a %s in the market (you have none yet)") % (tr(tt.display_name).to_lower() if tt != null else item)
+		"upgrade_town":
+			var tu: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
+			return tr("Upgrade your %s one level") % (tr(tu.display_name).to_lower() if tu != null else item)
+		"hire_seller":
+			return tr("Hire a seller for %s") % String(_place_names().get(item, item))
+		"plots":
+			return tr("Buy %d more farm plots") % n
+		"new_fish":
+			return tr("Catch something you have never caught (the Fish Book)")
+		"new_animal":
+			return tr("Catch a wild animal you have never caught")
+		"atmosphere":
+			return tr("Raise the market's atmosphere by %d") % n
+		"decorate":
+			return tr("Place %d decorations: make the market and the farm cozy") % n
+		"furnish":
+			return tr("Furnish the farmhouse: place %d pieces") % n
 	return tr("Do some work")
 
 
@@ -12600,8 +12629,8 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 				var have: int = game.count(StringName(String(id)))
 				var want: int = int(TownServices.TETSU_NIGHT_ITEMS[id])
 				pairs.append([String(id), "%d/%d" % [mini(have, want), want], UiStyle.GOOD if have >= want else Color(1.0, 0.5, 0.45)])
-			b.amounts(pairs.slice(0, 3), 20.0)
-			b.amounts(pairs.slice(3), 20.0)
+			b.amounts(pairs.slice(0, 3), 34.0)  # (D673, the owner: "the icons are too small to see")
+			b.amounts(pairs.slice(3), 34.0)
 			var short: Array = []
 			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
 				var miss: int = int(TownServices.TETSU_NIGHT_ITEMS[id]) - game.count(StringName(String(id)))

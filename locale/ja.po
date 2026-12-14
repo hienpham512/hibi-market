@@ -1104,6 +1104,12 @@ msgstr "建てる"
 msgid "Build 3 attractions in all"
 msgstr "名所を合計3つ建てる"
 
+msgid "Build a %s in the market (you have none yet)"
+msgstr "市場に%sを建てる（まだない）"
+
+msgid "Build a %s on the farm (you have none yet)"
+msgstr "農場に%sを建てる（まだない）"
+
 msgid "Build a bridge"
 msgstr "橋を架ける"
 
@@ -1172,6 +1178,9 @@ msgstr "買う"
 
 msgid "Buy %d goods from the trade ship"
 msgstr "交易船から品を%d個買う"
+
+msgid "Buy %d more farm plots"
+msgstr "畑の区画をあと%d買う"
 
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
@@ -1301,6 +1310,12 @@ msgstr "水辺で%d回釣り上げる"
 
 msgid "Catch 10 fish"
 msgstr "魚を10匹釣る"
+
+msgid "Catch a wild animal you have never caught"
+msgstr "まだ捕まえたことのない野生の動物を捕まえる"
+
+msgid "Catch something you have never caught (the Fish Book)"
+msgstr "まだ釣ったことのないものを釣る（魚図鑑）"
 
 msgid "Catches insects on the forest's old trees."
 msgstr "森の古木にいる虫を捕まえる。"
@@ -2616,6 +2631,9 @@ msgstr "最大まで強化済み：いちばん長い列といちばん速い仕
 msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
 msgstr "舟の船木だ。腕のいい漁師ひとりで通りひとつ養える。雇って、向こう岸へ橋を架けな。"
 
+msgid "Furnish the farmhouse: place %d pieces"
+msgstr "農家を飾る：家具を%d置く"
+
 msgid "Furniture"
 msgstr "家具"
 
@@ -3101,6 +3119,9 @@ msgstr "昼の手伝いを2人雇う"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "漁師を雇う（「釣り」の手伝い）"
+
+msgid "Hire a seller for %s"
+msgstr "%sに売り子を雇う"
 
 msgid "Hire for"
 msgstr "雇う費用"
@@ -4983,6 +5004,9 @@ msgstr "置く"
 msgid "Place %d decorations"
 msgstr "飾りを%d個置く"
 
+msgid "Place %d decorations: make the market and the farm cozy"
+msgstr "飾りを%d置く：市場と農場を居心地よく"
+
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
@@ -5210,6 +5234,9 @@ msgstr "雨水桶"
 
 msgid "Rainy nights more often"
 msgstr "雨の夜によく来る"
+
+msgid "Raise the market's atmosphere by %d"
+msgstr "市場の賑わいを%d上げる"
 
 msgid "Raise:"
 msgstr "育てる魚："
@@ -7118,6 +7145,9 @@ msgstr "八百屋をレベル2に上げる"
 
 msgid "Upgrade to level %d"
 msgstr "レベル%dに強化"
+
+msgid "Upgrade your %s one level"
+msgstr "%sを1段階上げる"
 
 msgid "Upgraded!"
 msgstr "強化しました！"

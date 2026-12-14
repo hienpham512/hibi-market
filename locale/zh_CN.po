@@ -1104,6 +1104,12 @@ msgstr "建造"
 msgid "Build 3 attractions in all"
 msgstr "共建造3处景点"
 
+msgid "Build a %s in the market (you have none yet)"
+msgstr "在市场建一座%s（你还没有）"
+
+msgid "Build a %s on the farm (you have none yet)"
+msgstr "在农场建一座%s（你还没有）"
+
 msgid "Build a bridge"
 msgstr "建一座桥"
 
@@ -1172,6 +1178,9 @@ msgstr "购买"
 
 msgid "Buy %d goods from the trade ship"
 msgstr "从贸易船购买%d件货物"
+
+msgid "Buy %d more farm plots"
+msgstr "再买%d块农田"
 
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
@@ -1301,6 +1310,12 @@ msgstr "在水中钓到%d次"
 
 msgid "Catch 10 fish"
 msgstr "钓10条鱼"
+
+msgid "Catch a wild animal you have never caught"
+msgstr "捕捉一种从没捉过的野生动物"
+
+msgid "Catch something you have never caught (the Fish Book)"
+msgstr "钓到从没钓过的东西（鱼类图鉴）"
 
 msgid "Catches insects on the forest's old trees."
 msgstr "捕捉森林老树上的昆虫。"
@@ -2616,6 +2631,9 @@ msgstr "已升到满级：队列最长，速度最快。"
 msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
 msgstr "我是管船的船木。一个好渔夫能养活一整条街。雇一个吧，再往对岸架座桥。"
 
+msgid "Furnish the farmhouse: place %d pieces"
+msgstr "布置农舍：摆放%d件家具"
+
 msgid "Furniture"
 msgstr "家具"
 
@@ -3101,6 +3119,9 @@ msgstr "雇2个白天的农场帮手"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "雇一个渔夫（做“钓鱼”的帮手）"
+
+msgid "Hire a seller for %s"
+msgstr "为%s雇一名店员"
 
 msgid "Hire for"
 msgstr "雇用费用"
@@ -4983,6 +5004,9 @@ msgstr "放置"
 msgid "Place %d decorations"
 msgstr "放置 %d 件装饰"
 
+msgid "Place %d decorations: make the market and the farm cozy"
+msgstr "摆放%d件装饰：让市场和农场更温馨"
+
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
@@ -5210,6 +5234,9 @@ msgstr "雨水桶"
 
 msgid "Rainy nights more often"
 msgstr "雨夜更常来"
+
+msgid "Raise the market's atmosphere by %d"
+msgstr "把市场氛围提高%d"
 
 msgid "Raise:"
 msgstr "养殖："
@@ -7118,6 +7145,9 @@ msgstr "把蔬菜摊升到2级"
 
 msgid "Upgrade to level %d"
 msgstr "升级到等级 %d"
+
+msgid "Upgrade your %s one level"
+msgstr "把你的%s升一级"
 
 msgid "Upgraded!"
 msgstr "升级完成！"

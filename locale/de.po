@@ -1104,6 +1104,12 @@ msgstr "Bauen"
 msgid "Build 3 attractions in all"
 msgstr "Baue insgesamt 3 Attraktionen"
 
+msgid "Build a %s in the market (you have none yet)"
+msgstr "Baue einen %s auf dem Markt (du hast noch keinen)"
+
+msgid "Build a %s on the farm (you have none yet)"
+msgstr "Baue einen %s auf dem Hof (du hast noch keinen)"
+
 msgid "Build a bridge"
 msgstr "Eine Brücke bauen"
 
@@ -1172,6 +1178,9 @@ msgstr "Kaufen"
 
 msgid "Buy %d goods from the trade ship"
 msgstr "Kaufe %d Waren vom Handelsschiff"
+
+msgid "Buy %d more farm plots"
+msgstr "Kaufe %d weitere Felder"
 
 msgid "Buy 2 more field plots"
 msgstr "2 weitere Beete kaufen"
@@ -1301,6 +1310,12 @@ msgstr "Fange %d Dinge im Wasser"
 
 msgid "Catch 10 fish"
 msgstr "10 Fische fangen"
+
+msgid "Catch a wild animal you have never caught"
+msgstr "Fange ein Wildtier, das du noch nie gefangen hast"
+
+msgid "Catch something you have never caught (the Fish Book)"
+msgstr "Fange etwas, das du noch nie gefangen hast (das Fischbuch)"
 
 msgid "Catches insects on the forest's old trees."
 msgstr "Fängt Insekten an den alten Waldbäumen."
@@ -2616,6 +2631,9 @@ msgstr "Voll ausgebaut: die längste Warteschlange und die schnellste Arbeit."
 msgid "Funaki, of the boats. A good fisherman feeds a whole street. Hire one, and build a bridge to the far bank."
 msgstr "Funaki, von den Booten. Ein guter Fischer ernährt eine ganze Straße. Stell einen ein und bau eine Brücke ans andere Ufer."
 
+msgid "Furnish the farmhouse: place %d pieces"
+msgstr "Richte das Bauernhaus ein: stelle %d Stücke"
+
 msgid "Furniture"
 msgstr "Möbel"
 
@@ -3101,6 +3119,9 @@ msgstr "2 Hofhelfer für den Tag einstellen"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Einen Fischer einstellen (ein Helfer beim Angeln)"
+
+msgid "Hire a seller for %s"
+msgstr "Stelle einen Verkäufer für %s ein"
 
 msgid "Hire for"
 msgstr "Einstellen für"
@@ -4983,6 +5004,9 @@ msgstr "Platzieren"
 msgid "Place %d decorations"
 msgstr "%d Dekorationen platzieren"
 
+msgid "Place %d decorations: make the market and the farm cozy"
+msgstr "Stelle %d Dekorationen auf: mach Markt und Hof gemütlich"
+
 msgid "Place 3 decorations"
 msgstr "Stelle 3 Dekorationen auf"
 
@@ -5210,6 +5234,9 @@ msgstr "Regentonne"
 
 msgid "Rainy nights more often"
 msgstr "Öfter in Regennächten"
+
+msgid "Raise the market's atmosphere by %d"
+msgstr "Steigere die Stimmung des Marktes um %d"
 
 msgid "Raise:"
 msgstr "Züchten:"
@@ -7118,6 +7145,9 @@ msgstr "Den Gemüsestand auf Stufe 2 ausbauen"
 
 msgid "Upgrade to level %d"
 msgstr "Auf Stufe %d verbessern"
+
+msgid "Upgrade your %s one level"
+msgstr "Verbessere deinen %s um eine Stufe"
 
 msgid "Upgraded!"
 msgstr "Verbessert!"
