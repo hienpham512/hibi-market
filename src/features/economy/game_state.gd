@@ -47,6 +47,9 @@ var land_v2: bool = true
 var order_season: String = ""
 ## D656: Old Tetsu at the market's water parts: part -> {at (hired UTC), level 1–3, night, basket {fish: n}, next (UTC)}.
 var tetsu: Dictionary = {}
+## D668: stores whose seller must keep the player's list as it is (the switch off); absent: the seller may swap a sold-out
+## good for another one of theirs in the storehouse.
+var seller_fixed: Dictionary = {}
 var fishers_refunded: bool = false  # (D656: the old waterside fishermen's hire paid back, once)
 var fishers_hired: Dictionary = {}  # plot -> UTC hired: the fishermen hired at the plots by the water (polish-02 #33)
 var boat_bought: Dictionary = {}  # cargo ship's away visit -> {fish: bought from the fishing boats} (polish-02 #36)
@@ -641,6 +644,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
 	"fishers_hired": {},    # plot -> when its fisherman was hired (polish-02 #33)
 	"tetsu": {},            # market water part -> Old Tetsu hired there (D656)
+	"seller_fixed": {},     # store -> true: its seller keeps the list as set (D668)
 	"fishers_refunded": false,  # (D656)
 	"boat_bought": {},      # what was bought from the fishing boats this time (polish-02 #36)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)

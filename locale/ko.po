@@ -276,6 +276,9 @@ msgstr "%s 님의 하트가 가득! 선물: %s. 건설에서 놓으세요."
 msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
 msgstr "%s 님의 하트가 가득! 추억의 에마를 받았습니다. 건설에서 놓으세요."
 
+msgid "%s's order can't be delivered yet"
+msgstr "%s의 주문을 아직 배달할 수 없어요"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 
@@ -3666,6 +3669,9 @@ msgstr "전설"
 msgid "Let go"
 msgstr "내보내기"
 
+msgid "Let the seller change the list to restock"
+msgstr "판매원이 목록을 바꿔 채우도록 허용"
+
 msgid "Letter"
 msgstr "편지"
 
@@ -3981,6 +3987,9 @@ msgstr "미오는 엄마 소매 뒤에 숨지만 늘 당고를 가리켜요. 분
 msgid "Miso"
 msgstr "된장"
 
+msgid "Missing %s ×%d"
+msgstr "%s ×%d 부족"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "창고에 재료가 부족해요."
 
@@ -4263,8 +4272,8 @@ msgstr "밤 손님"
 msgid "Night customers give 20% more"
 msgstr "밤 손님이 20% 더 줘요"
 
-msgid "Night fishing needs: %s"
-msgstr "밤낚시 필요: %s"
+msgid "Night fishing needs:"
+msgstr "밤낚시에 필요:"
 
 msgid "Night owl"
 msgstr "올빼미"
@@ -4613,6 +4622,9 @@ msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신
 
 msgid "On the water"
 msgstr "물 위에"
+
+msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
+msgstr "켜기: 목록의 상품이 다 팔리고 창고에도 없으면 판매원이 이 가게의 다른 상품으로 바꿔 계속 팔아요. 끄기: 판매원이 당신의 목록을 그대로 지켜요."
 
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "작물 관리인(직원)을 고용하면 갈고 심고 수확해 줘요."
@@ -6005,6 +6017,9 @@ msgstr "%d단계: %d칸, %d%% 빠름 · 레벨 %d"
 
 msgid "Stepping stones"
 msgstr "징검돌"
+
+msgid "Still missing: %s"
+msgstr "아직 부족: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "해 질 녘 전에 가판대를 채워 두면 요괴가 올 때 가득해요."
@@ -7545,6 +7560,12 @@ msgstr "계산대에서"
 msgid "back in %s"
 msgstr "%s 후 귀항"
 
+msgid "buy a part of %s (Tama's store · Waters, or the land office)"
+msgstr "%s 구역을 사세요 (타마 상점 · 물가, 또는 토지 사무소)"
+
+msgid "buy it from the trade ships"
+msgstr "무역선에서 사세요"
+
 msgid "charms"
 msgstr "부적"
 
@@ -7553,6 +7574,9 @@ msgstr "마우스를 돌려 쓰다듬기"
 
 msgid "click to open it"
 msgstr "클릭해서 열기"
+
+msgid "collect it at the %s (feed the animals: %s)"
+msgstr "%s에서 거두세요 (동물 먹이: %s)"
 
 msgid "each"
 msgstr "개당"
@@ -7568,6 +7592,12 @@ msgstr "부채와 연"
 
 msgid "farm goods"
 msgstr "농장 물품"
+
+msgid "find it"
+msgstr "찾으세요"
+
+msgid "fish in %s (a rod, or a fisher)"
+msgstr "%s에서 낚시하세요 (낚싯대나 어부)"
 
 msgid "flowers"
 msgstr "꽃"
@@ -7586,6 +7616,9 @@ msgstr "운세 물건"
 
 msgid "found %s ago"
 msgstr "%s 전에 주움"
+
+msgid "gather it in the forest or the mountain"
+msgstr "숲이나 산에서 모으세요"
 
 msgid "glass goods"
 msgstr "유리 물건"
@@ -7611,6 +7644,12 @@ msgstr "주민 %d명이 사는 집"
 msgid "in line"
 msgstr "줄 서는 중"
 
+msgid "it opens at level %d"
+msgstr "레벨 %d에 열려요"
+
+msgid "its recipe opens at level %d"
+msgstr "레시피는 레벨 %d에 열려요"
+
 msgid "just now"
 msgstr "방금"
 
@@ -7623,11 +7662,26 @@ msgstr "등롱"
 msgid "leaves in %s"
 msgstr "%s 후 출항"
 
+msgid "make it"
+msgstr "만드세요"
+
+msgid "make it at the %s"
+msgstr "%s에서 만드세요"
+
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."
 
+msgid "make it: it needs %s ×%d"
+msgstr "만들려면 %s ×%d 필요"
+
 msgid "masks"
 msgstr "가면"
+
+msgid "no %s yet: build one (Tama's store · Animal pens)"
+msgstr "아직 %s이(가) 없어요: 지으세요 (타마 상점 · 동물 우리)"
+
+msgid "no %s yet: build one (Tama's store · Factories)"
+msgstr "아직 %s이(가) 없어요: 지으세요 (타마 상점 · 공방)"
 
 msgid "no staff for it at night"
 msgstr "밤에는 담당자가 없어요"
@@ -7652,6 +7706,18 @@ msgstr "진열대 %d  ·  창고 %d"
 
 msgid "owned ×%d"
 msgstr "보유 ×%d"
+
+msgid "pick it from the orchard"
+msgstr "과수원에서 따세요"
+
+msgid "plant a %s (Tama's store · Trees) and pick its fruit"
+msgstr "%s을(를) 심고 열매를 따세요 (타마 상점 · 나무)"
+
+msgid "plant it at the farm (seeds at Tama's store)"
+msgstr "농장에 심으세요 (씨앗은 타마 상점)"
+
+msgid "plant your seeds and harvest"
+msgstr "씨앗을 심고 수확하세요"
 
 msgid "pottery"
 msgstr "도자기"

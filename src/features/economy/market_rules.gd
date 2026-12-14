@@ -255,7 +255,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line", &"set_seller_swap", &"seller_swap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			game.xp_off = r.payload.has("by")  # (D404: staff work gives the player no XP)
@@ -1533,6 +1533,48 @@ func _setup_stall(r: BackendRequest) -> BackendResult:
 		game.record(&"stock", put)
 	var out := _ok()
 	out.data = {"shelf": fresh, "put": put}
+	return out
+
+
+## D668 (the owner: "the goods stay on the list at 0 and the stall sells nothing when all of them are out; in setup, a
+## switch letting the seller change the list to restock, on by default, with a short explanation that off, the seller
+## keeps the player's list"): set_seller_swap {store, on}; seller_swap {store, out, in, by}: a good on the list sold out
+## (none on the shelf, none in the storehouse) gives its place, and its quantity, to another of the store's goods the
+## storehouse has, not on the list yet.
+func _set_seller_swap(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if store.is_empty():
+		return _no(&"bad_request")
+	if bool(r.payload.get("on", true)):
+		game.seller_fixed.erase(store)
+	else:
+		game.seller_fixed[store] = true
+	return _ok()
+
+
+func _seller_swap(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var out_id := String(r.payload.get("out", ""))
+	var in_id := String(r.payload.get("in", ""))
+	if game.seller_fixed.has(store) or game.sellers_at(store, true).is_empty():
+		return _no(&"bad_request")
+	var setup: Dictionary = game.setups.get(store, {})
+	var order: Array = setup.get("order", [])
+	var qty: Dictionary = setup.get("qty", {})
+	var shelf: Dictionary = game.stock.get(store, {})
+	var item: ItemData = game.items.get(StringName(in_id)) as ItemData
+	if not order.has(out_id) or order.has(in_id) or item == null or String(item.store) != game.family_of(store):
+		return _no(&"bad_request")
+	if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
+		return _no(&"not_ready")
+	order[order.find(out_id)] = in_id
+	qty[in_id] = maxi(1, int(qty.get(out_id, 1)))
+	qty.erase(out_id)
+	shelf.erase(out_id)
+	game.stock[store] = shelf
+	game.setups[store] = {"order": order, "qty": qty}
+	var out := _ok()
+	out.data = {"out": out_id, "in": in_id}
 	return out
 
 

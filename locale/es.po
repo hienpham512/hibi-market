@@ -276,6 +276,9 @@ msgstr "¡Los corazones de %s están llenos! Un regalo: %s. Colócalo con Constr
 msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
 msgstr "¡Los corazones de %s están llenos! Te regala su ema de recuerdo: colócalo con Construir."
 
+msgid "%s's order can't be delivered yet"
+msgstr "El pedido de %s aún no se puede entregar"
+
 msgid "%s's order ran out: they left sad."
 msgstr "El pedido de %s caducó: se fue triste."
 
@@ -3666,6 +3669,9 @@ msgstr "Legendario"
 msgid "Let go"
 msgstr "Despedir"
 
+msgid "Let the seller change the list to restock"
+msgstr "Dejar que el vendedor cambie la lista para reponer"
+
 msgid "Letter"
 msgstr "Carta"
 
@@ -3981,6 +3987,9 @@ msgstr "Mio se esconde tras la manga de su madre, pero siempre señala los dango
 msgid "Miso"
 msgstr "Miso"
 
+msgid "Missing %s ×%d"
+msgstr "Falta %s ×%d"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "Faltan ingredientes en el almacén."
 
@@ -4263,8 +4272,8 @@ msgstr "Clientes de noche"
 msgid "Night customers give 20% more"
 msgstr "Los clientes nocturnos dan un 20 % más"
 
-msgid "Night fishing needs: %s"
-msgstr "La pesca nocturna necesita: %s"
+msgid "Night fishing needs:"
+msgstr "La pesca nocturna necesita:"
 
 msgid "Night owl"
 msgstr "Ave nocturna"
@@ -4613,6 +4622,9 @@ msgstr "La noche de luna llena te lee el poema. Habla de tus farolillos sobre el
 
 msgid "On the water"
 msgstr "Sobre el agua"
+
+msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
+msgstr "Activado: si un producto de la lista se agota y no queda en el almacén, el vendedor pone otro del puesto en su lugar para seguir vendiendo. Desactivado: el vendedor respeta tu lista tal cual."
 
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Contrata a un cuidador de cultivos (Personal) y labrará, sembrará y cosechará por ti."
@@ -6005,6 +6017,9 @@ msgstr "Paso %d: %d huecos, %d%% más rápido · nivel %d"
 
 msgid "Stepping stones"
 msgstr "Piedras de paso"
+
+msgid "Still missing: %s"
+msgstr "Aún falta: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Surte tus puestos antes del anochecer, para que estén llenos cuando lleguen los espíritus."
@@ -7545,6 +7560,12 @@ msgstr "en el mostrador"
 msgid "back in %s"
 msgstr "vuelve en %s"
 
+msgid "buy a part of %s (Tama's store · Waters, or the land office)"
+msgstr "compra una parte de %s (tienda de Tama · Aguas, o la oficina de tierras)"
+
+msgid "buy it from the trade ships"
+msgstr "cómpralo a los barcos mercantes"
+
 msgid "charms"
 msgstr "amuletos"
 
@@ -7553,6 +7574,9 @@ msgstr "haz círculos para acariciar"
 
 msgid "click to open it"
 msgstr "haz clic para abrir"
+
+msgid "collect it at the %s (feed the animals: %s)"
+msgstr "recógelo en el %s (alimenta a los animales: %s)"
 
 msgid "each"
 msgstr "cada uno"
@@ -7568,6 +7592,12 @@ msgstr "abanicos y cometas"
 
 msgid "farm goods"
 msgstr "productos de la granja"
+
+msgid "find it"
+msgstr "encuéntralo"
+
+msgid "fish in %s (a rod, or a fisher)"
+msgstr "pesca en %s (una caña o un pescador)"
 
 msgid "flowers"
 msgstr "flores"
@@ -7586,6 +7616,9 @@ msgstr "amuletos de suerte"
 
 msgid "found %s ago"
 msgstr "encontrado hace %s"
+
+msgid "gather it in the forest or the mountain"
+msgstr "recógelo en el bosque o la montaña"
 
 msgid "glass goods"
 msgstr "objetos de vidrio"
@@ -7611,6 +7644,12 @@ msgstr "hogar para %d vecinos"
 msgid "in line"
 msgstr "en la cola"
 
+msgid "it opens at level %d"
+msgstr "se abre en el nivel %d"
+
+msgid "its recipe opens at level %d"
+msgstr "su receta se abre en el nivel %d"
+
 msgid "just now"
 msgstr "ahora mismo"
 
@@ -7623,11 +7662,26 @@ msgstr "faroles"
 msgid "leaves in %s"
 msgstr "zarpa en %s"
 
+msgid "make it"
+msgstr "hazlo"
+
+msgid "make it at the %s"
+msgstr "hazlo en el %s"
+
 msgid "make it at the feed mill."
 msgstr "hazlo en el molino de pienso."
 
+msgid "make it: it needs %s ×%d"
+msgstr "para hacerlo hace falta %s ×%d"
+
 msgid "masks"
 msgstr "máscaras"
+
+msgid "no %s yet: build one (Tama's store · Animal pens)"
+msgstr "aún no hay %s: construye uno (tienda de Tama · Corrales)"
+
+msgid "no %s yet: build one (Tama's store · Factories)"
+msgstr "aún no hay %s: construye uno (tienda de Tama · Talleres)"
 
 msgid "no staff for it at night"
 msgstr "nadie se ocupa de noche"
@@ -7652,6 +7706,18 @@ msgstr "en el estante %d  ·  guardado %d"
 
 msgid "owned ×%d"
 msgstr "tienes ×%d"
+
+msgid "pick it from the orchard"
+msgstr "recógelo del huerto"
+
+msgid "plant a %s (Tama's store · Trees) and pick its fruit"
+msgstr "planta un %s (tienda de Tama · Árboles) y recoge su fruta"
+
+msgid "plant it at the farm (seeds at Tama's store)"
+msgstr "plántalo en la granja (semillas en la tienda de Tama)"
+
+msgid "plant your seeds and harvest"
+msgstr "planta tus semillas y cosecha"
 
 msgid "pottery"
 msgstr "cerámica"

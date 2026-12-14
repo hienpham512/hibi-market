@@ -276,6 +276,9 @@ msgstr "%s 的心满了！送你一份礼物：%s。用建造来摆放。"
 msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
 msgstr "%s 的心满了！送给你一块纪念绘马：用建造来摆放。"
 
+msgid "%s's order can't be delivered yet"
+msgstr "%s的订单还无法交付"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
 
@@ -3666,6 +3669,9 @@ msgstr "传说"
 msgid "Let go"
 msgstr "辞退"
 
+msgid "Let the seller change the list to restock"
+msgstr "允许店员更换清单来补货"
+
 msgid "Letter"
 msgstr "信"
 
@@ -3981,6 +3987,9 @@ msgstr "美绪总躲在妈妈袖子后面，却总会指着团子。她说粉色
 msgid "Miso"
 msgstr "味噌"
 
+msgid "Missing %s ×%d"
+msgstr "缺少%s ×%d"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "仓库里的材料不够。"
 
@@ -4263,8 +4272,8 @@ msgstr "夜晚的客人"
 msgid "Night customers give 20% more"
 msgstr "夜间客人多给20%"
 
-msgid "Night fishing needs: %s"
-msgstr "夜钓需要：%s"
+msgid "Night fishing needs:"
+msgstr "夜钓需要："
 
 msgid "Night owl"
 msgstr "夜猫子"
@@ -4613,6 +4622,9 @@ msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上
 
 msgid "On the water"
 msgstr "在水上"
+
+msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
+msgstr "开：清单上的商品卖完且仓库也没有时，店员会换上本摊的其他商品，继续售卖。关：店员严格按你设的清单。"
 
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "雇了作物管理员（员工）后，他会替你翻地、种植和收获。"
@@ -6005,6 +6017,9 @@ msgstr "阶段 %d：%d 个位置，快 %d%% · 等级 %d"
 
 msgid "Stepping stones"
 msgstr "踏脚石"
+
+msgid "Still missing: %s"
+msgstr "仍缺少：%s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "黄昏前给摊位上满货，妖怪来时货架是满的。"
@@ -7545,6 +7560,12 @@ msgstr "在柜台"
 msgid "back in %s"
 msgstr "%s后返航"
 
+msgid "buy a part of %s (Tama's store · Waters, or the land office)"
+msgstr "买下%s的一块（珠的商店·水域，或土地所）"
+
+msgid "buy it from the trade ships"
+msgstr "从贸易船购买"
+
 msgid "charms"
 msgstr "御守"
 
@@ -7553,6 +7574,9 @@ msgstr "用鼠标画圈抚摸"
 
 msgid "click to open it"
 msgstr "点击打开"
+
+msgid "collect it at the %s (feed the animals: %s)"
+msgstr "在%s收取（喂动物：%s）"
 
 msgid "each"
 msgstr "每个"
@@ -7568,6 +7592,12 @@ msgstr "扇子和风筝"
 
 msgid "farm goods"
 msgstr "农场物品"
+
+msgid "find it"
+msgstr "去找到它"
+
+msgid "fish in %s (a rod, or a fisher)"
+msgstr "在%s钓鱼（钓竿或渔夫）"
 
 msgid "flowers"
 msgstr "花"
@@ -7586,6 +7616,9 @@ msgstr "吉祥物"
 
 msgid "found %s ago"
 msgstr "%s前捡到"
+
+msgid "gather it in the forest or the mountain"
+msgstr "在森林或山里采集"
 
 msgid "glass goods"
 msgstr "玻璃制品"
@@ -7611,6 +7644,12 @@ msgstr "可住 %d 位居民"
 msgid "in line"
 msgstr "排队中"
 
+msgid "it opens at level %d"
+msgstr "%d级解锁"
+
+msgid "its recipe opens at level %d"
+msgstr "配方在%d级解锁"
+
 msgid "just now"
 msgstr "刚刚"
 
@@ -7623,11 +7662,26 @@ msgstr "灯笼"
 msgid "leaves in %s"
 msgstr "%s后起航"
 
+msgid "make it"
+msgstr "制作它"
+
+msgid "make it at the %s"
+msgstr "在%s制作"
+
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"
 
+msgid "make it: it needs %s ×%d"
+msgstr "制作需要%s ×%d"
+
 msgid "masks"
 msgstr "面具"
+
+msgid "no %s yet: build one (Tama's store · Animal pens)"
+msgstr "还没有%s：建一个（珠的商店·畜栏）"
+
+msgid "no %s yet: build one (Tama's store · Factories)"
+msgstr "还没有%s：建一个（珠的商店·工坊）"
 
 msgid "no staff for it at night"
 msgstr "夜里没有人负责"
@@ -7652,6 +7706,18 @@ msgstr "货架上 %d  ·  库存 %d"
 
 msgid "owned ×%d"
 msgstr "已有 ×%d"
+
+msgid "pick it from the orchard"
+msgstr "在果园采摘"
+
+msgid "plant a %s (Tama's store · Trees) and pick its fruit"
+msgstr "种一棵%s（珠的商店·树木）并采果"
+
+msgid "plant it at the farm (seeds at Tama's store)"
+msgstr "在农场种植（种子在珠的商店）"
+
+msgid "plant your seeds and harvest"
+msgstr "种下种子并收获"
 
 msgid "pottery"
 msgstr "陶器"

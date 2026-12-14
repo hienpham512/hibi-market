@@ -276,6 +276,9 @@ msgstr "Tim của %s đã đầy! Một món quà: %s. Đặt nó bằng Xây d�
 msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
 msgstr "Tim của %s đã đầy! Bạn được tặng ema kỷ niệm: đặt nó bằng Xây dựng."
 
+msgid "%s's order can't be delivered yet"
+msgstr "Đơn của %s chưa giao được"
+
 msgid "%s's order ran out: they left sad."
 msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 
@@ -3666,6 +3669,9 @@ msgstr "Truyền thuyết"
 msgid "Let go"
 msgstr "Cho nghỉ"
 
+msgid "Let the seller change the list to restock"
+msgstr "Cho người bán đổi danh sách để bổ sung hàng"
+
 msgid "Letter"
 msgstr "Lá thư"
 
@@ -3981,6 +3987,9 @@ msgstr "Mio nấp sau tay áo mẹ nhưng luôn chỉ vào dango. Cô bé bảo 
 msgid "Miso"
 msgstr "Miso"
 
+msgid "Missing %s ×%d"
+msgstr "Thiếu %s ×%d"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "Kho thiếu nguyên liệu."
 
@@ -4263,8 +4272,8 @@ msgstr "Khách ban đêm"
 msgid "Night customers give 20% more"
 msgstr "Khách đêm trả thêm 20%"
 
-msgid "Night fishing needs: %s"
-msgstr "Câu đêm cần: %s"
+msgid "Night fishing needs:"
+msgstr "Câu đêm cần:"
 
 msgid "Night owl"
 msgstr "Cú đêm"
@@ -4613,6 +4622,9 @@ msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài t
 
 msgid "On the water"
 msgstr "Trên mặt nước"
+
+msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
+msgstr "Bật: khi một món trong danh sách bán hết và kho cũng hết, người bán thay bằng món khác của quầy để tiếp tục bán. Tắt: người bán giữ nguyên danh sách của bạn."
 
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Thuê người trông ruộng (Nhân viên), họ sẽ xới, gieo và thu hoạch thay bạn."
@@ -6005,6 +6017,9 @@ msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
 
 msgid "Stepping stones"
 msgstr "Đá bước"
+
+msgid "Still missing: %s"
+msgstr "Vẫn còn thiếu: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Bày đầy sạp trước hoàng hôn, để khi yêu quái tới là có hàng."
@@ -7545,6 +7560,12 @@ msgstr "ở quầy"
 msgid "back in %s"
 msgstr "quay lại sau %s"
 
+msgid "buy a part of %s (Tama's store · Waters, or the land office)"
+msgstr "mua một phần %s (cửa hàng Tama · Vùng nước, hoặc văn phòng đất)"
+
+msgid "buy it from the trade ships"
+msgstr "mua từ tàu buôn"
+
 msgid "charms"
 msgstr "bùa"
 
@@ -7553,6 +7574,9 @@ msgstr "di chuột vòng tròn để vuốt ve"
 
 msgid "click to open it"
 msgstr "nhấn để mở"
+
+msgid "collect it at the %s (feed the animals: %s)"
+msgstr "thu ở %s (cho thú ăn: %s)"
 
 msgid "each"
 msgstr "mỗi cái"
@@ -7568,6 +7592,12 @@ msgstr "quạt và diều"
 
 msgid "farm goods"
 msgstr "hàng nông trại"
+
+msgid "find it"
+msgstr "tìm nó"
+
+msgid "fish in %s (a rod, or a fisher)"
+msgstr "câu ở %s (cần câu hoặc ngư dân)"
 
 msgid "flowers"
 msgstr "hoa"
@@ -7586,6 +7616,9 @@ msgstr "vật may mắn"
 
 msgid "found %s ago"
 msgstr "nhặt được %s trước"
+
+msgid "gather it in the forest or the mountain"
+msgstr "nhặt trong rừng hoặc trên núi"
 
 msgid "glass goods"
 msgstr "đồ thủy tinh"
@@ -7611,6 +7644,12 @@ msgstr "nhà cho %d cư dân"
 msgid "in line"
 msgstr "đang xếp hàng"
 
+msgid "it opens at level %d"
+msgstr "mở ở cấp %d"
+
+msgid "its recipe opens at level %d"
+msgstr "công thức mở ở cấp %d"
+
 msgid "just now"
 msgstr "vừa xong"
 
@@ -7623,11 +7662,26 @@ msgstr "đèn lồng"
 msgid "leaves in %s"
 msgstr "rời cảng sau %s"
 
+msgid "make it"
+msgstr "làm nó"
+
+msgid "make it at the %s"
+msgstr "làm ở %s"
+
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
 
+msgid "make it: it needs %s ×%d"
+msgstr "để làm cần %s ×%d"
+
 msgid "masks"
 msgstr "mặt nạ"
+
+msgid "no %s yet: build one (Tama's store · Animal pens)"
+msgstr "chưa có %s: hãy xây (cửa hàng Tama · Chuồng thú)"
+
+msgid "no %s yet: build one (Tama's store · Factories)"
+msgstr "chưa có %s: hãy xây (cửa hàng Tama · Xưởng)"
 
 msgid "no staff for it at night"
 msgstr "ban đêm không ai phụ trách"
@@ -7652,6 +7706,18 @@ msgstr "trên kệ %d  ·  trong kho %d"
 
 msgid "owned ×%d"
 msgstr "đang có ×%d"
+
+msgid "pick it from the orchard"
+msgstr "hái trong vườn cây"
+
+msgid "plant a %s (Tama's store · Trees) and pick its fruit"
+msgstr "trồng %s (cửa hàng Tama · Cây) và hái quả"
+
+msgid "plant it at the farm (seeds at Tama's store)"
+msgstr "trồng ở nông trại (hạt giống ở cửa hàng Tama)"
+
+msgid "plant your seeds and harvest"
+msgstr "gieo hạt và thu hoạch"
 
 msgid "pottery"
 msgstr "đồ gốm"

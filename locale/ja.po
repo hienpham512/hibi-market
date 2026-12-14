@@ -276,6 +276,9 @@ msgstr "%s のハートが満タン！贈り物：%s。建築で置けます。"
 msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
 msgstr "%s のハートが満タン！思い出の絵馬をもらいました。建築で置けます。"
 
+msgid "%s's order can't be delivered yet"
+msgstr "%sの注文はまだ届けられません"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 
@@ -3666,6 +3669,9 @@ msgstr "伝説"
 msgid "Let go"
 msgstr "やめてもらう"
 
+msgid "Let the seller change the list to restock"
+msgstr "売り子が品書きを替えて補充してよい"
+
 msgid "Letter"
 msgstr "手紙"
 
@@ -3981,6 +3987,9 @@ msgstr "美緒はお母さんの袖に隠れながらも、いつも団子を指
 msgid "Miso"
 msgstr "味噌"
 
+msgid "Missing %s ×%d"
+msgstr "%s が%d足りない"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "蔵に材料が足りません。"
 
@@ -4263,8 +4272,8 @@ msgstr "夜のお客さま"
 msgid "Night customers give 20% more"
 msgstr "夜のお客さんが20%多くはずむ"
 
-msgid "Night fishing needs: %s"
-msgstr "夜釣りに必要：%s"
+msgid "Night fishing needs:"
+msgstr "夜釣りに必要："
 
 msgid "Night owl"
 msgstr "夜ふかし"
@@ -4613,6 +4622,9 @@ msgstr "満月の夜、彼はその詩を読んでくれます。水に映るあ
 
 msgid "On the water"
 msgstr "水の上"
+
+msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
+msgstr "オン：品書きの品が売り切れて蔵にもないとき、売り子がこの店の別の品に入れ替えて、売り続けます。オフ：売り子はあなたの品書きをそのまま守ります。"
 
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "作物番（働き手）を雇えば、耕して植えて収穫してくれます。"
@@ -6005,6 +6017,9 @@ msgstr "段階%d：%d枠、%d%%速い・レベル%d"
 
 msgid "Stepping stones"
 msgstr "飛び石"
+
+msgid "Still missing: %s"
+msgstr "まだ足りない：%s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "日暮れ前に屋台を満たし、妖怪が来たときに品が揃っているように。"
@@ -7545,6 +7560,12 @@ msgstr "カウンターで"
 msgid "back in %s"
 msgstr "あと%sで帰港"
 
+msgid "buy a part of %s (Tama's store · Waters, or the land office)"
+msgstr "%sの区画を買う（珠の店・水辺、または土地役所）"
+
+msgid "buy it from the trade ships"
+msgstr "交易船から買う"
+
 msgid "charms"
 msgstr "お守り"
 
@@ -7553,6 +7574,9 @@ msgstr "マウスをくるくるでなでる"
 
 msgid "click to open it"
 msgstr "クリックで開く"
+
+msgid "collect it at the %s (feed the animals: %s)"
+msgstr "%sで集める（動物に%sを与える）"
 
 msgid "each"
 msgstr "ずつ"
@@ -7568,6 +7592,12 @@ msgstr "うちわと凧"
 
 msgid "farm goods"
 msgstr "農場の品"
+
+msgid "find it"
+msgstr "見つける"
+
+msgid "fish in %s (a rod, or a fisher)"
+msgstr "%sで釣る（釣り竿か、漁師で）"
 
 msgid "flowers"
 msgstr "花"
@@ -7586,6 +7616,9 @@ msgstr "縁起物"
 
 msgid "found %s ago"
 msgstr "%s前に拾った"
+
+msgid "gather it in the forest or the mountain"
+msgstr "森か山で集める"
 
 msgid "glass goods"
 msgstr "ガラス物"
@@ -7611,6 +7644,12 @@ msgstr "%d人が住める家"
 msgid "in line"
 msgstr "並んでいる"
 
+msgid "it opens at level %d"
+msgstr "レベル%dで解放"
+
+msgid "its recipe opens at level %d"
+msgstr "作り方はレベル%dで解放"
+
 msgid "just now"
 msgstr "たった今"
 
@@ -7623,11 +7662,26 @@ msgstr "提灯"
 msgid "leaves in %s"
 msgstr "あと%sで出航"
 
+msgid "make it"
+msgstr "作る"
+
+msgid "make it at the %s"
+msgstr "%sで作る"
+
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
 
+msgid "make it: it needs %s ×%d"
+msgstr "作るには%sが%d必要"
+
 msgid "masks"
 msgstr "お面"
+
+msgid "no %s yet: build one (Tama's store · Animal pens)"
+msgstr "まだ%sがない：建てよう（珠の店・家畜小屋）"
+
+msgid "no %s yet: build one (Tama's store · Factories)"
+msgstr "まだ%sがない：建てよう（珠の店・工房）"
 
 msgid "no staff for it at night"
 msgstr "夜はこの担当がいません"
@@ -7652,6 +7706,18 @@ msgstr "棚に %d  ·  倉庫に %d"
 
 msgid "owned ×%d"
 msgstr "持ち物 ×%d"
+
+msgid "pick it from the orchard"
+msgstr "果樹園で摘む"
+
+msgid "plant a %s (Tama's store · Trees) and pick its fruit"
+msgstr "%sを植えて実を摘む（珠の店・木）"
+
+msgid "plant it at the farm (seeds at Tama's store)"
+msgstr "農場に植える（種は珠の店）"
+
+msgid "plant your seeds and harvest"
+msgstr "種を植えて収穫する"
 
 msgid "pottery"
 msgstr "焼き物"

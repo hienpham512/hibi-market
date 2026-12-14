@@ -276,6 +276,9 @@ msgstr "Сердечки %s полны! Подарок: %s. Поставьте �
 msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
 msgstr "Сердечки %s полны! Вам подарили памятную эму: поставьте её в режиме стройки."
 
+msgid "%s's order can't be delivered yet"
+msgstr "Заказ %s пока нельзя доставить"
+
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
 
@@ -3666,6 +3669,9 @@ msgstr "Легендарный"
 msgid "Let go"
 msgstr "Отпустить"
 
+msgid "Let the seller change the list to restock"
+msgstr "Продавец может менять список для пополнения"
+
 msgid "Letter"
 msgstr "Письмо"
 
@@ -3981,6 +3987,9 @@ msgstr "Мио прячется за рукавом мамы, но всегда 
 msgid "Miso"
 msgstr "Мисо"
 
+msgid "Missing %s ×%d"
+msgstr "Не хватает: %s ×%d"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "На складе не хватает продуктов."
 
@@ -4263,8 +4272,8 @@ msgstr "Ночные гости"
 msgid "Night customers give 20% more"
 msgstr "Ночные покупатели дают на 20% больше"
 
-msgid "Night fishing needs: %s"
-msgstr "Для ночной рыбалки нужно: %s"
+msgid "Night fishing needs:"
+msgstr "Для ночной рыбалки нужно:"
 
 msgid "Night owl"
 msgstr "Сова"
@@ -4613,6 +4622,9 @@ msgstr "В ночь полнолуния он читает вам стихотв
 
 msgid "On the water"
 msgstr "На воде"
+
+msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
+msgstr "Вкл.: если товар из списка распродан и на складе его нет, продавец ставит вместо него другой товар лавки, чтобы торговля шла. Выкл.: продавец строго держится вашего списка."
 
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Наймите смотрителя посевов («Работники»): он вскопает, посадит и соберёт за вас."
@@ -6005,6 +6017,9 @@ msgstr "Ступень %d: %d мест, на %d%% быстрее · уровен
 
 msgid "Stepping stones"
 msgstr "Камни-ступени"
+
+msgid "Still missing: %s"
+msgstr "Ещё не хватает: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Наполните прилавки до заката, чтобы к приходу духов всё было."
@@ -7545,6 +7560,12 @@ msgstr "у прилавка"
 msgid "back in %s"
 msgstr "вернётся через %s"
 
+msgid "buy a part of %s (Tama's store · Waters, or the land office)"
+msgstr "купите участок: %s (лавка Тамы · Воды, или земельная контора)"
+
+msgid "buy it from the trade ships"
+msgstr "купите у торговых кораблей"
+
 msgid "charms"
 msgstr "обереги"
 
@@ -7553,6 +7574,9 @@ msgstr "водите мышью по кругу"
 
 msgid "click to open it"
 msgstr "щёлкните, чтобы открыть"
+
+msgid "collect it at the %s (feed the animals: %s)"
+msgstr "соберите в: %s (корм животным: %s)"
 
 msgid "each"
 msgstr "за штуку"
@@ -7568,6 +7592,12 @@ msgstr "веера и змеи"
 
 msgid "farm goods"
 msgstr "фермерские товары"
+
+msgid "find it"
+msgstr "найдите"
+
+msgid "fish in %s (a rod, or a fisher)"
+msgstr "ловите: %s (удочкой или рыбаком)"
 
 msgid "flowers"
 msgstr "цветы"
@@ -7586,6 +7616,9 @@ msgstr "талисманы"
 
 msgid "found %s ago"
 msgstr "найдено %s назад"
+
+msgid "gather it in the forest or the mountain"
+msgstr "соберите в лесу или в горах"
 
 msgid "glass goods"
 msgstr "стекло"
@@ -7611,6 +7644,12 @@ msgstr "дом на %d жителей"
 msgid "in line"
 msgstr "в очереди"
 
+msgid "it opens at level %d"
+msgstr "откроется на уровне %d"
+
+msgid "its recipe opens at level %d"
+msgstr "рецепт откроется на уровне %d"
+
 msgid "just now"
 msgstr "только что"
 
@@ -7623,11 +7662,26 @@ msgstr "фонари"
 msgid "leaves in %s"
 msgstr "отплывает через %s"
 
+msgid "make it"
+msgstr "сделайте"
+
+msgid "make it at the %s"
+msgstr "сделайте в: %s"
+
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
 
+msgid "make it: it needs %s ×%d"
+msgstr "для изготовления нужно: %s ×%d"
+
 msgid "masks"
 msgstr "маски"
+
+msgid "no %s yet: build one (Tama's store · Animal pens)"
+msgstr "ещё нет: %s — постройте (лавка Тамы · Загоны)"
+
+msgid "no %s yet: build one (Tama's store · Factories)"
+msgstr "ещё нет: %s — постройте (лавка Тамы · Мастерские)"
 
 msgid "no staff for it at night"
 msgstr "ночью этим никто не занимается"
@@ -7652,6 +7706,18 @@ msgstr "на полке %d  ·  на складе %d"
 
 msgid "owned ×%d"
 msgstr "есть ×%d"
+
+msgid "pick it from the orchard"
+msgstr "соберите в саду"
+
+msgid "plant a %s (Tama's store · Trees) and pick its fruit"
+msgstr "посадите: %s (лавка Тамы · Деревья) и собирайте плоды"
+
+msgid "plant it at the farm (seeds at Tama's store)"
+msgstr "посадите на ферме (семена у Тамы)"
+
+msgid "plant your seeds and harvest"
+msgstr "посадите семена и соберите урожай"
 
 msgid "pottery"
 msgstr "керамика"

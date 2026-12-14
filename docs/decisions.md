@@ -7695,3 +7695,25 @@ right-click or Esc reels in. The whole screen is the strike button while the lin
 junk, price, "New!" the first time; rare, epic and legendary pop in bigger, with turning rays, sparkles, a coloured glow
 and the fanfare. The Fish Book groups the catches by river, lake and sea, rarest last, stars in the rarity's colour.
 (The new catches' pictures are rendered later, when the owner isn't playing: until then the card shows the trap's.)
+
+## D666 — Night fishing's needs: have / need for each, and what is still missing (14 Dec 2026)
+The owner (Old Tetsu's card, the needs in one line): "this should show how many there are and how many are missing".
+Each need with its picture and have/need (green when enough, red while short), then "Still missing: …".
+
+## D667 — An order that can't be delivered says why, back to what the player can do (14 Dec 2026)
+The owner: "when a taken order can't be delivered, the notification should say why: missing items -> can't make a
+matcha latte because there's no milk -> because there's no cow barn yet -> build a cow barn: so the player knows what
+more they can do". GamePlay.why_short follows a missing good back, at most three steps: an animal's good to its pen
+(not built: build one at Tama's · Animal pens; built: collect it, feed them …), a good to its recipe (its level, its
+workshop not built: Tama's · Factories, else its first short ingredient, followed in turn), a crop to its seeds, a fruit
+to its tree, a catch to its water (not bought: buy a part) or a rod. A taken order that can't be delivered is told once
+with "Missing X ×n → …" (again only if the reason changes; not while an order keeper is at work), and its one-minute
+warning says it too.
+
+## D668 — A setup switch: the seller may change the list to restock (on by default) (14 Dec 2026)
+The owner: "goods stay on the list at 0 and the stall can't sell when all are out; in setup, a switch: allow the seller
+to change the list to restock, with a short explanation that off, the seller keeps the player's list; on by default".
+Under a stall's setup: "Let the seller change the list to restock" and what it does. On: a good on the list sold out,
+with none in the storehouse, gives its place and quantity to another of the stall's goods the storehouse has (the
+dearest first), one at a time as the seller restocks (seller_swap). Off (GameState.seller_fixed): the list is kept as
+set (D453).

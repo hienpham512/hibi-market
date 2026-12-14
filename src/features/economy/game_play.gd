@@ -1120,6 +1120,25 @@ func _helpers_restock() -> void:
 				if put > 0:
 					game.tally_in("restocked", key, put)  # (shown in the stall's Staff tab)
 					_sellers_act(key, &"buy")  # (D413: reaching to the shelf: stock put out)
+		# (D668: the switch on, one sold-out good on the list with none in the storehouse gives its place to another of the
+		# stall's goods the storehouse has, the dearest first)
+		if set_up and not game.seller_fixed.has(key):
+			var gone: String = ""
+			for id: Variant in planned:
+				if int(shelf.get(String(id), 0)) <= 0 and game.count(StringName(String(id))) <= 0:
+					gone = String(id)
+					break
+			if not gone.is_empty():
+				var best: ItemData = null
+				for item: ItemData in game.items.values():
+					if String(item.store) == game.family_of(key) and not planned.has(String(item.id)) \
+							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and (best == null or item.price > best.price):
+						best = item
+				if best != null:
+					var sw: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": gone,
+						"in": String(best.id), "by": sellers[0]}))
+					if sw.accepted:
+						_sellers_act(key, &"buy")
 		# (D453: the D411 extras are gone: a seller never adds goods the player didn't put on the list; a good taken off
 		# the list was put straight back through the free place it left)
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
@@ -3395,7 +3414,8 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	else:
 		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void:
 			_stall_name_row(win, slot)
-			_fill_stall_stock(win, p, slot)])
+			_fill_stall_stock(win, p, slot)
+			_seller_swap_row(win, slot)])
 	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
 	w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_stall_upgrade(win, p, slot)])
 	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
@@ -4033,6 +4053,24 @@ func _moved(plan: Array, at: int, by: int) -> Array:
 	out[at] = out[to]
 	out[to] = g
 	return out
+
+
+## D668 (the owner: "in setup, a switch letting the seller change the list to restock, with a short explanation: off,
+## the seller keeps the player's list; on by default").
+func _seller_swap_row(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 10)
+	var sw := CheckButton.new()
+	sw.text = tr("Let the seller change the list to restock")
+	sw.button_pressed = not game.seller_fixed.has(store)
+	sw.focus_mode = Control.FOCUS_NONE
+	sw.toggled.connect(func(on: bool) -> void:
+		await ask(&"set_seller_swap", {"store": store, "on": on})
+		_refresh_window())
+	line.add_child(sw)
+	w.row(line)
+	w.note(tr("On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."))
 
 
 func _set_plan(slot: BuildingSlot, plan: Array) -> void:
@@ -9863,6 +9901,81 @@ func _look_at(node: Variant) -> void:
 		p.camera.target_position = (node as Node3D).global_position
 
 
+## D667 (the owner: "when a taken order can't be delivered, the notification should say why: missing items -> find the
+## reason: can't make a matcha latte because there's no milk -> because there's no cow barn yet -> build a cow barn; so
+## the player learns what more they can do in the game"): an order's first missing good, and why, back to the first
+## thing the player can do. "" when everything is there.
+func order_short_reason(order: Dictionary) -> String:
+	for id: Variant in (order.get("items", {}) as Dictionary):
+		var need: int = int(order.items[id])
+		var have: int = game.count(StringName(String(id)))
+		if have < need:
+			return tr("Missing %s ×%d") % [_thing_name(String(id)), need - have] + " → " + why_short(String(id))
+	return ""
+
+
+## Why there isn't a good, as far back as the first thing to do (at most three steps).
+func why_short(id: String, depth: int = 0) -> String:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item == null:
+		return tr("find it")
+	if item.unlock_level > game.level:
+		return tr("it opens at level %d") % item.unlock_level
+	for pen: Variant in MarketRules.ANIMALS:  # (an animal's good: its pen)
+		if String(MarketRules.ANIMALS[pen].product) == id:
+			var pen_name: String = tr(String(FARM_NAMES.get(String(pen), String(pen))))
+			if not _farm_has(String(pen)):
+				return tr("no %s yet: build one (Tama's store · Animal pens)") % pen_name.to_lower()
+			return tr("collect it at the %s (feed the animals: %s)") % [pen_name.to_lower(), _thing_name(String(MarketRules.ANIMALS[pen].feed))]
+	match item.kind:
+		ItemData.Kind.CROP:
+			return tr("plant it at the farm (seeds at Tama's store)") if int(game.seeds.get(id, 0)) <= 0 else tr("plant your seeds and harvest")
+		ItemData.Kind.FRUIT:
+			for t: TreeData in game.tree_types.values():
+				if t.fruit == item.id:
+					return tr("plant a %s (Tama's store · Trees) and pick its fruit") % tr(t.display_name).to_lower()
+			return tr("pick it from the orchard")
+		ItemData.Kind.FISH:
+			if not game.waters_open.has(String(item.water)):
+				return tr("buy a part of %s (Tama's store · Waters, or the land office)") % tr(String(WATER_NAMES.get(String(item.water), ""))).to_lower()
+			return tr("fish in %s (a rod, or a fisher)") % tr(String(WATER_NAMES.get(String(item.water), ""))).to_lower()
+		ItemData.Kind.MATERIAL:
+			return tr("gather it in the forest or the mountain")
+	var recipe: RecipeData = null
+	for r: RecipeData in game.recipes.values():
+		if r.output == item.id:
+			recipe = r
+			break
+	if recipe == null:
+		return tr("buy it from the trade ships")
+	if recipe.unlock_level > game.level:
+		return tr("its recipe opens at level %d") % recipe.unlock_level
+	var ws: String = String(recipe.workshop)
+	if not ws.is_empty() and not _farm_has(ws):
+		return tr("no %s yet: build one (Tama's store · Factories)") % tr(String(FARM_NAMES.get(ws, ws))).to_lower()
+	for input: Variant in recipe.inputs:
+		var short: int = int(recipe.inputs[input]) - game.count(StringName(String(input)))
+		if short > 0:
+			var why: String = tr("make it: it needs %s ×%d") % [_thing_name(String(input)), short]
+			return why + (" → " + why_short(String(input), depth + 1) if depth < 2 else "")
+	return tr("make it at the %s") % tr(String(FARM_NAMES.get(ws, ws))).to_lower() if not ws.is_empty() else tr("make it")
+
+
+var _short_told: Dictionary = {}  # taken order id -> the reason told (D667)
+
+
+## D667: no order keeper at work now (they'd see to it themselves).
+func _no_keeper_for(_order: Dictionary) -> bool:
+	return _cover(["orders", "errands"]) != "now"
+
+
+func _farm_has(building: String) -> bool:
+	for k: Variant in game.farm_built:
+		if MarketRules.base_of(String(k)) == building:
+			return true
+	return false
+
+
 ## Watches what the player would want told: orders with under a minute left, workshops done, crops ripe (D251).
 ## Called each second.
 ## D629 (the owner, the out-of-stock notices: "the same kind of notification for the factories and the animal pens:
@@ -9980,9 +10093,20 @@ func _notify_tick() -> void:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()
 		var id: String = str(order.get("id", ""))
+		# (D667: a taken order that can't be delivered now and won't come by itself: told once, with why, so the player
+		# knows what to do; again only if it changes)
+		if not order.has("staff") and left > 60:
+			var short: String = order_short_reason(order)
+			if short.is_empty():
+				_short_told.erase(id)
+			elif String(_short_told.get(id, "")) != short and _no_keeper_for(order):
+				_short_told[id] = short
+				notify("order_short", tr("%s's order can't be delivered yet") % _who_name(String(order.get("who", ""))) + ":  " + short,
+					open_orders, "", "portrait:" + String(order.get("who", "")))
 		if left > 0 and left <= 60 and not _warned_orders.has(id) and not order.has("staff"):
 			_warned_orders[id] = true
-			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders, "",
+			var why: String = order_short_reason(order)  # (D667: what is missing, and what to do about it)
+			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))) + ("  ·  " + why if not why.is_empty() else ""), open_orders, "",
 				"portrait:" + String(order.get("who", "")))
 	# polish-01 item 9: a stall that sold out while the market is open (told once until it is restocked)
 	var market := places.places.get(&"market") as MarketBase if places != null else null
@@ -12356,12 +12480,28 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 					hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level)),
 				game.coins >= cost, Money.t("%d銭") % cost, &"buy")
 		if not bool(t.get("night", false)):
-			var need: Array = []
-			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
-				need.append("%s ×%d" % [Icons.name_of(String(id)), int(TownServices.TETSU_NIGHT_ITEMS[id])])
+			# (D666, the owner: "show how many there are and how many are missing": each with its picture, have / need,
+			# red while short, and how many more)
 			var can: bool = game.fox >= TownServices.TETSU_NIGHT_FOX and TownServices.TETSU_NIGHT_ITEMS.keys().all(func(id: Variant) -> bool:
 				return game.count(StringName(String(id))) >= int(TownServices.TETSU_NIGHT_ITEMS[id]))
-			b.text(tr("Night fishing needs: %s") % (Money.t("%d心付") % TownServices.TETSU_NIGHT_FOX + ", " + ", ".join(need)))
+			b.text(tr("Night fishing needs:"))
+			var pairs: Array = [["kokorozuke", "%d/%d" % [mini(game.fox, TownServices.TETSU_NIGHT_FOX), TownServices.TETSU_NIGHT_FOX],
+				UiStyle.GOOD if game.fox >= TownServices.TETSU_NIGHT_FOX else Color(1.0, 0.5, 0.45)]]
+			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+				var have: int = game.count(StringName(String(id)))
+				var want: int = int(TownServices.TETSU_NIGHT_ITEMS[id])
+				pairs.append([String(id), "%d/%d" % [mini(have, want), want], UiStyle.GOOD if have >= want else Color(1.0, 0.5, 0.45)])
+			b.amounts(pairs.slice(0, 3), 20.0)
+			b.amounts(pairs.slice(3), 20.0)
+			var short: Array = []
+			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+				var miss: int = int(TownServices.TETSU_NIGHT_ITEMS[id]) - game.count(StringName(String(id)))
+				if miss > 0:
+					short.append("%s ×%d" % [Icons.name_of(String(id)), miss])
+			if game.fox < TownServices.TETSU_NIGHT_FOX:
+				short.push_front(Money.t("%d心付") % (TownServices.TETSU_NIGHT_FOX - game.fox))
+			if not short.is_empty():
+				b.text(tr("Still missing: %s") % ", ".join(short))
 			b.action("daynight", tr("Teach night fishing"), func() -> void:
 				var rn: BackendResult = await ask(&"tetsu_night", {"part": part})
 				if rn.accepted:
