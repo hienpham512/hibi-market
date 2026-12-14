@@ -1422,8 +1422,7 @@ func _glows(mi: MeshInstance3D, owner_node: Node3D) -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if (photo != null and is_instance_valid(photo)) or (front != null and is_instance_valid(front)):
 		return  # (photo mode, the front view: the world is only looked at)
-	var pk := event as InputEventKey
-	if pk != null and pk.pressed and not pk.echo and pk.keycode == KEY_P and not (builder != null and builder.active) \
+	if Controls.pressed(event, &"hibi_photo") and not (builder != null and builder.active) \
 			and get_viewport().gui_get_focus_owner() == null:
 		open_photo()
 		get_viewport().set_input_as_handled()
@@ -1435,7 +1434,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if held.begins_with("place_plot:"):  # (D252: R turns the plot 15°; with Shift, 1° at a time)
 		var rk := event as InputEventKey
-		if rk != null and rk.pressed and rk.keycode == KEY_R:
+		if rk != null and rk.pressed and event.is_action_pressed(&"hibi_turn", true):
 			_plot_turn = fposmod(_plot_turn + (1.0 if rk.shift_pressed else 15.0), 360.0)
 			get_viewport().set_input_as_handled()
 			return
@@ -6084,7 +6083,8 @@ const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoa
 ## Polish-03 #13–14 (the owner: "Tama's store: seeds, trees, tools, farming items, decorations, factories, animal pens;
 ## a Staff button to hire staff"): factories and pens are bought here and placed with build mode (Place…).
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["sickle", "Tools"], ["fertilizer", "Farming items"],
-	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"]]  # (D505: no Staff: the Staff button)
+	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"],  # (D505: no Staff: the Staff button)
+	["ayu", "Waters"]]  # (D617, the owner: "Open the river: not working": the waters were reached only by a closed water's spot)
 const _WORDS_STORE_3: Array = ["Tools", "Factories", "Animal pens", "Staff"]  # i18n
 const BUILD_TABS: Array = [["star", "Workshops"], ["egg", "Animals"], ["ayu", "Waters"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -6101,7 +6101,8 @@ func open_farm_store(tab: int = -1) -> void:
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
 	w.info_for = open_info  # (polish-01 item 38: every item's details)
-	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals,
+		_store_waters]
 	_store_tab = clampi(_store_tab, 0, STORE_TABS.size() - 1)
 	w.tab = _store_tab
 	for i: int in STORE_TABS.size():

@@ -894,6 +894,9 @@ msgstr "Bestseller: noch keiner"
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Groß, still, sanfter Riese des Wäldchens."
 
+msgid "Bigger"
+msgstr "Größer"
+
 msgid "Bigger barn"
 msgstr "Größerer Stall"
 
@@ -1026,9 +1029,6 @@ msgstr "Kescher"
 msgid "Build"
 msgstr "Bauen"
 
-msgid "Build (G)"
-msgstr "Bauen (G)"
-
 msgid "Build 3 attractions in all"
 msgstr "Baue insgesamt 3 Attraktionen"
 
@@ -1070,6 +1070,9 @@ msgstr "Baue deinen ersten Süßwarenladen"
 
 msgid "Build your first tea house"
 msgstr "Baue dein erstes Teehaus"
+
+msgid "Building"
+msgstr "Bauen"
 
 msgid "Building the market"
 msgstr "Den Markt bauen"
@@ -1368,9 +1371,6 @@ msgstr "Räumt im Baumodus einen Baum oder Felsen auf deinem Land; die Hälfte d
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Klicke ein kahles Beet an und wähle Mit der Hacke umgraben."
 
-msgid "Click a fishing spot by the water: the Waters tab opens."
-msgstr "Klicke eine Angelstelle am Wasser an: der Reiter Gewässer öffnet sich."
-
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Klicke eine Angelstelle an einem geöffneten Gewässer an und angle, oder stelle eine Reuse."
 
@@ -1425,11 +1425,11 @@ msgstr "Klicken zum Einfügen · Esc bricht ab"
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Klicke, um sie auf dein Land zu stellen; Laternen leuchten nachts und locken Geister an."
 
+msgid "Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops"
+msgstr "Klicken zum Setzen · %s drehen, Umschalt+%s zurück · %s %s Größe · %s zurücklegen · %s verkaufen · Esc beendet"
+
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Klicken zum Setzen · R drehen · Rechtsklick oder Esc zum Zurücklegen"
-
-msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
-msgstr "Klicken zum Abstellen · R drehen, Umschalt+R zurück · + − Größe · X einlagern · Entf verkaufen · Esc beenden"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Klicken, um es hierhin zu stellen · R dreht · × oder Esc hört auf"
@@ -1511,6 +1511,9 @@ msgstr "Weiterspielen"
 
 msgid "Contract: %s left"
 msgstr "Vertrag: noch %s"
+
+msgid "Controls"
+msgstr "Steuerung"
 
 msgid "Cook"
 msgstr "Kochen"
@@ -1824,8 +1827,8 @@ msgstr "Hinunter zum Fluss"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Über die Teile ziehen · Esc bricht ab"
 
-msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
-msgstr "Ziehen zum Verschieben · R drehen, Umschalt+R zurück · + − Größe · X einlagern · Entf verkaufen"
+msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
+msgstr "Ziehen zum Bewegen · %s drehen, Umschalt+%s zurück · %s %s Größe · %s zurücklegen · %s verkaufen"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Ziehen zum Bewegen · Rechtsziehen zum Drehen und Neigen · Rad zum Zoomen"
@@ -2454,6 +2457,9 @@ msgstr "Futon"
 msgid "Fuyu no ichi: the winter market"
 msgstr "Fuyu no ichi: der Wintermarkt"
 
+msgid "Game"
+msgstr "Spiel"
+
 msgid "Garden gate"
 msgstr "Gartentor"
 
@@ -2519,6 +2525,9 @@ msgstr "Go-Brett"
 
 msgid "Go to the farm"
 msgstr "Zum Hof gehen"
+
+msgid "Go to the forest"
+msgstr "Zum Wald gehen"
 
 msgid "Go to the market"
 msgstr "Zum Markt gehen"
@@ -2859,8 +2868,8 @@ msgstr "Reiher"
 msgid "Hibi"
 msgstr "Hibi"
 
-msgid "Hide the interface (H)"
-msgstr "Oberfläche ausblenden (H)"
+msgid "Hide the interface"
+msgstr "Oberfläche ausblenden"
 
 msgid "Hide the plots"
 msgstr "Parzellen ausblenden"
@@ -3837,6 +3846,18 @@ msgstr "Bewege es irgendwohin auf dein Land und klicke zum Abstellen; Fertig bez
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "Fahre über die anderen umgegrabenen Beete und klicke: jedes wird bepflanzt."
 
+msgid "Move the view back"
+msgstr "Ansicht zurück"
+
+msgid "Move the view forward"
+msgstr "Ansicht vor"
+
+msgid "Move the view left"
+msgstr "Ansicht nach links"
+
+msgid "Move the view right"
+msgstr "Ansicht nach rechts"
+
 msgid "Move to the front: sell it first"
 msgstr "Nach vorne: zuerst verkaufen"
 
@@ -4557,6 +4578,9 @@ msgstr "Apotheke"
 msgid "Photo"
 msgstr "Foto"
 
+msgid "Photo mode"
+msgstr "Fotomodus"
+
 msgid "Photo saved: %s"
 msgstr "Foto gespeichert: %s"
 
@@ -4734,6 +4758,9 @@ msgstr "Drücke M (oder die Karte unten rechts) und reise zum Hof."
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Drücke M (oder die Karte unten rechts) und reise zum Markt."
 
+msgid "Press a key…"
+msgstr "Taste drücken…"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Presst Waben zu Honig und Wachs."
 
@@ -4763,6 +4790,9 @@ msgstr "Lila Karotte"
 
 msgid "Put 5 goods in a stall"
 msgstr "5 Waren in einen Stand legen"
+
+msgid "Put back"
+msgstr "Zurücklegen"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Lege Waren ins Regal: Kunden stellen sich an und kaufen einer nach dem anderen.\nDer Balken über dem Stand zeigt den laufenden Verkauf. Eine lange Schlange lässt Leute gehen: Verbessere den Stand oder eröffne einen weiteren."
@@ -4946,6 +4976,9 @@ msgstr "Ersetzen"
 
 msgid "Requests and orders"
 msgstr "Wünsche und Aufträge"
+
+msgid "Reset to the default keys"
+msgstr "Standardtasten wiederherstellen"
 
 msgid "Resident"
 msgstr "Bewohner"
@@ -5361,8 +5394,8 @@ msgstr "Läden brauchen Kunden, und Kunden brauchen ein Zuhause."
 msgid "Shovel"
 msgstr "Schaufel"
 
-msgid "Show the interface (H)"
-msgstr "Oberfläche einblenden (H)"
+msgid "Show the interface"
+msgstr "Oberfläche einblenden"
 
 msgid "Show the plots"
 msgstr "Parzellen zeigen"
@@ -5412,6 +5445,9 @@ msgstr "Fähigkeitspunkte frei: Deine Stadt → Fähigkeiten"
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "Fertigkeitspunkte: %d · einer pro Stadtstufe"
 
+msgid "Skill tree"
+msgstr "Fertigkeitenbaum"
+
 msgid "Skills"
 msgstr "Fertigkeiten"
 
@@ -5420,6 +5456,9 @@ msgstr "Kleine Laterne"
 
 msgid "Small tree"
 msgstr "Kleiner Baum"
+
+msgid "Smaller"
+msgstr "Kleiner"
 
 msgid "Smoked ayu"
 msgstr "Geräucherter Ayu"
@@ -5861,6 +5900,9 @@ msgstr "Tippe auf Laden in der Werkzeugkiste: öffne in Tamas Hofladen Tiergeheg
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "Tippe auf Laden in der Werkzeugkiste: öffne in Tamas Hofladen Tiergehege und kaufe den Hühnerstall."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Waters."
+msgstr "Tippe auf Laden in der Werkzeugkiste: öffne in Tamas Hofladen Gewässer."
 
 msgid "Tap Staff in the Toolkit and hire a farm helper."
 msgstr "Tippe auf Personal in der Werkzeugkiste und stelle einen Hofhelfer ein."
@@ -6357,9 +6399,6 @@ msgstr "Auftrag angenommen"
 msgid "Toolkit"
 msgstr "Werkzeug"
 
-msgid "Toolkit (Tab)"
-msgstr "Werkzeug (Tab)"
-
 msgid "Tools"
 msgstr "Werkzeuge"
 
@@ -6501,6 +6540,15 @@ msgstr "Drehen"
 msgid "Turn (R)"
 msgstr "Drehen (R)"
 
+msgid "Turn it"
+msgstr "Drehen"
+
+msgid "Turn the view left"
+msgstr "Ansicht nach links drehen"
+
+msgid "Turn the view right"
+msgstr "Ansicht nach rechts drehen"
+
 msgid "Twenty chapters read"
 msgstr "Zwanzig Kapitel gelesen"
 
@@ -6606,6 +6654,9 @@ msgstr "Usagi"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "Usagi kommt in Vollmondnächten herunter, um Reis für ihr Mochi zu kaufen. Der Mondreis sei zu trocken, sagt sie."
 
+msgid "Use what is in front"
+msgstr "Benutzen, was davor ist"
+
 msgid "Used to make"
 msgstr "Wird verwendet für"
 
@@ -6620,6 +6671,9 @@ msgstr "Gemüsestand"
 
 msgid "Vegetable store"
 msgstr "Gemüseladen"
+
+msgid "View"
+msgstr "Ansicht"
 
 msgid "Visit your farm"
 msgstr "Deinen Hof besuchen"
@@ -6642,8 +6696,20 @@ msgstr "Warte, bis der erste Kunde an der Theke ist."
 msgid "Waking the farm…"
 msgstr "Der Hof erwacht…"
 
-msgid "Walk (V)"
-msgstr "Gehen (V)"
+msgid "Walk"
+msgstr "Gehen"
+
+msgid "Walk back"
+msgstr "Rückwärts gehen"
+
+msgid "Walk forward"
+msgstr "Vorwärts gehen"
+
+msgid "Walk left"
+msgstr "Nach links gehen"
+
+msgid "Walk right"
+msgstr "Nach rechts gehen"
 
 msgid "Walked away from a line"
 msgstr "Aus der Schlange gegangen"
@@ -6651,8 +6717,11 @@ msgstr "Aus der Schlange gegangen"
 msgid "Walked away from a line: %d"
 msgstr "Aus der Schlange gegangen: %d"
 
-msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Gehen: WASD gehen · Umschalt rennen · E benutzen · rechte Maustaste dreht die Sicht · Mausrad zoomt · V oder Esc beendet"
+msgid "Walking"
+msgstr "Gehen"
+
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgstr "Gehen: %s gehen · Umschalt rennen · %s benutzen · rechte Maustaste dreht die Sicht · Mausrad zoomt · %s oder Esc beendet"
 
 msgid "Walls"
 msgstr "Wände"

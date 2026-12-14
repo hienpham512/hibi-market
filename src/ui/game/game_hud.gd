@@ -300,9 +300,9 @@ func _ready() -> void:
 	burger_grid.columns = 4
 	# (D493: the Storehouse and Staff are in the bottom bar now)
 	burger_grid.columns = 3
-	for entry: Array in [["settings", tr("Settings"), menu_pressed], ["eye", tr("Hide the interface (H)"), Signal()],
+	for entry: Array in [["settings", tr("Settings"), menu_pressed], ["eye", Controls.with_key(tr("Hide the interface"), &"hibi_hide_ui"), Signal()],
 			["book", tr("Collection book"), book_pressed], ["medal", tr("Achievements"), achievements_pressed],
-			["camera", tr("Photo"), photo_pressed], ["news", tr("Town news"), news_pressed]]:
+			["camera", Controls.with_key(tr("Photo"), &"hibi_photo"), photo_pressed], ["news", tr("Town news"), news_pressed]]:
 		var b: Button = Icons.round_button(String(entry[0]), String(entry[1]), 42.0, &"default", "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
@@ -357,10 +357,10 @@ func _ready() -> void:
 	# D613 (the owner: "put the Map button outside the Toolkit, left of the Toolkit button"; its green count removed)
 	for entry: Array in [["orders", tr("Orders"), orders_pressed, &"default", DOCK_BUTTON],
 			["shop", tr("Shop"), shop_pressed, &"buy", DOCK_BUTTON],
-			["build", tr("Build (G)"), build_pressed, &"default", DOCK_BUTTON],
+			["build", Controls.with_key(tr("Build"), &"hibi_build"), build_pressed, &"default", DOCK_BUTTON],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
 			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON],
-			["catalog_stepping_stones_a", tr("Walk (V)"), walk_pressed, &"default", DOCK_BUTTON]]:  # (D578)
+			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON]]:  # (D578)
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
@@ -376,7 +376,7 @@ func _ready() -> void:
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
 	_dock["goals"] = _dock["orders"]  # (D493: the day's tasks are in the Orders window)
-	var map_b: Button = Icons.round_button("map", tr("Map") + " (M)", DOCK_BUTTON, &"default", "", "", false, true)
+	var map_b: Button = Icons.round_button("map", Controls.with_key(tr("Map"), &"hibi_map"), DOCK_BUTTON, &"default", "", "", false, true)
 	_dock["map"] = map_b
 	map_b.pressed.connect(func() -> void:
 		if kit_open:
@@ -388,11 +388,11 @@ func _ready() -> void:
 	# Toolkit's panel still opens above them)
 	var bottom := HBoxContainer.new()
 	bottom.name = "MapAndKit"
-	bottom.add_theme_constant_override(&"separation", 12)
+	bottom.add_theme_constant_override(&"separation", -12)  # (the owner: "put them closer": the cells' spare width overlaps)
 	bottom.size_flags_horizontal = Control.SIZE_SHRINK_END
 	bottom.add_child(map_cap)
 	_dock_row.add_child(bottom)
-	_kit = Icons.round_button("bundle", tr("Toolkit (Tab)"), DOCK_BUTTON, &"primary", "", "", false, true)
+	_kit = Icons.round_button("bundle", Controls.with_key(tr("Toolkit"), &"hibi_toolkit"), DOCK_BUTTON, &"primary", "", "", false, true)
 	_kit.pressed.connect(toggle_kit)
 	var kit_cap: VBoxContainer = Icons.captioned(_kit, tr("Toolkit"), DOCK_CELL)
 	kit_cap.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -1102,7 +1102,7 @@ func set_hidden_ui(on: bool) -> void:
 				(c as Control).visible = bool(c.get_meta(&"was_visible"))
 				c.remove_meta(&"was_visible")
 	if _show_again == null:
-		_show_again = Icons.round_button("eye_off", tr("Show the interface (H)"), 34.0, &"default", "", "", false, true)
+		_show_again = Icons.round_button("eye_off", Controls.with_key(tr("Show the interface"), &"hibi_hide_ui"), 34.0, &"default", "", "", false, true)
 		_show_again.anchor_left = 1.0
 		_show_again.anchor_right = 1.0
 		_show_again.offset_left = -48
@@ -1202,10 +1202,10 @@ func set_unread(n: int) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
-	if k != null and k.pressed and not k.echo and k.keycode == KEY_H and not k.ctrl_pressed and not k.meta_pressed:
+	if Controls.pressed(event, &"hibi_hide_ui") and not k.ctrl_pressed and not k.meta_pressed:  # (D615: the player's key)
 		set_hidden_ui(not hidden_ui)
 		get_viewport().set_input_as_handled()
-	elif k != null and k.pressed and not k.echo and k.keycode == KEY_TAB and _dock_row != null and _dock_row.visible:
+	elif Controls.pressed(event, &"hibi_toolkit") and _dock_row != null and _dock_row.visible:
 		toggle_kit()  # (D506)
 		get_viewport().set_input_as_handled()
 

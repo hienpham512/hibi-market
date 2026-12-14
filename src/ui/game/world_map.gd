@@ -140,6 +140,6 @@ func close() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode in [KEY_ESCAPE, KEY_M]:
+	if key != null and key.pressed and not key.echo and (key.keycode == KEY_ESCAPE or Controls.pressed(event, &"hibi_map")):
 		get_viewport().set_input_as_handled()
 		close()

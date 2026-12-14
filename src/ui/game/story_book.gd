@@ -199,6 +199,7 @@ func _fill_title() -> void:
 	var right := _page_column(_right)
 	right.add_child(_text(book_title if not book_title.is_empty() else GameLanguage.t("Story"), 20, INK, true, HORIZONTAL_ALIGNMENT_CENTER))
 	right.add_child(_ornament())
+	var list: VBoxContainer = _scroll_in(right)  # (D618)
 	for c: Array in chapters:
 		var line := Button.new()
 		line.flat = true
@@ -216,7 +217,7 @@ func _fill_title() -> void:
 		line.add_theme_color_override(&"font_hover_color", Color("c8402a"))
 		var go: int = int(c[0])
 		line.pressed.connect(func() -> void: turn(0, go))
-		right.add_child(line)
+		list.add_child(line)
 
 
 func _fill_chapter(c: Array) -> void:
@@ -264,7 +265,8 @@ func _fill_chapter(c: Array) -> void:
 		var body: Label = _text(String(c[1]), 15 if c.size() <= 4 else 12, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_theme_constant_override(&"line_spacing", 6)
-		right.add_child(body)
+		body.custom_minimum_size.x = PAGE.x - 70.0  # (wraps inside the scrolling part, D618)
+		_scroll_in(right).add_child(body)
 	elif c.size() > 7:  # (D606: a chapter not reached yet)
 		right.alignment = BoxContainer.ALIGNMENT_CENTER
 		right.add_child(_text("◇", 40, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
@@ -294,6 +296,20 @@ func _page_column(page: Control) -> VBoxContainer:
 	col.add_theme_constant_override(&"separation", 10)
 	m.add_child(col)
 	return col
+
+
+## D618 (the owner, the chapters' contents cut off at chapter 8: "it should scroll"): a part of a page that scrolls
+## up and down when it holds more than the page (the contents, a long chapter), the rest of the page staying.
+func _scroll_in(col: VBoxContainer) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(scroll)
+	var inner := VBoxContainer.new()
+	inner.add_theme_constant_override(&"separation", 6)
+	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(inner)
+	return inner
 
 
 ## Words in ink on the paper (not the night interface's colours).

@@ -44,6 +44,7 @@ var _boot: BootLoader
 
 
 func _ready() -> void:
+	Controls.apply()  # (D615: the player's own keys)
 	MarketCharacter.world_scale = WORLD_CHARACTER_SCALE
 	UiStyle.night = true  # (the game's interface: the lantern-night look, D74)
 	UiStyle.apply_night_theme()  # (polish-01 item 32: plain buttons, dropdowns, tooltips and fields in it too)
@@ -397,22 +398,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if not loaded or key == null or not key.pressed or key.echo:
 		return
-	match key.keycode:
-		KEY_TAB:
-			switch_to(&"market" if current != &"market" else &"farm")
-		KEY_F1:
-			switch_to(&"farm")
-		KEY_F2:
-			switch_to(&"market")
-		KEY_F3:
-			switch_to(&"forest")
-		KEY_M:  # (the list of places: the owner, 12 Dec)
-			open_world_map()
-		KEY_K:  # (D608, the owner: "a shortcut key for the skill tree")
-			if play != null and title == null:
-				play.open_skill_tree()
-		KEY_ESCAPE:
-			_open_menu()
+	# (D615: the player's own keys: Controls)
+	if Controls.pressed(event, &"hibi_go_farm"):
+		switch_to(&"farm")
+	elif Controls.pressed(event, &"hibi_go_market"):
+		switch_to(&"market")
+	elif Controls.pressed(event, &"hibi_go_forest"):
+		switch_to(&"forest")
+	elif Controls.pressed(event, &"hibi_map"):  # (the list of places: the owner, 12 Dec)
+		open_world_map()
+	elif Controls.pressed(event, &"hibi_skills"):  # (D608, the owner: "a shortcut key for the skill tree")
+		if play != null and title == null:
+			play.open_skill_tree()
+	elif key.keycode == KEY_TAB:  # (the Toolkit takes Tab first when it is shown; else Tab swaps the farm and the market)
+		switch_to(&"market" if current != &"market" else &"farm")
+	elif key.keycode == KEY_ESCAPE:
+		_open_menu()
 
 
 ## The Map button (or M): D496 (the owner chose an illustrated ezu map): the painted map with a pin on each place

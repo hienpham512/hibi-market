@@ -894,6 +894,9 @@ msgstr "Хит продаж: пока нет"
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Большой, молчаливый, добрый великан рощи."
 
+msgid "Bigger"
+msgstr "Крупнее"
+
 msgid "Bigger barn"
 msgstr "Расширить коровник"
 
@@ -1026,9 +1029,6 @@ msgstr "Сачок"
 msgid "Build"
 msgstr "Стройка"
 
-msgid "Build (G)"
-msgstr "Строить (G)"
-
 msgid "Build 3 attractions in all"
 msgstr "Постройте всего 3 достопримечательности"
 
@@ -1070,6 +1070,9 @@ msgstr "Постройте свою первую кондитерскую"
 
 msgid "Build your first tea house"
 msgstr "Постройте свой первый чайный домик"
+
+msgid "Building"
+msgstr "Строительство"
 
 msgid "Building the market"
 msgstr "Строим рынок"
@@ -1368,9 +1371,6 @@ msgstr "Убирает дерево или камень на своей земл
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Щёлкните голую грядку и выберите «Вскопать мотыгой»."
 
-msgid "Click a fishing spot by the water: the Waters tab opens."
-msgstr "Щёлкните место для рыбалки у воды: откроется вкладка «Воды»."
-
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Щёлкните место для рыбалки на открытой воде и ловите или поставьте вершу."
 
@@ -1425,11 +1425,11 @@ msgstr "Нажмите, чтобы вставить · Esc — отмена"
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Щёлкните, чтобы поставить на своей земле; фонари светят ночью и манят духов."
 
+msgid "Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops"
+msgstr "Щелчок — поставить · %s повернуть, Shift+%s обратно · %s %s размер · %s убрать · %s продать · Esc — стоп"
+
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
-
-msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
-msgstr "Щелчок — поставить · R повернуть, Shift+R обратно · + − размер · X убрать · Delete продать · Esc стоп"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Щелчок — поставить сюда · R — повернуть · × или Esc — хватит"
@@ -1511,6 +1511,9 @@ msgstr "Продолжить"
 
 msgid "Contract: %s left"
 msgstr "Контракт: осталось %s"
+
+msgid "Controls"
+msgstr "Управление"
 
 msgid "Cook"
 msgstr "Готовить"
@@ -1824,8 +1827,8 @@ msgstr "К реке"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
-msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
-msgstr "Тяните, чтобы переместить · R повернуть, Shift+R обратно · + − размер · X убрать · Delete продать"
+msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
+msgstr "Тяните, чтобы двигать · %s повернуть, Shift+%s обратно · %s %s размер · %s убрать · %s продать"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Тяните, чтобы двигать · правой кнопкой — поворот и наклон · колесо — масштаб"
@@ -2454,6 +2457,9 @@ msgstr "Футон"
 msgid "Fuyu no ichi: the winter market"
 msgstr "Фую но ити: зимняя ярмарка"
 
+msgid "Game"
+msgstr "Игра"
+
 msgid "Garden gate"
 msgstr "Садовая калитка"
 
@@ -2519,6 +2525,9 @@ msgstr "Доска для го"
 
 msgid "Go to the farm"
 msgstr "На ферму"
+
+msgid "Go to the forest"
+msgstr "В лес"
 
 msgid "Go to the market"
 msgstr "На рынок"
@@ -2859,8 +2868,8 @@ msgstr "Цапля"
 msgid "Hibi"
 msgstr "Хиби"
 
-msgid "Hide the interface (H)"
-msgstr "Скрыть интерфейс (H)"
+msgid "Hide the interface"
+msgstr "Скрыть интерфейс"
 
 msgid "Hide the plots"
 msgstr "Скрыть участки"
@@ -3837,6 +3846,18 @@ msgstr "Двигайте куда угодно по своей земле и щ�
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "Ведите над другими вскопанными грядками и щёлкайте: каждая засеяна."
 
+msgid "Move the view back"
+msgstr "Сдвинуть вид назад"
+
+msgid "Move the view forward"
+msgstr "Сдвинуть вид вперёд"
+
+msgid "Move the view left"
+msgstr "Сдвинуть вид влево"
+
+msgid "Move the view right"
+msgstr "Сдвинуть вид вправо"
+
 msgid "Move to the front: sell it first"
 msgstr "Переставить вперёд: продавать первым"
 
@@ -4557,6 +4578,9 @@ msgstr "Аптека"
 msgid "Photo"
 msgstr "Фото"
 
+msgid "Photo mode"
+msgstr "Фоторежим"
+
 msgid "Photo saved: %s"
 msgstr "Фото сохранено: %s"
 
@@ -4734,6 +4758,9 @@ msgstr "Нажмите M (или кнопку «Карта» справа вни
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на рынок."
 
+msgid "Press a key…"
+msgstr "Нажмите клавишу…"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Отжимает соты в мёд и воск."
 
@@ -4763,6 +4790,9 @@ msgstr "Фиолетовая морковь"
 
 msgid "Put 5 goods in a stall"
 msgstr "Выложить 5 товаров в лавку"
+
+msgid "Put back"
+msgstr "Убрать"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Выложите товары на полку: покупатели встают в очередь и покупают по одному.\nПолоска над лавкой показывает ход продажи. Если очередь длинная, люди уходят: улучшите лавку или откройте ещё одну."
@@ -4946,6 +4976,9 @@ msgstr "Заменить"
 
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
+
+msgid "Reset to the default keys"
+msgstr "Сбросить клавиши"
 
 msgid "Resident"
 msgstr "Житель"
@@ -5361,8 +5394,8 @@ msgstr "Лавкам нужны покупатели, а покупателям 
 msgid "Shovel"
 msgstr "Лопата"
 
-msgid "Show the interface (H)"
-msgstr "Показать интерфейс (H)"
+msgid "Show the interface"
+msgstr "Показать интерфейс"
 
 msgid "Show the plots"
 msgstr "Показать участки"
@@ -5412,6 +5445,9 @@ msgstr "Есть очки навыков: Ваш город → Навыки"
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "Очки навыков: %d · одно за уровень города"
 
+msgid "Skill tree"
+msgstr "Древо навыков"
+
 msgid "Skills"
 msgstr "Навыки"
 
@@ -5420,6 +5456,9 @@ msgstr "Малый фонарь"
 
 msgid "Small tree"
 msgstr "Деревце"
+
+msgid "Smaller"
+msgstr "Мельче"
 
 msgid "Smoked ayu"
 msgstr "Копчёный аю"
@@ -5861,6 +5900,9 @@ msgstr "Нажмите «Магазин» в наборе инструменто
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "Нажмите «Магазин» в наборе инструментов: в лавке Тамы откройте «Загоны» и купите курятник."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Waters."
+msgstr "Нажмите «Магазин» в наборе инструментов: в лавке Тамы откройте «Воды»."
 
 msgid "Tap Staff in the Toolkit and hire a farm helper."
 msgstr "Нажмите «Работники» в наборе инструментов и наймите помощника."
@@ -6357,9 +6399,6 @@ msgstr "Принял заказ"
 msgid "Toolkit"
 msgstr "Инструменты"
 
-msgid "Toolkit (Tab)"
-msgstr "Инструменты (Tab)"
-
 msgid "Tools"
 msgstr "Инструменты"
 
@@ -6501,6 +6540,15 @@ msgstr "Повернуть"
 msgid "Turn (R)"
 msgstr "Повернуть (R)"
 
+msgid "Turn it"
+msgstr "Повернуть"
+
+msgid "Turn the view left"
+msgstr "Повернуть вид влево"
+
+msgid "Turn the view right"
+msgstr "Повернуть вид вправо"
+
 msgid "Twenty chapters read"
 msgstr "Прочитано двадцать глав"
 
@@ -6606,6 +6654,9 @@ msgstr "Усаги"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "Усаги спускается в ночи полнолуния купить риса для моти. Говорит, лунный рис слишком сухой."
 
+msgid "Use what is in front"
+msgstr "Использовать то, что впереди"
+
 msgid "Used to make"
 msgstr "Используется для"
 
@@ -6620,6 +6671,9 @@ msgstr "Овощной прилавок"
 
 msgid "Vegetable store"
 msgstr "Овощная лавка"
+
+msgid "View"
+msgstr "Вид"
 
 msgid "Visit your farm"
 msgstr "Зайти на ферму"
@@ -6642,8 +6696,20 @@ msgstr "Подождите, пока первый покупатель подо�
 msgid "Waking the farm…"
 msgstr "Будим ферму…"
 
-msgid "Walk (V)"
-msgstr "Гулять (V)"
+msgid "Walk"
+msgstr "Ходьба"
+
+msgid "Walk back"
+msgstr "Идти назад"
+
+msgid "Walk forward"
+msgstr "Идти вперёд"
+
+msgid "Walk left"
+msgstr "Идти влево"
+
+msgid "Walk right"
+msgstr "Идти вправо"
 
 msgid "Walked away from a line"
 msgstr "Ушли из очереди"
@@ -6651,8 +6717,11 @@ msgstr "Ушли из очереди"
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"
 
-msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Прогулка: WASD — идти · Shift — бежать · E — использовать · правая кнопка — поворот вида · колесо — приближение · V или Esc — выйти"
+msgid "Walking"
+msgstr "Ходьба"
+
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgstr "Прогулка: %s — идти · Shift — бежать · %s — использовать · правая кнопка — поворот вида · колесо — приближение · %s или Esc — выйти"
 
 msgid "Walls"
 msgstr "Стены"

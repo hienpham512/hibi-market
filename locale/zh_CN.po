@@ -894,6 +894,9 @@ msgstr "最畅销：暂无"
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "高大沉默、温柔的林中巨人。"
 
+msgid "Bigger"
+msgstr "放大"
+
 msgid "Bigger barn"
 msgstr "扩建牛棚"
 
@@ -1026,9 +1029,6 @@ msgstr "捕虫网"
 msgid "Build"
 msgstr "建造"
 
-msgid "Build (G)"
-msgstr "建造 (G)"
-
 msgid "Build 3 attractions in all"
 msgstr "共建造3处景点"
 
@@ -1070,6 +1070,9 @@ msgstr "建造你的第一家甜品店"
 
 msgid "Build your first tea house"
 msgstr "建造你的第一家茶屋"
+
+msgid "Building"
+msgstr "建造"
 
 msgid "Building the market"
 msgstr "建造集市"
@@ -1368,9 +1371,6 @@ msgstr "在建造模式下清除自己土地上的树或石头；树可退回一
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "点一块裸土，选“用锄头翻地”。"
 
-msgid "Click a fishing spot by the water: the Waters tab opens."
-msgstr "点水边的钓点：会打开“水域”页。"
-
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
 
@@ -1425,11 +1425,11 @@ msgstr "点击粘贴 · Esc 取消"
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "点击放在自己的土地上；灯笼夜里发光，会引来妖怪。"
 
+msgid "Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops"
+msgstr "点击放置 · %s 旋转，Shift+%s 反向 · %s %s 大小 · %s 收回 · %s 卖掉 · Esc 停止"
+
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
-
-msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
-msgstr "点击放置 · R 旋转，Shift+R 反转 · + − 大小 · X 收回 · Delete 出售 · Esc 停止"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "点击放在这里 · R 旋转 · × 或 Esc 停止摆放"
@@ -1511,6 +1511,9 @@ msgstr "继续"
 
 msgid "Contract: %s left"
 msgstr "合同：剩余 %s"
+
+msgid "Controls"
+msgstr "按键"
 
 msgid "Cook"
 msgstr "烹饪"
@@ -1824,8 +1827,8 @@ msgstr "来到河边"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
 
-msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
-msgstr "拖动移动 · R 旋转，Shift+R 反转 · + − 大小 · X 收回 · Delete 出售"
+msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
+msgstr "拖动移动 · %s 旋转，Shift+%s 反向 · %s %s 大小 · %s 收回 · %s 卖掉"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
@@ -2454,6 +2457,9 @@ msgstr "被褥"
 msgid "Fuyu no ichi: the winter market"
 msgstr "冬之市：冬季集市"
 
+msgid "Game"
+msgstr "游戏"
+
 msgid "Garden gate"
 msgstr "庭院门"
 
@@ -2519,6 +2525,9 @@ msgstr "围棋盘"
 
 msgid "Go to the farm"
 msgstr "前往农场"
+
+msgid "Go to the forest"
+msgstr "去森林"
 
 msgid "Go to the market"
 msgstr "前往市场"
@@ -2859,8 +2868,8 @@ msgstr "鹭"
 msgid "Hibi"
 msgstr "日日"
 
-msgid "Hide the interface (H)"
-msgstr "隐藏界面（H）"
+msgid "Hide the interface"
+msgstr "隐藏界面"
 
 msgid "Hide the plots"
 msgstr "隐藏地块"
@@ -3837,6 +3846,18 @@ msgstr "在自己的土地上随意移动并点击放下；点“完成”为放
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "移到其他翻好的地上点击：每块都种上。"
 
+msgid "Move the view back"
+msgstr "视角后移"
+
+msgid "Move the view forward"
+msgstr "视角前移"
+
+msgid "Move the view left"
+msgstr "视角左移"
+
+msgid "Move the view right"
+msgstr "视角右移"
+
 msgid "Move to the front: sell it first"
 msgstr "移到最前：先卖"
 
@@ -4557,6 +4578,9 @@ msgstr "药铺"
 msgid "Photo"
 msgstr "拍照"
 
+msgid "Photo mode"
+msgstr "拍照模式"
+
 msgid "Photo saved: %s"
 msgstr "照片已保存：%s"
 
@@ -4734,6 +4758,9 @@ msgstr "按M（或右下的“地图”按钮），前往农场。"
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "按M（或右下的“地图”按钮），前往集市。"
 
+msgid "Press a key…"
+msgstr "按一个键…"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "把蜂巢压成蜂蜜和蜂蜡。"
 
@@ -4763,6 +4790,9 @@ msgstr "紫胡萝卜"
 
 msgid "Put 5 goods in a stall"
 msgstr "在摊位摆上5件货品"
+
+msgid "Put back"
+msgstr "收回"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位上方的进度条显示当前的销售进度。队伍太长会有人离开：升级摊位或再开一家。"
@@ -4946,6 +4976,9 @@ msgstr "替换"
 
 msgid "Requests and orders"
 msgstr "请求与订单"
+
+msgid "Reset to the default keys"
+msgstr "恢复默认按键"
 
 msgid "Resident"
 msgstr "居民"
@@ -5361,8 +5394,8 @@ msgstr "店铺需要客人，客人需要住处。"
 msgid "Shovel"
 msgstr "铁锹"
 
-msgid "Show the interface (H)"
-msgstr "显示界面（H）"
+msgid "Show the interface"
+msgstr "显示界面"
 
 msgid "Show the plots"
 msgstr "显示地块"
@@ -5412,6 +5445,9 @@ msgstr "有可用的技能点：你的城镇 → 技能"
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "技能点：%d · 每升一级城镇得1点"
 
+msgid "Skill tree"
+msgstr "技能树"
+
 msgid "Skills"
 msgstr "技能"
 
@@ -5420,6 +5456,9 @@ msgstr "小石灯笼"
 
 msgid "Small tree"
 msgstr "小树"
+
+msgid "Smaller"
+msgstr "缩小"
 
 msgid "Smoked ayu"
 msgstr "烟熏香鱼"
@@ -5861,6 +5900,9 @@ msgstr "点工具箱里的“商店”：在玉的农具店打开“动物棚”
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "点工具箱里的“商店”：在玉的农具店打开“动物棚”，买下鸡舍。"
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Waters."
+msgstr "点工具箱里的“商店”：在玉的农具店打开“水域”。"
 
 msgid "Tap Staff in the Toolkit and hire a farm helper."
 msgstr "点工具箱里的“员工”，雇一个农场帮手。"
@@ -6357,9 +6399,6 @@ msgstr "接了订单"
 msgid "Toolkit"
 msgstr "工具包"
 
-msgid "Toolkit (Tab)"
-msgstr "工具包 (Tab)"
-
 msgid "Tools"
 msgstr "工具"
 
@@ -6501,6 +6540,15 @@ msgstr "旋转"
 msgid "Turn (R)"
 msgstr "旋转 (R)"
 
+msgid "Turn it"
+msgstr "旋转"
+
+msgid "Turn the view left"
+msgstr "视角左转"
+
+msgid "Turn the view right"
+msgstr "视角右转"
+
 msgid "Twenty chapters read"
 msgstr "读了二十章"
 
@@ -6606,6 +6654,9 @@ msgstr "兔"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "兔子在满月之夜下凡来买做年糕的米。她说月亮上的米太干了。"
 
+msgid "Use what is in front"
+msgstr "使用面前的东西"
+
 msgid "Used to make"
 msgstr "可用于制作"
 
@@ -6620,6 +6671,9 @@ msgstr "菜摊"
 
 msgid "Vegetable store"
 msgstr "蔬菜店"
+
+msgid "View"
+msgstr "视角"
 
 msgid "Visit your farm"
 msgstr "拜访你的农场"
@@ -6642,8 +6696,20 @@ msgstr "等第一位顾客走到柜台。"
 msgid "Waking the farm…"
 msgstr "正在唤醒农场…"
 
-msgid "Walk (V)"
-msgstr "行走 (V)"
+msgid "Walk"
+msgstr "行走"
+
+msgid "Walk back"
+msgstr "向后走"
+
+msgid "Walk forward"
+msgstr "向前走"
+
+msgid "Walk left"
+msgstr "向左走"
+
+msgid "Walk right"
+msgstr "向右走"
 
 msgid "Walked away from a line"
 msgstr "离开队伍的人"
@@ -6651,8 +6717,11 @@ msgstr "离开队伍的人"
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"
 
-msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "行走：WASD 走动 · Shift 奔跑 · E 使用 · 右键拖动转视角 · 滚轮缩放 · V 或 Esc 结束"
+msgid "Walking"
+msgstr "行走"
+
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgstr "行走：%s 走动 · Shift 奔跑 · %s 使用 · 右键拖动转视角 · 滚轮缩放 · %s 或 Esc 结束"
 
 msgid "Walls"
 msgstr "墙"

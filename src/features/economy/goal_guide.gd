@@ -129,7 +129,7 @@ static func steps(g: GoalData) -> Array:
 				["ayu", GameLanguage.t("Give them the Fishing job: they fish the waters you have opened.")]]
 		"waters":
 			return [to_farm,
-				["ayu", GameLanguage.t("Click a fishing spot by the water: the Waters tab opens.")],
+				["shop", GameLanguage.t("Tap Shop in the Toolkit: in Tama's farm store, open Waters.")],
 				["coin", GameLanguage.t("Open the river (then the lake and the sea) for coins, once your level allows.")]]
 		"fish":
 			return [to_farm,

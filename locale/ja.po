@@ -894,6 +894,9 @@ msgstr "一番の売れ筋：まだなし"
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "大きくて無口な、雑木林のやさしい大男。"
 
+msgid "Bigger"
+msgstr "大きく"
+
 msgid "Bigger barn"
 msgstr "牛舎を広げる"
 
@@ -1026,9 +1029,6 @@ msgstr "虫取り網"
 msgid "Build"
 msgstr "建てる"
 
-msgid "Build (G)"
-msgstr "建築 (G)"
-
 msgid "Build 3 attractions in all"
 msgstr "名所を合計3つ建てる"
 
@@ -1070,6 +1070,9 @@ msgstr "最初の和菓子屋を建てる"
 
 msgid "Build your first tea house"
 msgstr "最初の茶屋を建てる"
+
+msgid "Building"
+msgstr "建設"
 
 msgid "Building the market"
 msgstr "市場を建てる"
@@ -1368,9 +1371,6 @@ msgstr "建築モードで自分の土地の木や岩を片付ける。木なら
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "むき出しの畑をクリックし「鍬で耕す」を選びます。"
 
-msgid "Click a fishing spot by the water: the Waters tab opens."
-msgstr "水辺の釣り場をクリックすると「水辺」が開きます。"
-
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "開いた水辺の釣り場をクリックして釣るか、魚の罠を置きます。"
 
@@ -1425,11 +1425,11 @@ msgstr "クリックで貼り付け・Escでやめる"
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "自分の土地にクリックで置きます。提灯は夜に灯り、妖怪を呼びます。"
 
+msgid "Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops"
+msgstr "クリックで置く · %s 回す、Shift+%s 戻す · %s %s 大きさ · %s しまう · %s 売る · Escでやめる"
+
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
-
-msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
-msgstr "クリックで置く · R 回す、Shift+R 戻す · + − 大きさ · X しまう · Delete 売る · Esc やめる"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "クリックでここに置く · Rで回転 · ×かEscでやめる"
@@ -1511,6 +1511,9 @@ msgstr "つづきから"
 
 msgid "Contract: %s left"
 msgstr "契約：残り %s"
+
+msgid "Controls"
+msgstr "操作"
 
 msgid "Cook"
 msgstr "調理"
@@ -1824,8 +1827,8 @@ msgstr "川へ"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
 
-msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
-msgstr "ドラッグで動かす · R 回す、Shift+R 戻す · + − 大きさ · X しまう · Delete 売る"
+msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
+msgstr "ドラッグで動かす · %s 回す、Shift+%s 戻す · %s %s 大きさ · %s しまう · %s 売る"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイールでズーム"
@@ -2454,6 +2457,9 @@ msgstr "布団"
 msgid "Fuyu no ichi: the winter market"
 msgstr "冬の市"
 
+msgid "Game"
+msgstr "ゲーム"
+
 msgid "Garden gate"
 msgstr "庭の門"
 
@@ -2519,6 +2525,9 @@ msgstr "碁盤"
 
 msgid "Go to the farm"
 msgstr "畑へ行く"
+
+msgid "Go to the forest"
+msgstr "森へ行く"
 
 msgid "Go to the market"
 msgstr "市場へ行く"
@@ -2859,8 +2868,8 @@ msgstr "サギ"
 msgid "Hibi"
 msgstr "ひび"
 
-msgid "Hide the interface (H)"
-msgstr "画面の表示を隠す（H）"
+msgid "Hide the interface"
+msgstr "画面の表示を隠す"
 
 msgid "Hide the plots"
 msgstr "区画を隠す"
@@ -3837,6 +3846,18 @@ msgstr "自分の土地のどこにでも動かしてクリックで置きます
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "ほかの耕した畑の上でクリックすると、次々に植わります。"
 
+msgid "Move the view back"
+msgstr "視点を後ろへ"
+
+msgid "Move the view forward"
+msgstr "視点を前へ"
+
+msgid "Move the view left"
+msgstr "視点を左へ"
+
+msgid "Move the view right"
+msgstr "視点を右へ"
+
 msgid "Move to the front: sell it first"
 msgstr "一番前へ：先に売る"
 
@@ -4557,6 +4578,9 @@ msgstr "薬屋"
 msgid "Photo"
 msgstr "写真"
 
+msgid "Photo mode"
+msgstr "写真モード"
+
 msgid "Photo saved: %s"
 msgstr "写真を保存しました：%s"
 
@@ -4734,6 +4758,9 @@ msgstr "M（または右下の「地図」）を押して農場へ。"
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "M（または右下の「地図」）を押して市場へ。"
 
+msgid "Press a key…"
+msgstr "キーを押す…"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "ハチの巣を絞って蜜と蜜ろうにします。"
 
@@ -4763,6 +4790,9 @@ msgstr "紫にんじん"
 
 msgid "Put 5 goods in a stall"
 msgstr "屋台に品物を5つ並べる"
+
+msgid "Put back"
+msgstr "しまう"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "品物を棚に並べると、お客さんが並んで一人ずつ買っていきます。\n屋台の上のゲージが販売の進み具合です。列が長いと帰ってしまう人も。屋台を強化するか、もう一軒開きましょう。"
@@ -4946,6 +4976,9 @@ msgstr "交代"
 
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
+
+msgid "Reset to the default keys"
+msgstr "最初のキーに戻す"
 
 msgid "Resident"
 msgstr "住人"
@@ -5361,8 +5394,8 @@ msgstr "店にはお客が要る。お客には家が要る。"
 msgid "Shovel"
 msgstr "スコップ"
 
-msgid "Show the interface (H)"
-msgstr "画面の表示を戻す（H）"
+msgid "Show the interface"
+msgstr "画面の表示を出す"
 
 msgid "Show the plots"
 msgstr "区画を見せる"
@@ -5412,6 +5445,9 @@ msgstr "使えるスキルポイントがあります：あなたの町 → ス�
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "スキルポイント：%d · 町のレベルごとに1つ"
 
+msgid "Skill tree"
+msgstr "スキルの木"
+
 msgid "Skills"
 msgstr "スキル"
 
@@ -5420,6 +5456,9 @@ msgstr "小さな石灯籠"
 
 msgid "Small tree"
 msgstr "小さな木"
+
+msgid "Smaller"
+msgstr "小さく"
 
 msgid "Smoked ayu"
 msgstr "鮎の燻製"
@@ -5861,6 +5900,9 @@ msgstr "道具箱の「店」を押し、タマの農具店で「動物小屋」
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "道具箱の「店」を押し、タマの農具店で「動物小屋」を開いて鶏小屋を買います。"
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Waters."
+msgstr "道具箱の「店」を押し、タマの農具店で「水辺」を開きます。"
 
 msgid "Tap Staff in the Toolkit and hire a farm helper."
 msgstr "道具箱の「働き手」で農場の手伝いを雇います。"
@@ -6357,9 +6399,6 @@ msgstr "注文を受けた"
 msgid "Toolkit"
 msgstr "道具袋"
 
-msgid "Toolkit (Tab)"
-msgstr "道具袋 (Tab)"
-
 msgid "Tools"
 msgstr "道具"
 
@@ -6501,6 +6540,15 @@ msgstr "回す"
 msgid "Turn (R)"
 msgstr "回す (R)"
 
+msgid "Turn it"
+msgstr "回す"
+
+msgid "Turn the view left"
+msgstr "視点を左に回す"
+
+msgid "Turn the view right"
+msgstr "視点を右に回す"
+
 msgid "Twenty chapters read"
 msgstr "二十章を読んだ"
 
@@ -6606,6 +6654,9 @@ msgstr "兎"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "兎は満月の夜に、お餅用のお米を買いに降りてきます。月のお米はパサパサなんだそうです。"
 
+msgid "Use what is in front"
+msgstr "目の前の物を使う"
+
 msgid "Used to make"
 msgstr "使い道"
 
@@ -6620,6 +6671,9 @@ msgstr "八百屋の屋台"
 
 msgid "Vegetable store"
 msgstr "八百屋"
+
+msgid "View"
+msgstr "視点"
 
 msgid "Visit your farm"
 msgstr "畑に来る"
@@ -6642,8 +6696,20 @@ msgstr "先頭のお客さんがカウンターに着くまで待ちましょう
 msgid "Waking the farm…"
 msgstr "畑を起こしています…"
 
-msgid "Walk (V)"
-msgstr "歩く (V)"
+msgid "Walk"
+msgstr "歩く"
+
+msgid "Walk back"
+msgstr "後ろへ歩く"
+
+msgid "Walk forward"
+msgstr "前へ歩く"
+
+msgid "Walk left"
+msgstr "左へ歩く"
+
+msgid "Walk right"
+msgstr "右へ歩く"
 
 msgid "Walked away from a line"
 msgstr "列から帰った人"
@@ -6651,8 +6717,11 @@ msgstr "列から帰った人"
 msgid "Walked away from a line: %d"
 msgstr "行列から帰った人：%d"
 
-msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "歩く：WASDで歩く · Shiftで走る · Eで使う · 右ドラッグで向きを変える · ホイールで近く・遠く · VかEscで終わる"
+msgid "Walking"
+msgstr "歩き"
+
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgstr "歩く：%sで歩く · Shiftで走る · %sで使う · 右ドラッグで向きを変える · ホイールで近く・遠く · %sかEscで終わる"
 
 msgid "Walls"
 msgstr "壁"

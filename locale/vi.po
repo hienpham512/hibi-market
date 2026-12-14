@@ -894,6 +894,9 @@ msgstr "Bán chạy nhất: chưa có"
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "To lớn, ít nói, người khổng lồ hiền của rừng."
 
+msgid "Bigger"
+msgstr "To hơn"
+
 msgid "Bigger barn"
 msgstr "Mở rộng chuồng bò"
 
@@ -1026,9 +1029,6 @@ msgstr "Vợt bắt côn trùng"
 msgid "Build"
 msgstr "Xây"
 
-msgid "Build (G)"
-msgstr "Xây dựng (G)"
-
 msgid "Build 3 attractions in all"
 msgstr "Xây tổng cộng 3 điểm tham quan"
 
@@ -1070,6 +1070,9 @@ msgstr "Xây cửa hàng bánh kẹo đầu tiên"
 
 msgid "Build your first tea house"
 msgstr "Xây quán trà đầu tiên"
+
+msgid "Building"
+msgstr "Xây dựng"
 
 msgid "Building the market"
 msgstr "Xây dựng khu chợ"
@@ -1368,9 +1371,6 @@ msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây d
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Nhấn vào ô đất trống và chọn Xới bằng cuốc."
 
-msgid "Click a fishing spot by the water: the Waters tab opens."
-msgstr "Nhấn chỗ câu bên nước: thẻ Vùng nước sẽ mở."
-
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Nhấn chỗ câu ở vùng nước đã mở và câu, hoặc đặt bẫy cá."
 
@@ -1425,11 +1425,11 @@ msgstr "Bấm để dán · Esc hủy"
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Nhấn để đặt trên đất của bạn; đèn lồng sáng về đêm và gọi yêu quái tới."
 
+msgid "Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops"
+msgstr "Nhấn để đặt · %s xoay, Shift+%s xoay lại · %s %s cỡ · %s cất · %s bán · Esc dừng"
+
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
-
-msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
-msgstr "Bấm để đặt · R xoay, Shift+R xoay ngược · + − kích thước · X cất đi · Delete bán · Esc dừng"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Bấm để đặt ở đây · R để xoay · × hoặc Esc để dừng đặt"
@@ -1511,6 +1511,9 @@ msgstr "Tiếp tục"
 
 msgid "Contract: %s left"
 msgstr "Hợp đồng: còn %s"
+
+msgid "Controls"
+msgstr "Điều khiển"
 
 msgid "Cook"
 msgstr "Nấu"
@@ -1824,8 +1827,8 @@ msgstr "Xuống bờ sông"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
 
-msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
-msgstr "Kéo để di chuyển · R xoay, Shift+R xoay ngược · + − kích thước · X cất đi · Delete bán"
+msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
+msgstr "Kéo để di chuyển · %s xoay, Shift+%s xoay lại · %s %s cỡ · %s cất · %s bán"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng · lăn chuột để phóng to"
@@ -2454,6 +2457,9 @@ msgstr "Nệm futon"
 msgid "Fuyu no ichi: the winter market"
 msgstr "Fuyu no ichi: chợ mùa đông"
 
+msgid "Game"
+msgstr "Trò chơi"
+
 msgid "Garden gate"
 msgstr "Cổng vườn"
 
@@ -2519,6 +2525,9 @@ msgstr "Bàn cờ vây"
 
 msgid "Go to the farm"
 msgstr "Đến nông trại"
+
+msgid "Go to the forest"
+msgstr "Đến rừng"
 
 msgid "Go to the market"
 msgstr "Đến chợ"
@@ -2859,8 +2868,8 @@ msgstr "Diệc"
 msgid "Hibi"
 msgstr "Hibi"
 
-msgid "Hide the interface (H)"
-msgstr "Ẩn giao diện (H)"
+msgid "Hide the interface"
+msgstr "Ẩn giao diện"
 
 msgid "Hide the plots"
 msgstr "Ẩn các lô đất"
@@ -3837,6 +3846,18 @@ msgstr "Di chuyển đến bất kỳ đâu trên đất của bạn và nhấn 
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "Di chuột qua các ô đã xới khác và nhấn: mỗi ô được gieo."
 
+msgid "Move the view back"
+msgstr "Lùi góc nhìn"
+
+msgid "Move the view forward"
+msgstr "Tiến góc nhìn"
+
+msgid "Move the view left"
+msgstr "Dời góc nhìn sang trái"
+
+msgid "Move the view right"
+msgstr "Dời góc nhìn sang phải"
+
 msgid "Move to the front: sell it first"
 msgstr "Đưa lên đầu: bán trước"
 
@@ -4557,6 +4578,9 @@ msgstr "Tiệm thuốc"
 msgid "Photo"
 msgstr "Ảnh"
 
+msgid "Photo mode"
+msgstr "Chế độ chụp ảnh"
+
 msgid "Photo saved: %s"
 msgstr "Đã lưu ảnh: %s"
 
@@ -4734,6 +4758,9 @@ msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và đến trang
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và đến chợ."
 
+msgid "Press a key…"
+msgstr "Nhấn một phím…"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Ép tổ ong thành mật và sáp."
 
@@ -4763,6 +4790,9 @@ msgstr "Cà rốt tím"
 
 msgid "Put 5 goods in a stall"
 msgstr "Bày 5 món hàng lên sạp"
+
+msgid "Put back"
+msgstr "Cất"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng người.\nThanh phía trên quầy cho thấy tiến độ bán. Hàng dài thì có người bỏ đi: hãy nâng cấp quầy hoặc mở thêm quầy."
@@ -4946,6 +4976,9 @@ msgstr "Thay"
 
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
+
+msgid "Reset to the default keys"
+msgstr "Đặt lại phím mặc định"
 
 msgid "Resident"
 msgstr "Cư dân"
@@ -5361,8 +5394,8 @@ msgstr "Cửa hàng cần khách, còn khách cần nhà ở."
 msgid "Shovel"
 msgstr "Xẻng"
 
-msgid "Show the interface (H)"
-msgstr "Hiện giao diện (H)"
+msgid "Show the interface"
+msgstr "Hiện giao diện"
 
 msgid "Show the plots"
 msgstr "Hiện các lô đất"
@@ -5412,6 +5445,9 @@ msgstr "Có điểm kỹ năng để dùng: Thị trấn của bạn → Kỹ n�
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "Điểm kỹ năng: %d · mỗi cấp thị trấn được 1"
 
+msgid "Skill tree"
+msgstr "Cây kỹ năng"
+
 msgid "Skills"
 msgstr "Kỹ năng"
 
@@ -5420,6 +5456,9 @@ msgstr "Đèn đá nhỏ"
 
 msgid "Small tree"
 msgstr "Cây nhỏ"
+
+msgid "Smaller"
+msgstr "Nhỏ hơn"
 
 msgid "Smoked ayu"
 msgstr "Cá ayu hun khói"
@@ -5861,6 +5900,9 @@ msgstr "Nhấn Cửa hàng trong Hộp đồ: ở cửa hàng của Tama, mở C
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "Nhấn Cửa hàng trong Hộp đồ: ở cửa hàng của Tama, mở Chuồng và mua chuồng gà."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Waters."
+msgstr "Nhấn Cửa hàng trong Hộp đồ: ở cửa hàng của Tama, mở Vùng nước."
 
 msgid "Tap Staff in the Toolkit and hire a farm helper."
 msgstr "Nhấn Nhân viên trong Hộp đồ và thuê một người giúp."
@@ -6357,9 +6399,6 @@ msgstr "Đã nhận đơn"
 msgid "Toolkit"
 msgstr "Túi đồ"
 
-msgid "Toolkit (Tab)"
-msgstr "Túi đồ (Tab)"
-
 msgid "Tools"
 msgstr "Dụng cụ"
 
@@ -6501,6 +6540,15 @@ msgstr "Xoay"
 msgid "Turn (R)"
 msgstr "Xoay (R)"
 
+msgid "Turn it"
+msgstr "Xoay"
+
+msgid "Turn the view left"
+msgstr "Xoay góc nhìn sang trái"
+
+msgid "Turn the view right"
+msgstr "Xoay góc nhìn sang phải"
+
 msgid "Twenty chapters read"
 msgstr "Đã đọc hai mươi chương"
 
@@ -6606,6 +6654,9 @@ msgstr "Usagi"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "Thỏ ngọc xuống trần vào những đêm trăng tròn để mua gạo làm mochi. Cô bảo gạo trên cung trăng khô quá."
 
+msgid "Use what is in front"
+msgstr "Dùng thứ ở phía trước"
+
 msgid "Used to make"
 msgstr "Dùng để làm"
 
@@ -6620,6 +6671,9 @@ msgstr "Sạp rau"
 
 msgid "Vegetable store"
 msgstr "Tiệm rau"
+
+msgid "View"
+msgstr "Góc nhìn"
 
 msgid "Visit your farm"
 msgstr "Ghé nông trại"
@@ -6642,8 +6696,20 @@ msgstr "Chờ khách đầu tiên tới quầy."
 msgid "Waking the farm…"
 msgstr "Đang đánh thức nông trại…"
 
-msgid "Walk (V)"
-msgstr "Đi bộ (V)"
+msgid "Walk"
+msgstr "Đi bộ"
+
+msgid "Walk back"
+msgstr "Đi lùi"
+
+msgid "Walk forward"
+msgstr "Đi tới"
+
+msgid "Walk left"
+msgstr "Đi sang trái"
+
+msgid "Walk right"
+msgstr "Đi sang phải"
 
 msgid "Walked away from a line"
 msgstr "Bỏ hàng đi về"
@@ -6651,8 +6717,11 @@ msgstr "Bỏ hàng đi về"
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"
 
-msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "Đi bộ: WASD để đi · Shift để chạy · E để dùng · chuột phải xoay góc nhìn · con lăn phóng to · V hoặc Esc để dừng"
+msgid "Walking"
+msgstr "Đi bộ"
+
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgstr "Đi bộ: %s để đi · Shift để chạy · %s để dùng · chuột phải xoay góc nhìn · con lăn phóng to · %s hoặc Esc để dừng"
 
 msgid "Walls"
 msgstr "Tường"

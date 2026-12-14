@@ -7357,3 +7357,23 @@ The owner (Build a bridge 1/1 at once): "they must build it themselves; don't co
 bridges are set down by the town (market_world's seeding), not marked fixed, so D610's filter missed them. The two
 tasks now count the player's own placements of bridge and restaurant pieces (lifetime "place_<id>", recorded only when
 the rules accept a placement). Also: the Map and the Toolkit buttons sit closer (the owner: "put them closer").
+
+## D615 — Controls: every shortcut can be set in Settings, and buttons show their key (14 Dec 2026)
+The owner: "add control options in Settings so the player can set the shortcuts; add every key shortcut to its
+button". Controls (src/core/controls/controls.gd) names every shortcut as an InputMap action with its default keys
+(the view: WASD/arrows, Q/E; the game: Map M, Toolkit Tab, Build G, Walk V, Skill tree K, Photo P, Hide H, F1–F3 to the
+farm, market, forest; building: R turn, + / − size, X put back, Delete sell, Ctrl Z / Y undo, redo; walking: WASD and
+E to use); the player's key is kept in the device settings ("controls") and put first in the InputMap at the start
+and on each change. Places, the HUD, both build modes, walk mode, the photo key and the world map now ask the action,
+never a key. Settings has a Controls section by group: each action's key on a button (click, press the new key; Esc
+keeps the old one) and "Reset to the default keys". Buttons and hints say the key now set: Map (M), Build (G), Walk (V),
+Toolkit (Tab), Photo (P), Hide / Show the interface (H), the walking hint and the build modes' key hints. Esc stays Esc.
+
+## D617 — The waters in Tama's farm store (14 Dec 2026)
+The owner ("Open the river: not working"): the waters were opened only from the Waters tab a closed water's fishing
+spot brought up. Tama's farm store has a Waters tab now (the river, then the lake and the sea, each at its level and
+price); the chapter's guide points there.
+
+## D618 — The book's contents and long chapters scroll (14 Dec 2026)
+The owner (the chapters' contents cut off at chapter 8): "it should scroll". A page's list of chapters and a chapter's
+words scroll inside the page; its title, ornament and folio stay.

@@ -474,11 +474,11 @@ func _update_hint() -> void:
 	elif held.is_empty() and tree_mode:
 		hud.hint(tr("Planting trees: Place... a sapling, or click a tree to move it · Save or Done keeps it all"))
 	elif held.is_empty() and not chosen.is_empty():  # (D572: the keys for the chosen thing)
-		hud.hint(tr("Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"))
+		hud.hint(tr("Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615: the player's keys)
 	elif held.is_empty():
 		hud.hint(tr("Click something to move it, or Place... · Done keeps it all, Discard undoes it"))
 	else:
-		hud.hint(tr("Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"))
+		hud.hint(tr("Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615)
 
 
 # --- placing --------------------------------------------------------------------------------------------------------
@@ -1238,35 +1238,36 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
+	# (D615: the player's own keys, Controls)
+	if Controls.pressed(event, &"hibi_build"):
+		if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
+			toggle()
+	elif Controls.pressed(event, &"hibi_turn"):
+		if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":
+			_on_action("move")  # (D572: R on a chosen thing picks it up to turn it)
+		if active and not held.is_empty():
+			# (D252: decorations and trees turn 15° a press, buildings a quarter; D572: Shift+R turns back)
+			var step: float = 90.0 if held.type == "building" else 15.0
+			held.yaw = fposmod(float(held.yaw) + (-step if key.shift_pressed else step), 360.0)
+	elif Controls.pressed(event, &"hibi_bigger"):  # (D572: + and − step through the sizes)
+		if active:
+			_resize(1)
+	elif Controls.pressed(event, &"hibi_smaller"):
+		if active:
+			_resize(-1)
+	elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_undo"):
+		if active:
+			session.redo() if key.shift_pressed else session.undo()
+	elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_redo"):
+		if active:
+			session.redo()
+	elif Controls.pressed(event, &"hibi_put_back"):  # (D572: X puts it back, Delete sells it)
+		if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
+			_on_action("store")
+	elif Controls.pressed(event, &"hibi_sell"):
+		if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
+			_on_action("sell")
 	match key.keycode:
-		KEY_G:
-			if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
-				toggle()
-		KEY_R:
-			if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":
-				_on_action("move")  # (D572: R on a chosen thing picks it up to turn it)
-			if active and not held.is_empty():
-				# (D252: decorations and trees turn 15° a press, buildings a quarter; D572: Shift+R turns back)
-				var step: float = 90.0 if held.type == "building" else 15.0
-				held.yaw = fposmod(float(held.yaw) + (-step if key.shift_pressed else step), 360.0)
-		KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:  # (D572: + and − step through the sizes)
-			if active:
-				_resize(1)
-		KEY_MINUS, KEY_KP_SUBTRACT:
-			if active:
-				_resize(-1)
-		KEY_Z:
-			if active and (key.ctrl_pressed or key.meta_pressed):
-				session.redo() if key.shift_pressed else session.undo()
-		KEY_Y:
-			if active and (key.ctrl_pressed or key.meta_pressed):
-				session.redo()
-		KEY_X:  # (D572: X puts it back, Delete sells it)
-			if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
-				_on_action("store")
-		KEY_DELETE, KEY_BACKSPACE:
-			if active and (not chosen.is_empty() or String(held.get("type", "")) == "piece"):
-				_on_action("sell")
 		KEY_ESCAPE:
 			if active and not held.is_empty():
 				_cancel_hand()

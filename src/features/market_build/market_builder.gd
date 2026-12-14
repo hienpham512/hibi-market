@@ -946,9 +946,9 @@ func _update_keys_hint() -> void:
 	if not active:
 		return
 	if moving != "" or selected != null:
-		hud.hint(tr("Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"))
+		hud.hint(tr("Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615)
 	elif not chosen.is_empty():
-		hud.hint(tr("Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"))
+		hud.hint(tr("Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell") % [Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_turn"), Controls.key_text(&"hibi_bigger"), Controls.key_text(&"hibi_smaller"), Controls.key_text(&"hibi_put_back"), Controls.key_text(&"hibi_sell")])  # (D615: the player's keys)
 	else:
 		hud.hint("")
 
@@ -1088,7 +1088,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
-		if key.keycode == KEY_G:
+		if Controls.pressed(event, &"hibi_build"):  # (D615: the player's keys)
 			if active:
 				ask_done()
 			else:
@@ -1104,38 +1104,35 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if catalogue_open():
 			return
-		match key.keycode:
-			KEY_TAB:
-				open_catalogue()
-			KEY_R:  # (D572: R turns, Shift+R turns back; a chosen thing is picked up to turn)
-				if selected == null and moving == "" and not chosen.is_empty():
-					_start_move(chosen)
-				_turn(key.shift_pressed)
-			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:  # (D572: + and − step through the sizes)
-				_resize(1)
-			KEY_MINUS, KEY_KP_SUBTRACT:
-				_resize(-1)
-			KEY_N:
-				_toggle_night()
-			KEY_X:  # (D572: X puts it back, Delete sells it)
-				if not chosen.is_empty() or moving != "":
-					_on_action("store")
-			KEY_DELETE, KEY_BACKSPACE:
-				if not chosen.is_empty() or moving != "":
-					_on_action("sell")
-			KEY_ESCAPE:
-				if selected != null or moving != "":
-					_cancel()
-				elif not chosen.is_empty():
-					_choose("")
-				else:
-					ask_discard()
-			KEY_Z:
-				if key.ctrl_pressed or key.meta_pressed:
-					session.redo() if key.shift_pressed else session.undo()
-			KEY_Y:
-				if key.ctrl_pressed or key.meta_pressed:
-					session.redo()
+		if key.keycode == KEY_ESCAPE:
+			if selected != null or moving != "":
+				_cancel()
+			elif not chosen.is_empty():
+				_choose("")
+			else:
+				ask_discard()
+		elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_undo"):
+			session.redo() if key.shift_pressed else session.undo()
+		elif (key.ctrl_pressed or key.meta_pressed) and Controls.pressed(event, &"hibi_redo"):
+			session.redo()
+		elif Controls.pressed(event, &"hibi_toolkit"):
+			open_catalogue()
+		elif Controls.pressed(event, &"hibi_turn"):  # (D572: R turns, Shift+R turns back; a chosen thing is picked up to turn)
+			if selected == null and moving == "" and not chosen.is_empty():
+				_start_move(chosen)
+			_turn(key.shift_pressed)
+		elif Controls.pressed(event, &"hibi_bigger"):  # (D572: + and − step through the sizes)
+			_resize(1)
+		elif Controls.pressed(event, &"hibi_smaller"):
+			_resize(-1)
+		elif key.keycode == KEY_N:
+			_toggle_night()
+		elif Controls.pressed(event, &"hibi_put_back"):  # (D572: X puts it back, Delete sells it)
+			if not chosen.is_empty() or moving != "":
+				_on_action("store")
+		elif Controls.pressed(event, &"hibi_sell"):
+			if not chosen.is_empty() or moving != "":
+				_on_action("sell")
 		get_viewport().set_input_as_handled()
 		return
 	if not active:

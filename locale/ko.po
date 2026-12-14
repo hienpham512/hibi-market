@@ -894,6 +894,9 @@ msgstr "가장 잘 팔린 것: 아직 없음"
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "크고 말없는, 숲의 다정한 거인."
 
+msgid "Bigger"
+msgstr "크게"
+
 msgid "Bigger barn"
 msgstr "외양간 넓히기"
 
@@ -1026,9 +1029,6 @@ msgstr "잠자리채"
 msgid "Build"
 msgstr "건설"
 
-msgid "Build (G)"
-msgstr "건설 (G)"
-
 msgid "Build 3 attractions in all"
 msgstr "명소를 모두 3곳 짓기"
 
@@ -1070,6 +1070,9 @@ msgstr "첫 과자 가게 짓기"
 
 msgid "Build your first tea house"
 msgstr "첫 찻집 짓기"
+
+msgid "Building"
+msgstr "건설"
 
 msgid "Building the market"
 msgstr "시장 짓기"
@@ -1368,9 +1371,6 @@ msgstr "건설 모드에서 내 땅의 나무나 바위를 치워요. 나무는 
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "맨땅 밭을 클릭하고 ‘괭이로 갈기’를 고르세요."
 
-msgid "Click a fishing spot by the water: the Waters tab opens."
-msgstr "물가의 낚시터를 클릭하면 물가 탭이 열려요."
-
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "열린 물가의 낚시터를 클릭해 낚거나 통발을 놓으세요."
 
@@ -1425,11 +1425,11 @@ msgstr "클릭해서 붙여넣기 · Esc 취소"
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "내 땅에 클릭해서 놓으세요. 등롱은 밤에 빛나고 요괴를 불러요."
 
+msgid "Click to place · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell · Esc stops"
+msgstr "클릭해서 놓기 · %s 돌리기, Shift+%s 반대로 · %s %s 크기 · %s 넣기 · %s 팔기 · Esc 그만"
+
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
-
-msgid "Click to place · R turn, Shift+R turn back · + − size · X put back · Delete sell · Esc stops"
-msgstr "클릭해서 놓기 · R 돌리기, Shift+R 되돌리기 · + − 크기 · X 넣어두기 · Delete 팔기 · Esc 그만"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "클릭해서 여기에 두기 · R 회전 · × 또는 Esc로 그만두기"
@@ -1511,6 +1511,9 @@ msgstr "이어하기"
 
 msgid "Contract: %s left"
 msgstr "계약: %s 남음"
+
+msgid "Controls"
+msgstr "조작"
 
 msgid "Cook"
 msgstr "요리"
@@ -1824,8 +1827,8 @@ msgstr "강으로"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
 
-msgid "Drag to move · R turn, Shift+R turn back · + − size · X put back · Delete sell"
-msgstr "드래그해서 옮기기 · R 돌리기, Shift+R 되돌리기 · + − 크기 · X 넣어두기 · Delete 팔기"
+msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
+msgstr "끌어서 옮기기 · %s 돌리기, Shift+%s 반대로 · %s %s 크기 · %s 넣기 · %s 팔기"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · 휠로 확대"
@@ -2454,6 +2457,9 @@ msgstr "이불"
 msgid "Fuyu no ichi: the winter market"
 msgstr "후유노이치: 겨울 장터"
 
+msgid "Game"
+msgstr "게임"
+
 msgid "Garden gate"
 msgstr "정원 문"
 
@@ -2519,6 +2525,9 @@ msgstr "바둑판"
 
 msgid "Go to the farm"
 msgstr "밭으로 가기"
+
+msgid "Go to the forest"
+msgstr "숲으로 가기"
 
 msgid "Go to the market"
 msgstr "시장으로 가기"
@@ -2859,8 +2868,8 @@ msgstr "왜가리"
 msgid "Hibi"
 msgstr "히비"
 
-msgid "Hide the interface (H)"
-msgstr "인터페이스 숨기기 (H)"
+msgid "Hide the interface"
+msgstr "화면 표시 숨기기"
 
 msgid "Hide the plots"
 msgstr "구획 숨기기"
@@ -3837,6 +3846,18 @@ msgstr "내 땅 어디로든 옮겨서 클릭해 놓으세요. 완료를 누르�
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "다른 갈아 둔 밭 위에서 클릭하면 하나씩 심어져요."
 
+msgid "Move the view back"
+msgstr "시점 뒤로"
+
+msgid "Move the view forward"
+msgstr "시점 앞으로"
+
+msgid "Move the view left"
+msgstr "시점 왼쪽으로"
+
+msgid "Move the view right"
+msgstr "시점 오른쪽으로"
+
 msgid "Move to the front: sell it first"
 msgstr "맨 앞으로: 먼저 팔기"
 
@@ -4557,6 +4578,9 @@ msgstr "약방"
 msgid "Photo"
 msgstr "사진"
 
+msgid "Photo mode"
+msgstr "사진 모드"
+
 msgid "Photo saved: %s"
 msgstr "사진 저장: %s"
 
@@ -4734,6 +4758,9 @@ msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 농장으로 가세�
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 시장으로 가세요."
 
+msgid "Press a key…"
+msgstr "키를 누르세요…"
+
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "벌집을 짜서 꿀과 밀랍을 만들어요."
 
@@ -4763,6 +4790,9 @@ msgstr "보라 당근"
 
 msgid "Put 5 goods in a stall"
 msgstr "노점에 상품 5개 진열하기"
+
+msgid "Put back"
+msgstr "넣기"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "상품을 선반에 올리면 손님들이 줄을 서서 한 명씩 사요.\n노점 위 막대가 판매 진행 상황이에요. 줄이 길면 떠나는 사람이 생겨요. 노점을 업그레이드하거나 하나 더 여세요."
@@ -4946,6 +4976,9 @@ msgstr "교대"
 
 msgid "Requests and orders"
 msgstr "부탁과 주문"
+
+msgid "Reset to the default keys"
+msgstr "기본 키로 되돌리기"
 
 msgid "Resident"
 msgstr "주민"
@@ -5361,8 +5394,8 @@ msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
 msgid "Shovel"
 msgstr "삽"
 
-msgid "Show the interface (H)"
-msgstr "인터페이스 보이기 (H)"
+msgid "Show the interface"
+msgstr "화면 표시 보이기"
 
 msgid "Show the plots"
 msgstr "구획 보기"
@@ -5412,6 +5445,9 @@ msgstr "쓸 수 있는 스킬 포인트가 있어요: 우리 마을 → 스킬"
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "스킬 포인트: %d · 마을 레벨마다 1개"
 
+msgid "Skill tree"
+msgstr "스킬 트리"
+
 msgid "Skills"
 msgstr "스킬"
 
@@ -5420,6 +5456,9 @@ msgstr "작은 석등"
 
 msgid "Small tree"
 msgstr "작은 나무"
+
+msgid "Smaller"
+msgstr "작게"
 
 msgid "Smoked ayu"
 msgstr "은어 훈제"
@@ -5861,6 +5900,9 @@ msgstr "도구함의 상점을 누르고, 타마의 농장 상점에서 동물 �
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy the chicken coop."
 msgstr "도구함의 상점을 누르고, 타마의 농장 상점에서 동물 우리를 열어 닭장을 사세요."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Waters."
+msgstr "도구함의 상점을 누르고, 타마의 농장 상점에서 물가를 여세요."
 
 msgid "Tap Staff in the Toolkit and hire a farm helper."
 msgstr "도구함의 직원에서 농장 도우미를 고용하세요."
@@ -6357,9 +6399,6 @@ msgstr "주문을 받았다"
 msgid "Toolkit"
 msgstr "도구 보따리"
 
-msgid "Toolkit (Tab)"
-msgstr "도구 보따리 (Tab)"
-
 msgid "Tools"
 msgstr "도구"
 
@@ -6501,6 +6540,15 @@ msgstr "회전"
 msgid "Turn (R)"
 msgstr "회전 (R)"
 
+msgid "Turn it"
+msgstr "돌리기"
+
+msgid "Turn the view left"
+msgstr "시점 왼쪽으로 돌리기"
+
+msgid "Turn the view right"
+msgstr "시점 오른쪽으로 돌리기"
+
 msgid "Twenty chapters read"
 msgstr "스무 장 읽기"
 
@@ -6606,6 +6654,9 @@ msgstr "우사기"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "우사기는 보름달 밤마다 떡을 만들 쌀을 사러 내려와요. 달의 쌀은 너무 퍼석하대요."
 
+msgid "Use what is in front"
+msgstr "앞에 있는 것 사용"
+
 msgid "Used to make"
 msgstr "재료로 쓰이는 곳"
 
@@ -6620,6 +6671,9 @@ msgstr "채소 노점"
 
 msgid "Vegetable store"
 msgstr "채소 가게"
+
+msgid "View"
+msgstr "시점"
 
 msgid "Visit your farm"
 msgstr "농장 방문하기"
@@ -6642,8 +6696,20 @@ msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 msgid "Waking the farm…"
 msgstr "농장을 깨우는 중…"
 
-msgid "Walk (V)"
-msgstr "걷기 (V)"
+msgid "Walk"
+msgstr "걷기"
+
+msgid "Walk back"
+msgstr "뒤로 걷기"
+
+msgid "Walk forward"
+msgstr "앞으로 걷기"
+
+msgid "Walk left"
+msgstr "왼쪽으로 걷기"
+
+msgid "Walk right"
+msgstr "오른쪽으로 걷기"
 
 msgid "Walked away from a line"
 msgstr "줄에서 떠난 손님"
@@ -6651,8 +6717,11 @@ msgstr "줄에서 떠난 손님"
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"
 
-msgid "Walking: WASD to walk · Shift to run · E to use · right mouse turns the view · wheel zooms · V or Esc to stop"
-msgstr "걷기: WASD 걷기 · Shift 달리기 · E 사용 · 오른쪽 마우스로 시점 돌리기 · 휠로 확대 · V 또는 Esc로 끝내기"
+msgid "Walking"
+msgstr "걷기"
+
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgstr "걷기: %s 걷기 · Shift 달리기 · %s 사용 · 오른쪽 마우스로 시점 돌리기 · 휠로 확대 · %s 또는 Esc로 끝내기"
 
 msgid "Walls"
 msgstr "벽"
