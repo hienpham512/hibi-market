@@ -3009,6 +3009,9 @@ msgstr "碁盤"
 msgid "Go fishing?"
 msgstr "釣りをしますか？"
 
+msgid "Go there"
+msgstr "そこへ行く"
+
 msgid "Go to the farm"
 msgstr "畑へ行く"
 

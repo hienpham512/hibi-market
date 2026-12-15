@@ -3009,6 +3009,9 @@ msgstr "Goban"
 msgid "Go fishing?"
 msgstr "Andare a pescare?"
 
+msgid "Go there"
+msgstr "Vai lì"
+
 msgid "Go to the farm"
 msgstr "Vai alla fattoria"
 

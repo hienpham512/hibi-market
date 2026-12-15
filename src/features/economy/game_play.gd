@@ -15944,7 +15944,9 @@ func open_info(id: String, check_only: bool = false) -> bool:
 			lines.append(["star", tr(farm_item.description), ""])
 			lines.append(["clock", tr("Uses before it wears out"), str(farm_item.uses)])
 			lines.append(["storehouse", tr("Uses you have left"), str(MarketRules.tool_uses(game, String(farm_item.id)))])
-			lines.append(["shop", tr("Sold at"), tr("Tama's farm store")])
+			var fi_name: String = tr(farm_item.display_name)
+			var fi_tab: int = 2 if String(farm_item.id).begins_with("tool_") else 3
+			lines.append(["shop", tr("Sold at"), tr("Tama's farm store"), func() -> void: _go_store(fi_tab, fi_name)])  # (D786)
 		else:
 			lines.append(["star", tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.") if farm_item.effect == FarmItemData.Effect.TRAP
 				else tr("Takes away half of a growing crop's time left."), ""])
@@ -16100,26 +16102,33 @@ func _item_story(item: ItemData) -> Array:
 	var id := String(item.id)
 	match item.kind:
 		ItemData.Kind.CROP:
-			out.append(["shop", tr("Seeds at Tama's farm store (Shop at the farm)"), ""])
+			out.append(["shop", tr("Seeds at Tama's farm store (Shop at the farm)"), "", func() -> void: _go_store(0, tr(item.display_name))])
 			out.append(["rice" if item.paddy else "seed_bag", tr("Sown in a rice paddy") if item.paddy else tr("Sown on a tilled plot"), ""])
 			if item.rare:
-				out.append(["kokorozuke", tr("Rare seeds: in the farm store's rare corner, paid with kokorozuke"), ""])
+				out.append(["kokorozuke", tr("Rare seeds: in the farm store's rare corner, paid with kokorozuke"), "", func() -> void: _go_store(0, "")])
 		ItemData.Kind.FRUIT:
 			for t: Variant in game.tree_types.values():
 				var tree: TreeData = t
 				if tree.fruit == item.id or tree.also == item.id:
 					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
-					out.append(["shop", tr("Saplings at Tama's farm store (Trees)"), Money.t("%d銭") % tree.sapling_cost])
+					var tree_name: String = tr(tree.display_name)
+					out.append(["shop", tr("Saplings at Tama's farm store (Trees)"), Money.t("%d銭") % tree.sapling_cost, func() -> void: _go_store(1, tree_name)])
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
 					out.append(["sickle", tr("Fruit per picking"), "×%d" % (tree.fruit_count if tree.fruit == item.id else tree.also_count)])
 					if tree.fruit == item.id and tree.also_count > 0 and game.items.has(tree.also):  # (D583: what else it gives)
 						out.append([String(tree.also), tr("Also gives"), "%s ×%d" % [tr((game.items[tree.also] as ItemData).display_name), tree.also_count]])
 		ItemData.Kind.FISH:
 			if item.water != &"":
-				out.append(["ayu", tr("Caught at the %s: click a fishing spot there (open the water first: Waters)") % tr(String(item.water)), ""])
+				var water_id: String = String(item.water)
+				out.append(["ayu", tr("Caught at the %s: click a fishing spot there (open the water first: Waters)") % tr(String(item.water)), "", func() -> void:
+					if game.waters_open.has(water_id):
+						places.switch_to(&"market")
+					else:
+						_go_store(7, "")])
 			else:
-				out.append(["ayu", tr("Caught at the farm's waters: click a fishing spot"), ""])
-			out.append(["fish_trap" if Icons.best("fish_trap") != null else "ayu", tr("A fish trap (Tama's farm store, Farming items) catches some by itself"), ""])
+				out.append(["ayu", tr("Caught at the farm's waters: click a fishing spot"), "", func() -> void: places.switch_to(&"farm")])
+			out.append(["fish_trap" if Icons.best("fish_trap") != null else "ayu", tr("A fish trap (Tama's farm store, Farming items) catches some by itself"), "",
+				func() -> void: _go_store(3, "")])
 	if item.kind != ItemData.Kind.CROP:
 		# (D504: which workshop makes it, specifically; D597: every one, and where the workshop is bought)
 		for r: RecipeData in game.recipes.values():
@@ -16131,14 +16140,17 @@ func _item_story(item: ItemData) -> Array:
 				parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
 			if r.stall != &"":
 				var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
-				out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), ""])
+				var stall_id: String = String(r.stall)
+				out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), "", func() -> void: _go_kind_shop(stall_id)])
 			else:
 				var ws: String = String(r.workshop)
+				var ws_go: String = ws
 				out.append(["build", tr("Made at the %s") % building_name(ws),
-					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
+					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else ""), func() -> void: _go_workshop(ws_go)])
 				if ws != "craft_table" and MarketRules.FARM_BUILD.has(ws):
 					# (D759, the owner: "it should tell the name of the workshop")
-					out.append(["star", tr("The %s: bought at Tama's farm store (Factories), placed with Build") % building_name(ws), ""])
+					out.append(["star", tr("The %s: bought at Tama's farm store (Factories), placed with Build") % building_name(ws), "",
+						func() -> void: _go_store(5, building_name(ws_go))])
 			if not parts.is_empty():
 				out.append(["storehouse", tr("From"), ", ".join(parts)])
 			if r.unlock_level > game.level:
@@ -16149,25 +16161,34 @@ func _item_story(item: ItemData) -> Array:
 		var spec: Dictionary = MarketRules.ANIMALS[pen]
 		if String(spec.product) == id:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
-			out.append(["egg", tr("Given by the animals of the %s") % building_name(String(pen)), ""])
+			var pen_id: String = String(pen)
+			out.append(["egg", tr("Given by the animals of the %s") % building_name(String(pen)), "", func() -> void: _go_workshop(pen_id)])
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
-			out.append(["shop", tr("The %s: bought at Tama's farm store (Animal pens), placed with Build") % building_name(String(pen)), ""])
+			out.append(["shop", tr("The %s: bought at Tama's farm store (Animal pens), placed with Build") % building_name(String(pen)), "",
+				func() -> void: _go_store(6, building_name(pen_id))])
 	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
+			var wild_place: StringName = &"mountain" if f.resource_path.contains("/mountain/") else &"forest"
 			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),
-				tr(tool.display_name) if tool != null else String(f.tool)], ""])
-			out.append(["shop", tr("Tools at Iwao's shop in the forest and on the mountain"), ""])
+				tr(tool.display_name) if tool != null else String(f.tool)], "", func() -> void: places.switch_to(wild_place)])
+			out.append(["shop", tr("Tools at Iwao's shop in the forest and on the mountain"), "", func() -> void:
+				places.switch_to(&"forest")
+				open_tool_shop(true)])
 			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
 			break
 	if Ships.IMPORTS.has(id):
-		out.append(["ship", tr("Brought by the merchant ship"), ""])
+		out.append(["ship", tr("Brought by the merchant ship"), "", func() -> void:
+			places.switch_to(&"market")
+			open_port(3)])
 	if Materials.DROPS.has(id):  # (D604: the farm's chance finds)
 		out.append(["star", tr("Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"), ""])
 	if item.kind in WishRules.KINDS and not item.rare and item.price > 0:
 		# (D604, the owner: "for materials, add that they can be wished for at the temple; every way, how and where")
 		out.append(["kokorozuke", tr("Wish for it at the old temple (the market), %d a day") % WishRules.WISHES_A_DAY,
-			Money.t("%d心付") % WishRules.price(item)])  # (the currency's own sign, never its word by a number)
+			Money.t("%d心付") % WishRules.price(item), func() -> void:
+				places.switch_to(&"market")
+				open_temple()])  # (the currency's own sign, never its word by a number)
 	var upgrades: Array[String] = []
 	for lv: int in Materials.UPGRADE_ITEMS.size():
 		if (Materials.UPGRADE_ITEMS[lv] as Dictionary).has(id):
@@ -16175,8 +16196,14 @@ func _item_story(item: ItemData) -> Array:
 	if not upgrades.is_empty():  # (D604: what it is for)
 		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades)])
 	if id == "land_deed":  # (D691, the owner: "where do I get land deeds?")
-		out.append(["land", tr("Needed to buy more land at the market (the land office)"), ""])
-		out.append(["catalog_town_hall", tr("Requested at the town hall in the market: coins, kokorozuke, materials and a wait"), ""])
+		out.append(["land", tr("Needed to buy more land at the market (the land office)"), "", func() -> void:
+			places.switch_to(&"market")
+			var mk := places.places.get(&"market") as MarketBase
+			if mk != null:
+				open_land_office(mk)])
+		out.append(["catalog_town_hall", tr("Requested at the town hall in the market: coins, kokorozuke, materials and a wait"), "", func() -> void:
+			places.switch_to(&"market")
+			open_town_hall(0)])
 		out.append(["star", tr("Now and then from the day's challenges, the grand reward packs and digging in the wilds"), ""])
 	if out.is_empty():
 		match item.kind:
@@ -16188,8 +16215,53 @@ func _item_story(item: ItemData) -> Array:
 		out.append(["star", tr("Opens at"), tr("Level %d") % item.unlock_level])
 	# (its price, a crop's seeds, time, yield and season: the item window adds them after this)
 	if not String(item.store).is_empty():
-		out.append(["shop", tr("Sold at"), sold_at_names(item)])
+		var sold_id: String = id
+		out.append(["shop", tr("Sold at"), sold_at_names(item), func() -> void: _go_seller_of(sold_id)])
 	return out
+
+
+## D786: the info card's lines lead there. A farm building's window (Tama's store when there is none yet).
+func _go_workshop(ws: String) -> void:
+	places.switch_to(&"farm")
+	if _farm_has(ws) or (not MarketRules.FARM_BUILD.has(ws) and _farm_fixed(ws)):
+		_go_farm_building(ws)
+	else:
+		_go_store(6 if MarketRules.ANIMALS.has(MarketRules.base_of(ws)) else 5, building_name(ws))
+
+
+## A kind of market shop: the player's own one (its window), else the market shop with its card blinking.
+func _go_kind_shop(town_id: String) -> void:
+	var market := places.places.get(&"market") as MarketBase
+	places.switch_to(&"market")
+	if market != null and market.layout != null:
+		for slot: BuildingSlot in market.layout.buildings:
+			var t: TownBuildingData = game.lot_type(slot.id)
+			if t != null and String(t.id) == town_id:
+				market.camera.target_position = slot.position
+				open_store(market, slot, 0)
+				return
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if String(d.town) == town_id and not d.fixed:
+			builder.open_shop_direct(MarketBuilder.section_of(int(d.category)), tr(d.display_name))
+			return
+	builder.open_shop_direct(3)
+
+
+## Where a good sells: the player's shop that sells it (its window), else the kind of shop to build.
+func _go_seller_of(item_id: String) -> void:
+	for t: TownBuildingData in game.town_types.values():
+		if t.kind == TownBuildingData.Kind.SHOP and _sells(t, item_id):
+			var market := places.places.get(&"market") as MarketBase
+			if market != null and market.layout != null:
+				for slot: BuildingSlot in market.layout.buildings:
+					var lt: TownBuildingData = game.lot_type(slot.id)
+					if lt != null and lt.id == t.id:
+						_go_kind_shop(String(t.id))
+						return
+	for t2: TownBuildingData in game.town_types.values():
+		if t2.kind == TownBuildingData.Kind.SHOP and _sells(t2, item_id):
+			_go_kind_shop(String(t2.id))
+			return
 
 
 ## D504, D635: the places that sell `item`, by name ("Vegetable stall, Farm stand"; at most three), "" for none.

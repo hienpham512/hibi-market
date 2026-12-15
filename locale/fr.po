@@ -3009,6 +3009,9 @@ msgstr "Plateau de go"
 msgid "Go fishing?"
 msgstr "Aller pêcher ?"
 
+msgid "Go there"
+msgstr "Y aller"
+
 msgid "Go to the farm"
 msgstr "Aller à la ferme"
 

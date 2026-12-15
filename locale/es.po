@@ -3009,6 +3009,9 @@ msgstr "Tablero de go"
 msgid "Go fishing?"
 msgstr "¿Ir a pescar?"
 
+msgid "Go there"
+msgstr "Ir allí"
+
 msgid "Go to the farm"
 msgstr "Ir a la granja"
 

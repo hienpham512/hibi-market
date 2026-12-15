@@ -3009,6 +3009,9 @@ msgstr "바둑판"
 msgid "Go fishing?"
 msgstr "낚시할까요?"
 
+msgid "Go there"
+msgstr "거기로 가기"
+
 msgid "Go to the farm"
 msgstr "밭으로 가기"
 

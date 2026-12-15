@@ -3009,6 +3009,9 @@ msgstr "围棋盘"
 msgid "Go fishing?"
 msgstr "要钓鱼吗？"
 
+msgid "Go there"
+msgstr "前往"
+
 msgid "Go to the farm"
 msgstr "前往农场"
 

@@ -8505,3 +8505,13 @@ board; hire a fisherman → the farm helpers; lanterns → the market shop's Str
 right (harvest, till, rush the tea → the farm; make → its workshop; build → the shop's card; sell, orders, night
 sales, residents, homes, attractions, bridges, fish, market land, staff, upgrades as in D779–D784); Reach a level has
 none.
+
+## D786 — An item card's lines lead there (15 Dec 2026)
+The owner: "in every card like this, each line of where and how to get it clickable: it goes to that area and opens the
+right window and section". A line with somewhere to go has an arrow and glows under the mouse; a click closes the card
+and goes: seeds and saplings → Tama's store (Seeds / Trees, the card blinking); made at a workshop or given by a pen →
+its window (Tama's Factories / Animal pens when there is none); the workshop's or pen's "bought at" → that store tab;
+cooked at a stall → the player's one, else the market shop's card; the woods' finds → the forest or the mountain; Iwao's
+tools → his shop; fish → the market's waters (Tama's Waters when not open); fish traps → Farming items; the merchant ship
+→ the Port; wishes → the temple; land deeds → the land office and the town hall; Sold at → the player's shop that sells
+it, else the kind to build; a farm item's "Sold at" → Tama's Tools / Farming items.

@@ -3009,6 +3009,9 @@ msgstr "Go-Brett"
 msgid "Go fishing?"
 msgstr "Angeln gehen?"
 
+msgid "Go there"
+msgstr "Dorthin"
+
 msgid "Go to the farm"
 msgstr "Zum Hof gehen"
 

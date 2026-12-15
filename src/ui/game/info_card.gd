@@ -105,6 +105,43 @@ func _ready() -> void:
 			v.custom_minimum_size = Vector2(170, 0)
 			v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(v)
+		# (D786, the owner: "every line of where and how to get it clickable: to that place, its window, its section"):
+		# a line with somewhere to go: an arrow, a glow under the mouse, a click closes the card and goes there
+		var go: Callable = line[3] if line.size() > 3 and line[3] is Callable else Callable()
+		if go.is_valid():
+			var arrow_sign: String = "→"
+			var arrow: Label = UiStyle.title(arrow_sign, 14, Color("ffd27a"))
+			row.add_child(arrow)
+			var hit := PanelContainer.new()
+			var calm := StyleBoxFlat.new()
+			calm.bg_color = Color(1.0, 0.85, 0.6, 0.05)
+			calm.set_corner_radius_all(8)
+			calm.content_margin_left = 6
+			calm.content_margin_right = 6
+			calm.content_margin_top = 3
+			calm.content_margin_bottom = 3
+			var lit := calm.duplicate() as StyleBoxFlat
+			lit.bg_color = Color(1.0, 0.85, 0.6, 0.16)
+			lit.border_color = Color(1.0, 0.82, 0.48, 0.6)
+			lit.set_border_width_all(1)
+			hit.add_theme_stylebox_override(&"panel", calm)
+			hit.mouse_filter = Control.MOUSE_FILTER_STOP
+			hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			hit.tooltip_text = tr("Go there")
+			hit.mouse_entered.connect(func() -> void: hit.add_theme_stylebox_override(&"panel", lit))
+			hit.mouse_exited.connect(func() -> void: hit.add_theme_stylebox_override(&"panel", calm))
+			hit.gui_input.connect(func(e: InputEvent) -> void:
+				var mb := e as InputEventMouseButton
+				if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+					hit.accept_event()
+					queue_free()  # (the card goes; the place opens)
+					go.call())
+			for ch: Node in row.get_children():
+				if ch is Control:
+					(ch as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			hit.add_child(row)
+			facts.add_child(hit)
+			continue
 		facts.add_child(row)
 	UiMotion.pop_in(card, 0.9)
 

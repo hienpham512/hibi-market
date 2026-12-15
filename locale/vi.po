@@ -3009,6 +3009,9 @@ msgstr "Bàn cờ vây"
 msgid "Go fishing?"
 msgstr "Đi câu cá?"
 
+msgid "Go there"
+msgstr "Đến đó"
+
 msgid "Go to the farm"
 msgstr "Đến nông trại"
 

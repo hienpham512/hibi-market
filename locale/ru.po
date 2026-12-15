@@ -3009,6 +3009,9 @@ msgstr "Доска для го"
 msgid "Go fishing?"
 msgstr "Порыбачить?"
 
+msgid "Go there"
+msgstr "Перейти"
+
 msgid "Go to the farm"
 msgstr "На ферму"
 
