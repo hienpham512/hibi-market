@@ -1,5 +1,17 @@
 # HANDOFF — start here
 
+## Overnight — 16 Dec (D826-D832+, branch `feature/build-polish`, not merged or pushed)
+The owner went to sleep asking for non-stop work: the island, temples, new content, then a full check. Done so far:
+- D826-D829: tests brought up to date; the 49 missing card pictures; no pale slab under the Inari shrine; the UI sweep
+  clean; tooltips no longer lost to window refreshes.
+- D830: prayers at temples (visitors buy an offering nearby, pray, leave coins / kokorozuke / materials in a donation
+  box; the old temple's Donations tab collects).
+- D831: the town's own buildings' card pictures.
+- D832: the Lighthouse Island, first playable: the ticket office (charter the ship), the island place with its village,
+  gather spots and restorable places (models in tools/blender/island_models.py).
+- Next (planned): island chapters 13-15 and characters, island fish/trees/animal, the night stall (sea glass), then the
+  full check (tests, ui_sweep, farmhouse_buttons, every window).
+
 ## Latest — 15 Dec, night (D773-D811, branch `feature/build-polish`, not merged or pushed)
 - Tests: 464 pass (tools/run_tests.sh). Pictures: tools/smoke/d811_shots.gd (achievements, books, Menu dot, chapter guide,
   a gatherer's card, the need-a-tool card, a good's details card, a forest find pointed at) — checked by eye.

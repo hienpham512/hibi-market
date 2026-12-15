@@ -8861,3 +8861,20 @@ Checked on the owner's save: 11 prayers in a short run, coins and a nail in the 
 Following D794: the picture tool now renders the town's fixed pieces too; the old temple, its gate, the town gate, the
 guard post, the land office and the old bridge have their own pictures (the old temple and the gates showed the small
 shrine's and a small gate's before).
+
+## D832 — The Lighthouse Island, first playable (16 Dec 2026, overnight)
+The owner (going to sleep): "for the island, first unlock the mother ship: add a ticket office; then the island has new
+chapters, new characters (12), new animals, trees, fish, goods; draw the models in the style we have; make your own
+decisions; make sure everything works". First step, playable:
+- The market's Ship ticket office (a Service piece, level 10, 800 coins; model ship_ticket_office): its window charters
+  the island's ship (3,000 coins, 20 planks, 12 rope, 10 nails: island_charter); then "Sail to the island".
+- The Places list: "Lighthouse Island" opens at level 10 with the ship (before: "Charter the ship at the market's
+  ticket office").
+- IslandBase (src/features/island): a terrain with the sea all round (WorldTerrain.island), a village round a bay, a
+  rocky hill with the lighthouse; pines, grass, lanterns; 29 gather spots: driftwood (wood, sea glass, a glass float),
+  tide pools (turban shells, urchins, abalone), seaweed rocks (kombu, nori), shore rocks, ashitaba.
+- IslandView: the ten places of D823 where they stand, their ruin model until restored, then restored (the
+  lighthouse: ruin, repaired, lit); clicking one opens its card (what it takes, Restore, its wait, Finish).
+- Models (tools/blender/island_models.py, the real_props style): the lighthouse in three stages, each place ruined and
+  restored, the ticket office, a tide pool, seaweed rocks. New goods with their pictures and line icons: sea glass,
+  kombu, ashitaba, sea salt (tools/blender/item_icons_real.py).
