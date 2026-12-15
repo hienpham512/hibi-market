@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"island_sazae"
+display_name = "Turban shells"
+group = &"tidepool"
+tool = &"tool_basket"
+item = &"sazae"
+amount = Vector2i(1, 3)
+tier = 0
+respawn_seconds = 900
+weight = 55.0

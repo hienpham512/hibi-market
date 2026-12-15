@@ -51,7 +51,12 @@ func test_the_place_list() -> void:  # (the owner, 12 Dec: a list of places, no 
 	assert_false(PlaceList.is_open_place(&"island", 99), "the island: later")
 	assert_eq(PlaceList.line_for(&"farm", &"farm", 1), "You are here")
 	assert_eq(PlaceList.line_for(&"market", &"farm", 1), "Travel")
-	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Later")
+	PlaceList.island_ship = false  # (D832: the island opens with its ship, chartered at the ticket office)
+	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Charter the ship at the market's ticket office")
+	assert_false(PlaceList.is_open_place(&"island", 99), "not without the ship")
+	PlaceList.island_ship = true
+	assert_true(PlaceList.is_open_place(&"island", 10), "the ship chartered: open from level 10")
+	PlaceList.island_ship = false
 	assert_eq(PlaceList.line_for(&"mountain", &"farm", 1), "Opens at Town level %d" % MarketRules.MOUNTAIN_LEVEL)
 
 

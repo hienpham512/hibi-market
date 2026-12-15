@@ -195,6 +195,9 @@ msgstr "%s が %s に頼まれた品を届けました。"
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
 
+msgid "%s has come back."
+msgstr "%sが戻ってきました。"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%sを手に：育っている作物の上を動かしましょう。"
 
@@ -221,6 +224,12 @@ msgstr "%sは道具もお小遣いも尽きました（%s）：カードで銭�
 
 msgid "%s is ready to collect"
 msgstr "%sの品を受け取れます"
+
+msgid "%s is ready to finish on the island"
+msgstr "島の%sが仕上げられます"
+
+msgid "%s is restored!"
+msgstr "%sがよみがえりました！"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
@@ -672,6 +681,9 @@ msgstr "カモシカはヤギのえさで落ち着きます：飼料小屋で作
 msgid "A sheep"
 msgstr "ヒツジを1頭"
 
+msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
+msgstr "港から灯台島へ船が出ます：海の向こうの古い漁村で、灯台は何年も消えたまま。一度借りれば、いつでもあなたと町の人を渡してくれます。"
+
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"
 
@@ -846,6 +858,9 @@ msgstr "アマビエ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "アマビエは浜辺からやってきて、町の健康を願います。子どもたちは戸口に彼女の絵を描きます。"
 
+msgid "An abalone"
+msgstr "アワビ"
+
 msgid "An attraction: people come to enjoy it"
 msgstr "名所：人が楽しみに訪れる場所"
 
@@ -857,6 +872,12 @@ msgstr "すごい大物！"
 
 msgid "An epic customer"
 msgstr "すごいお客さん"
+
+msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
+msgstr "海の向こうの古い漁村、灯台は消えたまま：市場の切符売り場で船を借りれば行けます。"
+
+msgid "An old glass float"
+msgstr "古いガラスの浮き玉"
 
 msgid "An orchard"
 msgstr "果樹園"
@@ -953,6 +974,9 @@ msgstr "整地済みの区域：%d/%d ・ 開放：%d"
 
 msgid "Artisan"
 msgstr "職人"
+
+msgid "Ashitaba herbs"
+msgstr "明日葉"
 
 msgid "At least 2 letters"
 msgstr "2文字以上"
@@ -1610,6 +1634,12 @@ msgstr "お守り屋"
 
 msgid "Charm stall"
 msgstr "お守りの屋台"
+
+msgid "Charter the ship"
+msgstr "船を借りる"
+
+msgid "Charter the ship at the market's ticket office"
+msgstr "市場の切符売り場で船を借りましょう"
 
 msgid "Cheerful"
 msgstr "ごきげん"
@@ -2792,6 +2822,9 @@ msgstr "いい品物に、いい人たち。毎週来るよ！"
 
 msgid "Fine reward pack"
 msgstr "上等なご褒美の包み"
+
+msgid "Finish"
+msgstr "仕上げる"
 
 msgid "Finish all %d tasks today for the day's reward pack."
 msgstr "今日の%d個のお題をすべて終えると、ご褒美の包みがもらえます。"
@@ -4137,6 +4170,9 @@ msgstr "狛"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "狛は昼間は神社の門を守っています。夜は市に来ますが、それでも背筋はぴんと伸びたまま。"
 
+msgid "Kombu"
+msgstr "昆布"
+
 msgid "Konta"
 msgstr "コン太"
 
@@ -4343,6 +4379,9 @@ msgstr "レベル3：さらに手早く。袋がいっぱいになると、そ�
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
+
+msgid "Lighthouse Island"
+msgstr "灯台島"
 
 msgid "Lighting the lanterns…"
 msgstr "提灯を灯しています…"
@@ -5802,6 +5841,9 @@ msgstr "行き先"
 msgid "Places %d"
 msgstr "場所 %d"
 
+msgid "Places restored: %d of %d"
+msgstr "よみがえった場所：%d/%d"
+
 msgid "Plain planks"
 msgstr "素朴な板"
 
@@ -6252,6 +6294,15 @@ msgstr "補充した"
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "補充が止まりました：倉にこの店の品が残っていません。収穫するか作りましょう。"
 
+msgid "Restore"
+msgstr "修復する"
+
+msgid "Restore the places before it first."
+msgstr "先にその前の場所を修復しましょう。"
+
+msgid "Restored."
+msgstr "修復済み。"
+
 msgid "Resume"
 msgstr "つづける"
 
@@ -6405,6 +6456,9 @@ msgstr "琉球の黒糖"
 msgid "Sacred grove"
 msgstr "鎮守の森"
 
+msgid "Sail to the island"
+msgstr "島へ渡る"
+
 msgid "Sake"
 msgstr "酒"
 
@@ -6489,10 +6543,22 @@ msgstr "鯛"
 msgid "Sea bream nigiri"
 msgstr "鯛のにぎり"
 
+msgid "Sea glass"
+msgstr "シーグラス"
+
+msgid "Sea glass in the driftwood"
+msgstr "流木にまじるシーグラス"
+
+msgid "Sea salt"
+msgstr "海の塩"
+
 msgid "Sea turtle"
 msgstr "ウミガメ"
 
 msgid "Sea urchin"
+msgstr "ウニ"
+
+msgid "Sea urchins"
 msgstr "ウニ"
 
 msgid "Search"
@@ -6708,6 +6774,9 @@ msgstr "しじみ"
 msgid "Ship crate"
 msgstr "商船の木箱"
 
+msgid "Ship ticket office"
+msgstr "船の切符売り場"
+
 msgid "Shipper"
 msgstr "廻船問屋"
 
@@ -6731,6 +6800,9 @@ msgstr "お店"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "店にはお客が要る。お客には家が要る。"
+
+msgid "Shore rocks"
+msgstr "磯の岩"
 
 msgid "Shovel"
 msgstr "スコップ"
@@ -7551,6 +7623,9 @@ msgstr "島そのもの：渡し舟がここに着き、浜には流木が流れ
 msgid "The island kitchen"
 msgstr "浜の台所"
 
+msgid "The island's ship"
+msgstr "島の船"
+
 msgid "The islet shrine"
 msgstr "中島の祠"
 
@@ -7586,6 +7661,12 @@ msgstr "最近7回の市"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "残り時間が少ないほど、急ぐのは安くなります。"
+
+msgid "The lighthouse"
+msgstr "灯台"
+
+msgid "The lighthouse shines again over the sea."
+msgstr "灯台がふたたび海を照らします。"
 
 msgid "The lighthouse shines again: the finale."
 msgstr "灯台がふたたび灯る：物語の結び。"
@@ -7674,6 +7755,9 @@ msgstr "列がいっぱいです"
 msgid "The recipe opens at"
 msgstr "レシピの解放"
 
+msgid "The restoration has begun: come back when it is done."
+msgstr "修復が始まりました：終わったらまた来ましょう。"
+
 msgid "The river"
 msgstr "川"
 
@@ -7688,6 +7772,9 @@ msgstr "棚がいっぱいです：品物を0にすると空きができます"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "棚がからっぽです。屋台をクリックして品を並べましょう。"
+
+msgid "The ship is yours: the Lighthouse Island is open (Map)."
+msgstr "船はあなたのもの：灯台島に行けます（マップ）。"
 
 msgid "The south meadow"
 msgstr "南の野原"
@@ -8166,6 +8253,9 @@ msgstr "鶴は月明かりで布を織ります。お米のお礼に、雪のよ
 msgid "Turban shell"
 msgstr "サザエ"
 
+msgid "Turban shells"
+msgstr "サザエ"
+
 msgid "Turn"
 msgstr "回す"
 
@@ -8537,6 +8627,9 @@ msgstr "野生のあじさい"
 
 msgid "Wild mulberries"
 msgstr "野生の桑の実"
+
+msgid "Wild nori"
+msgstr "天然の海苔"
 
 msgid "Wild peach"
 msgstr "野生の桃"

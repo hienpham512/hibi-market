@@ -195,6 +195,9 @@ msgstr "%s отдал(а) просьбу: %s."
 msgid "%s has a new story chapter"
 msgstr "У %s новая глава истории"
 
+msgid "%s has come back."
+msgstr "%s вернулся."
+
 msgid "%s in hand: move over growing crops."
 msgstr "В руке: %s. Ведите над растущими посевами."
 
@@ -221,6 +224,12 @@ msgstr "У %s кончились инструменты и деньги (%s): д
 
 msgid "%s is ready to collect"
 msgstr "%s: можно забрать"
+
+msgid "%s is ready to finish on the island"
+msgstr "%s на острове можно завершить"
+
+msgid "%s is restored!"
+msgstr "%s восстановлен!"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
@@ -672,6 +681,9 @@ msgstr "Серау успокаивается козьим кормом: его 
 msgid "A sheep"
 msgstr "Овца"
 
+msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
+msgstr "Из порта к Острову маяка ходит корабль: за морем старая рыбацкая деревня, её маяк тёмен много лет. Зафрахтуйте его один раз, и он будет возить вас и горожан, когда захотите."
+
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Навык, изученный позже, всё ещё нуждается в нём: сначала верните тот."
 
@@ -846,6 +858,9 @@ msgstr "Амабиэ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Амабиэ приходит с пляжа пожелать городу здоровья. Дети рисуют её на дверях."
 
+msgid "An abalone"
+msgstr "Морское ушко"
+
 msgid "An attraction: people come to enjoy it"
 msgstr "Достопримечательность: сюда приходят отдохнуть"
 
@@ -857,6 +872,12 @@ msgstr "Эпический улов!"
 
 msgid "An epic customer"
 msgstr "Эпический гость"
+
+msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
+msgstr "Старая рыбацкая деревня за морем, её маяк тёмен: туда ходит корабль, если зафрахтовать его в билетной кассе на рынке."
+
+msgid "An old glass float"
+msgstr "Старый стеклянный поплавок"
 
 msgid "An orchard"
 msgstr "Сад"
@@ -953,6 +974,9 @@ msgstr "Расчищено участков: %d/%d · открыто: %d"
 
 msgid "Artisan"
 msgstr "Ремесленник"
+
+msgid "Ashitaba herbs"
+msgstr "Трава аситаба"
 
 msgid "At least 2 letters"
 msgstr "Не меньше 2 букв"
@@ -1610,6 +1634,12 @@ msgstr "Лавка амулетов"
 
 msgid "Charm stall"
 msgstr "Прилавок амулетов"
+
+msgid "Charter the ship"
+msgstr "Зафрахтовать корабль"
+
+msgid "Charter the ship at the market's ticket office"
+msgstr "Зафрахтуйте корабль в билетной кассе рынка"
 
 msgid "Cheerful"
 msgstr "В духе"
@@ -2792,6 +2822,9 @@ msgstr "Хороший товар, хорошие люди. Буду кажду�
 
 msgid "Fine reward pack"
 msgstr "Отличный набор наград"
+
+msgid "Finish"
+msgstr "Завершить"
 
 msgid "Finish all %d tasks today for the day's reward pack."
 msgstr "Выполните все %d заданий сегодня — получите набор дня."
@@ -4137,6 +4170,9 @@ msgstr "Кома"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "Кома днём охраняет ворота храма. Ночью он приходит на рынок, всё так же стоя навытяжку."
 
+msgid "Kombu"
+msgstr "Комбу"
+
 msgid "Konta"
 msgstr "Конта"
 
@@ -4343,6 +4379,9 @@ msgstr "Уровень 3: ещё быстрее; с полным мешком о
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
+
+msgid "Lighthouse Island"
+msgstr "Остров маяка"
 
 msgid "Lighting the lanterns…"
 msgstr "Зажигаем фонари…"
@@ -5802,6 +5841,9 @@ msgstr "Места"
 msgid "Places %d"
 msgstr "Места %d"
 
+msgid "Places restored: %d of %d"
+msgstr "Восстановлено мест: %d из %d"
+
 msgid "Plain planks"
 msgstr "Простые доски"
 
@@ -6252,6 +6294,15 @@ msgstr "Пополнено"
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "Пополнение остановлено: на складе нет товаров для этого места. Соберите или сделайте ещё."
 
+msgid "Restore"
+msgstr "Восстановить"
+
+msgid "Restore the places before it first."
+msgstr "Сначала восстановите места перед ним."
+
+msgid "Restored."
+msgstr "Восстановлено."
+
 msgid "Resume"
 msgstr "Продолжить"
 
@@ -6405,6 +6456,9 @@ msgstr "Тростниковый сахар с Рюкю"
 msgid "Sacred grove"
 msgstr "Священная роща"
 
+msgid "Sail to the island"
+msgstr "Плыть на остров"
+
 msgid "Sake"
 msgstr "Сакэ"
 
@@ -6489,11 +6543,23 @@ msgstr "Морской лещ"
 msgid "Sea bream nigiri"
 msgstr "Нигири с дорадой"
 
+msgid "Sea glass"
+msgstr "Морское стекло"
+
+msgid "Sea glass in the driftwood"
+msgstr "Морское стекло среди плавника"
+
+msgid "Sea salt"
+msgstr "Морская соль"
+
 msgid "Sea turtle"
 msgstr "Морская черепаха"
 
 msgid "Sea urchin"
 msgstr "Морской ёж"
+
+msgid "Sea urchins"
+msgstr "Морские ежи"
 
 msgid "Search"
 msgstr "Поиск"
@@ -6708,6 +6774,9 @@ msgstr "Моллюски сидзими"
 msgid "Ship crate"
 msgstr "Ящик для судна"
 
+msgid "Ship ticket office"
+msgstr "Билетная касса корабля"
+
 msgid "Shipper"
 msgstr "Судовладелец"
 
@@ -6731,6 +6800,9 @@ msgstr "Лавки"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "Лавкам нужны покупатели, а покупателям — дома."
+
+msgid "Shore rocks"
+msgstr "Прибрежные камни"
 
 msgid "Shovel"
 msgstr "Лопата"
@@ -7551,6 +7623,9 @@ msgstr "Сам остров: сюда причаливает паром; на б
 msgid "The island kitchen"
 msgstr "Островная кухня"
 
+msgid "The island's ship"
+msgstr "Корабль острова"
+
 msgid "The islet shrine"
 msgstr "Святилище на островке"
 
@@ -7586,6 +7661,12 @@ msgstr "Последние семь рынков"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "Чем меньше осталось времени, тем дешевле ускорение."
+
+msgid "The lighthouse"
+msgstr "Маяк"
+
+msgid "The lighthouse shines again over the sea."
+msgstr "Маяк снова светит над морем."
 
 msgid "The lighthouse shines again: the finale."
 msgstr "Маяк снова светит: финал."
@@ -7674,6 +7755,9 @@ msgstr "Очередь заполнена"
 msgid "The recipe opens at"
 msgstr "Рецепт откроется на"
 
+msgid "The restoration has begun: come back when it is done."
+msgstr "Восстановление началось: возвращайтесь, когда закончится."
+
 msgid "The river"
 msgstr "Река"
 
@@ -7688,6 +7772,9 @@ msgstr "Полка полна: уменьшите товар до 0, чтобы 
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Полки пусты: нажмите на лавку, чтобы выложить товар."
+
+msgid "The ship is yours: the Lighthouse Island is open (Map)."
+msgstr "Корабль ваш: Остров маяка открыт (Карта)."
 
 msgid "The south meadow"
 msgstr "Южный луг"
@@ -8166,6 +8253,9 @@ msgstr "Цуру ткёт при лунном свете. Она приноси�
 msgid "Turban shell"
 msgstr "Тюрбо"
 
+msgid "Turban shells"
+msgstr "Тюрбаны"
+
 msgid "Turn"
 msgstr "Повернуть"
 
@@ -8537,6 +8627,9 @@ msgstr "Дикая гортензия"
 
 msgid "Wild mulberries"
 msgstr "Дикая шелковица"
+
+msgid "Wild nori"
+msgstr "Дикая нори"
 
 msgid "Wild peach"
 msgstr "Дикий персик"

@@ -3865,7 +3865,8 @@ const MOUNTAIN_LEVEL: int = 4
 ## Polish-03 #38–39: the places where things are gathered with tools: [their layout, their finds]. A spot is
 ## "gather:<place>:<piece index>".
 const GATHER_PLACES: Dictionary = {"forest": ["res://data/forest/forest_base.tres", "res://data/forest/finds"],
-	"mountain": ["res://data/mountain/mountain_base.tres", "res://data/mountain/finds"]}
+	"mountain": ["res://data/mountain/mountain_base.tres", "res://data/mountain/finds"],
+	"island": ["res://data/island/island_base.tres", "res://data/island/finds"]}  # (D832)
 static var _finds_by_place: Dictionary = {}
 static var _layouts: Dictionary = {}
 
@@ -3939,6 +3940,12 @@ static func group_of(piece: PlacePiece) -> String:
 	for k: String in WILD_GROUPS:
 		if path.get_file().begins_with(k):
 			return String(WILD_GROUPS[k])
+	if path.contains("driftwood"):  # (D832: the island's shore)
+		return "driftwood"
+	if path.contains("tide_pool"):
+		return "tidepool"
+	if path.contains("seaweed"):
+		return "seaweed"
 	if path.contains("ore_vein"):  # (polish-03 #39: the mountain's ore veins, its serows and chestnut trees)
 		return "ore"
 	if path.contains("serow"):
@@ -3999,6 +4006,8 @@ func _gather(r: BackendRequest) -> BackendResult:
 			return _no(&"locked")
 		if gather_place(spot) == "mountain" and not MountainClear.spot_open(game, spot):
 			return _no(&"area_uncleared")  # (D772: its area is cleared first)
+		if gather_place(spot) == "island" and not IslandRules.can_go(game):
+			return _no(&"locked")  # (D832: the ship first)
 		return _gather_forest(spot, r)
 	var material := String(r.payload.get("material", ""))
 	if not spot.begins_with("gather:") or not (GATHER_MATERIALS.has(material) or FOREST_FINDS.has(material)):

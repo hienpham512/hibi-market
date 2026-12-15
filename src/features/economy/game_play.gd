@@ -1877,6 +1877,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not wh.is_empty():
 			_wilds_click(p, wv, String(wh[0]), String(wh[1]))
 			return
+	if p is IslandBase and point != Vector3.INF and held.is_empty() and (p as IslandBase).view != null:  # (D832)
+		var iid: String = (p as IslandBase).view.hit(point)
+		if not iid.is_empty():
+			open_island_place(p as IslandBase, iid)
+			return
 	if p is MarketBase and point != Vector3.INF and held.is_empty() and (p as MarketBase).visitors != null:  # (D830)
 		for tp: Array in (p as MarketBase).visitors.temples():
 			if Vector2(point.x - (tp[1] as Vector3).x, point.z - (tp[1] as Vector3).z).length() < 1.8:
@@ -1960,6 +1965,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_bansho(p as MarketBase, p.piece_nodes[int(hit.index)] as Node3D)
 		elif svc == "temple":  # (D517: wishes)
 			open_temple()
+		elif svc == "ship_ticket_office":  # (D832: the island's ship)
+			open_ticket_office()
 		elif svc == "town_hall":  # (D712: land deeds)
 			open_town_hall()
 		else:
@@ -5809,6 +5816,8 @@ func _process(delta: float) -> void:
 		_expire_tick = 1.0
 		_check_expired()
 		_temple_markers()  # (D830)
+		PlaceList.island_ship = IslandRules.ship(game)  # (D832)
+		_island_tick()
 		_notify_tick()
 		_plate_ready()
 		_services_tick()
@@ -8223,6 +8232,121 @@ func _fill_donations(w: CatalogWindow) -> void:
 		line.add_child(sp)
 		line.add_child(_plain(Money.t("%d銭  ·  %d心付") % [int(bx.get("coins", 0)), int(bx.get("kokoro", 0))] + "  ·  " + tr("%d prayers") % int(bx.get("prayers", 0)), 10, Color(UiPanel.TEXT, 0.8)))
 		w.row(line)
+
+
+## D832 (the owner: "first unlock the mother ship: add a ticket office to unlock it"): the ticket office: the island's
+## ship and what chartering it takes, or, once chartered, the way across.
+func open_ticket_office() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Ship ticket office")
+	w.tabs = [["ship", tr("The island's ship"), _fill_ticket_office]]
+	open_window(w)
+
+
+func _fill_ticket_office(w: CatalogWindow) -> void:
+	w.note(tr("A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."))
+	if IslandRules.ship(game):
+		var go: Button = UiStyle.button(tr("Sail to the island"), 13)
+		UiStyle.kind(go, &"primary")
+		go.pressed.connect(func() -> void:
+			close_window()
+			places.switch_to(&"island"))
+		w.row(go)
+		w.note(tr("Places restored: %d of %d") % [(game.island.get("restored", []) as Array).size(), IslandRules.places().size()])
+		return
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 16)
+	row.add_child(Icons.amount("coin", Money.t("%d銭") % IslandRules.CHARTER_COINS, 28.0, Color("ffd27a")))
+	for id: Variant in IslandRules.CHARTER_ITEMS:
+		row.add_child(_info_amount(String(id), "%d/%d" % [game.count(StringName(String(id))), int(IslandRules.CHARTER_ITEMS[id])]))
+	row.custom_minimum_size = Vector2(0, 84)  # (the goods' names under their pictures: room before the button)
+	row.set_meta(&"no_card", true)
+	w.row(row)
+	var open_now: bool = IslandRules.is_open(game)
+	if not open_now:
+		w.row(Icons.amount("star", tr("Town level %d") % IslandRules.OPEN_LEVEL, 26.0, UiStyle.MUTED))
+	var b: Button = UiStyle.button(tr("Charter the ship"), 13)
+	UiStyle.kind(b, &"buy")
+	b.disabled = not (open_now and game.coins >= IslandRules.CHARTER_COINS and Materials.has_all(game, IslandRules.CHARTER_ITEMS))
+	b.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"island_charter", {})
+		if r.accepted:
+			_sound(&"fanfare")
+			PlaceList.island_ship = true
+			hud.toast(tr("The ship is yours: the Lighthouse Island is open (Map)."))
+		_refresh_window())
+	w.row(b)
+
+
+## D832: an island place's card: what it was and what restoring it gives, what it takes, Restore, its wait, Finish.
+func open_island_place(p: IslandBase, id: String) -> void:
+	var d: IslandPlaceData = IslandRules.place(id)
+	if d == null:
+		return
+	var node: Node3D = p.view.node_of(id)
+	var at: Vector3 = (node.global_position if node != null else Vector3.ZERO) + Vector3(0, 3.0, 0)
+	hud.bubble.open(at, p.camera, func(b: ActionBubble) -> void: _island_card(b, p, id, d))
+
+
+func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData) -> void:
+	b.header("land", tr(d.display_name))
+	b.text(tr(d.description))
+	match IslandRules.status(game, id):
+		"done":
+			b.text(tr("Restored."))
+		"working":
+			b.progress(1.0 - float(IslandRules.left(game)) / maxf(1.0, float(d.seconds)), _time(IslandRules.left(game)))
+		"ready":
+			b.action("star", tr("Finish"), func() -> void: _island_finish(p, id), true, "", &"primary")
+		"later":
+			b.text(tr("Restore the places before it first."))
+		"level":
+			b.text(tr("Opens at Town level %d") % d.unlock_level)
+		"open":
+			b.wish("coin", game.coins, d.coins, [])
+			for item: Variant in d.items:
+				b.wish(String(item), game.count(StringName(String(item))), int(d.items[item]), [])
+			var can: bool = game.coins >= d.coins and game.fox >= d.kokoro and Materials.has_all(game, d.items)
+			b.action("build", tr("Restore") + "  ·  " + _time(d.seconds), func() -> void: _island_restore(p, id), can, "", &"primary")
+
+
+func _island_restore(p: IslandBase, id: String) -> void:
+	var r: BackendResult = await ask(&"island_restore", {"place": id})
+	if r.accepted:
+		hud.bubble.close()
+		_sound(&"knock")
+		hud.toast(tr("The restoration has begun: come back when it is done."))
+		p.view.sync()
+
+
+func _island_finish(p: IslandBase, id: String) -> void:
+	var r: BackendResult = await ask(&"island_finish", {"place": id})
+	if not r.accepted:
+		return
+	hud.bubble.close()
+	_sound(&"fanfare")
+	p.view.sync()
+	var d: IslandPlaceData = IslandRules.place(id)
+	hud.toast(tr("%s is restored!") % tr(d.display_name) + ("  " + tr("%s has come back.") % _who_name(String(r.data.resident)) if not String(r.data.resident).is_empty() else ""))
+	if bool(r.data.get("finale", false)):
+		hud.toast(tr("The lighthouse shines again over the sea."))
+
+
+## D832: the island's places' signs and a notice when a restoration is done.
+var _island_told: String = ""
+
+
+func _island_tick() -> void:
+	var w: Dictionary = game.island.get("working", {})
+	if w.is_empty():
+		_island_told = ""
+		return
+	var id := String(w.get("id", ""))
+	if IslandRules.status(game, id) == "ready" and _island_told != id:
+		_island_told = id
+		var d: IslandPlaceData = IslandRules.place(id)
+		notify("ready", tr("%s is ready to finish on the island") % tr(d.display_name) + "  ·  " + tr("click to go there"), func() -> void:
+			places.switch_to(&"island"), "", "land")
 
 
 ## D830: a coin over a temple whose donation box holds something (shown at the market), gone when it is empty.

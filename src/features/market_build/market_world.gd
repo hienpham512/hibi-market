@@ -204,7 +204,7 @@ func _spawn(p: Dictionary) -> void:
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
 		if d.id == &"land_office":
 			piece.set_meta(&"land_office", true)
-		if d.id == &"bansho" or d.id == &"pharmacy":  # (D258: tapped for the lost and found, the herbal requests)
+		if d.id == &"bansho" or d.id == &"pharmacy" or d.id == &"ship_ticket_office":  # (D258; D832: the island's ship)
 			piece.set_meta(&"service", String(d.id))
 		if d.id == &"town_hall":  # (D712: land deeds requested there)
 			piece.set_meta(&"service", "town_hall")

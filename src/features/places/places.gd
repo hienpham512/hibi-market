@@ -10,6 +10,7 @@ const FARM: String = "res://src/features/farm/farm_base.tscn"
 const MARKET: String = "res://src/features/market/market_base.tscn"
 const FOREST: String = "res://src/features/forest/forest_base.tscn"  # (polish-01 item 26)
 const MOUNTAIN: String = "res://src/features/mountain/mountain_base.tscn"  # (polish-03 #39)
+const ISLAND: String = "res://src/features/island/island_base.tscn"  # (D832)
 
 var places: Dictionary = {}
 var current: StringName = &""
@@ -82,6 +83,7 @@ func _ready() -> void:
 	places[&"market"] = (load(MARKET) as PackedScene).instantiate()
 	places[&"forest"] = (load(FOREST) as PackedScene).instantiate()
 	places[&"mountain"] = (load(MOUNTAIN) as PackedScene).instantiate()
+	places[&"island"] = (load(ISLAND) as PackedScene).instantiate()  # (D832: the Lighthouse Island)
 	for p: Node in places.values():
 		(p as PlaceBase).game = game
 	hud = GameHud.new()

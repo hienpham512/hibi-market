@@ -195,6 +195,9 @@ msgstr "%s ha consegnato la richiesta a %s."
 msgid "%s has a new story chapter"
 msgstr "%s ha un nuovo capitolo"
 
+msgid "%s has come back."
+msgstr "%s è tornato."
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s in mano: passa sulle colture che crescono."
 
@@ -221,6 +224,12 @@ msgstr "%s è senza attrezzi né paghetta (%s): dagli altre monete dalla sua sch
 
 msgid "%s is ready to collect"
 msgstr "%s è pronto da ritirare"
+
+msgid "%s is ready to finish on the island"
+msgstr "%s è pronto da completare sull'isola"
+
+msgid "%s is restored!"
+msgstr "%s è restaurato!"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s è così felice che benedice la fattoria: fino al mattino le colture crescono più in fretta e i pesci abboccano prima."
@@ -672,6 +681,9 @@ msgstr "Un serow si calma con il mangime per capre: lo fa il mulino del mangime.
 msgid "A sheep"
 msgstr "Una pecora"
 
+msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
+msgstr "Una nave salpa dal porto per l'isola del Faro: un vecchio villaggio di pescatori oltre il mare, il suo faro spento da anni. Noleggiala una volta e porterà te e la gente del paese di là quando vuoi."
+
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Un'abilità imparata dopo ne ha ancora bisogno: riprendi prima quella."
 
@@ -846,6 +858,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie arriva dalla spiaggia per augurare salute al paese. I bambini la disegnano sulle porte."
 
+msgid "An abalone"
+msgstr "Un abalone"
+
 msgid "An attraction: people come to enjoy it"
 msgstr "Un'attrazione: la gente viene a godersela"
 
@@ -857,6 +872,12 @@ msgstr "Una cattura epica!"
 
 msgid "An epic customer"
 msgstr "Un cliente epico"
+
+msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
+msgstr "Un vecchio villaggio di pescatori oltre il mare, il faro spento: ci si arriva in nave una volta noleggiata alla biglietteria del mercato."
+
+msgid "An old glass float"
+msgstr "Un vecchio galleggiante di vetro"
 
 msgid "An orchard"
 msgstr "Un frutteto"
@@ -953,6 +974,9 @@ msgstr "Zone ripulite: %d/%d · aperte: %d"
 
 msgid "Artisan"
 msgstr "Artigiano"
+
+msgid "Ashitaba herbs"
+msgstr "Erbe ashitaba"
 
 msgid "At least 2 letters"
 msgstr "Almeno 2 lettere"
@@ -1610,6 +1634,12 @@ msgstr "Negozio di amuleti"
 
 msgid "Charm stall"
 msgstr "Bancarella di amuleti"
+
+msgid "Charter the ship"
+msgstr "Noleggia la nave"
+
+msgid "Charter the ship at the market's ticket office"
+msgstr "Noleggia la nave alla biglietteria del mercato"
 
 msgid "Cheerful"
 msgstr "Allegro"
@@ -2792,6 +2822,9 @@ msgstr "Buona merce, brava gente. Tornerò ogni settimana!"
 
 msgid "Fine reward pack"
 msgstr "Pacco premio pregiato"
+
+msgid "Finish"
+msgstr "Completa"
 
 msgid "Finish all %d tasks today for the day's reward pack."
 msgstr "Completa oggi tutte le %d attività per il pacco del giorno."
@@ -4137,6 +4170,9 @@ msgstr "Koma"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "Koma sorveglia il cancello del santuario di giorno. Di notte viene al mercato, sempre dritto come un fuso."
 
+msgid "Kombu"
+msgstr "Kombu"
+
 msgid "Konta"
 msgstr "Konta"
 
@@ -4343,6 +4379,9 @@ msgstr "Livello 3: ancora più veloce; col sacco pieno porta i pesci a negozi, b
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Illumina la città con le lanterne e resta aperto dopo il tramonto."
+
+msgid "Lighthouse Island"
+msgstr "Isola del Faro"
 
 msgid "Lighting the lanterns…"
 msgstr "Si accendono le lanterne…"
@@ -5802,6 +5841,9 @@ msgstr "Luoghi"
 msgid "Places %d"
 msgstr "Postazioni %d"
 
+msgid "Places restored: %d of %d"
+msgstr "Luoghi restaurati: %d su %d"
+
 msgid "Plain planks"
 msgstr "Assi semplici"
 
@@ -6252,6 +6294,15 @@ msgstr "Rifornito"
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "Rifornimento fermo: il magazzino non ha più merce per questo posto. Raccogli o producine altra."
 
+msgid "Restore"
+msgstr "Restaura"
+
+msgid "Restore the places before it first."
+msgstr "Restaura prima i luoghi precedenti."
+
+msgid "Restored."
+msgstr "Restaurato."
+
 msgid "Resume"
 msgstr "Riprendi"
 
@@ -6405,6 +6456,9 @@ msgstr "Zucchero di canna di Ryukyu"
 msgid "Sacred grove"
 msgstr "Bosco sacro"
 
+msgid "Sail to the island"
+msgstr "Salpa verso l'isola"
+
 msgid "Sake"
 msgstr "Sake"
 
@@ -6489,11 +6543,23 @@ msgstr "Orata"
 msgid "Sea bream nigiri"
 msgstr "Nigiri di orata"
 
+msgid "Sea glass"
+msgstr "Vetro di mare"
+
+msgid "Sea glass in the driftwood"
+msgstr "Vetro di mare tra il legno"
+
+msgid "Sea salt"
+msgstr "Sale marino"
+
 msgid "Sea turtle"
 msgstr "Tartaruga marina"
 
 msgid "Sea urchin"
 msgstr "Riccio di mare"
+
+msgid "Sea urchins"
+msgstr "Ricci di mare"
 
 msgid "Search"
 msgstr "Cerca"
@@ -6708,6 +6774,9 @@ msgstr "Vongole shijimi"
 msgid "Ship crate"
 msgstr "Cassa della nave"
 
+msgid "Ship ticket office"
+msgstr "Biglietteria della nave"
+
 msgid "Shipper"
 msgstr "Armatore"
 
@@ -6731,6 +6800,9 @@ msgstr "Negozi"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "I negozi hanno bisogno di clienti, e i clienti di case."
+
+msgid "Shore rocks"
+msgstr "Scogli della riva"
 
 msgid "Shovel"
 msgstr "Pala"
@@ -7551,6 +7623,9 @@ msgstr "L'isola stessa: il traghetto attracca qui; il legno trasportato dal mare
 msgid "The island kitchen"
 msgstr "La cucina dell'isola"
 
+msgid "The island's ship"
+msgstr "La nave dell'isola"
+
 msgid "The islet shrine"
 msgstr "Il santuario dell'isolotto"
 
@@ -7586,6 +7661,12 @@ msgstr "Gli ultimi sette mercati"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "Meno tempo resta, meno costa accelerare."
+
+msgid "The lighthouse"
+msgstr "Il faro"
+
+msgid "The lighthouse shines again over the sea."
+msgstr "Il faro brilla di nuovo sul mare."
 
 msgid "The lighthouse shines again: the finale."
 msgstr "Il faro brilla di nuovo: il finale."
@@ -7674,6 +7755,9 @@ msgstr "La coda è piena"
 msgid "The recipe opens at"
 msgstr "La ricetta si apre al"
 
+msgid "The restoration has begun: come back when it is done."
+msgstr "Il restauro è iniziato: torna quando è finito."
+
 msgid "The river"
 msgstr "Il fiume"
 
@@ -7688,6 +7772,9 @@ msgstr "Lo scaffale è pieno: porta una merce a 0 per fare spazio"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Gli scaffali sono vuoti: clicca su una bancarella per metterci la merce."
+
+msgid "The ship is yours: the Lighthouse Island is open (Map)."
+msgstr "La nave è tua: l'isola del Faro è aperta (Mappa)."
 
 msgid "The south meadow"
 msgstr "Il prato a sud"
@@ -8166,6 +8253,9 @@ msgstr "Tsuru tesse al chiaro di luna. Porta un quadratino di stoffa, morbido co
 msgid "Turban shell"
 msgstr "Turbante di mare"
 
+msgid "Turban shells"
+msgstr "Turbanti"
+
 msgid "Turn"
 msgstr "Ruota"
 
@@ -8537,6 +8627,9 @@ msgstr "Ortensia selvatica"
 
 msgid "Wild mulberries"
 msgstr "More selvatiche"
+
+msgid "Wild nori"
+msgstr "Nori selvatica"
 
 msgid "Wild peach"
 msgstr "Pesco selvatico"

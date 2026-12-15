@@ -195,6 +195,9 @@ msgstr "%s 把请求的东西交给了 %s。"
 msgid "%s has a new story chapter"
 msgstr "%s的故事有了新章节"
 
+msgid "%s has come back."
+msgstr "%s回来了。"
+
 msgid "%s in hand: move over growing crops."
 msgstr "手里拿着%s：在生长中的作物上移动。"
 
@@ -221,6 +224,12 @@ msgstr "%s的工具和零用钱都用完了（%s）：在其卡片上给更多�
 
 msgid "%s is ready to collect"
 msgstr "%s的成品可以收取了"
+
+msgid "%s is ready to finish on the island"
+msgstr "岛上的%s可以完工了"
+
+msgid "%s is restored!"
+msgstr "%s修复好了！"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
@@ -672,6 +681,9 @@ msgstr "羚羊吃了山羊饲料就会安静下来：饲料坊可以制作。"
 msgid "A sheep"
 msgstr "一只绵羊"
 
+msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
+msgstr "一艘船从港口驶往灯塔岛：海那边的一个古老渔村，灯塔熄灭多年。租下一次，它就随时载你和镇民过去。"
+
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "之后学的技能还需要它：请先退回那个。"
 
@@ -846,6 +858,9 @@ msgstr "阿玛比埃"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "阿玛比埃从海边来，祝福小镇健康平安。孩子们会把她画在门上。"
 
+msgid "An abalone"
+msgstr "一只鲍鱼"
+
 msgid "An attraction: people come to enjoy it"
 msgstr "名胜：人们来游玩的地方"
 
@@ -857,6 +872,12 @@ msgstr "史诗级渔获！"
 
 msgid "An epic customer"
 msgstr "史诗级客人"
+
+msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
+msgstr "海那边的古老渔村，灯塔熄灭：在市场售票处租下船后即可前往。"
+
+msgid "An old glass float"
+msgstr "一个旧玻璃浮球"
 
 msgid "An orchard"
 msgstr "果园"
@@ -953,6 +974,9 @@ msgstr "已清理区域：%d/%d ・ 已开放：%d"
 
 msgid "Artisan"
 msgstr "匠人"
+
+msgid "Ashitaba herbs"
+msgstr "明日叶"
 
 msgid "At least 2 letters"
 msgstr "至少 2 个字"
@@ -1610,6 +1634,12 @@ msgstr "护身符店"
 
 msgid "Charm stall"
 msgstr "护身符摊"
+
+msgid "Charter the ship"
+msgstr "租下船"
+
+msgid "Charter the ship at the market's ticket office"
+msgstr "在市场售票处租船"
 
 msgid "Cheerful"
 msgstr "心情愉快"
@@ -2792,6 +2822,9 @@ msgstr "好货，好人。我每周都会来！"
 
 msgid "Fine reward pack"
 msgstr "精品奖励包"
+
+msgid "Finish"
+msgstr "完工"
 
 msgid "Finish all %d tasks today for the day's reward pack."
 msgstr "完成今天全部 %d 个任务，即可获得当日奖励包。"
@@ -4137,6 +4170,9 @@ msgstr "狛"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "狛白天守护神社大门。夜里他来集市，依旧站得笔直。"
 
+msgid "Kombu"
+msgstr "海带"
+
 msgid "Konta"
 msgstr "小狐太"
 
@@ -4343,6 +4379,9 @@ msgstr "3级：更快；袋满后，他会把鱼送到需要它们的商店、�
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
+
+msgid "Lighthouse Island"
+msgstr "灯塔岛"
 
 msgid "Lighting the lanterns…"
 msgstr "正在点亮灯笼…"
@@ -5802,6 +5841,9 @@ msgstr "地点"
 msgid "Places %d"
 msgstr "位置 %d"
 
+msgid "Places restored: %d of %d"
+msgstr "已修复的地方：%d/%d"
+
 msgid "Plain planks"
 msgstr "素木板"
 
@@ -6252,6 +6294,15 @@ msgstr "补货"
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "补货已停止：仓库里没有这家店的货了。去收获或制作吧。"
 
+msgid "Restore"
+msgstr "修复"
+
+msgid "Restore the places before it first."
+msgstr "先修复它之前的地方。"
+
+msgid "Restored."
+msgstr "已修复。"
+
 msgid "Resume"
 msgstr "继续"
 
@@ -6405,6 +6456,9 @@ msgstr "琉球黑糖"
 msgid "Sacred grove"
 msgstr "神圣树林"
 
+msgid "Sail to the island"
+msgstr "航向岛屿"
+
 msgid "Sake"
 msgstr "清酒"
 
@@ -6489,10 +6543,22 @@ msgstr "鲷鱼"
 msgid "Sea bream nigiri"
 msgstr "鲷鱼握寿司"
 
+msgid "Sea glass"
+msgstr "海玻璃"
+
+msgid "Sea glass in the driftwood"
+msgstr "浮木间的海玻璃"
+
+msgid "Sea salt"
+msgstr "海盐"
+
 msgid "Sea turtle"
 msgstr "海龟"
 
 msgid "Sea urchin"
+msgstr "海胆"
+
+msgid "Sea urchins"
 msgstr "海胆"
 
 msgid "Search"
@@ -6708,6 +6774,9 @@ msgstr "蚬"
 msgid "Ship crate"
 msgstr "商船货箱"
 
+msgid "Ship ticket office"
+msgstr "船票售票处"
+
 msgid "Shipper"
 msgstr "船运商"
 
@@ -6731,6 +6800,9 @@ msgstr "商店"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "店铺需要客人，客人需要住处。"
+
+msgid "Shore rocks"
+msgstr "海岸岩石"
 
 msgid "Shovel"
 msgstr "铁锹"
@@ -7551,6 +7623,9 @@ msgstr "岛屿本身：渡船在此停靠，海滩上会漂来浮木。"
 msgid "The island kitchen"
 msgstr "海边厨房"
 
+msgid "The island's ship"
+msgstr "岛上的船"
+
 msgid "The islet shrine"
 msgstr "小岛神祠"
 
@@ -7586,6 +7661,12 @@ msgstr "最近七次市集"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "剩余时间越少，加速越便宜。"
+
+msgid "The lighthouse"
+msgstr "灯塔"
+
+msgid "The lighthouse shines again over the sea."
+msgstr "灯塔再次照亮大海。"
 
 msgid "The lighthouse shines again: the finale."
 msgstr "灯塔再次亮起：终章。"
@@ -7674,6 +7755,9 @@ msgstr "队列已满"
 msgid "The recipe opens at"
 msgstr "配方解锁于"
 
+msgid "The restoration has begun: come back when it is done."
+msgstr "修复开始了：完工后再来。"
+
 msgid "The river"
 msgstr "河"
 
@@ -7688,6 +7772,9 @@ msgstr "货架满了：把一样商品减到 0 就能腾出位置"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "货架是空的：点击摊位摆上货物。"
+
+msgid "The ship is yours: the Lighthouse Island is open (Map)."
+msgstr "船归你了：灯塔岛开放了（地图）。"
 
 msgid "The south meadow"
 msgstr "南边草地"
@@ -8166,6 +8253,9 @@ msgstr "鹤在月光下织布。她带来一小块雪一样柔软的布，感谢
 msgid "Turban shell"
 msgstr "蝾螺"
 
+msgid "Turban shells"
+msgstr "蝾螺"
+
 msgid "Turn"
 msgstr "旋转"
 
@@ -8537,6 +8627,9 @@ msgstr "野生绣球"
 
 msgid "Wild mulberries"
 msgstr "野桑葚"
+
+msgid "Wild nori"
+msgstr "野生海苔"
 
 msgid "Wild peach"
 msgstr "野桃"

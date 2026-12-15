@@ -20,7 +20,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"island_restore", &"island_finish"]:
+	for action: StringName in [&"island_restore", &"island_finish", &"island_charter"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -52,6 +52,20 @@ static func is_open(state: GameState) -> bool:
 	return state.level >= OPEN_LEVEL
 
 
+## D832 (the owner: "first unlock the mother ship: a ticket office at the market"): the island's ship is chartered at
+## the ticket office (CHARTER: coins and materials, from OPEN_LEVEL); then the island can be visited.
+const CHARTER_COINS: int = 3000
+const CHARTER_ITEMS: Dictionary = {"plank": 20, "rope": 12, "nail": 10}
+
+
+static func ship(state: GameState) -> bool:
+	return bool(_i(state).get("ship", false))
+
+
+static func can_go(state: GameState) -> bool:
+	return is_open(state) and ship(state)
+
+
 static func restored(state: GameState, id: String) -> bool:
 	return (_i(state).restored as Array).has(id)
 
@@ -75,11 +89,33 @@ static func status(state: GameState, id: String) -> String:
 	if next_place(state) != id:
 		return "later"
 	var d: IslandPlaceData = place(id)
-	return "open" if d != null and state.level >= d.unlock_level and is_open(state) else "level"
+	return "open" if d != null and state.level >= d.unlock_level and can_go(state) else "level"
 
 
 static func left(state: GameState) -> int:
 	return maxi(0, int((_i(state).get("working", {}) as Dictionary).get("ready", 0)) - state.now())
+
+
+## D832: the ship chartered at the ticket office: the island opens.
+func _island_charter(_r: BackendRequest) -> BackendResult:
+	if not is_open(game):
+		return BackendResult.refuse("", &"locked")
+	if ship(game):
+		return BackendResult.refuse("", &"already")
+	if game.coins < CHARTER_COINS:
+		return BackendResult.refuse("", &"not_enough_coins")
+	for item: Variant in CHARTER_ITEMS:
+		if game.count(StringName(String(item))) < int(CHARTER_ITEMS[item]):
+			return BackendResult.refuse("", &"not_enough_materials")
+	game.coins -= CHARTER_COINS
+	game.spend("island", CHARTER_COINS)
+	for item: Variant in CHARTER_ITEMS:
+		game.add_item(StringName(String(item)), -int(CHARTER_ITEMS[item]))
+	_i(game)["ship"] = true
+	game.add_xp(80)
+	game.record(&"island_ship")
+	game.notify()
+	return BackendResult.accept("", {"ship": true})
 
 
 func _island_restore(r: BackendRequest) -> BackendResult:

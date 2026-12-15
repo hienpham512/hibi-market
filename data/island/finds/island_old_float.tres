@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"island_old_float"
+display_name = "An old glass float"
+group = &"driftwood"
+tool = &"tool_basket"
+item = &"ukidama"
+amount = Vector2i(1, 1)
+tier = 2
+respawn_seconds = 3600
+weight = 8.0
