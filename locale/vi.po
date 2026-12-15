@@ -1386,12 +1386,6 @@ msgstr "Bắt côn trùng trên những cây cổ thụ trong rừng."
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Bắt thú nhỏ nhẹ nhàng; không con nào bị thương."
 
-msgid "Catching:"
-msgstr "Câu:"
-
-msgid "Catching: %s"
-msgstr "Đang câu: %s"
-
 msgid "Catfish"
 msgstr "Cá trê"
 
@@ -2226,6 +2220,9 @@ msgstr "Emi chưa bao giờ bỏ lỡ lễ hội nào. Cô hỏi lễ hội ti�
 msgid "Emperor butterfly"
 msgstr "Bướm hoàng đế"
 
+msgid "Empty for now."
+msgstr "Hiện đang trống."
+
 msgid "Empty lot: what shall we build?"
 msgstr "Đất trống: xây gì đây?"
 
@@ -2720,6 +2717,9 @@ msgstr "Nhặt được gì ở chợ? Hãy mang đến đây. Đồ thất lạ
 
 msgid "Found: %s!"
 msgstr "Tìm thấy: %s!"
+
+msgid "Four order keepers at most."
+msgstr "Tối đa bốn người giữ đơn."
 
 msgid "Four order takers at most."
 msgstr "Tối đa bốn người nhận đơn."
@@ -3317,6 +3317,9 @@ msgstr "Thuê ca ngày (5 giờ sáng đến 7 giờ tối)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "Thuê ca đêm (7 giờ tối đến 5 giờ sáng)"
+
+msgid "Hire him first."
+msgstr "Hãy thuê ông trước."
 
 msgid "Hire one now"
 msgstr "Thuê ngay"
@@ -4559,6 +4562,9 @@ msgstr "Khách ban đêm"
 
 msgid "Night customers give 20% more"
 msgstr "Khách đêm trả thêm 20%"
+
+msgid "Night fishing"
+msgstr "Câu đêm"
 
 msgid "Night fishing needs:"
 msgstr "Câu đêm cần:"
@@ -6426,9 +6432,6 @@ msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
 msgid "Stepping stones"
 msgstr "Đá bước"
 
-msgid "Still missing: %s"
-msgstr "Vẫn còn thiếu: %s"
-
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Bày đầy sạp trước hoàng hôn, để khi yêu quái tới là có hàng."
 
@@ -7115,6 +7118,9 @@ msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Vùng nước này chưa phải của bạn: mua ở văn phòng đất đai"
+
+msgid "Those goods are kept for the orders."
+msgstr "Hàng đó được giữ cho đơn hàng."
 
 msgid "Three homes"
 msgstr "Ba ngôi nhà"
@@ -8372,9 +8378,6 @@ msgstr "khách trả chút tiền, +%d bầu không khí"
 
 msgid "wages %d銭 a day"
 msgstr "lương %d銭 mỗi ngày"
-
-msgid "whatever bites"
-msgstr "con gì cắn thì câu"
 
 msgid "×%d"
 msgstr "×%d"

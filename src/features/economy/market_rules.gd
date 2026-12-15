@@ -698,9 +698,14 @@ func _craft(r: BackendRequest) -> BackendResult:
 		return _no(&"queue_full")  # (polish-02 #8: every slot is making something)
 	if recipe.unlock_level > game.level:
 		return _no(&"locked")
+	# (D722, the owner: "the goods put aside for an order are reserved: other staff can't use them": a helper (not the
+	# order keeper, who makes them for the orders) uses only what the orders don't hold)
+	var by := String(r.payload.get("by", ""))
+	var keeper: bool = not by.is_empty() and game.staff.has(by) and String(game.staff[by].job) in ["orders", "errands"]
 	for item: Variant in recipe.inputs:
-		if game.count(StringName(item)) < int(recipe.inputs[item]):
-			return _no(&"missing_ingredients")
+		var free: int = game.count(StringName(item)) - (held_for_orders(game, String(item)) if not by.is_empty() and not keeper else 0)
+		if free < int(recipe.inputs[item]):
+			return _no(&"missing_ingredients" if game.count(StringName(item)) < int(recipe.inputs[item]) else &"held_for_orders")
 	for item: Variant in recipe.inputs:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
 	var job: Dictionary = {"recipe": String(recipe.id), "start": game.now(),
@@ -3075,6 +3080,17 @@ func _change_order(r: BackendRequest) -> BackendResult:
 const TAKERS_MOST: int = 4
 
 
+## D722 (the owner: "how many orders can be taken depends on the order takers and keepers: 2 takers and 1 keeper → 4,
+## 2 and 2 → 5…; at most 4 takers and 4 keepers; at least 3"): the taken orders' room: 3, or one more than the takers
+## and keepers together (each counted up to 4); a bigger room bought before is kept.
+const KEEPERS_MOST: int = 4
+
+
+static func order_room(state: GameState) -> int:
+	var staffed: int = mini(role_count(state, "take_orders"), TAKERS_MOST) + mini(role_count(state, "orders"), KEEPERS_MOST)
+	return maxi(maxi(OrderRules.SLOTS, staffed + 1), state.order_slots)
+
+
 ## D449: the taken orders an order taker took, still open.
 static func taker_orders(state: GameState) -> int:
 	var n: int = 0
@@ -3093,10 +3109,8 @@ func _take_order(r: BackendRequest) -> BackendResult:
 			return _no(&"bad_request")
 		if not taker_accepts(game, taker, who, game.offers[who]):
 			return _no(&"not_wanted")
-		if player_orders() >= game.order_slots:
+		if player_orders() >= order_room(game):
 			return _no(&"no_order_slot")
-		if taker_orders(game) >= TAKERS_MOST:
-			return _no(&"takers_full")  # (D449: four orders taken by the takers at a time)
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (a seller takes it: Common and Uncommon only, one order each)
 		if not game.staff.has(by) or not String(game.staff[by].job).begins_with("store:"):
@@ -3106,7 +3120,7 @@ func _take_order(r: BackendRequest) -> BackendResult:
 		for o: Variant in game.taken:
 			if String((o as Dictionary).get("staff", "")) == by:
 				return _no(&"staff_busy")
-	elif player_orders() >= game.order_slots:
+	elif player_orders() >= order_room(game):
 		return _no(&"no_order_slot")
 	var offer: Dictionary = game.offers[who]
 	var seconds: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
@@ -4075,6 +4089,8 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 				game.staff[x]["job"] = ""
 	elif job != "" and not HELPER_JOBS.has(job):
 		return _no(&"bad_request")
+	if job == "orders" and String(game.staff[who].job) != "orders" and role_count(game, "orders") >= KEEPERS_MOST:
+		return _no(&"too_many_keepers")  # (D722: four order keepers at most)
 	game.staff[who]["job"] = job
 	return _ok()
 

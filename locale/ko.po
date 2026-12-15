@@ -1386,12 +1386,6 @@ msgstr "숲의 오래된 나무에 있는 곤충을 잡아요."
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "작은 동물을 살며시 잡아요. 다치지 않아요."
 
-msgid "Catching:"
-msgstr "잡는 것:"
-
-msgid "Catching: %s"
-msgstr "낚는 중: %s"
-
 msgid "Catfish"
 msgstr "메기"
 
@@ -2226,6 +2220,9 @@ msgstr "에미는 축제를 한 번도 놓친 적이 없어요. 인사보다 먼
 msgid "Emperor butterfly"
 msgstr "왕오색나비"
 
+msgid "Empty for now."
+msgstr "지금은 비어 있어요."
+
 msgid "Empty lot: what shall we build?"
 msgstr "빈 땅: 무엇을 지을까요?"
 
@@ -2720,6 +2717,9 @@ msgstr "시장에서 뭔가 주웠나요? 여기로 가져오세요. 분실물�
 
 msgid "Found: %s!"
 msgstr "%s 발견!"
+
+msgid "Four order keepers at most."
+msgstr "주문 관리인은 최대 4명."
 
 msgid "Four order takers at most."
 msgstr "주문 담당은 최대 4명입니다."
@@ -3317,6 +3317,9 @@ msgstr "낮 근무 고용 (오전 5시~오후 7시)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "밤 근무 고용 (오후 7시~오전 5시)"
+
+msgid "Hire him first."
+msgstr "먼저 고용하세요."
 
 msgid "Hire one now"
 msgstr "지금 고용하기"
@@ -4559,6 +4562,9 @@ msgstr "밤 손님"
 
 msgid "Night customers give 20% more"
 msgstr "밤 손님이 20% 더 줘요"
+
+msgid "Night fishing"
+msgstr "밤낚시"
 
 msgid "Night fishing needs:"
 msgstr "밤낚시에 필요:"
@@ -6426,9 +6432,6 @@ msgstr "%d단계: %d칸, %d%% 빠름 · 레벨 %d"
 msgid "Stepping stones"
 msgstr "징검돌"
 
-msgid "Still missing: %s"
-msgstr "아직 부족: %s"
-
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "해 질 녘 전에 가판대를 채워 두면 요괴가 올 때 가득해요."
 
@@ -7115,6 +7118,9 @@ msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "이 물가는 아직 당신 것이 아니에요: 토지 사무소에서 사세요"
+
+msgid "Those goods are kept for the orders."
+msgstr "그 물건은 주문용으로 남겨 두었어요."
 
 msgid "Three homes"
 msgstr "집 세 채"
@@ -8372,9 +8378,6 @@ msgstr "방문객이 조금씩 내고, 분위기 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "급여 하루 %d銭"
-
-msgid "whatever bites"
-msgstr "무는 대로"
 
 msgid "×%d"
 msgstr "×%d"

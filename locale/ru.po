@@ -1386,12 +1386,6 @@ msgstr "Ловит насекомых на старых деревьях лес�
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Бережно ловит зверьков; никто не пострадает."
 
-msgid "Catching:"
-msgstr "Ловит:"
-
-msgid "Catching: %s"
-msgstr "Ловит: %s"
-
 msgid "Catfish"
 msgstr "Сом"
 
@@ -2226,6 +2220,9 @@ msgstr "Эми не пропускает ни одного праздника. �
 msgid "Emperor butterfly"
 msgstr "Большая пурпурница"
 
+msgid "Empty for now."
+msgstr "Пока пусто."
+
 msgid "Empty lot: what shall we build?"
 msgstr "Пустой участок: что построим?"
 
@@ -2720,6 +2717,9 @@ msgstr "Нашли что-то на рынке? Принесите сюда. В�
 
 msgid "Found: %s!"
 msgstr "Найдено: %s!"
+
+msgid "Four order keepers at most."
+msgstr "Не больше четырёх хранителей заказов."
 
 msgid "Four order takers at most."
 msgstr "Не больше четырёх приёмщиков заказов."
@@ -3317,6 +3317,9 @@ msgstr "Нанять на день (с 5:00 до 19:00)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "Нанять на ночь (с 19:00 до 5:00)"
+
+msgid "Hire him first."
+msgstr "Сначала наймите его."
 
 msgid "Hire one now"
 msgstr "Нанять сейчас"
@@ -4559,6 +4562,9 @@ msgstr "Ночные гости"
 
 msgid "Night customers give 20% more"
 msgstr "Ночные покупатели дают на 20% больше"
+
+msgid "Night fishing"
+msgstr "Ночная рыбалка"
 
 msgid "Night fishing needs:"
 msgstr "Для ночной рыбалки нужно:"
@@ -6426,9 +6432,6 @@ msgstr "Ступень %d: %d мест, на %d%% быстрее · уровен
 msgid "Stepping stones"
 msgstr "Камни-ступени"
 
-msgid "Still missing: %s"
-msgstr "Ещё не хватает: %s"
-
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Наполните прилавки до заката, чтобы к приходу духов всё было."
 
@@ -7115,6 +7118,9 @@ msgstr "Этот чай… моя покойная жена заваривала
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Эта вода ещё не ваша: купите её в земельной конторе"
+
+msgid "Those goods are kept for the orders."
+msgstr "Эти товары отложены для заказов."
 
 msgid "Three homes"
 msgstr "Три дома"
@@ -8372,9 +8378,6 @@ msgstr "гости немного платят, +%d атмосферы"
 
 msgid "wages %d銭 a day"
 msgstr "жалованье %d銭 в день"
-
-msgid "whatever bites"
-msgstr "что клюнет"
 
 msgid "×%d"
 msgstr "×%d"

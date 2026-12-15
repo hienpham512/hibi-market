@@ -36,7 +36,12 @@ func test_takers_follow_their_time_and_settings() -> void:
 	var o: Dictionary = game.taken[0]
 	assert_eq(String(o.get("taken_by", "")), "s02_momo", "taken by the taker")
 	assert_false(o.has("staff"), "the player's own order (prepared by the order keeper)")
-	game.order_slots = 1
+	# (D722: the room is 3, or one more than the takers and keepers together)
+	assert_eq(MarketRules.order_room(game), maxi(3, MarketRules.role_count(game, "take_orders") + MarketRules.role_count(game, "orders") + 1), "the room by the staff")
+	while game.taken.size() < MarketRules.order_room(game):
+		var filler: Dictionary = (game.taken[0] as Dictionary).duplicate(true)
+		filler["id"] = "fill%d" % game.taken.size()
+		game.taken.append(filler)
 	game.offers["c02_kenta"] = day_offer.duplicate(true)
 	assert_eq(backend.submit(BackendRequest.new(&"take_order", {"who": "c02_kenta", "taker": "s02_momo"})).error, &"no_order_slot", "within the player's slots")
 	game.free()

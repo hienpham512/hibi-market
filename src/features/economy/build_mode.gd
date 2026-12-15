@@ -928,6 +928,7 @@ func _put_down(p: PlaceBase) -> void:
 				_save_building(p, slot)
 			set_b.call(now_b)
 			session.push(func() -> void: set_b.call(was_b), func() -> void: set_b.call(now_b))
+			play.staff_refresh_now()  # (D724: its staff where it stands now)
 		"new":
 			_place_new(p, at)
 			return

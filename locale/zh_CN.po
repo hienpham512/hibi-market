@@ -1386,12 +1386,6 @@ msgstr "捕捉森林老树上的昆虫。"
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "轻轻地捉小动物，不会伤到它们。"
 
-msgid "Catching:"
-msgstr "要钓："
-
-msgid "Catching: %s"
-msgstr "正在钓：%s"
-
 msgid "Catfish"
 msgstr "鲶鱼"
 
@@ -2226,6 +2220,9 @@ msgstr "惠美从不错过任何祭典。她还没打招呼就先问下一场是
 msgid "Emperor butterfly"
 msgstr "大紫蛱蝶"
 
+msgid "Empty for now."
+msgstr "现在是空的。"
+
 msgid "Empty lot: what shall we build?"
 msgstr "空地：建点什么呢？"
 
@@ -2720,6 +2717,9 @@ msgstr "在市集捡到东西了吗？请送到这里。失物常出现在街上
 
 msgid "Found: %s!"
 msgstr "找到了：%s！"
+
+msgid "Four order keepers at most."
+msgstr "订单管理员最多4人。"
 
 msgid "Four order takers at most."
 msgstr "接单员最多4人。"
@@ -3317,6 +3317,9 @@ msgstr "雇白天的（早5点至晚7点）"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "雇夜里的（晚7点至早5点）"
+
+msgid "Hire him first."
+msgstr "先雇用他。"
 
 msgid "Hire one now"
 msgstr "现在就雇一个"
@@ -4559,6 +4562,9 @@ msgstr "夜晚的客人"
 
 msgid "Night customers give 20% more"
 msgstr "夜间客人多给20%"
+
+msgid "Night fishing"
+msgstr "夜钓"
 
 msgid "Night fishing needs:"
 msgstr "夜钓需要："
@@ -6426,9 +6432,6 @@ msgstr "阶段 %d：%d 个位置，快 %d%% · 等级 %d"
 msgid "Stepping stones"
 msgstr "踏脚石"
 
-msgid "Still missing: %s"
-msgstr "仍缺少：%s"
-
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "黄昏前给摊位上满货，妖怪来时货架是满的。"
 
@@ -7115,6 +7118,9 @@ msgstr "这茶……我过世的妻子就是这样泡的。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "这片水域还不是你的：去地政所买下"
+
+msgid "Those goods are kept for the orders."
+msgstr "这些货物是留给订单的。"
 
 msgid "Three homes"
 msgstr "三座房屋"
@@ -8372,9 +8378,6 @@ msgstr "游客会付一点钱，氛围 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "工资每天 %d銭"
-
-msgid "whatever bites"
-msgstr "什么咬钩钓什么"
 
 msgid "×%d"
 msgstr "×%d"

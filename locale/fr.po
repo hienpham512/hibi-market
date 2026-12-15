@@ -1386,12 +1386,6 @@ msgstr "Attrape les insectes sur les vieux arbres de la forêt."
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Attrape les petits animaux en douceur ; aucun n'est blessé."
 
-msgid "Catching:"
-msgstr "Pêche :"
-
-msgid "Catching: %s"
-msgstr "Pêche : %s"
-
 msgid "Catfish"
 msgstr "Poisson-chat"
 
@@ -2226,6 +2220,9 @@ msgstr "Emi ne rate jamais une fête. Elle demande quand aura lieu la prochaine 
 msgid "Emperor butterfly"
 msgstr "Grand mars japonais"
 
+msgid "Empty for now."
+msgstr "Vide pour l'instant."
+
 msgid "Empty lot: what shall we build?"
 msgstr "Terrain libre : que construire ?"
 
@@ -2720,6 +2717,9 @@ msgstr "Vous avez trouvé quelque chose au marché ? Apportez-le ici. On en trou
 
 msgid "Found: %s!"
 msgstr "Trouvé : %s !"
+
+msgid "Four order keepers at most."
+msgstr "Quatre gardiens des commandes au plus."
 
 msgid "Four order takers at most."
 msgstr "Quatre preneurs de commandes au plus."
@@ -3317,6 +3317,9 @@ msgstr "Embaucher pour le jour (5 h à 19 h)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "Embaucher pour la nuit (19 h à 5 h)"
+
+msgid "Hire him first."
+msgstr "Engagez-le d'abord."
 
 msgid "Hire one now"
 msgstr "En embaucher un"
@@ -4559,6 +4562,9 @@ msgstr "Clients de la nuit"
 
 msgid "Night customers give 20% more"
 msgstr "Les clients de nuit donnent 20 % de plus"
+
+msgid "Night fishing"
+msgstr "Pêche de nuit"
 
 msgid "Night fishing needs:"
 msgstr "La pêche de nuit demande :"
@@ -6426,9 +6432,6 @@ msgstr "Étape %d : %d places, %d%% plus rapide · niveau %d"
 msgid "Stepping stones"
 msgstr "Pas japonais"
 
-msgid "Still missing: %s"
-msgstr "Il manque encore : %s"
-
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Garnissez vos étals avant le crépuscule, pour qu'ils soient pleins à l'arrivée des esprits."
 
@@ -7115,6 +7118,9 @@ msgstr "Ce thé... ma défunte femme le préparait exactement ainsi."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Cette eau n'est pas encore à vous : achetez-la au bureau foncier"
+
+msgid "Those goods are kept for the orders."
+msgstr "Ces marchandises sont gardées pour les commandes."
 
 msgid "Three homes"
 msgstr "Trois maisons"
@@ -8372,9 +8378,6 @@ msgstr "les visiteurs paient un peu, +%d d'ambiance"
 
 msgid "wages %d銭 a day"
 msgstr "salaires %d銭 par jour"
-
-msgid "whatever bites"
-msgstr "ce qui mord"
 
 msgid "×%d"
 msgstr "×%d"

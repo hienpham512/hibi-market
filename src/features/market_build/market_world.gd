@@ -309,6 +309,9 @@ func _add_reflection(model: Node3D, center: Vector3) -> void:
 	card.top_level = true  # (on the water, upright whatever the lantern's turn)
 	model.add_child(card)
 	card.global_position = Vector3(center.x, LookDev.WATER_LEVEL + 0.02, center.z)
+	# (D724, the owner: "moving a building in build mode, its water must move right away": the streak keeps its place
+	# under the lantern, wherever the piece is moved)
+	card.set_meta(&"under", model.global_transform.affine_inverse() * card.global_position)
 	_reflections.append(card)
 	_aim_reflection(card)
 
@@ -323,6 +326,10 @@ func _aim_reflection(card: MeshInstance3D) -> void:
 		return
 	to_cam = to_cam.normalized()
 	var base: Vector3 = card.get_meta(&"base", card.global_position)
+	var holder := card.get_parent() as Node3D
+	if holder != null and card.has_meta(&"under"):
+		base = holder.global_transform * (card.get_meta(&"under") as Vector3)
+		base.y = LookDev.WATER_LEVEL + 0.02
 	card.set_meta(&"base", base)
 	card.global_rotation = Vector3(0, atan2(to_cam.x, to_cam.y), 0)
 	card.global_position = base + Vector3(to_cam.x, 0, to_cam.y) * 1.8  # (it starts under the lantern)
@@ -331,6 +338,13 @@ func _aim_reflection(card: MeshInstance3D) -> void:
 
 func _process(delta: float) -> void:
 	_reflect_wait -= delta
+	for card: MeshInstance3D in _reflections:  # (D724: a moved piece's streak follows it at once)
+		if is_instance_valid(card) and card.get_parent() is Node3D and card.has_meta(&"under"):
+			var holder := card.get_parent() as Node3D
+			var want: Vector3 = holder.global_transform * (card.get_meta(&"under") as Vector3)
+			var had: Vector3 = card.get_meta(&"base", want)
+			if Vector2(want.x - had.x, want.z - had.z).length() > 0.05:
+				_aim_reflection(card)
 	if _reflect_wait > 0.0 or _reflections.is_empty():
 		return
 	_reflect_wait = 0.25  # (the camera turns slowly: four times a second is enough)

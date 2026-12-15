@@ -1386,12 +1386,6 @@ msgstr "森の古木にいる虫を捕まえる。"
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "小さな動物をそっと捕まえる。傷つけません。"
 
-msgid "Catching:"
-msgstr "釣るもの："
-
-msgid "Catching: %s"
-msgstr "狙い：%s"
-
 msgid "Catfish"
 msgstr "ナマズ"
 
@@ -2226,6 +2220,9 @@ msgstr "恵美はお祭りを一度も逃しません。あいさつより先に
 msgid "Emperor butterfly"
 msgstr "オオムラサキ"
 
+msgid "Empty for now."
+msgstr "いまは空です。"
+
 msgid "Empty lot: what shall we build?"
 msgstr "空き地：何を建てよう？"
 
@@ -2720,6 +2717,9 @@ msgstr "市場で何か拾いましたか？ここへ届けてください。落
 
 msgid "Found: %s!"
 msgstr "%sを見つけた！"
+
+msgid "Four order keepers at most."
+msgstr "注文係は4人まで。"
 
 msgid "Four order takers at most."
 msgstr "注文取りは4人までです。"
@@ -3317,6 +3317,9 @@ msgstr "昼に雇う（朝5時〜夜7時）"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "夜に雇う（夜7時〜朝5時）"
+
+msgid "Hire him first."
+msgstr "まず雇いましょう。"
 
 msgid "Hire one now"
 msgstr "今すぐ雇う"
@@ -4559,6 +4562,9 @@ msgstr "夜のお客さま"
 
 msgid "Night customers give 20% more"
 msgstr "夜のお客さんが20%多くはずむ"
+
+msgid "Night fishing"
+msgstr "夜釣り"
 
 msgid "Night fishing needs:"
 msgstr "夜釣りに必要："
@@ -6426,9 +6432,6 @@ msgstr "段階%d：%d枠、%d%%速い・レベル%d"
 msgid "Stepping stones"
 msgstr "飛び石"
 
-msgid "Still missing: %s"
-msgstr "まだ足りない：%s"
-
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "日暮れ前に屋台を満たし、妖怪が来たときに品が揃っているように。"
 
@@ -7115,6 +7118,9 @@ msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "この水辺はまだあなたのものではありません：土地役所で買えます"
+
+msgid "Those goods are kept for the orders."
+msgstr "その品は注文のために取ってあります。"
 
 msgid "Three homes"
 msgstr "家が三軒"
@@ -8372,9 +8378,6 @@ msgstr "来客が少しお金を落とし、雰囲気 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "給料 1日%d銭"
-
-msgid "whatever bites"
-msgstr "食いつくものなら何でも"
 
 msgid "×%d"
 msgstr "×%d"

@@ -8102,3 +8102,25 @@ it". The farm's own workshops (the tea roaster, the sweets kitchen…) are alway
 be missing. A good being made, or waiting in a workshop's queue, is told as "being made at the …: ready in m:ss" (or
 "ready: collect it"). The order keeper's rush now covers what the orders need and what those are made from (two steps),
 and a workshop's batch whose queue holds one of them.
+
+## D722 — Order takers and keepers: the room for orders, the farm's first, reserved goods, rushing for room (15 Dec 2026)
+The owner: "order takers take first what is available on the farm, else any; the order keeper allowed to rush prepares:
+goods in stock go to the order at once, reserved, so other staff can't use them; no free plot or factory slot: rush the
+plots and slots to make room for the order's goods, then rush those; trees too; what the keeper makes, other staff
+can't touch until the order is delivered or runs out; the number of orders taken depends on the takers and keepers
+(2 takers and 1 keeper: 4; 2 and 2: 5…), at most 4 takers and 4 keepers, at least 3". MarketRules.order_room: 3, or one
+more than the takers and keepers together (4 of each at most counted), a bigger room bought before kept; at most 4
+keepers (too_many_keepers). Takers score an order whose goods are all in the storehouse (beyond what orders hold) first,
+then by how many are. A helper other than the order keeper can't use goods the orders hold in a recipe (sellers already
+couldn't shelve them). The keeper, allowed to rush, rushes what the orders wait on and what it is made from; with no
+free plot for a needed crop he rushes and harvests a plot growing something else; with a needed good's workshop full,
+its batch is rushed and collected; then plants or starts the good and rushes it on his next turns.
+
+## D723 — Old Tetsu's own window (15 Dec 2026)
+The owner: "make a proper modal for Tetsu". A window with his portrait: Old Tetsu (level, days left, day or night,
+his bag fish by fish, Collect, Hire when his days are up, training), What to catch, Night fishing (have / need, Teach).
+
+## D724 — Staff appear at once; a moved building's staff and water move with it (15 Dec 2026)
+The owner: "a hired staff should appear right away; moving a building with staff or water in build mode, they move right
+away too". A hire, a job change or a dismissal shows the staff at once (staff_refresh_now); a building set down in
+build mode re-places its sellers at its counter; the lantern's streak on the water follows its piece.

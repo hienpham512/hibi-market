@@ -949,7 +949,7 @@ func open_orders(tab: int = -1) -> void:
 
 
 func _orders_taken(w: CatalogWindow) -> void:
-	w.note(tr("Taken orders") + "  %d/%d" % [game.taken.size(), game.order_slots])
+	w.note(tr("Taken orders") + "  %d/%d" % [game.taken.size(), MarketRules.order_room(game)])
 	if game.taken.is_empty():
 		w.note(tr("No orders taken: click a customer with an order bubble."))
 	for o: Variant in game.taken:
@@ -1788,6 +1788,8 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 				return BackendResult.refuse("", &"cancelled")
 	var before: Dictionary = StateDiff.snapshot(game) if REWARD_ACTIONS.has(action) else {}
 	var result: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
+	if result.accepted and action in [&"hire_staff", &"assign_staff", &"let_go"]:
+		staff_refresh_now.call_deferred()  # (D724, the owner: "a hired helper should appear right away")
 	if not result.accepted:
 		if result.error != &"cancelled":
 			hud.toast(_reason(result.error))
@@ -1899,6 +1901,10 @@ func _reason(error: StringName) -> String:
 			return tr("Open this water first (Tama's farm store, Waters).")
 		&"too_many_takers":
 			return tr("Four order takers at most.")
+		&"too_many_keepers":
+			return tr("Four order keepers at most.")
+		&"held_for_orders":
+			return tr("Those goods are kept for the orders.")
 		&"store_full_of_staff":
 			return tr("That store has all the sellers it can hold: upgrade it for more.")
 		&"storehouse_full":
@@ -5558,7 +5564,7 @@ func open_offer(p: PlaceBase, who: String) -> void:
 		b.amounts(reward)
 		var secs: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
 		b.amounts([["clock", OrderRings.time_text(secs)]])
-		var full: bool = (game.rules as MarketRules).player_orders() >= game.order_slots
+		var full: bool = (game.rules as MarketRules).player_orders() >= MarketRules.order_room(game)
 		b.action("check", tr("Take") if not full else tr("All order slots are full: deliver one first."), func() -> void: _take(who), not full, "", &"primary")
 		b.action("close", tr("Not today"), func() -> void: _decline(who)))
 
@@ -8915,6 +8921,65 @@ func _keeper_rush(who: String, need_in: Dictionary) -> bool:
 			return true
 		if r.error == &"rush_cap" or r.error == &"not_allowed" or r.error == &"not_enough_coins":
 			return false
+	return await _keeper_make_room(who, need)
+
+
+## D722 (the owner: "no free plot or factory slot: the order keeper rushes the plots and slots to free them for the
+## order's goods, then rushes those"): a needed crop with every plot busy growing something else: one of those plots
+## rushed and harvested; a needed good whose workshop has every slot busy: its batch rushed and collected. The freed
+## plot or slot is then used by his usual work, and what he plants or starts is rushed on his next turns.
+func _keeper_make_room(who: String, need: Dictionary) -> bool:
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	if farm == null or farm.layout == null:
+		return false
+	var crop_needed: bool = false
+	for id: Variant in need:
+		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if it != null and it.kind == ItemData.Kind.CROP:
+			crop_needed = true
+	if crop_needed:
+		var free_plot: bool = false
+		var busy: Array[String] = []
+		for i: int in farm.layout.pieces.size():
+			var k: int = farm.layout.pieces[i].kind
+			if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
+				continue
+			var key := field_key(i)
+			if _plot_locked(farm, i):
+				continue
+			if MarketRules.growth(game, key) < 0.0:
+				free_plot = true
+				break
+			if not need.has(String((game.fields.get(key, {}) as Dictionary).get("crop", ""))):
+				busy.append(key)
+		if not free_plot:
+			for key: String in busy:
+				if MarketRules.rush_left(game, "field", key) <= 0:
+					continue
+				var r: BackendResult = await _staff_ask(&"rush", {"kind": "field", "key": key, "pay": "coins"}, who)
+				if r.accepted:
+					await _staff_ask(&"harvest", {"field": key}, who)
+					return true
+				if r.error in [&"rush_cap", &"not_allowed", &"not_enough_coins"]:
+					return false
+	for id: Variant in need:  # (a needed good's workshop full: its front batch rushed and collected)
+		for rc: RecipeData in game.recipes.values():
+			if String(rc.output) != String(id):
+				continue
+			var ws: String = String(rc.workshop)
+			if not game.crafting.has(ws):
+				break
+			var step: int = MarketRules.factory_step(game, ws)
+			if 1 + (game.queues.get(ws, []) as Array).size() < MarketRules.queue_size(step):
+				break  # (a slot is free)
+			if MarketRules.rush_left(game, "craft", ws) > 0:
+				var r2: BackendResult = await _staff_ask(&"rush", {"kind": "craft", "key": ws, "pay": "coins"}, who)
+				if r2.accepted:
+					await _staff_ask(&"collect", {"workshop": ws}, who)
+					return true
+				if r2.error in [&"rush_cap", &"not_allowed", &"not_enough_coins"]:
+					return false
+			break
 	return false
 
 
@@ -9240,6 +9305,17 @@ func _taker_turn(who: String) -> void:
 		for id: Variant in offer.get("items", {}):
 			if (s.prefer as Array).has(String(id)):
 				score += 10000.0
+		# (D722, the owner: "the order taker takes first what the farm has; if none, any"): all its goods in the storehouse
+		# (beyond what the orders already hold) first, then the most of them
+		var have_all: bool = true
+		var have_some: int = 0
+		for id: Variant in offer.get("items", {}):
+			var free: int = game.count(StringName(String(id))) - MarketRules.held_for_orders(game, String(id))
+			if free >= int(offer.items[id]):
+				have_some += 1
+			else:
+				have_all = false
+		score += (1000000.0 if have_all else 0.0) + 50000.0 * have_some
 		if score > best_score:
 			best_score = score
 			best = String(customer)
@@ -9378,7 +9454,11 @@ func _show_sellers(market: MarketBase) -> void:
 	for who: Variant in _seller_nodes.keys():
 		var c := _seller_nodes[who] as MarketCharacter
 		var job := String(game.staff.get(who, {}).get("job", ""))
-		if not is_instance_valid(c) or not job.begins_with("store:") or String(c.get_meta(&"store", "")) != job:
+		var slot_now: BuildingSlot = market.layout.building(StringName(job.trim_prefix("store:"))) if job.begins_with("store:") else null
+		var moved: bool = is_instance_valid(c) and slot_now != null and (c.get_meta(&"slot_at", slot_now.position) as Vector3).distance_to(slot_now.position) > 0.05 \
+			or (is_instance_valid(c) and slot_now != null and not is_equal_approx(float(c.get_meta(&"slot_yaw", slot_now.yaw_degrees)), slot_now.yaw_degrees))
+		# (D724: their place moved in build mode: they stand at its counter again at once)
+		if not is_instance_valid(c) or not job.begins_with("store:") or String(c.get_meta(&"store", "")) != job or moved:
 			if is_instance_valid(c):
 				c.queue_free()
 			_seller_nodes.erase(who)
@@ -9410,11 +9490,28 @@ func _show_sellers(market: MarketBase) -> void:
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
 		c.position = counter - slot.front() * 0.4 + side * (1.35 + 0.7 * n)
 		c.set_meta(&"store", job)
+		c.set_meta(&"slot_at", slot.position)
+		c.set_meta(&"slot_yaw", slot.yaw_degrees)
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
 		_name_plate(c, String(who), data.height_m * tall_k + (FarmLife.NIGHT_FLOAT if tall_k > 1.0 else 0.0))  # (D423)
 		_seller_nodes[who] = c
+
+
+## D724 (the owner: "hired staff should appear right away; moving a building in build mode, its staff move at once"):
+## the farm's helpers and the market's sellers and order takers shown as the staff are now, without waiting for the
+## next staff round.
+func staff_refresh_now() -> void:
+	if places == null:
+		return
+	var farm := places.places.get(&"farm") as FarmBase
+	if farm != null and farm.life != null:
+		farm.life.refresh_staff()
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.layout != null:
+		_show_sellers(market)
+		_show_takers(market)
 
 
 ## D413: the sellers at a store show its work: a sale served, stock put out.
@@ -13398,96 +13495,145 @@ func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
 	return waited < most
 
 
-## His card: free, hire him; hired, his basket to collect, what his level does, training and night fishing.
+## D723 (the owner: "make a proper modal for Tetsu"): his window: Old Tetsu (how he is, his bag fish by fish, Collect,
+## Hire when his days are up, his level and training), What to catch (from the Fish Book), Night fishing (what it
+## needs, have / need, and Teach).
 func open_tetsu(market: MarketBase, part: String) -> void:
 	var e: Dictionary = _tetsu.get(part, {})
-	var c := e.get("node") as Node3D
-	if c == null:
+	if (e.get("node") as Node3D) == null:
 		return
 	var info: Dictionary = MarketRules.water_plots(market.terrain).get(part, {})
-	var water: String = tr(String(WATER_NAMES.get(String(info.get("water", "")), "")))
-	hud.bubble.open(c.position + Vector3(0, 2.4, 0), market.camera, func(b: ActionBubble) -> void:
-		b.header("portrait:c08_tetsu", tr("Old Tetsu") + " · " + water)
-		var t: Dictionary = game.tetsu.get(part, {})
-		var hired: bool = not t.is_empty() and TownServices.tetsu_hired(game, t)
-		var n: int = TownServices.basket_count(t) if not t.is_empty() else 0
-		# (D704: a hire is 30 game days; hired again any time, the days added on; no fee to fish again)
-		var hire := func() -> void:
+	_tetsu_pick = (game.tetsu.get(part, {}) as Dictionary).get("order", []).duplicate()
+	var w := CatalogWindow.new()
+	w.title = tr("Old Tetsu") + "  ·  " + tr(String(WATER_NAMES.get(String(info.get("water", "")), "")))
+	w.face = load("res://assets/textures/portraits/c08_tetsu.png") as Texture2D if ResourceLoader.exists("res://assets/textures/portraits/c08_tetsu.png") else null
+	w.info_for = open_info
+	w.tabs = [["fishing_rod", tr("Old Tetsu"), func(win: CatalogWindow) -> void: _fill_tetsu_main(win, market, part)],
+		["ayu", tr("What to catch"), func(win: CatalogWindow) -> void: _fill_tetsu_order(win, market, part)],
+		["daynight", tr("Night fishing"), func(win: CatalogWindow) -> void: _fill_tetsu_night(win, part)]]
+	open_window(w)
+
+
+func _fill_tetsu_main(w: CatalogWindow, _market: MarketBase, part: String) -> void:
+	var t: Dictionary = game.tetsu.get(part, {})
+	var hired: bool = not t.is_empty() and TownServices.tetsu_hired(game, t)
+	var n: int = TownServices.basket_count(t) if not t.is_empty() else 0
+	var level: int = int(t.get("level", 1))
+	if not hired:  # (D717: hired again only once his 30 days are over)
+		var ask_l: Label = _wrapped(tr("My 30 days are up. Hire me again?") if not t.is_empty() else
+			tr("A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."), 12, Color("ffd27a"))
+		ask_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		w.row(ask_l)
+		var hire_b: Button = UiStyle.button(tr("Hire for 30 days") + "  ·  " + Money.t("%d銭") % TownServices.TETSU_HIRE, 12)
+		hire_b.icon = Icons.best("person")
+		hire_b.add_theme_constant_override(&"icon_max_width", 24)
+		hire_b.disabled = game.coins < TownServices.TETSU_HIRE
+		hire_b.pressed.connect(func() -> void:
 			var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
 			if r.accepted:
 				_tetsu_ended_told.erase(part)
 				_sound(&"chime")
-				hud.bubble.close()
 				hud.toast(tr("Old Tetsu fishes here for %d days.") % TownServices.tetsu_days_left(game, game.tetsu[part]))
-		if n > 0:
-			b.action("storehouse", tr("Collect"), func() -> void:
-				var rc: BackendResult = await ask(&"tetsu_collect", {"part": part})
-				if rc.accepted:
-					_sound(&"harvest")
-					hud.bubble.close()
-					for f: Variant in (rc.data.items as Dictionary):
-						_fly_from(market, c.position + Vector3(0, 1.4, 0), String(f), "storehouse", mini(4, int(rc.data.items[f])))
-				, true, "×%d" % n, &"primary")
-		if not hired:  # (D717: hired again only once his 30 days are over)
-			b.text(tr("My 30 days are up. Hire me again?") if not t.is_empty() else
-				tr("A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."))
-			b.action("person", tr("Hire for 30 days"), hire, game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
-			return
-		var level: int = int(t.get("level", 1))
-		var does: String = [tr("Level 1: he fishes until his bag holds 12, then waits for you to collect it."),
+				_refresh_window())
+		w.row(hire_b)
+	else:
+		var facts := HFlowContainer.new()
+		facts.add_theme_constant_override(&"h_separation", 22)
+		facts.add_child(Icons.amount("star", tr("Level %d") % level, 26.0, UiPanel.TEXT))
+		facts.add_child(Icons.amount("clock", tr("Hired: %d days left.") % TownServices.tetsu_days_left(game, t), 26.0, UiPanel.TEXT))
+		facts.add_child(Icons.amount("daynight", tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only."), 26.0, UiPanel.TEXT))
+		facts.set_meta(&"no_card", true)
+		w.row(facts)
+		var does: Label = _wrapped([tr("Level 1: he fishes until his bag holds 12, then waits for you to collect it."),
 			tr("Level 2: quicker, and two kinds to order."),
-			tr("Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them.")][level - 1]
-		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
-		b.text((tr("Fishing: %d of %d in his bag.") if TownServices.tetsu_fishing(t) else tr("His bag is full: %d of %d.")) % [n, TownServices.TETSU_BASKET]
-			+ "  " + tr("Hired: %d days left.") % TownServices.tetsu_days_left(game, t))
-		if level < 3:
-			var cost: int = TownServices.TETSU_LEVEL_COST[level + 1]
-			b.action("star", tr("Train to level %d") % (level + 1), func() -> void:
-				var rl: BackendResult = await ask(&"tetsu_level", {"part": part})
-				if rl.accepted:
-					_sound(&"fanfare")
-					hud.bubble.close()
-					hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level)),
-				game.coins >= cost, Money.t("%d銭") % cost, &"buy")
-		var order: Array = t.get("order", [])  # (D690: what he catches: the player's choice from their Fish Book)
-		if order.is_empty():
-			b.text(tr("Catching: %s") % tr("whatever bites"))
-		else:  # (D701, the owner: "show the chosen catches here too": each its picture and name)
-			b.text(tr("Catching:"))
-			b.amounts(order.map(func(id: Variant) -> Array: return [String(id), _thing_name(String(id)), UiStyle.GOOD]), 34.0)
-		b.action("ayu", tr("What to catch"), func() -> void:
-			hud.bubble.close()
-			open_tetsu_order(market, part), true, "%d/%d" % [order.size(), TownServices.tetsu_kinds(level)])
-		if not bool(t.get("night", false)):
-			# (D666, the owner: "show how many there are and how many are missing": each with its picture, have / need,
-			# red while short, and how many more)
-			var can: bool = game.fox >= TownServices.TETSU_NIGHT_FOX and TownServices.TETSU_NIGHT_ITEMS.keys().all(func(id: Variant) -> bool:
-				return game.count(StringName(String(id))) >= int(TownServices.TETSU_NIGHT_ITEMS[id]))
-			b.text(tr("Night fishing needs:"))
-			var pairs: Array = [["kokorozuke", "%d/%d" % [mini(game.fox, TownServices.TETSU_NIGHT_FOX), TownServices.TETSU_NIGHT_FOX],
-				UiStyle.GOOD if game.fox >= TownServices.TETSU_NIGHT_FOX else Color(1.0, 0.5, 0.45)]]
-			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
-				var have: int = game.count(StringName(String(id)))
-				var want: int = int(TownServices.TETSU_NIGHT_ITEMS[id])
-				pairs.append([String(id), "%d/%d" % [mini(have, want), want], UiStyle.GOOD if have >= want else Color(1.0, 0.5, 0.45)])
-			b.amounts(pairs.slice(0, 3), 34.0)  # (D673, the owner: "the icons are too small to see")
-			b.amounts(pairs.slice(3), 34.0)
-			var short: Array = []
-			for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
-				var miss: int = int(TownServices.TETSU_NIGHT_ITEMS[id]) - game.count(StringName(String(id)))
-				if miss > 0:
-					short.append("%s ×%d" % [Icons.name_of(String(id)), miss])
-			if game.fox < TownServices.TETSU_NIGHT_FOX:
-				short.push_front(Money.t("%d心付") % (TownServices.TETSU_NIGHT_FOX - game.fox))
-			if not short.is_empty():
-				b.text(tr("Still missing: %s") % ", ".join(short))
-			b.action("daynight", tr("Teach night fishing"), func() -> void:
-				var rn: BackendResult = await ask(&"tetsu_night", {"part": part})
-				if rn.accepted:
-					_sound(&"fanfare")
-					hud.bubble.close()
-					hud.toast(tr("Old Tetsu fishes by lantern light at night now.")),
-				can, Money.t("%d心付") % TownServices.TETSU_NIGHT_FOX, &"buy"))
+			tr("Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them.")][level - 1], 10, Color(UiPanel.TEXT, 0.8))
+		does.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		w.row(does)
+	if t.is_empty():
+		return
+	# his bag, fish by fish
+	w.row(_plain((tr("Fishing: %d of %d in his bag.") if TownServices.tetsu_fishing(t) else tr("His bag is full: %d of %d.")) % [n, TownServices.TETSU_BASKET],
+		12, Color("ffd27a")))
+	var bag := HFlowContainer.new()
+	bag.add_theme_constant_override(&"h_separation", 16)
+	bag.add_theme_constant_override(&"v_separation", 8)
+	for f: Variant in (t.get("basket", {}) as Dictionary):
+		var fish_b := HBoxContainer.new()  # (each fish big enough to see: its picture, name and how many)
+		fish_b.add_theme_constant_override(&"separation", 8)
+		var fp := TextureRect.new()
+		fp.texture = Icons.best(String(f))
+		fp.custom_minimum_size = Vector2(52, 52)
+		fp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fish_b.add_child(fp)
+		var fl: Label = _plain(_thing_name(String(f)) + "  ×%d" % int(t.basket[f]), 12, UiPanel.TEXT)
+		fl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fish_b.add_child(fl)
+		bag.add_child(fish_b)
+	if n == 0:
+		bag.add_child(_plain(tr("Empty for now."), 10, Color(UiPanel.TEXT, 0.6)))
+	bag.set_meta(&"no_card", true)
+	w.row(bag)
+	if n > 0:
+		var take: Button = UiStyle.button(tr("Collect") + "  ×%d" % n, 12)
+		take.icon = Icons.best("storehouse")
+		take.add_theme_constant_override(&"icon_max_width", 24)
+		take.pressed.connect(func() -> void:
+			var rc: BackendResult = await ask(&"tetsu_collect", {"part": part})
+			if rc.accepted:
+				_sound(&"harvest")
+				for f: Variant in (rc.data.items as Dictionary):
+					hud.fly(String(f), get_viewport().get_visible_rect().size * 0.5, "storehouse", mini(4, int(rc.data.items[f])))
+				_refresh_window())
+		w.row(take)
+	if hired and level < 3:  # (his training)
+		var cost: int = TownServices.TETSU_LEVEL_COST[level + 1]
+		var train: Button = UiStyle.button(tr("Train to level %d") % (level + 1) + "  ·  " + Money.t("%d銭") % cost, 11)
+		train.icon = Icons.best("star")
+		train.add_theme_constant_override(&"icon_max_width", 22)
+		train.disabled = game.coins < cost
+		train.pressed.connect(func() -> void:
+			var rl: BackendResult = await ask(&"tetsu_level", {"part": part})
+			if rl.accepted:
+				_sound(&"fanfare")
+				hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level))
+				_refresh_window())
+		w.row(train)
+
+
+func _fill_tetsu_night(w: CatalogWindow, part: String) -> void:
+	var t: Dictionary = game.tetsu.get(part, {})
+	if bool(t.get("night", false)):
+		w.note(tr("Old Tetsu fishes by lantern light at night now."))
+		return
+	if t.is_empty():
+		w.note(tr("Hire him first."))
+		return
+	w.row(_plain(tr("Night fishing needs:"), 12, Color("ffd27a")))
+	var bad := Color(1.0, 0.5, 0.45)
+	var can: bool = game.fox >= TownServices.TETSU_NIGHT_FOX
+	var needs := HFlowContainer.new()
+	needs.add_theme_constant_override(&"h_separation", 20)
+	needs.add_child(Icons.amount("kokorozuke", "%d/%d" % [mini(game.fox, TownServices.TETSU_NIGHT_FOX), TownServices.TETSU_NIGHT_FOX], 32.0,
+		UiStyle.GOOD if game.fox >= TownServices.TETSU_NIGHT_FOX else bad))
+	for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+		var have: int = game.count(StringName(String(id)))
+		var want: int = int(TownServices.TETSU_NIGHT_ITEMS[id])
+		can = can and have >= want
+		needs.add_child(Icons.amount(String(id), "%d/%d" % [mini(have, want), want], 32.0, UiStyle.GOOD if have >= want else bad))
+	needs.set_meta(&"no_card", true)
+	w.row(needs)
+	var teach: Button = UiStyle.button(tr("Teach night fishing"), 12)
+	teach.icon = Icons.best("daynight")
+	teach.add_theme_constant_override(&"icon_max_width", 22)
+	teach.disabled = not can
+	teach.pressed.connect(func() -> void:
+		var rn: BackendResult = await ask(&"tetsu_night", {"part": part})
+		if rn.accepted:
+			_sound(&"fanfare")
+			hud.toast(tr("Old Tetsu fishes by lantern light at night now."))
+			_refresh_window())
+	w.row(teach)
 
 
 ## Where to sit by the water near a point: [seat (on dry land at the very edge), the flat way to the water]; [] none.
@@ -13528,10 +13674,9 @@ var _tetsu_pick: Array = []
 
 func open_tetsu_order(market: MarketBase, part: String) -> void:
 	_tetsu_pick = (game.tetsu.get(part, {}) as Dictionary).get("order", []).duplicate()
-	var w := CatalogWindow.new()
-	w.title = tr("Old Tetsu") + "  ·  " + tr("What to catch")
-	w.tabs = [["ayu", tr("What to catch"), func(win: CatalogWindow) -> void: _fill_tetsu_order(win, market, part)]]
-	open_window(w)
+	open_tetsu(market, part)
+	if _window != null:
+		_window.show_tab(1)
 
 
 func _fill_tetsu_order(w: CatalogWindow, market: MarketBase, part: String) -> void:
