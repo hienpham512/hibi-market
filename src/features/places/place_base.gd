@@ -416,7 +416,7 @@ static func _fit_to_footprint(model: Node3D, d: BuildPieceData, level: int) -> v
 func _banner_for(slot: BuildingSlot) -> NameBanner:
 	var t: TownBuildingData = slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
 	if t != null:
-		if t.kind == TownBuildingData.Kind.HOME:
+		if t.kind == TownBuildingData.Kind.HOME and not NameBanner.DESIGNS.has(String(t.id)):  # (D697: the ryokan has its sign)
 			return null
 		var pic: Texture2D = Icons.get_icon(BuildingEmblem._family_item(game, String(t.sells))) if t.kind == TownBuildingData.Kind.SHOP else null
 		if pic == null and not t.icon.is_empty():
@@ -424,13 +424,15 @@ func _banner_for(slot: BuildingSlot) -> NameBanner:
 		# (D687: each kind its own sign: a restaurant's noren, an attraction's vermilion frame, a shop's kanban)
 		var kind: NameBanner.Style = NameBanner.Style.ATTRACTION if t.kind == TownBuildingData.Kind.ATTRACTION \
 			else (NameBanner.Style.RESTAURANT if StallKitchen.is_kitchen(game, t.id) else NameBanner.Style.SHOP)
-		return NameBanner.make(t.display_name, pic, kind)
+		return NameBanner.make(t.display_name, pic, kind, String(t.id), t.emblem)  # (D697: its own sign)
 	if self is FarmBase and not slot.has_meta(&"site"):
 		var base: String = MarketRules.base_of(String(slot.id))
 		var title: String = String(GamePlay.FARM_NAMES.get(base, slot.display_name))
 		if title.is_empty():
 			return null
-		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))), NameBanner.Style.WORKSHOP)
+		var pen: bool = MarketRules.ANIMALS.has(base)
+		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))), NameBanner.Style.WORKSHOP,
+			"" if pen else base, "", true)  # (D697: a pen keeps the straw-roped board; each workshop its own shape)
 	return null
 
 

@@ -27,6 +27,9 @@ msgstr "Построено по планам: %d"
 msgid "%d built"
 msgstr "Построено: %d"
 
+msgid "%d decorations"
+msgstr "украшений: %d"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d товаров на полке, до %d каждого"
 
@@ -50,6 +53,9 @@ msgstr "ушли: %d"
 
 msgid "%d lying about"
 msgstr "%d лежат где-то"
+
+msgid "%d materials, %d–%d each"
+msgstr "материалов: %d, по %d–%d"
 
 msgid "%d meadows left"
 msgstr "Осталось лугов: %d"
@@ -315,6 +321,9 @@ msgstr "(не хватает монет)"
 msgid "(not enough kokorozuke)"
 msgstr "(не хватает кокородзукэ)"
 
+msgid "+%d"
+msgstr "+%d"
+
 msgid "+%d %s seeds"
 msgstr "+%d семян: %s"
 
@@ -324,11 +333,14 @@ msgstr ", "
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…Река помнит лодки. Откройте воду, и рыба пойдёт в ваши сети."
 
-msgid "1 in 20: three times as much, land deeds"
-msgstr "1 из 20: втрое больше, купчие"
+msgid "1 decoration"
+msgstr "1 украшение"
 
-msgid "1 in 4: twice as much, a finer decoration"
-msgstr "1 из 4: вдвое больше, украшение получше"
+msgid "1 in 20"
+msgstr "1 из 20"
+
+msgid "1 in 4"
+msgstr "1 из 4"
 
 msgid "1 in 5 buyers takes one more"
 msgstr "1 из 5 покупателей берёт ещё один"
@@ -338,6 +350,9 @@ msgstr "На 10% больше монет за каждую продажу"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "На 10% больше с каждой находки за ранг."
+
+msgid "2 land deeds"
+msgstr "2 купчие"
 
 msgid "2% more XP from everything a rank."
 msgstr "На 2% больше опыта за всё за ранг."
@@ -414,8 +429,8 @@ msgstr "Рыбак"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Рыбак ловит только в купленных водах."
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
-msgstr "Рыбак. Наймите его — он будет днём рыбачить на этом участке; улов забираете вы."
+msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "Рыбак. Нанятый, он ловит здесь днём, пока в мешке не будет 12; улов забираете вы."
 
 msgid "A furnished room"
 msgstr "Обставленная комната"
@@ -1365,6 +1380,9 @@ msgstr "Ловит насекомых на старых деревьях лес�
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Бережно ловит зверьков; никто не пострадает."
 
+msgid "Catching:"
+msgstr "Ловит:"
+
 msgid "Catching: %s"
 msgstr "Ловит: %s"
 
@@ -1676,6 +1694,9 @@ msgstr "Собрать товаров из мастерских и от живо
 
 msgid "Collect all"
 msgstr "Собрать всё"
+
+msgid "Collect first"
+msgstr "Сначала заберите"
 
 msgid "Collected"
 msgstr "Забрано"
@@ -2030,6 +2051,9 @@ msgstr "Готово!"
 
 msgid "Done!"
 msgstr "Готово!"
+
+msgid "Done: claim it here or on the card."
+msgstr "Готово: заберите здесь или на карточке."
 
 msgid "Down to the river"
 msgstr "К реке"
@@ -2484,14 +2508,20 @@ msgstr "Хороший товар, хорошие люди. Буду кажду�
 msgid "Fine reward pack"
 msgstr "Отличный набор наград"
 
+msgid "Finish all %d tasks today for the day's reward pack."
+msgstr "Выполните все %d заданий сегодня — получите набор дня."
+
 msgid "Finish building first"
 msgstr "Сначала закончите стройку"
 
-msgid "Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."
-msgstr "Выполните все задания дня за 24 минуты — откроется набор: монеты, кокородзукэ, материалы и украшения."
+msgid "Finish every challenge of the day within its 24 minutes and its pack opens. Which pack it is, is drawn when you open it."
+msgstr "Выполните все задания дня за 24 минуты — откроется набор. Какой именно, решится при открытии."
 
-msgid "Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"
-msgstr "Выполните все: набор наград (монеты, кокородзукэ, материалы, украшения; иногда отличный или великий)"
+msgid "Finish the task to claim it."
+msgstr "Выполните задание, чтобы забрать."
+
+msgid "Finish them all for the day's reward pack"
+msgstr "Выполните все — набор дня"
 
 msgid "Firefly"
 msgstr "Светлячок"
@@ -2565,6 +2595,9 @@ msgstr "Рыбацкие лодки"
 msgid "Fishing rod"
 msgstr "Удочка"
 
+msgid "Fishing: %d of %d in his bag."
+msgstr "Рыбачит: в мешке %d из %d."
+
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
 
@@ -2612,9 +2645,6 @@ msgstr "Цветы"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
-
-msgid "Fold or unfold the list"
-msgstr "Свернуть или развернуть список"
 
 msgid "Folding fan"
 msgstr "Веер"
@@ -2843,6 +2873,9 @@ msgstr "Стеклянный поплавок"
 
 msgid "Go board"
 msgstr "Доска для го"
+
+msgid "Go fishing?"
+msgstr "Порыбачить?"
 
 msgid "Go to the farm"
 msgstr "На ферму"
@@ -3147,6 +3180,9 @@ msgstr "8 жителей"
 msgid "Have the goods it asks for in your storehouse."
 msgstr "Держите на складе нужные товары."
 
+msgid "Have you come to visit the trees?"
+msgstr "Ты пришёл навестить деревья?"
+
 msgid "Hayate"
 msgstr "Хаятэ"
 
@@ -3429,6 +3465,9 @@ msgstr "За последние 24 минуты"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
 
+msgid "In your Fish Book: %d of %d"
+msgstr "В книге рыб: %d из %d"
+
 msgid "Inari shrine"
 msgstr "Храм Инари"
 
@@ -3605,6 +3644,9 @@ msgstr "Каракаса"
 
 msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
 msgstr "Каракаса скачет на одной ноге от лавки к лавке. Больше всего он любит дождливые ночи."
+
+msgid "Kata kata…"
+msgstr "Ката-ката…"
 
 msgid "Kazu"
 msgstr "Кадзу"
@@ -3903,14 +3945,14 @@ msgstr "Уровень %d/%d"
 msgid "Level %d: %s"
 msgstr "Уровень %d: %s"
 
-msgid "Level 1: his catch waits in his basket for you."
-msgstr "Уровень 1: улов ждёт вас в его корзине."
+msgid "Level 1: he fishes until his bag holds 12, then waits for you to collect it."
+msgstr "Уровень 1: ловит, пока в мешке не будет 12, и ждёт вас."
 
-msgid "Level 2: he brings his catch to the storehouse himself."
-msgstr "Уровень 2: сам относит улов на склад."
+msgid "Level 2: quicker, and two kinds to order."
+msgstr "Уровень 2: быстрее, можно заказать два вида."
 
-msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
-msgstr "Уровень 3: ещё и относит улов в лавки, прилавки и рестораны, где его продают."
+msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
+msgstr "Уровень 3: ещё быстрее; с полным мешком относит рыбу в лавки, магазины и закусочные, которые её берут."
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
@@ -4791,11 +4833,17 @@ msgstr "Старый Тэцу теперь рыбачит ночью при св
 msgid "Old Tetsu fishes here now."
 msgstr "Старый Тэцу теперь рыбачит здесь."
 
+msgid "Old Tetsu goes back to his fishing."
+msgstr "Старый Тэцу снова рыбачит."
+
 msgid "Old Tetsu is level %d now."
 msgstr "Старый Тэцу теперь уровня %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
+
+msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
+msgstr "Мешок старого Тэцу полон (%s): нажмите на него, чтобы забрать рыбу"
 
 msgid "Old anchor"
 msgstr "Старый якорь"
@@ -4916,6 +4964,9 @@ msgstr "Открыть древо навыков (K)"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Сначала откройте эту воду (лавка Тамы, Воды)."
+
+msgid "Open your reward pack"
+msgstr "Открыть набор"
 
 msgid "Opening the market…"
 msgstr "Открываем рынок…"
@@ -5385,6 +5436,9 @@ msgstr "Быстро налить"
 msgid "Quit"
 msgstr "Выйти"
 
+msgid "Quit fishing"
+msgstr "Закончить рыбалку"
+
 msgid "Rabbit feed"
 msgstr "Корм для кроликов"
 
@@ -5565,6 +5619,9 @@ msgstr "Отдыхает"
 msgid "Resting · %s"
 msgstr "Отдыхает · %s"
 
+msgid "Resting: %d of %d in his bag."
+msgstr "Отдыхает: в мешке %d из %d."
+
 msgid "Restocked"
 msgstr "Пополнено"
 
@@ -5586,8 +5643,14 @@ msgstr "Возвращено"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Возвращено: %s — ♥ +1 каждому"
 
+msgid "Reward"
+msgstr "Награда"
+
 msgid "Reward pack"
 msgstr "Набор наград"
+
+msgid "Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one"
+msgstr "Набор: монеты, кокородзукэ, материалы, украшения; иногда отличный или великий"
 
 msgid "Reward packs"
 msgstr "Наборы наград"
@@ -5651,6 +5714,9 @@ msgstr "Камни"
 
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "Камни, руда, горные травы, каштаны и пугливые серау: предгорья, первый ярус горы."
+
+msgid "Rod: %d uses left"
+msgstr "Удочка: осталось %d раз"
 
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "Удочки у Ивао и Тамы; участки воды — в земельной конторе или у Тамы."
@@ -5894,6 +5960,9 @@ msgstr "Продаёт: %s"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
+
+msgid "Send him fishing again"
+msgstr "Снова отправить рыбачить"
 
 msgid "Serow"
 msgstr "Серау"
@@ -6276,6 +6345,9 @@ msgstr "Напольный фонарь"
 msgid "Stands on"
 msgstr "Ставится на"
 
+msgid "Start fishing"
+msgstr "Начать рыбалку"
+
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Начните здесь. Вырастите что-нибудь. Город живёт тем, что дают поля."
 
@@ -6651,6 +6723,9 @@ msgstr "Десять улучшений"
 msgid "Terakoya school"
 msgstr "Школа тэракоя"
 
+msgid "Thank you…"
+msgstr "Спасибо…"
+
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Эта земля ещё не ферма: расширьте ферму у доски с землёй."
 
@@ -6734,6 +6809,9 @@ msgstr "Рыбаки каждый день продают часть улова.
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "Рыбацкие лодки вернулись: свежая морская рыба в порту"
+
+msgid "The forest is kind today."
+msgstr "Лес сегодня добрый."
 
 msgid "The guard post"
 msgstr "Сторожевой пост"
@@ -7068,6 +7146,9 @@ msgstr "Сегодня Аса пришла вместе с отцом, они ш
 msgid "Today's orders are done. A new list comes with the next day."
 msgstr "Заказы дня выполнены. Новый список — в следующий день."
 
+msgid "Today's pack is opened."
+msgstr "Набор дня открыт."
+
 msgid "Today's special: %s sells for double."
 msgstr "Особое предложение: %s продаётся вдвое дороже."
 
@@ -7079,6 +7160,9 @@ msgstr "Задания на сегодня"
 
 msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
 msgstr "Сегодняшняя погода и что она подсказывает, праздник сезона, сезонные культуры и расписание кораблей."
+
+msgid "Today: %d of %d done"
+msgstr "Сегодня: выполнено %d из %d"
 
 msgid "Tofu"
 msgstr "Тофу"
@@ -7422,6 +7506,9 @@ msgstr "Жалованье"
 msgid "Wages"
 msgstr "Жалованье"
 
+msgid "Wait for a shadow to bite, then click. You keep fishing after each catch until you press Quit."
+msgstr "Дождитесь поклёвки тени и нажмите. Рыбалка продолжается после каждого улова, пока не нажмёте «Закончить»."
+
 msgid "Wait for the bite, then click!  (right-click: reel in)"
 msgstr "Дождитесь поклёвки и жмите! (ПКМ: смотать)"
 
@@ -7550,6 +7637,9 @@ msgstr "Покупка оплачивается сразу и ждёт в раз
 
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Покупки ждут на складе: ставьте их через «Строить» («Поставить…»)."
+
+msgid "What's in it"
+msgstr "Что внутри"
 
 msgid "Wheat"
 msgstr "Пшеница"
@@ -7809,6 +7899,9 @@ msgstr "Ваши помощники нашли её в камышах? Моя с
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"
 
+msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
+msgstr "Удочка износилась: купите новую у Тамы или в лавке инструментов Ивао."
+
 msgid "Your sellers free to work"
 msgstr "Свободные продавцы"
 
@@ -7929,6 +8022,9 @@ msgstr "обереги"
 msgid "circle the mouse to pet"
 msgstr "водите мышью по кругу"
 
+msgid "click to go there"
+msgstr "нажмите, чтобы перейти"
+
 msgid "click to open it"
 msgstr "щёлкните, чтобы открыть"
 
@@ -7964,6 +8060,9 @@ msgstr "feed"
 
 msgid "find it"
 msgstr "найдите"
+
+msgid "fine"
+msgstr "fine"
 
 msgid "fish in %s (a rod, or a fisher)"
 msgstr "ловите: %s (удочкой или рыбаком)"
@@ -8003,6 +8102,9 @@ msgstr "золотые рыбки"
 
 msgid "goods"
 msgstr "товары"
+
+msgid "grand"
+msgstr "grand"
 
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
@@ -8096,6 +8198,9 @@ msgstr "нет никого в ночную смену"
 
 msgid "nobody: the place serves by itself"
 msgstr "никого: место продаёт само"
+
+msgid "normal"
+msgstr "normal"
 
 msgid "nothing"
 msgstr "ничего"
@@ -8225,6 +8330,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"
+
+msgid "…?"
+msgstr "…?"
 
 msgid "−"
 msgstr "−"

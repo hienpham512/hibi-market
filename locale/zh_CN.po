@@ -27,6 +27,9 @@ msgstr "已建造 %d 个蓝图"
 msgid "%d built"
 msgstr "已建%d座"
 
+msgid "%d decorations"
+msgstr "%d 件装饰"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "货架上%d种商品，每种最多%d个"
 
@@ -50,6 +53,9 @@ msgstr "%d人离开"
 
 msgid "%d lying about"
 msgstr "还有%d件散落各处"
+
+msgid "%d materials, %d–%d each"
+msgstr "%d 种材料，各 %d–%d 个"
 
 msgid "%d meadows left"
 msgstr "还剩%d片草地"
@@ -315,6 +321,9 @@ msgstr "（钱不够）"
 msgid "(not enough kokorozuke)"
 msgstr "（心付不足）"
 
+msgid "+%d"
+msgstr "+%d"
+
 msgid "+%d %s seeds"
 msgstr "+%d %s种子"
 
@@ -324,11 +333,14 @@ msgstr "、"
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……河还记得那些船。开放水域，鱼就会进网。"
 
-msgid "1 in 20: three times as much, land deeds"
-msgstr "1/20：三倍，含地契"
+msgid "1 decoration"
+msgstr "1 件装饰"
 
-msgid "1 in 4: twice as much, a finer decoration"
-msgstr "1/4：双倍，更好的装饰"
+msgid "1 in 20"
+msgstr "二十次一次"
+
+msgid "1 in 4"
+msgstr "四次一次"
 
 msgid "1 in 5 buyers takes one more"
 msgstr "每5位顾客有1位多买一件"
@@ -338,6 +350,9 @@ msgstr "每次售卖多得10%金币"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "每级采集所得多10%。"
+
+msgid "2 land deeds"
+msgstr "2 张地契"
 
 msgid "2% more XP from everything a rank."
 msgstr "每级所有经验多2%。"
@@ -414,8 +429,8 @@ msgstr "渔夫"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "渔夫只在你买下的水域钓鱼。"
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
-msgstr "一位渔夫。雇用后他白天在这片水域钓鱼，渔获由你来收。"
+msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "一位渔夫。雇他后，他白天在这片水域钓鱼，直到袋里有12条；渔获由你收取。"
 
 msgid "A furnished room"
 msgstr "布置好的房间"
@@ -1365,6 +1380,9 @@ msgstr "捕捉森林老树上的昆虫。"
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "轻轻地捉小动物，不会伤到它们。"
 
+msgid "Catching:"
+msgstr "要钓："
+
 msgid "Catching: %s"
 msgstr "正在钓：%s"
 
@@ -1676,6 +1694,9 @@ msgstr "从工坊和动物处收取 %d 件货物"
 
 msgid "Collect all"
 msgstr "全部收取"
+
+msgid "Collect first"
+msgstr "先收取"
 
 msgid "Collected"
 msgstr "领取"
@@ -2030,6 +2051,9 @@ msgstr "马上完成！"
 
 msgid "Done!"
 msgstr "完成！"
+
+msgid "Done: claim it here or on the card."
+msgstr "已完成：在这里或卡片上领取。"
 
 msgid "Down to the river"
 msgstr "来到河边"
@@ -2484,14 +2508,20 @@ msgstr "好货，好人。我每周都会来！"
 msgid "Fine reward pack"
 msgstr "精品奖励包"
 
+msgid "Finish all %d tasks today for the day's reward pack."
+msgstr "完成今天全部 %d 个任务，即可获得当日奖励包。"
+
 msgid "Finish building first"
 msgstr "请先完成建造"
 
-msgid "Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."
-msgstr "在24分钟内完成当天所有挑战即可打开奖励包：钱、心付、材料和装饰。"
+msgid "Finish every challenge of the day within its 24 minutes and its pack opens. Which pack it is, is drawn when you open it."
+msgstr "在24分钟内完成当天所有挑战即可打开奖励包。是哪种包，在打开时抽取。"
 
-msgid "Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"
-msgstr "全部完成：奖励包（钱、心付、材料、装饰；有时是精品或豪华包）"
+msgid "Finish the task to claim it."
+msgstr "完成任务即可领取。"
+
+msgid "Finish them all for the day's reward pack"
+msgstr "全部完成即得当日奖励包"
 
 msgid "Firefly"
 msgstr "萤火虫"
@@ -2565,6 +2595,9 @@ msgstr "渔船"
 msgid "Fishing rod"
 msgstr "钓竿"
 
+msgid "Fishing: %d of %d in his bag."
+msgstr "钓鱼中：袋里 %d/%d 条。"
+
 msgid "Fishmonger"
 msgstr "鱼铺"
 
@@ -2612,9 +2645,6 @@ msgstr "花卉"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "雾晨，最佳氛围"
-
-msgid "Fold or unfold the list"
-msgstr "折叠或展开列表"
 
 msgid "Folding fan"
 msgstr "折扇"
@@ -2843,6 +2873,9 @@ msgstr "玻璃浮球"
 
 msgid "Go board"
 msgstr "围棋盘"
+
+msgid "Go fishing?"
+msgstr "要钓鱼吗？"
 
 msgid "Go to the farm"
 msgstr "前往农场"
@@ -3147,6 +3180,9 @@ msgstr "拥有 8 位居民"
 msgid "Have the goods it asks for in your storehouse."
 msgstr "在仓库里备好所需的货物。"
 
+msgid "Have you come to visit the trees?"
+msgstr "你是来看望树木的吗？"
+
 msgid "Hayate"
 msgstr "疾风"
 
@@ -3429,6 +3465,9 @@ msgstr "最近 24 分钟"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
+msgid "In your Fish Book: %d of %d"
+msgstr "鱼图鉴：%d/%d"
+
 msgid "Inari shrine"
 msgstr "稻荷神社"
 
@@ -3605,6 +3644,9 @@ msgstr "唐伞"
 
 msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
 msgstr "唐伞用一条腿从这个摊跳到那个摊。他最喜欢下雨的夜晚。"
+
+msgid "Kata kata…"
+msgstr "咯咯咯…"
 
 msgid "Kazu"
 msgstr "和"
@@ -3903,14 +3945,14 @@ msgstr "等级 %d/%d"
 msgid "Level %d: %s"
 msgstr "等级 %d：%s"
 
-msgid "Level 1: his catch waits in his basket for you."
-msgstr "1级：渔获放在鱼篓里等你来收。"
+msgid "Level 1: he fishes until his bag holds 12, then waits for you to collect it."
+msgstr "1级：钓到袋里有12条，然后等你来收。"
 
-msgid "Level 2: he brings his catch to the storehouse himself."
-msgstr "2级：他自己把渔获送进仓库。"
+msgid "Level 2: quicker, and two kinds to order."
+msgstr "2级：更快，可点两种。"
 
-msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
-msgstr "3级：他还会把渔获送到售卖它的商店、摊位和餐馆。"
+msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
+msgstr "3级：更快；袋满后，他会把鱼送到需要它们的商店、摊位和餐馆。"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
@@ -4791,11 +4833,17 @@ msgstr "铁爷爷现在夜里也提着灯笼钓鱼了。"
 msgid "Old Tetsu fishes here now."
 msgstr "铁爷爷现在在这里钓鱼了。"
 
+msgid "Old Tetsu goes back to his fishing."
+msgstr "老铁回去钓鱼了。"
+
 msgid "Old Tetsu is level %d now."
 msgstr "铁爷爷现在是%d级了。"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
+
+msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
+msgstr "老铁的袋子满了（%s）：点他收取鱼"
 
 msgid "Old anchor"
 msgstr "旧锚"
@@ -4916,6 +4964,9 @@ msgstr "打开技能树（K）"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"
+
+msgid "Open your reward pack"
+msgstr "打开奖励包"
 
 msgid "Opening the market…"
 msgstr "正在开张市场…"
@@ -5385,6 +5436,9 @@ msgstr "快速倒茶"
 msgid "Quit"
 msgstr "退出"
 
+msgid "Quit fishing"
+msgstr "结束钓鱼"
+
 msgid "Rabbit feed"
 msgstr "兔饲料"
 
@@ -5565,6 +5619,9 @@ msgstr "休息中"
 msgid "Resting · %s"
 msgstr "休息中 · %s"
 
+msgid "Resting: %d of %d in his bag."
+msgstr "休息中：袋里 %d/%d 条。"
+
 msgid "Restocked"
 msgstr "补货"
 
@@ -5586,8 +5643,14 @@ msgstr "已归还"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "已还给%s：每人♥ +1"
 
+msgid "Reward"
+msgstr "奖励"
+
 msgid "Reward pack"
 msgstr "奖励包"
+
+msgid "Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one"
+msgstr "奖励包：钱、心付、材料、装饰；有时是精品或豪华包"
 
 msgid "Reward packs"
 msgstr "奖励包"
@@ -5651,6 +5714,9 @@ msgstr "岩石"
 
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "岩石、矿石、山草、栗子和害羞的羚羊：山脚，山的第一层。"
+
+msgid "Rod: %d uses left"
+msgstr "钓竿：剩余 %d 次"
 
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "钓竿在岩男和珠的店；水域区块在土地所或珠的商店购买。"
@@ -5894,6 +5960,9 @@ msgstr "出售：%s"
 
 msgid "Senbei"
 msgstr "仙贝"
+
+msgid "Send him fishing again"
+msgstr "再派他去钓鱼"
 
 msgid "Serow"
 msgstr "羚羊"
@@ -6276,6 +6345,9 @@ msgstr "座灯"
 msgid "Stands on"
 msgstr "可放在"
 
+msgid "Start fishing"
+msgstr "开始钓鱼"
+
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
 
@@ -6651,6 +6723,9 @@ msgstr "升级十次"
 msgid "Terakoya school"
 msgstr "寺子屋学堂"
 
+msgid "Thank you…"
+msgstr "谢谢…"
+
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "那块地还不属于农场：去土地告示牌扩建农场吧。"
 
@@ -6734,6 +6809,9 @@ msgstr "渔夫们每天出售一部分渔获。\n做菜需要的鱼可以在这�
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "渔船回来了：港口有新鲜海鱼"
+
+msgid "The forest is kind today."
+msgstr "今天的森林很温柔。"
 
 msgid "The guard post"
 msgstr "番所"
@@ -7068,6 +7146,9 @@ msgstr "今天小朝和爸爸一起慢慢走来了。她再也不需要那张清
 msgid "Today's orders are done. A new list comes with the next day."
 msgstr "今日订单已完成。新清单将在下一天到来。"
 
+msgid "Today's pack is opened."
+msgstr "今天的奖励包已打开。"
+
 msgid "Today's special: %s sells for double."
 msgstr "今日特价：%s 售价翻倍。"
 
@@ -7079,6 +7160,9 @@ msgstr "今日任务"
 
 msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
 msgstr "今天的天气和适合的商品、当季的节日、当季作物，以及船只的时间。"
+
+msgid "Today: %d of %d done"
+msgstr "今天：完成 %d/%d"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -7422,6 +7506,9 @@ msgstr "工资"
 msgid "Wages"
 msgstr "工钱"
 
+msgid "Wait for a shadow to bite, then click. You keep fishing after each catch until you press Quit."
+msgstr "等影子咬钩再点击。每次钓到后会继续钓，直到你按“结束”。"
+
 msgid "Wait for the bite, then click!  (right-click: reel in)"
 msgstr "等鱼咬钩，然后点击！（右键：收线）"
 
@@ -7550,6 +7637,9 @@ msgstr "购买时立即付款，东西会放在“已拥有”里。"
 
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "买的东西放在仓库：用建造（摆放…）来摆放。"
+
+msgid "What's in it"
+msgstr "里面有什么"
 
 msgid "Wheat"
 msgstr "小麦"
@@ -7809,6 +7899,9 @@ msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我
 msgid "Your paddies"
 msgstr "你的水田"
 
+msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
+msgstr "钓竿用坏了：去珠的农具店或岩男的工具店再买一根。"
+
 msgid "Your sellers free to work"
 msgstr "有空的店员"
 
@@ -7929,6 +8022,9 @@ msgstr "御守"
 msgid "circle the mouse to pet"
 msgstr "用鼠标画圈抚摸"
 
+msgid "click to go there"
+msgstr "点击前往"
+
 msgid "click to open it"
 msgstr "点击打开"
 
@@ -7964,6 +8060,9 @@ msgstr "feed"
 
 msgid "find it"
 msgstr "去找到它"
+
+msgid "fine"
+msgstr "fine"
 
 msgid "fish in %s (a rod, or a fisher)"
 msgstr "在%s钓鱼（钓竿或渔夫）"
@@ -8003,6 +8102,9 @@ msgstr "金鱼"
 
 msgid "goods"
 msgstr "物品"
+
+msgid "grand"
+msgstr "grand"
 
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"
@@ -8096,6 +8198,9 @@ msgstr "夜班没有员工"
 
 msgid "nobody: the place serves by itself"
 msgstr "没有人：店铺自己卖"
+
+msgid "normal"
+msgstr "normal"
 
 msgid "nothing"
 msgstr "无"
@@ -8225,6 +8330,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"
+
+msgid "…?"
+msgstr "…？"
 
 msgid "−"
 msgstr "−"

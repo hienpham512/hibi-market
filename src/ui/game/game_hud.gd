@@ -55,6 +55,10 @@ var _goals_title: Label
 ## Polish-03 #33 (the owner: "chapter card: remove fold/expand; there's a Chapters button now"): the card is never
 ## folded; the Chapters button shows or hides it.
 var _goals_folded: bool = false
+## D696 (the owner: "it should scroll when it overflows, never run off the screen"; "the pack reward on top, with its
+## claim"): the rows scroll inside the card; the pack's row stays above them.
+var _goals_scroll: ScrollContainer
+var _goals_top: VBoxContainer
 var _goal_entries: Array = []
 var _orders_badge: Control
 var _today_badge: Control
@@ -503,22 +507,22 @@ func _ready() -> void:
 			chapters_book_pressed.emit())
 	head.add_child(book_b)
 	_book_b = book_b
-	# D682 (the owner, the orders of the day's card: "this should be foldable"): a fold button: the list hides, the
-	# title (the chapter, or the day's time left) stays
-	var fold_b: Button = Icons.round_button("minus", tr("Fold or unfold the list"), 30.0)
-	fold_b.name = "Fold"
-	fold_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	fold_b.mouse_filter = Control.MOUSE_FILTER_STOP
-	fold_b.pressed.connect(func() -> void:
-		_goals_folded = not _goals_folded
-		for pic: Node in fold_b.find_children("*", "TextureRect", true, false):
-			(pic as TextureRect).texture = Icons.line_texture("plus" if _goals_folded else "minus")
-		_goals.visible = not _goals_folded
-		_goals_card.reset_size())
-	head.add_child(fold_b)
+	# (D696, the owner: "remove this button: the Challenges button folds it": the fold button of D682 is gone)
+	_goals_top = VBoxContainer.new()
+	_goals_top.add_theme_constant_override(&"separation", 6)
+	col.add_child(_goals_top)
+	_goals_scroll = ScrollContainer.new()
+	_goals_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_goals_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	col.add_child(_goals_scroll)
+	var gutter := MarginContainer.new()  # (room at the right for the scroll bar: never over the reward buttons)
+	gutter.add_theme_constant_override(&"margin_right", 14)
+	gutter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_goals_scroll.add_child(gutter)
 	_goals = VBoxContainer.new()
 	_goals.add_theme_constant_override(&"separation", 6)
-	col.add_child(_goals)
+	_goals.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gutter.add_child(_goals)
 	_goals_card.visible = false
 	# --- bottom left: the market's sign (D102): closed → "Open the market"; open → the time left, "Close the market"
 	_market_sign = UiPanel.make(&"tag", Vector4(10, 6, 12, 6))  # (polish-02 #19: the day, first in the top-right group)
@@ -684,6 +688,22 @@ func _fit_top() -> void:
 		first = false
 
 
+## D696: the goals card never runs off the screen: its rows take what they need, up to the room above the bottom (the
+## order rings, the dock); past that they scroll.
+func _fit_goals() -> void:
+	if _goals_scroll == null or not _goals_card.is_visible_in_tree():
+		return
+	var inner: Control = _goals.get_parent() as Control
+	var want: float = inner.get_combined_minimum_size().y
+	var room: float = get_viewport().get_visible_rect().size.y - _goals_scroll.global_position.y - 120.0
+	var h: float = clampf(want, 0.0, maxf(140.0, room))
+	if not is_equal_approx(_goals_scroll.custom_minimum_size.y, h):
+		_goals_scroll.custom_minimum_size.y = h
+		_goals_card.reset_size()
+	if not is_equal_approx(_goals_scroll.custom_minimum_size.x, inner.get_combined_minimum_size().x):
+		_goals_scroll.custom_minimum_size.x = inner.get_combined_minimum_size().x
+
+
 ## Today's chips beside the time (inline) or on the second line.
 func _place_chips() -> void:
 	var at: int = _clock_pill.get_index() + 1
@@ -738,6 +758,7 @@ static func _as_section(p: UiPanel, line: bool) -> void:
 
 func _process(delta: float) -> void:
 	_fit_top()
+	_fit_goals()
 	if game != null:
 		rings.game = game
 		# (the counters roll toward their new value, so a sale is seen arriving)
@@ -1028,61 +1049,129 @@ func set_goals_title(title: String) -> void:
 func _fill_goals() -> void:
 	if _goals == null:
 		return
-	for c: Node in _goals.get_children():  # (removed at once: never two lists for a frame)
-		_goals.remove_child(c)
-		c.queue_free()
+	for box: VBoxContainer in [_goals, _goals_top]:
+		for c: Node in box.get_children():  # (removed at once: never two lists for a frame)
+			box.remove_child(c)
+			c.queue_free()
 	_goals.visible = not _goals_folded
 	for e: Dictionary in _goal_entries:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 8)
-		row.tooltip_text = String(e.text) + "\n" + tr("Click to see how")
-		row.mouse_filter = Control.MOUSE_FILTER_STOP
-		row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		if e.has("guide"):
-			var guide: Callable = e.guide
-			row.gui_input.connect(func(ev: InputEvent) -> void:
-				var mb := ev as InputEventMouseButton
-				if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-					guide.call())
-		var pic := TextureRect.new()
-		pic.texture = Icons.best(String(e.get("icon", "goals")))
-		if Icons.is_line(String(e.get("icon", "goals"))):
-			pic.material = Icons.glow_material(&"active" if e.done else &"default")
-		pic.custom_minimum_size = Vector2(32, 32)
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		row.add_child(pic)
-		var col := VBoxContainer.new()
-		col.add_theme_constant_override(&"separation", 2)
-		row.add_child(col)
-		var text: Label = UiStyle.label(String(e.text), 9, UiStyle.GOOD if e.done else UiStyle.TEXT)
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text.custom_minimum_size = Vector2(150, 0)
-		col.add_child(text)
-		if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
-			text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+		var row: HBoxContainer = _goal_row(e)
+		if bool(e.get("pack", false)):  # (D696: the day's pack on top, a faint line under it)
+			_goals_top.add_child(row)
+			var sep := HSeparator.new()
+			sep.add_theme_constant_override(&"separation", 4)
+			sep.modulate = Color(1, 1, 1, 0.35)
+			_goals_top.add_child(sep)
+		else:
 			_goals.add_child(row)
-			continue
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override(&"separation", 6)
-		col.add_child(line)
-		var bar := _bar(110.0)
-		bar.max_value = float(e.target)
-		bar.value = float(e.have)
-		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(bar)
-		var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
-		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		line.add_child(count)
-		if e.done and e.has("claim"):  # (D671: a challenge of the day turns green; only the pack is claimed)
-			var claim: Callable = e.claim
-			var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
-			b.pressed.connect(func() -> void: claim.call())
-			row.add_child(b)
-		for n: Node in row.find_children("*", "Control", true, false):  # (a click anywhere on the row opens its guide)
-			if not n is Button:
-				(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
-		_goals.add_child(row)
+	_goals_top.visible = _goals_top.get_child_count() > 0
+	_goals_scroll.custom_minimum_size = Vector2.ZERO
+	_fit_goals.call_deferred()
+
+
+func _goal_row(e: Dictionary) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 8)
+	row.tooltip_text = String(e.text) + "\n" + tr("Click to see how")
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if e.has("guide"):
+		var guide: Callable = e.guide
+		row.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				guide.call())
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(String(e.get("icon", "goals")))
+	if Icons.is_line(String(e.get("icon", "goals"))):
+		pic.material = Icons.glow_material(&"active" if e.done else &"default")
+	pic.custom_minimum_size = Vector2(36, 36) if bool(e.get("pack", false)) else Vector2(32, 32)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(col)
+	var text: Label = UiStyle.label(String(e.text), 9, UiStyle.GOOD if e.done else UiStyle.TEXT)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size = Vector2(160, 0)
+	col.add_child(text)
+	if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
+		text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+		_pass_clicks(row)
+		return row
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 6)
+	col.add_child(line)
+	var bar := _bar(110.0)
+	bar.max_value = float(e.target)
+	bar.value = float(e.have)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(bar)
+	var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
+	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	line.add_child(count)
+	if e.has("reward_icon"):  # (D696: what it gives, a clear picture at the right: lit and clicked to claim when done)
+		row.add_child(_reward_button(e))
+	elif e.done and e.has("claim"):  # (a chapter's goal: its coins)
+		var claim: Callable = e.claim
+		var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.pressed.connect(func() -> void: claim.call())
+		row.add_child(b)
+	_pass_clicks(row)
+	return row
+
+
+## D696 (the owner: "each task's reward a clear icon, at the right, clicked to claim like the coins in the chapters"):
+## its picture with "+n" on it; done: lit, and a click claims it; not yet: dim (its tooltip says what it is); claimed: a
+## tick.
+func _reward_button(e: Dictionary) -> Button:
+	var claimed: bool = bool(e.get("claimed", false))
+	var ready: bool = e.has("claim") and not claimed
+	var tip: String = String(e.get("reward_tip", ""))
+	var pic_id: String = String(e.reward_icon) if Icons.best(String(e.reward_icon)) != null else "bundle"  # (never a words pill)
+	var b: Button = Icons.round_button("check" if claimed else pic_id,
+		(tr("Claim") + ": " + tip) if ready else (tr("Claimed") if claimed else tip), 40.0, &"primary" if ready else &"default")
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if ready:
+		var claim: Callable = e.claim
+		b.pressed.connect(func() -> void: claim.call())
+		var pulse := b.create_tween().set_loops()
+		pulse.tween_property(b, ^"modulate", Color(1.25, 1.15, 0.9), 0.6)
+		pulse.tween_property(b, ^"modulate", Color.WHITE, 0.6)
+	elif e.has("info"):  # (the pack before it is earned: a click shows what it holds)
+		var info: Callable = e.info
+		b.pressed.connect(func() -> void: info.call())
+	else:
+		b.modulate = Color(1, 1, 1, 0.75) if not claimed else Color.WHITE
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	var n: int = int(e.get("reward_n", 0))
+	if n > 1 and not claimed:
+		var tag: Label = UiStyle.label("+%d" % n, 8, Color("ffd27a"))
+		tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		tag.add_theme_constant_override(&"outline_size", 5)
+		tag.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+		tag.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		tag.offset_left = -26
+		tag.offset_top = -16
+		tag.offset_right = 2
+		tag.offset_bottom = 2
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(tag)
+	return b
+
+
+## (a click anywhere on the row opens its guide; its buttons keep their own)
+static func _pass_clicks(row: Control) -> void:
+	for n: Node in row.find_children("*", "Control", true, false):
+		if not n is Button and not (n.get_parent() is Button):
+			(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 ## A reward flying to its counter (a picture only, after the accepted answer: rule 7): `icon_id` from `from` (screen)

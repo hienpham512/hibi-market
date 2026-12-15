@@ -27,6 +27,9 @@ msgstr "%d Pläne gebaut"
 msgid "%d built"
 msgstr "%d gebaut"
 
+msgid "%d decorations"
+msgstr "%d Dekorationen"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d Waren im Regal, bis zu %d von jeder"
 
@@ -50,6 +53,9 @@ msgstr "%d gegangen"
 
 msgid "%d lying about"
 msgstr "%d liegen herum"
+
+msgid "%d materials, %d–%d each"
+msgstr "%d Materialien, je %d–%d"
 
 msgid "%d meadows left"
 msgstr "Noch %d Wiesen"
@@ -315,6 +321,9 @@ msgstr "(nicht genug Münzen)"
 msgid "(not enough kokorozuke)"
 msgstr "(nicht genug Kokorozuke)"
 
+msgid "+%d"
+msgstr "+%d"
+
 msgid "+%d %s seeds"
 msgstr "+%d %s-Samen"
 
@@ -324,11 +333,14 @@ msgstr ", "
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…Der Fluss erinnert sich an die Boote. Öffne das Wasser, und die Fische kommen in deine Netze."
 
-msgid "1 in 20: three times as much, land deeds"
-msgstr "1 von 20: dreimal so viel, Grundbriefe"
+msgid "1 decoration"
+msgstr "1 Dekoration"
 
-msgid "1 in 4: twice as much, a finer decoration"
-msgstr "1 von 4: doppelt so viel, eine feinere Dekoration"
+msgid "1 in 20"
+msgstr "1 von 20"
+
+msgid "1 in 4"
+msgstr "1 von 4"
 
 msgid "1 in 5 buyers takes one more"
 msgstr "1 von 5 Käufern nimmt eins mehr"
@@ -338,6 +350,9 @@ msgstr "10 % mehr Münzen pro Verkauf"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "10 % mehr pro Sammelfund je Rang."
+
+msgid "2 land deeds"
+msgstr "2 Grundbriefe"
 
 msgid "2% more XP from everything a rank."
 msgstr "2 % mehr EP aus allem je Rang."
@@ -414,8 +429,8 @@ msgstr "Ein Fischer"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Ein Fischer angelt nur in gekauften Gewässern."
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
-msgstr "Ein Fischer. Stell ihn ein, dann fischt er tagsüber in diesem Wasserteil; du holst seinen Fang ab."
+msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "Ein Fischer. Angeheuert angelt er hier tagsüber, bis 12 Fische im Beutel sind; du holst seinen Fang ab."
 
 msgid "A furnished room"
 msgstr "Ein eingerichtetes Zimmer"
@@ -1365,6 +1380,9 @@ msgstr "Fängt Insekten an den alten Waldbäumen."
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "Fängt kleine Tiere sanft; keinem geschieht etwas."
 
+msgid "Catching:"
+msgstr "Fängt:"
+
 msgid "Catching: %s"
 msgstr "Fängt: %s"
 
@@ -1676,6 +1694,9 @@ msgstr "%d Waren aus Werkstätten und von Tieren einsammeln"
 
 msgid "Collect all"
 msgstr "Alles einsammeln"
+
+msgid "Collect first"
+msgstr "Erst abholen"
 
 msgid "Collected"
 msgstr "Abgeholt"
@@ -2030,6 +2051,9 @@ msgstr "Sofort fertig!"
 
 msgid "Done!"
 msgstr "Erledigt!"
+
+msgid "Done: claim it here or on the card."
+msgstr "Erledigt: hier oder auf der Karte abholen."
 
 msgid "Down to the river"
 msgstr "Hinunter zum Fluss"
@@ -2484,14 +2508,20 @@ msgstr "Gute Waren, gute Leute. Ich komme jede Woche wieder!"
 msgid "Fine reward pack"
 msgstr "Feines Belohnungspaket"
 
+msgid "Finish all %d tasks today for the day's reward pack."
+msgstr "Erledige heute alle %d Aufgaben für das Belohnungspaket."
+
 msgid "Finish building first"
 msgstr "Erst fertig bauen"
 
-msgid "Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."
-msgstr "Erledige alle Herausforderungen des Tages in 24 Minuten und das Paket öffnet sich: Münzen, Kokorozuke, Materialien und Dekorationen."
+msgid "Finish every challenge of the day within its 24 minutes and its pack opens. Which pack it is, is drawn when you open it."
+msgstr "Erledige alle Herausforderungen in 24 Minuten, dann öffnet sich das Paket. Welches, wird beim Öffnen gezogen."
 
-msgid "Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"
-msgstr "Alles erledigen: ein Belohnungspaket (Münzen, Kokorozuke, Materialien, Dekorationen; manchmal ein feines oder großes)"
+msgid "Finish the task to claim it."
+msgstr "Erledige die Aufgabe, um sie abzuholen."
+
+msgid "Finish them all for the day's reward pack"
+msgstr "Alle erledigen für das Tagespaket"
 
 msgid "Firefly"
 msgstr "Glühwürmchen"
@@ -2565,6 +2595,9 @@ msgstr "Fischerboote"
 msgid "Fishing rod"
 msgstr "Angelrute"
 
+msgid "Fishing: %d of %d in his bag."
+msgstr "Angelt: %d von %d im Beutel."
+
 msgid "Fishmonger"
 msgstr "Fischhändler"
 
@@ -2612,9 +2645,6 @@ msgstr "Blumen"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Neblige Morgen, beste Stimmung"
-
-msgid "Fold or unfold the list"
-msgstr "Liste ein- oder ausklappen"
 
 msgid "Folding fan"
 msgstr "Faltfächer"
@@ -2843,6 +2873,9 @@ msgstr "Glasschwimmer"
 
 msgid "Go board"
 msgstr "Go-Brett"
+
+msgid "Go fishing?"
+msgstr "Angeln gehen?"
 
 msgid "Go to the farm"
 msgstr "Zum Hof gehen"
@@ -3147,6 +3180,9 @@ msgstr "Habe 8 Bewohner"
 msgid "Have the goods it asks for in your storehouse."
 msgstr "Halte die gewünschten Waren in deinem Lager bereit."
 
+msgid "Have you come to visit the trees?"
+msgstr "Besuchst du die Bäume?"
+
 msgid "Hayate"
 msgstr "Hayate"
 
@@ -3429,6 +3465,9 @@ msgstr "In den letzten 24 Minuten"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Früher, wenn die Laternen brannten, kamen nachts die Geister zum Markt."
 
+msgid "In your Fish Book: %d of %d"
+msgstr "Im Fischbuch: %d von %d"
+
 msgid "Inari shrine"
 msgstr "Inari-Schrein"
 
@@ -3605,6 +3644,9 @@ msgstr "Karakasa"
 
 msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
 msgstr "Karakasa hüpft auf seinem einen Bein von Stand zu Stand. Am liebsten mag er Regennächte."
+
+msgid "Kata kata…"
+msgstr "Kata kata…"
 
 msgid "Kazu"
 msgstr "Kazu"
@@ -3903,14 +3945,14 @@ msgstr "Stufe %d/%d"
 msgid "Level %d: %s"
 msgstr "Stufe %d: %s"
 
-msgid "Level 1: his catch waits in his basket for you."
-msgstr "Stufe 1: Sein Fang wartet in seinem Korb auf dich."
+msgid "Level 1: he fishes until his bag holds 12, then waits for you to collect it."
+msgstr "Stufe 1: Er angelt, bis 12 im Beutel sind, und wartet dann auf dich."
 
-msgid "Level 2: he brings his catch to the storehouse himself."
-msgstr "Stufe 2: Er bringt seinen Fang selbst ins Lager."
+msgid "Level 2: quicker, and two kinds to order."
+msgstr "Stufe 2: schneller, zwei Arten bestellbar."
 
-msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
-msgstr "Stufe 3: Er bringt seinen Fang auch zu den Läden, Ständen und Restaurants, die ihn verkaufen."
+msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
+msgstr "Stufe 3: noch schneller; mit vollem Beutel bringt er die Fische zu Läden, Ständen und Restaurants, die sie nehmen."
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Erleuchte die Stadt mit Laternen und bleib nach der Dämmerung offen."
@@ -4791,11 +4833,17 @@ msgstr "Der alte Tetsu angelt jetzt nachts im Laternenlicht."
 msgid "Old Tetsu fishes here now."
 msgstr "Der alte Tetsu angelt jetzt hier."
 
+msgid "Old Tetsu goes back to his fishing."
+msgstr "Der alte Tetsu angelt wieder."
+
 msgid "Old Tetsu is level %d now."
 msgstr "Der alte Tetsu ist jetzt Stufe %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Der alte Tetsu tauscht eine Geschichte gegen eine Tasse Tee. Heute die vom Karpfen, so groß wie ein Boot."
+
+msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
+msgstr "Der Beutel des alten Tetsu ist voll (%s): klicke ihn, um die Fische abzuholen"
 
 msgid "Old anchor"
 msgstr "Alter Anker"
@@ -4916,6 +4964,9 @@ msgstr "Fertigkeitenbaum öffnen (K)"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Öffne erst dieses Gewässer (Tamas Hofladen, Gewässer)."
+
+msgid "Open your reward pack"
+msgstr "Belohnungspaket öffnen"
 
 msgid "Opening the market…"
 msgstr "Der Markt öffnet…"
@@ -5385,6 +5436,9 @@ msgstr "Schnell eingeschenkt"
 msgid "Quit"
 msgstr "Beenden"
 
+msgid "Quit fishing"
+msgstr "Angeln beenden"
+
 msgid "Rabbit feed"
 msgstr "Kaninchenfutter"
 
@@ -5565,6 +5619,9 @@ msgstr "Pause"
 msgid "Resting · %s"
 msgstr "Ruht · %s"
 
+msgid "Resting: %d of %d in his bag."
+msgstr "Ruht: %d von %d im Beutel."
+
 msgid "Restocked"
 msgstr "Nachgefüllt"
 
@@ -5586,8 +5643,14 @@ msgstr "Zurückgegeben"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Zurückgegeben an %s: je ♥ +1"
 
+msgid "Reward"
+msgstr "Belohnung"
+
 msgid "Reward pack"
 msgstr "Belohnungspaket"
+
+msgid "Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one"
+msgstr "Belohnungspaket: Münzen, Kokorozuke, Materialien, Dekorationen; manchmal ein feines oder großes"
 
 msgid "Reward packs"
 msgstr "Belohnungspakete"
@@ -5651,6 +5714,9 @@ msgstr "Felsen"
 
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "Felsen, Erz, Bergkräuter, Kastanien und scheue Seraue: die Ausläufer, die erste Stufe des Berges."
+
+msgid "Rod: %d uses left"
+msgstr "Rute: noch %d Einsätze"
 
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "Ruten bei Iwao und Tama; Wasserteile beim Grundbuchamt oder bei Tama."
@@ -5894,6 +5960,9 @@ msgstr "Verkauft: %s"
 
 msgid "Senbei"
 msgstr "Senbei"
+
+msgid "Send him fishing again"
+msgstr "Wieder angeln schicken"
 
 msgid "Serow"
 msgstr "Serau"
@@ -6276,6 +6345,9 @@ msgstr "Standlaterne"
 msgid "Stands on"
 msgstr "Steht auf"
 
+msgid "Start fishing"
+msgstr "Angeln beginnen"
+
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Fang hier an. Bau etwas an. Eine Stadt lebt von dem, was ihre Felder geben."
 
@@ -6651,6 +6723,9 @@ msgstr "Zehn Verbesserungen"
 msgid "Terakoya school"
 msgstr "Terakoya-Schule"
 
+msgid "Thank you…"
+msgstr "Danke…"
+
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Das Land gehört noch nicht zum Hof: vergrößere ihn am Landschild."
 
@@ -6734,6 +6809,9 @@ msgstr "Die Fischer verkaufen jeden Tag einen Teil ihres Fangs.\nKauf hier Fisch
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "Die Fischerboote sind da: frischer Seefisch am Hafen"
+
+msgid "The forest is kind today."
+msgstr "Der Wald ist heute freundlich."
 
 msgid "The guard post"
 msgstr "Die Wache"
@@ -7068,6 +7146,9 @@ msgstr "Heute kam Asa mit ihrem Vater, gemeinsam langsam gehend. Die Liste brauc
 msgid "Today's orders are done. A new list comes with the next day."
 msgstr "Die Aufträge des Tages sind erledigt. Eine neue Liste kommt am nächsten Tag."
 
+msgid "Today's pack is opened."
+msgstr "Das heutige Paket ist geöffnet."
+
 msgid "Today's special: %s sells for double."
 msgstr "Spezial des Tages: %s bringt das Doppelte."
 
@@ -7079,6 +7160,9 @@ msgstr "Heutige Aufgaben"
 
 msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
 msgstr "Das heutige Wetter und was es verlangt, das Fest der Jahreszeit, die Pflanzen der Saison und die Zeiten der Schiffe."
+
+msgid "Today: %d of %d done"
+msgstr "Heute: %d von %d erledigt"
 
 msgid "Tofu"
 msgstr "Tofu"
@@ -7422,6 +7506,9 @@ msgstr "Lohn"
 msgid "Wages"
 msgstr "Löhne"
 
+msgid "Wait for a shadow to bite, then click. You keep fishing after each catch until you press Quit."
+msgstr "Warte, bis ein Schatten beißt, dann klicke. Du angelst nach jedem Fang weiter, bis du Beenden drückst."
+
 msgid "Wait for the bite, then click!  (right-click: reel in)"
 msgstr "Warte auf den Biss, dann klicke! (Rechtsklick: einholen)"
 
@@ -7550,6 +7637,9 @@ msgstr "Was du kaufst, wird sofort bezahlt und wartet unter „Im Besitz“."
 
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Was du kaufst, wartet im Lager: platziere es mit Bauen (Platzieren …)."
+
+msgid "What's in it"
+msgstr "Was drin ist"
 
 msgid "Wheat"
 msgstr "Weizen"
@@ -7809,6 +7899,9 @@ msgstr "Deine Helfer haben ihn im Schilf gefunden? Mein Glücksköder! Komm mit 
 msgid "Your paddies"
 msgstr "Deine Reisfelder"
 
+msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
+msgstr "Deine Rute ist abgenutzt: kauf eine neue bei Tama oder in Iwaos Werkzeugladen."
+
 msgid "Your sellers free to work"
 msgstr "Deine freien Verkäufer"
 
@@ -7929,6 +8022,9 @@ msgstr "Amulette"
 msgid "circle the mouse to pet"
 msgstr "Maus kreisen zum Streicheln"
 
+msgid "click to go there"
+msgstr "klicken, um hinzugehen"
+
 msgid "click to open it"
 msgstr "klicken zum Öffnen"
 
@@ -7964,6 +8060,9 @@ msgstr "feed"
 
 msgid "find it"
 msgstr "finde es"
+
+msgid "fine"
+msgstr "fine"
 
 msgid "fish in %s (a rod, or a fisher)"
 msgstr "angle in %s (Rute oder Fischer)"
@@ -8003,6 +8102,9 @@ msgstr "Goldfische"
 
 msgid "goods"
 msgstr "Waren"
+
+msgid "grand"
+msgstr "grand"
 
 msgid "grow rice in the fields."
 msgstr "baue Reis auf den Feldern an."
@@ -8096,6 +8198,9 @@ msgstr "niemand in der Nachtschicht"
 
 msgid "nobody: the place serves by itself"
 msgstr "niemand: der Ort verkauft selbst"
+
+msgid "normal"
+msgstr "normal"
 
 msgid "nothing"
 msgstr "nichts"
@@ -8225,6 +8330,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"
+
+msgid "…?"
+msgstr "…?"
 
 msgid "−"
 msgstr "−"

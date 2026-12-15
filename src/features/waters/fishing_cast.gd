@@ -6,12 +6,17 @@ extends Node3D
 ##      more often, any size can be anything) fades in nearby and glides to it,
 ##   2. it nibbles a few times (a small dip and a ripple: striking then is too early), sometimes tugs and lets go,
 ##   3. then it bites: the float goes under and "!" shows; click (or Space / E) within the moment to strike.
-## finished(result): "perfect" (struck at once), "good", "early", "late" or "cancel" (right-click / Esc: line in).
+## finished(result): "perfect" (struck at once), "good", "early", "late", "cancel" (right-click: the line in) or "quit".
 ## Display and timing only: what was on the line was chosen by the rules at the cast; the strike goes to them.
+## D699 (the owner: "in fishing mode, a Quit button; only quit when it's clicked, otherwise stay, even after a catch";
+## "the shadows of different sizes, even giant; the shadow needs a tail; the float looks like it floats in the air"):
+## one cast is one round; next_round() casts again with the view kept; leave() gives the view back. The float sits in a
+## holder on the water's surface (it bobbed round the cast's own height before); the shadow is a fish (body, fins, a
+## forked tail), each a little bigger or smaller than its size, and a giant one for the greatest.
 
 signal finished(result: String)
 
-const SHADOW_SIZE: Dictionary = {"tiny": 0.32, "small": 0.48, "medium": 0.7, "large": 0.98, "huge": 1.35}
+const SHADOW_SIZE: Dictionary = {"tiny": 0.32, "small": 0.48, "medium": 0.7, "large": 0.98, "huge": 1.35, "giant": 2.2}
 const BITE_WINDOW: float = 1.0
 const PERFECT_WITHIN: float = 0.35
 
@@ -20,6 +25,9 @@ var into: Vector3 = Vector3.ZERO       # (where the float lands, on the water)
 var shadow_size: String = "small"
 
 var _float: Node3D
+var _float_holder: Node3D
+var _size_jitter: float = 1.0
+var _quit_b: Button
 var _line: MeshInstance3D
 var _rod_tip: Vector3
 var _shadow: MeshInstance3D
@@ -38,7 +46,7 @@ var _cam: Camera3D
 var _was_cam: Camera3D
 var _eye: Vector3
 var _catch: Sprite3D
-var _hold_view: bool = false
+var quit_asked: bool = false  # (D699: Quit was pressed, even while a catch was showing)
 
 
 func _ready() -> void:
@@ -49,13 +57,14 @@ func _ready() -> void:
 	_rod_tip = hand + dir * 1.7 + Vector3(0, 1.2, 0)
 	if first_person:  # (the eyes a step back on the shore; the rod from the bottom right of the view out over the water)
 		var side: Vector3 = dir.cross(Vector3.UP).normalized()
-		_eye = stand + Vector3(0, 1.55, 0) - dir * 0.6
-		hand = _eye + dir * 0.5 + side * 0.28 - Vector3(0, 0.5, 0)
-		_rod_tip = hand + dir * 1.7 - side * 0.12 + Vector3(0, 0.62, 0)  # (its tip in view, above the float)
+		# (D699: the eyes above the shore's reeds, as if on the bank, looking down at the float)
+		_eye = stand + Vector3(0, 2.3, 0) - dir * 0.2
+		hand = _eye + dir * 0.55 + side * 0.3 - Vector3(0, 0.6, 0)
+		_rod_tip = hand + dir * 1.9 - side * 0.12 + Vector3(0, 0.35, 0)  # (its tip in view, above the float)
 		_was_cam = get_viewport().get_camera_3d()
 		_cam = Camera3D.new()
 		_cam.fov = 62.0
-		_cam.near = 0.05
+		_cam.near = 0.3  # (a reed leaf right by the eyes is not drawn)
 		add_child(_cam)
 		_cam.global_position = _eye
 		_cam.look_at(Vector3(into.x, LookDev.WATER_LEVEL + 0.35, into.z), Vector3.UP)
@@ -63,18 +72,17 @@ func _ready() -> void:
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.42, 0.28, 0.15)
 	_stick(hand, _rod_tip, 0.016 if first_person else 0.028, wood)
+	_float_holder = Node3D.new()
+	add_child(_float_holder)
+	_float_holder.global_position = Vector3(into.x, LookDev.WATER_LEVEL + 0.03, into.z)
 	_float = _make_float()
-	add_child(_float)
-	_float.global_position = Vector3(into.x, LookDev.WATER_LEVEL + 0.03, into.z)
+	_float_holder.add_child(_float)
 	_line = MeshInstance3D.new()
 	var lm := StandardMaterial3D.new()
 	lm.albedo_color = Color(0.95, 0.95, 0.9)
 	lm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_line.material_override = lm
 	add_child(_line)
-	_shadow = _make_shadow()
-	add_child(_shadow)
-	_shadow.visible = false
 	_mark = Label3D.new()
 	_mark.text = "!"
 	_mark.font_size = 96
@@ -86,19 +94,52 @@ func _ready() -> void:
 	_mark.pixel_size = 0.01
 	_mark.visible = false
 	add_child(_mark)
-	_mark.global_position = _float.global_position + Vector3(0, 1.1, 0)
-	_ripple(_float.global_position, 0.9)
+	_mark.global_position = _float_holder.global_position + Vector3(0, 1.1, 0)
 	_make_screen()
+	_start_round()
+
+
+func _start_round() -> void:
+	_done = false
+	_phase = "wait"
+	_size_jitter = _rng.randf_range(0.85, 1.2)
+	if _shadow != null:
+		_shadow.queue_free()
+	_shadow = _make_shadow()
+	add_child(_shadow)
+	_shadow.visible = false
+	if _catch != null:
+		_catch.queue_free()
+		_catch = null
+	_float.position = Vector3.ZERO
+	_mark.visible = false
+	if _hint != null:
+		_hint.text = tr("Wait for the bite, then click!  (right-click: reel in)")
+	_ripple(_float_holder.global_position, 0.9)
 	_wait_then(_rng.randf_range(1.6, 4.0), _approach)
+
+
+## D699: cast again (the view kept): the next fish's shadow size.
+func next_round(size: String) -> void:
+	shadow_size = size
+	_start_round()
+
+
+## D699: a word on the screen between rounds ("Too early: it swam off.").
+func say(text: String) -> void:
+	if _hint != null:
+		_hint.text = text
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _float != null and _phase != "bite":
+	if _float != null and _phase in ["wait", "approach", "nibble"]:
 		_float.position.y = sin(_t * 2.4) * 0.025
 	_draw_line()
 	if _phase == "bite" and _t - _bite_at > BITE_WINDOW:
 		_end("late")
+	if _shadow != null and _shadow.visible and _phase in ["approach", "nibble"]:  # (its tail sways as it swims)
+		_shadow.rotation.y += sin(_t * 7.0) * 0.004
 
 
 # --- the fish ---------------------------------------------------------------------------------------------------------
@@ -177,11 +218,14 @@ func _strike() -> void:
 
 
 func _end(result: String) -> void:
-	if _done:
+	if result == "quit":
+		quit_asked = true
+	if _done and result != "quit":
 		return
 	_done = true
 	_phase = "done"
-	if result in ["early", "late", "cancel"] and _shadow.visible:  # (it swims off)
+	_mark.visible = false
+	if result in ["early", "late", "cancel", "quit"] and _shadow != null and _shadow.visible:  # (it swims off)
 		var away: Vector3 = _shadow.global_position + (_shadow.global_position - _float.global_position).normalized() * 3.0
 		var t := create_tween()
 		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.6)
@@ -189,38 +233,49 @@ func _end(result: String) -> void:
 	elif result in ["perfect", "good"]:
 		_ripple(_float.global_position, 1.6)
 		_shadow.visible = false
-		_hold_view = first_person  # (the view stays while the catch comes up: show_catch, then done)
+	if _hint != null:
+		_hint.text = "…"
+	if not first_person and result != "quit":  # (no view of its own: one round, then gone)
+		if _layer != null:
+			_layer.visible = false
 	finished.emit(result)
-	if _layer != null:
-		_layer.queue_free()
-	if not _hold_view:
-		_leave(0.7)
 
 
-## D694: what was on the line comes up out of the water toward the player, swaying on the line, a splash under it.
+## D694: what was on the line comes up out of the water toward the player, hanging from the line under the float,
+## swaying, a splash under it.
 func show_catch(tex: Texture2D) -> void:
 	if not is_inside_tree():
 		return
 	_catch = Sprite3D.new()
 	_catch.texture = tex
-	_catch.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_catch.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	_catch.pixel_size = 0.75 / maxf(1.0, float(tex.get_width())) if tex != null else 0.003
 	_catch.shaded = false
+	_catch.rotation.z = PI * 0.5  # (hung by its mouth: head up)
 	add_child(_catch)
 	_catch.global_position = _float.global_position
 	var lift: Vector3 = _eye.lerp(_float.global_position, 0.45) + Vector3(0, 0.25, 0) if first_person else _float.global_position + Vector3(0, 1.0, 0)
 	var t := create_tween()
 	t.tween_property(_catch, "global_position", lift, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_property(_float, "global_position", lift + Vector3(0, 0.35, 0), 0.7)
-	var sway := _catch.create_tween().set_loops(4)
-	sway.tween_property(_catch, "rotation:z", 0.25, 0.25)
-	sway.tween_property(_catch, "rotation:z", -0.25, 0.25)
-	_ripple(_float.global_position, 1.8)
+	t.parallel().tween_property(_float, "global_position", lift + Vector3(0, 0.45, 0), 0.7)
+	var sway := _catch.create_tween().set_loops(5)
+	sway.tween_property(_catch, "rotation:z", PI * 0.5 + 0.3, 0.22)
+	sway.tween_property(_catch, "rotation:z", PI * 0.5 - 0.3, 0.22)
+	_ripple(_float_holder.global_position, 1.8)
 
 
-## D694: the catch shown: the player's own view back.
+## D694: the catch shown (a cast with no view of its own: gone).
 func done_showing(after: float = 0.4) -> void:
-	_leave(after)
+	if not first_person:
+		_leave(after)
+
+
+## D699: the player pressed Quit (or the rod is spent): the view given back.
+func leave() -> void:
+	if _layer != null:
+		_layer.queue_free()
+		_layer = null
+	_leave(0.3)
 
 
 func _leave(after: float) -> void:
@@ -259,6 +314,17 @@ func _make_screen() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(_hint)
 	_layer.add_child(panel)
+	# D699: Quit, at the top right: the only way out of fishing (Esc too)
+	_quit_b = UiStyle.button(tr("Quit fishing"), 12)
+	_quit_b.icon = Icons.best("close")
+	_quit_b.add_theme_constant_override(&"icon_max_width", 20)
+	_quit_b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_quit_b.offset_left = -190
+	_quit_b.offset_top = 24
+	_quit_b.offset_right = -24
+	_quit_b.offset_bottom = 68
+	_quit_b.pressed.connect(func() -> void: _end("quit"))
+	_layer.add_child(_quit_b)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -269,7 +335,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_strike()
 		get_viewport().set_input_as_handled()
 	elif key.keycode == KEY_ESCAPE:
-		_end("cancel")
+		_end("quit")
 		get_viewport().set_input_as_handled()
 
 
@@ -282,23 +348,23 @@ func _wait_then(seconds: float, then: Callable) -> void:
 
 
 func _scale() -> float:
-	return float(SHADOW_SIZE.get(shadow_size, 0.5))
+	return float(SHADOW_SIZE.get(shadow_size, 0.5)) * _size_jitter
 
 
 func _face(at: Vector3) -> void:
 	var d: Vector3 = at - _shadow.global_position
-	_shadow.rotation.y = atan2(d.x, d.z)
+	_shadow.rotation.y = atan2(d.x, d.z) + PI  # (its head, the image's top, is the plane's -Z: turned to face the float)
 
 
 func _make_shadow() -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	var k: float = _scale()
-	q.size = Vector2(k * 0.55, k * 1.5)  # (long along its swimming way)
+	q.size = Vector2(k * 0.7, k * 1.8)  # (long along its swimming way: its body, then its tail)
 	q.orientation = PlaneMesh.FACE_Y
 	m.mesh = q
 	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = _soft_oval()
+	mat.albedo_texture = _fish_shape()
 	mat.albedo_color = Color(0.03, 0.08, 0.12, 0.0)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -308,21 +374,49 @@ func _make_shadow() -> MeshInstance3D:
 	return m
 
 
-static var _oval: ImageTexture
+static var _fish: ImageTexture
 
 
-static func _soft_oval() -> ImageTexture:
-	if _oval != null:
-		return _oval
-	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
-	for y: int in 64:
-		for x: int in 64:
-			var v := Vector2((x - 31.5) / 31.5, (y - 31.5) / 31.5)
-			var tail: float = 0.8 if v.y > 0.3 else 1.0  # (a narrower tail end)
-			var d: float = Vector2(v.x / tail, v.y).length()
-			img.set_pixel(x, y, Color(1, 1, 1, clampf(1.0 - smoothstep(0.55, 1.0, d), 0.0, 1.0)))
-	_oval = ImageTexture.create_from_image(img)
-	return _oval
+## D699: a fish seen from above, soft-edged: a rounded head, a body narrowing to its tail stem, two side fins and a
+## forked tail (the head at the image's top: it swims that way).
+static func _fish_shape() -> ImageTexture:
+	if _fish != null:
+		return _fish
+	var w: int = 64
+	var h: int = 160
+	var mask := PackedFloat32Array()
+	mask.resize(w * h)
+	for y: int in h:
+		for x: int in w:
+			var u: float = (x - (w - 1) * 0.5) / ((w - 1) * 0.5)  # (-1..1 across)
+			var v: float = float(y) / (h - 1)  # (0 the nose, 1 the tail's tips)
+			var inside: bool = false
+			if v < 0.68:  # (the body: widest a third of the way down, a round nose, narrowing to the stem)
+				var half: float = 0.62 * sqrt(clampf(v / 0.3, 0.0, 1.0)) if v < 0.3 else lerpf(0.62, 0.14, (v - 0.3) / 0.38)
+				inside = absf(u) < half
+				if v > 0.22 and v < 0.36 and absf(u) < half + 0.3 * (1.0 - absf(v - 0.29) / 0.07):  # (its side fins)
+					inside = true
+			else:  # (the forked tail: spreading out, a notch in the middle)
+				var t: float = (v - 0.68) / 0.32
+				var half_t: float = lerpf(0.14, 0.75, t)
+				var notch: float = 0.55 * maxf(0.0, t - 0.35) / 0.65
+				inside = absf(u) < half_t and absf(u) > notch * (1.0 - absf(u) / maxf(0.01, half_t)) * 1.2
+			mask[y * w + x] = 1.0 if inside else 0.0
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y: int in h:  # (soft edges: each pixel the mean of its 5×5 neighbours)
+		for x: int in w:
+			var sum: float = 0.0
+			var n: int = 0
+			for dy: int in range(-2, 3):
+				for dx: int in range(-2, 3):
+					var xx: int = x + dx
+					var yy: int = y + dy
+					if xx >= 0 and xx < w and yy >= 0 and yy < h:
+						sum += mask[yy * w + xx]
+						n += 1
+			img.set_pixel(x, y, Color(1, 1, 1, sum / n))
+	_fish = ImageTexture.create_from_image(img)
+	return _fish
 
 
 func _make_float() -> Node3D:

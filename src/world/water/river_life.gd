@@ -12,7 +12,7 @@ const KOI: Array[String] = ["res://assets/models/world/koi_a.glb", "res://assets
 const LOTUS: Array[String] = ["res://assets/models/world/lotus_cluster_a.glb", "res://assets/models/world/lotus_cluster_b.glb",
 	"res://assets/models/world/lotus_cluster_c.glb"]
 const WEEDS: Array[String] = ["res://assets/models/world/weed_clump_a.glb", "res://assets/models/world/weed_clump_b.glb"]
-const DUCK: String = "res://assets/models/world/duck_a.glb"
+const DUCK: String = "res://assets/models/animals/mallard_a.glb"  # (D700: the owner's mallard, not the old blob duck)
 ## Polish-02 #35 (the owner: "the right water for the right life: no koi in the sea; lotus only in fresh water; sea
 ## plants"): the sea has its own fish and weed, and wakame drying on racks along its beach.
 const SEA_FISH: Array[String] = ["res://assets/models/world/sea_tai_a.glb", "res://assets/models/world/sea_aji_a.glb"]

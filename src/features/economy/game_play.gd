@@ -1179,6 +1179,11 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	var point: Vector3 = p.ground_point(at)
 	if point == Vector3.INF:
 		return null
+	if p.place_id in [&"forest", &"mountain"] and held.is_empty():  # (D702: the day's finds: their names by the mouse)
+		var wv := p.get_node_or_null("Wilds") as WildsView
+		var wh: Array = wv.hit(point) if wv != null else []
+		if not wh.is_empty():
+			return wv.node_of(String(wh[1]))
 	var offering: String = _offer_at(p, point)
 	if not offering.is_empty():
 		return (p as MarketBase).present_ids.get(StringName(offering)) as Node3D
@@ -9392,52 +9397,77 @@ var _casting: bool = false
 func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into: Vector3, rod: bool) -> void:
 	if _casting:
 		return
-	var c: BackendResult = await ask(&"cast_line", {"spot": spot, "water": water, "rod": rod})
-	if not c.accepted:
-		return
 	_casting = true
-	_sound(&"pop")
-	var cast := FishingCast.new()
-	hud.visible = false  # (D694: first person: the view to the water, the HUD away until the line is in)
-	cast.stand = Vector3(stand.x, p.terrain.height(stand.x, stand.z) if p.terrain != null else stand.y, stand.z)
-	cast.into = into
-	cast.shadow_size = String(c.data.shadow)
-	p.add_child(cast)
-	var result: String = await cast.finished
+	# D699 (the owner: "clicking the water should show a modal to start fishing, not start at once"): ask first
+	var ask_card := FishStartCard.new()
+	ask_card.water_name = tr(String(WATER_NAMES.get(water, "Fishing")))
+	var pool: Array[ItemData] = CatchRoll.pool(game, water)
+	ask_card.of = pool.size()
+	for it: ItemData in pool:
+		if int(game.lifetime.get("catch_" + String(it.id), 0)) > 0:
+			ask_card.found += 1
+	ask_card.rod_uses = MarketRules.tool_uses(game, "tool_rod")
+	add_child(ask_card)
+	var start: bool = await ask_card.decided
+	if not start:
+		_casting = false
+		return
+	# D699 ("only quit when Quit is clicked; otherwise keep fishing, even after a catch"): cast after cast, the view kept
+	var cast: FishingCast = null
+	while true:
+		var c: BackendResult = await ask(&"cast_line", {"spot": spot, "water": water, "rod": rod})
+		if not c.accepted:
+			break
+		_sound(&"pop")
+		var shadow: String = String(c.data.shadow)
+		if cast == null:
+			cast = FishingCast.new()
+			hud.visible = false  # (D694: first person: the view to the water, the HUD away until the player quits)
+			cast.stand = Vector3(stand.x, p.terrain.height(stand.x, stand.z) if p.terrain != null else stand.y, stand.z)
+			cast.into = into
+			cast.shadow_size = shadow
+			p.add_child(cast)
+		else:
+			cast.next_round(shadow)
+		var result: String = await cast.finished
+		if result == "quit" or cast.quit_asked:
+			break
+		if result == "cancel":  # (reeled in: cast again)
+			continue
+		if result in ["early", "late"]:
+			await Backend.submit(BackendRequest.new(&"fish", {"spot": spot, "water": water, "timing": "miss", "rod": rod}))  # (it got away)
+			cast.say(tr("Too early: it swam off.") if result == "early" else tr("Too late: it got away."))
+			await get_tree().create_timer(1.4).timeout
+			if not is_instance_valid(cast) or cast.quit_asked:
+				break
+			continue
+		var r: BackendResult = await ask(&"fish", {"spot": spot, "water": water, "timing": result, "rod": rod})
+		if not r.accepted:
+			break
+		var item: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData
+		if item == null:
+			break
+		var pic: Texture2D = Icons.best(String(item.id)) if Icons.get_icon(String(item.id)) != null else Icons.best("fish_trap")
+		cast.show_catch(pic)  # (D694: it comes up on the line before its card)
+		await get_tree().create_timer(1.3).timeout
+		var rare: bool = CatchRoll.is_rare(item)
+		_sound(&"fanfare" if rare else &"harvest")
+		var card := FishCatchCard.new()
+		card.item = item
+		card.count = int(r.data.count)
+		card.first = bool(r.data.get("new", false))
+		card.picture = pic
+		await _show_overlay(card, card.closed)
+		hud.fly(String(item.id), get_viewport().get_visible_rect().size * 0.5, "storehouse", mini(4, int(r.data.count)))
+		if not is_instance_valid(cast) or cast.quit_asked:
+			break
+		if rod and MarketRules.tool_uses(game, "tool_rod") <= 0:
+			hud.toast(tr("Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."))
+			break
+	if cast != null and is_instance_valid(cast):
+		cast.tree_exited.connect(func() -> void: hud.visible = true)
+		cast.leave()
 	_casting = false
-	cast.tree_exited.connect(func() -> void: hud.visible = true)
-	if result == "cancel":
-		return
-	if result in ["early", "late"]:
-		await Backend.submit(BackendRequest.new(&"fish", {"spot": spot, "water": water, "timing": "miss", "rod": rod}))  # (it got away)
-		hud.toast(tr("Too early: it swam off.") if result == "early" else tr("Too late: it got away."))
-		return
-	var r: BackendResult = await ask(&"fish", {"spot": spot, "water": water, "timing": result, "rod": rod})
-	if not r.accepted:
-		if is_instance_valid(cast):
-			cast.done_showing(0.2)
-		return
-	var item: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData
-	if item == null:
-		if is_instance_valid(cast):
-			cast.done_showing(0.2)
-		return
-	if is_instance_valid(cast):  # (D694: it comes up on the line before its card)
-		cast.show_catch(Icons.best(String(item.id)) if Icons.get_icon(String(item.id)) != null else Icons.best("fish_trap"))
-		await get_tree().create_timer(1.2).timeout
-		if is_instance_valid(cast):
-			cast.done_showing(0.1)
-	var rare: bool = CatchRoll.is_rare(item)
-	_sound(&"fanfare" if rare else &"harvest")
-	var at: Vector3 = into + Vector3(0, 1.2, 0)
-	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
-	var card := FishCatchCard.new()
-	card.item = item
-	card.count = int(r.data.count)
-	card.first = bool(r.data.get("new", false))
-	card.picture = Icons.best(String(item.id)) if Icons.get_icon(String(item.id)) != null else Icons.best("fish_trap")
-	await _show_overlay(card, card.closed)
-	_fly_from(p, at, String(item.id), "storehouse", mini(4, int(r.data.count)))
 
 
 ## D651: the farm's water parts the player owns.
@@ -9965,8 +9995,13 @@ func _show_day_orders() -> void:
 			var tt: TownBuildingData = game.town_types.get(StringName(String(task.item))) as TownBuildingData
 			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
 		var guide_at: int = ti
-		var row: Dictionary = {"icon": pic, "text": day_task_text(task) + _reward_text(task), "have": have, "target": int(task.target),
+		var row: Dictionary = {"icon": pic, "text": day_task_text(task), "have": have, "target": int(task.target),
 			"done": have >= int(task.target), "guide": func() -> void: open_day_task_guide(guide_at)}  # (D688: like a chapter's)
+		if task.has("reward"):  # (D696: its reward a picture at the right of its row, claimed there)
+			row["reward_icon"] = _reward_icon(task.reward)
+			row["reward_n"] = int(task.reward.n)
+			row["reward_tip"] = _reward_words(task.reward)
+			row["claimed"] = bool(task.get("claimed", false))
 		if have >= int(task.target) and task.has("reward") and not bool(task.get("claimed", false)):
 			var at: int = ti
 			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
@@ -9974,18 +10009,31 @@ func _show_day_orders() -> void:
 	var all: bool = DailyOrders.all_done(game)
 	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
 		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
+	# D696 (the owner: "the pack reward on top too, with its claim button; clicking it opens its details"): the pack's
+	# row first: how many of the day's tasks are done, its picture at the right (lit to claim once all are done)
+	var done_n: int = 0
+	for t: Variant in tasks_now:
+		if DailyOrders.progress(game, t) >= int((t as Dictionary).target):
+			done_n += 1
+	var info: Callable = func() -> void: open_challenges_book(2)
+	var pack_row: Dictionary = {"pack": true, "icon": "bundle", "have": done_n, "target": maxi(1, tasks_now.size()), "done": false,
+		"guide": info, "info": info, "reward_icon": "bundle", "reward_n": 0,
+		"reward_tip": tr("Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one")}
 	if bool(d.get("done", false)) and not bool(d.get("claimed", false)):
-		rows.append({"icon": "bundle", "text": tr("Every order done: open your reward pack!"), "have": 1, "target": 1, "done": true,
-			"claim": _open_day_pack})
+		pack_row["text"] = tr("Every order done: open your reward pack!")
+		pack_row["done"] = true
+		pack_row["claim"] = _open_day_pack
 	elif bool(d.get("claimed", false)):
 		rows = [{"icon": "bundle", "text": tr("Today's orders are done. A new list comes with the next day."), "have": 1, "target": 1,
 			"done": false, "note": true}]
-	else:  # (D688, the owner: "show the player what they get for finishing them all")
-		rows.append({"icon": "bundle", "text": tr("Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"),
-			"have": 0, "target": 1, "done": false, "note": true})
+		pack_row = {}
+	else:
+		pack_row["text"] = tr("Finish them all for the day's reward pack")
+	if not pack_row.is_empty():
+		rows.push_front(pack_row)
 	var left: int = maxi(0, DailyOrders.seconds_left(game))
 	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
-	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s" % [r.text, int(r.have), str(r.has("claim"))]))
+	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s" % [r.text, int(r.have), str(r.has("claim")), str(r.get("claimed", false))]))
 	if sig == _day_sig:  # (each second: the time only; the rows when they change, so a click is never lost)
 		hud.set_goals_title(title)
 		return
@@ -10014,6 +10062,19 @@ func _reward_words(rw: Dictionary) -> String:
 	return "+%d %s" % [n, _thing_name(String(rw.id))]
 
 
+## D696: a reward's picture (kokorozuke, a seed bag, the thing itself).
+func _reward_icon(rw: Dictionary) -> String:
+	match String(rw.kind):
+		"kokoro":
+			return "kokorozuke"
+		"seeds":
+			return String(rw.id) + "_seeds" if Icons.get_icon(String(rw.id) + "_seeds") != null else "seed_bag"
+		"decor":  # (a decoration's picture is its catalogue entry's)
+			var e: Dictionary = _entry_for_key(String(rw.id))
+			return "catalog_" + String(e.id) if not e.is_empty() and Icons.get_icon("catalog_" + String(e.id)) != null else "lantern"
+	return _thing_icon(String(rw.id))
+
+
 func _claim_day_task(i: int) -> void:
 	var r: BackendResult = await ask(&"daily_task_claim", {"index": i})
 	if not r.accepted:
@@ -10021,7 +10082,7 @@ func _claim_day_task(i: int) -> void:
 	_sound(&"coin")
 	hud.toast(tr("Reward: %s") % _reward_words(r.data.reward))
 	var rw: Dictionary = r.data.reward
-	var icon: String = "kokorozuke" if String(rw.kind) == "kokoro" else ("seed_bag" if String(rw.kind) == "seeds" else _thing_icon(String(rw.id)))
+	var icon: String = _reward_icon(rw)
 	hud.fly(icon, get_viewport().get_visible_rect().size * 0.3, "storehouse" if String(rw.kind) != "kokoro" else "kitsunebi", mini(4, int(rw.n)))
 	_day_sig = ""
 	_show_goals()
@@ -10070,21 +10131,31 @@ func open_day_task_guide(at: int = 0) -> void:
 		var idx: int = i
 		w.tabs.append([String(DAY_ICONS.get(String(t.kind), "star")), day_task_text(t), func(win: CatalogWindow) -> void: _fill_day_task(win, idx)])
 	w.tab = clampi(at, 0, tasks.size() - 1)
+	w.tab_width = 220.0
+	w.set_meta(&"day", int(game.day_orders.get("day", -1)))
 	open_window(w)
 
 
 func _fill_day_task(w: CatalogWindow, i: int) -> void:
+	# D696 (the owner's screenshot: the tab said one task, the page another): the day turned over while the guide was
+	# open; it opens again on the new day's list
+	if int(w.get_meta(&"day", -1)) != int(game.day_orders.get("day", -1)):
+		w.set_meta(&"day", int(game.day_orders.get("day", -1)))
+		w.close.call_deferred()
+		open_day_task_guide.call_deferred(0)
+		return
 	var tasks: Array = game.day_orders.get("tasks", [])
 	if i >= tasks.size():
 		return
 	var t: Dictionary = tasks[i]
 	var have: int = DailyOrders.progress(game, t)
-	w.row(_plain(day_task_text(t), 14, Color("ffd27a")))
+	var head: Label = _plain(day_task_text(t), 14, Color("ffd27a"))
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	w.row(head)
 	var line := HBoxContainer.new()
 	line.add_theme_constant_override(&"separation", 18)
 	line.add_child(Icons.amount("star", "%d/%d" % [have, int(t.target)], 26.0, UiStyle.GOOD if have >= int(t.target) else UiPanel.TEXT))
-	if t.has("reward"):
-		line.add_child(Icons.amount("bundle", _reward_words(t.reward) + ("  ✓" if bool(t.get("claimed", false)) else ""), 26.0, Color("ffd27a")))
 	line.add_child(Icons.amount("clock", tr("%s left") % OrderRings.time_text(maxi(0, DailyOrders.seconds_left(game))), 26.0, UiPanel.TEXT))
 	w.row(line)
 	w.row(_plain(tr("How to do it"), 11, Color(UiPanel.TEXT, 0.7)))
@@ -10092,24 +10163,64 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		var r := HBoxContainer.new()
 		r.add_theme_constant_override(&"separation", 10)
 		r.add_child(_plain("•", 12, Color("ffd27a")))
-		r.add_child(_wrapped(tr(String(step)), 10, UiPanel.TEXT))
+		var words: Label = _wrapped(tr(String(step)), 10, UiPanel.TEXT)
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # (D696, the owner: "why does the text wrap for no reason?")
+		r.add_child(words)
 		w.row(r)
-	if have >= int(t.target) and t.has("reward") and not bool(t.get("claimed", false)):
-		var claim: Button = UiStyle.button(tr("Claim"), 11)
-		claim.icon = Icons.best("coin")
-		claim.add_theme_constant_override(&"icon_max_width", 24)
-		claim.pressed.connect(func() -> void:
-			await _claim_day_task(i)
-			_refresh_window())
-		w.row(claim)
+	if t.has("reward"):  # (D696, the owner: "and the reward info here too"): its picture, what it is, its claim
+		w.row(_plain(tr("Reward"), 11, Color(UiPanel.TEXT, 0.7)))
+		var rw: Dictionary = t.reward
+		var claimed: bool = bool(t.get("claimed", false))
+		var rr := HBoxContainer.new()
+		rr.add_theme_constant_override(&"separation", 14)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(_reward_icon(rw))
+		pic.custom_minimum_size = Vector2(56, 56)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		rr.add_child(pic)
+		var rc := VBoxContainer.new()
+		rc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rc.alignment = BoxContainer.ALIGNMENT_CENTER
+		rc.add_child(_plain(_reward_words(rw), 13, Color("ffd27a")))
+		var state: String = tr("Claimed") if claimed else (tr("Done: claim it here or on the card.") if have >= int(t.target) \
+			else tr("Finish the task to claim it."))
+		rc.add_child(_plain(state, 10, UiStyle.GOOD if claimed or have >= int(t.target) else Color(UiPanel.TEXT, 0.7)))
+		rr.add_child(rc)
+		if have >= int(t.target) and not claimed:
+			var claim: Button = UiStyle.button(tr("Claim"), 11)
+			claim.icon = Icons.best(_reward_icon(rw))
+			claim.add_theme_constant_override(&"icon_max_width", 24)
+			claim.pressed.connect(func() -> void:
+				await _claim_day_task(i)
+				_refresh_window())
+			rr.add_child(claim)
+		w.row(rr)
+	var all_row := HBoxContainer.new()  # (and the pack for the whole list)
+	all_row.add_theme_constant_override(&"separation", 10)
+	var bundle := TextureRect.new()
+	bundle.texture = Icons.best("bundle")
+	bundle.custom_minimum_size = Vector2(32, 32)
+	bundle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bundle.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	all_row.add_child(bundle)
+	var all_words: Label = _wrapped(tr("Finish all %d tasks today for the day's reward pack.") % tasks.size(), 10, Color(UiPanel.TEXT, 0.8))
+	all_words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	all_row.add_child(all_words)
+	var see: Button = UiStyle.button(tr("What's in it"), 10)
+	see.pressed.connect(func() -> void: open_challenges_book(2))
+	all_row.add_child(see)
+	all_row.set_meta(&"no_card", true)
+	w.row(all_row)
 
 
 ## D688 (the owner: "the challenges' book button shows the challenges' book, not the chapters'"): today's list, the past
 ## days (how many done, the pack), and what a pack can hold.
-func open_challenges_book() -> void:
+func open_challenges_book(at: int = 0) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("The challenges' book")
 	w.tabs = [["star", tr("Today"), _book_today], ["clock", tr("Past days"), _book_past], ["bundle", tr("Reward packs"), _book_packs]]
+	w.tab = at
 	open_window(w)
 
 
@@ -10134,11 +10245,78 @@ func _book_past(win: CatalogWindow) -> void:
 			UiStyle.GOOD if int(d.done) >= int(d.of) else UiPanel.TEXT))
 
 
+## D696 (the owner: "clicking the pack reward opens its details"): today's progress (its claim when earned), then each
+## pack: how often it comes and what it holds at the town's level now (the same sums as DailyOrders._daily_claim).
 func _book_packs(win: CatalogWindow) -> void:
-	win.note(tr("Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."))
-	win.card("bundle", tr("Reward pack"), tr("7 in 10"), true, func() -> void: pass, PackCard.COLOURS["normal"])
-	win.card("bundle", tr("Fine reward pack"), tr("1 in 4: twice as much, a finer decoration"), true, func() -> void: pass, PackCard.COLOURS["fine"])
-	win.card("bundle", tr("Grand reward pack"), tr("1 in 20: three times as much, land deeds"), true, func() -> void: pass, PackCard.COLOURS["grand"])
+	var d: Dictionary = game.day_orders
+	var tasks: Array = d.get("tasks", [])
+	var done_n: int = 0
+	for t: Variant in tasks:
+		if DailyOrders.progress(game, t) >= int((t as Dictionary).target):
+			done_n += 1
+	var today := HBoxContainer.new()
+	today.add_theme_constant_override(&"separation", 14)
+	today.add_child(Icons.amount("star", tr("Today: %d of %d done") % [done_n, tasks.size()], 28.0,
+		UiStyle.GOOD if done_n >= tasks.size() and not tasks.is_empty() else UiPanel.TEXT))
+	today.add_child(Icons.amount("clock", tr("%s left") % OrderRings.time_text(maxi(0, DailyOrders.seconds_left(game))), 28.0, UiPanel.TEXT))
+	if bool(d.get("done", false)) and not bool(d.get("claimed", false)):
+		var claim: Button = UiStyle.button(tr("Open your reward pack"), 11)
+		claim.icon = Icons.best("bundle")
+		claim.add_theme_constant_override(&"icon_max_width", 26)
+		claim.pressed.connect(func() -> void:
+			close_window()
+			_open_day_pack())
+		today.add_child(claim)
+	elif bool(d.get("claimed", false)):
+		today.add_child(_plain(tr("Today's pack is opened."), 10, UiStyle.GOOD))
+	today.set_meta(&"no_card", true)
+	win.row(today)
+	win.note(tr("Finish every challenge of the day within its 24 minutes and its pack opens. Which pack it is, is drawn when you open it."))
+	var lv: int = maxi(game.level, 1)
+	for spec: Array in [["normal", "Reward pack", "7 in 10"], ["fine", "Fine reward pack", "1 in 4"], ["grand", "Grand reward pack", "1 in 20"]]:  # i18n
+		var k: int = {"normal": 1, "fine": 2, "grand": 3}[spec[0]]
+		var colour: Color = PackCard.COLOURS[spec[0]]
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override(&"separation", 12)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best("bundle")
+		pic.custom_minimum_size = Vector2(52, 52)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.modulate = colour.lightened(0.3)
+		head.add_child(pic)
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_plain(tr(String(spec[1])) + "  ·  " + tr(String(spec[2])), 13, colour.lightened(0.25)))
+		var got := HFlowContainer.new()
+		got.add_theme_constant_override(&"h_separation", 18)
+		got.add_theme_constant_override(&"v_separation", 6)
+		got.add_child(_pack_bit("coin", "%d" % ((500 + lv * 40) * k)))
+		if k > 1:
+			got.add_child(_pack_bit("kokorozuke", "%d" % [0, 15, 40, 90][k]))
+		got.add_child(_pack_bit("plank", tr("%d materials, %d–%d each") % [2 + k, 3 * k, 5 * k]))
+		got.add_child(_pack_bit("lantern", tr("%d decorations") % k if k > 1 else tr("1 decoration")))
+		if k == 3:
+			got.add_child(_pack_bit("land_deed", tr("2 land deeds")))
+		col.add_child(got)
+		head.add_child(col)
+		win.row(head)
+
+
+## D696: a picture and its words, side by side (what a pack holds).
+func _pack_bit(icon: String, words: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 6)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(icon)
+	pic.custom_minimum_size = Vector2(28, 28)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(pic)
+	var l: Label = _plain(words, 11, UiPanel.TEXT)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	return row
 
 
 func day_task_text(t: Dictionary) -> String:
@@ -10488,6 +10666,7 @@ func _wilds_click(p: PlaceBase, wv: WildsView, kind: String, id: String) -> void
 		"kodama":
 			var r4: BackendResult = await ask(&"wilds_kodama", {})
 			if r4.accepted:
+				wv.farewell(id)  # (D702: it bows and fades away)
 				_sound(&"rin")
 				p.float_pop(at, String(r4.data.item), "+%d" % int(r4.data.count))
 				hud.toast(tr("The kodama bows and leaves you a gift: %s and %s.") % [Money.t("%d心付") % int(r4.data.kokoro), _thing_name(String(r4.data.item))])
@@ -12792,13 +12971,20 @@ func _tetsu_look(market: MarketBase, part: String, e: Dictionary) -> void:
 			(e.chat as Label3D).text = tr(String(TETSU_LINES[int(e.line)]))
 		return
 	var at_work: bool = TownServices.tetsu_at_work(game, part)
+	var t: Dictionary = game.tetsu[part]
+	var n: int = TownServices.basket_count(t)
 	if not bool(e.busy):
-		c.visible = at_work or TownServices.basket_count(game.tetsu[part]) > 0
-	var n: int = TownServices.basket_count(game.tetsu[part])
-	var basket: Dictionary = game.tetsu[part].get("basket", {})
-	_marker(c, String(basket.keys()[0]) if n > 0 else "", 2.5, str(n) if n > 0 else "")
-	if at_work and not bool(e.busy) and game.now() >= int(game.tetsu[part].get("next", 0)):
+		c.visible = at_work or n > 0 or not TownServices.tetsu_fishing(t)
+	var rig := e.rig as FisherRig
+	if rig != null:
+		rig.idle = not at_work
+	var basket: Dictionary = t.get("basket", {})
+	# (D701: a fish over his head while his bag has some, with how many: a click collects them, even while he walks)
+	_marker(c, String(basket.keys()[0]) if n > 0 else "", 2.5, "%d/%d" % [n, TownServices.TETSU_BASKET] if n > 0 else "")
+	if at_work and not bool(e.busy) and game.now() >= int(t.get("next", 0)):
 		_tetsu_fish(market, part, e)
+	elif not bool(e.busy) and n >= TownServices.TETSU_BASKET and _tetsu_delivers(market, part) and not bool(e.get("walked", false)):
+		_tetsu_round(market, part, e)  # (a full bag at level 3: walked round the places that take his fish)
 
 
 func _tetsu_fish(market: MarketBase, part: String, e: Dictionary) -> void:
@@ -12809,20 +12995,44 @@ func _tetsu_fish(market: MarketBase, part: String, e: Dictionary) -> void:
 		e.busy = false
 		return
 	var fish: String = String(r.data.fish)
+	var rig := e.rig as FisherRig
+	if rig != null and is_instance_valid(rig):  # (D701: the fish comes up on his line)
+		rig.land(Icons.best(fish))
 	if places.current == &"market":
 		market.float_pop(c.position + Vector3(0, 1.8, 0), fish, "+%d" % int(r.data.count))
-	if bool(r.data.stored) and int(game.tetsu[part].get("level", 1)) >= 3:
-		await _tetsu_deliver(market, part, e, fish, int(r.data.count))
+	e.walked = false
+	if bool(r.data.get("full", false)):
+		await get_tree().create_timer(2.4).timeout  # (the last one off his line first)
+		if _tetsu_delivers(market, part):
+			await _tetsu_round(market, part, e)
+		if TownServices.basket_count(game.tetsu.get(part, {})) > 0:
+			var water: String = tr(String(WATER_NAMES.get(String(MarketRules.water_plots(market.terrain).get(part, {}).get("water", "")), "")))
+			var go_there: Callable = func() -> void:
+				places.switch_to(&"market")
+				var en: Dictionary = _tetsu.get(part, {})
+				if en.has("node") and is_instance_valid(en.node):
+					market.camera.target_position = (en.node as Node3D).position
+			notify("ready", tr("Old Tetsu's bag is full (%s): click him to collect his fish") % water + "  ·  " + tr("click to go there"),
+				go_there, "", fish)
 	e.busy = false
 
 
-## Level 3: he walks his catch to the nearest store, stall or restaurant that sells it (or cooks with it), shelves it,
-## and walks back to his rod.
-func _tetsu_deliver(market: MarketBase, _part: String, e: Dictionary, fish: String, n: int) -> void:
+## D701: whether he walks his bag round himself: level 3, and a stall, store or restaurant that takes one of his fish.
+func _tetsu_delivers(market: MarketBase, part: String) -> bool:
+	var t: Dictionary = game.tetsu.get(part, {})
+	if int(t.get("level", 1)) < 3:
+		return false
+	for f: Variant in (t.get("basket", {}) as Dictionary):
+		if _tetsu_place_for(market, String(f), (_tetsu.get(part, {}) as Dictionary).get("seat", Vector3.ZERO)) != null:
+			return true
+	return false
+
+
+## The nearest place that sells a fish or cooks with it.
+func _tetsu_place_for(market: MarketBase, fish: String, from: Vector3) -> BuildingSlot:
 	var item: ItemData = game.items.get(StringName(fish)) as ItemData
-	var c := e.node as MarketCharacter
 	if item == null or market.layout == null:
-		return
+		return null
 	var best: BuildingSlot = null
 	var best_d: float = INF
 	for slot: BuildingSlot in market.layout.buildings:
@@ -12831,31 +13041,61 @@ func _tetsu_deliver(market: MarketBase, _part: String, e: Dictionary, fish: Stri
 			continue
 		var takes: bool = game.family_of(String(slot.id)) == String(item.store) \
 			or (StallKitchen.is_kitchen(game, t.id) and StallKitchen.ingredients(game, t.id).has(fish))
-		if not takes:
-			continue
-		var d: float = slot.buy_spot(slot.level).distance_to(c.position)
-		if d < best_d:
-			best_d = d
+		if takes and slot.buy_spot(slot.level).distance_to(from) < best_d:
+			best_d = slot.buy_spot(slot.level).distance_to(from)
 			best = slot
-	if best == null:
-		return
+	return best
+
+
+## D701: his round with a full bag: to each place that takes one of his fish, shelving it there, while his bag has some
+## (the player may collect from him on the way); then back to his rod.
+func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
+	e.busy = true
+	e.walked = true
+	var c := e.node as MarketCharacter
 	var rig := e.rig as FisherRig
 	if rig != null:
 		rig.paused = true
-	c.stop_action()
-	var door: Vector3 = best.buy_spot(best.level)
-	if await _tetsu_walk(market, c, door):
-		var r: BackendResult = await ask(&"stock", {"store": String(best.id), "item": fish, "count": n, "level": best.level, "by": "tetsu"})
+	if c != null and is_instance_valid(c):
+		c.stop_action()
+	var visited: Array = []
+	for _step: int in 6:
+		var basket: Dictionary = (game.tetsu.get(part, {}) as Dictionary).get("basket", {})
+		if basket.is_empty() or c == null or not is_instance_valid(c):
+			break
+		var go: BuildingSlot = null
+		var fish: String = ""
+		for f: Variant in basket:
+			var slot: BuildingSlot = _tetsu_place_for(market, String(f), c.position)
+			if slot != null and not visited.has(String(slot.id) + String(f)):
+				go = slot
+				fish = String(f)
+				break
+		if go == null:
+			break
+		visited.append(String(go.id) + fish)
+		var door: Vector3 = go.buy_spot(go.level)
+		if not await _tetsu_walk(market, c, door):
+			continue
+		var have: int = int(((game.tetsu.get(part, {}) as Dictionary).get("basket", {}) as Dictionary).get(fish, 0))
+		if have <= 0:
+			continue  # (the player collected them on the way)
+		var h: BackendResult = await ask(&"tetsu_hand", {"part": part, "fish": fish, "count": have})
+		if not h.accepted:
+			continue
+		var r: BackendResult = await ask(&"stock", {"store": String(go.id), "item": fish, "count": int(h.data.count), "level": go.level, "by": "tetsu"})
 		if r.accepted and places.current == &"market":
-			market.float_pop(door + Vector3(0, 1.8, 0), fish, "+%d" % n)
-	await _tetsu_walk(market, c, e.seat as Vector3)
-	if is_instance_valid(c):
+			market.float_pop(door + Vector3(0, 1.8, 0), fish, "+%d" % int(h.data.count))
+	if c != null and is_instance_valid(c):
+		await _tetsu_walk(market, c, e.seat as Vector3)
+	if c != null and is_instance_valid(c):
 		c.position = e.seat
 		c.rotation.y = atan2((e.dir as Vector3).x, (e.dir as Vector3).z)
 		c.face_point = (e.seat as Vector3) + (e.dir as Vector3) * 5.0
 		c.play_action(&"sit_ground")
 	if rig != null and is_instance_valid(rig):
 		rig.paused = false
+	e.busy = false
 
 
 func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
@@ -12883,7 +13123,7 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 	hud.bubble.open(c.position + Vector3(0, 2.4, 0), market.camera, func(b: ActionBubble) -> void:
 		b.header("portrait:c08_tetsu", tr("Old Tetsu") + " · " + water)
 		if not game.tetsu.has(part):
-			b.text(tr("A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."))
+			b.text(tr("A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."))
 			b.action("person", tr("Hire"), func() -> void:
 				var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
 				if r.accepted:
@@ -12894,10 +13134,23 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 			return
 		var t: Dictionary = game.tetsu[part]
 		var level: int = int(t.get("level", 1))
-		var does: String = [tr("Level 1: his catch waits in his basket for you."), tr("Level 2: he brings his catch to the storehouse himself."),
-			tr("Level 3: he also walks his catch to the stores, stalls and restaurants that sell it.")][level - 1]
+		# (D701: a trip is a bag of 12; levels make him quicker, let him take more kinds, and at 3 walk his bag round)
+		var does: String = [tr("Level 1: he fishes until his bag holds 12, then waits for you to collect it."),
+			tr("Level 2: quicker, and two kinds to order."),
+			tr("Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them.")][level - 1]
 		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
 		var n: int = TownServices.basket_count(t)
+		var fishing: bool = TownServices.tetsu_fishing(t)
+		b.text((tr("Fishing: %d of %d in his bag.") if fishing else tr("Resting: %d of %d in his bag.")) % [n, TownServices.TETSU_BASKET])
+		if not fishing:  # (D701: sent out again whenever, no waiting; a full bag emptied first)
+			var full: bool = n >= TownServices.TETSU_BASKET
+			b.action("fishing_rod", tr("Send him fishing again"), func() -> void:
+				var rh: BackendResult = await ask(&"hire_tetsu", {"part": part})
+				if rh.accepted:
+					_sound(&"chime")
+					hud.bubble.close()
+					hud.toast(tr("Old Tetsu goes back to his fishing.")),
+				not full and game.coins >= TownServices.TETSU_AGAIN, tr("Collect first") if full else Money.t("%d銭") % TownServices.TETSU_AGAIN, &"buy")
 		if n > 0:
 			b.action("storehouse", tr("Collect"), func() -> void:
 				var rc: BackendResult = await ask(&"tetsu_collect", {"part": part})
@@ -12917,8 +13170,11 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 					hud.toast(tr("Old Tetsu is level %d now.") % int(rl.data.level)),
 				game.coins >= cost, Money.t("%d銭") % cost, &"buy")
 		var order: Array = t.get("order", [])  # (D690: what he catches: the player's choice from their Fish Book)
-		b.text(tr("Catching: %s") % (", ".join(order.map(func(id: Variant) -> String: return _thing_name(String(id)))) if not order.is_empty()
-			else tr("whatever bites")))
+		if order.is_empty():
+			b.text(tr("Catching: %s") % tr("whatever bites"))
+		else:  # (D701, the owner: "show the chosen catches here too": each its picture and name)
+			b.text(tr("Catching:"))
+			b.amounts(order.map(func(id: Variant) -> Array: return [String(id), _thing_name(String(id)), UiStyle.GOOD]), 34.0)
 		b.action("ayu", tr("What to catch"), func() -> void:
 			hud.bubble.close()
 			open_tetsu_order(market, part), true, "%d/%d" % [order.size(), TownServices.tetsu_kinds(level)])
@@ -13021,6 +13277,32 @@ func _fill_tetsu_order(w: CatalogWindow, market: MarketBase, part: String) -> vo
 		if not known:
 			for pic: Node in c.find_children("*", "TextureRect", true, false):
 				(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
+		if chosen:  # (D701, the owner: "the selected ones aren't clear: highlight them"): a green glowing frame and a tick
+			_mark_chosen(c)
+
+
+## D701: a chosen card: its frame green and glowing, a tick at its top left.
+static func _mark_chosen(c: Button) -> void:
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.2, 0.42, 0.24, 0.5)
+		box.border_color = UiStyle.GOOD
+		box.set_border_width_all(3)
+		box.set_corner_radius_all(14)
+		box.shadow_color = Color(UiStyle.GOOD, 0.45)
+		box.shadow_size = 10
+		box.anti_aliasing = true
+		c.add_theme_stylebox_override(state, box)
+	var tick := TextureRect.new()
+	tick.name = "ChosenTick"
+	tick.texture = Icons.line_texture("check")
+	tick.material = Icons.glow_material(&"active")
+	tick.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tick.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tick.position = Vector2(10, 10)
+	tick.size = Vector2(28, 28)
+	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(tick)
 
 
 # --- the sea's ships (D259) ---------------------------------------------------------------------------------------------

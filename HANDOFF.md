@@ -1,6 +1,21 @@
 # HANDOFF — start here
 
-## Latest — 15 Dec, overnight (D681-D695, branch `feature/build-polish`, not merged or pushed)
+## Latest — 15 Dec, midday (D696-D702, branch `feature/build-polish`, not merged or pushed)
+**All 449 tests pass.** Captured on a copy of the owner's save: docs/screenshots/d696_*.png, sign_*.png (local only).
+- Challenges card: no fold button, scrolls inside, reward pictures to claim at the right, the pack row on top (D696);
+  task guide fills its width, has a Reward section, reopens when the day turns over; pack details page (D696).
+- Every building its own sign shape and colours (NameBanner.DESIGNS, ten shapes), on the ridge found from the roof's
+  wide parts, beside a roof mascot when there is one (D697).
+- Catch card: the ensō round the picture (D698).
+- Fishing: Go fishing? card; fishing goes on until Quit; fish-shaped shadows with a tail, sizes vary, giant; the float
+  on the water (D699). River ducks are the owner's mallard (D700, new assets/models/animals/mallard_a.glb).
+- Old Tetsu: a bag of 12 a trip, sent out again any time (60), delivery round at level 3, notice when full, catch on
+  his line, chosen catches highlighted (D701). tests/unit/test_weather_rules.gd updated for it.
+- Wilds: hover names, a real chest, the kodama's lines and farewell (D702).
+To check in captures: a market street of signs by day and night; the challenges card with 6 tasks on a short window;
+first-person fishing (float on the water, a fish shadow, Quit); Tetsu's round at level 3.
+
+## Earlier — 15 Dec, overnight (D681-D695, branch `feature/build-polish`, not merged or pushed)
 **All 449 tests pass.** Worked through the owner's night list:
 - Challenges (the orders of the day): sales targets grow with the town, Hiro is ヒロ (D681); the card folds (D682); a
   reward for each task plus a preview of the full-list pack (D683, D688); a Challenges button like Menu/Chapters, a

@@ -7941,3 +7941,68 @@ with one click; 3 twitching mounds in each, dug with a shovel (clay, iron, stone
 koban or a land deed); one hidden chest (coins, kokorozuke, materials) in one of the two; and 2 days in 3 a kodama in
 the forest who bows and leaves kokorozuke and a seasonal gift. WildsView shows them on glowing rings (gold for rare);
 everything is on dry, gentle ground. Saved in GameState.wilds; tests/unit/test_wilds.gd.
+
+## D696 — The challenges card: rewards as pictures, the pack on top, a scrolling list; the guide fixed (15 Dec 2026)
+The owner's screenshots: "remove this button: the Challenges button folds it"; "it should scroll when it overflows, never
+run off the screen; each task's reward a clear icon at the right, clicked to claim like the coins in the chapters; the
+pack reward on top with its claim button"; the guide: "why does the text wrap for no reason? the reward info here too";
+"clicking the pack reward opens its details". The fold button is gone. The card's rows scroll inside it, taking at most the
+room above the order rings. Each task's reward is a 40 px round button at the right of its row (its picture, "+n"):
+dim until done, then lit and pulsing, a click claims it; a tick once claimed. The day's pack is the first row (done of
+all, its button lit to open the pack once earned); a click on it opens the challenges book on Reward packs, which now
+shows today's progress (and its Open button) and, per pack, how often it comes and what it holds at the player's level
+(coins, kokorozuke, materials, decorations, land deeds). The task guide: the steps fill the page's width; a Reward section
+(its picture, what it is, claimed or not, Claim); a line about the day's pack with "What's in it". The guide that showed
+one task's tab over another's page: the day had turned over while it was open; it now opens again on the new day's list.
+
+## D697 — Every building its own sign (15 Dec 2026)
+The owner: "you only redrew the land office's; redraw them all: each building its own style, its short word translated
+and its iconic picture; square, rectangle… by what the building is". NameBanner has ten shapes (kanban, square, tall,
+round, noren, chochin, fan, nobori, sugidama, umbrella) and DESIGNS gives each building its shape and colours: the
+izakaya and yakitori a big red paper lantern, the lantern shop a cream one; noodles, sushi, gyoza, oden, okonomiyaki,
+takoyaki, tempura and the bathhouse noren in their own colours; fans and kites a half-open fan; dango, taiyaki and
+kakigōri flags with their kanji; the sake shop a cedar ball; the umbrella shop an open umbrella; tea, sweets, imports,
+the pharmacy, the inn and the school a tall standing board; fortune, goldfish, charms, masks, flowers and the rest
+pavilion a round board; pottery, tofu, the fishmonger and the guard post a square one. The ryokan has a sign now. Farm
+workshops get one of four shapes by their id (pens keep the straw-roped board). Names are Label3D (translated).
+
+## D698 — The catch card: the catch in the middle of its ensō (15 Dec 2026)
+The owner: "the item caught in the centre of the circle; the 'a … catch' heading not over the circle". The ensō is drawn
+round the picture itself (its own control under the heading), so it is always centred and never under the words.
+
+## D699 — Fishing mode: asked first, stays until Quit; fish-shaped shadows of every size; the float on the water (15 Dec 2026)
+The owner: "the shadows of different sizes, even giant; a Quit button in fishing mode, only quitting when it is clicked,
+otherwise staying even after a catch; clicking the water shows a modal to start fishing; the shadow needs a tail; the
+float looks like it floats in the air". Clicking a water part (or a spot) opens Go fishing? (the water, how many of its
+catches are in the Fish Book, the rod's uses; Start fishing or ✕). Fishing then goes on cast after cast in first person
+until Quit fishing (top right) or Esc, or the rod wears out; right-click reels in and casts again. The shadow is a fish
+seen from above (head, side fins, a narrowing body, a forked tail; its tail sways), each a little bigger or smaller
+than its size class, and a legendary huge one shows giant. The float bobbed round the cast node's own height (above the
+lower water); it now sits in a holder on the water's surface. The catch comes up hanging from the line, head up.
+
+## D700 — The river's ducks are the owner's mallard (15 Dec 2026)
+The owner: "the duck in fishing mode looks weird: use the multicolour duck model I sent". The mallard (art_source/ref/
+"duck 3d model.glb", green head, white collar, chestnut breast) cleaned and sized by animals_tripo's loader, set low in
+the water, exported as assets/models/animals/mallard_a.glb; RiverLife's ducks use it (the old duck_a blob retired).
+
+## D701 — Old Tetsu: a bag of 12 a trip, sent out any time; delivery at level 3; his catch on his line (15 Dec 2026)
+The owner: "the selected catch isn't clear: highlight it, and show the selected catches here too; notify when Tetsu is
+ready to collect (12 catches); hire Tetsu as often as wanted, any time, no cooldown; he stops with 12 fish in his bag;
+at a low level or with no stall, store or restaurant needing fish yet the player collects them, otherwise he walks to
+each one to deliver while his bag has fish; the player can collect while he walks (a fish icon on his head); when
+fishing show the fish caught on the rod and line". One hire is a trip: he fishes into his bag (every level) until it
+holds 12, then rests. "Send him fishing again" (60 coins; the first hire 300) any time he is resting and his bag is
+emptied. A full bag: at level 3, if a place takes one of his fish, he walks round them (tetsu_hand moves the fish to
+the storehouse, stock shelves it); what is left, or at level 1–2 all of it, waits for the player, with a notice that
+takes them there. A fish and n/12 float over him while his bag has fish; a click collects them, even on his round.
+His rig strikes only on a real catch, the fish hanging from his line, swaying (bites without one are nibbles); his rod
+rests while his bag is full. His card lists the chosen catches as pictures; in What to catch the chosen cards glow green
+with a tick. Levels: 2 quicker and two kinds to order, 3 quicker still and the delivery round.
+
+## D702 — The wilds' finds named on hover; a real chest; the kodama alive (15 Dec 2026)
+The owner: "also do what you didn't fix". The forest's and mountain's finds name themselves by the mouse (their tooltip).
+The chest is an old travelling chest (planked body, rounded lid, iron bands and corners, brass lock, a red cord). The
+kodama rattles its head now and then, says a few words over it, and when met bows, hops and fades away.
+(D697, after the captures: the ridge is found from the building's own wide, low parts (its roof slopes and ridge beam),
+not its whole box: the roof mascots (the big daikon, the dango skewer, the matcha bowl) and overlays (the sale bar)
+had lifted the signs far above the roofs. With a mascot the sign stands beside it along the ridge, a little smaller.)

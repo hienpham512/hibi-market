@@ -4329,7 +4329,8 @@ func _cast_line(r: BackendRequest) -> BackendResult:
 	game.next_uid += 1
 	_casts[spot] = {"item": String(catch.id), "until": game.now() + CAST_WINDOW}
 	var out := _ok()
-	out.data = {"shadow": String(catch.shadow)}
+	# (D699, the owner: "shadows of different sizes, even giant"): the greatest of the huge ones looms giant
+	out.data = {"shadow": "giant" if catch.shadow == &"huge" and catch.rarity == &"legendary" else String(catch.shadow)}
 	return out
 
 

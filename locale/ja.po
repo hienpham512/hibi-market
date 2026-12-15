@@ -27,6 +27,9 @@ msgstr "設計図を%d件建てました"
 msgid "%d built"
 msgstr "%d棟建設済み"
 
+msgid "%d decorations"
+msgstr "飾り%d個"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "棚に%d品、各%d個まで"
 
@@ -50,6 +53,9 @@ msgstr "%d人帰った"
 
 msgid "%d lying about"
 msgstr "%d個が落ちています"
+
+msgid "%d materials, %d–%d each"
+msgstr "素材%d種、各%d〜%d個"
 
 msgid "%d meadows left"
 msgstr "残りの草地 %d"
@@ -315,6 +321,9 @@ msgstr "（お金が足りません）"
 msgid "(not enough kokorozuke)"
 msgstr "（心付が足りません）"
 
+msgid "+%d"
+msgstr "+%d"
+
 msgid "+%d %s seeds"
 msgstr "+%d %sの種"
 
@@ -324,11 +333,14 @@ msgstr "、"
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……川は舟を覚えている。水辺を開けば、魚が網に来る。"
 
-msgid "1 in 20: three times as much, land deeds"
-msgstr "20回に1回：3倍、土地の権利書つき"
+msgid "1 decoration"
+msgstr "飾り1個"
 
-msgid "1 in 4: twice as much, a finer decoration"
-msgstr "4回に1回：2倍、上等な飾り"
+msgid "1 in 20"
+msgstr "20回に1回"
+
+msgid "1 in 4"
+msgstr "4回に1回"
 
 msgid "1 in 5 buyers takes one more"
 msgstr "5人に1人がもう1つ買う"
@@ -338,6 +350,9 @@ msgstr "売るたびに10%多くの銭"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "ランクごとに採集物が10%増えます。"
+
+msgid "2 land deeds"
+msgstr "土地の権利書2枚"
 
 msgid "2% more XP from everything a rank."
 msgstr "ランクごとに経験値が2%増えます。"
@@ -414,8 +429,8 @@ msgstr "漁師さん"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "漁師が釣るのは買った水辺だけです。"
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
-msgstr "漁師です。雇うと昼間この水辺で釣りをします。釣った魚はあなたが受け取ります。"
+msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "漁師です。雇うと昼のあいだ、この水辺で袋が12匹になるまで釣ります。獲物はあなたが受け取ります。"
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
@@ -1365,6 +1380,9 @@ msgstr "森の古木にいる虫を捕まえる。"
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "小さな動物をそっと捕まえる。傷つけません。"
 
+msgid "Catching:"
+msgstr "釣るもの："
+
 msgid "Catching: %s"
 msgstr "狙い：%s"
 
@@ -1676,6 +1694,9 @@ msgstr "工房や動物から品物を%d個集める"
 
 msgid "Collect all"
 msgstr "全部集める"
+
+msgid "Collect first"
+msgstr "先に受け取る"
 
 msgid "Collected"
 msgstr "受け取った"
@@ -2030,6 +2051,9 @@ msgstr "今すぐ完成！"
 
 msgid "Done!"
 msgstr "完了！"
+
+msgid "Done: claim it here or on the card."
+msgstr "達成：ここかカードで受け取れます。"
 
 msgid "Down to the river"
 msgstr "川へ"
@@ -2484,14 +2508,20 @@ msgstr "いい品物に、いい人たち。毎週来るよ！"
 msgid "Fine reward pack"
 msgstr "上等なご褒美の包み"
 
+msgid "Finish all %d tasks today for the day's reward pack."
+msgstr "今日の%d個のお題をすべて終えると、ご褒美の包みがもらえます。"
+
 msgid "Finish building first"
 msgstr "先に建築を終えましょう"
 
-msgid "Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."
-msgstr "その日のお題を24分以内にすべて終えると包みが開きます：銭、心付け、素材、飾り。"
+msgid "Finish every challenge of the day within its 24 minutes and its pack opens. Which pack it is, is drawn when you open it."
+msgstr "その日のお題を24分以内にすべて終えると包みが開きます。どの包みかは開けるときに決まります。"
 
-msgid "Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"
-msgstr "すべて終えると：ご褒美の包み（銭、心付け、素材、飾り。上等や特上のことも）"
+msgid "Finish the task to claim it."
+msgstr "お題を終えると受け取れます。"
+
+msgid "Finish them all for the day's reward pack"
+msgstr "すべて終えて今日のご褒美の包みを"
 
 msgid "Firefly"
 msgstr "蛍"
@@ -2565,6 +2595,9 @@ msgstr "漁船"
 msgid "Fishing rod"
 msgstr "釣り竿"
 
+msgid "Fishing: %d of %d in his bag."
+msgstr "釣り中：袋に%d/%d匹。"
+
 msgid "Fishmonger"
 msgstr "魚屋"
 
@@ -2612,9 +2645,6 @@ msgstr "花"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
-
-msgid "Fold or unfold the list"
-msgstr "一覧をたたむ・ひらく"
 
 msgid "Folding fan"
 msgstr "扇子"
@@ -2843,6 +2873,9 @@ msgstr "ガラスの浮き玉"
 
 msgid "Go board"
 msgstr "碁盤"
+
+msgid "Go fishing?"
+msgstr "釣りをしますか？"
 
 msgid "Go to the farm"
 msgstr "畑へ行く"
@@ -3147,6 +3180,9 @@ msgstr "住民を8人にする"
 msgid "Have the goods it asks for in your storehouse."
 msgstr "頼まれた品物を蔵にそろえましょう。"
 
+msgid "Have you come to visit the trees?"
+msgstr "木々に会いに来たの？"
+
 msgid "Hayate"
 msgstr "疾風"
 
@@ -3429,6 +3465,9 @@ msgstr "この24分間"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
+msgid "In your Fish Book: %d of %d"
+msgstr "魚図鑑：%d/%d"
+
 msgid "Inari shrine"
 msgstr "稲荷神社"
 
@@ -3605,6 +3644,9 @@ msgstr "唐傘"
 
 msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
 msgstr "唐傘は一本足で店から店へぴょんぴょん跳ねます。雨の夜がいちばん好きです。"
+
+msgid "Kata kata…"
+msgstr "カタカタ…"
 
 msgid "Kazu"
 msgstr "和"
@@ -3903,14 +3945,14 @@ msgstr "レベル %d/%d"
 msgid "Level %d: %s"
 msgstr "レベル %d：%s"
 
-msgid "Level 1: his catch waits in his basket for you."
-msgstr "レベル1：釣った魚はびくに入れてあなたを待ちます。"
+msgid "Level 1: he fishes until his bag holds 12, then waits for you to collect it."
+msgstr "レベル1：袋が12匹になるまで釣り、あなたが受け取るのを待ちます。"
 
-msgid "Level 2: he brings his catch to the storehouse himself."
-msgstr "レベル2：自分で蔵に魚を運びます。"
+msgid "Level 2: quicker, and two kinds to order."
+msgstr "レベル2：手早くなり、2種類まで頼めます。"
 
-msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
-msgstr "レベル3：魚を扱う店・屋台・食堂にも自分で届けます。"
+msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
+msgstr "レベル3：さらに手早く。袋がいっぱいになると、その魚を扱う店や屋台、料理屋へ運びます。"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
@@ -4791,11 +4833,17 @@ msgstr "鉄じいは夜も提灯の灯りで釣るようになりました。"
 msgid "Old Tetsu fishes here now."
 msgstr "鉄じいがここで釣りを始めました。"
 
+msgid "Old Tetsu goes back to his fishing."
+msgstr "鉄じいが釣りに戻りました。"
+
 msgid "Old Tetsu is level %d now."
 msgstr "鉄じいはレベル%dになりました。"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟ほどもある鯉の話です。"
+
+msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
+msgstr "鉄じいの袋がいっぱい（%s）：クリックして魚を受け取りましょう"
 
 msgid "Old anchor"
 msgstr "古い錨"
@@ -4916,6 +4964,9 @@ msgstr "スキルの木を開く（K）"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "まずこの水辺を開きましょう（たまの店の「水辺」）。"
+
+msgid "Open your reward pack"
+msgstr "ご褒美の包みを開ける"
 
 msgid "Opening the market…"
 msgstr "市場を開いています…"
@@ -5385,6 +5436,9 @@ msgstr "早注ぎ"
 msgid "Quit"
 msgstr "おわる"
 
+msgid "Quit fishing"
+msgstr "釣りをやめる"
+
 msgid "Rabbit feed"
 msgstr "ウサギの餌"
 
@@ -5565,6 +5619,9 @@ msgstr "休憩中"
 msgid "Resting · %s"
 msgstr "ひと休み中・%s"
 
+msgid "Resting: %d of %d in his bag."
+msgstr "休憩中：袋に%d/%d匹。"
+
 msgid "Restocked"
 msgstr "補充した"
 
@@ -5586,8 +5643,14 @@ msgstr "返したもの"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "%sに返しました：それぞれ♥+1"
 
+msgid "Reward"
+msgstr "ご褒美"
+
 msgid "Reward pack"
 msgstr "ご褒美の包み"
+
+msgid "Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one"
+msgstr "ご褒美の包み：銭、心付け、素材、飾り。上等や特上のことも"
 
 msgid "Reward packs"
 msgstr "ご褒美の包み"
@@ -5651,6 +5714,9 @@ msgstr "岩"
 
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "岩、鉱石、山の草、栗、そして恥ずかしがりのカモシカ：山のふもと、山の最初の階。"
+
+msgid "Rod: %d uses left"
+msgstr "釣り竿：残り%d回"
 
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "釣り竿は岩男と珠の店で。水辺の区画は土地役所か珠の店で買えます。"
@@ -5894,6 +5960,9 @@ msgstr "売り物：%s"
 
 msgid "Senbei"
 msgstr "せんべい"
+
+msgid "Send him fishing again"
+msgstr "また釣りに行ってもらう"
 
 msgid "Serow"
 msgstr "カモシカ"
@@ -6276,6 +6345,9 @@ msgstr "行灯"
 msgid "Stands on"
 msgstr "置ける場所"
 
+msgid "Start fishing"
+msgstr "釣りを始める"
+
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "まずはここから。何か育ててごらん。町は畑の恵みで生きるものだ。"
 
@@ -6651,6 +6723,9 @@ msgstr "十回の改装"
 msgid "Terakoya school"
 msgstr "寺子屋"
 
+msgid "Thank you…"
+msgstr "ありがとう…"
+
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "そこはまだ農場の土地ではありません。売地の看板で農場を広げましょう。"
 
@@ -6734,6 +6809,9 @@ msgstr "漁師さんは毎日とれた魚の一部を売っています。\n料�
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "漁船が戻りました：港に新鮮な海の魚"
+
+msgid "The forest is kind today."
+msgstr "今日の森はやさしいね。"
 
 msgid "The guard post"
 msgstr "番所"
@@ -7068,6 +7146,9 @@ msgstr "今日、朝はお父さんと一緒にゆっくり歩いてやって来
 msgid "Today's orders are done. A new list comes with the next day."
 msgstr "本日のお題は完了。新しいお題は次の日に。"
 
+msgid "Today's pack is opened."
+msgstr "今日の包みは開けました。"
+
 msgid "Today's special: %s sells for double."
 msgstr "本日の品：%sが2倍で売れます。"
 
@@ -7079,6 +7160,9 @@ msgstr "きょうのお題"
 
 msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
 msgstr "今日の天気と売れそうな物、季節の祭り、旬の作物、船の時刻がわかります。"
+
+msgid "Today: %d of %d done"
+msgstr "今日：%d/%d 達成"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -7422,6 +7506,9 @@ msgstr "給料"
 msgid "Wages"
 msgstr "給金"
 
+msgid "Wait for a shadow to bite, then click. You keep fishing after each catch until you press Quit."
+msgstr "影が食いついたらクリック。「やめる」を押すまで、釣り上げても続けて釣れます。"
+
 msgid "Wait for the bite, then click!  (right-click: reel in)"
 msgstr "食いつくまで待って、クリック！（右クリック：糸を巻く）"
 
@@ -7550,6 +7637,9 @@ msgstr "買った物はその場で支払われ、「持ち物」に入ります
 
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "買ったものは倉庫に入ります：建築（置く…）で置きましょう。"
+
+msgid "What's in it"
+msgstr "中身を見る"
 
 msgid "Wheat"
 msgstr "小麦"
@@ -7809,6 +7899,9 @@ msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！
 msgid "Your paddies"
 msgstr "あなたの田んぼ"
 
+msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
+msgstr "釣り竿がすり切れました：珠の農具店か巌の道具屋で買いましょう。"
+
 msgid "Your sellers free to work"
 msgstr "手のあいている売り子"
 
@@ -7929,6 +8022,9 @@ msgstr "お守り"
 msgid "circle the mouse to pet"
 msgstr "マウスをくるくるでなでる"
 
+msgid "click to go there"
+msgstr "クリックでそこへ"
+
 msgid "click to open it"
 msgstr "クリックで開く"
 
@@ -7964,6 +8060,9 @@ msgstr "feed"
 
 msgid "find it"
 msgstr "見つける"
+
+msgid "fine"
+msgstr "fine"
 
 msgid "fish in %s (a rod, or a fisher)"
 msgstr "%sで釣る（釣り竿か、漁師で）"
@@ -8003,6 +8102,9 @@ msgstr "金魚"
 
 msgid "goods"
 msgstr "品物"
+
+msgid "grand"
+msgstr "grand"
 
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"
@@ -8096,6 +8198,9 @@ msgstr "夜番の店員がいません"
 
 msgid "nobody: the place serves by itself"
 msgstr "誰もいません：店が自分で売ります"
+
+msgid "normal"
+msgstr "normal"
 
 msgid "nothing"
 msgstr "なし"
@@ -8225,6 +8330,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔時"
+
+msgid "…?"
+msgstr "…？"
 
 msgid "−"
 msgstr "−"

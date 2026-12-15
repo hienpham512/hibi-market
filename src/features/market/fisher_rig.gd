@@ -28,6 +28,11 @@ var _t: float = 0.0
 var _next: float = 8.0
 var _rng := RandomNumberGenerator.new()
 var _land: Vector3
+## D701 (the owner: "when fishing, show the fish caught on the rod and the line"): land(picture) plays the strike with
+## that fish hanging from the line under the float, swaying, until he casts again; idle: his bag is full, the rod rests
+## (no bites).
+var idle: bool = false
+var _fish: Sprite3D
 
 
 ## Its belongings round `seat` (on the bank, facing the water): the creel, the net rack, the boat.
@@ -116,19 +121,25 @@ func _process(delta: float) -> void:
 	match _phase:
 		&"wait":
 			pitch += 1.2 * sin(_t * 0.9)
-			if _t >= _next:
+			if _t >= _next and not idle and _fish == null:
 				_go(&"bite")
 		&"bite":
 			var dip: float = absf(sin(_t * 9.0)) * 0.08
 			float_at.y -= dip
 			pitch += 2.5 * sin(_t * 14.0)
-			if _t >= 1.6:
-				_go(&"strike")
+			if _t >= 1.6:  # (D701: a nibble only: he strikes when a real catch is landed)
+				_go(&"wait")
 		&"strike":
 			var k: float = clampf(_t / 0.6, 0.0, 1.0)
 			pitch = lerpf(26.0, 62.0, ease(k, 0.4))
 			float_at = _land.lerp(grip + water_dir * 1.4 + Vector3(0, 1.4, 0), ease(k, 0.6))
-			if _t >= 1.2:
+			if _fish != null:  # (the catch on the line, under the float, swaying)
+				_fish.global_position = float_at - Vector3(0, 0.32, 0)
+				_fish.rotation.z = PI * 0.5 + 0.35 * sin(_t * 9.0)
+			if _t >= (2.2 if _fish != null else 1.2):
+				if _fish != null:
+					_fish.queue_free()
+					_fish = null
 				_go(&"cast")
 		&"cast":
 			var k2: float = clampf(_t / 1.3, 0.0, 1.0)
@@ -156,6 +167,22 @@ func _process(delta: float) -> void:
 	if rm.albedo_color.a > 0.0:
 		rm.albedo_color.a = maxf(0.0, rm.albedo_color.a - delta * 0.7)
 		_ring.scale = _ring.scale * (1.0 + delta * 1.4)
+
+
+## D701: a real catch: the strike now, the fish on the line.
+func land(tex: Texture2D) -> void:
+	if _fish != null:
+		_fish.queue_free()
+	_fish = Sprite3D.new()
+	_fish.texture = tex
+	_fish.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	_fish.pixel_size = 0.55 / maxf(1.0, float(tex.get_width())) if tex != null else 0.003
+	_fish.shaded = false
+	_fish.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	add_child(_fish)
+	_fish.global_position = _land
+	_go(&"strike")
+	_splash()
 
 
 func _go(phase: StringName) -> void:

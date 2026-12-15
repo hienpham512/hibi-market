@@ -79,14 +79,24 @@ func _ready() -> void:
 	x.pressed.connect(close)
 	top.add_child(x)
 	col.add_child(top)
-	var pic := TextureRect.new()  # (on its ensō: drawn by the sheet behind it)
+	# (D698, the owner: "the catch in the middle of the circle; the heading never over it": the ensō is drawn round the
+	# picture itself, under the heading)
+	var enso := _Enso.new()
+	enso.custom_minimum_size = Vector2(196, 196)
+	enso.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	enso.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(enso)
+	var pic := TextureRect.new()
 	pic.texture = picture
-	pic.custom_minimum_size = Vector2(170, 170)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pic.offset_left = 30
+	pic.offset_top = 30
+	pic.offset_right = -30
+	pic.offset_bottom = -30
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(pic)
+	enso.add_child(pic)
 	var name_l: Label = _ink(tr(item.display_name) + ("  ×%d" % count if count > 1 else ""), 18, INK)
 	col.add_child(name_l)
 	var seal_row := HBoxContainer.new()
@@ -244,9 +254,16 @@ class _Washi extends Control:
 			draw_rect(inner.grow(rng.randf_range(-1.0, 1.0)), Color(FishCatchCard.INK, 0.55 - k * 0.12), false, 3.0 - k)
 		if rank >= 2:
 			draw_rect(inner.grow(-7.0), FishCatchCard.GOLD, false, 2.0)
-		var c := Vector2(r.size.x * 0.5, 196)  # (the ensō behind the catch: one brush stroke, open at the top right)
+
+
+
+## The ensō round the catch: one brush stroke, open at the top right, centred on the picture.
+class _Enso extends Control:
+	func _draw() -> void:
+		var c: Vector2 = size * 0.5
+		var r: float = minf(size.x, size.y) * 0.45
 		for k: int in 3:
-			draw_arc(c, 82.0 + k * 1.6, -1.2, TAU - 1.6, 64, Color(FishCatchCard.INK, 0.16 - k * 0.04), 9.0 - k * 3.0, true)
+			draw_arc(c, r + k * 1.6, -1.2, TAU - 1.6, 64, Color(FishCatchCard.INK, 0.16 - k * 0.04), 9.0 - k * 3.0, true)
 
 
 ## A red hanko seal: a square of vermilion, a pale rim, the kanji in the middle.

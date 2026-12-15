@@ -27,6 +27,9 @@ msgstr "설계도 %d개 완성"
 msgid "%d built"
 msgstr "%d채 지음"
 
+msgid "%d decorations"
+msgstr "장식 %d개"
+
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "선반에 상품 %d종, 각 최대 %d개"
 
@@ -50,6 +53,9 @@ msgstr "%d명 떠남"
 
 msgid "%d lying about"
 msgstr "%d개가 떨어져 있어요"
+
+msgid "%d materials, %d–%d each"
+msgstr "재료 %d종, 각 %d–%d개"
 
 msgid "%d meadows left"
 msgstr "남은 초원 %d"
@@ -315,6 +321,9 @@ msgstr "(돈이 부족해요)"
 msgid "(not enough kokorozuke)"
 msgstr "(마음 팁이 부족해요)"
 
+msgid "+%d"
+msgstr "+%d"
+
 msgid "+%d %s seeds"
 msgstr "+%d %s 씨앗"
 
@@ -324,11 +333,14 @@ msgstr ", "
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……강은 배를 기억해. 물가를 열면 물고기가 그물로 올 거야."
 
-msgid "1 in 20: three times as much, land deeds"
-msgstr "20번에 1번: 세 배, 토지 증서 포함"
+msgid "1 decoration"
+msgstr "장식 1개"
 
-msgid "1 in 4: twice as much, a finer decoration"
-msgstr "4번에 1번: 두 배, 더 좋은 장식"
+msgid "1 in 20"
+msgstr "20번에 1번"
+
+msgid "1 in 4"
+msgstr "4번에 1번"
 
 msgid "1 in 5 buyers takes one more"
 msgstr "5명 중 1명이 하나 더 사요"
@@ -338,6 +350,9 @@ msgstr "판매마다 코인 10% 더"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "랭크마다 채집물이 10% 늘어나요."
+
+msgid "2 land deeds"
+msgstr "토지 증서 2장"
 
 msgid "2% more XP from everything a rank."
 msgstr "랭크마다 모든 경험치가 2% 늘어나요."
@@ -414,8 +429,8 @@ msgstr "어부"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "어부는 산 물가에서만 낚시해요."
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day; you collect his catch."
-msgstr "어부예요. 고용하면 낮에 이 물가에서 낚시해요. 잡은 물고기는 당신이 거둬요."
+msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "어부예요. 고용하면 낮 동안 이 물가에서 자루가 12마리가 될 때까지 낚시해요. 잡은 건 직접 거둬요."
 
 msgid "A furnished room"
 msgstr "가구를 들인 방"
@@ -1365,6 +1380,9 @@ msgstr "숲의 오래된 나무에 있는 곤충을 잡아요."
 msgid "Catches small animals gently; nothing is hurt."
 msgstr "작은 동물을 살며시 잡아요. 다치지 않아요."
 
+msgid "Catching:"
+msgstr "잡는 것:"
+
 msgid "Catching: %s"
 msgstr "낚는 중: %s"
 
@@ -1676,6 +1694,9 @@ msgstr "공방과 동물에게서 물건 %d개 모으기"
 
 msgid "Collect all"
 msgstr "모두 모으기"
+
+msgid "Collect first"
+msgstr "먼저 거두기"
 
 msgid "Collected"
 msgstr "받음"
@@ -2030,6 +2051,9 @@ msgstr "바로 완성!"
 
 msgid "Done!"
 msgstr "완료!"
+
+msgid "Done: claim it here or on the card."
+msgstr "완료: 여기나 카드에서 받으세요."
 
 msgid "Down to the river"
 msgstr "강으로"
@@ -2484,14 +2508,20 @@ msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
 msgid "Fine reward pack"
 msgstr "고급 보상 꾸러미"
 
+msgid "Finish all %d tasks today for the day's reward pack."
+msgstr "오늘의 과제 %d개를 모두 끝내면 그날의 보상 꾸러미를 받아요."
+
 msgid "Finish building first"
 msgstr "먼저 건설을 마치세요"
 
-msgid "Finish every challenge of the day within its 24 minutes and its pack opens: coins, kokorozuke, materials and decorations."
-msgstr "그날의 도전을 24분 안에 모두 끝내면 꾸러미가 열려요: 돈, 마음 표시, 재료, 장식."
+msgid "Finish every challenge of the day within its 24 minutes and its pack opens. Which pack it is, is drawn when you open it."
+msgstr "그날의 도전을 24분 안에 모두 끝내면 꾸러미가 열려요. 어떤 꾸러미인지는 열 때 정해져요."
 
-msgid "Finish them all: a reward pack (coins, kokorozuke, materials, decorations; sometimes a fine or a grand one)"
-msgstr "모두 끝내면: 보상 꾸러미 (돈, 마음 표시, 재료, 장식; 가끔 고급이나 특상)"
+msgid "Finish the task to claim it."
+msgstr "과제를 끝내면 받을 수 있어요."
+
+msgid "Finish them all for the day's reward pack"
+msgstr "모두 끝내고 그날의 보상 꾸러미를"
 
 msgid "Firefly"
 msgstr "반딧불이"
@@ -2565,6 +2595,9 @@ msgstr "어선"
 msgid "Fishing rod"
 msgstr "낚싯대"
 
+msgid "Fishing: %d of %d in his bag."
+msgstr "낚시 중: 자루에 %d/%d마리."
+
 msgid "Fishmonger"
 msgstr "생선 가게"
 
@@ -2612,9 +2645,6 @@ msgstr "꽃"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
-
-msgid "Fold or unfold the list"
-msgstr "목록 접기·펼치기"
 
 msgid "Folding fan"
 msgstr "접부채"
@@ -2843,6 +2873,9 @@ msgstr "유리 부표"
 
 msgid "Go board"
 msgstr "바둑판"
+
+msgid "Go fishing?"
+msgstr "낚시할까요?"
 
 msgid "Go to the farm"
 msgstr "밭으로 가기"
@@ -3147,6 +3180,9 @@ msgstr "주민 8명"
 msgid "Have the goods it asks for in your storehouse."
 msgstr "요청한 물건을 창고에 준비해요."
 
+msgid "Have you come to visit the trees?"
+msgstr "나무들을 보러 왔어?"
+
 msgid "Hayate"
 msgstr "하야테"
 
@@ -3429,6 +3465,9 @@ msgstr "최근 24분"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
+msgid "In your Fish Book: %d of %d"
+msgstr "물고기 도감: %d/%d"
+
 msgid "Inari shrine"
 msgstr "이나리 신사"
 
@@ -3605,6 +3644,9 @@ msgstr "가라카사"
 
 msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
 msgstr "카라카사는 외다리로 가게에서 가게로 깡충깡충 뛰어요. 비 오는 밤을 제일 좋아해요."
+
+msgid "Kata kata…"
+msgstr "딸깍딸깍…"
 
 msgid "Kazu"
 msgstr "카즈"
@@ -3903,14 +3945,14 @@ msgstr "레벨 %d/%d"
 msgid "Level %d: %s"
 msgstr "레벨 %d: %s"
 
-msgid "Level 1: his catch waits in his basket for you."
-msgstr "레벨 1: 잡은 물고기는 바구니에서 당신을 기다려요."
+msgid "Level 1: he fishes until his bag holds 12, then waits for you to collect it."
+msgstr "레벨 1: 자루가 12마리가 될 때까지 낚시하고, 당신이 거두길 기다려요."
 
-msgid "Level 2: he brings his catch to the storehouse himself."
-msgstr "레벨 2: 잡은 물고기를 직접 창고로 가져가요."
+msgid "Level 2: quicker, and two kinds to order."
+msgstr "레벨 2: 더 빠르고, 두 종류를 주문할 수 있어요."
 
-msgid "Level 3: he also walks his catch to the stores, stalls and restaurants that sell it."
-msgstr "레벨 3: 그 물고기를 파는 가게, 노점, 식당까지 직접 가져다줘요."
+msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
+msgstr "레벨 3: 더욱 빨라요. 자루가 차면 그 물고기를 받는 상점, 노점, 식당으로 가져가요."
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
@@ -4791,11 +4833,17 @@ msgstr "테츠 할아버지가 이제 밤에도 등불 아래 낚시해요."
 msgid "Old Tetsu fishes here now."
 msgstr "테츠 할아버지가 이제 여기서 낚시해요."
 
+msgid "Old Tetsu goes back to his fishing."
+msgstr "테츠 영감가 다시 낚시하러 갔어요."
+
 msgid "Old Tetsu is level %d now."
 msgstr "테츠 할아버지가 이제 레벨 %d예요."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
+
+msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
+msgstr "테츠 영감의 자루가 가득 찼어요 (%s): 클릭해서 물고기를 거두세요"
 
 msgid "Old anchor"
 msgstr "낡은 닻"
@@ -4916,6 +4964,9 @@ msgstr "스킬 트리 열기(K)"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
+
+msgid "Open your reward pack"
+msgstr "보상 꾸러미 열기"
 
 msgid "Opening the market…"
 msgstr "시장을 여는 중…"
@@ -5385,6 +5436,9 @@ msgstr "빠른 따르기"
 msgid "Quit"
 msgstr "종료"
 
+msgid "Quit fishing"
+msgstr "낚시 그만하기"
+
 msgid "Rabbit feed"
 msgstr "토끼 사료"
 
@@ -5565,6 +5619,9 @@ msgstr "휴식 중"
 msgid "Resting · %s"
 msgstr "쉬는 중 · %s"
 
+msgid "Resting: %d of %d in his bag."
+msgstr "쉬는 중: 자루에 %d/%d마리."
+
 msgid "Restocked"
 msgstr "보충함"
 
@@ -5586,8 +5643,14 @@ msgstr "돌려준 것"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "%s에게 돌려줬어요: 각각 ♥ +1"
 
+msgid "Reward"
+msgstr "보상"
+
 msgid "Reward pack"
 msgstr "보상 꾸러미"
+
+msgid "Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one"
+msgstr "보상 꾸러미: 돈, 마음 표시, 재료, 장식; 가끔 고급이나 특상"
 
 msgid "Reward packs"
 msgstr "보상 꾸러미"
@@ -5651,6 +5714,9 @@ msgstr "바위"
 
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "바위, 광석, 산나물, 밤 그리고 수줍은 산양: 산기슭, 산의 첫 층."
+
+msgid "Rod: %d uses left"
+msgstr "낚싯대: %d회 남음"
 
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "낚싯대는 이와오와 타마에게; 물가 구역은 토지 사무소나 타마 상점에서."
@@ -5894,6 +5960,9 @@ msgstr "판매: %s"
 
 msgid "Senbei"
 msgstr "센베이"
+
+msgid "Send him fishing again"
+msgstr "다시 낚시 보내기"
 
 msgid "Serow"
 msgstr "산양"
@@ -6276,6 +6345,9 @@ msgstr "행등"
 msgid "Stands on"
 msgstr "놓을 수 있는 곳"
 
+msgid "Start fishing"
+msgstr "낚시 시작"
+
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 것으로 살아간단다."
 
@@ -6651,6 +6723,9 @@ msgstr "업그레이드 열 번"
 msgid "Terakoya school"
 msgstr "데라코야 서당"
 
+msgid "Thank you…"
+msgstr "고마워…"
+
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "거기는 아직 농장 땅이 아니에요. 땅 팻말에서 농장을 넓히세요."
 
@@ -6734,6 +6809,9 @@ msgstr "어부들은 매일 잡은 물고기 일부를 팔아요.\n요리에 필
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "어선이 들어왔어요: 항구에 싱싱한 바다 생선"
+
+msgid "The forest is kind today."
+msgstr "오늘 숲은 다정해."
 
 msgid "The guard post"
 msgstr "파수소"
@@ -7068,6 +7146,9 @@ msgstr "오늘 아사는 아빠와 함께 천천히 걸어왔어요. 쪽지는 �
 msgid "Today's orders are done. A new list comes with the next day."
 msgstr "오늘의 주문 완료. 새 목록은 다음 날에 와요."
 
+msgid "Today's pack is opened."
+msgstr "오늘의 꾸러미를 열었어요."
+
 msgid "Today's special: %s sells for double."
 msgstr "오늘의 상품: %s 두 배로 팔려요."
 
@@ -7079,6 +7160,9 @@ msgstr "오늘의 과제"
 
 msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
 msgstr "오늘의 날씨와 잘 팔릴 물건, 계절 축제, 제철 작물, 배 시간을 알려 줘요."
+
+msgid "Today: %d of %d done"
+msgstr "오늘: %d/%d 완료"
 
 msgid "Tofu"
 msgstr "두부"
@@ -7422,6 +7506,9 @@ msgstr "임금"
 msgid "Wages"
 msgstr "급료"
 
+msgid "Wait for a shadow to bite, then click. You keep fishing after each catch until you press Quit."
+msgstr "그림자가 물면 클릭하세요. 그만하기를 누를 때까지 잡은 뒤에도 계속 낚시해요."
+
 msgid "Wait for the bite, then click!  (right-click: reel in)"
 msgstr "입질을 기다렸다가 클릭! (우클릭: 줄 감기)"
 
@@ -7550,6 +7637,9 @@ msgstr "산 물건은 바로 결제되고 '보유'에 들어가요."
 
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "산 물건은 창고에 있어요: 건설(배치…)로 배치하세요."
+
+msgid "What's in it"
+msgstr "안에 든 것"
 
 msgid "Wheat"
 msgstr "밀"
@@ -7809,6 +7899,9 @@ msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친�
 msgid "Your paddies"
 msgstr "당신의 논"
 
+msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
+msgstr "낚싯대가 닳았어요: 타마의 농장 상점이나 이와오의 도구점에서 사세요."
+
 msgid "Your sellers free to work"
 msgstr "일할 수 있는 점원"
 
@@ -7929,6 +8022,9 @@ msgstr "부적"
 msgid "circle the mouse to pet"
 msgstr "마우스를 돌려 쓰다듬기"
 
+msgid "click to go there"
+msgstr "클릭해서 이동"
+
 msgid "click to open it"
 msgstr "클릭해서 열기"
 
@@ -7964,6 +8060,9 @@ msgstr "feed"
 
 msgid "find it"
 msgstr "찾으세요"
+
+msgid "fine"
+msgstr "fine"
 
 msgid "fish in %s (a rod, or a fisher)"
 msgstr "%s에서 낚시하세요 (낚싯대나 어부)"
@@ -8003,6 +8102,9 @@ msgstr "금붕어"
 
 msgid "goods"
 msgstr "물품"
+
+msgid "grand"
+msgstr "grand"
 
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."
@@ -8096,6 +8198,9 @@ msgstr "야간 근무 직원 없음"
 
 msgid "nobody: the place serves by itself"
 msgstr "아무도 없음: 가게가 스스로 팔아요"
+
+msgid "normal"
+msgstr "normal"
 
 msgid "nothing"
 msgstr "없음"
@@ -8225,6 +8330,9 @@ msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"
+
+msgid "…?"
+msgstr "…?"
 
 msgid "−"
 msgstr "−"

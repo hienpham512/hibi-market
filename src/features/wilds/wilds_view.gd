@@ -102,6 +102,11 @@ func _process(delta: float) -> void:
 			n.scale = Vector3(1.0 + 0.08 * twitch, 1.0 - 0.1 * twitch, 1.0 + 0.08 * twitch)
 		elif k == "kodama":
 			n.position.y = place.terrain.height(n.position.x, n.position.z) + 0.15 + sin(_t * 1.6) * 0.12 if place.terrain != null else n.position.y
+			var rattle: float = maxf(0.0, sin(_t * 0.7)) ** 8  # (now and then it rattles its head: kata kata)
+			n.rotation.z = sin(_t * 30.0) * 0.12 * rattle
+			var say := n.get_node_or_null("Say") as Label3D
+			if say != null:
+				say.text = tr(KODAMA_LINES[int(_t / 5.0) % KODAMA_LINES.size()])
 		else:
 			var glint := n.get_node_or_null("Glint") as Sprite3D
 			if glint != null:
@@ -180,29 +185,76 @@ func _mound() -> Node3D:
 	return root
 
 
+## D702 (the owner: "do what you didn't fix too": the chest was boxes): an old travelling chest: a wooden body with its
+## planks showing, a rounded lid, iron bands and corner plates, a brass lock plate, a red cord tied round it; a glint.
 func _chest() -> Node3D:
 	var root := Node3D.new()
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.4, 0.25, 0.14)
-	var iron := StandardMaterial3D.new()
-	iron.albedo_color = Color(0.22, 0.2, 0.18)
-	iron.metallic = 0.6
-	for spec: Array in [[Vector3(0.7, 0.4, 0.45), Vector3(0, 0.2, 0), wood], [Vector3(0.72, 0.14, 0.47), Vector3(0, 0.47, 0), wood],
-			[Vector3(0.06, 0.56, 0.48), Vector3(-0.24, 0.27, 0), iron], [Vector3(0.06, 0.56, 0.48), Vector3(0.24, 0.27, 0), iron],
-			[Vector3(0.08, 0.12, 0.05), Vector3(0, 0.36, 0.24), iron]]:
-		var mi := MeshInstance3D.new()
-		var b := BoxMesh.new()
-		b.size = spec[0]
-		mi.mesh = b
-		mi.material_override = spec[2]
-		mi.position = spec[1]
-		root.add_child(mi)
+	var wood := _m(Color(0.45, 0.28, 0.15), 0.9)
+	var dark := _m(Color(0.32, 0.19, 0.1), 0.9)
+	var iron := _m(Color(0.2, 0.19, 0.18), 0.5, 0.7)
+	var brass := _m(Color(0.78, 0.6, 0.26), 0.35, 0.9)
+	var cord := _m(Color(0.72, 0.14, 0.1), 0.8)
+	var w: float = 0.8
+	var d: float = 0.5
+	var h: float = 0.42
+	for k: int in 4:  # (the body in planks, a dark seam between them)
+		_part(root, BoxMesh.new(), Vector3(w, h / 4.0 - 0.006, d), Vector3(0, h / 8.0 + k * h / 4.0, 0), wood if k % 2 == 0 else dark)
+	var lid := CylinderMesh.new()  # (the rounded lid: a cylinder lying along the chest, half of it above the body)
+	lid.top_radius = d * 0.5
+	lid.bottom_radius = d * 0.5
+	lid.height = w + 0.01
+	lid.radial_segments = 20
+	var lid_mi := _part(root, lid, Vector3.ONE, Vector3(0, h, 0), wood)
+	lid_mi.rotation.z = PI * 0.5
+	lid_mi.scale = Vector3(0.55, 1.0, 1.0)  # (its local X is the height once turned: a low rounded lid)
+	for x: float in [-w * 0.32, w * 0.32]:  # (two iron bands, over the lid and down the sides)
+		var band := CylinderMesh.new()
+		band.top_radius = d * 0.5 + 0.012
+		band.bottom_radius = d * 0.5 + 0.012
+		band.height = 0.05
+		var b_mi := _part(root, band, Vector3.ONE, Vector3(x, h, 0), iron)
+		b_mi.rotation.z = PI * 0.5
+		b_mi.scale = Vector3(0.56, 1.0, 1.0)
+		_part(root, BoxMesh.new(), Vector3(0.05, h, d + 0.02), Vector3(x, h * 0.5, 0), iron)
+	for cx: float in [-1.0, 1.0]:  # (corner plates)
+		for cz: float in [-1.0, 1.0]:
+			_part(root, BoxMesh.new(), Vector3(0.1, 0.1, 0.1), Vector3(cx * (w * 0.5 - 0.04), 0.06, cz * (d * 0.5 - 0.04)), iron)
+	_part(root, BoxMesh.new(), Vector3(0.14, 0.16, 0.03), Vector3(0, h - 0.02, d * 0.5 + 0.01), brass)  # (the lock plate)
+	var keyhole: MeshInstance3D = _part(root, CylinderMesh.new(), Vector3(0.05, 0.04, 0.05), Vector3(0, h - 0.06, d * 0.5 + 0.03), brass)
+	keyhole.rotation.x = PI * 0.5
+	_part(root, BoxMesh.new(), Vector3(w + 0.03, 0.03, 0.03), Vector3(0, h * 0.62, d * 0.5 + 0.005), cord)  # (the cord, tied)
+	_part(root, BoxMesh.new(), Vector3(0.03, h * 0.62, 0.03), Vector3(w * 0.12, h * 0.31, d * 0.5 + 0.005), cord)
+	for k: int in 2:  # (its tassels)
+		_part(root, CylinderMesh.new(), Vector3(0.05, 0.14, 0.05), Vector3(w * 0.12 + 0.04 * (k * 2 - 1), h * 0.5, d * 0.5 + 0.03), cord)
 	var g := _glint(Color(1.0, 0.85, 0.4), 2.4)
-	g.position.y = 0.7
+	g.position.y = 0.8
 	root.add_child(g)
 	root.add_child(_ring(Color(1.0, 0.85, 0.4)))
-	root.scale = Vector3.ONE * 1.4
+	root.scale = Vector3.ONE * 1.3
 	return root
+
+
+static func _m(c: Color, rough: float, metal: float = 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	m.metallic = metal
+	return m
+
+
+func _part(root: Node3D, mesh: PrimitiveMesh, size: Vector3, at: Vector3, mat: Material) -> MeshInstance3D:
+	if mesh is BoxMesh:
+		(mesh as BoxMesh).size = size
+	elif mesh is CylinderMesh and size != Vector3.ONE:
+		(mesh as CylinderMesh).top_radius = size.x * 0.5
+		(mesh as CylinderMesh).bottom_radius = size.x * 0.5
+		(mesh as CylinderMesh).height = size.y
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = at
+	root.add_child(mi)
+	return mi
 
 
 func _kodama() -> Node3D:
@@ -215,4 +267,36 @@ func _kodama() -> Node3D:
 	var g := _glint(Color(0.85, 1.0, 0.9), 1.4)
 	g.position.y = 0.6
 	n.add_child(g)
+	var say := Label3D.new()  # (D702: a few words over it, now and then)
+	say.name = "Say"
+	say.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	say.font = UiStyle.BODY_FONT
+	say.font_size = 36
+	say.pixel_size = 0.006
+	say.outline_size = 12
+	say.modulate = Color(0.92, 1.0, 0.94)
+	say.outline_modulate = Color(0.08, 0.16, 0.1, 0.9)
+	say.position = Vector3(0, 1.5, 0)
+	say.text = tr(KODAMA_LINES[0])
+	n.add_child(say)
 	return n
+
+
+const KODAMA_LINES: Array[String] = ["Kata kata…", "The forest is kind today.", "…?", "Have you come to visit the trees?"]  # i18n
+
+
+## D702: the kodama, met: it bows, hops and fades away (its gift already given).
+func farewell(key: String) -> void:
+	var n := _nodes.get(key) as Node3D
+	if n == null or not is_instance_valid(n):
+		return
+	_nodes.erase(key)
+	var say := n.get_node_or_null("Say") as Label3D
+	if say != null:
+		say.text = tr("Thank you…")
+	var t := n.create_tween()
+	t.tween_property(n, "rotation:x", 0.45, 0.3)
+	t.tween_property(n, "rotation:x", 0.0, 0.3)
+	t.tween_property(n, "position:y", n.position.y + 0.6, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(n, "scale", Vector3.ONE * 0.05, 0.6).set_delay(0.15)
+	t.tween_callback(n.queue_free)
