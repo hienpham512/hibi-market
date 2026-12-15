@@ -28,6 +28,9 @@ func _process(_delta: float) -> bool:
 	if pl == null or not ("places" in pl) or not pl.loaded:
 		frame = 0
 		return false
+	for n in root.find_children("*", "", true, false):  # (the day's card and the story: out of the picture)
+		if n.get_script() != null and (String(n.get_script().resource_path).ends_with("story_scene.gd") or String(n.get_script().resource_path).ends_with("day_over_card.gd")):
+			n.queue_free()
 	if frame == 30 and pl.title != null:
 		pl.title.continue_pressed.emit()
 	if frame > 60:
