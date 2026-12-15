@@ -4758,6 +4758,9 @@ msgstr "Những đêm có nhiều cây cối"
 msgid "No %s left"
 msgstr "Hết %s rồi"
 
+msgid "No %s seeds left"
+msgstr "Hết hạt giống %s"
+
 msgid "No %s to feed them: %s"
 msgstr "Không có %s để cho ăn: %s"
 

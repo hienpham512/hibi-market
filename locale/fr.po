@@ -4758,6 +4758,9 @@ msgstr "Les nuits où il y a beaucoup d'arbres et de plantes"
 msgid "No %s left"
 msgstr "Plus de %s"
 
+msgid "No %s seeds left"
+msgstr "Plus de graines de %s"
+
 msgid "No %s to feed them: %s"
 msgstr "Pas de %s pour les nourrir : %s"
 

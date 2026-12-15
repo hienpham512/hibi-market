@@ -6937,6 +6937,17 @@ func _show_held() -> void:
 
 
 func _follow_held() -> void:
+	# (D799, the owner: "no more seeds, but still held in the hand"): a seed or a farm item used up leaves the hand
+	if not held.is_empty() and _busy_fields.is_empty():  # (none being planted just now)
+		var gone: String = ""
+		if game.items.has(StringName(held)) and (game.items[StringName(held)] as ItemData).kind == ItemData.Kind.CROP \
+				and int(game.seeds.get(held, 0)) <= 0:
+			gone = tr("No %s seeds left") % tr((game.items[StringName(held)] as ItemData).display_name)
+		elif game.farm_item_types.has(StringName(held)) and int(game.farm_items.get(held, 0)) <= 0:
+			gone = tr("No %s left") % tr((game.farm_item_types[StringName(held)] as FarmItemData).display_name)
+		if not gone.is_empty():
+			empty_hands()
+			hud.toast(gone)
 	if held.begins_with("place_plot:") or _plot_ghost != null:
 		var here: PlaceBase = place()
 		if here != null:

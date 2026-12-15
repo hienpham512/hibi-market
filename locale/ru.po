@@ -4758,6 +4758,9 @@ msgstr "Ночи, когда много деревьев и растений"
 msgid "No %s left"
 msgstr "%s закончились"
 
+msgid "No %s seeds left"
+msgstr "Семена (%s) закончились"
+
 msgid "No %s to feed them: %s"
 msgstr "Нет %s, чтобы их покормить: %s"
 

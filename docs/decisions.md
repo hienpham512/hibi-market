@@ -8581,3 +8581,7 @@ The owner: "when goods are on sale, customers go to that shop to buy them first:
 on sale, a customer's first shop is one of them 45% of the time at 10% off, up to 85% at 90% off (the one with the most
 off likelier); the others choose as before (where a sale still draws ×1 to ×2.8). Sales while away: 65% from a shop with
 a sale.
+
+## D799 — A used-up seed or farm item leaves the hand (15 Dec 2026)
+The owner: "no more seeds, but still held in the hand". While nothing is being planted, a seed in hand with none left
+(or fertilizer, any farm item, used up) leaves the hand, with "No Daikon seeds left".

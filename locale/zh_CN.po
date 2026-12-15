@@ -4758,6 +4758,9 @@ msgstr "树木花草多的夜晚"
 msgid "No %s left"
 msgstr "没有%s了"
 
+msgid "No %s seeds left"
+msgstr "%s种子用完了"
+
 msgid "No %s to feed them: %s"
 msgstr "没有%s可以喂：%s"
 

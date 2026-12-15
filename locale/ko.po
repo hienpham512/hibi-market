@@ -4758,6 +4758,9 @@ msgstr "나무와 식물이 많은 밤"
 msgid "No %s left"
 msgstr "%s이(가) 없습니다"
 
+msgid "No %s seeds left"
+msgstr "%s 씨앗이 다 떨어졌습니다"
+
 msgid "No %s to feed them: %s"
 msgstr "먹일 %s이(가) 없어요: %s"
 

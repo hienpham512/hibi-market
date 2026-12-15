@@ -4758,6 +4758,9 @@ msgstr "木や草花の多い夜"
 msgid "No %s left"
 msgstr "%sがもうありません"
 
+msgid "No %s seeds left"
+msgstr "%sの種がなくなりました"
+
 msgid "No %s to feed them: %s"
 msgstr "エサの%sがありません：%s"
 
