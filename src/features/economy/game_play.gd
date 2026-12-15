@@ -10591,14 +10591,16 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 		"build_town":
 			var town: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
 			var want: String = tr(town.display_name) if town != null else ""
+			var section: int = 3
 			for d: BuildPieceData in MarketGrid.all_pieces():  # (D748: the shop card's own name, so it blinks)
 				if String(d.town) == item and not d.fixed:
 					want = tr(d.display_name)
+					section = MarketBuilder.section_of(int(d.category))  # (D753: Services, Homes… not only Shops)
 					break
 			goes.append([tr("Buy it in the market shop"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")
-				builder.open_shop_direct(3, want)])
+				builder.open_shop_direct(section, want)])
 		"build_farm":
 			var fname: String = building_name(item)
 			goes.append([tr("Buy it in Tama's store"), "shop", func() -> void:

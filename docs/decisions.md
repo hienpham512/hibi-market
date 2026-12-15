@@ -8271,3 +8271,8 @@ made (only the feed) and collected; a crop the animals eat (rice, soybeans) plan
 ## D752 — No Sell challenges for imported goods (15 Dec 2026)
 The owner: "don't ask to sell imported goods: rare and hard". Sell challenges skip imported goods (and the import shop);
 today's is swapped for another good sold before.
+
+## D753 — A Build challenge opens the section its card is in (15 Dec 2026)
+The owner: "it opens the right store and section, but the card doesn't blink" (a bathhouse). The button always opened
+Shops; a bathhouse is in Services. It now opens the section that sells that piece (Shops, Boats, Homes, Services),
+its card blinking and scrolled to. (Seen: the Bathhouse in Services, blinking.)

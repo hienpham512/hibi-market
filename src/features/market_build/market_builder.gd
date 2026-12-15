@@ -406,6 +406,20 @@ func open_shop(first: int = 0) -> void:
 
 
 ## Polish-03 #10: the market's shop outside build mode: what is bought waits in the inventory.
+## D753 (the owner: "it opens the shop but the card doesn't blink": a bathhouse is in Services, not Shops): the
+## market shop's section (as shop_sections numbers them) that sells this kind of piece.
+static func section_of(category: int) -> int:
+	var k: int = 0
+	for c: Array in CATEGORIES:
+		var cats: Array = c[2]
+		if cats.is_empty() or cats.has(-1):
+			continue
+		if cats.has(category):
+			return k
+		k += 1
+	return 3
+
+
 func open_shop_direct(first: int = 0, highlight: String = "") -> void:
 	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first, highlight)
 
