@@ -821,19 +821,18 @@ func is_food_stall(slot: BuildingSlot) -> bool:
 ## D726 (the owner: "shops for eating and drinking have seats: after buying, the customer sits there and eats or drinks
 ## what they bought; all full, they go somewhere else with a seat; never two in one spot"): a shop (not a take-away one)
 ## whose shelf holds food or drink (made goods), or that has seats of its own: its buyers sit down with it.
+## D735: the kinds of goods eaten or drunk where they are bought (a shop's own kind, never what its shelf holds now).
+const EAT_FAMILIES: Array[String] = ["sweets", "tea", "sake", "gyoza", "noodle", "oden", "okonomiyaki", "takoyaki", "tempura",
+	"grill", "kakigori"]
+
+
 func eat_in(slot: BuildingSlot) -> bool:
 	if market.game == null or is_restaurant(slot):
 		return false
 	var t: TownBuildingData = market.game.lot_type(slot.id)
 	if t == null or t.take_away:
 		return false
-	if StallKitchen.seats(market.game, String(slot.id)) > 0:
-		return true
-	for id: Variant in (market.game.stock.get(String(slot.id), {}) as Dictionary):
-		var it: ItemData = market.game.items.get(StringName(String(id))) as ItemData
-		if it != null and it.kind == ItemData.Kind.PRODUCT:
-			return true
-	return false
+	return EAT_FAMILIES.has(String(t.sells))
 
 
 ## D726: where each held seat is, so no seat is given that stands in the same spot as a taken one.
@@ -854,9 +853,23 @@ func _spot_taken(at: Vector3) -> bool:
 ## D730 (the owner: "the seats for waiting and for eating separate, in the art and the code: those waiting sit to wait,
 ## those who bought sit to eat"): a shop with seats has a waiting bench beside its line, as many places as its seats
 ## (at least two), apart from the eating seats.
+## D735 (the owner: "the vegetable shop should only have waiting seats: it doesn't sell food or drink; only food and
+## drink shops have eating seats"): a shop that is not for eating or drinking has its seats as waiting seats only.
 func wait_seats(slot: BuildingSlot) -> int:
 	var n: int = StallKitchen.seats(market.game, String(slot.id)) if market.game != null else 0
+	if not consumes(slot):
+		return n
 	return maxi(2, n) if n > 0 else 0
+
+
+## D735: a shop whose buyers eat or drink there: one that cooks, or whose shelf holds food or drink.
+func consumes(slot: BuildingSlot) -> bool:
+	return is_food_stall(slot) or eat_in(slot)
+
+
+## D735: the eating seats a shop has: its bought seats, only when it is for eating or drinking.
+func eat_seats(slot: BuildingSlot) -> int:
+	return StallKitchen.seats(market.game, String(slot.id)) if market.game != null and consumes(slot) else 0
 
 
 ## Where waiting place `k` is: beside the line, a step to its side, from the second in line back.
@@ -887,7 +900,22 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 	for other: BuildingSlot in market.layout.buildings:
 		var store := String(other.id)
 		var own: bool = other == slot
-		for i: int in (StallKitchen.seats(market.game, store) if open_ok else 0):
+		# (D734: the stools of the shop's own art, where its model stands now)
+		var node := market.building_nodes.get(other.id) as Node3D
+		if open_ok and node != null and is_instance_valid(node) and node.has_meta(&"own_seats") and consumes(other):  # (D735: only a food or drink shop's)
+			var to_place: Transform3D = market.global_transform.affine_inverse() * node.global_transform
+			var locals: Array = node.get_meta(&"own_seats")
+			for i: int in locals.size():
+				var key: String = "own:%s:%d" % [store, i]
+				var top: Vector3 = to_place * (locals[i] as Vector3)
+				var spot := Vector3(top.x, 0, top.z)
+				if _seats.has(key) or not _dry(spot) or _spot_taken(spot):
+					continue
+				var d: float = Vector2(top.x - c.position.x, top.z - c.position.z).length() - (100.0 if own else 0.0)
+				if d < best_d:
+					best_d = d
+					best = {"kind": "stall", "key": key, "at": spot, "face": spot - other.front() * 2.0, "sit_y": top.y - Seats.POSE_HEIGHT}
+		for i: int in (eat_seats(other) if open_ok else 0):  # (D735: a food or drink shop's eating seats only)
 			var key: String = "seat:%s:%d" % [store, i]
 			var seat: Vector3 = stall_seat_spot(other, i)
 			if _seats.has(key) or not _dry(seat) or _spot_taken(seat):
@@ -1383,9 +1411,21 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 	# D503 (the owner: "while waiting, sit on the store's seats"): further back in a stall's line, a free seat of the
 	# stall is taken to wait on; at their turn they get up and go to the counter
 	if i >= 1 and not v.has("line_seat") and WeatherRules.open_seats(market.game.now() if market.game != null else 0):
-		for k: int in wait_seats(slot):  # (D730: the waiting bench by the line, never the eating seats)
-			var key: String = "wait:%s:%d" % [store, k]
-			var at: Vector3 = wait_seat_spot(slot, k)
+		# (D730: the waiting bench by the line, never the eating seats; D735: a shop not for eating or drinking waits on
+		# its own stools too)
+		var spots: Array = []
+		var own_node := market.building_nodes.get(slot.id) as Node3D
+		if not consumes(slot) and own_node != null and own_node.has_meta(&"own_seats"):
+			var to_place: Transform3D = market.global_transform.affine_inverse() * own_node.global_transform
+			var locals: Array = own_node.get_meta(&"own_seats")
+			for j: int in locals.size():
+				var top: Vector3 = to_place * (locals[j] as Vector3)
+				spots.append(["own:%s:%d" % [store, j], Vector3(top.x, 0, top.z)])
+		for k: int in wait_seats(slot):
+			spots.append(["wait:%s:%d" % [store, k], wait_seat_spot(slot, k)])
+		for spot: Array in spots:
+			var key: String = String(spot[0])
+			var at: Vector3 = spot[1]
 			if not _seats.has(key) and _dry(at):
 				_seats[key] = c
 				v["line_seat"] = key

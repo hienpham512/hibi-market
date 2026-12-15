@@ -15004,20 +15004,21 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 		return
 	# D487: a restaurant's seats are real benches too (they sat on the air), full height (the sitting pose's)
 	var restaurant: bool = MarketVisitors.is_restaurant(slot)
-	var n: int = market.visitors.seats_of(slot) if restaurant else StallKitchen.seats(game, String(slot.id))
+	var n: int = market.visitors.seats_of(slot) if restaurant else market.visitors.eat_seats(slot)  # (D735: eating seats only at food or drink shops)
 	var holder := market.get_node_or_null("Seats_" + String(slot.id)) as Node3D
-	if n == 0:
+	var waits: int = 0 if restaurant else market.visitors.wait_seats(slot)
+	if n == 0 and waits == 0:
 		if holder != null:
 			holder.queue_free()
 		return
-	if holder != null and int(holder.get_meta(&"count", 0)) == n and int(holder.get_meta(&"look", 0)) == 2:
+	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 3:
 		return  # (D730: look 2: eating seats with their tray tables, the waiting bench apart)
 	if holder != null:
 		holder.free()
 	holder = Node3D.new()
 	holder.name = "Seats_" + String(slot.id)
-	holder.set_meta(&"count", n)
-	holder.set_meta(&"look", 2)
+	holder.set_meta(&"count", n * 100 + waits)
+	holder.set_meta(&"look", 3)
 	market.add_child(holder)
 	var scene := load("res://assets/models/world/bench_wood_a.glb") as PackedScene
 	for i: int in n:

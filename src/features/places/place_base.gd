@@ -506,6 +506,11 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	RealGreenery.swap(model)  # (D202: its flat greenery made real)
 	decks_changed()  # (D211: a new bridge or pier to walk on)
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
+	# (D734, the owner: "this stall sells food: why don't they sit and eat?": the stools that come with a building's art
+	# are its own eating seats: read from their names before the merge joins them, kept in the model's space)
+	var own_seats: Array[Vector3] = Seats.collect(model)
+	if not own_seats.is_empty():
+		model.set_meta(&"own_seats", own_seats)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
 	set_glows(model, glows)
 	if scene.resource_path.get_file().contains("bridge"):

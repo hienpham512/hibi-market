@@ -8172,3 +8172,15 @@ thing a turn, so a rushed hen's egg is counted before anything else is rushed.
 The owner's screenshot: a customer sitting on the air beside a bench. A bench's, chair's or stool's seats were saved as
 points in the world when it was placed; moved in build mode, the piece left them behind. They are kept in the piece's
 own space and read from where its model stands now (probe: a bench moved 3 m, its seat moved 3 m).
+
+## D734 — A shop's own stools are seats (15 Dec 2026)
+The owner: "this stall sells food: why don't they sit and eat?". The stools that come with a building's art are read
+from its model (Seats.collect, before the merge) and kept in its space: a food or drink shop's buyers sit on them to
+eat, its own first (seen on the owner's save: buyers took the stalls' own stools).
+
+## D735 — Eating seats only at food and drink shops (15 Dec 2026)
+The owner: "the vegetable shop should only have waiting seats: it doesn't sell food or drink; only food and drink shops
+have eating seats". A shop is for eating or drinking by its kind (sweets, tea, sake, gyoza, noodles, oden, okonomiyaki,
+takoyaki, tempura, grills, kakigōri) or when it cooks; restaurants seat their diners as before. Any other shop's bought
+seats and own stools are waiting places for its line only; the tray tables and eating seats appear only at food and
+drink shops.
