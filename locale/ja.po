@@ -387,6 +387,12 @@ msgstr "採集物が30%増えます。"
 msgid "7 in 10"
 msgstr "10回に7回"
 
+msgid "A Mountain permit, sealed by the town hall"
+msgstr "町役場が封をした山の許可証"
+
+msgid "A Mountain permit, sealed: into the storehouse."
+msgstr "山の許可証に封がされました：蔵へ。"
+
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "月明かりで木や竹や石を集めるかご。"
 
@@ -398,6 +404,12 @@ msgstr "橋は水の上に建ちます：先にその水辺を買いましょう
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "夜じゅう果樹の下を掃くほうき。"
+
+msgid "A chest hidden on the mountain"
+msgstr "山に隠された宝箱"
+
+msgid "A chest was hidden under it!"
+msgstr "その下に宝箱が隠れていました！"
 
 msgid "A chicken"
 msgstr "ニワトリ"
@@ -521,6 +533,15 @@ msgstr "素材：建物・改良・工作に使います。"
 
 msgid "A mythic visitor"
 msgstr "神話級のお客"
+
+msgid "A new area of the mountain"
+msgstr "山の新しい区域"
+
+msgid "A new area of the mountain is open: clear it!"
+msgstr "山の新しい区域が開きました。きれいにしましょう！"
+
+msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
+msgstr "新しい区域には山の許可証が必要です。市場の町役場で作ってもらえます。"
 
 msgid "A new level"
 msgstr "新しいレベル"
@@ -873,6 +894,9 @@ msgstr "青鬼は大きくてやさしい鬼で、どの屋根の下でも身を
 msgid "Apprentice"
 msgstr "見習い"
 
+msgid "Areas cleared: %d/%d  ·  open: %d"
+msgstr "整地済みの区域：%d/%d ・ 開放：%d"
+
 msgid "Artisan"
 msgstr "職人"
 
@@ -1031,6 +1055,9 @@ msgstr "一番の売れ筋：%s（%d）"
 
 msgid "Best seller: none yet"
 msgstr "一番の売れ筋：まだなし"
+
+msgid "Big tree"
+msgstr "大木"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "大きくて無口な、雑木林のやさしい大男。"
@@ -1242,6 +1269,9 @@ msgstr "蛇の目傘"
 msgid "Burns wood slowly into charcoal."
 msgstr "木をゆっくり焼いて炭にします。"
 
+msgid "Bush"
+msgstr "茂み"
+
 msgid "Bustling"
 msgstr "にぎわう"
 
@@ -1437,6 +1467,12 @@ msgstr "農場の水辺で釣れます：釣り場をクリック"
 msgid "Caught!"
 msgstr "釣れた！"
 
+msgid "Caught! +%d %s"
+msgstr "捕まえた！ +%d %s"
+
+msgid "Cave"
+msgstr "洞窟"
+
 msgid "Challenges"
 msgstr "お題"
 
@@ -1578,11 +1614,17 @@ msgstr "粘土の層"
 msgid "Clear"
 msgstr "晴れ"
 
+msgid "Clear an area beside it first."
+msgstr "まず隣の区域を整地しましょう。"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
 
 msgid "Clear the old shoots"
 msgstr "古いタケノコを片付ける"
+
+msgid "Clear this area of the mountain first."
+msgstr "まずこの山の区域を整地しましょう。"
 
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
@@ -1733,6 +1775,9 @@ msgstr "全部集める"
 
 msgid "Collect your land deed"
 msgstr "権利書を受け取る"
+
+msgid "Collect your permit"
+msgstr "許可証を受け取る"
 
 msgid "Collected"
 msgstr "受け取った"
@@ -2192,6 +2237,9 @@ msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
 
 msgid "Each order delivered counts."
 msgstr "届けた注文1件ごとに数えます。"
+
+msgid "Each permit opens a new area of the mountain, beside one you have cleared. You have %d."
+msgstr "許可証1枚で、整地済みの区域の隣に新しい区域を開けます。%d枚持っています。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "ここでは1回の販売に%s秒かかります（レベル%d）。お店を強化したり売り子を雇ったりすると早くなります。にぎやかな町で列が長いなら、もう一軒開きましょう。"
@@ -4428,6 +4476,12 @@ msgstr "山歩きの足"
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
 
+msgid "Mountain permit"
+msgstr "山の許可証"
+
+msgid "Mountain permits"
+msgstr "山の許可証"
+
 msgid "Mountain rocks"
 msgstr "山の岩"
 
@@ -5130,6 +5184,9 @@ msgstr "スキルツリーを開く"
 msgid "Open the skill tree (K)"
 msgstr "スキルの木を開く（K）"
 
+msgid "Open this area"
+msgstr "この区域を開く"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "まずこの水辺を開きましょう（たまの店の「水辺」）。"
 
@@ -5790,6 +5847,9 @@ msgstr "借りています：1日%s、真夜中に支払い。"
 msgid "Replace"
 msgstr "交代"
 
+msgid "Request a Mountain permit"
+msgstr "山の許可証を申請する"
+
 msgid "Request a land deed"
 msgstr "権利書を申し込む"
 
@@ -5915,6 +5975,9 @@ msgstr "川辺の"
 
 msgid "Roadside shrine"
 msgstr "道端の祠"
+
+msgid "Rock"
+msgstr "岩"
 
 msgid "Rocks"
 msgstr "岩"
@@ -7146,6 +7209,9 @@ msgstr "商い船"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "商船が港で木箱の注文を待っています"
 
+msgid "The next needs Town level %d."
+msgstr "次は町のレベル%dが必要です。"
+
 msgid "The old bridge"
 msgstr "古い橋"
 
@@ -7227,6 +7293,9 @@ msgstr "町"
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "灯籠祭りがなくなってから、下の町はすっかり静かになった。店は閉まり、人は去っていった。"
 
+msgid "The town hall is drawing up your Mountain permit."
+msgstr "町役場が山の許可証を作っています。"
+
 msgid "The town hall is drawing up your land deed."
 msgstr "町役場が権利書を作っています。"
 
@@ -7259,6 +7328,9 @@ msgstr "真夜中から真夜中までの一日：お金の出入り"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
+
+msgid "The whole mountain is cleared!"
+msgstr "山がすべて整地されました！"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "思い出の絵馬：ハートが満タンになると贈られます"
@@ -7293,6 +7365,9 @@ msgstr "畑で準備ができたもの"
 msgid "Thirty decorations"
 msgstr "飾りを三十"
 
+msgid "This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."
+msgstr "この山の区域が整地されました。採集場所が現れ、次の区域を開けられます。"
+
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "この看板で畑のとなりの土地を売っています。\nここで次の区画を買いましょう。囲いの中の土地がすべて自分の物になったら、農園のどこにでも新しい畑を置けます。"
 
@@ -7319,6 +7394,12 @@ msgstr "これは別の部屋に置く物です"
 
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
+
+msgid "This takes a %s: Iwao's tool shop in the forest."
+msgstr "これには%sが必要です：森のイワオの道具屋へ。"
+
+msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
+msgstr "道具（のこぎり、つるはし、鎌、シャベル）が必要です：森のイワオの道具屋へ。"
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "これには伐採道具が要ります。タマの店で。"
@@ -7559,6 +7640,9 @@ msgstr "森か山へ行き（地図）、合った道具で採ります。"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
+
+msgid "Tree"
+msgstr "木"
 
 msgid "Tree cleared: %d銭 back"
 msgstr "木を片付けました：%d銭戻ります"
@@ -7953,6 +8037,9 @@ msgstr "白いちご"
 msgid "Whitespotted char"
 msgstr "イワナ"
 
+msgid "Wild bees"
+msgstr "野生のハチ"
+
 msgid "Wild bees' nest"
 msgstr "野生の蜂の巣"
 
@@ -7985,6 +8072,9 @@ msgstr "山柿"
 
 msgid "Wild piglet"
 msgstr "ウリ坊"
+
+msgid "Wild pond"
+msgstr "野池"
 
 msgid "Wild ume"
 msgstr "野梅"
@@ -8672,9 +8762,6 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"
-
-msgid "✕"
-msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

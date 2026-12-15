@@ -387,6 +387,12 @@ msgstr "На 30% больше с каждой находки."
 msgid "7 in 10"
 msgstr "7 из 10"
 
+msgid "A Mountain permit, sealed by the town hall"
+msgstr "Горное разрешение с печатью ратуши"
+
+msgid "A Mountain permit, sealed: into the storehouse."
+msgstr "Горное разрешение готово: на складе."
+
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "Корзина, что собирает дерево, бамбук и камень при луне."
 
@@ -398,6 +404,12 @@ msgstr "Мост стоит на воде: сначала купите эту в
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Метла, что всю ночь метёт под фруктовыми деревьями."
+
+msgid "A chest hidden on the mountain"
+msgstr "Сундук, спрятанный в горах"
+
+msgid "A chest was hidden under it!"
+msgstr "Под ним был спрятан сундук!"
 
 msgid "A chicken"
 msgstr "Курица"
@@ -521,6 +533,15 @@ msgstr "Материал: для стройки, улучшений и реме�
 
 msgid "A mythic visitor"
 msgstr "Мифический гость"
+
+msgid "A new area of the mountain"
+msgstr "Новый участок горы"
+
+msgid "A new area of the mountain is open: clear it!"
+msgstr "Открыт новый участок горы: расчистите его!"
+
+msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
+msgstr "Для нового участка нужно горное разрешение из ратуши на рынке."
 
 msgid "A new level"
 msgstr "Новый уровень"
@@ -873,6 +894,9 @@ msgstr "Ао — большой добрый óни, который пригиб
 msgid "Apprentice"
 msgstr "Подмастерье"
 
+msgid "Areas cleared: %d/%d  ·  open: %d"
+msgstr "Расчищено участков: %d/%d · открыто: %d"
+
 msgid "Artisan"
 msgstr "Ремесленник"
 
@@ -1031,6 +1055,9 @@ msgstr "Хит продаж: %s (%d)"
 
 msgid "Best seller: none yet"
 msgstr "Хит продаж: пока нет"
+
+msgid "Big tree"
+msgstr "Большое дерево"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Большой, молчаливый, добрый великан рощи."
@@ -1242,6 +1269,9 @@ msgstr "Зонт дзяномэ"
 msgid "Burns wood slowly into charcoal."
 msgstr "Медленно пережигает древесину в уголь."
 
+msgid "Bush"
+msgstr "Куст"
+
 msgid "Bustling"
 msgstr "Оживлённый"
 
@@ -1437,6 +1467,12 @@ msgstr "Ловится в водах фермы: щёлкните место д�
 msgid "Caught!"
 msgstr "Поймал!"
 
+msgid "Caught! +%d %s"
+msgstr "Поймано! +%d %s"
+
+msgid "Cave"
+msgstr "Пещера"
+
 msgid "Challenges"
 msgstr "Задания"
 
@@ -1578,11 +1614,17 @@ msgstr "Глиняный пласт"
 msgid "Clear"
 msgstr "Ясно"
 
+msgid "Clear an area beside it first."
+msgstr "Сначала расчистите соседний участок."
+
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
 
 msgid "Clear the old shoots"
 msgstr "Убрать старые побеги"
+
+msgid "Clear this area of the mountain first."
+msgstr "Сначала расчистите этот участок горы."
 
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
@@ -1733,6 +1775,9 @@ msgstr "Собрать всё"
 
 msgid "Collect your land deed"
 msgstr "Забрать купчую"
+
+msgid "Collect your permit"
+msgstr "Забрать разрешение"
 
 msgid "Collected"
 msgstr "Забрано"
@@ -2192,6 +2237,9 @@ msgstr "Каждый ест %s и даёт %s каждые %s."
 
 msgid "Each order delivered counts."
 msgstr "Считается каждый доставленный заказ."
+
+msgid "Each permit opens a new area of the mountain, beside one you have cleared. You have %d."
+msgstr "Каждое разрешение открывает новый участок рядом с расчищенным. У вас %d."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
@@ -4428,6 +4476,12 @@ msgstr "Горные ноги"
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
 
+msgid "Mountain permit"
+msgstr "Горное разрешение"
+
+msgid "Mountain permits"
+msgstr "Горные разрешения"
+
 msgid "Mountain rocks"
 msgstr "Горные камни"
 
@@ -5130,6 +5184,9 @@ msgstr "Открыть древо навыков"
 msgid "Open the skill tree (K)"
 msgstr "Открыть древо навыков (K)"
 
+msgid "Open this area"
+msgstr "Открыть этот участок"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Сначала откройте эту воду (лавка Тамы, Воды)."
 
@@ -5790,6 +5847,9 @@ msgstr "В аренде: %s в день, оплата в полночь."
 msgid "Replace"
 msgstr "Заменить"
 
+msgid "Request a Mountain permit"
+msgstr "Запросить горное разрешение"
+
 msgid "Request a land deed"
 msgstr "Запросить купчую"
 
@@ -5915,6 +5975,9 @@ msgstr "у реки"
 
 msgid "Roadside shrine"
 msgstr "Придорожное святилище"
+
+msgid "Rock"
+msgstr "Скала"
 
 msgid "Rocks"
 msgstr "Камни"
@@ -7146,6 +7209,9 @@ msgstr "Торговая лодка"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Торговый корабль ждёт в порту с заказами ящиков"
 
+msgid "The next needs Town level %d."
+msgstr "Для следующего нужен уровень города %d."
+
 msgid "The old bridge"
 msgstr "Старый мост"
 
@@ -7227,6 +7293,9 @@ msgstr "Город"
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "С тех пор как прекратился праздник фонарей, город внизу затих. Лавки закрылись, люди уехали."
 
+msgid "The town hall is drawing up your Mountain permit."
+msgstr "Ратуша оформляет ваше горное разрешение."
+
 msgid "The town hall is drawing up your land deed."
 msgstr "Управа составляет вашу купчую."
 
@@ -7259,6 +7328,9 @@ msgstr "Весь день, от полуночи до полуночи: дохо
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Весь дом открыт: перетаскивайте или нажимайте Q и E, чтобы осмотреть его со всех сторон.\nНажмите на светящееся кольцо в любой комнате, чтобы поставить туда мебель. Обставленные комнаты засчитываются в достижения."
+
+msgid "The whole mountain is cleared!"
+msgstr "Вся гора расчищена!"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Памятная эма: подарок, когда сердечки полны"
@@ -7293,6 +7365,9 @@ msgstr "Готово на ферме"
 msgid "Thirty decorations"
 msgstr "Тридцать украшений"
 
+msgid "This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."
+msgstr "Этот участок расчищен: появились места сбора, можно открыть следующий."
+
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "На этой доске продаётся земля рядом с вашими полями.\nПокупайте здесь следующие участки. Когда вся огороженная земля станет вашей, новые грядки можно ставить где угодно на ферме."
 
@@ -7319,6 +7394,12 @@ msgstr "Этому предмету место в другой комнате"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Эта комната откроется, когда вы расширите дом"
+
+msgid "This takes a %s: Iwao's tool shop in the forest."
+msgstr "Нужен инструмент: %s. Лавка инструментов Ивао в лесу."
+
+msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
+msgstr "Нужен инструмент (пила, кирка, серп или лопата): лавка Ивао в лесу."
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "Нужен инструмент для расчистки — в лавке Тамы."
@@ -7559,6 +7640,9 @@ msgstr "Отправляйтесь в лес или горы (Карта) и с�
 
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"
+
+msgid "Tree"
+msgstr "Дерево"
 
 msgid "Tree cleared: %d銭 back"
 msgstr "Дерево убрано: возвращено %d銭"
@@ -7953,6 +8037,9 @@ msgstr "Белая клубника"
 msgid "Whitespotted char"
 msgstr "Кунджа"
 
+msgid "Wild bees"
+msgstr "Дикие пчёлы"
+
 msgid "Wild bees' nest"
 msgstr "Дикое пчелиное гнездо"
 
@@ -7985,6 +8072,9 @@ msgstr "Дикая хурма"
 
 msgid "Wild piglet"
 msgstr "Поросёнок кабана"
+
+msgid "Wild pond"
+msgstr "Дикий пруд"
 
 msgid "Wild ume"
 msgstr "Дикая умэ"
@@ -8672,9 +8762,6 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
-
-msgid "✕"
-msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

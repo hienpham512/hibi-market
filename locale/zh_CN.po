@@ -387,6 +387,12 @@ msgstr "采集所得多30%。"
 msgid "7 in 10"
 msgstr "十次七次"
 
+msgid "A Mountain permit, sealed by the town hall"
+msgstr "镇公所盖章的山林许可证"
+
+msgid "A Mountain permit, sealed: into the storehouse."
+msgstr "山林许可证已盖章：放进仓库。"
+
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "在月光下收集木头、竹子和石头的篮子。"
 
@@ -398,6 +404,12 @@ msgstr "桥建在水面上：先买下那片水域（地政所的“水域”）
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "整夜清扫果树下的扫帚。"
+
+msgid "A chest hidden on the mountain"
+msgstr "藏在山里的宝箱"
+
+msgid "A chest was hidden under it!"
+msgstr "下面藏着一个宝箱！"
 
 msgid "A chicken"
 msgstr "一只鸡"
@@ -521,6 +533,15 @@ msgstr "材料：用于建造、升级和制作。"
 
 msgid "A mythic visitor"
 msgstr "神话级来客"
+
+msgid "A new area of the mountain"
+msgstr "山的新区域"
+
+msgid "A new area of the mountain is open: clear it!"
+msgstr "山的新区域开放了：去清理吧！"
+
+msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
+msgstr "新区域需要山林许可证，可在市场的镇公所办理。"
 
 msgid "A new level"
 msgstr "新的等级"
@@ -873,6 +894,9 @@ msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自
 msgid "Apprentice"
 msgstr "学徒"
 
+msgid "Areas cleared: %d/%d  ·  open: %d"
+msgstr "已清理区域：%d/%d ・ 已开放：%d"
+
 msgid "Artisan"
 msgstr "匠人"
 
@@ -1031,6 +1055,9 @@ msgstr "最畅销：%s（%d）"
 
 msgid "Best seller: none yet"
 msgstr "最畅销：暂无"
+
+msgid "Big tree"
+msgstr "大树"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "高大沉默、温柔的林中巨人。"
@@ -1242,6 +1269,9 @@ msgstr "蛇目伞"
 msgid "Burns wood slowly into charcoal."
 msgstr "把木头慢慢烧成木炭。"
 
+msgid "Bush"
+msgstr "灌木"
+
 msgid "Bustling"
 msgstr "热闹的"
 
@@ -1437,6 +1467,12 @@ msgstr "在农场的水域钓到：点一个钓点"
 msgid "Caught!"
 msgstr "钓到了！"
 
+msgid "Caught! +%d %s"
+msgstr "抓到了！+%d %s"
+
+msgid "Cave"
+msgstr "洞穴"
+
 msgid "Challenges"
 msgstr "挑战"
 
@@ -1578,11 +1614,17 @@ msgstr "黏土层"
 msgid "Clear"
 msgstr "晴"
 
+msgid "Clear an area beside it first."
+msgstr "先清理旁边的区域吧。"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
 msgid "Clear the old shoots"
 msgstr "清理老竹笋"
+
+msgid "Clear this area of the mountain first."
+msgstr "先清理山的这个区域吧。"
 
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
@@ -1733,6 +1775,9 @@ msgstr "全部收取"
 
 msgid "Collect your land deed"
 msgstr "领取地契"
+
+msgid "Collect your permit"
+msgstr "领取许可证"
 
 msgid "Collected"
 msgstr "领取"
@@ -2192,6 +2237,9 @@ msgstr "每只吃%s，产出%s（每%s一次）。"
 
 msgid "Each order delivered counts."
 msgstr "每交付一单都算。"
+
+msgid "Each permit opens a new area of the mountain, beside one you have cleared. You have %d."
+msgstr "每张许可证可开放一个与已清理区域相邻的新区域。你有%d张。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
@@ -4428,6 +4476,12 @@ msgstr "登山健腿"
 msgid "Mountain mist nights"
 msgstr "山雾的夜晚"
 
+msgid "Mountain permit"
+msgstr "山林许可证"
+
+msgid "Mountain permits"
+msgstr "山林许可证"
+
 msgid "Mountain rocks"
 msgstr "山石"
 
@@ -5130,6 +5184,9 @@ msgstr "打开技能树"
 msgid "Open the skill tree (K)"
 msgstr "打开技能树（K）"
 
+msgid "Open this area"
+msgstr "开放这个区域"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"
 
@@ -5790,6 +5847,9 @@ msgstr "已租用：每天%s，午夜支付。"
 msgid "Replace"
 msgstr "替换"
 
+msgid "Request a Mountain permit"
+msgstr "申请山林许可证"
+
 msgid "Request a land deed"
 msgstr "申请地契"
 
@@ -5915,6 +5975,9 @@ msgstr "河畔的"
 
 msgid "Roadside shrine"
 msgstr "路边小祠"
+
+msgid "Rock"
+msgstr "岩石"
 
 msgid "Rocks"
 msgstr "岩石"
@@ -7146,6 +7209,9 @@ msgstr "商船"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "商船在港口等着木箱订单"
 
+msgid "The next needs Town level %d."
+msgstr "下一个需要城镇等级%d。"
+
 msgid "The old bridge"
 msgstr "旧桥"
 
@@ -7227,6 +7293,9 @@ msgstr "小镇"
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人们搬走了。"
 
+msgid "The town hall is drawing up your Mountain permit."
+msgstr "镇公所正在办理你的山林许可证。"
+
 msgid "The town hall is drawing up your land deed."
 msgstr "镇公所正在拟定你的地契。"
 
@@ -7259,6 +7328,9 @@ msgstr "一整天，从午夜到午夜：收入与支出"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周。\n点击任意房间里发光的圆圈即可摆放家具。布置好的房间计入成就。"
+
+msgid "The whole mountain is cleared!"
+msgstr "整座山都清理完了！"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "纪念绘马：心满时作为礼物送出"
@@ -7293,6 +7365,9 @@ msgstr "农场上已就绪的东西"
 msgid "Thirty decorations"
 msgstr "三十件装饰"
 
+msgid "This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."
+msgstr "山的这个区域清理完了：采集点出现了，可以开放下一个区域。"
+
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "这块告示牌出售你田地旁边的土地。\n在这里购买下一批地块。围起来的土地都归你之后，就可以在农场任意位置放置新地块。"
 
@@ -7319,6 +7394,12 @@ msgstr "这件家具属于另一个房间"
 
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
+
+msgid "This takes a %s: Iwao's tool shop in the forest."
+msgstr "这需要%s：去森林里岩夫的工具店。"
+
+msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
+msgstr "这需要工具（锯、镐、镰刀或铲子）：去森林里岩夫的工具店。"
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "这需要清理工具，在多摩的店里买。"
@@ -7559,6 +7640,9 @@ msgstr "前往森林或山（地图），用合适的工具采集。"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"
+
+msgid "Tree"
+msgstr "树"
 
 msgid "Tree cleared: %d銭 back"
 msgstr "树已清除：退回 %d銭"
@@ -7953,6 +8037,9 @@ msgstr "白草莓"
 msgid "Whitespotted char"
 msgstr "白斑红点鲑"
 
+msgid "Wild bees"
+msgstr "野蜂"
+
 msgid "Wild bees' nest"
 msgstr "野蜂巢"
 
@@ -7985,6 +8072,9 @@ msgstr "野柿"
 
 msgid "Wild piglet"
 msgstr "小野猪"
+
+msgid "Wild pond"
+msgstr "野塘"
 
 msgid "Wild ume"
 msgstr "野梅"
@@ -8672,9 +8762,6 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"
-
-msgid "✕"
-msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

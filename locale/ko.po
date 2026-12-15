@@ -387,6 +387,12 @@ msgstr "채집물이 30% 늘어나요."
 msgid "7 in 10"
 msgstr "10번에 7번"
 
+msgid "A Mountain permit, sealed by the town hall"
+msgstr "마을 회관이 봉인한 산 허가증"
+
+msgid "A Mountain permit, sealed: into the storehouse."
+msgstr "산 허가증이 봉인되었습니다: 창고로."
+
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "달빛 아래 나무, 대나무, 돌을 모으는 바구니."
 
@@ -398,6 +404,12 @@ msgstr "다리는 물 위에 서요: 먼저 그 물가를 사세요(토지 사�
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "밤새 과일나무 아래를 쓰는 빗자루."
+
+msgid "A chest hidden on the mountain"
+msgstr "산에 숨겨진 상자"
+
+msgid "A chest was hidden under it!"
+msgstr "그 밑에 상자가 숨어 있었습니다!"
 
 msgid "A chicken"
 msgstr "닭 한 마리"
@@ -521,6 +533,15 @@ msgstr "재료: 건설, 업그레이드, 제작에 써요."
 
 msgid "A mythic visitor"
 msgstr "신화급 손님"
+
+msgid "A new area of the mountain"
+msgstr "산의 새 구역"
+
+msgid "A new area of the mountain is open: clear it!"
+msgstr "산의 새 구역이 열렸습니다: 정리하세요!"
+
+msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
+msgstr "새 구역에는 산 허가증이 필요합니다. 시장의 마을 회관에서 만들어 줍니다."
 
 msgid "A new level"
 msgstr "새 레벨"
@@ -873,6 +894,9 @@ msgstr "아오는 크고 다정한 도깨비라 어느 지붕 아래서든 몸�
 msgid "Apprentice"
 msgstr "견습생"
 
+msgid "Areas cleared: %d/%d  ·  open: %d"
+msgstr "정리한 구역: %d/%d · 열림: %d"
+
 msgid "Artisan"
 msgstr "장인"
 
@@ -1031,6 +1055,9 @@ msgstr "가장 잘 팔린 것: %s (%d)"
 
 msgid "Best seller: none yet"
 msgstr "가장 잘 팔린 것: 아직 없음"
+
+msgid "Big tree"
+msgstr "큰 나무"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "크고 말없는, 숲의 다정한 거인."
@@ -1242,6 +1269,9 @@ msgstr "뱀눈 우산"
 msgid "Burns wood slowly into charcoal."
 msgstr "나무를 천천히 구워 숯을 만들어요."
 
+msgid "Bush"
+msgstr "덤불"
+
 msgid "Bustling"
 msgstr "북적이는"
 
@@ -1437,6 +1467,12 @@ msgstr "농장 물가에서 잡혀요: 낚시터를 클릭하세요"
 msgid "Caught!"
 msgstr "잡았다!"
 
+msgid "Caught! +%d %s"
+msgstr "잡았다! +%d %s"
+
+msgid "Cave"
+msgstr "동굴"
+
 msgid "Challenges"
 msgstr "도전"
 
@@ -1578,11 +1614,17 @@ msgstr "점토층"
 msgid "Clear"
 msgstr "맑음"
 
+msgid "Clear an area beside it first."
+msgstr "먼저 옆 구역을 정리하세요."
+
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
 
 msgid "Clear the old shoots"
 msgstr "오래된 죽순 정리하기"
+
+msgid "Clear this area of the mountain first."
+msgstr "먼저 산의 이 구역을 정리하세요."
 
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
@@ -1733,6 +1775,9 @@ msgstr "모두 모으기"
 
 msgid "Collect your land deed"
 msgstr "토지 증서 받기"
+
+msgid "Collect your permit"
+msgstr "허가증 받기"
 
 msgid "Collected"
 msgstr "받음"
@@ -2192,6 +2237,9 @@ msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
 
 msgid "Each order delivered counts."
 msgstr "배달한 주문마다 세요."
+
+msgid "Each permit opens a new area of the mountain, beside one you have cleared. You have %d."
+msgstr "허가증 한 장으로 정리한 구역 옆의 새 구역을 엽니다. %d장 있습니다."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 업그레이드하거나 점원을 고용하면 빨라져요. 붐비는 마을에서 줄이 길면 가게를 하나 더 여세요."
@@ -4428,6 +4476,12 @@ msgstr "산사람의 다리"
 msgid "Mountain mist nights"
 msgstr "산안개 낀 밤"
 
+msgid "Mountain permit"
+msgstr "산 허가증"
+
+msgid "Mountain permits"
+msgstr "산 허가증"
+
 msgid "Mountain rocks"
 msgstr "산 바위"
 
@@ -5130,6 +5184,9 @@ msgstr "스킬 트리 열기"
 msgid "Open the skill tree (K)"
 msgstr "스킬 트리 열기(K)"
 
+msgid "Open this area"
+msgstr "이 구역 열기"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
 
@@ -5790,6 +5847,9 @@ msgstr "임대 중: 하루 %s, 자정에 지불."
 msgid "Replace"
 msgstr "교대"
 
+msgid "Request a Mountain permit"
+msgstr "산 허가증 신청"
+
 msgid "Request a land deed"
 msgstr "토지 증서 신청"
 
@@ -5915,6 +5975,9 @@ msgstr "강변의"
 
 msgid "Roadside shrine"
 msgstr "길가 사당"
+
+msgid "Rock"
+msgstr "바위"
 
 msgid "Rocks"
 msgstr "바위"
@@ -7146,6 +7209,9 @@ msgstr "상선"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "상선이 항구에서 상자 주문을 기다려요"
 
+msgid "The next needs Town level %d."
+msgstr "다음은 마을 레벨 %d이 필요합니다."
+
 msgid "The old bridge"
 msgstr "옛 다리"
 
@@ -7227,6 +7293,9 @@ msgstr "마을"
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가게는 문을 닫고 사람들은 떠났지."
 
+msgid "The town hall is drawing up your Mountain permit."
+msgstr "마을 회관이 산 허가증을 만들고 있습니다."
+
 msgid "The town hall is drawing up your land deed."
 msgstr "마을 회관이 토지 증서를 작성하고 있어요."
 
@@ -7259,6 +7328,9 @@ msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "집 전체가 열려 있어요. 드래그하거나 Q와 E를 눌러 둘러보세요.\n어느 방이든 빛나는 고리를 누르면 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
+
+msgid "The whole mountain is cleared!"
+msgstr "산 전체를 정리했습니다!"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "추억의 에마: 하트가 가득 차면 선물로 받습니다"
@@ -7293,6 +7365,9 @@ msgstr "농장에서 준비된 것"
 msgid "Thirty decorations"
 msgstr "장식 서른 개"
 
+msgid "This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."
+msgstr "산의 이 구역을 정리했습니다: 채집 장소가 나타났고 다음 구역을 열 수 있습니다."
+
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "이 팻말에서 밭 옆의 땅을 팔아요.\n여기서 다음 구획을 사세요. 울타리 안 땅을 모두 사면 농장 어디든 새 밭을 놓을 수 있어요."
 
@@ -7319,6 +7394,12 @@ msgstr "이 가구는 다른 방에 둬야 해요"
 
 msgid "This room opens when you make the house bigger"
 msgstr "집을 넓히면 이 방이 열려요"
+
+msgid "This takes a %s: Iwao's tool shop in the forest."
+msgstr "%s이(가) 필요합니다: 숲의 이와오 도구점으로."
+
+msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
+msgstr "도구(톱, 곡괭이, 낫, 삽)가 필요합니다: 숲의 이와오 도구점으로."
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "이건 정리 도구가 필요해요. 타마의 가게에서."
@@ -7559,6 +7640,9 @@ msgstr "숲이나 산으로 가서(지도) 맞는 도구로 모으세요."
 
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
+
+msgid "Tree"
+msgstr "나무"
 
 msgid "Tree cleared: %d銭 back"
 msgstr "나무를 치웠어요: %d銭 돌려받음"
@@ -7953,6 +8037,9 @@ msgstr "흰 딸기"
 msgid "Whitespotted char"
 msgstr "곤들매기"
 
+msgid "Wild bees"
+msgstr "야생 벌"
+
 msgid "Wild bees' nest"
 msgstr "야생 벌집"
 
@@ -7985,6 +8072,9 @@ msgstr "야생 감"
 
 msgid "Wild piglet"
 msgstr "새끼 멧돼지"
+
+msgid "Wild pond"
+msgstr "야생 연못"
 
 msgid "Wild ume"
 msgstr "야생 매실"
@@ -8672,9 +8762,6 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
-
-msgid "✕"
-msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

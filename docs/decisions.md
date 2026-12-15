@@ -8401,3 +8401,11 @@ spreading like a temple bell's sound (fine and grand packs), small hanabi bursts
 The owner: "the Dango café doesn't sell imo yōkan: why is it here?" A Sell challenge's "Where to sell it" and an info
 card's "Sold at" listed every shop of the good's family; a restaurant or food stall (its shelf holds ingredients)
 now only for the dishes it cooks.
+
+## D772 — The mountain is cleared area by area (15 Dec 2026)
+The owner: "the mountain a place to clean up by level: square areas, cleared with the clearing tools, nothing
+respawning, a chest hidden in each, many objects covering the ground (trees, rocks, bushes, caves, bees, ponds), e.g.
+300 saw swings for a tree, like Hibi Town's Wildwood clearing; each area its own rare animal; the chest a lot of
+materials; the goal the whole mountain; the next area needs a permit deed from the town hall". Asked: hold to clear
+(~5 swings a second, one tool use an object); 3×3 areas, deed + Town level; cleared areas get the old gathering spots
+back; Gathering helpers help slowly. See docs/progress/mountain-clearing.md.

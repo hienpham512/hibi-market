@@ -20,10 +20,14 @@ static func name_of(id: String) -> String:
 	return String(TranslationServer.translate(String(item_names[id]))) if item_names.has(id) else ""
 
 
+## D772: things shown with another's picture until they have their own (logged in docs/progress/mountain-clearing.md).
+const SAME_PICTURE: Dictionary = {"mountain_permit": "land_deed"}
+
+
 static func get_icon(id: String) -> Texture2D:
 	if _cache.has(id):
 		return _cache[id]
-	var path: String = FOLDER + id + ".png"
+	var path: String = FOLDER + String(SAME_PICTURE.get(id, id)) + ".png"
 	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	_cache[id] = tex
 	return tex

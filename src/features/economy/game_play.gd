@@ -1621,6 +1621,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if mb.pressed:
 		_press_at = mb.position
+		if held.is_empty() and _mountain_press(mb.position):  # (D772: holding on the mountain starts at the press)
+			_press_at = Vector2.INF
 		return
 	if _press_at == Vector2.INF or mb.position.distance_to(_press_at) > CLICK_PIXELS:
 		_press_at = Vector2.INF
@@ -1699,6 +1701,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if farm_here != null and held.is_empty() and not board_hit.is_empty():
 		open_land_board(farm_here, String(board_hit[1]) == "paddy")
 		return
+	if point != Vector3.INF and held.is_empty() and p is MountainBase:  # (D772: the mountain's clearing)
+		var mv := _mountain_view()
+		var mh: Array = mv.hit(point) if mv != null else []
+		if not mh.is_empty():
+			_mountain_click(p, mv, mh)
+			return
 	if point != Vector3.INF and held.is_empty() and p.place_id in [&"forest", &"mountain"]:  # (D695: the day's wilds)
 		var wv := p.get_node_or_null("Wilds") as WildsView
 		var wh: Array = wv.hit(point) if wv != null else []
@@ -1949,6 +1957,12 @@ func _reason(error: StringName) -> String:
 			return tr("Not enough kokorozuke yet.")
 		&"needs_net":
 			return tr("Animals are caught with the net, from Tama's store.")
+		&"needs_tool":  # (D772)
+			return tr("This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest.")
+		&"needs_permit":
+			return tr("A new area takes a Mountain permit, drawn up at the town hall in the market.")
+		&"area_uncleared":
+			return tr("Clear this area of the mountain first.")
 		&"needs_cleaning_tool":  # (polish-02 #31: no collect points: the forest's trees, rocks and bushes take the tool)
 			return tr("This takes the clearing tool, from Tama's store.")
 		&"no_cleaning_tool":
@@ -5406,6 +5420,7 @@ var walk: WalkMode
 
 
 func _process(delta: float) -> void:
+	_mountain_hold_tick(delta)  # (D772)
 	MarketCharacter.hidden_for_build = build.active or (builder != null and builder.active)  # (D575)
 	_session_light()
 	_update_hover(delta)
@@ -7467,12 +7482,83 @@ const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "
 
 ## D712 (the owner: "the town hall is where the player requests land deeds: materials, coins, kokorozuke and a wait"):
 ## one deed at a time: what it needs (have / need, red while short), the wait, Request; then its time left, and Collect.
-func open_town_hall() -> void:
+func open_town_hall(at_tab: int = 0) -> void:
 	var w := CatalogWindow.new()
-	w.title = tr("Town hall") + "  ·  " + tr("Land deeds")
+	w.title = tr("Town hall")
 	w.info_for = open_info
-	w.tabs = [["land_deed", tr("Land deeds"), _fill_town_hall]]
+	w.tab_width = 180.0
+	w.tabs = [["land_deed", tr("Land deeds"), _fill_town_hall], ["land", tr("Mountain permits"), _fill_permits]]  # (D772)
+	w.tab = at_tab
 	open_window(w)
+
+
+## D772: a Mountain permit (to open the next area of the mountain), drawn up like a land deed: what it takes, the wait,
+## and Collect; the mountain's areas cleared so far.
+func _fill_permits(w: CatalogWindow) -> void:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 14)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best("mountain_permit")
+	pic.custom_minimum_size = Vector2(72, 72)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(pic)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(_plain(tr("A Mountain permit, sealed by the town hall"), 13, Color("ffd27a")))
+	var done: int = 0
+	var opened: int = (game.mountain.get("open", [MountainClear.FIRST]) as Array).size()
+	for a: int in MountainClear.GRID.x * MountainClear.GRID.y:
+		if MountainClear.area_done(game, a):
+			done += 1
+	var why: Label = _wrapped(tr("Each permit opens a new area of the mountain, beside one you have cleared. You have %d.") % game.count(&"mountain_permit")
+		+ "  " + tr("Areas cleared: %d/%d  ·  open: %d") % [done, MountainClear.GRID.x * MountainClear.GRID.y, opened]
+		+ "  " + tr("The next needs Town level %d.") % MountainClear.level_for_next(game), 10, UiPanel.TEXT)
+	why.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(why)
+	head.add_child(col)
+	w.row(head)
+	var m: Dictionary = game.mountain
+	if m.has("permit"):
+		var left: int = maxi(0, int((m.permit as Dictionary).get("ready_at", 0)) - game.now())
+		if left > 0:
+			w.row(Icons.amount("clock", tr("Being drawn up: ready in %s") % OrderRings.time_text(left), 28.0, UiPanel.TEXT))
+			return
+		var take: Button = UiStyle.button(tr("Collect your permit"), 12)
+		take.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"permit_collect", {})
+			if r.accepted:
+				_sound(&"fanfare")
+				hud.toast(tr("A Mountain permit, sealed: into the storehouse."))
+				_refresh_window())
+		w.row(take)
+		return
+	w.row(_plain(tr("It needs"), 11, Color(UiPanel.TEXT, 0.7)))
+	var bad := Color(1.0, 0.5, 0.45)
+	var pairs: Array = [["coin", "%d/%d" % [mini(game.coins, MountainClear.PERMIT_COINS), MountainClear.PERMIT_COINS], UiStyle.GOOD if game.coins >= MountainClear.PERMIT_COINS else bad],
+		["kokorozuke", "%d/%d" % [mini(game.fox, MountainClear.PERMIT_KOKORO), MountainClear.PERMIT_KOKORO], UiStyle.GOOD if game.fox >= MountainClear.PERMIT_KOKORO else bad]]
+	var can: bool = game.coins >= MountainClear.PERMIT_COINS and game.fox >= MountainClear.PERMIT_KOKORO
+	for id: Variant in MountainClear.PERMIT_ITEMS:
+		var have: int = game.count(StringName(String(id)))
+		var need: int = int(MountainClear.PERMIT_ITEMS[id])
+		pairs.append([String(id), "%d/%d" % [mini(have, need), need], UiStyle.GOOD if have >= need else bad])
+		can = can and have >= need
+	var needs := HFlowContainer.new()
+	needs.add_theme_constant_override(&"h_separation", 18)
+	for pr: Array in pairs:
+		needs.add_child(Icons.amount(String(pr[0]), String(pr[1]), 30.0, pr[2]))
+	needs.set_meta(&"no_card", true)
+	w.row(needs)
+	w.row(Icons.amount("clock", tr("Drawn up in %s") % OrderRings.time_text(MountainClear.PERMIT_WAIT), 26.0, UiPanel.TEXT))
+	var ask_b: Button = UiStyle.button(tr("Request a Mountain permit"), 12)
+	ask_b.disabled = not can
+	ask_b.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"permit_request", {})
+		if r.accepted:
+			_sound(&"chime")
+			hud.toast(tr("The town hall is drawing up your Mountain permit."))
+			_refresh_window())
+	w.row(ask_b)
 
 
 func _fill_town_hall(w: CatalogWindow) -> void:
@@ -8565,6 +8651,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					_staff_float(farm, shore + Vector3(0, 1.8, 0), "+%d" % int(r4.data.count))
 					return
 		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
+			if randf() < 0.5 and await _helper_clears(who):  # (D772: half their turns, the mountain's clearing, slowly)
+				return
 			var forest := places.places.get(&"forest") as PlaceBase if places != null else null
 			var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
 			for i: int in spots.pieces.size():
@@ -11638,6 +11726,7 @@ var _wilds_asking: bool = false
 func _wilds_tick() -> void:
 	if places == null or not (places.current in [&"forest", &"mountain"]):
 		return
+	_mountain_view()
 	if int(game.wilds.get("day", -1)) != WildsRules.today(game) and not _wilds_asking:
 		_wilds_asking = true
 		await Backend.submit(BackendRequest.new(&"wilds_new", {}))
@@ -11654,6 +11743,184 @@ func _wilds_tick() -> void:
 		wv.game = game
 		p.add_child(wv)
 	wv.sync()
+
+
+# --- D772: clearing the mountain (MountainClear, MountainView) -------------------------------------------------------
+
+## A Gathering helper's turn on the mountain: some swings on the first object still standing in an open area whose tool
+## the player has. False when there is nothing they can work on.
+func _helper_clears(who: String) -> bool:
+	if game.level < MarketRules.MOUNTAIN_LEVEL:
+		return false
+	for a: Variant in game.mountain.get("open", [MountainClear.FIRST]):
+		var area: int = int(a)
+		for o: Dictionary in MountainClear.objects(area):
+			if MountainClear.is_cleared(game, area, int(o.i)):
+				continue
+			if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
+				continue
+			var r: BackendResult = await _staff_ask(&"mountain_swing", {"area": area, "index": int(o.i), "swings": MountainClear.HELPER_SWINGS}, who)
+			if r.accepted and bool(r.data.cleared) and place() is MountainBase:
+				var mv := place().get_node_or_null("MountainClear") as MountainView
+				if mv != null:
+					mv.sync()
+			return r.accepted
+	return false
+
+var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t}
+var _hold_busy: bool = false
+
+
+func _mountain_view() -> MountainView:
+	var p := place() as MountainBase
+	if p == null or p.terrain == null:
+		return null
+	var mv := p.get_node_or_null("MountainClear") as MountainView
+	if mv == null:
+		mv = MountainView.new()
+		mv.name = "MountainClear"
+		mv.place = p
+		mv.game = game
+		p.add_child(mv)
+	mv.sync()
+	return mv
+
+
+## The press on an object of an open area, with its tool: the swings start (and go on while it is held).
+func _mountain_press(at: Vector2) -> bool:
+	var p := place() as MountainBase
+	if p == null:
+		return false
+	var point: Vector3 = p.ground_point(at)
+	var mv := _mountain_view()
+	var mh: Array = mv.hit(point) if mv != null and point != Vector3.INF else []
+	if mh.is_empty() or String(mh[0]) != "object" or not MountainClear.is_open(game, int(mh[1])):
+		return false
+	var o: Dictionary = MountainClear.objects(int(mh[1]))[int(mh[2])]
+	if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
+		return false  # (the release explains what it takes)
+	_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 0.0, "sent_t": 0.0}
+	_sound(&"knock")
+	return true
+
+
+func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
+	match String(mh[0]):
+		"object":
+			var area: int = int(mh[1])
+			var index: int = int(mh[2])
+			if not MountainClear.is_open(game, area):
+				_mountain_area_card(p, area)
+				return
+			var o: Dictionary = MountainClear.objects(area)[index]
+			var tool: String = String(MountainClear.KINDS[String(o.kind)].tool)
+			if int(game.farm_items.get(tool, 0)) <= 0:
+				var td: FarmItemData = game.farm_item_types.get(StringName(tool)) as FarmItemData
+				hud.toast(tr("This takes a %s: Iwao's tool shop in the forest.") % (tr(td.display_name) if td != null else tool))
+				return
+			_hold = {"area": area, "index": index, "carry": 0.0, "sent_t": 0.0}
+			_sound(&"knock")
+		"chest":
+			var r: BackendResult = await ask(&"mountain_chest", {"area": int(mh[1])})
+			if r.accepted:
+				_sound(&"fanfare")
+				var card := PackCard.new()
+				card.pack = "fine"
+				card.subtitle = tr("A chest hidden on the mountain")
+				card.coins = int(r.data.coins)
+				card.kokoro = int(r.data.kokoro)
+				card.items = r.data.items
+				await _show_overlay(card, card.closed)
+			mv.sync()
+		"animal":
+			var r2: BackendResult = await ask(&"mountain_catch", {"area": int(mh[1])})
+			if r2.accepted:
+				_sound(&"chime")
+				hud.toast(tr("Caught! +%d %s") % [int(r2.data.count), Icons.name_of(String(r2.data.item))])
+			mv.sync()
+		"sign":
+			_mountain_area_card(p, int(mh[1]))
+
+
+## While the player holds on an object: about 5 swings a second, sent a few at a time; let go, it stops. Cleared:
+## its finds, the chest under it, the area done.
+func _mountain_hold_tick(delta: float) -> void:
+	if _hold.is_empty():
+		return
+	var mv := (place().get_node_or_null("MountainClear") as MountainView) if place() is MountainBase else null
+	var area: int = int(_hold.area)
+	var index: int = int(_hold.index)
+	var holding: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mv != null
+	_hold.carry = float(_hold.carry) + (delta * MountainClear.SWINGS_A_SECOND if holding else 0.0)
+	_hold.sent_t = float(_hold.sent_t) + delta
+	var need: int = MountainClear.swings_of(area, index)
+	if mv != null:
+		mv.show_progress(area, index, float(MountainClear.hits(game, area, index) + int(_hold.carry)) / maxf(1.0, need))
+	if (_hold.sent_t >= 0.4 or not holding) and int(_hold.carry) > 0 and not _hold_busy:
+		var n: int = int(_hold.carry)
+		_hold.carry = float(_hold.carry) - n
+		_hold.sent_t = 0.0
+		_hold_busy = true
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"mountain_swing", {"area": area, "index": index, "swings": n}))
+		_hold_busy = false
+		if not r.accepted:
+			hud.toast(_reason(r.error))
+			_hold = {}
+			if mv != null:
+				mv.hide_progress()
+			return
+		_sound(&"knock")
+		if bool(r.data.cleared):
+			_mountain_cleared(r.data, mv)
+			_hold = {}
+			return
+	if not holding and int(_hold.get("carry", 0.0)) <= 0:
+		_hold = {}
+		if mv != null:
+			mv.hide_progress()
+
+
+func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
+	_sound(&"pop")
+	if mv != null:
+		mv.hide_progress()
+		mv.sync()
+	var words: Array[String] = []
+	for k: Variant in data.get("got", {}):
+		words.append("%s +%d" % [Icons.name_of(String(k)), int(data.got[k])])
+	if not words.is_empty():
+		hud.toast(", ".join(words))
+	if bool(data.get("chest", false)):
+		notify("ship", tr("A chest was hidden under it!"), null)
+	if bool(data.get("whole", false)):
+		_sound(&"fanfare")
+		notify("ship", tr("The whole mountain is cleared!"), null)
+	elif bool(data.get("area_done", false)):
+		_sound(&"fanfare")
+		notify("ship", tr("This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."), null)
+
+
+## A closed area: what opening it takes (a Mountain permit, the Town level), Open, or the town hall for a permit.
+func _mountain_area_card(p: PlaceBase, area: int) -> void:
+	var r: Rect2 = MountainClear.area_rect(area)
+	var at := Vector3(r.get_center().x, (p.terrain.height(r.get_center().x, r.get_center().y) if p.terrain != null else 0.0) + 2.5, r.get_center().y)
+	hud.bubble.open(at, p.camera, func(b: ActionBubble) -> void:
+		b.header("land", tr("A new area of the mountain"))
+		var ok_area: bool = MountainClear.openable(game).has(area)
+		var lv: int = MountainClear.level_for_next(game)
+		var permits: int = game.count(&"mountain_permit")
+		b.wish("mountain_permit", permits, 1, [["star", tr("Level %d") % lv]])
+		if not ok_area:
+			b.text(tr("Clear an area beside it first."))
+		b.action("land", tr("Open"), func() -> void:
+			var res: BackendResult = await ask(&"mountain_open", {"area": area})
+			if res.accepted:
+				_sound(&"fanfare")
+				hud.toast(tr("A new area of the mountain is open: clear it!"))
+				_mountain_view(), ok_area and permits >= 1 and game.level >= lv, "", &"primary")
+		b.action("catalog_town_hall", tr("Town hall"), func() -> void:
+			places.switch_to(&"market")
+			open_town_hall(1)))
 
 
 func _wilds_click(p: PlaceBase, wv: WildsView, kind: String, id: String) -> void:

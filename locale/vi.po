@@ -387,6 +387,12 @@ msgstr "Thu thêm 30% từ mỗi lần hái lượm."
 msgid "7 in 10"
 msgstr "7/10"
 
+msgid "A Mountain permit, sealed by the town hall"
+msgstr "Giấy phép núi, được tòa thị chính đóng dấu"
+
+msgid "A Mountain permit, sealed: into the storehouse."
+msgstr "Giấy phép núi đã đóng dấu: cất vào kho."
+
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "Chiếc giỏ nhặt gỗ, tre và đá dưới trăng."
 
@@ -398,6 +404,12 @@ msgstr "Cầu đứng trên nước: hãy mua vùng nước đó trước (văn 
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Cây chổi quét dưới gốc cây ăn quả suốt đêm."
+
+msgid "A chest hidden on the mountain"
+msgstr "Rương giấu trên núi"
+
+msgid "A chest was hidden under it!"
+msgstr "Có một cái rương giấu bên dưới!"
 
 msgid "A chicken"
 msgstr "Một con gà"
@@ -521,6 +533,15 @@ msgstr "Vật liệu: để xây, nâng cấp và chế tạo."
 
 msgid "A mythic visitor"
 msgstr "Vị khách thần thoại"
+
+msgid "A new area of the mountain"
+msgstr "Khu mới trên núi"
+
+msgid "A new area of the mountain is open: clear it!"
+msgstr "Một khu mới trên núi đã mở: hãy dọn nó!"
+
+msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
+msgstr "Khu mới cần giấy phép núi, làm ở tòa thị chính trong chợ."
 
 msgid "A new level"
 msgstr "Cấp độ mới"
@@ -873,6 +894,9 @@ msgstr "Ao là con quỷ to lớn hiền lành, cúi người dưới mọi mái
 msgid "Apprentice"
 msgstr "Học việc"
 
+msgid "Areas cleared: %d/%d  ·  open: %d"
+msgstr "Khu đã dọn: %d/%d · đã mở: %d"
+
 msgid "Artisan"
 msgstr "Nghệ nhân"
 
@@ -1031,6 +1055,9 @@ msgstr "Bán chạy nhất: %s (%d)"
 
 msgid "Best seller: none yet"
 msgstr "Bán chạy nhất: chưa có"
+
+msgid "Big tree"
+msgstr "Cây lớn"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "To lớn, ít nói, người khổng lồ hiền của rừng."
@@ -1242,6 +1269,9 @@ msgstr "Ô mắt rắn"
 msgid "Burns wood slowly into charcoal."
 msgstr "Đốt gỗ chậm rãi thành than."
 
+msgid "Bush"
+msgstr "Bụi cây"
+
 msgid "Bustling"
 msgstr "Nhộn nhịp"
 
@@ -1437,6 +1467,12 @@ msgstr "Câu ở vùng nước của trang trại: nhấn vào chỗ câu"
 msgid "Caught!"
 msgstr "Câu được rồi!"
 
+msgid "Caught! +%d %s"
+msgstr "Bắt được! +%d %s"
+
+msgid "Cave"
+msgstr "Hang"
+
 msgid "Challenges"
 msgstr "Thử thách"
 
@@ -1578,11 +1614,17 @@ msgstr "Mạch đất sét"
 msgid "Clear"
 msgstr "Trời quang"
 
+msgid "Clear an area beside it first."
+msgstr "Hãy dọn khu bên cạnh trước."
+
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
 msgid "Clear the old shoots"
 msgstr "Dọn măng già"
+
+msgid "Clear this area of the mountain first."
+msgstr "Hãy dọn khu núi này trước."
 
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
@@ -1733,6 +1775,9 @@ msgstr "Thu tất cả"
 
 msgid "Collect your land deed"
 msgstr "Nhận giấy tờ đất"
+
+msgid "Collect your permit"
+msgstr "Nhận giấy phép"
 
 msgid "Collected"
 msgstr "Đã nhận"
@@ -2192,6 +2237,9 @@ msgstr "Mỗi con ăn %s và cho %s sau mỗi %s."
 
 msgid "Each order delivered counts."
 msgstr "Mỗi đơn đã giao đều tính."
+
+msgid "Each permit opens a new area of the mountain, beside one you have cleared. You have %d."
+msgstr "Mỗi giấy phép mở một khu mới cạnh khu bạn đã dọn. Bạn có %d."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Mỗi lần bán ở đây mất %s giây (cấp %d). Nâng cấp quầy hoặc thuê người bán sẽ nhanh hơn; hàng dài trong thị trấn đông đúc nghĩa là nên mở thêm quầy."
@@ -4428,6 +4476,12 @@ msgstr "Đôi chân leo núi"
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
 
+msgid "Mountain permit"
+msgstr "Giấy phép núi"
+
+msgid "Mountain permits"
+msgstr "Giấy phép núi"
+
 msgid "Mountain rocks"
 msgstr "Đá núi"
 
@@ -5130,6 +5184,9 @@ msgstr "Mở cây kỹ năng"
 msgid "Open the skill tree (K)"
 msgstr "Mở cây kỹ năng (K)"
 
+msgid "Open this area"
+msgstr "Mở khu này"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Hãy mở vùng nước này trước (cửa hàng của Tama, Vùng nước)."
 
@@ -5790,6 +5847,9 @@ msgstr "Đang thuê: %s mỗi ngày, trả lúc nửa đêm."
 msgid "Replace"
 msgstr "Thay"
 
+msgid "Request a Mountain permit"
+msgstr "Xin giấy phép núi"
+
 msgid "Request a land deed"
 msgstr "Xin giấy tờ đất"
 
@@ -5915,6 +5975,9 @@ msgstr "ven sông"
 
 msgid "Roadside shrine"
 msgstr "Miếu ven đường"
+
+msgid "Rock"
+msgstr "Tảng đá"
 
 msgid "Rocks"
 msgstr "Đá"
@@ -7146,6 +7209,9 @@ msgstr "Thuyền buôn"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
 
+msgid "The next needs Town level %d."
+msgstr "Khu tiếp theo cần cấp thị trấn %d."
+
 msgid "The old bridge"
 msgstr "Cây cầu cũ"
 
@@ -7227,6 +7293,9 @@ msgstr "Thị trấn"
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia trở nên lặng lẽ. Cửa hàng đóng cửa, người dân bỏ đi."
 
+msgid "The town hall is drawing up your Mountain permit."
+msgstr "Tòa thị chính đang làm giấy phép núi cho bạn."
+
 msgid "The town hall is drawing up your land deed."
 msgstr "Tòa thị chính đang soạn giấy tờ đất của bạn."
 
@@ -7259,6 +7328,9 @@ msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền 
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
+
+msgid "The whole mountain is cleared!"
+msgstr "Cả ngọn núi đã được dọn!"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
@@ -7293,6 +7365,9 @@ msgstr "Đã sẵn sàng ở nông trại"
 msgid "Thirty decorations"
 msgstr "Ba mươi món trang trí"
 
+msgid "This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."
+msgstr "Khu này đã dọn xong: các chỗ hái lượm đã hiện ra, và có thể mở khu tiếp theo."
+
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Tấm bảng này bán thêm đất cạnh ruộng của bạn.\nMua các ô tiếp theo ở đây. Khi toàn bộ đất trong rào là của bạn, bạn có thể đặt ô mới ở bất cứ đâu trong trại."
 
@@ -7319,6 +7394,12 @@ msgstr "Món này thuộc phòng khác"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
+
+msgid "This takes a %s: Iwao's tool shop in the forest."
+msgstr "Cần %s: cửa hàng dụng cụ của Iwao trong rừng."
+
+msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
+msgstr "Cần dụng cụ (cưa, cuốc chim, liềm hoặc xẻng): cửa hàng của Iwao trong rừng."
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "Cần dụng cụ dọn dẹp, mua ở cửa hàng của Tama."
@@ -7559,6 +7640,9 @@ msgstr "Đến rừng hoặc núi (Bản đồ) và nhặt bằng dụng cụ ph
 
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
+
+msgid "Tree"
+msgstr "Cây"
 
 msgid "Tree cleared: %d銭 back"
 msgstr "Đã dọn cây: nhận lại %d銭"
@@ -7953,6 +8037,9 @@ msgstr "Dâu tây trắng"
 msgid "Whitespotted char"
 msgstr "Cá hồi suối đốm trắng"
 
+msgid "Wild bees"
+msgstr "Ong rừng"
+
 msgid "Wild bees' nest"
 msgstr "Tổ ong rừng"
 
@@ -7985,6 +8072,9 @@ msgstr "Hồng rừng"
 
 msgid "Wild piglet"
 msgstr "Heo rừng con"
+
+msgid "Wild pond"
+msgstr "Ao hoang"
 
 msgid "Wild ume"
 msgstr "Mơ rừng"
@@ -8672,9 +8762,6 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
-
-msgid "✕"
-msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

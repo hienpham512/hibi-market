@@ -387,6 +387,12 @@ msgstr "30 % de plus par récolte."
 msgid "7 in 10"
 msgstr "7 sur 10"
 
+msgid "A Mountain permit, sealed by the town hall"
+msgstr "Un permis de montagne, scellé par la mairie"
+
+msgid "A Mountain permit, sealed: into the storehouse."
+msgstr "Un permis de montagne, scellé : dans l'entrepôt."
+
 msgid "A basket who gathers wood, bamboo and stone by moonlight."
 msgstr "Un panier qui ramasse bois, bambou et pierre au clair de lune."
 
@@ -398,6 +404,12 @@ msgstr "Un pont se pose sur l'eau : achetez d'abord cette eau (bureau foncier, E
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Un balai qui balaie sous les arbres fruitiers toute la nuit."
+
+msgid "A chest hidden on the mountain"
+msgstr "Un coffre caché dans la montagne"
+
+msgid "A chest was hidden under it!"
+msgstr "Un coffre était caché dessous !"
 
 msgid "A chicken"
 msgstr "Une poule"
@@ -521,6 +533,15 @@ msgstr "Un matériau : pour construire, améliorer et fabriquer."
 
 msgid "A mythic visitor"
 msgstr "Un visiteur mythique"
+
+msgid "A new area of the mountain"
+msgstr "Une nouvelle zone de la montagne"
+
+msgid "A new area of the mountain is open: clear it!"
+msgstr "Une nouvelle zone de la montagne est ouverte : dégagez-la !"
+
+msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
+msgstr "Une nouvelle zone demande un permis de montagne, établi à la mairie du marché."
 
 msgid "A new level"
 msgstr "Un nouveau niveau"
@@ -873,6 +894,9 @@ msgstr "Ao est un grand oni doux qui se baisse sous chaque toit. Il est timide �
 msgid "Apprentice"
 msgstr "Apprenti"
 
+msgid "Areas cleared: %d/%d  ·  open: %d"
+msgstr "Zones dégagées : %d/%d · ouvertes : %d"
+
 msgid "Artisan"
 msgstr "Artisan"
 
@@ -1031,6 +1055,9 @@ msgstr "Meilleure vente : %s (%d)"
 
 msgid "Best seller: none yet"
 msgstr "Meilleure vente : aucune"
+
+msgid "Big tree"
+msgstr "Grand arbre"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Grand, silencieux, doux géant du bois."
@@ -1242,6 +1269,9 @@ msgstr "Ombrelle janome"
 msgid "Burns wood slowly into charcoal."
 msgstr "Cuit lentement le bois en charbon."
 
+msgid "Bush"
+msgstr "Buisson"
+
 msgid "Bustling"
 msgstr "Animé"
 
@@ -1437,6 +1467,12 @@ msgstr "Pêché dans les eaux de la ferme : cliquez un coin de pêche"
 msgid "Caught!"
 msgstr "Attrapé !"
 
+msgid "Caught! +%d %s"
+msgstr "Attrapé ! +%d %s"
+
+msgid "Cave"
+msgstr "Grotte"
+
 msgid "Challenges"
 msgstr "Défis"
 
@@ -1578,11 +1614,17 @@ msgstr "Filon d'argile"
 msgid "Clear"
 msgstr "Dégagé"
 
+msgid "Clear an area beside it first."
+msgstr "Dégagez d'abord une zone voisine."
+
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
 
 msgid "Clear the old shoots"
 msgstr "Ôter les vieilles pousses"
+
+msgid "Clear this area of the mountain first."
+msgstr "Dégagez d'abord cette zone de la montagne."
 
 msgid "Clear weather, river views"
 msgstr "Beau temps, vue sur la rivière"
@@ -1733,6 +1775,9 @@ msgstr "Tout récolter"
 
 msgid "Collect your land deed"
 msgstr "Récupérer votre titre"
+
+msgid "Collect your permit"
+msgstr "Récupérer le permis"
 
 msgid "Collected"
 msgstr "Récupéré"
@@ -2192,6 +2237,9 @@ msgstr "Chacun mange du %s et donne du %s toutes les %s."
 
 msgid "Each order delivered counts."
 msgstr "Chaque commande livrée compte."
+
+msgid "Each permit opens a new area of the mountain, beside one you have cleared. You have %d."
+msgstr "Chaque permis ouvre une nouvelle zone de la montagne, à côté d'une zone dégagée. Vous en avez %d."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Chaque vente prend %s s ici (niveau %d). Améliorer le stand ou embaucher un vendeur l'accélère ; une longue file dans une ville animée veut dire ouvrir un autre stand."
@@ -4428,6 +4476,12 @@ msgstr "Jambes de montagnard"
 msgid "Mountain mist nights"
 msgstr "Les nuits de brume de montagne"
 
+msgid "Mountain permit"
+msgstr "Permis de montagne"
+
+msgid "Mountain permits"
+msgstr "Permis de montagne"
+
 msgid "Mountain rocks"
 msgstr "Rochers de montagne"
 
@@ -5130,6 +5184,9 @@ msgstr "Ouvrir l'arbre de compétences"
 msgid "Open the skill tree (K)"
 msgstr "Ouvrir l'arbre des compétences (K)"
 
+msgid "Open this area"
+msgstr "Ouvrir cette zone"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Ouvrez d'abord cette eau (boutique de Tama, Eaux)."
 
@@ -5790,6 +5847,9 @@ msgstr "Loué : %s par jour, payé à minuit."
 msgid "Replace"
 msgstr "Remplacer"
 
+msgid "Request a Mountain permit"
+msgstr "Demander un permis de montagne"
+
 msgid "Request a land deed"
 msgstr "Demander un titre"
 
@@ -5915,6 +5975,9 @@ msgstr "au bord de l'eau"
 
 msgid "Roadside shrine"
 msgstr "Petit sanctuaire"
+
+msgid "Rock"
+msgstr "Rocher"
 
 msgid "Rocks"
 msgstr "Rochers"
@@ -7146,6 +7209,9 @@ msgstr "Le bateau marchand"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Le navire marchand attend au port avec des commandes de caisses"
 
+msgid "The next needs Town level %d."
+msgstr "La suivante demande le niveau de ville %d."
+
 msgid "The old bridge"
 msgstr "Le vieux pont"
 
@@ -7227,6 +7293,9 @@ msgstr "La ville"
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Depuis la fin de la fête des lanternes, la ville en bas s'est tue. Les boutiques ont fermé, les gens sont partis."
 
+msgid "The town hall is drawing up your Mountain permit."
+msgstr "La mairie établit votre permis de montagne."
+
 msgid "The town hall is drawing up your land deed."
 msgstr "La mairie rédige votre titre."
 
@@ -7259,6 +7328,9 @@ msgstr "Toute la journée, de minuit à minuit : l'argent entré et sorti"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Toute la maison est ouverte : faites glisser, ou appuyez sur Q et E, pour en faire le tour.\nTouchez un anneau lumineux dans n'importe quelle pièce pour y placer un meuble. Les pièces meublées comptent pour les succès."
+
+msgid "The whole mountain is cleared!"
+msgstr "Toute la montagne est dégagée !"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Son ema souvenir : offert quand ses cœurs sont pleins"
@@ -7293,6 +7365,9 @@ msgstr "Prêt à la ferme"
 msgid "Thirty decorations"
 msgstr "Trente décorations"
 
+msgid "This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."
+msgstr "Cette zone est dégagée : ses lieux de cueillette sont là, et la zone suivante peut s'ouvrir."
+
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Ce panneau vend des terres à côté de vos champs.\nAchetez les parcelles suivantes ici. Quand toute la terre clôturée est à vous, vous pouvez placer de nouvelles parcelles n'importe où sur la ferme."
 
@@ -7319,6 +7394,12 @@ msgstr "Ce meuble va dans une autre pièce"
 
 msgid "This room opens when you make the house bigger"
 msgstr "Cette pièce s'ouvre quand vous agrandissez la maison"
+
+msgid "This takes a %s: Iwao's tool shop in the forest."
+msgstr "Il faut un(e) %s : la boutique d'outils d'Iwao dans la forêt."
+
+msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
+msgstr "Il faut son outil (scie, pioche, faucille ou pelle) : la boutique d'Iwao dans la forêt."
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "Il faut l'outil de défrichage, chez Tama."
@@ -7559,6 +7640,9 @@ msgstr "Allez en forêt ou à la montagne (Carte) et récoltez avec le bon outil
 
 msgid "Travellers' days (ferry)"
 msgstr "Les jours de voyageurs (bac)"
+
+msgid "Tree"
+msgstr "Arbre"
 
 msgid "Tree cleared: %d銭 back"
 msgstr "Arbre enlevé : %d銭 rendus"
@@ -7953,6 +8037,9 @@ msgstr "Fraises blanches"
 msgid "Whitespotted char"
 msgstr "Omble à points blancs"
 
+msgid "Wild bees"
+msgstr "Abeilles sauvages"
+
 msgid "Wild bees' nest"
 msgstr "Nid d'abeilles sauvages"
 
@@ -7985,6 +8072,9 @@ msgstr "Kaki sauvage"
 
 msgid "Wild piglet"
 msgstr "Marcassin"
+
+msgid "Wild pond"
+msgstr "Mare sauvage"
 
 msgid "Wild ume"
 msgstr "Ume sauvage"
@@ -8672,9 +8762,6 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s : %s"
-
-msgid "✕"
-msgstr "✕"
 
 msgid "ひびの市"
 msgstr "ひびの市"

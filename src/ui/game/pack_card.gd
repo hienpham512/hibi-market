@@ -16,6 +16,7 @@ var coins: int = 0
 var kokoro: int = 0
 var items: Dictionary = {}
 var decor: Array = []   # [[icon id, name]]
+var subtitle: String = ""  # (D772: what it is from; the day's orders by default)
 
 var _t: float = 0.0
 
@@ -56,7 +57,7 @@ func _ready() -> void:
 	col.add_theme_constant_override(&"separation", 8)
 	panel.add_child(col)
 	var top := HBoxContainer.new()
-	var sub: Label = UiStyle.label(tr("Orders of the day: all done!"), 10, Color(UiPanel.TEXT, 0.75))
+	var sub: Label = UiStyle.label(subtitle if not subtitle.is_empty() else tr("Orders of the day: all done!"), 10, Color(UiPanel.TEXT, 0.75))
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(sub)
 	var x: Button = UiStyle.close_button()  # (the game's round ✕)
