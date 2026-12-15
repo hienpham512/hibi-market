@@ -11094,7 +11094,7 @@ func _pack_bit(icon: String, words: String) -> HBoxContainer:
 	row.add_theme_constant_override(&"separation", 6)
 	var pic := TextureRect.new()
 	pic.texture = Icons.best(icon)
-	pic.custom_minimum_size = Vector2(28, 28)
+	pic.custom_minimum_size = Vector2(40, 40)  # (D765: never a tiny picture)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	row.add_child(pic)

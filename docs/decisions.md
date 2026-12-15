@@ -8351,3 +8351,10 @@ already worked for dishes (sold first, the discount paid, the kitchen drawing mo
 ## D764 — A restaurant's dishes show their price (15 Dec 2026)
 The owner: "stores like this don't show the price". Each dish row in a restaurant's or food stall's Ingredients tab
 shows its price like a Setup row (gold with ×N on a special); on sale, both show the sale price and the full one.
+
+## D765 — Never a tiny picture of a good (15 Dec 2026)
+The owner (a reward pack: Wild hare, Emperor butterfly and Pickaxe as 26 px pictures under their ×5 badge, the Hedge
+laid out differently): "icon too small; I don't want to see this kind of UI error again". At the source, for every
+caller: a good's tile (Icons.item_tile) is never under 44 px; a good's full picture beside a sentence (Icons.amount) never
+under 32 px (line icons keep their size); the pack preview's pictures 40 px. The reward pack draws goods and decorations
+alike as 52 px tiles, the name under each.

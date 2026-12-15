@@ -204,7 +204,9 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 		pic.texture = tex
 		if line_tex != null:
 			pic.material = glow_material(&"default")
-		pic.custom_minimum_size = Vector2(size, size)
+		# (D765: a good's full picture beside a sentence is never under 32 px; a line icon keeps the size asked)
+		var side: float = size if line_tex != null else maxf(size, PICTURE_MIN)
+		pic.custom_minimum_size = Vector2(side, side)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -218,7 +220,14 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 ## Polish-02 #45: an item as a tile: its picture, the amount tucked on its corner (×3, 2/5), its name under it in the
 ## player's language, wrapping to two lines and never wider than the tile. Every item icon of the game goes through
 ## here (orders, ingredients, recipes, rewards, storehouse, stalls, notes, tasks, ships, land and pens).
-static func item_tile(id: String, text: String, size: float = 36.0, colour: Color = UiStyle.TEXT) -> HBoxContainer:
+## D765 (the owner: "icon too small; I don't want to see this kind of UI error again"): a good's tile is never drawn
+## smaller than this, whatever a caller asks (its count badge sits on the picture's corner and hid a 26 px picture).
+const TILE_MIN: float = 44.0
+const PICTURE_MIN: float = 32.0
+
+
+static func item_tile(id: String, text: String, size: float = 36.0, colour: Color = UiStyle.TEXT, name_text: String = "") -> HBoxContainer:
+	size = maxf(size, TILE_MIN)
 	var row := HBoxContainer.new()
 	row.name = "ItemTile"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -258,7 +267,7 @@ static func item_tile(id: String, text: String, size: float = 36.0, colour: Colo
 		badge.offset_top = 0
 		badge.offset_right = size * 0.22
 		badge.offset_bottom = 2
-	var label: Label = UiStyle.label(name_of(id), NAME_SIZE, UiStyle.TEXT)
+	var label: Label = UiStyle.label(name_text if not name_text.is_empty() else name_of(id), NAME_SIZE, UiStyle.TEXT)
 	label.name = "ItemName"
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

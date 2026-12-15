@@ -94,12 +94,13 @@ func _ready() -> void:
 	if kokoro > 0:
 		lines.append(["kokorozuke", Money.t("%d心付") % kokoro])
 	for id: Variant in items:
-		lines.append([String(id), "%s ×%d" % [Icons.name_of(String(id)), int(items[id])]])
-	for d: Variant in decor:
-		lines.append([String((d as Array)[0]), String((d as Array)[1])])
+		lines.append([String(id), "×%d" % int(items[id]), ""])
+	for d: Variant in decor:  # (D765: a decoration as a tile too, its name under it, like the goods)
+		lines.append([String((d as Array)[0]), "", String((d as Array)[1])])
 	var k: int = 0
 	for l: Array in lines:
-		var a: HBoxContainer = Icons.amount(String(l[0]), String(l[1]), 26.0, UiPanel.TEXT)
+		var a: HBoxContainer = Icons.item_tile(String(l[0]), String(l[1]), 52.0, UiPanel.TEXT, String(l[2])) if l.size() > 2 \
+			else Icons.amount(String(l[0]), String(l[1]), 26.0, UiPanel.TEXT)
 		a.modulate.a = 0.0
 		grid.add_child(a)
 		var t := a.create_tween()  # (each thing comes out of the pack in turn)
