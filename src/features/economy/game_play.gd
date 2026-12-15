@@ -7437,14 +7437,14 @@ func _gather(p: PlaceBase, index: int) -> void:
 		_sound(&"chime")
 	_sound(&"pop")
 	if p.place_id in [&"forest", &"mountain"]:  # (D471: what the forest and the mountain give, in a find card)
-		notify("find", "%s ×%d" % [Icons.name_of(material), int(r.data.count)], null, "", material)  # (D598)
+		notify("find", "%s ×%d" % [Icons.name_of(material), int(r.data.count)], _to_storehouse(material), "", material)  # (D598; D792: it, blinking)
 	_shake(p.piece_nodes[index])  # (the spot rustles as it gives: after the rule said yes)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
 	p.float_pop(at, material, "+%d" % int(r.data.count))
 	_fly_from(p, at, material, "storehouse", int(r.data.count))
 	var extra: String = String(r.data.get("extra", ""))
 	if not extra.is_empty():  # (D599: an iron ore or clay with the stones)
-		notify("find", "%s ×1" % Icons.name_of(extra), null, "", extra)
+		notify("find", "%s ×1" % Icons.name_of(extra), _to_storehouse(extra), "", extra)
 		p.float_pop(at + Vector3(0.5, 0.4, 0), extra, "+1")
 		_fly_from(p, at, extra, "storehouse", 1)
 
@@ -12083,6 +12083,25 @@ func _wilds_tick() -> void:
 	wv.sync()
 
 
+## D792 (the owner: "clicking this notification, nothing opens"): a good found: the storehouse, on its own kind's tab,
+## it blinking.
+func _to_storehouse(id: String) -> Callable:
+	var it: ItemData = game.items.get(StringName(id)) as ItemData
+	var tab: int = 0
+	if it != null:
+		match it.kind:
+			ItemData.Kind.CROP:
+				tab = 1
+			ItemData.Kind.FRUIT:
+				tab = 2
+			ItemData.Kind.FISH:
+				tab = 3
+			ItemData.Kind.MATERIAL:
+				tab = 6
+	var name_text: String = Icons.name_of(id)
+	return func() -> void: open_storehouse(tab, name_text)
+
+
 # --- D772: clearing the mountain (MountainClear, MountainView) -------------------------------------------------------
 
 ## A Gathering helper's turn on the mountain: some swings on the first object still standing in an open area whose tool
@@ -12228,13 +12247,15 @@ func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
 	if not words.is_empty():
 		hud.toast(", ".join(words))
 	if bool(data.get("chest", false)):
-		notify("ship", tr("A chest was hidden under it!"), null)
+		notify("ship", tr("A chest was hidden under it!"), func() -> void: places.switch_to(&"mountain"))  # (D792)
 	if bool(data.get("whole", false)):
 		_sound(&"fanfare")
 		notify("ship", tr("The whole mountain is cleared!"), null)
 	elif bool(data.get("area_done", false)):
 		_sound(&"fanfare")
-		notify("ship", tr("This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."), null)
+		notify("ship", tr("This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."), func() -> void:
+			places.switch_to(&"market")
+			open_town_hall(1))  # (D792: the permits)
 
 
 ## A closed area: what opening it takes (a Mountain permit, the Town level), Open, or the town hall for a permit.
@@ -12316,7 +12337,9 @@ func _notify_tick() -> void:
 		for id: Variant in game.moved_out:
 			names.append(_who_name(String(id)))
 		game.moved_out.clear()
-		notify("resident", tr("%s moved out: their home is gone.") % ", ".join(names))
+		notify("resident", tr("%s moved out: their home is gone.") % ", ".join(names), func() -> void:
+			places.switch_to(&"market")
+			builder.open_shop_direct(MarketBuilder.section_of(BuildPieceData.Category.HOME)))  # (D792: homes to build)
 	# polish-01 items 9, 12: crops and goods ready are no notification; the Farm button counts them
 	var ready: int = 0
 	for key: Variant in game.fields:
@@ -13978,8 +14001,12 @@ func _rare_found(drop: Variant, from: String, who: String = "") -> void:
 			if Icons.get_icon(pic) != null:
 				tree_pic = pic
 				break
-		notify("rare_find", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
-			null, "", face if not face.is_empty() else tree_pic, tree_pic if not face.is_empty() else "")
+		var tree_name: String = tr(piece.display_name) if piece != null else String(d.id)
+		var to_place: Callable = func() -> void:  # (D792, the owner: "clicking this notice, nothing opens"): Build, Place, it blinking
+			places.switch_to(&"market")
+			Later.after(self, 0.3).connect(func() -> void: builder.open_catalogue(tree_name))
+		notify("rare_find", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tree_name],
+			to_place, "", face if not face.is_empty() else tree_pic, tree_pic if not face.is_empty() else "")
 
 
 # --- NPC cards, stories, homes (D255, D256) -----------------------------------------------------------------------------

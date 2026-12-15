@@ -327,7 +327,7 @@ func _build_catalogue() -> void:
 
 
 ## Polish-03 #5: Place…: the pieces the player has (and what the session's cart holds), and the Shop button.
-func open_catalogue() -> void:
+func open_catalogue(highlight: String = "") -> void:
 	hud.close_popups()
 	_more.visible = false
 	_cancel()
@@ -336,6 +336,9 @@ func open_catalogue() -> void:
 		toggle()
 	BuildShop.open_place(play, session, tr("Place"), _owned_entries, func(e: Dictionary) -> void: _select(e.piece), shop_sections(), _place_tab)
 	_place_tab = 0
+	if not highlight.is_empty() and play._window != null and is_instance_valid(play._window):  # (D792: the one asked for, blinking)
+		play._window.highlight = highlight
+		play._refresh_window()
 
 
 var _place_tab: int = 0  # (the tab Place… opens on: 0 Owned, then the shop's sections)

@@ -8540,3 +8540,9 @@ The owner: "this task should tell the player to reach level 5 to unlock farm hel
 level 5". Hiro and Ume (the first day farm helpers) unlock at Town level 5 (were 6; the others stay at 7). A chapter goal
 for farm helpers by day, by night or a fisherman shows, while they are still locked, "<Farm helpers by day> unlock at
 town level N (yours is M): level up first." above How to do it.
+
+## D792 — Notices that opened nothing now go somewhere (15 Dec 2026)
+The owner: "clicking this notification, nothing opens" (a rare sapling left by a customer). A rare sapling: the market,
+Build's Place window, the sapling blinking. Checking the others that opened nothing: a good found (Plank ×2…) → the
+storehouse on its kind's tab, it blinking; the mountain's hidden chest → the mountain; an area cleared → the town hall's
+Mountain permits; residents moving out → the market shop's Homes.
