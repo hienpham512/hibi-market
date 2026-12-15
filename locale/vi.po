@@ -1305,11 +1305,11 @@ msgstr "Mua %d món từ tàu buôn"
 msgid "Buy %d more farm plots"
 msgstr "Mua thêm %d ô đất"
 
+msgid "Buy 1 more plot of market land"
+msgstr "Mua thêm 1 mảnh đất chợ"
+
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
-
-msgid "Buy 2 more plots of market land"
-msgstr "Mua thêm 2 mảnh đất chợ"
 
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"

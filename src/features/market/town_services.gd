@@ -300,7 +300,7 @@ func register(backend: LocalBackend) -> void:
 # --- the town hall's land deeds (D712) ----------------------------------------------------------------------------
 ## The owner: "the town hall is where the player requests land deeds: it needs materials, coins, kokorozuke and a wait;
 ## so the deeds drop less elsewhere". One deed a request, one request at a time; each deed issued makes the next dearer.
-const DEED_WAIT: int = 900  # (15 minutes: most of a game day)
+const DEED_WAIT: int = 300  # (5 minutes; D805, the owner: "a third of the time": was 15)
 const DEED_ITEMS: Dictionary = {"plank": 8, "stone": 10, "iron_ore": 4, "rope": 4}
 
 

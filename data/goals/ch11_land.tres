@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch11_land"
 order = 42
-text = "Buy 2 more plots of market land"
+text = "Buy 1 more plot of market land"
 kind = &"market_land"
-target = 3
+target = 2
 coins = 400
 fox = 12
 xp = 40

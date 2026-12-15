@@ -1305,11 +1305,11 @@ msgstr "交易船から品を%d個買う"
 msgid "Buy %d more farm plots"
 msgstr "畑の区画をあと%d買う"
 
+msgid "Buy 1 more plot of market land"
+msgstr "市場の土地をもう1区画買う"
+
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
-
-msgid "Buy 2 more plots of market land"
-msgstr "市場の土地をあと2区画買う"
 
 msgid "Buy a seat"
 msgstr "席を買う"

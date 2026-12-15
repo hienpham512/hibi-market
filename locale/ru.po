@@ -1305,11 +1305,11 @@ msgstr "Купите %d товаров у торгового корабля"
 msgid "Buy %d more farm plots"
 msgstr "Купите ещё %d грядок"
 
+msgid "Buy 1 more plot of market land"
+msgstr "Купить ещё 1 участок рынка"
+
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
-
-msgid "Buy 2 more plots of market land"
-msgstr "Купить ещё 2 участка земли рынка"
 
 msgid "Buy a seat"
 msgstr "Купить место"

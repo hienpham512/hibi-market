@@ -1305,11 +1305,11 @@ msgstr "Compra %d merci dalla nave mercantile"
 msgid "Buy %d more farm plots"
 msgstr "Compra altri %d appezzamenti"
 
+msgid "Buy 1 more plot of market land"
+msgstr "Compra 1 lotto in più del mercato"
+
 msgid "Buy 2 more field plots"
 msgstr "Comprare altri 2 appezzamenti"
-
-msgid "Buy 2 more plots of market land"
-msgstr "Compra altri 2 lotti del mercato"
 
 msgid "Buy a seat"
 msgstr "Compra un posto"

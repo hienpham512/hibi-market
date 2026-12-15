@@ -8636,3 +8636,8 @@ a tool: show the buying card". The NeedCard (D788: the tool's picture, why, and 
 opens for: a buried spot without a shovel; fishing without a rod, and a rod worn out mid-fishing; a mountain object
 whose tool runs out mid-swing; clearing a tree without the cleaning tool; and every refused request naming its tool
 by its short name too ("needs_net" → the net; "needs_rod" → tool_rod). A tool with one use says "This takes a …".
+
+## D805 — Chapter 11: one more plot; deeds and permits drawn up in 5 minutes (15 Dec 2026)
+The owner: "just buying one more is enough; the time to apply for land deeds and permits: a third". ch11_land is "Buy
+1 more plot of market land" (2 plots owned; was 3). The town hall draws up a land deed (TownServices.DEED_WAIT) and a
+Mountain permit (MountainClear.PERMIT_WAIT) in 300 s (was 900).

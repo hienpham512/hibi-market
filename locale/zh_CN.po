@@ -1305,11 +1305,11 @@ msgstr "从贸易船购买%d件货物"
 msgid "Buy %d more farm plots"
 msgstr "再买%d块农田"
 
+msgid "Buy 1 more plot of market land"
+msgstr "再买1块市场土地"
+
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
-
-msgid "Buy 2 more plots of market land"
-msgstr "再买2块市场土地"
 
 msgid "Buy a seat"
 msgstr "购买座位"

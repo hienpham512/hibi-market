@@ -1305,11 +1305,11 @@ msgstr "무역선에서 물건 %d개 사기"
 msgid "Buy %d more farm plots"
 msgstr "밭을 %d칸 더 사기"
 
+msgid "Buy 1 more plot of market land"
+msgstr "시장 땅 1구획 더 사기"
+
 msgid "Buy 2 more field plots"
 msgstr "밭 2개 더 사기"
-
-msgid "Buy 2 more plots of market land"
-msgstr "시장 땅 2구획 더 사기"
 
 msgid "Buy a seat"
 msgstr "좌석 사기"

@@ -62,7 +62,7 @@ const CHEST_GOODS: Array = [["wood", 15, 30], ["stone", 15, 30], ["plank", 6, 12
 const PERMIT_COINS: int = 1500
 const PERMIT_KOKORO: int = 6
 const PERMIT_ITEMS: Dictionary = {"plank": 10, "rope": 6, "stone": 12}
-const PERMIT_WAIT: int = 900
+const PERMIT_WAIT: int = 300  # (5 minutes; D805: was 15)
 
 var game: GameState
 static var _blocked: PackedVector2Array = PackedVector2Array()
