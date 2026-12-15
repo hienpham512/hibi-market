@@ -8673,3 +8673,19 @@ renew itself; opens at level 8" — and "it is the forest, not the mountain".
 - His card: allowance, contract time left or Renew, working or resting (back in …), his times for a tree and a rock.
 - Gatherers no longer spend half their turns on the mountain (D772's part for them).
 Test: tests/unit/test_gather_helper.gd.
+
+## D809 — A wild find's ring fainter; an achievement's notification opens it (15 Dec 2026)
+The owner's screenshots: a big pale ring on the grass ("UI bug") and "Achievement: Ten residents" that "should open the
+right window and section, the item to collect blinking". A wild find's light on the ground is 0.9 m (was 1.6) at 28%
+(was 55%). An achievement's notification opens Achievements on its page with its card blinking (scrolled to);
+Achievements opened from the Menu starts on the first page with a reward to claim.
+
+## D810 — More tasks in every chapter from 4 (15 Dec 2026)
+The owner: "from chapter 4, each chapter needs more tasks: plant different kinds of trees, buy more animal pens,
+harvest… to level up faster and not get bored". 28 tasks added (3–4 a chapter, each open by that chapter's level):
+a different tree each chapter (sakura, persimmon, yuzu, mikan, chestnut, peach, bamboo ×2, banana; then 5 more trees),
+a new building (craft table, duck house, cow barn, rabbit hutch, goat shed, sheep fold; then 4 and 6 pens), harvests
+(10, 20, 40, 60), feeding (5, 10, 15), boat orders (3, 8, 10) and forest gathering (10); coins, kokorozuke and XP
+growing with the chapter. A chapter's "Reach town level" stays last; goals are kept by id, so saves are unchanged.
+Their guides (GoalGuide: a tree by name, a farm building by name, feed, gather; the forest as a place) and buttons
+(the tree's card blinking in Tama's Trees; the building's card; the farm; the forest).

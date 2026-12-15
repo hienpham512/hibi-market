@@ -275,7 +275,8 @@ func show_chapter_hint() -> void:
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
 		hud.toast(tr("Press M (or the Map button, bottom right) and travel to the farm.") if where == "farm"
-			else tr("Press M (or the Map button, bottom right) and travel to the market."))  # (D626: the Map is beside the Toolkit now)
+			else (tr("Press M (or the Map button) and travel to the forest.") if where == "forest"
+			else tr("Press M (or the Map button, bottom right) and travel to the market.")))  # (D626: the Map is beside the Toolkit now)
 		hud.point_at(places.switch_ui._map_button if places.switch_ui != null else null)
 		return
 	var target: Variant = hint_target(g)
@@ -443,6 +444,14 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "staff", "item": "2"}
 		"place_lantern":
 			return {"kind": "decor_card", "item": "Street lantern"}
+	if k.begins_with("plant_") and GoalGuide.is_tree(k.trim_prefix("plant_")):  # (D810: its sapling's card in Trees)
+		var tree: TreeData = game.tree_types.get(StringName(k.trim_prefix("plant_"))) as TreeData
+		return {"kind": "store", "item": "1:" + (tr(tree.display_name) if tree != null else "")}
+	match k:
+		"feed":
+			return {"kind": "feed", "item": ""}
+		"gather":
+			return {"kind": "gather", "item": ""}
 	if k.begins_with("plant_") and k != "plant_tree" or k.begins_with("grow_"):
 		return {"kind": "grow_item", "item": k.trim_prefix("plant_").trim_prefix("grow_")}
 	match k:
@@ -618,8 +627,8 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 		buttons.add_child(to_dusk)
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
-		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else tr("Go to the market"), 11)
-		go.icon = Icons.best(where)
+		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else (tr("Go to the forest") if where == "forest" else tr("Go to the market")), 11)
+		go.icon = Icons.best(where if where != "forest" else "sapling")
 		go.add_theme_constant_override(&"icon_max_width", 24)
 		go.pressed.connect(func() -> void:
 			w.close()
@@ -10995,13 +11004,14 @@ func _earn(a: Array) -> void:
 		return
 	_sound(&"fanfare")
 	var t := String(r.data.title)
+	var earned: Array = a
 	notify("achievement", tr("Achievement: %s") % tr(String(a[1])) + ("  ·  " + tr("New title: %s") % tr(t) if not t.is_empty() else ""),
-		open_achievements)
+		func() -> void: open_achievements(Extras.page_of(earned), tr(String(earned[1]))))  # (D809: its page, its card blinking to claim)
 	if not t.is_empty():
 		places._show_names()
 
 
-func open_achievements() -> void:
+func open_achievements(at_page: String = "", blink: String = "") -> void:
 	guide("achievements")
 	var w := CatalogWindow.new()
 	w.title = tr("Achievements") + "  %d/%d" % [game.achievements.size(), Extras.ACHIEVEMENTS.size()]
@@ -11013,6 +11023,15 @@ func open_achievements() -> void:
 		w.tabs.append([String(icons.get(page, "star")), tr(page), func(win: CatalogWindow) -> void: _achievements_tab(win, pg),
 			func() -> bool: return Extras.ACHIEVEMENTS.any(func(a: Array) -> bool:  # (D793: a reward waiting on this page)
 				return Extras.page_of(a) == pg and game.achievements.has(String(a[0])) and not game.achievements_claimed.has(String(a[0])))])
+	if not at_page.is_empty():  # (D809: opened at the earned one's page, its card blinking)
+		w.tab = maxi(0, Extras.PAGES.find(at_page))
+	elif blink.is_empty():  # (a page with a reward waiting first)
+		for k: int in Extras.PAGES.size():
+			if Extras.ACHIEVEMENTS.any(func(x: Array) -> bool:
+					return Extras.page_of(x) == Extras.PAGES[k] and game.achievements.has(String(x[0])) and not game.achievements_claimed.has(String(x[0]))):
+				w.tab = k
+				break
+	w.highlight = blink
 	open_window(w)
 
 
@@ -11485,6 +11504,8 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 	var at_farm: bool = words.contains("farm") or kind in ["plant", "till", "plant_rice", "harvest", "plant_tree", "pens", "farm_plots",
 		"waters", "fish", "rush_field", "rush_make", "build_chicken_coop"] or kind.begins_with("plant_") or kind.begins_with("grow_") \
 		or kind.begins_with("make_")
+	if kind == "gather" and icon in ["farm", "wood"]:  # (D810: the forest's own steps)
+		return travel.call(&"forest")
 	match icon:
 		"farm":
 			return travel.call(&"farm")
@@ -11533,7 +11554,7 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 					close_window()
 					open_time()
 			return travel.call(&"farm") if at_farm else Callable()
-		"seed_bag", "hoe", "sickle", "rice", "egg":
+		"seed_bag", "hoe", "sickle", "rice", "egg", "sapling":
 			if words.contains("Buy") or words.contains("store"):
 				return first.call({"kind": "store", "item": "0"})
 			return travel.call(&"farm")

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch9_spirits"
-order = 34
+order = 49
 text = "Sell 40 goods to spirits at night"
 kind = &"sell_night"
 target = 40

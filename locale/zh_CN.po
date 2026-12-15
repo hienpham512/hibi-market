@@ -492,6 +492,9 @@ msgstr "开心的客人"
 msgid "A helper on Fishing catches for you."
 msgstr "做“钓鱼”工作的帮手会替你钓。"
 
+msgid "A helper on Gathering clears the forest for you (from Town level 8)."
+msgstr "采集帮手会替你开垦森林（城镇等级8起）。"
+
 msgid "A hidden chest"
 msgstr "隐藏的宝箱"
 
@@ -894,6 +897,9 @@ msgstr "动物提前20%准备好"
 msgid "Animals are ready 5% sooner a rank."
 msgstr "每级动物提早5%就绪。"
 
+msgid "Animals give after each meal; a workshop makes what you choose."
+msgstr "动物每吃一餐就有产出；工坊制作你选的东西。"
+
 msgid "Animals give every day, and more plots mean more crops. Hands to help would not hurt either."
 msgstr "动物每天都有产出，地多了收成也多。再来几双帮手也不错。"
 
@@ -1251,8 +1257,23 @@ msgstr "在农场建一座%s（你还没有）"
 msgid "Build a bridge"
 msgstr "建一座桥"
 
+msgid "Build a cow barn"
+msgstr "建一座牛棚"
+
+msgid "Build a duck house"
+msgstr "建一座鸭舍"
+
+msgid "Build a goat shed"
+msgstr "建一座山羊棚"
+
+msgid "Build a rabbit hutch"
+msgstr "建一座兔笼"
+
 msgid "Build a restaurant"
 msgstr "建一家餐馆"
+
+msgid "Build a sheep fold"
+msgstr "建一座羊圈"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "先建一个摊位：顾客在摊位、商店和餐馆购物。"
@@ -1277,6 +1298,9 @@ msgstr "在农场建造"
 
 msgid "Build the %s"
 msgstr "建造%s"
+
+msgid "Build the craft table"
+msgstr "建造工作台"
 
 msgid "Build your first chicken coop"
 msgstr "建造你的第一座鸡舍"
@@ -1361,6 +1385,9 @@ msgstr "在市场商店购买（按钮会打开它的卡片），再用建造（
 
 msgid "Buy it outright"
 msgstr "直接买下"
+
+msgid "Buy its sapling at Tama's farm store (Shop in the Toolkit, Trees)."
+msgstr "在珠的农场商店买树苗（工具箱里的商店，“树木”）。"
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "在玉的农具店买种子（工具箱的“商店”→“种子”）。"
@@ -1713,6 +1740,9 @@ msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 
+msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
+msgstr "点击动物饿了的棚舍，选择“喂食”：会用仓库里的饲料。"
+
 msgid "Click a plot on the map to buy it"
 msgstr "点击地图上的地块购买"
 
@@ -1727,6 +1757,9 @@ msgstr "点一块翻好的地，选种子：拿在手里。"
 
 msgid "Click a tilled plot and choose those seeds: they go in your hand."
 msgstr "点一块翻好的地，选那种种子：拿在手里。"
+
+msgid "Click a tree, a rock or a plant and gather it with its tool."
+msgstr "点击一棵树、一块岩石或一株植物，用对应工具采集。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "点击动物喂食；准备好后再次点击收取。\n手拿饲料或篮子时，在动物上移动即可全部完成。"
@@ -1745,6 +1778,9 @@ msgstr "点击查看详情"
 
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
+
+msgid "Click open grass on your farm land: the sapling in hand is planted there."
+msgstr "点击农场土地上的空草地：手里的树苗就种在那里。"
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
@@ -2598,6 +2634,15 @@ msgstr "喂母鸡：每吃一顿就会下蛋。"
 msgid "Feed your animals %d times"
 msgstr "喂动物 %d 次"
 
+msgid "Feed your animals 10 times"
+msgstr "喂动物10次"
+
+msgid "Feed your animals 15 times"
+msgstr "喂动物15次"
+
+msgid "Feed your animals 5 times"
+msgstr "喂动物5次"
+
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "在畜栏喂动物（饲料来自饲料坊）。"
 
@@ -2649,8 +2694,17 @@ msgstr "卖给妖怪五十件"
 msgid "Fill %d neighbours' requests"
 msgstr "完成%d个邻居的请求"
 
+msgid "Fill 10 merchant boat orders"
+msgstr "完成10个商船订单"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "完成 2 个商船订单"
+
+msgid "Fill 3 merchant boat orders"
+msgstr "完成3个商船订单"
+
+msgid "Fill 8 merchant boat orders"
+msgstr "完成8个商船订单"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "用仓库里的东西把货架摆满。"
@@ -2994,6 +3048,9 @@ msgstr "带庭院的房子"
 msgid "Gather %d times in the forest or the mountain"
 msgstr "在森林或山里采集%d次"
 
+msgid "Gather 10 times in the forest"
+msgstr "在森林采集10次"
+
 msgid "Gather materials %d times"
 msgstr "采集材料 %d 次"
 
@@ -3324,14 +3381,26 @@ msgstr "收获%d个%s"
 msgid "Harvest %d fields"
 msgstr "收获 %d 块田"
 
+msgid "Harvest 10 times"
+msgstr "收获10次"
+
 msgid "Harvest 2 fields"
 msgstr "收获2块田"
+
+msgid "Harvest 20 times"
+msgstr "收获20次"
 
 msgid "Harvest 30 times"
 msgstr "收获30次"
 
+msgid "Harvest 40 times"
+msgstr "收获40次"
+
 msgid "Harvest 6 tea leaves"
 msgstr "收获6片茶叶"
+
+msgid "Harvest 60 times"
+msgstr "收获60次"
 
 msgid "Harvest Book"
 msgstr "收获图鉴"
@@ -3374,6 +3443,12 @@ msgstr "白天有3个农场帮手"
 
 msgid "Have 3 farm helpers by night"
 msgstr "夜晚有3个农场帮手"
+
+msgid "Have 4 animal pens"
+msgstr "拥有4个动物棚舍"
+
+msgid "Have 6 animal pens"
+msgstr "拥有6个动物棚舍"
 
 msgid "Have 8 residents"
 msgstr "拥有 8 位居民"
@@ -3761,6 +3836,9 @@ msgstr "它跑掉了……但留下了些东西。"
 
 msgid "It grows back in %s."
 msgstr "%s 后长回来。"
+
+msgid "It grows up, then bears fruit again and again: click to pick it."
+msgstr "长大后会一次次结果：点击采摘。"
 
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "天冷：顾客若坐不到有顶或暖和的地方，就会吃得快、走得早。"
@@ -4812,6 +4890,9 @@ msgstr "还没有结束的一天。"
 msgid "No decorations stored."
 msgstr "没有存放的装饰。"
 
+msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
+msgstr "没有饲料？在饲料坊做，或在珠的农场商店买。"
+
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "没有正在结的果子：先在果园种树吧。"
 
@@ -5619,11 +5700,38 @@ msgstr "木板"
 msgid "Plant %d crops"
 msgstr "种下 %d 株作物"
 
+msgid "Plant 2 bamboo groves"
+msgstr "种2片竹林"
+
 msgid "Plant 2 crops at the farm"
 msgstr "在农场种2株作物"
 
 msgid "Plant 3 trees at the farm"
 msgstr "在农场种3棵树"
+
+msgid "Plant 5 more trees"
+msgstr "再种5棵树"
+
+msgid "Plant a banana plant"
+msgstr "种一株香蕉"
+
+msgid "Plant a chestnut tree"
+msgstr "种一棵栗子树"
+
+msgid "Plant a mikan tree"
+msgstr "种一棵蜜柑树"
+
+msgid "Plant a peach tree"
+msgstr "种一棵桃树"
+
+msgid "Plant a persimmon tree"
+msgstr "种一棵柿子树"
+
+msgid "Plant a sakura tree"
+msgstr "种一棵樱花树"
+
+msgid "Plant a yuzu tree"
+msgstr "种一棵柚子树"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
@@ -5696,6 +5804,9 @@ msgstr "份数"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
+
+msgid "Press M (or the Map button) and travel to the forest."
+msgstr "按M（或地图按钮）前往森林。"
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "按M（或右下的“地图”按钮），前往农场。"
@@ -7064,6 +7175,9 @@ msgstr "点工具箱里的“订单”，打开“订单板”：商船的订单
 
 msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
 msgstr "点工具箱里的“商店”：玉的农具店卖种子包。"
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it."
+msgstr "点工具箱里的商店：在珠的农场商店打开“动物棚舍”（或“工坊”）购买。"
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one."
 msgstr "点工具箱里的“商店”：在玉的农具店打开“动物棚”，买一个。"

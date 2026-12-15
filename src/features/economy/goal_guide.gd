@@ -13,9 +13,20 @@ static func where(g: GoalData) -> String:
 			or kind.begins_with("plant_") or kind.begins_with("grow_") \
 			or kind.begins_with("make_"):
 		return "farm"
+	if kind in ["feed", "gather"] or is_farm_building(kind.trim_prefix("build_")):  # (D810)
+		return "farm" if kind != "gather" else "forest"
 	if kind in ["level", "helpers_day", "helpers_night", "fishers"]:
 		return ""
 	return "market"
+
+
+## D810: a kind naming a tree of the orchard ("plant_persimmon") or a farm building ("build_duck_house").
+static func is_tree(id: String) -> bool:
+	return not id.is_empty() and ResourceLoader.exists("res://data/orchard/%s.tres" % id)
+
+
+static func is_farm_building(id: String) -> bool:
+	return not id.is_empty() and ResourceLoader.exists("res://data/farm_buildings/%s.tres" % id)
 
 
 ## The steps, as [icon id, line] (lines already translated).
@@ -43,6 +54,24 @@ static func steps(g: GoalData) -> Array:
 		return [to_farm,
 			["build", GoalGuide._t("Start the recipe at the workshop, then click the workshop while it is making it.")],
 			["coin", GoalGuide._t("Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once.")]]
+	if kind.begins_with("plant_") and is_tree(kind.trim_prefix("plant_")):  # (D810: a tree by name: "Plant a persimmon tree")
+		return [to_farm,
+			["shop", GoalGuide._t("Buy its sapling at Tama's farm store (Shop in the Toolkit, Trees).")],
+			["sapling", GoalGuide._t("Click open grass on your farm land: the sapling in hand is planted there.")],
+			["clock", GoalGuide._t("It grows up, then bears fruit again and again: click to pick it.")]]
+	if kind.begins_with("build_") and is_farm_building(kind.trim_prefix("build_")):  # (D810: a pen or workshop by name)
+		return [to_farm,
+			["shop", GoalGuide._t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it.")],
+			["build", GoalGuide._t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
+			["egg", GoalGuide._t("Animals give after each meal; a workshop makes what you choose.")]]
+	if kind == "feed":  # (D810)
+		return [to_farm,
+			["egg", GoalGuide._t("Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse.")],
+			["build", GoalGuide._t("No feed? Make it at the feed mill, or buy it at Tama's farm store.")]]
+	if kind == "gather":  # (D810)
+		return [["farm", GoalGuide._t("Press M (or the Map button) and travel to the forest.")],
+			["wood", GoalGuide._t("Click a tree, a rock or a plant and gather it with its tool.")],
+			["person", GoalGuide._t("A helper on Gathering clears the forest for you (from Town level 8).")]]
 	if kind.begins_with("plant_") and kind not in ["plant_rice", "plant_tree"]:  # (D624: a crop by name: "Plant tea leaves")
 		return [to_farm,
 			["shop", GoalGuide._t("Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds).")],

@@ -492,6 +492,9 @@ msgstr "Довольный покупатель"
 msgid "A helper on Fishing catches for you."
 msgstr "Помощник на «Рыбалке» ловит за вас."
 
+msgid "A helper on Gathering clears the forest for you (from Town level 8)."
+msgstr "Помощник на сборе расчищает лес за вас (с 8-го уровня)."
+
 msgid "A hidden chest"
 msgstr "Спрятанный сундук"
 
@@ -894,6 +897,9 @@ msgstr "Животные готовы на 20% раньше"
 msgid "Animals are ready 5% sooner a rank."
 msgstr "Животные готовы на 5% раньше за ранг."
 
+msgid "Animals give after each meal; a workshop makes what you choose."
+msgstr "Животные дают продукты после каждой кормёжки; мастерская делает то, что вы выберете."
+
 msgid "Animals give every day, and more plots mean more crops. Hands to help would not hurt either."
 msgstr "Животные дают каждый день, а больше грядок — больше урожая. Да и помощники не помешают."
 
@@ -1251,8 +1257,23 @@ msgstr "Постройте на ферме: %s (у вас ещё нет)"
 msgid "Build a bridge"
 msgstr "Построить мост"
 
+msgid "Build a cow barn"
+msgstr "Построить коровник"
+
+msgid "Build a duck house"
+msgstr "Построить утятник"
+
+msgid "Build a goat shed"
+msgstr "Построить козлятник"
+
+msgid "Build a rabbit hutch"
+msgstr "Построить крольчатник"
+
 msgid "Build a restaurant"
 msgstr "Построить харчевню"
+
+msgid "Build a sheep fold"
+msgstr "Построить овчарню"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Сначала постройте лавку: покупатели берут товар в лавках, магазинах и ресторанах."
@@ -1277,6 +1298,9 @@ msgstr "Строить на ферме"
 
 msgid "Build the %s"
 msgstr "Построить: %s"
+
+msgid "Build the craft table"
+msgstr "Построить верстак"
 
 msgid "Build your first chicken coop"
 msgstr "Постройте свой первый курятник"
@@ -1361,6 +1385,9 @@ msgstr "Купите его в лавке рынка (кнопка открое�
 
 msgid "Buy it outright"
 msgstr "Выкупить"
+
+msgid "Buy its sapling at Tama's farm store (Shop in the Toolkit, Trees)."
+msgstr "Купите саженец в лавке Тамы (Магазин в наборе инструментов, Деревья)."
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Купите семена в лавке Тамы («Магазин» в наборе инструментов, «Семена»)."
@@ -1713,6 +1740,9 @@ msgstr "Щёлкните место для рыбалки на открытой 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
 
+msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
+msgstr "Нажмите на загон с голодными животными и выберите «Покормить»: корм берётся со склада."
+
 msgid "Click a plot on the map to buy it"
 msgstr "Нажмите на участок на карте, чтобы купить"
 
@@ -1727,6 +1757,9 @@ msgstr "Щёлкните вскопанную грядку и выберите �
 
 msgid "Click a tilled plot and choose those seeds: they go in your hand."
 msgstr "Щёлкните вскопанную грядку и выберите эти семена: они в руке."
+
+msgid "Click a tree, a rock or a plant and gather it with its tool."
+msgstr "Нажмите на дерево, камень или растение и соберите нужным инструментом."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Нажмите на животное, чтобы покормить его; когда оно готово, нажмите снова, чтобы собрать.\nС кормом или корзиной в руке проведите над животными, чтобы обойти всех."
@@ -1745,6 +1778,9 @@ msgstr "Нажмите для подробностей"
 
 msgid "Click one to take it in hand."
 msgstr "Нажмите, чтобы взять в руку."
+
+msgid "Click open grass on your farm land: the sapling in hand is planted there."
+msgstr "Нажмите на свободную траву на ферме: саженец из руки посадится там."
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Щёлкните предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет, «Отменить» всё возвращает"
@@ -2598,6 +2634,15 @@ msgstr "Кормите кур: после каждой кормёжки буду
 msgid "Feed your animals %d times"
 msgstr "Покормить животных %d раз"
 
+msgid "Feed your animals 10 times"
+msgstr "Покормить животных 10 раз"
+
+msgid "Feed your animals 15 times"
+msgstr "Покормить животных 15 раз"
+
+msgid "Feed your animals 5 times"
+msgstr "Покормить животных 5 раз"
+
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "Кормите животных в загонах (корм с мельницы)."
 
@@ -2649,8 +2694,17 @@ msgstr "Пятьдесят продаж духам"
 msgid "Fill %d neighbours' requests"
 msgstr "Выполните %d просьб соседей"
 
+msgid "Fill 10 merchant boat orders"
+msgstr "Выполнить 10 заказов торгового судна"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Выполните 2 заказа торговой лодки"
+
+msgid "Fill 3 merchant boat orders"
+msgstr "Выполнить 3 заказа торгового судна"
+
+msgid "Fill 8 merchant boat orders"
+msgstr "Выполнить 8 заказов торгового судна"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Заполнить каждое место на полке тем, что есть на складе."
@@ -2994,6 +3048,9 @@ msgstr "Дом с садом"
 msgid "Gather %d times in the forest or the mountain"
 msgstr "Соберите %d раз в лесу или в горах"
 
+msgid "Gather 10 times in the forest"
+msgstr "Собрать 10 раз в лесу"
+
 msgid "Gather materials %d times"
 msgstr "Собрать материалы %d раз"
 
@@ -3324,14 +3381,26 @@ msgstr "Соберите %d: %s"
 msgid "Harvest %d fields"
 msgstr "Собрать урожай с грядок: %d"
 
+msgid "Harvest 10 times"
+msgstr "Собрать урожай 10 раз"
+
 msgid "Harvest 2 fields"
 msgstr "Собрать урожай с 2 грядок"
+
+msgid "Harvest 20 times"
+msgstr "Собрать урожай 20 раз"
 
 msgid "Harvest 30 times"
 msgstr "Собрать урожай 30 раз"
 
+msgid "Harvest 40 times"
+msgstr "Собрать урожай 40 раз"
+
 msgid "Harvest 6 tea leaves"
 msgstr "Собрать 6 чайных листьев"
+
+msgid "Harvest 60 times"
+msgstr "Собрать урожай 60 раз"
 
 msgid "Harvest Book"
 msgstr "Книга урожая"
@@ -3374,6 +3443,12 @@ msgstr "Иметь 3 дневных помощника"
 
 msgid "Have 3 farm helpers by night"
 msgstr "Иметь 3 ночных помощника"
+
+msgid "Have 4 animal pens"
+msgstr "Иметь 4 загона"
+
+msgid "Have 6 animal pens"
+msgstr "Иметь 6 загонов"
 
 msgid "Have 8 residents"
 msgstr "8 жителей"
@@ -3761,6 +3836,9 @@ msgstr "Убежал… но кое-что оставил."
 
 msgid "It grows back in %s."
 msgstr "Отрастёт через %s."
+
+msgid "It grows up, then bears fruit again and again: click to pick it."
+msgstr "Оно вырастет и будет плодоносить снова и снова: нажмите, чтобы собрать."
 
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "Холодно: покупатели едят быстро и уходят раньше, если не сидят в тепле или под крышей."
@@ -4812,6 +4890,9 @@ msgstr "Ещё ни один день не закончился."
 msgid "No decorations stored."
 msgstr "Нет убранных украшений."
 
+msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
+msgstr "Нет корма? Сделайте его на кормовой мельнице или купите у Тамы."
+
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Плодов пока нет: сначала посадите деревья в саду."
 
@@ -5619,11 +5700,38 @@ msgstr "Доска"
 msgid "Plant %d crops"
 msgstr "Посадить культур: %d"
 
+msgid "Plant 2 bamboo groves"
+msgstr "Посадить 2 бамбуковые рощи"
+
 msgid "Plant 2 crops at the farm"
 msgstr "Посадить 2 культуры на ферме"
 
 msgid "Plant 3 trees at the farm"
 msgstr "Посадить 3 дерева на ферме"
+
+msgid "Plant 5 more trees"
+msgstr "Посадить ещё 5 деревьев"
+
+msgid "Plant a banana plant"
+msgstr "Посадить банан"
+
+msgid "Plant a chestnut tree"
+msgstr "Посадить каштан"
+
+msgid "Plant a mikan tree"
+msgstr "Посадить мандарин"
+
+msgid "Plant a peach tree"
+msgstr "Посадить персик"
+
+msgid "Plant a persimmon tree"
+msgstr "Посадить хурму"
+
+msgid "Plant a sakura tree"
+msgstr "Посадить сакуру"
+
+msgid "Plant a yuzu tree"
+msgstr "Посадить юдзу"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Сажайте на любую свободную траву: первые плоды через %s, затем по %d плодов каждые %s."
@@ -5696,6 +5804,9 @@ msgstr "Порции"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
+
+msgid "Press M (or the Map button) and travel to the forest."
+msgstr "Нажмите M (или кнопку карты) и отправляйтесь в лес."
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на ферму."
@@ -7064,6 +7175,9 @@ msgstr "Нажмите «Заказы» в наборе инструментов
 
 msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
 msgstr "Нажмите «Магазин» в наборе инструментов: лавка Тамы продаёт пакетики семян."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it."
+msgstr "Нажмите «Магазин» в наборе инструментов: у Тамы откройте «Загоны» (или «Мастерские») и купите."
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one."
 msgstr "Нажмите «Магазин» в наборе инструментов: в лавке Тамы откройте «Загоны» и купите один."

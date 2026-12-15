@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch9_goats"
+order = 51
+text = "Build a goat shed"
+kind = &"build_goat_shed"
+target = 1
+coins = 250
+fox = 8
+xp = 35
+chapter = 9
+state = false

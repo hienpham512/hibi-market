@@ -492,6 +492,9 @@ msgstr "Ein glücklicher Kunde"
 msgid "A helper on Fishing catches for you."
 msgstr "Ein Helfer beim Angeln fängt für dich."
 
+msgid "A helper on Gathering clears the forest for you (from Town level 8)."
+msgstr "Eine Sammel-Hilfe rodet den Wald für dich (ab Stufe 8)."
+
 msgid "A hidden chest"
 msgstr "Eine versteckte Truhe"
 
@@ -894,6 +897,9 @@ msgstr "Tiere sind 20 % früher bereit"
 msgid "Animals are ready 5% sooner a rank."
 msgstr "Tiere sind je Rang 5 % früher bereit."
 
+msgid "Animals give after each meal; a workshop makes what you choose."
+msgstr "Tiere geben nach jeder Mahlzeit; eine Werkstatt macht, was du wählst."
+
 msgid "Animals give every day, and more plots mean more crops. Hands to help would not hurt either."
 msgstr "Tiere geben jeden Tag, und mehr Beete heißen mehr Ernte. Helfende Hände schaden auch nicht."
 
@@ -1251,8 +1257,23 @@ msgstr "Baue einen %s auf dem Hof (du hast noch keinen)"
 msgid "Build a bridge"
 msgstr "Eine Brücke bauen"
 
+msgid "Build a cow barn"
+msgstr "Einen Kuhstall bauen"
+
+msgid "Build a duck house"
+msgstr "Ein Entenhaus bauen"
+
+msgid "Build a goat shed"
+msgstr "Einen Ziegenstall bauen"
+
+msgid "Build a rabbit hutch"
+msgstr "Einen Hasenstall bauen"
+
 msgid "Build a restaurant"
 msgstr "Ein Restaurant bauen"
+
+msgid "Build a sheep fold"
+msgstr "Einen Schafpferch bauen"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Baue zuerst einen Stand: Kunden kaufen an Ständen, Läden und Restaurants."
@@ -1277,6 +1298,9 @@ msgstr "Auf dem Hof bauen"
 
 msgid "Build the %s"
 msgstr "%s bauen"
+
+msgid "Build the craft table"
+msgstr "Die Werkbank bauen"
 
 msgid "Build your first chicken coop"
 msgstr "Baue deinen ersten Hühnerstall"
@@ -1361,6 +1385,9 @@ msgstr "Kauf es im Marktladen (der Knopf öffnet seine Karte) und stell es mit B
 
 msgid "Buy it outright"
 msgstr "Ganz kaufen"
+
+msgid "Buy its sapling at Tama's farm store (Shop in the Toolkit, Trees)."
+msgstr "Kauf den Setzling in Tamas Hofladen (Laden in der Werkzeugkiste, Bäume)."
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Kaufe das Saatgut in Tamas Hofladen (Laden in der Werkzeugkiste, Saatgut)."
@@ -1713,6 +1740,9 @@ msgstr "Klicke eine Angelstelle an einem geöffneten Gewässer an und angle, ode
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Klick auf eine Ware, um eine zum Grundpreis zu verkaufen. Bestellungen zahlen mehr."
 
+msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
+msgstr "Klicke auf einen Stall mit hungrigen Tieren und wähle Füttern: das Futter kommt aus dem Lager."
+
 msgid "Click a plot on the map to buy it"
 msgstr "Klick auf ein Grundstück, um es zu kaufen"
 
@@ -1727,6 +1757,9 @@ msgstr "Klicke ein umgegrabenes Beet an und wähle Saatgut: es kommt in die Hand
 
 msgid "Click a tilled plot and choose those seeds: they go in your hand."
 msgstr "Klicke ein umgegrabenes Beet an und wähle dieses Saatgut: es kommt in die Hand."
+
+msgid "Click a tree, a rock or a plant and gather it with its tool."
+msgstr "Klicke auf einen Baum, einen Felsen oder eine Pflanze und sammle mit dem passenden Werkzeug."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Klicke ein Tier an, um es zu füttern; wenn es bereit ist, klicke erneut zum Einsammeln.\nMit Futter oder dem Korb in der Hand fährst du über die Tiere, um alle zu erledigen."
@@ -1745,6 +1778,9 @@ msgstr "Klicke für Details"
 
 msgid "Click one to take it in hand."
 msgstr "Klicken, um es in die Hand zu nehmen."
+
+msgid "Click open grass on your farm land: the sapling in hand is planted there."
+msgstr "Klicke auf freies Gras deines Hofs: der Setzling in der Hand wird dort gepflanzt."
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Klicke etwas an, um es zu bewegen, oder Platzieren … · Fertig behält alles, Verwerfen macht es rückgängig"
@@ -2598,6 +2634,15 @@ msgstr "Füttere die Hühner: nach jeder Mahlzeit gibt es Eier."
 msgid "Feed your animals %d times"
 msgstr "Deine Tiere %d-mal füttern"
 
+msgid "Feed your animals 10 times"
+msgstr "Deine Tiere 10-mal füttern"
+
+msgid "Feed your animals 15 times"
+msgstr "Deine Tiere 15-mal füttern"
+
+msgid "Feed your animals 5 times"
+msgstr "Deine Tiere 5-mal füttern"
+
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "Füttere deine Tiere in ihren Gehegen (Futter aus der Futtermühle)."
 
@@ -2649,8 +2694,17 @@ msgstr "Fünfzig an Geister verkauft"
 msgid "Fill %d neighbours' requests"
 msgstr "Erfülle %d Bitten der Nachbarn"
 
+msgid "Fill 10 merchant boat orders"
+msgstr "10 Aufträge des Handelsschiffs erfüllen"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Erfülle 2 Händlerboot-Aufträge"
+
+msgid "Fill 3 merchant boat orders"
+msgstr "3 Aufträge des Handelsschiffs erfüllen"
+
+msgid "Fill 8 merchant boat orders"
+msgstr "8 Aufträge des Handelsschiffs erfüllen"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Füllt jeden Platz im Regal mit dem, was im Lager ist."
@@ -2994,6 +3048,9 @@ msgstr "Gartenhaus"
 msgid "Gather %d times in the forest or the mountain"
 msgstr "Sammle %d-mal im Wald oder am Berg"
 
+msgid "Gather 10 times in the forest"
+msgstr "10-mal im Wald sammeln"
+
 msgid "Gather materials %d times"
 msgstr "%d-mal Material sammeln"
 
@@ -3324,14 +3381,26 @@ msgstr "Ernte %d %s"
 msgid "Harvest %d fields"
 msgstr "%d Felder ernten"
 
+msgid "Harvest 10 times"
+msgstr "10-mal ernten"
+
 msgid "Harvest 2 fields"
 msgstr "2 Felder ernten"
+
+msgid "Harvest 20 times"
+msgstr "20-mal ernten"
 
 msgid "Harvest 30 times"
 msgstr "30-mal ernten"
 
+msgid "Harvest 40 times"
+msgstr "40-mal ernten"
+
 msgid "Harvest 6 tea leaves"
 msgstr "6 Teeblätter ernten"
+
+msgid "Harvest 60 times"
+msgstr "60-mal ernten"
 
 msgid "Harvest Book"
 msgstr "Erntebuch"
@@ -3374,6 +3443,12 @@ msgstr "3 Hofhelfer am Tag haben"
 
 msgid "Have 3 farm helpers by night"
 msgstr "3 Hofhelfer in der Nacht haben"
+
+msgid "Have 4 animal pens"
+msgstr "4 Tierställe haben"
+
+msgid "Have 6 animal pens"
+msgstr "6 Tierställe haben"
 
 msgid "Have 8 residents"
 msgstr "Habe 8 Bewohner"
@@ -3761,6 +3836,9 @@ msgstr "Es ist entwischt … hat aber etwas dagelassen."
 
 msgid "It grows back in %s."
 msgstr "Wächst in %s nach."
+
+msgid "It grows up, then bears fruit again and again: click to pick it."
+msgstr "Er wächst heran und trägt immer wieder Früchte: klicke zum Pflücken."
 
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "Es ist kalt: Kunden essen schnell und gehen früher, außer sie sitzen überdacht oder warm."
@@ -4812,6 +4890,9 @@ msgstr "Noch kein Tag ist vorbei."
 msgid "No decorations stored."
 msgstr "Keine Dekorationen gelagert."
 
+msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
+msgstr "Kein Futter? Mach es in der Futtermühle oder kauf es in Tamas Hofladen."
+
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Kein Obst unterwegs: pflanze zuerst Bäume im Obstgarten."
 
@@ -5619,11 +5700,38 @@ msgstr "Brett"
 msgid "Plant %d crops"
 msgstr "%d Pflanzen säen"
 
+msgid "Plant 2 bamboo groves"
+msgstr "2 Bambushaine pflanzen"
+
 msgid "Plant 2 crops at the farm"
 msgstr "2 Pflanzen auf dem Hof setzen"
 
 msgid "Plant 3 trees at the farm"
 msgstr "3 Bäume auf dem Hof pflanzen"
+
+msgid "Plant 5 more trees"
+msgstr "5 weitere Bäume pflanzen"
+
+msgid "Plant a banana plant"
+msgstr "Eine Bananenstaude pflanzen"
+
+msgid "Plant a chestnut tree"
+msgstr "Einen Kastanienbaum pflanzen"
+
+msgid "Plant a mikan tree"
+msgstr "Einen Mikanbaum pflanzen"
+
+msgid "Plant a peach tree"
+msgstr "Einen Pfirsichbaum pflanzen"
+
+msgid "Plant a persimmon tree"
+msgstr "Einen Kakibaum pflanzen"
+
+msgid "Plant a sakura tree"
+msgstr "Einen Kirschbaum pflanzen"
+
+msgid "Plant a yuzu tree"
+msgstr "Einen Yuzubaum pflanzen"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Auf jeder freien Wiese pflanzbar: erste Früchte in %s, dann wieder %d Früchte alle %s."
@@ -5696,6 +5804,9 @@ msgstr "Portionen"
 
 msgid "Pottery stall"
 msgstr "Töpferstand"
+
+msgid "Press M (or the Map button) and travel to the forest."
+msgstr "Drück M (oder die Karte) und reise in den Wald."
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Drücke M (oder die Karte unten rechts) und reise zum Hof."
@@ -7064,6 +7175,9 @@ msgstr "Tippe auf Aufträge in der Werkzeugkiste und öffne das Auftragsbrett: d
 
 msgid "Tap Shop in the Toolkit: Tama's farm store sells seed packets."
 msgstr "Tippe auf Laden in der Werkzeugkiste: Tamas Hofladen verkauft Samentüten."
+
+msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it."
+msgstr "Tippe in der Werkzeugkiste auf Laden: in Tamas Hofladen Tierställe (oder Werkstätten) öffnen und kaufen."
 
 msgid "Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one."
 msgstr "Tippe auf Laden in der Werkzeugkiste: öffne in Tamas Hofladen Tiergehege und kaufe eins."

@@ -145,11 +145,11 @@ func _forage(item: String, rare: bool) -> Node3D:
 func _ring(colour: Color) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var q := PlaneMesh.new()
-	q.size = Vector2(1.6, 1.6)
+	q.size = Vector2(0.9, 0.9)  # (D809, the owner's screenshot: a big pale ring on the grass read as a bug: smaller, fainter)
 	mi.mesh = q
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = SpiritEffects.soft_disc()
-	m.albedo_color = Color(colour, 0.55)
+	m.albedo_color = Color(colour, 0.28)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
