@@ -617,12 +617,16 @@ static func rush_button(price: int, fox: bool = false) -> Button:
 ## D789 (the owner: "change every tooltip in the game: like a Japanese note, the words wrapping, never too long"): a
 ## tooltip is a slip of washi paper: cream, a vermilion strip down its left edge like a seal
 ## ribbon, a soft shadow, the words in dark ink. (Their wrapping: GamePlay._wrap_tooltip.)
-static func _note_tooltips(theme: Theme) -> void:
+## D824 (the owner: "all tooltips the same one, the Japanese style: check everything"): the paper note every tooltip
+## wears (the engine's tooltips, the world's hover label, the skill tree's card): its box and its inks.
+const NOTE_INK: Color = Color(0.18, 0.12, 0.08)
+const NOTE_RED: Color = Color(0.62, 0.16, 0.1)
+const NOTE_GREEN: Color = Color(0.2, 0.42, 0.18)
+
+
+static func note_box() -> StyleBoxFlat:
 	var note := StyleBoxFlat.new()
 	note.bg_color = Color(0.965, 0.93, 0.85, 0.98)
-	note.border_color = Color(0.42, 0.3, 0.2, 0.85)
-	note.set_border_width_all(1)
-	note.border_width_left = 5
 	note.set_corner_radius_all(4)
 	note.shadow_color = Color(0, 0, 0, 0.35)
 	note.shadow_size = 6
@@ -631,13 +635,27 @@ static func _note_tooltips(theme: Theme) -> void:
 	note.content_margin_right = 12
 	note.content_margin_top = 7
 	note.content_margin_bottom = 8
-	# (one border colour a box: the vermilion ribbon down the left; the paper's edge is its shadow)
-	note.border_color = Color(0.78, 0.2, 0.15, 0.95)
-	note.border_width_top = 0
-	note.border_width_right = 0
-	note.border_width_bottom = 0
+	note.border_color = Color(0.78, 0.2, 0.15, 0.95)  # (the vermilion ribbon down the left)
+	note.border_width_left = 5
+	return note
+
+
+## D824: a label in the note's ink (no outline), the body font.
+static func note_label(text: String, size: int, colour: Color = NOTE_INK) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override(&"font", BODY_FONT)
+	l.add_theme_font_size_override(&"font_size", text_size(size))
+	l.add_theme_color_override(&"font_color", colour)
+	l.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0))
+	l.add_theme_constant_override(&"outline_size", 0)
+	return l
+
+
+static func _note_tooltips(theme: Theme) -> void:
+	var note: StyleBoxFlat = note_box()  # (D824: the one note every tooltip wears)
 	theme.set_stylebox(&"panel", &"TooltipPanel", note)
-	theme.set_color(&"font_color", &"TooltipLabel", Color(0.18, 0.12, 0.08))
+	theme.set_color(&"font_color", &"TooltipLabel", NOTE_INK)
 	theme.set_color(&"font_outline_color", &"TooltipLabel", Color(0, 0, 0, 0))
 	theme.set_constant(&"outline_size", &"TooltipLabel", 0)
 	theme.set_font(&"font", &"TooltipLabel", BODY_FONT)

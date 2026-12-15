@@ -79,7 +79,8 @@ func _ready() -> void:
 		b.mouse_exited.connect(_hide_card)
 		_canvas.add_child(b)
 		_buttons[id] = b
-	_card = UiPanel.make(&"small", Vector4(12, 8, 12, 10))
+	_card = PanelContainer.new()  # (D824: the same paper note as every tooltip)
+	_card.add_theme_stylebox_override(&"panel", UiStyle.note_box())
 	_card.visible = false
 	_card.set_meta(&"no_signature", true)  # (the window keeps this tree while only the card changes: D408)
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -345,7 +346,7 @@ func _show_card(s: SkillData) -> void:
 	for ch: Node in _card_col.get_children():
 		ch.queue_free()
 	for line: Array in tip_lines(s):
-		var l: Label = UiStyle.label(String(line[0]), int(line[1]), line[2] as Color)
+		var l: Label = UiStyle.note_label(String(line[0]), int(line[1]), line[2] as Color)
 		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size = Vector2(260, 0)
@@ -364,8 +365,8 @@ func _hide_card() -> void:
 
 ## The card's lines: name, effect, rank, what it needs, what it leads to.
 func tip_lines(s: SkillData) -> Array:
-	var out: Array = [[tr(s.display_name), 13, GOLD], [tr(s.description), 10, UiPanel.TEXT],
-		[tr("Rank %d / %d") % [int(ranks.get(String(s.id), 0)), s.max_rank], 10, Color("a6e3a0")]]
+	var out: Array = [[tr(s.display_name), 13, UiStyle.NOTE_RED], [tr(s.description), 10, UiStyle.NOTE_INK],
+		[tr("Rank %d / %d") % [int(ranks.get(String(s.id), 0)), s.max_rank], 10, UiStyle.NOTE_GREEN]]  # (D824: the note's inks)
 	var needs: PackedStringArray = []
 	if not s.requires_any.is_empty():
 		var any: PackedStringArray = []
@@ -374,12 +375,12 @@ func tip_lines(s: SkillData) -> Array:
 		needs.append(" / ".join(any))
 	if s.branch_points > 0:
 		needs.append(tr("%d points in this branch") % s.branch_points)
-	out.append([tr("Needs: %s") % (", ".join(needs) if not needs.is_empty() else tr("nothing")), 9, Color(UiPanel.TEXT, 0.75)])
+	out.append([tr("Needs: %s") % (", ".join(needs) if not needs.is_empty() else tr("nothing")), 9, Color(UiStyle.NOTE_INK, 0.75)])
 	var leads: PackedStringArray = []
 	for o: SkillData in skills:
 		if o.requires_any.has(s.id):
 			leads.append(String(names.call(String(o.id))) if names.is_valid() else String(o.id))
-	out.append([tr("Leads to: %s") % (", ".join(leads) if not leads.is_empty() else tr("the end of the branch")), 9, Color(UiPanel.TEXT, 0.75)])
+	out.append([tr("Leads to: %s") % (", ".join(leads) if not leads.is_empty() else tr("the end of the branch")), 9, Color(UiStyle.NOTE_INK, 0.75)])
 	return out
 
 

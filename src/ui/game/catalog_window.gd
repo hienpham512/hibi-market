@@ -387,7 +387,11 @@ static func _patch(old: Node, fresh: Node) -> void:
 	if old is Control:
 		var oc := old as Control
 		var fc := fresh as Control
-		oc.tooltip_text = fc.tooltip_text
+		# (D824, the owner: "hovering in a window, the tooltip doesn't show": the plain words came back here each refresh
+		# and were wrapped again (D789) the next frame; a tooltip's text changing under the mouse starts it over, so it
+		# never showed: only words that really changed are put back)
+		if oc.tooltip_text != fc.tooltip_text and String(oc.get_meta(&"tip_done", "")) != GamePlay.wrap_words(fc.tooltip_text):
+			oc.tooltip_text = fc.tooltip_text
 		oc.custom_minimum_size = fc.custom_minimum_size
 		for c: StringName in [&"font_color", &"font_hover_color", &"font_disabled_color"]:
 			if fc.has_theme_color_override(c):

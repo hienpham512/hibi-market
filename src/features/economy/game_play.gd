@@ -7121,12 +7121,14 @@ func _show_held() -> void:
 		badge_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		badge_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_held_badge.add_child(badge_pic)
-		var words: Label = UiStyle.label(tr("Right-click to put it away"), 8, UiPanel.TEXT)
-		words.position = Vector2(50, 14)
-		words.add_theme_constant_override(&"outline_size", 4)
-		words.add_theme_color_override(&"font_outline_color", Color(0.04, 0.04, 0.1, 0.85))
+		var note := PanelContainer.new()  # (D824: the words beside the hand on the same paper note as every tooltip)
+		note.add_theme_stylebox_override(&"panel", UiStyle.note_box())
+		note.position = Vector2(50, 8)
+		note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var words: Label = UiStyle.note_label(tr("Right-click to put it away"), 9)
 		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_held_badge.add_child(words)
+		note.add_child(words)
+		_held_badge.add_child(note)
 	var pic: TextureRect = _held_badge.get_node("Pic") as TextureRect
 	pic.texture = Icons.best(_held_icon())
 	_held_badge.visible = not held.is_empty()

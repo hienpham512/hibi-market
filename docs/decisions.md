@@ -8806,3 +8806,12 @@ back, its ruin and restored models) are restored one after another: island_resto
 great lamp, level 20) is the finale. Saved in GameState.island. Levels: landing 10, salt house 11, drying racks 12,
 islet shrine 13, pearl beds 14, kitchen 15, keeper's house 16, the lighthouse's stair 17, lamp room 18, great lamp 20.
 Costs use the game's own materials (island goods join later with their items). Test: test_island_rules.
+
+## D824 — Tooltips show in windows again; every tooltip the same paper note (16 Dec 2026)
+The owner: "hovering something in a window, the tooltip doesn't work", "all tooltips the same, the Japanese style:
+check everything", "the same for the skill tree". The cause: a window's refresh put each card's plain tooltip words
+back every second (CatalogWindow._patch) and D789's wrapping rewrote them the next frame; a tooltip whose text keeps
+changing under the mouse starts over and never shows. Now only words that really changed are put back.
+One style for every tooltip (UiStyle.note_box / note_label: cream paper, a vermilion ribbon down the left, ink text):
+the engine's tooltips (the theme, from the same box), the world's hover label (it was a dark pill), the skill tree's
+hover card (its name in vermilion, its rank in green, the rest in ink), and "Right-click to put it away" beside the hand.

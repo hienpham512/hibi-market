@@ -996,16 +996,18 @@ func close_popups(keep: Object = null) -> void:
 
 ## D247: a small tooltip by the mouse naming what it is over in the world ("" hides it). Words live here, never
 ## floating over objects.
-var _tip: UiPanel
+var _tip: PanelContainer
 var _tip_text: Label
 
 
 func world_tip(text: String) -> void:
-	if _tip == null:
-		_tip = UiPanel.make(&"tag", Vector4(10, 4, 10, 5))
+	if _tip == null:  # (D824: the same paper note as every tooltip)
+		_tip = PanelContainer.new()
+		_tip.add_theme_stylebox_override(&"panel", UiStyle.note_box())
 		_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tip.z_index = 50
 		add_child(_tip)
-		_tip_text = UiStyle.label("", 10, UiPanel.TEXT)
+		_tip_text = UiStyle.note_label("", 10)
 		_tip_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		_tip.add_child(_tip_text)
 	_tip.visible = not text.is_empty() and not hidden_ui
