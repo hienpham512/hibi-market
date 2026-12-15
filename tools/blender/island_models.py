@@ -404,7 +404,21 @@ def ship_ticket_office():
     return finish("ship_ticket_office")
 
 
-MODELS = {f.__name__: f for f in (tide_pool_a, seaweed_rocks_a, island_landing_ruin, island_landing, island_salt_house_ruin,
+def fishing_rock_a():
+    """A flat shore rock to fish from: a wide weathered stone at the water's edge, a rod resting in a crack, a wooden
+    bucket and a coil of line, a small float."""
+    k.reset()
+    rnd = random.Random(1001)
+    mats = rp.shades("StoneRock", (0.48, 0.47, 0.44), rnd, 4, 0.05)
+    rp.rock("StoneRock", (1.6, 1.2, 0.45), (0, 0, 0), rnd.choice(mats), rnd)
+    rp.rock("StoneRock", (0.6, 0.5, 0.3), (0.85, 0.4, 0), rnd.choice(mats), rnd)
+    st.tube("Rod", [(-0.3, 0.2, 0.4), (0.2, -0.6, 1.2), (0.5, -1.3, 1.6)], [0.018, 0.012, 0.006], k.mat("Bamboo", (0.62, 0.6, 0.36)), ring=4, per=1)
+    k.cyl("Bucket", 0.14, 0.2, (-0.45, -0.2, 0.42), k.mat("Wood__grain", WOOD), verts=14)
+    k.cyl("Float", 0.04, 0.08, (0.5, -1.4, 0.05), k.mat("Vermilion", VERMILION), verts=10)
+    return finish("fishing_rock_a")
+
+
+MODELS = {f.__name__: f for f in (fishing_rock_a, tide_pool_a, seaweed_rocks_a, island_landing_ruin, island_landing, island_salt_house_ruin,
                                    island_salt_house, island_drying_racks_ruin, island_drying_racks, island_pearl_raft,
                                    island_kitchen_ruin, island_kitchen, island_keeper_house_ruin, island_keeper_house,
                                    island_shrine_ruin, island_lighthouse_ruin, island_lighthouse_repaired,

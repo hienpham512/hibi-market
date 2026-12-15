@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"akamutsu"
+display_name = "Akamutsu"
+kind = 4
+price = 120
+colour = Color(0.85, 0.42, 0.38, 1)
+unlock_level = 10
+xp = 9
+store = &"fish"
+water = &"island"
+rarity = &"rare"
+catch_kind = &"fish"
+shadow = &"large"

@@ -789,6 +789,9 @@ msgstr "Днём, при хорошей атмосфере"
 msgid "Afternoons, more during festivals"
 msgstr "Днём, на праздниках чаще"
 
+msgid "Akamutsu"
+msgstr "Акамуцу"
+
 msgid "Akane"
 msgstr "Аканэ"
 
@@ -3894,6 +3897,9 @@ msgstr "Железная руда"
 msgid "Iron vein"
 msgstr "Железная жила"
 
+msgid "Isaki"
+msgstr "Исаки"
+
 msgid "Ishida"
 msgstr "Исида"
 
@@ -4044,6 +4050,9 @@ msgstr "Лавка какигори"
 msgid "Kamado stove"
 msgstr "Очаг камадо"
 
+msgid "Kanpachi"
+msgstr "Канпати"
+
 msgid "Kappa-kun"
 msgstr "Каппа-кун"
 
@@ -4190,6 +4199,9 @@ msgstr "Котаро, ученик сумоиста, заказывает все
 
 msgid "Kotatsu table"
 msgstr "Котацу"
+
+msgid "Kue"
+msgstr "Куэ"
 
 msgid "Kurobane"
 msgstr "Куробанэ"
@@ -7622,6 +7634,9 @@ msgstr "Сам остров: сюда причаливает паром; на б
 
 msgid "The island kitchen"
 msgstr "Островная кухня"
+
+msgid "The island's sea"
+msgstr "Море острова"
 
 msgid "The island's ship"
 msgstr "Корабль острова"

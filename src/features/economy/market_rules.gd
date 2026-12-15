@@ -3944,6 +3944,8 @@ static func group_of(piece: PlacePiece) -> String:
 		return "driftwood"
 	if path.contains("tide_pool"):
 		return "tidepool"
+	if path.contains("fishing_rock"):  # (D833: the island's fish, with the rod)
+		return "fishing_rock"
 	if path.contains("seaweed"):
 		return "seaweed"
 	if path.contains("ore_vein"):  # (polish-03 #39: the mountain's ore veins, its serows and chestnut trees)

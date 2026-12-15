@@ -789,6 +789,9 @@ msgstr "下午，氛围高时"
 msgid "Afternoons, more during festivals"
 msgstr "下午，节日时更常来"
 
+msgid "Akamutsu"
+msgstr "赤鯥"
+
 msgid "Akane"
 msgstr "茜"
 
@@ -3894,6 +3897,9 @@ msgstr "铁矿石"
 msgid "Iron vein"
 msgstr "铁矿脉"
 
+msgid "Isaki"
+msgstr "三线矶鲈"
+
 msgid "Ishida"
 msgstr "石田"
 
@@ -4044,6 +4050,9 @@ msgstr "刨冰摊"
 msgid "Kamado stove"
 msgstr "灶台"
 
+msgid "Kanpachi"
+msgstr "高体鰤"
+
 msgid "Kappa-kun"
 msgstr "小河童"
 
@@ -4190,6 +4199,9 @@ msgstr "相扑学徒小太郎什么都要三份。他师父说，为了第一次
 
 msgid "Kotatsu table"
 msgstr "被炉"
+
+msgid "Kue"
+msgstr "云纹石斑鱼"
 
 msgid "Kurobane"
 msgstr "黑羽"
@@ -7622,6 +7634,9 @@ msgstr "岛屿本身：渡船在此停靠，海滩上会漂来浮木。"
 
 msgid "The island kitchen"
 msgstr "海边厨房"
+
+msgid "The island's sea"
+msgstr "岛屿之海"
 
 msgid "The island's ship"
 msgstr "岛上的船"

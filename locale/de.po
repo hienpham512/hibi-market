@@ -789,6 +789,9 @@ msgstr "Nachmittags, gute Stimmung"
 msgid "Afternoons, more during festivals"
 msgstr "Nachmittags, an Festen öfter"
 
+msgid "Akamutsu"
+msgstr "Akamutsu"
+
 msgid "Akane"
 msgstr "Akane"
 
@@ -3894,6 +3897,9 @@ msgstr "Eisenerz"
 msgid "Iron vein"
 msgstr "Eisenader"
 
+msgid "Isaki"
+msgstr "Isaki"
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -4044,6 +4050,9 @@ msgstr "Kakigōri-Stand"
 msgid "Kamado stove"
 msgstr "Kamado-Herd"
 
+msgid "Kanpachi"
+msgstr "Kanpachi"
+
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -4190,6 +4199,9 @@ msgstr "Kotaro, der Sumo-Lehrling, bestellt alles dreifach. Sein Meister sagt, e
 
 msgid "Kotatsu table"
 msgstr "Kotatsu-Tisch"
+
+msgid "Kue"
+msgstr "Kue"
 
 msgid "Kurobane"
 msgstr "Kurobane"
@@ -7622,6 +7634,9 @@ msgstr "Die Insel selbst: die Fähre legt hier an; Treibholz wird an den Strand 
 
 msgid "The island kitchen"
 msgstr "Die Inselküche"
+
+msgid "The island's sea"
+msgstr "Das Meer der Insel"
 
 msgid "The island's ship"
 msgstr "Das Inselschiff"

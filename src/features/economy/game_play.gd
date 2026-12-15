@@ -2530,7 +2530,7 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			line.add_child(b)
 		w.header(line)
 	if book == "fish":  # (D665: the river's, the lake's, the sea's; each by rarity, its card in the rarity's colour)
-		var waters: Array = ["river", "lake", "sea"]
+		var waters: Array = ["river", "lake", "sea", "island"]  # (D833: the island's fish last)
 		var rank := func(pg: Dictionary) -> int:
 			var it: ItemData = game.items.get(StringName(String(pg.get("id", "")))) as ItemData
 			return CatchRoll.rank(it) + 10 * maxi(0, waters.find(String(it.water) if it != null else ""))
@@ -11199,8 +11199,8 @@ func _fish_part(farm: PlaceBase, part: String) -> void:
 	await _play_cast(farm, key, water, stand, into, true)
 
 
-const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea": "The sea cove"}
-const _WORDS_WATERS: Array = ["The river", "The lake", "The sea cove", "Waters", "Fishing"]  # i18n
+const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea": "The sea cove", "island": "The island's sea"}
+const _WORDS_WATERS: Array = ["The river", "The lake", "The sea cove", "Waters", "Fishing", "The island's sea"]  # i18n
 
 
 ## D641 (the owner: "continue for the farm"): the farm's water in parts, bought like its land: each part a card (its

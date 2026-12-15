@@ -789,6 +789,9 @@ msgstr "Buổi chiều, khi bầu không khí cao"
 msgid "Afternoons, more during festivals"
 msgstr "Buổi chiều, hay đến hơn vào ngày hội"
 
+msgid "Akamutsu"
+msgstr "Cá akamutsu"
+
 msgid "Akane"
 msgstr "Akane"
 
@@ -3894,6 +3897,9 @@ msgstr "Quặng sắt"
 msgid "Iron vein"
 msgstr "Mạch sắt"
 
+msgid "Isaki"
+msgstr "Cá isaki"
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -4044,6 +4050,9 @@ msgstr "Quầy kakigōri"
 msgid "Kamado stove"
 msgstr "Bếp kamado"
 
+msgid "Kanpachi"
+msgstr "Cá kanpachi"
+
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -4190,6 +4199,9 @@ msgstr "Kotaro, cậu học trò sumo, món gì cũng gọi ba phần. Thầy b�
 
 msgid "Kotatsu table"
 msgstr "Bàn kotatsu"
+
+msgid "Kue"
+msgstr "Cá mú kue"
 
 msgid "Kurobane"
 msgstr "Kurobane"
@@ -7622,6 +7634,9 @@ msgstr "Chính hòn đảo: phà ghé tại đây; gỗ trôi dạt vào bãi bi
 
 msgid "The island kitchen"
 msgstr "Bếp trên đảo"
+
+msgid "The island's sea"
+msgstr "Biển quanh đảo"
 
 msgid "The island's ship"
 msgstr "Tàu ra đảo"

@@ -8878,3 +8878,9 @@ decisions; make sure everything works". First step, playable:
 - Models (tools/blender/island_models.py, the real_props style): the lighthouse in three stages, each place ruined and
   restored, the ticket office, a tide pool, seaweed rocks. New goods with their pictures and line icons: sea glass,
   kombu, ashitaba, sea salt (tools/blender/item_icons_real.py).
+
+## D833 — The island's fish, from its fishing rocks (16 Dec 2026, overnight)
+Six fishing rocks on the island's shore (fishing_rock_a: a flat stone, a rod in a crack, a bucket, a float), gathered
+with the rod like the other spots: four new sea fish of the island's own water ("The island's sea" in the Fish Book):
+isaki (common), kanpachi (uncommon), akamutsu (rare), kue (legendary), each with its picture drawn like the others
+(item_icons_real.py SPECIES) and a line icon. The layout is now made by tools/data/island_layout.py.

@@ -789,6 +789,9 @@ msgstr "Por la tarde, con buen ambiente"
 msgid "Afternoons, more during festivals"
 msgstr "Por la tarde, más en las fiestas"
 
+msgid "Akamutsu"
+msgstr "Akamutsu"
+
 msgid "Akane"
 msgstr "Akane"
 
@@ -3894,6 +3897,9 @@ msgstr "Mineral de hierro"
 msgid "Iron vein"
 msgstr "Veta de hierro"
 
+msgid "Isaki"
+msgstr "Isaki"
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -4044,6 +4050,9 @@ msgstr "Puesto de kakigōri"
 msgid "Kamado stove"
 msgstr "Fogón kamado"
 
+msgid "Kanpachi"
+msgstr "Kanpachi"
+
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -4190,6 +4199,9 @@ msgstr "Kotaro, el aprendiz de sumo, pide tres de todo. Su maestro dice que debe
 
 msgid "Kotatsu table"
 msgstr "Mesa kotatsu"
+
+msgid "Kue"
+msgstr "Kue"
 
 msgid "Kurobane"
 msgstr "Kurobane"
@@ -7622,6 +7634,9 @@ msgstr "La isla en sí: el ferri atraca aquí; la madera a la deriva llega a la 
 
 msgid "The island kitchen"
 msgstr "La cocina de la isla"
+
+msgid "The island's sea"
+msgstr "El mar de la isla"
 
 msgid "The island's ship"
 msgstr "El barco de la isla"

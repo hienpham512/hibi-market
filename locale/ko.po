@@ -789,6 +789,9 @@ msgstr "오후, 분위기가 높을 때"
 msgid "Afternoons, more during festivals"
 msgstr "오후, 축제 때 더 자주"
 
+msgid "Akamutsu"
+msgstr "눈볼대"
+
 msgid "Akane"
 msgstr "아카네"
 
@@ -3894,6 +3897,9 @@ msgstr "철광석"
 msgid "Iron vein"
 msgstr "철 광맥"
 
+msgid "Isaki"
+msgstr "벤자리"
+
 msgid "Ishida"
 msgstr "이시다"
 
@@ -4044,6 +4050,9 @@ msgstr "빙수 가게"
 msgid "Kamado stove"
 msgstr "아궁이"
 
+msgid "Kanpachi"
+msgstr "잿방어"
+
 msgid "Kappa-kun"
 msgstr "갓파 군"
 
@@ -4190,6 +4199,9 @@ msgstr "스모 견습생 고타로는 뭐든 세 개씩 주문해요. 첫 시합
 
 msgid "Kotatsu table"
 msgstr "코타츠"
+
+msgid "Kue"
+msgstr "자바리"
 
 msgid "Kurobane"
 msgstr "구로바네"
@@ -7622,6 +7634,9 @@ msgstr "섬 그 자체: 나룻배가 여기 닿고, 해변에 유목이 밀려�
 
 msgid "The island kitchen"
 msgstr "섬의 부엌"
+
+msgid "The island's sea"
+msgstr "섬의 바다"
 
 msgid "The island's ship"
 msgstr "섬의 배"

@@ -789,6 +789,9 @@ msgstr "午後、雰囲気が高いとき"
 msgid "Afternoons, more during festivals"
 msgstr "午後、祭りの日はもっと"
 
+msgid "Akamutsu"
+msgstr "アカムツ"
+
 msgid "Akane"
 msgstr "茜"
 
@@ -3894,6 +3897,9 @@ msgstr "鉄鉱石"
 msgid "Iron vein"
 msgstr "鉄の鉱脈"
 
+msgid "Isaki"
+msgstr "イサキ"
+
 msgid "Ishida"
 msgstr "石田"
 
@@ -4044,6 +4050,9 @@ msgstr "かき氷屋"
 msgid "Kamado stove"
 msgstr "かまど"
 
+msgid "Kanpachi"
+msgstr "カンパチ"
+
 msgid "Kappa-kun"
 msgstr "河童くん"
 
@@ -4190,6 +4199,9 @@ msgstr "相撲の見習い、小太郎は何でも三つずつ注文します。
 
 msgid "Kotatsu table"
 msgstr "こたつ"
+
+msgid "Kue"
+msgstr "クエ"
 
 msgid "Kurobane"
 msgstr "黒羽"
@@ -7622,6 +7634,9 @@ msgstr "島そのもの：渡し舟がここに着き、浜には流木が流れ
 
 msgid "The island kitchen"
 msgstr "浜の台所"
+
+msgid "The island's sea"
+msgstr "島の海"
 
 msgid "The island's ship"
 msgstr "島の船"
