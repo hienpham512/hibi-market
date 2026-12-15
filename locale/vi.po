@@ -3855,6 +3855,9 @@ msgstr "Ông Ishida quản lý đất của thị trấn: chạm vào một lô 
 msgid "Island"
 msgstr "Đảo"
 
+msgid "Island recipes."
+msgstr "Công thức món ăn của đảo."
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi loại cửa hàng đều mở"
 
@@ -5556,6 +5559,9 @@ msgstr "Tổng quan"
 msgid "Owned"
 msgstr "Đang có"
 
+msgid "Oyster rafts: pearls; the Diver helper job."
+msgstr "Bè hàu: ngọc trai; công việc người giúp Thợ lặn."
+
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "Ruộng lúa chỉ trồng lúa. Thêm ruộng: Xây ở trang trại, rồi Đất."
 
@@ -6411,6 +6417,9 @@ msgstr "Doanh thu"
 msgid "Sales fetch 10% more coins"
 msgstr "Bán được thêm 10%"
 
+msgid "Salt pans: sea salt."
+msgstr "Ruộng muối: muối biển."
+
 msgid "Same as yesterday"
 msgstr "Giống hôm qua"
 
@@ -6485,6 +6494,9 @@ msgstr "Mùa"
 
 msgid "Seats: %d"
 msgstr "Chỗ ngồi: %d"
+
+msgid "Seaweed racks: nori and kombu."
+msgstr "Giàn phơi rong biển: nori và kombu."
 
 msgid "See the report"
 msgstr "Xem báo cáo"
@@ -7446,6 +7458,9 @@ msgstr "Bàn thủ công làm ván, đinh và dây; đôi khi cũng tìm đượ
 msgid "The dog"
 msgstr "Chó"
 
+msgid "The drying racks"
+msgstr "Giàn phơi"
+
 msgid "The east meadow"
 msgstr "Đồng cỏ phía đông"
 
@@ -7503,6 +7518,18 @@ msgstr "Nhà đã đầy: hãy xây thêm nhà."
 msgid "The house grows from Town level %d."
 msgstr "Ngôi nhà mở rộng được từ cấp thị trấn %d."
 
+msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
+msgstr "Chính hòn đảo: phà ghé tại đây; gỗ trôi dạt vào bãi biển."
+
+msgid "The island kitchen"
+msgstr "Bếp trên đảo"
+
+msgid "The islet shrine"
+msgstr "Miếu trên đảo nhỏ"
+
+msgid "The keeper's house"
+msgstr "Nhà người giữ đèn"
+
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "Bếp lại thơm mùi mochi! Mang ra chợ nhé: cô Okane đang đợi."
 
@@ -7512,11 +7539,17 @@ msgstr "Kodama cúi chào và để lại quà: %s và %s."
 msgid "The lake"
 msgstr "Hồ"
 
+msgid "The lamp room, glazed again."
+msgstr "Phòng đèn đã lắp kính lại."
+
 msgid "The land is yours for good: no more rent."
 msgstr "Mảnh đất giờ là của bạn mãi mãi: không còn tiền thuê."
 
 msgid "The land office"
 msgstr "Văn phòng đất đai"
+
+msgid "The landing"
+msgstr "Bến tàu"
 
 msgid "The last days"
 msgstr "Những ngày qua"
@@ -7526,6 +7559,21 @@ msgstr "Bảy phiên chợ gần nhất"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "Càng ít thời gian còn lại, thúc càng rẻ."
+
+msgid "The lighthouse shines again: the finale."
+msgstr "Ngọn hải đăng sáng trở lại: hồi kết."
+
+msgid "The lighthouse's story begins."
+msgstr "Câu chuyện về ngọn hải đăng bắt đầu."
+
+msgid "The lighthouse: its lamp room"
+msgstr "Ngọn hải đăng: phòng đèn"
+
+msgid "The lighthouse: its stair"
+msgstr "Ngọn hải đăng: cầu thang"
+
+msgid "The lighthouse: the great lamp"
+msgstr "Ngọn hải đăng: ngọn đèn lớn"
 
 msgid "The line waits 30% longer"
 msgstr "Hàng chờ kiên nhẫn hơn 30%"
@@ -7566,6 +7614,9 @@ msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
 msgid "The next needs Town level %d."
 msgstr "Khu tiếp theo cần cấp thị trấn %d."
 
+msgid "The night stall for the spirits of the sea."
+msgstr "Quầy đêm cho các linh hồn biển."
+
 msgid "The old bridge"
 msgstr "Cây cầu cũ"
 
@@ -7581,6 +7632,9 @@ msgstr "Ngôi chùa cũ"
 msgid "The orders of the day"
 msgstr "Đơn hàng trong ngày"
 
+msgid "The pearl beds"
+msgstr "Bè nuôi ngọc trai"
+
 msgid "The pharmacy"
 msgstr "Hiệu thuốc"
 
@@ -7595,6 +7649,9 @@ msgstr "Công thức mở ở"
 
 msgid "The river"
 msgstr "Sông"
+
+msgid "The salt house"
+msgstr "Nhà làm muối"
 
 msgid "The sea cove"
 msgstr "Vịnh biển"
@@ -7679,6 +7736,9 @@ msgstr "Lần này bẫy trống."
 
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "Các tsukumo làm ban đêm (7 giờ tối đến 5 giờ sáng), khi người làm ban ngày về nhà."
+
+msgid "The way up the lighthouse."
+msgstr "Lối lên ngọn hải đăng."
 
 msgid "The whole book"
 msgstr "Cả cuốn sổ"

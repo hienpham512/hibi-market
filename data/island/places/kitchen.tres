@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"kitchen"
+display_name = "The island kitchen"
+order = 6
+unlock_level = 15
+coins = 3000
+kokoro = 8
+items = {"plank": 14, "stone": 12, "iron_ore": 6}
+seconds = 1200
+resident = "i05_nagi"
+description = "Island recipes."
+ruin_model = "res://assets/models/world/island_kitchen_ruin.glb"
+model = "res://assets/models/world/island_kitchen.glb"

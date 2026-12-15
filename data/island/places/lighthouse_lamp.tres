@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"lighthouse_lamp"
+display_name = "The lighthouse: the great lamp"
+order = 10
+unlock_level = 20
+coins = 8000
+kokoro = 20
+items = {"iron_ore": 20, "chochin_lantern": 4, "rope": 12}
+seconds = 3600
+resident = ""
+description = "The lighthouse shines again: the finale."
+ruin_model = "res://assets/models/world/island_lighthouse_repaired.glb"
+model = "res://assets/models/world/island_lighthouse_lit.glb"

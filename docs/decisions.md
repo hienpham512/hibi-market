@@ -8797,3 +8797,12 @@ mountain's areas open at 5, 6, 7, 8, 9, 10, 11, 12 (were 6–20). LevelTrack: th
 are 13–20 (3,000–10,000 coins, 10–30 kokorozuke, decorations on even levels); titles "Pillar of the town" at 15 and
 "Master of the market" at 20. docs/island.md: the island opens at 10, its places 10–16, the lighthouse lit at 20 (the
 finale). About 68,000 XP for the whole game (was ~180,000).
+
+## D823 — The Lighthouse Island's restoration rules (16 Dec 2026)
+docs/island.md §2.1, the rules only (the place comes with its art). IslandRules: the island opens at Town level 10;
+its ten places (data/island/places, IslandPlaceData: order, Town level, coins, kokorozuke, materials, wait, who comes
+back, its ruin and restored models) are restored one after another: island_restore {place} pays and starts its wait
+(UTC), island_finish {place} after it: the place is restored, its person comes back, XP; the last (the lighthouse's
+great lamp, level 20) is the finale. Saved in GameState.island. Levels: landing 10, salt house 11, drying racks 12,
+islet shrine 13, pearl beds 14, kitchen 15, keeper's house 16, the lighthouse's stair 17, lamp room 18, great lamp 20.
+Costs use the game's own materials (island goods join later with their items). Test: test_island_rules.

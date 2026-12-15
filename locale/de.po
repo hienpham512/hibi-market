@@ -3855,6 +3855,9 @@ msgstr "Ishida verwaltet das Land der Stadt: Tippe auf ein Grundstück auf der K
 msgid "Island"
 msgstr "Insel"
 
+msgid "Island recipes."
+msgstr "Inselrezepte."
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Inselschrein offen + beste Stimmung + jede Ladenart geöffnet"
 
@@ -5556,6 +5559,9 @@ msgstr "Überblick"
 msgid "Owned"
 msgstr "Im Besitz"
 
+msgid "Oyster rafts: pearls; the Diver helper job."
+msgstr "Austernflöße: Perlen; der Helferjob Taucher."
+
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "Reisfelder tragen nur Reis. Mehr Reisfelder: Bauen auf dem Hof, dann Land."
 
@@ -6411,6 +6417,9 @@ msgstr "Verkäufe"
 msgid "Sales fetch 10% more coins"
 msgstr "Verkäufe bringen 10 % mehr"
 
+msgid "Salt pans: sea salt."
+msgstr "Salzpfannen: Meersalz."
+
 msgid "Same as yesterday"
 msgstr "Wie gestern"
 
@@ -6485,6 +6494,9 @@ msgstr "Jahreszeit"
 
 msgid "Seats: %d"
 msgstr "Sitze: %d"
+
+msgid "Seaweed racks: nori and kombu."
+msgstr "Algengestelle: Nori und Kombu."
 
 msgid "See the report"
 msgstr "Bericht ansehen"
@@ -7446,6 +7458,9 @@ msgstr "Die Werkbank macht Bretter, Nägel und Seil; bei der Arbeit findet man s
 msgid "The dog"
 msgstr "Der Hund"
 
+msgid "The drying racks"
+msgstr "Die Trockengestelle"
+
 msgid "The east meadow"
 msgstr "Die Ostwiese"
 
@@ -7503,6 +7518,18 @@ msgstr "Die Häuser sind voll: Bau ein weiteres."
 msgid "The house grows from Town level %d."
 msgstr "Das Haus wächst ab Stadtstufe %d."
 
+msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
+msgstr "Die Insel selbst: die Fähre legt hier an; Treibholz wird an den Strand gespült."
+
+msgid "The island kitchen"
+msgstr "Die Inselküche"
+
+msgid "The islet shrine"
+msgstr "Der Inselschrein"
+
+msgid "The keeper's house"
+msgstr "Das Haus des Leuchtturmwärters"
+
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "Die Küche duftet wieder nach Mochi! Bring sie zum Markt: Okane-san wartet."
 
@@ -7512,11 +7539,17 @@ msgstr "Der Kodama verbeugt sich und lässt dir ein Geschenk da: %s und %s."
 msgid "The lake"
 msgstr "Der See"
 
+msgid "The lamp room, glazed again."
+msgstr "Der Lampenraum, wieder verglast."
+
 msgid "The land is yours for good: no more rent."
 msgstr "Das Land gehört dir für immer: keine Pacht mehr."
 
 msgid "The land office"
 msgstr "Das Grundbuchamt"
+
+msgid "The landing"
+msgstr "Der Anleger"
 
 msgid "The last days"
 msgstr "Die letzten Tage"
@@ -7526,6 +7559,21 @@ msgstr "Die letzten sieben Märkte"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "Je weniger Zeit bleibt, desto billiger das Beschleunigen."
+
+msgid "The lighthouse shines again: the finale."
+msgstr "Der Leuchtturm leuchtet wieder: das Finale."
+
+msgid "The lighthouse's story begins."
+msgstr "Die Geschichte des Leuchtturms beginnt."
+
+msgid "The lighthouse: its lamp room"
+msgstr "Der Leuchtturm: sein Lampenraum"
+
+msgid "The lighthouse: its stair"
+msgstr "Der Leuchtturm: seine Treppe"
+
+msgid "The lighthouse: the great lamp"
+msgstr "Der Leuchtturm: die große Lampe"
 
 msgid "The line waits 30% longer"
 msgstr "Die Schlange wartet 30 % länger"
@@ -7566,6 +7614,9 @@ msgstr "Das Handelsschiff wartet im Hafen mit Kistenaufträgen"
 msgid "The next needs Town level %d."
 msgstr "Das nächste braucht Stadtstufe %d."
 
+msgid "The night stall for the spirits of the sea."
+msgstr "Der Nachtstand für die Geister des Meeres."
+
 msgid "The old bridge"
 msgstr "Die alte Brücke"
 
@@ -7581,6 +7632,9 @@ msgstr "Der alte Tempel"
 msgid "The orders of the day"
 msgstr "Die Aufträge des Tages"
 
+msgid "The pearl beds"
+msgstr "Die Perlenbänke"
+
 msgid "The pharmacy"
 msgstr "Die Apotheke"
 
@@ -7595,6 +7649,9 @@ msgstr "Das Rezept öffnet ab"
 
 msgid "The river"
 msgstr "Der Fluss"
+
+msgid "The salt house"
+msgstr "Das Salzhaus"
 
 msgid "The sea cove"
 msgstr "Die Meeresbucht"
@@ -7679,6 +7736,9 @@ msgstr "Die Falle war diesmal leer."
 
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "Die Tsukumo arbeiten nachts (19 bis 5 Uhr), während die Tagleute zu Hause sind."
+
+msgid "The way up the lighthouse."
+msgstr "Der Weg hinauf auf den Leuchtturm."
 
 msgid "The whole book"
 msgstr "Das ganze Buch"

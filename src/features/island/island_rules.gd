@@ -1,0 +1,126 @@
+class_name IslandRules
+extends RefCounted
+## D823 (docs/island.md, the owner approved; shortened by D822): the Lighthouse Island's restoration, its rules only
+## (the place itself comes with its art). It opens at Town level 10 (OPEN_LEVEL); its places (data/island/places)
+## are restored one after another, each from its own Town level: pay its coins, kokorozuke and materials, wait its
+## time (UTC), then finish it: its person comes back. The last, the lighthouse's great lamp, is the finale.
+## Saved in GameState.island: {restored: [ids], working: {id, ready}}.
+## Requests: island_restore {place} · island_finish {place}.
+
+const OPEN_LEVEL: int = 10
+const PLACES_DIR: String = "res://data/island/places"
+
+static var _places: Array[IslandPlaceData] = []
+
+var game: GameState
+
+
+func _init(state: GameState) -> void:
+	game = state
+
+
+func register(backend: LocalBackend) -> void:
+	for action: StringName in [&"island_restore", &"island_finish"]:
+		backend.register(action, Callable(self, "_" + String(action)))
+
+
+## Every place, in the order they are restored.
+static func places() -> Array[IslandPlaceData]:
+	if _places.is_empty():
+		for f: String in ResourceLoader.list_directory(PLACES_DIR):
+			var d := load(PLACES_DIR.path_join(f.trim_suffix(".remap"))) as IslandPlaceData if f.contains(".tres") else null
+			if d != null:
+				_places.append(d)
+		_places.sort_custom(func(a: IslandPlaceData, b: IslandPlaceData) -> bool: return a.order < b.order)
+	return _places
+
+
+static func place(id: String) -> IslandPlaceData:
+	for d: IslandPlaceData in places():
+		if String(d.id) == id:
+			return d
+	return null
+
+
+static func _i(state: GameState) -> Dictionary:
+	if not state.island.has("restored"):
+		state.island["restored"] = []
+	return state.island
+
+
+static func is_open(state: GameState) -> bool:
+	return state.level >= OPEN_LEVEL
+
+
+static func restored(state: GameState, id: String) -> bool:
+	return (_i(state).restored as Array).has(id)
+
+
+## The next place to restore ("" when all are), whatever its level.
+static func next_place(state: GameState) -> String:
+	for d: IslandPlaceData in places():
+		if not restored(state, String(d.id)):
+			return String(d.id)
+	return ""
+
+
+## A place's state: "done", "working" (its wait running), "ready" (its wait over: finish it), "open" (can be
+## restored now), "level" (the next, its Town level not reached), "later" (an earlier place first).
+static func status(state: GameState, id: String) -> String:
+	if restored(state, id):
+		return "done"
+	var w: Dictionary = _i(state).get("working", {})
+	if String(w.get("id", "")) == id:
+		return "ready" if state.now() >= int(w.get("ready", 0)) else "working"
+	if next_place(state) != id:
+		return "later"
+	var d: IslandPlaceData = place(id)
+	return "open" if d != null and state.level >= d.unlock_level and is_open(state) else "level"
+
+
+static func left(state: GameState) -> int:
+	return maxi(0, int((_i(state).get("working", {}) as Dictionary).get("ready", 0)) - state.now())
+
+
+func _island_restore(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("place", ""))
+	var d: IslandPlaceData = place(id)
+	if d == null:
+		return BackendResult.refuse("", &"bad_request")
+	match status(game, id):
+		"done", "working", "ready":
+			return BackendResult.refuse("", &"already")
+		"later":
+			return BackendResult.refuse("", &"not_ready")
+		"level":
+			return BackendResult.refuse("", &"locked")
+	if not (_i(game).get("working", {}) as Dictionary).is_empty():
+		return BackendResult.refuse("", &"queue_full")
+	if game.coins < d.coins:
+		return BackendResult.refuse("", &"not_enough_coins")
+	if game.fox < d.kokoro:
+		return BackendResult.refuse("", &"not_enough_fox")
+	for item: Variant in d.items:
+		if game.count(StringName(String(item))) < int(d.items[item]):
+			return BackendResult.refuse("", &"not_enough_materials")
+	game.coins -= d.coins
+	game.fox -= d.kokoro
+	game.spend("island", d.coins, d.kokoro)
+	for item: Variant in d.items:
+		game.add_item(StringName(String(item)), -int(d.items[item]))
+	_i(game)["working"] = {"id": id, "ready": game.now() + (8 if game.quick() else d.seconds)}
+	game.notify()
+	return BackendResult.accept("", {"place": id, "ready": int(_i(game).working.ready)})
+
+
+func _island_finish(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("place", ""))
+	if status(game, id) != "ready":
+		return BackendResult.refuse("", &"not_ready")
+	var d: IslandPlaceData = place(id)
+	(_i(game).restored as Array).append(id)
+	_i(game).erase("working")
+	game.add_xp(d.xp)
+	game.record(&"island_restore")
+	game.notify()
+	return BackendResult.accept("", {"place": id, "resident": d.resident, "finale": next_place(game).is_empty()})

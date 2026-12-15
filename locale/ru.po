@@ -3855,6 +3855,9 @@ msgstr "Исида ведает землёй города: нажмите на �
 msgid "Island"
 msgstr "Остров"
 
+msgid "Island recipes."
+msgstr "Островные рецепты."
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
 
@@ -5556,6 +5559,9 @@ msgstr "Обзор"
 msgid "Owned"
 msgstr "Есть"
 
+msgid "Oyster rafts: pearls; the Diver helper job."
+msgstr "Устричные плоты: жемчуг; работа помощника «Ныряльщик»."
+
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "На рисовых полях растёт только рис. Ещё полей: «Строить» на ферме → «Земля»."
 
@@ -6411,6 +6417,9 @@ msgstr "Продажи"
 msgid "Sales fetch 10% more coins"
 msgstr "Продажи приносят на 10% больше"
 
+msgid "Salt pans: sea salt."
+msgstr "Солеварни: морская соль."
+
 msgid "Same as yesterday"
 msgstr "Как вчера"
 
@@ -6485,6 +6494,9 @@ msgstr "Сезон"
 
 msgid "Seats: %d"
 msgstr "Мест: %d"
+
+msgid "Seaweed racks: nori and kombu."
+msgstr "Рамы для водорослей: нори и комбу."
 
 msgid "See the report"
 msgstr "Открыть отчёт"
@@ -7446,6 +7458,9 @@ msgstr "Верстак делает доски, гвозди и верёвку; 
 msgid "The dog"
 msgstr "Собака"
 
+msgid "The drying racks"
+msgstr "Сушильные рамы"
+
 msgid "The east meadow"
 msgstr "Восточный луг"
 
@@ -7503,6 +7518,18 @@ msgstr "Дома заполнены: постройте ещё один."
 msgid "The house grows from Town level %d."
 msgstr "Дом можно расширить с уровня города %d."
 
+msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
+msgstr "Сам остров: сюда причаливает паром; на берег выносит плавник."
+
+msgid "The island kitchen"
+msgstr "Островная кухня"
+
+msgid "The islet shrine"
+msgstr "Святилище на островке"
+
+msgid "The keeper's house"
+msgstr "Дом смотрителя"
+
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "На кухне снова пахнет моти! Несите на рынок: Оканэ-сан ждёт."
 
@@ -7512,11 +7539,17 @@ msgstr "Кодама кланяется и оставляет подарок: %s
 msgid "The lake"
 msgstr "Озеро"
 
+msgid "The lamp room, glazed again."
+msgstr "Фонарная комната снова застеклена."
+
 msgid "The land is yours for good: no more rent."
 msgstr "Земля ваша навсегда: аренды больше нет."
 
 msgid "The land office"
 msgstr "Земельная контора"
+
+msgid "The landing"
+msgstr "Причал"
 
 msgid "The last days"
 msgstr "Последние дни"
@@ -7526,6 +7559,21 @@ msgstr "Последние семь рынков"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "Чем меньше осталось времени, тем дешевле ускорение."
+
+msgid "The lighthouse shines again: the finale."
+msgstr "Маяк снова светит: финал."
+
+msgid "The lighthouse's story begins."
+msgstr "Начинается история маяка."
+
+msgid "The lighthouse: its lamp room"
+msgstr "Маяк: фонарная комната"
+
+msgid "The lighthouse: its stair"
+msgstr "Маяк: лестница"
+
+msgid "The lighthouse: the great lamp"
+msgstr "Маяк: большой огонь"
 
 msgid "The line waits 30% longer"
 msgstr "Очередь ждёт на 30% дольше"
@@ -7566,6 +7614,9 @@ msgstr "Торговый корабль ждёт в порту с заказам
 msgid "The next needs Town level %d."
 msgstr "Для следующего нужен уровень города %d."
 
+msgid "The night stall for the spirits of the sea."
+msgstr "Ночной прилавок для морских духов."
+
 msgid "The old bridge"
 msgstr "Старый мост"
 
@@ -7581,6 +7632,9 @@ msgstr "Старый храм"
 msgid "The orders of the day"
 msgstr "Заказы дня"
 
+msgid "The pearl beds"
+msgstr "Жемчужные плоты"
+
 msgid "The pharmacy"
 msgstr "Аптека"
 
@@ -7595,6 +7649,9 @@ msgstr "Рецепт откроется на"
 
 msgid "The river"
 msgstr "Река"
+
+msgid "The salt house"
+msgstr "Соляной домик"
 
 msgid "The sea cove"
 msgstr "Морская бухта"
@@ -7679,6 +7736,9 @@ msgstr "На этот раз ловушка пуста."
 
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "Цукумо работают ночью (с 19 до 5), пока дневные работники дома."
+
+msgid "The way up the lighthouse."
+msgstr "Путь наверх маяка."
 
 msgid "The whole book"
 msgstr "Вся книга"

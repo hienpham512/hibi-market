@@ -3855,6 +3855,9 @@ msgstr "石田さんが町の土地を管理しています。地図の区画を
 msgid "Island"
 msgstr "島"
 
+msgid "Island recipes."
+msgstr "島の料理。"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
 
@@ -5556,6 +5559,9 @@ msgstr "概要"
 msgid "Owned"
 msgstr "持ち物"
 
+msgid "Oyster rafts: pearls; the Diver helper job."
+msgstr "牡蠣の筏：真珠。手伝いの「海女」の仕事。"
+
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "田んぼで育つのは米だけ。田んぼを増やすには農場で「建てる」→「土地」。"
 
@@ -6411,6 +6417,9 @@ msgstr "売上"
 msgid "Sales fetch 10% more coins"
 msgstr "売り上げが10%増える"
 
+msgid "Salt pans: sea salt."
+msgstr "塩田：海の塩。"
+
 msgid "Same as yesterday"
 msgstr "昨日と同じ"
 
@@ -6485,6 +6494,9 @@ msgstr "季節"
 
 msgid "Seats: %d"
 msgstr "席：%d"
+
+msgid "Seaweed racks: nori and kombu."
+msgstr "海藻の干し場：海苔と昆布。"
 
 msgid "See the report"
 msgstr "報告を見る"
@@ -7446,6 +7458,9 @@ msgstr "工作台で板・釘・縄を作れます。働くうちにときどき
 msgid "The dog"
 msgstr "イヌ"
 
+msgid "The drying racks"
+msgstr "干し場"
+
 msgid "The east meadow"
 msgstr "東の野原"
 
@@ -7503,6 +7518,18 @@ msgstr "家がいっぱいです。もう一軒建てましょう。"
 msgid "The house grows from Town level %d."
 msgstr "町レベル%dから家を広げられます。"
 
+msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
+msgstr "島そのもの：渡し舟がここに着き、浜には流木が流れ着きます。"
+
+msgid "The island kitchen"
+msgstr "浜の台所"
+
+msgid "The islet shrine"
+msgstr "中島の祠"
+
+msgid "The keeper's house"
+msgstr "灯台守の家"
+
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
 
@@ -7512,11 +7539,17 @@ msgstr "木霊がおじぎをして贈り物を置いていきました：%s と
 msgid "The lake"
 msgstr "湖"
 
+msgid "The lamp room, glazed again."
+msgstr "ガラスが入りなおした灯室。"
+
 msgid "The land is yours for good: no more rent."
 msgstr "この土地はもうあなたのものです。地代はもういりません。"
 
 msgid "The land office"
 msgstr "土地の役所"
+
+msgid "The landing"
+msgstr "桟橋"
 
 msgid "The last days"
 msgstr "最近の日々"
@@ -7526,6 +7559,21 @@ msgstr "最近7回の市"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "残り時間が少ないほど、急ぐのは安くなります。"
+
+msgid "The lighthouse shines again: the finale."
+msgstr "灯台がふたたび灯る：物語の結び。"
+
+msgid "The lighthouse's story begins."
+msgstr "灯台の物語が始まります。"
+
+msgid "The lighthouse: its lamp room"
+msgstr "灯台：灯室"
+
+msgid "The lighthouse: its stair"
+msgstr "灯台：階段"
+
+msgid "The lighthouse: the great lamp"
+msgstr "灯台：大きな灯"
 
 msgid "The line waits 30% longer"
 msgstr "行列が30%長く待つ"
@@ -7566,6 +7614,9 @@ msgstr "商船が港で木箱の注文を待っています"
 msgid "The next needs Town level %d."
 msgstr "次は町のレベル%dが必要です。"
 
+msgid "The night stall for the spirits of the sea."
+msgstr "海の精霊たちの夜の屋台。"
+
 msgid "The old bridge"
 msgstr "古い橋"
 
@@ -7581,6 +7632,9 @@ msgstr "古いお寺"
 msgid "The orders of the day"
 msgstr "本日のお題"
 
+msgid "The pearl beds"
+msgstr "真珠の筏"
+
 msgid "The pharmacy"
 msgstr "薬屋"
 
@@ -7595,6 +7649,9 @@ msgstr "レシピの解放"
 
 msgid "The river"
 msgstr "川"
+
+msgid "The salt house"
+msgstr "塩屋"
 
 msgid "The sea cove"
 msgstr "入り江"
@@ -7679,6 +7736,9 @@ msgstr "今回は罠が空でした。"
 
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "付喪神は夜に働きます（午後7時〜午前5時）。昼の人たちが家にいる間です。"
+
+msgid "The way up the lighthouse."
+msgstr "灯台を上る道。"
 
 msgid "The whole book"
 msgstr "図鑑ぜんぶ"

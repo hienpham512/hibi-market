@@ -110,7 +110,8 @@ var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEME
 var achievements_claimed: Array = []  # those whose reward was claimed (D793)
 var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
 var helpers_first: Array = []  # goods the helpers do before anything else (D817)
-var level_rewards: Array = []  # reward levels (21–30) already claimed (D820)
+var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
+var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
 var fair_prizes: Array = []           # the days whose fair prize was won
 var fished: Dictionary = {}           # fishing spot key -> UTC it was last fished
@@ -684,7 +685,8 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"achievements_claimed": [],  # achievements whose reward was claimed (D793)
 	"news_seen": -1,        # the market day whose town news was last opened (D802)
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
-	"level_rewards": [],    # reward levels 21–30 claimed (D820)
+	"level_rewards": [],    # reward levels 13–20 claimed (D820)
+	"island": {},           # the Lighthouse Island's restoration (D823)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)

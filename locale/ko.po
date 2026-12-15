@@ -3855,6 +3855,9 @@ msgstr "이시다 씨가 마을 땅을 관리해요. 지도에서 구획을 눌�
 msgid "Island"
 msgstr "섬"
 
+msgid "Island recipes."
+msgstr "섬 요리법."
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
 
@@ -5556,6 +5559,9 @@ msgstr "개요"
 msgid "Owned"
 msgstr "보유"
 
+msgid "Oyster rafts: pearls; the Diver helper job."
+msgstr "굴 뗏목: 진주; 도우미의 '해녀' 일."
+
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "논에는 벼만 자라요. 논을 늘리려면 농장에서 건설 → 땅."
 
@@ -6411,6 +6417,9 @@ msgstr "판매"
 msgid "Sales fetch 10% more coins"
 msgstr "판매가가 10% 올라요"
 
+msgid "Salt pans: sea salt."
+msgstr "염전: 바다 소금."
+
 msgid "Same as yesterday"
 msgstr "어제와 같게"
 
@@ -6485,6 +6494,9 @@ msgstr "계절"
 
 msgid "Seats: %d"
 msgstr "좌석: %d"
+
+msgid "Seaweed racks: nori and kombu."
+msgstr "해초 건조대: 김과 다시마."
 
 msgid "See the report"
 msgstr "보고서 보기"
@@ -7446,6 +7458,9 @@ msgstr "공작대에서 판자, 못, 밧줄을 만들어요. 일하다가 가끔
 msgid "The dog"
 msgstr "강아지"
 
+msgid "The drying racks"
+msgstr "건조대"
+
 msgid "The east meadow"
 msgstr "동쪽 초원"
 
@@ -7503,6 +7518,18 @@ msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
 msgid "The house grows from Town level %d."
 msgstr "마을 레벨 %d부터 집을 넓힐 수 있어요."
 
+msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
+msgstr "섬 그 자체: 나룻배가 여기 닿고, 해변에 유목이 밀려옵니다."
+
+msgid "The island kitchen"
+msgstr "섬의 부엌"
+
+msgid "The islet shrine"
+msgstr "작은 섬의 사당"
+
+msgid "The keeper's house"
+msgstr "등대지기의 집"
+
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
 
@@ -7512,11 +7539,17 @@ msgstr "고다마가 인사하고 선물을 남겼어요: %s 와 %s."
 msgid "The lake"
 msgstr "호수"
 
+msgid "The lamp room, glazed again."
+msgstr "다시 유리를 끼운 등실."
+
 msgid "The land is yours for good: no more rent."
 msgstr "이 땅은 이제 영원히 당신 거예요. 더 이상 임대료는 없어요."
 
 msgid "The land office"
 msgstr "토지 사무소"
+
+msgid "The landing"
+msgstr "선착장"
 
 msgid "The last days"
 msgstr "지난 며칠"
@@ -7526,6 +7559,21 @@ msgstr "최근 일곱 번의 장"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "남은 시간이 적을수록 서두르기가 싸져요."
+
+msgid "The lighthouse shines again: the finale."
+msgstr "등대가 다시 빛납니다: 대단원."
+
+msgid "The lighthouse's story begins."
+msgstr "등대의 이야기가 시작됩니다."
+
+msgid "The lighthouse: its lamp room"
+msgstr "등대: 등실"
+
+msgid "The lighthouse: its stair"
+msgstr "등대: 계단"
+
+msgid "The lighthouse: the great lamp"
+msgstr "등대: 큰 등불"
 
 msgid "The line waits 30% longer"
 msgstr "줄이 30% 더 기다려요"
@@ -7566,6 +7614,9 @@ msgstr "상선이 항구에서 상자 주문을 기다려요"
 msgid "The next needs Town level %d."
 msgstr "다음은 마을 레벨 %d이 필요합니다."
 
+msgid "The night stall for the spirits of the sea."
+msgstr "바다 정령들의 밤 노점."
+
 msgid "The old bridge"
 msgstr "옛 다리"
 
@@ -7581,6 +7632,9 @@ msgstr "옛 절"
 msgid "The orders of the day"
 msgstr "오늘의 주문"
 
+msgid "The pearl beds"
+msgstr "진주 양식장"
+
 msgid "The pharmacy"
 msgstr "약방"
 
@@ -7595,6 +7649,9 @@ msgstr "레시피 해금"
 
 msgid "The river"
 msgstr "강"
+
+msgid "The salt house"
+msgstr "소금집"
 
 msgid "The sea cove"
 msgstr "바다 만"
@@ -7679,6 +7736,9 @@ msgstr "이번엔 덫이 비어 있었어요."
 
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "츠쿠모가미는 밤에 일해요 (오후 7시~오전 5시). 낮 사람들은 집에 있는 동안이에요."
+
+msgid "The way up the lighthouse."
+msgstr "등대로 오르는 길."
 
 msgid "The whole book"
 msgstr "도감 전체"

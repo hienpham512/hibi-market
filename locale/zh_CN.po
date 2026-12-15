@@ -3855,6 +3855,9 @@ msgstr "石田管理着镇上的土地：点击地图上的地块。\n可以按�
 msgid "Island"
 msgstr "岛"
 
+msgid "Island recipes."
+msgstr "海岛菜谱。"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
 
@@ -5556,6 +5559,9 @@ msgstr "概览"
 msgid "Owned"
 msgstr "已拥有"
 
+msgid "Oyster rafts: pearls; the Diver helper job."
+msgstr "牡蛎筏：珍珠；帮手的“潜水员”工作。"
+
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "稻田只能种稻。要更多稻田：在农场点“建造”→“土地”。"
 
@@ -6411,6 +6417,9 @@ msgstr "销售"
 msgid "Sales fetch 10% more coins"
 msgstr "售价多10%"
 
+msgid "Salt pans: sea salt."
+msgstr "盐田：海盐。"
+
 msgid "Same as yesterday"
 msgstr "和昨天一样"
 
@@ -6485,6 +6494,9 @@ msgstr "季节"
 
 msgid "Seats: %d"
 msgstr "座位：%d"
+
+msgid "Seaweed racks: nori and kombu."
+msgstr "海藻架：海苔和海带。"
 
 msgid "See the report"
 msgstr "查看报告"
@@ -7446,6 +7458,9 @@ msgstr "工作台能做木板、钉子和绳子；干活时也偶尔会找到。
 msgid "The dog"
 msgstr "狗狗"
 
+msgid "The drying racks"
+msgstr "晾晒架"
+
 msgid "The east meadow"
 msgstr "东边草地"
 
@@ -7503,6 +7518,18 @@ msgstr "房子住满了：再建一座吧。"
 msgid "The house grows from Town level %d."
 msgstr "城镇等级%d起可扩建房子。"
 
+msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
+msgstr "岛屿本身：渡船在此停靠，海滩上会漂来浮木。"
+
+msgid "The island kitchen"
+msgstr "海边厨房"
+
+msgid "The islet shrine"
+msgstr "小岛神祠"
+
+msgid "The keeper's house"
+msgstr "灯塔守护人之家"
+
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
 
@@ -7512,11 +7539,17 @@ msgstr "木灵鞠了一躬，留给你礼物：%s 和 %s。"
 msgid "The lake"
 msgstr "湖"
 
+msgid "The lamp room, glazed again."
+msgstr "重新装上玻璃的灯室。"
+
 msgid "The land is yours for good: no more rent."
 msgstr "这块地永远是你的了：不用再付租金。"
 
 msgid "The land office"
 msgstr "土地事务所"
+
+msgid "The landing"
+msgstr "码头"
 
 msgid "The last days"
 msgstr "最近几天"
@@ -7526,6 +7559,21 @@ msgstr "最近七次市集"
 
 msgid "The less time is left, the less a rush costs."
 msgstr "剩余时间越少，加速越便宜。"
+
+msgid "The lighthouse shines again: the finale."
+msgstr "灯塔再次亮起：终章。"
+
+msgid "The lighthouse's story begins."
+msgstr "灯塔的故事开始了。"
+
+msgid "The lighthouse: its lamp room"
+msgstr "灯塔：灯室"
+
+msgid "The lighthouse: its stair"
+msgstr "灯塔：楼梯"
+
+msgid "The lighthouse: the great lamp"
+msgstr "灯塔：巨灯"
 
 msgid "The line waits 30% longer"
 msgstr "队伍多等30%"
@@ -7566,6 +7614,9 @@ msgstr "商船在港口等着木箱订单"
 msgid "The next needs Town level %d."
 msgstr "下一个需要城镇等级%d。"
 
+msgid "The night stall for the spirits of the sea."
+msgstr "海之精灵的夜间小摊。"
+
 msgid "The old bridge"
 msgstr "旧桥"
 
@@ -7581,6 +7632,9 @@ msgstr "旧寺庙"
 msgid "The orders of the day"
 msgstr "今日订单"
 
+msgid "The pearl beds"
+msgstr "珍珠养殖筏"
+
 msgid "The pharmacy"
 msgstr "药铺"
 
@@ -7595,6 +7649,9 @@ msgstr "配方解锁于"
 
 msgid "The river"
 msgstr "河"
+
+msgid "The salt house"
+msgstr "盐屋"
 
 msgid "The sea cove"
 msgstr "海湾"
@@ -7679,6 +7736,9 @@ msgstr "这次陷阱是空的。"
 
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "付丧神在夜里工作（晚7点到早5点），白天的人这时在家。"
+
+msgid "The way up the lighthouse."
+msgstr "通往灯塔顶的路。"
 
 msgid "The whole book"
 msgstr "整本图鉴"
