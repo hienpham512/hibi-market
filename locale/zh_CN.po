@@ -219,12 +219,6 @@ msgstr "%s归你了：现在可以在上面放东西了。"
 msgid "%s joined the farm!"
 msgstr "%s加入了农场！"
 
-msgid "%s joins and starts work."
-msgstr "%s加入了，开始工作。"
-
-msgid "%s joins and starts work: %s."
-msgstr "%s加入并开始工作：%s。"
-
 msgid "%s joins the market!"
 msgstr "%s加入了集市！"
 
@@ -275,9 +269,6 @@ msgstr "%s奖励！"
 
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
-
-msgid "%s starts work: %s."
-msgstr "%s开始工作：%s。"
 
 msgid "%s took an order from %s."
 msgstr "%s 接下了 %s 的订单。"
@@ -435,6 +426,9 @@ msgstr "一只鸭子"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "镇上有扇子风筝摊，带扇子的顾客就更多。"
 
+msgid "A farm helper"
+msgstr "农场帮手"
+
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "农场帮手：照料田地、果园或动物，经营工坊或采集；最擅长%s。"
 
@@ -546,6 +540,9 @@ msgstr "新区域需要山林许可证，可在市场的镇公所办理。"
 msgid "A new level"
 msgstr "新的等级"
 
+msgid "A new member of staff!"
+msgstr "新伙伴来了！"
+
 msgid "A new order instead."
 msgstr "换成了新订单。"
 
@@ -630,6 +627,9 @@ msgstr "那里种不了树苗。"
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "树苗：可种在草地任意处，会一次次结果。"
 
+msgid "A seller"
+msgstr "店员"
+
 msgid "A seller: runs one of your stalls and sells while you are away."
 msgstr "售货员：照看你的一个摊位，你不在时也会售卖。"
 
@@ -674,6 +674,9 @@ msgstr "这里不能种树：请选择空草地。"
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
+
+msgid "A tsukumogami, a tool spirit"
+msgstr "付丧神（器物之灵）"
 
 msgid "A visitor"
 msgstr "一位旅客"
@@ -1359,8 +1362,14 @@ msgstr "买下后种子在手上：在空地上移动即可播种。"
 msgid "By day"
 msgstr "白天"
 
+msgid "By day, 5 am to 7 pm"
+msgstr "白天，早上5点到晚上7点"
+
 msgid "By night"
 msgstr "夜里"
+
+msgid "By night, 7 pm to 5 am"
+msgstr "夜里，晚上7点到早上5点"
 
 msgid "By place"
 msgstr "按店铺"
@@ -2034,6 +2043,9 @@ msgstr "第%d天结束了"
 msgid "Day / night preview (N)"
 msgstr "昼夜预览 (N)"
 
+msgid "Day and night"
+msgstr "日夜都在"
+
 msgid "Day customers"
 msgstr "白天的客人"
 
@@ -2117,6 +2129,9 @@ msgstr "勿扰模式"
 
 msgid "Do some work"
 msgstr "做些事"
+
+msgid "Does it all by itself"
+msgstr "全都自己来"
 
 msgid "Don't buy"
 msgstr "不买"
@@ -3482,6 +3497,9 @@ msgstr "炎热"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "热面、汤和茶卖得更贵。"
+
+msgid "Hours"
+msgstr "时间"
 
 msgid "How many"
 msgstr "数量"
@@ -6576,6 +6594,9 @@ msgstr "大豆"
 msgid "Spawn the selected (or double-click)"
 msgstr "召唤所选客人（或双击）"
 
+msgid "Special"
+msgstr "特长"
+
 msgid "Special requests"
 msgstr "特别订单"
 
@@ -7992,6 +8013,9 @@ msgstr "把羊毛织成布并染色。"
 msgid "Welcome your first 2 residents"
 msgstr "迎来你的前2位居民"
 
+msgid "Welcome, %s!"
+msgstr "欢迎，%s！"
+
 msgid "Well-loved"
 msgstr "深受喜爱的"
 
@@ -8171,6 +8195,9 @@ msgstr "羊毛布"
 
 msgid "Work here"
 msgstr "在这里工作"
+
+msgid "Works at"
+msgstr "工作地点"
 
 msgid "Works two plots each trip"
 msgstr "每趟照料两块田"

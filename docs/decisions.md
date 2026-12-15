@@ -8474,3 +8474,18 @@ the forest's crowd of trees; the town's roofs by the river; dotted red roads bet
 gold-leaf kasumi; a title cartouche 日々市場絵図 and a red seal in brush lettering; an aged edge. The game's own pictures
 (trees, the farm's buildings, the shops and homes, the shrine, boats) are set in, warmed toward the paper with an ink
 line round each. WorldMap shows it (the pins where they were).
+
+## D782 — No snow on plots and paddies; Enter is Done in build mode; Hire opens the right side (15 Dec 2026)
+The owner: "don't cover the plots in snow, nor the rice plots; in build mode Enter is Done; at level 3 night sellers can
+be hired, but Hire now opens the day side; check the others". Field plots and paddies are kept clean of snow like the
+umbrellas (ToonMaterials.CLEAN_OF_SNOW). Enter (or the keypad's) is Done in the farm's and the market's build mode
+(not while typing, holding something or under a pop-up). `open_staff(tab, night)`: the level-up card's Hire opens the
+sellers' or the farm helpers' tab on the unlocked staff's own side (by night for night staff); the chapter goals "farm
+helpers by day / by night" open the farm helpers on that side.
+
+## D783 — A welcome card when someone is hired (15 Dec 2026)
+The owner: "after hiring staff and choosing their position, show a congratulations card: where they work, at what time,
+their character and their role's special". WelcomeStaffCard over a soft celebration: their portrait in a gold ring,
+"Welcome, <name>!", their role, Works at (the place's picture and name, or the job), Hours (by day 5 am–7 pm, by night
+7 pm–5 am), Special (★ the skill and what it does; a tsukumogami's own job), Got it. Shown after the job is chosen, after
+a hire from a shop's Staff tab, and for a tsukumogami with its own job.

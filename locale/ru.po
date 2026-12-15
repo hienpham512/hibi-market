@@ -219,12 +219,6 @@ msgstr "%s теперь ваша: на ней можно ставить."
 msgid "%s joined the farm!"
 msgstr "%s теперь на ферме!"
 
-msgid "%s joins and starts work."
-msgstr "%s присоединяется и начинает работу."
-
-msgid "%s joins and starts work: %s."
-msgstr "%s приходит и начинает работу: %s."
-
 msgid "%s joins the market!"
 msgstr "%s присоединяется к рынку!"
 
@@ -275,9 +269,6 @@ msgstr "Награда: %s!"
 
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
-
-msgid "%s starts work: %s."
-msgstr "%s начинает работу: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s принял заказ от %s."
@@ -435,6 +426,9 @@ msgstr "Утка"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Лавка вееров и воздушных змеев в городе — больше покупателей с веером."
 
+msgid "A farm helper"
+msgstr "Помощник на ферме"
+
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "Помощник на ферме: ухаживает за полями, садом или животными, ведёт мастерскую или собирает; лучше всего: %s."
 
@@ -546,6 +540,9 @@ msgstr "Для нового участка нужно горное разреш�
 msgid "A new level"
 msgstr "Новый уровень"
 
+msgid "A new member of staff!"
+msgstr "Новый работник!"
+
 msgid "A new order instead."
 msgstr "Вместо него новый заказ."
 
@@ -630,6 +627,9 @@ msgstr "Здесь не удалось посадить саженец."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Саженец: сажайте где угодно на лугу; он плодоносит снова и снова."
 
+msgid "A seller"
+msgstr "Продавец"
+
 msgid "A seller: runs one of your stalls and sells while you are away."
 msgstr "Продавец: ведёт один из ваших прилавков и торгует, пока вас нет."
 
@@ -674,6 +674,9 @@ msgstr "Здесь дерево не вырастет: выберите своб
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Цукумогами (дух вещи): сам выполняет одну работу: %s."
+
+msgid "A tsukumogami, a tool spirit"
+msgstr "Цукумогами, дух вещи"
 
 msgid "A visitor"
 msgstr "Гость"
@@ -1359,8 +1362,14 @@ msgstr "Купленные семена в руке: ведите над пус�
 msgid "By day"
 msgstr "Днём"
 
+msgid "By day, 5 am to 7 pm"
+msgstr "Днём, с 5:00 до 19:00"
+
 msgid "By night"
 msgstr "Ночью"
+
+msgid "By night, 7 pm to 5 am"
+msgstr "Ночью, с 19:00 до 5:00"
 
 msgid "By place"
 msgstr "По местам"
@@ -2034,6 +2043,9 @@ msgstr "День %d окончен"
 msgid "Day / night preview (N)"
 msgstr "Предпросмотр день / ночь (N)"
 
+msgid "Day and night"
+msgstr "Днём и ночью"
+
 msgid "Day customers"
 msgstr "Дневные гости"
 
@@ -2117,6 +2129,9 @@ msgstr "Не беспокоить"
 
 msgid "Do some work"
 msgstr "Поработайте"
+
+msgid "Does it all by itself"
+msgstr "Делает всё сам"
 
 msgid "Don't buy"
 msgstr "Не покупать"
@@ -3482,6 +3497,9 @@ msgstr "Жара"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Горячая лапша, супы и чай дороже."
+
+msgid "Hours"
+msgstr "Часы работы"
 
 msgid "How many"
 msgstr "Сколько"
@@ -6576,6 +6594,9 @@ msgstr "Соевые бобы"
 msgid "Spawn the selected (or double-click)"
 msgstr "Позвать выбранного (или двойной щелчок)"
 
+msgid "Special"
+msgstr "Особенность"
+
 msgid "Special requests"
 msgstr "Особые заказы"
 
@@ -7992,6 +8013,9 @@ msgstr "Ткёт из шерсти ткань и красит её."
 msgid "Welcome your first 2 residents"
 msgstr "Встретьте первых 2 жителей"
 
+msgid "Welcome, %s!"
+msgstr "Добро пожаловать, %s!"
+
 msgid "Well-loved"
 msgstr "любимый"
 
@@ -8171,6 +8195,9 @@ msgstr "Шерстяная ткань"
 
 msgid "Work here"
 msgstr "Работать здесь"
+
+msgid "Works at"
+msgstr "Работает в"
 
 msgid "Works two plots each trip"
 msgstr "Две грядки за ходку"

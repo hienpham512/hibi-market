@@ -1122,6 +1122,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
+		if active and key.keycode in [KEY_ENTER, KEY_KP_ENTER] and not Controls.typing() and not ModalGate.blocking(get_viewport()):
+			ask_done()  # (D782, the owner: "in build mode, Enter is Done")
+			get_viewport().set_input_as_handled()
+			return
 		if Controls.pressed(event, &"hibi_build"):  # (D615: the player's keys)
 			if active:
 				ask_done()

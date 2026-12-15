@@ -1235,6 +1235,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	# (D615: the player's own keys, Controls)
+	if active and key.keycode in [KEY_ENTER, KEY_KP_ENTER] and held.is_empty() and not Controls.typing() \
+			and not ModalGate.blocking(get_viewport()):  # (D782, the owner: "in build mode, Enter is Done")
+		ask_done()
+		get_viewport().set_input_as_handled()
+		return
 	if Controls.pressed(event, &"hibi_build"):
 		if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
 			toggle()

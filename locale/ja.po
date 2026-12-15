@@ -219,12 +219,6 @@ msgstr "%sはあなたのものになりました：物を置けます。"
 msgid "%s joined the farm!"
 msgstr "%sが畑の仲間になりました！"
 
-msgid "%s joins and starts work."
-msgstr "%sが仲間になり、働きはじめました。"
-
-msgid "%s joins and starts work: %s."
-msgstr "%sが加わり、仕事を始めます：%s。"
-
 msgid "%s joins the market!"
 msgstr "%sが市場に加わりました！"
 
@@ -275,9 +269,6 @@ msgstr "%sのごほうび！"
 
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
-
-msgid "%s starts work: %s."
-msgstr "%sが仕事を始めます：%s。"
 
 msgid "%s took an order from %s."
 msgstr "%s が %s から注文を受けました。"
@@ -435,6 +426,9 @@ msgstr "アヒルを1羽"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "町に扇と凧の店があれば、扇を持つお客さんが増えます。"
 
+msgid "A farm helper"
+msgstr "農場の手伝い"
+
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "畑の手伝い：畑・果樹園・動物の世話、工房、採集をこなします。得意は%s。"
 
@@ -546,6 +540,9 @@ msgstr "新しい区域には山の許可証が必要です。市場の町役場
 msgid "A new level"
 msgstr "新しいレベル"
 
+msgid "A new member of staff!"
+msgstr "新しい仲間です！"
+
 msgid "A new order instead."
 msgstr "新しい注文に替わりました。"
 
@@ -630,6 +627,9 @@ msgstr "そこには苗木を植えられませんでした。"
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "苗木：草地のどこにでも植えられ、何度も実をつけます。"
 
+msgid "A seller"
+msgstr "売り子"
+
 msgid "A seller: runs one of your stalls and sells while you are away."
 msgstr "売り子：屋台をひとつ任され、留守の間も売ってくれます。"
 
@@ -674,6 +674,9 @@ msgstr "ここには木を植えられません：空いた草地を選んでく
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなします：%s。"
+
+msgid "A tsukumogami, a tool spirit"
+msgstr "付喪神（道具の精）"
 
 msgid "A visitor"
 msgstr "旅のお客さん"
@@ -1359,8 +1362,14 @@ msgstr "買うと種が手に：空いた畑の上を動かして植えます。
 msgid "By day"
 msgstr "昼"
 
+msgid "By day, 5 am to 7 pm"
+msgstr "昼、朝5時から夜7時まで"
+
 msgid "By night"
 msgstr "夜"
+
+msgid "By night, 7 pm to 5 am"
+msgstr "夜、夜7時から朝5時まで"
 
 msgid "By place"
 msgstr "お店ごと"
@@ -2034,6 +2043,9 @@ msgstr "%d日目が終わりました"
 msgid "Day / night preview (N)"
 msgstr "昼 / 夜の確認 (N)"
 
+msgid "Day and night"
+msgstr "昼も夜も"
+
 msgid "Day customers"
 msgstr "昼のお客さま"
 
@@ -2117,6 +2129,9 @@ msgstr "おやすみモード"
 
 msgid "Do some work"
 msgstr "ひと仕事する"
+
+msgid "Does it all by itself"
+msgstr "全部ひとりでこなします"
 
 msgid "Don't buy"
 msgstr "買わない"
@@ -3482,6 +3497,9 @@ msgstr "暑い"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "温かい麺、汁物、お茶が高く売れます。"
+
+msgid "Hours"
+msgstr "時間"
 
 msgid "How many"
 msgstr "いくつ"
@@ -6576,6 +6594,9 @@ msgstr "大豆"
 msgid "Spawn the selected (or double-click)"
 msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 
+msgid "Special"
+msgstr "特技"
+
 msgid "Special requests"
 msgstr "特別な注文"
 
@@ -7992,6 +8013,9 @@ msgstr "毛を織って布にし、染めます。"
 msgid "Welcome your first 2 residents"
 msgstr "最初の住人を2人迎える"
 
+msgid "Welcome, %s!"
+msgstr "ようこそ、%sさん！"
+
 msgid "Well-loved"
 msgstr "愛される"
 
@@ -8171,6 +8195,9 @@ msgstr "ウールの布"
 
 msgid "Work here"
 msgstr "ここで働く"
+
+msgid "Works at"
+msgstr "働く場所"
 
 msgid "Works two plots each trip"
 msgstr "1回で2つの畑を手入れ"

@@ -219,12 +219,6 @@ msgstr "%s은(는) 이제 당신의 것: 물건을 놓을 수 있어요."
 msgid "%s joined the farm!"
 msgstr "%s 이(가) 농장에 왔어요!"
 
-msgid "%s joins and starts work."
-msgstr "%s이(가) 합류해서 일을 시작했어요."
-
-msgid "%s joins and starts work: %s."
-msgstr "%s 합류, 일을 시작해요: %s."
-
 msgid "%s joins the market!"
 msgstr "%s이(가) 시장에 합류했어요!"
 
@@ -275,9 +269,6 @@ msgstr "%s 보상!"
 
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
-
-msgid "%s starts work: %s."
-msgstr "%s 일을 시작해요: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s 님이 %s 님의 주문을 받았습니다."
@@ -435,6 +426,9 @@ msgstr "오리 한 마리"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "마을에 부채·연 가게가 있으면 부채를 든 손님이 늘어요."
 
+msgid "A farm helper"
+msgstr "농장 일꾼"
+
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "농장 도우미: 밭, 과수원, 동물을 돌보고 공방을 맡거나 채집합니다. 가장 잘하는 일: %s."
 
@@ -546,6 +540,9 @@ msgstr "새 구역에는 산 허가증이 필요합니다. 시장의 마을 회�
 msgid "A new level"
 msgstr "새 레벨"
 
+msgid "A new member of staff!"
+msgstr "새 직원이 왔습니다!"
+
 msgid "A new order instead."
 msgstr "새 주문으로 바뀌었어요."
 
@@ -630,6 +627,9 @@ msgstr "그곳에는 묘목을 심을 수 없었어요."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "묘목: 풀밭 어디에나 심을 수 있고, 열매를 계속 맺어요."
 
+msgid "A seller"
+msgstr "판매원"
+
 msgid "A seller: runs one of your stalls and sells while you are away."
 msgstr "판매원: 노점 하나를 맡아 당신이 없을 때도 팔아 줍니다."
 
@@ -674,6 +674,9 @@ msgstr "여기에는 나무를 심을 수 없어요: 빈 풀밭을 고르세요.
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "쓰쿠모가미(도구의 정령): 한 가지 일을 스스로 해요: %s."
+
+msgid "A tsukumogami, a tool spirit"
+msgstr "쓰쿠모가미 (도구의 정령)"
 
 msgid "A visitor"
 msgstr "방문객"
@@ -1359,8 +1362,14 @@ msgstr "사면 씨앗을 손에 들어요: 빈 밭 위로 움직여 심어요."
 msgid "By day"
 msgstr "낮"
 
+msgid "By day, 5 am to 7 pm"
+msgstr "낮, 오전 5시부터 오후 7시까지"
+
 msgid "By night"
 msgstr "밤"
+
+msgid "By night, 7 pm to 5 am"
+msgstr "밤, 오후 7시부터 오전 5시까지"
 
 msgid "By place"
 msgstr "가게별"
@@ -2034,6 +2043,9 @@ msgstr "%d일째가 끝났어요"
 msgid "Day / night preview (N)"
 msgstr "낮 / 밤 미리보기 (N)"
 
+msgid "Day and night"
+msgstr "낮과 밤 모두"
+
 msgid "Day customers"
 msgstr "낮 손님"
 
@@ -2117,6 +2129,9 @@ msgstr "방해 금지"
 
 msgid "Do some work"
 msgstr "일을 좀 하기"
+
+msgid "Does it all by itself"
+msgstr "모두 혼자서 해냅니다"
 
 msgid "Don't buy"
 msgstr "사지 않기"
@@ -3482,6 +3497,9 @@ msgstr "더위"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "따뜻한 면, 국, 차가 더 비싸게 팔려요."
+
+msgid "Hours"
+msgstr "시간"
 
 msgid "How many"
 msgstr "수량"
@@ -6576,6 +6594,9 @@ msgstr "콩"
 msgid "Spawn the selected (or double-click)"
 msgstr "선택한 손님 부르기 (또는 더블 클릭)"
 
+msgid "Special"
+msgstr "특기"
+
 msgid "Special requests"
 msgstr "특별 주문"
 
@@ -7992,6 +8013,9 @@ msgstr "털을 짜서 천을 만들고 물들여요."
 msgid "Welcome your first 2 residents"
 msgstr "첫 주민 2명 맞이하기"
 
+msgid "Welcome, %s!"
+msgstr "환영합니다, %s!"
+
 msgid "Well-loved"
 msgstr "사랑받는"
 
@@ -8171,6 +8195,9 @@ msgstr "모직 천"
 
 msgid "Work here"
 msgstr "여기서 일하기"
+
+msgid "Works at"
+msgstr "일하는 곳"
 
 msgid "Works two plots each trip"
 msgstr "한 번에 밭 두 곳"

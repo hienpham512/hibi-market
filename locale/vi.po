@@ -219,12 +219,6 @@ msgstr "%s là của bạn: giờ có thể đặt đồ lên đó."
 msgid "%s joined the farm!"
 msgstr "%s đã về nông trại!"
 
-msgid "%s joins and starts work."
-msgstr "%s gia nhập và bắt đầu làm việc."
-
-msgid "%s joins and starts work: %s."
-msgstr "%s đến và bắt đầu làm: %s."
-
 msgid "%s joins the market!"
 msgstr "%s gia nhập khu chợ!"
 
@@ -275,9 +269,6 @@ msgstr "Phần thưởng %s!"
 
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
-
-msgid "%s starts work: %s."
-msgstr "%s bắt đầu làm: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s đã nhận đơn của %s."
@@ -435,6 +426,9 @@ msgstr "Một con vịt"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Có quầy quạt và diều trong thị trấn thì nhiều khách mang quạt hơn."
 
+msgid "A farm helper"
+msgstr "Người giúp việc nông trại"
+
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "Người giúp việc nông trại: chăm ruộng, vườn cây hay vật nuôi, làm xưởng hoặc hái lượm; giỏi nhất: %s."
 
@@ -546,6 +540,9 @@ msgstr "Khu mới cần giấy phép núi, làm ở tòa thị chính trong ch�
 msgid "A new level"
 msgstr "Cấp độ mới"
 
+msgid "A new member of staff!"
+msgstr "Một nhân viên mới!"
+
 msgid "A new order instead."
 msgstr "Đã đổi sang đơn mới."
 
@@ -630,6 +627,9 @@ msgstr "Không trồng được cây con ở đó."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Cây con: trồng ở đâu trên đồng cỏ cũng được; nó ra quả hết lần này đến lần khác."
 
+msgid "A seller"
+msgstr "Người bán hàng"
+
 msgid "A seller: runs one of your stalls and sells while you are away."
 msgstr "Người bán hàng: trông một sạp của bạn và bán cả khi bạn vắng mặt."
 
@@ -674,6 +674,9 @@ msgstr "Cây không mọc được ở đây: hãy chọn bãi cỏ trống."
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Tsukumogami (linh hồn đồ vật): tự làm một việc: %s."
+
+msgid "A tsukumogami, a tool spirit"
+msgstr "Một tsukumogami, linh hồn đồ vật"
 
 msgid "A visitor"
 msgstr "Một vị khách"
@@ -1359,8 +1362,14 @@ msgstr "Mua xong hạt ở trên tay: rê qua ô đất trống để gieo."
 msgid "By day"
 msgstr "Ban ngày"
 
+msgid "By day, 5 am to 7 pm"
+msgstr "Ban ngày, 5 giờ sáng đến 7 giờ tối"
+
 msgid "By night"
 msgstr "Ban đêm"
+
+msgid "By night, 7 pm to 5 am"
+msgstr "Ban đêm, 7 giờ tối đến 5 giờ sáng"
 
 msgid "By place"
 msgstr "Theo quầy"
@@ -2034,6 +2043,9 @@ msgstr "Ngày %d đã kết thúc"
 msgid "Day / night preview (N)"
 msgstr "Xem ngày / đêm (N)"
 
+msgid "Day and night"
+msgstr "Cả ngày lẫn đêm"
+
 msgid "Day customers"
 msgstr "Khách ban ngày"
 
@@ -2117,6 +2129,9 @@ msgstr "Không làm phiền"
 
 msgid "Do some work"
 msgstr "Làm chút việc"
+
+msgid "Does it all by itself"
+msgstr "Tự làm tất cả"
 
 msgid "Don't buy"
 msgstr "Không mua"
@@ -3482,6 +3497,9 @@ msgstr "Nóng"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Mì nóng, canh và trà bán được giá hơn."
+
+msgid "Hours"
+msgstr "Giờ làm"
 
 msgid "How many"
 msgstr "Bao nhiêu"
@@ -6576,6 +6594,9 @@ msgstr "Đậu nành"
 msgid "Spawn the selected (or double-click)"
 msgstr "Gọi khách đã chọn (hoặc nhấp đúp)"
 
+msgid "Special"
+msgstr "Sở trường"
+
 msgid "Special requests"
 msgstr "Đơn đặc biệt"
 
@@ -7992,6 +8013,9 @@ msgstr "Dệt len thành vải và nhuộm."
 msgid "Welcome your first 2 residents"
 msgstr "Chào đón 2 cư dân đầu tiên"
 
+msgid "Welcome, %s!"
+msgstr "Chào mừng, %s!"
+
 msgid "Well-loved"
 msgstr "được yêu mến"
 
@@ -8171,6 +8195,9 @@ msgstr "Vải len"
 
 msgid "Work here"
 msgstr "Làm ở đây"
+
+msgid "Works at"
+msgstr "Làm việc tại"
 
 msgid "Works two plots each trip"
 msgstr "Hai ô đất mỗi chuyến"

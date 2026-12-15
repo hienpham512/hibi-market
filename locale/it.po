@@ -219,12 +219,6 @@ msgstr "%s è tuo: ora puoi metterci delle cose."
 msgid "%s joined the farm!"
 msgstr "%s è arrivato alla fattoria!"
 
-msgid "%s joins and starts work."
-msgstr "%s si unisce e inizia a lavorare."
-
-msgid "%s joins and starts work: %s."
-msgstr "%s arriva e comincia a lavorare: %s."
-
 msgid "%s joins the market!"
 msgstr "%s si unisce al mercato!"
 
@@ -275,9 +269,6 @@ msgstr "Premio del %s!"
 
 msgid "%s sell for more today."
 msgstr "%s si vendono a più oggi."
-
-msgid "%s starts work: %s."
-msgstr "%s comincia a lavorare: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s ha preso un ordine da %s."
@@ -435,6 +426,9 @@ msgstr "Un'anatra"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Una bancarella di ventagli e aquiloni in città: più clienti hanno un ventaglio."
 
+msgid "A farm helper"
+msgstr "Un aiutante di fattoria"
+
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "Aiutante di fattoria: cura campi, frutteto o animali, gestisce un laboratorio o raccoglie; il suo forte: %s."
 
@@ -546,6 +540,9 @@ msgstr "Una nuova zona richiede un permesso di montagna, preparato al municipio 
 msgid "A new level"
 msgstr "Un nuovo livello"
 
+msgid "A new member of staff!"
+msgstr "Un nuovo membro dello staff!"
+
 msgid "A new order instead."
 msgstr "Un nuovo ordine al suo posto."
 
@@ -630,6 +627,9 @@ msgstr "Lì non si è potuto piantare l'alberello."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Un alberello: piantalo ovunque nel prato; dà frutti più e più volte."
 
+msgid "A seller"
+msgstr "Un venditore"
+
 msgid "A seller: runs one of your stalls and sells while you are away."
 msgstr "Venditore: gestisce una delle tue bancarelle e vende anche quando non ci sei."
 
@@ -674,6 +674,9 @@ msgstr "Qui non può crescere un albero: scegli dell'erba libera."
 
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Uno tsukumogami (spirito di un attrezzo): svolge da solo un lavoro: %s."
+
+msgid "A tsukumogami, a tool spirit"
+msgstr "Uno tsukumogami, uno spirito degli attrezzi"
 
 msgid "A visitor"
 msgstr "Un visitatore"
@@ -1359,8 +1362,14 @@ msgstr "Comprando, i semi vanno in mano: passa sui campi vuoti."
 msgid "By day"
 msgstr "Di giorno"
 
+msgid "By day, 5 am to 7 pm"
+msgstr "Di giorno, dalle 5 alle 19"
+
 msgid "By night"
 msgstr "Di notte"
+
+msgid "By night, 7 pm to 5 am"
+msgstr "Di notte, dalle 19 alle 5"
 
 msgid "By place"
 msgstr "Per posto"
@@ -2034,6 +2043,9 @@ msgstr "Il giorno %d è finito"
 msgid "Day / night preview (N)"
 msgstr "Anteprima giorno / notte (N)"
 
+msgid "Day and night"
+msgstr "Giorno e notte"
+
 msgid "Day customers"
 msgstr "Clienti del giorno"
 
@@ -2117,6 +2129,9 @@ msgstr "Non disturbare"
 
 msgid "Do some work"
 msgstr "Fai un po' di lavoro"
+
+msgid "Does it all by itself"
+msgstr "Fa tutto da solo"
 
 msgid "Don't buy"
 msgstr "Non comprare"
@@ -3482,6 +3497,9 @@ msgstr "Caldo"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Noodle caldi, zuppe e tè si vendono di più."
+
+msgid "Hours"
+msgstr "Orari"
 
 msgid "How many"
 msgstr "Quanti"
@@ -6576,6 +6594,9 @@ msgstr "Soia"
 msgid "Spawn the selected (or double-click)"
 msgstr "Chiama il selezionato (o doppio clic)"
 
+msgid "Special"
+msgstr "Specialità"
+
 msgid "Special requests"
 msgstr "Richieste speciali"
 
@@ -7992,6 +8013,9 @@ msgstr "Tesse la lana in stoffa e la tinge."
 msgid "Welcome your first 2 residents"
 msgstr "Accogli i tuoi primi 2 abitanti"
 
+msgid "Welcome, %s!"
+msgstr "Benvenuto, %s!"
+
 msgid "Well-loved"
 msgstr "amato"
 
@@ -8171,6 +8195,9 @@ msgstr "Panno di lana"
 
 msgid "Work here"
 msgstr "Lavora qui"
+
+msgid "Works at"
+msgstr "Lavora a"
 
 msgid "Works two plots each trip"
 msgstr "Due appezzamenti a ogni giro"

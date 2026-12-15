@@ -113,11 +113,11 @@ func _level_card(lv: int) -> void:
 	card.skills_pressed.connect(func() -> void: Later.after(self, 0.2).connect(open_skill_tree))
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
-		var seller: bool = card.staff.any(func(x: Array) -> bool: return x.size() > 3 and int(x[3]) == StaffData.Role.SELLER)
-		Later.after(self, 0.2).connect(func() -> void:
-			open_staff()
-			if seller and _window != null and is_instance_valid(_window):
-				_window.show_tab(1)))
+		# (D782, the owner: "at level 3 night sellers can be hired: Hire now should open the night side, not the day")
+		var first: Array = card.staff[0] if not card.staff.is_empty() else []
+		var role: int = int(first[3]) if first.size() > 3 else StaffData.Role.SELLER
+		var night: bool = first.size() > 4 and String(first[4]) == "night"
+		Later.after(self, 0.2).connect(func() -> void: open_staff(2 if role == StaffData.Role.HELPER else 1, night)))
 	_show_overlay(card, card.closed)
 
 
@@ -136,7 +136,7 @@ func staff_unlocked_at(lv: int) -> Array:
 				what = tr("A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s.") % _job_name(d.favourite)
 			_:
 				what = tr("A tsukumogami (a tool spirit): does one job by itself: %s.") % _job_name(d.fixed_job)
-		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what, int(d.role)])
+		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what, int(d.role), d.shift])
 	return out
 
 
@@ -444,8 +444,10 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "catch", "item": ""}
 		"waters", "market_land":
 			return {"kind": "land_office", "item": ""}
-		"helpers_day", "helpers_night":
-			return {"kind": "staff", "item": ""}
+		"helpers_day":
+			return {"kind": "staff", "item": "2"}
+		"helpers_night":
+			return {"kind": "staff_night", "item": "2"}
 		"pens":
 			return {"kind": "build_farm", "item": "chicken_coop"}
 		"harvest", "plant", "till", "plant_tree", "farm_plots", "rush_field", "rush_make":
@@ -9234,8 +9236,11 @@ const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard":
 	"orders": "Order keeper", "take_orders": "Order taker"}
 
 
-func open_staff() -> void:
+## `tab`: 0 the hired, 1 sellers, 2 farm helpers; `night`: their By night side (D782).
+func open_staff(tab: int = 0, night: bool = false) -> void:
+	_staff_night = night
 	var w := CatalogWindow.new()
+	w.tab = tab
 	w.title = tr("Staff") + "  ·  " + Money.t(tr("wages %d銭 a day")) % game.wages()
 	# D470 (the owner: "sections: Hired staff, all who are hired; Sellers; Farm helpers; Tsukumo"): the hired first,
 	# the three kinds after it to hire from
@@ -9803,14 +9808,44 @@ func _hire(d: StaffData, job: String = "") -> void:
 	var who := String(r.data.get("who", String(d.id)))  # (D524: the one hired: "<id>#2" for a second one)
 	_sound(&"fanfare")
 	if not d.fixed_job.is_empty():
-		hud.toast(tr("%s joins and starts work.") % tr(d.display_name))
+		_welcome(who, d, d.fixed_job)  # (D783)
 		return
 	if not job.is_empty():
 		var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": job})
-		hud.toast(tr("%s joins and starts work: %s.") % [game.staff_name(who), _job_name(job)] if a.accepted else tr("%s joins the market!") % game.staff_name(who))
 		_refresh_window()
+		if a.accepted:
+			_welcome(who, d, job)
+		else:
+			hud.toast(tr("%s joins the market!") % game.staff_name(who))
 		return
 	_pick_job(who, d)
+
+
+## D783 (the owner: "after hiring and choosing their position, a card of congratulations: where they work, at what
+## time, their character and their role's special").
+const _WORDS_ROLES: Array = ["A seller", "A farm helper", "A tsukumogami, a tool spirit"]  # i18n
+
+
+func _welcome(who: String, d: StaffData, job: String) -> void:
+	var card := WelcomeStaffCard.new()
+	card.portrait = CustomerBook.portrait(StringName(GameState.staff_base(who)))
+	card.who_name = game.staff_name(who)
+	card.role_name = tr(["A seller", "A farm helper", "A tsukumogami, a tool spirit"][clampi(int(d.role), 0, 2)])
+	card.work_name = _job_name(job)
+	card.work_icon = String(JOB_ICONS.get(job, "person"))
+	if job.begins_with("store:"):
+		var t: TownBuildingData = game.lot_type(StringName(job.trim_prefix("store:")))
+		if t != null and not t.icon.is_empty():
+			card.work_icon = t.icon
+	card.hours = tr("By night, 7 pm to 5 am") if d.shift == "night" else (tr("By day, 5 am to 7 pm") if d.shift == "day" else tr("Day and night"))
+	if not d.special.is_empty():
+		var sw: Array = StaffSkills.words(d.special)
+		card.special_name = String(sw[0])
+		card.special_words = String(sw[1]) if sw.size() > 1 else ""
+	elif not d.fixed_job.is_empty():
+		card.special_name = _job_name(d.fixed_job)
+		card.special_words = tr("Does it all by itself")
+	await _show_overlay(card, card.closed)
 
 
 ## D524: the jobs a new hire can do, one button each (the places still without a seller first), and Later.
@@ -9830,12 +9865,12 @@ func _pick_job(who: String, d: StaffData) -> void:
 	picker.on_pick = func(i: int) -> void:
 		var jb: String = jobs[i]
 		var a: BackendResult = await ask(&"assign_staff", {"who": who, "job": jb})
+		_refresh_window()
 		if a.accepted:
 			_sound(&"knock")
-			hud.toast(tr("%s starts work: %s.") % [game.staff_name(who), _job_name(jb)])
+			_welcome(who, d, jb)  # (D783)
 		else:
 			_show_drop(a)
-		_refresh_window()
 	get_tree().root.add_child(picker)
 
 
@@ -11282,10 +11317,12 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 				var mk := places.places.get(&"market") as MarketBase
 				if mk != null:
 					open_land_office(mk)])
-		"staff":
+		"staff", "staff_night":  # (item: the tab; D782: the night side for night helpers)
+			var st_tab: int = int(item) if item.is_valid_int() else 0
+			var st_night: bool = String(t.kind) == "staff_night"
 			goes.append([tr("Staff"), "person", func() -> void:
 				close_window()
-				open_staff()])
+				open_staff(st_tab, st_night)])
 	if goes.is_empty():
 		return
 	var row := HFlowContainer.new()

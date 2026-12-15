@@ -234,7 +234,8 @@ static func parse(material_name: String) -> Look:
 
 ## Replaces every material under `root`. Returns the world positions of
 ## glowing parts (where lantern lights go).
-const CLEAN_OF_SNOW: Array[String] = ["parasol", "umbrella", "wagasa", "karakasa", "bangasa", "nodate"]
+const CLEAN_OF_SNOW: Array[String] = ["parasol", "umbrella", "wagasa", "karakasa", "bangasa", "nodate",
+	"field_plot", "paddy"]  # (D782, the owner: "don't cover the plots in snow, nor the rice paddies")
 static var _clean_copies: Dictionary = {}  # shared material -> its copy without snow (D672)
 
 
