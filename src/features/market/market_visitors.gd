@@ -684,7 +684,7 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 		sp.texture = Icons.get_icon(item)
 		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		sp.shaded = false
-		sp.pixel_size = 0.3 / 256.0
+		sp.pixel_size = 0.2 / 256.0  # (D715: a cup or a dish the size of a hand)
 		dish.add_child(sp)
 	else:
 		var cup := MeshInstance3D.new()
@@ -798,8 +798,14 @@ const EAT_SECONDS: Vector2 = Vector2(6.0, 10.0)
 ## Polish-01 items 13–14: each seat a stall bought adds this much patience to its line; a food buyer eats this long
 ## on a seat, or this long at a rest spot (a bench, or standing) when every seat is taken.
 const SEAT_PATIENCE: float = 6.0
-const EAT_ON_SEAT: Vector2 = Vector2(6.0, 8.0)
-const EAT_RESTING: Vector2 = Vector2(10.0, 12.0)
+## D730 (the owner: "the time to eat or drink ×1.25; an upgrade of the shop makes it shorter"): see consume_time.
+const EAT_ON_SEAT: Vector2 = Vector2(6.0, 8.0) * 1.25
+const EAT_RESTING: Vector2 = Vector2(10.0, 12.0) * 1.25
+
+
+## D730: an upgraded shop's buyers finish sooner: 8% less a level after the first (to 60%).
+static func consume_time(slot: BuildingSlot) -> float:
+	return maxf(0.6, 1.0 - 0.08 * float(maxi(0, (slot.level if slot != null else 1) - 1)))
 var _seats: Dictionary = {}  # "store:i" -> the customer sitting there
 
 
@@ -843,6 +849,20 @@ func _spot_taken(at: Vector3) -> bool:
 		if Vector2(p.x - at.x, p.z - at.z).length() < 0.6:
 			return true
 	return false
+
+
+## D730 (the owner: "the seats for waiting and for eating separate, in the art and the code: those waiting sit to wait,
+## those who bought sit to eat"): a shop with seats has a waiting bench beside its line, as many places as its seats
+## (at least two), apart from the eating seats.
+func wait_seats(slot: BuildingSlot) -> int:
+	var n: int = StallKitchen.seats(market.game, String(slot.id)) if market.game != null else 0
+	return maxi(2, n) if n > 0 else 0
+
+
+## Where waiting place `k` is: beside the line, a step to its side, from the second in line back.
+func wait_seat_spot(slot: BuildingSlot, k: int) -> Vector3:
+	var right: Vector3 = slot.front().cross(Vector3.UP).normalized()
+	return queue_spot(slot, k + 1) - right * 1.1
 
 
 ## Where seat `i` beside a stall is: out to the sides of its line, facing the stall.
@@ -924,6 +944,7 @@ func _meal_steps(c: MarketCharacter, seat: Dictionary, eat: float) -> Array[Dict
 
 ## A free seat near a food stall taken: its steps put into the plan at `at` (true), or none free (false).
 func _take_stall_seat(c: MarketCharacter, plan: Array, at: int, slot: BuildingSlot, eat: float, open_ok: bool) -> bool:
+	eat *= consume_time(slot)  # (D730)
 	var now: int = market.game.now()
 	var seat: Dictionary = _find_meal_seat(c, slot, open_ok, not WeatherRules.open_seats(now))
 	if seat.is_empty():
@@ -1239,7 +1260,8 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 			+ SEAT_PATIENCE * float(StallKitchen.seats(market.game, String(slot.id)))) \
 			* weather_patience(v, slot) \
 			* (StaffSkills.CALM_PATIENCE if StaffSkills.at_store(market.game, String(slot.id), "calm") else 1.0) \
-			* (1.0 + MarketRules.skill_bonus(market.game, "patience"))  # (item 13: seats; #39: weather; polish-03 #24: Market skills)
+			* (1.0 + MarketRules.skill_bonus(market.game, "patience")) \
+			* (1.0 + 0.1 * float(maxi(0, slot.level - 1)))  # (item 13: seats; #39: weather; polish-03 #24: Market skills; D730: an upgraded shop: longer)
 		v["joined"] = Time.get_ticks_msec() / 1000.0
 		v["ready"] = false
 		v.erase("paying")
@@ -1353,9 +1375,9 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 	# D503 (the owner: "while waiting, sit on the store's seats"): further back in a stall's line, a free seat of the
 	# stall is taken to wait on; at their turn they get up and go to the counter
 	if i >= 1 and not v.has("line_seat") and WeatherRules.open_seats(market.game.now() if market.game != null else 0):
-		for k: int in StallKitchen.seats(market.game, store):
-			var key: String = "seat:%s:%d" % [store, k]
-			var at: Vector3 = stall_seat_spot(slot, k)
+		for k: int in wait_seats(slot):  # (D730: the waiting bench by the line, never the eating seats)
+			var key: String = "wait:%s:%d" % [store, k]
+			var at: Vector3 = wait_seat_spot(slot, k)
 			if not _seats.has(key) and _dry(at):
 				_seats[key] = c
 				v["line_seat"] = key
@@ -1398,7 +1420,10 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 			and rng.randf() < 0.35:  # (D231: at the counter: これください！)
 		market.play.audio.say(c, StringName(String(c.get_meta(&"voice_id", ""))), "buy")
 	v.ready = here and i == 0
-	v.patience = float(v.patience) - delta
+	# (D730, the owner: "the waiting time is the time in line until their turn; when it comes, waiting no longer matters
+	# for them: then the serving time, then they eat or drink"): patience runs only while they are behind someone
+	if i >= 1:
+		v.patience = float(v.patience) - delta
 	var empty: bool = market.game != null and not sellable(String(slot.id))
 	if float(v.patience) <= 0.0 or (empty and here):
 		line.remove_at(i)

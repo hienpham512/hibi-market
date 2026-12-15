@@ -8141,3 +8141,29 @@ free seat of any shop or any bench in the market (was within 14 m). A seat stand
 The owner: "why does it keep sending this notification?". The reason's countdown changed every second and each change
 was told again. A reason is told once (its numbers aside), and not at all when what the order lacks is being made or
 queued: it comes by itself.
+
+## D728 — Signs on the highest roof (15 Dec 2026)
+The owner's town hall: its sign stood half inside its tall upper roof. The roof is now the wide parts that start high on
+the building, whatever their height, so the sign stands on the highest ridge.
+
+## D729 — Taken orders read clearly (15 Dec 2026)
+The owner: "make this look better, more logical". Each good shows have/need with the have never past the need ("1/1 ✓",
+green; short in red); under the goods one line: "Ready to deliver" or "Still missing: …"; the time left with its clock;
+the reward under a "Reward" heading; Deliver lit only when it is ready.
+
+## D730 — Waiting seats and eating seats apart; waiting, serving and eating times (15 Dec 2026)
+The owner: "the seats for waiting and for eating separate, in the art and the code; eating and drinking ×1.25; an upgrade
+of the shop: longer waiting, shorter eating, shorter serving; the waiting time is the time in line until their turn,
+then it no longer matters; then serving, then eating; waiting run out: they leave". A shop with seats has a waiting bench
+beside its line (as many places as its seats, at least two; a 待 plaque), used only by those queueing (keys "wait:…");
+its eating seats (each with a little red lacquer tray table) only by those eating or drinking. Patience runs only while
+someone is ahead of them, and is 10% longer a level of the shop; eating and drinking take 1.25× as long, 8% less a level
+(to 60%); serving was already quicker by level (12% a level).
+
+## D731 — The order keeper rushes just enough (15 Dec 2026)
+The owner: "he keeps rushing duplicated things; what he makes is the orders', so just enough for the orders in time".
+What is on its way now counts the animals eating or ready to collect; the keeper rushes from what the orders lack right
+now (all they want, less what is stored and what is ready to collect), and an ingredient only when it is short too; one
+thing a turn, so a rushed hen's egg is counted before anything else is rushed.
+
+## D732 — Old Tetsu a minute a catch (level 1; 50 s at level 2, 40 s at level 3).

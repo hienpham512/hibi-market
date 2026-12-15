@@ -5565,6 +5565,9 @@ msgstr "確認できます！"
 msgid "Ready to collect"
 msgstr "受け取れます"
 
+msgid "Ready to deliver"
+msgstr "届けられます"
+
 msgid "Ready to harvest"
 msgstr "収穫できる"
 
@@ -6434,6 +6437,9 @@ msgstr "段階%d：%d枠、%d%%速い・レベル%d"
 
 msgid "Stepping stones"
 msgstr "飛び石"
+
+msgid "Still missing: %s"
+msgstr "まだ足りない：%s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "日暮れ前に屋台を満たし、妖怪が来たときに品が揃っているように。"

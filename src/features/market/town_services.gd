@@ -51,7 +51,8 @@ static func fishermen(_state: GameState) -> Dictionary:
 const TETSU_HIRE: int = 900
 const TETSU_DAYS: int = 30
 ## D659 (the owner: "each fish about 18 s, shorter as they level up, to 8 s"): his time per catch by level.
-const TETSU_EVERY: Array[int] = [18, 18, 13, 8]
+## D732 (the owner: "Tetsu's fishing time up to a minute each"): a minute a catch at level 1; training still quickens him.
+const TETSU_EVERY: Array[int] = [60, 60, 50, 40]
 ## D701 (the owner: "hire Tetsu as often as the player wants, any time, no cooldown; he stops fishing with 12 fish in
 ## his bag; at a low level, or with no stall, store or restaurant needing fish yet, the player collects them; otherwise he
 ## walks them to each of those places while his bag has fish, and the player can still collect from him on the way (a

@@ -5648,26 +5648,40 @@ func _taken_row(o: Dictionary) -> Control:
 	bar.show_percentage = false
 	bar.modulate = OrderRings.ring_colour(left)
 	col.add_child(bar)
-	var t: Label = UiStyle.label(OrderRings.time_text(int(o.ends) - game.now()), 9, OrderRings.ring_colour(left))
-	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	col.add_child(t)
+	# (D729, the owner: "make this look better, more logical"): the time left with its clock
+	col.add_child(Icons.amount("clock", OrderRings.time_text(int(o.ends) - game.now()), 18.0, OrderRings.ring_colour(left)))
 	row.add_child(col)
 	# (D430, the owner's picture: the row ran off the screen once Cancel was added: the goods wrap three to a line,
 	# the reward and the Change / Cancel buttons are stacked)
+	var mid := VBoxContainer.new()  # (D729: the goods, then one line: ready, or what is still missing)
+	mid.add_theme_constant_override(&"separation", 4)
 	var goods := GridContainer.new()
-	goods.columns = 3
-	goods.add_theme_constant_override(&"h_separation", 8)
+	goods.columns = 4
+	goods.add_theme_constant_override(&"h_separation", 10)
 	goods.add_theme_constant_override(&"v_separation", 4)
+	var missing: Array = []
 	for id: Variant in o.items:
 		var have: int = game.count(StringName(id))
 		var need: int = int(o.items[id])
-		goods.add_child(_good_link(Icons.amount(String(id), "%d/%d" % [have, need], 36.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true), String(id)))
-	row.add_child(goods)
+		# (have / need, the have never past the need: "1/1 ✓", not "20/1")
+		goods.add_child(_good_link(Icons.amount(String(id), ("%d/%d ✓" if have >= need else "%d/%d") % [mini(have, need), need], 36.0,
+			UiStyle.GOOD if have >= need else UiStyle.ERROR, true), String(id)))
+		if have < need:
+			missing.append("%s ×%d" % [_thing_name(String(id)), need - have])
+	mid.add_child(goods)
+	var ready: bool = OrderRules.ready_to_deliver(game, o)
+	var state_l: Label = _plain(tr("Ready to deliver") if ready else tr("Still missing: %s") % ", ".join(missing), 9,
+		UiStyle.GOOD if ready else Color(1.0, 0.72, 0.5))
+	state_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	state_l.custom_minimum_size = Vector2(260, 0)
+	mid.add_child(state_l)
+	row.add_child(mid)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	var pay := VBoxContainer.new()
 	pay.alignment = BoxContainer.ALIGNMENT_CENTER
+	pay.add_child(_plain(tr("Reward"), 8, Color(UiPanel.TEXT, 0.65)))
 	pay.add_child(Icons.amount("coin", str(int(o.coins)), 24.0))
 	if int(o.fox) > 0:
 		pay.add_child(Icons.amount("kokorozuke", str(int(o.fox)), 24.0))
@@ -5678,7 +5692,7 @@ func _taken_row(o: Dictionary) -> Control:
 	tools.add_child(_cancel_button(o))  # (D420; D437, the owner 13 Dec: "a taken order has no Change": only Cancel)
 	row.add_child(tools)
 	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
-	b.disabled = not OrderRules.ready_to_deliver(game, o)
+	b.disabled = not ready  # (only lit when every good is there)
 	var id_text := String(o.id)
 	b.pressed.connect(func() -> void: _deliver(id_text))
 	row.add_child(Icons.captioned(b, tr("Deliver"), 56.0))
@@ -8880,48 +8894,90 @@ func open_helper_info(who: String) -> void:
 ## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
 ## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
 func _keeper_rush(who: String, need_in: Dictionary) -> bool:
-	# (D721, the owner: "the order keeper allowed to rush has to use it": what the orders wait on, and what those are
-	# made from (two steps down); a workshop's batch rushed when it, or one queued behind it there, is wanted)
-	var need: Dictionary = need_in.duplicate()
+	# (D721, the owner: "the order keeper allowed to rush has to use it"; D731: "he keeps rushing the same things: what he
+	# makes is the orders', so he makes just enough for the orders in time, no more"): what the orders still lack right
+	# now (all they want, less what is stored and what is ready to collect: a rushed hen's egg, a done batch, a ripe
+	# field), and what that is made from when it too is short; each thing rushed takes its yield off what is lacking,
+	# so nothing is rushed twice for the same need
+	var short: Dictionary = _keeper_short_now()
+	var on_way: Dictionary = MarketRules.coming(game)
 	for _depth: int in 2:
-		for id: Variant in need.keys():
+		for id: Variant in short.keys():
 			for rc0: RecipeData in game.recipes.values():
-				if String(rc0.output) == String(id):
-					for input: Variant in rc0.inputs:
-						need[String(input)] = true
-					break
-	var tries: Array = []  # [kind, key]
+				if String(rc0.output) != String(id):
+					continue
+				var batches: int = int(ceil(float(int(short[id])) / float(maxi(1, rc0.output_count))))
+				for input: Variant in rc0.inputs:
+					var lack: int = int(rc0.inputs[input]) * batches - game.count(StringName(String(input))) - int(on_way.get(String(input), 0))
+					if lack > 0:
+						short[String(input)] = maxi(int(short.get(String(input), 0)), lack)
+				break
+	if short.is_empty():
+		return false
+	var tries: Array = []  # [kind, key, item, yield]
 	for key: Variant in game.fields:
-		if need.has(String((game.fields[key] as Dictionary).get("crop", ""))):
-			tries.append(["field", String(key)])
+		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
+		if crop != null and short.has(String(crop.id)) and MarketRules.rush_left(game, "field", String(key)) > 0:
+			tries.append(["field", String(key), String(crop.id), crop.harvest])
 	for ws: Variant in game.crafting:
-		var wanted: bool = false
 		var rc: RecipeData = game.recipes.get(StringName(String((game.crafting[ws] as Dictionary).get("recipe", "")))) as RecipeData
-		if rc != null and need.has(String(rc.output)):
-			wanted = true
-		for q: Variant in (game.queues.get(ws, []) as Array):
-			var rq: RecipeData = game.recipes.get(StringName(String((q as Dictionary).get("recipe", "") if q is Dictionary else q))) as RecipeData
-			if rq != null and need.has(String(rq.output)):
-				wanted = true
-		if wanted:
-			tries.append(["craft", String(ws)])
+		var wanted: String = String(rc.output) if rc != null and short.has(String(rc.output)) else ""
+		if wanted.is_empty():
+			for q: Variant in (game.queues.get(ws, []) as Array):
+				var rq: RecipeData = game.recipes.get(StringName(String((q as Dictionary).get("recipe", "") if q is Dictionary else q))) as RecipeData
+				if rq != null and short.has(String(rq.output)):
+					wanted = String(rq.output)
+					break
+		if not wanted.is_empty() and MarketRules.rush_left(game, "craft", String(ws)) > 0:
+			tries.append(["craft", String(ws), wanted, rc.output_count if rc != null and String(rc.output) == wanted else 0])
 	for pen: String in MarketRules.ANIMALS.keys():
-		if need.has(String(MarketRules.ANIMALS[pen].product)):
-			for i: int in MarketRules.pen(game, pen).size():
-				tries.append(["animal", "%s:%d" % [pen, i]])
+		for i: int in MarketRules.pen(game, pen).size():
+			var product: String = MarketRules.animal_product(game, pen, i)
+			if short.has(product) and MarketRules.animal_state(game, pen, i) == "eating" and MarketRules.rush_left(game, "animal", "%s:%d" % [pen, i]) > 0:
+				tries.append(["animal", "%s:%d" % [pen, i], product, 1])
 	for plot: Variant in game.orchard:
 		var tt: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
-		if tt != null and need.has(String(tt.fruit)):
-			tries.append(["tree", String(plot)])
+		if tt != null and short.has(String(tt.fruit)) and MarketRules.rush_left(game, "tree", String(plot)) > 0:
+			tries.append(["tree", String(plot), String(tt.fruit), 2])
 	for t: Array in tries:
-		if MarketRules.rush_left(game, String(t[0]), String(t[1])) <= 0:
-			continue
+		var item: String = String(t[2])
+		if int(short.get(item, 0)) <= 0:
+			continue  # (already covered by what was rushed before it)
 		var r: BackendResult = await _staff_ask(&"rush", {"kind": String(t[0]), "key": String(t[1]), "pay": "coins"}, who)
 		if r.accepted:
 			return true
 		if r.error == &"rush_cap" or r.error == &"not_allowed" or r.error == &"not_enough_coins":
 			return false
-	return await _keeper_make_room(who, need)
+	return await _keeper_make_room(who, need_in)
+
+
+## D731: what the keeper's orders want now, less what is stored and what is ready to collect: item -> how many short.
+func _keeper_short_now() -> Dictionary:
+	var want: Dictionary = {}
+	for e: Variant in MarketRules.keeper_queue(game):
+		for id: Variant in ((e as Dictionary).items as Dictionary):
+			want[String(id)] = int(want.get(String(id), 0)) + int(e.items[id])
+	var ready: Dictionary = {}
+	for pen: String in MarketRules.ANIMALS.keys():
+		for i: int in MarketRules.pen(game, pen).size():
+			if MarketRules.animal_state(game, pen, i) == "ready":
+				var p: String = MarketRules.animal_product(game, pen, i)
+				ready[p] = int(ready.get(p, 0)) + 1
+	for ws: Variant in game.crafting:
+		var job: Dictionary = game.crafting[ws]
+		var rc: RecipeData = game.recipes.get(StringName(String(job.get("recipe", "")))) as RecipeData
+		if rc != null and game.now() >= int(job.get("start", 0)) + int(job.get("seconds", 0)):
+			ready[String(rc.output)] = int(ready.get(String(rc.output), 0)) + rc.output_count
+	for key: Variant in game.fields:
+		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
+		if crop != null and MarketRules.growth(game, String(key)) >= 1.0:
+			ready[String(crop.id)] = int(ready.get(String(crop.id), 0)) + crop.harvest
+	var out: Dictionary = {}
+	for id: Variant in want:
+		var lack: int = int(want[id]) - game.count(StringName(String(id))) - int(ready.get(String(id), 0))
+		if lack > 0:
+			out[String(id)] = lack
+	return out
 
 
 ## D722 (the owner: "no free plot or factory slot: the order keeper rushes the plots and slots to free them for the
@@ -14973,6 +15029,48 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 		seat.position = Vector3(at.x, market.walk_height(at.x, at.z), at.z)
 		seat.look_at(seat.global_position + slot.front(), Vector3.UP)
 		ToonMaterials.apply(seat)
+		if not restaurant:  # (D730: an eating seat: a little red lacquer tray table before it)
+			var table := MeshInstance3D.new()
+			var top := BoxMesh.new()
+			top.size = Vector3(0.42, 0.05, 0.32)
+			table.mesh = top
+			var lacquer := StandardMaterial3D.new()
+			lacquer.albedo_color = Color(0.62, 0.12, 0.1)
+			lacquer.roughness = 0.35
+			table.material_override = lacquer
+			holder.add_child(table)
+			table.position = seat.position - slot.front() * 0.55 + Vector3(0, 0.42, 0)
+			var leg := MeshInstance3D.new()
+			var lm := BoxMesh.new()
+			lm.size = Vector3(0.06, 0.4, 0.06)
+			leg.mesh = lm
+			leg.material_override = lacquer
+			holder.add_child(leg)
+			leg.position = table.position - Vector3(0, 0.22, 0)
+	if not restaurant:  # (D730: the waiting bench by the line: plain wood, a 待 plaque, apart from the eating seats)
+		for k: int in market.visitors.wait_seats(slot):
+			var wat: Vector3 = market.visitors.wait_seat_spot(slot, k)
+			if scene == null or market.walk_height(wat.x, wat.z) < LookDev.WATER_LEVEL + 0.05:
+				continue
+			var wseat: Node3D = scene.instantiate()
+			wseat.scale = Vector3(0.7, 1.0, 0.7)
+			holder.add_child(wseat)
+			wseat.position = Vector3(wat.x, market.walk_height(wat.x, wat.z), wat.z)
+			wseat.look_at(wseat.global_position + slot.front(), Vector3.UP)
+			ToonMaterials.apply(wseat)
+			if k == 0:
+				var plaque := Label3D.new()
+				plaque.text = "待"
+				plaque.font = UiStyle.TITLE_FONT
+				plaque.font_size = 48
+				plaque.pixel_size = 0.006
+				plaque.modulate = Color(0.2, 0.12, 0.08)
+				plaque.outline_size = 10
+				plaque.outline_modulate = Color(0.95, 0.88, 0.72)
+				plaque.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+				plaque.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				holder.add_child(plaque)
+				plaque.position = wseat.position + Vector3(0, 0.95, 0)
 
 
 ## Polish-01 item 18: Rush buttons on a bubble: finish now for coins, or for kokorozuke (night customers' tips).

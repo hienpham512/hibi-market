@@ -2826,6 +2826,14 @@ static func coming(state: GameState) -> Dictionary:
 		var crop: ItemData = state.items.get(StringName(String((state.fields[key] as Dictionary).get("crop", "")))) as ItemData
 		if crop != null and growth(state, String(key)) >= 0.0:
 			out[String(crop.id)] = int(out.get(String(crop.id), 0)) + crop.harvest
+	# (D731, the owner: "the order keeper keeps rushing the same things": the animals eating, or ready to collect, count
+	# as on their way too: rushed once, their goods are the order's, not rushed again)
+	for pen_id: String in ANIMALS.keys():
+		var list: Array = pen(state, pen_id)
+		for i: int in list.size():
+			if int(list[i]) != 0:
+				var product: String = animal_product(state, pen_id, i)
+				out[product] = int(out.get(product, 0)) + 1
 	return out
 
 

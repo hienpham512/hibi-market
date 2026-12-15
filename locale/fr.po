@@ -5565,6 +5565,9 @@ msgstr "Prêt à vérifier !"
 msgid "Ready to collect"
 msgstr "Prêt à récolter"
 
+msgid "Ready to deliver"
+msgstr "Prête à livrer"
+
 msgid "Ready to harvest"
 msgstr "Prêt à récolter"
 
@@ -6434,6 +6437,9 @@ msgstr "Étape %d : %d places, %d%% plus rapide · niveau %d"
 
 msgid "Stepping stones"
 msgstr "Pas japonais"
+
+msgid "Still missing: %s"
+msgstr "Il manque encore : %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Garnissez vos étals avant le crépuscule, pour qu'ils soient pleins à l'arrivée des esprits."

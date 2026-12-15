@@ -5565,6 +5565,9 @@ msgstr "Có thể kiểm tra!"
 msgid "Ready to collect"
 msgstr "Sẵn sàng để nhận"
 
+msgid "Ready to deliver"
+msgstr "Sẵn sàng giao"
+
 msgid "Ready to harvest"
 msgstr "Sẵn sàng thu hoạch"
 
@@ -6434,6 +6437,9 @@ msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
 
 msgid "Stepping stones"
 msgstr "Đá bước"
+
+msgid "Still missing: %s"
+msgstr "Còn thiếu: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Bày đầy sạp trước hoàng hôn, để khi yêu quái tới là có hàng."

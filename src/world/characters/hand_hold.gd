@@ -16,7 +16,7 @@ extends SkeletonModifier3D
 const UPPER_DIR: Vector3 = Vector3(-0.18, -0.92, 0.34)
 const LOWER_DIR: Vector3 = Vector3(0.12, 0.22, 1.0)
 const LOWER_DIR_HIGH: Vector3 = Vector3(0.05, 0.75, 0.7)
-const LOWER_DIR_MOUTH: Vector3 = Vector3(0.35, 0.92, 0.35)
+const LOWER_DIR_MOUTH: Vector3 = Vector3(0.25, 0.55, 0.8)  # (to the chin: short chibi arms; never over the head)
 ## The empty arm at rest: down by the body, a little out and a little forward.
 const REST_DIR: Vector3 = Vector3(-0.14, -0.98, 0.08)
 const REST_AMOUNT: float = 0.5
@@ -125,7 +125,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		var lower: Vector3 = LOWER_DIR_HIGH if high else LOWER_DIR
 		if eating:  # (up to the mouth and down, again and again)
 			var k: float = maxf(0.0, sin(_t * TAU / EAT_PERIOD)) ** 2
-			lower = LOWER_DIR.lerp(LOWER_DIR_MOUTH, k)
+			lower = LOWER_DIR.lerp(LOWER_DIR_MOUTH, k * 0.7)
 		_aim(skel, _upper, (to_skel * _mirror(UPPER_DIR)).normalized(), _amount)
 		_aim(skel, _lower, (to_skel * _mirror(lower)).normalized(), _amount)
 	elif _rest > 0.001:  # (an empty arm, still: closer in by the body)

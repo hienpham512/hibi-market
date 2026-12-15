@@ -121,7 +121,7 @@ func test_old_tetsu() -> void:  # (D656, D659: Old Tetsu at a market water part)
 	assert_eq(until - game.now(), TownServices.TETSU_DAYS * MarketRules.MARKET_SECONDS, "for 30 game days")
 	assert_true(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).accepted, "hired again any time")
 	assert_eq(int(game.tetsu[part].until) - until, TownServices.TETSU_DAYS * MarketRules.MARKET_SECONDS, "the days added on")
-	assert_eq(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).error, &"not_ready", "18 s a catch at level 1")
+	assert_eq(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).error, &"not_ready", "a minute a catch at level 1 (D732)")
 	game.tetsu[part]["next"] = 0
 	var c: BackendResult = backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
 	assert_true(c.accepted and TownServices.basket_count(game.tetsu[part]) >= 1, "into his bag")

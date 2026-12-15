@@ -5565,6 +5565,9 @@ msgstr "可以查看了！"
 msgid "Ready to collect"
 msgstr "可以收取"
 
+msgid "Ready to deliver"
+msgstr "可以交付"
+
 msgid "Ready to harvest"
 msgstr "可收获"
 
@@ -6434,6 +6437,9 @@ msgstr "阶段 %d：%d 个位置，快 %d%% · 等级 %d"
 
 msgid "Stepping stones"
 msgstr "踏脚石"
+
+msgid "Still missing: %s"
+msgstr "还缺：%s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "黄昏前给摊位上满货，妖怪来时货架是满的。"

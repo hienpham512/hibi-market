@@ -5565,6 +5565,9 @@ msgstr "확인할 수 있어요!"
 msgid "Ready to collect"
 msgstr "받을 수 있어요"
 
+msgid "Ready to deliver"
+msgstr "배달할 수 있어요"
+
 msgid "Ready to harvest"
 msgstr "수확 가능"
 
@@ -6434,6 +6437,9 @@ msgstr "%d단계: %d칸, %d%% 빠름 · 레벨 %d"
 
 msgid "Stepping stones"
 msgstr "징검돌"
+
+msgid "Still missing: %s"
+msgstr "아직 부족: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "해 질 녘 전에 가판대를 채워 두면 요괴가 올 때 가득해요."

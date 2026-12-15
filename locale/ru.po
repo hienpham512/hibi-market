@@ -5565,6 +5565,9 @@ msgstr "Можно проверить!"
 msgid "Ready to collect"
 msgstr "Можно забрать"
 
+msgid "Ready to deliver"
+msgstr "Можно доставить"
+
 msgid "Ready to harvest"
 msgstr "Готово к сбору"
 
@@ -6434,6 +6437,9 @@ msgstr "Ступень %d: %d мест, на %d%% быстрее · уровен
 
 msgid "Stepping stones"
 msgstr "Камни-ступени"
+
+msgid "Still missing: %s"
+msgstr "Ещё не хватает: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Наполните прилавки до заката, чтобы к приходу духов всё было."

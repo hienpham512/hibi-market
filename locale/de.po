@@ -5565,6 +5565,9 @@ msgstr "Bereit zum Nachsehen!"
 msgid "Ready to collect"
 msgstr "Bereit zum Abholen"
 
+msgid "Ready to deliver"
+msgstr "Bereit zur Lieferung"
+
 msgid "Ready to harvest"
 msgstr "Erntereif"
 
@@ -6434,6 +6437,9 @@ msgstr "Stufe %d: %d Plätze, %d%% schneller · Stufe %d"
 
 msgid "Stepping stones"
 msgstr "Trittsteine"
+
+msgid "Still missing: %s"
+msgstr "Es fehlt noch: %s"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Fülle deine Stände vor der Dämmerung, damit sie voll sind, wenn die Geister kommen."

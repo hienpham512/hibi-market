@@ -636,15 +636,18 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 		return
 	var span: float = maxf(whole.size.x, whole.size.z)
 	var ridge_top: float = -INF
-	for b: AABB in parts:  # (the roof: wide, and not a piece running the building's whole height)
-		if maxf(b.size.x, b.size.z) >= span * 0.4 and b.size.y <= maxf(2.5, whole.size.y * 0.5):
+	# (the roof: wide parts that start high on the building; a piece running its whole height, from the ground, is not;
+	# D728, the owner's town hall: a tall upper roof counts, so the sign is on the highest ridge, never half inside it)
+	for b: AABB in parts:
+		if maxf(b.size.x, b.size.z) >= span * 0.3 and b.position.y > whole.position.y + whole.size.y * 0.3:
 			ridge_top = maxf(ridge_top, b.end.y)
 	if ridge_top == -INF:
 		ridge_top = whole.end.y
 	var roof := AABB()
 	var roof_found := false
-	for b: AABB in parts:
-		if b.end.y >= ridge_top - whole.size.y * 0.3 and maxf(b.size.x, b.size.z) >= span * 0.4 and b.end.y <= ridge_top + 0.01:
+	for b: AABB in parts:  # (the highest roof's own extent: its ridge runs along it)
+		if b.end.y >= ridge_top - 0.6 and maxf(b.size.x, b.size.z) >= span * 0.3 and b.end.y <= ridge_top + 0.01 \
+				and b.position.y > whole.position.y + whole.size.y * 0.3:
 			roof = b if not roof_found else roof.merge(b)
 			roof_found = true
 	var box: AABB = roof if roof_found else whole
