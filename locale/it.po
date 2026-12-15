@@ -18,6 +18,9 @@ msgstr "%d %s fatti: nel magazzino."
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d semi di %s in mano: passa sui campi vuoti per piantare."
 
+msgid "%d %s under way  ·  next ready in %s  ·  stored %d"
+msgstr "%d %s in corso · il prossimo tra %s · in magazzino %d"
+
 msgid "%d (you have %d)"
 msgstr "%d (ne hai %d)"
 
@@ -158,12 +161,6 @@ msgstr "%d銭 l'uno · %d usi"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d al giorno"
-
-msgid "%s  ·  stored %d"
-msgstr "%s · in magazzino %d"
-
-msgid "%s  ·  stored %d  ·  on shelves %d"
-msgstr "%s · in magazzino %d · sugli scaffali %d"
 
 msgid "%s Farm"
 msgstr "Fattoria di %s"
@@ -731,6 +728,9 @@ msgstr "Avvisami in background (navi, bancarelle esaurite)"
 
 msgid "All"
 msgstr "Tutti"
+
+msgid "All %d"
+msgstr "Tutti %d"
 
 msgid "All customers %d/%d"
 msgstr "Tutti i clienti %d/%d"
@@ -2411,9 +2411,6 @@ msgstr "Gli animali della fattoria"
 
 msgid "Farm helpers"
 msgstr "Aiutanti della fattoria"
-
-msgid "Farm making"
-msgstr "Produzione in fattoria"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Il personale della fattoria cura colture, animali e frutteto; ognuno è pagato ogni giorno."
@@ -4212,9 +4209,6 @@ msgstr "Oggi c'è la fiera! Più clienti; vendi 30 prodotti per il premio."
 msgid "Market gardener"
 msgstr "Ortolano"
 
-msgid "Market sale"
-msgstr "Saldi al mercato"
-
 msgid "Market shop"
 msgstr "Negozio del mercato"
 
@@ -4644,6 +4638,9 @@ msgstr "Nessun giorno è ancora finito."
 msgid "No decorations stored."
 msgstr "Nessuna decorazione in deposito."
 
+msgid "No fruit on its way: plant trees in the orchard first."
+msgstr "Nessun frutto in arrivo: pianta prima alberi nel frutteto."
+
 msgid "No job"
 msgstr "Nessun lavoro"
 
@@ -4821,6 +4818,9 @@ msgstr "Oggi non c'è niente di prima a cui tornare."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Niente per questo posto nel magazzino: coltiva o prepara qualcosa alla fattoria."
 
+msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
+msgstr "Niente sta crescendo: pianta, cura gli alberi o dai da mangiare agli animali prima."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Ancora niente in magazzino: scegli una categoria per comprare."
 
@@ -4830,6 +4830,9 @@ msgstr "Nulla del carrello viene acquistato."
 msgid "Nothing is finished yet"
 msgstr "Non c'è ancora niente di pronto"
 
+msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
+msgstr "Niente è in saldo. Metti merci in saldo nella scheda Mercato, o con Saldo nell'Allestimento di un negozio."
+
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Non c'è ancora niente esposto: tocca una bancarella e scegli cosa vendere, oppure usa Come ieri."
 
@@ -4838,6 +4841,9 @@ msgstr "Non resta nulla in questo capitolo: il prossimo inizia presto."
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Niente di nuovo. Mance, ritrovamenti rari, bancarelle esaurite e navi vengono segnalati qui; spariscono dopo un giorno di gioco."
+
+msgid "Nothing of it is growing now: plant, or feed the animals, first."
+msgstr "Niente di questo sta crescendo: pianta, o dai da mangiare agli animali, prima."
 
 msgid "Nothing of this kind in the storehouse yet."
 msgstr "Ancora niente di questo tipo nel magazzino."
@@ -5000,6 +5006,9 @@ msgstr "Sullo scaffale: %d"
 
 msgid "On or under the water"
 msgstr "Sopra o sotto l'acqua"
+
+msgid "On sale"
+msgstr "In saldo"
 
 msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
 msgstr "In saldo, i clienti prendono prima quella merce, e più sconto, più in fretta si vende. Fino a 3 per tipo di negozio."
@@ -5517,6 +5526,12 @@ msgstr "Ordine prioritario: %s"
 msgid "Priority order…"
 msgstr "Ordine prioritario…"
 
+msgid "Priority: %s"
+msgstr "Priorità: %s"
+
+msgid "Priority…"
+msgstr "Priorità…"
+
 msgid "Profit of the day"
 msgstr "Profitto del giorno"
 
@@ -5900,6 +5915,9 @@ msgstr "Corda"
 
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "Fa commissioni: porta merce tra fattoria e mercato."
+
+msgid "Rush"
+msgstr "Accelera"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Accelerare costa il 5% in meno per grado."
@@ -6453,11 +6471,20 @@ msgstr "Speciale ×2"
 msgid "Special: %s sells for double"
 msgstr "Speciale: %s si vende al doppio"
 
+msgid "Sped up: %d of %s."
+msgstr "Accelerato: %d di %s."
+
 msgid "Speed tip"
 msgstr "Mancia per la rapidità"
 
+msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
+msgstr "Accelera ciò che cresce: scegli quanti e quanto più in fretta; più veloce, più caro. Subito costa anche kokorozuke."
+
 msgid "Speed ×%.2f"
 msgstr "Velocità ×%.2f"
+
+msgid "Speeds up those under way, the soonest first: %d %s now."
+msgstr "Accelera quelli in corso, i più vicini prima: %d %s ora."
 
 msgid "Spend more points in this branch first."
 msgstr "Spendi prima più punti in questo ramo."
@@ -8187,6 +8214,12 @@ msgstr "circa %d s"
 msgid "ago"
 msgstr "fa"
 
+msgid "all ready in %s"
+msgstr "tutto pronto tra %s"
+
+msgid "animals"
+msgstr "animali"
+
 msgid "at the counter"
 msgstr "al banco"
 
@@ -8409,6 +8442,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "niente"
 
+msgid "on sale %d/%d"
+msgstr "in saldo %d/%d"
+
 msgid "on the shelf %d  ·  stored %d"
 msgstr "sullo scaffale %d  ·  in magazzino %d"
 
@@ -8493,6 +8529,12 @@ msgstr "esaurito alle %s"
 msgid "special ×%d"
 msgstr "speciale ×%d"
 
+msgid "stored %d"
+msgstr "in magazzino %d"
+
+msgid "stored %d  ·  on shelves %d"
+msgstr "in magazzino %d · sugli scaffali %d"
+
 msgid "sweet treats"
 msgstr "dolci"
 
@@ -8516,6 +8558,9 @@ msgstr "tofu"
 
 msgid "tofu goods"
 msgstr "prodotti di tofu"
+
+msgid "trees"
+msgstr "alberi"
 
 msgid "umbrella"
 msgstr "ombrelli"

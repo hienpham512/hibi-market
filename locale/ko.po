@@ -18,6 +18,9 @@ msgstr "%d개의 %s 완성: 창고에 있습니다."
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
 
+msgid "%d %s under way  ·  next ready in %s  ·  stored %d"
+msgstr "%d%s 진행 중 · 다음은 %s 후 · 창고 %d"
+
 msgid "%d (you have %d)"
 msgstr "%d (보유 %d)"
 
@@ -158,12 +161,6 @@ msgstr "개당 %d銭 · %d회 사용"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 하루 %d"
-
-msgid "%s  ·  stored %d"
-msgstr "%s · 창고 %d"
-
-msgid "%s  ·  stored %d  ·  on shelves %d"
-msgstr "%s · 창고 %d · 진열 %d"
 
 msgid "%s Farm"
 msgstr "%s 농장"
@@ -731,6 +728,9 @@ msgstr "백그라운드 알림(배, 품절)"
 
 msgid "All"
 msgstr "전체"
+
+msgid "All %d"
+msgstr "전부 %d"
 
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
@@ -2411,9 +2411,6 @@ msgstr "농장 동물"
 
 msgid "Farm helpers"
 msgstr "농장 일꾼"
-
-msgid "Farm making"
-msgstr "농장 제작"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "농장 직원이 작물, 동물, 과수원을 돌봐 줘요. 급여는 매일."
@@ -4212,9 +4209,6 @@ msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요
 msgid "Market gardener"
 msgstr "채소 농부"
 
-msgid "Market sale"
-msgstr "시장 세일"
-
 msgid "Market shop"
 msgstr "시장 상점"
 
@@ -4644,6 +4638,9 @@ msgstr "아직 끝난 날이 없어요."
 msgid "No decorations stored."
 msgstr "보관한 장식이 없어요."
 
+msgid "No fruit on its way: plant trees in the orchard first."
+msgstr "열리는 중인 과일이 없습니다: 먼저 과수원에 나무를 심으세요."
+
 msgid "No job"
 msgstr "일 없음"
 
@@ -4821,6 +4818,9 @@ msgstr "오늘은 더 이전으로 돌아갈 시간이 없어요."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
+msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
+msgstr "지금 자라는 것이 없습니다: 먼저 작물을 심거나, 나무를 돌보거나, 동물에게 먹이를 주세요."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "보관함이 비었어요: 분류를 골라 사세요."
 
@@ -4830,6 +4830,9 @@ msgstr "장바구니 물건은 사지 않아요."
 msgid "Nothing is finished yet"
 msgstr "아직 완성된 게 없어요"
 
+msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
+msgstr "세일 중인 상품이 없습니다. 시장 탭이나 가게 준비의 세일에서 설정하세요."
+
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "아직 아무것도 내놓지 않았어요. 가게를 눌러 팔 것을 고르거나 '어제와 같게'를 쓰세요."
 
@@ -4838,6 +4841,9 @@ msgstr "이 챕터에서 할 일은 끝났어요. 곧 다음 챕터가 시작돼
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "새 소식이 없어요. 팁, 희귀한 발견, 품절된 노점과 배 소식이 여기 표시되며, 게임 속 하루가 지나면 사라져요."
+
+msgid "Nothing of it is growing now: plant, or feed the animals, first."
+msgstr "지금 그것은 자라고 있지 않습니다: 먼저 심거나 동물에게 먹이를 주세요."
 
 msgid "Nothing of this kind in the storehouse yet."
 msgstr "아직 창고에 이 종류의 물건이 없어요."
@@ -5000,6 +5006,9 @@ msgstr "진열대에: %d"
 
 msgid "On or under the water"
 msgstr "물 위 또는 물속"
+
+msgid "On sale"
+msgstr "세일 중"
 
 msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
 msgstr "세일 중인 상품은 손님이 먼저 사고, 많이 깎을수록 빨리 팔립니다. 가게 종류마다 3개까지."
@@ -5517,6 +5526,12 @@ msgstr "우선 주문: %s"
 msgid "Priority order…"
 msgstr "우선 주문…"
 
+msgid "Priority: %s"
+msgstr "우선: %s"
+
+msgid "Priority…"
+msgstr "우선…"
+
 msgid "Profit of the day"
 msgstr "오늘의 이익"
 
@@ -5900,6 +5915,9 @@ msgstr "밧줄"
 
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "심부름: 농장과 시장 사이에서 물건을 날라요."
+
+msgid "Rush"
+msgstr "서두르기"
 
 msgid "Rush costs 5% less a rank."
 msgstr "랭크마다 서두르기 비용이 5% 줄어요."
@@ -6453,11 +6471,20 @@ msgstr "오늘의 상품 ×2"
 msgid "Special: %s sells for double"
 msgstr "오늘의 특선: %s 두 배 가격"
 
+msgid "Sped up: %d of %s."
+msgstr "서둘렀습니다: %d개 (%s)."
+
 msgid "Speed tip"
 msgstr "빠른 배달 팁"
 
+msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
+msgstr "자라는 것을 서두릅니다: 개수와 속도를 고르세요. 빠를수록 비쌉니다. 즉시는 마음 값도 듭니다."
+
 msgid "Speed ×%.2f"
 msgstr "속도 ×%.2f"
+
+msgid "Speeds up those under way, the soonest first: %d %s now."
+msgstr "진행 중인 것을 빨리 끝나는 것부터 서두릅니다: 지금 %d%s."
 
 msgid "Spend more points in this branch first."
 msgstr "먼저 이 계열에 포인트를 더 쓰세요."
@@ -8187,6 +8214,12 @@ msgstr "약 %d초"
 msgid "ago"
 msgstr "전"
 
+msgid "all ready in %s"
+msgstr "전부 %s 후"
+
+msgid "animals"
+msgstr "마리"
+
 msgid "at the counter"
 msgstr "계산대에서"
 
@@ -8409,6 +8442,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "없음"
 
+msgid "on sale %d/%d"
+msgstr "세일 중 %d/%d"
+
 msgid "on the shelf %d  ·  stored %d"
 msgstr "진열대 %d  ·  창고 %d"
 
@@ -8493,6 +8529,12 @@ msgstr "%s에 매진"
 msgid "special ×%d"
 msgstr "특가 ×%d"
 
+msgid "stored %d"
+msgstr "창고 %d"
+
+msgid "stored %d  ·  on shelves %d"
+msgstr "창고 %d · 진열 %d"
+
 msgid "sweet treats"
 msgstr "과자"
 
@@ -8516,6 +8558,9 @@ msgstr "두부"
 
 msgid "tofu goods"
 msgstr "두부 제품"
+
+msgid "trees"
+msgstr "그루"
 
 msgid "umbrella"
 msgstr "우산"

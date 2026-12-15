@@ -18,6 +18,9 @@ msgstr "%d %s fabriqués : dans l'entrepôt."
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d graines de %s en main : passez sur les parcelles vides pour planter."
 
+msgid "%d %s under way  ·  next ready in %s  ·  stored %d"
+msgstr "%d %s en cours · prochain dans %s · en stock %d"
+
 msgid "%d (you have %d)"
 msgstr "%d (vous avez %d)"
 
@@ -158,12 +161,6 @@ msgstr "%d銭 pièce · %d utilisations"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d par jour"
-
-msgid "%s  ·  stored %d"
-msgstr "%s · en stock %d"
-
-msgid "%s  ·  stored %d  ·  on shelves %d"
-msgstr "%s · en stock %d · en rayon %d"
 
 msgid "%s Farm"
 msgstr "Ferme de %s"
@@ -731,6 +728,9 @@ msgstr "M'alerter en arrière-plan (navires, ruptures de stock)"
 
 msgid "All"
 msgstr "Tous"
+
+msgid "All %d"
+msgstr "Tout %d"
 
 msgid "All customers %d/%d"
 msgstr "Tous les clients %d/%d"
@@ -2411,9 +2411,6 @@ msgstr "Les animaux de la ferme"
 
 msgid "Farm helpers"
 msgstr "Aides de la ferme"
-
-msgid "Farm making"
-msgstr "Fabrication à la ferme"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Le personnel de la ferme s'occupe des cultures, des animaux et du verger ; chacun est payé chaque jour."
@@ -4212,9 +4209,6 @@ msgstr "Foire au marché aujourd'hui ! Plus de clients ; vendez 30 produits pour
 msgid "Market gardener"
 msgstr "Maraîcher"
 
-msgid "Market sale"
-msgstr "Soldes au marché"
-
 msgid "Market shop"
 msgstr "Boutique du marché"
 
@@ -4644,6 +4638,9 @@ msgstr "Aucune journée n'est encore finie."
 msgid "No decorations stored."
 msgstr "Aucune décoration rangée."
 
+msgid "No fruit on its way: plant trees in the orchard first."
+msgstr "Aucun fruit en route : plantez d'abord des arbres au verger."
+
 msgid "No job"
 msgstr "Sans travail"
 
@@ -4821,6 +4818,9 @@ msgstr "Rien de plus tôt aujourd'hui où revenir."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Rien pour ce lieu dans l'entrepôt : cultivez ou fabriquez-en à la ferme."
 
+msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
+msgstr "Rien ne pousse : plantez, soignez les arbres ou nourrissez les animaux d'abord."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Rien en réserve pour l'instant : choisissez une catégorie pour acheter."
 
@@ -4830,6 +4830,9 @@ msgstr "Rien du panier n'est acheté."
 msgid "Nothing is finished yet"
 msgstr "Rien n'est encore prêt"
 
+msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
+msgstr "Rien n'est en solde. Mettez des articles en solde dans l'onglet Marché, ou avec Solde dans la Préparation d'une boutique."
+
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Rien n'est encore en rayon : touchez un étal et choisissez quoi vendre, ou utilisez Comme hier."
 
@@ -4838,6 +4841,9 @@ msgstr "Plus rien dans ce chapitre : le suivant commence bientôt."
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Rien de nouveau. Pourboires, trouvailles rares, étals en rupture et navires sont annoncés ici ; ils disparaissent après une journée de jeu."
+
+msgid "Nothing of it is growing now: plant, or feed the animals, first."
+msgstr "Rien de cela ne pousse : plantez, ou nourrissez les animaux, d'abord."
 
 msgid "Nothing of this kind in the storehouse yet."
 msgstr "Rien de ce genre dans l'entrepôt pour l'instant."
@@ -5000,6 +5006,9 @@ msgstr "En rayon : %d"
 
 msgid "On or under the water"
 msgstr "Sur ou sous l'eau"
+
+msgid "On sale"
+msgstr "En solde"
 
 msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
 msgstr "En solde, les clients prennent l'article en premier, et plus la remise est forte, plus il part vite. Jusqu'à 3 par type de boutique."
@@ -5517,6 +5526,12 @@ msgstr "Commande prioritaire : %s"
 msgid "Priority order…"
 msgstr "Commande prioritaire…"
 
+msgid "Priority: %s"
+msgstr "Priorité : %s"
+
+msgid "Priority…"
+msgstr "Priorité…"
+
 msgid "Profit of the day"
 msgstr "Bénéfice du jour"
 
@@ -5900,6 +5915,9 @@ msgstr "Corde"
 
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "Fait les courses : porte les produits entre la ferme et le marché."
+
+msgid "Rush"
+msgstr "Accélérer"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Presser coûte 5 % de moins par rang."
@@ -6453,11 +6471,20 @@ msgstr "Spécial ×2"
 msgid "Special: %s sells for double"
 msgstr "Spécialité : %s se vend le double"
 
+msgid "Sped up: %d of %s."
+msgstr "Accéléré : %d de %s."
+
 msgid "Speed tip"
 msgstr "Pourboire de rapidité"
 
+msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
+msgstr "Accélérez ce qui pousse : choisissez combien et de combien ; plus c'est rapide, plus c'est cher. Instantané demande aussi des kokorozuke."
+
 msgid "Speed ×%.2f"
 msgstr "Vitesse ×%.2f"
+
+msgid "Speeds up those under way, the soonest first: %d %s now."
+msgstr "Accélère ceux en cours, les plus proches d'abord : %d %s maintenant."
 
 msgid "Spend more points in this branch first."
 msgstr "Dépensez d'abord plus de points dans cette branche."
@@ -8187,6 +8214,12 @@ msgstr "environ %d s"
 msgid "ago"
 msgstr "plus tôt"
 
+msgid "all ready in %s"
+msgstr "tout prêt dans %s"
+
+msgid "animals"
+msgstr "animaux"
+
 msgid "at the counter"
 msgstr "au comptoir"
 
@@ -8409,6 +8442,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "rien"
 
+msgid "on sale %d/%d"
+msgstr "en solde %d/%d"
+
 msgid "on the shelf %d  ·  stored %d"
 msgstr "en rayon %d  ·  en réserve %d"
 
@@ -8493,6 +8529,12 @@ msgstr "épuisé à %s"
 msgid "special ×%d"
 msgstr "spécial ×%d"
 
+msgid "stored %d"
+msgstr "en stock %d"
+
+msgid "stored %d  ·  on shelves %d"
+msgstr "en stock %d · en rayon %d"
+
 msgid "sweet treats"
 msgstr "douceurs"
 
@@ -8516,6 +8558,9 @@ msgstr "tofu"
 
 msgid "tofu goods"
 msgstr "produits au tofu"
+
+msgid "trees"
+msgstr "arbres"
 
 msgid "umbrella"
 msgstr "ombrelles"

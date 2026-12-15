@@ -7,6 +7,9 @@ extends RefCounted
 ## order takes an extra place in its workshop (beside the busy ones), made 25/50/75% faster or at once.
 ##   set_sale {item, pct}                     pct 10..90 (steps of 5) puts it on sale; 0 takes it off
 ##   priority_make {item, count, speed, instant}   speed 25/50/75; instant pays coins and kokorozuke, made now
+##   priority_grow {item, count, speed, instant}   D762 (the owner: "the farm too: crops, the orchard, the animals'
+##       goods"): `count` of the plots, trees or animals under way for that good, the soonest first, their time left
+##       shortened by speed % (instant: ready now), priced as priority_make
 
 const SALE_MIN: int = 10
 const SALE_MAX: int = 90
@@ -29,6 +32,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	backend.register(&"set_sale", Callable(self, "_set_sale"))
 	backend.register(&"priority_make", Callable(self, "_priority_make"))
+	backend.register(&"priority_grow", Callable(self, "_priority_grow"))
 
 
 # --- the market: goods on sale ------------------------------------------------------------------------------------------
@@ -198,3 +202,96 @@ func _give(recipe: RecipeData, n: int) -> void:
 		game.add_item(recipe.output, n)
 	game.record(&"collect")
 	game.record(StringName("make_" + String(recipe.output)), n)
+
+
+# --- the farm: priority growing (D762) ----------------------------------------------------------------------------------
+
+## What gives `item` on the farm: "crop", "fruit", "animal" or "" (made in a workshop, or nowhere).
+static func grow_kind(state: GameState, item: String) -> String:
+	var it: ItemData = state.items.get(StringName(item)) as ItemData
+	if it != null and it.kind == ItemData.Kind.CROP:
+		return "crop"
+	for t: TreeData in state.tree_types.values():
+		if String(t.fruit) == item:
+			return "fruit"
+	for id: Variant in MarketRules.ANIMALS:
+		if String(MarketRules.ANIMALS[id].product) == item:
+			return "animal"
+	return ""
+
+
+## The timers under way for `item`: [[rush kind, key, seconds left]], the soonest first.
+static func grow_keys(state: GameState, item: String) -> Array:
+	var out: Array = []
+	for key: Variant in state.fields:
+		if String((state.fields[key] as Dictionary).get("crop", "")) == item:
+			var left: int = MarketRules.rush_left(state, "field", String(key))
+			if left > 0:
+				out.append(["field", String(key), left])
+	for key: Variant in state.orchard:
+		var t: TreeData = state.tree_types.get(StringName(String((state.orchard[key] as Dictionary).get("tree", "")))) as TreeData
+		if t != null and String(t.fruit) == item:
+			var left: int = MarketRules.rush_left(state, "tree", String(key))
+			if left > 0:
+				out.append(["tree", String(key), left])
+	for id: Variant in MarketRules.ANIMALS:
+		if String(MarketRules.ANIMALS[id].product) != item or not state.farm_built.has(String(id)):
+			continue
+		var list: Array = MarketRules.pen(state, String(id))
+		for i: int in list.size():
+			var left: int = MarketRules.rush_left(state, "animal", "%s:%d" % [id, i])
+			if left > 0:
+				out.append(["animal", "%s:%d" % [id, i], left])
+	out.sort_custom(func(a: Array, b: Array) -> bool: return int(a[2]) < int(b[2]))
+	return out
+
+
+## What speeding `count` of them by `speed` % costs: [coins, kokorozuke] (speed 100: instant).
+static func grow_price(state: GameState, item: String, count: int, speed: int) -> Vector2i:
+	var keys: Array = grow_keys(state, item).slice(0, maxi(0, count))
+	var whole: int = 0
+	for k: Array in keys:
+		whole += int(k[2])
+	var saved: float = whole * clampi(speed, 0, 100) / 100.0
+	var coins: int = maxi(clampi(speed, 0, 100) / 5, int(ceil(saved / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE * PREMIUM)))
+	var kokoro: int = maxi(1, int(ceil(float(whole) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE))) if speed >= 100 else 0
+	return Vector2i(coins, kokoro)
+
+
+func _priority_grow(r: BackendRequest) -> BackendResult:
+	var item := String(r.payload.get("item", ""))
+	var instant: bool = bool(r.payload.get("instant", false))
+	var speed: int = 100 if instant else int(r.payload.get("speed", 25))
+	if not instant and not SPEEDS.has(speed):
+		return BackendResult.refuse("", &"bad_request")
+	var keys: Array = grow_keys(game, item)
+	var count: int = clampi(int(r.payload.get("count", 1)), 1, maxi(1, keys.size()))
+	if keys.is_empty():
+		return BackendResult.refuse("", &"nothing_growing")
+	var cost: Vector2i = grow_price(game, item, count, speed)
+	if game.coins < cost.x:
+		return BackendResult.refuse("", &"not_enough_coins")
+	if game.fox < cost.y:
+		return BackendResult.refuse("", &"not_enough_fox")
+	game.coins -= cost.x
+	game.fox -= cost.y
+	game.spend("rush", cost.x)
+	for k: Array in keys.slice(0, count):
+		var left: int = int(k[2])
+		var saved: int = left + 1 if instant else int(round(left * speed / 100.0))
+		match String(k[0]):
+			"field":
+				game.fields[k[1]]["planted_at"] = int(game.fields[k[1]].planted_at) - saved
+			"tree":
+				var o: Dictionary = game.orchard[k[1]]
+				if int(o.get("picked_at", 0)) > 0:
+					o["picked_at"] = int(o.picked_at) - saved
+				else:
+					o["planted_at"] = int(o.planted_at) - saved
+			"animal":
+				var list: Array = MarketRules.pen(game, String(k[1]).get_slice(":", 0))
+				var i: int = int(String(k[1]).get_slice(":", 1))
+				list[i] = int(list[i]) - saved
+	game.record(&"rush")
+	game.notify()
+	return BackendResult.accept("", {"item": item, "count": count, "coins": cost.x, "kokorozuke": cost.y, "instant": instant})

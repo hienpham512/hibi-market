@@ -95,3 +95,31 @@ func test_priority_make() -> void:
 	assert_true(i.accepted and game.fox < fox, "Instant takes kokorozuke too")
 	assert_eq(game.count(rc.output) - have, rc.output_count, "made at once")
 	_teardown()
+
+
+func test_priority_grow() -> void:  # (D762: crops, trees and animals under way, sped up for coins)
+	_setup()
+	var crop: ItemData = null
+	for it: ItemData in game.items.values():
+		if it.kind == ItemData.Kind.CROP and it.grow_seconds > 120:
+			crop = it
+			break
+	assert_true(crop != null, "a crop that takes a while")
+	var id: String = String(crop.id)
+	assert_eq(PriorityRules.grow_kind(game, id), "crop", "a crop")
+	assert_eq(_ask(&"priority_grow", {"item": id, "count": 1, "speed": 50}).error, &"nothing_growing", "something growing first")
+	game.fields["t1"] = {"crop": id, "planted_at": clock.time}
+	game.fields["t2"] = {"crop": id, "planted_at": clock.time - 60}
+	var keys: Array = PriorityRules.grow_keys(game, id)
+	assert_eq(keys.size(), 2, "two plots under way")
+	assert_eq(String(keys[0][1]), "t2", "the soonest first")
+	var before: int = MarketRules.rush_left(game, "field", "t1")
+	var coins: int = game.coins
+	assert_true(_ask(&"priority_grow", {"item": id, "count": 2, "speed": 50}).accepted, "sped up")
+	assert_true(game.coins < coins, "paid")
+	assert_true(absi(MarketRules.rush_left(game, "field", "t1") - before / 2) <= 2, "half the time left")
+	assert_true(PriorityRules.grow_price(game, id, 2, 75).x >= PriorityRules.grow_price(game, id, 2, 25).x, "faster costs more")
+	var fox: int = game.fox
+	assert_true(_ask(&"priority_grow", {"item": id, "count": 1, "instant": true}).accepted and game.fox < fox, "Instant takes kokorozuke")
+	assert_eq(MarketRules.rush_left(game, "field", "t2"), 0, "ready now")
+	_teardown()

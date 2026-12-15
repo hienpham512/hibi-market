@@ -18,6 +18,9 @@ msgstr "Đã làm xong %d %s: trong kho."
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
 
+msgid "%d %s under way  ·  next ready in %s  ·  stored %d"
+msgstr "%d %s đang làm · cái tiếp theo sau %s · trong kho %d"
+
 msgid "%d (you have %d)"
 msgstr "%d (bạn có %d)"
 
@@ -158,12 +161,6 @@ msgstr "%d銭 mỗi cái · %d lần dùng"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d mỗi ngày"
-
-msgid "%s  ·  stored %d"
-msgstr "%s · trong kho %d"
-
-msgid "%s  ·  stored %d  ·  on shelves %d"
-msgstr "%s · trong kho %d · trên kệ %d"
 
 msgid "%s Farm"
 msgstr "Trang trại %s"
@@ -731,6 +728,9 @@ msgstr "Báo khi chạy nền (tàu, quầy hết hàng)"
 
 msgid "All"
 msgstr "Tất cả"
+
+msgid "All %d"
+msgstr "Tất cả %d"
 
 msgid "All customers %d/%d"
 msgstr "Tất cả khách %d/%d"
@@ -2411,9 +2411,6 @@ msgstr "Vật nuôi trong trại"
 
 msgid "Farm helpers"
 msgstr "Người giúp trang trại"
-
-msgid "Farm making"
-msgstr "Làm ở nông trại"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Nhân viên nông trại chăm cây trồng, vật nuôi và vườn cây cho bạn; mỗi người được trả lương hằng ngày."
@@ -4212,9 +4209,6 @@ msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhậ
 msgid "Market gardener"
 msgstr "Người trồng rau"
 
-msgid "Market sale"
-msgstr "Giảm giá ở chợ"
-
 msgid "Market shop"
 msgstr "Cửa hàng chợ"
 
@@ -4644,6 +4638,9 @@ msgstr "Chưa có ngày nào kết thúc."
 msgid "No decorations stored."
 msgstr "Không có đồ trang trí đang cất."
 
+msgid "No fruit on its way: plant trees in the orchard first."
+msgstr "Chưa có quả nào đang ra: hãy trồng cây trong vườn trước."
+
 msgid "No job"
 msgstr "Chưa có việc"
 
@@ -4821,6 +4818,9 @@ msgstr "Hôm nay không còn giờ nào sớm hơn để lùi lại."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông trại."
 
+msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
+msgstr "Hiện chưa có gì đang lớn: hãy trồng, chăm cây hoặc cho thú ăn trước."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Chưa có gì trong kho: chọn một mục để mua."
 
@@ -4830,6 +4830,9 @@ msgstr "Không mua gì trong giỏ."
 msgid "Nothing is finished yet"
 msgstr "Chưa có gì xong"
 
+msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
+msgstr "Chưa có gì giảm giá. Hãy giảm giá ở thẻ Chợ, hoặc bằng nút Giảm giá trong Bày hàng của cửa hàng."
+
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
 
@@ -4838,6 +4841,9 @@ msgstr "Chương này đã xong: chương sau sắp bắt đầu."
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Không có gì mới. Tiền boa, đồ hiếm, sạp hết hàng và tàu thuyền được báo ở đây; chúng tự biến mất sau một ngày trong game."
+
+msgid "Nothing of it is growing now: plant, or feed the animals, first."
+msgstr "Hiện không có cái nào đang lớn: hãy trồng, hoặc cho thú ăn trước."
 
 msgid "Nothing of this kind in the storehouse yet."
 msgstr "Trong kho chưa có loại này."
@@ -5000,6 +5006,9 @@ msgstr "Trên kệ: %d"
 
 msgid "On or under the water"
 msgstr "Trên hoặc dưới nước"
+
+msgid "On sale"
+msgstr "Đang giảm giá"
 
 msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
 msgstr "Hàng giảm giá được khách lấy trước, giảm càng nhiều bán càng nhanh. Tối đa 3 món mỗi loại cửa hàng."
@@ -5517,6 +5526,12 @@ msgstr "Đơn ưu tiên: %s"
 msgid "Priority order…"
 msgstr "Đơn ưu tiên…"
 
+msgid "Priority: %s"
+msgstr "Ưu tiên: %s"
+
+msgid "Priority…"
+msgstr "Ưu tiên…"
+
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
 
@@ -5900,6 +5915,9 @@ msgstr "Dây thừng"
 
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "Chạy việc vặt: mang hàng giữa trang trại và chợ."
+
+msgid "Rush"
+msgstr "Làm nhanh"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Mỗi bậc làm gấp rẻ hơn 5%."
@@ -6453,11 +6471,20 @@ msgstr "Món đặc biệt ×2"
 msgid "Special: %s sells for double"
 msgstr "Món đặc biệt: %s bán giá gấp đôi"
 
+msgid "Sped up: %d of %s."
+msgstr "Đã làm nhanh: %d %s."
+
 msgid "Speed tip"
 msgstr "Tiền boa giao nhanh"
 
+msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
+msgstr "Làm nhanh những thứ đang lớn: chọn bao nhiêu và nhanh hơn bao nhiêu; càng nhanh càng đắt. Ngay lập tức còn tốn kokorozuke."
+
 msgid "Speed ×%.2f"
 msgstr "Tốc độ ×%.2f"
+
+msgid "Speeds up those under way, the soonest first: %d %s now."
+msgstr "Làm nhanh những cái đang làm, cái sắp xong trước: hiện có %d %s."
 
 msgid "Spend more points in this branch first."
 msgstr "Hãy dùng thêm điểm ở nhánh này trước."
@@ -8187,6 +8214,12 @@ msgstr "khoảng %d giây"
 msgid "ago"
 msgstr "trước"
 
+msgid "all ready in %s"
+msgstr "xong hết sau %s"
+
+msgid "animals"
+msgstr "con vật"
+
 msgid "at the counter"
 msgstr "ở quầy"
 
@@ -8409,6 +8442,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "không có"
 
+msgid "on sale %d/%d"
+msgstr "giảm giá %d/%d"
+
 msgid "on the shelf %d  ·  stored %d"
 msgstr "trên kệ %d  ·  trong kho %d"
 
@@ -8493,6 +8529,12 @@ msgstr "bán hết lúc %s"
 msgid "special ×%d"
 msgstr "đặc biệt ×%d"
 
+msgid "stored %d"
+msgstr "trong kho %d"
+
+msgid "stored %d  ·  on shelves %d"
+msgstr "trong kho %d · trên kệ %d"
+
 msgid "sweet treats"
 msgstr "bánh kẹo"
 
@@ -8516,6 +8558,9 @@ msgstr "đậu phụ"
 
 msgid "tofu goods"
 msgstr "món đậu phụ"
+
+msgid "trees"
+msgstr "cây"
 
 msgid "umbrella"
 msgstr "ô"

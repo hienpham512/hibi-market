@@ -18,6 +18,9 @@ msgstr "%d個の%sができました。蔵にあります。"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
 
+msgid "%d %s under way  ·  next ready in %s  ·  stored %d"
+msgstr "%d%s育成中 ・ 次は%s後 ・ 蔵に%d"
+
 msgid "%d (you have %d)"
 msgstr "%d（所持 %d）"
 
@@ -158,12 +161,6 @@ msgstr "1つ%d銭 · %d回使える"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭・1日%d"
-
-msgid "%s  ·  stored %d"
-msgstr "%s ・ 蔵に%d"
-
-msgid "%s  ·  stored %d  ·  on shelves %d"
-msgstr "%s ・ 蔵に%d ・ 棚に%d"
 
 msgid "%s Farm"
 msgstr "%sの畑"
@@ -731,6 +728,9 @@ msgstr "バックグラウンドで知らせる（船、売り切れ）"
 
 msgid "All"
 msgstr "すべて"
+
+msgid "All %d"
+msgstr "全部 %d"
 
 msgid "All customers %d/%d"
 msgstr "すべてのお客さま %d/%d"
@@ -2411,9 +2411,6 @@ msgstr "農園の動物"
 
 msgid "Farm helpers"
 msgstr "農園の手伝い"
-
-msgid "Farm making"
-msgstr "農場で作る"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "農場のスタッフが作物・動物・果樹の世話をしてくれます。給料は毎日。"
@@ -4212,9 +4209,6 @@ msgstr "今日は市の日！お客さんが増えます。30個売るとご褒�
 msgid "Market gardener"
 msgstr "青物農家"
 
-msgid "Market sale"
-msgstr "市場のセール"
-
 msgid "Market shop"
 msgstr "市場の店"
 
@@ -4644,6 +4638,9 @@ msgstr "まだ終わった日はありません。"
 msgid "No decorations stored."
 msgstr "しまってある飾りはありません。"
 
+msgid "No fruit on its way: plant trees in the orchard first."
+msgstr "実りかけの果物はありません。まず果樹園に木を植えましょう。"
+
 msgid "No job"
 msgstr "仕事なし"
 
@@ -4821,6 +4818,9 @@ msgstr "今日はこれより前に戻れる時間がありません。"
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
 
+msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
+msgstr "今育っているものはありません。まず作物を植えるか、木の世話をするか、動物にえさをあげましょう。"
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "まだ何もしまっていません：買うには分類を選んでください。"
 
@@ -4830,6 +4830,9 @@ msgstr "カートの品は買われません。"
 msgid "Nothing is finished yet"
 msgstr "まだできあがっていません"
 
+msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
+msgstr "セール中の品はありません。市場タブか、お店の準備のセールで設定しましょう。"
+
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "まだ何も並んでいません。お店をタップして売るものを選ぶか、「昨日と同じ」を使いましょう。"
 
@@ -4838,6 +4841,9 @@ msgstr "この章ですることはもうありません。次の章がまもな
 
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "新しいお知らせはありません。心付、珍しい発見、品切れの屋台、船のことがここに届き、ゲーム内の1日で消えます。"
+
+msgid "Nothing of it is growing now: plant, or feed the animals, first."
+msgstr "今それは育っていません。まず植えるか、動物にえさをあげましょう。"
 
 msgid "Nothing of this kind in the storehouse yet."
 msgstr "この種類のものはまだ倉庫にありません。"
@@ -5000,6 +5006,9 @@ msgstr "棚に：%d"
 
 msgid "On or under the water"
 msgstr "水の上か水の中"
+
+msgid "On sale"
+msgstr "セール中"
 
 msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
 msgstr "セール中の品はお客さんがまず手に取り、値引きが大きいほど早く売れます。お店の種類ごとに3つまで。"
@@ -5517,6 +5526,12 @@ msgstr "優先注文：%s"
 msgid "Priority order…"
 msgstr "優先注文…"
 
+msgid "Priority: %s"
+msgstr "優先：%s"
+
+msgid "Priority…"
+msgstr "優先…"
+
 msgid "Profit of the day"
 msgstr "この日の利益"
 
@@ -5900,6 +5915,9 @@ msgstr "縄"
 
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "使い走り：農場と市場のあいだで品を運びます。"
+
+msgid "Rush"
+msgstr "急がせる"
 
 msgid "Rush costs 5% less a rank."
 msgstr "ランクごとに急ぎの代金が5%安くなります。"
@@ -6453,11 +6471,20 @@ msgstr "本日の品 ×2"
 msgid "Special: %s sells for double"
 msgstr "おすすめ：%sが2倍で売れます"
 
+msgid "Sped up: %d of %s."
+msgstr "急がせました：%d（%s）。"
+
 msgid "Speed tip"
 msgstr "早さのチップ"
 
+msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
+msgstr "育っているものを急がせます。数と速さを選んでください。速いほど高くなります。即時は心付けも必要です。"
+
 msgid "Speed ×%.2f"
 msgstr "速さ ×%.2f"
+
+msgid "Speeds up those under way, the soonest first: %d %s now."
+msgstr "進行中のものを、早く終わるものから急がせます：今%d%s。"
 
 msgid "Spend more points in this branch first."
 msgstr "まずこの系統にもっとポイントを使いましょう。"
@@ -8187,6 +8214,12 @@ msgstr "約%d秒"
 msgid "ago"
 msgstr "前"
 
+msgid "all ready in %s"
+msgstr "全部%s後"
+
+msgid "animals"
+msgstr "匹"
+
 msgid "at the counter"
 msgstr "カウンターで"
 
@@ -8409,6 +8442,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "なし"
 
+msgid "on sale %d/%d"
+msgstr "セール中 %d/%d"
+
 msgid "on the shelf %d  ·  stored %d"
 msgstr "棚に %d  ·  倉庫に %d"
 
@@ -8493,6 +8529,12 @@ msgstr "%sに売り切れ"
 msgid "special ×%d"
 msgstr "特売 ×%d"
 
+msgid "stored %d"
+msgstr "蔵に%d"
+
+msgid "stored %d  ·  on shelves %d"
+msgstr "蔵に%d ・ 棚に%d"
+
 msgid "sweet treats"
 msgstr "お菓子"
 
@@ -8516,6 +8558,9 @@ msgstr "豆腐"
 
 msgid "tofu goods"
 msgstr "豆腐の品"
+
+msgid "trees"
+msgstr "本"
 
 msgid "umbrella"
 msgstr "傘"

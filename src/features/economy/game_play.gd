@@ -1918,6 +1918,8 @@ func _reason(error: StringName) -> String:
 			return tr("Not in season: it can only be planted in its season.")
 		&"queue_full":
 			return tr("Every place in the workshop is making something: collect or upgrade it.")
+		&"nothing_growing":  # (D762)
+			return tr("Nothing of it is growing now: plant, or feed the animals, first.")
 		&"priority_busy":  # (D757)
 			return tr("This workshop is making a priority order already: wait for it, or make it Instant.")
 		&"sale_full":  # (D757)
@@ -4063,60 +4065,134 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 
 
 ## D757 (the owner: "a Toolkit button: a window of all goods: put them on sale for the market, or have them made
-## first on the farm for coins"): two tabs, Market sale and Farm making.
+## first on the farm for coins"); D762 (the owner: "smarter: sections and filters; the farm too: crops, the orchard,
+## the animals' goods"): six tabs: On sale, Market (a chip per kind of shop), Workshops (a chip per workshop),
+## Crops, Orchard and Animals (what is under way, speeded up for coins).
 func open_priority() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Priority")
 	w.tab_width = 150.0
-	w.tabs.append(["shop", tr("Market sale"), _fill_priority_sale])
-	w.tabs.append(["clock", tr("Farm making"), _fill_priority_make])
+	w.tabs.append(["coin", tr("On sale"), _fill_priority_on_sale])
+	w.tabs.append(["shop", tr("Market"), _fill_priority_sale])
+	w.tabs.append(["build", tr("Workshops"), _fill_priority_make])
+	w.tabs.append(["seed_bag", tr("Crops"), func(win: CatalogWindow) -> void: _fill_priority_grow(win, "crop")])
+	w.tabs.append(["persimmon", tr("Orchard"), func(win: CatalogWindow) -> void: _fill_priority_grow(win, "fruit")])
+	w.tabs.append(["egg", tr("Animals"), func(win: CatalogWindow) -> void: _fill_priority_grow(win, "animal")])
 	w.info_for = open_info
 	open_window(w)
 
 
-## The goods the player has (in the storehouse or on a shelf) that shops sell: the ones on sale first, each with the
-## shop that sells it and its Sale button.
-func _fill_priority_sale(w: CatalogWindow) -> void:
-	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
-	var on_shelves: Dictionary = {}
+## D762: a row of filter chips on top of a tab (All and each group), remembered while the window is open; the chosen
+## group ("" for All).
+func _filter_chips(w: CatalogWindow, groups: Array) -> String:
+	var meta := StringName("priority_filter_%d" % w.tab)
+	var pick: String = String(w.get_meta(meta, ""))
+	if not groups.has(pick):
+		pick = ""
+	if groups.size() > 1:
+		var chips := HFlowContainer.new()
+		chips.add_theme_constant_override(&"h_separation", 6)
+		chips.add_theme_constant_override(&"v_separation", 6)
+		for g: String in [""] + groups:
+			var b: Button = UiStyle.button(tr("All") if g.is_empty() else g, 10)
+			b.toggle_mode = true
+			b.button_pressed = g == pick
+			b.focus_mode = Control.FOCUS_NONE
+			var choice: String = g
+			b.pressed.connect(func() -> void:
+				w.set_meta(meta, choice)
+				w.show_tab(w.tab))
+			chips.add_child(b)
+		chips.set_meta(&"state", pick)
+		w.header(chips)
+	return pick
+
+
+## D762: a section's title in a list.
+func _section_title(w: CatalogWindow, text: String) -> void:
+	var l: Label = _plain(text, 12, Color("ffd27a"))
+	l.custom_minimum_size = Vector2(0, 30)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	w.row(l)
+
+
+## One good's row: its picture and name (its details on a click), a line about it, and a button at the right.
+func _priority_row(w: CatalogWindow, id: String, name_text: String, line: String, line_colour: Color, button: Control) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	row.add_child(_good_link(Icons.amount(id, name_text, 30.0), id))
+	var info: Label = _plain(line, 10, line_colour)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(info)
+	row.add_child(button)
+	w.row(row)
+
+
+## How many of each good are on the market's shelves.
+func _on_shelves() -> Dictionary:
+	var out: Dictionary = {}
 	for store: Variant in game.stock:
 		for k: Variant in game.stock[store]:
-			on_shelves[String(k)] = int(on_shelves.get(String(k), 0)) + int((game.stock[store] as Dictionary)[k])
-	var goods: Array[ItemData] = []
+			out[String(k)] = int(out.get(String(k), 0)) + int((game.stock[store] as Dictionary)[k])
+	return out
+
+
+## D762: the goods on sale now, by kind of shop.
+func _fill_priority_on_sale(w: CatalogWindow) -> void:
+	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
+	if game.on_sale.is_empty():
+		w.note(tr("Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."))
+		return
+	var shelves: Dictionary = _on_shelves()
+	var by_kind: Dictionary = {}
+	for k: Variant in game.on_sale:
+		var it: ItemData = game.items.get(StringName(String(k))) as ItemData
+		if it != null:
+			by_kind[String(it.store)] = (by_kind.get(String(it.store), []) as Array) + [it]
+	for fam: Variant in by_kind:
+		_section_title(w, "%s  ·  %d/%d" % [_family_kind_name(String(fam)), (by_kind[fam] as Array).size(), PriorityRules.SALE_PER_SHOP])
+		for it: ItemData in by_kind[fam]:
+			_priority_row(w, String(it.id), tr(it.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it.id),
+				int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_button(it))
+
+
+## The goods the player has (in the storehouse or on a shelf) that shops sell, by kind of shop (a chip each): the ones
+## on sale first in each, each with its Sale button.
+func _fill_priority_sale(w: CatalogWindow) -> void:
+	var shelves: Dictionary = _on_shelves()
+	var by_kind: Dictionary = {}  # kind of shop's name -> [ItemData]
 	for item: ItemData in game.items.values():
-		if PriorityRules.can_sell(game, item) and (game.count(item.id) > 0 or on_shelves.has(String(item.id)) or PriorityRules.sale_pct(game, String(item.id)) > 0):
-			goods.append(item)
-	goods.sort_custom(func(a: ItemData, b: ItemData) -> bool:
-		var sa: int = PriorityRules.sale_pct(game, String(a.id))
-		var sb: int = PriorityRules.sale_pct(game, String(b.id))
-		if (sa > 0) != (sb > 0):
-			return sa > 0
-		return tr(a.display_name) < tr(b.display_name))
-	if goods.is_empty():
+		if PriorityRules.can_sell(game, item) and (game.count(item.id) > 0 or shelves.has(String(item.id)) or PriorityRules.sale_pct(game, String(item.id)) > 0):
+			var kind: String = _family_kind_name(String(item.store))
+			by_kind[kind] = (by_kind.get(kind, []) as Array) + [item]
+	if by_kind.is_empty():
 		w.note(tr("Nothing to sell yet: grow or make some at the farm."))
 		return
-	var shops: Dictionary = {}  # family -> the kind of shop's name
-	for t: TownBuildingData in game.town_types.values():
-		if t.kind == TownBuildingData.Kind.SHOP and not shops.has(String(t.sells)):
-			shops[String(t.sells)] = tr(t.display_name)
-	for item: ItemData in goods:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 12)
-		row.add_child(_good_link(Icons.amount(String(item.id), tr(item.display_name), 30.0), String(item.id)))
-		var where: Label = _plain(tr("%s  ·  stored %d  ·  on shelves %d") % [String(shops.get(String(item.store), "")),
-			game.count(item.id), int(on_shelves.get(String(item.id), 0))], 10, Color(UiPanel.TEXT, 0.7))
-		where.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		where.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(where)
-		row.add_child(_sale_button(item))
-		w.row(row)
+	var kinds: Array = by_kind.keys()
+	kinds.sort()
+	var pick: String = _filter_chips(w, kinds)
+	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
+	for kind: Variant in kinds:
+		if not pick.is_empty() and String(kind) != pick:
+			continue
+		var goods: Array = by_kind[kind]
+		goods.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+			var sa: int = PriorityRules.sale_pct(game, String(a.id))
+			var sb: int = PriorityRules.sale_pct(game, String(b.id))
+			if (sa > 0) != (sb > 0):
+				return sa > 0
+			return tr(a.display_name) < tr(b.display_name))
+		var on: int = goods.filter(func(i: ItemData) -> bool: return PriorityRules.sale_pct(game, String(i.id)) > 0).size()
+		_section_title(w, "%s  ·  %s" % [String(kind), tr("on sale %d/%d") % [on, PriorityRules.SALE_PER_SHOP]])
+		for item: ItemData in goods:
+			_priority_row(w, String(item.id), tr(item.display_name), tr("stored %d  ·  on shelves %d") % [game.count(item.id),
+				int(shelves.get(String(item.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_button(item))
 
 
-## The goods the farm's workshops make (the workshop on the farm): each with its workshop, how many are stored, and
-## Priority order…; a workshop already making one says so.
+## The goods the farm's workshops make (the workshop on the farm), by workshop (a chip each), with Priority order….
 func _fill_priority_make(w: CatalogWindow) -> void:
-	w.note(tr("A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."))
-	var any: bool = false
+	var by_ws: Dictionary = {}  # workshop name -> [[ItemData, RecipeData]]
 	for item: ItemData in _sorted_items(-1):
 		var rc: RecipeData = PriorityRules.recipe_for(game, String(item.id))
 		if rc == null:
@@ -4124,33 +4200,64 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		var ws: String = String(rc.workshop)
 		if not (_farm_has(ws) or (not MarketRules.FARM_BUILD.has(ws) and _farm_fixed(ws))):
 			continue
-		any = true
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 12)
-		row.add_child(_good_link(Icons.amount(String(item.id), tr(item.display_name), 30.0), String(item.id)))
-		var ws_name: String = building_name(ws)
-		var busy: bool = PriorityRules.busy(game, ws)
-		var info: Label = _plain(tr("%s  ·  stored %d") % [ws_name, game.count(item.id)] + ("  ·  " + tr("priority order under way") if busy else ""),
-			10, Color("ffd27a") if busy else Color(UiPanel.TEXT, 0.7))
-		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(info)
-		var b: Button = UiStyle.button(tr("Priority order…"), 11)
-		var recipe: RecipeData = rc
-		b.pressed.connect(func() -> void:
-			MakePicker.open(_picker_host(), game, recipe, func(n: int, s: int) -> void:
-				var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
-				if r.accepted:
-					_sound(&"coin" if bool(r.data.get("instant", false)) else &"pop")
-					var it: ItemData = game.items.get(recipe.output) as ItemData
-					var nm: String = tr(it.display_name) if it != null else String(recipe.output)
-					hud.toast(tr("%d %s made: in the storehouse.") % [int(r.data.count), nm] if bool(r.data.get("instant", false))
-						else tr("Priority order: %d %s, ready in %s.") % [int(r.data.count), nm, MakePicker._time(int(r.data.seconds))])
-				_refresh_window()))
-		row.add_child(b)
-		w.row(row)
-	if not any:
+		var nm: String = building_name(ws)
+		by_ws[nm] = (by_ws.get(nm, []) as Array) + [[item, rc]]
+	if by_ws.is_empty():
 		w.note(tr("No workshop on the farm yet: build one at Tama's store."))
+		return
+	var names: Array = by_ws.keys()
+	names.sort()
+	var pick: String = _filter_chips(w, names)
+	w.note(tr("A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."))
+	for nm: Variant in names:
+		if not pick.is_empty() and String(nm) != pick:
+			continue
+		var list: Array = by_ws[nm]
+		var busy: bool = PriorityRules.busy(game, String((list[0][1] as RecipeData).workshop))
+		_section_title(w, String(nm) + ("  ·  " + tr("priority order under way") if busy else ""))
+		for pair: Array in list:
+			var item: ItemData = pair[0]
+			var recipe: RecipeData = pair[1]
+			var b: Button = UiStyle.button(tr("Priority order…"), 11)
+			b.pressed.connect(func() -> void:
+				MakePicker.open(_picker_host(), game, recipe, func(n: int, s: int) -> void:
+					var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
+					if r.accepted:
+						_sound(&"coin" if bool(r.data.get("instant", false)) else &"pop")
+						var nm2: String = tr(item.display_name)
+						hud.toast(tr("%d %s made: in the storehouse.") % [int(r.data.count), nm2] if bool(r.data.get("instant", false))
+							else tr("Priority order: %d %s, ready in %s.") % [int(r.data.count), nm2, MakePicker._time(int(r.data.seconds))])
+					_refresh_window()))
+			_priority_row(w, String(item.id), tr(item.display_name), tr("stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.7), b)
+
+
+## D762: the crops, fruit or animal goods under way on the farm (`what`: "crop", "fruit", "animal"): each with how
+## many plots, trees or animals, when the next is ready, and Priority… (sped up for coins).
+func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
+	w.note(tr("Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."))
+	var any: bool = false
+	var under: String = tr("plots") if what == "crop" else (tr("trees") if what == "fruit" else tr("animals"))
+	for item: ItemData in _sorted_items(-1):
+		if PriorityRules.grow_kind(game, String(item.id)) != what:
+			continue
+		var keys: Array = PriorityRules.grow_keys(game, String(item.id))
+		if keys.is_empty():
+			continue
+		any = true
+		var id: String = String(item.id)
+		var b: Button = UiStyle.button(tr("Priority…"), 11)
+		b.pressed.connect(func() -> void:
+			GrowPicker.open(_picker_host(), game, id, func(n: int, s: int) -> void:
+				var r: BackendResult = await ask(&"priority_grow", {"item": id, "count": n, "speed": s, "instant": s >= 100})
+				if r.accepted:
+					_sound(&"coin")
+					hud.toast(tr("Sped up: %d of %s.") % [int(r.data.count), tr(item.display_name)])
+				_refresh_window()))
+		_priority_row(w, id, tr(item.display_name), tr("%d %s under way  ·  next ready in %s  ·  stored %d") % [keys.size(), under,
+			MakePicker._time(int(keys[0][2])), game.count(item.id)], Color(UiPanel.TEXT, 0.7), b)
+	if not any:
+		w.note(tr("Nothing growing now: plant crops, tend the trees or feed the animals first.") if what != "fruit"
+			else tr("No fruit on its way: plant trees in the orchard first."))
 
 
 ## D761: the player's market shops that sell a kind of good (its store family).

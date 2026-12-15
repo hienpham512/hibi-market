@@ -8333,3 +8333,11 @@ places" now names the kind of shop ("at your Yakitori stall"; two kinds: "Sweets
 has an "Open <shop>" button for each of the player's shops of that kind (its Setup tab). Rewritten steps: sell by
 kind (Setup fills the shelf, Staff gives it a seller), Build in the market (buy it in the market shop, then Build),
 Hire a seller (that shop's Staff tab), Sell at night (after 7 pm; Staff: Hire for the night).
+
+## D762 — The Priority window in sections, with filters; crops, orchard and animals too (15 Dec 2026)
+The owner: "this window needs to be smarter: sections, filters; the farm too: priority for crops, the orchard, the
+animals' goods". Six tabs: On sale (what is on sale, by kind of shop, n/3 each), Market (every good the player has, a
+filter chip per kind of shop, a section per kind with "on sale n/3"), Workshops (a chip and a section per workshop),
+Crops, Orchard, Animals. The last three list what is under way (how many plots, trees or animals, when the next is
+ready) with Priority…: a sheet (GrowPicker) to choose how many (the soonest first, or All) and 25/50/75% faster or
+Instant, priced like priority making (`priority_grow`: their time left shortened; Instant also takes kokorozuke).
