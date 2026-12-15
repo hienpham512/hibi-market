@@ -8455,3 +8455,11 @@ goal is read as the day's challenge leading to the same place (`_goal_as_task`) 
 market shop's section, its card blinking), build on the farm (Tama's store), make or grow a good (where it comes from),
 fish, decorate, sell, orders, staff; new ones: a market shop section (homes, services, bridges, shops) and the land
 office.
+
+## D780 — Achievements as drawn Japanese crests (15 Dec 2026)
+The owner: "make the achievements look better, drawn, Japanese style, all of them". Each of the 60 is a mon crest drawn
+by the game (AchievementBadge): a scalloped flower-edged disc with a double rim in its tier's metal (bronze, silver, gold:
+by its place in its chain; one that gives a title is gold), the picture of its subject in the middle (each chosen:
+daikon for harvests, a maneki-neko for customers met, a kanzashi for lost things returned…), its page's kanji (農 市 客
+水 町 話 集) on a plaque at the top in the signs' brush lettering, a progress arc while under way (the crest dimmed), a red
+hanko seal 済 once done (a shine sweeping across a gold one), and a red cord with a tassel on the titled ones.

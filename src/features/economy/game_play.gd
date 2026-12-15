@@ -10747,9 +10747,64 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 		var done: bool = game.achievements.has(String(a[0]))
 		var p: Vector2i = Extras.progress(game, a)
 		var sub: String = (tr("Title: %s") % tr(String(a[2])) if not String(a[2]).is_empty() else tr("Done")) if done else "%d/%d" % [p.x, p.y]
-		w.card("medal" if done else "goals", tr(String(a[1])), sub, done, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
+		var c: Button = w.card("medal" if done else "goals", tr(String(a[1])), sub, true, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
+		# (D780, the owner: "drawn, Japanese style, all of them": the card's line icon gives way to the achievement's crest)
+		var pics: Array = c.find_children("*", "TextureRect", true, false)
+		if not pics.is_empty():
+			var old: TextureRect = pics[0]
+			var badge := AchievementBadge.new()
+			badge.picture = Icons.get_icon(_achievement_picture(a)) if Icons.get_icon(_achievement_picture(a)) != null else Icons.best(_achievement_picture(a))
+			badge.tier = _achievement_tier(a)
+			badge.progress = float(p.x) / maxf(1.0, p.y)
+			badge.done = done
+			badge.titled = not String(a[2]).is_empty()
+			badge.page = Extras.page_of(a)
+			badge.custom_minimum_size = Vector2(0, 100)  # (room for the cord under it)
+			badge.size_flags_horizontal = old.size_flags_horizontal
+			badge.size_flags_vertical = old.size_flags_vertical
+			old.get_parent().add_child(badge)
+			old.get_parent().move_child(badge, old.get_index())
+			old.visible = false
 	var t: String = Extras.title(game)
 	w.note(tr("Your title on the market gate: %s") % (tr(t) if not t.is_empty() else "—"))
+
+
+## D780: what an achievement's crest shows (its subject's picture): by its id first, else by what it counts.
+const ACHIEVEMENT_PICTURES: Dictionary = {"first_harvest": "daikon", "harvest_25": "daikon", "green_thumb": "tea_leaves",
+	"harvest_500": "daikon", "planter": "seed_bag", "orchard": "persimmon", "animal_friend": "egg", "maker": "mochi",
+	"maker_500": "yaki_onigiri", "new_plots": "sapling", "pond_keeper": "fac_fish_pond", "farm_grows": "land_deed",
+	"first_stall": "town_vegetable_store", "seller_100": "coin", "seller_1000": "coin", "night_market": "kitsunebi",
+	"first_order": "orders", "order_book": "orders", "order_200": "orders", "upgrader": "star", "rich": "coin",
+	"tips_50": "kokorozuke", "level_10": "star", "level_20": "star", "friends": "maneki", "friends_25": "maneki",
+	"all_met": "maneki", "rare_guest": "omamori", "epic_guest": "kitsune_mask", "mythic_guest": "animal_fox",
+	"legendary_guest": "kitsunebi", "every_rare": "omamori", "wishes": "ema", "fisher": "ayu", "fisher_100": "ayu",
+	"waters": "white_koi", "every_fish": "tai", "cargo": "catalog_crate_pile_a", "cargo_100": "catalog_crate_pile_a",
+	"homes_3": "town_home_machiya_a", "homes_10": "town_home_machiya_b", "residents_10": "home", "staff": "furniture_maneki_neko",
+	"sets": "catalog_lantern_string_a", "lantern_lit": "chochin_lantern", "land": "land_deed", "all_land": "land_deed",
+	"lost_found": "lost_kanzashi", "doctor_help": "yomogi", "first_chapter": "book", "storyteller": "book",
+	"all_stories": "furniture_kakejiku", "home_sweet": "furniture_chabudai", "home_all": "furniture_tansu",
+	"rare_seed": "ancient_tea", "rare_seeds": "ancient_tea", "recipes_20": "onigiri", "recipes_all": "kitsune_udon",
+	"decor_30": "catalog_stone_lantern_tall_a", "furniture_10": "furniture_andon"}
+
+
+func _achievement_picture(a: Array) -> String:
+	var id: String = String(ACHIEVEMENT_PICTURES.get(String(a[0]), "medal"))
+	return "furniture_maneki_neko" if id == "maneki" else id
+
+
+## Its tier: bronze, silver or gold by where it stands in its chain (the same count, rising targets); one that gives a
+## title is gold.
+func _achievement_tier(a: Array) -> int:
+	if not String(a[2]).is_empty():
+		return 2
+	var chain: Array = []
+	for b: Array in Extras.ACHIEVEMENTS:
+		if String(b[3]) == String(a[3]):
+			chain.append(int(b[4]))
+	chain.sort()
+	if chain.size() <= 1:
+		return 1
+	return clampi(int(float(chain.find(int(a[4]))) / (chain.size() - 1) * 2.0 + 0.01), 0, 2)
 
 
 # --- notifications (D251) -----------------------------------------------------------------------------------------------
