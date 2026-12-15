@@ -8463,3 +8463,14 @@ by its place in its chain; one that gives a title is gold), the picture of its s
 daikon for harvests, a maneki-neko for customers met, a kanzashi for lost things returned…), its page's kanji (農 市 客
 水 町 話 集) on a plaque at the top in the signs' brush lettering, a progress arc while under way (the crest dimmed), a red
 hanko seal 済 once done (a shine sweeping across a gold one), and a red cord with a tassel on the titled ones.
+
+## D781 — The world map painted (15 Dec 2026)
+The owner: "redraw the map: make it look like a real art painting by a professional artist". An old Japanese painted
+map (ezu) made by tools/paint/paint_ezu_map.py, 2400 × 1500, in layers like watercolour and sumi on washi: paper fibres
+and stains; meadow washes in passes lit from the upper left; the sea graded with little ink waves, the island in it
+(its torii); ink-wash mountain ranges, paler far away, misting downward, snow on the peaks; the lake, the stream and the
+river down to the sea (the paper lifted where water goes, blue laid on it, inked banks); the farm's patchwork of fields;
+the forest's crowd of trees; the town's roofs by the river; dotted red roads between the places; long stepped bars of
+gold-leaf kasumi; a title cartouche 日々市場絵図 and a red seal in brush lettering; an aged edge. The game's own pictures
+(trees, the farm's buildings, the shops and homes, the shrine, boats) are set in, warmed toward the paper with an ink
+line round each. WorldMap shows it (the pins where they were).

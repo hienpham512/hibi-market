@@ -9,7 +9,9 @@ extends CanvasLayer
 
 signal closed
 
-const ART: String = "res://assets/ui/art/map/ezu_world.svg"
+## D781 (the owner: "redraw the map: like a real painting by a professional artist"): painted in watercolour and ink
+## with the game's own pictures set in (tools/paint/paint_ezu_map.py); the old drawn one is ezu_world.svg.
+const ART: String = "res://assets/ui/art/map/ezu_world_painted.png"
 const ART_SIZE: Vector2 = Vector2(1600, 1000)
 ## Where each place is on the map (shares of its width and height).
 ## (beside their landmarks, never over them: the farmhouse, the roofs, the peaks stay seen)
