@@ -8416,3 +8416,11 @@ window's refresh); a restaurant's numbered dishes with prices and Sale; the Setu
 asker card (Give / Not today); the mountain's chest, rare animal and closed-area signs once an area is cleared. Fixed
 from them: a tab with more than 10 kinds shows one picker field ("All ▾") instead of rows of chips; a craft is "made as
 it is bought"; the permit signs' words larger, gold with an outline.
+
+## D774 — The Port seen with the boats in; the Import shop's customers come at night too (15 Dec 2026)
+Seen on a copy (the clock moved on to the boats' time): Import lists the sea's catch with price and how many are left,
+Export the boats' wants with wanted/sold/stored and Sell, Requests the goods to choose. Fixed: the card tabs' words sit
+above the cards (they were below the whole list). The Import shop's asker was picked only among customers not in town
+at all, and at night every spirit is strolling about: now anyone not already shopping (a stroller leaves the stroll);
+seen: Kappa walking to the Import shop asking for 4 ikechogai (450 coins). When every customer is out shopping, the
+next round tries again.

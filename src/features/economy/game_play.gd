@@ -796,8 +796,12 @@ func _shop_ask_tick() -> void:
 	if slot == null:
 		return
 	var profile: CustomerProfile = market.visitors.pick_profile(market.is_night())
-	if profile == null or market.present_ids.has(profile.character.id):
-		return
+	if profile == null or market.visitors._shopping(profile.character.id):  # (D774: a busy market: anyone not shopping
+		var free: Array = market.visitors.profiles.filter(func(pr: CustomerProfile) -> bool:  # (a stroller leaves the stroll)
+			return pr.night == market.is_night() and not market.visitors._shopping(pr.character.id))
+		if free.is_empty():
+			return
+		profile = free[randi() % free.size()]
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"shop_ask_new", {"who": String(profile.id)}))
 	if not r.accepted:
 		return
@@ -14996,7 +15000,7 @@ func _fill_boats_import(win: CatalogWindow) -> void:
 	if _boats_away_note(win):
 		return
 	win.search_box(tr("Search goods"))
-	win.note(tr("Fresh from the sea and from other lands. What you asked for comes three times as many."))
+	win.header(_wrapped(tr("Fresh from the sea and from other lands. What you asked for comes three times as many."), 9, Color(UiPanel.TEXT, 0.7)))  # (D774: above the cards)
 	for id: String in Ships.boat_goods(game):
 		var item: String = id
 		var left: int = Ships.boat_left(game, item)
@@ -15047,8 +15051,8 @@ func _fill_boats_export(win: CatalogWindow) -> void:
 func _fill_boats_requests(win: CatalogWindow) -> void:
 	var next: Array = Ships.requests_next(game)
 	win.search_box(tr("Search goods"))
-	win.note(tr("Choose up to %d goods: next time the boats bring three times as many of each.") % Ships.MOST_REQUESTS
-		+ "  " + tr("Chosen: %d/%d") % [next.size(), Ships.MOST_REQUESTS])
+	win.header(_wrapped(tr("Choose up to %d goods: next time the boats bring three times as many of each.") % Ships.MOST_REQUESTS
+		+ "  " + tr("Chosen: %d/%d") % [next.size(), Ships.MOST_REQUESTS], 9, Color(UiPanel.TEXT, 0.7)))  # (D774: above the cards)
 	for id: String in Ships.boat_goods(game):
 		var item: String = id
 		var chosen: bool = next.has(item)
