@@ -8834,3 +8834,8 @@ D790's "flat pale patch, the same in town" found: the shrine's model has a 5 × 
 sand colour, drawn untextured. ToonMaterials: a model's gravel ground takes the land's own look under the Inari
 shrine (it blends into the grass; its stepping stones stay), and the market's gravel colour anywhere else (the town
 hall's court). Checked in a picture (tools/smoke/d790_ground.gd); the farm's fish pond had no patch.
+
+## D828 — The whole-UI sweep run: two spills fixed (16 Dec 2026)
+tools/smoke/ui_sweep.gd (D776) opened 26 windows and every tab on a copy of the owner's save: the taken orders' window
+ran 41 px past the screen (D816's Fill under each good: goods three a row now, was four), and a shop's Sales tab drew
+its best seller at 26 px (the 32 px minimum now). Run again: no window or tab spills.

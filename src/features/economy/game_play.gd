@@ -4069,7 +4069,7 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		bs.add_theme_constant_override(&"separation", 6)
 		var bp := TextureRect.new()
 		bp.texture = Icons.best(best)
-		bp.custom_minimum_size = Vector2(26, 26)
+		bp.custom_minimum_size = Vector2(Icons.PICTURE_MIN, Icons.PICTURE_MIN)  # (D828: never under 32 px, D765)
 		bp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		bs.add_child(bp)
@@ -6415,7 +6415,7 @@ func _taken_row(o: Dictionary) -> Control:
 	var mid := VBoxContainer.new()  # (D729: the goods, then one line: ready, or what is still missing)
 	mid.add_theme_constant_override(&"separation", 4)
 	var goods := GridContainer.new()
-	goods.columns = 4
+	goods.columns = 3  # (D828: with a Fill under each good (D816) four ran past the window)
 	goods.add_theme_constant_override(&"h_separation", 10)
 	goods.add_theme_constant_override(&"v_separation", 4)
 	var missing: Array = []
