@@ -15010,13 +15010,14 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 		if holder != null:
 			holder.queue_free()
 		return
-	if holder != null and int(holder.get_meta(&"count", 0)) == n:
-		return
+	if holder != null and int(holder.get_meta(&"count", 0)) == n and int(holder.get_meta(&"look", 0)) == 2:
+		return  # (D730: look 2: eating seats with their tray tables, the waiting bench apart)
 	if holder != null:
 		holder.free()
 	holder = Node3D.new()
 	holder.name = "Seats_" + String(slot.id)
 	holder.set_meta(&"count", n)
+	holder.set_meta(&"look", 2)
 	market.add_child(holder)
 	var scene := load("res://assets/models/world/bench_wood_a.glb") as PackedScene
 	for i: int in n:
