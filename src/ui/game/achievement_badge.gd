@@ -35,17 +35,17 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var c: Vector2 = size * 0.5
-	var r: float = minf(size.x, size.y) * 0.42
+	var r: float = minf(size.x, size.y) * 0.36  # (D793: room for the plaque above and the cord below inside its height)
 	var metal: Color = METALS[clampi(tier, 0, 2)]
 	var dim: float = 1.0 if done else 0.55
 	# the cord and tassel behind (titled)
 	if titled:
 		var red := Color(0.78, 0.16, 0.14, dim)
-		draw_line(c + Vector2(-r * 0.25, r * 0.9), c + Vector2(-r * 0.32, r * 1.18), red, 3.0, true)
-		draw_line(c + Vector2(r * 0.25, r * 0.9), c + Vector2(r * 0.32, r * 1.18), red, 3.0, true)
-		draw_circle(c + Vector2(0, r * 1.12), r * 0.09, red)
+		draw_line(c + Vector2(-r * 0.25, r * 0.9), c + Vector2(-r * 0.3, r * 1.08), red, 3.0, true)
+		draw_line(c + Vector2(r * 0.25, r * 0.9), c + Vector2(r * 0.3, r * 1.08), red, 3.0, true)
+		draw_circle(c + Vector2(0, r * 1.04), r * 0.08, red)
 		for k: int in 5:
-			draw_line(c + Vector2(-r * 0.08 + k * r * 0.04, r * 1.15), c + Vector2(-r * 0.1 + k * r * 0.05, r * 1.34), red, 1.5, true)
+			draw_line(c + Vector2(-r * 0.08 + k * r * 0.04, r * 1.07), c + Vector2(-r * 0.1 + k * r * 0.05, r * 1.2), red, 1.5, true)
 	# the scalloped edge: a flower of petals (sakura-like mon)
 	for k: int in PETALS:
 		var a: float = TAU * k / PETALS

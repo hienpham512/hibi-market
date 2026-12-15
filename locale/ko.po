@@ -1617,8 +1617,14 @@ msgstr "받기"
 msgid "Claim all (%d)"
 msgstr "모두 받기 (%d)"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "받기: +%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "받음"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "받았습니다: +%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "재첩 된장국"

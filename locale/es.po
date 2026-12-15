@@ -1617,8 +1617,14 @@ msgstr "Reclamar"
 msgid "Claim all (%d)"
 msgstr "Cobrar todo (%d)"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "Reclamar: +%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "Cobrado"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "Reclamado: +%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "Sopa de miso con almejas"

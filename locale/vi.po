@@ -1617,8 +1617,14 @@ msgstr "Nhận"
 msgid "Claim all (%d)"
 msgstr "Nhận tất cả (%d)"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "Nhận: +%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "Đã nhận"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "Đã nhận: +%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "Canh miso nghêu"

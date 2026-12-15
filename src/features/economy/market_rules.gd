@@ -289,7 +289,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -4502,6 +4502,27 @@ func _fair_prize(_r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"gift": Extras.FAIR_PRIZE}
 	return out
+
+
+## D793: an earned achievement's reward, claimed once: claim_achievement {id}.
+func _claim_achievement(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	if not game.achievements.has(id) or game.achievements_claimed.has(id):
+		return _no(&"bad_request")
+	for a: Array in Extras.ACHIEVEMENTS:
+		if String(a[0]) == id:
+			var rw: Dictionary = Extras.reward_of(a)
+			game.coins += int(rw.coins)
+			game.fox += int(rw.kokoro)
+			game.earn("achievements", int(rw.coins), int(rw.kokoro))
+			for k: Variant in rw.get("items", {}):
+				game.add_item(StringName(String(k)), int(rw["items"][k]))
+			game.achievements_claimed.append(id)
+			game.notify()
+			var out := _ok()
+			out.data = rw.duplicate(true)
+			return out
+	return _no(&"bad_request")
 
 
 func _earn_achievement(r: BackendRequest) -> BackendResult:

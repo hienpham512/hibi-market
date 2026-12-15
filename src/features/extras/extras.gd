@@ -16,6 +16,31 @@ const BLESSING_SECONDS: int = 1440
 ## id, name, the title it gives (shown on the gate), its test (over the game's state), target, page (D261: the
 ## achievements book's pages). Steam achievements later map to the same ids.
 const PAGES: Array[String] = ["Farm", "Market", "Customers", "Waters", "Town", "Story", "Collections"]
+## D793 (the owner: "achievements can also have a reward to claim"): what claiming one gives, by its tier (bronze,
+## silver, gold): coins, kokorozuke, and for a gold one some materials.
+const CLAIM_REWARDS: Array = [{"coins": 150, "kokoro": 1}, {"coins": 400, "kokoro": 3},
+	{"coins": 1000, "kokoro": 6, "items": {"plank": 5, "nail": 5}}]
+
+
+## An achievement's tier: bronze, silver or gold by where it stands in its chain (the same count, rising targets); one
+## that gives a title is gold.
+static func tier(a: Array) -> int:
+	if not String(a[2]).is_empty():
+		return 2
+	var chain: Array = []
+	for b: Array in ACHIEVEMENTS:
+		if String(b[3]) == String(a[3]):
+			chain.append(int(b[4]))
+	chain.sort()
+	if chain.size() <= 1:
+		return 1
+	return clampi(int(float(chain.find(int(a[4]))) / (chain.size() - 1) * 2.0 + 0.01), 0, 2)
+
+
+static func reward_of(a: Array) -> Dictionary:
+	return CLAIM_REWARDS[tier(a)]
+
+
 const ACHIEVEMENTS: Array = [
 	["first_harvest", "First harvest", "", "harvest", 1, "Farm"],
 	["harvest_25", "Twenty-five harvests", "", "harvest", 25, "Farm"],

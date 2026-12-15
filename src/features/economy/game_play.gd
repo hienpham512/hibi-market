@@ -10891,7 +10891,9 @@ func open_achievements() -> void:
 		"Story": "scroll", "Collections": "medal"}
 	for page: String in Extras.PAGES:
 		var pg: String = page
-		w.tabs.append([String(icons.get(page, "star")), tr(page), func(win: CatalogWindow) -> void: _achievements_tab(win, pg)])
+		w.tabs.append([String(icons.get(page, "star")), tr(page), func(win: CatalogWindow) -> void: _achievements_tab(win, pg),
+			func() -> bool: return Extras.ACHIEVEMENTS.any(func(a: Array) -> bool:  # (D793: a reward waiting on this page)
+				return Extras.page_of(a) == pg and game.achievements.has(String(a[0])) and not game.achievements_claimed.has(String(a[0])))])
 	open_window(w)
 
 
@@ -10903,19 +10905,33 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 		var done: bool = game.achievements.has(String(a[0]))
 		var p: Vector2i = Extras.progress(game, a)
 		var sub: String = (tr("Title: %s") % tr(String(a[2])) if not String(a[2]).is_empty() else tr("Done")) if done else "%d/%d" % [p.x, p.y]
-		var c: Button = w.card("medal" if done else "goals", tr(String(a[1])), sub, true, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
+		# (D793, the owner: "achievements can also have a reward to claim": earned and not claimed, the card claims it)
+		var claimable: bool = done and not game.achievements_claimed.has(String(a[0]))
+		var rw: Dictionary = Extras.reward_of(a)
+		if claimable:
+			sub = Money.t(tr("Claim: +%d銭 +%d心付")) % [int(rw.coins), int(rw.kokoro)]
+		var aid: String = String(a[0])
+		var c: Button = w.card("medal" if done else "goals", tr(String(a[1])), sub, true, func() -> void:
+			if not claimable:
+				return
+			var r: BackendResult = await ask(&"claim_achievement", {"id": aid})
+			if r.accepted:
+				_sound(&"fanfare")
+				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 6)
+				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
+				_refresh_window(), Color("ffd27a") if claimable else (Color("8fd694") if done else Color(UiPanel.TEXT, 0.7)))
 		# (D780, the owner: "drawn, Japanese style, all of them": the card's line icon gives way to the achievement's crest)
 		var pics: Array = c.find_children("*", "TextureRect", true, false)
 		if not pics.is_empty():
 			var old: TextureRect = pics[0]
 			var badge := AchievementBadge.new()
 			badge.picture = Icons.get_icon(_achievement_picture(a)) if Icons.get_icon(_achievement_picture(a)) != null else Icons.best(_achievement_picture(a))
-			badge.tier = _achievement_tier(a)
+			badge.tier = Extras.tier(a)
 			badge.progress = float(p.x) / maxf(1.0, p.y)
 			badge.done = done
 			badge.titled = not String(a[2]).is_empty()
 			badge.page = Extras.page_of(a)
-			badge.custom_minimum_size = Vector2(0, 100)  # (room for the cord under it)
+			badge.custom_minimum_size = Vector2(0, 86)  # (D793: the words under it back inside the card)
 			badge.size_flags_horizontal = old.size_flags_horizontal
 			badge.size_flags_vertical = old.size_flags_vertical
 			old.get_parent().add_child(badge)
@@ -10946,21 +10962,6 @@ const ACHIEVEMENT_PICTURES: Dictionary = {"first_harvest": "daikon", "harvest_25
 func _achievement_picture(a: Array) -> String:
 	var id: String = String(ACHIEVEMENT_PICTURES.get(String(a[0]), "medal"))
 	return "furniture_maneki_neko" if id == "maneki" else id
-
-
-## Its tier: bronze, silver or gold by where it stands in its chain (the same count, rising targets); one that gives a
-## title is gold.
-func _achievement_tier(a: Array) -> int:
-	if not String(a[2]).is_empty():
-		return 2
-	var chain: Array = []
-	for b: Array in Extras.ACHIEVEMENTS:
-		if String(b[3]) == String(a[3]):
-			chain.append(int(b[4]))
-	chain.sort()
-	if chain.size() <= 1:
-		return 1
-	return clampi(int(float(chain.find(int(a[4]))) / (chain.size() - 1) * 2.0 + 0.01), 0, 2)
 
 
 # --- notifications (D251) -----------------------------------------------------------------------------------------------

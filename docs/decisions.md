@@ -8546,3 +8546,9 @@ The owner: "clicking this notification, nothing opens" (a rare sapling left by a
 Build's Place window, the sapling blinking. Checking the others that opened nothing: a good found (Plank ×2…) → the
 storehouse on its kind's tab, it blinking; the mountain's hidden chest → the mountain; an area cleared → the town hall's
 Mountain permits; residents moving out → the market shop's Homes.
+
+## D793 — Achievements give a reward to claim; their words back inside the card (15 Dec 2026)
+The owner: "the text is too low; achievements can also have a reward to claim". The crest is shorter (its words sit in
+the card again). An earned achievement's card reads "Claim: +150銭 +1心付" (bronze; silver 400 and 3; gold 1000 and 6, with
+5 planks and 5 nails) until clicked (`claim_achievement`, once; `achievements_claimed`); a page's tab shows a dot while
+a reward waits there.

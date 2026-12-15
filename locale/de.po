@@ -1617,8 +1617,14 @@ msgstr "Abholen"
 msgid "Claim all (%d)"
 msgstr "Alles abholen (%d)"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "Abholen: +%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "Abgeholt"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "Abgeholt: +%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "Muschel-Misosuppe"

@@ -1617,8 +1617,14 @@ msgstr "Ritira"
 msgid "Claim all (%d)"
 msgstr "Riscuoti tutto (%d)"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "Ritira: +%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "Riscosso"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "Ritirato: +%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "Zuppa di miso alle vongole"

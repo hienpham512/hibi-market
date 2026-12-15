@@ -1617,8 +1617,14 @@ msgstr "领取"
 msgid "Claim all (%d)"
 msgstr "全部领取（%d）"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "领取：+%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "已领取"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "已领取：+%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "蚬味噌汤"

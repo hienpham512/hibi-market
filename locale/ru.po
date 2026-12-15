@@ -1617,8 +1617,14 @@ msgstr "Забрать"
 msgid "Claim all (%d)"
 msgstr "Забрать всё (%d)"
 
+msgid "Claim: +%d銭 +%d心付"
+msgstr "Забрать: +%d銭 +%d心付"
+
 msgid "Claimed"
 msgstr "Получено"
+
+msgid "Claimed: +%d銭 +%d心付"
+msgstr "Получено: +%d銭 +%d心付"
 
 msgid "Clam miso soup"
 msgstr "Мисо-суп с моллюсками"
