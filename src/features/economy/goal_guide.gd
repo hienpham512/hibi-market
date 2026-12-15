@@ -164,11 +164,16 @@ static func steps(g: GoalData) -> Array:
 		"fish":
 			return [to_farm,
 				["ayu", GameLanguage.t("Click a fishing spot on an opened water and catch, or set a fish trap.")],
-				["person", GameLanguage.t("A helper on Fishing catches for you.")]]
+				["person", GameLanguage.t("A helper on Fishing catches for you.")],
+				["ayu", GameLanguage.t("Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one.")]]
+		"market_water":
+			return [to_market,
+				["deed", GameLanguage.t("Open the land office: in Waters, buy a part of the river.")],
+				["build", GameLanguage.t("Your bridge will stand on it: choose a part between two banks.")]]
 		"bridges":
 			return [to_market,
 				["build", GameLanguage.t("Tap Build (G) and open Bridges.")],
-				["build", GameLanguage.t("Place it across the water: its ends on the banks.")]]
+				["build", GameLanguage.t("Build it where you bought the water part: its ends on the banks.")]]
 		"restaurants":
 			return [to_market,
 				["build", GameLanguage.t("Tap Build (G) and open Restaurants.")],
@@ -236,8 +241,10 @@ static func tip(g: GoalData) -> String:
 			return GameLanguage.t("A water you buy may also have things placed on it, on the farm and at the market.")
 		"fish":
 			return GameLanguage.t("A fish trap catches by itself: empty it when you pass by.")
+		"market_water":
+			return GameLanguage.t("A water part you own may hold a bridge, a boat or decorations.")
 		"bridges":
-			return GameLanguage.t("A bridge stands on water: buy that water first (the land office, Waters).")
+			return GameLanguage.t("A bridge stands on water you bought: build it there.")
 		"restaurants":
 			return GameLanguage.t("A restaurant cooks from its ingredients: keep them in the storehouse.")
 		"market_land":

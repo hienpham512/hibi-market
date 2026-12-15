@@ -393,8 +393,8 @@ msgstr "在月光下收集木头、竹子和石头的篮子。"
 msgid "A bigger town"
 msgstr "更大的小镇"
 
-msgid "A bridge stands on water: buy that water first (the land office, Waters)."
-msgstr "桥建在水面上：先买下那片水域（地政所的“水域”）。"
+msgid "A bridge stands on water you bought: build it there."
+msgstr "桥建在你买下的水域上：就建在那里。"
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "整夜清扫果树下的扫帚。"
@@ -683,6 +683,9 @@ msgstr "付丧神（器物之灵）"
 
 msgid "A visitor"
 msgstr "一位旅客"
+
+msgid "A water part you own may hold a bridge, a boat or decorations."
+msgstr "你拥有的水域可以放桥、船或装饰。"
 
 msgid "A water you buy may also have things placed on it, on the farm and at the market."
 msgstr "买下的水域上也能放东西（农场和集市都行）。"
@@ -1245,6 +1248,9 @@ msgstr "建造住宅：每座都能容纳居民（最多24人）。"
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "随你喜欢在哪儿建房子吧。人们会回到湖边居住的。"
 
+msgid "Build it where you bought the water part: its ends on the banks."
+msgstr "建在你买下的水域上：两端搭在岸上。"
+
 msgid "Build on the farm"
 msgstr "在农场建造"
 
@@ -1307,6 +1313,9 @@ msgstr "再买2块市场土地"
 
 msgid "Buy a seat"
 msgstr "购买座位"
+
+msgid "Buy a water part at the market"
+msgstr "在市场买下一段水域"
 
 msgid "Buy at Iwao's store"
 msgstr "去岩夫的店买"
@@ -5235,6 +5244,9 @@ msgstr "打开农舍及其建造：摆放家具。"
 msgid "Open the land office"
 msgstr "打开土地事务所"
 
+msgid "Open the land office: in Waters, buy a part of the river."
+msgstr "打开土地所：在“水域”里买下一段河。"
+
 msgid "Open the market once to see your places here."
 msgstr "打开一次集市，这里就会显示你的店铺。"
 
@@ -5282,6 +5294,9 @@ msgstr "稍后开放"
 
 msgid "Opens: %s"
 msgstr "开放：%s"
+
+msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
+msgstr "也可以在市场水边雇铁爷爷：没选要钓什么时，他钓得慢（约1.5分钟一条），很少钓到稀有鱼。"
 
 msgid "Orchard"
 msgstr "果园"
@@ -5525,9 +5540,6 @@ msgstr "用建造摆放装饰，在市场或农场。"
 
 msgid "Place decorations, lanterns and attractions in the market."
 msgstr "在市场摆放装饰、灯笼和景点。"
-
-msgid "Place it across the water: its ends on the banks."
-msgstr "横跨水面放置：两端搭在岸上。"
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "放在自己的土地上，然后点它设定菜单。"
@@ -8330,6 +8342,9 @@ msgstr "你是我在镇上最好的朋友。这个送给你。"
 
 msgid "Young cook proud of his broth."
 msgstr "为自己的高汤自豪的年轻厨师。"
+
+msgid "Your bridge will stand on it: choose a part between two banks."
+msgstr "你的桥会建在上面：选两岸之间的一段。"
 
 msgid "Your farmhouse"
 msgstr "你的农舍"

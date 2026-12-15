@@ -393,8 +393,8 @@ msgstr "Chiếc giỏ nhặt gỗ, tre và đá dưới trăng."
 msgid "A bigger town"
 msgstr "Thị trấn lớn hơn"
 
-msgid "A bridge stands on water: buy that water first (the land office, Waters)."
-msgstr "Cầu đứng trên nước: hãy mua vùng nước đó trước (văn phòng đất đai, Vùng nước)."
+msgid "A bridge stands on water you bought: build it there."
+msgstr "Cầu đặt trên phần nước đã mua: hãy xây ở đó."
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Cây chổi quét dưới gốc cây ăn quả suốt đêm."
@@ -683,6 +683,9 @@ msgstr "Một tsukumogami, linh hồn đồ vật"
 
 msgid "A visitor"
 msgstr "Một vị khách"
+
+msgid "A water part you own may hold a bridge, a boat or decorations."
+msgstr "Phần nước của bạn có thể đặt cầu, thuyền hoặc đồ trang trí."
 
 msgid "A water you buy may also have things placed on it, on the farm and at the market."
 msgstr "Vùng nước đã mua cũng có thể đặt đồ lên, ở trang trại và ở chợ."
@@ -1245,6 +1248,9 @@ msgstr "Xây nhà: mỗi nhà có chỗ cho cư dân (tối đa 24)."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Hãy xây nhà ở bất cứ đâu bạn thích. Mọi người sẽ trở lại sống bên hồ."
 
+msgid "Build it where you bought the water part: its ends on the banks."
+msgstr "Xây ở phần nước đã mua: hai đầu tựa lên bờ."
+
 msgid "Build on the farm"
 msgstr "Xây trên trang trại"
 
@@ -1307,6 +1313,9 @@ msgstr "Mua thêm 2 mảnh đất chợ"
 
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"
+
+msgid "Buy a water part at the market"
+msgstr "Mua một phần nước ở chợ"
 
 msgid "Buy at Iwao's store"
 msgstr "Mua ở cửa hàng của Iwao"
@@ -5235,6 +5244,9 @@ msgstr "Mở nhà nông và Xây dựng: đặt đồ nội thất."
 msgid "Open the land office"
 msgstr "Mở văn phòng đất đai"
 
+msgid "Open the land office: in Waters, buy a part of the river."
+msgstr "Mở văn phòng đất: trong Nước, mua một đoạn sông."
+
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
 
@@ -5282,6 +5294,9 @@ msgstr "Mở sau"
 
 msgid "Opens: %s"
 msgstr "Mở: %s"
+
+msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
+msgstr "Hoặc thuê ông Tetsu ở nước của chợ: khi chưa chọn cá, ông câu chậm (khoảng 1,5 phút một con) và hiếm khi được cá hiếm."
 
 msgid "Orchard"
 msgstr "Vườn cây"
@@ -5525,9 +5540,6 @@ msgstr "Đặt đồ trang trí bằng Xây dựng, ở chợ hoặc nông trạ
 
 msgid "Place decorations, lanterns and attractions in the market."
 msgstr "Đặt đồ trang trí, đèn lồng và điểm tham quan ở chợ."
-
-msgid "Place it across the water: its ends on the banks."
-msgstr "Đặt nó băng qua nước: hai đầu trên bờ."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Đặt trên đất của bạn, rồi nhấn vào và đặt thực đơn."
@@ -8330,6 +8342,9 @@ msgstr "Bạn là người bạn thân nhất của tôi ở thị trấn này. 
 
 msgid "Young cook proud of his broth."
 msgstr "Đầu bếp trẻ tự hào về nồi nước dùng."
+
+msgid "Your bridge will stand on it: choose a part between two banks."
+msgstr "Cầu sẽ đặt trên đó: chọn phần nằm giữa hai bờ."
 
 msgid "Your farmhouse"
 msgstr "Ngôi nhà của bạn"

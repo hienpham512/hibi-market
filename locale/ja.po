@@ -393,8 +393,8 @@ msgstr "月明かりで木や竹や石を集めるかご。"
 msgid "A bigger town"
 msgstr "大きくなる町"
 
-msgid "A bridge stands on water: buy that water first (the land office, Waters)."
-msgstr "橋は水の上に建ちます：先にその水辺を買いましょう（土地役所の「水辺」）。"
+msgid "A bridge stands on water you bought: build it there."
+msgstr "橋は買った水辺に建ちます：そこに建てましょう。"
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "夜じゅう果樹の下を掃くほうき。"
@@ -683,6 +683,9 @@ msgstr "付喪神（道具の精）"
 
 msgid "A visitor"
 msgstr "旅のお客さん"
+
+msgid "A water part you own may hold a bridge, a boat or decorations."
+msgstr "自分の水辺には橋や舟、飾りを置けます。"
 
 msgid "A water you buy may also have things placed on it, on the farm and at the market."
 msgstr "買った水辺には物も置けます（農場でも市場でも）。"
@@ -1245,6 +1248,9 @@ msgstr "家を建てましょう：家ごとに住人の部屋が増えます（
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "好きな場所に家を建てなさい。人々がまた湖のほとりに住みに戻ってくる。"
 
+msgid "Build it where you bought the water part: its ends on the banks."
+msgstr "買った水辺に建てましょう：両端を岸に。"
+
 msgid "Build on the farm"
 msgstr "農場に建てる"
 
@@ -1307,6 +1313,9 @@ msgstr "市場の土地をあと2区画買う"
 
 msgid "Buy a seat"
 msgstr "席を買う"
+
+msgid "Buy a water part at the market"
+msgstr "市場の水辺を買う"
 
 msgid "Buy at Iwao's store"
 msgstr "イワオの店で買う"
@@ -5235,6 +5244,9 @@ msgstr "農家に入って「建てる」：家具を置きます。"
 msgid "Open the land office"
 msgstr "土地事務所を開く"
 
+msgid "Open the land office: in Waters, buy a part of the river."
+msgstr "土地役所を開き、「水辺」で川の一部を買いましょう。"
+
 msgid "Open the market once to see your places here."
 msgstr "一度市場を開くと、ここに表示されます。"
 
@@ -5282,6 +5294,9 @@ msgstr "後で開放"
 
 msgid "Opens: %s"
 msgstr "開く部屋：%s"
+
+msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
+msgstr "市場の水辺で鉄じいを雇うことも：獲るものを選ばないと、ゆっくり釣り（約1.5分に1匹）、珍しい魚はめったに釣れません。"
 
 msgid "Orchard"
 msgstr "果樹園"
@@ -5525,9 +5540,6 @@ msgstr "「建てる」で飾りを置きます。市場でも農場でも。"
 
 msgid "Place decorations, lanterns and attractions in the market."
 msgstr "市場に飾り、灯籠、名所を置きます。"
-
-msgid "Place it across the water: its ends on the banks."
-msgstr "水をまたぐように置きます：両端を岸に。"
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "自分の土地に置き、クリックして献立を決めます。"
@@ -8330,6 +8342,9 @@ msgstr "あなたはこの町でいちばんの友だち。これ、受け取っ
 
 msgid "Young cook proud of his broth."
 msgstr "自慢のだしを誇る若い料理人。"
+
+msgid "Your bridge will stand on it: choose a part between two banks."
+msgstr "橋はそこに建ちます：両岸の間の部分を選びましょう。"
 
 msgid "Your farmhouse"
 msgstr "あなたの農家"

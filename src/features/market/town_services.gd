@@ -58,6 +58,11 @@ const TETSU_EVERY: Array[int] = [60, 60, 50, 40]
 ## walks them to each of those places while his bag has fish, and the player can still collect from him on the way (a
 ## fish over his head)"): one hire is one trip of up to 12 fish; sent out again whenever he is not fishing.
 const TETSU_BASKET: int = 12
+## D801 (the owner: "with nothing chosen to catch he catches at random, but slower, about 1.5 min a fish, and the chance
+## of a rare fish is really low"): his own catch, nothing ordered: one fish each time, half as slow again, these odds
+## (common, uncommon, rare, epic, legendary).
+const TETSU_OWN_SLOW: float = 1.5
+const TETSU_OWN_ODDS: Array[float] = [86.0, 12.5, 1.3, 0.2, 0.0]
 
 const TETSU_LEVEL_COST: Array[int] = [0, 0, 800, 2000]  # (to level 2, to level 3)
 const TETSU_NIGHT_FOX: int = 30
@@ -144,12 +149,12 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	var order: Array = t.get("order", [])
 	var ordered: bool = not order.is_empty() and posmod(roll >> 8, 100) < ORDER_SHARE
 	var caught: ItemData = game.items.get(StringName(String(order[posmod(roll, order.size())]))) as ItemData if ordered \
-		else CatchRoll.roll(game, String(info.water), CatchRoll.HELPER, roll)  # (D662: mostly the common fish)
+		else CatchRoll.roll(game, String(info.water), CatchRoll.HELPER if not order.is_empty() else TETSU_OWN_ODDS, roll)  # (D662, D801)
 	if caught == null:
 		return BackendResult.refuse("", &"bad_request")
 	var fish: String = String(caught.id)
-	var n: int = 1 if CatchRoll.rank(caught) >= 2 or caught.catch_kind == &"junk" else 1 + posmod(roll >> 4, 2)
-	t["next"] = game.now() + TETSU_EVERY[clampi(level, 1, 3)]
+	var n: int = 1 if CatchRoll.rank(caught) >= 2 or caught.catch_kind == &"junk" or order.is_empty() else 1 + posmod(roll >> 4, 2)
+	t["next"] = game.now() + int(TETSU_EVERY[clampi(level, 1, 3)] * (TETSU_OWN_SLOW if order.is_empty() else 1.0))
 	n = mini(n, TETSU_BASKET - basket_count(t))
 	var basket: Dictionary = t.get("basket", {})
 	basket[fish] = int(basket.get(fish, 0)) + n
@@ -157,6 +162,7 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	var full: bool = basket_count(t) >= TETSU_BASKET
 	game.tetsu[part] = t
 	game.record(StringName("catch_" + fish), n)
+	game.record(&"fish", n)  # (D801: his catch counts for "Catch 10 fish")
 	game.notify()
 	return BackendResult.accept("", {"fish": fish, "count": n, "stored": false, "full": full})
 

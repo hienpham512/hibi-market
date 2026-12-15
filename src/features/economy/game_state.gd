@@ -453,6 +453,8 @@ func goal_have(g: GoalData) -> int:
 				return waters_open.size()
 			"market_land":
 				return land_plots.size()
+			"market_water":  # (D801: water parts bought at the market, for a bridge to stand on)
+				return water_plots.filter(func(w: Variant) -> bool: return not String(w).begins_with("farm_")).size()
 			"bridges", "restaurants":
 				# (D616, the owner: "they must build it themselves; the town's own don't count": what the player placed,
 				# from their placements' record: the town's starting bridges are set down without one)

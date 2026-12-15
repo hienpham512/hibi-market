@@ -393,8 +393,8 @@ msgstr "Корзина, что собирает дерево, бамбук и к
 msgid "A bigger town"
 msgstr "Город растёт"
 
-msgid "A bridge stands on water: buy that water first (the land office, Waters)."
-msgstr "Мост стоит на воде: сначала купите эту воду (земельная контора, «Воды»)."
+msgid "A bridge stands on water you bought: build it there."
+msgstr "Мост стоит на купленной воде: стройте его там."
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Метла, что всю ночь метёт под фруктовыми деревьями."
@@ -683,6 +683,9 @@ msgstr "Цукумогами, дух вещи"
 
 msgid "A visitor"
 msgstr "Гость"
+
+msgid "A water part you own may hold a bridge, a boat or decorations."
+msgstr "На своей воде можно поставить мост, лодку или украшения."
 
 msgid "A water you buy may also have things placed on it, on the farm and at the market."
 msgstr "На купленной воде можно и ставить вещи — на ферме и на рынке."
@@ -1245,6 +1248,9 @@ msgstr "Стройте дома: каждый даёт место жителям
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Стройте дома где хотите. Люди вернутся жить у озера."
 
+msgid "Build it where you bought the water part: its ends on the banks."
+msgstr "Стройте там, где купили воду: концы — на берегах."
+
 msgid "Build on the farm"
 msgstr "Строить на ферме"
 
@@ -1307,6 +1313,9 @@ msgstr "Купить ещё 2 участка земли рынка"
 
 msgid "Buy a seat"
 msgstr "Купить место"
+
+msgid "Buy a water part at the market"
+msgstr "Купить участок воды на рынке"
 
 msgid "Buy at Iwao's store"
 msgstr "Купить у Ивао"
@@ -5235,6 +5244,9 @@ msgstr "Откройте дом и его Стройку: расставьте �
 msgid "Open the land office"
 msgstr "Открыть земельную контору"
 
+msgid "Open the land office: in Waters, buy a part of the river."
+msgstr "Откройте земельную контору: в разделе «Воды» купите участок реки."
+
 msgid "Open the market once to see your places here."
 msgstr "Откройте рынок хотя бы раз, чтобы увидеть здесь свои лавки."
 
@@ -5282,6 +5294,9 @@ msgstr "Откроется позже"
 
 msgid "Opens: %s"
 msgstr "Открывает: %s"
+
+msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
+msgstr "Или наймите старика Тэцу у воды рынка: если улов не выбран, он ловит медленно (рыба примерно раз в 1,5 минуты) и редко вытаскивает редкую."
 
 msgid "Orchard"
 msgstr "Сад"
@@ -5525,9 +5540,6 @@ msgstr "Ставьте украшения через Стройку, на рын
 
 msgid "Place decorations, lanterns and attractions in the market."
 msgstr "Ставьте украшения, фонари и достопримечательности на рынке."
-
-msgid "Place it across the water: its ends on the banks."
-msgstr "Поставьте его через воду: концы на берегах."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Поставьте на своей земле, потом щёлкните и задайте меню."
@@ -8330,6 +8342,9 @@ msgstr "Вы мой самый дорогой друг в городе. Вот, 
 
 msgid "Young cook proud of his broth."
 msgstr "Молодой повар, гордится своим бульоном."
+
+msgid "Your bridge will stand on it: choose a part between two banks."
+msgstr "На нём встанет мост: выберите участок между двумя берегами."
 
 msgid "Your farmhouse"
 msgstr "Ваш дом"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch11_upgrade"
-order = 42
+order = 43
 text = "Upgrade 5 times"
 kind = &"upgrade"
 target = 5

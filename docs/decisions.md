@@ -8591,3 +8591,14 @@ The owner: "remove the sea in the far part, keep only the lake; why can't the ca
 farm's far mountains close the south too (no sea gap). The camera's bounds were Rect2(-46, -36, 92, 70): it stopped at
 z 34, before the lake (z 48–80); now Rect2(-70, -50, 140, 150): past the lake to z 100 and wider each side (the terrain
 runs far beyond: 420 × 380 m round (0, 20)).
+
+## D801 — Chapter 10: buy a water part before the bridge; Tetsu's own catch slow and plain (15 Dec 2026)
+The owner: "add a task to buy the water part at the market before building the bridge; its instructions: build it
+where you bought the water part" and "for Catch 10 fish, Tetsu can be hired: with nothing chosen to catch he catches at
+random but slower, about 1.5 min a fish, and the chance of a rare fish is really low".
+- New goal ch10_market_water "Buy a water part at the market" (kind market_water: water parts bought at the market),
+  between "Catch 10 fish" and "Build a bridge" (later goals' order +1; goals are kept by id, so saves are unchanged). Its
+  Go button opens the land office on Waters. The bridge's steps say "Build it where you bought the water part".
+- Old Tetsu with nothing chosen to catch: one fish a time, every 90 s at level 1 (×1.5 his usual time), with odds 86 /
+  12.5 / 1.3 / 0.2 / 0 (common → legendary; was the helpers' 72 / 21 / 6 / 1). With fish chosen, as before. His
+  catches now count for "Catch 10 fish"; the goal's steps name him.

@@ -125,6 +125,10 @@ func test_old_tetsu() -> void:  # (D656, D659: Old Tetsu at a market water part)
 	game.tetsu[part]["next"] = 0
 	var c: BackendResult = backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
 	assert_true(c.accepted and TownServices.basket_count(game.tetsu[part]) >= 1, "into his bag")
+	# (D801: nothing chosen to catch: one fish at a time, half as slow again, and it counts for "Catch 10 fish")
+	assert_eq(int(c.data.count), 1, "his own catch: one fish")
+	assert_eq(int(game.tetsu[part].next) - game.now(), 90, "about 1.5 minutes a fish at level 1")
+	assert_true(int(game.lifetime.get("fish", 0)) >= 1, "counted as a catch")
 	assert_true(backend.submit(BackendRequest.new(&"tetsu_collect", {"part": part})).accepted, "collected by the player")
 	var guard: int = 0  # (D701: he stops with 12 in his bag)
 	while TownServices.tetsu_fishing(game.tetsu[part]) and guard < 40:

@@ -470,6 +470,8 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "catch", "item": ""}
 		"market_land":
 			return {"kind": "land_office", "item": ""}
+		"market_water":
+			return {"kind": "land_office", "item": "1"}
 		"helpers_day":
 			return {"kind": "staff", "item": "2"}
 		"helpers_night":
@@ -697,7 +699,7 @@ static func goal_icon(g: GoalData) -> String:
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "rush_field": "clock", "rush_make": "clock", "pens": "egg", "farm_plots": "seed_bag",
 		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
-		"restaurants": "shop", "market_land": "land", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
@@ -2580,7 +2582,7 @@ func _show_drop(r: BackendResult) -> void:
 var _office_pick: String = ""
 
 
-func open_land_office(m: MarketBase) -> void:
+func open_land_office(m: MarketBase, at_tab: int = 0) -> void:
 	guide("land_office")
 	if _office_pick.is_empty() or game.land_plots.has(_office_pick):
 		for id: String in MarketGrid.PLOTS:
@@ -2616,6 +2618,7 @@ func open_land_office(m: MarketBase) -> void:
 	_office_photo = live.get_texture()
 	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)],
 		["ayu", tr("Waters"), func(win: CatalogWindow) -> void: _office_waters(win, m)]]  # (D619; D639: like the land)
+	w.tab = at_tab  # (D801: 1 = Waters, for "Buy a water part at the market")
 	open_window(w)
 
 
@@ -11493,7 +11496,7 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 				places.switch_to(&"market")
 				var mk := places.places.get(&"market") as MarketBase
 				if mk != null:
-					open_land_office(mk)])
+					open_land_office(mk, int(item) if item.is_valid_int() else 0)])
 		"staff", "staff_night":  # (item: the tab; D782: the night side for night helpers)
 			var st_tab: int = int(item) if item.is_valid_int() else 0
 			var st_night: bool = String(t.kind) == "staff_night"

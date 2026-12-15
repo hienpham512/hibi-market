@@ -393,8 +393,8 @@ msgstr "Un panier qui ramasse bois, bambou et pierre au clair de lune."
 msgid "A bigger town"
 msgstr "Une ville plus grande"
 
-msgid "A bridge stands on water: buy that water first (the land office, Waters)."
-msgstr "Un pont se pose sur l'eau : achetez d'abord cette eau (bureau foncier, Eaux)."
+msgid "A bridge stands on water you bought: build it there."
+msgstr "Un pont se dresse sur l'eau achetée : construisez-le là."
 
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Un balai qui balaie sous les arbres fruitiers toute la nuit."
@@ -683,6 +683,9 @@ msgstr "Un tsukumogami, un esprit d'objet"
 
 msgid "A visitor"
 msgstr "Un visiteur"
+
+msgid "A water part you own may hold a bridge, a boat or decorations."
+msgstr "Une partie d'eau à vous peut accueillir un pont, un bateau ou des décorations."
 
 msgid "A water you buy may also have things placed on it, on the farm and at the market."
 msgstr "Sur une eau achetée, on peut aussi poser des choses, à la ferme et au marché."
@@ -1245,6 +1248,9 @@ msgstr "Construisez des maisons : chacune loge des habitants (24 au plus)."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Construisez des maisons où vous voulez. Les gens reviendront vivre au bord du lac."
 
+msgid "Build it where you bought the water part: its ends on the banks."
+msgstr "Construisez-le sur l'eau achetée : ses bouts sur les rives."
+
 msgid "Build on the farm"
 msgstr "Construire à la ferme"
 
@@ -1307,6 +1313,9 @@ msgstr "Acheter 2 parcelles de plus au marché"
 
 msgid "Buy a seat"
 msgstr "Acheter un siège"
+
+msgid "Buy a water part at the market"
+msgstr "Acheter une partie d'eau au marché"
 
 msgid "Buy at Iwao's store"
 msgstr "Acheter chez Iwao"
@@ -5235,6 +5244,9 @@ msgstr "Ouvrez la ferme et sa Construction : placez des meubles."
 msgid "Open the land office"
 msgstr "Ouvrir le bureau foncier"
 
+msgid "Open the land office: in Waters, buy a part of the river."
+msgstr "Ouvrez le bureau foncier : dans Eaux, achetez une partie de la rivière."
+
 msgid "Open the market once to see your places here."
 msgstr "Ouvrez le marché une fois pour voir vos stands ici."
 
@@ -5282,6 +5294,9 @@ msgstr "Plus tard"
 
 msgid "Opens: %s"
 msgstr "Ouvre : %s"
+
+msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
+msgstr "Ou engagez le vieux Tetsu à l'eau du marché : sans prise choisie, il pêche lentement (un poisson toutes les 1,5 minute environ) et attrape rarement un poisson rare."
 
 msgid "Orchard"
 msgstr "Verger"
@@ -5525,9 +5540,6 @@ msgstr "Placez des décorations avec Construire, au marché ou à la ferme."
 
 msgid "Place decorations, lanterns and attractions in the market."
 msgstr "Placez décorations, lanternes et attractions au marché."
-
-msgid "Place it across the water: its ends on the banks."
-msgstr "Posez-le en travers de l'eau : ses extrémités sur les rives."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Posez-le sur votre terrain, puis cliquez-le et fixez son menu."
@@ -8330,6 +8342,9 @@ msgstr "Vous êtes mon plus cher ami en ville. Tenez, je veux que vous ayez ceci
 
 msgid "Young cook proud of his broth."
 msgstr "Jeune cuisinier fier de son bouillon."
+
+msgid "Your bridge will stand on it: choose a part between two banks."
+msgstr "Votre pont s'y dressera : choisissez une partie entre deux rives."
 
 msgid "Your farmhouse"
 msgstr "Votre ferme"
