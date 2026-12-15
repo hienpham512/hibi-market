@@ -8434,3 +8434,11 @@ next round tries again.
 - Seen: "Shelf 5/4". A sold-out good was put back on the list (D523) after the seller had filled its place (D705):
   that only happens while the list has room, and a list longer than its shelf loses its sold-out goods past it when the
   save loads (the owner's Fishmonger: umeboshi).
+
+## D777 — The default decorations are gone from the farm and the market (15 Dec 2026)
+The owner: "remove all decorations in the farm and market" — "the default ones". Farm: the layout's own decorations,
+benches, lanterns and trees are left out (as the old pen fences were: their places in the list stay, saves use the
+indices); kept: the farmhouse, the storehouse, the well, the order board, the warehouse, the signpost, the bridge and the
+pier; the player's own placed things stay. Market: the town seeds no decorations in a new game, and every save loses
+the ones it seeded (uid "s…", id "decor_…") once (TOWN_EXTRAS 8); the player's own ("p…") stay. The owner's save: 44
+default market decorations go, their 44 own stay.

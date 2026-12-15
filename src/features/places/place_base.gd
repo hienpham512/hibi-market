@@ -137,13 +137,29 @@ func _attach_lamps() -> void:
 ## Pieces kept in the layout (their indices stay, so saves keep their fields) but not built: the owner (11 Dec) took
 ## the bamboo fence away from round the farm's field.
 ## Polish-01 item 27: the farm's old gathering spots are gone too (materials come from the Forest now).
+## D777 (the owner: "remove all the default decorations in the farm and the market"): the farm layout's own
+## decorations, benches, lanterns and trees are left out; what the game uses stays (the farmhouse, the storehouse, the
+## well, the order board, the warehouse, the signpost, the bridge and the pier).
+const FARM_KEEP: Array[String] = ["farm_farmhouse.glb", "farm_kura_storehouse.glb", "farm_well.glb", "farm_order_board.glb",
+	"store_warehouse_tonya.glb", "farm_signpost.glb", "town_stone_bridge.glb", "pier_straight_a.glb"]
+
+
 func _left_out(piece: PlacePiece) -> bool:
 	if not self is FarmBase:
 		return false
 	# polish-04 #16 (the owner: "pens bring their own fences; remove the old fences around the default cow barn and
 	# chicken coop"): the old paddock segments are left out (their places in the list stay: saves use the indices)
-	return piece.kind == PlacePiece.Kind.GATHER or (piece.model != null and (piece.model.resource_path.ends_with("fence_bamboo_a.glb")
-		or piece.model.resource_path.ends_with("fence_wood_short_a.glb")))
+	if piece.kind == PlacePiece.Kind.GATHER:
+		return true
+	if piece.has_meta(&"entry"):
+		return false  # (the player's own: kept)
+	if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.BENCH, PlacePiece.Kind.LANTERN, PlacePiece.Kind.TREE]:
+		var path: String = piece.model.resource_path if piece.model != null else ""
+		for keep: String in FARM_KEEP:
+			if path.ends_with(keep):
+				return false
+		return true
+	return false
 
 
 func _build_props() -> Array[Vector3]:

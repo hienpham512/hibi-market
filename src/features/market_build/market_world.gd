@@ -589,16 +589,7 @@ func _seed_town() -> void:
 			]:
 		_seed_near(String(entry[0]), entry[1], int(entry[2]))
 	_seed_bridges()
-	for entry: Array in [["decor_sakura", Vector2i(25, 39)], ["decor_sakura", Vector2i(19, 41)], ["decor_pine", Vector2i(16, 37)],
-			["decor_keyaki", Vector2i(13, 33)],  # (polish-04 #23: no willows by the guard post)
-			["decor_tree_maple_a", Vector2i(19, 25)], ["decor_tree_maple_a", Vector2i(27, 47)], ["decor_tree_ginkgo_a", Vector2i(15, 42)],
-			["decor_bamboo", Vector2i(13, 46)], ["decor_tree_small_round_a", Vector2i(23, 46)], ["decor_pine", Vector2i(28, 27)],
-			["decor_lantern_post", Vector2i(20, 30)], ["decor_lantern_post", Vector2i(22, 41)], ["decor_lantern_post", Vector2i(20, 45)],
-			["decor_toro", Vector2i(25, 37)], ["decor_toro", Vector2i(17, 45)], ["decor_bench_wood", Vector2i(25, 40)],
-			["decor_bench_felt", Vector2i(22, 37)], ["decor_flowerbed_a", Vector2i(20, 38)], ["decor_flowerbed_b", Vector2i(22, 43)],
-			["decor_well", Vector2i(18, 38)], ["decor_stone_lantern_small_a", Vector2i(22, 27)], ["decor_hydrangea_bush_a", Vector2i(20, 47)],
-			["decor_rocks", Vector2i(26, 33)], ["decor_nobori_banner_a", Vector2i(20, 27)]]:
-		_seed_near(String(entry[0]), entry[1], 4)
+	# (D777, the owner: "remove all the default decorations in the farm and the market": none seeded)
 	grid.owned = owned_before
 
 
@@ -607,7 +598,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 7
+const TOWN_EXTRAS: int = 8
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -633,6 +624,17 @@ func _seed_extras() -> void:
 	if game.town_extras < 7:  # (polish-04 #26: the temple's gate and hall on the north bridge's middle line)
 		_remove_guard_willows()
 		_centre_temple()
+	if game.town_extras < 8:  # (D777: the town's default decorations go from every save; the player's own stay)
+		_remove_default_decor()
+
+
+## D777 (the owner: "remove all the default decorations in the farm and the market"): the decorations the town seeded
+## (their uids start "s"; the player's own never do) are taken away.
+func _remove_default_decor() -> void:
+	for p: Variant in game.market_pieces.duplicate():
+		var d: Dictionary = p
+		if String(d.get("uid", "")).begins_with("s") and String(d.get("id", "")).begins_with("decor_"):
+			game.market_pieces.erase(d)
 
 
 ## Polish-04 #23 (the owner: "remove the willow trees under the guard post"): the town's own willows near it go.
@@ -744,16 +746,7 @@ func _seed_extras_1() -> void:
 	grid.owned = MarketGrid.PLOTS.keys()
 	_seed_near("school", Vector2i(30, 45), 3)  # (the open ground by the dirt lane, its front on the lane)
 	_seed_near("pharmacy", Vector2i(24, 23), 4)  # (beside the town hall, on the main street's head)
-	for entry: Array in [["decor_lantern_post", Vector2i(23, 34)], ["decor_lantern_post", Vector2i(28, 34)],
-			["decor_bench_shogi_red_a", Vector2i(22, 31)], ["decor_wind_chime_stand_a", Vector2i(23, 32)],
-			["decor_planter_wood_a", Vector2i(20, 33)], ["decor_pot_cluster_a", Vector2i(20, 29)],
-			["decor_nobori_banner_b", Vector2i(22, 26)], ["decor_nobori_banner_c", Vector2i(20, 35)],
-			["decor_stone_lantern_tall_a", Vector2i(21, 38)], ["decor_tsukubai_a", Vector2i(25, 41)],
-			["decor_jizo_statue_a", Vector2i(18, 47)], ["decor_azalea_bush_a", Vector2i(23, 39)],
-			["decor_hydrangea_bush_a", Vector2i(19, 36)], ["decor_sakura", Vector2i(29, 36)], ["decor_tree_maple_a", Vector2i(30, 31)],
-			["decor_pot_plant_a", Vector2i(24, 38)], ["decor_bench_stone_a", Vector2i(19, 43)], ["decor_daruma_stand_a", Vector2i(22, 45)],
-			["decor_lantern_string_a", Vector2i(21, 41)], ["decor_flowerbed_b", Vector2i(27, 30)]]:
-		_seed_near(String(entry[0]), entry[1], 4)
+	# (D777: no default decorations)
 	grid.owned = owned_before
 
 
