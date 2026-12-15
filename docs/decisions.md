@@ -8720,3 +8720,10 @@ update"; "remove this section (Land for sale → More land), add it to Tama's st
 - The mountain's fences already follow a newly opened area (the open redraws them): checked in a picture.
 - Five "Place N decorations" tasks (chapters 5, 7, 9, 11, 12: 8, 10, 12, 15, 20).
 Pictures: tools/smoke/d812_shots.gd.
+
+## D813 — The farmhouse's shop no longer breaks on its cards (15 Dec 2026)
+The owner: "the farmhouse still crashes the game on any button: check all of them". A probe (tools/smoke/
+farmhouse_buttons.gd) enters the farmhouse and presses every button shown (the view bar, Build, the build bar, the
+rooms panel, the shop's tabs and cards, Save, Done), about 870 presses: the one error was BuildShop._shop_card typing a
+farmhouse card's "piece" (its furniture id, a String) as a BuildPieceData, on every card each time the shop opened
+(Place…, Shop): now typed only when it is one.

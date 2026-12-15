@@ -138,7 +138,8 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 		tag(c, GameLanguage.t("%d built") % int(e.built), Color("8a6a3a"))
 	if not String(e.get("what", "")).is_empty():
 		what_line(c, String(e.what))
-	var piece: BuildPieceData = e.get("piece") as BuildPieceData
+	var piece_v: Variant = e.get("piece")  # (D813: a farmhouse card's "piece" is its furniture id, not a building piece)
+	var piece: BuildPieceData = piece_v as BuildPieceData if piece_v is BuildPieceData else null
 	if piece != null:
 		var info: Array = kind_info(play.game, piece)
 		if not String(info[0]).is_empty():
