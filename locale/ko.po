@@ -3252,6 +3252,9 @@ msgstr "빗"
 msgid "Half the book"
 msgstr "도감의 절반"
 
+msgid "Half the book: a reward!"
+msgstr "책의 절반: 보상!"
+
 msgid "Halibut"
 msgstr "넙치"
 
@@ -6615,6 +6618,9 @@ msgstr "무언가 묻혀 있어요: 삽으로 파세요 (이와오의 도구점)
 msgid "Something lost"
 msgstr "분실물"
 
+msgid "Something waits in the Menu"
+msgstr "메뉴에 알림이 있습니다"
+
 msgid "Sota"
 msgstr "소타"
 
@@ -7412,6 +7418,9 @@ msgstr "츠쿠모가미는 밤에 일해요 (오후 7시~오전 5시). 낮 사�
 
 msgid "The whole book"
 msgstr "도감 전체"
+
+msgid "The whole book: a reward!"
+msgstr "책 전체: 보상!"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"

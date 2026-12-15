@@ -19,8 +19,9 @@ const TAB_ICONS: Dictionary = {"recipes": "mochi", "fish": "ayu", "harvest": "da
 const _WORDS: Array = ["Recipe Book", "Fish Book", "Harvest Book", "Sea and river fish", "Trees and plants", "Animals",  # i18n
 	"Forest finds", "Imported goods", "Crafted items", "Decorations", "Rare customers"]  # i18n
 const WILD_GROUPS: Array[StringName] = [&"animal", &"critter", &"serow"]
-const HALF_COINS: int = 150
-const ALL_COINS: int = 500
+## D802 (the owner: "more coins to claim, it is too low: ×5"): was 150 and 500.
+const HALF_COINS: int = 750
+const ALL_COINS: int = 2500
 const ALL_FOX: int = 10
 
 
@@ -137,3 +138,20 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 					"n": int(state.met.get(String(prof.id), 0)), "tier": int(prof.tier.tier)})
 			out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.tier) < int(b.tier) or (int(a.tier) == int(b.tier) and String(a.id) < String(b.id)))
 	return out
+
+
+## D802: the rewards waiting to be claimed in a book (half, whole), or in every book with "".
+static func claimable(state: GameState, book: String = "") -> int:
+	var n: int = 0
+	for b: String in ORDER:
+		if not book.is_empty() and b != book:
+			continue
+		var total: int = pages(state, b).size()
+		if total == 0:
+			continue
+		var have: int = found(state, b)
+		if have >= int(ceil(total / 2.0)) and not state.books_claimed.has(b + ":half"):
+			n += 1
+		if have >= total and not state.books_claimed.has(b + ":all"):
+			n += 1
+	return n

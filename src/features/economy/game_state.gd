@@ -108,6 +108,7 @@ var time_shift: int = 0           # the waters opened: river, lake, sea (D92)
 var blessing_until: int = 0           # UTC: a Mythic spirit's favour lasts until then (D93)
 var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEMENTS)
 var achievements_claimed: Array = []  # those whose reward was claimed (D793)
+var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
 var fair_prizes: Array = []           # the days whose fair prize was won
 var fished: Dictionary = {}           # fishing spot key -> UTC it was last fished
@@ -675,6 +676,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"shop_ask_next": 0,     # when the next may come (D766)
 	"mountain": {},         # the mountain's clearing: open areas, swings, cleared objects, chests (D772)
 	"achievements_claimed": [],  # achievements whose reward was claimed (D793)
+	"news_seen": -1,        # the market day whose town news was last opened (D802)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)

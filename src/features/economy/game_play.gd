@@ -2396,7 +2396,12 @@ func open_books(tab: int = 0) -> void:
 	for book: String in Books.ORDER:  # (polish-03 #37: a section for each kind of thing to collect)
 		var b: String = book
 		w.tabs.append([String(Books.TAB_ICONS[book]), tr(String(Books.NAMES[book])),
-			func(win: CatalogWindow) -> void: _fill_book(win, b)])
+			func(win: CatalogWindow) -> void: _fill_book(win, b), func() -> bool: return Books.claimable(game, b) > 0])  # (D802)
+	if tab == 0 and Books.claimable(game) > 0:  # (D802: opened where a reward waits)
+		for i: int in Books.ORDER.size():
+			if Books.claimable(game, String(Books.ORDER[i])) > 0:
+				tab = i + (1 if MARKET_EXTRAS else 0)
+				break
 	w.tab = tab
 	open_window(w)
 
@@ -2414,6 +2419,11 @@ func _fill_customers_book(w: CatalogWindow) -> void:
 func _fill_book(w: CatalogWindow, book: String) -> void:
 	var list: Array[Dictionary] = Books.pages(game, book)
 	var found: int = Books.found(game, book)
+	# D802 (the owner: "put the collection book's claim at the top"): a reward ready is a banner first, its Claim large
+	for step0: String in ["half", "all"]:
+		var need0: int = list.size() if step0 == "all" else int(ceil(list.size() / 2.0))
+		if found >= need0 and not game.books_claimed.has(book + ":" + step0):
+			w.row(_book_claim_banner(book, step0))
 	var head: Label = UiStyle.label(tr("Found %d of %d") % [found, list.size()], 11, Color("ffd27a"))
 	w.row(head)
 	for step: String in ["half", "all"]:  # (the book's rewards)
@@ -2454,21 +2464,94 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 				w.note(tr(String(WATER_NAMES.get(water_was, GamePlay.plain_words(water_was)))))
 			var colour: Color = FishCatchCard.RARITY_COLOURS.get(caught.rarity, Color.WHITE)
 			var stars: String = "★".repeat(CatchRoll.rank(caught) + 1)
-			var fc: Button = w.card(icon, title if known else "？", (stars + "  ×%d" % n) if known else stars, known, func() -> void: pass, colour)
-			if not known:
-				for pic: Node in fc.find_children("*", "TextureRect", true, false):
-					(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
+			var fc: Button = w.card(icon, title if known else "？", (stars + "  ×%d" % n) if known else stars, known, func() -> void: pass, colour.darkened(0.35))
+			_washi(fc, known, title)
 			continue
-		var c: Button = w.card(icon, title if known else "？", ("×%d" % n) if known else tr("Not yet"), known, func() -> void: pass)
-		if not known:  # (not found yet: its shape only)
-			for pic: Node in c.find_children("*", "TextureRect", true, false):
-				(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
+		var c: Button = w.card(icon, title if known else "？", ("×%d" % n) if known else tr("Not yet"), known, func() -> void: pass, Color(0.45, 0.16, 0.1))
+		_washi(c, known, title)
+
+
+## D802 (the owner: "when there are achievements to collect, town news or a collection book to claim, a notice dot on
+## the Menu button"): how many wait behind the Menu, and which of its buttons.
+func _menu_waiting() -> Dictionary:
+	var ach: int = game.achievements.filter(func(k: Variant) -> bool: return not game.achievements_claimed.has(String(k))).size()
+	return {"medal": ach, "book": Books.claimable(game), "news": 1 if game.news_seen < game.market_days else 0}
+
+
+## D802 (the owner: "redraw the collection books, Japanese art"): a book's card as a washi page (WashiPage): paper,
+## an ink frame and corner mounts, words in ink, a red 済 seal once found; not found yet: its shape in sumi ink.
+func _washi(c: Button, known: bool, title: String) -> void:
+	var page := WashiPage.new()
+	page.found = known
+	page.seed_n = hash(title)
+	c.add_child(page)
+	c.move_child(page, 0)
+	for st: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var box := StyleBoxEmpty.new()
+		c.add_theme_stylebox_override(st, box)
+	for l: Node in c.find_children("*", "Label", true, false):
+		var lab := l as Label
+		if lab.get_theme_color(&"font_color") == UiPanel.TEXT or lab.get_index() == 1:
+			lab.add_theme_color_override(&"font_color", Color(0.2, 0.13, 0.08) if known else Color(0.2, 0.13, 0.08, 0.55))
+		lab.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0))
+	for pic: Node in c.find_children("*", "TextureRect", true, false):
+		var tr_pic := pic as TextureRect
+		tr_pic.material = null if not known else tr_pic.material
+		tr_pic.modulate = Color.WHITE if known else Color(0.16, 0.12, 0.1, 0.75)  # (not yet: a sumi-ink shape)
+
+
+## D802: a reward ready to claim, at the top of its book: a red-sealed scroll with what it gives and a large Claim.
+func _book_claim_banner(book: String, step: String) -> Control:
+	var panel := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.95, 0.9, 0.78, 0.96)  # (washi)
+	box.border_color = UiStyle.VERMILION
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(6)
+	box.content_margin_left = 14
+	box.content_margin_right = 14
+	box.content_margin_top = 8
+	box.content_margin_bottom = 8
+	panel.add_theme_stylebox_override(&"panel", box)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 12)
+	panel.add_child(line)
+	var seal_sign: String = "賞"
+	var seal: Label = UiStyle.title(seal_sign, 20, Color.WHITE)
+	seal.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var seal_box := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = UiStyle.VERMILION
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	seal_box.add_theme_stylebox_override(&"panel", sb)
+	seal_box.add_child(seal)
+	line.add_child(seal_box)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var t: Label = UiStyle.title(tr("Half the book: a reward!") if step == "half" else tr("The whole book: a reward!"), 13, Color(0.2, 0.12, 0.08))
+	words.add_child(t)
+	var gain: String = Money.t("+%d銭") % (Books.HALF_COINS if step == "half" else Books.ALL_COINS) \
+		+ ("" if step == "half" else Money.t("  +%d心付") % Books.ALL_FOX)
+	var g: Label = UiStyle.label(gain, 11, Color(0.45, 0.16, 0.1))
+	g.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	words.add_child(g)
+	line.add_child(words)
+	var b: Button = UiStyle.button(tr("Claim"), 13)
+	UiStyle.kind(b, &"primary")
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.pressed.connect(func() -> void: _claim_book(book, step))
+	line.add_child(b)
+	return panel
 
 
 func _claim_book(book: String, step: String) -> void:
 	var r: BackendResult = await ask(&"claim_book", {"book": book, "step": step})
 	if r.accepted:
 		_sound(&"fanfare")
+		hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 6)
+		_refresh_window()
 		hud.toast(tr("%s reward!") % tr(String(Books.NAMES[book])) + Money.t("  +%d銭") % int(r.data.coins) + (Money.t(" +%d心付") % int(r.data.fox) if int(r.data.fox) > 0 else ""))
 
 
@@ -10937,6 +11020,8 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 6)
 				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
 				_refresh_window(), Color("ffd27a") if claimable else (Color("8fd694") if done else Color(UiPanel.TEXT, 0.7)))
+		# (D802, the owner: "the bottom text has to be inside the card"): the crest's card a little taller, its words in it
+		c.custom_minimum_size = CatalogWindow.CARD + Vector2(0, 22)
 		# (D780, the owner: "drawn, Japanese style, all of them": the card's line icon gives way to the achievement's crest)
 		var pics: Array = c.find_children("*", "TextureRect", true, false)
 		if not pics.is_empty():
@@ -10948,7 +11033,7 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 			badge.done = done
 			badge.titled = not String(a[2]).is_empty()
 			badge.page = Extras.page_of(a)
-			badge.custom_minimum_size = Vector2(0, 86)  # (D793: the words under it back inside the card)
+			badge.custom_minimum_size = Vector2(0, 80)  # (D793, D802: the words under it inside the card)
 			badge.size_flags_horizontal = old.size_flags_horizontal
 			badge.size_flags_vertical = old.size_flags_vertical
 			old.get_parent().add_child(badge)
@@ -12377,6 +12462,7 @@ func _notify_tick() -> void:
 	if places != null and places.switch_ui != null:
 		places.switch_ui.set_farm_ready(ready)
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
+	hud.set_menu_waiting(_menu_waiting())  # (D802)
 	_ready_notes()  # (D629)
 	if game.story_seen.has(-1) and _chapter_goals_left() == 0:
 		_show_day_orders()  # (D671: its time left, its progress)
@@ -15544,6 +15630,7 @@ const _WORDS_NEWS: Array = ["Hanami: the cherry blossom festival", "Natsu matsur
 ## today's weather and what it calls for, the season's festival and its crops, the next fair, the ships, rare guests.
 func open_news() -> void:
 	guide("news")
+	game.news_seen = game.market_days  # (D802: today's news read: Menu's dot goes)
 	var w := CatalogWindow.new()
 	w.title = tr("Town news")
 	w.tabs = [["news", tr("Today"), _news_tab]]

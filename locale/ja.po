@@ -3252,6 +3252,9 @@ msgstr "櫛"
 msgid "Half the book"
 msgstr "図鑑の半分"
 
+msgid "Half the book: a reward!"
+msgstr "本の半分：ごほうび！"
+
 msgid "Halibut"
 msgstr "ヒラメ"
 
@@ -6615,6 +6618,9 @@ msgstr "何か埋まっています：シャベルで掘りましょう（巌の
 msgid "Something lost"
 msgstr "落とし物"
 
+msgid "Something waits in the Menu"
+msgstr "メニューにお知らせがあります"
+
 msgid "Sota"
 msgstr "颯太"
 
@@ -7412,6 +7418,9 @@ msgstr "付喪神は夜に働きます（午後7時〜午前5時）。昼の人�
 
 msgid "The whole book"
 msgstr "図鑑ぜんぶ"
+
+msgid "The whole book: a reward!"
+msgstr "本を全部：ごほうび！"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "真夜中から真夜中までの一日：お金の出入り"

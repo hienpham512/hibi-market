@@ -3252,6 +3252,9 @@ msgstr "Lược"
 msgid "Half the book"
 msgstr "Nửa cuốn sổ"
 
+msgid "Half the book: a reward!"
+msgstr "Nửa cuốn sách: có thưởng!"
+
 msgid "Halibut"
 msgstr "Cá bơn lớn"
 
@@ -6615,6 +6618,9 @@ msgstr "Có gì đó chôn ở đây: đào bằng xẻng (tiệm dụng cụ c�
 msgid "Something lost"
 msgstr "Đồ bị đánh rơi"
 
+msgid "Something waits in the Menu"
+msgstr "Có thứ đang chờ trong Menu"
+
 msgid "Sota"
 msgstr "Sota"
 
@@ -7412,6 +7418,9 @@ msgstr "Các tsukumo làm ban đêm (7 giờ tối đến 5 giờ sáng), khi ng
 
 msgid "The whole book"
 msgstr "Cả cuốn sổ"
+
+msgid "The whole book: a reward!"
+msgstr "Cả cuốn sách: có thưởng!"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền ra"

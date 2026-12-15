@@ -3252,6 +3252,9 @@ msgstr "Haarkamm"
 msgid "Half the book"
 msgstr "Das halbe Buch"
 
+msgid "Half the book: a reward!"
+msgstr "Das halbe Buch: eine Belohnung!"
+
 msgid "Halibut"
 msgstr "Heilbutt"
 
@@ -6615,6 +6618,9 @@ msgstr "Hier ist etwas vergraben: grab es mit einer Schaufel aus (Iwaos Werkzeug
 msgid "Something lost"
 msgstr "Etwas Verlorenes"
 
+msgid "Something waits in the Menu"
+msgstr "Im Menü wartet etwas"
+
 msgid "Sota"
 msgstr "Sota"
 
@@ -7412,6 +7418,9 @@ msgstr "Die Tsukumo arbeiten nachts (19 bis 5 Uhr), während die Tagleute zu Hau
 
 msgid "The whole book"
 msgstr "Das ganze Buch"
+
+msgid "The whole book: a reward!"
+msgstr "Das ganze Buch: eine Belohnung!"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Der ganze Tag, Mitternacht bis Mitternacht: Geld rein und raus"

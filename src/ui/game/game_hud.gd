@@ -1329,6 +1329,38 @@ func toggle_kit() -> void:
 	_update_kit_dot()
 
 
+## D802 (the owner: "achievements to collect, town news, a collection book to claim: a notice dot on the Menu button"):
+## {button id: how many} — a dot on each such button in the Menu, and one on Menu itself while any waits.
+var _menu_dots: Dictionary = {}
+var _menu_dot: Control
+
+
+func set_menu_waiting(waiting: Dictionary) -> void:
+	if _burger == null:
+		return
+	if _menu_dot == null:
+		_menu_dot = _dot("!")
+		_menu_dot.name = "MenuDot"
+		_burger.add_child(_menu_dot)
+	var any: bool = false
+	for id: Variant in waiting:
+		var n: int = int(waiting[id])
+		any = any or n > 0
+		var b := _dock.get(String(id)) as Control
+		if b == null:
+			continue
+		if not _menu_dots.has(id):
+			var d: Control = _dot("0")
+			d.name = "MenuItemDot"
+			b.add_child(d)
+			_menu_dots[id] = d
+		var dot: Control = _menu_dots[id]
+		dot.visible = n > 0
+		(dot.get_child(0) as Label).text = str(n) if n < 100 else "99+"
+	_menu_dot.visible = any and not hidden_ui
+	_menu_dot.tooltip_text = tr("Something waits in the Menu")
+
+
 ## D506: the closed toolkit shows a dot when one of its buttons has a badge lit.
 func _update_kit_dot() -> void:
 	if _kit_dot == null:

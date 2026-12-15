@@ -3252,6 +3252,9 @@ msgstr "Гребень"
 msgid "Half the book"
 msgstr "Половина книги"
 
+msgid "Half the book: a reward!"
+msgstr "Половина книги: награда!"
+
 msgid "Halibut"
 msgstr "Палтус"
 
@@ -6615,6 +6618,9 @@ msgstr "Здесь что-то зарыто: выкопайте лопатой (
 msgid "Something lost"
 msgstr "Потерянная вещь"
 
+msgid "Something waits in the Menu"
+msgstr "В меню что-то ждёт"
+
 msgid "Sota"
 msgstr "Сота"
 
@@ -7412,6 +7418,9 @@ msgstr "Цукумо работают ночью (с 19 до 5), пока дне
 
 msgid "The whole book"
 msgstr "Вся книга"
+
+msgid "The whole book: a reward!"
+msgstr "Вся книга: награда!"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Весь день, от полуночи до полуночи: доходы и расходы"

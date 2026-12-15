@@ -3252,6 +3252,9 @@ msgstr "Peine"
 msgid "Half the book"
 msgstr "La mitad del libro"
 
+msgid "Half the book: a reward!"
+msgstr "Medio libro: ¡una recompensa!"
+
 msgid "Halibut"
 msgstr "Fletán"
 
@@ -6615,6 +6618,9 @@ msgstr "Algo está enterrado aquí: cávalo con una pala (herramientas de Iwao).
 msgid "Something lost"
 msgstr "Algo perdido"
 
+msgid "Something waits in the Menu"
+msgstr "Algo te espera en el Menú"
+
 msgid "Sota"
 msgstr "Sota"
 
@@ -7412,6 +7418,9 @@ msgstr "Los tsukumo trabajan de noche (19 a 5 h), mientras el personal de día e
 
 msgid "The whole book"
 msgstr "El libro entero"
+
+msgid "The whole book: a reward!"
+msgstr "El libro entero: ¡una recompensa!"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Todo el día, de medianoche a medianoche: el dinero que entra y sale"

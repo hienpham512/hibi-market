@@ -3252,6 +3252,9 @@ msgstr "Peigne"
 msgid "Half the book"
 msgstr "La moitié du livre"
 
+msgid "Half the book: a reward!"
+msgstr "La moitié du livre : une récompense !"
+
 msgid "Halibut"
 msgstr "Flétan"
 
@@ -6615,6 +6618,9 @@ msgstr "Quelque chose est enterré ici : creusez avec une pelle (outillerie d'Iw
 msgid "Something lost"
 msgstr "Un objet perdu"
 
+msgid "Something waits in the Menu"
+msgstr "Quelque chose vous attend dans le Menu"
+
 msgid "Sota"
 msgstr "Sota"
 
@@ -7412,6 +7418,9 @@ msgstr "Les tsukumo travaillent la nuit (19 h à 5 h), pendant que l'équipe de 
 
 msgid "The whole book"
 msgstr "Le livre entier"
+
+msgid "The whole book: a reward!"
+msgstr "Le livre entier : une récompense !"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Toute la journée, de minuit à minuit : l'argent entré et sorti"

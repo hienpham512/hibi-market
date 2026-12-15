@@ -3252,6 +3252,9 @@ msgstr "梳子"
 msgid "Half the book"
 msgstr "图鉴的一半"
 
+msgid "Half the book: a reward!"
+msgstr "收集过半：有奖励！"
+
 msgid "Halibut"
 msgstr "比目鱼"
 
@@ -6615,6 +6618,9 @@ msgstr "这里埋着东西：用铲子挖出来（岩男的工具店）。"
 msgid "Something lost"
 msgstr "失物"
 
+msgid "Something waits in the Menu"
+msgstr "菜单里有待处理的事"
+
 msgid "Sota"
 msgstr "飒太"
 
@@ -7412,6 +7418,9 @@ msgstr "付丧神在夜里工作（晚7点到早5点），白天的人这时在�
 
 msgid "The whole book"
 msgstr "整本图鉴"
+
+msgid "The whole book: a reward!"
+msgstr "全部收集：有奖励！"
 
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "一整天，从午夜到午夜：收入与支出"

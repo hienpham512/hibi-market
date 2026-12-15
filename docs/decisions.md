@@ -8602,3 +8602,16 @@ random but slower, about 1.5 min a fish, and the chance of a rare fish is really
 - Old Tetsu with nothing chosen to catch: one fish a time, every 90 s at level 1 (×1.5 his usual time), with odds 86 /
   12.5 / 1.3 / 0.2 / 0 (common → legendary; was the helpers' 72 / 21 / 6 / 1). With fish chosen, as before. His
   catches now count for "Catch 10 fish"; the goal's steps name him.
+
+## D802 — Menu's dot, book claims at the top (×5), washi book pages, crest card words inside (15 Dec 2026)
+The owner: "the bottom text must be inside the card; achievements to collect, town news, a collection book to claim:
+a notice dot on the Menu button; the book's claim at the top, ×5 coins; redraw the collection books, Japanese art".
+- Achievement cards 22 px taller and the crest 80 px: the Done / progress / Claim line sits inside the card.
+- Menu shows a dot while an achievement's reward, a book reward or today's town news waits; inside the Menu,
+  Achievements, Collection book and Town news carry their own count dots. Town news counts as read once opened that
+  market day (GameState.news_seen).
+- A book reward ready is a washi banner with a red 賞 seal and a large Claim, first in its book; the book's tab has a
+  dot and the Books window opens on the first book with one. Rewards ×5: half 750 coins (was 150), whole 2500 (was 500)
+  plus 10 kokorozuke. Claiming flies coins.
+- The book's cards are washi pages (WashiPage): fibred paper, a double ink frame with corner mounts, words in ink, a
+  red 済 seal once found; one not found yet is a sumi-ink shape.
