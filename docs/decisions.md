@@ -8528,3 +8528,9 @@ The owner (on "This needs a Saw" as a passing message): "a card saying there is 
 the right store at the right section". Every refusal for a missing tool or net (needs_<tool>), and the mountain's
 clearing, shows NeedCard: the tool's picture, "No Saw left", "This takes a Saw. One lasts 10 uses.", Not now, and Buy:
 Iwao's store in the woods and on the mountain, Tama's elsewhere, on Tools, the tool's card blinking.
+
+## D789 — Tooltips as Japanese paper notes, wrapped short (15 Dec 2026)
+The owner: "change every tooltip in the game: like a Japanese note; make sure the words wrap; never too long". Every
+tooltip (both themes) is a slip of washi: cream paper, a vermilion ribbon down its left edge, a soft shadow, the words
+in dark ink in the body font. Before the tooltip of the control under the mouse shows, its words are broken into lines
+of about 40 letters (20 for Japanese and Chinese, where words have no spaces); its own line breaks are kept.

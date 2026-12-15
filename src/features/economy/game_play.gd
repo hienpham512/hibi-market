@@ -2025,6 +2025,47 @@ func hold_overlays(seconds: float) -> void:
 	_hold_until = maxi(_hold_until, Time.get_ticks_msec() + int(seconds * 1000.0))
 
 
+## D789 (the owner: "tooltips like a Japanese note, the words wrapping, never too long"): before the tooltip of the
+## control under the mouse shows, its words are broken into lines: about 40 letters, or 20 where words have no spaces
+## (Japanese, Chinese); a line break the text already has is kept. Done once a text (remembered on the control).
+const TIP_LINE: int = 40
+const TIP_LINE_CJK: int = 20
+
+
+func _wrap_tooltip() -> void:
+	var c: Control = get_viewport().gui_get_hovered_control()
+	if c == null or c.tooltip_text.is_empty() or String(c.get_meta(&"tip_done", "")) == c.tooltip_text:
+		return
+	var wrapped: String = wrap_words(c.tooltip_text)
+	c.tooltip_text = wrapped
+	c.set_meta(&"tip_done", wrapped)
+
+
+static func wrap_words(text: String) -> String:
+	var out: PackedStringArray = []
+	for para: String in text.split("\n"):
+		var cjk: bool = para.count(" ") * 12 < para.length() and para.length() > TIP_LINE_CJK
+		if cjk:  # (no spaces: broken by letters, never inside a run of Latin letters or digits)
+			var line: String = ""
+			for ch: String in para:
+				line += ch
+				if line.length() >= TIP_LINE_CJK and ch.unicode_at(0) > 127:
+					out.append(line)
+					line = ""
+			if not line.is_empty():
+				out.append(line)
+			continue
+		var line2: String = ""
+		for word: String in para.split(" ", false):
+			if not line2.is_empty() and line2.length() + 1 + word.length() > TIP_LINE:
+				out.append(line2)
+				line2 = word
+			else:
+				line2 = word if line2.is_empty() else line2 + " " + word
+		out.append(line2)
+	return "\n".join(out)
+
+
 ## D788 (the owner: "a card saying there is no saw, with its picture; buy it, opening the right store and section"):
 ## the missing tool's card; its button: Iwao's store in the woods and on the mountain, Tama's elsewhere, on Tools, the
 ## tool's card blinking.
@@ -5539,6 +5580,7 @@ var walk: WalkMode
 
 func _process(delta: float) -> void:
 	_mountain_hold_tick(delta)  # (D772)
+	_wrap_tooltip()  # (D789)
 	MarketCharacter.hidden_for_build = build.active or (builder != null and builder.active)  # (D575)
 	_session_light()
 	_update_hover(delta)
