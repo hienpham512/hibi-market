@@ -8522,3 +8522,9 @@ the same kind of drawing". Each pin bobs at its own pace; under the mouse it ris
 MapLife, laid over the painting in its own brush and ink: mist wisps drifting across the mountains, little ink waves
 forming and fading on the sea, glints running down the river, a flock of ink birds gliding across now and then. With
 reduced motion, all of it stays still.
+
+## D788 — A missing tool gets a card with a way to buy it (15 Dec 2026)
+The owner (on "This needs a Saw" as a passing message): "a card saying there is no saw, with its picture: buy it, opening
+the right store at the right section". Every refusal for a missing tool or net (needs_<tool>), and the mountain's
+clearing, shows NeedCard: the tool's picture, "No Saw left", "This takes a Saw. One lasts 10 uses.", Not now, and Buy:
+Iwao's store in the woods and on the mountain, Tama's elsewhere, on Tools, the tool's card blinking.

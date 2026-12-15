@@ -1302,6 +1302,12 @@ msgstr "시장 땅 2구획 더 사기"
 msgid "Buy a seat"
 msgstr "좌석 사기"
 
+msgid "Buy at Iwao's store"
+msgstr "이와오의 가게에서 사기"
+
+msgid "Buy at Tama's store"
+msgstr "타마의 가게에서 사기"
+
 msgid "Buy for"
 msgstr "구매가"
 
@@ -4731,6 +4737,9 @@ msgstr "밤: 요괴들이 장을 보러 와요. 팁도 조금 더 자주 줘요.
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
 
+msgid "No %s left"
+msgstr "%s이(가) 없습니다"
+
 msgid "No %s to feed them: %s"
 msgstr "먹일 %s이(가) 없어요: %s"
 
@@ -4895,6 +4904,9 @@ msgstr "제철이 아니에요: 해당 계절에만 심을 수 있어요."
 
 msgid "Not met yet"
 msgstr "아직 만나지 못함"
+
+msgid "Not now"
+msgstr "나중에"
 
 msgid "Not possible right now."
 msgstr "지금은 할 수 없어요."
@@ -7440,8 +7452,8 @@ msgstr "이 가구는 다른 방에 둬야 해요"
 msgid "This room opens when you make the house bigger"
 msgstr "집을 넓히면 이 방이 열려요"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "%s이(가) 필요합니다: 숲의 이와오 도구점으로."
+msgid "This takes a %s. One lasts %d uses."
+msgstr "%s이(가) 필요합니다. 하나로 %d번 쓸 수 있습니다."
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "도구(톱, 곡괭이, 낫, 삽)가 필요합니다: 숲의 이와오 도구점으로."

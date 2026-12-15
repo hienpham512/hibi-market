@@ -1954,7 +1954,10 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 	if result.accepted and action in [&"hire_staff", &"assign_staff", &"let_go"]:
 		staff_refresh_now.call_deferred()  # (D724, the owner: "a hired helper should appear right away")
 	if not result.accepted:
-		if result.error != &"cancelled":
+		var missing: String = String(result.error).trim_prefix("needs_") if String(result.error).begins_with("needs_") else ""
+		if not missing.is_empty() and game.farm_item_types.has(StringName(missing)):
+			_need_tool(missing)  # (D788: a card with the tool and a way to buy it, not a passing line)
+		elif result.error != &"cancelled":
 			hud.toast(_reason(result.error))
 	else:
 		hold_overlays(0.9)  # (its feedback plays first: a card it caused waits)
@@ -2020,6 +2023,28 @@ var _hold_until: int = 0
 ## Cards (a level up…) wait this long: what the player just did is still playing.
 func hold_overlays(seconds: float) -> void:
 	_hold_until = maxi(_hold_until, Time.get_ticks_msec() + int(seconds * 1000.0))
+
+
+## D788 (the owner: "a card saying there is no saw, with its picture; buy it, opening the right store and section"):
+## the missing tool's card; its button: Iwao's store in the woods and on the mountain, Tama's elsewhere, on Tools, the
+## tool's card blinking.
+func _need_tool(tool_id: String) -> void:
+	var tool: FarmItemData = game.farm_item_types.get(StringName(tool_id)) as FarmItemData
+	if tool == null:
+		return
+	var name_text: String = tr(tool.display_name)
+	var card := NeedCard.new()
+	card.icon_id = tool.icon if not String(tool.icon).is_empty() else tool_id
+	card.title_text = tr("No %s left") % name_text
+	card.body = tr("This takes a %s. One lasts %d uses.") % [name_text, tool.uses]
+	var wild: bool = places != null and places.current in [&"forest", &"mountain"]
+	card.go_words = tr("Buy at Iwao's store") if wild else tr("Buy at Tama's store")
+	card.on_go = func() -> void:
+		if wild:
+			open_tool_shop(true, name_text)
+		else:
+			_go_store(2, name_text)
+	await _show_overlay(card, card.closed)
 
 
 func _reason(error: StringName) -> String:
@@ -6945,9 +6970,10 @@ const TOOL_SHOP_MODEL: String = "store_warehouse_tonya.glb"
 
 ## Polish-04 #29 (the owner: "the forest store sells the clearing and gathering tools"): `forest`: the store by the
 ## woods' way in: the same tools, nothing for the fields.
-func open_tool_shop(forest: bool = false) -> void:
+func open_tool_shop(forest: bool = false, highlight: String = "") -> void:
 	guide("tool_shop")
 	var w := CatalogWindow.new()
+	w.highlight = highlight  # (D788: the tool asked for, blinking)
 	w.title = tr("Forest store") if forest else tr("Iwao's tool shop")
 	w.face = load("res://assets/textures/portraits/f06_iwao.png") as Texture2D
 	w.info_for = open_info
@@ -12056,8 +12082,7 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 			var o: Dictionary = MountainClear.objects(area)[index]
 			var tool: String = String(MountainClear.KINDS[String(o.kind)].tool)
 			if int(game.farm_items.get(tool, 0)) <= 0:
-				var td: FarmItemData = game.farm_item_types.get(StringName(tool)) as FarmItemData
-				hud.toast(tr("This takes a %s: Iwao's tool shop in the forest.") % (tr(td.display_name) if td != null else tool))
+				_need_tool(tool)  # (D788)
 				return
 			_hold = {"area": area, "index": index, "carry": 0.0, "sent_t": 0.0}
 			_sound(&"knock")

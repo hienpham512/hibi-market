@@ -1302,6 +1302,12 @@ msgstr "Compra altri 2 lotti del mercato"
 msgid "Buy a seat"
 msgstr "Compra un posto"
 
+msgid "Buy at Iwao's store"
+msgstr "Compra da Iwao"
+
+msgid "Buy at Tama's store"
+msgstr "Compra da Tama"
+
 msgid "Buy for"
 msgstr "Prezzo d'acquisto"
 
@@ -4731,6 +4737,9 @@ msgstr "Notte: gli spiriti vengono a fare acquisti e lasciano mance un po' più 
 msgid "Nights with many trees/plants"
 msgstr "Notti con tanti alberi e piante"
 
+msgid "No %s left"
+msgstr "Niente più %s"
+
 msgid "No %s to feed them: %s"
 msgstr "Niente %s per nutrirli: %s"
 
@@ -4895,6 +4904,9 @@ msgstr "Fuori stagione: si pianta solo nella sua stagione."
 
 msgid "Not met yet"
 msgstr "Non ancora incontrato"
+
+msgid "Not now"
+msgstr "Non ora"
 
 msgid "Not possible right now."
 msgstr "Non è possibile ora."
@@ -7440,8 +7452,8 @@ msgstr "Questo mobile va in un'altra stanza"
 msgid "This room opens when you make the house bigger"
 msgstr "Questa stanza si apre quando ingrandisci la casa"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "Serve: %s. Il negozio di attrezzi di Iwao nel bosco."
+msgid "This takes a %s. One lasts %d uses."
+msgstr "Serve: %s. Ognuno dura %d usi."
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "Serve il suo attrezzo (sega, piccone, falce o pala): il negozio di Iwao nel bosco."

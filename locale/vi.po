@@ -1302,6 +1302,12 @@ msgstr "Mua thêm 2 mảnh đất chợ"
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"
 
+msgid "Buy at Iwao's store"
+msgstr "Mua ở cửa hàng của Iwao"
+
+msgid "Buy at Tama's store"
+msgstr "Mua ở cửa hàng của Tama"
+
 msgid "Buy for"
 msgstr "Giá mua"
 
@@ -4731,6 +4737,9 @@ msgstr "Đêm: yêu quái đến mua sắm và boa thường hơn một chút."
 msgid "Nights with many trees/plants"
 msgstr "Những đêm có nhiều cây cối"
 
+msgid "No %s left"
+msgstr "Hết %s rồi"
+
 msgid "No %s to feed them: %s"
 msgstr "Không có %s để cho ăn: %s"
 
@@ -4895,6 +4904,9 @@ msgstr "Trái mùa: chỉ trồng được vào mùa của nó."
 
 msgid "Not met yet"
 msgstr "Chưa gặp"
+
+msgid "Not now"
+msgstr "Để sau"
 
 msgid "Not possible right now."
 msgstr "Hiện chưa làm được."
@@ -7440,8 +7452,8 @@ msgstr "Món này thuộc phòng khác"
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "Cần %s: cửa hàng dụng cụ của Iwao trong rừng."
+msgid "This takes a %s. One lasts %d uses."
+msgstr "Cần %s. Mỗi cái dùng được %d lần."
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "Cần dụng cụ (cưa, cuốc chim, liềm hoặc xẻng): cửa hàng của Iwao trong rừng."

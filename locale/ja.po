@@ -1302,6 +1302,12 @@ msgstr "市場の土地をあと2区画買う"
 msgid "Buy a seat"
 msgstr "席を買う"
 
+msgid "Buy at Iwao's store"
+msgstr "イワオの店で買う"
+
+msgid "Buy at Tama's store"
+msgstr "タマの店で買う"
+
 msgid "Buy for"
 msgstr "買値"
 
@@ -4731,6 +4737,9 @@ msgstr "夜：妖怪たちが買い物に来ます。心付けも少し多めで
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
 
+msgid "No %s left"
+msgstr "%sがもうありません"
+
 msgid "No %s to feed them: %s"
 msgstr "エサの%sがありません：%s"
 
@@ -4895,6 +4904,9 @@ msgstr "季節外れです：その季節にしか植えられません。"
 
 msgid "Not met yet"
 msgstr "まだ会っていない"
+
+msgid "Not now"
+msgstr "今はやめる"
 
 msgid "Not possible right now."
 msgstr "今はできません。"
@@ -7440,8 +7452,8 @@ msgstr "これは別の部屋に置く物です"
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "これには%sが必要です：森のイワオの道具屋へ。"
+msgid "This takes a %s. One lasts %d uses."
+msgstr "これには%sが必要です。1つで%d回使えます。"
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "道具（のこぎり、つるはし、鎌、シャベル）が必要です：森のイワオの道具屋へ。"

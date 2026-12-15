@@ -1302,6 +1302,12 @@ msgstr "再买2块市场土地"
 msgid "Buy a seat"
 msgstr "购买座位"
 
+msgid "Buy at Iwao's store"
+msgstr "去岩夫的店买"
+
+msgid "Buy at Tama's store"
+msgstr "去阿玉的店买"
+
 msgid "Buy for"
 msgstr "购买价"
 
@@ -4731,6 +4737,9 @@ msgstr "夜晚：妖怪来购物了，给小费也更勤一些。"
 msgid "Nights with many trees/plants"
 msgstr "树木花草多的夜晚"
 
+msgid "No %s left"
+msgstr "没有%s了"
+
 msgid "No %s to feed them: %s"
 msgstr "没有%s可以喂：%s"
 
@@ -4895,6 +4904,9 @@ msgstr "不是当季：只能在对应季节种植。"
 
 msgid "Not met yet"
 msgstr "尚未相遇"
+
+msgid "Not now"
+msgstr "暂时不用"
 
 msgid "Not possible right now."
 msgstr "现在还不行。"
@@ -7440,8 +7452,8 @@ msgstr "这件家具属于另一个房间"
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "这需要%s：去森林里岩夫的工具店。"
+msgid "This takes a %s. One lasts %d uses."
+msgstr "这需要%s。一把可用%d次。"
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "这需要工具（锯、镐、镰刀或铲子）：去森林里岩夫的工具店。"

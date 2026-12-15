@@ -1302,6 +1302,12 @@ msgstr "Купить ещё 2 участка земли рынка"
 msgid "Buy a seat"
 msgstr "Купить место"
 
+msgid "Buy at Iwao's store"
+msgstr "Купить у Ивао"
+
+msgid "Buy at Tama's store"
+msgstr "Купить у Тамы"
+
 msgid "Buy for"
 msgstr "Цена покупки"
 
@@ -4731,6 +4737,9 @@ msgstr "Ночь: духи приходят за покупками и чуть 
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
 
+msgid "No %s left"
+msgstr "%s закончились"
+
 msgid "No %s to feed them: %s"
 msgstr "Нет %s, чтобы их покормить: %s"
 
@@ -4895,6 +4904,9 @@ msgstr "Не сезон: сажать можно только в свой сез
 
 msgid "Not met yet"
 msgstr "Ещё не встречались"
+
+msgid "Not now"
+msgstr "Не сейчас"
 
 msgid "Not possible right now."
 msgstr "Сейчас нельзя."
@@ -7440,8 +7452,8 @@ msgstr "Этому предмету место в другой комнате"
 msgid "This room opens when you make the house bigger"
 msgstr "Эта комната откроется, когда вы расширите дом"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "Нужен инструмент: %s. Лавка инструментов Ивао в лесу."
+msgid "This takes a %s. One lasts %d uses."
+msgstr "Нужен инструмент: %s. Его хватает на %d раз."
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "Нужен инструмент (пила, кирка, серп или лопата): лавка Ивао в лесу."

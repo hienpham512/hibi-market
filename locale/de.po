@@ -1302,6 +1302,12 @@ msgstr "Kaufe 2 weitere Marktgrundstücke"
 msgid "Buy a seat"
 msgstr "Einen Sitz kaufen"
 
+msgid "Buy at Iwao's store"
+msgstr "Bei Iwao kaufen"
+
+msgid "Buy at Tama's store"
+msgstr "Bei Tama kaufen"
+
 msgid "Buy for"
 msgstr "Kaufpreis"
 
@@ -4731,6 +4737,9 @@ msgstr "Nacht: Geister kommen einkaufen und geben etwas öfter Trinkgeld."
 msgid "Nights with many trees/plants"
 msgstr "Nächte mit vielen Bäumen und Pflanzen"
 
+msgid "No %s left"
+msgstr "Keine %s mehr"
+
 msgid "No %s to feed them: %s"
 msgstr "Kein %s zum Füttern: %s"
 
@@ -4895,6 +4904,9 @@ msgstr "Keine Saison: nur in seiner Jahreszeit pflanzbar."
 
 msgid "Not met yet"
 msgstr "Noch nicht getroffen"
+
+msgid "Not now"
+msgstr "Nicht jetzt"
 
 msgid "Not possible right now."
 msgstr "Gerade nicht möglich."
@@ -7440,8 +7452,8 @@ msgstr "Dieses Stück gehört in einen anderen Raum"
 msgid "This room opens when you make the house bigger"
 msgstr "Dieses Zimmer öffnet sich, wenn du das Haus vergrößerst"
 
-msgid "This takes a %s: Iwao's tool shop in the forest."
-msgstr "Dafür braucht es: %s – Iwaos Werkzeugladen im Wald."
+msgid "This takes a %s. One lasts %d uses."
+msgstr "Dafür braucht es: %s. Eins hält %d Einsätze."
 
 msgid "This takes its tool (a saw, a pickaxe, a sickle or a shovel): Iwao's tool shop in the forest."
 msgstr "Dafür braucht es sein Werkzeug (Säge, Spitzhacke, Sichel oder Schaufel): Iwaos Laden im Wald."
