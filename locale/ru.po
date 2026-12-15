@@ -273,6 +273,9 @@ msgstr "%s сегодня продаются дороже."
 msgid "%s took an order from %s."
 msgstr "%s принял заказ от %s."
 
+msgid "%s unlock at town level %d (yours is %d): level up first."
+msgstr "%s: открываются на уровне города %d (у вас %d): сначала повысьте уровень."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -2492,6 +2495,12 @@ msgstr "Животные фермы"
 
 msgid "Farm helpers"
 msgstr "Помощники фермы"
+
+msgid "Farm helpers by day"
+msgstr "Дневные помощники на ферме"
+
+msgid "Farm helpers by night"
+msgstr "Ночные помощники на ферме"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Работники фермы ухаживают за посевами, животными и садом; каждому платят каждый день."

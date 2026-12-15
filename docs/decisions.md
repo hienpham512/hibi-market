@@ -8534,3 +8534,9 @@ The owner: "change every tooltip in the game: like a Japanese note; make sure th
 tooltip (both themes) is a slip of washi: cream paper, a vermilion ribbon down its left edge, a soft shadow, the words
 in dark ink in the body font. Before the tooltip of the control under the mouse shows, its words are broken into lines
 of about 40 letters (20 for Japanese and Chinese, where words have no spaces); its own line breaks are kept.
+
+## D791 — Farm helpers from level 5; a locked goal says so (15 Dec 2026)
+The owner: "this task should tell the player to reach level 5 to unlock farm helpers; reduce the farm helpers' unlock to
+level 5". Hiro and Ume (the first day farm helpers) unlock at Town level 5 (were 6; the others stay at 7). A chapter goal
+for farm helpers by day, by night or a fisherman shows, while they are still locked, "<Farm helpers by day> unlock at
+town level N (yours is M): level up first." above How to do it.

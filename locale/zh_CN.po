@@ -273,6 +273,9 @@ msgstr "今天%s卖得更贵。"
 msgid "%s took an order from %s."
 msgstr "%s 接下了 %s 的订单。"
 
+msgid "%s unlock at town level %d (yours is %d): level up first."
+msgstr "%s在城镇等级%d解锁（你现在是%d）：先升级吧。"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -2492,6 +2495,12 @@ msgstr "农场动物"
 
 msgid "Farm helpers"
 msgstr "农场帮手"
+
+msgid "Farm helpers by day"
+msgstr "白天的农场帮手"
+
+msgid "Farm helpers by night"
+msgstr "夜间的农场帮手"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "农场员工替你照料作物、动物和果园；每天发工资。"

@@ -273,6 +273,9 @@ msgstr "%s si vendono a più oggi."
 msgid "%s took an order from %s."
 msgstr "%s ha preso un ordine da %s."
 
+msgid "%s unlock at town level %d (yours is %d): level up first."
+msgstr "%s: si sbloccano al livello città %d (sei al %d): sali di livello prima."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -2492,6 +2495,12 @@ msgstr "Gli animali della fattoria"
 
 msgid "Farm helpers"
 msgstr "Aiutanti della fattoria"
+
+msgid "Farm helpers by day"
+msgstr "Aiutanti di fattoria di giorno"
+
+msgid "Farm helpers by night"
+msgstr "Aiutanti di fattoria di notte"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Il personale della fattoria cura colture, animali e frutteto; ognuno è pagato ogni giorno."

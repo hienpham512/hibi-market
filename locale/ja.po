@@ -273,6 +273,9 @@ msgstr "今日は%sが高く売れます。"
 msgid "%s took an order from %s."
 msgstr "%s が %s から注文を受けました。"
 
+msgid "%s unlock at town level %d (yours is %d): level up first."
+msgstr "%sは町のレベル%dで解放されます（今は%d）：まずレベルを上げましょう。"
+
 msgid "%s · %s"
 msgstr "%s・%s"
 
@@ -2492,6 +2495,12 @@ msgstr "農園の動物"
 
 msgid "Farm helpers"
 msgstr "農園の手伝い"
+
+msgid "Farm helpers by day"
+msgstr "昼の農場の手伝い"
+
+msgid "Farm helpers by night"
+msgstr "夜の農場の手伝い"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "農場のスタッフが作物・動物・果樹の世話をしてくれます。給料は毎日。"

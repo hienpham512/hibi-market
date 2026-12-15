@@ -273,6 +273,9 @@ msgstr "Hôm nay %s bán được giá hơn."
 msgid "%s took an order from %s."
 msgstr "%s đã nhận đơn của %s."
 
+msgid "%s unlock at town level %d (yours is %d): level up first."
+msgstr "%s mở ở cấp thị trấn %d (bạn đang %d): hãy lên cấp trước."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -2492,6 +2495,12 @@ msgstr "Vật nuôi trong trại"
 
 msgid "Farm helpers"
 msgstr "Người giúp trang trại"
+
+msgid "Farm helpers by day"
+msgstr "Người giúp việc nông trại ban ngày"
+
+msgid "Farm helpers by night"
+msgstr "Người giúp việc nông trại ban đêm"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Nhân viên nông trại chăm cây trồng, vật nuôi và vườn cây cho bạn; mỗi người được trả lương hằng ngày."

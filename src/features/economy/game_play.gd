@@ -479,6 +479,32 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 	return {}
 
 
+## D791: what a goal waits on that the player can't do yet: the farm helpers (by day or by night) or sellers unlock at a
+## town level; "" when nothing is locked.
+func _goal_lock(g: GoalData) -> String:
+	var role: int = -1
+	var shift: String = ""
+	match String(g.kind):
+		"helpers_day":
+			role = StaffData.Role.HELPER
+			shift = "day"
+		"helpers_night":
+			role = StaffData.Role.HELPER
+			shift = "night"
+		"fishers":
+			role = StaffData.Role.HELPER
+	if role < 0:
+		return ""
+	var first: int = 999
+	for d: StaffData in game.staff_types.values():
+		if int(d.role) == role and (shift.is_empty() or d.shift == shift):
+			first = mini(first, d.unlock_level)
+	if first >= 999 or game.level >= first:
+		return ""
+	var who: String = tr("Farm helpers by night") if shift == "night" else (tr("Farm helpers by day") if shift == "day" else tr("Farm helpers"))
+	return tr("%s unlock at town level %d (yours is %d): level up first.") % [who, first, game.level]
+
+
 func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 	if game.goals_done.has(String(g.id)):
 		w.note(tr("Done!"))
@@ -510,6 +536,9 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 	reward.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	col.add_child(reward)
 	w.row(head)
+	var lock_words: String = _goal_lock(g)  # (D791, the owner: "tell the player to reach level 5 to unlock farm helpers")
+	if not lock_words.is_empty():
+		w.row(Icons.amount("star", lock_words, 30.0, Color("ffb070")))
 	var how: Label = UiStyle.label(tr("How to do it"), 11, Color("ffd27a"))
 	w.row(how)
 	var n: int = 0

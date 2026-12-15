@@ -273,6 +273,9 @@ msgstr "%s bringen heute mehr ein."
 msgid "%s took an order from %s."
 msgstr "%s hat einen Auftrag von %s angenommen."
 
+msgid "%s unlock at town level %d (yours is %d): level up first."
+msgstr "%s: ab Stadtstufe %d (du hast %d): zuerst aufsteigen."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -2492,6 +2495,12 @@ msgstr "Die Hoftiere"
 
 msgid "Farm helpers"
 msgstr "Hofhelfer"
+
+msgid "Farm helpers by day"
+msgstr "Hofhelfer am Tag"
+
+msgid "Farm helpers by night"
+msgstr "Hofhelfer in der Nacht"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Hofhelfer kümmern sich um Felder, Tiere und Obstgarten; jeder wird täglich bezahlt."
