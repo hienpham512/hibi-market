@@ -8388,3 +8388,11 @@ The owner, on the trader ship's window: "why don't I see import, export, request
 window, open only while the cargo ship is away). Chose one window: every boat and ship (and their notices) opens the
 Port: Import, Export, Requests, The trader ship, The cargo ship, on the tab of what was clicked; a tab whose boat is
 away says when it is back.
+
+## D770 — The reward pack fits the screen; a celebration of our own (15 Dec 2026)
+The owner: "the window overflows the screen; the celebration effect is copied from Hibi Town: make our own, Japanese
+style". The pack card: the money on one line, the goods and decorations three to a row (scrolling if a pack is very
+big), the game's round ✕. The turning rays and pink squares are gone (the rays class removed); OmedetoEffect is drawn
+by the game: a gold glow breathing behind the card, sakura petals drifting and turning down the whole screen, a ring
+spreading like a temple bell's sound (fine and grand packs), small hanabi bursts of gold and pink beside the card
+(grand).

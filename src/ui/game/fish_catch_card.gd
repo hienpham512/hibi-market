@@ -278,19 +278,3 @@ class _Hanko extends Control:
 		var fs: int = int(size.y * 0.62)
 		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(font, Vector2((size.x - tw) * 0.5, size.y * 0.5 + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.94, 0.9))
-
-
-## The light turning behind something (PackCard's): soft rays of a colour.
-class _Rays extends Control:
-	var colour: Color = Color.WHITE
-	var count: int = 12
-
-	func _draw() -> void:
-		var c: Vector2 = size * 0.5
-		var r: float = maxf(size.x, size.y) * 0.75
-		for i: int in count:
-			var a: float = TAU * i / count
-			var w: float = TAU / count * 0.28
-			draw_colored_polygon(PackedVector2Array([c, c + Vector2(cos(a - w), sin(a - w)) * r, c + Vector2(cos(a + w), sin(a + w)) * r]),
-				Color(colour, 0.16))
-		draw_circle(c, r * 0.35, Color(colour, 0.12))
