@@ -8559,3 +8559,9 @@ the cards take a piece's own picture (catalog_<id>) first; shops without one fal
 from the same model (they match). Wrong: the Inari shrine (the small shrine's picture: its own was never captured) and
 the 48 keepsakes (one generic picture for all). Their own pictures are to be captured with the icon tool (the command in
 docs/progress/mountain-clearing.md); no code change is needed (the card prefers them once they exist).
+
+## D795 — A smaller town hall, land office and pharmacy (15 Dec 2026)
+The owner: "reduce the size of the town hall, it is too big; the land office and the pharmacy too". BuildPieceData has
+`model_scale` (the model drawn that much smaller; its half-cell footprint hugs it as drawn). The town hall: 5 × 4 cells
+(was 7 × 6), drawn at 66% (about 9 × 8 m, was 14 × 12); the pharmacy 3 × 3 (was 4 × 4) at 75%; the land office at 75%
+on its 3 × 3. Those already standing shrink where they are (their corner cell kept).

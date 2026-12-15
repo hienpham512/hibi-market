@@ -179,7 +179,7 @@ func _spawn(p: Dictionary) -> void:
 	add_child(model)
 	model.position = center
 	model.rotation_degrees.y = yaw
-	model.scale = Vector3.ONE * size  # (D570: the player's size)
+	model.scale = Vector3.ONE * size * d.model_scale  # (D570: the player's size; D795: the building's own scale)
 	var seat_points: Array[Vector3] = Seats.collect(model)  # (D487: its real seats, before MeshMerge joins their meshes)
 	if bp and not bool(p.get("cart", false)):  # (polish-03: the cart's pieces look as they will once paid)
 		_ghostify(model, _blue)
