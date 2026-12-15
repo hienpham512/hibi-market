@@ -754,6 +754,103 @@ Small 3D game prop for a cozy Japanese countryside market game. Chunky, simple r
 Small 3D game prop for a cozy Japanese countryside market game. Chunky, simple rounded and bevelled shapes, slightly uneven hand-made look, detail painted not modelled, soft flat hand-painted colours, warm earthy palette. Single object, centred, three-quarter view, plain background, no ground, even flat lighting, no text, low-poly. Object: a ceramic tea jar with a wooden lid and a paper label (blank), green glaze.
 ```
 
+
+### J. The Lighthouse Island (docs/island.md, D820)
+The island's places, each in its abandoned (ruin) and restored version; the lighthouse in three stages. Islet shrine
+restored: reuse **hero_islet_shrine** (D). Polycount in Tripo: **buildings 15,000 · lighthouse 20,000 · boats 8,000 ·
+small items 3,000**. Order of the first batch (island step 2): the lighthouse ruin, the landing (ruin and restored), the
+ferry boat, the driftwood pile, the tide pool.
+
+**island_lighthouse_ruin** (764 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: an old abandoned Japanese lighthouse on a rocky base: a round white plaster tower, cracked and weathered, a dark empty lamp room with broken glass panes, a rusty iron railing, moss and vines climbing the tower, a small wooden door hanging loose.
+```
+
+**island_lighthouse_repaired** (754 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: a Japanese lighthouse on a rocky base: a round white plaster tower freshly repaired, a new wooden door, a clean iron railing painted indigo, scaffolding of bamboo and rope still around the lamp room, the lamp room glass whole but dark.
+```
+
+**island_lighthouse_lit** (775 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: a Japanese lighthouse on a rocky base: a round white plaster tower with a vermilion band, an indigo iron railing, a glass lamp room with a big warm golden lamp glowing inside, a small tiled cap on top, a shimenawa rope with paper streamers around the base.
+```
+
+**island_landing_ruin** (575 chars)
+```
+Stylized 3D game asset for a cozy Japanese lakeside and river market game, chunky, simple bevelled shapes, slightly uneven hand-made wood, detail painted not modelled, soft flat hand-painted colours, warm wood, indigo, vermilion and cream. Single object, centred, three-quarter view, plain background, no water, no ground, even flat lighting, no text, low-poly. Object: a broken old wooden landing pier for a small island: a short pier of weathered grey planks with gaps and missing boards, leaning posts, a frayed rope, a cracked wooden lantern post, barnacles on the posts.
+```
+
+**island_landing** (578 chars)
+```
+Stylized 3D game asset for a cozy Japanese lakeside and river market game, chunky, simple bevelled shapes, slightly uneven hand-made wood, detail painted not modelled, soft flat hand-painted colours, warm wood, indigo, vermilion and cream. Single object, centred, three-quarter view, plain background, no water, no ground, even flat lighting, no text, low-poly. Object: a restored wooden landing pier for a small island: a short pier of warm wooden planks on sturdy posts, a mooring post with coiled rope, a red paper lantern on a post, a small blank wooden sign board, a bench.
+```
+
+**island_ferry_boat** (576 chars)
+```
+Stylized 3D game asset for a cozy Japanese lakeside and river market game, chunky, simple bevelled shapes, slightly uneven hand-made wood, detail painted not modelled, soft flat hand-painted colours, warm wood, indigo, vermilion and cream. Single object, centred, three-quarter view, plain background, no water, no ground, even flat lighting, no text, low-poly. Object: a small wooden island ferry boat with a curved prow, a low reed roof over benches for passengers, a long steering oar at the back, a red paper lantern hanging at the front, coils of rope and a wooden crate.
+```
+
+**island_salt_house_ruin** (709 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: an abandoned small salt-making hut by the sea: a low wooden shed with a collapsed thatched roof, a broken clay salt-boiling furnace, empty wooden salt troughs, driftwood and weeds around it.
+```
+
+**island_salt_house** (732 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: a small salt-making hut by the sea: a low wooden shed with a thatched roof and open front, a clay furnace with a big iron pan for boiling sea water, wooden troughs of white salt, straw sacks of salt, wooden rakes.
+```
+
+**island_drying_racks_ruin** (669 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: broken old seaweed drying racks: tall wooden frames leaning and half fallen, torn nets, a few bamboo poles on the ground, a tipped-over basket, weeds.
+```
+
+**island_drying_racks** (714 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: seaweed drying racks by the sea: tall wooden and bamboo frames hung with dark green and brown sheets of seaweed, a long net strung between posts, woven baskets of kombu below, a low wooden stool.
+```
+
+**island_pearl_raft** (578 chars)
+```
+Stylized 3D game asset for a cozy Japanese lakeside and river market game, chunky, simple bevelled shapes, slightly uneven hand-made wood, detail painted not modelled, soft flat hand-painted colours, warm wood, indigo, vermilion and cream. Single object, centred, three-quarter view, plain background, no water, no ground, even flat lighting, no text, low-poly. Object: a small square floating oyster raft for pearl farming: a frame of bamboo poles lashed with rope on wooden floats, ropes hanging down with oyster baskets, a small wooden box of pearls, a diver's wooden bucket.
+```
+
+**island_shrine_ruin** (732 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: a tiny forgotten shrine on a small rocky islet: a small wooden hokora with a faded peeling roof, a small torii with its paint gone grey and one beam cracked, tall weeds, a fallen stone lantern, a single bent pine.
+```
+
+**island_kitchen_ruin** (685 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: an abandoned small seaside kitchen house: a wooden house with a sagging roof and holes, a cold stone stove, broken shelves, a torn noren curtain, driftwood around it.
+```
+
+**island_kitchen** (743 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: a small seaside kitchen house: a wooden house with a tiled roof, an open front with a counter, a stone stove with a pot steaming, shelves of bowls and jars of salt, a blank noren curtain, grilled fish on skewers by the fire.
+```
+
+**island_keeper_house_ruin** (702 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: the abandoned house of a lighthouse keeper: a small one-storey wooden house with a broken tiled roof, boarded windows, a faded door, a rusty old lantern by the door, ivy on the walls.
+```
+
+**island_keeper_house** (741 chars)
+```
+3D game asset for a cozy Japanese countryside market game. Stylized and chunky, slightly oversized cozy proportions, simple bevelled box shapes, thick posts, deep eaves, slightly uneven hand-made look (a leaning post, a gently sagging roof), detail painted not modelled, soft flat hand-painted colours, warm earthy palette: cream, warm wood brown, indigo, vermilion, moss green, straw yellow. Single object, centred, three-quarter front view, plain background, no ground, even flat lighting, no text, low-poly. Object: the house of a lighthouse keeper: a small one-storey wooden house with a tiled roof, paper sliding windows, a small veranda with a cushion, an old brass ship's lantern by the door, a pot of flowers, a telescope on a stand.
+```
+
+**island_driftwood_pile** (414 chars)
+```
+Stylized 3D nature asset for a cozy Japanese countryside game, painterly and chunky, foliage as a few big soft clumps (not spheres), slightly uneven organic shapes, soft flat hand-painted colours, layered greens. Single object, centred, plain background, no ground, even flat lighting, low-poly. Object: a small pile of pale sun-bleached driftwood branches and logs on sand, a few shells and a tuft of beach grass.
+```
+
+**island_tide_pool** (432 chars)
+```
+Stylized 3D nature asset for a cozy Japanese countryside game, painterly and chunky, foliage as a few big soft clumps (not spheres), slightly uneven organic shapes, soft flat hand-painted colours, layered greens. Single object, centred, plain background, no ground, even flat lighting, low-poly. Object: a small rocky tide pool: a ring of dark mossy rocks around a shallow pool, a starfish, small shells, a little crab, sea lettuce.
+```
+
 ## 7. Tips
 - **Too realistic?** Start the prompt with "chunky stylized toy-like" and remove material words like "metal" or
   "glass".
