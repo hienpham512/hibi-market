@@ -8268,6 +8268,9 @@ msgstr "nhấn để mở"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "thu ở %s (cho thú ăn: %s)"
 
+msgid "cooked as it is bought"
+msgstr "làm khi khách mua"
+
 msgid "decorate"
 msgstr "decorate"
 

@@ -4161,9 +4161,17 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 ## on sale first in each, each with its Sale button.
 func _fill_priority_sale(w: CatalogWindow) -> void:
 	var shelves: Dictionary = _on_shelves()
+	var dishes: Dictionary = {}  # (D763: what the player's restaurants and food stalls cook, unlocked)
+	for slot: Variant in game.lots:
+		var kt: TownBuildingData = game.lot_type(StringName(String(slot)))
+		if kt != null and StallKitchen.is_kitchen(game, kt.id):
+			for rc: RecipeData in StallKitchen.recipes_for(game, kt.id):
+				if rc.unlock_level <= game.level:
+					dishes[String(rc.output)] = true
 	var by_kind: Dictionary = {}  # kind of shop's name -> [ItemData]
 	for item: ItemData in game.items.values():
-		if PriorityRules.can_sell(game, item) and (game.count(item.id) > 0 or shelves.has(String(item.id)) or PriorityRules.sale_pct(game, String(item.id)) > 0):
+		if PriorityRules.can_sell(game, item) and (game.count(item.id) > 0 or shelves.has(String(item.id)) or dishes.has(String(item.id))
+				or PriorityRules.sale_pct(game, String(item.id)) > 0):
 			var kind: String = _family_kind_name(String(item.store))
 			by_kind[kind] = (by_kind.get(kind, []) as Array) + [item]
 	if by_kind.is_empty():
@@ -4186,8 +4194,9 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 		var on: int = goods.filter(func(i: ItemData) -> bool: return PriorityRules.sale_pct(game, String(i.id)) > 0).size()
 		_section_title(w, "%s  ·  %s" % [String(kind), tr("on sale %d/%d") % [on, PriorityRules.SALE_PER_SHOP]])
 		for item: ItemData in goods:
-			_priority_row(w, String(item.id), tr(item.display_name), tr("stored %d  ·  on shelves %d") % [game.count(item.id),
-				int(shelves.get(String(item.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_button(item))
+			var line: String = tr("cooked as it is bought") if dishes.has(String(item.id)) and game.count(item.id) <= 0 \
+				else tr("stored %d  ·  on shelves %d") % [game.count(item.id), int(shelves.get(String(item.id), 0))]
+			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), _sale_button(item))
 
 
 ## The goods the farm's workshops make (the workshop on the farm), by workshop (a chip each), with Priority order….
@@ -13059,8 +13068,7 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 	var town: TownBuildingData = game.lot_type(slot.id)
 	var shelf: Dictionary = game.stock.get(store, {})
 	w.note(tr("Load what it takes: each one is made when a customer buys it."))  # (D529: umbrellas and masks too, not only dishes)
-	var dishes := HFlowContainer.new()
-	dishes.add_theme_constant_override(&"h_separation", 14)
+	# (D763, the owner: "restaurants and stores should have sale too": each dish its own row, with its Sale button)
 	for r: RecipeData in StallKitchen.recipes_for(game, town.id):
 		var it: ItemData = game.items.get(r.output) as ItemData
 		if it == null:
@@ -13068,9 +13076,15 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		var locked: bool = r.unlock_level > game.level
 		var n: int = 0 if locked else StallKitchen.portions(shelf, r)
 		var line: String = (tr("Level %d") % r.unlock_level) if locked else ("×%d" % n)
-		dishes.add_child(_good_link(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
-			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))), String(it.id)))  # (D454)
-	w.row(dishes)
+		var dish_row := HBoxContainer.new()
+		dish_row.add_theme_constant_override(&"separation", 12)
+		var link: Control = _good_link(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
+			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))), String(it.id))  # (D454)
+		link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dish_row.add_child(link)
+		if not locked:
+			dish_row.add_child(_sale_button(it))
+		w.row(dish_row)
 	var all := HBoxContainer.new()
 	all.add_theme_constant_override(&"separation", 10)
 	var load_all: Button = UiStyle.button(tr("Load everything"), 11)

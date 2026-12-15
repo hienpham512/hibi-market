@@ -8268,6 +8268,9 @@ msgstr "klicken zum Öffnen"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "sammle es im %s (füttere die Tiere: %s)"
 
+msgid "cooked as it is bought"
+msgstr "wird beim Kauf zubereitet"
+
 msgid "decorate"
 msgstr "decorate"
 

@@ -8341,3 +8341,9 @@ filter chip per kind of shop, a section per kind with "on sale n/3"), Workshops 
 Crops, Orchard, Animals. The last three list what is under way (how many plots, trees or animals, when the next is
 ready) with Priority…: a sheet (GrowPicker) to choose how many (the soonest first, or All) and 25/50/75% faster or
 Instant, priced like priority making (`priority_grow`: their time left shortened; Instant also takes kokorozuke).
+
+## D763 — Restaurants and food stalls have Sale too (15 Dec 2026)
+The owner: "what about restaurants and stores, should they have sale there too?" Stores already had it (their Setup
+rows). A restaurant's or food stall's Ingredients tab now lists each dish on its own row with its Sale button, and the
+Priority window's Market tab lists the dishes the player's kitchens cook ("cooked as it is bought"). The sale rules
+already worked for dishes (sold first, the discount paid, the kitchen drawing more people).

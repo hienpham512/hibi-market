@@ -8268,6 +8268,9 @@ msgstr "클릭해서 열기"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "%s에서 거두세요 (동물 먹이: %s)"
 
+msgid "cooked as it is bought"
+msgstr "살 때 바로 만듭니다"
+
 msgid "decorate"
 msgstr "decorate"
 

@@ -8268,6 +8268,9 @@ msgstr "点击打开"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "在%s收取（喂动物：%s）"
 
+msgid "cooked as it is bought"
+msgstr "顾客买时现做"
+
 msgid "decorate"
 msgstr "decorate"
 
