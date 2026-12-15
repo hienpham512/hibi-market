@@ -8347,3 +8347,7 @@ The owner: "what about restaurants and stores, should they have sale there too?"
 rows). A restaurant's or food stall's Ingredients tab now lists each dish on its own row with its Sale button, and the
 Priority window's Market tab lists the dishes the player's kitchens cook ("cooked as it is bought"). The sale rules
 already worked for dishes (sold first, the discount paid, the kitchen drawing more people).
+
+## D764 — A restaurant's dishes show their price (15 Dec 2026)
+The owner: "stores like this don't show the price". Each dish row in a restaurant's or food stall's Ingredients tab
+shows its price like a Setup row (gold with ×N on a special); on sale, both show the sale price and the full one.

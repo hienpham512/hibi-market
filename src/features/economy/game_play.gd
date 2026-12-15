@@ -4046,15 +4046,8 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	gap.custom_minimum_size = Vector2(16, 0)
 	row.add_child(gap)
 	# polish-01 item 17: a fixed price (no setting), its special shown beside it
-	var mult: int = MarketRules.special(game, id)
-	var price: Label = _plain(Money.t("%d銭") % MarketRules.sell_price(game, item) + ("  ×%d" % mult if mult > 1 else ""), 13,
-		Color("ffd27a") if mult > 1 else UiPanel.TEXT)
-	price.custom_minimum_size = Vector2(100, 0)
-	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	price.tooltip_text = tr("Special today: it sells for ×%d.") % mult if mult > 1 else tr("Its price is fixed; specials (weather, season, the day's special) raise it.")
-	price.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.add_child(_sale_button(item))  # (D757: put first, on sale)
-	row.add_child(price)
+	row.add_child(_price_label(item))  # (D764: on sale, its sale price)
 	var off: Button = Icons.round_button("close", tr("Take it off the shelf (back to the storehouse)"), 28.0)
 	off.pressed.connect(func() -> void:  # (the owner, 11 Dec: "take goods out of the list")
 		var out: Array = plan.duplicate(true)
@@ -4294,6 +4287,22 @@ func _family_kind_name(family: String) -> String:
 	if names.is_empty():
 		return tr(GamePlay.plain_words(family))
 	return tr("%s or %s") % [names[0], names[1]] if names.size() > 1 else names[0]
+
+
+## D764: a good's price as its shelf row shows it: its special ×N in gold; on sale, the sale price and the old one.
+func _price_label(item: ItemData) -> Label:
+	var id: String = String(item.id)
+	var mult: int = MarketRules.special(game, id)
+	var full: int = MarketRules.sell_price(game, item)
+	var pct: int = PriorityRules.sale_pct(game, id)
+	var text: String = Money.t("%d銭") % PriorityRules.after_sale(game, id, full) + (("  " + Money.t("(%d銭)") % full) if pct > 0 else "") \
+		+ ("  ×%d" % mult if mult > 1 else "")
+	var price: Label = _plain(text, 13, Color("ffd27a") if mult > 1 or pct > 0 else UiPanel.TEXT)
+	price.custom_minimum_size = Vector2(100, 0)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	price.tooltip_text = tr("Special today: it sells for ×%d.") % mult if mult > 1 else tr("Its price is fixed; specials (weather, season, the day's special) raise it.")
+	price.mouse_filter = Control.MOUSE_FILTER_PASS
+	return price
 
 
 ## D760: what a sheet opens from: the open window (it outlives its rows), else the HUD.
@@ -13084,6 +13093,7 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		dish_row.add_child(link)
 		if not locked:
 			dish_row.add_child(_sale_button(it))
+			dish_row.add_child(_price_label(it))  # (D764, the owner: "stores like this don't show the price")
 		w.row(dish_row)
 	var all := HBoxContainer.new()
 	all.add_theme_constant_override(&"separation", 10)
