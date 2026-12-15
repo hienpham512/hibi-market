@@ -48,6 +48,8 @@ const ACTION_FACES: Dictionary[StringName, int] = {
 const ACTION_LOOKS: Dictionary[StringName, Vector2] = {&"look": Vector2(0.0, 0.7)}
 
 @export var model_scene: PackedScene
+## D834: the model's colour texture replaced by this one (its own clothes on a shared body), null: the model's own.
+var colour_texture: Texture2D
 ## The animal form (spirits), or null.
 @export var animal_scene: PackedScene
 @export var shown: Shown = Shown.ALWAYS
@@ -341,6 +343,15 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 	form.model.name = form_name
 	form.size = size
 	add_child(form.model)
+	if colour_texture != null:  # (D834: repainted before the toon look is made from it)
+		for node0: Node in form.model.find_children("*", "MeshInstance3D", true, false):
+			var mi0 := node0 as MeshInstance3D
+			for surface0: int in mi0.mesh.get_surface_count():
+				var m0 := mi0.get_active_material(surface0) as BaseMaterial3D
+				if m0 != null and m0.albedo_texture != null and not String(m0.resource_name).to_lower().contains("face"):
+					var copy0 := m0.duplicate() as BaseMaterial3D
+					copy0.albedo_texture = colour_texture
+					mi0.set_surface_override_material(surface0, copy0)
 	ToonMaterials.apply(form.model, false)
 	var id: String = CharacterFixes.id_of(scene)
 	var own_face: Texture2D = CharacterFixes.face(id)  # (D196: the face as painted in the Character Studio)

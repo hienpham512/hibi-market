@@ -861,6 +861,9 @@ msgstr "阿玛比埃"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "阿玛比埃从海边来，祝福小镇健康平安。孩子们会把她画在门上。"
 
+msgid "Ami"
+msgstr "阿网"
+
 msgid "An abalone"
 msgstr "一只鲍鱼"
 
@@ -3330,6 +3333,9 @@ msgstr "富美奶奶"
 msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
 msgstr "文奶奶什么菜都会做。她告诉你，好味噌的秘诀是耐心，再加一首小曲。"
 
+msgid "Grandma Nagi"
+msgstr "凪奶奶"
+
 msgid "Grandmother's farm"
 msgstr "奶奶的农田"
 
@@ -3341,6 +3347,9 @@ msgstr "源藏爷爷今早来喝茶了。他说是从前的味道。"
 
 msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
 msgstr "源藏爷爷每天早上都来喝茶。他用一只有缺口的旧茶碗，平时用布包着随身带。"
+
+msgid "Granny Tsuru"
+msgstr "阿鹤婆婆"
 
 msgid "Graphics"
 msgstr "画质"
@@ -3642,6 +3651,9 @@ msgstr "高"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
 
+msgid "Hikari"
+msgstr "阿光"
+
 msgid "Hill mulberries"
 msgstr "山桑葚"
 
@@ -3900,6 +3912,9 @@ msgstr "铁矿脉"
 msgid "Isaki"
 msgstr "三线矶鲈"
 
+msgid "Isamu"
+msgstr "阿勇"
+
 msgid "Ishida"
 msgstr "石田"
 
@@ -4032,8 +4047,14 @@ msgstr "南瓜"
 msgid "Kabocha hōtō"
 msgstr "南瓜馎饦面"
 
+msgid "Kaede"
+msgstr "阿枫"
+
 msgid "Kago"
 msgstr "篮子"
+
+msgid "Kai"
+msgstr "阿海"
 
 msgid "Kaito"
 msgstr "海斗"
@@ -4416,6 +4437,9 @@ msgstr "小朝"
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "小朝替生病的爸爸跑腿。她双手捧着清单，免得被风吹走。"
 
+msgid "Little Nami"
+msgstr "小波"
+
 msgid "Little bell"
 msgstr "小铃铛"
 
@@ -4682,6 +4706,9 @@ msgstr "天气温和：顾客在哪儿都能吃。"
 
 msgid "Milk"
 msgstr "牛奶"
+
+msgid "Minato"
+msgstr "阿港"
 
 msgid "Mio"
 msgstr "美绪"
@@ -6414,6 +6441,9 @@ msgstr "钓竿：剩余 %d 次"
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "钓竿在岩男和珠的店；水域区块在土地所或珠的商店购买。"
 
+msgid "Rokuro"
+msgstr "六郎"
+
 msgid "Rokurō"
 msgstr "六郎"
 
@@ -6782,6 +6812,9 @@ msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
 
 msgid "Shijimi clams"
 msgstr "蚬"
+
+msgid "Shio"
+msgstr "阿汐"
 
 msgid "Ship crate"
 msgstr "商船货箱"
@@ -8336,6 +8369,9 @@ msgstr "梅干"
 
 msgid "Umeshu"
 msgstr "梅酒"
+
+msgid "Umi"
+msgstr "阿海女"
 
 msgid "Uncommon"
 msgstr "少见"

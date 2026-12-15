@@ -267,6 +267,7 @@ func _add_keeper(uid: String, d: BuildPieceData, center: Vector3, yaw: float) ->
 	var c := MarketCharacter.new()
 	c.name = "Keeper_%s" % String(d.keeper)
 	c.model_scene = data.model
+	c.colour_texture = data.colour_texture  # (D834)
 	c.lighting = market.lighting
 	c.pause_seconds = 9999.0
 	c.shown = MarketCharacter.Shown.DAY

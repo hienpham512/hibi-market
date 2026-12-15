@@ -861,6 +861,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie từ bãi biển đến chúc thị trấn mạnh khỏe. Lũ trẻ vẽ cô lên cửa nhà."
 
+msgid "Ami"
+msgstr "Ami"
+
 msgid "An abalone"
 msgstr "Một con bào ngư"
 
@@ -3330,6 +3333,9 @@ msgstr "Bà Fumi"
 msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
 msgstr "Bà Fumi biết công thức của mọi món. Bà bảo bí quyết của miso ngon là kiên nhẫn, và một bài hát nho nhỏ."
 
+msgid "Grandma Nagi"
+msgstr "Bà Nagi"
+
 msgid "Grandmother's farm"
 msgstr "Trang trại của bà"
 
@@ -3341,6 +3347,9 @@ msgstr "Sáng nay ông Genzo ghé uống trà. Ông bảo vị như ngày xưa."
 
 msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
 msgstr "Ông Genzo đến uống trà mỗi sáng. Ông uống bằng chiếc bát cũ sứt mẻ, lúc nào cũng gói trong khăn mang theo."
+
+msgid "Granny Tsuru"
+msgstr "Bà Tsuru"
 
 msgid "Graphics"
 msgstr "Đồ họa"
@@ -3642,6 +3651,9 @@ msgstr "Cao"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
 
+msgid "Hikari"
+msgstr "Hikari"
+
 msgid "Hill mulberries"
 msgstr "Dâu tằm đồi"
 
@@ -3900,6 +3912,9 @@ msgstr "Mạch sắt"
 msgid "Isaki"
 msgstr "Cá isaki"
 
+msgid "Isamu"
+msgstr "Isamu"
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -4032,8 +4047,14 @@ msgstr "Bí đỏ"
 msgid "Kabocha hōtō"
 msgstr "Mì hōtō bí đỏ"
 
+msgid "Kaede"
+msgstr "Kaede"
+
 msgid "Kago"
 msgstr "Kago"
+
+msgid "Kai"
+msgstr "Kai"
 
 msgid "Kaito"
 msgstr "Kaito"
@@ -4416,6 +4437,9 @@ msgstr "Bé Asa"
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "Bé Asa đi chợ giúp người cha đang ốm. Cô bé cầm tờ danh sách bằng cả hai tay để gió không cuốn mất."
 
+msgid "Little Nami"
+msgstr "Bé Nami"
+
 msgid "Little bell"
 msgstr "Chuông nhỏ"
 
@@ -4682,6 +4706,9 @@ msgstr "Thời tiết dịu: khách ăn ở đâu cũng được."
 
 msgid "Milk"
 msgstr "Sữa"
+
+msgid "Minato"
+msgstr "Minato"
 
 msgid "Mio"
 msgstr "Mio"
@@ -6414,6 +6441,9 @@ msgstr "Cần câu: còn %d lần"
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "Cần câu ở Iwao và Tama; phần nước ở văn phòng đất hoặc cửa hàng Tama."
 
+msgid "Rokuro"
+msgstr "Rokuro"
+
 msgid "Rokurō"
 msgstr "Rokurō"
 
@@ -6782,6 +6812,9 @@ msgstr "Suỵt... đừng nói ai biết tôi ở đây. Tôi chỉ thích khu c
 
 msgid "Shijimi clams"
 msgstr "Nghêu shijimi"
+
+msgid "Shio"
+msgstr "Shio"
 
 msgid "Ship crate"
 msgstr "Thùng hàng tàu"
@@ -8336,6 +8369,9 @@ msgstr "Umeboshi"
 
 msgid "Umeshu"
 msgstr "Rượu mơ"
+
+msgid "Umi"
+msgstr "Umi"
 
 msgid "Uncommon"
 msgstr "Hiếm gặp"

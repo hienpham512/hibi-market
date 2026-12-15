@@ -297,6 +297,7 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	c.name = "%s_%d" % [data.id, Time.get_ticks_msec()]
 	c.set_meta(&"voice_id", data.id)
 	c.model_scene = data.model
+	c.colour_texture = data.colour_texture  # (D834)
 	c.lighting = market.lighting
 	c.walk_speed = data.walk_speed_m_s
 	c.pause_seconds = 0.0

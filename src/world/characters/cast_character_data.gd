@@ -26,6 +26,8 @@ extends Resource
 @export var seat_height_m: float = 0.13
 ## The head bone's scale that brings its head to its class (within +-15%), already keyed in the animations.
 @export var head_scale: float = 1.0
+## D834: the model's colours repainted (its own clothes on a shared body: the island's people), null: the model's own.
+@export var colour_texture: Texture2D
 
 @export_group("Spirit effects")
 ## Its spirit effects (docs/vfx.md "Spirits"; SpiritEffects), any of: "glow" (a soft glow at night), "translucent"

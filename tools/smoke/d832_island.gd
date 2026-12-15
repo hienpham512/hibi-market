@@ -39,6 +39,7 @@ func _process(_d: float) -> bool:
 		_shot("ticket_office")
 		play.close_window()
 		g.island["ship"] = true  # (as the charter does: the request itself is tested in test_island_rules)
+		g.island["restored"] = ["landing", "salt_house", "drying_racks"]  # (D834: their people, and three islanders)
 		print("CHARTER ", g.island)
 		load("res://src/ui/game/place_list.gd").island_ship = true
 		pl.switch_to(&"island")
@@ -49,9 +50,10 @@ func _process(_d: float) -> bool:
 		p.camera.snap()
 	if frame == 470:
 		_shot("overview")
+		print("ISLANDERS ", pl.places[&"island"].view._people.keys())
 		var p2 = pl.places[&"island"]
-		p2.camera.target_position = Vector3(0, 0, 36)
-		p2.camera.target_zoom = 0.35
+		p2.camera.target_position = Vector3(-16, 0, 30)
+		p2.camera.target_zoom = 0.4
 		p2.camera.snap()
 	if frame == 520:
 		_shot("landing")

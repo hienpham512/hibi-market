@@ -861,6 +861,9 @@ msgstr "アマビエ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "アマビエは浜辺からやってきて、町の健康を願います。子どもたちは戸口に彼女の絵を描きます。"
 
+msgid "Ami"
+msgstr "網"
+
 msgid "An abalone"
 msgstr "アワビ"
 
@@ -3330,6 +3333,9 @@ msgstr "ふみおばあちゃん"
 msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
 msgstr "ふみおばあちゃんは何でも作り方を知っています。おいしい味噌の秘訣は、気長に待つことと、ちょっとした歌だそうです。"
 
+msgid "Grandma Nagi"
+msgstr "凪おばあちゃん"
+
 msgid "Grandmother's farm"
 msgstr "おばあちゃんの畑"
 
@@ -3341,6 +3347,9 @@ msgstr "源蔵じいさんが今朝、一杯飲みに来ました。昔の味が
 
 msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
 msgstr "源蔵じいさんは毎朝お茶を飲みに来ます。布に包んで持ち歩く、欠けた古い茶碗で飲むのです。"
+
+msgid "Granny Tsuru"
+msgstr "鶴ばあさん"
 
 msgid "Graphics"
 msgstr "画質"
@@ -3642,6 +3651,9 @@ msgstr "高"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
 
+msgid "Hikari"
+msgstr "光"
+
 msgid "Hill mulberries"
 msgstr "山の桑の実"
 
@@ -3900,6 +3912,9 @@ msgstr "鉄の鉱脈"
 msgid "Isaki"
 msgstr "イサキ"
 
+msgid "Isamu"
+msgstr "勇"
+
 msgid "Ishida"
 msgstr "石田"
 
@@ -4032,8 +4047,14 @@ msgstr "かぼちゃ"
 msgid "Kabocha hōtō"
 msgstr "かぼちゃほうとう"
 
+msgid "Kaede"
+msgstr "楓"
+
 msgid "Kago"
 msgstr "籠"
+
+msgid "Kai"
+msgstr "海"
 
 msgid "Kaito"
 msgstr "海斗"
@@ -4416,6 +4437,9 @@ msgstr "朝ちゃん"
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "小さな朝は病気のお父さんのためにお使いをします。風に飛ばされないよう、メモを両手で持っています。"
 
+msgid "Little Nami"
+msgstr "なみちゃん"
+
 msgid "Little bell"
 msgstr "小さな鈴"
 
@@ -4682,6 +4706,9 @@ msgstr "おだやかな天気：お客さんはどこででも食べます。"
 
 msgid "Milk"
 msgstr "牛乳"
+
+msgid "Minato"
+msgstr "港"
 
 msgid "Mio"
 msgstr "美緒"
@@ -6414,6 +6441,9 @@ msgstr "釣り竿：残り%d回"
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "釣り竿は岩男と珠の店で。水辺の区画は土地役所か珠の店で買えます。"
 
+msgid "Rokuro"
+msgstr "六郎"
+
 msgid "Rokurō"
 msgstr "六郎"
 
@@ -6782,6 +6812,9 @@ msgstr "しーっ…僕がここにいるって誰にも言わないで。ただ
 
 msgid "Shijimi clams"
 msgstr "しじみ"
+
+msgid "Shio"
+msgstr "汐"
 
 msgid "Ship crate"
 msgstr "商船の木箱"
@@ -8336,6 +8369,9 @@ msgstr "梅干し"
 
 msgid "Umeshu"
 msgstr "梅酒"
+
+msgid "Umi"
+msgstr "うみ"
 
 msgid "Uncommon"
 msgstr "稀"

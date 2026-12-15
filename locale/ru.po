@@ -861,6 +861,9 @@ msgstr "Амабиэ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Амабиэ приходит с пляжа пожелать городу здоровья. Дети рисуют её на дверях."
 
+msgid "Ami"
+msgstr "Ами"
+
 msgid "An abalone"
 msgstr "Морское ушко"
 
@@ -3330,6 +3333,9 @@ msgstr "Бабушка Фуми"
 msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
 msgstr "Бабушка Фуми знает рецепт всего на свете. Секрет хорошего мисо, говорит она, — терпение и маленькая песенка."
 
+msgid "Grandma Nagi"
+msgstr "Бабушка Наги"
+
 msgid "Grandmother's farm"
 msgstr "Бабушкина ферма"
 
@@ -3341,6 +3347,9 @@ msgstr "Дедушка Гэндзо пришёл утром за чашкой. �
 
 msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
 msgstr "Дедушка Гэндзо приходит каждое утро на чай. Он пьёт из старой щербатой чаши, которую носит завёрнутой в ткань."
+
+msgid "Granny Tsuru"
+msgstr "Бабуля Цуру"
 
 msgid "Graphics"
 msgstr "Графика"
@@ -3642,6 +3651,9 @@ msgstr "Высокое"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
 
+msgid "Hikari"
+msgstr "Хикари"
+
 msgid "Hill mulberries"
 msgstr "Горная шелковица"
 
@@ -3900,6 +3912,9 @@ msgstr "Железная жила"
 msgid "Isaki"
 msgstr "Исаки"
 
+msgid "Isamu"
+msgstr "Исаму"
+
 msgid "Ishida"
 msgstr "Исида"
 
@@ -4032,8 +4047,14 @@ msgstr "Кабоча"
 msgid "Kabocha hōtō"
 msgstr "Хото с тыквой"
 
+msgid "Kaede"
+msgstr "Каэдэ"
+
 msgid "Kago"
 msgstr "Каго"
+
+msgid "Kai"
+msgstr "Кай"
 
 msgid "Kaito"
 msgstr "Кайто"
@@ -4416,6 +4437,9 @@ msgstr "Малышка Аса"
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "Маленькая Аса бегает по поручениям больного отца. Она держит список двумя руками, чтобы его не унёс ветер."
 
+msgid "Little Nami"
+msgstr "Малышка Нами"
+
 msgid "Little bell"
 msgstr "Колокольчик"
 
@@ -4682,6 +4706,9 @@ msgstr "Мягкая погода: покупатели едят где угод
 
 msgid "Milk"
 msgstr "Молоко"
+
+msgid "Minato"
+msgstr "Минато"
 
 msgid "Mio"
 msgstr "Мио"
@@ -6414,6 +6441,9 @@ msgstr "Удочка: осталось %d раз"
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "Удочки у Ивао и Тамы; участки воды — в земельной конторе или у Тамы."
 
+msgid "Rokuro"
+msgstr "Рокуро"
+
 msgid "Rokurō"
 msgstr "Рокуро"
 
@@ -6782,6 +6812,9 @@ msgstr "Тсс… никому не говорите, что я здесь. Пр
 
 msgid "Shijimi clams"
 msgstr "Моллюски сидзими"
+
+msgid "Shio"
+msgstr "Сио"
 
 msgid "Ship crate"
 msgstr "Ящик для судна"
@@ -8336,6 +8369,9 @@ msgstr "Умэбоси"
 
 msgid "Umeshu"
 msgstr "Умэсю"
+
+msgid "Umi"
+msgstr "Уми"
 
 msgid "Uncommon"
 msgstr "Необычный"

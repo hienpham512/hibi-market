@@ -5106,6 +5106,7 @@ func _welcome_at(m: MarketBase, uid: String, came: Array[CustomerProfile]) -> vo
 		var c := MarketCharacter.new()
 		c.name = "Newcomer_%s" % data.id
 		c.model_scene = data.model
+		c.colour_texture = data.colour_texture  # (D834)
 		c.lighting = m.lighting
 		c.walk_speed = data.walk_speed_m_s
 		c.pause_seconds = 0.0
@@ -10779,6 +10780,7 @@ func _show_takers(market: MarketBase) -> void:
 		var c := MarketCharacter.new()
 		c.name = "Taker_%s" % String(who).replace("#", "_")
 		c.model_scene = data.model
+		c.colour_texture = data.colour_texture  # (D834)
 		c.lighting = market.lighting
 		c.walk_speed = data.walk_speed_m_s
 		c.pace = TAKER_PACE  # (D472: quicker than the customers' 1.5, so they catch them)
@@ -10848,6 +10850,7 @@ func _show_sellers(market: MarketBase) -> void:
 		var c := MarketCharacter.new()
 		c.name = "Seller_%s" % String(who)
 		c.model_scene = data.model
+		c.colour_texture = data.colour_texture  # (D834)
 		c.lighting = market.lighting
 		c.pause_seconds = 9999.0
 		var sd: StaffData = game.staff_type(String(who))  # (D527: each on their shift: by day, or the spirits by night)

@@ -8884,3 +8884,13 @@ Six fishing rocks on the island's shore (fishing_rock_a: a flat stone, a rod in 
 with the rod like the other spots: four new sea fish of the island's own water ("The island's sea" in the Fish Book):
 isaki (common), kanpachi (uncommon), akamutsu (rare), kue (legendary), each with its picture drawn like the others
 (item_icons_real.py SPECIES) and a line icon. The layout is now made by tools/data/island_layout.py.
+
+## D834 — Twelve island people (16 Dec 2026, overnight)
+The owner: "new characters (12 maybe), drawn according to the models we have". Each islander is a cast body (its model
+and painted face) in its own clothes: the base's colour texture repainted, skin and hair kept, the clothes moved to the
+island's palette (tools/art/island_cast.py; CastCharacterData.colour_texture, MarketCharacter.colour_texture). Isamu
+the ferryman, Shio the salt-maker, Ami the net-mender, Umi the pearl diver, Grandma Nagi the cook, Hikari the keeper's
+grandchild, Kai a young fisherman, Granny Tsuru the shell gatherer, Minato the harbour master, Kaede the herbalist,
+Rokuro the boat builder, Little Nami. Their portraits are captured (portrait_capture.gd --portrait-cast). On the island
+each restored place's person lives by it and the other islanders come back one more for each place restored, strolling
+round their homes (IslandView.residents).

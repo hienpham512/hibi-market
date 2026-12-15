@@ -33,6 +33,7 @@ func _ready() -> void:
 		var c := MarketCharacter.new()
 		c.name = String(id)
 		c.model_scene = data.model
+		c.colour_texture = data.colour_texture  # (D834)
 		c.lighting = farm.lighting
 		c.walk_speed = data.walk_speed_m_s * (0.8 if String(id).begins_with("a") else 1.0)
 		if String(id).begins_with("a"):
@@ -94,6 +95,7 @@ func refresh_staff() -> void:
 		var c := MarketCharacter.new()
 		c.name = String(id)
 		c.model_scene = data.model
+		c.colour_texture = data.colour_texture  # (D834)
 		c.lighting = farm.lighting
 		c.walk_speed = data.walk_speed_m_s
 		c.pace = GamePlay.HELPER_PACE  # (D402, D404, D446: a farm helper walks 2.5 times their own pace)
@@ -222,6 +224,7 @@ func refresh_animals() -> void:
 			var c := MarketCharacter.new()
 			c.name = "%s_%d" % [spec[0], i]
 			c.model_scene = data.model
+			c.colour_texture = data.colour_texture  # (D834)
 			c.lighting = farm.lighting
 			c.walk_speed = data.walk_speed_m_s * 0.6
 			c.pause_seconds = 0.0

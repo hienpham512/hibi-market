@@ -861,6 +861,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie viene de la playa a desear salud al pueblo. Los niños la dibujan en sus puertas."
 
+msgid "Ami"
+msgstr "Ami"
+
 msgid "An abalone"
 msgstr "Un abulón"
 
@@ -3330,6 +3333,9 @@ msgstr "Abuela Fumi"
 msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
 msgstr "La abuela Fumi sabe una receta para todo. Te cuenta que el secreto de un buen miso es la paciencia y una cancioncilla."
 
+msgid "Grandma Nagi"
+msgstr "Abuela Nagi"
+
 msgid "Grandmother's farm"
 msgstr "La granja de la abuela"
 
@@ -3341,6 +3347,9 @@ msgstr "El abuelo Genzo vino esta mañana por su taza. Dice que sabe como antes.
 
 msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
 msgstr "El abuelo Genzo viene cada mañana a tomar té. Bebe de un viejo cuenco desportillado que lleva envuelto en un paño."
+
+msgid "Granny Tsuru"
+msgstr "Abuelita Tsuru"
 
 msgid "Graphics"
 msgstr "Gráficos"
@@ -3642,6 +3651,9 @@ msgstr "Alto"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Buen ambiente; trae suerte a la tienda que visita (ventas extra esa noche)"
 
+msgid "Hikari"
+msgstr "Hikari"
+
 msgid "Hill mulberries"
 msgstr "Moras de colina"
 
@@ -3900,6 +3912,9 @@ msgstr "Veta de hierro"
 msgid "Isaki"
 msgstr "Isaki"
 
+msgid "Isamu"
+msgstr "Isamu"
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -4032,8 +4047,14 @@ msgstr "Kabocha"
 msgid "Kabocha hōtō"
 msgstr "Hōtō de calabaza"
 
+msgid "Kaede"
+msgstr "Kaede"
+
 msgid "Kago"
 msgstr "Kago"
+
+msgid "Kai"
+msgstr "Kai"
 
 msgid "Kaito"
 msgstr "Kaito"
@@ -4416,6 +4437,9 @@ msgstr "La pequeña Asa"
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "La pequeña Asa hace los recados de su padre enfermo. Lleva la lista con las dos manos para que el viento no se la lleve."
 
+msgid "Little Nami"
+msgstr "Pequeña Nami"
+
 msgid "Little bell"
 msgstr "Campanilla"
 
@@ -4682,6 +4706,9 @@ msgstr "Tiempo suave: los clientes comen en cualquier sitio."
 
 msgid "Milk"
 msgstr "Leche"
+
+msgid "Minato"
+msgstr "Minato"
 
 msgid "Mio"
 msgstr "Mio"
@@ -6414,6 +6441,9 @@ msgstr "Caña: %d usos"
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "Cañas en Iwao y Tama; partes de agua en la oficina de tierras o la tienda de Tama."
 
+msgid "Rokuro"
+msgstr "Rokuro"
+
 msgid "Rokurō"
 msgstr "Rokurō"
 
@@ -6782,6 +6812,9 @@ msgstr "Shh... no le digas a nadie que estoy aquí. Solo me gusta tu mercado."
 
 msgid "Shijimi clams"
 msgstr "Almejas shijimi"
+
+msgid "Shio"
+msgstr "Shio"
 
 msgid "Ship crate"
 msgstr "Caja del barco"
@@ -8336,6 +8369,9 @@ msgstr "Umeboshi"
 
 msgid "Umeshu"
 msgstr "Umeshu"
+
+msgid "Umi"
+msgstr "Umi"
 
 msgid "Uncommon"
 msgstr "Poco común"

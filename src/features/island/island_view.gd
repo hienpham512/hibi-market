@@ -15,6 +15,12 @@ const REACH: float = 4.5
 var place: PlaceBase
 var game: GameState
 var _nodes: Dictionary = {}   # spot key -> [Node3D, model path]
+## D834: the island's people living there: each restored place's own (its resident) by it, and the other islanders
+## (FOLK) coming back one more for each place restored; each strolls round where they live.
+const FOLK: Array[String] = ["i07_kai", "i08_tsuru", "i09_minato", "i10_kaede", "i11_rokuro", "i12_nami"]
+var _people: Dictionary = {}  # cast id -> MarketCharacter
+var _rng := RandomNumberGenerator.new()
+var _stroll_t: float = 0.0
 
 
 ## Which model a place shows now ("" none).
@@ -65,6 +71,73 @@ func sync() -> void:
 		n.set_meta(&"tooltip", tr(IslandRules.place(id).display_name) if key != "lighthouse" else tr("The lighthouse"))
 		add_child(n)
 		_nodes[key] = [n, path]
+	sync_people()
+
+
+## D834: who lives on the island now: [cast id, where they stay].
+func residents() -> Array:
+	var out: Array = []
+	var done: Array = game.island.get("restored", []) if game != null else []
+	for id: Variant in done:
+		var d: IslandPlaceData = IslandRules.place(String(id))
+		if d != null and d.resident.begins_with("i") and SPOTS.has(String(id)):
+			var at: Vector3 = SPOTS[String(id)]
+			out.append([d.resident, Vector2(at.x, at.y)])
+	for k: int in mini(done.size(), FOLK.size()):
+		out.append([FOLK[k], Vector2(-4.0 + k * 3.0, 14.0 + (k % 2) * 6.0)])
+	return out
+
+
+func sync_people() -> void:
+	if place == null or game == null:
+		return
+	var want: Dictionary = {}
+	for r: Array in residents():
+		want[String(r[0])] = r[1]
+	for id: Variant in _people.keys():
+		if not want.has(id):
+			if is_instance_valid(_people[id]):
+				(_people[id] as Node).queue_free()
+			_people.erase(id)
+	for id: String in want:
+		if _people.has(id) and is_instance_valid(_people[id]):
+			continue
+		var data := load("res://data/characters/%s.tres" % id) as CastCharacterData if ResourceLoader.exists("res://data/characters/%s.tres" % id) else null
+		if data == null or data.model == null:
+			continue
+		var c := MarketCharacter.new()
+		c.name = "Islander_%s" % id
+		c.model_scene = data.model
+		c.colour_texture = data.colour_texture
+		c.lighting = place.lighting
+		c.walk_speed = data.walk_speed_m_s
+		c.pause_seconds = 6.0
+		c.shown = MarketCharacter.Shown.DAY
+		c.still_face = data.still_face
+		c.shadow_size = 0.42 * data.height_m
+		var home: Vector2 = want[id]
+		var p := Vector2(home.x + _rng.randf_range(-3.0, 3.0), home.y + _rng.randf_range(2.0, 4.0))
+		c.position = Vector3(p.x, place.terrain.height(p.x, p.y) if place.terrain != null else 0.0, p.y)
+		c.set_meta(&"home", home)
+		c.set_meta(&"tooltip", tr(data.display_name) + " · " + tr(data.role))
+		add_child(c)
+		_people[id] = c
+
+
+func _process(delta: float) -> void:
+	_stroll_t -= delta
+	if _stroll_t > 0.0:
+		return
+	_stroll_t = 4.0
+	for id: Variant in _people:  # (now and then one of them wanders a few steps round their home)
+		var c := _people[id] as MarketCharacter
+		if c == null or not is_instance_valid(c) or _rng.randf() > 0.35:
+			continue
+		var home: Vector2 = c.get_meta(&"home", Vector2.ZERO)
+		var to := Vector2(home.x + _rng.randf_range(-5.0, 5.0), home.y + _rng.randf_range(1.5, 6.0))
+		if place.terrain != null and place.terrain.height(to.x, to.y) < LookDev.WATER_LEVEL + 0.1:
+			continue
+		c.walk(PackedVector3Array([Vector3(to.x, 0.0, to.y)]))
 
 
 ## The place a click on the ground is on ("" none): the next one to restore, or the one being restored, at that spot.

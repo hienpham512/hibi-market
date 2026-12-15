@@ -861,6 +861,9 @@ msgstr "아마비에"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "아마비에는 바닷가에서 와 마을의 건강을 빌어 줘요. 아이들은 문에 그녀를 그려요."
 
+msgid "Ami"
+msgstr "아미"
+
 msgid "An abalone"
 msgstr "전복"
 
@@ -3330,6 +3333,9 @@ msgstr "후미 할머니"
 msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
 msgstr "후미 할머니는 모든 요리법을 알아요. 맛있는 된장의 비결은 인내와 짧은 노래래요."
 
+msgid "Grandma Nagi"
+msgstr "나기 할머니"
+
 msgid "Grandmother's farm"
 msgstr "할머니의 농장"
 
@@ -3341,6 +3347,9 @@ msgstr "겐조 할아버지가 오늘 아침 한 잔 하러 오셨어요. 옛날
 
 msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
 msgstr "겐조 할아버지는 매일 아침 차를 마시러 와요. 천에 싸서 들고 다니는 이 빠진 낡은 찻사발로 마셔요."
+
+msgid "Granny Tsuru"
+msgstr "츠루 할머니"
 
 msgid "Graphics"
 msgstr "그래픽"
@@ -3642,6 +3651,9 @@ msgstr "높음"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
 
+msgid "Hikari"
+msgstr "히카리"
+
 msgid "Hill mulberries"
 msgstr "산 오디"
 
@@ -3900,6 +3912,9 @@ msgstr "철 광맥"
 msgid "Isaki"
 msgstr "벤자리"
 
+msgid "Isamu"
+msgstr "이사무"
+
 msgid "Ishida"
 msgstr "이시다"
 
@@ -4032,8 +4047,14 @@ msgstr "단호박"
 msgid "Kabocha hōtō"
 msgstr "단호박 호토"
 
+msgid "Kaede"
+msgstr "카에데"
+
 msgid "Kago"
 msgstr "가고"
+
+msgid "Kai"
+msgstr "카이"
 
 msgid "Kaito"
 msgstr "카이토"
@@ -4416,6 +4437,9 @@ msgstr "꼬마 아사"
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "꼬마 아사는 아픈 아빠 심부름을 해요. 바람에 날아가지 않게 쪽지를 두 손으로 꼭 쥐고 있어요."
 
+msgid "Little Nami"
+msgstr "나미"
+
 msgid "Little bell"
 msgstr "작은 방울"
 
@@ -4682,6 +4706,9 @@ msgstr "온화한 날씨: 손님들은 어디서든 먹어요."
 
 msgid "Milk"
 msgstr "우유"
+
+msgid "Minato"
+msgstr "미나토"
 
 msgid "Mio"
 msgstr "미오"
@@ -6414,6 +6441,9 @@ msgstr "낚싯대: %d회 남음"
 msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
 msgstr "낚싯대는 이와오와 타마에게; 물가 구역은 토지 사무소나 타마 상점에서."
 
+msgid "Rokuro"
+msgstr "로쿠로"
+
 msgid "Rokurō"
 msgstr "로쿠로"
 
@@ -6782,6 +6812,9 @@ msgstr "쉿… 제가 여기 있다고 아무에게도 말하지 마세요. 그�
 
 msgid "Shijimi clams"
 msgstr "재첩"
+
+msgid "Shio"
+msgstr "시오"
 
 msgid "Ship crate"
 msgstr "상선 상자"
@@ -8336,6 +8369,9 @@ msgstr "우메보시"
 
 msgid "Umeshu"
 msgstr "매실주"
+
+msgid "Umi"
+msgstr "우미"
 
 msgid "Uncommon"
 msgstr "드묾"
