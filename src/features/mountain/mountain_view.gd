@@ -187,33 +187,79 @@ func node_of(key: String) -> Node3D:
 	return _nodes.get(key) as Node3D
 
 
-## While held: the ring over the object (its swings, as a share), and a little shake.
+## While held: a ring over the object filling with its swings (drawn: a dark track, a gold arc turning green as it
+## fills, the percent in the middle), and a little shake.
+const RING_PX: int = 96
+var _ring_sprite: Sprite3D
+var _ring_pct: int = -1
+
+
 func show_progress(area: int, index: int, frac: float) -> void:
 	var key: String = "o:%d:%d" % [area, index]
 	var n: Node3D = _nodes.get(key) as Node3D
 	if n == null or not is_instance_valid(n):
 		hide_progress()
 		return
-	if _ring == null or not is_instance_valid(_ring):
+	if _ring_sprite == null or not is_instance_valid(_ring_sprite):
+		_ring_sprite = Sprite3D.new()
+		_ring_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_ring_sprite.no_depth_test = true
+		_ring_sprite.fixed_size = true
+		_ring_sprite.pixel_size = 0.0011
+		_ring_sprite.render_priority = 10
+		add_child(_ring_sprite)
 		_ring = Label3D.new()
 		_ring.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		_ring.font_size = 64
-		_ring.pixel_size = 0.01
-		_ring.outline_size = 12
 		_ring.no_depth_test = true
+		_ring.fixed_size = true
+		_ring.pixel_size = 0.0011
+		_ring.font_size = 26
+		_ring.outline_size = 8
+		_ring.render_priority = 11
+		_ring.outline_render_priority = 10
 		add_child(_ring)
+	var pct: int = clampi(int(frac * 100.0), 0, 100)
+	if pct != _ring_pct:
+		_ring_pct = pct
+		_ring_sprite.texture = _ring_texture(frac)
+		_ring.text = "%d%%" % pct
+	var above: Vector3 = n.position + Vector3(0, 3.2 * maxf(n.scale.y, 0.8), 0)
+	_ring_sprite.position = above
+	_ring.position = above
+	_ring_sprite.visible = true
 	_ring.visible = true
-	var filled: int = clampi(int(round(frac * 10.0)), 0, 10)
-	_ring.text = "●".repeat(filled) + "○".repeat(10 - filled) + "\n%d%%" % int(frac * 100.0)
-	_ring.modulate = Color(1.0, 0.85, 0.5).lerp(Color(0.6, 1.0, 0.6), frac)
-	_ring.position = n.position + Vector3(0, 3.2 * maxf(n.scale.y, 0.8), 0)
 	_shake_key = key
 	_shake_t = 0.12
+
+
+static func _ring_texture(frac: float) -> ImageTexture:
+	var img := Image.create(RING_PX, RING_PX, false, Image.FORMAT_RGBA8)
+	var c: float = RING_PX * 0.5
+	var outer: float = c - 2.0
+	var inner: float = outer - 11.0
+	var fill: Color = Color(1.0, 0.82, 0.48).lerp(Color(0.56, 0.86, 0.5), frac)
+	for y: int in RING_PX:
+		for x: int in RING_PX:
+			var d := Vector2(x + 0.5 - c, y + 0.5 - c)
+			var r: float = d.length()
+			if r > outer + 1.0 or r < inner - 1.0:
+				if r < inner - 1.0:
+					img.set_pixel(x, y, Color(0.06, 0.05, 0.1, 0.55))  # (a dark disc behind the number)
+				continue
+			var edge: float = clampf(minf(outer + 1.0 - r, r - inner + 1.0), 0.0, 1.0)  # (soft edges)
+			var a: float = fposmod(atan2(d.x, -d.y), TAU) / TAU  # (from the top, clockwise)
+			var col: Color = fill if a <= frac else Color(0.1, 0.08, 0.14, 0.75)
+			col.a *= edge
+			img.set_pixel(x, y, col)
+	return ImageTexture.create_from_image(img)
 
 
 func hide_progress() -> void:
 	if _ring != null and is_instance_valid(_ring):
 		_ring.visible = false
+	if _ring_sprite != null and is_instance_valid(_ring_sprite):
+		_ring_sprite.visible = false
+	_ring_pct = -1
 	_shake_key = ""
 
 

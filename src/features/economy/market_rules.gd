@@ -232,6 +232,20 @@ func register(backend: LocalBackend) -> void:
 			game.staff.erase(who)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
+	for store: Variant in game.setups.keys():  # (D775: a list longer than its shelf: the sold-out goods past it go)
+		var st: Dictionary = game.setups[store]
+		var order: Array = st.get("order", [])
+		var places: int = room(game, String(store), game.building_level(&"market", StringName(String(store)), 1)).x
+		var kt: TownBuildingData = game.lot_type(StringName(String(store)))
+		if kt != null and StallKitchen.is_kitchen(game, kt.id):
+			continue  # (a kitchen's list is its dishes' order: D767)
+		var shelf: Dictionary = game.stock.get(store, {})
+		var i: int = order.size() - 1
+		while order.size() > places and i >= 0:
+			if not shelf.has(String(order[i])):
+				(st.get("qty", {}) as Dictionary).erase(String(order[i]))
+				order.remove_at(i)
+			i -= 1
 	for store: Variant in game.stock.keys():  # (D750: materials on a shelf go back to the storehouse)
 		var shelf: Dictionary = game.stock[store]
 		for k: Variant in shelf.keys():
@@ -901,6 +915,8 @@ func _keep_on_list(store: String, key: String) -> void:
 	var order: Array = setup.get("order", [])
 	var qty: Dictionary = setup.get("qty", {})
 	if not order.has(key):
+		if order.size() >= room(game, store, game.building_level(&"market", StringName(store), 1)).x:
+			return  # (D775: never more on the list than the shelf has places: "Shelf 5/4" seen)
 		order.append(key)
 	if int(qty.get(key, 0)) <= 0:
 		qty[key] = room(game, store, game.building_level(&"market", StringName(store), 1)).y

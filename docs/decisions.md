@@ -8424,3 +8424,13 @@ above the cards (they were below the whole list). The Import shop's asker was pi
 at all, and at night every spirit is strolling about: now anyone not already shopping (a stroller leaves the stroll);
 seen: Kappa walking to the Import shop asking for 4 ikechogai (450 coins). When every customer is out shopping, the
 next round tries again.
+
+## D775 — A drawn clearing ring; a store's window never wider than the screen; a list never longer than its shelf (15 Dec 2026)
+- The mountain's hold ring is drawn (a dark track, a gold arc turning green as it fills, the percent in the middle;
+  redrawn only when the percent changes), not text dots.
+- Seen: the Fishmonger's window 1003 px wide on a 960 px screen (its title and ✕ cut off): a sold-out row's line
+  ("Sold out: refilled as soon as…") didn't wrap and, with the new Sale button, the row passed the screen. It wraps now
+  (the window 900 px).
+- Seen: "Shelf 5/4". A sold-out good was put back on the list (D523) after the seller had filled its place (D705):
+  that only happens while the list has room, and a list longer than its shelf loses its sold-out goods past it when the
+  save loads (the owner's Fishmonger: umeboshi).
