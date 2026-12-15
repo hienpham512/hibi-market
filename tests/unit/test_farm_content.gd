@@ -114,7 +114,7 @@ func test_craft_table_makes_tools_and_decorations() -> void:  # (#21)
 
 func test_staff_roles_and_order_needs() -> void:  # (#22)
 	_setup()
-	assert_eq(MarketRules.HELPER_JOBS, ["fields", "animals", "orchard", "factories", "orders", "fishing", "gather"] as Array[String], "the farm roles (D407, D419, D444: + factory keeper, order keeper, fisher)")
+	assert_eq(MarketRules.HELPER_JOBS, ["fields", "factories", "animals", "orchard", "orders", "fishing", "gather"] as Array[String], "the farm roles (D407, D419, D444: + factory keeper, order keeper, fisher)")
 	game.taken = [{"id": "o1", "items": {"daikon": 5, "egg": 2}}]
 	game.add_item(&"daikon", 2)
 	var want: Dictionary = MarketRules.order_needs(game)

@@ -44,6 +44,7 @@ func _spot(group: String = "tree") -> Array:
 
 
 func test_gathering_job() -> void:
+	_setup()
 	game.level = 5
 	assert_true(_ask(&"hire_staff", {"who": "f01_hiro"}).accepted, "a helper hired")
 	var who: String = String(game.staff.keys()[0])
@@ -79,3 +80,4 @@ func test_gathering_job() -> void:
 	var purse: int = game.coins
 	assert_true(_ask(&"let_go", {"who": who}).accepted, "let go")
 	assert_eq(game.coins, purse + left, "what is left of the allowance comes back")
+	_teardown()

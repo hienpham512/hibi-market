@@ -12660,9 +12660,9 @@ func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
 		notify("ship", tr("A chest was hidden under it!"), func() -> void:  # (D792; D811: an arrow over the chest)
 			places.switch_to(&"mountain")
 			await get_tree().process_frame
-			var mv := _mountain_view()
-			if mv != null:
-				_point_world(mv.node_of("c:%d" % chest_area)))
+			var chest_view := _mountain_view()
+			if chest_view != null:
+				_point_world(chest_view.node_of("c:%d" % chest_area)))
 	if bool(data.get("whole", false)):
 		_sound(&"fanfare")
 		notify("ship", tr("The whole mountain is cleared!"), func() -> void: places.switch_to(&"mountain"))
