@@ -1,5 +1,14 @@
 # HANDOFF — start here
 
+## Latest — 15 Dec, late afternoon (D733-D752, branch `feature/build-polish`, not merged or pushed)
+- Tetsu's own window, round of all places, rehire notice; order keeper rushes only what in-time orders lack (D733–D739).
+- Shops merged with filters; seats for waiting and eating apart, procedural, moving with the shop; eating 1.25× (D724–D745).
+- Challenge guides: a "Go there" button per kind, store section opened and card blinking and scrolled to (D746, D748);
+  shop cards say "you have N" (D747); impossible Build and imported Sell challenges swapped (D749, D752).
+- Building materials (wood, bamboo, stone, clay, iron ore, moss, plank, nail, rope) never shelved or sold; 16 craft
+  recipes now use dye, cloth, charcoal, wool, candles, beeswax (D750). Animal keeper makes feed and plants rice and soybeans (D751).
+- Waiting on the owner: merge/push; Tetsu level speeds; challenge sales targets; wilds rare rates.
+
 ## Latest — 15 Dec, afternoon (D717-D732, branch `feature/build-polish`, not merged or pushed)
 **All 452 tests pass.** Tetsu: 30-day hires, his own window, a minute a catch, his round to every shop that takes his
 fish (seen on the owner's save: a full bag of aji delivered to the two fishmongers in ~40 s). Orders: room = max(3,
