@@ -6111,6 +6111,9 @@ msgstr "Cửa hàng"
 msgid "Shop-house"
 msgstr "Nhà phố"
 
+msgid "Shops"
+msgstr "Cửa hàng"
+
 msgid "Shops need customers, and customers need homes."
 msgstr "Cửa hàng cần khách, còn khách cần nhà ở."
 

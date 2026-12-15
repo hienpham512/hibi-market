@@ -480,7 +480,7 @@ func serve(store: String) -> bool:
 		return seat_first(store)  # (v5, D220: the player seats them; they eat and pay at their table)
 	line.pop_front()
 	v["paying"] = PAY_SECONDS
-	if is_food_stall(step.queue):  # (item 14: they sit down to eat what they bought)
+	if is_food_stall(step.queue) or eat_in(step.queue):  # (item 14: they sit down to eat what they bought; D726: drinks too)
 		_plan_meal(c, v, step.queue)
 	if market.game != null:  # (the Queue tab: how long people waited, game-flow 3.3)
 		market.game.tally_in("wait_sum", store, int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
@@ -812,6 +812,39 @@ func is_food_stall(slot: BuildingSlot) -> bool:
 	return t != null and not t.take_away and not StallKitchen.recipes_for(market.game, t.id).is_empty()
 
 
+## D726 (the owner: "shops for eating and drinking have seats: after buying, the customer sits there and eats or drinks
+## what they bought; all full, they go somewhere else with a seat; never two in one spot"): a shop (not a take-away one)
+## whose shelf holds food or drink (made goods), or that has seats of its own: its buyers sit down with it.
+func eat_in(slot: BuildingSlot) -> bool:
+	if market.game == null or is_restaurant(slot):
+		return false
+	var t: TownBuildingData = market.game.lot_type(slot.id)
+	if t == null or t.take_away:
+		return false
+	if StallKitchen.seats(market.game, String(slot.id)) > 0:
+		return true
+	for id: Variant in (market.game.stock.get(String(slot.id), {}) as Dictionary):
+		var it: ItemData = market.game.items.get(StringName(String(id))) as ItemData
+		if it != null and it.kind == ItemData.Kind.PRODUCT:
+			return true
+	return false
+
+
+## D726: where each held seat is, so no seat is given that stands in the same spot as a taken one.
+var _taken_at: Dictionary = {}  # seat key -> its place
+
+
+func _spot_taken(at: Vector3) -> bool:
+	for key: Variant in _taken_at.keys():
+		if not _seats.has(key) and not _benches_taken.has(key):
+			_taken_at.erase(key)
+			continue
+		var p: Vector3 = _taken_at[key]
+		if Vector2(p.x - at.x, p.z - at.z).length() < 0.6:
+			return true
+	return false
+
+
 ## Where seat `i` beside a stall is: out to the sides of its line, facing the stall.
 func stall_seat_spot(slot: BuildingSlot, i: int) -> Vector3:
 	var right: Vector3 = slot.front().cross(Vector3.UP).normalized()
@@ -830,18 +863,21 @@ const MEAL_SEAT_REACH: float = 14.0
 func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, sheltered_only: bool) -> Dictionary:
 	var best: Dictionary = {}
 	var best_d: float = INF
-	var store := String(slot.id)
-	for i: int in (StallKitchen.seats(market.game, store) if open_ok else 0):
-		var key: String = "seat:%s:%d" % [store, i]
-		var seat: Vector3 = stall_seat_spot(slot, i)
-		if _seats.has(key) or not _dry(seat):
-			continue
-		var d: float = Vector2(seat.x - c.position.x, seat.z - c.position.z).length()
-		if d < best_d:
-			best_d = d
-			best = {"kind": "stall", "key": key, "at": seat, "face": seat - slot.front() * 2.0, "sit_y": market.walk_height(seat.x, seat.z)}
+	# (D726: their own shop's seats first; all full, any shop's seats and any bench in the market, the nearest)
+	for other: BuildingSlot in market.layout.buildings:
+		var store := String(other.id)
+		var own: bool = other == slot
+		for i: int in (StallKitchen.seats(market.game, store) if open_ok else 0):
+			var key: String = "seat:%s:%d" % [store, i]
+			var seat: Vector3 = stall_seat_spot(other, i)
+			if _seats.has(key) or not _dry(seat) or _spot_taken(seat):
+				continue
+			var d: float = Vector2(seat.x - c.position.x, seat.z - c.position.z).length() - (100.0 if own else 0.0)
+			if d < best_d:
+				best_d = d
+				best = {"kind": "stall", "key": key, "at": seat, "face": seat - other.front() * 2.0, "sit_y": market.walk_height(seat.x, seat.z)}
 	for b: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):
-		if Vector2(b.position.x - slot.position.x, b.position.z - slot.position.z).length() > MEAL_SEAT_REACH:
+		if Vector2(b.position.x - slot.position.x, b.position.z - slot.position.z).length() > MEAL_SEAT_REACH * 4.0:
 			continue
 		if sheltered_only and not sheltered_bench(b):
 			continue
@@ -849,7 +885,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 		for i: int in seats.size():
 			var key: String = "%d:%d" % [b.get_instance_id(), i]
 			var top: Vector3 = seats[i]
-			if _benches_taken.has(key) or not _dry(top):
+			if _benches_taken.has(key) or not _dry(top) or _spot_taken(top):
 				continue
 			var d: float = Vector2(top.x - c.position.x, top.z - c.position.z).length()
 			if d < best_d:
@@ -872,6 +908,7 @@ func _meal_steps(c: MarketCharacter, seat: Dictionary, eat: float) -> Array[Dict
 		steps.append({"go": Vector3(p.x, 0, p.y)})
 	steps.append({"go": at})
 	var sit: Dictionary = {"act": &"sit", "face": seat.face, "meal": true, "sit_y": float(seat.sit_y)}
+	_taken_at[String(seat.key)] = seat.at  # (D726: no one else in this spot)
 	if String(seat.kind) == "stall":
 		_seats[String(seat.key)] = c
 		sit["seat"] = seat.key
@@ -1146,7 +1183,7 @@ func _free_bench_seat(b: PlacePiece) -> int:
 	var seats: Array = _bench_seats(b)
 	for i: int in seats.size():
 		var key: String = "%d:%d" % [b.get_instance_id(), i]
-		if not _benches_taken.has(key) and _dry(seats[i] as Vector3):
+		if not _benches_taken.has(key) and _dry(seats[i] as Vector3) and not _spot_taken(seats[i] as Vector3):
 			return i
 	return -1
 
@@ -1161,6 +1198,7 @@ func _sit_on_a_bench(c: MarketCharacter, sheltered_only: bool = false) -> Array[
 	var key: String = "%d:%d" % [bench.get_instance_id(), i]
 	_benches_taken[key] = c  # (D487: one sitter a seat: a full bench sends them elsewhere)
 	var top: Vector3 = _bench_seats(bench)[i]
+	_taken_at[key] = top  # (D726: no one else in this spot)
 	var front: Vector3 = bench.transform().basis * Vector3.BACK
 	if bench.has_meta(&"seats") and (bench.get_meta(&"seats") as Array).size() > 1:  # (round a pavilion: facing out)
 		var out := Vector3(top.x - bench.position.x, 0, top.z - bench.position.z)

@@ -10661,6 +10661,25 @@ func _being_made(id: String) -> int:
 	return -1
 
 
+## D727: every good the order still lacks is being made (or waits in a workshop's queue): it comes by itself.
+func _order_coming(order: Dictionary) -> bool:
+	var any: bool = false
+	for id: Variant in (order.get("items", {}) as Dictionary):
+		if game.count(StringName(String(id))) < int(order.items[id]):
+			any = true
+			if _being_made(String(id)) < 0:
+				return false
+	return any
+
+
+static func _no_digits(text: String) -> String:
+	var out: String = ""
+	for ch: String in text.split(""):
+		if not ch.is_valid_int():
+			out += ch
+	return out
+
+
 ## D703: the first missing good of an order, and what to do about it.
 func _first_fix(order: Dictionary) -> Dictionary:
 	for id: Variant in (order.get("items", {}) as Dictionary):
@@ -11060,10 +11079,14 @@ func _notify_tick() -> void:
 		# knows what to do; again only if it changes)
 		if not order.has("staff") and left > 60:
 			var short: String = order_short_reason(order)
-			if short.is_empty():
+			# (D727, the owner: "why does it keep sending this notification?": the reason's countdown changed each second
+			# and each change was told again; and a good being made comes by itself: nothing to tell. Told once a reason,
+			# its numbers aside)
+			var gist: String = _no_digits(short)
+			if short.is_empty() or _order_coming(order):
 				_short_told.erase(id)
-			elif String(_short_told.get(id, "")) != short and _no_keeper_for(order):
-				_short_told[id] = short
+			elif String(_short_told.get(id, "")) != gist and _no_keeper_for(order):
+				_short_told[id] = gist
 				var fix: Dictionary = _first_fix(order)  # (D703: what to get, its picture; a click goes there)
 				notify("order_short", tr("%s's order can't be delivered yet") % _who_name(String(order.get("who", ""))) + ":  " + short,
 					fix.go, "", "portrait:" + String(order.get("who", "")), String(fix.icon))

@@ -20,9 +20,8 @@ const CATEGORIES: Array = [  # [name, line icon, piece categories]
 	["Paths", "category_ground", [BuildPieceData.Category.GROUND]],
 	["Water edge", "pier", [BuildPieceData.Category.WATER_EDGE]],
 	["Bridges", "bridge", [BuildPieceData.Category.BRIDGE]],
-	["Stalls", "shop", [BuildPieceData.Category.STALL]],
-	["Stores", "storehouse", [BuildPieceData.Category.STORE]],
-	["Restaurants", "category_restaurant", [BuildPieceData.Category.RESTAURANT]],
+	# (D725, the owner: "stalls, restaurants and stores in the same section, Shops, with a filter on top")
+	["Shops", "shop", [BuildPieceData.Category.STALL, BuildPieceData.Category.STORE, BuildPieceData.Category.RESTAURANT]],
 	["Boats", "boat_stall", [BuildPieceData.Category.BOAT]],
 	["Homes", "home", [BuildPieceData.Category.HOME]],
 	["Services", "category_service", [BuildPieceData.Category.SERVICE]],
@@ -44,6 +43,7 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 const _WORDS_REASONS_3: Array = ["None left: buy more in the Shop"]  # i18n
 
 ## (the words of the tables above, for the translation tool)
+const _WORDS_CATEGORIES_2: Array = ["Shops"]  # i18n
 const _WORDS_CATEGORIES: Array = ["You have", "Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
 const _WORDS_REASONS: Array = ["This water isn't yours yet: buy it at the land office", "Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
@@ -386,7 +386,11 @@ func shop_sections() -> Array:
 			return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
 		var entries: Array = []
 		for d: BuildPieceData in list:
-			entries.append(_entry(d))
+			var e: Dictionary = _entry(d)
+			if cats.size() > 1:  # (D725: Shops: each card's kind, for the filter)
+				e["group"] = tr(String({BuildPieceData.Category.STALL: "Stalls", BuildPieceData.Category.STORE: "Stores",
+					BuildPieceData.Category.RESTAURANT: "Restaurants"}.get(d.category, "Shops")))
+			entries.append(e)
 		out.append([String(c[1]), tr(String(c[0])), entries])
 	return out
 

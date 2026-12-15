@@ -6111,6 +6111,9 @@ msgstr "상점"
 msgid "Shop-house"
 msgstr "가게 딸린 집"
 
+msgid "Shops"
+msgstr "상점"
+
 msgid "Shops need customers, and customers need homes."
 msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
 

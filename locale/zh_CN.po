@@ -6111,6 +6111,9 @@ msgstr "商店"
 msgid "Shop-house"
 msgstr "商住两用屋"
 
+msgid "Shops"
+msgstr "商店"
+
 msgid "Shops need customers, and customers need homes."
 msgstr "店铺需要客人，客人需要住处。"
 

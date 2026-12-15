@@ -6111,6 +6111,9 @@ msgstr "Boutique"
 msgid "Shop-house"
 msgstr "Maison-boutique"
 
+msgid "Shops"
+msgstr "Boutiques"
+
 msgid "Shops need customers, and customers need homes."
 msgstr "Les boutiques ont besoin de clients, et les clients de maisons."
 

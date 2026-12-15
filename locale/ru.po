@@ -6111,6 +6111,9 @@ msgstr "Лавка"
 msgid "Shop-house"
 msgstr "Дом-лавка"
 
+msgid "Shops"
+msgstr "Лавки"
+
 msgid "Shops need customers, and customers need homes."
 msgstr "Лавкам нужны покупатели, а покупателям — дома."
 

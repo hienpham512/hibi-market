@@ -66,11 +66,42 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 		var entries: Array = s[2]
 		w.tabs.append([String(s[0]), String(s[1]), func(win: CatalogWindow) -> void:
 			win.note(GameLanguage.t("What you buy is paid at once and waits in Owned."))
-			for e: Dictionary in entries:
-				_shop_card(play, win, e, on_bought)])
+			_section_cards(play, win, entries, on_bought)])
 	w.tab = clampi(first, 0, w.tabs.size() - 1)
 	play.open_window(w)
 	return w
+
+
+## D725 (the owner: "stalls, restaurants and stores in one section, Shops, with a filter on top"): a section whose
+## cards have a "group" shows chips on top (All and each group, kept while the window is open), then its cards.
+static func _section_cards(play: GamePlay, win: CatalogWindow, entries: Array, on_bought: Callable) -> void:
+	var groups: Array = []
+	for e: Dictionary in entries:
+		var g: String = String(e.get("group", ""))
+		if not g.is_empty() and not groups.has(g):
+			groups.append(g)
+	var meta := StringName("group_filter_%d" % win.tab)
+	var pick: String = String(win.get_meta(meta, ""))
+	if groups.size() > 1:
+		var chips := HFlowContainer.new()
+		chips.add_theme_constant_override(&"h_separation", 6)
+		chips.add_theme_constant_override(&"v_separation", 6)
+		for g: String in [""] + groups:
+			var b: Button = UiStyle.button(GameLanguage.t("All") if g.is_empty() else g, 10)
+			b.toggle_mode = true
+			b.button_pressed = g == pick
+			b.focus_mode = Control.FOCUS_NONE
+			var choice: String = g
+			b.pressed.connect(func() -> void:
+				win.set_meta(meta, choice)
+				win.show_tab(win.tab))
+			chips.add_child(b)
+		chips.set_meta(&"state", pick)
+		win.header(chips)
+	for e: Dictionary in entries:
+		if not pick.is_empty() and String(e.get("group", "")) != pick:
+			continue
+		_shop_card(play, win, e, on_bought)
 
 
 ## One shop card: locked (its level) or its price; a click asks how many and pays at once.
@@ -218,8 +249,7 @@ static func open_shop(play: GamePlay, title_text: String, sections: Array, first
 		var entries: Array = s[2]
 		w.tabs.append([String(s[0]), String(s[1]), func(win: CatalogWindow) -> void:
 			win.note(GameLanguage.t("What you buy waits in your storehouse: place it with Build (Place…)."))
-			for e: Dictionary in entries:
-				_shop_card(play, win, e, Callable())])
+			_section_cards(play, win, entries, Callable())])
 	w.tab = clampi(first, 0, maxi(0, sections.size() - 1))
 	play.open_window(w)
 	return w

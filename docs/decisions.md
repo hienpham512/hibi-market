@@ -8124,3 +8124,20 @@ his bag fish by fish, Collect, Hire when his days are up, training), What to cat
 The owner: "a hired staff should appear right away; moving a building with staff or water in build mode, they move right
 away too". A hire, a job change or a dismissal shows the staff at once (staff_refresh_now); a building set down in
 build mode re-places its sellers at its counter; the lantern's streak on the water follows its piece.
+
+## D725 — Shops: stalls, stores and restaurants in one section, with a filter (15 Dec 2026)
+The owner: "put stalls, restaurants and stores into the same section called Shops, with a filter on top; from now on I
+call them shops". The market's Build catalogue has one Shops section; chips on top (All, Stalls, Stores, Restaurants)
+filter it (BuildShop._section_cards: any section whose cards carry a group).
+
+## D726 — Eating and drinking customers sit, anywhere free, one to a spot (15 Dec 2026)
+The owner: "shops for eating and drinking have seats: after buying, the customer sits there and eats or drinks what
+they bought; all full, they go somewhere else with a seat; never two in one spot". A shop with seats, or whose shelf
+holds made goods (food, drink), sends its buyers to sit (eat_in). The seat: their shop's own first, else the nearest
+free seat of any shop or any bench in the market (was within 14 m). A seat standing in the same spot as a taken one
+(within 0.6 m) is never given.
+
+## D727 — An order's "can't be delivered" notice told once (15 Dec 2026)
+The owner: "why does it keep sending this notification?". The reason's countdown changed every second and each change
+was told again. A reason is told once (its numbers aside), and not at all when what the order lacks is being made or
+queued: it comes by itself.
