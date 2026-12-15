@@ -8552,3 +8552,10 @@ The owner: "the text is too low; achievements can also have a reward to claim". 
 the card again). An earned achievement's card reads "Claim: +150銭 +1心付" (bronze; silver 400 and 3; gold 1000 and 6, with
 5 planks and 5 nails) until clicked (`claim_achievement`, once; `achievements_claimed`); a page's tab shows a dot while
 a reward waits there.
+
+## D794 — Every market card's picture from its own model (15 Dec 2026)
+The owner: "the icon doesn't match the object (the Inari shrine); check all the others". Checked all 170 market pieces:
+the cards take a piece's own picture (catalog_<id>) first; shops without one fall back to their kind's picture, made
+from the same model (they match). Wrong: the Inari shrine (the small shrine's picture: its own was never captured) and
+the 48 keepsakes (one generic picture for all). Their own pictures are to be captured with the icon tool (the command in
+docs/progress/mountain-clearing.md); no code change is needed (the card prefers them once they exist).

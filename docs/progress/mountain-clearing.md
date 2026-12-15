@@ -31,3 +31,10 @@ back; Gathering helpers chip in slowly.
 - The permit's own picture (now the land deed's).
 - The progress ring is text dots on a Label3D; a drawn ring would look better.
 - Helpers clear without walking to the mountain.
+
+## To run when the game is closed (D794)
+Cards showing another model's picture (the owner: "the icon doesn't match the object; check all the others"): the Inari
+shrine (it showed the small shrine's picture) and the 48 keepsakes (all one generic picture). Their own pictures, from
+their own models:
+
+    SKIP_BUILD=1 tools/capture_icons.sh catalog_inari_shrine,catalog_keepsake_c01_hana,catalog_keepsake_c02_kenta,catalog_keepsake_c03_mio,catalog_keepsake_c04_fumi,catalog_keepsake_c05_genzo,catalog_keepsake_c06_yui,catalog_keepsake_c07_sota,catalog_keepsake_c08_tetsu,catalog_keepsake_c09_kaito,catalog_keepsake_c10_sakura,catalog_keepsake_c11_ren,catalog_keepsake_c12_daichi,catalog_keepsake_c13_akane,catalog_keepsake_c14_shun,catalog_keepsake_c15_chiyo,catalog_keepsake_c16_haru,catalog_keepsake_c17_kotaro,catalog_keepsake_c18_nao,catalog_keepsake_c19_midori,catalog_keepsake_c20_riku,catalog_keepsake_c21_emi,catalog_keepsake_c22_goro,catalog_keepsake_c23_asa,catalog_keepsake_c24_yoshi,catalog_keepsake_y01_kitsune_lady,catalog_keepsake_y02_kitsune_kit,catalog_keepsake_y03_tanuki,catalog_keepsake_y04_bakeneko,catalog_keepsake_y05_nekomata,catalog_keepsake_y06_tsuru,catalog_keepsake_y07_tengu,catalog_keepsake_y08_moon_rabbit,catalog_keepsake_y09_kamaitachi,catalog_keepsake_y10_mujina,catalog_keepsake_y11_kame,catalog_keepsake_y12_komainu,catalog_keepsake_y13_kappa,catalog_keepsake_y14_zashiki,catalog_keepsake_y15_yuki,catalog_keepsake_y16_chochin,catalog_keepsake_y17_karakasa,catalog_keepsake_y18_ittan,catalog_keepsake_y19_hitotsume,catalog_keepsake_y20_kodama,catalog_keepsake_y21_amabie,catalog_keepsake_y22_ao_oni,catalog_keepsake_y23_aka_oni,catalog_keepsake_y24_nurarihyon
