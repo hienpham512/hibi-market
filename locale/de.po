@@ -6360,6 +6360,9 @@ msgstr "Personal"
 msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
 msgstr "Das Personal arbeitet selbst und lernt dabei. Löhne werden am Ende jedes Tages gezahlt (im Bericht)."
 
+msgid "Staff now: %d by day · %d by night"
+msgstr "Personal: %d am Tag · %d in der Nacht"
+
 msgid "Staff wages"
 msgstr "Löhne"
 
@@ -8040,6 +8043,9 @@ msgstr "atmosphere"
 msgid "back in %s"
 msgstr "zurück in %s"
 
+msgid "being made at the %s: ready in %s"
+msgstr "wird hergestellt (%s): fertig in %s"
+
 msgid "build_farm"
 msgstr "build_farm"
 
@@ -8223,9 +8229,6 @@ msgstr "noch kein %s: bau einen (Tamas Laden · Tiergehege)"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "noch kein %s: bau eine (Tamas Laden · Werkstätten)"
 
-msgid "no %s yet: buy it at its place on the farm"
-msgstr "noch kein %s: kaufe es an seinem Platz auf dem Hof"
-
 msgid "no pack"
 msgstr "kein Paket"
 
@@ -8276,6 +8279,9 @@ msgstr "plots"
 
 msgid "pottery"
 msgstr "Töpferwaren"
+
+msgid "ready at the %s: collect it"
+msgstr "fertig (%s): abholen"
 
 msgid "requests"
 msgstr "requests"

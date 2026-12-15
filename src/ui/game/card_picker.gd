@@ -6,7 +6,7 @@ extends CanvasLayer
 ## a card chosen closes it and calls back. Used in place of every OptionButton in the game.
 
 const CARD: Vector2 = Vector2(132, 92)
-const CARD_DETAILED: Vector2 = Vector2(176, 150)  # (D607: room for what each one is)
+const CARD_DETAILED: Vector2 = Vector2(176, 168)  # (D607: room for what each one is; D720: and who works there)
 var _card_size: Vector2 = CARD
 const COLUMNS: int = 4
 
@@ -172,6 +172,14 @@ func _card(i: int) -> Button:
 		what.custom_minimum_size = Vector2(_card_size.x - 14, 0)
 		what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(what)
+	if item.size() > 3 and not String(item[3]).is_empty():  # (D720: a line of its own: who works there by day and night)
+		var extra: Label = UiStyle.label(String(item[3]), 8, Color(0.62, 0.86, 1.0))
+		extra.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		extra.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		extra.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		extra.custom_minimum_size = Vector2(_card_size.x - 14, 0)
+		extra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(extra)
 	b.pressed.connect(func() -> void:
 		queue_free()
 		if i != current and on_pick.is_valid():

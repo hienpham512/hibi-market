@@ -840,7 +840,22 @@ func _job_cards(jobs: Array[String], favourite: String = "") -> Array:
 			var t: TownBuildingData = game.lot_type(StringName(j.trim_prefix("store:")))
 			if t != null and not t.icon.is_empty():
 				icon = t.icon
-		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j)])
+		# (D720, the owner: "tell how many staff are there by day and by night, so the player knows before choosing")
+		var staffed: String = ""
+		if not j.is_empty():
+			var day: int = 0
+			var night: int = 0
+			for who: Variant in game.staff:
+				if String((game.staff[who] as Dictionary).get("job", "")) != j:
+					continue
+				var d: StaffData = game.staff_type(String(who))
+				var shift: String = d.shift if d != null else "all"
+				if shift != "night":
+					day += 1
+				if shift != "day":
+					night += 1
+			staffed = tr("Staff now: %d by day · %d by night") % [day, night]
+		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j), staffed])
 	return out
 
 
@@ -8858,14 +8873,31 @@ func open_helper_info(who: String) -> void:
 
 ## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
 ## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
-func _keeper_rush(who: String, need: Dictionary) -> bool:
+func _keeper_rush(who: String, need_in: Dictionary) -> bool:
+	# (D721, the owner: "the order keeper allowed to rush has to use it": what the orders wait on, and what those are
+	# made from (two steps down); a workshop's batch rushed when it, or one queued behind it there, is wanted)
+	var need: Dictionary = need_in.duplicate()
+	for _depth: int in 2:
+		for id: Variant in need.keys():
+			for rc0: RecipeData in game.recipes.values():
+				if String(rc0.output) == String(id):
+					for input: Variant in rc0.inputs:
+						need[String(input)] = true
+					break
 	var tries: Array = []  # [kind, key]
 	for key: Variant in game.fields:
 		if need.has(String((game.fields[key] as Dictionary).get("crop", ""))):
 			tries.append(["field", String(key)])
 	for ws: Variant in game.crafting:
+		var wanted: bool = false
 		var rc: RecipeData = game.recipes.get(StringName(String((game.crafting[ws] as Dictionary).get("recipe", "")))) as RecipeData
 		if rc != null and need.has(String(rc.output)):
+			wanted = true
+		for q: Variant in (game.queues.get(ws, []) as Array):
+			var rq: RecipeData = game.recipes.get(StringName(String((q as Dictionary).get("recipe", "") if q is Dictionary else q))) as RecipeData
+			if rq != null and need.has(String(rq.output)):
+				wanted = true
+		if wanted:
 			tries.append(["craft", String(ws)])
 	for pen: String in MarketRules.ANIMALS.keys():
 		if need.has(String(MarketRules.ANIMALS[pen].product)):
@@ -10514,6 +10546,24 @@ func order_short_reason(order: Dictionary) -> String:
 	return ""
 
 
+## D721: seconds until a good being made is done (0: done, waiting to be collected); -1 when none is being made or
+## queued (a queued one counts from when its turn would end).
+func _being_made(id: String) -> int:
+	for ws: Variant in game.crafting:
+		var job: Dictionary = game.crafting[ws]
+		var rc: RecipeData = game.recipes.get(StringName(String(job.get("recipe", "")))) as RecipeData
+		var end: int = int(job.get("start", 0)) + int(job.get("seconds", 0))
+		if rc != null and String(rc.output) == id:
+			return maxi(0, end - game.now())
+		for q: Variant in (game.queues.get(ws, []) as Array):
+			var rq: RecipeData = game.recipes.get(StringName(String((q as Dictionary).get("recipe", "") if q is Dictionary else q))) as RecipeData
+			if rq != null:
+				end += MarketRules.craft_seconds_for(game, rq, MarketRules.factory_step(game, String(ws)))
+				if String(rq.output) == id:
+					return maxi(1, end - game.now())
+	return -1
+
+
 ## D703: the first missing good of an order, and what to do about it.
 func _first_fix(order: Dictionary) -> Dictionary:
 	for id: Variant in (order.get("items", {}) as Dictionary):
@@ -10559,10 +10609,14 @@ func why_short(id: String, depth: int = 0) -> String:
 	if recipe.unlock_level > game.level:
 		return tr("its recipe opens at level %d") % recipe.unlock_level
 	var ws: String = String(recipe.workshop)
-	if not ws.is_empty() and not _farm_has(ws):
-		if _farm_fixed(ws):  # (D686: the farm's own building: bought at its place)
-			return tr("no %s yet: buy it at its place on the farm") % building_name(ws).to_lower()
+	# (D721, the owner: "wrong: the player has the tea roaster, the goods just come late": the farm's own workshops are
+	# always there; one only bought is missing; what is being made, or waits in its queue, is said so)
+	if not ws.is_empty() and MarketRules.FARM_BUILD.has(ws) and not _farm_has(ws):
 		return tr("no %s yet: build one (Tama's store · Factories)") % building_name(ws).to_lower()
+	var making: int = _being_made(id)
+	if making >= 0:
+		return tr("being made at the %s: ready in %s") % [building_name(ws).to_lower(), OrderRings.time_text(making)] if making > 0 \
+			else tr("ready at the %s: collect it") % building_name(ws).to_lower()
 	for input: Variant in recipe.inputs:
 		var short: int = int(recipe.inputs[input]) - game.count(StringName(String(input)))
 		if short > 0:
@@ -10610,9 +10664,7 @@ func short_fix(id: String, depth: int = 0) -> Dictionary:
 	if recipe == null or recipe.unlock_level > game.level:
 		return plain
 	var ws: String = String(recipe.workshop)
-	if not ws.is_empty() and not _farm_has(ws):
-		if _farm_fixed(ws):
-			return {"icon": String(FARM_ICONS.get(ws, "build")), "go": func() -> void: _go_farm_site(ws)}
+	if not ws.is_empty() and MarketRules.FARM_BUILD.has(ws) and not _farm_has(ws):
 		var ws_name: String = building_name(ws)
 		return {"icon": String(FARM_ICONS.get(ws, "build")), "go": func() -> void: _go_store(5, ws_name)}
 	for input: Variant in recipe.inputs:
@@ -10653,6 +10705,7 @@ func _go_farm_building(building: String) -> void:
 		if MarketRules.base_of(String(k)) == building:
 			open_farm_building(String(k))
 			return
+	open_farm_building(building)  # (D721: the farm's own workshop: always there, by its own id)
 
 
 ## D667: no order keeper at work now (they'd see to it themselves).

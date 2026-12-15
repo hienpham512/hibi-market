@@ -6360,6 +6360,9 @@ msgstr "Работники"
 msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
 msgstr "Работники трудятся сами и учатся в работе. Жалованье платится в конце каждого дня (в отчёте)."
 
+msgid "Staff now: %d by day · %d by night"
+msgstr "Работают: %d днём · %d ночью"
+
 msgid "Staff wages"
 msgstr "Жалованье"
 
@@ -8040,6 +8043,9 @@ msgstr "atmosphere"
 msgid "back in %s"
 msgstr "вернётся через %s"
 
+msgid "being made at the %s: ready in %s"
+msgstr "готовится (%s): будет через %s"
+
 msgid "build_farm"
 msgstr "build_farm"
 
@@ -8223,9 +8229,6 @@ msgstr "ещё нет: %s — постройте (лавка Тамы · Заг�
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "ещё нет: %s — постройте (лавка Тамы · Мастерские)"
 
-msgid "no %s yet: buy it at its place on the farm"
-msgstr "ещё нет: %s — купите на его месте на ферме"
-
 msgid "no pack"
 msgstr "без набора"
 
@@ -8276,6 +8279,9 @@ msgstr "plots"
 
 msgid "pottery"
 msgstr "керамика"
+
+msgid "ready at the %s: collect it"
+msgstr "готово (%s): заберите"
 
 msgid "requests"
 msgstr "requests"

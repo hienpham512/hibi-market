@@ -8091,3 +8091,14 @@ are over; then he says "My 30 days are up. Hire me again?" and a notice says so 
 ## D719 — Notices about a thing open the storehouse on it (15 Dec 2026)
 A rare seed left by a customer opens the storehouse's Seeds with it blinking; a found thing opens All with it blinking;
 a hearts-full gift opens Decorations with it blinking (CatalogWindow.highlight, scrolled into view).
+
+## D720 — The job picker tells who works each job, by day and by night (15 Dec 2026)
+Each job card in the picker has a line "Staff now: n by day · n by night" (a night helper counts at night, a day one by
+day, a tsukumogami both), so the player knows before choosing.
+
+## D721 — Order reasons right about the farm's own workshops; the order keeper rushes what is queued too (15 Dec 2026)
+The owner: "wrong: the player has the tea roaster, the goods just come late; the order keeper allowed to rush has to use
+it". The farm's own workshops (the tea roaster, the sweets kitchen…) are always there; only a bought one (FARM_BUILD) can
+be missing. A good being made, or waiting in a workshop's queue, is told as "being made at the …: ready in m:ss" (or
+"ready: collect it"). The order keeper's rush now covers what the orders need and what those are made from (two steps),
+and a workshop's batch whose queue holds one of them.

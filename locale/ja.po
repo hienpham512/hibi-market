@@ -6360,6 +6360,9 @@ msgstr "仲間"
 msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
 msgstr "仲間は自分で仕事をし、働くほど上達します。給料は一日の終わりに支払います（日報に記載）。"
 
+msgid "Staff now: %d by day · %d by night"
+msgstr "いまの人手：昼%d人・夜%d人"
+
 msgid "Staff wages"
 msgstr "給料"
 
@@ -8040,6 +8043,9 @@ msgstr "atmosphere"
 msgid "back in %s"
 msgstr "あと%sで帰港"
 
+msgid "being made at the %s: ready in %s"
+msgstr "%sで作っています：あと%s"
+
 msgid "build_farm"
 msgstr "build_farm"
 
@@ -8223,9 +8229,6 @@ msgstr "まだ%sがない：建てよう（珠の店・家畜小屋）"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "まだ%sがない：建てよう（珠の店・工房）"
 
-msgid "no %s yet: buy it at its place on the farm"
-msgstr "まだ%sがない：農場のその場所で買いましょう"
-
 msgid "no pack"
 msgstr "包みなし"
 
@@ -8276,6 +8279,9 @@ msgstr "plots"
 
 msgid "pottery"
 msgstr "焼き物"
+
+msgid "ready at the %s: collect it"
+msgstr "%sでできています：受け取って"
 
 msgid "requests"
 msgstr "requests"

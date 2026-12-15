@@ -6360,6 +6360,9 @@ msgstr "员工"
 msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
 msgstr "员工会自己工作，越做越熟练。工资在每天结束时支付（记在日报上）。"
 
+msgid "Staff now: %d by day · %d by night"
+msgstr "现有人手：白天 %d · 夜晚 %d"
+
 msgid "Staff wages"
 msgstr "员工工资"
 
@@ -8040,6 +8043,9 @@ msgstr "atmosphere"
 msgid "back in %s"
 msgstr "%s后返航"
 
+msgid "being made at the %s: ready in %s"
+msgstr "正在%s制作：还需 %s"
+
 msgid "build_farm"
 msgstr "build_farm"
 
@@ -8223,9 +8229,6 @@ msgstr "还没有%s：建一个（珠的商店·畜栏）"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "还没有%s：建一个（珠的商店·工坊）"
 
-msgid "no %s yet: buy it at its place on the farm"
-msgstr "还没有%s：在农场的那个位置购买"
-
 msgid "no pack"
 msgstr "无奖励包"
 
@@ -8276,6 +8279,9 @@ msgstr "plots"
 
 msgid "pottery"
 msgstr "陶器"
+
+msgid "ready at the %s: collect it"
+msgstr "已在%s做好：去收取"
 
 msgid "requests"
 msgstr "requests"

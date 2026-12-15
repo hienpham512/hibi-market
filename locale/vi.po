@@ -6360,6 +6360,9 @@ msgstr "Nhân viên"
 msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
 msgstr "Nhân viên tự làm việc và giỏi dần lên. Lương trả khi mỗi ngày kết thúc (ghi trong bản ghi)."
 
+msgid "Staff now: %d by day · %d by night"
+msgstr "Nhân viên: %d ban ngày · %d ban đêm"
+
 msgid "Staff wages"
 msgstr "Tiền lương"
 
@@ -8040,6 +8043,9 @@ msgstr "atmosphere"
 msgid "back in %s"
 msgstr "quay lại sau %s"
 
+msgid "being made at the %s: ready in %s"
+msgstr "đang làm ở %s: xong sau %s"
+
 msgid "build_farm"
 msgstr "build_farm"
 
@@ -8223,9 +8229,6 @@ msgstr "chưa có %s: hãy xây (cửa hàng Tama · Chuồng thú)"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "chưa có %s: hãy xây (cửa hàng Tama · Xưởng)"
 
-msgid "no %s yet: buy it at its place on the farm"
-msgstr "chưa có %s: mua tại chỗ của nó trên nông trại"
-
 msgid "no pack"
 msgstr "không có gói"
 
@@ -8276,6 +8279,9 @@ msgstr "plots"
 
 msgid "pottery"
 msgstr "đồ gốm"
+
+msgid "ready at the %s: collect it"
+msgstr "đã xong ở %s: hãy thu"
 
 msgid "requests"
 msgstr "requests"
