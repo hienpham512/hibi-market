@@ -8839,3 +8839,9 @@ hall's court). Checked in a picture (tools/smoke/d790_ground.gd); the farm's fis
 tools/smoke/ui_sweep.gd (D776) opened 26 windows and every tab on a copy of the owner's save: the taken orders' window
 ran 41 px past the screen (D816's Fill under each good: goods three a row now, was four), and a shop's Sales tab drew
 its best seller at 26 px (the 32 px minimum now). Run again: no window or tab spills.
+
+## D829 — A window waits to swap its cards while the mouse rests on one (16 Dec 2026)
+Following D824: tested on a copy of the save, a window whose make-up changes (a good coming into or running out of
+the storehouse, often in a busy market) replaced every card, the one under the mouse too, before its tooltip's delay
+was over. CatalogWindow: while the mouse rests on something of the window with a tooltip, that swap waits (at most
+4 s); words that only changed are still updated in place.

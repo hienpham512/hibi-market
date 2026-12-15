@@ -279,6 +279,33 @@ func _update_dots() -> void:
 ## then: nothing changed, the new ones are dropped; only what they say changed (a timer, a count), the ones on screen
 ## take the new words in place; only when the window's make-up really changed are the shown ones swapped for the new.
 ## So a hover, a click under way, a field being typed in, an open list and the scroll are never disturbed by it.
+## D829 (the owner: "hovering in a window, the tooltip doesn't show"): a window whose make-up changes (a good in or out
+## of the storehouse) swapped all its cards, the one under the mouse too, before its tooltip's delay was over: while
+## the mouse rests on something of the window that has a tooltip, the swap waits (at most HOVER_HOLD seconds).
+const HOVER_HOLD: float = 4.0
+var _held_since: float = -1.0
+
+
+func _hover_hold() -> bool:
+	var hovered: Control = get_viewport().gui_get_hovered_control()
+	var over: bool = false
+	var n: Node = hovered
+	while n != null and n != self:
+		if n is Control and not (n as Control).tooltip_text.is_empty():
+			over = true
+		n = n.get_parent()
+	if not over or n != self:
+		_held_since = -1.0
+		return false
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if _held_since < 0.0:
+		_held_since = now
+	if now - _held_since > HOVER_HOLD:
+		return false
+	_refresh = 0.3  # (looked at again soon)
+	return true
+
+
 func _rebuild() -> void:
 	_refresh = REFRESH
 	_update_dots()
@@ -326,7 +353,10 @@ func _rebuild() -> void:
 			_patch(old_cards[k], new_cards[k])
 		for k: int in new_rows.size():
 			_patch(old_rows[k], new_rows[k])
+	elif _hover_hold():  # (D829: the mouse rests on something with a tooltip: the swap waits, a few seconds at most)
+		pass
 	else:  # (the window's make-up changed: the new ones go on screen, the place in the list kept)
+		_held_since = -1.0
 		var at: int = _scroll.scroll_vertical
 		for n: Node in old_cards + old_rows:
 			n.queue_free()
