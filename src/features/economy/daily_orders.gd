@@ -130,6 +130,25 @@ func _in_season(id: String, need: int = 0) -> bool:
 	return need > 0 and game.count(it.id) >= need
 
 
+## D758 (the owner: "why does the number keep going up? It should depend on the level, the shops, the staff and the
+## citizens the player has"; 2029 asked, 364 sold the day before): about a day's sales for what the town has: each
+## selling shop (8 + level), each seller there 6 more, each citizen 2 (a family: only its shops and their sellers).
+static func sell_target(state: GameState, family: String = "") -> int:
+	var lv: int = maxi(state.level, 1)
+	var shops: int = 0
+	var sellers: int = 0
+	for slot: Variant in state.lots:
+		var t: TownBuildingData = state.lot_type(StringName(String(slot)))
+		if t == null or t.kind != TownBuildingData.Kind.SHOP:
+			continue
+		if not family.is_empty() and String(t.sells) != family:
+			continue
+		shops += 1
+		sellers += state.sellers_at(String(slot), true).size()
+	var people: int = mini(state.housing(), GameState.MAX_CITIZENS) if family.is_empty() else 0
+	return maxi(20 if family.is_empty() else 10, shops * (8 + lv) + sellers * 6 + people * 2)
+
+
 func _candidates(rng: RandomNumberGenerator) -> Array:
 	var lv: int = maxi(game.level, 1)
 	var out: Array = []
@@ -156,12 +175,8 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		if String(k).begins_with("sold_in_") and int(life[k]) > 20 and String(k) != "sold_in_imported":  # (D752)
 			# (D681: sized to how many places of that kind the town has: a street of vegetable stalls sells far more)
 			var fam: String = String(k).trim_prefix("sold_in_")
-			var places: int = 0
-			for slot: Variant in game.lots:
-				if game.family_of(String(slot)) == fam:
-					places += 1
-			add.call("sell_family", String(k), fam, (20 + lv * 4) * maxi(1, places) + rng.randi_range(0, 15))
-	add.call("sell_any", "sell", "", (40 + lv * 6) * maxi(1, game.lots.size() / 2) + rng.randi_range(0, 30), 1)  # (D681: by the town's size)
+			add.call("sell_family", String(k), fam, sell_target(game, fam) + rng.randi_range(0, 10))
+	add.call("sell_any", "sell", "", sell_target(game) + rng.randi_range(0, 20), 1)  # (D758: what the town can sell in a day)
 	add.call("earn", "sales_coins", "", (1200 + lv * 260) / 100 * 100)
 	# making, growing
 	var made: Array = []
@@ -321,6 +336,14 @@ func _daily_fix(_r: BackendRequest) -> BackendResult:
 			buildable[String(d.town)] = true
 	var tasks: Array = game.day_orders.get("tasks", [])
 	var fixed: int = 0
+	for t: Variant in tasks:  # (D758: a day's sales target asked of an old day, brought down to what the town can sell)
+		var sd: Dictionary = t
+		var fam_now: String = String(sd.get("item", "")) if String(sd.get("kind", "")) == "sell_family" else ""
+		if String(sd.get("kind", "")) in ["sell_any", "sell_family"]:
+			var fair: int = sell_target(game, fam_now) + 20
+			if int(sd.get("target", 0)) > fair:
+				sd["target"] = fair
+				fixed += 1
 	for t: Variant in tasks:  # (D752: a Sell challenge for an imported good: another good the player has sold, in season)
 		var st: Dictionary = t
 		var sit: ItemData = game.items.get(StringName(String(st.get("item", "")))) as ItemData

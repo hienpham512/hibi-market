@@ -4128,8 +4128,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
 		row.add_child(_good_link(Icons.amount(String(item.id), tr(item.display_name), 30.0), String(item.id)))
-		var fb: FarmBuildingData = MarketRules.farm_building(ws)
-		var ws_name: String = tr(fb.display_name) if fb != null else tr(ws.capitalize())
+		var ws_name: String = building_name(ws)
 		var busy: bool = PriorityRules.busy(game, ws)
 		var info: Label = _plain(tr("%s  ·  stored %d") % [ws_name, game.count(item.id)] + ("  ·  " + tr("priority order under way") if busy else ""),
 			10, Color("ffd27a") if busy else Color(UiPanel.TEXT, 0.7))
@@ -10426,8 +10425,8 @@ func _show_day_orders() -> void:
 			await Backend.submit(BackendRequest.new(&"daily_new", {}))
 			_day_asking = false
 		d = game.day_orders
-	if int(d.get("fixed_day2", -1)) != int(d.get("day", -2)):  # (D749, D752: an old day's impossible challenge, once a day)
-		d["fixed_day2"] = int(d.get("day", -2))
+	if int(d.get("fixed_day3", -1)) != int(d.get("day", -2)):  # (D749, D752: an old day's impossible challenge, once a day)
+		d["fixed_day3"] = int(d.get("day", -2))
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])
@@ -15253,7 +15252,8 @@ func _item_story(item: ItemData) -> Array:
 				out.append(["build", tr("Made at the %s") % building_name(ws),
 					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else "")])
 				if ws != "craft_table" and MarketRules.FARM_BUILD.has(ws):
-					out.append(["star", tr("The workshop: Tama's farm store (Factories), placed with Build"), ""])
+					# (D759, the owner: "it should tell the name of the workshop")
+					out.append(["star", tr("The %s: bought at Tama's farm store (Factories), placed with Build") % building_name(ws), ""])
 			if not parts.is_empty():
 				out.append(["storehouse", tr("From"), ", ".join(parts)])
 			if r.unlock_level > game.level:
@@ -15266,7 +15266,7 @@ func _item_story(item: ItemData) -> Array:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
 			out.append(["egg", tr("Given by the animals of the %s") % building_name(String(pen)), ""])
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
-			out.append(["shop", tr("The pen: Tama's farm store (Animal pens), placed with Build"), ""])
+			out.append(["shop", tr("The %s: bought at Tama's farm store (Animal pens), placed with Build") % building_name(String(pen)), ""])
 	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
@@ -15312,9 +15312,13 @@ func sold_at_names(item: ItemData) -> String:
 	if item == null or String(item.store).is_empty():
 		return ""
 	var sellers: Array[String] = []
+	var buildable: Dictionary = {}  # (D759: only the kinds a market-shop piece builds)
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.town != &"" and not d.fixed:
+			buildable[String(d.town)] = true
 	for t: Variant in game.town_types.values():
 		var tt: TownBuildingData = t
-		if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 3:
+		if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 3 and buildable.has(String(tt.id)):
 			sellers.append(tr(tt.display_name))
 	return ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), GamePlay.plain_words(String(item.store)))))
 

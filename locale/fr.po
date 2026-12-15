@@ -6915,6 +6915,12 @@ msgstr "Cette compétence est à son rang maximal."
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Ce magasin a tous les vendeurs possibles : améliorez-le pour en avoir plus."
 
+msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
+msgstr "%s : s'achète à la boutique de Tama (Enclos), se place avec Construire"
+
+msgid "The %s: bought at Tama's farm store (Factories), placed with Build"
+msgstr "%s : s'achète à la boutique de Tama (Ateliers), se place avec Construire"
+
 msgid "The Fish Book shows what you haven't caught."
 msgstr "Le livre des poissons montre ce que vous n'avez pas pêché."
 
@@ -7080,9 +7086,6 @@ msgstr "Le vieux temple"
 msgid "The orders of the day"
 msgstr "Les commandes du jour"
 
-msgid "The pen: Tama's farm store (Animal pens), placed with Build"
-msgstr "L'enclos : magasin de Tama (Enclos), posé avec Construire"
-
 msgid "The pharmacy"
 msgstr "La pharmacie"
 
@@ -7181,9 +7184,6 @@ msgstr "Toute la journée, de minuit à minuit : l'argent entré et sorti"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Toute la maison est ouverte : faites glisser, ou appuyez sur Q et E, pour en faire le tour.\nTouchez un anneau lumineux dans n'importe quelle pièce pour y placer un meuble. Les pièces meublées comptent pour les succès."
-
-msgid "The workshop: Tama's farm store (Factories), placed with Build"
-msgstr "L'atelier : magasin de Tama (Ateliers), posé avec Construire"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Son ema souvenir : offert quand ses cœurs sont pleins"

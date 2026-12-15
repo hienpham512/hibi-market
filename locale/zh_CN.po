@@ -6915,6 +6915,12 @@ msgstr "这个技能已到最高等级。"
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "那家店的店员已满：升级后可以增加。"
 
+msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
+msgstr "%s：在阿玉的农场商店（动物棚舍）购买，用建造放置"
+
+msgid "The %s: bought at Tama's farm store (Factories), placed with Build"
+msgstr "%s：在阿玉的农场商店（工厂）购买，用建造放置"
+
 msgid "The Fish Book shows what you haven't caught."
 msgstr "鱼类图鉴会显示你还没钓到的。"
 
@@ -7080,9 +7086,6 @@ msgstr "旧寺庙"
 msgid "The orders of the day"
 msgstr "今日订单"
 
-msgid "The pen: Tama's farm store (Animal pens), placed with Build"
-msgstr "畜棚：玉的农具店（动物棚），用“建造”放置"
-
 msgid "The pharmacy"
 msgstr "药铺"
 
@@ -7181,9 +7184,6 @@ msgstr "一整天，从午夜到午夜：收入与支出"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周。\n点击任意房间里发光的圆圈即可摆放家具。布置好的房间计入成就。"
-
-msgid "The workshop: Tama's farm store (Factories), placed with Build"
-msgstr "作坊：玉的农具店（工坊），用“建造”放置"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "纪念绘马：心满时作为礼物送出"

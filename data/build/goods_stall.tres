@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"goods_stall"
+display_name = "Goods stall"
+category = 3
+size = Vector2i(2, 2)
+models = PackedStringArray("res://assets/models/world/stall_pottery_lv1.glb", "res://assets/models/world/stall_pottery_lv2.glb", "res://assets/models/world/stall_pottery_lv3.glb")
+cost = 90
+unlock_level = 2
+cells = PackedStringArray("land")
+needs_path = true
+town = &"goods_store"
+icon = "town_goods_store"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4, "counter": 2}
+base = Vector2(2.3, 1.4)

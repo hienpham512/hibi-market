@@ -6915,6 +6915,12 @@ msgstr "Kỹ năng này đã ở bậc cao nhất."
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
 
+msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
+msgstr "%s: mua ở cửa hàng nông trại của Tama (Chuồng), đặt bằng Xây"
+
+msgid "The %s: bought at Tama's farm store (Factories), placed with Build"
+msgstr "%s: mua ở cửa hàng nông trại của Tama (Xưởng), đặt bằng Xây"
+
 msgid "The Fish Book shows what you haven't caught."
 msgstr "Sổ cá cho thấy loài bạn chưa câu được."
 
@@ -7080,9 +7086,6 @@ msgstr "Ngôi chùa cũ"
 msgid "The orders of the day"
 msgstr "Đơn hàng trong ngày"
 
-msgid "The pen: Tama's farm store (Animal pens), placed with Build"
-msgstr "Chuồng: cửa hàng của Tama (Chuồng), đặt bằng Xây"
-
 msgid "The pharmacy"
 msgstr "Hiệu thuốc"
 
@@ -7181,9 +7184,6 @@ msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền 
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
-
-msgid "The workshop: Tama's farm store (Factories), placed with Build"
-msgstr "Xưởng: cửa hàng của Tama (Xưởng), đặt bằng Xây"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Ema kỷ niệm: quà tặng khi tim đầy"

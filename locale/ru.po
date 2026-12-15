@@ -6915,6 +6915,12 @@ msgstr "Этот навык на высшем ранге."
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
 
+msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
+msgstr "%s: покупается в лавке Тамы (Загоны), ставится через «Строить»"
+
+msgid "The %s: bought at Tama's farm store (Factories), placed with Build"
+msgstr "%s: покупается в лавке Тамы (Мастерские), ставится через «Строить»"
+
 msgid "The Fish Book shows what you haven't caught."
 msgstr "Книга рыб показывает, кого вы ещё не поймали."
 
@@ -7080,9 +7086,6 @@ msgstr "Старый храм"
 msgid "The orders of the day"
 msgstr "Заказы дня"
 
-msgid "The pen: Tama's farm store (Animal pens), placed with Build"
-msgstr "Загон: лавка Тамы («Загоны»), ставится через «Строить»"
-
 msgid "The pharmacy"
 msgstr "Аптека"
 
@@ -7181,9 +7184,6 @@ msgstr "Весь день, от полуночи до полуночи: дохо
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Весь дом открыт: перетаскивайте или нажимайте Q и E, чтобы осмотреть его со всех сторон.\nНажмите на светящееся кольцо в любой комнате, чтобы поставить туда мебель. Обставленные комнаты засчитываются в достижения."
-
-msgid "The workshop: Tama's farm store (Factories), placed with Build"
-msgstr "Мастерская: лавка Тамы («Мастерские»), ставится через «Строить»"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Памятная эма: подарок, когда сердечки полны"

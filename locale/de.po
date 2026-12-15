@@ -6915,6 +6915,12 @@ msgstr "Diese Fähigkeit ist auf dem höchsten Rang."
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Dieser Laden hat alle Verkäufer, die er fassen kann: verbessern für mehr."
 
+msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
+msgstr "%s: im Hofladen von Tama (Tiergehege) kaufen, mit Bauen aufstellen"
+
+msgid "The %s: bought at Tama's farm store (Factories), placed with Build"
+msgstr "%s: im Hofladen von Tama (Werkstätten) kaufen, mit Bauen aufstellen"
+
 msgid "The Fish Book shows what you haven't caught."
 msgstr "Das Fischbuch zeigt, was du noch nicht gefangen hast."
 
@@ -7080,9 +7086,6 @@ msgstr "Der alte Tempel"
 msgid "The orders of the day"
 msgstr "Die Aufträge des Tages"
 
-msgid "The pen: Tama's farm store (Animal pens), placed with Build"
-msgstr "Das Gehege: Tamas Hofladen (Tiergehege), mit Bauen aufgestellt"
-
 msgid "The pharmacy"
 msgstr "Die Apotheke"
 
@@ -7181,9 +7184,6 @@ msgstr "Der ganze Tag, Mitternacht bis Mitternacht: Geld rein und raus"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Das ganze Haus ist offen: Ziehe oder drücke Q und E, um dich rundum umzusehen.\nTippe in einem Raum auf einen leuchtenden Ring, um dort ein Möbel aufzustellen. Eingerichtete Räume zählen für Erfolge."
-
-msgid "The workshop: Tama's farm store (Factories), placed with Build"
-msgstr "Die Werkstatt: Tamas Hofladen (Werkstätten), mit Bauen aufgestellt"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Andenken-Ema: ein Geschenk, wenn die Herzen voll sind"

@@ -6915,6 +6915,12 @@ msgstr "このスキルは最高ランクです。"
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
 
+msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
+msgstr "%s：タマの農場の店（動物小屋）で買い、建てるで置きます"
+
+msgid "The %s: bought at Tama's farm store (Factories), placed with Build"
+msgstr "%s：タマの農場の店（工場）で買い、建てるで置きます"
+
 msgid "The Fish Book shows what you haven't caught."
 msgstr "魚図鑑でまだ釣っていないものが分かります。"
 
@@ -7080,9 +7086,6 @@ msgstr "古いお寺"
 msgid "The orders of the day"
 msgstr "本日のお題"
 
-msgid "The pen: Tama's farm store (Animal pens), placed with Build"
-msgstr "小屋：タマの農具店（動物小屋）で買い「建てる」で置く"
-
 msgid "The pharmacy"
 msgstr "薬屋"
 
@@ -7181,9 +7184,6 @@ msgstr "真夜中から真夜中までの一日：お金の出入り"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
-
-msgid "The workshop: Tama's farm store (Factories), placed with Build"
-msgstr "作業場：タマの農具店（工房）で買い「建てる」で置く"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "思い出の絵馬：ハートが満タンになると贈られます"
