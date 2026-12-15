@@ -46,7 +46,8 @@ func test_keeper_rushes_only_when_allowed_and_within_the_limit() -> void:
 	var key: String = _tree()
 	var ask := func() -> BackendResult:
 		return backend.submit(BackendRequest.new(&"rush", {"kind": "tree", "key": key, "pay": "coins", "by": "h_keeper"}))
-	assert_eq((ask.call() as BackendResult).error, &"not_allowed", "not allowed at first")
+	backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": false, "cap": 1}))  # (D817: on by default)
+	assert_eq((ask.call() as BackendResult).error, &"not_allowed", "not allowed when turned off")
 	assert_true(backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": true, "cap": 1})).accepted, "allowed")
 	assert_eq((ask.call() as BackendResult).error, &"rush_cap", "over his day's limit")
 	backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": true, "cap": 100000}))

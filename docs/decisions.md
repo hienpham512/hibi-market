@@ -8822,3 +8822,9 @@ open that window again; check every pop-up: weather, level, day end…". GamePla
 before a card, the open window too; now the window is kept: the card steps it aside (ModalGate) and it shows again,
 as it was, when the card closes. It covers every card shown this way: level-up, day's end, welcome, milestone, the
 need-a-tool card, packs, the story scenes, fish catches. The weather tips already wait until no window is open.
+
+## D826 — The night's checks: tests, the missing card pictures (16 Dec 2026)
+The owner closed the game ("check and fix everything"). Tests: 468 pass after two were brought up to tonight's rules
+(test_keeper_queue: the taken orders first, D821; test_keeper_rush: rushing on by default, D817). D794's pictures are
+taken: the Inari shrine's own (the red shrine with its torii) and the 48 keepsakes' (each its character's plaque),
+with their import files.
