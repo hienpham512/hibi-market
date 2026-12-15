@@ -10394,15 +10394,17 @@ func _fill_taker_settings(w: CatalogWindow, who: String) -> void:
 		b.pressed.connect(func() -> void: save.call(clampi(int(s.max) + k, 1, 60), s.prefer, s.exclude))
 		head.add_child(b)
 	w.row(head)
-	w.note(tr("Tap a good: any → first → never."))
+	var tap_note: Label = _plain(tr("Tap a good: any → first → never."), 13, Color("ffd27a"))  # (D821: bigger, clearer)
+	w.row(tap_note)
 	for item: ItemData in _sorted_items(-1):
 		if not OrderRules.orderable(game, item):
 			continue
 		var id := String(item.id)
 		var first: bool = (s.prefer as Array).has(id)
 		var never: bool = (s.exclude as Array).has(id)
-		var state: String = tr("First") if first else (tr("Never") if never else tr("Any"))
-		w.card(id, tr(item.display_name), state, true, func() -> void:
+		var state: String = ("★ " + tr("First")) if first else (("✕ " + tr("Never")) if never else tr("Any"))
+		var tint: Color = Color("8fd694") if first else (Color("ff7a6a") if never else Color(UiPanel.TEXT, 0.6))
+		var tc: Button = w.card(id, tr(item.display_name), state, true, func() -> void:
 			var prefer: Array = (s.prefer as Array).duplicate()
 			var exclude: Array = (s.exclude as Array).duplicate()
 			if first:
@@ -10413,7 +10415,22 @@ func _fill_taker_settings(w: CatalogWindow, who: String) -> void:
 			else:
 				prefer.append(id)
 			save.call(int(s.max), prefer, exclude),
-			Color("8fd694") if first else (UiStyle.ERROR if never else Color("ffd27a")))
+			tint)
+		# (D821, the owner: "a different colour highlight for each, the text bigger so it is clearer"): First green,
+		# Never red, each its card tinted and framed in its colour; Any plain; the choice in large type
+		if first or never:
+			for st: String in ["normal", "hover", "pressed", "disabled"]:
+				var box := (tc.get_theme_stylebox(StringName(st)) as StyleBoxFlat).duplicate() as StyleBoxFlat if tc.get_theme_stylebox(StringName(st)) is StyleBoxFlat else null
+				if box != null:
+					box.bg_color = Color(tint.darkened(0.55), 0.55 if st != "hover" else 0.75)
+					box.border_color = tint
+					box.set_border_width_all(3)
+					tc.add_theme_stylebox_override(StringName(st), box)
+		var labels: Array = tc.find_children("*", "Label", true, false)
+		if not labels.is_empty():
+			var sub_l := labels.back() as Label
+			sub_l.add_theme_font_size_override(&"font_size", UiStyle.text_size(15))
+			sub_l.add_theme_color_override(&"font_color", tint if (first or never) else Color(UiPanel.TEXT, 0.7))
 
 
 ## D433 (the owner 13 Dec: "the order takers walk to the customer to take the order, not stand in one place, and go to

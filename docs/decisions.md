@@ -8782,3 +8782,10 @@ The owner approved docs/island.md ("yes, as written"; sea glass for the island; 
   sea 14 (was 12); the smokehouse 14 (was 9); the Imported goods store 15 (was 10); the bathhouse 17 (was 8). The
   mountain's areas stay 6–20. The island (level 15) and chapters 13–18 come next (docs/island.md §6, steps 2–6).
 Test: test_level_track.
+
+## D821 — The order keeper: taken orders first; the order taker's choices in colour (15 Dec 2026)
+The owner: "order keepers always put the taken orders first" and (the order taker's goods) "a different colour
+highlight, the text bigger, clearer". MarketRules.keeper_needs: while a customer's taken order still lacks a good, the
+keeper works only on the taken orders' needs; the neighbours' wishes and the board's come once those are covered (its
+fills and deliveries already went taken first). The order taker's cards: First (★) green, Never (✕) red, each card
+tinted and framed in its colour, Any plain; the choice in 15-point type; the "Tap a good" line larger, in gold.

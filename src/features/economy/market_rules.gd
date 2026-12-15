@@ -2918,14 +2918,23 @@ static func keeper_needs(state: GameState) -> Dictionary:
 	var on_way: Dictionary = coming(state)
 	var used: Dictionary = {}
 	var want: Dictionary = {}
-	for e: Variant in keeper_queue(state):
-		for id: Variant in (e.items as Dictionary):
-			var k := String(id)
-			var n: int = int(e.items[id])
-			var free: int = maxi(0, state.count(StringName(k)) + int(on_way.get(k, 0)) - int(used.get(k, 0)))
-			used[k] = int(used.get(k, 0)) + n
-			if n > free:
-				want[k] = int(want.get(k, 0)) + n - free
+	# D821 (the owner: "the order keeper always puts the taken orders first"): while a customer's taken order still
+	# lacks something, only the taken orders' needs are worked on; the neighbours' and the board's come after
+	var taken_short: bool = false
+	for pass_n: int in 2:
+		for e: Variant in keeper_queue(state):
+			if (String(e.kind) == "taken") != (pass_n == 0):
+				continue
+			for id: Variant in (e.items as Dictionary):
+				var k := String(id)
+				var n: int = int(e.items[id])
+				var free: int = maxi(0, state.count(StringName(k)) + int(on_way.get(k, 0)) - int(used.get(k, 0)))
+				used[k] = int(used.get(k, 0)) + n
+				if n > free:
+					want[k] = int(want.get(k, 0)) + n - free
+					taken_short = taken_short or pass_n == 0
+		if taken_short:
+			break
 	return want
 
 
