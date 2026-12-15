@@ -1,5 +1,13 @@
 # HANDOFF — start here
 
+## Latest — 15 Dec, afternoon (D703-D716, branch `feature/build-polish`, not merged or pushed)
+**All 452 tests pass** (new: tests/unit/test_modal_stack.gd). Order notices go to their fix (store card blinking);
+Tetsu hired for 30 game days; staff fill empty list places; Hide on the front view; the port buyable; one pop-up at a
+time (ModalGate stack) and the picker above what opened it; Settings fits; the fish shadow's blurred tail; land deeds
+at the town hall (drops rarer); signs under their roof figure; staff tags bigger and outlined; both hands hold, eat,
+and rest. Captures: docs/screenshots/d703_*.png. Not seen in a picture yet: customers holding with the left hand and
+eating, the arms' rest pose, the staff tags' new look.
+
 ## Latest — 15 Dec, midday (D696-D702, branch `feature/build-polish`, not merged or pushed)
 **All 449 tests pass.** Captured on a copy of the owner's save: docs/screenshots/d696_*.png, sign_*.png (local only).
 - Challenges card: no fold button, scrolls inside, reward pictures to claim at the right, the pack row on top (D696);

@@ -13,7 +13,7 @@ extends RefCounted
 ## what was done -> the chance it drops something
 const DROP_CHANCE: Dictionary = {"harvest": 0.08, "collect": 0.12, "serve": 0.04, "gather": 0.1}
 ## material -> weight
-const DROPS: Dictionary = {"plank": 30, "nail": 26, "rope": 20, "land_deed": 6}  # (polish-01: no axe, saw, pickaxe: nothing left to clear)
+const DROPS: Dictionary = {"plank": 30, "nail": 26, "rope": 20, "land_deed": 2}  # (D712: deeds rarer: the town hall issues them)  # (polish-01: no axe, saw, pickaxe: nothing left to clear)
 ## a building's upgrade from level n (index n - 1) -> materials, on top of GameState.upgrade_cost's coins
 ## D447 (the owner 13 Dec: "every upgrade needs materials, so the player has to go far, not let the game play itself"):
 ## the farm's drops (planks, nails, rope) and what is gathered out in the forest and on the mountain (wood, bamboo,

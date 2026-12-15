@@ -1147,6 +1147,20 @@ func _helpers_restock() -> void:
 						"in": String(best.id), "by": sellers[0]}))
 					if sw.accepted:
 						_sellers_act(key, &"buy")
+			# (D705: the list's empty places filled too, one a turn, the dearest good the storehouse has for it)
+			var listed: Dictionary = (game.setups.get(key, {}) as Dictionary).get("qty", {})
+			var free: int = MarketRules.room(game, key, slot.level).x - ((game.setups.get(key, {}) as Dictionary).get("order", []) as Array).size()
+			if free > 0:
+				var pick: ItemData = null
+				for item: ItemData in game.items.values():
+					if String(item.store) == game.family_of(key) and not listed.has(String(item.id)) \
+							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and (pick == null or item.price > pick.price):
+						pick = item
+				if pick != null:
+					var fill: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": "",
+						"in": String(pick.id), "by": sellers[0]}))
+					if fill.accepted:
+						_sellers_act(key, &"buy")
 		# (D453: the D411 extras are gone: a seller never adds goods the player didn't put on the list; a good taken off
 		# the list was put straight back through the free place it left)
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
@@ -1668,6 +1682,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_bansho(p as MarketBase, p.piece_nodes[int(hit.index)] as Node3D)
 		elif svc == "temple":  # (D517: wishes)
 			open_temple()
+		elif svc == "town_hall":  # (D712: land deeds)
+			open_town_hall()
 		else:
 			open_pharmacy()
 		return
@@ -6339,11 +6355,12 @@ const SEED_PACK: int = 5
 var _store_tab: int = 0
 
 
-func open_farm_store(tab: int = -1) -> void:
+func open_farm_store(tab: int = -1, highlight: String = "") -> void:
 	guide("farm_store")
 	if tab >= 0:
 		_store_tab = tab
 	var w := CatalogWindow.new()
+	w.highlight = highlight  # (D703: the card to buy, blinking)
 	w.title = tr("Tama's farm store")
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
@@ -7022,6 +7039,86 @@ func _dash(p: PlaceBase, node: Node3D) -> void:
 
 const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "Crops", ItemData.Kind.CROP],
 	["persimmon", "Fruit", ItemData.Kind.FRUIT], ["ayu", "Fish", ItemData.Kind.FISH], ["wood", "Materials", ItemData.Kind.MATERIAL]]
+
+
+## D712 (the owner: "the town hall is where the player requests land deeds: materials, coins, kokorozuke and a wait"):
+## one deed at a time: what it needs (have / need, red while short), the wait, Request; then its time left, and Collect.
+func open_town_hall() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Town hall") + "  ·  " + tr("Land deeds")
+	w.info_for = open_info
+	w.tabs = [["land_deed", tr("Land deeds"), _fill_town_hall]]
+	open_window(w)
+
+
+func _fill_town_hall(w: CatalogWindow) -> void:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 14)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best("land_deed")
+	pic.custom_minimum_size = Vector2(72, 72)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(pic)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(_plain(tr("A land deed, drawn up and sealed by the town hall"), 13, Color("ffd27a")))
+	var why: Label = _wrapped(tr("Land deeds buy more land at the land office. You have %d.") % game.count(&"land_deed"), 10, UiPanel.TEXT)
+	why.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(why)
+	head.add_child(col)
+	w.row(head)
+	var left: int = TownServices.deed_left(game)
+	if left > 0:
+		w.row(Icons.amount("clock", tr("Being drawn up: ready in %s") % OrderRings.time_text(left), 28.0, UiPanel.TEXT))
+		return
+	if left == 0:
+		var take: Button = UiStyle.button(tr("Collect your land deed"), 12)
+		take.icon = Icons.best("land_deed")
+		take.add_theme_constant_override(&"icon_max_width", 26)
+		take.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"deed_collect", {})
+			if r.accepted:
+				_sound(&"fanfare")
+				hud.fly("land_deed", get_viewport().get_visible_rect().size * 0.5, "storehouse", 1)
+				hud.toast(tr("A land deed, sealed: into the storehouse."))
+				_refresh_window())
+		w.row(take)
+		return
+	var price: Vector2i = TownServices.deed_price(game)
+	w.row(_plain(tr("It needs"), 11, Color(UiPanel.TEXT, 0.7)))
+	var bad := Color(1.0, 0.5, 0.45)
+	var pairs: Array = [["coin", "%d/%d" % [mini(game.coins, price.x), price.x], UiStyle.GOOD if game.coins >= price.x else bad],
+		["kokorozuke", "%d/%d" % [mini(game.fox, price.y), price.y], UiStyle.GOOD if game.fox >= price.y else bad]]
+	var can: bool = game.coins >= price.x and game.fox >= price.y
+	for id: Variant in TownServices.DEED_ITEMS:
+		var have: int = game.count(StringName(String(id)))
+		var need: int = int(TownServices.DEED_ITEMS[id])
+		pairs.append([String(id), "%d/%d" % [mini(have, need), need], UiStyle.GOOD if have >= need else bad])
+		can = can and have >= need
+	var needs := HFlowContainer.new()
+	needs.add_theme_constant_override(&"h_separation", 18)
+	for pr: Array in pairs:
+		needs.add_child(Icons.amount(String(pr[0]), String(pr[1]), 30.0, pr[2]))
+	needs.set_meta(&"no_card", true)
+	w.row(needs)
+	w.row(Icons.amount("clock", tr("Drawn up in %s") % OrderRings.time_text(TownServices.DEED_WAIT), 26.0, UiPanel.TEXT))
+	var ask_b: Button = UiStyle.button(tr("Request a land deed"), 12)
+	ask_b.icon = Icons.best("land_deed")
+	ask_b.add_theme_constant_override(&"icon_max_width", 26)
+	ask_b.disabled = not can
+	ask_b.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"deed_request", {})
+		if r.accepted:
+			_sound(&"chime")
+			hud.toast(tr("The town hall is drawing up your land deed."))
+			_deed_told = false
+			_refresh_window())
+	w.row(ask_b)
+	w.note(tr("Each deed the town hall issues makes the next a little dearer."))
+
+
+var _deed_told: bool = false
 
 
 func open_temple() -> void:
@@ -10297,7 +10394,7 @@ func _book_packs(win: CatalogWindow) -> void:
 		got.add_child(_pack_bit("plank", tr("%d materials, %d–%d each") % [2 + k, 3 * k, 5 * k]))
 		got.add_child(_pack_bit("lantern", tr("%d decorations") % k if k > 1 else tr("1 decoration")))
 		if k == 3:
-			got.add_child(_pack_bit("land_deed", tr("2 land deeds")))
+			got.add_child(_pack_bit("land_deed", tr("1 land deed")))
 		col.add_child(got)
 		head.add_child(col)
 		win.row(head)
@@ -10411,6 +10508,14 @@ func order_short_reason(order: Dictionary) -> String:
 	return ""
 
 
+## D703: the first missing good of an order, and what to do about it.
+func _first_fix(order: Dictionary) -> Dictionary:
+	for id: Variant in (order.get("items", {}) as Dictionary):
+		if game.count(StringName(String(id))) < int(order.items[id]):
+			return short_fix(String(id))
+	return {"icon": "", "go": open_orders}
+
+
 ## Why there isn't a good, as far back as the first thing to do (at most three steps).
 func why_short(id: String, depth: int = 0) -> String:
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
@@ -10461,6 +10566,87 @@ func why_short(id: String, depth: int = 0) -> String:
 
 
 var _short_told: Dictionary = {}  # taken order id -> the reason told (D667)
+
+
+## D703 (the owner: "the notice needs a clear picture; clicking it goes to the right place and opens the store at the
+## exact section, the card to buy blinking"): what to do about a missing good, as far back as why_short goes: {icon (what
+## to get), go (opens it)}. Tama's store tabs: 0 seeds, 1 trees, 5 factories, 6 animal pens, 7 waters.
+func short_fix(id: String, depth: int = 0) -> Dictionary:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	var plain: Dictionary = {"icon": id, "go": open_orders}
+	if item == null or item.unlock_level > game.level:
+		return plain
+	for pen: Variant in MarketRules.ANIMALS:
+		if String(MarketRules.ANIMALS[pen].product) == id:
+			if not _farm_has(String(pen)):
+				var pen_name: String = building_name(String(pen))
+				return {"icon": _animal_icon(String(pen), "egg"), "go": func() -> void: _go_store(6, pen_name)}
+			return {"icon": String(pen), "go": func() -> void: _go_farm_building(String(pen))}
+	match item.kind:
+		ItemData.Kind.CROP:
+			if item.rare:  # (no seeds in the store)
+				return plain
+			var crop_name: String = tr(item.display_name)
+			return {"icon": id, "go": func() -> void: _go_store(0, crop_name)}
+		ItemData.Kind.FRUIT:
+			for t: TreeData in game.tree_types.values():
+				if t.fruit == item.id:
+					var tree_name: String = tr(t.display_name)
+					return {"icon": _tree_icon(t), "go": func() -> void: _go_store(1, tree_name)}
+			return plain
+		ItemData.Kind.FISH:
+			return {"icon": id, "go": func() -> void: _go_store(7, "")}
+	var recipe: RecipeData = null
+	for r: RecipeData in game.recipes.values():
+		if r.output == item.id:
+			recipe = r
+			break
+	if recipe == null or recipe.unlock_level > game.level:
+		return plain
+	var ws: String = String(recipe.workshop)
+	if not ws.is_empty() and not _farm_has(ws):
+		if _farm_fixed(ws):
+			return {"icon": String(FARM_ICONS.get(ws, "build")), "go": func() -> void: _go_farm_site(ws)}
+		var ws_name: String = building_name(ws)
+		return {"icon": String(FARM_ICONS.get(ws, "build")), "go": func() -> void: _go_store(5, ws_name)}
+	for input: Variant in recipe.inputs:
+		if int(recipe.inputs[input]) > game.count(StringName(String(input))) and depth < 2:
+			return short_fix(String(input), depth + 1)
+	if not ws.is_empty():
+		return {"icon": String(FARM_ICONS.get(ws, "build")), "go": func() -> void: _go_farm_building(ws)}
+	return plain
+
+
+func _go_store(tab: int, card: String) -> void:
+	places.switch_to(&"farm")
+	open_farm_store(tab, card)
+
+
+## D703: to the farm, the camera on a building of its own place (bought there), glowing a moment.
+func _go_farm_site(building: String) -> void:
+	places.switch_to(&"farm")
+	var farm := places.places.get(&"farm") as PlaceBase
+	if farm == null or farm.layout == null:
+		return
+	var slot: BuildingSlot = farm.layout.building(StringName(building))
+	if slot == null:
+		return
+	farm.camera.target_position = slot.position
+	farm.camera.target_zoom = 0.16
+	var node := farm.building_nodes.get(slot.id) as Node3D
+	if node != null:
+		_set_glow(node, true)
+		get_tree().create_timer(4.0).timeout.connect(func() -> void:
+			if is_instance_valid(node) and node != _hover_node:
+				_set_glow(node, false))
+
+
+func _go_farm_building(building: String) -> void:
+	places.switch_to(&"farm")
+	for k: Variant in game.farm_built:
+		if MarketRules.base_of(String(k)) == building:
+			open_farm_building(String(k))
+			return
 
 
 ## D667: no order keeper at work now (they'd see to it themselves).
@@ -10675,6 +10861,11 @@ func _wilds_click(p: PlaceBase, wv: WildsView, kind: String, id: String) -> void
 
 func _notify_tick() -> void:
 	_wilds_tick()  # (D695)
+	if TownServices.deed_left(game) == 0 and not _deed_told:  # (D712: the town hall's deed is ready)
+		_deed_told = true
+		notify("ready", tr("Your land deed is ready at the town hall") + "  ·  " + tr("click to open it"), func() -> void:
+			places.switch_to(&"market")
+			open_town_hall(), "", "land_deed")
 	_water_signs_tick()  # (D619)
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
 	if not game.moved_out.is_empty():  # (D526: a home put back: its people moved out)
@@ -10717,8 +10908,9 @@ func _notify_tick() -> void:
 				_short_told.erase(id)
 			elif String(_short_told.get(id, "")) != short and _no_keeper_for(order):
 				_short_told[id] = short
+				var fix: Dictionary = _first_fix(order)  # (D703: what to get, its picture; a click goes there)
 				notify("order_short", tr("%s's order can't be delivered yet") % _who_name(String(order.get("who", ""))) + ":  " + short,
-					open_orders, "", "portrait:" + String(order.get("who", "")))
+					fix.go, "", "portrait:" + String(order.get("who", "")), String(fix.icon))
 		if left > 0 and left <= 60 and not _warned_orders.has(id) and not order.has("staff"):
 			_warned_orders[id] = true
 			var why: String = order_short_reason(order)  # (D667: what is missing, and what to do about it)
@@ -12665,7 +12857,9 @@ func _services_tick() -> void:
 			var at: Vector3 = c.position + Vector3(randf_range(-0.8, 0.8), 0, randf_range(-0.8, 0.8))
 			if market.walk_height(at.x, at.z) < LookDev.WATER_LEVEL + 0.1:
 				return
-			var r: BackendResult = await ask(&"drop_lost", {"owner": who, "item": item, "x": at.x, "z": at.z})
+			# (D716, the owner: "the notice 'The town has one already' is old code": a customer's dropped thing, refused
+			# because enough lie about already, said so to the player; asked quietly now, as the world's own doing)
+			var r: BackendResult = await Backend.submit(BackendRequest.new(&"drop_lost", {"owner": who, "item": item, "x": at.x, "z": at.z}))
 			if r.accepted:
 				var e: Dictionary = r.data.entry
 				notify("lost_item", tr("%s dropped something: a %s. It glows where it fell.") % [_who_name(who), tr(String(TownServices.BELONGINGS[item])).to_lower()],
@@ -12889,7 +13083,7 @@ func _show_tetsu(market: MarketBase) -> void:
 		var part: String = String(id)
 		if part.begins_with("farm_") or not parts.has(part):
 			continue
-		var state: String = "hired" if game.tetsu.has(part) else "free"
+		var state: String = "hired" if game.tetsu.has(part) and TownServices.tetsu_hired(game, game.tetsu[part]) else "free"
 		var e: Dictionary = _tetsu.get(part, {})
 		if not e.is_empty() and String(e.state) != state:
 			_drop_tetsu(part)
@@ -12971,7 +13165,9 @@ func _tetsu_look(market: MarketBase, part: String, e: Dictionary) -> void:
 			(e.chat as Label3D).text = tr(String(TETSU_LINES[int(e.line)]))
 		return
 	var at_work: bool = TownServices.tetsu_at_work(game, part)
-	var t: Dictionary = game.tetsu[part]
+	var t: Dictionary = game.tetsu.get(part, {})
+	if t.is_empty():
+		return
 	var n: int = TownServices.basket_count(t)
 	if not bool(e.busy):
 		c.visible = at_work or n > 0 or not TownServices.tetsu_fishing(t)
@@ -12983,13 +13179,14 @@ func _tetsu_look(market: MarketBase, part: String, e: Dictionary) -> void:
 	_marker(c, String(basket.keys()[0]) if n > 0 else "", 2.5, "%d/%d" % [n, TownServices.TETSU_BASKET] if n > 0 else "")
 	if at_work and not bool(e.busy) and game.now() >= int(t.get("next", 0)):
 		_tetsu_fish(market, part, e)
-	elif not bool(e.busy) and n >= TownServices.TETSU_BASKET and _tetsu_delivers(market, part) and not bool(e.get("walked", false)):
+	elif not bool(e.busy) and n >= TownServices.TETSU_BASKET and _tetsu_delivers(market, part) \
+			and game.now() >= int(e.get("next_round", 0)):
 		_tetsu_round(market, part, e)  # (a full bag at level 3: walked round the places that take his fish)
 
 
 func _tetsu_fish(market: MarketBase, part: String, e: Dictionary) -> void:
 	e.busy = true
-	var r: BackendResult = await ask(&"tetsu_catch", {"part": part})
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))  # (his own doing: quiet)
 	var c := e.node as MarketCharacter
 	if not r.accepted or c == null or not is_instance_valid(c):
 		e.busy = false
@@ -13000,7 +13197,6 @@ func _tetsu_fish(market: MarketBase, part: String, e: Dictionary) -> void:
 		rig.land(Icons.best(fish))
 	if places.current == &"market":
 		market.float_pop(c.position + Vector3(0, 1.8, 0), fish, "+%d" % int(r.data.count))
-	e.walked = false
 	if bool(r.data.get("full", false)):
 		await get_tree().create_timer(2.4).timeout  # (the last one off his line first)
 		if _tetsu_delivers(market, part):
@@ -13051,7 +13247,6 @@ func _tetsu_place_for(market: MarketBase, fish: String, from: Vector3) -> Buildi
 ## (the player may collect from him on the way); then back to his rod.
 func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 	e.busy = true
-	e.walked = true
 	var c := e.node as MarketCharacter
 	var rig := e.rig as FisherRig
 	if rig != null:
@@ -13059,7 +13254,7 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 	if c != null and is_instance_valid(c):
 		c.stop_action()
 	var visited: Array = []
-	for _step: int in 6:
+	for _step: int in 12:  # (D704: to every place that takes them, until his bag is empty)
 		var basket: Dictionary = (game.tetsu.get(part, {}) as Dictionary).get("basket", {})
 		if basket.is_empty() or c == null or not is_instance_valid(c):
 			break
@@ -13095,6 +13290,9 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 		c.play_action(&"sit_ground")
 	if rig != null and is_instance_valid(rig):
 		rig.paused = false
+	# (D704: every place full: he waits by his rod and tries again in a minute; the player may collect them meanwhile)
+	if TownServices.basket_count(game.tetsu.get(part, {})) >= TownServices.TETSU_BASKET:
+		e.next_round = game.now() + 60
 	e.busy = false
 
 
@@ -13122,35 +13320,16 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 	var water: String = tr(String(WATER_NAMES.get(String(info.get("water", "")), "")))
 	hud.bubble.open(c.position + Vector3(0, 2.4, 0), market.camera, func(b: ActionBubble) -> void:
 		b.header("portrait:c08_tetsu", tr("Old Tetsu") + " · " + water)
-		if not game.tetsu.has(part):
-			b.text(tr("A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."))
-			b.action("person", tr("Hire"), func() -> void:
-				var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
-				if r.accepted:
-					_sound(&"chime")
-					hud.bubble.close()
-					hud.toast(tr("Old Tetsu fishes here now.")),
-				game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
-			return
-		var t: Dictionary = game.tetsu[part]
-		var level: int = int(t.get("level", 1))
-		# (D701: a trip is a bag of 12; levels make him quicker, let him take more kinds, and at 3 walk his bag round)
-		var does: String = [tr("Level 1: he fishes until his bag holds 12, then waits for you to collect it."),
-			tr("Level 2: quicker, and two kinds to order."),
-			tr("Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them.")][level - 1]
-		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
-		var n: int = TownServices.basket_count(t)
-		var fishing: bool = TownServices.tetsu_fishing(t)
-		b.text((tr("Fishing: %d of %d in his bag.") if fishing else tr("Resting: %d of %d in his bag.")) % [n, TownServices.TETSU_BASKET])
-		if not fishing:  # (D701: sent out again whenever, no waiting; a full bag emptied first)
-			var full: bool = n >= TownServices.TETSU_BASKET
-			b.action("fishing_rod", tr("Send him fishing again"), func() -> void:
-				var rh: BackendResult = await ask(&"hire_tetsu", {"part": part})
-				if rh.accepted:
-					_sound(&"chime")
-					hud.bubble.close()
-					hud.toast(tr("Old Tetsu goes back to his fishing.")),
-				not full and game.coins >= TownServices.TETSU_AGAIN, tr("Collect first") if full else Money.t("%d銭") % TownServices.TETSU_AGAIN, &"buy")
+		var t: Dictionary = game.tetsu.get(part, {})
+		var hired: bool = not t.is_empty() and TownServices.tetsu_hired(game, t)
+		var n: int = TownServices.basket_count(t) if not t.is_empty() else 0
+		# (D704: a hire is 30 game days; hired again any time, the days added on; no fee to fish again)
+		var hire := func() -> void:
+			var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
+			if r.accepted:
+				_sound(&"chime")
+				hud.bubble.close()
+				hud.toast(tr("Old Tetsu fishes here for %d days.") % TownServices.tetsu_days_left(game, game.tetsu[part]))
 		if n > 0:
 			b.action("storehouse", tr("Collect"), func() -> void:
 				var rc: BackendResult = await ask(&"tetsu_collect", {"part": part})
@@ -13160,6 +13339,18 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 					for f: Variant in (rc.data.items as Dictionary):
 						_fly_from(market, c.position + Vector3(0, 1.4, 0), String(f), "storehouse", mini(4, int(rc.data.items[f])))
 				, true, "×%d" % n, &"primary")
+		if not hired:
+			b.text(tr("A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."))
+			b.action("person", tr("Hire for 30 days"), hire, game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
+			return
+		var level: int = int(t.get("level", 1))
+		var does: String = [tr("Level 1: he fishes until his bag holds 12, then waits for you to collect it."),
+			tr("Level 2: quicker, and two kinds to order."),
+			tr("Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them.")][level - 1]
+		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
+		b.text((tr("Fishing: %d of %d in his bag.") if TownServices.tetsu_fishing(t) else tr("His bag is full: %d of %d.")) % [n, TownServices.TETSU_BASKET]
+			+ "  " + tr("Hired: %d days left.") % TownServices.tetsu_days_left(game, t))
+		b.action("person", tr("Hire 30 more days"), hire, game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
 		if level < 3:
 			var cost: int = TownServices.TETSU_LEVEL_COST[level + 1]
 			b.action("star", tr("Train to level %d") % (level + 1), func() -> void:
@@ -14443,7 +14634,8 @@ func _item_story(item: ItemData) -> Array:
 		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades)])
 	if id == "land_deed":  # (D691, the owner: "where do I get land deeds?")
 		out.append(["land", tr("Needed to buy more land at the market (the land office)"), ""])
-		out.append(["star", tr("Also from the day's challenges (a reward now and then) and the grand reward packs"), ""])
+		out.append(["catalog_town_hall", tr("Requested at the town hall in the market: coins, kokorozuke, materials and a wait"), ""])
+		out.append(["star", tr("Now and then from the day's challenges, the grand reward packs and digging in the wilds"), ""])
 	if out.is_empty():
 		match item.kind:
 			ItemData.Kind.MATERIAL:

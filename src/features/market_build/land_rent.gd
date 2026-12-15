@@ -32,8 +32,6 @@ func _rent_plot(r: BackendRequest) -> BackendResult:
 	var spec: Array = MarketGrid.PLOTS[id]
 	if game.level < int(spec[2]):
 		return BackendResult.refuse("", &"locked")
-	if id == "port" and not game.waters_open.has("sea"):
-		return BackendResult.refuse("", &"water_closed")
 	var rent: int = daily(id)
 	if game.coins < rent:
 		return BackendResult.refuse("", &"not_enough_coins")

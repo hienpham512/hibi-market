@@ -45,6 +45,11 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 				still.set_meta(&"chosen", i)
 				_show(still, choices, i)
 			picked.call(i)
+		# (D709, the owner: "the language list opened behind the settings": always one layer over what opened it)
+		var host: Node = field.get_parent()
+		while host != null and not host is CanvasLayer:
+			host = host.get_parent()
+		p.set_meta(&"layer", maxi(60, (host as CanvasLayer).layer + 1 if host != null else 60))
 		field.get_tree().root.add_child(p)
 	b.pressed.connect(open_from.bind(b))
 	return b
@@ -60,7 +65,8 @@ static func _show(b: Button, choices: Array, i: int) -> void:
 
 
 func _ready() -> void:
-	layer = 60
+	layer = int(get_meta(&"layer", 60))
+	ModalGate.join(self)  # (D709: one pop-up at a time; the one it came from shows again after)
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.45)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)

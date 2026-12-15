@@ -117,14 +117,16 @@ func test_old_tetsu() -> void:  # (D656, D659: Old Tetsu at a market water part)
 	assert_eq(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).error, &"water_closed", "the water part bought first")
 	game.water_plots.append(part)
 	assert_true(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).accepted, "hired at his part")
-	assert_eq(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).error, &"bad_request", "already out fishing")
+	var until: int = int(game.tetsu[part].until)
+	assert_eq(until - game.now(), TownServices.TETSU_DAYS * MarketRules.MARKET_SECONDS, "for 30 game days")
+	assert_true(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).accepted, "hired again any time")
+	assert_eq(int(game.tetsu[part].until) - until, TownServices.TETSU_DAYS * MarketRules.MARKET_SECONDS, "the days added on")
 	assert_eq(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).error, &"not_ready", "18 s a catch at level 1")
 	game.tetsu[part]["next"] = 0
 	var c: BackendResult = backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
 	assert_true(c.accepted and TownServices.basket_count(game.tetsu[part]) >= 1, "into his bag")
 	assert_true(backend.submit(BackendRequest.new(&"tetsu_collect", {"part": part})).accepted, "collected by the player")
-	# D701: a trip ends with 12 in his bag; he is sent out again whenever, for a small fee
-	var guard: int = 0
+	var guard: int = 0  # (D701: he stops with 12 in his bag)
 	while TownServices.tetsu_fishing(game.tetsu[part]) and guard < 40:
 		game.tetsu[part]["next"] = 0
 		backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
@@ -132,13 +134,14 @@ func test_old_tetsu() -> void:  # (D656, D659: Old Tetsu at a market water part)
 	assert_eq(TownServices.basket_count(game.tetsu[part]), TownServices.TETSU_BASKET, "stops with 12 in his bag")
 	game.tetsu[part]["next"] = 0
 	assert_eq(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).error, &"off_shift", "not fishing while full")
-	assert_eq(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).error, &"basket_full", "his bag emptied first")
 	var some: String = String((game.tetsu[part].basket as Dictionary).keys()[0])
 	assert_true(backend.submit(BackendRequest.new(&"tetsu_hand", {"part": part, "fish": some, "count": 1})).accepted, "hands one over to shelve")
+	game.tetsu[part]["next"] = 0
+	assert_true(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).accepted, "room in his bag: fishing again, no fee")
+	game.tetsu[part]["until"] = game.now() - 1
+	game.tetsu[part]["next"] = 0
 	backend.submit(BackendRequest.new(&"tetsu_collect", {"part": part}))
-	var coins: int = game.coins
-	assert_true(backend.submit(BackendRequest.new(&"hire_tetsu", {"part": part})).accepted, "sent out again")
-	assert_eq(coins - game.coins, TownServices.TETSU_AGAIN, "for the small fee")
+	assert_eq(backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).error, &"off_shift", "his hire ran out")
 	assert_true(backend.submit(BackendRequest.new(&"tetsu_level", {"part": part})).accepted, "level 2")
 	assert_eq(backend.submit(BackendRequest.new(&"tetsu_night", {"part": part})).error, &"not_enough_fox", "night fishing has its price")
 	GameState.shifts_on = was

@@ -1567,14 +1567,23 @@ func _seller_swap(r: BackendRequest) -> BackendResult:
 	var qty: Dictionary = setup.get("qty", {})
 	var shelf: Dictionary = game.stock.get(store, {})
 	var item: ItemData = game.items.get(StringName(in_id)) as ItemData
-	if not order.has(out_id) or order.has(in_id) or item == null or String(item.store) != game.family_of(store):
+	if order.has(in_id) or item == null or String(item.store) != game.family_of(store):
 		return _no(&"bad_request")
-	if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
-		return _no(&"not_ready")
-	order[order.find(out_id)] = in_id
-	qty[in_id] = maxi(1, int(qty.get(out_id, 1)))
-	qty.erase(out_id)
-	shelf.erase(out_id)
+	if out_id.is_empty():  # (D705, the owner: "with staff and the switch on, they fill the list's empty places too")
+		var space: Vector2i = room(game, store, game.building_level(&"market", StringName(store), 1))
+		if order.size() >= space.x or game.count(item.id) <= 0:
+			return _no(&"not_ready")
+		order.append(in_id)
+		qty[in_id] = space.y
+	else:
+		if not order.has(out_id):
+			return _no(&"bad_request")
+		if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
+			return _no(&"not_ready")
+		order[order.find(out_id)] = in_id
+		qty[in_id] = maxi(1, int(qty.get(out_id, 1)))
+		qty.erase(out_id)
+		shelf.erase(out_id)
 	game.stock[store] = shelf
 	game.setups[store] = {"order": order, "qty": qty}
 	var out := _ok()
@@ -2953,8 +2962,8 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 	var spec: Array = MarketGrid.PLOTS[id]
 	if game.level < int(spec[2]):
 		return _no(&"locked")
-	if id == "port" and not game.waters_open.has("sea"):  # (the port needs the sea open: D92)
-		return _no(&"water_closed")
+	# (D708, the owner: "the port can't be bought: old code, we buy the water in parts now": the D92 rule that the sea be
+	# opened first is gone)
 	if game.coins < int(spec[1]):
 		return _no(&"not_enough_coins")
 	var deeds: int = Materials.deeds_for(id)  # (D223: land deeds, like Hay Day's)

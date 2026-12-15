@@ -45,7 +45,11 @@ static func fishermen(_state: GameState) -> Dictionary:
 ## he levels up twice: then he brings his fish in himself, then walks it to the stores, stalls and restaurants that sell
 ## it and goes back to fishing; he fishes by day only; at night only with a skill bought with kokorozuke and a lot of
 ## materials".
-const TETSU_HIRE: int = 300
+## D704 (the owner: "no paying Tetsu to fish again: we hired him; but his price ×3, for he's hired for 30 days (game
+## time)"): a hire is 900 for 30 game days; hired again any time (the days added on); while hired he goes back to his
+## fishing by himself whenever his bag is emptied.
+const TETSU_HIRE: int = 900
+const TETSU_DAYS: int = 30
 ## D659 (the owner: "each fish about 18 s, shorter as they level up, to 8 s"): his time per catch by level.
 const TETSU_EVERY: Array[int] = [18, 18, 13, 8]
 ## D701 (the owner: "hire Tetsu as often as the player wants, any time, no cooldown; he stops fishing with 12 fish in
@@ -53,7 +57,7 @@ const TETSU_EVERY: Array[int] = [18, 18, 13, 8]
 ## walks them to each of those places while his bag has fish, and the player can still collect from him on the way (a
 ## fish over his head)"): one hire is one trip of up to 12 fish; sent out again whenever he is not fishing.
 const TETSU_BASKET: int = 12
-const TETSU_AGAIN: int = 60           # (sending him out again, after the first hire)
+
 const TETSU_LEVEL_COST: Array[int] = [0, 0, 800, 2000]  # (to level 2, to level 3)
 const TETSU_NIGHT_FOX: int = 30
 const TETSU_NIGHT_ITEMS: Dictionary = {"wood": 20, "plank": 10, "rope": 10, "iron_ore": 10, "chochin_lantern": 2}
@@ -61,14 +65,24 @@ const TETSU_NIGHT_ITEMS: Dictionary = {"wood": 20, "plank": 10, "rope": 10, "iro
 
 static func tetsu_at_work(state: GameState, part: String) -> bool:
 	var t: Dictionary = state.tetsu.get(part, {})
-	if t.is_empty() or not tetsu_fishing(t):
+	if t.is_empty() or not tetsu_fishing(t) or not tetsu_hired(state, t):
 		return false
 	return GameState.is_day_hour(GameClock.hour()) or bool(t.get("night", false)) or not GameState.shifts_on
 
 
-## D701: on a trip (hired, his bag not yet full). Saves from before D701 have no "working": they were always at work.
+## D704: fishing while his bag has room (a full bag: he delivers it or waits for the player; emptied, he fishes again).
 static func tetsu_fishing(t: Dictionary) -> bool:
-	return bool(t.get("working", true)) and basket_count(t) < TETSU_BASKET
+	return basket_count(t) < TETSU_BASKET
+
+
+## D704: his hire still runs (saves from before D704: hired with no end, given their 30 days from now on first look).
+static func tetsu_hired(state: GameState, t: Dictionary) -> bool:
+	return state.now() < int(t.get("until", state.now() + 1))
+
+
+static func tetsu_days_left(state: GameState, t: Dictionary) -> int:
+	var left: int = int(t.get("until", state.now())) - state.now()
+	return maxi(0, int(ceil(float(left) / float(MarketRules.MARKET_SECONDS))))
 
 
 static func basket_count(t: Dictionary) -> int:
@@ -89,23 +103,19 @@ func _hire_tetsu(r: BackendRequest) -> BackendResult:
 	if _market_part(part).is_empty():
 		return BackendResult.refuse("", &"water_closed")
 	var t: Dictionary = game.tetsu.get(part, {})
-	if not t.is_empty() and tetsu_fishing(t):  # (already out fishing)
-		return BackendResult.refuse("", &"bad_request")
-	if not t.is_empty() and basket_count(t) >= TETSU_BASKET:  # (his bag is still full: collected, or delivered, first)
-		return BackendResult.refuse("", &"basket_full")
-	var fee: int = TETSU_HIRE if t.is_empty() else TETSU_AGAIN
-	if game.coins < fee:
+	if game.coins < TETSU_HIRE:
 		return BackendResult.refuse("", &"not_enough_coins")
-	game.coins -= fee
-	game.spend("hiring", fee)
+	game.coins -= TETSU_HIRE
+	game.spend("hiring", TETSU_HIRE)
 	if t.is_empty():
 		t = {"at": game.now(), "level": 1, "night": false, "basket": {}}
-	t["working"] = true
+	var from: int = maxi(game.now(), int(t.get("until", 0)))  # (hired again while hired: the days added on)
+	t["until"] = from + TETSU_DAYS * MarketRules.MARKET_SECONDS
 	t["next"] = game.now() + TETSU_EVERY[clampi(int(t.get("level", 1)), 1, 3)]
 	game.tetsu[part] = t
 	game.record(&"hire_fisher")
 	game.notify()
-	return BackendResult.accept("", {"part": part, "fee": fee})
+	return BackendResult.accept("", {"part": part, "fee": TETSU_HIRE, "until": int(t.until)})
 
 
 ## His catch, when it is due and he is at work: 1–2 of his water's fish into his bag (D701: every level); with 12 in it
@@ -116,14 +126,15 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	var t: Dictionary = game.tetsu.get(part, {})
 	if info.is_empty() or t.is_empty():
 		return BackendResult.refuse("", &"bad_request")
+	if not t.has("until"):  # (D704: hired before hires had days: his 30 start now)
+		t["until"] = game.now() + TETSU_DAYS * MarketRules.MARKET_SECONDS
+		game.tetsu[part] = t
 	if not tetsu_at_work(game, part):
 		return BackendResult.refuse("", &"off_shift")
 	if game.now() < int(t.get("next", 0)):
 		return BackendResult.refuse("", &"not_ready")
 	var level: int = int(t.get("level", 1))
 	if basket_count(t) >= TETSU_BASKET:
-		t["working"] = false
-		game.tetsu[part] = t
 		return BackendResult.refuse("", &"basket_full")
 	var roll: int = hash(part + str(game.now()))
 	# (D690: what the player ordered (from their Fish Book), one of them each time; no order: his own mostly-common catch)
@@ -140,8 +151,6 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	basket[fish] = int(basket.get(fish, 0)) + n
 	t["basket"] = basket
 	var full: bool = basket_count(t) >= TETSU_BASKET
-	if full:
-		t["working"] = false
 	game.tetsu[part] = t
 	game.record(StringName("catch_" + fish), n)
 	game.notify()
@@ -270,8 +279,57 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"drop_lost", &"pick_lost", &"return_lost", &"herbal_new", &"deliver_herbal", &"buy_fish", &"hire_fisher",
-			&"hire_tetsu", &"tetsu_catch", &"tetsu_collect", &"tetsu_level", &"tetsu_night", &"refund_fishers", &"tetsu_order", &"tetsu_hand"]:
+			&"hire_tetsu", &"tetsu_catch", &"tetsu_collect", &"tetsu_level", &"tetsu_night", &"refund_fishers", &"tetsu_order", &"tetsu_hand", &"deed_request", &"deed_collect"]:
 		backend.register(action, Callable(self, "_" + String(action)))
+
+
+# --- the town hall's land deeds (D712) ----------------------------------------------------------------------------
+## The owner: "the town hall is where the player requests land deeds: it needs materials, coins, kokorozuke and a wait;
+## so the deeds drop less elsewhere". One deed a request, one request at a time; each deed issued makes the next dearer.
+const DEED_WAIT: int = 900  # (15 minutes: most of a game day)
+const DEED_ITEMS: Dictionary = {"plank": 8, "stone": 10, "iron_ore": 4, "rope": 4}
+
+
+static func deed_price(state: GameState) -> Vector2i:
+	var issued: int = int(state.lifetime.get("deed_issued", 0))
+	return Vector2i(1200 + 400 * mini(issued, 20), 15 + 5 * mini(issued, 12))  # (coins, kokorozuke)
+
+
+static func deed_left(state: GameState) -> int:
+	if state.deed_order.is_empty():
+		return -1
+	return maxi(0, int(state.deed_order.ready) - state.now())
+
+
+func _deed_request(_r: BackendRequest) -> BackendResult:
+	if not game.deed_order.is_empty():
+		return BackendResult.refuse("", &"not_ready")
+	var price: Vector2i = deed_price(game)
+	if game.coins < price.x:
+		return BackendResult.refuse("", &"not_enough_coins")
+	if game.fox < price.y:
+		return BackendResult.refuse("", &"not_enough_fox")
+	for id: Variant in DEED_ITEMS:
+		if game.count(StringName(String(id))) < int(DEED_ITEMS[id]):
+			return BackendResult.refuse("", &"missing_ingredients")
+	game.coins -= price.x
+	game.fox -= price.y
+	game.spend("land", price.x)
+	for id: Variant in DEED_ITEMS:
+		game.add_item(StringName(String(id)), -int(DEED_ITEMS[id]))
+	game.deed_order = {"ready": game.now() + DEED_WAIT}
+	game.notify()
+	return BackendResult.accept("", {"ready": int(game.deed_order.ready)})
+
+
+func _deed_collect(_r: BackendRequest) -> BackendResult:
+	if game.deed_order.is_empty() or game.now() < int(game.deed_order.ready):
+		return BackendResult.refuse("", &"not_ready")
+	game.deed_order = {}
+	game.add_item(&"land_deed", 1)
+	game.record(&"deed_issued")
+	game.notify()
+	return BackendResult.accept("", {"item": "land_deed", "count": 1})
 
 
 # --- lost and found -----------------------------------------------------------------------------------------------

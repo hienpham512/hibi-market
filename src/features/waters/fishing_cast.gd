@@ -360,7 +360,7 @@ func _make_shadow() -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	var k: float = _scale()
-	q.size = Vector2(k * 0.7, k * 1.8)  # (long along its swimming way: its body, then its tail)
+	q.size = Vector2(k * 0.6, k * 1.95)  # (long along its swimming way: its body, then its tail)
 	q.orientation = PlaneMesh.FACE_Y
 	m.mesh = q
 	var mat := StandardMaterial3D.new()
@@ -377,44 +377,54 @@ func _make_shadow() -> MeshInstance3D:
 static var _fish: ImageTexture
 
 
-## D699: a fish seen from above, soft-edged: a rounded head, a body narrowing to its tail stem, two side fins and a
-## forked tail (the head at the image's top: it swims that way).
+## D711 (the owner: "the shadow before looked fine: just add a tail, blurry so it looks real"): the old soft oval (a
+## narrower back end), and a forked tail behind it, the whole blurred as a fish seen through water (the head at the
+## image's top).
 static func _fish_shape() -> ImageTexture:
 	if _fish != null:
 		return _fish
 	var w: int = 64
-	var h: int = 160
-	var mask := PackedFloat32Array()
-	mask.resize(w * h)
+	var h: int = 128
+	var a := PackedFloat32Array()
+	a.resize(w * h)
 	for y: int in h:
 		for x: int in w:
-			var u: float = (x - (w - 1) * 0.5) / ((w - 1) * 0.5)  # (-1..1 across)
-			var v: float = float(y) / (h - 1)  # (0 the nose, 1 the tail's tips)
-			var inside: bool = false
-			if v < 0.68:  # (the body: widest a third of the way down, a round nose, narrowing to the stem)
-				var half: float = 0.62 * sqrt(clampf(v / 0.3, 0.0, 1.0)) if v < 0.3 else lerpf(0.62, 0.14, (v - 0.3) / 0.38)
-				inside = absf(u) < half
-				if v > 0.22 and v < 0.36 and absf(u) < half + 0.3 * (1.0 - absf(v - 0.29) / 0.07):  # (its side fins)
-					inside = true
-			else:  # (the forked tail: spreading out, a notch in the middle)
+			var u: float = (x - (w - 1) * 0.5) / ((w - 1) * 0.5)
+			var v: float = float(y) / (h - 1)
+			# (the oval: as before, from the nose to three quarters down, narrower toward its back)
+			var bv: float = (v - 0.37) / 0.37
+			var tail_end: float = 0.8 if bv > 0.3 else 1.0
+			var d: float = Vector2(u / (0.62 * tail_end), bv).length()
+			var body: float = clampf(1.0 - smoothstep(0.55, 1.0, d), 0.0, 1.0)
+			# (the tail: a fan from the oval's end, forked in the middle)
+			var tail: float = 0.0
+			if v > 0.68:
 				var t: float = (v - 0.68) / 0.32
-				var half_t: float = lerpf(0.14, 0.75, t)
-				var notch: float = 0.55 * maxf(0.0, t - 0.35) / 0.65
-				inside = absf(u) < half_t and absf(u) > notch * (1.0 - absf(u) / maxf(0.01, half_t)) * 1.2
-			mask[y * w + x] = 1.0 if inside else 0.0
+				var half: float = lerpf(0.1, 0.55, t)
+				var notch: float = 0.35 * maxf(0.0, t - 0.4) / 0.6
+				if absf(u) < half and absf(u) > notch * (1.0 - absf(u) / maxf(0.01, half)) * 1.4:
+					tail = 0.85 * (1.0 - smoothstep(0.75, 1.0, t))
+			a[y * w + x] = maxf(body, tail)
+	for _pass: int in 2:  # (blurred twice: soft, as through the water)
+		var b2 := PackedFloat32Array()
+		b2.resize(w * h)
+		for y: int in h:
+			for x: int in w:
+				var sum: float = 0.0
+				var n: int = 0
+				for dy: int in range(-3, 4):
+					for dx: int in range(-3, 4):
+						var xx: int = x + dx
+						var yy: int = y + dy
+						if xx >= 0 and xx < w and yy >= 0 and yy < h:
+							sum += a[yy * w + xx]
+							n += 1
+				b2[y * w + x] = sum / n
+		a = b2
 	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	for y: int in h:  # (soft edges: each pixel the mean of its 5×5 neighbours)
+	for y: int in h:
 		for x: int in w:
-			var sum: float = 0.0
-			var n: int = 0
-			for dy: int in range(-2, 3):
-				for dx: int in range(-2, 3):
-					var xx: int = x + dx
-					var yy: int = y + dy
-					if xx >= 0 and xx < w and yy >= 0 and yy < h:
-						sum += mask[yy * w + xx]
-						n += 1
-			img.set_pixel(x, y, Color(1, 1, 1, sum / n))
+			img.set_pixel(x, y, Color(1, 1, 1, a[y * w + x]))
 	_fish = ImageTexture.create_from_image(img)
 	return _fish
 

@@ -22,7 +22,7 @@ const SEASON_FORAGE: Dictionary = {"spring": ["bamboo_shoot", "yomogi", "ume"], 
 const ANY_FORAGE: Array[String] = ["koke", "honey"]
 const RARE_FORAGE: Dictionary = {"forest": "honeycomb", "mountain": "ancient_tea"}
 const DIG_LOOT: Array = [["clay", 30.0, 2, 4], ["iron_ore", 20.0, 1, 3], ["stone", 25.0, 2, 5], ["koke", 12.0, 1, 3],
-	["lost_kanzashi", 7.0, 1, 1], ["koban", 3.0, 1, 1], ["land_deed", 3.0, 1, 1]]
+	["lost_kanzashi", 7.0, 1, 1], ["koban", 3.0, 1, 1], ["land_deed", 1.0, 1, 1]]
 
 var game: GameState
 

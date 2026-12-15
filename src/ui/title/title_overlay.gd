@@ -127,9 +127,13 @@ func _show_settings(on: bool) -> void:
 	if _panel != null:  # (wider while the settings show: room for the two columns)
 		_panel.offset_left = -380 if on else -170
 		_panel.offset_right = 380 if on else 170
-		_panel.offset_top = -270 if on else -170
-		_panel.offset_bottom = 270 if on else 170
-	_settings_scroll.custom_minimum_size = Vector2(0, 330) if on else Vector2.ZERO
+		# (D710, the owner: "why so much space at the bottom? smaller, never off the screen": as tall as what it holds,
+		# centred, growing both ways)
+		_panel.offset_top = -10 if on else -170
+		_panel.offset_bottom = 10 if on else 170
+	_settings_scroll.custom_minimum_size = Vector2.ZERO
+	if _panel != null:
+		_panel.reset_size.call_deferred()
 	if _back != null:
 		_back.visible = on
 	if _shade != null:  # (the game behind quieter: nothing reads through the settings)
@@ -162,7 +166,8 @@ func _build_settings() -> void:
 	var right := ScrollContainer.new()
 	right.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.custom_minimum_size = Vector2(460, 310)
+	right.custom_minimum_size = Vector2(460, 0)
+	right.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	body.add_child(right)
 	_sec = VBoxContainer.new()
 	_sec.add_theme_constant_override(&"separation", 8)
@@ -387,5 +392,12 @@ func _process(_delta: float) -> void:
 	var want: float = 0.0
 	if _settings.visible:
 		want = minf(_settings.get_combined_minimum_size().y, get_viewport().get_visible_rect().size.y - SETTINGS_SPARE)
-	if not is_equal_approx(_settings_scroll.custom_minimum_size.y, want):
+	var loose: bool = _panel != null and _panel.size.y > _panel.get_combined_minimum_size().y + 1.0
+	if not is_equal_approx(_settings_scroll.custom_minimum_size.y, want) or loose:
 		_settings_scroll.custom_minimum_size.y = want
+		if _panel != null:
+			_panel.reset_size()  # (D710: it shrinks back to what it holds too)
+			_panel.offset_top = -_panel.size.y * 0.5
+			_panel.offset_bottom = _panel.size.y * 0.5
+			_panel.offset_left = -_panel.size.x * 0.5
+			_panel.offset_right = _panel.size.x * 0.5

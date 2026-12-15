@@ -8006,3 +8006,73 @@ kodama rattles its head now and then, says a few words over it, and when met bow
 (D697, after the captures: the ridge is found from the building's own wide, low parts (its roof slopes and ridge beam),
 not its whole box: the roof mascots (the big daikon, the dango skewer, the matcha bowl) and overlays (the sale bar)
 had lifted the signs far above the roofs. With a mascot the sign stands beside it along the ridge, a little smaller.)
+
+## D703 — An order's notice shows what to get and goes there (15 Dec 2026)
+The owner: "this notice needs a clear icon; a click goes to the right place and opens the store at the exact section,
+the card the player has to buy blinking". An order that can't be delivered tells its first missing good's fix
+(short_fix, the steps why_short follows): its picture beside the customer's face; a click opens Tama's store on the tab
+(seeds, trees, factories, animal pens, waters) with that card blinking gold and scrolled into view
+(CatalogWindow.highlight), or goes to the farm's own building site (the camera on it, glowing), or opens the workshop.
+
+## D704 — Old Tetsu hired for 30 game days (15 Dec 2026)
+The owner: "no paying Tetsu to fish again, we hired him; but ×3 his price, hired for 30 days (game time); hire as much
+as wanted while he's there; with 12/12 he walks to every stall, store and restaurant until all is delivered; all full:
+he waits; the player can collect too". A hire is 900 for 30 game days (hired again any time, the days added on); while
+hired he fishes whenever his bag has room. A full bag at level 3 goes round every place that takes its fish (up to 12
+stops); if nothing could be shelved he waits and tries again a minute later. Saves from before have their 30 days start
+at his next catch. His card: Collect (whenever his bag has fish), days left, Hire 30 more days.
+
+## D705 — Staff fill the empty places of a list when changes are allowed (15 Dec 2026)
+The owner: "with staff, an empty place on the list and the allow-changes switch on, they should fill the empty places
+too". seller_swap with no "out" fills a free place (the place's room per good), the dearest good the storehouse has for
+it, one a turn.
+
+## D706 — Hide on the front view (15 Dec 2026)
+A Hide button (and H) on a place's front-view card; an eye at the corner brings it back. Photos are taken without it.
+
+## D707 — A claimed reward's tick no longer looks clickable (15 Dec 2026)
+
+## D708 — The port can be bought (15 Dec 2026)
+The owner: "a bug buying this land: old code; we buy the water in parts now". The D92 rule that the port needs the sea
+opened (buy and rent) is gone.
+
+## D709 — One pop-up at a time, the one under it back after (15 Dec 2026)
+The owner: "the language list opened behind the settings; check one modal at a time for the whole game: while one is
+open no other shows over it, and closing a child brings the mother back". ModalGate.join keeps a stack: a new pop-up
+makes the one showing step aside (hidden); when it goes, the one under it shows again; one hidden by its own code (a map
+toggled off) is never brought back by the stack. Every pop-up that joins the modal group (windows, cards, pickers,
+books, the map…) follows it. The card picker joins it and always sits a layer above what opened it.
+
+## D710 — Settings as tall as what it holds (15 Dec 2026)
+The panel no longer keeps a fixed 540 px: it fits its sections (centred, both ways) and shrinks back.
+
+## D711 — The fish shadow: the old soft oval with a blurred, forked tail (15 Dec 2026)
+
+## D712 — Land deeds from the town hall (15 Dec 2026)
+The owner: "the town hall is where the player requests land deeds: materials, coins, kokorozuke and a wait; so the
+drops of deeds less". Click the town hall: one deed a request (coins 1200 + 400 a deed issued, kokorozuke 15 + 5 a
+deed, 8 planks, 10 stone, 4 iron ore, 4 rope; 15 minutes); a notice when it's ready; Collect. Drops made rarer: the
+farm's material drops (weight 6 → 2), a challenge reward (6% → 2%), the grand pack (2 → 1), digging in the wilds (3 → 1).
+
+## D713 — The sign under the building's roof figure, one piece (15 Dec 2026)
+The owner: "the daikon on the roof belongs to the building's art, and so does the banner: it should include that
+figure, centred and attached; only the words change with the language". A building with a roof figure (the small
+things standing above its ridge) has its sign centred under it, the figure lifted to stand on the sign's top; the sign
+then shows the name only (the figure is its picture).
+
+## D714 — Staff name tags bigger and outlined; night helpers' tags over them (15 Dec 2026)
+Staff plates are 1.375× with their words outlined in warm light, so staff read apart from customers. A night helper's
+tag counted the float twice (its height and its model's): now over their head.
+
+## D715 — Both hands: holding, eating, arms at rest (15 Dec 2026)
+The owner: "both hands empty, the right holds what was bought; the right holding an umbrella, the left holds it; food and
+drink in the hand, not a box; a sitting hold and an eating pose; the idle and sitting arms closer to the body". HandHold
+has a hold for each hand; hold_item picks the right, or the left when the right is busy (a customer who came with an
+umbrella now shows what they bought in the left). Food and drink bought are held, with no paper bag at the hip. Seated
+customers bring their bowl or cup to the mouth and down. An empty arm of a character standing or sitting still rests
+half way closer in by the body.
+
+## D716 — "The town has one already" was the lost-and-found's (15 Dec 2026)
+The notice the owner saw came from a customer dropping something when enough lost things lay about already (refused
+"limit"), asked through the player's own request path, so its refusal was shown. The world's own requests (a customer's
+drop, Old Tetsu's catches) are asked quietly now.

@@ -345,14 +345,14 @@ msgstr "四次一次"
 msgid "1 in 5 buyers takes one more"
 msgstr "每5位顾客有1位多买一件"
 
+msgid "1 land deed"
+msgstr "1 张地契"
+
 msgid "10% more coins on each sale"
 msgstr "每次售卖多得10%金币"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "每级采集所得多10%。"
-
-msgid "2 land deeds"
-msgstr "2 张地契"
 
 msgid "2% more XP from everything a rank."
 msgstr "每级所有经验多2%。"
@@ -429,8 +429,8 @@ msgstr "渔夫"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "渔夫只在你买下的水域钓鱼。"
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
-msgstr "一位渔夫。雇他后，他白天在这片水域钓鱼，直到袋里有12条；渔获由你收取。"
+msgid "A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "一位渔夫。雇他30天，他白天在这片水域钓鱼，直到袋里有12条；渔获由你收取。"
 
 msgid "A furnished room"
 msgstr "布置好的房间"
@@ -476,6 +476,12 @@ msgstr "卖出一百件"
 
 msgid "A kodama, a tree spirit"
 msgstr "木灵，树之精灵"
+
+msgid "A land deed, drawn up and sealed by the town hall"
+msgstr "由镇公所拟定并盖章的地契"
+
+msgid "A land deed, sealed: into the storehouse."
+msgstr "盖好章的地契：放进仓库。"
 
 msgid "A legendary catch!"
 msgstr "传说级渔获！"
@@ -735,9 +741,6 @@ msgstr "允许用金币加速"
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
 
-msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
-msgstr "也来自每日挑战（不时的奖励）和豪华奖励包"
-
 msgid "Also gives"
 msgstr "还产出"
 
@@ -974,6 +977,9 @@ msgstr "蜂蜡"
 
 msgid "Beeswax candles"
 msgstr "蜂蜡蜡烛"
+
+msgid "Being drawn up: ready in %s"
+msgstr "拟定中：还需 %s"
 
 msgid "Bell cricket"
 msgstr "铃虫"
@@ -1695,8 +1701,8 @@ msgstr "从工坊和动物处收取 %d 件货物"
 msgid "Collect all"
 msgstr "全部收取"
 
-msgid "Collect first"
-msgstr "先收取"
+msgid "Collect your land deed"
+msgstr "领取地契"
 
 msgid "Collected"
 msgstr "领取"
@@ -2070,6 +2076,9 @@ msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
 msgid "Drag to turn it"
 msgstr "拖动旋转"
 
+msgid "Drawn up in %s"
+msgstr "拟定需 %s"
+
 msgid "Draws visitors to the market"
 msgstr "为市场招来游客"
 
@@ -2111,6 +2120,9 @@ msgstr "每次照料都算。"
 
 msgid "Each crate counts."
 msgstr "每个货箱都算。"
+
+msgid "Each deed the town hall issues makes the next a little dearer."
+msgstr "每发一张地契，下一张就会贵一点。"
 
 msgid "Each feeding counts."
 msgstr "每次喂食都算。"
@@ -3255,6 +3267,9 @@ msgstr "鹭"
 msgid "Hibi"
 msgstr "日日"
 
+msgid "Hide (H)"
+msgstr "隐藏 (H)"
+
 msgid "Hide the interface"
 msgstr "隐藏界面"
 
@@ -3276,11 +3291,11 @@ msgstr "提示：%s"
 msgid "Hint: what to do next"
 msgstr "提示：下一步做什么"
 
-msgid "Hire"
-msgstr "雇用"
-
 msgid "Hire 2 farm helpers for the day"
 msgstr "雇2个白天的农场帮手"
+
+msgid "Hire 30 more days"
+msgstr "再雇30天"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "雇一个渔夫（做“钓鱼”的帮手）"
@@ -3293,6 +3308,9 @@ msgstr "为%s雇一名店员"
 
 msgid "Hire for"
 msgstr "雇用费用"
+
+msgid "Hire for 30 days"
+msgstr "雇用30天"
 
 msgid "Hire for here"
 msgstr "雇来这里"
@@ -3318,11 +3336,17 @@ msgstr "已雇用"
 msgid "Hired for %d銭 · %d a day"
 msgstr "雇用费%d銭 · 每天%d"
 
+msgid "Hired: %d days left."
+msgstr "雇用中：还剩 %d 天。"
+
 msgid "Hiring"
 msgstr "雇用"
 
 msgid "Hiro"
 msgstr "浩"
+
+msgid "His bag is full: %d of %d."
+msgstr "袋子满了：%d/%d 条。"
 
 msgid "Holds"
 msgstr "可放置"
@@ -3542,6 +3566,9 @@ msgstr "现在还是白天：晚上7点入夜，大约还有%d分钟。"
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "风大：轻便座椅和阳伞不能用。"
+
+msgid "It needs"
+msgstr "所需"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "需要照料才能再次结果，在那之前不会结果。"
@@ -3812,6 +3839,12 @@ msgstr "钓到稀有或更好的渔获"
 
 msgid "Land deed"
 msgstr "地契"
+
+msgid "Land deeds"
+msgstr "地契"
+
+msgid "Land deeds buy more land at the land office. You have %d."
+msgstr "地契可在土地役所购买更多土地。你有 %d 张。"
 
 msgid "Land for rent"
 msgstr "土地出租"
@@ -4764,6 +4797,9 @@ msgstr "通知"
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "现在是%s。作物和作坊按自己的时间走；光线、客人和集市的一天会变动。"
 
+msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
+msgstr "偶尔也来自每日挑战、豪华奖励包和野外挖掘"
+
 msgid "Now! Click!"
 msgstr "就是现在！点击！"
 
@@ -4830,11 +4866,8 @@ msgstr "老铁"
 msgid "Old Tetsu fishes by lantern light at night now."
 msgstr "铁爷爷现在夜里也提着灯笼钓鱼了。"
 
-msgid "Old Tetsu fishes here now."
-msgstr "铁爷爷现在在这里钓鱼了。"
-
-msgid "Old Tetsu goes back to his fishing."
-msgstr "老铁回去钓鱼了。"
+msgid "Old Tetsu fishes here for %d days."
+msgstr "老铁会在这里钓 %d 天。"
 
 msgid "Old Tetsu is level %d now."
 msgstr "铁爷爷现在是%d级了。"
@@ -5589,6 +5622,12 @@ msgstr "已租用：每天%s，午夜支付。"
 msgid "Replace"
 msgstr "替换"
 
+msgid "Request a land deed"
+msgstr "申请地契"
+
+msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
+msgstr "在市场的镇公所申请：钱、心付、材料和等待"
+
 msgid "Requests and orders"
 msgstr "请求与订单"
 
@@ -5618,9 +5657,6 @@ msgstr "休息中"
 
 msgid "Resting · %s"
 msgstr "休息中 · %s"
-
-msgid "Resting: %d of %d in his bag."
-msgstr "休息中：袋里 %d/%d 条。"
 
 msgid "Restocked"
 msgstr "补货"
@@ -5961,9 +5997,6 @@ msgstr "出售：%s"
 msgid "Senbei"
 msgstr "仙贝"
 
-msgid "Send him fishing again"
-msgstr "再派他去钓鱼"
-
 msgid "Serow"
 msgstr "羚羊"
 
@@ -6074,6 +6107,9 @@ msgstr "店铺需要客人，客人需要住处。"
 
 msgid "Shovel"
 msgstr "铁锹"
+
+msgid "Show the card (H)"
+msgstr "显示卡片 (H)"
 
 msgid "Show the interface"
 msgstr "显示界面"
@@ -6968,6 +7004,9 @@ msgstr "小镇"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人们搬走了。"
+
+msgid "The town hall is drawing up your land deed."
+msgstr "镇公所正在拟定你的地契。"
 
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
@@ -7895,6 +7934,9 @@ msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我去钓鱼吧。"
+
+msgid "Your land deed is ready at the town hall"
+msgstr "镇公所的地契已准备好"
 
 msgid "Your paddies"
 msgstr "你的水田"

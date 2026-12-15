@@ -345,14 +345,14 @@ msgstr "1 из 4"
 msgid "1 in 5 buyers takes one more"
 msgstr "1 из 5 покупателей берёт ещё один"
 
+msgid "1 land deed"
+msgstr "1 купчая"
+
 msgid "10% more coins on each sale"
 msgstr "На 10% больше монет за каждую продажу"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "На 10% больше с каждой находки за ранг."
-
-msgid "2 land deeds"
-msgstr "2 купчие"
 
 msgid "2% more XP from everything a rank."
 msgstr "На 2% больше опыта за всё за ранг."
@@ -429,8 +429,8 @@ msgstr "Рыбак"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Рыбак ловит только в купленных водах."
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
-msgstr "Рыбак. Нанятый, он ловит здесь днём, пока в мешке не будет 12; улов забираете вы."
+msgid "A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "Рыбак. Нанятый на 30 дней, ловит здесь днём, пока в мешке не будет 12; улов забираете вы."
 
 msgid "A furnished room"
 msgstr "Обставленная комната"
@@ -476,6 +476,12 @@ msgstr "Сто продаж"
 
 msgid "A kodama, a tree spirit"
 msgstr "Кодама, дух деревьев"
+
+msgid "A land deed, drawn up and sealed by the town hall"
+msgstr "Купчая, составленная и скреплённая печатью в управе"
+
+msgid "A land deed, sealed: into the storehouse."
+msgstr "Купчая с печатью: на склад."
 
 msgid "A legendary catch!"
 msgstr "Легендарный улов!"
@@ -735,9 +741,6 @@ msgstr "Разрешить ускорять за монеты"
 msgid "Already at its highest level."
 msgstr "Уже максимальный уровень."
 
-msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
-msgstr "Также из заданий дня (иногда в награду) и великих наборов наград"
-
 msgid "Also gives"
 msgstr "Также даёт"
 
@@ -974,6 +977,9 @@ msgstr "Пчелиный воск"
 
 msgid "Beeswax candles"
 msgstr "Восковые свечи"
+
+msgid "Being drawn up: ready in %s"
+msgstr "Составляется: готово через %s"
 
 msgid "Bell cricket"
 msgstr "Сверчок-колокольчик"
@@ -1695,8 +1701,8 @@ msgstr "Собрать товаров из мастерских и от живо
 msgid "Collect all"
 msgstr "Собрать всё"
 
-msgid "Collect first"
-msgstr "Сначала заберите"
+msgid "Collect your land deed"
+msgstr "Забрать купчую"
 
 msgid "Collected"
 msgstr "Забрано"
@@ -2070,6 +2076,9 @@ msgstr "Тяните, чтобы двигать · правой кнопкой �
 msgid "Drag to turn it"
 msgstr "Тяните, чтобы повернуть"
 
+msgid "Drawn up in %s"
+msgstr "Составляется за %s"
+
 msgid "Draws visitors to the market"
 msgstr "Привлекает гостей на рынок"
 
@@ -2111,6 +2120,9 @@ msgstr "Считается каждый уход."
 
 msgid "Each crate counts."
 msgstr "Считается каждый ящик."
+
+msgid "Each deed the town hall issues makes the next a little dearer."
+msgstr "Каждая выданная купчая делает следующую чуть дороже."
 
 msgid "Each feeding counts."
 msgstr "Считается каждая кормёжка."
@@ -3255,6 +3267,9 @@ msgstr "Цапля"
 msgid "Hibi"
 msgstr "Хиби"
 
+msgid "Hide (H)"
+msgstr "Скрыть (H)"
+
 msgid "Hide the interface"
 msgstr "Скрыть интерфейс"
 
@@ -3276,11 +3291,11 @@ msgstr "Подсказка: %s"
 msgid "Hint: what to do next"
 msgstr "Подсказка: что делать дальше"
 
-msgid "Hire"
-msgstr "Нанять"
-
 msgid "Hire 2 farm helpers for the day"
 msgstr "Нанять 2 дневных помощника"
+
+msgid "Hire 30 more days"
+msgstr "Нанять ещё на 30 дней"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Нанять рыбака (помощник на «Рыбалке»)"
@@ -3293,6 +3308,9 @@ msgstr "Наймите продавца в: %s"
 
 msgid "Hire for"
 msgstr "Нанять за"
+
+msgid "Hire for 30 days"
+msgstr "Нанять на 30 дней"
 
 msgid "Hire for here"
 msgstr "Нанять сюда"
@@ -3318,11 +3336,17 @@ msgstr "Нанятые"
 msgid "Hired for %d銭 · %d a day"
 msgstr "Наём %d銭 · %d в день"
 
+msgid "Hired: %d days left."
+msgstr "Нанят: осталось %d дн."
+
 msgid "Hiring"
 msgstr "Найм"
 
 msgid "Hiro"
 msgstr "Хиро"
+
+msgid "His bag is full: %d of %d."
+msgstr "Мешок полон: %d из %d."
 
 msgid "Holds"
 msgstr "Вмещает"
@@ -3542,6 +3566,9 @@ msgstr "Ещё день: ночь наступит в 19:00, примерно ч
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Ветрено: лёгкие сиденья и зонтики не используются."
+
+msgid "It needs"
+msgstr "Нужно"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Нужен уход, прежде чем снова будет урожай: до тех пор плодов нет."
@@ -3812,6 +3839,12 @@ msgstr "Поймайте редкий улов или лучше"
 
 msgid "Land deed"
 msgstr "Купчая на землю"
+
+msgid "Land deeds"
+msgstr "Купчие"
+
+msgid "Land deeds buy more land at the land office. You have %d."
+msgstr "Купчие покупают землю в земельной управе. У вас %d."
 
 msgid "Land for rent"
 msgstr "Земля в аренду"
@@ -4764,6 +4797,9 @@ msgstr "Уведомления"
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "Сейчас %s. Посевы и мастерские идут своим временем; меняются свет, покупатели и рыночный день."
 
+msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
+msgstr "Иногда — из заданий дня, великих наборов и раскопок в дикой природе"
+
 msgid "Now! Click!"
 msgstr "Сейчас! Жмите!"
 
@@ -4830,11 +4866,8 @@ msgstr "Старый Тэцу"
 msgid "Old Tetsu fishes by lantern light at night now."
 msgstr "Старый Тэцу теперь рыбачит ночью при свете фонаря."
 
-msgid "Old Tetsu fishes here now."
-msgstr "Старый Тэцу теперь рыбачит здесь."
-
-msgid "Old Tetsu goes back to his fishing."
-msgstr "Старый Тэцу снова рыбачит."
+msgid "Old Tetsu fishes here for %d days."
+msgstr "Старый Тэцу рыбачит здесь %d дн."
 
 msgid "Old Tetsu is level %d now."
 msgstr "Старый Тэцу теперь уровня %d."
@@ -5589,6 +5622,12 @@ msgstr "В аренде: %s в день, оплата в полночь."
 msgid "Replace"
 msgstr "Заменить"
 
+msgid "Request a land deed"
+msgstr "Запросить купчую"
+
+msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
+msgstr "Запрашивается в управе рынка: монеты, кокородзукэ, материалы и ожидание"
+
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
 
@@ -5618,9 +5657,6 @@ msgstr "Отдыхает"
 
 msgid "Resting · %s"
 msgstr "Отдыхает · %s"
-
-msgid "Resting: %d of %d in his bag."
-msgstr "Отдыхает: в мешке %d из %d."
 
 msgid "Restocked"
 msgstr "Пополнено"
@@ -5961,9 +5997,6 @@ msgstr "Продаёт: %s"
 msgid "Senbei"
 msgstr "Сэнбэй"
 
-msgid "Send him fishing again"
-msgstr "Снова отправить рыбачить"
-
 msgid "Serow"
 msgstr "Серау"
 
@@ -6074,6 +6107,9 @@ msgstr "Лавкам нужны покупатели, а покупателям 
 
 msgid "Shovel"
 msgstr "Лопата"
+
+msgid "Show the card (H)"
+msgstr "Показать карточку (H)"
 
 msgid "Show the interface"
 msgstr "Показать интерфейс"
@@ -6968,6 +7004,9 @@ msgstr "Город"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "С тех пор как прекратился праздник фонарей, город внизу затих. Лавки закрылись, люди уехали."
+
+msgid "The town hall is drawing up your land deed."
+msgstr "Управа составляет вашу купчую."
 
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
@@ -7895,6 +7934,9 @@ msgstr "Ваша бабушка делала лучшие моти в город
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Ваши помощники нашли её в камышах? Моя счастливая блесна! Пойдём рыбачить, друг."
+
+msgid "Your land deed is ready at the town hall"
+msgstr "Ваша купчая готова в управе"
 
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"

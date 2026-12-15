@@ -612,12 +612,16 @@ func _height() -> float:
 
 ## Onto the model's roof: its feet on the ridge, running along the ridge (the longer way), sized to it.
 ## D697: the ridge is found from the building's own wide parts (the roof's slopes, its ridge beam: at least 40% of its
-## footprint across, and not a whole-height piece); small things standing above the ridge are its roof prop (the big
-## daikon, the dango skewer, the matcha bowl), and the sign stands beside them along the ridge, smaller, so both show.
-## Overlays added on the building (its sale bar, markers: unnamed "@" nodes) never count.
+## footprint across, and not a whole-height piece). Overlays added on the building (its sale bar, markers: unnamed "@"
+## nodes) never count.
+## D713 (the owner: "the daikon on the roof belongs to the building's art, and so does the banner: it should include
+## that iconic figure, centred and attached to the art; only its words change with the language"): small things standing
+## above the ridge are the building's roof figure; the sign stands centred under it, and the figure is lifted to stand on
+## the sign's top, one piece (the sign then shows the name only: the figure is its picture).
 func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 	var inv: Transform3D = model.global_transform.affine_inverse()
 	var parts: Array[AABB] = []
+	var nodes: Array[MeshInstance3D] = []
 	var whole := AABB()
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
@@ -627,44 +631,55 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 		var b: AABB = inv * mi.global_transform * mi.get_aabb()
 		whole = b if parts.is_empty() else whole.merge(b)
 		parts.append(b)
+		nodes.append(mi)
 	if parts.is_empty():
 		return
 	var span: float = maxf(whole.size.x, whole.size.z)
 	var ridge_top: float = -INF
-	var roof := AABB()
-	var roof_found := false
 	for b: AABB in parts:  # (the roof: wide, and not a piece running the building's whole height)
 		if maxf(b.size.x, b.size.z) >= span * 0.4 and b.size.y <= maxf(2.5, whole.size.y * 0.5):
 			ridge_top = maxf(ridge_top, b.end.y)
 	if ridge_top == -INF:
 		ridge_top = whole.end.y
+	var roof := AABB()
+	var roof_found := false
 	for b: AABB in parts:
 		if b.end.y >= ridge_top - whole.size.y * 0.3 and maxf(b.size.x, b.size.z) >= span * 0.4 and b.end.y <= ridge_top + 0.01:
 			roof = b if not roof_found else roof.merge(b)
 			roof_found = true
 	var box: AABB = roof if roof_found else whole
-	var prop := AABB()
-	var has_prop := false
-	for b: AABB in parts:  # (small things standing above the ridge: its roof prop)
-		if b.end.y > ridge_top + 0.3 and maxf(b.size.x, b.size.z) < span * 0.4:
-			prop = b if not has_prop else prop.merge(b)
-			has_prop = true
+	var figure := AABB()
+	var figure_nodes: Array[MeshInstance3D] = []
+	for i: int in parts.size():  # (small things standing above the ridge: the building's roof figure)
+		var b: AABB = parts[i]
+		if b.end.y > ridge_top + 0.3 and b.position.y > ridge_top - 1.0 and maxf(b.size.x, b.size.z) < span * 0.4:
+			figure = b if figure_nodes.is_empty() else figure.merge(b)
+			figure_nodes.append(nodes[i])
+	var has_figure: bool = not figure_nodes.is_empty()
+	if has_figure and _icon != null:  # (the figure is its picture: the board keeps the name only)
+		_icon = null
+		_build()
 	var s: float = maxf(0.01, model.scale.y)
 	var along_z: bool = box.size.z > box.size.x * 1.1
 	var ridge: float = (box.size.z if along_z else box.size.x) * s
 	var most: float = 1.1 if shape in ["kanban", "noren", "nobori", "sugidama", "umbrella"] else 0.75  # (tall and round ones smaller)
-	var room: float = ridge * (0.45 if has_prop else 0.82)
-	var fit: float = clampf(room / maxf(0.5, _board_w + 0.4), 0.35, most * (0.8 if has_prop else 1.0))
+	var fit: float = clampf(ridge * 0.7 / maxf(0.5, _board_w + 0.4), 0.35, most)
 	var centre: Vector3 = box.get_center()
-	if has_prop:  # (beside the roof prop, along the ridge, on the side with more room)
-		var pc: Vector3 = prop.get_center()
-		var off: float = (box.size.z if along_z else box.size.x) * 0.27
+	if has_figure:  # (centred under the figure, along the ridge)
 		if along_z:
-			centre.z += off if pc.z <= box.get_center().z else -off
+			centre.z = figure.get_center().z
 		else:
-			centre.x += off if pc.x <= box.get_center().x else -off
+			centre.x = figure.get_center().x
 	position = Vector3(centre.x, ridge_top - 0.04 / s + (_height() * 0.5 + _feet) * fit / s, centre.z)
 	basis = Basis(Vector3.UP, PI / 2.0 if along_z else 0.0).scaled(Vector3.ONE * fit / s)
+	if has_figure:  # (the figure up onto the sign's top edge: standing on it)
+		var sign_top: float = position.y + (_height() * 0.5 + 0.08) * fit / s
+		var rise: float = sign_top - figure.position.y
+		if rise > 0.0:
+			for mi: MeshInstance3D in figure_nodes:
+				if not mi.has_meta(&"lifted"):
+					mi.set_meta(&"lifted", true)
+					mi.global_position += model.global_basis * Vector3(0, rise, 0)
 
 
 ## The language changed: the sign made again to its name's new width.

@@ -1150,6 +1150,7 @@ func _reward_button(e: Dictionary) -> Button:
 		b.modulate = Color(1, 1, 1, 0.75) if not claimed else Color.WHITE
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_ARROW
+		b.disabled = claimed  # (D707, the owner: "the ✓ shouldn't look clickable once done": no glow, no hover)
 	var n: int = int(e.get("reward_n", 0))
 	if n > 1 and not claimed:
 		var tag: Label = UiStyle.label("+%d" % n, 8, Color("ffd27a"))

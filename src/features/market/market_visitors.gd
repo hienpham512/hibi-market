@@ -344,7 +344,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	if own_umbrella:
 		var held: Node3D = _held_umbrella(profile.character.height_m)
 		var bought := Node3D.new()
-		bought.name = "Bought"  # (D535: they came with it: nothing more to open)
+		bought.name = "OwnUmbrella"  # (D535: they came with it; D715: a good bought later goes in the other hand)
 		bought.add_child(held)
 		c.add_child(bought)
 		_umbrella_in_hand(c, held, profile.character.height_m)  # (D591)
@@ -583,6 +583,9 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
 	if t == null or c.get_node_or_null("Bought") != null:
 		return
+	var style0: String = String(USE_STYLE.get(String(t.id), "carry"))
+	if style0 == "umbrella" and c.get_node_or_null("OwnUmbrella") != null:
+		return  # (an umbrella already in hand: not a second)
 	if item.is_empty() or Icons.get_icon(item) == null:
 		return  # (D536: the very good they bought, or nothing)
 	var style: String = String(USE_STYLE.get(String(t.id), "carry"))
@@ -622,7 +625,14 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 		_umbrella_in_hand(c, in_hand, tall)
 	elif in_hand != null:
 		in_hand.position = Vector3(0.0, 0.1, 0.06)  # (the good just above the fist)
-		c.hold_item(u, in_hand, 1.0)
+		var hand: HandHold = c.hold_item(u, in_hand, 1.0)
+		# (D715, the owner: "food and drink are held in the hand, not a box like the vegetable store's": in a hand, no
+		# paper bag at the hip)
+		var it: ItemData = market.game.items.get(StringName(item)) as ItemData if market.game != null else null
+		if hand != null and it != null and it.kind == ItemData.Kind.PRODUCT:
+			var bag: Node = c.get_node_or_null("ShoppingBag")
+			if bag != null:
+				bag.queue_free()
 
 
 ## D591: the wagasa in the hand: its grip in the fist, the forearm up, the canopy over the head.
@@ -696,7 +706,9 @@ func _start_meal(c: MarketCharacter, seconds: float) -> void:
 		dish.add_child(food)
 	c.add_child(bowl)
 	dish.position = Vector3(0.0, 0.08, 0.05)
-	c.hold_item(bowl, dish, 1.0)
+	var eat_hand: HandHold = c.hold_item(bowl, dish, 1.0)
+	if eat_hand != null:  # (D715: seated, the bowl or cup goes up to the mouth and down)
+		eat_hand.eating = true
 	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
 	var bob := bowl.create_tween().set_loops(int(seconds / 0.8))  # (bowl up to the mouth and down)
 	bob.tween_property(bowl, ^"position:y", height * 0.5, 0.4).set_trans(Tween.TRANS_SINE)

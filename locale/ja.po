@@ -345,14 +345,14 @@ msgstr "4回に1回"
 msgid "1 in 5 buyers takes one more"
 msgstr "5人に1人がもう1つ買う"
 
+msgid "1 land deed"
+msgstr "土地の権利書1枚"
+
 msgid "10% more coins on each sale"
 msgstr "売るたびに10%多くの銭"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "ランクごとに採集物が10%増えます。"
-
-msgid "2 land deeds"
-msgstr "土地の権利書2枚"
 
 msgid "2% more XP from everything a rank."
 msgstr "ランクごとに経験値が2%増えます。"
@@ -429,8 +429,8 @@ msgstr "漁師さん"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "漁師が釣るのは買った水辺だけです。"
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
-msgstr "漁師です。雇うと昼のあいだ、この水辺で袋が12匹になるまで釣ります。獲物はあなたが受け取ります。"
+msgid "A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "漁師です。30日雇うと昼のあいだ、この水辺で袋が12匹になるまで釣ります。獲物はあなたが受け取ります。"
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
@@ -476,6 +476,12 @@ msgstr "百個売れた"
 
 msgid "A kodama, a tree spirit"
 msgstr "木霊、木の精"
+
+msgid "A land deed, drawn up and sealed by the town hall"
+msgstr "町役場が作り、判を押した土地の権利書"
+
+msgid "A land deed, sealed: into the storehouse."
+msgstr "判を押した権利書：蔵へ。"
 
 msgid "A legendary catch!"
 msgstr "伝説の大物！"
@@ -735,9 +741,6 @@ msgstr "お金で急がせてよい"
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
 
-msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
-msgstr "本日のお題（ときどきのご褒美）や特上のご褒美の包みからも"
-
 msgid "Also gives"
 msgstr "ほかに"
 
@@ -974,6 +977,9 @@ msgstr "蜜ろう"
 
 msgid "Beeswax candles"
 msgstr "蜜ろうそく"
+
+msgid "Being drawn up: ready in %s"
+msgstr "作成中：あと%s"
 
 msgid "Bell cricket"
 msgstr "鈴虫"
@@ -1695,8 +1701,8 @@ msgstr "工房や動物から品物を%d個集める"
 msgid "Collect all"
 msgstr "全部集める"
 
-msgid "Collect first"
-msgstr "先に受け取る"
+msgid "Collect your land deed"
+msgstr "権利書を受け取る"
 
 msgid "Collected"
 msgstr "受け取った"
@@ -2070,6 +2076,9 @@ msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイール
 msgid "Drag to turn it"
 msgstr "ドラッグで回す"
 
+msgid "Drawn up in %s"
+msgstr "作成に%s"
+
 msgid "Draws visitors to the market"
 msgstr "市場にお客さんを呼ぶ"
 
@@ -2111,6 +2120,9 @@ msgstr "世話1回ごとに数えます。"
 
 msgid "Each crate counts."
 msgstr "木箱1つごとに数えます。"
+
+msgid "Each deed the town hall issues makes the next a little dearer."
+msgstr "権利書を出すたびに、次は少し高くなります。"
 
 msgid "Each feeding counts."
 msgstr "えさやり1回ごとに数えます。"
@@ -3255,6 +3267,9 @@ msgstr "サギ"
 msgid "Hibi"
 msgstr "ひび"
 
+msgid "Hide (H)"
+msgstr "隠す (H)"
+
 msgid "Hide the interface"
 msgstr "画面の表示を隠す"
 
@@ -3276,11 +3291,11 @@ msgstr "ヒント：%s"
 msgid "Hint: what to do next"
 msgstr "ヒント：次にすること"
 
-msgid "Hire"
-msgstr "雇う"
-
 msgid "Hire 2 farm helpers for the day"
 msgstr "昼の手伝いを2人雇う"
+
+msgid "Hire 30 more days"
+msgstr "さらに30日雇う"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "漁師を雇う（「釣り」の手伝い）"
@@ -3293,6 +3308,9 @@ msgstr "%sに売り子を雇う"
 
 msgid "Hire for"
 msgstr "雇う費用"
+
+msgid "Hire for 30 days"
+msgstr "30日雇う"
 
 msgid "Hire for here"
 msgstr "ここ用に雇う"
@@ -3318,11 +3336,17 @@ msgstr "雇用中"
 msgid "Hired for %d銭 · %d a day"
 msgstr "雇用%d銭 · 1日%d"
 
+msgid "Hired: %d days left."
+msgstr "雇用中：あと%d日。"
+
 msgid "Hiring"
 msgstr "雇い入れ"
 
 msgid "Hiro"
 msgstr "ヒロ"
+
+msgid "His bag is full: %d of %d."
+msgstr "袋はいっぱい：%d/%d匹。"
 
 msgid "Holds"
 msgstr "置ける物"
@@ -3542,6 +3566,9 @@ msgstr "まだ昼です：夜は夜7時、あと約%d分で来ます。"
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "風が強い：軽い席や日傘は使えません。"
+
+msgid "It needs"
+msgstr "必要なもの"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "また実るには手入れが必要です。それまで実はなりません。"
@@ -3812,6 +3839,12 @@ msgstr "珍しい獲物以上を釣り上げる"
 
 msgid "Land deed"
 msgstr "土地の証文"
+
+msgid "Land deeds"
+msgstr "土地の権利書"
+
+msgid "Land deeds buy more land at the land office. You have %d."
+msgstr "権利書で土地役所の土地を買えます。手元に%d枚。"
 
 msgid "Land for rent"
 msgstr "貸地"
@@ -4764,6 +4797,9 @@ msgstr "お知らせ"
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "今は%s。作物と作業場は自分の時間で進みます。光、客、市場の一日が動きます。"
 
+msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
+msgstr "ときどき、その日のお題、特上の包み、野山の土掘りからも"
+
 msgid "Now! Click!"
 msgstr "今だ！クリック！"
 
@@ -4830,11 +4866,8 @@ msgstr "鉄じい"
 msgid "Old Tetsu fishes by lantern light at night now."
 msgstr "鉄じいは夜も提灯の灯りで釣るようになりました。"
 
-msgid "Old Tetsu fishes here now."
-msgstr "鉄じいがここで釣りを始めました。"
-
-msgid "Old Tetsu goes back to his fishing."
-msgstr "鉄じいが釣りに戻りました。"
+msgid "Old Tetsu fishes here for %d days."
+msgstr "鉄じいはここで%d日釣ります。"
 
 msgid "Old Tetsu is level %d now."
 msgstr "鉄じいはレベル%dになりました。"
@@ -5589,6 +5622,12 @@ msgstr "借りています：1日%s、真夜中に支払い。"
 msgid "Replace"
 msgstr "交代"
 
+msgid "Request a land deed"
+msgstr "権利書を申し込む"
+
+msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
+msgstr "市場の町役場で申し込み：銭、心付け、素材と待ち時間"
+
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
 
@@ -5618,9 +5657,6 @@ msgstr "休憩中"
 
 msgid "Resting · %s"
 msgstr "ひと休み中・%s"
-
-msgid "Resting: %d of %d in his bag."
-msgstr "休憩中：袋に%d/%d匹。"
 
 msgid "Restocked"
 msgstr "補充した"
@@ -5961,9 +5997,6 @@ msgstr "売り物：%s"
 msgid "Senbei"
 msgstr "せんべい"
 
-msgid "Send him fishing again"
-msgstr "また釣りに行ってもらう"
-
 msgid "Serow"
 msgstr "カモシカ"
 
@@ -6074,6 +6107,9 @@ msgstr "店にはお客が要る。お客には家が要る。"
 
 msgid "Shovel"
 msgstr "スコップ"
+
+msgid "Show the card (H)"
+msgstr "カードを表示 (H)"
 
 msgid "Show the interface"
 msgstr "画面の表示を出す"
@@ -6968,6 +7004,9 @@ msgstr "町"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "灯籠祭りがなくなってから、下の町はすっかり静かになった。店は閉まり、人は去っていった。"
+
+msgid "The town hall is drawing up your land deed."
+msgstr "町役場が権利書を作っています。"
 
 msgid "The town has one already."
 msgstr "町にはもうあります。"
@@ -7895,6 +7934,9 @@ msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あ
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！一緒に釣りに行こう、友よ。"
+
+msgid "Your land deed is ready at the town hall"
+msgstr "町役場で権利書ができました"
 
 msgid "Your paddies"
 msgstr "あなたの田んぼ"

@@ -63,7 +63,7 @@ func test_the_market_needs_its_waters() -> void:
 	var r: BackendResult = _ask(&"place_piece", {"id": "lantern_boat_stall", "x": 30, "z": 30, "turn": 0})
 	assert_eq(r.error, &"water_closed", "boat stalls need the river")
 	game.land_plots = ["west_town"]
-	assert_eq(_ask(&"buy_plot", {"plot": "port"}).error, &"water_closed", "the port needs the sea")
+	assert_true(_ask(&"buy_plot", {"plot": "port"}).error != &"water_closed", "D708: the port is land: the sea need not be opened")
 	_teardown()
 
 

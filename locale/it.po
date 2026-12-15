@@ -345,14 +345,14 @@ msgstr "1 su 4"
 msgid "1 in 5 buyers takes one more"
 msgstr "1 cliente su 5 ne prende uno in più"
 
+msgid "1 land deed"
+msgstr "1 atto di proprietà"
+
 msgid "10% more coins on each sale"
 msgstr "10% di monete in più a ogni vendita"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "10% in più da ogni raccolta per grado."
-
-msgid "2 land deeds"
-msgstr "2 atti di proprietà"
 
 msgid "2% more XP from everything a rank."
 msgstr "2% di PE in più da tutto per grado."
@@ -429,8 +429,8 @@ msgstr "Un pescatore"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "Un pescatore pesca solo nelle acque comprate."
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
-msgstr "Un pescatore. Assunto, pesca qui di giorno finché il sacco ne ha 12; raccogli tu il pescato."
+msgid "A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "Un pescatore. Assunto per 30 giorni, pesca qui di giorno finché il sacco ne ha 12; raccogli tu il pescato."
 
 msgid "A furnished room"
 msgstr "Una stanza arredata"
@@ -476,6 +476,12 @@ msgstr "Cento vendite"
 
 msgid "A kodama, a tree spirit"
 msgstr "Un kodama, uno spirito degli alberi"
+
+msgid "A land deed, drawn up and sealed by the town hall"
+msgstr "Un atto di proprietà, redatto e sigillato dal municipio"
+
+msgid "A land deed, sealed: into the storehouse."
+msgstr "Un atto sigillato: nel magazzino."
 
 msgid "A legendary catch!"
 msgstr "Una cattura leggendaria!"
@@ -735,9 +741,6 @@ msgstr "Permetti di accelerare con monete"
 msgid "Already at its highest level."
 msgstr "È già al livello massimo."
 
-msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
-msgstr "Anche dalle sfide del giorno (ogni tanto come premio) e dai grandi pacchi premio"
-
 msgid "Also gives"
 msgstr "Dà anche"
 
@@ -974,6 +977,9 @@ msgstr "Cera d'api"
 
 msgid "Beeswax candles"
 msgstr "Candele di cera"
+
+msgid "Being drawn up: ready in %s"
+msgstr "In redazione: pronto tra %s"
 
 msgid "Bell cricket"
 msgstr "Grillo campanella"
@@ -1695,8 +1701,8 @@ msgstr "Raccogliere %d prodotti da laboratori e animali"
 msgid "Collect all"
 msgstr "Raccogli tutto"
 
-msgid "Collect first"
-msgstr "Prima raccogli"
+msgid "Collect your land deed"
+msgstr "Ritira il tuo atto"
 
 msgid "Collected"
 msgstr "Ritirato"
@@ -2070,6 +2076,9 @@ msgstr "Trascina per muovere · trascina col destro per ruotare e inclinare · r
 msgid "Drag to turn it"
 msgstr "Trascina per ruotarlo"
 
+msgid "Drawn up in %s"
+msgstr "Redatto in %s"
+
 msgid "Draws visitors to the market"
 msgstr "Attira visitatori al mercato"
 
@@ -2111,6 +2120,9 @@ msgstr "Ogni cura conta."
 
 msgid "Each crate counts."
 msgstr "Ogni cassa conta."
+
+msgid "Each deed the town hall issues makes the next a little dearer."
+msgstr "Ogni atto rilasciato rende il successivo un po' più caro."
 
 msgid "Each feeding counts."
 msgstr "Ogni pasto conta."
@@ -3255,6 +3267,9 @@ msgstr "Airone"
 msgid "Hibi"
 msgstr "Hibi"
 
+msgid "Hide (H)"
+msgstr "Nascondi (H)"
+
 msgid "Hide the interface"
 msgstr "Nascondi l'interfaccia"
 
@@ -3276,11 +3291,11 @@ msgstr "Indizio: %s"
 msgid "Hint: what to do next"
 msgstr "Suggerimento: cosa fare ora"
 
-msgid "Hire"
-msgstr "Assumi"
-
 msgid "Hire 2 farm helpers for the day"
 msgstr "Assumere 2 aiutanti di giorno"
+
+msgid "Hire 30 more days"
+msgstr "Assumi per altri 30 giorni"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Assumere un pescatore (un aiutante su Pesca)"
@@ -3293,6 +3308,9 @@ msgstr "Assumi un venditore per %s"
 
 msgid "Hire for"
 msgstr "Assumi per"
+
+msgid "Hire for 30 days"
+msgstr "Assumi per 30 giorni"
 
 msgid "Hire for here"
 msgstr "Assumi qui"
@@ -3318,11 +3336,17 @@ msgstr "Assunti"
 msgid "Hired for %d銭 · %d a day"
 msgstr "Assunzione %d銭 · %d al giorno"
 
+msgid "Hired: %d days left."
+msgstr "Assunto: restano %d giorni."
+
 msgid "Hiring"
 msgstr "Assunzioni"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "His bag is full: %d of %d."
+msgstr "Il sacco è pieno: %d su %d."
 
 msgid "Holds"
 msgstr "Può reggere"
@@ -3542,6 +3566,9 @@ msgstr "È ancora giorno: la notte arriva alle 19, tra circa %d minuti."
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "C'è vento: sedili leggeri e ombrelloni non si possono usare."
+
+msgid "It needs"
+msgstr "Serve"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Ha bisogno di cure prima di dare frutti di nuovo: fino ad allora, niente."
@@ -3812,6 +3839,12 @@ msgstr "Fai una cattura rara o migliore"
 
 msgid "Land deed"
 msgstr "Atto fondiario"
+
+msgid "Land deeds"
+msgstr "Atti di proprietà"
+
+msgid "Land deeds buy more land at the land office. You have %d."
+msgstr "Gli atti comprano altro terreno all'ufficio fondiario. Ne hai %d."
 
 msgid "Land for rent"
 msgstr "Terreno in affitto"
@@ -4764,6 +4797,9 @@ msgstr "Notifiche"
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "Ora sono le %s. Colture e laboratori seguono il loro tempo; la luce, i clienti e la giornata del mercato si spostano."
 
+msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
+msgstr "Ogni tanto dalle sfide del giorno, dai pacchi grandi e scavando nella natura"
+
 msgid "Now! Click!"
 msgstr "Ora! Clicca!"
 
@@ -4830,11 +4866,8 @@ msgstr "Il vecchio Tetsu"
 msgid "Old Tetsu fishes by lantern light at night now."
 msgstr "Il vecchio Tetsu ora pesca di notte alla luce della lanterna."
 
-msgid "Old Tetsu fishes here now."
-msgstr "Il vecchio Tetsu ora pesca qui."
-
-msgid "Old Tetsu goes back to his fishing."
-msgstr "Il vecchio Tetsu torna a pescare."
+msgid "Old Tetsu fishes here for %d days."
+msgstr "Il vecchio Tetsu pesca qui per %d giorni."
 
 msgid "Old Tetsu is level %d now."
 msgstr "Il vecchio Tetsu ora è livello %d."
@@ -5589,6 +5622,12 @@ msgstr "In affitto: %s al giorno, pagati a mezzanotte."
 msgid "Replace"
 msgstr "Sostituisci"
 
+msgid "Request a land deed"
+msgstr "Richiedi un atto"
+
+msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
+msgstr "Si richiede al municipio del mercato: monete, kokorozuke, materiali e un'attesa"
+
 msgid "Requests and orders"
 msgstr "Richieste e ordini"
 
@@ -5618,9 +5657,6 @@ msgstr "In pausa"
 
 msgid "Resting · %s"
 msgstr "Riposa · %s"
-
-msgid "Resting: %d of %d in his bag."
-msgstr "Riposa: %d su %d nel sacco."
 
 msgid "Restocked"
 msgstr "Rifornito"
@@ -5961,9 +5997,6 @@ msgstr "Vende: %s"
 msgid "Senbei"
 msgstr "Senbei"
 
-msgid "Send him fishing again"
-msgstr "Rimandalo a pescare"
-
 msgid "Serow"
 msgstr "Serow"
 
@@ -6074,6 +6107,9 @@ msgstr "I negozi hanno bisogno di clienti, e i clienti di case."
 
 msgid "Shovel"
 msgstr "Pala"
+
+msgid "Show the card (H)"
+msgstr "Mostra la scheda (H)"
 
 msgid "Show the interface"
 msgstr "Mostra l'interfaccia"
@@ -6968,6 +7004,9 @@ msgstr "La città"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Da quando la festa delle lanterne è finita, la città è diventata silenziosa. I negozi hanno chiuso, la gente se n'è andata."
+
+msgid "The town hall is drawing up your land deed."
+msgstr "Il municipio sta redigendo il tuo atto."
 
 msgid "The town has one already."
 msgstr "La città ne ha già uno."
@@ -7895,6 +7934,9 @@ msgstr "Tua nonna faceva i mochi migliori della città. Hai le sue mani."
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "I tuoi aiutanti l'hanno trovata tra le canne? La mia esca fortunata! Vieni a pescare con me, amico."
+
+msgid "Your land deed is ready at the town hall"
+msgstr "Il tuo atto è pronto al municipio"
 
 msgid "Your paddies"
 msgstr "Le tue risaie"

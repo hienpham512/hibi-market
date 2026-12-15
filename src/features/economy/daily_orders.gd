@@ -250,7 +250,7 @@ func _task_reward(rng: RandomNumberGenerator) -> Dictionary:
 		var fi: Array = ["fertilizer", "fish_trap"].filter(func(id: String) -> bool: return game.farm_item_types.has(StringName(id)))
 		if not fi.is_empty():
 			return {"kind": "farm_item", "id": String(fi[rng.randi() % fi.size()]), "n": rng.randi_range(1, 3)}
-	if roll < 0.86:
+	if roll < 0.82:  # (D712: rarer: the town hall issues deeds)
 		return {"kind": "item", "id": "land_deed", "n": 1}
 	var catalog := load("res://data/catalog/catalog.tres") as DecorCatalog
 	if catalog != null:
@@ -329,7 +329,7 @@ func _daily_claim(_r: BackendRequest) -> BackendResult:
 	for id: String in mats.slice(0, 2 + k):
 		items[id] = rng.randi_range(3, 5) * k
 	if kind == "grand":
-		items["land_deed"] = 2
+		items["land_deed"] = 1
 	for id: Variant in items:
 		game.add_item(StringName(String(id)), int(items[id]))
 	var decor: Array = []

@@ -206,6 +206,8 @@ func _spawn(p: Dictionary) -> void:
 			piece.set_meta(&"land_office", true)
 		if d.id == &"bansho" or d.id == &"pharmacy":  # (D258: tapped for the lost and found, the herbal requests)
 			piece.set_meta(&"service", String(d.id))
+		if d.id == &"town_hall":  # (D712: land deeds requested there)
+			piece.set_meta(&"service", "town_hall")
 		if d.id == &"ruin_temple":  # (D517: the temple, for wishes)
 			piece.set_meta(&"service", "temple")
 		piece.model = scene

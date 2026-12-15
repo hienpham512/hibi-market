@@ -24,6 +24,10 @@ var tabs: Array = []                       # [[icon id, name, fill: Callable(Cat
 var _tab_dots: Array = []
 var tab: int = 0
 var tab_width: float = 150.0               # (wider for long names: the goals window)
+## D703 (the owner: "clicking the notice goes to the right place and opens the store at the exact section, the card the
+## player has to buy blinking"): the card whose name starts with this blinks (a pulsing gold frame), scrolled into view.
+var highlight: String = ""
+var _highlight_shown: bool = false
 var _grid: GridContainer
 var _rows: VBoxContainer
 ## D425: where a refresh builds its new cards and rows, hidden, before comparing them with the ones on screen.
@@ -540,7 +544,37 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 		action.call()
 		_refresh = 0.1)
 	_grid.add_child(b)
+	if not highlight.is_empty() and name_text.begins_with(highlight):
+		_blink(b)
 	return b
+
+
+func _blink(b: Button) -> void:
+	var ring := Panel.new()
+	ring.name = "Blink"
+	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ring.offset_left = -3
+	ring.offset_top = -3
+	ring.offset_right = 3
+	ring.offset_bottom = 3
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box := StyleBoxFlat.new()
+	box.draw_center = false
+	box.border_color = Color(1.0, 0.82, 0.3)
+	box.set_border_width_all(4)
+	box.set_corner_radius_all(14)
+	box.shadow_color = Color(1.0, 0.7, 0.2, 0.6)
+	box.shadow_size = 14
+	ring.add_theme_stylebox_override(&"panel", box)
+	b.add_child(ring)
+	var t := ring.create_tween().set_loops()
+	t.tween_property(ring, ^"modulate:a", 0.15, 0.45).set_trans(Tween.TRANS_SINE)
+	t.tween_property(ring, ^"modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
+	if not _highlight_shown:
+		_highlight_shown = true
+		(func() -> void:
+			if is_instance_valid(b) and b.is_inside_tree() and _scroll != null:
+				_scroll.ensure_control_visible(b)).call_deferred()
 
 
 ## A full-width row under the cards (a note, or a line built by the caller: selling, a queue).

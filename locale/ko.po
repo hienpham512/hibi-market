@@ -345,14 +345,14 @@ msgstr "4번에 1번"
 msgid "1 in 5 buyers takes one more"
 msgstr "5명 중 1명이 하나 더 사요"
 
+msgid "1 land deed"
+msgstr "토지 증서 1장"
+
 msgid "10% more coins on each sale"
 msgstr "판매마다 코인 10% 더"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "랭크마다 채집물이 10% 늘어나요."
-
-msgid "2 land deeds"
-msgstr "토지 증서 2장"
 
 msgid "2% more XP from everything a rank."
 msgstr "랭크마다 모든 경험치가 2% 늘어나요."
@@ -429,8 +429,8 @@ msgstr "어부"
 msgid "A fisherman fishes only the waters you have bought."
 msgstr "어부는 산 물가에서만 낚시해요."
 
-msgid "A fisherman. Hire him and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
-msgstr "어부예요. 고용하면 낮 동안 이 물가에서 자루가 12마리가 될 때까지 낚시해요. 잡은 건 직접 거둬요."
+msgid "A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."
+msgstr "어부예요. 30일 고용하면 낮 동안 이 물가에서 자루가 12마리가 될 때까지 낚시해요. 잡은 건 직접 거둬요."
 
 msgid "A furnished room"
 msgstr "가구를 들인 방"
@@ -476,6 +476,12 @@ msgstr "백 개 판매"
 
 msgid "A kodama, a tree spirit"
 msgstr "고다마, 나무의 정령"
+
+msgid "A land deed, drawn up and sealed by the town hall"
+msgstr "마을 회관이 작성하고 도장을 찍은 토지 증서"
+
+msgid "A land deed, sealed: into the storehouse."
+msgstr "도장 찍힌 증서: 창고로."
 
 msgid "A legendary catch!"
 msgstr "전설의 대물!"
@@ -735,9 +741,6 @@ msgstr "코인으로 서두르기 허용"
 msgid "Already at its highest level."
 msgstr "이미 최고 레벨이에요."
 
-msgid "Also from the day's challenges (a reward now and then) and the grand reward packs"
-msgstr "오늘의 도전(가끔 보상)과 특상 보상 꾸러미에서도"
-
 msgid "Also gives"
 msgstr "함께 나오는 것"
 
@@ -974,6 +977,9 @@ msgstr "밀랍"
 
 msgid "Beeswax candles"
 msgstr "밀랍 초"
+
+msgid "Being drawn up: ready in %s"
+msgstr "작성 중: %s 후 완료"
 
 msgid "Bell cricket"
 msgstr "방울벌레"
@@ -1695,8 +1701,8 @@ msgstr "공방과 동물에게서 물건 %d개 모으기"
 msgid "Collect all"
 msgstr "모두 모으기"
 
-msgid "Collect first"
-msgstr "먼저 거두기"
+msgid "Collect your land deed"
+msgstr "토지 증서 받기"
 
 msgid "Collected"
 msgstr "받음"
@@ -2070,6 +2076,9 @@ msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · �
 msgid "Drag to turn it"
 msgstr "드래그해서 돌리기"
 
+msgid "Drawn up in %s"
+msgstr "작성에 %s"
+
 msgid "Draws visitors to the market"
 msgstr "시장에 손님을 불러요"
 
@@ -2111,6 +2120,9 @@ msgstr "돌볼 때마다 세요."
 
 msgid "Each crate counts."
 msgstr "상자마다 세요."
+
+msgid "Each deed the town hall issues makes the next a little dearer."
+msgstr "증서를 낼 때마다 다음 것은 조금 비싸져요."
 
 msgid "Each feeding counts."
 msgstr "먹이 줄 때마다 세요."
@@ -3255,6 +3267,9 @@ msgstr "왜가리"
 msgid "Hibi"
 msgstr "히비"
 
+msgid "Hide (H)"
+msgstr "숨기기 (H)"
+
 msgid "Hide the interface"
 msgstr "화면 표시 숨기기"
 
@@ -3276,11 +3291,11 @@ msgstr "힌트: %s"
 msgid "Hint: what to do next"
 msgstr "힌트: 다음에 할 일"
 
-msgid "Hire"
-msgstr "고용"
-
 msgid "Hire 2 farm helpers for the day"
 msgstr "낮 농장 도우미 2명 고용하기"
+
+msgid "Hire 30 more days"
+msgstr "30일 더 고용"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "어부 고용하기(‘낚시’ 도우미)"
@@ -3293,6 +3308,9 @@ msgstr "%s에 판매원 고용"
 
 msgid "Hire for"
 msgstr "고용 비용"
+
+msgid "Hire for 30 days"
+msgstr "30일 고용"
 
 msgid "Hire for here"
 msgstr "여기로 고용"
@@ -3318,11 +3336,17 @@ msgstr "고용됨"
 msgid "Hired for %d銭 · %d a day"
 msgstr "고용 %d銭 · 하루 %d"
 
+msgid "Hired: %d days left."
+msgstr "고용 중: %d일 남음."
+
 msgid "Hiring"
 msgstr "고용"
 
 msgid "Hiro"
 msgstr "히로"
+
+msgid "His bag is full: %d of %d."
+msgstr "자루가 가득: %d/%d마리."
 
 msgid "Holds"
 msgstr "올려둘 수 있음"
@@ -3542,6 +3566,9 @@ msgstr "아직 낮이에요: 밤은 오후 7시, 약 %d분 뒤에 와요."
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
+
+msgid "It needs"
+msgstr "필요한 것"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "다시 열매를 맺으려면 돌봄이 필요해요. 그때까지 열매가 없어요."
@@ -3812,6 +3839,12 @@ msgstr "희귀 이상 대물 낚기"
 
 msgid "Land deed"
 msgstr "땅문서"
+
+msgid "Land deeds"
+msgstr "토지 증서"
+
+msgid "Land deeds buy more land at the land office. You have %d."
+msgstr "토지 증서로 토지 관청에서 땅을 더 살 수 있어요. 보유: %d장."
 
 msgid "Land for rent"
 msgstr "임대 토지"
@@ -4764,6 +4797,9 @@ msgstr "알림"
 msgid "Now %s. Crops and workshops keep their own time; the light, the customers and the market day move."
 msgstr "지금은 %s. 작물과 작업장은 제 시간대로 가고, 빛·손님·시장의 하루가 옮겨져요."
 
+msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
+msgstr "가끔 그날의 도전, 특상 꾸러미, 야외 땅파기에서도"
+
 msgid "Now! Click!"
 msgstr "지금! 클릭!"
 
@@ -4830,11 +4866,8 @@ msgstr "테츠 영감"
 msgid "Old Tetsu fishes by lantern light at night now."
 msgstr "테츠 할아버지가 이제 밤에도 등불 아래 낚시해요."
 
-msgid "Old Tetsu fishes here now."
-msgstr "테츠 할아버지가 이제 여기서 낚시해요."
-
-msgid "Old Tetsu goes back to his fishing."
-msgstr "테츠 영감가 다시 낚시하러 갔어요."
+msgid "Old Tetsu fishes here for %d days."
+msgstr "테츠 영감이 여기서 %d일 낚시해요."
 
 msgid "Old Tetsu is level %d now."
 msgstr "테츠 할아버지가 이제 레벨 %d예요."
@@ -5589,6 +5622,12 @@ msgstr "임대 중: 하루 %s, 자정에 지불."
 msgid "Replace"
 msgstr "교대"
 
+msgid "Request a land deed"
+msgstr "토지 증서 신청"
+
+msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
+msgstr "시장의 마을 회관에서 신청: 돈, 마음 표시, 재료와 기다림"
+
 msgid "Requests and orders"
 msgstr "부탁과 주문"
 
@@ -5618,9 +5657,6 @@ msgstr "휴식 중"
 
 msgid "Resting · %s"
 msgstr "쉬는 중 · %s"
-
-msgid "Resting: %d of %d in his bag."
-msgstr "쉬는 중: 자루에 %d/%d마리."
 
 msgid "Restocked"
 msgstr "보충함"
@@ -5961,9 +5997,6 @@ msgstr "판매: %s"
 msgid "Senbei"
 msgstr "센베이"
 
-msgid "Send him fishing again"
-msgstr "다시 낚시 보내기"
-
 msgid "Serow"
 msgstr "산양"
 
@@ -6074,6 +6107,9 @@ msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
 
 msgid "Shovel"
 msgstr "삽"
+
+msgid "Show the card (H)"
+msgstr "카드 보기 (H)"
 
 msgid "Show the interface"
 msgstr "화면 표시 보이기"
@@ -6968,6 +7004,9 @@ msgstr "마을"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가게는 문을 닫고 사람들은 떠났지."
+
+msgid "The town hall is drawing up your land deed."
+msgstr "마을 회관이 토지 증서를 작성하고 있어요."
 
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
@@ -7895,6 +7934,9 @@ msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신�
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친구여, 같이 낚시 가세."
+
+msgid "Your land deed is ready at the town hall"
+msgstr "마을 회관에서 토지 증서가 준비됐어요"
 
 msgid "Your paddies"
 msgstr "당신의 논"

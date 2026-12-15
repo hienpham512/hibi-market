@@ -112,7 +112,9 @@ func refresh_staff() -> void:
 		farm.add_child(c)
 		if not data.effects.is_empty():
 			c.add_child(SpiritEffects.from_data(data))
-		var tall: float = data.height_m * k + NIGHT_FLOAT if _night_shift(String(id)) else data.height_m  # (D538)
+		# (D714, the owner: "at night the helpers' name tags aren't over them": the plate already follows the float (its
+		# model's height), so only the bigger model is added, not the float again)
+		var tall: float = data.height_m * k if _night_shift(String(id)) else data.height_m  # (D538)
 		var plate: RarityPlate = GameState.staff_plate(farm.game, String(id), tall)  # (D423: their name over them)
 		if plate != null:
 			c.add_child(plate)
