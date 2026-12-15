@@ -430,8 +430,16 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.BRIDGE)}
 		"residents", "resident":
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.HOME)}
-		"restaurants", "stall_level", "upgrade":
-			return {"kind": "shop_section", "item": str(BuildPieceData.Category.STALL)}
+		"stall_level":  # (D784, the owner: "it should open the vegetable stall you have; if none, the shop to buy one")
+			for slot: Variant in game.lots:
+				var lt: TownBuildingData = game.lot_type(StringName(String(slot)))
+				if lt != null and String(lt.id) == "vegetable_store":
+					return {"kind": "upgrade_town", "item": "vegetable_store"}
+			return {"kind": "build_town", "item": "vegetable_store"}
+		"upgrade":
+			return {"kind": "upgrade_any", "item": ""}
+		"restaurants":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.RESTAURANT)}
 		"place_decor", "place_lantern":
 			return {"kind": "decorate", "item": ""}
 		"sell", "stock":
@@ -11304,6 +11312,23 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 			goes.append([tr("Go to the market"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")])
+		"upgrade_any":  # (D784: each of the player's shops still below its top level, its Upgrade tab; none: the market shop)
+			if market != null and market.layout != null:
+				for slot: BuildingSlot in market.layout.buildings:
+					var ut: TownBuildingData = game.lot_type(slot.id)
+					if ut == null or ut.kind != TownBuildingData.Kind.SHOP or slot.level >= maxi(1, ut.levels.size()) or goes.size() >= 4:
+						continue
+					var target_u: BuildingSlot = slot
+					goes.append([tr("Upgrade %s") % String(_place_names().get(String(slot.id), tr(ut.display_name))), "star", func() -> void:
+						close_window()
+						places.switch_to(&"market")
+						market.camera.target_position = target_u.position
+						open_store(market, target_u, 2)])
+			if goes.is_empty():
+				goes.append([tr("Open the market shop"), "shop", func() -> void:
+					close_window()
+					places.switch_to(&"market")
+					builder.open_shop_direct(3)])
 		"shop_section":  # (D779: a section of the market shop: item is its piece category)
 			var sec: int = MarketBuilder.section_of(int(item))
 			goes.append([tr("Open the market shop"), "shop", func() -> void:

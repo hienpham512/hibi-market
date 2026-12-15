@@ -8489,3 +8489,9 @@ their character and their role's special". WelcomeStaffCard over a soft celebrat
 "Welcome, <name>!", their role, Works at (the place's picture and name, or the job), Hours (by day 5 am–7 pm, by night
 7 pm–5 am), Special (★ the skill and what it does; a tsukumogami's own job), Got it. Shown after the job is chosen, after
 a hire from a shop's Staff tab, and for a tsukumogami with its own job.
+
+## D784 — Upgrade goals open the shop to upgrade (15 Dec 2026)
+The owner (on "Upgrade the vegetable stall to level 2" opening the market shop): "it should open the vegetable stall you
+have; if there is none, the shop to buy one". stall_level: the player's vegetable stall's Upgrade tab (each one), else
+the market shop with its card blinking; "Upgrade 5 times": an Upgrade button for each shop below its top level (up to
+four), else the market shop; "Build a restaurant": the market shop's restaurants.
