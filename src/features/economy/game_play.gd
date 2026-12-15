@@ -781,6 +781,68 @@ func _refill_requests() -> void:
 	game.notify()
 
 
+## D766: now and then a customer walks to the Import shop to ask for a good (one at a time); one left waiting too long
+## goes. The player is told, the asker shows the good over their head, and a click on them answers.
+func _shop_ask_tick() -> void:
+	if not game.shop_ask.is_empty():
+		await Backend.submit(BackendRequest.new(&"shop_ask_tidy", {}))
+		return
+	if not ShopAsks.due(game):
+		return
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null or market.layout == null:
+		return
+	var slot: BuildingSlot = market.layout.building(StringName(ShopAsks.import_shop(game)))
+	if slot == null:
+		return
+	var profile: CustomerProfile = market.visitors.pick_profile(market.is_night())
+	if profile == null or market.present_ids.has(profile.character.id):
+		return
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"shop_ask_new", {"who": String(profile.id)}))
+	if not r.accepted:
+		return
+	market.visitors.spawn(profile, slot)
+	notify("orders", tr("%s came to the Import shop asking for %d %s") % [tr(profile.character.display_name), int(r.data.count),
+		Icons.name_of(String(r.data.item))], func() -> void: open_shop_ask())
+
+
+## D766: the Import shop's asker's card (beside them while they are there, else over the shop): who, the good (have /
+## need), what they give, Give or Not today.
+func open_shop_ask() -> void:
+	var cur: Dictionary = game.shop_ask
+	var market := places.places.get(&"market") as MarketBase
+	if cur.is_empty() or market == null:
+		hud.toast(tr("Nobody is waiting at the Import shop now."))
+		return
+	if places.current != &"market":
+		places.switch_to(&"market")
+	var who: String = String(cur.who)
+	var pr: CustomerProfile = _profile(who)
+	var c := market.present_ids.get(pr.character.id if pr != null else StringName(who)) as Node3D
+	var slot: BuildingSlot = market.layout.building(StringName(String(cur.get("store", ""))))
+	var at: Vector3 = (c.position + Vector3(0, 2.6, 0)) if c != null and is_instance_valid(c) else \
+		((slot.position + Vector3(0, 3.0, 0)) if slot != null else Vector3.ZERO)
+	if c != null and is_instance_valid(c) and audio != null:
+		audio.say(c, StringName(who), "order")
+	hud.bubble.open(at, market.camera, func(b: ActionBubble) -> void:
+		var now_ask: Dictionary = game.shop_ask
+		if now_ask.is_empty():
+			return
+		b.header("ship", "%s  ·  %s" % [tr(pr.character.display_name) if pr != null else who, tr("Import shop")])
+		var have: int = game.count(StringName(String(now_ask.item)))
+		var gives: Array = [["coin", "+%d" % int(now_ask.coins)]]
+		if int(now_ask.kokoro) > 0:
+			gives.append(["kokorozuke", "+%d" % int(now_ask.kokoro)])
+		b.wish(String(now_ask.item), have, int(now_ask.count), gives)
+		b.action("heart", tr("Give"), func() -> void:
+			var r: BackendResult = await ask(&"shop_ask_accept", {})
+			if r.accepted:
+				_sound(&"coin")
+				hud.toast(tr("Given: +%d") % int(r.data.coins)), have >= int(now_ask.count), "", &"primary")
+		b.action("close", tr("Not today"), func() -> void:
+			await ask(&"shop_ask_refuse", {})))
+
+
 func _recipe_unlocked(item_id: StringName) -> bool:
 	for recipe: RecipeData in game.recipes.values():
 		if recipe.output == item_id and recipe.unlock_level <= game.level:
@@ -797,6 +859,16 @@ func _resident_at(p: PlaceBase, point: Vector3) -> String:
 	for who: Variant in game.requests:
 		nodes[who] = market.present_ids.get(StringName(who))
 	return _id_under(nodes)
+
+
+## D766: whether the click is on the Import shop's asker.
+func _shop_asker_at(p: PlaceBase, point: Vector3) -> bool:
+	var market := p as MarketBase
+	if market == null or point == Vector3.INF or game.shop_ask.is_empty():
+		return false
+	var pr: CustomerProfile = _profile(String(game.shop_ask.who))
+	var nodes: Dictionary = {"asker": market.present_ids.get(pr.character.id if pr != null else StringName(String(game.shop_ask.who)))}
+	return not _id_under(nodes).is_empty()
 
 
 func _profile(who: String) -> CustomerProfile:
@@ -1570,6 +1642,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		open_request(p, asker)
+		return
+	if _shop_asker_at(p, point):  # (D766)
+		open_shop_ask()
 		return
 	if p is MarketBase and point != Vector3.INF:  # (D258: a lost belonging glowing on the ground, a fisherman)
 		var lost: String = _lost_under(mb.position)
@@ -4106,6 +4181,7 @@ func _section_title(w: CatalogWindow, text: String) -> void:
 	var l: Label = _plain(text, 12, Color("ffd27a"))
 	l.custom_minimum_size = Vector2(0, 30)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	l.set_meta(&"section", true)  # (D768: hidden with its rows by a search)
 	w.row(l)
 
 
@@ -4133,6 +4209,7 @@ func _on_shelves() -> Dictionary:
 
 ## D762: the goods on sale now, by kind of shop.
 func _fill_priority_on_sale(w: CatalogWindow) -> void:
+	w.search_box(tr("Search goods"))
 	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
 	if game.on_sale.is_empty():
 		w.note(tr("Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."))
@@ -4172,6 +4249,7 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 		return
 	var kinds: Array = by_kind.keys()
 	kinds.sort()
+	w.search_box(tr("Search goods or shops"))
 	var pick: String = _filter_chips(w, kinds)
 	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
 	for kind: Variant in kinds:
@@ -4209,6 +4287,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		return
 	var names: Array = by_ws.keys()
 	names.sort()
+	w.search_box(tr("Search goods or workshops"))
 	var pick: String = _filter_chips(w, names)
 	w.note(tr("A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."))
 	for nm: Variant in names:
@@ -4236,6 +4315,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 ## D762: the crops, fruit or animal goods under way on the farm (`what`: "crop", "fruit", "animal"): each with how
 ## many plots, trees or animals, when the next is ready, and Priority… (sped up for coins).
 func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
+	w.search_box(tr("Search goods"))
 	w.note(tr("Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."))
 	var any: bool = false
 	var under: String = tr("plots") if what == "crop" else (tr("trees") if what == "fruit" else tr("animals"))
@@ -5356,6 +5436,7 @@ func _process(delta: float) -> void:
 		_helpers_restock()
 		_move_in()
 		_refill_requests()
+		_shop_ask_tick()  # (D766)
 		var market := places.places.get(&"market") as MarketBase
 		if market != null and market.layout != null:
 			game.atmosphere = market.atmosphere()
@@ -5471,6 +5552,13 @@ func _process(delta: float) -> void:
 				asking.append(oc)
 				_marker(oc, "orders", 1.85, str((game.offers[who].items as Dictionary).size()))
 				_half_marker(oc)
+		if not game.shop_ask.is_empty():  # (D766: the Import shop's asker: the good over their head)
+			var spr: CustomerProfile = _profile(String(game.shop_ask.who))
+			var sc := market.present_ids.get(spr.character.id if spr != null else StringName(String(game.shop_ask.who))) as Node3D
+			if sc != null and is_instance_valid(sc) and sc.visible:
+				asking.append(sc)
+				_marker(sc, String(game.shop_ask.item), 1.75, "")
+				_half_marker(sc)
 		for who: Variant in game.requests:  # (a resident's wish: its picture over their head)
 			var c := market.present_ids.get(StringName(who)) as Node3D
 			if c != null and is_instance_valid(c) and c.visible:
@@ -13078,7 +13166,15 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 	var shelf: Dictionary = game.stock.get(store, {})
 	w.note(tr("Load what it takes: each one is made when a customer buys it."))  # (D529: umbrellas and masks too, not only dishes)
 	# (D763, the owner: "restaurants and stores should have sale too": each dish its own row, with its Sale button)
-	for r: RecipeData in StallKitchen.recipes_for(game, town.id):
+	# (D767, the owner: "the numbered list too: what is first, and on sale, sells first": the dishes in the player's
+	# order, a number each (tap: first); the locked ones after)
+	var order: Array[String] = StallKitchen.dish_order(game, store)
+	var recipes: Array[RecipeData] = StallKitchen.recipes_for(game, town.id)
+	recipes.sort_custom(func(a: RecipeData, b: RecipeData) -> bool:
+		var ia: int = order.find(String(a.output))
+		var ib: int = order.find(String(b.output))
+		return (ia if ia >= 0 else 999) < (ib if ib >= 0 else 999))
+	for r: RecipeData in recipes:
 		var it: ItemData = game.items.get(r.output) as ItemData
 		if it == null:
 			continue
@@ -13087,6 +13183,18 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		var line: String = (tr("Level %d") % r.unlock_level) if locked else ("×%d" % n)
 		var dish_row := HBoxContainer.new()
 		dish_row.add_theme_constant_override(&"separation", 12)
+		var at: int = order.find(String(it.id))
+		if at >= 0:
+			var num_text: String = str(at + 1)
+			var num: Button = UiStyle.button(num_text, 12)
+			num.custom_minimum_size = Vector2(34, 0)
+			num.disabled = at <= 0
+			num.tooltip_text = tr("First on the shelf: sells first") if at == 0 else tr("Move to the front: sell it first")
+			var dish_id: String = String(it.id)
+			num.pressed.connect(func() -> void:
+				await ask(&"dish_order", {"store": store, "item": dish_id})
+				_refresh_window())
+			dish_row.add_child(num)
 		var link: Control = _good_link(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
 			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))), String(it.id))  # (D454)
 		link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -14565,28 +14673,99 @@ func _show_boats(market: MarketBase) -> void:
 		notify("ship", tr("The fishing boats are in: fresh sea fish at the port"), open_boats)
 
 
-## The fishing boats' catch: each sea fish with its price and how many are left this time; a click buys (how many).
-func open_boats() -> void:
+## D766 (the owner: "the fishing boats: import, export, import requests: the player imports goods and exports their
+## own, and asks for up to 3 goods to come next time"): three tabs. Import: the sea's catch and the trader's imports, a
+## lot of each this time (what was asked for, three times as many); a click buys. Export: what the boats want from the
+## farm this time, each with how many are wanted, sold and in the storehouse, and Sell. Requests: up to 3 goods for next
+## time, chosen as cards.
+func open_boats(at_tab: int = 0) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Fishing boats")
-	w.tabs = [["boat_stall", tr("Fishing boats"), func(win: CatalogWindow) -> void:
-		if not Ships.boats_in(game):
-			win.note(tr("Back when the cargo ship sails again."))
-			return
-		for id: Variant in Ships.BOAT_CATCH:
-			var item: String = String(id)
-			var left: int = Ships.boat_left(game, item)
-			var price: int = Ships.boat_price(game, item)
-			win.card(item, Icons.name_of(item), Money.t("%d銭") % price + "  ·  " + tr("Fresh from the sea: %d left") % left,
-				left > 0 and game.coins >= price, func() -> void:
-					BuyPopup.ask(hud, {"icon": item, "title": Icons.name_of(item), "owned": game.count(StringName(item)), "price": price,
-						"coins": game.coins, "most": left, "unit": Money.t(tr("%d銭 each")) % price},
-						func(n: int) -> void:
-							var r: BackendResult = await ask(&"buy_boat_fish", {"item": item, "count": n, "confirmed": true})
-							if r.accepted:
-								_sound(&"coin")
-								hud.toast(Icons.name_of(item) + "  +%d" % n)))]]
+	w.info_for = open_info
+	w.tabs = [["ship", tr("Import"), _fill_boats_import], ["boat_stall", tr("Export"), _fill_boats_export],
+		["orders", tr("Requests"), _fill_boats_requests]]
+	w.tab = at_tab
 	open_window(w)
+
+
+func _boats_away_note(win: CatalogWindow) -> bool:
+	if Ships.boats_in(game):
+		return false
+	win.note(tr("Back when the cargo ship sails again.") + "  " + tr("back in %s") % _time(int(Ships.phase("cargo", game.now()).left)))
+	return true
+
+
+func _fill_boats_import(win: CatalogWindow) -> void:
+	if _boats_away_note(win):
+		return
+	win.search_box(tr("Search goods"))
+	win.note(tr("Fresh from the sea and from other lands. What you asked for comes three times as many."))
+	for id: String in Ships.boat_goods(game):
+		var item: String = id
+		var left: int = Ships.boat_left(game, item)
+		var price: int = Ships.boat_price(game, item)
+		var asked: bool = Ships.requested_now(game, item)
+		var c: Button = win.card(item, Icons.name_of(item), Money.t("%d銭") % price + "  ·  " + tr("%d left") % left
+			+ ("  ·  " + tr("you asked") if asked else ""), left > 0 and game.coins >= price, func() -> void:
+				BuyPopup.ask(hud, {"icon": item, "title": Icons.name_of(item), "owned": game.count(StringName(item)), "price": price,
+					"coins": game.coins, "most": left, "unit": Money.t(tr("%d銭 each")) % price},
+					func(n: int) -> void:
+						var r: BackendResult = await ask(&"buy_boat_fish", {"item": item, "count": n, "confirmed": true})
+						if r.accepted:
+							_sound(&"coin")
+							hud.toast(Icons.name_of(item) + "  +%d" % n)
+						_refresh_window()))
+		if asked:
+			_mark_chosen(c)
+
+
+func _fill_boats_export(win: CatalogWindow) -> void:
+	if _boats_away_note(win):
+		return
+	var wants: Array = Ships.boat_wants(game)
+	if wants.is_empty():
+		win.note(tr("The boats want goods you make or grow: make some on the farm first."))
+		return
+	win.search_box(tr("Search goods"))
+	win.note(tr("This time the boats buy these from you, at more than their price. A new list each time."))
+	for wv: Variant in wants:
+		var item: String = String((wv as Array)[0])
+		var need: int = int((wv as Array)[1])
+		var sold: int = Ships.exported(game, item)
+		var have: int = game.count(StringName(item))
+		var price: int = Ships.export_price(game, item)
+		var n: int = mini(need - sold, have)
+		var b: Button = UiStyle.button(tr("Done") if sold >= need else tr("Sell %d") % maxi(1, n), 11)
+		b.disabled = sold >= need or n <= 0
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"boat_export", {"item": item, "count": n})
+			if r.accepted:
+				_sound(&"coin")
+				hud.toast(Money.t(tr("Sold %d %s: +%d銭")) % [int(r.data.count), Icons.name_of(item), int(r.data.coins)])
+			_refresh_window())
+		_priority_row(win, item, Icons.name_of(item), Money.t(tr("wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each")) % [need, sold, have, price],
+			UiStyle.GOOD if sold >= need else Color(UiPanel.TEXT, 0.75), b)
+
+
+func _fill_boats_requests(win: CatalogWindow) -> void:
+	var next: Array = Ships.requests_next(game)
+	win.search_box(tr("Search goods"))
+	win.note(tr("Choose up to %d goods: next time the boats bring three times as many of each.") % Ships.MOST_REQUESTS
+		+ "  " + tr("Chosen: %d/%d") % [next.size(), Ships.MOST_REQUESTS])
+	for id: String in Ships.boat_goods(game):
+		var item: String = id
+		var chosen: bool = next.has(item)
+		var c: Button = win.card(item, Icons.name_of(item), tr("Chosen") if chosen else tr("Choose"), chosen or next.size() < Ships.MOST_REQUESTS,
+			func() -> void:
+				var now_list: Array = Ships.requests_next(game).duplicate()
+				if now_list.has(item):
+					now_list.erase(item)
+				elif now_list.size() < Ships.MOST_REQUESTS:
+					now_list.append(item)
+				await ask(&"boat_request", {"items": now_list})
+				_refresh_window(), UiStyle.GOOD if chosen else Color("ffd27a"))
+		if chosen:
+			_mark_chosen(c)
 
 
 func _ship_at(_point: Vector3) -> String:

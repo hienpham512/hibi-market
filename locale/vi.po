@@ -171,6 +171,9 @@ msgstr "Chợ %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"
 
+msgid "%s came to the Import shop asking for %d %s"
+msgstr "%s đến cửa hàng nhập khẩu và hỏi mua %d %s"
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
 
@@ -1524,6 +1527,9 @@ msgstr "Chọn công thức và Làm: nguyên liệu lấy từ kho.\nMỗi lầ
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: dùng các món hiện bên dưới, lấy từ kho."
 
+msgid "Choose up to %d goods: next time the boats bring three times as many of each."
+msgstr "Chọn tối đa %d món: lần sau thuyền sẽ mang về gấp ba mỗi món."
+
 msgid "Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first."
 msgstr "Chọn tối đa %d loài (theo cấp ông ấy). Chỉ loài có trong sổ cá: loài mới hãy tự câu trước."
 
@@ -2367,6 +2373,9 @@ msgstr "Mở rộng trang trại: %s"
 msgid "Expand to %d animals"
 msgstr "Mở rộng lên %d con"
 
+msgid "Export"
+msgstr "Xuất"
+
 msgid "Factories"
 msgstr "Xưởng"
 
@@ -2772,6 +2781,9 @@ msgstr "Cáo"
 msgid "Fresh eggs"
 msgstr "Trứng tươi"
 
+msgid "Fresh from the sea and from other lands. What you asked for comes three times as many."
+msgstr "Tươi từ biển và từ xứ khác. Món bạn đã đặt sẽ về gấp ba."
+
 msgid "Fresh from the sea: %d left"
 msgstr "Tươi từ biển: còn %d"
 
@@ -2912,6 +2924,9 @@ msgstr "Giao việc Câu cá: họ câu ở các vùng nước bạn đã mở."
 
 msgid "Given by the animals of the %s"
 msgstr "Do vật nuôi ở %s cho"
+
+msgid "Given: +%d"
+msgstr "Đã giao: +%d"
 
 msgid "Gives"
 msgstr "Cho ra"
@@ -3503,6 +3518,9 @@ msgstr "Cắm hoa ikebana"
 
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
+
+msgid "Import"
+msgstr "Nhập"
 
 msgid "Import shop"
 msgstr "Tiệm hàng ngoại"
@@ -4707,6 +4725,9 @@ msgstr "Chưa có xưởng? Mua ở cửa hàng của Tama (Xưởng), rồi đ�
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "Chưa có xưởng? Cửa hàng Tama, Xưởng."
 
+msgid "Nobody is waiting at the Import shop now."
+msgstr "Hiện không có ai đợi ở cửa hàng nhập khẩu."
+
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
 
@@ -5769,6 +5790,9 @@ msgstr "Xin giấy tờ đất"
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "Xin ở tòa thị chính trong chợ: tiền, kokorozuke, vật liệu và thời gian chờ"
 
+msgid "Requests"
+msgstr "Yêu cầu"
+
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
 
@@ -6039,6 +6063,18 @@ msgstr "Rùa biển"
 msgid "Sea urchin"
 msgstr "Nhím biển"
 
+msgid "Search"
+msgstr "Tìm"
+
+msgid "Search goods"
+msgstr "Tìm hàng"
+
+msgid "Search goods or shops"
+msgstr "Tìm hàng hoặc cửa hàng"
+
+msgid "Search goods or workshops"
+msgstr "Tìm hàng hoặc xưởng"
+
 msgid "Seaside"
 msgstr "ven biển"
 
@@ -6065,6 +6101,9 @@ msgstr "Hạt giống, cây non, đồ nhà nông, vật nuôi và đồ trang t
 
 msgid "Sell"
 msgstr "Bán"
+
+msgid "Sell %d"
+msgstr "Bán %d"
 
 msgid "Sell %d %s"
 msgstr "Bán %d %s"
@@ -6963,6 +7002,9 @@ msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "Động vật ăn thức ăn trong kho: chuẩn bị trước khi thả vào chuồng."
 
+msgid "The boats want goods you make or grow: make some on the farm first."
+msgstr "Thuyền muốn hàng bạn làm hoặc trồng: hãy làm ở nông trại trước."
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
 
@@ -7277,6 +7319,9 @@ msgstr "Cần dụng cụ dọn dẹp, mua ở cửa hàng của Tama."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
+
+msgid "This time the boats buy these from you, at more than their price. A new list each time."
+msgstr "Lần này thuyền mua những món này cao hơn giá. Mỗi lần một danh sách mới."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Vùng nước này chưa phải của bạn: mua ở văn phòng đất đai"
@@ -8585,6 +8630,12 @@ msgstr "khách trả chút tiền, +%d bầu không khí"
 
 msgid "wages %d銭 a day"
 msgstr "lương %d銭 mỗi ngày"
+
+msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
+msgstr "cần %d · đã bán %d · trong kho %d · %d銭 mỗi món"
+
+msgid "you asked"
+msgstr "bạn đã đặt"
 
 msgid "you collect"
 msgstr "tự thu"

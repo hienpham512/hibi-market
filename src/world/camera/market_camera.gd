@@ -87,7 +87,7 @@ static func ensure_actions() -> void:
 
 
 func _process(delta: float) -> void:
-	if input_enabled and not ModalGate.blocking(get_viewport()):  # (polish-01 item 34: no panning under a pop-up)
+	if input_enabled and not ModalGate.blocking(get_viewport()) and not Controls.typing():  # (polish-01 item 34: no panning under a pop-up; D768: nor while typing)
 		var move := Vector2(Input.get_axis(&"camera_left", &"camera_right"), Input.get_axis(&"camera_forward", &"camera_back"))
 		if move != Vector2.ZERO:
 			pan_by(move.normalized() * limits.pan_speed * lerpf(0.45, 1.0, _zoom) * delta)

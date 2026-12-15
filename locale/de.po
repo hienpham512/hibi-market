@@ -171,6 +171,9 @@ msgstr "%s-Markt"
 msgid "%s brought you a gift: %s"
 msgstr "%s hat dir ein Geschenk gebracht: %s"
 
+msgid "%s came to the Import shop asking for %d %s"
+msgstr "%s ist im Importladen und fragt nach %d %s"
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s hat etwas verloren: %s. Es leuchtet, wo es hingefallen ist."
 
@@ -1524,6 +1527,9 @@ msgstr "Wähle ein Rezept und Herstellen: Die Zutaten kommen aus dem Lager.\nJed
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "Wähle das Rezept: es nimmt die gezeigten Waren aus deinem Lager."
 
+msgid "Choose up to %d goods: next time the boats bring three times as many of each."
+msgstr "Wähle bis zu %d Waren: Beim nächsten Mal bringen die Boote von jeder dreimal so viel."
+
 msgid "Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first."
 msgstr "Wähle bis zu %d Arten (seine Stufe). Nur, was in deinem Fischbuch steht: fang neue zuerst selbst."
 
@@ -2367,6 +2373,9 @@ msgstr "Den Hof vergrößern: %s"
 msgid "Expand to %d animals"
 msgstr "Auf %d Tiere erweitern"
 
+msgid "Export"
+msgstr "Export"
+
 msgid "Factories"
 msgstr "Werkstätten"
 
@@ -2772,6 +2781,9 @@ msgstr "Füchse"
 msgid "Fresh eggs"
 msgstr "Frische Eier"
 
+msgid "Fresh from the sea and from other lands. What you asked for comes three times as many."
+msgstr "Frisch vom Meer und aus fernen Ländern. Was du bestellt hast, kommt dreifach."
+
 msgid "Fresh from the sea: %d left"
 msgstr "Frisch aus dem Meer: noch %d"
 
@@ -2912,6 +2924,9 @@ msgstr "Gib ihnen die Arbeit Angeln: sie angeln in den geöffneten Gewässern."
 
 msgid "Given by the animals of the %s"
 msgstr "Von den Tieren aus: %s"
+
+msgid "Given: +%d"
+msgstr "Gegeben: +%d"
 
 msgid "Gives"
 msgstr "Gibt"
@@ -3503,6 +3518,9 @@ msgstr "Ikebana"
 
 msgid "Imo yōkan"
 msgstr "Imo-Yōkan"
+
+msgid "Import"
+msgstr "Import"
 
 msgid "Import shop"
 msgstr "Importladen"
@@ -4707,6 +4725,9 @@ msgstr "Noch keine Werkstatt? Kaufe sie in Tamas Hofladen (Werkstätten) und ste
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "Noch keine Werkstatt? Tamas Laden, Werkstätten."
 
+msgid "Nobody is waiting at the Import shop now."
+msgstr "Gerade wartet niemand im Importladen."
+
 msgid "Nobody is waiting."
 msgstr "Niemand wartet."
 
@@ -5769,6 +5790,9 @@ msgstr "Grundbrief beantragen"
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "Im Rathaus des Marktes beantragt: Münzen, Kokorozuke, Materialien und Wartezeit"
 
+msgid "Requests"
+msgstr "Wünsche"
+
 msgid "Requests and orders"
 msgstr "Wünsche und Aufträge"
 
@@ -6039,6 +6063,18 @@ msgstr "Meeresschildkröte"
 msgid "Sea urchin"
 msgstr "Seeigel"
 
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search goods"
+msgstr "Waren suchen"
+
+msgid "Search goods or shops"
+msgstr "Waren oder Läden suchen"
+
+msgid "Search goods or workshops"
+msgstr "Waren oder Werkstätten suchen"
+
 msgid "Seaside"
 msgstr "am Meer"
 
@@ -6065,6 +6101,9 @@ msgstr "Samen, Setzlinge, Hofbedarf, Tiere und Dekorationen.\nGekaufte Samen has
 
 msgid "Sell"
 msgstr "Verkaufen"
+
+msgid "Sell %d"
+msgstr "%d verkaufen"
 
 msgid "Sell %d %s"
 msgstr "Verkaufe %d %s"
@@ -6963,6 +7002,9 @@ msgstr "Die Große Laterne brennt wieder über dem See. Danke. Das ist jetzt dei
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "Die Tiere fressen Futter aus dem Lager: hab welches, bevor du das Gehege füllst."
 
+msgid "The boats want goods you make or grow: make some on the farm first."
+msgstr "Die Boote wollen, was du herstellst oder anbaust: mach zuerst etwas auf dem Hof."
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Die Schale gehörte seiner verstorbenen Frau. Vierzig Jahre lang machte sie jeden Morgen Tee; jetzt macht er ihn für sie."
 
@@ -7277,6 +7319,9 @@ msgstr "Dafür braucht es das Rodungswerkzeug, aus Tamas Laden."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Dieser Tee... meine verstorbene Frau hat ihn genau so gemacht."
+
+msgid "This time the boats buy these from you, at more than their price. A new list each time."
+msgstr "Diesmal kaufen die Boote dir das über dem Preis ab. Jedes Mal eine neue Liste."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Dieses Wasser gehört dir noch nicht: kauf es im Grundbuchamt"
@@ -8585,6 +8630,12 @@ msgstr "Besucher zahlen etwas, +%d Atmosphäre"
 
 msgid "wages %d銭 a day"
 msgstr "Löhne %d銭 pro Tag"
+
+msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
+msgstr "gewünscht %d · verkauft %d · im Lager %d · je %d銭"
+
+msgid "you asked"
+msgstr "bestellt"
 
 msgid "you collect"
 msgstr "selbst abholen"

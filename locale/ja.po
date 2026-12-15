@@ -171,6 +171,9 @@ msgstr "%sの市"
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
 
+msgid "%s came to the Import shop asking for %d %s"
+msgstr "%sが輸入品店に来て、%d個の%sを頼んでいます"
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
 
@@ -1524,6 +1527,9 @@ msgstr "レシピを選んで「作る」：材料は倉から使います。\n�
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "レシピを選びます：下に出ている品を蔵から使います。"
 
+msgid "Choose up to %d goods: next time the boats bring three times as many of each."
+msgstr "品物を%d個まで選んでください。次回、船がそれぞれ3倍持ってきます。"
+
 msgid "Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first."
 msgstr "最大%d種まで選べます（腕前しだい）。魚図鑑にあるものだけ：新しい魚はまず自分で釣って。"
 
@@ -2367,6 +2373,9 @@ msgstr "農場を広げる：%s"
 msgid "Expand to %d animals"
 msgstr "%d匹まで広げる"
 
+msgid "Export"
+msgstr "輸出"
+
 msgid "Factories"
 msgstr "工房"
 
@@ -2772,6 +2781,9 @@ msgstr "狐"
 msgid "Fresh eggs"
 msgstr "産みたて卵"
 
+msgid "Fresh from the sea and from other lands. What you asked for comes three times as many."
+msgstr "海と異国からの新しい品です。頼んだものは3倍届きます。"
+
 msgid "Fresh from the sea: %d left"
 msgstr "海からとれたて：残り%d"
 
@@ -2912,6 +2924,9 @@ msgstr "「釣り」の仕事を任せると、開いた水辺で釣ってくれ
 
 msgid "Given by the animals of the %s"
 msgstr "%sの動物から"
+
+msgid "Given: +%d"
+msgstr "渡しました：+%d"
 
 msgid "Gives"
 msgstr "とれるもの"
@@ -3503,6 +3518,9 @@ msgstr "生け花"
 
 msgid "Imo yōkan"
 msgstr "芋ようかん"
+
+msgid "Import"
+msgstr "輸入"
 
 msgid "Import shop"
 msgstr "舶来品店"
@@ -4707,6 +4725,9 @@ msgstr "作業場がまだ？タマの農具店（工房）で買い、「建て
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "工房がまだない？珠の店の「工房」へ。"
 
+msgid "Nobody is waiting at the Import shop now."
+msgstr "今、輸入品店で待っている人はいません。"
+
 msgid "Nobody is waiting."
 msgstr "誰も並んでいません。"
 
@@ -5769,6 +5790,9 @@ msgstr "権利書を申し込む"
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "市場の町役場で申し込み：銭、心付け、素材と待ち時間"
 
+msgid "Requests"
+msgstr "お願い"
+
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
 
@@ -6039,6 +6063,18 @@ msgstr "ウミガメ"
 msgid "Sea urchin"
 msgstr "ウニ"
 
+msgid "Search"
+msgstr "検索"
+
+msgid "Search goods"
+msgstr "品物を検索"
+
+msgid "Search goods or shops"
+msgstr "品物やお店を検索"
+
+msgid "Search goods or workshops"
+msgstr "品物や工房を検索"
+
 msgid "Seaside"
 msgstr "海辺の"
 
@@ -6065,6 +6101,9 @@ msgstr "種、苗木、農具、動物、飾りがそろっています。\n種�
 
 msgid "Sell"
 msgstr "売る"
+
+msgid "Sell %d"
+msgstr "%d個売る"
 
 msgid "Sell %d %s"
 msgstr "%d個の%sを売る"
@@ -6963,6 +7002,9 @@ msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはも
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "動物は蔵の餌を食べます：小屋を満たす前に用意しましょう。"
 
+msgid "The boats want goods you make or grow: make some on the farm first."
+msgstr "船はあなたが作ったり育てたりした品を欲しがっています。まず農場で作りましょう。"
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "その茶碗は亡くなった奥さんのものでした。四十年、毎朝お茶をいれてくれた人。今は彼が彼女のためにいれています。"
 
@@ -7277,6 +7319,9 @@ msgstr "これには伐採道具が要ります。タマの店で。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
+
+msgid "This time the boats buy these from you, at more than their price. A new list each time."
+msgstr "今回、船はこれらをいつもより高く買ってくれます。毎回リストが変わります。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "この水辺はまだあなたのものではありません：土地役所で買えます"
@@ -8585,6 +8630,12 @@ msgstr "来客が少しお金を落とし、雰囲気 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "給料 1日%d銭"
+
+msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
+msgstr "必要 %d ・ 売った %d ・ 蔵に %d ・ 1つ %d銭"
+
+msgid "you asked"
+msgstr "頼んだ品"
 
 msgid "you collect"
 msgstr "自分で受け取る"

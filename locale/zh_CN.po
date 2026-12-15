@@ -171,6 +171,9 @@ msgstr "%s市集"
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"
 
+msgid "%s came to the Import shop asking for %d %s"
+msgstr "%s来到进口商店，想要%d个%s"
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s掉了东西：%s。它在掉落的地方发着光。"
 
@@ -1524,6 +1527,9 @@ msgstr "选择配方并点“制作”：原料从仓库扣除。\n每次“制�
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "选配方：会用到下方显示的、仓库里的物品。"
 
+msgid "Choose up to %d goods: next time the boats bring three times as many of each."
+msgstr "最多选择%d种商品：下次渔船会把每种带来三倍。"
+
 msgid "Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first."
 msgstr "最多可选%d种（看他的等级）。只能选鱼类图鉴里有的：新的先自己钓。"
 
@@ -2367,6 +2373,9 @@ msgstr "扩建农场：%s"
 msgid "Expand to %d animals"
 msgstr "扩建到 %d 只"
 
+msgid "Export"
+msgstr "出口"
+
 msgid "Factories"
 msgstr "工坊"
 
@@ -2772,6 +2781,9 @@ msgstr "狐狸"
 msgid "Fresh eggs"
 msgstr "新鲜鸡蛋"
 
+msgid "Fresh from the sea and from other lands. What you asked for comes three times as many."
+msgstr "来自大海和远方的新鲜货。你要求的东西会带来三倍。"
+
 msgid "Fresh from the sea: %d left"
 msgstr "刚从海里打来：剩 %d"
 
@@ -2912,6 +2924,9 @@ msgstr "给他们“钓鱼”工作：他们会在你开放的水域钓鱼。"
 
 msgid "Given by the animals of the %s"
 msgstr "由%s的动物产出"
+
+msgid "Given: +%d"
+msgstr "已交付：+%d"
 
 msgid "Gives"
 msgstr "产出"
@@ -3503,6 +3518,9 @@ msgstr "插花"
 
 msgid "Imo yōkan"
 msgstr "红薯羊羹"
+
+msgid "Import"
+msgstr "进口"
 
 msgid "Import shop"
 msgstr "舶来品店"
@@ -4707,6 +4725,9 @@ msgstr "还没有作坊？在玉的农具店（工坊）买下，再用“建造
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "还没有工坊？去珠的商店“工坊”。"
 
+msgid "Nobody is waiting at the Import shop now."
+msgstr "现在没有人在进口商店等着。"
+
 msgid "Nobody is waiting."
 msgstr "没人在排队。"
 
@@ -5769,6 +5790,9 @@ msgstr "申请地契"
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "在市场的镇公所申请：钱、心付、材料和等待"
 
+msgid "Requests"
+msgstr "请求"
+
 msgid "Requests and orders"
 msgstr "请求与订单"
 
@@ -6039,6 +6063,18 @@ msgstr "海龟"
 msgid "Sea urchin"
 msgstr "海胆"
 
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search goods"
+msgstr "搜索商品"
+
+msgid "Search goods or shops"
+msgstr "搜索商品或店铺"
+
+msgid "Search goods or workshops"
+msgstr "搜索商品或工坊"
+
 msgid "Seaside"
 msgstr "海边的"
 
@@ -6065,6 +6101,9 @@ msgstr "种子、树苗、农具、动物和装饰都在这里。\n买下的种�
 
 msgid "Sell"
 msgstr "出售"
+
+msgid "Sell %d"
+msgstr "卖%d个"
 
 msgid "Sell %d %s"
 msgstr "卖出%d个%s"
@@ -6963,6 +7002,9 @@ msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "动物吃仓库里的饲料：养之前先备好。"
 
+msgid "The boats want goods you make or grow: make some on the farm first."
+msgstr "渔船想要你做的或种的东西：先在农场做一些吧。"
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
 
@@ -7277,6 +7319,9 @@ msgstr "这需要清理工具，在多摩的店里买。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
+
+msgid "This time the boats buy these from you, at more than their price. A new list each time."
+msgstr "这次渔船会高于原价收购这些。每次清单都不同。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "这片水域还不是你的：去地政所买下"
@@ -8585,6 +8630,12 @@ msgstr "游客会付一点钱，氛围 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "工资每天 %d銭"
+
+msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
+msgstr "需要 %d ・ 已卖 %d ・ 库存 %d ・ 每个 %d銭"
+
+msgid "you asked"
+msgstr "你要的"
 
 msgid "you collect"
 msgstr "自己收取"

@@ -171,6 +171,9 @@ msgstr "Рынок %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
 
+msgid "%s came to the Import shop asking for %d %s"
+msgstr "%s пришёл в лавку привозных товаров и просит %d (%s)"
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s что-то обронил: %s. Оно светится там, где упало."
 
@@ -1524,6 +1527,9 @@ msgstr "Выберите рецепт и «Сделать»: ингредиен�
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: он берёт указанные товары со склада."
 
+msgid "Choose up to %d goods: next time the boats bring three times as many of each."
+msgstr "Выберите до %d товаров: в следующий раз лодки привезут каждого втрое больше."
+
 msgid "Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first."
 msgstr "Выберите до %d видов (его уровень). Только то, что есть в вашей книге рыб: новых сначала поймайте сами."
 
@@ -2367,6 +2373,9 @@ msgstr "Расширить ферму: %s"
 msgid "Expand to %d animals"
 msgstr "Расширить до %d животных"
 
+msgid "Export"
+msgstr "Вывоз"
+
 msgid "Factories"
 msgstr "Мастерские"
 
@@ -2772,6 +2781,9 @@ msgstr "Лисы"
 msgid "Fresh eggs"
 msgstr "Свежие яйца"
 
+msgid "Fresh from the sea and from other lands. What you asked for comes three times as many."
+msgstr "Свежее с моря и из дальних земель. Заказанного привозят втрое больше."
+
 msgid "Fresh from the sea: %d left"
 msgstr "Прямо из моря: осталось %d"
 
@@ -2912,6 +2924,9 @@ msgstr "Дайте им работу «Рыбалка»: они ловят в о
 
 msgid "Given by the animals of the %s"
 msgstr "Дают животные: %s"
+
+msgid "Given: +%d"
+msgstr "Отдано: +%d"
 
 msgid "Gives"
 msgstr "Даёт"
@@ -3503,6 +3518,9 @@ msgstr "Икебана"
 
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
+
+msgid "Import"
+msgstr "Привоз"
 
 msgid "Import shop"
 msgstr "Лавка привозного"
@@ -4707,6 +4725,9 @@ msgstr "Мастерской ещё нет? Купите её в лавке Та
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "Нет мастерской? Лавка Тамы, Мастерские."
 
+msgid "Nobody is waiting at the Import shop now."
+msgstr "Сейчас в лавке привозных товаров никто не ждёт."
+
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
 
@@ -5769,6 +5790,9 @@ msgstr "Запросить купчую"
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "Запрашивается в управе рынка: монеты, кокородзукэ, материалы и ожидание"
 
+msgid "Requests"
+msgstr "Заказы"
+
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
 
@@ -6039,6 +6063,18 @@ msgstr "Морская черепаха"
 msgid "Sea urchin"
 msgstr "Морской ёж"
 
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search goods"
+msgstr "Поиск товаров"
+
+msgid "Search goods or shops"
+msgstr "Поиск товаров или лавок"
+
+msgid "Search goods or workshops"
+msgstr "Поиск товаров или мастерских"
+
 msgid "Seaside"
 msgstr "приморский"
 
@@ -6065,6 +6101,9 @@ msgstr "Семена, саженцы, товары для фермы, живот
 
 msgid "Sell"
 msgstr "Продать"
+
+msgid "Sell %d"
+msgstr "Продать %d"
 
 msgid "Sell %d %s"
 msgstr "Продайте %d: %s"
@@ -6963,6 +7002,9 @@ msgstr "Великий фонарь снова горит над озером. �
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "Животные едят корм со склада: запаситесь до заселения загона."
 
+msgid "The boats want goods you make or grow: make some on the farm first."
+msgstr "Лодкам нужно то, что вы делаете или выращиваете: сначала сделайте что-нибудь на ферме."
+
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Чаша принадлежала его покойной жене. Сорок лет она каждое утро заваривала чай; теперь он заваривает его для неё."
 
@@ -7277,6 +7319,9 @@ msgstr "Нужен инструмент для расчистки — в лав�
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."
+
+msgid "This time the boats buy these from you, at more than their price. A new list each time."
+msgstr "На этот раз лодки купят это дороже обычного. Каждый раз новый список."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Эта вода ещё не ваша: купите её в земельной конторе"
@@ -8585,6 +8630,12 @@ msgstr "гости немного платят, +%d атмосферы"
 
 msgid "wages %d銭 a day"
 msgstr "жалованье %d銭 в день"
+
+msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
+msgstr "нужно %d · продано %d · на складе %d · %d銭 за штуку"
+
+msgid "you asked"
+msgstr "заказано"
 
 msgid "you collect"
 msgstr "забираете сами"

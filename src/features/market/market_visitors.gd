@@ -285,7 +285,8 @@ func _forget_offer(c: MarketCharacter) -> void:
 
 
 ## Someone comes in by the gate: their plan is a store (or two), maybe a bench, and the way out.
-func spawn(profile: CustomerProfile) -> MarketCharacter:
+## D766: `to`: the shop they walk to first (a customer coming to ask at the Import shop).
+func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter:
 	var data: CastCharacterData = profile.character
 	var strolling := market.present_ids.get(data.id) as MarketCharacter
 	if strolling != null and is_instance_valid(strolling) and not walking.has(strolling) and market.town_folk != null:
@@ -316,8 +317,8 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	# one and use it"): their own umbrella, open from the start; of the rest, half go to the umbrella shop first
 	var wet: bool = _wet()
 	var own_umbrella: bool = wet and rng.randf() < RAIN_OWN_UMBRELLA
-	var first: BuildingSlot = _choose_store()
-	if wet and not own_umbrella and rng.randf() < RAIN_BUY_UMBRELLA:
+	var first: BuildingSlot = to if to != null else _choose_store()
+	if to == null and wet and not own_umbrella and rng.randf() < RAIN_BUY_UMBRELLA:
 		var shop: BuildingSlot = _umbrella_shop()
 		if shop != null:
 			first = shop

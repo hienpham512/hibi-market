@@ -8358,3 +8358,27 @@ laid out differently): "icon too small; I don't want to see this kind of UI erro
 caller: a good's tile (Icons.item_tile) is never under 44 px; a good's full picture beside a sentence (Icons.amount) never
 under 32 px (line icons keep their size); the pack preview's pictures 40 px. The reward pack draws goods and decorations
 alike as 52 px tiles, the name under each.
+
+## D766 — The fishing boats import, export and take requests; Import shop customers ask (15 Dec 2026)
+The owner: "the fishing boats should have import, export, import requests: the player imports goods and exports
+their own, and asks for up to 3 goods for next time; at the import-export store customers come and ask, the player
+accepts or refuses". Asked: the sea's catch and the imports; a list each visit; anything importable; 1.5× and sometimes
+kokorozuke. The boats' window has three tabs: **Import** (the sea's common and uncommon catch, 6 each, sea bream 8 and
+nori 10 as before, ×1.3 the price; the trader's imports 3 each at ×0.9; what was asked for comes three times as many),
+**Export** (4–6 goods the player has made or grown, 3–15 of each wanted, paid ×1.3, a new list each visit; counts for the
+day's export challenge), **Requests** (up to 3 goods, chosen as cards, for the next time the boats come in).
+**Import shop** (ShopAsks): every 4 minutes at most, a customer walks to the player's Import shop asking for 2–5 of a
+good the town has sold; the good shows over their head and the player is told. Give: handed over from the storehouse,
+paid 1.5× its price, 3 in 10 times 1–2 kokorozuke too (counts for the day's requests challenge). Not today, or 10
+minutes unanswered: they go.
+
+## D767 — A restaurant's dishes in the player's order (15 Dec 2026)
+The owner: "restaurants like this should have the numbered list too: what is first, and on sale, sells first". The
+Ingredients tab lists the dishes in the player's order, a number each (tap: first), as Setup does; customers take what
+is on sale first, then mostly from the front.
+
+## D768 — A search box on the lists; the game's keys wait while typing (15 Dec 2026)
+The owner: "all of these should have a search box; make sure typing in it works". Every Priority tab and every boats
+tab has a search field on top: typing hides, in place, the rows, cards and section titles that don't match (the field
+keeps the keyboard; the window never rebuilds under it while it has it; Esc leaves the field, not the window). The
+game's keys (Controls.pressed) and the camera's panning wait while any text field has the keyboard.

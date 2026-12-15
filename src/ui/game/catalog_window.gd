@@ -712,6 +712,73 @@ static func _has_picture(row_node: Control) -> bool:
 	return false
 
 
+## D768 (the owner: "all of these should have a search box; make sure typing in it works"): a search field on top of
+## the tab (kept while the list scrolls). Typing hides the rows, cards and section titles that don't match, in place
+## (the field keeps the keyboard: the window never rebuilds under it while it has it); the words are kept for the tab
+## while the window is open. A section title is a row with the meta "section".
+func search_box(placeholder: String = "") -> LineEdit:
+	var meta := StringName("search_%d" % tab)
+	var field := LineEdit.new()
+	field.name = "Search"
+	field.placeholder_text = placeholder if not placeholder.is_empty() else GameLanguage.t("Search")
+	field.text = String(get_meta(meta, ""))
+	field.clear_button_enabled = true
+	field.custom_minimum_size = Vector2(260, 32)
+	field.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
+	field.text_changed.connect(func(t: String) -> void:
+		set_meta(meta, t)
+		apply_search(t))
+	field.gui_input.connect(func(e: InputEvent) -> void:  # (Esc leaves the field, not the window)
+		var k := e as InputEventKey
+		if k != null and k.pressed and k.keycode == KEY_ESCAPE:
+			field.release_focus()
+			field.accept_event())
+	header(field)
+	(func() -> void: apply_search(field.text)).call_deferred()
+	return field
+
+
+## Shows only what matches `words` (every word, anywhere in a row's or card's text), and the section titles above them.
+func apply_search(words: String) -> void:
+	var q: PackedStringArray = words.strip_edges().to_lower().split(" ", false)
+	for box: Node in [_rows, _grid]:
+		if box == null or not is_instance_valid(box):
+			continue
+		var title: Control = null
+		var title_has: bool = false
+		for c: Node in box.get_children():
+			var ctl := c as Control
+			if ctl == null:
+				continue
+			if ctl.has_meta(&"section"):
+				if title != null:
+					title.visible = q.is_empty() or title_has
+				title = ctl
+				title_has = false
+				continue
+			if ctl is Label and not ctl.has_meta(&"section"):  # (a note stays)
+				continue
+			var text: String = _all_text(ctl).to_lower()
+			var hit: bool = true
+			for w: String in q:
+				hit = hit and text.contains(w)
+			ctl.visible = hit
+			title_has = title_has or hit
+		if title != null:
+			title.visible = q.is_empty() or title_has
+
+
+static func _all_text(n: Node) -> String:
+	var out: String = ""
+	if n is Label:
+		out += (n as Label).text + " "
+	elif n is Button:
+		out += (n as Button).text + " "
+	for c: Node in n.get_children():
+		out += _all_text(c)
+	return out
+
+
 func note(text: String) -> void:
 	var l: Label = UiStyle.label(text, 9, Color(UiPanel.TEXT, 0.7))
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -61,6 +61,10 @@ var wilds: Dictionary = {}
 var fishers_refunded: bool = false  # (D656: the old waterside fishermen's hire paid back, once)
 var fishers_hired: Dictionary = {}  # plot -> UTC hired: the fishermen hired at the plots by the water (polish-02 #33)
 var boat_bought: Dictionary = {}  # cargo ship's away visit -> {fish: bought from the fishing boats} (polish-02 #36)
+var boat_requests: Dictionary = {}  # {visit, items: [ids]}: what the player asked the boats to bring next (D766)
+var boat_exported: Dictionary = {}  # cargo ship's away visit -> {good: sold to the fishing boats} (D766)
+var shop_ask: Dictionary = {}       # a customer at the Import shop asking for a good (D766), {} when none
+var shop_ask_next: int = 0          # when the next one may come (UTC)
 var gather_wait: Dictionary = {}  # forest spot -> seconds it takes to grow back after its last find (polish-02 #31)
 var goals_seen: Array = []
 var field_bought: Array = []
@@ -661,6 +665,10 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"deed_order": {},       # a land deed being drawn up at the town hall (D712)
 	"fishers_refunded": false,  # (D656)
 	"boat_bought": {},      # what was bought from the fishing boats this time (polish-02 #36)
+	"boat_requests": {},    # what the boats are asked to bring next (D766)
+	"boat_exported": {},    # what was sold to the boats this time (D766)
+	"shop_ask": {},         # a customer at the Import shop asking for a good (D766)
+	"shop_ask_next": 0,     # when the next may come (D766)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)
