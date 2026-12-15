@@ -207,6 +207,12 @@ msgstr "%s缺货了"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s卖光了：点击补货"
 
+msgid "%s is out of tools and allowance"
+msgstr "%s的工具和零用钱都用完了"
+
+msgid "%s is out of tools and allowance (%s): give more coins on their card"
+msgstr "%s的工具和零用钱都用完了（%s）：在其卡片上给更多钱"
+
 msgid "%s is ready to collect"
 msgstr "%s的成品可以收取了"
 
@@ -290,6 +296,12 @@ msgstr "%s ×%d：共可用%d次。"
 
 msgid "%s's"
 msgstr "%s的"
+
+msgid "%s's gathering contract has ended"
+msgstr "%s的采集合约已结束"
+
+msgid "%s's gathering contract has ended: renew it on their card"
+msgstr "%s的采集合约已结束：在其卡片上续约"
 
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "%s 的心满了！送你一份礼物：%s。用建造来摆放。"
@@ -458,6 +470,9 @@ msgstr "一位渔夫。雇他30天，他白天在这片水域钓鱼，直到袋�
 
 msgid "A furnished room"
 msgstr "布置好的房间"
+
+msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
+msgstr "采集合约持续一个游戏日，不会自动续约。续约后会回到森林。"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
@@ -675,6 +690,9 @@ msgstr "树只要还在就会一次次结果：早点种吧。"
 msgid "A tree can't grow here: choose open grass."
 msgstr "这里不能种树：请选择空草地。"
 
+msgid "A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills."
+msgstr "一棵树约%d秒，一块岩石%d秒；等级和采集技能会加快速度。"
+
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
 
@@ -791,6 +809,9 @@ msgstr "所有水域都归你了。"
 
 msgid "Allow rushing with coins"
 msgstr "允许用金币加速"
+
+msgid "Allowance for tools"
+msgstr "工具零用钱"
 
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
@@ -1677,6 +1698,9 @@ msgstr "清理工具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "在建造模式下清除自己土地上的树或石头；树可退回一半价钱。"
 
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
+msgstr "开垦森林：树木、岩石、竹子、挖掘和植物；先用仓库的工具，用完再用零用钱买。工作2小时休息30分钟；合约一天。城镇等级8开放。"
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "点一块裸土，选“用锄头翻地”。"
 
@@ -1796,6 +1820,9 @@ msgstr "钱币"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "订单员每天可用于加速的铜钱"
+
+msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
+msgstr "留给这位帮手在仓库没有工具时买工具的钱；解雇时剩余部分会退回"
 
 msgid "Cold"
 msgstr "寒冷"
@@ -2976,11 +3003,11 @@ msgstr "采集"
 msgid "Gathering"
 msgstr "采集"
 
+msgid "Gathering contract: %s left"
+msgstr "采集合约：剩余%s"
+
 msgid "Gathering the goods…"
 msgstr "正在收集货物…"
-
-msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
-msgstr "在森林和山上采集木头、石头、竹子和草药。"
 
 msgid "General"
 msgstr "通用"
@@ -3017,6 +3044,9 @@ msgstr "给每只鸡都起名字的女孩。"
 
 msgid "Give"
 msgstr "给予"
+
+msgid "Give an allowance"
+msgstr "给零用钱"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "给他们“钓鱼”工作：他们会在你开放的水域钓鱼。"
@@ -4836,6 +4866,9 @@ msgstr "没有技能点了：每升一级城镇等级得一点。"
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
 
+msgid "No tools left and not enough allowance to buy one."
+msgstr "没有工具了，零用钱也不够买。"
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "今天的愿望用完了：寺庙明天再听你许愿。"
 
@@ -5916,6 +5949,12 @@ msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩
 msgid "Rename"
 msgstr "改名"
 
+msgid "Renew"
+msgstr "续约"
+
+msgid "Renew the gathering contract"
+msgstr "续签采集合约"
+
 msgid "Renowned"
 msgstr "声名远扬"
 
@@ -5975,6 +6014,9 @@ msgstr "休息中"
 
 msgid "Resting · %s"
 msgstr "休息中 · %s"
+
+msgid "Resting: back in %s"
+msgstr "休息中：%s后回来"
 
 msgid "Restocked"
 msgstr "补货"
@@ -7230,6 +7272,9 @@ msgstr "渔船回来了：港口有新鲜海鱼"
 msgid "The forest is kind today."
 msgstr "今天的森林很温柔。"
 
+msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
+msgstr "森林需要：%s。给%s更多钱买工具，或在岩男的工具店购买。"
+
 msgid "The guard post"
 msgstr "番所"
 
@@ -7427,6 +7472,9 @@ msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周�
 
 msgid "The whole mountain is cleared!"
 msgstr "整座山都清理完了！"
+
+msgid "Their gathering contract has ended: renew it on their card."
+msgstr "采集合约已结束：在其卡片上续约。"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "纪念绘马：心满时作为礼物送出"
@@ -8258,6 +8306,9 @@ msgstr "羊毛布"
 
 msgid "Work here"
 msgstr "在这里工作"
+
+msgid "Working (2 h on, 30 min rest)"
+msgstr "工作中（工作2小时，休息30分钟）"
 
 msgid "Works at"
 msgstr "工作地点"

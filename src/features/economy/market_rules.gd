@@ -285,7 +285,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
@@ -4165,6 +4165,10 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if job == "orders" and String(game.staff[who].job) != "orders" and role_count(game, "orders") >= KEEPERS_MOST:
 		return _no(&"too_many_keepers")  # (D722: four order keepers at most)
+	if job == "gather":  # (D808: opens at level 8; assigning it, again too, starts a one-day contract)
+		if game.level < GatherHelper.UNLOCK_LEVEL:
+			return _no(&"locked")
+		GatherHelper.start_contract(game, who)
 	game.staff[who]["job"] = job
 	return _ok()
 
@@ -4173,6 +4177,7 @@ func _let_go(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.staff.has(who):
 		return _no(&"bad_request")
+	game.coins += GatherHelper.allowance(game, who)  # (D808: what is left of his allowance comes back)
 	game.staff.erase(who)
 	for o: Variant in game.taken:  # (their order comes back to the player)
 		if String((o as Dictionary).get("staff", "")) == who:

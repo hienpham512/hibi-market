@@ -207,6 +207,12 @@ msgstr "%s: всё распродано"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s: товар закончился — щёлкните, чтобы пополнить"
 
+msgid "%s is out of tools and allowance"
+msgstr "У %s кончились инструменты и деньги на них"
+
+msgid "%s is out of tools and allowance (%s): give more coins on their card"
+msgstr "У %s кончились инструменты и деньги (%s): дайте ещё монет в карточке"
+
 msgid "%s is ready to collect"
 msgstr "%s: можно забрать"
 
@@ -290,6 +296,12 @@ msgstr "%s ×%d: всего %d раз."
 
 msgid "%s's"
 msgstr "принадлежит: %s"
+
+msgid "%s's gathering contract has ended"
+msgstr "Договор %s на сбор закончился"
+
+msgid "%s's gathering contract has ended: renew it on their card"
+msgstr "Договор %s на сбор закончился: продлите его в карточке"
 
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "Сердечки %s полны! Подарок: %s. Поставьте его в режиме стройки."
@@ -458,6 +470,9 @@ msgstr "Рыбак. Нанятый на 30 дней, ловит здесь дн�
 
 msgid "A furnished room"
 msgstr "Обставленная комната"
+
+msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
+msgstr "Договор на сбор длится один игровой день и сам не продлевается. Продлите его, чтобы отправить работника в лес."
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
@@ -675,6 +690,9 @@ msgstr "Дерево плодоносит снова и снова, пока с�
 msgid "A tree can't grow here: choose open grass."
 msgstr "Здесь дерево не вырастет: выберите свободную траву."
 
+msgid "A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills."
+msgstr "Дерево — около %d с, камень — %d с; быстрее с уровнем и навыками сбора."
+
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Цукумогами (дух вещи): сам выполняет одну работу: %s."
 
@@ -791,6 +809,9 @@ msgstr "Все воды ваши."
 
 msgid "Allow rushing with coins"
 msgstr "Разрешить ускорять за монеты"
+
+msgid "Allowance for tools"
+msgstr "Деньги на инструменты"
 
 msgid "Already at its highest level."
 msgstr "Уже максимальный уровень."
@@ -1677,6 +1698,9 @@ msgstr "Инструмент расчистки"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Убирает дерево или камень на своей земле в режиме стройки; за дерево вернётся половина цены."
 
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
+msgstr "Расчищает лес: деревья, камни, бамбук, раскопки и растения — инструментами со склада, затем купленными на выданные деньги. 2 ч работы, 30 мин отдыха; договор на день. С 8-го уровня."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Щёлкните голую грядку и выберите «Вскопать мотыгой»."
 
@@ -1796,6 +1820,9 @@ msgstr "Монеты"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "Сколько монет в день хранитель заказов может тратить на ускорение"
+
+msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
+msgstr "Монеты, на которые помощник покупает инструменты, когда их нет на складе; остаток вернётся, если вы его отпустите"
 
 msgid "Cold"
 msgstr "Холод"
@@ -2976,11 +3003,11 @@ msgstr "Собрано"
 msgid "Gathering"
 msgstr "Сбор"
 
+msgid "Gathering contract: %s left"
+msgstr "Договор на сбор: осталось %s"
+
 msgid "Gathering the goods…"
 msgstr "Собираем товары…"
-
-msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
-msgstr "Собирает дерево, камень, бамбук и травы в лесу и в горах."
 
 msgid "General"
 msgstr "Общее"
@@ -3017,6 +3044,9 @@ msgstr "Девочка, дающая имя каждой курице."
 
 msgid "Give"
 msgstr "Отдать"
+
+msgid "Give an allowance"
+msgstr "Дать денег"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Дайте им работу «Рыбалка»: они ловят в открытых водах."
@@ -4836,6 +4866,9 @@ msgstr "Нет очков навыков: одно за каждый урове�
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
+msgid "No tools left and not enough allowance to buy one."
+msgstr "Инструментов нет, а денег на новый не хватает."
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "Желаний на сегодня больше нет: храм выслушает завтра."
 
@@ -5916,6 +5949,12 @@ msgstr "Рэн играет на флейте у моста. Когда на р�
 msgid "Rename"
 msgstr "Переименовать"
 
+msgid "Renew"
+msgstr "Продлить"
+
+msgid "Renew the gathering contract"
+msgstr "Продлить договор на сбор"
+
 msgid "Renowned"
 msgstr "Знаменитый"
 
@@ -5975,6 +6014,9 @@ msgstr "Отдыхает"
 
 msgid "Resting · %s"
 msgstr "Отдыхает · %s"
+
+msgid "Resting: back in %s"
+msgstr "Отдыхает: вернётся через %s"
 
 msgid "Restocked"
 msgstr "Пополнено"
@@ -7230,6 +7272,9 @@ msgstr "Рыбацкие лодки вернулись: свежая морск�
 msgid "The forest is kind today."
 msgstr "Лес сегодня добрый."
 
+msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
+msgstr "Лесу нужно: %s. Дайте %s ещё монет на инструменты или купите их в лавке Ивао."
+
 msgid "The guard post"
 msgstr "Сторожевой пост"
 
@@ -7427,6 +7472,9 @@ msgstr "Весь дом открыт: перетаскивайте или наж
 
 msgid "The whole mountain is cleared!"
 msgstr "Вся гора расчищена!"
+
+msgid "Their gathering contract has ended: renew it on their card."
+msgstr "Договор на сбор закончился: продлите его в карточке."
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Памятная эма: подарок, когда сердечки полны"
@@ -8258,6 +8306,9 @@ msgstr "Шерстяная ткань"
 
 msgid "Work here"
 msgstr "Работать здесь"
+
+msgid "Working (2 h on, 30 min rest)"
+msgstr "Работает (2 ч, затем 30 мин отдыха)"
 
 msgid "Works at"
 msgstr "Работает в"

@@ -1058,6 +1058,8 @@ func _job_cards(jobs: Array[String], favourite: String = "") -> Array:
 				if shift != "day":
 					night += 1
 			staffed = tr("Staff now: %d by day · %d by night") % [day, night]
+			if j == "gather" and game.level < GatherHelper.UNLOCK_LEVEL:  # (D808)
+				staffed = tr("Opens at Town level %d") % GatherHelper.UNLOCK_LEVEL
 		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j), staffed])
 	return out
 
@@ -1071,7 +1073,7 @@ const JOB_DETAILS: Dictionary = {
 	"orders": "Fills orders on the board with what is in the storehouse; may rush what an order waits on.",
 	"take_orders": "Takes the customers' orders for you.",
 	"fishing": "Fishes the waters you have opened and empties the fish traps.",
-	"gather": "Gathers wood, stone, bamboo and herbs in the forest and on the mountain.",
+	"gather": "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8.",
 	"storehouse": "Keeps the storehouse tidy and carries goods where they are needed.",
 	"errands": "Runs errands: carries goods between the farm and the market.",
 	"atmosphere": "Looks after the town's decorations: the atmosphere stays high."}
@@ -1082,7 +1084,7 @@ const _WORDS_JOB_DETAILS: Array = ["Has no job: rests at home.",  # i18n
 	"Starts the workshops' recipes from the storehouse and collects what they make.",  # i18n
 	"Fills orders on the board with what is in the storehouse; may rush what an order waits on.",  # i18n
 	"Takes the customers' orders for you.", "Fishes the waters you have opened and empties the fish traps.",  # i18n
-	"Gathers wood, stone, bamboo and herbs in the forest and on the mountain.",  # i18n
+	"Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8.",  # i18n
 	"Keeps the storehouse tidy and carries goods where they are needed.",  # i18n
 	"Runs errands: carries goods between the farm and the market.",  # i18n
 	"Looks after the town's decorations: the atmosphere stays high."]  # i18n
@@ -2169,6 +2171,10 @@ func _reason(error: StringName) -> String:
 			return tr("Clearing a tree takes the cleaning tool (the tool shop).")
 		&"missing_ingredients":
 			return tr("Missing ingredients in the storehouse.")
+		&"contract_over":  # (D808)
+			return tr("Their gathering contract has ended: renew it on their card.")
+		&"needs_allowance":  # (D808)
+			return tr("No tools left and not enough allowance to buy one.")
 		&"locked":
 			return tr("Unlocks at a higher town level.")
 		&"no_space_or_goods":
@@ -8965,20 +8971,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					_staff_float(farm, shore + Vector3(0, 1.8, 0), "+%d" % int(r4.data.count))
 					return
 		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
-			if randf() < 0.5 and await _helper_clears(who):  # (D772: half their turns, the mountain's clearing, slowly)
-				return
-			var forest := places.places.get(&"forest") as PlaceBase if places != null else null
-			var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
-			for i: int in spots.pieces.size():
-				var piece: PlacePiece = spots.pieces[i]
-				var find: ForestFindData = MarketRules.forest_find(game, gather_key(i, &"forest")) if piece.kind == PlacePiece.Kind.GATHER else null
-				if find != null and MarketRules.tool_uses(game, String(find.tool)) > 0 \
-						and MarketRules.gather_left(game, gather_key(i, &"forest")) <= 0:  # (#31: with the player's tools)
-					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i, &"forest")}, who)
-					if r.accepted:
-						if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
-							_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
-						return
+			await _gatherer_turn(who)  # (D808: clearing the forest, at his pace, with the storehouse's tools, then his allowance)
 		"animals":  # (collect what is ready, feed who is hungry: D97)
 			var wanted_goods: Dictionary = {}  # (D419: the orders are the order keeper's)
 			var pens: Array = MarketRules.ANIMALS.keys()
@@ -9895,6 +9888,8 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	col.add_child(name_row)
 	col.add_child(_plain("%s  ·  %s  ·  %s" % [tr(d.display_name), tr("Level %d") % int(s.get("level", 1)), _job_name(String(s.get("job", "")))], 10, Color("ffd27a")))
 	w.row(head)
+	if String(s.get("job", "")) == "gather" or GatherHelper.allowance(game, who) > 0:  # (D808: his allowance, contract and shift)
+		_gatherer_rows(w, who)
 	if String(s.get("job", "")) == "orders":  # (D499: may the order keeper rush, and up to how much a day)
 		var rush_row := HBoxContainer.new()
 		rush_row.add_theme_constant_override(&"separation", 10)
@@ -12358,23 +12353,155 @@ func _to_storehouse(id: String) -> Callable:
 
 ## A Gathering helper's turn on the mountain: some swings on the first object still standing in an open area whose tool
 ## the player has. False when there is nothing they can work on.
-func _helper_clears(who: String) -> bool:
-	if game.level < MarketRules.MOUNTAIN_LEVEL:
-		return false
-	for a: Variant in game.mountain.get("open", [MountainClear.FIRST]):
-		var area: int = int(a)
-		for o: Dictionary in MountainClear.objects(area):
-			if MountainClear.is_cleared(game, area, int(o.i)):
+## D808: a gatherer's turn: his contract and shift first; then the next forest spot he clears, those whose tool the
+## storehouse has first (all of them used), then the others (a tool bought from his allowance); none he can do for want
+## of tools and money: a card and a notification, once until he works again.
+var _gatherer_told: Dictionary = {}  # who -> "stuck" / "ended": what the player was told
+
+
+func _gatherer_turn(who: String) -> void:
+	var st: String = GatherHelper.status(game, who)
+	if st == "contract_over" or st == "no_contract":
+		if st == "no_contract":  # (an older save's gatherer: his contract begins now)
+			await Backend.submit(BackendRequest.new(&"assign_staff", {"who": who, "job": "gather"}))
+			return
+		await Backend.submit(BackendRequest.new(&"assign_staff", {"who": who, "job": ""}))  # (it doesn't renew itself)
+		_gatherer_ended(who)
+		return
+	if st == "resting" or game.now() < int((game.staff[who] as Dictionary).get("clear_next", 0)) or game.level < GatherHelper.UNLOCK_LEVEL:
+		return
+	var forest := places.places.get(&"forest") as PlaceBase if places != null else null
+	var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
+	var short: Array[String] = []
+	for pass_n: int in 2:  # (0: tools in the storehouse; 1: one bought)
+		for i: int in spots.pieces.size():
+			if spots.pieces[i].kind != PlacePiece.Kind.GATHER:
 				continue
-			if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
+			var key: String = gather_key(i, &"forest")
+			var find: ForestFindData = MarketRules.forest_find(game, key)
+			if not GatherHelper.clears(game, find) or MarketRules.gather_left(game, key) > 0:
 				continue
-			var r: BackendResult = await _staff_ask(&"mountain_swing", {"area": area, "index": int(o.i), "swings": MountainClear.HELPER_SWINGS}, who)
-			if r.accepted and bool(r.data.cleared) and place() is MountainBase:
-				var mv := place().get_node_or_null("MountainClear") as MountainView
-				if mv != null:
-					mv.sync()
-			return r.accepted
-	return false
+			if (MarketRules.tool_uses(game, String(find.tool)) > 0) != (pass_n == 0):
+				continue
+			var t: BackendResult = await Backend.submit(BackendRequest.new(&"gather_turn", {"by": who, "spot": key}))
+			if not t.accepted:
+				if t.error == &"needs_allowance" and not short.has(String(find.tool)):
+					short.append(String(find.tool))
+				continue
+			var r: BackendResult = await _staff_ask(&"gather", {"spot": key}, who)
+			if r.accepted:
+				_gatherer_told.erase(who)
+				if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
+					_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
+			return
+	if not short.is_empty() and _gatherer_told.get(who, "") != "stuck":
+		_gatherer_told[who] = "stuck"
+		var name_text: String = game.staff_name(who)
+		var tool_names: Array = short.map(func(id: String) -> String:
+			var f: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+			return tr(f.display_name) if f != null else id)
+		notify("staff", tr("%s is out of tools and allowance (%s): give more coins on their card") % [name_text, ", ".join(tool_names)],
+			func() -> void: open_helper_info(who), "", short[0])
+		var card := NeedCard.new()
+		card.icon_id = short[0]
+		card.title_text = tr("%s is out of tools and allowance") % name_text
+		card.body = tr("The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop.") % [", ".join(tool_names), name_text]
+		card.go_words = tr("Give an allowance")
+		card.on_go = func() -> void: open_helper_info(who)
+		_show_overlay(card, card.closed)
+
+
+## D808: on a gatherer's card: his allowance (typed in; coins move between the purse and it), what tools cost, his
+## contract's time left (or Renew) and whether he works or rests.
+func _gatherer_rows(w: CatalogWindow, who: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	row.add_child(_plain(tr("Allowance for tools"), 10, Color(UiPanel.TEXT, 0.8)))
+	var have: int = GatherHelper.allowance(game, who)
+	var amount := SpinBox.new()
+	amount.min_value = 0
+	amount.max_value = mini(GatherHelper.ALLOWANCE_MOST, have + game.coins)
+	amount.step = 10
+	amount.value = have
+	amount.get_line_edit().focus_mode = Control.FOCUS_ALL
+	amount.select_all_on_focus = true
+	amount.custom_minimum_size = Vector2(120, 30)
+	amount.tooltip_text = tr("Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go")
+	var sending: Array = [false]
+	var send := func(v: float) -> void:
+		if sending[0] or int(v) == GatherHelper.allowance(game, who):
+			return
+		sending[0] = true
+		var r: BackendResult = await ask(&"set_allowance", {"who": who, "coins": int(v)})
+		sending[0] = false
+		if r.accepted:
+			_gatherer_told.erase(who)
+			_sound(&"coin")
+		_refresh_window()
+	amount.get_line_edit().text_submitted.connect(func(_t: String) -> void:
+		amount.apply()
+		send.call(amount.value))
+	amount.get_line_edit().focus_exited.connect(func() -> void:
+		amount.apply()
+		send.call(amount.value))
+	row.add_child(amount)
+	row.add_child(Icons.amount("coin", Money.t("%d銭") % have, 20.0))
+	for add: int in [100, 500]:
+		var plus_sign: String = "+%d" % add
+		var b: Button = UiStyle.button(plus_sign, 10)
+		b.disabled = game.coins < add
+		var more: int = add
+		b.pressed.connect(func() -> void: send.call(float(GatherHelper.allowance(game, who) + more)))
+		row.add_child(b)
+	w.row(row)
+	var facts := HBoxContainer.new()
+	facts.add_theme_constant_override(&"separation", 18)
+	var st: String = GatherHelper.status(game, who)
+	var on_job: bool = String((game.staff[who] as Dictionary).get("job", "")) == "gather"
+	if on_job and st != "contract_over" and st != "no_contract":
+		facts.add_child(Icons.amount("clock", tr("Gathering contract: %s left") % _time(GatherHelper.contract_left(game, who)), 22.0))
+		facts.add_child(Icons.amount("moon" if st == "resting" else "day", tr("Resting: back in %s") % _time(GatherHelper.rest_left(game, who))
+			if st == "resting" else tr("Working (2 h on, 30 min rest)"), 22.0))
+	else:
+		var renew: Button = UiStyle.button(tr("Renew the gathering contract"), 10)
+		UiStyle.kind(renew, &"primary")
+		renew.disabled = game.level < GatherHelper.UNLOCK_LEVEL
+		renew.pressed.connect(func() -> void:
+			_gatherer_told.erase(who)
+			await _assign(who, "gather")
+			_refresh_name_plates()
+			_refresh_window())
+		facts.add_child(renew)
+	w.row(facts)
+	w.note(tr("A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills.") % [
+		GatherHelper.seconds_for(game, who, _a_find("tree")), GatherHelper.seconds_for(game, who, _a_find("rock"))])
+
+
+func _a_find(group: String) -> ForestFindData:
+	for f: ForestFindData in MarketRules.forest_finds("forest"):
+		if String(f.group) == group:
+			return f
+	return MarketRules.forest_finds("forest")[0]
+
+
+## D808: his one-day contract is over (it doesn't renew itself): a card and a notification, Renew on the card.
+func _gatherer_ended(who: String) -> void:
+	if _gatherer_told.get(who, "") == "ended":
+		return
+	_gatherer_told[who] = "ended"
+	var name_text: String = game.staff_name(who)
+	notify("staff", tr("%s's gathering contract has ended: renew it on their card") % name_text, func() -> void: open_helper_info(who), "", "tool_basket")
+	var card := NeedCard.new()
+	card.icon_id = "tool_basket"
+	card.title_text = tr("%s's gathering contract has ended") % name_text
+	card.body = tr("A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest.")
+	card.go_words = tr("Renew")
+	card.on_go = func() -> void:
+		_gatherer_told.erase(who)
+		await _assign(who, "gather")
+		_refresh_name_plates()
+	_show_overlay(card, card.closed)
+
 
 var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t}
 var _hold_busy: bool = false

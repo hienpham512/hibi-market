@@ -207,6 +207,12 @@ msgstr "%s đã hết hàng"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s hết hàng: nhấn để bổ sung"
 
+msgid "%s is out of tools and allowance"
+msgstr "%s đã hết dụng cụ và tiền tiêu"
+
+msgid "%s is out of tools and allowance (%s): give more coins on their card"
+msgstr "%s đã hết dụng cụ và tiền tiêu (%s): hãy cho thêm tiền trên thẻ"
+
 msgid "%s is ready to collect"
 msgstr "%s đã sẵn sàng để nhận"
 
@@ -290,6 +296,12 @@ msgstr "%s ×%d: tổng cộng %d lần dùng."
 
 msgid "%s's"
 msgstr "của %s"
+
+msgid "%s's gathering contract has ended"
+msgstr "Hợp đồng thu nhặt của %s đã kết thúc"
+
+msgid "%s's gathering contract has ended: renew it on their card"
+msgstr "Hợp đồng thu nhặt của %s đã kết thúc: gia hạn trên thẻ"
 
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "Tim của %s đã đầy! Một món quà: %s. Đặt nó bằng Xây dựng."
@@ -458,6 +470,9 @@ msgstr "Một ngư phủ. Thuê 30 ngày, ông câu ở đây ban ngày đến k
 
 msgid "A furnished room"
 msgstr "Một căn phòng có nội thất"
+
+msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
+msgstr "Hợp đồng thu nhặt kéo dài một ngày trong game và không tự gia hạn. Gia hạn để họ trở lại rừng."
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
@@ -675,6 +690,9 @@ msgstr "Cây ra quả mãi chừng nào còn đứng: hãy trồng sớm."
 msgid "A tree can't grow here: choose open grass."
 msgstr "Cây không mọc được ở đây: hãy chọn bãi cỏ trống."
 
+msgid "A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills."
+msgstr "Một cây mất khoảng %d giây, một tảng đá %d giây; nhanh hơn theo cấp và kỹ năng thu nhặt."
+
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Tsukumogami (linh hồn đồ vật): tự làm một việc: %s."
 
@@ -791,6 +809,9 @@ msgstr "Mọi vùng nước đều là của bạn."
 
 msgid "Allow rushing with coins"
 msgstr "Cho phép tăng tốc bằng xu"
+
+msgid "Allowance for tools"
+msgstr "Tiền mua dụng cụ"
 
 msgid "Already at its highest level."
 msgstr "Đã ở cấp cao nhất."
@@ -1677,6 +1698,9 @@ msgstr "Dụng cụ dọn"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây dựng; được trả lại nửa giá cây."
 
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
+msgstr "Dọn rừng: cây, đá, tre, đào và cây cỏ, bằng dụng cụ trong kho, rồi dụng cụ mua bằng tiền tiêu. Làm 2 giờ, nghỉ 30 phút; hợp đồng một ngày. Mở ở cấp thị trấn 8."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Nhấn vào ô đất trống và chọn Xới bằng cuốc."
 
@@ -1796,6 +1820,9 @@ msgstr "Tiền"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "Số xu mỗi ngày người giữ đơn được dùng để thúc nhanh"
+
+msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
+msgstr "Tiền dành cho người giúp mua dụng cụ khi kho hết; phần còn lại sẽ trả về nếu bạn cho nghỉ"
 
 msgid "Cold"
 msgstr "Lạnh"
@@ -2976,11 +3003,11 @@ msgstr "Đã hái lượm"
 msgid "Gathering"
 msgstr "Nhặt nhạnh"
 
+msgid "Gathering contract: %s left"
+msgstr "Hợp đồng thu nhặt: còn %s"
+
 msgid "Gathering the goods…"
 msgstr "Đang gom hàng…"
-
-msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
-msgstr "Hái lượm gỗ, đá, tre và thảo mộc trong rừng và trên núi."
 
 msgid "General"
 msgstr "Chung"
@@ -3017,6 +3044,9 @@ msgstr "Cô bé đặt tên cho từng con gà."
 
 msgid "Give"
 msgstr "Tặng"
+
+msgid "Give an allowance"
+msgstr "Cho tiền tiêu"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Giao việc Câu cá: họ câu ở các vùng nước bạn đã mở."
@@ -4836,6 +4866,9 @@ msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điể
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
+msgid "No tools left and not enough allowance to buy one."
+msgstr "Hết dụng cụ và không đủ tiền để mua."
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "Hôm nay hết lượt ước: đền sẽ lắng nghe lại vào ngày mai."
 
@@ -5916,6 +5949,12 @@ msgstr "Ren thổi sáo bên cầu. Khi chợ đông, anh thổi nhanh hơn và 
 msgid "Rename"
 msgstr "Đổi tên"
 
+msgid "Renew"
+msgstr "Gia hạn"
+
+msgid "Renew the gathering contract"
+msgstr "Gia hạn hợp đồng thu nhặt"
+
 msgid "Renowned"
 msgstr "Lừng danh"
 
@@ -5975,6 +6014,9 @@ msgstr "Đang nghỉ"
 
 msgid "Resting · %s"
 msgstr "Đang nghỉ · %s"
+
+msgid "Resting: back in %s"
+msgstr "Đang nghỉ: quay lại sau %s"
 
 msgid "Restocked"
 msgstr "Đã bổ sung"
@@ -7230,6 +7272,9 @@ msgstr "Thuyền đánh cá đã về: cá biển tươi ở cảng"
 msgid "The forest is kind today."
 msgstr "Hôm nay khu rừng thật hiền."
 
+msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
+msgstr "Rừng cần: %s. Cho %s thêm tiền mua dụng cụ, hoặc mua ở tiệm của Iwao."
+
 msgid "The guard post"
 msgstr "Trạm canh"
 
@@ -7427,6 +7472,9 @@ msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn qu
 
 msgid "The whole mountain is cleared!"
 msgstr "Cả ngọn núi đã được dọn!"
+
+msgid "Their gathering contract has ended: renew it on their card."
+msgstr "Hợp đồng thu nhặt đã kết thúc: gia hạn trên thẻ."
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
@@ -8258,6 +8306,9 @@ msgstr "Vải len"
 
 msgid "Work here"
 msgstr "Làm ở đây"
+
+msgid "Working (2 h on, 30 min rest)"
+msgstr "Đang làm (2 giờ, nghỉ 30 phút)"
 
 msgid "Works at"
 msgstr "Làm việc tại"

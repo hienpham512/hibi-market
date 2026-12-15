@@ -207,6 +207,12 @@ msgstr "%sが売り切れ"
 msgid "%s is out of stock: click to fill it"
 msgstr "%sの品切れ：クリックで補充"
 
+msgid "%s is out of tools and allowance"
+msgstr "%sは道具もお小遣いも尽きました"
+
+msgid "%s is out of tools and allowance (%s): give more coins on their card"
+msgstr "%sは道具もお小遣いも尽きました（%s）：カードで銭を渡しましょう"
+
 msgid "%s is ready to collect"
 msgstr "%sの品を受け取れます"
 
@@ -290,6 +296,12 @@ msgstr "%s ×%d：合計%d回使えます。"
 
 msgid "%s's"
 msgstr "%sのもの"
+
+msgid "%s's gathering contract has ended"
+msgstr "%sの採集の契約が終わりました"
+
+msgid "%s's gathering contract has ended: renew it on their card"
+msgstr "%sの採集の契約が終わりました：カードで更新しましょう"
 
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "%s のハートが満タン！贈り物：%s。建築で置けます。"
@@ -458,6 +470,9 @@ msgstr "漁師です。30日雇うと昼のあいだ、この水辺で袋が12�
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
+
+msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
+msgstr "採集の契約はゲーム内で1日だけで、自動では更新されません。更新すると森へ戻ります。"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
@@ -675,6 +690,9 @@ msgstr "木は立っている限り何度も実をつけます：早めに植え
 msgid "A tree can't grow here: choose open grass."
 msgstr "ここには木を植えられません：空いた草地を選んでください。"
 
+msgid "A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills."
+msgstr "木は約%d秒、岩は%d秒。レベルと採集スキルで速くなります。"
+
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなします：%s。"
 
@@ -791,6 +809,9 @@ msgstr "水辺はすべてあなたのものです。"
 
 msgid "Allow rushing with coins"
 msgstr "お金で急がせてよい"
+
+msgid "Allowance for tools"
+msgstr "道具のお小遣い"
 
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
@@ -1677,6 +1698,9 @@ msgstr "伐採道具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "建築モードで自分の土地の木や岩を片付ける。木なら値段の半分が戻ります。"
 
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
+msgstr "森を切り開く：木、岩、竹、掘り出し、草花。倉庫の道具を使い、尽きたらお小遣いで買います。2時間働き30分休憩、契約は1日。町レベル8で解放。"
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "むき出しの畑をクリックし「鍬で耕す」を選びます。"
 
@@ -1796,6 +1820,9 @@ msgstr "銭"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "注文係が1日に急がせるのに使える銭"
+
+msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
+msgstr "倉庫に道具がない時、この手伝いが道具を買うための銭。解雇すると残りは戻ります"
 
 msgid "Cold"
 msgstr "寒い"
@@ -2976,11 +3003,11 @@ msgstr "採集した"
 msgid "Gathering"
 msgstr "採集"
 
+msgid "Gathering contract: %s left"
+msgstr "採集の契約：残り%s"
+
 msgid "Gathering the goods…"
 msgstr "品物を集めています…"
-
-msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
-msgstr "森と山で木、石、竹、薬草を集めます。"
 
 msgid "General"
 msgstr "一般"
@@ -3017,6 +3044,9 @@ msgstr "鶏みんなに名前をつける女の子。"
 
 msgid "Give"
 msgstr "渡す"
+
+msgid "Give an allowance"
+msgstr "お小遣いを渡す"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "「釣り」の仕事を任せると、開いた水辺で釣ってくれます。"
@@ -4836,6 +4866,9 @@ msgstr "スキルポイントがありません。町レベルが上がるたび
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
 
+msgid "No tools left and not enough allowance to buy one."
+msgstr "道具がなく、買うお小遣いも足りません。"
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "今日の願いはもうありません。お寺はまた明日聞いてくれます。"
 
@@ -5916,6 +5949,12 @@ msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く
 msgid "Rename"
 msgstr "名前を変える"
 
+msgid "Renew"
+msgstr "更新"
+
+msgid "Renew the gathering contract"
+msgstr "採集の契約を更新"
+
 msgid "Renowned"
 msgstr "名高い"
 
@@ -5975,6 +6014,9 @@ msgstr "休憩中"
 
 msgid "Resting · %s"
 msgstr "ひと休み中・%s"
+
+msgid "Resting: back in %s"
+msgstr "休憩中：%sで戻ります"
 
 msgid "Restocked"
 msgstr "補充した"
@@ -7230,6 +7272,9 @@ msgstr "漁船が戻りました：港に新鮮な海の魚"
 msgid "The forest is kind today."
 msgstr "今日の森はやさしいね。"
 
+msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
+msgstr "森に必要なもの：%s。%sに道具を買う銭を渡すか、岩男の道具屋で買いましょう。"
+
 msgid "The guard post"
 msgstr "番所"
 
@@ -7427,6 +7472,9 @@ msgstr "家の中がまるごと見渡せます。ドラッグするか、QとE�
 
 msgid "The whole mountain is cleared!"
 msgstr "山がすべて整地されました！"
+
+msgid "Their gathering contract has ended: renew it on their card."
+msgstr "採集の契約が終わりました：カードで更新しましょう。"
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "思い出の絵馬：ハートが満タンになると贈られます"
@@ -8258,6 +8306,9 @@ msgstr "ウールの布"
 
 msgid "Work here"
 msgstr "ここで働く"
+
+msgid "Working (2 h on, 30 min rest)"
+msgstr "作業中（2時間働き、30分休憩）"
 
 msgid "Works at"
 msgstr "働く場所"

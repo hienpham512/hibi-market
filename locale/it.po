@@ -207,6 +207,12 @@ msgstr "%s è esaurita"
 msgid "%s is out of stock: click to fill it"
 msgstr "%s è esaurito: clicca per rifornirlo"
 
+msgid "%s is out of tools and allowance"
+msgstr "%s è senza attrezzi né paghetta"
+
+msgid "%s is out of tools and allowance (%s): give more coins on their card"
+msgstr "%s è senza attrezzi né paghetta (%s): dagli altre monete dalla sua scheda"
+
 msgid "%s is ready to collect"
 msgstr "%s è pronto da ritirare"
 
@@ -290,6 +296,12 @@ msgstr "%s ×%d: %d usi in tutto."
 
 msgid "%s's"
 msgstr "di %s"
+
+msgid "%s's gathering contract has ended"
+msgstr "Il contratto di raccolta di %s è finito"
+
+msgid "%s's gathering contract has ended: renew it on their card"
+msgstr "Il contratto di raccolta di %s è finito: rinnovalo dalla sua scheda"
 
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "I cuori di %s sono pieni! Un regalo: %s. Posizionalo con Costruisci."
@@ -458,6 +470,9 @@ msgstr "Un pescatore. Assunto per 30 giorni, pesca qui di giorno finché il sacc
 
 msgid "A furnished room"
 msgstr "Una stanza arredata"
+
+msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
+msgstr "Un contratto di raccolta dura un giorno di gioco e non si rinnova da solo. Rinnovalo per rimandarlo nel bosco."
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo da %s: una lanterna da neve da posare (magazzino)."
@@ -675,6 +690,9 @@ msgstr "Un albero dà frutti ancora e ancora finché c'è: pianta presto."
 msgid "A tree can't grow here: choose open grass."
 msgstr "Qui non può crescere un albero: scegli dell'erba libera."
 
+msgid "A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills."
+msgstr "Un albero richiede circa %d s, una roccia %d s; più veloce con il livello e le abilità di raccolta."
+
 msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
 msgstr "Uno tsukumogami (spirito di un attrezzo): svolge da solo un lavoro: %s."
 
@@ -791,6 +809,9 @@ msgstr "Tutte le acque sono tue."
 
 msgid "Allow rushing with coins"
 msgstr "Permetti di accelerare con monete"
+
+msgid "Allowance for tools"
+msgstr "Paghetta per gli attrezzi"
 
 msgid "Already at its highest level."
 msgstr "È già al livello massimo."
@@ -1677,6 +1698,9 @@ msgstr "Attrezzo da disbosco"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Sgombra un albero o una roccia sul tuo terreno in modalità costruzione; metà del prezzo dell'albero torna indietro."
 
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
+msgstr "Ripulisce il bosco: alberi, rocce, bambù, scavi e piante, con gli attrezzi del magazzino, poi comprati con la paghetta. Lavora 2 ore, riposa 30 min; contratto di un giorno. Dal livello 8."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Clicca un appezzamento nudo e scegli Zappa."
 
@@ -1796,6 +1820,9 @@ msgstr "Monete"
 
 msgid "Coins a day the order keeper may spend on rushing"
 msgstr "Monete al giorno che l'addetto agli ordini può spendere per accelerare"
+
+msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
+msgstr "Monete messe da parte perché questo aiutante compri attrezzi quando il magazzino ne è privo; il resto torna se lo congedi"
 
 msgid "Cold"
 msgstr "Freddo"
@@ -2976,11 +3003,11 @@ msgstr "Raccolto"
 msgid "Gathering"
 msgstr "Raccolta"
 
+msgid "Gathering contract: %s left"
+msgstr "Contratto di raccolta: mancano %s"
+
 msgid "Gathering the goods…"
 msgstr "Raccolta delle merci…"
-
-msgid "Gathers wood, stone, bamboo and herbs in the forest and on the mountain."
-msgstr "Raccoglie legno, pietra, bambù ed erbe nella foresta e sulla montagna."
 
 msgid "General"
 msgstr "Generale"
@@ -3017,6 +3044,9 @@ msgstr "Ragazza che dà un nome a ogni gallina."
 
 msgid "Give"
 msgstr "Dai"
+
+msgid "Give an allowance"
+msgstr "Dai una paghetta"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Dagli il lavoro Pesca: pescano nelle acque che hai aperto."
@@ -4836,6 +4866,9 @@ msgstr "Nessun punto abilità: uno per ogni livello del paese."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Ancora nessuna bancarella o negozio: costruiscine uno al mercato (Costruisci)."
 
+msgid "No tools left and not enough allowance to buy one."
+msgstr "Niente attrezzi e paghetta insufficiente per comprarne uno."
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "Niente più desideri oggi: il tempio ascolta di nuovo domani."
 
@@ -5916,6 +5949,12 @@ msgstr "Ren suona il flauto vicino al ponte. Quando il mercato è affollato suon
 msgid "Rename"
 msgstr "Rinomina"
 
+msgid "Renew"
+msgstr "Rinnova"
+
+msgid "Renew the gathering contract"
+msgstr "Rinnova il contratto di raccolta"
+
 msgid "Renowned"
 msgstr "Rinomato"
 
@@ -5975,6 +6014,9 @@ msgstr "In pausa"
 
 msgid "Resting · %s"
 msgstr "Riposa · %s"
+
+msgid "Resting: back in %s"
+msgstr "In pausa: torna tra %s"
 
 msgid "Restocked"
 msgstr "Rifornito"
@@ -7230,6 +7272,9 @@ msgstr "I pescherecci sono rientrati: pesce di mare fresco al porto"
 msgid "The forest is kind today."
 msgstr "Oggi il bosco è gentile."
 
+msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
+msgstr "Il bosco richiede: %s. Dai a %s altre monete per gli attrezzi o comprali da Iwao."
+
 msgid "The guard post"
 msgstr "Il posto di guardia"
 
@@ -7427,6 +7472,9 @@ msgstr "Tutta la casa è aperta: trascina, o premi Q ed E, per guardarla tutt'in
 
 msgid "The whole mountain is cleared!"
 msgstr "Tutta la montagna è ripulita!"
+
+msgid "Their gathering contract has ended: renew it on their card."
+msgstr "Il contratto di raccolta è finito: rinnovalo dalla scheda."
 
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Il suo ema ricordo: un regalo quando i cuori sono pieni"
@@ -8258,6 +8306,9 @@ msgstr "Panno di lana"
 
 msgid "Work here"
 msgstr "Lavora qui"
+
+msgid "Working (2 h on, 30 min rest)"
+msgstr "Al lavoro (2 h, poi 30 min di pausa)"
 
 msgid "Works at"
 msgstr "Lavora a"

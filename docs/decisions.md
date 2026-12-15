@@ -8655,3 +8655,21 @@ banner, "Found n of m" and the reward lines go in the window's header, above the
 WashiPage drew once before its card had a size, so no paper showed and the ink-coloured names were dark on dark: it
 fills the card (anchors and offsets) and draws again on resize; its 済 seal uses the game's font (kanji), not the
 fallback. The names were already translated (tr of each page's name).
+
+## D808 — The Gathering job: clearing the forest with tools and an allowance, shifts, a one-day contract, level 8 (15 Dec 2026)
+The owner: "for the gathering job, he goes to the forest and starts clearing it, with an allowance he can spend on more
+clearing tools; he goes round the forest using all the tools in the storehouse; when they're used up he buys one of each
+and goes on; out of tools and money: a card and a notification. Each clearing of trees, rocks… depends on the skill tree
+and the helper's level: by default 15 s a tree, 12 s a rock…; works 2 h (game time), rests 30 min; the contract doesn't
+renew itself; opens at level 8" — and "it is the forest, not the mountain".
+- GatherHelper (src/features/forest/gather_helper_rules.gd): the job opens at Town level 8; assigning it (or Renew)
+  starts a one-game-day contract that ends on its own (he goes jobless, with a card "…'s gathering contract has ended"
+  with Renew, and a notification). On the job: 2 game hours of work, 30 minutes of rest, from the contract's start.
+- He clears the forest's spots (not net or trap ones) one at a time: trees 15 s, rocks and bamboo 12 s, digging 10 s,
+  plants and fruit 8 s, ÷ (1 + 10% a level above 1) ÷ (1 + the Gathering skills' bonus), at least 3 s.
+- Tools: the spots whose tool the storehouse has first; then one tool bought from his allowance (coins the player sets
+  aside on his card: typed, +100, +500; given back when he is let go). Neither: a card "… is out of tools and
+  allowance" (the tools the forest needs, Give an allowance → his card) and a notification, once until he works again.
+- His card: allowance, contract time left or Renew, working or resting (back in …), his times for a tree and a rock.
+- Gatherers no longer spend half their turns on the mountain (D772's part for them).
+Test: tests/unit/test_gather_helper.gd.
