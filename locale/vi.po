@@ -6612,9 +6612,6 @@ msgstr "Ở đây đã có công trình."
 msgid "Something is already here"
 msgstr "Ở đây đã có đồ"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "Có gì đó chôn ở đây: đào bằng xẻng (tiệm dụng cụ của Iwao)."
-
 msgid "Something lost"
 msgstr "Đồ bị đánh rơi"
 
@@ -7494,6 +7491,9 @@ msgstr "Món này thuộc phòng khác"
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
 
+msgid "This takes a %s."
+msgstr "Cần có %s."
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "Cần %s. Mỗi cái dùng được %d lần."
 
@@ -8331,9 +8331,6 @@ msgstr "Bạn có %d/%d · mỗi con đắt hơn"
 msgid "You haven't found anything yet."
 msgstr "Bạn chưa nhặt được gì."
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "Bạn cần cần câu: cửa hàng của Tama và tiệm của Iwao có bán (Dụng cụ)."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
 
@@ -8378,9 +8375,6 @@ msgstr "Giấy tờ đất của bạn đã sẵn sàng ở tòa thị chính"
 
 msgid "Your paddies"
 msgstr "Ruộng lúa của bạn"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "Cần câu đã mòn: mua cái mới ở cửa hàng Tama hoặc tiệm dụng cụ của Iwao."
 
 msgid "Your sellers free to work"
 msgstr "Người bán đang rảnh"

@@ -2004,6 +2004,10 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 		staff_refresh_now.call_deferred()  # (D724, the owner: "a hired helper should appear right away")
 	if not result.accepted:
 		var missing: String = String(result.error).trim_prefix("needs_") if String(result.error).begins_with("needs_") else ""
+		if not missing.is_empty() and not game.farm_item_types.has(StringName(missing)) and game.farm_item_types.has(StringName("tool_" + missing)):
+			missing = "tool_" + missing  # (D804: "needs_net", "needs_rod"… name the tool short)
+		if String(result.error) == "needs_tool" and payload.has("tool"):
+			missing = String(payload.tool)
 		if not missing.is_empty() and game.farm_item_types.has(StringName(missing)):
 			_need_tool(missing)  # (D788: a card with the tool and a way to buy it, not a passing line)
 		elif result.error != &"cancelled":
@@ -2126,7 +2130,7 @@ func _need_tool(tool_id: String) -> void:
 	var card := NeedCard.new()
 	card.icon_id = tool.icon if not String(tool.icon).is_empty() else tool_id
 	card.title_text = tr("No %s left") % name_text
-	card.body = tr("This takes a %s. One lasts %d uses.") % [name_text, tool.uses]
+	card.body = tr("This takes a %s. One lasts %d uses.") % [name_text, tool.uses] if tool.uses > 1 else tr("This takes a %s.") % name_text
 	var wild: bool = places != null and places.current in [&"forest", &"mountain"]
 	card.go_words = tr("Buy at Iwao's store") if wild else tr("Buy at Tama's store")
 	card.on_go = func() -> void:
@@ -10593,7 +10597,7 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 		if not is_instance_valid(cast) or cast.quit_asked:
 			break
 		if rod and MarketRules.tool_uses(game, "tool_rod") <= 0:
-			hud.toast(tr("Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."))
+			_need_tool("tool_rod")  # (D804, the owner: "everything that needs a tool: show the buying card")
 			break
 	if cast != null and is_instance_valid(cast):
 		cast.tree_exited.connect(func() -> void: hud.visible = true)
@@ -10712,7 +10716,7 @@ func _fish_part(farm: PlaceBase, part: String) -> void:
 	var water: String = String(info.water)
 	var key: String = "fishing:" + part
 	if MarketRules.tool_uses(game, "tool_rod") <= 0:
-		hud.toast(tr("You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."))
+		_need_tool("tool_rod")  # (D804)
 		return
 	var c2: Vector2 = info.centre  # (D689: a water part fishes on and on: no waiting)
 	var shore: Vector3 = _part_shore(farm, part)
@@ -12466,7 +12470,10 @@ func _mountain_hold_tick(delta: float) -> void:
 		var r: BackendResult = await Backend.submit(BackendRequest.new(&"mountain_swing", {"area": area, "index": index, "swings": n}))
 		_hold_busy = false
 		if not r.accepted:
-			hud.toast(_reason(r.error))
+			if r.error == &"needs_tool":  # (D804: its tool used up mid-swing: the buying card)
+				_need_tool(String(MountainClear.KINDS[String(MountainClear.objects(area)[index].kind)].tool))
+			else:
+				hud.toast(_reason(r.error))
 			_hold = {}
 			if mv != null:
 				mv.hide_progress()
@@ -12541,7 +12548,7 @@ func _wilds_click(p: PlaceBase, wv: WildsView, kind: String, id: String) -> void
 					hud.toast(tr("A rare find: %s!") % _thing_name(String(r.data.item)))
 		"dig":
 			if MarketRules.tool_uses(game, "tool_shovel") <= 0:
-				hud.toast(tr("Something is buried here: dig it with a shovel (Iwao's tool shop)."))
+				_need_tool("tool_shovel")  # (D804, the owner's screenshot: a passing line before)
 				return
 			var r2: BackendResult = await ask(&"wilds_dig", {"id": id})
 			if r2.accepted:

@@ -1190,7 +1190,10 @@ func _take_away(p: PlaceBase, i: int, how: String) -> void:
 	var node: Node3D = p.piece_nodes[i]
 	var model := String(piece.model.resource_path)
 	if how == "clear" and int(game.farm_items.get("cleaning_tool", 0)) <= 0:
-		hud.toast(tr("Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."))
+		if play != null:  # (D804: the tool's buying card)
+			play._need_tool("cleaning_tool")
+		else:
+			hud.toast(tr("Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."))
 		return
 	var op: Dictionary = {"kind": how, "alive": true, "model": model, "x": piece.position.x, "z": piece.position.z, "yaw": piece.yaw_degrees}
 	if how == "sell":

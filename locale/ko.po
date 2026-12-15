@@ -6612,9 +6612,6 @@ msgstr "여기에는 이미 건물이 있어요."
 msgid "Something is already here"
 msgstr "이미 무언가 있어요"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "무언가 묻혀 있어요: 삽으로 파세요 (이와오의 도구점)."
-
 msgid "Something lost"
 msgstr "분실물"
 
@@ -7494,6 +7491,9 @@ msgstr "이 가구는 다른 방에 둬야 해요"
 msgid "This room opens when you make the house bigger"
 msgstr "집을 넓히면 이 방이 열려요"
 
+msgid "This takes a %s."
+msgstr "%s이(가) 필요합니다."
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "%s이(가) 필요합니다. 하나로 %d번 쓸 수 있습니다."
 
@@ -8331,9 +8331,6 @@ msgstr "%d/%d마리 · 한 마리마다 더 비싸요"
 msgid "You haven't found anything yet."
 msgstr "아직 아무것도 줍지 않았어요."
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "낚싯대가 필요해요: 타마의 농장 상점과 이와오의 도구점(도구)에서 팔아요."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가끔 나와요."
 
@@ -8378,9 +8375,6 @@ msgstr "마을 회관에서 토지 증서가 준비됐어요"
 
 msgid "Your paddies"
 msgstr "당신의 논"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "낚싯대가 닳았어요: 타마의 농장 상점이나 이와오의 도구점에서 사세요."
 
 msgid "Your sellers free to work"
 msgstr "일할 수 있는 점원"

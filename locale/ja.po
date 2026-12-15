@@ -6612,9 +6612,6 @@ msgstr "ここにはもう建物があります。"
 msgid "Something is already here"
 msgstr "もう何か置いてあります"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "何か埋まっています：シャベルで掘りましょう（巌の道具屋）。"
-
 msgid "Something lost"
 msgstr "落とし物"
 
@@ -7494,6 +7491,9 @@ msgstr "これは別の部屋に置く物です"
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
 
+msgid "This takes a %s."
+msgstr "%sが必要です。"
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "これには%sが必要です。1つで%d回使えます。"
 
@@ -8331,9 +8331,6 @@ msgstr "%d/%d匹・1匹ごとに値上がり"
 msgid "You haven't found anything yet."
 msgstr "まだ何も拾っていません。"
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "釣り竿が必要です。珠の農具店と岩男の道具屋（道具）で売っています。"
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "合う道具が必要です。畑仕事や商いの中で時々見つかります。"
 
@@ -8378,9 +8375,6 @@ msgstr "町役場で権利書ができました"
 
 msgid "Your paddies"
 msgstr "あなたの田んぼ"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "釣り竿がすり切れました：珠の農具店か巌の道具屋で買いましょう。"
 
 msgid "Your sellers free to work"
 msgstr "手のあいている売り子"

@@ -8629,3 +8629,10 @@ The owner: "all the how and where in the instructions clickable: to the right ar
 - The task buttons' destinations (_task_go_list) are shared with the steps.
 - Opening the market shop for a stall, store or restaurant goal chooses that kind in the Shops filter
   (BuildShop.open_shop's group; MarketBuilder.group_of).
+
+## D804 — Every missing tool opens its buying card (15 Dec 2026)
+The owner (on "Something is buried here: dig it with a shovel" as a passing line): "the same for everything that needs
+a tool: show the buying card". The NeedCard (D788: the tool's picture, why, and Buy at Tama's or Iwao's store) now
+opens for: a buried spot without a shovel; fishing without a rod, and a rod worn out mid-fishing; a mountain object
+whose tool runs out mid-swing; clearing a tree without the cleaning tool; and every refused request naming its tool
+by its short name too ("needs_net" → the net; "needs_rod" → tool_rod). A tool with one use says "This takes a …".

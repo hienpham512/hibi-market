@@ -6612,9 +6612,6 @@ msgstr "Qui c'è già qualcosa."
 msgid "Something is already here"
 msgstr "C'è già qualcosa"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "Qualcosa è sepolto qui: scavalo con una pala (attrezzi di Iwao)."
-
 msgid "Something lost"
 msgstr "Qualcosa di smarrito"
 
@@ -7494,6 +7491,9 @@ msgstr "Questo mobile va in un'altra stanza"
 msgid "This room opens when you make the house bigger"
 msgstr "Questa stanza si apre quando ingrandisci la casa"
 
+msgid "This takes a %s."
+msgstr "Serve: %s."
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "Serve: %s. Ognuno dura %d usi."
 
@@ -8331,9 +8331,6 @@ msgstr "Ne hai %d su %d · ognuno costa di più"
 msgid "You haven't found anything yet."
 msgstr "Non hai ancora trovato nulla."
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "Ti serve una canna da pesca: il negozio di Tama e la bottega di Iwao le vendono (Attrezzi)."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Ti serve l'attrezzo giusto: salta fuori di tanto in tanto coltivando e vendendo."
 
@@ -8378,9 +8375,6 @@ msgstr "Il tuo atto è pronto al municipio"
 
 msgid "Your paddies"
 msgstr "Le tue risaie"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "La canna è consumata: comprane un'altra da Tama o agli attrezzi di Iwao."
 
 msgid "Your sellers free to work"
 msgstr "I tuoi venditori liberi"

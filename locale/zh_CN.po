@@ -6612,9 +6612,6 @@ msgstr "这里已经有建筑了。"
 msgid "Something is already here"
 msgstr "这里已经有东西了"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "这里埋着东西：用铲子挖出来（岩男的工具店）。"
-
 msgid "Something lost"
 msgstr "失物"
 
@@ -7494,6 +7491,9 @@ msgstr "这件家具属于另一个房间"
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
 
+msgid "This takes a %s."
+msgstr "这需要%s。"
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "这需要%s。一把可用%d次。"
 
@@ -8331,9 +8331,6 @@ msgstr "已有 %d/%d · 每只更贵"
 msgid "You haven't found anything yet."
 msgstr "你还没有捡到任何东西。"
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "需要钓竿：珠的农具店和岩男的工具店（工具）有卖。"
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "需要合适的工具：种地和卖货时偶尔会得到。"
 
@@ -8378,9 +8375,6 @@ msgstr "镇公所的地契已准备好"
 
 msgid "Your paddies"
 msgstr "你的水田"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "钓竿用坏了：去珠的农具店或岩男的工具店再买一根。"
 
 msgid "Your sellers free to work"
 msgstr "有空的店员"

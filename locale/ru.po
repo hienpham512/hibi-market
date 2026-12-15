@@ -6612,9 +6612,6 @@ msgstr "Здесь уже что-то построено."
 msgid "Something is already here"
 msgstr "Здесь уже что-то есть"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "Здесь что-то зарыто: выкопайте лопатой (лавка инструментов Ивао)."
-
 msgid "Something lost"
 msgstr "Потерянная вещь"
 
@@ -7494,6 +7491,9 @@ msgstr "Этому предмету место в другой комнате"
 msgid "This room opens when you make the house bigger"
 msgstr "Эта комната откроется, когда вы расширите дом"
 
+msgid "This takes a %s."
+msgstr "Нужно: %s."
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "Нужен инструмент: %s. Его хватает на %d раз."
 
@@ -8331,9 +8331,6 @@ msgstr "У вас %d из %d · каждое дороже"
 msgid "You haven't found anything yet."
 msgstr "Вы пока ничего не нашли."
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "Нужна удочка: она есть в лавке Тамы и в лавке Ивао (Инструменты)."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
 
@@ -8378,9 +8375,6 @@ msgstr "Ваша купчая готова в управе"
 
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "Удочка износилась: купите новую у Тамы или в лавке инструментов Ивао."
 
 msgid "Your sellers free to work"
 msgstr "Свободные продавцы"

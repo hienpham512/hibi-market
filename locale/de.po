@@ -6612,9 +6612,6 @@ msgstr "Hier steht schon etwas."
 msgid "Something is already here"
 msgstr "Hier steht schon etwas"
 
-msgid "Something is buried here: dig it with a shovel (Iwao's tool shop)."
-msgstr "Hier ist etwas vergraben: grab es mit einer Schaufel aus (Iwaos Werkzeugladen)."
-
 msgid "Something lost"
 msgstr "Etwas Verlorenes"
 
@@ -7494,6 +7491,9 @@ msgstr "Dieses Stück gehört in einen anderen Raum"
 msgid "This room opens when you make the house bigger"
 msgstr "Dieses Zimmer öffnet sich, wenn du das Haus vergrößerst"
 
+msgid "This takes a %s."
+msgstr "Dafür brauchst du: %s."
+
 msgid "This takes a %s. One lasts %d uses."
 msgstr "Dafür braucht es: %s. Eins hält %d Einsätze."
 
@@ -8331,9 +8331,6 @@ msgstr "Du hast %d von %d · jedes kostet mehr"
 msgid "You haven't found anything yet."
 msgstr "Du hast noch nichts gefunden."
 
-msgid "You need a fishing rod: Tama's farm store and Iwao's tool shop sell them (Tools)."
-msgstr "Du brauchst eine Angelrute: Tamas Hofladen und Iwaos Werkzeugladen verkaufen sie (Werkzeuge)."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Du brauchst das passende Werkzeug: Es taucht beim Anbauen und Verkaufen ab und zu auf."
 
@@ -8378,9 +8375,6 @@ msgstr "Dein Grundbrief ist im Rathaus fertig"
 
 msgid "Your paddies"
 msgstr "Deine Reisfelder"
-
-msgid "Your rod is worn out: buy another at Tama's farm store or Iwao's tool shop."
-msgstr "Deine Rute ist abgenutzt: kauf eine neue bei Tama oder in Iwaos Werkzeugladen."
 
 msgid "Your sellers free to work"
 msgstr "Deine freien Verkäufer"
