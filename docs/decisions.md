@@ -8894,3 +8894,12 @@ grandchild, Kai a young fisherman, Granny Tsuru the shell gatherer, Minato the h
 Rokuro the boat builder, Little Nami. Their portraits are captured (portrait_capture.gd --portrait-cast). On the island
 each restored place's person lives by it and the other islanders come back one more for each place restored, strolling
 round their homes (IslandView.residents).
+
+## D835 — The island's story: chapters 13–18 (16 Dec 2026, overnight)
+Six chapters after the mountain's, told by the island's people: 13 "A light out at sea" (Tetsu sees a light; Kuroda:
+build the ticket office, charter the ship), 14 "The ferryman" (Isamu; the landing), 15 "Salt and seaweed" (Shio and
+Ami; the salt house and racks), 16 "Lanterns on the water" (Amabie; the islet shrine, night sales, prayers), 17
+"Pearls" (Umi; the pearl beds), 18 "The keeper's grandchild" (Hikari and Grandma Nagi; the village, the great lamp,
+level 20). New goal kinds: island_ship, island_restore (places restored, all told), prayer; each with its guide steps
+and a button (the ticket office's section, "Sail to the island", the decorations). The islanders' data carry their
+base's painted face; their colour textures import at 512 like every character's (D238).

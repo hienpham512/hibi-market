@@ -369,6 +369,9 @@ msgstr ", "
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…Река помнит лодки. Откройте воду, и рыба пойдёт в ваши сети."
 
+msgid "...a little light, on the islet. The old shrine. Will you clear it for me?"
+msgstr "…маленький огонёк на островке. Старое святилище. Расчистишь его для меня?"
+
 msgid "1 decoration"
 msgstr "1 украшение"
 
@@ -543,6 +546,9 @@ msgstr "Купчая, составленная и скреплённая печ�
 msgid "A land deed, sealed: into the storehouse."
 msgstr "Купчая с печатью: на склад."
 
+msgid "A landing again! The fishing families will hear of it soon. Look: driftwood on every beach."
+msgstr "Снова причал! Рыбацкие семьи скоро узнают. Смотри: плавник на каждом пляже."
+
 msgid "A legendary catch!"
 msgstr "Легендарный улов!"
 
@@ -557,6 +563,9 @@ msgstr "Пришло письмо от ученика, которого она �
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
+
+msgid "A light out at sea"
+msgstr "Огонёк в море"
 
 msgid "A market fair: more customers come"
 msgstr "Ярмарка: покупателей больше"
@@ -614,6 +623,9 @@ msgstr "Бумажный фонарь, что зовёт ночных духов
 
 msgid "A path to the road was laid for it"
 msgstr "К нему проложена тропинка до дороги"
+
+msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
+msgstr "Жемчужина! Смотри, как сияет. Будут ещё, а иногда и чёрные."
 
 msgid "A perfect strike gives better odds."
 msgstr "Идеальная подсечка повышает шансы."
@@ -902,6 +914,9 @@ msgstr "А пустой участок рядом, где была кондит�
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "А праздник продолжается! Растите, стройте. Кто знает, кто придёт следующим?"
+
+msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
+msgstr "И рамы для водорослей. Летом вся бухта пахла комбу."
 
 msgid "Andon lamp"
 msgstr "Фонарь андон"
@@ -1326,6 +1341,9 @@ msgstr "Построить овчарню"
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Сначала постройте лавку: покупатели берут товар в лавках, магазинах и ресторанах."
 
+msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
+msgstr "Постройте на рынке храм или святилище (святилище Инари, маленькое святилище, дзидзо)."
+
 msgid "Build all blueprints"
 msgstr "Построить все планы"
 
@@ -1563,6 +1581,9 @@ msgstr "Выловите %d раз"
 msgid "Catch 10 fish"
 msgstr "Поймать 10 рыб"
 
+msgid "Catch 8 fish"
+msgstr "Поймать 8 рыб"
+
 msgid "Catch a wild animal you have never caught"
 msgstr "Поймайте дикое животное, которого ещё не ловили"
 
@@ -1640,6 +1661,9 @@ msgstr "Лавка амулетов"
 
 msgid "Charm stall"
 msgstr "Прилавок амулетов"
+
+msgid "Charter the island's ship at the ticket office"
+msgstr "Зафрахтовать корабль на остров в кассе"
 
 msgid "Charter the ship"
 msgstr "Зафрахтовать корабль"
@@ -1842,11 +1866,17 @@ msgstr "Щёлкните предмет, чтобы передвинуть, ил
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Щёлкните земельную контору или табличку «Продаётся» на земле вокруг города."
 
+msgid "Click the next ruined place on the island: pay what it takes and Restore."
+msgstr "Нажмите на следующее разрушенное место на острове: заплатите нужное и Восстановите."
+
 msgid "Click the place and open its Upgrade tab."
 msgstr "Нажмите на место и откройте вкладку «Улучшение»."
 
 msgid "Click the stall and open Upgrade."
 msgstr "Щёлкните прилавок и откройте «Улучшение»."
+
+msgid "Click the ticket office and charter the island's ship (from Town level 10)."
+msgstr "Нажмите на кассу и зафрахтуйте корабль на остров (с 10-го уровня)."
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Нажмите на мастерскую, выберите рецепт, заберите, когда готово."
@@ -1952,6 +1982,9 @@ msgstr "Коллекции"
 
 msgid "Collector"
 msgstr "Коллекционер"
+
+msgid "Come back when it is done and Finish it: its person comes home."
+msgstr "Вернитесь, когда будет готово, и Завершите: его житель вернётся домой."
 
 msgid "Comes back after"
 msgstr "Вернётся через"
@@ -2123,6 +2156,9 @@ msgstr "Обслужено покупателей"
 
 msgid "Customers served today"
 msgstr "Обслужено сегодня"
+
+msgid "Customers stop to pray there after shopping, by day and by night: each prayer counts."
+msgstr "Покупатели после покупок заходят туда помолиться, днём и ночью: каждая молитва засчитывается."
 
 msgid "Customers take it first. The more off, the faster it sells."
 msgstr "Покупатели берут это первым. Чем больше скидка, тем быстрее продаётся."
@@ -2760,6 +2796,9 @@ msgstr "Праздник"
 msgid "Fields"
 msgstr "Поля"
 
+msgid "Fifteen prayers at your temples"
+msgstr "Пятнадцать молитв в ваших храмах"
+
 msgid "Fifty goods made"
 msgstr "Пятьдесят товаров сделано"
 
@@ -2783,6 +2822,9 @@ msgstr "Выполнить 2 заказа"
 
 msgid "Fill 3 orders"
 msgstr "Выполнить 3 заказа"
+
+msgid "Fill 4 orders"
+msgstr "Выполнить 4 заказа"
 
 msgid "Fill 5 orders"
 msgstr "Выполнить 5 заказов"
@@ -2933,6 +2975,9 @@ msgstr "Пятьсот урожаев"
 
 msgid "Five lost things returned"
 msgstr "Возвращено пять потерянных вещей"
+
+msgid "Five prayers at your temples"
+msgstr "Пять молитв в ваших храмах"
 
 msgid "Flagstones"
 msgstr "Каменные плиты"
@@ -3143,6 +3188,9 @@ msgstr "Соберите %d раз в лесу или в горах"
 
 msgid "Gather 10 times in the forest"
 msgstr "Собрать 10 раз в лесу"
+
+msgid "Gather 12 times on the island"
+msgstr "Собрать 12 раз на острове"
 
 msgid "Gather materials %d times"
 msgstr "Собрать материалы %d раз"
@@ -4329,8 +4377,14 @@ msgstr "Фонари привлекают их больше."
 msgid "Lanterns near your stalls bring more spirits at night."
 msgstr "Фонари у прилавков ночью привлекают больше духов."
 
+msgid "Lanterns on the water"
+msgstr "Фонарики на воде"
+
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Фонари на воде / старый город проснулся / пар чая в луне"
+
+msgid "Last night, out past the port, I saw a light on the old island. Nobody has lived there for years."
+msgstr "Вчера ночью за портом я видел огонёк на старом острове. Там уже много лет никто не живёт."
 
 msgid "Last quarter"
 msgstr "Последняя четверть"
@@ -4409,6 +4463,9 @@ msgstr "Уровень 2: быстрее, можно заказать два в�
 
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "Уровень 3: ещё быстрее; с полным мешком относит рыбу в лавки, магазины и закусочные, которые её берут."
+
+msgid "Light the lighthouse's great lamp"
+msgstr "Зажечь большой огонь маяка"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
@@ -4862,6 +4919,12 @@ msgstr "Мои 30 дней прошли. Наймёте снова?"
 
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "Семья хочет, чтобы я стал князем. А я бы лучше продавал данго."
+
+msgid "My grandfather kept the lighthouse. He said one day someone would light it again."
+msgstr "Мой дедушка был смотрителем маяка. Он говорил, что однажды кто-нибудь зажжёт его снова."
+
+msgid "My grandmother boiled salt here. If the salt house stood again, I would come home."
+msgstr "Моя бабушка варила здесь соль. Если соляной домик снова встанет, я вернусь домой."
 
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "Последнее стихотворение — луне. А это — вам."
@@ -5721,6 +5784,9 @@ msgstr "Персики"
 msgid "Pearl mussel"
 msgstr "Жемчужница"
 
+msgid "Pearls"
+msgstr "Жемчуг"
+
 msgid "Pendulum clock"
 msgstr "Часы с маятником"
 
@@ -5837,6 +5903,9 @@ msgstr "Поставьте 3 украшения"
 
 msgid "Place 3 lanterns"
 msgstr "Поставьте 3 фонаря"
+
+msgid "Place 6 decorations"
+msgstr "Поставить 6 украшений"
 
 msgid "Place 8 decorations"
 msgstr "Поставить 8 украшений"
@@ -5999,6 +6068,9 @@ msgstr "Прилавок керамики"
 
 msgid "Prayers so far: %d"
 msgstr "Молитв пока: %d"
+
+msgid "Press M (or the Map button) and sail to the Lighthouse Island."
+msgstr "Нажмите M (или кнопку карты) и плывите на Остров маяка."
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Нажмите M (или кнопку карты) и отправляйтесь в лес."
@@ -6177,6 +6249,9 @@ msgstr "Редкие семена: в редком уголке лавки, за
 msgid "Rare!"
 msgstr "Редкое!"
 
+msgid "Reach town level 20"
+msgstr "Достичь 20-го уровня города"
+
 msgid "Reach town level 4"
 msgstr "Достигните 4-го уровня города"
 
@@ -6336,8 +6411,23 @@ msgstr "Пополнение остановлено: на складе нет т
 msgid "Restore"
 msgstr "Восстановить"
 
+msgid "Restore the island's landing"
+msgstr "Восстановить причал острова"
+
+msgid "Restore the islet shrine"
+msgstr "Восстановить святилище на островке"
+
+msgid "Restore the kitchen and the keeper's house"
+msgstr "Восстановить кухню и дом смотрителя"
+
+msgid "Restore the pearl beds"
+msgstr "Восстановить жемчужные плоты"
+
 msgid "Restore the places before it first."
 msgstr "Сначала восстановите места перед ним."
+
+msgid "Restore the salt house and the drying racks"
+msgstr "Восстановить соляной домик и сушильные рамы"
 
 msgid "Restored."
 msgstr "Восстановлено."
@@ -6534,6 +6624,9 @@ msgstr "Продажи"
 msgid "Sales fetch 10% more coins"
 msgstr "Продажи приносят на 10% больше"
 
+msgid "Salt and seaweed"
+msgstr "Соль и водоросли"
+
 msgid "Salt pans: sea salt."
 msgstr "Солеварни: морская соль."
 
@@ -6593,6 +6686,9 @@ msgstr "Морское стекло среди плавника"
 
 msgid "Sea salt"
 msgstr "Морская соль"
+
+msgid "Sea salt, white as snow. Take some to the market: they will love it."
+msgstr "Морская соль, белая как снег. Отвези на рынок: всем понравится."
 
 msgid "Sea turtle"
 msgstr "Морская черепаха"
@@ -6672,6 +6768,9 @@ msgstr "Продайте 25 товаров"
 msgid "Sell 3 goods to spirits at night"
 msgstr "Продайте ночью 3 товара духам"
 
+msgid "Sell 30 goods to spirits at night"
+msgstr "Продать духам ночью 30 товаров"
+
 msgid "Sell 300 goods"
 msgstr "Продайте 300 товаров"
 
@@ -6680,6 +6779,9 @@ msgstr "Продать духам ночью 40 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
+
+msgid "Sell 60 goods"
+msgstr "Продать 60 товаров"
 
 msgid "Sell for half"
 msgstr "Продать за полцены"
@@ -6956,6 +7058,9 @@ msgstr "Белоснежный кои"
 
 msgid "Snowshoe hare"
 msgstr "Заяц-беляк"
+
+msgid "So you are the one who chartered my ship. Climb aboard: the island has waited a long time for someone."
+msgstr "Так это ты зафрахтовал мой корабль. Поднимайся на борт: остров давно ждёт кого-нибудь."
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Вот и вы. Бабушкина ферма ждала вас."
@@ -7413,6 +7518,9 @@ msgstr "Нажмите «Строить» (G), откройте «Своё» и 
 msgid "Tap Build (G), open Owned and plant them on open grass on your farm land."
 msgstr "Нажмите «Строить» (G), откройте «Своё» и посадите их на свободной траве фермы."
 
+msgid "Tap Build (G): in Services, build the Ship ticket office at the market."
+msgstr "Нажмите «Стройка» (G): в «Службах» постройте на рынке билетную кассу корабля."
+
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "Нажмите «Строить (G)»: фонари, сады, святилища, наборы."
 
@@ -7566,6 +7674,9 @@ msgstr "Праздник Великого фонаря"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Великий фонарь снова горит над озером. Спасибо. Теперь это ваш город."
 
+msgid "The Lighthouse Island... A ship could take you across. Build a ticket office at the port and charter one."
+msgstr "Остров маяка… Туда доплывёт корабль. Построй кассу в порту и зафрахтуй его."
+
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "Животные едят корм со склада: запаситесь до заселения загона."
 
@@ -7629,6 +7740,9 @@ msgstr "Помощники фермы сеют, кормят, делают ил�
 msgid "The farm's whole stream"
 msgstr "Весь ручей фермы"
 
+msgid "The ferryman"
+msgstr "Паромщик"
+
 msgid "The first stall"
 msgstr "Первая лавка"
 
@@ -7677,6 +7791,9 @@ msgstr "Корабль острова"
 msgid "The islet shrine"
 msgstr "Святилище на островке"
 
+msgid "The keeper's grandchild"
+msgstr "Внук смотрителя"
+
 msgid "The keeper's house"
 msgstr "Дом смотрителя"
 
@@ -7700,6 +7817,9 @@ msgstr "Земельная контора"
 
 msgid "The landing"
 msgstr "Причал"
+
+msgid "The landing is all broken boards. Mend it, and the boats can come back."
+msgstr "Причал весь из сломанных досок. Почини его, и лодки смогут вернуться."
 
 msgid "The last days"
 msgstr "Последние дни"
@@ -7788,6 +7908,9 @@ msgstr "Старый храм"
 msgid "The orders of the day"
 msgstr "Заказы дня"
 
+msgid "The oyster rafts are still out there under the water. Help me raise them, and I will dive for pearls."
+msgstr "Устричные плоты ещё там, под водой. Помоги их поднять, и я буду нырять за жемчугом."
+
 msgid "The pearl beds"
 msgstr "Жемчужные плоты"
 
@@ -7829,6 +7952,12 @@ msgstr "Южный луг"
 
 msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
 msgstr "Духи прослышали о вас. Они приходят после заката, и город не должен спать."
+
+msgid "The spirits of the sea will come to the shrine at night now. They pay in sea glass, you know."
+msgstr "Теперь ночью к святилищу будут приходить морские духи. Они платят морским стеклом, знаешь."
+
+msgid "The stair, the lamp room, and then the great lamp. When it shines, the whole sea will see it."
+msgstr "Лестница, фонарная комната, а потом большой огонь. Когда он засияет, его увидит всё море."
 
 msgid "The stall is cooking"
 msgstr "Лавка готовит"
@@ -7937,6 +8066,9 @@ msgstr "Их история ещё впереди."
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Затем щёлкните и откройте «Подготовка», чтобы заполнить полки."
+
+msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
+msgstr "Тогда накормим того, кто решится. Сначала кухня!"
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "Они вырастают и плодоносят снова и снова: щёлкните, чтобы собрать."

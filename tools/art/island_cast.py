@@ -88,6 +88,12 @@ def main():
             if v is not None:
                 lines.append("%s = %s" % (k_, v))
         lines.append('colour_texture = ExtResource("3_tex")')
+        face = [l for l in base_data.splitlines() if l.startswith("face_atlas = ")]
+        if face:  # (the base's painted face, its own resource line carried over)
+            fid = face[0].split('"')[1]
+            lines.insert(4, [l for l in base_data.splitlines() if 'id="%s"' % fid in l][0])
+            lines.append(face[0])
+            lines[0] = lines[0].replace("load_steps=4", "load_steps=5")
         open("data/characters/%s.tres" % cid, "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("CAST", cid, "from", base)
 

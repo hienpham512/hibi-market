@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch18_village"
+order = 96
+text = "Restore the kitchen and the keeper's house"
+kind = &"island_restore"
+target = 7
+coins = 1000
+fox = 25
+xp = 100
+chapter = 18
+state = true

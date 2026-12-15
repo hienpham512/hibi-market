@@ -24,6 +24,7 @@ const NEEDS: Dictionary = {
 	"build_craft_table": ["start"], "build_duck_house": ["start"], "build_cow_barn": ["start"], "build_rabbit_hutch": ["start"],
 	"build_goat_shed": ["start"], "build_sheep_fold": ["start"],
 	"feed": ["build_chicken_coop", "build_duck_house", "pens"], "gather": ["start"],
+	"island_ship": ["start"], "island_restore": ["island_ship"], "prayer": ["start"],  # (D835)
 }
 
 

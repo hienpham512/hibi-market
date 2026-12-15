@@ -369,6 +369,9 @@ msgstr "、"
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……河还记得那些船。开放水域，鱼就会进网。"
 
+msgid "...a little light, on the islet. The old shrine. Will you clear it for me?"
+msgstr "……小岛上有一点微光。那座旧神祠。你能帮我把它清理干净吗？"
+
 msgid "1 decoration"
 msgstr "1 件装饰"
 
@@ -543,6 +546,9 @@ msgstr "由镇公所拟定并盖章的地契"
 msgid "A land deed, sealed: into the storehouse."
 msgstr "盖好章的地契：放进仓库。"
 
+msgid "A landing again! The fishing families will hear of it soon. Look: driftwood on every beach."
+msgstr "又有码头了！渔家很快就会听说。看，每片海滩都有浮木。"
+
 msgid "A legendary catch!"
 msgstr "传说级渔获！"
 
@@ -557,6 +563,9 @@ msgstr "一封信来自她五十年前教过的学生。她每天午休都要重
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
+
+msgid "A light out at sea"
+msgstr "海上的一点光"
 
 msgid "A market fair: more customers come"
 msgstr "市集庙会：顾客更多"
@@ -614,6 +623,9 @@ msgstr "把夜里的妖怪招到摊位的灯笼。"
 
 msgid "A path to the road was laid for it"
 msgstr "已为它铺好通往道路的小路"
+
+msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
+msgstr "珍珠！看它多亮。还会有更多，偶尔还有黑珍珠。"
 
 msgid "A perfect strike gives better odds."
 msgstr "完美提竿机会更高。"
@@ -790,7 +802,7 @@ msgid "Afternoons, more during festivals"
 msgstr "下午，节日时更常来"
 
 msgid "Akamutsu"
-msgstr "赤鯥"
+msgstr "红喉鱼"
 
 msgid "Akane"
 msgstr "茜"
@@ -902,6 +914,9 @@ msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁呢？"
+
+msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
+msgstr "还有晾海藻的架子。夏天整个海湾都飘着海带的香味。"
 
 msgid "Andon lamp"
 msgstr "行灯"
@@ -1326,6 +1341,9 @@ msgstr "建一座羊圈"
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "先建一个摊位：顾客在摊位、商店和餐馆购物。"
 
+msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
+msgstr "在市场建一座寺庙或神社（稻荷神社、小神祠、地藏）。"
+
 msgid "Build all blueprints"
 msgstr "建造所有蓝图"
 
@@ -1563,6 +1581,9 @@ msgstr "在水中钓到%d次"
 msgid "Catch 10 fish"
 msgstr "钓10条鱼"
 
+msgid "Catch 8 fish"
+msgstr "钓8条鱼"
+
 msgid "Catch a wild animal you have never caught"
 msgstr "捕捉一种从没捉过的野生动物"
 
@@ -1640,6 +1661,9 @@ msgstr "护身符店"
 
 msgid "Charm stall"
 msgstr "护身符摊"
+
+msgid "Charter the island's ship at the ticket office"
+msgstr "在售票处租下去岛上的船"
 
 msgid "Charter the ship"
 msgstr "租下船"
@@ -1842,11 +1866,17 @@ msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "点击土地所，或城镇周围土地上的“出售”牌。"
 
+msgid "Click the next ruined place on the island: pay what it takes and Restore."
+msgstr "点击岛上下一处荒废的地方：付出所需，然后修复。"
+
 msgid "Click the place and open its Upgrade tab."
 msgstr "点击该店，打开“升级”页。"
 
 msgid "Click the stall and open Upgrade."
 msgstr "点摊位，打开“升级”。"
+
+msgid "Click the ticket office and charter the island's ship (from Town level 10)."
+msgstr "点击售票处，租下去岛上的船（城镇等级10起）。"
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "点击制作它的工坊，选择配方，完成后收取。"
@@ -1952,6 +1982,9 @@ msgstr "收藏"
 
 msgid "Collector"
 msgstr "收藏家"
+
+msgid "Come back when it is done and Finish it: its person comes home."
+msgstr "完工后回来点完工：那里的人就会回家。"
 
 msgid "Comes back after"
 msgstr "再次可采集需要"
@@ -2123,6 +2156,9 @@ msgstr "招待的顾客"
 
 msgid "Customers served today"
 msgstr "今天接待的顾客"
+
+msgid "Customers stop to pray there after shopping, by day and by night: each prayer counts."
+msgstr "顾客购物后会在那里参拜，白天黑夜都有：每次都算。"
 
 msgid "Customers take it first. The more off, the faster it sells."
 msgstr "顾客会先买它。折扣越大，卖得越快。"
@@ -2760,6 +2796,9 @@ msgstr "喜庆"
 msgid "Fields"
 msgstr "田地"
 
+msgid "Fifteen prayers at your temples"
+msgstr "在你的寺庙参拜15次"
+
 msgid "Fifty goods made"
 msgstr "制作五十件物品"
 
@@ -2783,6 +2822,9 @@ msgstr "完成2个订单"
 
 msgid "Fill 3 orders"
 msgstr "完成3个订单"
+
+msgid "Fill 4 orders"
+msgstr "完成4个订单"
 
 msgid "Fill 5 orders"
 msgstr "完成5个订单"
@@ -2933,6 +2975,9 @@ msgstr "收获五百次"
 
 msgid "Five lost things returned"
 msgstr "归还五件失物"
+
+msgid "Five prayers at your temples"
+msgstr "在你的寺庙参拜5次"
 
 msgid "Flagstones"
 msgstr "石板地"
@@ -3143,6 +3188,9 @@ msgstr "在森林或山里采集%d次"
 
 msgid "Gather 10 times in the forest"
 msgstr "在森林采集10次"
+
+msgid "Gather 12 times on the island"
+msgstr "在岛上采集12次"
 
 msgid "Gather materials %d times"
 msgstr "采集材料 %d 次"
@@ -3910,7 +3958,7 @@ msgid "Iron vein"
 msgstr "铁矿脉"
 
 msgid "Isaki"
-msgstr "三线矶鲈"
+msgstr "三线鸡鱼"
 
 msgid "Isamu"
 msgstr "阿勇"
@@ -4329,8 +4377,14 @@ msgstr "灯笼会引来更多。"
 msgid "Lanterns near your stalls bring more spirits at night."
 msgstr "摊位附近的灯笼夜里会引来更多妖怪。"
 
+msgid "Lanterns on the water"
+msgstr "水上的灯笼"
+
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "灯映水面 / 古镇重又苏醒 / 月下茶烟"
+
+msgid "Last night, out past the port, I saw a light on the old island. Nobody has lived there for years."
+msgstr "昨晚，港外那座旧岛上，我看见一点光。那里多年没人住了。"
 
 msgid "Last quarter"
 msgstr "下弦月"
@@ -4409,6 +4463,9 @@ msgstr "2级：更快，可点两种。"
 
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "3级：更快；袋满后，他会把鱼送到需要它们的商店、摊位和餐馆。"
+
+msgid "Light the lighthouse's great lamp"
+msgstr "点亮灯塔的巨灯"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
@@ -4862,6 +4919,12 @@ msgstr "我的30天到了。再雇我吗？"
 
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "家里要我当领主。我宁愿卖团子。"
+
+msgid "My grandfather kept the lighthouse. He said one day someone would light it again."
+msgstr "我爷爷是灯塔守护人。他说总有一天会有人再把它点亮。"
+
+msgid "My grandmother boiled salt here. If the salt house stood again, I would come home."
+msgstr "我奶奶在这里煮过盐。如果盐屋重新立起来，我就回家。"
 
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "我最后一首诗献给月亮。而这一首，献给你。"
@@ -5721,6 +5784,9 @@ msgstr "桃子"
 msgid "Pearl mussel"
 msgstr "池蝶蚌"
 
+msgid "Pearls"
+msgstr "珍珠"
+
 msgid "Pendulum clock"
 msgstr "挂钟"
 
@@ -5837,6 +5903,9 @@ msgstr "放置 3 个装饰"
 
 msgid "Place 3 lanterns"
 msgstr "放置 3 盏灯笼"
+
+msgid "Place 6 decorations"
+msgstr "放置6个装饰"
 
 msgid "Place 8 decorations"
 msgstr "放置8个装饰"
@@ -5999,6 +6068,9 @@ msgstr "陶器摊"
 
 msgid "Prayers so far: %d"
 msgstr "至今参拜：%d次"
+
+msgid "Press M (or the Map button) and sail to the Lighthouse Island."
+msgstr "按M（或地图按钮）航向灯塔岛。"
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "按M（或地图按钮）前往森林。"
@@ -6177,6 +6249,9 @@ msgstr "稀有种子：在农具店的稀有角，用心付购买"
 msgid "Rare!"
 msgstr "稀有！"
 
+msgid "Reach town level 20"
+msgstr "城镇达到20级"
+
 msgid "Reach town level 4"
 msgstr "小镇达到等级 4"
 
@@ -6336,8 +6411,23 @@ msgstr "补货已停止：仓库里没有这家店的货了。去收获或制作
 msgid "Restore"
 msgstr "修复"
 
+msgid "Restore the island's landing"
+msgstr "修复岛上的码头"
+
+msgid "Restore the islet shrine"
+msgstr "修复小岛神祠"
+
+msgid "Restore the kitchen and the keeper's house"
+msgstr "修复厨房和灯塔守护人之家"
+
+msgid "Restore the pearl beds"
+msgstr "修复珍珠养殖筏"
+
 msgid "Restore the places before it first."
 msgstr "先修复它之前的地方。"
+
+msgid "Restore the salt house and the drying racks"
+msgstr "修复盐屋和晾晒架"
 
 msgid "Restored."
 msgstr "已修复。"
@@ -6534,6 +6624,9 @@ msgstr "销售"
 msgid "Sales fetch 10% more coins"
 msgstr "售价多10%"
 
+msgid "Salt and seaweed"
+msgstr "盐与海藻"
+
 msgid "Salt pans: sea salt."
 msgstr "盐田：海盐。"
 
@@ -6593,6 +6686,9 @@ msgstr "浮木间的海玻璃"
 
 msgid "Sea salt"
 msgstr "海盐"
+
+msgid "Sea salt, white as snow. Take some to the market: they will love it."
+msgstr "像雪一样白的海盐。带些去市场吧：大家会喜欢的。"
 
 msgid "Sea turtle"
 msgstr "海龟"
@@ -6672,6 +6768,9 @@ msgstr "卖出 25 件商品"
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜里卖 3 件商品给妖怪"
 
+msgid "Sell 30 goods to spirits at night"
+msgstr "夜里向精灵卖出30件商品"
+
 msgid "Sell 300 goods"
 msgstr "卖出 300 件商品"
 
@@ -6680,6 +6779,9 @@ msgstr "夜里卖给妖怪40件货"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
+
+msgid "Sell 60 goods"
+msgstr "卖出60件商品"
 
 msgid "Sell for half"
 msgstr "半价卖出"
@@ -6956,6 +7058,9 @@ msgstr "雪白锦鲤"
 
 msgid "Snowshoe hare"
 msgstr "雪兔"
+
+msgid "So you are the one who chartered my ship. Climb aboard: the island has waited a long time for someone."
+msgstr "原来是你租了我的船。上来吧：那座岛等人等了很久了。"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "你来了。你奶奶的农田一直在等你。"
@@ -7413,6 +7518,9 @@ msgstr "点“建造”（G），打开“已拥有”，放在农场土地的�
 msgid "Tap Build (G), open Owned and plant them on open grass on your farm land."
 msgstr "点“建造”（G），打开“已拥有”，种在农场的空草地上。"
 
+msgid "Tap Build (G): in Services, build the Ship ticket office at the market."
+msgstr "点建造(G)：在服务里，在市场建船票售票处。"
+
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "点击“建造 (G)”：灯笼、庭园、神社、套装。"
 
@@ -7566,6 +7674,9 @@ msgstr "大灯笼节"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小镇了。"
 
+msgid "The Lighthouse Island... A ship could take you across. Build a ticket office at the port and charter one."
+msgstr "灯塔岛……坐船就能过去。在港口建个售票处，租一艘船吧。"
+
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "动物吃仓库里的饲料：养之前先备好。"
 
@@ -7629,6 +7740,9 @@ msgstr "农场帮手会最先播种、喂养、制作或采摘这个"
 msgid "The farm's whole stream"
 msgstr "农场的整条溪流"
 
+msgid "The ferryman"
+msgstr "摆渡人"
+
 msgid "The first stall"
 msgstr "第一家铺子"
 
@@ -7677,6 +7791,9 @@ msgstr "岛上的船"
 msgid "The islet shrine"
 msgstr "小岛神祠"
 
+msgid "The keeper's grandchild"
+msgstr "灯塔守护人的孙子"
+
 msgid "The keeper's house"
 msgstr "灯塔守护人之家"
 
@@ -7700,6 +7817,9 @@ msgstr "土地事务所"
 
 msgid "The landing"
 msgstr "码头"
+
+msgid "The landing is all broken boards. Mend it, and the boats can come back."
+msgstr "码头的木板都坏了。修好它，船就能回来。"
 
 msgid "The last days"
 msgstr "最近几天"
@@ -7788,6 +7908,9 @@ msgstr "旧寺庙"
 msgid "The orders of the day"
 msgstr "今日订单"
 
+msgid "The oyster rafts are still out there under the water. Help me raise them, and I will dive for pearls."
+msgstr "牡蛎筏还沉在水下。帮我把它们升起来，我就潜下去采珍珠。"
+
 msgid "The pearl beds"
 msgstr "珍珠养殖筏"
 
@@ -7829,6 +7952,12 @@ msgstr "南边草地"
 
 msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
 msgstr "妖怪们听说了你。它们黄昏后会来，小镇可不能睡。"
+
+msgid "The spirits of the sea will come to the shrine at night now. They pay in sea glass, you know."
+msgstr "从今以后，夜里海之精灵会来神祠。它们用海玻璃付钱哦。"
+
+msgid "The stair, the lamp room, and then the great lamp. When it shines, the whole sea will see it."
+msgstr "楼梯、灯室，然后是巨灯。它亮起来时，整片海都会看见。"
 
 msgid "The stall is cooking"
 msgstr "正在烹饪"
@@ -7937,6 +8066,9 @@ msgstr "故事即将到来。"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "然后点它，打开“布置”给货架上货。"
+
+msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
+msgstr "那就先让敢去试的人吃饱。先修厨房！"
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "长大后会一次又一次结果：点击采摘。"

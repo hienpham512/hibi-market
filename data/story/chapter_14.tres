@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryChapter" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_chapter.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+number = 14
+title = "The ferryman"
+intro = PackedStringArray("i01_isamu|The landing is all broken boards. Mend it, and the boats can come back.")
+outro = PackedStringArray("i01_isamu|A landing again! The fishing families will hear of it soon. Look: driftwood on every beach.")
+people = PackedStringArray("i01_isamu")
+pictures = PackedStringArray("land", "driftwood")

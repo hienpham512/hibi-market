@@ -369,6 +369,9 @@ msgstr ", "
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "……강은 배를 기억해. 물가를 열면 물고기가 그물로 올 거야."
 
+msgid "...a little light, on the islet. The old shrine. Will you clear it for me?"
+msgstr "…작은 불빛, 작은 섬에. 오래된 사당. 치워 주겠어?"
+
 msgid "1 decoration"
 msgstr "장식 1개"
 
@@ -543,6 +546,9 @@ msgstr "마을 회관이 작성하고 도장을 찍은 토지 증서"
 msgid "A land deed, sealed: into the storehouse."
 msgstr "도장 찍힌 증서: 창고로."
 
+msgid "A landing again! The fishing families will hear of it soon. Look: driftwood on every beach."
+msgstr "다시 선착장이다! 어부 가족들도 곧 소식을 듣겠지. 봐, 해변마다 유목이야."
+
 msgid "A legendary catch!"
 msgstr "전설의 대물!"
 
@@ -557,6 +563,9 @@ msgstr "50년 전 제자에게서 편지가 왔어요. 선생님은 점심시간
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼요?"
+
+msgid "A light out at sea"
+msgstr "바다 위의 불빛"
 
 msgid "A market fair: more customers come"
 msgstr "장터 축제: 손님이 늘어요"
@@ -614,6 +623,9 @@ msgstr "밤의 요괴들을 노점으로 부르는 종이 등롱."
 
 msgid "A path to the road was laid for it"
 msgstr "길까지 이어지는 길을 깔았어요"
+
+msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
+msgstr "진주! 봐, 이렇게 빛나. 더 나올 거고, 가끔은 흑진주도."
 
 msgid "A perfect strike gives better odds."
 msgstr "완벽한 챔질이면 확률이 올라가요."
@@ -902,6 +914,9 @@ msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누�
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "축제는 계속돼요! 계속 기르고, 계속 지어요. 다음엔 누가 올까요?"
+
+msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
+msgstr "그리고 해초 건조대도. 여름이면 만 전체에 다시마 냄새가 났지."
 
 msgid "Andon lamp"
 msgstr "안돈 등"
@@ -1326,6 +1341,9 @@ msgstr "양 우리 짓기"
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "먼저 노점을 지으세요. 손님은 노점, 가게, 식당에서 삽니다."
 
+msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
+msgstr "시장에 사원이나 신사를 지으세요 (이나리 신사, 작은 사당, 지장보살)."
+
 msgid "Build all blueprints"
 msgstr "설계도 모두 건설"
 
@@ -1563,6 +1581,9 @@ msgstr "물에서 %d번 낚기"
 msgid "Catch 10 fish"
 msgstr "물고기 10마리 잡기"
 
+msgid "Catch 8 fish"
+msgstr "물고기 8마리 잡기"
+
 msgid "Catch a wild animal you have never caught"
 msgstr "한 번도 잡지 못한 야생 동물 잡기"
 
@@ -1640,6 +1661,9 @@ msgstr "부적 가게"
 
 msgid "Charm stall"
 msgstr "부적 노점"
+
+msgid "Charter the island's ship at the ticket office"
+msgstr "매표소에서 섬으로 가는 배 빌리기"
 
 msgid "Charter the ship"
 msgstr "배 빌리기"
@@ -1842,11 +1866,17 @@ msgstr "클릭해서 옮기거나 배치… · 완료는 저장, 취소는 되�
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "토지 사무소나 마을 주변 땅의 '판매 중' 팻말을 클릭하세요."
 
+msgid "Click the next ruined place on the island: pay what it takes and Restore."
+msgstr "섬의 다음 황폐한 곳을 클릭하세요: 필요한 것을 내고 복원하세요."
+
 msgid "Click the place and open its Upgrade tab."
 msgstr "가게를 클릭하고 업그레이드 탭을 여세요."
 
 msgid "Click the stall and open Upgrade."
 msgstr "가판대를 클릭하고 업그레이드를 여세요."
+
+msgid "Click the ticket office and charter the island's ship (from Town level 10)."
+msgstr "매표소를 클릭해 섬으로 가는 배를 빌리세요 (마을 레벨 10부터)."
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "그것을 만드는 공방을 클릭해 레시피를 고르고, 다 되면 거두세요."
@@ -1952,6 +1982,9 @@ msgstr "컬렉션"
 
 msgid "Collector"
 msgstr "수집가"
+
+msgid "Come back when it is done and Finish it: its person comes home."
+msgstr "끝나면 돌아와 마무리하세요: 그곳의 사람이 돌아옵니다."
 
 msgid "Comes back after"
 msgstr "다시 생기기까지"
@@ -2123,6 +2156,9 @@ msgstr "응대한 손님"
 
 msgid "Customers served today"
 msgstr "오늘 응대한 손님"
+
+msgid "Customers stop to pray there after shopping, by day and by night: each prayer counts."
+msgstr "손님은 장을 본 뒤 낮이든 밤이든 그곳에서 참배합니다: 한 번씩 셉니다."
 
 msgid "Customers take it first. The more off, the faster it sells."
 msgstr "손님이 먼저 집어 갑니다. 많이 깎을수록 빨리 팔립니다."
@@ -2760,6 +2796,9 @@ msgstr "축제"
 msgid "Fields"
 msgstr "밭"
 
+msgid "Fifteen prayers at your temples"
+msgstr "사원에서 참배 15회"
+
 msgid "Fifty goods made"
 msgstr "물건 오십 개 제작"
 
@@ -2783,6 +2822,9 @@ msgstr "주문 2건 채우기"
 
 msgid "Fill 3 orders"
 msgstr "주문 3건 채우기"
+
+msgid "Fill 4 orders"
+msgstr "주문 4건 채우기"
 
 msgid "Fill 5 orders"
 msgstr "주문 5건 채우기"
@@ -2933,6 +2975,9 @@ msgstr "수확 오백 번"
 
 msgid "Five lost things returned"
 msgstr "분실물 다섯 개 반환"
+
+msgid "Five prayers at your temples"
+msgstr "사원에서 참배 5회"
 
 msgid "Flagstones"
 msgstr "포석"
@@ -3143,6 +3188,9 @@ msgstr "숲이나 산에서 %d번 채집"
 
 msgid "Gather 10 times in the forest"
 msgstr "숲에서 10번 채집하기"
+
+msgid "Gather 12 times on the island"
+msgstr "섬에서 12번 채집하기"
 
 msgid "Gather materials %d times"
 msgstr "재료를 %d번 모으기"
@@ -4329,8 +4377,14 @@ msgstr "등불이 있으면 더 많이 와요."
 msgid "Lanterns near your stalls bring more spirits at night."
 msgstr "가판대 근처의 등불은 밤에 요괴를 더 불러요."
 
+msgid "Lanterns on the water"
+msgstr "물 위의 등롱"
+
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "물 위의 등불 / 옛 마을 다시 깨어나 / 달빛 속 찻김"
+
+msgid "Last night, out past the port, I saw a light on the old island. Nobody has lived there for years."
+msgstr "어젯밤 항구 너머 오래된 섬에서 불빛을 봤어. 몇 년째 아무도 안 사는 곳인데."
 
 msgid "Last quarter"
 msgstr "하현달"
@@ -4409,6 +4463,9 @@ msgstr "레벨 2: 더 빠르고, 두 종류를 주문할 수 있어요."
 
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "레벨 3: 더욱 빨라요. 자루가 차면 그 물고기를 받는 상점, 노점, 식당으로 가져가요."
+
+msgid "Light the lighthouse's great lamp"
+msgstr "등대의 큰 등불 밝히기"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
@@ -4862,6 +4919,12 @@ msgstr "30일이 끝났네. 다시 고용해 줄 텐가?"
 
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "집안에선 제가 영주가 되길 바라요. 전 당고를 팔고 싶은데."
+
+msgid "My grandfather kept the lighthouse. He said one day someone would light it again."
+msgstr "할아버지는 등대지기였어. 언젠가 누군가 다시 불을 밝힐 거라고 하셨지."
+
+msgid "My grandmother boiled salt here. If the salt house stood again, I would come home."
+msgstr "할머니가 여기서 소금을 끓이셨어. 소금집이 다시 서면 나도 돌아올게."
 
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "마지막 시는 달에게. 그리고 이 시는 당신에게."
@@ -5721,6 +5784,9 @@ msgstr "복숭아"
 msgid "Pearl mussel"
 msgstr "대칭이"
 
+msgid "Pearls"
+msgstr "진주"
+
 msgid "Pendulum clock"
 msgstr "괘종시계"
 
@@ -5837,6 +5903,9 @@ msgstr "장식 3개 놓기"
 
 msgid "Place 3 lanterns"
 msgstr "등불 3개 놓기"
+
+msgid "Place 6 decorations"
+msgstr "장식 6개 놓기"
 
 msgid "Place 8 decorations"
 msgstr "장식 8개 놓기"
@@ -5999,6 +6068,9 @@ msgstr "도자기 노점"
 
 msgid "Prayers so far: %d"
 msgstr "지금까지 참배: %d회"
+
+msgid "Press M (or the Map button) and sail to the Lighthouse Island."
+msgstr "M(또는 지도 버튼)을 눌러 등대섬으로 가세요."
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "M(또는 지도 버튼)을 눌러 숲으로 가세요."
@@ -6177,6 +6249,9 @@ msgstr "희귀 씨앗: 농장 상점의 희귀 코너에서 고코로즈케로 �
 msgid "Rare!"
 msgstr "희귀!"
 
+msgid "Reach town level 20"
+msgstr "마을 레벨 20 달성"
+
 msgid "Reach town level 4"
 msgstr "마을 레벨 4 달성"
 
@@ -6336,8 +6411,23 @@ msgstr "보충이 멈췄어요: 창고에 이 가게 상품이 없어요. 수확
 msgid "Restore"
 msgstr "복원"
 
+msgid "Restore the island's landing"
+msgstr "섬의 선착장 복원"
+
+msgid "Restore the islet shrine"
+msgstr "작은 섬의 사당 복원"
+
+msgid "Restore the kitchen and the keeper's house"
+msgstr "부엌과 등대지기의 집 복원"
+
+msgid "Restore the pearl beds"
+msgstr "진주 양식장 복원"
+
 msgid "Restore the places before it first."
 msgstr "먼저 그 앞의 곳을 복원하세요."
+
+msgid "Restore the salt house and the drying racks"
+msgstr "소금집과 건조대 복원"
 
 msgid "Restored."
 msgstr "복원됨."
@@ -6534,6 +6624,9 @@ msgstr "판매"
 msgid "Sales fetch 10% more coins"
 msgstr "판매가가 10% 올라요"
 
+msgid "Salt and seaweed"
+msgstr "소금과 해초"
+
 msgid "Salt pans: sea salt."
 msgstr "염전: 바다 소금."
 
@@ -6593,6 +6686,9 @@ msgstr "유목 사이의 바다 유리"
 
 msgid "Sea salt"
 msgstr "바다 소금"
+
+msgid "Sea salt, white as snow. Take some to the market: they will love it."
+msgstr "눈처럼 하얀 바다 소금. 시장에 가져가 봐: 다들 좋아할 거야."
 
 msgid "Sea turtle"
 msgstr "바다거북"
@@ -6672,6 +6768,9 @@ msgstr "물건 25개 팔기"
 msgid "Sell 3 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 3개 팔기"
 
+msgid "Sell 30 goods to spirits at night"
+msgstr "밤에 정령에게 물건 30개 팔기"
+
 msgid "Sell 300 goods"
 msgstr "물건 300개 팔기"
 
@@ -6680,6 +6779,9 @@ msgstr "밤에 요괴에게 물건 40개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
+
+msgid "Sell 60 goods"
+msgstr "물건 60개 팔기"
 
 msgid "Sell for half"
 msgstr "반값에 팔기"
@@ -6956,6 +7058,9 @@ msgstr "설백 비단잉어"
 
 msgid "Snowshoe hare"
 msgstr "눈토끼"
+
+msgid "So you are the one who chartered my ship. Climb aboard: the island has waited a long time for someone."
+msgstr "당신이 내 배를 빌린 사람이군. 타시오: 섬은 오랫동안 누군가를 기다렸소."
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
@@ -7413,6 +7518,9 @@ msgstr "건설(G)에서 보유를 열고 농장 땅 어디든 놓으세요."
 msgid "Tap Build (G), open Owned and plant them on open grass on your farm land."
 msgstr "건설(G)에서 보유를 열고 농장 땅의 빈 풀밭에 심으세요."
 
+msgid "Tap Build (G): in Services, build the Ship ticket office at the market."
+msgstr "건축(G)을 누르고 서비스에서 시장에 배 매표소를 지으세요."
+
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "'건설 (G)'를 탭: 등불, 정원, 신사, 세트."
 
@@ -7566,6 +7674,9 @@ msgstr "대등롱 축제"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이제 여긴 너의 마을이야."
 
+msgid "The Lighthouse Island... A ship could take you across. Build a ticket office at the port and charter one."
+msgstr "등대섬… 배라면 건널 수 있지. 항구에 매표소를 짓고 배를 빌리게."
+
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "동물은 창고 사료를 먹어요: 우리를 채우기 전에 준비하세요."
 
@@ -7629,6 +7740,9 @@ msgstr "농장 도우미가 이것을 가장 먼저 심고, 먹이고, 만들고
 msgid "The farm's whole stream"
 msgstr "농장의 개울 전체"
 
+msgid "The ferryman"
+msgstr "뱃사공"
+
 msgid "The first stall"
 msgstr "첫 번째 가게"
 
@@ -7677,6 +7791,9 @@ msgstr "섬의 배"
 msgid "The islet shrine"
 msgstr "작은 섬의 사당"
 
+msgid "The keeper's grandchild"
+msgstr "등대지기의 손주"
+
 msgid "The keeper's house"
 msgstr "등대지기의 집"
 
@@ -7700,6 +7817,9 @@ msgstr "토지 사무소"
 
 msgid "The landing"
 msgstr "선착장"
+
+msgid "The landing is all broken boards. Mend it, and the boats can come back."
+msgstr "선착장은 부서진 판자투성이야. 고치면 배들이 돌아올 수 있어."
 
 msgid "The last days"
 msgstr "지난 며칠"
@@ -7788,6 +7908,9 @@ msgstr "옛 절"
 msgid "The orders of the day"
 msgstr "오늘의 주문"
 
+msgid "The oyster rafts are still out there under the water. Help me raise them, and I will dive for pearls."
+msgstr "굴 뗏목이 아직 물 밑에 있어. 끌어올리는 걸 도와주면 진주를 따러 잠수할게."
+
 msgid "The pearl beds"
 msgstr "진주 양식장"
 
@@ -7829,6 +7952,12 @@ msgstr "남쪽 초원"
 
 msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
 msgstr "요괴들이 네 소문을 들었어. 해 질 녘에 오니, 마을이 잠들어선 안 돼."
+
+msgid "The spirits of the sea will come to the shrine at night now. They pay in sea glass, you know."
+msgstr "이제 밤마다 바다의 정령들이 사당에 올 거야. 바다 유리로 값을 치르지."
+
+msgid "The stair, the lamp room, and then the great lamp. When it shines, the whole sea will see it."
+msgstr "계단, 등실, 그리고 큰 등불. 빛나면 온 바다가 보게 될 거야."
 
 msgid "The stall is cooking"
 msgstr "요리 중이에요"
@@ -7937,6 +8066,9 @@ msgstr "이야기는 곧 시작돼요."
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "그다음 클릭해서 준비에서 선반을 채우세요."
+
+msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
+msgstr "그럼 도전할 용기 있는 사람을 먹여야지. 부엌부터!"
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "자라면 열매를 계속 맺어요: 클릭해서 따세요."

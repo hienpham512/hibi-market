@@ -204,6 +204,17 @@ static func steps(g: GoalData) -> Array:
 				["ayu", GoalGuide._t("Click a fishing spot on an opened water and catch, or set a fish trap.")],
 				["person", GoalGuide._t("A helper on Fishing catches for you.")],
 				["ayu", GoalGuide._t("Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one.")]]
+		"island_ship":  # (D835)
+			return [to_market,
+				["build", GoalGuide._t("Tap Build (G): in Services, build the Ship ticket office at the market.")],
+				["ship", GoalGuide._t("Click the ticket office and charter the island's ship (from Town level 10).")]]
+		"island_restore":  # (D835)
+			return [["ship", GoalGuide._t("Press M (or the Map button) and sail to the Lighthouse Island.")],
+				["build", GoalGuide._t("Click the next ruined place on the island: pay what it takes and Restore.")],
+				["clock", GoalGuide._t("Come back when it is done and Finish it: its person comes home.")]]
+		"prayer":  # (D835)
+			return [["shop", GoalGuide._t("Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō).")],
+				["person", GoalGuide._t("Customers stop to pray there after shopping, by day and by night: each prayer counts.")]]
 		"market_water":
 			return [to_market,
 				["deed", GoalGuide._t("Open the land office: in Waters, buy a part of the river.")],

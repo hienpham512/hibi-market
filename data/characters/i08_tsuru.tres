@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://assets/models/characters/c19_midori/char_customer_c19_midori.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/c19_midori/face_c19_midori.png" id="3_face"]
 [ext_resource type="Texture2D" path="res://assets/models/characters/i08_tsuru/char_customer_i08_tsuru_colour.png" id="3_tex"]
 
 [resource]
@@ -17,3 +18,4 @@ walk_speed_m_s = 0.506
 seat_height_m = 0.205
 head_scale = 0.85
 colour_texture = ExtResource("3_tex")
+face_atlas = ExtResource("3_face")

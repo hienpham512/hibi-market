@@ -499,6 +499,12 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "land_office", "item": ""}
 		"market_water":
 			return {"kind": "land_office", "item": "1"}
+		"island_ship":  # (D835)
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.SERVICE)}
+		"island_restore":
+			return {"kind": "island", "item": ""}
+		"prayer":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.DECORATION)}
 		"helpers_day":
 			return {"kind": "staff", "item": "2"}
 		"helpers_night":
@@ -753,7 +759,7 @@ static func goal_icon(g: GoalData) -> String:
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "rush_field": "clock", "rush_make": "clock", "pens": "egg", "farm_plots": "seed_bag",
 		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
-		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
@@ -11584,7 +11590,7 @@ const ACHIEVEMENT_PICTURES: Dictionary = {"first_harvest": "daikon", "harvest_25
 	"prayers_200": "catalog_inari_shrine",
 	# (D819: the milestones)
 	"all_market_land": "land_deed", "all_market_water": "white_koi", "all_farm_land": "fac_chicken_coop", "all_farm_water": "ayu",
-	"all_mountain": "mountain_permit", "all_shops": "town_vegetable_store", "all_pens": "fac_cow_barn", "all_factories": "fac_craft_table"}
+	"all_mountain": "mountain_permit", "island_ship": "ship", "all_shops": "town_vegetable_store", "all_pens": "fac_cow_barn", "all_factories": "fac_craft_table"}
 
 
 func _achievement_picture(a: Array) -> String:
@@ -12248,6 +12254,13 @@ func _task_go_list(t: Dictionary) -> Array:
 				var mk := places.places.get(&"market") as MarketBase
 				if mk != null:
 					open_land_office(mk, int(item) if item.is_valid_int() else 0)])
+		"island":  # (D835: to the island, when its ship is chartered)
+			goes.append([tr("Sail to the island"), "ship", func() -> void:
+				close_window()
+				if IslandRules.can_go(game):
+					places.switch_to(&"island")
+				else:
+					open_ticket_office()])
 		"staff", "staff_night":  # (item: the tab; D782: the night side for night helpers)
 			var st_tab: int = int(item) if item.is_valid_int() else 0
 			var st_night: bool = String(t.kind) == "staff_night"
