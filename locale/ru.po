@@ -1326,6 +1326,9 @@ msgstr "Купите семена в лавке Тамы («Магазин» в 
 msgid "Buy one more"
 msgstr "Купить ещё один"
 
+msgid "Buy plots"
+msgstr "Купить участки"
+
 msgid "Buy plots at Tama's store (Land), or click a locked plot."
 msgstr "Купите грядки у Тамы (Земля) или нажмите на закрытую."
 
@@ -5165,6 +5168,9 @@ msgstr "Откройте «Украшения» и выберите фонарь
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Откройте «Украшения» и выберите (купленное ждёт во «Своём»)."
+
+msgid "Open Tama's store"
+msgstr "Открыть лавку Тамы"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Откройте каждую из этих лавок: «Выкладка», чтобы заполнить полку, «Работники», чтобы дать продавца."

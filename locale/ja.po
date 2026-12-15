@@ -1326,6 +1326,9 @@ msgstr "種はタマの農具店で買います（道具箱の「店」→「種
 msgid "Buy one more"
 msgstr "もうひとつ買う"
 
+msgid "Buy plots"
+msgstr "畑を買う"
+
 msgid "Buy plots at Tama's store (Land), or click a locked plot."
 msgstr "珠の店（土地）で区画を買うか、鍵のかかった区画をクリック。"
 
@@ -5165,6 +5168,9 @@ msgstr "「飾り」を開いて灯りを選びます：提灯、灯籠、街灯
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "「飾り」を開いて選びます（持っている物は「所持品」に）。"
+
+msgid "Open Tama's store"
+msgstr "タマのお店を開く"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "それぞれのお店を開いて、準備で棚を満たし、スタッフで売り子をつけましょう。"

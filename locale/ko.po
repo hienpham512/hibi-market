@@ -1326,6 +1326,9 @@ msgstr "씨앗은 타마의 농장 상점에서 사요(도구함의 상점 → �
 msgid "Buy one more"
 msgstr "하나 더 사기"
 
+msgid "Buy plots"
+msgstr "밭 사기"
+
 msgid "Buy plots at Tama's store (Land), or click a locked plot."
 msgstr "타마 상점(땅)에서 밭을 사거나, 잠긴 밭을 클릭하세요."
 
@@ -5165,6 +5168,9 @@ msgstr "장식을 열고 등을 고르세요: 초롱, 석등, 등기둥."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "장식을 열고 하나 고르세요(가진 것은 보유에 있어요)."
+
+msgid "Open Tama's store"
+msgstr "타마의 가게 열기"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "각 가게를 열어 준비에서 진열대를 채우고, 직원에서 판매원을 두세요."

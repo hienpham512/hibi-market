@@ -1326,6 +1326,9 @@ msgstr "Kaufe das Saatgut in Tamas Hofladen (Laden in der Werkzeugkiste, Saatgut
 msgid "Buy one more"
 msgstr "Noch eins kaufen"
 
+msgid "Buy plots"
+msgstr "Parzellen kaufen"
+
 msgid "Buy plots at Tama's store (Land), or click a locked plot."
 msgstr "Kaufe Felder bei Tama (Land) oder klicke ein gesperrtes Feld."
 
@@ -5165,6 +5168,9 @@ msgstr "Öffne Dekorationen und wähle eine Laterne: Chōchin, Tōrō, Laternenp
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Öffne Dekorationen und wähle eine (was du besitzt, wartet unter Besitz)."
+
+msgid "Open Tama's store"
+msgstr "Tamas Laden öffnen"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Öffne jeden dieser Läden: Einrichten, um das Regal zu füllen, Personal, um einen Verkäufer einzusetzen."

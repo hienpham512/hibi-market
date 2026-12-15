@@ -1326,6 +1326,9 @@ msgstr "在玉的农具店买种子（工具箱的“商店”→“种子”）
 msgid "Buy one more"
 msgstr "再买一个"
 
+msgid "Buy plots"
+msgstr "购买地块"
+
 msgid "Buy plots at Tama's store (Land), or click a locked plot."
 msgstr "在珠的商店（土地）购买地块，或点击上锁的地块。"
 
@@ -5165,6 +5168,9 @@ msgstr "打开“装饰”，选一盏灯：提灯、石灯笼、灯柱。"
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "打开“装饰”挑一个（已有的在“已拥有”里）。"
+
+msgid "Open Tama's store"
+msgstr "打开阿玉的店"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店员。"

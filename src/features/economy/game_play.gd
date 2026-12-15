@@ -423,6 +423,24 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.SERVICE)}
 	if k.begins_with("make_"):
 		return {"kind": "make_item", "item": k.trim_prefix("make_")}
+	# (D785, the owner: "open the store's Trees section; check every other chapter: make it right")
+	match k:
+		"plant_tree":
+			return {"kind": "store", "item": "1"}
+		"plant":
+			return {"kind": "store", "item": "0"}
+		"pens":
+			return {"kind": "store", "item": "6"}
+		"waters":
+			return {"kind": "store", "item": "7"}
+		"rush_make":
+			return {"kind": "farm_building", "item": "tea_roaster"}
+		"farm_plots":
+			return {"kind": "land_board", "item": ""}
+		"fishers":
+			return {"kind": "staff", "item": "2"}
+		"place_lantern":
+			return {"kind": "decor_card", "item": "Street lantern"}
 	if k.begins_with("plant_") and k != "plant_tree" or k.begins_with("grow_"):
 		return {"kind": "grow_item", "item": k.trim_prefix("plant_").trim_prefix("grow_")}
 	match k:
@@ -448,17 +466,15 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "sell_night", "item": ""}
 		"order":
 			return {"kind": "orders", "item": ""}
-		"fish", "fishers":
+		"fish":
 			return {"kind": "catch", "item": ""}
-		"waters", "market_land":
+		"market_land":
 			return {"kind": "land_office", "item": ""}
 		"helpers_day":
 			return {"kind": "staff", "item": "2"}
 		"helpers_night":
 			return {"kind": "staff_night", "item": "2"}
-		"pens":
-			return {"kind": "build_farm", "item": "chicken_coop"}
-		"harvest", "plant", "till", "plant_tree", "farm_plots", "rush_field", "rush_make":
+		"harvest", "till", "rush_field":
 			return {"kind": "plots", "item": ""}
 	return {}
 
@@ -11312,6 +11328,24 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 			goes.append([tr("Go to the market"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")])
+		"store":  # (D785: a tab of Tama's farm store: item "tab" or "tab:card to blink")
+			var st_tab2: int = int(item.get_slice(":", 0))
+			var st_card: String = item.get_slice(":", 1) if item.contains(":") else ""
+			goes.append([tr("Open Tama's store"), "shop", func() -> void:
+				close_window()
+				_go_store(st_tab2, st_card)])
+		"farm_building":  # (D785: a building on the farm, its window)
+			var fb_id: String = item
+			goes.append([tr("Open %s") % building_name(fb_id), "build", func() -> void:
+				close_window()
+				_go_farm_building(fb_id)])
+		"land_board":  # (D785: the farm's land board, to buy plots)
+			goes.append([tr("Buy plots"), "land", func() -> void:
+				close_window()
+				places.switch_to(&"farm")
+				var fm := places.places.get(&"farm") as FarmBase
+				if fm != null:
+					open_land_board(fm, false)])
 		"upgrade_any":  # (D784: each of the player's shops still below its top level, its Upgrade tab; none: the market shop)
 			if market != null and market.layout != null:
 				for slot: BuildingSlot in market.layout.buildings:
@@ -11329,6 +11363,12 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 					close_window()
 					places.switch_to(&"market")
 					builder.open_shop_direct(3)])
+		"decor_card":  # (D785: the market shop's decorations, a card blinking)
+			var dc: String = tr(item)
+			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
+				close_window()
+				places.switch_to(&"market")
+				builder.open_shop_direct(7, dc)])
 		"shop_section":  # (D779: a section of the market shop: item is its piece category)
 			var sec: int = MarketBuilder.section_of(int(item))
 			goes.append([tr("Open the market shop"), "shop", func() -> void:

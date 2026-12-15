@@ -8495,3 +8495,13 @@ The owner (on "Upgrade the vegetable stall to level 2" opening the market shop):
 have; if there is none, the shop to buy one". stall_level: the player's vegetable stall's Upgrade tab (each one), else
 the market shop with its card blinking; "Upgrade 5 times": an Upgrade button for each shop below its top level (up to
 four), else the market shop; "Build a restaurant": the market shop's restaurants.
+
+## D785 — Every chapter goal's button goes to the right place (15 Dec 2026)
+The owner (on "Plant 3 trees" going to the farm): "open the store's Trees section; check every other chapter, make it
+right". All 46 goals checked; new destinations: a tab of Tama's farm store (a card blinking), a farm building's window,
+the farm's land board, a decoration card in the market shop. Plant trees → Tama's store, Trees; plant crops → Seeds;
+animal pens → Animal pens; open the river → Waters; rush the green tea → the tea roaster; buy field plots → the land
+board; hire a fisherman → the farm helpers; lanterns → the market shop's Street lantern card. The rest were already
+right (harvest, till, rush the tea → the farm; make → its workshop; build → the shop's card; sell, orders, night
+sales, residents, homes, attractions, bridges, fish, market land, staff, upgrades as in D779–D784); Reach a level has
+none.

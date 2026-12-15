@@ -1326,6 +1326,9 @@ msgstr "Achetez ses graines au magasin de Tama (Boutique dans la Boîte à outil
 msgid "Buy one more"
 msgstr "En acheter un de plus"
 
+msgid "Buy plots"
+msgstr "Acheter des parcelles"
+
 msgid "Buy plots at Tama's store (Land), or click a locked plot."
 msgstr "Achetez des parcelles chez Tama (Terrain), ou cliquez une parcelle fermée."
 
@@ -5165,6 +5168,9 @@ msgstr "Ouvrez Décorations et choisissez une lanterne : chōchin, tōrō, lante
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Ouvrez Décorations et choisissez-en une (ce que vous possédez attend dans Possédé)."
+
+msgid "Open Tama's store"
+msgstr "Ouvrir la boutique de Tama"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Ouvrez chacune de ces boutiques : Préparer pour remplir l'étal, Personnel pour lui donner un vendeur."
