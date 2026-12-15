@@ -8828,3 +8828,9 @@ The owner closed the game ("check and fix everything"). Tests: 468 pass after tw
 (test_keeper_queue: the taken orders first, D821; test_keeper_rush: rushing on by default, D817). D794's pictures are
 taken: the Inari shrine's own (the red shrine with its torii) and the 48 keepsakes' (each its character's plaque),
 with their import files.
+
+## D827 — No pale slab under the Inari shrine (16 Dec 2026)
+D790's "flat pale patch, the same in town" found: the shrine's model has a 5 × 4 m flat "Gravel" ground in a pale
+sand colour, drawn untextured. ToonMaterials: a model's gravel ground takes the land's own look under the Inari
+shrine (it blends into the grass; its stepping stones stay), and the market's gravel colour anywhere else (the town
+hall's court). Checked in a picture (tools/smoke/d790_ground.gd); the farm's fish pond had no patch.
