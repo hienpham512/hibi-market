@@ -8283,3 +8283,7 @@ The owner: "this should have a name". Each button reads "Name ×N" beside its pi
 ## D755 — Tetsu's order is mixed into his usual catch (15 Dec 2026)
 The owner: "with only 1 or 2 fish chosen, he still catches 12 of them" (asked: the chosen kinds mixed in). About half
 his catches (ORDER_SHARE 50 in 100) are one of the chosen kinds; the rest is his usual catch. His order tab says so.
+
+## D756 — "Hire a seller for X" opens X's own Staff tab (15 Dec 2026)
+The owner: "this should open the shop, its Staff section". The button ("Staff · Goldfish scooping") goes to the
+market, the camera on that place, its window open on Staff; the staff list only when the place can't be found.

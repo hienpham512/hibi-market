@@ -10621,10 +10621,27 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 			goes.append([tr("Go to the forest"), "sapling", func() -> void:
 				close_window()
 				places.switch_to(&"forest")])
-		"hire_seller":
-			goes.append([tr("Staff"), "person", func() -> void:
-				close_window()
-				open_staff()])
+		"hire_seller":  # (D756, the owner: "this should open the shop, its Staff section")
+			var staff_at: BuildingSlot = null
+			if market != null and market.layout != null:
+				for slot: BuildingSlot in market.layout.buildings:
+					var st: TownBuildingData = game.lot_type(slot.id)
+					if String(slot.id) == item or (staff_at == null and st != null and String(st.id) == item):
+						staff_at = slot
+						if String(slot.id) == item:
+							break
+			if staff_at != null:
+				var at_slot: BuildingSlot = staff_at
+				var st2: TownBuildingData = game.lot_type(at_slot.id)
+				goes.append([tr("Staff") + " · " + String(_place_names().get(String(at_slot.id), tr(st2.display_name) if st2 != null else "")), "person", func() -> void:
+					close_window()
+					places.switch_to(&"market")
+					market.camera.target_position = at_slot.position
+					open_store(market, at_slot, 1)])
+			else:
+				goes.append([tr("Staff"), "person", func() -> void:
+					close_window()
+					open_staff()])
 		"atmosphere", "decorate":
 			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
 				close_window()
