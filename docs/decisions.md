@@ -8689,3 +8689,17 @@ a new building (craft table, duck house, cow barn, rabbit hutch, goat shed, shee
 growing with the chapter. A chapter's "Reach town level" stays last; goals are kept by id, so saves are unchanged.
 Their guides (GoalGuide: a tree by name, a farm building by name, feed, gather; the forest as a place) and buttons
 (the tree's card blinking in Tama's Trees; the building's card; the farm; the forest).
+
+## D811 — Every line of a good's details card lands on the thing (15 Dec 2026)
+The owner (the Stone card): "this should go to the right place, open the right window and section with the item's card
+blinking; check everything else, I don't want to mention it again". A good's details lines now go:
+- "In the forest: Rocks, with the Pickaxe": travels there, the camera on a spot of that find (a ready one first) and an
+  arrow over it (GamePlay._go_find; the mountain's finds likewise);
+- "Tools at Iwao's shop": the tool shop with that tool's card blinking;
+- "Wish for it at the old temple": the temple on the good's tab, its card blinking (open_temple(item));
+- "Brought by the merchant ship": the Port's Import, its card blinking (open_port(tab, highlight));
+- "Needed to upgrade a building": a shop of yours, its Upgrade tab (or the market shop);
+- "Sown on a tilled plot / in a rice paddy": the farm, an arrow over a field (paddy);
+- "Grows on the …": a tree of that kind on the farm, an arrow over it; none yet: Tama's Trees, its sapling blinking.
+Notifications checked one by one: a mountain chest's notice points an arrow at the chest; "the whole mountain is
+cleared" goes to the mountain; the others already open their window and section with the thing blinking.

@@ -325,7 +325,7 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 	if done:
 		game.add_xp(60)
 	game.notify()
-	return BackendResult.accept("", {"hits": need, "need": need, "cleared": true, "got": got, "chest": index == chest_under(area),
+	return BackendResult.accept("", {"hits": need, "need": need, "cleared": true, "got": got, "chest": index == chest_under(area), "area": area,
 		"area_done": done, "whole": done and whole_done(game)})
 
 

@@ -21,6 +21,12 @@ const _WORDS_KINDS: Array = ["Big tree", "Tree", "Rock", "Bush", "Wild bees", "C
 var place: PlaceBase
 var game: GameState
 var _nodes: Dictionary = {}     # "o:a:i", "c:a", "n:a", "s:a" -> Node3D
+
+
+## D811: one of its things by key ("c:4": area 4's chest), null when not shown.
+func node_of(key: String) -> Node3D:
+	var n: Variant = _nodes.get(key)
+	return n as Node3D if n != null and is_instance_valid(n) else null
 var _ring: Label3D
 var _shake_key: String = ""
 var _shake_t: float = 0.0

@@ -7960,13 +7960,19 @@ func _fill_town_hall(w: CatalogWindow) -> void:
 var _deed_told: bool = false
 
 
-func open_temple() -> void:
+func open_temple(item_id: String = "") -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("The old temple") + "  ·  " + tr("Wishes")
 	w.info_for = open_info
 	for t: Array in WISH_TABS:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
+	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
+	if it != null:  # (D811: on its tab, its card blinking)
+		for k: int in WISH_TABS.size():
+			if int(WISH_TABS[k][2]) == int(it.kind):
+				w.tab = k
+		w.highlight = tr(it.display_name)
 	open_window(w)
 
 
@@ -12650,10 +12656,16 @@ func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
 	if not words.is_empty():
 		hud.toast(", ".join(words))
 	if bool(data.get("chest", false)):
-		notify("ship", tr("A chest was hidden under it!"), func() -> void: places.switch_to(&"mountain"))  # (D792)
+		var chest_area: int = int(data.get("area", -1))
+		notify("ship", tr("A chest was hidden under it!"), func() -> void:  # (D792; D811: an arrow over the chest)
+			places.switch_to(&"mountain")
+			await get_tree().process_frame
+			var mv := _mountain_view()
+			if mv != null:
+				_point_world(mv.node_of("c:%d" % chest_area)))
 	if bool(data.get("whole", false)):
 		_sound(&"fanfare")
-		notify("ship", tr("The whole mountain is cleared!"), null)
+		notify("ship", tr("The whole mountain is cleared!"), func() -> void: places.switch_to(&"mountain"))
 	elif bool(data.get("area_done", false)):
 		_sound(&"fanfare")
 		notify("ship", tr("This area of the mountain is cleared: its gathering spots are out, and the next area can be opened."), func() -> void:
@@ -15731,9 +15743,10 @@ func open_boats(at_tab: int = 0) -> void:
 ## D769 (the owner: "why don't I see import, export, requests?" on the trader ship's window; chose one port window):
 ## every boat and ship opens the Port: Import, Export and Requests (the fishing boats), the trader ship and the cargo
 ## ship, each tab saying when its boat is back if it is away. `at_tab`: 0–2 the boats', 3 the trader, 4 the cargo.
-func open_port(at_tab: int = 0) -> void:
+func open_port(at_tab: int = 0, highlight: String = "") -> void:
 	guide("ship")
 	var w := CatalogWindow.new()
+	w.highlight = highlight  # (D811: a good's card blinking)
 	w.title = tr("Port")
 	w.info_for = open_info
 	w.tab_width = 170.0
@@ -16631,14 +16644,16 @@ func _item_story(item: ItemData) -> Array:
 	match item.kind:
 		ItemData.Kind.CROP:
 			out.append(["shop", tr("Seeds at Tama's farm store (Shop at the farm)"), "", func() -> void: _go_store(0, tr(item.display_name))])
-			out.append(["rice" if item.paddy else "seed_bag", tr("Sown in a rice paddy") if item.paddy else tr("Sown on a tilled plot"), ""])
+			out.append(["rice" if item.paddy else "seed_bag", tr("Sown in a rice paddy") if item.paddy else tr("Sown on a tilled plot"), "",
+				func() -> void: _go_fields(item.paddy)])  # (D811)
 			if item.rare:
 				out.append(["kokorozuke", tr("Rare seeds: in the farm store's rare corner, paid with kokorozuke"), "", func() -> void: _go_store(0, "")])
 		ItemData.Kind.FRUIT:
 			for t: Variant in game.tree_types.values():
 				var tree: TreeData = t
 				if tree.fruit == item.id or tree.also == item.id:
-					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
+					var tree_id: String = String(tree.id)
+					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), "", func() -> void: _go_tree(tree_id)])  # (D811)
 					var tree_name: String = tr(tree.display_name)
 					out.append(["shop", tr("Saplings at Tama's farm store (Trees)"), Money.t("%d銭") % tree.sapling_cost, func() -> void: _go_store(1, tree_name)])
 					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
@@ -16698,17 +16713,20 @@ func _item_story(item: ItemData) -> Array:
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
 			var wild_place: StringName = &"mountain" if f.resource_path.contains("/mountain/") else &"forest"
+			var find_id: String = String(f.id)
+			var tool_name: String = tr(tool.display_name) if tool != null else ""
 			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),
-				tr(tool.display_name) if tool != null else String(f.tool)], "", func() -> void: places.switch_to(wild_place)])
+				tr(tool.display_name) if tool != null else String(f.tool)], "", func() -> void: _go_find(wild_place, find_id)])  # (D811: to a spot of it)
 			out.append(["shop", tr("Tools at Iwao's shop in the forest and on the mountain"), "", func() -> void:
 				places.switch_to(&"forest")
-				open_tool_shop(true)])
+				open_tool_shop(true, tool_name)])  # (D811: its tool's card blinking)
 			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
 			break
 	if Ships.IMPORTS.has(id):
+		var port_name: String = tr(item.display_name)
 		out.append(["ship", tr("Brought by the merchant ship"), "", func() -> void:
 			places.switch_to(&"market")
-			open_port(3)])
+			open_port(0, port_name)])  # (D811: Import, its card blinking)
 	if Materials.DROPS.has(id):  # (D604: the farm's chance finds)
 		out.append(["star", tr("Found now and then when harvesting, collecting a workshop's goods, serving a customer or gathering"), ""])
 	if item.kind in WishRules.KINDS and not item.rare and item.price > 0:
@@ -16716,13 +16734,16 @@ func _item_story(item: ItemData) -> Array:
 		out.append(["kokorozuke", tr("Wish for it at the old temple (the market), %d a day") % WishRules.WISHES_A_DAY,
 			Money.t("%d心付") % WishRules.price(item), func() -> void:
 				places.switch_to(&"market")
-				open_temple()])  # (the currency's own sign, never its word by a number)
+				open_temple(id)])  # (D811: its tab, its card blinking)  # (the currency's own sign, never its word by a number)
 	var upgrades: Array[String] = []
 	for lv: int in Materials.UPGRADE_ITEMS.size():
 		if (Materials.UPGRADE_ITEMS[lv] as Dictionary).has(id):
 			upgrades.append(str(lv + 2))
 	if not upgrades.is_empty():  # (D604: what it is for)
-		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades)])
+		out.append(["star", tr("Needed to upgrade a building to level"), ", ".join(upgrades), func() -> void:  # (D811)
+			var ups: Array = _task_go_list({"kind": "upgrade_any", "item": ""})
+			if not ups.is_empty():
+				(ups[0][2] as Callable).call()])
 	if id == "land_deed":  # (D691, the owner: "where do I get land deeds?")
 		out.append(["land", tr("Needed to buy more land at the market (the land office)"), "", func() -> void:
 			places.switch_to(&"market")
@@ -16746,6 +16767,54 @@ func _item_story(item: ItemData) -> Array:
 		var sold_id: String = id
 		out.append(["shop", tr("Sold at"), sold_at_names(item), func() -> void: _go_seller_of(sold_id)])
 	return out
+
+
+## D811: to a spot of a forest (or mountain) find: travel there, the camera on the nearest one, an arrow over it.
+func _go_find(where: StringName, find_id: String) -> void:
+	places.switch_to(where)
+	await get_tree().process_frame
+	var p: PlaceBase = places.places.get(where) as PlaceBase
+	if p == null or p.layout == null:
+		return
+	var best: Node3D = null
+	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+		if p.layout.pieces[i].kind != PlacePiece.Kind.GATHER or p.piece_nodes[i] == null:
+			continue
+		var f: ForestFindData = MarketRules.forest_find(game, gather_key(i, where))
+		if f != null and String(f.id) == find_id:
+			best = p.piece_nodes[i]
+			if MarketRules.gather_left(game, gather_key(i, where)) <= 0:
+				break  # (a ready one first)
+	if best != null:
+		_point_world(best)
+
+
+## D811: to the fields (or the paddies) at the farm, an arrow over the first free one.
+func _go_fields(paddy: bool) -> void:
+	places.switch_to(&"farm")
+	await get_tree().process_frame
+	var farm: PlaceBase = places.places.get(&"farm") as PlaceBase
+	if farm == null or farm.layout == null:
+		return
+	for i: int in mini(farm.layout.pieces.size(), farm.piece_nodes.size()):
+		var kind: int = farm.layout.pieces[i].kind
+		if kind == (PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD) and farm.piece_nodes[i] != null:
+			_point_world(farm.piece_nodes[i])
+			return
+
+
+## D811: to a tree of that kind on the farm (an arrow over it), else Tama's Trees with its sapling blinking.
+func _go_tree(tree_id: String) -> void:
+	var tree: TreeData = game.tree_types.get(StringName(tree_id)) as TreeData
+	places.switch_to(&"farm")
+	await get_tree().process_frame
+	var farm: PlaceBase = places.places.get(&"farm") as PlaceBase
+	if farm != null:
+		for n: Node in farm.find_children("*", "Node3D", true, false):
+			if String((n as Node3D).get_meta(&"tree", "")) == tree_id:
+				_point_world(n as Node3D)
+				return
+	_go_store(1, tr(tree.display_name) if tree != null else "")
 
 
 ## D786: the info card's lines lead there. A farm building's window (Tama's store when there is none yet).
