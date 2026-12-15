@@ -572,9 +572,23 @@ func _blink(b: Button) -> void:
 	t.tween_property(ring, ^"modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
 	if not _highlight_shown:
 		_highlight_shown = true
-		(func() -> void:
-			if is_instance_valid(b) and b.is_inside_tree() and _scroll != null:
-				_scroll.ensure_control_visible(b)).call_deferred()
+		_scroll_to.call_deferred(b)
+
+
+## D748: once the window has laid its cards out (two frames), the blinking card scrolled into view.
+func _scroll_to(b: Button) -> void:
+	for _i: int in 3:
+		await get_tree().process_frame
+	# (the card on screen may be the one patched in its place: the blinking one by its frame)
+	var target: Control = b
+	if not is_instance_valid(target) or not target.is_inside_tree() or not _grid.is_ancestor_of(target):
+		target = null
+		for c: Node in _grid.get_children():
+			if (c as Node).get_node_or_null("Blink") != null:
+				target = c as Control
+				break
+	if target != null and _scroll != null:
+		_scroll.ensure_control_visible(target)
 
 
 ## A full-width row under the cards (a note, or a line built by the caller: selling, a queue).

@@ -211,8 +211,12 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 	for d: FarmBuildingData in MarketRules.farm_buildings():  # (a farm building of a kind not built yet)
 		if d.unlock_level <= lv and measure(game, "farm_built", String(d.id)) == 0:
 			grow.call("build_farm", "farm_built", String(d.id), 1)
+	var buildable: Dictionary = {}  # (D748, the owner: "there is nothing called a goods stall": only kinds a shop piece builds)
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.town != &"" and not d.fixed:
+			buildable[String(d.town)] = true
 	for t: TownBuildingData in game.town_types.values():  # (a kind of shop, restaurant or attraction not built yet)
-		if t.kind != TownBuildingData.Kind.HOME and t.unlock_level <= lv and game.built_now(String(t.id)) == 0:
+		if t.kind != TownBuildingData.Kind.HOME and t.unlock_level <= lv and game.built_now(String(t.id)) == 0 and buildable.has(String(t.id)):
 			grow.call("build_town", "town_built", String(t.id), 1)
 	for t: TownBuildingData in game.town_types.values():  # (one standing, below its top level: one level more)
 		var at: int = game.top_level_of(t.id, &"")

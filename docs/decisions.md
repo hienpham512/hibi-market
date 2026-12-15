@@ -8244,3 +8244,9 @@ the forest, Staff, the market shop's Decorations, the orders' lists, the farm, t
 ## D747 — A shop's card says how many the player has (15 Dec 2026)
 The owner: "in Shops, each card should say how many the player has". Every market-shop card reads "you have N" (placed
 and in storage), the "N built" tag not drawn over the kind's tag.
+
+## D748 — Build challenges only for what can be built; the card found and scrolled to (15 Dec 2026)
+The owner: "there is nothing called a goods stall; clicking, it doesn't blink the item or scroll to it". The town had a
+"Goods stall" kind no shop piece builds: a Build challenge now only names a kind some market-shop piece builds, and its
+button highlights that piece's own card. The blinking card is scrolled into view once the window has laid its cards
+out (it was asked too early, before the layout). (Seen: the Noodle house far down Shops, scrolled to and blinking.)
