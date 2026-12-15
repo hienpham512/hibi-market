@@ -14679,11 +14679,22 @@ func _show_boats(market: MarketBase) -> void:
 ## farm this time, each with how many are wanted, sold and in the storehouse, and Sell. Requests: up to 3 goods for next
 ## time, chosen as cards.
 func open_boats(at_tab: int = 0) -> void:
+	open_port(at_tab)
+
+
+## D769 (the owner: "why don't I see import, export, requests?" on the trader ship's window; chose one port window):
+## every boat and ship opens the Port: Import, Export and Requests (the fishing boats), the trader ship and the cargo
+## ship, each tab saying when its boat is back if it is away. `at_tab`: 0–2 the boats', 3 the trader, 4 the cargo.
+func open_port(at_tab: int = 0) -> void:
+	guide("ship")
 	var w := CatalogWindow.new()
-	w.title = tr("Fishing boats")
+	w.title = tr("Port")
 	w.info_for = open_info
+	w.tab_width = 170.0
 	w.tabs = [["ship", tr("Import"), _fill_boats_import], ["boat_stall", tr("Export"), _fill_boats_export],
-		["orders", tr("Requests"), _fill_boats_requests]]
+		["orders", tr("Requests"), _fill_boats_requests],
+		["ship", tr(String(SHIP_NAMES["trader"])), func(win: CatalogWindow) -> void: _ship_tab(win, "trader")],
+		["ship", tr(String(SHIP_NAMES["cargo"])), func(win: CatalogWindow) -> void: _ship_tab(win, "cargo")]]
 	w.tab = at_tab
 	open_window(w)
 
@@ -14773,12 +14784,7 @@ func _ship_at(_point: Vector3) -> String:
 
 
 func open_ship(ship: String) -> void:
-	guide("ship")
-	var w := CatalogWindow.new()
-	var ph: Dictionary = Ships.phase(ship, game.now())
-	w.title = tr(String(SHIP_NAMES[ship])) + "  ·  " + ((tr("leaves in %s") % _time(int(ph.left))) if bool(ph.docked) else (tr("back in %s") % _time(int(ph.left))))
-	w.tabs = [["ship", tr(String(SHIP_NAMES[ship])), func(win: CatalogWindow) -> void: _ship_tab(win, ship)]]
-	open_window(w)
+	open_port(3 if ship == "trader" else 4)  # (D769: the Port, on that ship's tab)
 
 
 func _ship_tab(w: CatalogWindow, ship: String) -> void:
@@ -14786,6 +14792,8 @@ func _ship_tab(w: CatalogWindow, ship: String) -> void:
 	if not bool(ph.docked):
 		w.note(tr("At sea. It comes back in %s.") % _time(int(ph.left)))
 		return
+	w.search_box(tr("Search goods"))  # (D768)
+	w.note(tr("In port: it leaves in %s.") % _time(int(ph.left)))
 	if ship == "cargo":
 		w.note(tr("Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."))
 		var list: Array = Ships.crates(game)

@@ -3534,6 +3534,9 @@ msgstr "En %s"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "Pressé ? Cliquez la carte de l'heure en haut pour passer au crépuscule, contre des pièces."
 
+msgid "In port: it leaves in %s."
+msgstr "Au port : il part dans %s."
+
 msgid "In season"
 msgstr "De saison"
 
@@ -5507,6 +5510,9 @@ msgstr "Ponkichi"
 
 msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
 msgstr "Ponkichi marchande chaque prix pour s'amuser, puis paie le double. Il dit qu'un bon marchandage vaut mieux qu'une bonne affaire."
+
+msgid "Port"
+msgstr "Port"
 
 msgid "Portions"
 msgstr "Portions"

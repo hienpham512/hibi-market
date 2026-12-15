@@ -3534,6 +3534,9 @@ msgstr "%sに"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "急ぐなら？上の時刻のカードをクリックして、銭で夕暮れまで時間を進めましょう。"
 
+msgid "In port: it leaves in %s."
+msgstr "入港中：%s後に出航します。"
+
 msgid "In season"
 msgstr "旬"
 
@@ -5507,6 +5510,9 @@ msgstr "ぽん吉"
 
 msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
 msgstr "ぽん吉は楽しみで値切ってから、倍の値段を払います。値切りの楽しさはお買い得に勝るそうです。"
+
+msgid "Port"
+msgstr "港"
 
 msgid "Portions"
 msgstr "人前"

@@ -3534,6 +3534,9 @@ msgstr "%s에"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "급하다면? 위의 시간 카드를 클릭해 돈을 내고 해 질 녘으로 시간을 옮기세요."
 
+msgid "In port: it leaves in %s."
+msgstr "정박 중: %s 후 출항합니다."
+
 msgid "In season"
 msgstr "제철"
 
@@ -5507,6 +5510,9 @@ msgstr "폰키치"
 
 msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
 msgstr "퐁키치는 재미로 모든 값을 깎고는 두 배를 내요. 흥정의 재미가 싸게 사는 것보다 낫대요."
+
+msgid "Port"
+msgstr "항구"
 
 msgid "Portions"
 msgstr "인분"

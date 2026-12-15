@@ -3534,6 +3534,9 @@ msgstr "%s可种"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "着急？点上方的时间卡片，花钱把时间拨到黄昏。"
 
+msgid "In port: it leaves in %s."
+msgstr "在港中：%s后离港。"
+
 msgid "In season"
 msgstr "当季"
 
@@ -5507,6 +5510,9 @@ msgstr "阿狸吉"
 
 msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
 msgstr "狸猫阿吉为了好玩每样都砍价，最后却付两倍的钱。他说砍价的乐趣胜过占便宜。"
+
+msgid "Port"
+msgstr "港口"
 
 msgid "Portions"
 msgstr "份数"

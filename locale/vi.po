@@ -3534,6 +3534,9 @@ msgstr "Vào %s"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "Vội à? Nhấn thẻ giờ ở trên để chuyển sang hoàng hôn, tốn tiền."
 
+msgid "In port: it leaves in %s."
+msgstr "Đang ở cảng: rời bến sau %s."
+
 msgid "In season"
 msgstr "Đang mùa"
 
@@ -5507,6 +5510,9 @@ msgstr "Ponkichi"
 
 msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
 msgstr "Ponkichi mặc cả từng món cho vui rồi trả gấp đôi. Chú bảo mặc cả hay còn sướng hơn mua được giá hời."
+
+msgid "Port"
+msgstr "Cảng"
 
 msgid "Portions"
 msgstr "Phần"

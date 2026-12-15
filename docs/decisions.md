@@ -8382,3 +8382,9 @@ The owner: "all of these should have a search box; make sure typing in it works"
 tab has a search field on top: typing hides, in place, the rows, cards and section titles that don't match (the field
 keeps the keyboard; the window never rebuilds under it while it has it; Esc leaves the field, not the window). The
 game's keys (Controls.pressed) and the camera's panning wait while any text field has the keyboard.
+
+## D769 — One Port window for all sea trade (15 Dec 2026)
+The owner, on the trader ship's window: "why don't I see import, export, requests?" (they were in the fishing boats'
+window, open only while the cargo ship is away). Chose one window: every boat and ship (and their notices) opens the
+Port: Import, Export, Requests, The trader ship, The cargo ship, on the tab of what was clicked; a tab whose boat is
+away says when it is back.

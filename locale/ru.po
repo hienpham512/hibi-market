@@ -3534,6 +3534,9 @@ msgstr "Сезон: %s"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "Спешите? Щёлкните карточку времени вверху и за монеты переведите время на закат."
 
+msgid "In port: it leaves in %s."
+msgstr "В порту: отплывает через %s."
+
 msgid "In season"
 msgstr "По сезону"
 
@@ -5507,6 +5510,9 @@ msgstr "Понкити"
 
 msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
 msgstr "Понкити торгуется из-за каждой цены ради забавы, а потом платит вдвое. Говорит, хороший торг лучше выгодной покупки."
+
+msgid "Port"
+msgstr "Порт"
 
 msgid "Portions"
 msgstr "Порции"
