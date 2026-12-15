@@ -3294,9 +3294,6 @@ msgstr "Gợi ý: việc tiếp theo"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Thuê 2 người giúp ca ngày"
 
-msgid "Hire 30 more days"
-msgstr "Thuê thêm 30 ngày"
-
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Thuê một ngư dân (người giúp làm Câu cá)"
 
@@ -4404,6 +4401,9 @@ msgstr "Nhạc"
 msgid "Must touch the land or a pier"
 msgstr "Phải chạm đất hoặc cầu tàu"
 
+msgid "My 30 days are up. Hire me again?"
+msgstr "30 ngày của ta đã hết. Thuê ta lại chứ?"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "Gia đình muốn tôi làm lãnh chúa. Tôi thà bán dango còn hơn."
 
@@ -4874,6 +4874,9 @@ msgstr "Ông Tetsu giờ đạt cấp %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
+
+msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
+msgstr "30 ngày của Lão Tetsu đã hết: thuê lại để ông tiếp tục câu"
 
 msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
 msgstr "Túi của Lão Tetsu đã đầy (%s): nhấn vào ông để thu cá"

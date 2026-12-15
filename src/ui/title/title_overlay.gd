@@ -40,6 +40,8 @@ const SETTINGS_SPARE: float = 250.0
 
 func _ready() -> void:
 	layer = 60
+	if in_game:  # (D718: the in-game menu is one pop-up too: what was open steps aside and comes back after)
+		ModalGate.join(self)
 	var shade := ColorRect.new()
 	_shade = shade
 	shade.color = Color(0.1, 0.08, 0.12, 0.08)
@@ -133,7 +135,11 @@ func _show_settings(on: bool) -> void:
 		_panel.offset_bottom = 10 if on else 170
 	_settings_scroll.custom_minimum_size = Vector2.ZERO
 	if _panel != null:
-		_panel.reset_size.call_deferred()
+		_panel.reset_size()
+		_panel.offset_left = -380 if on else -170  # (reset_size moved the right and bottom edges: centred again)
+		_panel.offset_right = 380 if on else 170
+		_panel.offset_top = -10 if on else -170
+		_panel.offset_bottom = 10 if on else 170
 	if _back != null:
 		_back.visible = on
 	if _shade != null:  # (the game behind quieter: nothing reads through the settings)
@@ -392,10 +398,12 @@ func _process(_delta: float) -> void:
 	var want: float = 0.0
 	if _settings.visible:
 		want = minf(_settings.get_combined_minimum_size().y, get_viewport().get_visible_rect().size.y - SETTINGS_SPARE)
-	var loose: bool = _panel != null and _panel.size.y > _panel.get_combined_minimum_size().y + 1.0
+	# (D718, the owner: "after Back in Settings the menu is cut off": the fit is for the settings only; the menu keeps its
+	# own size, restored by _show_settings)
+	var loose: bool = _settings.visible and _panel != null and _panel.size.y > _panel.get_combined_minimum_size().y + 1.0
 	if not is_equal_approx(_settings_scroll.custom_minimum_size.y, want) or loose:
 		_settings_scroll.custom_minimum_size.y = want
-		if _panel != null:
+		if _panel != null and _settings.visible:
 			_panel.reset_size()  # (D710: it shrinks back to what it holds too)
 			_panel.offset_top = -_panel.size.y * 0.5
 			_panel.offset_bottom = _panel.size.y * 0.5

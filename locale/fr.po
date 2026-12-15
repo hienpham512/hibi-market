@@ -3294,9 +3294,6 @@ msgstr "Indice : que faire ensuite"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Engager 2 aides de ferme pour le jour"
 
-msgid "Hire 30 more days"
-msgstr "Engager 30 jours de plus"
-
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Engager un pêcheur (un aide sur Pêche)"
 
@@ -4404,6 +4401,9 @@ msgstr "Musique"
 msgid "Must touch the land or a pier"
 msgstr "Doit toucher la terre ou un ponton"
 
+msgid "My 30 days are up. Hire me again?"
+msgstr "Mes 30 jours sont finis. Vous me réengagez ?"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "Ma famille veut que je devienne seigneur. Je préférerais vendre des dango."
 
@@ -4874,6 +4874,9 @@ msgstr "Le vieux Tetsu est maintenant niveau %d."
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Le vieux Tetsu échange une histoire contre une tasse de thé. Aujourd'hui, c'est celle de la carpe grande comme un bateau."
+
+msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
+msgstr "Les 30 jours du vieux Tetsu sont finis : réengagez-le pour qu'il pêche encore"
 
 msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
 msgstr "Le sac du vieux Tetsu est plein (%s) : cliquez-le pour prendre ses poissons"

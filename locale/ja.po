@@ -3294,9 +3294,6 @@ msgstr "ヒント：次にすること"
 msgid "Hire 2 farm helpers for the day"
 msgstr "昼の手伝いを2人雇う"
 
-msgid "Hire 30 more days"
-msgstr "さらに30日雇う"
-
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "漁師を雇う（「釣り」の手伝い）"
 
@@ -4404,6 +4401,9 @@ msgstr "音楽"
 msgid "Must touch the land or a pier"
 msgstr "陸か桟橋に接していること"
 
+msgid "My 30 days are up. Hire me again?"
+msgstr "30日が過ぎたよ。また雇ってくれるかい？"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "家は僕に殿様になれって言う。僕は団子を売るほうがいいのに。"
 
@@ -4874,6 +4874,9 @@ msgstr "鉄じいはレベル%dになりました。"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟ほどもある鯉の話です。"
+
+msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
+msgstr "鉄じいの30日が終わりました：また雇うと釣りを続けます"
 
 msgid "Old Tetsu's bag is full (%s): click him to collect his fish"
 msgstr "鉄じいの袋がいっぱい（%s）：クリックして魚を受け取りましょう"

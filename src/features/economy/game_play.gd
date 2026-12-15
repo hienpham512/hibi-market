@@ -2270,7 +2270,8 @@ func _show_drop(r: BackendResult) -> void:
 		return
 	var id := String(r.data.drop)
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
-	notify("find", tr("Found: %s!") % (tr(item.display_name) if item != null else id), null, "", id)  # (D471; D598: a pop-up of its own, never in the list)
+	var found_name: String = tr(item.display_name) if item != null else id
+	notify("find", tr("Found: %s!") % found_name, func() -> void: open_storehouse(0, found_name), "", id)  # (D719: to it, blinking)  # (D471; D598: a pop-up of its own, never in the list)
 	var p: PlaceBase = place()
 	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
 	if p != null and cam != null:
@@ -4613,9 +4614,13 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 
 # --- the storehouse and the shop ------------------------------------------------------------------------------------
 
-func open_storehouse() -> void:
+## D719 (the owner: "this notice, clicked, opens the storehouse at the exact section, scrolled to the item, blinking"):
+## `tab` its section (0 All, 8 Seeds, 9 Decorations…), `highlight` the card's name.
+func open_storehouse(tab: int = 0, highlight: String = "") -> void:
 	guide("storehouse")
 	var w := CatalogWindow.new()
+	w.tab = tab
+	w.highlight = highlight
 	w.title = tr("Storehouse")  # (11 Dec: unlimited room: no count, no "make it bigger")
 	w.info_for = open_info
 	# D481 (the owner: "the storehouse should have more sections that fit the products, goods, items"): All, then each
@@ -5703,7 +5708,8 @@ func _heart_gift_told(who: String, gift: Dictionary) -> void:
 				art = id
 				break
 	# (D684, the owner: "this notification should show the avatar too": their face, then their gift, as D598's are)
-	notify("heart_gift", text, null, "", "portrait:" + who, art)
+	var gift_name: String = tr(gd.display_name) if gd != null else ""
+	notify("heart_gift", text, func() -> void: open_storehouse(9, gift_name), "", "portrait:" + who, art)  # (D719: its section, blinking)
 	_sound(&"chime")
 
 
@@ -12494,8 +12500,10 @@ func _rare_found(drop: Variant, from: String, who: String = "") -> void:
 	if String(d.kind) == "seed":
 		var crop: ItemData = game.items.get(StringName(String(d.id))) as ItemData
 		var seed_pic: String = String(d.id) if Icons.get_icon(String(d.id)) != null else "seed_rare"
-		notify("rare_find", tr("%s left a rare seed: %s ×%d") % [from, tr(crop.display_name) if crop != null else String(d.id), int(d.count)],
-			open_storehouse, "", face if not face.is_empty() else seed_pic, seed_pic if not face.is_empty() else "")
+		var seed_name: String = tr(crop.display_name) if crop != null else String(d.id)
+		var to_seeds: Callable = func() -> void: open_storehouse(8, seed_name)  # (D719: the Seeds section, it blinking)
+		notify("rare_find", tr("%s left a rare seed: %s ×%d") % [from, seed_name, int(d.count)],
+			to_seeds, "", face if not face.is_empty() else seed_pic, seed_pic if not face.is_empty() else "")
 	else:
 		var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(d.id)))
 		var tree_pic: String = "sapling"
@@ -13070,6 +13078,7 @@ const TETSU_MODEL: String = "res://assets/models/characters/c08_tetsu/char_custo
 const TETSU_LINES: Array = ["I'm Old Tetsu, a fisherman.", "Hire me: I'll fish this water for you.", "The fish are biting today!",
 	"Forty years on this water. I know where they hide."]  # i18n
 var _tetsu: Dictionary = {}        # part -> {node, rig, state, seat, dir, busy}
+var _tetsu_ended_told: Dictionary = {}  # part -> true: told his hire ran out (D717)
 
 
 func _show_tetsu(market: MarketBase) -> void:
@@ -13134,7 +13143,7 @@ func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, 
 		chat.position = Vector3(0, 2.25, 0)
 		chat.width = 420.0
 		chat.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		chat.text = tr(String(TETSU_LINES[0]))
+		chat.text = tr(String(TETSU_LINES[0])) if not game.tetsu.has(part) else tr("My 30 days are up. Hire me again?")
 		c.add_child(chat)
 		e.chat = chat
 	_fishers["tetsu_" + part] = c
@@ -13156,6 +13165,15 @@ func _drop_tetsu(part: String) -> void:
 func _tetsu_look(market: MarketBase, part: String, e: Dictionary) -> void:
 	var c := e.node as MarketCharacter
 	if c == null or not is_instance_valid(c):
+		return
+	if String(e.state) == "free" and game.tetsu.has(part):  # (D717: his hire ran out: he asks again, and the player is told once)
+		if not _tetsu_ended_told.has(part):
+			_tetsu_ended_told[part] = true
+			var ask_again: Callable = func() -> void:
+				places.switch_to(&"market")
+				market.camera.target_position = c.position
+				open_tetsu(market, part)
+			notify("ready", tr("Old Tetsu's 30 days are up: hire him again to keep him fishing"), ask_again, "", "portrait:c08_tetsu")
 		return
 	if String(e.state) == "free":
 		e.t = float(e.t) + 1.0
@@ -13218,33 +13236,12 @@ func _tetsu_delivers(market: MarketBase, part: String) -> bool:
 	var t: Dictionary = game.tetsu.get(part, {})
 	if int(t.get("level", 1)) < 3:
 		return false
-	for f: Variant in (t.get("basket", {}) as Dictionary):
-		if _tetsu_place_for(market, String(f), (_tetsu.get(part, {}) as Dictionary).get("seat", Vector3.ZERO)) != null:
-			return true
-	return false
+	return not _tetsu_places(market, (t.get("basket", {}) as Dictionary).keys()).is_empty()
 
 
-## The nearest place that sells a fish or cooks with it.
-func _tetsu_place_for(market: MarketBase, fish: String, from: Vector3) -> BuildingSlot:
-	var item: ItemData = game.items.get(StringName(fish)) as ItemData
-	if item == null or market.layout == null:
-		return null
-	var best: BuildingSlot = null
-	var best_d: float = INF
-	for slot: BuildingSlot in market.layout.buildings:
-		var t: TownBuildingData = game.lot_type(slot.id)
-		if t == null or not slot.in_menu:
-			continue
-		var takes: bool = game.family_of(String(slot.id)) == String(item.store) \
-			or (StallKitchen.is_kitchen(game, t.id) and StallKitchen.ingredients(game, t.id).has(fish))
-		if takes and slot.buy_spot(slot.level).distance_to(from) < best_d:
-			best_d = slot.buy_spot(slot.level).distance_to(from)
-			best = slot
-	return best
-
-
-## D701: his round with a full bag: to each place that takes one of his fish, shelving it there, while his bag has some
-## (the player may collect from him on the way); then back to his rod.
+## D701: his round with a full bag. D717 (the owner: "some level-3 Tetsu don't go and deliver; a full bag walks to all
+## the stalls, stores and restaurants, not just one"): every place that takes any of his fish, the nearest next each
+## time, while his bag has some (the player may collect from him on the way); then back to his rod.
 func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 	e.busy = true
 	var c := e.node as MarketCharacter
@@ -13253,34 +13250,42 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 		rig.paused = true
 	if c != null and is_instance_valid(c):
 		c.stop_action()
-	var visited: Array = []
-	for _step: int in 12:  # (D704: to every place that takes them, until his bag is empty)
+	var done: Array = []  # (the places visited)
+	for _step: int in 16:
 		var basket: Dictionary = (game.tetsu.get(part, {}) as Dictionary).get("basket", {})
 		if basket.is_empty() or c == null or not is_instance_valid(c):
 			break
 		var go: BuildingSlot = null
-		var fish: String = ""
-		for f: Variant in basket:
-			var slot: BuildingSlot = _tetsu_place_for(market, String(f), c.position)
-			if slot != null and not visited.has(String(slot.id) + String(f)):
+		var best_d: float = INF
+		for slot: BuildingSlot in _tetsu_places(market, basket.keys()):
+			if done.has(String(slot.id)):
+				continue
+			var d: float = slot.buy_spot(slot.level).distance_to(c.position)
+			if d < best_d:
+				best_d = d
 				go = slot
-				fish = String(f)
-				break
 		if go == null:
 			break
-		visited.append(String(go.id) + fish)
+		done.append(String(go.id))
 		var door: Vector3 = go.buy_spot(go.level)
-		if not await _tetsu_walk(market, c, door):
-			continue
-		var have: int = int(((game.tetsu.get(part, {}) as Dictionary).get("basket", {}) as Dictionary).get(fish, 0))
-		if have <= 0:
-			continue  # (the player collected them on the way)
-		var h: BackendResult = await ask(&"tetsu_hand", {"part": part, "fish": fish, "count": have})
-		if not h.accepted:
-			continue
-		var r: BackendResult = await ask(&"stock", {"store": String(go.id), "item": fish, "count": int(h.data.count), "level": go.level, "by": "tetsu"})
-		if r.accepted and places.current == &"market":
-			market.float_pop(door + Vector3(0, 1.8, 0), fish, "+%d" % int(h.data.count))
+		await _tetsu_walk(market, c, door)
+		if c == null or not is_instance_valid(c):
+			break
+		for f: Variant in ((game.tetsu.get(part, {}) as Dictionary).get("basket", {}) as Dictionary).keys():
+			if not _tetsu_takes(market, go, String(f)):
+				continue
+			var have: int = int(((game.tetsu.get(part, {}) as Dictionary).get("basket", {}) as Dictionary).get(f, 0))
+			if have <= 0:
+				continue  # (the player collected them on the way)
+			var h: BackendResult = await Backend.submit(BackendRequest.new(&"tetsu_hand", {"part": part, "fish": String(f), "count": have}))
+			if not h.accepted:
+				continue
+			var r: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": String(go.id), "item": String(f),
+				"count": int(h.data.count), "level": go.level, "by": "tetsu"}))
+			if r.accepted:
+				if places.current == &"market":
+					market.float_pop(door + Vector3(0, 1.8, 0), String(f), "+")
+			# (what the shelf had no room for stays in the storehouse: the player's)
 	if c != null and is_instance_valid(c):
 		await _tetsu_walk(market, c, e.seat as Vector3)
 	if c != null and is_instance_valid(c):
@@ -13290,24 +13295,54 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 		c.play_action(&"sit_ground")
 	if rig != null and is_instance_valid(rig):
 		rig.paused = false
-	# (D704: every place full: he waits by his rod and tries again in a minute; the player may collect them meanwhile)
+	# (every place full: he waits by his rod and tries again in a minute; the player may collect them meanwhile)
 	if TownServices.basket_count(game.tetsu.get(part, {})) >= TownServices.TETSU_BASKET:
 		e.next_round = game.now() + 60
 	e.busy = false
 
 
+## D717: every place (stall, store, restaurant) that takes one of these fish.
+func _tetsu_places(market: MarketBase, fish: Array) -> Array[BuildingSlot]:
+	var out: Array[BuildingSlot] = []
+	if market.layout == null:
+		return out
+	for slot: BuildingSlot in market.layout.buildings:
+		for f: Variant in fish:
+			if _tetsu_takes(market, slot, String(f)):
+				out.append(slot)
+				break
+	return out
+
+
+func _tetsu_takes(_market: MarketBase, slot: BuildingSlot, fish: String) -> bool:
+	var item: ItemData = game.items.get(StringName(fish)) as ItemData
+	var t: TownBuildingData = game.lot_type(slot.id)
+	if item == null or t == null or not slot.in_menu:
+		return false
+	return game.family_of(String(slot.id)) == String(item.store) \
+		or (StallKitchen.is_kitchen(game, t.id) and StallKitchen.ingredients(game, t.id).has(fish))
+
+
+## D717: a walk that always goes somewhere: the dry way when there is one, else the town's own paths (his seat at the
+## water's edge could find no dry way at all, and he never left it); arrived near enough, or after a fair while.
 func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
 	var way: PackedVector3Array = market.dry_route(c.position, to)
-	if way.is_empty():
-		return false
+	if way.is_empty() or Vector2(way[way.size() - 1].x - to.x, way[way.size() - 1].z - to.z).length() > 1.5:
+		way = PackedVector3Array()
+		if market.layout != null and not market.layout.walk_points.is_empty():
+			for p: Vector2 in market.layout.path(Vector2(c.position.x, c.position.z), Vector2(to.x, to.z)):
+				way.append(Vector3(p.x, 0, p.y))
+		way.append(to)
 	c.walk(way, true)
+	var end: Vector3 = way[way.size() - 1]
 	var waited: float = 0.0
-	while waited < 40.0 and is_instance_valid(c) and Vector2(c.position.x - to.x, c.position.z - to.z).length() > 1.0:
+	var most: float = 12.0 + Vector2(c.position.x - to.x, c.position.z - to.z).length() * 1.2
+	while waited < most and is_instance_valid(c) and Vector2(c.position.x - end.x, c.position.z - end.z).length() > 1.2:
 		await get_tree().create_timer(0.25).timeout
 		waited += 0.25
 	if is_instance_valid(c):
 		c.walk(PackedVector3Array())
-	return waited < 40.0
+	return waited < most
 
 
 ## His card: free, hire him; hired, his basket to collect, what his level does, training and night fishing.
@@ -13327,6 +13362,7 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 		var hire := func() -> void:
 			var r: BackendResult = await ask(&"hire_tetsu", {"part": part})
 			if r.accepted:
+				_tetsu_ended_told.erase(part)
 				_sound(&"chime")
 				hud.bubble.close()
 				hud.toast(tr("Old Tetsu fishes here for %d days.") % TownServices.tetsu_days_left(game, game.tetsu[part]))
@@ -13339,8 +13375,9 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 					for f: Variant in (rc.data.items as Dictionary):
 						_fly_from(market, c.position + Vector3(0, 1.4, 0), String(f), "storehouse", mini(4, int(rc.data.items[f])))
 				, true, "×%d" % n, &"primary")
-		if not hired:
-			b.text(tr("A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."))
+		if not hired:  # (D717: hired again only once his 30 days are over)
+			b.text(tr("My 30 days are up. Hire me again?") if not t.is_empty() else
+				tr("A fisherman. Hire him for 30 days and he fishes this part of the water by day, until his bag holds 12; you collect his catch."))
 			b.action("person", tr("Hire for 30 days"), hire, game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
 			return
 		var level: int = int(t.get("level", 1))
@@ -13350,7 +13387,6 @@ func open_tetsu(market: MarketBase, part: String) -> void:
 		b.text(does + "  " + (tr("Fishes by day and night.") if bool(t.get("night", false)) else tr("Fishes by day only.")))
 		b.text((tr("Fishing: %d of %d in his bag.") if TownServices.tetsu_fishing(t) else tr("His bag is full: %d of %d.")) % [n, TownServices.TETSU_BASKET]
 			+ "  " + tr("Hired: %d days left.") % TownServices.tetsu_days_left(game, t))
-		b.action("person", tr("Hire 30 more days"), hire, game.coins >= TownServices.TETSU_HIRE, Money.t("%d銭") % TownServices.TETSU_HIRE, &"buy")
 		if level < 3:
 			var cost: int = TownServices.TETSU_LEVEL_COST[level + 1]
 			b.action("star", tr("Train to level %d") % (level + 1), func() -> void:

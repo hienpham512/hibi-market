@@ -8076,3 +8076,18 @@ half way closer in by the body.
 The notice the owner saw came from a customer dropping something when enough lost things lay about already (refused
 "limit"), asked through the player's own request path, so its refusal was shown. The world's own requests (a customer's
 drop, Old Tetsu's catches) are asked quietly now.
+
+## D717 — Old Tetsu's round goes to every place; hired again only when his days are up (15 Dec 2026)
+The owner: "some level-3 Tetsu don't deliver (old code?); a full bag walks to all the stalls, stores and restaurants,
+not just one; don't show 'hire 30 more days': only when his contract has run out, when he says 'hire me again', with a
+notification". His round visits every place that takes any of his fish, the nearest next, while his bag has some. His
+walk always goes: the dry way, else the town's paths (from his seat at the water's edge the dry way was often empty and
+he never left). A place takes his fish when it sells that kind or cooks with it; with none in the market (the owner's
+save has no fishmonger, sushi or fish dish yet) the player collects, as told. His card shows Hire only when his 30 days
+are over; then he says "My 30 days are up. Hire me again?" and a notice says so once.
+
+## D718 — Settings → Back keeps the menu whole; the in-game menu is a pop-up of the stack (15 Dec 2026)
+
+## D719 — Notices about a thing open the storehouse on it (15 Dec 2026)
+A rare seed left by a customer opens the storehouse's Seeds with it blinking; a found thing opens All with it blinking;
+a hearts-full gift opens Decorations with it blinking (CatalogWindow.highlight, scrolled into view).
