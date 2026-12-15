@@ -4171,7 +4171,15 @@ func _filter_chips(w: CatalogWindow, groups: Array) -> String:
 	var pick: String = String(w.get_meta(meta, ""))
 	if not groups.has(pick):
 		pick = ""
-	if groups.size() > 1:
+	if groups.size() > 10:  # (D773: many kinds: one picker field, not rows of chips filling the window)
+		var options: Array = [[tr("All"), ""]]
+		for g: String in groups:
+			options.append([g, ""])
+		var field: Button = CardPicker.button(options, ([""] + groups).find(pick), func(i: int) -> void:
+			w.set_meta(meta, "" if i <= 0 else String(groups[i - 1]))
+			w.show_tab(w.tab), tr("Kind of shop"), 300.0)
+		w.header(field)
+	elif groups.size() > 1:
 		var chips := HFlowContainer.new()
 		chips.add_theme_constant_override(&"h_separation", 6)
 		chips.add_theme_constant_override(&"v_separation", 6)
@@ -4279,7 +4287,7 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 		var on: int = goods.filter(func(i: ItemData) -> bool: return PriorityRules.sale_pct(game, String(i.id)) > 0).size()
 		_section_title(w, "%s  ·  %s" % [String(kind), tr("on sale %d/%d") % [on, PriorityRules.SALE_PER_SHOP]])
 		for item: ItemData in goods:
-			var line: String = tr("cooked as it is bought") if dishes.has(String(item.id)) and game.count(item.id) <= 0 \
+			var line: String = tr("made as it is bought") if dishes.has(String(item.id)) and game.count(item.id) <= 0 \
 				else tr("stored %d  ·  on shelves %d") % [game.count(item.id), int(shelves.get(String(item.id), 0))]
 			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), _sale_button(item))
 

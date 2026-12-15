@@ -3849,6 +3849,9 @@ msgstr "Kimonoständer"
 msgid "Kind heart"
 msgstr "Gutes Herz"
 
+msgid "Kind of shop"
+msgstr "Ladenart"
+
 msgid "Kind-hearted"
 msgstr "Gutherzig"
 
@@ -8412,9 +8415,6 @@ msgstr "klicken zum Öffnen"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "sammle es im %s (füttere die Tiere: %s)"
 
-msgid "cooked as it is bought"
-msgstr "wird beim Kauf zubereitet"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "Laternen"
 
 msgid "leaves in %s"
 msgstr "legt ab in %s"
+
+msgid "made as it is bought"
+msgstr "wird beim Kauf gemacht"
 
 msgid "make it"
 msgstr "stelle es her"

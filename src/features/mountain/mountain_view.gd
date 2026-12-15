@@ -108,10 +108,12 @@ func _make(key: String, e: Dictionary) -> Node3D:
 			var l := Label3D.new()
 			l.text = tr("Mountain permit")
 			l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			l.font_size = 48
-			l.pixel_size = 0.01
-			l.outline_size = 10
-			l.position = Vector3(0, 2.4, 0)
+			l.font_size = 56
+			l.pixel_size = 0.014  # (D773: readable from the camera, not shouting)
+			l.outline_size = 18
+			l.outline_modulate = Color(0.1, 0.07, 0.05)
+			l.modulate = Color("ffd27a")
+			l.position = Vector3(0, 2.8, 0)
 			s.add_child(l)
 			s.set_meta(&"tooltip", tr("Open this area"))
 			return s

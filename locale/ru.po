@@ -3849,6 +3849,9 @@ msgstr "Вешалка для кимоно"
 msgid "Kind heart"
 msgstr "Доброе сердце"
 
+msgid "Kind of shop"
+msgstr "Вид лавки"
+
 msgid "Kind-hearted"
 msgstr "Добросердечный"
 
@@ -8412,9 +8415,6 @@ msgstr "щёлкните, чтобы открыть"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "соберите в: %s (корм животным: %s)"
 
-msgid "cooked as it is bought"
-msgstr "готовится при покупке"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "фонари"
 
 msgid "leaves in %s"
 msgstr "отплывает через %s"
+
+msgid "made as it is bought"
+msgstr "делается при покупке"
 
 msgid "make it"
 msgstr "сделайте"

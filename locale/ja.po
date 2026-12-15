@@ -3849,6 +3849,9 @@ msgstr "衣桁"
 msgid "Kind heart"
 msgstr "やさしい心"
 
+msgid "Kind of shop"
+msgstr "お店の種類"
+
 msgid "Kind-hearted"
 msgstr "心やさしい"
 
@@ -8412,9 +8415,6 @@ msgstr "クリックで開く"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "%sで集める（動物に%sを与える）"
 
-msgid "cooked as it is bought"
-msgstr "注文されてから作ります"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "提灯"
 
 msgid "leaves in %s"
 msgstr "あと%sで出航"
+
+msgid "made as it is bought"
+msgstr "買われるたびに作ります"
 
 msgid "make it"
 msgstr "作る"

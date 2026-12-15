@@ -8409,3 +8409,10 @@ respawning, a chest hidden in each, many objects covering the ground (trees, roc
 materials; the goal the whole mountain; the next area needs a permit deed from the town hall". Asked: hold to clear
 (~5 swings a second, one tool use an object); 3×3 areas, deed + Town level; cleared areas get the old gathering spots
 back; Gathering helpers help slowly. See docs/progress/mountain-clearing.md.
+
+## D773 — Checked in pictures; a picker for many kinds; readable mountain signs (15 Dec 2026)
+Seen on a copy of the owner's save: the search keeps the keyboard and filters ("tofu": 1 row of 148, kept through the
+window's refresh); a restaurant's numbered dishes with prices and Sale; the Setup rows with Sale; the Import shop's
+asker card (Give / Not today); the mountain's chest, rare animal and closed-area signs once an area is cleared. Fixed
+from them: a tab with more than 10 kinds shows one picker field ("All ▾") instead of rows of chips; a craft is "made as
+it is bought"; the permit signs' words larger, gold with an outline.

@@ -3849,6 +3849,9 @@ msgstr "和服衣架"
 msgid "Kind heart"
 msgstr "善良的心"
 
+msgid "Kind of shop"
+msgstr "店铺类型"
+
 msgid "Kind-hearted"
 msgstr "心地善良"
 
@@ -8412,9 +8415,6 @@ msgstr "点击打开"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "在%s收取（喂动物：%s）"
 
-msgid "cooked as it is bought"
-msgstr "顾客买时现做"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "灯笼"
 
 msgid "leaves in %s"
 msgstr "%s后起航"
+
+msgid "made as it is bought"
+msgstr "顾客买时现做"
 
 msgid "make it"
 msgstr "制作它"

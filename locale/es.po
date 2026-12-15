@@ -3849,6 +3849,9 @@ msgstr "Perchero de kimono"
 msgid "Kind heart"
 msgstr "Buen corazón"
 
+msgid "Kind of shop"
+msgstr "Tipo de tienda"
+
 msgid "Kind-hearted"
 msgstr "Bondadoso"
 
@@ -8412,9 +8415,6 @@ msgstr "haz clic para abrir"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "recógelo en el %s (alimenta a los animales: %s)"
 
-msgid "cooked as it is bought"
-msgstr "se prepara al comprarlo"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "faroles"
 
 msgid "leaves in %s"
 msgstr "zarpa en %s"
+
+msgid "made as it is bought"
+msgstr "se hace al comprarlo"
 
 msgid "make it"
 msgstr "hazlo"

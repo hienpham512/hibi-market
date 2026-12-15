@@ -3849,6 +3849,9 @@ msgstr "Porte-kimono"
 msgid "Kind heart"
 msgstr "Cœur tendre"
 
+msgid "Kind of shop"
+msgstr "Type de boutique"
+
 msgid "Kind-hearted"
 msgstr "Bon cœur"
 
@@ -8412,9 +8415,6 @@ msgstr "cliquez pour l'ouvrir"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "récoltez-le au %s (nourrissez les animaux : %s)"
 
-msgid "cooked as it is bought"
-msgstr "préparé à l'achat"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "lanternes"
 
 msgid "leaves in %s"
 msgstr "part dans %s"
+
+msgid "made as it is bought"
+msgstr "fait à l'achat"
 
 msgid "make it"
 msgstr "fabriquez-le"

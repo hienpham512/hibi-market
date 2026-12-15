@@ -3849,6 +3849,9 @@ msgstr "Giá treo kimono"
 msgid "Kind heart"
 msgstr "Tấm lòng tốt"
 
+msgid "Kind of shop"
+msgstr "Loại cửa hàng"
+
 msgid "Kind-hearted"
 msgstr "Tốt bụng"
 
@@ -8412,9 +8415,6 @@ msgstr "nhấn để mở"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "thu ở %s (cho thú ăn: %s)"
 
-msgid "cooked as it is bought"
-msgstr "làm khi khách mua"
-
 msgid "decorate"
 msgstr "decorate"
 
@@ -8534,6 +8534,9 @@ msgstr "đèn lồng"
 
 msgid "leaves in %s"
 msgstr "rời cảng sau %s"
+
+msgid "made as it is bought"
+msgstr "làm khi khách mua"
 
 msgid "make it"
 msgstr "làm nó"
