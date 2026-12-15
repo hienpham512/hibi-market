@@ -13959,6 +13959,7 @@ func _fill_tetsu_order(w: CatalogWindow, market: MarketBase, part: String) -> vo
 	var most: int = TownServices.tetsu_kinds(int(t.get("level", 1)))
 	w.note(tr("Choose up to %d kinds (his level). Only what is in your Fish Book: catch new ones yourself first.") % most
 		+ "  " + tr("Chosen: %d/%d") % [_tetsu_pick.size(), most])
+	w.note(tr("About half of what he catches is what you chose; the rest is his usual catch."))  # (D755)
 	for item: ItemData in _sorted_items(ItemData.Kind.FISH):
 		if String(item.water) != String(info.get("water", "")):
 			continue

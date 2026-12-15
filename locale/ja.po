@@ -657,6 +657,9 @@ msgstr "作業場は順番どおりに作ります：出かける前にいくつ
 msgid "Abalone"
 msgstr "アワビ"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "釣れる魚の約半分が選んだ魚、残りはいつもの釣果です。"
+
 msgid "Aburaage"
 msgstr "油揚げ"
 

@@ -657,6 +657,9 @@ msgstr "Xưởng tự làm theo hàng đợi: xếp vài món trước khi đi."
 msgid "Abalone"
 msgstr "Bào ngư"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "Khoảng một nửa số cá ông câu là loại bạn chọn; phần còn lại là mẻ cá thường ngày."
+
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
 

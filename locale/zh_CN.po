@@ -657,6 +657,9 @@ msgstr "作坊会自己按顺序做：出门前多排几个。"
 msgid "Abalone"
 msgstr "鲍鱼"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "他钓到的鱼约一半是你选的，其余是他平常的渔获。"
+
 msgid "Aburaage"
 msgstr "油豆腐皮"
 

@@ -657,6 +657,9 @@ msgstr "Eine Werkstatt arbeitet ihre Reihe selbst ab: reih mehrere ein, bevor du
 msgid "Abalone"
 msgstr "Abalone"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "Etwa die Hälfte seines Fangs ist, was du gewählt hast; der Rest ist sein üblicher Fang."
+
 msgid "Aburaage"
 msgstr "Aburaage"
 

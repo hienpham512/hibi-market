@@ -657,6 +657,9 @@ msgstr "Un laboratorio procede da solo nella coda: mettine diverse prima di anda
 msgid "Abalone"
 msgstr "Abalone"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "Circa metà di ciò che pesca è quello che hai scelto; il resto è la sua pesca solita."
+
 msgid "Aburaage"
 msgstr "Aburaage"
 

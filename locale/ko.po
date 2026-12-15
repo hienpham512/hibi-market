@@ -657,6 +657,9 @@ msgstr "작업장은 순서대로 알아서 만들어요: 떠나기 전에 여�
 msgid "Abalone"
 msgstr "전복"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "잡는 물고기의 절반쯤은 고른 것이고, 나머지는 평소 잡던 것입니다."
+
 msgid "Aburaage"
 msgstr "유부"
 

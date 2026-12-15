@@ -139,8 +139,11 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"basket_full")
 	var roll: int = hash(part + str(game.now()))
 	# (D690: what the player ordered (from their Fish Book), one of them each time; no order: his own mostly-common catch)
+	# (D755, the owner: "with only 1 or 2 chosen he still catches 12 of them": the chosen kinds are about half his
+	# catch, mixed in with his usual one)
 	var order: Array = t.get("order", [])
-	var caught: ItemData = game.items.get(StringName(String(order[posmod(roll, order.size())]))) as ItemData if not order.is_empty() \
+	var ordered: bool = not order.is_empty() and posmod(roll >> 8, 100) < ORDER_SHARE
+	var caught: ItemData = game.items.get(StringName(String(order[posmod(roll, order.size())]))) as ItemData if ordered \
 		else CatchRoll.roll(game, String(info.water), CatchRoll.HELPER, roll)  # (D662: mostly the common fish)
 	if caught == null:
 		return BackendResult.refuse("", &"bad_request")
@@ -232,6 +235,10 @@ func _tetsu_night(r: BackendRequest) -> BackendResult:
 
 ## D690 (the owner: "the player can only order what is in their collection book, and the fisherman's level decides how
 ## many kinds can be ordered at once: so the player has to fish to fill the book"): tetsu_order {part, fish: [ids]}.
+## D755: how often (in 100) a catch is one of the chosen kinds; the rest is his usual catch.
+const ORDER_SHARE: int = 50
+
+
 static func tetsu_kinds(level: int) -> int:
 	return clampi(level, 1, 3)
 

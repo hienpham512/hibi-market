@@ -657,6 +657,9 @@ msgstr "Un taller sigue su cola solo: pon varias antes de irte."
 msgid "Abalone"
 msgstr "Oreja de mar"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "Más o menos la mitad de lo que pesca es lo que elegiste; el resto, su pesca habitual."
+
 msgid "Aburaage"
 msgstr "Aburaage"
 

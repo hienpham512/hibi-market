@@ -657,6 +657,9 @@ msgstr "Un atelier enchaîne sa file tout seul : lancez-en plusieurs avant de pa
 msgid "Abalone"
 msgstr "Ormeau"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "Environ la moitié de sa pêche est ce que vous avez choisi ; le reste, sa pêche habituelle."
+
 msgid "Aburaage"
 msgstr "Aburaage"
 

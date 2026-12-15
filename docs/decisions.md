@@ -8279,3 +8279,7 @@ its card blinking and scrolled to. (Seen: the Bathhouse in Services, blinking.)
 
 ## D754 — The shelf's "Add from the storehouse" buttons say what each good is (15 Dec 2026)
 The owner: "this should have a name". Each button reads "Name ×N" beside its picture, not only "×N".
+
+## D755 — Tetsu's order is mixed into his usual catch (15 Dec 2026)
+The owner: "with only 1 or 2 fish chosen, he still catches 12 of them" (asked: the chosen kinds mixed in). About half
+his catches (ORDER_SHARE 50 in 100) are one of the chosen kinds; the rest is his usual catch. His order tab says so.

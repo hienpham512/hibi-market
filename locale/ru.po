@@ -657,6 +657,9 @@ msgstr "Мастерская сама идёт по очереди: постав
 msgid "Abalone"
 msgstr "Морское ушко"
 
+msgid "About half of what he catches is what you chose; the rest is his usual catch."
+msgstr "Примерно половина улова — то, что вы выбрали; остальное — его обычный улов."
+
 msgid "Aburaage"
 msgstr "Абураагэ"
 
