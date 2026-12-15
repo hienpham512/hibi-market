@@ -1193,6 +1193,14 @@ func _at_counter(c: MarketCharacter) -> bool:
 ## D487: a bench's (or chair's, or rest pavilion's) seats: where its model's seat meshes are (their tops), or for a
 ## plain bench piece its middle at sitting height.
 func _bench_seats(b: PlacePiece) -> Array:
+	if b.has_meta(&"seats_local"):  # (D733: where its model stands now: moved in build mode, its seats move with it)
+		var node := b.get_meta(&"seats_model") as Node3D if is_instance_valid(b.get_meta(&"seats_model")) else null
+		if node != null and node.is_inside_tree():
+			var out: Array = []
+			var to_place: Transform3D = market.global_transform.affine_inverse() * node.global_transform
+			for sp: Variant in (b.get_meta(&"seats_local") as Array):
+				out.append(to_place * (sp as Vector3))
+			return out
 	if b.has_meta(&"seats"):
 		return b.get_meta(&"seats")
 	var at: Vector3 = b.position + b.transform().basis * Vector3(0, 0, 0.05)

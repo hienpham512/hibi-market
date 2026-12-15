@@ -8167,3 +8167,8 @@ now (all they want, less what is stored and what is ready to collect), and an in
 thing a turn, so a rushed hen's egg is counted before anything else is rushed.
 
 ## D732 — Old Tetsu a minute a catch (level 1; 50 s at level 2, 40 s at level 3).
+
+## D733 — People sit on the seat, not on the air beside it (15 Dec 2026)
+The owner's screenshot: a customer sitting on the air beside a bench. A bench's, chair's or stool's seats were saved as
+points in the world when it was placed; moved in build mode, the piece left them behind. They are kept in the piece's
+own space and read from where its model stands now (probe: a bench moved 3 m, its seat moved 3 m).

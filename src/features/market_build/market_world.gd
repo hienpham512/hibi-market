@@ -221,6 +221,10 @@ func _spawn(p: Dictionary) -> void:
 			for sp: Vector3 in seat_points:
 				seat_at.append(model.transform * sp)
 			piece.set_meta(&"seats", seat_at)
+			# (D733, the owner: "they sit on air": the seats were where the piece first stood; moved, it left them behind:
+			# kept in the piece's own space too, read from where its model stands now)
+			piece.set_meta(&"seats_local", seat_points.duplicate())
+			piece.set_meta(&"seats_model", model)
 			piece.kind = PlacePiece.Kind.BENCH
 		market.layout.pieces.append(piece)
 		market.piece_nodes.append(model)
