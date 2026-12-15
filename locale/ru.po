@@ -267,6 +267,9 @@ msgstr "%s съехал: дома больше нет."
 msgid "%s now lives on your farm."
 msgstr "%s теперь живёт на вашей ферме."
 
+msgid "%s or %s"
+msgstr "%s или %s"
+
 msgid "%s reward!"
 msgstr "Награда: %s!"
 
@@ -534,8 +537,8 @@ msgstr "Новый сезон: %d заказов заменены на выпо�
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Чем уютнее город (атмосфера), тем быстрее они приходят."
 
-msgid "A night seller helps."
-msgstr "Поможет ночной продавец."
+msgid "A night seller helps (Staff: Hire for the night)."
+msgstr "Поможет ночной продавец (Работники: нанять на ночь)."
 
 msgid "A packet of %d seeds · %d心付"
 msgstr "Пакетик из %d семян · %d心付"
@@ -1274,6 +1277,9 @@ msgstr "Купить у Тамы"
 
 msgid "Buy it in the market shop"
 msgstr "Купить в рыночной лавке"
+
+msgid "Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."
+msgstr "Купите его в лавке рынка (кнопка откроет его карточку), затем поставьте через «Строить» (B) на своей земле."
 
 msgid "Buy it outright"
 msgstr "Выкупить"
@@ -3333,9 +3339,6 @@ msgstr "Нанять 2 дневных помощника"
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Нанять рыбака (помощник на «Рыбалке»)"
 
-msgid "Hire a seller (Staff) and set them to that place."
-msgstr "Наймите продавца (Персонал) и назначьте его туда."
-
 msgid "Hire a seller for %s"
 msgstr "Наймите продавца в: %s"
 
@@ -3747,14 +3750,11 @@ msgstr "Храните найденные купчие: они нужны для
 msgid "Keep the market open and stocked."
 msgstr "Держите рынок открытым и полным товаров."
 
-msgid "Keep those places stocked (Setup), and their sellers working."
-msgstr "Держите эти места с товаром (Выкладка), а продавцов — за работой."
-
 msgid "Keep your changes?"
 msgstr "Сохранить изменения?"
 
-msgid "Keep your stalls open after dusk: spirits come to buy."
-msgstr "Держите лавки открытыми после заката: приходят духи."
+msgid "Keep your shops stocked after 7 pm: night spirits come to buy."
+msgstr "Держите лавки полными после 19:00: ночные духи приходят за покупками."
 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Держите прилавки полными после 19:00: ночью покупают духи."
@@ -5046,17 +5046,20 @@ msgstr "Только в дождь"
 msgid "Open"
 msgstr "Открыть"
 
+msgid "Open %s"
+msgstr "Открыть: %s"
+
 msgid "Open %s first (Waters)"
 msgstr "Сначала откройте: %s (Воды)"
-
-msgid "Open Build (B) in the market and place it on your land."
-msgstr "Откройте Стройку (B) на рынке и поставьте на своей земле."
 
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "Откройте «Украшения» и выберите фонарь: тётин, торо, фонарный столб."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Откройте «Украшения» и выберите (купленное ждёт во «Своём»)."
+
+msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
+msgstr "Откройте каждую из этих лавок: «Выкладка», чтобы заполнить полку, «Работники», чтобы дать продавца."
 
 msgid "Open land office"
 msgstr "Открыть земельную контору"
@@ -5066,6 +5069,9 @@ msgstr "Места под открытым небом в снегу: покуп�
 
 msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
 msgstr "В дождь открытые места не используются: покупатели с зонтом всё равно едят снаружи."
+
+msgid "Open that shop's Staff tab and hire a seller for it."
+msgstr "Откройте вкладку «Работники» этой лавки и наймите продавца."
 
 msgid "Open the Customer Book"
 msgstr "Открыть книгу покупателей"
@@ -6048,8 +6054,8 @@ msgstr "Продайте %d: %s"
 msgid "Sell %d goods at the market"
 msgstr "Продать товаров на рынке: %d"
 
-msgid "Sell %d goods at your %s places"
-msgstr "Продайте %d товаров в местах «%s»"
+msgid "Sell %d goods at your %s"
+msgstr "Продайте %d товаров в лавке: %s"
 
 msgid "Sell %d goods to the spirits at night"
 msgstr "Продайте ночью %d товаров духам"

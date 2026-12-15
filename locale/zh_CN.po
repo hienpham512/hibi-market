@@ -267,6 +267,9 @@ msgstr "%s搬走了：他们的家没了。"
 msgid "%s now lives on your farm."
 msgstr "%s现在住在你的农场了。"
 
+msgid "%s or %s"
+msgstr "%s或%s"
+
 msgid "%s reward!"
 msgstr "%s奖励！"
 
@@ -534,8 +537,8 @@ msgstr "新季节：%d 个订单已换成现在能做的。"
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "小镇氛围越好，他们来得越快。"
 
-msgid "A night seller helps."
-msgstr "夜班店员会有帮助。"
+msgid "A night seller helps (Staff: Hire for the night)."
+msgstr "夜间店员会有帮助（员工：夜间雇用）。"
 
 msgid "A packet of %d seeds · %d心付"
 msgstr "一包%d粒种子 · %d心付"
@@ -1274,6 +1277,9 @@ msgstr "在珠的商店购买"
 
 msgid "Buy it in the market shop"
 msgstr "在市场商店购买"
+
+msgid "Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."
+msgstr "在市场商店购买（按钮会打开它的卡片），再用建造（B）放在你的土地上。"
 
 msgid "Buy it outright"
 msgstr "直接买下"
@@ -3333,9 +3339,6 @@ msgstr "雇2个白天的农场帮手"
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "雇一个渔夫（做“钓鱼”的帮手）"
 
-msgid "Hire a seller (Staff) and set them to that place."
-msgstr "雇一名店员（员工），派到那家店。"
-
 msgid "Hire a seller for %s"
 msgstr "为%s雇一名店员"
 
@@ -3747,14 +3750,11 @@ msgstr "留好找到的地契：买地要用。"
 msgid "Keep the market open and stocked."
 msgstr "保持市场营业并备足货。"
 
-msgid "Keep those places stocked (Setup), and their sellers working."
-msgstr "让那些店有货（设置），店员在岗。"
-
 msgid "Keep your changes?"
 msgstr "保留这些更改？"
 
-msgid "Keep your stalls open after dusk: spirits come to buy."
-msgstr "天黑后保持营业：妖怪会来买。"
+msgid "Keep your shops stocked after 7 pm: night spirits come to buy."
+msgstr "晚上7点后也要让店里有货：夜里的妖怪会来买东西。"
 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "晚上7点后也要让摊位有货：夜里妖怪来买东西。"
@@ -5046,17 +5046,20 @@ msgstr "只在下雨时"
 msgid "Open"
 msgstr "打开"
 
+msgid "Open %s"
+msgstr "打开%s"
+
 msgid "Open %s first (Waters)"
 msgstr "请先开放%s（水域）"
-
-msgid "Open Build (B) in the market and place it on your land."
-msgstr "在市场打开建造（B），放在你的土地上。"
 
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "打开“装饰”，选一盏灯：提灯、石灯笼、灯柱。"
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "打开“装饰”挑一个（已有的在“已拥有”里）。"
+
+msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
+msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店员。"
 
 msgid "Open land office"
 msgstr "打开土地所"
@@ -5066,6 +5069,9 @@ msgstr "露天座位被雪覆盖：顾客想在有顶或暖和的地方吃。"
 
 msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
 msgstr "下雨时露天座位不能用：带伞的顾客仍会在外面吃。"
+
+msgid "Open that shop's Staff tab and hire a seller for it."
+msgstr "打开那家店的“员工”页，为它雇一名店员。"
 
 msgid "Open the Customer Book"
 msgstr "打开顾客图鉴"
@@ -6048,8 +6054,8 @@ msgstr "卖出%d个%s"
 msgid "Sell %d goods at the market"
 msgstr "在市场卖出 %d 件货物"
 
-msgid "Sell %d goods at your %s places"
-msgstr "卖出%d件商品（在你的%s店）"
+msgid "Sell %d goods at your %s"
+msgstr "卖出%d件商品（在你的%s）"
 
 msgid "Sell %d goods to the spirits at night"
 msgstr "夜里向妖怪卖出%d件商品"

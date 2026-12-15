@@ -267,6 +267,9 @@ msgstr "%s se n'è andato: la casa non c'è più."
 msgid "%s now lives on your farm."
 msgstr "%s ora vive nella tua fattoria."
 
+msgid "%s or %s"
+msgstr "%s o %s"
+
 msgid "%s reward!"
 msgstr "Premio del %s!"
 
@@ -534,8 +537,8 @@ msgstr "Nuova stagione: %d ordini sostituiti con altri che puoi fare ora."
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Una città più bella (atmosfera) li attira prima."
 
-msgid "A night seller helps."
-msgstr "Un venditore notturno aiuta."
+msgid "A night seller helps (Staff: Hire for the night)."
+msgstr "Un venditore notturno aiuta (Personale: assumi per la notte)."
 
 msgid "A packet of %d seeds · %d心付"
 msgstr "Una bustina di %d semi · %d心付"
@@ -1274,6 +1277,9 @@ msgstr "Compralo da Tama"
 
 msgid "Buy it in the market shop"
 msgstr "Compralo al negozio del mercato"
+
+msgid "Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."
+msgstr "Compralo al negozio del mercato (il pulsante apre la sua scheda), poi posalo con Costruisci (B) sul tuo terreno."
 
 msgid "Buy it outright"
 msgstr "Acquistarla del tutto"
@@ -3333,9 +3339,6 @@ msgstr "Assumere 2 aiutanti di giorno"
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Assumere un pescatore (un aiutante su Pesca)"
 
-msgid "Hire a seller (Staff) and set them to that place."
-msgstr "Assumi un venditore (Personale) e mettilo in quel posto."
-
 msgid "Hire a seller for %s"
 msgstr "Assumi un venditore per %s"
 
@@ -3747,14 +3750,11 @@ msgstr "Tieni gli atti di proprietà che trovi: comprare terreno li richiede."
 msgid "Keep the market open and stocked."
 msgstr "Tieni il mercato aperto e rifornito."
 
-msgid "Keep those places stocked (Setup), and their sellers working."
-msgstr "Tieni riforniti quei posti (Allestimento) e i venditori al lavoro."
-
 msgid "Keep your changes?"
 msgstr "Tenere le modifiche?"
 
-msgid "Keep your stalls open after dusk: spirits come to buy."
-msgstr "Tieni aperte le bancarelle dopo il tramonto: arrivano gli spiriti."
+msgid "Keep your shops stocked after 7 pm: night spirits come to buy."
+msgstr "Tieni i negozi riforniti dopo le 19: gli spiriti della notte vengono a comprare."
 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Tieni rifornite le bancarelle dopo le 19: di notte comprano gli spiriti."
@@ -5046,17 +5046,20 @@ msgstr "Solo quando piove"
 msgid "Open"
 msgstr "Apri"
 
+msgid "Open %s"
+msgstr "Apri %s"
+
 msgid "Open %s first (Waters)"
 msgstr "Apri prima %s (Acque)"
-
-msgid "Open Build (B) in the market and place it on your land."
-msgstr "Apri Costruisci (B) al mercato e mettilo sul tuo terreno."
 
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "Apri Decorazioni e scegli una lanterna: chōchin, tōrō, lanterna su palo."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Apri Decorazioni e scegline una (ciò che possiedi è in Posseduti)."
+
+msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
+msgstr "Apri ognuno di quei negozi: Allestisci per riempire lo scaffale, Personale per dargli un venditore."
 
 msgid "Open land office"
 msgstr "Apri l'ufficio dei terreni"
@@ -5066,6 +5069,9 @@ msgstr "I posti all'aperto sono sotto la neve: i clienti vogliono mangiare al co
 
 msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
 msgstr "Con la pioggia i posti all'aperto non si usano: chi ha l'ombrello mangia fuori lo stesso."
+
+msgid "Open that shop's Staff tab and hire a seller for it."
+msgstr "Apri la scheda Personale di quel negozio e assumi un venditore."
 
 msgid "Open the Customer Book"
 msgstr "Apri il libro dei clienti"
@@ -6048,8 +6054,8 @@ msgstr "Vendi %d %s"
 msgid "Sell %d goods at the market"
 msgstr "Vendere %d prodotti al mercato"
 
-msgid "Sell %d goods at your %s places"
-msgstr "Vendi %d merci nei tuoi posti %s"
+msgid "Sell %d goods at your %s"
+msgstr "Vendi %d merci nel tuo %s"
 
 msgid "Sell %d goods to the spirits at night"
 msgstr "Vendi %d merci agli spiriti di notte"

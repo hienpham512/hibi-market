@@ -4153,6 +4153,33 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		w.note(tr("No workshop on the farm yet: build one at Tama's store."))
 
 
+## D761: the player's market shops that sell a kind of good (its store family).
+func _family_shops(family: String) -> Array[BuildingSlot]:
+	var out: Array[BuildingSlot] = []
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.layout == null:
+		return out
+	for slot: BuildingSlot in market.layout.buildings:
+		if slot.in_menu and game.family_of(String(slot.id)) == family:
+			out.append(slot)
+	return out
+
+
+## D761: the name of the kind of shop that sells a family ("Yakitori stall"; two kinds: "Sweets store or Dango café").
+func _family_kind_name(family: String) -> String:
+	var names: Array[String] = []
+	var buildable: Dictionary = {}
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.town != &"" and not d.fixed:
+			buildable[String(d.town)] = true
+	for t: TownBuildingData in game.town_types.values():
+		if t.kind == TownBuildingData.Kind.SHOP and String(t.sells) == family and buildable.has(String(t.id)) and names.size() < 2:
+			names.append(tr(t.display_name))
+	if names.is_empty():
+		return tr(GamePlay.plain_words(family))
+	return tr("%s or %s") % [names[0], names[1]] if names.size() > 1 else names[0]
+
+
 ## D760: what a sheet opens from: the open window (it outlives its rows), else the HUD.
 func _picker_host() -> Node:
 	return _window if _window != null and is_instance_valid(_window) and _window.is_inside_tree() else hud
@@ -10546,7 +10573,7 @@ func _claim_day_task(i: int) -> void:
 ## tab each: what it asks, how far it is, what it gives, how to do it, and where.
 const DAY_STEPS: Dictionary = {
 	"sell_item": ["Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it).", "Each one a customer buys counts."],  # i18n
-	"sell_family": ["Keep those places stocked (Setup), and their sellers working.", "Every good sold there counts."],  # i18n
+	"sell_family": ["Open each of those shops: Setup to fill its shelf, Staff to give it a seller.", "Every good sold there counts."],  # i18n
 	"sell_any": ["Keep every stall and store stocked; more places, more sales.", "Every good sold counts, by day and by night."],  # i18n
 	"earn": ["Sell your dearer goods and dishes: what customers pay counts.", "Tips and today's special prices help."],  # i18n
 	"make_item": ["Click the workshop that makes it, choose its recipe, collect it when done.", "No workshop yet? Tama's store, Factories."],  # i18n
@@ -10557,14 +10584,14 @@ const DAY_STEPS: Dictionary = {
 	"export": ["When the trade ship is in port, load its crates (Orders, Ships).", "Each crate counts."],  # i18n
 	"import": ["When the trade ship is in port, buy its goods.", "Each good bought counts."],  # i18n
 	"orders": ["Take customers' orders in the market and deliver them.", "Each order delivered counts."],  # i18n
-	"sell_night": ["Keep your stalls open after dusk: spirits come to buy.", "A night seller helps."],  # i18n
+	"sell_night": ["Keep your shops stocked after 7 pm: night spirits come to buy.", "A night seller helps (Staff: Hire for the night)."],  # i18n
 	"requests": ["Neighbours with a wish show it over their heads: bring what they ask.", "Each one counts."],  # i18n
 	"feed": ["Feed your animals at their pens (feed from the feed mill).", "Each feeding counts."],  # i18n
 	"care": ["Water, prune or brush your trees and flowers after picking.", "Each care counts."],  # i18n
 	"build_farm": ["Buy it at Tama's store (Factories or Animal pens) and place it on your farm."],  # i18n
-	"build_town": ["Open Build (B) in the market and place it on your land."],  # i18n
+	"build_town": ["Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."],  # i18n
 	"upgrade_town": ["Click the place and open its Upgrade tab."],  # i18n
-	"hire_seller": ["Hire a seller (Staff) and set them to that place."],  # i18n
+	"hire_seller": ["Open that shop's Staff tab and hire a seller for it."],  # i18n
 	"plots": ["Buy plots at Tama's store (Land), or click a locked plot."],  # i18n
 	"new_fish": ["Fish other waters and parts: each has its own catches.", "The Fish Book shows what you haven't caught."],  # i18n
 	"new_animal": ["Set traps in the forest's lake or cave, or chase animals in the woods."],  # i18n
@@ -10791,7 +10818,20 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 			goes.append([tr("Go to the farm"), "farm", func() -> void:
 				close_window()
 				places.switch_to(&"farm")])
-		"sell_family", "sell_any", "sell_night", "earn":
+		"sell_family":  # (D761: each of the player's shops of that kind, its window)
+			if market != null and market.layout != null:
+				for fslot: BuildingSlot in _family_shops(item).slice(0, 4):
+					var at_f: BuildingSlot = fslot
+					goes.append([tr("Open %s") % String(_place_names().get(String(at_f.id), tr(at_f.display_name))), "shop", func() -> void:
+						close_window()
+						places.switch_to(&"market")
+						market.camera.target_position = at_f.position
+						open_store(market, at_f, 0)])
+			if goes.is_empty():
+				goes.append([tr("Go to the market"), "shop", func() -> void:
+					close_window()
+					places.switch_to(&"market")])
+		"sell_any", "sell_night", "earn":
 			goes.append([tr("Go to the market"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")])
@@ -10945,8 +10985,8 @@ func day_task_text(t: Dictionary) -> String:
 	match String(t.kind):
 		"sell_item":
 			return tr("Sell %d %s") % [n, _thing_name(item)]
-		"sell_family":
-			return tr("Sell %d goods at your %s places") % [n, tr(item.capitalize()).to_lower()]
+		"sell_family":  # (D761, the owner: "what are grill places?": the shops' own names)
+			return tr("Sell %d goods at your %s") % [n, _family_kind_name(item)]
 		"sell_any":
 			return tr("Sell %d goods today") % n
 		"earn":

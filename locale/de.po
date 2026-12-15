@@ -267,6 +267,9 @@ msgstr "%s ist ausgezogen: das Haus ist weg."
 msgid "%s now lives on your farm."
 msgstr "%s lebt jetzt auf deinem Hof."
 
+msgid "%s or %s"
+msgstr "%s oder %s"
+
 msgid "%s reward!"
 msgstr "Belohnung: %s!"
 
@@ -534,8 +537,8 @@ msgstr "Neue Jahreszeit: %d Aufträge gegen machbare getauscht."
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Eine schönere Stadt (Atmosphäre) lockt sie schneller an."
 
-msgid "A night seller helps."
-msgstr "Ein Nachtverkäufer hilft."
+msgid "A night seller helps (Staff: Hire for the night)."
+msgstr "Ein Nachtverkäufer hilft (Personal: für die Nacht einstellen)."
 
 msgid "A packet of %d seeds · %d心付"
 msgstr "Eine Tüte mit %d Samen · %d心付"
@@ -1274,6 +1277,9 @@ msgstr "Bei Tama kaufen"
 
 msgid "Buy it in the market shop"
 msgstr "Im Marktladen kaufen"
+
+msgid "Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."
+msgstr "Kauf es im Marktladen (der Knopf öffnet seine Karte) und stell es mit Bauen (B) auf dein Land."
 
 msgid "Buy it outright"
 msgstr "Ganz kaufen"
@@ -3333,9 +3339,6 @@ msgstr "2 Hofhelfer für den Tag einstellen"
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Einen Fischer einstellen (ein Helfer beim Angeln)"
 
-msgid "Hire a seller (Staff) and set them to that place."
-msgstr "Stelle einen Verkäufer ein (Personal) und setze ihn dort ein."
-
 msgid "Hire a seller for %s"
 msgstr "Stelle einen Verkäufer für %s ein"
 
@@ -3747,14 +3750,11 @@ msgstr "Behalte gefundene Grundbriefe: Land kaufen braucht sie."
 msgid "Keep the market open and stocked."
 msgstr "Halte den Markt offen und gefüllt."
 
-msgid "Keep those places stocked (Setup), and their sellers working."
-msgstr "Halte diese Orte voll (Einrichtung) und ihre Verkäufer bei der Arbeit."
-
 msgid "Keep your changes?"
 msgstr "Deine Änderungen behalten?"
 
-msgid "Keep your stalls open after dusk: spirits come to buy."
-msgstr "Lass deine Stände nach der Dämmerung offen: Geister kommen kaufen."
+msgid "Keep your shops stocked after 7 pm: night spirits come to buy."
+msgstr "Halte deine Läden nach 19 Uhr gefüllt: Nachtgeister kommen zum Kaufen."
 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Halte deine Stände nach 19 Uhr gefüllt: nachts kaufen Geister ein."
@@ -5046,17 +5046,20 @@ msgstr "Nur wenn es regnet"
 msgid "Open"
 msgstr "Öffnen"
 
+msgid "Open %s"
+msgstr "%s öffnen"
+
 msgid "Open %s first (Waters)"
 msgstr "Erst %s öffnen (Gewässer)"
-
-msgid "Open Build (B) in the market and place it on your land."
-msgstr "Öffne Bauen (B) auf dem Markt und stelle es auf dein Land."
 
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "Öffne Dekorationen und wähle eine Laterne: Chōchin, Tōrō, Laternenpfahl."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Öffne Dekorationen und wähle eine (was du besitzt, wartet unter Besitz)."
+
+msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
+msgstr "Öffne jeden dieser Läden: Einrichten, um das Regal zu füllen, Personal, um einen Verkäufer einzusetzen."
 
 msgid "Open land office"
 msgstr "Grundbuchamt öffnen"
@@ -5066,6 +5069,9 @@ msgstr "Die Plätze draußen liegen unter Schnee: Kunden wollen überdacht oder 
 
 msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
 msgstr "Bei Regen gehen die Plätze draußen nicht: Kunden mit Schirm essen trotzdem draußen."
+
+msgid "Open that shop's Staff tab and hire a seller for it."
+msgstr "Öffne den Personal-Reiter dieses Ladens und stell einen Verkäufer ein."
 
 msgid "Open the Customer Book"
 msgstr "Das Kundenbuch öffnen"
@@ -6048,8 +6054,8 @@ msgstr "Verkaufe %d %s"
 msgid "Sell %d goods at the market"
 msgstr "%d Waren auf dem Markt verkaufen"
 
-msgid "Sell %d goods at your %s places"
-msgstr "Verkaufe %d Waren an deinen %s-Orten"
+msgid "Sell %d goods at your %s"
+msgstr "Verkaufe %d Waren in deinem %s"
 
 msgid "Sell %d goods to the spirits at night"
 msgstr "Verkaufe nachts %d Waren an die Geister"

@@ -8326,3 +8326,10 @@ before (seen in the picker).
 The owner's log on clicking Sale: "Lambda capture at index 0 was freed … Cannot call method 'get_tree' on a null value"
 (sale_picker.gd:24). The window patches its rows in place, freeing the button the click came from; the sale sheet and the
 priority-order sheet now open from the open window (else the HUD). My pictures opened the sheets directly and missed it.
+
+## D761 — Challenges name the real shops; clearer steps (15 Dec 2026)
+The owner: "what are grill places? The instructions aren't clear; check all the others". "Sell 19 goods at your grill
+places" now names the kind of shop ("at your Yakitori stall"; two kinds: "Sweets store or Dango café"), and its guide
+has an "Open <shop>" button for each of the player's shops of that kind (its Setup tab). Rewritten steps: sell by
+kind (Setup fills the shelf, Staff gives it a seller), Build in the market (buy it in the market shop, then Build),
+Hire a seller (that shop's Staff tab), Sell at night (after 7 pm; Staff: Hire for the night).

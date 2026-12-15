@@ -267,6 +267,9 @@ msgstr "%s đã chuyển đi: nhà của họ không còn."
 msgid "%s now lives on your farm."
 msgstr "%s giờ sống ở nông trại của bạn."
 
+msgid "%s or %s"
+msgstr "%s hoặc %s"
+
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
 
@@ -534,8 +537,8 @@ msgstr "Mùa mới: đã đổi %d đơn sang món làm được bây giờ."
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Thị trấn đẹp hơn (bầu không khí) sẽ thu hút họ sớm hơn."
 
-msgid "A night seller helps."
-msgstr "Người bán ca đêm sẽ giúp ích."
+msgid "A night seller helps (Staff: Hire for the night)."
+msgstr "Có người bán ban đêm sẽ đỡ hơn (Nhân viên: Thuê ca đêm)."
 
 msgid "A packet of %d seeds · %d心付"
 msgstr "Một gói %d hạt · %d心付"
@@ -1274,6 +1277,9 @@ msgstr "Mua ở cửa hàng Tama"
 
 msgid "Buy it in the market shop"
 msgstr "Mua ở cửa hàng chợ"
+
+msgid "Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."
+msgstr "Mua ở cửa hàng chợ (nút sẽ mở thẻ của nó), rồi đặt bằng Xây (B) trên đất của bạn."
 
 msgid "Buy it outright"
 msgstr "Mua hẳn"
@@ -3333,9 +3339,6 @@ msgstr "Thuê 2 người giúp ca ngày"
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Thuê một ngư dân (người giúp làm Câu cá)"
 
-msgid "Hire a seller (Staff) and set them to that place."
-msgstr "Thuê người bán (Nhân viên) và giao họ cho nơi đó."
-
 msgid "Hire a seller for %s"
 msgstr "Thuê người bán cho %s"
 
@@ -3747,14 +3750,11 @@ msgstr "Giữ lại giấy tờ đất tìm được: mua đất cần chúng."
 msgid "Keep the market open and stocked."
 msgstr "Giữ chợ mở cửa và đầy hàng."
 
-msgid "Keep those places stocked (Setup), and their sellers working."
-msgstr "Giữ các nơi đó có hàng (Bày hàng) và người bán làm việc."
-
 msgid "Keep your changes?"
 msgstr "Giữ các thay đổi?"
 
-msgid "Keep your stalls open after dusk: spirits come to buy."
-msgstr "Mở quầy sau hoàng hôn: yêu quái sẽ đến mua."
+msgid "Keep your shops stocked after 7 pm: night spirits come to buy."
+msgstr "Giữ cửa hàng đầy hàng sau 7 giờ tối: các yêu quái ban đêm sẽ đến mua."
 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Giữ sạp có hàng sau 7 giờ tối: ban đêm yêu quái đi mua sắm."
@@ -5046,17 +5046,20 @@ msgstr "Chỉ khi trời mưa"
 msgid "Open"
 msgstr "Mở"
 
+msgid "Open %s"
+msgstr "Mở %s"
+
 msgid "Open %s first (Waters)"
 msgstr "Hãy mở %s trước (Vùng nước)"
-
-msgid "Open Build (B) in the market and place it on your land."
-msgstr "Mở Xây dựng (B) ở chợ và đặt trên đất của bạn."
 
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "Mở Trang trí và chọn một đèn: chōchin, tōrō, cột đèn."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Mở Trang trí và chọn một món (đồ đã có nằm trong Đã có)."
+
+msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
+msgstr "Mở từng cửa hàng đó: Bày hàng để lấp đầy kệ, Nhân viên để có người bán."
 
 msgid "Open land office"
 msgstr "Mở văn phòng đất đai"
@@ -5066,6 +5069,9 @@ msgstr "Chỗ ngồi ngoài trời phủ tuyết: khách muốn ăn ở chỗ c�
 
 msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
 msgstr "Trời mưa không dùng được chỗ ngồi ngoài trời: khách có ô vẫn ăn ngoài."
+
+msgid "Open that shop's Staff tab and hire a seller for it."
+msgstr "Mở thẻ Nhân viên của cửa hàng đó và thuê một người bán."
 
 msgid "Open the Customer Book"
 msgstr "Mở sổ khách hàng"
@@ -6048,8 +6054,8 @@ msgstr "Bán %d %s"
 msgid "Sell %d goods at the market"
 msgstr "Bán %d món ở chợ"
 
-msgid "Sell %d goods at your %s places"
-msgstr "Bán %d món ở các điểm %s"
+msgid "Sell %d goods at your %s"
+msgstr "Bán %d món hàng ở %s của bạn"
 
 msgid "Sell %d goods to the spirits at night"
 msgstr "Bán %d món cho yêu quái ban đêm"

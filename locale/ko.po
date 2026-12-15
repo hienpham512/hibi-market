@@ -267,6 +267,9 @@ msgstr "%s 이사를 갔어요: 집이 없어졌어요."
 msgid "%s now lives on your farm."
 msgstr "%s이(가) 이제 농장에서 살아요."
 
+msgid "%s or %s"
+msgstr "%s 또는 %s"
+
 msgid "%s reward!"
 msgstr "%s 보상!"
 
@@ -534,8 +537,8 @@ msgstr "새 계절: 주문 %d건을 지금 만들 수 있는 것으로 바꿨어
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "마을 분위기가 좋을수록 더 빨리 와요."
 
-msgid "A night seller helps."
-msgstr "야간 판매원이 있으면 좋아요."
+msgid "A night seller helps (Staff: Hire for the night)."
+msgstr "밤 판매원이 있으면 좋습니다 (직원: 밤에 고용)."
 
 msgid "A packet of %d seeds · %d心付"
 msgstr "씨앗 %d개 한 봉지 · %d心付"
@@ -1274,6 +1277,9 @@ msgstr "타마 상점에서 사기"
 
 msgid "Buy it in the market shop"
 msgstr "시장 상점에서 사기"
+
+msgid "Buy it in the market shop (the button opens its card), then place it with Build (B) on your land."
+msgstr "시장 가게에서 사고(버튼이 그 카드를 엽니다), 짓기(B)로 내 땅에 놓으세요."
 
 msgid "Buy it outright"
 msgstr "완전히 사기"
@@ -3333,9 +3339,6 @@ msgstr "낮 농장 도우미 2명 고용하기"
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "어부 고용하기(‘낚시’ 도우미)"
 
-msgid "Hire a seller (Staff) and set them to that place."
-msgstr "판매원을 고용하고(직원) 그 가게에 배치하세요."
-
 msgid "Hire a seller for %s"
 msgstr "%s에 판매원 고용"
 
@@ -3747,14 +3750,11 @@ msgstr "찾은 토지 증서는 모아 두세요: 땅을 살 때 필요해요."
 msgid "Keep the market open and stocked."
 msgstr "시장을 열고 물건을 채워 두세요."
 
-msgid "Keep those places stocked (Setup), and their sellers working."
-msgstr "그 가게들에 물건을 채우고(진열) 판매원을 일하게 하세요."
-
 msgid "Keep your changes?"
 msgstr "변경 사항을 저장할까요?"
 
-msgid "Keep your stalls open after dusk: spirits come to buy."
-msgstr "해가 져도 가게를 열어 두세요: 요괴가 사러 와요."
+msgid "Keep your shops stocked after 7 pm: night spirits come to buy."
+msgstr "저녁 7시 이후에도 가게를 채워 두세요: 밤의 요괴들이 사러 옵니다."
 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "오후 7시 이후에도 가판대를 채워 두세요: 밤엔 요괴가 장을 봐요."
@@ -5046,17 +5046,20 @@ msgstr "비 올 때만"
 msgid "Open"
 msgstr "열기"
 
+msgid "Open %s"
+msgstr "%s 열기"
+
 msgid "Open %s first (Waters)"
 msgstr "먼저 %s을(를) 여세요 (물가)"
-
-msgid "Open Build (B) in the market and place it on your land."
-msgstr "시장에서 건설(B)을 열고 내 땅에 놓으세요."
 
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "장식을 열고 등을 고르세요: 초롱, 석등, 등기둥."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "장식을 열고 하나 고르세요(가진 것은 보유에 있어요)."
+
+msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
+msgstr "각 가게를 열어 준비에서 진열대를 채우고, 직원에서 판매원을 두세요."
 
 msgid "Open land office"
 msgstr "토지 사무소 열기"
@@ -5066,6 +5069,9 @@ msgstr "바깥 자리는 눈에 덮였어요: 손님들은 지붕 있거나 따�
 
 msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
 msgstr "비 오면 바깥 자리는 못 써요: 우산 든 손님은 그래도 밖에서 먹어요."
+
+msgid "Open that shop's Staff tab and hire a seller for it."
+msgstr "그 가게의 직원 탭을 열고 판매원을 고용하세요."
 
 msgid "Open the Customer Book"
 msgstr "손님 도감 열기"
@@ -6048,8 +6054,8 @@ msgstr "%d개의 %s 팔기"
 msgid "Sell %d goods at the market"
 msgstr "시장에서 물건 %d개 팔기"
 
-msgid "Sell %d goods at your %s places"
-msgstr "상품 %d개를 %s 가게에서 팔기"
+msgid "Sell %d goods at your %s"
+msgstr "상품 %d개를 %s에서 팔기"
 
 msgid "Sell %d goods to the spirits at night"
 msgstr "밤에 요괴에게 상품 %d개 팔기"
