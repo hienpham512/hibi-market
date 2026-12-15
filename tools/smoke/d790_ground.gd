@@ -30,9 +30,17 @@ func _process(_delta: float) -> bool:
 		var node = f.building_nodes.get(&"fish_pond")
 		var foot = load("res://src/features/places/overlap.gd").footprint(node) if node != null and ResourceLoader.exists("res://src/features/places/overlap.gd") else null
 		print("POND at ", node.global_position if node != null else null, " hidden grass ", (node.get_meta(&"grass_hidden", []) as Array).size() if node != null else 0, " foot ", foot)
-		f.camera.target_position = node.global_position
-		f.camera.target_zoom = 0.12
-		f.camera.snap()
+		if node == null:  # (no fish pond on this save: a dug pond plot, else the farmhouse)
+			for e in pl.game.extra_plots:
+				if String(e.get("kind", "")) == "pond":
+					node = Node3D.new()
+					f.add_child(node)
+					node.global_position = Vector3(float(e.x), 0, float(e.z))
+					break
+		if node != null:
+			f.camera.target_position = node.global_position
+			f.camera.target_zoom = 0.12
+			f.camera.snap()
 	if frame == 260:
 		root.get_texture().get_image().save_png("res://docs/screenshots/d790_pond.png")
 		pl.switch_to(&"market")
@@ -48,6 +56,11 @@ func _process(_delta: float) -> bool:
 		for p in pl.game.market_pieces:
 			if String(p.id).contains("inari"):
 				print("SHRINE piece ", p)
+				var n = m.world.nodes.get(String(p.uid)) if m.world != null else null
+				if n != null:  # (the shrine as built: its own node)
+					m.camera.target_position = (n as Node3D).global_position
+					m.camera.target_zoom = 0.12
+					m.camera.snap()
 	if frame == 480:
 		root.get_texture().get_image().save_png("res://docs/screenshots/d790_shrine.png")
 		return true
