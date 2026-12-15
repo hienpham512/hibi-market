@@ -5056,6 +5056,9 @@ func _sell_while_away() -> void:
 	if stores.is_empty():
 		return
 	var store: String = stores[randi() % stores.size()]
+	var sale_stores: Array = stores.filter(func(st: String) -> bool: return PriorityRules.draw(game, st) > 1.0)  # (D798)
+	if not sale_stores.is_empty() and randf() < 0.65:
+		store = sale_stores[randi() % sale_stores.size()]
 	var picks: Array = PriorityRules.sale_first(game, _menu_of(store).filter(func(k: Variant) -> bool:
 		return PriorityRules.sale_pct(game, String(k)) > 0 or randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1]))
 	if picks.is_empty():

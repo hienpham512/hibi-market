@@ -386,6 +386,25 @@ func _choose_store() -> BuildingSlot:
 	if market.game != null and rng.randf() < 0.85:  # (most come to buy the player's goods: D102)
 		var stocked: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool:
 			return b.in_menu and sellable(String(b.id)) and line_length(String(b.id)) < max_queue(String(b.id)))
+		# (D798, the owner: "when goods are on sale, customers go to that shop to buy them first: push the sale"): when
+		# shops have goods on sale, most customers go to one of them first: 45% at 10% off, up to 85% at 90% off, the
+		# one with the most off likelier; the rest choose as before
+		var on_sale: Array[BuildingSlot] = stocked.filter(func(b: BuildingSlot) -> bool: return PriorityRules.draw(market.game, String(b.id)) > 1.0)
+		if not on_sale.is_empty():
+			var most: float = 0.0
+			for b: BuildingSlot in on_sale:
+				most = maxf(most, PriorityRules.draw(market.game, String(b.id)))
+			var off: float = (most - 1.0) / PriorityRules.SALE_DRAW  # (the biggest discount, 0..0.9)
+			if rng.randf() < 0.4 + off * 0.5:
+				var total_s: float = 0.0
+				for b: BuildingSlot in on_sale:
+					total_s += PriorityRules.draw(market.game, String(b.id))
+				var roll_s: float = rng.randf() * total_s
+				for b: BuildingSlot in on_sale:
+					roll_s -= PriorityRules.draw(market.game, String(b.id))
+					if roll_s <= 0.0:
+						return b
+				return on_sale.back()
 		if not stocked.is_empty():  # (D221: the places holding what the weather calls for draw three times the people)
 			var wanted: Array[String] = Demand.wanted(market.game.now())
 			var weights: Array[float] = []

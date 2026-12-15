@@ -8575,3 +8575,9 @@ animals, orchard, orders, fishing, gathering.
 The owner: "on the mountain I don't know which area is open and which is not: add fences or something". A bamboo fence
 (a piece every 2.1 m, on the slope) runs along every edge between an open area and a closed one; it goes when the area
 beyond opens. The closed side keeps its "Mountain permit" sign.
+
+## D798 — Customers go to the shops with a sale first (15 Dec 2026)
+The owner: "when goods are on sale, customers go to that shop to buy them first: push the sale". When shops have goods
+on sale, a customer's first shop is one of them 45% of the time at 10% off, up to 85% at 90% off (the one with the most
+off likelier); the others choose as before (where a sale still draws ×1 to ×2.8). Sales while away: 65% from a shop with
+a sale.
