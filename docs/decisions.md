@@ -8184,3 +8184,7 @@ have eating seats". A shop is for eating or drinking by its kind (sweets, tea, s
 takoyaki, tempura, grills, kakigōri) or when it cooks; restaurants seat their diners as before. Any other shop's bought
 seats and own stools are waiting places for its line only; the tray tables and eating seats appear only at food and
 drink shops.
+
+## D736 — Seated customers face out (15 Dec 2026)
+The owner: "they sit facing outside". At a shop's eating seats, its own stools and its waiting seats, customers sit
+facing away from the shop, toward the street (as restaurant diners already did); the tray table stands before them.

@@ -15011,14 +15011,14 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 		if holder != null:
 			holder.queue_free()
 		return
-	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 3:
+	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 4:
 		return  # (D730: look 2: eating seats with their tray tables, the waiting bench apart)
 	if holder != null:
 		holder.free()
 	holder = Node3D.new()
 	holder.name = "Seats_" + String(slot.id)
 	holder.set_meta(&"count", n * 100 + waits)
-	holder.set_meta(&"look", 3)
+	holder.set_meta(&"look", 4)
 	market.add_child(holder)
 	var scene := load("res://assets/models/world/bench_wood_a.glb") as PackedScene
 	for i: int in n:
@@ -15041,7 +15041,7 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 			lacquer.roughness = 0.35
 			table.material_override = lacquer
 			holder.add_child(table)
-			table.position = seat.position - slot.front() * 0.55 + Vector3(0, 0.42, 0)
+			table.position = seat.position + slot.front() * 0.55 + Vector3(0, 0.42, 0)  # (D736: before the sitter, who faces out)
 			var leg := MeshInstance3D.new()
 			var lm := BoxMesh.new()
 			lm.size = Vector3(0.06, 0.4, 0.06)

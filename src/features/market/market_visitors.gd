@@ -914,7 +914,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 				var d: float = Vector2(top.x - c.position.x, top.z - c.position.z).length() - (100.0 if own else 0.0)
 				if d < best_d:
 					best_d = d
-					best = {"kind": "stall", "key": key, "at": spot, "face": spot - other.front() * 2.0, "sit_y": top.y - Seats.POSE_HEIGHT}
+					best = {"kind": "stall", "key": key, "at": spot, "face": spot + other.front() * 2.0, "sit_y": top.y - Seats.POSE_HEIGHT}  # (D736: facing out)
 		for i: int in (eat_seats(other) if open_ok else 0):  # (D735: a food or drink shop's eating seats only)
 			var key: String = "seat:%s:%d" % [store, i]
 			var seat: Vector3 = stall_seat_spot(other, i)
@@ -923,7 +923,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 			var d: float = Vector2(seat.x - c.position.x, seat.z - c.position.z).length() - (100.0 if own else 0.0)
 			if d < best_d:
 				best_d = d
-				best = {"kind": "stall", "key": key, "at": seat, "face": seat - other.front() * 2.0, "sit_y": market.walk_height(seat.x, seat.z)}
+				best = {"kind": "stall", "key": key, "at": seat, "face": seat + other.front() * 2.0, "sit_y": market.walk_height(seat.x, seat.z)}  # (D736: facing out)
 	for b: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):
 		if Vector2(b.position.x - slot.position.x, b.position.z - slot.position.z).length() > MEAL_SEAT_REACH * 4.0:
 			continue
@@ -1443,7 +1443,7 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 		else:
 			if Vector2(c.position.x - at.x, c.position.z - at.z).length() <= NEAR and c.action != &"sit":
 				c.walk(PackedVector3Array())
-				c.face_point = at - slot.front() * 2.0
+				c.face_point = at + slot.front() * 2.0  # (D736, the owner: "they sit facing outside")
 				c.play_action(&"sit")
 			v.patience = float(v.patience) - delta
 			var sold_out: bool = market.game != null and not sellable(String(slot.id))
