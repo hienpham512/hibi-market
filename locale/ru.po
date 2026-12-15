@@ -4056,8 +4056,8 @@ msgstr "Всё"
 msgid "Load everything"
 msgstr "Загрузить всё"
 
-msgid "Load the materials: each one is made when a customer buys it."
-msgstr "Загрузите материалы: каждая вещь делается, когда её покупают."
+msgid "Load what it takes: each one is made when a customer buys it."
+msgstr "Положите нужное: каждый предмет делается, когда его покупают."
 
 msgid "Loaded"
 msgstr "Погружено"

@@ -6,7 +6,7 @@
 script = ExtResource("1_s")
 id = &"janome"
 workshop = &""
-inputs = {"bamboo": 3, "dyed_cloth": 2, "beeswax": 1}
+inputs = {"dyed_cloth": 2, "beeswax": 1}
 output = &"janome"
 seconds = 60
 unlock_level = 6

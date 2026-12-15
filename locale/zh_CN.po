@@ -4056,8 +4056,8 @@ msgstr "全部"
 msgid "Load everything"
 msgstr "全部放入"
 
-msgid "Load the materials: each one is made when a customer buys it."
-msgstr "放入材料：客人买的时候逐个制作。"
+msgid "Load what it takes: each one is made when a customer buys it."
+msgstr "放上所需的东西：顾客每买一个就做一个。"
 
 msgid "Loaded"
 msgstr "已装船"

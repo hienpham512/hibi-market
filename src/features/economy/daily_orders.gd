@@ -148,12 +148,12 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		if it == null or picked >= 3:
 			continue
 		var n: int = clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4)
-		if not _in_season(id, n):
-			continue  # (D744: out of season and not enough stored)
+		if not _in_season(id, n) or String(it.store) == "imported":
+			continue  # (D744: out of season and not enough stored; D752, the owner: "not imported goods: rare and hard")
 		add.call("sell_item", "sold_item_" + id, id, n, 2)
 		picked += 1
 	for k: Variant in life:
-		if String(k).begins_with("sold_in_") and int(life[k]) > 20:
+		if String(k).begins_with("sold_in_") and int(life[k]) > 20 and String(k) != "sold_in_imported":  # (D752)
 			# (D681: sized to how many places of that kind the town has: a street of vegetable stalls sells far more)
 			var fam: String = String(k).trim_prefix("sold_in_")
 			var places: int = 0
@@ -321,6 +321,26 @@ func _daily_fix(_r: BackendRequest) -> BackendResult:
 			buildable[String(d.town)] = true
 	var tasks: Array = game.day_orders.get("tasks", [])
 	var fixed: int = 0
+	for t: Variant in tasks:  # (D752: a Sell challenge for an imported good: another good the player has sold, in season)
+		var st: Dictionary = t
+		var sit: ItemData = game.items.get(StringName(String(st.get("item", "")))) as ItemData
+		if String(st.get("kind", "")) != "sell_item" or sit == null or String(sit.store) != "imported":
+			continue
+		var other: String = ""
+		for k: Variant in game.lifetime:
+			var cand: String = String(k).trim_prefix("sold_item_")
+			var cit: ItemData = game.items.get(StringName(cand)) as ItemData
+			if String(k).begins_with("sold_item_") and cit != null and String(cit.store) != "imported" and _in_season(cand) \
+					and not tasks.any(func(o: Variant) -> bool: return String((o as Dictionary).get("item", "")) == cand):
+				other = cand
+				break
+		if other.is_empty():
+			st["target"] = 0
+		else:
+			st["item"] = other
+			st["key"] = "sold_item_" + other
+			st["from"] = int(game.lifetime.get("sold_item_" + other, 0))
+		fixed += 1
 	for t: Variant in tasks:
 		var task: Dictionary = t
 		if String(task.get("kind", "")) != "build_town" or buildable.has(String(task.get("item", ""))):

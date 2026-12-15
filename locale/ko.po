@@ -4056,8 +4056,8 @@ msgstr "전부"
 msgid "Load everything"
 msgstr "모두 채우기"
 
-msgid "Load the materials: each one is made when a customer buys it."
-msgstr "재료를 넣어요: 손님이 살 때 하나씩 만들어요."
+msgid "Load what it takes: each one is made when a customer buys it."
+msgstr "필요한 것을 올려 두세요: 손님이 살 때마다 하나씩 만듭니다."
 
 msgid "Loaded"
 msgstr "실음"

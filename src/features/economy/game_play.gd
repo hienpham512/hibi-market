@@ -6788,8 +6788,8 @@ func _store_sell(w: CatalogWindow) -> void:
 	var any: bool = false
 	for item: ItemData in _sorted_items(-1):
 		var n: int = game.count(item.id)
-		if n <= 0:
-			continue
+		if n <= 0 or MarketRules.is_building_material(game, String(item.id)):
+			continue  # (D750, the owner: materials are kept for upgrades and crafting: never sold)
 		any = true
 		var it: ItemData = item
 		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), n], Money.t(tr("Sell 1 · %d銭")) % item.price, true,
@@ -8221,9 +8221,37 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var r2: BackendResult = await _staff_ask(&"feed_animal", {"pen": id, "index": -1}, who)
 				if r2.accepted:
 					return
-			if game.farm_built.has("feed_mill"):  # (the feed: made and collected; D412: its crops grown when short)
-				if not await _keep_workshop(who, "feed_mill", farm):
-					await _grow_for(who, farm, _ingredient_needs(["feed_mill"] as Array[String]))
+			# (the feed: made and collected; D412: its crops grown when short. D751, the owner: "why doesn't the animal
+			# keeper plant, make the feed, collect what the animals need?": the feed mill is one of the farm's own
+			# buildings, never in the built list, so it was never worked; and each pen's own feed, wherever it is made)
+			var feed_shops: Array[String] = []
+			var feeds: Array = []
+			for id: String in pens:
+				if not game.farm_built.has(id):
+					continue
+				var feed: String = String(MarketRules.ANIMALS[id].feed)
+				if not feeds.has(feed):
+					feeds.append(feed)
+				for rc: RecipeData in game.recipes.values():
+					if String(rc.output) == feed:
+						var ws: String = String(rc.workshop)
+						var have_ws: bool = _farm_has(ws) or (not MarketRules.FARM_BUILD.has(ws) and _farm_fixed(ws))
+						if have_ws and not feed_shops.has(ws):
+							feed_shops.append(ws)
+						break
+			for ws: String in feed_shops:
+				if await _keep_workshop(who, ws, farm, feeds):
+					return
+			# (D751: a crop the animals eat (rice for the hens, soybeans for the pond's fish) planted when it runs low)
+			var crop_feed: Dictionary = {}
+			for f: Variant in feeds:
+				var fit: ItemData = game.items.get(StringName(String(f))) as ItemData
+				if fit != null and fit.kind == ItemData.Kind.CROP and game.count(fit.id) < 30:
+					crop_feed[String(f)] = 30 - game.count(fit.id)
+			if not crop_feed.is_empty():
+				await _grow_for(who, farm, crop_feed)
+			elif not feed_shops.is_empty():
+				await _grow_for(who, farm, _ingredient_needs(feed_shops))
 		"orders", "errands":  # (D419: the order keeper: deliver what is ready, else make, grow or collect what is missing)
 			await _order_work(who, farm)
 		"factories":  # (D407: a factory keeper: every built farm factory in turn, from where it left off)
@@ -8587,7 +8615,7 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 const ORDER_SLOTS: int = 2
 
 
-func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
+func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -> bool:
 	var slot: BuildingSlot = farm.layout.building(StringName(ws))
 	if slot == null:
 		return false
@@ -8616,6 +8644,8 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 	for recipe: RecipeData in _recipes_for(ws):
 		if recipe.unlock_level > game.level or game.count(recipe.output) >= 20 or in_line.has(String(recipe.id)):
 			continue
+		if not only.is_empty() and not only.has(String(recipe.output)):
+			continue  # (D751: the animal keeper makes only the animals' feed)
 		var have: bool = true
 		for item: Variant in recipe.inputs:
 			have = have and game.count(StringName(item)) >= int(recipe.inputs[item])
@@ -10271,8 +10301,8 @@ func _show_day_orders() -> void:
 			await Backend.submit(BackendRequest.new(&"daily_new", {}))
 			_day_asking = false
 		d = game.day_orders
-	if int(d.get("fixed_day", -1)) != int(d.get("day", -2)):  # (D749: an old day's impossible Build challenge, once a day)
-		d["fixed_day"] = int(d.get("day", -2))
+	if int(d.get("fixed_day2", -1)) != int(d.get("day", -2)):  # (D749, D752: an old day's impossible challenge, once a day)
+		d["fixed_day2"] = int(d.get("day", -2))
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])
@@ -12730,7 +12760,7 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 	var store := String(slot.id)
 	var town: TownBuildingData = game.lot_type(slot.id)
 	var shelf: Dictionary = game.stock.get(store, {})
-	w.note(tr("Load the materials: each one is made when a customer buys it."))  # (D529: umbrellas and masks too, not only dishes)
+	w.note(tr("Load what it takes: each one is made when a customer buys it."))  # (D529: umbrellas and masks too, not only dishes)
 	var dishes := HFlowContainer.new()
 	dishes.add_theme_constant_override(&"h_separation", 14)
 	for r: RecipeData in StallKitchen.recipes_for(game, town.id):

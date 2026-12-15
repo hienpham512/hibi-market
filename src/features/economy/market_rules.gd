@@ -232,6 +232,12 @@ func register(backend: LocalBackend) -> void:
 			game.staff.erase(who)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
+	for store: Variant in game.stock.keys():  # (D750: materials on a shelf go back to the storehouse)
+		var shelf: Dictionary = game.stock[store]
+		for k: Variant in shelf.keys():
+			if is_building_material(game, String(k)):
+				game.add_item(StringName(String(k)), int(shelf[k]))
+				shelf.erase(k)
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
 	backend.register(&"set_taking", Callable(self, "_set_taking"))  # (D421)
 	backend.register(&"rename_staff", Callable(self, "_rename_staff"))  # (D423)
@@ -818,10 +824,22 @@ func _stock_ingredient(r: BackendRequest, store: String, item: ItemData, n: int,
 	return out
 
 
+## D750 (the owner: "materials used for upgrades and the craft table can't be listed or sold"): wood, bamboo,
+## stone, clay, iron ore, moss, planks, nails and rope are kept for building: never on a shelf, never sold.
+const BUILDING_MATERIALS: Array[String] = ["wood", "bamboo", "stone", "clay", "iron_ore", "koke", "plank", "nail", "rope"]
+
+
+static func is_building_material(state: GameState, id: String) -> bool:
+	var it: ItemData = state.items.get(StringName(id)) as ItemData
+	return it != null and it.kind == ItemData.Kind.MATERIAL and BUILDING_MATERIALS.has(id)
+
+
 func _stock(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
+	if item != null and is_building_material(game, String(item.id)):
+		return _no(&"wrong_store")  # (D750)
 	var store_level: int = int(r.payload.get("level", 1))
 	var kitchen_type: TownBuildingData = game.lot_type(StringName(store))
 	if item != null and n > 0 and kitchen_type != null and StallKitchen.is_kitchen(game, kitchen_type.id):
@@ -3534,6 +3552,8 @@ func _sell_goods(r: BackendRequest) -> BackendResult:
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
 	if item == null or n <= 0:
+		return _no(&"bad_request")
+	if is_building_material(game, String(item.id)):  # (D750: materials are for building and crafting, never sold)
 		return _no(&"bad_request")
 	if game.count(item.id) < n:
 		return _no(&"missing_ingredients")

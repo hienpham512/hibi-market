@@ -8255,3 +8255,19 @@ out (it was asked too early, before the layout). (Seen: the Noodle house far dow
 The owner: "even with the shop built, I can't finish this task" (a goods stall: nothing builds it). Once a day, a Build
 challenge for a kind no shop piece builds is swapped for one that can be built and isn't yet (its reward kept; if
 every kind is built, it counts as done).
+
+## D750 — Building materials are kept for building (15 Dec 2026)
+The owner: "materials used for upgrades and the craft table can't be listed or sold" (asked: keep them for building;
+craft shops' recipes changed to use no materials). Wood, bamboo, stone, clay, iron ore, moss, planks, nails and rope:
+never on a shelf (refused; any already on one go back to the storehouse when a save loads), not in the storehouse's
+Sell tab, refused by the sale rule. The 16 craft-shop recipes that took them use dye, cloth, dyed cloth, candles,
+beeswax, charcoal and wool instead (tools/data/economy_data.py too). Caught bugs still sell.
+
+## D751 — The animal keeper makes the feed and grows what the animals eat (15 Dec 2026)
+The owner: "why doesn't the animal keeper plant, make the feed, collect what the animals need?". The keeper looked only
+for a feed mill in the built list, where the farm's own buildings never are. Now: every pen's feed, wherever it is made,
+made (only the feed) and collected; a crop the animals eat (rice, soybeans) planted when under 30.
+
+## D752 — No Sell challenges for imported goods (15 Dec 2026)
+The owner: "don't ask to sell imported goods: rare and hard". Sell challenges skip imported goods (and the import shop);
+today's is swapped for another good sold before.

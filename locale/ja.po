@@ -4056,8 +4056,8 @@ msgstr "全部"
 msgid "Load everything"
 msgstr "すべて並べる"
 
-msgid "Load the materials: each one is made when a customer buys it."
-msgstr "材料を入れましょう：お客さんが買うときに一つずつ作ります。"
+msgid "Load what it takes: each one is made when a customer buys it."
+msgstr "必要なものを並べる：お客さんが買うたびに一つ作ります。"
 
 msgid "Loaded"
 msgstr "積み込み済み"

@@ -18,11 +18,11 @@ func _process(_delta: float) -> bool:
 		pl.title.continue_pressed.emit()
 	if frame == 60:
 		for t in pl.game.day_orders.get("tasks", []):
-			if String(t.kind) == "build_town":
+			if String(t.kind) in ["build_town", "sell_item"]:
 				print("BEFORE ", t.item)
 	if frame == 300:
 		for t in pl.game.day_orders.get("tasks", []):
-			if String(t.kind) == "build_town":
+			if String(t.kind) in ["build_town", "sell_item"]:
 				print("AFTER ", t.item, " -> ", pl.play.day_task_text(t))
 		return true
 	return false

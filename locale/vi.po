@@ -4056,8 +4056,8 @@ msgstr "Tất cả"
 msgid "Load everything"
 msgstr "Chất tất cả"
 
-msgid "Load the materials: each one is made when a customer buys it."
-msgstr "Bày nguyên liệu: mỗi món được làm khi khách mua."
+msgid "Load what it takes: each one is made when a customer buys it."
+msgstr "Bày những thứ cần: mỗi món được làm khi khách mua."
 
 msgid "Loaded"
 msgstr "Đã chất"

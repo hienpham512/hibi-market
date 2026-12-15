@@ -4056,8 +4056,8 @@ msgstr "Tout"
 msgid "Load everything"
 msgstr "Tout charger"
 
-msgid "Load the materials: each one is made when a customer buys it."
-msgstr "Chargez les matériaux : chaque article est fait quand un client l'achète."
+msgid "Load what it takes: each one is made when a customer buys it."
+msgstr "Chargez ce qu'il faut : chaque pièce est faite quand un client l'achète."
 
 msgid "Loaded"
 msgstr "Chargée"
