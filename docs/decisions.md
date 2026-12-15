@@ -8815,3 +8815,10 @@ changing under the mouse starts over and never shows. Now only words that really
 One style for every tooltip (UiStyle.note_box / note_label: cream paper, a vermilion ribbon down the left, ink text):
 the engine's tooltips (the theme, from the same box), the world's hover label (it was a dark pill), the skill tree's
 hover card (its name in vermilion, its rank in green, the rest in ink), and "Right-click to put it away" beside the hand.
+
+## D825 — A card over a window gives the window back when it closes (16 Dec 2026)
+The owner (the welcome card over a window): "when this pop-up opens while another window is open, closing it should
+open that window again; check every pop-up: weather, level, day end…". GamePlay._show_overlay closed every pop-up
+before a card, the open window too; now the window is kept: the card steps it aside (ModalGate) and it shows again,
+as it was, when the card closes. It covers every card shown this way: level-up, day's end, welcome, milestone, the
+need-a-tool card, packs, the story scenes, fish catches. The weather tips already wait until no window is open.

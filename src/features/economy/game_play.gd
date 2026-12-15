@@ -724,13 +724,22 @@ func _show_overlay(node: Node, done: Signal) -> void:
 	while Time.get_ticks_msec() < _hold_until:
 		await get_tree().create_timer(0.1).timeout
 	hud.overlay_open = true
+	# D825 (the owner: "if this pop-up opens while another window is open, closing it should open that window again;
+	# check every pop-up: weather, level, day end…"): the open window is kept (not closed with the other pop-ups); the
+	# card steps it aside (ModalGate) and it comes back when the card goes
+	var under: CatalogWindow = _window if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() else null
+	var under_closer: Variant = under.get_meta(&"closer", null) if under != null else null
+	if under_closer != null:
+		hud.closers.erase(under_closer)
 	hud.close_popups()
+	if under_closer != null:
+		hud.closers.append(under_closer)
 	if builder != null and builder.active:
 		builder.close_catalogue()
 	add_child(node)
 	await done
 	_overlay_busy = false
-	hud.overlay_open = false
+	hud.overlay_open = under != null and is_instance_valid(under) and not under.is_queued_for_deletion()
 	_overlay_done.emit()
 
 
