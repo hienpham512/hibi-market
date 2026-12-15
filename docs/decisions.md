@@ -8225,3 +8225,11 @@ player's own shops that sell it (picture, name, how many on its shelf, Open: its
 would (built in the market's Shops); then how many the storehouse has, with how to get more. That hint now knows a
 crop's season ("plant it in autumn…" when out of season) and the wild things (matsutake, bamboo shoots, berries…:
 "or gather it in the forest or on the mountain").
+
+## D744 — Challenges never ask for a crop out of its season (15 Dec 2026)
+The owner: "it's a seasonal good that doesn't fit the season". A "Sell …" or "Grow …" challenge never names a crop
+whose season it isn't, unless the storehouse already holds enough for it (from the next day's list on).
+
+## D745 — The drawn eating seats first; the art's stools only when there are none (15 Dec 2026)
+The owner: "why do they sit on the art instead of the eating seat?". A shop's own stools (part of its model) are used to
+eat only when it has no eating seats of its own; with seats bought, its buyers sit at those (stool and tray table).

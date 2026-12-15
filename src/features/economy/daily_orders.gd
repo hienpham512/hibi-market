@@ -118,6 +118,18 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 
 
 ## Every challenge the player can do now, each a target sized to their level: [{kind, key, item, target}].
+## D744 (the owner: "it's a seasonal good that doesn't fit the season"): a crop whose season it isn't, with not enough
+## stored for the task, is never asked for (sold or grown); nor what a crop out of season is made from.
+func _in_season(id: String, need: int = 0) -> bool:
+	var it: ItemData = game.items.get(StringName(id)) as ItemData
+	if it == null:
+		return false
+	var season: String = String(it.season)
+	if season.is_empty() or season == "all" or season == Weather.season_of(game.now()):
+		return true
+	return need > 0 and game.count(it.id) >= need
+
+
 func _candidates(rng: RandomNumberGenerator) -> Array:
 	var lv: int = maxi(game.level, 1)
 	var out: Array = []
@@ -130,10 +142,16 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		if String(k).begins_with("sold_item_") and int(life[k]) > 0:
 			sold.append(String(k).trim_prefix("sold_item_"))
 	sold.shuffle()
-	for id: String in sold.slice(0, 3):
+	var picked: int = 0
+	for id: String in sold:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
-		if it != null:
-			add.call("sell_item", "sold_item_" + id, id, clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4), 2)
+		if it == null or picked >= 3:
+			continue
+		var n: int = clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4)
+		if not _in_season(id, n):
+			continue  # (D744: out of season and not enough stored)
+		add.call("sell_item", "sold_item_" + id, id, n, 2)
+		picked += 1
 	for k: Variant in life:
 		if String(k).begins_with("sold_in_") and int(life[k]) > 20:
 			# (D681: sized to how many places of that kind the town has: a street of vegetable stalls sells far more)
@@ -158,7 +176,7 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 	grown.shuffle()
 	for id: String in made.slice(0, 2):
 		add.call("make_item", "make_" + id, id, rng.randi_range(3, 6) + lv / 4)
-	for id: String in grown.slice(0, 1):
+	for id: String in grown.filter(func(g: String) -> bool: return _in_season(g)).slice(0, 1):  # (D744: only what grows now)
 		add.call("grow_item", "grow_" + id, id, rng.randi_range(12, 24) + lv)
 	# the waters, the woods, the ships, the customers
 	if not game.waters_open.is_empty():

@@ -902,7 +902,9 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 		var own: bool = other == slot
 		# (D734: the stools of the shop's own art, where its model stands now)
 		var node := market.building_nodes.get(other.id) as Node3D
-		if open_ok and node != null and is_instance_valid(node) and node.has_meta(&"own_seats") and consumes(other):  # (D735: only a food or drink shop's)
+		# (D735: only a food or drink shop's; D745, the owner: "why do they sit on the art instead of the eating seat?": a
+		# shop's own stools only when it has no eating seats of its own)
+		if open_ok and node != null and is_instance_valid(node) and node.has_meta(&"own_seats") and consumes(other) and eat_seats(other) == 0:
 			var to_place: Transform3D = market.global_transform.affine_inverse() * node.global_transform
 			var locals: Array = node.get_meta(&"own_seats")
 			for i: int in locals.size():
