@@ -8396,3 +8396,8 @@ big), the game's round ✕. The turning rays and pink squares are gone (the rays
 by the game: a gold glow breathing behind the card, sakura petals drifting and turning down the whole screen, a ring
 spreading like a temple bell's sound (fine and grand packs), small hanabi bursts of gold and pink beside the card
 (grand).
+
+## D771 — A restaurant is only listed for its own dishes (15 Dec 2026)
+The owner: "the Dango café doesn't sell imo yōkan: why is it here?" A Sell challenge's "Where to sell it" and an info
+card's "Sold at" listed every shop of the good's family; a restaurant or food stall (its shelf holds ingredients)
+now only for the dishes it cooks.

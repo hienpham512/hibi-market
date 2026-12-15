@@ -4342,6 +4342,17 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 			else tr("No fruit on its way: plant trees in the orchard first."))
 
 
+## D771 (the owner: "the Dango café doesn't sell imo yōkan: why is it here?"): whether a kind of shop sells a good: a
+## restaurant or food stall only its own dishes (its shelf holds ingredients), any other shop its family's goods.
+func _sells(t: TownBuildingData, item_id: String) -> bool:
+	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
+	if it == null or String(t.sells) != String(it.store):
+		return false
+	if StallKitchen.is_kitchen(game, t.id):
+		return StallKitchen.recipes_for(game, t.id).any(func(r: RecipeData) -> bool: return String(r.output) == item_id)
+	return true
+
+
 ## D761: the player's market shops that sell a kind of good (its store family).
 func _family_shops(family: String) -> Array[BuildingSlot]:
 	var out: Array[BuildingSlot] = []
@@ -11076,7 +11087,7 @@ func _where_to_sell(w: CatalogWindow, id: String) -> void:
 	if market != null and market.layout != null:
 		for slot: BuildingSlot in market.layout.buildings:
 			var tt: TownBuildingData = game.lot_type(slot.id)
-			if tt != null and tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store):
+			if tt != null and tt.kind == TownBuildingData.Kind.SHOP and _sells(tt, String(item.id)):
 				mine.append(slot)
 	for slot: BuildingSlot in mine:
 		var tt2: TownBuildingData = game.lot_type(slot.id)
@@ -15684,7 +15695,7 @@ func sold_at_names(item: ItemData) -> String:
 			buildable[String(d.town)] = true
 	for t: Variant in game.town_types.values():
 		var tt: TownBuildingData = t
-		if tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store) and sellers.size() < 3 and buildable.has(String(tt.id)):
+		if tt.kind == TownBuildingData.Kind.SHOP and _sells(tt, String(item.id)) and sellers.size() < 3 and buildable.has(String(tt.id)):
 			sellers.append(tr(tt.display_name))
 	return ", ".join(sellers) if not sellers.is_empty() else tr(String(FAMILY_NAMES.get(String(item.store), GamePlay.plain_words(String(item.store)))))
 
