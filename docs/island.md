@@ -1,56 +1,42 @@
 # The endgame and the Lighthouse Island (proposal, 15 Dec 2026)
 
 > The owner: "let's do the end game and the island". Built on the options the owner liked (D820, this proposal):
-> levels to 30 with everything open by 20, chapters 13–18, and the island as **restore a lost village (1) + sea goods
+> (shortened by D822: everything open by 12, the island at 10, the cap at 20) chapters 13–18, and the island as **restore a lost village (1) + sea goods
 > (2) + a night shop for sea spirits (3)**. **A proposal for the owner to approve: nothing here is built yet.**
 
-## 1. The shape of the end
+## 1. The shape of the end (D822: shortened; the owner: "unlock everything sooner, don't make the game too long")
 
-| Levels | What happens | Feeling |
-| --- | --- | --- |
-| 1–12 | the game as now: farm, market, chapters 1–12 | learning, growing |
-| 13–20 | the last unlocks spread out (one or more each level); the mountain's last areas; **the island opens at 15**; chapters 13–18 | the big projects |
-| 20 | everything in the game is open; chapter 18 ends the story's main arc | "I built it all" |
-| 21–30 | reward levels only: a title, a rare decoration, kokorozuke or a keepsake each level; the island's last buildings | mastery, collecting |
-| 30 | **the cap**: the lighthouse is lit, the lantern-floating festival, the last story scene, "Master of the market" | the finale |
-| past 30 | XP turns into a small gift every 2,000 XP (a few kokorozuke, sometimes a rare seed) | play on, gently |
-
-**XP:** the current curve stays (about 18,000 XP to level 12, 68,000 to 20, ~180,000 to 30).
-
-**Spreading 13–20** (today everything but the mountain opens by 12; these move later so no level is empty):
-
-| Level | Unlocks |
+| Levels | What happens |
 | --- | --- |
-| 13 | the market's last two plots (east terraces, east meadows) move here and 14 |
-| 14 | the sea's last parts at the market; the smokehouse |
-| 15 | **the island** (the ferry from the port); the Imported goods store |
-| 16 | the mountain's 7th area (was 16: unchanged); island workshops |
-| 17 | the last market decorations and attractions (a few move from 8–10) |
-| 18 | the mountain's 8th area; the island's pearl beds |
-| 19 | the island's lighthouse keeper's house |
-| 20 | the mountain's last area (unchanged) |
+| 1–12 | **everything opens**: the farm, the market's land, waters, shops, factories, pens, and the whole mountain (its areas at 5–12) |
+| 10 | **the island opens** (the ferry from the port); its places restore through 10–16 |
+| 13–20 | reward levels: coins, kokorozuke, a decoration on even levels; titles at 15 ("Pillar of the town") and 20 |
+| 20 | **the cap and the finale**: the lighthouse is lit, the lantern-floating festival, "Master of the market" |
+| past 20 | XP turns into a gift (5 kokorozuke every 2,000 XP) |
+
+**XP:** about 18,000 XP to level 12, 68,000 to level 20 (the whole game).
 
 ## 2. The Lighthouse Island (灯台島)
 
 **Where:** the island already on the painted map, out at sea; reached by the ferry from the market's port (a new
-place, like the forest and the mountain: the map's island pin opens at level 15).
+place, like the forest and the mountain: the map's island pin opens at level 10).
 
 **The idea:** an old fishing village, empty for years: a dark lighthouse on the rocks, weathered houses, a shrine lost
 in weeds, a beach full of driftwood. The player restores it step by step; each restored place brings someone back,
-gives new goods, and lights a little more of the island at night. At level 30 the lighthouse shines again.
+gives new goods, and lights a little more of the island at night. At level 20 the lighthouse shines again.
 
 ### 2.1 Places to restore (in order; each a project of materials, coins and a wait, like a Mountain permit)
 
 | # | Place | Opens at | Brings back | Gives |
 | --- | --- | --- | --- | --- |
-| 1 | **The landing** (桟橋) | 15 | the ferryman, Isamu | the island itself; driftwood to gather on the beach |
-| 2 | **Salt house** (塩屋) | 16 | the salt-maker, Shio | salt pans: **sea salt** (and with time, **flower of salt**) |
-| 3 | **Drying racks** (干し場) | 17 | the net-mender, Ami | seaweed racks: **nori**, **kombu** |
-| 4 | **The islet shrine** (祠) | 18 | the shrine's ghost light (a spirit) | **the night stall** for sea spirits (2.3) |
-| 5 | **Pearl beds** (真珠の筏) | 18 | the diver, Umi (an ama) | oyster rafts: **pearls**, rarely **black pearls**; the **Diver** helper job |
-| 6 | **Island kitchen** (浜の台所) | 19 | the cook, Nagi | island recipes (2.2) |
-| 7 | **Keeper's house** (灯台守の家) | 19 | the keeper's grandchild, Hikari | the lighthouse's story begins |
-| 8–10 | **The lighthouse** (灯台), in three stages: the stair, the lamp room, the great lamp | 22, 26, 30 | — | stage 3 at level 30: **the finale** |
+| 1 | **The landing** (桟橋) | 10 | the ferryman, Isamu | the island itself; driftwood to gather on the beach |
+| 2 | **Salt house** (塩屋) | 11 | the salt-maker, Shio | salt pans: **sea salt** (and with time, **flower of salt**) |
+| 3 | **Drying racks** (干し場) | 12 | the net-mender, Ami | seaweed racks: **nori**, **kombu** |
+| 4 | **The islet shrine** (祠) | 13 | the shrine's ghost light (a spirit) | **the night stall** for sea spirits (2.3) |
+| 5 | **Pearl beds** (真珠の筏) | 14 | the diver, Umi (an ama) | oyster rafts: **pearls**, rarely **black pearls**; the **Diver** helper job |
+| 6 | **Island kitchen** (浜の台所) | 15 | the cook, Nagi | island recipes (2.2) |
+| 7 | **Keeper's house** (灯台守の家) | 16 | the keeper's grandchild, Hikari | the lighthouse's story begins |
+| 8–10 | **The lighthouse** (灯台), in three stages: the stair, the lamp room, the great lamp | 17, 18, 20 | — | stage 3 at level 20: **the finale** |
 
 A restoration: open its card on the island (like the mountain's closed area), see what it takes (materials from the
 whole game: planks, stone, rope, iron ore, plus island goods for the later ones), pay, wait (5–30 min, UTC), then a
@@ -80,19 +66,19 @@ pearl now and then; works by day only (the sea is dark at night).
 
 | Chapter | Name | Ties to | Tasks (examples) |
 | --- | --- | --- | --- |
-| 13 | **A light out at sea** | levels 12–13: someone at the port saw a light on the dark island | open the market's last plots; fill 8 orders; reach level 13 |
+| 13 | **A light out at sea** | levels 9–10: someone at the port saw a light on the dark island | fill 8 orders; build the port; reach level 10 |
 | 14 | **The ferryman** | level 14–15: Isamu takes you across; restore the landing | build the port's ferry pier; restore the landing; gather 10 driftwood |
 | 15 | **Salt and seaweed** | the salt house and drying racks | restore both; make 10 sea salt and 10 nori; sell 20 island goods |
 | 16 | **Lanterns on the water** | the islet shrine and its night stall | restore the shrine; sell 15 goods to sea spirits; place 5 island decorations |
 | 17 | **Pearls** | the pearl beds, the Diver | restore the pearl beds; hire a diver; find a pearl |
 | 18 | **The keeper's grandchild** | the island kitchen and keeper's house: Hikari's story of the lighthouse | restore both; reach level 20; **the main story ends** with a promise to light the lighthouse |
-| Finale | **The great lamp** (level 30) | the lighthouse's third stage | lantern-floating festival (tōrō nagashi): lanterns drift from the market to the island; the last scene; the title **Master of the market** and a gold lantern for the market gate |
+| Finale | **The great lamp** (level 20) | the lighthouse's third stage | lantern-floating festival (tōrō nagashi): lanterns drift from the market to the island; the last scene; the title **Master of the market** and a gold lantern for the market gate |
 
-## 4. Levels 21–30: the reward track
+## 4. Levels 13–20: the reward track (D822)
 
-Each level from 21 to 30 gives one thing, shown on the level-up card: titles (Island friend, Pearl diver, Light
+Each level from 13 to 20 gives one thing, shown on the level-up card: titles (Island friend, Pearl diver, Light
 keeper…), a rare decoration (a small lighthouse, a pearl screen, a shell lantern), 10–20 kokorozuke, or a keepsake.
-The lighthouse's stages come at 22, 26 and 30.
+The lighthouse's stages come at 17, 18 and 20.
 
 ## 5. Art and sound needed (Tripo, art bible style; reusing what exists where it can)
 
@@ -106,18 +92,18 @@ The lighthouse's stages come at 22, 26 and 30.
 
 ## 6. Building order (each step playable on its own)
 
-1. **Endgame frame:** the level cap 30, the reward track 21–30, XP gifts past 30, the unlocks spread over 13–20.
+1. **Endgame frame:** the level cap 20, the reward track 13–20, XP gifts past 20 (D820, D822: done).
    (Code and data only: no new art.)
 2. **Chapters 13–14** and **the island place** with the landing, the ferry, driftwood gathering (first art: the
    island terrain, the landing, the ferry, the dark lighthouse).
 3. **Salt house, drying racks, island goods, the Sea goods shop kind** (chapter 15).
 4. **The islet shrine and the night stall, sea glass, sea spirits** (chapter 16).
 5. **Pearl beds and the Diver** (chapter 17).
-6. **Kitchen, keeper's house, chapter 18, the lighthouse stages and the finale** (levels 20–30).
+6. **Kitchen, keeper's house, chapter 18, the lighthouse stages and the finale** (levels 15–20).
 
 ## 7. Questions for the owner
 
-1. Is the shape right: everything open by 20, cap 30, the island from 15, the finale at 30?
+1. (Answered: everything open by 12, the island from 10, the cap and finale at 20: D822.)
 2. The island's people and spirits: these names and roles, or different ones?
 3. Sea glass as the island's own currency, or plain kokorozuke?
 4. Start with step 1 (the endgame frame, no art) now, and the island's art list for Tripo next?

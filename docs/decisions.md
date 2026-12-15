@@ -8789,3 +8789,11 @@ highlight, the text bigger, clearer". MarketRules.keeper_needs: while a customer
 keeper works only on the taken orders' needs; the neighbours' wishes and the board's come once those are covered (its
 fills and deliveries already went taken first). The order taker's cards: First (★) green, Never (✕) red, each card
 tinted and framed in its colour, Any plain; the choice in 15-point type; the "Tap a good" line larger, in gold.
+
+## D822 — A shorter game: everything open by 12, the island at 10, the cap at 20 (16 Dec 2026)
+The owner: "no, everything should unlock sooner: don't make the game too long". D820's spread is undone (the east
+terraces 11, east meadows 12, the market's sea 12, the smokehouse 9, Imported goods 10, the bathhouse 8). The
+mountain's areas open at 5, 6, 7, 8, 9, 10, 11, 12 (were 6–20). LevelTrack: the cap is 20 (was 30); the reward levels
+are 13–20 (3,000–10,000 coins, 10–30 kokorozuke, decorations on even levels); titles "Pillar of the town" at 15 and
+"Master of the market" at 20. docs/island.md: the island opens at 10, its places 10–16, the lighthouse lit at 20 (the
+finale). About 68,000 XP for the whole game (was ~180,000).

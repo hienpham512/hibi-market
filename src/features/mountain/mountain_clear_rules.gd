@@ -30,7 +30,7 @@ const KEEP_CLEAR: float = 2.2              # (away from the mountain's paths, si
 ## objects of an area being cleared and comes back once it is: MountainView).
 const MAN_MADE: Array[String] = ["lawn_stone", "lantern", "signpost", "hokora", "jizo"]
 ## The Town level each further area needs: the 2nd, the 3rd, … area opened.
-const AREA_LEVELS: Array[int] = [0, 6, 8, 10, 12, 14, 16, 18, 20]
+const AREA_LEVELS: Array[int] = [0, 5, 6, 7, 8, 9, 10, 11, 12]  # (D822, the owner: "unlock everything sooner, don't make the game too long": was up to 20)
 const SWINGS_A_SECOND: float = 5.0
 const HELPER_SWINGS: int = 25              # (a Gathering helper's turn)
 ## What covers the mountain: model, tool, swings, finds [[good, from, to, chance]], scale, weight.

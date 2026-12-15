@@ -4354,7 +4354,7 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 # --- the waters (game-flow.md v3 sections 8–9; D92) ---------------------------------------------------------------------
 
 ## river, lake, sea: [level, coins], each after the one before.
-const WATERS: Dictionary = {"river": [4, 300], "lake": [8, 900], "sea": [14, 2000]}
+const WATERS: Dictionary = {"river": [4, 300], "lake": [8, 900], "sea": [12, 2000]}
 const WATER_ORDER: Array[String] = ["river", "lake", "sea"]
 ## How long a fishing spot rests after a catch (seconds).
 const FISH_SECONDS: Dictionary = {"river": 180, "lake": 300, "sea": 420}

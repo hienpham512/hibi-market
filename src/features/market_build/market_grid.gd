@@ -32,8 +32,8 @@ const PLOTS: Dictionary = {
 	"west_fields": [Rect2(-104, -92, 62, 46), 21000, 7],
 	"west_wood": [Rect2(-104, -46, 62, 52), 24000, 9],
 	"southwest_shore": [Rect2(-104, 6, 60, 34), 27000, 10],
-	"east_terraces": [Rect2(76, -88, 52, 46), 36000, 13],
-	"east_meadows": [Rect2(76, -42, 52, 44), 42000, 14],
+	"east_terraces": [Rect2(76, -88, 52, 46), 36000, 11],
+	"east_meadows": [Rect2(76, -42, 52, 44), 42000, 12],
 }
 ## Polish-04 #25: plots that are gone (the north ridge is mountains again): a save that bought one has it refunded.
 const GONE_PLOTS: Dictionary = {"north_ridge": 2200, "northeast_terraces": 2600}

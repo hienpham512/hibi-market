@@ -7641,6 +7641,9 @@ msgstr "Das Tempeltor"
 msgid "The time moves to %s."
 msgstr "Die Zeit springt auf %s."
 
+msgid "The top level"
+msgstr "Die höchste Stufe"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Die höchste Stufe: ab jetzt wird Erfahrung zu Kokorozuke-Geschenken"
 
@@ -7971,14 +7974,11 @@ msgstr "Stadtstufe %d!"
 msgid "Town level 10"
 msgstr "Stadtstufe 10"
 
+msgid "Town level 15"
+msgstr "Stadtstufe 15"
+
 msgid "Town level 20"
 msgstr "Stadtstufe 20"
-
-msgid "Town level 25"
-msgstr "Stadtstufe 25"
-
-msgid "Town level 30"
-msgstr "Stadtstufe 30"
 
 msgid "Town news"
 msgstr "Stadtnachrichten"

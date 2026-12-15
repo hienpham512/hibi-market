@@ -7641,6 +7641,9 @@ msgstr "Cổng chùa"
 msgid "The time moves to %s."
 msgstr "Giờ đã chuyển sang %s."
 
+msgid "The top level"
+msgstr "Cấp cao nhất"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Cấp cao nhất: từ nay kinh nghiệm thành quà kokorozuke"
 
@@ -7971,14 +7974,11 @@ msgstr "Cấp thị trấn %d!"
 msgid "Town level 10"
 msgstr "Thị trấn cấp 10"
 
+msgid "Town level 15"
+msgstr "Cấp thị trấn 15"
+
 msgid "Town level 20"
 msgstr "Cấp thị trấn 20"
-
-msgid "Town level 25"
-msgstr "Cấp thị trấn 25"
-
-msgid "Town level 30"
-msgstr "Cấp thị trấn 30"
 
 msgid "Town news"
 msgstr "Tin tức thị trấn"

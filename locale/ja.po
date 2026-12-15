@@ -7641,6 +7641,9 @@ msgstr "お寺の門"
 msgid "The time moves to %s."
 msgstr "時間が%sに移りました。"
 
+msgid "The top level"
+msgstr "最高レベル"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "最高レベル：これからは経験が心付の贈り物になります"
 
@@ -7971,14 +7974,11 @@ msgstr "町のレベル %d！"
 msgid "Town level 10"
 msgstr "町のレベル10"
 
+msgid "Town level 15"
+msgstr "町レベル15"
+
 msgid "Town level 20"
 msgstr "町のレベル20"
-
-msgid "Town level 25"
-msgstr "町レベル25"
-
-msgid "Town level 30"
-msgstr "町レベル30"
 
 msgid "Town news"
 msgstr "町のかわら版"

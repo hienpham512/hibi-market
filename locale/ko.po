@@ -7641,6 +7641,9 @@ msgstr "절의 문"
 msgid "The time moves to %s."
 msgstr "시간이 %s(으)로 옮겨졌어요."
 
+msgid "The top level"
+msgstr "최고 레벨"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "최고 레벨: 이제부터 경험치는 心付 선물이 됩니다"
 
@@ -7971,14 +7974,11 @@ msgstr "마을 레벨 %d!"
 msgid "Town level 10"
 msgstr "마을 레벨 10"
 
+msgid "Town level 15"
+msgstr "마을 레벨 15"
+
 msgid "Town level 20"
 msgstr "마을 레벨 20"
-
-msgid "Town level 25"
-msgstr "마을 레벨 25"
-
-msgid "Town level 30"
-msgstr "마을 레벨 30"
 
 msgid "Town news"
 msgstr "마을 소식"

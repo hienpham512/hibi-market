@@ -7641,6 +7641,9 @@ msgstr "寺庙山门"
 msgid "The time moves to %s."
 msgstr "时间来到了%s。"
 
+msgid "The top level"
+msgstr "最高等级"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "最高等级：此后经验会变成心付礼物"
 
@@ -7971,14 +7974,11 @@ msgstr "小镇等级 %d！"
 msgid "Town level 10"
 msgstr "小镇等级 10"
 
+msgid "Town level 15"
+msgstr "城镇等级15"
+
 msgid "Town level 20"
 msgstr "小镇等级20"
-
-msgid "Town level 25"
-msgstr "城镇等级25"
-
-msgid "Town level 30"
-msgstr "城镇等级30"
 
 msgid "Town news"
 msgstr "城镇新闻"

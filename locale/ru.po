@@ -7641,6 +7641,9 @@ msgstr "Ворота храма"
 msgid "The time moves to %s."
 msgstr "Время переведено на %s."
 
+msgid "The top level"
+msgstr "Высший уровень"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Высший уровень: теперь опыт превращается в подарки кокородзукэ"
 
@@ -7971,14 +7974,11 @@ msgstr "Уровень города %d!"
 msgid "Town level 10"
 msgstr "Город, уровень 10"
 
+msgid "Town level 15"
+msgstr "Уровень города 15"
+
 msgid "Town level 20"
 msgstr "Уровень города 20"
-
-msgid "Town level 25"
-msgstr "Уровень города 25"
-
-msgid "Town level 30"
-msgstr "Уровень города 30"
 
 msgid "Town news"
 msgstr "Городские новости"

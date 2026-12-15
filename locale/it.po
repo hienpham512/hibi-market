@@ -7641,6 +7641,9 @@ msgstr "La porta del tempio"
 msgid "The time moves to %s."
 msgstr "L'ora passa alle %s."
 
+msgid "The top level"
+msgstr "Il livello massimo"
+
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Il livello massimo: d'ora in poi l'esperienza diventa doni di kokorozuke"
 
@@ -7971,14 +7974,11 @@ msgstr "Livello della città %d!"
 msgid "Town level 10"
 msgstr "Città livello 10"
 
+msgid "Town level 15"
+msgstr "Livello del paese 15"
+
 msgid "Town level 20"
 msgstr "Città livello 20"
-
-msgid "Town level 25"
-msgstr "Livello del paese 25"
-
-msgid "Town level 30"
-msgstr "Livello del paese 30"
 
 msgid "Town news"
 msgstr "Notizie del paese"
