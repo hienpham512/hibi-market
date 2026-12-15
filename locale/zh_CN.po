@@ -12,6 +12,12 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "比前一天 %+d"
 
+msgid "%d"
+msgstr ""
+
+msgid "%d %s made: in the storehouse."
+msgstr "已做好%d个%s，放在仓库里。"
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
 
@@ -155,6 +161,12 @@ msgstr "每个%d銭 · 可用%d次"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 每天 %d"
+
+msgid "%s  ·  stored %d"
+msgstr "%s ・ 库存 %d"
+
+msgid "%s  ·  stored %d  ·  on shelves %d"
+msgstr "%s ・ 库存 %d ・ 货架上 %d"
 
 msgid "%s Farm"
 msgstr "%s农场"
@@ -323,6 +335,9 @@ msgstr "（钱不够）"
 
 msgid "(not enough kokorozuke)"
 msgstr "（心付不足）"
+
+msgid "+"
+msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -554,6 +569,9 @@ msgstr "栅栏外的田地"
 
 msgid "A pond's rim"
 msgstr "池塘边缘"
+
+msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
+msgstr "优先订单在工坊里有自己的位置，花铜钱可以做得更快；立即完成还需要心付。"
 
 msgid "A rabbit"
 msgstr "一只兔子"
@@ -1893,6 +1911,9 @@ msgstr "招待的顾客"
 msgid "Customers served today"
 msgstr "今天接待的顾客"
 
+msgid "Customers take it first. The more off, the faster it sells."
+msgstr "顾客会先买它。折扣越大，卖得越快。"
+
 msgid "Customers wait 10% longer."
 msgstr "顾客多等10%。"
 
@@ -2390,6 +2411,9 @@ msgstr "农场动物"
 
 msgid "Farm helpers"
 msgstr "农场帮手"
+
+msgid "Farm making"
+msgstr "农场制作"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "农场员工替你照料作物、动物和果园；每天发工资。"
@@ -3402,6 +3426,9 @@ msgstr "炎热"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "热面、汤和茶卖得更贵。"
 
+msgid "How many"
+msgstr "数量"
+
 msgid "How to do it"
 msgstr "做法"
 
@@ -3537,6 +3564,9 @@ msgstr "食材"
 msgid "Inside one room, clear of the walls"
 msgstr "放在同一个房间里，离开墙"
 
+msgid "Instant"
+msgstr "立即"
+
 msgid "Iron ore"
 msgstr "铁矿石"
 
@@ -3563,6 +3593,9 @@ msgstr "%s后回来。"
 
 msgid "It eats one crop from your storehouse."
 msgstr "它会吃掉仓库里的一个作物。"
+
+msgid "It gets a place of its own in the workshop, beside what is making there."
+msgstr "它在工坊里有自己的位置，和正在做的东西同时进行。"
 
 msgid "It glows, and lights the room round it."
 msgstr "会发光，照亮周围的房间。"
@@ -3596,6 +3629,9 @@ msgstr "需要照料才能再次结果，在那之前不会结果。"
 
 msgid "It ran off and hid! Try again."
 msgstr "它跑去躲起来了！再试一次。"
+
+msgid "It takes"
+msgstr "需要"
 
 msgid "It takes:"
 msgstr "需要："
@@ -4182,6 +4218,9 @@ msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
 msgid "Market gardener"
 msgstr "菜园农夫"
 
+msgid "Market sale"
+msgstr "市场促销"
+
 msgid "Market shop"
 msgstr "集市商店"
 
@@ -4668,6 +4707,9 @@ msgstr "今天的愿望用完了：寺庙明天再听你许愿。"
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "现在没有心愿：居民想要东西时会告诉你。"
 
+msgid "No workshop on the farm yet: build one at Tama's store."
+msgstr "农场还没有工坊：去阿玉的店里建一个吧。"
+
 msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
 msgstr "还没有作坊？在玉的农具店（工坊）买下，再用“建造”（G）放置。"
 
@@ -4730,6 +4772,9 @@ msgstr "东北梯田"
 
 msgid "Not enough coins for what is in the cart."
 msgstr "钱不够买购物车里的东西。"
+
+msgid "Not enough in the storehouse to make it"
+msgstr "仓库里的材料不够"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付还不够。"
@@ -4817,6 +4862,9 @@ msgstr "没有可前进的时间。"
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "还没有可放置的东西：在“已拥有”下方的分类里购买吧。"
+
+msgid "Nothing to sell yet: grow or make some at the farm."
+msgstr "还没有可卖的东西：去农场种植或制作吧。"
 
 msgid "Nothing today"
 msgstr "今天没有"
@@ -4959,6 +5007,15 @@ msgstr "货架上：%d"
 msgid "On or under the water"
 msgstr "水上或水下"
 
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "促销商品顾客会先买，折扣越大卖得越快。每种店最多3种。"
+
+msgid "On sale: %s"
+msgstr "促销：%s"
+
+msgid "On sale: customers take it first, the more off the faster"
+msgstr "促销：顾客先买它，折扣越大卖得越快"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上的灯笼。"
 
@@ -5072,6 +5129,9 @@ msgstr "果园"
 
 msgid "Orchard eye"
 msgstr "果园之眼"
+
+msgid "Order"
+msgstr "下单"
 
 msgid "Order board"
 msgstr "订单板"
@@ -5442,6 +5502,21 @@ msgstr "按一个键…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "把蜂巢压成蜂蜜和蜂蜡。"
 
+msgid "Priority"
+msgstr "优先"
+
+msgid "Priority order"
+msgstr "优先订单"
+
+msgid "Priority order: %d %s, ready in %s."
+msgstr "优先订单：%d个%s，%s后完成。"
+
+msgid "Priority order: %s"
+msgstr "优先订单：%s"
+
+msgid "Priority order…"
+msgstr "优先订单…"
+
 msgid "Profit of the day"
 msgstr "当天利润"
 
@@ -5483,6 +5558,9 @@ msgstr "放回 (Esc)"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "上架：打开卖它的摊位或商店，在设置中加入（或让店员补货）。"
+
+msgid "Put on sale"
+msgstr "设为促销"
 
 msgid "Put on the shelf"
 msgstr "摆上货架"
@@ -5880,6 +5958,9 @@ msgstr "樱每天都在画河。她说水面上的光从来不会重样。"
 msgid "Sakura tree"
 msgstr "樱花树"
 
+msgid "Sale"
+msgstr "促销"
+
 msgid "Sales"
 msgstr "销售"
 
@@ -6035,6 +6116,9 @@ msgstr "卖%s，从仓库补货架，招待客人。"
 
 msgid "Sells for"
 msgstr "售价"
+
+msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
+msgstr "售价%d銭（原价%d銭）・ 顾客×%.1f"
 
 msgid "Sells in the Import shop."
 msgstr "在舶来品店出售。"
@@ -6630,6 +6714,9 @@ msgstr "从货架撤下（放回仓库）"
 msgid "Take off"
 msgstr "撤下"
 
+msgid "Take off sale"
+msgstr "取消促销"
+
 msgid "Take photo (Space)"
 msgstr "拍照 (Space)"
 
@@ -6815,6 +6902,9 @@ msgstr "寺子屋学堂"
 
 msgid "Thank you…"
 msgstr "谢谢…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "这种店已经有3种促销商品了：先取消一种吧。"
 
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "那块地还不属于农场：去土地告示牌扩建农场吧。"
@@ -7163,6 +7253,9 @@ msgstr "这茶……我过世的妻子就是这样泡的。"
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "这片水域还不是你的：去地政所买下"
+
+msgid "This workshop is making a priority order already: wait for it, or make it Instant."
+msgstr "这个工坊已经在做一个优先订单了：等它完成，或选择立即完成。"
 
 msgid "Those goods are kept for the orders."
 msgstr "这些货物是留给订单的。"
@@ -8349,6 +8442,9 @@ msgstr "plots"
 msgid "pottery"
 msgstr "陶器"
 
+msgid "priority order under way"
+msgstr "优先订单进行中"
+
 msgid "ready at the %s: collect it"
 msgstr "已在%s做好：去收取"
 
@@ -8459,6 +8555,9 @@ msgstr "…？"
 
 msgid "−"
 msgstr "−"
+
+msgid "−%d%%"
+msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "全卖完约 %d銭"

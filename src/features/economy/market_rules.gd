@@ -251,7 +251,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
@@ -700,7 +700,7 @@ func _craft(r: BackendRequest) -> BackendResult:
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
 		return _no(&"not_built")
 	var at_level: int = factory_step(game, ws)  # (the factory's own upgrade step: D123)
-	if game.crafting.has(ws) and 1 + (game.queues.get(ws, []) as Array).size() >= queue_size(at_level):
+	if slots_used(game, ws) >= queue_size(at_level):
 		return _no(&"queue_full")  # (polish-02 #8: every slot is making something)
 	if recipe.unlock_level > game.level:
 		return _no(&"locked")
@@ -721,6 +721,11 @@ func _craft(r: BackendRequest) -> BackendResult:
 	# in front (the factory's "ready" is its front job)
 	_set_jobs(ws, _jobs(game, ws) + [job])
 	return _ok()
+
+
+## A factory's places in use, a priority order (D757: its own extra place) not counted.
+static func slots_used(state: GameState, ws: String) -> int:
+	return _jobs(state, ws).filter(func(j: Variant) -> bool: return not bool((j as Dictionary).get("priority", false))).size()
 
 
 ## Polish-02 #8: a factory's jobs, all running side by side: the front one (crafting) and the others (queues).
@@ -776,14 +781,15 @@ func _collect(r: BackendRequest) -> BackendResult:
 			still.append(job)
 			continue
 		recipe = game.recipes.get(StringName(job.recipe)) as RecipeData
+		var out_n: int = recipe.output_count * maxi(1, int(job.get("batches", 1)))  # (D757: a priority order's batches)
 		if String(recipe.output).begins_with("decor:"):  # (polish-03 #21: the craft table's decorations and tools)
 			var model: String = String(recipe.output).trim_prefix("decor:")
-			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + recipe.output_count
+			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + out_n
 		elif game.farm_item_types.has(recipe.output):
-			game.farm_items[String(recipe.output)] = int(game.farm_items.get(String(recipe.output), 0)) + recipe.output_count
+			game.farm_items[String(recipe.output)] = int(game.farm_items.get(String(recipe.output), 0)) + out_n
 		else:
-			game.add_item(recipe.output, recipe.output_count)
-		made += recipe.output_count
+			game.add_item(recipe.output, out_n)
+		made += out_n
 		var product: ItemData = game.items.get(recipe.output) as ItemData
 		game.add_xp(product.xp * 2 if product != null else 2)
 		game.record(&"collect")
@@ -955,6 +961,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 		paid = int(round(paid * StaffSkills.SHREWD_PRICE))
 	if StaffSkills.at_store(game, store, "counts_twice"):  # (D501: Ishida)
 		paid = int(round(paid * StaffSkills.COUNTS_TWICE_PRICE))
+	if item != null:  # (D757: a good on sale pays its discount)
+		paid = PriorityRules.after_sale(game, String(item.id), paid)
 	game.coins += paid
 	game.earn("sales", paid)
 	game.earned_today += paid

@@ -8287,3 +8287,21 @@ his catches (ORDER_SHARE 50 in 100) are one of the chosen kinds; the rest is his
 ## D756 — "Hire a seller for X" opens X's own Staff tab (15 Dec 2026)
 The owner: "this should open the shop, its Staff section". The button ("Staff · Goldfish scooping") goes to the
 market, the camera on that place, its window open on Staff; the staff list only when the place can't be found.
+
+## D757 — Goods on sale, and priority making on the farm (15 Dec 2026)
+The owner: "in a shop the player picks goods to put first, so all customers buy them first, at least 10% off; the more
+off, the faster it sells. A Toolkit button opens a window of all goods: put them on sale for the market, or have them
+made with priority on the farm for coins: a quantity and how much faster, the faster the dearer; Instant for coins and
+kokorozuke." Asked: a slider 10–90%; up to 3 goods on sale per kind of shop; a priority order jumps the queue, made
+25/50/75% faster; "nights" = kokorozuke.
+- **On sale** (`set_sale`, PriorityRules): 10–90% off in steps of 5, saved in `on_sale`. A good on sale is never passed by
+  as too dear, comes first in a customer's picks (the most off first), and the more off, the more often a customer takes
+  one more of it; a shop with a good on sale draws ×(1 + 2 × % off) people (90% off: ×2.8); the sale pays the discount.
+  Each Setup row has a Sale button ("−30%" in gold when on sale) opening a slider sheet (SalePicker).
+- **Priority making** (`priority_make`): any good a farm workshop on the farm makes; a quantity (in batches) and 25/50/75%
+  faster or Instant. Costs coins for the time saved at 1.25× the Rush rate (at least 10); Instant also takes kokorozuke
+  (one per 5 minutes of the whole time) and puts the goods in the storehouse at once. A priority order has its own
+  extra place in its workshop (gold frame; not counted in the workshop's places, for the player or the helpers), one
+  per workshop at a time (MakePicker).
+- **Toolkit → Priority**: Market sale (every good the player has, on sale first, each with its shop and Sale button) and
+  Farm making (every good the farm's workshops make, with Priority order…).

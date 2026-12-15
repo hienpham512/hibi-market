@@ -29,6 +29,7 @@ signal news_pressed  # (D247: the town news board)
 signal hint_pressed  # (polish-04 #38: the chapter's hint for the current step)
 signal map_pressed  # (D493: the Map, in the bottom bar now)
 signal walk_pressed  # (D578: walk as the hero, third person)
+signal priority_pressed  # (D757: goods on sale, priority making)
 ## D247: Hide UI on (the eye button or H): everything but the notifications is hidden; the world still takes clicks.
 signal hidden_ui_changed(hidden: bool)
 
@@ -388,7 +389,8 @@ func _ready() -> void:
 			["build", Controls.with_key(tr("Build"), &"hibi_build"), build_pressed, &"default", DOCK_BUTTON],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
 			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON],
-			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON]]:  # (D578)
+			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON],  # (D578)
+			["coin", tr("Priority"), priority_pressed, &"default", DOCK_BUTTON]]:  # (D757)
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]

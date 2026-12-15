@@ -12,6 +12,12 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d по сравнению с прошлым днём"
 
+msgid "%d"
+msgstr ""
+
+msgid "%d %s made: in the storehouse."
+msgstr "Готово: %d %s, на складе."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "В руке семена (%d, %s): ведите над пустыми грядками, чтобы посадить."
 
@@ -155,6 +161,12 @@ msgstr "%d銭 за штуку · %d раз"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d в день"
+
+msgid "%s  ·  stored %d"
+msgstr "%s · на складе %d"
+
+msgid "%s  ·  stored %d  ·  on shelves %d"
+msgstr "%s · на складе %d · на полках %d"
 
 msgid "%s Farm"
 msgstr "Ферма %s"
@@ -323,6 +335,9 @@ msgstr "(не хватает монет)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(не хватает кокородзукэ)"
+
+msgid "+"
+msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -554,6 +569,9 @@ msgstr "Грядка за оградой"
 
 msgid "A pond's rim"
 msgstr "Край пруда"
+
+msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
+msgstr "Срочный заказ получает своё место в мастерской и делается быстрее за монеты; «Сразу» стоит ещё и кокородзукэ."
 
 msgid "A rabbit"
 msgstr "Кролик"
@@ -1893,6 +1911,9 @@ msgstr "Обслужено покупателей"
 msgid "Customers served today"
 msgstr "Обслужено сегодня"
 
+msgid "Customers take it first. The more off, the faster it sells."
+msgstr "Покупатели берут это первым. Чем больше скидка, тем быстрее продаётся."
+
 msgid "Customers wait 10% longer."
 msgstr "Покупатели ждут на 10% дольше."
 
@@ -2390,6 +2411,9 @@ msgstr "Животные фермы"
 
 msgid "Farm helpers"
 msgstr "Помощники фермы"
+
+msgid "Farm making"
+msgstr "Изготовление на ферме"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Работники фермы ухаживают за посевами, животными и садом; каждому платят каждый день."
@@ -3402,6 +3426,9 @@ msgstr "Жара"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Горячая лапша, супы и чай дороже."
 
+msgid "How many"
+msgstr "Сколько"
+
 msgid "How to do it"
 msgstr "Как это сделать"
 
@@ -3537,6 +3564,9 @@ msgstr "Ингредиенты"
 msgid "Inside one room, clear of the walls"
 msgstr "В одной комнате, не у стены"
 
+msgid "Instant"
+msgstr "Сразу"
+
 msgid "Iron ore"
 msgstr "Железная руда"
 
@@ -3563,6 +3593,9 @@ msgstr "Вернётся через %s."
 
 msgid "It eats one crop from your storehouse."
 msgstr "Съедает один урожай со склада."
+
+msgid "It gets a place of its own in the workshop, beside what is making there."
+msgstr "Он получает своё место в мастерской, рядом с тем, что там делается."
 
 msgid "It glows, and lights the room round it."
 msgstr "Светится и освещает комнату вокруг."
@@ -3596,6 +3629,9 @@ msgstr "Нужен уход, прежде чем снова будет урож�
 
 msgid "It ran off and hid! Try again."
 msgstr "Убежал и спрятался! Ещё раз."
+
+msgid "It takes"
+msgstr "Нужно"
 
 msgid "It takes:"
 msgstr "Нужно:"
@@ -4182,6 +4218,9 @@ msgstr "Сегодня ярмарка! Покупателей больше; пр
 msgid "Market gardener"
 msgstr "Огородник"
 
+msgid "Market sale"
+msgstr "Распродажа на рынке"
+
 msgid "Market shop"
 msgstr "Лавка рынка"
 
@@ -4668,6 +4707,9 @@ msgstr "Желаний на сегодня больше нет: храм выс�
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Сейчас просьб нет: жители скажут, когда им что-то понадобится."
 
+msgid "No workshop on the farm yet: build one at Tama's store."
+msgstr "На ферме пока нет мастерской: постройте её в лавке Тамы."
+
 msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
 msgstr "Мастерской ещё нет? Купите её в лавке Тамы («Мастерские») и поставьте через «Строить» (G)."
 
@@ -4730,6 +4772,9 @@ msgstr "Северо-восточные террасы"
 
 msgid "Not enough coins for what is in the cart."
 msgstr "Не хватает монет на покупки в корзине."
+
+msgid "Not enough in the storehouse to make it"
+msgstr "На складе не хватает, чтобы это сделать"
 
 msgid "Not enough kokorozuke yet."
 msgstr "Пока не хватает кокородзукэ."
@@ -4817,6 +4862,9 @@ msgstr "Некуда переводить."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Пока нечего ставить: купите что-нибудь в разделах под «Есть»."
+
+msgid "Nothing to sell yet: grow or make some at the farm."
+msgstr "Пока нечего продавать: вырастите или сделайте что-нибудь на ферме."
 
 msgid "Nothing today"
 msgstr "Сегодня ничего"
@@ -4959,6 +5007,15 @@ msgstr "На полке: %d"
 msgid "On or under the water"
 msgstr "На воде или под водой"
 
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "Товар со скидкой покупают первым, и чем больше скидка, тем быстрее он уходит. До 3 на каждый вид лавки."
+
+msgid "On sale: %s"
+msgstr "Скидка: %s"
+
+msgid "On sale: customers take it first, the more off the faster"
+msgstr "Скидка: берут первым, чем больше скидка, тем быстрее"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "В ночь полнолуния он читает вам стихотворение. Оно о ваших фонарях на воде."
 
@@ -5072,6 +5129,9 @@ msgstr "Сад"
 
 msgid "Orchard eye"
 msgstr "Глаз садовника"
+
+msgid "Order"
+msgstr "Заказать"
 
 msgid "Order board"
 msgstr "Доска заказов"
@@ -5442,6 +5502,21 @@ msgstr "Нажмите клавишу…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Отжимает соты в мёд и воск."
 
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Priority order"
+msgstr "Срочный заказ"
+
+msgid "Priority order: %d %s, ready in %s."
+msgstr "Срочный заказ: %d %s, готово через %s."
+
+msgid "Priority order: %s"
+msgstr "Срочный заказ: %s"
+
+msgid "Priority order…"
+msgstr "Срочный заказ…"
+
 msgid "Profit of the day"
 msgstr "Прибыль за день"
 
@@ -5483,6 +5558,9 @@ msgstr "Убрать (Esc)"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Выложите на полку: откройте лавку, где его продают, Выкладка, добавьте (или пусть пополнит продавец)."
+
+msgid "Put on sale"
+msgstr "Сделать скидку"
 
 msgid "Put on the shelf"
 msgstr "Выставить на прилавок"
@@ -5880,6 +5958,9 @@ msgstr "Сакура каждый день рисует реку. Говорит
 msgid "Sakura tree"
 msgstr "Сакура"
 
+msgid "Sale"
+msgstr "Скидка"
+
 msgid "Sales"
 msgstr "Продажи"
 
@@ -6035,6 +6116,9 @@ msgstr "Продаёт: %s; пополняет полки со склада и �
 
 msgid "Sells for"
 msgstr "Продаётся за"
+
+msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
+msgstr "Продаётся за %d銭 (было %d銭) · покупателей ×%.1f"
 
 msgid "Sells in the Import shop."
 msgstr "Продаётся в лавке заморских товаров."
@@ -6630,6 +6714,9 @@ msgstr "Снять с полки (обратно на склад)"
 msgid "Take off"
 msgstr "Снять"
 
+msgid "Take off sale"
+msgstr "Убрать скидку"
+
 msgid "Take photo (Space)"
 msgstr "Снимок (Пробел)"
 
@@ -6815,6 +6902,9 @@ msgstr "Школа тэракоя"
 
 msgid "Thank you…"
 msgstr "Спасибо…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "У этого вида лавки уже 3 товара со скидкой: сначала уберите один."
 
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Эта земля ещё не ферма: расширьте ферму у доски с землёй."
@@ -7163,6 +7253,9 @@ msgstr "Этот чай… моя покойная жена заваривала
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Эта вода ещё не ваша: купите её в земельной конторе"
+
+msgid "This workshop is making a priority order already: wait for it, or make it Instant."
+msgstr "Мастерская уже делает срочный заказ: подождите или выберите «Сразу»."
 
 msgid "Those goods are kept for the orders."
 msgstr "Эти товары отложены для заказов."
@@ -8349,6 +8442,9 @@ msgstr "plots"
 msgid "pottery"
 msgstr "керамика"
 
+msgid "priority order under way"
+msgstr "срочный заказ в работе"
+
 msgid "ready at the %s: collect it"
 msgstr "готово (%s): заберите"
 
@@ -8459,6 +8555,9 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
+
+msgid "−%d%%"
+msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭, если всё продастся"

@@ -12,6 +12,12 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "前日比 %+d"
 
+msgid "%d"
+msgstr ""
+
+msgid "%d %s made: in the storehouse."
+msgstr "%d個の%sができました。蔵にあります。"
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
 
@@ -155,6 +161,12 @@ msgstr "1つ%d銭 · %d回使える"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭・1日%d"
+
+msgid "%s  ·  stored %d"
+msgstr "%s ・ 蔵に%d"
+
+msgid "%s  ·  stored %d  ·  on shelves %d"
+msgstr "%s ・ 蔵に%d ・ 棚に%d"
 
 msgid "%s Farm"
 msgstr "%sの畑"
@@ -323,6 +335,9 @@ msgstr "（お金が足りません）"
 
 msgid "(not enough kokorozuke)"
 msgstr "（心付が足りません）"
+
+msgid "+"
+msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -554,6 +569,9 @@ msgstr "柵の外の畑"
 
 msgid "A pond's rim"
 msgstr "池のふち"
+
+msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
+msgstr "優先注文は工房に専用の場所をもらい、銭で早く作られます。即時は心付けも必要です。"
 
 msgid "A rabbit"
 msgstr "ウサギを1羽"
@@ -1893,6 +1911,9 @@ msgstr "接客したお客さん"
 msgid "Customers served today"
 msgstr "今日応対したお客さん"
 
+msgid "Customers take it first. The more off, the faster it sells."
+msgstr "お客さんがまず手に取ります。値引きが大きいほど早く売れます。"
+
 msgid "Customers wait 10% longer."
 msgstr "お客さんが10%長く待ちます。"
 
@@ -2390,6 +2411,9 @@ msgstr "農園の動物"
 
 msgid "Farm helpers"
 msgstr "農園の手伝い"
+
+msgid "Farm making"
+msgstr "農場で作る"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "農場のスタッフが作物・動物・果樹の世話をしてくれます。給料は毎日。"
@@ -3402,6 +3426,9 @@ msgstr "暑い"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "温かい麺、汁物、お茶が高く売れます。"
 
+msgid "How many"
+msgstr "いくつ"
+
 msgid "How to do it"
 msgstr "やり方"
 
@@ -3537,6 +3564,9 @@ msgstr "材料"
 msgid "Inside one room, clear of the walls"
 msgstr "ひとつの部屋の中、壁から離して"
 
+msgid "Instant"
+msgstr "即時"
+
 msgid "Iron ore"
 msgstr "鉄鉱石"
 
@@ -3563,6 +3593,9 @@ msgstr "%sで戻ってきます。"
 
 msgid "It eats one crop from your storehouse."
 msgstr "倉庫の作物を1つ食べます。"
+
+msgid "It gets a place of its own in the workshop, beside what is making there."
+msgstr "工房で作っているものとは別に、専用の場所で作ります。"
 
 msgid "It glows, and lights the room round it."
 msgstr "光って、まわりの部屋を照らします。"
@@ -3596,6 +3629,9 @@ msgstr "また実るには手入れが必要です。それまで実はなりま
 
 msgid "It ran off and hid! Try again."
 msgstr "逃げて隠れた！もう一度。"
+
+msgid "It takes"
+msgstr "必要なもの"
 
 msgid "It takes:"
 msgstr "必要なもの："
@@ -4182,6 +4218,9 @@ msgstr "今日は市の日！お客さんが増えます。30個売るとご褒�
 msgid "Market gardener"
 msgstr "青物農家"
 
+msgid "Market sale"
+msgstr "市場のセール"
+
 msgid "Market shop"
 msgstr "市場の店"
 
@@ -4668,6 +4707,9 @@ msgstr "今日の願いはもうありません。お寺はまた明日聞いて
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "今はお願いがありません。住人は欲しい物があれば知らせてくれます。"
 
+msgid "No workshop on the farm yet: build one at Tama's store."
+msgstr "農場にまだ工房がありません。タマのお店で建てましょう。"
+
 msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
 msgstr "作業場がまだ？タマの農具店（工房）で買い、「建てる」（G）で置きます。"
 
@@ -4730,6 +4772,9 @@ msgstr "北東の段々畑"
 
 msgid "Not enough coins for what is in the cart."
 msgstr "カートの品を買うお金が足りません。"
+
+msgid "Not enough in the storehouse to make it"
+msgstr "蔵の材料が足りません"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付けがまだ足りません。"
@@ -4817,6 +4862,9 @@ msgstr "進められる時間がありません。"
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "まだ置く物がありません：「持ち物」の下の売り場で買いましょう。"
+
+msgid "Nothing to sell yet: grow or make some at the farm."
+msgstr "まだ売るものがありません。農場で育てるか作りましょう。"
 
 msgid "Nothing today"
 msgstr "今日はなし"
@@ -4959,6 +5007,15 @@ msgstr "棚に：%d"
 msgid "On or under the water"
 msgstr "水の上か水の中"
 
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "セール中の品はお客さんがまず手に取り、値引きが大きいほど早く売れます。お店の種類ごとに3つまで。"
+
+msgid "On sale: %s"
+msgstr "セール：%s"
+
+msgid "On sale: customers take it first, the more off the faster"
+msgstr "セール：お客さんがまず手に取り、値引きが大きいほど早く売れます"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "満月の夜、彼はその詩を読んでくれます。水に映るあなたの提灯の詩でした。"
 
@@ -5072,6 +5129,9 @@ msgstr "果樹園"
 
 msgid "Orchard eye"
 msgstr "果樹園の目"
+
+msgid "Order"
+msgstr "注文する"
 
 msgid "Order board"
 msgstr "注文板"
@@ -5442,6 +5502,21 @@ msgstr "キーを押す…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "ハチの巣を絞って蜜と蜜ろうにします。"
 
+msgid "Priority"
+msgstr "優先"
+
+msgid "Priority order"
+msgstr "優先注文"
+
+msgid "Priority order: %d %s, ready in %s."
+msgstr "優先注文：%d個の%s、%s後にできあがります。"
+
+msgid "Priority order: %s"
+msgstr "優先注文：%s"
+
+msgid "Priority order…"
+msgstr "優先注文…"
+
 msgid "Profit of the day"
 msgstr "この日の利益"
 
@@ -5483,6 +5558,9 @@ msgstr "戻す (Esc)"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "棚に並べる：それを売る店を開き、品書きで加えます（売り子に補充させても）。"
+
+msgid "Put on sale"
+msgstr "セールにする"
 
 msgid "Put on the shelf"
 msgstr "棚に並べる"
@@ -5880,6 +5958,9 @@ msgstr "さくらは毎日川をスケッチします。水に映る光は二度
 msgid "Sakura tree"
 msgstr "桜の木"
 
+msgid "Sale"
+msgstr "セール"
+
 msgid "Sales"
 msgstr "売上"
 
@@ -6035,6 +6116,9 @@ msgstr "%sを売り、蔵から棚を補充し、客の相手をします。"
 
 msgid "Sells for"
 msgstr "売値"
+
+msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
+msgstr "%d銭で売れます（元は%d銭）・ お客さん×%.1f"
 
 msgid "Sells in the Import shop."
 msgstr "舶来品店で売れます。"
@@ -6630,6 +6714,9 @@ msgstr "棚から下ろす（倉に戻す）"
 msgid "Take off"
 msgstr "外す"
 
+msgid "Take off sale"
+msgstr "セールをやめる"
+
 msgid "Take photo (Space)"
 msgstr "撮る (Space)"
 
@@ -6815,6 +6902,9 @@ msgstr "寺子屋"
 
 msgid "Thank you…"
 msgstr "ありがとう…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "この種類のお店はもう3つセール中です。先にひとつやめましょう。"
 
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "そこはまだ農場の土地ではありません。売地の看板で農場を広げましょう。"
@@ -7163,6 +7253,9 @@ msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "この水辺はまだあなたのものではありません：土地役所で買えます"
+
+msgid "This workshop is making a priority order already: wait for it, or make it Instant."
+msgstr "この工房はもう優先注文を作っています。待つか、即時にしましょう。"
 
 msgid "Those goods are kept for the orders."
 msgstr "その品は注文のために取ってあります。"
@@ -8349,6 +8442,9 @@ msgstr "plots"
 msgid "pottery"
 msgstr "焼き物"
 
+msgid "priority order under way"
+msgstr "優先注文の制作中"
+
 msgid "ready at the %s: collect it"
 msgstr "%sでできています：受け取って"
 
@@ -8459,6 +8555,9 @@ msgstr "…？"
 
 msgid "−"
 msgstr "−"
+
+msgid "−%d%%"
+msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "全部売れたら約%d銭"

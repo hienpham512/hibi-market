@@ -118,6 +118,7 @@ var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # good id -> -1 lower, 1 higher (absent: the suggested price; D102)
+var on_sale: Dictionary = {}          # good id -> % off (10..90): sold first, faster (D757)
 var untilled: Dictionary = {}         # field key -> true: bare soil after a harvest, to hoe (D136)
 ## Polish-04 #17 (the owner: "plots start untilled, new plots and the plots at the start of the game"): from this save
 ## on, a plot is bare soil until it is tilled (`tilled`); older saves keep their own (`untilled`, D136).
@@ -682,7 +683,7 @@ func _base_dict() -> Dictionary:
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "on_sale": on_sale, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "chases": chases, "catches": catches, "wild_traps": wild_traps, "wishes": wishes, "welcomed": welcomed, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -742,6 +743,7 @@ func from_dict(d: Dictionary) -> void:
 	orders = d.get("orders", [])
 	next_order_at = int(d.get("next_order_at", 0))
 	prices = _ints(d.get("prices", {}))
+	on_sale = _ints(d.get("on_sale", {}))
 	setups = d.get("setups", {})
 	factory_steps = _ints(d.get("factory_steps", {}))
 	untilled = d.get("untilled", {})

@@ -12,6 +12,12 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d rispetto al giorno prima"
 
+msgid "%d"
+msgstr ""
+
+msgid "%d %s made: in the storehouse."
+msgstr "%d %s fatti: nel magazzino."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d semi di %s in mano: passa sui campi vuoti per piantare."
 
@@ -155,6 +161,12 @@ msgstr "%d銭 l'uno · %d usi"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d al giorno"
+
+msgid "%s  ·  stored %d"
+msgstr "%s · in magazzino %d"
+
+msgid "%s  ·  stored %d  ·  on shelves %d"
+msgstr "%s · in magazzino %d · sugli scaffali %d"
 
 msgid "%s Farm"
 msgstr "Fattoria di %s"
@@ -323,6 +335,9 @@ msgstr "(monete insufficienti)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(kokorozuke insufficienti)"
+
+msgid "+"
+msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -554,6 +569,9 @@ msgstr "Un campo oltre il recinto"
 
 msgid "A pond's rim"
 msgstr "Il bordo di un laghetto"
+
+msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
+msgstr "Un ordine prioritario ha un posto tutto suo nel laboratorio e si fa più in fretta pagando monete; Subito costa anche kokorozuke."
 
 msgid "A rabbit"
 msgstr "Un coniglio"
@@ -1893,6 +1911,9 @@ msgstr "Clienti serviti"
 msgid "Customers served today"
 msgstr "Clienti serviti oggi"
 
+msgid "Customers take it first. The more off, the faster it sells."
+msgstr "I clienti lo prendono per primo. Più sconto, più in fretta si vende."
+
 msgid "Customers wait 10% longer."
 msgstr "I clienti aspettano il 10% in più."
 
@@ -2390,6 +2411,9 @@ msgstr "Gli animali della fattoria"
 
 msgid "Farm helpers"
 msgstr "Aiutanti della fattoria"
+
+msgid "Farm making"
+msgstr "Produzione in fattoria"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Il personale della fattoria cura colture, animali e frutteto; ognuno è pagato ogni giorno."
@@ -3402,6 +3426,9 @@ msgstr "Caldo"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Noodle caldi, zuppe e tè si vendono di più."
 
+msgid "How many"
+msgstr "Quanti"
+
 msgid "How to do it"
 msgstr "Come fare"
 
@@ -3537,6 +3564,9 @@ msgstr "Ingredienti"
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro una stanza, lontano dai muri"
 
+msgid "Instant"
+msgstr "Subito"
+
 msgid "Iron ore"
 msgstr "Minerale di ferro"
 
@@ -3563,6 +3593,9 @@ msgstr "Torna tra %s."
 
 msgid "It eats one crop from your storehouse."
 msgstr "Mangia un raccolto del tuo magazzino."
+
+msgid "It gets a place of its own in the workshop, beside what is making there."
+msgstr "Ha un posto tutto suo nel laboratorio, accanto a ciò che si sta facendo."
 
 msgid "It glows, and lights the room round it."
 msgstr "Brilla e illumina la stanza intorno."
@@ -3596,6 +3629,9 @@ msgstr "Ha bisogno di cure prima di dare frutti di nuovo: fino ad allora, niente
 
 msgid "It ran off and hid! Try again."
 msgstr "È scappato a nascondersi! Riprova."
+
+msgid "It takes"
+msgstr "Serve"
 
 msgid "It takes:"
 msgstr "Serve:"
@@ -4182,6 +4218,9 @@ msgstr "Oggi c'è la fiera! Più clienti; vendi 30 prodotti per il premio."
 msgid "Market gardener"
 msgstr "Ortolano"
 
+msgid "Market sale"
+msgstr "Saldi al mercato"
+
 msgid "Market shop"
 msgstr "Negozio del mercato"
 
@@ -4668,6 +4707,9 @@ msgstr "Niente più desideri oggi: il tempio ascolta di nuovo domani."
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Nessun desiderio ora: i residenti ti diranno quando vogliono qualcosa."
 
+msgid "No workshop on the farm yet: build one at Tama's store."
+msgstr "Nessun laboratorio in fattoria: costruiscine uno al negozio di Tama."
+
 msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
 msgstr "Ancora nessun laboratorio? Compralo al negozio di Tama (Laboratori) e mettilo con Costruisci (G)."
 
@@ -4730,6 +4772,9 @@ msgstr "Terrazze a nord-est"
 
 msgid "Not enough coins for what is in the cart."
 msgstr "Non hai abbastanza monete per il carrello."
+
+msgid "Not enough in the storehouse to make it"
+msgstr "Non c'è abbastanza in magazzino per farlo"
 
 msgid "Not enough kokorozuke yet."
 msgstr "Non hai ancora abbastanza kokorozuke."
@@ -4817,6 +4862,9 @@ msgstr "Niente verso cui andare."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Ancora niente da posizionare: compra nelle sezioni sotto «Posseduti»."
+
+msgid "Nothing to sell yet: grow or make some at the farm."
+msgstr "Ancora niente da vendere: coltiva o produci in fattoria."
 
 msgid "Nothing today"
 msgstr "Niente oggi"
@@ -4959,6 +5007,15 @@ msgstr "Sullo scaffale: %d"
 msgid "On or under the water"
 msgstr "Sopra o sotto l'acqua"
 
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "In saldo, i clienti prendono prima quella merce, e più sconto, più in fretta si vende. Fino a 3 per tipo di negozio."
+
+msgid "On sale: %s"
+msgstr "In saldo: %s"
+
+msgid "On sale: customers take it first, the more off the faster"
+msgstr "In saldo: i clienti lo prendono per primo, più sconto più in fretta"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "La notte di luna piena ti legge la poesia. Parla delle tue lanterne sull'acqua."
 
@@ -5072,6 +5129,9 @@ msgstr "Frutteto"
 
 msgid "Orchard eye"
 msgstr "Occhio del frutteto"
+
+msgid "Order"
+msgstr "Ordina"
 
 msgid "Order board"
 msgstr "Bacheca degli ordini"
@@ -5442,6 +5502,21 @@ msgstr "Premi un tasto…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Spreme i favi in miele e cera."
 
+msgid "Priority"
+msgstr "Priorità"
+
+msgid "Priority order"
+msgstr "Ordine prioritario"
+
+msgid "Priority order: %d %s, ready in %s."
+msgstr "Ordine prioritario: %d %s, pronto tra %s."
+
+msgid "Priority order: %s"
+msgstr "Ordine prioritario: %s"
+
+msgid "Priority order…"
+msgstr "Ordine prioritario…"
+
 msgid "Profit of the day"
 msgstr "Profitto del giorno"
 
@@ -5483,6 +5558,9 @@ msgstr "Rimetti (Esc)"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Mettilo sullo scaffale: apri una bancarella che lo vende, Allestimento, aggiungilo (o lascia che il venditore rifornisca)."
+
+msgid "Put on sale"
+msgstr "Metti in saldo"
 
 msgid "Put on the shelf"
 msgstr "Metti sul banco"
@@ -5880,6 +5958,9 @@ msgstr "Sakura disegna il fiume ogni giorno. Dice che la luce sull'acqua non è 
 msgid "Sakura tree"
 msgstr "Ciliegio"
 
+msgid "Sale"
+msgstr "Saldo"
+
 msgid "Sales"
 msgstr "Vendite"
 
@@ -6035,6 +6116,9 @@ msgstr "Vende %s, rifornisce gli scaffali dal magazzino e serve i clienti."
 
 msgid "Sells for"
 msgstr "Si vende a"
+
+msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
+msgstr "Si vende a %d銭 (prima %d銭) · attira ×%.1f clienti"
 
 msgid "Sells in the Import shop."
 msgstr "Si vende nel negozio di merci importate."
@@ -6630,6 +6714,9 @@ msgstr "Toglilo dallo scaffale (torna in magazzino)"
 msgid "Take off"
 msgstr "Togli"
 
+msgid "Take off sale"
+msgstr "Togli dai saldi"
+
 msgid "Take photo (Space)"
 msgstr "Scatta (Spazio)"
 
@@ -6815,6 +6902,9 @@ msgstr "Scuola terakoya"
 
 msgid "Thank you…"
 msgstr "Grazie…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "Questo tipo di negozio ha già 3 merci in saldo: togline una prima."
 
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Quel terreno non è ancora della fattoria: ingrandiscila al cartello dei terreni."
@@ -7163,6 +7253,9 @@ msgstr "Questo tè... la mia defunta moglie lo faceva proprio così."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Quest'acqua non è ancora tua: comprala all'ufficio del catasto"
+
+msgid "This workshop is making a priority order already: wait for it, or make it Instant."
+msgstr "Questo laboratorio sta già facendo un ordine prioritario: aspetta o scegli Subito."
 
 msgid "Those goods are kept for the orders."
 msgstr "Quelle merci sono tenute per gli ordini."
@@ -8349,6 +8442,9 @@ msgstr "plots"
 msgid "pottery"
 msgstr "ceramica"
 
+msgid "priority order under way"
+msgstr "ordine prioritario in corso"
+
 msgid "ready at the %s: collect it"
 msgstr "pronto presso: %s, ritiralo"
 
@@ -8459,6 +8555,9 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
+
+msgid "−%d%%"
+msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭 se si vende tutto"

@@ -12,6 +12,12 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d so với hôm trước"
 
+msgid "%d"
+msgstr ""
+
+msgid "%d %s made: in the storehouse."
+msgstr "Đã làm xong %d %s: trong kho."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
 
@@ -155,6 +161,12 @@ msgstr "%d銭 mỗi cái · %d lần dùng"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d mỗi ngày"
+
+msgid "%s  ·  stored %d"
+msgstr "%s · trong kho %d"
+
+msgid "%s  ·  stored %d  ·  on shelves %d"
+msgstr "%s · trong kho %d · trên kệ %d"
 
 msgid "%s Farm"
 msgstr "Trang trại %s"
@@ -323,6 +335,9 @@ msgstr "(không đủ tiền)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(không đủ kokorozuke)"
+
+msgid "+"
+msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -554,6 +569,9 @@ msgstr "Luống ngoài hàng rào"
 
 msgid "A pond's rim"
 msgstr "Mép ao"
+
+msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
+msgstr "Đơn ưu tiên có chỗ riêng trong xưởng và được làm nhanh hơn bằng tiền; Ngay lập tức còn tốn kokorozuke."
 
 msgid "A rabbit"
 msgstr "Một con thỏ"
@@ -1893,6 +1911,9 @@ msgstr "Khách đã phục vụ"
 msgid "Customers served today"
 msgstr "Khách đã phục vụ hôm nay"
 
+msgid "Customers take it first. The more off, the faster it sells."
+msgstr "Khách sẽ lấy món này trước. Giảm càng nhiều, bán càng nhanh."
+
 msgid "Customers wait 10% longer."
 msgstr "Khách chờ lâu hơn 10%."
 
@@ -2390,6 +2411,9 @@ msgstr "Vật nuôi trong trại"
 
 msgid "Farm helpers"
 msgstr "Người giúp trang trại"
+
+msgid "Farm making"
+msgstr "Làm ở nông trại"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Nhân viên nông trại chăm cây trồng, vật nuôi và vườn cây cho bạn; mỗi người được trả lương hằng ngày."
@@ -3402,6 +3426,9 @@ msgstr "Nóng"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Mì nóng, canh và trà bán được giá hơn."
 
+msgid "How many"
+msgstr "Bao nhiêu"
+
 msgid "How to do it"
 msgstr "Cách làm"
 
@@ -3537,6 +3564,9 @@ msgstr "Nguyên liệu"
 msgid "Inside one room, clear of the walls"
 msgstr "Trong một phòng, không chạm tường"
 
+msgid "Instant"
+msgstr "Ngay lập tức"
+
 msgid "Iron ore"
 msgstr "Quặng sắt"
 
@@ -3563,6 +3593,9 @@ msgstr "Quay lại sau %s."
 
 msgid "It eats one crop from your storehouse."
 msgstr "Nó ăn một nông sản trong kho."
+
+msgid "It gets a place of its own in the workshop, beside what is making there."
+msgstr "Nó có chỗ riêng trong xưởng, bên cạnh những thứ đang làm."
 
 msgid "It glows, and lights the room round it."
 msgstr "Nó phát sáng và chiếu sáng căn phòng xung quanh."
@@ -3596,6 +3629,9 @@ msgstr "Cần chăm sóc trước khi ra quả lại: đến lúc đó sẽ khô
 
 msgid "It ran off and hid! Try again."
 msgstr "Nó chạy đi trốn! Thử lại nào."
+
+msgid "It takes"
+msgstr "Cần"
 
 msgid "It takes:"
 msgstr "Cần có:"
@@ -4182,6 +4218,9 @@ msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhậ
 msgid "Market gardener"
 msgstr "Người trồng rau"
 
+msgid "Market sale"
+msgstr "Giảm giá ở chợ"
+
 msgid "Market shop"
 msgstr "Cửa hàng chợ"
 
@@ -4668,6 +4707,9 @@ msgstr "Hôm nay hết lượt ước: đền sẽ lắng nghe lại vào ngày 
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "Hiện chưa có mong muốn nào: cư dân sẽ báo khi họ cần gì."
 
+msgid "No workshop on the farm yet: build one at Tama's store."
+msgstr "Nông trại chưa có xưởng: hãy xây ở cửa hàng của Tama."
+
 msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
 msgstr "Chưa có xưởng? Mua ở cửa hàng của Tama (Xưởng), rồi đặt bằng Xây (G)."
 
@@ -4730,6 +4772,9 @@ msgstr "Ruộng bậc thang đông bắc"
 
 msgid "Not enough coins for what is in the cart."
 msgstr "Không đủ tiền cho những thứ trong giỏ."
+
+msgid "Not enough in the storehouse to make it"
+msgstr "Trong kho không đủ để làm"
 
 msgid "Not enough kokorozuke yet."
 msgstr "Chưa đủ kokorozuke."
@@ -4817,6 +4862,9 @@ msgstr "Không có giờ nào để chuyển tới."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "Chưa có gì để đặt: hãy mua ở các mục bên dưới “Đang có”."
+
+msgid "Nothing to sell yet: grow or make some at the farm."
+msgstr "Chưa có gì để bán: hãy trồng hoặc làm ở nông trại."
 
 msgid "Nothing today"
 msgstr "Hôm nay không có"
@@ -4959,6 +5007,15 @@ msgstr "Trên kệ: %d"
 msgid "On or under the water"
 msgstr "Trên hoặc dưới nước"
 
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "Hàng giảm giá được khách lấy trước, giảm càng nhiều bán càng nhanh. Tối đa 3 món mỗi loại cửa hàng."
+
+msgid "On sale: %s"
+msgstr "Giảm giá: %s"
+
+msgid "On sale: customers take it first, the more off the faster"
+msgstr "Giảm giá: khách lấy trước, giảm càng nhiều bán càng nhanh"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài thơ về những chiếc đèn lồng của bạn trên mặt nước."
 
@@ -5072,6 +5129,9 @@ msgstr "Vườn cây"
 
 msgid "Orchard eye"
 msgstr "Mắt vườn cây"
+
+msgid "Order"
+msgstr "Đặt"
 
 msgid "Order board"
 msgstr "Bảng đơn hàng"
@@ -5442,6 +5502,21 @@ msgstr "Nhấn một phím…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Ép tổ ong thành mật và sáp."
 
+msgid "Priority"
+msgstr "Ưu tiên"
+
+msgid "Priority order"
+msgstr "Đơn ưu tiên"
+
+msgid "Priority order: %d %s, ready in %s."
+msgstr "Đơn ưu tiên: %d %s, xong sau %s."
+
+msgid "Priority order: %s"
+msgstr "Đơn ưu tiên: %s"
+
+msgid "Priority order…"
+msgstr "Đơn ưu tiên…"
+
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
 
@@ -5483,6 +5558,9 @@ msgstr "Cất lại (Esc)"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Bày lên kệ: mở quầy bán nó, Bày hàng, thêm vào (hoặc để người bán bổ sung)."
+
+msgid "Put on sale"
+msgstr "Giảm giá"
 
 msgid "Put on the shelf"
 msgstr "Bày lên kệ"
@@ -5880,6 +5958,9 @@ msgstr "Sakura phác họa dòng sông mỗi ngày. Cô bảo ánh sáng trên m
 msgid "Sakura tree"
 msgstr "Cây anh đào"
 
+msgid "Sale"
+msgstr "Giảm giá"
+
 msgid "Sales"
 msgstr "Doanh thu"
 
@@ -6035,6 +6116,9 @@ msgstr "Bán %s, bổ sung kệ từ kho và phục vụ khách."
 
 msgid "Sells for"
 msgstr "Bán được"
+
+msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
+msgstr "Bán %d銭 (trước %d銭) · thu hút ×%.1f khách"
 
 msgid "Sells in the Import shop."
 msgstr "Bán ở cửa hàng hàng ngoại."
@@ -6630,6 +6714,9 @@ msgstr "Lấy xuống khỏi kệ (trả về nhà kho)"
 msgid "Take off"
 msgstr "Rút ra"
 
+msgid "Take off sale"
+msgstr "Bỏ giảm giá"
+
 msgid "Take photo (Space)"
 msgstr "Chụp (Space)"
 
@@ -6815,6 +6902,9 @@ msgstr "Trường terakoya"
 
 msgid "Thank you…"
 msgstr "Cảm ơn…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "Loại cửa hàng này đã có 3 món giảm giá: hãy bỏ một món trước."
 
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Đất đó chưa thuộc trang trại: hãy mở rộng ở bảng bán đất."
@@ -7163,6 +7253,9 @@ msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "Vùng nước này chưa phải của bạn: mua ở văn phòng đất đai"
+
+msgid "This workshop is making a priority order already: wait for it, or make it Instant."
+msgstr "Xưởng này đang làm một đơn ưu tiên rồi: hãy chờ, hoặc chọn Ngay lập tức."
 
 msgid "Those goods are kept for the orders."
 msgstr "Hàng đó được giữ cho đơn hàng."
@@ -8349,6 +8442,9 @@ msgstr "plots"
 msgid "pottery"
 msgstr "đồ gốm"
 
+msgid "priority order under way"
+msgstr "đơn ưu tiên đang làm"
+
 msgid "ready at the %s: collect it"
 msgstr "đã xong ở %s: hãy thu"
 
@@ -8459,6 +8555,9 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
+
+msgid "−%d%%"
+msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭 nếu bán hết"

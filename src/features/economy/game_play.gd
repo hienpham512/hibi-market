@@ -57,6 +57,7 @@ func _ready() -> void:
 		guide.call_deferred("first_level"))
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
+	hud.priority_pressed.connect(open_priority)  # (D757)
 	hud.today_pressed.connect(open_today)
 	hud.map_pressed.connect(func() -> void: places.open_world_map())  # (D493: the Map in the bottom bar)
 	hud.photo_pressed.connect(open_photo)
@@ -1917,6 +1918,10 @@ func _reason(error: StringName) -> String:
 			return tr("Not in season: it can only be planted in its season.")
 		&"queue_full":
 			return tr("Every place in the workshop is making something: collect or upgrade it.")
+		&"priority_busy":  # (D757)
+			return tr("This workshop is making a priority order already: wait for it, or make it Instant.")
+		&"sale_full":  # (D757)
+			return tr("That kind of shop has 3 goods on sale already: take one off sale first.")
 		&"not_growing":
 			return tr("Fertilizer works on a growing crop.")
 		&"no_order_slot":
@@ -3222,13 +3227,16 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	places.columns = 5  # (no long rows: D87)
 	places.add_theme_constant_override(&"h_separation", 8)
 	places.add_theme_constant_override(&"v_separation", 8)
-	for i: int in size:
+	for i: int in maxi(size, jobs.size()):  # (D757: a priority order: one more place, framed in gold)
 		var box := PanelContainer.new()  # (polish-02 #8: each place runs its own job: no order to change)
 		box.custom_minimum_size = Vector2(104, 100)
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(10)
 		style.bg_color = Color(UiPanel.NIGHT, 0.5)
 		style.border_color = Color(UiPanel.GLOW, 0.5 if i < jobs.size() else 0.15)
+		if i < jobs.size() and bool((jobs[i] as Dictionary).get("priority", false)):
+			style.border_color = Color("ffd27a")
+			box.tooltip_text = tr("Priority order")
 		style.set_border_width_all(2)
 		box.add_theme_stylebox_override(&"panel", style)
 		var col := VBoxContainer.new()
@@ -4043,6 +4051,7 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	price.tooltip_text = tr("Special today: it sells for ×%d.") % mult if mult > 1 else tr("Its price is fixed; specials (weather, season, the day's special) raise it.")
 	price.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_child(_sale_button(item))  # (D757: put first, on sale)
 	row.add_child(price)
 	var off: Button = Icons.round_button("close", tr("Take it off the shelf (back to the storehouse)"), 28.0)
 	off.pressed.connect(func() -> void:  # (the owner, 11 Dec: "take goods out of the list")
@@ -4051,6 +4060,117 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 		_set_plan(slot, out))
 	row.add_child(off)
 	return row
+
+
+## D757 (the owner: "a Toolkit button: a window of all goods: put them on sale for the market, or have them made
+## first on the farm for coins"): two tabs, Market sale and Farm making.
+func open_priority() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Priority")
+	w.tab_width = 150.0
+	w.tabs.append(["shop", tr("Market sale"), _fill_priority_sale])
+	w.tabs.append(["clock", tr("Farm making"), _fill_priority_make])
+	w.info_for = open_info
+	open_window(w)
+
+
+## The goods the player has (in the storehouse or on a shelf) that shops sell: the ones on sale first, each with the
+## shop that sells it and its Sale button.
+func _fill_priority_sale(w: CatalogWindow) -> void:
+	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
+	var on_shelves: Dictionary = {}
+	for store: Variant in game.stock:
+		for k: Variant in game.stock[store]:
+			on_shelves[String(k)] = int(on_shelves.get(String(k), 0)) + int((game.stock[store] as Dictionary)[k])
+	var goods: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if PriorityRules.can_sell(game, item) and (game.count(item.id) > 0 or on_shelves.has(String(item.id)) or PriorityRules.sale_pct(game, String(item.id)) > 0):
+			goods.append(item)
+	goods.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		var sa: int = PriorityRules.sale_pct(game, String(a.id))
+		var sb: int = PriorityRules.sale_pct(game, String(b.id))
+		if (sa > 0) != (sb > 0):
+			return sa > 0
+		return tr(a.display_name) < tr(b.display_name))
+	if goods.is_empty():
+		w.note(tr("Nothing to sell yet: grow or make some at the farm."))
+		return
+	var shops: Dictionary = {}  # family -> the kind of shop's name
+	for t: TownBuildingData in game.town_types.values():
+		if t.kind == TownBuildingData.Kind.SHOP and not shops.has(String(t.sells)):
+			shops[String(t.sells)] = tr(t.display_name)
+	for item: ItemData in goods:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		row.add_child(_good_link(Icons.amount(String(item.id), tr(item.display_name), 30.0), String(item.id)))
+		var where: Label = _plain(tr("%s  ·  stored %d  ·  on shelves %d") % [String(shops.get(String(item.store), "")),
+			game.count(item.id), int(on_shelves.get(String(item.id), 0))], 10, Color(UiPanel.TEXT, 0.7))
+		where.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		where.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(where)
+		row.add_child(_sale_button(item))
+		w.row(row)
+
+
+## The goods the farm's workshops make (the workshop on the farm): each with its workshop, how many are stored, and
+## Priority order…; a workshop already making one says so.
+func _fill_priority_make(w: CatalogWindow) -> void:
+	w.note(tr("A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."))
+	var any: bool = false
+	for item: ItemData in _sorted_items(-1):
+		var rc: RecipeData = PriorityRules.recipe_for(game, String(item.id))
+		if rc == null:
+			continue
+		var ws: String = String(rc.workshop)
+		if not (_farm_has(ws) or (not MarketRules.FARM_BUILD.has(ws) and _farm_fixed(ws))):
+			continue
+		any = true
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		row.add_child(_good_link(Icons.amount(String(item.id), tr(item.display_name), 30.0), String(item.id)))
+		var fb: FarmBuildingData = MarketRules.farm_building(ws)
+		var ws_name: String = tr(fb.display_name) if fb != null else tr(ws.capitalize())
+		var busy: bool = PriorityRules.busy(game, ws)
+		var info: Label = _plain(tr("%s  ·  stored %d") % [ws_name, game.count(item.id)] + ("  ·  " + tr("priority order under way") if busy else ""),
+			10, Color("ffd27a") if busy else Color(UiPanel.TEXT, 0.7))
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(info)
+		var b: Button = UiStyle.button(tr("Priority order…"), 11)
+		var recipe: RecipeData = rc
+		b.pressed.connect(func() -> void:
+			MakePicker.open(b, game, recipe, func(n: int, s: int) -> void:
+				var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
+				if r.accepted:
+					_sound(&"coin" if bool(r.data.get("instant", false)) else &"pop")
+					var it: ItemData = game.items.get(recipe.output) as ItemData
+					var nm: String = tr(it.display_name) if it != null else String(recipe.output)
+					hud.toast(tr("%d %s made: in the storehouse.") % [int(r.data.count), nm] if bool(r.data.get("instant", false))
+						else tr("Priority order: %d %s, ready in %s.") % [int(r.data.count), nm, MakePicker._time(int(r.data.seconds))])
+				_refresh_window()))
+		row.add_child(b)
+		w.row(row)
+	if not any:
+		w.note(tr("No workshop on the farm yet: build one at Tama's store."))
+
+
+## D757: a good's sale button: "Sale" or, on sale, "−30%" in gold; it opens the sale slider.
+func _sale_button(item: ItemData) -> Button:
+	var pct: int = PriorityRules.sale_pct(game, String(item.id))
+	var b: Button = UiStyle.button("−%d%%" % pct if pct > 0 else tr("Sale"), 11)
+	b.custom_minimum_size = Vector2(70, 0)
+	b.tooltip_text = tr("On sale: customers take it first, the more off the faster")
+	if pct > 0:
+		b.add_theme_color_override(&"font_color", Color("ffd27a"))
+		b.add_theme_color_override(&"font_hover_color", Color("ffe6b0"))
+	var good: ItemData = item
+	b.pressed.connect(func() -> void:
+		SalePicker.open(b, good, MarketRules.sell_price(game, good), PriorityRules.sale_pct(game, String(good.id)), func(v: int) -> void:
+			var r: BackendResult = await ask(&"set_sale", {"item": String(good.id), "pct": v})
+			if r.accepted:
+				_sound(&"pop")
+			_refresh_window()))
+	return b
 
 
 ## How many goods a place's setup puts out in all (its room when it has no setup yet): a full shelf shows full.
@@ -4484,8 +4604,8 @@ func _sell_while_away() -> void:
 	if stores.is_empty():
 		return
 	var store: String = stores[randi() % stores.size()]
-	var picks: Array = _menu_of(store).filter(func(k: Variant) -> bool:
-		return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
+	var picks: Array = PriorityRules.sale_first(game, _menu_of(store).filter(func(k: Variant) -> bool:
+		return PriorityRules.sale_pct(game, String(k)) > 0 or randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1]))
 	if picks.is_empty():
 		game.tally("too_dear")
 		return
@@ -4512,7 +4632,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	var r: BackendResult
 	if slot.in_menu:  # (served at the counter, D102: they pick one or two goods from the shelf, if the price suits them)
 		var picks: Array = _menu_of(String(slot.id)).filter(func(k: Variant) -> bool:
-			return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
+			return PriorityRules.sale_pct(game, String(k)) > 0 or randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
 		if picks.is_empty():
 			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
 			game.tally("too_dear")
@@ -4530,6 +4650,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			picks.shuffle()
 		var dish: String = String((p.visitors.walking[c] as Dictionary).get("meal_item", "")) \
 				if p.visitors != null and p.visitors.walking.has(c) else ""
+		picks = PriorityRules.sale_first(game, picks)  # (D757: what is on sale, first)
 		if not dish.is_empty() and picks.has(dish):  # (D536: the dish a diner was seen eating is the one they pay for)
 			picks.erase(dish)
 			picks.push_front(dish)
@@ -4537,6 +4658,10 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		var first_item: String = ""
 		var tips_total: int = 0
 		var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)  # (D224: one customer, often several goods)
+		var off: int = PriorityRules.sale_pct(game, String(picks[0]))
+		if off > 0 and randf() < off / 100.0:  # (D757: the more off, the more often one more of it)
+			picks.insert(1, picks[0])
+			take += 1
 		for k: Variant in picks.slice(0, take):
 			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night,
 				"spend": spend, "who": String(profile.id) if profile != null else "", "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}))
@@ -8627,7 +8752,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 		if r.accepted:
 			_staff_float(farm, slot.position + Vector3(0, 3, 0), "+%d" % int(r.data.count))
 			return true
-	var used: int = (1 if game.crafting.has(ws) else 0) + MarketRules.queued(game, ws).size()
+	var used: int = MarketRules.slots_used(game, ws)  # (D757: a priority order has its own place)
 	var room: int = MarketRules.queue_size(MarketRules.factory_step(game, ws))
 	if MarketRules.role_count(game, "orders") + MarketRules.role_count(game, "errands") > 0:  # (D439, the owner 13 Dec: "the factory keeper leaves 2 places in each
 		room = maxi(1, room - ORDER_SLOTS)  # factory for the order keeper's goods")
@@ -9056,7 +9181,7 @@ func _keeper_make_room(who: String, need: Dictionary) -> bool:
 			if not game.crafting.has(ws):
 				break
 			var step: int = MarketRules.factory_step(game, ws)
-			if 1 + (game.queues.get(ws, []) as Array).size() < MarketRules.queue_size(step):
+			if MarketRules.slots_used(game, ws) < MarketRules.queue_size(step):
 				break  # (a slot is free)
 			if MarketRules.rush_left(game, "craft", ws) > 0:
 				var r2: BackendResult = await _staff_ask(&"rush", {"kind": "craft", "key": ws, "pay": "coins"}, who)

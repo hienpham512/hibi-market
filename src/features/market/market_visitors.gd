@@ -396,6 +396,7 @@ func _choose_store() -> BuildingSlot:
 				var lt: TownBuildingData = market.game.lot_type(b.id)
 				if lt != null and String(lt.id) == "umbrella" and not WeatherRules.open_seats(market.game.now()):
 					w *= UMBRELLA_RAIN_DRAW
+				w *= PriorityRules.draw(market.game, String(b.id))  # (D757: a good on sale draws people, the more off the more)
 				for skill: String in ["crowd_puller", "booming_voice"]:  # (D501: Ryo and Masa draw more people)
 					if StaffSkills.at_store(market.game, String(b.id), skill):
 						w *= StaffSkills.CROWD_DRAW

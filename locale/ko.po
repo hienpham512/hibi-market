@@ -12,6 +12,12 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "전날 대비 %+d"
 
+msgid "%d"
+msgstr ""
+
+msgid "%d %s made: in the storehouse."
+msgstr "%d개의 %s 완성: 창고에 있습니다."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
 
@@ -155,6 +161,12 @@ msgstr "개당 %d銭 · %d회 사용"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 하루 %d"
+
+msgid "%s  ·  stored %d"
+msgstr "%s · 창고 %d"
+
+msgid "%s  ·  stored %d  ·  on shelves %d"
+msgstr "%s · 창고 %d · 진열 %d"
 
 msgid "%s Farm"
 msgstr "%s 농장"
@@ -323,6 +335,9 @@ msgstr "(돈이 부족해요)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(마음 팁이 부족해요)"
+
+msgid "+"
+msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -554,6 +569,9 @@ msgstr "울타리 밖의 밭"
 
 msgid "A pond's rim"
 msgstr "연못 가장자리"
+
+msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
+msgstr "우선 주문은 공방에 자리를 따로 받아 돈을 내면 더 빨리 만들어집니다. 즉시 완성은 마음 값도 듭니다."
 
 msgid "A rabbit"
 msgstr "토끼 한 마리"
@@ -1893,6 +1911,9 @@ msgstr "응대한 손님"
 msgid "Customers served today"
 msgstr "오늘 응대한 손님"
 
+msgid "Customers take it first. The more off, the faster it sells."
+msgstr "손님이 먼저 집어 갑니다. 많이 깎을수록 빨리 팔립니다."
+
 msgid "Customers wait 10% longer."
 msgstr "손님이 10% 더 오래 기다려요."
 
@@ -2390,6 +2411,9 @@ msgstr "농장 동물"
 
 msgid "Farm helpers"
 msgstr "농장 일꾼"
+
+msgid "Farm making"
+msgstr "농장 제작"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "농장 직원이 작물, 동물, 과수원을 돌봐 줘요. 급여는 매일."
@@ -3402,6 +3426,9 @@ msgstr "더위"
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "따뜻한 면, 국, 차가 더 비싸게 팔려요."
 
+msgid "How many"
+msgstr "수량"
+
 msgid "How to do it"
 msgstr "방법"
 
@@ -3537,6 +3564,9 @@ msgstr "재료"
 msgid "Inside one room, clear of the walls"
 msgstr "한 방 안에, 벽에서 떨어지게"
 
+msgid "Instant"
+msgstr "즉시"
+
 msgid "Iron ore"
 msgstr "철광석"
 
@@ -3563,6 +3593,9 @@ msgstr "%s 후에 돌아와요."
 
 msgid "It eats one crop from your storehouse."
 msgstr "창고의 작물 하나를 먹어요."
+
+msgid "It gets a place of its own in the workshop, beside what is making there."
+msgstr "공방에서 만들고 있는 것과 별도로 자기 자리에서 만들어집니다."
 
 msgid "It glows, and lights the room round it."
 msgstr "빛나며 주변 방을 밝혀요."
@@ -3596,6 +3629,9 @@ msgstr "다시 열매를 맺으려면 돌봄이 필요해요. 그때까지 열�
 
 msgid "It ran off and hid! Try again."
 msgstr "도망가서 숨었어요! 다시 해 봐요."
+
+msgid "It takes"
+msgstr "필요한 것"
 
 msgid "It takes:"
 msgstr "필요한 것:"
@@ -4182,6 +4218,9 @@ msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요
 msgid "Market gardener"
 msgstr "채소 농부"
 
+msgid "Market sale"
+msgstr "시장 세일"
+
 msgid "Market shop"
 msgstr "시장 상점"
 
@@ -4668,6 +4707,9 @@ msgstr "오늘의 소원은 다 썼어요. 절은 내일 다시 들어 줘요."
 msgid "No wishes right now: residents tell you when they want something."
 msgstr "지금은 부탁이 없어요. 주민이 원하는 게 생기면 알려 줘요."
 
+msgid "No workshop on the farm yet: build one at Tama's store."
+msgstr "농장에 아직 공방이 없습니다: 타마의 가게에서 지으세요."
+
 msgid "No workshop yet? Buy it at Tama's farm store (Factories), then place it with Build (G)."
 msgstr "작업장이 없나요? 타마의 농장 상점(공방)에서 사서 건설(G)로 놓으세요."
 
@@ -4730,6 +4772,9 @@ msgstr "북동쪽 계단밭"
 
 msgid "Not enough coins for what is in the cart."
 msgstr "장바구니 물건을 살 돈이 부족해요."
+
+msgid "Not enough in the storehouse to make it"
+msgstr "창고에 재료가 부족합니다"
 
 msgid "Not enough kokorozuke yet."
 msgstr "고코로즈케가 아직 부족해요."
@@ -4817,6 +4862,9 @@ msgstr "옮길 시간이 없어요."
 
 msgid "Nothing to place yet: buy things in the sections below Owned."
 msgstr "아직 놓을 게 없어요: '보유' 아래 코너에서 사세요."
+
+msgid "Nothing to sell yet: grow or make some at the farm."
+msgstr "아직 팔 것이 없습니다: 농장에서 기르거나 만드세요."
 
 msgid "Nothing today"
 msgstr "오늘은 없음"
@@ -4959,6 +5007,15 @@ msgstr "진열대에: %d"
 msgid "On or under the water"
 msgstr "물 위 또는 물속"
 
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "세일 중인 상품은 손님이 먼저 사고, 많이 깎을수록 빨리 팔립니다. 가게 종류마다 3개까지."
+
+msgid "On sale: %s"
+msgstr "세일: %s"
+
+msgid "On sale: customers take it first, the more off the faster"
+msgstr "세일: 손님이 먼저 사고, 많이 깎을수록 빨리 팔립니다"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신의 등불에 관한 시예요."
 
@@ -5072,6 +5129,9 @@ msgstr "과수원"
 
 msgid "Orchard eye"
 msgstr "과수원의 눈"
+
+msgid "Order"
+msgstr "주문"
 
 msgid "Order board"
 msgstr "주문 게시판"
@@ -5442,6 +5502,21 @@ msgstr "키를 누르세요…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "벌집을 짜서 꿀과 밀랍을 만들어요."
 
+msgid "Priority"
+msgstr "우선"
+
+msgid "Priority order"
+msgstr "우선 주문"
+
+msgid "Priority order: %d %s, ready in %s."
+msgstr "우선 주문: %d개의 %s, %s 후 완성."
+
+msgid "Priority order: %s"
+msgstr "우선 주문: %s"
+
+msgid "Priority order…"
+msgstr "우선 주문…"
+
 msgid "Profit of the day"
 msgstr "오늘의 이익"
 
@@ -5483,6 +5558,9 @@ msgstr "되돌리기 (Esc)"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "진열하세요: 그걸 파는 가게를 열고 진열에 추가 (또는 판매원이 채우게)."
+
+msgid "Put on sale"
+msgstr "세일하기"
 
 msgid "Put on the shelf"
 msgstr "진열대에 올리기"
@@ -5880,6 +5958,9 @@ msgstr "사쿠라는 매일 강을 스케치해요. 물 위의 빛은 두 번 �
 msgid "Sakura tree"
 msgstr "벚나무"
 
+msgid "Sale"
+msgstr "세일"
+
 msgid "Sales"
 msgstr "판매"
 
@@ -6035,6 +6116,9 @@ msgstr "%s을(를) 팔고, 창고에서 선반을 채우고, 손님을 맞아요
 
 msgid "Sells for"
 msgstr "판매가"
+
+msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
+msgstr "%d銭에 팔림 (원래 %d銭) · 손님 ×%.1f"
 
 msgid "Sells in the Import shop."
 msgstr "수입품 가게에서 팔려요."
@@ -6630,6 +6714,9 @@ msgstr "선반에서 내리기(창고로 돌려놓기)"
 msgid "Take off"
 msgstr "빼기"
 
+msgid "Take off sale"
+msgstr "세일 끝내기"
+
 msgid "Take photo (Space)"
 msgstr "찍기 (Space)"
 
@@ -6815,6 +6902,9 @@ msgstr "데라코야 서당"
 
 msgid "Thank you…"
 msgstr "고마워…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "이 종류의 가게는 이미 3개가 세일 중입니다: 먼저 하나를 끝내세요."
 
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "거기는 아직 농장 땅이 아니에요. 땅 팻말에서 농장을 넓히세요."
@@ -7163,6 +7253,9 @@ msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."
 
 msgid "This water isn't yours yet: buy it at the land office"
 msgstr "이 물가는 아직 당신 것이 아니에요: 토지 사무소에서 사세요"
+
+msgid "This workshop is making a priority order already: wait for it, or make it Instant."
+msgstr "이 공방은 이미 우선 주문을 만들고 있습니다: 기다리거나 즉시로 하세요."
 
 msgid "Those goods are kept for the orders."
 msgstr "그 물건은 주문용으로 남겨 두었어요."
@@ -8349,6 +8442,9 @@ msgstr "plots"
 msgid "pottery"
 msgstr "도자기"
 
+msgid "priority order under way"
+msgstr "우선 주문 진행 중"
+
 msgid "ready at the %s: collect it"
 msgstr "%s에서 완성: 거두세요"
 
@@ -8459,6 +8555,9 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
+
+msgid "−%d%%"
+msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "다 팔리면 약 %d銭"
