@@ -434,8 +434,14 @@ static func section_of(category: int) -> int:
 	return 3
 
 
-func open_shop_direct(first: int = 0, highlight: String = "") -> void:
-	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first, highlight)
+func open_shop_direct(first: int = 0, highlight: String = "", group: String = "") -> void:
+	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first, highlight, group)
+
+
+## D803: the Shops section's filter name for a piece category ("" when the section has no filter).
+static func group_of(category: int) -> String:
+	return GameLanguage.t(String({BuildPieceData.Category.STALL: "Stalls", BuildPieceData.Category.STORE: "Stores",
+		BuildPieceData.Category.RESTAURANT: "Restaurants"}.get(category, "")))
 
 
 func _toggle_more() -> void:

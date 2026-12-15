@@ -243,7 +243,7 @@ static func tag(card: Control, text: String, colour: Color) -> void:
 
 ## The shop outside build mode (polish-03 #10: "clicking an item in a shop only buys it into inventory; it never
 ## opens build mode"): `sections`: [[icon, title, entries]]; "Buy" pays at once and the things wait in Owned.
-static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0, highlight: String = "") -> CatalogWindow:
+static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0, highlight: String = "", group: String = "") -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
 	w.highlight = highlight  # (D746: the card to buy, blinking)
@@ -254,5 +254,7 @@ static func open_shop(play: GamePlay, title_text: String, sections: Array, first
 			win.note(GameLanguage.t("What you buy waits in your storehouse: place it with Build (Place…)."))
 			_section_cards(play, win, entries, Callable())])
 	w.tab = clampi(first, 0, maxi(0, sections.size() - 1))
+	if not group.is_empty():  # (D803: opened with that kind's filter chosen, e.g. Shops → Restaurants)
+		w.set_meta(StringName("group_filter_%d" % w.tab), group)
 	play.open_window(w)
 	return w

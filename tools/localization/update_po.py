@@ -29,7 +29,7 @@ LOCALES = {
     "es": "Spanish", "it": "Italian", "ru": "Russian", "vi": "Vietnamese",
 }
 STRING = r'"((?:[^"\\\n]|\\.)*)"'
-CALL = re.compile(r'(?:\btr|GameLanguage\.t|UiStyle\.(?:label|title|button))\(\s*' + STRING)
+CALL = re.compile(r'(?:\btr|GameLanguage\.t|GoalGuide\._t|UiStyle\.(?:label|title|button))\(\s*' + STRING)
 LITERAL = re.compile(r'(?<![&^\w])' + STRING)
 MARKER = re.compile(r'#\s*i18n\s*$')
 # Never translated (the game's name; shown as it is in every language).

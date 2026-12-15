@@ -544,6 +544,9 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 	var how: Label = UiStyle.label(tr("How to do it"), 11, Color("ffd27a"))
 	w.row(how)
 	var n: int = 0
+	GoalGuide.raw = true  # (D803: the English words, to know where each step goes)
+	var english: Array = GoalGuide.steps(g)
+	GoalGuide.raw = false
 	for step: Array in GoalGuide.steps(g):
 		n += 1
 		var line := HBoxContainer.new()
@@ -567,6 +570,21 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 		text.custom_minimum_size = Vector2(440, 0)
 		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		line.add_child(text)
+		# (D803, the owner: "every how and where in the instructions clickable: to the right area, window and section")
+		var go_step: Callable = _guide_step_go(g, english[n - 1] if n - 1 < english.size() else step)
+		if go_step.is_valid():
+			var arrow_sign: String = "→"
+			line.add_child(UiStyle.title(arrow_sign, 14, Color("ffd27a")))
+			line.mouse_filter = Control.MOUSE_FILTER_STOP
+			line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			line.tooltip_text = tr("Go there")
+			for ch: Node in line.get_children():
+				(ch as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			line.gui_input.connect(func(e: InputEvent) -> void:
+				var mb := e as InputEventMouseButton
+				if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+					line.accept_event()
+					go_step.call())
 		w.row(line)
 	var as_task: Dictionary = _goal_as_task(g)  # (D779, the owner: "the chapter window should have the button too")
 	if not as_task.is_empty():
@@ -11425,6 +11443,143 @@ func _book_past(win: CatalogWindow) -> void:
 ## D746: a challenge's "Go there" buttons: each straight to where it is done (a place's Upgrade tab, a store's section with
 ## the card to buy blinking, a workshop, the forest, Staff, the orders' list…).
 func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
+	var goes: Array = _task_go_list(t)
+	if goes.is_empty():
+		return
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override(&"h_separation", 10)
+	row.add_theme_constant_override(&"v_separation", 8)
+	for g: Array in goes:
+		var b: Button = UiStyle.button("  " + String(g[0]) + "  →", 11)
+		b.icon = Icons.best(String(g[1]))
+		b.add_theme_constant_override(&"icon_max_width", 24)
+		var act: Callable = g[2]
+		b.pressed.connect(func() -> void: act.call())
+		row.add_child(b)
+	row.set_meta(&"no_card", true)
+	w.row(row)
+
+
+## D803: where one step of a goal's "How to do it" goes (Callable() when it is only advice): travel for the Map steps,
+## the right window and section for the rest, by the step's picture and the goal's kind.
+func _guide_step_go(g: GoalData, step: Array) -> Callable:
+	var icon: String = String(step[0])
+	var words: String = String(step[1])
+	var kind: String = String(g.kind)
+	var first := func(t: Dictionary) -> Callable:
+		var list: Array = _task_go_list(t)
+		return list[0][2] if not list.is_empty() else Callable()
+	var travel := func(where: StringName) -> Callable:
+		return func() -> void:
+			close_window()
+			places.switch_to(where)
+	var to_build := func(where: StringName) -> Callable:
+		return func() -> void:
+			close_window()
+			places.switch_to(where)
+			if where == &"market":
+				builder.toggle()
+			else:
+				build.toggle()
+	var at_farm: bool = words.contains("farm") or kind in ["plant", "till", "plant_rice", "harvest", "plant_tree", "pens", "farm_plots",
+		"waters", "fish", "rush_field", "rush_make", "build_chicken_coop"] or kind.begins_with("plant_") or kind.begins_with("grow_") \
+		or kind.begins_with("make_")
+	match icon:
+		"farm":
+			return travel.call(&"farm")
+		"market":
+			return travel.call(&"market")
+		"storehouse":
+			return func() -> void:
+				close_window()
+				open_storehouse()
+		"orders":
+			return first.call({"kind": "orders", "item": ""})
+		"person":
+			if words.contains("Staff") or words.contains("helper") or words.contains("Fishing"):
+				return first.call({"kind": "staff", "item": "2"})
+			if kind in ["sell", "collect", "meet"]:
+				return travel.call(&"market")
+		"moon", "day":
+			if kind.begins_with("helpers_"):
+				return first.call({"kind": "staff_night" if icon == "moon" else "staff", "item": "2"})
+			return travel.call(&"farm") if words.contains("farm") else Callable()
+		"deed", "land":
+			if kind == "farm_plots":
+				return first.call({"kind": "land_board", "item": ""})
+			return first.call({"kind": "land_office", "item": "1" if kind == "market_water" else "0"})
+		"ayu", "fish":
+			if words.contains("Tetsu") or kind == "market_water":
+				return first.call({"kind": "land_office", "item": "1"})
+			if words.contains("Fishing") or words.contains("helper"):
+				return first.call({"kind": "staff", "item": "2"})
+			return first.call({"kind": "catch", "item": ""})
+		"category_decor", "lantern":
+			if kind in ["sell_night"]:
+				return first.call({"kind": "decorate", "item": ""})
+			return first.call({"kind": "decorate", "item": ""})
+		"wood":
+			return first.call({"kind": "farm_building", "item": "craft_table"})
+		"star":
+			if kind in ["upgrade", "stall_level"]:
+				return first.call(_goal_as_task(g))
+			return Callable()
+		"home":
+			return first.call({"kind": "shop_section", "item": str(BuildPieceData.Category.HOME)})
+		"clock":
+			if words.contains("time card"):
+				return func() -> void:
+					close_window()
+					open_time()
+			return travel.call(&"farm") if at_farm else Callable()
+		"seed_bag", "hoe", "sickle", "rice", "egg":
+			if words.contains("Buy") or words.contains("store"):
+				return first.call({"kind": "store", "item": "0"})
+			return travel.call(&"farm")
+		"coin":
+			if kind == "waters":
+				return first.call({"kind": "store", "item": "7"})
+			return Callable()
+		"shop":
+			if words.contains("Tama") or words.contains("farm store"):
+				var tab: int = 0
+				if words.contains("Trees") or kind == "plant_tree":
+					tab = 1
+				elif words.contains("Factories") or kind.begins_with("make_"):
+					tab = 5
+				elif words.contains("Animal pens") or kind in ["pens", "build_chicken_coop"]:
+					tab = 6
+				elif words.contains("Waters") or kind == "waters":
+					tab = 7
+				return first.call({"kind": "store", "item": str(tab)})
+			if words.contains("Upgrade"):
+				return first.call({"kind": "upgrade_any", "item": ""})
+			if kind == "restaurants":
+				return travel.call(&"market")
+			return first.call(_goal_as_task(g)) if not _goal_as_task(g).is_empty() else travel.call(&"market")
+		"build":
+			if words.contains("workshop") and kind.begins_with("make_"):
+				return first.call({"kind": "make_item", "item": kind.trim_prefix("make_")})
+			if words.contains("Bridges"):
+				return first.call({"kind": "shop_section", "item": str(BuildPieceData.Category.BRIDGE)})
+			if words.contains("Restaurants"):
+				return first.call({"kind": "shop_section", "item": str(BuildPieceData.Category.RESTAURANT)})
+			if words.contains("Homes"):
+				return first.call({"kind": "shop_section", "item": str(BuildPieceData.Category.HOME)})
+			if words.contains("Land"):
+				return first.call({"kind": "land_board", "item": ""})
+			if words.contains("job") or kind.begins_with("helpers_"):
+				return first.call({"kind": "staff", "item": "2"})
+			if words.contains("Build (G)") or words.contains("place it") or words.contains("Place it") or words.contains("Build it"):
+				return to_build.call(&"farm" if at_farm and not words.contains("market") else &"market")
+			return Callable()
+	if icon == kind.trim_prefix("make_") and kind.begins_with("make_"):
+		return first.call({"kind": "make_item", "item": icon})
+	return Callable()
+
+
+## Where a task's buttons go: [[words, icon, Callable]] (D803: the guide's steps use the first one too).
+func _task_go_list(t: Dictionary) -> Array:
 	var goes: Array = []  # [words, icon, Callable]
 	var item: String = String(t.item)
 	var market := places.places.get(&"market") as MarketBase if places != null else null
@@ -11571,10 +11726,11 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 				builder.open_shop_direct(7, dc)])
 		"shop_section":  # (D779: a section of the market shop: item is its piece category)
 			var sec: int = MarketBuilder.section_of(int(item))
+			var grp: String = MarketBuilder.group_of(int(item))  # (D803: Restaurants chosen in Shops)
 			goes.append([tr("Open the market shop"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")
-				builder.open_shop_direct(sec)])
+				builder.open_shop_direct(sec, "", grp)])
 		"land_office":
 			goes.append([tr("Open the land office"), "land", func() -> void:
 				close_window()
@@ -11588,20 +11744,7 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 			goes.append([tr("Staff"), "person", func() -> void:
 				close_window()
 				open_staff(st_tab, st_night)])
-	if goes.is_empty():
-		return
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override(&"h_separation", 10)
-	row.add_theme_constant_override(&"v_separation", 8)
-	for g: Array in goes:
-		var b: Button = UiStyle.button("  " + String(g[0]) + "  →", 11)
-		b.icon = Icons.best(String(g[1]))
-		b.add_theme_constant_override(&"icon_max_width", 24)
-		var act: Callable = g[2]
-		b.pressed.connect(func() -> void: act.call())
-		row.add_child(b)
-	row.set_meta(&"no_card", true)
-	w.row(row)
+	return goes
 
 
 ## D743: where a good is sold: the player's own shops that sell it (each its picture, name and Open: its Setup), else the

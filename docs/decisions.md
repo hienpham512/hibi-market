@@ -8615,3 +8615,17 @@ a notice dot on the Menu button; the book's claim at the top, ×5 coins; redraw 
   plus 10 kokorozuke. Claiming flies coins.
 - The book's cards are washi pages (WashiPage): fibred paper, a double ink frame with corner mounts, words in ink, a
   red 済 seal once found; one not found yet is a sumi-ink shape.
+
+## D803 — Every "How to do it" step goes somewhere; the market shop opens on Restaurants (15 Dec 2026)
+The owner: "all the how and where in the instructions clickable: to the right area, the right window and section" and
+"this (Open the market shop, for Build a restaurant) opens the shop's section with the Restaurants filter chosen".
+- A step with somewhere to go has an arrow and a pointing hand; a click goes there (GamePlay._guide_step_go, from the
+  step's picture and its English words, so it works in every language: GoalGuide.raw / GoalGuide._t, which the
+  translation extractor reads too). Travel steps travel; Tama's store opens on its tab (Seeds, Trees, Factories,
+  Animal pens, Waters); Build steps open build mode or the market shop's section (Bridges, Restaurants, Homes);
+  staff steps open Staff's helpers (by night for night helpers); land and water steps the land office (Waters for
+  water parts and Old Tetsu), the farm's land board for plots; storehouse, orders, decorations, upgrades, the craft
+  table, the time card. Pure advice stays plain.
+- The task buttons' destinations (_task_go_list) are shared with the steps.
+- Opening the market shop for a stall, store or restaurant goal chooses that kind in the Shops filter
+  (BuildShop.open_shop's group; MarketBuilder.group_of).
