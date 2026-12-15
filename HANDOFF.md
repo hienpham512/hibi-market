@@ -1,5 +1,13 @@
 # HANDOFF — start here
 
+## Latest — 15 Dec, evening (D753-D772, branch `feature/build-polish`, not merged or pushed)
+- Priority window (Toolkit): sales 10–90% off (3 per kind of shop), priority making and growing for coins, sections,
+  filters, search (D757–D768); restaurants' dishes numbered, priced, on sale (D763–D767).
+- One Port window (Import, Export, Requests, the trader, the cargo ship); Import shop customers ask (D766, D769).
+- Never a tiny picture (tiles ≥ 44 px, D765); the reward pack fits the screen, our own sakura/hanabi celebration (D770).
+- The mountain cleared area by area with Mountain permits from the town hall (D772, docs/progress/mountain-clearing.md).
+- 461 tests pass. Waiting on the owner: merge/push; Tetsu speeds; challenge targets; wilds rates.
+
 ## Latest — 15 Dec, late afternoon (D733-D752, branch `feature/build-polish`, not merged or pushed)
 - Tetsu's own window, round of all places, rehire notice; order keeper rushes only what in-time orders lack (D733–D739).
 - Shops merged with filters; seats for waiting and eating apart, procedural, moving with the shop; eating 1.25× (D724–D745).

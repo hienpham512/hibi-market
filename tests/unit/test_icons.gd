@@ -21,9 +21,10 @@ func test_every_id_has_both_levels() -> void:
 	var missing_line: Array[String] = []
 	var missing_art: Array[String] = []
 	for id: String in _ids():
-		if not FileAccess.file_exists("res://assets/ui/icons/line/%s.svg" % id):
+		var own: String = String(Icons.SAME_PICTURE.get(id, id))  # (D772: shown with another's picture for now)
+		if not FileAccess.file_exists("res://assets/ui/icons/line/%s.svg" % own):
 			missing_line.append(id)
-		if not FileAccess.file_exists("res://assets/ui/art/items/%s.png" % id):
+		if not FileAccess.file_exists("res://assets/ui/art/items/%s.png" % own):
 			missing_art.append(id)
 	assert_eq(missing_line, [] as Array[String], "every id has a line icon")
 	assert_eq(missing_art, [] as Array[String], "every id has its full art")

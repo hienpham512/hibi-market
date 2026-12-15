@@ -23,9 +23,12 @@ const TERRACE: Rect2 = Rect2(-50.0, -40.0, 100.0, 78.0)
 const GRID: Vector2i = Vector2i(3, 3)
 const FIRST: int = 4                       # (the middle area opens with the mountain)
 const LAYOUT: String = "res://data/mountain/mountain_base.tres"
-const CELL: float = 4.2                    # (one object a cell, jittered; a few cells left bare)
-const BARE: float = 0.22
-const KEEP_CLEAR: float = 2.6              # (away from the mountain's own scenery, paths and signs)
+const CELL: float = 3.3                    # (one object a cell, jittered; a few cells left bare: the ground covered)
+const BARE: float = 0.1
+const KEEP_CLEAR: float = 2.2              # (away from the mountain's paths, signs, lanterns and shrine)
+## The mountain's own pieces that stay where they are (the rest of its scenery, rocks, trees and grass, gives way to the
+## objects of an area being cleared and comes back once it is: MountainView).
+const MAN_MADE: Array[String] = ["lawn_stone", "lantern", "signpost", "hokora", "jizo"]
 ## The Town level each further area needs: the 2nd, the 3rd, … area opened.
 const AREA_LEVELS: Array[int] = [0, 6, 8, 10, 12, 14, 16, 18, 20]
 const SWINGS_A_SECOND: float = 5.0
@@ -37,10 +40,10 @@ const KINDS: Dictionary = {
 	"tree": {"models": ["res://assets/models/world/tree_maple_a.glb", "res://assets/models/world/tree_ginkgo_a.glb",
 		"res://assets/models/world/tree_small_round_a.glb"], "tool": "tool_saw", "swings": 120, "scale": 0.85, "weight": 20.0,
 		"finds": [["wood", 3, 5, 1.0], ["koke", 1, 1, 0.2]]},
-	"rock": {"models": ["res://assets/models/world/nature_rocks_a.glb"], "tool": "tool_pickaxe", "swings": 160, "scale": 1.1,
+	"rock": {"models": ["res://assets/models/world/nature_rocks_a.glb"], "tool": "tool_pickaxe", "swings": 160, "scale": 1.7,
 		"weight": 18.0, "finds": [["stone", 4, 7, 1.0], ["iron_ore", 1, 2, 0.35], ["clay", 1, 2, 0.25]]},
 	"bush": {"models": ["res://assets/models/world/azalea_bush_a.glb", "res://assets/models/world/bush_kuwa_a.glb",
-		"res://assets/models/world/hydrangea_bush_a.glb"], "tool": "tool_sickle", "swings": 40, "scale": 1.0, "weight": 24.0,
+		"res://assets/models/world/hydrangea_bush_a.glb"], "tool": "tool_sickle", "swings": 40, "scale": 1.4, "weight": 24.0,
 		"finds": [["yomogi", 1, 3, 0.7], ["koke", 1, 2, 0.4], ["bamboo", 1, 2, 0.3]]},
 	"bees": {"models": ["res://assets/models/world/wild_bee_nest_a.glb"], "tool": "tool_sickle", "swings": 80, "scale": 1.0,
 		"weight": 5.0, "finds": [["honey", 2, 4, 1.0], ["beeswax", 1, 2, 0.6], ["honeycomb", 1, 1, 0.25]]},
@@ -112,7 +115,7 @@ static func blocked() -> PackedVector2Array:
 	var layout: PlaceLayout = load(LAYOUT) as PlaceLayout
 	if layout != null:
 		for p: PlacePiece in layout.pieces:
-			if p.kind != PlacePiece.Kind.GATHER:
+			if is_man_made(p):
 				_blocked.append(Vector2(p.position.x, p.position.z))
 		for b: BuildingSlot in layout.buildings:
 			_blocked.append(Vector2(b.position.x, b.position.z))
@@ -133,6 +136,14 @@ static func spot_open(state: GameState, spot: String) -> bool:
 	return area < 0 or area_done(state, area)
 
 
+static func is_man_made(p: PlacePiece) -> bool:
+	var path: String = p.model.resource_path if p.model != null else ""
+	for word: String in MAN_MADE:
+		if path.contains(word):
+			return true
+	return false
+
+
 ## The objects covering an area (the same every time): [{i, kind, model, pos, yaw, scale}].
 static func objects(area: int) -> Array:
 	if _objects.has(area):
@@ -147,6 +158,13 @@ static func objects(area: int) -> Array:
 	for k: Variant in kinds:
 		total += float(KINDS[k].weight)
 	var stops: PackedVector2Array = blocked()
+	var layout: PlaceLayout = load(LAYOUT) as PlaceLayout
+	var paths: Array[Rect2] = []  # (the mountain's paths stay walkable)
+	if layout != null:
+		for st: Rect2 in layout.streets:
+			paths.append(st.grow(1.2))
+		if layout.street.size != Vector2.ZERO:
+			paths.append(layout.street.grow(1.2))
 	var nx: int = int(r.size.x / CELL)
 	var ny: int = int(r.size.y / CELL)
 	for gy: int in ny:
@@ -155,7 +173,7 @@ static func objects(area: int) -> Array:
 				continue
 			var at := r.position + Vector2((gx + 0.5) * r.size.x / nx, (gy + 0.5) * r.size.y / ny) \
 				+ Vector2(rng.randf_range(-0.9, 0.9), rng.randf_range(-0.9, 0.9))
-			var near: bool = false
+			var near: bool = paths.any(func(pr: Rect2) -> bool: return pr.has_point(at))
 			for s: Vector2 in stops:
 				if s.distance_to(at) < KEEP_CLEAR:
 					near = true

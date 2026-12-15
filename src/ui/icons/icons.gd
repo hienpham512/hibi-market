@@ -367,7 +367,7 @@ static var _materials: Dictionary = {}
 static func line_texture(id: String) -> Texture2D:
 	if _line_cache.has(id):
 		return _line_cache[id]
-	var path: String = LINE_DIR + id + ".svg"
+	var path: String = LINE_DIR + String(SAME_PICTURE.get(id, id)) + ".svg"
 	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	_line_cache[id] = tex
 	return tex

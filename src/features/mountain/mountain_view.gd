@@ -128,16 +128,27 @@ func _sign_spot(area: int) -> Vector2:
 	return r.get_center()
 
 
-## The mountain's own gathering spots (they grow back) show only where an area is cleared (or outside the areas).
+## The mountain's own gathering spots (they grow back) show only where an area is cleared (or outside the areas); its
+## natural scenery (rocks, trees, grass) gives way to the objects of an area shown and not cleared yet, and comes back
+## once it is. Its paths, signs, lanterns and shrine always stay.
 func _gather_spots() -> void:
 	if place == null or place.layout == null:
 		return
+	var shown: Array[int] = []
+	for a: Variant in game.mountain.get("open", [MountainClear.FIRST]):
+		shown.append(int(a))
+		for n: int in MountainClear.neighbours(int(a)):
+			shown.append(n)
 	for i: int in place.layout.pieces.size():
 		var piece: PlacePiece = place.layout.pieces[i]
-		if piece.kind != PlacePiece.Kind.GATHER or i >= place.piece_nodes.size() or place.piece_nodes[i] == null:
+		if i >= place.piece_nodes.size() or place.piece_nodes[i] == null or MountainClear.is_man_made(piece):
 			continue
 		var area: int = MountainClear.area_at(Vector2(piece.position.x, piece.position.z))
-		(place.piece_nodes[i] as Node3D).visible = area < 0 or MountainClear.area_done(game, area)
+		var done: bool = area < 0 or MountainClear.area_done(game, area)
+		if piece.kind == PlacePiece.Kind.GATHER:
+			(place.piece_nodes[i] as Node3D).visible = done
+		else:
+			(place.piece_nodes[i] as Node3D).visible = done or not shown.has(area)
 
 
 ## Whether a gathering spot is out (its area cleared).

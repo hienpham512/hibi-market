@@ -88,7 +88,7 @@ func _ready() -> void:
 		money.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, UiPanel.TEXT))
 	col.add_child(money)
 	var grid := GridContainer.new()
-	grid.columns = 3
+	grid.columns = 4 if items.size() + decor.size() > 6 else 3  # (8 goods in two rows)
 	grid.add_theme_constant_override(&"h_separation", 26)
 	grid.add_theme_constant_override(&"v_separation", 10)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

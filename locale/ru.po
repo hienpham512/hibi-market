@@ -7131,6 +7131,9 @@ msgstr "Рыба пуглива: попробуйте через %s."
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "Рыбаки каждый день продают часть улова.\nПокупайте здесь рыбу для блюд, где она нужна; улов меняется в течение дня."
 
+msgid "The fishing boats are at sea: they come in when the cargo ship sails, in %s."
+msgstr "Рыбацкие лодки в море: вернутся, когда уйдёт грузовой корабль, через %s."
+
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "Рыбацкие лодки вернулись: свежая морская рыба в порту"
 

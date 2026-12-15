@@ -14980,7 +14980,7 @@ func open_port(at_tab: int = 0) -> void:
 func _boats_away_note(win: CatalogWindow) -> bool:
 	if Ships.boats_in(game):
 		return false
-	win.note(tr("Back when the cargo ship sails again.") + "  " + tr("back in %s") % _time(int(Ships.phase("cargo", game.now()).left)))
+	win.note(tr("The fishing boats are at sea: they come in when the cargo ship sails, in %s.") % _time(int(Ships.phase("cargo", game.now()).left)))
 	return true
 
 

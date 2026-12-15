@@ -5,7 +5,7 @@ hides a chest and has its own rare animal; a Mountain permit from the town hall 
 whole mountain cleared. Chose: hold to clear; 3×3 areas (deed + Town level); cleared areas get the old gathering spots
 back; Gathering helpers chip in slowly.
 
-## Built (not yet run: the owner was playing)
+## Built and checked (461 tests pass; pictures on a copy of the owner's save)
 - `src/features/mountain/mountain_clear_rules.gd` (MountainClear): areas, objects drawn from the area's number (away from
   the mountain's own scenery), swings (the player's pace ~5/s checked), clearing (one tool use, finds), the chest (under
   one object), the rare animal (half cleared, once a game day, the net), opening an area (beside a cleared one, a
@@ -20,10 +20,12 @@ back; Gathering helpers chip in slowly.
 - `data/items/mountain_permit.tres` (kept: never shelved or sold); its picture is the land deed's for now.
 - `tests/unit/test_mountain_clear.gd`.
 
-## To check when the game can run
-- The tests; pictures of the mountain: how dense the objects are, their sizes (the cave and the pond scaled down by
-  guess), that nothing stands on the paths, the ring, the sign, the chest, the animal.
-- Frame rate on the mountain with ~3 areas of objects shown.
+## Checked
+- 235 objects shown (the open area and its four neighbours), 50–55 fps on the copy; the ground covered (one object every
+  3.3 m, 10% bare), the path and the man-made pieces kept clear; the natural scenery hidden where objects stand, back once
+  an area is cleared. The hold ring (40%) over an object. docs/screenshots/d772_*.png (local only).
+- Not yet seen: the chest, the rare animal and the closed-area sign in a picture (they need an area half or fully
+  cleared); the owner's own feel of holding (5 swings a second; a big tree a minute).
 
 ## Later / nits
 - The permit's own picture (now the land deed's).
