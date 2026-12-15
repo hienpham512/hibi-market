@@ -4629,6 +4629,9 @@ msgstr "没有种子：农场门口阿珠的商店有卖。"
 msgid "No seller there yet."
 msgstr "那里还没有售货员。"
 
+msgid "No shop takes it: you collect"
+msgstr "没有店收：需自己收取"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "没有技能点了：每升一级城镇等级得一点。"
 
@@ -8387,6 +8390,9 @@ msgstr "游客会付一点钱，氛围 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "工资每天 %d銭"
+
+msgid "you collect"
+msgstr "自己收取"
 
 msgid "×%d"
 msgstr "×%d"

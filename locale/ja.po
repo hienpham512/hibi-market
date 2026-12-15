@@ -4629,6 +4629,9 @@ msgstr "種がありません。農園の入口のたまの店で売っていま
 msgid "No seller there yet."
 msgstr "まだ売り子がいません。"
 
+msgid "No shop takes it: you collect"
+msgstr "扱う店なし：自分で受け取る"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "スキルポイントがありません。町レベルが上がるたびに1つもらえます。"
 
@@ -8387,6 +8390,9 @@ msgstr "来客が少しお金を落とし、雰囲気 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "給料 1日%d銭"
+
+msgid "you collect"
+msgstr "自分で受け取る"
 
 msgid "×%d"
 msgstr "×%d"

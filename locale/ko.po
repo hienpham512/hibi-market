@@ -4629,6 +4629,9 @@ msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 msgid "No seller there yet."
 msgstr "아직 판매원이 없어요."
 
+msgid "No shop takes it: you collect"
+msgstr "받는 가게 없음: 직접 거두기"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "스킬 포인트가 없어요. 마을 레벨마다 하나씩 생겨요."
 
@@ -8387,6 +8390,9 @@ msgstr "방문객이 조금씩 내고, 분위기 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "급여 하루 %d銭"
+
+msgid "you collect"
+msgstr "직접 거두기"
 
 msgid "×%d"
 msgstr "×%d"

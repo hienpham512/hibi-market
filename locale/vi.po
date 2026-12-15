@@ -4629,6 +4629,9 @@ msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bá
 msgid "No seller there yet."
 msgstr "Chưa có người bán ở đó."
 
+msgid "No shop takes it: you collect"
+msgstr "Không cửa hàng nhận: tự thu"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điểm."
 
@@ -8387,6 +8390,9 @@ msgstr "khách trả chút tiền, +%d bầu không khí"
 
 msgid "wages %d銭 a day"
 msgstr "lương %d銭 mỗi ngày"
+
+msgid "you collect"
+msgstr "tự thu"
 
 msgid "×%d"
 msgstr "×%d"

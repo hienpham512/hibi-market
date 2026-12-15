@@ -4629,6 +4629,9 @@ msgstr "Kein Saatgut: Tamas Hofladen am Tor verkauft welches."
 msgid "No seller there yet."
 msgstr "Noch kein Verkäufer dort."
 
+msgid "No shop takes it: you collect"
+msgstr "Kein Laden nimmt es: selbst abholen"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Keine Fähigkeitspunkte mehr: einer pro Stadtstufe."
 
@@ -8387,6 +8390,9 @@ msgstr "Besucher zahlen etwas, +%d Atmosphäre"
 
 msgid "wages %d銭 a day"
 msgstr "Löhne %d銭 pro Tag"
+
+msgid "you collect"
+msgstr "selbst abholen"
 
 msgid "×%d"
 msgstr "×%d"

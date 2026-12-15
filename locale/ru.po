@@ -4629,6 +4629,9 @@ msgstr "Нет семян: их продаёт лавка Тамы у ворот
 msgid "No seller there yet."
 msgstr "Продавца там ещё нет."
 
+msgid "No shop takes it: you collect"
+msgstr "Ни одна лавка не берёт: забирайте сами"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Нет очков навыков: одно за каждый уровень города."
 
@@ -8387,6 +8390,9 @@ msgstr "гости немного платят, +%d атмосферы"
 
 msgid "wages %d銭 a day"
 msgstr "жалованье %d銭 в день"
+
+msgid "you collect"
+msgstr "забираете сами"
 
 msgid "×%d"
 msgstr "×%d"

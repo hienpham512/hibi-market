@@ -4629,6 +4629,9 @@ msgstr "Pas de graines : la boutique de Tama, à l'entrée de la ferme, en vend.
 msgid "No seller there yet."
 msgstr "Pas encore de vendeur."
 
+msgid "No shop takes it: you collect"
+msgstr "Aucune boutique : à récupérer"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Plus de points de compétence : un par niveau de ville."
 
@@ -8387,6 +8390,9 @@ msgstr "les visiteurs paient un peu, +%d d'ambiance"
 
 msgid "wages %d銭 a day"
 msgstr "salaires %d銭 par jour"
+
+msgid "you collect"
+msgstr "à récupérer"
 
 msgid "×%d"
 msgstr "×%d"

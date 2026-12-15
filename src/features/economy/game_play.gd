@@ -13771,7 +13771,11 @@ func _fill_tetsu_order(w: CatalogWindow, market: MarketBase, part: String) -> vo
 		var known: bool = int(game.lifetime.get("catch_" + String(item.id), 0)) > 0
 		var id: String = String(item.id)
 		var chosen: bool = _tetsu_pick.has(id)
-		var c: Button = w.card(id, tr(item.display_name) if known else "？", (tr("Chosen") if chosen else tr("Choose")) if known
+		# (D739, the owner: "this Tetsu doesn't go to deliver his fish: why?": his bag was full of pond turtles, which no
+		# shop sells: such a catch is marked, so the player knows they collect it themselves)
+		var no_shop: bool = known and _tetsu_places(market, [id]).is_empty()
+		var c: Button = w.card(id, tr(item.display_name) if known else "？", ((tr("Chosen") if chosen else tr("Choose"))
+			+ ("  ·  " + tr("you collect") if no_shop else "")) if known
 			else tr("Catch it yourself first"), known and (chosen or _tetsu_pick.size() < most), func() -> void:
 				if _tetsu_pick.has(id):
 					_tetsu_pick.erase(id)
@@ -13782,6 +13786,8 @@ func _fill_tetsu_order(w: CatalogWindow, market: MarketBase, part: String) -> vo
 		if not known:
 			for pic: Node in c.find_children("*", "TextureRect", true, false):
 				(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
+		if no_shop:
+			c.tooltip_text = tr(item.display_name) + "\n" + tr("No shop takes it: you collect")
 		if chosen:  # (D701, the owner: "the selected ones aren't clear: highlight them"): a green glowing frame and a tick
 			_mark_chosen(c)
 

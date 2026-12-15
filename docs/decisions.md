@@ -8198,3 +8198,8 @@ plaque. (Seen on the owner's save: the tea house's stools and tables.)
 ## D738 — Night sellers at a counter not too big (15 Dec 2026)
 The owner: "the seller is too big: it covers the seats". A night spirit selling at a shop is at most 1.3x (2.5x on the
 farm stays); its name plate follows its float, not counted twice.
+
+## D739 — What no shop takes is marked in Tetsu's What to catch (15 Dec 2026)
+The owner: "this Tetsu doesn't go to deliver his fish: why?". His bag held 12 pond turtles, which no shop sells (a
+creature): with nowhere to take them he waits for the player to collect (told by the bag-full notice). In What to
+catch, a catch no shop in the market takes reads "you collect" (its tooltip says why), so the choice is clear.
