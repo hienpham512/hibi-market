@@ -5172,8 +5172,14 @@ msgstr "Apri il libro dei clienti (B)"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Apri la casa colonica e il suo Costruisci: metti i mobili."
 
+msgid "Open the land office"
+msgstr "Apri l'ufficio terreni"
+
 msgid "Open the market once to see your places here."
 msgstr "Apri il mercato una volta per vedere qui i tuoi negozi."
+
+msgid "Open the market shop"
+msgstr "Apri il negozio del mercato"
 
 msgid "Open the river"
 msgstr "Aprire il fiume"

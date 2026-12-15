@@ -407,6 +407,52 @@ func open_goal_guide(at: int = 0) -> void:
 	open_window(w)
 
 
+## D779 (the owner: "the chapter window should also have the button that opens the right window and section"): a
+## chapter goal as the day's challenge that leads to the same place, for its "Go there" buttons ({} when none fits).
+func _goal_as_task(g: GoalData) -> Dictionary:
+	var k: String = String(g.kind)
+	if k.begins_with("build_"):
+		var what: String = k.trim_prefix("build_")
+		if MarketRules.farm_building(what) != null:
+			return {"kind": "build_farm", "item": what}
+		if game.town_types.has(StringName(what)):
+			return {"kind": "build_town", "item": what}
+		if what == "home":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.HOME)}
+		if what == "attraction":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.SERVICE)}
+	if k.begins_with("make_"):
+		return {"kind": "make_item", "item": k.trim_prefix("make_")}
+	if k.begins_with("plant_") and k != "plant_tree" or k.begins_with("grow_"):
+		return {"kind": "grow_item", "item": k.trim_prefix("plant_").trim_prefix("grow_")}
+	match k:
+		"bridges":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.BRIDGE)}
+		"residents", "resident":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.HOME)}
+		"restaurants", "stall_level", "upgrade":
+			return {"kind": "shop_section", "item": str(BuildPieceData.Category.STALL)}
+		"place_decor", "place_lantern":
+			return {"kind": "decorate", "item": ""}
+		"sell", "stock":
+			return {"kind": "sell_any", "item": ""}
+		"sell_night":
+			return {"kind": "sell_night", "item": ""}
+		"order":
+			return {"kind": "orders", "item": ""}
+		"fish", "fishers":
+			return {"kind": "catch", "item": ""}
+		"waters", "market_land":
+			return {"kind": "land_office", "item": ""}
+		"helpers_day", "helpers_night":
+			return {"kind": "staff", "item": ""}
+		"pens":
+			return {"kind": "build_farm", "item": "chicken_coop"}
+		"harvest", "plant", "till", "plant_tree", "farm_plots", "rush_field", "rush_make":
+			return {"kind": "plots", "item": ""}
+	return {}
+
+
 func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 	if game.goals_done.has(String(g.id)):
 		w.note(tr("Done!"))
@@ -465,6 +511,9 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		line.add_child(text)
 		w.row(line)
+	var as_task: Dictionary = _goal_as_task(g)  # (D779, the owner: "the chapter window should have the button too")
+	if not as_task.is_empty():
+		_task_goes(w, as_task)
 	var tip_text: String = GoalGuide.tip(g)  # (D628, the owner: "add tips for players, in every task")
 	if not tip_text.is_empty():
 		var tip_row := HBoxContainer.new()
@@ -11165,6 +11214,23 @@ func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
 			goes.append([tr("Go to the market"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")])
+		"shop_section":  # (D779: a section of the market shop: item is its piece category)
+			var sec: int = MarketBuilder.section_of(int(item))
+			goes.append([tr("Open the market shop"), "shop", func() -> void:
+				close_window()
+				places.switch_to(&"market")
+				builder.open_shop_direct(sec)])
+		"land_office":
+			goes.append([tr("Open the land office"), "land", func() -> void:
+				close_window()
+				places.switch_to(&"market")
+				var mk := places.places.get(&"market") as MarketBase
+				if mk != null:
+					open_land_office(mk)])
+		"staff":
+			goes.append([tr("Staff"), "person", func() -> void:
+				close_window()
+				open_staff()])
 	if goes.is_empty():
 		return
 	var row := HFlowContainer.new()

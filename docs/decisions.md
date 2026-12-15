@@ -8448,3 +8448,10 @@ The owner: "as on the farm, the player can't open a 2nd same shop if the first i
 (a stall, store or restaurant) can't be bought again while one waits in storage or one standing is below its top
 level, nor two at once (`pay_build_cart` refuses: shop_waiting, shop_upgrade); its card in the market shop says why
 ("Place the one you have first" / "Upgrade it fully first"), as Tama's farm store does. Shops already built stay.
+
+## D779 — Chapter goals have the "Go there" buttons too (15 Dec 2026)
+The owner: "the chapter window should also have the button that opens the right window and section". Each chapter
+goal is read as the day's challenge leading to the same place (`_goal_as_task`) and shows its buttons: build a shop (the
+market shop's section, its card blinking), build on the farm (Tama's store), make or grow a good (where it comes from),
+fish, decorate, sell, orders, staff; new ones: a market shop section (homes, services, bridges, shops) and the land
+office.

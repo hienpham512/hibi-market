@@ -5172,8 +5172,14 @@ msgstr "打开客人图鉴（B）"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "打开农舍及其建造：摆放家具。"
 
+msgid "Open the land office"
+msgstr "打开土地事务所"
+
 msgid "Open the market once to see your places here."
 msgstr "打开一次集市，这里就会显示你的店铺。"
+
+msgid "Open the market shop"
+msgstr "打开市场商店"
 
 msgid "Open the river"
 msgstr "开放河流"

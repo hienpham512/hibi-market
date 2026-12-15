@@ -5172,8 +5172,14 @@ msgstr "Mở sổ tay khách hàng (B)"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Mở nhà nông và Xây dựng: đặt đồ nội thất."
 
+msgid "Open the land office"
+msgstr "Mở văn phòng đất đai"
+
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
+
+msgid "Open the market shop"
+msgstr "Mở cửa hàng chợ"
 
 msgid "Open the river"
 msgstr "Mở sông"

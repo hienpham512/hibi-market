@@ -5172,8 +5172,14 @@ msgstr "Открыть книгу гостей (B)"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Откройте дом и его Стройку: расставьте мебель."
 
+msgid "Open the land office"
+msgstr "Открыть земельную контору"
+
 msgid "Open the market once to see your places here."
 msgstr "Откройте рынок хотя бы раз, чтобы увидеть здесь свои лавки."
+
+msgid "Open the market shop"
+msgstr "Открыть лавку рынка"
 
 msgid "Open the river"
 msgstr "Открыть реку"

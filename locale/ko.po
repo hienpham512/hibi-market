@@ -5172,8 +5172,14 @@ msgstr "손님 도감 열기 (B)"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "농가를 열고 건설: 가구를 놓으세요."
 
+msgid "Open the land office"
+msgstr "토지 사무소 열기"
+
 msgid "Open the market once to see your places here."
 msgstr "시장을 한 번 열면 여기에 보여요."
+
+msgid "Open the market shop"
+msgstr "시장 가게 열기"
 
 msgid "Open the river"
 msgstr "강 열기"

@@ -5172,8 +5172,14 @@ msgstr "お客さま図鑑を開く（B）"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "農家に入って「建てる」：家具を置きます。"
 
+msgid "Open the land office"
+msgstr "土地事務所を開く"
+
 msgid "Open the market once to see your places here."
 msgstr "一度市場を開くと、ここに表示されます。"
+
+msgid "Open the market shop"
+msgstr "市場のお店を開く"
 
 msgid "Open the river"
 msgstr "川を開く"
