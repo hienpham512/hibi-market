@@ -122,7 +122,8 @@ static func normal_seconds(state: GameState, recipe: RecipeData, count: int) -> 
 static func price(state: GameState, recipe: RecipeData, count: int, speed: int) -> Vector2i:
 	var whole: int = normal_seconds(state, recipe, count)
 	var saved: float = whole * clampi(speed, 0, 100) / 100.0
-	var coins: int = maxi(10, int(ceil(saved / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE * PREMIUM)))
+	# (the least it costs grows with the speed: 5, 10, 15 coins, Instant 20; a short job still costs more the faster)
+	var coins: int = maxi(clampi(speed, 0, 100) / 5, int(ceil(saved / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE * PREMIUM)))
 	var kokoro: int = maxi(1, int(ceil(float(whole) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE))) if speed >= 100 else 0
 	return Vector2i(coins, kokoro)
 

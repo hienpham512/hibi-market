@@ -8309,7 +8309,7 @@ kokorozuke." Asked: a slider 10–90%; up to 3 goods on sale per kind of shop; a
 ## D758 — Sales challenges sized to what the town can sell (15 Dec 2026)
 The owner: "why does the number keep going up? It should depend on the level, the shops, the staff and the citizens"
 (Sell 2029 goods asked; 364 sold the day before). It was (40 + level × 6) × half of every lot (homes and services too).
-Now DailyOrders.sell_target: each selling shop (8 + level), each seller there 6, each citizen 2 (a kind of shop: only
+Now DailyOrders.sell_target: each selling shop (4 + level / 2), each seller there 3, each citizen 1 (first tried 8 + level, 6, 2: 918 for the owner's town, still too many) (a kind of shop: only
 its shops and sellers). An old day's larger target is brought down to it, once.
 
 ## D759 — The Goods stall can be built; workshops named on the info card (15 Dec 2026)
@@ -8318,3 +8318,11 @@ Tama's farm store (Factories), placed with Build" (and the pen's own name). Chec
 tsukemono, candles, cloth, wool, dye, charcoal, soap, beeswax…) were for a Goods stall nothing built (asked: add it).
 The market shop's Shops sells a Goods stall (品, 90 coins, level 2), on the pottery stall's model until it has its own.
 "Sold at" names only shops that can be built. The Priority window uses the workshops' own names too.
+
+Priority making's least price grows with the speed (5, 10, 15 coins; Instant 20): a short job's 25/50/75% all cost 10
+before (seen in the picker).
+
+## D760 — Sale and Priority order open from the window, not the button (15 Dec 2026)
+The owner's log on clicking Sale: "Lambda capture at index 0 was freed … Cannot call method 'get_tree' on a null value"
+(sale_picker.gd:24). The window patches its rows in place, freeing the button the click came from; the sale sheet and the
+priority-order sheet now open from the open window (else the HUD). My pictures opened the sheets directly and missed it.

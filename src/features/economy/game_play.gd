@@ -4138,7 +4138,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		var b: Button = UiStyle.button(tr("Priority order…"), 11)
 		var recipe: RecipeData = rc
 		b.pressed.connect(func() -> void:
-			MakePicker.open(b, game, recipe, func(n: int, s: int) -> void:
+			MakePicker.open(_picker_host(), game, recipe, func(n: int, s: int) -> void:
 				var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
 				if r.accepted:
 					_sound(&"coin" if bool(r.data.get("instant", false)) else &"pop")
@@ -4153,6 +4153,11 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		w.note(tr("No workshop on the farm yet: build one at Tama's store."))
 
 
+## D760: what a sheet opens from: the open window (it outlives its rows), else the HUD.
+func _picker_host() -> Node:
+	return _window if _window != null and is_instance_valid(_window) and _window.is_inside_tree() else hud
+
+
 ## D757: a good's sale button: "Sale" or, on sale, "−30%" in gold; it opens the sale slider.
 func _sale_button(item: ItemData) -> Button:
 	var pct: int = PriorityRules.sale_pct(game, String(item.id))
@@ -4165,7 +4170,9 @@ func _sale_button(item: ItemData) -> Button:
 		b.add_theme_color_override(&"font_hover_color", Color("ffe6b0"))
 	var good: ItemData = item
 	b.pressed.connect(func() -> void:
-		SalePicker.open(b, good, MarketRules.sell_price(game, good), PriorityRules.sale_pct(game, String(good.id)), func(v: int) -> void:
+		# (D760, the owner's log "Lambda capture was freed" on Sale: the window patches its rows in place, freeing this
+		# button: the sheet opens from the window that stays, never from the button)
+		SalePicker.open(_picker_host(), good, MarketRules.sell_price(game, good), PriorityRules.sale_pct(game, String(good.id)), func(v: int) -> void:
 			var r: BackendResult = await ask(&"set_sale", {"item": String(good.id), "pct": v})
 			if r.accepted:
 				_sound(&"pop")
@@ -10426,8 +10433,8 @@ func _show_day_orders() -> void:
 			await Backend.submit(BackendRequest.new(&"daily_new", {}))
 			_day_asking = false
 		d = game.day_orders
-	if int(d.get("fixed_day3", -1)) != int(d.get("day", -2)):  # (D749, D752: an old day's impossible challenge, once a day)
-		d["fixed_day3"] = int(d.get("day", -2))
+	if int(d.get("fixed_day4", -1)) != int(d.get("day", -2)):  # (D749, D752: an old day's impossible challenge, once a day)
+		d["fixed_day4"] = int(d.get("day", -2))
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])

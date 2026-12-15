@@ -132,7 +132,8 @@ func _in_season(id: String, need: int = 0) -> bool:
 
 ## D758 (the owner: "why does the number keep going up? It should depend on the level, the shops, the staff and the
 ## citizens the player has"; 2029 asked, 364 sold the day before): about a day's sales for what the town has: each
-## selling shop (8 + level), each seller there 6 more, each citizen 2 (a family: only its shops and their sellers).
+## selling shop (4 + level / 2), each seller there 3 more, each citizen 1 (a family: only its shops and their sellers);
+## the owner's town (26 shops, ~50 sellers, 24 citizens, level 13) about 430, a little over a good day (364).
 static func sell_target(state: GameState, family: String = "") -> int:
 	var lv: int = maxi(state.level, 1)
 	var shops: int = 0
@@ -146,7 +147,7 @@ static func sell_target(state: GameState, family: String = "") -> int:
 		shops += 1
 		sellers += state.sellers_at(String(slot), true).size()
 	var people: int = mini(state.housing(), GameState.MAX_CITIZENS) if family.is_empty() else 0
-	return maxi(20 if family.is_empty() else 10, shops * (8 + lv) + sellers * 6 + people * 2)
+	return maxi(20 if family.is_empty() else 10, shops * (4 + lv / 2) + sellers * 3 + people)
 
 
 func _candidates(rng: RandomNumberGenerator) -> Array:
