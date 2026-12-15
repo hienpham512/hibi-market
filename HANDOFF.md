@@ -11,6 +11,10 @@
   pharmacy (D795); bamboo fences on the mountain (D797); sales pull customers (D798); farm camera past the lake (D800).
 - Still to do: the Inari shrine's and the 48 keepsakes' own pictures (D794: the capture command is in
   docs/progress/mountain-clearing.md); D790 ground patches and D776 UI sweep probes not yet run.
+- Later the same night (D812-D816): farm land in Tama's store (Land, a map) with the fence following owned land;
+  stream-only farm water; decoration tasks; farmhouse shop crash fixed (tools/smoke/farmhouse_buttons.gd presses
+  every farmhouse button); order tasks count every order (2/3/5/6); the sickle picks trees anywhere; orders filled
+  item by item with Fill all (filled goods leave the storehouse). 465 tests pass; pictures d812/d816 checked.
 - Owner decisions pending: merge/push; the gatherer's contract length (one game day = 24 real min) and shift lengths.
 
 ## Latest — 15 Dec, evening (D753-D772, branch `feature/build-polish`, not merged or pushed)
