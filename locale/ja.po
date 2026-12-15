@@ -2697,6 +2697,9 @@ msgstr "注文50件"
 msgid "Fifty sold to spirits"
 msgstr "妖怪に五十個売った"
 
+msgid "Fill"
+msgstr "入れる"
+
 msgid "Fill %d neighbours' requests"
 msgstr "ご近所の頼みを%d件かなえる"
 
@@ -2712,6 +2715,12 @@ msgstr "注文を5件こなす"
 msgid "Fill 6 orders"
 msgstr "注文を6件こなす"
 
+msgid "Fill all"
+msgstr "全部入れる"
+
+msgid "Fill all and deliver"
+msgstr "全部入れて届ける"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "倉庫にある品で棚をいっぱいにします。"
 
@@ -2726,9 +2735,6 @@ msgstr "棚をいっぱいに"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "「棚を満たす」で売る物をすべて、できるだけ多く、特売品から並べます。"
-
-msgid "Fill the order"
-msgstr "注文に応える"
 
 msgid "Filled a board order"
 msgstr "掲示板の注文を納めた"
@@ -5906,6 +5912,9 @@ msgstr "品物を棚に並べると、お客さんが並んで一人ずつ買っ
 
 msgid "Put it back (Esc)"
 msgstr "戻す (Esc)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "今注文に入れます：倉庫から出るので、ほかの人は使えません"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "棚に並べる：それを売る店を開き、品書きで加えます（売り子に補充させても）。"

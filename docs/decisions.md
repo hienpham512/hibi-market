@@ -8732,3 +8732,16 @@ farmhouse card's "piece" (its furniture id, a String) as a BuildPieceData, on ev
 The owner (on "Fill 10 merchant boat orders"): "this should count every kind of order; 10 is too much". Chapter goals
 of kind order count the order board, customers' orders delivered, neighbours' wishes, the Import shop's asks and ship
 crates. Targets: 2, 3, 5 (was 8), 6 (was 10); their names "Fill N orders"; the guide says what counts.
+
+## D815 — The sickle picks trees too (15 Dec 2026)
+The owner: "with the sickle in hand it can harvest the trees too, and clicking a tree puts the sickle in hand". Trees
+planted anywhere on the farm: with the sickle in hand, passing over a ripe one picks it (orchard plots already did);
+clicking a ripe one puts the sickle in hand and picks it. A tree waiting for care isn't picked (its card shows the care).
+
+## D816 — Orders filled item by item, then Fill all (15 Dec 2026)
+The owner: "in orders, all need Fill all, and a Fill button on each item; once filled it leaves the storehouse, so the
+staff can't take it when there is no order keeper". Each good of a board order and of a taken order shows what is in
+the order / what it needs and a Fill under it: fill_order_item {list, id, item} puts in as many as the storehouse has,
+up to what is still needed (out of the storehouse: sellers, workshops and the staff don't use them). "Fill all" (the
+board) and "Fill all and deliver" (taken orders) take only what is still needed. What is in an order goes back to the
+storehouse when it is changed, cancelled or runs out. OrderRules.filled / still_needed / give_back. Test: test_order_fill.

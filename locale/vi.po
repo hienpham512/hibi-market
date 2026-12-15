@@ -2697,6 +2697,9 @@ msgstr "Năm mươi đơn"
 msgid "Fifty sold to spirits"
 msgstr "Bán cho yêu quái năm mươi món"
 
+msgid "Fill"
+msgstr "Nạp"
+
 msgid "Fill %d neighbours' requests"
 msgstr "Đáp ứng %d yêu cầu của hàng xóm"
 
@@ -2712,6 +2715,12 @@ msgstr "Hoàn thành 5 đơn"
 msgid "Fill 6 orders"
 msgstr "Hoàn thành 6 đơn"
 
+msgid "Fill all"
+msgstr "Nạp hết"
+
+msgid "Fill all and deliver"
+msgstr "Nạp hết và giao"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Lấp đầy mọi chỗ trên kệ bằng hàng trong kho."
 
@@ -2726,9 +2735,6 @@ msgstr "Bày đầy kệ"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "Lấp đầy kệ bày mọi thứ nơi đó bán, tối đa, hàng đặc biệt trước."
-
-msgid "Fill the order"
-msgstr "Giao đơn"
 
 msgid "Filled a board order"
 msgstr "Hoàn thành đơn trên bảng"
@@ -5906,6 +5912,9 @@ msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng ng
 
 msgid "Put it back (Esc)"
 msgstr "Cất lại (Esc)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "Đưa vào đơn ngay: món này rời kho nên không ai khác dùng được"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Bày lên kệ: mở quầy bán nó, Bày hàng, thêm vào (hoặc để người bán bổ sung)."

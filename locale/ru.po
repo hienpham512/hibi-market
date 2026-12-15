@@ -2697,6 +2697,9 @@ msgstr "Пятьдесят заказов"
 msgid "Fifty sold to spirits"
 msgstr "Пятьдесят продаж духам"
 
+msgid "Fill"
+msgstr "Положить"
+
 msgid "Fill %d neighbours' requests"
 msgstr "Выполните %d просьб соседей"
 
@@ -2712,6 +2715,12 @@ msgstr "Выполнить 5 заказов"
 msgid "Fill 6 orders"
 msgstr "Выполнить 6 заказов"
 
+msgid "Fill all"
+msgstr "Положить всё"
+
+msgid "Fill all and deliver"
+msgstr "Положить всё и доставить"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Заполнить каждое место на полке тем, что есть на складе."
 
@@ -2726,9 +2735,6 @@ msgstr "Заполнить полку"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "«Заполнить полку» выкладывает всё, что продаётся, по максимуму, спецпредложения первыми."
-
-msgid "Fill the order"
-msgstr "Выполнить заказ"
 
 msgid "Filled a board order"
 msgstr "Выполнил заказ с доски"
@@ -5906,6 +5912,9 @@ msgstr "Выложите товары на полку: покупатели вс
 
 msgid "Put it back (Esc)"
 msgstr "Убрать (Esc)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "Положить в заказ сейчас: оно уйдёт со склада, и никто другой его не возьмёт"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Выложите на полку: откройте лавку, где его продают, Выкладка, добавьте (или пусть пополнит продавец)."

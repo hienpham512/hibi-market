@@ -1222,10 +1222,8 @@ func _orders_board(w: CatalogWindow) -> void:
 		if not (order.get("off_season", []) as Array).is_empty():  # (#40: from the storehouse, out of season: pays more)
 			row.add_child(UiStyle.label(tr("Out of season ×1.5"), 9, Color("9fd3ff")))
 		for item: Variant in order.items:
-			var n: int = game.count(StringName(item))
-			var need: int = int(order.items[item])
-			have = have and n >= need
-			row.add_child(_good_link(Icons.amount(String(item), "%d/%d" % [n, need], 40.0, UiStyle.GOOD if n >= need else UiStyle.ERROR, true), String(item)))
+			have = have and game.count(StringName(item)) >= OrderRules.still_needed(order, String(item))
+			row.add_child(_order_good("orders", order, String(item)))  # (D816: what is in it, with its own Fill)
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
@@ -1233,10 +1231,10 @@ func _orders_board(w: CatalogWindow) -> void:
 		if int(order.fox) > 0:
 			row.add_child(Icons.amount("kokorozuke", str(int(order.fox)), 26.0))
 		row.add_child(_change_buttons("orders", String(order.get("id", ""))))  # (polish-02 #46)
-		var b: Button = Icons.round_button("orders", tr("Fill the order"), 46.0, &"primary")
+		var b: Button = Icons.round_button("orders", tr("Fill all"), 46.0, &"primary")
 		b.disabled = not have
 		b.pressed.connect(func() -> void: _fill(order))
-		row.add_child(b)
+		row.add_child(Icons.captioned(b, tr("Fill all"), 60.0))
 		w.row(row)
 
 
@@ -6388,13 +6386,10 @@ func _taken_row(o: Dictionary) -> Control:
 	goods.add_theme_constant_override(&"v_separation", 4)
 	var missing: Array = []
 	for id: Variant in o.items:
-		var have: int = game.count(StringName(id))
-		var need: int = int(o.items[id])
-		# (have / need, the have never past the need: "1/1 ✓", not "20/1")
-		goods.add_child(_good_link(Icons.amount(String(id), ("%d/%d ✓" if have >= need else "%d/%d") % [mini(have, need), need], 36.0,
-			UiStyle.GOOD if have >= need else UiStyle.ERROR, true), String(id)))
-		if have < need:
-			missing.append("%s ×%d" % [_thing_name(String(id)), need - have])
+		var short: int = OrderRules.still_needed(o, String(id)) - game.count(StringName(id))
+		goods.add_child(_order_good("taken", o, String(id)))  # (D816: what is in it, with its own Fill)
+		if short > 0:
+			missing.append("%s ×%d" % [_thing_name(String(id)), short])
 	mid.add_child(goods)
 	var ready: bool = OrderRules.ready_to_deliver(game, o)
 	var state_l: Label = _plain(tr("Ready to deliver") if ready else tr("Still missing: %s") % ", ".join(missing), 9,
@@ -6418,12 +6413,39 @@ func _taken_row(o: Dictionary) -> Control:
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
 	tools.add_child(_cancel_button(o))  # (D420; D437, the owner 13 Dec: "a taken order has no Change": only Cancel)
 	row.add_child(tools)
-	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
+	var b: Button = Icons.round_button("check", tr("Fill all and deliver"), 46.0, &"primary")
 	b.disabled = not ready  # (only lit when every good is there)
 	var id_text := String(o.id)
 	b.pressed.connect(func() -> void: _deliver(id_text))
 	row.add_child(Icons.captioned(b, tr("Deliver"), 56.0))
 	return row
+
+
+## D816 (the owner: "orders need Fill all and a Fill on each item; once filled it leaves the storehouse, so the staff
+## can't take it any more"): a good of an order: its picture with what is in the order / what it needs (✓ when it is
+## all in), and under it Fill (as many as the storehouse has, up to what is still needed).
+func _order_good(list: String, o: Dictionary, item: String) -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	var need: int = int(o.items[item])
+	var inside: int = OrderRules.filled(o, item)
+	var more: int = OrderRules.still_needed(o, item)
+	var can: bool = game.count(StringName(item)) >= more
+	var text: String = ("%d/%d ✓" % [need, need]) if more == 0 else ("%d/%d" % [inside, need])
+	col.add_child(_good_link(Icons.amount(item, text, 38.0, UiStyle.GOOD if more == 0 or can else UiStyle.ERROR, true), item))
+	if more > 0:
+		var f: Button = UiStyle.button(tr("Fill"), 9)
+		f.tooltip_text = tr("Put it in the order now: it leaves the storehouse, so nobody else uses it")
+		f.disabled = game.count(StringName(item)) <= 0
+		f.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var id := String(o.get("id", ""))
+		f.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"fill_order_item", {"list": list, "id": id, "item": item})
+			if r.accepted:
+				_sound(&"pop")
+				_refresh_window())
+		col.add_child(f)
+	return col
 
 
 func _deliver(id: String) -> void:
@@ -6994,6 +7016,18 @@ func _hover_farm() -> void:
 		return
 	if held.begins_with("sapling:"):  # (plant mode, like Hibi Town's: a ring under the mouse, green where it can grow)
 		_plant_ring(p, point)
+	if held == "sickle" and point != Vector3.INF:  # (D815, the owner: "the sickle in hand harvests the trees too")
+		var tree_key: String = free_tree_at(point)
+		if tree_key != _passed_tree:
+			_passed_tree = tree_key
+			if not tree_key.is_empty() and not _busy_trees.has(tree_key) and MarketRules.fruit_progress(game, tree_key) >= 1.0 \
+					and MarketRules.care_needed(game, tree_key).is_empty():
+				var holder: Node3D = _free_tree_node(p, tree_key)
+				if holder != null:
+					_busy_trees[tree_key] = true
+					await _pick_key(p, tree_key, holder.position + Vector3(0, 2.2, 0))
+					_busy_trees.erase(tree_key)
+				return
 	var hit: Dictionary = p.pick_at(point, true) if point != Vector3.INF else {}
 	var index: int = int(hit.index) if not hit.is_empty() and hit.type == "piece" else -1
 	if index == _passed:
@@ -8325,11 +8359,18 @@ func _plant_free(p: PlaceBase, point: Vector3) -> void:
 
 
 ## A tree on free ground: its fruit to pick, or how long it has left.
+var _passed_tree: String = ""
+var _busy_trees: Dictionary = {}
+
+
 func open_free_tree(p: PlaceBase, key: String) -> void:
 	var holder: Node3D = _free_tree_node(p, key)
 	if holder == null:
 		return
-	if MarketRules.fruit_progress(game, key) >= 1.0:
+	if MarketRules.fruit_progress(game, key) >= 1.0 and MarketRules.care_needed(game, key).is_empty():
+		hud.bubble.close()
+		hold("sickle")  # (D815, the owner: "clicking a ripe tree puts the sickle in hand": then sweep the others)
+		_passed_tree = key
 		_pick_key(p, key, holder.position + Vector3(0, 2.2, 0))
 		return
 	hud.bubble.open(holder.position + Vector3(0, 2.4, 0), p.camera, func(b: ActionBubble) -> void:
@@ -12101,7 +12142,7 @@ func _open_day_pack() -> void:
 ## thing the player can do. "" when everything is there.
 func order_short_reason(order: Dictionary) -> String:
 	for id: Variant in (order.get("items", {}) as Dictionary):
-		var need: int = int(order.items[id])
+		var need: int = OrderRules.still_needed(order, String(id))  # (D816: what is in it already counts)
 		var have: int = game.count(StringName(String(id)))
 		if have < need:
 			return tr("Missing %s ×%d") % [_thing_name(String(id)), need - have] + " → " + why_short(String(id))

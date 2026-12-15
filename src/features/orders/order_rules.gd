@@ -299,9 +299,26 @@ static func time_left(order: Dictionary, now: int) -> float:
 ## Has the storehouse everything the order wants?
 static func ready_to_deliver(game: GameState, order: Dictionary) -> bool:
 	for id: Variant in order.items:
-		if game.count(StringName(id)) < int(order.items[id]):
+		if game.count(StringName(id)) < still_needed(order, String(id)):
 			return false
 	return true
+
+
+## D816 (the owner: "orders need Fill all and a Fill on each item; once filled it leaves the storehouse, so the staff
+## can't take it any more"): how many of an item are already in the order (put in with its Fill), and how many more.
+static func filled(order: Dictionary, item: String) -> int:
+	return int((order.get("filled", {}) as Dictionary).get(item, 0))
+
+
+static func still_needed(order: Dictionary, item: String) -> int:
+	return maxi(0, int(order.items.get(item, 0)) - filled(order, item))
+
+
+## D816: what an order holds goes back to the storehouse (it was changed, cancelled or ran out).
+static func give_back(game: GameState, order: Dictionary) -> void:
+	for item: Variant in (order.get("filled", {}) as Dictionary):
+		game.add_item(StringName(String(item)), int(order.filled[item]))
+	order.erase("filled")
 
 
 ## How a customer's chance to come is weighed now: less while away after a run-out order; rare ones less during a

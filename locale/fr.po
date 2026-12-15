@@ -2697,6 +2697,9 @@ msgstr "Cinquante commandes"
 msgid "Fifty sold to spirits"
 msgstr "Cinquante ventes aux esprits"
 
+msgid "Fill"
+msgstr "Remplir"
+
 msgid "Fill %d neighbours' requests"
 msgstr "Exaucez %d demandes des voisins"
 
@@ -2712,6 +2715,12 @@ msgstr "Remplir 5 commandes"
 msgid "Fill 6 orders"
 msgstr "Remplir 6 commandes"
 
+msgid "Fill all"
+msgstr "Tout remplir"
+
+msgid "Fill all and deliver"
+msgstr "Tout remplir et livrer"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Remplit chaque place de l'étal avec ce qu'il y a dans l'entrepôt."
 
@@ -2726,9 +2735,6 @@ msgstr "Remplir l'étal"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "Remplir l'étagère met tout ce que vend le lieu, au maximum, les spéciaux d'abord."
-
-msgid "Fill the order"
-msgstr "Honorer la commande"
 
 msgid "Filled a board order"
 msgstr "A rempli une commande du tableau"
@@ -5906,6 +5912,9 @@ msgstr "Mettez des produits sur l'étal : les clients font la queue et achètent
 
 msgid "Put it back (Esc)"
 msgstr "Reposer (Échap)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "Le mettre dans la commande maintenant : il quitte l'entrepôt, personne d'autre ne l'utilise"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Mettez-le en rayon : ouvrez un étal qui le vend, Mise en place, ajoutez-le (ou laissez son vendeur réapprovisionner)."

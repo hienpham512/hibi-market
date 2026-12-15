@@ -2697,6 +2697,9 @@ msgstr "五十个订单"
 msgid "Fifty sold to spirits"
 msgstr "卖给妖怪五十件"
 
+msgid "Fill"
+msgstr "放入"
+
 msgid "Fill %d neighbours' requests"
 msgstr "完成%d个邻居的请求"
 
@@ -2712,6 +2715,12 @@ msgstr "完成5个订单"
 msgid "Fill 6 orders"
 msgstr "完成6个订单"
 
+msgid "Fill all"
+msgstr "全部放入"
+
+msgid "Fill all and deliver"
+msgstr "全部放入并交付"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "用仓库里的东西把货架摆满。"
 
@@ -2726,9 +2735,6 @@ msgstr "摆满货架"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "“补满货架”会把能卖的全摆上，每样尽量多，特价品优先。"
-
-msgid "Fill the order"
-msgstr "完成订单"
 
 msgid "Filled a board order"
 msgstr "完成了告示板订单"
@@ -5906,6 +5912,9 @@ msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位�
 
 msgid "Put it back (Esc)"
 msgstr "放回 (Esc)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "现在放入订单：它会离开仓库，别人就不会用掉"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "上架：打开卖它的摊位或商店，在设置中加入（或让店员补货）。"

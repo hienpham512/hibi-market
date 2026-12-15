@@ -2697,6 +2697,9 @@ msgstr "Cinquanta ordini"
 msgid "Fifty sold to spirits"
 msgstr "Cinquanta vendite agli spiriti"
 
+msgid "Fill"
+msgstr "Riempi"
+
 msgid "Fill %d neighbours' requests"
 msgstr "Soddisfa %d richieste dei vicini"
 
@@ -2712,6 +2715,12 @@ msgstr "Completa 5 ordini"
 msgid "Fill 6 orders"
 msgstr "Completa 6 ordini"
 
+msgid "Fill all"
+msgstr "Riempi tutto"
+
+msgid "Fill all and deliver"
+msgstr "Riempi tutto e consegna"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Riempie ogni posto dello scaffale con ciò che c'è nel magazzino."
 
@@ -2726,9 +2735,6 @@ msgstr "Riempi lo scaffale"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "Riempi scaffale mette tutto ciò che il posto vende, il massimo, le offerte prima."
-
-msgid "Fill the order"
-msgstr "Completa l'ordine"
 
 msgid "Filled a board order"
 msgstr "Ha evaso un ordine della bacheca"
@@ -5906,6 +5912,9 @@ msgstr "Metti i prodotti sullo scaffale: i clienti fanno la fila e comprano uno 
 
 msgid "Put it back (Esc)"
 msgstr "Rimetti (Esc)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "Mettilo ora nell'ordine: lascia il magazzino, nessun altro lo usa"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Mettilo sullo scaffale: apri una bancarella che lo vende, Allestimento, aggiungilo (o lascia che il venditore rifornisca)."

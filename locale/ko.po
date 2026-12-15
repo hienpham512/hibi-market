@@ -2697,6 +2697,9 @@ msgstr "주문 50건"
 msgid "Fifty sold to spirits"
 msgstr "요괴에게 오십 개 판매"
 
+msgid "Fill"
+msgstr "채우기"
+
 msgid "Fill %d neighbours' requests"
 msgstr "이웃의 부탁 %d건 들어주기"
 
@@ -2712,6 +2715,12 @@ msgstr "주문 5건 채우기"
 msgid "Fill 6 orders"
 msgstr "주문 6건 채우기"
 
+msgid "Fill all"
+msgstr "모두 채우기"
+
+msgid "Fill all and deliver"
+msgstr "모두 채우고 배달"
+
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "창고에 있는 물건으로 선반을 가득 채워요."
 
@@ -2726,9 +2735,6 @@ msgstr "선반 채우기"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "‘선반 채우기’는 파는 물건을 모두, 최대한 많이, 특가품부터 진열해요."
-
-msgid "Fill the order"
-msgstr "주문 처리"
 
 msgid "Filled a board order"
 msgstr "게시판 주문을 채웠어요"
@@ -5906,6 +5912,9 @@ msgstr "상품을 선반에 올리면 손님들이 줄을 서서 한 명씩 사�
 
 msgid "Put it back (Esc)"
 msgstr "되돌리기 (Esc)"
+
+msgid "Put it in the order now: it leaves the storehouse, so nobody else uses it"
+msgstr "지금 주문에 넣습니다: 창고에서 빠지므로 다른 사람이 쓰지 않습니다"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "진열하세요: 그걸 파는 가게를 열고 진열에 추가 (또는 판매원이 채우게)."

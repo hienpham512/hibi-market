@@ -289,7 +289,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1209,10 +1209,10 @@ func _fill_order(r: BackendRequest) -> BackendResult:
 	if order.is_empty():
 		return _no(&"bad_request")
 	for item: Variant in order.items:
-		if game.count(StringName(item)) < int(order.items[item]):
+		if game.count(StringName(item)) < OrderRules.still_needed(order, String(item)):
 			return _no(&"missing_ingredients")
 	for item: Variant in order.items:
-		game.add_item(StringName(item), -int(order.items[item]))
+		game.add_item(StringName(item), -OrderRules.still_needed(order, String(item)))  # (D816: what is in it already, kept)
 	game.orders.erase(order)
 	var paid: int = int(round(int(order.coins) * (1.0 + skill_bonus(game, "order_bonus"))))  # (polish-04 #40)
 	game.coins += paid
@@ -2825,7 +2825,7 @@ static func order_needs(state: GameState) -> Dictionary:
 	var want: Dictionary = {}
 	for o: Variant in state.taken:
 		for id: Variant in (o as Dictionary).get("items", {}):
-			want[String(id)] = int(want.get(String(id), 0)) + int(o.items[id])
+			want[String(id)] = int(want.get(String(id), 0)) + OrderRules.still_needed(o, String(id))  # (D816: what is in it already: no more)
 	for id: String in want.keys():
 		want[id] = int(want[id]) - state.count(StringName(id))
 		if int(want[id]) <= 0:
@@ -3135,6 +3135,8 @@ func _change_order(r: BackendRequest) -> BackendResult:
 		fresh.items = items
 		fresh.coins = maxi(int(old.coins), int(priced.coins))
 		fresh["off_season"] = OrderRules.off_season(game, items)
+	OrderRules.give_back(game, old)  # (D816: what was put in comes back)
+	fresh.erase("filled")
 	if pay == "coins":
 		game.coins -= price
 		game.spend("order_changes", price)
@@ -3228,6 +3230,31 @@ static func cancel_price(order: Dictionary) -> Dictionary:
 
 
 ## cancel_order {id}: a taken order called off, paid for; no heart lost, the customer not sent away.
+## D816: fill_order_item {list: "orders" (the board) or "taken", id, item}: as many of it as the storehouse has and the
+## order still needs go into the order (out of the storehouse: nobody else takes them now); refused when none.
+func _fill_order_item(r: BackendRequest) -> BackendResult:
+	var list: Array = game.orders if String(r.payload.get("list", "orders")) == "orders" else game.taken
+	var id := String(r.payload.get("id", ""))
+	var item := String(r.payload.get("item", ""))
+	var order: Dictionary = {}
+	for o: Variant in list:
+		if String((o as Dictionary).get("id", "")) == id:
+			order = o
+	if order.is_empty() or not (order.items as Dictionary).has(item):
+		return _no(&"bad_request")
+	var n: int = mini(game.count(StringName(item)), OrderRules.still_needed(order, item))
+	if n <= 0:
+		return _no(&"missing_ingredients")
+	game.add_item(StringName(item), -n)
+	var f: Dictionary = order.get("filled", {})
+	f[item] = int(f.get(item, 0)) + n
+	order["filled"] = f
+	game.notify()
+	var out := _ok()
+	out.data = {"item": item, "count": n, "left": OrderRules.still_needed(order, item)}
+	return out
+
+
 func _cancel_order(r: BackendRequest) -> BackendResult:
 	var order: Dictionary = _find_taken(String(r.payload.get("id", "")))
 	if order.is_empty():
@@ -3243,6 +3270,7 @@ func _cancel_order(r: BackendRequest) -> BackendResult:
 			return _no(&"not_enough_coins")
 		game.coins -= int(c.price)
 		game.spend("order_changes", int(c.price))
+	OrderRules.give_back(game, order)  # (D816)
 	game.taken.erase(order)
 	game.tally("cancelled")
 	var out := _ok()
@@ -3401,7 +3429,7 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	if not OrderRules.ready_to_deliver(game, order):
 		return _no(&"missing_ingredients")
 	for id: Variant in order.items:
-		game.add_item(StringName(id), -int(order.items[id]))
+		game.add_item(StringName(id), -OrderRules.still_needed(order, String(id)))  # (D816)
 	game.taken.erase(order)
 	var tip: int = 0
 	if not order.has("staff") and OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
@@ -3486,6 +3514,7 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 		var order: Dictionary = o
 		if int(order.ends) > game.now():
 			continue
+		OrderRules.give_back(game, order)  # (D816)
 		game.taken.erase(order)
 		var who := String(order.who)
 		if int(game.hearts.get(who, 0)) > 0:
