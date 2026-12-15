@@ -2447,9 +2447,9 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 	for step0: String in ["half", "all"]:
 		var need0: int = list.size() if step0 == "all" else int(ceil(list.size() / 2.0))
 		if found >= need0 and not game.books_claimed.has(book + ":" + step0):
-			w.row(_book_claim_banner(book, step0))
+			w.header(_book_claim_banner(book, step0))  # (D807, the owner: "put this on top": above the pages)
 	var head: Label = UiStyle.label(tr("Found %d of %d") % [found, list.size()], 11, Color("ffd27a"))
-	w.row(head)
+	w.header(head)
 	for step: String in ["half", "all"]:  # (the book's rewards)
 		var need: int = list.size() if step == "all" else int(ceil(list.size() / 2.0))
 		var claimed: bool = game.books_claimed.has(book + ":" + step)
@@ -2468,7 +2468,7 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			var st: String = step
 			b.pressed.connect(func() -> void: _claim_book(book, st))
 			line.add_child(b)
-		w.row(line)
+		w.header(line)
 	if book == "fish":  # (D665: the river's, the lake's, the sea's; each by rarity, its card in the rarity's colour)
 		var waters: Array = ["river", "lake", "sea"]
 		var rank := func(pg: Dictionary) -> int:

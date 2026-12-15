@@ -8648,3 +8648,10 @@ show its details". Instead of window by window, the shared pictures do it: Icons
 ingredients, recipes, rewards, costs, storehouse, ships…) and Icons.amount's picture open GamePlay.open_info for any id
 that has a details card (goods, farm items and tools, decorations, build pieces), with a pointing hand and "Details".
 A picture inside a button (an order card, a recipe card) leaves the click to the button; money and XP have no card.
+
+## D807 — Book rewards above the pages; the washi pages drawn at their size (15 Dec 2026)
+The owner: "put this (the claim banner) on top" and "the names need to show, in the player's language". The claim
+banner, "Found n of m" and the reward lines go in the window's header, above the pages (they were rows after them).
+WashiPage drew once before its card had a size, so no paper showed and the ink-coloured names were dark on dark: it
+fills the card (anchors and offsets) and draws again on resize; its 済 seal uses the game's font (kanji), not the
+fallback. The names were already translated (tr of each page's name).

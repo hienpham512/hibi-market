@@ -15,11 +15,13 @@ var seed_n: int = 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	show_behind_parent = false
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # (D807: the card's whole size)
+	resized.connect(queue_redraw)  # (D807: drawn again once the card has its size: it was drawn at none)
 
 
 func _draw() -> void:
+	if size.x < 20.0 or size.y < 20.0:
+		return
 	var r := Rect2(Vector2(3, 3), size - Vector2(6, 6))
 	draw_rect(r, PAPER if found else PAPER_DARK.darkened(0.1))
 	# paper fibres: short soft strokes, the same on each draw
@@ -49,6 +51,6 @@ func _draw() -> void:
 		draw_set_transform(at + Vector2(s, s) / 2.0, -0.12)
 		draw_rect(Rect2(-Vector2(s, s) / 2.0, Vector2(s, s)), Color(SEAL, 0.88))
 		draw_rect(Rect2(-Vector2(s, s) / 2.0 + Vector2(2, 2), Vector2(s - 4, s - 4)), Color(1, 0.92, 0.85, 0.6), false, 1.0)
-		var font: Font = ThemeDB.fallback_font
-		draw_string(font, Vector2(-7, 6), "済", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.95, 0.9))
+		var font: Font = get_theme_font(&"font", &"Label")  # (D807: the game's font, which has kanji)
+		draw_string(font, Vector2(-7, 5), "済", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.95, 0.9))
 		draw_set_transform(Vector2.ZERO)
