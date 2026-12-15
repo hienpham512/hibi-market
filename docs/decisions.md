@@ -8770,3 +8770,15 @@ farm's whole stream (Stream keeper), the whole mountain open (Mountain guardian)
 every trade), every animal pen (Friend of every animal), every factory (Master maker). Earned: the MilestoneCard
 (celebration, the gold crest, "Congratulations!", the title, the reward) with Claim or Later. ("Forest" read as the
 mountain's areas: the forest itself has nothing to unlock.) Test: test_milestones.
+
+## D820 — The endgame frame: cap 30, reward levels, gifts past the cap, the unlocks spread to 20 (15 Dec 2026)
+The owner approved docs/island.md ("yes, as written"; sea glass for the island; the endgame frame first). LevelTrack:
+- Town level stops at 30; XP past it becomes 5 kokorozuke every 2,000 XP (a toast); the HUD's bar shows the way to the
+  next gift.
+- Levels 21–30 give a reward each (3,000–10,000 coins, 10–30 kokorozuke, a decoration on even levels into build
+  mode's storage), claimed once by the level-up card (claim_level_reward {level}); level 30's card says XP turns into
+  gifts. Titles: "Pillar of the town" (level 25) and "Master of the market" (level 30).
+- The late unlocks spread past 12: the market's east terraces 13 (was 11) and east meadows 14 (was 12); the market's
+  sea 14 (was 12); the smokehouse 14 (was 9); the Imported goods store 15 (was 10); the bathhouse 17 (was 8). The
+  mountain's areas stay 6–20. The island (level 15) and chapters 13–18 come next (docs/island.md §6, steps 2–6).
+Test: test_level_track.

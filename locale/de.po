@@ -477,6 +477,9 @@ msgstr "Ein eingerichtetes Zimmer"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Ein Sammelvertrag dauert einen Spieltag und verlängert sich nicht selbst. Verlängere ihn, damit es zurück in den Wald geht."
 
+msgid "A gift for your experience: +%d心付"
+msgstr "Ein Geschenk für deine Erfahrung: +%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Ein Geschenk von %s: eine Schneelaterne zum Aufstellen (Lager)."
 
@@ -4515,6 +4518,9 @@ msgstr "Meister der Werkstätten"
 msgid "Master of the farm"
 msgstr "Herr des Hofes"
 
+msgid "Master of the market"
+msgstr "Meister des Markts"
+
 msgid "Master volume"
 msgstr "Gesamtlautstärke"
 
@@ -5693,6 +5699,9 @@ msgstr "Steg"
 
 msgid "Pier platform"
 msgstr "Stegplattform"
+
+msgid "Pillar of the town"
+msgstr "Säule der Stadt"
 
 msgid "Pine tree"
 msgstr "Kiefer"
@@ -7632,6 +7641,9 @@ msgstr "Das Tempeltor"
 msgid "The time moves to %s."
 msgstr "Die Zeit springt auf %s."
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "Die höchste Stufe: ab jetzt wird Erfahrung zu Kokorozuke-Geschenken"
+
 msgid "The town"
 msgstr "Die Stadt"
 
@@ -7961,6 +7973,12 @@ msgstr "Stadtstufe 10"
 
 msgid "Town level 20"
 msgstr "Stadtstufe 20"
+
+msgid "Town level 25"
+msgstr "Stadtstufe 25"
+
+msgid "Town level 30"
+msgstr "Stadtstufe 30"
 
 msgid "Town news"
 msgstr "Stadtnachrichten"
@@ -8879,6 +8897,9 @@ msgstr "Zuhause für %d Bewohner"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "im Baumodus"
 
 msgid "in line"
 msgstr "in der Schlange"

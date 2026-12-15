@@ -477,6 +477,9 @@ msgstr "Một căn phòng có nội thất"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Hợp đồng thu nhặt kéo dài một ngày trong game và không tự gia hạn. Gia hạn để họ trở lại rừng."
 
+msgid "A gift for your experience: +%d心付"
+msgstr "Quà cho kinh nghiệm của bạn: +%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
 
@@ -4515,6 +4518,9 @@ msgstr "Bậc thầy chế tác"
 msgid "Master of the farm"
 msgstr "Chủ nông trại"
 
+msgid "Master of the market"
+msgstr "Bậc thầy của chợ"
+
 msgid "Master volume"
 msgstr "Âm lượng chung"
 
@@ -5693,6 +5699,9 @@ msgstr "Cầu tàu"
 
 msgid "Pier platform"
 msgstr "Bến cầu tàu"
+
+msgid "Pillar of the town"
+msgstr "Trụ cột của thị trấn"
 
 msgid "Pine tree"
 msgstr "Cây thông"
@@ -7632,6 +7641,9 @@ msgstr "Cổng chùa"
 msgid "The time moves to %s."
 msgstr "Giờ đã chuyển sang %s."
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "Cấp cao nhất: từ nay kinh nghiệm thành quà kokorozuke"
+
 msgid "The town"
 msgstr "Thị trấn"
 
@@ -7961,6 +7973,12 @@ msgstr "Thị trấn cấp 10"
 
 msgid "Town level 20"
 msgstr "Cấp thị trấn 20"
+
+msgid "Town level 25"
+msgstr "Cấp thị trấn 25"
+
+msgid "Town level 30"
+msgstr "Cấp thị trấn 30"
 
 msgid "Town news"
 msgstr "Tin tức thị trấn"
@@ -8879,6 +8897,9 @@ msgstr "nhà cho %d cư dân"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "trong chế độ xây"
 
 msgid "in line"
 msgstr "đang xếp hàng"

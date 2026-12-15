@@ -477,6 +477,9 @@ msgstr "가구를 들인 방"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "채집 계약은 게임 시간 하루 동안이며 자동으로 갱신되지 않습니다. 갱신하면 숲으로 돌아갑니다."
 
+msgid "A gift for your experience: +%d心付"
+msgstr "경험의 선물: +%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
 
@@ -4515,6 +4518,9 @@ msgstr "명장"
 msgid "Master of the farm"
 msgstr "농장의 주인"
 
+msgid "Master of the market"
+msgstr "시장의 명인"
+
 msgid "Master volume"
 msgstr "전체 음량"
 
@@ -5693,6 +5699,9 @@ msgstr "부두"
 
 msgid "Pier platform"
 msgstr "부두 광장"
+
+msgid "Pillar of the town"
+msgstr "마을의 기둥"
 
 msgid "Pine tree"
 msgstr "소나무"
@@ -7632,6 +7641,9 @@ msgstr "절의 문"
 msgid "The time moves to %s."
 msgstr "시간이 %s(으)로 옮겨졌어요."
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "최고 레벨: 이제부터 경험치는 心付 선물이 됩니다"
+
 msgid "The town"
 msgstr "마을"
 
@@ -7961,6 +7973,12 @@ msgstr "마을 레벨 10"
 
 msgid "Town level 20"
 msgstr "마을 레벨 20"
+
+msgid "Town level 25"
+msgstr "마을 레벨 25"
+
+msgid "Town level 30"
+msgstr "마을 레벨 30"
 
 msgid "Town news"
 msgstr "마을 소식"
@@ -8879,6 +8897,9 @@ msgstr "주민 %d명이 사는 집"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "건축 모드에"
 
 msgid "in line"
 msgstr "줄 서는 중"

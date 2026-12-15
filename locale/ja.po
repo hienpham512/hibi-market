@@ -477,6 +477,9 @@ msgstr "家具のある部屋"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "採集の契約はゲーム内で1日だけで、自動では更新されません。更新すると森へ戻ります。"
 
+msgid "A gift for your experience: +%d心付"
+msgstr "経験のごほうび：+%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 
@@ -4515,6 +4518,9 @@ msgstr "名工"
 msgid "Master of the farm"
 msgstr "農場の主"
 
+msgid "Master of the market"
+msgstr "市の名人"
+
 msgid "Master volume"
 msgstr "全体の音量"
 
@@ -5693,6 +5699,9 @@ msgstr "桟橋"
 
 msgid "Pier platform"
 msgstr "桟橋の広場"
+
+msgid "Pillar of the town"
+msgstr "町の柱"
 
 msgid "Pine tree"
 msgstr "松の木"
@@ -7632,6 +7641,9 @@ msgstr "お寺の門"
 msgid "The time moves to %s."
 msgstr "時間が%sに移りました。"
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "最高レベル：これからは経験が心付の贈り物になります"
+
 msgid "The town"
 msgstr "町"
 
@@ -7961,6 +7973,12 @@ msgstr "町のレベル10"
 
 msgid "Town level 20"
 msgstr "町のレベル20"
+
+msgid "Town level 25"
+msgstr "町レベル25"
+
+msgid "Town level 30"
+msgstr "町レベル30"
 
 msgid "Town news"
 msgstr "町のかわら版"
@@ -8879,6 +8897,9 @@ msgstr "%d人が住める家"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "建築モードに"
 
 msgid "in line"
 msgstr "並んでいる"

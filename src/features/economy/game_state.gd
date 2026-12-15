@@ -110,6 +110,7 @@ var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEME
 var achievements_claimed: Array = []  # those whose reward was claimed (D793)
 var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
 var helpers_first: Array = []  # goods the helpers do before anything else (D817)
+var level_rewards: Array = []  # reward levels (21–30) already claimed (D820)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
 var fair_prizes: Array = []           # the days whose fair prize was won
 var fished: Dictionary = {}           # fishing spot key -> UTC it was last fished
@@ -324,11 +325,15 @@ func add_xp(amount: int) -> void:
 	if amount > 0 and not skills.is_empty():  # (polish-04 #40: the XP skills, decided by the rules' own sum)
 		amount = int(round(amount * (1.0 + MarketRules.skill_bonus(self, "xp_bonus"))))
 	xp += amount
-	while xp >= xp_for(level):
+	while xp >= xp_for(level) and level < LevelTrack.MAX_LEVEL:  # (D820: the cap at 30)
 		xp -= xp_for(level)
 		level += 1
 		levelled_up.emit(level)
 		happened.emit(&"level", level)
+	while level >= LevelTrack.MAX_LEVEL and xp >= LevelTrack.GIFT_XP:  # (D820: past the cap, XP turns into gifts)
+		xp -= LevelTrack.GIFT_XP
+		fox += LevelTrack.GIFT_KOKORO
+		happened.emit(&"xp_gift", LevelTrack.GIFT_KOKORO)
 
 
 ## Counts something the player did for the goals.
@@ -679,6 +684,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"achievements_claimed": [],  # achievements whose reward was claimed (D793)
 	"news_seen": -1,        # the market day whose town news was last opened (D802)
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
+	"level_rewards": [],    # reward levels 21–30 claimed (D820)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)

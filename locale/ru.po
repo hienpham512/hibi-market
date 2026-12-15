@@ -477,6 +477,9 @@ msgstr "Обставленная комната"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Договор на сбор длится один игровой день и сам не продлевается. Продлите его, чтобы отправить работника в лес."
 
+msgid "A gift for your experience: +%d心付"
+msgstr "Подарок за опыт: +%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
 
@@ -4515,6 +4518,9 @@ msgstr "Мастер на все руки"
 msgid "Master of the farm"
 msgstr "Хозяин фермы"
 
+msgid "Master of the market"
+msgstr "Мастер рынка"
+
 msgid "Master volume"
 msgstr "Общая громкость"
 
@@ -5693,6 +5699,9 @@ msgstr "Причал"
 
 msgid "Pier platform"
 msgstr "Площадка причала"
+
+msgid "Pillar of the town"
+msgstr "Опора города"
 
 msgid "Pine tree"
 msgstr "Сосна"
@@ -7632,6 +7641,9 @@ msgstr "Ворота храма"
 msgid "The time moves to %s."
 msgstr "Время переведено на %s."
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "Высший уровень: теперь опыт превращается в подарки кокородзукэ"
+
 msgid "The town"
 msgstr "Город"
 
@@ -7961,6 +7973,12 @@ msgstr "Город, уровень 10"
 
 msgid "Town level 20"
 msgstr "Уровень города 20"
+
+msgid "Town level 25"
+msgstr "Уровень города 25"
+
+msgid "Town level 30"
+msgstr "Уровень города 30"
 
 msgid "Town news"
 msgstr "Городские новости"
@@ -8879,6 +8897,9 @@ msgstr "дом на %d жителей"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "в режиме стройки"
 
 msgid "in line"
 msgstr "в очереди"

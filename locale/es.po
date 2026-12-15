@@ -477,6 +477,9 @@ msgstr "Una habitación amueblada"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Un contrato de recolección dura un día de juego y no se renueva solo. Renuévalo para que vuelva al bosque."
 
+msgid "A gift for your experience: +%d心付"
+msgstr "Un regalo por tu experiencia: +%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo de %s: un farol de nieve para colocar (almacén)."
 
@@ -4515,6 +4518,9 @@ msgstr "Maestro artesano"
 msgid "Master of the farm"
 msgstr "Señor de la granja"
 
+msgid "Master of the market"
+msgstr "Maestro del mercado"
+
 msgid "Master volume"
 msgstr "Volumen general"
 
@@ -5693,6 +5699,9 @@ msgstr "Muelle"
 
 msgid "Pier platform"
 msgstr "Plataforma del muelle"
+
+msgid "Pillar of the town"
+msgstr "Pilar del pueblo"
 
 msgid "Pine tree"
 msgstr "Pino"
@@ -7632,6 +7641,9 @@ msgstr "La puerta del templo"
 msgid "The time moves to %s."
 msgstr "La hora pasa a las %s."
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "El nivel máximo: a partir de ahora, la experiencia se convierte en regalos de kokorozuke"
+
 msgid "The town"
 msgstr "El pueblo"
 
@@ -7961,6 +7973,12 @@ msgstr "Pueblo nivel 10"
 
 msgid "Town level 20"
 msgstr "Pueblo nivel 20"
+
+msgid "Town level 25"
+msgstr "Nivel del pueblo 25"
+
+msgid "Town level 30"
+msgstr "Nivel del pueblo 30"
 
 msgid "Town news"
 msgstr "Noticias del pueblo"
@@ -8879,6 +8897,9 @@ msgstr "hogar para %d vecinos"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "en modo construcción"
 
 msgid "in line"
 msgstr "en la cola"

@@ -285,7 +285,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
@@ -4345,7 +4345,7 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 # --- the waters (game-flow.md v3 sections 8–9; D92) ---------------------------------------------------------------------
 
 ## river, lake, sea: [level, coins], each after the one before.
-const WATERS: Dictionary = {"river": [4, 300], "lake": [8, 900], "sea": [12, 2000]}
+const WATERS: Dictionary = {"river": [4, 300], "lake": [8, 900], "sea": [14, 2000]}
 const WATER_ORDER: Array[String] = ["river", "lake", "sea"]
 ## How long a fishing spot rests after a catch (seconds).
 const FISH_SECONDS: Dictionary = {"river": 180, "lake": 300, "sea": 420}

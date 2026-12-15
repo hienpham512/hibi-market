@@ -9,6 +9,6 @@ display_name = "Smokehouse"
 description = "Smokes fish and eggs slowly over cherry wood."
 kind = "workshop"
 cost = 800
-unlock_level = 9
+unlock_level = 14
 models = Array[String](["res://assets/models/world/ws_smokehouse_lv1.glb", "res://assets/models/world/ws_smokehouse_lv2.glb", "res://assets/models/world/ws_smokehouse_lv3.glb"])
 icon = "fac_smokehouse"

@@ -477,6 +477,9 @@ msgstr "布置好的房间"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "采集合约持续一个游戏日，不会自动续约。续约后会回到森林。"
 
+msgid "A gift for your experience: +%d心付"
+msgstr "经验的礼物：+%d心付"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
@@ -4515,6 +4518,9 @@ msgstr "制作大师"
 msgid "Master of the farm"
 msgstr "农场之主"
 
+msgid "Master of the market"
+msgstr "市场大师"
+
 msgid "Master volume"
 msgstr "总音量"
 
@@ -5693,6 +5699,9 @@ msgstr "码头"
 
 msgid "Pier platform"
 msgstr "码头平台"
+
+msgid "Pillar of the town"
+msgstr "城镇支柱"
 
 msgid "Pine tree"
 msgstr "松树"
@@ -7632,6 +7641,9 @@ msgstr "寺庙山门"
 msgid "The time moves to %s."
 msgstr "时间来到了%s。"
 
+msgid "The top level: from now on, XP turns into kokorozuke gifts"
+msgstr "最高等级：此后经验会变成心付礼物"
+
 msgid "The town"
 msgstr "小镇"
 
@@ -7961,6 +7973,12 @@ msgstr "小镇等级 10"
 
 msgid "Town level 20"
 msgstr "小镇等级20"
+
+msgid "Town level 25"
+msgstr "城镇等级25"
+
+msgid "Town level 30"
+msgstr "城镇等级30"
 
 msgid "Town news"
 msgstr "城镇新闻"
@@ -8879,6 +8897,9 @@ msgstr "可住 %d 位居民"
 
 msgid "import"
 msgstr "import"
+
+msgid "in build mode"
+msgstr "在建造模式中"
 
 msgid "in line"
 msgstr "排队中"

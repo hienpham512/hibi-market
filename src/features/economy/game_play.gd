@@ -109,6 +109,18 @@ func _level_card(lv: int) -> void:
 	var card := LevelUpCard.new()
 	card.level = lv
 	card.unlocked = unlocks_at(lv)
+	var rw: Dictionary = LevelTrack.reward(lv)  # (D820: levels 21–30 give a reward: claimed, then shown on the card)
+	if not rw.is_empty() and not game.level_rewards.has(lv):
+		var rr: BackendResult = await Backend.submit(BackendRequest.new(&"claim_level_reward", {"level": lv}))
+		if rr.accepted:
+			card.unlocked.push_front(["kokorozuke", Money.t("+%d心付") % int(rw.get("kokoro", 0))])
+			card.unlocked.push_front(["coin", Money.t("+%d銭") % int(rw.get("coins", 0))])
+			if rw.has("piece"):
+				var pd: BuildPieceData = MarketGrid.piece_data(StringName(String(rw.piece)))
+				if pd != null:
+					card.unlocked.append(["catalog_" + String(pd.id).trim_prefix("decor_"), tr(pd.display_name) + "  ·  " + tr("in build mode")])
+	if lv >= LevelTrack.MAX_LEVEL:
+		card.unlocked.append(["star", tr("The top level: from now on, XP turns into kokorozuke gifts")])
 	# (polish-03 #24; D608: its own part of the card, with the way to the tree; D633, the owner: "only for levels 1 to 3:
 	# after that don't show it on the level card": the first level-ups teach it, K and Your town keep it after)
 	card.skill_point = lv >= 2 and lv <= 3
@@ -182,6 +194,8 @@ func _sound(id: StringName) -> void:
 # --- goals ------------------------------------------------------------------------------------------------------------
 
 func _on_happened(kind: StringName, amount: int) -> void:
+	if kind == &"xp_gift" and hud != null:  # (D820: past the top level)
+		hud.toast(Money.t(tr("A gift for your experience: +%d心付")) % amount)
 	if kind in [&"request", &"crate"]:  # (D814, the owner: "this should count every kind of order")
 		kind = &"order"
 	for g: GoalData in goals:  # (only the current chapter's goals count)

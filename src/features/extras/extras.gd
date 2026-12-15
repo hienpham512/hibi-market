@@ -102,6 +102,8 @@ const ACHIEVEMENTS: Array = [
 	["recipes_all", "Every recipe", "Gourmet", "recipes", 45, "Collections"],
 	["decor_30", "Thirty decorations", "", "place_decor", 30, "Collections"],
 	["furniture_10", "Ten pieces of furniture", "", "furniture", 10, "Collections"],
+	["level_25", "Town level 25", "Pillar of the town", "level", 25, "Town"],  # (D820)
+	["level_30", "Town level 30", "Master of the market", "level", 30, "Town"],  # (D820: the top level)
 	# D819 (the owner: "every time the player unlocks all the land or waters of the market or the farm, the whole
 	# mountain, every kind of shop, every animal pen or every factory: a card of congratulations and an achievement"):
 	# milestones, each counted against the game's own total (their target is worked out: MILESTONES)
@@ -119,7 +121,8 @@ const MILESTONES: Array[String] = ["all_market_land", "all_market_water", "all_f
 const _WORDS_MILESTONES: Array = ["Every plot of the market", "Lord of the land", "All the market's waters",  # i18n
 	"Keeper of the waters", "The whole farm", "Master of the farm", "The farm's whole stream", "Stream keeper",  # i18n
 	"The whole mountain open", "Mountain guardian", "Every kind of shop", "Merchant of every trade", "Every animal pen",  # i18n
-	"Friend of every animal", "Every factory", "Master maker"]  # i18n
+	"Friend of every animal", "Every factory", "Master maker", "Town level 25", "Pillar of the town", "Town level 30",  # i18n
+	"Master of the market"]  # i18n
 
 
 ## D819: a milestone's [have, total] from the game's own content: the market's plots and water parts, the farm's

@@ -771,7 +771,7 @@ func _process(delta: float) -> void:
 		_level.text = str(game.level)
 		if _skill_dot != null:
 			_skill_dot.visible = game.skill_points() > 0
-		_xp.value = float(game.xp) / float(GameState.xp_for(game.level))
+		_xp.value = float(game.xp) / float(GameState.xp_for(game.level) if game.level < LevelTrack.MAX_LEVEL else LevelTrack.GIFT_XP)  # (D820)
 		_atmos.text = grouped(atmosphere)
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
 			var n: int = DailyQuests.claimable(game)
