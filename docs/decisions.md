@@ -8565,3 +8565,8 @@ The owner: "reduce the size of the town hall, it is too big; the land office and
 `model_scale` (the model drawn that much smaller; its half-cell footprint hugs it as drawn). The town hall: 5 × 4 cells
 (was 7 × 6), drawn at 66% (about 9 × 8 m, was 14 × 12); the pharmacy 3 × 3 (was 4 × 4) at 75%; the land office at 75%
 on its 3 × 3. Those already standing shrink where they are (their corner cell kept).
+
+## D796 — One job order everywhere (15 Dec 2026)
+The owner: "put the same order in the other job picker: crops, factories, animals, orchard…". MarketRules.HELPER_JOBS
+(which every job picker, the hire card's and the staff card's, and the town overview read) is now: crops, factories,
+animals, orchard, orders, fishing, gathering.

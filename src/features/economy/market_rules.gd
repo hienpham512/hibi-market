@@ -4067,8 +4067,8 @@ const STAFF_MAX_LEVEL: int = 5
 ## D407 (the owner 12 Dec): "factories" (a factory keeper: keeps every farm factory going). D419: "orders" (an order
 ## keeper: grows, makes, buys seeds for the player's taken orders and delivers them) replaces the delivery job
 ## ("errands": a farm helper on it from before works as an order keeper).
-const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard", "factories", "orders", "fishing", "gather"]  # (D530: gather again: Iwao, Kago)  # (D444, the
-# owner 13 Dec: "the fisherman can be hired too": a helper fishes the farm's fishing spots into the storehouse)
+const HELPER_JOBS: Array[String] = ["fields", "factories", "animals", "orchard", "orders", "fishing", "gather"]  # (D796, the owner: "the same order in every job picker: crops, factories, animals, orchard…")
+# (D530: gather again: Iwao, Kago; D444, the owner 13 Dec: "the fisherman can be hired too": a helper fishes the farm's fishing spots into the storehouse)
 ## (an older save's helper on another job keeps it until it is changed: its work still runs)
 const OLD_HELPER_JOBS: Array[String] = ["gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster", "workshop:tofu_press",
 	"workshop:smokehouse"]
