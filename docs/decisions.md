@@ -8570,3 +8570,8 @@ on its 3 × 3. Those already standing shrink where they are (their corner cell k
 The owner: "put the same order in the other job picker: crops, factories, animals, orchard…". MarketRules.HELPER_JOBS
 (which every job picker, the hire card's and the staff card's, and the town overview read) is now: crops, factories,
 animals, orchard, orders, fishing, gathering.
+
+## D797 — Bamboo fences round the mountain's open areas (15 Dec 2026)
+The owner: "on the mountain I don't know which area is open and which is not: add fences or something". A bamboo fence
+(a piece every 2.1 m, on the slope) runs along every edge between an open area and a closed one; it goes when the area
+beyond opens. The closed side keeps its "Mountain permit" sign.

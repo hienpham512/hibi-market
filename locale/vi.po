@@ -1062,6 +1062,9 @@ msgstr "Bán chạy nhất: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "Bán chạy nhất: chưa có"
 
+msgid "Beyond: a closed area (a Mountain permit opens it)"
+msgstr "Phía sau: khu chưa mở (giấy phép núi sẽ mở)"
+
 msgid "Big tree"
 msgstr "Cây lớn"
 

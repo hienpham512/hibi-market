@@ -1062,6 +1062,9 @@ msgstr "Хит продаж: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "Хит продаж: пока нет"
 
+msgid "Beyond: a closed area (a Mountain permit opens it)"
+msgstr "Дальше: закрытый участок (его открывает горное разрешение)"
+
 msgid "Big tree"
 msgstr "Большое дерево"
 

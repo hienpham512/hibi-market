@@ -1062,6 +1062,9 @@ msgstr "一番の売れ筋：%s（%d）"
 msgid "Best seller: none yet"
 msgstr "一番の売れ筋：まだなし"
 
+msgid "Beyond: a closed area (a Mountain permit opens it)"
+msgstr "この先：閉じた区域（山の許可証で開きます）"
+
 msgid "Big tree"
 msgstr "大木"
 

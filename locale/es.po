@@ -1062,6 +1062,9 @@ msgstr "Lo más vendido: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "Lo más vendido: nada aún"
 
+msgid "Beyond: a closed area (a Mountain permit opens it)"
+msgstr "Más allá: una zona cerrada (un permiso de montaña la abre)"
+
 msgid "Big tree"
 msgstr "Árbol grande"
 

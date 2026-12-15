@@ -9,6 +9,10 @@ extends Node3D
 
 const REACH: float = 1.8
 const SIGN_MODEL: String = "res://assets/models/world/farm_signpost.glb"
+## D797 (the owner: "on the mountain I can't tell which area is open and which isn't: add fences or something"): a bamboo
+## fence along every edge between an open area and a closed one.
+const FENCE_MODEL: String = "res://assets/models/world/fence_bamboo_a.glb"
+const FENCE_STEP: float = 2.1
 const FINDS_DIR: String = "res://data/mountain/finds/"
 const KIND_NAMES: Dictionary = {"big_tree": "Big tree", "tree": "Tree", "rock": "Rock", "bush": "Bush", "bees": "Wild bees",
 	"cave": "Cave", "pond": "Wild pond"}
@@ -45,6 +49,10 @@ func sync() -> void:
 			want["n:%d" % area] = {"pos": MountainClear.area_rect(area).get_center() + Vector2(2.5, 1.5)}
 	for area: int in MountainClear.openable(game):
 		want["s:%d" % area] = {"pos": _sign_spot(area)}
+	for a2: Variant in game.mountain.get("open", [MountainClear.FIRST]):  # (D797: the fences round what is open)
+		for n2: int in MountainClear.neighbours(int(a2)):
+			if not MountainClear.is_open(game, n2):
+				want["e:%d:%d" % [int(a2), n2]] = {"pos": Vector2.ZERO}
 	for key: Variant in _nodes.keys():
 		if not want.has(key):
 			var gone: Node3D = _nodes[key]
@@ -58,6 +66,12 @@ func sync() -> void:
 		if _nodes.has(key):
 			continue
 		var e: Dictionary = want[key]
+		if String(key).begins_with("e:"):
+			var fence: Node3D = _fence(int(String(key).get_slice(":", 1)), int(String(key).get_slice(":", 2)))
+			if fence != null:
+				add_child(fence)
+				_nodes[key] = fence
+			continue
 		var n: Node3D = _make(String(key), e)
 		if n == null:
 			continue
@@ -120,6 +134,39 @@ func _make(key: String, e: Dictionary) -> Node3D:
 	return null
 
 
+## D797: the bamboo fence along the edge between open `a` and closed `b`, a piece every FENCE_STEP, on the ground.
+func _fence(a: int, b: int) -> Node3D:
+	var scene := load(FENCE_MODEL) as PackedScene
+	if scene == null:
+		return null
+	var ra: Rect2 = MountainClear.area_rect(a)
+	var rb: Rect2 = MountainClear.area_rect(b)
+	var from: Vector2
+	var to: Vector2
+	if is_equal_approx(ra.end.x, rb.position.x) or is_equal_approx(rb.end.x, ra.position.x):  # (side by side: a line along z)
+		var x: float = ra.end.x if is_equal_approx(ra.end.x, rb.position.x) else ra.position.x
+		from = Vector2(x, ra.position.y)
+		to = Vector2(x, ra.end.y)
+	else:  # (one above the other: a line along x)
+		var z: float = ra.end.y if is_equal_approx(ra.end.y, rb.position.y) else ra.position.y
+		from = Vector2(ra.position.x, z)
+		to = Vector2(ra.end.x, z)
+	var holder := Node3D.new()
+	holder.name = "Fence_%d_%d" % [a, b]
+	var along: Vector2 = (to - from).normalized()
+	var yaw: float = -atan2(along.y, along.x)
+	var count: int = int(from.distance_to(to) / FENCE_STEP)
+	for k: int in count:
+		var p: Vector2 = from + along * (k + 0.5) * FENCE_STEP
+		var piece: Node3D = scene.instantiate()
+		ToonMaterials.apply(piece)
+		piece.position = Vector3(p.x, place.terrain.height(p.x, p.y) if place.terrain != null else 0.0, p.y)
+		piece.rotation.y = yaw
+		holder.add_child(piece)
+	holder.set_meta(&"tooltip", tr("Beyond: a closed area (a Mountain permit opens it)"))
+	return holder
+
+
 ## A closed area's sign: on its side toward a cleared area.
 func _sign_spot(area: int) -> Vector2:
 	var r: Rect2 = MountainClear.area_rect(area)
@@ -167,6 +214,8 @@ func hit(point: Vector3) -> Array:
 		if n == null or not is_instance_valid(n):
 			continue
 		var k: String = String(key)
+		if k.begins_with("e:"):
+			continue  # (a fence: nothing to click)
 		var reach: float = REACH * (1.6 if k.begins_with("o:") and n.scale.x > 1.0 else 1.0)
 		var d: float = Vector2(n.global_position.x - point.x, n.global_position.z - point.z).length()
 		if d < minf(best_d, reach):

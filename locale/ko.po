@@ -1062,6 +1062,9 @@ msgstr "가장 잘 팔린 것: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "가장 잘 팔린 것: 아직 없음"
 
+msgid "Beyond: a closed area (a Mountain permit opens it)"
+msgstr "이 너머: 닫힌 구역 (산 허가증으로 엽니다)"
+
 msgid "Big tree"
 msgstr "큰 나무"
 

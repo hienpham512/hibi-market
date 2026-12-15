@@ -1062,6 +1062,9 @@ msgstr "最畅销：%s（%d）"
 msgid "Best seller: none yet"
 msgstr "最畅销：暂无"
 
+msgid "Beyond: a closed area (a Mountain permit opens it)"
+msgstr "前方：未开放区域（用山林许可证开放）"
+
 msgid "Big tree"
 msgstr "大树"
 
