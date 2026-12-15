@@ -3933,7 +3933,7 @@ func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> v
 	for item: ItemData in _sorted_items(-1):  # (the storehouse: a tap puts it out)
 		if String(item.store) != game.family_of(store) or _plan_index(plan, String(item.id)) >= 0 or game.count(item.id) <= 0:
 			continue
-		var have_text: String = "×%d" % game.count(item.id)
+		var have_text: String = "%s  ×%d" % [tr(item.display_name), game.count(item.id)]  # (D754, the owner: "this should have a name")
 		var b: Button = UiStyle.button(have_text, 11)
 		b.icon = Icons.best(String(item.id))
 		b.add_theme_constant_override(&"icon_max_width", 30)

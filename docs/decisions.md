@@ -8276,3 +8276,6 @@ today's is swapped for another good sold before.
 The owner: "it opens the right store and section, but the card doesn't blink" (a bathhouse). The button always opened
 Shops; a bathhouse is in Services. It now opens the section that sells that piece (Shops, Boats, Homes, Services),
 its card blinking and scrolled to. (Seen: the Bathhouse in Services, blinking.)
+
+## D754 — The shelf's "Add from the storehouse" buttons say what each good is (15 Dec 2026)
+The owner: "this should have a name". Each button reads "Name ×N" beside its picture, not only "×N".
