@@ -9536,11 +9536,12 @@ func _show_sellers(market: MarketBase) -> void:
 		c.pause_seconds = 9999.0
 		var sd: StaffData = game.staff_type(String(who))  # (D527: each on their shift: by day, or the spirits by night)
 		c.shown = MarketCharacter.Shown.DAY if sd != null and sd.shift == "day" else (MarketCharacter.Shown.NIGHT if sd != null and sd.shift == "night" else MarketCharacter.Shown.ALWAYS)
-		if sd != null and sd.shift == "night":  # (D531: the night's tsukumo float at their counter, 2.5x)
+		# (D738, the owner: "the seller is too big: it covers the seats": at a shop's counter a night spirit is at most 1.3x)
+		var tall_k: float = minf(FarmLife.size_of(sd), 1.3)
+		if sd != null and sd.shift == "night":  # (D531: the night's tsukumo float at their counter)
 			c.float_height = FarmLife.NIGHT_FLOAT
-			c.model_scale = FarmLife.size_of(sd)  # (D538: the model itself: the node's scale is the world's; D554 their own size)
+			c.model_scale = tall_k  # (D538: the model itself: the node's scale is the world's; D554 their own size)
 			c.spirit_motion = true
-		var tall_k: float = FarmLife.size_of(sd)
 		c.shadow_size = 0.42 * data.height_m * tall_k
 		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
@@ -9551,7 +9552,7 @@ func _show_sellers(market: MarketBase) -> void:
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
-		_name_plate(c, String(who), data.height_m * tall_k + (FarmLife.NIGHT_FLOAT if tall_k > 1.0 else 0.0))  # (D423)
+		_name_plate(c, String(who), data.height_m * tall_k)  # (D423; D714: the plate follows the float itself)
 		_seller_nodes[who] = c
 
 
@@ -15011,55 +15012,33 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 		if holder != null:
 			holder.queue_free()
 		return
-	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 4:
+	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 6:
 		return  # (D730: look 2: eating seats with their tray tables, the waiting bench apart)
 	if holder != null:
 		holder.free()
 	holder = Node3D.new()
 	holder.name = "Seats_" + String(slot.id)
 	holder.set_meta(&"count", n * 100 + waits)
-	holder.set_meta(&"look", 4)
+	holder.set_meta(&"look", 6)
 	market.add_child(holder)
-	var scene := load("res://assets/models/world/bench_wood_a.glb") as PackedScene
 	for i: int in n:
 		var at: Vector3 = market.visitors.seat_spot(slot, i) if restaurant else market.visitors.stall_seat_spot(slot, i)
-		if scene == null or market.walk_height(at.x, at.z) < LookDev.WATER_LEVEL + 0.05:
+		if market.walk_height(at.x, at.z) < LookDev.WATER_LEVEL + 0.05:
 			continue
-		var seat: Node3D = scene.instantiate()
-		seat.scale = Vector3(0.7, 1.0, 0.7)  # (D487: shorter and narrower, never lower: the seat stays at sitting height)
-		holder.add_child(seat)
-		seat.position = Vector3(at.x, market.walk_height(at.x, at.z), at.z)
-		seat.look_at(seat.global_position + slot.front(), Vector3.UP)
-		ToonMaterials.apply(seat)
-		if not restaurant:  # (D730: an eating seat: a little red lacquer tray table before it)
-			var table := MeshInstance3D.new()
-			var top := BoxMesh.new()
-			top.size = Vector3(0.42, 0.05, 0.32)
-			table.mesh = top
-			var lacquer := StandardMaterial3D.new()
-			lacquer.albedo_color = Color(0.62, 0.12, 0.1)
-			lacquer.roughness = 0.35
-			table.material_override = lacquer
-			holder.add_child(table)
-			table.position = seat.position + slot.front() * 0.55 + Vector3(0, 0.42, 0)  # (D736: before the sitter, who faces out)
-			var leg := MeshInstance3D.new()
-			var lm := BoxMesh.new()
-			lm.size = Vector3(0.06, 0.4, 0.06)
-			leg.mesh = lm
-			leg.material_override = lacquer
-			holder.add_child(leg)
-			leg.position = table.position - Vector3(0, 0.22, 0)
+		var ground := Vector3(at.x, market.walk_height(at.x, at.z), at.z)
+		# (D737: a restaurant's diners too: each their own stool and tray table, drawn where they sit)
+		# (D737, the owner: "the seat art needs fixing": the bench model crossed the sitter; an eating seat drawn to fit:
+		# a round stool where they sit, a little red lacquer tray table before them, both facing out)
+		holder.add_child(_seat_stool(ground))
+		holder.add_child(_seat_table(ground + slot.front() * 0.5))
 	if not restaurant:  # (D730: the waiting bench by the line: plain wood, a 待 plaque, apart from the eating seats)
+		var right: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		for k: int in market.visitors.wait_seats(slot):
 			var wat: Vector3 = market.visitors.wait_seat_spot(slot, k)
-			if scene == null or market.walk_height(wat.x, wat.z) < LookDev.WATER_LEVEL + 0.05:
+			if market.walk_height(wat.x, wat.z) < LookDev.WATER_LEVEL + 0.05:
 				continue
-			var wseat: Node3D = scene.instantiate()
-			wseat.scale = Vector3(0.7, 1.0, 0.7)
-			holder.add_child(wseat)
-			wseat.position = Vector3(wat.x, market.walk_height(wat.x, wat.z), wat.z)
-			wseat.look_at(wseat.global_position + slot.front(), Vector3.UP)
-			ToonMaterials.apply(wseat)
+			var wground := Vector3(wat.x, market.walk_height(wat.x, wat.z), wat.z)
+			holder.add_child(_seat_bench(wground, right))
 			if k == 0:
 				var plaque := Label3D.new()
 				plaque.text = "待"
@@ -15072,7 +15051,74 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 				plaque.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 				plaque.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 				holder.add_child(plaque)
-				plaque.position = wseat.position + Vector3(0, 0.95, 0)
+				plaque.position = wground + Vector3(0, 0.95, 0)
+
+
+## D737: a round wooden stool, its top at sitting height (Seats.POSE_HEIGHT), on four legs.
+func _seat_stool(at: Vector3) -> Node3D:
+	var root := Node3D.new()
+	root.position = at
+	var wood := _seat_mat(Color(0.55, 0.38, 0.22), 0.8)
+	var top := CylinderMesh.new()
+	top.top_radius = 0.19
+	top.bottom_radius = 0.19
+	top.height = 0.05
+	_seat_part(root, top, Vector3(0, Seats.POSE_HEIGHT - 0.025, 0), wood)
+	for k: int in 4:
+		var a: float = TAU * (k + 0.5) / 4.0
+		var leg := CylinderMesh.new()
+		leg.top_radius = 0.022
+		leg.bottom_radius = 0.026
+		leg.height = Seats.POSE_HEIGHT - 0.05
+		_seat_part(root, leg, Vector3(cos(a) * 0.13, (Seats.POSE_HEIGHT - 0.05) * 0.5, sin(a) * 0.13), wood)
+	return root
+
+
+## D737: a low tray table in red lacquer, its top below the sitter's hands.
+func _seat_table(at: Vector3) -> Node3D:
+	var root := Node3D.new()
+	root.position = at
+	var lacquer := _seat_mat(Color(0.62, 0.12, 0.1), 0.35)
+	var top := BoxMesh.new()
+	top.size = Vector3(0.4, 0.04, 0.3)
+	_seat_part(root, top, Vector3(0, 0.5, 0), lacquer)
+	for x: float in [-0.16, 0.16]:
+		for z: float in [-0.11, 0.11]:
+			var leg := BoxMesh.new()
+			leg.size = Vector3(0.035, 0.48, 0.035)
+			_seat_part(root, leg, Vector3(x, 0.24, z), lacquer)
+	return root
+
+
+## D737: a plain wooden waiting bench, its long side across `along`, its board at sitting height.
+func _seat_bench(at: Vector3, along: Vector3) -> Node3D:
+	var root := Node3D.new()
+	root.position = at
+	root.basis = Basis(along.normalized(), Vector3.UP, along.normalized().cross(Vector3.UP).normalized())
+	var wood := _seat_mat(Color(0.48, 0.34, 0.22), 0.85)
+	var board := BoxMesh.new()
+	board.size = Vector3(1.1, 0.06, 0.34)
+	_seat_part(root, board, Vector3(0, Seats.POSE_HEIGHT - 0.03, 0), wood)
+	for x: float in [-0.44, 0.44]:
+		var leg := BoxMesh.new()
+		leg.size = Vector3(0.07, Seats.POSE_HEIGHT - 0.06, 0.28)
+		_seat_part(root, leg, Vector3(x, (Seats.POSE_HEIGHT - 0.06) * 0.5, 0), wood)
+	return root
+
+
+static func _seat_mat(c: Color, rough: float) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	return m
+
+
+static func _seat_part(root: Node3D, mesh: Mesh, at: Vector3, mat: Material) -> void:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = at
+	root.add_child(mi)
 
 
 ## Polish-01 item 18: Rush buttons on a bubble: finish now for coins, or for kokorozuke (night customers' tips).

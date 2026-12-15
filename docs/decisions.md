@@ -8188,3 +8188,13 @@ drink shops.
 ## D736 — Seated customers face out (15 Dec 2026)
 The owner: "they sit facing outside". At a shop's eating seats, its own stools and its waiting seats, customers sit
 facing away from the shop, toward the street (as restaurant diners already did); the tray table stands before them.
+
+## D737 — Seats drawn to fit (15 Dec 2026)
+The owner: "the seat art needs fixing" (a bench model with cushions crossing the sitter). Every shop's and restaurant's
+seat is drawn where its sitter sits: a round wooden stool (its top at sitting height) and a little red lacquer tray
+table before them, both facing out; the waiting bench is a plain wooden bench running across the sitter, with its 待
+plaque. (Seen on the owner's save: the tea house's stools and tables.)
+
+## D738 — Night sellers at a counter not too big (15 Dec 2026)
+The owner: "the seller is too big: it covers the seats". A night spirit selling at a shop is at most 1.3x (2.5x on the
+farm stays); its name plate follows its float, not counted twice.
