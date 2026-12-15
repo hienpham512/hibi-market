@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim"]:
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -312,6 +312,37 @@ func _daily_task_claim(r: BackendRequest) -> BackendResult:
 # --- finished in time, and the pack --------------------------------------------------------------------------------------
 
 ## Done within its day: marked so (the pack can be opened even after the day turns).
+## D749 (the owner: "even with the shop built, I can't finish this task"): a Build challenge made before D748 for a kind
+## no shop piece builds (the old "goods stall") is swapped for a kind that can be built and isn't yet (its reward kept).
+func _daily_fix(_r: BackendRequest) -> BackendResult:
+	var buildable: Dictionary = {}
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.town != &"" and not d.fixed:
+			buildable[String(d.town)] = true
+	var tasks: Array = game.day_orders.get("tasks", [])
+	var fixed: int = 0
+	for t: Variant in tasks:
+		var task: Dictionary = t
+		if String(task.get("kind", "")) != "build_town" or buildable.has(String(task.get("item", ""))):
+			continue
+		var pick: String = ""
+		for tt: TownBuildingData in game.town_types.values():
+			if buildable.has(String(tt.id)) and tt.unlock_level <= game.level and game.built_now(String(tt.id)) == 0 \
+					and tt.kind != TownBuildingData.Kind.HOME and not tasks.any(func(o: Variant) -> bool: return String((o as Dictionary).get("item", "")) == String(tt.id)):
+				pick = String(tt.id)
+				break
+		if pick.is_empty():  # (every kind built already: the task counts as done)
+			task["target"] = 0
+		else:
+			task["item"] = pick
+			task["from"] = measure(game, String(task.get("measure", "town_built")), pick)
+		fixed += 1
+	if fixed == 0:
+		return BackendResult.refuse("", &"bad_request")
+	game.notify()
+	return BackendResult.accept("", {"fixed": fixed})
+
+
 func _daily_check(_r: BackendRequest) -> BackendResult:
 	if game.day_orders.is_empty() or bool(game.day_orders.get("done", false)):
 		return BackendResult.refuse("", &"bad_request")

@@ -8250,3 +8250,8 @@ The owner: "there is nothing called a goods stall; clicking, it doesn't blink th
 "Goods stall" kind no shop piece builds: a Build challenge now only names a kind some market-shop piece builds, and its
 button highlights that piece's own card. The blinking card is scrolled into view once the window has laid its cards
 out (it was asked too early, before the layout). (Seen: the Noodle house far down Shops, scrolled to and blinking.)
+
+## D749 — An old day's impossible Build challenge is swapped (15 Dec 2026)
+The owner: "even with the shop built, I can't finish this task" (a goods stall: nothing builds it). Once a day, a Build
+challenge for a kind no shop piece builds is swapped for one that can be built and isn't yet (its reward kept; if
+every kind is built, it counts as done).
