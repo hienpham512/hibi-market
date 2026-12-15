@@ -8585,3 +8585,9 @@ a sale.
 ## D799 — A used-up seed or farm item leaves the hand (15 Dec 2026)
 The owner: "no more seeds, but still held in the hand". While nothing is being planted, a seed in hand with none left
 (or fertilizer, any farm item, used up) leaves the hand, with "No Daikon seeds left".
+
+## D800 — The farm: no sea beyond, the camera past the lake (15 Dec 2026)
+The owner: "remove the sea in the far part, keep only the lake; why can't the camera go farther than the lake?". The
+farm's far mountains close the south too (no sea gap). The camera's bounds were Rect2(-46, -36, 92, 70): it stopped at
+z 34, before the lake (z 48–80); now Rect2(-70, -50, 140, 150): past the lake to z 100 and wider each side (the terrain
+runs far beyond: 420 × 380 m round (0, 20)).

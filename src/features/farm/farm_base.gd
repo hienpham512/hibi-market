@@ -85,7 +85,7 @@ func _terrain() -> WorldTerrain:
 
 
 func _shape_backdrop(backdrop: WorldBackdrop) -> void:
-	backdrop.sea_gap = Vector2(PI / 2.0, 0.7)  # (the sea to the south, beyond the lake)
+	# (D800, the owner: "remove the sea in the far part, keep only the lake": the far mountains close the south too)
 	backdrop.volcano = Vector4(320.0, -360.0, 250.0, 220.0)
 
 
