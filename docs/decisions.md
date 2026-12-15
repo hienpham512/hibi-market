@@ -8203,3 +8203,18 @@ farm stays); its name plate follows its float, not counted twice.
 The owner: "this Tetsu doesn't go to deliver his fish: why?". His bag held 12 pond turtles, which no shop sells (a
 creature): with nowhere to take them he waits for the player to collect (told by the bag-full notice). In What to
 catch, a catch no shop in the market takes reads "you collect" (its tooltip says why), so the choice is clear.
+
+## D740 — Round buttons stay round (15 Dec 2026)
+The owner: "fix this UI" (a window's ✕ stretched into an oval in a tall title row). Every round button keeps its circle,
+centred in whatever row holds it (Icons.round_button).
+
+## D741 — A moved shop's seats move with it (15 Dec 2026)
+The owner: "moving the shop, its seats stay". A shop's seats are drawn again when it stands somewhere else (its place
+and turn are part of what is drawn).
+
+## D742 — A moved pond's water, and all a moved thing's art, move with it (15 Dec 2026)
+The owner: "moving the fish pond, its water stays; check everything: when moved, all the art attached moves too". The
+pond's hole in the ground over its bed follows its model (PondLife.moved); the grass a building cleared grows back and is
+cleared where it stands (PlaceBase.moved, called from build mode's set-down and its undo). Already following: its sign,
+fence, bees, workshop life, glow points (kept in its own space), its lantern's light on the water (D724), its seats
+(D741), its sellers (D724), a bench's seats (D733).

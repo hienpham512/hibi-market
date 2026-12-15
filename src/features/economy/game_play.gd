@@ -15018,7 +15018,10 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 		if holder != null:
 			holder.queue_free()
 		return
-	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 6:
+	# (D741, the owner: "moving the shop, its seats must move too": redrawn when the shop stands somewhere else)
+	var where: String = "%.2f,%.2f,%.1f" % [slot.position.x, slot.position.z, slot.yaw_degrees]
+	if holder != null and int(holder.get_meta(&"count", 0)) == n * 100 + waits and int(holder.get_meta(&"look", 0)) == 6 \
+			and String(holder.get_meta(&"where", "")) == where:
 		return  # (D730: look 2: eating seats with their tray tables, the waiting bench apart)
 	if holder != null:
 		holder.free()
@@ -15026,6 +15029,7 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, _node: Node3D) -> void:
 	holder.name = "Seats_" + String(slot.id)
 	holder.set_meta(&"count", n * 100 + waits)
 	holder.set_meta(&"look", 6)
+	holder.set_meta(&"where", where)
 	market.add_child(holder)
 	for i: int in n:
 		var at: Vector3 = market.visitors.seat_spot(slot, i) if restaurant else market.visitors.stall_seat_spot(slot, i)

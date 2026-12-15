@@ -74,6 +74,10 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		badge: String = "", fallback: String = "", art: bool = false, line_only: bool = false) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(size, size)
+	# (D740, the owner: "fix this UI": a ✕ in a tall title row stretched into an oval: a round button keeps its circle,
+	# centred in whatever row holds it)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

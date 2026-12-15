@@ -913,6 +913,7 @@ func _put_down(p: PlaceBase) -> void:
 				piece.yaw_degrees = float(v[1])
 				if is_instance_valid(node):
 					node.transform = v[2]
+					p.moved(node)  # (D742: its grass, its pond's water, with it)
 				_save_piece(p, game.place_edits(p.place_id), i)
 			set_to.call(now)
 			session.push(func() -> void: set_to.call(was), func() -> void: set_to.call(now))
@@ -925,6 +926,7 @@ func _put_down(p: PlaceBase) -> void:
 				slot.yaw_degrees = float(v[1])
 				if is_instance_valid(node):
 					node.transform = v[2]
+					p.moved(node)  # (D742: its grass, its pond's water, with it)
 				_save_building(p, slot)
 			set_b.call(now_b)
 			session.push(func() -> void: set_b.call(was_b), func() -> void: set_b.call(now_b))

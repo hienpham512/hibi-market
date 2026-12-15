@@ -20,6 +20,31 @@ var _time: float = 0.0
 static var _koi_material: ShaderMaterial
 
 
+var _hole: int = -1
+var _ground: ShaderMaterial
+var _model: Node3D
+
+
+## D742 (the owner: "moving the fish pond, its water stays: whatever is attached moves with it"): the hole in the ground
+## over the pond's bed put where its model stands now.
+func moved() -> void:
+	if _hole < 0 or _ground == null or _model == null or not is_instance_valid(_model):
+		return
+	var water_mesh := _model.find_child("PondWater", true, false) as MeshInstance3D
+	if water_mesh == null:
+		return
+	var box: AABB = water_mesh.global_transform * water_mesh.get_aabb()
+	var c: Vector3 = box.get_center()
+	var basis_x: Vector3 = _model.global_transform.basis.x.normalized()
+	var holes: Array = _ground.get_shader_parameter(&"holes")
+	var yaws: PackedFloat32Array = _ground.get_shader_parameter(&"hole_yaw")
+	var h: Vector4 = holes[_hole]
+	holes[_hole] = Vector4(c.x, c.z, h.z, h.w)
+	yaws[_hole] = atan2(-basis_x.z, basis_x.x)
+	_ground.set_shader_parameter(&"holes", holes)
+	_ground.set_shader_parameter(&"hole_yaw", yaws)
+
+
 ## Sets the pond up from its model's PondArea and PondWater.
 func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 	var area := model.find_child("PondArea", true, false) as Node3D
@@ -41,6 +66,9 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 		if hole_n < 4:
 			holes[hole_n] = Vector4(c.x, c.z, hx, hz)
 			yaws[hole_n] = yaw
+			_hole = hole_n  # (D742: which hole is this pond's: moved with it)
+			_ground = ground
+			_model = model
 			hole_n += 1
 		for i: int in 4:
 			if holes[i] == null:

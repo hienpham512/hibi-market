@@ -322,6 +322,8 @@ func clear_grass_under(node: Node3D) -> void:
 				(idx[c] as PackedInt32Array).append(i)
 			_grass_index[mm] = idx
 		var cells: Dictionary = _grass_index[mm]
+		var hidden: Array = node.get_meta(&"grass_hidden", [])
+		node.set_meta(&"grass_hidden", hidden)
 		# polish-02 #6: only where it touches the ground (its contact footprint), never a merged mesh's whole bounds
 		# (a roof's eaves, a tree's crown): the grass grows right up to its base
 		node.remove_meta(&"foot_key")
@@ -334,8 +336,26 @@ func clear_grass_under(node: Node3D) -> void:
 						continue
 					for i: int in list as PackedInt32Array:
 						var t: Transform3D = mm.get_instance_transform(i)
-						if r.has_point(Vector2(t.origin.x, t.origin.z)):
+						if r.has_point(Vector2(t.origin.x, t.origin.z)) and t.basis.get_scale().x > 0.0001:
+							hidden.append([mm, i, t])  # (D742: kept, to grow back if it is moved)
 							mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), t.origin))
+
+
+## D742 (the owner: "moving a thing, everything attached to it moves too"): a building or piece moved in build mode: the
+## grass it had cleared grows back, the grass where it stands now is cleared, its pond's hole in the ground follows it.
+func moved(node: Node3D) -> void:
+	if node == null:
+		return
+	for e: Variant in (node.get_meta(&"grass_hidden", []) as Array):
+		var mm := (e as Array)[0] as MultiMesh
+		if mm != null:
+			mm.set_instance_transform(int(e[1]), e[2] as Transform3D)
+	node.set_meta(&"grass_hidden", [])
+	if clears_grass:
+		clear_grass_under(node)
+	for pl: Node in node.find_children("*", "", true, false):
+		if pl is PondLife:
+			(pl as PondLife).moved()
 
 
 static func _in_plant(mi: Node, top: Node) -> bool:
