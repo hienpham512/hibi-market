@@ -26,6 +26,11 @@ var _map: TextureRect
 var _pins: Dictionary = {}  # place -> Control
 var _close: Button
 var _title: PanelContainer
+## D787 (the owner: "the icons on the map float up and down, glowing when highlighted; animate the painting"): each
+## pin's resting place, its bob's phase, and the one under the mouse.
+var _base: Dictionary = {}   # place -> Vector2
+var _hover: StringName = &""
+var _t: float = 0.0
 
 
 func _ready() -> void:
@@ -44,6 +49,10 @@ func _ready() -> void:
 	_map.stretch_mode = TextureRect.STRETCH_SCALE
 	_map.mouse_filter = Control.MOUSE_FILTER_STOP  # (a click on the paper itself does nothing)
 	add_child(_map)
+	if not UiMotion.is_reduced():  # (D787: the painting breathes: mist, waves, the river's glints, birds)
+		var life := MapLife.new()
+		life.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_map.add_child(life)
 	_title = UiPanel.make(&"tag", Vector4(18, 6, 18, 7))
 	var t: Label = UiStyle.title(GameLanguage.t("Places"), 15, UiPanel.TEXT)
 	_title.add_child(t)
@@ -80,6 +89,8 @@ func _layout() -> void:
 		var at: Vector2 = _map.position + size * (PINS.get(id, Vector2(0.5, 0.5)) as Vector2)
 		pin.reset_size()
 		pin.position = at - Vector2(pin.size.x * 0.5, 28.0)
+		pin.pivot_offset = Vector2(pin.size.x * 0.5, 28.0)
+		_base[id] = pin.position
 	_close.position = _map.position + Vector2(size.x - 50.0, 14.0)
 	_title.reset_size()
 	_title.position = _map.position + Vector2(size.x * 0.5 - _title.size.x * 0.5, -_title.size.y * 0.5 + 10.0)
@@ -101,6 +112,8 @@ func _make_pin(id: StringName) -> Control:
 	b.disabled = not open  # (where you are stays lit: it just doesn't travel)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if can_go else Control.CURSOR_ARROW
 	var place: StringName = id
+	b.mouse_entered.connect(func() -> void: _lit(place, true))  # (D787: lifted and glowing under the mouse)
+	b.mouse_exited.connect(func() -> void: _lit(place, false))
 	b.pressed.connect(func() -> void:
 		if can_go:
 			close()
@@ -133,6 +146,33 @@ func _make_pin(id: StringName) -> Control:
 	if not open:
 		col.modulate = Color(0.75, 0.75, 0.8, 0.8)  # (not yet: quieter)
 	return col
+
+
+## D787: a pin under the mouse grows a little and glows gold; back again when it leaves.
+func _lit(place: StringName, on: bool) -> void:
+	var pin := _pins.get(place) as Control
+	if pin == null:
+		return
+	_hover = place if on else (&"" if _hover == place else _hover)
+	var open: bool = PlaceList.is_open_place(place, level)
+	var calm: Color = Color.WHITE if open else Color(0.75, 0.75, 0.8, 0.8)
+	var tw := pin.create_tween().set_parallel(true)
+	tw.tween_property(pin, ^"scale", Vector2.ONE * (1.14 if on else 1.0), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(pin, ^"modulate", Color(1.3, 1.18, 0.9, 1.0) if on and open else calm, 0.18)
+
+
+## D787: the pins float, each at its own pace; the one under the mouse rises a little more.
+func _process(delta: float) -> void:
+	if UiMotion.is_reduced():
+		return
+	_t += delta
+	var k: int = 0
+	for id: StringName in _pins:
+		k += 1
+		if not _base.has(id):
+			continue
+		var bob: float = sin(_t * 1.7 + k * 1.3) * 4.0 - (6.0 if id == _hover else 0.0)
+		(_pins[id] as Control).position = (_base[id] as Vector2) + Vector2(0, bob)
 
 
 func close() -> void:

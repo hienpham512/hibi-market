@@ -8515,3 +8515,10 @@ cooked at a stall → the player's one, else the market shop's card; the woods' 
 tools → his shop; fish → the market's waters (Tama's Waters when not open); fish traps → Farming items; the merchant ship
 → the Port; wishes → the temple; land deeds → the land office and the town hall; Sold at → the player's shop that sells
 it, else the kind to build; a farm item's "Sold at" → Tama's Tools / Farming items.
+
+## D787 — The map's pins float and glow; the painting moves (15 Dec 2026)
+The owner: "the icons on the map should float up and down and glow when highlighted; add some animation to the painting,
+the same kind of drawing". Each pin bobs at its own pace; under the mouse it rises, grows a little and glows gold.
+MapLife, laid over the painting in its own brush and ink: mist wisps drifting across the mountains, little ink waves
+forming and fading on the sea, glints running down the river, a flock of ink birds gliding across now and then. With
+reduced motion, all of it stays still.
