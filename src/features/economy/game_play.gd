@@ -35,6 +35,8 @@ func place() -> PlaceBase:
 
 func _ready() -> void:
 	catalog = load("res://data/catalog/catalog.tres") as DecorCatalog
+	Icons.has_info = func(id: String) -> bool: return open_info(id, true)  # (D806: every good's picture opens its card)
+	Icons.show_info = func(id: String) -> void: open_info(id)
 	hud.storehouse_pressed.connect(open_storehouse)
 	hud.shop_pressed.connect(func() -> void:  # (the owner, 8 Dec: at the farm, the farm's store only)
 		if places.current == &"forest" or places.current == &"mountain":

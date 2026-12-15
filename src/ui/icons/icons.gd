@@ -215,6 +215,7 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pic)
+		_clickable(pic, id)  # (D806)
 	var l: Label = UiStyle.label(text, 10, colour)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(l)
@@ -228,6 +229,40 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 ## smaller than this, whatever a caller asks (its count badge sits on the picture's corner and hid a 26 px picture).
 const TILE_MIN: float = 44.0
 const PICTURE_MIN: float = 32.0
+## D806 (the owner: "once more: every item in every window clickable, to show its details"): the game sets these
+## (GamePlay: open_info): whether an id has a details card, and opening it. Every good's tile and picture uses them.
+static var has_info: Callable
+static var show_info: Callable
+
+
+## D806: a good's picture clickable to its details card, unless it sits in a button (an order, a recipe card: that
+## click keeps its own job). A pointing hand and "Details" while it can.
+static func _clickable(c: Control, id: String) -> void:
+	if not has_info.is_valid() or not show_info.is_valid() or id.is_empty() or id in ["coin", "kokorozuke", "fox", "xp"]:
+		return
+	if not bool(has_info.call(id)):
+		return
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	c.ready.connect(func() -> void:
+		if not _in_button(c):
+			c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			if c.tooltip_text.is_empty():
+				c.tooltip_text = GameLanguage.t("Details")
+	, CONNECT_ONE_SHOT)
+	c.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not _in_button(c):
+			c.accept_event()
+			show_info.call(id))
+
+
+static func _in_button(c: Node) -> bool:
+	var n: Node = c.get_parent()
+	while n != null:
+		if n is BaseButton:
+			return true
+		n = n.get_parent()
+	return false
 
 
 static func item_tile(id: String, text: String, size: float = 36.0, colour: Color = UiStyle.TEXT, name_text: String = "") -> HBoxContainer:
@@ -244,6 +279,7 @@ static func item_tile(id: String, text: String, size: float = 36.0, colour: Colo
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(holder)
+	_clickable(holder, id)  # (D806)
 	var tex: Texture2D = get_icon(id)
 	if tex == null:
 		tex = line_texture(id)

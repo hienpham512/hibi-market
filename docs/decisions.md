@@ -8641,3 +8641,10 @@ by its short name too ("needs_net" → the net; "needs_rod" → tool_rod). A too
 The owner: "just buying one more is enough; the time to apply for land deeds and permits: a third". ch11_land is "Buy
 1 more plot of market land" (2 plots owned; was 3). The town hall draws up a land deed (TownServices.DEED_WAIT) and a
 Mountain permit (MountainClear.PERMIT_WAIT) in 300 s (was 900).
+
+## D806 — Every good's picture, in every window, opens its details card (15 Dec 2026)
+The owner (on the Mountain permit card's plank, rope and stone): "once more: every item in every window clickable, to
+show its details". Instead of window by window, the shared pictures do it: Icons.item_tile (every good's tile: orders,
+ingredients, recipes, rewards, costs, storehouse, ships…) and Icons.amount's picture open GamePlay.open_info for any id
+that has a details card (goods, farm items and tools, decorations, build pieces), with a pointing hand and "Details".
+A picture inside a button (an order card, a recipe card) leaves the click to the button; money and XP have no card.
