@@ -549,6 +549,9 @@ msgstr "市の縁日：お客さんが増えます"
 msgid "A material: for building, upgrades and crafting."
 msgstr "素材：建物・改良・工作に使います。"
 
+msgid "A milestone!"
+msgstr "節目です！"
+
 msgid "A mythic visitor"
 msgstr "神話級のお客"
 
@@ -809,6 +812,9 @@ msgstr "すべての土地"
 
 msgid "All the land is yours."
 msgstr "土地はすべてあなたのものです。"
+
+msgid "All the market's waters"
+msgstr "市場の水辺すべて"
 
 msgid "All the waters"
 msgstr "すべての水辺"
@@ -1914,6 +1920,9 @@ msgstr "並"
 msgid "Confirm"
 msgstr "決定"
 
+msgid "Congratulations!"
+msgstr "おめでとうございます！"
+
 msgid "Continue"
 msgstr "つづきから"
 
@@ -2454,6 +2463,9 @@ msgstr "茶屋の夕方、月の夜"
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
 
+msgid "Every animal pen"
+msgstr "すべての動物小屋"
+
 msgid "Every challenge is done today."
 msgstr "今日のお題はすべて達成。"
 
@@ -2465,6 +2477,9 @@ msgstr "全部の荷箱を積みました！心付けのご褒美です。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "飾りや名所はどれも雰囲気を上げます。"
+
+msgid "Every factory"
+msgstr "すべての工房"
 
 msgid "Every fish"
 msgstr "すべての魚"
@@ -2478,11 +2493,17 @@ msgstr "そこで売れた品はすべて数えます。"
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "どんな注文も数えます：注文板、お客の注文、ご近所の願い、船の荷。"
 
+msgid "Every kind of shop"
+msgstr "すべての種類の店"
+
 msgid "Every order done: open your reward pack!"
 msgstr "すべて達成：ご褒美の包みを開けよう！"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "工房の場所はすべて製作中です。受け取るか強化しましょう。"
+
+msgid "Every plot of the market"
+msgstr "市場の土地すべて"
 
 msgid "Every rare customer"
 msgstr "珍しいお客さん全員"
@@ -2981,6 +3002,9 @@ msgstr "海からとれたて：残り%d"
 
 msgid "Freshwater crab"
 msgstr "サワガニ"
+
+msgid "Friend of every animal"
+msgstr "動物たちの友"
 
 msgid "From"
 msgstr "材料"
@@ -4011,6 +4035,9 @@ msgstr "夜7時以降もお店の棚をいっぱいに：夜の妖怪が買い�
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "夜7時以降も屋台に品を置きましょう：夜は妖怪が買い物に来ます。"
 
+msgid "Keeper of the waters"
+msgstr "水辺の守り手"
+
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "蔵を整え、必要な所へ品を運びます。"
 
@@ -4359,6 +4386,9 @@ msgstr "町の飾りの世話をして、雰囲気を高く保ちます。"
 msgid "Loom house"
 msgstr "機織り小屋"
 
+msgid "Lord of the land"
+msgstr "土地の主"
+
 msgid "Lord of the market"
 msgstr "市の主"
 
@@ -4479,6 +4509,12 @@ msgstr "お面屋台"
 msgid "Master farmer"
 msgstr "名農家"
 
+msgid "Master maker"
+msgstr "名工"
+
+msgid "Master of the farm"
+msgstr "農場の主"
+
 msgid "Master volume"
 msgstr "全体の音量"
 
@@ -4538,6 +4574,9 @@ msgstr "商い船"
 
 msgid "Merchant boat orders give the most."
 msgstr "商い舟の注文がいちばん多くもらえます。"
+
+msgid "Merchant of every trade"
+msgstr "よろず商人"
 
 msgid "Midori-sensei"
 msgstr "翠先生"
@@ -4652,6 +4691,9 @@ msgstr "猫又のおばばは百の市を見てきました。あなたの市は
 
 msgid "Mountain"
 msgstr "山"
+
+msgid "Mountain guardian"
+msgstr "山の守り神"
 
 msgid "Mountain herbs"
 msgstr "山の草"
@@ -6204,6 +6246,9 @@ msgstr "ご褒美の包み"
 msgid "Reward: %s"
 msgstr "ごほうび：%s"
 
+msgid "Reward: +%d銭 +%d心付"
+msgstr "ごほうび：+%d銭 +%d心付"
+
 msgid "Rhinoceros beetle"
 msgstr "カブトムシ"
 
@@ -7050,6 +7095,9 @@ msgstr "語り部"
 msgid "Strawberries"
 msgstr "いちご"
 
+msgid "Stream keeper"
+msgstr "小川の守り手"
+
 msgid "Street lantern"
 msgstr "街灯"
 
@@ -7410,6 +7458,9 @@ msgstr "農場が広がりました：%sはあなたのものです。畑や池�
 msgid "The farm helpers sow, feed, make or pick this before anything else"
 msgstr "農場の手伝いが最初にこれを植え、えさをやり、作り、摘みます"
 
+msgid "The farm's whole stream"
+msgstr "農場の小川すべて"
+
 msgid "The first stall"
 msgstr "最初の店"
 
@@ -7623,11 +7674,17 @@ msgstr "本を全部：ごほうび！"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "真夜中から真夜中までの一日：お金の出入り"
 
+msgid "The whole farm"
+msgstr "農場のすべて"
+
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
 
 msgid "The whole mountain is cleared!"
 msgstr "山がすべて整地されました！"
+
+msgid "The whole mountain open"
+msgstr "山のすべてが開けた"
 
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "採集の契約が終わりました：カードで更新しましょう。"

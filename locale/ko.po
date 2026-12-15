@@ -549,6 +549,9 @@ msgstr "장터 축제: 손님이 늘어요"
 msgid "A material: for building, upgrades and crafting."
 msgstr "재료: 건설, 업그레이드, 제작에 써요."
 
+msgid "A milestone!"
+msgstr "이정표 달성!"
+
 msgid "A mythic visitor"
 msgstr "신화급 손님"
 
@@ -809,6 +812,9 @@ msgstr "모든 땅"
 
 msgid "All the land is yours."
 msgstr "모든 땅이 당신 거예요."
+
+msgid "All the market's waters"
+msgstr "시장의 모든 물"
 
 msgid "All the waters"
 msgstr "모든 물가"
@@ -1914,6 +1920,9 @@ msgstr "일반"
 msgid "Confirm"
 msgstr "확인"
 
+msgid "Congratulations!"
+msgstr "축하합니다!"
+
 msgid "Continue"
 msgstr "이어하기"
 
@@ -2454,6 +2463,9 @@ msgstr "찻집의 저녁, 달밤"
 msgid "Evenings near the bridge"
 msgstr "다리 근처의 저녁"
 
+msgid "Every animal pen"
+msgstr "모든 동물 우리"
+
 msgid "Every challenge is done today."
 msgstr "오늘의 도전을 모두 끝냈어요."
 
@@ -2465,6 +2477,9 @@ msgstr "모든 상자를 실었어요! 고코로즈케 보너스예요."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "장식과 명소는 모두 분위기를 올려요."
+
+msgid "Every factory"
+msgstr "모든 공방"
 
 msgid "Every fish"
 msgstr "모든 물고기"
@@ -2478,11 +2493,17 @@ msgstr "거기서 판 물건은 다 세요."
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "모든 주문이 셉니다: 주문 게시판, 손님 주문, 이웃의 부탁, 배의 화물."
 
+msgid "Every kind of shop"
+msgstr "모든 종류의 가게"
+
 msgid "Every order done: open your reward pack!"
 msgstr "모두 완료: 보상 꾸러미를 열어 보세요!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "공방 자리가 모두 만드는 중이에요. 받거나 강화하세요."
+
+msgid "Every plot of the market"
+msgstr "시장의 모든 땅"
 
 msgid "Every rare customer"
 msgstr "모든 희귀 손님"
@@ -2981,6 +3002,9 @@ msgstr "바다에서 갓 잡은: %d 남음"
 
 msgid "Freshwater crab"
 msgstr "민물게"
+
+msgid "Friend of every animal"
+msgstr "모든 동물의 친구"
 
 msgid "From"
 msgstr "재료"
@@ -4011,6 +4035,9 @@ msgstr "저녁 7시 이후에도 가게를 채워 두세요: 밤의 요괴들이
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "오후 7시 이후에도 가판대를 채워 두세요: 밤엔 요괴가 장을 봐요."
 
+msgid "Keeper of the waters"
+msgstr "물의 지킴이"
+
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "창고를 정리하고 필요한 곳에 물건을 날라요."
 
@@ -4359,6 +4386,9 @@ msgstr "마을 장식을 돌봐 분위기를 높게 유지해요."
 msgid "Loom house"
 msgstr "베틀 공방"
 
+msgid "Lord of the land"
+msgstr "땅의 주인"
+
 msgid "Lord of the market"
 msgstr "시장의 주인"
 
@@ -4479,6 +4509,12 @@ msgstr "가면 노점"
 msgid "Master farmer"
 msgstr "명농가"
 
+msgid "Master maker"
+msgstr "명장"
+
+msgid "Master of the farm"
+msgstr "농장의 주인"
+
 msgid "Master volume"
 msgstr "전체 음량"
 
@@ -4538,6 +4574,9 @@ msgstr "상선"
 
 msgid "Merchant boat orders give the most."
 msgstr "상선 주문이 가장 많이 줘요."
+
+msgid "Merchant of every trade"
+msgstr "만물 상인"
 
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
@@ -4652,6 +4691,9 @@ msgstr "네코마타 할멈은 백 개의 시장을 봐 왔어요. 당신의 시
 
 msgid "Mountain"
 msgstr "산"
+
+msgid "Mountain guardian"
+msgstr "산의 수호자"
 
 msgid "Mountain herbs"
 msgstr "산나물"
@@ -6204,6 +6246,9 @@ msgstr "보상 꾸러미"
 msgid "Reward: %s"
 msgstr "보상: %s"
 
+msgid "Reward: +%d銭 +%d心付"
+msgstr "보상: +%d銭 +%d心付"
+
 msgid "Rhinoceros beetle"
 msgstr "장수풍뎅이"
 
@@ -7050,6 +7095,9 @@ msgstr "이야기꾼"
 msgid "Strawberries"
 msgstr "딸기"
 
+msgid "Stream keeper"
+msgstr "개울 지킴이"
+
 msgid "Street lantern"
 msgstr "가로등"
 
@@ -7410,6 +7458,9 @@ msgstr "농장이 넓어졌어요: %s은(는) 이제 당신 거예요. 밭과 �
 msgid "The farm helpers sow, feed, make or pick this before anything else"
 msgstr "농장 도우미가 이것을 가장 먼저 심고, 먹이고, 만들고, 땁니다"
 
+msgid "The farm's whole stream"
+msgstr "농장의 개울 전체"
+
 msgid "The first stall"
 msgstr "첫 번째 가게"
 
@@ -7623,11 +7674,17 @@ msgstr "책 전체: 보상!"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 
+msgid "The whole farm"
+msgstr "농장 전체"
+
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "집 전체가 열려 있어요. 드래그하거나 Q와 E를 눌러 둘러보세요.\n어느 방이든 빛나는 고리를 누르면 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
 
 msgid "The whole mountain is cleared!"
 msgstr "산 전체를 정리했습니다!"
+
+msgid "The whole mountain open"
+msgstr "산 전체 개방"
 
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "채집 계약이 끝났습니다: 카드에서 갱신하세요."

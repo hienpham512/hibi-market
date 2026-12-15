@@ -549,6 +549,9 @@ msgstr "Feria del mercado: vienen más clientes"
 msgid "A material: for building, upgrades and crafting."
 msgstr "Un material: para construir, mejorar y fabricar."
 
+msgid "A milestone!"
+msgstr "¡Un hito!"
+
 msgid "A mythic visitor"
 msgstr "Un visitante mítico"
 
@@ -809,6 +812,9 @@ msgstr "Todo el terreno"
 
 msgid "All the land is yours."
 msgstr "Todo el terreno es tuyo."
+
+msgid "All the market's waters"
+msgstr "Todas las aguas del mercado"
 
 msgid "All the waters"
 msgstr "Todas las aguas"
@@ -1914,6 +1920,9 @@ msgstr "Común"
 msgid "Confirm"
 msgstr "Confirmar"
 
+msgid "Congratulations!"
+msgstr "¡Enhorabuena!"
+
 msgid "Continue"
 msgstr "Continuar"
 
@@ -2454,6 +2463,9 @@ msgstr "Tardes en la casa de té, noches de luna"
 msgid "Evenings near the bridge"
 msgstr "Tardes cerca del puente"
 
+msgid "Every animal pen"
+msgstr "Todos los corrales"
+
 msgid "Every challenge is done today."
 msgstr "Todos los desafíos de hoy están hechos."
 
@@ -2465,6 +2477,9 @@ msgstr "¡Todas las cajas cargadas! Una bonificación de kokorozuke."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Cada decoración y atracción suma ambiente."
+
+msgid "Every factory"
+msgstr "Todos los talleres"
 
 msgid "Every fish"
 msgstr "Todos los peces"
@@ -2478,11 +2493,17 @@ msgstr "Cada producto vendido allí cuenta."
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Cuenta cualquier pedido: el tablón, los pedidos de clientes, los deseos de los vecinos y las cajas de los barcos."
 
+msgid "Every kind of shop"
+msgstr "Todo tipo de tiendas"
+
 msgid "Every order done: open your reward pack!"
 msgstr "¡Todo hecho: abre tu paquete de recompensas!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Todos los puestos del taller están ocupados: recoge o mejóralo."
+
+msgid "Every plot of the market"
+msgstr "Cada parcela del mercado"
 
 msgid "Every rare customer"
 msgstr "Todos los clientes raros"
@@ -2981,6 +3002,9 @@ msgstr "Recién del mar: quedan %d"
 
 msgid "Freshwater crab"
 msgstr "Cangrejo de río"
+
+msgid "Friend of every animal"
+msgstr "Amigo de los animales"
 
 msgid "From"
 msgstr "Con"
@@ -4011,6 +4035,9 @@ msgstr "Mantén tus tiendas surtidas después de las 19 h: los espíritus noctur
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Mantén tus puestos surtidos después de las 19 h: los espíritus compran de noche."
 
+msgid "Keeper of the waters"
+msgstr "Guardián de las aguas"
+
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "Ordena el almacén y lleva los productos donde hacen falta."
 
@@ -4359,6 +4386,9 @@ msgstr "Cuida las decoraciones del pueblo: el ambiente sigue alto."
 msgid "Loom house"
 msgstr "Casa del telar"
 
+msgid "Lord of the land"
+msgstr "Señor de la tierra"
+
 msgid "Lord of the market"
 msgstr "Señor del mercado"
 
@@ -4479,6 +4509,12 @@ msgstr "Puesto de máscaras"
 msgid "Master farmer"
 msgstr "Maestro granjero"
 
+msgid "Master maker"
+msgstr "Maestro artesano"
+
+msgid "Master of the farm"
+msgstr "Señor de la granja"
+
 msgid "Master volume"
 msgstr "Volumen general"
 
@@ -4538,6 +4574,9 @@ msgstr "Barco mercante"
 
 msgid "Merchant boat orders give the most."
 msgstr "Los pedidos del barco mercante dan más."
+
+msgid "Merchant of every trade"
+msgstr "Mercader de todo oficio"
 
 msgid "Midori-sensei"
 msgstr "Maestra Midori"
@@ -4652,6 +4691,9 @@ msgstr "La vieja madre Nekomata ha visto cien mercados. Dice que el tuyo huele b
 
 msgid "Mountain"
 msgstr "Montaña"
+
+msgid "Mountain guardian"
+msgstr "Guardián de la montaña"
 
 msgid "Mountain herbs"
 msgstr "Hierbas de montaña"
@@ -6204,6 +6246,9 @@ msgstr "Paquetes de recompensas"
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
+msgid "Reward: +%d銭 +%d心付"
+msgstr "Recompensa: +%d銭 +%d心付"
+
 msgid "Rhinoceros beetle"
 msgstr "Escarabajo rinoceronte"
 
@@ -7050,6 +7095,9 @@ msgstr "Narrador"
 msgid "Strawberries"
 msgstr "Fresas"
 
+msgid "Stream keeper"
+msgstr "Guardián del arroyo"
+
 msgid "Street lantern"
 msgstr "Farol de calle"
 
@@ -7410,6 +7458,9 @@ msgstr "La granja crece: %s es tuyo. Coloca allí parcelas y estanques."
 msgid "The farm helpers sow, feed, make or pick this before anything else"
 msgstr "Los ayudantes siembran, alimentan, hacen o recogen esto antes que nada"
 
+msgid "The farm's whole stream"
+msgstr "Todo el arroyo de la granja"
+
 msgid "The first stall"
 msgstr "El primer puesto"
 
@@ -7623,11 +7674,17 @@ msgstr "El libro entero: ¡una recompensa!"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Todo el día, de medianoche a medianoche: el dinero que entra y sale"
 
+msgid "The whole farm"
+msgstr "Toda la granja"
+
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Toda la casa está abierta: arrastra, o pulsa Q y E, para verla por todos lados.\nToca un anillo brillante en cualquier habitación para colocar un mueble. Las habitaciones amuebladas cuentan para los logros."
 
 msgid "The whole mountain is cleared!"
 msgstr "¡Toda la montaña está despejada!"
+
+msgid "The whole mountain open"
+msgstr "Toda la montaña abierta"
 
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "Su contrato de recolección ha terminado: renuévalo en su ficha."

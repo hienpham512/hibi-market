@@ -549,6 +549,9 @@ msgstr "市集庙会：顾客更多"
 msgid "A material: for building, upgrades and crafting."
 msgstr "材料：用于建造、升级和制作。"
 
+msgid "A milestone!"
+msgstr "里程碑！"
+
 msgid "A mythic visitor"
 msgstr "神话级来客"
 
@@ -809,6 +812,9 @@ msgstr "所有土地"
 
 msgid "All the land is yours."
 msgstr "所有土地都是你的了。"
+
+msgid "All the market's waters"
+msgstr "市场的全部水域"
 
 msgid "All the waters"
 msgstr "所有水域"
@@ -1914,6 +1920,9 @@ msgstr "普通"
 msgid "Confirm"
 msgstr "确认"
 
+msgid "Congratulations!"
+msgstr "恭喜！"
+
 msgid "Continue"
 msgstr "继续"
 
@@ -2454,6 +2463,9 @@ msgstr "茶屋的傍晚，月夜"
 msgid "Evenings near the bridge"
 msgstr "桥边的傍晚"
 
+msgid "Every animal pen"
+msgstr "所有动物棚舍"
+
 msgid "Every challenge is done today."
 msgstr "今天的挑战全部完成。"
 
@@ -2465,6 +2477,9 @@ msgstr "所有货箱都装好了！奖励心付。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "每件装饰和景点都会增加氛围。"
+
+msgid "Every factory"
+msgstr "所有工坊"
 
 msgid "Every fish"
 msgstr "所有鱼"
@@ -2478,11 +2493,17 @@ msgstr "在那里卖出的每件都算。"
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "任何订单都算：订单板、顾客订单、邻居的心愿和船的货箱。"
 
+msgid "Every kind of shop"
+msgstr "各种商店都有了"
+
 msgid "Every order done: open your reward pack!"
 msgstr "全部完成：打开你的奖励包！"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "工坊的位置都在制作中：先领取或升级。"
+
+msgid "Every plot of the market"
+msgstr "市场的每一块地"
 
 msgid "Every rare customer"
 msgstr "所有稀有客人"
@@ -2981,6 +3002,9 @@ msgstr "刚从海里打来：剩 %d"
 
 msgid "Freshwater crab"
 msgstr "溪蟹"
+
+msgid "Friend of every animal"
+msgstr "动物之友"
 
 msgid "From"
 msgstr "原料"
@@ -4011,6 +4035,9 @@ msgstr "晚上7点后也要让店里有货：夜里的妖怪会来买东西。"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "晚上7点后也要让摊位有货：夜里妖怪来买东西。"
 
+msgid "Keeper of the waters"
+msgstr "水域守护者"
+
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "整理仓库，把货物送到需要的地方。"
 
@@ -4359,6 +4386,9 @@ msgstr "照看小镇的装饰：让氛围保持高涨。"
 msgid "Loom house"
 msgstr "织布坊"
 
+msgid "Lord of the land"
+msgstr "土地之主"
+
 msgid "Lord of the market"
 msgstr "集市之主"
 
@@ -4479,6 +4509,12 @@ msgstr "面具摊"
 msgid "Master farmer"
 msgstr "农耕大师"
 
+msgid "Master maker"
+msgstr "制作大师"
+
+msgid "Master of the farm"
+msgstr "农场之主"
+
 msgid "Master volume"
 msgstr "总音量"
 
@@ -4538,6 +4574,9 @@ msgstr "商船"
 
 msgid "Merchant boat orders give the most."
 msgstr "商船订单给得最多。"
+
+msgid "Merchant of every trade"
+msgstr "百业商人"
 
 msgid "Midori-sensei"
 msgstr "翠老师"
@@ -4652,6 +4691,9 @@ msgstr "猫又老婆婆见过上百个集市。她说你的集市有一股温暖
 
 msgid "Mountain"
 msgstr "山"
+
+msgid "Mountain guardian"
+msgstr "山之守护者"
 
 msgid "Mountain herbs"
 msgstr "山草"
@@ -6204,6 +6246,9 @@ msgstr "奖励包"
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
+msgid "Reward: +%d銭 +%d心付"
+msgstr "奖励：+%d銭 +%d心付"
+
 msgid "Rhinoceros beetle"
 msgstr "独角仙"
 
@@ -7050,6 +7095,9 @@ msgstr "讲述者"
 msgid "Strawberries"
 msgstr "草莓"
 
+msgid "Stream keeper"
+msgstr "溪流守护者"
+
 msgid "Street lantern"
 msgstr "街灯"
 
@@ -7410,6 +7458,9 @@ msgstr "农场扩大了：%s归你了。可以在那里放置田地和池塘。"
 msgid "The farm helpers sow, feed, make or pick this before anything else"
 msgstr "农场帮手会最先播种、喂养、制作或采摘这个"
 
+msgid "The farm's whole stream"
+msgstr "农场的整条溪流"
+
 msgid "The first stall"
 msgstr "第一家铺子"
 
@@ -7623,11 +7674,17 @@ msgstr "全部收集：有奖励！"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "一整天，从午夜到午夜：收入与支出"
 
+msgid "The whole farm"
+msgstr "整个农场"
+
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周。\n点击任意房间里发光的圆圈即可摆放家具。布置好的房间计入成就。"
 
 msgid "The whole mountain is cleared!"
 msgstr "整座山都清理完了！"
+
+msgid "The whole mountain open"
+msgstr "整座山都开放了"
 
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "采集合约已结束：在其卡片上续约。"

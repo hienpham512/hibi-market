@@ -8760,3 +8760,13 @@ others, fills again until it is done, then delivers it". Each turn the order kee
 order or the board's) any good it still needs that the storehouse has (fill_order_item, one a turn); then delivers a
 complete one; then prepares what is still missing. Its queue counts only what each order still needs
 (MarketRules._still), so what is in an order is never made twice.
+
+## D819 — Milestones: a card of congratulations and an achievement (15 Dec 2026)
+The owner: "any time the player unlocks all the land or waters of the market or the farm, the whole mountain, every
+kind of shop, every animal pen or every factory: a card of congratulations and an achievement". Eight gold
+achievements with a title each, counted against the game's own totals (Extras.MILESTONES / milestone()): every plot of
+the market (Lord of the land), all the market's waters (Keeper of the waters), the whole farm (Master of the farm), the
+farm's whole stream (Stream keeper), the whole mountain open (Mountain guardian), every kind of shop (Merchant of
+every trade), every animal pen (Friend of every animal), every factory (Master maker). Earned: the MilestoneCard
+(celebration, the gold crest, "Congratulations!", the title, the reward) with Claim or Later. ("Forest" read as the
+mountain's areas: the forest itself has nothing to unlock.) Test: test_milestones.

@@ -549,6 +549,9 @@ msgstr "Hội chợ: nhiều khách hơn"
 msgid "A material: for building, upgrades and crafting."
 msgstr "Vật liệu: để xây, nâng cấp và chế tạo."
 
+msgid "A milestone!"
+msgstr "Một cột mốc!"
+
 msgid "A mythic visitor"
 msgstr "Vị khách thần thoại"
 
@@ -809,6 +812,9 @@ msgstr "Toàn bộ đất đai"
 
 msgid "All the land is yours."
 msgstr "Toàn bộ đất đã là của bạn."
+
+msgid "All the market's waters"
+msgstr "Toàn bộ vùng nước của chợ"
 
 msgid "All the waters"
 msgstr "Mọi vùng nước"
@@ -1914,6 +1920,9 @@ msgstr "Thường"
 msgid "Confirm"
 msgstr "Xác nhận"
 
+msgid "Congratulations!"
+msgstr "Chúc mừng!"
+
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -2454,6 +2463,9 @@ msgstr "Buổi tối ở quán trà, đêm trăng"
 msgid "Evenings near the bridge"
 msgstr "Buổi tối gần cây cầu"
 
+msgid "Every animal pen"
+msgstr "Mọi chuồng vật nuôi"
+
 msgid "Every challenge is done today."
 msgstr "Đã xong mọi thử thách hôm nay."
 
@@ -2465,6 +2477,9 @@ msgstr "Đã chất xong mọi thùng! Thưởng thêm kokorozuke."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Mỗi đồ trang trí và điểm tham quan đều thêm bầu không khí."
+
+msgid "Every factory"
+msgstr "Mọi xưởng"
 
 msgid "Every fish"
 msgstr "Mọi loài cá"
@@ -2478,11 +2493,17 @@ msgstr "Mỗi món bán ở đó đều tính."
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Mọi loại đơn đều tính: bảng đơn, đơn của khách, mong muốn của hàng xóm và thùng hàng của tàu."
 
+msgid "Every kind of shop"
+msgstr "Đủ mọi loại cửa hàng"
+
 msgid "Every order done: open your reward pack!"
 msgstr "Hoàn thành hết: mở gói phần thưởng!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Mọi chỗ trong xưởng đều đang làm: hãy nhận hoặc nâng cấp."
+
+msgid "Every plot of the market"
+msgstr "Mọi mảnh đất của chợ"
 
 msgid "Every rare customer"
 msgstr "Mọi khách hiếm"
@@ -2981,6 +3002,9 @@ msgstr "Tươi từ biển: còn %d"
 
 msgid "Freshwater crab"
 msgstr "Cua suối"
+
+msgid "Friend of every animal"
+msgstr "Bạn của muôn loài"
 
 msgid "From"
 msgstr "Từ"
@@ -4011,6 +4035,9 @@ msgstr "Giữ cửa hàng đầy hàng sau 7 giờ tối: các yêu quái ban đ
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Giữ sạp có hàng sau 7 giờ tối: ban đêm yêu quái đi mua sắm."
 
+msgid "Keeper of the waters"
+msgstr "Người giữ sông nước"
+
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "Giữ kho gọn gàng và mang hàng tới nơi cần."
 
@@ -4359,6 +4386,9 @@ msgstr "Chăm sóc đồ trang trí của thị trấn: bầu không khí luôn 
 msgid "Loom house"
 msgstr "Nhà dệt"
 
+msgid "Lord of the land"
+msgstr "Chúa đất"
+
 msgid "Lord of the market"
 msgstr "Chủ nhân khu chợ"
 
@@ -4479,6 +4509,12 @@ msgstr "Sạp mặt nạ"
 msgid "Master farmer"
 msgstr "Nông dân bậc thầy"
 
+msgid "Master maker"
+msgstr "Bậc thầy chế tác"
+
+msgid "Master of the farm"
+msgstr "Chủ nông trại"
+
 msgid "Master volume"
 msgstr "Âm lượng chung"
 
@@ -4538,6 +4574,9 @@ msgstr "Thuyền buôn"
 
 msgid "Merchant boat orders give the most."
 msgstr "Đơn của thuyền buôn cho nhiều nhất."
+
+msgid "Merchant of every trade"
+msgstr "Thương nhân đủ nghề"
 
 msgid "Midori-sensei"
 msgstr "Cô Midori"
@@ -4652,6 +4691,9 @@ msgstr "Bà mẹ Nekomata đã thấy cả trăm khu chợ. Bà bảo chợ củ
 
 msgid "Mountain"
 msgstr "Núi"
+
+msgid "Mountain guardian"
+msgstr "Người giữ núi"
 
 msgid "Mountain herbs"
 msgstr "Thảo mộc núi"
@@ -6204,6 +6246,9 @@ msgstr "Gói thưởng"
 msgid "Reward: %s"
 msgstr "Phần thưởng: %s"
 
+msgid "Reward: +%d銭 +%d心付"
+msgstr "Phần thưởng: +%d銭 +%d心付"
+
 msgid "Rhinoceros beetle"
 msgstr "Bọ hung tê giác"
 
@@ -7050,6 +7095,9 @@ msgstr "Người kể chuyện"
 msgid "Strawberries"
 msgstr "Dâu tây"
 
+msgid "Stream keeper"
+msgstr "Người giữ suối"
+
 msgid "Street lantern"
 msgstr "Đèn đường"
 
@@ -7410,6 +7458,9 @@ msgstr "Trang trại lớn hơn: %s giờ là của bạn. Hãy đặt luống v
 msgid "The farm helpers sow, feed, make or pick this before anything else"
 msgstr "Người giúp gieo, cho ăn, làm hoặc hái món này trước tiên"
 
+msgid "The farm's whole stream"
+msgstr "Cả con suối của nông trại"
+
 msgid "The first stall"
 msgstr "Quầy hàng đầu tiên"
 
@@ -7623,11 +7674,17 @@ msgstr "Cả cuốn sách: có thưởng!"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền ra"
 
+msgid "The whole farm"
+msgstr "Toàn bộ nông trại"
+
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
 
 msgid "The whole mountain is cleared!"
 msgstr "Cả ngọn núi đã được dọn!"
+
+msgid "The whole mountain open"
+msgstr "Cả ngọn núi đã mở"
 
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "Hợp đồng thu nhặt đã kết thúc: gia hạn trên thẻ."

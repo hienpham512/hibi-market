@@ -549,6 +549,9 @@ msgstr "Ярмарка: покупателей больше"
 msgid "A material: for building, upgrades and crafting."
 msgstr "Материал: для стройки, улучшений и ремесла."
 
+msgid "A milestone!"
+msgstr "Веха!"
+
 msgid "A mythic visitor"
 msgstr "Мифический гость"
 
@@ -809,6 +812,9 @@ msgstr "Вся земля"
 
 msgid "All the land is yours."
 msgstr "Вся земля ваша."
+
+msgid "All the market's waters"
+msgstr "Все воды рынка"
 
 msgid "All the waters"
 msgstr "Все воды"
@@ -1914,6 +1920,9 @@ msgstr "Обычный"
 msgid "Confirm"
 msgstr "Подтвердить"
 
+msgid "Congratulations!"
+msgstr "Поздравляем!"
+
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -2454,6 +2463,9 @@ msgstr "Вечера в чайной, лунные ночи"
 msgid "Evenings near the bridge"
 msgstr "Вечера у моста"
 
+msgid "Every animal pen"
+msgstr "Все загоны"
+
 msgid "Every challenge is done today."
 msgstr "Все задания на сегодня выполнены."
 
@@ -2465,6 +2477,9 @@ msgstr "Все ящики погружены! Награда — кокород�
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
+
+msgid "Every factory"
+msgstr "Все мастерские"
 
 msgid "Every fish"
 msgstr "Все рыбы"
@@ -2478,11 +2493,17 @@ msgstr "Считается каждый товар, проданный там."
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Считается любой заказ: доска заказов, заказы покупателей, просьбы соседей и ящики для кораблей."
 
+msgid "Every kind of shop"
+msgstr "Лавки всех видов"
+
 msgid "Every order done: open your reward pack!"
 msgstr "Всё выполнено: откройте набор наград!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Все места в мастерской заняты: заберите готовое или улучшите её."
+
+msgid "Every plot of the market"
+msgstr "Все участки рынка"
 
 msgid "Every rare customer"
 msgstr "Все редкие гости"
@@ -2981,6 +3002,9 @@ msgstr "Прямо из моря: осталось %d"
 
 msgid "Freshwater crab"
 msgstr "Пресноводный краб"
+
+msgid "Friend of every animal"
+msgstr "Друг всех зверей"
 
 msgid "From"
 msgstr "Из"
@@ -4011,6 +4035,9 @@ msgstr "Держите лавки полными после 19:00: ночные 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Держите прилавки полными после 19:00: ночью покупают духи."
 
+msgid "Keeper of the waters"
+msgstr "Хранитель вод"
+
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "Следит за складом и носит товары, куда нужно."
 
@@ -4359,6 +4386,9 @@ msgstr "Ухаживает за украшениями города: атмос�
 msgid "Loom house"
 msgstr "Ткацкая"
 
+msgid "Lord of the land"
+msgstr "Хозяин земли"
+
 msgid "Lord of the market"
 msgstr "Хозяин рынка"
 
@@ -4479,6 +4509,12 @@ msgstr "Прилавок масок"
 msgid "Master farmer"
 msgstr "Мастер-фермер"
 
+msgid "Master maker"
+msgstr "Мастер на все руки"
+
+msgid "Master of the farm"
+msgstr "Хозяин фермы"
+
 msgid "Master volume"
 msgstr "Общая громкость"
 
@@ -4538,6 +4574,9 @@ msgstr "Торговая лодка"
 
 msgid "Merchant boat orders give the most."
 msgstr "Больше всего дают заказы торговой лодки."
+
+msgid "Merchant of every trade"
+msgstr "Купец всех ремёсел"
 
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
@@ -4652,6 +4691,9 @@ msgstr "Старая матушка Нэкомата повидала сотню
 
 msgid "Mountain"
 msgstr "Гора"
+
+msgid "Mountain guardian"
+msgstr "Страж горы"
 
 msgid "Mountain herbs"
 msgstr "Горные травы"
@@ -6204,6 +6246,9 @@ msgstr "Наборы наград"
 msgid "Reward: %s"
 msgstr "Награда: %s"
 
+msgid "Reward: +%d銭 +%d心付"
+msgstr "Награда: +%d銭 +%d心付"
+
 msgid "Rhinoceros beetle"
 msgstr "Жук-носорог"
 
@@ -7050,6 +7095,9 @@ msgstr "Сказитель"
 msgid "Strawberries"
 msgstr "Клубника"
 
+msgid "Stream keeper"
+msgstr "Хранитель ручья"
+
 msgid "Street lantern"
 msgstr "Уличный фонарь"
 
@@ -7410,6 +7458,9 @@ msgstr "Ферма растёт: %s теперь ваш. Ставьте там �
 msgid "The farm helpers sow, feed, make or pick this before anything else"
 msgstr "Помощники фермы сеют, кормят, делают или собирают это в первую очередь"
 
+msgid "The farm's whole stream"
+msgstr "Весь ручей фермы"
+
 msgid "The first stall"
 msgstr "Первая лавка"
 
@@ -7623,11 +7674,17 @@ msgstr "Вся книга: награда!"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Весь день, от полуночи до полуночи: доходы и расходы"
 
+msgid "The whole farm"
+msgstr "Вся ферма"
+
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Весь дом открыт: перетаскивайте или нажимайте Q и E, чтобы осмотреть его со всех сторон.\nНажмите на светящееся кольцо в любой комнате, чтобы поставить туда мебель. Обставленные комнаты засчитываются в достижения."
 
 msgid "The whole mountain is cleared!"
 msgstr "Вся гора расчищена!"
+
+msgid "The whole mountain open"
+msgstr "Вся гора открыта"
 
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "Договор на сбор закончился: продлите его в карточке."

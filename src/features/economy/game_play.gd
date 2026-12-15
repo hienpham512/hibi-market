@@ -11227,6 +11227,23 @@ func _earn(a: Array) -> void:
 		func() -> void: open_achievements(Extras.page_of(earned), tr(String(earned[1]))))  # (D809: its page, its card blinking to claim)
 	if not t.is_empty():
 		places._show_names()
+	if Extras.MILESTONES.has(String(a[3])):  # (D819: a milestone: a card of congratulations, its reward to claim on it)
+		var rw: Dictionary = Extras.reward_of(a)
+		var card := MilestoneCard.new()
+		var pic: String = _achievement_picture(a)
+		card.picture = Icons.get_icon(pic) if Icons.get_icon(pic) != null else Icons.best(pic)
+		card.page = Extras.page_of(a)
+		card.name_text = tr(String(a[1]))
+		card.title_text = tr(t) if not t.is_empty() else ""
+		card.reward_text = Money.t(tr("Reward: +%d銭 +%d心付")) % [int(rw.coins), int(rw.kokoro)]
+		var aid: String = String(a[0])
+		card.on_claim = func() -> void:
+			var rc: BackendResult = await ask(&"claim_achievement", {"id": aid})
+			if rc.accepted:
+				_sound(&"fanfare")
+				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 8)
+				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [int(rc.data.coins), int(rc.data.kokoro)])
+		_show_overlay(card, card.closed)
 
 
 func open_achievements(at_page: String = "", blink: String = "") -> void:
@@ -11314,7 +11331,10 @@ const ACHIEVEMENT_PICTURES: Dictionary = {"first_harvest": "daikon", "harvest_25
 	"lost_found": "lost_kanzashi", "doctor_help": "yomogi", "first_chapter": "book", "storyteller": "book",
 	"all_stories": "furniture_kakejiku", "home_sweet": "furniture_chabudai", "home_all": "furniture_tansu",
 	"rare_seed": "ancient_tea", "rare_seeds": "ancient_tea", "recipes_20": "onigiri", "recipes_all": "kitsune_udon",
-	"decor_30": "catalog_stone_lantern_tall_a", "furniture_10": "furniture_andon"}
+	"decor_30": "catalog_stone_lantern_tall_a", "furniture_10": "furniture_andon",
+	# (D819: the milestones)
+	"all_market_land": "land_deed", "all_market_water": "white_koi", "all_farm_land": "fac_chicken_coop", "all_farm_water": "ayu",
+	"all_mountain": "mountain_permit", "all_shops": "town_vegetable_store", "all_pens": "fac_cow_barn", "all_factories": "fac_craft_table"}
 
 
 func _achievement_picture(a: Array) -> String:
