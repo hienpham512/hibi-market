@@ -3492,6 +3492,9 @@ msgstr "Antes, cuando se encendían los farolillos, los espíritus venían al me
 msgid "In your Fish Book: %d of %d"
 msgstr "En tu libro de peces: %d de %d"
 
+msgid "In your storehouse: %d"
+msgstr "En tu almacén: %d"
+
 msgid "Inari shrine"
 msgstr "Santuario Inari"
 
@@ -4665,6 +4668,9 @@ msgstr "No queda ninguno: compra más en la Tienda"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "No queda ninguno: compra uno más, o más en Colocar…"
 
+msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
+msgstr "Ninguna de tus tiendas lo vende aún. Tiendas que sí: %s (Construir en el mercado, Tiendas)."
+
 msgid "Noodle dough"
 msgstr "Masa de fideos"
 
@@ -4926,6 +4932,9 @@ msgstr "Papel omikuji"
 msgid "On"
 msgstr "Sí"
 
+msgid "On its shelf: %d"
+msgstr "En el estante: %d"
+
 msgid "On or under the water"
 msgstr "Sobre o bajo el agua"
 
@@ -4961,6 +4970,9 @@ msgstr "Uno · %d心付"
 
 msgid "Only when it rains"
 msgstr "Solo cuando llueve"
+
+msgid "Open"
+msgstr "Abrir"
 
 msgid "Open %s first (Waters)"
 msgstr "Abre primero %s (Aguas)"
@@ -7731,6 +7743,9 @@ msgstr "Cuando el barco mercante esté en puerto, carga sus cajas (Pedidos, Barc
 msgid "Where it is made"
 msgstr "Dónde se hace"
 
+msgid "Where to sell it"
+msgstr "Dónde venderlo"
+
 msgid "White banner"
 msgstr "Estandarte blanco"
 
@@ -8160,6 +8175,9 @@ msgstr "furnish"
 msgid "gather"
 msgstr "gather"
 
+msgid "gather it in the forest or on the mountain"
+msgstr "recógelo en el bosque o la montaña"
+
 msgid "gather it in the forest or the mountain"
 msgstr "recógelo en el bosque o la montaña"
 
@@ -8274,6 +8292,9 @@ msgstr "nada"
 msgid "on the shelf %d  ·  stored %d"
 msgstr "en el estante %d  ·  guardado %d"
 
+msgid "or"
+msgstr "o"
+
 msgid "orders"
 msgstr "orders"
 
@@ -8288,6 +8309,9 @@ msgstr "planta un %s (tienda de Tama · Árboles) y recoge su fruta"
 
 msgid "plant it at the farm (seeds at Tama's store)"
 msgstr "plántalo en la granja (semillas en la tienda de Tama)"
+
+msgid "plant it in %s (seeds at Tama's store)"
+msgstr "plántalo en %s (semillas en la tienda de Tama)"
 
 msgid "plant your seeds and harvest"
 msgstr "planta tus semillas y cosecha"

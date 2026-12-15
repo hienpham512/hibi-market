@@ -3492,6 +3492,9 @@ msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến ch�
 msgid "In your Fish Book: %d of %d"
 msgstr "Trong sổ cá: %d/%d"
 
+msgid "In your storehouse: %d"
+msgstr "Trong kho: %d"
+
 msgid "Inari shrine"
 msgstr "Đền Inari"
 
@@ -4665,6 +4668,9 @@ msgstr "Hết rồi: mua thêm ở Cửa hàng"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Hết rồi: mua thêm một cái, hoặc mua thêm trong Đặt…"
 
+msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
+msgstr "Chưa cửa hàng nào của bạn bán nó. Cửa hàng bán: %s (Xây ở chợ, Cửa hàng)."
+
 msgid "Noodle dough"
 msgstr "Bột mì sợi"
 
@@ -4926,6 +4932,9 @@ msgstr "Quẻ omikuji"
 msgid "On"
 msgstr "Bật"
 
+msgid "On its shelf: %d"
+msgstr "Trên kệ: %d"
+
 msgid "On or under the water"
 msgstr "Trên hoặc dưới nước"
 
@@ -4961,6 +4970,9 @@ msgstr "Một · %d心付"
 
 msgid "Only when it rains"
 msgstr "Chỉ khi trời mưa"
+
+msgid "Open"
+msgstr "Mở"
 
 msgid "Open %s first (Waters)"
 msgstr "Hãy mở %s trước (Vùng nước)"
@@ -7731,6 +7743,9 @@ msgstr "Khi tàu buôn cập cảng, chất thùng hàng (Đơn hàng, Tàu)."
 msgid "Where it is made"
 msgstr "Làm ở đâu"
 
+msgid "Where to sell it"
+msgstr "Bán ở đâu"
+
 msgid "White banner"
 msgstr "Cờ trắng"
 
@@ -8160,6 +8175,9 @@ msgstr "furnish"
 msgid "gather"
 msgstr "gather"
 
+msgid "gather it in the forest or on the mountain"
+msgstr "hái trong rừng hoặc trên núi"
+
 msgid "gather it in the forest or the mountain"
 msgstr "nhặt trong rừng hoặc trên núi"
 
@@ -8274,6 +8292,9 @@ msgstr "không có"
 msgid "on the shelf %d  ·  stored %d"
 msgstr "trên kệ %d  ·  trong kho %d"
 
+msgid "or"
+msgstr "hoặc"
+
 msgid "orders"
 msgstr "orders"
 
@@ -8288,6 +8309,9 @@ msgstr "trồng %s (cửa hàng Tama · Cây) và hái quả"
 
 msgid "plant it at the farm (seeds at Tama's store)"
 msgstr "trồng ở nông trại (hạt giống ở cửa hàng Tama)"
+
+msgid "plant it in %s (seeds at Tama's store)"
+msgstr "trồng vào %s (hạt ở cửa hàng Tama)"
 
 msgid "plant your seeds and harvest"
 msgstr "gieo hạt và thu hoạch"

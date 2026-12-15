@@ -8218,3 +8218,10 @@ pond's hole in the ground over its bed follows its model (PondLife.moved); the g
 cleared where it stands (PlaceBase.moved, called from build mode's set-down and its undo). Already following: its sign,
 fence, bees, workshop life, glow points (kept in its own space), its lantern's light on the water (D724), its seats
 (D741), its sellers (D724), a bench's seats (D733).
+
+## D743 — A "Sell …" challenge says where to sell it, and how to get it (15 Dec 2026)
+The owner: "this isn't clear: which shop do I sell it in?". The guide of a Sell challenge has "Where to sell it": the
+player's own shops that sell it (picture, name, how many on its shelf, Open: its Setup), else the kinds of shop that
+would (built in the market's Shops); then how many the storehouse has, with how to get more. That hint now knows a
+crop's season ("plant it in autumn…" when out of season) and the wild things (matsutake, bamboo shoots, berries…:
+"or gather it in the forest or on the mountain").

@@ -3492,6 +3492,9 @@ msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 msgid "In your Fish Book: %d of %d"
 msgstr "물고기 도감: %d/%d"
 
+msgid "In your storehouse: %d"
+msgstr "창고에: %d"
+
 msgid "Inari shrine"
 msgstr "이나리 신사"
 
@@ -4665,6 +4668,9 @@ msgstr "남은 게 없어요: 상점에서 더 사세요"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "남은 게 없어요: 하나 더 사거나 '놓기…'에서 더 사세요."
 
+msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
+msgstr "아직 이것을 파는 가게가 없어요. 파는 가게: %s (시장에서 건설, 상점)."
+
 msgid "Noodle dough"
 msgstr "면 반죽"
 
@@ -4926,6 +4932,9 @@ msgstr "오미쿠지"
 msgid "On"
 msgstr "켬"
 
+msgid "On its shelf: %d"
+msgstr "진열대에: %d"
+
 msgid "On or under the water"
 msgstr "물 위 또는 물속"
 
@@ -4961,6 +4970,9 @@ msgstr "하나 · %d心付"
 
 msgid "Only when it rains"
 msgstr "비 올 때만"
+
+msgid "Open"
+msgstr "열기"
 
 msgid "Open %s first (Waters)"
 msgstr "먼저 %s을(를) 여세요 (물가)"
@@ -7731,6 +7743,9 @@ msgstr "무역선이 입항하면 상자를 실으세요 (주문 · 배)."
 msgid "Where it is made"
 msgstr "만드는 곳"
 
+msgid "Where to sell it"
+msgstr "어디서 파나요"
+
 msgid "White banner"
 msgstr "흰 깃발"
 
@@ -8160,6 +8175,9 @@ msgstr "furnish"
 msgid "gather"
 msgstr "gather"
 
+msgid "gather it in the forest or on the mountain"
+msgstr "숲이나 산에서 채집하세요"
+
 msgid "gather it in the forest or the mountain"
 msgstr "숲이나 산에서 모으세요"
 
@@ -8274,6 +8292,9 @@ msgstr "없음"
 msgid "on the shelf %d  ·  stored %d"
 msgstr "진열대 %d  ·  창고 %d"
 
+msgid "or"
+msgstr "또는"
+
 msgid "orders"
 msgstr "orders"
 
@@ -8288,6 +8309,9 @@ msgstr "%s을(를) 심고 열매를 따세요 (타마 상점 · 나무)"
 
 msgid "plant it at the farm (seeds at Tama's store)"
 msgstr "농장에 심으세요 (씨앗은 타마 상점)"
+
+msgid "plant it in %s (seeds at Tama's store)"
+msgstr "%s에 심으세요 (씨앗은 타마 상점)"
 
 msgid "plant your seeds and harvest"
 msgstr "씨앗을 심고 수확하세요"

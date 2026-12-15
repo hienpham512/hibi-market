@@ -3492,6 +3492,9 @@ msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来
 msgid "In your Fish Book: %d of %d"
 msgstr "魚図鑑：%d/%d"
 
+msgid "In your storehouse: %d"
+msgstr "蔵に：%d"
+
 msgid "Inari shrine"
 msgstr "稲荷神社"
 
@@ -4665,6 +4668,9 @@ msgstr "残りがありません：ショップで買い足しましょう"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "もう残っていません：もう1つ買うか、「置く…」で買い足しましょう。"
 
+msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
+msgstr "まだ扱うお店がありません。扱うお店：%s（市場の建築、お店）。"
+
 msgid "Noodle dough"
 msgstr "麺の生地"
 
@@ -4926,6 +4932,9 @@ msgstr "おみくじ"
 msgid "On"
 msgstr "オン"
 
+msgid "On its shelf: %d"
+msgstr "棚に：%d"
+
 msgid "On or under the water"
 msgstr "水の上か水の中"
 
@@ -4961,6 +4970,9 @@ msgstr "1つ · %d心付"
 
 msgid "Only when it rains"
 msgstr "雨の日だけ"
+
+msgid "Open"
+msgstr "開く"
 
 msgid "Open %s first (Waters)"
 msgstr "先に%sを開きましょう（水辺）"
@@ -7731,6 +7743,9 @@ msgstr "交易船が入港したら、木箱を積みます（注文・船）。
 msgid "Where it is made"
 msgstr "作り方と作る場所"
 
+msgid "Where to sell it"
+msgstr "どこで売るか"
+
 msgid "White banner"
 msgstr "白ののぼり"
 
@@ -8160,6 +8175,9 @@ msgstr "furnish"
 msgid "gather"
 msgstr "gather"
 
+msgid "gather it in the forest or on the mountain"
+msgstr "森か山で採りましょう"
+
 msgid "gather it in the forest or the mountain"
 msgstr "森か山で集める"
 
@@ -8274,6 +8292,9 @@ msgstr "なし"
 msgid "on the shelf %d  ·  stored %d"
 msgstr "棚に %d  ·  倉庫に %d"
 
+msgid "or"
+msgstr "または"
+
 msgid "orders"
 msgstr "orders"
 
@@ -8288,6 +8309,9 @@ msgstr "%sを植えて実を摘む（珠の店・木）"
 
 msgid "plant it at the farm (seeds at Tama's store)"
 msgstr "農場に植える（種は珠の店）"
+
+msgid "plant it in %s (seeds at Tama's store)"
+msgstr "%sに植えましょう（種は珠の店）"
 
 msgid "plant your seeds and harvest"
 msgstr "種を植えて収穫する"

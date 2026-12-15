@@ -3492,6 +3492,9 @@ msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 msgid "In your Fish Book: %d of %d"
 msgstr "鱼图鉴：%d/%d"
 
+msgid "In your storehouse: %d"
+msgstr "仓库里：%d"
+
 msgid "Inari shrine"
 msgstr "稻荷神社"
 
@@ -4665,6 +4668,9 @@ msgstr "没有了：去商店再买些吧"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "没有了：再买一个，或在“放置…”里多买些。"
 
+msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
+msgstr "你还没有卖它的商店。卖它的商店：%s（在市场建造，商店）。"
+
 msgid "Noodle dough"
 msgstr "面团"
 
@@ -4926,6 +4932,9 @@ msgstr "神签"
 msgid "On"
 msgstr "开"
 
+msgid "On its shelf: %d"
+msgstr "货架上：%d"
+
 msgid "On or under the water"
 msgstr "水上或水下"
 
@@ -4961,6 +4970,9 @@ msgstr "一个 · %d心付"
 
 msgid "Only when it rains"
 msgstr "只在下雨时"
+
+msgid "Open"
+msgstr "打开"
 
 msgid "Open %s first (Waters)"
 msgstr "请先开放%s（水域）"
@@ -7731,6 +7743,9 @@ msgstr "贸易船进港时，装载它的货箱（订单·船）。"
 msgid "Where it is made"
 msgstr "在哪里制作"
 
+msgid "Where to sell it"
+msgstr "在哪里卖"
+
 msgid "White banner"
 msgstr "白旗"
 
@@ -8160,6 +8175,9 @@ msgstr "furnish"
 msgid "gather"
 msgstr "gather"
 
+msgid "gather it in the forest or on the mountain"
+msgstr "去森林或山里采集"
+
 msgid "gather it in the forest or the mountain"
 msgstr "在森林或山里采集"
 
@@ -8274,6 +8292,9 @@ msgstr "无"
 msgid "on the shelf %d  ·  stored %d"
 msgstr "货架上 %d  ·  库存 %d"
 
+msgid "or"
+msgstr "或"
+
 msgid "orders"
 msgstr "orders"
 
@@ -8288,6 +8309,9 @@ msgstr "种一棵%s（珠的商店·树木）并采果"
 
 msgid "plant it at the farm (seeds at Tama's store)"
 msgstr "在农场种植（种子在珠的商店）"
+
+msgid "plant it in %s (seeds at Tama's store)"
+msgstr "在%s种植（种子在珠的商店）"
 
 msgid "plant your seeds and harvest"
 msgstr "种下种子并收获"

@@ -10456,6 +10456,8 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # (D696, the owner: "why does the text wrap for no reason?")
 		r.add_child(words)
 		w.row(r)
+	if String(t.kind) == "sell_item":  # (D743, the owner: "not clear: which shop do I sell it in?")
+		_where_to_sell(w, String(t.item))
 	if t.has("reward"):  # (D696, the owner: "and the reward info here too"): its picture, what it is, its claim
 		w.row(_plain(tr("Reward"), 11, Color(UiPanel.TEXT, 0.7)))
 		var rw: Dictionary = t.reward
@@ -10532,6 +10534,60 @@ func _book_past(win: CatalogWindow) -> void:
 		win.row(_plain(tr("Day %d") % int(d.day) + "  ·  " + tr("%d of %d done") % [int(d.done), int(d.of)] + "  ·  "
 			+ (tr(String(PackCard.NAMES.get(pack, "Reward pack"))) if not pack.is_empty() else tr("no pack")), 11,
 			UiStyle.GOOD if int(d.done) >= int(d.of) else UiPanel.TEXT))
+
+
+## D743: where a good is sold: the player's own shops that sell it (each its picture, name and Open: its Setup), else the
+## kinds of shop that would (built in the market with Build); how many the storehouse has, and how to get more.
+func _where_to_sell(w: CatalogWindow, id: String) -> void:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item == null:
+		return
+	w.row(_plain(tr("Where to sell it"), 11, Color(UiPanel.TEXT, 0.7)))
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	var mine: Array[BuildingSlot] = []
+	if market != null and market.layout != null:
+		for slot: BuildingSlot in market.layout.buildings:
+			var tt: TownBuildingData = game.lot_type(slot.id)
+			if tt != null and tt.kind == TownBuildingData.Kind.SHOP and String(tt.sells) == String(item.store):
+				mine.append(slot)
+	for slot: BuildingSlot in mine:
+		var tt2: TownBuildingData = game.lot_type(slot.id)
+		var r := HBoxContainer.new()
+		r.add_theme_constant_override(&"separation", 12)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(tt2.icon if not tt2.icon.is_empty() else "shop")
+		pic.custom_minimum_size = Vector2(44, 44)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.add_child(pic)
+		var name_l: Label = _plain(String(_place_names().get(String(slot.id), tr(tt2.display_name))), 12, UiPanel.TEXT)
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		r.add_child(name_l)
+		var on_shelf: int = int((game.stock.get(String(slot.id), {}) as Dictionary).get(id, 0))
+		r.add_child(_plain(tr("On its shelf: %d") % on_shelf, 10, UiStyle.GOOD if on_shelf > 0 else Color(UiPanel.TEXT, 0.6)))
+		var go: Button = UiStyle.button(tr("Open"), 10)
+		var target: BuildingSlot = slot
+		go.pressed.connect(func() -> void:
+			close_window()
+			places.switch_to(&"market")
+			market.camera.target_position = target.position
+			open_store(market, target, 0))
+		r.add_child(go)
+		w.row(r)
+	if mine.is_empty():
+		var none: Label = _wrapped(tr("None of your shops sells it yet. Shops that do: %s (Build in the market, Shops).") % sold_at_names(item), 10, Color(1.0, 0.72, 0.5))
+		none.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		w.row(none)
+	var have := HBoxContainer.new()
+	have.add_theme_constant_override(&"separation", 10)
+	have.add_child(Icons.amount(id, tr("In your storehouse: %d") % game.count(StringName(id)), 28.0, UiPanel.TEXT))
+	if game.count(StringName(id)) <= 0:
+		var how: Label = _wrapped("→ " + why_short(id), 10, Color(UiPanel.TEXT, 0.75))
+		how.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		have.add_child(how)
+	have.set_meta(&"no_card", true)
+	w.row(have)
 
 
 ## D696 (the owner: "clicking the pack reward opens its details"): today's progress (its claim when earned), then each
@@ -10758,9 +10814,21 @@ func why_short(id: String, depth: int = 0) -> String:
 			if not _farm_has(String(pen)):
 				return tr("no %s yet: build one (Tama's store · Animal pens)") % pen_name.to_lower()
 			return tr("collect it at the %s (feed the animals: %s)") % [pen_name.to_lower(), _thing_name(String(MarketRules.ANIMALS[pen].feed))]
+	# (D743: a wild thing (matsutake, bamboo shoots, wild berries…) is gathered too; a crop out of season says its season)
+	var wild: String = ""
+	for place: String in ["forest", "mountain"]:
+		for f: ForestFindData in MarketRules.forest_finds(place):
+			if String(f.item) == id:
+				wild = tr("gather it in the forest or on the mountain")
+	if not wild.is_empty() and (item.seed_cost <= 0 or item.rare):
+		return wild
 	match item.kind:
 		ItemData.Kind.CROP:
-			return tr("plant it at the farm (seeds at Tama's store)") if int(game.seeds.get(id, 0)) <= 0 else tr("plant your seeds and harvest")
+			var grow: String = tr("plant it at the farm (seeds at Tama's store)") if int(game.seeds.get(id, 0)) <= 0 else tr("plant your seeds and harvest")
+			var season: String = String(item.season)
+			if not season.is_empty() and season != "all" and season != Weather.season_of(game.now()):
+				grow = tr("plant it in %s (seeds at Tama's store)") % tr(season.capitalize()).to_lower()
+			return grow + (" · " + tr("or") + " " + wild if not wild.is_empty() else "")
 		ItemData.Kind.FRUIT:
 			for t: TreeData in game.tree_types.values():
 				if t.fruit == item.id:

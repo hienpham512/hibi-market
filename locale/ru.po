@@ -3492,6 +3492,9 @@ msgstr "В старину, когда зажигали фонари, ночью 
 msgid "In your Fish Book: %d of %d"
 msgstr "В книге рыб: %d из %d"
 
+msgid "In your storehouse: %d"
+msgstr "На складе: %d"
+
 msgid "Inari shrine"
 msgstr "Храм Инари"
 
@@ -4665,6 +4668,9 @@ msgstr "Больше нет: купите ещё в магазине"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Больше нет: купите ещё один или больше в «Поставить…»"
 
+msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
+msgstr "Пока ни одна ваша лавка этого не продаёт. Продают: %s (Строить на рынке, Лавки)."
+
 msgid "Noodle dough"
 msgstr "Тесто для лапши"
 
@@ -4926,6 +4932,9 @@ msgstr "Предсказание омикудзи"
 msgid "On"
 msgstr "Вкл."
 
+msgid "On its shelf: %d"
+msgstr "На полке: %d"
+
 msgid "On or under the water"
 msgstr "На воде или под водой"
 
@@ -4961,6 +4970,9 @@ msgstr "Одно · %d心付"
 
 msgid "Only when it rains"
 msgstr "Только в дождь"
+
+msgid "Open"
+msgstr "Открыть"
 
 msgid "Open %s first (Waters)"
 msgstr "Сначала откройте: %s (Воды)"
@@ -7731,6 +7743,9 @@ msgstr "Когда торговый корабль в порту, грузите
 msgid "Where it is made"
 msgstr "Где это делают"
 
+msgid "Where to sell it"
+msgstr "Где продавать"
+
 msgid "White banner"
 msgstr "Белое знамя"
 
@@ -8160,6 +8175,9 @@ msgstr "furnish"
 msgid "gather"
 msgstr "gather"
 
+msgid "gather it in the forest or on the mountain"
+msgstr "соберите в лесу или в горах"
+
 msgid "gather it in the forest or the mountain"
 msgstr "соберите в лесу или в горах"
 
@@ -8274,6 +8292,9 @@ msgstr "ничего"
 msgid "on the shelf %d  ·  stored %d"
 msgstr "на полке %d  ·  на складе %d"
 
+msgid "or"
+msgstr "или"
+
 msgid "orders"
 msgstr "orders"
 
@@ -8288,6 +8309,9 @@ msgstr "посадите: %s (лавка Тамы · Деревья) и соби
 
 msgid "plant it at the farm (seeds at Tama's store)"
 msgstr "посадите на ферме (семена у Тамы)"
+
+msgid "plant it in %s (seeds at Tama's store)"
+msgstr "посадите: %s (семена у Тамы)"
 
 msgid "plant your seeds and harvest"
 msgstr "посадите семена и соберите урожай"
