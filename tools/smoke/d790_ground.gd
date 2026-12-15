@@ -28,7 +28,7 @@ func _process(_delta: float) -> bool:
 	if frame == 200:
 		var f = pl.places[&"farm"]
 		var node = f.building_nodes.get(&"fish_pond")
-		var foot = load("res://src/world/overlap.gd").footprint(node) if node != null and ResourceLoader.exists("res://src/world/overlap.gd") else null
+		var foot = load("res://src/features/places/overlap.gd").footprint(node) if node != null and ResourceLoader.exists("res://src/features/places/overlap.gd") else null
 		print("POND at ", node.global_position if node != null else null, " hidden grass ", (node.get_meta(&"grass_hidden", []) as Array).size() if node != null else 0, " foot ", foot)
 		f.camera.target_position = node.global_position
 		f.camera.target_zoom = 0.12
