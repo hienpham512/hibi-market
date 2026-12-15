@@ -10456,6 +10456,7 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # (D696, the owner: "why does the text wrap for no reason?")
 		r.add_child(words)
 		w.row(r)
+	_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
 	if String(t.kind) == "sell_item":  # (D743, the owner: "not clear: which shop do I sell it in?")
 		_where_to_sell(w, String(t.item))
 	if t.has("reward"):  # (D696, the owner: "and the reward info here too"): its picture, what it is, its claim
@@ -10534,6 +10535,92 @@ func _book_past(win: CatalogWindow) -> void:
 		win.row(_plain(tr("Day %d") % int(d.day) + "  ·  " + tr("%d of %d done") % [int(d.done), int(d.of)] + "  ·  "
 			+ (tr(String(PackCard.NAMES.get(pack, "Reward pack"))) if not pack.is_empty() else tr("no pack")), 11,
 			UiStyle.GOOD if int(d.done) >= int(d.of) else UiPanel.TEXT))
+
+
+## D746: a challenge's "Go there" buttons: each straight to where it is done (a place's Upgrade tab, a store's section with
+## the card to buy blinking, a workshop, the forest, Staff, the orders' list…).
+func _task_goes(w: CatalogWindow, t: Dictionary) -> void:
+	var goes: Array = []  # [words, icon, Callable]
+	var item: String = String(t.item)
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	match String(t.kind):
+		"upgrade_town":
+			if market != null and market.layout != null:
+				for slot: BuildingSlot in market.layout.buildings:
+					var tt: TownBuildingData = game.lot_type(slot.id)
+					if tt != null and String(tt.id) == item:
+						var target: BuildingSlot = slot
+						goes.append([tr("Upgrade %s") % String(_place_names().get(String(slot.id), tr(tt.display_name))), "star", func() -> void:
+							close_window()
+							places.switch_to(&"market")
+							market.camera.target_position = target.position
+							open_store(market, target, 2)])
+		"build_town":
+			var town: TownBuildingData = game.town_types.get(StringName(item)) as TownBuildingData
+			var want: String = tr(town.display_name) if town != null else ""
+			goes.append([tr("Buy it in the market shop"), "shop", func() -> void:
+				close_window()
+				places.switch_to(&"market")
+				builder.open_shop_direct(3, want)])
+		"build_farm":
+			var fname: String = building_name(item)
+			goes.append([tr("Buy it in Tama's store"), "shop", func() -> void:
+				close_window()
+				_go_store(6 if MarketRules.ANIMALS.has(item) else 5, fname)])
+		"make_item", "grow_item", "sell_item":
+			var fix: Dictionary = short_fix(item)
+			if game.count(StringName(item)) <= 0 or String(t.kind) != "sell_item":
+				var fix_go: Callable = fix.go
+				goes.append([tr("Get it"), String(fix.icon), func() -> void:
+					close_window()
+					fix_go.call()])
+		"catch", "catch_rare", "new_fish":
+			goes.append([tr("Waters (Tama's store)"), "ayu", func() -> void:
+				close_window()
+				_go_store(7, "")])
+		"gather", "new_animal":
+			goes.append([tr("Go to the forest"), "sapling", func() -> void:
+				close_window()
+				places.switch_to(&"forest")])
+		"hire_seller":
+			goes.append([tr("Staff"), "person", func() -> void:
+				close_window()
+				open_staff()])
+		"atmosphere", "decorate":
+			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
+				close_window()
+				places.switch_to(&"market")
+				builder.open_shop_direct(7)])
+		"orders", "export", "import":
+			goes.append([tr("Orders"), "orders", func() -> void:
+				close_window()
+				open_orders(2 if String(t.kind) != "orders" else 0)])
+		"requests":
+			goes.append([tr("Neighbours' wishes"), "heart", func() -> void:
+				close_window()
+				open_orders(1)])
+		"feed", "care", "plots":
+			goes.append([tr("Go to the farm"), "farm", func() -> void:
+				close_window()
+				places.switch_to(&"farm")])
+		"sell_family", "sell_any", "sell_night", "earn":
+			goes.append([tr("Go to the market"), "shop", func() -> void:
+				close_window()
+				places.switch_to(&"market")])
+	if goes.is_empty():
+		return
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override(&"h_separation", 10)
+	row.add_theme_constant_override(&"v_separation", 8)
+	for g: Array in goes:
+		var b: Button = UiStyle.button("  " + String(g[0]) + "  →", 11)
+		b.icon = Icons.best(String(g[1]))
+		b.add_theme_constant_override(&"icon_max_width", 24)
+		var act: Callable = g[2]
+		b.pressed.connect(func() -> void: act.call())
+		row.add_child(b)
+	row.set_meta(&"no_card", true)
+	w.row(row)
 
 
 ## D743: where a good is sold: the player's own shops that sell it (each its picture, name and Open: its Setup), else the

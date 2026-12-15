@@ -24,7 +24,7 @@ func _process(_delta: float) -> bool:
 		var tasks: Array = pl.game.day_orders.get("tasks", [])
 		var at := 0
 		for i in tasks.size():
-			if String(tasks[i].kind) == "sell_item":
+			if String(tasks[i].kind) == "upgrade_town" or String(tasks[i].kind) == "build_town":
 				at = i
 				break
 		print("TASK ", tasks[at] if not tasks.is_empty() else "none")

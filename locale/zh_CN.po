@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "比前一天 %+d"
 
@@ -1251,6 +1254,12 @@ msgstr "购买价"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "在珠的商店（工坊或畜栏）购买，放在农场上。"
 
+msgid "Buy it in Tama's store"
+msgstr "在珠的商店购买"
+
+msgid "Buy it in the market shop"
+msgstr "在市场商店购买"
+
 msgid "Buy it outright"
 msgstr "直接买下"
 
@@ -1970,6 +1979,9 @@ msgstr "装饰套组"
 
 msgid "Decorations"
 msgstr "装饰"
+
+msgid "Decorations (market shop)"
+msgstr "装饰（市场商店）"
 
 msgid "Deeds"
 msgstr "地契"
@@ -2849,6 +2861,9 @@ msgstr "温柔巨人"
 
 msgid "Gentle hands"
 msgstr "温柔的手"
+
+msgid "Get it"
+msgstr "去获取"
 
 msgid "Geta"
 msgstr "木屐"
@@ -4490,6 +4505,9 @@ msgstr "有心愿的邻居头上会显示：把他们要的带来。"
 
 msgid "Neighbours' requests"
 msgstr "邻居的请求"
+
+msgid "Neighbours' wishes"
+msgstr "邻居的心愿"
 
 msgid "Never"
 msgstr "不接"
@@ -7515,6 +7533,9 @@ msgstr "最多"
 msgid "Upgrade"
 msgstr "升级"
 
+msgid "Upgrade %s"
+msgstr "升级%s"
+
 msgid "Upgrade 5 times"
 msgstr "升级5次"
 
@@ -7676,6 +7697,9 @@ msgstr "西瓜"
 
 msgid "Waters"
 msgstr "水域"
+
+msgid "Waters (Tama's store)"
+msgstr "水域（珠的商店）"
 
 msgid "Waxing crescent"
 msgstr "蛾眉月"
@@ -8417,6 +8441,9 @@ msgstr "工资每天 %d銭"
 
 msgid "you collect"
 msgstr "自己收取"
+
+msgid "you have %d"
+msgstr "拥有 %d"
 
 msgid "×%d"
 msgstr "×%d"

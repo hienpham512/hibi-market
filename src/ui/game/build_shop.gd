@@ -110,7 +110,9 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 	var locked: bool = int(e.get("unlock", 1)) > play.game.level
 	var blocked: String = String(e.get("blocked", ""))  # (D510c: a farm building can't be bought again yet: why)
 	var sub: String = (GameLanguage.t("Level %d") % int(e.unlock)) if locked else (blocked if not blocked.is_empty() else Money.t("%d銭") % int(e.price))
-	if not locked and blocked.is_empty() and int(e.get("owned", 0)) > 0:
+	if not locked and blocked.is_empty() and e.has("built"):  # (D747: always: how many the player has, placed and stored)
+		sub += "  ·  " + GameLanguage.t("you have %d") % (int(e.get("owned", 0)) + int(e.built))
+	elif not locked and blocked.is_empty() and int(e.get("owned", 0)) > 0:
 		sub += "  ·  " + GameLanguage.t("owned ×%d") % int(e.owned)
 	if e.has("open"):  # (D611: a card that opens where it is bought: the land for sale)
 		var opens: Callable = e.open
@@ -132,7 +134,7 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 				play.hud.toast(GameLanguage.t("Bought: it waits in Owned."))
 				if is_instance_valid(win):
 					win.show_tab(win.tab)), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
-	if int(e.get("built", 0)) > 0:  # (D510c: how many stand on the farm; what it makes)
+	if int(e.get("built", 0)) > 0 and e.get("piece") == null:  # (D510c: how many stand on the farm; D747: a market piece says it in its line)
 		tag(c, GameLanguage.t("%d built") % int(e.built), Color("8a6a3a"))
 	if not String(e.get("what", "")).is_empty():
 		what_line(c, String(e.what))
@@ -241,9 +243,10 @@ static func tag(card: Control, text: String, colour: Color) -> void:
 
 ## The shop outside build mode (polish-03 #10: "clicking an item in a shop only buys it into inventory; it never
 ## opens build mode"): `sections`: [[icon, title, entries]]; "Buy" pays at once and the things wait in Owned.
-static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0) -> CatalogWindow:
+static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0, highlight: String = "") -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	w.highlight = highlight  # (D746: the card to buy, blinking)
 	w.head_extra = CoinsTag.make(play.game, 14)
 	for s: Array in sections:
 		var entries: Array = s[2]

@@ -8233,3 +8233,14 @@ whose season it isn't, unless the storehouse already holds enough for it (from t
 ## D745 — The drawn eating seats first; the art's stools only when there are none (15 Dec 2026)
 The owner: "why do they sit on the art instead of the eating seat?". A shop's own stools (part of its model) are used to
 eat only when it has no eating seats of its own; with seats bought, its buyers sit at those (stool and tray table).
+
+## D746 — Every challenge's guide has a button to where it is done (15 Dec 2026)
+The owner: "all of these need clearer instructions, with an Open to the place; to buy: the right store, the right
+section, the item's card blinking". Each challenge's guide has its "→" buttons: Upgrade (each of that kind the player
+has: its Upgrade tab), Build in the market (the market shop's Shops, its card blinking), Build on the farm (Tama's
+Factories or Animal pens, its card blinking), Make / Grow / Sell (Get it: where it comes from, short_fix), the waters,
+the forest, Staff, the market shop's Decorations, the orders' lists, the farm, the market.
+
+## D747 — A shop's card says how many the player has (15 Dec 2026)
+The owner: "in Shops, each card should say how many the player has". Every market-shop card reads "you have N" (placed
+and in storage), the "N built" tag not drawn over the kind's tag.

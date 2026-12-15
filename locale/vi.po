@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: vi\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "%+d so với hôm trước"
 
@@ -1251,6 +1254,12 @@ msgstr "Giá mua"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Mua ở cửa hàng Tama (Xưởng hoặc Chuồng thú) rồi đặt lên nông trại."
 
+msgid "Buy it in Tama's store"
+msgstr "Mua ở cửa hàng Tama"
+
+msgid "Buy it in the market shop"
+msgstr "Mua ở cửa hàng chợ"
+
 msgid "Buy it outright"
 msgstr "Mua hẳn"
 
@@ -1970,6 +1979,9 @@ msgstr "Bộ trang trí"
 
 msgid "Decorations"
 msgstr "Đồ trang trí"
+
+msgid "Decorations (market shop)"
+msgstr "Đồ trang trí (cửa hàng chợ)"
 
 msgid "Deeds"
 msgstr "Giấy tờ đất"
@@ -2849,6 +2861,9 @@ msgstr "Người khổng lồ hiền"
 
 msgid "Gentle hands"
 msgstr "Bàn tay dịu dàng"
+
+msgid "Get it"
+msgstr "Lấy nó"
 
 msgid "Geta"
 msgstr "Geta"
@@ -4490,6 +4505,9 @@ msgstr "Hàng xóm có mong muốn sẽ hiện trên đầu: mang thứ họ c�
 
 msgid "Neighbours' requests"
 msgstr "Lời nhờ của hàng xóm"
+
+msgid "Neighbours' wishes"
+msgstr "Mong muốn của hàng xóm"
 
 msgid "Never"
 msgstr "Không nhận"
@@ -7515,6 +7533,9 @@ msgstr "Tối đa"
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
+msgid "Upgrade %s"
+msgstr "Nâng cấp %s"
+
 msgid "Upgrade 5 times"
 msgstr "Nâng cấp 5 lần"
 
@@ -7676,6 +7697,9 @@ msgstr "Dưa hấu"
 
 msgid "Waters"
 msgstr "Vùng nước"
+
+msgid "Waters (Tama's store)"
+msgstr "Vùng nước (cửa hàng Tama)"
 
 msgid "Waxing crescent"
 msgstr "Trăng lưỡi liềm đầu tháng"
@@ -8417,6 +8441,9 @@ msgstr "lương %d銭 mỗi ngày"
 
 msgid "you collect"
 msgstr "tự thu"
+
+msgid "you have %d"
+msgstr "bạn có %d"
 
 msgid "×%d"
 msgstr "×%d"

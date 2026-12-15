@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "%+d respecto al día anterior"
 
@@ -1251,6 +1254,12 @@ msgstr "Precio de compra"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Cómpralo en la tienda de Tama (Talleres o Corrales) y colócalo en tu granja."
 
+msgid "Buy it in Tama's store"
+msgstr "Comprarlo en la tienda de Tama"
+
+msgid "Buy it in the market shop"
+msgstr "Comprarlo en la tienda del mercado"
+
 msgid "Buy it outright"
 msgstr "Comprarla del todo"
 
@@ -1970,6 +1979,9 @@ msgstr "Conjuntos de decoración"
 
 msgid "Decorations"
 msgstr "Decoraciones"
+
+msgid "Decorations (market shop)"
+msgstr "Adornos (tienda del mercado)"
 
 msgid "Deeds"
 msgstr "Escrituras"
@@ -2849,6 +2861,9 @@ msgstr "Gigante amable"
 
 msgid "Gentle hands"
 msgstr "Manos suaves"
+
+msgid "Get it"
+msgstr "Conseguirlo"
 
 msgid "Geta"
 msgstr "Geta"
@@ -4490,6 +4505,9 @@ msgstr "Los vecinos con un deseo lo muestran sobre la cabeza: llévales lo que p
 
 msgid "Neighbours' requests"
 msgstr "Peticiones de vecinos"
+
+msgid "Neighbours' wishes"
+msgstr "Deseos de los vecinos"
 
 msgid "Never"
 msgstr "Nunca"
@@ -7515,6 +7533,9 @@ msgstr "Hasta"
 msgid "Upgrade"
 msgstr "Mejorar"
 
+msgid "Upgrade %s"
+msgstr "Mejorar %s"
+
 msgid "Upgrade 5 times"
 msgstr "Mejorar 5 veces"
 
@@ -7676,6 +7697,9 @@ msgstr "Sandía"
 
 msgid "Waters"
 msgstr "Aguas"
+
+msgid "Waters (Tama's store)"
+msgstr "Aguas (tienda de Tama)"
 
 msgid "Waxing crescent"
 msgstr "Luna creciente"
@@ -8417,6 +8441,9 @@ msgstr "sueldos %d銭 al día"
 
 msgid "you collect"
 msgstr "lo recoges tú"
+
+msgid "you have %d"
+msgstr "tienes %d"
 
 msgid "×%d"
 msgstr "×%d"

@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "前日比 %+d"
 
@@ -1251,6 +1254,12 @@ msgstr "買値"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "珠の店（工房か家畜小屋）で買って、農場に置きます。"
 
+msgid "Buy it in Tama's store"
+msgstr "珠の店で買う"
+
+msgid "Buy it in the market shop"
+msgstr "市場の店で買う"
+
 msgid "Buy it outright"
 msgstr "買い取る"
 
@@ -1970,6 +1979,9 @@ msgstr "飾りのセット"
 
 msgid "Decorations"
 msgstr "飾り"
+
+msgid "Decorations (market shop)"
+msgstr "飾り（市場の店）"
 
 msgid "Deeds"
 msgstr "権利書"
@@ -2849,6 +2861,9 @@ msgstr "やさしい大男"
 
 msgid "Gentle hands"
 msgstr "やさしい手"
+
+msgid "Get it"
+msgstr "手に入れる"
 
 msgid "Geta"
 msgstr "下駄"
@@ -4490,6 +4505,9 @@ msgstr "願いのあるご近所さんは頭上に出します：頼まれた物
 
 msgid "Neighbours' requests"
 msgstr "ご近所の頼みごと"
+
+msgid "Neighbours' wishes"
+msgstr "ご近所の願い"
 
 msgid "Never"
 msgstr "受けない"
@@ -7515,6 +7533,9 @@ msgstr "上限"
 msgid "Upgrade"
 msgstr "アップグレード"
 
+msgid "Upgrade %s"
+msgstr "%sを強化"
+
 msgid "Upgrade 5 times"
 msgstr "5回改築する"
 
@@ -7676,6 +7697,9 @@ msgstr "すいか"
 
 msgid "Waters"
 msgstr "水辺"
+
+msgid "Waters (Tama's store)"
+msgstr "水辺（珠の店）"
 
 msgid "Waxing crescent"
 msgstr "三日月"
@@ -8417,6 +8441,9 @@ msgstr "給料 1日%d銭"
 
 msgid "you collect"
 msgstr "自分で受け取る"
+
+msgid "you have %d"
+msgstr "所持 %d"
 
 msgid "×%d"
 msgstr "×%d"

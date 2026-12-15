@@ -368,7 +368,11 @@ func _owned_entries() -> Array:
 
 func _entry(d: BuildPieceData) -> Dictionary:
 	var water_closed: bool = not d.needs_water.is_empty() and not game.waters_open.has(d.needs_water)
-	return {"key": "piece:" + String(d.id), "name": tr(d.display_name), "icon": _art_id(d), "price": d.cost,
+	var built: int = 0  # (D747, the owner: "a shop's card should say how many the player has": the placed ones too)
+	for p: Variant in game.market_pieces:
+		if String((p as Dictionary).get("id", "")) == String(d.id) and not bool((p as Dictionary).get("bp", false)):
+			built += 1
+	return {"key": "piece:" + String(d.id), "name": tr(d.display_name), "icon": _art_id(d), "price": d.cost, "built": built,
 		"unlock": d.unlock_level if not water_closed else 999, "owned": int(game.build_inventory.get(String(d.id), 0)),
 		"piece": d, "note": tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water))) if water_closed else ""}
 
@@ -402,8 +406,8 @@ func open_shop(first: int = 0) -> void:
 
 
 ## Polish-03 #10: the market's shop outside build mode: what is bought waits in the inventory.
-func open_shop_direct(first: int = 0) -> void:
-	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first)
+func open_shop_direct(first: int = 0, highlight: String = "") -> void:
+	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first, highlight)
 
 
 func _toggle_more() -> void:

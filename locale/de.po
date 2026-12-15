@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "%+d gegenüber dem Vortag"
 
@@ -1251,6 +1254,12 @@ msgstr "Kaufpreis"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Kaufe es bei Tama (Werkstätten oder Tiergehege) und stelle es auf deinen Hof."
 
+msgid "Buy it in Tama's store"
+msgstr "Bei Tama kaufen"
+
+msgid "Buy it in the market shop"
+msgstr "Im Marktladen kaufen"
+
 msgid "Buy it outright"
 msgstr "Ganz kaufen"
 
@@ -1970,6 +1979,9 @@ msgstr "Dekorations-Sets"
 
 msgid "Decorations"
 msgstr "Dekorationen"
+
+msgid "Decorations (market shop)"
+msgstr "Dekorationen (Marktladen)"
 
 msgid "Deeds"
 msgstr "Urkunden"
@@ -2849,6 +2861,9 @@ msgstr "Sanfter Riese"
 
 msgid "Gentle hands"
 msgstr "Sanfte Hände"
+
+msgid "Get it"
+msgstr "Besorgen"
 
 msgid "Geta"
 msgstr "Geta"
@@ -4490,6 +4505,9 @@ msgstr "Nachbarn mit einem Wunsch zeigen ihn über dem Kopf: bring, was sie möc
 
 msgid "Neighbours' requests"
 msgstr "Bitten der Nachbarn"
+
+msgid "Neighbours' wishes"
+msgstr "Wünsche der Nachbarn"
 
 msgid "Never"
 msgstr "Nie"
@@ -7515,6 +7533,9 @@ msgstr "Bis zu"
 msgid "Upgrade"
 msgstr "Ausbauen"
 
+msgid "Upgrade %s"
+msgstr "%s ausbauen"
+
 msgid "Upgrade 5 times"
 msgstr "5-mal ausbauen"
 
@@ -7676,6 +7697,9 @@ msgstr "Wassermelone"
 
 msgid "Waters"
 msgstr "Gewässer"
+
+msgid "Waters (Tama's store)"
+msgstr "Gewässer (Tamas Laden)"
 
 msgid "Waxing crescent"
 msgstr "Zunehmende Sichel"
@@ -8417,6 +8441,9 @@ msgstr "Löhne %d銭 pro Tag"
 
 msgid "you collect"
 msgstr "selbst abholen"
+
+msgid "you have %d"
+msgstr "du hast %d"
 
 msgid "×%d"
 msgstr "×%d"

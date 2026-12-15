@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "%+d по сравнению с прошлым днём"
 
@@ -1251,6 +1254,12 @@ msgstr "Цена покупки"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Купите у Тамы (Мастерские или Загоны) и поставьте на ферме."
 
+msgid "Buy it in Tama's store"
+msgstr "Купить у Тамы"
+
+msgid "Buy it in the market shop"
+msgstr "Купить в рыночной лавке"
+
 msgid "Buy it outright"
 msgstr "Выкупить"
 
@@ -1970,6 +1979,9 @@ msgstr "Наборы украшений"
 
 msgid "Decorations"
 msgstr "Украшения"
+
+msgid "Decorations (market shop)"
+msgstr "Украшения (рыночная лавка)"
 
 msgid "Deeds"
 msgstr "Грамоты"
@@ -2849,6 +2861,9 @@ msgstr "Добрый великан"
 
 msgid "Gentle hands"
 msgstr "Нежные руки"
+
+msgid "Get it"
+msgstr "Достать"
 
 msgid "Geta"
 msgstr "Гэта"
@@ -4490,6 +4505,9 @@ msgstr "Соседи с желанием показывают его над го
 
 msgid "Neighbours' requests"
 msgstr "Просьбы соседей"
+
+msgid "Neighbours' wishes"
+msgstr "Желания соседей"
 
 msgid "Never"
 msgstr "Никогда"
@@ -7515,6 +7533,9 @@ msgstr "До"
 msgid "Upgrade"
 msgstr "Улучшить"
 
+msgid "Upgrade %s"
+msgstr "Улучшить: %s"
+
 msgid "Upgrade 5 times"
 msgstr "Улучшить 5 раз"
 
@@ -7676,6 +7697,9 @@ msgstr "Арбуз"
 
 msgid "Waters"
 msgstr "Воды"
+
+msgid "Waters (Tama's store)"
+msgstr "Воды (у Тамы)"
 
 msgid "Waxing crescent"
 msgstr "Растущий серп"
@@ -8417,6 +8441,9 @@ msgstr "жалованье %d銭 в день"
 
 msgid "you collect"
 msgstr "забираете сами"
+
+msgid "you have %d"
+msgstr "у вас %d"
 
 msgid "×%d"
 msgstr "×%d"

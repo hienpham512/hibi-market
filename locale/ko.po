@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
+msgid "  "
+msgstr "  "
+
 msgid "%+d against the day before"
 msgstr "전날 대비 %+d"
 
@@ -1251,6 +1254,12 @@ msgstr "구매가"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "타마 상점(공방 또는 동물 우리)에서 사서 농장에 놓으세요."
 
+msgid "Buy it in Tama's store"
+msgstr "타마 상점에서 사기"
+
+msgid "Buy it in the market shop"
+msgstr "시장 상점에서 사기"
+
 msgid "Buy it outright"
 msgstr "완전히 사기"
 
@@ -1970,6 +1979,9 @@ msgstr "장식 세트"
 
 msgid "Decorations"
 msgstr "장식"
+
+msgid "Decorations (market shop)"
+msgstr "장식 (시장 상점)"
 
 msgid "Deeds"
 msgstr "권리증"
@@ -2849,6 +2861,9 @@ msgstr "온화한 거인"
 
 msgid "Gentle hands"
 msgstr "다정한 손"
+
+msgid "Get it"
+msgstr "구하러 가기"
 
 msgid "Geta"
 msgstr "게타"
@@ -4490,6 +4505,9 @@ msgstr "소원이 있는 이웃은 머리 위에 보여요: 부탁한 걸 가져
 
 msgid "Neighbours' requests"
 msgstr "이웃의 부탁"
+
+msgid "Neighbours' wishes"
+msgstr "이웃의 소원"
 
 msgid "Never"
 msgstr "받지 않음"
@@ -7515,6 +7533,9 @@ msgstr "최대"
 msgid "Upgrade"
 msgstr "업그레이드"
 
+msgid "Upgrade %s"
+msgstr "%s 업그레이드"
+
 msgid "Upgrade 5 times"
 msgstr "5번 업그레이드하기"
 
@@ -7676,6 +7697,9 @@ msgstr "수박"
 
 msgid "Waters"
 msgstr "물가"
+
+msgid "Waters (Tama's store)"
+msgstr "물가 (타마 상점)"
 
 msgid "Waxing crescent"
 msgstr "초승달"
@@ -8417,6 +8441,9 @@ msgstr "급여 하루 %d銭"
 
 msgid "you collect"
 msgstr "직접 거두기"
+
+msgid "you have %d"
+msgstr "보유 %d"
 
 msgid "×%d"
 msgstr "×%d"
