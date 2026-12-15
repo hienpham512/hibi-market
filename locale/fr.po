@@ -84,6 +84,9 @@ msgstr "%d sur %d achetés"
 msgid "%d of %d done"
 msgstr "%d sur %d faits"
 
+msgid "%d of %d meadows are yours."
+msgstr "%d prés sur %d sont à vous."
+
 msgid "%d of %d parts of the water are yours."
 msgstr "%d parts d'eau sur %d sont à vous."
 
@@ -794,6 +797,9 @@ msgstr "Tous les emplacements sont pris : livrez d'abord une commande."
 
 msgid "All other stalls"
 msgstr "Tous les autres étals"
+
+msgid "All the farm's land is yours."
+msgstr "Toute la terre de la ferme est à vous."
 
 msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
 msgstr "Tout le champ est à vous. Placez-en d'autres n'importe où sur la ferme, autant que vous voulez ; Terminé les paie."
@@ -2522,9 +2528,6 @@ msgstr "Tout ce que vous avez placé, déplacé ou rangé revient comme avant."
 
 msgid "Expand"
 msgstr "Agrandir"
-
-msgid "Expand the farm: %s"
-msgstr "Agrandir la ferme : %s"
 
 msgid "Expand to %d animals"
 msgstr "Agrandir à %d animaux"
@@ -4590,9 +4593,6 @@ msgstr "Plus de récoltes"
 msgid "More hives"
 msgstr "Plus de ruches"
 
-msgid "More land"
-msgstr "Plus de terrain"
-
 msgid "More land: a meadow for the farm"
 msgstr "Plus de terre : un pré pour la ferme"
 
@@ -5295,6 +5295,9 @@ msgstr "Activé : quand un produit de la liste est épuisé et que l'entrepôt n
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Engagez un gardien des cultures (Personnel) : il laboure, sème et récolte pour vous."
 
+msgid "Once yours, the fence moves out round it: place plots, pens, trees and decorations there."
+msgstr "Une fois à vous, la clôture s'élargit : placez-y parcelles, enclos, arbres et décorations."
+
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Une fois à vous, on peut poser des choses sur cette partie ; la première partie d'une eau ouvre aussi sa pêche."
 
@@ -5646,11 +5649,26 @@ msgstr "Placer %d décorations"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Placez %d décorations : rendez le marché et la ferme douillets"
 
+msgid "Place 10 decorations"
+msgstr "Placer 10 décorations"
+
+msgid "Place 12 decorations"
+msgstr "Placer 12 décorations"
+
+msgid "Place 15 decorations"
+msgstr "Placer 15 décorations"
+
+msgid "Place 20 decorations"
+msgstr "Placer 20 décorations"
+
 msgid "Place 3 decorations"
 msgstr "Poser 3 décorations"
 
 msgid "Place 3 lanterns"
 msgstr "Poser 3 lanternes"
+
+msgid "Place 8 decorations"
+msgstr "Placer 8 décorations"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Placez des décorations avec Construire, au marché ou à la ferme."
@@ -7287,8 +7305,8 @@ msgstr "Merci…"
 msgid "That kind of shop has 3 goods on sale already: take one off sale first."
 msgstr "Ce type de boutique a déjà 3 articles en solde : retirez-en un d'abord."
 
-msgid "That land isn't the farm's yet: expand the farm at the land board."
-msgstr "Ce terrain n'est pas encore à la ferme : agrandissez-la au panneau des terres."
+msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
+msgstr "Cette terre n'est pas encore à la ferme : achetez-la chez Tama (Terrain)."
 
 msgid "That skill is at its highest rank."
 msgstr "Cette compétence est à son rang maximal."
@@ -8516,6 +8534,9 @@ msgstr "Jeune cuisinier fier de son bouillon."
 
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "Votre pont s'y dressera : choisissez une partie entre deux rives."
+
+msgid "Your farm"
+msgstr "Votre ferme"
 
 msgid "Your farmhouse"
 msgstr "Votre ferme"

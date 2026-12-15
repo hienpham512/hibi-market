@@ -1860,6 +1860,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		# D639 (the owner: "clicking the river, the lake or the sea not bought yet opens the land office's waters")
 		var body: String = MarketRules.water_plot_at(p.terrain, point.x, point.z) if p is MarketBase \
 			else MarketRules.farm_water_plot_at(p.terrain, point.x, point.z)
+		if not (p is MarketBase) and not MarketRules.farm_water_plots(p.terrain).has(body):
+			body = ""  # (D812: the farm's lake is scenery, not for sale)
 		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
 		if not body.is_empty() and owned_it:  # (D651: your water: fish it; D656: the market's too)
 			_fish_part(p, body)
@@ -1900,6 +1902,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			hud.bubble.close()
 			_plant_free(p, point)
 			return
+		# D812 (the owner: "clicking the land not bought yet opens it, like the market's land office"): a meadow for sale
+		if held.is_empty() and (hit.is_empty() or String(hit.get("type", "")) == "ground"):
+			for area_id: String in FarmLandRules.AREAS:
+				if not game.farm_areas.has(area_id) and (FarmLandRules.AREAS[area_id][0] as Rect2).has_point(Vector2(point.x, point.z)):
+					hud.bubble.close()
+					_farm_land_pick = area_id
+					open_farm_store(STORE_LAND)
+					return
 	hud.bubble.close()
 	if not hud.panel.sticky:  # (D226: the orders window stays until closed)
 		hud.panel.hide_panel()
@@ -7114,7 +7124,8 @@ const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoa
 ## a Staff button to hire staff"): factories and pens are bought here and placed with build mode (Place…).
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["sickle", "Tools"], ["fertilizer", "Farming items"],
 	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"],  # (D505: no Staff: the Staff button)
-	["ayu", "Waters"]]  # (D617, the owner: "Open the river: not working": the waters were reached only by a closed water's spot)
+	["ayu", "Waters"], ["land", "Land"]]  # (D617, the owner: "Open the river: not working": the waters were reached only by a closed water's spot; D812: the farm's land)
+const STORE_LAND: int = 8
 const _WORDS_STORE_3: Array = ["Tools", "Factories", "Animal pens", "Staff"]  # i18n
 const BUILD_TABS: Array = [["star", "Workshops"], ["egg", "Animals"], ["ayu", "Waters"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -7133,12 +7144,112 @@ func open_farm_store(tab: int = -1, highlight: String = "") -> void:
 	w.tab = _store_tab
 	w.info_for = open_info  # (polish-01 item 38: every item's details)
 	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals,
-		_store_waters]
+		_store_waters, _store_land]
 	_store_tab = clampi(_store_tab, 0, STORE_TABS.size() - 1)
 	w.tab = _store_tab
 	for i: int in STORE_TABS.size():
 		w.tabs.append([String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), fills[i]])
+	_farm_live_photo(w)  # (D812: the farm from above, for the Waters' and the Land's maps)
 	open_window(w)
+
+
+## D812: a live picture of the farm from above, made in (and freed with) the window: _farm_photo, of _farm_map_area().
+func _farm_live_photo(w: CatalogWindow) -> void:
+	_farm_photo = null
+	var farm := places.places.get(&"farm") as PlaceBase if places != null else null
+	if farm == null or not farm.is_inside_tree():
+		return
+	var area: Rect2 = _farm_map_area()
+	var live := SubViewport.new()
+	live.name = "LiveMap"
+	live.size = Vector2i(int(round(720.0 * area.size.x / area.size.y)), 720)
+	live.world_3d = farm.get_world_3d()
+	live.msaa_3d = Viewport.MSAA_2X
+	live.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = area.size.y
+	cam.near = 1.0
+	cam.far = 300.0
+	live.add_child(cam)
+	w.add_child(live)
+	cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
+	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	cam.current = true
+	_farm_photo = live.get_texture()
+
+
+## D812: what the farm's maps show: its land and the stream's parts for sale, a little beyond.
+func _farm_map_area() -> Rect2:
+	var r: Rect2 = FarmLandRules.FARM_RECT
+	for id: Variant in MarketRules.farm_water_plots(_farm_terrain()):
+		r = r.merge(MarketRules.farm_water_plots(_farm_terrain())[id].rect as Rect2)
+	return r.grow(6.0)
+
+
+## D812 (the owner: "remove the More land section, add it to Tama's store as a Land section, like the market's land
+## office"): the farm from above with its land: yours, each meadow for sale (price) or later (level); pick one and buy.
+var _farm_land_pick: String = ""
+
+
+func _store_land(w: CatalogWindow) -> void:
+	if not FarmLandRules.AREAS.has(_farm_land_pick) or game.farm_areas.has(_farm_land_pick):
+		_farm_land_pick = ""
+		for a: String in FarmLandRules.AREAS:
+			if not game.farm_areas.has(a):
+				_farm_land_pick = a
+				break
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 16)
+	var map := FarmLandMap.new()
+	map.photo = _farm_photo
+	map.area = _farm_map_area()
+	map.parts["yours"] = {"rect": FarmLandRules.BASE_LAND, "state": "yours", "label": tr("Your farm")}
+	for a: String in FarmLandRules.AREAS:
+		var spec: Array = FarmLandRules.AREAS[a]
+		var state: String = "yours" if game.farm_areas.has(a) else ("sale" if game.level >= int(spec[2]) else "later")
+		map.parts[a] = {"rect": spec[0], "state": state, "label": tr("Yours") if state == "yours"
+			else (Money.t("%d銭") % int(spec[1]) if state == "sale" else tr("Level %d") % int(spec[2]))}
+	map.selected = _farm_land_pick
+	var h: float = 330.0
+	map.custom_minimum_size = Vector2(h * map.area.size.x / map.area.size.y, h)
+	if map.custom_minimum_size.x > 560.0:
+		map.custom_minimum_size = Vector2(560.0, 560.0 * map.area.size.y / map.area.size.x)
+	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	map.picked.connect(func(id: String) -> void:
+		_farm_land_pick = id if id != "yours" else ""
+		w._refresh = 0.0)
+	row.add_child(map)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 8)
+	side.custom_minimum_size = Vector2(210, 0)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(side)
+	w.row(row)
+	var bought: int = FarmLandRules.AREAS.keys().filter(func(a: Variant) -> bool: return game.farm_areas.has(String(a))).size()
+	side.add_child(_wrapped(tr("%d of %d meadows are yours.") % [bought, FarmLandRules.AREAS.size()], 9, Color(UiPanel.TEXT, 0.7)))
+	if _farm_land_pick.is_empty():
+		side.add_child(_wrapped(tr("All the farm's land is yours."), 12, UiPanel.TEXT))
+		return
+	var pick: String = _farm_land_pick
+	var spec2: Array = FarmLandRules.AREAS[pick]
+	var r: Rect2 = spec2[0]
+	side.add_child(_wrapped(tr(String(FarmLandRules.AREA_NAMES[pick])), 14, Color("ffd27a")))
+	side.add_child(_wrapped(tr("%s × %s m") % [str(int(r.size.x)), str(int(r.size.y))], 10, Color(UiPanel.TEXT, 0.7)))
+	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec2[1]), 24.0, Color("ffd27a")))
+	var open_now: bool = game.level >= int(spec2[2])
+	if not open_now:
+		side.add_child(Icons.amount("star", tr("Level %d") % int(spec2[2]), 24.0, UiStyle.MUTED))
+	side.add_child(_wrapped(tr("Once yours, the fence moves out round it: place plots, pens, trees and decorations there."), 9,
+		Color(UiPanel.TEXT, 0.7)))
+	var buy_b: Button = UiStyle.button(tr("Buy this land"), 11)
+	UiStyle.kind(buy_b, &"buy")
+	buy_b.disabled = not (open_now and game.coins >= int(spec2[1]))
+	buy_b.pressed.connect(func() -> void:
+		var farm := places.places.get(&"farm") as FarmBase
+		await _buy_farm_area(farm, pick)
+		_refresh_window())
+	side.add_child(buy_b)
 
 
 ## Polish-02 #26: the tools, then the farming items (the tool shop's two tabs in one).
@@ -10492,7 +10603,7 @@ static func water_of(piece: PlacePiece) -> String:
 
 ## The farm's water at a point (D619): the stream is the river; below it the lake (west) and the sea cove (east).
 static func farm_water_at(x: float, z: float) -> String:
-	if z < 30.0:
+	if z < 40.0:  # (D812: the stream down to where it meets the lake)
 		return "river"
 	return "lake" if x < 0.0 else "sea"
 
@@ -14010,8 +14121,7 @@ func open_land_sale(paddy: bool, clicked: int = -1) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Land for sale")
 	w.tabs = [["seed_bag", tr("Crop land"), func(win: CatalogWindow) -> void: _land_sale_tab(win, false)],
-		["rice", tr("Rice land"), func(win: CatalogWindow) -> void: _land_sale_tab(win, true)],
-		["land", tr("More land"), _land_sale_more]]  # (D489: no ponds to fish in any more)
+		["rice", tr("Rice land"), func(win: CatalogWindow) -> void: _land_sale_tab(win, true)]]  # (D812: more land is in Tama's store)
 	w.tab = 1 if paddy else 0
 	open_window(w)
 
@@ -14055,22 +14165,6 @@ func _land_sale_tab(w: CatalogWindow, paddy: bool) -> void:
 					await places.switch_to(&"farm")
 				build.start()
 				build.start_placing(build.plot_entry("paddy" if tab_p else "plot")))
-
-
-## D489 (the owner: "remove this feature from the game"): the fishing ponds are no longer sold (those already dug
-## stay); this tab is the farm's further land.
-func _land_sale_more(w: CatalogWindow) -> void:
-	var farm := places.places.get(&"farm") as FarmBase
-	for area: String in FarmLandRules.AREAS:
-		if game.farm_areas.has(area):
-			continue
-		var spec: Array = FarmLandRules.AREAS[area]
-		var a: String = area
-		w.card("land", tr("Expand the farm: %s") % tr(String(FarmLandRules.AREA_NAMES[area])),
-			("Lv%d" % int(spec[2])) if game.level < int(spec[2]) else Money.t("%d銭") % int(spec[1]),
-			game.level >= int(spec[2]) and game.coins >= int(spec[1]), func() -> void:
-				if farm != null:
-					_buy_farm_area(farm, a))
 
 
 var _plot_turn: float = 0.0
@@ -14135,7 +14229,7 @@ func _place_extra_plot(p: FarmBase, point: Vector3) -> void:
 		hud.toast(tr("Not there: choose free grass, away from water and buildings."))
 		return
 	if not FarmLandRules.on_farm_land(game, Vector2(point.x, point.z)):
-		hud.toast(tr("That land isn't the farm's yet: expand the farm at the land board."))
+		hud.toast(tr("That land isn't the farm's yet: buy it in Tama's store (Land)."))
 		return
 	var r: BackendResult = await ask(&"place_extra_plot", {"x": point.x, "z": point.z, "r": _plot_turn, "paddy": paddy, "kind": kind})
 	if not r.accepted:
@@ -15922,9 +16016,11 @@ func open_farmhouse(p: PlaceBase) -> void:
 	add_child(_interior)
 
 
-func _buy_farm_area(_p: FarmBase, area: String) -> void:
+func _buy_farm_area(p: FarmBase, area: String) -> void:
 	var r: BackendResult = await ask(&"buy_farm_area", {"area": area})
 	if r.accepted:
+		if p != null:
+			p.refresh_boundary()  # (D812: the fence moves out round the new land)
 		hud.bubble.close()
 		_sound(&"fanfare")
 		hud.toast(tr("The farm grows: %s is yours. Place plots and ponds there.") % tr(String(FarmLandRules.AREA_NAMES[area])))

@@ -84,6 +84,9 @@ msgstr "Đã mua %d/%d"
 msgid "%d of %d done"
 msgstr "xong %d/%d"
 
+msgid "%d of %d meadows are yours."
+msgstr "Bạn đã có %d/%d bãi cỏ."
+
 msgid "%d of %d parts of the water are yours."
 msgstr "%d/%d phần vùng nước là của bạn."
 
@@ -794,6 +797,9 @@ msgstr "Hết chỗ nhận đơn: giao một đơn trước đã."
 
 msgid "All other stalls"
 msgstr "Tất cả quầy khác"
+
+msgid "All the farm's land is yours."
+msgstr "Toàn bộ đất nông trại là của bạn."
 
 msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
 msgstr "Cả cánh đồng là của bạn. Đặt thêm ở bất kỳ đâu trên nông trại, bao nhiêu tùy thích; Xong sẽ trả tiền."
@@ -2522,9 +2528,6 @@ msgstr "Mọi thứ bạn đã đặt, di chuyển hay cất đi sẽ trở lạ
 
 msgid "Expand"
 msgstr "Mở rộng"
-
-msgid "Expand the farm: %s"
-msgstr "Mở rộng trang trại: %s"
 
 msgid "Expand to %d animals"
 msgstr "Mở rộng lên %d con"
@@ -4590,9 +4593,6 @@ msgstr "Hái lượm được nhiều hơn"
 msgid "More hives"
 msgstr "Thêm tổ ong"
 
-msgid "More land"
-msgstr "Thêm đất"
-
 msgid "More land: a meadow for the farm"
 msgstr "Thêm đất: một đồng cỏ cho trang trại"
 
@@ -5295,6 +5295,9 @@ msgstr "Bật: khi một món trong danh sách bán hết và kho cũng hết, n
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Thuê người trông ruộng (Nhân viên), họ sẽ xới, gieo và thu hoạch thay bạn."
 
+msgid "Once yours, the fence moves out round it: place plots, pens, trees and decorations there."
+msgstr "Khi đã mua, hàng rào mở rộng: đặt ruộng, chuồng, cây và đồ trang trí ở đó."
+
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Khi đã mua, có thể đặt đồ lên phần này; phần đầu tiên của vùng nước còn mở việc câu cá."
 
@@ -5646,11 +5649,26 @@ msgstr "Đặt %d đồ trang trí"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Đặt %d đồ trang trí: làm chợ và nông trại ấm cúng"
 
+msgid "Place 10 decorations"
+msgstr "Đặt 10 đồ trang trí"
+
+msgid "Place 12 decorations"
+msgstr "Đặt 12 đồ trang trí"
+
+msgid "Place 15 decorations"
+msgstr "Đặt 15 đồ trang trí"
+
+msgid "Place 20 decorations"
+msgstr "Đặt 20 đồ trang trí"
+
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
 msgid "Place 3 lanterns"
 msgstr "Đặt 3 chiếc đèn lồng"
+
+msgid "Place 8 decorations"
+msgstr "Đặt 8 đồ trang trí"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Đặt đồ trang trí bằng Xây dựng, ở chợ hoặc nông trại."
@@ -7287,8 +7305,8 @@ msgstr "Cảm ơn…"
 msgid "That kind of shop has 3 goods on sale already: take one off sale first."
 msgstr "Loại cửa hàng này đã có 3 món giảm giá: hãy bỏ một món trước."
 
-msgid "That land isn't the farm's yet: expand the farm at the land board."
-msgstr "Đất đó chưa thuộc trang trại: hãy mở rộng ở bảng bán đất."
+msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
+msgstr "Đất đó chưa thuộc nông trại: mua ở cửa hàng của Tama (Đất)."
 
 msgid "That skill is at its highest rank."
 msgstr "Kỹ năng này đã ở bậc cao nhất."
@@ -8516,6 +8534,9 @@ msgstr "Đầu bếp trẻ tự hào về nồi nước dùng."
 
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "Cầu sẽ đặt trên đó: chọn phần nằm giữa hai bờ."
+
+msgid "Your farm"
+msgstr "Nông trại của bạn"
 
 msgid "Your farmhouse"
 msgstr "Ngôi nhà của bạn"

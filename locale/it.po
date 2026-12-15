@@ -84,6 +84,9 @@ msgstr "%d su %d comprati"
 msgid "%d of %d done"
 msgstr "%d su %d fatti"
 
+msgid "%d of %d meadows are yours."
+msgstr "%d prati su %d sono tuoi."
+
 msgid "%d of %d parts of the water are yours."
 msgstr "%d parti d'acqua su %d sono tue."
 
@@ -794,6 +797,9 @@ msgstr "Tutti gli slot sono pieni: consegnane prima uno."
 
 msgid "All other stalls"
 msgstr "Tutte le altre bancarelle"
+
+msgid "All the farm's land is yours."
+msgstr "Tutta la terra della fattoria è tua."
 
 msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
 msgstr "Tutto il campo è tuo. Mettine altri ovunque nella fattoria, quanti vuoi; Fatto li paga."
@@ -2522,9 +2528,6 @@ msgstr "Tutto ciò che hai posizionato, spostato o riposto torna com'era."
 
 msgid "Expand"
 msgstr "Amplia"
-
-msgid "Expand the farm: %s"
-msgstr "Ingrandisci la fattoria: %s"
 
 msgid "Expand to %d animals"
 msgstr "Amplia a %d animali"
@@ -4590,9 +4593,6 @@ msgstr "Più dalla raccolta"
 msgid "More hives"
 msgstr "Più arnie"
 
-msgid "More land"
-msgstr "Altro terreno"
-
 msgid "More land: a meadow for the farm"
 msgstr "Più terra: un prato per la fattoria"
 
@@ -5295,6 +5295,9 @@ msgstr "Attivo: se un articolo della lista è esaurito e il magazzino non ne ha,
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Assumi un custode dei campi (Personale): zappa, semina e raccoglie per te."
 
+msgid "Once yours, the fence moves out round it: place plots, pens, trees and decorations there."
+msgstr "Una volta tua, il recinto si allarga: mettici campi, recinti, alberi e decorazioni."
+
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Una volta tua, puoi mettere oggetti su questa parte; la prima parte di un'acqua apre anche la pesca."
 
@@ -5646,11 +5649,26 @@ msgstr "Posare %d decorazioni"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Metti %d decorazioni: rendi accoglienti mercato e fattoria"
 
+msgid "Place 10 decorations"
+msgstr "Piazza 10 decorazioni"
+
+msgid "Place 12 decorations"
+msgstr "Piazza 12 decorazioni"
+
+msgid "Place 15 decorations"
+msgstr "Piazza 15 decorazioni"
+
+msgid "Place 20 decorations"
+msgstr "Piazza 20 decorazioni"
+
 msgid "Place 3 decorations"
 msgstr "Posa 3 decorazioni"
 
 msgid "Place 3 lanterns"
 msgstr "Posa 3 lanterne"
+
+msgid "Place 8 decorations"
+msgstr "Piazza 8 decorazioni"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Metti decorazioni con Costruisci, al mercato o in fattoria."
@@ -7287,8 +7305,8 @@ msgstr "Grazie…"
 msgid "That kind of shop has 3 goods on sale already: take one off sale first."
 msgstr "Questo tipo di negozio ha già 3 merci in saldo: togline una prima."
 
-msgid "That land isn't the farm's yet: expand the farm at the land board."
-msgstr "Quel terreno non è ancora della fattoria: ingrandiscila al cartello dei terreni."
+msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
+msgstr "Quella terra non è ancora della fattoria: comprala da Tama (Terreni)."
 
 msgid "That skill is at its highest rank."
 msgstr "Quell'abilità è al grado massimo."
@@ -8516,6 +8534,9 @@ msgstr "Giovane cuoco fiero del suo brodo."
 
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "Il tuo ponte sorgerà lì: scegli un tratto tra due rive."
+
+msgid "Your farm"
+msgstr "La tua fattoria"
 
 msgid "Your farmhouse"
 msgstr "La tua casa colonica"

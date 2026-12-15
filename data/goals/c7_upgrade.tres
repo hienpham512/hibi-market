@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c7_upgrade"
-order = 35
+order = 36
 text = "Upgrade the vegetable stall to level 2"
 kind = &"stall_level"
 target = 2

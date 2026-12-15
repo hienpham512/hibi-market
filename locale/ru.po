@@ -84,6 +84,9 @@ msgstr "Куплено %d из %d"
 msgid "%d of %d done"
 msgstr "выполнено %d из %d"
 
+msgid "%d of %d meadows are yours."
+msgstr "Ваших лугов: %d из %d."
+
 msgid "%d of %d parts of the water are yours."
 msgstr "Ваши участки воды: %d из %d."
 
@@ -794,6 +797,9 @@ msgstr "Все места для заказов заняты: сначала в�
 
 msgid "All other stalls"
 msgstr "Все остальные лавки"
+
+msgid "All the farm's land is yours."
+msgstr "Вся земля фермы ваша."
 
 msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
 msgstr "Всё поле ваше. Ставьте ещё где угодно на ферме, сколько хотите; «Готово» оплатит всё."
@@ -2522,9 +2528,6 @@ msgstr "Всё, что вы поставили, передвинули или у
 
 msgid "Expand"
 msgstr "Расширить"
-
-msgid "Expand the farm: %s"
-msgstr "Расширить ферму: %s"
 
 msgid "Expand to %d animals"
 msgstr "Расширить до %d животных"
@@ -4590,9 +4593,6 @@ msgstr "Больше при сборе"
 msgid "More hives"
 msgstr "Больше ульев"
 
-msgid "More land"
-msgstr "Ещё земля"
-
 msgid "More land: a meadow for the farm"
 msgstr "Больше земли: луг для фермы"
 
@@ -5295,6 +5295,9 @@ msgstr "Вкл.: если товар из списка распродан и н�
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Наймите смотрителя посевов («Работники»): он вскопает, посадит и соберёт за вас."
 
+msgid "Once yours, the fence moves out round it: place plots, pens, trees and decorations there."
+msgstr "Купите — и забор отодвинется: ставьте там грядки, загоны, деревья и украшения."
+
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Купив, можно ставить вещи на этом участке; первый участок воды открывает и рыбалку."
 
@@ -5646,11 +5649,26 @@ msgstr "Поставить украшений: %d"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Поставьте %d украшений: сделайте рынок и ферму уютными"
 
+msgid "Place 10 decorations"
+msgstr "Поставить 10 украшений"
+
+msgid "Place 12 decorations"
+msgstr "Поставить 12 украшений"
+
+msgid "Place 15 decorations"
+msgstr "Поставить 15 украшений"
+
+msgid "Place 20 decorations"
+msgstr "Поставить 20 украшений"
+
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
 msgid "Place 3 lanterns"
 msgstr "Поставьте 3 фонаря"
+
+msgid "Place 8 decorations"
+msgstr "Поставить 8 украшений"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Ставьте украшения через Стройку, на рынке или ферме."
@@ -7287,8 +7305,8 @@ msgstr "Спасибо…"
 msgid "That kind of shop has 3 goods on sale already: take one off sale first."
 msgstr "У этого вида лавки уже 3 товара со скидкой: сначала уберите один."
 
-msgid "That land isn't the farm's yet: expand the farm at the land board."
-msgstr "Эта земля ещё не ферма: расширьте ферму у доски с землёй."
+msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
+msgstr "Эта земля ещё не ваша: купите её у Тамы (Земля)."
 
 msgid "That skill is at its highest rank."
 msgstr "Этот навык на высшем ранге."
@@ -8516,6 +8534,9 @@ msgstr "Молодой повар, гордится своим бульоном.
 
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "На нём встанет мост: выберите участок между двумя берегами."
+
+msgid "Your farm"
+msgstr "Ваша ферма"
 
 msgid "Your farmhouse"
 msgstr "Ваш дом"

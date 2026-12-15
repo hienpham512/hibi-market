@@ -84,6 +84,9 @@ msgstr "%d／%d 購入済み"
 msgid "%d of %d done"
 msgstr "%d/%d 達成"
 
+msgid "%d of %d meadows are yours."
+msgstr "牧草地%d/%dがあなたのものです。"
+
 msgid "%d of %d parts of the water are yours."
 msgstr "水辺の%d／%d区画があなたのものです。"
 
@@ -794,6 +797,9 @@ msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
 
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
+
+msgid "All the farm's land is yours."
+msgstr "農場の土地はすべてあなたのものです。"
 
 msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
 msgstr "畑の土地はすべてあなたのもの。農場のどこにでも好きなだけ置けます。完了でまとめて支払います。"
@@ -2522,9 +2528,6 @@ msgstr "置いたもの・動かしたもの・しまったものはすべて元
 
 msgid "Expand"
 msgstr "広げる"
-
-msgid "Expand the farm: %s"
-msgstr "農場を広げる：%s"
 
 msgid "Expand to %d animals"
 msgstr "%d匹まで広げる"
@@ -4590,9 +4593,6 @@ msgstr "採集量アップ"
 msgid "More hives"
 msgstr "巣箱を増やす"
 
-msgid "More land"
-msgstr "ほかの土地"
-
 msgid "More land: a meadow for the farm"
 msgstr "土地を広げる：農場の草地"
 
@@ -5295,6 +5295,9 @@ msgstr "オン：品書きの品が売り切れて蔵にもないとき、売り
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "作物番（働き手）を雇えば、耕して植えて収穫してくれます。"
 
+msgid "Once yours, the fence moves out round it: place plots, pens, trees and decorations there."
+msgstr "買うと柵が広がります：畑、小屋、木、飾りを置けます。"
+
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "買えばこの区画に物を置けます。その水辺の最初の区画で釣りも開きます。"
 
@@ -5646,11 +5649,26 @@ msgstr "飾りを%d個置く"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "飾りを%d置く：市場と農場を居心地よく"
 
+msgid "Place 10 decorations"
+msgstr "飾りを10個置く"
+
+msgid "Place 12 decorations"
+msgstr "飾りを12個置く"
+
+msgid "Place 15 decorations"
+msgstr "飾りを15個置く"
+
+msgid "Place 20 decorations"
+msgstr "飾りを20個置く"
+
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
 msgid "Place 3 lanterns"
 msgstr "提灯を3つ置く"
+
+msgid "Place 8 decorations"
+msgstr "飾りを8個置く"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "「建てる」で飾りを置きます。市場でも農場でも。"
@@ -7287,8 +7305,8 @@ msgstr "ありがとう…"
 msgid "That kind of shop has 3 goods on sale already: take one off sale first."
 msgstr "この種類のお店はもう3つセール中です。先にひとつやめましょう。"
 
-msgid "That land isn't the farm's yet: expand the farm at the land board."
-msgstr "そこはまだ農場の土地ではありません。売地の看板で農場を広げましょう。"
+msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
+msgstr "その土地はまだ農場のものではありません：珠の店（土地）で買いましょう。"
 
 msgid "That skill is at its highest rank."
 msgstr "このスキルは最高ランクです。"
@@ -8516,6 +8534,9 @@ msgstr "自慢のだしを誇る若い料理人。"
 
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "橋はそこに建ちます：両岸の間の部分を選びましょう。"
+
+msgid "Your farm"
+msgstr "あなたの農場"
 
 msgid "Your farmhouse"
 msgstr "あなたの農家"

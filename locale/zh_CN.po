@@ -84,6 +84,9 @@ msgstr "已买%d/%d"
 msgid "%d of %d done"
 msgstr "完成 %d/%d"
 
+msgid "%d of %d meadows are yours."
+msgstr "%d/%d片草地归你。"
+
 msgid "%d of %d parts of the water are yours."
 msgstr "水域的%d/%d块归你所有。"
 
@@ -794,6 +797,9 @@ msgstr "订单栏已满：先交付一个吧。"
 
 msgid "All other stalls"
 msgstr "其他所有摊位"
+
+msgid "All the farm's land is yours."
+msgstr "农场的土地全都归你了。"
 
 msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
 msgstr "田地已全部归你。可在农场任意处摆放更多：想放多少都行，按“完成”一起付款。"
@@ -2522,9 +2528,6 @@ msgstr "摆放、移动或收起的东西都会恢复原样。"
 
 msgid "Expand"
 msgstr "扩建"
-
-msgid "Expand the farm: %s"
-msgstr "扩建农场：%s"
 
 msgid "Expand to %d animals"
 msgstr "扩建到 %d 只"
@@ -4590,9 +4593,6 @@ msgstr "采集更多"
 msgid "More hives"
 msgstr "增加蜂箱"
 
-msgid "More land"
-msgstr "更多土地"
-
 msgid "More land: a meadow for the farm"
 msgstr "更多土地：给农场的一片草地"
 
@@ -5295,6 +5295,9 @@ msgstr "开：清单上的商品卖完且仓库也没有时，店员会换上本
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "雇了作物管理员（员工）后，他会替你翻地、种植和收获。"
 
+msgid "Once yours, the fence moves out round it: place plots, pens, trees and decorations there."
+msgstr "买下后围栏会向外扩：可以放田地、棚舍、树木和装饰。"
+
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "买下后可在这块水面放东西；该水域的第一块还会开放钓鱼。"
 
@@ -5646,11 +5649,26 @@ msgstr "放置 %d 件装饰"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "摆放%d件装饰：让市场和农场更温馨"
 
+msgid "Place 10 decorations"
+msgstr "放置10个装饰"
+
+msgid "Place 12 decorations"
+msgstr "放置12个装饰"
+
+msgid "Place 15 decorations"
+msgstr "放置15个装饰"
+
+msgid "Place 20 decorations"
+msgstr "放置20个装饰"
+
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
 msgid "Place 3 lanterns"
 msgstr "放置 3 盏灯笼"
+
+msgid "Place 8 decorations"
+msgstr "放置8个装饰"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "用建造摆放装饰，在市场或农场。"
@@ -7287,8 +7305,8 @@ msgstr "谢谢…"
 msgid "That kind of shop has 3 goods on sale already: take one off sale first."
 msgstr "这种店已经有3种促销商品了：先取消一种吧。"
 
-msgid "That land isn't the farm's yet: expand the farm at the land board."
-msgstr "那块地还不属于农场：去土地告示牌扩建农场吧。"
+msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
+msgstr "那块地还不属于农场：在珠的商店（土地）购买。"
 
 msgid "That skill is at its highest rank."
 msgstr "这个技能已到最高等级。"
@@ -8516,6 +8534,9 @@ msgstr "为自己的高汤自豪的年轻厨师。"
 
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "你的桥会建在上面：选两岸之间的一段。"
+
+msgid "Your farm"
+msgstr "你的农场"
 
 msgid "Your farmhouse"
 msgstr "你的农舍"

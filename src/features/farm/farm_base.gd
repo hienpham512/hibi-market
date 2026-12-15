@@ -194,31 +194,70 @@ const STREAM_GAP: Vector2 = Vector2(9.6, 14.4)  # (x: where the stream runs out 
 
 
 func _build_boundary() -> void:
+	# D812 (the owner: "the farm has fences: after buying land, the fences update too"): the fence runs round the land
+	# the player owns (the base land and each meadow bought), 1.5 m outside it; a side shared by two owned pieces has none
 	var fence := load(BOUNDARY_FENCE) as PackedScene
 	if fence == null:
 		return
+	var old: Node = get_node_or_null("Boundary")
+	if old != null:
+		remove_child(old)
+		old.queue_free()
 	var root := Node3D.new()
 	root.name = "Boundary"
 	add_child(root)
-	var r: Rect2 = BOUNDARY
-	var x: float = r.position.x + BOUNDARY_SEGMENT / 2.0
-	while x < r.end.x:  # (north and south)
-		if x < STREAM_GAP.x or x > STREAM_GAP.y:
-			for z: float in [r.position.y, r.end.y]:
-				_boundary_piece(root, fence, Vector3(x, 0, z), 0.0)
-		x += BOUNDARY_SEGMENT
-	var z: float = r.position.y + BOUNDARY_SEGMENT / 2.0
-	while z < r.end.y:  # (west and east)
-		if z < LANE_GAP.x or z > LANE_GAP.y:
-			for xs: float in [r.position.x, r.end.x]:
-				_boundary_piece(root, fence, Vector3(xs, 0, z), 90.0)
-		z += BOUNDARY_SEGMENT
+	var owned: Array[Rect2] = owned_land()
+	var out: float = (BOUNDARY.size.x - FarmLandRules.FARM_RECT.size.x) / 2.0  # (1.5 m)
+	var owns := func(pt: Vector2) -> bool:
+		for r0: Rect2 in owned:
+			if r0.has_point(pt):
+				return true
+		return false
+	for r: Rect2 in owned:
+		var g: Rect2 = r.grow(out)
+		var x: float = g.position.x + BOUNDARY_SEGMENT / 2.0
+		while x < g.end.x:  # (north and south sides)
+			if x < STREAM_GAP.x or x > STREAM_GAP.y:
+				for z: float in [g.position.y, g.end.y]:
+					var beyond := Vector2(x, z + (-out if z == g.position.y else out))
+					if not owns.call(beyond) and not owns.call(Vector2(x, z)):
+						_boundary_piece(root, fence, Vector3(x, 0, z), 0.0)
+			x += BOUNDARY_SEGMENT
+		var z2: float = g.position.y + BOUNDARY_SEGMENT / 2.0
+		while z2 < g.end.y:  # (west and east sides)
+			if z2 < LANE_GAP.x or z2 > LANE_GAP.y:
+				for xs: float in [g.position.x, g.end.x]:
+					var beyond2 := Vector2(xs + (-out if xs == g.position.x else out), z2)
+					if not owns.call(beyond2) and not owns.call(Vector2(xs, z2)):
+						_boundary_piece(root, fence, Vector3(xs, 0, z2), 90.0)
+			z2 += BOUNDARY_SEGMENT
 	var gate := load(BOUNDARY_GATE) as PackedScene
-	if gate != null:
-		for xs: float in [r.position.x, r.end.x]:
-			_boundary_piece(root, gate, Vector3(xs, 0, (LANE_GAP.x + LANE_GAP.y) / 2.0), 90.0)
+	if gate != null:  # (the lane's gates: on the west side, and the east side where the land ends there)
+		var lane_z: float = (LANE_GAP.x + LANE_GAP.y) / 2.0
+		var east: float = -INF
+		for r2: Rect2 in owned:
+			if lane_z >= r2.position.y and lane_z <= r2.end.y:
+				east = maxf(east, r2.end.x)
+		for xs: float in [FarmLandRules.BASE_LAND.position.x - out, east + out]:
+			if is_finite(xs):
+				_boundary_piece(root, gate, Vector3(xs, 0, lane_z), 90.0)
 	ToonMaterials.apply(root)
 	MeshMerge.merge(root)
+
+
+## D812: the farm land the player owns: the base land and each meadow bought.
+func owned_land() -> Array[Rect2]:
+	var out: Array[Rect2] = [FarmLandRules.BASE_LAND]
+	if game != null:
+		for a: Variant in game.farm_areas:
+			if FarmLandRules.AREAS.has(String(a)):
+				out.append(FarmLandRules.AREAS[String(a)][0] as Rect2)
+	return out
+
+
+## D812: after land is bought: the fence again, round what is owned now.
+func refresh_boundary() -> void:
+	_build_boundary()
 
 
 func _boundary_piece(root: Node3D, scene: PackedScene, at: Vector3, yaw: float) -> void:

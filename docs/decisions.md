@@ -8703,3 +8703,20 @@ blinking; check everything else, I don't want to mention it again". A good's det
 - "Grows on the …": a tree of that kind on the farm, an arrow over it; none yet: Tama's Trees, its sapling blinking.
 Notifications checked one by one: a mountain chest's notice points an arrow at the chest; "the whole mountain is
 cleared" goes to the mountain; the others already open their window and section with the thing blinking.
+
+## D812 — Farm land in Tama's store (a map), the fence follows it; only the stream's water for sale; decoration tasks (15 Dec 2026)
+The owner: "add tasks like placing decorations"; "when a permit opens more, the fences expand too"; "remove this part
+(the big water) to buy, we don't need it; zoom in on just what can be bought"; "the farm has fences: like the market,
+clicking land not bought yet opens a window with the land in parts like the land office; after buying, the fences
+update"; "remove this section (Land for sale → More land), add it to Tama's store as a Land section".
+- Tama's store has a Land section (STORE_LAND = 8): the farm live from above (FarmLandMap) with your farm (green),
+  each meadow for sale (gold, its price) or not open yet (grey, its level); pick one, Buy this land. Clicking a meadow
+  not bought yet at the farm opens it there. "More land" left the Land-for-sale window.
+- The farm's fence runs round the land owned (the base land and each meadow bought), rebuilt when a meadow is bought
+  (FarmBase.refresh_boundary); a side shared by two owned parts has none; the lane's gates on the west and wherever
+  the east side ends.
+- The farm's water for sale is the stream only (down to z 40); the big lake and the sea cove beyond are scenery (a
+  click on them does nothing); the Waters map zooms to what can be bought.
+- The mountain's fences already follow a newly opened area (the open redraws them): checked in a picture.
+- Five "Place N decorations" tasks (chapters 5, 7, 9, 11, 12: 8, 10, 12, 15, 20).
+Pictures: tools/smoke/d812_shots.gd.
