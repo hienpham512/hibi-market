@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "比前一天 %+d"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "已做好%d个%s，放在仓库里。"
 
@@ -335,9 +332,6 @@ msgstr "（钱不够）"
 
 msgid "(not enough kokorozuke)"
 msgstr "（心付不足）"
-
-msgid "+"
-msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -8555,9 +8549,6 @@ msgstr "…？"
 
 msgid "−"
 msgstr "−"
-
-msgid "−%d%%"
-msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "全卖完约 %d銭"

@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d по сравнению с прошлым днём"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "Готово: %d %s, на складе."
 
@@ -335,9 +332,6 @@ msgstr "(не хватает монет)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(не хватает кокородзукэ)"
-
-msgid "+"
-msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -8555,9 +8549,6 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
-
-msgid "−%d%%"
-msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭, если всё продастся"

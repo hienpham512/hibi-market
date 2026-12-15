@@ -78,18 +78,20 @@ func _fill() -> void:
 	var qty := HBoxContainer.new()
 	qty.add_theme_constant_override(&"separation", 10)
 	qty.add_child(UiStyle.label(tr("How many"), 12))
-	var less: Button = UiStyle.button("−", 13)
+	var minus_sign: String = "−"
+	var plus_sign: String = "+"
+	var less: Button = UiStyle.button(minus_sign, 13)
 	less.custom_minimum_size = Vector2(40, 0)
 	less.disabled = count <= step
 	less.pressed.connect(func() -> void:
 		count = maxi(step, count - step)
 		_fill())
 	qty.add_child(less)
-	var n: Label = UiStyle.title("%d" % made, 16)
+	var n: Label = UiStyle.title(str(made), 16)
 	n.custom_minimum_size = Vector2(48, 0)
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	qty.add_child(n)
-	var more: Button = UiStyle.button("+", 13)
+	var more: Button = UiStyle.button(plus_sign, 13)
 	more.custom_minimum_size = Vector2(40, 0)
 	more.disabled = count + step > PriorityRules.MAX_COUNT
 	more.pressed.connect(func() -> void:

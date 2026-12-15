@@ -4156,7 +4156,8 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 ## D757: a good's sale button: "Sale" or, on sale, "−30%" in gold; it opens the sale slider.
 func _sale_button(item: ItemData) -> Button:
 	var pct: int = PriorityRules.sale_pct(game, String(item.id))
-	var b: Button = UiStyle.button("−%d%%" % pct if pct > 0 else tr("Sale"), 11)
+	var off_text: String = "−%d%%" % pct
+	var b: Button = UiStyle.button(off_text if pct > 0 else tr("Sale"), 11)
 	b.custom_minimum_size = Vector2(70, 0)
 	b.tooltip_text = tr("On sale: customers take it first, the more off the faster")
 	if pct > 0:

@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d so với hôm trước"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "Đã làm xong %d %s: trong kho."
 
@@ -335,9 +332,6 @@ msgstr "(không đủ tiền)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(không đủ kokorozuke)"
-
-msgid "+"
-msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -8555,9 +8549,6 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
-
-msgid "−%d%%"
-msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭 nếu bán hết"

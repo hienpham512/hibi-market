@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "전날 대비 %+d"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d개의 %s 완성: 창고에 있습니다."
 
@@ -335,9 +332,6 @@ msgstr "(돈이 부족해요)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(마음 팁이 부족해요)"
-
-msgid "+"
-msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -8555,9 +8549,6 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
-
-msgid "−%d%%"
-msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "다 팔리면 약 %d銭"

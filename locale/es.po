@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d respecto al día anterior"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d %s hechos: en el almacén."
 
@@ -335,9 +332,6 @@ msgstr "(no hay monedas suficientes)"
 
 msgid "(not enough kokorozuke)"
 msgstr "(no tienes suficiente kokorozuke)"
-
-msgid "+"
-msgstr ""
 
 msgid "+%d"
 msgstr "+%d"
@@ -8555,9 +8549,6 @@ msgstr "…?"
 
 msgid "−"
 msgstr "−"
-
-msgid "−%d%%"
-msgstr ""
 
 msgid "≈ %d銭 if all sells"
 msgstr "≈ %d銭 si se vende todo"
