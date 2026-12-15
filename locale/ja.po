@@ -111,6 +111,9 @@ msgstr "%d個をコピーしました：Vで貼り付け"
 msgid "%d points in this branch"
 msgstr "この系統に%dポイント"
 
+msgid "%d prayers"
+msgstr "お参り%d回"
+
 msgid "%d rare seeds in hand."
 msgstr "珍しい種を %d 個手にしました。"
 
@@ -1890,6 +1893,9 @@ msgstr "工房や動物から品物を%d個集める"
 msgid "Collect all"
 msgstr "全部集める"
 
+msgid "Collect the donations"
+msgstr "お賽銭を集める"
+
 msgid "Collect your land deed"
 msgstr "権利書を受け取る"
 
@@ -2097,6 +2103,9 @@ msgstr "お客が列で待つ時間"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "客が通りかかって好きな物を買います：銭は自然に入ります。"
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "寺や社でお参りしたお客はお賽銭を置いていきます：昼は銭、夜は心付、ときどき材料も。"
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "草・薬草・葦を刈る。"
 
@@ -2246,6 +2255,12 @@ msgstr "全部ひとりでこなします"
 
 msgid "Don't buy"
 msgstr "買わない"
+
+msgid "Donations"
+msgstr "お賽銭"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "お賽銭を集めました：+%d銭 +%d心付"
 
 msgid "Done"
 msgstr "達成済み"
@@ -5013,6 +5028,9 @@ msgstr "スキルポイントがありません。町レベルが上がるたび
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "市場にはまだ寺も社もありません：稲荷神社、小さな祠、お地蔵さまを建てましょう（建築）。"
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "道具がなく、買うお小遣いも足りません。"
 
@@ -5898,6 +5916,9 @@ msgstr "人前"
 msgid "Pottery stall"
 msgstr "焼き物屋台"
 
+msgid "Prayers so far: %d"
+msgstr "これまでのお参り：%d回"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "M（またはマップボタン）を押して森へ行きましょう。"
 
@@ -6732,6 +6753,9 @@ msgstr "お守り"
 msgid "Shrine decorations"
 msgstr "神社の飾り"
 
+msgid "Shrine keeper"
+msgstr "社守"
+
 msgid "Shrines"
 msgstr "社"
 
@@ -7373,6 +7397,9 @@ msgstr "家が十軒"
 
 msgid "Ten pieces of furniture"
 msgstr "家具を十点"
+
+msgid "Ten prayers"
+msgstr "お参り10回"
 
 msgid "Ten remedies for the doctor"
 msgstr "先生に薬草を十回"
@@ -8171,6 +8198,9 @@ msgstr "収穫二十五回"
 
 msgid "Two hundred orders"
 msgstr "注文二百件"
+
+msgid "Two hundred prayers"
+msgstr "お参り200回"
 
 msgid "Two jobs each trip"
 msgstr "一度に二つの仕事"

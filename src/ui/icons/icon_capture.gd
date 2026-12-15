@@ -142,7 +142,7 @@ func _run() -> void:
 		# polish-02 #28: every market build piece its own picture from its own model (catalog_<id>), not a shared one
 		for f: String in ResourceLoader.list_directory("res://data/build"):
 			var d := load("res://data/build".path_join(f)) as BuildPieceData
-			if d != null and not d.fixed and not d.models.is_empty() and ResourceLoader.exists(d.models[0]):
+			if d != null and not d.models.is_empty() and ResourceLoader.exists(d.models[0]):  # (D831: the town's own too)
 				var key: String = "catalog_" + String(d.id).trim_prefix("decor_")
 				if not jobs.any(func(j: Array) -> bool: return String(j[1]) == key):
 					jobs.append([d.models[0], key])

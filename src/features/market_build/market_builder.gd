@@ -578,7 +578,7 @@ func _card(d: BuildPieceData) -> Button:
 
 
 ## The picture id a piece's card shows (for its details card).
-func _art_id(d: BuildPieceData) -> String:
+static func _art_id(d: BuildPieceData) -> String:
 	for id: String in ["catalog_" + String(d.id).trim_prefix("decor_"), d.icon]:
 		if not id.is_empty() and Icons.get_icon(id) != null:
 			return id

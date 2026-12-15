@@ -14,5 +14,5 @@ unlock_level = 1
 cells = PackedStringArray("land", "shore")
 walkable = true
 fixed = true
-icon = "catalog_gate_small_a"
+icon = ""
 sits_on = PackedStringArray("ground")

@@ -111,6 +111,9 @@ msgstr "%d piezas copiadas: V para pegar"
 msgid "%d points in this branch"
 msgstr "%d puntos en esta rama"
 
+msgid "%d prayers"
+msgstr "%d oraciones"
+
 msgid "%d rare seeds in hand."
 msgstr "%d semillas raras en la mano."
 
@@ -1890,6 +1893,9 @@ msgstr "Recoger %d productos de talleres y animales"
 msgid "Collect all"
 msgstr "Recoger todo"
 
+msgid "Collect the donations"
+msgstr "Recoger las ofrendas"
+
 msgid "Collect your land deed"
 msgstr "Recoger tu escritura"
 
@@ -2097,6 +2103,9 @@ msgstr "Espera de los clientes"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Los clientes pasan y compran lo que les gusta: las monedas llegan solas."
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "Los clientes que rezan en tus templos y santuarios dejan una ofrenda: monedas de día, kokorozuke de noche y a veces un material."
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "Corta hierbas, pasto y juncos."
 
@@ -2246,6 +2255,12 @@ msgstr "Lo hace todo solo"
 
 msgid "Don't buy"
 msgstr "No comprar"
+
+msgid "Donations"
+msgstr "Ofrendas"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "Ofrendas recogidas: +%d銭 +%d心付"
 
 msgid "Done"
 msgstr "Hecho"
@@ -5013,6 +5028,9 @@ msgstr "No quedan puntos de habilidad: uno por nivel de pueblo."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Aún no hay puestos ni tiendas: construye uno en el mercado (Construir)."
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "Aún no hay templo ni santuario en tu mercado: construye el santuario Inari, un santuario pequeño o un jizō (Construir)."
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "No quedan herramientas ni asignación suficiente para comprar una."
 
@@ -5898,6 +5916,9 @@ msgstr "Raciones"
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
 
+msgid "Prayers so far: %d"
+msgstr "Oraciones hasta ahora: %d"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Pulsa M (o el botón Mapa) y viaja al bosque."
 
@@ -6732,6 +6753,9 @@ msgstr "Amuleto del santuario"
 msgid "Shrine decorations"
 msgstr "Adornos de santuario"
 
+msgid "Shrine keeper"
+msgstr "Guardián del santuario"
+
 msgid "Shrines"
 msgstr "Santuarios"
 
@@ -7373,6 +7397,9 @@ msgstr "Diez casas"
 
 msgid "Ten pieces of furniture"
 msgstr "Diez muebles"
+
+msgid "Ten prayers"
+msgstr "Diez oraciones"
 
 msgid "Ten remedies for the doctor"
 msgstr "Diez remedios para la doctora"
@@ -8171,6 +8198,9 @@ msgstr "Veinticinco cosechas"
 
 msgid "Two hundred orders"
 msgstr "Doscientos pedidos"
+
+msgid "Two hundred prayers"
+msgstr "Doscientas oraciones"
 
 msgid "Two jobs each trip"
 msgstr "Dos tareas por viaje"

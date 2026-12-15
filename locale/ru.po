@@ -111,6 +111,9 @@ msgstr "Скопировано: %d. V — вставить"
 msgid "%d points in this branch"
 msgstr "%d очков в этой ветке"
 
+msgid "%d prayers"
+msgstr "Молитв: %d"
+
 msgid "%d rare seeds in hand."
 msgstr "%d редких семян в руке."
 
@@ -1890,6 +1893,9 @@ msgstr "Собрать товаров из мастерских и от живо
 msgid "Collect all"
 msgstr "Собрать всё"
 
+msgid "Collect the donations"
+msgstr "Собрать пожертвования"
+
 msgid "Collect your land deed"
 msgstr "Забрать купчую"
 
@@ -2097,6 +2103,9 @@ msgstr "Ожидание покупателей"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Покупатели проходят и берут что нравится: монеты приходят сами."
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "Покупатели, молящиеся в ваших храмах и святилищах, оставляют пожертвование: днём монеты, ночью кокородзукэ, иногда материалы."
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "Срезает травы, траву и камыш."
 
@@ -2246,6 +2255,12 @@ msgstr "Делает всё сам"
 
 msgid "Don't buy"
 msgstr "Не покупать"
+
+msgid "Donations"
+msgstr "Пожертвования"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "Пожертвования собраны: +%d銭 +%d心付"
 
 msgid "Done"
 msgstr "Готово"
@@ -5013,6 +5028,9 @@ msgstr "Нет очков навыков: одно за каждый урове�
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "На рынке пока нет ни храма, ни святилища: постройте святилище Инари, маленькое святилище или дзидзо (Стройка)."
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Инструментов нет, а денег на новый не хватает."
 
@@ -5898,6 +5916,9 @@ msgstr "Порции"
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
 
+msgid "Prayers so far: %d"
+msgstr "Молитв пока: %d"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Нажмите M (или кнопку карты) и отправляйтесь в лес."
 
@@ -6732,6 +6753,9 @@ msgstr "Храмовый оберег"
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
 
+msgid "Shrine keeper"
+msgstr "Хранитель святилища"
+
 msgid "Shrines"
 msgstr "Святилища"
 
@@ -7373,6 +7397,9 @@ msgstr "Десять домов"
 
 msgid "Ten pieces of furniture"
 msgstr "Десять предметов мебели"
+
+msgid "Ten prayers"
+msgstr "Десять молитв"
 
 msgid "Ten remedies for the doctor"
 msgstr "Десять лекарств для доктора"
@@ -8171,6 +8198,9 @@ msgstr "Двадцать пять урожаев"
 
 msgid "Two hundred orders"
 msgstr "Двести заказов"
+
+msgid "Two hundred prayers"
+msgstr "Двести молитв"
 
 msgid "Two jobs each trip"
 msgstr "Две работы за ход"

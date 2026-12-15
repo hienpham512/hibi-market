@@ -103,6 +103,8 @@ const ACHIEVEMENTS: Array = [
 	["decor_30", "Thirty decorations", "", "place_decor", 30, "Collections"],
 	["furniture_10", "Ten pieces of furniture", "", "furniture", 10, "Collections"],
 	["level_15", "Town level 15", "Pillar of the town", "level", 15, "Town"],  # (D820, D822)
+	["prayers_10", "Ten prayers", "", "prayer", 10, "Town"],  # (D830: prayers at your temples)
+	["prayers_200", "Two hundred prayers", "Shrine keeper", "prayer", 200, "Town"],
 	["level_top", "The top level", "Master of the market", "level", 20, "Town"],  # (D820; D822: the top level is 20)
 	# D819 (the owner: "every time the player unlocks all the land or waters of the market or the farm, the whole
 	# mountain, every kind of shop, every animal pen or every factory: a card of congratulations and an achievement"):
@@ -122,7 +124,7 @@ const _WORDS_MILESTONES: Array = ["Every plot of the market", "Lord of the land"
 	"Keeper of the waters", "The whole farm", "Master of the farm", "The farm's whole stream", "Stream keeper",  # i18n
 	"The whole mountain open", "Mountain guardian", "Every kind of shop", "Merchant of every trade", "Every animal pen",  # i18n
 	"Friend of every animal", "Every factory", "Master maker", "Town level 15", "Pillar of the town", "The top level",  # i18n
-	"Master of the market"]  # i18n
+	"Master of the market", "Ten prayers", "Two hundred prayers", "Shrine keeper"]  # i18n
 
 
 ## D819: a milestone's [have, total] from the game's own content: the market's plots and water parts, the farm's

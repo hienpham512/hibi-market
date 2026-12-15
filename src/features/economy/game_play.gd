@@ -1877,6 +1877,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not wh.is_empty():
 			_wilds_click(p, wv, String(wh[0]), String(wh[1]))
 			return
+	if p is MarketBase and point != Vector3.INF and held.is_empty() and (p as MarketBase).visitors != null:  # (D830)
+		for tp: Array in (p as MarketBase).visitors.temples():
+			if Vector2(point.x - (tp[1] as Vector3).x, point.z - (tp[1] as Vector3).z).length() < 1.8:
+				open_temple("", true)
+				return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
 	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
 			and p.terrain.height(point.x, point.z) < LookDev.WATER_LEVEL:
@@ -5250,6 +5255,18 @@ func _sell_while_away() -> void:
 			game.tally_in("sold_at", store)
 
 
+## D830: a customer prayed at a temple: their donation into its box (the rules decide what), a little sign over it.
+func customer_prayed(market: MarketBase, temple: String, profile: CustomerProfile, c: MarketCharacter) -> void:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"temple_offer", {"temple": temple, "night": profile.night,
+		"tier": int(profile.tier.tier) if profile.tier != null else 0}))
+	if not r.accepted or c == null or not is_instance_valid(c) or places.current != &"market":
+		return
+	var pic: String = "kokorozuke" if r.data.has("kokoro") else "coin"
+	market.float_pop(c.position + Vector3(0, 2.0, 0), pic, "+%d" % int(r.data.get("kokoro", r.data.get("coins", 0))))
+	if r.data.has("item"):
+		market.float_pop(c.position + Vector3(0.5, 2.4, 0), String(r.data.item), "+1")
+
+
 func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile, c: MarketCharacter) -> void:
 	var night: bool = p.is_night()
 	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
@@ -5791,6 +5808,7 @@ func _process(delta: float) -> void:
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
 		_check_expired()
+		_temple_markers()  # (D830)
 		_notify_tick()
 		_plate_ready()
 		_services_tick()
@@ -8143,20 +8161,82 @@ func _fill_town_hall(w: CatalogWindow) -> void:
 var _deed_told: bool = false
 
 
-func open_temple(item_id: String = "") -> void:
+func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("The old temple") + "  ·  " + tr("Wishes")
 	w.info_for = open_info
+	# (D830: the donation boxes of every temple and shrine, first when they hold something)
+	w.tabs.append(["coin", tr("Donations"), _fill_donations, func() -> bool: return TempleRules.has_any(game)])
 	for t: Array in WISH_TABS:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
 	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
+	w.tab = 0 if donations_first or TempleRules.has_any(game) else 1
 	if it != null:  # (D811: on its tab, its card blinking)
 		for k: int in WISH_TABS.size():
 			if int(WISH_TABS[k][2]) == int(it.kind):
-				w.tab = k
+				w.tab = k + 1
 		w.highlight = tr(it.display_name)
 	open_window(w)
+
+
+## D830: what the temples' donation boxes hold (coins by day, kokorozuke by night, now and then a material), each
+## temple's, and Collect.
+func _fill_donations(w: CatalogWindow) -> void:
+	var t: Dictionary = TempleRules.total(game)
+	w.note(tr("Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 18)
+	row.add_child(Icons.amount("coin", Money.t("%d銭") % int(t.coins), 30.0, Color("ffd27a")))
+	row.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % int(t.kokoro), 30.0, Color(0.7, 0.85, 1.0)))
+	for id: Variant in (t.items as Dictionary):
+		row.add_child(Icons.item_tile(String(id), "×%d" % int(t.items[id]), 44.0))
+	var b: Button = UiStyle.button(tr("Collect the donations"), 12)
+	UiStyle.kind(b, &"primary")
+	b.disabled = not TempleRules.has_any(game)
+	b.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"temple_collect", {"temple": ""})
+		if r.accepted:
+			_sound(&"coin")
+			hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 6)
+			hud.toast(Money.t(tr("Donations collected: +%d銭 +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
+			_temple_markers()
+		_refresh_window())
+	row.add_child(b)
+	w.row(row)
+	w.note(tr("Prayers so far: %d") % int(t.prayers))
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.visitors == null:
+		return
+	if market.visitors.temples().is_empty():
+		w.note(tr("No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."))
+		return
+	for tp: Array in market.visitors.temples():
+		var bx: Dictionary = TempleRules.box(game, String(tp[0]))
+		var d: BuildPieceData = (market.world.grid.pieces[tp[0]].data as BuildPieceData) if market.world.grid.pieces.has(tp[0]) else null
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override(&"separation", 12)
+		var art: String = MarketBuilder._art_id(d) if d != null else "shrine"  # (the market shop's own picture for it)
+		line.add_child(Icons.amount(art, tr(d.display_name) if d != null else "", 36.0))
+		var sp := Control.new()
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(sp)
+		line.add_child(_plain(Money.t("%d銭  ·  %d心付") % [int(bx.get("coins", 0)), int(bx.get("kokoro", 0))] + "  ·  " + tr("%d prayers") % int(bx.get("prayers", 0)), 10, Color(UiPanel.TEXT, 0.8)))
+		w.row(line)
+
+
+## D830: a coin over a temple whose donation box holds something (shown at the market), gone when it is empty.
+func _temple_markers() -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.visitors == null or market.world == null:
+		return
+	for tp: Array in market.visitors.temples():
+		var node := market.world.nodes.get(tp[0]) as Node3D
+		if node == null:
+			continue
+		var bx: Dictionary = TempleRules.box(game, String(tp[0]))
+		var has: bool = int(bx.get("coins", 0)) > 0 or int(bx.get("kokoro", 0)) > 0 or not (bx.get("items", {}) as Dictionary).is_empty()
+		_marker(node, "coin" if has else "", 3.2, ("%d" % int(bx.get("coins", 0))) if has else "")
 
 
 func _fill_wishes(w: CatalogWindow, kind: int) -> void:
@@ -11373,7 +11453,8 @@ const ACHIEVEMENT_PICTURES: Dictionary = {"first_harvest": "daikon", "harvest_25
 	"lost_found": "lost_kanzashi", "doctor_help": "yomogi", "first_chapter": "book", "storyteller": "book",
 	"all_stories": "furniture_kakejiku", "home_sweet": "furniture_chabudai", "home_all": "furniture_tansu",
 	"rare_seed": "ancient_tea", "rare_seeds": "ancient_tea", "recipes_20": "onigiri", "recipes_all": "kitsune_udon",
-	"decor_30": "catalog_stone_lantern_tall_a", "furniture_10": "furniture_andon",
+	"decor_30": "catalog_stone_lantern_tall_a", "furniture_10": "furniture_andon", "prayers_10": "catalog_shrine_mini_a",
+	"prayers_200": "catalog_inari_shrine",
 	# (D819: the milestones)
 	"all_market_land": "land_deed", "all_market_water": "white_koi", "all_farm_land": "fac_chicken_coop", "all_farm_water": "ayu",
 	"all_mountain": "mountain_permit", "all_shops": "town_vegetable_store", "all_pens": "fac_cow_barn", "all_factories": "fac_craft_table"}

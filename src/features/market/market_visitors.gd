@@ -341,6 +341,7 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 		var other: BuildingSlot = _choose_store()
 		if other != first:
 			plan.append_array(_visit_store(other, c))
+	plan.append_array(_pray_steps(c, profile))  # (D830: now and then to a temple: an offering bought near it, a prayer)
 	var carry: bool = own_umbrella or (not wet and rng.randf() < _carry_chance())  # (#39: they brought their own umbrella, fan or hat)
 	if own_umbrella:
 		var held: Node3D = _held_umbrella(profile.character.height_m)
@@ -1365,6 +1366,63 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.queue_free()
 
 
+## D830: the temples and shrines standing in the market: [[uid, where it stands, the spot before it]].
+func temples() -> Array:
+	var out: Array = []
+	if market.world == null or market.world.grid == null:
+		return out
+	for uid: Variant in market.world.grid.pieces:
+		var e: Dictionary = market.world.grid.pieces[uid]
+		var d: BuildPieceData = e.data
+		if d == null or bool(e.get("bp", false)) or not TempleRules.TEMPLES.has(String(d.id)):
+			continue
+		var node := market.world.nodes.get(uid) as Node3D
+		if node == null or not is_instance_valid(node):
+			continue
+		var reach: float = float(maxi(d.size.x, d.size.y)) * MarketGrid.CELL * 0.5 + 0.9
+		var front: Vector3 = node.global_position + node.global_transform.basis.z.normalized() * reach
+		front.y = 0.0
+		if not _dry(front):
+			front = node.global_position - node.global_transform.basis.z.normalized() * reach
+			front.y = 0.0
+		if _dry(front):
+			out.append([String(uid), node.global_position, front])
+	return out
+
+
+## D830: now and then a customer goes to pray: to the temple nearest where they are, an offering first from the shop
+## nearest it that has goods (their own bought good, put in the temple), a prayer before it, then their donation.
+func _pray_steps(c: MarketCharacter, profile: CustomerProfile) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var chance: float = TempleRules.PRAY_CHANCE_NIGHT if profile.night else TempleRules.PRAY_CHANCE_DAY
+	if market.game == null or rng.randf() >= chance:
+		return out
+	var list: Array = temples()
+	if list.is_empty():
+		return out
+	var best: Array = list[0]
+	for t: Array in list:
+		if (t[1] as Vector3).distance_to(_last) < (best[1] as Vector3).distance_to(_last):
+			best = t
+	var near_shop: BuildingSlot = null
+	if market.layout != null:
+		for slot: BuildingSlot in market.layout.buildings:
+			if not sellable(String(slot.id)):
+				continue
+			if near_shop == null or slot.position.distance_to(best[1]) < near_shop.position.distance_to(best[1]):
+				near_shop = slot
+	if near_shop != null and near_shop.position.distance_to(best[1]) < 30.0:
+		out.append_array(_visit_store(near_shop, c))  # (the offering)
+	var front: Vector3 = best[2]
+	if market.layout != null and not market.layout.walk_points.is_empty():
+		for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(front.x, front.z)):
+			out.append({"go": Vector3(p.x, 0, p.y)})
+	out.append({"go": front})
+	_last = front
+	out.append({"act": &"pray", "face": best[1], "seconds": rng.randf_range(3.0, 4.5), "offer": String(best[0])})
+	return out
+
+
 ## Dry ground (or a bridge or deck) at this spot.
 func _dry(at: Vector3) -> bool:
 	return market.walk_height(at.x, at.z) >= LookDev.WATER_LEVEL + 0.05
@@ -1411,6 +1469,8 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 			if market.game != null and market.play != null:
 				market.play.customer_bought(market, step.eat_store, v.profile, c)
 				celebrate(c)
+		if done and step.has("offer") and market.game != null and market.play != null:  # (D830: the prayer said)
+			market.play.customer_prayed(market, String(step.offer), v.profile, c)
 		if done and step.has("spot"):
 			_spots_taken.erase(step.spot)
 			if step.has("slot") and market.game != null and market.play != null:

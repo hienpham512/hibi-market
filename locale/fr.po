@@ -111,6 +111,9 @@ msgstr "%d pièces copiées : V pour coller"
 msgid "%d points in this branch"
 msgstr "%d points dans cette branche"
 
+msgid "%d prayers"
+msgstr "%d prières"
+
 msgid "%d rare seeds in hand."
 msgstr "%d graines rares en main."
 
@@ -1890,6 +1893,9 @@ msgstr "Récolter %d produits des ateliers et des animaux"
 msgid "Collect all"
 msgstr "Tout récolter"
 
+msgid "Collect the donations"
+msgstr "Récupérer les offrandes"
+
 msgid "Collect your land deed"
 msgstr "Récupérer votre titre"
 
@@ -2097,6 +2103,9 @@ msgstr "Attente des clients"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Les clients passent et achètent ce qu'ils aiment : les pièces arrivent toutes seules."
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "Les clients qui prient à vos temples et sanctuaires laissent une offrande : des pièces le jour, des kokorozuke la nuit, parfois un matériau."
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "Coupe herbes, graminées et roseaux."
 
@@ -2246,6 +2255,12 @@ msgstr "Fait tout tout seul"
 
 msgid "Don't buy"
 msgstr "Ne pas acheter"
+
+msgid "Donations"
+msgstr "Offrandes"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "Offrandes récupérées : +%d銭 +%d心付"
 
 msgid "Done"
 msgstr "Fait"
@@ -5013,6 +5028,9 @@ msgstr "Plus de points de compétence : un par niveau de ville."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "Pas encore de temple ni de sanctuaire au marché : construisez le sanctuaire Inari, un petit sanctuaire ou un jizō (Construire)."
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Plus d'outils et pas assez d'argent de poche pour en acheter."
 
@@ -5898,6 +5916,9 @@ msgstr "Portions"
 msgid "Pottery stall"
 msgstr "Étal de poterie"
 
+msgid "Prayers so far: %d"
+msgstr "Prières jusqu'ici : %d"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Appuyez sur M (ou le bouton Carte) et allez dans la forêt."
 
@@ -6732,6 +6753,9 @@ msgstr "Amulette du sanctuaire"
 msgid "Shrine decorations"
 msgstr "Les décorations de sanctuaire"
 
+msgid "Shrine keeper"
+msgstr "Gardien du sanctuaire"
+
 msgid "Shrines"
 msgstr "Sanctuaires"
 
@@ -7373,6 +7397,9 @@ msgstr "Dix maisons"
 
 msgid "Ten pieces of furniture"
 msgstr "Dix meubles"
+
+msgid "Ten prayers"
+msgstr "Dix prières"
 
 msgid "Ten remedies for the doctor"
 msgstr "Dix remèdes pour la docteure"
@@ -8171,6 +8198,9 @@ msgstr "Vingt-cinq récoltes"
 
 msgid "Two hundred orders"
 msgstr "Deux cents commandes"
+
+msgid "Two hundred prayers"
+msgstr "Deux cents prières"
 
 msgid "Two jobs each trip"
 msgstr "Deux tâches par tournée"

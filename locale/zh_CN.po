@@ -111,6 +111,9 @@ msgstr "已复制 %d 个：按 V 粘贴"
 msgid "%d points in this branch"
 msgstr "此分支投入%d点"
 
+msgid "%d prayers"
+msgstr "参拜%d次"
+
 msgid "%d rare seeds in hand."
 msgstr "手上有 %d 颗稀有种子。"
 
@@ -1890,6 +1893,9 @@ msgstr "从工坊和动物处收取 %d 件货物"
 msgid "Collect all"
 msgstr "全部收取"
 
+msgid "Collect the donations"
+msgstr "收取香火钱"
+
 msgid "Collect your land deed"
 msgstr "领取地契"
 
@@ -2097,6 +2103,9 @@ msgstr "顾客排队等待"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "客人路过，买喜欢的东西：钱会自己进来。"
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "在你的寺庙和神社参拜的顾客会留下香火钱：白天是钱，夜里是心付，偶尔还有材料。"
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "割草药、青草和芦苇。"
 
@@ -2246,6 +2255,12 @@ msgstr "全都自己来"
 
 msgid "Don't buy"
 msgstr "不买"
+
+msgid "Donations"
+msgstr "香火钱"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "收取了香火钱：+%d銭 +%d心付"
 
 msgid "Done"
 msgstr "已完成"
@@ -5013,6 +5028,9 @@ msgstr "没有技能点了：每升一级城镇等级得一点。"
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "你的市场里还没有寺庙或神社：建造稻荷神社、小神祠或地藏（建造）。"
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "没有工具了，零用钱也不够买。"
 
@@ -5898,6 +5916,9 @@ msgstr "份数"
 msgid "Pottery stall"
 msgstr "陶器摊"
 
+msgid "Prayers so far: %d"
+msgstr "至今参拜：%d次"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "按M（或地图按钮）前往森林。"
 
@@ -6732,6 +6753,9 @@ msgstr "护身符"
 msgid "Shrine decorations"
 msgstr "神社装饰"
 
+msgid "Shrine keeper"
+msgstr "神社守护人"
+
 msgid "Shrines"
 msgstr "神社"
 
@@ -7373,6 +7397,9 @@ msgstr "十座房屋"
 
 msgid "Ten pieces of furniture"
 msgstr "十件家具"
+
+msgid "Ten prayers"
+msgstr "参拜10次"
 
 msgid "Ten remedies for the doctor"
 msgstr "为医生送药十次"
@@ -8171,6 +8198,9 @@ msgstr "收获二十五次"
 
 msgid "Two hundred orders"
 msgstr "两百个订单"
+
+msgid "Two hundred prayers"
+msgstr "参拜200次"
 
 msgid "Two jobs each trip"
 msgstr "一次做两件活"

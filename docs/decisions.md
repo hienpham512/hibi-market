@@ -8845,3 +8845,19 @@ Following D824: tested on a copy of the save, a window whose make-up changes (a 
 the storehouse, often in a busy market) replaced every card, the one under the mouse too, before its tooltip's delay
 was over. CatalogWindow: while the mouse rests on something of the window with a tooltip, that swap waits (at most
 4 s); words that only changed are still updated in place.
+
+## D830 — Prayers at the temples, donation boxes (16 Dec 2026)
+The owner: "the NPCs go to the temples to pray: they buy goods from a store nearby and put them in the temple; the
+night customers go too and put night coins in the donation box, the same as the humans; the player can collect the
+donations; sometimes there are materials". TempleRules (src/features/temple): every temple or shrine standing in the
+market (the old temple, the Inari shrine, a small shrine, a jizō) has a donation box. After their shopping, a customer
+now and then (22% by day, 32% by night) buys an offering at the shop nearest a temple, walks to its front, prays (the
+pray action) and leaves: coins by day (more from rarer guests), kokorozuke by night (55%), a material now and then
+(8%). A coin over a temple whose box holds something; clicking a temple, or the old temple's window (its new first
+tab, Donations), shows every box and collects them all. Achievements: ten prayers; two hundred ("Shrine keeper").
+Checked on the owner's save: 11 prayers in a short run, coins and a nail in the boxes, collected. Test: test_temple_rules.
+
+## D831 — The town's own buildings have their own card pictures (16 Dec 2026)
+Following D794: the picture tool now renders the town's fixed pieces too; the old temple, its gate, the town gate, the
+guard post, the land office and the old bridge have their own pictures (the old temple and the gates showed the small
+shrine's and a small gate's before).

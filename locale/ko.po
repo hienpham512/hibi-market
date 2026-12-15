@@ -111,6 +111,9 @@ msgstr "%d개 복사: V로 붙여넣기"
 msgid "%d points in this branch"
 msgstr "이 계열에 %d포인트"
 
+msgid "%d prayers"
+msgstr "참배 %d회"
+
 msgid "%d rare seeds in hand."
 msgstr "희귀 씨앗 %d개를 손에 들었습니다."
 
@@ -1890,6 +1893,9 @@ msgstr "공방과 동물에게서 물건 %d개 모으기"
 msgid "Collect all"
 msgstr "모두 모으기"
 
+msgid "Collect the donations"
+msgstr "헌금 모으기"
+
 msgid "Collect your land deed"
 msgstr "토지 증서 받기"
 
@@ -2097,6 +2103,9 @@ msgstr "손님 대기 시간"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "손님이 지나가며 좋아하는 걸 사요: 돈은 저절로 들어와요."
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "사원과 신사에서 참배한 손님은 헌금을 남깁니다: 낮에는 돈, 밤에는 心付, 가끔 재료도."
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "약초, 풀, 갈대를 베어요."
 
@@ -2246,6 +2255,12 @@ msgstr "모두 혼자서 해냅니다"
 
 msgid "Don't buy"
 msgstr "사지 않기"
+
+msgid "Donations"
+msgstr "헌금"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "헌금을 모았습니다: +%d銭 +%d心付"
 
 msgid "Done"
 msgstr "완료"
@@ -5013,6 +5028,9 @@ msgstr "스킬 포인트가 없어요. 마을 레벨마다 하나씩 생겨요."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "시장에 아직 사원이나 신사가 없습니다: 이나리 신사, 작은 사당, 지장보살을 지으세요 (건축)."
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "도구가 없고 살 용돈도 부족합니다."
 
@@ -5898,6 +5916,9 @@ msgstr "인분"
 msgid "Pottery stall"
 msgstr "도자기 노점"
 
+msgid "Prayers so far: %d"
+msgstr "지금까지 참배: %d회"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "M(또는 지도 버튼)을 눌러 숲으로 가세요."
 
@@ -6732,6 +6753,9 @@ msgstr "부적"
 msgid "Shrine decorations"
 msgstr "신사 장식"
 
+msgid "Shrine keeper"
+msgstr "신사지기"
+
 msgid "Shrines"
 msgstr "신사"
 
@@ -7373,6 +7397,9 @@ msgstr "집 열 채"
 
 msgid "Ten pieces of furniture"
 msgstr "가구 열 점"
+
+msgid "Ten prayers"
+msgstr "참배 10회"
 
 msgid "Ten remedies for the doctor"
 msgstr "선생님께 약초 열 번"
@@ -8171,6 +8198,9 @@ msgstr "수확 스물다섯 번"
 
 msgid "Two hundred orders"
 msgstr "주문 이백 개"
+
+msgid "Two hundred prayers"
+msgstr "참배 200회"
 
 msgid "Two jobs each trip"
 msgstr "한 번에 두 가지 일"

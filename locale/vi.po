@@ -111,6 +111,9 @@ msgstr "Đã sao chép %d món: V để dán"
 msgid "%d points in this branch"
 msgstr "%d điểm ở nhánh này"
 
+msgid "%d prayers"
+msgstr "%d lần cầu nguyện"
+
 msgid "%d rare seeds in hand."
 msgstr "Đã cầm %d hạt giống hiếm."
 
@@ -1890,6 +1893,9 @@ msgstr "Thu %d món từ xưởng và vật nuôi"
 msgid "Collect all"
 msgstr "Thu tất cả"
 
+msgid "Collect the donations"
+msgstr "Thu tiền công đức"
+
 msgid "Collect your land deed"
 msgstr "Nhận giấy tờ đất"
 
@@ -2097,6 +2103,9 @@ msgstr "Khách chờ trong hàng"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Khách đi ngang và mua thứ họ thích: tiền tự vào."
 
+msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
+msgstr "Khách cầu nguyện ở chùa và miếu của bạn để lại tiền công đức: ban ngày là tiền, ban đêm là kokorozuke, thỉnh thoảng có vật liệu."
+
 msgid "Cuts herbs, grass and reeds."
 msgstr "Cắt thảo mộc, cỏ và lau sậy."
 
@@ -2246,6 +2255,12 @@ msgstr "Tự làm tất cả"
 
 msgid "Don't buy"
 msgstr "Không mua"
+
+msgid "Donations"
+msgstr "Tiền công đức"
+
+msgid "Donations collected: +%d銭 +%d心付"
+msgstr "Đã thu tiền công đức: +%d銭 +%d心付"
 
 msgid "Done"
 msgstr "Xong"
@@ -5013,6 +5028,9 @@ msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điể
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
+msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
+msgstr "Chợ của bạn chưa có chùa hay miếu: hãy xây đền Inari, một miếu nhỏ hoặc tượng Jizō (Xây dựng)."
+
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Hết dụng cụ và không đủ tiền để mua."
 
@@ -5898,6 +5916,9 @@ msgstr "Phần"
 msgid "Pottery stall"
 msgstr "Sạp gốm"
 
+msgid "Prayers so far: %d"
+msgstr "Số lần cầu nguyện: %d"
+
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Nhấn M (hoặc nút Bản đồ) và đi đến rừng."
 
@@ -6732,6 +6753,9 @@ msgstr "Bùa hộ mệnh"
 msgid "Shrine decorations"
 msgstr "Đồ trang trí đền"
 
+msgid "Shrine keeper"
+msgstr "Người giữ miếu"
+
 msgid "Shrines"
 msgstr "Đền"
 
@@ -7373,6 +7397,9 @@ msgstr "Mười ngôi nhà"
 
 msgid "Ten pieces of furniture"
 msgstr "Mười món nội thất"
+
+msgid "Ten prayers"
+msgstr "Mười lần cầu nguyện"
 
 msgid "Ten remedies for the doctor"
 msgstr "Mười phương thuốc cho bác sĩ"
@@ -8171,6 +8198,9 @@ msgstr "Hai mươi lăm lần thu hoạch"
 
 msgid "Two hundred orders"
 msgstr "Hai trăm đơn hàng"
+
+msgid "Two hundred prayers"
+msgstr "Hai trăm lần cầu nguyện"
 
 msgid "Two jobs each trip"
 msgstr "Hai việc mỗi chuyến"
