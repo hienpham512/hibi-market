@@ -2475,6 +2475,9 @@ msgstr "Ogni merce venduta conta, di giorno e di notte."
 msgid "Every good sold there counts."
 msgstr "Ogni merce venduta lì conta."
 
+msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
+msgstr "Ogni ordine conta: la bacheca, gli ordini dei clienti, i desideri dei vicini e le casse delle navi."
+
 msgid "Every order done: open your reward pack!"
 msgstr "Tutto fatto: apri il tuo pacco premio!"
 
@@ -2697,17 +2700,17 @@ msgstr "Cinquanta vendite agli spiriti"
 msgid "Fill %d neighbours' requests"
 msgstr "Soddisfa %d richieste dei vicini"
 
-msgid "Fill 10 merchant boat orders"
-msgstr "Completa 10 ordini della nave mercantile"
+msgid "Fill 2 orders"
+msgstr "Completa 2 ordini"
 
-msgid "Fill 2 merchant boat orders"
-msgstr "Completa 2 ordini della barca mercantile"
+msgid "Fill 3 orders"
+msgstr "Completa 3 ordini"
 
-msgid "Fill 3 merchant boat orders"
-msgstr "Completa 3 ordini della nave mercantile"
+msgid "Fill 5 orders"
+msgstr "Completa 5 ordini"
 
-msgid "Fill 8 merchant boat orders"
-msgstr "Completa 8 ordini della nave mercantile"
+msgid "Fill 6 orders"
+msgstr "Completa 6 ordini"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Riempie ogni posto dello scaffale con ciò che c'è nel magazzino."

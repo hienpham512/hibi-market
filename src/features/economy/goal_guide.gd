@@ -165,7 +165,8 @@ static func steps(g: GoalData) -> Array:
 				["build", GoalGuide._t("Tap Build (G): lanterns, gardens, shrines, sets.")],
 				["star", GoalGuide._t("Sets of matching decorations give a bonus.")]]
 		"order":
-			return [["orders", GoalGuide._t("Tap Orders in the Toolkit and open the Order board: the merchant boat's orders.")],
+			return [["orders", GoalGuide._t("Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates.")],
+				["orders", GoalGuide._t("Tap Orders in the Toolkit and open the Order board: the merchant boat's orders.")],
 				["storehouse", GoalGuide._t("Have the goods it asks for in your storehouse.")],
 				["coin", GoalGuide._t("Tap Fill: you get coins and experience. Customers' orders you deliver count too.")]]
 		"meet":

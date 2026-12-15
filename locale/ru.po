@@ -2475,6 +2475,9 @@ msgstr "Считается каждый проданный товар, днём 
 msgid "Every good sold there counts."
 msgstr "Считается каждый товар, проданный там."
 
+msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
+msgstr "Считается любой заказ: доска заказов, заказы покупателей, просьбы соседей и ящики для кораблей."
+
 msgid "Every order done: open your reward pack!"
 msgstr "Всё выполнено: откройте набор наград!"
 
@@ -2697,17 +2700,17 @@ msgstr "Пятьдесят продаж духам"
 msgid "Fill %d neighbours' requests"
 msgstr "Выполните %d просьб соседей"
 
-msgid "Fill 10 merchant boat orders"
-msgstr "Выполнить 10 заказов торгового судна"
+msgid "Fill 2 orders"
+msgstr "Выполнить 2 заказа"
 
-msgid "Fill 2 merchant boat orders"
-msgstr "Выполните 2 заказа торговой лодки"
+msgid "Fill 3 orders"
+msgstr "Выполнить 3 заказа"
 
-msgid "Fill 3 merchant boat orders"
-msgstr "Выполнить 3 заказа торгового судна"
+msgid "Fill 5 orders"
+msgstr "Выполнить 5 заказов"
 
-msgid "Fill 8 merchant boat orders"
-msgstr "Выполнить 8 заказов торгового судна"
+msgid "Fill 6 orders"
+msgstr "Выполнить 6 заказов"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Заполнить каждое место на полке тем, что есть на складе."

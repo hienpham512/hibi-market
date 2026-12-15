@@ -2475,6 +2475,9 @@ msgstr "낮이든 밤이든 판 물건은 다 세요."
 msgid "Every good sold there counts."
 msgstr "거기서 판 물건은 다 세요."
 
+msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
+msgstr "모든 주문이 셉니다: 주문 게시판, 손님 주문, 이웃의 부탁, 배의 화물."
+
 msgid "Every order done: open your reward pack!"
 msgstr "모두 완료: 보상 꾸러미를 열어 보세요!"
 
@@ -2697,17 +2700,17 @@ msgstr "요괴에게 오십 개 판매"
 msgid "Fill %d neighbours' requests"
 msgstr "이웃의 부탁 %d건 들어주기"
 
-msgid "Fill 10 merchant boat orders"
-msgstr "상선 주문 10건 채우기"
+msgid "Fill 2 orders"
+msgstr "주문 2건 채우기"
 
-msgid "Fill 2 merchant boat orders"
-msgstr "상선 주문 2번 처리하기"
+msgid "Fill 3 orders"
+msgstr "주문 3건 채우기"
 
-msgid "Fill 3 merchant boat orders"
-msgstr "상선 주문 3건 채우기"
+msgid "Fill 5 orders"
+msgstr "주문 5건 채우기"
 
-msgid "Fill 8 merchant boat orders"
-msgstr "상선 주문 8건 채우기"
+msgid "Fill 6 orders"
+msgstr "주문 6건 채우기"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "창고에 있는 물건으로 선반을 가득 채워요."

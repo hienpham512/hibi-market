@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch11_orders"
 order = 71
-text = "Fill 8 merchant boat orders"
+text = "Fill 5 orders"
 kind = &"order"
-target = 8
+target = 5
 coins = 350
 fox = 10
 xp = 45

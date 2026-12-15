@@ -2475,6 +2475,9 @@ msgstr "Mỗi món bán ra đều tính, cả ngày lẫn đêm."
 msgid "Every good sold there counts."
 msgstr "Mỗi món bán ở đó đều tính."
 
+msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
+msgstr "Mọi loại đơn đều tính: bảng đơn, đơn của khách, mong muốn của hàng xóm và thùng hàng của tàu."
+
 msgid "Every order done: open your reward pack!"
 msgstr "Hoàn thành hết: mở gói phần thưởng!"
 
@@ -2697,17 +2700,17 @@ msgstr "Bán cho yêu quái năm mươi món"
 msgid "Fill %d neighbours' requests"
 msgstr "Đáp ứng %d yêu cầu của hàng xóm"
 
-msgid "Fill 10 merchant boat orders"
-msgstr "Hoàn thành 10 đơn của thuyền buôn"
+msgid "Fill 2 orders"
+msgstr "Hoàn thành 2 đơn"
 
-msgid "Fill 2 merchant boat orders"
-msgstr "Hoàn thành 2 đơn của thuyền buôn"
+msgid "Fill 3 orders"
+msgstr "Hoàn thành 3 đơn"
 
-msgid "Fill 3 merchant boat orders"
-msgstr "Hoàn thành 3 đơn của thuyền buôn"
+msgid "Fill 5 orders"
+msgstr "Hoàn thành 5 đơn"
 
-msgid "Fill 8 merchant boat orders"
-msgstr "Hoàn thành 8 đơn của thuyền buôn"
+msgid "Fill 6 orders"
+msgstr "Hoàn thành 6 đơn"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Lấp đầy mọi chỗ trên kệ bằng hàng trong kho."

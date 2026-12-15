@@ -2475,6 +2475,9 @@ msgstr "日夜卖出的每件都算。"
 msgid "Every good sold there counts."
 msgstr "在那里卖出的每件都算。"
 
+msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
+msgstr "任何订单都算：订单板、顾客订单、邻居的心愿和船的货箱。"
+
 msgid "Every order done: open your reward pack!"
 msgstr "全部完成：打开你的奖励包！"
 
@@ -2697,17 +2700,17 @@ msgstr "卖给妖怪五十件"
 msgid "Fill %d neighbours' requests"
 msgstr "完成%d个邻居的请求"
 
-msgid "Fill 10 merchant boat orders"
-msgstr "完成10个商船订单"
+msgid "Fill 2 orders"
+msgstr "完成2个订单"
 
-msgid "Fill 2 merchant boat orders"
-msgstr "完成 2 个商船订单"
+msgid "Fill 3 orders"
+msgstr "完成3个订单"
 
-msgid "Fill 3 merchant boat orders"
-msgstr "完成3个商船订单"
+msgid "Fill 5 orders"
+msgstr "完成5个订单"
 
-msgid "Fill 8 merchant boat orders"
-msgstr "完成8个商船订单"
+msgid "Fill 6 orders"
+msgstr "完成6个订单"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "用仓库里的东西把货架摆满。"

@@ -2475,6 +2475,9 @@ msgstr "昼も夜も、売れた品はすべて数えます。"
 msgid "Every good sold there counts."
 msgstr "そこで売れた品はすべて数えます。"
 
+msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
+msgstr "どんな注文も数えます：注文板、お客の注文、ご近所の願い、船の荷。"
+
 msgid "Every order done: open your reward pack!"
 msgstr "すべて達成：ご褒美の包みを開けよう！"
 
@@ -2697,17 +2700,17 @@ msgstr "妖怪に五十個売った"
 msgid "Fill %d neighbours' requests"
 msgstr "ご近所の頼みを%d件かなえる"
 
-msgid "Fill 10 merchant boat orders"
-msgstr "商船の注文を10件こなす"
+msgid "Fill 2 orders"
+msgstr "注文を2件こなす"
 
-msgid "Fill 2 merchant boat orders"
-msgstr "商い船の注文を2回こなす"
+msgid "Fill 3 orders"
+msgstr "注文を3件こなす"
 
-msgid "Fill 3 merchant boat orders"
-msgstr "商船の注文を3件こなす"
+msgid "Fill 5 orders"
+msgstr "注文を5件こなす"
 
-msgid "Fill 8 merchant boat orders"
-msgstr "商船の注文を8件こなす"
+msgid "Fill 6 orders"
+msgstr "注文を6件こなす"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "倉庫にある品で棚をいっぱいにします。"

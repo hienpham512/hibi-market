@@ -182,6 +182,8 @@ func _sound(id: StringName) -> void:
 # --- goals ------------------------------------------------------------------------------------------------------------
 
 func _on_happened(kind: StringName, amount: int) -> void:
+	if kind in [&"request", &"crate"]:  # (D814, the owner: "this should count every kind of order")
+		kind = &"order"
 	for g: GoalData in goals:  # (only the current chapter's goals count)
 		if g.state or g.chapter != game.chapter or g.kind != kind or game.goals_done.has(String(g.id)):
 			continue

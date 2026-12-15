@@ -8727,3 +8727,8 @@ farmhouse_buttons.gd) enters the farmhouse and presses every button shown (the v
 rooms panel, the shop's tabs and cards, Save, Done), about 870 presses: the one error was BuildShop._shop_card typing a
 farmhouse card's "piece" (its furniture id, a String) as a BuildPieceData, on every card each time the shop opened
 (Place…, Shop): now typed only when it is one.
+
+## D814 — "Fill N orders" counts every kind of order, fewer of them (15 Dec 2026)
+The owner (on "Fill 10 merchant boat orders"): "this should count every kind of order; 10 is too much". Chapter goals
+of kind order count the order board, customers' orders delivered, neighbours' wishes, the Import shop's asks and ship
+crates. Targets: 2, 3, 5 (was 8), 6 (was 10); their names "Fill N orders"; the guide says what counts.
