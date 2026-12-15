@@ -5481,6 +5481,9 @@ msgstr "Đặt ruộng lúa"
 msgid "Place the one you have first"
 msgstr "Đặt cái đang có trước"
 
+msgid "Place the one you have in storage first."
+msgstr "Hãy đặt cái đang cất trong kho trước."
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Đặt sạp rau của bạn ở chợ (Xây dựng)"
 
@@ -7805,6 +7808,9 @@ msgstr "Nâng cấp 5 lần"
 
 msgid "Upgrade it fully first"
 msgstr "Nâng cấp tối đa trước"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "Hãy nâng cái bạn có lên cấp cao nhất trước: rồi mới xây được cái thứ hai."
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Nâng sạp rau lên cấp 2"

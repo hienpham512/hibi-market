@@ -5481,6 +5481,9 @@ msgstr "논 놓기"
 msgid "Place the one you have first"
 msgstr "먼저 가진 것을 놓아요"
 
+msgid "Place the one you have in storage first."
+msgstr "먼저 보관 중인 것을 놓으세요."
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "시장에 채소 노점 놓기 (건설)"
 
@@ -7805,6 +7808,9 @@ msgstr "5번 업그레이드하기"
 
 msgid "Upgrade it fully first"
 msgstr "먼저 끝까지 업그레이드해요"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "먼저 지금 가게를 최고 레벨까지 올리세요: 그러면 두 번째를 지을 수 있습니다."
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "채소 가판대를 레벨 2로 올리기"

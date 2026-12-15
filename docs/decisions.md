@@ -8442,3 +8442,9 @@ indices); kept: the farmhouse, the storehouse, the well, the order board, the wa
 pier; the player's own placed things stay. Market: the town seeds no decorations in a new game, and every save loses
 the ones it seeded (uid "s…", id "decor_…") once (TOWN_EXTRAS 8); the player's own ("p…") stay. The owner's save: 44
 default market decorations go, their 44 own stay.
+
+## D778 — A second shop of a kind only once the first is fully upgraded (15 Dec 2026)
+The owner: "as on the farm, the player can't open a 2nd same shop if the first isn't fully upgraded". A market shop piece
+(a stall, store or restaurant) can't be bought again while one waits in storage or one standing is below its top
+level, nor two at once (`pay_build_cart` refuses: shop_waiting, shop_upgrade); its card in the market shop says why
+("Place the one you have first" / "Upgrade it fully first"), as Tama's farm store does. Shops already built stay.

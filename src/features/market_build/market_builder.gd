@@ -374,7 +374,18 @@ func _entry(d: BuildPieceData) -> Dictionary:
 			built += 1
 	return {"key": "piece:" + String(d.id), "name": tr(d.display_name), "icon": _art_id(d), "price": d.cost, "built": built,
 		"unlock": d.unlock_level if not water_closed else 999, "owned": int(game.build_inventory.get(String(d.id), 0)),
-		"piece": d, "note": tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water))) if water_closed else ""}
+		"piece": d, "note": tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water))) if water_closed else "",
+		"blocked": _shop_block_words(String(d.id))}
+
+
+## D778: why another of this shop can't be bought yet, in words ("" when it can).
+func _shop_block_words(piece_id: String) -> String:
+	match MarketRules.shop_copy_block(game, piece_id):
+		&"waiting":
+			return tr("Place the one you have first")
+		&"upgrade":
+			return tr("Upgrade it fully first")
+	return ""
 
 
 ## The shop's sections: the market's categories (paths, water edge, bridges, stalls…).

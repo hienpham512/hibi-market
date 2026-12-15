@@ -2015,6 +2015,10 @@ func _reason(error: StringName) -> String:
 			return tr("Nothing of it is growing now: plant, or feed the animals, first.")
 		&"priority_busy":  # (D757)
 			return tr("This workshop is making a priority order already: wait for it, or make it Instant.")
+		&"shop_upgrade":  # (D778)
+			return tr("Upgrade the one you have to its top level first: then a second one can be built.")
+		&"shop_waiting":
+			return tr("Place the one you have in storage first.")
 		&"sale_full":  # (D757)
 			return tr("That kind of shop has 3 goods on sale already: take one off sale first.")
 		&"not_growing":

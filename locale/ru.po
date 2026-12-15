@@ -5481,6 +5481,9 @@ msgstr "Поставить рисовые поля"
 msgid "Place the one you have first"
 msgstr "Сначала поставьте имеющийся"
 
+msgid "Place the one you have in storage first."
+msgstr "Сначала поставьте ту, что лежит на складе."
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Поставить овощную лавку на рынке («Строить»)"
 
@@ -7805,6 +7808,9 @@ msgstr "Улучшить 5 раз"
 
 msgid "Upgrade it fully first"
 msgstr "Сначала улучшите до конца"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "Сначала улучшите имеющуюся лавку до высшего уровня: тогда можно будет построить вторую."
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Улучшить овощной прилавок до 2-го уровня"

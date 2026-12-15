@@ -5481,6 +5481,9 @@ msgstr "Posiziona risaie"
 msgid "Place the one you have first"
 msgstr "Piazza prima quello che hai"
 
+msgid "Place the one you have in storage first."
+msgstr "Prima posa quello che hai in magazzino."
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Posiziona il tuo banco di verdure al mercato (Costruisci)"
 
@@ -7805,6 +7808,9 @@ msgstr "Migliorare 5 volte"
 
 msgid "Upgrade it fully first"
 msgstr "Prima miglioralo al massimo"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "Prima porta quello che hai al livello massimo: poi potrai costruirne un secondo."
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Porta la bancarella di verdure al livello 2"

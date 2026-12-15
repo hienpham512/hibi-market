@@ -5481,6 +5481,9 @@ msgstr "田んぼを置く"
 msgid "Place the one you have first"
 msgstr "まず持っている分を置いて"
 
+msgid "Place the one you have in storage first."
+msgstr "まず保管中のものを置きましょう。"
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "市場に八百屋の屋台を置く（建築）"
 
@@ -7805,6 +7808,9 @@ msgstr "5回改築する"
 
 msgid "Upgrade it fully first"
 msgstr "先に最大まで強化して"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "まず今あるお店を最高レベルまで上げましょう。そうすれば2軒目を建てられます。"
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "八百屋をレベル2に上げる"

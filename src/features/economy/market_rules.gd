@@ -132,6 +132,26 @@ static func copy_block(state: GameState, base: String) -> StringName:
 	return &""
 
 
+## D778 (the owner: "as on the farm, the player can't open a 2nd same shop until the first is fully upgraded"): why
+## another of a market shop piece can't be bought now: &"" (it can, or it is no shop), &"waiting" (one is in storage to
+## be placed), &"upgrade" (one standing is below its top level).
+static func shop_copy_block(state: GameState, piece_id: String) -> StringName:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(piece_id))
+	if d == null or d.town == &"":
+		return &""
+	var t: TownBuildingData = state.town_types.get(d.town) as TownBuildingData
+	if t == null or t.kind != TownBuildingData.Kind.SHOP:
+		return &""
+	if int(state.build_inventory.get(piece_id, 0)) > 0:
+		return &"waiting"
+	var top: int = maxi(1, t.levels.size())
+	for slot: Variant in state.lots:
+		var lt: TownBuildingData = state.lot_type(StringName(String(slot)))
+		if lt != null and lt.id == t.id and state.building_level(&"market", StringName(String(slot)), 1) < top:
+			return &"upgrade"
+	return &""
+
+
 ## A copy's entries in the tables under its own id (on load and when it is placed).
 static func register_copy(id: String) -> void:
 	var base: String = base_of(id)

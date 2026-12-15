@@ -5481,6 +5481,9 @@ msgstr "Colocar arrozales"
 msgid "Place the one you have first"
 msgstr "Coloca primero el que tienes"
 
+msgid "Place the one you have in storage first."
+msgstr "Coloca primero la que tienes guardada."
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Coloca tu puesto de verduras en el mercado (Construir)"
 
@@ -7805,6 +7808,9 @@ msgstr "Mejorar 5 veces"
 
 msgid "Upgrade it fully first"
 msgstr "Mejóralo al máximo primero"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "Mejora primero la que tienes al nivel máximo: luego podrás construir una segunda."
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Mejora el puesto de verduras al nivel 2"

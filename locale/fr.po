@@ -5481,6 +5481,9 @@ msgstr "Placer des rizières"
 msgid "Place the one you have first"
 msgstr "Placez d'abord celui que vous avez"
 
+msgid "Place the one you have in storage first."
+msgstr "Placez d'abord celle que vous avez en stock."
+
 msgid "Place your vegetable stall at the market (Build)"
 msgstr "Placer votre étal de légumes au marché (Construire)"
 
@@ -7805,6 +7808,9 @@ msgstr "Améliorer 5 fois"
 
 msgid "Upgrade it fully first"
 msgstr "Améliorez-le d'abord à fond"
+
+msgid "Upgrade the one you have to its top level first: then a second one can be built."
+msgstr "Améliorez d'abord celle que vous avez au niveau maximum : une deuxième pourra alors être construite."
 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Améliorer l'étal de légumes au niveau 2"
