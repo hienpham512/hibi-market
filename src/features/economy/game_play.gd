@@ -4646,7 +4646,11 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 						hud.toast(tr("%d %s made: in the storehouse.") % [int(r.data.count), nm2] if bool(r.data.get("instant", false))
 							else tr("Priority order: %d %s, ready in %s.") % [int(r.data.count), nm2, MakePicker._time(int(r.data.seconds))])
 					_refresh_window()))
-			_priority_row(w, String(item.id), tr(item.display_name), tr("stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.7), b)
+			var both2 := HBoxContainer.new()
+			both2.add_theme_constant_override(&"separation", 8)
+			both2.add_child(_first_toggle(String(item.id)))  # (D817)
+			both2.add_child(b)
+			_priority_row(w, String(item.id), tr(item.display_name), tr("stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.7), both2)
 
 
 ## D762: the crops, fruit or animal goods under way on the farm (`what`: "crop", "fruit", "animal"): each with how
@@ -4656,14 +4660,17 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 	w.note(tr("Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."))
 	var any: bool = false
 	var under: String = tr("plots") if what == "crop" else (tr("trees") if what == "fruit" else tr("animals"))
+	w.note(tr("Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."))
 	for item: ItemData in _sorted_items(-1):
-		if PriorityRules.grow_kind(game, String(item.id)) != what:
+		if PriorityRules.grow_kind(game, String(item.id)) != what or item.unlock_level > game.level:
 			continue
 		var keys: Array = PriorityRules.grow_keys(game, String(item.id))
-		if keys.is_empty():
-			continue
 		any = true
 		var id: String = String(item.id)
+		if keys.is_empty():  # (D817: not under way: only the mark for the helpers)
+			_priority_row(w, id, tr(item.display_name), tr("Not growing now  ·  stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.55),
+				_first_toggle(id))
+			continue
 		var b: Button = UiStyle.button(tr("Priority…"), 11)
 		b.pressed.connect(func() -> void:
 			GrowPicker.open(_picker_host(), game, id, func(n: int, s: int) -> void:
@@ -4672,8 +4679,12 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 					_sound(&"coin")
 					hud.toast(tr("Sped up: %d of %s.") % [int(r.data.count), tr(item.display_name)])
 				_refresh_window()))
+		var both := HBoxContainer.new()
+		both.add_theme_constant_override(&"separation", 8)
+		both.add_child(_first_toggle(id))
+		both.add_child(b)
 		_priority_row(w, id, tr(item.display_name), tr("%d %s under way  ·  next ready in %s  ·  stored %d") % [keys.size(), under,
-			MakePicker._time(int(keys[0][2])), game.count(item.id)], Color(UiPanel.TEXT, 0.7), b)
+			MakePicker._time(int(keys[0][2])), game.count(item.id)], Color(UiPanel.TEXT, 0.7), both)
 	if not any:
 		w.note(tr("Nothing growing now: plant crops, tend the trees or feed the animals first.") if what != "fruit"
 			else tr("No fruit on its way: plant trees in the orchard first."))
@@ -8995,7 +9006,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			# (D407: the factories' ingredients and the orders' crops, shared 70 / 30 by the weighted scheduler when a
 			# plot is sown; ripe plots are harvested first whatever they grow)
 			var want_orders: Dictionary = {}  # (D419: the orders are the order keeper's)
-			var want_factory: Dictionary = _factory_crop_needs(farm)
+			var want_factory: Dictionary = _first_wants().merged(_factory_crop_needs(farm))  # (D817: the marked goods first)
 			var want: Dictionary = want_factory.merged(want_orders)
 			var plots: Array[int] = []
 			for i: int in farm.layout.pieces.size():
@@ -9080,7 +9091,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						_staff_float(farm, care_at + Vector3(0, 2, 0), tr(String(MarketRules.CARE_WORDS.get(String(rc.data.care), ""))))
 						_show_orchard(farm)
 						return
-			var wanted_fruit: Dictionary = {}  # (D419: the orders are the order keeper's)
+			var wanted_fruit: Dictionary = _first_wants()  # (D419: the orders are the order keeper's; D817: the marked goods first)
 			var trees: Array = game.orchard.keys()
 			trees.sort_custom(func(a: String, b: String) -> bool:  # (the fruit the orders need first)
 				var ta: TreeData = game.tree_types.get(StringName(String(game.orchard[a].tree))) as TreeData
@@ -9142,7 +9153,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
 			await _gatherer_turn(who)  # (D808: clearing the forest, at his pace, with the storehouse's tools, then his allowance)
 		"animals":  # (collect what is ready, feed who is hungry: D97)
-			var wanted_goods: Dictionary = {}  # (D419: the orders are the order keeper's)
+			var wanted_goods: Dictionary = _first_wants()  # (D419: the orders are the order keeper's; D817: the marked goods first)
 			var pens: Array = MarketRules.ANIMALS.keys()
 			pens.sort_custom(func(a: String, b: String) -> bool:  # (polish-03 #22: the pens whose goods the orders need first)
 				return wanted_goods.has(String(MarketRules.ANIMALS[a].product)) and not wanted_goods.has(String(MarketRules.ANIMALS[b].product)))
@@ -9205,6 +9216,10 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			var shops: Array[String] = _farm_factories(farm)
 			if shops.is_empty():
 				return
+			for ws0: String in shops.duplicate():  # (D817: a workshop making a marked good first)
+				if _recipes_for(ws0).any(func(rc: RecipeData) -> bool: return game.helpers_first.has(String(rc.output))):
+					shops.erase(ws0)
+					shops.push_front(ws0)
 			var start: int = int(_factory_turn.get(who, 0))
 			for k: int in shops.size():
 				var ws: String = shops[(start + k) % shops.size()]
@@ -9405,6 +9420,22 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 ## ingredients made or grown in turn), an animal's good collected (the pen fed), a crop or fruit grown.
 func _order_work(who: String, farm: FarmBase) -> void:
 	# (D431: every kind of order, the order takers' first: MarketRules.keeper_queue)
+	# D818 (the owner: "with Fill in the orders, the order keeper fills a good as soon as it is in stock, goes to
+	# prepare the others, fills again until it is done, then delivers it"): a good an order still needs that the
+	# storehouse has goes in first (then nobody else uses it), one a turn
+	for e: Variant in MarketRules.keeper_queue(game):
+		var entry: Dictionary = e
+		if String(entry.kind) == "request":
+			continue
+		for id: Variant in (entry.items as Dictionary):
+			if game.count(StringName(String(id))) > 0:
+				var rf: BackendResult = await _staff_ask(&"fill_order_item", {"list": "taken" if String(entry.kind) == "taken" else "orders",
+					"id": String(entry.id), "item": String(id)}, who)
+				if rf.accepted:
+					var farm_n: Node3D = farm.building_nodes.get(&"farm_store") as Node3D if farm != null else null
+					if farm_n != null and places.current == &"farm":
+						_staff_float(farm, farm_n.position + Vector3(0, 2.0, 0), "%s ×%d" % [Icons.name_of(String(id)), int(rf.data.count)])
+					return
 	var ready: Dictionary = MarketRules.keeper_ready(game)
 	if not ready.is_empty():
 		await _keeper_hand_over(who, ready)
@@ -9412,7 +9443,7 @@ func _order_work(who: String, farm: FarmBase) -> void:
 	var need: Dictionary = MarketRules.keeper_needs(game)
 	if need.is_empty():
 		return
-	if bool((game.staff.get(who, {}) as Dictionary).get("rush", false)) and await _keeper_rush(who, need):
+	if bool((game.staff.get(who, {}) as Dictionary).get("rush", true)) and await _keeper_rush(who, need):
 		return  # (D499: one rush a turn, for what an order waits on)
 	var grow: Dictionary = {}
 	for depth: int in 3:  # (a good's ingredients, and theirs: three steps down at most)
@@ -9604,7 +9635,11 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 	var market_want: Dictionary = _market_goods()
 	var pick: RecipeData = null
 	var kind: String = ""
-	for k: Variant in _weighted_order(who, FACTORY_WEIGHTS):
+	for recipe0: RecipeData in makeable:  # (D817: a good marked for the helpers comes first)
+		if game.helpers_first.has(String(recipe0.output)):
+			pick = recipe0
+			break
+	for k: Variant in (_weighted_order(who, FACTORY_WEIGHTS) if pick == null else []):
 		for recipe: RecipeData in makeable:
 			if (orders_want if String(k) == "orders" else market_want).has(String(recipe.output)):
 				pick = recipe
@@ -9620,6 +9655,29 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 	var r2: BackendResult = await _staff_ask(&"craft", {"workshop": ws, "recipe": String(pick.id), "level": slot.level}, who)
 	_weighted_done(who, FACTORY_WEIGHTS, kind if r2.accepted else "")
 	return r2.accepted
+
+
+## D817: "Helpers first" on a good: lit while marked; a click marks or unmarks it.
+func _first_toggle(id: String) -> Button:
+	var on: bool = game.helpers_first.has(id)
+	var b: Button = UiStyle.button(("★ " if on else "") + tr("Helpers first"), 10)
+	if on:
+		UiStyle.kind(b, &"primary")
+	b.tooltip_text = tr("The farm helpers sow, feed, make or pick this before anything else")
+	b.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"set_helpers_first", {"item": id, "on": not game.helpers_first.has(id)})
+		if r.accepted:
+			_sound(&"pop")
+		_refresh_window())
+	return b
+
+
+## D817: the goods marked for the helpers to do first, as a want list (item -> 1), in the order they were marked.
+func _first_wants() -> Dictionary:
+	var out: Dictionary = {}
+	for id: Variant in game.helpers_first:
+		out[String(id)] = 1
+	return out
 
 
 func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
@@ -10062,7 +10120,7 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	if String(s.get("job", "")) == "orders":  # (D499: may the order keeper rush, and up to how much a day)
 		var rush_row := HBoxContainer.new()
 		rush_row.add_theme_constant_override(&"separation", 10)
-		var on: bool = bool(s.get("rush", false))
+		var on: bool = bool(s.get("rush", true))  # (D817, the owner: "this should be on by default")
 		var cap: int = int(s.get("rush_cap", MarketRules.KEEPER_RUSH_CAP))
 		var allow := CheckButton.new()
 		allow.text = tr("Allow rushing with coins")

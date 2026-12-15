@@ -3516,6 +3516,12 @@ msgstr "Heita"
 msgid "Helper"
 msgstr "Người giúp"
 
+msgid "Helpers first"
+msgstr "Ưu tiên người giúp"
+
+msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
+msgstr "Ưu tiên người giúp: bất kỳ món nào, đang lớn hay chưa; người giúp làm món được đánh dấu trước."
+
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Gà đẻ trứng sau bữa cơm."
 
@@ -5054,6 +5060,9 @@ msgstr "Không đủ tiền"
 
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
+
+msgid "Not growing now  ·  stored %d"
+msgstr "Hiện không trồng  ·  trong kho %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "Trái mùa: chỉ trồng được vào mùa của nó."
@@ -7397,6 +7406,9 @@ msgstr "Trang trại lớn dần"
 
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "Trang trại lớn hơn: %s giờ là của bạn. Hãy đặt luống và ao ở đó."
+
+msgid "The farm helpers sow, feed, make or pick this before anything else"
+msgstr "Người giúp gieo, cho ăn, làm hoặc hái món này trước tiên"
 
 msgid "The first stall"
 msgstr "Quầy hàng đầu tiên"

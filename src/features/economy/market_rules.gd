@@ -2575,7 +2575,7 @@ func _rush(r: BackendRequest) -> BackendResult:
 	var price: Vector2i = rush_price(game, kind, key)
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (D499: the order keeper, allowed to, with coins, up to his day's limit)
-		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", false)) or pay != "coins":
+		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)) or pay != "coins":
 			return _no(&"not_allowed")
 		var s: Dictionary = game.staff[by]
 		var day: int = int(game.today.get("day", 0))
@@ -2837,6 +2837,16 @@ static func order_needs(state: GameState) -> Dictionary:
 ## order: neighbours, the order board"): every order the order keeper works for, first to last: the taken orders an
 ## order taker took, the other taken orders (ending soonest first), the neighbours' requests, the order board's (ship
 ## crates too). Each: {kind: "taken" | "request" | "board", id, items}.
+## D818: an order's goods still needed (those already filled in left out).
+static func _still(o: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for id: Variant in (o.get("items", {}) as Dictionary):
+		var n: int = OrderRules.still_needed(o, String(id))
+		if n > 0:
+			out[String(id)] = n
+	return out
+
+
 static func keeper_queue(state: GameState) -> Array:
 	var taken: Array = state.taken.duplicate()
 	taken.sort_custom(func(a: Variant, b: Variant) -> bool:
@@ -2847,14 +2857,14 @@ static func keeper_queue(state: GameState) -> Array:
 		return int((a as Dictionary).get("ends", 0)) < int((b as Dictionary).get("ends", 0)))
 	var out: Array = []
 	for o: Variant in taken:
-		out.append({"kind": "taken", "id": String(o.id), "items": (o as Dictionary).get("items", {})})
+		out.append({"kind": "taken", "id": String(o.id), "items": _still(o)})  # (D818: what it still needs)
 	var who_list: Array = state.requests.keys()
 	who_list.sort()
 	for who: Variant in who_list:
 		var ask: Dictionary = state.requests[who]
 		out.append({"kind": "request", "id": String(who), "items": {String(ask.item): int(ask.count)}})
 	for o: Variant in state.orders:
-		out.append({"kind": "board", "id": String(o.id), "items": (o as Dictionary).get("items", {})})
+		out.append({"kind": "board", "id": String(o.id), "items": _still(o)})
 	return out
 
 

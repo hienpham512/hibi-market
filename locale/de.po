@@ -3516,6 +3516,12 @@ msgstr "Heita"
 msgid "Helper"
 msgstr "Helfer"
 
+msgid "Helpers first"
+msgstr "Helfer zuerst"
+
+msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
+msgstr "Helfer zuerst: jede Ware, ob sie wächst oder nicht; die Hofhelfer erledigen die markierten zuerst."
+
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Hennen legen nach einer Mahlzeit Reis Eier."
 
@@ -5054,6 +5060,9 @@ msgstr "Nicht genug Geld"
 
 msgid "Not enough money yet."
 msgstr "Noch nicht genug Geld."
+
+msgid "Not growing now  ·  stored %d"
+msgstr "Wächst gerade nicht  ·  gelagert %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "Keine Saison: nur in seiner Jahreszeit pflanzbar."
@@ -7397,6 +7406,9 @@ msgstr "Der Hof wächst"
 
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "Der Hof wächst: %s gehört dir. Setze dort Beete und Teiche."
+
+msgid "The farm helpers sow, feed, make or pick this before anything else"
+msgstr "Die Hofhelfer säen, füttern, machen oder pflücken das vor allem anderen"
 
 msgid "The first stall"
 msgstr "Der erste Stand"

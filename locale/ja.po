@@ -3516,6 +3516,12 @@ msgstr "平太"
 msgid "Helper"
 msgstr "手伝い"
 
+msgid "Helpers first"
+msgstr "手伝い優先"
+
+msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
+msgstr "手伝い優先：育っていてもいなくても、どの品でも。印をつけたものを手伝いが最初にします。"
+
 msgid "Hens lay eggs after a meal of rice."
 msgstr "ニワトリは米を食べると卵を産みます。"
 
@@ -5054,6 +5060,9 @@ msgstr "お金が足りません"
 
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
+
+msgid "Not growing now  ·  stored %d"
+msgstr "今は育っていません  ·  在庫 %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "季節外れです：その季節にしか植えられません。"
@@ -7397,6 +7406,9 @@ msgstr "農場が広がる"
 
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "農場が広がりました：%sはあなたのものです。畑や池を置けます。"
+
+msgid "The farm helpers sow, feed, make or pick this before anything else"
+msgstr "農場の手伝いが最初にこれを植え、えさをやり、作り、摘みます"
 
 msgid "The first stall"
 msgstr "最初の店"

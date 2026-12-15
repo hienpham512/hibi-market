@@ -3516,6 +3516,12 @@ msgstr "平太"
 msgid "Helper"
 msgstr "帮手"
 
+msgid "Helpers first"
+msgstr "帮手优先"
+
+msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
+msgstr "帮手优先：任何物品，无论是否在长；农场帮手会先做标记的。"
+
 msgid "Hens lay eggs after a meal of rice."
 msgstr "母鸡吃了米就下蛋。"
 
@@ -5054,6 +5060,9 @@ msgstr "钱不够"
 
 msgid "Not enough money yet."
 msgstr "钱还不够。"
+
+msgid "Not growing now  ·  stored %d"
+msgstr "目前没在长  ·  库存 %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "不是当季：只能在对应季节种植。"
@@ -7397,6 +7406,9 @@ msgstr "农场扩大"
 
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "农场扩大了：%s归你了。可以在那里放置田地和池塘。"
+
+msgid "The farm helpers sow, feed, make or pick this before anything else"
+msgstr "农场帮手会最先播种、喂养、制作或采摘这个"
 
 msgid "The first stall"
 msgstr "第一家铺子"

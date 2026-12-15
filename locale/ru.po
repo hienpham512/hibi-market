@@ -3516,6 +3516,12 @@ msgstr "Хэйта"
 msgid "Helper"
 msgstr "Помощник"
 
+msgid "Helpers first"
+msgstr "Помощникам сначала"
+
+msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
+msgstr "Помощникам сначала: любой товар, растёт он или нет; помощники фермы займутся отмеченными в первую очередь."
+
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Куры несут яйца после риса."
 
@@ -5054,6 +5060,9 @@ msgstr "Не хватает денег"
 
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
+
+msgid "Not growing now  ·  stored %d"
+msgstr "Сейчас не растёт  ·  на складе %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "Не сезон: сажать можно только в свой сезон."
@@ -7397,6 +7406,9 @@ msgstr "Ферма растёт"
 
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "Ферма растёт: %s теперь ваш. Ставьте там грядки и пруды."
+
+msgid "The farm helpers sow, feed, make or pick this before anything else"
+msgstr "Помощники фермы сеют, кормят, делают или собирают это в первую очередь"
 
 msgid "The first stall"
 msgstr "Первая лавка"

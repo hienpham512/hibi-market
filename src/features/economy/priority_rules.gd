@@ -33,6 +33,29 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"set_sale", Callable(self, "_set_sale"))
 	backend.register(&"priority_make", Callable(self, "_priority_make"))
 	backend.register(&"priority_grow", Callable(self, "_priority_grow"))
+	backend.register(&"set_helpers_first", Callable(self, "_set_helpers_first"))
+
+
+## D817 (the owner: "priority can be anything, not just what is on its way, so the helpers know and do it first"):
+## set_helpers_first {item, on}: a good marked (or not) for the helpers to do before anything else: the crop keeper
+## sows it first, the animal keeper feeds its pens first, the factory keeper makes it first, the orchard keeper picks
+## its trees first. Any good the farm can grow or make, growing or not.
+const HELPERS_FIRST_MOST: int = 12
+
+
+func _set_helpers_first(r: BackendRequest) -> BackendResult:
+	var item := String(r.payload.get("item", ""))
+	if not game.items.has(StringName(item)):
+		return BackendResult.refuse("", &"bad_request")
+	var on: bool = bool(r.payload.get("on", true))
+	if on and not game.helpers_first.has(item):
+		if game.helpers_first.size() >= HELPERS_FIRST_MOST:
+			return BackendResult.refuse("", &"too_many")
+		game.helpers_first.append(item)
+	elif not on:
+		game.helpers_first.erase(item)
+	game.notify()
+	return BackendResult.accept("", {"on": on, "list": game.helpers_first.duplicate()})
 
 
 # --- the market: goods on sale ------------------------------------------------------------------------------------------

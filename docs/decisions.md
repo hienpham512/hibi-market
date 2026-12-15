@@ -8745,3 +8745,18 @@ the order / what it needs and a Fill under it: fill_order_item {list, id, item} 
 up to what is still needed (out of the storehouse: sellers, workshops and the staff don't use them). "Fill all" (the
 board) and "Fill all and deliver" (taken orders) take only what is still needed. What is in an order goes back to the
 storehouse when it is changed, cancelled or runs out. OrderRules.filled / still_needed / give_back. Test: test_order_fill.
+
+## D817 — Rushing on by default; "Helpers first" for any good (15 Dec 2026)
+The owner (the order keeper's card): "this should be on by default" and "priority can be anything, not just what is
+on its way, so the helpers know and do it first". An order keeper may rush with coins unless the player turned it off
+(up to their daily cap). Priority's Crops, Orchard, Animals and Workshops list every good open at the player's level,
+growing or not, each with "Helpers first" (GameState.helpers_first, at most 12; set_helpers_first {item, on}): the
+crop keeper sows those first, the animal keeper feeds their pens first, the orchard keeper picks their trees first,
+the factory keeper goes to their workshop first and starts their recipe first. Speeding up what grows is unchanged.
+
+## D818 — The order keeper fills as goods come, then delivers (15 Dec 2026)
+The owner: "since orders have Fill, the order keeper fills a good as soon as it is in stock, goes to prepare the
+others, fills again until it is done, then delivers it". Each turn the order keeper first puts into an order (a taken
+order or the board's) any good it still needs that the storehouse has (fill_order_item, one a turn); then delivers a
+complete one; then prepares what is still missing. Its queue counts only what each order still needs
+(MarketRules._still), so what is in an order is never made twice.

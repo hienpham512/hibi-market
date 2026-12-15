@@ -3516,6 +3516,12 @@ msgstr "헤이타"
 msgid "Helper"
 msgstr "도우미"
 
+msgid "Helpers first"
+msgstr "도우미 우선"
+
+msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
+msgstr "도우미 우선: 자라는 중이든 아니든 어떤 물건이든; 표시한 것을 도우미가 가장 먼저 합니다."
+
 msgid "Hens lay eggs after a meal of rice."
 msgstr "닭은 쌀을 먹으면 알을 낳아요."
 
@@ -5054,6 +5060,9 @@ msgstr "돈이 부족해요"
 
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
+
+msgid "Not growing now  ·  stored %d"
+msgstr "지금은 자라지 않음  ·  보관 %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "제철이 아니에요: 해당 계절에만 심을 수 있어요."
@@ -7397,6 +7406,9 @@ msgstr "농장이 넓어지다"
 
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "농장이 넓어졌어요: %s은(는) 이제 당신 거예요. 밭과 연못을 놓을 수 있어요."
+
+msgid "The farm helpers sow, feed, make or pick this before anything else"
+msgstr "농장 도우미가 이것을 가장 먼저 심고, 먹이고, 만들고, 땁니다"
 
 msgid "The first stall"
 msgstr "첫 번째 가게"
