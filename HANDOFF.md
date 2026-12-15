@@ -1,5 +1,14 @@
 # HANDOFF — start here
 
+## Latest — 15 Dec, afternoon (D717-D732, branch `feature/build-polish`, not merged or pushed)
+**All 452 tests pass.** Tetsu: 30-day hires, his own window, a minute a catch, his round to every shop that takes his
+fish (seen on the owner's save: a full bag of aji delivered to the two fishmongers in ~40 s). Orders: room = max(3,
+takers + keepers + 1), takers pick what the farm has first, goods held for orders untouchable by other staff, the keeper
+rushes just what the orders lack (one thing a turn, ready goods counted). Shops: one Build section with filters; eaters
+sit anywhere free, one to a spot; waiting bench apart from eating seats (tray tables); times: patience only while
+someone is ahead (+10% a level), eating ×1.25 (−8% a level). Not yet seen in a picture: the new seat art.
+Probes refresh their save copy from saves/main.json (tools/smoke/d733_probe.gd).
+
 ## Latest — 15 Dec, afternoon (D703-D716, branch `feature/build-polish`, not merged or pushed)
 **All 452 tests pass** (new: tests/unit/test_modal_stack.gd). Order notices go to their fix (store card blinking);
 Tetsu hired for 30 game days; staff fill empty list places; Hide on the front view; the port buyable; one pop-up at a
