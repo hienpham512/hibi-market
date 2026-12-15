@@ -1,5 +1,18 @@
 # HANDOFF — start here
 
+## Latest — 15 Dec, night (D773-D811, branch `feature/build-polish`, not merged or pushed)
+- Tests: 464 pass (tools/run_tests.sh). Pictures: tools/smoke/d811_shots.gd (achievements, books, Menu dot, chapter guide,
+  a gatherer's card, the need-a-tool card, a good's details card, a forest find pointed at) — checked by eye.
+- Big pieces: the Gathering job (D808: forest clearing, allowance, 2 h / 30 min shifts, one-day contract, level 8);
+  28 more chapter tasks from chapter 4 (D810); guide steps and details-card lines that go to the place, window and
+  section with the thing blinking or an arrow over it (D803, D811); every missing tool opens the buying card (D804);
+  item pictures everywhere open their details (D806); Menu dot and book rewards ×5 on top, washi book pages (D802, D807);
+  chapter 10 buys a market water part before the bridge, Tetsu's own catch slow (D801); smaller town hall, land office,
+  pharmacy (D795); bamboo fences on the mountain (D797); sales pull customers (D798); farm camera past the lake (D800).
+- Still to do: the Inari shrine's and the 48 keepsakes' own pictures (D794: the capture command is in
+  docs/progress/mountain-clearing.md); D790 ground patches and D776 UI sweep probes not yet run.
+- Owner decisions pending: merge/push; the gatherer's contract length (one game day = 24 real min) and shift lengths.
+
 ## Latest — 15 Dec, evening (D753-D772, branch `feature/build-polish`, not merged or pushed)
 - Priority window (Toolkit): sales 10–90% off (3 per kind of shop), priority making and growing for coins, sections,
   filters, search (D757–D768); restaurants' dishes numbered, priced, on sale (D763–D767).

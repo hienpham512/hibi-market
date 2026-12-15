@@ -12658,8 +12658,7 @@ func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
 	if bool(data.get("chest", false)):
 		var chest_area: int = int(data.get("area", -1))
 		notify("ship", tr("A chest was hidden under it!"), func() -> void:  # (D792; D811: an arrow over the chest)
-			places.switch_to(&"mountain")
-			await get_tree().process_frame
+			await _arrive(&"mountain")
 			var chest_view := _mountain_view()
 			if chest_view != null:
 				_point_world(chest_view.node_of("c:%d" % chest_area)))
@@ -16769,10 +16768,19 @@ func _item_story(item: ItemData) -> Array:
 	return out
 
 
+## D811: travels there and waits until it is shown (the curtain lifted), at most about 10 s.
+func _arrive(where: StringName) -> void:
+	places.switch_to(where)
+	for k: int in 600:
+		if places.current == where and not places._switching:
+			break
+		await get_tree().process_frame
+	await get_tree().process_frame
+
+
 ## D811: to a spot of a forest (or mountain) find: travel there, the camera on the nearest one, an arrow over it.
 func _go_find(where: StringName, find_id: String) -> void:
-	places.switch_to(where)
-	await get_tree().process_frame
+	await _arrive(where)
 	var p: PlaceBase = places.places.get(where) as PlaceBase
 	if p == null or p.layout == null:
 		return
@@ -16791,8 +16799,7 @@ func _go_find(where: StringName, find_id: String) -> void:
 
 ## D811: to the fields (or the paddies) at the farm, an arrow over the first free one.
 func _go_fields(paddy: bool) -> void:
-	places.switch_to(&"farm")
-	await get_tree().process_frame
+	await _arrive(&"farm")
 	var farm: PlaceBase = places.places.get(&"farm") as PlaceBase
 	if farm == null or farm.layout == null:
 		return
@@ -16806,8 +16813,7 @@ func _go_fields(paddy: bool) -> void:
 ## D811: to a tree of that kind on the farm (an arrow over it), else Tama's Trees with its sapling blinking.
 func _go_tree(tree_id: String) -> void:
 	var tree: TreeData = game.tree_types.get(StringName(tree_id)) as TreeData
-	places.switch_to(&"farm")
-	await get_tree().process_frame
+	await _arrive(&"farm")
 	var farm: PlaceBase = places.places.get(&"farm") as PlaceBase
 	if farm != null:
 		for n: Node in farm.find_children("*", "Node3D", true, false):

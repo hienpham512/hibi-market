@@ -45,9 +45,9 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([Vector2(a.end.x, a.position.y), Vector2(a.end.x - m, a.position.y), Vector2(a.end.x, a.position.y + m)]), c)
 	draw_colored_polygon(PackedVector2Array([Vector2(a.position.x, a.end.y), Vector2(a.position.x + m, a.end.y), Vector2(a.position.x, a.end.y - m)]), c)
 	draw_colored_polygon(PackedVector2Array([a.end, a.end - Vector2(m, 0), a.end - Vector2(0, m)]), c)
-	if found:  # the hanko: a red square seal with 済, a little turned, top right
+	if found:  # the hanko: a red square seal with 済, a little turned, low on the right (the card's "i" is top right)
 		var s: float = 22.0
-		var at := Vector2(r.end.x - s - 12, r.position.y + 12)
+		var at := Vector2(r.end.x - s - 22, r.end.y - s - 10)
 		draw_set_transform(at + Vector2(s, s) / 2.0, -0.12)
 		draw_rect(Rect2(-Vector2(s, s) / 2.0, Vector2(s, s)), Color(SEAL, 0.88))
 		draw_rect(Rect2(-Vector2(s, s) / 2.0 + Vector2(2, 2), Vector2(s - 4, s - 4)), Color(1, 0.92, 0.85, 0.6), false, 1.0)
