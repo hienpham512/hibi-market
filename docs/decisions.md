@@ -9406,3 +9406,15 @@ one level? add more". The lantern boat stall (a sushi stall on the water) had on
 models are its levels. It has three now (the sushi kind's levels: a bigger shelf, faster sales), all the boat stall's
 model for now: the other boats don't fit its 6 × 4 m on the water (the lantern boat 2.4 m, the yakatabune 9.3 m long).
 A grown look for levels 2 and 3 is to be modelled (Blender), at the owner's word.
+
+## D907 — The lantern boat stall grows with its levels; the missing pictures rendered in Blender (16 Dec 2026)
+The owner: "ok, continue" (the grown look for D906's levels), then "it still shows the outline icon: fix it" (the
+Ship ticket office's card). tools/blender/world_objects.py: the boat stall's parts shared (`_boat_stall_parts`;
+level 1 exports byte for byte as before), boat_stall_lv2 (a vermilion bench under the eaves, a red nobori banner at
+the stern, a string of lanterns from the prow pole to the roof, flower boxes on the rails) and boat_stall_lv3 (that,
+and a little upper room on the roof: railing, shoji wall, its own tiled roof, lanterns; a gold-edged sign, an indigo
+banner), 6.1 × 3.3 m like level 1 (5.5 m high at 3); a preview showed level 2's wagasa through the roof's corner: no
+umbrella. The lantern boat stall's levels are the three. tools/blender/render_icon.py renders a model's full-art
+picture as the icon capture frames them (FOV 24°, 24° turn, 30° down, 256 px, transparent) when Godot can't run (the
+owner's game open): catalog_ship_ticket_office, catalog_old_road and fishing_rod (the rod thickened for its picture).
+Their .import files come from the owner's editor on its next look at the folder.
