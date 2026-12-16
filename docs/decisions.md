@@ -9663,3 +9663,9 @@ minutes". It was the clock's game day (reset at its midnight, however soon). Now
 each rush is kept with its time and coins (`rush_log`), the limit counts those of the last 24 minutes
 (MarketRules.keeper_rush_spent); the window says "per 24 minutes" and "used n in the last 24 min". test_keeper_rush
 covers it.
+
+## D942 — Tetsu's boat at the sea only (16 Dec 2026)
+The owner's screenshot (two Tetsus' boats on top of each other at the lake): "why two Tetsus on the boat? The one on the
+pond is fine, he can sit to fish too: I meant the sea one". D935's boat is now only for a part of the sea; at a river or
+a lake part Old Tetsu sits on the bank to fish as before (D656), with his creel, net rack and moored boat. Waiting to be
+hired he still stands a step up the bank, on dry ground.

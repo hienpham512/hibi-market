@@ -16454,13 +16454,13 @@ func _show_tetsu(market: MarketBase) -> void:
 			var seat: Array = _shore_seat(market, parts[part].centre)
 			if seat.is_empty():
 				continue
-			e = _add_tetsu(market, part, state, seat[0], seat[1])
+			e = _add_tetsu(market, part, state, seat[0], seat[1], String(parts[part].get("water", "")) == "sea")
 			_tetsu[part] = e
 		_tetsu_look(market, part, e)
 	market.busy_ids[&"c08_tetsu"] = true  # (at the water: never also a customer)
 
 
-func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3) -> Dictionary:
+func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3, at_sea: bool = false) -> Dictionary:
 	var c := MarketCharacter.new()
 	c.name = "tetsu_" + part
 	c.model_scene = load(TETSU_MODEL) as PackedScene
@@ -16473,7 +16473,7 @@ func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, 
 	c.face_point = seat + dir * 5.0
 	var e: Dictionary = {"node": c, "rig": null, "state": state, "seat": seat, "dir": dir, "busy": false, "chat": null, "line": 0, "t": 0.0,
 		"dock": seat}
-	if state == "hired":
+	if state == "hired" and at_sea:
 		# D935 (the owner: "he stands on the water: a boat for him, he fishes from it; a full bag, the boat goes to the
 		# shore, then he walks to the shops"): his rowboat out on the water, him sitting in it
 		var out: Vector3 = _boat_spot(market, seat, dir)
@@ -16492,6 +16492,16 @@ func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, 
 		market.add_child(rig)
 		rig.build(out, market.walk_height)
 		e.rig = rig
+	elif state == "hired":  # (D942, the owner: "the one on the pond is fine, he can sit to fish": the river and the lake: on the bank)
+		c.play_action(&"sit_ground")
+		var bank_rig := FisherRig.new()
+		bank_rig.name = "Rig_tetsu_" + part
+		bank_rig.character = c
+		bank_rig.water_dir = dir
+		bank_rig.water_level = LookDev.WATER_LEVEL
+		market.add_child(bank_rig)
+		bank_rig.build(seat, market.walk_height)
+		e.rig = bank_rig
 	else:
 		# (D935: a step up the bank, on dry ground: never at the water's edge, feet in the waves)
 		var dry: Vector3 = seat - dir * 1.6
