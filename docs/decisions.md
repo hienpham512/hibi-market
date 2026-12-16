@@ -9054,3 +9054,14 @@ The owner: "increase the price of water ×5, both farm and market". `MarketRules
 part, the farm's and the market's, and for opening a water): the river 1500銭 (was 300), the lake 4500 (900), the sea
 10000 (2000); the levels stay 4, 8 and 12. Parts already bought stay bought. The tests that open waters were given the
 coins.
+
+## D857 — No red lines turning on the maps; no dark shade over the water in build mode (16 Dec 2026)
+The owner's screenshot (the market's land map: long red lines across it that turn): "what is the red line turning on
+the map? remove it". The lanterns' warm streaks on the water (MarketWorld._add_reflection) are cards turned toward the
+player's camera; the maps' cameras (the land office, the waters, the farm's land and waters: from straight above, with
+the live world) drew them as long red strokes turning with the player's view. They are on `MarketWorld.VIEW_ONLY_LAYER`
+now, which those four cameras leave out. The owner's second screenshot (build mode, a bridge in hand: a dark slab over
+the river hiding the green footprint): "what is that? remove it from all the water". It was the overlay's shade for
+cells not owned (water parts not bought among them), drawn above the footprint: water is no longer shaded (land not
+owned still is), and the overlay draws first (render_priority -10), so the footprint and a piece in hand always show
+over it. Not seen in the game yet (the owner was playing).

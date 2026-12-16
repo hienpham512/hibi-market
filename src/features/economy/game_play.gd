@@ -2792,6 +2792,7 @@ func open_land_office(m: MarketBase, at_tab: int = 0) -> void:
 	cam.size = area.size.y
 	cam.near = 1.0
 	cam.far = 300.0
+	cam.cull_mask &= ~MarketWorld.VIEW_ONLY_LAYER  # (D857: no streaks aimed at the player's view)
 	live.add_child(cam)
 	w.add_child(live)
 	cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
@@ -2835,6 +2836,7 @@ func _market_photo(m: MarketBase, area: Rect2) -> Texture2D:
 	cam.size = area.size.y
 	cam.near = 1.0
 	cam.far = 300.0
+	cam.cull_mask &= ~MarketWorld.VIEW_ONLY_LAYER  # (D857)
 	vp.add_child(cam)
 	add_child(vp)
 	cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
@@ -7313,6 +7315,7 @@ func _farm_live_photo(w: CatalogWindow) -> void:
 	cam.size = area.size.y
 	cam.near = 1.0
 	cam.far = 300.0
+	cam.cull_mask &= ~MarketWorld.VIEW_ONLY_LAYER  # (D857: no streaks aimed at the player's view)
 	live.add_child(cam)
 	w.add_child(live)
 	cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
@@ -11569,6 +11572,7 @@ func open_waters() -> void:
 		cam.size = area.size.y
 		cam.near = 1.0
 		cam.far = 300.0
+		cam.cull_mask &= ~MarketWorld.VIEW_ONLY_LAYER  # (D857)
 		live.add_child(cam)
 		w.add_child(live)
 		cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)

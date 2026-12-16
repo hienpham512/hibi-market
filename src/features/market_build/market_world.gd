@@ -296,6 +296,11 @@ var _reflections: Array[MeshInstance3D] = []
 var _reflect_wait: float = 0.0
 
 
+## D857 (the owner: "what is the red line turning on the map? remove it"): what is aimed at the player's camera (the
+## lanterns' streaks on the water) is on this layer, which the maps' cameras from above don't draw.
+const VIEW_ONLY_LAYER: int = 1 << 18
+
+
 ## A warm streak on the water under a lantern on a deck, a rail, a pond's rim or the water (the look-dev river's cards),
 ## only where there is water below. It belongs to the lantern (goes when it goes).
 func _add_reflection(model: Node3D, center: Vector3) -> void:
@@ -311,6 +316,7 @@ func _add_reflection(model: Node3D, center: Vector3) -> void:
 	material.set_shader_parameter(&"strength", 2.0)
 	card.material_override = material
 	card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	card.layers = VIEW_ONLY_LAYER  # (D857: turned toward the player's camera: a map's camera from above saw red lines turning)
 	card.top_level = true  # (on the water, upright whatever the lantern's turn)
 	model.add_child(card)
 	card.global_position = Vector3(center.x, LookDev.WATER_LEVEL + 0.02, center.z)

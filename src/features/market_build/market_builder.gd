@@ -1572,6 +1572,7 @@ static func _vertex_material() -> StandardMaterial3D:
 		_vmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_vmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_vmat.no_depth_test = false
+		_vmat.render_priority = -10  # (D857: drawn first: the footprint and the ghost always show over it)
 	return _vmat
 
 
@@ -1994,7 +1995,9 @@ func _show_overlay(on: bool) -> void:
 			var col := Color(0, 0, 0, 0)
 			var k: String = grid.kind(c)
 			if not grid.owned_cell(c):
-				col = Color(0.04, 0.04, 0.1, 0.42)
+				# (D857, the owner: "the dark thing over the water covers the footprint: remove it from all the water"):
+				# water not yet bought is left as it is; only land not owned is darkened
+				col = Color(0, 0, 0, 0) if k in ["shallow", "deep"] else Color(0.04, 0.04, 0.1, 0.42)
 			elif grid.walkable(c):
 				col = Color(0.35, 1.0, 0.5, 0.6) if net.has(c) else Color(1.0, 0.55, 0.2, 0.7)
 			elif k == "shallow" or k == "deep":
