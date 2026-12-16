@@ -4213,7 +4213,7 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 	if d.role == StaffData.Role.SELLER and job == "take_orders":
 		if String(game.staff[who].job) != "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
 			return _no(&"too_many_takers")  # (D449: four order takers at most)
-	elif d.role == StaffData.Role.SELLER:
+	elif d.role == StaffData.Role.SELLER and job != "":  # (D845: "" takes them off: no job, always allowed)
 		var store := job.trim_prefix("store:")
 		var t: TownBuildingData = game.lot_type(StringName(store))
 		if not job.begins_with("store:") or t == null or t.kind != TownBuildingData.Kind.SHOP:

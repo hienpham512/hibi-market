@@ -8966,3 +8966,8 @@ map". The Waters map showed only the river's strip (`_farm_water_area`: the part
 narrow. It now shows the whole farm, the Land section's area (`_farm_map_area`), at the Land map's size (330 tall,
 at most 560 wide), and matches the farm's live photo, which was already taken of that area. The parts stay clickable
 and the map still zooms onto the part picked.
+
+## D845 — Take off works in a store's Staff section (16 Dec 2026)
+The owner: "Take off in a store's Staff doesn't work". `assign_staff` with job "" (no job) went into the sellers'
+branch, which accepts only "store:<id>", so it was refused as a bad request and nothing happened. The sellers' check
+now applies only to a real job; "" (take off) is always allowed, for every staff member. test_staff checks it.
