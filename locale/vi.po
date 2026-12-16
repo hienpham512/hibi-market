@@ -1950,6 +1950,9 @@ msgstr "Nhấp vào nơi hoang tàn tiếp theo trên đảo: trả những gì 
 msgid "Click the place and open its Upgrade tab."
 msgstr "Nhấn vào nơi đó và mở thẻ Nâng cấp."
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "Nhấn vào nơi đó trên đảo: trả những gì cần (tiền và vật liệu) rồi Sửa; cần đủ cấp thị trấn."
+
 msgid "Click the stall and open Upgrade."
 msgstr "Nhấn vào sạp và mở Nâng cấp."
 
@@ -4650,9 +4653,6 @@ msgstr "Cấp 2: nhanh hơn, đặt được hai loại."
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "Cấp 3: nhanh hơn nữa; túi đầy, ông mang cá đến cửa hàng, quầy và quán ăn cần chúng."
 
-msgid "Light the lighthouse's great lamp"
-msgstr "Thắp ngọn đèn lớn của hải đăng"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng hôn."
 
@@ -6678,14 +6678,17 @@ msgstr "Đã ngừng bổ sung: kho hết hàng của quầy này. Hãy thu ho�
 msgid "Restore"
 msgstr "Phục hồi"
 
-msgid "Restore the island's landing"
-msgstr "Phục hồi bến tàu của đảo"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "Sửa bếp trên đảo và nhà người gác"
 
 msgid "Restore the islet shrine"
 msgstr "Phục hồi miếu trên đảo nhỏ"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "Phục hồi bếp và nhà người giữ đèn"
+msgid "Restore the landing (the island's first place)"
+msgstr "Sửa bến thuyền (nơi đầu tiên trên đảo)"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "Sửa ngọn hải đăng: cầu thang, phòng đèn và ngọn đèn lớn"
 
 msgid "Restore the pearl beds"
 msgstr "Phục hồi bè nuôi ngọc trai"
@@ -6695,6 +6698,9 @@ msgstr "Hãy phục hồi những nơi trước đó."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Phục hồi nhà làm muối và giàn phơi"
+
+msgid "Restore, in this order: %s."
+msgstr "Sửa theo thứ tự này: %s."
 
 msgid "Restored"
 msgstr "Đã sửa"

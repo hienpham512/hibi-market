@@ -1950,6 +1950,9 @@ msgstr "Klicke auf den nächsten verfallenen Ort der Insel: zahl, was er braucht
 msgid "Click the place and open its Upgrade tab."
 msgstr "Klicke den Ort und öffne seinen Ausbau-Reiter."
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "Klick auf den Ort der Insel: Bezahl, was er braucht (Münzen und Material), und Wiederherstellen; er braucht seine Stadtstufe."
+
 msgid "Click the stall and open Upgrade."
 msgstr "Klicke den Stand an und öffne Ausbauen."
 
@@ -4650,9 +4653,6 @@ msgstr "Stufe 2: schneller, zwei Arten bestellbar."
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "Stufe 3: noch schneller; mit vollem Beutel bringt er die Fische zu Läden, Ständen und Restaurants, die sie nehmen."
 
-msgid "Light the lighthouse's great lamp"
-msgstr "Die große Lampe des Leuchtturms entzünden"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Erleuchte die Stadt mit Laternen und bleib nach der Dämmerung offen."
 
@@ -6678,14 +6678,17 @@ msgstr "Nachfüllen gestoppt: Im Lager sind keine Waren für diesen Ort mehr. Er
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-msgid "Restore the island's landing"
-msgstr "Den Anleger der Insel wiederherstellen"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "Die Inselküche und das Wärterhaus wiederherstellen"
 
 msgid "Restore the islet shrine"
 msgstr "Den Inselschrein wiederherstellen"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "Küche und Wärterhaus wiederherstellen"
+msgid "Restore the landing (the island's first place)"
+msgstr "Den Anleger wiederherstellen (der erste Ort der Insel)"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "Den Leuchtturm wiederherstellen: Treppe, Lampenraum und große Lampe"
 
 msgid "Restore the pearl beds"
 msgstr "Die Perlenbänke wiederherstellen"
@@ -6695,6 +6698,9 @@ msgstr "Stell zuerst die Orte davor wieder her."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Salzhaus und Trockengestelle wiederherstellen"
+
+msgid "Restore, in this order: %s."
+msgstr "Stell in dieser Reihenfolge wieder her: %s."
 
 msgid "Restored"
 msgstr "Wiederhergestellt"

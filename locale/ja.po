@@ -1950,6 +1950,9 @@ msgstr "島の次の荒れた場所をクリック：必要なものを払って
 msgid "Click the place and open its Upgrade tab."
 msgstr "その店をクリックして「強化」タブを開きます。"
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "島のその場所をクリック：必要なもの（お金と材料）を払って「修復」。町のレベルが必要です。"
+
 msgid "Click the stall and open Upgrade."
 msgstr "屋台をクリックし「改築」を開きます。"
 
@@ -4650,9 +4653,6 @@ msgstr "レベル2：手早くなり、2種類まで頼めます。"
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "レベル3：さらに手早く。袋がいっぱいになると、その魚を扱う店や屋台、料理屋へ運びます。"
 
-msgid "Light the lighthouse's great lamp"
-msgstr "灯台の大きな灯をともす"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
 
@@ -6678,14 +6678,17 @@ msgstr "補充が止まりました：倉にこの店の品が残っていませ
 msgid "Restore"
 msgstr "修復する"
 
-msgid "Restore the island's landing"
-msgstr "島の桟橋を修復する"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "島の台所と灯台守の家を修復する"
 
 msgid "Restore the islet shrine"
 msgstr "中島の祠を修復する"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "台所と灯台守の家を修復する"
+msgid "Restore the landing (the island's first place)"
+msgstr "船着き場を修復する（島の最初の場所）"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "灯台を修復する：階段、灯室、大きな灯り"
 
 msgid "Restore the pearl beds"
 msgstr "真珠の筏を修復する"
@@ -6695,6 +6698,9 @@ msgstr "先にその前の場所を修復しましょう。"
 
 msgid "Restore the salt house and the drying racks"
 msgstr "塩屋と干し場を修復する"
+
+msgid "Restore, in this order: %s."
+msgstr "この順に修復：%s。"
 
 msgid "Restored"
 msgstr "修復済み"

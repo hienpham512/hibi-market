@@ -1950,6 +1950,9 @@ msgstr "섬의 다음 황폐한 곳을 클릭하세요: 필요한 것을 내고 
 msgid "Click the place and open its Upgrade tab."
 msgstr "가게를 클릭하고 업그레이드 탭을 여세요."
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "섬의 그 장소를 클릭: 필요한 것(돈과 재료)을 내고 복원; 마을 레벨이 필요해요."
+
 msgid "Click the stall and open Upgrade."
 msgstr "가판대를 클릭하고 업그레이드를 여세요."
 
@@ -4650,9 +4653,6 @@ msgstr "레벨 2: 더 빠르고, 두 종류를 주문할 수 있어요."
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "레벨 3: 더욱 빨라요. 자루가 차면 그 물고기를 받는 상점, 노점, 식당으로 가져가요."
 
-msgid "Light the lighthouse's great lamp"
-msgstr "등대의 큰 등불 밝히기"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 
@@ -6678,14 +6678,17 @@ msgstr "보충이 멈췄어요: 창고에 이 가게 상품이 없어요. 수확
 msgid "Restore"
 msgstr "복원"
 
-msgid "Restore the island's landing"
-msgstr "섬의 선착장 복원"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "섬 부엌과 등대지기의 집 복원하기"
 
 msgid "Restore the islet shrine"
 msgstr "작은 섬의 사당 복원"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "부엌과 등대지기의 집 복원"
+msgid "Restore the landing (the island's first place)"
+msgstr "선착장 복원하기 (섬의 첫 장소)"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "등대 복원하기: 계단, 등실, 큰 등"
 
 msgid "Restore the pearl beds"
 msgstr "진주 양식장 복원"
@@ -6695,6 +6698,9 @@ msgstr "먼저 그 앞의 곳을 복원하세요."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "소금집과 건조대 복원"
+
+msgid "Restore, in this order: %s."
+msgstr "이 순서로 복원: %s."
 
 msgid "Restored"
 msgstr "복원됨"

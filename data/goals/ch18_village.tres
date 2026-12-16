@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch18_village"
 order = 101
-text = "Restore the kitchen and the keeper's house"
-kind = &"island_restore"
-target = 7
+text = "Restore the island kitchen and the keeper's house"
+kind = &"island_places:kitchen,keeper_house"
+target = 2
 coins = 1000
 fox = 25
 xp = 100

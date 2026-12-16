@@ -442,6 +442,12 @@ func staff_on_job(job: String) -> int:
 
 
 func goal_have(g: GoalData) -> int:
+	if g.state and String(g.kind).begins_with("island_places:"):  # (D926: those places of the island restored)
+		var n: int = 0
+		for pid: String in String(g.kind).trim_prefix("island_places:").split(","):
+			if IslandRules.restored(self, pid):
+				n += 1
+		return n
 	if g.state and String(g.kind).begins_with("job_"):  # (D903: a helper on that job)
 		return staff_on_job(String(g.kind).trim_prefix("job_"))
 	if g.state:

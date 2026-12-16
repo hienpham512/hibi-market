@@ -35,11 +35,12 @@ func test_island_restoration() -> void:
 	assert_true(f.accepted and String(f.data.resident) == "i01_isamu", "the ferryman comes back")
 	assert_eq(IslandRules.next_place(game), "salt_house", "then the salt house")
 	# D836: a restored place makes its goods, collected when its basket is full
-	assert_eq((ask.call(&"island_collect", {"place": "landing"}) as BackendResult).error, &"not_ready", "not yet full")
-	clock.time += int(IslandRules.place("landing").yield_hours * 3600.0)
-	var fish: int = game.count(&"isaki")
-	assert_true((ask.call(&"island_collect", {"place": "landing"}) as BackendResult).accepted, "the landing's catch")
+	var fish: int = game.count(&"isaki")  # (D926: its first basket full at once)
+	assert_true((ask.call(&"island_collect", {"place": "landing"}) as BackendResult).accepted, "the landing's first catch")
 	assert_eq(game.count(&"isaki"), fish + IslandRules.place("landing").yield_count, "isaki in the storehouse")
+	assert_eq((ask.call(&"island_collect", {"place": "landing"}) as BackendResult).error, &"not_ready", "then not yet full")
+	clock.time += int(IslandRules.place("landing").yield_hours * 3600.0)
+	assert_true((ask.call(&"island_collect", {"place": "landing"}) as BackendResult).accepted, "full again after its wait")
 	assert_eq(IslandRules.yield_left(game, "landing") > 0, true, "then it fills again")
 	assert_eq(IslandRules.yield_left(game, "salt_house"), -1, "an unrestored place makes nothing")
 	# D839: the sea glass exchange

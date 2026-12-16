@@ -1950,6 +1950,9 @@ msgstr "Cliquez sur le prochain lieu en ruine de l'île : payez ce qu'il faut et
 msgid "Click the place and open its Upgrade tab."
 msgstr "Cliquez le lieu et ouvrez son onglet Amélioration."
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "Cliquez sur le lieu de l'île : payez ce qu'il faut (pièces et matériaux) et Restaurer ; il lui faut son niveau de ville."
+
 msgid "Click the stall and open Upgrade."
 msgstr "Cliquez l'étal et ouvrez Amélioration."
 
@@ -4650,9 +4653,6 @@ msgstr "Niveau 2 : plus rapide, deux sortes à commander."
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "Niveau 3 : encore plus rapide ; sac plein, il porte ses poissons aux boutiques, étals et restaurants qui les prennent."
 
-msgid "Light the lighthouse's great lamp"
-msgstr "Allumer la grande lampe du phare"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Illuminez la ville de lanternes et restez ouvert après le crépuscule."
 
@@ -6678,14 +6678,17 @@ msgstr "Réassort arrêté : l'entrepôt n'a plus de produits pour ce lieu. Réc
 msgid "Restore"
 msgstr "Restaurer"
 
-msgid "Restore the island's landing"
-msgstr "Restaurer le débarcadère de l'île"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "Restaurer la cuisine de l'île et la maison du gardien"
 
 msgid "Restore the islet shrine"
 msgstr "Restaurer le sanctuaire de l'îlot"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "Restaurer la cuisine et la maison du gardien"
+msgid "Restore the landing (the island's first place)"
+msgstr "Restaurer le débarcadère (le premier lieu de l'île)"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "Restaurer le phare : son escalier, sa salle de la lanterne et sa grande lampe"
 
 msgid "Restore the pearl beds"
 msgstr "Restaurer les parcs à perles"
@@ -6695,6 +6698,9 @@ msgstr "Restaurez d'abord les lieux d'avant."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Restaurer la saline et les séchoirs"
+
+msgid "Restore, in this order: %s."
+msgstr "Restaurez, dans cet ordre : %s."
 
 msgid "Restored"
 msgstr "Restauré"

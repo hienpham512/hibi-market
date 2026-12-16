@@ -1950,6 +1950,9 @@ msgstr "点击岛上下一处荒废的地方：付出所需，然后修复。"
 msgid "Click the place and open its Upgrade tab."
 msgstr "点击该店，打开“升级”页。"
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "点击岛上的那个地方：付出所需（钱和材料）后点“修复”；需要达到城镇等级。"
+
 msgid "Click the stall and open Upgrade."
 msgstr "点摊位，打开“升级”。"
 
@@ -4650,9 +4653,6 @@ msgstr "2级：更快，可点两种。"
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "3级：更快；袋满后，他会把鱼送到需要它们的商店、摊位和餐馆。"
 
-msgid "Light the lighthouse's great lamp"
-msgstr "点亮灯塔的巨灯"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
 
@@ -6678,14 +6678,17 @@ msgstr "补货已停止：仓库里没有这家店的货了。去收获或制作
 msgid "Restore"
 msgstr "修复"
 
-msgid "Restore the island's landing"
-msgstr "修复岛上的码头"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "修复岛上的厨房和看守人之家"
 
 msgid "Restore the islet shrine"
 msgstr "修复小岛神祠"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "修复厨房和灯塔守护人之家"
+msgid "Restore the landing (the island's first place)"
+msgstr "修复码头（岛上的第一个地方）"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "修复灯塔：楼梯、灯室和大灯"
 
 msgid "Restore the pearl beds"
 msgstr "修复珍珠养殖筏"
@@ -6695,6 +6698,9 @@ msgstr "先修复它之前的地方。"
 
 msgid "Restore the salt house and the drying racks"
 msgstr "修复盐屋和晾晒架"
+
+msgid "Restore, in this order: %s."
+msgstr "按这个顺序修复：%s。"
 
 msgid "Restored"
 msgstr "已修复"

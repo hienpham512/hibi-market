@@ -17,7 +17,7 @@ static func where(g: GoalData) -> String:
 		return "farm" if kind != "gather" else "forest"
 	if kind in ["level", "helpers_day", "helpers_night", "fishers"] or kind.begins_with("job_"):  # (D903)
 		return ""
-	if kind in ["island_visit", "island_collect", "island_trade", "gather_island"]:  # (D915)
+	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore"] or kind.begins_with("island_places:"):  # (D915; D926)
 		return "island"
 	return "market"
 
@@ -66,6 +66,15 @@ static func steps(g: GoalData) -> Array:
 			["shop", GoalGuide._t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it.")],
 			["build", GoalGuide._t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
 			["egg", GoalGuide._t("Animals give after each meal; a workshop makes what you choose.")]]
+	if kind.begins_with("island_places:"):  # (D926: which places, by name, in order)
+		var names: PackedStringArray = PackedStringArray()
+		for pid: String in kind.trim_prefix("island_places:").split(","):
+			var pd: IslandPlaceData = IslandRules.place(pid)
+			names.append(GameLanguage.t(pd.display_name) if pd != null and not raw else (pd.display_name if pd != null else pid))
+		return [["ship", GoalGuide._t("Press M (or the Map button) and sail to the Lighthouse Island.")],
+			["build", (GoalGuide._t("Restore, in this order: %s.") % ", ".join(names))],
+			["star", GoalGuide._t("Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level.")],
+			["clock", GoalGuide._t("Come back when it is done and Finish it: its person comes home.")]]
 	if kind in ["island_visit", "island_collect", "island_trade", "gather_island"]:  # (D915: the island chapters)
 		var sail: Array = ["ship", GoalGuide._t("Sail to the island: the ticket office at the market's port, or the Map.")]
 		match kind:

@@ -1950,6 +1950,9 @@ msgstr "Нажмите на следующее разрушенное место
 msgid "Click the place and open its Upgrade tab."
 msgstr "Нажмите на место и откройте вкладку «Улучшение»."
 
+msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
+msgstr "Нажмите на место острова: заплатите нужное (монеты и материалы) и Восстановить; нужен уровень города."
+
 msgid "Click the stall and open Upgrade."
 msgstr "Щёлкните прилавок и откройте «Улучшение»."
 
@@ -4650,9 +4653,6 @@ msgstr "Уровень 2: быстрее, можно заказать два в�
 msgid "Level 3: quicker still; with a full bag he walks his fish to the stores, stalls and restaurants that take them."
 msgstr "Уровень 3: ещё быстрее; с полным мешком относит рыбу в лавки, магазины и закусочные, которые её берут."
 
-msgid "Light the lighthouse's great lamp"
-msgstr "Зажечь большой огонь маяка"
-
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
 
@@ -6678,14 +6678,17 @@ msgstr "Пополнение остановлено: на складе нет т
 msgid "Restore"
 msgstr "Восстановить"
 
-msgid "Restore the island's landing"
-msgstr "Восстановить причал острова"
+msgid "Restore the island kitchen and the keeper's house"
+msgstr "Восстановить кухню острова и дом смотрителя"
 
 msgid "Restore the islet shrine"
 msgstr "Восстановить святилище на островке"
 
-msgid "Restore the kitchen and the keeper's house"
-msgstr "Восстановить кухню и дом смотрителя"
+msgid "Restore the landing (the island's first place)"
+msgstr "Восстановить пристань (первое место острова)"
+
+msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
+msgstr "Восстановить маяк: лестницу, фонарную и большую лампу"
 
 msgid "Restore the pearl beds"
 msgstr "Восстановить жемчужные плоты"
@@ -6695,6 +6698,9 @@ msgstr "Сначала восстановите места перед ним."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Восстановить соляной домик и сушильные рамы"
+
+msgid "Restore, in this order: %s."
+msgstr "Восстановите по порядку: %s."
 
 msgid "Restored"
 msgstr "Восстановлено"

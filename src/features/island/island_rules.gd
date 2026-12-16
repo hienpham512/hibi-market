@@ -219,7 +219,7 @@ func _island_finish(r: BackendRequest) -> BackendResult:
 	var d: IslandPlaceData = place(id)
 	(_i(game).restored as Array).append(id)
 	_i(game).erase("working")
-	_yields(game)[id] = game.now()  # (D836: its first basket after one wait)
+	_yields(game)[id] = 0  # (D926: its first basket full at once, its person's welcome: the chapters' "collect" goals; then a wait each)
 	game.add_xp(d.xp)
 	game.record(&"island_restore")
 	game.notify()

@@ -6,8 +6,8 @@
 script = ExtResource("1_g")
 id = &"ch14_landing"
 order = 89
-text = "Restore the island's landing"
-kind = &"island_restore"
+text = "Restore the landing (the island's first place)"
+kind = &"island_places:landing"
 target = 1
 coins = 500
 fox = 15

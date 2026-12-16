@@ -46,6 +46,8 @@ func test_no_step_needs_a_later_one() -> void:
 		assert_true(g.chapter >= last_chapter, "%s: in its chapter's order" % g.id)
 		last_chapter = g.chapter
 		var kind := String(g.kind)
+		if kind.begins_with("island_places:"):  # (D926: named places of the island: a restoration)
+			kind = "island_restore"
 		assert_true(NEEDS.has(kind), "%s: its kind %s is known to the check" % [g.id, kind])
 		var ok: bool = false
 		for need: String in NEEDS.get(kind, []):

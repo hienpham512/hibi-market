@@ -543,6 +543,8 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "plots", "item": ""}
 	if String(g.kind).begins_with("job_"):  # (D903: the farm helpers in Staff)
 		return {"kind": "staff", "item": "2"}
+	if String(g.kind).begins_with("island_places:"):  # (D926: to the island, at the next place)
+		return {"kind": "island", "item": ""}
 	return {}
 
 
@@ -653,8 +655,8 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 					line.accept_event()
 					go_step.call())
 		w.row(line)
-	if String(g.kind) == "island_restore":  # (D925, the owner: "this task isn't clear: which one to restore?")
-		_island_places_list(w)
+	if String(g.kind) == "island_restore" or String(g.kind).begins_with("island_places:"):  # (D925, D926)
+		_island_places_list(w, String(g.kind).trim_prefix("island_places:").split(",") if String(g.kind).begins_with("island_places:") else PackedStringArray())
 	var as_task: Dictionary = _goal_as_task(g)  # (D779, the owner: "the chapter window should have the button too")
 	if not as_task.is_empty():
 		_task_goes(w, as_task)
@@ -795,6 +797,8 @@ static func goal_icon(g: GoalData) -> String:
 		return kind.trim_prefix("make_")
 	if kind.begins_with("job_"):  # (D903)
 		return "person"
+	if kind.begins_with("island_places:"):  # (D926)
+		return "build"
 	# (D851: a tree goal shows the tree (or its fruit), a farm building goal the building: "Plant a yuzu tree" had none)
 	if kind.begins_with("plant_") and GoalGuide.is_tree(kind.trim_prefix("plant_")):
 		var tid: String = kind.trim_prefix("plant_")
@@ -8689,11 +8693,12 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 
 ## D925: the island's places in their order: restored (✓), being restored (its time left), the next one (what it
 ## asks, its Go there: to it on the island, the arrow over it), and the ones after (their level).
-func _island_places_list(w: CatalogWindow) -> void:
+func _island_places_list(w: CatalogWindow, these: PackedStringArray = PackedStringArray()) -> void:
 	w.row(_plain(tr("The island's places"), 11, Color(UiPanel.TEXT, 0.7)))
 	for d: IslandPlaceData in IslandRules.places():
 		var id: String = String(d.id)
 		var st: String = IslandRules.status(game, id)
+		var this_goal: bool = these.has(id)  # (D926: the goal's own places: marked)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 10)
 		var mark: String = {"done": "check", "working": "clock", "ready": "star", "open": "build", "level": "star", "later": "land"}.get(st, "land")
@@ -8707,7 +8712,7 @@ func _island_places_list(w: CatalogWindow) -> void:
 		var words: String = {"done": tr("Restored"), "working": tr("Being restored: %s left") % _time(IslandRules.left(game)),
 			"ready": tr("Ready to finish"), "open": tr("Next to restore"), "level": tr("Next: opens at Town level %d") % d.unlock_level,
 			"later": tr("Later")}.get(st, "")
-		var name_l: Label = _plain(tr(d.display_name) + "  ·  " + words, 11,
+		var name_l: Label = _plain(("▶ " if this_goal else "") + tr(d.display_name) + "  ·  " + words, 11,
 			Color("ffd27a") if st in ["open", "ready"] else (UiStyle.GOOD if st == "done" else Color(UiPanel.TEXT, 0.6)))
 		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(name_l)

@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch18_lighthouse"
 order = 102
-text = "Light the lighthouse's great lamp"
-kind = &"island_restore"
-target = 10
+text = "Restore the lighthouse: its stair, its lamp room and its great lamp"
+kind = &"island_places:lighthouse_stair,lighthouse_room,lighthouse_lamp"
+target = 3
 coins = 3000
 fox = 60
 xp = 0

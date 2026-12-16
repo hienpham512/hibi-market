@@ -9536,3 +9536,16 @@ isn't clear: I don't know which to restore". A restoration goal's guide lists th
 restored (✓), being restored (its time left), ready to finish, the next to restore (gold, with Go there), the next
 waiting for a level, later; Go there (and the task's Sail to the island) sails to the island, centres on that place
 and points the arrow at it (no ship yet: the ticket office).
+
+## D926 — Every island chapter task says what to do (16 Dec 2026)
+The owner: "all the tasks in the island's chapters need to be clear: check everything". The restorations counted every
+place restored (the salt house goal said 2/3 with the landing in it): each is now its own places by name
+(`island_places:<id>,<id>`, state: how many of those are restored): "Restore the landing (the island's first place)",
+"the salt house and the drying racks" (2), "the islet shrine", "the pearl beds", "the island kitchen and the keeper's
+house" (2), "the lighthouse: its stair, its lamp room and its great lamp" (3); their guide names the places in order
+("Restore, in this order: …"), how (pay, Restore, its Town level, Finish), and lists every place with the goal's own
+marked (▶) and Go there to the next. The island chapters wait for their first place's Town level (14: 10, 15: 11,
+16: 13, 17: 14, 18: 15) as 13 does. A restored place's first basket is full at once (its person's welcome), so
+"Collect the landing's catch" can be done right after it: then a wait each time. The others (charter the ship, sail
+there, gather, trade, collect, prayers, level 20) were made clear by D915 and checked. test_chapter_order and
+test_island_rules follow.
