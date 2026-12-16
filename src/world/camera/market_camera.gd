@@ -130,13 +130,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			yaw_offset += motion.relative.x * DRAG_TURN_SPEED
 			_tilt(motion.relative.y * DRAG_TILT_SPEED)
 	elif event is InputEventPanGesture:
-		# D873 (the owner: "on a laptop I can't zoom in and out"): two fingers up and down zoom, like a mouse's wheel;
-		# sideways they move the camera (dragging with a finger still moves it any way)
-		var g := event as InputEventPanGesture
-		if absf(g.delta.y) >= absf(g.delta.x):
-			zoom_by(g.delta.y * 0.35)
-		else:
-			pan_by(Vector2(g.delta.x, 0.0) * _metres_per_pixel() * 12.0)
+		# D877 (the owner: "on the laptop's pad, two fingers move the camera like WASD; zoom is two fingers apart and
+		# together"): a two-finger move pans every way (D873's up/down zoom undone); the pinch zooms
+		pan_by((event as InputEventPanGesture).delta * _metres_per_pixel() * 12.0)
 	elif event is InputEventMagnifyGesture:  # (pinch to zoom; D873: stronger)
 		zoom_by((1.0 - (event as InputEventMagnifyGesture).factor) * 14.0)
 	# (Q / E turn while held: see _process)

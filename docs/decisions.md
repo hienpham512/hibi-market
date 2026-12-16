@@ -9200,3 +9200,8 @@ The owner: "entering the game, open the challenges if the chapter is not availab
 done and the next chapter waits for its Town level (D870), the goals card shows the day's challenges by itself
 (`hud.show_view`), on entering the game and whenever it comes to that; once the player presses Chapters or
 Challenges, their choice is kept for the session (`view_chosen`).
+
+## D877 — The laptop's pad: two fingers move, the pinch zooms (16 Dec 2026)
+The owner: "fix the pad on the laptop: two fingers move like WASD, and zoom in and out is two fingers apart and
+together". D873's two-finger up/down zoom is undone: a two-finger move pans the camera every way (in fishing it turns
+the view); the pinch zooms (D873's stronger pinch kept).

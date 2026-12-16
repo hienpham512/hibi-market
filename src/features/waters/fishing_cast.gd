@@ -569,12 +569,9 @@ func _screen_input(e: InputEvent) -> void:
 	if e is InputEventMagnifyGesture:  # (D873: a laptop's trackpad: pinch zooms)
 		_zoom((1.0 - (e as InputEventMagnifyGesture).factor) * 40.0)
 		return
-	if e is InputEventPanGesture:  # (two fingers: up and down zoom, sideways turn the view)
+	if e is InputEventPanGesture:  # (D877: two fingers move the view, as the keys do; the pinch zooms)
 		var pg := e as InputEventPanGesture
-		if absf(pg.delta.y) >= absf(pg.delta.x):
-			_zoom(pg.delta.y * 1.5)
-		else:
-			_turn(-pg.delta.x * 0.03, 0.0)
+		_turn(-pg.delta.x * 0.03, -pg.delta.y * 0.02)
 		return
 	var mm := e as InputEventMouseMotion
 	if mm != null and (_pressing or (mm.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0):
