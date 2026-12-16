@@ -4,7 +4,7 @@ extends CanvasLayer
 ## D693 (the owner: "the rare-catch celebration needs to be our own art, in a Japanese style: redraw it"): the catch on a
 ## sheet of washi (deckled edges, its fibres), an ink-brushed border (a gold band inside it from rare up), the catch on an
 ## ink-wash ensō, its name brushed in ink, a red hanko seal with its rarity's kanji (並 良 稀 極 伝) and the rarity's word,
-## "New!" stamped in red the first time, its price. From rare up the sheet pops in bigger, sakura petals drift down,
+## a green 新 seal beside its name the first time (D988), its price. From rare up the sheet pops in bigger, sakura petals drift down,
 ## and from epic up gold leaf flecks fall with them. Closes on a click or its ✕ (never by itself); one at a time.
 
 signal closed
@@ -21,6 +21,7 @@ const PAPER := Color(0.95, 0.91, 0.82)
 const INK := Color(0.13, 0.1, 0.09)
 const SHU := Color(0.78, 0.18, 0.13)
 const GOLD := Color(0.86, 0.68, 0.3)
+const MIDORI := Color(0.18, 0.52, 0.32)  # (D988: tokiwa green, the "new" seal's)
 
 var item: ItemData
 var count: int = 1
@@ -98,7 +99,33 @@ func _ready() -> void:
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	enso.add_child(pic)
 	var name_l: Label = _ink(tr(item.display_name) + ("  ×%d" % count if count > 1 else ""), 18, INK)
-	col.add_child(name_l)
+	# D988 (the owner: "a catch never caught before: a Japanese-style 'new' mark in green next to it"): a green seal
+	# with 新 beside its name, set a little crooked like a hand-pressed stamp (it was a red "New!" under the price)
+	if first:
+		var name_row := HBoxContainer.new()
+		name_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		name_row.add_theme_constant_override(&"separation", 10)
+		name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var fs: int = name_l.get_theme_font_size(&"font_size")
+		var wide: float = name_l.get_theme_font(&"font").get_string_size(name_l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if wide > 230.0:  # (a long name, in some languages: it wraps beside the seal, inside the sheet)
+			name_l.custom_minimum_size = Vector2(230, 0)
+		else:
+			name_l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		name_row.add_child(name_l)
+		var fresh := _Hanko.new()
+		fresh.text = "新"
+		fresh.colour = MIDORI
+		fresh.tooltip_text = tr("New!")
+		fresh.custom_minimum_size = Vector2(32, 32)
+		fresh.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fresh.pivot_offset = Vector2(16, 16)
+		fresh.rotation = 0.14
+		fresh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		name_row.add_child(fresh)
+		col.add_child(name_row)
+	else:
+		col.add_child(name_l)
 	var seal_row := HBoxContainer.new()
 	seal_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	seal_row.add_theme_constant_override(&"separation", 10)
@@ -118,10 +145,6 @@ func _ready() -> void:
 	worth.alignment = BoxContainer.ALIGNMENT_CENTER
 	worth.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(worth)
-	if first:  # (stamped in red, a little crooked)
-		var stamp: Label = _ink(tr("New!"), 15, SHU)
-		stamp.rotation = -0.12
-		col.add_child(stamp)
 	sheet.pivot_offset = Vector2(180, 230)
 	sheet.scale = Vector2.ONE * (0.35 if rank >= 2 else 0.75)
 	sheet.rotation = -0.05
@@ -269,10 +292,11 @@ class _Enso extends Control:
 ## A red hanko seal: a square of vermilion, a pale rim, the kanji in the middle.
 class _Hanko extends Control:
 	var text: String = ""
+	var colour: Color = FishCatchCard.SHU
 
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
-		draw_rect(r, FishCatchCard.SHU, true)
+		draw_rect(r, colour, true)
 		draw_rect(r.grow(-3.0), Color(1, 0.92, 0.86, 0.85), false, 1.5)
 		var font: Font = UiStyle.TITLE_FONT
 		var fs: int = int(size.y * 0.62)

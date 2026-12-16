@@ -10047,3 +10047,8 @@ The owner's screenshot (Sell 10 Purin's details): "a tip on this kind of task: p
 A sell challenge's details (one good, a family of shops, any goods) have a Tip line: on sale, customers take a good
 first, the more off the sooner; for one good its Sale button (the sale slider) sits on that line. Seen:
 tools/smoke/d987_sale_tip.gd.
+
+## D988 — A first catch: a green 新 seal beside its name (16 Dec 2026)
+The owner: "on the catch card, one never caught before: a Japanese-style 'new' mark in green next to the catch". The
+catch card's first-time "New!" (red, under the price) is now a green hanko (tokiwa green) with 新 beside the catch's
+name; a long name wraps beside it. Seen: tools/smoke/d988_new_catch.gd (Ayu; Sunken treasure chest).
