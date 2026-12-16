@@ -1899,6 +1899,9 @@ msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "点击田地旁边灰色的（未解锁）地块：会打开“出售的土地”；买下一块地（每买一块，下一块更贵）。"
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "点击动物饿了的棚舍，选择“喂食”：会用仓库里的饲料。"
 
@@ -4218,6 +4221,9 @@ msgstr "它还在制作东西：请先领取成品。"
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "风大：轻便座椅和阳伞不能用。"
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "它会立刻并入你的田地：翻土并种植。"
+
 msgid "It needs"
 msgstr "所需"
 
@@ -5769,6 +5775,9 @@ msgstr "在水上"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "开：清单上的商品卖完且仓库也没有时，店员会换上本摊的其他商品，继续售卖。关：店员严格按你设的清单。"
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "整片田地都归你后，“出售的土地”里会有“放置地块”：可在农场任意地方放更多地块。"
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "雇了作物管理员（员工）后，他会替你翻地、种植和收获。"
 
@@ -6179,9 +6188,6 @@ msgstr "在市场摆放装饰、灯笼和景点。"
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "放在自己的土地上，然后点它设定菜单。"
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "放在农场的土地上，然后翻地、种下。"
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "放下它：镇上每一处名胜都算数，还会提升氛围。"
@@ -7817,9 +7823,6 @@ msgstr "貉"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "点“建造”（G），打开“桥”。"
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "点“建造”（G），打开“土地”：买一块田。"
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "点“建造”（G），打开“餐馆”。"

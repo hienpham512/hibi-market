@@ -1899,6 +1899,9 @@ msgstr "Klicke eine Angelstelle an einem geöffneten Gewässer an und angle, ode
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Klick auf eine Ware, um eine zum Grundpreis zu verkaufen. Bestellungen zahlen mehr."
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "Klick auf ein graues (gesperrtes) Beet neben deinem Feld: Land zu verkaufen öffnet sich; kauf das nächste Beet (jedes macht das nächste teurer)."
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "Klicke auf einen Stall mit hungrigen Tieren und wähle Füttern: das Futter kommt aus dem Lager."
 
@@ -4218,6 +4221,9 @@ msgstr "Es stellt noch etwas her: Hol zuerst seine Arbeit ab."
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Es ist windig: leichte Sitze und Sonnenschirme gehen nicht."
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "Es gehört sofort zu deinem Feld: umgraben und bepflanzen."
+
 msgid "It needs"
 msgstr "Benötigt"
 
@@ -5769,6 +5775,9 @@ msgstr "Auf dem Wasser"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "An: Ist eine Ware der Liste ausverkauft und das Lager leer, setzt der Verkäufer eine andere Ware des Stands an ihre Stelle, damit weiter verkauft wird. Aus: Der Verkäufer hält sich genau an deine Liste."
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "Gehört dir das ganze Feld, bietet Land zu verkaufen Beete platzieren: weitere Beete überall auf deinem Hof."
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Stellst du einen Feldhüter ein (Personal), gräbt, pflanzt und erntet er für dich."
 
@@ -6179,9 +6188,6 @@ msgstr "Stelle Dekorationen, Laternen und Attraktionen auf dem Markt auf."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Stell es auf dein Land, klicke es an und lege die Speisekarte fest."
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "Leg es auf dein Hofland, dann umgraben und bepflanzen."
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "Stell sie auf: jede Attraktion in der Stadt zählt und hebt die Stimmung."
@@ -7817,9 +7823,6 @@ msgstr "Marderhund"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "Tippe auf Bauen (G) und öffne Brücken."
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "Tippe auf Bauen (G) und öffne Land: kaufe ein Beet."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Tippe auf Bauen (G) und öffne Restaurants."

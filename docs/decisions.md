@@ -9674,3 +9674,11 @@ hired he still stands a step up the bank, on dry ground.
 The owner: "the helper-left notification should be in the notification list as well". D936's notice popped up on
 screen only (pop-ups are kept out of the bell's list, D598); `staff_left` now pops up and is listed (unread, a click
 opens Staff), Notifications.LISTED_TOO.
+
+## D944 — "Buy field plots" says how it is done (16 Dec 2026)
+The owner's screenshot (chapter 8, "Buy 2 more field plots": "Tap Build (G) and open Land: buy a field plot. Place it
+on your farm land"): "change the instructions: first tell the player to click the locked plots nearby, then the
+others; check how it really works". As the game does it: click a greyed-out plot by the field (Land for sale opens,
+the next plot bought, each dearer), it joins the field at once (till, plant); once the whole field is the player's,
+Land for sale's Place plots sets more anywhere on the farm land. The goal's Buy plots (and its step's →) now travels to
+the farm, centres on the next locked plot and points the arrow at it (the field all bought: Land for sale).

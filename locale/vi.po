@@ -1899,6 +1899,9 @@ msgstr "Nhấn chỗ câu ở vùng nước đã mở và câu, hoặc đặt b�
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "Nhấn vào ô đất xám (bị khóa) cạnh ruộng: Đất bán sẽ mở; mua ô tiếp theo (mỗi ô mua làm ô sau đắt hơn)."
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "Nhấp vào chuồng có vật nuôi đói và chọn Cho ăn: thức ăn lấy từ kho."
 
@@ -4218,6 +4221,9 @@ msgstr "Nó vẫn đang làm dở: hãy nhận thành phẩm trước."
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Trời gió: không dùng được ghế nhẹ và dù che."
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "Nó nhập ngay vào ruộng: xới đất và gieo trồng."
+
 msgid "It needs"
 msgstr "Cần"
 
@@ -5769,6 +5775,9 @@ msgstr "Trên mặt nước"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "Bật: khi một món trong danh sách bán hết và kho cũng hết, người bán thay bằng món khác của quầy để tiếp tục bán. Tắt: người bán giữ nguyên danh sách của bạn."
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "Khi cả ruộng là của bạn, Đất bán có Đặt ô đất: thêm ô ở bất cứ đâu trên đất trại."
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Thuê người trông ruộng (Nhân viên), họ sẽ xới, gieo và thu hoạch thay bạn."
 
@@ -6179,9 +6188,6 @@ msgstr "Đặt đồ trang trí, đèn lồng và điểm tham quan ở chợ."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Đặt trên đất của bạn, rồi nhấn vào và đặt thực đơn."
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "Đặt trên đất trang trại, rồi xới và gieo."
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "Đặt nó xuống: mọi điểm tham quan trong phố đều được tính và tăng bầu không khí."
@@ -7817,9 +7823,6 @@ msgstr "Lửng chó"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "Nhấn Xây (G) và mở Cầu."
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "Nhấn Xây (G) và mở Đất: mua một ô ruộng."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Nhấn Xây (G) và mở Quán ăn."

@@ -1899,6 +1899,9 @@ msgstr "開いた水辺の釣り場をクリックして釣るか、魚の罠を
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "畑の隣の灰色の（ロックされた）区画をクリック：「土地の販売」が開くので、次の区画を買います（買うたびに次が高くなります）。"
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "お腹をすかせた動物の小屋をクリックして「えさ」を選びます：倉庫のえさを使います。"
 
@@ -4218,6 +4221,9 @@ msgstr "まだ何かを作っています。先にできたものを受け取っ
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "風が強い：軽い席や日傘は使えません。"
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "すぐ畑に加わります：耕して植えましょう。"
+
 msgid "It needs"
 msgstr "必要なもの"
 
@@ -5769,6 +5775,9 @@ msgstr "水の上"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "オン：品書きの品が売り切れて蔵にもないとき、売り子がこの店の別の品に入れ替えて、売り続けます。オフ：売り子はあなたの品書きをそのまま守ります。"
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "畑がすべて自分のものになると、「土地の販売」に「区画を置く」が出ます：農場のどこにでも区画を置けます。"
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "作物番（働き手）を雇えば、耕して植えて収穫してくれます。"
 
@@ -6179,9 +6188,6 @@ msgstr "市場に飾り、灯籠、名所を置きます。"
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "自分の土地に置き、クリックして献立を決めます。"
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "農場の土地に置き、耕して植えます。"
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "置きましょう：町に建っている名所がすべて数えられ、雰囲気も上がります。"
@@ -7817,9 +7823,6 @@ msgstr "タヌキ"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "「建てる」（G）で「橋」を開きます。"
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "「建てる」（G）で「土地」を開き、畑を買います。"
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "「建てる」（G）で「食事処」を開きます。"

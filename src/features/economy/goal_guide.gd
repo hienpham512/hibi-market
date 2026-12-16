@@ -211,10 +211,11 @@ static func steps(g: GoalData) -> Array:
 				["shop", GoalGuide._t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens and buy one.")],
 				["build", GoalGuide._t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
 				["egg", GoalGuide._t("Feed the animals: they give after each meal.")]]
-		"farm_plots":
+		"farm_plots":  # (D944, the owner: "first click the locked plots nearby, then the others": as the game does it)
 			return [to_farm,
-				["build", GoalGuide._t("Tap Build (G) and open Land: buy a field plot.")],
-				["seed_bag", GoalGuide._t("Place it on your farm land, then till and plant it.")]]
+				["land", GoalGuide._t("Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer).")],
+				["seed_bag", GoalGuide._t("It joins your field at once: till it and plant it.")],
+				["plus", GoalGuide._t("Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land.")]]
 		"helpers_day", "helpers_night":
 			return [["person", GoalGuide._t("Tap Staff in the Toolkit and open Farm helpers.")],
 				["moon" if kind == "helpers_night" else "day", GoalGuide._t("Choose By night: the tsukumo work from 7 pm to 5 am.") if kind == "helpers_night"

@@ -1899,6 +1899,9 @@ msgstr "Щёлкните место для рыбалки на открытой 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "Нажмите на серую (закрытую) грядку рядом с полем: откроется «Земля на продажу»; купите следующую (каждая делает следующую дороже)."
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "Нажмите на загон с голодными животными и выберите «Покормить»: корм берётся со склада."
 
@@ -4218,6 +4221,9 @@ msgstr "Здесь ещё что-то делается: сначала забе�
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Ветрено: лёгкие сиденья и зонтики не используются."
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "Она сразу становится частью поля: вскопайте и посадите."
+
 msgid "It needs"
 msgstr "Нужно"
 
@@ -5769,6 +5775,9 @@ msgstr "На воде"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "Вкл.: если товар из списка распродан и на складе его нет, продавец ставит вместо него другой товар лавки, чтобы торговля шла. Выкл.: продавец строго держится вашего списка."
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "Когда всё поле ваше, в «Земле на продажу» появится «Поставить грядки»: где угодно на ферме."
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Наймите смотрителя посевов («Работники»): он вскопает, посадит и соберёт за вас."
 
@@ -6179,9 +6188,6 @@ msgstr "Ставьте украшения, фонари и достоприме�
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Поставьте на своей земле, потом щёлкните и задайте меню."
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "Поставьте на земле фермы, потом вскопайте и засейте."
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "Поставьте: каждая достопримечательность в городе засчитывается и поднимает атмосферу."
@@ -7817,9 +7823,6 @@ msgstr "Тануки"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "Нажмите «Строить» (G) и откройте «Мосты»."
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "Нажмите «Строить» (G) и откройте «Земля»: купите грядку."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Нажмите «Строить» (G) и откройте «Харчевни»."

@@ -1899,6 +1899,9 @@ msgstr "열린 물가의 낚시터를 클릭해 낚거나 통발을 놓으세요
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "밭 옆의 회색(잠긴) 구획을 클릭: '판매 중인 땅'이 열려요. 다음 구획을 사세요(살 때마다 다음 것이 비싸져요)."
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "배고픈 동물의 우리를 클릭하고 먹이 주기를 고르세요: 창고의 먹이를 씁니다."
 
@@ -4218,6 +4221,9 @@ msgstr "아직 무언가를 만들고 있어요. 먼저 결과물을 받으세�
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "바로 밭에 합쳐져요: 갈고 심으세요."
+
 msgid "It needs"
 msgstr "필요한 것"
 
@@ -5769,6 +5775,9 @@ msgstr "물 위에"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "켜기: 목록의 상품이 다 팔리고 창고에도 없으면 판매원이 이 가게의 다른 상품으로 바꿔 계속 팔아요. 끄기: 판매원이 당신의 목록을 그대로 지켜요."
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "밭 전체가 내 것이 되면 '판매 중인 땅'에 '구획 놓기'가 생겨요: 농장 어디에나 구획을 더 놓을 수 있어요."
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "작물 관리인(직원)을 고용하면 갈고 심고 수확해 줘요."
 
@@ -6179,9 +6188,6 @@ msgstr "시장에 장식, 등불, 명소를 놓으세요."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "내 땅에 놓고, 클릭해서 메뉴를 정하세요."
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "농장 땅에 놓고, 갈아서 심으세요."
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "놓으세요: 마을에 있는 명소는 모두 세어지고 분위기도 올라가요."
@@ -7817,9 +7823,6 @@ msgstr "너구리"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "건설(G)에서 다리를 여세요."
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "건설(G)에서 땅을 열고 밭을 사세요."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "건설(G)에서 식당을 여세요."

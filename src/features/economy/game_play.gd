@@ -12968,13 +12968,21 @@ func _task_go_list(t: Dictionary) -> Array:
 			goes.append([tr("Open %s") % building_name(fb_id), "build", func() -> void:
 				close_window()
 				_go_farm_building(fb_id)])
-		"land_board":  # (D785: the farm's land board, to buy plots)
+		"land_board":  # (D785: the farm's land board, to buy plots; D944: to the next locked plot, the arrow over it)
 			goes.append([tr("Buy plots"), "land", func() -> void:
 				close_window()
-				places.switch_to(&"farm")
+				await _arrive(&"farm")
 				var fm := places.places.get(&"farm") as FarmBase
-				if fm != null:
-					open_land_board(fm, false)])
+				if fm == null or fm.layout == null:
+					return
+				var next: int = MarketRules.first_unbought(game, false)
+				for i: int in mini(fm.layout.pieces.size(), fm.piece_nodes.size()):
+					if fm.layout.pieces[i].kind == PlacePiece.Kind.FIELD and field_ordinal(fm, i) == next and fm.piece_nodes[i] != null:
+						fm.camera.target_position = Vector3(fm.piece_nodes[i].position.x, 0.0, fm.piece_nodes[i].position.z)
+						fm.camera.target_zoom = minf(fm.camera.target_zoom, 0.3)
+						_point_world(fm.piece_nodes[i])
+						return
+				open_land_sale(false)])  # (the whole field is yours: Land for sale, Place plots)
 		"upgrade_any":  # (D784: each of the player's shops still below its top level, its Upgrade tab; none: the market shop)
 			if market != null and market.layout != null:
 				for slot: BuildingSlot in market.layout.buildings:

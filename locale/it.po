@@ -1899,6 +1899,9 @@ msgstr "Clicca un punto di pesca su un'acqua aperta e pesca, o metti una nassa."
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Clicca un prodotto per venderne uno al prezzo base. Gli ordini pagano di più."
 
+msgid "Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer)."
+msgstr "Clicca un appezzamento grigio (bloccato) accanto al tuo campo: si apre Terreno in vendita; compra il prossimo (ognuno rende più caro il successivo)."
+
 msgid "Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse."
 msgstr "Clicca un recinto con animali affamati e scegli Nutri: usa il mangime del magazzino."
 
@@ -4218,6 +4221,9 @@ msgstr "Sta ancora producendo qualcosa: prima ritira il suo lavoro."
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "C'è vento: sedili leggeri e ombrelloni non si possono usare."
 
+msgid "It joins your field at once: till it and plant it."
+msgstr "Si unisce subito al campo: zappalo e pianta."
+
 msgid "It needs"
 msgstr "Serve"
 
@@ -5769,6 +5775,9 @@ msgstr "Sull'acqua"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "Attivo: se un articolo della lista è esaurito e il magazzino non ne ha, il venditore mette un altro articolo della bancarella al suo posto, per continuare a vendere. Spento: il venditore rispetta la tua lista così com'è."
 
+msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
+msgstr "Quando tutto il campo è tuo, Terreno in vendita offre Posiziona appezzamenti: altri ovunque nella fattoria."
+
 msgid "Once you hire a crop keeper (Staff), they till, plant and harvest for you."
 msgstr "Assumi un custode dei campi (Personale): zappa, semina e raccoglie per te."
 
@@ -6179,9 +6188,6 @@ msgstr "Metti decorazioni, lanterne e attrazioni al mercato."
 
 msgid "Place it on land you own, then click it and set its menu."
 msgstr "Mettilo sul tuo terreno, poi cliccalo e imposta il menu."
-
-msgid "Place it on your farm land, then till and plant it."
-msgstr "Mettilo sulla fattoria, poi zappalo e semina."
 
 msgid "Place it: every attraction standing in the town counts, and raises its atmosphere."
 msgstr "Piazzala: ogni attrazione in città conta e alza l'atmosfera."
@@ -7817,9 +7823,6 @@ msgstr "Tanuki"
 
 msgid "Tap Build (G) and open Bridges."
 msgstr "Tocca Costruisci (G) e apri Ponti."
-
-msgid "Tap Build (G) and open Land: buy a field plot."
-msgstr "Tocca Costruisci (G) e apri Terreno: compra un appezzamento."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Tocca Costruisci (G) e apri Ristoranti."
