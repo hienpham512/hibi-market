@@ -1016,8 +1016,80 @@ def purple_carrot(st, rnd):
 
 
 def ancient_tea(st, rnd):
-    tea_leaves(st, rnd)
-    _recolour_plain("TeaLeaf", rgb(46, 96, 58))
+    """D981 (the owner: "ancient tea and tea leaves look identical, redraw the ancient tea"): not a clipped bush but an
+    old wild tea TREE: a thick, gnarled, leaning trunk with grey-green lichen patches and moss at its foot, a few
+    crooked limbs forking out, an open umbrella crown of large, dark, leathery leaves in clusters at the limbs' ends
+    (no flat clipped top), and, ripe, white tea flowers with golden centres and a few round green seed pods."""
+    if st == 0:
+        return sprout(rnd, rgb(70, 120, 70))
+    bark, old_bark = rgb(92, 74, 60), rgb(74, 62, 54)
+    lichen, moss = rgb(150, 164, 128), rgb(96, 128, 62)
+    h = (0.15, 0.27, 0.34)[st - 1]  # (a tall trunk under an umbrella crown: its gnarled trunk in view)
+    lean = rnd.uniform(0, math.tau)
+    ld = Vector((math.cos(lean), math.sin(lean), 0.0))
+    # the trunk: thick at the foot, twisting and leaning as it rises
+    trunk_pts = [Vector((0, 0, 0.0)), ld * 0.012 + Vector((0.006, -0.004, h * 0.3)), ld * 0.03 + Vector((-0.008, 0.006, h * 0.58)),
+                 ld * 0.024 + Vector((0, 0, h * 0.78))]
+    trunk = vine("AncientTrunk", trunk_pts, (0.014, 0.022, 0.026)[st - 1], 0.009, old_bark, per=4, verts=9)
+    for i in range(3 + st):  # (knots and burls on the old trunk)
+        at = trunk[rnd.randrange(1, len(trunk) - 2)]
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.006, 0.011)
+        ball(f"AncientKnot{i}", tuple(at + Vector((math.cos(a), math.sin(a), 0)) * r * 1.2), (r, r, r * 0.8), bark, subdiv=1)
+    for i in range(4 + 2 * st):  # (lichen patches on the bark, flat discs hugging it)
+        at = trunk[rnd.randrange(0, len(trunk) - 1)]
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.005, 0.009)
+        ball(f"AncientLichen{i}", tuple(at + Vector((math.cos(a), math.sin(a), 0)) * 0.013), (r, r, r * 0.35), lichen, subdiv=1)
+    for i in range(5 + st):  # (moss round its foot, over the roots)
+        a = i * math.tau / (5 + st) + rnd.uniform(-0.3, 0.3)
+        rr = rnd.uniform(0.02, 0.04)
+        ball(f"AncientMoss{i}", (math.cos(a) * rr, math.sin(a) * rr, 0.004), (0.014, 0.014, 0.006), moss, subdiv=1)
+    for i in range(4):  # (roots spreading over the soil)
+        a = i * math.tau / 4 + rnd.uniform(-0.3, 0.3)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        vine(f"AncientRoot{i}", [Vector((0, 0, 0.012)), d * 0.03 + Vector((0, 0, 0.004)), d * 0.05 + Vector((0, 0, -0.004))], 0.007, 0.003,
+             old_bark, per=2, verts=6)
+    # crooked limbs forking out from the top of the trunk, each ending in a cluster of big dark leaves
+    top = trunk[-1]
+    n_limbs = 2 + st
+    crown_w = (0.09, 0.17, 0.22)[st - 1]
+    ends = []
+    for b in range(n_limbs):
+        a = b * math.tau / n_limbs + rnd.uniform(-0.35, 0.35)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        kink = d * crown_w * 0.45 + Vector((0, 0, h * 0.12)) + Vector((-d.y, d.x, 0)) * rnd.uniform(-0.02, 0.02)
+        end = d * crown_w * rnd.uniform(0.8, 1.0) + Vector((0, 0, h * rnd.uniform(0.0, 0.1)))
+        path = vine(f"AncientLimb{b}", [top, top + kink, top + end], 0.0085, 0.0035, bark, per=3, verts=7)
+        ends.append((path[-1], a))
+        for t in (0.4, 0.7):  # (side twigs from each limb)
+            at = path[int(t * (len(path) - 1))]
+            sa = a + rnd.choice((-1, 1)) * rnd.uniform(0.7, 1.1)
+            sd = Vector((math.cos(sa), math.sin(sa), 0))
+            tip = at + sd * crown_w * 0.4 + Vector((0, 0, h * 0.14))
+            vine(f"AncientTwig{b}_{int(t * 10)}", [at, at.lerp(tip, 0.5) + Vector((0, 0, 0.01)), tip], 0.004, 0.002, bark, per=2, verts=5)
+            ends.append((tip, sa))
+    dark, glossy = Vector(rgb(30, 70, 44)), Vector(rgb(56, 104, 58))
+    for e, (at, a) in enumerate(ends):  # (a loose rosette of large leathery leaves at each end: an open, layered crown)
+        n = (6, 9, 11)[st - 1]
+        for j in range(n):
+            yaw = a + j * math.tau / n + rnd.uniform(-0.25, 0.25)
+            col = tuple(dark.lerp(glossy, rnd.uniform(0.0, 1.0)))
+            lift = Vector((math.cos(yaw), math.sin(yaw), 0)) * rnd.uniform(0.0, 0.02) + Vector((0, 0, rnd.uniform(-0.01, 0.012)))
+            rleaf(f"AncientLeaf{e}_{j}", tuple(at + lift), yaw, rnd.uniform(1.05, 1.5), rnd.uniform(0.085, 0.11), 0.042, col, bend=0.35,
+                  cup=0.22, wave=0.06, pucker=0.003, rows=5, cols=4, prof=_ellipse_leaf, tex="leafvein_a", seed=(e * 3 + j) % 13,
+                  tip_mix=0.02, teeth=9, teeth_amt=0.12)
+    if st >= 2:  # (buds; ripe, open white flowers with a golden heart, and round seed pods)
+        for f, (at, a) in enumerate(ends[: (3 if st == 2 else 7)]):
+            off = Vector((math.cos(a + 0.8), math.sin(a + 0.8), 0)) * 0.018 + Vector((0, 0, 0.012))
+            if st == 2:
+                ball(f"AncientBud{f}", tuple(at + off), (0.006, 0.006, 0.007), rgb(206, 220, 170), subdiv=1)
+            else:
+                flower(f"AncientFlower{f}", tuple(at + off), 0.016, rgb(252, 248, 236), rgb(240, 196, 70), 6)
+        if st == 3:
+            for f, (at, a) in enumerate(ends[1::2][:4]):
+                off = Vector((math.cos(a - 0.9), math.sin(a - 0.9), 0)) * 0.016 - Vector((0, 0, 0.008))
+                ball(f"AncientPod{f}", tuple(at + off), (0.009, 0.009, 0.008), rgb(96, 132, 72), subdiv=2)
 
 
 def edamame(st, rnd):
@@ -1027,12 +1099,42 @@ def edamame(st, rnd):
 
 
 def napa_cabbage(st, rnd):
-    """Winter: a tall napa cabbage, its pale crinkled head standing upright."""
-    cabbage(st, rnd)
-    for o, _ in PARTS:
-        o.scale.z *= 1.5
-        o.location.z *= 1.5
-    _recolour("CabbageHead", rgb(214, 228, 170))
+    """D981 (the owner: "cabbage and napa cabbage look identical, redraw the napa cabbage"): a real hakusai: a TALL
+    upright head (twice as tall as wide) of long leaves wrapped tight round each other, each with a broad flat white
+    midrib up its middle and a pale, crinkled yellow-green blade that frills open at the top; round its foot a few loose
+    darker outer leaves leaning out (not the round cabbage's flat spreading rosette)."""
+    if st == 0:
+        return sprout(rnd, rgb(150, 196, 120))
+    mound(0.2)
+    hh = (0.13, 0.24, 0.32)[st - 1]   # the head's height
+    hr = (0.04, 0.065, 0.08)[st - 1]  # its radius
+    rib = rgb(246, 244, 226)
+    if st >= 2:
+        core = ball("NapaCore", (0, 0, hh * 0.45), (hr * 0.7, hr * 0.7, hh * 0.45), rgb(236, 238, 196))
+        keepout((0, 0, hh * 0.45), (hr * 0.72, hr * 0.72, hh * 0.47), margin=1.0)
+    # the head: three wraps of long upright leaves, inner ones paler and frillier, each rib white
+    wraps = ((5, 0.92, 0.06, rgb(226, 234, 168), -0.18), (6, 0.98, 0.1, rgb(196, 220, 140), -0.12), (7, 1.0, 0.14, rgb(168, 204, 118), -0.06))
+    for L, (n, ln, tilt, col, bend) in enumerate(wraps if st >= 2 else wraps[2:]):
+        r0 = hr * (0.45 + 0.28 * L)
+        for i in range(n):
+            yaw = i * math.tau / n + L * 0.45 + rnd.uniform(-0.12, 0.12)
+            base = (math.cos(yaw) * r0, math.sin(yaw) * r0, 0.012)
+            length = hh * ln * rnd.uniform(0.94, 1.04)
+            width = hr * (1.5 + 0.25 * L)
+            o = rleaf(f"NapaHead{L}_{i}", base, yaw, tilt, length, width, col, bend=bend, cup=0.9, wave=0.3 + 0.08 * (2 - L),
+                      pucker=0.018, rows=12, cols=8, prof=lambda t: 0.62 + 0.38 * math.sin(math.pi * min(1.0, 0.25 + t * 0.8)),
+                      seed=60 + L * 9 + i, tip_mix=0.25)
+            # (a hakusai's look: the leaf's thick white base and broad rib, fading up into its crinkled green top)
+            o["vgrad"] = [*rib, *col, hh * 0.3, hh * (0.8 + 0.05 * L)]
+        rs = r0 + hr * 0.25
+        keepout((0, 0, hh * 0.45), (rs, rs, hh * 0.5), margin=1.0)
+    # the loose outer leaves at the foot, darker, leaning out and curling back
+    outer = (4, 5, 6)[st - 1]
+    for i in range(outer):
+        yaw = (i + 0.5) * math.tau / outer + rnd.uniform(-0.2, 0.2)
+        o = rleaf(f"NapaOuter{i}", (0, 0, 0.02), yaw, rnd.uniform(0.6, 0.85), hh * 0.85, hr * 2.6, (rgb(70, 124, 72), rgb(86, 140, 80))[i % 2],
+                  bend=0.75, cup=0.7, wave=0.3, pucker=0.016, rows=10, cols=8, prof=_round_leaf, seed=80 + i, tip_mix=0.2)
+        o["vgrad"] = [*rgb(232, 236, 210), *((rgb(70, 124, 72), rgb(86, 140, 80))[i % 2]), 0.0, hh * 0.35]
 
 
 def _vine_plant(st, rnd, name, fruit_at):

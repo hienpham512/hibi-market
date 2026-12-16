@@ -9992,3 +9992,15 @@ Harvest 20 times, Reach town level 4. A save that had it done keeps the id, unus
 The owner: "Done and Place should be green and look attractive to the player" (and the decorations' two buttons: "let
 it be"). BuildBar.go_style: a filled green circle, a cream ring, a green glow, the icon white, a slow gentle pulse;
 brighter on hover. The bar every place shares (market, farm, farmhouse). Seen: tools/smoke/d980_green_bar.gd.
+
+## D981 — Ancient tea and napa cabbage redrawn (16 Dec 2026)
+The owner: "ancient tea and tea leaves look identical, redraw the ancient tea; the same for cabbage and napa cabbage,
+redraw the napa; different but in the style". Both were their base crop recoloured (crop_plants.py); now plants of
+their own, in the field and in the pictures:
+- **Ancient tea:** an old wild tea tree, not a clipped bush: a tall, leaning, gnarled trunk with knots, lichen
+  patches, moss and roots at its foot; crooked limbs with side twigs; an umbrella crown of large, dark, leathery,
+  toothed leaves in clusters; buds, then white tea flowers with golden hearts and round seed pods.
+- **Napa cabbage:** a tall upright hakusai head (about twice as tall as wide) of long leaves wrapped tight, each white
+  at its thick base fading up into a crinkled pale-green frilled top, the inner ones paler; big loose darker outer
+  leaves round its foot.
+Pictures: tools/capture_icons.sh ancient_tea,napa_cabbage.
