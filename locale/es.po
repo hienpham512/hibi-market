@@ -5991,26 +5991,26 @@ msgstr "Coloca %d adornos: haz acogedores el mercado y la granja"
 msgid "Place 10 decorations"
 msgstr "Coloca 10 adornos"
 
-msgid "Place 12 decorations"
-msgstr "Coloca 12 adornos"
-
-msgid "Place 15 decorations"
-msgstr "Coloca 15 adornos"
-
-msgid "Place 20 decorations"
-msgstr "Coloca 20 adornos"
-
 msgid "Place 3 decorations"
 msgstr "Coloca 3 decoraciones"
 
 msgid "Place 3 lanterns"
 msgstr "Coloca 3 farolillos"
 
+msgid "Place 5 decorations"
+msgstr "Coloca 5 decoraciones"
+
 msgid "Place 6 decorations"
 msgstr "Coloca 6 adornos"
 
-msgid "Place 8 decorations"
-msgstr "Coloca 8 adornos"
+msgid "Place 7 decorations"
+msgstr "Coloca 7 decoraciones"
+
+msgid "Place 9 decorations"
+msgstr "Coloca 9 decoraciones"
+
+msgid "Place a decoration"
+msgstr "Coloca una decoración"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Coloca adornos con Construir, en el mercado o la granja."

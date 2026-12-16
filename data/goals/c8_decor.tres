@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"c8_decor"
 order = 74
-text = "Place 20 decorations"
+text = "Place 10 decorations"
 kind = &"place_decor"
-target = 20
+target = 10
 coins = 450
 fox = 12
 xp = 55

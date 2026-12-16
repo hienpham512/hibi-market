@@ -5991,26 +5991,26 @@ msgstr "Metti %d decorazioni: rendi accoglienti mercato e fattoria"
 msgid "Place 10 decorations"
 msgstr "Piazza 10 decorazioni"
 
-msgid "Place 12 decorations"
-msgstr "Piazza 12 decorazioni"
-
-msgid "Place 15 decorations"
-msgstr "Piazza 15 decorazioni"
-
-msgid "Place 20 decorations"
-msgstr "Piazza 20 decorazioni"
-
 msgid "Place 3 decorations"
 msgstr "Posa 3 decorazioni"
 
 msgid "Place 3 lanterns"
 msgstr "Posa 3 lanterne"
 
+msgid "Place 5 decorations"
+msgstr "Posa 5 decorazioni"
+
 msgid "Place 6 decorations"
 msgstr "Piazza 6 decorazioni"
 
-msgid "Place 8 decorations"
-msgstr "Piazza 8 decorazioni"
+msgid "Place 7 decorations"
+msgstr "Posa 7 decorazioni"
+
+msgid "Place 9 decorations"
+msgstr "Posa 9 decorazioni"
+
+msgid "Place a decoration"
+msgstr "Posa una decorazione"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Metti decorazioni con Costruisci, al mercato o in fattoria."

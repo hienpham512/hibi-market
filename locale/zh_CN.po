@@ -5991,26 +5991,26 @@ msgstr "摆放%d件装饰：让市场和农场更温馨"
 msgid "Place 10 decorations"
 msgstr "放置10个装饰"
 
-msgid "Place 12 decorations"
-msgstr "放置12个装饰"
-
-msgid "Place 15 decorations"
-msgstr "放置15个装饰"
-
-msgid "Place 20 decorations"
-msgstr "放置20个装饰"
-
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
 msgid "Place 3 lanterns"
 msgstr "放置 3 盏灯笼"
 
+msgid "Place 5 decorations"
+msgstr "放置 5 个装饰"
+
 msgid "Place 6 decorations"
 msgstr "放置6个装饰"
 
-msgid "Place 8 decorations"
-msgstr "放置8个装饰"
+msgid "Place 7 decorations"
+msgstr "放置 7 个装饰"
+
+msgid "Place 9 decorations"
+msgstr "放置 9 个装饰"
+
+msgid "Place a decoration"
+msgstr "放置 1 个装饰"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "用建造摆放装饰，在市场或农场。"

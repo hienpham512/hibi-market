@@ -5991,26 +5991,26 @@ msgstr "Đặt %d đồ trang trí: làm chợ và nông trại ấm cúng"
 msgid "Place 10 decorations"
 msgstr "Đặt 10 đồ trang trí"
 
-msgid "Place 12 decorations"
-msgstr "Đặt 12 đồ trang trí"
-
-msgid "Place 15 decorations"
-msgstr "Đặt 15 đồ trang trí"
-
-msgid "Place 20 decorations"
-msgstr "Đặt 20 đồ trang trí"
-
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
 msgid "Place 3 lanterns"
 msgstr "Đặt 3 chiếc đèn lồng"
 
+msgid "Place 5 decorations"
+msgstr "Đặt 5 món trang trí"
+
 msgid "Place 6 decorations"
 msgstr "Đặt 6 đồ trang trí"
 
-msgid "Place 8 decorations"
-msgstr "Đặt 8 đồ trang trí"
+msgid "Place 7 decorations"
+msgstr "Đặt 7 món trang trí"
+
+msgid "Place 9 decorations"
+msgstr "Đặt 9 món trang trí"
+
+msgid "Place a decoration"
+msgstr "Đặt một món trang trí"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Đặt đồ trang trí bằng Xây dựng, ở chợ hoặc nông trại."

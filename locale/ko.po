@@ -5991,26 +5991,26 @@ msgstr "장식 %d개 놓기: 시장과 농장을 아늑하게"
 msgid "Place 10 decorations"
 msgstr "장식 10개 놓기"
 
-msgid "Place 12 decorations"
-msgstr "장식 12개 놓기"
-
-msgid "Place 15 decorations"
-msgstr "장식 15개 놓기"
-
-msgid "Place 20 decorations"
-msgstr "장식 20개 놓기"
-
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
 
 msgid "Place 3 lanterns"
 msgstr "등불 3개 놓기"
 
+msgid "Place 5 decorations"
+msgstr "장식 5개 놓기"
+
 msgid "Place 6 decorations"
 msgstr "장식 6개 놓기"
 
-msgid "Place 8 decorations"
-msgstr "장식 8개 놓기"
+msgid "Place 7 decorations"
+msgstr "장식 7개 놓기"
+
+msgid "Place 9 decorations"
+msgstr "장식 9개 놓기"
+
+msgid "Place a decoration"
+msgstr "장식 1개 놓기"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "건설로 장식을 놓으세요, 시장이나 농장에."

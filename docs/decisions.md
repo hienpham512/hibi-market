@@ -9094,3 +9094,8 @@ workshop (not the craft table every farm has) gets Sell: a card says what it cos
 upgrade step or pen expansion, the animals bought; materials not counted: `MarketRules.farm_building_spent`) and that
 half comes back (`farm_building_resale`, to 10); `sell_farm_building {id}` refuses while it is making something,
 removes it with its animals, upgrades and jobs (its worker has no job then). test_market_rules checks it.
+
+## D861 — Fewer decorations asked by the chapters, at most 10 (16 Dec 2026)
+The owner's screenshot (chapter 12, "Place 20 decorations"): "20 decorations is too much: reduce it from chapter 1,
+like 1-3-5-9-10 at most". The decoration goals now climb 1 (chapter 3, "Place a decoration"), 3 (chapter 5), 5
+(chapter 7), 7 (chapter 9), 9 (chapter 11), 10 (chapter 12); chapter 15's 6 stays. Ids kept (saves unchanged).

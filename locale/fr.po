@@ -5991,26 +5991,26 @@ msgstr "Placez %d décorations : rendez le marché et la ferme douillets"
 msgid "Place 10 decorations"
 msgstr "Placer 10 décorations"
 
-msgid "Place 12 decorations"
-msgstr "Placer 12 décorations"
-
-msgid "Place 15 decorations"
-msgstr "Placer 15 décorations"
-
-msgid "Place 20 decorations"
-msgstr "Placer 20 décorations"
-
 msgid "Place 3 decorations"
 msgstr "Poser 3 décorations"
 
 msgid "Place 3 lanterns"
 msgstr "Poser 3 lanternes"
 
+msgid "Place 5 decorations"
+msgstr "Poser 5 décorations"
+
 msgid "Place 6 decorations"
 msgstr "Placer 6 décorations"
 
-msgid "Place 8 decorations"
-msgstr "Placer 8 décorations"
+msgid "Place 7 decorations"
+msgstr "Poser 7 décorations"
+
+msgid "Place 9 decorations"
+msgstr "Poser 9 décorations"
+
+msgid "Place a decoration"
+msgstr "Poser une décoration"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Placez des décorations avec Construire, au marché ou à la ferme."

@@ -5991,26 +5991,26 @@ msgstr "飾りを%d置く：市場と農場を居心地よく"
 msgid "Place 10 decorations"
 msgstr "飾りを10個置く"
 
-msgid "Place 12 decorations"
-msgstr "飾りを12個置く"
-
-msgid "Place 15 decorations"
-msgstr "飾りを15個置く"
-
-msgid "Place 20 decorations"
-msgstr "飾りを20個置く"
-
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
 msgid "Place 3 lanterns"
 msgstr "提灯を3つ置く"
 
+msgid "Place 5 decorations"
+msgstr "飾りを5個置く"
+
 msgid "Place 6 decorations"
 msgstr "飾りを6個置く"
 
-msgid "Place 8 decorations"
-msgstr "飾りを8個置く"
+msgid "Place 7 decorations"
+msgstr "飾りを7個置く"
+
+msgid "Place 9 decorations"
+msgstr "飾りを9個置く"
+
+msgid "Place a decoration"
+msgstr "飾りを1個置く"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "「建てる」で飾りを置きます。市場でも農場でも。"

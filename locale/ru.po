@@ -5991,26 +5991,26 @@ msgstr "Поставьте %d украшений: сделайте рынок и
 msgid "Place 10 decorations"
 msgstr "Поставить 10 украшений"
 
-msgid "Place 12 decorations"
-msgstr "Поставить 12 украшений"
-
-msgid "Place 15 decorations"
-msgstr "Поставить 15 украшений"
-
-msgid "Place 20 decorations"
-msgstr "Поставить 20 украшений"
-
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
 msgid "Place 3 lanterns"
 msgstr "Поставьте 3 фонаря"
 
+msgid "Place 5 decorations"
+msgstr "Поставьте 5 украшений"
+
 msgid "Place 6 decorations"
 msgstr "Поставить 6 украшений"
 
-msgid "Place 8 decorations"
-msgstr "Поставить 8 украшений"
+msgid "Place 7 decorations"
+msgstr "Поставьте 7 украшений"
+
+msgid "Place 9 decorations"
+msgstr "Поставьте 9 украшений"
+
+msgid "Place a decoration"
+msgstr "Поставьте украшение"
 
 msgid "Place decorations with Build, in the market or on the farm."
 msgstr "Ставьте украшения через Стройку, на рынке или ферме."
