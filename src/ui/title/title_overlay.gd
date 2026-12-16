@@ -189,8 +189,11 @@ func _build_settings() -> void:
 func _section(i: int, sections: Array) -> void:
 	for k: int in _tab_buttons.size():
 		_tab_buttons[k].set_pressed_no_signal(k == i)
-	for c: Node in _sec.get_children():
+	for c: Node in _sec.get_children():  # (D843: the old section out at once, never shown under the new one)
+		_sec.remove_child(c)
 		c.queue_free()
+	if _sec.get_parent() is ScrollContainer:
+		(_sec.get_parent() as ScrollContainer).scroll_vertical = 0
 	_key_buttons.clear()
 	_into = _sec
 	var head: Label = UiStyle.title(tr(String(sections[i][1])) if String(sections[i][1]) != "Developer" else "Developer", 15)

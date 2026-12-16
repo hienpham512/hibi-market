@@ -8948,3 +8948,14 @@ tools/smoke/d841_islanders.gd).
 The island plan listed a Diver helper job. Left out tonight: Umi's restored pearl beds already bring pearls through
 their basket (D836), and a new helper walking the island's spots is a big change to make without the owner awake.
 Can be added later on GatherHelper's pattern (island spots: tide pools, seaweed rocks).
+
+## D843 — Switching sections in a window shows the new section at once (16 Dec 2026)
+The owner: "switching sections in a window, the old section's content stays (buying land and water, achievements);
+maybe a loading screen". Cause: a section's tab button has a tooltip, and the mouse rests on it just after the click,
+so D829's hover hold (meant for a card's tooltip) kept the old cards on screen up to four seconds; a text field of the
+old section still focused stopped the rebuild too. Now `CatalogWindow.show_tab` to a new section takes the old
+section's header, cards and rows out at once, releases a field's focus, builds the new section regardless of hover or
+typing, and fades the list in over 0.16 s (the short "loading" moment instead of a loading screen: the swap is
+immediate, so a screen would only add waiting). The hover hold now counts only the list's own cards, never the tabs or
+the title row. The settings window's sections (title_overlay) also take the old section out at once and start at the
+top.

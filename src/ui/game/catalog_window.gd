@@ -256,7 +256,22 @@ func show_tab(i: int) -> void:
 		_tab_buttons[k].button_pressed = k == tab
 	if tab != was:  # (the owner, 12 Dec: "the scroll jumps up when I click something in a window": only a new tab
 		_scroll.scroll_vertical = 0  # starts at the top; refreshing the same one after a click keeps the place)
+		# D843 (the owner: "switching sections in a window, the old section's content stays (buying land and water,
+		# achievements)"): the mouse rests on the tab just clicked, and a tab has a tooltip, so D829's hover hold kept
+		# the old cards up to four seconds; a field of the old section still typed in stopped the rebuild too. A new
+		# section is now always shown at once: the old one cleared, the new one faded in (a short "loading" moment).
+		_switching = true
+		var focus: Control = get_viewport().gui_get_focus_owner() if get_viewport() != null else null
+		if focus != null and is_ancestor_of(focus):
+			focus.release_focus()
+		for n: Node in _head_box.get_children() + _grid.get_children() + _rows.get_children():
+			n.get_parent().remove_child(n)  # (out at once: the rebuild below then puts the new section in whole)
+			n.queue_free()
+		for box: Control in [_head_box, _scroll]:
+			box.modulate.a = 0.0
+			box.create_tween().tween_property(box, ^"modulate:a", 1.0, 0.16)
 	_rebuild()
+	_switching = false
 
 
 func _process(delta: float) -> void:
@@ -284,10 +299,14 @@ func _update_dots() -> void:
 ## the mouse rests on something of the window that has a tooltip, the swap waits (at most HOVER_HOLD seconds).
 const HOVER_HOLD: float = 4.0
 var _held_since: float = -1.0
+var _switching: bool = false  # (D843: a new section is being shown: nothing holds the old one)
 
 
 func _hover_hold() -> bool:
 	var hovered: Control = get_viewport().gui_get_hovered_control()
+	if hovered == null or _scroll == null or not _scroll.is_ancestor_of(hovered):  # (D843: only the list's cards hold
+		_held_since = -1.0  # it, never the section tabs or the title row)
+		return false
 	var over: bool = false
 	var n: Node = hovered
 	while n != null and n != self:
@@ -309,7 +328,7 @@ func _hover_hold() -> bool:
 func _rebuild() -> void:
 	_refresh = REFRESH
 	_update_dots()
-	if tabs.is_empty() or UiStyle.dropdown_open(self) or _typing():  # (item 35: never under an open dropdown; D424: nor
+	if tabs.is_empty() or (not _switching and (UiStyle.dropdown_open(self) or _typing())):  # (item 35: never under an open dropdown; D424: nor
 		return  # while the player types in one of its fields)
 	var shown_grid: GridContainer = _grid
 	var shown_rows: VBoxContainer = _rows
@@ -353,7 +372,7 @@ func _rebuild() -> void:
 			_patch(old_cards[k], new_cards[k])
 		for k: int in new_rows.size():
 			_patch(old_rows[k], new_rows[k])
-	elif _hover_hold():  # (D829: the mouse rests on something with a tooltip: the swap waits, a few seconds at most)
+	elif not _switching and _hover_hold():  # (D829: the mouse rests on something with a tooltip: the swap waits, a few seconds at most)
 		pass
 	else:  # (the window's make-up changed: the new ones go on screen, the place in the list kept)
 		_held_since = -1.0

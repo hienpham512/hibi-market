@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqnbcqlo1ier0"
-path="res://.godot/imported/bush_tsubaki_a_grass_tuft.png-0e536baa50bd4c371cc6b3efcc40f6ce.ctex"
+path.s3tc="res://.godot/imported/bush_tsubaki_a_grass_tuft.png-0e536baa50bd4c371cc6b3efcc40f6ce.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5cb6ff73249b5a1cb1f7594a58611825"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/bush_tsubaki_a_grass_tuft.png"
-dest_files=["res://.godot/imported/bush_tsubaki_a_grass_tuft.png-0e536baa50bd4c371cc6b3efcc40f6ce.ctex"]
+dest_files=["res://.godot/imported/bush_tsubaki_a_grass_tuft.png-0e536baa50bd4c371cc6b3efcc40f6ce.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

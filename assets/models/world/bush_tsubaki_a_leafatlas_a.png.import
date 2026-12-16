@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbxtokhwwe27m"
-path="res://.godot/imported/bush_tsubaki_a_leafatlas_a.png-35a52f3444c248b663ee41118e840809.ctex"
+path.s3tc="res://.godot/imported/bush_tsubaki_a_leafatlas_a.png-35a52f3444c248b663ee41118e840809.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "64dc95ea2382b547581b9d80ef830b47"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/bush_tsubaki_a_leafatlas_a.png"
-dest_files=["res://.godot/imported/bush_tsubaki_a_leafatlas_a.png-35a52f3444c248b663ee41118e840809.ctex"]
+dest_files=["res://.godot/imported/bush_tsubaki_a_leafatlas_a.png-35a52f3444c248b663ee41118e840809.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
