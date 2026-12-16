@@ -214,7 +214,10 @@ func _ready() -> void:
 	# D465 (the owner's screenshot: the Staff window ran off the screen, its ✕ out of reach): the list is as wide as
 	# its rows but never wider than the screen leaves; what is still wider scrolls inside the window (_fit)
 	# D505 (the owner: "no horizontal scroll in any window"): never sideways; rows shrink to fit instead (_tidy_row)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# D919 (the owner: "the window overflows the screen: windows of a type the same fixed size, everything fitting
+	# inside"): sideways the list may hold a row wider than the window without growing it (no bar shown: no sideways
+	# scroll), so the sheet keeps its one size; a wide row is cut at the window's edge, never past the screen
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
 	var list_col := VBoxContainer.new()  # (D490: the tab's sticky header over its scrolling list)
 	list_col.add_theme_constant_override(&"separation", 8)
@@ -698,8 +701,8 @@ func _fit() -> void:
 	var cols: int = clampi(int((want.x - 16.0 - 18.0 + 8.0) / (CARD.x + 8.0)), 1, 8)
 	if _grid != null and _grid.columns != cols:
 		_grid.columns = cols
-	var m: Vector2 = _sheet.get_combined_minimum_size()  # (centred, shrinking as well as growing)
-	m = Vector2(maxf(m.x, sheet_size.x), maxf(m.y, sheet_size.y))  # (D590: never smaller than the one size)
+	var m: Vector2 = sheet_size  # (D919: the one size, whatever the list holds; the tabs and title fit it as laid out)
+	_sheet.clip_contents = true
 	if not is_equal_approx(_sheet.offset_right - _sheet.offset_left, m.x) or not is_equal_approx(_sheet.offset_bottom - _sheet.offset_top, m.y):
 		_sheet.offset_left = -m.x * 0.5
 		_sheet.offset_right = m.x * 0.5

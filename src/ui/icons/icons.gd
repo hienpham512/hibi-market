@@ -252,7 +252,7 @@ static var show_info: Callable
 
 ## D806: a good's picture clickable to its details card, unless it sits in a button (an order, a recipe card: that
 ## click keeps its own job). A pointing hand and "Details" while it can.
-static func _clickable(c: Control, id: String) -> void:
+static func _clickable(c: Control, id: String) -> void:  # (D919: used by every window's pictures)
 	if not has_info.is_valid() or not show_info.is_valid() or id.is_empty() or id in ["coin", "kokorozuke", "fox", "xp"]:
 		return
 	if not bool(has_info.call(id)):
@@ -261,8 +261,8 @@ static func _clickable(c: Control, id: String) -> void:
 	c.ready.connect(func() -> void:
 		if not _in_button(c):
 			c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			if c.tooltip_text.is_empty():
-				c.tooltip_text = GameLanguage.t("Details")
+			if c.tooltip_text.is_empty():  # (D919: what it is, and that a click shows its details)
+				c.tooltip_text = name_of(id) + "\n" + GameLanguage.t("Click to see details")
 	, CONNECT_ONE_SHOT)
 	c.gui_input.connect(func(e: InputEvent) -> void:
 		var mb := e as InputEventMouseButton

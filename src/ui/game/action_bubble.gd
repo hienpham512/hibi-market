@@ -221,6 +221,7 @@ func wish(item_id: String, have: int, need: int, rewards: Array) -> void:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	if Icons.is_line(item_id):
 		pic.material = Icons.glow_material(&"default")
+	Icons._clickable(pic, item_id)  # (D919)
 	item.add_child(pic)
 	var words := VBoxContainer.new()
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -272,6 +273,7 @@ func needs(list: Array) -> void:
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_PASS
+		Icons._clickable(pic, String(nd[0]))  # (D919: its details on a click, its name on hover)
 		tile.add_child(pic)
 		var n: Label = UiStyle.title("%s / %s" % [_short(have), _short(need)], 11, UiStyle.GOOD if have >= need else Color("ff9c86"))
 		n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

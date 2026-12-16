@@ -80,6 +80,7 @@ func _build(title_text: String, text: String, lines: Array, total: int, coins: i
 			pic.custom_minimum_size = Vector2(56, 56)
 			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			Icons._clickable(pic, String(nd[0]))  # (D919: its details on a click, its name on hover)
 			tile.add_child(pic)
 			var n: Label = UiStyle.label("%s / %s" % [_short_num(have), _short_num(need)], 12, Color("ff8a72") if short else Color("9fd88a"))
 			n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

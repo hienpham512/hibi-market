@@ -4,7 +4,7 @@ extends RefCounted
 ## offers kokorozuke (the night customers' tips) and wishes for a thing: they choose what, and get exactly that (never a
 ## draw: no gambling, CLAUDE.md rule 8). A good, crop, fruit, fish or material open at their level; D519 (the owner:
 ## "make it expensive"): a kokorozuke for each coin of its price (at least MIN_PRICE each), up to WISH_MOST at once;
-## WISHES_A_DAY wishes a day (UTC).
+## WISHES_A_DAY wishes a game day (D919; a real day before).
 
 const WISHES_A_DAY: int = 3
 const WISH_MOST: int = 10
@@ -34,7 +34,7 @@ static func can_wish_for(state: GameState, item: ItemData) -> bool:
 
 
 static func wishes_left(state: GameState) -> int:
-	var day: int = state.now() / 86400
+	var day: int = MarketRules.game_day(state.now())  # (D919, the owner: "the wishes counted by the game's day")
 	return WISHES_A_DAY - (int(state.wishes.get("made", 0)) if int(state.wishes.get("day", -1)) == day else 0)
 
 
@@ -51,7 +51,7 @@ func _make_wish(r: BackendRequest) -> BackendResult:
 	game.kokorozuke -= cost
 	game.spend("wishes", 0, cost)
 	game.add_item(item.id, n)
-	var day: int = game.now() / 86400
+	var day: int = MarketRules.game_day(game.now())  # (D919)
 	if int(game.wishes.get("day", -1)) != day:
 		game.wishes = {"day": day, "made": 0}
 	game.wishes["made"] = int(game.wishes.get("made", 0)) + 1

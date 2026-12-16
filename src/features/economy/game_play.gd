@@ -8532,8 +8532,10 @@ func _release(id: String, n: int) -> void:
 func _fill_donations(w: CatalogWindow) -> void:
 	var t: Dictionary = TempleRules.total(game)
 	w.note(tr("Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 18)
+	var row := HFlowContainer.new()  # (D919: what the boxes hold wraps inside the window)
+	row.add_theme_constant_override(&"h_separation", 18)
+	row.add_theme_constant_override(&"v_separation", 8)
+	row.set_meta(&"no_card", true)
 	row.add_child(Icons.amount("coin", Money.t("%d銭") % int(t.coins), 30.0, Color("ffd27a")))
 	row.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % int(t.kokoro), 30.0, Color(0.7, 0.85, 1.0)))
 	for id: Variant in (t.items as Dictionary):

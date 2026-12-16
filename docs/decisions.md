@@ -9490,3 +9490,12 @@ kokorozuke each, the Mythic's favour (Blessed) 90 s more a creature (at most 30 
 evening (5 min each, at most an hour: night visitors come 1.6× as often; its chip on the HUD). Orders may ask for a
 bug once one was caught and a bug seller stands (OrderRules.can_make). Pictures rendered (render_icon.py). Not tried in
 the game yet (the owner was playing).
+
+## D919 — Windows one fixed size; every item picture clickable with its name; wishes by the game's day (16 Dec 2026)
+Three of the owner's notes. "The window overflows the screen: a window of one type should have one fixed size,
+everything fitting inside" (the temple's donations row past the screen's edge): CatalogWindow's sheet is always its
+one size (D590's SHEET, less on a small screen), never grown by a wide row: the list may hold a row wider than itself
+(no sideways bar shown), cut at the window's edge, never past the screen; the donations row wraps. "Items in every
+window should be clickable, a tooltip on hover" (the island card's costs): Icons._clickable's tooltip is the item's
+name and "Click to see details"; the bubble's costs (needs) and wishes, and the confirm card's costs, use it. "The
+wishes counted by the game day": WishRules counts a game day (24 real minutes), not a real day.
