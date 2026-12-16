@@ -1527,6 +1527,12 @@ msgstr "Yên tĩnh"
 msgid "Calm and graceful tea master."
 msgstr "Bậc thầy trà điềm tĩnh, thanh lịch."
 
+msgid "Camellia bush"
+msgstr "Bụi hoa trà"
+
+msgid "Camellias"
+msgstr "Hoa trà"
+
 msgid "Can't stand here"
 msgstr "Không đặt ở đây được"
 
@@ -4541,6 +4547,12 @@ msgstr "Chăm sóc đồ trang trí của thị trấn: bầu không khí luôn 
 
 msgid "Loom house"
 msgstr "Nhà dệt"
+
+msgid "Loquat tree"
+msgstr "Cây sơn trà"
+
+msgid "Loquats"
+msgstr "Quả sơn trà"
 
 msgid "Lord of the land"
 msgstr "Chúa đất"

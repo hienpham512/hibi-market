@@ -8911,3 +8911,9 @@ pearl / 8 h, the kitchen awabi 2 / 6 h, the keeper's house ashitaba 5 / 4 h. A t
 The islet shrine's resident is Amabie (Shiranui isn't in the cast). Fixes found by the island probe: the temples' fronts,
 the map markers and the order keeper's walk asked a market node for its position while the player was on another place
 (engine errors every frame); the island's models get their toon look once in the tree.
+
+## D837 — Two island trees for the orchard: loquat and camellia (16 Dec 2026, overnight)
+The owner asked for new trees in the same realistic style. The loquat (biwa, level 11, 160 coins, five loquats sold
+at the greengrocer) and the camellia bush (tsubaki, level 13, 150 coins, four camellias sold at the florist), built
+like the other orchard trees (soft_trees.py: real branches, leaf cards, fruit or flowers hung on the twigs), with
+their fruit pictures (item_icons_real.py), catalog pictures and line icons. A few of each grow wild on the island.

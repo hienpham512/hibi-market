@@ -1527,6 +1527,12 @@ msgstr "Ruhe"
 msgid "Calm and graceful tea master."
 msgstr "Ruhige, anmutige Teemeisterin."
 
+msgid "Camellia bush"
+msgstr "Kamelienstrauch"
+
+msgid "Camellias"
+msgstr "Kamelien"
+
 msgid "Can't stand here"
 msgstr "Kann hier nicht stehen"
 
@@ -4541,6 +4547,12 @@ msgstr "Pflegt die Dekorationen der Stadt: die Stimmung bleibt hoch."
 
 msgid "Loom house"
 msgstr "Webhaus"
+
+msgid "Loquat tree"
+msgstr "Wollmispelbaum"
+
+msgid "Loquats"
+msgstr "Wollmispeln"
 
 msgid "Lord of the land"
 msgstr "Herr des Landes"

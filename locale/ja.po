@@ -1527,6 +1527,12 @@ msgstr "静か"
 msgid "Calm and graceful tea master."
 msgstr "落ち着いて優雅な茶の師匠。"
 
+msgid "Camellia bush"
+msgstr "椿の木"
+
+msgid "Camellias"
+msgstr "椿"
+
 msgid "Can't stand here"
 msgstr "ここには置けません"
 
@@ -4541,6 +4547,12 @@ msgstr "町の飾りの世話をして、雰囲気を高く保ちます。"
 
 msgid "Loom house"
 msgstr "機織り小屋"
+
+msgid "Loquat tree"
+msgstr "びわの木"
+
+msgid "Loquats"
+msgstr "びわ"
 
 msgid "Lord of the land"
 msgstr "土地の主"

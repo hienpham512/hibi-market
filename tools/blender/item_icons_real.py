@@ -6994,6 +6994,34 @@ def ashitaba_i():
     _plant_finish("ashitaba")
 
 
+def biwa_i():
+    """Biwa (loquats): three small apricot-yellow oval fruit on a twig with a long stiff leaf (D837)."""
+    rnd = _plant_start(8371)
+    twig_with_fruit(rnd, 0.055, rgb(246, 176, 60), n=3, sc=(1.0, 1.0, 1.15), calyx=None, leaf_c=rgb(52, 92, 50))
+    _plant_finish("biwa")
+
+
+def tsubaki_i():
+    """Tsubaki (camellias): two red cup-shaped flowers with gold stamens among glossy dark leaves (D837)."""
+    rnd = _plant_start(8372)
+    for h, (cx, cy) in enumerate(((-0.07, 0.0), (0.08, 0.03))):
+        cz = 0.07
+        for ring_ in range(2):
+            for p_ in range(5):
+                a = p_ * math.tau / 5 + ring_ * 0.6 + rnd.uniform(-0.1, 0.1)
+                r = 0.05 - ring_ * 0.015
+                ball(f"Petal{h}_{ring_}_{p_}", 0.034 - ring_ * 0.008,
+                     (cx + math.cos(a) * r * 0.8, cy + math.sin(a) * r * 0.8, cz + 0.02 + ring_ * 0.02), rgb(200 - ring_ * 20, 28, 42),
+                     sc=(1.0, 1.0, 0.95), bump=0.05, seed=p_)
+        for s_ in range(9):
+            a = s_ * math.tau / 9
+            rod(f"Stamen{h}_{s_}", (cx, cy, cz + 0.02), (cx + math.cos(a) * 0.012, cy + math.sin(a) * 0.012, cz + 0.06), 0.003, rgb(250, 214, 80))
+    for k_ in range(4):
+        leaf(f"Leaf{k_}", (0.0, 0.0, 0.04), k_ * 1.6 + 0.3, 0.3, 0.1, 0.05, rgb(34, 74, 40), bend=0.3)
+    _plant_finish("tsubaki")
+
+
+ALL.update({"biwa": biwa_i, "tsubaki": tsubaki_i})
 ALL.update({"sea_glass": sea_glass_i, "kombu": kombu_i, "sea_salt": sea_salt_i, "ashitaba": ashitaba_i})
 
 # D833: the Lighthouse Island's fish (caught from its fishing rocks)

@@ -1527,6 +1527,12 @@ msgstr "Покой"
 msgid "Calm and graceful tea master."
 msgstr "Спокойная и изящная мастер чая."
 
+msgid "Camellia bush"
+msgstr "Куст камелии"
+
+msgid "Camellias"
+msgstr "Камелии"
+
 msgid "Can't stand here"
 msgstr "Сюда нельзя"
 
@@ -4541,6 +4547,12 @@ msgstr "Ухаживает за украшениями города: атмос�
 
 msgid "Loom house"
 msgstr "Ткацкая"
+
+msgid "Loquat tree"
+msgstr "Мушмула"
+
+msgid "Loquats"
+msgstr "Плоды мушмулы"
 
 msgid "Lord of the land"
 msgstr "Хозяин земли"

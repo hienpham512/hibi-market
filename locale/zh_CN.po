@@ -1527,6 +1527,12 @@ msgstr "宁静"
 msgid "Calm and graceful tea master."
 msgstr "沉静优雅的茶道师傅。"
 
+msgid "Camellia bush"
+msgstr "山茶花丛"
+
+msgid "Camellias"
+msgstr "山茶花"
+
 msgid "Can't stand here"
 msgstr "这里放不了"
 
@@ -4541,6 +4547,12 @@ msgstr "照看小镇的装饰：让氛围保持高涨。"
 
 msgid "Loom house"
 msgstr "织布坊"
+
+msgid "Loquat tree"
+msgstr "枇杷树"
+
+msgid "Loquats"
+msgstr "枇杷"
 
 msgid "Lord of the land"
 msgstr "土地之主"

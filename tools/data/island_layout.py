@@ -46,6 +46,8 @@ ring(5, 0.3, 0.75, 'fern_clump_a.glb')
 ring(6, 0.93, 0.98, 'fishing_rock_a.glb')  # (D833: the island's fish, with the rod)
 ring(46, 0.45, 0.85, 'tree_pine_a.glb', 5)
 ring(14, 0.2, 0.7, 'tree_small_round_a.glb', 5)
+ring(6, 0.25, 0.7, 'tree_biwa_a.glb', 5)  # (D837: the island's own trees)
+ring(8, 0.3, 0.8, 'bush_tsubaki_a.glb', 5)
 ring(30, 0.2, 0.88, 'grass_tall_a.glb', 0)
 ring(14, 0.3, 0.85, 'weed_clump_a.glb', 0)
 for (x, z) in [(-3, 20), (3, 0), (-3, -12), (8, -24)]:

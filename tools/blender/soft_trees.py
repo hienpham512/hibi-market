@@ -1034,7 +1034,36 @@ def flowers_kiku_a():
     return finish("flowers_kiku_a", WORLD)
 
 
-ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
+def tree_biwa_a():
+    """A biwa (loquat) from the island: a rounded evergreen with long, stiff, deep-green leaves in rosettes at the twig
+    ends, hung with clusters of small apricot-yellow fruit (D837)."""
+    k.reset()
+    rnd = random.Random(837)
+    foot(rnd, 1.0)
+    bark = k.mat("Bark", (0.50, 0.44, 0.38), grain=True)
+    trunk([(0, 0, 0), (0.06, 0.02, 0.6), (0, 0, 1.05), (0.02, 0, 1.3)], [0.2, 0.15, 0.12, 0.1], bark, rnd)
+    tw = real_branches(rnd, Vector((0.02, 0, 1.25)), limbs=6, reach=1.0, tilt=(0.55, 0.9))
+    leaves("Leaf", tw, DEEP_GREEN, rnd, 14, 0.27, cells=(1, 1, 0, 2), droop=0.35)
+    real_fruits(tw, k.mat("Biwa", (0.98, 0.70, 0.24)), rnd, 48, 0.11)
+    return finish("tree_biwa_a", WORLD)
+
+
+def bush_tsubaki_a():
+    """A tsubaki (camellia) bush from the island: dense, glossy dark-green leaves, red five-petalled flowers with gold
+    centres all over it, a few fallen whole on the ground (D837)."""
+    k.reset()
+    rnd = random.Random(838)
+    foot(rnd, 0.85)
+    bark = k.mat("Bark", (0.46, 0.42, 0.36), grain=True)
+    trunk([(0, 0, 0), (0.03, 0, 0.35), (0, 0, 0.6)], [0.12, 0.1, 0.08], bark, rnd, roots=3, flare=0.6)
+    tw = real_branches(rnd, Vector((0, 0, 0.55)), limbs=7, reach=0.75, tilt=(0.4, 0.8), sub=(3, 3))
+    leaves("Leaf", tw, DEEP_GREEN, rnd, 22, 0.15, cells=(1, 1, 0))
+    real_fruits(tw, k.mat("Tsubaki", (0.80, 0.08, 0.14)), rnd, 34, 0.1, k.mat("Stamens", (0.98, 0.82, 0.26)))
+    fallen(rnd, (0.78, 0.10, 0.14), 7, 0.8, (0.09, 0.09, 0.04))
+    return finish("bush_tsubaki_a", WORLD)
+
+
+ALL = [tree_biwa_a, bush_tsubaki_a, tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
        tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a, nature_bamboo_a, tree_chestnut_a, tree_yuzu_a, tree_peach_a, bush_tea_a,
        plant_banana_a, bush_blueberry_a, flowers_kiku_a]
 

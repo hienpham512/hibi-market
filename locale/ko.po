@@ -1527,6 +1527,12 @@ msgstr "고요"
 msgid "Calm and graceful tea master."
 msgstr "차분하고 우아한 다도 선생."
 
+msgid "Camellia bush"
+msgstr "동백나무"
+
+msgid "Camellias"
+msgstr "동백꽃"
+
 msgid "Can't stand here"
 msgstr "여기에는 놓을 수 없어요"
 
@@ -4541,6 +4547,12 @@ msgstr "마을 장식을 돌봐 분위기를 높게 유지해요."
 
 msgid "Loom house"
 msgstr "베틀 공방"
+
+msgid "Loquat tree"
+msgstr "비파나무"
+
+msgid "Loquats"
+msgstr "비파"
 
 msgid "Lord of the land"
 msgstr "땅의 주인"
