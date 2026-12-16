@@ -1143,6 +1143,9 @@ msgstr "Candele di cera"
 msgid "Being drawn up: ready in %s"
 msgstr "In redazione: pronto tra %s"
 
+msgid "Being made first"
+msgstr "In lavorazione per primo"
+
 msgid "Bell cricket"
 msgstr "Grillo campanella"
 
@@ -3750,6 +3753,9 @@ msgstr "Heita"
 msgid "Helper"
 msgstr "Aiutante"
 
+msgid "Helpers do it first"
+msgstr "Gli aiutanti lo fanno per primo"
+
 msgid "Helpers first"
 msgstr "Prima gli aiutanti"
 
@@ -5394,6 +5400,9 @@ msgstr "Soldi insufficienti"
 msgid "Not enough money yet."
 msgstr "Non hai ancora abbastanza soldi."
 
+msgid "Not first"
+msgstr "Non più per primo"
+
 msgid "Not growing now  ·  stored %d"
 msgstr "Non cresce ora  ·  in magazzino %d"
 
@@ -5436,6 +5445,9 @@ msgstr "Niente per questo posto nel magazzino: coltiva o prepara qualcosa alla f
 msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
 msgstr "Niente sta crescendo: pianta, cura gli alberi o dai da mangiare agli animali prima."
 
+msgid "Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."
+msgstr "Niente ha ancora priorità. Metti merci in offerta (Mercato), fai produrre qualcosa per primo (Laboratori) o segna merci per gli aiutanti (Colture, Frutteto, Animali)."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Ancora niente in magazzino: scegli una categoria per comprare."
 
@@ -5444,9 +5456,6 @@ msgstr "Nulla del carrello viene acquistato."
 
 msgid "Nothing is finished yet"
 msgstr "Non c'è ancora niente di pronto"
-
-msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
-msgstr "Niente è in saldo. Metti merci in saldo nella scheda Mercato, o con Saldo nell'Allestimento di un negozio."
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Non c'è ancora niente esposto: tocca una bancarella e scegli cosa vendere, oppure usa Come ieri."
@@ -6230,6 +6239,9 @@ msgstr "Premi un tasto…"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Spreme i favi in miele e cera."
+
+msgid "Priorities"
+msgstr "Priorità attive"
 
 msgid "Priority"
 msgstr "Priorità"
@@ -9563,6 +9575,9 @@ msgstr "ceramica"
 
 msgid "priority order under way"
 msgstr "ordine prioritario in corso"
+
+msgid "ready"
+msgstr "pronto"
 
 msgid "ready at the %s: collect it"
 msgstr "pronto presso: %s, ritiralo"

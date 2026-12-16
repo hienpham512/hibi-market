@@ -1143,6 +1143,9 @@ msgstr "Bienenwachskerzen"
 msgid "Being drawn up: ready in %s"
 msgstr "Wird aufgesetzt: fertig in %s"
 
+msgid "Being made first"
+msgstr "Wird zuerst hergestellt"
+
 msgid "Bell cricket"
 msgstr "Glockengrille"
 
@@ -3750,6 +3753,9 @@ msgstr "Heita"
 msgid "Helper"
 msgstr "Helfer"
 
+msgid "Helpers do it first"
+msgstr "Helfer machen es zuerst"
+
 msgid "Helpers first"
 msgstr "Helfer zuerst"
 
@@ -5394,6 +5400,9 @@ msgstr "Nicht genug Geld"
 msgid "Not enough money yet."
 msgstr "Noch nicht genug Geld."
 
+msgid "Not first"
+msgstr "Nicht mehr zuerst"
+
 msgid "Not growing now  ·  stored %d"
 msgstr "Wächst gerade nicht  ·  gelagert %d"
 
@@ -5436,6 +5445,9 @@ msgstr "Nichts für diesen Ort im Lager: an der Farm anbauen oder herstellen."
 msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
 msgstr "Nichts wächst gerade: pflanze, pflege die Bäume oder füttere zuerst die Tiere."
 
+msgid "Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."
+msgstr "Noch nichts hat Vorrang. Stell Waren ins Angebot (Markt), lass Werkstätten etwas zuerst machen (Werkstätten) oder markiere Waren für die Helfer (Feldfrüchte, Obstgarten, Tiere)."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Noch nichts im Lager: Wähle eine Kategorie zum Kaufen."
 
@@ -5444,9 +5456,6 @@ msgstr "Nichts aus dem Korb wird gekauft."
 
 msgid "Nothing is finished yet"
 msgstr "Noch ist nichts fertig"
-
-msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
-msgstr "Nichts ist im Angebot. Setz Waren im Reiter Markt ins Angebot oder mit Angebot im Einrichten eines Ladens."
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Noch liegt nichts aus: Tippe auf einen Stand und wähle, was er verkauft, oder nutze Wie gestern."
@@ -6230,6 +6239,9 @@ msgstr "Taste drücken…"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Presst Waben zu Honig und Wachs."
+
+msgid "Priorities"
+msgstr "Vorränge"
 
 msgid "Priority"
 msgstr "Vorrang"
@@ -9563,6 +9575,9 @@ msgstr "Töpferwaren"
 
 msgid "priority order under way"
 msgstr "Vorrangauftrag läuft"
+
+msgid "ready"
+msgstr "fertig"
 
 msgid "ready at the %s: collect it"
 msgstr "fertig (%s): abholen"

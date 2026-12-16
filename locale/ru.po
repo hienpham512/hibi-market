@@ -1143,6 +1143,9 @@ msgstr "Восковые свечи"
 msgid "Being drawn up: ready in %s"
 msgstr "Составляется: готово через %s"
 
+msgid "Being made first"
+msgstr "Делается в первую очередь"
+
 msgid "Bell cricket"
 msgstr "Сверчок-колокольчик"
 
@@ -3750,6 +3753,9 @@ msgstr "Хэйта"
 msgid "Helper"
 msgstr "Помощник"
 
+msgid "Helpers do it first"
+msgstr "Помощники делают первым"
+
 msgid "Helpers first"
 msgstr "Помощникам сначала"
 
@@ -5394,6 +5400,9 @@ msgstr "Не хватает денег"
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
 
+msgid "Not first"
+msgstr "Не первым"
+
 msgid "Not growing now  ·  stored %d"
 msgstr "Сейчас не растёт  ·  на складе %d"
 
@@ -5436,6 +5445,9 @@ msgstr "На складе нет товара для этого места: вы
 msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
 msgstr "Сейчас ничего не растёт: сначала посадите, ухаживайте за деревьями или покормите животных."
 
+msgid "Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."
+msgstr "Пока нет приоритетов. Выставьте товары на распродажу (Рынок), пусть мастерские сделают что-то первым (Мастерские), или отметьте товары для помощников (Посевы, Сад, Животные)."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "На складе пока пусто: выберите раздел, чтобы купить."
 
@@ -5444,9 +5456,6 @@ msgstr "Ничего из корзины не покупается."
 
 msgid "Nothing is finished yet"
 msgstr "Пока ничего не готово"
-
-msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
-msgstr "Скидок нет. Сделайте скидку во вкладке «Рынок» или кнопкой «Скидка» в выкладке лавки."
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Пока ничего не выложено: нажмите на прилавок и выберите товар или используйте «Как вчера»."
@@ -6230,6 +6239,9 @@ msgstr "Нажмите клавишу…"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Отжимает соты в мёд и воск."
+
+msgid "Priorities"
+msgstr "Приоритеты"
 
 msgid "Priority"
 msgstr "Приоритет"
@@ -9563,6 +9575,9 @@ msgstr "керамика"
 
 msgid "priority order under way"
 msgstr "срочный заказ в работе"
+
+msgid "ready"
+msgstr "готово"
 
 msgid "ready at the %s: collect it"
 msgstr "готово (%s): заберите"

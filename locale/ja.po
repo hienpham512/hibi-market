@@ -1143,6 +1143,9 @@ msgstr "蜜ろうそく"
 msgid "Being drawn up: ready in %s"
 msgstr "作成中：あと%s"
 
+msgid "Being made first"
+msgstr "優先で製作中"
+
 msgid "Bell cricket"
 msgstr "鈴虫"
 
@@ -3750,6 +3753,9 @@ msgstr "平太"
 msgid "Helper"
 msgstr "手伝い"
 
+msgid "Helpers do it first"
+msgstr "手伝いが先にやる"
+
 msgid "Helpers first"
 msgstr "手伝い優先"
 
@@ -5394,6 +5400,9 @@ msgstr "お金が足りません"
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
 
+msgid "Not first"
+msgstr "優先をやめる"
+
 msgid "Not growing now  ·  stored %d"
 msgstr "今は育っていません  ·  在庫 %d"
 
@@ -5436,6 +5445,9 @@ msgstr "このお店に出せる品が倉庫にありません。畑で育てる
 msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
 msgstr "今育っているものはありません。まず作物を植えるか、木の世話をするか、動物にえさをあげましょう。"
 
+msgid "Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."
+msgstr "まだ優先はありません。品物をセールにする（市場）、工房で先に作る（工房）、手伝いに先にやってもらう品を選ぶ（作物・果樹園・動物）ができます。"
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "まだ何もしまっていません：買うには分類を選んでください。"
 
@@ -5444,9 +5456,6 @@ msgstr "カートの品は買われません。"
 
 msgid "Nothing is finished yet"
 msgstr "まだできあがっていません"
-
-msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
-msgstr "セール中の品はありません。市場タブか、お店の準備のセールで設定しましょう。"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "まだ何も並んでいません。お店をタップして売るものを選ぶか、「昨日と同じ」を使いましょう。"
@@ -6230,6 +6239,9 @@ msgstr "キーを押す…"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "ハチの巣を絞って蜜と蜜ろうにします。"
+
+msgid "Priorities"
+msgstr "優先一覧"
 
 msgid "Priority"
 msgstr "優先"
@@ -9563,6 +9575,9 @@ msgstr "焼き物"
 
 msgid "priority order under way"
 msgstr "優先注文の制作中"
+
+msgid "ready"
+msgstr "完成"
 
 msgid "ready at the %s: collect it"
 msgstr "%sでできています：受け取って"

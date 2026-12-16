@@ -1143,6 +1143,9 @@ msgstr "Nến sáp ong"
 msgid "Being drawn up: ready in %s"
 msgstr "Đang soạn: xong sau %s"
 
+msgid "Being made first"
+msgstr "Đang làm trước"
+
 msgid "Bell cricket"
 msgstr "Dế chuông"
 
@@ -3750,6 +3753,9 @@ msgstr "Heita"
 msgid "Helper"
 msgstr "Người giúp"
 
+msgid "Helpers do it first"
+msgstr "Người giúp làm trước"
+
 msgid "Helpers first"
 msgstr "Ưu tiên người giúp"
 
@@ -5394,6 +5400,9 @@ msgstr "Không đủ tiền"
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
 
+msgid "Not first"
+msgstr "Bỏ ưu tiên"
+
 msgid "Not growing now  ·  stored %d"
 msgstr "Hiện không trồng  ·  trong kho %d"
 
@@ -5436,6 +5445,9 @@ msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông 
 msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
 msgstr "Hiện chưa có gì đang lớn: hãy trồng, chăm cây hoặc cho thú ăn trước."
 
+msgid "Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."
+msgstr "Chưa có gì được ưu tiên. Giảm giá hàng (Chợ), cho xưởng làm trước (Xưởng), hoặc đánh dấu hàng cho người giúp làm trước (Cây trồng, Vườn cây, Vật nuôi)."
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Chưa có gì trong kho: chọn một mục để mua."
 
@@ -5444,9 +5456,6 @@ msgstr "Không mua gì trong giỏ."
 
 msgid "Nothing is finished yet"
 msgstr "Chưa có gì xong"
-
-msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
-msgstr "Chưa có gì giảm giá. Hãy giảm giá ở thẻ Chợ, hoặc bằng nút Giảm giá trong Bày hàng của cửa hàng."
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
@@ -6230,6 +6239,9 @@ msgstr "Nhấn một phím…"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Ép tổ ong thành mật và sáp."
+
+msgid "Priorities"
+msgstr "Các ưu tiên"
 
 msgid "Priority"
 msgstr "Ưu tiên"
@@ -9563,6 +9575,9 @@ msgstr "đồ gốm"
 
 msgid "priority order under way"
 msgstr "đơn ưu tiên đang làm"
+
+msgid "ready"
+msgstr "xong"
 
 msgid "ready at the %s: collect it"
 msgstr "đã xong ở %s: hãy thu"

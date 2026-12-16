@@ -4589,7 +4589,7 @@ func open_priority(at_tab: int = 0, blink: String = "") -> void:
 	w.tab = at_tab  # (D879: from a good's details, on its tab, its card blinking)
 	w.highlight = blink
 	w.tab_width = 150.0
-	w.tabs.append(["coin", tr("On sale"), _fill_priority_on_sale])
+	w.tabs.append(["star", tr("Priorities"), _fill_priority_on_sale])  # (D881: every priority, with filters)
 	w.tabs.append(["shop", tr("Market"), _fill_priority_sale])
 	w.tabs.append(["build", tr("Workshops"), _fill_priority_make])
 	w.tabs.append(["seed_bag", tr("Crops"), func(win: CatalogWindow) -> void: _fill_priority_grow(win, "crop")])
@@ -4665,23 +4665,72 @@ func _on_shelves() -> Dictionary:
 
 
 ## D762: the goods on sale now, by kind of shop.
+## D881 (the owner: "this should not just show what is on sale: the priority making and the helpers-do-it-first goods
+## too, with filters"): every priority in one list: on sale (by kind of shop), the helpers' first goods, the workshops'
+## priority jobs; chips to see one kind only.
 func _fill_priority_on_sale(w: CatalogWindow) -> void:
+	var g_sale: String = tr("On sale")
+	var g_first: String = tr("Helpers do it first")
+	var g_make: String = tr("Being made first")
+	var jobs: Array = []  # [workshop id, job]
+	for ws: Variant in game.crafting.keys() + game.queues.keys():
+		for j: Variant in MarketRules._jobs(game, String(ws)):
+			if bool((j as Dictionary).get("priority", false)) and not jobs.any(func(x: Array) -> bool: return x[1] == j):
+				jobs.append([String(ws), j])
+	var groups: Array = []
+	if not game.on_sale.is_empty():
+		groups.append(g_sale)
+	if not game.helpers_first.is_empty():
+		groups.append(g_first)
+	if not jobs.is_empty():
+		groups.append(g_make)
 	w.search_box(tr("Search goods"))
-	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
-	if game.on_sale.is_empty():
-		w.note(tr("Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."))
+	if groups.is_empty():
+		w.note(tr("Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."))
 		return
-	var shelves: Dictionary = _on_shelves()
-	var by_kind: Dictionary = {}
-	for k: Variant in game.on_sale:
-		var it: ItemData = game.items.get(StringName(String(k))) as ItemData
-		if it != null:
-			by_kind[String(it.store)] = (by_kind.get(String(it.store), []) as Array) + [it]
-	for fam: Variant in by_kind:
-		_section_title(w, "%s  ·  %d/%d" % [_family_kind_name(String(fam)), (by_kind[fam] as Array).size(), PriorityRules.SALE_PER_SHOP])
-		for it: ItemData in by_kind[fam]:
-			_priority_row(w, String(it.id), tr(it.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it.id),
-				int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_button(it))
+	var pick: String = _filter_chips(w, groups)
+	if (pick.is_empty() or pick == g_sale) and not game.on_sale.is_empty():
+		w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
+		var shelves: Dictionary = _on_shelves()
+		var by_kind: Dictionary = {}
+		for k: Variant in game.on_sale:
+			var it: ItemData = game.items.get(StringName(String(k))) as ItemData
+			if it != null:
+				by_kind[String(it.store)] = (by_kind.get(String(it.store), []) as Array) + [it]
+		for fam: Variant in by_kind:
+			_section_title(w, "%s  ·  %d/%d" % [_family_kind_name(String(fam)), (by_kind[fam] as Array).size(), PriorityRules.SALE_PER_SHOP])
+			for it: ItemData in by_kind[fam]:
+				_priority_row(w, String(it.id), tr(it.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it.id),
+					int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_button(it))
+	if (pick.is_empty() or pick == g_first) and not game.helpers_first.is_empty():
+		_section_title(w, "%s  ·  %d/%d" % [g_first, game.helpers_first.size(), PriorityRules.HELPERS_FIRST_MOST])
+		for k2: Variant in game.helpers_first:
+			var it2: ItemData = game.items.get(StringName(String(k2))) as ItemData
+			if it2 == null:
+				continue
+			var id2: String = String(k2)
+			var off: Button = UiStyle.button(tr("Not first"), 10)
+			off.pressed.connect(func() -> void:
+				await ask(&"set_helpers_first", {"item": id2, "on": false})
+				_refresh_window())
+			_priority_row(w, id2, tr(it2.display_name), tr("stored %d") % game.count(it2.id), Color(UiPanel.TEXT, 0.7), off)
+	if (pick.is_empty() or pick == g_make) and not jobs.is_empty():
+		_section_title(w, g_make)
+		for e: Array in jobs:
+			var job: Dictionary = e[1]
+			var rc: RecipeData = game.recipes.get(StringName(String(job.recipe))) as RecipeData
+			if rc == null:
+				continue
+			var out_item: ItemData = game.items.get(rc.output) as ItemData
+			var left: int = maxi(0, int(job.start) + int(job.seconds) - game.now())
+			var ws_id: String = String(e[0])
+			var see: Button = UiStyle.button(tr("Open"), 10)
+			see.pressed.connect(func() -> void:
+				close_window()
+				_go_workshop(ws_id))
+			_priority_row(w, String(rc.output), tr(out_item.display_name) if out_item != null else String(rc.output),
+				"%s  ·  %s" % [building_name(MarketRules.base_of(ws_id)), (tr("ready") if left <= 0 else _time(left))],
+				UiStyle.GOOD if left <= 0 else Color(UiPanel.TEXT, 0.7), see)
 
 
 ## The goods the player has (in the storehouse or on a shelf) that shops sell, by kind of shop (a chip each): the ones

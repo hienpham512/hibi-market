@@ -1143,6 +1143,9 @@ msgstr "蜂蜡蜡烛"
 msgid "Being drawn up: ready in %s"
 msgstr "拟定中：还需 %s"
 
+msgid "Being made first"
+msgstr "优先制作中"
+
 msgid "Bell cricket"
 msgstr "铃虫"
 
@@ -3750,6 +3753,9 @@ msgstr "平太"
 msgid "Helper"
 msgstr "帮手"
 
+msgid "Helpers do it first"
+msgstr "帮手优先做"
+
 msgid "Helpers first"
 msgstr "帮手优先"
 
@@ -5394,6 +5400,9 @@ msgstr "钱不够"
 msgid "Not enough money yet."
 msgstr "钱还不够。"
 
+msgid "Not first"
+msgstr "取消优先"
+
 msgid "Not growing now  ·  stored %d"
 msgstr "目前没在长  ·  库存 %d"
 
@@ -5436,6 +5445,9 @@ msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 msgid "Nothing growing now: plant crops, tend the trees or feed the animals first."
 msgstr "现在没有在长的东西：先种作物、照料果树或喂动物吧。"
 
+msgid "Nothing has priority yet. Put goods on sale (Market), have workshops make something first (Workshops), or mark goods for the helpers to do first (Crops, Orchard, Animals)."
+msgstr "还没有优先项。可以促销商品（市场）、让工坊优先制作（工坊），或标记帮手优先做的商品（作物、果园、动物）。"
+
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "仓库里还没有：选择一个分类来购买。"
 
@@ -5444,9 +5456,6 @@ msgstr "购物车里的东西都不会买。"
 
 msgid "Nothing is finished yet"
 msgstr "还没有完成的"
-
-msgid "Nothing is on sale. Put goods on sale in the Market tab, or with Sale in a shop's Setup."
-msgstr "没有促销商品。在“市场”页或店铺“布置”里的“促销”设置吧。"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "还没有摆出任何东西：点一个摊位选择要卖的，或使用“和昨天一样”。"
@@ -6230,6 +6239,9 @@ msgstr "按一个键…"
 
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "把蜂巢压成蜂蜜和蜂蜡。"
+
+msgid "Priorities"
+msgstr "所有优先"
 
 msgid "Priority"
 msgstr "优先"
@@ -9563,6 +9575,9 @@ msgstr "陶器"
 
 msgid "priority order under way"
 msgstr "优先订单进行中"
+
+msgid "ready"
+msgstr "已完成"
 
 msgid "ready at the %s: collect it"
 msgstr "已在%s做好：去收取"

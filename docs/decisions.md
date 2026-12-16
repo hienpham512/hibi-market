@@ -9224,3 +9224,10 @@ yet "Made at: Sweets Kitchen. Buy one…" while it is being made there): "still 
 showed only while the storehouse had none: it shows on every make, grow and sell task now. D878's "Where to make
 more" took only the workshops bought (farm_built): the farm's own (the sweets kitchen, the tea roaster…) count now
 (a farm building not bought is not in the layout at all), so their "Make at …" buttons show.
+
+## D881 — Priority's first tab lists every priority, with filters (16 Dec 2026)
+The owner's screenshot (Priority, "On sale": the goods on sale by kind of shop): "this should not just show what is on
+sale: also the priority (making) and the helpers-do-it-first goods, with filters". The first tab is "Priorities": the
+goods on sale (by kind of shop, with their sale button), the goods the helpers do first (with "Not first"), the
+workshops' priority jobs (the workshop, the time left, Open); chips (All, On sale, Helpers do it first, Being made
+first) show one kind. Nothing yet: a line says where each kind is set.
