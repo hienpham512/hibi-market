@@ -540,9 +540,6 @@ msgstr "Подарок за опыт: +%d心付"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
 
-msgid "A goal is done: claim its reward on the chapter card."
-msgstr "Цель выполнена: заберите награду на карточке главы."
-
 msgid "A goat"
 msgstr "Коза"
 
@@ -5700,9 +5697,6 @@ msgstr "Сейчас %s. Посевы и мастерские идут свои�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "Иногда — из заданий дня, великих наборов и раскопок в дикой природе"
 
-msgid "Now it's up to you: click a task on the chapter card to see how to do it."
-msgstr "Теперь сами: нажмите на задание в карточке главы, чтобы узнать, как его выполнить."
-
 msgid "Now! Click!"
 msgstr "Сейчас! Жмите!"
 
@@ -7353,6 +7347,9 @@ msgstr "Прибрежные камни"
 msgid "Shovel"
 msgstr "Лопата"
 
+msgid "Show me where"
+msgstr "Покажите где"
+
 msgid "Show the card (H)"
 msgstr "Показать карточку (H)"
 
@@ -7778,6 +7775,9 @@ msgstr "Уличный фонарь"
 
 msgid "Strong arms"
 msgstr "Сильные руки"
+
+msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
+msgstr "Не знаете, что делать? Нажмите ? на карточке главы: она шаг за шагом покажет, куда идти."
 
 msgid "Study"
 msgstr "Кабинет"

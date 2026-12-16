@@ -540,9 +540,6 @@ msgstr "경험의 선물: +%d心付"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
 
-msgid "A goal is done: claim its reward on the chapter card."
-msgstr "목표를 달성했어요. 챕터 카드에서 보상을 받으세요."
-
 msgid "A goat"
 msgstr "염소 한 마리"
 
@@ -5700,9 +5697,6 @@ msgstr "지금은 %s. 작물과 작업장은 제 시간대로 가고, 빛·손�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "가끔 그날의 도전, 특상 꾸러미, 야외 땅파기에서도"
 
-msgid "Now it's up to you: click a task on the chapter card to see how to do it."
-msgstr "이제 당신 차례예요: 장 카드의 과제를 눌러 방법을 확인하세요."
-
 msgid "Now! Click!"
 msgstr "지금! 클릭!"
 
@@ -7353,6 +7347,9 @@ msgstr "해안 바위"
 msgid "Shovel"
 msgstr "삽"
 
+msgid "Show me where"
+msgstr "어디인지 보여줘"
+
 msgid "Show the card (H)"
 msgstr "카드 보기 (H)"
 
@@ -7778,6 +7775,9 @@ msgstr "가로등"
 
 msgid "Strong arms"
 msgstr "힘장사"
+
+msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
+msgstr "막히셨나요? 장 카드의 ?를 누르세요: 어디로 갈지 한 단계씩 보여줘요."
 
 msgid "Study"
 msgstr "서재"

@@ -74,6 +74,9 @@ func _process(delta: float) -> void:
 	if game().guides_seen.has("coach_off") or play._story_busy or play._overlay_busy:
 		_say("")
 		return
+	if play.places._switching or play.places.place_list != null and is_instance_valid(play.places.place_list) and _guided == null:
+		_say("")  # (D969: never over the travelling curtain)
+		return
 	if not _camera_lesson():
 		return
 	_coach_goal()
@@ -118,18 +121,66 @@ func _camera_lesson() -> bool:
 
 # --- the goals ------------------------------------------------------------------------------------------------------
 
+## D969 (the owner: "no auto move and auto pointer in the first chapters: just one more tip, to click ? on the chapter
+## card; then ? shows the right pointer for every chapter and challenge"): after the camera's lesson, one tip points at
+## the chapter card's ?, until it is first pressed; from then nothing comes by itself: a ? (the card's, or a task's own)
+## guides that one task: its steps pointed out one by one, until it is done, a couple of minutes pass, or a new ? asks.
+const GUIDE_SECONDS: float = 120.0
+var _guided: GoalData = null
+var _guided_until: float = 0.0
+var _window_hint: bool = false  # (a challenge's guide window: its first "go" button pointed)
+
+
+## A chapter goal's ?: its steps pointed out.
+func guide(g: GoalData) -> void:
+	_learned()
+	_guided = g
+	_window_hint = false
+	_guided_until = Time.get_ticks_msec() / 1000.0 + GUIDE_SECONDS
+	_t = 0.0
+
+
+## A challenge's ?: its guide window is open: its first way there pointed.
+func guide_window() -> void:
+	_learned()
+	_guided = null
+	_window_hint = true
+	_guided_until = Time.get_ticks_msec() / 1000.0 + GUIDE_SECONDS
+	_t = 0.0
+
+
+func _learned() -> void:
+	if not game().guides_seen.has("hint_learned"):
+		game().guides_seen.append("hint_learned")
+
+
 func _coach_goal() -> void:
 	_card_wanted = false
 	_show_line = false
-	# D965 (the owner: "the suggestions stop after the goods are put in the vegetable stall; then tell the player to click
-	# a task to see its details"; "the first sweets stall without suggestions: the player does it themself"): once the
-	# shelf's goal is claimed, one last line points at the next task on the chapter card; opening any window ends the
-	# coaching for good
-	if game().guides_seen.has("coach_done"):
+	if not game().guides_seen.has("hint_learned"):  # (the one tip: the chapter card's ?)
+		_show_line = true
+		_say(tr("Stuck? Click ? on the chapter card: it shows you where to go, step by step."), play.hud._hint_b)
+		return
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if now > _guided_until:
+		_guided = null
+		_window_hint = false
 		_say("")
 		return
-	# D968 (the owner's screenshot: the stall placed, still in hand, no line: "after placing, tell the player to right-click
-	# or Esc, then point at Done"): placing counts the goal at once, so this comes first, whatever the goal
+	if _window_hint:
+		var w: CatalogWindow = play._window if play._window != null and is_instance_valid(play._window) and play._window.visible else null
+		if w == null:
+			_window_hint = false
+			_say("")
+			return
+		_say("", _find_go(w))
+		return
+	var g: GoalData = _guided
+	if g == null or game().goals_done.has(String(g.id)) or game().goal_have(g) >= g.target:
+		_guided = null
+		_say("")
+		return
+	# (placed, still in hand: put it down first; nothing in hand: Done: D968)
 	var builder: MarketBuilder = play.builder
 	if builder != null and builder.active and String(play.places.current) == "market":
 		var placed_any: bool = false
@@ -143,33 +194,6 @@ func _coach_goal() -> void:
 			else:
 				_say(tr("Placed! Click Done to finish building."), builder._bar.done_button)
 			return
-	var stock_goal: GoalData = null
-	for gg: GoalData in play.goals:
-		if String(gg.id) == "c2_stock":
-			stock_goal = gg
-	if game().goals_done.has("c2_stock") or (stock_goal != null and game().chapter == 2 and game().goal_have(stock_goal) >= stock_goal.target):
-		var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
-		if window_open:
-			game().guides_seen.append("coach_done")
-			_say("")
-			return
-		_card_wanted = true
-		_show_line = true
-		var row: Control = play.hud._goals.get_child(0) as Control if play.hud._goals != null and play.hud._goals.get_child_count() > 0 else null
-		_say(tr("Now it's up to you: click a task on the chapter card to see how to do it."), row)
-		return
-	var g: GoalData = null
-	for goal: GoalData in play.goals:
-		if goal.chapter == game().chapter and not game().goals_done.has(String(goal.id)) \
-				and game().goal_have(goal) < goal.target:  # (D967: a done one waits for its Claim, no pointer on it)
-			g = goal
-			break
-	if g == null:
-		_say("")
-		return
-	if not _first_time(g):
-		_say("")
-		return
 	var kind: String = String(g.kind)
 	if PIECE_FOR.has(kind):
 		_build_steps(String(PIECE_FOR[kind]))
@@ -178,6 +202,15 @@ func _coach_goal() -> void:
 		_stock_steps()
 		return
 	_hint_steps(g)
+
+
+## A guide window's first way there (a button ending with its arrow).
+static func _find_go(w: CatalogWindow) -> Control:
+	for n: Node in w.find_children("*", "Button", true, false):
+		var b := n as Button
+		if b.is_visible_in_tree() and not b.disabled and b.text.strip_edges().ends_with("→"):
+			return b
+	return null
 
 
 ## Whether the player has never done a goal of this kind before (then it is coached).
@@ -374,9 +407,11 @@ func _map_target() -> Control:
 
 
 func _buy_popup() -> Node:
-	for n: Node in play.get_tree().root.find_children("*", "", true, false):
-		if n.get_script() == BuyPopup:
-			return n
+	for layer: Node in play.hud.get_children():  # (D969: BuyPopup.ask puts it on a layer of its own under the HUD: not the whole tree)
+		if layer is CanvasLayer:
+			for n: Node in layer.get_children():
+				if n is BuyPopup:
+					return n
 	return null
 
 

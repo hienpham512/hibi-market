@@ -63,8 +63,10 @@ func _process(_d: float) -> bool:
 			_shot("lesson_turn")
 			cam.yaw_offset += 0.5
 		3:
-			_shot("chapter1_first")
+			_shot("chapter1_tip_on_hint")
+			p.show_chapter_hint()
 		4:
+			_shot("chapter1_after_hint")
 			# to chapter 2, chapter 1 done
 			for goal in p.goals:
 				if goal.chapter == 1 and not g.goals_done.has(String(goal.id)):
@@ -73,6 +75,9 @@ func _process(_d: float) -> bool:
 			g.story_seen.append(2)
 			p._show_goals()
 			pl.switch_to(&"market")
+			for goal in p.goals:
+				if String(goal.id) == "c2_stall":
+					p._hint_goal(goal)
 		5:
 			_shot("ch2_build_button")
 			p.builder.toggle()

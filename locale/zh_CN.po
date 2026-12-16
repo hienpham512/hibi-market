@@ -540,9 +540,6 @@ msgstr "经验的礼物：+%d心付"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
-msgid "A goal is done: claim its reward on the chapter card."
-msgstr "目标已完成：在章节卡上领取奖励。"
-
 msgid "A goat"
 msgstr "一只山羊"
 
@@ -5700,9 +5697,6 @@ msgstr "现在是%s。作物和作坊按自己的时间走；光线、客人和�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "偶尔也来自每日挑战、豪华奖励包和野外挖掘"
 
-msgid "Now it's up to you: click a task on the chapter card to see how to do it."
-msgstr "接下来交给你了：点击章节卡上的任务查看做法。"
-
 msgid "Now! Click!"
 msgstr "就是现在！点击！"
 
@@ -7353,6 +7347,9 @@ msgstr "海岸岩石"
 msgid "Shovel"
 msgstr "铁锹"
 
+msgid "Show me where"
+msgstr "告诉我在哪里"
+
 msgid "Show the card (H)"
 msgstr "显示卡片 (H)"
 
@@ -7778,6 +7775,9 @@ msgstr "街灯"
 
 msgid "Strong arms"
 msgstr "力气大"
+
+msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
+msgstr "卡住了？点击章节卡上的“?”：它会一步步告诉你去哪里。"
 
 msgid "Study"
 msgstr "书房"

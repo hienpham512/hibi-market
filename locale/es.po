@@ -540,9 +540,6 @@ msgstr "Un regalo por tu experiencia: +%d心付"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo de %s: un farol de nieve para colocar (almacén)."
 
-msgid "A goal is done: claim its reward on the chapter card."
-msgstr "Has cumplido un objetivo: reclama la recompensa en la tarjeta del capítulo."
-
 msgid "A goat"
 msgstr "Una cabra"
 
@@ -5700,9 +5697,6 @@ msgstr "Ahora son las %s. Cultivos y talleres siguen su propio tiempo; la luz, l
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "De vez en cuando, de los desafíos del día, los paquetes grandes y excavando en la naturaleza"
 
-msgid "Now it's up to you: click a task on the chapter card to see how to do it."
-msgstr "Ahora te toca: pulsa una tarea de la tarjeta del capítulo para ver cómo hacerla."
-
 msgid "Now! Click!"
 msgstr "¡Ahora! ¡Haz clic!"
 
@@ -7353,6 +7347,9 @@ msgstr "Rocas de la orilla"
 msgid "Shovel"
 msgstr "Pala"
 
+msgid "Show me where"
+msgstr "Muéstrame dónde"
+
 msgid "Show the card (H)"
 msgstr "Mostrar la tarjeta (H)"
 
@@ -7778,6 +7775,9 @@ msgstr "Farol de calle"
 
 msgid "Strong arms"
 msgstr "Brazos fuertes"
+
+msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
+msgstr "¿Atascado? Pulsa ? en la tarjeta del capítulo: te muestra adónde ir, paso a paso."
 
 msgid "Study"
 msgstr "Estudio"

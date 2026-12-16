@@ -9906,3 +9906,26 @@ the player to right-click or Esc, then the Done pointer". Placing counts the sta
 moved on to the shelf's goal. Now, first of all while coaching: building at the market with something placed this
 session, still in hand: the line "Placed! Right-click or press Esc to stop placing."; nothing in hand: the pointer on
 Done. Seen in tools/smoke/d962_coach.gd.
+
+## D969 — The ? guides; nothing points by itself; build-mode shop from tasks (16 Dec 2026)
+The owner's screenshots and words: the coach's pointer on the travelling curtain, the market's loading stalling a
+little; "I don't like it when it moves the camera and shows the pointer by itself: remove that in the first chapter;
+show one more tip, to click ? on the chapter card; then ? shows the right pointer for every chapter and challenge";
+"a ? on each task of the chapters and the challenges"; "a task's button like this (Buy it in the market shop) should
+open the shop in build mode".
+- The Coach: the camera's lesson, then one tip (its line and the pointer on the chapter card's ?) until ? is first
+  pressed; then nothing by itself. A ? (the card's, or a task's own on its row: "Show me where") guides that task: its
+  steps pointed out one by one (the Map, the place's pin, Build, Place…, the section, the card, Buy, Owned, "stop
+  placing", Done; the stall then Fill shelf; a field, a building, a dock button), until it is done or two minutes pass;
+  a challenge's ? opens its guide window and points at its first way there. Hidden while the curtain is across or the
+  map is open with nothing guided. The pop-up search looks only under the HUD (it scanned the whole tree every quarter
+  second while guiding: a cost of its own on a big market).
+- The card's ? (show_chapter_hint) guides the first goal still to do (a done one waits for its Claim).
+- Tasks' shop buttons (build a shop or a home, decorate, a section, a decoration's card, the item details' "Sold at")
+  open Place… in build mode on that section, the card blinking, its filter chosen (MarketBuilder.open_build_shop,
+  GamePlay._open_build_shop: at the market first). The Toolkit's Shop is as before.
+
+## D970 — No reward card for the chapters' and challenges' claims (16 Dec 2026)
+The owner's screenshot ("You received: Coins +60 · Got it"): "remove this card from the chapters' and the challenges'
+reward claims only". claim_goal, claim_daily and claim_daily_all no longer open it (the goal's fanfare and its line
+say it); books, the fair's prize and the lost and found keep it.

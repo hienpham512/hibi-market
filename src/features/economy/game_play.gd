@@ -284,7 +284,8 @@ func _show_goals() -> void:
 			game.goals_seen.append(String(g.id))
 		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
-			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
+			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at),
+			"hint": func() -> void: _hint_goal(g)})  # (D969: its own ?: its steps pointed out)
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
@@ -333,38 +334,21 @@ var _finish_refused: int = -1  # (D867: the chapter whose next one was refused (
 func show_chapter_hint() -> void:
 	var g: GoalData = null
 	for goal: GoalData in goals:
-		if goal.chapter == game.chapter and not game.goals_done.has(String(goal.id)):
-			if game.goal_have(goal) >= goal.target:
-				hud.toast(tr("A goal is done: claim its reward on the chapter card."))
-				return
-			if g == null:
+		if goal.chapter == game.chapter and not game.goals_done.has(String(goal.id)) and game.goal_have(goal) < goal.target:
+			if g == null:  # (D969: the first one still to do; a done one waits for its Claim)
 				g = goal
 	if g == null or (hud.view == "challenges" and MarketRules.challenges_open(game)):
 		if MarketRules.challenges_open(game):  # (D688: the day's challenges: the first one not done, its guide)
 			var tasks: Array = game.day_orders.get("tasks", [])
 			for i: int in tasks.size():
 				if DailyOrders.progress(game, tasks[i]) < int((tasks[i] as Dictionary).target):
-					open_day_task_guide(i)
+					_hint_task(i)  # (D969)
 					return
 			hud.toast(tr("Every challenge is done today."))
 			return
 		hud.toast(tr("Nothing left in this chapter: the next one starts soon."))
 		return
-	var where: String = GoalGuide.where(g)
-	if not where.is_empty() and String(places.current) != where:
-		hud.toast(tr("Press M (or the Map button, bottom right) and travel to the farm.") if where == "farm"
-			else (tr("Press M (or the Map button) and travel to the forest.") if where == "forest"
-			else tr("Press M (or the Map button, bottom right) and travel to the market.")))  # (D626: the Map is beside the Toolkit now)
-		hud.point_at(hud.dock_target("map"))
-		return
-	var target: Variant = hint_target(g)
-	var steps: Array = GoalGuide.steps(g)
-	var line: String = String(steps[mini(1, steps.size() - 1)][1]) if not steps.is_empty() else tr(g.text)
-	hud.toast(line)
-	if target is String:
-		hud.point_at(hud.dock_target(String(target)))
-	elif target is Node3D:
-		_point_world(target as Node3D)
+	_hint_goal(g)  # (D969: the Coach points it out step by step)
 
 
 ## Where a goal's next step is done: a dock button id ("build", "shop", "orders"), a Node3D in the place in view (a
@@ -2142,7 +2126,9 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade_house"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
-const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_daily_all", &"claim_book", &"fair_prize", &"return_lost"]
+## D970 (the owner: "remove this card from the chapters' and the challenges' reward claims only"): their coins fly to
+## the counter and a short line says it; the card stays for books, the fair's prize and the lost and found.
+const REWARD_ACTIONS: Array[StringName] = [&"claim_book", &"fair_prize", &"return_lost"]
 
 
 func ask(action: StringName, payload: Dictionary) -> BackendResult:
@@ -12499,7 +12485,8 @@ func _show_day_orders() -> void:
 			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
 		var guide_at: int = ti
 		var row: Dictionary = {"icon": pic, "text": day_task_text(task), "have": have, "target": int(task.target),
-			"done": have >= int(task.target), "guide": func() -> void: open_day_task_guide(guide_at)}  # (D688: like a chapter's)
+			"done": have >= int(task.target), "guide": func() -> void: open_day_task_guide(guide_at),  # (D688: like a chapter's)
+			"hint": func() -> void: _hint_task(guide_at)}  # (D969: its ?: its guide, its first way there pointed)
 		if task.has("reward"):  # (D696: its reward a picture at the right of its row, claimed there)
 			row["reward_icon"] = _reward_icon(task.reward)
 			row["reward_n"] = int(task.reward.n)
@@ -12994,7 +12981,7 @@ func _task_go_list(t: Dictionary) -> Array:
 			goes.append([tr("Buy it in the market shop"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")
-				builder.open_shop_direct(section, want)])
+				_open_build_shop(section, want)])
 		"expand_pen", "buy_animals":  # (D950: the pen's window, on Grow or on its animals)
 			var pen_id: String = item
 			goes.append([tr("Open %s") % building_name(pen_id), "egg", func() -> void:
@@ -13069,7 +13056,7 @@ func _task_go_list(t: Dictionary) -> Array:
 			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
 				close_window()
 				places.switch_to(&"market")
-				builder.open_shop_direct(7)])
+				_open_build_shop(7)])
 			if String(t.kind) == "decorate":  # (D897, the owner: "a button for the farm too": its store's Decorations)
 				goes.append([tr("Decorations (Tama's farm store)"), "category_decor", func() -> void:
 					close_window()
@@ -13167,20 +13154,20 @@ func _task_go_list(t: Dictionary) -> Array:
 				goes.append([tr("Open the market shop"), "shop", func() -> void:
 					close_window()
 					places.switch_to(&"market")
-					builder.open_shop_direct(3)])
+					_open_build_shop(3)])
 		"decor_card":  # (D785: the market shop's decorations, a card blinking)
 			var dc: String = tr(item)
 			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
 				close_window()
 				places.switch_to(&"market")
-				builder.open_shop_direct(7, dc)])
+				_open_build_shop(7, dc)])
 		"shop_section":  # (D779: a section of the market shop: item is its piece category)
 			var sec: int = MarketBuilder.section_of(int(item))
 			var grp: String = MarketBuilder.group_of(int(item))  # (D803: Restaurants chosen in Shops)
 			goes.append([tr("Open the market shop"), "shop", func() -> void:
 				close_window()
 				places.switch_to(&"market")
-				builder.open_shop_direct(sec, "", grp)])
+				_open_build_shop(sec, "", grp)])
 		"land_office":
 			goes.append([tr("Open the land office"), "land", func() -> void:
 				close_window()
@@ -13741,6 +13728,29 @@ func _go_store(tab: int, card: String) -> void:
 
 
 ## D703: to the farm, the camera on a building of its own place (bought there), glowing a moment.
+## D969: a chapter goal's ? (the card's or its own): the Coach points out its steps, one by one.
+func _hint_goal(g: GoalData) -> void:
+	close_window()
+	var coach := get_node_or_null("Coach") as Coach
+	if coach != null:
+		coach.guide(g)
+
+
+## D969: a challenge's ?: its guide window, and its first way there pointed.
+func _hint_task(i: int) -> void:
+	open_day_task_guide(i)
+	var coach := get_node_or_null("Coach") as Coach
+	if coach != null:
+		coach.guide_window()
+
+
+## D969: the market's shop in build mode (after the travel there, when needed).
+func _open_build_shop(first: int = 0, highlight: String = "", group: String = "") -> void:
+	if places.current != &"market":
+		await _arrive(&"market")
+	builder.open_build_shop(first, highlight, group)
+
+
 ## D966: to the farm, the camera on one of its buildings, the arrow over it (its window opens with a click).
 func _go_point_building(building: String) -> void:
 	close_window()
@@ -14354,7 +14364,7 @@ func _notify_tick() -> void:
 		game.moved_out.clear()
 		notify("resident", tr("%s moved out: their home is gone.") % ", ".join(names), func() -> void:
 			places.switch_to(&"market")
-			builder.open_shop_direct(MarketBuilder.section_of(BuildPieceData.Category.HOME)))  # (D792: homes to build)
+			_open_build_shop(MarketBuilder.section_of(BuildPieceData.Category.HOME)))  # (D792: homes to build)
 	# polish-01 items 9, 12: crops and goods ready are no notification; the Farm button counts them
 	var ready: int = 0
 	for key: Variant in game.fields:
@@ -18590,9 +18600,9 @@ func _go_kind_shop(town_id: String) -> void:
 				return
 	for d: BuildPieceData in MarketGrid.all_pieces():
 		if String(d.town) == town_id and not d.fixed:
-			builder.open_shop_direct(MarketBuilder.section_of(int(d.category)), tr(d.display_name))
+			_open_build_shop(MarketBuilder.section_of(int(d.category)), tr(d.display_name))
 			return
-	builder.open_shop_direct(3)
+	_open_build_shop(3)
 
 
 ## Where a good sells: the player's shop that sells it (its window), else the kind of shop to build.

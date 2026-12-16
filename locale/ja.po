@@ -540,9 +540,6 @@ msgstr "経験のごほうび：+%d心付"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 
-msgid "A goal is done: claim its reward on the chapter card."
-msgstr "目標を達成しました。章のカードで報酬を受け取りましょう。"
-
 msgid "A goat"
 msgstr "ヤギを1頭"
 
@@ -5700,9 +5697,6 @@ msgstr "今は%s。作物と作業場は自分の時間で進みます。光、�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "ときどき、その日のお題、特上の包み、野山の土掘りからも"
 
-msgid "Now it's up to you: click a task on the chapter card to see how to do it."
-msgstr "ここからはあなたの番：章のカードのタスクをクリックするとやり方が分かります。"
-
 msgid "Now! Click!"
 msgstr "今だ！クリック！"
 
@@ -7353,6 +7347,9 @@ msgstr "磯の岩"
 msgid "Shovel"
 msgstr "スコップ"
 
+msgid "Show me where"
+msgstr "場所を教えて"
+
 msgid "Show the card (H)"
 msgstr "カードを表示 (H)"
 
@@ -7778,6 +7775,9 @@ msgstr "街灯"
 
 msgid "Strong arms"
 msgstr "力持ち"
+
+msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
+msgstr "迷ったら？章のカードの「?」をクリック：どこへ行けばいいか一歩ずつ教えてくれます。"
 
 msgid "Study"
 msgstr "書斎"

@@ -434,6 +434,16 @@ static func section_of(category: int) -> int:
 	return 3
 
 
+## D969 (the owner: "a task's button like this should open the shop in build mode"): Place… on that shop section, in
+## build mode (bought, it waits in Owned, placed at once), the card blinking, the filter chosen.
+func open_build_shop(first: int = 0, highlight: String = "", group: String = "") -> void:
+	_place_tab = first + 1
+	open_catalogue(highlight)
+	if not group.is_empty() and play._window != null and is_instance_valid(play._window):
+		play._window.set_meta(StringName("group_filter_%d" % (first + 1)), group)
+		play._window.show_tab(play._window.tab)
+
+
 func open_shop_direct(first: int = 0, highlight: String = "", group: String = "") -> void:
 	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first, highlight, group)
 
