@@ -9296,3 +9296,10 @@ done and its pack claimed, the card has "Start a new list now": a card with its 
 least 500; planks 4, nails 4, rope 2; 2 kokorozuke; each more list that day ×2, ×3…), then a fresh list for the rest of
 the game day with its own pack (`daily_again`; `DailyOrders.again_price`; the list made by `_make_list`, shared with
 `daily_new`). test_daily_again checks it.
+
+## D891 — A bought plot's land goes to its edges (16 Dec 2026)
+The owner's screenshots (the land map's squares "Yours"; by the shore, beside a tree on bought land: "Not your land
+yet"): "the land in the green square is the player's once bought, but it should reach the land's edge, not just inside
+the square". MarketGrid.owned_cell: a cell in no plot (the strips between plots, the shore, the margins) goes with the
+nearest plot within 8 m (EDGE_REACH) and is owned when that plot is; plot_at gives that plot too, so a click there
+offers the right land to buy. The water still has its own parts to buy.

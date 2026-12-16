@@ -289,19 +289,43 @@ func _middle_cell(d: BuildPieceData, at: Vector2i, turn: int) -> Vector2i:
 	return at + Vector2i(s.x / 2, s.y / 2)
 
 
+## D891 (the owner: "the land in a bought square is the player's, but it should go to the land's edge, not just inside
+## the square"): a cell in no plot (the strips between them, the shore, the margins) goes with the nearest plot within
+## EDGE_REACH metres: owned when that plot is.
+const EDGE_REACH: float = 8.0
+
+
 func owned_cell(cell: Vector2i) -> bool:
 	var c: Vector2 = center(cell)
 	for id: String in owned:
 		if (PLOTS[id][0] as Rect2).has_point(c):
 			return true
-	return false
+	var near: String = _nearest_plot(c)
+	return not near.is_empty() and owned.has(near)
+
+
+## The plot a point outside every plot goes with (the nearest within EDGE_REACH), "" none (or the point is in a plot).
+static func _nearest_plot(c: Vector2) -> String:
+	var best: String = ""
+	var best_d: float = EDGE_REACH
+	for id: String in PLOTS:
+		var r: Rect2 = PLOTS[id][0]
+		if r.has_point(c):
+			return ""
+		var dx: float = maxf(maxf(r.position.x - c.x, 0.0), c.x - r.end.x)
+		var dz: float = maxf(maxf(r.position.y - c.y, 0.0), c.y - r.end.y)
+		var d: float = Vector2(dx, dz).length()
+		if d <= best_d:
+			best_d = d
+			best = id
+	return best
 
 
 func plot_at(world: Vector3) -> String:
 	for id: String in PLOTS:
 		if (PLOTS[id][0] as Rect2).has_point(Vector2(world.x, world.z)):
 			return id
-	return ""
+	return _nearest_plot(Vector2(world.x, world.z))  # (D891: an edge goes with its nearest plot)
 
 
 # --- the pieces on the grid ----------------------------------------------------------------------------------------
