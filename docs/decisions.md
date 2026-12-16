@@ -9113,3 +9113,9 @@ The owner: "a rush all button in the factory too". A factory's Make tab has "Rus
 request `rush_factory {workshop, pay}` finishes every job still being made for the sum of their rush prices
 (`MarketRules.factory_rush_price`); it counts as a rush and as rushing what is made (the chapters' goal).
 test_market_rules checks it.
+
+## D864 — A new hire shown for 4 s, then the window comes back (16 Dec 2026)
+The owner's screenshot (D853's arrow over a new seller, staying): "reduce the time to 4 s, then open again the window
+that was open". The window the hire was made from is set aside (hidden), not closed; the view goes to the new hire with
+the arrow (or the line saying when their shift starts); after 4 s the arrow goes, the view returns to the place the
+player was in, and the same window shows again, refreshed.

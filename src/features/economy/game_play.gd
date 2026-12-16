@@ -10731,8 +10731,12 @@ func _show_new_staff(who: String, job: String) -> void:
 	var where: StringName = &"farm" if FarmLife.farm_job(job) else (&"market" if job.begins_with("store:") or job == "take_orders" else &"")
 	if where.is_empty() or places == null or not places.places.has(where):
 		return
-	if _window != null and is_instance_valid(_window):
-		close_window()
+	# (D864, the owner: "4 s, then open again the window that was open"): the window is set aside, not closed, and
+	# comes back where it was once they have been shown
+	var was_place: StringName = places.current
+	var win: CatalogWindow = _window if _window != null and is_instance_valid(_window) else null
+	if win != null:
+		win.visible = false
 	await _arrive(where)
 	staff_refresh_now()  # (the place is in the world now: anyone still missing is brought in)
 	var c: MarketCharacter = null
@@ -10741,18 +10745,27 @@ func _show_new_staff(who: String, job: String) -> void:
 		c = farm.life.helpers.get(who) as MarketCharacter if farm != null and farm.life != null else null
 	else:
 		c = (_seller_nodes.get(who) if _seller_nodes.has(who) else _taker_nodes.get(who)) as MarketCharacter
-	if c == null or not is_instance_valid(c):
-		return
-	var p: PlaceBase = places.places[where]
-	if p.camera != null:
-		p.camera.target_position = Vector3(c.position.x, 0.0, c.position.z)
-		p.camera.target_zoom = minf(p.camera.target_zoom, 0.35)
-	if c._wanted_presence() < 0.5:
-		var sd: StaffData = game.staff_type(who)
-		hud.toast(tr("%s starts work at night (7 pm).") % game.staff_name(who) if sd != null and sd.shift == "night"
-			else tr("%s starts work in the morning (5 am).") % game.staff_name(who))
-		return
-	_point_world(c)
+	if c != null and is_instance_valid(c):
+		var p: PlaceBase = places.places[where]
+		if p.camera != null:
+			p.camera.target_position = Vector3(c.position.x, 0.0, c.position.z)
+			p.camera.target_zoom = minf(p.camera.target_zoom, 0.35)
+		if c._wanted_presence() < 0.5:
+			var sd: StaffData = game.staff_type(who)
+			hud.toast(tr("%s starts work at night (7 pm).") % game.staff_name(who) if sd != null and sd.shift == "night"
+				else tr("%s starts work in the morning (5 am).") % game.staff_name(who))
+		else:
+			_point_world(c)
+	await get_tree().create_timer(4.0).timeout
+	if _hint_arrow != null and is_instance_valid(_hint_arrow):
+		_hint_arrow.queue_free()
+		_hint_arrow = null
+	if win != null and is_instance_valid(win):
+		if places.current != was_place:
+			await _arrive(was_place)
+		if is_instance_valid(win):
+			win.visible = true
+			win._refresh = 0.0
 
 
 ## D524: the jobs a new hire can do, one button each (the places still without a seller first), and Later.
