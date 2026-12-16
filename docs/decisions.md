@@ -9776,3 +9776,16 @@ surfaces, the farm 10,055 → ~3,600; nodes 16,250 → 7,860; save_fps: market p
 (draw calls 5,923 → 3,259). The frame now sits on the 60 fps cap almost everywhere; past it only where many buildings
 (~2.8 ms) and placed pieces (~1.4 ms) are on screen: their hundreds of different materials (colours) can't be joined.
 Looks checked (docs/screenshots/d955_*.png): lotus, umbrellas, harbour as before. 473 tests pass, smoke play clean.
+
+## D956 — A building's plain parts joined across their colours (16 Dec 2026)
+The owner: "continue" (the merging). A building's parts were joined one mesh a material, and its plain parts have
+hundreds of colours (a market's buildings ~950 pieces, 400 materials). The soft shader takes a part's colour from its
+vertices (use_vertex_colour; linear colour, albedo white); MeshMerge joins a model's plain soft parts of one family
+(the same in every setting but their colour: wood, plaster, tile, straw…) into one mesh with each part's colour in
+its vertices, drawn with the family's one shared material (_coloured, _join_coloured; the disk cache keeps them under
+their colours' names). Looks kept: what joining by material alone would leave whole (a part alone in its material,
+often the figure on a roof or a fern on a ridge) stays whole and out of the colour join, figure parts ("Mascot",
+"RoofIcon") are never joined, and each merged model keeps its old groups' boxes (part_boxes) so the name banner finds
+its roof and figure as before. Compared on and off (tools/smoke/d956_compare.gd, the same view at noon): the same
+picture, the market street 2,097 → 1,411 draw calls, the farm 663 → 572, the triangles the same; the market's pieces
+in all 5,750 → 3,750. MeshMerge.colour_join turns it off. 473 tests pass, smoke play clean.

@@ -628,10 +628,17 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 		if mi.mesh == null or self.is_ancestor_of(n) or n.name == "Contact" or String(n.name).begins_with("@") \
 				or String(model.get_path_to(n)).contains("SaleBar"):
 			continue
+		if String(mi.name).begins_with("Merged") and model.has_meta(&"part_boxes"):
+			continue  # (D956: a joined mesh: its parts' own boxes below)
 		var b: AABB = inv * mi.global_transform * mi.get_aabb()
 		whole = b if parts.is_empty() else whole.merge(b)
 		parts.append(b)
 		nodes.append(mi)
+	for pb: Variant in model.get_meta(&"part_boxes", []):  # (D956: the parts as they were before they were joined)
+		var b2: AABB = pb
+		whole = b2 if parts.is_empty() else whole.merge(b2)
+		parts.append(b2)
+		nodes.append(null)
 	if parts.is_empty():
 		return
 	var span: float = maxf(whole.size.x, whole.size.z)
@@ -671,7 +678,8 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 		var b: AABB = parts[i]
 		if b.end.y > ridge_top + 0.3 and b.position.y > ridge_top - 1.0 and maxf(b.size.x, b.size.z) < span * 0.4:
 			figure = b if figure_nodes.is_empty() else figure.merge(b)
-			figure_nodes.append(nodes[i])
+			if nodes[i] != null:  # (D956: a joined part can't be lifted on its own)
+				figure_nodes.append(nodes[i])
 	var has_figure: bool = not figure_nodes.is_empty()
 	if has_figure and _icon != null:  # (the figure is its picture: the board keeps the name only)
 		_icon = null

@@ -11,6 +11,8 @@ global uniform float night_glow;
 #include "res://src/world/toon/weather_cover.gdshaderinc"
 
 uniform vec4 albedo : source_color = vec4(0.8, 0.6, 0.4, 1.0);
+// D956: a model's parts of one family joined into one mesh, each part's colour in its vertices (linear), albedo white
+uniform bool use_vertex_colour = false;
 uniform float snow_take = 1.0;  // (D212: how much snow it holds: plants a dusting)
 uniform sampler2D detail_map : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -60,7 +62,7 @@ void fragment() {
 	vec2 uv_y = p.xz;
 	vec2 uv_z = p.xy;
 	float d = texture(detail_map, uv_x).r * w.x + texture(detail_map, uv_y).r * w.y + texture(detail_map, uv_z).r * w.z;
-	vec3 base = albedo.rgb * mix(1.0, d * 2.0, detail_strength);
+	vec3 base = albedo.rgb * (use_vertex_colour ? COLOR.rgb : vec3(1.0)) * mix(1.0, d * 2.0, detail_strength);
 	base *= 1.0 + (value_noise(object_pos * 0.7) - 0.5) * 2.0 * macro_amount;
 	base *= 1.0 - foot_amount * (1.0 - smoothstep(0.0, foot_height, object_pos.y));
 	// triplanar normal map (whiteout blend), then into view space
