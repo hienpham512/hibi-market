@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch10_bamboo"
-order = 63
+order = 65
 text = "Plant 2 bamboo groves"
 kind = &"plant_bamboo_grove"
 target = 2

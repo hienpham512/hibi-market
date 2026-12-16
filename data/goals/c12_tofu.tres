@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c12_tofu"
-order = 74
+order = 77
 text = "Build a tofu shop"
 kind = &"build_tofu_shop"
 target = 1

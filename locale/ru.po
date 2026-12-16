@@ -3375,6 +3375,9 @@ msgstr "Дать денег"
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Дайте им работу «Рыбалка»: они ловят в открытых водах."
 
+msgid "Give them this job: they do it by themselves from then on."
+msgstr "Поручите им эту работу: дальше они справятся сами."
+
 msgid "Given by the animals of the %s"
 msgstr "Дают животные: %s"
 
@@ -3728,6 +3731,18 @@ msgstr "Иметь 6 загонов"
 
 msgid "Have 8 residents"
 msgstr "8 жителей"
+
+msgid "Have a %s on the farm (a helper on that job)"
+msgstr "Пусть на ферме будет %s (помощник на этой работе)"
+
+msgid "Have a crop keeper (a helper on the fields)"
+msgstr "Нанять смотрителя посевов (помощник на полях)"
+
+msgid "Have a factory keeper (a helper on the workshops)"
+msgstr "Нанять смотрителя мастерских (помощник в мастерских)"
+
+msgid "Have an animal keeper (a helper on the animals)"
+msgstr "Нанять смотрителя животных (помощник у животных)"
 
 msgid "Have the goods it asks for in your storehouse."
 msgstr "Держите на складе нужные товары."
@@ -5732,6 +5747,12 @@ msgstr "Откройте «Украшения» и выберите фонарь
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Откройте «Украшения» и выберите (купленное ждёт во «Своём»)."
+
+msgid "Open Staff (the Toolkit): hire a farm helper, or pick one you have."
+msgstr "Откройте Персонал (инструменты): наймите помощника или выберите своего."
+
+msgid "Open Staff: hire a farm helper, or pick one you have, and give them this job."
+msgstr "Откройте Персонал: наймите помощника или выберите своего и поручите ему эту работу."
 
 msgid "Open Tama's store"
 msgstr "Открыть лавку Тамы"
@@ -9509,6 +9530,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "сердечки полны ×%d"
+
+msgid "hire_job"
+msgstr "hire_job"
 
 msgid "hire_seller"
 msgstr "hire_seller"

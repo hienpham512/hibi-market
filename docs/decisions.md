@@ -9378,3 +9378,13 @@ takes a count (its price × the count; counted as that many bought for the tasks
 The owner's screenshot (the Toolkit's Priority): "when there are goods on priority, show a green dot". The button has a
 green dot with how many priorities there are (goods on sale, the helpers' first goods, the workshops' priority jobs),
 none: no dot; kept up to date with the HUD's other badges.
+
+## D903 — Tasks to put a helper on a job: in the chapters and the challenges (16 Dec 2026)
+The owner: "in the challenges or the chapters, add tasks like hiring a helper for a specific role". A goal kind
+`job_<job>` (state: how many staff are on that job now, GameState.staff_on_job; a tool spirit's own job counts): three
+new chapter goals at their chapter's end: chapter 8 "Have a crop keeper (a helper on the fields)", chapter 9 "Have an
+animal keeper", chapter 10 "Have a factory keeper" (every later goal's order moved up; ids for saves). The day's
+challenges add "Have a <role> on the farm" (hire_job, measured: DailyOrders.measure "job") from level 5 for a farm job
+with work to do and nobody on it (the fields, the orchard when trees grow, the animals when a pen stands, the
+workshops, the orders when there are some). Each: the person picture, its guide (open Staff, hire or pick, give the
+job), Go there to Staff's farm helpers, locked until farm helpers open (`_goal_lock`).

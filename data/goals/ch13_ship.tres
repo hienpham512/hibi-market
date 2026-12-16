@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch13_ship"
-order = 83
+order = 86
 text = "Charter the island's ship at the ticket office"
 kind = &"island_ship"
 target = 1

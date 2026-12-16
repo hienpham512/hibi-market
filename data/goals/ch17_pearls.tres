@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch17_pearls"
-order = 95
+order = 98
 text = "Restore the pearl beds"
 kind = &"island_restore"
 target = 5

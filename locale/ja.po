@@ -3375,6 +3375,9 @@ msgstr "お小遣いを渡す"
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "「釣り」の仕事を任せると、開いた水辺で釣ってくれます。"
 
+msgid "Give them this job: they do it by themselves from then on."
+msgstr "この仕事を任せましょう。あとは自分でやってくれます。"
+
 msgid "Given by the animals of the %s"
 msgstr "%sの動物から"
 
@@ -3728,6 +3731,18 @@ msgstr "動物小屋を6つ持つ"
 
 msgid "Have 8 residents"
 msgstr "住民を8人にする"
+
+msgid "Have a %s on the farm (a helper on that job)"
+msgstr "農場に%sを置く（その仕事の手伝い）"
+
+msgid "Have a crop keeper (a helper on the fields)"
+msgstr "畑の世話係を置く（畑の手伝い）"
+
+msgid "Have a factory keeper (a helper on the workshops)"
+msgstr "工房係を置く（工房の手伝い）"
+
+msgid "Have an animal keeper (a helper on the animals)"
+msgstr "動物係を置く（動物の手伝い）"
 
 msgid "Have the goods it asks for in your storehouse."
 msgstr "頼まれた品物を蔵にそろえましょう。"
@@ -5732,6 +5747,12 @@ msgstr "「飾り」を開いて灯りを選びます：提灯、灯籠、街灯
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "「飾り」を開いて選びます（持っている物は「所持品」に）。"
+
+msgid "Open Staff (the Toolkit): hire a farm helper, or pick one you have."
+msgstr "スタッフ（道具箱）を開き、農場の手伝いを雇うか、今いる人を選びます。"
+
+msgid "Open Staff: hire a farm helper, or pick one you have, and give them this job."
+msgstr "スタッフを開き、農場の手伝いを雇うか今いる人を選んで、この仕事を任せます。"
 
 msgid "Open Tama's store"
 msgstr "タマのお店を開く"
@@ -9509,6 +9530,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "ハート満タン ×%d"
+
+msgid "hire_job"
+msgstr "hire_job"
 
 msgid "hire_seller"
 msgstr "hire_seller"

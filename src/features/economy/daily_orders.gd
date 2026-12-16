@@ -52,6 +52,8 @@ static func measure(state: GameState, what: String, arg: String) -> int:
 			return state.top_level_of(StringName(arg), &"")
 		"staffed":  # (that place has a seller)
 			return 1 if not state.sellers_at(arg, true).is_empty() else 0
+		"job":  # (D903: helpers on that job)
+			return state.staff_on_job(arg)
 		"plots":
 			return state.field_bought.size() + state.paddy_bought.size() + state.extra_plots.size()
 		"fish_kinds":
@@ -286,6 +288,13 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 		var lt: TownBuildingData = game.lot_type(StringName(String(slot)))
 		if lt != null and lt.kind == TownBuildingData.Kind.SHOP and game.sellers_at(String(slot), true).is_empty():
 			grow.call("hire_seller", "staffed", String(slot), 1)
+	if lv >= 5:  # (D903: a farm job with work to do and nobody on it: a helper there)
+		var has_work: Dictionary = {"fields": true, "orchard": not game.orchard.is_empty(),
+			"animals": game.farm_built.keys().any(func(k: Variant) -> bool: return MarketRules.ANIMALS.has(MarketRules.base_of(String(k)))),
+			"factories": true, "orders": not game.orders.is_empty()}
+		for job: String in has_work:
+			if bool(has_work[job]) and game.staff_on_job(job) == 0:
+				grow.call("hire_job", "job", job, 1)
 	grow.call("plots", "plots", "", 2)
 	if not game.waters_open.is_empty():
 		grow.call("new_fish", "fish_kinds", "", 1)

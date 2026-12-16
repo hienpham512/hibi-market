@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch10_market_water"
-order = 61
+order = 63
 text = "Buy a water part at the market"
 kind = &"market_water"
 target = 1

@@ -3375,6 +3375,9 @@ msgstr "용돈 주기"
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "‘낚시’ 일을 맡기면 열어 둔 물가에서 낚아요."
 
+msgid "Give them this job: they do it by themselves from then on."
+msgstr "이 일을 맡기세요: 그 뒤로는 알아서 해요."
+
 msgid "Given by the animals of the %s"
 msgstr "%s의 동물이 줘요"
 
@@ -3728,6 +3731,18 @@ msgstr "동물 우리 6개 갖기"
 
 msgid "Have 8 residents"
 msgstr "주민 8명"
+
+msgid "Have a %s on the farm (a helper on that job)"
+msgstr "농장에 %s 두기 (그 일을 하는 도우미)"
+
+msgid "Have a crop keeper (a helper on the fields)"
+msgstr "작물 관리인 두기 (밭 도우미)"
+
+msgid "Have a factory keeper (a helper on the workshops)"
+msgstr "공방 관리인 두기 (공방 도우미)"
+
+msgid "Have an animal keeper (a helper on the animals)"
+msgstr "동물 관리인 두기 (동물 도우미)"
 
 msgid "Have the goods it asks for in your storehouse."
 msgstr "요청한 물건을 창고에 준비해요."
@@ -5732,6 +5747,12 @@ msgstr "장식을 열고 등을 고르세요: 초롱, 석등, 등기둥."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "장식을 열고 하나 고르세요(가진 것은 보유에 있어요)."
+
+msgid "Open Staff (the Toolkit): hire a farm helper, or pick one you have."
+msgstr "직원(도구함)을 열고 농장 도우미를 고용하거나 있는 사람을 고르세요."
+
+msgid "Open Staff: hire a farm helper, or pick one you have, and give them this job."
+msgstr "직원을 열고 농장 도우미를 고용하거나 있는 사람을 골라 이 일을 맡기세요."
 
 msgid "Open Tama's store"
 msgstr "타마의 가게 열기"
@@ -9509,6 +9530,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "하트 가득 ×%d"
+
+msgid "hire_job"
+msgstr "hire_job"
 
 msgid "hire_seller"
 msgstr "hire_seller"

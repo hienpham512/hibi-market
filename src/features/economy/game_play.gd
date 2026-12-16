@@ -539,6 +539,8 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "staff_night", "item": "2"}
 		"harvest", "till", "rush_field":
 			return {"kind": "plots", "item": ""}
+	if String(g.kind).begins_with("job_"):  # (D903: the farm helpers in Staff)
+		return {"kind": "staff", "item": "2"}
 	return {}
 
 
@@ -556,6 +558,8 @@ func _goal_lock(g: GoalData) -> String:
 			shift = "night"
 		"fishers":
 			role = StaffData.Role.HELPER
+	if String(g.kind).begins_with("job_"):  # (D903)
+		role = StaffData.Role.HELPER
 	if role < 0:
 		return ""
 	var first: int = 999
@@ -785,6 +789,8 @@ static func goal_icon(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
+	if kind.begins_with("job_"):  # (D903)
+		return "person"
 	# (D851: a tree goal shows the tree (or its fruit), a farm building goal the building: "Plant a yuzu tree" had none)
 	if kind.begins_with("plant_") and GoalGuide.is_tree(kind.trim_prefix("plant_")):
 		var tid: String = kind.trim_prefix("plant_")
@@ -12128,7 +12134,7 @@ var _day_sig: String = ""
 const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn": "coin", "catch": "ayu", "catch_rare": "star",
 	"gather": "pickaxe", "export": "orders", "import": "bundle", "orders": "orders", "sell_night": "daynight", "requests": "heart",
 	"feed": "egg", "care": "care_water", "upgrade_town": "star", "hire_seller": "person", "plots": "seed_bag", "new_fish": "ayu",
-	"new_animal": "net", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home"}
+	"new_animal": "net", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home", "hire_job": "person"}
 
 
 func _story_still_going() -> void:
@@ -12318,6 +12324,7 @@ const DAY_STEPS: Dictionary = {
 	"atmosphere": ["Place decorations, lanterns and attractions in the market."],  # i18n
 	"decorate": ["Place decorations with Build, in the market or on the farm."],  # i18n
 	"furnish": ["Open the farmhouse and its Build: place furniture."],  # i18n
+	"hire_job": ["Open Staff: hire a farm helper, or pick one you have, and give them this job."],  # (D903)  # i18n
 }
 
 
@@ -12814,6 +12821,10 @@ func _task_go_list(t: Dictionary) -> Array:
 					places.switch_to(&"island")
 				else:
 					open_ticket_office()])
+		"hire_job":  # (D903: Staff, the farm helpers' side)
+			goes.append([tr("Staff"), "person", func() -> void:
+				close_window()
+				open_staff(0)])
 		"staff", "staff_night":  # (item: the tab; D782: the night side for night helpers)
 			var st_tab: int = int(item) if item.is_valid_int() else 0
 			var st_night: bool = String(t.kind) == "staff_night"
@@ -13140,6 +13151,8 @@ func day_task_text(t: Dictionary) -> String:
 			return tr("Place %d decorations: make the market and the farm cozy") % n
 		"furnish":
 			return tr("Furnish the farmhouse: place %d pieces") % n
+		"hire_job":  # (D903)
+			return tr("Have a %s on the farm (a helper on that job)") % _job_name(item)
 	return tr("Do some work")
 
 

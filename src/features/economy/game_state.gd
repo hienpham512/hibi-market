@@ -429,7 +429,20 @@ func quick() -> bool:
 	return tutorial_active or (quick_start and chapter <= 1)
 
 
+## D903 (the owner: "tasks like hiring a helper for a specific role, in the chapters and the challenges"): how many staff
+## are on that job now (their job, or the job a tool spirit always does).
+func staff_on_job(job: String) -> int:
+	var n: int = 0
+	for k: Variant in staff:
+		var d: StaffData = staff_type(String(k))
+		if String((staff[k] as Dictionary).get("job", "")) == job or (d != null and d.fixed_job == job):
+			n += 1
+	return n
+
+
 func goal_have(g: GoalData) -> int:
+	if g.state and String(g.kind).begins_with("job_"):  # (D903: a helper on that job)
+		return staff_on_job(String(g.kind).trim_prefix("job_"))
 	if g.state:
 		match String(g.kind):
 			"level":

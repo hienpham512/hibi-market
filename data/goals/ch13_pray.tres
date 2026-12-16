@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch13_pray"
-order = 84
+order = 87
 text = "Five prayers at your temples"
 kind = &"prayer"
 target = 5

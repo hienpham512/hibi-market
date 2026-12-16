@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch9_day"
-order = 51
+order = 52
 text = "Have 3 farm helpers by day"
 kind = &"helpers_day"
 target = 3

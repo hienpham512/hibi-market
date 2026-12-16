@@ -3375,6 +3375,9 @@ msgstr "Cho tiền tiêu"
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Giao việc Câu cá: họ câu ở các vùng nước bạn đã mở."
 
+msgid "Give them this job: they do it by themselves from then on."
+msgstr "Giao việc này cho họ: từ đó họ tự làm."
+
 msgid "Given by the animals of the %s"
 msgstr "Do vật nuôi ở %s cho"
 
@@ -3728,6 +3731,18 @@ msgstr "Có 6 chuồng vật nuôi"
 
 msgid "Have 8 residents"
 msgstr "Có 8 cư dân"
+
+msgid "Have a %s on the farm (a helper on that job)"
+msgstr "Có một %s ở nông trại (người giúp làm việc đó)"
+
+msgid "Have a crop keeper (a helper on the fields)"
+msgstr "Có người trông cây trồng (người giúp ở ruộng)"
+
+msgid "Have a factory keeper (a helper on the workshops)"
+msgstr "Có người trông xưởng (người giúp ở xưởng)"
+
+msgid "Have an animal keeper (a helper on the animals)"
+msgstr "Có người trông vật nuôi (người giúp chăm vật nuôi)"
 
 msgid "Have the goods it asks for in your storehouse."
 msgstr "Có sẵn trong kho những món được yêu cầu."
@@ -5732,6 +5747,12 @@ msgstr "Mở Trang trí và chọn một đèn: chōchin, tōrō, cột đèn."
 
 msgid "Open Decorations and pick one (what you own waits in Owned)."
 msgstr "Mở Trang trí và chọn một món (đồ đã có nằm trong Đã có)."
+
+msgid "Open Staff (the Toolkit): hire a farm helper, or pick one you have."
+msgstr "Mở Nhân viên (hộp đồ nghề): thuê người giúp hoặc chọn người bạn có."
+
+msgid "Open Staff: hire a farm helper, or pick one you have, and give them this job."
+msgstr "Mở Nhân viên: thuê người giúp hoặc chọn người bạn có, rồi giao việc này."
 
 msgid "Open Tama's store"
 msgstr "Mở cửa hàng của Tama"
@@ -9509,6 +9530,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "tim đầy ×%d"
+
+msgid "hire_job"
+msgstr "hire_job"
 
 msgid "hire_seller"
 msgstr "hire_seller"
