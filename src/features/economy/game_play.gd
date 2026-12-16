@@ -4772,6 +4772,8 @@ func _priority_row(w: CatalogWindow, id: String, name_text: String, line: String
 	var info: Label = _plain(line, 10, line_colour)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # (D931: a long line wraps, so the row never shrinks: buttons in line)
+	info.custom_minimum_size.x = 120.0
 	row.add_child(info)
 	row.add_child(button)
 	w.row(row)
@@ -4928,7 +4930,8 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 			var item: ItemData = pair[0]
 			var recipe: RecipeData = pair[1]
 			var b: Button = UiStyle.button(tr("Priority order…"), 11)
-			b.custom_minimum_size.x = 150  # (D923: one width in every row)
+			b.custom_minimum_size.x = PRIORITY_BUTTON_W  # (D923; D931: one fixed width in every row)
+			b.clip_text = true
 			b.pressed.connect(func() -> void:
 				MakePicker.open(_picker_host(), game, recipe, func(n: int, s: int) -> void:
 					var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
@@ -4964,12 +4967,13 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 			lone.add_theme_constant_override(&"separation", 8)  # an empty place where Priority… would be)
 			lone.add_child(_first_toggle(id))
 			var gap := Control.new()
-			gap.custom_minimum_size = Vector2(130, 0)
+			gap.custom_minimum_size = Vector2(PRIORITY_BUTTON_W, 0)
 			lone.add_child(gap)
 			_priority_row(w, id, tr(item.display_name), tr("Not growing now  ·  stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.55), lone)
 			continue
 		var b: Button = UiStyle.button(tr("Priority…"), 11)
-		b.custom_minimum_size.x = 130  # (D923)
+		b.custom_minimum_size.x = PRIORITY_BUTTON_W  # (D923; D931: one fixed width, its words clipped when longer)
+		b.clip_text = true
 		b.pressed.connect(func() -> void:
 			GrowPicker.open(_picker_host(), game, id, func(n: int, s: int) -> void:
 				var r: BackendResult = await ask(&"priority_grow", {"item": id, "count": n, "speed": s, "instant": s >= 100})
@@ -10413,11 +10417,17 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 	return r2.accepted
 
 
+## D931 (the owner: "the buttons aren't aligned"): Priority's buttons, every one the same width (words that are longer
+## are clipped, the full words in its tooltip), so each column stands in line.
+const PRIORITY_BUTTON_W: float = 156.0
+
+
 ## D817: "Helpers first" on a good: lit while marked; a click marks or unmarks it.
 func _first_toggle(id: String) -> Button:
 	var on: bool = game.helpers_first.has(id)
 	var b: Button = UiStyle.button(("★ " if on else "") + tr("Helpers first"), 10)
-	b.custom_minimum_size.x = 150  # (D923: one width, marked or not)
+	b.custom_minimum_size.x = PRIORITY_BUTTON_W  # (D923; D931: one fixed width, marked or not, whatever the language)
+	b.clip_text = true
 	if on:
 		UiStyle.kind(b, &"primary")
 	b.tooltip_text = tr("The farm helpers sow, feed, make or pick this before anything else")

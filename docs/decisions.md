@@ -9581,3 +9581,9 @@ an animal free gives night coins or materials". BuyPopup's Max counted what the 
 nothing to pay now means all of them. A creature set free gives 2 kokorozuke (a wild hare 6) and every 4 set free a
 building material (TempleRules.MATERIALS, at random); the card shows what comes back for the count chosen ("You get:
 +n心付 +m building materials") in place of a price total, and the kokorozuke fly to their counter.
+
+## D931 — Priority's buttons in line, whatever they say (16 Dec 2026)
+The owner's screenshot (Helpers first, one row's further left): "the buttons aren't aligned". The second column's
+buttons were 130 and 150 wide (Priority…, Priority order…) and widened with longer words, and a long info line could
+make a row wider than the window (shrunk to fit since D929). Every Priority button is now one fixed width (156, words
+clipped past it, Helpers first, Priority…, Priority order… and the empty place alike), and the row's info line wraps.
