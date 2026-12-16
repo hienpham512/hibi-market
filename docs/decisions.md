@@ -9868,3 +9868,11 @@ top in the middle, as before).
 D963, the second screenshot (a plot's card open, the tip over it saying to buy seeds at Tama's): with a card open the
 tip says what to choose on it (Till, a seed, rice, Harvest) and points at its first choice; planting with seeds in
 hand skips the shop's step.
+
+## D964 — After the camera's lesson, the pointer alone, in the game's look (16 Dec 2026)
+The owner: "remove the tips after the camera movement: just keep the pointer and the button suggestion; make the
+pointer and the suggestion look better, fitting the game". The Coach's line shows only during the camera's lesson;
+after it, only the pointer on the button, tab, card or place to use. HintPointer redrawn in the lantern-night look: a
+soft warm amber halo breathing round the target, shaped to it (a circle round a round button, a pill round a tab, soft
+corners round a card), a crisp cream edge; the arrow rounded, outlined in sumi brown, cream to amber with a soft
+shadow, bobbing gently. The world's arrow (over a plot or a building) in the same colours.

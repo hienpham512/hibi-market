@@ -281,7 +281,9 @@ func _say(text: String, at: Control = null, world: Node3D = null) -> void:
 		_last_text = text
 		_line.text = text
 		_bubble.reset_size()
-	_bubble.visible = not text.is_empty()
+	# D964 (the owner: "remove the tips after the camera's lesson: just the pointer on the button"): the line only
+	# for the lesson; after it, the pointer alone
+	_bubble.visible = not text.is_empty() and not game().guides_seen.has("camera_lesson")
 	# (D963, the owner: "the tip overlays the chapter card": over an open window or while building, at the very top in
 	# the middle, clear of its tabs and filters; else at the top right under the top bar, clear of the chapter card)
 	var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible

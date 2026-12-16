@@ -463,9 +463,9 @@ static func _arrow_texture() -> ImageTexture:
 			var inside: bool = (y < 44 and dx < 11.0) or (y >= 40 and dx < (78.0 - y) * 0.82)
 			var edge: bool = (y < 46 and dx < 14.0) or (y >= 38 and dx < (82.0 - y) * 0.86)
 			if inside:
-				img.set_pixel(x, y, Color(1.0, 0.82, 0.42).lerp(Color(1.0, 0.62, 0.25), float(y) / 80.0))
+				img.set_pixel(x, y, Color(1.0, 0.95, 0.80).lerp(Color(1.0, 0.66, 0.30), float(y) / 80.0))  # (D964: as the HUD's pointer)
 			elif edge:
-				img.set_pixel(x, y, Color(0.35, 0.2, 0.08, 0.9))
+				img.set_pixel(x, y, Color(0.22, 0.13, 0.08, 0.95))
 	_arrow_tex = ImageTexture.create_from_image(img)
 	return _arrow_tex
 
