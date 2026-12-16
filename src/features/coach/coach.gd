@@ -128,7 +128,11 @@ func _coach_goal() -> void:
 	if game().guides_seen.has("coach_done"):
 		_say("")
 		return
-	if game().goals_done.has("c2_stock"):
+	var stock_goal: GoalData = null
+	for gg: GoalData in play.goals:
+		if String(gg.id) == "c2_stock":
+			stock_goal = gg
+	if game().goals_done.has("c2_stock") or (stock_goal != null and game().chapter == 2 and game().goal_have(stock_goal) >= stock_goal.target):
 		var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
 		if window_open:
 			game().guides_seen.append("coach_done")
@@ -141,16 +145,12 @@ func _coach_goal() -> void:
 		return
 	var g: GoalData = null
 	for goal: GoalData in play.goals:
-		if goal.chapter == game().chapter and not game().goals_done.has(String(goal.id)):
+		if goal.chapter == game().chapter and not game().goals_done.has(String(goal.id)) \
+				and game().goal_have(goal) < goal.target:  # (D967: a done one waits for its Claim, no pointer on it)
 			g = goal
 			break
 	if g == null:
 		_say("")
-		return
-	if game().goal_have(g) >= g.target:  # (done: its reward to claim on the chapter card)
-		_card_wanted = true
-		var claim: Control = _find_button(play.hud, tr("Claim"))
-		_say(tr("Done! Claim the reward on the chapter card."), claim)
 		return
 	if not _first_time(g):
 		_say("")

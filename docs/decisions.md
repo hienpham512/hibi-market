@@ -9894,3 +9894,8 @@ The owner's screenshot (the goal's guide: only its travel step had an arrow, and
 should point at the craft table, and a button should open its window". A made_at_<workshop> goal's travel step goes to
 the farm, the camera on the workshop, the arrow over it (_go_point_building); its other steps open the workshop's
 window; and the goal's guide has Open <workshop> (_goal_as_task: farm_building).
+
+## D967 — No pointer on Claim (16 Dec 2026)
+The owner's screenshot (the coach's arrow and glow on a done goal's Claim coin): "remove this pointer". The Coach
+passes over a goal that is done (its reward waiting) and points at the next open one; the shelf's goal ends the
+coaching (D965) as soon as it is done, claimed or not.
