@@ -2715,6 +2715,9 @@ msgstr "Все, кого вы встретили, что им нравится �
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Всё распродано! Заполните прилавки со склада."
 
+msgid "Everything still being made is done at once."
+msgstr "Всё, что сейчас делается, сразу готово."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Всё приносит опыт: выращивание, изготовление, продажи, заказы."
 

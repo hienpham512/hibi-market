@@ -289,7 +289,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -2633,6 +2633,45 @@ static func pen_rush_price(state: GameState, id: String) -> Vector2i:
 		if animal_state(state, id, i) == "eating":
 			total += rush_price(state, "animal", "%s:%d" % [id, i])
 	return total
+
+
+## D863 (the owner: "a rush all button in the factories too"): every job of a factory still being made, done now, for
+## the sum of their rush prices. payload: {workshop, pay}
+static func factory_rush_price(state: GameState, ws: String) -> Vector2i:
+	var total := Vector2i.ZERO
+	for j: int in _jobs(state, ws).size():
+		total += rush_price(state, "job", "%s#%d" % [ws, j])
+	return total
+
+
+func _rush_factory(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	var pay := String(r.payload.get("pay", "coins"))
+	var price: Vector2i = factory_rush_price(game, ws)
+	if price == Vector2i.ZERO:
+		return _no(&"not_ready")
+	if pay == "kokorozuke":
+		if game.kokorozuke < price.y:
+			return _no(&"not_enough_fox")
+		game.kokorozuke -= price.y
+	else:
+		if game.coins < price.x:
+			return _no(&"not_enough_coins")
+		game.coins -= price.x
+		game.spend("rush", price.x)
+	var all: Array = _jobs(game, ws)
+	var n: int = 0
+	for j: int in all.size():
+		var left: int = int(all[j].start) + int(all[j].seconds) - game.now()
+		if left > 0:
+			all[j]["start"] = int(all[j].start) - left
+			n += 1
+	_set_jobs(ws, all)
+	game.record(&"rush")
+	game.record(&"rush_make")
+	var out := _ok()
+	out.data = {"count": n}
+	return out
 
 
 func _rush_pen(r: BackendRequest) -> BackendResult:

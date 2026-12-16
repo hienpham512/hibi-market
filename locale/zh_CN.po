@@ -2715,6 +2715,9 @@ msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部卖光了！从仓库给摊位补货吧。"
 
+msgid "Everything still being made is done at once."
+msgstr "所有正在制作的东西立即完成。"
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "种植、制作、出售、订单，做什么都能获得经验。"
 

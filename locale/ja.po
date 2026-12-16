@@ -2715,6 +2715,9 @@ msgstr "出会ったお客さん、好きなもの、珍しいお客さんに会
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部売り切れ！蔵から店に品物を並べましょう。"
 
+msgid "Everything still being made is done at once."
+msgstr "作っている途中のものがすべてすぐに仕上がります。"
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "育てる、作る、売る、注文…何をしても経験値がもらえます。"
 

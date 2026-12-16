@@ -2715,6 +2715,9 @@ msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
 
+msgid "Everything still being made is done at once."
+msgstr "만들고 있는 것이 모두 바로 완성돼요."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 얻어요."
 

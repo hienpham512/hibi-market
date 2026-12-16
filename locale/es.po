@@ -2715,6 +2715,9 @@ msgstr "Todos los que has conocido, sus gustos y cómo conocer a los raros."
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "¡Todo vendido! Llena tus puestos desde el almacén."
 
+msgid "Everything still being made is done at once."
+msgstr "Todo lo que se está fabricando queda listo al instante."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Todo lo que haces da experiencia: cultivar, fabricar, vender, pedidos."
 

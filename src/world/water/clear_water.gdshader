@@ -16,7 +16,7 @@ global uniform float night_glow;
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture, filter_linear;
 uniform vec3 clear_tint : source_color = vec3(0.80, 0.93, 0.90);  // (a cool green-blue: real pond water, not the sandy bed's yellow)
-uniform vec3 deep_colour : source_color = vec3(0.10, 0.22, 0.17);
+uniform vec3 deep_colour : source_color = vec3(0.08, 0.17, 0.22);  // (D862: blue, not green)
 uniform float murk = 1.1;  // how quickly the water closes in, per metre seen through
 uniform float ripple = 0.055;
 uniform float refraction = 0.035;

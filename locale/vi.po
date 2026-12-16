@@ -2715,6 +2715,9 @@ msgstr "Những người bạn đã gặp, sở thích của họ và cách gặ
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
 
+msgid "Everything still being made is done at once."
+msgstr "Mọi thứ đang làm sẽ xong ngay."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, đơn hàng."
 

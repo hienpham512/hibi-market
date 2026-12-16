@@ -2715,6 +2715,9 @@ msgstr "Alle, die du getroffen hast, was sie mögen und wie du die seltenen trif
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Alles ausverkauft! Fülle deine Stände aus dem Lagerhaus."
 
+msgid "Everything still being made is done at once."
+msgstr "Alles, was gerade hergestellt wird, ist sofort fertig."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Alles, was du tust, bringt Erfahrung: anbauen, herstellen, verkaufen, Aufträge."
 

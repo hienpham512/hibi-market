@@ -3700,6 +3700,18 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	collect.disabled = ready <= 0
 	collect.tooltip_text = tr("Nothing is finished yet") if ready <= 0 else ""
 	collect.pressed.connect(func() -> void: _collect(p, slot))
+	var all_price: Vector2i = MarketRules.factory_rush_price(game, ws)
+	if all_price != Vector2i.ZERO:  # (D863: every job still being made, done now)
+		var rush_all: Button = UiStyle.button(Money.t(tr("Rush all · %d銭")) % all_price.x, 12)
+		rush_all.tooltip_text = tr("Everything still being made is done at once.")
+		rush_all.disabled = game.coins < all_price.x
+		rush_all.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"rush_factory", {"workshop": ws, "pay": "coins"})
+			if r.accepted:
+				_sound(&"chime")
+				hud.toast(tr("Done now!"))
+				_refresh_window())
+		head.add_child(rush_all)
 	head.add_child(collect)
 	w.row(head)
 	var places := GridContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)

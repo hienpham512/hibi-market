@@ -308,3 +308,19 @@ func test_a_farm_building_sells_for_half() -> void:
 
 func _teardown_if_any() -> void:
 	UtcClock.set_shared(null)
+
+
+## D863: Rush all in a factory: every job still being made, done now, paid once.
+func test_a_factory_rushes_all() -> void:
+	_setup()
+	game.coins = 5000
+	game.add_item(&"rice", 6)
+	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": 1}).accepted, "one mochi")
+	assert_eq(_ask(&"collect", {"workshop": "sweets_kitchen"}).error, &"not_ready", "being made")
+	var price: Vector2i = MarketRules.factory_rush_price(game, "sweets_kitchen")
+	assert_true(price.x > 0, "a price")
+	var before: int = game.coins
+	assert_true(_ask(&"rush_factory", {"workshop": "sweets_kitchen", "pay": "coins"}).accepted and game.coins == before - price.x, "rushed, paid once")
+	assert_true(_ask(&"collect", {"workshop": "sweets_kitchen"}).accepted, "ready now")
+	assert_eq(_ask(&"rush_factory", {"workshop": "sweets_kitchen", "pay": "coins"}).error, &"not_ready", "nothing left to rush")
+	_teardown_if_any()

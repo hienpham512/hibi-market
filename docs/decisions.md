@@ -9099,3 +9099,17 @@ removes it with its animals, upgrades and jobs (its worker has no job then). tes
 The owner's screenshot (chapter 12, "Place 20 decorations"): "20 decorations is too much: reduce it from chapter 1,
 like 1-3-5-9-10 at most". The decoration goals now climb 1 (chapter 3, "Place a decoration"), 3 (chapter 5), 5
 (chapter 7), 7 (chapter 9), 9 (chapter 11), 10 (chapter 12); chapter 15's 6 stays. Ids kept (saves unchanged).
+
+## D862 — Deep water blue, not green (16 Dec 2026)
+The owner's screenshot (the market's river at golden hour: its deeper channel a green slab with straight sides beside
+a bluish shallow strip): "remove this green thing under water". Nothing is placed there (the save's pieces checked);
+it is the clear water's colour for deep water (`deep_colour`, the more water is seen through, the more of it), a dark
+green: now a dark blue-teal like the shallow water's (river 0.08/0.17/0.22, lake 0.08/0.16/0.23, the shader's
+default too). Not seen in the game yet (the owner was playing): if a straight-edged band still shows, it is the
+river's bed, to look at in the copy.
+
+## D863 — Rush all in a factory (16 Dec 2026)
+The owner: "a rush all button in the factory too". A factory's Make tab has "Rush all · n銭" beside Collect all: a new
+request `rush_factory {workshop, pay}` finishes every job still being made for the sum of their rush prices
+(`MarketRules.factory_rush_price`); it counts as a rush and as rushing what is made (the chapters' goal).
+test_market_rules checks it.
