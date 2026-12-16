@@ -9499,3 +9499,10 @@ one size (D590's SHEET, less on a small screen), never grown by a wide row: the 
 window should be clickable, a tooltip on hover" (the island card's costs): Icons._clickable's tooltip is the item's
 name and "Click to see details"; the bubble's costs (needs) and wishes, and the confirm card's costs, use it. "The
 wishes counted by the game day": WishRules counts a game day (24 real minutes), not a real day.
+
+## D920 — Night customers bring orders too (16 Dec 2026)
+The owner: "why do the night customers have no orders? check and fix". A customer walked in with an order only when a
+resident (regular) or of tier 2 (rare) or more; spirits are never residents, and most night spirits are common or
+uncommon, so the night had almost none. Every night spirit may now bring an order (the same 45% chance and the same
+limits: three offers at once, room in the order slots); the rest was ready for them (a night order taker takes them,
+their cancel costs kokorozuke).

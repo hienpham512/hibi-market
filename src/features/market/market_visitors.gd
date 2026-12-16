@@ -285,7 +285,9 @@ func _maybe_offer(profile: CustomerProfile) -> void:
 	if rng.randf() >= OrderRules.OFFER_CHANCE or game.offers.size() >= 3:
 		return
 	var regular: bool = game.residents.has(String(profile.id))  # (special requests: regulars and rarer customers, v4 4)
-	if not regular and (profile.tier == null or int(profile.tier.tier) < 2):
+	# (D920, the owner: "why do the night customers have no orders?": spirits are never residents, and most are common
+	# or uncommon, so the night never asked for anything: every night spirit may bring an order)
+	if not regular and not profile.night and (profile.tier == null or int(profile.tier.tier) < 2):
 		return
 	var offer: Dictionary = OrderRules.make(game, profile, rng)
 	if not offer.is_empty():
