@@ -435,9 +435,6 @@ msgstr "손님 20% 증가, 줄 1명 더"
 msgid "20% more from each thing gathered."
 msgstr "채집물이 20% 늘어나요."
 
-msgid "3 goods are on sale already: take one off sale first."
-msgstr "이미 3개가 할인 중이에요: 먼저 하나를 해제하세요."
-
 msgid "30% more from each thing gathered."
 msgstr "채집물이 30% 늘어나요."
 
@@ -5694,8 +5691,8 @@ msgstr "물 위 또는 물속"
 msgid "On sale"
 msgstr "세일 중"
 
-msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."
-msgstr "할인 상품은 먼저 팔리고, 할인이 클수록 빨리 팔려요. 동시에 3개까지 할인할 수 있어요."
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "세일 중인 상품은 손님이 먼저 사고, 많이 깎을수록 빨리 팔립니다. 가게 종류마다 3개까지."
 
 msgid "On sale: %s"
 msgstr "세일: %s"
@@ -7880,6 +7877,9 @@ msgstr "데라코야 서당"
 
 msgid "Thank you…"
 msgstr "고마워…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "이 종류의 가게는 이미 3개가 세일 중입니다: 먼저 하나를 끝내세요."
 
 msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
 msgstr "그 땅은 아직 농장 것이 아닙니다: 타마의 상점(땅)에서 사세요."

@@ -435,9 +435,6 @@ msgstr "顾客多20%，队伍可多排1人"
 msgid "20% more from each thing gathered."
 msgstr "采集所得多20%。"
 
-msgid "3 goods are on sale already: take one off sale first."
-msgstr "已有3件商品在促销：请先取消一件。"
-
 msgid "30% more from each thing gathered."
 msgstr "采集所得多30%。"
 
@@ -5694,8 +5691,8 @@ msgstr "水上或水下"
 msgid "On sale"
 msgstr "促销中"
 
-msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."
-msgstr "促销的商品会先被买走，折扣越大卖得越快。同时最多3件促销。"
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "促销商品顾客会先买，折扣越大卖得越快。每种店最多3种。"
 
 msgid "On sale: %s"
 msgstr "促销：%s"
@@ -7880,6 +7877,9 @@ msgstr "寺子屋学堂"
 
 msgid "Thank you…"
 msgstr "谢谢…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "这种店已经有3种促销商品了：先取消一种吧。"
 
 msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
 msgstr "那块地还不属于农场：在珠的商店（土地）购买。"

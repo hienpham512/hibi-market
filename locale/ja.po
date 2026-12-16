@@ -435,9 +435,6 @@ msgstr "客が20%増え、行列も1人長く"
 msgid "20% more from each thing gathered."
 msgstr "採集物が20%増えます。"
 
-msgid "3 goods are on sale already: take one off sale first."
-msgstr "すでに3品がセール中です。先に1つセールをやめてください。"
-
 msgid "30% more from each thing gathered."
 msgstr "採集物が30%増えます。"
 
@@ -5694,8 +5691,8 @@ msgstr "水の上か水の中"
 msgid "On sale"
 msgstr "セール中"
 
-msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."
-msgstr "セール中の品は先に買われ、値引きが大きいほど早く売れます。同時にセールできるのは3品まで。"
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "セール中の品はお客さんがまず手に取り、値引きが大きいほど早く売れます。お店の種類ごとに3つまで。"
 
 msgid "On sale: %s"
 msgstr "セール：%s"
@@ -7880,6 +7877,9 @@ msgstr "寺子屋"
 
 msgid "Thank you…"
 msgstr "ありがとう…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "この種類のお店はもう3つセール中です。先にひとつやめましょう。"
 
 msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
 msgstr "その土地はまだ農場のものではありません：珠の店（土地）で買いましょう。"

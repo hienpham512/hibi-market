@@ -2329,7 +2329,7 @@ func _reason(error: StringName) -> String:
 		&"shop_waiting":
 			return tr("Place the one you have in storage first.")
 		&"sale_full":  # (D757)
-			return tr("3 goods are on sale already: take one off sale first.")  # (D911)
+			return tr("That kind of shop has 3 goods on sale already: take one off sale first.")
 		&"not_growing":
 			return tr("Fertilizer works on a growing crop.")
 		&"no_order_slot":
@@ -4800,7 +4800,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 		return
 	var pick: String = _filter_chips(w, groups)
 	if (pick.is_empty() or pick == g_sale) and not game.on_sale.is_empty():
-		w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."))
+		w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
 		var shelves: Dictionary = _on_shelves()
 		var by_kind: Dictionary = {}
 		for k: Variant in game.on_sale:
@@ -4808,7 +4808,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			if it != null:
 				by_kind[String(it.store)] = (by_kind.get(String(it.store), []) as Array) + [it]
 		for fam: Variant in by_kind:
-			_section_title(w, _family_kind_name(String(fam)))  # (D911: the limit is for all of them: in the note)
+			_section_title(w, "%s  ·  %d/%d" % [_family_kind_name(String(fam)), (by_kind[fam] as Array).size(), PriorityRules.SALE_PER_SHOP])
 			for it: ItemData in by_kind[fam]:
 				_priority_row(w, String(it.id), tr(it.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it.id),
 					int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_buttons(it))
@@ -4867,7 +4867,7 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 	kinds.sort()
 	w.search_box(tr("Search goods or shops"))
 	var pick: String = _filter_chips(w, kinds)
-	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."))
+	w.note(tr("On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."))
 	for kind: Variant in kinds:
 		if not pick.is_empty() and String(kind) != pick:
 			continue
@@ -4878,7 +4878,8 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 			if (sa > 0) != (sb > 0):
 				return sa > 0
 			return tr(a.display_name) < tr(b.display_name))
-		_section_title(w, "%s  ·  %s" % [String(kind), tr("on sale %d/%d") % [game.on_sale.size(), PriorityRules.SALE_MOST]])  # (D911: in all)
+		var on: int = goods.filter(func(i: ItemData) -> bool: return PriorityRules.sale_pct(game, String(i.id)) > 0).size()
+		_section_title(w, "%s  ·  %s" % [String(kind), tr("on sale %d/%d") % [on, PriorityRules.SALE_PER_SHOP]])
 		for item: ItemData in goods:
 			var line: String = tr("made as it is bought") if dishes.has(String(item.id)) and game.count(item.id) <= 0 \
 				else tr("stored %d  ·  on shelves %d") % [game.count(item.id), int(shelves.get(String(item.id), 0))]

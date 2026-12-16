@@ -9437,8 +9437,7 @@ The owner's screenshot (Orders of the day: four done ones on top, Sell 29 Tea le
 not done first". The card's rows: the ones to do first, then the done ones with a reward still to claim, then the
 claimed ones (a stable order within each; each row keeps its own guide).
 
-## D911 — At most 3 goods on sale, in all (16 Dec 2026)
-The owner: "max 3 goods on sale in the list" (chosen: 3 in total, not 3 for each kind of shop). `set_sale` refuses a
-fourth good whatever its shop (PriorityRules.SALE_MOST; a save with more keeps them, none added); the refusal says "3
-goods are on sale already: take one off sale first"; Priority's lists say "Up to 3 goods on sale at once" and count
-"on sale n/3" for all. test_priority checks a good of another kind of shop is refused at three.
+## D911 — Sales stay at 3 for each kind of shop (16 Dec 2026)
+The owner: "at most 3 goods on sale in the list", then "I mean in the same shop": D911's "3 in all" was undone (git
+revert); the rule stays as D757 made it: at most 3 goods on sale for each kind of shop (a vegetable store's goods, a
+sweets store's…), Priority's lists saying "Up to 3 per kind of shop" and counting each kind's n/3.

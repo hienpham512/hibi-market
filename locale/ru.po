@@ -435,9 +435,6 @@ msgstr "На 20% больше покупателей, очередь на одн
 msgid "20% more from each thing gathered."
 msgstr "На 20% больше с каждой находки."
 
-msgid "3 goods are on sale already: take one off sale first."
-msgstr "Уже 3 товара на распродаже: сначала снимите один."
-
 msgid "30% more from each thing gathered."
 msgstr "На 30% больше с каждой находки."
 
@@ -5694,8 +5691,8 @@ msgstr "На воде или под водой"
 msgid "On sale"
 msgstr "Со скидкой"
 
-msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."
-msgstr "Товар на распродаже покупают первым, и чем больше скидка, тем быстрее. Не более 3 товаров одновременно."
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "Товар со скидкой покупают первым, и чем больше скидка, тем быстрее он уходит. До 3 на каждый вид лавки."
 
 msgid "On sale: %s"
 msgstr "Скидка: %s"
@@ -7880,6 +7877,9 @@ msgstr "Школа тэракоя"
 
 msgid "Thank you…"
 msgstr "Спасибо…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "У этого вида лавки уже 3 товара со скидкой: сначала уберите один."
 
 msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
 msgstr "Эта земля ещё не ваша: купите её у Тамы (Земля)."

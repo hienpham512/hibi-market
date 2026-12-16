@@ -435,9 +435,6 @@ msgstr "20% di clienti in più, uno in più in fila"
 msgid "20% more from each thing gathered."
 msgstr "20% in più da ogni raccolta."
 
-msgid "3 goods are on sale already: take one off sale first."
-msgstr "Ci sono già 3 merci in offerta: toglierne prima una."
-
 msgid "30% more from each thing gathered."
 msgstr "30% in più da ogni raccolta."
 
@@ -5694,8 +5691,8 @@ msgstr "Sopra o sotto l'acqua"
 msgid "On sale"
 msgstr "In saldo"
 
-msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 goods on sale at once."
-msgstr "In offerta, una merce si compra per prima, e più è scontata più si vende in fretta. Fino a 3 merci alla volta."
+msgid "On sale, customers take a good first, and the more off the faster it sells. Up to 3 per kind of shop."
+msgstr "In saldo, i clienti prendono prima quella merce, e più sconto, più in fretta si vende. Fino a 3 per tipo di negozio."
 
 msgid "On sale: %s"
 msgstr "In saldo: %s"
@@ -7880,6 +7877,9 @@ msgstr "Scuola terakoya"
 
 msgid "Thank you…"
 msgstr "Grazie…"
+
+msgid "That kind of shop has 3 goods on sale already: take one off sale first."
+msgstr "Questo tipo di negozio ha già 3 merci in saldo: togline una prima."
 
 msgid "That land isn't the farm's yet: buy it in Tama's store (Land)."
 msgstr "Quella terra non è ancora della fattoria: comprala da Tama (Terreni)."
