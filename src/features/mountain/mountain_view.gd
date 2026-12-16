@@ -92,6 +92,7 @@ func _make(key: String, e: Dictionary) -> Node3D:
 				return null
 			var n: Node3D = scene.instantiate()
 			ToonMaterials.apply(n)
+			MeshMerge.merge(n, true, false)  # (D958: a tree's or rock's parts, one mesh a material: ~2,500 pieces on the mountain)
 			n.scale = Vector3.ONE * float(e.scale)
 			var spec: Dictionary = MountainClear.KINDS[String(e.kind)]
 			var tool: FarmItemData = game.farm_item_types.get(StringName(String(spec.tool))) as FarmItemData
@@ -119,6 +120,7 @@ func _make(key: String, e: Dictionary) -> Node3D:
 				return null
 			var s: Node3D = scene3.instantiate()
 			ToonMaterials.apply(s)
+			MeshMerge.merge(s, true)  # (D958)
 			var l := Label3D.new()
 			l.text = tr("Mountain permit")
 			l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -163,6 +165,7 @@ func _fence(a: int, b: int) -> Node3D:
 		piece.position = Vector3(p.x, place.terrain.height(p.x, p.y) if place.terrain != null else 0.0, p.y)
 		piece.rotation.y = yaw
 		holder.add_child(piece)
+	MeshMerge.merge(holder, true)  # (D958: the whole fence line one mesh a material)
 	holder.set_meta(&"tooltip", tr("Beyond: a closed area (a Mountain permit opens it)"))
 	return holder
 

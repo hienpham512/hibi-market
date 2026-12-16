@@ -98,6 +98,10 @@ func _process(_d: float) -> bool:
 				var key4: String = String(top.scene_file_path).get_file() + " " + (String(top.get_script().resource_path).get_file() if top.get_script() else "")
 				anon[key4] = int(anon.get(key4, 0)) + ms2.size()
 	print("ANON ", anon)
+	for top in p.get_children():
+		if String(top.name).begins_with("@") and String(top.scene_file_path).ends_with("tree_pine_a.glb"):
+			print("PINE name=", top.name, " metas=", top.get_meta_list(), " idx=", top.get_index(), " kids=", top.get_children().map(func(c): return "%s(%s,%d)" % [c.name, c.get_class(), c.get_child_count()]))
+			break
 	for top in []:
 		if false:
 			var names2: Dictionary = {}

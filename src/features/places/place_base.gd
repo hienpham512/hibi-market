@@ -196,6 +196,11 @@ func _build_props() -> Array[Vector3]:
 		apply_look(piece_nodes[-1], "piece:%d" % (piece_nodes.size() - 1))  # (D570: the player's size, on or under water)
 		if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.TREE, PlacePiece.Kind.WHEEL, PlacePiece.Kind.GATHER]:
 			ground_contact(piece_nodes[-1], piece.model.resource_path if piece.model != null else "")
+		if piece_nodes[-1] != null and (piece.kind == PlacePiece.Kind.GATHER or (self is ForestBase
+				and piece.kind in [PlacePiece.Kind.TREE, PlacePiece.Kind.DECORATION])):
+			# (D958: a gather spot (a tree, a rock, a fern) shown, hidden and sized only as a whole: its nested parts joined
+			# too: the forest's ~2,900 pieces)
+			MeshMerge.merge(piece_nodes[-1], true, false)
 	for slot: BuildingSlot in own_buildings:
 		await BuildBudget.pause()
 		glows.append_array(await _build_building(slot))

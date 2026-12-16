@@ -4,7 +4,7 @@ extends SceneTree
 var frame: int = 0
 var pl
 var tag: String = "on"
-var steps: Array = ["street", "farm"]
+var steps: Array = ["street", "farm", "forest"]
 var at: int = 0
 var wait: int = 0
 
@@ -24,6 +24,11 @@ func _do(name: String) -> void:
 			var slot = m.layout.buildings[mini(3, m.layout.buildings.size() - 1)]
 			m.camera.target_position = slot.position
 			m.camera.target_zoom = 0.18
+		"forest":
+			pl.switch_to(&"forest")
+			var fo = pl.places[&"forest"]
+			if fo.camera != null:
+				fo.camera.target_zoom = 0.25
 		"farm":
 			pl.switch_to(&"farm")
 			var f = pl.places[&"farm"]

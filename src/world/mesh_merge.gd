@@ -38,14 +38,15 @@ static func _kept(n: String) -> bool:
 ## a mesh with several materials: a building was still ~90 meshes (1,750 for the market's buildings).
 ## D955: `deep` also joins the meshes of plain models nested under `root` (a fence of many pieces: one mesh per material
 ## for the whole of it), those with no script, animation or hidden group on the way.
-static func merge(root: Node3D, deep: bool = false) -> void:
+## D958: `keep_lone` false: a part alone in its material is joined across colours too (gather spots, no banner).
+static func merge(root: Node3D, deep: bool = false, keep_lone: bool = true) -> void:
 	var groups: Dictionary = {}
 	var by_colour: Dictionary = {}  # (D956) the original material's key -> its parts' box in the model's space
 	var taken: Dictionary = {}  # mesh instance -> true when every surface of it went into a group
 	var cands: Array[MeshInstance3D] = _deep_candidates(root) if deep else _candidates(root)
 	# (D956: what joining by material alone would leave whole (a part alone in its material, often a roof's figure or a
 	# fern on a ridge: the banner stands on them) stays whole, out of the colour join too)
-	var old_lone: Dictionary = _lone_by_material(cands) if colour_join else {}
+	var old_lone: Dictionary = _lone_by_material(cands) if colour_join and keep_lone else {}
 	for mi: MeshInstance3D in cands:
 		var xf: Transform3D = _to_root(mi, root)
 		for surf: int in mi.mesh.get_surface_count():
@@ -216,7 +217,13 @@ const _NOT_IN_SIG: Array[StringName] = [&"albedo", &"use_vertex_colour"]
 ## The shared vertex-colour material for a plain soft material (null: not one: textured, toon, a face…).
 static func _coloured(mat: Material) -> ShaderMaterial:
 	var sm := mat as ShaderMaterial
-	if sm == null or sm.shader != ToonMaterials.SOFT_SHADER or sm.get_shader_parameter(&"use_vertex_colour") == true:
+	if sm == null or sm.get_shader_parameter(&"use_vertex_colour") == true:
+		return null
+	if sm.shader == ToonMaterials.TOON_SHADER:  # (D958: a plain toon part too: no picture, no card, no colours of its own)
+		if sm.get_shader_parameter(&"use_texture") == true or sm.get_shader_parameter(&"billboard_cards") == true \
+				or sm.get_shader_parameter(&"use_pattern") == true:
+			return null
+	elif sm.shader != ToonMaterials.SOFT_SHADER:
 		return null
 	if sm.get_meta(&"vc_sig", "") == "":
 		var sig: String = ""

@@ -9797,3 +9797,14 @@ the vertex's place along the body: the same), its phase on the joined mesh. Mark
 arrival measured (tools/smoke/d957_spawn.gd): ~4 ms in all, the character itself 0.5 ms: not the hitch. Market on the
 owner's save now (perf_spikes, two runs): median 10.6–12.7 ms (was 16–17 before D955–D957), frames over 25 ms 12–38
 in 2,400 (was 105–200).
+
+## D958 — The wild places merged: trap sites, the mountain, the gather spots (16 Dec 2026)
+The owner: "continue". The forest (4,454 pieces drawn) and the mountain (3,765) were measured the same way: the trap
+site's model (a lake shore, a cave mouth) was never merged (~1,400 pieces): now one mesh a material; the mountain's
+trees, rocks, signs and fence lines (MountainView) were never merged: now each joined (deep); the gather spots and the
+wild places' trees and decorations joined deep too, across colours (MeshMerge.merge(root, deep, keep_lone false): no
+banner stands on them; the colour join now also takes plain toon parts: no picture, card, pattern or colours of their
+own). Forest 4,454 → 2,893, mountain 3,765 → 2,155, island 1,164 → 1,056; the look the same (d956_compare.gd's forest,
+on and off). The forest's and mountain's frames sit on the 60 fps cap (16–16.4 ms median in perf_spikes: the cap, not
+the load); what is left there is a tree's few families (soil, stone, leaves, wood) times ~570 spots, each hidden and
+grown on its own. 473 tests pass, smoke play clean.

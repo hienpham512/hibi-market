@@ -9018,6 +9018,7 @@ func _show_wild_traps(p: PlaceBase) -> void:
 		site.set_meta(&"tooltip", tr(String(WildTrapRules.SITE_NAMES[String(p.place_id)])))
 		p.add_child(site)
 		ToonMaterials.apply(site)
+		MeshMerge.merge(model, true)  # (D958: the trap site's model (a lake shore, a cave mouth) ~1,400 pieces: one a material)
 		for n: int in WildTrapRules.SPOTS:
 			var spot := Node3D.new()
 			spot.name = "TrapSpot%d" % n
