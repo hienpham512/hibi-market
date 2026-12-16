@@ -159,7 +159,8 @@ func _add_swimmer(path: String, anchor: Vector3, radius: float, rng: RandomNumbe
 			(mi as MeshInstance3D).material_override = _koi_material
 			(mi as MeshInstance3D).set_instance_shader_parameter(&"phase", rng.randf() * TAU)
 	var ways := Vector4(rng.randf_range(0.05, 0.11), rng.randf_range(0.07, 0.13), rng.randf() * TAU, rng.randf_range(0.7, 1.2))
-	_swimmers.append([f, anchor, radius, ways, depth, is_duck])
+	# (D953: its meshes found once, not every frame)
+	_swimmers.append([f, anchor, radius, ways, depth, is_duck, [] if is_duck else f.find_children("*", "MeshInstance3D", true, false)])
 
 
 func _process(delta: float) -> void:
@@ -182,7 +183,7 @@ func _process(delta: float) -> void:
 			f.rotation.x = sin(_time * 1.7 + w.z) * 0.04
 		else:
 			var pace: float = d.length() / 0.1
-			for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
+			for mi: Node in (s[6] as Array):
 				(mi as MeshInstance3D).set_instance_shader_parameter(&"speed", clampf(pace * 1.6, 0.5, 1.8))
 
 

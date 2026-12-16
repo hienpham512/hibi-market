@@ -9736,3 +9736,20 @@ the player's water parts (an Array): a parse error that kept GamePlay from compi
 crates' "a bonus of %d kokorozuke" now shows its sign (%d心付, every language: no currency word by a number); the
 Chinese cricket cage "鸣虫笼" (the fonts have no 蟋蟀); line icons for the bug stall, the firefly and cricket cages
 (their bugs' icons) and the hare pen (the hare's). 473 passed, 0 failed.
+
+## D953 — Smoother: the world's markers 15 times a second, the koi's meshes found once (16 Dec 2026)
+The owner: "check the FPS, optimise, make the game smooth". Measured on a copy of the owner's save (tools/smoke/
+save_fps.gd, d953_cost.gd, d953_growth.gd): the market 1.7–3.1 M triangles, 3,300–5,900 draw calls, frames 12–25 ms
+and GPU-bound (the times fall on the display's steps), nothing growing over three minutes (nodes flat). First fixes,
+CPU side: GamePlay redrew every plot's crop, every building's and animal's marker, every shop's bar, the clock and the
+weather line every frame: now VIEW_HZ (15) times a second, the markers' bounce alone every frame (_bounce_markers),
+and the markers of freed nodes dropped (the list grew all session); the river's koi looked up their meshes every
+frame (now once); a freed asker in the markers' list no longer errs every frame (the typed loop). The GPU side next:
+what each part costs (d953_cost.gd measures the GPU time with each part off and on in turn).
+
+## D954 — Sellers stand closer to their shop (16 Dec 2026)
+The owner: "the staff stand too far from the shops: closer, but not inside". A seller's spot was 0.55 m in front of
+the building's box, and that box took in what hangs on it (the name banner, the sale bar, the seats and the dressing),
+so they stood well out; and 1.35 m to the side. Now the box is the building's own model (_body_box), the seller 0.3 m
+in front of it, 0.95 m beside the counter (0.7 m when in front of a big shop), the next one 0.65 m further along.
+Sellers take their new spot when they are placed again (a restart, a move, a hire).

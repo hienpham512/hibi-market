@@ -6182,6 +6182,14 @@ func _process(delta: float) -> void:
 			game.atmosphere = market.atmosphere()
 		_show_goals()
 		_boat_sign()
+	# D953 (the owner: "check the FPS, optimise, make the game smooth"): what the world shows (every plot, building,
+	# animal, shop and asker's marker, the clock and the weather line) is drawn VIEW_HZ times a second, not every frame;
+	# the markers' bounce alone moves every frame (_bounce_markers)
+	_bounce_markers()
+	_view_in -= delta
+	if _view_in > 0.0:
+		return
+	_view_in = 1.0 / VIEW_HZ
 	var p: PlaceBase = place()
 	if p == null or p.layout == null:
 		return
@@ -6305,10 +6313,31 @@ func _process(delta: float) -> void:
 				asking.append(c)
 				_marker(c, String(game.requests[who].item), 1.75, "")
 				_half_marker(c)
-		for c: Node3D in _asking:
+		for c: Variant in _asking:  # (a freed one is skipped: a typed loop errs on it)
 			if is_instance_valid(c) and not asking.has(c):
-				_marker(c, "", 0.0, "")
+				_marker(c as Node3D, "", 0.0, "")
 		_asking = asking
+
+
+## D953: the world's markers are refreshed VIEW_HZ times a second; their bounce every frame.
+const VIEW_HZ: float = 15.0
+var _view_in: float = 0.0
+
+
+func _bounce_markers() -> void:
+	var y: float = 0.12 * absf(sin(Time.get_ticks_msec() / 260.0))
+	var dead: Array = []
+	for k: Variant in _labels:
+		var sp: Variant = _labels[k]
+		if not is_instance_valid(sp) or not is_instance_valid(k):
+			dead.append(k)  # (its node is gone: dropped, so the list never grows over a session)
+			continue
+		var sprite := sp as Sprite3D
+		if sprite == null or not sprite.visible or not sprite.has_meta(&"base_h"):
+			continue
+		sprite.position.y = float(sprite.get_meta(&"base_h")) + y
+	for k: Variant in dead:
+		_labels.erase(k)
 
 
 ## D218 (the owner: "the text and the icons are a fixed size when zooming in and out; make them one size: smaller when
@@ -6353,6 +6382,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	sprite.texture = Icons.line_texture(icon_id) if as_line else Icons.best(icon_id)
 	sprite.pixel_size = (0.00028 if as_line else 0.0001) * MARKER_AT  # (the full art is 256 px, the line icons 128; smaller: D106, D209)
 	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
+	sprite.set_meta(&"base_h", height)  # (D953: its bounce, every frame, in _bounce_markers)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge
 	_tuck_badge(sprite)
@@ -11500,17 +11530,19 @@ func _show_sellers(market: MarketBase) -> void:
 		c.shadow_size = 0.42 * data.height_m * tall_k
 		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
-		c.position = counter - slot.front() * 0.4 + side * (1.35 + 0.7 * n)
+		c.position = counter - slot.front() * 0.4 + side * (0.95 + 0.65 * n)  # (D954: beside the counter, closer)
 		# D909 (the owner: "the tofu stall's helper is inside the building: staff stand in front"): a building deeper
 		# than its buy spot (a shop at level 2 or 3) had them inside: in front of the model's own front edge
 		var bn := market.building_nodes.get(slot.id) as Node3D
 		if bn != null and is_instance_valid(bn):
-			var box: AABB = PlaceBase._local_box(bn)
+			# D954 (the owner: "the staff stand too far from the shops: closer, but not inside"): the building's own
+			# front (its model's meshes, not the banner, sale bar, seats or dressing hung on it), and just in front of it
+			var box: AABB = _body_box(bn)
 			if box.size != Vector3.ZERO:
 				var front_edge: float = box.end.z * bn.scale.z
-				var at_front: Vector3 = bn.global_position + slot.front() * (front_edge + 0.55)
+				var at_front: Vector3 = bn.global_position + slot.front() * (front_edge + 0.3)
 				if (at_front - bn.global_position).dot(slot.front()) > (c.position - bn.global_position).dot(slot.front()):
-					c.position = Vector3(at_front.x, c.position.y, at_front.z) + side * (0.9 + 0.7 * n)
+					c.position = Vector3(at_front.x, c.position.y, at_front.z) + side * (0.7 + 0.65 * n)
 		c.set_meta(&"store", job)
 		c.set_meta(&"slot_at", slot.position)
 		c.set_meta(&"slot_yaw", slot.yaw_degrees)
@@ -11520,6 +11552,34 @@ func _show_sellers(market: MarketBase) -> void:
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
 		_name_plate(c, String(who), data.height_m * tall_k)  # (D423; D714: the plate follows the float itself)
 		_seller_nodes[who] = c
+
+
+## D954: a building's own box (in its local space): its model's meshes only, not what the game hangs on it (the name
+## banner, the sale bar, the stock display, the dressing, the seats: nodes with a script or those names).
+const _HUNG_ON: Array[String] = ["NameBanner", "SaleBar", "StallDressing", "StockDisplay", "Seat", "Contact", "Badge", "Emblem"]
+
+
+static func _body_box(node: Node3D) -> AABB:
+	var box := AABB()
+	var first: bool = true
+	var inv: Transform3D = node.global_transform.affine_inverse()
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var hung: bool = false
+		var up: Node = m
+		while up != null and up != node:
+			if up != m and up.get_script() != null:
+				hung = true
+			for nm: String in _HUNG_ON:
+				if String(up.name).begins_with(nm):
+					hung = true
+			up = up.get_parent()
+		if hung:
+			continue
+		var mesh := m as MeshInstance3D
+		var b: AABB = inv * mesh.global_transform * mesh.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	return box if not first else PlaceBase._local_box(node)
 
 
 ## D724 (the owner: "hired staff should appear right away; moving a building in build mode, its staff move at once"):
