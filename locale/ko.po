@@ -6159,9 +6159,6 @@ msgstr "장식 %d개 놓기"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "장식 %d개 놓기: 시장과 농장을 아늑하게"
 
-msgid "Place 10 decorations"
-msgstr "장식 10개 놓기"
-
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
 
@@ -6173,9 +6170,6 @@ msgstr "장식 5개 놓기"
 
 msgid "Place 7 decorations"
 msgstr "장식 7개 놓기"
-
-msgid "Place 9 decorations"
-msgstr "장식 9개 놓기"
 
 msgid "Place a decoration"
 msgstr "장식 1개 놓기"
@@ -7065,14 +7059,14 @@ msgstr "오늘 상품 %d개 팔기"
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
 
+msgid "Sell 150 goods"
+msgstr "물건 150개 팔기"
+
 msgid "Sell 25 goods"
 msgstr "물건 25개 팔기"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 3개 팔기"
-
-msgid "Sell 300 goods"
-msgstr "물건 300개 팔기"
 
 msgid "Sell 40 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 40개 팔기"

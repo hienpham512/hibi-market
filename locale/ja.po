@@ -6159,9 +6159,6 @@ msgstr "飾りを%d個置く"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "飾りを%d置く：市場と農場を居心地よく"
 
-msgid "Place 10 decorations"
-msgstr "飾りを10個置く"
-
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
@@ -6173,9 +6170,6 @@ msgstr "飾りを5個置く"
 
 msgid "Place 7 decorations"
 msgstr "飾りを7個置く"
-
-msgid "Place 9 decorations"
-msgstr "飾りを9個置く"
 
 msgid "Place a decoration"
 msgstr "飾りを1個置く"
@@ -7065,14 +7059,14 @@ msgstr "今日、品を%d売る"
 msgid "Sell 1 · %d銭"
 msgstr "1つ売る・%d銭"
 
+msgid "Sell 150 goods"
+msgstr "品物を150個売る"
+
 msgid "Sell 25 goods"
 msgstr "品物を25個売る"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜に妖怪へ品物を3つ売る"
-
-msgid "Sell 300 goods"
-msgstr "品物を300個売る"
 
 msgid "Sell 40 goods to spirits at night"
 msgstr "夜に妖怪へ40個売る"

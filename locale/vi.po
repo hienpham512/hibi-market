@@ -6159,9 +6159,6 @@ msgstr "Đặt %d đồ trang trí"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Đặt %d đồ trang trí: làm chợ và nông trại ấm cúng"
 
-msgid "Place 10 decorations"
-msgstr "Đặt 10 đồ trang trí"
-
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
@@ -6173,9 +6170,6 @@ msgstr "Đặt 5 món trang trí"
 
 msgid "Place 7 decorations"
 msgstr "Đặt 7 món trang trí"
-
-msgid "Place 9 decorations"
-msgstr "Đặt 9 món trang trí"
 
 msgid "Place a decoration"
 msgstr "Đặt một món trang trí"
@@ -7065,14 +7059,14 @@ msgstr "Hôm nay bán %d món"
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
 
+msgid "Sell 150 goods"
+msgstr "Bán 150 món"
+
 msgid "Sell 25 goods"
 msgstr "Bán 25 món"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Bán 3 món cho yêu quái ban đêm"
-
-msgid "Sell 300 goods"
-msgstr "Bán 300 món"
 
 msgid "Sell 40 goods to spirits at night"
 msgstr "Bán 40 món cho yêu quái về đêm"

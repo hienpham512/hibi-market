@@ -6159,9 +6159,6 @@ msgstr "放置 %d 件装饰"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "摆放%d件装饰：让市场和农场更温馨"
 
-msgid "Place 10 decorations"
-msgstr "放置10个装饰"
-
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
@@ -6173,9 +6170,6 @@ msgstr "放置 5 个装饰"
 
 msgid "Place 7 decorations"
 msgstr "放置 7 个装饰"
-
-msgid "Place 9 decorations"
-msgstr "放置 9 个装饰"
 
 msgid "Place a decoration"
 msgstr "放置 1 个装饰"
@@ -7065,14 +7059,14 @@ msgstr "今天卖出%d件商品"
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
 
+msgid "Sell 150 goods"
+msgstr "卖出 150 件商品"
+
 msgid "Sell 25 goods"
 msgstr "卖出 25 件商品"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜里卖 3 件商品给妖怪"
-
-msgid "Sell 300 goods"
-msgstr "卖出 300 件商品"
 
 msgid "Sell 40 goods to spirits at night"
 msgstr "夜里卖给妖怪40件货"

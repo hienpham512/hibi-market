@@ -6159,9 +6159,6 @@ msgstr "Posare %d decorazioni"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Metti %d decorazioni: rendi accoglienti mercato e fattoria"
 
-msgid "Place 10 decorations"
-msgstr "Piazza 10 decorazioni"
-
 msgid "Place 3 decorations"
 msgstr "Posa 3 decorazioni"
 
@@ -6173,9 +6170,6 @@ msgstr "Posa 5 decorazioni"
 
 msgid "Place 7 decorations"
 msgstr "Posa 7 decorazioni"
-
-msgid "Place 9 decorations"
-msgstr "Posa 9 decorazioni"
 
 msgid "Place a decoration"
 msgstr "Posa una decorazione"
@@ -7065,14 +7059,14 @@ msgstr "Vendi %d merci oggi"
 msgid "Sell 1 · %d銭"
 msgstr "Vendi 1 · %d銭"
 
+msgid "Sell 150 goods"
+msgstr "Vendi 150 merci"
+
 msgid "Sell 25 goods"
 msgstr "Vendi 25 merci"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Vendi 3 merci agli spiriti di notte"
-
-msgid "Sell 300 goods"
-msgstr "Vendi 300 merci"
 
 msgid "Sell 40 goods to spirits at night"
 msgstr "Vendere 40 prodotti agli spiriti di notte"

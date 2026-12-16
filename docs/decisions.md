@@ -9706,3 +9706,7 @@ It should be on the building, like the cow barn". The banner sits on the buildin
 a third as wide as the whole); a fold's wide yard with a small shed has none, and the banner took the whole yard's box.
 Now, with no such roof, the highest raised part (the shed's roof) and those near its top carry it (NameBanner.fit_over),
 so it sits on the shed, sized to it. To be seen in the game: every pen and workshop of that shape.
+
+## D948 — The Lantern Festival's sales goal halved (16 Dec 2026)
+The owner's screenshot (chapter 12, "Sell 300 goods", 243/300): "reduce this, too long". Chapter 12's goal is
+"Sell 150 goods" (was 300); a game already past 150 finds it done.

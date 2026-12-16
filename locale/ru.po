@@ -6159,9 +6159,6 @@ msgstr "Поставить украшений: %d"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Поставьте %d украшений: сделайте рынок и ферму уютными"
 
-msgid "Place 10 decorations"
-msgstr "Поставить 10 украшений"
-
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
@@ -6173,9 +6170,6 @@ msgstr "Поставьте 5 украшений"
 
 msgid "Place 7 decorations"
 msgstr "Поставьте 7 украшений"
-
-msgid "Place 9 decorations"
-msgstr "Поставьте 9 украшений"
 
 msgid "Place a decoration"
 msgstr "Поставьте украшение"
@@ -7065,14 +7059,14 @@ msgstr "Продайте сегодня %d товаров"
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
 
+msgid "Sell 150 goods"
+msgstr "Продайте 150 товаров"
+
 msgid "Sell 25 goods"
 msgstr "Продайте 25 товаров"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Продайте ночью 3 товара духам"
-
-msgid "Sell 300 goods"
-msgstr "Продайте 300 товаров"
 
 msgid "Sell 40 goods to spirits at night"
 msgstr "Продать духам ночью 40 товаров"
