@@ -354,6 +354,9 @@ msgstr "%s: 동물에게서 받을 수 있어요"
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: %d銭를 돌려받아요. 되돌릴 수 없어요."
 
+msgid "%s: you spent %d銭 on it (the building, its upgrades and animals); you get half back, %d銭. Its animals and upgrades go with it. It can't be undone."
+msgstr "%s: 지금까지 %d銭을 썼어요(건물, 업그레이드, 동물). 절반인 %d銭을 돌려받아요. 동물과 업그레이드도 함께 사라져요. 되돌릴 수 없어요."
+
 msgid "(The ferryman's lantern dips once, a bow. The night market is alive.)"
 msgstr "(뱃사공의 등불이 한 번 숙여진다. 인사다. 밤 시장이 살아났다.)"
 
@@ -4094,6 +4097,9 @@ msgstr "더워요: 손님들은 그늘과 물가 자리를 원해요."
 
 msgid "It is still day: night comes at 7 pm, in about %d minutes."
 msgstr "아직 낮이에요: 밤은 오후 7시, 약 %d분 뒤에 와요."
+
+msgid "It is still making something: collect its work first."
+msgstr "아직 무언가를 만들고 있어요. 먼저 결과물을 받으세요."
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."

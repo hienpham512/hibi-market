@@ -286,3 +286,25 @@ func test_the_pond_raises_each_open_waters_fish() -> void:
 	assert_true(OrderRules.can_make(game, nori) and OrderRules.can_make(game, onigiri), "nori and onigiri, now")
 	var saved: Dictionary = game.to_dict()
 	assert_eq(String(saved.pond_fish), "carp", "the choice is saved")
+
+
+## D860: a pen sold for half of all it cost (the building, its expansions, its animals); the craft table never; a
+## workshop not while it is making something.
+func test_a_farm_building_sells_for_half() -> void:
+	_setup()
+	game.level = 10
+	game.coins = 100000
+	assert_true(_ask(&"build_farm", {"id": "chicken_coop"}).accepted, "a coop")
+	var spent: int = MarketRules.farm_building_spent(game, "chicken_coop")
+	assert_true(spent > 0, "it cost something")
+	var coins: int = game.coins
+	var r: BackendResult = _ask(&"sell_farm_building", {"id": "chicken_coop"})
+	assert_true(r.accepted and game.coins == coins + int(r.data.coins), "paid back")
+	assert_eq(int(r.data.coins), int(round(spent * 0.5 / 10.0)) * 10, "half of what it cost")
+	assert_false(game.farm_built.has("chicken_coop") or game.animals.has("chicken_coop"), "gone, its animals too")
+	assert_eq(_ask(&"sell_farm_building", {"id": "craft_table"}).error, &"fixed", "the craft table stays")
+	_teardown_if_any()
+
+
+func _teardown_if_any() -> void:
+	UtcClock.set_shared(null)

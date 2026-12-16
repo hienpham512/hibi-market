@@ -289,7 +289,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -3014,6 +3014,68 @@ func _place_farm_building(r: BackendRequest) -> BackendResult:
 	game.record(StringName("build_" + base))
 	var out := _ok()
 	out.data = {"id": id}
+	return out
+
+
+## D860 (the owner: "a resell option for animal pens and factories, with a confirmation that the player gets 50% of
+## the total spent back"): what a farm building has cost so far, in coins: the building (its copy's price), every
+## upgrade step or pen expansion done, and the animals bought for it. Materials are not counted.
+const RESELL_FARM_SHARE: float = 0.5
+
+
+static func farm_building_spent(state: GameState, id: String) -> int:
+	var base: String = base_of(id)
+	var d: FarmBuildingData = farm_building(base)
+	if d == null:
+		return 0
+	var n: int = copy_number(id) - 1
+	var times: float = COPY_PRICE[n] if n < COPY_PRICE.size() else float(n)
+	var total: int = int(round(float(d.cost) * times / 10.0)) * 10
+	if ANIMALS.has(base):
+		var expand: Array = ANIMALS[base].expand
+		for k: int in mini(int(state.pen_size.get(id, 0)), expand.size()):
+			total += int(round(UPGRADE_PRICE * int(expand[k][0]) / 10.0)) * 10
+		for j: int in int(state.animals_bought.get(id, 0)):
+			total += int(round(float(ANIMALS[base].price) * (1.0 + 0.25 * j) / 5.0)) * 5
+	elif FACTORY_PRICE.has(base):
+		for st: int in range(1, factory_step(state, id)):
+			total += int(round(UPGRADE_PRICE * float(FACTORY_STEPS[st][2]) * float(FACTORY_PRICE.get(base, 1.0)) / 10.0)) * 10
+	return total
+
+
+## What selling it gives back (half of what it cost, to 10).
+static func farm_building_resale(state: GameState, id: String) -> int:
+	return int(round(float(farm_building_spent(state, id)) * RESELL_FARM_SHARE / 10.0)) * 10
+
+
+## Whether it can be sold: a pen or a workshop the player placed (not the craft table every farm has), with no work
+## under way.
+static func farm_building_sellable(state: GameState, id: String) -> StringName:
+	var base: String = base_of(id)
+	if not state.farm_built.has(id) or farm_building(base) == null or base == "craft_table":
+		return &"fixed"
+	if not _jobs(state, id).is_empty():
+		return &"busy"
+	return &""
+
+
+func _sell_farm_building(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	var why: StringName = farm_building_sellable(game, id)
+	if why != &"":
+		return _no(why)
+	var back: int = farm_building_resale(game, id)
+	game.coins += back
+	game.earn("resale", back)
+	game.farm_built.erase(id)
+	(game.place_edits(&"farm").buildings as Dictionary).erase(id)
+	for d: Dictionary in [game.animals, game.pen_size, game.animals_bought, game.factory_steps, game.queues, game.crafting]:
+		d.erase(id)
+	for who: Variant in game.staff:  # (whoever worked there has no job now)
+		if String((game.staff[who] as Dictionary).get("job", "")) == "workshop:" + id:
+			game.staff[who]["job"] = ""
+	var out := _ok()
+	out.data = {"coins": back}
 	return out
 
 

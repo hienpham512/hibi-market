@@ -354,6 +354,9 @@ msgstr "%s：動物の恵みを受け取れます"
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s：%d銭が戻ります。取り消せません。"
 
+msgid "%s: you spent %d銭 on it (the building, its upgrades and animals); you get half back, %d銭. Its animals and upgrades go with it. It can't be undone."
+msgstr "%s：これまでに%d銭かかりました（建物、改築、動物）。半分の%d銭が戻ります。動物と改築も一緒になくなります。元に戻せません。"
+
 msgid "(The ferryman's lantern dips once, a bow. The night market is alive.)"
 msgstr "（渡し守の灯りが一度だけ下がる。会釈だ。夜市が息づいている。）"
 
@@ -4094,6 +4097,9 @@ msgstr "暑い：お客さんは日陰と水辺の席を求めます。"
 
 msgid "It is still day: night comes at 7 pm, in about %d minutes."
 msgstr "まだ昼です：夜は夜7時、あと約%d分で来ます。"
+
+msgid "It is still making something: collect its work first."
+msgstr "まだ何かを作っています。先にできたものを受け取ってください。"
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "風が強い：軽い席や日傘は使えません。"

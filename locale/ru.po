@@ -354,6 +354,9 @@ msgstr "%s: можно забрать у животных"
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: вы получите %d銭. Отменить нельзя."
 
+msgid "%s: you spent %d銭 on it (the building, its upgrades and animals); you get half back, %d銭. Its animals and upgrades go with it. It can't be undone."
+msgstr "%s: вы потратили на это %d銭 (здание, улучшения и животные); вернётся половина, %d銭. Животные и улучшения уйдут вместе с ним. Это нельзя отменить."
+
 msgid "(The ferryman's lantern dips once, a bow. The night market is alive.)"
 msgstr "(Фонарь перевозчика один раз склоняется: поклон. Ночной рынок ожил.)"
 
@@ -4094,6 +4097,9 @@ msgstr "Жарко: покупатели ищут тень и места у во
 
 msgid "It is still day: night comes at 7 pm, in about %d minutes."
 msgstr "Ещё день: ночь наступит в 19:00, примерно через %d мин."
+
+msgid "It is still making something: collect its work first."
+msgstr "Здесь ещё что-то делается: сначала заберите готовое."
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Ветрено: лёгкие сиденья и зонтики не используются."

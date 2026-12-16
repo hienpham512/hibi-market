@@ -732,6 +732,17 @@ func farm_building_slot(id: String) -> BuildingSlot:
 	return slot
 
 
+## D860: a farm building sold (after the request was accepted): gone from the farm.
+func remove_farm_building(id: String) -> void:
+	var slot: BuildingSlot = layout.building(StringName(id))
+	if slot != null:
+		layout.buildings.erase(slot)
+	var node := building_nodes.get(StringName(id)) as Node3D
+	if node != null and is_instance_valid(node):
+		node.queue_free()
+	building_nodes.erase(StringName(id))
+
+
 ## Polish-03 #14: a farm building set down from build mode (after the request was accepted): on the farm, with the
 ## light moment.
 func add_farm_building(id: String) -> void:

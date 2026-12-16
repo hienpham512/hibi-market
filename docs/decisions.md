@@ -9085,3 +9085,12 @@ The owner's screenshot (chapter 11, "Upgrade 5 times": Upgrade Vegetable stall, 
 "add the farm's factories to this list as well". Under the market's shops still below their top level, each workshop
 built on the farm still below its top step gets "Upgrade <name>" (up to four): it goes to the farm, centres on it and
 opens its Upgrade tab. A factory's upgrade already counted toward the goal (`upgrade_factory` records "upgrade").
+
+## D860 — Farm buildings turn all the way round when moved; pens and workshops can be sold for half (16 Dec 2026)
+The owner: "after placing an animal pen or a factory on the farm, clicking it again it turns only a few ways, not 360;
+add a resell option to pens and factories, with a confirmation that the player gets 50% of the total spent back".
+Build mode turned a placed building 90° a press (a new one 15°): every held thing turns 15° now. A chosen pen or
+workshop (not the craft table every farm has) gets Sell: a card says what it cost in all (its copy's price, every
+upgrade step or pen expansion, the animals bought; materials not counted: `MarketRules.farm_building_spent`) and that
+half comes back (`farm_building_resale`, to 10); `sell_farm_building {id}` refuses while it is making something,
+removes it with its animals, upgrades and jobs (its worker has no job then). test_market_rules checks it.

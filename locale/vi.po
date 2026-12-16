@@ -354,6 +354,9 @@ msgstr "%s: vật nuôi đã sẵn sàng để nhận"
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: bạn nhận lại %d銭. Không thể hoàn tác."
 
+msgid "%s: you spent %d銭 on it (the building, its upgrades and animals); you get half back, %d銭. Its animals and upgrades go with it. It can't be undone."
+msgstr "%s: bạn đã chi %d銭 cho nó (công trình, nâng cấp và vật nuôi); bạn nhận lại một nửa, %d銭. Vật nuôi và nâng cấp cũng mất theo. Không thể hoàn tác."
+
 msgid "(The ferryman's lantern dips once, a bow. The night market is alive.)"
 msgstr "(Chiếc đèn của người lái đò khẽ nghiêng một lần, như cúi chào. Chợ đêm đã sống lại.)"
 
@@ -4094,6 +4097,9 @@ msgstr "Trời nóng: khách muốn bóng râm và chỗ ngồi gần nước."
 
 msgid "It is still day: night comes at 7 pm, in about %d minutes."
 msgstr "Vẫn đang ban ngày: đêm đến lúc 7 giờ tối, khoảng %d phút nữa."
+
+msgid "It is still making something: collect its work first."
+msgstr "Nó vẫn đang làm dở: hãy nhận thành phẩm trước."
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Trời gió: không dùng được ghế nhẹ và dù che."

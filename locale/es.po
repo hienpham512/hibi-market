@@ -354,6 +354,9 @@ msgstr "%s: los animales están listos para recoger"
 msgid "%s: you get %d銭 back. It can't be undone."
 msgstr "%s: recuperas %d銭. No se puede deshacer."
 
+msgid "%s: you spent %d銭 on it (the building, its upgrades and animals); you get half back, %d銭. Its animals and upgrades go with it. It can't be undone."
+msgstr "%s: gastaste %d銭 en ello (el edificio, sus mejoras y animales); recuperas la mitad, %d銭. Sus animales y mejoras se van con él. No se puede deshacer."
+
 msgid "(The ferryman's lantern dips once, a bow. The night market is alive.)"
 msgstr "(El farol del barquero se inclina una vez, un saludo. El mercado nocturno está vivo.)"
 
@@ -4094,6 +4097,9 @@ msgstr "Hace calor: los clientes quieren sombra y asientos junto al agua."
 
 msgid "It is still day: night comes at 7 pm, in about %d minutes."
 msgstr "Aún es de día: la noche llega a las 19 h, en unos %d minutos."
+
+msgid "It is still making something: collect its work first."
+msgstr "Todavía está fabricando algo: recoge primero su trabajo."
 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Hace viento: no se pueden usar asientos ligeros ni sombrillas."
