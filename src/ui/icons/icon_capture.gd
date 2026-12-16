@@ -10,6 +10,7 @@ const CATALOG: String = "res://data/catalog/catalog.tres"
 const OUT: String = "res://assets/ui/art/items"
 ## Polish-01 item 29 (D301): pictures that are the world's own models (no separate goods model).
 const WORLD_ICONS: Dictionary = {"storehouse": "res://assets/models/world/farm_kura_storehouse.glb",
+	"fishing_rod": "res://assets/models/world/fishing_rod_a.glb",  # (D869: the rod's own picture, not its line icon)
 	"shop": "res://assets/models/world/store_vegetable_lv1.glb", "home": "res://assets/models/world/town_machiya_a.glb",
 	# (D505, the owner: "factory cards show the building, not its goods": the farm's own workshops)
 	"fac_sweets_kitchen": "res://assets/models/world/ws_sweets_kitchen_lv2.glb",
