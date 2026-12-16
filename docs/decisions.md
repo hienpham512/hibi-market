@@ -8998,3 +8998,11 @@ already paid coins (its goods' price × 1.35) and XP, and every crate a bonus of
 passing toast said so. Each crate's card now shows what it pays (+n銭, before and after loading), a line above says the
 bonus for loading every crate (or that it is yours), and the coins fly to the purse with a coin sound when it loads.
 `Ships.crate_coins` is the one sum for the card and the rule.
+
+## D849 — Chapter 5: plant 5 bamboo groves and build a chicken coop (16 Dec 2026)
+The owner's screenshot (chapter 5: "Plant a persimmon tree", "Build a duck house"): "change this to plant 5 bamboo
+trees and build a chicken coop instead". c5_persimmon is now "Plant 5 bamboo groves" (plant_bamboo_grove, 5) and
+c5_ducks "Build a chicken coop" (build_chicken_coop); their ids are kept, so a save that finished them keeps them
+finished. Chapter 6 asked for the first chicken coop: it asks for the duck house now (c6_coop: build_duck_house), so no
+task repeats and the ducks stay in the story; Kinzo's chapter 6 line and pictures speak of ducks and duck eggs. Both
+the bamboo grove and the coop open at level 2.

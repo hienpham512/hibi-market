@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"c5_persimmon"
 order = 24
-text = "Plant a persimmon tree"
-kind = &"plant_persimmon"
-target = 1
+text = "Plant 5 bamboo groves"
+kind = &"plant_bamboo_grove"
+target = 5
 coins = 80
 fox = 4
 xp = 18

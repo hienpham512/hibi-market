@@ -6,8 +6,8 @@
 script = ExtResource("1_g")
 id = &"c5_ducks"
 order = 25
-text = "Build a duck house"
-kind = &"build_duck_house"
+text = "Build a chicken coop"
+kind = &"build_chicken_coop"
 target = 1
 coins = 80
 fox = 4

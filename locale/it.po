@@ -1329,6 +1329,9 @@ msgstr "Costruisci un %s alla fattoria (non ne hai ancora)"
 msgid "Build a bridge"
 msgstr "Costruire un ponte"
 
+msgid "Build a chicken coop"
+msgstr "Costruisci un pollaio"
+
 msgid "Build a cow barn"
 msgstr "Costruisci una stalla"
 
@@ -1376,9 +1379,6 @@ msgstr "Costruisci: %s"
 
 msgid "Build the craft table"
 msgstr "Costruisci il banco da lavoro"
-
-msgid "Build your first chicken coop"
-msgstr "Costruisci il tuo primo pollaio"
 
 msgid "Build your first home"
 msgstr "Costruisci la tua prima casa"
@@ -2898,8 +2898,8 @@ msgstr "Riempie ogni posto dello scaffale con ciò che c'è nel magazzino."
 msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
 msgstr "Riempi le sue casse dal magazzino prima che salpi: ognuna paga bene, tutte insieme un premio."
 
-msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
-msgstr "Completa i miei ordini e pagherò bene. E alleva galline: le uova si vendono in ogni porto."
+msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
+msgstr "Completa i miei ordini e pagherò bene. E alleva anatre: le uova d'anatra si vendono in ogni porto."
 
 msgid "Fill shelf"
 msgstr "Riempi lo scaffale"
@@ -6039,6 +6039,9 @@ msgstr "Piantare 2 colture alla fattoria"
 msgid "Plant 3 trees at the farm"
 msgstr "Piantare 3 alberi alla fattoria"
 
+msgid "Plant 5 bamboo groves"
+msgstr "Pianta 5 boschetti di bambù"
+
 msgid "Plant 5 more trees"
 msgstr "Pianta altri 5 alberi"
 
@@ -6053,9 +6056,6 @@ msgstr "Pianta un mandarino"
 
 msgid "Plant a peach tree"
 msgstr "Pianta un pesco"
-
-msgid "Plant a persimmon tree"
-msgstr "Pianta un cachi"
 
 msgid "Plant a sakura tree"
 msgstr "Pianta un ciliegio"

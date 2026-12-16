@@ -1329,6 +1329,9 @@ msgstr "在农场建一座%s（你还没有）"
 msgid "Build a bridge"
 msgstr "建一座桥"
 
+msgid "Build a chicken coop"
+msgstr "建一座鸡舍"
+
 msgid "Build a cow barn"
 msgstr "建一座牛棚"
 
@@ -1376,9 +1379,6 @@ msgstr "建造%s"
 
 msgid "Build the craft table"
 msgstr "建造工作台"
-
-msgid "Build your first chicken coop"
-msgstr "建造你的第一座鸡舍"
 
 msgid "Build your first home"
 msgstr "建造你的第一座住宅"
@@ -2898,8 +2898,8 @@ msgstr "用仓库里的东西把货架摆满。"
 msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
 msgstr "在起航前用仓库的货物装满货箱：每箱报酬丰厚，全部装满还有奖励。"
 
-msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
-msgstr "完成我的订单，我会付好价钱。再养些鸡吧：鸡蛋在每个港口都好卖。"
+msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
+msgstr "完成我的订单，我会付好价钱。再养些鸭子吧：鸭蛋在每个港口都好卖。"
 
 msgid "Fill shelf"
 msgstr "摆满货架"
@@ -6039,6 +6039,9 @@ msgstr "在农场种2株作物"
 msgid "Plant 3 trees at the farm"
 msgstr "在农场种3棵树"
 
+msgid "Plant 5 bamboo groves"
+msgstr "种5片竹林"
+
 msgid "Plant 5 more trees"
 msgstr "再种5棵树"
 
@@ -6053,9 +6056,6 @@ msgstr "种一棵蜜柑树"
 
 msgid "Plant a peach tree"
 msgstr "种一棵桃树"
-
-msgid "Plant a persimmon tree"
-msgstr "种一棵柿子树"
 
 msgid "Plant a sakura tree"
 msgstr "种一棵樱花树"

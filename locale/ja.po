@@ -1329,6 +1329,9 @@ msgstr "農場に%sを建てる（まだない）"
 msgid "Build a bridge"
 msgstr "橋を架ける"
 
+msgid "Build a chicken coop"
+msgstr "鶏小屋を建てる"
+
 msgid "Build a cow barn"
 msgstr "牛舎を建てる"
 
@@ -1376,9 +1379,6 @@ msgstr "%sを建てる"
 
 msgid "Build the craft table"
 msgstr "作業台を建てる"
-
-msgid "Build your first chicken coop"
-msgstr "最初の鶏小屋を建てる"
 
 msgid "Build your first home"
 msgstr "最初の家を建てる"
@@ -2898,8 +2898,8 @@ msgstr "倉庫にある品で棚をいっぱいにします。"
 msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
 msgstr "出航前に蔵の品で荷箱を満たしましょう。一つごとに良い稼ぎ、全部でご褒美です。"
 
-msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
-msgstr "注文に応えてくれたら、たっぷり払うよ。それに鶏を飼うといい。卵はどの港でも売れる。"
+msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
+msgstr "注文に応えてくれたら、たっぷり払うよ。それにアヒルを飼うといい。アヒルの卵はどの港でも売れる。"
 
 msgid "Fill shelf"
 msgstr "棚をいっぱいに"
@@ -6039,6 +6039,9 @@ msgstr "農場に作物を2つ植える"
 msgid "Plant 3 trees at the farm"
 msgstr "農場に木を3本植える"
 
+msgid "Plant 5 bamboo groves"
+msgstr "竹林を5つ植える"
+
 msgid "Plant 5 more trees"
 msgstr "木をあと5本植える"
 
@@ -6053,9 +6056,6 @@ msgstr "みかんの木を植える"
 
 msgid "Plant a peach tree"
 msgstr "桃の木を植える"
-
-msgid "Plant a persimmon tree"
-msgstr "柿の木を植える"
 
 msgid "Plant a sakura tree"
 msgstr "桜の木を植える"

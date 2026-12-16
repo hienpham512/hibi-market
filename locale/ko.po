@@ -1329,6 +1329,9 @@ msgstr "농장에 %s 짓기 (아직 없음)"
 msgid "Build a bridge"
 msgstr "다리 짓기"
 
+msgid "Build a chicken coop"
+msgstr "닭장 짓기"
+
 msgid "Build a cow barn"
 msgstr "외양간 짓기"
 
@@ -1376,9 +1379,6 @@ msgstr "%s 짓기"
 
 msgid "Build the craft table"
 msgstr "작업대 짓기"
-
-msgid "Build your first chicken coop"
-msgstr "첫 닭장 짓기"
 
 msgid "Build your first home"
 msgstr "첫 집 짓기"
@@ -2898,8 +2898,8 @@ msgstr "창고에 있는 물건으로 선반을 가득 채워요."
 msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
 msgstr "출항 전에 창고 물건으로 상자를 채우세요. 하나마다 보수가 좋고, 전부 채우면 보너스예요."
 
-msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
-msgstr "내 주문을 채워 주면 후하게 쳐 주지. 닭도 길러 봐요. 달걀은 어느 항구에서나 팔려요."
+msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
+msgstr "내 주문을 채워 주면 후하게 쳐 주지. 오리도 길러 봐요. 오리알은 어느 항구에서나 팔려요."
 
 msgid "Fill shelf"
 msgstr "선반 채우기"
@@ -6039,6 +6039,9 @@ msgstr "농장에 작물 2개 심기"
 msgid "Plant 3 trees at the farm"
 msgstr "농장에 나무 3그루 심기"
 
+msgid "Plant 5 bamboo groves"
+msgstr "대나무 숲 5개 심기"
+
 msgid "Plant 5 more trees"
 msgstr "나무 5그루 더 심기"
 
@@ -6053,9 +6056,6 @@ msgstr "귤나무 심기"
 
 msgid "Plant a peach tree"
 msgstr "복숭아나무 심기"
-
-msgid "Plant a persimmon tree"
-msgstr "감나무 심기"
 
 msgid "Plant a sakura tree"
 msgstr "벚나무 심기"

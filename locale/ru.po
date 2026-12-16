@@ -1329,6 +1329,9 @@ msgstr "Постройте на ферме: %s (у вас ещё нет)"
 msgid "Build a bridge"
 msgstr "Построить мост"
 
+msgid "Build a chicken coop"
+msgstr "Построить курятник"
+
 msgid "Build a cow barn"
 msgstr "Построить коровник"
 
@@ -1376,9 +1379,6 @@ msgstr "Построить: %s"
 
 msgid "Build the craft table"
 msgstr "Построить верстак"
-
-msgid "Build your first chicken coop"
-msgstr "Постройте свой первый курятник"
 
 msgid "Build your first home"
 msgstr "Постройте свой первый дом"
@@ -2898,8 +2898,8 @@ msgstr "Заполнить каждое место на полке тем, чт�
 msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
 msgstr "Заполните ящики товарами со склада до отплытия: каждый хорошо оплачивается, все вместе — награда."
 
-msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
-msgstr "Выполняйте мои заказы — заплачу щедро. И заведите кур: яйца продаются в любом порту."
+msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
+msgstr "Выполняйте мои заказы — заплачу щедро. И заведите уток: утиные яйца продаются в любом порту."
 
 msgid "Fill shelf"
 msgstr "Заполнить полку"
@@ -6039,6 +6039,9 @@ msgstr "Посадить 2 культуры на ферме"
 msgid "Plant 3 trees at the farm"
 msgstr "Посадить 3 дерева на ферме"
 
+msgid "Plant 5 bamboo groves"
+msgstr "Посадить 5 бамбуковых рощ"
+
 msgid "Plant 5 more trees"
 msgstr "Посадить ещё 5 деревьев"
 
@@ -6053,9 +6056,6 @@ msgstr "Посадить мандарин"
 
 msgid "Plant a peach tree"
 msgstr "Посадить персик"
-
-msgid "Plant a persimmon tree"
-msgstr "Посадить хурму"
 
 msgid "Plant a sakura tree"
 msgstr "Посадить сакуру"

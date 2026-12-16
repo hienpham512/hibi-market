@@ -6,7 +6,7 @@
 script = ExtResource("1_c")
 number = 6
 title = "The merchant boat"
-intro = PackedStringArray("x03_kinzo|Kinzo, trader of the seven ports! Word is this market is waking up.", "x03_kinzo|Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port.")
+intro = PackedStringArray("x03_kinzo|Kinzo, trader of the seven ports! Word is this market is waking up.", "x03_kinzo|Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port.")
 outro = PackedStringArray("x03_kinzo|Fine goods, fine people. I'll be back every week!")
 people = PackedStringArray("x03_kinzo")
-pictures = PackedStringArray("egg", "fac_chicken_coop", "soy_sauce", "tofu")
+pictures = PackedStringArray("duck_egg", "fac_duck_house", "soy_sauce", "tofu")

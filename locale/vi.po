@@ -1329,6 +1329,9 @@ msgstr "Xây %s ở nông trại (bạn chưa có)"
 msgid "Build a bridge"
 msgstr "Xây một cây cầu"
 
+msgid "Build a chicken coop"
+msgstr "Xây chuồng gà"
+
 msgid "Build a cow barn"
 msgstr "Xây chuồng bò"
 
@@ -1376,9 +1379,6 @@ msgstr "Xây %s"
 
 msgid "Build the craft table"
 msgstr "Xây bàn thủ công"
-
-msgid "Build your first chicken coop"
-msgstr "Xây chuồng gà đầu tiên"
 
 msgid "Build your first home"
 msgstr "Xây ngôi nhà đầu tiên"
@@ -2898,8 +2898,8 @@ msgstr "Lấp đầy mọi chỗ trên kệ bằng hàng trong kho."
 msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
 msgstr "Hãy chất đầy các thùng bằng hàng trong kho trước khi tàu rời đi: mỗi thùng trả hậu, đủ cả thì được thưởng."
 
-msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
-msgstr "Giao đơn cho tôi, tôi trả hậu hĩnh. Và nuôi ít gà đi: trứng bán được ở mọi bến cảng."
+msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
+msgstr "Giao đơn cho tôi, tôi trả hậu hĩnh. Và nuôi ít vịt đi: trứng vịt bán được ở mọi bến cảng."
 
 msgid "Fill shelf"
 msgstr "Bày đầy kệ"
@@ -6039,6 +6039,9 @@ msgstr "Trồng 2 cây ở nông trại"
 msgid "Plant 3 trees at the farm"
 msgstr "Trồng 3 cây ở trang trại"
 
+msgid "Plant 5 bamboo groves"
+msgstr "Trồng 5 bụi tre"
+
 msgid "Plant 5 more trees"
 msgstr "Trồng thêm 5 cây"
 
@@ -6053,9 +6056,6 @@ msgstr "Trồng một cây quýt"
 
 msgid "Plant a peach tree"
 msgstr "Trồng một cây đào"
-
-msgid "Plant a persimmon tree"
-msgstr "Trồng một cây hồng"
 
 msgid "Plant a sakura tree"
 msgstr "Trồng một cây anh đào"
