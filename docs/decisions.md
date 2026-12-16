@@ -9399,3 +9399,10 @@ or its own worker is on it.
 The owner's screenshot (a stall's Setup, Soybeans −20%): "when Fill shelf is clicked, the goods on sale always first".
 Fill shelf orders the goods on sale first (the bigger sale first), then the special, then as before; a seller filling an
 empty place or swapping a sold-out good picks a good on sale first too, then the dearest (`_better_pick`).
+
+## D906 — The lantern boat stall upgrades like the other shops (16 Dec 2026)
+The owner's screenshot ("Upgrade your sushi stall one level" → "Upgrade Lantern boat stall"): "the sushi stand has only
+one level? add more". The lantern boat stall (a sushi stall on the water) had one model, so one level: its piece's
+models are its levels. It has three now (the sushi kind's levels: a bigger shelf, faster sales), all the boat stall's
+model for now: the other boats don't fit its 6 × 4 m on the water (the lantern boat 2.4 m, the yakatabune 9.3 m long).
+A grown look for levels 2 and 3 is to be modelled (Blender), at the owner's word.
