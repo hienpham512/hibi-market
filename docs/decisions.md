@@ -9245,3 +9245,12 @@ The owner: "the Claim all button shows the reward pop-up". Achievements' Claim a
 it claims every earned reward, then shows the reward card ("You received", `_reward_card` from the state before and
 after), with the fanfare and the coins flying. The daily tasks' Claim all and the lost & found's Return all already
 show it (REWARD_ACTIONS).
+
+## D884 — "Get it" never sends to the orders' list: rare crops to the rare corner, the rest by their details (16 Dec 2026)
+The owner's screenshot ("Sell 21 Golden rice": Get it opened Orders): "Get it for a rare seed's good still needs to
+open Tama's store: why does it open Orders? fix it and check everything else". `short_fix`'s fallback was the orders'
+list (rare crops, goods with no recipe or tree known, materials, dishes cooked at stalls, goods not opened yet). Now: a
+rare crop goes to the fields when its seeds are in hand, else to Tama's store's seeds (the rare corner, its card
+blinking); a good not opened yet opens its details; anything else takes the first way to get it from its details
+(`_item_story`: the forest for a material, the stall that cooks a dish, a water for a fish, its tree…), else its
+details. Order-related buttons (an order task, an order's "what's missing") still open Orders, where they belong.

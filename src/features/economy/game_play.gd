@@ -13066,9 +13066,19 @@ var _short_told: Dictionary = {}  # taken order id -> the reason told (D667)
 ## to get), go (opens it)}. Tama's store tabs: 0 seeds, 1 trees, 5 factories, 6 animal pens, 7 waters.
 func short_fix(id: String, depth: int = 0) -> Dictionary:
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
-	var plain: Dictionary = {"icon": id, "go": open_orders}
-	if item == null or item.unlock_level > game.level:
-		return plain
+	# D884 (the owner: "Get it for a rare seed's good still has to open Tama's store: why does it open Orders? fix it and
+	# check everything else"): with nothing better, the first way to get it from its details (the forest for a
+	# material, a stall that cooks it, the ship, the temple's wishes…), else its details; never the orders' list
+	var plain: Dictionary = {"icon": id, "go": func() -> void: open_info(id)}
+	if item != null:
+		for e: Array in _item_story(item):
+			if e.size() >= 4 and (e[3] as Callable).is_valid():
+				plain = {"icon": String(e[0]) if Icons.best(String(e[0])) != null else id, "go": e[3]}
+				break
+	if item == null:
+		return {"icon": id, "go": open_orders}
+	if item.unlock_level > game.level:
+		return {"icon": id, "go": func() -> void: open_info(id)}
 	for pen: Variant in MarketRules.ANIMALS:
 		if String(MarketRules.ANIMALS[pen].product) == id:
 			if not _farm_has(String(pen)):
@@ -13077,8 +13087,11 @@ func short_fix(id: String, depth: int = 0) -> Dictionary:
 			return {"icon": String(pen), "go": func() -> void: _go_farm_building(String(pen))}
 	match item.kind:
 		ItemData.Kind.CROP:
-			if item.rare:  # (no seeds in the store)
-				return plain
+			if item.rare:  # (D884: its seeds in hand: to the fields; else the farm store's rare corner)
+				if int(game.seeds.get(id, 0)) > 0:
+					var paddy: bool = item.paddy
+					return {"icon": id, "go": func() -> void: _go_fields(paddy)}
+				return {"icon": id, "go": func() -> void: _go_store(0, tr(item.display_name))}
 			var crop_name: String = tr(item.display_name)
 			return {"icon": id, "go": func() -> void: _go_store(0, crop_name)}
 		ItemData.Kind.FRUIT:
