@@ -9418,3 +9418,10 @@ umbrella. The lantern boat stall's levels are the three. tools/blender/render_ic
 picture as the icon capture frames them (FOV 24°, 24° turn, 30° down, 256 px, transparent) when Godot can't run (the
 owner's game open): catalog_ship_ticket_office, catalog_old_road and fishing_rod (the rod thickened for its picture).
 Their .import files come from the owner's editor on its next look at the folder.
+
+## D908 — The rest of the chibi animal pictures replaced by realistic ones (16 Dec 2026)
+D889's left-over: the farm animals (chicken, cow, shiba, cat, duck, heron, goat, sheep, rabbit) and the wild deer, fox,
+tanuki, squirrel, macaque, boar piglet, serow, white hare and dragonfly. Their realistic models (tools/blender/
+animals_real.py, built into a scratch folder: the owner's Tripo animals in the world are untouched) rendered by
+tools/blender/render_icon.py over the animal_*.png pictures (the same files: their imports stand). The animals walking
+in the world are still the Tripo models (12 Dec); the pictures now follow the realistic style the owner chose.
