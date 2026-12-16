@@ -2355,6 +2355,9 @@ msgstr "装饰套组"
 msgid "Decorations"
 msgstr "装饰"
 
+msgid "Decorations (Tama's farm store)"
+msgstr "装饰（珠的农场商店）"
+
 msgid "Decorations (market shop)"
 msgstr "装饰（市场商店）"
 

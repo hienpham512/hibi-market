@@ -2355,6 +2355,9 @@ msgstr "Dekorations-Sets"
 msgid "Decorations"
 msgstr "Dekorationen"
 
+msgid "Decorations (Tama's farm store)"
+msgstr "Dekorationen (Tamas Hofladen)"
+
 msgid "Decorations (market shop)"
 msgstr "Dekorationen (Marktladen)"
 

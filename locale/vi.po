@@ -2355,6 +2355,9 @@ msgstr "Bộ trang trí"
 msgid "Decorations"
 msgstr "Đồ trang trí"
 
+msgid "Decorations (Tama's farm store)"
+msgstr "Đồ trang trí (cửa hàng của Tama)"
+
 msgid "Decorations (market shop)"
 msgstr "Đồ trang trí (cửa hàng chợ)"
 

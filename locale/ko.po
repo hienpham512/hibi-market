@@ -2355,6 +2355,9 @@ msgstr "장식 세트"
 msgid "Decorations"
 msgstr "장식"
 
+msgid "Decorations (Tama's farm store)"
+msgstr "장식 (타마의 농장 상점)"
+
 msgid "Decorations (market shop)"
 msgstr "장식 (시장 상점)"
 

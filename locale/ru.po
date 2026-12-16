@@ -2355,6 +2355,9 @@ msgstr "Наборы украшений"
 msgid "Decorations"
 msgstr "Украшения"
 
+msgid "Decorations (Tama's farm store)"
+msgstr "Украшения (лавка Тамы)"
+
 msgid "Decorations (market shop)"
 msgstr "Украшения (рыночная лавка)"
 

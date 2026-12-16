@@ -12610,6 +12610,10 @@ func _task_go_list(t: Dictionary) -> Array:
 				close_window()
 				places.switch_to(&"market")
 				builder.open_shop_direct(7)])
+			if String(t.kind) == "decorate":  # (D897, the owner: "a button for the farm too": its store's Decorations)
+				goes.append([tr("Decorations (Tama's farm store)"), "category_decor", func() -> void:
+					close_window()
+					_go_store(4, "")])
 		"orders", "export", "import":
 			goes.append([tr("Orders"), "orders", func() -> void:
 				close_window()

@@ -9342,3 +9342,8 @@ light clearer on the water so the player can see the fish's shadow"; "when the f
 float's light at night is stronger (2.6), wider (5 m) and higher over the water (0.9 m), white-green; the shadow darker
 at night (alpha 0.85, 0.5 by day) against it. A miss, a late strike or reeling in lifts the rod high and pulls the line
 out of the water, the float swinging up to hang under the tip until the next cast (which starts from there).
+
+## D897 — "Place decorations" also leads to the farm's decorations (16 Dec 2026)
+The owner's screenshot ("Place 4 decorations: make the market and the farm cozy": only "Decorations (market shop)"):
+"there should be a button for the farm too". The task also has "Decorations (Tama's farm store)": to the farm, the
+store's Decorations tab.
