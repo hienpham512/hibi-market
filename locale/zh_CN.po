@@ -7152,11 +7152,11 @@ msgstr "今天卖出%d件商品"
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
 
+msgid "Sell 15 goods"
+msgstr "卖出 15 件商品"
+
 msgid "Sell 150 goods"
 msgstr "卖出 150 件商品"
-
-msgid "Sell 25 goods"
-msgstr "卖出 25 件商品"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜里卖 3 件商品给妖怪"

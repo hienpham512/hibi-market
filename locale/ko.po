@@ -7152,11 +7152,11 @@ msgstr "오늘 상품 %d개 팔기"
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
 
+msgid "Sell 15 goods"
+msgstr "물건 15개 팔기"
+
 msgid "Sell 150 goods"
 msgstr "물건 150개 팔기"
-
-msgid "Sell 25 goods"
-msgstr "물건 25개 팔기"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 3개 팔기"

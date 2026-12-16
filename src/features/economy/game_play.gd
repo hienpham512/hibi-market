@@ -33,6 +33,14 @@ func place() -> PlaceBase:
 	return places.places.get(places.current) as PlaceBase if places != null else null
 
 
+## D975: back to the title, a new game: Icons' links to this game's details cards go with it (they pointed at a freed
+## game: "slot >= slot_max" while the next game's HUD was built).
+func _exit_tree() -> void:
+	if Icons.has_info.is_valid() and Icons.has_info.get_object_id() == get_instance_id():
+		Icons.has_info = Callable()
+		Icons.show_info = Callable()
+
+
 func _ready() -> void:
 	catalog = load("res://data/catalog/catalog.tres") as DecorCatalog
 	Icons.has_info = func(id: String) -> bool: return open_info(id, true)  # (D806: every good's picture opens its card)
@@ -13740,10 +13748,7 @@ func _open_farm_build_shop(tab: int, highlight: String = "") -> void:
 	if places.current != &"farm":
 		await _arrive(&"farm")
 	build._place_tab = tab
-	build.open_place()
-	if not highlight.is_empty() and _window != null and is_instance_valid(_window):
-		_window.highlight = highlight
-		_window.show_tab(_window.tab)
+	build.open_place(highlight)
 
 
 ## D703: to the farm, the camera on a building of its own place (bought there), glowing a moment.
@@ -13754,8 +13759,10 @@ func _hint_goal(g: GoalData) -> void:
 	# D971 (the owner: "this task (rush the growing tea): ? shows no hint"): nothing to point at (no place to travel
 	# to, no building, field or button): its details open instead, with their ways there
 	var where: String = GoalGuide.where(g)
-	var pointable: bool = Coach.PIECE_FOR.has(String(g.kind)) or String(g.kind) == "stock" or hint_target(g) != null \
-		or (not where.is_empty() and String(places.current) != where)
+	# D976 (the owner: "after chapter 2, ? only opens the task's window: no pointer, no suggested button"): chapters 1-2
+	# are guided step by step; from chapter 3 the details alone
+	var pointable: bool = g.chapter <= 2 and (Coach.PIECE_FOR.has(String(g.kind)) or String(g.kind) == "stock" or hint_target(g) != null \
+		or (not where.is_empty() and String(places.current) != where))
 	if not pointable:
 		var at: int = 0
 		for o: GoalData in goals:
@@ -13764,7 +13771,7 @@ func _hint_goal(g: GoalData) -> void:
 			if o.chapter == game.chapter and not game.goals_done.has(String(o.id)):
 				at += 1
 		open_goal_guide(at)
-		if coach != null:
+		if coach != null and g.chapter <= 2:
 			coach.guide_window()
 		return
 	if coach != null:
@@ -13773,10 +13780,7 @@ func _hint_goal(g: GoalData) -> void:
 
 ## D969: a challenge's ?: its guide window, and its first way there pointed.
 func _hint_task(i: int) -> void:
-	open_day_task_guide(i)
-	var coach := get_node_or_null("Coach") as Coach
-	if coach != null:
-		coach.guide_window()
+	open_day_task_guide(i)  # (D976: a challenge's ?: its window only, no pointer)
 
 
 ## D969: the market's shop in build mode (after the travel there, when needed).

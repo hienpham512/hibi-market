@@ -334,11 +334,9 @@ func open_catalogue(highlight: String = "") -> void:
 	_choose("")
 	if not active:
 		toggle()
-	BuildShop.open_place(play, session, tr("Place"), _owned_entries, func(e: Dictionary) -> void: _select(e.piece), shop_sections(), _place_tab)
+	BuildShop.open_place(play, session, tr("Place"), _owned_entries, func(e: Dictionary) -> void: _select(e.piece), shop_sections(), _place_tab,
+		Callable(), highlight)  # (D792, D977: the one asked for, blinking, scrolled to)
 	_place_tab = 0
-	if not highlight.is_empty() and play._window != null and is_instance_valid(play._window):  # (D792: the one asked for, blinking)
-		play._window.highlight = highlight
-		play._refresh_window()
 
 
 var _place_tab: int = 0  # (the tab Place… opens on: 0 Owned, then the shop's sections)

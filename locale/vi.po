@@ -7152,11 +7152,11 @@ msgstr "Hôm nay bán %d món"
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
 
+msgid "Sell 15 goods"
+msgstr "Bán 15 món"
+
 msgid "Sell 150 goods"
 msgstr "Bán 150 món"
-
-msgid "Sell 25 goods"
-msgstr "Bán 25 món"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Bán 3 món cho yêu quái ban đêm"

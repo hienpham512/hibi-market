@@ -206,13 +206,13 @@ func shop_sections() -> Array:
 
 
 ## Place…: the player's own things, and the Shop button.
-func open_place() -> void:
+func open_place(highlight: String = "") -> void:
 	if not active:
 		start()
 	_cancel_hand()
 	_choose({})
 	_place_window = BuildShop.open_place(play, session, tr("Place"), owned_entries, start_placing, shop_sections(), _place_tab,
-		func(e: Dictionary, qty: int) -> void: _bought(String(e.key), qty))
+		func(e: Dictionary, qty: int) -> void: _bought(String(e.key), qty), highlight)  # (D977: the card asked for, blinking)
 	_place_tab = 0
 
 

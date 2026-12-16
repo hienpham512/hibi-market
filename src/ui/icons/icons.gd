@@ -255,6 +255,8 @@ static var show_info: Callable
 static func _clickable(c: Control, id: String) -> void:  # (D919: used by every window's pictures)
 	if not has_info.is_valid() or not show_info.is_valid() or id.is_empty() or id in ["coin", "kokorozuke", "fox", "xp"]:
 		return
+	if not is_instance_id_valid(has_info.get_object_id()):  # (D975: a game left for the title: its links gone)
+		return
 	if not bool(has_info.call(id)):
 		return
 	c.mouse_filter = Control.MOUSE_FILTER_PASS

@@ -9956,3 +9956,29 @@ stays as it was). Seen: tools/smoke/d973_fly.gd.
 The owner's screenshot ("bug UI": the "click a task" line over the game menu): the Coach hides (no line, no pointer)
 while the title or the game menu is open, besides a scene, a card, the travelling curtain and the map; _hide() shows
 nothing at all (a quiet _say("") could still show the "click a task" line).
+
+## D975 — Buying the stall by the guide: two errors (16 Dec 2026)
+The owner's errors (chapter 2, buying the vegetable stall by the pointer): "Left operand of 'is' is a previously
+freed instance" (build_shop.gd: paying redraws Place…, so the card clicked was gone when D973's flight looked for it):
+its place is now taken before paying, and the flight starts there. "slot >= slot_max" in Icons._clickable (its link to
+the details cards still pointed at a game left for the title): GamePlay clears Icons' links when it leaves, and Icons
+checks the link's game is alive. Seen: tools/smoke/d975_ch2_guide.gd (a new game, chapter 2, ?, then whatever the
+pointer points at clicked, Buy pressed: the stall bought, no error). The second error was not reproduced (d975_reload).
+
+## D976 — From chapter 3, ? opens the task's window only; Sell 15 goods (16 Dec 2026)
+The owner: "after chapter 2, ? only opens the task's window, no pointer nor suggested button; challenges the same";
+"sell 15 is enough". From chapter 3 the card's ? opens the first open task's details, a challenge's its guide window,
+with no pointer; the coach's tips ("Stuck? Click ?", "click a task") show in chapters 1–2 only. c4_sell: 15 goods
+(and tools/data/story_data.py).
+
+## D977 — The asked-for card blinks and is scrolled to (16 Dec 2026)
+The owner: "this button (Buy it in Build) should open the right window and section, scrolled to the item, blinking".
+Place… (the farm's and the market's) set its highlight after the window was built, and the redraw that followed lost
+it (no blinking frame, no scroll): BuildShop.open_place takes the highlight before building. _scroll_to tries up to
+half a second for the card to be laid out; _patch carries a blinking frame over. Seen: d972_farm_shop (Trees, the
+sakura scrolled into view and blinking).
+
+## D978 — First-time cards over the window (16 Dec 2026)
+The owner's screenshot (The pharmacy · Got it): "this kind of card may pop up over the current window with a darker
+background, without closing it". GuideCard is modal_free (D709's stack leaves the window showing) with a 62 % shade.
+Seen: tools/smoke/d978_guide_over.gd.

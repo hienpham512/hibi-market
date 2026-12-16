@@ -484,7 +484,14 @@ static func _patch(old: Node, fresh: Node) -> void:
 				if not _bound_to_node(c.callable):
 					ob.connect(sig, c.callable)
 	for k: int in old.get_child_count():
-		_patch(old.get_child(k), fresh.get_child(k))
+		if k < fresh.get_child_count():
+			_patch(old.get_child(k), fresh.get_child(k))
+	# D977: the card to buy's blinking frame (an extra child on the fresh card) carried over to the card on screen; it was
+	# dropped here, so the highlight showed for a moment and the scroll to it found nothing
+	var ring: Node = fresh.get_node_or_null(^"Blink")
+	if ring != null and old.get_node_or_null(^"Blink") == null:
+		fresh.remove_child(ring)
+		old.add_child(ring)
 
 
 ## Polish-02 #27 (the owner: "stores list the items available at the player's level first, locked items after"):
@@ -657,17 +664,27 @@ func _blink(b: Control) -> void:
 
 ## D748: once the window has laid its cards out (two frames), the blinking card scrolled into view.
 func _scroll_to(b: Control) -> void:
-	for _i: int in 3:
+	# D977 (the owner: "the button opens the right window and section, scrolled to the item, blinking"): a section still
+	# loading (D843's fade-in) or being rebuilt has no laid-out card at three frames: tried for up to half a second, until
+	# the blinking card is on the list with its size, then scrolled to (once more a frame later, the layout settled)
+	var target: Control = null
+	for _i: int in 30:
 		await get_tree().process_frame
-	# (the card on screen may be the one patched in its place: the blinking one by its frame; D882: a row too)
-	var target: Control = b
-	if not is_instance_valid(target) or not target.is_inside_tree() or not (_grid.is_ancestor_of(target) or _rows.is_ancestor_of(target)):
-		target = null
-		for c: Node in _grid.get_children() + _rows.get_children():
-			if (c as Node).get_node_or_null("Blink") != null:
-				target = c as Control
-				break
-	if target != null and _scroll != null:
+		if not is_inside_tree() or _scroll == null:
+			return
+		target = b if is_instance_valid(b) and b.is_inside_tree() and (_grid.is_ancestor_of(b) or _rows.is_ancestor_of(b)) else null
+		if target == null:  # (the card on screen may be the one patched in its place: the blinking one by its frame)
+			for c: Node in _grid.get_children() + _rows.get_children():
+				if (c as Node).get_node_or_null("Blink") != null:
+					target = c as Control
+					break
+		if target != null and target.size.y > 0.0:
+			break
+	if target == null:
+		return
+	_scroll.ensure_control_visible(target)
+	await get_tree().process_frame
+	if is_instance_valid(target) and target.is_inside_tree() and _scroll != null:
 		_scroll.ensure_control_visible(target)
 
 

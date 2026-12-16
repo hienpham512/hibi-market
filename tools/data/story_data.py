@@ -57,7 +57,7 @@ CHAPTERS = [
         ("c4_harvest_tea", "Harvest 6 tea leaves", "grow_tea_leaves", 6, 50, 0, 10, False),
         ("c4_green_tea", "Make green tea", "make_green_tea", 2, 60, 0, 12, False),
         ("c4_rush_make", "Rush the green tea being made", "rush_make", 1, 30, 0, 8, False),
-        ("c4_sell", "Sell 25 goods", "sell", 25, 100, 3, 20, False),
+        ("c4_sell", "Sell 15 goods", "sell", 15, 100, 3, 20, False),
     ], ["s03_shizu|Grandpa Genzo came this morning for his cup. He says it tastes like the old days."]),
     ("Lanterns at dusk", [
         "x01_kuroda|In the old days, when the lanterns were lit, the spirits came to market at night.",

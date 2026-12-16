@@ -7152,11 +7152,11 @@ msgstr "Продайте сегодня %d товаров"
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
 
+msgid "Sell 15 goods"
+msgstr "Продайте 15 товаров"
+
 msgid "Sell 150 goods"
 msgstr "Продайте 150 товаров"
-
-msgid "Sell 25 goods"
-msgstr "Продайте 25 товаров"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Продайте ночью 3 товара духам"

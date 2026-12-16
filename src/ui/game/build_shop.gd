@@ -12,9 +12,10 @@ extends RefCounted
 ## `sections`: [[icon, title, entries]] as the shop's; `first`: the tab to open on (0 Owned); `on_bought(entry, qty)`:
 ## after an accepted purchase (a place that keeps counts of its own adds them).
 static func open_place(play: GamePlay, session: BuildSession, title_text: String, owned_fn: Callable, on_pick: Callable,
-		sections: Array = [], first: int = 0, on_bought: Callable = Callable()) -> CatalogWindow:
+		sections: Array = [], first: int = 0, on_bought: Callable = Callable(), highlight: String = "") -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	w.highlight = highlight  # (D977: set before the window is built: set after, its blinking frame and scroll were lost)
 	w.head_extra = CoinsTag.make(play.game, 14)  # (the owner, 12 Dec: the coins left, in the title row)
 	# D482 (the owner: "in build mode, the Owned section should have filters"): a row of chips, All and each of the
 	# shop's sections the player owns something from; the choice is kept while the window is open
@@ -167,13 +168,17 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 		BuyPopup.ask(play.hud, {"icon": String(entry.icon), "title": String(entry.name), "owned": int(entry.get("owned", 0)),
 			"price": int(entry.price), "coins": play.game.coins, "most": 1 if String(entry.key).get_slice(":", 0) in ["building", "plot"] else 99,
 			"note": String(entry.get("note", "")), "buy_text": GameLanguage.t("Buy")}, func(qty: int) -> void:
+				# (D975: where its card is, taken before paying: paying redraws the window and frees that card)
+				var from := Rect2(win.get_viewport().get_visible_rect().get_center(), Vector2.ZERO)
+				var card_v: Variant = entry.get("_card")
+				if is_instance_valid(card_v) and card_v is Control:
+					from = (card_v as Control).get_global_rect()
 				var r: BackendResult = await play.ask(&"pay_build_cart", {"items": [{"key": String(entry.key), "qty": qty}], "confirmed": true})
 				if not r.accepted:
 					return
 				play._sound(&"coin")  # (rule 7: after the rules took it)
-				var card_v: Variant = entry.get("_card")  # (D973: from its card into Owned)
-				if win.has_meta(&"has_owned") and card_v is Control and is_instance_valid(card_v):
-					fly_to_owned(win, (card_v as Control).get_global_rect(), String(entry.icon))
+				if is_instance_valid(win) and win.has_meta(&"has_owned"):  # (D973: from its card into Owned)
+					fly_to_owned(win, from, String(entry.icon))
 				entry["owned"] = int(entry.get("owned", 0)) + qty
 				if on_bought.is_valid():
 					on_bought.call(entry, qty)

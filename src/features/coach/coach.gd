@@ -167,6 +167,9 @@ func _learned() -> void:
 func _coach_goal() -> void:
 	_card_wanted = false
 	_show_line = false
+	if game().chapter > 2 and _guided == null and not _window_hint:  # (D976: after chapter 2, no tips nor pointers)
+		_hide()
+		return
 	if not game().guides_seen.has("hint_learned"):  # (the one tip: the chapter card's ?)
 		_show_line = true
 		_say(tr("Stuck? Click ? on the chapter card: it shows you where to go, step by step."), play.hud._hint_b)
@@ -379,7 +382,7 @@ func _say(text: String, at: Control = null, world: Node3D = null) -> void:
 	var shown: String = ""
 	if not game().guides_seen.has("camera_lesson") or _show_line:
 		shown = text
-	elif game().guides_seen.has("hint_learned") and not game().guides_seen.has("details_learned"):
+	elif game().guides_seen.has("hint_learned") and not game().guides_seen.has("details_learned") and game().chapter <= 2:
 		shown = _details_line()
 	if shown != _last_text:
 		_last_text = shown

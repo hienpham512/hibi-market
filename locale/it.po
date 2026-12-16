@@ -7152,11 +7152,11 @@ msgstr "Vendi %d merci oggi"
 msgid "Sell 1 · %d銭"
 msgstr "Vendi 1 · %d銭"
 
+msgid "Sell 15 goods"
+msgstr "Vendi 15 merci"
+
 msgid "Sell 150 goods"
 msgstr "Vendi 150 merci"
-
-msgid "Sell 25 goods"
-msgstr "Vendi 25 merci"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Vendi 3 merci agli spiriti di notte"
