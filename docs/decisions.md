@@ -9808,3 +9808,12 @@ own). Forest 4,454 → 2,893, mountain 3,765 → 2,155, island 1,164 → 1,056; 
 on and off). The forest's and mountain's frames sit on the 60 fps cap (16–16.4 ms median in perf_spikes: the cap, not
 the load); what is left there is a tree's few families (soil, stone, leaves, wood) times ~570 spots, each hidden and
 grown on its own. 473 tests pass, smoke play clean.
+
+## D959 — The market's last hitches looked into (16 Dec 2026)
+The owner: "continue". The remaining hitches (a few per minute, 25–100 ms) were followed frame by frame
+(tools/smoke/d959_spikes.gd: each frame's time, render CPU, draw calls, the nodes that came; d959_first.gd: a customer's
+first frames drawn, hidden or without animation). Ruled out: a customer's arrival (its next frames stay on the 60 fps
+cap, drawn or not), the snow shelter's top-down render (once, at the start), the periodic jobs (D953). Seen, not
+explained: now and then a frame or two with the draw calls doubled and two nodes made and freed, and runs of slow frames
+with the render CPU up to 10 ms; they don't repeat from run to run and the Godot editor was open beside the test game
+(its GPU work lands in ours). To be looked at again with the editor closed. Nothing changed in the game here.
