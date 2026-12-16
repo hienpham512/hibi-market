@@ -4728,6 +4728,9 @@ msgstr "Сделать: %s"
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
 
+msgid "Make it a priority: on sale, or first in line"
+msgstr "Сделать приоритетом: распродажа или в первую очередь"
+
 msgid "Make it bigger"
 msgstr "Расширить"
 

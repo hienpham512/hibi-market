@@ -4728,6 +4728,9 @@ msgstr "在%s制作"
 msgid "Make green tea"
 msgstr "做绿茶"
 
+msgid "Make it a priority: on sale, or first in line"
+msgstr "设为优先：促销，或优先制作"
+
 msgid "Make it bigger"
 msgstr "扩建房子"
 

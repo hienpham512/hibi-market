@@ -4728,6 +4728,9 @@ msgstr "%sで作る"
 msgid "Make green tea"
 msgstr "緑茶を作る"
 
+msgid "Make it a priority: on sale, or first in line"
+msgstr "優先にする：特売か、先に作る"
+
 msgid "Make it bigger"
 msgstr "家を広げる"
 

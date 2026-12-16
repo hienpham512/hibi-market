@@ -4728,6 +4728,9 @@ msgstr "Hacer en %s"
 msgid "Make green tea"
 msgstr "Prepara té verde"
 
+msgid "Make it a priority: on sale, or first in line"
+msgstr "Darle prioridad: en oferta, o lo primero"
+
 msgid "Make it bigger"
 msgstr "Ampliar"
 

@@ -9211,3 +9211,9 @@ The owner's screenshot (Orders of the day, "Sell 8 Matcha": where to sell it, th
 should show a button to go to the factory to make it too". Under the storehouse's count, "Where to make more": each
 farm workshop that makes the good and is built ("Make at <name> →": to the farm, the view on it, its Make tab); a
 crop: "Plant it on the farm"; a fruit: "Pick it from your trees"; a workshop not built yet: where to buy it.
+
+## D879 — A good's details lead to Priority (16 Dec 2026)
+The owner's screenshot (the Azuki beans' details: where it comes from, sold at, its numbers): "this kind of window
+also has an instruction, clickable, to the priority window". The last of a good's "where" rows: "Make it a priority:
+on sale, or first in line" opens Priority on the good's own tab (a crop: Crops; a fruit: Orchard; a workshop's good:
+Workshops; an animal's: Animals; else the market's sale), its card blinking (`open_priority(tab, blink)`).

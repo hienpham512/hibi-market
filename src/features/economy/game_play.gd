@@ -4583,9 +4583,11 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 ## first on the farm for coins"); D762 (the owner: "smarter: sections and filters; the farm too: crops, the orchard,
 ## the animals' goods"): six tabs: On sale, Market (a chip per kind of shop), Workshops (a chip per workshop),
 ## Crops, Orchard and Animals (what is under way, speeded up for coins).
-func open_priority() -> void:
+func open_priority(at_tab: int = 0, blink: String = "") -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Priority")
+	w.tab = at_tab  # (D879: from a good's details, on its tab, its card blinking)
+	w.highlight = blink
 	w.tab_width = 150.0
 	w.tabs.append(["coin", tr("On sale"), _fill_priority_on_sale])
 	w.tabs.append(["shop", tr("Market"), _fill_priority_sale])
@@ -17683,6 +17685,22 @@ func _item_story(item: ItemData) -> Array:
 	if not String(item.store).is_empty():
 		var sold_id: String = id
 		out.append(["shop", tr("Sold at"), sold_at_names(item), func() -> void: _go_seller_of(sold_id)])
+	# D879 (the owner: "this kind of window also has a line, clickable, to the priority window"): Priority, on the tab
+	# for this good (its crops, orchard, workshops, animals, or the market's sale), its card blinking
+	var prio_tab: int = 1
+	match item.kind:
+		ItemData.Kind.CROP:
+			prio_tab = 3
+		ItemData.Kind.FRUIT:
+			prio_tab = 4
+		ItemData.Kind.PRODUCT:
+			prio_tab = 5
+			for rv: Variant in game.recipes.values():
+				if rv is RecipeData and String((rv as RecipeData).output) == id and (rv as RecipeData).workshop != &"":
+					prio_tab = 2
+					break
+	var prio_name: String = tr(item.display_name)
+	out.append(["star", tr("Make it a priority: on sale, or first in line"), "", func() -> void: open_priority(prio_tab, prio_name)])
 	return out
 
 

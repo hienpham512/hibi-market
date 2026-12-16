@@ -4728,6 +4728,9 @@ msgstr "Làm ở %s"
 msgid "Make green tea"
 msgstr "Làm trà xanh"
 
+msgid "Make it a priority: on sale, or first in line"
+msgstr "Ưu tiên: giảm giá, hoặc làm trước"
+
 msgid "Make it bigger"
 msgstr "Mở rộng"
 
