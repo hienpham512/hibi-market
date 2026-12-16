@@ -9937,3 +9937,11 @@ chapters' and challenges' tasks; after the ? hint, a hint to click a task to see
 building, field or button), its details window opens instead with its ways there pointed. After ? is first pressed,
 the line "Click a task on the chapter card to see its details and where to go." shows (the pointer on the first task)
 until a window is first opened.
+
+## D972 — The farm's tasks open its store in build mode (16 Dec 2026)
+The owner's screenshot (Plant a sakura tree: Open Tama's store): "tasks like planting a tree or flowers, building a
+factory or an animal pen should open the store in build mode, and decorations, farm and market both". _go_store sends
+what is placed (Tama's Trees, Decorations, Factories, Animal pens) to the farm's Place… in build mode on that section,
+the card blinking (GamePlay._open_farm_build_shop, FARM_BUILD_TAB); seeds, tools, farming items, waters and land stay
+Tama's store. Such a task's button reads "Buy it in Build (Place…)". The market's decorations already open its Place…
+(D969). Seen: tools/smoke/d972_farm_shop.gd (build mode on, Place, the Trees tab).

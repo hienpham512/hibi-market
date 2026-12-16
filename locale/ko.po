@@ -1518,6 +1518,9 @@ msgstr "구매가"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "타마 상점(공방 또는 동물 우리)에서 사서 농장에 놓으세요."
 
+msgid "Buy it in Build (Place…)"
+msgstr "건설에서 사기 (놓기…)"
+
 msgid "Buy it in Tama's store"
 msgstr "타마 상점에서 사기"
 

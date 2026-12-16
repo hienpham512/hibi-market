@@ -1518,6 +1518,9 @@ msgstr "買値"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "珠の店（工房か家畜小屋）で買って、農場に置きます。"
 
+msgid "Buy it in Build (Place…)"
+msgstr "建築モードで買う（置く…）"
+
 msgid "Buy it in Tama's store"
 msgstr "珠の店で買う"
 

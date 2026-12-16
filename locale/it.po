@@ -1518,6 +1518,9 @@ msgstr "Prezzo d'acquisto"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Compralo da Tama (Laboratori o Recinti) e mettilo nella fattoria."
 
+msgid "Buy it in Build (Place…)"
+msgstr "Compralo in Costruisci (Posiziona…)"
+
 msgid "Buy it in Tama's store"
 msgstr "Compralo da Tama"
 

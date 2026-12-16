@@ -1518,6 +1518,9 @@ msgstr "Giá mua"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Mua ở cửa hàng Tama (Xưởng hoặc Chuồng thú) rồi đặt lên nông trại."
 
+msgid "Buy it in Build (Place…)"
+msgstr "Mua trong Xây dựng (Đặt…)"
+
 msgid "Buy it in Tama's store"
 msgstr "Mua ở cửa hàng Tama"
 

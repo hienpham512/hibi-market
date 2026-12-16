@@ -1518,6 +1518,9 @@ msgstr "Цена покупки"
 msgid "Buy it at Tama's store (Factories or Animal pens) and place it on your farm."
 msgstr "Купите у Тамы (Мастерские или Загоны) и поставьте на ферме."
 
+msgid "Buy it in Build (Place…)"
+msgstr "Купить в стройке («Поставить…»)"
+
 msgid "Buy it in Tama's store"
 msgstr "Купить у Тамы"
 

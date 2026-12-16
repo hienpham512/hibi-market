@@ -13091,9 +13091,9 @@ func _task_go_list(t: Dictionary) -> Array:
 		"store":  # (D785: a tab of Tama's farm store: item "tab" or "tab:card to blink")
 			var st_tab2: int = int(item.get_slice(":", 0))
 			var st_card: String = item.get_slice(":", 1) if item.contains(":") else ""
-			goes.append([tr("Open Tama's store"), "shop", func() -> void:
+			goes.append([tr("Buy it in Build (Place…)") if FARM_BUILD_TAB.has(st_tab2) else tr("Open Tama's store"), "shop", func() -> void:
 				close_window()
-				_go_store(st_tab2, st_card)])
+				_go_store(st_tab2, st_card)])  # (D972: what is placed: in build mode)
 		"farm_building":  # (D785: a building on the farm, its window)
 			var fb_id: String = item
 			goes.append([tr("Open %s") % building_name(fb_id), "build", func() -> void:
@@ -13721,8 +13721,29 @@ func short_fix(id: String, depth: int = 0) -> Dictionary:
 
 
 func _go_store(tab: int, card: String) -> void:
+	# D972 (the owner: "tasks like plant a tree, flowers, build a factory or an animal pen should open the store in build
+	# mode, and decorations, farm and market"): what is placed (trees, decorations, factories, pens) opens the farm's
+	# Place… in build mode on that section, the card blinking; seeds, tools, farming items, waters and land: Tama's store
+	if FARM_BUILD_TAB.has(tab):
+		_open_farm_build_shop(int(FARM_BUILD_TAB[tab]), card)
+		return
 	places.switch_to(&"farm")
 	open_farm_store(tab, card)
+
+
+## D972: Tama's store's tab -> the farm's Place… tab (0 Owned, 1 Decorations, 2 Trees, 3 Factories, 4 Animal pens).
+const FARM_BUILD_TAB: Dictionary = {1: 2, 4: 1, 5: 3, 6: 4}
+
+
+func _open_farm_build_shop(tab: int, highlight: String = "") -> void:
+	close_window()
+	if places.current != &"farm":
+		await _arrive(&"farm")
+	build._place_tab = tab
+	build.open_place()
+	if not highlight.is_empty() and _window != null and is_instance_valid(_window):
+		_window.highlight = highlight
+		_window.show_tab(_window.tab)
 
 
 ## D703: to the farm, the camera on a building of its own place (bought there), glowing a moment.
