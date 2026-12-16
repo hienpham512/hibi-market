@@ -236,6 +236,22 @@ func _fill_chapter(c: Array) -> void:
 	var things := HBoxContainer.new()
 	things.alignment = BoxContainer.ALIGNMENT_CENTER
 	things.add_theme_constant_override(&"separation", 10)
+	if c.size() <= 4 and portrait != null:  # (D899: their portrait, painted in a brush circle)
+		var enso := _Enso.new()
+		enso.custom_minimum_size = Vector2(150, 150)
+		enso.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var face := TextureRect.new()
+		face.texture = portrait
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		face.set_anchors_preset(Control.PRESET_FULL_RECT)
+		face.offset_left = 22
+		face.offset_top = 22
+		face.offset_right = -22
+		face.offset_bottom = -22
+		face.modulate = Color.WHITE if opened else Color(1, 1, 1, 0.35)
+		enso.add_child(face)
+		col.add_child(enso)
 	if c.size() > 6:  # (D606: the chapter's people, their faces)
 		var faces := HBoxContainer.new()
 		faces.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -264,11 +280,20 @@ func _fill_chapter(c: Array) -> void:
 	col.add_child(things)
 	var right := _page_column(_right)
 	if opened:
-		var body: Label = _text(String(c[1]), 15 if c.size() <= 4 else 12, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
-		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.add_theme_constant_override(&"line_spacing", 6)
-		body.custom_minimum_size.x = PAGE.x - 70.0  # (wraps inside the scrolling part, D618)
-		_scroll_in(right).add_child(body)
+		var inner: VBoxContainer = _scroll_in(right)
+		if c.size() > 8 and not (c[8] as Array).is_empty():  # (D899: the chapter told as its people say it)
+			for line: Variant in c[8]:
+				inner.add_child(_said(String(line[0]), String(line[1]), String(line[2])))
+			if c.size() > 9 and not String(c[9]).is_empty():
+				inner.add_child(_ornament())
+				var tasks: Label = _text(String(c[9]), 11, INK_SOFT, false, HORIZONTAL_ALIGNMENT_LEFT)
+				tasks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				tasks.custom_minimum_size.x = PAGE.x - 70.0
+				inner.add_child(tasks)
+		else:
+			if c.size() <= 4 and portrait != null:  # (D899: who tells it, small, over their story)
+				inner.add_child(_said_head(portrait, who_name))
+			inner.add_child(_drop_cap(String(c[1]), 15 if c.size() <= 4 else 12))
 	elif c.size() > 7:  # (D606: a chapter not reached yet)
 		right.alignment = BoxContainer.ALIGNMENT_CENTER
 		right.add_child(_text("◇", 40, INK_SOFT, false, HORIZONTAL_ALIGNMENT_CENTER))
@@ -283,11 +308,95 @@ func _fill_chapter(c: Array) -> void:
 	# (D646, the owner: "the whole page before it scrolls": with the scrolling text the folio takes only its line, so
 	# the text fills the page; on the other pages it still sits at the bottom)
 	folio.size_flags_vertical = Control.SIZE_SHRINK_END if opened else Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
-	right.add_child(folio)
+	var foot := HBoxContainer.new()  # (D899: the folio, and a red seal with the chapter's number)
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	foot.size_flags_vertical = folio.size_flags_vertical
+	folio.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foot.add_child(folio)
+	if opened:
+		var seal := _Seal.new()
+		seal.mark = _kanji_number(int(c[0]))
+		seal.custom_minimum_size = Vector2(30, 30)
+		seal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		foot.add_child(seal)
+	right.add_child(foot)
+
+
+## D899 (the owner: "a small avatar of the people, more like painting: make the books interesting to read, not
+## boring"): one line of the chapter as said: a small round face, the speaker's name in ink, the words beside.
+func _said(who: String, name_text: String, words: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	var face := TextureRect.new()
+	face.texture = CustomerBook.portrait(StringName(who)) if not who.is_empty() else null
+	face.custom_minimum_size = Vector2(38, 38)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(face)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	if not name_text.is_empty():
+		col.add_child(_text(name_text, 10, Color("a0402a"), true, HORIZONTAL_ALIGNMENT_LEFT))
+	var w: Label = _text(words, 12, INK, false, HORIZONTAL_ALIGNMENT_LEFT)
+	w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	w.add_theme_constant_override(&"line_spacing", 4)
+	w.custom_minimum_size.x = PAGE.x - 120.0
+	col.add_child(w)
+	return row
+
+
+## D899: who tells a story, over it: their small face and name.
+func _said_head(tex: Texture2D, name_text: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 8)
+	var face := TextureRect.new()
+	face.texture = tex
+	face.custom_minimum_size = Vector2(34, 34)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(face)
+	var n: Label = _text(name_text, 11, Color("a0402a"), true, HORIZONTAL_ALIGNMENT_LEFT)
+	n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(n)
+	return row
+
+
+## D899: a story's words with a big first letter in vermilion ink, as an old storybook's.
+func _drop_cap(words: String, size: int) -> Control:
+	var rt := RichTextLabel.new()
+	rt.bbcode_enabled = true
+	rt.fit_content = true
+	rt.scroll_active = false
+	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rt.custom_minimum_size.x = PAGE.x - 70.0
+	rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rt.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	rt.add_theme_font_override(&"normal_font", UiStyle.BODY_FONT)
+	rt.add_theme_font_override(&"bold_font", UiStyle.TITLE_FONT)
+	rt.add_theme_font_size_override(&"normal_font_size", UiStyle.text_size(size))
+	rt.add_theme_font_size_override(&"bold_font_size", UiStyle.text_size(size * 2 + 6))
+	rt.add_theme_color_override(&"default_color", INK)
+	rt.add_theme_constant_override(&"line_separation", 6)
+	var clean: String = words.replace("[", "(").replace("]", ")")
+	if clean.length() > 1:
+		rt.text = "[b][color=#a0402a]%s[/color][/b]%s" % [clean.substr(0, 1), clean.substr(1)]
+	else:
+		rt.text = clean
+	return rt
 
 
 ## A page's column: margins like a printed page.
 func _page_column(page: Control) -> VBoxContainer:
+	if page.get_node_or_null("Wash") == null:  # (D899: a soft watercolour wash on every page, its own colours)
+		var wash := _Wash.new()
+		wash.name = "Wash"
+		wash.seed_n = hash(str(_spread) + page.name)
+		wash.set_anchors_preset(Control.PRESET_FULL_RECT)
+		wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		page.add_child(wash)
 	var m := MarginContainer.new()
 	m.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side: StringName in [&"margin_left", &"margin_right"]:
@@ -401,6 +510,50 @@ class _Cover extends Control:
 			draw_rect(Rect2(mid - i - 1, pages.position.y + 2, 1, pages.size.y - 4), Color(0.35, 0.22, 0.1, a))
 			draw_rect(Rect2(mid + i, pages.position.y + 2, 1, pages.size.y - 4), Color(0.35, 0.22, 0.1, a))
 		draw_line(Vector2(mid, pages.position.y + 2), Vector2(mid, pages.end.y - 2), Color(0.35, 0.22, 0.1, 0.45), 1.5)
+
+
+## D899: a page's soft watercolour: a few pale washes of colour at its edges (sakura, indigo, leaf), the same each time.
+class _Wash extends Control:
+	var seed_n: int = 0
+	func _draw() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed_n
+		var tints: Array[Color] = [Color(0.95, 0.62, 0.68), Color(0.45, 0.55, 0.8), Color(0.55, 0.72, 0.45), Color(0.95, 0.78, 0.45)]
+		for i: int in 3:
+			var c: Color = tints[rng.randi() % tints.size()]
+			var corner := Vector2(size.x * (0.1 if rng.randf() < 0.5 else 0.9), size.y * (0.08 if rng.randf() < 0.5 else 0.92))
+			var r: float = rng.randf_range(50.0, 95.0)
+			for k: int in 7:  # (soft: rings of fading colour)
+				draw_circle(corner + Vector2(rng.randf_range(-12, 12), rng.randf_range(-12, 12)), r * (1.0 - k * 0.11), Color(c, 0.035))
+
+
+## D899: an ensō, the brush's circle, round a portrait: thick and thin, open at the top right.
+class _Enso extends Control:
+	func _draw() -> void:
+		var c: Vector2 = size * 0.5
+		var r: float = minf(size.x, size.y) * 0.44
+		var steps: int = 64
+		for i: int in steps:
+			var a0: float = -0.6 + float(i) / steps * TAU * 0.92
+			var a1: float = -0.6 + float(i + 1) / steps * TAU * 0.92
+			var t: float = float(i) / steps
+			var w: float = lerpf(9.0, 2.0, t) * (0.85 + 0.15 * sin(t * 19.0))
+			draw_line(c + Vector2(cos(a0), sin(a0)) * r, c + Vector2(cos(a1), sin(a1)) * r, Color(0.16, 0.12, 0.1, 0.82), w, true)
+		draw_circle(c, r - 8.0, Color(1.0, 0.97, 0.9, 0.55))
+
+
+## D899: a red seal (hanko) with a mark in it.
+class _Seal extends Control:
+	var mark: String = ""
+	func _draw() -> void:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.72, 0.16, 0.12, 0.85)
+		box.set_corner_radius_all(4)
+		draw_style_box(box, Rect2(Vector2.ZERO, size))
+		var f: Font = UiStyle.TITLE_FONT
+		var fs: int = int(size.y * 0.55 / maxf(1.0, mark.length() * 0.75))  # (two kanji: smaller)
+		var w: float = f.get_string_size(mark, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2((size.x - w) * 0.5, size.y * 0.72), mark, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.94, 0.86))
 
 
 ## The turning page: plain paper with its shadowed edge.

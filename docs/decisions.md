@@ -9354,3 +9354,12 @@ where the player picks one of theirs and its own window opens (no need to move t
 places" (the town lot's line icon): Shops (each its shelf), Animal pens (animals, ready, hungry), Factories (making
 n/m, ready), a card each, coloured by how it is doing; a click opens that place's own window (open_store,
 open_pen, open_workshop) without travelling.
+
+## D899 — The story books: faces, a brush circle, watercolour, a seal (16 Dec 2026)
+The owner's screenshot (a character's story book: 第一章 and the story's words on plain paper): "add the people's small
+avatars, more like painting, make the books interesting to read, not boring; the same for the chapters' book".
+StoryBook: every page has a soft watercolour wash at its edges (sakura, indigo, leaf, amber: the same each time); a
+character's chapter shows their portrait in an ensō (the brush's circle) on the left page, and on the right their
+small face and name over the story, its first letter big in vermilion ink; the chapters' book tells each chapter as
+said: every line with its speaker's small round face and name (in vermilion), then its tasks under an ornament; each
+opened chapter's folio has a red seal with its number in kanji. Not seen in the game yet (the owner was playing).

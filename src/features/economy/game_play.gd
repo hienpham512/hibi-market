@@ -15769,12 +15769,14 @@ func open_chapters_book(at: int = 0) -> void:
 		var done: bool = finished or n < game.chapter
 		var open: bool = done or n == game.chapter
 		var words: PackedStringArray = PackedStringArray()
+		var lines: Array = []  # (D899: [who, their name, the words]: each line with its speaker's face in the book)
 		for line: String in (Array(ch.intro) + Array(ch.outro)) if done else Array(ch.intro):
 			var parts: PackedStringArray = line.split("|", true, 1)
 			var said: String = tr(parts[1] if parts.size() > 1 else parts[0])
 			var who_path: String = "res://data/characters/%s.tres" % parts[0] if parts.size() > 1 else ""
 			var data := load(who_path) as CastCharacterData if not who_path.is_empty() and ResourceLoader.exists(who_path) else null
 			words.append(("%s:  %s" % [tr(data.display_name), said]) if data != null else said)
+			lines.append([parts[0] if data != null else "", tr(data.display_name) if data != null else "", said])
 		var tasks: PackedStringArray = PackedStringArray()
 		for g: GoalData in goals:
 			if g.chapter == n:
@@ -15782,7 +15784,7 @@ func open_chapters_book(at: int = 0) -> void:
 				tasks.append(("✓  " if ticked else "○  ") + tr(g.text))
 		var text: String = "\n\n".join(words) + ("\n\n" + tr("Tasks") + "\n" + "\n".join(tasks) if not tasks.is_empty() else "")
 		book.chapters.append([n, text, 0, open, tr(ch.title), ch.people, ch.pictures,
-			tr("Opens after chapter %d") % (n - 1)])
+			tr("Opens after chapter %d") % (n - 1), lines, (tr("Tasks") + "\n" + "\n".join(tasks)) if not tasks.is_empty() else ""])
 		n += 1
 	book.start_at = at
 	hud.close_popups()
