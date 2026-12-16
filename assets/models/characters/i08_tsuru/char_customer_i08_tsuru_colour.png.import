@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkn1quqpq142o"
-path="res://.godot/imported/char_customer_i08_tsuru_colour.png-78c520c077dda00394ab5128b580bbf3.ctex"
+path.s3tc="res://.godot/imported/char_customer_i08_tsuru_colour.png-78c520c077dda00394ab5128b580bbf3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i08_tsuru/char_customer_i08_tsuru_colour.png"
-dest_files=["res://.godot/imported/char_customer_i08_tsuru_colour.png-78c520c077dda00394ab5128b580bbf3.ctex"]
+dest_files=["res://.godot/imported/char_customer_i08_tsuru_colour.png-78c520c077dda00394ab5128b580bbf3.s3tc.ctex"]
 
 [params]
 

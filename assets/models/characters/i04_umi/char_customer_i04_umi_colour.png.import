@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://baw0d8cpmravw"
-path="res://.godot/imported/char_customer_i04_umi_colour.png-505ad37232ac158843e439a432c080c9.ctex"
+path.s3tc="res://.godot/imported/char_customer_i04_umi_colour.png-505ad37232ac158843e439a432c080c9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i04_umi/char_customer_i04_umi_colour.png"
-dest_files=["res://.godot/imported/char_customer_i04_umi_colour.png-505ad37232ac158843e439a432c080c9.ctex"]
+dest_files=["res://.godot/imported/char_customer_i04_umi_colour.png-505ad37232ac158843e439a432c080c9.s3tc.ctex"]
 
 [params]
 

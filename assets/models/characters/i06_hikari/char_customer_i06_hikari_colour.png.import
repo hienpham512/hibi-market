@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du03n8x7cw2mn"
-path="res://.godot/imported/char_customer_i06_hikari_colour.png-9dd61c47a0526c607ae3592732ddba6f.ctex"
+path.s3tc="res://.godot/imported/char_customer_i06_hikari_colour.png-9dd61c47a0526c607ae3592732ddba6f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i06_hikari/char_customer_i06_hikari_colour.png"
-dest_files=["res://.godot/imported/char_customer_i06_hikari_colour.png-9dd61c47a0526c607ae3592732ddba6f.ctex"]
+dest_files=["res://.godot/imported/char_customer_i06_hikari_colour.png-9dd61c47a0526c607ae3592732ddba6f.s3tc.ctex"]
 
 [params]
 

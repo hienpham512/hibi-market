@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0axcb4rpxa7e"
-path="res://.godot/imported/char_customer_i01_isamu_colour.png-24c67b8fd898bc32e1e4008cf2c7b80b.ctex"
+path.s3tc="res://.godot/imported/char_customer_i01_isamu_colour.png-24c67b8fd898bc32e1e4008cf2c7b80b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i01_isamu/char_customer_i01_isamu_colour.png"
-dest_files=["res://.godot/imported/char_customer_i01_isamu_colour.png-24c67b8fd898bc32e1e4008cf2c7b80b.ctex"]
+dest_files=["res://.godot/imported/char_customer_i01_isamu_colour.png-24c67b8fd898bc32e1e4008cf2c7b80b.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brrsjxtaka455"
-path="res://.godot/imported/char_customer_i05_nagi_colour.png-049b220b326a9a4fddb64d502a523346.ctex"
+path.s3tc="res://.godot/imported/char_customer_i05_nagi_colour.png-049b220b326a9a4fddb64d502a523346.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i05_nagi/char_customer_i05_nagi_colour.png"
-dest_files=["res://.godot/imported/char_customer_i05_nagi_colour.png-049b220b326a9a4fddb64d502a523346.ctex"]
+dest_files=["res://.godot/imported/char_customer_i05_nagi_colour.png-049b220b326a9a4fddb64d502a523346.s3tc.ctex"]
 
 [params]
 

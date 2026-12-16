@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7dxpmsboptvk"
-path="res://.godot/imported/char_customer_i10_kaede_colour.png-df8ce7ad17640d9beca130238c9ffb11.ctex"
+path.s3tc="res://.godot/imported/char_customer_i10_kaede_colour.png-df8ce7ad17640d9beca130238c9ffb11.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i10_kaede/char_customer_i10_kaede_colour.png"
-dest_files=["res://.godot/imported/char_customer_i10_kaede_colour.png-df8ce7ad17640d9beca130238c9ffb11.ctex"]
+dest_files=["res://.godot/imported/char_customer_i10_kaede_colour.png-df8ce7ad17640d9beca130238c9ffb11.s3tc.ctex"]
 
 [params]
 

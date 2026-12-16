@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://28sppmtsrdt0"
-path="res://.godot/imported/char_customer_i02_shio_colour.png-cfd1e9148175ca387f5526e4e47ac282.ctex"
+path.s3tc="res://.godot/imported/char_customer_i02_shio_colour.png-cfd1e9148175ca387f5526e4e47ac282.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i02_shio/char_customer_i02_shio_colour.png"
-dest_files=["res://.godot/imported/char_customer_i02_shio_colour.png-cfd1e9148175ca387f5526e4e47ac282.ctex"]
+dest_files=["res://.godot/imported/char_customer_i02_shio_colour.png-cfd1e9148175ca387f5526e4e47ac282.s3tc.ctex"]
 
 [params]
 

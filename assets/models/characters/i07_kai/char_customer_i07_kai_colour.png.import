@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lj63j6g48pnu"
-path="res://.godot/imported/char_customer_i07_kai_colour.png-020d334230f3e2f99d5f41371ff29ac8.ctex"
+path.s3tc="res://.godot/imported/char_customer_i07_kai_colour.png-020d334230f3e2f99d5f41371ff29ac8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i07_kai/char_customer_i07_kai_colour.png"
-dest_files=["res://.godot/imported/char_customer_i07_kai_colour.png-020d334230f3e2f99d5f41371ff29ac8.ctex"]
+dest_files=["res://.godot/imported/char_customer_i07_kai_colour.png-020d334230f3e2f99d5f41371ff29ac8.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ttpyb601krir"
-path="res://.godot/imported/char_customer_i11_rokuro_colour.png-bb29eaf09a2ca401c1559016bfb17550.ctex"
+path.s3tc="res://.godot/imported/char_customer_i11_rokuro_colour.png-bb29eaf09a2ca401c1559016bfb17550.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/characters/i11_rokuro/char_customer_i11_rokuro_colour.png"
-dest_files=["res://.godot/imported/char_customer_i11_rokuro_colour.png-bb29eaf09a2ca401c1559016bfb17550.ctex"]
+dest_files=["res://.godot/imported/char_customer_i11_rokuro_colour.png-bb29eaf09a2ca401c1559016bfb17550.s3tc.ctex"]
 
 [params]
 
