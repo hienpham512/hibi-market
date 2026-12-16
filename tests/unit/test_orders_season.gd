@@ -46,7 +46,7 @@ func test_seasonal_crops_and_their_dishes() -> void:
 	assert_false(OrderRules.in_season(game, out), "its dish neither")
 	assert_true(OrderRules.in_season(game, game.items.get(&"rice") as ItemData), "rice all year")
 	game.add_item(&"watermelon", 3)
-	assert_true(OrderRules.orderable_or_stocked(game, melon), "in the storehouse: it may be asked for")
+	assert_false(OrderRules.orderable_or_stocked(game, melon), "in the storehouse, still never asked for (D937)")
 	assert_eq(OrderRules.off_season(game, {"watermelon": 2}), ["watermelon"], "and is marked")
 	assert_true(OrderRules.still_doable(game, {"watermelon": 2}), "an order for 2 still stands with 3 in store")
 	assert_false(OrderRules.still_doable(game, {"watermelon": 5}), "one for 5 doesn't")

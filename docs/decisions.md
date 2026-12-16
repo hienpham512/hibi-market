@@ -9625,3 +9625,12 @@ At a game day's end each is paid in turn (the order hired); one whose day's wage
 taken order back to the player, a gatherer's allowance back), named in end_day's result: a notification for each
 ("… left: their day's wage couldn't be paid · hire again in Staff", their face; it pops up on screen too, a click opens
 Staff). No debt, as before. test_market_day covers it.
+
+## D937 — No task or order asks for a good out of season (16 Dec 2026)
+The owner's screenshot (Orders of the day in autumn: "Sell 29 Sakura leaves", a spring crop, 55 in the storehouse):
+"tasks should not ask for goods out of season: fix it in every task and order". The challenges' season check compared
+"Autumn" with the items' "autumn" (never equal), so a crop passed only when enough was stored, in season or not (D744's
+exception). Now every task and order (the day's challenges, the order board, customers' orders, ships, the daily
+quests) asks only for what can be grown or made this season (OrderRules.in_season: its own season and its
+ingredients'), stored or not. An order already standing for a good out of season keeps its stock-based check
+(still_doable). test_orders_season follows.

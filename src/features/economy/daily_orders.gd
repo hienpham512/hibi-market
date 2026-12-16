@@ -181,14 +181,14 @@ func _make_list(day: int, salt: String) -> void:
 ## Every challenge the player can do now, each a target sized to their level: [{kind, key, item, target}].
 ## D744 (the owner: "it's a seasonal good that doesn't fit the season"): a crop whose season it isn't, with not enough
 ## stored for the task, is never asked for (sold or grown); nor what a crop out of season is made from.
-func _in_season(id: String, need: int = 0) -> bool:
+## D937 (the owner: "tasks should not ask for goods out of season: fix it in every task and order"): only what can be
+## grown or made this season (its ingredients too: OrderRules.in_season), stored or not. (The season was compared as
+## "Spring" against the items' "spring": never equal, so a good passed only when enough was stored.)
+func _in_season(id: String, _need: int = 0) -> bool:
 	var it: ItemData = game.items.get(StringName(id)) as ItemData
 	if it == null:
 		return false
-	var season: String = String(it.season)
-	if season.is_empty() or season == "all" or season == Weather.season_of(game.now()):
-		return true
-	return need > 0 and game.count(it.id) >= need
+	return String(it.season) == "all" or OrderRules.in_season(game, it)
 
 
 ## D758 (the owner: "why does the number keep going up? It should depend on the level, the shops, the staff and the

@@ -105,8 +105,9 @@ static func farm_makes(game: GameState, item: ItemData) -> bool:
 	return false
 
 
+## D937 (the owner: "never ask for goods out of season, in any task or order"): in season only, stored or not.
 static func orderable_or_stocked(game: GameState, item: ItemData) -> bool:
-	return orderable(game, item) or (item != null and not in_season(game, item) and game.count(item.id) > 0)
+	return orderable(game, item)
 
 
 ## The goods of an order (its items dictionary) that are out of season now.
