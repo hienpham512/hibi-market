@@ -11362,9 +11362,10 @@ func _store_waters(w: CatalogWindow) -> void:
 	map.photo = _farm_photo
 	map.photo_rect = area
 	map.selected = _farm_water_pick
-	var size: Vector2 = WaterMap.size_for_area(area, 300.0)
-	if size.x > 520.0:  # (a wide farm: as wide as fits, less tall)
-		size = WaterMap.size_for_area(area, 300.0 * 520.0 / size.x + 20.0)
+	var size: Vector2 = WaterMap.size_for_area(area, 330.0 + LandMap.FRAME * 2.0 + LandMap.LEGEND_H)  # (D844: as the Land map)
+	if size.x > 560.0:  # (a wide farm: as wide as fits, less tall)
+		var inner_w: float = 560.0 - LandMap.FRAME * 2.0
+		size = Vector2(560.0, inner_w * area.size.y / area.size.x + LandMap.FRAME * 2.0 + LandMap.LEGEND_H)
 	map.custom_minimum_size = size
 	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -11438,11 +11439,10 @@ func _farm_terrain() -> WorldTerrain:
 
 
 ## D645: the farm's ground the waters' map shows: every part, with a little land around.
-func _farm_water_area(parts: Dictionary) -> Rect2:
-	var r := Rect2()
-	for id: Variant in parts:
-		r = (parts[id].rect as Rect2) if not r.has_area() else r.merge(parts[id].rect as Rect2)
-	return r.grow(12.0)
+## D844 (the owner: "make this bigger, the same size as the other land map"): the whole farm, as the Land section's
+## map shows it (only the river's strip made a tall, thin map).
+func _farm_water_area(_parts: Dictionary) -> Rect2:
+	return _farm_map_area()
 
 
 var _farm_photo: Texture2D = null

@@ -8959,3 +8959,10 @@ typing, and fades the list in over 0.16 s (the short "loading" moment instead of
 immediate, so a screen would only add waiting). The hover hold now counts only the list's own cards, never the tabs or
 the title row. The settings window's sections (title_overlay) also take the old section out at once and start at the
 top.
+
+## D844 — The farm's Waters map as big as the Land map (16 Dec 2026)
+The owner's screenshot (Tama's store, Waters: a tall, thin map) — "make this bigger, the same size as the other land
+map". The Waters map showed only the river's strip (`_farm_water_area`: the parts' rect, grown 12 m), so it came out
+narrow. It now shows the whole farm, the Land section's area (`_farm_map_area`), at the Land map's size (330 tall,
+at most 560 wide), and matches the farm's live photo, which was already taken of that area. The parts stay clickable
+and the map still zooms onto the part picked.
