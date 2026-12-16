@@ -12359,8 +12359,8 @@ func _show_day_orders() -> void:
 			await Backend.submit(BackendRequest.new(&"daily_new", {}))
 			_day_asking = false
 		d = game.day_orders
-	if int(d.get("fixed_day4", -1)) != int(d.get("day", -2)):  # (D749, D752: an old day's impossible challenge, once a day)
-		d["fixed_day4"] = int(d.get("day", -2))
+	if int(d.get("fixed_day5", -1)) != int(d.get("day", -2)):  # (D749, D752, D937: an old day's impossible challenge, once a day)
+		d["fixed_day5"] = int(d.get("day", -2))
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])

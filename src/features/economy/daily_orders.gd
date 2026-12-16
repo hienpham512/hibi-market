@@ -251,7 +251,7 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 			grown.append(key.trim_prefix("grow_"))
 	made.shuffle()
 	grown.shuffle()
-	for id: String in made.slice(0, 2):
+	for id: String in made.filter(func(g: String) -> bool: return _in_season(g)).slice(0, 2):  # (D937: made from what grows now)
 		add.call("make_item", "make_" + id, id, rng.randi_range(3, 6) + lv / 4)
 	for id: String in grown.filter(func(g: String) -> bool: return _in_season(g)).slice(0, 1):  # (D744: only what grows now)
 		add.call("grow_item", "grow_" + id, id, rng.randi_range(12, 24) + lv)
@@ -432,6 +432,29 @@ func _daily_fix(_r: BackendRequest) -> BackendResult:
 			st["item"] = other
 			st["key"] = "sold_item_" + other
 			st["from"] = int(game.lifetime.get("sold_item_" + other, 0))
+		fixed += 1
+	# D937: a list made before (a Sell, Make or Grow challenge for a good out of season, not yet done): another good of
+	# that kind the player has sold, made or grown before, in season; none: the challenge is dropped (target 0)
+	var prefixes: Dictionary = {"sell_item": "sold_item_", "make_item": "make_", "grow_item": "grow_"}
+	for t: Variant in tasks:
+		var so: Dictionary = t
+		var pre: String = String(prefixes.get(String(so.get("kind", "")), ""))
+		if pre.is_empty() or _in_season(String(so.get("item", ""))) or bool(so.get("claimed", false)) or progress(game, so) >= int(so.get("target", 0)):
+			continue
+		var swap: String = ""
+		for k: Variant in game.lifetime:
+			var cand: String = String(k).trim_prefix(pre)
+			var cit: ItemData = game.items.get(StringName(cand)) as ItemData
+			if String(k).begins_with(pre) and int(game.lifetime[k]) > 0 and cit != null and String(cit.store) != "imported" \
+					and _in_season(cand) and not tasks.any(func(o: Variant) -> bool: return String((o as Dictionary).get("item", "")) == cand):
+				swap = cand
+				break
+		if swap.is_empty():
+			so["target"] = 0
+		else:
+			so["item"] = swap
+			so["key"] = pre + swap
+			so["from"] = int(game.lifetime.get(pre + swap, 0))
 		fixed += 1
 	for t: Variant in tasks:
 		var task: Dictionary = t

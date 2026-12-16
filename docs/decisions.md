@@ -9634,3 +9634,6 @@ exception). Now every task and order (the day's challenges, the order board, cus
 quests) asks only for what can be grown or made this season (OrderRules.in_season: its own season and its
 ingredients'), stored or not. An order already standing for a good out of season keeps its stock-based check
 (still_doable). test_orders_season follows.
+D937, the list already made: daily_fix (run once more on every list: `fixed_day5`) swaps a Sell, Make or Grow
+challenge for a good out of season, not yet done, for another of that kind the player has sold, made or grown before,
+in season (none: dropped); Make challenges are now picked in season too (a dish of a crop out of season).
