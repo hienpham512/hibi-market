@@ -9446,3 +9446,9 @@ sweets store's…), Priority's lists saying "Up to 3 per kind of shop" and count
 The owner's screenshot (a refusal's message half under the Priority window): "this kind of notice needs to be on top
 of the window, not under it, so the player knows what is going on". The HUD's toast is on a CanvasLayer of its own at
 80, over every window (35) and card (45–60); its place (under the top bar) is kept.
+
+## D913 — "Hire Old Tetsu" goes to Tetsu (16 Dec 2026)
+The owner's screenshot (a guide's step: "Or hire Old Tetsu at the market's water…" → Go there): "this should zoom the
+camera to Tetsu". The step's Go there travels to the market, centres the view close on Tetsu (the one hired, else the
+first at a water part bought) and points the arrow at him; none yet: a line says he waits once a part of the water is
+the player's.

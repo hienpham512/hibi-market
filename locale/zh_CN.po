@@ -5640,6 +5640,9 @@ msgstr "铁爷爷现在是%d级了。"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
 
+msgid "Old Tetsu waits by the market's water once a part of it is yours."
+msgstr "买下市场水域的一部分后，老铁会在那里等你。"
+
 msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
 msgstr "老铁的30天到了：再雇他继续钓鱼"
 

@@ -5640,6 +5640,9 @@ msgstr "Ông Tetsu giờ đạt cấp %d."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
 
+msgid "Old Tetsu waits by the market's water once a part of it is yours."
+msgstr "Ông Tetsu đợi bên mặt nước chợ khi bạn có một phần của nó."
+
 msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
 msgstr "30 ngày của Lão Tetsu đã hết: thuê lại để ông tiếp tục câu"
 

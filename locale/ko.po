@@ -5640,6 +5640,9 @@ msgstr "테츠 할아버지가 이제 레벨 %d예요."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
 
+msgid "Old Tetsu waits by the market's water once a part of it is yours."
+msgstr "시장 물가를 일부 사면 테츠 할아버지가 거기서 기다려요."
+
 msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
 msgstr "테츠 영감의 30일이 끝났어요: 다시 고용하면 계속 낚시해요"
 

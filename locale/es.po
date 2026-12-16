@@ -5640,6 +5640,9 @@ msgstr "El viejo Tetsu ahora es nivel %d."
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "El viejo Tetsu cambia una historia por una taza de té. Hoy toca la de la carpa grande como un barco."
 
+msgid "Old Tetsu waits by the market's water once a part of it is yours."
+msgstr "El viejo Tetsu espera junto al agua del mercado cuando una parte es tuya."
+
 msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
 msgstr "Los 30 días del viejo Tetsu terminaron: contrátalo otra vez para que siga pescando"
 

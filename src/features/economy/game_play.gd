@@ -12552,6 +12552,8 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 		or kind.begins_with("make_")
 	if kind == "gather" and icon in ["farm", "wood"]:  # (D810: the forest's own steps)
 		return travel.call(&"forest")
+	if words.contains("Old Tetsu"):  # (D913, the owner: "this should zoom the camera to Tetsu")
+		return _go_tetsu
 	match icon:
 		"farm":
 			return travel.call(&"farm")
@@ -16525,6 +16527,24 @@ func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
 ## D723 (the owner: "make a proper modal for Tetsu"): his window: Old Tetsu (how he is, his bag fish by fish, Collect,
 ## Hire when his days are up, his level and training), What to catch (from the Fish Book), Night fishing (what it
 ## needs, have / need, and Teach).
+## D913: to the market, the view on Old Tetsu at its water (the one hired, else the first), the arrow over him.
+func _go_tetsu() -> void:
+	close_window()
+	await _arrive(&"market")
+	var market := places.places.get(&"market") as MarketBase
+	var best: Node3D = null
+	for part: Variant in _tetsu:
+		var n := (_tetsu[part] as Dictionary).get("node") as Node3D
+		if n != null and is_instance_valid(n) and (best == null or game.tetsu.has(part)):
+			best = n
+	if best == null or market == null:
+		hud.toast(tr("Old Tetsu waits by the market's water once a part of it is yours."))
+		return
+	market.camera.target_position = Vector3(best.global_position.x, 0.0, best.global_position.z)
+	market.camera.target_zoom = minf(market.camera.target_zoom, 0.3)
+	_point_world(best)
+
+
 func open_tetsu(market: MarketBase, part: String) -> void:
 	var e: Dictionary = _tetsu.get(part, {})
 	if (e.get("node") as Node3D) == null:

@@ -5640,6 +5640,9 @@ msgstr "鉄じいはレベル%dになりました。"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟ほどもある鯉の話です。"
 
+msgid "Old Tetsu waits by the market's water once a part of it is yours."
+msgstr "市場の水辺を一部でも買うと、鉄じいさんがそこで待っています。"
+
 msgid "Old Tetsu's 30 days are up: hire him again to keep him fishing"
 msgstr "鉄じいの30日が終わりました：また雇うと釣りを続けます"
 
