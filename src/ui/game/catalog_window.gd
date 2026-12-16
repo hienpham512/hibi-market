@@ -729,6 +729,8 @@ static func _states(box: Node) -> String:
 
 ## D490: a control kept over the tab's list (filters, a search): it never scrolls away.
 func header(control: Control) -> void:
+	if control is BoxContainer and not control is VBoxContainer:  # (D929: a wide header row shrinks to fit)
+		control = FitRow.wrap(control)
 	if _head != null:
 		_head.add_child(control)
 	else:
@@ -751,9 +753,14 @@ func row(control: Control) -> void:
 		box.content_margin_bottom = 6
 		box.anti_aliasing = true
 		card.add_theme_stylebox_override(&"panel", box)
-		card.add_child(control)
+		card.add_child(FitRow.wrap(control))  # (D929: shrunk to the window's width when wider, never cut)
 		_rows.add_child(card)
 		_maybe_blink(card, control)
+		return
+	if control is HBoxContainer and not control.has_meta(&"section"):
+		var fit := FitRow.wrap(control)  # (D929)
+		_rows.add_child(fit)
+		_maybe_blink(fit, control)
 		return
 	_rows.add_child(control)
 	_maybe_blink(control, control)

@@ -4555,7 +4555,7 @@ func _empty_place(i: int) -> Control:
 func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space: Vector2i, on_shelf: int) -> Control:
 	var id := String(item.id)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 12)
+	row.add_theme_constant_override(&"separation", 8)  # (D929: tighter, to fit the window)
 	# (D887, the owner: "change the number to Put first"): the first good says it is first; the others, Put first
 	var num_text: String = tr("First") if at == 0 else tr("Put first")
 	var num: Button = UiStyle.button(num_text, 10)
@@ -4583,7 +4583,7 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	col.add_child(_plain(tr("Storehouse %d") % game.count(item.id), 9, Color(UiPanel.TEXT, 0.6)))
 	if on_shelf <= 0 and not game.sellers_at(String(slot.id), true).is_empty():  # (D523: kept on the list at 0)
 		var out_l: Label = _wrapped(tr("Sold out: refilled as soon as the storehouse has some"), 9, Color("ffb070"))
-		out_l.custom_minimum_size.x = 120.0  # (D775: wraps, so the row never pushes the window past the screen)
+		out_l.custom_minimum_size.x = 110.0  # (D775: wraps, so the row never pushes the window past the screen)
 		col.add_child(out_l)
 	var n: int = int(plan[at][1])
 	var most: int = mini(space.y, on_shelf + game.count(item.id))
@@ -4596,7 +4596,7 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	less.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, n - step)))
 	row.add_child(less)
 	var count: Label = _plain("%d" % n, 14)
-	count.custom_minimum_size = Vector2(44, 0)
+	count.custom_minimum_size = Vector2(34, 0)
 	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(count)
 	var more: Button = UiStyle.button(plus_sign, 13)
@@ -4605,9 +4605,6 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	more.tooltip_text = tr("Put out more (up to %d)") % most
 	more.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, mini(n + step, most))))
 	row.add_child(more)
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(16, 0)
-	row.add_child(gap)
 	# polish-01 item 17: a fixed price (no setting), its special shown beside it
 	row.add_child(_sale_button(item))  # (D757: put first, on sale)
 	row.add_child(_price_label(item))  # (D764: on sale, its sale price)

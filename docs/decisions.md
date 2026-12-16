@@ -9565,3 +9565,12 @@ left, whether it still runs (`running`), when its pack is earned and when the ne
 day nor the clock (moving the time doesn't touch it: D921's question gone). When a list's time is up a new one comes
 by itself (a pack earned and not claimed still waits); "Start a new list now" (D890) after one is done and claimed,
 whenever; the done list's line says so. A list from before (no end) keeps its game day.
+
+## D929 — Every window's rows fit its width (16 Dec 2026)
+The owner's screenshot (a shop's shelf: each good's row wider than the window, its price and ✕ cut at the edge, Fill
+shelf half out): "no sideways scroll in a window: fit the content inside, for every window". A window's list row
+(every row with a picture, on its card, and every other row of buttons) and header row now sits in a FitRow: it asks
+for no width of its own, so a wide row no longer widens the list (that was what pushed Fill shelf off), and a row
+wider than the window is scaled down to the window's width (words and buttons a little smaller, at most to 40%),
+never cut. The shelf's row is tighter too (8 between, no extra gap, the count narrower), so it mostly fits at full
+size.
