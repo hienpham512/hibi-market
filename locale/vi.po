@@ -8976,6 +8976,9 @@ msgstr "Chờ khách đầu tiên tới quầy."
 msgid "Waking the farm…"
 msgstr "Đang đánh thức nông trại…"
 
+msgid "Waking the townsfolk…"
+msgstr "Đang đánh thức dân phố…"
+
 msgid "Walk"
 msgstr "Đi bộ"
 

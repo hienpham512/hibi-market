@@ -8976,6 +8976,9 @@ msgstr "Attendez que le premier client arrive au comptoir."
 msgid "Waking the farm…"
 msgstr "Réveil de la ferme…"
 
+msgid "Waking the townsfolk…"
+msgstr "Réveil des habitants…"
+
 msgid "Walk"
 msgstr "Marcher"
 

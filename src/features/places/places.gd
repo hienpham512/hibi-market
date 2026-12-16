@@ -168,6 +168,8 @@ func _ready() -> void:
 		switch_ui.visible = false
 	skip_title = false
 	if _loading != null:
+		await _loading_step(0.95, tr("Waking the townsfolk…"))
+		await _warm_characters()  # (D960)
 		await _loading_step(0.97, tr("Lighting the lanterns…"))
 		if game.rules is MarketRules:  # (D575: the rules' market grid read from the land now, 0.7 s once, not on the first build)
 			(game.rules as MarketRules).market_grid()
@@ -323,6 +325,41 @@ func _read_files() -> void:
 
 
 ## D461: one build step's progress and words, drawn before the step (which may take a moment) starts.
+## D960 (the owner: "run it again", the editor closed): the first seconds after Continue stalled 50–500 ms at a time:
+## each person's first build (their face, their animation fixes, their textures fitted, their materials made, all kept
+## after) came as they first walked in. Behind the loading screen now: every cast member built once, hidden, a few a
+## frame, then freed; and the milestones' totals (the waters read from the land, ~0.3 s the first time) counted once.
+func _warm_characters() -> void:
+	var market := places.get(&"market") as Node3D
+	if market == null or not market.is_inside_tree():
+		market = places.get(current) as Node3D
+	if market == null:
+		return
+	var holder := Node3D.new()
+	holder.name = "WarmCast"
+	holder.visible = false
+	market.add_child(holder)
+	var n: int = 0
+	for file: String in ResourceLoader.list_directory("res://data/characters"):
+		if not file.contains(".tres"):
+			continue
+		var data := load("res://data/characters".path_join(file.trim_suffix(".remap"))) as CastCharacterData
+		if data == null or data.model == null:
+			continue
+		var c := MarketCharacter.new()
+		c.model_scene = data.model
+		c.colour_texture = data.colour_texture
+		holder.add_child(c)
+		n += 1
+		if n % 6 == 0:
+			await get_tree().process_frame
+	holder.queue_free()
+	if game != null:
+		for k: String in Extras.MILESTONES:
+			Extras.milestone(game, k)
+	await get_tree().process_frame
+
+
 func _loading_step(progress: float, text: String, next: float = -1.0, seconds: float = 0.0) -> void:
 	_loading.set_progress(progress)
 	_loading.set_status(text)

@@ -8976,6 +8976,9 @@ msgstr "Warte, bis der erste Kunde an der Theke ist."
 msgid "Waking the farm…"
 msgstr "Der Hof erwacht…"
 
+msgid "Waking the townsfolk…"
+msgstr "Die Leute im Ort wachen auf…"
+
 msgid "Walk"
 msgstr "Gehen"
 

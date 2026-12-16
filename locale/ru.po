@@ -8976,6 +8976,9 @@ msgstr "Подождите, пока первый покупатель подо�
 msgid "Waking the farm…"
 msgstr "Будим ферму…"
 
+msgid "Waking the townsfolk…"
+msgstr "Жители просыпаются…"
+
 msgid "Walk"
 msgstr "Ходьба"
 

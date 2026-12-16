@@ -218,7 +218,22 @@ func _on_happened(kind: StringName, amount: int) -> void:
 		if g.state or g.chapter != game.chapter or g.kind != kind or game.goals_done.has(String(g.id)):
 			continue
 		game.goal_progress[String(g.id)] = int(game.goal_progress.get(String(g.id), 0)) + amount
-	_show_goals()
+	_show_goals_soon()
+
+
+## D960 (the owner: "check it again, the editor closed"): a sale records several things (the sale, its good, its kind of
+## shop, its coins), each redrawing the goals card (~5 ms): a sale cost ~30 ms, a hitch with every customer served.
+## The card is drawn once at the end of the frame, whatever happened in it.
+var _goals_soon: bool = false
+
+
+func _show_goals_soon() -> void:
+	if _goals_soon:
+		return
+	_goals_soon = true
+	(func() -> void:
+		_goals_soon = false
+		_show_goals()).call_deferred()
 
 
 ## The current chapter's goals on the HUD (claimable ones with their button); when all are claimed, the chapter ends.

@@ -8976,6 +8976,9 @@ msgstr "Espera a que el primer cliente llegue al mostrador."
 msgid "Waking the farm…"
 msgstr "Despertando la granja…"
 
+msgid "Waking the townsfolk…"
+msgstr "Despertando a los vecinos…"
+
 msgid "Walk"
 msgstr "Caminar"
 

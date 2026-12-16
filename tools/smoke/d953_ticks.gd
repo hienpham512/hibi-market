@@ -4,7 +4,7 @@ extends SceneTree
 var frame: int = 0
 var pl
 var place: StringName = &"market"
-const NAMES: Array = ["_spawn", "_spawn_char", "_wilds_tick", "_water_signs_tick", "_menu_waiting", "_ready_notes", "_show_day_orders", "_orders_short",
+const NAMES: Array = ["_record", "_notify", "_sell", "_spawn", "_spawn_char", "_wilds_tick", "_water_signs_tick", "_menu_waiting", "_ready_notes", "_show_day_orders", "_orders_short",
 	"_check_expired", "_temple_markers", "_sync_island_ship", "_island_tick", "_notify_tick", "_plate_ready",
 	"_services_tick", "_ships_tick", "_show_market", "_watch_lines", "_check_day", "_extras_tick", "_season_swap",
 	"_weather_tips", "_refill_orders", "_helpers_restock", "_move_in", "_refill_requests", "_shop_ask_tick", "_show_goals",
@@ -42,6 +42,18 @@ func _time(p, name: String) -> float:
 			mc.model_scene = prof2.character.model
 			mc.lighting = m2.lighting
 			m2.add_child(mc)
+		"_record":
+			p.game.record(&"sell", 1)
+		"_notify":
+			p.game.notify()
+		"_sell":
+			var m4 = pl.places[&"market"]
+			for slot in m4.layout.buildings:
+				var st: Dictionary = p.game.stock.get(String(slot.id), {})
+				for item in st:
+					if int(st[item]) > 0:
+						root.get_node("Backend").submit(load("res://src/core/backend/backend_request.gd").new(&"sell", {"store": String(slot.id), "item": String(item), "night": false, "level": slot.level}))
+						return (Time.get_ticks_usec() - t0) / 1000.0
 		"_view":
 			p._view_in = 0.0
 			p._process(0.0001)
@@ -69,7 +81,7 @@ func _process(_d: float) -> bool:
 	var p = pl.play
 	var rows: Array = []
 	for name: String in NAMES:
-		if not name in ["_update_hover_0", "_view", "_orders_short", "_spawn", "_spawn_char"] and not p.has_method(name):
+		if not name in ["_update_hover_0", "_view", "_orders_short", "_spawn", "_spawn_char", "_record", "_notify", "_sell"] and not p.has_method(name):
 			continue
 		var ts: Array = []
 		for i in 5:

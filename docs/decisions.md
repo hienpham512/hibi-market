@@ -9817,3 +9817,15 @@ cap, drawn or not), the snow shelter's top-down render (once, at the start), the
 explained: now and then a frame or two with the draw calls doubled and two nodes made and freed, and runs of slow frames
 with the render CPU up to 10 ms; they don't repeat from run to run and the Godot editor was open beside the test game
 (its GPU work lands in ours). To be looked at again with the editor closed. Nothing changed in the game here.
+
+## D960 — The market's hitches found: every sale, and the first minute (16 Dec 2026)
+The owner closed the editor ("run it again"): the hitches were real, and worse on a fresh run (frames over 25 ms
+161–344 in 2,400, the worst 229–443 ms). Followed by timing each script's frame (the test copy only): (1) a sale
+recorded several things (the sale, its good, its kind of shop, its coins) and each redrew the goals card (~5 ms):
+~30 ms with every customer served; the card is now drawn once at the end of the frame (_show_goals_soon): a sale under
+1 ms. (2) The first seconds after Continue: each person's first build (their face, their animation fixes, their
+textures fitted, their materials, all kept after) came as they first appeared, 50–500 ms at a time, and the first
+achievement check read the waters from the land (~0.3 s): now every cast member is built once, hidden, behind the
+loading screen ("Waking the townsfolk…", a few a frame, then freed) and the milestones counted there (Places.
+_warm_characters; the load ~0.2–0.8 s longer of ~15 s, tools/smoke/d960_load_time.gd). Now (perf_spikes, two runs):
+frames over 25 ms 2–19, the worst 30–62 ms, median 9.4–11.4 ms. 473 tests pass, smoke play clean.

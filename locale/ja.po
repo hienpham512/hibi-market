@@ -8976,6 +8976,9 @@ msgstr "先頭のお客さんがカウンターに着くまで待ちましょう
 msgid "Waking the farm…"
 msgstr "畑を起こしています…"
 
+msgid "Waking the townsfolk…"
+msgstr "町の人を起こしています…"
+
 msgid "Walk"
 msgstr "歩く"
 

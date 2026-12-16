@@ -8976,6 +8976,9 @@ msgstr "等第一位顾客走到柜台。"
 msgid "Waking the farm…"
 msgstr "正在唤醒农场…"
 
+msgid "Waking the townsfolk…"
+msgstr "唤醒镇上的人们…"
+
 msgid "Walk"
 msgstr "行走"
 
