@@ -464,7 +464,17 @@ func _ready() -> void:
 	_toast_pill.offset_top = 70
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toast_pill.add_to_group(&"build_ui")  # (polish-03 #4: what build mode says still shows)
-	add_child(_toast_pill)
+	# D912 (the owner: "this kind of notice needs to be over the window, not under it, so the player knows what is
+	# going on"): the messages on a layer of their own over every window and card (windows 35, cards 45–60)
+	var toast_layer := CanvasLayer.new()
+	toast_layer.name = "ToastLayer"
+	toast_layer.layer = 80
+	add_child(toast_layer)
+	var toast_root := Control.new()
+	toast_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	toast_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_layer.add_child(toast_root)
+	toast_root.add_child(_toast_pill)
 	_toast = UiStyle.label("", 12, UiPanel.TEXT)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_pill.add_child(_toast)

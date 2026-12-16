@@ -9441,3 +9441,8 @@ claimed ones (a stable order within each; each row keeps its own guide).
 The owner: "at most 3 goods on sale in the list", then "I mean in the same shop": D911's "3 in all" was undone (git
 revert); the rule stays as D757 made it: at most 3 goods on sale for each kind of shop (a vegetable store's goods, a
 sweets store's…), Priority's lists saying "Up to 3 per kind of shop" and counting each kind's n/3.
+
+## D912 — Messages show over windows (16 Dec 2026)
+The owner's screenshot (a refusal's message half under the Priority window): "this kind of notice needs to be on top
+of the window, not under it, so the player knows what is going on". The HUD's toast is on a CanvasLayer of its own at
+80, over every window (35) and card (45–60); its place (under the top bar) is kept.
