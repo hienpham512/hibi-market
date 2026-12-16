@@ -9188,3 +9188,9 @@ move the camera should work too". Between rounds a click casts to the water unde
 the player stands; land, too near or too far: a line says so): the float lands there, the rod turns toward it (its
 height and length kept). Held, A / D / Q / E and the arrows turn the view, W / S tilt it (as the world's camera keys);
 Space strikes or casts (E no longer strikes: it turns, with Q). Not tried in the game yet.
+
+## D875 — In the mountain each click is a swing (16 Dec 2026)
+The owner: "click count in the mountain" (chosen: each click = 1 swing). A press on an object to clear counts one
+swing at once (it waited for the hold to build one up: a quick click did nothing); clicks on the same object add up
+before they are sent, none lost; holding still swings about 5 a second. The rule's pace check (5 a second, a few
+over) lets fast clicking through.

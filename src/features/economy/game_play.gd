@@ -13397,7 +13397,12 @@ func _mountain_press(at: Vector2) -> bool:
 	var o: Dictionary = MountainClear.objects(int(mh[1]))[int(mh[2])]
 	if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
 		return false  # (the release explains what it takes)
-	_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 0.0, "sent_t": 0.0}
+	# D875 (the owner: "click count in the mountain": each click is one swing): the press itself is a swing at once
+	# (holding goes on swinging, about 5 a second); quick clicks on the same object add up, none lost
+	if not _hold.is_empty() and int(_hold.area) == int(mh[1]) and int(_hold.index) == int(mh[2]):
+		_hold.carry = float(_hold.carry) + 1.0
+	else:
+		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0}
 	_sound(&"knock")
 	return true
 
