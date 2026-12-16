@@ -4707,6 +4707,9 @@ msgstr "Скумбрия"
 msgid "Made at the %s"
 msgstr "Делают в «%s»"
 
+msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
+msgstr "Делается в: %s. Купите в лавке Тамы (Мастерские) и поставьте на ферме."
+
 msgid "Made goods"
 msgstr "Изделия"
 
@@ -4718,6 +4721,9 @@ msgstr "Сделать"
 
 msgid "Make %d %s"
 msgstr "Сделайте %d: %s"
+
+msgid "Make at %s"
+msgstr "Сделать: %s"
 
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
@@ -5952,6 +5958,9 @@ msgstr "Выберите то, что помечено «Достопримеч�
 msgid "Pick it and click where you want it on land you own: a path to the road is laid for it."
 msgstr "Выберите и щёлкните где хотите на своей земле: к дороге проложат тропинку."
 
+msgid "Pick it from your trees"
+msgstr "Собрать с деревьев"
+
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -6119,6 +6128,9 @@ msgstr "Посадить юдзу"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Сажайте на любую свободную траву: первые плоды через %s, затем по %d плодов каждые %s."
+
+msgid "Plant it on the farm"
+msgstr "Посадить на ферме"
 
 msgid "Plant its seeds on your plots (seeds at Tama's store)."
 msgstr "Посейте семена на грядках (семена у Тамы)."
@@ -8930,6 +8942,9 @@ msgstr "Когда торговый корабль в порту, грузите
 
 msgid "Where it is made"
 msgstr "Где это делают"
+
+msgid "Where to make more"
+msgstr "Где сделать ещё"
 
 msgid "Where to sell it"
 msgstr "Где продавать"

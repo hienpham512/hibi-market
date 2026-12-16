@@ -4707,6 +4707,9 @@ msgstr "Sgombro"
 msgid "Made at the %s"
 msgstr "Fatto al %s"
 
+msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
+msgstr "Si fa in: %s. Comprane uno nel negozio di Tama (Laboratori), poi mettilo nella fattoria."
+
 msgid "Made goods"
 msgstr "Prodotti fatti"
 
@@ -4718,6 +4721,9 @@ msgstr "Produci"
 
 msgid "Make %d %s"
 msgstr "Prepara %d %s"
+
+msgid "Make at %s"
+msgstr "Crea in: %s"
 
 msgid "Make green tea"
 msgstr "Prepara tè verde"
@@ -5952,6 +5958,9 @@ msgstr "Scegli qualcosa con l'etichetta Attrazione: il santuario Inari, il bagno
 msgid "Pick it and click where you want it on land you own: a path to the road is laid for it."
 msgstr "Sceglilo e clicca dove vuoi sul tuo terreno: viene tracciato un sentiero fino alla strada."
 
+msgid "Pick it from your trees"
+msgstr "Raccoglilo dai tuoi alberi"
+
 msgid "Pick the fruit"
 msgstr "Raccogli i frutti"
 
@@ -6119,6 +6128,9 @@ msgstr "Pianta un yuzu"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Piantala su qualsiasi prato libero: primi frutti in %s, poi %d frutti ogni %s."
+
+msgid "Plant it on the farm"
+msgstr "Piantalo nella fattoria"
 
 msgid "Plant its seeds on your plots (seeds at Tama's store)."
 msgstr "Pianta i semi nei tuoi appezzamenti (semi da Tama)."
@@ -8930,6 +8942,9 @@ msgstr "Quando la nave mercantile è in porto, carica le sue casse (Ordini, Navi
 
 msgid "Where it is made"
 msgstr "Dove si produce"
+
+msgid "Where to make more"
+msgstr "Dove farne altri"
 
 msgid "Where to sell it"
 msgstr "Dove venderlo"

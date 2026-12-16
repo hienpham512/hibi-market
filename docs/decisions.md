@@ -9205,3 +9205,9 @@ Challenges, their choice is kept for the session (`view_chosen`).
 The owner: "fix the pad on the laptop: two fingers move like WASD, and zoom in and out is two fingers apart and
 together". D873's two-finger up/down zoom is undone: a two-finger move pans the camera every way (in fishing it turns
 the view); the pinch zooms (D873's stronger pinch kept).
+
+## D878 — A "sell" challenge also says where to make more, with a button (16 Dec 2026)
+The owner's screenshot (Orders of the day, "Sell 8 Matcha": where to sell it, the storehouse's count): "these tasks
+should show a button to go to the factory to make it too". Under the storehouse's count, "Where to make more": each
+farm workshop that makes the good and is built ("Make at <name> →": to the farm, the view on it, its Make tab); a
+crop: "Plant it on the farm"; a fruit: "Pick it from your trees"; a workshop not built yet: where to buy it.

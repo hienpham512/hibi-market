@@ -12668,6 +12668,64 @@ func _where_to_sell(w: CatalogWindow, id: String) -> void:
 		have.add_child(how)
 	have.set_meta(&"no_card", true)
 	w.row(have)
+	_where_to_make(w, id)
+
+
+## D878 (the owner: "these tasks should show a button to go to the factory to make it too"): where more of a good comes
+## from: each farm workshop that makes it (Make at <name>: the farm, its Make tab), or the fields for a crop; a workshop
+## not built yet: where to buy it.
+func _where_to_make(w: CatalogWindow, id: String) -> void:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item == null:
+		return
+	var goes := HFlowContainer.new()
+	goes.add_theme_constant_override(&"h_separation", 10)
+	goes.add_theme_constant_override(&"v_separation", 8)
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	var shown: Array[String] = []
+	var missing: Array[String] = []
+	for rv: Variant in game.recipes.values():
+		var rc := rv as RecipeData
+		if rc == null or String(rc.output) != id or rc.workshop == &"" or shown.has(String(rc.workshop)):
+			continue
+		var ws := String(rc.workshop)
+		shown.append(ws)
+		var slot: BuildingSlot = null
+		if farm != null and farm.layout != null:
+			for b: BuildingSlot in farm.layout.buildings:
+				if MarketRules.base_of(String(b.id)) == ws and game.farm_built.has(String(b.id)):
+					slot = b
+					break
+		var ws_name: String = tr(String(FARM_NAMES.get(ws, GamePlay.plain_words(ws))))
+		if slot == null:
+			missing.append(ws_name)
+			continue
+		var target: BuildingSlot = slot
+		var b2: Button = UiStyle.button("  " + tr("Make at %s") % ws_name + "  →", 11)
+		b2.icon = Icons.best("fac_" + ws)
+		b2.add_theme_constant_override(&"icon_max_width", 26)
+		b2.pressed.connect(func() -> void:
+			close_window()
+			await _arrive(&"farm")
+			var fm := places.places.get(&"farm") as FarmBase
+			if fm != null:
+				fm.camera.target_position = target.position
+				open_workshop(fm, target))
+		goes.add_child(b2)
+	if shown.is_empty() and item.kind in [ItemData.Kind.CROP, ItemData.Kind.FRUIT]:  # (a crop or a fruit: on the farm)
+		var plant: Button = UiStyle.button("  " + (tr("Plant it on the farm") if item.kind == ItemData.Kind.CROP else tr("Pick it from your trees")) + "  →", 11)
+		plant.icon = Icons.best("seed_bag" if item.kind == ItemData.Kind.CROP else "sapling")
+		plant.add_theme_constant_override(&"icon_max_width", 26)
+		plant.pressed.connect(func() -> void:
+			close_window()
+			places.switch_to(&"farm"))
+		goes.add_child(plant)
+	if goes.get_child_count() > 0:
+		w.row(_plain(tr("Where to make more"), 11, Color(UiPanel.TEXT, 0.7)))
+		goes.set_meta(&"no_card", true)
+		w.row(goes)
+	if not missing.is_empty() and goes.get_child_count() == 0:
+		w.row(_wrapped(tr("Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm.") % ", ".join(missing), 10, Color(1.0, 0.72, 0.5)))
 
 
 ## D696 (the owner: "clicking the pack reward opens its details"): today's progress (its claim when earned), then each

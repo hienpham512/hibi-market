@@ -4707,6 +4707,9 @@ msgstr "鲭鱼"
 msgid "Made at the %s"
 msgstr "在%s制作"
 
+msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
+msgstr "制作地点：%s。去珠的农场商店（工坊）买一座，再放到农场上。"
+
 msgid "Made goods"
 msgstr "加工品"
 
@@ -4718,6 +4721,9 @@ msgstr "制作"
 
 msgid "Make %d %s"
 msgstr "制作%d个%s"
+
+msgid "Make at %s"
+msgstr "在%s制作"
 
 msgid "Make green tea"
 msgstr "做绿茶"
@@ -5952,6 +5958,9 @@ msgstr "选择带“名胜”标签的：稻荷神社、澡堂、旅馆、休息
 msgid "Pick it and click where you want it on land you own: a path to the road is laid for it."
 msgstr "选好后在自己的土地上点想放的位置：会铺一条通往大路的小路。"
 
+msgid "Pick it from your trees"
+msgstr "从你的树上摘"
+
 msgid "Pick the fruit"
 msgstr "摘果实"
 
@@ -6119,6 +6128,9 @@ msgstr "种一棵柚子树"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
+
+msgid "Plant it on the farm"
+msgstr "在农场种植"
 
 msgid "Plant its seeds on your plots (seeds at Tama's store)."
 msgstr "在你的地块种下种子（种子在珠的商店）。"
@@ -8930,6 +8942,9 @@ msgstr "贸易船进港时，装载它的货箱（订单·船）。"
 
 msgid "Where it is made"
 msgstr "在哪里制作"
+
+msgid "Where to make more"
+msgstr "去哪里做更多"
 
 msgid "Where to sell it"
 msgstr "在哪里卖"
