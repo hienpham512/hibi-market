@@ -69,18 +69,27 @@ func _process(delta: float) -> void:
 		return
 	_t = TICK
 	if play == null or play.game == null or play.places == null or play.hud == null or not play.hud.visible:
-		_say("")
+		_hide()
 		return
-	if game().guides_seen.has("coach_off") or play._story_busy or play._overlay_busy:
-		_say("")
+	var menu_open: bool = play.places.title != null or (play.places._menu != null and is_instance_valid(play.places._menu))
+	if game().guides_seen.has("coach_off") or play._story_busy or play._overlay_busy or menu_open:  # (D974: never over the menu)
+		_hide()
 		return
 	if play.places._switching or play.places.place_list != null and is_instance_valid(play.places.place_list) and _guided == null:
-		_say("")  # (D969: never over the travelling curtain)
-		_bubble.visible = false
+		_hide()  # (D969: never over the travelling curtain)
 		return
 	if not _camera_lesson():
 		return
 	_coach_goal()
+
+
+## D974: nothing shown at all (the menu, the curtain, a scene): no line, no pointer.
+func _hide() -> void:
+	_bubble.visible = false
+	if _pointer != null and is_instance_valid(_pointer):
+		_pointer.queue_free()
+	_pointer = null
+	_world_at = null
 
 
 # --- the camera's lesson (a new game, once) --------------------------------------------------------------------------

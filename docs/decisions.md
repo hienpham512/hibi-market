@@ -9951,3 +9951,8 @@ The owner: "after buying items in build mode, an animation of the item going int
 Bought in Place… (the market's and the farm's), its picture lifts off its card, arcs over to the Owned tab shrinking,
 and the tab gives a little bounce and glow (BuildShop.fly_to_owned; the shop outside build mode has no Owned tab and
 stays as it was). Seen: tools/smoke/d973_fly.gd.
+
+## D974 — The coach never over the menu (16 Dec 2026)
+The owner's screenshot ("bug UI": the "click a task" line over the game menu): the Coach hides (no line, no pointer)
+while the title or the game menu is open, besides a scene, a card, the travelling curtain and the map; _hide() shows
+nothing at all (a quiet _say("") could still show the "click a task" line).
