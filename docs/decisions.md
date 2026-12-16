@@ -9587,3 +9587,10 @@ The owner's screenshot (Helpers first, one row's further left): "the buttons are
 buttons were 130 and 150 wide (Priority…, Priority order…) and widened with longer words, and a long info line could
 make a row wider than the window (shrunk to fit since D929). Every Priority button is now one fixed width (156, words
 clipped past it, Helpers first, Priority…, Priority order… and the empty place alike), and the row's info line wraps.
+
+## D932 — Your places comes back, always (16 Dec 2026)
+The owner: "closing a shop's, a factory's or an animal pen's window opened from Your places should reopen Your
+places". D900 relied on D426's guess (a click inside the open window in the last 4 s: `_from_inside`), which could miss.
+A Your places card now names its window as the one it opens from (`_open_from`, set just before open_store, open_pen,
+open_workshop); open_window takes it as the parent whatever the click, so Back, ✕ or Esc on the place's
+window show Your places again, on the tab it was on, refreshed.

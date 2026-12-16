@@ -4654,6 +4654,7 @@ func _fill_places_shops(w: CatalogWindow) -> void:
 		var staff_words: String = (tr("%d sellers") % sellers if sellers > 1 else tr("1 seller")) if sellers > 0 else tr("no seller")
 		w.card(tt.icon if not tt.icon.is_empty() else "shop", String(_place_names().get(String(slot.id), tr(tt.display_name))) + "  ·  " + tr("Lv %d") % slot.level,
 			tr("Shelf %d") % on_shelf + "  ·  " + staff_words, true, func() -> void:
+				_open_from = w  # (D932)
 				open_store(market, target, 0), UiStyle.GOOD if on_shelf > 0 else Color(1.0, 0.72, 0.5))  # (D900: over this list: Back, or closing it, comes back here)
 	if not any:
 		w.note(tr("No shops yet: build one in the market (Build, Shops)."))
@@ -4697,6 +4698,7 @@ func _fill_places_farm(w: CatalogWindow, pens: bool) -> void:
 		var keeper: int = game.staff_on_job("animals") if is_pen else game.staff_on_job("factories") + game.staff_on_job("workshop:" + String(slot.id))
 		sub += "  ·  " + (tr("a keeper") if keeper > 0 else tr("no keeper"))
 		w.card(pic, tr(String(FARM_NAMES.get(base, slot.display_name))) + "  ·  " + tr("Lv %d") % lv, sub, true, func() -> void:
+			_open_from = w  # (D932: back to this list when it closes)
 			if pens:  # (D900: over this list, which comes back when it closes)
 				open_pen(farm, target)
 			else:
@@ -7743,7 +7745,12 @@ func open_window(w: CatalogWindow) -> void:
 	if not w.info_for.is_valid():  # (D483, the owner: "in the farm, clicking an item in a window should show its details,
 		w.info_for = open_info     # like in the market": every window's goods, seeds, tools and decorations get their "i")
 	var parent: CatalogWindow = null
-	if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() and _window.visible \
+	var from: CatalogWindow = _open_from  # (D932: named by the window that opens it: always back there)
+	_open_from = null
+	if from != null and is_instance_valid(from) and not from.is_queued_for_deletion() and from == _window:
+		parent = from
+		hud.closers.erase(parent.get_meta(&"closer"))
+	elif _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() and _window.visible \
 			and _window.title != w.title and _from_inside(_window):
 		parent = _window
 		hud.closers.erase(parent.get_meta(&"closer"))  # (the pop-ups close: not the window it is opened from)
@@ -7786,6 +7793,12 @@ func open_window(w: CatalogWindow) -> void:
 			win.close()
 	w.set_meta(&"closer", closer)  # (D426: kept while a window opened from it is on top)
 	hud.closers.append(closer)
+
+
+## D932 (the owner: "closing a shop's, a factory's or a pen's window opened from Your places should open Your places
+## again"): the window a card opens from, set just before it opens the next one (open_window takes it as the parent,
+## whatever the click: _from_inside could miss it).
+var _open_from: CatalogWindow = null
 
 
 ## D426: whether the click that opens a new window was on the open one (a button in it), not on the HUD or the world.
