@@ -9650,3 +9650,16 @@ it 10; lower the levels the island's chapters need". The island's places now ope
 the drying racks at 10; the islet shrine 11; the pearl beds 12; the kitchen and the keeper's house 13; the
 lighthouse's stair 14, lamp room 15, great lamp 16 (were 10–20). The island chapters wait for 14: 10, 15: 10, 16: 11,
 17: 12, 18: 13 (D926's gates follow the places); chapter 18's last goal is Town level 16 (was 20), the great lamp's.
+
+## D940 — The order keeper's 24 minutes in orders, coins and kokorozuke (16 Dec 2026)
+The owner: "in the order keeper's details, also show the orders, the coins and the night coins made in the 24
+minutes". A helper's work log keeps what an order paid (its coins and tip, its kokorozuke) for every order they hand
+over (deliver_order, give_request, fill_order); the order keeper's window shows, under "In the last 24 minutes": n
+orders delivered, +coins, +kokorozuke.
+
+## D941 — The order keeper's rush limit: any 24 minutes (16 Dec 2026)
+The owner's screenshot (the limit 5000 "a day", "today 2000"): "today means 24 minutes, right? If not, make it 24
+minutes". It was the clock's game day (reset at its midnight, however soon). Now it is the last 24 minutes, rolling:
+each rush is kept with its time and coins (`rush_log`), the limit counts those of the last 24 minutes
+(MarketRules.keeper_rush_spent); the window says "per 24 minutes" and "used n in the last 24 min". test_keeper_rush
+covers it.

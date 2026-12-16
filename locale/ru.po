@@ -105,6 +105,9 @@ msgstr "Занято мест: %d из %d · свободно %d"
 msgid "%d of %d plots yours"
 msgstr "Ваших участков: %d из %d"
 
+msgid "%d orders delivered"
+msgstr "Доставлено заказов: %d"
+
 msgid "%d packets"
 msgstr "%d пакетов"
 
@@ -9090,8 +9093,8 @@ msgstr "Пшеница"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "Колесо — масштаб · перетаскивание — сдвиг · щелчок — выбрать участок"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
-msgstr "Если разрешено, хранитель заказов ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), не больше этой суммы в день."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
+msgstr "Если разрешено, ответственный за заказы ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), не больше этого за 24 минуты."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Когда будет готово, снова нажмите на верстак, чтобы забрать."
@@ -9477,9 +9480,6 @@ msgstr "Приблизить"
 msgid "Zoom out"
 msgstr "Отдалить"
 
-msgid "a day"
-msgstr "в день"
-
 msgid "a keeper"
 msgstr "есть смотритель"
 
@@ -9756,6 +9756,9 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "есть ×%d"
 
+msgid "per 24 minutes"
+msgstr "за 24 минуты"
+
 msgid "pick it from the orchard"
 msgstr "соберите в саду"
 
@@ -9849,9 +9852,6 @@ msgstr "чаи"
 msgid "the end of the branch"
 msgstr "конец ветки"
 
-msgid "today %d"
-msgstr "сегодня %d"
-
 msgid "tofu"
 msgstr "тофу"
 
@@ -9869,6 +9869,9 @@ msgstr "зонты"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
+
+msgid "used %d in the last 24 min"
+msgstr "потрачено %d за 24 мин"
 
 msgid "vegetable"
 msgstr "овощ"

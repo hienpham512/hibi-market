@@ -2620,13 +2620,13 @@ func _rush(r: BackendRequest) -> BackendResult:
 		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)) or pay != "coins":
 			return _no(&"not_allowed")
 		var s: Dictionary = game.staff[by]
-		var day: int = int(game.today.get("day", 0))
-		if int(s.get("rush_day", -1)) != day:
-			s["rush_day"] = day
-			s["rush_spent"] = 0
-		if int(s.rush_spent) + price.x > int(s.get("rush_cap", KEEPER_RUSH_CAP)):
+		# (D941, the owner: "today means 24 minutes, right? if not, make it 24 minutes"): the limit over the last 24
+		# minutes, whatever the clock's day
+		if keeper_rush_spent(game, by) + price.x > int(s.get("rush_cap", KEEPER_RUSH_CAP)):
 			return _no(&"rush_cap")
-		s["rush_spent"] = int(s.rush_spent) + price.x
+		var rl: Array = s.get("rush_log", [])
+		rl.append([game.now(), price.x])
+		s["rush_log"] = rl
 	if pay == "kokorozuke":
 		if game.kokorozuke < price.y:
 			return _no(&"not_enough_fox")
@@ -4347,10 +4347,25 @@ func _log_work(s: Dictionary, action: String, out: BackendResult, r: BackendRequ
 		var recipe: RecipeData = game.recipes.get(StringName(item)) as RecipeData
 		item = String(recipe.output) if recipe != null else item
 	var log: Array = s.get("log", [])
-	log.append([game.now(), action, item, int(out.data.get("count", 1))])
+	# (D940: what it paid, an order's coins and tip, its kokorozuke: the order keeper's 24 minutes in coins too)
+	log.append([game.now(), action, item, int(out.data.get("count", 1)),
+		int(out.data.get("coins", 0)) + int(out.data.get("tip", 0)) if action in ["deliver_order", "give_request", "fill_order"] else 0,
+		int(out.data.get("fox", 0)) if action in ["deliver_order", "give_request", "fill_order"] else 0])
 	while not log.is_empty() and (int(log[0][0]) < game.now() - WORK_LOG_SECONDS or log.size() > WORK_LOG_MAX):
 		log.pop_front()
 	s["log"] = log
+
+
+## D941: the coins the order keeper rushed with in the last 24 minutes (older entries dropped).
+static func keeper_rush_spent(state: GameState, who: String) -> int:
+	var s: Dictionary = state.staff.get(who, {})
+	var rl: Array = s.get("rush_log", [])
+	while not rl.is_empty() and int(rl[0][0]) < state.now() - WORK_LOG_SECONDS:
+		rl.pop_front()
+	var n: int = 0
+	for e: Variant in rl:
+		n += int(e[1])
+	return n
 
 
 ## #30: a helper's work in the last 24 minutes.

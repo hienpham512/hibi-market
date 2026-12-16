@@ -52,4 +52,8 @@ func test_keeper_rushes_only_when_allowed_and_within_the_limit() -> void:
 	assert_eq((ask.call() as BackendResult).error, &"rush_cap", "over his day's limit")
 	backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": true, "cap": 100000}))
 	assert_true((ask.call() as BackendResult).accepted, "within the limit: rushed")
+	var spent: int = MarketRules.keeper_rush_spent(game, "h_keeper")
+	assert_true(spent > 0, "counted in the last 24 minutes (D941)")
+	clock.time += MarketRules.WORK_LOG_SECONDS + 1
+	assert_eq(MarketRules.keeper_rush_spent(game, "h_keeper"), 0, "24 minutes on: free again")
 	_teardown()

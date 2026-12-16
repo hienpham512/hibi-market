@@ -105,6 +105,9 @@ msgstr "已用 %d/%d 个位置 · 空余 %d"
 msgid "%d of %d plots yours"
 msgstr "%d / %d 块地属于你"
 
+msgid "%d orders delivered"
+msgstr "已送达%d份订单"
+
 msgid "%d packets"
 msgstr "%d 包"
 
@@ -9090,8 +9093,8 @@ msgstr "小麦"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "滚轮缩放 · 拖动移动 · 点击选择区块"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
-msgstr "允许后，订单管家会为订单等待的东西（作物、加工品、动物、树）加速，每天不超过此数。"
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
+msgstr "允许后，订单管理员会加速订单等待的东西（作物、批次、动物、树），任意24分钟内不超过此金额。"
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "做好后，再点击手工台领取。"
@@ -9477,9 +9480,6 @@ msgstr "放大"
 msgid "Zoom out"
 msgstr "缩小"
 
-msgid "a day"
-msgstr "每天"
-
 msgid "a keeper"
 msgstr "有看护"
 
@@ -9756,6 +9756,9 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "已有 ×%d"
 
+msgid "per 24 minutes"
+msgstr "每24分钟"
+
 msgid "pick it from the orchard"
 msgstr "在果园采摘"
 
@@ -9849,9 +9852,6 @@ msgstr "茶"
 msgid "the end of the branch"
 msgstr "分支的尽头"
 
-msgid "today %d"
-msgstr "今天 %d"
-
 msgid "tofu"
 msgstr "豆腐"
 
@@ -9869,6 +9869,9 @@ msgstr "伞"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
+
+msgid "used %d in the last 24 min"
+msgstr "最近24分钟用了%d"
 
 msgid "vegetable"
 msgstr "蔬菜"

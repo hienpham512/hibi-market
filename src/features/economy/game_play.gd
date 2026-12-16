@@ -10954,11 +10954,11 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 			amount.apply()
 			send.call(amount.value))
 		rush_row.add_child(amount)
-		rush_row.add_child(Icons.amount("coin", tr("a day"), 20.0, UiPanel.TEXT if on else Color(UiPanel.TEXT, 0.5)))
-		var spent: int = int(s.get("rush_spent", 0)) if int(s.get("rush_day", -1)) == int(game.today.get("day", 0)) else 0
-		rush_row.add_child(_plain(tr("today %d") % spent, 10, Color(UiPanel.TEXT, 0.6)))
+		rush_row.add_child(Icons.amount("coin", tr("per 24 minutes"), 20.0, UiPanel.TEXT if on else Color(UiPanel.TEXT, 0.5)))
+		var spent: int = MarketRules.keeper_rush_spent(game, who)  # (D941: the last 24 minutes)
+		rush_row.add_child(_plain(tr("used %d in the last 24 min") % spent, 10, Color(UiPanel.TEXT, 0.6)))
 		w.row(rush_row)
-		w.note(tr("When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."))
+		w.note(tr("When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."))
 	var actions := HBoxContainer.new()  # (D423: their job, their settings, letting them go: all here)
 	actions.add_theme_constant_override(&"separation", 10)
 	if d.fixed_job.is_empty():
@@ -11010,6 +11010,21 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		var key: String = "%s|%s" % [String(e[1]), String(e[2])]
 		sums[key] = int(sums.get(key, 0)) + int(e[3])
 	w.row(_plain(tr("In the last 24 minutes"), 12, Color("ffd27a")))
+	if String(s.get("job", "")) == "orders":  # (D940, the owner: "the order keeper's details: the orders, coins and night coins made in 24 minutes")
+		var n_orders: int = 0
+		var coins_made: int = 0
+		var fox_made: int = 0
+		for e: Variant in log:
+			if String(e[1]) in ["deliver_order", "give_request", "fill_order"]:
+				n_orders += 1
+				coins_made += int(e[4]) if (e as Array).size() > 4 else 0
+				fox_made += int(e[5]) if (e as Array).size() > 5 else 0
+		var made := HBoxContainer.new()
+		made.add_theme_constant_override(&"separation", 22)
+		made.add_child(Icons.amount("orders", tr("%d orders delivered") % n_orders, 26.0))
+		made.add_child(Icons.amount("coin", Money.t("+%d銭") % coins_made, 26.0, Color("ffd27a")))
+		made.add_child(Icons.amount("kokorozuke", Money.t("+%d心付") % fox_made, 26.0, Color(0.7, 0.85, 1.0)))
+		w.row(made)
 	if sums.is_empty():
 		w.note(tr("Nothing yet: they start when there is work to do."))
 	for key: Variant in sums:

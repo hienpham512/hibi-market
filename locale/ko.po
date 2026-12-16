@@ -105,6 +105,9 @@ msgstr "%d/%d 자리 사용 중 · %d 자리 남음"
 msgid "%d of %d plots yours"
 msgstr "%d / %d 구획 소유"
 
+msgid "%d orders delivered"
+msgstr "주문 %d건 배달"
+
 msgid "%d packets"
 msgstr "%d봉지"
 
@@ -9090,8 +9093,8 @@ msgstr "밀"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "휠로 확대 · 드래그로 이동 · 클릭해서 구역 선택"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
-msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 가공품, 동물, 나무)을 서두르게 해요. 하루에 이 금액을 넘지 않아요."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
+msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 제작, 동물, 나무)을 재촉해요. 24분 동안 이 금액을 넘지 않아요."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "다 되면 작업대를 다시 클릭해 받으세요."
@@ -9477,9 +9480,6 @@ msgstr "확대"
 msgid "Zoom out"
 msgstr "축소"
 
-msgid "a day"
-msgstr "하루"
-
 msgid "a keeper"
 msgstr "관리인 있음"
 
@@ -9756,6 +9756,9 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "보유 ×%d"
 
+msgid "per 24 minutes"
+msgstr "24분마다"
+
 msgid "pick it from the orchard"
 msgstr "과수원에서 따세요"
 
@@ -9849,9 +9852,6 @@ msgstr "차"
 msgid "the end of the branch"
 msgstr "계열의 끝"
 
-msgid "today %d"
-msgstr "오늘 %d"
-
 msgid "tofu"
 msgstr "두부"
 
@@ -9869,6 +9869,9 @@ msgstr "우산"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
+
+msgid "used %d in the last 24 min"
+msgstr "최근 24분 동안 %d 사용"
 
 msgid "vegetable"
 msgstr "채소"

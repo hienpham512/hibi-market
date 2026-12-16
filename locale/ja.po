@@ -105,6 +105,9 @@ msgstr "%d/%d か所使用中・空き%d"
 msgid "%d of %d plots yours"
 msgstr "%d / %d区画が自分の土地"
 
+msgid "%d orders delivered"
+msgstr "注文%d件を届けた"
+
 msgid "%d packets"
 msgstr "%d袋"
 
@@ -9090,8 +9093,8 @@ msgstr "小麦"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "ホイールで拡大・ドラッグで移動・クリックで区画を選ぶ"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
-msgstr "許可すると、注文番は注文が待っているもの（作物、加工品、動物、木）を急がせます。1日にこれ以上は使いません。"
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
+msgstr "許可すると、注文係は注文が待っているもの（作物、製造、動物、木）を急がせます。24分間でこの額を超えることはありません。"
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "できあがったら、もう一度作業台をクリックして受け取ります。"
@@ -9477,9 +9480,6 @@ msgstr "ズームイン"
 msgid "Zoom out"
 msgstr "ズームアウト"
 
-msgid "a day"
-msgstr "1日"
-
 msgid "a keeper"
 msgstr "係あり"
 
@@ -9756,6 +9756,9 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "持ち物 ×%d"
 
+msgid "per 24 minutes"
+msgstr "24分ごと"
+
 msgid "pick it from the orchard"
 msgstr "果樹園で摘む"
 
@@ -9849,9 +9852,6 @@ msgstr "お茶"
 msgid "the end of the branch"
 msgstr "系統の終わり"
 
-msgid "today %d"
-msgstr "今日 %d"
-
 msgid "tofu"
 msgstr "豆腐"
 
@@ -9869,6 +9869,9 @@ msgstr "傘"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
+
+msgid "used %d in the last 24 min"
+msgstr "直近24分で%d使用"
 
 msgid "vegetable"
 msgstr "野菜"

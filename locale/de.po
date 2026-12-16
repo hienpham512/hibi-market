@@ -105,6 +105,9 @@ msgstr "%d von %d Plätzen belegt · %d frei"
 msgid "%d of %d plots yours"
 msgstr "%d von %d Feldern gehören dir"
 
+msgid "%d orders delivered"
+msgstr "%d Aufträge geliefert"
+
 msgid "%d packets"
 msgstr "%d Päckchen"
 
@@ -9090,8 +9093,8 @@ msgstr "Weizen"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "Mausrad zum Zoomen · Ziehen zum Verschieben · Klicken wählt einen Teil"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
-msgstr "Wenn erlaubt, beschleunigt der Auftragshelfer, worauf ein Auftrag wartet (Feldfrucht, Charge, Tier, Baum), nie mehr als dies pro Tag."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
+msgstr "Wenn erlaubt, beschleunigt der Auftragshelfer, worauf ein Auftrag wartet (Feldfrucht, Charge, Tier, Baum), nie mehr als dies in 24 Minuten."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Wenn es fertig ist, klicke erneut auf die Werkbank, um es abzuholen."
@@ -9477,9 +9480,6 @@ msgstr "Vergrößern"
 msgid "Zoom out"
 msgstr "Verkleinern"
 
-msgid "a day"
-msgstr "pro Tag"
-
 msgid "a keeper"
 msgstr "ein Hüter"
 
@@ -9756,6 +9756,9 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "im Besitz ×%d"
 
+msgid "per 24 minutes"
+msgstr "pro 24 Minuten"
+
 msgid "pick it from the orchard"
 msgstr "pflücke es im Obstgarten"
 
@@ -9849,9 +9852,6 @@ msgstr "Tees"
 msgid "the end of the branch"
 msgstr "das Ende des Zweigs"
 
-msgid "today %d"
-msgstr "heute %d"
-
 msgid "tofu"
 msgstr "Tofu"
 
@@ -9869,6 +9869,9 @@ msgstr "Schirme"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
+
+msgid "used %d in the last 24 min"
+msgstr "%d in den letzten 24 Min. genutzt"
 
 msgid "vegetable"
 msgstr "Gemüse"
