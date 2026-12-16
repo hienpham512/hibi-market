@@ -9637,3 +9637,9 @@ ingredients'), stored or not. An order already standing for a good out of season
 D937, the list already made: daily_fix (run once more on every list: `fixed_day5`) swaps a Sell, Make or Grow
 challenge for a good out of season, not yet done, for another of that kind the player has sold, made or grown before,
 in season (none: dropped); Make challenges are now picked in season too (a dish of a crop out of season).
+
+## D938 — An item's details scroll inside the card (16 Dec 2026)
+The owner's screenshot (Chrysanthemums' details, taller than the screen, cut at the bottom): "over the screen again:
+put a scrollbar". The details card's lines sit in a scroll of their own, as tall as they are and at most what the
+screen leaves under the title (its ✕ always on screen); past that, a scrollbar. The card no longer needs shrinking to
+fit for its height.
