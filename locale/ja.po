@@ -3993,11 +3993,17 @@ msgstr "ヒント：次にすること"
 msgid "Hire 2 farm helpers for the day"
 msgstr "昼の手伝いを2人雇う"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "仲間で農園の手伝いを雇い、注文係の仕事を任せましょう：注文の品を作り、集め、届けてくれます。許可すれば急ぎも使います。"
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "漁師を雇う（「釣り」の手伝い）"
 
 msgid "Hire a seller for %s"
 msgstr "%sに売り子を雇う"
+
+msgid "Hire an order keeper"
+msgstr "注文係を雇う"
 
 msgid "Hire for"
 msgstr "雇う費用"
@@ -8636,6 +8642,9 @@ msgstr "ヒント：日が暮れると妖怪が買い物に来ます。払いが
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "ヒント：Tabキーで畑と市場を行き来できます。"
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "ヒント：注文が多すぎる？農園の手伝いを雇って注文係にしましょう。代わりに注文をこなしてくれます。"
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "ヒント：ペットの上でマウスをくるくる回すとなでられます。ごはんをもらったペットは、その日最初になでるとおみやげを持ってきます。"

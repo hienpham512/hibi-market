@@ -13091,6 +13091,10 @@ func _task_go_list(t: Dictionary) -> Array:
 			goes.append([tr("Orders"), "orders", func() -> void:
 				close_window()
 				open_orders(2 if String(t.kind) != "orders" else 0)])
+			if String(t.kind) == "orders":  # (D986: an order keeper fills them for you: Staff, Farm helpers)
+				goes.append([tr("Hire an order keeper"), "person", func() -> void:
+					close_window()
+					open_staff(2)])
 		"requests":
 			goes.append([tr("Neighbours' wishes"), "heart", func() -> void:
 				close_window()

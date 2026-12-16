@@ -196,7 +196,9 @@ static func steps(g: GoalData) -> Array:
 			return [["orders", GoalGuide._t("Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates.")],
 				["orders", GoalGuide._t("Tap Orders in the Toolkit and open the Order board: the merchant boat's orders.")],
 				["storehouse", GoalGuide._t("Have the goods it asks for in your storehouse.")],
-				["coin", GoalGuide._t("Tap Fill: you get coins and experience. Customers' orders you deliver count too.")]]
+				["coin", GoalGuide._t("Tap Fill: you get coins and experience. Customers' orders you deliver count too.")],
+				# (D986, the owner: "add a section: hiring an order keeper helps")
+				["person", GoalGuide._t("Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it.")]]
 		"meet":
 			return [["person", GoalGuide._t("Keep the market open and stocked.")],
 				["lantern", GoalGuide._t("Customers come more often for the decorations they like.")]]

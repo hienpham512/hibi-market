@@ -3993,11 +3993,17 @@ msgstr "Gợi ý: việc tiếp theo"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Thuê 2 người giúp ca ngày"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "Thuê một người giúp trang trại trong Nhân viên và giao việc Người lo đơn hàng: họ làm, thu gom và giao những gì đơn hàng cần, và có thể tăng tốc khi bạn cho phép."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Thuê một ngư dân (người giúp làm Câu cá)"
 
 msgid "Hire a seller for %s"
 msgstr "Thuê người bán cho %s"
+
+msgid "Hire an order keeper"
+msgstr "Thuê người lo đơn hàng"
 
 msgid "Hire for"
 msgstr "Thuê với giá"
@@ -8636,6 +8642,9 @@ msgstr "Mẹo: Yêu quái đi chợ sau hoàng hôn. Họ trả hậu hĩnh và 
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Mẹo: Phím Tab chuyển giữa nông trại và chợ."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "Mẹo: Quá nhiều đơn? Thuê một người giúp trang trại làm Người lo đơn hàng: họ hoàn thành đơn giúp bạn."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Mẹo: di chuột thành vòng tròn trên thú cưng để vuốt ve. Nếu vừa được cho ăn, lần vuốt ve đầu tiên trong ngày sẽ mang quà."

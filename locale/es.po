@@ -3993,11 +3993,17 @@ msgstr "Pista: qué hacer ahora"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Contratar 2 ayudantes de granja de día"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "Contrata un ayudante de la granja en Personal y dale el trabajo de Encargado de pedidos: hace, recoge y entrega lo que piden los pedidos, y puede acelerar si lo permites."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Contratar a un pescador (un ayudante en Pesca)"
 
 msgid "Hire a seller for %s"
 msgstr "Contrata un vendedor para %s"
+
+msgid "Hire an order keeper"
+msgstr "Contratar un encargado de pedidos"
 
 msgid "Hire for"
 msgstr "Contratar por"
@@ -8636,6 +8642,9 @@ msgstr "Consejo: los espíritus compran al anochecer. Pagan bien y dan propina m
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Consejo: Tab cambia entre la granja y el mercado."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "Consejo: ¿demasiados pedidos? Contrata un ayudante de la granja como Encargado de pedidos: los completa por ti."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Consejo: mueve el ratón en círculos sobre una mascota para acariciarla. Si comió hace poco, la primera caricia del día trae un regalo."

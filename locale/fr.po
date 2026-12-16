@@ -3993,11 +3993,17 @@ msgstr "Indice : que faire ensuite"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Engager 2 aides de ferme pour le jour"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "Engagez une aide de la ferme dans Personnel et confiez-lui le poste de Responsable des commandes : elle fabrique, récolte et livre ce que les commandes demandent, et peut accélérer si vous l'autorisez."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Engager un pêcheur (un aide sur Pêche)"
 
 msgid "Hire a seller for %s"
 msgstr "Engagez un vendeur pour %s"
+
+msgid "Hire an order keeper"
+msgstr "Engager un responsable des commandes"
 
 msgid "Hire for"
 msgstr "Embaucher pour"
@@ -8636,6 +8642,9 @@ msgstr "Astuce : les esprits font leurs achats après le crépuscule. Ils paient
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Astuce : Tab passe de la ferme au marché."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "Astuce : trop de commandes ? Engagez une aide de la ferme comme Responsable des commandes : elle les remplit pour vous."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Astuce : faites des cercles avec la souris sur un animal pour le caresser. Nourri récemment, sa première caresse du jour apporte un cadeau."

@@ -3993,11 +3993,17 @@ msgstr "힌트: 다음에 할 일"
 msgid "Hire 2 farm helpers for the day"
 msgstr "낮 농장 도우미 2명 고용하기"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "직원에서 농장 일꾼을 고용해 주문 담당 일을 맡기세요: 주문에 필요한 것을 만들고 모으고 배달해 줘요. 허락하면 급행도 써요."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "어부 고용하기(‘낚시’ 도우미)"
 
 msgid "Hire a seller for %s"
 msgstr "%s에 판매원 고용"
+
+msgid "Hire an order keeper"
+msgstr "주문 담당 고용"
 
 msgid "Hire for"
 msgstr "고용 비용"
@@ -8636,6 +8642,9 @@ msgstr "팁: 해가 지면 요괴들이 장을 보러 옵니다. 값을 후하�
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "팁: Tab 키로 농장과 시장을 오갈 수 있습니다."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "팁: 주문이 너무 많나요? 농장 일꾼을 고용해 주문 담당으로 두세요: 대신 주문을 채워 줘요."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "팁: 반려동물 위에서 마우스를 빙글빙글 돌리면 쓰다듬어요. 최근에 먹이를 줬다면 그날 첫 쓰다듬기에 선물을 가져와요."

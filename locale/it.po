@@ -3993,11 +3993,17 @@ msgstr "Suggerimento: cosa fare ora"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Assumere 2 aiutanti di giorno"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "Assumi un aiutante della fattoria in Personale e affidagli il lavoro di Addetto agli ordini: prepara, raccoglie e consegna ciò che chiedono gli ordini, e può accelerare se lo permetti."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Assumere un pescatore (un aiutante su Pesca)"
 
 msgid "Hire a seller for %s"
 msgstr "Assumi un venditore per %s"
+
+msgid "Hire an order keeper"
+msgstr "Assumi un addetto agli ordini"
 
 msgid "Hire for"
 msgstr "Assumi per"
@@ -8636,6 +8642,9 @@ msgstr "Suggerimento: gli spiriti fanno acquisti dopo il tramonto. Pagano bene e
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Suggerimento: Tab passa dalla fattoria al mercato."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "Suggerimento: troppi ordini? Assumi un aiutante della fattoria come Addetto agli ordini: li evade per te."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Consiglio: muovi il mouse in cerchio su un animale per accarezzarlo. Se ha mangiato da poco, la prima carezza del giorno porta un regalo."

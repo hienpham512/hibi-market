@@ -3993,11 +3993,17 @@ msgstr "Подсказка: что делать дальше"
 msgid "Hire 2 farm helpers for the day"
 msgstr "Нанять 2 дневных помощника"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "Наймите помощника фермы в разделе «Работники» и дайте ему работу «Заказчик-помощник»: он делает, собирает и доставляет то, что просят заказы, и может ускорять, если вы разрешите."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Нанять рыбака (помощник на «Рыбалке»)"
 
 msgid "Hire a seller for %s"
 msgstr "Наймите продавца в: %s"
+
+msgid "Hire an order keeper"
+msgstr "Нанять заказчика-помощника"
 
 msgid "Hire for"
 msgstr "Нанять за"
@@ -8636,6 +8642,9 @@ msgstr "Совет: после заката за покупками приход
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Совет: Tab переключает между фермой и рынком."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "Совет: слишком много заказов? Наймите помощника фермы и сделайте его заказчиком-помощником: он выполняет заказы за вас."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Совет: водите мышью по кругу над питомцем, чтобы погладить. Если его недавно кормили, первое поглаживание за день приносит подарок."

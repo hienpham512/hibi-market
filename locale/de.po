@@ -3993,11 +3993,17 @@ msgstr "Tipp: was als Nächstes zu tun ist"
 msgid "Hire 2 farm helpers for the day"
 msgstr "2 Hofhelfer für den Tag einstellen"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "Stelle im Personal einen Hofhelfer ein und gib ihm die Aufgabe Auftragshelfer: Er stellt her, sammelt und liefert, was Aufträge verlangen, und darf beschleunigen, wenn du es erlaubst."
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Einen Fischer einstellen (ein Helfer beim Angeln)"
 
 msgid "Hire a seller for %s"
 msgstr "Stelle einen Verkäufer für %s ein"
+
+msgid "Hire an order keeper"
+msgstr "Einen Auftragshelfer einstellen"
 
 msgid "Hire for"
 msgstr "Einstellen für"
@@ -8636,6 +8642,9 @@ msgstr "Tipp: Nach der Dämmerung kaufen Geister ein. Sie zahlen gut und geben �
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "Tipp: Mit Tab wechselst du zwischen Hof und Markt."
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "Tipp: Zu viele Aufträge? Stelle einen Hofhelfer als Auftragshelfer ein: Er erfüllt Aufträge für dich."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Tipp: Kreise mit der Maus über einem Haustier, um es zu streicheln. Kürzlich gefüttert, bringt das erste Streicheln des Tages ein Geschenk."

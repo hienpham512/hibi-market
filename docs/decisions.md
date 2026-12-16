@@ -10034,3 +10034,10 @@ under its corner (the grid lets a building stand over a floor tile), and its wal
 MarketWorld._town_hall_off_paths (town fix 9, every save once, new towns too): the hall (its uid kept) moves to the
 nearest place where no path tile is under it and the grid takes it (a path at its front); on the owner's save one cell
 back, to (17,22): the street now ends at its front corner. Seen: tools/smoke/d985_town_hall.gd.
+
+## D986 — Hiring an order keeper, in the orders goal's guide and the tips (16 Dec 2026)
+The owner's screenshot (Fill 6 orders: How to do it): "add a section: hiring an order helper helps; add it to the tips
+too". The orders goal's guide (GoalGuide "order") has a fifth step (hire a farm helper in Staff and give them the Order
+keeper job: they make, gather and deliver what orders ask for, rushing when allowed) and a "Hire an order keeper" button
+beside Orders (Staff, the Farm helpers tab); the loading screen has the tip "Too many orders? Hire a farm helper and
+make them your Order keeper". Seen: tools/smoke/d986_order_guide.gd.

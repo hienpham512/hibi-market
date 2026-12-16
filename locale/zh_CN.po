@@ -3993,11 +3993,17 @@ msgstr "提示：下一步做什么"
 msgid "Hire 2 farm helpers for the day"
 msgstr "雇2个白天的农场帮手"
 
+msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
+msgstr "在员工中雇一位农场帮手，交给其订单管理员的工作：会制作、收集并交付订单所需物品，你允许时还会加速。"
+
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "雇一个渔夫（做“钓鱼”的帮手）"
 
 msgid "Hire a seller for %s"
 msgstr "为%s雇一名店员"
+
+msgid "Hire an order keeper"
+msgstr "雇用订单管理员"
 
 msgid "Hire for"
 msgstr "雇用费用"
@@ -8636,6 +8642,9 @@ msgstr "提示：黄昏后妖怪会来购物。他们出手大方，也更常给
 
 msgid "Tip: Tab switches between the farm and the market."
 msgstr "提示：按 Tab 在农场和市场之间切换。"
+
+msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
+msgstr "提示：订单太多？雇一位农场帮手当订单管理员：替你完成订单。"
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "提示：在宠物上方用鼠标画圈即可抚摸。最近喂过的宠物，每天第一次抚摸会带来礼物。"
