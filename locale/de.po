@@ -678,9 +678,6 @@ msgstr "Ein Weg zur Straße wurde angelegt"
 msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
 msgstr "Eine Perle! Sieh nur, wie sie glänzt. Es gibt noch mehr, und ab und zu eine schwarze."
 
-msgid "A perfect strike gives better odds."
-msgstr "Ein perfekter Anhieb erhöht die Chancen."
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "Ein Haustier lebt auf dem Hof: füttere und streichle es, und ab und zu bringt es dir etwas."
 
@@ -1256,6 +1253,9 @@ msgstr "Größerer Stall"
 
 msgid "Bigger pond"
 msgstr "Größerer Teich"
+
+msgid "Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."
+msgstr "Größere Schatten sind öfter selten, und ein perfekter Anschlag erhöht die Chancen: Rechtsklick holt die Leine ein, dann wirf für einen größeren neu aus."
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Größere Stände fassen mehr und verkaufen schneller."
@@ -2043,6 +2043,9 @@ msgstr "Klicke auf den Schalter und charter das Inselschiff (ab Stufe 10)."
 msgid "Click the water (or Cast) to cast again."
 msgstr "Klicke aufs Wasser (oder Auswerfen), um erneut auszuwerfen."
 
+msgid "Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows."
+msgstr "Klick erneut aufs Wasser, um wieder auszuwerfen; Beenden, wenn du fertig bist. Nachts zeigt ein Licht um den Schwimmer die Schatten."
+
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Klicke die Werkstatt, wähle das Rezept, hol es ab, wenn es fertig ist."
 
@@ -2115,8 +2118,8 @@ msgstr "Klicken zum Tauschen"
 msgid "Click to wish for it"
 msgstr "Klicken, um es dir zu wünschen"
 
-msgid "Click water you own with a rod, wait for the bite, click."
-msgstr "Klicke mit einer Rute auf dein Wasser, warte auf den Biss, klicke."
+msgid "Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store)."
+msgstr "Klick auf ein Gewässer, das dir gehört, um auszuwerfen (die Fluss-, See- und Meeresteile des Markts beim Grundbuchamt; die des Hofs in Tamas Hofladen)."
 
 msgid "Click when the float is in the light!"
 msgstr "Klicke, wenn der Schwimmer im Licht ist!"
@@ -3180,9 +3183,6 @@ msgstr "Angle in anderen Gewässern und Teilen: jedes hat seinen eigenen Fang."
 msgid "Fish pond"
 msgstr "Fischteich"
 
-msgid "Fish the waters: bigger shadows are more often rare."
-msgstr "Angle: größere Schatten sind öfter selten."
-
 msgid "Fish trap"
 msgstr "Reuse"
 
@@ -3473,6 +3473,9 @@ msgstr "Sanfter Riese"
 
 msgid "Gentle hands"
 msgstr "Sanfte Hände"
+
+msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
+msgstr "Besorge dir eine Angelrute: Iwaos Werkzeugladen oder Tamas Hofladen verkaufen sie (jeder Wurf nutzt sie ein wenig ab)."
 
 msgid "Get it"
 msgstr "Besorgen"
@@ -6933,9 +6936,6 @@ msgstr "Felsen, Erz, Bergkräuter, Kastanien und scheue Seraue: die Ausläufer, 
 msgid "Rod: %d uses left"
 msgstr "Rute: noch %d Einsätze"
 
-msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
-msgstr "Ruten bei Iwao und Tama; Wasserteile beim Grundbuchamt oder bei Tama."
-
 msgid "Rokuro"
 msgstr "Rokuro"
 
@@ -9075,6 +9075,9 @@ msgstr "Warte, bis das Bild der Pflanze über dem Feld hüpft."
 msgid "Wait until the first customer reaches the counter."
 msgstr "Warte, bis der erste Kunde an der Theke ist."
 
+msgid "Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early."
+msgstr "Warte: Ein Fischschatten gleitet zum Schwimmer und knabbert. Klick nicht bei diesen kleinen Zuckern: Das ist zu früh."
+
 msgid "Waking the farm…"
 msgstr "Der Hof erwacht…"
 
@@ -9233,6 +9236,9 @@ msgstr "Wenn es fertig ist, klicke die Werkstatt an, um es abzuholen."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Wenn die Brücke offen ist (Reisende)"
+
+msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
+msgstr "Wenn der Schwimmer untergeht und \"!\" erscheint, klick sofort (oder drück die Leertaste), um anzuschlagen."
 
 msgid "When the island's drying racks are restored (comes over on the ship)"
 msgstr "Wenn die Trockengestelle der Insel wiederhergestellt ist (kommt mit dem Schiff)"
@@ -9659,9 +9665,6 @@ msgstr "buy_animals"
 
 msgid "care"
 msgstr "care"
-
-msgid "catch"
-msgstr "catch"
 
 msgid "catch_rare"
 msgstr "catch_rare"

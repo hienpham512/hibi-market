@@ -678,9 +678,6 @@ msgstr "К нему проложена тропинка до дороги"
 msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
 msgstr "Жемчужина! Смотри, как сияет. Будут ещё, а иногда и чёрные."
 
-msgid "A perfect strike gives better odds."
-msgstr "Идеальная подсечка повышает шансы."
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "Питомец живёт на ферме: кормите и гладьте его, и иногда он что-нибудь приносит."
 
@@ -1256,6 +1253,9 @@ msgstr "Клетка побольше"
 
 msgid "Bigger pond"
 msgstr "Пруд побольше"
+
+msgid "Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."
+msgstr "Большие тени чаще бывают редкими, а точная подсечка повышает шансы: правый клик сматывает леску — забросьте снова ради рыбы покрупнее."
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Большие лавки вмещают больше и продают быстрее."
@@ -2043,6 +2043,9 @@ msgstr "Нажмите на кассу и зафрахтуйте корабль 
 msgid "Click the water (or Cast) to cast again."
 msgstr "Нажмите на воду (или «Забросить»), чтобы забросить снова."
 
+msgid "Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows."
+msgstr "Нажмите на воду ещё раз, чтобы снова забросить; «Выйти», когда закончите. Ночью свет вокруг поплавка показывает тени."
+
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Нажмите на мастерскую, выберите рецепт, заберите, когда готово."
 
@@ -2115,8 +2118,8 @@ msgstr "Нажмите, чтобы обменять"
 msgid "Click to wish for it"
 msgstr "Нажмите, чтобы загадать"
 
-msgid "Click water you own with a rod, wait for the bite, click."
-msgstr "Нажмите на свою воду с удочкой, дождитесь поклёвки, нажмите."
+msgid "Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store)."
+msgstr "Нажмите на свою воду, чтобы забросить (участки реки, озера и моря на рынке — в Земельной конторе, на ферме — в лавке Тамы)."
 
 msgid "Click when the float is in the light!"
 msgstr "Нажмите, когда поплавок в свете!"
@@ -3180,9 +3183,6 @@ msgstr "Ловите в других водах и участках: у кажд
 msgid "Fish pond"
 msgstr "Пруд с рыбой"
 
-msgid "Fish the waters: bigger shadows are more often rare."
-msgstr "Рыбачьте: большие тени чаще редкие."
-
 msgid "Fish trap"
 msgstr "Рыбная ловушка"
 
@@ -3473,6 +3473,9 @@ msgstr "Добрый великан"
 
 msgid "Gentle hands"
 msgstr "Нежные руки"
+
+msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
+msgstr "Возьмите удочку: её продают в лавке инструментов Ивао или в лавке Тамы (каждый заброс немного её изнашивает)."
 
 msgid "Get it"
 msgstr "Достать"
@@ -6933,9 +6936,6 @@ msgstr "Камни, руда, горные травы, каштаны и пуг�
 msgid "Rod: %d uses left"
 msgstr "Удочка: осталось %d раз"
 
-msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
-msgstr "Удочки у Ивао и Тамы; участки воды — в земельной конторе или у Тамы."
-
 msgid "Rokuro"
 msgstr "Рокуро"
 
@@ -9075,6 +9075,9 @@ msgstr "Ждите, пока над грядкой не запрыгает ка�
 msgid "Wait until the first customer reaches the counter."
 msgstr "Подождите, пока первый покупатель подойдёт к прилавку."
 
+msgid "Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early."
+msgstr "Ждите: тень рыбы подплывает к поплавку и пощипывает. Не нажимайте на эти маленькие нырки: это слишком рано."
+
 msgid "Waking the farm…"
 msgstr "Будим ферму…"
 
@@ -9233,6 +9236,9 @@ msgstr "Когда будет готово, щёлкните мастерску�
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
+
+msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
+msgstr "Когда поплавок уйдёт под воду и появится «!», сразу нажмите (или Пробел), чтобы подсечь."
 
 msgid "When the island's drying racks are restored (comes over on the ship)"
 msgstr "Когда на острове восстановлено: сушильные рамы (приплывает на корабле)"
@@ -9659,9 +9665,6 @@ msgstr "buy_animals"
 
 msgid "care"
 msgstr "care"
-
-msgid "catch"
-msgstr "catch"
 
 msgid "catch_rare"
 msgstr "catch_rare"

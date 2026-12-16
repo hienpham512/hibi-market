@@ -678,9 +678,6 @@ msgstr "Đã lát lối đi ra tới đường"
 msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
 msgstr "Một viên ngọc trai! Nhìn nó sáng chưa kìa. Sẽ còn nhiều nữa, thỉnh thoảng có cả ngọc đen."
 
-msgid "A perfect strike gives better odds."
-msgstr "Giật cần hoàn hảo tăng cơ hội."
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "Thú cưng sống ở nông trại: cho ăn, vuốt ve, thỉnh thoảng nó mang quà cho bạn."
 
@@ -1256,6 +1253,9 @@ msgstr "Chuồng thỏ rộng hơn"
 
 msgid "Bigger pond"
 msgstr "Ao rộng hơn"
+
+msgid "Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."
+msgstr "Bóng càng lớn càng hay là cá hiếm, giật cần hoàn hảo tăng cơ hội: nhấp chuột phải để thu dây rồi quăng lại để chờ con lớn hơn."
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Sạp lớn hơn chứa nhiều hơn và bán nhanh hơn."
@@ -2043,6 +2043,9 @@ msgstr "Nhấp quầy vé và thuê tàu ra đảo (từ cấp thị trấn 10).
 msgid "Click the water (or Cast) to cast again."
 msgstr "Nhấn vào mặt nước (hoặc Quăng cần) để quăng lại."
 
+msgid "Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows."
+msgstr "Nhấn vào mặt nước lần nữa để quăng lại; Thoát khi xong. Ban đêm, ánh sáng quanh phao làm hiện bóng cá."
+
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Nhấn xưởng làm ra nó, chọn công thức, thu khi xong."
 
@@ -2115,8 +2118,8 @@ msgstr "Nhấn để đổi"
 msgid "Click to wish for it"
 msgstr "Nhấn để ước"
 
-msgid "Click water you own with a rod, wait for the bite, click."
-msgstr "Cầm cần nhấn vào nước của bạn, chờ cá cắn, nhấn."
+msgid "Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store)."
+msgstr "Nhấn vào vùng nước của bạn để quăng cần (phần sông, hồ, biển ở chợ mua tại Văn phòng đất đai; ở trang trại tại Cửa hàng của Tama)."
 
 msgid "Click when the float is in the light!"
 msgstr "Bấm khi phao vào vùng sáng!"
@@ -3180,9 +3183,6 @@ msgstr "Câu ở vùng nước và phần khác: mỗi nơi có loài riêng."
 msgid "Fish pond"
 msgstr "Ao cá"
 
-msgid "Fish the waters: bigger shadows are more often rare."
-msgstr "Câu cá: bóng càng lớn càng hay hiếm."
-
 msgid "Fish trap"
 msgstr "Lờ cá"
 
@@ -3473,6 +3473,9 @@ msgstr "Người khổng lồ hiền"
 
 msgid "Gentle hands"
 msgstr "Bàn tay dịu dàng"
+
+msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
+msgstr "Có cần câu: Tiệm dụng cụ của Iwao hoặc Cửa hàng của Tama có bán (mỗi lần quăng sẽ mòn một chút)."
 
 msgid "Get it"
 msgstr "Lấy nó"
@@ -6933,9 +6936,6 @@ msgstr "Đá, quặng, thảo mộc núi, hạt dẻ và những chú sơn dươ
 msgid "Rod: %d uses left"
 msgstr "Cần câu: còn %d lần"
 
-msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
-msgstr "Cần câu ở Iwao và Tama; phần nước ở văn phòng đất hoặc cửa hàng Tama."
-
 msgid "Rokuro"
 msgstr "Rokuro"
 
@@ -9075,6 +9075,9 @@ msgstr "Đợi tới khi hình cây trồng nhảy trên ô ruộng."
 msgid "Wait until the first customer reaches the counter."
 msgstr "Chờ khách đầu tiên tới quầy."
 
+msgid "Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early."
+msgstr "Chờ: bóng cá lượn tới phao và rỉa mồi. Đừng nhấn khi phao chỉ nhúng nhẹ: như vậy là quá sớm."
+
 msgid "Waking the farm…"
 msgstr "Đang đánh thức nông trại…"
 
@@ -9233,6 +9236,9 @@ msgstr "Khi xong, nhấn vào xưởng để nhận."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
+
+msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
+msgstr "Khi phao chìm xuống và hiện \"!\", nhấn ngay (hoặc phím Space) để giật cần."
 
 msgid "When the island's drying racks are restored (comes over on the ship)"
 msgstr "Khi giàn phơi trên đảo được phục hồi (đi tàu sang)"
@@ -9659,9 +9665,6 @@ msgstr "buy_animals"
 
 msgid "care"
 msgstr "care"
-
-msgid "catch"
-msgstr "catch"
 
 msgid "catch_rare"
 msgstr "catch_rare"

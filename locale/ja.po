@@ -678,9 +678,6 @@ msgstr "道までの小道を敷きました"
 msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
 msgstr "真珠！見て、こんなに光ってる。もっと採れるし、ときどき黒いのもね。"
 
-msgid "A perfect strike gives better odds."
-msgstr "完璧に合わせると確率が上がります。"
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "ペットは農場で暮らします。ごはんをあげてなでると、ときどき何かを持ってきます。"
 
@@ -1256,6 +1253,9 @@ msgstr "ウサギ小屋を広げる"
 
 msgid "Bigger pond"
 msgstr "池を広げる"
+
+msgid "Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."
+msgstr "大きい影ほど珍しい魚のことが多く、ぴったりの合わせで確率が上がります。右クリックで糸を上げ、もっと大きい影を狙って投げ直せます。"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "大きい屋台はたくさん置けて、早く売れます。"
@@ -2043,6 +2043,9 @@ msgstr "切符売り場をクリックして島の船を借りましょう（町
 msgid "Click the water (or Cast) to cast again."
 msgstr "水面をクリック（または「投げる」）でもう一度投げます。"
 
+msgid "Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows."
+msgstr "もう一度投げるには水面をクリック。終わったら「おわる」。夜は浮きのまわりの灯りで影が見えます。"
+
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "作る工房をクリックし、作り方を選び、できたら受け取ります。"
 
@@ -2115,8 +2118,8 @@ msgstr "クリックで交換"
 msgid "Click to wish for it"
 msgstr "クリックで願う"
 
-msgid "Click water you own with a rod, wait for the bite, click."
-msgstr "釣り竿を持って自分の水辺をクリックし、食いついたらクリック。"
+msgid "Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store)."
+msgstr "自分の水辺をクリックして竿を投げる（市場の川・湖・海の区画は土地の高札場で、農園のものはたまの農園の店で買えます）。"
 
 msgid "Click when the float is in the light!"
 msgstr "浮きが光の中に入ったらクリック！"
@@ -3180,9 +3183,6 @@ msgstr "ほかの水辺や区画でも釣りましょう：それぞれ獲物が
 msgid "Fish pond"
 msgstr "釣り池"
 
-msgid "Fish the waters: bigger shadows are more often rare."
-msgstr "水辺で釣りを：大きな影ほど珍しいことが多い。"
-
 msgid "Fish trap"
 msgstr "魚わな"
 
@@ -3473,6 +3473,9 @@ msgstr "やさしい大男"
 
 msgid "Gentle hands"
 msgstr "やさしい手"
+
+msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
+msgstr "釣り竿を手に入れる：巌の道具屋か、たまの農園の店で売っています（一回投げるごとに少し傷みます）。"
 
 msgid "Get it"
 msgstr "手に入れる"
@@ -6933,9 +6936,6 @@ msgstr "岩、鉱石、山の草、栗、そして恥ずかしがりのカモシ
 msgid "Rod: %d uses left"
 msgstr "釣り竿：残り%d回"
 
-msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
-msgstr "釣り竿は岩男と珠の店で。水辺の区画は土地役所か珠の店で買えます。"
-
 msgid "Rokuro"
 msgstr "六郎"
 
@@ -9075,6 +9075,9 @@ msgstr "作物の絵が畑の上で跳ねるまで待ちます。"
 msgid "Wait until the first customer reaches the counter."
 msgstr "先頭のお客さんがカウンターに着くまで待ちましょう。"
 
+msgid "Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early."
+msgstr "待つ：魚の影が浮きに近づいてつつきます。小さく沈むときはクリックしないで：早すぎます。"
+
 msgid "Waking the farm…"
 msgstr "畑を起こしています…"
 
@@ -9233,6 +9236,9 @@ msgstr "できあがったら作業場をクリックして受け取ります。
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
+
+msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
+msgstr "浮きが沈んで「!」が出たら、すぐにクリック（またはスペース）して合わせる。"
 
 msgid "When the island's drying racks are restored (comes over on the ship)"
 msgstr "島の干し場が修復されたら（船で渡ってくる）"
@@ -9659,9 +9665,6 @@ msgstr "buy_animals"
 
 msgid "care"
 msgstr "care"
-
-msgid "catch"
-msgstr "catch"
 
 msgid "catch_rare"
 msgstr "catch_rare"

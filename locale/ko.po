@@ -678,9 +678,6 @@ msgstr "길까지 이어지는 길을 깔았어요"
 msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
 msgstr "진주! 봐, 이렇게 빛나. 더 나올 거고, 가끔은 흑진주도."
 
-msgid "A perfect strike gives better odds."
-msgstr "완벽한 챔질이면 확률이 올라가요."
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "반려동물은 농장에서 살아요. 먹이를 주고 쓰다듬으면 가끔 무언가를 가져와요."
 
@@ -1256,6 +1253,9 @@ msgstr "토끼장 넓히기"
 
 msgid "Bigger pond"
 msgstr "연못 넓히기"
+
+msgid "Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."
+msgstr "그림자가 클수록 희귀한 경우가 많고, 완벽하게 챔질하면 확률이 올라가요: 오른쪽 클릭으로 줄을 감고 더 큰 것을 노려 다시 던지세요."
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "큰 가게는 더 많이 진열하고 더 빨리 팔아요."
@@ -2043,6 +2043,9 @@ msgstr "매표소를 클릭해 섬으로 가는 배를 빌리세요 (마을 레�
 msgid "Click the water (or Cast) to cast again."
 msgstr "물을 클릭하거나(또는 던지기) 다시 던지세요."
 
+msgid "Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows."
+msgstr "다시 던지려면 물을 한 번 더 누르세요; 끝나면 종료. 밤에는 찌 주변의 불빛에 그림자가 보여요."
+
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "그것을 만드는 공방을 클릭해 레시피를 고르고, 다 되면 거두세요."
 
@@ -2115,8 +2118,8 @@ msgstr "클릭하여 교환"
 msgid "Click to wish for it"
 msgstr "클릭하여 소원 빌기"
 
-msgid "Click water you own with a rod, wait for the bite, click."
-msgstr "낚싯대로 내 물가를 클릭하고, 입질이 오면 클릭."
+msgid "Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store)."
+msgstr "내 물가를 눌러 낚싯대를 던지세요 (시장의 강·호수·바다 구역은 토지 게시판에서, 농장의 것은 타마의 농장 가게에서)."
 
 msgid "Click when the float is in the light!"
 msgstr "찌가 빛 안에 들어오면 클릭!"
@@ -3180,9 +3183,6 @@ msgstr "다른 물가와 구역에서도 낚시해요: 곳마다 잡히는 게 �
 msgid "Fish pond"
 msgstr "연못"
 
-msgid "Fish the waters: bigger shadows are more often rare."
-msgstr "물가에서 낚시: 그림자가 클수록 희귀한 경우가 많아요."
-
 msgid "Fish trap"
 msgstr "통발"
 
@@ -3473,6 +3473,9 @@ msgstr "온화한 거인"
 
 msgid "Gentle hands"
 msgstr "다정한 손"
+
+msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
+msgstr "낚싯대를 구하세요: 이와오의 도구점이나 타마의 농장 가게에서 팔아요 (던질 때마다 조금씩 닳아요)."
 
 msgid "Get it"
 msgstr "구하러 가기"
@@ -6933,9 +6936,6 @@ msgstr "바위, 광석, 산나물, 밤 그리고 수줍은 산양: 산기슭, �
 msgid "Rod: %d uses left"
 msgstr "낚싯대: %d회 남음"
 
-msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
-msgstr "낚싯대는 이와오와 타마에게; 물가 구역은 토지 사무소나 타마 상점에서."
-
 msgid "Rokuro"
 msgstr "로쿠로"
 
@@ -9075,6 +9075,9 @@ msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
 msgid "Wait until the first customer reaches the counter."
 msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 
+msgid "Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early."
+msgstr "기다리세요: 물고기 그림자가 찌로 다가와 톡톡 건드려요. 살짝 잠길 때는 누르지 마세요: 너무 일러요."
+
 msgid "Waking the farm…"
 msgstr "농장을 깨우는 중…"
 
@@ -9233,6 +9236,9 @@ msgstr "다 되면 작업장을 클릭해서 받으세요."
 
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"
+
+msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
+msgstr "찌가 물속으로 잠기고 \"!\"가 보이면 바로 누르세요 (또는 스페이스)."
 
 msgid "When the island's drying racks are restored (comes over on the ship)"
 msgstr "섬의 건조대이(가) 복원되면 (배를 타고 와요)"
@@ -9659,9 +9665,6 @@ msgstr "buy_animals"
 
 msgid "care"
 msgstr "care"
-
-msgid "catch"
-msgstr "catch"
 
 msgid "catch_rare"
 msgstr "catch_rare"

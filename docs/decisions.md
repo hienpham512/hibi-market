@@ -10052,3 +10052,11 @@ tools/smoke/d987_sale_tip.gd.
 The owner: "on the catch card, one never caught before: a Japanese-style 'new' mark in green next to the catch". The
 catch card's first-time "New!" (red, under the price) is now a green hanko (tokiwa green) with 新 beside the catch's
 name; a long name wraps beside it. Seen: tools/smoke/d988_new_catch.gd (Ayu; Sunken treasure chest).
+
+## D989 — The fishing challenges say how to fish (17 Dec 2026)
+The owner's screenshot (Land a rare catch or better: two short lines): "this should tell how to fish". The fishing
+challenges' steps (FISH_STEPS) now walk it through: a rod (Iwao's or Tama's, worn a little each cast); click water you
+own (the market's parts at the land office, the farm's at Tama's); wait while the shadow nibbles (clicking then is too
+early); when the float goes under and "!" shows, click or Space; click the water to cast again, Quit when done, the
+night light shows the shadows. The rare one adds: bigger shadows, a perfect strike; right-click reels in to try again.
+Seen: tools/smoke/d989_fish_steps.gd.

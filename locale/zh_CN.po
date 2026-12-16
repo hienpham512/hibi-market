@@ -678,9 +678,6 @@ msgstr "已为它铺好通往道路的小路"
 msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
 msgstr "珍珠！看它多亮。还会有更多，偶尔还有黑珍珠。"
 
-msgid "A perfect strike gives better odds."
-msgstr "完美提竿机会更高。"
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "宠物住在农场：喂它、摸摸它，它偶尔会给你带东西。"
 
@@ -1256,6 +1253,9 @@ msgstr "扩大兔笼"
 
 msgid "Bigger pond"
 msgstr "扩大池塘"
+
+msgid "Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."
+msgstr "越大的鱼影越常是稀有鱼，完美提竿机会更高：右键收线，再抛一次等更大的。"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "更大的摊位能放更多货，卖得更快。"
@@ -2043,6 +2043,9 @@ msgstr "点击售票处，租下去岛上的船（城镇等级10起）。"
 msgid "Click the water (or Cast) to cast again."
 msgstr "点击水面（或“抛竿”）再抛一次。"
 
+msgid "Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows."
+msgstr "再次点击水面可以再抛一次；结束时点“退出”。夜晚浮漂周围的光会照出鱼影。"
+
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "点击制作它的工坊，选择配方，完成后收取。"
 
@@ -2115,8 +2118,8 @@ msgstr "点击交换"
 msgid "Click to wish for it"
 msgstr "点击许愿"
 
-msgid "Click water you own with a rod, wait for the bite, click."
-msgstr "拿着钓竿点击你的水域，等咬钩后点击。"
+msgid "Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store)."
+msgstr "点击你拥有的水域抛竿（市集的河、湖、海区块在土地告示处购买；农场的在阿珠的农场商店）。"
 
 msgid "Click when the float is in the light!"
 msgstr "浮标进入光圈时点击！"
@@ -3180,9 +3183,6 @@ msgstr "去别的水域和区块钓鱼：每处渔获不同。"
 msgid "Fish pond"
 msgstr "鱼塘"
 
-msgid "Fish the waters: bigger shadows are more often rare."
-msgstr "在水域钓鱼：影子越大越常是稀有的。"
-
 msgid "Fish trap"
 msgstr "鱼笼"
 
@@ -3473,6 +3473,9 @@ msgstr "温柔巨人"
 
 msgid "Gentle hands"
 msgstr "温柔的手"
+
+msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
+msgstr "准备钓竿：岩男的工具店或阿珠的农场商店有卖（每抛一次会稍微磨损）。"
 
 msgid "Get it"
 msgstr "去获取"
@@ -6933,9 +6936,6 @@ msgstr "岩石、矿石、山草、栗子和害羞的羚羊：山脚，山的第
 msgid "Rod: %d uses left"
 msgstr "钓竿：剩余 %d 次"
 
-msgid "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."
-msgstr "钓竿在岩男和珠的店；水域区块在土地所或珠的商店购买。"
-
 msgid "Rokuro"
 msgstr "六郎"
 
@@ -9075,6 +9075,9 @@ msgstr "等作物图标在田地上方跳动。"
 msgid "Wait until the first customer reaches the counter."
 msgstr "等第一位顾客走到柜台。"
 
+msgid "Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early."
+msgstr "等待：鱼影会游到浮漂旁轻啄。浮漂轻轻下沉时不要点击：那太早了。"
+
 msgid "Waking the farm…"
 msgstr "正在唤醒农场…"
 
@@ -9233,6 +9236,9 @@ msgstr "做好后点作坊领取。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
+
+msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
+msgstr "当浮漂沉下并出现“!”时，立刻点击（或按空格）提竿。"
 
 msgid "When the island's drying racks are restored (comes over on the ship)"
 msgstr "岛上的晾晒架修复后（坐船过来）"
@@ -9659,9 +9665,6 @@ msgstr "buy_animals"
 
 msgid "care"
 msgstr "care"
-
-msgid "catch"
-msgstr "catch"
 
 msgid "catch_rare"
 msgstr "catch_rare"

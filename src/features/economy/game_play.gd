@@ -12634,6 +12634,16 @@ func _claim_day_task(i: int) -> void:
 	_show_goals()
 
 
+## D989: how to fish, as the fishing challenges' steps.
+const FISH_STEPS: Array = [
+	"Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little).",  # i18n
+	"Click water you own to cast (the market's river, lake and sea parts at the land office; the farm's at Tama's store).",  # i18n
+	"Wait: a fish's shadow glides to the float and nibbles. Don't click on those small dips: that is too early.",  # i18n
+	"When the float goes under and \"!\" shows, click (or press Space) at once to strike.",  # i18n
+	"Click the water again to cast once more; Quit when you are done. At night a light round the float shows the shadows.",  # i18n
+]
+
+
 ## D688 (the owner: "clicking a challenge opens its guide, like a chapter's"): the day's challenges in one window, a
 ## tab each: what it asks, how far it is, what it gives, how to do it, and where.
 const DAY_STEPS: Dictionary = {
@@ -12643,8 +12653,9 @@ const DAY_STEPS: Dictionary = {
 	"earn": ["Sell your dearer goods and dishes: what customers pay counts.", "Tips and today's special prices help."],  # i18n
 	"make_item": ["Click the workshop that makes it, choose its recipe, collect it when done.", "No workshop yet? Tama's store, Factories."],  # i18n
 	"grow_item": ["Plant its seeds on your plots (seeds at Tama's store).", "Harvest when ripe: each one counts."],  # i18n
-	"catch": ["Click water you own with a rod, wait for the bite, click.", "Rods at Iwao's and Tama's; buy water parts at the land office or Tama's store."],  # i18n
-	"catch_rare": ["Fish the waters: bigger shadows are more often rare.", "A perfect strike gives better odds."],  # i18n
+	# D989 (the owner, on "Land a rare catch": "this should tell how to fish"): the whole of it, step by step
+	"catch": FISH_STEPS,
+	"catch_rare": FISH_STEPS + ["Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."],  # i18n
 	"gather": ["Travel to the forest or the mountain (Map) and gather with the right tool.", "Tools at Iwao's shop."],  # i18n
 	"export": ["When the trade ship is in port, load its crates (Orders, Ships).", "Each crate counts."],  # i18n
 	"import": ["When the trade ship is in port, buy its goods.", "Each good bought counts."],  # i18n
