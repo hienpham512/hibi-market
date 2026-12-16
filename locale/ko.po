@@ -876,6 +876,9 @@ msgstr "아마비에"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "아마비에는 바닷가에서 와 마을의 건강을 빌어 줘요. 아이들은 문에 그녀를 그려요."
 
+msgid "Amami rabbit"
+msgstr "아마미검은멧토끼"
+
 msgid "Ami"
 msgstr "아미"
 
@@ -1199,6 +1202,9 @@ msgstr "비와송어"
 
 msgid "Black soybeans"
 msgstr "검은콩"
+
+msgid "Black-tailed gull"
+msgstr "괭이갈매기"
 
 msgid "Blessed"
 msgstr "축복"

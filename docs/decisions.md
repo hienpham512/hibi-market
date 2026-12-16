@@ -8929,3 +8929,10 @@ Once the islet shrine is restored, a night prayer at any temple leaves a piece o
 quarter of the time (the sea's spirits; collected with the rest). The ticket office gets a second tab, the Sea glass
 exchange (once chartered): sea glass for the island's rare things: a pearl (8), a kue (20), two akamutsu (12), three
 abalone (6), five sea salt (3), four loquats or camellias (4). Request island_trade; tested in test_island_rules.
+
+## D840 — The island's wild animals: the Amami rabbit and the black-tailed gull (16 Dec 2026, overnight)
+Four animal spots inland on the island, chased with the trap like the woods' animals (CatchRules): the black-tailed
+gull (umineko, common: it leaves a piece of sea glass, gulls pick up shiny things) and the Amami rabbit (rare, dark
+chocolate fur: angora). Built by animals_real.py in the same style as the other animals, with their pictures; in the
+Animal book with the rest. Getting away on the island leaves driftwood or sea glass. Fix: D837's two trees had their
+textures extracted only in the test copy (the island failed to load); the six texture files are now in the project.

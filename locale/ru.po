@@ -876,6 +876,9 @@ msgstr "Амабиэ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Амабиэ приходит с пляжа пожелать городу здоровья. Дети рисуют её на дверях."
 
+msgid "Amami rabbit"
+msgstr "Амамийский заяц"
+
 msgid "Ami"
 msgstr "Ами"
 
@@ -1199,6 +1202,9 @@ msgstr "Форель Бива"
 
 msgid "Black soybeans"
 msgstr "Чёрная соя"
+
+msgid "Black-tailed gull"
+msgstr "Чернохвостая чайка"
 
 msgid "Blessed"
 msgstr "Благословение"

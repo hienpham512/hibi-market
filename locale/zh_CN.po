@@ -876,6 +876,9 @@ msgstr "阿玛比埃"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "阿玛比埃从海边来，祝福小镇健康平安。孩子们会把她画在门上。"
 
+msgid "Amami rabbit"
+msgstr "奄美黑兔"
+
 msgid "Ami"
 msgstr "阿网"
 
@@ -1199,6 +1202,9 @@ msgstr "琵琶鳟"
 
 msgid "Black soybeans"
 msgstr "黑豆"
+
+msgid "Black-tailed gull"
+msgstr "黑尾鸥"
 
 msgid "Blessed"
 msgstr "受到祝福"

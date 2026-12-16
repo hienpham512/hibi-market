@@ -16,7 +16,7 @@ const ESCAPE: float = 0.12
 ## What a caught animal sells for, by its tier (common … mythic).
 const SELL: Array[int] = [40, 80, 150, 300, 600, 1000]
 ## What it may leave behind when it gets away, by place.
-const LEFT_BEHIND: Dictionary = {"forest": ["wood", "bamboo"], "mountain": ["stone", "wood"]}
+const LEFT_BEHIND: Dictionary = {"forest": ["wood", "bamboo"], "mountain": ["stone", "wood"], "island": ["driftwood", "sea_glass"]}
 const MAX_PETS: int = 12
 
 var game: GameState

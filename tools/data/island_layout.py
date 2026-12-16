@@ -34,7 +34,7 @@ def ring(n, inner, outer, model, kind=10):
         d = rnd.uniform(inner, outer)
         x, z = math.cos(a) * 78 * d, math.sin(a) * 64 * d
         if on_island(x, z, 0.02) and clear(x, z):
-            add(W + model, kind, round(x, 2), round(z, 2))
+            add(model if model.startswith('res://') else W + model, kind, round(x, 2), round(z, 2))
             k += 1
 
 
@@ -43,7 +43,8 @@ ring(6, 0.9, 0.97, 'tide_pool_a.glb')
 ring(6, 0.92, 0.98, 'seaweed_rocks_a.glb')
 ring(5, 0.4, 0.8, 'nature_rocks_a.glb')
 ring(5, 0.3, 0.75, 'fern_clump_a.glb')
-ring(6, 0.93, 0.98, 'fishing_rock_a.glb')  # (D833: the island's fish, with the rod)
+ring(6, 0.93, 0.98, 'fishing_rock_a.glb')
+ring(4, 0.35, 0.8, 'res://assets/models/animals/amami_hare_a.glb')  # (D840: the island's wild animals, caught with the trap)  # (D833: the island's fish, with the rod)
 ring(46, 0.45, 0.85, 'tree_pine_a.glb', 5)
 ring(14, 0.2, 0.7, 'tree_small_round_a.glb', 5)
 ring(6, 0.25, 0.7, 'tree_biwa_a.glb', 5)  # (D837: the island's own trees)

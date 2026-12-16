@@ -876,6 +876,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie từ bãi biển đến chúc thị trấn mạnh khỏe. Lũ trẻ vẽ cô lên cửa nhà."
 
+msgid "Amami rabbit"
+msgstr "Thỏ Amami"
+
 msgid "Ami"
 msgstr "Ami"
 
@@ -1199,6 +1202,9 @@ msgstr "Cá hồi Biwa"
 
 msgid "Black soybeans"
 msgstr "Đậu nành đen"
+
+msgid "Black-tailed gull"
+msgstr "Mòng biển đuôi đen"
 
 msgid "Blessed"
 msgstr "Được ban phước"

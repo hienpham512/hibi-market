@@ -876,6 +876,9 @@ msgstr "Amabie"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "Amabie viene de la playa a desear salud al pueblo. Los niños la dibujan en sus puertas."
 
+msgid "Amami rabbit"
+msgstr "Conejo de Amami"
+
 msgid "Ami"
 msgstr "Ami"
 
@@ -1199,6 +1202,9 @@ msgstr "Trucha de Biwa"
 
 msgid "Black soybeans"
 msgstr "Soja negra"
+
+msgid "Black-tailed gull"
+msgstr "Gaviota japonesa"
 
 msgid "Blessed"
 msgstr "Bendecido"

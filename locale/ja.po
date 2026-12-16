@@ -876,6 +876,9 @@ msgstr "アマビエ"
 msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
 msgstr "アマビエは浜辺からやってきて、町の健康を願います。子どもたちは戸口に彼女の絵を描きます。"
 
+msgid "Amami rabbit"
+msgstr "アマミノクロウサギ"
+
 msgid "Ami"
 msgstr "網"
 
@@ -1199,6 +1202,9 @@ msgstr "ビワマス"
 
 msgid "Black soybeans"
 msgstr "黒豆"
+
+msgid "Black-tailed gull"
+msgstr "ウミネコ"
 
 msgid "Blessed"
 msgstr "祝福中"
