@@ -171,6 +171,9 @@ msgstr "1つ%d銭 · %d回使える"
 msgid "%d銭 · %d a day"
 msgstr "%d銭・1日%d"
 
+msgid "%s / %s"
+msgstr "%s / %s"
+
 msgid "%s Farm"
 msgstr "%sの畑"
 
@@ -984,8 +987,8 @@ msgstr "動物は毎日恵みをくれるし、畑が増えれば作物も増え
 msgid "Animals ready sooner"
 msgstr "動物の準備が早くなる"
 
-msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
-msgstr "今日のお題をもう一つ。全部終えるとその分のパックがもらえます。費用：%s。"
+msgid "Another list of challenges for today, its own pack when all are done."
+msgstr "今日のお題をもう一つ。全部終えるとその分のパックがもらえます。"
 
 msgid "Any"
 msgstr "どれでも"

@@ -171,6 +171,9 @@ msgstr "%d銭 mỗi cái · %d lần dùng"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d mỗi ngày"
 
+msgid "%s / %s"
+msgstr "%s / %s"
+
 msgid "%s Farm"
 msgstr "Trang trại %s"
 
@@ -984,8 +987,8 @@ msgstr "Động vật cho mỗi ngày, thêm ô đất là thêm mùa màng. Có
 msgid "Animals ready sooner"
 msgstr "Vật nuôi sẵn sàng sớm hơn"
 
-msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
-msgstr "Thêm một danh sách thử thách hôm nay, xong hết có gói quà riêng. Giá: %s."
+msgid "Another list of challenges for today, its own pack when all are done."
+msgstr "Thêm một danh sách thử thách hôm nay, xong hết có gói quà riêng."
 
 msgid "Any"
 msgstr "Bất kỳ"

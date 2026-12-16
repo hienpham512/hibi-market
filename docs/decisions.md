@@ -9313,3 +9313,11 @@ reaches its fence (FarmLandRules.on_farm_land: each owned rect grown 1.5 m, FENC
 (farm_water_plots: the stream's and the lake's; D812 had dropped them), and `farm_water_at` names the lake by its shape
 (data/terrain/farm_world: (0, 64), 44 × 16 m; it named every water east of x 0 below the stream "sea"); the boundary
 fence leaves out every piece within 5 m of water, so a shore has none. Not seen in the game yet (the owner was playing).
+
+## D893 — Costs as big pictures, have / need; the land's edge goes with any owned plot near it (16 Dec 2026)
+The owner's screenshot (Start a new list now: its price as words): "show an icon, how many the player has and how many
+are needed; make sure the icons are not too small". BuildConfirm takes `need_list` [[icon, have, need]]: each a 56 px
+picture with "have / need" under it (green, red when short; 10.0k past ten thousand), the main choice off while one is
+short; the new list's card uses it (coins, kokorozuke, planks, nails, rope). And the owner's next screenshot (the shore
+by the owned town still "Not your land yet": "still bug"): D891 gave a cell in no plot to the nearest plot, here the far
+bank (not bought), nearer than the town; now a cell in no plot is the player's when any plot they own is within 8 m.

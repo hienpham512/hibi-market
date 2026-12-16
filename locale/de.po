@@ -171,6 +171,9 @@ msgstr "%d銭 pro Stück · %d Einsätze"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d pro Tag"
 
+msgid "%s / %s"
+msgstr "%s / %s"
+
 msgid "%s Farm"
 msgstr "%s-Hof"
 
@@ -984,8 +987,8 @@ msgstr "Tiere geben jeden Tag, und mehr Beete heißen mehr Ernte. Helfende Händ
 msgid "Animals ready sooner"
 msgstr "Tiere früher bereit"
 
-msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
-msgstr "Noch eine Liste für heute, mit eigenem Paket, wenn alles erledigt ist. Kosten: %s."
+msgid "Another list of challenges for today, its own pack when all are done."
+msgstr "Noch eine Liste für heute, mit eigenem Paket, wenn alles erledigt ist."
 
 msgid "Any"
 msgstr "Alle"

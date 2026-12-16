@@ -12137,10 +12137,10 @@ func _show_day_orders() -> void:
 ## D890: a new list of challenges today, after a card with its price (coins, materials, a few kokorozuke).
 func _ask_day_again() -> void:
 	var price: Dictionary = DailyOrders.again_price(game)
-	var parts: Array[String] = [Money.t("%d銭") % int(price.coins), Money.t("%d心付") % int(price.kokoro)]
+	var need_list: Array = [["coin", game.coins, int(price.coins)], ["kokorozuke", game.kokorozuke, int(price.kokoro)]]  # (D893: pictures, have / need)
 	for k: Variant in price.items:
-		parts.append("%s ×%d (%d)" % [_name_of(String(k)), int(price.items[k]), game.count(StringName(String(k)))])
-	var text: String = tr("Another list of challenges for today, its own pack when all are done. It costs: %s.") % ", ".join(parts)
+		need_list.append([String(k), game.count(StringName(String(k))), int(price.items[k])])
+	var text: String = tr("Another list of challenges for today, its own pack when all are done.")
 	BuildConfirm.open(hud, tr("Start a new list now"), text, [], 0, 0, [["back", tr("Back")], ["go", tr("Start")]], func(choice: String) -> void:
 		if choice != "go":
 			return
@@ -12149,7 +12149,7 @@ func _ask_day_again() -> void:
 			_sound(&"fanfare")
 			hud.toast(tr("A new list of challenges!"))
 			_day_sig = ""
-			_show_goals())
+			_show_goals(), need_list)
 
 
 ## D683: what a challenge gives, after its words ("  ·  +6 Wood"); claimed: a tick.

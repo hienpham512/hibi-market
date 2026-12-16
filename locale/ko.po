@@ -171,6 +171,9 @@ msgstr "개당 %d銭 · %d회 사용"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 하루 %d"
 
+msgid "%s / %s"
+msgstr "%s / %s"
+
 msgid "%s Farm"
 msgstr "%s 농장"
 
@@ -984,8 +987,8 @@ msgstr "동물은 매일 무언가를 주고, 밭이 늘면 작물도 늘어. �
 msgid "Animals ready sooner"
 msgstr "동물 준비 시간 단축"
 
-msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
-msgstr "오늘의 도전 목록 하나 더. 모두 끝내면 보상 꾸러미를 받아요. 비용: %s."
+msgid "Another list of challenges for today, its own pack when all are done."
+msgstr "오늘의 도전 목록 하나 더. 모두 끝내면 보상 꾸러미를 받아요."
 
 msgid "Any"
 msgstr "아무거나"

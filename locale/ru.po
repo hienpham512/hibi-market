@@ -171,6 +171,9 @@ msgstr "%d銭 за штуку · %d раз"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d в день"
 
+msgid "%s / %s"
+msgstr "%s / %s"
+
 msgid "%s Farm"
 msgstr "Ферма %s"
 
@@ -984,8 +987,8 @@ msgstr "Животные дают каждый день, а больше гря�
 msgid "Animals ready sooner"
 msgstr "Животные быстрее"
 
-msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
-msgstr "Ещё один список заданий на сегодня, со своим набором наград. Стоит: %s."
+msgid "Another list of challenges for today, its own pack when all are done."
+msgstr "Ещё один список заданий на сегодня, со своим набором наград."
 
 msgid "Any"
 msgstr "Любой"

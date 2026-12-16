@@ -171,6 +171,9 @@ msgstr "每个%d銭 · 可用%d次"
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 每天 %d"
 
+msgid "%s / %s"
+msgstr "%s / %s"
+
 msgid "%s Farm"
 msgstr "%s农场"
 
@@ -984,8 +987,8 @@ msgstr "动物每天都有产出，地多了收成也多。再来几双帮手也
 msgid "Animals ready sooner"
 msgstr "动物更快就绪"
 
-msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
-msgstr "今天再来一份挑战清单，全部完成可得一个奖励包。花费：%s。"
+msgid "Another list of challenges for today, its own pack when all are done."
+msgstr "今天再来一份挑战清单，全部完成可得一个奖励包。"
 
 msgid "Any"
 msgstr "任意"

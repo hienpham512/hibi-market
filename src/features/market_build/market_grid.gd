@@ -300,8 +300,20 @@ func owned_cell(cell: Vector2i) -> bool:
 	for id: String in owned:
 		if (PLOTS[id][0] as Rect2).has_point(c):
 			return true
-	var near: String = _nearest_plot(c)
-	return not near.is_empty() and owned.has(near)
+	# (D893b, the owner's screenshot "still bug": the shore between the owned town and the far bank (not bought) went
+	# with the far bank, the nearer: a cell in no plot is the player's when any plot they own is within EDGE_REACH)
+	for pid: String in PLOTS:
+		if (PLOTS[pid][0] as Rect2).has_point(c):
+			return false
+	for id2: String in owned:
+		if not PLOTS.has(id2):
+			continue
+		var r: Rect2 = PLOTS[id2][0]
+		var dx: float = maxf(maxf(r.position.x - c.x, 0.0), c.x - r.end.x)
+		var dz: float = maxf(maxf(r.position.y - c.y, 0.0), c.y - r.end.y)
+		if Vector2(dx, dz).length() <= EDGE_REACH:
+			return true
+	return false
 
 
 ## The plot a point outside every plot goes with (the nearest within EDGE_REACH), "" none (or the point is in a plot).
