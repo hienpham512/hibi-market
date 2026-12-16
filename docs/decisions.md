@@ -9065,3 +9065,17 @@ the river hiding the green footprint): "what is that? remove it from all the wat
 cells not owned (water parts not bought among them), drawn above the footprint: water is no longer shaded (land not
 owned still is), and the overlay draws first (render_priority -10), so the footprint and a piece in hand always show
 over it. Not seen in the game yet (the owner was playing).
+
+## D858 — Fishing: a free view, livelier fish, a leap on the pull, and the player casts again (16 Dec 2026)
+The owner: "in fishing mode the player can move the camera as they like, zoom in and out; improve the bait's animation
+when the fish bites: the shadow swims in and out, an animation when it really bites, and for the bait and the fish
+when the player pulls; it doesn't cast again by itself: the player clicks the water or the button to cast again".
+FishingCast: the first-person view turns round the eyes (drag with the mouse, or the arrow keys; up to 80° each way,
+35° up and down) and zooms (the wheel, + and −; field of view 28°–80°); a click (press and let go without moving)
+strikes, a bite is struck at the press so its timing is kept; a small line says how. The float flies out from the rod
+in an arc and lands with a splash; the shadow swims in on a curve round the bait, head first; each nibble darts in
+(the float dips) and backs off to one side; the real bite: it lunges, the float is yanked under and dragged about, the
+shadow thrashing, splashes and drops; the pull: a big splash, the fish bursts out, leaps high wriggling and swings in
+on the line. Between rounds (after a catch's card, a miss or reeling in) the line waits: Cast (bottom middle), a click
+on the water, Space or E casts again; Quit or Esc leave (`ask_cast`; game_play's loop waits on it). Not tried in the
+game yet (the owner was playing).

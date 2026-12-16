@@ -1584,6 +1584,9 @@ msgstr "잉어"
 msgid "Carp kabayaki"
 msgstr "잉어 가바야키"
 
+msgid "Cast"
+msgstr "던지기"
+
 msgid "Cast test"
 msgstr "캐스트 테스트"
 
@@ -1901,6 +1904,9 @@ msgstr "가판대를 클릭하고 업그레이드를 여세요."
 
 msgid "Click the ticket office and charter the island's ship (from Town level 10)."
 msgstr "매표소를 클릭해 섬으로 가는 배를 빌리세요 (마을 레벨 10부터)."
+
+msgid "Click the water (or Cast) to cast again."
+msgstr "물을 클릭하거나(또는 던지기) 다시 던지세요."
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "그것을 만드는 공방을 클릭해 레시피를 고르고, 다 되면 거두세요."
@@ -2426,6 +2432,9 @@ msgstr "강으로"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
+
+msgid "Drag to look around · wheel to zoom"
+msgstr "드래그로 둘러보기 · 휠로 확대/축소"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "끌어서 옮기기 · %s 돌리기, Shift+%s 반대로 · %s %s 크기 · %s 넣기 · %s 팔기"
@@ -6395,6 +6404,9 @@ msgstr "다시 실행 (Ctrl+Y)"
 
 msgid "Reduce motion"
 msgstr "움직임 줄이기"
+
+msgid "Reeled in."
+msgstr "줄을 감았어요."
 
 msgid "Refills before a good runs low"
 msgstr "물건이 줄기 전에 채워요"

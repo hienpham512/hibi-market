@@ -1584,6 +1584,9 @@ msgstr "Cá chép"
 msgid "Carp kabayaki"
 msgstr "Cá chép nướng kabayaki"
 
+msgid "Cast"
+msgstr "Quăng cần"
+
 msgid "Cast test"
 msgstr "Thử nhân vật"
 
@@ -1901,6 +1904,9 @@ msgstr "Nhấn vào sạp và mở Nâng cấp."
 
 msgid "Click the ticket office and charter the island's ship (from Town level 10)."
 msgstr "Nhấp quầy vé và thuê tàu ra đảo (từ cấp thị trấn 10)."
+
+msgid "Click the water (or Cast) to cast again."
+msgstr "Nhấn vào mặt nước (hoặc Quăng cần) để quăng lại."
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Nhấn xưởng làm ra nó, chọn công thức, thu khi xong."
@@ -2426,6 +2432,9 @@ msgstr "Xuống bờ sông"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
+
+msgid "Drag to look around · wheel to zoom"
+msgstr "Kéo để nhìn quanh · lăn chuột để phóng to"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Kéo để di chuyển · %s xoay, Shift+%s xoay lại · %s %s cỡ · %s cất · %s bán"
@@ -6395,6 +6404,9 @@ msgstr "Làm lại (Ctrl+Y)"
 
 msgid "Reduce motion"
 msgstr "Giảm chuyển động"
+
+msgid "Reeled in."
+msgstr "Đã thu dây."
 
 msgid "Refills before a good runs low"
 msgstr "Bổ sung trước khi hết hàng"

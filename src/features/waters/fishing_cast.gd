@@ -15,6 +15,9 @@ extends Node3D
 ## forked tail), each a little bigger or smaller than its size, and a giant one for the greatest.
 
 signal finished(result: String)
+## D858 (the owner: "it doesn't cast again by itself: the player clicks the water or a button to cast again"): between
+## rounds the line waits; true when the player casts again, false when they quit.
+signal cast_asked(go: bool)
 
 const SHADOW_SIZE: Dictionary = {"tiny": 0.32, "small": 0.48, "medium": 0.7, "large": 0.98, "huge": 1.35, "giant": 2.2}
 const BITE_WINDOW: float = 1.0
@@ -47,6 +50,21 @@ var _was_cam: Camera3D
 var _eye: Vector3
 var _catch: Sprite3D
 var quit_asked: bool = false  # (D699: Quit was pressed, even while a catch was showing)
+## D858 (the owner: "in fishing mode the player can move the camera as they like, zoom in and out"): the view turns
+## (drag, or the arrow keys) round the eyes and zooms (the wheel, + and -); a click without a drag still strikes.
+var _look_dir: Vector3 = Vector3.FORWARD
+var _yaw: float = 0.0
+var _pitch: float = 0.0
+var _pressing: bool = false
+var _dragged: bool = false
+var _press_at: Vector2 = Vector2.ZERO
+var _cast_b: Button
+var _said: String = ""
+var _bite_tw: Tween
+const LOOK_YAW: float = 1.4     # (radians each way)
+const LOOK_PITCH: float = 0.6
+const FOV_MIN: float = 28.0
+const FOV_MAX: float = 80.0
 
 
 func _ready() -> void:
@@ -68,6 +86,7 @@ func _ready() -> void:
 		add_child(_cam)
 		_cam.global_position = _eye
 		_cam.look_at(Vector3(into.x, LookDev.WATER_LEVEL + 0.35, into.z), Vector3.UP)
+		_look_dir = -_cam.global_basis.z
 		_cam.make_current()
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.42, 0.28, 0.15)
@@ -111,12 +130,24 @@ func _start_round() -> void:
 	if _catch != null:
 		_catch.queue_free()
 		_catch = null
-	_float.position = Vector3.ZERO
+	if _bite_tw != null and _bite_tw.is_valid():
+		_bite_tw.kill()
 	_mark.visible = false
+	if _cast_b != null:
+		_cast_b.visible = false
 	if _hint != null:
 		_hint.text = tr("Wait for the bite, then click!  (right-click: reel in)")
-	_ripple(_float_holder.global_position, 0.9)
-	_wait_then(_rng.randf_range(1.6, 4.0), _approach)
+	# (D858: the float flies out from the rod's tip in an arc and lands with a splash)
+	var from: Vector3 = _rod_tip - _float_holder.global_position
+	var arc := func(f: float) -> void:
+		_float.position = from.lerp(Vector3.ZERO, f) + Vector3(0, sin(f * PI) * 0.8, 0)
+	var land := func() -> void:
+		_ripple(_float_holder.global_position, 0.9)
+		_drops(_float_holder.global_position, 5, 0.6)
+	var fly := create_tween()
+	fly.tween_method(arc, 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fly.tween_callback(land)
+	_wait_then(_rng.randf_range(1.8, 4.2), _approach)
 
 
 ## D699: cast again (the view kept): the next fish's shadow size.
@@ -127,8 +158,31 @@ func next_round(size: String) -> void:
 
 ## D699: a word on the screen between rounds ("Too early: it swam off.").
 func say(text: String) -> void:
+	_said = text
 	if _hint != null:
 		_hint.text = text
+
+
+## D858: the round is over: the line waits until the player casts again (a click on the water, Cast, Space or E) or
+## quits. True: cast.
+func ask_cast() -> bool:
+	if quit_asked or not is_inside_tree():
+		return false
+	_phase = "idle"
+	_mark.visible = false
+	if _cast_b != null:
+		_cast_b.visible = true
+	if _hint != null:
+		_hint.text = (_said + "\n" if not _said.is_empty() else "") + tr("Click the water (or Cast) to cast again.")
+	_said = ""
+	var go: bool = await cast_asked
+	return go
+
+
+func _cast_now() -> void:
+	if _phase == "idle":
+		_phase = "casting"
+		cast_asked.emit(true)
 
 
 func _process(delta: float) -> void:
@@ -157,11 +211,21 @@ func _approach() -> void:
 	mat.albedo_color.a = 0.0
 	var t := create_tween()
 	t.tween_property(mat, "albedo_color:a", 0.5, 0.8)
-	var near: Vector3 = _float.global_position + (start - _float.global_position).normalized() * _scale() * 0.55
+	# (D858: it swims in on a curve, round the bait, its head along its way, then turns to it)
+	var centre: Vector3 = _float_holder.global_position
+	var sweep: float = _rng.randf_range(0.7, 1.4) * (1.0 if _rng.randf() < 0.5 else -1.0)
+	var near_r: float = _scale() * 0.6
+	var y: float = _shadow.global_position.y
+	var swim := func(f: float) -> void:
+		var ang: float = a + sweep * f
+		var r: float = lerpf(2.6, near_r, f * f * (3.0 - 2.0 * f))
+		var at: Vector3 = centre + Vector3(cos(ang), 0, sin(ang)) * r
+		var ahead: Vector3 = centre + Vector3(cos(ang + sweep * 0.05), 0, sin(ang + sweep * 0.05)) * lerpf(2.6, near_r, minf(1.0, f + 0.05))
+		_shadow.global_position = Vector3(at.x, y, at.z)
+		_face(ahead if f < 0.92 else centre)
 	var glide := create_tween()
-	glide.tween_property(_shadow, "global_position", Vector3(near.x, _shadow.global_position.y, near.z), 2.0) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	glide.finished.connect(func() -> void: _nibble(_rng.randi_range(1, 3), _rng.randf() < 0.3))
+	glide.tween_method(swim, 0.0, 1.0, 2.4)
+	glide.finished.connect(func() -> void: _nibble(_rng.randi_range(2, 4), _rng.randf() < 0.35))
 
 
 func _nibble(left: int, tug: bool) -> void:
@@ -185,9 +249,20 @@ func _bite() -> void:
 		return
 	_phase = "bite"
 	_bite_at = _t
+	# (D858: it lunges and takes it: the float yanked under and dragged about, the shadow thrashing, splashes)
+	var mouth: Vector3 = _float_holder.global_position
+	var lunge := create_tween()
+	lunge.tween_property(_shadow, "global_position", Vector3(mouth.x, _shadow.global_position.y, mouth.z), 0.1)
 	var t := create_tween()
-	t.tween_property(_float, "position:y", -0.22, 0.08)
-	_ripple(_float.global_position, 1.3)
+	t.tween_property(_float, "position:y", -0.3, 0.08)
+	_ripple(_float_holder.global_position, 1.3)
+	_drops(_float_holder.global_position, 7, 0.8)
+	_bite_tw = create_tween().set_loops()
+	for k: int in 4:
+		var off := Vector3(_rng.randf_range(-0.09, 0.09), -0.3 + _rng.randf_range(-0.05, 0.03), _rng.randf_range(-0.09, 0.09))
+		_bite_tw.tween_property(_float, "position", off, 0.09)
+		_bite_tw.parallel().tween_property(_shadow, "rotation:y", _shadow.rotation.y + (0.25 if k % 2 == 0 else -0.25), 0.09)
+	_bite_tw.tween_callback(func() -> void: _ripple(_float_holder.global_position, 0.8))
 	_mark.visible = true
 	_mark.scale = Vector3.ONE * 0.4
 	create_tween().tween_property(_mark, "scale", Vector3.ONE, 0.15).set_trans(Tween.TRANS_BACK)
@@ -195,15 +270,26 @@ func _bite() -> void:
 		_hint.text = tr("Now! Click!")
 
 
+## D858 (the owner: "the shadow swims in and out when it bites the bait"): it darts in to the bait (the float dips),
+## then backs off a little way to one side, and comes round again for the next.
 func _peck(depth: float) -> void:
-	var mouth: Vector3 = _float.global_position + (_shadow.global_position - _float.global_position).normalized() * _scale() * 0.35
-	var back: Vector3 = _shadow.global_position
+	var centre: Vector3 = _float_holder.global_position
+	var y: float = _shadow.global_position.y
+	var from_dir: Vector3 = Vector3(_shadow.global_position.x - centre.x, 0, _shadow.global_position.z - centre.z).normalized()
+	if from_dir.length() < 0.1:
+		from_dir = Vector3.BACK
+	var mouth: Vector3 = centre + from_dir * _scale() * 0.32
+	var out_dir: Vector3 = from_dir.rotated(Vector3.UP, _rng.randf_range(-0.7, 0.7))
+	var out: Vector3 = centre + out_dir * (_scale() * 0.6 + _rng.randf_range(0.35, 0.9))
 	var t := create_tween()
-	t.tween_property(_shadow, "global_position", Vector3(mouth.x, back.y, mouth.z), 0.12)
+	t.tween_property(_shadow, "global_position", Vector3(mouth.x, y, mouth.z), 0.13).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_float, "position:y", -depth, 0.1)
-	t.tween_property(_shadow, "global_position", back, 0.35).set_trans(Tween.TRANS_SINE)
+	t.tween_callback(func() -> void:
+		_ripple(centre, 0.5)
+		_face(centre))
+	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_float, "position:y", 0.0, 0.3)
-	_ripple(_float.global_position, 0.5)
+	t.tween_callback(func() -> void: _face(centre))
 
 
 # --- the strike -------------------------------------------------------------------------------------------------------
@@ -220,8 +306,13 @@ func _strike() -> void:
 func _end(result: String) -> void:
 	if result == "quit":
 		quit_asked = true
+		if _phase == "idle":  # (D858: waiting to cast: the waiting ends)
+			cast_asked.emit(false)
+			return
 	if _done and result != "quit":
 		return
+	if _bite_tw != null and _bite_tw.is_valid():
+		_bite_tw.kill()
 	_done = true
 	_phase = "done"
 	_mark.visible = false
@@ -231,7 +322,12 @@ func _end(result: String) -> void:
 		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.6)
 		t.parallel().tween_property(_shadow.material_override, "albedo_color:a", 0.0, 0.6)
 	elif result in ["perfect", "good"]:
-		_ripple(_float.global_position, 1.6)
+		_ripple(_float_holder.global_position, 1.6)
+		_drops(_float_holder.global_position, 8, 0.9)
+		_float.position = Vector3(0, -0.3, 0)  # (held under, the fish fighting, until it comes up)
+		var fight := create_tween().set_loops(4)
+		fight.tween_property(_float, "position:x", 0.08, 0.07)
+		fight.tween_property(_float, "position:x", -0.08, 0.07)
 		_shadow.visible = false
 	if _hint != null:
 		_hint.text = "…"
@@ -253,15 +349,28 @@ func show_catch(tex: Texture2D) -> void:
 	_catch.shaded = false
 	_catch.rotation.z = PI * 0.5  # (hung by its mouth: head up)
 	add_child(_catch)
-	_catch.global_position = _float.global_position
-	var lift: Vector3 = _eye.lerp(_float.global_position, 0.45) + Vector3(0, 0.25, 0) if first_person else _float.global_position + Vector3(0, 1.0, 0)
+	# (D858, the owner: "an animation for the bait and the fish when the player pulls"): a big splash, the fish bursts
+	# out of the water, leaps up high, wriggling, and swings in on the line toward the player, the float above it
+	var water: Vector3 = _float_holder.global_position
+	_catch.global_position = water + Vector3(0, -0.2, 0)
+	var lift: Vector3 = _eye.lerp(water, 0.45) + Vector3(0, 0.25, 0) if first_person else water + Vector3(0, 1.0, 0)
+	var peak: Vector3 = water.lerp(lift, 0.35) + Vector3(0, 1.4, 0)
+	var start: Vector3 = _catch.global_position
+	var leap := func(f: float) -> void:  # (along a curve: out of the water, over the top, down to the line's end)
+		var a: Vector3 = start.lerp(peak, f)
+		var b: Vector3 = peak.lerp(lift, f)
+		var at: Vector3 = a.lerp(b, f)
+		if _catch != null and is_instance_valid(_catch):
+			_catch.global_position = at
+		_float.global_position = at + Vector3(0, 0.45, 0)
 	var t := create_tween()
-	t.tween_property(_catch, "global_position", lift, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_property(_float, "global_position", lift + Vector3(0, 0.45, 0), 0.7)
-	var sway := _catch.create_tween().set_loops(5)
-	sway.tween_property(_catch, "rotation:z", PI * 0.5 + 0.3, 0.22)
-	sway.tween_property(_catch, "rotation:z", PI * 0.5 - 0.3, 0.22)
-	_ripple(_float_holder.global_position, 1.8)
+	t.tween_method(leap, 0.0, 1.0, 0.95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var wriggle := _catch.create_tween().set_loops(8)
+	wriggle.tween_property(_catch, "rotation:z", PI * 0.5 + 0.45, 0.11)
+	wriggle.tween_property(_catch, "rotation:z", PI * 0.5 - 0.45, 0.11)
+	_ripple(water, 1.8)
+	_ripple(water, 1.1)
+	_drops(water, 14, 1.3)
 
 
 ## D694: the catch shown (a cast with no view of its own: gone).
@@ -296,13 +405,7 @@ func _make_screen() -> void:
 	var catcher := Control.new()
 	catcher.set_anchors_preset(Control.PRESET_FULL_RECT)
 	catcher.mouse_filter = Control.MOUSE_FILTER_STOP
-	catcher.gui_input.connect(func(e: InputEvent) -> void:
-		var mb := e as InputEventMouseButton
-		if mb != null and mb.pressed:
-			if mb.button_index == MOUSE_BUTTON_LEFT:
-				_strike()
-			elif mb.button_index == MOUSE_BUTTON_RIGHT:
-				_end("cancel"))
+	catcher.gui_input.connect(_screen_input)
 	_layer.add_child(catcher)
 	var panel: UiPanel = UiPanel.make(&"small", Vector4(18, 8, 18, 8))
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -325,6 +428,78 @@ func _make_screen() -> void:
 	_quit_b.offset_bottom = 68
 	_quit_b.pressed.connect(func() -> void: _end("quit"))
 	_layer.add_child(_quit_b)
+	# D858: Cast (again), at the bottom middle, while the line waits between rounds
+	_cast_b = UiStyle.button(tr("Cast"), 13)
+	UiStyle.kind(_cast_b, &"primary")
+	_cast_b.icon = Icons.best("tool_rod")
+	_cast_b.add_theme_constant_override(&"icon_max_width", 22)
+	_cast_b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_cast_b.offset_left = -80
+	_cast_b.offset_right = 80
+	_cast_b.offset_top = -92
+	_cast_b.offset_bottom = -52
+	_cast_b.visible = false
+	_cast_b.pressed.connect(_cast_now)
+	_layer.add_child(_cast_b)
+	var tip: Label = UiStyle.label(tr("Drag to look around · wheel to zoom"), 9, Color(UiPanel.TEXT, 0.6))
+	tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tip.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	tip.position = Vector2(24, 30)
+	tip.visible = first_person
+	_layer.add_child(tip)
+
+
+## D858: a click (pressed and let go without moving) strikes, or casts while the line waits; a drag turns the view;
+## the wheel zooms; right-click reels in. A bite is struck at the press (its moment counts).
+func _screen_input(e: InputEvent) -> void:
+	var mb := e as InputEventMouseButton
+	if mb != null:
+		if mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			_zoom(-4.0 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 4.0)
+			return
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				if _phase == "bite":
+					_strike()
+					_pressing = false
+					return
+				_pressing = true
+				_dragged = false
+				_press_at = mb.position
+			elif _pressing:
+				_pressing = false
+				if not _dragged:
+					if _phase == "idle":
+						_cast_now()
+					elif _phase in ["wait", "approach", "nibble"]:
+						_strike()  # (too early)
+		elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed and _phase in ["wait", "approach", "nibble", "bite"]:
+			_end("cancel")
+		return
+	var mm := e as InputEventMouseMotion
+	if mm != null and (_pressing or (mm.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0):
+		if _pressing and not _dragged and mm.position.distance_to(_press_at) < 6.0:
+			return
+		_dragged = true
+		_turn(-mm.relative.x * 0.004, -mm.relative.y * 0.004)
+
+
+func _turn(d_yaw: float, d_pitch: float) -> void:
+	if _cam == null:
+		return
+	_yaw = clampf(_yaw + d_yaw, -LOOK_YAW, LOOK_YAW)
+	_pitch = clampf(_pitch + d_pitch, -LOOK_PITCH, LOOK_PITCH)
+	var flat := Vector3(_look_dir.x, 0, _look_dir.z).normalized()
+	var down: float = asin(clampf(_look_dir.y, -1.0, 1.0))
+	var dir: Vector3 = flat.rotated(Vector3.UP, _yaw)
+	var side: Vector3 = dir.cross(Vector3.UP).normalized()
+	dir = dir.rotated(side, clampf(down + _pitch, -1.35, 0.6))
+	_cam.look_at(_cam.global_position + dir, Vector3.UP)
+
+
+func _zoom(step: float) -> void:
+	if _cam != null:
+		_cam.fov = clampf(_cam.fov + step, FOV_MIN, FOV_MAX)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -332,7 +507,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	if key.keycode in [KEY_SPACE, KEY_E]:
-		_strike()
+		if _phase == "idle":
+			_cast_now()
+		else:
+			_strike()
+		get_viewport().set_input_as_handled()
+	elif key.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:  # (D858: the view turns)
+		_turn(0.12 if key.keycode == KEY_LEFT else (-0.12 if key.keycode == KEY_RIGHT else 0.0),
+			0.08 if key.keycode == KEY_UP else (-0.08 if key.keycode == KEY_DOWN else 0.0))
+		get_viewport().set_input_as_handled()
+	elif key.keycode in [KEY_EQUAL, KEY_KP_ADD, KEY_MINUS, KEY_KP_SUBTRACT]:
+		_zoom(-4.0 if key.keycode in [KEY_EQUAL, KEY_KP_ADD] else 4.0)
 		get_viewport().set_input_as_handled()
 	elif key.keycode == KEY_ESCAPE:
 		_end("quit")
@@ -477,6 +662,38 @@ func _stick(a: Vector3, b: Vector3, radius: float, mat: Material) -> void:
 	var up: Vector3 = (b - a).normalized()
 	var side: Vector3 = up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.FORWARD).normalized()
 	m.global_basis = Basis(side, up, side.cross(up)).orthonormalized()
+
+
+## D858: water drops thrown up from a splash, falling back.
+func _drops(at: Vector3, n: int, power: float) -> void:
+	if not is_inside_tree():
+		return
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.85, 0.93, 1.0, 0.85)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var ball := SphereMesh.new()
+	ball.radius = 0.035
+	ball.height = 0.07
+	ball.radial_segments = 6
+	ball.rings = 3
+	for k: int in n:
+		var d := MeshInstance3D.new()
+		d.mesh = ball
+		d.material_override = mat
+		d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(d)
+		var base := Vector3(at.x, LookDev.WATER_LEVEL + 0.02, at.z)
+		d.global_position = base
+		var ang: float = _rng.randf() * TAU
+		var out: Vector3 = Vector3(cos(ang), 0, sin(ang)) * _rng.randf_range(0.15, 0.55) * power
+		var up: float = _rng.randf_range(0.35, 0.9) * power
+		var time: float = _rng.randf_range(0.45, 0.7)
+		var fall := func(f: float) -> void:
+			d.global_position = base + out * f + Vector3(0, up * 4.0 * f * (1.0 - f), 0)
+		var tw := d.create_tween()
+		tw.tween_method(fall, 0.0, 1.0, time)
+		tw.tween_callback(d.queue_free)
 
 
 func _ripple(at: Vector3, size: float) -> void:

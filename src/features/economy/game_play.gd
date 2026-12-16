@@ -11223,6 +11223,10 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 	# D699 ("only quit when Quit is clicked; otherwise keep fishing, even after a catch"): cast after cast, the view kept
 	var cast: FishingCast = null
 	while true:
+		# D858 (the owner: "it doesn't cast again by itself: the player clicks the water or the button to cast again")
+		if cast != null:
+			if not is_instance_valid(cast) or not await cast.ask_cast():
+				break
 		var c: BackendResult = await ask(&"cast_line", {"spot": spot, "water": water, "rod": rod})
 		if not c.accepted:
 			break
@@ -11240,12 +11244,12 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 		var result: String = await cast.finished
 		if result == "quit" or cast.quit_asked:
 			break
-		if result == "cancel":  # (reeled in: cast again)
+		if result == "cancel":  # (reeled in: the line waits for the next cast)
+			cast.say(tr("Reeled in."))
 			continue
 		if result in ["early", "late"]:
 			await Backend.submit(BackendRequest.new(&"fish", {"spot": spot, "water": water, "timing": "miss", "rod": rod}))  # (it got away)
 			cast.say(tr("Too early: it swam off.") if result == "early" else tr("Too late: it got away."))
-			await get_tree().create_timer(1.4).timeout
 			if not is_instance_valid(cast) or cast.quit_asked:
 				break
 			continue

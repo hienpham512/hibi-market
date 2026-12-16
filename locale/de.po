@@ -1584,6 +1584,9 @@ msgstr "Karpfen"
 msgid "Carp kabayaki"
 msgstr "Karpfen-Kabayaki"
 
+msgid "Cast"
+msgstr "Auswerfen"
+
 msgid "Cast test"
 msgstr "Figurentest"
 
@@ -1901,6 +1904,9 @@ msgstr "Klicke den Stand an und öffne Ausbauen."
 
 msgid "Click the ticket office and charter the island's ship (from Town level 10)."
 msgstr "Klicke auf den Schalter und charter das Inselschiff (ab Stufe 10)."
+
+msgid "Click the water (or Cast) to cast again."
+msgstr "Klicke aufs Wasser (oder Auswerfen), um erneut auszuwerfen."
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Klicke die Werkstatt, wähle das Rezept, hol es ab, wenn es fertig ist."
@@ -2426,6 +2432,9 @@ msgstr "Hinunter zum Fluss"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Über die Teile ziehen · Esc bricht ab"
+
+msgid "Drag to look around · wheel to zoom"
+msgstr "Ziehen zum Umsehen · Mausrad zum Zoomen"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Ziehen zum Bewegen · %s drehen, Umschalt+%s zurück · %s %s Größe · %s zurücklegen · %s verkaufen"
@@ -6395,6 +6404,9 @@ msgstr "Wiederholen (Strg+Y)"
 
 msgid "Reduce motion"
 msgstr "Bewegung reduzieren"
+
+msgid "Reeled in."
+msgstr "Eingeholt."
 
 msgid "Refills before a good runs low"
 msgstr "Füllt nach, bevor es knapp wird"

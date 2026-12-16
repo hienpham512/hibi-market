@@ -1584,6 +1584,9 @@ msgstr "鲤鱼"
 msgid "Carp kabayaki"
 msgstr "蒲烧鲤鱼"
 
+msgid "Cast"
+msgstr "抛竿"
+
 msgid "Cast test"
 msgstr "角色测试"
 
@@ -1901,6 +1904,9 @@ msgstr "点摊位，打开“升级”。"
 
 msgid "Click the ticket office and charter the island's ship (from Town level 10)."
 msgstr "点击售票处，租下去岛上的船（城镇等级10起）。"
+
+msgid "Click the water (or Cast) to cast again."
+msgstr "点击水面（或“抛竿”）再抛一次。"
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "点击制作它的工坊，选择配方，完成后收取。"
@@ -2426,6 +2432,9 @@ msgstr "来到河边"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
+
+msgid "Drag to look around · wheel to zoom"
+msgstr "拖动环顾四周 · 滚轮缩放"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "拖动移动 · %s 旋转，Shift+%s 反向 · %s %s 大小 · %s 收回 · %s 卖掉"
@@ -6395,6 +6404,9 @@ msgstr "重做 (Ctrl+Y)"
 
 msgid "Reduce motion"
 msgstr "减少动态效果"
+
+msgid "Reeled in."
+msgstr "收线了。"
 
 msgid "Refills before a good runs low"
 msgstr "货物变少前就补货"

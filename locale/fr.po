@@ -1584,6 +1584,9 @@ msgstr "Carpe"
 msgid "Carp kabayaki"
 msgstr "Carpe kabayaki"
 
+msgid "Cast"
+msgstr "Lancer"
+
 msgid "Cast test"
 msgstr "Test des personnages"
 
@@ -1901,6 +1904,9 @@ msgstr "Cliquez l'étal et ouvrez Amélioration."
 
 msgid "Click the ticket office and charter the island's ship (from Town level 10)."
 msgstr "Cliquez sur le guichet et affrétez le bateau de l'île (dès le niveau 10)."
+
+msgid "Click the water (or Cast) to cast again."
+msgstr "Cliquez sur l'eau (ou Lancer) pour relancer."
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "Cliquez l'atelier qui le fait, choisissez la recette, récoltez une fois prêt."
@@ -2426,6 +2432,9 @@ msgstr "Vers la rivière"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Glissez sur les pièces à copier · Échap annule"
+
+msgid "Drag to look around · wheel to zoom"
+msgstr "Glisser pour regarder autour · molette pour zoomer"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Glissez pour déplacer · %s tourner, Maj+%s dans l'autre sens · %s %s taille · %s ranger · %s vendre"
@@ -6395,6 +6404,9 @@ msgstr "Rétablir (Ctrl+Y)"
 
 msgid "Reduce motion"
 msgstr "Réduire les animations"
+
+msgid "Reeled in."
+msgstr "Ligne remontée."
 
 msgid "Refills before a good runs low"
 msgstr "Réassort avant que ça manque"

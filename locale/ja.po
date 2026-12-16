@@ -1584,6 +1584,9 @@ msgstr "鯉"
 msgid "Carp kabayaki"
 msgstr "鯉の蒲焼き"
 
+msgid "Cast"
+msgstr "投げる"
+
 msgid "Cast test"
 msgstr "キャストテスト"
 
@@ -1901,6 +1904,9 @@ msgstr "屋台をクリックし「改築」を開きます。"
 
 msgid "Click the ticket office and charter the island's ship (from Town level 10)."
 msgstr "切符売り場をクリックして島の船を借りましょう（町レベル10から）。"
+
+msgid "Click the water (or Cast) to cast again."
+msgstr "水面をクリック（または「投げる」）でもう一度投げます。"
 
 msgid "Click the workshop that makes it, choose its recipe, collect it when done."
 msgstr "作る工房をクリックし、作り方を選び、できたら受け取ります。"
@@ -2426,6 +2432,9 @@ msgstr "川へ"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
+
+msgid "Drag to look around · wheel to zoom"
+msgstr "ドラッグで見回す · ホイールでズーム"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "ドラッグで動かす · %s 回す、Shift+%s 戻す · %s %s 大きさ · %s しまう · %s 売る"
@@ -6395,6 +6404,9 @@ msgstr "やり直す (Ctrl+Y)"
 
 msgid "Reduce motion"
 msgstr "動きを減らす"
+
+msgid "Reeled in."
+msgstr "糸を巻き上げました。"
 
 msgid "Refills before a good runs low"
 msgstr "品が少なくなる前に補充"
