@@ -650,7 +650,7 @@ func _select(d: BuildPieceData) -> void:
 	_last = d
 	_make_ghost(d, false)
 	if _ghost != null:
-		_ghost.scale = Vector3.ONE * _new_size  # (D572: the size chosen for what is placed next)
+		_ghost.scale = Vector3.ONE * _ghost_scale() * _new_size  # (D572: the size chosen for what is placed next)
 	_update_chip()
 	_update_keys_hint()  # (D572: the keys while placing too)
 
@@ -971,7 +971,7 @@ func _start_move(uid: String) -> void:
 	# (the owner, 12 Dec: a level 2 stall moved looked like level 1: the ghost is its own level's model)
 	_make_ghost(p.data, true, game.building_level(&"market", StringName(uid), 1) - 1)
 	if _ghost != null:
-		_ghost.scale = Vector3.ONE * float(MarketRules.find_piece(game, uid).get("size", 1.0))
+		_ghost.scale = Vector3.ONE * _ghost_scale() * float(MarketRules.find_piece(game, uid).get("size", 1.0))
 	var n: Node3D = m.world.nodes.get(uid) as Node3D
 	if n != null:
 		n.visible = false
@@ -1003,7 +1003,7 @@ func _resize(step: int) -> void:
 		var k: int = clampi(MarketRules.PIECE_SIZES.find(_new_size) + step, 0, MarketRules.PIECE_SIZES.size() - 1)
 		_new_size = MarketRules.PIECE_SIZES[k]
 		if _ghost != null:
-			_ghost.scale = Vector3.ONE * _new_size
+			_ghost.scale = Vector3.ONE * _ghost_scale() * _new_size
 		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[k], roundi(_new_size * 100.0)])
 		return
 	if uid.is_empty():
@@ -1016,7 +1016,7 @@ func _resize(step: int) -> void:
 	var r: BackendResult = await play.ask(&"set_piece_look", {"uid": uid, "size": MarketRules.PIECE_SIZES[j]})
 	if r.accepted:
 		if moving == uid and _ghost != null:
-			_ghost.scale = Vector3.ONE * MarketRules.PIECE_SIZES[j]
+			_ghost.scale = Vector3.ONE * _ghost_scale() * MarketRules.PIECE_SIZES[j]
 		else:
 			market().world.sync()
 		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[j], roundi(MarketRules.PIECE_SIZES[j] * 100.0)])
@@ -1380,11 +1380,17 @@ func _make_ghost(d: BuildPieceData, keep_turn: bool, level_index: int = 0) -> vo
 	var scene := load(d.models[clampi(level_index, 0, d.models.size() - 1)]) as PackedScene if d.paint == -1 else null  # (painted paths: just their cells)
 	if scene != null:  # (polish-03 #9: the piece as it is, over the farm's soft footprint: no grid)
 		_ghost = scene.instantiate()
+		_ghost.scale = Vector3.ONE * d.model_scale  # (D922: as placed (MarketWorld: size × the piece's own scale))
 		market().add_child(_ghost)
 		ToonMaterials.apply(_ghost)
 	_ghost_cells = Footprint.patch()
 	market().add_child(_ghost_cells)
 	_cell = Vector2i(-999, -999)
+
+
+## D922: the piece in hand's own scale (its data's model_scale), so it shows as big as it will stand.
+func _ghost_scale() -> float:
+	return _ghost_data.model_scale if _ghost_data != null else 1.0
 
 
 func _clear_ghost() -> void:

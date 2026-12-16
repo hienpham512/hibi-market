@@ -483,6 +483,8 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 		var fbd: FarmBuildingData = MarketRules.farm_building(MarketRules.base_of(String(slot.id)))
 		if fbd != null and not is_equal_approx(fbd.model_scale, 1.0):
 			model.scale = Vector3.ONE * fbd.model_scale
+	if model != null and slot.has_meta(&"piece") and slot.get_meta(&"piece") is BuildPieceData:  # (D922: a market piece's
+		model.scale = Vector3.ONE * (slot.get_meta(&"piece") as BuildPieceData).model_scale  # own scale, as in hand)
 	if model != null and slot.has_meta(&"size"):  # (D570: the player's size; D564/D567's fit to the footprint retired)
 		model.scale = model.scale * float(slot.get_meta(&"size"))  # (D894: on the building's own size)
 	elif model != null and place_id == &"farm":

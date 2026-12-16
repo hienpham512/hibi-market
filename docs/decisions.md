@@ -9512,3 +9512,16 @@ The owner: "changing the time doesn't change the challenges' time" (the timer do
 the moved clock already (MarketRules.game_day and day_start take time_shift; seconds_left from them); after shift_time
 the shift is applied again and the card drawn again at once (not only on its next tick). The owner's report is not
 explained by the code read: to be tried in the copy when the game is closed.
+
+## D922 — A market building in hand as big as placed; the bathhouse smaller (16 Dec 2026)
+The owner's screenshot (the bathhouse in hand, much bigger than when placed): "reduce it, and its size too". The piece
+in hand (market build mode's ghost) took no account of the piece's own scale (BuildPieceData.model_scale, D795); a
+town building placed as a slot took none either (only the player's size): both now (MarketBuilder._ghost_scale,
+PlaceBase._build_building), so the land office, the pharmacy and the town hall stand at their scale and show so in
+hand. The bathhouse's model_scale is 0.75. (The bathhouse itself had no scale: why it looked bigger in hand is to be
+seen in the game.)
+
+## D923 — Priority's buttons in columns (16 Dec 2026)
+The owner's screenshots (Priority's grow tabs: "Helpers first" and "Priority…" at different places row by row): "the
+buttons are not aligned". "Helpers first" (★ or not) and "Priority order…" are 150 wide, "Priority…" 130; a row with
+no Priority… keeps its empty place, so every row's buttons stand in the same two columns.

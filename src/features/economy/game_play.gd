@@ -4925,6 +4925,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 			var item: ItemData = pair[0]
 			var recipe: RecipeData = pair[1]
 			var b: Button = UiStyle.button(tr("Priority order…"), 11)
+			b.custom_minimum_size.x = 150  # (D923: one width in every row)
 			b.pressed.connect(func() -> void:
 				MakePicker.open(_picker_host(), game, recipe, func(n: int, s: int) -> void:
 					var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
@@ -4956,10 +4957,16 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 		any = true
 		var id: String = String(item.id)
 		if keys.is_empty():  # (D817: not under way: only the mark for the helpers)
-			_priority_row(w, id, tr(item.display_name), tr("Not growing now  ·  stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.55),
-				_first_toggle(id))
+			var lone := HBoxContainer.new()  # (D923, the owner: "the buttons aren't aligned": the same two columns,
+			lone.add_theme_constant_override(&"separation", 8)  # an empty place where Priority… would be)
+			lone.add_child(_first_toggle(id))
+			var gap := Control.new()
+			gap.custom_minimum_size = Vector2(130, 0)
+			lone.add_child(gap)
+			_priority_row(w, id, tr(item.display_name), tr("Not growing now  ·  stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.55), lone)
 			continue
 		var b: Button = UiStyle.button(tr("Priority…"), 11)
+		b.custom_minimum_size.x = 130  # (D923)
 		b.pressed.connect(func() -> void:
 			GrowPicker.open(_picker_host(), game, id, func(n: int, s: int) -> void:
 				var r: BackendResult = await ask(&"priority_grow", {"item": id, "count": n, "speed": s, "instant": s >= 100})
@@ -10344,6 +10351,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 func _first_toggle(id: String) -> Button:
 	var on: bool = game.helpers_first.has(id)
 	var b: Button = UiStyle.button(("★ " if on else "") + tr("Helpers first"), 10)
+	b.custom_minimum_size.x = 150  # (D923: one width, marked or not)
 	if on:
 		UiStyle.kind(b, &"primary")
 	b.tooltip_text = tr("The farm helpers sow, feed, make or pick this before anything else")
