@@ -5,8 +5,8 @@ extends SceneTree
 var frame: int = 0
 var pl
 var place: StringName = &"market"
-var parts: Array = ["RiverLife", "Harbour", "RiverBanks", "Building_p", "MarketWorld", "characters", "labels", "lights",
-	"particles", "shadow", "glow", "ssao", "sdfgi", "ssr", "volumetric"]
+var parts: Array = ["scale50", "shadow", "glow", "ssao", "ssil", "volumetric", "fog", "lights", "particles", "labels",
+	"characters", "RiverLife", "Building_p", "MarketWorld", "Ground", "Terrain", "Water"]
 var at: int = 0
 var on_gpu: Array = []
 var off_gpu: Array = []
@@ -14,6 +14,7 @@ var on_cpu: Array = []
 var off_cpu: Array = []
 var hidden: Array = []
 var undo: Callable
+var _frame_ms: float = 0.0
 
 
 func _initialize() -> void:
@@ -29,8 +30,7 @@ func _initialize() -> void:
 func _env() -> Environment:
 	var we: WorldEnvironment = null
 	for n in root.find_children("*", "WorldEnvironment", true, false):
-		if n.is_visible_in_tree() or true:
-			we = n
+		we = n
 	return we.environment if we != null else null
 
 
@@ -46,11 +46,16 @@ func _off(name: String) -> Callable:
 					l.shadow_enabled = false
 					lights.append(l)
 			return func(): for l in lights: l.shadow_enabled = true
-		"glow", "ssao", "sdfgi", "ssr", "volumetric":
+		"scale50":
+			var vp: Viewport = root.get_viewport()
+			var was_s: float = vp.scaling_3d_scale
+			vp.scaling_3d_scale = was_s * 0.5
+			return func(): vp.scaling_3d_scale = was_s
+		"glow", "ssao", "ssil", "sdfgi", "ssr", "volumetric", "fog":
 			if env == null:
 				return func(): pass
 			var prop: String = {"glow": "glow_enabled", "ssao": "ssao_enabled", "sdfgi": "sdfgi_enabled", "ssr": "ssr_enabled",
-				"volumetric": "volumetric_fog_enabled"}[name]
+				"volumetric": "volumetric_fog_enabled", "ssil": "ssil_enabled", "fog": "fog_enabled"}[name]
 			var was: bool = env.get(prop)
 			env.set(prop, false)
 			return func(): env.set(prop, was)
@@ -86,6 +91,7 @@ func _med(a: Array) -> float:
 
 
 func _process(_d: float) -> bool:
+	_frame_ms = _d * 1000.0
 	frame += 1
 	Engine.max_fps = 0
 	pl = current_scene
@@ -122,7 +128,7 @@ func _process(_d: float) -> bool:
 		undo = _off(String(parts[step]))
 	if (round_k % 30) >= 10:
 		var vp: RID = root.get_viewport_rid()
-		var g: float = RenderingServer.viewport_get_measured_render_time_gpu(vp)
+		var g: float = _frame_ms
 		var c: float = RenderingServer.viewport_get_measured_render_time_cpu(vp)
 		(off_gpu if is_off else on_gpu).append(g)
 		(off_cpu if is_off else on_cpu).append(c)
@@ -130,6 +136,6 @@ func _process(_d: float) -> bool:
 		if undo.is_valid():
 			undo.call()
 			undo = Callable()
-		print("COST %-12s GPU %.2f -> %.2f ms (saves %.2f)   CPU render %.2f -> %.2f ms (saves %.2f)" % [parts[step],
+		print("COST %-12s frame %.2f -> %.2f ms (saves %.2f)   CPU render %.2f -> %.2f ms (saves %.2f)" % [parts[step],
 			_med(on_gpu), _med(off_gpu), _med(on_gpu) - _med(off_gpu), _med(on_cpu), _med(off_cpu), _med(on_cpu) - _med(off_cpu)])
 	return false

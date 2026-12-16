@@ -242,7 +242,7 @@ func _build_boundary() -> void:
 			if is_finite(xs):
 				_boundary_piece(root, gate, Vector3(xs, 0, lane_z), 90.0)
 	ToonMaterials.apply(root)
-	MeshMerge.merge(root)
+	MeshMerge.merge(root, true)  # (D955: every fence piece's parts together: ~320 pieces before, one a material now)
 
 
 ## D812: the farm land the player owns: the base land and each meadow bought.

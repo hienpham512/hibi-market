@@ -9762,3 +9762,17 @@ farm 14.5 → 9.7 ms a frame, its once-a-second hitch gone (frames over 25 ms 37
 17.3 → 13.6 ms, frames over 50 ms 42 → 0, over 25 ms 173 → 32. Left: the market is GPU-bound (~3,300 draw calls, the
 river's plants a leaf a mesh, every building its parts); a new customer costs ~7 ms to build. 473 tests pass, the
 smoke play has no errors.
+
+## D955 — Mesh merging: river plants, the harbour, umbrellas, the farm fence (16 Dec 2026)
+The owner: "do the mesh merging too". tools/smoke/d955_census.gd counted what each place draws (mesh surfaces, before
+culling) on a copy of the owner's save: the market 12,330, the farm 10,055; the river's plants alone ~7,300 of them
+(a lotus cluster 170–352 leaves, each its own mesh, moved one by one for its sway, with only 19 materials in all), the
+harbour 870 (never merged), each snow umbrella 166 (panels, ribs, spokes), the farm's fence 317 (its pieces nested:
+MeshMerge only joined direct children). Now: a river plant's leaves sway in the toon shader's wind (sway_amount, by
+height: pads barely, flowers and weeds more; shared swaying copies of its materials) and the plant is joined, one mesh
+per material, its per-leaf PondLife gone; the harbour's models merged as placed; an umbrella merged when made;
+MeshMerge.merge(root, deep) joins plain nested models (the whole fence one mesh a material). Market 12,330 → ~5,700
+surfaces, the farm 10,055 → ~3,600; nodes 16,250 → 7,860; save_fps: market p99 41.8 → 16.7 ms, worst 116 → 26 ms
+(draw calls 5,923 → 3,259). The frame now sits on the 60 fps cap almost everywhere; past it only where many buildings
+(~2.8 ms) and placed pieces (~1.4 ms) are on screen: their hundreds of different materials (colours) can't be joined.
+Looks checked (docs/screenshots/d955_*.png): lotus, umbrellas, harbour as before. 473 tests pass, smoke play clean.

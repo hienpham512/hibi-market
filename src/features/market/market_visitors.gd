@@ -609,6 +609,7 @@ func _held_umbrella(tall: float) -> Node3D:
 				dup.albedo_color = pair[0] if nm.begins_with("WagasaPaper") else pair[1]
 				mi.set_surface_override_material(i, dup)
 	ToonMaterials.apply(u)
+	MeshMerge.merge(u, true)  # (D955: its 166 parts (panels, ribs, spokes) one mesh per material: ~11)
 	var k: float = maxf(0.9, tall * 0.95)
 	u.scale = Vector3.ONE * k
 	u.position = Vector3(0.2, tall * 0.55 - 0.09 * k, 0.1)  # (the grip in the hand, the canopy clear of the head)
