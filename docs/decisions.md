@@ -10021,3 +10021,8 @@ from there the player opens his card to change the limit".
 - His rush refused for its limit (rush_cap): a "keeper_rush" note in the bell's list ("Order keeper's rush limit" in
   the notification settings) and a NeedCard ("… has used all their rushes", the limit, "Change the rush limit" opening
   their card); once per 24 minutes at most. Seen: tools/smoke/d983_rush_cap.gd (one note, the card, Hiro's card opened).
+
+## D984 — Sellers right in front of their shops (16 Dec 2026)
+The owner: "the staff sellers stand too far from the front of the shop: right in front, please". A seller stands at
+the building's own front edge (+0.22 m), just off its middle (0.5 m: the counter's buyers keep the middle), more
+sellers on alternate sides (D954 had them 0.7 m and more to one side). Seen: tools/smoke/d984_seller.gd.

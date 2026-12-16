@@ -11584,9 +11584,11 @@ func _show_sellers(market: MarketBase) -> void:
 			var box: AABB = _body_box(bn)
 			if box.size != Vector3.ZERO:
 				var front_edge: float = box.end.z * bn.scale.z
-				var at_front: Vector3 = bn.global_position + slot.front() * (front_edge + 0.3)
-				if (at_front - bn.global_position).dot(slot.front()) > (c.position - bn.global_position).dot(slot.front()):
-					c.position = Vector3(at_front.x, c.position.y, at_front.z) + side * (0.7 + 0.65 * n)
+				# D984 (the owner: "the sellers stand too far from the front of the shop: right in front, please"): at the
+				# front edge itself, just off its middle (the counter's buyers keep the middle), more sellers on alternate sides
+				var at_front: Vector3 = bn.global_position + slot.front() * (front_edge + 0.22)
+				var off: float = (0.5 + 0.6 * float(n / 2)) * (1.0 if n % 2 == 0 else -1.0)
+				c.position = Vector3(at_front.x, c.position.y, at_front.z) + side * off
 		c.set_meta(&"store", job)
 		c.set_meta(&"slot_at", slot.position)
 		c.set_meta(&"slot_yaw", slot.yaw_degrees)
