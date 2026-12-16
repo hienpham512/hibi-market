@@ -1482,6 +1482,9 @@ msgstr "買う"
 msgid "Buy %d goods from the trade ship"
 msgstr "交易船から品を%d個買う"
 
+msgid "Buy %d more animals for your %s"
+msgstr "動物をあと%d匹買う（%s）"
+
 msgid "Buy %d more farm plots"
 msgstr "畑の区画をあと%d買う"
 
@@ -4842,6 +4845,9 @@ msgstr "菓子工房で餅を作る"
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "町を昔のように美しくしよう。そうすれば大提灯にまた火を灯せる。"
 
+msgid "Make your %s bigger (its Grow tab)"
+msgstr "%sを広げる（「拡張」タブ）"
+
 msgid "Makes"
 msgstr "作れるもの"
 
@@ -5870,6 +5876,12 @@ msgstr "一度市場を開くと、ここに表示されます。"
 
 msgid "Open the market shop"
 msgstr "市場のお店を開く"
+
+msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
+msgstr "農場の囲いを開く：「拡張」タブでお金と材料を使って広げます。"
+
+msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
+msgstr "農場の囲いを開く：「拡張」タブの「買う」で、空きがあれば動物を1匹追加。"
 
 msgid "Open the river"
 msgstr "川を開く"
@@ -9522,6 +9534,9 @@ msgstr "%sの区画を買う（珠の店・水辺、または土地役所）"
 msgid "buy it from the trade ships"
 msgstr "交易船から買う"
 
+msgid "buy_animals"
+msgstr "buy_animals"
+
 msgid "care"
 msgstr "care"
 
@@ -9557,6 +9572,9 @@ msgstr "1席ごとに列が%d秒長く待ってくれます"
 
 msgid "earn"
 msgstr "earn"
+
+msgid "expand_pen"
+msgstr "expand_pen"
 
 msgid "export"
 msgstr "export"

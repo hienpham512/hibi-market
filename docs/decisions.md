@@ -9716,3 +9716,9 @@ The owner: "I finished chapter 12: why doesn't the Challenges button appear righ
 chapter began (next_chapter, after the twelfth chapter's goals were all claimed and its closing scene played, D870).
 Now every goal of the twelfth chapter done (claimed, or ready to claim) opens them at once (story_seen -2, for good):
 the Challenges button shows beside Chapters as the card is drawn.
+
+## D950 — Challenges to grow a pen or buy animals, when possible (16 Dec 2026)
+The owner: "the challenges can include expanding animal pens or buying more animals, only if possible". Two more of
+the town's growth challenges (D673): "Make your <pen> bigger" when a pen the player has can grow at their level (one
+step), and "Buy n more animals for your <pen>" when a pen has room (1–3, never more than its room); counted from where
+the pen stands when the list is made. Their button opens the pen on the farm, on its Grow tab.

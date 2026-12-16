@@ -12347,7 +12347,7 @@ var _day_sig: String = ""
 const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn": "coin", "catch": "ayu", "catch_rare": "star",
 	"gather": "pickaxe", "export": "orders", "import": "bundle", "orders": "orders", "sell_night": "daynight", "requests": "heart",
 	"feed": "egg", "care": "care_water", "upgrade_town": "star", "hire_seller": "person", "plots": "seed_bag", "new_fish": "ayu",
-	"new_animal": "net", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home", "hire_job": "person"}
+	"new_animal": "net", "expand_pen": "fac_cow_barn", "buy_animals": "animal_a02_cow", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home", "hire_job": "person"}
 
 
 func _story_still_going() -> void:
@@ -12550,6 +12550,8 @@ const DAY_STEPS: Dictionary = {
 	"decorate": ["Place decorations with Build, in the market or on the farm."],  # i18n
 	"furnish": ["Open the farmhouse and its Build: place furniture."],  # i18n
 	"hire_job": ["Open Staff: hire a farm helper, or pick one you have, and give them this job."],  # (D903)  # i18n
+	"expand_pen": ["Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."],  # (D950)  # i18n
+	"buy_animals": ["Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."],  # (D950)  # i18n
 }
 
 
@@ -12885,6 +12887,19 @@ func _task_go_list(t: Dictionary) -> Array:
 				close_window()
 				places.switch_to(&"market")
 				builder.open_shop_direct(section, want)])
+		"expand_pen", "buy_animals":  # (D950: the pen's window, on Grow or on its animals)
+			var pen_id: String = item
+			goes.append([tr("Open %s") % building_name(pen_id), "egg", func() -> void:
+				close_window()
+				await _arrive(&"farm")
+				var fm := places.places.get(&"farm") as FarmBase
+				var sl: BuildingSlot = fm.layout.building(StringName(pen_id)) if fm != null and fm.layout != null else null
+				if sl == null:
+					return
+				fm.camera.target_position = sl.position
+				open_pen(fm, sl)
+				if _window != null and is_instance_valid(_window):
+					_window.show_tab(1)])  # (its Grow tab: more animals, a bigger pen)
 		"build_farm":
 			var fname: String = building_name(item)
 			goes.append([tr("Buy it in Tama's store"), "shop", func() -> void:
@@ -13386,6 +13401,10 @@ func day_task_text(t: Dictionary) -> String:
 			return tr("Furnish the farmhouse: place %d pieces") % n
 		"hire_job":  # (D903)
 			return tr("Have a %s on the farm (a helper on that job)") % _job_name(item)
+		"expand_pen":  # (D950)
+			return tr("Make your %s bigger (its Grow tab)") % building_name(item).to_lower()
+		"buy_animals":  # (D950)
+			return tr("Buy %d more animals for your %s") % [n, building_name(item).to_lower()]
 	return tr("Do some work")
 
 

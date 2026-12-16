@@ -1482,6 +1482,9 @@ msgstr "Купить"
 msgid "Buy %d goods from the trade ship"
 msgstr "Купите %d товаров у торгового корабля"
 
+msgid "Buy %d more animals for your %s"
+msgstr "Купите ещё %d животных для: %s"
+
 msgid "Buy %d more farm plots"
 msgstr "Купите ещё %d грядок"
 
@@ -4842,6 +4845,9 @@ msgstr "Сделайте моти на кухне сладостей"
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Сделайте город прекрасным, как прежде, и мы снова зажжём Великий фонарь."
 
+msgid "Make your %s bigger (its Grow tab)"
+msgstr "Расширьте: %s (вкладка «Расширить»)"
+
 msgid "Makes"
 msgstr "Делает"
 
@@ -5870,6 +5876,12 @@ msgstr "Откройте рынок хотя бы раз, чтобы увиде�
 
 msgid "Open the market shop"
 msgstr "Открыть лавку рынка"
+
+msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
+msgstr "Откройте загон на ферме: вкладка «Расширить» увеличивает его за монеты и материалы."
+
+msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
+msgstr "Откройте загон на ферме: вкладка «Расширить», «Купить»: ещё одно животное, пока есть место."
 
 msgid "Open the river"
 msgstr "Открыть реку"
@@ -9522,6 +9534,9 @@ msgstr "купите участок: %s (лавка Тамы · Воды, или
 msgid "buy it from the trade ships"
 msgstr "купите у торговых кораблей"
 
+msgid "buy_animals"
+msgstr "buy_animals"
+
 msgid "care"
 msgstr "care"
 
@@ -9557,6 +9572,9 @@ msgstr "каждое удерживает очередь на %d с дольше
 
 msgid "earn"
 msgstr "earn"
+
+msgid "expand_pen"
+msgstr "expand_pen"
 
 msgid "export"
 msgstr "export"

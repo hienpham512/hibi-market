@@ -1482,6 +1482,9 @@ msgstr "Acheter"
 msgid "Buy %d goods from the trade ship"
 msgstr "Acheter %d marchandises au navire marchand"
 
+msgid "Buy %d more animals for your %s"
+msgstr "Acheter %d animaux de plus pour votre %s"
+
 msgid "Buy %d more farm plots"
 msgstr "Achetez %d parcelles de plus"
 
@@ -4842,6 +4845,9 @@ msgstr "Préparer des mochi à la cuisine à douceurs"
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Rendez la ville aussi belle qu'autrefois, et nous rallumerons la Grande Lanterne."
 
+msgid "Make your %s bigger (its Grow tab)"
+msgstr "Agrandir votre %s (son onglet Agrandir)"
+
 msgid "Makes"
 msgstr "Fabrique"
 
@@ -5870,6 +5876,12 @@ msgstr "Ouvrez le marché une fois pour voir vos stands ici."
 
 msgid "Open the market shop"
 msgstr "Ouvrir la boutique du marché"
+
+msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
+msgstr "Ouvrez l'enclos à la ferme : son onglet Agrandir l'agrandit, avec pièces et matériaux."
+
+msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
+msgstr "Ouvrez l'enclos à la ferme : onglet Agrandir, Acheter : un animal de plus, tant qu'il y a de la place."
 
 msgid "Open the river"
 msgstr "Ouvrir la rivière"
@@ -9522,6 +9534,9 @@ msgstr "achetez une partie de %s (boutique de Tama · Eaux, ou bureau foncier)"
 msgid "buy it from the trade ships"
 msgstr "achetez-le aux navires marchands"
 
+msgid "buy_animals"
+msgstr "buy_animals"
+
 msgid "care"
 msgstr "care"
 
@@ -9557,6 +9572,9 @@ msgstr "chacun fait patienter la file %d s de plus"
 
 msgid "earn"
 msgstr "earn"
+
+msgid "expand_pen"
+msgstr "expand_pen"
 
 msgid "export"
 msgstr "export"

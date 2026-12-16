@@ -1482,6 +1482,9 @@ msgstr "Mua"
 msgid "Buy %d goods from the trade ship"
 msgstr "Mua %d món từ tàu buôn"
 
+msgid "Buy %d more animals for your %s"
+msgstr "Mua thêm %d con cho %s"
+
 msgid "Buy %d more farm plots"
 msgstr "Mua thêm %d ô đất"
 
@@ -4842,6 +4845,9 @@ msgstr "Làm mochi ở bếp bánh kẹo"
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Hãy làm thị trấn đẹp như xưa, và ta sẽ lại thắp Đại Đèn Lồng."
 
+msgid "Make your %s bigger (its Grow tab)"
+msgstr "Mở rộng %s (thẻ Mở rộng)"
+
 msgid "Makes"
 msgstr "Làm ra"
 
@@ -5870,6 +5876,12 @@ msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
 
 msgid "Open the market shop"
 msgstr "Mở cửa hàng chợ"
+
+msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
+msgstr "Mở chuồng ở trang trại: thẻ Mở rộng làm nó to hơn, bằng tiền và vật liệu."
+
+msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
+msgstr "Mở chuồng ở trang trại: thẻ Mở rộng, Mua: thêm một con, khi còn chỗ."
 
 msgid "Open the river"
 msgstr "Mở sông"
@@ -9522,6 +9534,9 @@ msgstr "mua một phần %s (cửa hàng Tama · Vùng nước, hoặc văn phò
 msgid "buy it from the trade ships"
 msgstr "mua từ tàu buôn"
 
+msgid "buy_animals"
+msgstr "buy_animals"
+
 msgid "care"
 msgstr "care"
 
@@ -9557,6 +9572,9 @@ msgstr "mỗi chỗ giúp hàng chờ thêm %d giây"
 
 msgid "earn"
 msgstr "earn"
+
+msgid "expand_pen"
+msgstr "expand_pen"
 
 msgid "export"
 msgstr "export"

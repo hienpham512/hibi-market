@@ -1482,6 +1482,9 @@ msgstr "사기"
 msgid "Buy %d goods from the trade ship"
 msgstr "무역선에서 물건 %d개 사기"
 
+msgid "Buy %d more animals for your %s"
+msgstr "동물 %d마리를 더 사서 %s에 넣기"
+
 msgid "Buy %d more farm plots"
 msgstr "밭을 %d칸 더 사기"
 
@@ -4842,6 +4845,9 @@ msgstr "과자 공방에서 모찌 만들기"
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "마을을 옛날처럼 아름답게 만들면, 큰 등불을 다시 밝힐 수 있어요."
 
+msgid "Make your %s bigger (its Grow tab)"
+msgstr "%s 넓히기 (확장 탭)"
+
 msgid "Makes"
 msgstr "만드는 것"
 
@@ -5870,6 +5876,12 @@ msgstr "시장을 한 번 열면 여기에 보여요."
 
 msgid "Open the market shop"
 msgstr "시장 가게 열기"
+
+msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
+msgstr "농장의 우리를 열기: 확장 탭에서 돈과 재료로 넓혀요."
+
+msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
+msgstr "농장의 우리를 열기: 확장 탭에서 구매: 자리가 있으면 한 마리 더."
 
 msgid "Open the river"
 msgstr "강 열기"
@@ -9522,6 +9534,9 @@ msgstr "%s 구역을 사세요 (타마 상점 · 물가, 또는 토지 사무소
 msgid "buy it from the trade ships"
 msgstr "무역선에서 사세요"
 
+msgid "buy_animals"
+msgstr "buy_animals"
+
 msgid "care"
 msgstr "care"
 
@@ -9557,6 +9572,9 @@ msgstr "좌석마다 줄이 %d초 더 기다려요"
 
 msgid "earn"
 msgstr "earn"
+
+msgid "expand_pen"
+msgstr "expand_pen"
 
 msgid "export"
 msgstr "export"

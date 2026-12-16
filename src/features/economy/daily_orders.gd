@@ -62,6 +62,10 @@ static func measure(state: GameState, what: String, arg: String) -> int:
 			return Books.found(state, "animals")
 		"atmosphere":
 			return state.atmosphere
+		"pen_size":  # (D950: how many times that pen was made bigger)
+			return int(state.pen_size.get(arg, 0))
+		"pen_animals":  # (D950: the animals in that pen)
+			return MarketRules.pen(state, arg).size() if state.farm_built.has(arg) else 0
 	return 0
 
 
@@ -319,6 +323,20 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 			if bool(has_work[job]) and game.staff_on_job(job) == 0:
 				grow.call("hire_job", "job", job, 1)
 	grow.call("plots", "plots", "", 2)
+	# D950 (the owner: "the challenges can ask to expand an animal pen or buy more animals, only when possible"): one pen
+	# whose next size the town's level allows; one with room for more animals (as many as it has room for, 1-3)
+	var pens: Array = game.farm_built.keys().filter(func(k: Variant) -> bool: return MarketRules.ANIMALS.has(String(k)))
+	pens.shuffle()
+	for pk: Variant in pens:
+		var nxt: Dictionary = MarketRules.next_pen_step(game, String(pk))
+		if not nxt.is_empty() and lv >= int(nxt.level):
+			grow.call("expand_pen", "pen_size", String(pk), 1)  # (counted from where it is: one step bigger)
+			break
+	for pk2: Variant in pens:
+		var room: int = MarketRules.pen_capacity(game, String(pk2)) - MarketRules.pen(game, String(pk2)).size()
+		if room > 0:
+			grow.call("buy_animals", "pen_animals", String(pk2), mini(room, rng.randi_range(1, 3)))  # (that many more)
+			break
 	if not game.waters_open.is_empty():
 		grow.call("new_fish", "fish_kinds", "", 1)
 	grow.call("new_animal", "animal_kinds", "", 1)

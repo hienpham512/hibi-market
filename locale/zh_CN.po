@@ -1482,6 +1482,9 @@ msgstr "购买"
 msgid "Buy %d goods from the trade ship"
 msgstr "从贸易船购买%d件货物"
 
+msgid "Buy %d more animals for your %s"
+msgstr "再买%d只动物放进你的%s"
+
 msgid "Buy %d more farm plots"
 msgstr "再买%d块农田"
 
@@ -4842,6 +4845,9 @@ msgstr "在点心坊做麻糬"
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "让小镇像从前一样美丽，我们就能再次点亮大灯笼。"
 
+msgid "Make your %s bigger (its Grow tab)"
+msgstr "扩建你的%s（扩建页）"
+
 msgid "Makes"
 msgstr "可制作"
 
@@ -5870,6 +5876,12 @@ msgstr "打开一次集市，这里就会显示你的店铺。"
 
 msgid "Open the market shop"
 msgstr "打开市场商店"
+
+msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
+msgstr "打开农场的圈舍：扩建页用钱和材料扩大它。"
+
+msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
+msgstr "打开农场的圈舍：扩建页点“购买”，有空位就再加一只。"
 
 msgid "Open the river"
 msgstr "开放河流"
@@ -9522,6 +9534,9 @@ msgstr "买下%s的一块（珠的商店·水域，或土地所）"
 msgid "buy it from the trade ships"
 msgstr "从贸易船购买"
 
+msgid "buy_animals"
+msgstr "buy_animals"
+
 msgid "care"
 msgstr "care"
 
@@ -9557,6 +9572,9 @@ msgstr "每个座位让排队多等%d秒"
 
 msgid "earn"
 msgstr "earn"
+
+msgid "expand_pen"
+msgstr "expand_pen"
 
 msgid "export"
 msgstr "export"
