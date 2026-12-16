@@ -1794,9 +1794,6 @@ msgstr "Vena d'argilla"
 msgid "Clear"
 msgstr "Sereno"
 
-msgid "Clear an area beside it first."
-msgstr "Ripulisci prima una zona accanto."
-
 msgid "Clear cold nights by the lake"
 msgstr "Notti limpide e fredde vicino al lago"
 
@@ -1899,14 +1896,35 @@ msgstr "Clicca il laboratorio, scegli la ricetta, raccogli quando è pronto."
 msgid "Click the workshop that makes it: its sign shows what it makes."
 msgstr "Clicca il laboratorio che lo produce: l'insegna mostra cosa fa."
 
+msgid "Click to buy"
+msgstr "Clicca per comprare"
+
+msgid "Click to choose or unchoose"
+msgstr "Clicca per scegliere o togliere"
+
+msgid "Click to claim"
+msgstr "Clicca per riscuotere"
+
 msgid "Click to give it a name"
 msgstr "Clicca per dargli un nome"
+
+msgid "Click to go there"
+msgstr "Clicca per andarci"
+
+msgid "Click to hire"
+msgstr "Clicca per assumere"
+
+msgid "Click to load it"
+msgstr "Clicca per caricarla"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Clicca per spostare l'ora avanti o indietro (con monete)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Clicca per incollare · Esc annulla"
+
+msgid "Click to place it"
+msgstr "Clicca per posizionarlo"
 
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Clicca per metterla sul tuo terreno; le lanterne brillano di notte e attirano gli spiriti."
@@ -1920,8 +1938,23 @@ msgstr "Clicca per posare · R ruota · clic destro o Esc per rimettere"
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Clicca per metterlo qui · R lo ruota · × o Esc per smettere"
 
+msgid "Click to see details"
+msgstr "Clicca per i dettagli"
+
 msgid "Click to see how"
 msgstr "Clicca per vedere come"
+
+msgid "Click to sell one"
+msgstr "Clicca per venderne uno"
+
+msgid "Click to take it in hand and use it"
+msgstr "Clicca per prenderlo in mano e usarlo"
+
+msgid "Click to trade"
+msgstr "Clicca per scambiare"
+
+msgid "Click to wish for it"
+msgstr "Clicca per desiderarlo"
 
 msgid "Click water you own with a rod, wait for the bite, click."
 msgstr "Clicca la tua acqua con una canna, aspetta l'abboccata, clicca."
@@ -2582,6 +2615,9 @@ msgstr "Tutti i capitoli"
 
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Tutte le casse caricate! Un premio in kokorozuke."
+
+msgid "Every crate loaded: the bonus is yours."
+msgstr "Tutte le casse caricate: il bonus è tuo."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Ogni decorazione e attrazione aggiunge atmosfera."
@@ -4539,6 +4575,9 @@ msgstr "Carica %d casse sulla nave mercantile"
 msgid "Load all"
 msgstr "Tutto"
 
+msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgstr "Carica tutte le casse: un bonus di %d kokorozuke e un seme raro."
+
 msgid "Load everything"
 msgstr "Carica tutto"
 
@@ -5591,6 +5630,9 @@ msgstr "Apri Decorazioni e scegline una (ciò che possiedi è in Posseduti)."
 
 msgid "Open Tama's store"
 msgstr "Apri il negozio di Tama"
+
+msgid "Open an area beside it first."
+msgstr "Apri prima un'area accanto."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Apri ognuno di quei negozi: Allestisci per riempire lo scaffale, Personale per dargli un venditore."

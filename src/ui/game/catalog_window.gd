@@ -304,6 +304,11 @@ var _switching: bool = false  # (D843: a new section is being shown: nothing hol
 
 func _hover_hold() -> bool:
 	var hovered: Control = get_viewport().gui_get_hovered_control()
+	# (D846, the owner: "choosing on this window doesn't show what is chosen": the card just clicked is under the mouse,
+	# so the hold kept the old cards (the old ticks) while the count above changed: never right after a click)
+	if Time.get_ticks_msec() - clicked_at < int(HOVER_HOLD * 1000.0) + 500:
+		_held_since = -1.0
+		return false
 	if hovered == null or _scroll == null or not _scroll.is_ancestor_of(hovered):  # (D843: only the list's cards hold
 		_held_since = -1.0  # it, never the section tabs or the title row)
 		return false
@@ -343,6 +348,7 @@ func _rebuild() -> void:
 	_grid = fresh_grid  # (the tab's fill writes into the stage: card(), row(), note()…)
 	_rows = fresh_rows
 	_head = fresh_head
+	click_hint = ""
 	(tabs[tab][2] as Callable).call(self)
 	_head = null
 	# (D490: the sticky header: swapped only when what it shows changed, so a click on it is never lost)
@@ -513,6 +519,11 @@ static func _signature(nodes: Array[Node]) -> String:
 ## Polish-01 item 38: when set, every card whose picture is a known thing gets a small "i" in its corner that opens
 ## its details (info_for(icon id) returns false for ids it doesn't know: no "i" then).
 var info_for: Callable
+## D846 (the owner: "hovering something clickable shows a tooltip: click to see details; in Tama's store, click to
+## buy"): what a click on this section's cards does, under each enabled card's name in its tooltip ("" none). Set by
+## the section's fill (reset before each fill). A card with no action of its own (Callable()) and details opens its
+## details when clicked, its tooltip saying so.
+var click_hint: String = ""
 
 
 ## D451 (the owner 13 Dec: "in the store, every item card needs a details button"): `details`, when given, is what
@@ -522,10 +533,23 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	var b := Button.new()
 	if not enabled and _is_level_line(sub):
 		b.set_meta(&"locked", true)
-	if details.is_valid() or (info_for.is_valid() and bool(info_for.call(icon_id, true))):
+	var has_details: bool = details.is_valid() or (info_for.is_valid() and bool(info_for.call(icon_id, true)))
+	var hint: String = click_hint
+	if not action.is_valid():  # (D846: no action of its own: a click opens its details, when it has any)
+		if has_details:
+			action = func() -> void:
+				if details.is_valid():
+					details.call()
+				else:
+					info_for.call(icon_id, false)
+			hint = tr("Click to see details")
+		else:
+			action = func() -> void: pass
+			hint = ""
+	if has_details:
 		var i := Button.new()
 		i.text = "i"
-		i.tooltip_text = tr("Details")
+		i.tooltip_text = tr("Click to see details")
 		i.focus_mode = Control.FOCUS_NONE
 		i.custom_minimum_size = Vector2(22, 22)
 		i.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
@@ -546,7 +570,7 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 				info_for.call(icon_id, false))
 		b.add_child(i)
 	b.custom_minimum_size = CARD
-	b.tooltip_text = name_text
+	b.tooltip_text = name_text + ("\n" + hint if enabled and not hint.is_empty() else "")
 	b.disabled = not enabled
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

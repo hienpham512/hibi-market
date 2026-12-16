@@ -15,7 +15,7 @@ extends RefCounted
 ##                                          one use of its tool, its finds; the chest under it shows
 ##   mountain_chest {area}                  the area's chest, once its hiding object is cleared
 ##   mountain_catch {area}                  the area's rare animal (the net), once a game day, once half is cleared
-##   mountain_open {area}                   the next area: beside a cleared one, a permit, the Town level
+##   mountain_open {area}                   the next area: beside an open one (D847), a permit, the Town level
 ##   permit_request {} · permit_collect {}  a Mountain permit drawn up at the town hall (coins, kokorozuke,
 ##                                          materials, a wait), like a land deed
 
@@ -254,12 +254,13 @@ static func animal_out(state: GameState, area: int) -> bool:
 		and int((_m(state).get("caught", {}) as Dictionary).get(str(area), -1)) != int(state.today.get("day", 0))
 
 
-## The areas that can be opened next: beside a cleared one, not open.
+## The areas that can be opened next: beside an open one, not open.
+## D847 (the owner: "got the permit but still can't clear the mountain"): the next area needed the one beside it
+## cleared to the last object first (hundreds of swings), which the permit's card never made clear: the permit and the
+## Town level are the gate now; any area beside an open one can be opened.
 static func openable(state: GameState) -> Array[int]:
 	var out: Array[int] = []
 	for a: Variant in _m(state).get("open", []):
-		if not area_done(state, int(a)):
-			continue
 		for n: int in neighbours(int(a)):
 			if not is_open(state, n) and not out.has(n):
 				out.append(n)

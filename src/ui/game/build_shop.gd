@@ -57,6 +57,7 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 				continue
 			any = true
 			var entry: Dictionary = e
+			win.click_hint = GameLanguage.t("Click to place it")  # (D846)
 			win.card(String(e.icon), String(e.name), "×%d" % maxi(0, have), true, func() -> void:
 				win.close()
 				on_pick.call(entry), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
@@ -120,6 +121,7 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 		if not String(e.get("what", "")).is_empty():
 			what_line(oc, String(e.what))
 		return
+	win.click_hint = GameLanguage.t("Click to buy")  # (D846)
 	var c: Button = win.card(String(e.icon), String(e.name), sub, not locked and blocked.is_empty(), func() -> void:
 		BuyPopup.ask(play.hud, {"icon": String(entry.icon), "title": String(entry.name), "owned": int(entry.get("owned", 0)),
 			"price": int(entry.price), "coins": play.game.coins, "most": 1 if String(entry.key).get_slice(":", 0) in ["building", "plot"] else 99,

@@ -5444,7 +5444,7 @@ func _storehouse_goods(w: CatalogWindow) -> void:
 	for item: ItemData in _sorted_items(-1):
 		if game.count(item.id) > 0:
 			any = true
-			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, func() -> void: pass)
+			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, Callable())
 	if not any:
 		w.note(tr("Empty. Plant crops on the farm's fields, then make products in the workshops."))
 
@@ -5480,12 +5480,13 @@ func _storehouse_kind(w: CatalogWindow, section: String) -> void:
 	for item: ItemData in _sorted_items(-1):
 		if game.count(item.id) > 0 and _storehouse_section(item) == section:
 			any = true
-			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, func() -> void: pass)
+			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, Callable())
 	if not any:
 		w.note(tr("Nothing of this kind in the storehouse yet."))
 
 
 func _storehouse_seeds(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to take it in hand and use it")  # (D846)
 	var any: bool = false
 	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
 		var n: int = int(game.seeds.get(String(item.id), 0))
@@ -5510,6 +5511,7 @@ func _storehouse_seeds(w: CatalogWindow) -> void:
 
 
 func _storehouse_decor(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to place it")  # (D846)
 	var any: bool = false
 	for key: String in game.decor_owned:
 		var e: Dictionary = _entry_for_key(key)
@@ -5549,6 +5551,7 @@ func open_shop() -> void:
 					continue
 				var entry: Dictionary = e
 				var locked: bool = int(e.unlock) > game.level
+				win.click_hint = tr("Click to buy")  # (D846)
 				win.card("catalog_" + String(e.id), tr(String(e.name)),
 					(tr("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.cost),
 					not locked and game.coins >= int(e.cost), func() -> void: _buy(entry))])
@@ -7412,6 +7415,7 @@ func open_tool_shop(forest: bool = false, highlight: String = "") -> void:
 ## Polish-03 #15 (the owner: "tools are consumables: each has a number of uses and is bought in stacks"): each tool with
 ## the uses the player has left, bought several at a time in the quantity pop-up.
 func _tool_tools(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	var tools: Array = game.farm_item_types.values().filter(func(f: FarmItemData) -> bool: return f.effect == FarmItemData.Effect.TOOL)
 	tools.sort_custom(func(a: FarmItemData, b: FarmItemData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.price < b.price))
 	for f: FarmItemData in tools:
@@ -7498,6 +7502,7 @@ func close_window() -> void:
 
 
 func _store_seeds(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	var season: String = Weather.season_of(game.now()).to_lower()
 	# (D434, the owner 13 Dec: "in the store, the seeds that can be planted first, then the ones locked by level, then
 	# the ones not in season")
@@ -7536,6 +7541,7 @@ func _store_seeds(w: CatalogWindow) -> void:
 
 ## D417: Tama's rare corner: rare seeds (a packet) and rare trees, paid with the night customers' tips (kokorozuke).
 func _rare_cards(w: CatalogWindow, kind: String) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	w.note(tr("Rare corner · paid with kokorozuke (night tips): you have %d") % game.kokorozuke)
 	if kind == "seed":
 		for item: ItemData in RareSeeds.rare_crops(game):
@@ -7580,6 +7586,7 @@ func _buy_seeds(crop: ItemData, packets: int = 1) -> void:
 
 
 func _store_items(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	for f: FarmItemData in game.farm_item_types.values():
 		if f.effect == FarmItemData.Effect.TOOL:
 			continue  # (polish-01 item 28: tools are Iwao's, at the tool shop)
@@ -7623,6 +7630,7 @@ func _store_animals(w: CatalogWindow) -> void:
 ## bought yet (the ones there fully upgraded first; the one bought placed first). The ones for sale first, then the ones
 ## waiting on an upgrade, then those for later levels. Upgrades and animals are in each building's own window.
 func _build_cards(w: CatalogWindow, animals: bool) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	var rows: Array = []
 	for d: FarmBuildingData in MarketRules.farm_buildings():
 		if (d.kind == "pen") != animals:
@@ -7719,6 +7727,7 @@ func _tree_icon(t: TreeData) -> String:
 
 
 func _store_decor(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	for e: Dictionary in catalog.entries:
 		if String(e.kind) != "decor":
 			continue
@@ -7730,6 +7739,7 @@ func _store_decor(w: CatalogWindow) -> void:
 
 
 func _store_sell(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to sell one")  # (D846)
 	var any: bool = false
 	for item: ItemData in _sorted_items(-1):
 		var n: int = game.count(item.id)
@@ -8291,6 +8301,7 @@ func _fill_ticket_office(w: CatalogWindow) -> void:
 ## D839: the sea glass exchange: the island's own currency (gathered on its beaches, left by the sea's spirits at the
 ## temples at night, from the islet shrine) for its rare things.
 func _fill_sea_glass_exchange(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to trade")  # (D846)
 	w.note(tr("You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples.") % game.count(&"sea_glass"))
 	for k: int in IslandRules.TRADES.size():
 		var t: Array = IslandRules.TRADES[k]
@@ -8480,6 +8491,7 @@ func _temple_markers() -> void:
 
 
 func _fill_wishes(w: CatalogWindow, kind: int) -> void:
+	w.click_hint = tr("Click to wish for it")  # (D846)
 	var left: int = WishRules.wishes_left(game)
 	w.header(Icons.amount("kokorozuke", Money.t(tr("Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d")) % [game.kokorozuke, left], 24.0, Color(0.7, 0.85, 1.0)))
 	for item: ItemData in _sorted_items(kind):
@@ -9043,6 +9055,7 @@ static func _free_key_of(node_name: String) -> String:
 
 
 func _store_trees(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to buy")  # (D846)
 	for t: TreeData in _sorted_trees():
 		var locked: bool = t.unlock_level > game.level
 		var have: int = int(game.saplings.get(String(t.id), 0))
@@ -10072,6 +10085,7 @@ static func staff_portrait(id: String) -> String:
 
 
 func _staff_tab(w: CatalogWindow, role: int) -> void:
+	w.click_hint = tr("Click to hire")  # (D846)
 	# (D530: By day | By night, kept over the list; D638, the owner: "it should show which one is chosen": the chosen
 	# one lit, as Hired's filters)
 	var seg: HBoxContainer = _seg([["day", tr("By day")], ["moon", tr("By night")]], 1 if _staff_night else 0,
@@ -11659,6 +11673,8 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 6)
 				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
 				_refresh_window(), Color("ffd27a") if claimable else (Color("8fd694") if done else Color(UiPanel.TEXT, 0.7)))
+		if claimable:  # (D846)
+			c.tooltip_text += "\n" + tr("Click to claim")
 		# (D802, the owner: "the bottom text has to be inside the card"): the crest's card a little taller, its words in it
 		c.custom_minimum_size = CatalogWindow.CARD + Vector2(0, 22)
 		# (D780, the owner: "drawn, Japanese style, all of them": the card's line icon gives way to the achievement's crest)
@@ -12045,6 +12061,7 @@ func open_challenges_book(at: int = 0) -> void:
 
 
 func _book_today(win: CatalogWindow) -> void:
+	win.click_hint = tr("Click to see how")  # (D846)
 	var tasks: Array = game.day_orders.get("tasks", [])
 	for i: int in tasks.size():
 		var t: Dictionary = tasks[i]
@@ -13289,7 +13306,7 @@ func _mountain_area_card(p: PlaceBase, area: int) -> void:
 		var permits: int = game.count(&"mountain_permit")
 		b.wish("mountain_permit", permits, 1, [["star", tr("Level %d") % lv]])
 		if not ok_area:
-			b.text(tr("Clear an area beside it first."))
+			b.text(tr("Open an area beside it first."))
 		b.action("land", tr("Open"), func() -> void:
 			var res: BackendResult = await ask(&"mountain_open", {"area": area})
 			if res.accepted:
@@ -15283,6 +15300,7 @@ func open_home_info(slot: BuildingSlot, p: PlaceBase = null) -> void:
 
 
 func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
+	w.click_hint = tr("Click to see details")  # (D846)
 	var here: Array[String] = _home_residents(slot)
 	if here.is_empty():
 		w.note(tr("Nobody lives here yet: someone moves in soon while there is room."))
@@ -16354,6 +16372,7 @@ func _boats_away_note(win: CatalogWindow) -> bool:
 
 
 func _fill_boats_import(win: CatalogWindow) -> void:
+	win.click_hint = tr("Click to buy")  # (D846)
 	if _boats_away_note(win):
 		return
 	win.search_box(tr("Search goods"))
@@ -16406,6 +16425,7 @@ func _fill_boats_export(win: CatalogWindow) -> void:
 
 
 func _fill_boats_requests(win: CatalogWindow) -> void:
+	win.click_hint = tr("Click to choose or unchoose")  # (D846)
 	var next: Array = Ships.requests_next(game)
 	win.search_box(tr("Search goods"))
 	win.header(_wrapped(tr("Choose up to %d goods: next time the boats bring three times as many of each.") % Ships.MOST_REQUESTS
@@ -16444,16 +16464,23 @@ func _ship_tab(w: CatalogWindow, ship: String) -> void:
 	if ship == "cargo":
 		w.note(tr("Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."))
 		var list: Array = Ships.crates(game)
+		# (D848, the owner: "loading a cargo crate should give a reward": what each pays on its card, the bonus for all)
+		var bonus_got: bool = bool((game.ships.get("cargo", {}) as Dictionary).get("bonus", false))
+		w.note((tr("Every crate loaded: the bonus is yours.") if bonus_got else tr("Load every crate: a bonus of %d kokorozuke and a rare seed.") % Ships.ALL_CRATES_KOKOROZUKE))
+		w.click_hint = tr("Click to load it")
 		for i: int in list.size():
 			var e: Dictionary = list[i]
 			var item: ItemData = game.items.get(StringName(String(e.item))) as ItemData
 			var have: int = game.count(StringName(String(e.item)))
 			var idx: int = i
+			var pay: int = Ships.crate_coins(game, e)
 			w.card(String(e.item), "%s ×%d" % [tr(item.display_name) if item != null else String(e.item), int(e.count)],
-				tr("Loaded") if bool(e.filled) else "%d / %d" % [have, int(e.count)], not bool(e.filled) and have >= int(e.count), func() -> void:
+				(tr("Loaded") + Money.t("  ·  +%d銭") % pay) if bool(e.filled) else "%d / %d" % [have, int(e.count)] + Money.t("  ·  +%d銭") % pay,
+				not bool(e.filled) and have >= int(e.count), func() -> void:
 					var r: BackendResult = await ask(&"fill_crate", {"index": idx})
 					if r.accepted:
-						_sound(&"knock")
+						_sound(&"coin")
+						hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 5)
 						hud.toast(tr("Crate loaded") + Money.t("  +%d銭") % int(r.data.coins))
 						if bool(r.data.all):
 							_sound(&"fanfare")
@@ -16554,7 +16581,7 @@ func _news_tab(w: CatalogWindow) -> void:
 			return tr(item.display_name) if item != null else id)))
 	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
 		if String(item.season) == season:
-			w.card(String(item.id), tr(item.display_name), tr("In season"), true, func() -> void: pass, Color("8fd694"))
+			w.card(String(item.id), tr(item.display_name), tr("In season"), true, Callable(), Color("8fd694"))
 	var day: int = game.market_days
 	for d: int in 7:
 		if Extras.is_fair(day + d):
@@ -16993,6 +17020,7 @@ func open_my_places() -> void:
 
 
 func _my_places(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to go there")  # (D846)
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.layout == null:
 		w.note(tr("Open the market once to see your places here."))

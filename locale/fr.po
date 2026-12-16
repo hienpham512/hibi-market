@@ -1794,9 +1794,6 @@ msgstr "Filon d'argile"
 msgid "Clear"
 msgstr "Dégagé"
 
-msgid "Clear an area beside it first."
-msgstr "Dégagez d'abord une zone voisine."
-
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
 
@@ -1899,14 +1896,35 @@ msgstr "Cliquez l'atelier qui le fait, choisissez la recette, récoltez une fois
 msgid "Click the workshop that makes it: its sign shows what it makes."
 msgstr "Cliquez l'atelier qui le fabrique : son enseigne montre ce qu'il fait."
 
+msgid "Click to buy"
+msgstr "Cliquer pour acheter"
+
+msgid "Click to choose or unchoose"
+msgstr "Cliquer pour choisir ou retirer"
+
+msgid "Click to claim"
+msgstr "Cliquer pour réclamer"
+
 msgid "Click to give it a name"
 msgstr "Cliquez pour lui donner un nom"
+
+msgid "Click to go there"
+msgstr "Cliquer pour y aller"
+
+msgid "Click to hire"
+msgstr "Cliquer pour embaucher"
+
+msgid "Click to load it"
+msgstr "Cliquer pour la charger"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Cliquez pour avancer ou reculer l'heure (contre des pièces)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Cliquez pour coller · Échap annule"
+
+msgid "Click to place it"
+msgstr "Cliquer pour le placer"
 
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Cliquez pour la poser sur votre terrain ; les lanternes brillent la nuit et attirent les esprits."
@@ -1920,8 +1938,23 @@ msgstr "Cliquez pour poser · R tourner · clic droit ou Échap pour reposer"
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Cliquez pour le poser ici · R le tourne · × ou Échap pour arrêter"
 
+msgid "Click to see details"
+msgstr "Cliquer pour voir les détails"
+
 msgid "Click to see how"
 msgstr "Cliquez pour voir comment"
+
+msgid "Click to sell one"
+msgstr "Cliquer pour en vendre un"
+
+msgid "Click to take it in hand and use it"
+msgstr "Cliquer pour le prendre en main et l'utiliser"
+
+msgid "Click to trade"
+msgstr "Cliquer pour échanger"
+
+msgid "Click to wish for it"
+msgstr "Cliquer pour le souhaiter"
 
 msgid "Click water you own with a rod, wait for the bite, click."
 msgstr "Cliquez votre eau avec une canne, attendez la touche, cliquez."
@@ -2582,6 +2615,9 @@ msgstr "Tous les chapitres"
 
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Toutes les caisses sont chargées ! Une prime en kokorozuke."
+
+msgid "Every crate loaded: the bonus is yours."
+msgstr "Toutes les caisses sont chargées : le bonus est à vous."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Chaque décoration et attraction ajoute de l'ambiance."
@@ -4539,6 +4575,9 @@ msgstr "Chargez %d caisses sur le navire marchand"
 msgid "Load all"
 msgstr "Tout"
 
+msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgstr "Chargez toutes les caisses : un bonus de %d kokorozuke et une graine rare."
+
 msgid "Load everything"
 msgstr "Tout charger"
 
@@ -5591,6 +5630,9 @@ msgstr "Ouvrez Décorations et choisissez-en une (ce que vous possédez attend d
 
 msgid "Open Tama's store"
 msgstr "Ouvrir la boutique de Tama"
+
+msgid "Open an area beside it first."
+msgstr "Ouvrez d'abord une zone voisine."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Ouvrez chacune de ces boutiques : Préparer pour remplir l'étal, Personnel pour lui donner un vendeur."

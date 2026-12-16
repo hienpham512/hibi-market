@@ -1794,9 +1794,6 @@ msgstr "Mạch đất sét"
 msgid "Clear"
 msgstr "Trời quang"
 
-msgid "Clear an area beside it first."
-msgstr "Hãy dọn khu bên cạnh trước."
-
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
@@ -1899,14 +1896,35 @@ msgstr "Nhấn xưởng làm ra nó, chọn công thức, thu khi xong."
 msgid "Click the workshop that makes it: its sign shows what it makes."
 msgstr "Nhấn vào xưởng làm ra nó: biển hiệu cho biết xưởng làm gì."
 
+msgid "Click to buy"
+msgstr "Nhấn để mua"
+
+msgid "Click to choose or unchoose"
+msgstr "Nhấn để chọn hoặc bỏ chọn"
+
+msgid "Click to claim"
+msgstr "Nhấn để nhận"
+
 msgid "Click to give it a name"
 msgstr "Bấm để đặt tên"
+
+msgid "Click to go there"
+msgstr "Nhấn để đến đó"
+
+msgid "Click to hire"
+msgstr "Nhấn để thuê"
+
+msgid "Click to load it"
+msgstr "Nhấn để chất hàng"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Nhấn để chỉnh giờ tới hoặc lui (tốn tiền)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Bấm để dán · Esc hủy"
+
+msgid "Click to place it"
+msgstr "Nhấn để đặt"
 
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Nhấn để đặt trên đất của bạn; đèn lồng sáng về đêm và gọi yêu quái tới."
@@ -1920,8 +1938,23 @@ msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất l�
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Bấm để đặt ở đây · R để xoay · × hoặc Esc để dừng đặt"
 
+msgid "Click to see details"
+msgstr "Nhấn để xem chi tiết"
+
 msgid "Click to see how"
 msgstr "Bấm để xem cách làm"
+
+msgid "Click to sell one"
+msgstr "Nhấn để bán một cái"
+
+msgid "Click to take it in hand and use it"
+msgstr "Nhấn để cầm lên và dùng"
+
+msgid "Click to trade"
+msgstr "Nhấn để đổi"
+
+msgid "Click to wish for it"
+msgstr "Nhấn để ước"
 
 msgid "Click water you own with a rod, wait for the bite, click."
 msgstr "Cầm cần nhấn vào nước của bạn, chờ cá cắn, nhấn."
@@ -2582,6 +2615,9 @@ msgstr "Mọi chương"
 
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Đã chất xong mọi thùng! Thưởng thêm kokorozuke."
+
+msgid "Every crate loaded: the bonus is yours."
+msgstr "Đã chất đủ mọi thùng: phần thưởng là của bạn."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Mỗi đồ trang trí và điểm tham quan đều thêm bầu không khí."
@@ -4539,6 +4575,9 @@ msgstr "Chất %d thùng lên tàu buôn"
 msgid "Load all"
 msgstr "Tất cả"
 
+msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgstr "Chất đủ mọi thùng: thưởng %d kokorozuke và một hạt giống hiếm."
+
 msgid "Load everything"
 msgstr "Chất tất cả"
 
@@ -5591,6 +5630,9 @@ msgstr "Mở Trang trí và chọn một món (đồ đã có nằm trong Đã c
 
 msgid "Open Tama's store"
 msgstr "Mở cửa hàng của Tama"
+
+msgid "Open an area beside it first."
+msgstr "Hãy mở một khu bên cạnh trước."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Mở từng cửa hàng đó: Bày hàng để lấp đầy kệ, Nhân viên để có người bán."

@@ -78,7 +78,8 @@ func test_chest_animal_next_area() -> void:
 	var wood: int = game.count(&"wood")
 	assert_true(_ask(&"mountain_chest", {"area": a}).accepted and game.count(&"wood") > wood, "a lot of materials")
 	assert_eq(_ask(&"mountain_chest", {"area": a}).error, &"not_ready", "once")
-	assert_eq(_ask(&"mountain_open", {"area": 1}).error, &"bad_request", "the next only beside a cleared area")
+	assert_eq(_ask(&"mountain_open", {"area": 0}).error, &"bad_request", "the next only beside an open area (D847)")
+	assert_true(MountainClear.openable(game).has(1), "beside the open one, even before it is cleared (D847)")
 	for o: Dictionary in MountainClear.objects(a):
 		if not MountainClear.is_cleared(game, a, int(o.i)):
 			_clear(a, int(o.i))

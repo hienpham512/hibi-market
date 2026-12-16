@@ -280,6 +280,13 @@ static func trader_stock(state: GameState) -> Array:
 	return stock
 
 
+## D848 (the owner: "loading a cargo crate should give a reward"): what a crate pays (shown on its card before it
+## is loaded): its goods' price × CRATE_PAY.
+static func crate_coins(state: GameState, e: Dictionary) -> int:
+	var it: ItemData = state.items.get(StringName(String(e.item))) as ItemData
+	return int(round((it.price if it != null else 5) * int(e.count) * CRATE_PAY))
+
+
 func _fill_crate(r: BackendRequest) -> BackendResult:
 	if not open(game) or not bool(phase("cargo", game.now()).docked):
 		return BackendResult.refuse("", &"not_ready")
@@ -293,8 +300,7 @@ func _fill_crate(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"missing_ingredients")
 	game.add_item(item, -n)
 	list[i].filled = true
-	var it: ItemData = game.items.get(item) as ItemData
-	var coins: int = int(round((it.price if it != null else 5) * n * CRATE_PAY))
+	var coins: int = crate_coins(game, list[i])
 	game.coins += coins
 	game.earn("crates", coins)
 	game.add_xp(4 + n)

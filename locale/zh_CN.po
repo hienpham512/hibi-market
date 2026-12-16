@@ -1794,9 +1794,6 @@ msgstr "黏土层"
 msgid "Clear"
 msgstr "晴"
 
-msgid "Clear an area beside it first."
-msgstr "先清理旁边的区域吧。"
-
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
@@ -1899,14 +1896,35 @@ msgstr "点击制作它的工坊，选择配方，完成后收取。"
 msgid "Click the workshop that makes it: its sign shows what it makes."
 msgstr "点制作它的作坊：招牌上画着它做什么。"
 
+msgid "Click to buy"
+msgstr "点击购买"
+
+msgid "Click to choose or unchoose"
+msgstr "点击选择或取消"
+
+msgid "Click to claim"
+msgstr "点击领取"
+
 msgid "Click to give it a name"
 msgstr "点击给它起名"
+
+msgid "Click to go there"
+msgstr "点击前往"
+
+msgid "Click to hire"
+msgstr "点击雇用"
+
+msgid "Click to load it"
+msgstr "点击装货"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "点击让时间前进或后退（需要钱）"
 
 msgid "Click to paste · Esc cancel"
 msgstr "点击粘贴 · Esc 取消"
+
+msgid "Click to place it"
+msgstr "点击放置"
 
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "点击放在自己的土地上；灯笼夜里发光，会引来妖怪。"
@@ -1920,8 +1938,23 @@ msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "点击放在这里 · R 旋转 · × 或 Esc 停止摆放"
 
+msgid "Click to see details"
+msgstr "点击查看详情"
+
 msgid "Click to see how"
 msgstr "点击查看做法"
+
+msgid "Click to sell one"
+msgstr "点击卖出一个"
+
+msgid "Click to take it in hand and use it"
+msgstr "点击拿在手上使用"
+
+msgid "Click to trade"
+msgstr "点击交换"
+
+msgid "Click to wish for it"
+msgstr "点击许愿"
 
 msgid "Click water you own with a rod, wait for the bite, click."
 msgstr "拿着钓竿点击你的水域，等咬钩后点击。"
@@ -2582,6 +2615,9 @@ msgstr "所有章节"
 
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "所有货箱都装好了！奖励心付。"
+
+msgid "Every crate loaded: the bonus is yours."
+msgstr "所有货箱已装好：奖励归你了。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "每件装饰和景点都会增加氛围。"
@@ -4539,6 +4575,9 @@ msgstr "往贸易船装%d个货箱"
 msgid "Load all"
 msgstr "全部"
 
+msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgstr "装好所有货箱：奖励%d心付和一颗稀有种子。"
+
 msgid "Load everything"
 msgstr "全部放入"
 
@@ -5591,6 +5630,9 @@ msgstr "打开“装饰”挑一个（已有的在“已拥有”里）。"
 
 msgid "Open Tama's store"
 msgstr "打开阿玉的店"
+
+msgid "Open an area beside it first."
+msgstr "请先开启旁边的区域。"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店员。"

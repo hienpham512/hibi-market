@@ -1794,9 +1794,6 @@ msgstr "Глиняный пласт"
 msgid "Clear"
 msgstr "Ясно"
 
-msgid "Clear an area beside it first."
-msgstr "Сначала расчистите соседний участок."
-
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
 
@@ -1899,14 +1896,35 @@ msgstr "Нажмите на мастерскую, выберите рецепт,
 msgid "Click the workshop that makes it: its sign shows what it makes."
 msgstr "Щёлкните мастерскую, которая это делает: на вывеске видно, что она делает."
 
+msgid "Click to buy"
+msgstr "Нажмите, чтобы купить"
+
+msgid "Click to choose or unchoose"
+msgstr "Нажмите, чтобы выбрать или убрать"
+
+msgid "Click to claim"
+msgstr "Нажмите, чтобы получить"
+
 msgid "Click to give it a name"
 msgstr "Нажмите, чтобы дать имя"
+
+msgid "Click to go there"
+msgstr "Нажмите, чтобы перейти"
+
+msgid "Click to hire"
+msgstr "Нажмите, чтобы нанять"
+
+msgid "Click to load it"
+msgstr "Нажмите, чтобы погрузить"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Щёлкните, чтобы перевести время вперёд или назад (за монеты)"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Нажмите, чтобы вставить · Esc — отмена"
+
+msgid "Click to place it"
+msgstr "Нажмите, чтобы поставить"
 
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "Щёлкните, чтобы поставить на своей земле; фонари светят ночью и манят духов."
@@ -1920,8 +1938,23 @@ msgstr "Нажмите, чтобы поставить · R — повернут�
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Щелчок — поставить сюда · R — повернуть · × или Esc — хватит"
 
+msgid "Click to see details"
+msgstr "Нажмите, чтобы узнать подробнее"
+
 msgid "Click to see how"
 msgstr "Нажмите, чтобы узнать как"
+
+msgid "Click to sell one"
+msgstr "Нажмите, чтобы продать одну"
+
+msgid "Click to take it in hand and use it"
+msgstr "Нажмите, чтобы взять в руки и использовать"
+
+msgid "Click to trade"
+msgstr "Нажмите, чтобы обменять"
+
+msgid "Click to wish for it"
+msgstr "Нажмите, чтобы загадать"
 
 msgid "Click water you own with a rod, wait for the bite, click."
 msgstr "Нажмите на свою воду с удочкой, дождитесь поклёвки, нажмите."
@@ -2582,6 +2615,9 @@ msgstr "Все главы"
 
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Все ящики погружены! Награда — кокородзукэ."
+
+msgid "Every crate loaded: the bonus is yours."
+msgstr "Все ящики погружены: награда ваша."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
@@ -4539,6 +4575,9 @@ msgstr "Погрузите %d ящиков на торговый корабль"
 msgid "Load all"
 msgstr "Всё"
 
+msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgstr "Погрузите все ящики: награда %d кокородзукэ и редкое семя."
+
 msgid "Load everything"
 msgstr "Загрузить всё"
 
@@ -5591,6 +5630,9 @@ msgstr "Откройте «Украшения» и выберите (купле�
 
 msgid "Open Tama's store"
 msgstr "Открыть лавку Тамы"
+
+msgid "Open an area beside it first."
+msgstr "Сначала откройте соседний участок."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Откройте каждую из этих лавок: «Выкладка», чтобы заполнить полку, «Работники», чтобы дать продавца."

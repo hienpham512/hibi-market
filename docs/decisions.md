@@ -8971,3 +8971,30 @@ and the map still zooms onto the part picked.
 The owner: "Take off in a store's Staff doesn't work". `assign_staff` with job "" (no job) went into the sellers'
 branch, which accepts only "store:<id>", so it was refused as a bad request and nothing happened. The sellers' check
 now applies only to a real job; "" (take off) is always allowed, for every staff member. test_staff checks it.
+
+## D846 — A window shows what was just chosen; clickable cards say what a click does (16 Dec 2026)
+The owner's screenshot (the Port's Requests: "Chosen: 1/3" over three cards marked chosen): "choosing on this window
+doesn't show what is chosen right". The card just clicked is under the mouse, and D829's hover hold (kept so a card's
+tooltip can show) held the old cards up to four seconds while the count above them changed. No hold within the hold's
+time after a click in the window now. And, the owner: "hovering something clickable shows a tooltip: click to see
+details; in Tama's store, click to buy": `CatalogWindow.click_hint`, set by each section (reset before its fill), goes
+under an enabled card's name in its tooltip: Click to buy (Tama's store, the shop, the build shop, the boats' imports,
+the trees, seeds, tools, rare seeds), Click to hire, Click to sell one, Click to trade, Click to wish for it, Click to
+place it, Click to take it in hand and use it, Click to choose or unchoose, Click to load it, Click to see how, Click to
+go there, Click to see details (people); an achievement ready says Click to claim. A card with no action of its own
+(`Callable()`: the storehouse's goods, the news's goods in season) opens its details when clicked, its tooltip saying
+so; the "i" says Click to see details.
+
+## D847 — The next mountain area opens beside any open one (16 Dec 2026)
+The owner's screenshot (a Mountain permit 1/1, Level 5 met, "Clear an area beside it first", Open greyed): "got the
+permit but still can't clear the mountain". The next area needed an area beside it cleared to the last object
+(hundreds of swings each), which nothing had made clear; the owner's save had the middle area open and nothing cleared.
+The permit and the Town level are the gate now: any area beside an open one can be opened (`MountainClear.openable`);
+the card says "Open an area beside it first." for the far ones. test_mountain_clear updated.
+
+## D848 — A cargo crate shows its reward (16 Dec 2026)
+The owner's screenshot (the cargo ship, every crate "Loaded"): "loading a cargo crate should give a reward". Loading
+already paid coins (its goods' price × 1.35) and XP, and every crate a bonus of kokorozuke and a rare seed, but only a
+passing toast said so. Each crate's card now shows what it pays (+n銭, before and after loading), a line above says the
+bonus for loading every crate (or that it is yours), and the coins fly to the purse with a coin sound when it loads.
+`Ships.crate_coins` is the one sum for the card and the rule.

@@ -1794,9 +1794,6 @@ msgstr "粘土の層"
 msgid "Clear"
 msgstr "晴れ"
 
-msgid "Clear an area beside it first."
-msgstr "まず隣の区域を整地しましょう。"
-
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
 
@@ -1899,14 +1896,35 @@ msgstr "作る工房をクリックし、作り方を選び、できたら受け
 msgid "Click the workshop that makes it: its sign shows what it makes."
 msgstr "それを作る作業場をクリック：看板に作るものが出ています。"
 
+msgid "Click to buy"
+msgstr "クリックで購入"
+
+msgid "Click to choose or unchoose"
+msgstr "クリックで選ぶ・外す"
+
+msgid "Click to claim"
+msgstr "クリックで受け取る"
+
 msgid "Click to give it a name"
 msgstr "クリックして名前をつける"
+
+msgid "Click to go there"
+msgstr "クリックでそこへ行く"
+
+msgid "Click to hire"
+msgstr "クリックで雇う"
+
+msgid "Click to load it"
+msgstr "クリックで積み込む"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "クリックで時間を進める・戻す（銭が要ります）"
 
 msgid "Click to paste · Esc cancel"
 msgstr "クリックで貼り付け・Escでやめる"
+
+msgid "Click to place it"
+msgstr "クリックで置く"
 
 msgid "Click to place it on land you own; lanterns glow at night and bring spirits."
 msgstr "自分の土地にクリックで置きます。提灯は夜に灯り、妖怪を呼びます。"
@@ -1920,8 +1938,23 @@ msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "クリックでここに置く · Rで回転 · ×かEscでやめる"
 
+msgid "Click to see details"
+msgstr "クリックで詳細を見る"
+
 msgid "Click to see how"
 msgstr "クリックでやり方を見る"
+
+msgid "Click to sell one"
+msgstr "クリックで1つ売る"
+
+msgid "Click to take it in hand and use it"
+msgstr "クリックで手に持って使う"
+
+msgid "Click to trade"
+msgstr "クリックで交換"
+
+msgid "Click to wish for it"
+msgstr "クリックで願う"
 
 msgid "Click water you own with a rod, wait for the bite, click."
 msgstr "釣り竿を持って自分の水辺をクリックし、食いついたらクリック。"
@@ -2582,6 +2615,9 @@ msgstr "すべての章"
 
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "全部の荷箱を積みました！心付けのご褒美です。"
+
+msgid "Every crate loaded: the bonus is yours."
+msgstr "すべての箱を積みました：ボーナスはあなたのもの。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "飾りや名所はどれも雰囲気を上げます。"
@@ -4539,6 +4575,9 @@ msgstr "交易船に木箱を%d個積む"
 msgid "Load all"
 msgstr "全部"
 
+msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgstr "すべての箱を積むと：心付%dとレアな種のボーナス。"
+
 msgid "Load everything"
 msgstr "すべて並べる"
 
@@ -5591,6 +5630,9 @@ msgstr "「飾り」を開いて選びます（持っている物は「所持品
 
 msgid "Open Tama's store"
 msgstr "タマのお店を開く"
+
+msgid "Open an area beside it first."
+msgstr "まず隣のエリアを開いてください。"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "それぞれのお店を開いて、準備で棚を満たし、スタッフで売り子をつけましょう。"
