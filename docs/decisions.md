@@ -9431,3 +9431,8 @@ The owner's screenshot (the tofu shop: its seller's name plate inside the buildi
 inside the building: staff need to stand in front". The seller's spot came from the level's buy distance (1.5–2.3 m),
 less than a big shop's depth: when the model's own front edge (PlaceBase._local_box, by its scale) is further out,
 the seller stands 0.55 m past it, beside the middle; and an upgraded (bigger) shop places its sellers again.
+
+## D910 — The day's challenges: the ones to do first (16 Dec 2026)
+The owner's screenshot (Orders of the day: four done ones on top, Sell 29 Tea leaves under them): "show the challenges
+not done first". The card's rows: the ones to do first, then the done ones with a reward still to claim, then the
+claimed ones (a stable order within each; each row keeps its own guide).

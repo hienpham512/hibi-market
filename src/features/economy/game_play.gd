@@ -12228,6 +12228,13 @@ func _show_day_orders() -> void:
 			var at: int = ti
 			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
 		rows.append(row)
+	# (D910, the owner: "show the challenges not done first"): to do first, then those with a reward to claim, then the
+	# claimed ones; each keeps its own guide
+	var rank := func(r: Dictionary) -> int:
+		if not bool(r.done):
+			return 0
+		return 1 if r.has("claim") else 2
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(rank.call(a)) < int(rank.call(b)))
 	var all: bool = DailyOrders.all_done(game)
 	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
 		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
