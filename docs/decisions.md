@@ -9682,3 +9682,13 @@ others; check how it really works". As the game does it: click a greyed-out plot
 the next plot bought, each dearer), it joins the field at once (till, plant); once the whole field is the player's,
 Land for sale's Place plots sets more anywhere on the farm land. The goal's Buy plots (and its step's →) now travels to
 the farm, centres on the next locked plot and points the arrow at it (the field all bought: Land for sale).
+
+## D945 — The animals' pictures from the owner's Tripo models (16 Dec 2026)
+The owner's screenshot (the wild hare caught: its realistic Blender picture): "the animals' icons and images are
+wrong: use the Tripo ones, except the bugs". The pictures follow the animals the player sees in the world: rendered
+(tools/blender/render_icon.py) from the Tripo models in assets/models/animals (chicken, cow, shiba, cat, duck, heron,
+goat, sheep, rabbit, boar piglet, deer, fox, macaque, squirrel, tanuki, white hare) and the wild hare's
+(assets/models/world/hare_a.glb, its good's picture "hare": the catch card, the storehouse) over the same files (D908's
+realistic renders replaced; their imports stand). The bugs keep theirs; the Amami hare, the gull and the serow have no
+Tripo model and keep theirs. render_icon.py now frames a rigged model by its posed mesh and leaves out a rig's helper
+shape (the Tripo files carry a hidden icosphere).

@@ -15,9 +15,16 @@ for i in range(0, len(args), 2):
             if o.type == "MESH" and o.parent is None:
                 o.scale = (o.scale.x * 4.0, o.scale.y, o.scale.z * 4.0)
     pts = []
+    dg = bpy.context.evaluated_depsgraph_get()
     for o in bpy.data.objects:
-        if o.type == "MESH":
-            pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+        if o.type == "MESH" and (o.name.startswith("Icosphere") or o.hide_render or not o.visible_get()):
+            o.hide_render = True  # (D945: a rig's helper shape: never framed, never drawn)
+            continue
+        if o.type == "MESH":  # (D945: the mesh as posed: a rigged Tripo animal's bounds are its skinned vertices)
+            ev = o.evaluated_get(dg)
+            me = ev.to_mesh()
+            pts += [ev.matrix_world @ v.co for v in me.vertices]
+            ev.to_mesh_clear()
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     centre, radius = (lo + hi) / 2, (hi - lo).length / 2
