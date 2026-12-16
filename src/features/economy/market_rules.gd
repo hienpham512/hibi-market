@@ -289,7 +289,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -2621,6 +2621,45 @@ func _rush(r: BackendRequest) -> BackendResult:
 		game.record(&"rush_make")
 	var out := _ok()
 	out.data = {"seconds": left}
+	return out
+
+
+## D850 (the owner: "a rush button for the animals too, and a rush all"): every animal of a pen still eating, made
+## ready now, for the sum of their rush prices, in coins or kokorozuke. payload: {pen, pay}
+static func pen_rush_price(state: GameState, id: String) -> Vector2i:
+	var total := Vector2i.ZERO
+	for i: int in pen(state, id).size():
+		if animal_state(state, id, i) == "eating":
+			total += rush_price(state, "animal", "%s:%d" % [id, i])
+	return total
+
+
+func _rush_pen(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pen", ""))
+	var pay := String(r.payload.get("pay", "coins"))
+	if not ANIMALS.has(id):
+		return _no(&"bad_request")
+	var price: Vector2i = pen_rush_price(game, id)
+	if price == Vector2i.ZERO:
+		return _no(&"not_ready")
+	if pay == "kokorozuke":
+		if game.kokorozuke < price.y:
+			return _no(&"not_enough_fox")
+		game.kokorozuke -= price.y
+	else:
+		if game.coins < price.x:
+			return _no(&"not_enough_coins")
+		game.coins -= price.x
+		game.spend("rush", price.x)
+	var list: Array = pen(game, id)
+	var n: int = 0
+	for i: int in list.size():
+		if animal_state(game, id, i) == "eating":
+			list[i] = game.now()
+			n += 1
+	game.record(&"rush")
+	var out := _ok()
+	out.data = {"count": n, "coins": price.x if pay != "kokorozuke" else 0}
 	return out
 
 

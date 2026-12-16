@@ -1767,6 +1767,9 @@ msgstr "Цитрусовый мармелад"
 msgid "Claim"
 msgstr "Забрать"
 
+msgid "Claim all"
+msgstr "Забрать всё"
+
 msgid "Claim all (%d)"
 msgstr "Забрать всё (%d)"
 
@@ -2606,6 +2609,9 @@ msgstr "Вечера у моста"
 
 msgid "Every animal pen"
 msgstr "Все загоны"
+
+msgid "Every animal still eating is ready at once."
+msgstr "Все животные, которые ещё едят, сразу готовы."
 
 msgid "Every challenge is done today."
 msgstr "Все задания на сегодня выполнены."
@@ -6623,6 +6629,9 @@ msgstr "Бегает по делам: носит товары между фер�
 
 msgid "Rush"
 msgstr "Ускорить"
+
+msgid "Rush all · %d銭"
+msgstr "Ускорить всё · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Ускорение дешевле на 5% за ранг."

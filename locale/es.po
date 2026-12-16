@@ -1767,6 +1767,9 @@ msgstr "Mermelada de cítricos"
 msgid "Claim"
 msgstr "Reclamar"
 
+msgid "Claim all"
+msgstr "Reclamar todo"
+
 msgid "Claim all (%d)"
 msgstr "Cobrar todo (%d)"
 
@@ -2606,6 +2609,9 @@ msgstr "Tardes cerca del puente"
 
 msgid "Every animal pen"
 msgstr "Todos los corrales"
+
+msgid "Every animal still eating is ready at once."
+msgstr "Todos los animales que aún comen quedan listos al instante."
 
 msgid "Every challenge is done today."
 msgstr "Todos los desafíos de hoy están hechos."
@@ -6623,6 +6629,9 @@ msgstr "Hace recados: lleva productos entre la granja y el mercado."
 
 msgid "Rush"
 msgstr "Acelerar"
+
+msgid "Rush all · %d銭"
+msgstr "Acelerar todo · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Acelerar cuesta un 5 % menos por rango."

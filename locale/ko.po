@@ -1767,6 +1767,9 @@ msgstr "감귤 마멀레이드"
 msgid "Claim"
 msgstr "받기"
 
+msgid "Claim all"
+msgstr "모두 받기"
+
 msgid "Claim all (%d)"
 msgstr "모두 받기 (%d)"
 
@@ -2606,6 +2609,9 @@ msgstr "다리 근처의 저녁"
 
 msgid "Every animal pen"
 msgstr "모든 동물 우리"
+
+msgid "Every animal still eating is ready at once."
+msgstr "아직 먹고 있는 동물이 모두 바로 준비됩니다."
 
 msgid "Every challenge is done today."
 msgstr "오늘의 도전을 모두 끝냈어요."
@@ -6623,6 +6629,9 @@ msgstr "심부름: 농장과 시장 사이에서 물건을 날라요."
 
 msgid "Rush"
 msgstr "서두르기"
+
+msgid "Rush all · %d銭"
+msgstr "모두 서두르기 · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "랭크마다 서두르기 비용이 5% 줄어요."

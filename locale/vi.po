@@ -1767,6 +1767,9 @@ msgstr "Mứt cam quýt"
 msgid "Claim"
 msgstr "Nhận"
 
+msgid "Claim all"
+msgstr "Nhận tất cả"
+
 msgid "Claim all (%d)"
 msgstr "Nhận tất cả (%d)"
 
@@ -2606,6 +2609,9 @@ msgstr "Buổi tối gần cây cầu"
 
 msgid "Every animal pen"
 msgstr "Mọi chuồng vật nuôi"
+
+msgid "Every animal still eating is ready at once."
+msgstr "Mọi con vật còn đang ăn sẽ xong ngay."
 
 msgid "Every challenge is done today."
 msgstr "Đã xong mọi thử thách hôm nay."
@@ -6623,6 +6629,9 @@ msgstr "Chạy việc vặt: mang hàng giữa trang trại và chợ."
 
 msgid "Rush"
 msgstr "Làm nhanh"
+
+msgid "Rush all · %d銭"
+msgstr "Làm nhanh tất cả · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Mỗi bậc làm gấp rẻ hơn 5%."

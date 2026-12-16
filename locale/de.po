@@ -1767,6 +1767,9 @@ msgstr "Zitrusmarmelade"
 msgid "Claim"
 msgstr "Abholen"
 
+msgid "Claim all"
+msgstr "Alle abholen"
+
 msgid "Claim all (%d)"
 msgstr "Alles abholen (%d)"
 
@@ -2606,6 +2609,9 @@ msgstr "Abends an der Brücke"
 
 msgid "Every animal pen"
 msgstr "Alle Tierställe"
+
+msgid "Every animal still eating is ready at once."
+msgstr "Alle Tiere, die noch fressen, sind sofort fertig."
 
 msgid "Every challenge is done today."
 msgstr "Alle heutigen Herausforderungen sind erledigt."
@@ -6623,6 +6629,9 @@ msgstr "Erledigt Botengänge: bringt Waren zwischen Hof und Markt."
 
 msgid "Rush"
 msgstr "Beschleunigen"
+
+msgid "Rush all · %d銭"
+msgstr "Alle beschleunigen · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "Beschleunigen kostet je Rang 5 % weniger."

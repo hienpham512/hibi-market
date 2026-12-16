@@ -9006,3 +9006,12 @@ c5_ducks "Build a chicken coop" (build_chicken_coop); their ids are kept, so a s
 finished. Chapter 6 asked for the first chicken coop: it asks for the duck house now (c6_coop: build_duck_house), so no
 task repeats and the ducks stay in the story; Kinzo's chapter 6 line and pictures speak of ducks and duck eggs. Both
 the bamboo grove and the coop open at level 2.
+
+## D850 — Rush in a pen's window, Rush all, and Claim all in Achievements (16 Dec 2026)
+The owner's screenshot (the Duck house window: three ducks eating, 4:52 each): "a rush button for the animals too, and
+a rush all; the same in achievements: a claim all button". A pen's Animals tab shows the Rush button (the lightning,
+the price, the coin: UiStyle.rush_button) under each animal still eating (the existing `rush {kind: animal}`), and
+"Rush all · n銭" beside Feed all and Collect all: a new request `rush_pen {pen, pay}` makes every animal still eating
+ready for the sum of their rush prices (`MarketRules.pen_rush_price`), in coins or kokorozuke; test_market_rules
+checks it. Achievements: "Claim all (n)" on top of every section claims every reward earned and not claimed, in any
+section, each through `claim_achievement`, one toast with the total.

@@ -1767,6 +1767,9 @@ msgstr "柑橘果酱"
 msgid "Claim"
 msgstr "领取"
 
+msgid "Claim all"
+msgstr "全部领取"
+
 msgid "Claim all (%d)"
 msgstr "全部领取（%d）"
 
@@ -2606,6 +2609,9 @@ msgstr "桥边的傍晚"
 
 msgid "Every animal pen"
 msgstr "所有动物棚舍"
+
+msgid "Every animal still eating is ready at once."
+msgstr "所有还在进食的动物立即完成。"
 
 msgid "Every challenge is done today."
 msgstr "今天的挑战全部完成。"
@@ -6623,6 +6629,9 @@ msgstr "跑腿：在农场和集市之间运货。"
 
 msgid "Rush"
 msgstr "加急"
+
+msgid "Rush all · %d銭"
+msgstr "全部加急 · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "每级加速花费少5%。"

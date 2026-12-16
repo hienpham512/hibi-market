@@ -184,6 +184,17 @@ func test_the_farm_grows() -> void:
 	assert_true(_ask(&"collect_animal", {"pen": "chicken_coop", "index": 0}).accepted and game.count(&"egg") == 1, "one egg, one chicken")
 	assert_true(_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1}).accepted and game.count(&"egg") == 2, "the rest")
 	assert_eq(MarketRules.animal_state(game, "chicken_coop", 0), "hungry", "hungry again")
+	# (D850: Rush all: every chicken still eating, ready now, for the sum of their prices)
+	assert_eq(_ask(&"rush_pen", {"pen": "chicken_coop", "pay": "coins"}).error, &"not_ready", "nobody eating: nothing to rush")
+	game.add_item(&"rice", 2)
+	_ask(&"feed_animal", {"pen": "chicken_coop", "index": -1})
+	var all_price: Vector2i = MarketRules.pen_rush_price(game, "chicken_coop")
+	assert_true(all_price.x > 0, "a price for the two eating")
+	var before: int = game.coins
+	var rushed: BackendResult = _ask(&"rush_pen", {"pen": "chicken_coop", "pay": "coins"})
+	assert_true(rushed.accepted and int(rushed.data.count) == 2 and game.coins == before - all_price.x, "both ready, paid once")
+	assert_eq(MarketRules.animal_state(game, "chicken_coop", 1), "ready", "ready now")
+	_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1})
 	var coins: int = game.coins
 	var bought: BackendResult = _ask(&"buy_animal", {"pen": "chicken_coop"})
 	assert_eq(bought.error, &"pen_full", "three is the coop's room")

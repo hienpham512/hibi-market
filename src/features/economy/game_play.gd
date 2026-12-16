@@ -3097,12 +3097,26 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 	UiStyle.kind(collect, &"primary")
 	collect.disabled = ready <= 0
 	collect.pressed.connect(func() -> void: _collect_animal(p, id, -1))
+	# D850 (the owner: "a rush button for the animals too, and a rush all"): every animal still eating, ready now
+	var all_price: Vector2i = MarketRules.pen_rush_price(game, id)
+	if all_price != Vector2i.ZERO:
+		var rush_all: Button = UiStyle.button(Money.t(tr("Rush all · %d銭")) % all_price.x, 12)
+		rush_all.tooltip_text = tr("Every animal still eating is ready at once.")
+		rush_all.disabled = game.coins < all_price.x
+		rush_all.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"rush_pen", {"pen": id, "pay": "coins"})
+			if r.accepted:
+				_sound(&"chime")
+				hud.toast(tr("Done now!"))
+				_refresh_window())
+		head.add_child(rush_all)
 	head.add_child(collect)
 	w.row(head)
 	if id == "fish_pond":
 		w.row(_pond_choice())
 	var places := HBoxContainer.new()  # (a place for each animal the pen holds: its state and time; the next free one: buy)
 	places.add_theme_constant_override(&"separation", 8)
+	var rush_buttons: Dictionary = {}  # (D850: place -> its Rush button)
 	for i: int in cap:
 		var box := PanelContainer.new()
 		box.custom_minimum_size = Vector2(70, 84)
@@ -3133,6 +3147,13 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 				pic.modulate = Color(1, 1, 1, 0.45)
 				var left: float = (1.0 - MarketRules.animal_progress(game, id, i)) * float(MarketRules.animal_seconds(game, id, i))
 				words = _time(int(ceil(left)))
+				var one: Vector2i = MarketRules.rush_price(game, "animal", "%s:%d" % [id, i])
+				if one != Vector2i.ZERO:  # (D850: this one ready now)
+					var rb: Button = UiStyle.rush_button(one.x)
+					rb.disabled = game.coins < one.x
+					var key: String = "%s:%d" % [id, i]
+					rb.pressed.connect(func() -> void: _rush(key, "animal", "coins"))
+					rush_buttons[i] = rb
 		elif i == list.size():
 			pic.texture = Icons.best("coin")
 			words = Money.t("%d銭") % MarketRules.next_animal_price(game, id)
@@ -3140,6 +3161,8 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 		var l: Label = _plain(words, 9, UiPanel.TEXT)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(l)
+		if rush_buttons.has(i):
+			col.add_child(rush_buttons[i])
 		if i == list.size():  # (the next free place: buy one more here)
 			var buy := Button.new()
 			buy.flat = true
@@ -11652,6 +11675,30 @@ func open_achievements(at_page: String = "", blink: String = "") -> void:
 
 ## D261: one page of the achievements book: each with its picture, progress and the title it gives.
 func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
+	# D850 (the owner: "achievements should have a claim all button"): every reward earned and not yet claimed, in
+	# any section, claimed at once (each through claim_achievement, its own check)
+	var ready_ids: Array[String] = []
+	for a0: Array in Extras.ACHIEVEMENTS:
+		if game.achievements.has(String(a0[0])) and not game.achievements_claimed.has(String(a0[0])):
+			ready_ids.append(String(a0[0]))
+	if not ready_ids.is_empty():
+		var claim_all: Button = UiStyle.button(tr("Claim all") + " (%d)" % ready_ids.size(), 12)
+		UiStyle.kind(claim_all, &"primary")
+		claim_all.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		claim_all.pressed.connect(func() -> void:
+			var coins: int = 0
+			var kokoro: int = 0
+			for aid0: String in ready_ids:
+				var r0: BackendResult = await ask(&"claim_achievement", {"id": aid0})
+				if r0.accepted:
+					coins += int(r0.data.coins)
+					kokoro += int(r0.data.kokoro)
+			if coins > 0 or kokoro > 0:
+				_sound(&"fanfare")
+				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 8)
+				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [coins, kokoro])
+			_refresh_window())
+		w.header(claim_all)
 	for a: Array in Extras.ACHIEVEMENTS:
 		if not page.is_empty() and Extras.page_of(a) != page:
 			continue

@@ -1767,6 +1767,9 @@ msgstr "柑橘マーマレード"
 msgid "Claim"
 msgstr "受け取る"
 
+msgid "Claim all"
+msgstr "すべて受け取る"
+
 msgid "Claim all (%d)"
 msgstr "すべて受け取る（%d）"
 
@@ -2606,6 +2609,9 @@ msgstr "橋のそばの夕方"
 
 msgid "Every animal pen"
 msgstr "すべての動物小屋"
+
+msgid "Every animal still eating is ready at once."
+msgstr "食事中の動物がすべてすぐに仕上がります。"
 
 msgid "Every challenge is done today."
 msgstr "今日のお題はすべて達成。"
@@ -6623,6 +6629,9 @@ msgstr "使い走り：農場と市場のあいだで品を運びます。"
 
 msgid "Rush"
 msgstr "急がせる"
+
+msgid "Rush all · %d銭"
+msgstr "すべて急がせる · %d銭"
 
 msgid "Rush costs 5% less a rank."
 msgstr "ランクごとに急ぎの代金が5%安くなります。"
