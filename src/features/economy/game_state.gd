@@ -106,6 +106,7 @@ var water_parts_given: bool = false
 ## D627: the game minutes the player has moved their clock forward (or back), paid in coins (MarketRules shift_time).
 var time_shift: int = 0           # the waters opened: river, lake, sea (D92)
 var blessing_until: int = 0           # UTC: a Mythic spirit's favour lasts until then (D93)
+var firefly_until: int = 0            # UTC: D918's firefly evening (fireflies released at a temple) lasts until then
 var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEMENTS)
 var achievements_claimed: Array = []  # those whose reward was claimed (D793)
 var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
@@ -725,7 +726,7 @@ func to_dict() -> Dictionary:
 func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "skills": skills, "tool_save_carry": tool_save_carry, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until, "firefly_until": firefly_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "on_sale": on_sale, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
@@ -772,6 +773,7 @@ func from_dict(d: Dictionary) -> void:
 	time_shift = int(d.get("time_shift", 0))
 	apply_time_shift()
 	blessing_until = int(d.get("blessing_until", 0))
+	firefly_until = int(d.get("firefly_until", 0))
 	achievements = d.get("achievements", [])
 	lifetime = _ints(d.get("lifetime", {}))
 	fair_prizes = d.get("fair_prizes", [])

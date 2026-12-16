@@ -169,6 +169,11 @@ static func make_board_order(game: GameState, rng: RandomNumberGenerator) -> Dic
 
 ## Is the good one the player can make at their level (a crop unlocked, or a recipe for it unlocked)?
 static func can_make(game: GameState, item: ItemData) -> bool:
+	if String(item.store) == "bugs":  # (D918: a creature the player has caught before can be asked for)
+		for f: ForestFindData in MarketRules.all_finds():
+			if f.item == item.id and game.catches.has(String(f.id)):
+				return true
+		return game.count(item.id) > 0
 	if item.kind == ItemData.Kind.MATERIAL:
 		return false
 	if item.kind == ItemData.Kind.FISH:  # (D242: the fish pond raises it, once built and its water open)

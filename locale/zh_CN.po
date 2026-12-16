@@ -1353,6 +1353,9 @@ msgstr "由商船运来"
 msgid "Bug net"
 msgstr "捕虫网"
 
+msgid "Bug seller"
+msgstr "卖虫摊"
+
 msgid "Build"
 msgstr "建造"
 
@@ -2013,6 +2016,9 @@ msgstr "点击查看做法"
 msgid "Click to sell one"
 msgstr "点击卖出一个"
 
+msgid "Click to set them free"
+msgstr "点击放生"
+
 msgid "Click to take it in hand and use it"
 msgstr "点击拿在手上使用"
 
@@ -2216,6 +2222,9 @@ msgstr "米色灰泥"
 
 msgid "Creatures"
 msgstr "生物"
+
+msgid "Cricket cage"
+msgstr "蟋蟀笼"
 
 msgid "Crop land"
 msgstr "耕地"
@@ -2600,6 +2609,9 @@ msgstr "工具用够次数就会坏，接着换用你的下一把。"
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "小镇每升一级，都会开启新的作物、配方、建筑和装饰。\n每升一级还会得到一个技能点：按K（或“你的小镇”→“技能”）学习技能。\n等级卡片会显示新内容：去商店和建造模式里找找。"
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "每只：心付+1，一点祝福"
 
 msgid "Early riser"
 msgstr "早起"
@@ -3035,6 +3047,9 @@ msgstr "萤火虫"
 
 msgid "Firefly cage"
 msgstr "萤火虫笼"
+
+msgid "Firefly evening"
+msgstr "萤火之夜"
 
 msgid "First"
 msgstr "优先"
@@ -5298,6 +5313,9 @@ msgstr "%s种子用完了"
 msgid "No %s to feed them: %s"
 msgstr "没有%s可以喂：%s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "仓库里没有生物：去森林和山里捕虫和野兔（网、陷阱）。"
+
 msgid "No day has ended yet."
 msgstr "还没有结束的一天。"
 
@@ -6552,6 +6570,9 @@ msgstr "常客"
 msgid "Relaxed orders (twice the time)"
 msgstr "悠闲订单（时间加倍）"
 
+msgid "Release"
+msgstr "放生"
+
 msgid "Remove the worms"
 msgstr "除虫"
 
@@ -7094,6 +7115,18 @@ msgstr "芝麻麦茶"
 
 msgid "Set a trap here"
 msgstr "在这里设陷阱"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "在寺庙放生捕到的生物：每只给一个心付和多一点祝福；放萤火虫会迎来萤火之夜，夜里来的客人更多。"
+
+msgid "Set free"
+msgstr "放生"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "已放生：萤火之夜开始了！"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "已放生：寺庙的祝福增加了。"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "放在钓鱼点；过一会儿会捕到3条那片水里的鱼。"
@@ -9101,6 +9134,9 @@ msgstr "野鸭"
 
 msgid "Wild hare"
 msgstr "野兔"
+
+msgid "Wild hare pen"
+msgstr "野兔围栏"
 
 msgid "Wild hydrangea"
 msgstr "野生绣球"

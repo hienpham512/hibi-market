@@ -175,6 +175,9 @@ func _crowd() -> float:
 		f *= Extras.RUSH_FACTOR
 	if market.game != null and Extras.is_fair(int(market.game.today.get("day", 0))):
 		f *= Extras.FAIR_FACTOR
+	if market.game != null and TempleRules.firefly_evening(market.game) and market.lighting != null \
+			and market.lighting.current != null and market.lighting.current.lantern_glow > 0.5:
+		f *= TempleRules.FIREFLY_CROWD  # (D918: a firefly evening: more come at night)
 	return f
 
 

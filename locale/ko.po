@@ -1353,6 +1353,9 @@ msgstr "상선이 가져와요"
 msgid "Bug net"
 msgstr "잠자리채"
 
+msgid "Bug seller"
+msgstr "벌레 장수"
+
 msgid "Build"
 msgstr "건설"
 
@@ -2013,6 +2016,9 @@ msgstr "클릭해서 방법 보기"
 msgid "Click to sell one"
 msgstr "클릭하여 하나 팔기"
 
+msgid "Click to set them free"
+msgstr "클릭하여 놓아주기"
+
 msgid "Click to take it in hand and use it"
 msgstr "클릭하여 손에 들고 사용"
 
@@ -2216,6 +2222,9 @@ msgstr "크림색 회반죽"
 
 msgid "Creatures"
 msgstr "생물"
+
+msgid "Cricket cage"
+msgstr "방울벌레 바구니"
 
 msgid "Crop land"
 msgstr "밭"
@@ -2600,6 +2609,9 @@ msgstr "도구는 정해진 횟수를 쓰면 닳고, 가진 다음 것이 이어
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "마을 레벨이 오를 때마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨마다 스킬 포인트도 받아요: K(또는 내 마을 → 스킬)를 눌러 스킬을 배우세요.\n레벨 카드에 새로운 것이 보여요: 상점과 건설 모드에서 찾아보세요."
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "한 마리마다: 마음 팁 +1, 약간의 축복"
 
 msgid "Early riser"
 msgstr "일찍 일어나기"
@@ -3035,6 +3047,9 @@ msgstr "반딧불이"
 
 msgid "Firefly cage"
 msgstr "반딧불이 바구니"
+
+msgid "Firefly evening"
+msgstr "반딧불이 저녁"
 
 msgid "First"
 msgstr "우선"
@@ -5298,6 +5313,9 @@ msgstr "%s 씨앗이 다 떨어졌습니다"
 msgid "No %s to feed them: %s"
 msgstr "먹일 %s이(가) 없어요: %s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "창고에 생물이 없어요: 숲과 산에서 벌레와 산토끼를 잡으세요(그물, 덫)."
+
 msgid "No day has ended yet."
 msgstr "아직 끝난 날이 없어요."
 
@@ -6552,6 +6570,9 @@ msgstr "단골"
 msgid "Relaxed orders (twice the time)"
 msgstr "여유로운 주문 (시간 2배)"
 
+msgid "Release"
+msgstr "방생"
+
 msgid "Remove the worms"
 msgstr "벌레 잡기"
 
@@ -7094,6 +7115,18 @@ msgstr "참깨 보리차"
 
 msgid "Set a trap here"
 msgstr "여기에 덫 놓기"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "잡은 생물을 절에서 놓아주세요(방생): 한 마리마다 마음 팁과 약간의 축복; 반딧불이는 반딧불이 저녁을 열어 밤 손님이 늘어요."
+
+msgid "Set free"
+msgstr "놓아주기"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "놓아줬어요: 반딧불이 저녁이 시작돼요!"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "놓아줬어요: 절의 축복이 커져요."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "낚시터에 놓아두면 잠시 후 그 물의 물고기가 3마리 들어 있어요."
@@ -9101,6 +9134,9 @@ msgstr "야생 오리"
 
 msgid "Wild hare"
 msgstr "산토끼"
+
+msgid "Wild hare pen"
+msgstr "산토끼 울타리"
 
 msgid "Wild hydrangea"
 msgstr "야생 수국"

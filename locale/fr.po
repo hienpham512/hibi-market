@@ -1353,6 +1353,9 @@ msgstr "Apporté par le navire marchand"
 msgid "Bug net"
 msgstr "Filet à insectes"
 
+msgid "Bug seller"
+msgstr "Marchand d'insectes"
+
 msgid "Build"
 msgstr "Construire"
 
@@ -2013,6 +2016,9 @@ msgstr "Cliquez pour voir comment"
 msgid "Click to sell one"
 msgstr "Cliquer pour en vendre un"
 
+msgid "Click to set them free"
+msgstr "Cliquer pour les libérer"
+
 msgid "Click to take it in hand and use it"
 msgstr "Cliquer pour le prendre en main et l'utiliser"
 
@@ -2216,6 +2222,9 @@ msgstr "Plâtre crème"
 
 msgid "Creatures"
 msgstr "Créatures"
+
+msgid "Cricket cage"
+msgstr "Cage à grillons"
 
 msgid "Crop land"
 msgstr "Terres cultivables"
@@ -2600,6 +2609,9 @@ msgstr "Chaque outil s'use après ses utilisations ; le suivant de votre pile pr
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Chaque niveau de la ville ouvre de nouvelles cultures, recettes, bâtiments et décorations.\nChaque niveau donne aussi un point de compétence : appuyez sur K (ou Votre ville, Compétences) et apprenez-en une.\nLa carte de niveau montre les nouveautés : cherchez-les dans les boutiques et en mode construction."
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "Chacun : +1 kokorozuke, un peu de bénédiction"
 
 msgid "Early riser"
 msgstr "Lève-tôt"
@@ -3035,6 +3047,9 @@ msgstr "Luciole"
 
 msgid "Firefly cage"
 msgstr "Cage à lucioles"
+
+msgid "Firefly evening"
+msgstr "Soirée des lucioles"
 
 msgid "First"
 msgstr "D'abord"
@@ -5298,6 +5313,9 @@ msgstr "Plus de graines de %s"
 msgid "No %s to feed them: %s"
 msgstr "Pas de %s pour les nourrir : %s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "Aucune créature dans l'entrepôt : attrapez insectes et lièvres en forêt et sur la montagne (le filet, le piège)."
+
 msgid "No day has ended yet."
 msgstr "Aucune journée n'est encore finie."
 
@@ -6552,6 +6570,9 @@ msgstr "Habitué"
 msgid "Relaxed orders (twice the time)"
 msgstr "Commandes détendues (deux fois plus de temps)"
 
+msgid "Release"
+msgstr "Libérer"
+
 msgid "Remove the worms"
 msgstr "Ôter les vers"
 
@@ -7094,6 +7115,18 @@ msgstr "Thé d'orge au sésame"
 
 msgid "Set a trap here"
 msgstr "Poser un piège ici"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Libérez les créatures capturées au temple (hōjōe) : chacune donne un kokorozuke et un peu de bénédiction ; les lucioles offrent une soirée des lucioles, et plus de visiteurs viennent la nuit."
+
+msgid "Set free"
+msgstr "Libérer"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "Libérées : une soirée des lucioles commence !"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "Libérés : la bénédiction du temple grandit."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Posez-le à un coin de pêche ; il contiendra bientôt 3 prises de cette eau."
@@ -9101,6 +9134,9 @@ msgstr "Canard sauvage"
 
 msgid "Wild hare"
 msgstr "Lièvre sauvage"
+
+msgid "Wild hare pen"
+msgstr "Enclos à lièvre"
 
 msgid "Wild hydrangea"
 msgstr "Hortensia sauvage"

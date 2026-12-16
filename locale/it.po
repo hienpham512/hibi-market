@@ -1353,6 +1353,9 @@ msgstr "Lo porta la nave mercantile"
 msgid "Bug net"
 msgstr "Retino"
 
+msgid "Bug seller"
+msgstr "Venditore di insetti"
+
 msgid "Build"
 msgstr "Costruisci"
 
@@ -2013,6 +2016,9 @@ msgstr "Clicca per vedere come"
 msgid "Click to sell one"
 msgstr "Clicca per venderne uno"
 
+msgid "Click to set them free"
+msgstr "Clicca per liberarli"
+
 msgid "Click to take it in hand and use it"
 msgstr "Clicca per prenderlo in mano e usarlo"
 
@@ -2216,6 +2222,9 @@ msgstr "Intonaco crema"
 
 msgid "Creatures"
 msgstr "Creature"
+
+msgid "Cricket cage"
+msgstr "Gabbia per grilli"
 
 msgid "Crop land"
 msgstr "Terreno coltivabile"
@@ -2600,6 +2609,9 @@ msgstr "Ogni attrezzo si consuma dopo i suoi usi; il successivo della tua scorta
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Ogni livello del paese apre nuove colture, ricette, edifici e decorazioni.\nOgni livello dà anche un punto abilità: premi K (o Il tuo paese, Abilità) e imparane una.\nLa carta del livello mostra le novità: cercale nei negozi e in modalità costruzione."
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "Ognuno: +1 kokorozuke, un po' di benedizione"
 
 msgid "Early riser"
 msgstr "Mattiniero"
@@ -3035,6 +3047,9 @@ msgstr "Lucciola"
 
 msgid "Firefly cage"
 msgstr "Gabbia di lucciole"
+
+msgid "Firefly evening"
+msgstr "Sera delle lucciole"
 
 msgid "First"
 msgstr "Prima"
@@ -5298,6 +5313,9 @@ msgstr "Niente più semi di %s"
 msgid "No %s to feed them: %s"
 msgstr "Niente %s per nutrirli: %s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "Nessuna creatura nel magazzino: cattura insetti e lepri nel bosco e sulla montagna (la rete, la trappola)."
+
 msgid "No day has ended yet."
 msgstr "Nessun giorno è ancora finito."
 
@@ -6552,6 +6570,9 @@ msgstr "Abituale"
 msgid "Relaxed orders (twice the time)"
 msgstr "Ordini rilassati (tempo doppio)"
 
+msgid "Release"
+msgstr "Liberare"
+
 msgid "Remove the worms"
 msgstr "Togliere i vermi"
 
@@ -7094,6 +7115,18 @@ msgstr "Tè d'orzo al sesamo"
 
 msgid "Set a trap here"
 msgstr "Metti una trappola qui"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Libera al tempio le creature catturate (hōjōe): ognuna dà un kokorozuke e un po' di benedizione; le lucciole portano una sera delle lucciole, e di notte arrivano più visitatori."
+
+msgid "Set free"
+msgstr "Libera"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "Liberate: inizia una sera delle lucciole!"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "Liberati: la benedizione del tempio cresce."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Mettila in un punto di pesca; dopo un po' conterrà 3 pesci di quell'acqua."
@@ -9101,6 +9134,9 @@ msgstr "Anatra selvatica"
 
 msgid "Wild hare"
 msgstr "Lepre selvatica"
+
+msgid "Wild hare pen"
+msgstr "Recinto per lepri"
 
 msgid "Wild hydrangea"
 msgstr "Ortensia selvatica"

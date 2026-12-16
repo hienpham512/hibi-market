@@ -9476,3 +9476,17 @@ first". As D887 for a shelf's goods: the dishes' number buttons say "Put first",
 The owner: "with a full shelf, the good put in should go on top of the others, not take one out of the list (a good on
 sale or not)". D886 replaced the first good: now the good tapped goes first, the others move down, and the last good
 not on sale comes off (the last of all when every one is on sale); the line and the tooltips say so.
+
+## D918 — The creatures in storage: a bug seller, cages to display, release at a temple, a firefly evening, asks (16 Dec 2026)
+The owner: "what should we do with the animals and bugs in the storage?" (chosen: all four ideas). The six bugs
+(stag, rhinoceros and jewel beetles, firefly, bell cricket, emperor butterfly) are goods of a new shop family "bugs":
+the Bug seller (mushi-uri, an Edo cricket seller's stand; data/town/bugs, data/build/bug_stall, level 6, 260銭),
+modelled in tools/blender/stall_levels.py (stall_bugs_lv1–3: cages on a table and hung from a bar under a leaf-green
+canopy; an awning with rails of cages; and a firefly tower in front, its cages lit at night; `mushikago()` the cage).
+Three decorations (Tama's store, level 6, and the craft table from the creatures): the firefly cage (3 fireflies, 2
+bamboo; it glows at night: a lantern), the cricket cage (2 crickets, 2 bamboo), the wild hare pen (a hare, 4 bamboo,
+2 wood). The temple's new Release tab (hōjōe, the rite of setting creatures free): `temple_release {item, count}`: a
+kokorozuke each, the Mythic's favour (Blessed) 90 s more a creature (at most 30 min ahead), fireflies a firefly
+evening (5 min each, at most an hour: night visitors come 1.6× as often; its chip on the HUD). Orders may ask for a
+bug once one was caught and a bug seller stands (OrderRules.can_make). Pictures rendered (render_icon.py). Not tried in
+the game yet (the owner was playing).

@@ -1353,6 +1353,9 @@ msgstr "商船が運んでくる"
 msgid "Bug net"
 msgstr "虫取り網"
 
+msgid "Bug seller"
+msgstr "虫売り"
+
 msgid "Build"
 msgstr "建てる"
 
@@ -2013,6 +2016,9 @@ msgstr "クリックでやり方を見る"
 msgid "Click to sell one"
 msgstr "クリックで1つ売る"
 
+msgid "Click to set them free"
+msgstr "クリックで放す"
+
 msgid "Click to take it in hand and use it"
 msgstr "クリックで手に持って使う"
 
@@ -2216,6 +2222,9 @@ msgstr "生成りの漆喰"
 
 msgid "Creatures"
 msgstr "生き物"
+
+msgid "Cricket cage"
+msgstr "鈴虫かご"
 
 msgid "Crop land"
 msgstr "畑"
@@ -2600,6 +2609,9 @@ msgstr "道具は決まった回数で壊れ、手持ちの次の1つに替わ�
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "町のレベルが上がるたびに、新しい作物、レシピ、建物、飾りが開きます。\nレベルが上がるとスキルポイントももらえます：K（または「あなたの町」→「スキル」）でスキルを覚えましょう。\nレベルのカードに新しいものが出ます：店や建設モードで探してみましょう。"
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "1匹につき：心付+1、少しのご加護"
 
 msgid "Early riser"
 msgstr "早起き"
@@ -3035,6 +3047,9 @@ msgstr "蛍"
 
 msgid "Firefly cage"
 msgstr "蛍籠"
+
+msgid "Firefly evening"
+msgstr "蛍の宵"
 
 msgid "First"
 msgstr "優先"
@@ -5298,6 +5313,9 @@ msgstr "%sの種がなくなりました"
 msgid "No %s to feed them: %s"
 msgstr "エサの%sがありません：%s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "倉庫に生き物がいません。森や山で虫や野うさぎを捕まえましょう（網、罠）。"
+
 msgid "No day has ended yet."
 msgstr "まだ終わった日はありません。"
 
@@ -6552,6 +6570,9 @@ msgstr "常連"
 msgid "Relaxed orders (twice the time)"
 msgstr "のんびり注文（時間2倍）"
 
+msgid "Release"
+msgstr "放生"
+
 msgid "Remove the worms"
 msgstr "虫を取る"
 
@@ -7094,6 +7115,18 @@ msgstr "ごま麦茶"
 
 msgid "Set a trap here"
 msgstr "ここに罠を仕掛ける"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "捕まえた生き物をお寺で放しましょう（放生会）。1匹ごとに心付と少しのご加護。蛍を放すと蛍の宵になり、夜のお客が増えます。"
+
+msgid "Set free"
+msgstr "放す"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "放しました：蛍の宵のはじまり！"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "放しました：お寺のご加護が増します。"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "釣り場に仕掛けると、しばらくしてその水の魚が3匹入ります。"
@@ -9101,6 +9134,9 @@ msgstr "カルガモ"
 
 msgid "Wild hare"
 msgstr "野ウサギ"
+
+msgid "Wild hare pen"
+msgstr "野うさぎの囲い"
 
 msgid "Wild hydrangea"
 msgstr "野生のあじさい"

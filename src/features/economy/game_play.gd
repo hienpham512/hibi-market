@@ -8482,6 +8482,7 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 	w.info_for = open_info
 	# (D830: the donation boxes of every temple and shrine, first when they hold something)
 	w.tabs.append(["coin", tr("Donations"), _fill_donations, func() -> bool: return TempleRules.has_any(game)])
+	w.tabs.append(["hotaru", tr("Release"), _fill_release])  # (D918: hōjōe)
 	for t: Array in WISH_TABS:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
@@ -8493,6 +8494,37 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 				w.tab = k + 1
 		w.highlight = tr(it.display_name)
 	open_window(w)
+
+
+## D918 (the owner: "the animals and bugs in storage"): hōjōe, the old rite of setting creatures free at a temple:
+## each a kokorozuke and a little more of the Mythic's favour (Blessed: crops grow faster…); fireflies light a firefly
+## evening (more visitors at night).
+func _fill_release(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to set them free")
+	w.note(tr("Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."))
+	var any: bool = false
+	for it: ItemData in game.items.values():
+		var id: String = String(it.id)
+		if not TempleRules.releasable(game, id) or game.count(it.id) <= 0:
+			continue
+		any = true
+		var item: ItemData = it
+		w.card(id, tr(it.display_name), "×%d" % game.count(it.id), true, func() -> void:
+			BuyPopup.ask(hud, {"icon": String(item.id), "title": tr(item.display_name), "owned": game.count(item.id), "price": 0,
+				"coins": 0, "most": game.count(item.id), "buy_text": tr("Set free"), "unit": tr("Each: +1 kokorozuke, a little blessing")},
+				func(n: int) -> void: _release(String(item.id), n)))
+	if not any:
+		w.note(tr("No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."))
+
+
+func _release(id: String, n: int) -> void:
+	var r: BackendResult = await ask(&"temple_release", {"item": id, "count": n})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	hud.toast((tr("Set free: a firefly evening begins!") if bool(r.data.fireflies) else tr("Set free: the temple's blessing grows."))
+		+ Money.t("  +%d心付") % int(r.data.kokoro))
+	_refresh_window()
 
 
 ## D830: what the temples' donation boxes hold (coins by day, kokorozuke by night, now and then a material), each
@@ -11934,6 +11966,8 @@ func _extras_tick() -> void:
 			_claim_fair_prize()
 	if Extras.blessed(game):
 		entries.append(["kitsunebi", tr("Blessed")])
+	if TempleRules.firefly_evening(game):  # (D918)
+		entries.append(["hotaru", tr("Firefly evening")])
 	var market := places.places.get(&"market") as MarketBase
 	if market != null and market.lighting != null and Extras.rush(market.lighting.hour()):
 		entries.append(["person", tr("Rush hour")])

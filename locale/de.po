@@ -1353,6 +1353,9 @@ msgstr "Bringt das Handelsschiff"
 msgid "Bug net"
 msgstr "Kescher"
 
+msgid "Bug seller"
+msgstr "Insektenhändler"
+
 msgid "Build"
 msgstr "Bauen"
 
@@ -2013,6 +2016,9 @@ msgstr "Klicke, um zu sehen, wie"
 msgid "Click to sell one"
 msgstr "Klicken, um eins zu verkaufen"
 
+msgid "Click to set them free"
+msgstr "Klicken, um sie freizulassen"
+
 msgid "Click to take it in hand and use it"
 msgstr "Klicken, um es in die Hand zu nehmen und zu benutzen"
 
@@ -2216,6 +2222,9 @@ msgstr "Cremeputz"
 
 msgid "Creatures"
 msgstr "Tiere"
+
+msgid "Cricket cage"
+msgstr "Grillenkäfig"
 
 msgid "Crop land"
 msgstr "Ackerland"
@@ -2600,6 +2609,9 @@ msgstr "Jedes Werkzeug nutzt sich nach seinen Einsätzen ab; das nächste aus de
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Jede Stadtstufe öffnet neue Feldfrüchte, Rezepte, Gebäude und Dekorationen.\nJede Stufe gibt auch einen Fertigkeitspunkt: drücke K (oder Deine Stadt, Fertigkeiten) und lerne eine.\nDie Stufenkarte zeigt das Neue: such es in den Läden und im Baumodus."
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "Jedes: +1 Kokorozuke, ein wenig Segen"
 
 msgid "Early riser"
 msgstr "Frühaufsteher"
@@ -3035,6 +3047,9 @@ msgstr "Glühwürmchen"
 
 msgid "Firefly cage"
 msgstr "Glühwürmchenkäfig"
+
+msgid "Firefly evening"
+msgstr "Glühwürmchenabend"
 
 msgid "First"
 msgstr "Zuerst"
@@ -5298,6 +5313,9 @@ msgstr "Keine %s-Samen mehr"
 msgid "No %s to feed them: %s"
 msgstr "Kein %s zum Füttern: %s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "Keine Tiere im Lager: Fang Insekten und Wildhasen im Wald und auf dem Berg (Netz, Falle)."
+
 msgid "No day has ended yet."
 msgstr "Noch kein Tag ist vorbei."
 
@@ -6552,6 +6570,9 @@ msgstr "Stammgast"
 msgid "Relaxed orders (twice the time)"
 msgstr "Entspannte Bestellungen (doppelte Zeit)"
 
+msgid "Release"
+msgstr "Freilassen"
+
 msgid "Remove the worms"
 msgstr "Würmer entfernen"
 
@@ -7094,6 +7115,18 @@ msgstr "Sesam-Gerstentee"
 
 msgid "Set a trap here"
 msgstr "Hier eine Falle aufstellen"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Lass gefangene Tiere am Tempel frei (Hōjōe): Jedes gibt ein Kokorozuke und etwas Segen; Glühwürmchen bringen einen Glühwürmchenabend, und nachts kommen mehr Besucher."
+
+msgid "Set free"
+msgstr "Freilassen"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "Freigelassen: Ein Glühwürmchenabend beginnt!"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "Freigelassen: Der Segen des Tempels wächst."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "An einem Angelplatz aufstellen; nach einer Weile hält sie 3 Fänge dieses Wassers."
@@ -9101,6 +9134,9 @@ msgstr "Wildente"
 
 msgid "Wild hare"
 msgstr "Wildhase"
+
+msgid "Wild hare pen"
+msgstr "Wildhasengehege"
 
 msgid "Wild hydrangea"
 msgstr "Wilde Hortensie"

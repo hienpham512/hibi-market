@@ -1856,8 +1856,142 @@ def stall_fortune_lv3():
 
 # === build =========================================================================================================
 
-TYPES = ("yakitori", "takoyaki", "sushi", "oden", "taiyaki", "sake", "goldfish", "masks", "flowers", "pottery", "fans_kites", "fortune")
+# --- D918 (the owner: "the animals and bugs in storage: a bug seller's stall, cages to display") -----------------------
+
+def mushikago(kt, loc, s=1.0, firefly=False, hang=0.0):
+    """An insect cage (mushikago): a little bamboo box of thin bars under a peaked lid, a cricket or two inside, or a
+    cloud of fireflies glowing green-gold at night; `hang` > 0 hangs it from a cord that long."""
+    x, y, z = loc
+    w, h = 0.26 * s, 0.24 * s
+    bamboo = kt.bamboo
+    k.box("CageBase", (w, w, 0.025 * s), (x, y, z + 0.0125 * s), kt.light, bevel=0.005, segments=1)
+    for cx in (-1, 1):
+        for cy in (-1, 1):
+            k.cyl("CagePost", 0.012 * s, h, (x + cx * w / 2, y + cy * w / 2, z + h / 2), bamboo, verts=5)
+    for i in range(1, 6):  # (thin bars on the front and the back, the sides)
+        t = -w / 2 + i * w / 6
+        for side in (-1, 1):
+            k.cyl("CageBar", 0.004 * s, h, (x + t, y + side * w / 2, z + h / 2), bamboo, verts=4)
+            k.cyl("CageBar", 0.004 * s, h, (x + side * w / 2, y + t, z + h / 2), bamboo, verts=4)
+    k.cyl("CageLid", w * 0.78, 0.09 * s, (x, y, z + h + 0.045 * s), kt.light, verts=4, r2=0.02 * s, rot=(0, 0, PI / 4))
+    if hang > 0.0:
+        k.cyl("CageCord", 0.006, hang, (x, y, z + h + 0.09 * s + hang / 2), k.mat("Cord", (0.3, 0.2, 0.12)), verts=4)
+    if firefly:
+        glow = M("FireflyGlow", (0.86, 1.0, 0.42), glow=True)
+        for i, (dx, dy, dz) in enumerate(((-0.05, 0.03, 0.08), (0.06, -0.04, 0.13), (0.0, 0.05, 0.17), (0.04, 0.04, 0.06), (-0.06, -0.05, 0.15))):
+            sphere(f"Firefly{i}", 0.018 * s, (x + dx * s, y + dy * s, z + dz * s), glow, seg=6, rings=4)
+    else:
+        bug = M("Cricket", (0.32, 0.24, 0.14))
+        sphere("Cricket", 0.03 * s, (x, y, z + 0.04 * s), bug, seg=6, rings=4, scale=(1.6, 0.8, 0.7))
+        k.box("CageLeaf", (0.1 * s, 0.06 * s, 0.006), (x + 0.03 * s, y - 0.03 * s, z + 0.03 * s), M("Leaf", (0.42, 0.62, 0.30)), bevel=0)
+
+
+def stall_bugs_lv1():
+    """D918 Bug seller (mushi-uri) lv1: an Edo cricket seller's stand: a carrying frame hung with insect cages, a low
+    table of cages, a firefly cage glowing, under a small leaf-green canopy."""
+    k.reset()
+    kt = wo.Kit(811)
+    wo.canopy(kt, 2.2, 1.4, 1.9, [(-1.0, -0.62), (-1.0, 0.58), (1.0, -0.62), (1.0, 0.58)], cloth_colour=(0.52, 0.66, 0.40))
+    table(kt, (0.0, 0.1, 0), 1.3, 0.55, h=0.62)
+    for i, x in enumerate((-0.45, -0.15, 0.15, 0.45)):
+        mushikago(kt, (x, 0.1, 0.62), s=0.95, firefly=(i == 2))
+    k.cyl("HangBar", 0.025, 1.9, (0, 0.55, 1.55), kt.bamboo, verts=6, rot=(0, PI / 2, 0))
+    for i, x in enumerate((-0.65, -0.2, 0.25, 0.7)):
+        mushikago(kt, (x, 0.55, 1.08), s=0.8, firefly=(i % 2 == 0), hang=0.3)
+    stool(kt, (-1.15, -0.25, 0))
+    return "stall_bugs_lv1"
+
+
+def stall_bugs_lv2():
+    """D918 lv2: a deck under a green-and-cream awning, rails of hanging cages (fireflies lit at night), shelves of
+    cages and a beetle box on the counter, a sign."""
+    k.reset()
+    kt = wo.Kit(812)
+    ridge, hd = awning_frame(kt, 3.0, 2.1, 2.05, ((0.52, 0.66, 0.40), CREAM))
+    table(kt, (0.0, 0.3, 0), 2.0, 0.6, h=0.75)
+    for i, x in enumerate((-0.75, -0.4, -0.05, 0.3, 0.65)):
+        mushikago(kt, (x, 0.3, 0.75), s=1.0, firefly=(i in (1, 3)))
+    k.box("BeetleBox", (0.4, 0.28, 0.12), (0.95, 0.3, 0.81), kt.wood, bevel=0.02, segments=1)
+    for i, x in enumerate((-1.1, -0.55, 0.0, 0.55, 1.1)):
+        mushikago(kt, (x, -hd - 0.15, 1.2), s=0.85, firefly=(i % 2 == 0), hang=0.32)
+    for x in (-1.25, 1.3):
+        stool(kt, (x, -hd - 0.45, 0))
+    return "stall_bugs_lv2"
+
+
+def stall_bugs_lv3():
+    """D918 lv3: the lv2 stall and, in front, a tall bamboo frame of tiers of glowing firefly cages (a firefly tower,
+    lovely at night), more cages along the eave."""
+    k.reset()
+    kt = wo.Kit(813)
+    import bpy as _b
+    before = set(_b.data.objects)
+    ridge, hd = awning_frame(kt, 3.6, 2.2, 2.2, ((0.52, 0.66, 0.40), CREAM), rise=0.45, posts=2)
+    table(kt, (0.0, 0.3, 0), 2.4, 0.6, h=0.75)
+    for i, x in enumerate((-0.95, -0.55, -0.15, 0.25, 0.65, 1.05)):
+        mushikago(kt, (x, 0.3, 0.75), s=1.0, firefly=(i % 2 == 1))
+    for i, x in enumerate((-1.4, -0.7, 0.0, 0.7, 1.4)):
+        mushikago(kt, (x, -1.42, 1.3), s=0.85, firefly=True, hang=0.3)
+    for o in set(_b.data.objects) - before:
+        o.location.y += 0.7
+    tx, ty = 0.0, -1.35
+    for sx in (-1, 1):
+        k.cyl("TowerPole", 0.04, 2.5, (tx + sx * 0.55, ty, 1.25), kt.bamboo, verts=6)
+        k.box("PoleFoot", (0.2, 0.2, 0.1), (tx + sx * 0.55, ty, 0.05), k.mat("StoneDark", wo.STONE_DARK), bevel=0.02, segments=1)
+    for tier, z in enumerate((0.55, 1.15, 1.75)):
+        k.box("TowerShelf", (1.2, 0.36, 0.04), (tx, ty, z), kt.light, bevel=0.01, segments=1)
+        for j in range(3 - (tier == 2)):
+            mushikago(kt, (tx - 0.35 + j * 0.35 + (0.17 if tier == 2 else 0.0), ty, z + 0.02), s=0.9, firefly=True)
+    k.cyl("TowerTop", 0.035, 1.3, (tx, ty, 2.45), kt.bamboo, verts=6, rot=(0, PI / 2, 0))
+    return "stall_bugs_lv3"
+
+
+def firefly_cage_a():
+    """D918 decoration: a firefly cage on a little lacquered stand, its fireflies lit at night."""
+    k.reset()
+    kt = wo.Kit(821)
+    k.box("Stand", (0.42, 0.42, 0.5), (0, 0, 0.25), k.mat("Lacquer", (0.42, 0.14, 0.10)), bevel=0.03)
+    mushikago(kt, (0, 0, 0.5), s=1.4, firefly=True)
+    return "firefly_cage_a"
+
+
+def cricket_cage_a():
+    """D918 decoration: a cricket cage on a low bamboo stand, a second hung from a little post (their song on the
+    evening breeze)."""
+    k.reset()
+    kt = wo.Kit(822)
+    k.box("Stand", (0.5, 0.36, 0.35), (0, 0, 0.175), kt.wood, bevel=0.03)
+    mushikago(kt, (-0.08, 0, 0.35), s=1.3)
+    k.cyl("Post", 0.025, 1.3, (0.22, 0.05, 0.65), kt.bamboo, verts=6)
+    k.cyl("Arm", 0.02, 0.35, (0.22, -0.12, 1.28), kt.bamboo, verts=6, rot=(PI / 2, 0, 0))
+    mushikago(kt, (0.22, -0.28, 0.88), s=1.0, hang=0.3)
+    return "cricket_cage_a"
+
+
+def hare_pen_a():
+    """D918 decoration: a little round pen of woven bamboo for a wild hare, straw inside, a carrot and a water bowl."""
+    k.reset()
+    kt = wo.Kit(823)
+    r = 0.75
+    for i in range(18):
+        a = i / 18 * 2 * PI
+        k.cyl("PenStake", 0.025, 0.45, (math.cos(a) * r, math.sin(a) * r, 0.225), kt.bamboo, verts=5)
+    for z in (0.18, 0.38):
+        wo.torus("PenRing", r, 0.02, (0, 0, z), kt.bamboo, seg=24, minor_seg=4)
+    k.cyl("Straw", r - 0.04, 0.06, (0, 0, 0.03), M("Straw", (0.88, 0.76, 0.44)), verts=20)
+    hare = M("HareFur", (0.62, 0.48, 0.34))
+    sphere("HareBody", 0.17, (0.05, 0.05, 0.17), hare, seg=10, rings=6, scale=(1.35, 0.95, 0.9))
+    sphere("HareHead", 0.1, (-0.17, 0.05, 0.27), hare, seg=8, rings=6)
+    for e in (-1, 1):
+        k.box("HareEar", (0.035, 0.02, 0.16), (-0.19, 0.05 + e * 0.035, 0.41), hare, bevel=0.01, segments=1, rot=(e * 0.15, 0.2, 0))
+    k.cyl("Carrot", 0.025, 0.16, (0.3, -0.25, 0.08), M("Carrot", (0.94, 0.50, 0.18)), verts=6, r2=0.005, rot=(0, PI / 2, 0.4))
+    k.cyl("Bowl", 0.09, 0.05, (0.3, 0.3, 0.085), kt.light, verts=12)
+    return "hare_pen_a"
+
+
+TYPES = ("yakitori", "takoyaki", "sushi", "oden", "taiyaki", "sake", "goldfish", "masks", "flowers", "pottery", "fans_kites", "fortune", "bugs")
 OBJECTS = {f"stall_{t}_lv{lv}": globals()[f"stall_{t}_lv{lv}"] for t in TYPES for lv in (1, 2, 3) if f"stall_{t}_lv{lv}" in globals()}
+OBJECTS.update({f.__name__: f for f in (firefly_cage_a, cricket_cage_a, hare_pen_a)})  # (D918)
 
 
 def triangles():

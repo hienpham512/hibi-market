@@ -28,7 +28,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"temple_offer", &"temple_collect"]:
+	for action: StringName in [&"temple_offer", &"temple_collect", &"temple_release"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -115,3 +115,46 @@ func _temple_collect(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(String(id)), int(got.items[id]))
 	game.notify()
 	return BackendResult.accept("", got)
+
+
+# --- D918 (the owner: "what to do with the animals and bugs in storage": release them at a temple, hōjōe) -----------
+
+const RELEASE_BLESSING: int = 90        # (seconds of the Mythic's favour a creature, at most RELEASE_BLESSING_MOST ahead)
+const RELEASE_BLESSING_MOST: int = 1800
+const FIREFLY_SECONDS: int = 300        # (a firefly's share of a firefly evening, at most FIREFLY_MOST ahead)
+const FIREFLY_MOST: int = 3600
+const FIREFLY_CROWD: float = 1.6        # (night visitors come this much more often meanwhile)
+
+
+## A creature that may be set free: the bugs, the wild hare.
+static func releasable(state: GameState, id: String) -> bool:
+	var it: ItemData = state.items.get(StringName(id)) as ItemData
+	return it != null and (String(it.store) == "bugs" or id == "hare")
+
+
+static func firefly_evening(state: GameState) -> bool:
+	return state.firefly_until > state.now()
+
+
+## temple_release {item, count}: the creatures set free at a temple (hōjōe): a kokorozuke each, the Mythic's favour a
+## little longer (D93's blessing), and fireflies make a firefly evening (more visitors at night).
+func _temple_release(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("item", ""))
+	var n: int = int(r.payload.get("count", 1))
+	if not releasable(game, id) or n < 1:
+		return BackendResult.refuse("", &"bad_request")
+	if game.count(StringName(id)) < n:
+		return BackendResult.refuse("", &"missing_ingredients")
+	game.add_item(StringName(id), -n)
+	game.fox += n
+	game.earn("temple", 0, n)
+	var now: int = game.now()
+	game.blessing_until = mini(maxi(game.blessing_until, now) + RELEASE_BLESSING * n, now + RELEASE_BLESSING_MOST)
+	var fireflies: bool = id == "hotaru"
+	if fireflies:
+		game.firefly_until = mini(maxi(game.firefly_until, now) + FIREFLY_SECONDS * n, now + FIREFLY_MOST)
+	game.record(&"release", n)
+	game.record(StringName("release_" + id), n)
+	game.notify()
+	return BackendResult.accept("", {"item": id, "count": n, "kokoro": n, "fireflies": fireflies})
+

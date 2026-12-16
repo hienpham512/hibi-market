@@ -1353,6 +1353,9 @@ msgstr "Do thuyền buôn mang đến"
 msgid "Bug net"
 msgstr "Vợt bắt côn trùng"
 
+msgid "Bug seller"
+msgstr "Hàng bán côn trùng"
+
 msgid "Build"
 msgstr "Xây"
 
@@ -2013,6 +2016,9 @@ msgstr "Bấm để xem cách làm"
 msgid "Click to sell one"
 msgstr "Nhấn để bán một cái"
 
+msgid "Click to set them free"
+msgstr "Nhấn để thả"
+
 msgid "Click to take it in hand and use it"
 msgstr "Nhấn để cầm lên và dùng"
 
@@ -2216,6 +2222,9 @@ msgstr "Vữa màu kem"
 
 msgid "Creatures"
 msgstr "Sinh vật"
+
+msgid "Cricket cage"
+msgstr "Lồng dế"
 
 msgid "Crop land"
 msgstr "Đất trồng trọt"
@@ -2600,6 +2609,9 @@ msgstr "Mỗi dụng cụ mòn sau số lần dùng; cái tiếp theo trong kho 
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Mỗi cấp thị trấn mở ra cây trồng, công thức, công trình và đồ trang trí mới.\nMỗi cấp còn cho một điểm kỹ năng: nhấn K (hoặc Thị trấn của bạn, Kỹ năng) và học một kỹ năng.\nThẻ cấp cho thấy cái mới: hãy tìm trong cửa hàng và chế độ xây."
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "Mỗi con: +1 kokorozuke, chút phước lành"
 
 msgid "Early riser"
 msgstr "Dậy sớm"
@@ -3035,6 +3047,9 @@ msgstr "Đom đóm"
 
 msgid "Firefly cage"
 msgstr "Lồng đom đóm"
+
+msgid "Firefly evening"
+msgstr "Đêm đom đóm"
 
 msgid "First"
 msgstr "Ưu tiên"
@@ -5298,6 +5313,9 @@ msgstr "Hết hạt giống %s"
 msgid "No %s to feed them: %s"
 msgstr "Không có %s để cho ăn: %s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "Kho không có sinh vật: hãy bắt côn trùng và thỏ rừng ở rừng và núi (lưới, bẫy)."
+
 msgid "No day has ended yet."
 msgstr "Chưa có ngày nào kết thúc."
 
@@ -6552,6 +6570,9 @@ msgstr "Khách quen"
 msgid "Relaxed orders (twice the time)"
 msgstr "Đơn thong thả (gấp đôi thời gian)"
 
+msgid "Release"
+msgstr "Phóng sinh"
+
 msgid "Remove the worms"
 msgstr "Bắt sâu"
 
@@ -7094,6 +7115,18 @@ msgstr "Trà lúa mạch mè"
 
 msgid "Set a trap here"
 msgstr "Đặt bẫy ở đây"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Thả sinh vật đã bắt ở chùa (phóng sinh): mỗi con cho một kokorozuke và thêm chút phước lành; đom đóm mở đêm đom đóm, đêm có nhiều khách hơn."
+
+msgid "Set free"
+msgstr "Thả"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "Đã thả: đêm đom đóm bắt đầu!"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "Đã thả: phước lành của chùa tăng thêm."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Đặt ở chỗ câu cá; một lúc sau sẽ có 3 con cá của vùng nước đó."
@@ -9101,6 +9134,9 @@ msgstr "Vịt trời"
 
 msgid "Wild hare"
 msgstr "Thỏ rừng"
+
+msgid "Wild hare pen"
+msgstr "Chuồng thỏ rừng"
 
 msgid "Wild hydrangea"
 msgstr "Cẩm tú cầu dại"

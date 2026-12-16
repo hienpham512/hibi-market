@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"craft_hare_pen"
+workshop = &"craft_table"
+inputs = {"hare": 1, "bamboo": 4, "wood": 2}
+output = &"decor:res://assets/models/world/hare_pen_a.glb"
+seconds = 240
+unlock_level = 6
+output_count = 1

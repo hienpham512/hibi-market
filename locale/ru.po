@@ -1353,6 +1353,9 @@ msgstr "Привозит торговый корабль"
 msgid "Bug net"
 msgstr "Сачок"
 
+msgid "Bug seller"
+msgstr "Продавец насекомых"
+
 msgid "Build"
 msgstr "Стройка"
 
@@ -2013,6 +2016,9 @@ msgstr "Нажмите, чтобы узнать как"
 msgid "Click to sell one"
 msgstr "Нажмите, чтобы продать одну"
 
+msgid "Click to set them free"
+msgstr "Нажмите, чтобы отпустить"
+
 msgid "Click to take it in hand and use it"
 msgstr "Нажмите, чтобы взять в руки и использовать"
 
@@ -2216,6 +2222,9 @@ msgstr "Кремовая штукатурка"
 
 msgid "Creatures"
 msgstr "Существа"
+
+msgid "Cricket cage"
+msgstr "Клетка для сверчков"
 
 msgid "Crop land"
 msgstr "Пашня"
@@ -2600,6 +2609,9 @@ msgstr "Каждый инструмент изнашивается после с
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Каждый уровень города открывает новые культуры, рецепты, здания и украшения.\nКаждый уровень даёт и очко навыка: нажмите K (или «Ваш город» → «Навыки») и изучите навык.\nКарточка уровня показывает новое: ищите в лавках и в режиме строительства."
+
+msgid "Each: +1 kokorozuke, a little blessing"
+msgstr "Каждый: +1 кокородзукэ, немного благословения"
 
 msgid "Early riser"
 msgstr "Ранняя пташка"
@@ -3035,6 +3047,9 @@ msgstr "Светлячок"
 
 msgid "Firefly cage"
 msgstr "Клетка со светлячками"
+
+msgid "Firefly evening"
+msgstr "Вечер светлячков"
 
 msgid "First"
 msgstr "Сначала"
@@ -5298,6 +5313,9 @@ msgstr "Семена (%s) закончились"
 msgid "No %s to feed them: %s"
 msgstr "Нет %s, чтобы их покормить: %s"
 
+msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
+msgstr "На складе нет существ: ловите насекомых и зайцев в лесу и на горе (сачок, ловушка)."
+
 msgid "No day has ended yet."
 msgstr "Ещё ни один день не закончился."
 
@@ -6552,6 +6570,9 @@ msgstr "Завсегдатай"
 msgid "Relaxed orders (twice the time)"
 msgstr "Спокойные заказы (вдвое больше времени)"
 
+msgid "Release"
+msgstr "Отпустить"
+
 msgid "Remove the worms"
 msgstr "Убрать червей"
 
@@ -7094,6 +7115,18 @@ msgstr "Ячменный чай с кунжутом"
 
 msgid "Set a trap here"
 msgstr "Поставить ловушку здесь"
+
+msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Отпускайте пойманных существ у храма (ходзёэ): каждое даёт кокородзукэ и немного благословения; светлячки зажигают вечер светлячков, и ночью приходит больше гостей."
+
+msgid "Set free"
+msgstr "Отпустить"
+
+msgid "Set free: a firefly evening begins!"
+msgstr "Отпущены: начинается вечер светлячков!"
+
+msgid "Set free: the temple's blessing grows."
+msgstr "Отпущены: благословение храма растёт."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Поставьте у места рыбалки; вскоре в ней будет 3 улова этой воды."
@@ -9101,6 +9134,9 @@ msgstr "Дикая утка"
 
 msgid "Wild hare"
 msgstr "Дикий заяц"
+
+msgid "Wild hare pen"
+msgstr "Загон для зайца"
 
 msgid "Wild hydrangea"
 msgstr "Дикая гортензия"
