@@ -1809,11 +1809,26 @@ msgstr "Выберите «Днём»: они работают с 5:00 до 19:0
 msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
 msgstr "Выберите «Ночью»: цукумо работают с 19:00 до 5:00."
 
+msgid "Choose Harvest on the card."
+msgstr "Выберите «Собрать» на карточке."
+
+msgid "Choose Till on the card."
+msgstr "Выберите «Вскопать» на карточке."
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Выберите деталь и поставьте её на сетку: зелёный — подходит, красный — нет.\nПеред лавками нужна дорожка. R поворачивает деталь, Esc убирает её обратно."
 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "Выберите рецепт и «Сделать»: ингредиенты берутся со склада.\nКаждое «Сделать» начинается сразу и идёт рядом с другими — столько, сколько мест в мастерской.\nЗабирайте готовое. Улучшайте мастерскую ради мест и скорости."
+
+msgid "Choose a seed on the card: it is planted at once."
+msgstr "Выберите семена на карточке: они сразу посадятся."
+
+msgid "Choose on the card what to do."
+msgstr "Выберите на карточке, что сделать."
+
+msgid "Choose rice on the card: it is planted at once."
+msgstr "Выберите рис на карточке: он сразу посадится."
 
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: он берёт указанные товары со склада."

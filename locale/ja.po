@@ -1809,11 +1809,26 @@ msgstr "「昼」を選びます：朝5時から夜7時まで働きます。"
 msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
 msgstr "「夜」を選びます：付喪神は夜7時から朝5時まで働きます。"
 
+msgid "Choose Harvest on the card."
+msgstr "カードで「収穫」を選びましょう。"
+
+msgid "Choose Till on the card."
+msgstr "カードで「耕す」を選びましょう。"
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "部品を選んでマスに置きます。緑なら置けて、赤なら置けません。\nお店の前には道が必要です。Rで回転、Escで戻します。"
 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "レシピを選んで「作る」：材料は倉から使います。\n「作る」はすぐ始まり、工房の場所の数だけ同時に進みます。\nできた物を受け取りましょう。工房を強化すると場所が増え、早く作れます。"
+
+msgid "Choose a seed on the card: it is planted at once."
+msgstr "カードで種を選びましょう：すぐに植えられます。"
+
+msgid "Choose on the card what to do."
+msgstr "カードでやることを選びましょう。"
+
+msgid "Choose rice on the card: it is planted at once."
+msgstr "カードで米を選びましょう：すぐに植えられます。"
 
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "レシピを選びます：下に出ている品を蔵から使います。"

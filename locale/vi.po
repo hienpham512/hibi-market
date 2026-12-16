@@ -1809,11 +1809,26 @@ msgstr "Chọn Ban ngày: họ làm từ 5 giờ sáng đến 7 giờ tối."
 msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
 msgstr "Chọn Ban đêm: các tsukumo làm từ 7 giờ tối đến 5 giờ sáng."
 
+msgid "Choose Harvest on the card."
+msgstr "Chọn Thu hoạch trên thẻ."
+
+msgid "Choose Till on the card."
+msgstr "Chọn Xới đất trên thẻ."
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Chọn một món và đặt lên lưới: xanh là vừa, đỏ là không.\nCửa hàng cần có lối đi phía trước. R để xoay; Esc để cất lại."
 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "Chọn công thức và Làm: nguyên liệu lấy từ kho.\nMỗi lần Làm bắt đầu ngay và chạy song song với các món khác, nhiều bằng số chỗ của xưởng.\nNhận món đã xong. Nâng cấp xưởng để thêm chỗ và làm nhanh hơn."
+
+msgid "Choose a seed on the card: it is planted at once."
+msgstr "Chọn một hạt giống trên thẻ: nó được gieo ngay."
+
+msgid "Choose on the card what to do."
+msgstr "Chọn việc cần làm trên thẻ."
+
+msgid "Choose rice on the card: it is planted at once."
+msgstr "Chọn lúa trên thẻ: nó được cấy ngay."
 
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: dùng các món hiện bên dưới, lấy từ kho."

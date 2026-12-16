@@ -22,6 +22,7 @@ var _world_at: Node3D
 var _world_since: float = 0.0
 var _camera: Dictionary = {}  # the lesson's start: {pos, zoom, turn, moved, zoomed, turned}
 var _last_text: String = ""
+var _card_wanted: bool = false  # (D963: the step is on the chapter card itself (Claim): the card stays)
 
 
 func game() -> GameState:
@@ -43,7 +44,7 @@ func _ready() -> void:
 	row.add_child(pic)
 	_line = UiStyle.label("", 11, Color("ffe6b0"))
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_line.custom_minimum_size = Vector2(380, 0)
+	_line.custom_minimum_size = Vector2(320, 0)
 	_line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(_line)
 	var hide_b: Button = UiStyle.button(tr("Hide tips"), 9)
@@ -81,6 +82,8 @@ func _process(delta: float) -> void:
 
 ## True when the lesson is over (or was never needed).
 func _camera_lesson() -> bool:
+	# (D963, the owner: "hide the chapter card for the camera's lesson only; when it is done, the chapter on")
+	play.hud.coaching = not game().guides_seen.has("camera_lesson")
 	if game().guides_seen.has("camera_lesson"):
 		return true
 	var p: PlaceBase = play.place()
@@ -115,6 +118,7 @@ func _camera_lesson() -> bool:
 # --- the goals ------------------------------------------------------------------------------------------------------
 
 func _coach_goal() -> void:
+	_card_wanted = false
 	var g: GoalData = null
 	for goal: GoalData in play.goals:
 		if goal.chapter == game().chapter and not game().goals_done.has(String(goal.id)):
@@ -124,6 +128,7 @@ func _coach_goal() -> void:
 		_say("")
 		return
 	if game().goal_have(g) >= g.target:  # (done: its reward to claim on the chapter card)
+		_card_wanted = true
 		var claim: Control = _find_button(play.hud, tr("Claim"))
 		_say(tr("Done! Claim the reward on the chapter card."), claim)
 		return
@@ -155,6 +160,14 @@ func _first_time(g: GoalData) -> bool:
 
 ## Any other goal: where it is done (the Map first when it is elsewhere), its next step's words, the pointer.
 func _hint_steps(g: GoalData) -> void:
+	# (D963, the owner's screenshot: a plot's card open and the tip saying to buy seeds: the card's own choice, pointed)
+	if play.hud.bubble != null and is_instance_valid(play.hud.bubble) and play.hud.bubble.visible:
+		var kind0: String = String(g.kind)
+		var words0: String = {"till": tr("Choose Till on the card."), "plant": tr("Choose a seed on the card: it is planted at once."),
+			"plant_rice": tr("Choose rice on the card: it is planted at once."), "harvest": tr("Choose Harvest on the card.")}.get(kind0,
+			tr("Choose on the card what to do."))
+		_say(words0, _first_action(play.hud.bubble))
+		return
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(play.places.current) != where:
 		_say(tr("Open the Map (M) and travel to the %s.") % tr(where), play.places.switch_ui._map_button if play.places.switch_ui != null else null)
@@ -164,10 +177,13 @@ func _hint_steps(g: GoalData) -> void:
 	GoalGuide.raw = false
 	var steps: Array = GoalGuide.steps(g)
 	var line: String = tr(g.text)
+	var has_seeds: bool = game().seeds.values().any(func(v: Variant) -> bool: return int(v) > 0)
 	for i: int in mini(english.size(), steps.size()):
 		var words: String = String(english[i][1])
 		if words.begins_with("Press M") or words.contains("travel to"):
 			continue  # (already there)
+		if String(g.kind) in ["plant", "plant_rice"] and has_seeds and (words.contains("Shop") or words.contains("store")):
+			continue  # (seeds already in hand: no shop)
 		line = String(steps[i][1])
 		break
 	var target: Variant = play.hint_target(g)
@@ -266,11 +282,17 @@ func _say(text: String, at: Control = null, world: Node3D = null) -> void:
 		_line.text = text
 		_bubble.reset_size()
 	_bubble.visible = not text.is_empty()
-	play.hud.coaching = _bubble.visible  # (D963: the chapter card steps aside while a tip is shown)
-	# (over an open window: at the very top, clear of its tabs and filters; else under the top bar)
+	# (D963, the owner: "the tip overlays the chapter card": over an open window or while building, at the very top in
+	# the middle, clear of its tabs and filters; else at the top right under the top bar, clear of the chapter card)
 	var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
-	_bubble.offset_top = 8.0 if window_open or (play.builder != null and play.builder.active) else 112.0
+	var top_middle: bool = window_open or (play.builder != null and play.builder.active)
+	_bubble.anchor_left = 0.5 if top_middle else 1.0
+	_bubble.anchor_right = _bubble.anchor_left
+	_bubble.grow_horizontal = Control.GROW_DIRECTION_BOTH if top_middle else Control.GROW_DIRECTION_BEGIN
+	_bubble.offset_top = 8.0 if top_middle else 112.0
 	_bubble.offset_bottom = _bubble.offset_top
+	_bubble.offset_left = 0.0 if top_middle else -24.0
+	_bubble.offset_right = 0.0 if top_middle else -24.0
 	if at != null and is_instance_valid(at) and at.is_visible_in_tree():
 		if _pointer == null or not is_instance_valid(_pointer):
 			_pointer = HintPointer.new()
@@ -287,6 +309,15 @@ func _say(text: String, at: Control = null, world: Node3D = null) -> void:
 			play._point_world(world)
 	else:
 		_world_at = null
+
+
+## The card's first choice that can be pressed (not its ✕).
+static func _first_action(card: Control) -> Control:
+	for n: Node in card.find_children("*", "Button", true, false):
+		var b := n as Button
+		if b.is_visible_in_tree() and not b.disabled and b.name != "Close":
+			return b
+	return null
 
 
 func _buy_popup() -> Node:

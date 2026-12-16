@@ -1809,11 +1809,26 @@ msgstr "Scegli Di giorno: lavorano dalle 5 alle 19."
 msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
 msgstr "Scegli Di notte: gli tsukumo lavorano dalle 19 alle 5."
 
+msgid "Choose Harvest on the card."
+msgstr "Scegli Raccogli sulla scheda."
+
+msgid "Choose Till on the card."
+msgstr "Scegli Zappa sulla scheda."
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Scegli un pezzo e mettilo sulla griglia: verde ci sta, rosso no.\nI negozi hanno bisogno di un sentiero davanti. R ruota un pezzo; Esc lo rimette a posto."
 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "Scegli una ricetta e Produci: gli ingredienti vengono dal magazzino.\nOgni produzione parte subito e procede accanto alle altre, quante sono le postazioni del laboratorio.\nRitira ciò che è pronto. Migliora il laboratorio per più postazioni e più velocità."
+
+msgid "Choose a seed on the card: it is planted at once."
+msgstr "Scegli un seme sulla scheda: viene piantato subito."
+
+msgid "Choose on the card what to do."
+msgstr "Scegli sulla scheda cosa fare."
+
+msgid "Choose rice on the card: it is planted at once."
+msgstr "Scegli il riso sulla scheda: viene piantato subito."
 
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "Scegli la ricetta: usa i prodotti indicati, dal tuo magazzino."

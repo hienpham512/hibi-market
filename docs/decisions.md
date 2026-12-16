@@ -9859,7 +9859,12 @@ Fill shelf, then the home, the sweets stall; every first action with a suggestio
 Seen on a new game (tools/smoke/d962_coach.gd, docs/screenshots/d962_*.png): each step's line and pointer right.
 Games under way skip the lesson. 473 tests pass, smoke play clean.
 
-## D963 — The chapter card steps aside while a tip is shown (16 Dec 2026)
-The owner's screenshot (the camera lesson's tip beside the chapter 1 card): "while a tip is on, hide the chapter card
-until the player has done the tip or hidden it". The HUD's goals card is hidden while the Coach shows a line
-(GameHud.coaching); it comes back when the step is done and no tip follows, or when "Hide tips" is pressed.
+## D963 — The chapter card hidden for the camera's lesson; the tips clear of it (16 Dec 2026)
+The owner's screenshots (the tip bubble over the chapter card): "while the tip is on, hide the chapter card", then: "I
+mean for the camera movement only; when done, the chapter on; fix this UI: the tips overlay the chapter card". The
+HUD's goals card is hidden during the camera's lesson only (GameHud.coaching); after it, the chapter card stays and the
+Coach's line sits at the top right under the top bar, clear of it (over an open window or while building: at the very
+top in the middle, as before).
+D963, the second screenshot (a plot's card open, the tip over it saying to buy seeds at Tama's): with a card open the
+tip says what to choose on it (Till, a seed, rice, Harvest) and points at its first choice; planting with seeds in
+hand skips the shop's step.

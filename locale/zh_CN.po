@@ -1809,11 +1809,26 @@ msgstr "选“白天”：他们从早5点工作到晚7点。"
 msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
 msgstr "选“夜晚”：付丧神从晚7点工作到早5点。"
 
+msgid "Choose Harvest on the card."
+msgstr "在卡片上选择“收获”。"
+
+msgid "Choose Till on the card."
+msgstr "在卡片上选择“翻土”。"
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "选择一个部件放到格子上：绿色可放，红色不可。\n店铺前面需要有道路。R 旋转部件，Esc 放回。"
 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "选择配方并点“制作”：原料从仓库扣除。\n每次“制作”立即开始，与其他同时进行，数量取决于工坊的位置。\n完成后领取。升级工坊可增加位置、加快制作。"
+
+msgid "Choose a seed on the card: it is planted at once."
+msgstr "在卡片上选择一种种子：会立即种下。"
+
+msgid "Choose on the card what to do."
+msgstr "在卡片上选择要做的事。"
+
+msgid "Choose rice on the card: it is planted at once."
+msgstr "在卡片上选择水稻：会立即种下。"
 
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "选配方：会用到下方显示的、仓库里的物品。"

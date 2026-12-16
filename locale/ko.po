@@ -1809,11 +1809,26 @@ msgstr "낮을 고르세요: 오전 5시부터 오후 7시까지 일해요."
 msgid "Choose By night: the tsukumo work from 7 pm to 5 am."
 msgstr "밤을 고르세요: 쓰쿠모는 오후 7시부터 오전 5시까지 일해요."
 
+msgid "Choose Harvest on the card."
+msgstr "카드에서 수확을 고르세요."
+
+msgid "Choose Till on the card."
+msgstr "카드에서 갈기를 고르세요."
+
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "조각을 골라 격자에 놓으세요. 초록색은 놓을 수 있고 빨간색은 안 돼요.\n가게 앞에는 길이 있어야 해요. R로 돌리고 Esc로 되돌려요."
 
 msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
 msgstr "레시피를 골라 만들기: 재료는 창고에서 가져가요.\n만들기는 바로 시작되고, 공방 자리 수만큼 함께 진행돼요.\n다 된 것을 받으세요. 공방을 강화하면 자리가 늘고 더 빨리 만들어요."
+
+msgid "Choose a seed on the card: it is planted at once."
+msgstr "카드에서 씨앗을 고르세요: 바로 심어져요."
+
+msgid "Choose on the card what to do."
+msgstr "카드에서 할 일을 고르세요."
+
+msgid "Choose rice on the card: it is planted at once."
+msgstr "카드에서 벼를 고르세요: 바로 심어져요."
 
 msgid "Choose the recipe: it takes the goods shown under it, from your storehouse."
 msgstr "레시피를 고르세요: 아래 보이는 물건을 창고에서 써요."
