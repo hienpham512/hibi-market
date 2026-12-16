@@ -8382,6 +8382,9 @@ msgstr "然后点它，打开“布置”给货架上货。"
 msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
 msgstr "那就先让敢去试的人吃饱。先修厨房！"
 
+msgid "These orders are done. A new list comes when their time is up, or start one now."
+msgstr "这些订单已完成。时间到了会有新清单，也可以现在开始。"
+
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "长大后会一次又一次结果：点击采摘。"
 
@@ -8531,9 +8534,6 @@ msgstr "今日"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "今天小朝和爸爸一起慢慢走来了。她再也不需要那张清单了。"
-
-msgid "Today's orders are done. A new list comes with the next day."
-msgstr "今日订单已完成。新清单将在下一天到来。"
 
 msgid "Today's pack is opened."
 msgstr "今天的奖励包已打开。"

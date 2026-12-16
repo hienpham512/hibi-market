@@ -8382,6 +8382,9 @@ msgstr "Poi cliccalo e apri Allestimento per rifornire gli scaffali."
 msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
 msgstr "Allora sfamiamo chi avrà il coraggio di provarci. Prima la cucina!"
 
+msgid "These orders are done. A new list comes when their time is up, or start one now."
+msgstr "Questi ordini sono fatti. Una nuova lista arriva allo scadere del tempo, oppure iniziane una ora."
+
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "Crescono e danno frutti ancora e ancora: clicca per coglierli."
 
@@ -8531,9 +8534,6 @@ msgstr "Oggi"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "Oggi Asa è venuta con il papà, camminando piano insieme. Della lista non aveva proprio bisogno."
-
-msgid "Today's orders are done. A new list comes with the next day."
-msgstr "Gli ordini del giorno sono fatti. Una nuova lista arriva il giorno dopo."
 
 msgid "Today's pack is opened."
 msgstr "Il pacco di oggi è aperto."

@@ -8382,6 +8382,9 @@ msgstr "Затем щёлкните и откройте «Подготовка»
 msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
 msgstr "Тогда накормим того, кто решится. Сначала кухня!"
 
+msgid "These orders are done. A new list comes when their time is up, or start one now."
+msgstr "Эти заказы выполнены. Новый список придёт, когда выйдет их время, или начните его сейчас."
+
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "Они вырастают и плодоносят снова и снова: щёлкните, чтобы собрать."
 
@@ -8531,9 +8534,6 @@ msgstr "Сегодня"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "Сегодня Аса пришла вместе с отцом, они шли медленно. Список ей был совсем не нужен."
-
-msgid "Today's orders are done. A new list comes with the next day."
-msgstr "Заказы дня выполнены. Новый список — в следующий день."
 
 msgid "Today's pack is opened."
 msgstr "Набор дня открыт."

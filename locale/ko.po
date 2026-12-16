@@ -8382,6 +8382,9 @@ msgstr "그다음 클릭해서 준비에서 선반을 채우세요."
 msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
 msgstr "그럼 도전할 용기 있는 사람을 먹여야지. 부엌부터!"
 
+msgid "These orders are done. A new list comes when their time is up, or start one now."
+msgstr "이 주문은 완료됐어요. 시간이 다 되면 새 목록이 와요. 지금 시작할 수도 있어요."
+
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "자라면 열매를 계속 맺어요: 클릭해서 따세요."
 
@@ -8531,9 +8534,6 @@ msgstr "오늘"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "오늘 아사는 아빠와 함께 천천히 걸어왔어요. 쪽지는 전혀 필요 없었어요."
-
-msgid "Today's orders are done. A new list comes with the next day."
-msgstr "오늘의 주문 완료. 새 목록은 다음 날에 와요."
 
 msgid "Today's pack is opened."
 msgstr "오늘의 꾸러미를 열었어요."

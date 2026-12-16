@@ -77,7 +77,22 @@ static func all_done(state: GameState) -> bool:
 
 ## Seconds left in the list's day.
 static func seconds_left(state: GameState) -> int:
+	if state.day_orders.has("ends"):  # (D928: a list's own 24 minutes, from when it began)
+		return int(state.day_orders.ends) - state.now()
 	return MarketRules.day_start(int(state.day_orders.get("day", today(state))) + 1) - state.now()
+
+
+## D928 (the owner: "the day's end won't affect the challenges' time since a new list can be started: each counts 24
+## minutes from its start to its end"): a list runs LIST_SECONDS from when it was made, whatever the clock or the day.
+const LIST_SECONDS: int = 1440
+
+
+static func running(state: GameState) -> bool:
+	if state.day_orders.is_empty():
+		return false
+	if state.day_orders.has("ends"):
+		return state.now() < int(state.day_orders.ends)
+	return int(state.day_orders.get("day", -1)) == today(state)  # (a list from before: its game day)
 
 
 # --- a new list ------------------------------------------------------------------------------------------------------
@@ -86,7 +101,7 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 	if not MarketRules.challenges_open(game):  # (D870: from the twelfth chapter's end, beside the chapters)
 		return BackendResult.refuse("", &"locked")
 	var day: int = today(game)
-	if int(game.day_orders.get("day", -1)) == day:
+	if running(game):  # (D928: the list still has its time)
 		return BackendResult.refuse("", &"already")
 	if bool(game.day_orders.get("done", false)) and not bool(game.day_orders.get("claimed", false)):
 		return BackendResult.refuse("", &"claim_first")  # (a pack earned is never lost to the next day)
@@ -113,7 +128,7 @@ static func again_price(state: GameState) -> Dictionary:
 
 func _daily_again(_r: BackendRequest) -> BackendResult:
 	var d: Dictionary = game.day_orders
-	if int(d.get("day", -1)) != today(game) or not bool(d.get("claimed", false)):
+	if not bool(d.get("claimed", false)):  # (D928: today's done and claimed, whenever)
 		return BackendResult.refuse("", &"not_ready")
 	var price: Dictionary = again_price(game)
 	if game.coins < int(price.coins):
@@ -159,7 +174,7 @@ func _make_list(day: int, salt: String) -> void:
 		tasks.append(t)
 		if tasks.size() >= TASKS_A_DAY:
 			break
-	game.day_orders = {"day": day, "tasks": tasks, "done": false, "claimed": false}
+	game.day_orders = {"day": day, "tasks": tasks, "done": false, "claimed": false, "start": game.now(), "ends": game.now() + LIST_SECONDS}
 	game.notify()
 
 
@@ -443,7 +458,7 @@ func _daily_fix(_r: BackendRequest) -> BackendResult:
 func _daily_check(_r: BackendRequest) -> BackendResult:
 	if game.day_orders.is_empty() or bool(game.day_orders.get("done", false)):
 		return BackendResult.refuse("", &"bad_request")
-	if int(game.day_orders.get("day", -1)) != today(game) or not all_done(game):
+	if not running(game) or not all_done(game):  # (D928: within the list's own time)
 		return BackendResult.refuse("", &"not_ready")
 	game.day_orders["done"] = true
 	game.notify()

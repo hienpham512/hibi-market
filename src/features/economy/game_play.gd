@@ -12311,7 +12311,7 @@ func _chapter_goals_left() -> int:
 
 func _show_day_orders() -> void:
 	var d: Dictionary = game.day_orders
-	if int(d.get("day", -1)) != DailyOrders.today(game) and not (bool(d.get("done", false)) and not bool(d.get("claimed", false))):
+	if not DailyOrders.running(game) and not (bool(d.get("done", false)) and not bool(d.get("claimed", false))):  # (D928)
 		if not _day_asking:
 			_day_asking = true
 			await Backend.submit(BackendRequest.new(&"daily_new", {}))
@@ -12357,7 +12357,7 @@ func _show_day_orders() -> void:
 		var rb: int = int(rank.call(b))
 		return ra < rb if ra != rb else int(a._i) < int(b._i))
 	var all: bool = DailyOrders.all_done(game)
-	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
+	if all and not bool(d.get("done", false)) and DailyOrders.running(game):  # (D928)
 		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
 	# D696 (the owner: "the pack reward on top too, with its claim button; clicking it opens its details"): the pack's
 	# row first: how many of the day's tasks are done, its picture at the right (lit to claim once all are done)
@@ -12374,7 +12374,7 @@ func _show_day_orders() -> void:
 		pack_row["done"] = true
 		pack_row["claim"] = _open_day_pack
 	elif bool(d.get("claimed", false)):
-		rows = [{"icon": "bundle", "text": tr("Today's orders are done. A new list comes with the next day."), "have": 1, "target": 1,
+		rows = [{"icon": "bundle", "text": tr("These orders are done. A new list comes when their time is up, or start one now."), "have": 1, "target": 1,
 			"done": false, "note": true, "action": _ask_day_again, "action_text": tr("Start a new list now")}]  # (D890)
 		pack_row = {}
 	else:

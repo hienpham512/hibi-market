@@ -9557,3 +9557,11 @@ the orders (D818), a finished order handed over, then his usual work (collect a 
 start a batch in a free workshop slot, harvest or sow a free plot); only when none of that could be done this turn does
 he rush (D499's rush, D722's room-making), once, for what an order still lacks. (It came before his usual work: a free
 plot or slot was passed over for a paid rush.)
+
+## D928 — A challenge list runs its own 24 minutes (16 Dec 2026)
+The owner: "the day's end won't affect the challenges' time, since we added starting a new list: it counts 24 minutes
+from its start to its end". A list keeps its start and its end (start + 24 min, DailyOrders.LIST_SECONDS); its time
+left, whether it still runs (`running`), when its pack is earned and when the next comes follow that, not the game
+day nor the clock (moving the time doesn't touch it: D921's question gone). When a list's time is up a new one comes
+by itself (a pack earned and not claimed still waits); "Start a new list now" (D890) after one is done and claimed,
+whenever; the done list's line says so. A list from before (no end) keeps its game day.

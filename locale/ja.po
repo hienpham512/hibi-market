@@ -8382,6 +8382,9 @@ msgstr "それをクリックして「準備」で棚に品を置きます。"
 msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
 msgstr "それなら、挑む勇気のある人にごはんを作らなくちゃ。まずは台所から！"
 
+msgid "These orders are done. A new list comes when their time is up, or start one now."
+msgstr "このお題は完了です。時間が来ると新しいリストが届きます。今すぐ始めることもできます。"
+
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "育つと何度も実をつけます：クリックして摘みます。"
 
@@ -8531,9 +8534,6 @@ msgstr "きょう"
 
 msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
 msgstr "今日、朝はお父さんと一緒にゆっくり歩いてやって来ました。メモはもういりませんでした。"
-
-msgid "Today's orders are done. A new list comes with the next day."
-msgstr "本日のお題は完了。新しいお題は次の日に。"
 
 msgid "Today's pack is opened."
 msgstr "今日の包みは開けました。"
