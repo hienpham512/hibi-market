@@ -69,8 +69,49 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 			win.note(GameLanguage.t("What you buy is paid at once and waits in Owned."))
 			_section_cards(play, win, entries, on_bought)])
 	w.tab = clampi(first, 0, w.tabs.size() - 1)
+	w.set_meta(&"has_owned", true)  # (D973: what is bought flies into Owned)
 	play.open_window(w)
 	return w
+
+
+## D973 (the owner: "after buying in build mode, an animation of the item going into the Owned section"): its picture
+## lifts off its card, arcs over to the Owned tab, shrinking, and the tab gives a little bounce and glow.
+static func fly_to_owned(win: CatalogWindow, from: Rect2, icon_id: String) -> void:
+	if win == null or not is_instance_valid(win) or win._tab_buttons.is_empty():
+		return
+	var tab: Button = win._tab_buttons[0]
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(icon_id)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.z_index = 60
+	var size := Vector2(96, 96)
+	pic.size = size
+	pic.pivot_offset = size * 0.5
+	win.add_child(pic)
+	var start: Vector2 = from.get_center() - size * 0.5
+	var end: Vector2 = tab.get_global_rect().get_center() - size * 0.5
+	pic.global_position = start
+	var t := pic.create_tween()
+	t.tween_property(pic, ^"scale", Vector2.ONE * 1.15, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(k: float) -> void:
+		if not is_instance_valid(pic):
+			return
+		var p: Vector2 = start.lerp(end, k)
+		p.y -= sin(k * PI) * 90.0  # (an arc)
+		pic.global_position = p
+		pic.scale = Vector2.ONE * lerpf(1.15, 0.3, k), 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_callback(func() -> void:
+		if is_instance_valid(pic):
+			pic.queue_free()
+		if is_instance_valid(tab):
+			tab.pivot_offset = tab.size * 0.5
+			var b := tab.create_tween()
+			b.tween_property(tab, ^"scale", Vector2.ONE * 1.12, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			b.parallel().tween_property(tab, ^"modulate", Color(1.4, 1.25, 0.9), 0.1)
+			b.tween_property(tab, ^"scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
+			b.parallel().tween_property(tab, ^"modulate", Color.WHITE, 0.3))
 
 
 ## D725 (the owner: "stalls, restaurants and stores in one section, Shops, with a filter on top"): a section whose
@@ -130,12 +171,16 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 				if not r.accepted:
 					return
 				play._sound(&"coin")  # (rule 7: after the rules took it)
+				var card_v: Variant = entry.get("_card")  # (D973: from its card into Owned)
+				if win.has_meta(&"has_owned") and card_v is Control and is_instance_valid(card_v):
+					fly_to_owned(win, (card_v as Control).get_global_rect(), String(entry.icon))
 				entry["owned"] = int(entry.get("owned", 0)) + qty
 				if on_bought.is_valid():
 					on_bought.call(entry, qty)
 				play.hud.toast(GameLanguage.t("Bought: it waits in Owned."))
 				if is_instance_valid(win):
 					win.show_tab(win.tab)), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
+	entry["_card"] = c  # (D973: the card the bought thing flies from)
 	if int(e.get("built", 0)) > 0 and e.get("piece") == null:  # (D510c: how many stand on the farm; D747: a market piece says it in its line)
 		tag(c, GameLanguage.t("%d built") % int(e.built), Color("8a6a3a"))
 	if not String(e.get("what", "")).is_empty():

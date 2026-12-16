@@ -9945,3 +9945,9 @@ what is placed (Tama's Trees, Decorations, Factories, Animal pens) to the farm's
 the card blinking (GamePlay._open_farm_build_shop, FARM_BUILD_TAB); seeds, tools, farming items, waters and land stay
 Tama's store. Such a task's button reads "Buy it in Build (Place…)". The market's decorations already open its Place…
 (D969). Seen: tools/smoke/d972_farm_shop.gd (build mode on, Place, the Trees tab).
+
+## D973 — What is bought in build mode flies into Owned (16 Dec 2026)
+The owner: "after buying items in build mode, an animation of the item going into the Owned section of the window".
+Bought in Place… (the market's and the farm's), its picture lifts off its card, arcs over to the Owned tab shrinking,
+and the tab gives a little bounce and glow (BuildShop.fly_to_owned; the shop outside build mode has no Owned tab and
+stays as it was). Seen: tools/smoke/d973_fly.gd.
