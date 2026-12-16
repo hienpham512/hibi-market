@@ -33,8 +33,15 @@ func _draw() -> void:
 	var c: Vector2 = r.get_center()
 	var radius: float = maxf(r.size.x, r.size.y) * 0.5 + 6.0
 	var pulse: float = 0.5 + 0.5 * sin(_t * 4.0)
-	draw_arc(c, radius + pulse * 4.0, 0.0, TAU, 48, Color(GOLD, 0.35 + 0.3 * pulse), 4.0, true)
-	draw_arc(c, radius + 10.0 + pulse * 6.0, 0.0, TAU, 48, Color(GOLD, 0.15), 6.0, true)
+	var ratio: float = r.size.x / maxf(1.0, r.size.y)
+	if ratio > 1.4 or ratio < 0.7:  # (D962: a wide tab or a tall card: an outline hugging it, not a circle over its neighbours)
+		var g1: Rect2 = r.grow(4.0 + pulse * 3.0)
+		var g2: Rect2 = r.grow(10.0 + pulse * 5.0)
+		draw_rect(g1, Color(GOLD, 0.35 + 0.3 * pulse), false, 4.0, true)
+		draw_rect(g2, Color(GOLD, 0.15), false, 6.0, true)
+	else:
+		draw_arc(c, radius + pulse * 4.0, 0.0, TAU, 48, Color(GOLD, 0.35 + 0.3 * pulse), 4.0, true)
+		draw_arc(c, radius + 10.0 + pulse * 6.0, 0.0, TAU, 48, Color(GOLD, 0.15), 6.0, true)
 	var tip := Vector2(c.x, r.position.y - 6.0 - absf(sin(_t * 3.2)) * 10.0)
 	if tip.y < 40.0:  # (no room above: the arrow points up from under it)
 		tip = Vector2(c.x, r.end.y + 6.0 + absf(sin(_t * 3.2)) * 10.0)

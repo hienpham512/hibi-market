@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c3_home"
-order = 9
-text = "Build your first home"
+order = 7
+text = "Build your first home at the market"
 kind = &"build_home"
 target = 1
 coins = 50
 fox = 0
 xp = 12
-chapter = 3
+chapter = 2
 state = false

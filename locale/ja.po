@@ -969,6 +969,9 @@ msgstr "そしてお祭りは続く！育てて、建てて。次は誰が来る
 msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
 msgstr "それに海藻の干し場も。夏は湾じゅう昆布の香りがしたものよ。"
 
+msgid "And turn it: press Q or E (or drag with the right mouse button)."
+msgstr "回してみましょう：Q か E を押す（または右ボタンでドラッグ）。"
+
 msgid "Andon lamp"
 msgstr "行灯"
 
@@ -1443,11 +1446,8 @@ msgstr "農場に建てる"
 msgid "Build the %s"
 msgstr "%sを建てる"
 
-msgid "Build your first home"
-msgstr "最初の家を建てる"
-
-msgid "Build your first sweets store"
-msgstr "最初の和菓子屋を建てる"
+msgid "Build your first home at the market"
+msgstr "市場に最初の家を建てる"
 
 msgid "Build your first tea house"
 msgstr "最初の茶屋を建てる"
@@ -1499,6 +1499,12 @@ msgstr "畑を2区画買い足す"
 
 msgid "Buy a seat"
 msgstr "席を買う"
+
+msgid "Buy a sweets stall and place it"
+msgstr "甘味屋台を買って置く"
+
+msgid "Buy a vegetable stall and place it at the market"
+msgstr "八百屋の屋台を買って市場に置く"
 
 msgid "Buy a water part at the market"
 msgstr "市場の水辺を買う"
@@ -1896,6 +1902,21 @@ msgstr "建築モードで自分の土地の木や岩を片付ける。木なら
 msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
 msgstr "森を切り開く：木、岩、竹、掘り出し、草花。倉庫の道具を使い、尽きたらお小遣いで買います。2時間働き30分休憩、契約は1日。町レベル8で解放。"
 
+msgid "Click Build (G) to start building."
+msgstr "「建てる」(G) をクリックして建築を始めましょう。"
+
+msgid "Click Buy."
+msgstr "「買う」をクリック。"
+
+msgid "Click Done to finish building first."
+msgstr "まず「完了」をクリックして建築を終えましょう。"
+
+msgid "Click Fill shelf: it puts out what your storehouse has."
+msgstr "「棚を満たす」をクリック：倉庫にある品を並べます。"
+
+msgid "Click Place… to open the shop."
+msgstr "「置く…」をクリックしてショップを開きましょう。"
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "むき出しの畑をクリックし「鍬で耕す」を選びます。"
 
@@ -1958,6 +1979,12 @@ msgstr "農地の空いた草地をクリック：手に持った苗木がそこ
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "クリックして動かすか「置く…」· 完了で確定、破棄で元に戻す"
+
+msgid "Click the %s to buy it."
+msgstr "%sをクリックして買いましょう。"
+
+msgid "Click the %s to pick it up."
+msgstr "%sをクリックして手に取りましょう。"
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "農場の作業台をクリックして、作るものを選びます：木の品、道具、飾り。"
@@ -2063,6 +2090,9 @@ msgstr "釣り竿を持って自分の水辺をクリックし、食いついた
 
 msgid "Click when the float is in the light!"
 msgstr "浮きが光の中に入ったらクリック！"
+
+msgid "Click your stall to open it."
+msgstr "屋台をクリックして開きましょう。"
 
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "クリック：覚える・右クリック：戻す・ドラッグ：移動・ホイール：ズーム"
@@ -2310,6 +2340,9 @@ msgstr "ランクごとに心付けが5%増えます。"
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
 
+msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
+msgstr "お客さんが屋台に来て棚から買います。棚を満たしておきましょう。売れた数：%d／%d。"
+
 msgid "Customers in town now"
 msgstr "今町にいるお客さん"
 
@@ -2522,6 +2555,9 @@ msgstr "今すぐ完成！"
 
 msgid "Done!"
 msgstr "完了！"
+
+msgid "Done! Claim the reward on the chapter card."
+msgstr "できました！章のカードで報酬を受け取りましょう。"
 
 msgid "Done: claim it here or on the card."
 msgstr "達成：ここかカードで受け取れます。"
@@ -3036,6 +3072,9 @@ msgstr "棚をいっぱいに"
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "「棚を満たす」で売る物をすべて、できるだけ多く、特売品から並べます。"
 
+msgid "Fill your vegetable stall's shelf"
+msgstr "八百屋の棚を満たす"
+
 msgid "Filled a board order"
 msgstr "掲示板の注文を納めた"
 
@@ -3528,6 +3567,9 @@ msgstr "良い飼料"
 msgid "Good haggler"
 msgstr "値切り上手"
 
+msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
+msgstr "いいですね！次はズーム：マウスホイールを回す（またはトラックパッドでピンチ）。"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
 
@@ -3906,6 +3948,9 @@ msgstr "画面の表示を隠す"
 msgid "Hide the plots"
 msgstr "区画を隠す"
 
+msgid "Hide tips"
+msgstr "ヒントを隠す"
+
 msgid "High"
 msgstr "高"
 
@@ -4253,6 +4298,9 @@ msgstr "必要なもの："
 
 msgid "It would block a path"
 msgstr "道をふさいでしまいます"
+
+msgid "It's yours: open Owned."
+msgstr "あなたのものです：「所持」を開きましょう。"
 
 msgid "Its front needs a path"
 msgstr "正面に道が必要です"
@@ -5118,6 +5166,9 @@ msgstr "自分の土地のどこにでも動かしてクリックで置きます
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "ほかの耕した畑の上でクリックすると、次々に植わります。"
 
+msgid "Move the mouse over your land and click an open spot to place the %s (R turns it)."
+msgstr "自分の土地の上でマウスを動かし、空いている場所をクリックして%sを置きましょう（Rで回転）。"
+
 msgid "Move the view back"
 msgstr "視点を後ろへ"
 
@@ -5829,6 +5880,9 @@ msgstr "%sを開く"
 msgid "Open %s first (Waters)"
 msgstr "先に%sを開きましょう（水辺）"
 
+msgid "Open %s."
+msgstr "「%s」を開きましょう。"
+
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "「飾り」を開いて灯りを選びます：提灯、灯籠、街灯など。"
 
@@ -5867,6 +5921,12 @@ msgstr "お客さん図鑑を開く"
 
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
+
+msgid "Open the Map (M) and travel to the %s."
+msgstr "地図 (M) を開いて%sへ行きましょう。"
+
+msgid "Open the Map (M) and travel to the market."
+msgstr "地図 (M) を開いて市場へ行きましょう。"
 
 msgid "Open the farmhouse"
 msgstr "母屋を開く"
@@ -6219,11 +6279,11 @@ msgstr "まず持っている分を置いて"
 msgid "Place the one you have in storage first."
 msgstr "まず保管中のものを置きましょう。"
 
-msgid "Place your vegetable stall at the market (Build)"
-msgstr "市場に八百屋の屋台を置く（建築）"
-
 msgid "Place..."
 msgstr "置く…"
+
+msgid "Placed! Click Done to finish building."
+msgstr "置けました！「完了」をクリックして建築を終えましょう。"
 
 msgid "Places"
 msgstr "行き先"
@@ -6428,9 +6488,6 @@ msgstr "プリン"
 
 msgid "Purple carrot"
 msgstr "紫にんじん"
-
-msgid "Put 5 goods in a stall"
-msgstr "屋台に品物を5つ並べる"
 
 msgid "Put back"
 msgstr "しまう"
@@ -9078,8 +9135,14 @@ msgstr "毛を織って布にし、染めます。"
 msgid "Welcome your first 2 residents"
 msgstr "最初の住人を2人迎える"
 
+msgid "Welcome! First, the camera: drag with the mouse (or press W A S D) to look around."
+msgstr "ようこそ！まずはカメラ：マウスでドラッグ（または W A S D）して見回しましょう。"
+
 msgid "Welcome, %s!"
 msgstr "ようこそ、%sさん！"
+
+msgid "Well done! Now the story begins."
+msgstr "よくできました！物語が始まります。"
 
 msgid "Well-loved"
 msgstr "愛される"

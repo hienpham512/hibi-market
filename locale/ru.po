@@ -969,6 +969,9 @@ msgstr "А праздник продолжается! Растите, строй
 msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
 msgstr "И рамы для водорослей. Летом вся бухта пахла комбу."
 
+msgid "And turn it: press Q or E (or drag with the right mouse button)."
+msgstr "И поверните её: Q или E (или тяните правой кнопкой мыши)."
+
 msgid "Andon lamp"
 msgstr "Фонарь андон"
 
@@ -1443,11 +1446,8 @@ msgstr "Строить на ферме"
 msgid "Build the %s"
 msgstr "Построить: %s"
 
-msgid "Build your first home"
-msgstr "Постройте свой первый дом"
-
-msgid "Build your first sweets store"
-msgstr "Постройте свою первую кондитерскую"
+msgid "Build your first home at the market"
+msgstr "Постройте свой первый дом на рынке"
 
 msgid "Build your first tea house"
 msgstr "Постройте свой первый чайный домик"
@@ -1499,6 +1499,12 @@ msgstr "Купить ещё 2 грядки"
 
 msgid "Buy a seat"
 msgstr "Купить место"
+
+msgid "Buy a sweets stall and place it"
+msgstr "Купите лавку сладостей и поставьте её"
+
+msgid "Buy a vegetable stall and place it at the market"
+msgstr "Купите овощную лавку и поставьте её на рынке"
 
 msgid "Buy a water part at the market"
 msgstr "Купить участок воды на рынке"
@@ -1896,6 +1902,21 @@ msgstr "Убирает дерево или камень на своей земл
 msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
 msgstr "Расчищает лес: деревья, камни, бамбук, раскопки и растения — инструментами со склада, затем купленными на выданные деньги. 2 ч работы, 30 мин отдыха; договор на день. С 8-го уровня."
 
+msgid "Click Build (G) to start building."
+msgstr "Нажмите «Строить» (G), чтобы начать."
+
+msgid "Click Buy."
+msgstr "Нажмите «Купить»."
+
+msgid "Click Done to finish building first."
+msgstr "Сначала нажмите «Готово», чтобы закончить стройку."
+
+msgid "Click Fill shelf: it puts out what your storehouse has."
+msgstr "Нажмите «Заполнить полку»: выставит то, что есть на складе."
+
+msgid "Click Place… to open the shop."
+msgstr "Нажмите «Поставить…», чтобы открыть магазин."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Щёлкните голую грядку и выберите «Вскопать мотыгой»."
 
@@ -1958,6 +1979,12 @@ msgstr "Нажмите на свободную траву на ферме: са�
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Щёлкните предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет, «Отменить» всё возвращает"
+
+msgid "Click the %s to buy it."
+msgstr "Нажмите «%s», чтобы купить."
+
+msgid "Click the %s to pick it up."
+msgstr "Нажмите «%s», чтобы взять."
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "Нажмите на верстак на ферме и выберите, что сделать: деревянные вещи, инструменты, украшения."
@@ -2063,6 +2090,9 @@ msgstr "Нажмите на свою воду с удочкой, дождите�
 
 msgid "Click when the float is in the light!"
 msgstr "Нажмите, когда поплавок в свете!"
+
+msgid "Click your stall to open it."
+msgstr "Нажмите на свою лавку, чтобы открыть."
 
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Клик: изучить · ПКМ: вернуть · Перетаскивание: двигать · Колесо: масштаб"
@@ -2310,6 +2340,9 @@ msgstr "Покупатели на 5% чаще оставляют чаевые з
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
 
+msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
+msgstr "Покупатели берут товар с полки: держите её полной. Продано: %d из %d."
+
 msgid "Customers in town now"
 msgstr "Покупатели в городе сейчас"
 
@@ -2522,6 +2555,9 @@ msgstr "Готово!"
 
 msgid "Done!"
 msgstr "Готово!"
+
+msgid "Done! Claim the reward on the chapter card."
+msgstr "Готово! Заберите награду на карточке главы."
 
 msgid "Done: claim it here or on the card."
 msgstr "Готово: заберите здесь или на карточке."
@@ -3036,6 +3072,9 @@ msgstr "Заполнить полку"
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "«Заполнить полку» выкладывает всё, что продаётся, по максимуму, спецпредложения первыми."
 
+msgid "Fill your vegetable stall's shelf"
+msgstr "Заполните полку овощной лавки"
+
 msgid "Filled a board order"
 msgstr "Выполнил заказ с доски"
 
@@ -3528,6 +3567,9 @@ msgstr "Хороший корм"
 msgid "Good haggler"
 msgstr "Умелый торговец"
 
+msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
+msgstr "Отлично! Теперь масштаб: колесо мыши (или щипок на тачпаде)."
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
 
@@ -3906,6 +3948,9 @@ msgstr "Скрыть интерфейс"
 msgid "Hide the plots"
 msgstr "Скрыть участки"
 
+msgid "Hide tips"
+msgstr "Скрыть подсказки"
+
 msgid "High"
 msgstr "Высокое"
 
@@ -4253,6 +4298,9 @@ msgstr "Нужно:"
 
 msgid "It would block a path"
 msgstr "Это перекроет дорожку"
+
+msgid "It's yours: open Owned."
+msgstr "Теперь оно ваше: откройте «Есть»."
 
 msgid "Its front needs a path"
 msgstr "Перед ним нужна дорожка"
@@ -5118,6 +5166,9 @@ msgstr "Двигайте куда угодно по своей земле и щ�
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "Ведите над другими вскопанными грядками и щёлкайте: каждая засеяна."
 
+msgid "Move the mouse over your land and click an open spot to place the %s (R turns it)."
+msgstr "Наведите на свою землю и щёлкните по свободному месту, чтобы поставить «%s» (R — повернуть)."
+
 msgid "Move the view back"
 msgstr "Сдвинуть вид назад"
 
@@ -5829,6 +5880,9 @@ msgstr "Открыть: %s"
 msgid "Open %s first (Waters)"
 msgstr "Сначала откройте: %s (Воды)"
 
+msgid "Open %s."
+msgstr "Откройте «%s»."
+
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "Откройте «Украшения» и выберите фонарь: тётин, торо, фонарный столб."
 
@@ -5867,6 +5921,12 @@ msgstr "Открыть книгу покупателей"
 
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
+
+msgid "Open the Map (M) and travel to the %s."
+msgstr "Откройте карту (M) и отправляйтесь: %s."
+
+msgid "Open the Map (M) and travel to the market."
+msgstr "Откройте карту (M) и отправляйтесь на рынок."
 
 msgid "Open the farmhouse"
 msgstr "Открыть дом"
@@ -6219,11 +6279,11 @@ msgstr "Сначала поставьте имеющийся"
 msgid "Place the one you have in storage first."
 msgstr "Сначала поставьте ту, что лежит на складе."
 
-msgid "Place your vegetable stall at the market (Build)"
-msgstr "Поставить овощную лавку на рынке («Строить»)"
-
 msgid "Place..."
 msgstr "Поставить…"
+
+msgid "Placed! Click Done to finish building."
+msgstr "Поставлено! Нажмите «Готово», чтобы закончить."
 
 msgid "Places"
 msgstr "Места"
@@ -6428,9 +6488,6 @@ msgstr "Пурин"
 
 msgid "Purple carrot"
 msgstr "Фиолетовая морковь"
-
-msgid "Put 5 goods in a stall"
-msgstr "Выложить 5 товаров в лавку"
 
 msgid "Put back"
 msgstr "Убрать"
@@ -9078,8 +9135,14 @@ msgstr "Ткёт из шерсти ткань и красит её."
 msgid "Welcome your first 2 residents"
 msgstr "Встретьте первых 2 жителей"
 
+msgid "Welcome! First, the camera: drag with the mouse (or press W A S D) to look around."
+msgstr "Добро пожаловать! Сначала камера: тяните мышью (или W A S D), чтобы осмотреться."
+
 msgid "Welcome, %s!"
 msgstr "Добро пожаловать, %s!"
+
+msgid "Well done! Now the story begins."
+msgstr "Отлично! История начинается."
 
 msgid "Well-loved"
 msgstr "любимый"

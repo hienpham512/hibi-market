@@ -13,7 +13,7 @@ const STARTING: Array = [
 ]
 const ROAD_CELLS: Array = [[0, 9, 36], [15, 17, 36], [19, 21, 36]]  # (x from, x to, z): the old road's tiles
 ## The pieces a new player is given to place for free (the first stall, a home, some path).
-const STARTER_INVENTORY: Dictionary = {"vegetable_stall": 1, "townhouse": 1, "dirt_path": 30}
+const STARTER_INVENTORY: Dictionary = {"dirt_path": 30}  # (D962: the stall and the home are bought: chapter 2 shows how)
 const GHOST_SHADER: String = """
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;

@@ -104,6 +104,10 @@ func _ready() -> void:
 	# to a finished chapter, chapters added since) goes back to its chapter.
 	_story_still_going()
 	game.happened.connect(_on_happened)
+	var coach := Coach.new()  # (D962: the first times, pointed out step by step)
+	coach.name = "Coach"
+	coach.play = self
+	add_child(coach)
 	game.happened.connect(func(_k: StringName, _a: int) -> void:  # (D953: something happened: the dots and the achievements looked at again)
 		_menu_dirty = true
 		_ach_dirty = true)

@@ -516,7 +516,13 @@ func _start() -> void:
 	# (D418, the owner: "everything stops when the game is quit or closed": no sales while it was closed; the market
 	# sells while the game runs, wherever the player is: D405)
 	game.tutorial_step = -1  # (polish-03 #35: the chapters are the tutorial; an older save's tutorial is over)
-	play.play_intro()  # (the story: the current chapter's opening scene, once)
+	# D962: a new game first learns the camera (the Coach), then its first chapter's scene; a game under way goes on
+	if game.story_seen.is_empty() and not game.guides_seen.has("camera_lesson") and not _keep_speed:
+		pass  # (the Coach plays the intro once the lesson is done)
+	else:
+		if not game.guides_seen.has("camera_lesson"):
+			game.guides_seen.append("camera_lesson")
+		play.play_intro()  # (the story: the current chapter's opening scene, once)
 
 
 ## A new game: name the market and farm, choose the tutorial, then play.
@@ -552,6 +558,14 @@ func _starter_game() -> void:
 	game.quick_start = true  # (polish-03 #35: the first chapter goes quickly)
 	game.coins = GameState.STARTER_COINS
 	game.storehouse = {"rice": 10, "daikon": 6}
+	# D962 (the owner: "on first entering it should be the start of the day"): the clock set to 7 in the morning
+	game.time_shift = 0
+	game.apply_time_shift()
+	var now_min: float = (get_node("/root/GameClock") as Node).call(&"minute_of_day") if has_node("/root/GameClock") else 0.0
+	game.time_shift = int(round(fposmod(7.0 * 60.0 - now_min, 1440.0)))
+	game.apply_time_shift()
+	game.market_open_at = MarketRules.day_start(MarketRules.game_day(game.now()))  # (its first day: today, as the clock now reads)
+	game.today = {}
 	game.seeds = GameState.STARTER_SEEDS.duplicate()
 	# the market built from scratch (D75): the story's ruins and the old road, the first pieces to place for free
 	MarketWorld.seed_new_game(game)

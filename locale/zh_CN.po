@@ -969,6 +969,9 @@ msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁
 msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
 msgstr "还有晾海藻的架子。夏天整个海湾都飘着海带的香味。"
 
+msgid "And turn it: press Q or E (or drag with the right mouse button)."
+msgstr "再转动它：按 Q 或 E（或按住右键拖动）。"
+
 msgid "Andon lamp"
 msgstr "行灯"
 
@@ -1443,11 +1446,8 @@ msgstr "在农场建造"
 msgid "Build the %s"
 msgstr "建造%s"
 
-msgid "Build your first home"
-msgstr "建造你的第一座住宅"
-
-msgid "Build your first sweets store"
-msgstr "建造你的第一家甜品店"
+msgid "Build your first home at the market"
+msgstr "在市场建造你的第一座房屋"
 
 msgid "Build your first tea house"
 msgstr "建造你的第一家茶屋"
@@ -1499,6 +1499,12 @@ msgstr "再买2块田地"
 
 msgid "Buy a seat"
 msgstr "购买座位"
+
+msgid "Buy a sweets stall and place it"
+msgstr "买下甜品摊并放置"
+
+msgid "Buy a vegetable stall and place it at the market"
+msgstr "买下蔬菜摊并放到市场上"
 
 msgid "Buy a water part at the market"
 msgstr "在市场买下一段水域"
@@ -1896,6 +1902,21 @@ msgstr "在建造模式下清除自己土地上的树或石头；树可退回一
 msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
 msgstr "开垦森林：树木、岩石、竹子、挖掘和植物；先用仓库的工具，用完再用零用钱买。工作2小时休息30分钟；合约一天。城镇等级8开放。"
 
+msgid "Click Build (G) to start building."
+msgstr "点击“建造”(G) 开始建造。"
+
+msgid "Click Buy."
+msgstr "点击“购买”。"
+
+msgid "Click Done to finish building first."
+msgstr "先点击“完成”结束建造。"
+
+msgid "Click Fill shelf: it puts out what your storehouse has."
+msgstr "点击“补满货架”：把仓库里的货摆出来。"
+
+msgid "Click Place… to open the shop."
+msgstr "点击“放置…”打开商店。"
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "点一块裸土，选“用锄头翻地”。"
 
@@ -1958,6 +1979,12 @@ msgstr "点击农场土地上的空草地：手里的树苗就种在那里。"
 
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
+
+msgid "Click the %s to buy it."
+msgstr "点击%s购买。"
+
+msgid "Click the %s to pick it up."
+msgstr "点击%s拿起它。"
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "点击农场上的手工台，选择要做的东西：木制品、工具、装饰。"
@@ -2063,6 +2090,9 @@ msgstr "拿着钓竿点击你的水域，等咬钩后点击。"
 
 msgid "Click when the float is in the light!"
 msgstr "浮标进入光圈时点击！"
+
+msgid "Click your stall to open it."
+msgstr "点击你的摊位打开它。"
 
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "点击：学习 · 右键：退回 · 拖动：移动 · 滚轮：缩放"
@@ -2310,6 +2340,9 @@ msgstr "每级顾客给小费的机会多5%。"
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
+msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
+msgstr "顾客会来摊位从货架上买东西：保持货架充足。已售：%d / %d。"
+
 msgid "Customers in town now"
 msgstr "现在镇上的客人"
 
@@ -2522,6 +2555,9 @@ msgstr "马上完成！"
 
 msgid "Done!"
 msgstr "完成！"
+
+msgid "Done! Claim the reward on the chapter card."
+msgstr "完成！在章节卡上领取奖励。"
 
 msgid "Done: claim it here or on the card."
 msgstr "已完成：在这里或卡片上领取。"
@@ -3036,6 +3072,9 @@ msgstr "摆满货架"
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "“补满货架”会把能卖的全摆上，每样尽量多，特价品优先。"
 
+msgid "Fill your vegetable stall's shelf"
+msgstr "补满蔬菜摊的货架"
+
 msgid "Filled a board order"
 msgstr "完成了告示板订单"
 
@@ -3528,6 +3567,9 @@ msgstr "好饲料"
 msgid "Good haggler"
 msgstr "讨价能手"
 
+msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
+msgstr "很好！现在缩放：滚动鼠标滚轮（或在触控板上捏合）。"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "货物来自仓库：在农场种植和制作。"
 
@@ -3906,6 +3948,9 @@ msgstr "隐藏界面"
 msgid "Hide the plots"
 msgstr "隐藏地块"
 
+msgid "Hide tips"
+msgstr "隐藏提示"
+
 msgid "High"
 msgstr "高"
 
@@ -4253,6 +4298,9 @@ msgstr "需要："
 
 msgid "It would block a path"
 msgstr "会挡住道路"
+
+msgid "It's yours: open Owned."
+msgstr "它是你的了：打开“已拥有”。"
 
 msgid "Its front needs a path"
 msgstr "正面需要道路"
@@ -5118,6 +5166,9 @@ msgstr "在自己的土地上随意移动并点击放下；点“完成”为放
 msgid "Move over the other tilled plots and click: each one is planted."
 msgstr "移到其他翻好的地上点击：每块都种上。"
 
+msgid "Move the mouse over your land and click an open spot to place the %s (R turns it)."
+msgstr "把鼠标移到你的土地上，点击空地放置%s（R 旋转）。"
+
 msgid "Move the view back"
 msgstr "视角后移"
 
@@ -5829,6 +5880,9 @@ msgstr "打开%s"
 msgid "Open %s first (Waters)"
 msgstr "请先开放%s（水域）"
 
+msgid "Open %s."
+msgstr "打开“%s”。"
+
 msgid "Open Decorations and pick a lantern: a chōchin, a tōrō, a lantern post."
 msgstr "打开“装饰”，选一盏灯：提灯、石灯笼、灯柱。"
 
@@ -5867,6 +5921,12 @@ msgstr "打开顾客图鉴"
 
 msgid "Open the Customer Book (B)"
 msgstr "打开客人图鉴（B）"
+
+msgid "Open the Map (M) and travel to the %s."
+msgstr "打开地图 (M) 前往%s。"
+
+msgid "Open the Map (M) and travel to the market."
+msgstr "打开地图 (M) 前往市场。"
 
 msgid "Open the farmhouse"
 msgstr "打开农舍"
@@ -6219,11 +6279,11 @@ msgstr "先放置已有的那个"
 msgid "Place the one you have in storage first."
 msgstr "先把存放着的那个放好吧。"
 
-msgid "Place your vegetable stall at the market (Build)"
-msgstr "在集市摆放你的蔬菜摊（建造）"
-
 msgid "Place..."
 msgstr "放置…"
+
+msgid "Placed! Click Done to finish building."
+msgstr "放好了！点击“完成”结束建造。"
 
 msgid "Places"
 msgstr "地点"
@@ -6428,9 +6488,6 @@ msgstr "布丁"
 
 msgid "Purple carrot"
 msgstr "紫胡萝卜"
-
-msgid "Put 5 goods in a stall"
-msgstr "在摊位摆上5件货品"
 
 msgid "Put back"
 msgstr "收回"
@@ -9078,8 +9135,14 @@ msgstr "把羊毛织成布并染色。"
 msgid "Welcome your first 2 residents"
 msgstr "迎来你的前2位居民"
 
+msgid "Welcome! First, the camera: drag with the mouse (or press W A S D) to look around."
+msgstr "欢迎！先学镜头：用鼠标拖动（或按 W A S D）四处看看。"
+
 msgid "Welcome, %s!"
 msgstr "欢迎，%s！"
+
+msgid "Well done! Now the story begins."
+msgstr "做得好！故事开始了。"
 
 msgid "Well-loved"
 msgstr "深受喜爱的"

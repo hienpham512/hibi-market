@@ -9838,3 +9838,23 @@ with the new place on screen, a revisit 50–76 ms. The curtain now holds (Noren
 place is built and shown, and one frame more; the mountain's clearing (its trees, rocks and fences) is built then too,
 not on the next second's tick. After the curtain, every trip's frames now stay at 17–21 ms (the 60 fps cap); the
 building still takes its time, behind the cloth, like a loading. 473 tests pass, smoke play clean.
+
+## D962 — The opening: the morning, the camera's lesson, and a coach that points at every first step (16 Dec 2026)
+The owner: "on first entering it should be the start of the day; the vegetable stall and the home not in the
+inventory: the player buys them; on first entering the game teaches moving the camera, then chapter 1; in chapter 2 a
+suggestion of exactly where to click: Build, where to place, buy the vegetable stall, place it, Done, click the stall,
+Fill shelf, then the home, the sweets stall; every first action with a suggestion and a pointer".
+- A new game's clock reads 7 in the morning (time_shift), its market day starting then (no "Day 1 is over" at once).
+- The starting inventory is 30 dirt paths only (MarketWorld.STARTER_INVENTORY): the stall and the home are bought.
+- Chapter 2, in the owner's order: buy a vegetable stall and place it; fill its shelf; build your first home (from
+  chapter 3); buy a sweets stall and place it; sell 5 goods.
+- The Coach (src/features/coach/coach.gd, on its own top layer, over every window and pop-up): on a new game first the
+  camera's lesson (drag or W A S D to move, the wheel or a pinch to zoom, Q / E or the right button to turn: each ticked
+  as it is done), then chapter 1's scene; then, for every goal of a kind not done before (every goal of chapters 1 and
+  2), a line saying the one next thing and a pointer on it: the Map when it is done elsewhere; for a shop or a home:
+  Build → Place… → its shop section (Shops, Homes) → its card → Buy → Owned → its card → "click an open spot" →
+  Done; filling: the stall (an arrow over it) → Fill shelf; a done goal: Claim; other goals: the guide's step and its
+  building, field or dock button (hint_target). "Hide tips" stops it. HintPointer draws an outline round a wide or tall
+  target (a tab) instead of a circle over its neighbours.
+Seen on a new game (tools/smoke/d962_coach.gd, docs/screenshots/d962_*.png): each step's line and pointer right.
+Games under way skip the lesson. 473 tests pass, smoke play clean.

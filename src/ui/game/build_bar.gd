@@ -57,7 +57,9 @@ var _current_pic: TextureRect
 var _current_name: Label
 var _buy_more: Button
 var _xs: Dictionary = {}           # (polish-04 #10: id -> the small ✕ over a thing placed this session)
-var _coins: CoinsTag               # (the owner, 12 Dec: the coins left, top left)
+var _coins: CoinsTag
+var place_button: Button  # (D962: the coach points at them)
+var done_button: Button               # (the owner, 12 Dec: the coins left, top left)
 
 
 ## `extras`: [[line icon, tooltip, Callable]], small buttons beside Place… (the farmhouse: turn the view).
@@ -122,6 +124,7 @@ func _build(extras: Array) -> void:
 	left.add_child(_left_row)
 	var place: Button = Icons.round_button("build", tr("Place..."), 48.0, &"primary")
 	place.name = "Place"
+	place_button = place
 	place.pressed.connect(func() -> void: place_pressed.emit())
 	_left_row.add_child(Icons.captioned(place, tr("Place..."), 70.0))
 	for e: Array in extras:
@@ -196,6 +199,7 @@ func _build(extras: Array) -> void:
 	row.add_child(Icons.captioned(save, tr("Save"), 62.0))
 	var done: Button = Icons.round_button("check", tr("Done (G)"), 48.0, &"primary")
 	done.name = "Done"
+	done_button = done
 	done.pressed.connect(func() -> void: done_pressed.emit())
 	row.add_child(Icons.captioned(done, tr("Done"), 62.0))
 	_x = Icons.round_button("close", tr("Stop placing this"), 30.0, &"cancel")
