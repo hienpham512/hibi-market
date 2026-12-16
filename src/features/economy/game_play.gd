@@ -13970,6 +13970,16 @@ func _notify_tick() -> void:
 		places.switch_ui.set_farm_ready(ready)
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
 	hud.set_menu_waiting(_menu_waiting())  # (D802)
+	var prio_n: int = game.on_sale.size() + game.helpers_first.size()  # (D902: the Priority button's green dot)
+	var seen_ws: Dictionary = {}
+	for ws: Variant in game.crafting.keys() + game.queues.keys():
+		if seen_ws.has(ws):
+			continue
+		seen_ws[ws] = true
+		for j: Variant in MarketRules._jobs(game, String(ws)):
+			if bool((j as Dictionary).get("priority", false)):
+				prio_n += 1
+	hud.set_priority_dot(prio_n)
 	_ready_notes()  # (D629)
 	if MarketRules.challenges_open(game) and (hud.view == "challenges" or (game.story_seen.has(-1) and _chapter_goals_left() == 0)):
 		_show_day_orders()  # (D671: its time left, its progress)

@@ -9373,3 +9373,8 @@ shows Your places again on the same tab.
 The owner's screenshot (Tama's store, Decorations): "why can't decorations be bought several at once?". A decoration's
 card opens the buy card (how many, up to 99, what is owned, the total), as seeds, tools and saplings do; `buy_decor`
 takes a count (its price × the count; counted as that many bought for the tasks).
+
+## D902 — The Priority button's green dot (16 Dec 2026)
+The owner's screenshot (the Toolkit's Priority): "when there are goods on priority, show a green dot". The button has a
+green dot with how many priorities there are (goods on sale, the helpers' first goods, the workshops' priority jobs),
+none: no dot; kept up to date with the HUD's other badges.

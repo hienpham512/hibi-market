@@ -1388,6 +1388,26 @@ var _menu_dots: Dictionary = {}
 var _menu_dot: Control
 
 
+## D902 (the owner: "when there are goods on priority, a green dot"): the Priority button's green dot, how many
+## priorities there are (goods on sale, the helpers' first goods, the workshops' priority jobs); none: no dot.
+var _priority_dot: Control
+
+
+func set_priority_dot(n: int) -> void:
+	var b: Button = _dock.get("coin") as Button
+	if b == null:
+		return
+	if _priority_dot == null:
+		_priority_dot = _dot("0")
+		_priority_dot.name = "PriorityDot"
+		var box := (_priority_dot.get_theme_stylebox(&"panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		box.bg_color = UiStyle.GOOD.darkened(0.15)
+		_priority_dot.add_theme_stylebox_override(&"panel", box)
+		b.add_child(_priority_dot)
+	_priority_dot.visible = n > 0
+	(_priority_dot.get_child(0) as Label).text = str(n)
+
+
 func set_menu_waiting(waiting: Dictionary) -> void:
 	if _burger == null:
 		return
