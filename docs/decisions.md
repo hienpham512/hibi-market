@@ -9165,3 +9165,8 @@ The owner's screenshot (Town level 8, "Chapter 13 · A light out at sea"): "I sa
 does it still show here?". The save had gone on to 13 before D870's gate. `_story_still_going` (at start and each time
 the goals card shows) now moves a save whose chapter needs a higher Town level back to the chapter before (its opening
 mark dropped, so it plays when the chapter really starts; its goals' progress kept), with the challenges open.
+
+## D872 — No tour after a hire: the welcome card is enough (16 Dec 2026)
+The owner: "remove going to the area and showing them working after hiring a helper or staff: just the pop-up is
+enough". After the welcome card the staff are refreshed (they are there at once) and nothing more: the view stays and
+the window stays open. `_show_new_staff` (D853, D864) is no longer called.

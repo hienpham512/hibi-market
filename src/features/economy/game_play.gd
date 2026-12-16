@@ -10744,7 +10744,7 @@ func _welcome(who: String, d: StaffData, job: String) -> void:
 		card.special_name = _job_name(d.fixed_job)
 		card.special_words = tr("Does it all by itself")
 	await _show_overlay(card, card.closed)
-	_show_new_staff(who, job)
+	staff_refresh_now()  # (D872, the owner: "remove going to the area after a hire: the pop-up is enough": D853/D864's tour is off)
 
 
 ## D853 (the owner: "after hiring a farm helper or market staff, show them right away; now it doesn't"): once the
