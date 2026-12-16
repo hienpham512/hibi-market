@@ -12363,11 +12363,38 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 
 
 ## Where a task's buttons go: [[words, icon, Callable]] (D803: the guide's steps use the first one too).
+## D868: the farmhouse standing on the farm (null when the farm isn't there).
+func _farmhouse_node(farm: FarmBase) -> Node3D:
+	if farm == null or farm.layout == null:
+		return null
+	for i: int in mini(farm.layout.pieces.size(), farm.piece_nodes.size()):
+		var piece: PlacePiece = farm.layout.pieces[i]
+		if piece.model != null and piece.model.resource_path.ends_with("farm_farmhouse.glb") and farm.piece_nodes[i] != null:
+			return farm.piece_nodes[i]
+	return null
+
+
 func _task_go_list(t: Dictionary) -> Array:
 	var goes: Array = []  # [words, icon, Callable]
 	var item: String = String(t.item)
 	var market := places.places.get(&"market") as MarketBase if places != null else null
 	match String(t.kind):
+		"furnish":  # (D868, the owner: "go to the farm, pointing at the farmhouse: add that button")
+			goes.append([tr("Go to the farmhouse"), "home", func() -> void:
+				close_window()
+				await _arrive(&"farm")
+				var fm := places.places.get(&"farm") as FarmBase
+				var house: Node3D = _farmhouse_node(fm)
+				if house != null:
+					fm.camera.target_position = Vector3(house.position.x, 0.0, house.position.z)
+					fm.camera.target_zoom = minf(fm.camera.target_zoom, 0.35)
+					_point_world(house)])
+			goes.append([tr("Open the farmhouse"), "home", func() -> void:
+				close_window()
+				await _arrive(&"farm")
+				var fm2 := places.places.get(&"farm") as FarmBase
+				if fm2 != null:
+					open_farmhouse(fm2)])
 		"upgrade_town":
 			if market != null and market.layout != null:
 				for slot: BuildingSlot in market.layout.buildings:

@@ -9142,3 +9142,9 @@ it; another refusal leaves the chapter as it is and isn't asked again until a go
 And a save marked over while its chapter still has goals or a next chapter exists goes back to its chapter
 (`_story_still_going`, at start and whenever the goals card shows): the owner's save continues chapter 12 with the
 tofu shop, then 13.
+
+## D868 — "Furnish the farmhouse" has its Go there buttons (16 Dec 2026)
+The owner's screenshot (the orders of the day: "Furnish the farmhouse: place 2 pieces", no button): "it needs to go to
+the farm, pointing at the farmhouse: add that button". The challenge has "Go to the farmhouse" (to the farm, the view
+on the farmhouse, the arrow over it) and "Open the farmhouse" (its window at once). `_farmhouse_node` finds it among
+the farm's pieces.

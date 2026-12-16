@@ -3366,6 +3366,9 @@ msgstr "Vai lì"
 msgid "Go to the farm"
 msgstr "Vai alla fattoria"
 
+msgid "Go to the farmhouse"
+msgstr "Vai al casale"
+
 msgid "Go to the forest"
 msgstr "Vai alla foresta"
 
@@ -5693,6 +5696,9 @@ msgstr "Apri il libro dei clienti"
 
 msgid "Open the Customer Book (B)"
 msgstr "Apri il libro dei clienti (B)"
+
+msgid "Open the farmhouse"
+msgstr "Apri il casale"
 
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Apri la casa colonica e il suo Costruisci: metti i mobili."

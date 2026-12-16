@@ -3366,6 +3366,9 @@ msgstr "Đến đó"
 msgid "Go to the farm"
 msgstr "Đến nông trại"
 
+msgid "Go to the farmhouse"
+msgstr "Đến nhà chính"
+
 msgid "Go to the forest"
 msgstr "Đến rừng"
 
@@ -5693,6 +5696,9 @@ msgstr "Mở sổ khách hàng"
 
 msgid "Open the Customer Book (B)"
 msgstr "Mở sổ tay khách hàng (B)"
+
+msgid "Open the farmhouse"
+msgstr "Mở nhà chính"
 
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Mở nhà nông và Xây dựng: đặt đồ nội thất."

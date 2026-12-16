@@ -3366,6 +3366,9 @@ msgstr "Dorthin"
 msgid "Go to the farm"
 msgstr "Zum Hof gehen"
 
+msgid "Go to the farmhouse"
+msgstr "Zum Bauernhaus gehen"
+
 msgid "Go to the forest"
 msgstr "Zum Wald gehen"
 
@@ -5693,6 +5696,9 @@ msgstr "Das Kundenbuch öffnen"
 
 msgid "Open the Customer Book (B)"
 msgstr "Gästebuch öffnen (B)"
+
+msgid "Open the farmhouse"
+msgstr "Das Bauernhaus öffnen"
 
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Öffne das Bauernhaus und sein Bauen: stelle Möbel auf."

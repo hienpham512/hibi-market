@@ -3366,6 +3366,9 @@ msgstr "거기로 가기"
 msgid "Go to the farm"
 msgstr "밭으로 가기"
 
+msgid "Go to the farmhouse"
+msgstr "농가로 가기"
+
 msgid "Go to the forest"
 msgstr "숲으로 가기"
 
@@ -5693,6 +5696,9 @@ msgstr "손님 도감 열기"
 
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
+
+msgid "Open the farmhouse"
+msgstr "농가 열기"
 
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "농가를 열고 건설: 가구를 놓으세요."
