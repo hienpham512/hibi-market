@@ -1909,7 +1909,7 @@ func _feed_animal(r: BackendRequest) -> BackendResult:
 		var no := _no(&"missing_ingredients")
 		no.data = {"item": String(spec.feed)}
 		return no
-	game.record(&"feed")
+	game.record(&"feed", fed)  # (D851, the owner: "Feed all counts as 1 time": each animal fed counts)
 	var out := _ok()
 	out.data = {"count": fed, "feed": String(spec.feed)}
 	return out

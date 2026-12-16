@@ -9015,3 +9015,11 @@ the price, the coin: UiStyle.rush_button) under each animal still eating (the ex
 ready for the sum of their rush prices (`MarketRules.pen_rush_price`), in coins or kokorozuke; test_market_rules
 checks it. Achievements: "Claim all (n)" on top of every section claims every reward earned and not claimed, in any
 section, each through `claim_achievement`, one toast with the total.
+
+## D851 — Feed all counts every animal fed; goal pictures for trees, farm buildings and feeding (16 Dec 2026)
+The owner's screenshot (chapter 6, "Feed your animals 10 times" at 2/10): "Feed all counts as 1 time instead of the
+number of animals fed". `feed_animal` recorded one "feed" a request; it records the number fed now (the goals and the
+achievements add that amount). test_market_rules checks it. The same screenshot: "Plant a yuzu tree" had no picture
+(it looked for an icon named yuzu_tree) and the feeding goal showed the generic page: a tree goal shows the tree's
+picture (tree_<id>, else its fruit), a farm building goal the building's (fac_<id>), feeding the feed mill, gathering
+the basket.

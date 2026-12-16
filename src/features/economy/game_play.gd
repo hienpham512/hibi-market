@@ -754,6 +754,15 @@ static func goal_icon(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
+	# (D851: a tree goal shows the tree (or its fruit), a farm building goal the building: "Plant a yuzu tree" had none)
+	if kind.begins_with("plant_") and GoalGuide.is_tree(kind.trim_prefix("plant_")):
+		var tid: String = kind.trim_prefix("plant_")
+		if Icons.get_icon("tree_" + tid) != null:
+			return "tree_" + tid
+		var td := load("res://data/orchard/%s.tres" % tid) as TreeData
+		return String(td.fruit) if td != null else "sapling"
+	if kind.begins_with("build_") and GoalGuide.is_farm_building(kind.trim_prefix("build_")) and Icons.get_icon("fac_" + kind.trim_prefix("build_")) != null:
+		return "fac_" + kind.trim_prefix("build_")
 	if (kind.begins_with("plant_") or kind.begins_with("grow_")) and kind not in ["plant_rice", "plant_tree"]:
 		return kind.trim_prefix("plant_").trim_prefix("grow_")  # (D624: the crop's own picture)
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
@@ -762,7 +771,7 @@ static func goal_icon(g: GoalData) -> String:
 		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
-		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
+		"feed": "fac_feed_mill", "gather": "basket", "build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
 
 
 func _claim(g: GoalData) -> void:

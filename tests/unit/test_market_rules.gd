@@ -177,6 +177,7 @@ func test_the_farm_grows() -> void:
 	game.add_item(&"rice", 2)
 	var fed: BackendResult = _ask(&"feed_animal", {"pen": "chicken_coop", "index": -1})
 	assert_true(fed.accepted and int(fed.data.count) == 2, "two fed (only two rice)")
+	assert_eq(int(game.lifetime.get("feed", 0)), 2, "Feed all counts each animal fed (D851)")
 	assert_eq(_ask(&"feed_animal", {"pen": "chicken_coop", "index": 2}).error, &"missing_ingredients", "no rice for the third")
 	assert_eq(_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1}).error, &"not_ready", "laying")
 	clock.time += 250
