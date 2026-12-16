@@ -11844,17 +11844,18 @@ func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 		UiStyle.kind(claim_all, &"primary")
 		claim_all.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		claim_all.pressed.connect(func() -> void:
-			var coins: int = 0
-			var kokoro: int = 0
+			# (D883, the owner: "Claim all shows the reward pop-up": everything claimed, then one reward card)
+			var before: Dictionary = StateDiff.snapshot(game)
+			var any: bool = false
 			for aid0: String in ready_ids:
 				var r0: BackendResult = await ask(&"claim_achievement", {"id": aid0})
-				if r0.accepted:
-					coins += int(r0.data.coins)
-					kokoro += int(r0.data.kokoro)
-			if coins > 0 or kokoro > 0:
+				any = any or r0.accepted
+			if any:
 				_sound(&"fanfare")
 				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 8)
-				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [coins, kokoro])
+				var got: Array = StateDiff.between(before, StateDiff.snapshot(game))
+				if not got.is_empty():
+					_reward_card(got)
 			_refresh_window())
 		w.header(claim_all)
 	for a: Array in Extras.ACHIEVEMENTS:

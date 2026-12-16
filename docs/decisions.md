@@ -9239,3 +9239,9 @@ the good as `highlight`, but only grid cards blinked (D703); Priority's tabs are
 a row whose words hold the highlighted name (`_maybe_blink`; not section titles) and scrolls to it once, as a card;
 `_blink` and `_scroll_to` take any control, and the scroll looks through the rows too. Every window that sets
 `highlight` gains it.
+
+## D883 — Achievements' Claim all shows the reward card (16 Dec 2026)
+The owner: "the Claim all button shows the reward pop-up". Achievements' Claim all (D850) said its total in a toast:
+it claims every earned reward, then shows the reward card ("You received", `_reward_card` from the state before and
+after), with the fanfare and the coins flying. The daily tasks' Claim all and the lost & found's Return all already
+show it (REWARD_ACTIONS).
