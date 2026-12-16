@@ -1839,6 +1839,9 @@ msgstr "Chọn một hạt giống trên thẻ: nó được gieo ngay."
 msgid "Choose on the card what to do."
 msgstr "Chọn việc cần làm trên thẻ."
 
+msgid "Choose one"
+msgstr "Chọn một"
+
 msgid "Choose rice on the card: it is planted at once."
 msgstr "Chọn lúa trên thẻ: nó được cấy ngay."
 
@@ -6204,6 +6207,9 @@ msgstr "Chế độ chụp ảnh"
 msgid "Photo saved: %s"
 msgstr "Đã lưu ảnh: %s"
 
+msgid "Pick a pack"
+msgstr "Chọn một gói"
+
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Nhấc một món lên trước (bấm vào), rồi Cất."
 
@@ -8526,6 +8532,9 @@ msgstr "Họ trả bằng tiền, đôi khi để lại tiền boa kokorozuke."
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "Họ tự bổ sung từ kho: hôm nay đã bày %d món."
 
+msgid "They shuffle…"
+msgstr "Đang xáo…"
+
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."
 
@@ -9536,6 +9545,9 @@ msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu m
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Giấy tờ đất của bạn đã sẵn sàng ở tòa thị chính"
+
+msgid "Your pack"
+msgstr "Gói của bạn"
 
 msgid "Your paddies"
 msgstr "Ruộng lúa của bạn"

@@ -1839,6 +1839,9 @@ msgstr "Выберите семена на карточке: они сразу �
 msgid "Choose on the card what to do."
 msgstr "Выберите на карточке, что сделать."
 
+msgid "Choose one"
+msgstr "Выберите один"
+
 msgid "Choose rice on the card: it is planted at once."
 msgstr "Выберите рис на карточке: он сразу посадится."
 
@@ -6204,6 +6207,9 @@ msgstr "Фоторежим"
 msgid "Photo saved: %s"
 msgstr "Фото сохранено: %s"
 
+msgid "Pick a pack"
+msgstr "Выберите набор"
+
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Сначала возьмите предмет (щелчок), затем «Убрать»."
 
@@ -8526,6 +8532,9 @@ msgstr "Они платят монетами и иногда оставляют 
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "Они сами пополняют со склада: сегодня выложено %d товаров."
 
+msgid "They shuffle…"
+msgstr "Перемешиваем…"
+
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."
 
@@ -9536,6 +9545,9 @@ msgstr "Ваши помощники нашли её в камышах? Моя с
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Ваша купчая готова в управе"
+
+msgid "Your pack"
+msgstr "Ваш набор"
 
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"

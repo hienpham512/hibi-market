@@ -1839,6 +1839,9 @@ msgstr "카드에서 씨앗을 고르세요: 바로 심어져요."
 msgid "Choose on the card what to do."
 msgstr "카드에서 할 일을 고르세요."
 
+msgid "Choose one"
+msgstr "하나 고르세요"
+
 msgid "Choose rice on the card: it is planted at once."
 msgstr "카드에서 벼를 고르세요: 바로 심어져요."
 
@@ -6204,6 +6207,9 @@ msgstr "사진 모드"
 msgid "Photo saved: %s"
 msgstr "사진 저장: %s"
 
+msgid "Pick a pack"
+msgstr "꾸러미 고르기"
+
 msgid "Pick a piece up first (click it), then Store."
 msgstr "먼저 물건을 집은 뒤(클릭) 보관하세요."
 
@@ -8526,6 +8532,9 @@ msgstr "돈으로 내고, 가끔 고코로즈케를 팁으로 남겨요."
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "창고에서 스스로 보충해요: 오늘 %d개를 내놓았어요."
 
+msgid "They shuffle…"
+msgstr "섞는 중…"
+
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."
 
@@ -9536,6 +9545,9 @@ msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친�
 
 msgid "Your land deed is ready at the town hall"
 msgstr "마을 회관에서 토지 증서가 준비됐어요"
+
+msgid "Your pack"
+msgstr "당신의 꾸러미"
 
 msgid "Your paddies"
 msgstr "당신의 논"

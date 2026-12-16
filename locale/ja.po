@@ -1839,6 +1839,9 @@ msgstr "カードで種を選びましょう：すぐに植えられます。"
 msgid "Choose on the card what to do."
 msgstr "カードでやることを選びましょう。"
 
+msgid "Choose one"
+msgstr "ひとつ選んで"
+
 msgid "Choose rice on the card: it is planted at once."
 msgstr "カードで米を選びましょう：すぐに植えられます。"
 
@@ -6204,6 +6207,9 @@ msgstr "写真モード"
 msgid "Photo saved: %s"
 msgstr "写真を保存しました：%s"
 
+msgid "Pick a pack"
+msgstr "包みを選ぶ"
+
 msgid "Pick a piece up first (click it), then Store."
 msgstr "まず物を持ち上げて（クリック）、それからしまいます。"
 
@@ -8526,6 +8532,9 @@ msgstr "支払いは銭で、ときどき心付けを置いていきます。"
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "倉から自分で補充します：今日は%d個並べました。"
 
+msgid "They shuffle…"
+msgstr "混ぜています…"
+
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"
 
@@ -9536,6 +9545,9 @@ msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！
 
 msgid "Your land deed is ready at the town hall"
 msgstr "町役場で権利書ができました"
+
+msgid "Your pack"
+msgstr "あなたの包み"
 
 msgid "Your paddies"
 msgstr "あなたの田んぼ"

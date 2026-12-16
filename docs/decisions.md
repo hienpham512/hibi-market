@@ -10068,3 +10068,15 @@ line out (sampled across it; at most 3 m past the bank, never on a narrow stream
 metre back on dry land (not when walking). FishingCast: the eyes at 1.9 m, 0.6 m behind the feet (2.3 m right over
 the edge before); the rod held low at the right, its tip 60 % of the way to a point a metre over the float (it stood
 high at the top of the view). Seen: tools/smoke/d990_farm_fishing.gd (the farm's river part: the float mid-stream).
+
+## D991 — The day's pack: pick one of three cards (17 Dec 2026)
+The owner: "collecting the challenges' pack: 3 cards on screen, Japanese style, the 3 packs with their materials and
+rewards inside, clear icons; they shuffle fast; the player picks one, it is highlighted, scales and opens; the 2 others
+turn open too, plain; no other pop-up over it: they come once it is closed". PackPick (a view only; layer 60, through
+_show_overlay, so every other card waits): the three packs face up on washi cards (their colour's border and name
+band, their bundle, what each holds with its picture, an omikuji seal 吉 / 中吉 / 大吉), turned face down (night indigo,
+a gold 福 in a ring), nine fast swaps, "Choose one"; the card picked glows, grows and turns to show what was given (two
+compact columns when many), the pack's own celebration and sound; the others turn after it, plain; ✕ and "Got it" only
+then. The pack itself is still the rules' (daily_claim draws it at its odds and gives it first): the card picked shows
+it, the other two the other packs. The Reward pack's 15 kokorozuke (always given) now shows on its card and in the
+Reward packs tab (it was left out). Seen: tools/smoke/d991_pack_pick.gd (PACK_SEED=5: a grand pack).

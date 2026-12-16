@@ -1839,6 +1839,9 @@ msgstr "Choisissez une graine sur la carte : elle est plantée aussitôt."
 msgid "Choose on the card what to do."
 msgstr "Choisissez sur la carte quoi faire."
 
+msgid "Choose one"
+msgstr "Choisissez-en un"
+
 msgid "Choose rice on the card: it is planted at once."
 msgstr "Choisissez le riz sur la carte : il est planté aussitôt."
 
@@ -6204,6 +6207,9 @@ msgstr "Mode photo"
 msgid "Photo saved: %s"
 msgstr "Photo enregistrée : %s"
 
+msgid "Pick a pack"
+msgstr "Choisissez un paquet"
+
 msgid "Pick a piece up first (click it), then Store."
 msgstr "Prenez d'abord une pièce (cliquez dessus), puis Ranger."
 
@@ -8526,6 +8532,9 @@ msgstr "Ils paient en pièces, et laissent parfois un pourboire en kokorozuke."
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "Ils réassortissent eux-mêmes depuis l'entrepôt : %d produits mis en rayon aujourd'hui."
 
+msgid "They shuffle…"
+msgstr "On mélange…"
+
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Un signe d'au revoir ; vous pouvez les réembaucher quand vous voulez."
 
@@ -9536,6 +9545,9 @@ msgstr "Vos aides l'ont trouvé dans les roseaux ? Mon leurre porte-bonheur ! Ve
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Votre titre est prêt à la mairie"
+
+msgid "Your pack"
+msgstr "Votre paquet"
 
 msgid "Your paddies"
 msgstr "Vos rizières"

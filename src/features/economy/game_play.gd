@@ -13505,8 +13505,7 @@ func _book_packs(win: CatalogWindow) -> void:
 		got.add_theme_constant_override(&"h_separation", 18)
 		got.add_theme_constant_override(&"v_separation", 6)
 		got.add_child(_pack_bit("coin", "%d" % ((500 + lv * 40) * k)))
-		if k > 1:
-			got.add_child(_pack_bit("kokorozuke", "%d" % [0, 15, 40, 90][k]))
+		got.add_child(_pack_bit("kokorozuke", "%d" % [0, 15, 40, 90][k]))  # (D991: the reward pack gives 15 too: it was left out)
 		got.add_child(_pack_bit("plank", tr("%d materials, %d–%d each") % [2 + k, 3 * k, 5 * k]))
 		got.add_child(_pack_bit("lantern", tr("%d decorations") % k if k > 1 else tr("1 decoration")))
 		if k == 3:
@@ -13604,17 +13603,35 @@ func _open_day_pack() -> void:
 	var r: BackendResult = await ask(&"daily_claim", {})
 	if not r.accepted:
 		return
-	_sound(&"fanfare")
-	var card := PackCard.new()
+	# D991 (the owner: "three cards, Japanese style, the packs and what is in them; they shuffle; the player picks one"):
+	# the pack is the rules' (drawn and given above, its odds unchanged); the cards show it on the one picked
+	var card := PackPick.new()
 	card.pack = String(r.data.pack)
-	card.coins = int(r.data.coins)
-	card.kokoro = int(r.data.kokoro)
-	card.items = r.data.items
+	card.contents = _pack_contents
+	card.sound = _sound
+	var got: Array = [["coin", "%d" % int(r.data.coins)]]
+	if int(r.data.kokoro) > 0:
+		got.append(["kokorozuke", "%d" % int(r.data.kokoro)])
+	for id: Variant in (r.data.items as Dictionary):
+		got.append([String(id), "%s ×%d" % [_thing_name(String(id)), int(r.data.items[id])]])
 	for model: Variant in r.data.decor:
 		var e: Dictionary = _entry_for_key(String(model))
-		card.decor.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+		got.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+	card.got = got
 	await _show_overlay(card, card.closed)
 	_show_goals()
+
+
+## D991: what each pack holds, as the Reward packs tab says it (a picture and its words each).
+func _pack_contents(kind: String) -> Array:
+	var k: int = {"normal": 1, "fine": 2, "grand": 3}.get(kind, 1)
+	var lv: int = maxi(game.level, 1)
+	var out: Array = [["coin", "%d" % ((500 + lv * 40) * k)], ["kokorozuke", "%d" % [0, 15, 40, 90][k]]]  # (every pack gives some)
+	out.append(["plank", tr("%d materials, %d–%d each") % [2 + k, 3 * k, 5 * k]])
+	out.append(["lantern", tr("%d decorations") % k if k > 1 else tr("1 decoration")])
+	if k == 3:
+		out.append(["land_deed", tr("1 land deed")])
+	return out
 
 
 ## D667 (the owner: "when a taken order can't be delivered, the notification should say why: missing items -> find the

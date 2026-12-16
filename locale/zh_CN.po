@@ -1839,6 +1839,9 @@ msgstr "在卡片上选择一种种子：会立即种下。"
 msgid "Choose on the card what to do."
 msgstr "在卡片上选择要做的事。"
 
+msgid "Choose one"
+msgstr "选一张"
+
 msgid "Choose rice on the card: it is planted at once."
 msgstr "在卡片上选择水稻：会立即种下。"
 
@@ -6204,6 +6207,9 @@ msgstr "拍照模式"
 msgid "Photo saved: %s"
 msgstr "照片已保存：%s"
 
+msgid "Pick a pack"
+msgstr "选一个礼包"
+
 msgid "Pick a piece up first (click it), then Store."
 msgstr "先拿起一件（点击它），再收起。"
 
@@ -8526,6 +8532,9 @@ msgstr "他们付钱，有时还留下心付作小费。"
 msgid "They restock from the storehouse by themselves: %d goods put out today."
 msgstr "他们会自己从仓库补货：今天摆出了 %d 件。"
 
+msgid "They shuffle…"
+msgstr "正在洗牌…"
+
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"
 
@@ -9536,6 +9545,9 @@ msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我
 
 msgid "Your land deed is ready at the town hall"
 msgstr "镇公所的地契已准备好"
+
+msgid "Your pack"
+msgstr "你的礼包"
 
 msgid "Your paddies"
 msgstr "你的水田"
