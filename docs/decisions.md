@@ -8943,3 +8943,8 @@ person rides the ship over and shops in the market by day like any customer (Isa
 Hikari; data/customers_island, condition needs "island:<place>"). They are kept out of the Customer Book, whose pages
 are the town's 24 and the spirits' 24 with their stories. About one visit in eight once all are home (probe
 tools/smoke/d841_islanders.gd).
+
+## D842 — No Diver helper for now (16 Dec 2026, overnight)
+The island plan listed a Diver helper job. Left out tonight: Umi's restored pearl beds already bring pearls through
+their basket (D836), and a new helper walking the island's spots is a big change to make without the owner awake.
+Can be added later on GatherHelper's pattern (island spots: tide pools, seaweed rocks).

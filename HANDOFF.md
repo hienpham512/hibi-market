@@ -1,6 +1,6 @@
 # HANDOFF — start here
 
-## Overnight — 16 Dec (D826-D836, branch `feature/build-polish`, not merged or pushed)
+## Overnight — 16 Dec (D826-D841, branch `feature/build-polish`, not merged or pushed)
 The owner went to sleep asking for non-stop work: the island, temples, new content, then a full check. Done so far:
 - D826-D829: tests brought up to date; the 49 missing card pictures; no pale slab under the Inari shrine; the UI sweep
   clean; tooltips no longer lost to window refreshes.
@@ -16,10 +16,20 @@ The owner went to sleep asking for non-stop work: the island, temples, new conte
 - D835: island chapters 13-18 (charter, landing, salt and seaweed, the shrine, pearls, the lighthouse; level 20).
 - D836: restored places make goods to collect (sea salt, kombu, pearls, sea glass...); fixes for engine errors when
   the player is away from the market.
-- Checked: 469 tests pass; ui_sweep clean; island probe clean (tools/smoke/d832_island.gd).
-- Not done yet: island trees and an island animal; a night stall where sea spirits pay in sea glass; the ship shown
-  at the market port; a Diver helper. The islanders reuse cast bodies (new faces/models would need Tripo or the cast
-  pipeline: the owner's call). `project.godot` has an editor reorder left uncommitted (the owner's).
+- D837: two island trees for the orchard, loquat (level 11) and camellia (level 13), also growing wild on the island.
+- D838: the chartered ship moored on open water by the market's ticket office.
+- D839: sea glass exchange (a second tab at the ticket office); the sea's spirits leave sea glass at temples at night
+  once the islet shrine is restored.
+- D840: the island's wild animals (Amami rabbit, black-tailed gull), caught with the trap; fix: the new trees'
+  textures were missing from the project (the island failed to load), now in.
+- D841: islanders ride the ship to shop in the market once their place is restored (not in the Customer Book).
+- New check: tools/smoke/load_everything.gd loads every model, data file and picture (5005, none fail).
+- Checked at the end: 469 tests pass; every resource loads; ui_sweep, island and ship probes clean (only the Mac's
+  audio device message); farmhouse buttons run (see below).
+- Left out on purpose: a Diver helper job (Umi's pearl beds already "dive" for pearls through their basket; a new
+  walking job on the island is a big change for a later day). The islanders reuse cast bodies (new faces/models would
+  need Tripo or the cast pipeline: the owner's call). `project.godot` has an editor reorder left uncommitted (the
+  owner's). Waiting on the owner: merge/push of `feature/build-polish`.
 
 ## Latest — 15 Dec, night (D773-D811, branch `feature/build-polish`, not merged or pushed)
 - Tests: 464 pass (tools/run_tests.sh). Pictures: tools/smoke/d811_shots.gd (achievements, books, Menu dot, chapter guide,
