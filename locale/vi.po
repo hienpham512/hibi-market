@@ -2829,8 +2829,8 @@ msgstr "Cho vật nuôi ăn 10 lần"
 msgid "Feed your animals 15 times"
 msgstr "Cho vật nuôi ăn 15 lần"
 
-msgid "Feed your animals 5 times"
-msgstr "Cho vật nuôi ăn 5 lần"
+msgid "Feed your animals 3 times"
+msgstr "Cho vật nuôi ăn 3 lần"
 
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "Cho thú ăn ở chuồng (thức ăn từ cối xay)."

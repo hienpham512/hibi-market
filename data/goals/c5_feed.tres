@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"c5_feed"
 order = 26
-text = "Feed your animals 5 times"
+text = "Feed your animals 3 times"
 kind = &"feed"
-target = 5
+target = 3
 coins = 60
 fox = 3
 xp = 15

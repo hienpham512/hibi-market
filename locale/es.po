@@ -2829,8 +2829,8 @@ msgstr "Alimenta a tus animales 10 veces"
 msgid "Feed your animals 15 times"
 msgstr "Alimenta a tus animales 15 veces"
 
-msgid "Feed your animals 5 times"
-msgstr "Alimenta a tus animales 5 veces"
+msgid "Feed your animals 3 times"
+msgstr "Alimenta a tus animales 3 veces"
 
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "Alimenta a tus animales en sus corrales (pienso del molino)."

@@ -2829,8 +2829,8 @@ msgstr "動物に10回えさをあげる"
 msgid "Feed your animals 15 times"
 msgstr "動物に15回えさをあげる"
 
-msgid "Feed your animals 5 times"
-msgstr "動物に5回えさをあげる"
+msgid "Feed your animals 3 times"
+msgstr "動物に3回えさをあげる"
 
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "小屋で動物にえさをやります（えさは飼料小屋で）。"

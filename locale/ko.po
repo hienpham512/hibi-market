@@ -2829,8 +2829,8 @@ msgstr "동물에게 먹이 10번 주기"
 msgid "Feed your animals 15 times"
 msgstr "동물에게 먹이 15번 주기"
 
-msgid "Feed your animals 5 times"
-msgstr "동물에게 먹이 5번 주기"
+msgid "Feed your animals 3 times"
+msgstr "동물에게 먹이 3번 주기"
 
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "우리에서 동물에게 먹이를 주세요 (먹이는 사료 방앗간)."

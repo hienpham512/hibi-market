@@ -2829,8 +2829,8 @@ msgstr "喂动物10次"
 msgid "Feed your animals 15 times"
 msgstr "喂动物15次"
 
-msgid "Feed your animals 5 times"
-msgstr "喂动物5次"
+msgid "Feed your animals 3 times"
+msgstr "喂动物3次"
 
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "在畜栏喂动物（饲料来自饲料坊）。"

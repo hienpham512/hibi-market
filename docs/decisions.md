@@ -9044,3 +9044,7 @@ D531): "change this to craft a thing at the craft table". c4_craft is now "Craft
 made_at_craft_table): collecting a workshop's work records `made_at_<workshop>` for each batch, so any workshop can be
 asked for the same way. Its guide (click the craft table, choose something, collect it), its place (the farm) and its
 picture (the craft table) come with it.
+
+## D855 — Chapter 5: feed your animals 3 times (16 Dec 2026)
+The owner's screenshot (chapter 5, "Feed your animals 5 times"): "3 times is enough". c5_feed's target is 3 (with D851
+a coop's three chickens fed at once count 3).

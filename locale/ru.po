@@ -2829,8 +2829,8 @@ msgstr "Покормить животных 10 раз"
 msgid "Feed your animals 15 times"
 msgstr "Покормить животных 15 раз"
 
-msgid "Feed your animals 5 times"
-msgstr "Покормить животных 5 раз"
+msgid "Feed your animals 3 times"
+msgstr "Покормить животных 3 раза"
 
 msgid "Feed your animals at their pens (feed from the feed mill)."
 msgstr "Кормите животных в загонах (корм с мельницы)."
