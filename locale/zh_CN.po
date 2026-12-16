@@ -2985,9 +2985,6 @@ msgstr "喂母鸡：每吃一顿就会下蛋。"
 msgid "Feed your animals %d times"
 msgstr "喂动物 %d 次"
 
-msgid "Feed your animals 10 times"
-msgstr "喂动物10次"
-
 msgid "Feed your animals 15 times"
 msgstr "喂动物15次"
 

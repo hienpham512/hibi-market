@@ -2985,9 +2985,6 @@ msgstr "닭에게 먹이를 주면 먹을 때마다 달걀이 나와요."
 msgid "Feed your animals %d times"
 msgstr "동물에게 먹이 %d번 주기"
 
-msgid "Feed your animals 10 times"
-msgstr "동물에게 먹이 10번 주기"
-
 msgid "Feed your animals 15 times"
 msgstr "동물에게 먹이 15번 주기"
 

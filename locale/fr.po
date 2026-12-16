@@ -2985,9 +2985,6 @@ msgstr "Nourrissez les poules : des œufs après chaque repas."
 msgid "Feed your animals %d times"
 msgstr "Nourrir vos animaux %d fois"
 
-msgid "Feed your animals 10 times"
-msgstr "Nourrir vos animaux 10 fois"
-
 msgid "Feed your animals 15 times"
 msgstr "Nourrir vos animaux 15 fois"
 

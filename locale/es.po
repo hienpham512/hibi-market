@@ -2985,9 +2985,6 @@ msgstr "Alimenta a las gallinas: dan huevos tras cada comida."
 msgid "Feed your animals %d times"
 msgstr "Alimentar a tus animales %d veces"
 
-msgid "Feed your animals 10 times"
-msgstr "Alimenta a tus animales 10 veces"
-
 msgid "Feed your animals 15 times"
 msgstr "Alimenta a tus animales 15 veces"
 

@@ -9982,3 +9982,8 @@ sakura scrolled into view and blinking).
 The owner's screenshot (The pharmacy · Got it): "this kind of card may pop up over the current window with a darker
 background, without closing it". GuideCard is modal_free (D709's stack leaves the window showing) with a 62 % shade.
 Seen: tools/smoke/d978_guide_over.gd.
+
+## D979 — Chapter 6 without "Feed your animals 10 times" (16 Dec 2026)
+The owner: "chapter 6, remove the feed animals 10 times task". data/goals/c6_feed.tres removed (tools/data/
+story_data.py never had it); chapter 6: Fill 2 orders, Build a feed mill, Build a duck house, Plant a yuzu tree,
+Harvest 20 times, Reach town level 4. A save that had it done keeps the id, unused.

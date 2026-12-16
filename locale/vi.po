@@ -2985,9 +2985,6 @@ msgstr "Cho gà ăn: mỗi bữa ăn sẽ có trứng."
 msgid "Feed your animals %d times"
 msgstr "Cho vật nuôi ăn %d lần"
 
-msgid "Feed your animals 10 times"
-msgstr "Cho vật nuôi ăn 10 lần"
-
 msgid "Feed your animals 15 times"
 msgstr "Cho vật nuôi ăn 15 lần"
 

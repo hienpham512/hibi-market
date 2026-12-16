@@ -2985,9 +2985,6 @@ msgstr "Кормите кур: после каждой кормёжки буду
 msgid "Feed your animals %d times"
 msgstr "Покормить животных %d раз"
 
-msgid "Feed your animals 10 times"
-msgstr "Покормить животных 10 раз"
-
 msgid "Feed your animals 15 times"
 msgstr "Покормить животных 15 раз"
 
