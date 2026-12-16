@@ -9231,3 +9231,11 @@ sale: also the priority (making) and the helpers-do-it-first goods, with filters
 goods on sale (by kind of shop, with their sale button), the goods the helpers do first (with "Not first"), the
 workshops' priority jobs (the workshop, the time left, Open); chips (All, On sale, Helpers do it first, Being made
 first) show one kind. Nothing yet: a line says where each kind is set.
+
+## D882 — A highlighted row blinks and is scrolled to, like a card (16 Dec 2026)
+The owner's screenshot (a good's details: "Make it a priority: on sale, or first in line" → Go there): "clicking this
+should open the right window and section, scrolled to the item, blinking". D879 opened Priority on the right tab with
+the good as `highlight`, but only grid cards blinked (D703); Priority's tabs are rows. CatalogWindow.row() now blinks
+a row whose words hold the highlighted name (`_maybe_blink`; not section titles) and scrolls to it once, as a card;
+`_blink` and `_scroll_to` take any control, and the scroll looks through the rows too. Every window that sets
+`highlight` gains it.

@@ -626,7 +626,7 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	return b
 
 
-func _blink(b: Button) -> void:
+func _blink(b: Control) -> void:
 	var ring := Panel.new()
 	ring.name = "Blink"
 	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -653,14 +653,14 @@ func _blink(b: Button) -> void:
 
 
 ## D748: once the window has laid its cards out (two frames), the blinking card scrolled into view.
-func _scroll_to(b: Button) -> void:
+func _scroll_to(b: Control) -> void:
 	for _i: int in 3:
 		await get_tree().process_frame
-	# (the card on screen may be the one patched in its place: the blinking one by its frame)
+	# (the card on screen may be the one patched in its place: the blinking one by its frame; D882: a row too)
 	var target: Control = b
-	if not is_instance_valid(target) or not target.is_inside_tree() or not _grid.is_ancestor_of(target):
+	if not is_instance_valid(target) or not target.is_inside_tree() or not (_grid.is_ancestor_of(target) or _rows.is_ancestor_of(target)):
 		target = null
-		for c: Node in _grid.get_children():
+		for c: Node in _grid.get_children() + _rows.get_children():
 			if (c as Node).get_node_or_null("Blink") != null:
 				target = c as Control
 				break
@@ -750,8 +750,18 @@ func row(control: Control) -> void:
 		card.add_theme_stylebox_override(&"panel", box)
 		card.add_child(control)
 		_rows.add_child(card)
+		_maybe_blink(card, control)
 		return
 	_rows.add_child(control)
+	_maybe_blink(control, control)
+
+
+## D882 (the owner: "clicking it should open the right window and section, scrolled to the item, blinking"): a row
+## about the highlighted thing (its words hold the name) blinks and is scrolled to, as a card does (D703).
+func _maybe_blink(holder: Control, content: Control) -> void:
+	if highlight.is_empty() or content.has_meta(&"section") or not _all_text(content).contains(highlight):
+		return
+	_blink(holder)
 
 
 ## D505 (the owner: "the buttons and selectors scale when they should not"): in a row, buttons and selectors keep
