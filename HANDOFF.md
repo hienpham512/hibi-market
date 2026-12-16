@@ -15,6 +15,12 @@ tools/blender/render_icon.py frames rigged models now); farm banners on the shed
   bench, a junk dealer, decorations, treasures that open); whether the beach Tetsu (a lake part) should have the boat
   too; a loading screen on travel (the noren curtain only holds for two frames while a new place builds).
 - Not seen in the game yet: Tetsu's boat at a sea part (the owner has none), the boat's height on the water.
+- Performance (D953-D959, measured on a copy of the owner's save with tools/smoke/save_fps, perf_spikes, d953_ticks,
+  d955_census, d956_compare, d959_spikes): periodic jobs throttled (the Menu's dots, achievements, the world's markers);
+  river plants, koi, the harbour, umbrellas, fences, the wild places' trees and trap sites merged; buildings' plain parts
+  joined across colours with vertex colours (MeshMerge.colour_join). Market pieces drawn 12,330 → ~3,400, farm 10,055
+  → ~3,000; market median 16–17 → 10.6–12.7 ms, the farm ~10 ms, forest and mountain on the 60 fps cap. Left: rare
+  25–100 ms hitches that don't repeat run to run; look again with the Godot editor closed.
 
 ## Overnight — 16 Dec (D826-D841, branch `feature/build-polish`, not merged or pushed)
 The owner went to sleep asking for non-stop work: the island, temples, new content, then a full check. Done so far:
