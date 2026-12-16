@@ -2985,8 +2985,8 @@ msgstr "鶏に餌をやると、食べるたびに卵が取れます。"
 msgid "Feed your animals %d times"
 msgstr "動物に%d回エサをあげる"
 
-msgid "Feed your animals 15 times"
-msgstr "動物に15回えさをあげる"
+msgid "Feed your animals 10 times"
+msgstr "動物に10回えさをあげる"
 
 msgid "Feed your animals 3 times"
 msgstr "動物に3回えさをあげる"

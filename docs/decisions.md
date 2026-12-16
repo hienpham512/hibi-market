@@ -10004,3 +10004,10 @@ their own, in the field and in the pictures:
   at its thick base fading up into a crinkled pale-green frilled top, the inner ones paler; big loose darker outer
   leaves round its foot.
 Pictures: tools/capture_icons.sh ancient_tea,napa_cabbage.
+
+## D982 — The duck house's banner like the chicken coop's; chapter 8 feeds 10 times (16 Dec 2026)
+The owner's screenshots: the duck house's name board huge along its roof, a bar floating over it ("UI bug, the banner
+should be like the chicken coop"); "chapter 8: 10 times is fine". NameBanner.fit_over took the roof's ridge log
+(RoofRidge, RoofRidgeMoss) for a roof figure and lifted it onto the board: a figure must now be compact (never a long
+thin piece). Every animal pen's board is at most the coop's size (0.6), never stretched to a long roof. ch8_feed:
+"Feed your animals 10 times". Seen: tools/smoke/d982_duck_banner.gd (duck house 0.6, coop 0.59, nothing lifted).

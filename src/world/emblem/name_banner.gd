@@ -113,6 +113,9 @@ var _board_w: float = 1.0
 var _feet: float = 0.22
 
 
+var _pen: bool = false
+
+
 static func make(title: String, icon: Texture2D, kind: Style = Style.SHOP, design: String = "", kanji: String = "",
 		farm: bool = false) -> NameBanner:
 	var b := NameBanner.new()
@@ -121,6 +124,7 @@ static func make(title: String, icon: Texture2D, kind: Style = Style.SHOP, desig
 	b._icon = icon
 	b.style = kind
 	b.mark = kanji
+	b._pen = farm and design.is_empty()  # (D982: an animal pen's straw-roped board)
 	var spec: Array = DESIGNS.get(design, [])
 	if spec.is_empty() and farm and not design.is_empty():
 		spec = FARM_SHAPES[absi(hash(design)) % FARM_SHAPES.size()]
@@ -676,7 +680,10 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 	var figure_nodes: Array[MeshInstance3D] = []
 	for i: int in parts.size():  # (small things standing above the ridge: the building's roof figure)
 		var b: AABB = parts[i]
-		if b.end.y > ridge_top + 0.3 and b.position.y > ridge_top - 1.0 and maxf(b.size.x, b.size.z) < span * 0.4:
+		# (D982, the owner's duck house: its ridge log was taken for a figure and lifted off the roof: a figure is compact,
+		# never a long thin piece lying along the ridge)
+		var compact: bool = maxf(b.size.x, b.size.z) <= 2.5 * maxf(0.05, minf(b.size.x, b.size.z))
+		if compact and b.end.y > ridge_top + 0.3 and b.position.y > ridge_top - 1.0 and maxf(b.size.x, b.size.z) < span * 0.4:
 			figure = b if figure_nodes.is_empty() else figure.merge(b)
 			if nodes[i] != null:  # (D956: a joined part can't be lifted on its own)
 				figure_nodes.append(nodes[i])
@@ -688,6 +695,8 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 	var along_z: bool = box.size.z > box.size.x * 1.1
 	var ridge: float = (box.size.z if along_z else box.size.x) * s
 	var most: float = 1.1 if shape in ["kanban", "noren", "nobori", "sugidama", "umbrella"] else 0.75  # (tall and round ones smaller)
+	if _pen:  # (D982: "the duck house's banner like the chicken coop's": every pen's board the coop's size, never the
+		most = 0.6  # whole long roof's)
 	var fit: float = clampf(ridge * 0.7 / maxf(0.5, _board_w + 0.4), 0.35, most)
 	var centre: Vector3 = box.get_center()
 	if has_figure:  # (centred under the figure, along the ridge)

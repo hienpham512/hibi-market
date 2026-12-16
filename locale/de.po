@@ -2985,8 +2985,8 @@ msgstr "Füttere die Hühner: nach jeder Mahlzeit gibt es Eier."
 msgid "Feed your animals %d times"
 msgstr "Deine Tiere %d-mal füttern"
 
-msgid "Feed your animals 15 times"
-msgstr "Deine Tiere 15-mal füttern"
+msgid "Feed your animals 10 times"
+msgstr "Deine Tiere 10-mal füttern"
 
 msgid "Feed your animals 3 times"
 msgstr "Deine Tiere 3-mal füttern"
