@@ -128,6 +128,21 @@ func _coach_goal() -> void:
 	if game().guides_seen.has("coach_done"):
 		_say("")
 		return
+	# D968 (the owner's screenshot: the stall placed, still in hand, no line: "after placing, tell the player to right-click
+	# or Esc, then point at Done"): placing counts the goal at once, so this comes first, whatever the goal
+	var builder: MarketBuilder = play.builder
+	if builder != null and builder.active and String(play.places.current) == "market":
+		var placed_any: bool = false
+		for k: Variant in builder.session.used:
+			if int(builder.session.used[k]) > 0:
+				placed_any = true
+		if placed_any:
+			if builder._held_data() != null:
+				_show_line = true
+				_say(tr("Placed! Right-click or press Esc to stop placing."))
+			else:
+				_say(tr("Placed! Click Done to finish building."), builder._bar.done_button)
+			return
 	var stock_goal: GoalData = null
 	for gg: GoalData in play.goals:
 		if String(gg.id) == "c2_stock":

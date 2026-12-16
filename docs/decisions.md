@@ -9899,3 +9899,10 @@ window; and the goal's guide has Open <workshop> (_goal_as_task: farm_building).
 The owner's screenshot (the coach's arrow and glow on a done goal's Claim coin): "remove this pointer". The Coach
 passes over a goal that is done (its reward waiting) and points at the next open one; the shelf's goal ends the
 coaching (D965) as soon as it is done, claimed or not.
+
+## D968 — "Stop placing", then Done, whatever the goal (16 Dec 2026)
+The owner's screenshot (the vegetable stall placed, still in hand, "None left", no line): "missing: after placing, tell
+the player to right-click or Esc, then the Done pointer". Placing counts the stall's goal at once, so the coach had
+moved on to the shelf's goal. Now, first of all while coaching: building at the market with something placed this
+session, still in hand: the line "Placed! Right-click or press Esc to stop placing."; nothing in hand: the pointer on
+Done. Seen in tools/smoke/d962_coach.gd.

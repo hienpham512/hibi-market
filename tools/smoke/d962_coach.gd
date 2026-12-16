@@ -101,8 +101,10 @@ func _process(_d: float) -> bool:
 		11:
 			_shot("ch2_holding")
 			p.builder.session.used["piece:vegetable_stall"] = 1
-			p.builder._cancel()
 		12:
+			_shot("ch2_placed_holding")
+			p.builder._cancel()
+		13:
 			_shot("ch2_done")
 			return true
 	step += 1
