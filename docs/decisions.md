@@ -9436,3 +9436,9 @@ the seller stands 0.55 m past it, beside the middle; and an upgraded (bigger) sh
 The owner's screenshot (Orders of the day: four done ones on top, Sell 29 Tea leaves under them): "show the challenges
 not done first". The card's rows: the ones to do first, then the done ones with a reward still to claim, then the
 claimed ones (a stable order within each; each row keeps its own guide).
+
+## D911 — At most 3 goods on sale, in all (16 Dec 2026)
+The owner: "max 3 goods on sale in the list" (chosen: 3 in total, not 3 for each kind of shop). `set_sale` refuses a
+fourth good whatever its shop (PriorityRules.SALE_MOST; a save with more keeps them, none added); the refusal says "3
+goods are on sale already: take one off sale first"; Priority's lists say "Up to 3 goods on sale at once" and count
+"on sale n/3" for all. test_priority checks a good of another kind of shop is refused at three.

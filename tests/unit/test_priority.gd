@@ -48,7 +48,11 @@ func test_sales() -> void:
 	assert_eq(_ask(&"set_sale", {"item": a, "pct": 33}).data.get("pct"), 35, "in steps of 5")
 	assert_true(_ask(&"set_sale", {"item": String(family[1]), "pct": 20}).accepted, "a second")
 	assert_true(_ask(&"set_sale", {"item": String(family[2]), "pct": 50}).accepted, "a third")
-	assert_eq(_ask(&"set_sale", {"item": String(family[3]), "pct": 20}).error, &"sale_full", "three per kind of shop")
+	assert_eq(_ask(&"set_sale", {"item": String(family[3]), "pct": 20}).error, &"sale_full", "three on sale at most")
+	for other: ItemData in game.items.values():  # (D911: three in all, whatever the kind of shop)
+		if PriorityRules.can_sell(game, other) and String(other.store) != String((game.items[StringName(a)] as ItemData).store):
+			assert_eq(_ask(&"set_sale", {"item": String(other.id), "pct": 20}).error, &"sale_full", "three in all, any shop")
+			break
 	assert_true(_ask(&"set_sale", {"item": a, "pct": 60}).accepted, "one already on sale can change")
 	assert_eq(PriorityRules.after_sale(game, a, 100), 40, "60% off: 40 of 100")
 	assert_eq(PriorityRules.sale_first(game, ["x", String(family[1]), a])[0], a, "the most off first")

@@ -15,6 +15,7 @@ const SALE_MIN: int = 10
 const SALE_MAX: int = 90
 const SALE_STEP: int = 5
 const SALE_PER_SHOP: int = 3
+const SALE_MOST: int = 3  # (D911: goods on sale at once, in all)
 ## A shop with a good on sale draws more people: ×(1 + pct/100 × SALE_DRAW) (90% off: ×2.8).
 const SALE_DRAW: float = 2.0
 const SPEEDS: Array[int] = [25, 50, 75]
@@ -91,7 +92,8 @@ func _set_sale(r: BackendRequest) -> BackendResult:
 		game.notify()
 		return BackendResult.accept("", {"item": id, "pct": 0})
 	pct = clampi(int(round(float(pct) / SALE_STEP)) * SALE_STEP, SALE_MIN, SALE_MAX)
-	if not game.on_sale.has(id) and shop_sales(game, String(item.store), id).size() >= SALE_PER_SHOP:
+	# (D911, the owner: "at most 3 goods on sale in the list": 3 in all, not 3 for each kind of shop)
+	if not game.on_sale.has(id) and game.on_sale.size() >= SALE_MOST:
 		return BackendResult.refuse("", &"sale_full")
 	game.on_sale[id] = pct
 	game.notify()
