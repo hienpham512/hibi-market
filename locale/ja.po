@@ -1644,9 +1644,6 @@ msgstr "水辺で%d回釣り上げる"
 msgid "Catch 10 fish"
 msgstr "魚を10匹釣る"
 
-msgid "Catch 8 fish"
-msgstr "魚を8匹釣る"
-
 msgid "Catch a wild animal you have never caught"
 msgstr "まだ捕まえたことのない野生の動物を捕まえる"
 
@@ -1893,6 +1890,9 @@ msgstr "地図の区画をクリックして買う"
 msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
 msgstr "実った畑をクリックし「収穫」を選ぶと鎌を持ちます。ほかの実った畑の上をなぞります。"
 
+msgid "Click a restored place: when its basket is full, Collect."
+msgstr "直した場所をクリック：かごがいっぱいなら「受け取る」。"
+
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "屋台をクリックし「準備」を開きます：棚の品を選ぶか「棚を満たす」。"
 
@@ -1931,6 +1931,9 @@ msgstr "クリックして動かすか「置く…」· 完了で確定、破棄
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "農場の作業台をクリックして、作るものを選びます：木の品、道具、飾り。"
+
+msgid "Click the island's plants, rocks and fishing rocks with the right tool."
+msgstr "島の草木や岩、釣り岩を合う道具でクリックします。"
 
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "土地役所か、町の周りの「売り地」の札をクリック。"
@@ -2073,8 +2076,17 @@ msgstr "工房や動物から品物を%d個集める"
 msgid "Collect all"
 msgstr "全部集める"
 
+msgid "Collect from the island's places 3 times"
+msgstr "島の場所から3回受け取る"
+
+msgid "Collect from the island's places 6 times"
+msgstr "島の場所から6回受け取る"
+
 msgid "Collect the donations"
 msgstr "お賽銭を集める"
+
+msgid "Collect the landing's catch"
+msgstr "船着き場の獲物を受け取る"
 
 msgid "Collect your land deed"
 msgstr "権利書を受け取る"
@@ -2955,9 +2967,6 @@ msgstr "注文を2件こなす"
 msgid "Fill 3 orders"
 msgstr "注文を3件こなす"
 
-msgid "Fill 4 orders"
-msgstr "注文を4件こなす"
-
 msgid "Fill 5 orders"
 msgstr "注文を5件こなす"
 
@@ -3323,6 +3332,9 @@ msgstr "森で10回採集する"
 
 msgid "Gather 12 times on the island"
 msgstr "島で12回採集する"
+
+msgid "Gather 15 times on the island"
+msgstr "島で15回採集する"
 
 msgid "Gather materials %d times"
 msgstr "素材を%d回集める"
@@ -6111,9 +6123,6 @@ msgstr "提灯を3つ置く"
 msgid "Place 5 decorations"
 msgstr "飾りを5個置く"
 
-msgid "Place 6 decorations"
-msgstr "飾りを6個置く"
-
 msgid "Place 7 decorations"
 msgstr "飾りを7個置く"
 
@@ -6819,6 +6828,9 @@ msgstr "鎮守の森"
 msgid "Sail to the island"
 msgstr "島へ渡る"
 
+msgid "Sail to the island: the ticket office at the market's port, or the Map."
+msgstr "島へ渡る：市場の港の切符売り場か、地図から。"
+
 msgid "Sake"
 msgstr "酒"
 
@@ -6999,9 +7011,6 @@ msgstr "品物を25個売る"
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜に妖怪へ品物を3つ売る"
 
-msgid "Sell 30 goods to spirits at night"
-msgstr "夜に精霊へ品物を30個売る"
-
 msgid "Sell 300 goods"
 msgstr "品物を300個売る"
 
@@ -7010,9 +7019,6 @@ msgstr "夜に妖怪へ40個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
-
-msgid "Sell 60 goods"
-msgstr "品物を60個売る"
 
 msgid "Sell for half"
 msgstr "半額で売る"
@@ -8232,6 +8238,9 @@ msgstr "お寺の鐘"
 msgid "The temple gate"
 msgstr "お寺の門"
 
+msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "切符売り場の海ガラス交換：海ガラスを島の品と交換します。"
+
 msgid "The time moves to %s."
 msgstr "時間が%sに移りました。"
 
@@ -8597,6 +8606,12 @@ msgstr "町づくりの名人"
 
 msgid "Townhouse"
 msgstr "町家"
+
+msgid "Trade at the island 2 times"
+msgstr "島の品と2回交換する"
+
+msgid "Trade at the island 4 times"
+msgstr "島の品と4回交換する"
 
 msgid "Trade?"
 msgstr "交換しますか？"

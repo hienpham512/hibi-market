@@ -132,6 +132,7 @@ func _island_collect(r: BackendRequest) -> BackendResult:
 	game.add_item(StringName(d.yield_item), d.yield_count)
 	_yields(game)[id] = game.now()
 	game.add_xp(4)
+	game.record(&"island_collect")  # (D915: the island chapters' goals)
 	game.notify()
 	return BackendResult.accept("", {"place": id, "item": d.yield_item, "count": d.yield_count})
 
@@ -153,6 +154,7 @@ func _island_trade(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"not_enough_materials")
 	game.add_item(&"sea_glass", -int(t[2]))
 	game.add_item(StringName(String(t[0])), int(t[1]))
+	game.record(&"island_trade")  # (D915)
 	game.notify()
 	return BackendResult.accept("", {"item": String(t[0]), "count": int(t[1])})
 

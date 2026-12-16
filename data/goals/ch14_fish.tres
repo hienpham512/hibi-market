@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch14_fish"
 order = 91
-text = "Catch 8 fish"
-kind = &"fish"
-target = 8
+text = "Collect the landing's catch"
+kind = &"island_collect"
+target = 1
 coins = 400
 fox = 10
 xp = 50

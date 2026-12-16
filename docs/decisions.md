@@ -9458,3 +9458,12 @@ The owner's screenshot (the salt house's card running off the screen: coins, pla
 like"): "make a proper window for this". ActionBubble.needs([[id, have, need]]): "Needs", then each cost a 48 px
 picture with have / need under it (green / red), side by side and wrapping; an island place's restoration uses it
 (coins, kokorozuke when it asks some, materials).
+
+## D915 — The island's chapters ask for the island (16 Dec 2026)
+The owner's screenshot (chapter 15: "Sell 60 goods", "Place 6 decorations"): "the island's chapters should be on the
+island". The market's and farm's tasks in chapters 13–17 become the island's: sail to the island (13), collect the
+landing's catch and gather 12 times on the island (14), collect from its places 3 times and trade at the island 2
+times (15), gather 15 times on the island (16), trade 4 times and collect 6 times (17); the restorations, the prayers
+and the last chapter's level stay. New counts: `gather_<place>` (every gathering and catching, by its place: the
+island's fishing rocks too), `island_collect`, `island_trade` (IslandRules), `island_visit` (arriving there); each
+with its guide (sail, then what to do), its picture and Go there (to the island). Ids kept.

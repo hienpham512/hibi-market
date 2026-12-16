@@ -1644,9 +1644,6 @@ msgstr "Câu được %d lần"
 msgid "Catch 10 fish"
 msgstr "Câu 10 con cá"
 
-msgid "Catch 8 fish"
-msgstr "Câu 8 con cá"
-
 msgid "Catch a wild animal you have never caught"
 msgstr "Bắt một con thú hoang chưa từng bắt"
 
@@ -1893,6 +1890,9 @@ msgstr "Bấm vào một khu đất trên bản đồ để mua"
 msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
 msgstr "Nhấn vào ruộng chín và chọn Thu hoạch: liềm vào tay; lướt qua các ruộng chín khác."
 
+msgid "Click a restored place: when its basket is full, Collect."
+msgstr "Nhấn vào nơi đã sửa: khi giỏ đầy, Nhận."
+
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Nhấn vào sạp và mở Bày hàng: chọn hàng lên kệ, hoặc Lấp đầy kệ."
 
@@ -1931,6 +1931,9 @@ msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "Nhấn vào bàn thủ công ở nông trại và chọn món để làm: đồ gỗ, dụng cụ, đồ trang trí."
+
+msgid "Click the island's plants, rocks and fishing rocks with the right tool."
+msgstr "Nhấn vào cây cỏ, đá và mỏm câu cá trên đảo bằng dụng cụ phù hợp."
 
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Nhấn văn phòng đất đai, hoặc biển Đang bán trên đất quanh thị trấn."
@@ -2073,8 +2076,17 @@ msgstr "Thu %d món từ xưởng và vật nuôi"
 msgid "Collect all"
 msgstr "Thu tất cả"
 
+msgid "Collect from the island's places 3 times"
+msgstr "Nhận 3 lần từ các nơi trên đảo"
+
+msgid "Collect from the island's places 6 times"
+msgstr "Nhận 6 lần từ các nơi trên đảo"
+
 msgid "Collect the donations"
 msgstr "Thu tiền công đức"
+
+msgid "Collect the landing's catch"
+msgstr "Nhận mẻ cá ở bến"
 
 msgid "Collect your land deed"
 msgstr "Nhận giấy tờ đất"
@@ -2955,9 +2967,6 @@ msgstr "Hoàn thành 2 đơn"
 msgid "Fill 3 orders"
 msgstr "Hoàn thành 3 đơn"
 
-msgid "Fill 4 orders"
-msgstr "Hoàn thành 4 đơn"
-
 msgid "Fill 5 orders"
 msgstr "Hoàn thành 5 đơn"
 
@@ -3323,6 +3332,9 @@ msgstr "Thu nhặt 10 lần trong rừng"
 
 msgid "Gather 12 times on the island"
 msgstr "Thu nhặt 12 lần trên đảo"
+
+msgid "Gather 15 times on the island"
+msgstr "Thu hái 15 lần trên đảo"
 
 msgid "Gather materials %d times"
 msgstr "Nhặt nguyên liệu %d lần"
@@ -6111,9 +6123,6 @@ msgstr "Đặt 3 chiếc đèn lồng"
 msgid "Place 5 decorations"
 msgstr "Đặt 5 món trang trí"
 
-msgid "Place 6 decorations"
-msgstr "Đặt 6 đồ trang trí"
-
 msgid "Place 7 decorations"
 msgstr "Đặt 7 món trang trí"
 
@@ -6819,6 +6828,9 @@ msgstr "Rừng thiêng"
 msgid "Sail to the island"
 msgstr "Đi thuyền ra đảo"
 
+msgid "Sail to the island: the ticket office at the market's port, or the Map."
+msgstr "Đi thuyền ra đảo: quầy vé ở cảng chợ, hoặc Bản đồ."
+
 msgid "Sake"
 msgstr "Rượu sake"
 
@@ -6999,9 +7011,6 @@ msgstr "Bán 25 món"
 msgid "Sell 3 goods to spirits at night"
 msgstr "Bán 3 món cho yêu quái ban đêm"
 
-msgid "Sell 30 goods to spirits at night"
-msgstr "Bán 30 món cho linh hồn vào ban đêm"
-
 msgid "Sell 300 goods"
 msgstr "Bán 300 món"
 
@@ -7010,9 +7019,6 @@ msgstr "Bán 40 món cho yêu quái về đêm"
 
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
-
-msgid "Sell 60 goods"
-msgstr "Bán 60 món hàng"
 
 msgid "Sell for half"
 msgstr "Bán nửa giá"
@@ -8232,6 +8238,9 @@ msgstr "Chuông chùa"
 msgid "The temple gate"
 msgstr "Cổng chùa"
 
+msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "Đổi thủy tinh biển ở quầy vé: lấy hàng của đảo."
+
 msgid "The time moves to %s."
 msgstr "Giờ đã chuyển sang %s."
 
@@ -8597,6 +8606,12 @@ msgstr "Người xây thị trấn"
 
 msgid "Townhouse"
 msgstr "Nhà machiya"
+
+msgid "Trade at the island 2 times"
+msgstr "Đổi hàng với đảo 2 lần"
+
+msgid "Trade at the island 4 times"
+msgstr "Đổi hàng với đảo 4 lần"
 
 msgid "Trade?"
 msgstr "Trao đổi chứ?"

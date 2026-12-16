@@ -17,6 +17,8 @@ static func where(g: GoalData) -> String:
 		return "farm" if kind != "gather" else "forest"
 	if kind in ["level", "helpers_day", "helpers_night", "fishers"] or kind.begins_with("job_"):  # (D903)
 		return ""
+	if kind in ["island_visit", "island_collect", "island_trade", "gather_island"]:  # (D915)
+		return "island"
 	return "market"
 
 
@@ -64,6 +66,16 @@ static func steps(g: GoalData) -> Array:
 			["shop", GoalGuide._t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it.")],
 			["build", GoalGuide._t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
 			["egg", GoalGuide._t("Animals give after each meal; a workshop makes what you choose.")]]
+	if kind in ["island_visit", "island_collect", "island_trade", "gather_island"]:  # (D915: the island chapters)
+		var sail: Array = ["ship", GoalGuide._t("Sail to the island: the ticket office at the market's port, or the Map.")]
+		match kind:
+			"island_collect":
+				return [sail, ["star", GoalGuide._t("Click a restored place: when its basket is full, Collect.")]]
+			"island_trade":
+				return [sail, ["coin", GoalGuide._t("The ticket office's Sea glass exchange: trade sea glass for the island's goods.")]]
+			"gather_island":
+				return [sail, ["basket", GoalGuide._t("Click the island's plants, rocks and fishing rocks with the right tool.")]]
+		return [sail]
 	if kind.begins_with("job_"):  # (D903: a helper on a job)
 		return [["person", GoalGuide._t("Open Staff (the Toolkit): hire a farm helper, or pick one you have.")],
 			["star", GoalGuide._t("Give them this job: they do it by themselves from then on.")]]

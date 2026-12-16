@@ -1644,9 +1644,6 @@ msgstr "在水中钓到%d次"
 msgid "Catch 10 fish"
 msgstr "钓10条鱼"
 
-msgid "Catch 8 fish"
-msgstr "钓8条鱼"
-
 msgid "Catch a wild animal you have never caught"
 msgstr "捕捉一种从没捉过的野生动物"
 
@@ -1893,6 +1890,9 @@ msgstr "点击地图上的地块购买"
 msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
 msgstr "点成熟的田，选“收获”：手里拿起镰刀；再划过其他成熟的田。"
 
+msgid "Click a restored place: when its basket is full, Collect."
+msgstr "点击已修复的地方：篮子满了就“领取”。"
+
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "点一个摊位，打开“布置”：选货架上的货，或点“补满货架”。"
 
@@ -1931,6 +1931,9 @@ msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "点击农场上的手工台，选择要做的东西：木制品、工具、装饰。"
+
+msgid "Click the island's plants, rocks and fishing rocks with the right tool."
+msgstr "用合适的工具点击岛上的植物、岩石和钓鱼岩。"
 
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "点击土地所，或城镇周围土地上的“出售”牌。"
@@ -2073,8 +2076,17 @@ msgstr "从工坊和动物处收取 %d 件货物"
 msgid "Collect all"
 msgstr "全部收取"
 
+msgid "Collect from the island's places 3 times"
+msgstr "从岛上的地方领取3次"
+
+msgid "Collect from the island's places 6 times"
+msgstr "从岛上的地方领取6次"
+
 msgid "Collect the donations"
 msgstr "收取香火钱"
+
+msgid "Collect the landing's catch"
+msgstr "领取码头的渔获"
 
 msgid "Collect your land deed"
 msgstr "领取地契"
@@ -2955,9 +2967,6 @@ msgstr "完成2个订单"
 msgid "Fill 3 orders"
 msgstr "完成3个订单"
 
-msgid "Fill 4 orders"
-msgstr "完成4个订单"
-
 msgid "Fill 5 orders"
 msgstr "完成5个订单"
 
@@ -3323,6 +3332,9 @@ msgstr "在森林采集10次"
 
 msgid "Gather 12 times on the island"
 msgstr "在岛上采集12次"
+
+msgid "Gather 15 times on the island"
+msgstr "在岛上采集15次"
 
 msgid "Gather materials %d times"
 msgstr "采集材料 %d 次"
@@ -6111,9 +6123,6 @@ msgstr "放置 3 盏灯笼"
 msgid "Place 5 decorations"
 msgstr "放置 5 个装饰"
 
-msgid "Place 6 decorations"
-msgstr "放置6个装饰"
-
 msgid "Place 7 decorations"
 msgstr "放置 7 个装饰"
 
@@ -6819,6 +6828,9 @@ msgstr "神圣树林"
 msgid "Sail to the island"
 msgstr "航向岛屿"
 
+msgid "Sail to the island: the ticket office at the market's port, or the Map."
+msgstr "航行到岛上：市场港口的售票处，或地图。"
+
 msgid "Sake"
 msgstr "清酒"
 
@@ -6999,9 +7011,6 @@ msgstr "卖出 25 件商品"
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜里卖 3 件商品给妖怪"
 
-msgid "Sell 30 goods to spirits at night"
-msgstr "夜里向精灵卖出30件商品"
-
 msgid "Sell 300 goods"
 msgstr "卖出 300 件商品"
 
@@ -7010,9 +7019,6 @@ msgstr "夜里卖给妖怪40件货"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
-
-msgid "Sell 60 goods"
-msgstr "卖出60件商品"
 
 msgid "Sell for half"
 msgstr "半价卖出"
@@ -8232,6 +8238,9 @@ msgstr "寺院的钟"
 msgid "The temple gate"
 msgstr "寺庙山门"
 
+msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "售票处的海玻璃兑换：用海玻璃换岛上的商品。"
+
 msgid "The time moves to %s."
 msgstr "时间来到了%s。"
 
@@ -8597,6 +8606,12 @@ msgstr "城镇建设者"
 
 msgid "Townhouse"
 msgstr "町屋"
+
+msgid "Trade at the island 2 times"
+msgstr "与岛交换2次"
+
+msgid "Trade at the island 4 times"
+msgstr "与岛交换4次"
 
 msgid "Trade?"
 msgstr "要交换吗？"

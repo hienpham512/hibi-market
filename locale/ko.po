@@ -1644,9 +1644,6 @@ msgstr "물에서 %d번 낚기"
 msgid "Catch 10 fish"
 msgstr "물고기 10마리 잡기"
 
-msgid "Catch 8 fish"
-msgstr "물고기 8마리 잡기"
-
 msgid "Catch a wild animal you have never caught"
 msgstr "한 번도 잡지 못한 야생 동물 잡기"
 
@@ -1893,6 +1890,9 @@ msgstr "지도에서 구역을 클릭해 구입해요"
 msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
 msgstr "다 자란 밭을 클릭하고 수확을 고르면 낫을 들어요. 다른 다 자란 밭 위로 지나가세요."
 
+msgid "Click a restored place: when its basket is full, Collect."
+msgstr "복원한 곳을 클릭: 바구니가 차면 받기."
+
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "가판대를 클릭하고 준비를 여세요: 진열할 물건을 고르거나 ‘선반 채우기’."
 
@@ -1931,6 +1931,9 @@ msgstr "클릭해서 옮기거나 배치… · 완료는 저장, 취소는 되�
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "농장의 작업대를 클릭하고 만들 것을 고르세요: 나무 물건, 도구, 장식."
+
+msgid "Click the island's plants, rocks and fishing rocks with the right tool."
+msgstr "알맞은 도구로 섬의 풀과 바위, 낚시 바위를 클릭하세요."
 
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "토지 사무소나 마을 주변 땅의 '판매 중' 팻말을 클릭하세요."
@@ -2073,8 +2076,17 @@ msgstr "공방과 동물에게서 물건 %d개 모으기"
 msgid "Collect all"
 msgstr "모두 모으기"
 
+msgid "Collect from the island's places 3 times"
+msgstr "섬의 장소에서 3번 받기"
+
+msgid "Collect from the island's places 6 times"
+msgstr "섬의 장소에서 6번 받기"
+
 msgid "Collect the donations"
 msgstr "헌금 모으기"
+
+msgid "Collect the landing's catch"
+msgstr "선착장의 수확 받기"
 
 msgid "Collect your land deed"
 msgstr "토지 증서 받기"
@@ -2955,9 +2967,6 @@ msgstr "주문 2건 채우기"
 msgid "Fill 3 orders"
 msgstr "주문 3건 채우기"
 
-msgid "Fill 4 orders"
-msgstr "주문 4건 채우기"
-
 msgid "Fill 5 orders"
 msgstr "주문 5건 채우기"
 
@@ -3323,6 +3332,9 @@ msgstr "숲에서 10번 채집하기"
 
 msgid "Gather 12 times on the island"
 msgstr "섬에서 12번 채집하기"
+
+msgid "Gather 15 times on the island"
+msgstr "섬에서 15번 채집하기"
 
 msgid "Gather materials %d times"
 msgstr "재료를 %d번 모으기"
@@ -6111,9 +6123,6 @@ msgstr "등불 3개 놓기"
 msgid "Place 5 decorations"
 msgstr "장식 5개 놓기"
 
-msgid "Place 6 decorations"
-msgstr "장식 6개 놓기"
-
 msgid "Place 7 decorations"
 msgstr "장식 7개 놓기"
 
@@ -6819,6 +6828,9 @@ msgstr "신성한 숲"
 msgid "Sail to the island"
 msgstr "섬으로 가기"
 
+msgid "Sail to the island: the ticket office at the market's port, or the Map."
+msgstr "섬으로 가기: 시장 항구의 매표소나 지도에서."
+
 msgid "Sake"
 msgstr "청주"
 
@@ -6999,9 +7011,6 @@ msgstr "물건 25개 팔기"
 msgid "Sell 3 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 3개 팔기"
 
-msgid "Sell 30 goods to spirits at night"
-msgstr "밤에 정령에게 물건 30개 팔기"
-
 msgid "Sell 300 goods"
 msgstr "물건 300개 팔기"
 
@@ -7010,9 +7019,6 @@ msgstr "밤에 요괴에게 물건 40개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
-
-msgid "Sell 60 goods"
-msgstr "물건 60개 팔기"
 
 msgid "Sell for half"
 msgstr "반값에 팔기"
@@ -8232,6 +8238,9 @@ msgstr "절의 종"
 msgid "The temple gate"
 msgstr "절의 문"
 
+msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "매표소의 바다 유리 교환: 바다 유리를 섬의 상품과 바꿔요."
+
 msgid "The time moves to %s."
 msgstr "시간이 %s(으)로 옮겨졌어요."
 
@@ -8597,6 +8606,12 @@ msgstr "마을 건설가"
 
 msgid "Townhouse"
 msgstr "마치야"
+
+msgid "Trade at the island 2 times"
+msgstr "섬과 2번 교환하기"
+
+msgid "Trade at the island 4 times"
+msgstr "섬과 4번 교환하기"
 
 msgid "Trade?"
 msgstr "교환할까요?"

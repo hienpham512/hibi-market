@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch15_sell"
 order = 93
-text = "Sell 60 goods"
-kind = &"sell"
-target = 60
+text = "Collect from the island's places 3 times"
+kind = &"island_collect"
+target = 3
 coins = 500
 fox = 12
 xp = 60

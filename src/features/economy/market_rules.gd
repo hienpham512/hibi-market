@@ -4194,6 +4194,7 @@ func _gather(r: BackendRequest) -> BackendResult:
 	game.gathered[spot] = game.now()
 	game.add_xp(2)
 	game.record(&"gather")
+	game.record(StringName("gather_" + gather_place(spot)))  # (D915: where: "gather_island"…)
 	var out := _ok()
 	out.data = {"item": material, "count": n}
 	_drop(out, "gather", r)
@@ -4242,6 +4243,7 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 	game.gather_wait[spot] = find.respawn_seconds
 	game.add_xp(2 + 2 * int(find.tier))
 	game.record(&"gather")
+	game.record(StringName("gather_" + gather_place(spot)))  # (D915: where: "gather_island"…)
 	game.record(StringName("find_" + String(find.id)))
 	var out := _ok()
 	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus,

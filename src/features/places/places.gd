@@ -394,6 +394,8 @@ func _show(place: StringName) -> void:
 		hud.panel.hide_panel()
 	if place == &"forest" and play != null:
 		play.guide("forest")  # (its first visit: what grows here)
+	if place == &"island" and game != null:  # (D915: "Sail to the island", a chapter's goal)
+		game.record(&"island_visit")
 
 
 func _unhandled_input(event: InputEvent) -> void:

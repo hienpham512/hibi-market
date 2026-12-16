@@ -1644,9 +1644,6 @@ msgstr "Выловите %d раз"
 msgid "Catch 10 fish"
 msgstr "Поймать 10 рыб"
 
-msgid "Catch 8 fish"
-msgstr "Поймать 8 рыб"
-
 msgid "Catch a wild animal you have never caught"
 msgstr "Поймайте дикое животное, которого ещё не ловили"
 
@@ -1893,6 +1890,9 @@ msgstr "Нажмите на участок на карте, чтобы купи�
 msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
 msgstr "Щёлкните созревшее поле и выберите «Собрать»: в руке серп; проведите над другими спелыми полями."
 
+msgid "Click a restored place: when its basket is full, Collect."
+msgstr "Нажмите на восстановленное место: когда корзина полна — Забрать."
+
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Щёлкните прилавок и откройте «Подготовка»: выберите товары или «Заполнить полку»."
 
@@ -1931,6 +1931,9 @@ msgstr "Щёлкните предмет, чтобы передвинуть, ил
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "Нажмите на верстак на ферме и выберите, что сделать: деревянные вещи, инструменты, украшения."
+
+msgid "Click the island's plants, rocks and fishing rocks with the right tool."
+msgstr "Нажимайте на растения, камни и рыболовные скалы острова нужным инструментом."
 
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Щёлкните земельную контору или табличку «Продаётся» на земле вокруг города."
@@ -2073,8 +2076,17 @@ msgstr "Собрать товаров из мастерских и от живо
 msgid "Collect all"
 msgstr "Собрать всё"
 
+msgid "Collect from the island's places 3 times"
+msgstr "Забрать 3 раза с мест острова"
+
+msgid "Collect from the island's places 6 times"
+msgstr "Забрать 6 раз с мест острова"
+
 msgid "Collect the donations"
 msgstr "Собрать пожертвования"
+
+msgid "Collect the landing's catch"
+msgstr "Забрать улов с пристани"
 
 msgid "Collect your land deed"
 msgstr "Забрать купчую"
@@ -2955,9 +2967,6 @@ msgstr "Выполнить 2 заказа"
 msgid "Fill 3 orders"
 msgstr "Выполнить 3 заказа"
 
-msgid "Fill 4 orders"
-msgstr "Выполнить 4 заказа"
-
 msgid "Fill 5 orders"
 msgstr "Выполнить 5 заказов"
 
@@ -3323,6 +3332,9 @@ msgstr "Собрать 10 раз в лесу"
 
 msgid "Gather 12 times on the island"
 msgstr "Собрать 12 раз на острове"
+
+msgid "Gather 15 times on the island"
+msgstr "Собрать 15 раз на острове"
 
 msgid "Gather materials %d times"
 msgstr "Собрать материалы %d раз"
@@ -6111,9 +6123,6 @@ msgstr "Поставьте 3 фонаря"
 msgid "Place 5 decorations"
 msgstr "Поставьте 5 украшений"
 
-msgid "Place 6 decorations"
-msgstr "Поставить 6 украшений"
-
 msgid "Place 7 decorations"
 msgstr "Поставьте 7 украшений"
 
@@ -6819,6 +6828,9 @@ msgstr "Священная роща"
 msgid "Sail to the island"
 msgstr "Плыть на остров"
 
+msgid "Sail to the island: the ticket office at the market's port, or the Map."
+msgstr "Отплывите на остров: касса в порту рынка или Карта."
+
 msgid "Sake"
 msgstr "Сакэ"
 
@@ -6999,9 +7011,6 @@ msgstr "Продайте 25 товаров"
 msgid "Sell 3 goods to spirits at night"
 msgstr "Продайте ночью 3 товара духам"
 
-msgid "Sell 30 goods to spirits at night"
-msgstr "Продать духам ночью 30 товаров"
-
 msgid "Sell 300 goods"
 msgstr "Продайте 300 товаров"
 
@@ -7010,9 +7019,6 @@ msgstr "Продать духам ночью 40 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
-
-msgid "Sell 60 goods"
-msgstr "Продать 60 товаров"
 
 msgid "Sell for half"
 msgstr "Продать за полцены"
@@ -8232,6 +8238,9 @@ msgstr "Храмовый колокол"
 msgid "The temple gate"
 msgstr "Ворота храма"
 
+msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "Обмен морского стекла в кассе: морское стекло на товары острова."
+
 msgid "The time moves to %s."
 msgstr "Время переведено на %s."
 
@@ -8597,6 +8606,12 @@ msgstr "Градостроитель"
 
 msgid "Townhouse"
 msgstr "Городской дом"
+
+msgid "Trade at the island 2 times"
+msgstr "Обменять 2 раза с островом"
+
+msgid "Trade at the island 4 times"
+msgstr "Обменять 4 раза с островом"
 
 msgid "Trade?"
 msgstr "Обменять?"

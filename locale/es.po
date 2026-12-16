@@ -1644,9 +1644,6 @@ msgstr "Pesca %d cosas en el agua"
 msgid "Catch 10 fish"
 msgstr "Pescar 10 peces"
 
-msgid "Catch 8 fish"
-msgstr "Pesca 8 peces"
-
 msgid "Catch a wild animal you have never caught"
 msgstr "Atrapa un animal salvaje que nunca hayas atrapado"
 
@@ -1893,6 +1890,9 @@ msgstr "Haz clic en una parcela del mapa para comprarla"
 msgid "Click a ready field and choose Harvest: the sickle comes to hand; move over the other ready fields."
 msgstr "Haz clic en un campo maduro y elige Cosechar: la hoz llega a tu mano; pasa por los otros campos maduros."
 
+msgid "Click a restored place: when its basket is full, Collect."
+msgstr "Haz clic en un lugar restaurado: con la cesta llena, Recoger."
+
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Haz clic en un puesto y abre Preparar: elige productos o Llenar estante."
 
@@ -1931,6 +1931,9 @@ msgstr "Haz clic en algo para moverlo, o Colocar… · Hecho lo guarda todo, Des
 
 msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
 msgstr "Haz clic en la mesa de trabajo de tu granja y elige qué fabricar: cosas de madera, herramientas, decoraciones."
+
+msgid "Click the island's plants, rocks and fishing rocks with the right tool."
+msgstr "Haz clic en plantas, rocas y rocas de pesca de la isla con la herramienta adecuada."
 
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Haz clic en la oficina de tierras o en un cartel de Se vende alrededor del pueblo."
@@ -2073,8 +2076,17 @@ msgstr "Recoger %d productos de talleres y animales"
 msgid "Collect all"
 msgstr "Recoger todo"
 
+msgid "Collect from the island's places 3 times"
+msgstr "Recoger 3 veces en los lugares de la isla"
+
+msgid "Collect from the island's places 6 times"
+msgstr "Recoger 6 veces en los lugares de la isla"
+
 msgid "Collect the donations"
 msgstr "Recoger las ofrendas"
+
+msgid "Collect the landing's catch"
+msgstr "Recoger la pesca del embarcadero"
 
 msgid "Collect your land deed"
 msgstr "Recoger tu escritura"
@@ -2955,9 +2967,6 @@ msgstr "Completa 2 pedidos"
 msgid "Fill 3 orders"
 msgstr "Completa 3 pedidos"
 
-msgid "Fill 4 orders"
-msgstr "Completa 4 pedidos"
-
 msgid "Fill 5 orders"
 msgstr "Completa 5 pedidos"
 
@@ -3323,6 +3332,9 @@ msgstr "Recolecta 10 veces en el bosque"
 
 msgid "Gather 12 times on the island"
 msgstr "Recolecta 12 veces en la isla"
+
+msgid "Gather 15 times on the island"
+msgstr "Recolectar 15 veces en la isla"
 
 msgid "Gather materials %d times"
 msgstr "Recolectar materiales %d veces"
@@ -6111,9 +6123,6 @@ msgstr "Coloca 3 farolillos"
 msgid "Place 5 decorations"
 msgstr "Coloca 5 decoraciones"
 
-msgid "Place 6 decorations"
-msgstr "Coloca 6 adornos"
-
 msgid "Place 7 decorations"
 msgstr "Coloca 7 decoraciones"
 
@@ -6819,6 +6828,9 @@ msgstr "Arboleda sagrada"
 msgid "Sail to the island"
 msgstr "Navegar a la isla"
 
+msgid "Sail to the island: the ticket office at the market's port, or the Map."
+msgstr "Navega a la isla: la taquilla del puerto del mercado, o el Mapa."
+
 msgid "Sake"
 msgstr "Sake"
 
@@ -6999,9 +7011,6 @@ msgstr "Vende 25 productos"
 msgid "Sell 3 goods to spirits at night"
 msgstr "Vende 3 productos a espíritus de noche"
 
-msgid "Sell 30 goods to spirits at night"
-msgstr "Vende 30 bienes a los espíritus de noche"
-
 msgid "Sell 300 goods"
 msgstr "Vende 300 productos"
 
@@ -7010,9 +7019,6 @@ msgstr "Vender 40 productos a espíritus de noche"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vende 5 productos a clientes"
-
-msgid "Sell 60 goods"
-msgstr "Vende 60 bienes"
 
 msgid "Sell for half"
 msgstr "Vender a mitad de precio"
@@ -8232,6 +8238,9 @@ msgstr "La campana del templo"
 msgid "The temple gate"
 msgstr "La puerta del templo"
 
+msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "El cambio de vidrio marino en la taquilla: vidrio marino por productos de la isla."
+
 msgid "The time moves to %s."
 msgstr "La hora pasa a las %s."
 
@@ -8597,6 +8606,12 @@ msgstr "Constructor del pueblo"
 
 msgid "Townhouse"
 msgstr "Casa urbana"
+
+msgid "Trade at the island 2 times"
+msgstr "Intercambiar 2 veces con la isla"
+
+msgid "Trade at the island 4 times"
+msgstr "Intercambiar 4 veces con la isla"
 
 msgid "Trade?"
 msgstr "¿Intercambiar?"

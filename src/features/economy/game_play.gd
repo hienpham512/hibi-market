@@ -529,7 +529,9 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "land_office", "item": "1"}
 		"island_ship":  # (D835)
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.SERVICE)}
-		"island_restore":
+		"island_restore", "island_visit", "island_collect", "gather_island":  # (D915)
+			return {"kind": "island", "item": ""}
+		"island_trade":
 			return {"kind": "island", "item": ""}
 		"prayer":
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.DECORATION)}
@@ -805,7 +807,7 @@ static func goal_icon(g: GoalData) -> String:
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "rush_field": "clock", "rush_make": "clock", "pens": "egg", "farm_plots": "seed_bag",
 		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
-		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "island_visit": "ship", "island_collect": "basket", "island_trade": "sea_glass", "gather_island": "basket", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"feed": "fac_feed_mill", "gather": "basket", "made_at_craft_table": "fac_craft_table", "build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))

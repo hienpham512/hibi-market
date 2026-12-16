@@ -73,6 +73,7 @@ func _chase(r: BackendRequest) -> BackendResult:
 		_gone(spot, find)
 		game.add_xp(4 + 3 * int(find.tier))
 		game.record(&"gather")
+		game.record(StringName("gather_" + MarketRules.gather_place(spot)))  # (D915)
 		game.record(StringName("find_" + String(find.id)))
 		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier)})
 		return out
