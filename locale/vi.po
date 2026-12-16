@@ -1668,6 +1668,9 @@ msgstr "Chương"
 msgid "Chapter %d"
 msgstr "Chương %d"
 
+msgid "Chapter %d opens at Town level %d."
+msgstr "Chương %d mở ở cấp thị trấn %d."
+
 msgid "Chapters"
 msgstr "Chương"
 
@@ -4817,6 +4820,9 @@ msgstr "Cấp tối đa"
 
 msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
 msgstr "Trong lúc đó, hãy về trang trại: trồng trọt và làm hàng cho buổi tối."
+
+msgid "Meanwhile, the day's challenges: press Challenges."
+msgstr "Trong lúc chờ, làm thử thách trong ngày: nhấn Thử thách."
 
 msgid "Medium"
 msgstr "Trung bình"

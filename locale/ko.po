@@ -1668,6 +1668,9 @@ msgstr "제"
 msgid "Chapter %d"
 msgstr "제%d장"
 
+msgid "Chapter %d opens at Town level %d."
+msgstr "%d장은 마을 레벨 %d에 열려요."
+
 msgid "Chapters"
 msgstr "챕터"
 
@@ -4817,6 +4820,9 @@ msgstr "최대 레벨"
 
 msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
 msgstr "그동안 농장에 가서 밤을 위해 작물을 키우고 물건을 만드세요."
+
+msgid "Meanwhile, the day's challenges: press Challenges."
+msgstr "그동안 오늘의 도전을 해 보세요: 도전을 누르세요."
 
 msgid "Medium"
 msgstr "보통"

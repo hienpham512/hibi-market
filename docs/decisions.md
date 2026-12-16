@@ -9148,3 +9148,14 @@ The owner's screenshot (the orders of the day: "Furnish the farmhouse: place 2 p
 the farm, pointing at the farmhouse: add that button". The challenge has "Go to the farmhouse" (to the farm, the view
 on the farmhouse, the arrow over it) and "Open the farmhouse" (its window at once). `_farmhouse_node` finds it among
 the farm's pieces.
+
+## D870 — Chapter 13 waits for level 10; the challenges stay beside the chapters; chevrons on both buttons (16 Dec 2026)
+The owner's screenshot (chapter 13 started, the island's ship to charter): "13 only opens when the player reaches
+level 10; then keep showing the challenges and the chapters, the player can switch any time; add a chevron to the
+Chapters and Challenges buttons so the player knows they fold and expand". `MarketRules.CHAPTER_LEVELS` {13: 10}:
+`next_chapter` refuses "locked" below it (the island opens at 10 too); meanwhile the chapter card says "Chapter 13
+opens at Town level 10." and points to the challenges. The day's challenges open at the twelfth chapter's end
+(`challenges_open`: story_seen -2, kept; or the story over; or past chapter 12) and stay, beside the chapters: the HUD's
+`view` ("chapter" / "challenges"): Chapters and Challenges each show theirs, or fold the card when it already shows
+it; their chevron ▼ open, ▶ folded (the game's fonts have no ▾ ▸: the card picker's ▾ is ▼ now too). The "?" hint and
+the book button follow the view.

@@ -2175,13 +2175,34 @@ static func all_plots() -> int:
 
 
 ## The story moves on once every goal of the chapter is claimed.
+## D870 (the owner: "chapter 13 opens only when the player reaches level 10; then keep showing the challenges and the
+## chapters, the player switching any time"): the Town level a chapter waits for (the island's chapters: the island's
+## level), and from which chapter's end the day's challenges are open (marked -2 in story_seen, kept).
+const CHAPTER_LEVELS: Dictionary = {13: 10}
+const CHALLENGES_AFTER: int = 12
+
+
+static func chapter_level(n: int) -> int:
+	return int(CHAPTER_LEVELS.get(n, 0))
+
+
+## Whether the day's challenges are open: the story over, the first twelve chapters done, or past them.
+static func challenges_open(state: GameState) -> bool:
+	return state.story_seen.has(-1) or state.story_seen.has(-2) or state.chapter > CHALLENGES_AFTER
+
+
 func _next_chapter(_r: BackendRequest) -> BackendResult:
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
 			return _no(&"not_ready")
+	if game.chapter >= CHALLENGES_AFTER and not game.story_seen.has(-2):
+		game.story_seen.append(-2)  # (D870: the challenges open, for good)
 	if not ResourceLoader.exists("res://data/story/chapter_%d.tres" % (game.chapter + 1)):
 		return _no(&"story_done")
+	if game.level < chapter_level(game.chapter + 1):
+		game.notify()
+		return _no(&"locked")
 	game.chapter += 1
 	game.add_xp(25)
 	return _ok()

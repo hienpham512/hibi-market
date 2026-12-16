@@ -117,6 +117,17 @@ var story_done: bool = false:
 signal chapters_book_pressed
 ## D688: the end game's own book (the days' challenges, their packs).
 signal challenges_book_pressed
+## D870 (the owner: "keep showing the challenges and the chapters, the player switching any time; a chevron on Chapters
+## and Challenges so the player knows they fold and unfold"): what the card shows ("chapter" or "challenges"); each
+## button shows its own, or folds the card when it is already showing; its chevron says which (▼ open, ▶ folded).
+signal view_changed
+var view: String = "chapter"
+var challenges_open: bool = false:
+	set(v):
+		if challenges_open == v:
+			return
+		challenges_open = v
+		_refresh_story_buttons()
 var _challenges: Button
 var _hint_b: Button
 var _book_b: Button
@@ -305,7 +316,7 @@ func _ready() -> void:
 		if story_done:  # (D594, the owner: "once every chapter is done, Chapters shows the book of chapters")
 			chapters_book_pressed.emit()
 			return
-		_goals_hidden = not _goals_hidden)
+		_pick_view("chapter"))
 	row2.add_child(_chapters)
 	# D688 (the owner: "when the chapters are done, show the done check on Chapters; the challenges have their own
 	# button like Menu and Chapters"): Challenges shows or hides the day's list
@@ -314,7 +325,7 @@ func _ready() -> void:
 	_challenges.visible = false
 	_challenges.pressed.connect(func() -> void:
 		_burger_card.visible = false
-		_goals_hidden = not _goals_hidden)
+		_pick_view("challenges"))
 	row2.add_child(_challenges)
 	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_burger_card.name = "BurgerMenu"
@@ -503,7 +514,7 @@ func _ready() -> void:
 	book_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	book_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	book_b.pressed.connect(func() -> void:
-		if story_done:  # (D688: the challenges' own book once the story is over)
+		if story_done or view == "challenges":  # (D688: the challenges' own book once the story is over; D870: or shown)
 			challenges_book_pressed.emit()
 		else:
 			chapters_book_pressed.emit())
@@ -606,11 +617,29 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 func _refresh_story_buttons() -> void:
 	if _chapters == null:
 		return
-	_chapters.text = tr("Chapters")  # (its check is its icon)
+	if story_done:
+		view = "challenges"
+	elif not challenges_open:
+		view = "chapter"
+	var open_mark: String = "  ▼"  # (D870: open; folded ▶; the game's fonts have these two, not ▾ ▸)
+	var shut_mark: String = "  ▶"
+	_chapters.text = tr("Chapters") + ("" if story_done else (open_mark if view == "chapter" and not _goals_hidden else shut_mark))
 	_chapters.icon = Icons.line_texture("check" if story_done else "book")
-	_challenges.visible = story_done
+	_challenges.visible = story_done or challenges_open
+	_challenges.text = tr("Challenges") + (open_mark if view == "challenges" and not _goals_hidden else shut_mark)
 	if _book_b != null:
 		_book_b.tooltip_text = tr("The challenges' book") if story_done else tr("The chapters' book")
+
+
+## D870: Chapters or Challenges pressed: its own view shown (unfolded), or the card folded when it already shows it.
+func _pick_view(which: String) -> void:
+	if view == which:
+		_goals_hidden = not _goals_hidden
+	else:
+		view = which
+		_goals_hidden = false
+		view_changed.emit()
+	_refresh_story_buttons()
 
 
 func _labelled_button(icon_id: String, text: String) -> Button:

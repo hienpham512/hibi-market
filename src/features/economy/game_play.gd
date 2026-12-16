@@ -70,6 +70,9 @@ func _ready() -> void:
 	hud.walk_pressed.connect(walk.toggle)
 	hud.chapters_book_pressed.connect(func() -> void: open_chapters_book())  # (D594)
 	hud.challenges_book_pressed.connect(open_challenges_book)  # (D688)
+	hud.view_changed.connect(func() -> void:  # (D870: Chapters or Challenges chosen: the card shows it now)
+		_day_sig = ""
+		_show_goals())
 	hud.time_pressed.connect(open_time)  # (D627; its price is on the card: no dry-run confirmation, which would move the clock)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
@@ -256,14 +259,24 @@ func _show_goals() -> void:
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
-	if game.story_seen.has(-1) and shown.is_empty():  # (D586: the story over; D593: the card stays; D671: the orders of
-		# the day in its place)
-		_show_day_orders()
+	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
+	# the card between them, any time
+	var with_challenges: bool = MarketRules.challenges_open(game)
+	hud.challenges_open = with_challenges
+	if with_challenges and (hud.view == "challenges" or (game.story_seen.has(-1) and shown.is_empty())):
+		_show_day_orders()  # (D586: the story over; D593: the card stays; D671: the orders of the day in its place)
 		return
+	_day_sig = ""  # (the challenges' rows drawn again when the card goes back to them)
+	var next_lv: int = MarketRules.chapter_level(game.chapter + 1)
+	var waiting: bool = open == 0 and _chapter(game.chapter + 1) != null and game.level < next_lv
+	if waiting:  # (D870: the next chapter waits for its Town level)
+		shown.append({"icon": "star", "text": tr("Chapter %d opens at Town level %d.") % [game.chapter + 1, next_lv]
+			+ ("  " + tr("Meanwhile, the day's challenges: press Challenges.") if with_challenges else ""),
+			"have": game.level, "target": next_lv, "done": false, "note": true})
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
 	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
 	# once the story has ended (-1 seen) it never plays again)
-	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter) \
+	if open == 0 and not waiting and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter) \
 			and not game.story_seen.has(-1) and _finish_refused != game.chapter:
 		_finish_chapter()
 
@@ -285,8 +298,8 @@ func show_chapter_hint() -> void:
 				return
 			if g == null:
 				g = goal
-	if g == null:
-		if game.story_seen.has(-1):  # (D688: the day's challenges: the first one not done, its guide)
+	if g == null or (hud.view == "challenges" and MarketRules.challenges_open(game)):
+		if MarketRules.challenges_open(game):  # (D688: the day's challenges: the first one not done, its guide)
 			var tasks: Array = game.day_orders.get("tasks", [])
 			for i: int in tasks.size():
 				if DailyOrders.progress(game, tasks[i]) < int((tasks[i] as Dictionary).target):
@@ -13587,7 +13600,7 @@ func _notify_tick() -> void:
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
 	hud.set_menu_waiting(_menu_waiting())  # (D802)
 	_ready_notes()  # (D629)
-	if game.story_seen.has(-1) and _chapter_goals_left() == 0:
+	if MarketRules.challenges_open(game) and (hud.view == "challenges" or (game.story_seen.has(-1) and _chapter_goals_left() == 0)):
 		_show_day_orders()  # (D671: its time left, its progress)
 	for o: Variant in game.taken:
 		var order: Dictionary = o

@@ -81,7 +81,7 @@ static func seconds_left(state: GameState) -> int:
 # --- a new list ------------------------------------------------------------------------------------------------------
 
 func _daily_new(_r: BackendRequest) -> BackendResult:
-	if not game.story_seen.has(-1):
+	if not MarketRules.challenges_open(game):  # (D870: from the twelfth chapter's end, beside the chapters)
 		return BackendResult.refuse("", &"locked")
 	var day: int = today(game)
 	if int(game.day_orders.get("day", -1)) == day:

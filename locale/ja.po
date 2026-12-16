@@ -1668,6 +1668,9 @@ msgstr "第"
 msgid "Chapter %d"
 msgstr "第%d章"
 
+msgid "Chapter %d opens at Town level %d."
+msgstr "第%d章は町のレベル%dで始まります。"
+
 msgid "Chapters"
 msgstr "章"
 
@@ -4817,6 +4820,9 @@ msgstr "最大レベル"
 
 msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
 msgstr "その間に農場へ：夜に向けて作物を育て、品を作りましょう。"
+
+msgid "Meanwhile, the day's challenges: press Challenges."
+msgstr "それまでは今日のお題を：「お題」を押してください。"
 
 msgid "Medium"
 msgstr "中"

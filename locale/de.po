@@ -1668,6 +1668,9 @@ msgstr "Kapitel"
 msgid "Chapter %d"
 msgstr "Kapitel %d"
 
+msgid "Chapter %d opens at Town level %d."
+msgstr "Kapitel %d beginnt ab Stadtstufe %d."
+
 msgid "Chapters"
 msgstr "Kapitel"
 
@@ -4817,6 +4820,9 @@ msgstr "Höchste Stufe"
 
 msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
 msgstr "Geh inzwischen zum Hof: bau an und stell Waren für die Nacht her."
+
+msgid "Meanwhile, the day's challenges: press Challenges."
+msgstr "Bis dahin die Herausforderungen des Tages: Drück auf Herausforderungen."
 
 msgid "Medium"
 msgstr "Mittel"

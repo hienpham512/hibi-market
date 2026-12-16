@@ -57,7 +57,7 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 
 static func _show(b: Button, choices: Array, i: int) -> void:
 	var item: Array = choices[i] if i >= 0 and i < choices.size() else ["—", ""]
-	b.text = "  %s   ▾" % String(item[0])
+	b.text = "  %s   ▼" % String(item[0])  # (D870: ▼, which the game's fonts have)
 	var icon_id: String = String(item[1]) if item.size() > 1 else ""
 	b.icon = Icons.best(icon_id) if not icon_id.is_empty() else null
 	b.expand_icon = false

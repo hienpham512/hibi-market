@@ -1668,6 +1668,9 @@ msgstr "Глава"
 msgid "Chapter %d"
 msgstr "Глава %d"
 
+msgid "Chapter %d opens at Town level %d."
+msgstr "Глава %d откроется на %d-м уровне города."
+
 msgid "Chapters"
 msgstr "Главы"
 
@@ -4817,6 +4820,9 @@ msgstr "Максимальный уровень"
 
 msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
 msgstr "А пока отправляйтесь на ферму: выращивайте и делайте товары к ночи."
+
+msgid "Meanwhile, the day's challenges: press Challenges."
+msgstr "А пока — задания дня: нажмите «Задания»."
 
 msgid "Medium"
 msgstr "Среднее"

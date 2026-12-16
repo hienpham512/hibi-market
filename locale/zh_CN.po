@@ -1668,6 +1668,9 @@ msgstr "第章"
 msgid "Chapter %d"
 msgstr "第%d章"
 
+msgid "Chapter %d opens at Town level %d."
+msgstr "第%d章在城镇等级%d时开启。"
+
 msgid "Chapters"
 msgstr "章节"
 
@@ -4817,6 +4820,9 @@ msgstr "最高等级"
 
 msgid "Meanwhile, go to the farm: grow crops and make goods for the night."
 msgstr "这段时间去农场：为夜里种作物、做货物。"
+
+msgid "Meanwhile, the day's challenges: press Challenges."
+msgstr "在此之前，来做今日挑战吧：点“挑战”。"
 
 msgid "Medium"
 msgstr "中"
