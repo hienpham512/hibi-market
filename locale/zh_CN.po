@@ -9528,9 +9528,6 @@ msgstr "已在%s做好：去收取"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "已归还，已致谢"
-
 msgid "river"
 msgstr "河"
 

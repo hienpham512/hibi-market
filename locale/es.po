@@ -9528,9 +9528,6 @@ msgstr "listo en: %s, recógelo"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "devuelto, agradecido"
-
 msgid "river"
 msgstr "río"
 

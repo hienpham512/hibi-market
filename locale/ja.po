@@ -9528,9 +9528,6 @@ msgstr "%sでできています：受け取って"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "返却・お礼を言われた"
-
 msgid "river"
 msgstr "川"
 

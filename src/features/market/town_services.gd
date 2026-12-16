@@ -400,10 +400,12 @@ func _return_lost(r: BackendRequest) -> BackendResult:
 		if not who.is_empty():
 			game.hearts[who] = mini(10, int(game.hearts.get(who, 0)) + 1)
 			owners.append(who)
-		if rng.randf() < 0.35:
-			tips += 1
+		var tip: int = 1 if rng.randf() < 0.35 else 0
+		tips += tip
 		game.lost_items.erase(e)
-		game.lost_returned.push_front({"item": String(e.item), "owner": who, "at": game.now(), "found": int(e.get("at", 0))})
+		# (D865: what this return gave, shown on the desk's list)
+		game.lost_returned.push_front({"item": String(e.item), "owner": who, "at": game.now(), "found": int(e.get("at", 0)),
+			"coins": LOST_COINS, "kokorozuke": tip, "hearts": 1 if not who.is_empty() else 0, "xp": 5})
 	if game.lost_returned.size() > 20:
 		game.lost_returned.resize(20)
 	var coins: int = LOST_COINS * back.size()

@@ -9528,9 +9528,6 @@ msgstr "%s에서 완성: 거두세요"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "돌려줌, 감사 인사 받음"
-
 msgid "river"
 msgstr "강"
 

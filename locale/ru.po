@@ -9528,9 +9528,6 @@ msgstr "готово (%s): заберите"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "возвращено, с благодарностью"
-
 msgid "river"
 msgstr "река"
 

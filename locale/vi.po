@@ -9528,9 +9528,6 @@ msgstr "đã xong ở %s: hãy thu"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "đã trả, được cảm ơn"
-
 msgid "river"
 msgstr "sông"
 

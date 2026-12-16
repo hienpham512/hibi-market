@@ -15655,19 +15655,37 @@ func _lost_found_tab(w: CatalogWindow) -> void:
 		for e: Variant in game.lost_returned.slice(0, 6):
 			var d: Dictionary = e
 			# (D661, the owner: "show the items and the avatar": the thing's picture, then whose face it went back to)
+			# (D865, the owner: "the avatars aligned, and the reward the player got": fixed columns, the reward at the end)
 			var done := HBoxContainer.new()
 			done.add_theme_constant_override(&"separation", 10)
 			var thing: String = "lost_" + String(d.item)
 			done.add_child(_row_picture(Icons.best(thing) if Icons.get_icon(thing) != null else Icons.best("bundle"), 34.0))
-			done.add_child(_plain(tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter"))), 10, UiStyle.GOOD))
+			var what: Label = _plain(tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter"))), 10, UiStyle.GOOD)
+			what.custom_minimum_size = Vector2(120, 0)
+			what.clip_text = true
+			done.add_child(what)
+			var arrow: Label = _plain("→", 10, Color(UiPanel.TEXT, 0.6))
+			arrow.custom_minimum_size = Vector2(16, 0)
+			done.add_child(arrow)
 			var owner: String = String(d.get("owner", ""))
-			if not owner.is_empty():
-				done.add_child(_plain("→", 10, Color(UiPanel.TEXT, 0.6)))
-				var face := "res://assets/textures/portraits/%s.png" % owner
-				if ResourceLoader.exists(face):
-					done.add_child(_row_picture(load(face) as Texture2D, 34.0, Color("ffd27a")))
-				done.add_child(_plain(_who_name(owner), 10, UiStyle.GOOD))
-			done.add_child(_plain("·  " + tr("returned, thanked"), 9, Color(UiStyle.GOOD, 0.8)))
+			var face := "res://assets/textures/portraits/%s.png" % owner
+			var face_box := Control.new()  # (the same place for every face, a face or not)
+			face_box.custom_minimum_size = Vector2(38, 38)
+			if not owner.is_empty() and ResourceLoader.exists(face):
+				var pic: Control = _row_picture(load(face) as Texture2D, 34.0, Color("ffd27a"))
+				face_box.add_child(pic)
+			done.add_child(face_box)
+			var who_l: Label = _plain(_who_name(owner) if not owner.is_empty() else "—", 10, UiStyle.GOOD)
+			who_l.custom_minimum_size = Vector2(110, 0)
+			who_l.clip_text = true
+			done.add_child(who_l)
+			var reward: Array[String] = [Money.t("+%d銭") % int(d.get("coins", TownServices.LOST_COINS))]
+			if int(d.get("kokorozuke", 0)) > 0:
+				reward.append(Money.t("+%d心付") % int(d.kokorozuke))
+			if int(d.get("hearts", 1 if not owner.is_empty() else 0)) > 0:
+				reward.append("♥ +1")
+			reward.append("+%d XP" % int(d.get("xp", 5)))
+			done.add_child(_plain("  ".join(reward), 10, Color("ffd27a")))
 			w.row(done)
 
 

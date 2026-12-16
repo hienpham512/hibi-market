@@ -9528,9 +9528,6 @@ msgstr "prêt à : %s, récupérez-le"
 msgid "requests"
 msgstr "requests"
 
-msgid "returned, thanked"
-msgstr "rendu, remercié"
-
 msgid "river"
 msgstr "rivière"
 

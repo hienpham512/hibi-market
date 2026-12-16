@@ -9119,3 +9119,10 @@ The owner's screenshot (D853's arrow over a new seller, staying): "reduce the ti
 that was open". The window the hire was made from is set aside (hidden), not closed; the view goes to the new hire with
 the arrow (or the line saying when their shift starts); after 4 s the arrow goes, the view returns to the place the
 player was in, and the same window shows again, refreshed.
+
+## D865 — The lost & found's returned list: aligned, with what each return gave (16 Dec 2026)
+The owner's screenshot (Returned: Letter → Shio, Folding fan → Karakasa, Little bell → Konta, the faces at different
+places): "make the avatars aligned and add the reward the player got". Each row has fixed columns (the thing, its name
+120 px, the arrow, the face's box 38 px, the owner's name 110 px), then the reward in gold: +25銭, +1心付 when a tip came,
+♥ +1, +5 XP. `return_lost` now keeps each return's reward in `lost_returned` (coins, kokorozuke, hearts, xp); older
+entries show the usual coins, heart and XP.
