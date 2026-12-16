@@ -6040,7 +6040,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	var p: PlaceBase = place()
 	var far: float = 0.0
 	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null and p.is_inside_tree() else null
-	if cam != null and not keep_far:
+	if cam != null and not keep_far and node.is_inside_tree():
 		far = smoothstep(LABEL_NEAR, LABEL_FAR, cam.global_position.distance_to(node.global_position))
 	sprite.modulate.a = 1.0 - far
 	sprite.visible = sprite.texture != null and far < 0.99
@@ -8301,6 +8301,12 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 	match IslandRules.status(game, id):
 		"done":
 			b.text(tr("Restored."))
+			var yl: int = IslandRules.yield_left(game, id)  # (D836: what it makes)
+			if yl == 0:
+				b.action(d.yield_item, tr("Collect %d %s") % [d.yield_count, _name_of(d.yield_item)],
+					func() -> void: _island_collect(p, id), true, "", &"primary")
+			elif yl > 0:
+				b.progress(1.0 - float(yl) / maxf(1.0, d.yield_hours * 3600.0), _time(yl))
 		"working":
 			b.progress(1.0 - float(IslandRules.left(game)) / maxf(1.0, float(d.seconds)), _time(IslandRules.left(game)))
 		"ready":
@@ -8315,6 +8321,15 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 				b.wish(String(item), game.count(StringName(String(item))), int(d.items[item]), [])
 			var can: bool = game.coins >= d.coins and game.fox >= d.kokoro and Materials.has_all(game, d.items)
 			b.action("build", tr("Restore") + "  ·  " + _time(d.seconds), func() -> void: _island_restore(p, id), can, "", &"primary")
+
+
+func _island_collect(p: IslandBase, id: String) -> void:
+	var r: BackendResult = await ask(&"island_collect", {"place": id})
+	if r.accepted:
+		hud.bubble.close()
+		_sound(&"harvest")
+		hud.toast("+%d %s" % [int(r.data.count), _name_of(String(r.data.item))])
+		p.view.sync()
 
 
 func _island_restore(p: IslandBase, id: String) -> void:
@@ -8343,7 +8358,16 @@ func _island_finish(p: IslandBase, id: String) -> void:
 var _island_told: String = ""
 
 
+var _yields_told: Array[String] = []
+
+
 func _island_tick() -> void:
+	var full: Array[String] = IslandRules.yields_ready(game)  # (D836: told once when a basket fills)
+	for id: String in full:
+		if not _yields_told.has(id):
+			var yd: IslandPlaceData = IslandRules.place(id)
+			hud.toast(tr("On the island: %s has %s to collect.") % [tr(yd.display_name), _name_of(yd.yield_item)])
+	_yields_told = full
 	var w: Dictionary = game.island.get("working", {})
 	if w.is_empty():
 		_island_told = ""
@@ -10728,6 +10752,8 @@ func _taker_reach(who: String, customer: String) -> bool:
 		var them: Node3D = market.present_ids.get(StringName(customer)) as Node3D
 		if them == null or not is_instance_valid(them) or not game.offers.has(customer) or not is_instance_valid(c):
 			return false
+		if not c.is_inside_tree() or not them.is_inside_tree():  # (the player went to another place meanwhile)
+			return true
 		var to_them: Vector3 = them.global_position - c.global_position
 		to_them.y = 0.0
 		if to_them.length() < 1.4:

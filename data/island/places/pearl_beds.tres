@@ -16,3 +16,6 @@ resident = "i04_umi"
 description = "Oyster rafts: pearls; the Diver helper job."
 ruin_model = ""
 model = "res://assets/models/world/island_pearl_raft.glb"
+yield_item = "pearl"
+yield_count = 1
+yield_hours = 8.0

@@ -40,6 +40,7 @@ func _process(_d: float) -> bool:
 		play.close_window()
 		g.island["ship"] = true  # (as the charter does: the request itself is tested in test_island_rules)
 		g.island["restored"] = ["landing", "salt_house", "drying_racks"]  # (D834: their people, and three islanders)
+		g.island["yields"] = {"landing": 0, "salt_house": 0}  # (D836: their baskets full)
 		print("CHARTER ", g.island)
 		load("res://src/ui/game/place_list.gd").island_ship = true
 		pl.switch_to(&"island")

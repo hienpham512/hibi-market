@@ -1953,6 +1953,9 @@ msgstr "寒冷或下雨的日子"
 msgid "Collect"
 msgstr "收取"
 
+msgid "Collect %d %s"
+msgstr "收取%d个%s"
+
 msgid "Collect %d goods from workshops and animals"
 msgstr "从工坊和动物处收取 %d 件货物"
 
@@ -5510,6 +5513,9 @@ msgstr "促销：%s"
 
 msgid "On sale: customers take it first, the more off the faster"
 msgstr "促销：顾客先买它，折扣越大卖得越快"
+
+msgid "On the island: %s has %s to collect."
+msgstr "岛上：%s有%s可以收取。"
 
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上的灯笼。"

@@ -1953,6 +1953,9 @@ msgstr "Холодные или дождливые дни"
 msgid "Collect"
 msgstr "Забрать"
 
+msgid "Collect %d %s"
+msgstr "Забрать %d × %s"
+
 msgid "Collect %d goods from workshops and animals"
 msgstr "Собрать товаров из мастерских и от животных: %d"
 
@@ -5510,6 +5513,9 @@ msgstr "Скидка: %s"
 
 msgid "On sale: customers take it first, the more off the faster"
 msgstr "Скидка: берут первым, чем больше скидка, тем быстрее"
+
+msgid "On the island: %s has %s to collect."
+msgstr "На острове: в «%s» можно забрать: %s."
 
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "В ночь полнолуния он читает вам стихотворение. Оно о ваших фонарях на воде."

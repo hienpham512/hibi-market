@@ -16,3 +16,8 @@ extends Resource
 @export var ruin_model: String = ""
 @export var model: String = ""
 @export var xp: int = 60
+## D836: what the place makes once restored, collected from its card: yield_count of yield_item every yield_hours
+## (UTC), "" none.
+@export var yield_item: String = ""
+@export var yield_count: int = 0
+@export var yield_hours: float = 4.0

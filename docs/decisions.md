@@ -8903,3 +8903,11 @@ Ami; the salt house and racks), 16 "Lanterns on the water" (Amabie; the islet sh
 level 20). New goal kinds: island_ship, island_restore (places restored, all told), prayer; each with its guide steps
 and a button (the ticket office's section, "Sail to the island", the decorations). The islanders' data carry their
 base's painted face; their colour textures import at 512 like every character's (D238).
+
+## D836 — Restored island places make goods; places away never ask for positions (16 Dec 2026, overnight)
+Each restored place fills a basket over time (UTC), collected from its card (island_collect): the landing isaki 4 / 3 h,
+the salt house sea salt 6 / 4 h, the drying racks kombu 6 / 4 h, the islet shrine sea glass 5 / 6 h, the pearl beds a
+pearl / 8 h, the kitchen awabi 2 / 6 h, the keeper's house ashitaba 5 / 4 h. A toast says once when a basket is full.
+The islet shrine's resident is Amabie (Shiranui isn't in the cast). Fixes found by the island probe: the temples' fronts,
+the map markers and the order keeper's walk asked a market node for its position while the player was on another place
+(engine errors every frame); the island's models get their toon look once in the tree.

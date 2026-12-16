@@ -1953,6 +1953,9 @@ msgstr "춥거나 비 오는 날"
 msgid "Collect"
 msgstr "거두기"
 
+msgid "Collect %d %s"
+msgstr "%d개의 %s 받기"
+
 msgid "Collect %d goods from workshops and animals"
 msgstr "공방과 동물에게서 물건 %d개 모으기"
 
@@ -5510,6 +5513,9 @@ msgstr "세일: %s"
 
 msgid "On sale: customers take it first, the more off the faster"
 msgstr "세일: 손님이 먼저 사고, 많이 깎을수록 빨리 팔립니다"
+
+msgid "On the island: %s has %s to collect."
+msgstr "섬: %s에서 %s을(를) 받을 수 있어요."
 
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신의 등불에 관한 시예요."

@@ -16,3 +16,6 @@ resident = "i02_shio"
 description = "Salt pans: sea salt."
 ruin_model = "res://assets/models/world/island_salt_house_ruin.glb"
 model = "res://assets/models/world/island_salt_house.glb"
+yield_item = "sea_salt"
+yield_count = 6
+yield_hours = 4.0

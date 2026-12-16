@@ -1953,6 +1953,9 @@ msgstr "Những ngày lạnh hoặc mưa"
 msgid "Collect"
 msgstr "Thu"
 
+msgid "Collect %d %s"
+msgstr "Nhận %d %s"
+
 msgid "Collect %d goods from workshops and animals"
 msgstr "Thu %d món từ xưởng và vật nuôi"
 
@@ -5510,6 +5513,9 @@ msgstr "Giảm giá: %s"
 
 msgid "On sale: customers take it first, the more off the faster"
 msgstr "Giảm giá: khách lấy trước, giảm càng nhiều bán càng nhanh"
+
+msgid "On the island: %s has %s to collect."
+msgstr "Trên đảo: %s có %s để nhận."
 
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài thơ về những chiếc đèn lồng của bạn trên mặt nước."

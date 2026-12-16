@@ -1953,6 +1953,9 @@ msgstr "Giorni freddi o piovosi"
 msgid "Collect"
 msgstr "Raccogli"
 
+msgid "Collect %d %s"
+msgstr "Raccogli %d %s"
+
 msgid "Collect %d goods from workshops and animals"
 msgstr "Raccogliere %d prodotti da laboratori e animali"
 
@@ -5510,6 +5513,9 @@ msgstr "In saldo: %s"
 
 msgid "On sale: customers take it first, the more off the faster"
 msgstr "In saldo: i clienti lo prendono per primo, più sconto più in fretta"
+
+msgid "On the island: %s has %s to collect."
+msgstr "Sull'isola: %s ha %s da raccogliere."
 
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "La notte di luna piena ti legge la poesia. Parla delle tue lanterne sull'acqua."

@@ -22,6 +22,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"island_restore", &"island_finish", &"island_charter"]:
 		backend.register(action, Callable(self, "_" + String(action)))
+	backend.register(&"island_collect", Callable(self, "_island_collect"))
 
 
 ## Every place, in the order they are restored.
@@ -96,6 +97,44 @@ static func left(state: GameState) -> int:
 	return maxi(0, int((_i(state).get("working", {}) as Dictionary).get("ready", 0)) - state.now())
 
 
+## D836: a restored place's yield: the time its basket was last collected, by place.
+static func _yields(state: GameState) -> Dictionary:
+	if not _i(state).has("yields"):
+		state.island["yields"] = {}
+	return state.island.yields
+
+
+## Seconds until a restored place's basket is full (0: ready; -1: it makes nothing or is not restored).
+static func yield_left(state: GameState, id: String) -> int:
+	var d: IslandPlaceData = place(id)
+	if d == null or d.yield_item.is_empty() or not restored(state, id):
+		return -1
+	var since: int = int(_yields(state).get(id, 0))
+	var wait: int = 10 if state.quick() else int(d.yield_hours * 3600.0)
+	return maxi(0, since + wait - state.now())
+
+
+## The places whose baskets are full.
+static func yields_ready(state: GameState) -> Array[String]:
+	var out: Array[String] = []
+	for d: IslandPlaceData in places():
+		if yield_left(state, String(d.id)) == 0:
+			out.append(String(d.id))
+	return out
+
+
+func _island_collect(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("place", ""))
+	var d: IslandPlaceData = place(id)
+	if d == null or yield_left(game, id) != 0:
+		return BackendResult.refuse("", &"not_ready")
+	game.add_item(StringName(d.yield_item), d.yield_count)
+	_yields(game)[id] = game.now()
+	game.add_xp(4)
+	game.notify()
+	return BackendResult.accept("", {"place": id, "item": d.yield_item, "count": d.yield_count})
+
+
 ## D832: the ship chartered at the ticket office: the island opens.
 func _island_charter(_r: BackendRequest) -> BackendResult:
 	if not is_open(game):
@@ -156,6 +195,7 @@ func _island_finish(r: BackendRequest) -> BackendResult:
 	var d: IslandPlaceData = place(id)
 	(_i(game).restored as Array).append(id)
 	_i(game).erase("working")
+	_yields(game)[id] = game.now()  # (D836: its first basket after one wait)
 	game.add_xp(d.xp)
 	game.record(&"island_restore")
 	game.notify()

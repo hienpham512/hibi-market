@@ -61,7 +61,6 @@ func sync() -> void:
 			continue
 		var scene := load(path) as PackedScene
 		var n: Node3D = scene.instantiate()
-		ToonMaterials.apply(n)
 		var at: Vector3 = SPOTS[id]
 		var y: float = place.terrain.height(at.x, at.y) if place.terrain != null else 0.0
 		if id == "pearl_beds" or id == "landing":
@@ -70,6 +69,7 @@ func sync() -> void:
 		n.rotation_degrees.y = at.z
 		n.set_meta(&"tooltip", tr(IslandRules.place(id).display_name) if key != "lighthouse" else tr("The lighthouse"))
 		add_child(n)
+		ToonMaterials.apply(n)  # (in the tree: its lamps' glow is placed in the world)
 		_nodes[key] = [n, path]
 	sync_people()
 

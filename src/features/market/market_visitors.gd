@@ -1378,7 +1378,7 @@ func temples() -> Array:
 		if d == null or bool(e.get("bp", false)) or not TempleRules.TEMPLES.has(String(d.id)):
 			continue
 		var node := market.world.nodes.get(uid) as Node3D
-		if node == null or not is_instance_valid(node):
+		if node == null or not is_instance_valid(node) or not node.is_inside_tree():  # (the market away: on another place)
 			continue
 		var reach: float = float(maxi(d.size.x, d.size.y)) * MarketGrid.CELL * 0.5 + 0.9
 		var front: Vector3 = node.global_position + node.global_transform.basis.z.normalized() * reach

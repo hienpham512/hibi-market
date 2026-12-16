@@ -16,3 +16,6 @@ resident = "i05_nagi"
 description = "Island recipes."
 ruin_model = "res://assets/models/world/island_kitchen_ruin.glb"
 model = "res://assets/models/world/island_kitchen.glb"
+yield_item = "awabi"
+yield_count = 2
+yield_hours = 6.0

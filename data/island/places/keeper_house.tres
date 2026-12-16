@@ -16,3 +16,6 @@ resident = "i06_hikari"
 description = "The lighthouse's story begins."
 ruin_model = "res://assets/models/world/island_keeper_house_ruin.glb"
 model = "res://assets/models/world/island_keeper_house.glb"
+yield_item = "ashitaba"
+yield_count = 5
+yield_hours = 4.0

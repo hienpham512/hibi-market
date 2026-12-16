@@ -16,3 +16,6 @@ resident = "i03_ami"
 description = "Seaweed racks: nori and kombu."
 ruin_model = "res://assets/models/world/island_drying_racks_ruin.glb"
 model = "res://assets/models/world/island_drying_racks.glb"
+yield_item = "kombu"
+yield_count = 6
+yield_hours = 4.0

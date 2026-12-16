@@ -16,3 +16,6 @@ resident = "i01_isamu"
 description = "The island itself: the ferry calls here; driftwood washes up on the beach."
 ruin_model = "res://assets/models/world/island_landing_ruin.glb"
 model = "res://assets/models/world/island_landing.glb"
+yield_item = "isaki"
+yield_count = 4
+yield_hours = 3.0
