@@ -9023,3 +9023,9 @@ achievements add that amount). test_market_rules checks it. The same screenshot:
 (it looked for an icon named yuzu_tree) and the feeding goal showed the generic page: a tree goal shows the tree's
 picture (tree_<id>, else its fruit), a farm building goal the building's (fac_<id>), feeding the feed mill, gathering
 the basket.
+
+## D852 — Chapter 6: build a feed mill before the duck house (16 Dec 2026)
+The owner: "add to chapter 6: build a feed mill before building the duck house". A new goal c6_feed_mill, "Build a
+feed mill" (build_feed_mill; as the duck house: 100 coins, 3 kokorozuke, 20 XP), order 29, right
+before c6_coop (the duck house); every later goal's order moved up by one (saves keep goals by id, not order). No other
+chapter asks for the feed mill. It opens at level 4, which chapter 6 reaches (test_chapter_order's rule).

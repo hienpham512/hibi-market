@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch18_lighthouse"
-order = 97
+order = 98
 text = "Light the lighthouse's great lamp"
 kind = &"island_restore"
 target = 10

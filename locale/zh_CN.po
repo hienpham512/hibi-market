@@ -1338,6 +1338,9 @@ msgstr "建一座牛棚"
 msgid "Build a duck house"
 msgstr "建一座鸭舍"
 
+msgid "Build a feed mill"
+msgstr "建一座饲料磨坊"
+
 msgid "Build a goat shed"
 msgstr "建一座山羊棚"
 

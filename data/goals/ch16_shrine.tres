@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch16_shrine"
-order = 90
+order = 91
 text = "Restore the islet shrine"
 kind = &"island_restore"
 target = 4

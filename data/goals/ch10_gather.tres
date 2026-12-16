@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch10_gather"
-order = 63
+order = 64
 text = "Gather 10 times in the forest"
 kind = &"gather"
 target = 10

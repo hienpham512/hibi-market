@@ -1338,6 +1338,9 @@ msgstr "Construire une étable"
 msgid "Build a duck house"
 msgstr "Construire une maison à canards"
 
+msgid "Build a feed mill"
+msgstr "Construire un moulin à fourrage"
+
 msgid "Build a goat shed"
 msgstr "Construire une chèvrerie"
 

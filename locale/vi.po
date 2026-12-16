@@ -1338,6 +1338,9 @@ msgstr "Xây chuồng bò"
 msgid "Build a duck house"
 msgstr "Xây chuồng vịt"
 
+msgid "Build a feed mill"
+msgstr "Xây cối xay thức ăn"
+
 msgid "Build a goat shed"
 msgstr "Xây chuồng dê"
 

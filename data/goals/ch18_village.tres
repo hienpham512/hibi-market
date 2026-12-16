@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch18_village"
-order = 96
+order = 97
 text = "Restore the kitchen and the keeper's house"
 kind = &"island_restore"
 target = 7

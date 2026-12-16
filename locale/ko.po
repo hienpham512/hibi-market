@@ -1338,6 +1338,9 @@ msgstr "외양간 짓기"
 msgid "Build a duck house"
 msgstr "오리집 짓기"
 
+msgid "Build a feed mill"
+msgstr "사료 방앗간 짓기"
+
 msgid "Build a goat shed"
 msgstr "염소 우리 짓기"
 

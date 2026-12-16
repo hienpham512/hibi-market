@@ -1338,6 +1338,9 @@ msgstr "牛舎を建てる"
 msgid "Build a duck house"
 msgstr "アヒル小屋を建てる"
 
+msgid "Build a feed mill"
+msgstr "飼料小屋を建てる"
+
 msgid "Build a goat shed"
 msgstr "ヤギ小屋を建てる"
 

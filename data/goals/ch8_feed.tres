@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch8_feed"
-order = 48
+order = 49
 text = "Feed your animals 15 times"
 kind = &"feed"
 target = 15

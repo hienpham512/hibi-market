@@ -1338,6 +1338,9 @@ msgstr "Costruisci una stalla"
 msgid "Build a duck house"
 msgstr "Costruisci una casetta per anatre"
 
+msgid "Build a feed mill"
+msgstr "Costruisci un mulino del mangime"
+
 msgid "Build a goat shed"
 msgstr "Costruisci un ovile per capre"
 

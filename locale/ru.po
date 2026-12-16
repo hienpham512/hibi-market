@@ -1338,6 +1338,9 @@ msgstr "Построить коровник"
 msgid "Build a duck house"
 msgstr "Построить утятник"
 
+msgid "Build a feed mill"
+msgstr "Построить кормовую мельницу"
+
 msgid "Build a goat shed"
 msgstr "Построить козлятник"
 
