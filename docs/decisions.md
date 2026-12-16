@@ -9669,3 +9669,8 @@ The owner's screenshot (two Tetsus' boats on top of each other at the lake): "wh
 pond is fine, he can sit to fish too: I meant the sea one". D935's boat is now only for a part of the sea; at a river or
 a lake part Old Tetsu sits on the bank to fish as before (D656), with his creel, net rack and moored boat. Waiting to be
 hired he still stands a step up the bank, on dry ground.
+
+## D943 — "… left" stays in the notification list (16 Dec 2026)
+The owner: "the helper-left notification should be in the notification list as well". D936's notice popped up on
+screen only (pop-ups are kept out of the bell's list, D598); `staff_left` now pops up and is listed (unread, a click
+opens Staff), Notifications.LISTED_TOO.

@@ -29,6 +29,9 @@ const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of sto
 ## D471 (the owner: "remove these cards; the player checks the bell. They are for farming materials found, a nail,
 ## or the forest and mountain"): only these kinds also pop up on screen (NotificationStack); every kind is in the bell.
 const POP_UP: Array[String] = ["find", "staff_left"]  # (D936: someone leaving shows at once too)
+## D943 (the owner: "the helper-left notification should be in the notification list too"): these pop up and are kept in
+## the bell's list as well.
+const LISTED_TOO: Array[String] = ["staff_left"]
 ## Polish-01 item 11: a note deletes itself after this many real seconds (one game day, 24 minutes); none outlive
 ## the game (they are never saved).
 const LIFETIME: int = 24 * 60
@@ -89,7 +92,7 @@ func post(type: String, text: String, target: Variant = null, icon: String = "",
 	if not is_on(type):
 		return {}
 	var at: int = now if now >= 0 else (game.now() if game != null else int(Time.get_unix_time_from_system()))
-	if POP_UP.has(type):
+	if POP_UP.has(type) and not LISTED_TOO.has(type):
 		# D598 (the owner: "not '10 things found': a pushed notice each time something is found, at most 3 on the
 		# screen; and take them out of the notification list"): a find pops up on its own, never merged, never listed
 		var pop: Dictionary = {"id": _next_id, "type": type, "icon": icon if not icon.is_empty() else String(TYPES.get(type, ["bell"])[0]),
