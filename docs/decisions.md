@@ -9692,3 +9692,10 @@ goat, sheep, rabbit, boar piglet, deer, fox, macaque, squirrel, tanuki, white ha
 realistic renders replaced; their imports stand). The bugs keep theirs; the Amami hare, the gull and the serow have no
 Tripo model and keep theirs. render_icon.py now frames a rigged model by its posed mesh and leaves out a rig's helper
 shape (the Tripo files carry a hidden icosphere).
+
+## D946 — Fewer decoration tasks (16 Dec 2026)
+The owner: "from chapter 9, remove the decoration tasks of 10, 11 and 12; and fewer in the challenges". Chapter 9's
+"Place 7 decorations" stays; chapter 11's "Place 9 decorations" and chapter 12's "Place 10 decorations" are gone
+(chapter 10 had none). The challenges: placing decorations comes in a list about a third of the time (1–3, was always
+there, 3–6, often put first), furniture likewise (1–2), and one decorating challenge a list at most (decorations,
+furniture or the atmosphere).

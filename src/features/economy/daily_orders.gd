@@ -150,6 +150,10 @@ func _daily_again(_r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {"tasks": game.day_orders.tasks, "again": again})
 
 
+## D946: the challenges about decorating (one a list at most).
+const DECOR_KINDS: Array[String] = ["decorate", "furnish", "atmosphere"]
+
+
 func _make_list(day: int, salt: String) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("daily" + str(day) + str(game.next_uid) + salt)
@@ -163,6 +167,10 @@ func _make_list(day: int, salt: String) -> void:
 		var k: String = String(t.kind)
 		if int(kinds.get(k, 0)) >= (2 if k in ["sell_item", "make_item"] else 1):
 			continue
+		if k in DECOR_KINDS and int(kinds.get("_decor", 0)) >= 1:
+			continue  # (D946: one decorating challenge a list at most: placing decorations, furniture or the atmosphere)
+		if k in DECOR_KINDS:
+			kinds["_decor"] = 1
 		if t.has("measure") and int(kinds.get("_growth", 0)) >= 2:
 			continue  # (D673: two of what the town lacks a day, the rest its everyday trade)
 		if t.has("measure"):
@@ -315,9 +323,11 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 		grow.call("new_fish", "fish_kinds", "", 1)
 	grow.call("new_animal", "animal_kinds", "", 1)
 	grow.call("atmosphere", "atmosphere", "", 5 + lv / 2)
-	out.append({"kind": "decorate", "key": "place_decor", "item": "", "target": rng.randi_range(3, 6), "first": 2 if rng.randf() < 0.5 else 0})
-	if int(game.lifetime.get("furniture", 0)) > 0 or lv >= 6:
-		out.append({"kind": "furnish", "key": "furniture", "item": "", "target": rng.randi_range(2, 4)})
+	# (D946, the owner: "fewer decoration tasks in the challenges"): now and then, a few, never put first
+	if rng.randf() < 0.35:
+		out.append({"kind": "decorate", "key": "place_decor", "item": "", "target": rng.randi_range(1, 3)})
+	if (int(game.lifetime.get("furniture", 0)) > 0 or lv >= 6) and rng.randf() < 0.35:
+		out.append({"kind": "furnish", "key": "furniture", "item": "", "target": rng.randi_range(1, 2)})
 
 
 # --- D683 (the owner: "a reward for each too, not just coins: it can be anything") ----------------------------------
