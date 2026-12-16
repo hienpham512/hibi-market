@@ -157,12 +157,14 @@ func _ready() -> void:
 			continue
 		facts.add_child(row)
 	_fit_scroll(scroll, gap, 0.0)
-	gap.minimum_size_changed.connect(func() -> void: _fit_scroll(scroll, gap, 0.0))  # (wrapped lines measured once laid out)
+	gap.minimum_size_changed.connect(_fit_scroll.bind(scroll, gap, 0.0))  # (wrapped lines measured once laid out)
 	UiMotion.pop_in(card, 0.9)
 
 
 ## D938: the facts' scroll as tall as they are, at most what the screen leaves under the title.
 func _fit_scroll(scroll: ScrollContainer, content: Control, _col_h: float) -> void:
+	if not is_instance_valid(scroll) or not is_instance_valid(content) or not scroll.is_inside_tree():
+		return  # (the card is closing)
 	var need: Vector2 = content.get_combined_minimum_size()
 	var screen_h: float = scroll.get_viewport().get_visible_rect().size.y if scroll.get_viewport() != null else 720.0
 	var most: float = maxf(160.0, screen_h - 64.0 - 140.0)  # (the card's margins, its title row, a gap at top and bottom)
