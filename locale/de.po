@@ -1593,6 +1593,9 @@ msgstr "Karpfen-Kabayaki"
 msgid "Cast"
 msgstr "Auswerfen"
 
+msgid "Cast onto the water."
+msgstr "Wirf aufs Wasser aus."
+
 msgid "Cast test"
 msgstr "Figurentest"
 
@@ -8388,8 +8391,14 @@ msgstr "Morgen"
 msgid "Too close to another tree."
 msgstr "Zu nah an einem anderen Baum."
 
+msgid "Too close: cast further out."
+msgstr "Zu nah: Wirf weiter hinaus."
+
 msgid "Too early: it swam off."
 msgstr "Zu früh: Er ist weggeschwommen."
+
+msgid "Too far for the rod."
+msgstr "Zu weit für die Angel."
 
 msgid "Too late: it got away."
 msgstr "Zu spät: Er ist entkommen."

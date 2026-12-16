@@ -1593,6 +1593,9 @@ msgstr "Carpe kabayaki"
 msgid "Cast"
 msgstr "Lancer"
 
+msgid "Cast onto the water."
+msgstr "Lancez sur l'eau."
+
 msgid "Cast test"
 msgstr "Test des personnages"
 
@@ -8388,8 +8391,14 @@ msgstr "Demain"
 msgid "Too close to another tree."
 msgstr "Trop près d'un autre arbre."
 
+msgid "Too close: cast further out."
+msgstr "Trop près : lancez plus loin."
+
 msgid "Too early: it swam off."
 msgstr "Trop tôt : il s'est enfui."
+
+msgid "Too far for the rod."
+msgstr "Trop loin pour la canne."
 
 msgid "Too late: it got away."
 msgstr "Trop tard : il s'est échappé."

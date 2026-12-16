@@ -1593,6 +1593,9 @@ msgstr "잉어 가바야키"
 msgid "Cast"
 msgstr "던지기"
 
+msgid "Cast onto the water."
+msgstr "물 위로 던지세요."
+
 msgid "Cast test"
 msgstr "캐스트 테스트"
 
@@ -8388,8 +8391,14 @@ msgstr "내일"
 msgid "Too close to another tree."
 msgstr "다른 나무와 너무 가까워요."
 
+msgid "Too close: cast further out."
+msgstr "너무 가까워요: 더 멀리 던지세요."
+
 msgid "Too early: it swam off."
 msgstr "너무 빨랐어요: 헤엄쳐 가 버렸어요."
+
+msgid "Too far for the rod."
+msgstr "낚싯대가 닿지 않아요."
 
 msgid "Too late: it got away."
 msgstr "너무 늦었어요: 놓쳤어요."

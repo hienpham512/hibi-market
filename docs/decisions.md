@@ -9181,3 +9181,10 @@ and lets it down. A lamp at its tip (a warm light, 4.5 m) and the float's glowin
 the water) brighten as night falls (the place's lantern_glow). The trackpad: MarketCamera's two-finger swipe zooms up
 and down like a wheel (sideways it still moves the view), the pinch is stronger; fishing takes the pinch and the
 two-finger swipe too. Not tried in the game yet (the owner was playing).
+
+## D874 — Fishing: cast where the player clicks on the water; the camera keys turn the view (16 Dec 2026)
+The owner: "wherever the player clicks on the water, the rod and the float go there in fishing mode; the keys that
+move the camera should work too". Between rounds a click casts to the water under the mouse (2.5 to 16 m from where
+the player stands; land, too near or too far: a line says so): the float lands there, the rod turns toward it (its
+height and length kept). Held, A / D / Q / E and the arrows turn the view, W / S tilt it (as the world's camera keys);
+Space strikes or casts (E no longer strikes: it turns, with Q). Not tried in the game yet.

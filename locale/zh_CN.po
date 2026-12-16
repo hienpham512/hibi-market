@@ -1593,6 +1593,9 @@ msgstr "蒲烧鲤鱼"
 msgid "Cast"
 msgstr "抛竿"
 
+msgid "Cast onto the water."
+msgstr "请抛到水面上。"
+
 msgid "Cast test"
 msgstr "角色测试"
 
@@ -8388,8 +8391,14 @@ msgstr "明天"
 msgid "Too close to another tree."
 msgstr "离另一棵树太近了。"
 
+msgid "Too close: cast further out."
+msgstr "太近了：抛远一点。"
+
 msgid "Too early: it swam off."
 msgstr "太早了：它游走了。"
+
+msgid "Too far for the rod."
+msgstr "太远了，鱼竿够不着。"
 
 msgid "Too late: it got away."
 msgstr "太晚了：它跑了。"

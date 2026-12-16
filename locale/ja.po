@@ -1593,6 +1593,9 @@ msgstr "鯉の蒲焼き"
 msgid "Cast"
 msgstr "投げる"
 
+msgid "Cast onto the water."
+msgstr "水面に投げてください。"
+
 msgid "Cast test"
 msgstr "キャストテスト"
 
@@ -8388,8 +8391,14 @@ msgstr "明日"
 msgid "Too close to another tree."
 msgstr "ほかの木に近すぎます。"
 
+msgid "Too close: cast further out."
+msgstr "近すぎます。もっと遠くへ投げてください。"
+
 msgid "Too early: it swam off."
 msgstr "早すぎた：逃げてしまった。"
+
+msgid "Too far for the rod."
+msgstr "竿が届きません。"
 
 msgid "Too late: it got away."
 msgstr "遅すぎた：逃げられた。"

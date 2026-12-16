@@ -1593,6 +1593,9 @@ msgstr "Cá chép nướng kabayaki"
 msgid "Cast"
 msgstr "Quăng cần"
 
+msgid "Cast onto the water."
+msgstr "Hãy quăng xuống mặt nước."
+
 msgid "Cast test"
 msgstr "Thử nhân vật"
 
@@ -8388,8 +8391,14 @@ msgstr "Ngày mai"
 msgid "Too close to another tree."
 msgstr "Quá gần một cây khác."
 
+msgid "Too close: cast further out."
+msgstr "Gần quá: quăng xa hơn."
+
 msgid "Too early: it swam off."
 msgstr "Quá sớm: nó bơi mất rồi."
+
+msgid "Too far for the rod."
+msgstr "Xa quá, cần không tới."
 
 msgid "Too late: it got away."
 msgstr "Quá muộn: nó thoát mất."

@@ -1593,6 +1593,9 @@ msgstr "Карп кабаяки"
 msgid "Cast"
 msgstr "Забросить"
 
+msgid "Cast onto the water."
+msgstr "Забрасывайте на воду."
+
 msgid "Cast test"
 msgstr "Проверка персонажей"
 
@@ -8388,8 +8391,14 @@ msgstr "Завтра"
 msgid "Too close to another tree."
 msgstr "Слишком близко к другому дереву."
 
+msgid "Too close: cast further out."
+msgstr "Слишком близко: забросьте дальше."
+
 msgid "Too early: it swam off."
 msgstr "Слишком рано: уплыла."
+
+msgid "Too far for the rod."
+msgstr "Удочкой не достать."
 
 msgid "Too late: it got away."
 msgstr "Слишком поздно: ушла."

@@ -5,7 +5,7 @@ extends Node3D
 ##   1. the float lands with a ripple and bobs; after a while a dark shadow (its size from cast_line: bigger is rarer
 ##      more often, any size can be anything) fades in nearby and glides to it,
 ##   2. it nibbles a few times (a small dip and a ripple: striking then is too early), sometimes tugs and lets go,
-##   3. then it bites: the float goes under and "!" shows; click (or Space / E) within the moment to strike.
+##   3. then it bites: the float goes under and "!" shows; click (or Space) within the moment to strike.
 ## finished(result): "perfect" (struck at once), "good", "early", "late", "cancel" (right-click: the line in) or "quit".
 ## Display and timing only: what was on the line was chosen by the rules at the cast; the strike goes to them.
 ## D699 (the owner: "in fishing mode, a Quit button; only quit when it's clicked, otherwise stay, even after a catch";
@@ -189,7 +189,7 @@ func say(text: String) -> void:
 		_hint.text = text
 
 
-## D858: the round is over: the line waits until the player casts again (a click on the water, Cast, Space or E) or
+## D858: the round is over: the line waits until the player casts again (a click on the water, Cast or Space) or
 ## quits. True: cast.
 func ask_cast() -> bool:
 	if quit_asked or not is_inside_tree():
@@ -211,9 +211,58 @@ func _cast_now() -> void:
 		cast_asked.emit(true)
 
 
+## D874 (the owner: "wherever the player clicks on the water, the rod and the float go there in fishing mode"): the
+## water under the click (within the rod's reach) becomes where the float lands, the rod turned toward it; a click on
+## land says so.
+const CAST_NEAR: float = 2.5
+const CAST_FAR: float = 16.0
+
+
+func _cast_at_screen(at: Vector2) -> void:
+	var cam: Camera3D = _cam if _cam != null else get_viewport().get_camera_3d()
+	var pl := get_parent() as PlaceBase
+	if cam == null:
+		_cast_now()
+		return
+	var origin: Vector3 = cam.project_ray_origin(at)
+	var dir: Vector3 = cam.project_ray_normal(at)
+	var water_y: float = LookDev.WATER_LEVEL + 0.03
+	if absf(dir.y) < 0.001 or (water_y - origin.y) / dir.y <= 0.0:
+		say(tr("Cast onto the water."))
+		_phase = "idle"
+		return
+	var hit: Vector3 = origin + dir * ((water_y - origin.y) / dir.y)
+	var reach: float = Vector2(hit.x - stand.x, hit.z - stand.z).length()
+	var wet: bool = pl == null or pl.terrain == null or pl.terrain.height(hit.x, hit.z) < LookDev.WATER_LEVEL - 0.08
+	if not wet or reach < CAST_NEAR or reach > CAST_FAR:
+		if _hint != null:
+			_hint.text = tr("Cast onto the water.") if not wet else (tr("Too far for the rod.") if reach > CAST_FAR else tr("Too close: cast further out."))
+		return
+	into = Vector3(hit.x, water_y, hit.z)
+	_float_holder.global_position = Vector3(into.x, LookDev.WATER_LEVEL + 0.03, into.z)
+	_mark.global_position = _float_holder.global_position + Vector3(0, 1.1, 0)
+	_aim_rod(into)
+	_cast_now()
+
+
+## D874: the rod's rest turned toward a new spot on the water (its height and length kept).
+func _aim_rod(target: Vector3) -> void:
+	if _rod_pivot == null:
+		return
+	var hand: Vector3 = _rod_pivot.global_position
+	var rest_dir: Vector3 = -_rod_rest.z
+	var flat := Vector3(target.x - hand.x, 0, target.z - hand.z)
+	if flat.length() < 0.1:
+		return
+	var horiz: float = Vector2(rest_dir.x, rest_dir.z).length()
+	var new_dir: Vector3 = flat.normalized() * horiz + Vector3(0, rest_dir.y, 0)
+	_rod_rest = Basis.looking_at(new_dir.normalized(), Vector3.UP)
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	_pose_rod()
+	_keys_look(delta)
 	if _float != null and _phase in ["wait", "approach", "nibble"]:
 		_float.position.y = sin(_t * 2.4) * 0.025
 	_draw_line()
@@ -511,7 +560,7 @@ func _screen_input(e: InputEvent) -> void:
 				_pressing = false
 				if not _dragged:
 					if _phase == "idle":
-						_cast_now()
+						_cast_at_screen(mb.position)  # (D874: where the player clicks on the water)
 					elif _phase in ["wait", "approach", "nibble"]:
 						_strike()  # (too early)
 		elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed and _phase in ["wait", "approach", "nibble", "bite"]:
@@ -557,16 +606,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
-	if key.keycode in [KEY_SPACE, KEY_E]:
+	if key.keycode == KEY_SPACE:  # (D874: E turns the view now, with Q)
 		if _phase == "idle":
 			_cast_now()
 		else:
 			_strike()
 		get_viewport().set_input_as_handled()
-	elif key.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:  # (D858: the view turns)
-		_turn(0.12 if key.keycode == KEY_LEFT else (-0.12 if key.keycode == KEY_RIGHT else 0.0),
-			0.08 if key.keycode == KEY_UP else (-0.08 if key.keycode == KEY_DOWN else 0.0))
-		get_viewport().set_input_as_handled()
+	elif key.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_A, KEY_D, KEY_W, KEY_S, KEY_Q, KEY_E]:
+		get_viewport().set_input_as_handled()  # (D874: held, they turn the view: _keys_look)
 	elif key.keycode in [KEY_EQUAL, KEY_KP_ADD, KEY_MINUS, KEY_KP_SUBTRACT]:
 		_zoom(-4.0 if key.keycode in [KEY_EQUAL, KEY_KP_ADD] else 4.0)
 		get_viewport().set_input_as_handled()
@@ -775,6 +822,25 @@ func _pose_rod() -> void:
 		_float_light.light_energy = lerpf(0.0, 1.4, night)
 	if _glow_mat != null:
 		_glow_mat.emission_energy_multiplier = lerpf(0.6, 3.0, night)
+
+
+## D874 (the owner: "the keys that move the camera should work too"): held, A / D / Q / E and the arrows turn the
+## view, W / S tilt it, as the world's camera keys do.
+func _keys_look(delta: float) -> void:
+	if _cam == null:
+		return
+	var turn: float = 0.0
+	var tilt: float = 0.0
+	if Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_Q) or Input.is_physical_key_pressed(KEY_LEFT):
+		turn += 1.0
+	if Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_E) or Input.is_physical_key_pressed(KEY_RIGHT):
+		turn -= 1.0
+	if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
+		tilt += 1.0
+	if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
+		tilt -= 1.0
+	if turn != 0.0 or tilt != 0.0:
+		_turn(turn * 1.3 * delta, tilt * 0.8 * delta)
 
 
 ## D873: the rod swung to `pitch` (radians: + raised), over `time`.
