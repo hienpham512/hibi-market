@@ -714,6 +714,9 @@ msgstr "밤에 동물들 곁을 지키는 쌀가마."
 msgid "A rice tub who serves a full measure, always."
 msgstr "언제나 듬뿍 담아 주는 밥통."
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "낚싯대를 들고(도구) 이 물을 클릭해 낚시하세요."
+
 msgid "A sale at a level-1 stall"
 msgstr "레벨 1 노점의 판매 한 번"
 
@@ -1529,6 +1532,9 @@ msgstr "타마의 농장 상점에서 묘목을 사세요 (툴킷의 상점, 나
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "씨앗은 타마의 농장 상점에서 사요(도구함의 상점 → 씨앗)."
+
+msgid "Buy market water (land office)"
+msgstr "시장 물 사기 (토지 사무소)"
 
 msgid "Buy one more"
 msgstr "하나 더 사기"
@@ -3098,6 +3104,9 @@ msgstr "생선"
 
 msgid "Fish Book"
 msgstr "물고기 도감"
+
+msgid "Fish at the market"
+msgstr "시장에서 낚시"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "콩을 먹인 물고기는 은어, 잉어, 재첩으로 자라요."

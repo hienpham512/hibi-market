@@ -714,6 +714,9 @@ msgstr "Una balla di riso che fa compagnia agli animali di notte."
 msgid "A rice tub who serves a full measure, always."
 msgstr "Un contenitore di riso che serve sempre porzioni piene."
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "Con la canna in mano (Attrezzi), clicca quest'acqua per pescare."
+
 msgid "A sale at a level-1 stall"
 msgstr "Una vendita a un banco di livello 1"
 
@@ -1529,6 +1532,9 @@ msgstr "Compra la piantina al negozio di Tama (Negozio nella cassetta, Alberi)."
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Compra i semi al negozio di Tama (Negozio nella Cassetta, Semi)."
+
+msgid "Buy market water (land office)"
+msgstr "Compra acqua del mercato (ufficio fondiario)"
 
 msgid "Buy one more"
 msgstr "Comprane un altro"
@@ -3098,6 +3104,9 @@ msgstr "Pesce"
 
 msgid "Fish Book"
 msgstr "Libro dei pesci"
+
+msgid "Fish at the market"
+msgstr "Pescare al mercato"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "I pesci nutriti di soia crescono in ayu, carpe o vongole."

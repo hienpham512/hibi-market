@@ -714,6 +714,9 @@ msgstr "Un fardo de arroz que acompaña a los animales de noche."
 msgid "A rice tub who serves a full measure, always."
 msgstr "Un cuenco de arroz que siempre sirve bien lleno."
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "Con la caña en mano (Herramientas), haz clic en esta agua para pescar."
+
 msgid "A sale at a level-1 stall"
 msgstr "Una venta en un puesto de nivel 1"
 
@@ -1529,6 +1532,9 @@ msgstr "Compra el plantón en la tienda de Tama (Tienda en la caja de herramient
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Compra sus semillas en la tienda de Tama (Tienda en la Caja de herramientas, Semillas)."
+
+msgid "Buy market water (land office)"
+msgstr "Comprar agua del mercado (oficina de tierras)"
 
 msgid "Buy one more"
 msgstr "Comprar uno más"
@@ -3098,6 +3104,9 @@ msgstr "Pescado"
 
 msgid "Fish Book"
 msgstr "Libro de peces"
+
+msgid "Fish at the market"
+msgstr "Pescar en el mercado"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Los peces alimentados con soja se convierten en ayu, carpas o almejas."

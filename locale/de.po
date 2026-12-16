@@ -714,6 +714,9 @@ msgstr "Ein Reisballen, der nachts bei den Tieren bleibt."
 msgid "A rice tub who serves a full measure, always."
 msgstr "Ein Reiskübel, der immer reichlich auftischt."
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "Mit der Angel in der Hand (Werkzeuge) auf dieses Wasser klicken, um zu angeln."
+
 msgid "A sale at a level-1 stall"
 msgstr "Ein Verkauf an einem Stand der Stufe 1"
 
@@ -1529,6 +1532,9 @@ msgstr "Kauf den Setzling in Tamas Hofladen (Laden in der Werkzeugkiste, Bäume)
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Kaufe das Saatgut in Tamas Hofladen (Laden in der Werkzeugkiste, Saatgut)."
+
+msgid "Buy market water (land office)"
+msgstr "Marktwasser kaufen (Grundbuchamt)"
 
 msgid "Buy one more"
 msgstr "Noch eins kaufen"
@@ -3098,6 +3104,9 @@ msgstr "Fisch"
 
 msgid "Fish Book"
 msgstr "Fischbuch"
+
+msgid "Fish at the market"
+msgstr "Am Markt angeln"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Mit Sojabohnen gefütterte Fische werden zu Ayu, Karpfen oder Muscheln."

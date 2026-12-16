@@ -12913,6 +12913,22 @@ func _task_go_list(t: Dictionary) -> Array:
 					close_window()
 					fix_go.call()])
 		"catch", "catch_rare", "new_fish":
+			# D951 (the owner: "this can suggest Tetsu and fishing in the market as well"): the market's own water (a part
+			# the player has: the view on it, the arrow over it) and Old Tetsu there, besides the farm's waters
+			var has_market_water: bool = game.water_plots.keys().any(func(k: Variant) -> bool: return not String(k).begins_with("farm_"))
+			if has_market_water:
+				goes.append([tr("Fish at the market"), "ayu", func() -> void:
+					close_window()
+					_go_market_water()])
+				goes.append([tr("Old Tetsu"), "person", func() -> void:
+					_go_tetsu()])
+			else:
+				goes.append([tr("Buy market water (land office)"), "land", func() -> void:
+					close_window()
+					await _arrive(&"market")
+					var mk := places.places.get(&"market") as MarketBase
+					if mk != null:
+						open_land_office(mk, 1)])
 			goes.append([tr("Waters (Tama's store)"), "ayu", func() -> void:
 				close_window()
 				_go_store(7, "")])
@@ -16775,6 +16791,30 @@ func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
 ## Hire when his days are up, his level and training), What to catch (from the Fish Book), Night fishing (what it
 ## needs, have / need, and Teach).
 ## D913: to the market, the view on Old Tetsu at its water (the one hired, else the first), the arrow over him.
+## D951: to the market, the view on a part of its water the player has (the open water, not a farm part), an arrow
+## over it: a rod in hand, a click there fishes.
+func _go_market_water() -> void:
+	await _arrive(&"market")
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.terrain == null:
+		return
+	var parts: Dictionary = MarketRules.water_plots(market.terrain)
+	for k: Variant in game.water_plots:
+		if String(k).begins_with("farm_") or not parts.has(String(k)):
+			continue
+		var c: Vector2 = parts[String(k)].centre
+		var mark := Node3D.new()
+		mark.name = "FishHere"
+		market.add_child(mark)
+		mark.global_position = Vector3(c.x, LookDev.WATER_LEVEL, c.y)
+		_point_world(mark)
+		hud.toast(tr("A rod in hand (Tools), click this water to fish."))
+		get_tree().create_timer(12.0).timeout.connect(func() -> void:
+			if is_instance_valid(mark):
+				mark.queue_free())
+		return
+
+
 func _go_tetsu() -> void:
 	close_window()
 	await _arrive(&"market")

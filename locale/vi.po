@@ -714,6 +714,9 @@ msgstr "Bao gạo bầu bạn với vật nuôi ban đêm."
 msgid "A rice tub who serves a full measure, always."
 msgstr "Thùng cơm luôn xới thật đầy."
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "Cầm cần câu (Dụng cụ), nhấn vào vùng nước này để câu."
+
 msgid "A sale at a level-1 stall"
 msgstr "Một lần bán ở sạp cấp 1"
 
@@ -1529,6 +1532,9 @@ msgstr "Mua cây giống ở cửa hàng của Tama (Cửa hàng trong hộp d�
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Mua hạt ở cửa hàng của Tama (Cửa hàng trong Hộp đồ, Hạt giống)."
+
+msgid "Buy market water (land office)"
+msgstr "Mua mặt nước chợ (văn phòng đất)"
 
 msgid "Buy one more"
 msgstr "Mua thêm một cái"
@@ -3098,6 +3104,9 @@ msgstr "Cá"
 
 msgid "Fish Book"
 msgstr "Sổ cá"
+
+msgid "Fish at the market"
+msgstr "Câu cá ở chợ"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Cá cho ăn đậu nành lớn thành cá ayu, cá chép hoặc hến."

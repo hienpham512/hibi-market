@@ -714,6 +714,9 @@ msgstr "夜里陪着动物们的米袋。"
 msgid "A rice tub who serves a full measure, always."
 msgstr "总是盛得满满的饭桶。"
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "拿着鱼竿（工具），点击这片水面钓鱼。"
+
 msgid "A sale at a level-1 stall"
 msgstr "1级摊位的一次售卖"
 
@@ -1529,6 +1532,9 @@ msgstr "在珠的农场商店买树苗（工具箱里的商店，“树木”）
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "在玉的农具店买种子（工具箱的“商店”→“种子”）。"
+
+msgid "Buy market water (land office)"
+msgstr "购买市场水域（土地办事处）"
 
 msgid "Buy one more"
 msgstr "再买一个"
@@ -3098,6 +3104,9 @@ msgstr "鱼"
 
 msgid "Fish Book"
 msgstr "鱼类图鉴"
+
+msgid "Fish at the market"
+msgstr "在市场钓鱼"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "喂大豆的鱼会长成香鱼、鲤鱼或蚬。"

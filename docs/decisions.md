@@ -9722,3 +9722,10 @@ The owner: "the challenges can include expanding animal pens or buying more anim
 the town's growth challenges (D673): "Make your <pen> bigger" when a pen the player has can grow at their level (one
 step), and "Buy n more animals for your <pen>" when a pen has room (1–3, never more than its room); counted from where
 the pen stands when the list is made. Their button opens the pen on the farm, on its Grow tab.
+
+## D951 — Fishing challenges point to the market's water and Old Tetsu too (16 Dec 2026)
+The owner's screenshot ("Catch something you have never caught": only "Waters (Tama's store)"): "this can suggest
+Tetsu and fishing in the market as well". A catching challenge (catch, a rare catch, a new fish) now offers, when the
+player has market water: Fish at the market (to the market, the view on a part of theirs, the arrow over it: a rod in
+hand, click it) and Old Tetsu (the view on him, D913); without market water: Buy market water (the land office, its
+Waters tab); and the farm's Waters in Tama's store as before.

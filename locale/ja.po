@@ -714,6 +714,9 @@ msgstr "夜、動物たちに寄り添う米俵。"
 msgid "A rice tub who serves a full measure, always."
 msgstr "いつもたっぷりよそうおひつ。"
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "釣り竿を持って（道具）、この水をクリックして釣りましょう。"
+
 msgid "A sale at a level-1 stall"
 msgstr "レベル1の屋台での1回の販売"
 
@@ -1529,6 +1532,9 @@ msgstr "珠の農具屋で苗木を買いましょう（ツールキットのシ
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "種はタマの農具店で買います（道具箱の「店」→「種」）。"
+
+msgid "Buy market water (land office)"
+msgstr "市場の水を買う（土地事務所）"
 
 msgid "Buy one more"
 msgstr "もうひとつ買う"
@@ -3098,6 +3104,9 @@ msgstr "魚"
 
 msgid "Fish Book"
 msgstr "魚図鑑"
+
+msgid "Fish at the market"
+msgstr "市場で釣る"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "大豆を与えた魚はアユ・コイ・シジミに育ちます。"

@@ -714,6 +714,9 @@ msgstr "Рисовый тюк, что ночью составляет компа
 msgid "A rice tub who serves a full measure, always."
 msgstr "Кадка для риса, что всегда кладёт полную меру."
 
+msgid "A rod in hand (Tools), click this water to fish."
+msgstr "Возьмите удочку (Инструменты) и нажмите на эту воду, чтобы рыбачить."
+
 msgid "A sale at a level-1 stall"
 msgstr "Продажа в лавке 1-го уровня"
 
@@ -1529,6 +1532,9 @@ msgstr "Купите саженец в лавке Тамы (Магазин в н
 
 msgid "Buy its seeds at Tama's farm store (Shop in the Toolkit, Seeds)."
 msgstr "Купите семена в лавке Тамы («Магазин» в наборе инструментов, «Семена»)."
+
+msgid "Buy market water (land office)"
+msgstr "Купить воду рынка (земельная контора)"
 
 msgid "Buy one more"
 msgstr "Купить ещё один"
@@ -3098,6 +3104,9 @@ msgstr "Рыба"
 
 msgid "Fish Book"
 msgstr "Книга рыб"
+
+msgid "Fish at the market"
+msgstr "Рыбачить у рынка"
 
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Рыба на сое вырастает в аю, карпа или моллюсков."
