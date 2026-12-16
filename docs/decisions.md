@@ -9594,3 +9594,18 @@ places". D900 relied on D426's guess (a click inside the open window in the last
 A Your places card now names its window as the one it opens from (`_open_from`, set just before open_store, open_pen,
 open_workshop); open_window takes it as the parent whatever the click, so Back, ✕ or Esc on the place's
 window show Your places again, on the tab it was on, refreshed.
+
+## D933 — The temple's wish links on the right tab (16 Dec 2026)
+The owner's screenshot (an item's "Wish for it at the old temple (the market), 3 a day →"): "this should open the right
+window and section; check all the others". The Release tab (D918) came in at 1, after Donations, and the wishes' tabs
+moved one on, but the link still counted from 1: a good's wish opened the tab before its own (a fish's opened Fruit,
+Goods' opened Release). WISH_TAB_FIRST (2) now: the link opens the good's kind's tab, its card blinking; the temple
+opened plainly shows Donations when there is something, else the first wishes tab. The other "go there" lines of an
+item's details were checked against their windows' tabs (Tama's store, the port, the town hall, the land office,
+Priority): right.
+
+## D934 — The town news dot, once read, stays off on entering (16 Dec 2026)
+The owner's screenshot (Menu, Town news with its 1): "once opened, the town news should not show the notice again on
+entering the game". The dot lit for every market day not yet read, and days pass while away, so each start lit it
+again. Once the news has been read, the days that passed while away no longer light it (on start the read day catches
+up); a day that begins while playing still does. Opening the news saves at once.

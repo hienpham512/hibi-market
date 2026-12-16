@@ -78,6 +78,10 @@ func _ready() -> void:
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
+	# D934 (the owner: "the town news, once opened, should not show its dot again on entering the game"): the days
+	# that passed while away don't light it; a news read once lights again only for a day begun while playing
+	if game.news_seen >= 0 and game.news_seen < game.market_days:
+		game.news_seen = game.market_days
 	hud.hint_pressed.connect(show_chapter_hint)
 	notes = Notifications.new(game)
 	var stack := NotificationStack.new()
@@ -8348,6 +8352,8 @@ func _dash(p: PlaceBase, node: Node3D) -> void:
 
 # --- D517 (the owner: "the player can use kokoro to wish for items, goods… at the temple") ------------------------------
 
+## D933: the temple window's first wishes tab (Donations 0, Release 1 come before).
+const WISH_TAB_FIRST: int = 2
 const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "Crops", ItemData.Kind.CROP],
 	["persimmon", "Fruit", ItemData.Kind.FRUIT], ["ayu", "Fish", ItemData.Kind.FISH], ["wood", "Materials", ItemData.Kind.MATERIAL]]
 
@@ -8514,11 +8520,12 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
 	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
-	w.tab = 0 if donations_first or TempleRules.has_any(game) else 1
+	# (D933: the wishes' tabs come after Donations and Release: WISH_TAB_FIRST; a wish link opens the first of them)
+	w.tab = 0 if donations_first or (TempleRules.has_any(game) and it == null) else WISH_TAB_FIRST
 	if it != null:  # (D811: on its tab, its card blinking)
 		for k: int in WISH_TABS.size():
 			if int(WISH_TABS[k][2]) == int(it.kind):
-				w.tab = k + 1
+				w.tab = k + WISH_TAB_FIRST
 		w.highlight = tr(it.display_name)
 	open_window(w)
 
@@ -17388,6 +17395,7 @@ const _WORDS_NEWS: Array = ["Hanami: the cherry blossom festival", "Natsu matsur
 func open_news() -> void:
 	guide("news")
 	game.news_seen = game.market_days  # (D802: today's news read: Menu's dot goes)
+	game.save_game()  # (D934: kept at once, so the dot stays gone after a restart)
 	var w := CatalogWindow.new()
 	w.title = tr("Town news")
 	w.tabs = [["news", tr("Today"), _news_tab]]
