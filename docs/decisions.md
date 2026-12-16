@@ -8917,3 +8917,9 @@ The owner asked for new trees in the same realistic style. The loquat (biwa, lev
 at the greengrocer) and the camellia bush (tsubaki, level 13, 150 coins, four camellias sold at the florist), built
 like the other orchard trees (soft_trees.py: real branches, leaf cards, fruit or flowers hung on the twigs), with
 their fruit pictures (item_icons_real.py), catalog pictures and line icons. A few of each grow wild on the island.
+
+## D838 — The chartered ship moored at the market (16 Dec 2026, overnight)
+The owner: "the mother ship, the place for people to go from the market to the island". Once chartered, the island's
+ship (the sengoku-bune model at half size) lies moored on the nearest open water to the ticket office (the sea or the
+lake, 6.5 m of water all round it, never the river's narrow bed), rocking gently; it goes when the office is removed.
+Checked in a picture (tools/smoke/d838_ship.gd).

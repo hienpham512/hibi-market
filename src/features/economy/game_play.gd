@@ -5824,6 +5824,7 @@ func _process(delta: float) -> void:
 		_check_expired()
 		_temple_markers()  # (D830)
 		PlaceList.island_ship = IslandRules.ship(game)  # (D832)
+		_sync_island_ship()
 		_island_tick()
 		_notify_tick()
 		_plate_ready()
@@ -8352,6 +8353,72 @@ func _island_finish(p: IslandBase, id: String) -> void:
 	hud.toast(tr("%s is restored!") % tr(d.display_name) + ("  " + tr("%s has come back.") % _who_name(String(r.data.resident)) if not String(r.data.resident).is_empty() else ""))
 	if bool(r.data.get("finale", false)):
 		hud.toast(tr("The lighthouse shines again over the sea."))
+
+
+## D838: the chartered island ship moored off the ticket office: a big Edo cargo ship (sengoku-bune) on the nearest
+## open water (the sea or the lake), side on to the office; gone when there is no office or no charter.
+const ISLAND_SHIP_MODEL: String = "res://assets/models/world/ship_sengoku_a.glb"
+const ISLAND_SHIP_SCALE: float = 0.5  # (beside the town's buildings, not a giant)
+const ISLAND_SHIP_ROOM: float = 6.5   # (open water all round it, metres)
+var _island_ship: Node3D
+var _island_ship_office: String = ""
+
+
+func _sync_island_ship() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.world == null or market.terrain == null:
+		return
+	var office: Node3D = null
+	var office_uid: String = ""
+	if IslandRules.ship(game):
+		for uid: Variant in market.world.grid.pieces:
+			var e: Dictionary = market.world.grid.pieces[uid]
+			var d: BuildPieceData = e.data
+			if d != null and d.id == &"ship_ticket_office" and not bool(e.get("bp", false)):
+				office = market.world.nodes.get(uid) as Node3D
+				office_uid = String(uid)
+				break
+	if office == null or not is_instance_valid(office):
+		if _island_ship != null and is_instance_valid(_island_ship):
+			_island_ship.queue_free()
+		_island_ship = null
+		_island_ship_office = ""
+		return
+	if _island_ship != null and is_instance_valid(_island_ship) and _island_ship_office == office_uid:
+		_island_ship.position.y = LookDev.WATER_LEVEL - 0.15 + 0.05 * sin(Time.get_ticks_msec() / 1400.0)  # (rocking gently)
+		return
+	if _island_ship != null and is_instance_valid(_island_ship):
+		_island_ship.queue_free()
+	var at := Vector3.INF
+	var from: Vector3 = office.position
+	for ring: int in range(6, 40, 2):  # (the nearest open water, the sea or the lake: never the river's narrow bed)
+		for k: int in 24:
+			var a: float = k * TAU / 24.0
+			var p := Vector3(from.x + cos(a) * ring, 0.0, from.z + sin(a) * ring)
+			var deep := true
+			for j: int in 9:
+				var q: Vector3 = Vector3.ZERO if j == 8 else Vector3(cos(j * TAU / 8.0), 0, sin(j * TAU / 8.0)) * ISLAND_SHIP_ROOM
+				if market.terrain.height(p.x + q.x, p.z + q.z) > LookDev.WATER_LEVEL - 0.35:
+					deep = false
+					break
+			if deep:
+				at = p
+				break
+		if at != Vector3.INF:
+			break
+	if at == Vector3.INF or not ResourceLoader.exists(ISLAND_SHIP_MODEL):
+		return
+	var ship: Node3D = (load(ISLAND_SHIP_MODEL) as PackedScene).instantiate()
+	ship.name = "IslandShip"
+	ship.scale = Vector3.ONE * ISLAND_SHIP_SCALE
+	ship.position = Vector3(at.x, LookDev.WATER_LEVEL - 0.15, at.z)
+	var to_office := Vector3(from.x - at.x, 0, from.z - at.z)
+	ship.rotation.y = atan2(to_office.x, to_office.z) + PI / 2.0  # (side on to the office: moored)
+	ship.set_meta(&"tooltip", tr("The island's ship"))
+	market.add_child(ship)
+	ToonMaterials.apply(ship)
+	_island_ship = ship
+	_island_ship_office = office_uid
 
 
 ## D832: the island's places' signs and a notice when a restoration is done.
