@@ -129,6 +129,9 @@ const _WORDS_MILESTONES: Array = ["Every plot of the market", "Lord of the land"
 
 ## D819: a milestone's [have, total] from the game's own content: the market's plots and water parts, the farm's
 ## meadows and stream parts, the mountain's areas, the kinds of shop, pen and factory there are.
+static var _farm_kinds: Array[FarmBuildingData] = []
+
+
 static func milestone(game: GameState, kind: String) -> Vector2i:
 	match kind:
 		"all_market_land":
@@ -161,9 +164,13 @@ static func milestone(game: GameState, kind: String) -> Vector2i:
 			var want: String = "pen" if kind == "all_pens" else "workshop"
 			var total: int = 0
 			var built: int = 0
-			for f: String in ResourceLoader.list_directory("res://data/farm_buildings"):
-				var fb := load("res://data/farm_buildings".path_join(f.trim_suffix(".remap"))) as FarmBuildingData if f.contains(".tres") else null
-				if fb == null or String(fb.kind) != want:
+			if _farm_kinds.is_empty():  # (D953: read from disk once)
+				for f: String in ResourceLoader.list_directory("res://data/farm_buildings"):
+					var fb0 := load("res://data/farm_buildings".path_join(f.trim_suffix(".remap"))) as FarmBuildingData if f.contains(".tres") else null
+					if fb0 != null:
+						_farm_kinds.append(fb0)
+			for fb: FarmBuildingData in _farm_kinds:
+				if String(fb.kind) != want:
 					continue
 				total += 1
 				if game.farm_built.keys().any(func(k: Variant) -> bool: return MarketRules.base_of(String(k)) == String(fb.id)):

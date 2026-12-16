@@ -145,10 +145,13 @@ static func claimable(state: GameState, book: String = "") -> int:
 	for b: String in ORDER:
 		if not book.is_empty() and b != book:
 			continue
-		var total: int = pages(state, b).size()
+		var ps: Array[Dictionary] = pages(state, b)  # (D953: the pages made once, not twice)
+		var total: int = ps.size()
 		if total == 0:
 			continue
-		var have: int = found(state, b)
+		var have: int = 0
+		for pg: Dictionary in ps:
+			have += 1 if int(pg.n) > 0 else 0
 		if have >= int(ceil(total / 2.0)) and not state.books_claimed.has(b + ":half"):
 			n += 1
 		if have >= total and not state.books_claimed.has(b + ":all"):

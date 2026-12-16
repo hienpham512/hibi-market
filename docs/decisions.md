@@ -9753,3 +9753,12 @@ the building's box, and that box took in what hangs on it (the name banner, the 
 so they stood well out; and 1.35 m to the side. Now the box is the building's own model (_body_box), the seller 0.3 m
 in front of it, 0.95 m beside the counter (0.7 m when in front of a big shop), the next one 0.65 m further along.
 Sellers take their new spot when they are placed again (a restart, a move, a hire).
+D953, the hitches (tools/smoke/d953_ticks.gd times each of GamePlay's periodic jobs; perf_spikes.gd the frames): every
+second _notify_tick took ~18 ms, nearly all of it the Menu's dots (Books.claimable made every book's pages twice):
+now counted after something happened (at most every 2 s) or every 15 s, and the pages made once (~6 ms then); every
+4 s _extras_tick took ~10 ms looking at every achievement (the milestones reading the farm buildings from disk): now
+after something happened (GameState.happened) or every 20 s, the farm buildings read once. On the owner's save: the
+farm 14.5 → 9.7 ms a frame, its once-a-second hitch gone (frames over 25 ms 37 → 0, worst 34 → 20 ms); the market
+17.3 → 13.6 ms, frames over 50 ms 42 → 0, over 25 ms 173 → 32. Left: the market is GPU-bound (~3,300 draw calls, the
+river's plants a leaf a mesh, every building its parts); a new customer costs ~7 ms to build. 473 tests pass, the
+smoke play has no errors.

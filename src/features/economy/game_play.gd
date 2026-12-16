@@ -104,6 +104,10 @@ func _ready() -> void:
 	# to a finished chapter, chapters added since) goes back to its chapter.
 	_story_still_going()
 	game.happened.connect(_on_happened)
+	game.happened.connect(func(_k: StringName, _a: int) -> void:  # (D953: something happened: the dots and the achievements looked at again)
+		_menu_dirty = true
+		_ach_dirty = true)
+	game.changed.connect(func() -> void: _menu_dirty = true)
 	_show_goals()
 
 
@@ -6319,6 +6323,13 @@ func _process(delta: float) -> void:
 		_asking = asking
 
 
+## D953: when the Menu's dots and the achievements were last looked at, and whether something happened since.
+var _menu_dirty: bool = true
+var _menu_at: float = -100.0
+var _ach_dirty: bool = true
+var _ach_at: float = -100.0
+
+
 ## D953: the world's markers are refreshed VIEW_HZ times a second; their bounce every frame.
 const VIEW_HZ: float = 15.0
 var _view_in: float = 0.0
@@ -12166,11 +12177,19 @@ func _extras_tick() -> void:
 	if market != null and market.lighting != null and Extras.rush(market.lighting.hour()):
 		entries.append(["person", tr("Rush hour")])
 	hud.set_today(entries)
+	# (D953: each achievement's progress only after something happened, or every 20 s: the milestones read the game's
+	# content from disk, ~10 ms each look)
+	var now_a: float = Time.get_ticks_msec() / 1000.0
+	if not _ach_dirty and now_a - _ach_at < 20.0:
+		return
+	_ach_dirty = false
+	_ach_at = now_a
 	for a: Array in Extras.ACHIEVEMENTS:
 		if not game.achievements.has(String(a[0])):
 			var p: Vector2i = Extras.progress(game, a)
 			if p.x >= p.y:
 				_earn(a)
+				_ach_dirty = true  # (D953: the next one looked at on the next tick)
 				break
 
 
@@ -14310,7 +14329,13 @@ func _notify_tick() -> void:
 	if places != null and places.switch_ui != null:
 		places.switch_ui.set_farm_ready(ready)
 		hud.set_map_badge(ready)  # (D493: on the bottom bar's Map)
-	hud.set_menu_waiting(_menu_waiting())  # (D802)
+	# (D802; D953: the books' and achievements' dots counted again after something happened, at most every 2 s, else
+	# every 15 s: every book's pages were made again each second, ~17 ms)
+	var now_s: float = Time.get_ticks_msec() / 1000.0
+	if (_menu_dirty and now_s - _menu_at >= 2.0) or now_s - _menu_at >= 15.0:
+		_menu_dirty = false
+		_menu_at = now_s
+		hud.set_menu_waiting(_menu_waiting())
 	var prio_n: int = game.on_sale.size() + game.helpers_first.size()  # (D902: the Priority button's green dot)
 	var seen_ws: Dictionary = {}
 	for ws: Variant in game.crafting.keys() + game.queues.keys():
