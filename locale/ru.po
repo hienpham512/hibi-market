@@ -4737,8 +4737,8 @@ msgstr "Погрузите %d ящиков на торговый корабль"
 msgid "Load all"
 msgstr "Всё"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
-msgstr "Погрузите все ящики: награда %d кокородзукэ и редкое семя."
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
+msgstr "Погрузите все ящики: награда %d心付 и редкое семя."
 
 msgid "Load everything"
 msgstr "Загрузить всё"

@@ -2254,7 +2254,7 @@ msgid "Creatures"
 msgstr "生物"
 
 msgid "Cricket cage"
-msgstr "蟋蟀笼"
+msgstr "鸣虫笼"
 
 msgid "Crop land"
 msgstr "耕地"
@@ -4737,7 +4737,7 @@ msgstr "往贸易船装%d个货箱"
 msgid "Load all"
 msgstr "全部"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
 msgstr "装好所有货箱：奖励%d心付和一颗稀有种子。"
 
 msgid "Load everything"

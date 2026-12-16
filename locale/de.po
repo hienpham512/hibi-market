@@ -4737,8 +4737,8 @@ msgstr "Belade das Handelsschiff mit %d Kisten"
 msgid "Load all"
 msgstr "Alle"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
-msgstr "Belade alle Kisten: ein Bonus von %d Kokorozuke und ein seltener Samen."
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
+msgstr "Belade alle Kisten: ein Bonus von %d心付 und ein seltener Samen."
 
 msgid "Load everything"
 msgstr "Alles laden"

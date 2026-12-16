@@ -4737,8 +4737,8 @@ msgstr "交易船に木箱を%d個積む"
 msgid "Load all"
 msgstr "全部"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
-msgstr "すべての箱を積むと：心付%dとレアな種のボーナス。"
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
+msgstr "すべての箱を積むと：%d心付とレアな種のボーナス。"
 
 msgid "Load everything"
 msgstr "すべて並べる"

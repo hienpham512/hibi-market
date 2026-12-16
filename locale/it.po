@@ -4737,8 +4737,8 @@ msgstr "Carica %d casse sulla nave mercantile"
 msgid "Load all"
 msgstr "Tutto"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
-msgstr "Carica tutte le casse: un bonus di %d kokorozuke e un seme raro."
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
+msgstr "Carica tutte le casse: un bonus di %d心付 e un seme raro."
 
 msgid "Load everything"
 msgstr "Carica tutto"

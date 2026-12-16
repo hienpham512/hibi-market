@@ -9729,3 +9729,10 @@ Tetsu and fishing in the market as well". A catching challenge (catch, a rare ca
 player has market water: Fish at the market (to the market, the view on a part of theirs, the arrow over it: a rod in
 hand, click it) and Old Tetsu (the view on him, D913); without market water: Buy market water (the land office, its
 Waters tab); and the farm's Waters in Tama's store as before.
+
+## D952 — The test run after the owner's session: fixed and green (16 Dec 2026)
+The owner stopped playing; the whole suite ran in the synced copy. Fixed: D951's market-water check called keys() on
+the player's water parts (an Array): a parse error that kept GamePlay from compiling (and with it 20 tests); the cargo
+crates' "a bonus of %d kokorozuke" now shows its sign (%d心付, every language: no currency word by a number); the
+Chinese cricket cage "鸣虫笼" (the fonts have no 蟋蟀); line icons for the bug stall, the firefly and cricket cages
+(their bugs' icons) and the hare pen (the hare's). 473 passed, 0 failed.

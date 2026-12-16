@@ -12915,7 +12915,7 @@ func _task_go_list(t: Dictionary) -> Array:
 		"catch", "catch_rare", "new_fish":
 			# D951 (the owner: "this can suggest Tetsu and fishing in the market as well"): the market's own water (a part
 			# the player has: the view on it, the arrow over it) and Old Tetsu there, besides the farm's waters
-			var has_market_water: bool = game.water_plots.keys().any(func(k: Variant) -> bool: return not String(k).begins_with("farm_"))
+			var has_market_water: bool = game.water_plots.any(func(k: Variant) -> bool: return not String(k).begins_with("farm_"))
 			if has_market_water:
 				goes.append([tr("Fish at the market"), "ayu", func() -> void:
 					close_window()
@@ -17445,7 +17445,7 @@ func _ship_tab(w: CatalogWindow, ship: String) -> void:
 		var list: Array = Ships.crates(game)
 		# (D848, the owner: "loading a cargo crate should give a reward": what each pays on its card, the bonus for all)
 		var bonus_got: bool = bool((game.ships.get("cargo", {}) as Dictionary).get("bonus", false))
-		w.note((tr("Every crate loaded: the bonus is yours.") if bonus_got else tr("Load every crate: a bonus of %d kokorozuke and a rare seed.") % Ships.ALL_CRATES_KOKOROZUKE))
+		w.note((tr("Every crate loaded: the bonus is yours.") if bonus_got else Money.t(tr("Load every crate: a bonus of %d心付 and a rare seed.")) % Ships.ALL_CRATES_KOKOROZUKE))
 		w.click_hint = tr("Click to load it")
 		for i: int in list.size():
 			var e: Dictionary = list[i]

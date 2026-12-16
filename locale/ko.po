@@ -4737,8 +4737,8 @@ msgstr "무역선에 상자 %d개 싣기"
 msgid "Load all"
 msgstr "전부"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
-msgstr "모든 상자를 실으면: 마음 팁 %d와 희귀한 씨앗 보너스."
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
+msgstr "모든 상자를 실으면: %d心付와 희귀한 씨앗 보너스."
 
 msgid "Load everything"
 msgstr "모두 채우기"

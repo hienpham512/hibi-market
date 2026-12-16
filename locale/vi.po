@@ -4737,8 +4737,8 @@ msgstr "Chất %d thùng lên tàu buôn"
 msgid "Load all"
 msgstr "Tất cả"
 
-msgid "Load every crate: a bonus of %d kokorozuke and a rare seed."
-msgstr "Chất đủ mọi thùng: thưởng %d kokorozuke và một hạt giống hiếm."
+msgid "Load every crate: a bonus of %d心付 and a rare seed."
+msgstr "Chất đủ mọi thùng: thưởng %d心付 và một hạt giống hiếm."
 
 msgid "Load everything"
 msgstr "Chất tất cả"
