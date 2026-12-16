@@ -83,8 +83,9 @@ func _ready() -> void:
 		var claim: Button = UiStyle.button(tr("Claim"), 13)
 		UiStyle.kind(claim, &"primary")
 		claim.pressed.connect(func() -> void:
-			close()
-			on_claim.call())
+			var c: Callable = on_claim  # (D895: the claim asked first, then the card goes)
+			c.call()
+			close())
 		row.add_child(claim)
 	col.add_child(row)
 	panel.pivot_offset = Vector2(220, 260)

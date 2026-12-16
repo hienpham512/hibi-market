@@ -14,6 +14,8 @@ extends Resource
 ## Its models by level (a workshop: three levels; a pen: one).
 @export var models: Array[String] = []
 @export var icon: String = ""
+## D894 (the owner: "the cow barn is too big"): the model's size on the farm (1 as made), the same in hand and placed.
+@export var model_scale: float = 1.0
 @export_group("Pen")
 @export var feed: StringName = &""          # what its animals eat (a good, often from the feed mill)
 @export var product: StringName = &""       # what they give

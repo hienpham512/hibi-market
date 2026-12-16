@@ -535,6 +535,14 @@ func _model_of(entry: Dictionary) -> Node3D:
 	var n: Node3D = scene.instantiate()
 	if String(entry.kind) == "sapling":
 		n.scale = Vector3.ONE * 0.45  # (a young tree)
+	if String(entry.kind) == "building":
+		# (D894, the owner: "in hand it shows bigger than when placed": placed, a farm building loses its yard, edge
+		# stones and banner pole (PlaceBase._place_scene): the same off it in hand; and its own size)
+		for part: Node in n.find_children("Yard*", "", true, false) + n.find_children("EdgeStone*", "", true, false) \
+				+ n.find_children("BannerPole*", "", true, false):
+			part.get_parent().remove_child(part)
+			part.free()
+		n.scale = Vector3.ONE * (entry.building as FarmBuildingData).model_scale
 	return n
 
 

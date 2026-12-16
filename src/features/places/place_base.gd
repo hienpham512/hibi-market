@@ -479,8 +479,12 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	building_nodes[slot.id] = model
 	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
 		model.scale = Vector3.ONE * FARM_SITE_SCALE  # (D214: a farm building's site only as big as what goes there)
+	if model != null and place_id == &"farm" and not slot.has_meta(&"site"):  # (D894: the building's own size)
+		var fbd: FarmBuildingData = MarketRules.farm_building(MarketRules.base_of(String(slot.id)))
+		if fbd != null and not is_equal_approx(fbd.model_scale, 1.0):
+			model.scale = Vector3.ONE * fbd.model_scale
 	if model != null and slot.has_meta(&"size"):  # (D570: the player's size; D564/D567's fit to the footprint retired)
-		model.scale = Vector3.ONE * float(slot.get_meta(&"size"))
+		model.scale = model.scale * float(slot.get_meta(&"size"))  # (D894: on the building's own size)
 	elif model != null and place_id == &"farm":
 		apply_look(model, "building:%s" % slot.id)  # (D570: a farm building's size, on or under water)
 	ground_contact(model, "")

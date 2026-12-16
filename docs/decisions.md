@@ -9321,3 +9321,17 @@ picture with "have / need" under it (green, red when short; 10.0k past ten thous
 short; the new list's card uses it (coins, kokorozuke, planks, nails, rope). And the owner's next screenshot (the shore
 by the owned town still "Not your land yet": "still bug"): D891 gave a cell in no plot to the nearest plot, here the far
 bank (not bought), nearer than the town; now a cell in no plot is the player's when any plot they own is within 8 m.
+
+## D894 — A farm building the same size in hand and placed; the cow barn smaller (16 Dec 2026)
+The owner: "the cow barn shows bigger in hand than when placed: fix it; reduce the cow barn, it is too big; check the
+others". Placed, a farm building loses its yard, edge stones and banner pole (PlaceBase._place_scene, D252); in hand
+(build mode's `_model_of`) it kept them: they come off in hand too. FarmBuildingData.model_scale (1 as made): the cow
+barn 0.75 (its model 8.7 × 6.5 m, 4.8 m high, against 4–7 m and 1.6–3.6 m high for every other pen and workshop,
+measured from their .glb files), used in hand and placed (a player's size multiplies it). The others are kept. The
+owner's town hall over the path tiles: its footprint (5 × 4 cells) holds its model (9.3 × 8.0 m at 0.66) on paper:
+to be looked at in the game.
+
+## D895 — A milestone's pop-up claim asks first and never fails silently (16 Dec 2026)
+The owner's screenshot (Achievements: "The whole farm" still "Claim" after claiming it on its pop-up; the save: earned,
+not claimed): the pop-up's Claim now asks before the card closes, a refusal says why, and the window under it is
+refreshed (its card shows claimed at once).

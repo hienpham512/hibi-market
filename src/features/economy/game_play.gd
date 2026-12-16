@@ -11843,6 +11843,9 @@ func _earn(a: Array) -> void:
 				_sound(&"fanfare")
 				hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 8)
 				hud.toast(Money.t(tr("Claimed: +%d銭 +%d心付")) % [int(rc.data.coins), int(rc.data.kokoro)])
+			elif rc.error != &"cancelled":  # (D895: never silently: why it wasn't claimed)
+				hud.toast(_reason(rc.error))
+			_refresh_window()  # (D895, the owner: "claimed on the pop-up, why does it still show Claim?")
 		_show_overlay(card, card.closed)
 
 
