@@ -10188,8 +10188,10 @@ func _order_work(who: String, farm: FarmBase) -> void:
 	var need: Dictionary = MarketRules.keeper_needs(game)
 	if need.is_empty():
 		return
-	if bool((game.staff.get(who, {}) as Dictionary).get("rush", true)) and await _keeper_rush(who, need):
-		return  # (D499: one rush a turn, for what an order waits on)
+	# D927 (the owner: "the order keeper wastes rush money: first an empty plot or slot is used, no need to rush; goods
+	# in the storehouse fill the order; only then, when needed, rush"): the storehouse's goods went in above; now the
+	# usual work on a free plot, a free workshop slot, a pen; a rush only when none of it could be done this turn
+	var need_all: Dictionary = need.duplicate()
 	var grow: Dictionary = {}
 	for depth: int in 3:  # (a good's ingredients, and theirs: three steps down at most)
 		var next: Dictionary = {}
@@ -10229,7 +10231,10 @@ func _order_work(who: String, farm: FarmBase) -> void:
 		need = next
 		if need.is_empty():
 			break
-	await _grow_for(who, farm, grow)
+	if await _grow_for(who, farm, grow):
+		return
+	if bool((game.staff.get(who, {}) as Dictionary).get("rush", true)):
+		await _keeper_rush(who, need_all)  # (D499: one rush a turn, for what an order waits on: the last resort, D927)
 
 
 ## D431: the order keeper hands an order over: a customer's (deliver_order), a neighbour's (give_request), the order

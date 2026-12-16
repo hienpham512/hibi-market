@@ -9549,3 +9549,11 @@ marked (▶) and Go there to the next. The island chapters wait for their first 
 "Collect the landing's catch" can be done right after it: then a wait each time. The others (charter the ship, sail
 there, gather, trade, collect, prayers, level 20) were made clear by D915 and checked. test_chapter_order and
 test_island_rules follow.
+
+## D927 — The order keeper rushes last (16 Dec 2026)
+The owner: "the order keeper wastes rush money: if there are empty plots or slots, use them, no need to rush; if the
+goods needed are in the storehouse, fill the order; then, when needed, use rush". His turn: the storehouse's goods into
+the orders (D818), a finished order handed over, then his usual work (collect a done batch, collect or feed a pen,
+start a batch in a free workshop slot, harvest or sow a free plot); only when none of that could be done this turn does
+he rush (D499's rush, D722's room-making), once, for what an order still lacks. (It came before his usual work: a free
+plot or slot was passed over for a paid rush.)
