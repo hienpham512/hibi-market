@@ -10060,3 +10060,11 @@ own (the market's parts at the land office, the farm's at Tama's); wait while th
 early); when the float goes under and "!" shows, click or Space; click the water to cast again, Quit when done, the
 night light shows the shadows. The rare one adds: bigger shadows, a perfect strike; right-click reels in to try again.
 Seen: tools/smoke/d989_fish_steps.gd.
+
+## D990 — Fishing on the farm's stream: a natural first-person view (17 Dec 2026)
+The owner: "fishing on the farm, the rod and the float sit oddly, maybe because the stream is narrow: the view back a
+bit, natural; make it look better in first person". _fish_part: the float lands in the middle of the water on the
+line out (sampled across it; at most 3 m past the bank, never on a narrow stream's far bank) and the player stands a
+metre back on dry land (not when walking). FishingCast: the eyes at 1.9 m, 0.6 m behind the feet (2.3 m right over
+the edge before); the rod held low at the right, its tip 60 % of the way to a point a metre over the float (it stood
+high at the top of the view). Seen: tools/smoke/d990_farm_fishing.gd (the farm's river part: the float mid-stream).

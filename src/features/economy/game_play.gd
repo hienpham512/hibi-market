@@ -11958,7 +11958,32 @@ func _fish_part(farm: PlaceBase, part: String) -> void:
 		return
 	# (D665: the float lands a few metres out from the shore, toward the part's middle)
 	var out: Vector3 = Vector3(c2.x - stand.x, 0, c2.y - stand.z)
-	var into: Vector3 = stand + (out.normalized() * minf(out.length(), 4.0) if out.length() > 0.1 else Vector3.FORWARD * 3.0)
+	var dir: Vector3 = out.normalized() if out.length() > 0.1 else Vector3.FORWARD
+	var into: Vector3 = stand + dir * minf(out.length(), 4.0)
+	# D990 (the owner: "fishing on the farm: the rod and the float sit oddly, the stream is narrow: the view a little
+	# back, natural"): the float in the middle of the water on that line (at most 3 m past the bank: a narrow stream's
+	# middle, never its far bank), and the player a metre back from the edge, on dry land
+	var terrain: WorldTerrain = farm.terrain
+	if terrain != null:
+		var wet_from: float = -1.0
+		var wet_to: float = -1.0
+		var t: float = 0.0
+		while t <= 9.0:
+			var q: Vector3 = stand + dir * t
+			var wet: bool = terrain.height(q.x, q.z) < LookDev.WATER_LEVEL - 0.08
+			if wet and wet_from < 0.0:
+				wet_from = t
+			if wet:
+				wet_to = t
+			elif wet_from >= 0.0:
+				break
+			t += 0.1
+		if wet_from >= 0.0:
+			into = stand + dir * minf((wet_from + wet_to) * 0.5, wet_from + 3.0)
+		if walk == null or not walk.active:
+			var back: Vector3 = stand - dir * 1.0
+			if terrain.height(back.x, back.z) >= LookDev.WATER_LEVEL:
+				stand = back
 	await _play_cast(farm, key, water, stand, into, true)
 
 

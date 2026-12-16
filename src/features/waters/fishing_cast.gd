@@ -86,10 +86,13 @@ func _ready() -> void:
 	_rod_tip = hand + dir * 1.7 + Vector3(0, 1.2, 0)
 	if first_person:  # (the eyes a step back on the shore; the rod from the bottom right of the view out over the water)
 		var side: Vector3 = dir.cross(Vector3.UP).normalized()
-		# (D699: the eyes above the shore's reeds, as if on the bank, looking down at the float)
-		_eye = stand + Vector3(0, 2.3, 0) - dir * 0.2
-		hand = _eye + dir * 0.55 + side * 0.3 - Vector3(0, 0.6, 0)
-		_rod_tip = hand + dir * 1.9 - side * 0.12 + Vector3(0, 0.35, 0)  # (its tip in view, above the float)
+		# (D699: the eyes above the shore's reeds, as if on the bank, looking down at the float; D990, the owner: "the rod
+		# and the float sit oddly: the view a little back, natural": a person's eye height, half a step behind the feet,
+		# the rod held low at the right and reaching out, its tip above the water short of the float)
+		_eye = stand + Vector3(0, 1.9, 0) - dir * 0.6
+		hand = _eye + dir * 0.6 + side * 0.32 - Vector3(0, 0.72, 0)
+		var above_float := Vector3(into.x, LookDev.WATER_LEVEL + 1.0, into.z)
+		_rod_tip = hand + (above_float - hand) * 0.6 - side * 0.08  # (its tip in view, over the water short of the float)
 		_was_cam = get_viewport().get_camera_3d()
 		_cam = Camera3D.new()
 		_cam.fov = 62.0
