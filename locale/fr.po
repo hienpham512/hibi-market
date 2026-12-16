@@ -2568,9 +2568,6 @@ msgstr "C'est fait !"
 msgid "Done!"
 msgstr "Terminé !"
 
-msgid "Done! Claim the reward on the chapter card."
-msgstr "Fait ! Récupérez la récompense sur la carte du chapitre."
-
 msgid "Done: claim it here or on the card."
 msgstr "Fait : réclamez-le ici ou sur la carte."
 

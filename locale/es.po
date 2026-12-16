@@ -2568,9 +2568,6 @@ msgstr "¡Listo ya!"
 msgid "Done!"
 msgstr "¡Hecho!"
 
-msgid "Done! Claim the reward on the chapter card."
-msgstr "¡Hecho! Recoge la recompensa en la tarjeta del capítulo."
-
 msgid "Done: claim it here or on the card."
 msgstr "Hecho: reclámalo aquí o en la tarjeta."
 

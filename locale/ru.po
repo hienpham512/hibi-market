@@ -2568,9 +2568,6 @@ msgstr "Готово!"
 msgid "Done!"
 msgstr "Готово!"
 
-msgid "Done! Claim the reward on the chapter card."
-msgstr "Готово! Заберите награду на карточке главы."
-
 msgid "Done: claim it here or on the card."
 msgstr "Готово: заберите здесь или на карточке."
 

@@ -2568,9 +2568,6 @@ msgstr "马上完成！"
 msgid "Done!"
 msgstr "完成！"
 
-msgid "Done! Claim the reward on the chapter card."
-msgstr "完成！在章节卡上领取奖励。"
-
 msgid "Done: claim it here or on the card."
 msgstr "已完成：在这里或卡片上领取。"
 
