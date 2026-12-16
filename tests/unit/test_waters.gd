@@ -14,7 +14,7 @@ func _setup() -> void:
 	game = GameState.new()
 	game.saving = false
 	game.load_data()
-	game.coins = 5000
+	game.coins = 50000
 	game.level = 12
 	game.today = DayRecord.fresh(0)
 	backend = LocalBackend.new()
@@ -33,7 +33,7 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 func test_waters_open_in_order() -> void:
 	_setup()
 	assert_eq(_ask(&"open_water", {"water": "lake"}).error, &"water_closed", "the river first")
-	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 5000 - 300, "the river")
+	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 50000 - int(MarketRules.WATERS["river"][1]), "the river")
 	assert_true(_ask(&"open_water", {"water": "lake"}).accepted, "then the lake")
 	game.level = 10
 	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 12")

@@ -263,7 +263,7 @@ func test_the_pond_raises_each_open_waters_fish() -> void:
 	_setup()
 	game.farm_built["fish_pond"] = true
 	game.level = 12
-	game.coins = 5000
+	game.coins = 50000
 	game.add_item(&"soybeans", 10)
 	var nori: ItemData = game.items[&"nori"]
 	var onigiri: ItemData = game.items[&"onigiri"]

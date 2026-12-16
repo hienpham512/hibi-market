@@ -9048,3 +9048,9 @@ picture (the craft table) come with it.
 ## D855 — Chapter 5: feed your animals 3 times (16 Dec 2026)
 The owner's screenshot (chapter 5, "Feed your animals 5 times"): "3 times is enough". c5_feed's target is 3 (with D851
 a coop's three chickens fed at once count 3).
+
+## D856 — Water five times dearer, on the farm and in the market (16 Dec 2026)
+The owner: "increase the price of water ×5, both farm and market". `MarketRules.WATERS` (one table for every water
+part, the farm's and the market's, and for opening a water): the river 1500銭 (was 300), the lake 4500 (900), the sea
+10000 (2000); the levels stay 4, 8 and 12. Parts already bought stay bought. The tests that open waters were given the
+coins.
