@@ -9217,3 +9217,10 @@ The owner's screenshot (the Azuki beans' details: where it comes from, sold at, 
 also has an instruction, clickable, to the priority window". The last of a good's "where" rows: "Make it a priority:
 on sale, or first in line" opens Priority on the good's own tab (a crop: Crops; a fruit: Orchard; a workshop's good:
 Workshops; an animal's: Animals; else the market's sale), its card blinking (`open_priority(tab, blink)`).
+
+## D880 — "Get it" always on a good's task; the farm's own workshops counted (16 Dec 2026)
+The owner's screenshots ("Sell 8 Matcha": no Get it, "Made at: Tea Roaster. Buy one…"; "Sell 5 Imo yōkan": Get it,
+yet "Made at: Sweets Kitchen. Buy one…" while it is being made there): "still no Get it button like this one". Get it
+showed only while the storehouse had none: it shows on every make, grow and sell task now. D878's "Where to make
+more" took only the workshops bought (farm_built): the farm's own (the sweets kitchen, the tea roaster…) count now
+(a farm building not bought is not in the layout at all), so their "Make at …" buttons show.

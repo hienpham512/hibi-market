@@ -12457,7 +12457,7 @@ func _task_go_list(t: Dictionary) -> Array:
 				_go_store(6 if MarketRules.ANIMALS.has(item) else 5, fname)])
 		"make_item", "grow_item", "sell_item":
 			var fix: Dictionary = short_fix(item)
-			if game.count(StringName(item)) <= 0 or String(t.kind) != "sell_item":
+			if true:  # (D880, the owner: "still no Get it button" (Matcha, 3 in the storehouse): always, more is always welcome)
 				var fix_go: Callable = fix.go
 				goes.append([tr("Get it"), String(fix.icon), func() -> void:
 					close_window()
@@ -12695,7 +12695,9 @@ func _where_to_make(w: CatalogWindow, id: String) -> void:
 		var slot: BuildingSlot = null
 		if farm != null and farm.layout != null:
 			for b: BuildingSlot in farm.layout.buildings:
-				if MarketRules.base_of(String(b.id)) == ws and game.farm_built.has(String(b.id)):
+				# (D880: the farm's own workshops (not bought) count too: only a site not built yet doesn't)
+				if MarketRules.base_of(String(b.id)) == ws and not b.has_meta(&"site") \
+						and (game.farm_built.has(String(b.id)) or not MarketRules.FARM_BUILD.has(MarketRules.base_of(String(b.id)))):
 					slot = b
 					break
 		var ws_name: String = tr(String(FARM_NAMES.get(ws, GamePlay.plain_words(ws))))
