@@ -6300,6 +6300,9 @@ msgstr "Выложить 5 товаров в лавку"
 msgid "Put back"
 msgstr "Убрать"
 
+msgid "Put first"
+msgstr "Вперёд"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Выложите товары на полку: покупатели встают в очередь и покупают по одному.\nПолоска над лавкой показывает ход продажи. Если очередь длинная, люди уходят: улучшите лавку или откройте ещё одну."
 

@@ -6300,6 +6300,9 @@ msgstr "Bày 5 món hàng lên sạp"
 msgid "Put back"
 msgstr "Cất"
 
+msgid "Put first"
+msgstr "Đưa lên đầu"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng người.\nThanh phía trên quầy cho thấy tiến độ bán. Hàng dài thì có người bỏ đi: hãy nâng cấp quầy hoặc mở thêm quầy."
 

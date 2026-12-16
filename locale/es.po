@@ -6300,6 +6300,9 @@ msgstr "Poner 5 productos en un puesto"
 msgid "Put back"
 msgstr "Guardar"
 
+msgid "Put first"
+msgstr "Poner primero"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Pon productos en el estante: los clientes hacen cola y compran de uno en uno.\nLa barra sobre el puesto muestra la venta en curso. Una cola larga hace que la gente se vaya: mejora el puesto o abre otro."
 

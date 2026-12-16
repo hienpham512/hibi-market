@@ -6300,6 +6300,9 @@ msgstr "屋台に品物を5つ並べる"
 msgid "Put back"
 msgstr "しまう"
 
+msgid "Put first"
+msgstr "先頭へ"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "品物を棚に並べると、お客さんが並んで一人ずつ買っていきます。\n屋台の上のゲージが販売の進み具合です。列が長いと帰ってしまう人も。屋台を強化するか、もう一軒開きましょう。"
 

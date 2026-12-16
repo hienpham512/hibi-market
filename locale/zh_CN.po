@@ -6300,6 +6300,9 @@ msgstr "在摊位摆上5件货品"
 msgid "Put back"
 msgstr "收回"
 
+msgid "Put first"
+msgstr "放到最前"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位上方的进度条显示当前的销售进度。队伍太长会有人离开：升级摊位或再开一家。"
 

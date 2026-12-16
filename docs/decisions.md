@@ -9268,3 +9268,7 @@ The owner's screenshot (a stall's Setup: "The shelf is full: lower a good to 0 t
 clickable on a full shelf: a tap takes the first good off (as lowering it to 0 does: the same plan, without it) and
 puts this one on; the line says "a tap takes the place of the first, <name>", each button's tooltip which good it
 replaces.
+
+## D887 — A shelf's goods: "Put first" instead of their number (16 Dec 2026)
+The owner's screenshot (a stall's Setup: each good with its number 1–5): "change the number to Put first". The number
+button (a tap moved the good to the front) says "Put first" now; the first good's, dim, says "First".
