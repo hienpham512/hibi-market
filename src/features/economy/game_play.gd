@@ -2096,7 +2096,7 @@ func _unhandled_input(event: InputEvent) -> void:
 const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"buy_sapling", &"expand_pen",
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm",
 	&"buy_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
-	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order",
+	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"change_order",  # (D924: rush without a card)
 	&"upgrade_house"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]

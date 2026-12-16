@@ -9525,3 +9525,7 @@ seen in the game.)
 The owner's screenshots (Priority's grow tabs: "Helpers first" and "Priority…" at different places row by row): "the
 buttons are not aligned". "Helpers first" (★ or not) and "Priority order…" are 150 wide, "Priority…" 130; a row with
 no Priority… keeps its empty place, so every row's buttons stand in the same two columns.
+
+## D924 — Rush without a confirmation card (16 Dec 2026)
+The owner: "rush doesn't need a confirmation window". `rush` is out of CONFIRM_ACTIONS: a Rush button pays and
+finishes at once (rush_pen and rush_factory never asked).
