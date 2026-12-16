@@ -183,7 +183,15 @@ func _add_swimmer(path: String, anchor: Vector3, radius: float, rng: RandomNumbe
 	else:
 		for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
 			(mi as MeshInstance3D).material_override = _koi_material
-			(mi as MeshInstance3D).set_instance_shader_parameter(&"phase", rng.randf() * TAU)
+		# (D957: a koi's 7 parts (body, fins, eyes) one mesh: 90 koi were ~630 pieces drawn; the swim is in the shader, by
+		# the vertex's place along the body, the same in the joined mesh)
+		MeshMerge.merge(f)
+		var phase: float = rng.randf() * TAU
+		for mi2: Node in f.find_children("*", "MeshInstance3D", true, false):
+			if (mi2 as MeshInstance3D).material_override == null and (mi2 as MeshInstance3D).mesh != null \
+					and (mi2 as MeshInstance3D).mesh.surface_get_material(0) == null:
+				(mi2 as MeshInstance3D).material_override = _koi_material
+			(mi2 as MeshInstance3D).set_instance_shader_parameter(&"phase", phase)
 	var ways := Vector4(rng.randf_range(0.05, 0.11), rng.randf_range(0.07, 0.13), rng.randf() * TAU, rng.randf_range(0.7, 1.2))
 	# (D953: its meshes found once, not every frame)
 	_swimmers.append([f, anchor, radius, ways, depth, is_duck, [] if is_duck else f.find_children("*", "MeshInstance3D", true, false)])

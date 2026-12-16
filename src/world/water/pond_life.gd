@@ -103,7 +103,10 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 		f.scale = Vector3.ONE * rng.randf_range(0.8, 1.45)  # (each koi its own size)
 		for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
 			(mi as MeshInstance3D).material_override = _koi_material
-			(mi as MeshInstance3D).set_instance_shader_parameter(&"phase", rng.randf() * TAU)
+		MeshMerge.merge(f)  # (D957: its 7 parts one mesh)
+		var phase: float = rng.randf() * TAU
+		for mi2: Node in f.find_children("*", "MeshInstance3D", true, false):
+			(mi2 as MeshInstance3D).set_instance_shader_parameter(&"phase", phase)
 		_fish.append(f)
 		_fish_meshes.append(f.find_children("*", "MeshInstance3D", true, false))  # (D456: found once, not every frame)
 		_ways.append(Vector4(rng.randf_range(0.11, 0.19), rng.randf_range(0.14, 0.24), rng.randf() * TAU, rng.randf_range(0.8, 1.25)))

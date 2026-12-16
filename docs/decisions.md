@@ -9789,3 +9789,11 @@ often the figure on a roof or a fern on a ridge) stays whole and out of the colo
 its roof and figure as before. Compared on and off (tools/smoke/d956_compare.gd, the same view at noon): the same
 picture, the market street 2,097 → 1,411 draw calls, the farm 663 → 572, the triangles the same; the market's pieces
 in all 5,750 → 3,750. MeshMerge.colour_join turns it off. 473 tests pass, smoke play clean.
+
+## D957 — Koi joined into one mesh each (16 Dec 2026)
+The owner: "continue". The river's 90 koi (and the farm ponds') were 7 meshes each (body, fins, eyes: ~630 pieces in
+the market); each is now joined as it is made (MeshMerge; no part offsets, one swim material, the swim in the shader by
+the vertex's place along the body: the same), its phase on the joined mesh. Market pieces 3,750 → 3,371. A customer's
+arrival measured (tools/smoke/d957_spawn.gd): ~4 ms in all, the character itself 0.5 ms: not the hitch. Market on the
+owner's save now (perf_spikes, two runs): median 10.6–12.7 ms (was 16–17 before D955–D957), frames over 25 ms 12–38
+in 2,400 (was 105–200).
