@@ -9170,3 +9170,14 @@ mark dropped, so it plays when the chapter really starts; its goals' progress ke
 The owner: "remove going to the area and showing them working after hiring a helper or staff: just the pop-up is
 enough". After the welcome card the staff are refreshed (they are there at once) and nothing more: the view stays and
 the window stays open. `_show_new_staff` (D853, D864) is no longer called.
+
+## D873 — Night fishing lights, a rod that casts and pulls, and zoom on a laptop's trackpad (16 Dec 2026)
+The owner: "at night it's too hard to see when fishing: add a light glowing on the rod; a real animation to pull up
+and cast the rod, as in real fishing; and why can't I zoom in and out on a laptop?". FishingCast: the rod turns at
+the hand now (a grip, a tapering length; `_rod_pitch` tweened): the cast swings it back over the shoulder, whips it
+forward (the float leaves on the whip and flies out in an arc), and it settles with a spring; each nibble nods its
+tip, the bite pulls it down jerking; a strike yanks it up and holds it high while the fish fights, a miss lifts it
+and lets it down. A lamp at its tip (a warm light, 4.5 m) and the float's glowing top (with a small green light on
+the water) brighten as night falls (the place's lantern_glow). The trackpad: MarketCamera's two-finger swipe zooms up
+and down like a wheel (sideways it still moves the view), the pinch is stronger; fishing takes the pinch and the
+two-finger swipe too. Not tried in the game yet (the owner was playing).

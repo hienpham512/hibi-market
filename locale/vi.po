@@ -2442,8 +2442,8 @@ msgstr "Xuống bờ sông"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "Kéo để nhìn quanh · lăn chuột để phóng to"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "Kéo để nhìn quanh · lăn chuột hoặc chụm hai ngón để phóng to"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Kéo để di chuyển · %s xoay, Shift+%s xoay lại · %s %s cỡ · %s cất · %s bán"

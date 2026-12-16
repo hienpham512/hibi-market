@@ -2442,8 +2442,8 @@ msgstr "Hacia el río"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Arrastra sobre las piezas · Esc cancela"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "Arrastra para mirar alrededor · rueda para acercar"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "Arrastra para mirar alrededor · rueda o pellizco para acercar"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Arrastra para mover · %s girar, Mayús+%s al revés · %s %s tamaño · %s guardar · %s vender"

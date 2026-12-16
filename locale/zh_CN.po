@@ -2442,8 +2442,8 @@ msgstr "来到河边"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "拖动环顾四周 · 滚轮缩放"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "拖动环顾四周 · 滚轮或双指缩放"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "拖动移动 · %s 旋转，Shift+%s 反向 · %s %s 大小 · %s 收回 · %s 卖掉"

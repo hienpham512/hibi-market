@@ -2442,8 +2442,8 @@ msgstr "강으로"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "드래그로 둘러보기 · 휠로 확대/축소"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "드래그로 둘러보기 · 휠이나 핀치로 확대/축소"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "끌어서 옮기기 · %s 돌리기, Shift+%s 반대로 · %s %s 크기 · %s 넣기 · %s 팔기"

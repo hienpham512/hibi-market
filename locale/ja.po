@@ -2442,8 +2442,8 @@ msgstr "川へ"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "ドラッグで見回す · ホイールでズーム"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "ドラッグで見回す · ホイールかピンチでズーム"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "ドラッグで動かす · %s 回す、Shift+%s 戻す · %s %s 大きさ · %s しまう · %s 売る"

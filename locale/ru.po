@@ -2442,8 +2442,8 @@ msgstr "К реке"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "Перетащите, чтобы осмотреться · колесо — масштаб"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "Перетащите, чтобы осмотреться · колесо или щипок — масштаб"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Тяните, чтобы двигать · %s повернуть, Shift+%s обратно · %s %s размер · %s убрать · %s продать"

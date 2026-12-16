@@ -2442,8 +2442,8 @@ msgstr "Hinunter zum Fluss"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Über die Teile ziehen · Esc bricht ab"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "Ziehen zum Umsehen · Mausrad zum Zoomen"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "Ziehen zum Umsehen · Mausrad oder Zwei-Finger-Geste zum Zoomen"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Ziehen zum Bewegen · %s drehen, Umschalt+%s zurück · %s %s Größe · %s zurücklegen · %s verkaufen"

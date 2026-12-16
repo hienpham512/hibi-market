@@ -2442,8 +2442,8 @@ msgstr "Giù al fiume"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Trascina sui pezzi da copiare · Esc annulla"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "Trascina per guardarti intorno · rotellina per lo zoom"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "Trascina per guardarti intorno · rotellina o pizzico per lo zoom"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Trascina per spostare · %s ruota, Maiusc+%s indietro · %s %s misura · %s riponi · %s vendi"

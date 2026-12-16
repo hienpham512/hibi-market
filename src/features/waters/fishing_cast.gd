@@ -61,6 +61,16 @@ var _press_at: Vector2 = Vector2.ZERO
 var _cast_b: Button
 var _said: String = ""
 var _bite_tw: Tween
+## D873 (the owner: "at night it's too hard to see when fishing: a light glowing on the rod; a real animation to cast
+## and to pull up the rod, as in real fishing"): the rod turns at the hand (`_rod_pitch`: raised +, dipped −, tweened);
+## a lamp at its tip and the float's glowing top light the water, brighter as night falls.
+var _rod_pivot: Node3D
+var _rod_rest: Basis
+var _rod_len: float = 1.0
+var _rod_pitch: float = 0.0
+var _tip_light: OmniLight3D
+var _float_light: OmniLight3D
+var _glow_mat: StandardMaterial3D
 const LOOK_YAW: float = 1.4     # (radians each way)
 const LOOK_PITCH: float = 0.6
 const FOV_MIN: float = 28.0
@@ -90,12 +100,19 @@ func _ready() -> void:
 		_cam.make_current()
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.42, 0.28, 0.15)
-	_stick(hand, _rod_tip, 0.016 if first_person else 0.028, wood)
+	_make_rod(hand, _rod_tip, 0.016 if first_person else 0.028, wood)
 	_float_holder = Node3D.new()
 	add_child(_float_holder)
 	_float_holder.global_position = Vector3(into.x, LookDev.WATER_LEVEL + 0.03, into.z)
 	_float = _make_float()
 	_float_holder.add_child(_float)
+	_float_light = OmniLight3D.new()  # (D873: the float's glow on the water round it)
+	_float_light.light_color = Color(0.75, 1.0, 0.6)
+	_float_light.omni_range = 1.6
+	_float_light.light_energy = 0.0
+	_float_light.shadow_enabled = false
+	_float_holder.add_child(_float_light)
+	_float_light.position = Vector3(0, 0.25, 0)
 	_line = MeshInstance3D.new()
 	var lm := StandardMaterial3D.new()
 	lm.albedo_color = Color(0.95, 0.95, 0.9)
@@ -137,17 +154,26 @@ func _start_round() -> void:
 		_cast_b.visible = false
 	if _hint != null:
 		_hint.text = tr("Wait for the bite, then click!  (right-click: reel in)")
-	# (D858: the float flies out from the rod's tip in an arc and lands with a splash)
-	var from: Vector3 = _rod_tip - _float_holder.global_position
+	# (D858: the float flies out from the rod's tip in an arc and lands with a splash; D873: the rod swung back over the
+	# shoulder, then whipped forward, the float leaving on the whip, the rod settling as it lands)
+	_float.position = _rod_tip - _float_holder.global_position
+	var swing := create_tween()
+	swing.tween_property(self, "_rod_pitch", 1.0, 0.34).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	swing.tween_property(self, "_rod_pitch", -0.2, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	swing.tween_property(self, "_rod_pitch", 0.0, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	var hold_on_tip := func(_f: float) -> void:  # (the float rides the tip while the rod goes back)
+		_float.position = _rod_tip - _float_holder.global_position
 	var arc := func(f: float) -> void:
-		_float.position = from.lerp(Vector3.ZERO, f) + Vector3(0, sin(f * PI) * 0.8, 0)
+		var from: Vector3 = _rod_tip - _float_holder.global_position
+		_float.position = from.lerp(Vector3.ZERO, f) + Vector3(0, sin(f * PI) * 0.9, 0)
 	var land := func() -> void:
 		_ripple(_float_holder.global_position, 0.9)
 		_drops(_float_holder.global_position, 5, 0.6)
 	var fly := create_tween()
-	fly.tween_method(arc, 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fly.tween_method(hold_on_tip, 0.0, 1.0, 0.42)
+	fly.tween_method(arc, 0.0, 1.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	fly.tween_callback(land)
-	_wait_then(_rng.randf_range(1.8, 4.2), _approach)
+	_wait_then(_rng.randf_range(2.2, 4.6), _approach)
 
 
 ## D699: cast again (the view kept): the next fish's shadow size.
@@ -187,6 +213,7 @@ func _cast_now() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_pose_rod()
 	if _float != null and _phase in ["wait", "approach", "nibble"]:
 		_float.position.y = sin(_t * 2.4) * 0.025
 	_draw_line()
@@ -261,6 +288,7 @@ func _bite() -> void:
 	for k: int in 4:
 		var off := Vector3(_rng.randf_range(-0.09, 0.09), -0.3 + _rng.randf_range(-0.05, 0.03), _rng.randf_range(-0.09, 0.09))
 		_bite_tw.tween_property(_float, "position", off, 0.09)
+		_bite_tw.parallel().tween_property(self, "_rod_pitch", -0.16 + _rng.randf_range(-0.05, 0.05), 0.09)  # (D873: pulled down, jerking)
 		_bite_tw.parallel().tween_property(_shadow, "rotation:y", _shadow.rotation.y + (0.25 if k % 2 == 0 else -0.25), 0.09)
 	_bite_tw.tween_callback(func() -> void: _ripple(_float_holder.global_position, 0.8))
 	_mark.visible = true
@@ -284,11 +312,13 @@ func _peck(depth: float) -> void:
 	var t := create_tween()
 	t.tween_property(_shadow, "global_position", Vector3(mouth.x, y, mouth.z), 0.13).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_float, "position:y", -depth, 0.1)
+	t.parallel().tween_property(self, "_rod_pitch", -depth * 0.6, 0.1)  # (D873: the tip nods)
 	t.tween_callback(func() -> void:
 		_ripple(centre, 0.5)
 		_face(centre))
 	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_float, "position:y", 0.0, 0.3)
+	t.parallel().tween_property(self, "_rod_pitch", 0.0, 0.3)
 	t.tween_callback(func() -> void: _face(centre))
 
 
@@ -321,7 +351,18 @@ func _end(result: String) -> void:
 		var t := create_tween()
 		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.6)
 		t.parallel().tween_property(_shadow.material_override, "albedo_color:a", 0.0, 0.6)
-	elif result in ["perfect", "good"]:
+	if result in ["perfect", "good"]:  # (D873: the rod yanked up and held high, the fish fighting, then let down)
+		var pull := create_tween()
+		pull.tween_property(self, "_rod_pitch", 0.85, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		for k: int in 4:
+			pull.tween_property(self, "_rod_pitch", 0.7 if k % 2 == 0 else 0.85, 0.12)
+		pull.tween_interval(1.0)
+		pull.tween_property(self, "_rod_pitch", 0.15, 0.6).set_trans(Tween.TRANS_SINE)
+	elif result in ["early", "late", "cancel"]:  # (a lift that finds nothing, the rod settling)
+		var lift := create_tween()
+		lift.tween_property(self, "_rod_pitch", 0.45, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		lift.tween_property(self, "_rod_pitch", 0.0, 0.7).set_trans(Tween.TRANS_SINE)
+	if result in ["perfect", "good"]:
 		_ripple(_float_holder.global_position, 1.6)
 		_drops(_float_holder.global_position, 8, 0.9)
 		_float.position = Vector3(0, -0.3, 0)  # (held under, the fish fighting, until it comes up)
@@ -441,7 +482,7 @@ func _make_screen() -> void:
 	_cast_b.visible = false
 	_cast_b.pressed.connect(_cast_now)
 	_layer.add_child(_cast_b)
-	var tip: Label = UiStyle.label(tr("Drag to look around · wheel to zoom"), 9, Color(UiPanel.TEXT, 0.6))
+	var tip: Label = UiStyle.label(tr("Drag to look around · wheel or pinch to zoom"), 9, Color(UiPanel.TEXT, 0.6))
 	tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tip.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	tip.position = Vector2(24, 30)
@@ -475,6 +516,16 @@ func _screen_input(e: InputEvent) -> void:
 						_strike()  # (too early)
 		elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed and _phase in ["wait", "approach", "nibble", "bite"]:
 			_end("cancel")
+		return
+	if e is InputEventMagnifyGesture:  # (D873: a laptop's trackpad: pinch zooms)
+		_zoom((1.0 - (e as InputEventMagnifyGesture).factor) * 40.0)
+		return
+	if e is InputEventPanGesture:  # (two fingers: up and down zoom, sideways turn the view)
+		var pg := e as InputEventPanGesture
+		if absf(pg.delta.y) >= absf(pg.delta.x):
+			_zoom(pg.delta.y * 1.5)
+		else:
+			_turn(-pg.delta.x * 0.03, 0.0)
 		return
 	var mm := e as InputEventMouseMotion
 	if mm != null and (_pressing or (mm.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0):
@@ -625,6 +676,11 @@ func _make_float() -> Node3D:
 		m.mesh = ball
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = part[0]
+		if float(part[2]) > 0.0:  # (D873: its top glows, as a night float's light stick: seen in the dark)
+			mat.albedo_color = Color(0.8, 1.0, 0.55)
+			mat.emission_enabled = true
+			mat.emission = Color(0.6, 1.0, 0.4)
+			mat.emission_energy_multiplier = 1.6
 		m.material_override = mat
 		m.position.y = float(part[2])
 		root.add_child(m)
@@ -647,6 +703,85 @@ func _draw_line() -> void:
 		prev = p
 	im.surface_end()
 	_line.mesh = im
+
+
+## D873: the rod at the hand: its butt (a darker grip), its tapering length out to the tip, a small lamp at the tip.
+func _make_rod(hand: Vector3, tip: Vector3, radius: float, wood: Material) -> void:
+	_rod_pivot = Node3D.new()
+	add_child(_rod_pivot)
+	_rod_pivot.global_position = hand
+	_rod_pivot.look_at(tip, Vector3.UP)
+	_rod_rest = _rod_pivot.global_basis
+	_rod_len = hand.distance_to(tip)
+	var body := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius * 0.35  # (the tip end: thin)
+	cyl.bottom_radius = radius
+	cyl.height = _rod_len
+	body.mesh = cyl
+	body.material_override = wood
+	body.rotation.x = -PI * 0.5  # (its length along -Z, toward the tip)
+	body.position = Vector3(0, 0, -_rod_len * 0.5)
+	_rod_pivot.add_child(body)
+	var grip := MeshInstance3D.new()
+	var gc := CylinderMesh.new()
+	gc.top_radius = radius * 1.5
+	gc.bottom_radius = radius * 1.6
+	gc.height = _rod_len * 0.18
+	grip.mesh = gc
+	var gm := StandardMaterial3D.new()
+	gm.albedo_color = Color(0.16, 0.1, 0.07)
+	grip.material_override = gm
+	grip.rotation.x = -PI * 0.5
+	grip.position = Vector3(0, 0, -_rod_len * 0.09)
+	_rod_pivot.add_child(grip)
+	var lamp := MeshInstance3D.new()  # (a little glowing lamp at the tip, as night anglers clip on)
+	var ball := SphereMesh.new()
+	ball.radius = radius * 1.4
+	ball.height = radius * 2.8
+	lamp.mesh = ball
+	_glow_mat = StandardMaterial3D.new()
+	_glow_mat.albedo_color = Color(1.0, 0.9, 0.55)
+	_glow_mat.emission_enabled = true
+	_glow_mat.emission = Color(1.0, 0.85, 0.45)
+	_glow_mat.emission_energy_multiplier = 2.0
+	lamp.material_override = _glow_mat
+	lamp.position = Vector3(0, 0, -_rod_len)
+	_rod_pivot.add_child(lamp)
+	_tip_light = OmniLight3D.new()
+	_tip_light.light_color = Color(1.0, 0.82, 0.55)
+	_tip_light.omni_range = 4.5
+	_tip_light.light_energy = 0.0
+	_tip_light.shadow_enabled = false
+	_tip_light.position = Vector3(0, 0.05, -_rod_len)
+	_rod_pivot.add_child(_tip_light)
+
+
+## D873: the rod's pose (its rest, raised or dipped by `_rod_pitch`), the tip where the line starts, the lights by the
+## night (night_glow: 0 by day, 1 at night).
+func _pose_rod() -> void:
+	if _rod_pivot == null:
+		return
+	var side: Vector3 = _rod_rest.x.normalized()
+	_rod_pivot.global_basis = _rod_rest.rotated(side, _rod_pitch)
+	_rod_tip = _rod_pivot.global_transform * Vector3(0, 0, -_rod_len)
+	var night: float = 0.0  # (the place's lights: 0 by day, 1 at night, as the lanterns see it)
+	var pl := get_parent() as PlaceBase
+	if pl != null and pl.lighting != null and pl.lighting.current != null:
+		night = clampf(pl.lighting.current.lantern_glow, 0.0, 1.0)
+	if _tip_light != null:
+		_tip_light.light_energy = lerpf(0.15, 2.2, night)
+	if _float_light != null:
+		_float_light.light_energy = lerpf(0.0, 1.4, night)
+	if _glow_mat != null:
+		_glow_mat.emission_energy_multiplier = lerpf(0.6, 3.0, night)
+
+
+## D873: the rod swung to `pitch` (radians: + raised), over `time`.
+func _rod_to(pitch: float, time: float, trans: Tween.TransitionType = Tween.TRANS_SINE) -> Tween:
+	var tw := create_tween()
+	tw.tween_property(self, "_rod_pitch", pitch, time).set_trans(trans).set_ease(Tween.EASE_OUT)
+	return tw
 
 
 func _stick(a: Vector3, b: Vector3, radius: float, mat: Material) -> void:

@@ -2442,8 +2442,8 @@ msgstr "Vers la rivière"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Glissez sur les pièces à copier · Échap annule"
 
-msgid "Drag to look around · wheel to zoom"
-msgstr "Glisser pour regarder autour · molette pour zoomer"
+msgid "Drag to look around · wheel or pinch to zoom"
+msgstr "Glisser pour regarder autour · molette ou pincement pour zoomer"
 
 msgid "Drag to move · %s turn, Shift+%s turn back · %s %s size · %s put back · %s sell"
 msgstr "Glissez pour déplacer · %s tourner, Maj+%s dans l'autre sens · %s %s taille · %s ranger · %s vendre"
