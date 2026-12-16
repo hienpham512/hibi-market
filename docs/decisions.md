@@ -9394,3 +9394,8 @@ The owner's screenshot (Your places, Shops: "On its shelf: n"): "show the level 
 name with "Lv n", under it "Shelf n · 1 seller / n sellers / no seller"; a pen's: "Lv n" (its size), its animals and
 "a keeper / no keeper" (an animal keeper); a workshop's: "Lv n" (its step), what it makes and whether a factory keeper
 or its own worker is on it.
+
+## D905 — Goods on sale go on the shelf first (16 Dec 2026)
+The owner's screenshot (a stall's Setup, Soybeans −20%): "when Fill shelf is clicked, the goods on sale always first".
+Fill shelf orders the goods on sale first (the bigger sale first), then the special, then as before; a seller filling an
+empty place or swapping a sold-out good picks a good on sale first too, then the dearest (`_better_pick`).

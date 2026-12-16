@@ -1445,7 +1445,7 @@ func _helpers_restock() -> void:
 				var best: ItemData = null
 				for item: ItemData in game.items.values():
 					if String(item.store) == game.family_of(key) and not planned.has(String(item.id)) \
-							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and (best == null or item.price > best.price):
+							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and _better_pick(item, best):
 						best = item
 				if best != null:
 					var sw: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": gone,
@@ -1459,7 +1459,7 @@ func _helpers_restock() -> void:
 				var pick: ItemData = null
 				for item: ItemData in game.items.values():
 					if String(item.store) == game.family_of(key) and not listed.has(String(item.id)) \
-							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and (pick == null or item.price > pick.price):
+							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and _better_pick(item, pick):
 						pick = item
 				if pick != null:
 					var fill: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": "",
@@ -5176,6 +5176,15 @@ func _lasts_text(store: String, total: int) -> String:
 ## first"): every good this place sells that there is some of (on the shelf or in the storehouse), the ones on special
 ## first (the bigger special first), then those already on the shelf (in their order), then the rest by how many there
 ## are; as many as the shelf has places, each at the most a place holds (or all there is).
+## D905: which good a seller puts out first: one on sale (the bigger sale), then the dearest.
+func _better_pick(item: ItemData, than: ItemData) -> bool:
+	if than == null:
+		return true
+	var a: int = PriorityRules.sale_pct(game, String(item.id))
+	var b: int = PriorityRules.sale_pct(game, String(than.id))
+	return a > b if a != b else item.price > than.price
+
+
 func _restock_all(slot: BuildingSlot) -> void:
 	var store := String(slot.id)
 	var space: Vector2i = MarketRules.room(game, store, slot.level)
@@ -5190,6 +5199,11 @@ func _restock_all(slot: BuildingSlot) -> void:
 		if String(item.store) == game.family_of(store) and int(have.call(String(item.id))) > 0:
 			goods.append(item)
 	goods.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		# (D905, the owner: "Fill shelf: the goods on sale always first", the bigger sale first)
+		var pa: int = PriorityRules.sale_pct(game, String(a.id))
+		var pb: int = PriorityRules.sale_pct(game, String(b.id))
+		if pa != pb:
+			return pa > pb
 		var sa: int = MarketRules.special(game, String(a.id))
 		var sb: int = MarketRules.special(game, String(b.id))
 		if sa != sb:
