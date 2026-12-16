@@ -1305,6 +1305,9 @@ msgstr "Acquistato dalla nave mercantile: %s"
 msgid "Bought seeds"
 msgstr "Ha comprato semi"
 
+msgid "Bought ×%d: they wait in your storehouse. Place them with Build."
+msgstr "Comprati ×%d: aspettano nel magazzino. Posizionali con Costruisci."
+
 msgid "Bought: it waits in Owned."
 msgstr "Comprato: ti aspetta in «Posseduti»."
 

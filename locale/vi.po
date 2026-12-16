@@ -1305,6 +1305,9 @@ msgstr "Đã mua từ thuyền buôn: %s"
 msgid "Bought seeds"
 msgstr "Đã mua hạt giống"
 
+msgid "Bought ×%d: they wait in your storehouse. Place them with Build."
+msgstr "Đã mua ×%d: chúng ở trong kho. Đặt bằng Xây dựng."
+
 msgid "Bought: it waits in Owned."
 msgstr "Đã mua: món này nằm trong mục “Đang có”."
 

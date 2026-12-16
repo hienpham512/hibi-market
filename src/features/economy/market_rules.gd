@@ -1098,14 +1098,15 @@ func _upgrade(r: BackendRequest) -> BackendResult:
 func _buy_decor(r: BackendRequest) -> BackendResult:
 	var model := String(r.payload.get("model", ""))
 	var cost: int = int(r.payload.get("cost", 0))
+	var n: int = clampi(int(r.payload.get("count", 1)), 1, 99)  # (D901, the owner: "decorations can't be bought several at once")
 	if model.is_empty() or cost < 0:
 		return _no(&"bad_request")
-	if game.coins < cost:
+	if game.coins < cost * n:
 		return _no(&"not_enough_coins")
-	game.coins -= cost
-	game.spend("decorations", cost)
-	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
-	game.record(&"buy_decor")
+	game.coins -= cost * n
+	game.spend("decorations", cost * n)
+	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + n
+	game.record(&"buy_decor", n)
 	return _ok()
 
 

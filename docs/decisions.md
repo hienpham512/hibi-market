@@ -9368,3 +9368,8 @@ opened chapter's folio has a red seal with its number in kanji. Not seen in the 
 The owner's screenshot (Your places): "the window after it should reopen the previous one when closed". A card no longer
 closes the list before opening the place's window: it opens over it (D426), with Back, and closing it (Back, ✕, Esc)
 shows Your places again on the same tab.
+
+## D901 — Decorations bought several at once in Tama's store (16 Dec 2026)
+The owner's screenshot (Tama's store, Decorations): "why can't decorations be bought several at once?". A decoration's
+card opens the buy card (how many, up to 99, what is owned, the total), as seeds, tools and saplings do; `buy_decor`
+takes a count (its price × the count; counted as that many bought for the tasks).

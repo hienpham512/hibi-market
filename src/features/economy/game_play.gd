@@ -5814,11 +5814,20 @@ func _entry_for_key(key: String) -> Dictionary:
 
 ## Polish-03 #10 (the owner: "outside build mode, clicking an item in a shop only buys it into inventory; it never
 ## opens build mode"): bought, it waits in the storehouse; Build's Place… places it.
-func _buy(e: Dictionary) -> void:
-	var r: BackendResult = await ask(&"buy_decor", {"model": entry_key(e), "cost": int(e.cost)})
+func _buy(e: Dictionary, n: int = 1, confirmed: bool = false) -> void:
+	var r: BackendResult = await ask(&"buy_decor", {"model": entry_key(e), "cost": int(e.cost), "count": n, "confirmed": confirmed})
 	if r.accepted:
 		_sound(&"coin")
-		hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
+		hud.toast((tr("Bought ×%d: they wait in your storehouse. Place them with Build.") % n) if n > 1
+			else tr("Bought: it waits in your storehouse. Place it with Build."))
+
+
+## D901: a decoration bought several at once: how many (the shop's buy card), then bought.
+func _ask_buy_decor(e: Dictionary) -> void:
+	var key: String = entry_key(e)
+	BuyPopup.ask(hud, {"icon": "catalog_" + String(e.id), "title": tr(String(e.name)), "owned": int(game.decor_owned.get(key, 0)),
+		"price": int(e.cost), "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 each")) % int(e.cost)},
+		func(n: int) -> void: _buy(e, n, true))  # (the buy card was the question)
 
 
 ## Polish-03 #17–21 pictures: f3_factories, f3_pens (the new buildings in rows on the meadow), f3_plants (one of each
@@ -7978,7 +7987,7 @@ func _store_decor(w: CatalogWindow) -> void:
 		var locked: bool = int(e.unlock) > game.level
 		w.card("catalog_" + String(e.id), tr(String(e.name)), (tr("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.cost),
 			not locked and game.coins >= int(e.cost), func() -> void:
-				_buy(e))  # (polish-03 #12: the store stays open)
+				_ask_buy_decor(e))  # (polish-03 #12: the store stays open; D901: how many first)
 	_rare_cards(w, "tree")  # (D505: the rare trees, maple and cherry, are decorations)
 
 

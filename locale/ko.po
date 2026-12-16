@@ -1305,6 +1305,9 @@ msgstr "교역선에서 샀어요: %s"
 msgid "Bought seeds"
 msgstr "씨앗을 샀다"
 
+msgid "Bought ×%d: they wait in your storehouse. Place them with Build."
+msgstr "%d개 구입: 창고에서 기다려요. 건설로 놓으세요."
+
 msgid "Bought: it waits in Owned."
 msgstr "구매했어요: '보유'에 들어 있어요."
 

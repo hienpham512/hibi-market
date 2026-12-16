@@ -1305,6 +1305,9 @@ msgstr "Куплено на торговом корабле: %s"
 msgid "Bought seeds"
 msgstr "Купил семена"
 
+msgid "Bought ×%d: they wait in your storehouse. Place them with Build."
+msgstr "Куплено ×%d: ждут на складе. Поставьте через Строительство."
+
 msgid "Bought: it waits in Owned."
 msgstr "Куплено: ждёт в разделе «Есть»."
 

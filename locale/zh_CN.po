@@ -1305,6 +1305,9 @@ msgstr "从贸易船购得：%s"
 msgid "Bought seeds"
 msgstr "买了种子"
 
+msgid "Bought ×%d: they wait in your storehouse. Place them with Build."
+msgstr "已购买×%d：它们在仓库里，用建造放置。"
+
 msgid "Bought: it waits in Owned."
 msgstr "已购买：放在“已拥有”里。"
 
