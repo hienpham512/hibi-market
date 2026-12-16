@@ -288,6 +288,9 @@ msgstr "%s ha lasciato un seme raro: %s ×%d"
 msgid "%s left you %d心付"
 msgstr "%s ti ha lasciato %d心付"
 
+msgid "%s left: their day's wage couldn't be paid"
+msgstr "%s se n'è andato: la paga del giorno non è stata pagata"
+
 msgid "%s moved into town!"
 msgstr "%s si è trasferito in città!"
 
@@ -7527,6 +7530,9 @@ msgstr "Personale: %d di giorno · %d di notte"
 msgid "Staff wages"
 msgstr "Stipendi"
 
+msgid "Staff who left"
+msgstr "Personale andato via"
+
 msgid "Stag beetle"
 msgstr "Cervo volante"
 
@@ -9632,6 +9638,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "cuori pieni ×%d"
+
+msgid "hire again in Staff"
+msgstr "riassumilo in Personale"
 
 msgid "hire_job"
 msgstr "hire_job"

@@ -6930,6 +6930,12 @@ func _end_days() -> void:
 		if not r.accepted:
 			break
 		wages += int(r.data.wages)
+		for gone: Variant in (r.data.get("left", []) as Array):  # (D936: unpaid, they left)
+			var g: Dictionary = gone
+			notify("staff_left", tr("%s left: their day's wage couldn't be paid") % tr(String(g.name)) + "  ·  " + tr("hire again in Staff"),
+				func() -> void: open_staff(), "", "portrait:" + String(g.type))
+		if (r.data.get("left", []) as Array).size() > 0:
+			staff_refresh_now.call_deferred()
 		if i >= behind - DAYS_KEPT:
 			last = game.close_day()
 			_start_day()
@@ -16450,19 +16456,35 @@ func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, 
 	market.add_child(c)
 	c.rotation.y = atan2(dir.x, dir.z)
 	c.face_point = seat + dir * 5.0
-	var e: Dictionary = {"node": c, "rig": null, "state": state, "seat": seat, "dir": dir, "busy": false, "chat": null, "line": 0, "t": 0.0}
+	var e: Dictionary = {"node": c, "rig": null, "state": state, "seat": seat, "dir": dir, "busy": false, "chat": null, "line": 0, "t": 0.0,
+		"dock": seat}
 	if state == "hired":
+		# D935 (the owner: "he stands on the water: a boat for him, he fishes from it; a full bag, the boat goes to the
+		# shore, then he walks to the shops"): his rowboat out on the water, him sitting in it
+		var out: Vector3 = _boat_spot(market, seat, dir)
+		var sit := Vector3(out.x, LookDev.WATER_LEVEL + 0.2 - 0.14, out.z)
+		c.position = sit
+		c.set_meta(&"in_boat", true)
+		e.seat = sit
+		e.boat_at = out
 		c.play_action(&"sit_ground")
 		var rig := FisherRig.new()
 		rig.name = "Rig_tetsu_" + part
 		rig.character = c
 		rig.water_dir = dir
 		rig.water_level = LookDev.WATER_LEVEL
+		rig.on_boat = true
 		market.add_child(rig)
-		rig.build(seat, market.walk_height)
+		rig.build(out, market.walk_height)
 		e.rig = rig
 	else:
-		c.face_point = seat - dir * 5.0  # (facing the town: he calls to the player)
+		# (D935: a step up the bank, on dry ground: never at the water's edge, feet in the waves)
+		var dry: Vector3 = seat - dir * 1.6
+		dry.y = market.walk_height(dry.x, dry.z)
+		if dry.y >= LookDev.WATER_LEVEL + 0.25:
+			c.position = dry
+			e.seat = dry
+		c.face_point = (e.seat as Vector3) - dir * 5.0  # (facing the town: he calls to the player)
 		var chat := Label3D.new()
 		chat.name = "Chat"
 		chat.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -16582,6 +16604,13 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 		rig.paused = true
 	if c != null and is_instance_valid(c):
 		c.stop_action()
+	var boat_rig: bool = rig != null and is_instance_valid(rig) and rig.on_boat
+	if boat_rig and c != null and is_instance_valid(c):  # (D935: rowed to the shore first, then on foot)
+		var landing: Vector3 = (e.dock as Vector3) + (e.dir as Vector3) * 1.4
+		await rig.row_to(landing, 3.5)
+		if c != null and is_instance_valid(c):
+			c.set_meta(&"in_boat", false)
+			c.position = e.dock
 	var done: Array = []  # (the places visited)
 	for _step: int in 16:
 		var basket: Dictionary = (game.tetsu.get(part, {}) as Dictionary).get("basket", {})
@@ -16619,7 +16648,13 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 					market.float_pop(door + Vector3(0, 1.8, 0), String(f), "+")
 			# (what the shelf had no room for stays in the storehouse: the player's)
 	if c != null and is_instance_valid(c):
-		await _tetsu_walk(market, c, e.seat as Vector3)
+		await _tetsu_walk(market, c, (e.dock if boat_rig else e.seat) as Vector3)
+	if boat_rig and c != null and is_instance_valid(c) and rig != null and is_instance_valid(rig):  # (D935: back out in his boat)
+		c.set_meta(&"in_boat", true)
+		c.position = Vector3(rig.boat.global_position.x, (e.seat as Vector3).y, rig.boat.global_position.z) if rig.boat != null else e.seat
+		c.rotation.y = atan2((e.dir as Vector3).x, (e.dir as Vector3).z)
+		c.play_action(&"sit_ground")
+		await rig.row_to(e.boat_at as Vector3, 3.5)
 	if c != null and is_instance_valid(c):
 		c.position = e.seat
 		c.rotation.y = atan2((e.dir as Vector3).x, (e.dir as Vector3).z)
@@ -16837,6 +16872,17 @@ func _fill_tetsu_night(w: CatalogWindow, part: String) -> void:
 
 
 ## Where to sit by the water near a point: [seat (on dry land at the very edge), the flat way to the water]; [] none.
+## D935: where his boat lies: out from the bank along `dir`, on water deep enough (else a few metres out).
+func _boat_spot(market: MarketBase, seat: Vector3, dir: Vector3) -> Vector3:
+	for k: int in range(8, 21):
+		var p: Vector3 = seat + dir * (float(k) * 0.5)
+		if market.walk_height(p.x, p.z) < LookDev.WATER_LEVEL - 0.6:
+			var q: Vector3 = p + dir * 1.5  # (a little further: clear of the bank)
+			return Vector3(q.x, LookDev.WATER_LEVEL, q.z)
+	var f: Vector3 = seat + dir * 5.0
+	return Vector3(f.x, LookDev.WATER_LEVEL, f.z)
+
+
 func _shore_seat(market: MarketBase, near: Vector2) -> Array:
 	var water: float = LookDev.WATER_LEVEL
 	var best: Array = []

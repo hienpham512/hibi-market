@@ -288,6 +288,9 @@ msgstr "%s님이 희귀한 씨앗을 두고 갔어요: %s ×%d"
 msgid "%s left you %d心付"
 msgstr "%s님이 %d心付를 두고 갔어요"
 
+msgid "%s left: their day's wage couldn't be paid"
+msgstr "%s 님이 떠났어요: 하루 임금을 줄 수 없었어요"
+
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
 
@@ -7527,6 +7530,9 @@ msgstr "현재 인원: 낮 %d · 밤 %d"
 msgid "Staff wages"
 msgstr "직원 급여"
 
+msgid "Staff who left"
+msgstr "떠난 직원"
+
 msgid "Stag beetle"
 msgstr "사슴벌레"
 
@@ -9632,6 +9638,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "하트 가득 ×%d"
+
+msgid "hire again in Staff"
+msgstr "직원에서 다시 고용"
 
 msgid "hire_job"
 msgstr "hire_job"

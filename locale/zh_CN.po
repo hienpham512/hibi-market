@@ -288,6 +288,9 @@ msgstr "%s留下了稀有种子：%s ×%d"
 msgid "%s left you %d心付"
 msgstr "%s留下了%d心付"
 
+msgid "%s left: their day's wage couldn't be paid"
+msgstr "%s离开了：付不起当天的工钱"
+
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
 
@@ -7527,6 +7530,9 @@ msgstr "现有人手：白天 %d · 夜晚 %d"
 msgid "Staff wages"
 msgstr "员工工资"
 
+msgid "Staff who left"
+msgstr "离开的员工"
+
 msgid "Stag beetle"
 msgstr "锹形虫"
 
@@ -9632,6 +9638,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "心满 ×%d"
+
+msgid "hire again in Staff"
+msgstr "可在员工中再次雇用"
 
 msgid "hire_job"
 msgstr "hire_job"

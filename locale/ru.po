@@ -288,6 +288,9 @@ msgstr "%s оставил редкие семена: %s ×%d"
 msgid "%s left you %d心付"
 msgstr "%s оставил вам %d心付"
 
+msgid "%s left: their day's wage couldn't be paid"
+msgstr "%s ушёл: не хватило денег на дневную плату"
+
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
 
@@ -7527,6 +7530,9 @@ msgstr "Работают: %d днём · %d ночью"
 msgid "Staff wages"
 msgstr "Жалованье"
 
+msgid "Staff who left"
+msgstr "Ушедшие работники"
+
 msgid "Stag beetle"
 msgstr "Жук-олень"
 
@@ -9632,6 +9638,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "сердечки полны ×%d"
+
+msgid "hire again in Staff"
+msgstr "наймите снова в «Персонал»"
 
 msgid "hire_job"
 msgstr "hire_job"

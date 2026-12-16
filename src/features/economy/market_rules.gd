@@ -1474,8 +1474,27 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 	var ending: int = game_day(game.market_open_at)
 	if ending >= game_day(game.now()):
 		return _no(&"not_yet")
-	var paid: int = mini(game.wages(), game.coins)
-	game.coins -= paid
+	# D936 (the owner: "when the staff's contract ends and the player hasn't the money to pay, they leave, with a
+	# notification"): each is paid in the order they were hired; one whose day's wage the purse can't pay leaves
+	var paid: int = 0
+	var left: Array = []
+	for who: Variant in game.staff.keys():
+		var d: StaffData = game.staff_type(String(who))
+		if d == null or d.wage <= 0:
+			continue
+		if game.coins >= d.wage:
+			game.coins -= d.wage
+			paid += d.wage
+		else:
+			left.append(String(who))
+	for who: String in left:
+		var d2: StaffData = game.staff_type(who)
+		left[left.find(who)] = {"who": who, "type": String(d2.id) if d2 != null else "", "name": d2.display_name if d2 != null else who}
+		game.coins += GatherHelper.allowance(game, who)  # (what is left of a gatherer's allowance comes back)
+		game.staff.erase(who)
+		for o: Variant in game.taken:  # (their order comes back to the player)
+			if String((o as Dictionary).get("staff", "")) == who:
+				(o as Dictionary).erase("staff")
 	if paid > 0:
 		game.spend("wages", paid)
 	var rent: Array = LandRent.charge(game)  # (D257: rented land's day)
@@ -1483,7 +1502,7 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 	game.last_setups = game.setups.duplicate(true)
 	game.market_open_at = day_start(ending + 1)
 	var out := _ok()
-	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1])}
+	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1]), "left": left}
 	return out
 
 

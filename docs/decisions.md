@@ -9609,3 +9609,19 @@ The owner's screenshot (Menu, Town news with its 1): "once opened, the town news
 entering the game". The dot lit for every market day not yet read, and days pass while away, so each start lit it
 again. Once the news has been read, the days that passed while away no longer light it (on start the read day catches
 up); a day that begins while playing still does. Opening the news saves at once.
+
+## D935 — Old Tetsu fishes from his rowboat (16 Dec 2026)
+The owner's screenshot (Tetsu at the sea, standing at the water's edge, feet in the waves): "he just stands there, under
+the water; at the sea he stands on the water: give him a boat, he fishes standing in it; when his bag is full the boat
+goes to the port, then he walks to the shop to deliver". Hired, he sits in his rowboat (×1.25, his creel in it), out
+from the bank on water deep enough (FisherRig.on_boat; the boat rocks); his rod, line and float as before, cast further
+out. A full bag at level 3: he rows to the bank by his place (3.5 s), steps ashore and walks his round of the shops
+(D717), walks back, gets in and rows out again. Not hired, he waits a step up the bank on dry ground (never at the
+water's edge). To be seen in the game: the boat's height on the water and him sitting in it.
+
+## D936 — Staff who can't be paid leave, with a notification (16 Dec 2026)
+The owner: "when the staff's contract ends and the player hasn't the money to pay, they leave, with a notification".
+At a game day's end each is paid in turn (the order hired); one whose day's wage the purse can't hold leaves (their
+taken order back to the player, a gatherer's allowance back), named in end_day's result: a notification for each
+("… left: their day's wage couldn't be paid · hire again in Staff", their face; it pops up on screen too, a click opens
+Staff). No debt, as before. test_market_day covers it.

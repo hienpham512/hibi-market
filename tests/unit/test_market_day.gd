@@ -75,6 +75,23 @@ func test_the_day_ends_by_itself_with_wages() -> void:
 	_teardown()
 
 
+## D936: one whose day's wage the purse can't pay leaves, named in the result; the others stay, paid.
+func test_unpaid_staff_leave() -> void:
+	_setup()
+	var who: String = String(game.staff_types.keys()[0])
+	game.staff[who] = {"job": "", "level": 1, "xp": 0}
+	_ask(&"open_market", {})
+	var day: int = MarketRules.game_day(game.now())
+	clock.time = MarketRules.day_start(day + 1) + 30
+	game.coins = 0
+	var r: BackendResult = _ask(&"end_day", {})
+	assert_true(r.accepted, "the day closed")
+	assert_false(game.staff.has(who), "unpaid, they left")
+	assert_eq((r.data.left as Array).size(), 1, "named in the result")
+	assert_eq(game.coins, 0, "no debt")
+	_teardown()
+
+
 func test_sales_while_away_only_with_sellers() -> void:
 	_setup()
 	game.stock["vegetable_stall"] = {"daikon": 5}

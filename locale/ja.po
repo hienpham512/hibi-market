@@ -288,6 +288,9 @@ msgstr "%sが珍しい種を置いていきました：%s ×%d"
 msgid "%s left you %d心付"
 msgstr "%sが%d心付を置いていきました"
 
+msgid "%s left: their day's wage couldn't be paid"
+msgstr "%sが去りました：一日の給金を払えませんでした"
+
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
 
@@ -7527,6 +7530,9 @@ msgstr "いまの人手：昼%d人・夜%d人"
 msgid "Staff wages"
 msgstr "給料"
 
+msgid "Staff who left"
+msgstr "去った人"
+
 msgid "Stag beetle"
 msgstr "クワガタ"
 
@@ -9632,6 +9638,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "ハート満タン ×%d"
+
+msgid "hire again in Staff"
+msgstr "スタッフから再び雇えます"
 
 msgid "hire_job"
 msgstr "hire_job"

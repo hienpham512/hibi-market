@@ -33,6 +33,12 @@ var _land: Vector3
 ## (no bites).
 var idle: bool = false
 var _fish: Sprite3D
+## D935 (the owner: "Tetsu stands on the water: give him a boat; he fishes from it, rows to the shore when his bag is
+## full and walks to the shops"): fishing from his rowboat out on the water (its own node: it stays when the rod is
+## put away), rocking gently.
+var on_boat: bool = false
+var boat: Node3D
+var boat_y: float = 0.0
 
 
 ## Its belongings round `seat` (on the bank, facing the water): the creel, the net rack, the boat.
@@ -41,11 +47,21 @@ func build(seat: Vector3, ground: Callable) -> void:
 	_next = _rng.randf_range(WAIT.x, WAIT.y)
 	var side := Vector3(-water_dir.z, 0, water_dir.x)
 	var yaw: float = atan2(water_dir.x, water_dir.z)
-	_put("fish_creel_a", seat + side * 0.75 - water_dir * 0.15, ground, yaw + 0.6)
-	_put("net_rack_a", seat - water_dir * 3.2 + side * 1.6, ground, yaw)
-	var boat: Node3D = _put("boat_rowboat_a", seat + side * 4.2 + water_dir * 2.4, ground, yaw + PI / 2.0, water_level)
-	if boat != null:
-		boat.scale = Vector3.ONE * 0.9
+	if on_boat:  # (D935: his rowboat under him, across the way he fishes; his creel in it)
+		boat = _put("boat_rowboat_a", Vector3(seat.x, water_level - 0.14, seat.z), Callable(), yaw + PI / 2.0, -INF, get_parent() as Node3D)
+		if boat != null:
+			boat.global_position = Vector3(seat.x, water_level - 0.14, seat.z)
+			boat.scale = Vector3.ONE * 1.25
+			boat_y = boat.global_position.y
+			var creel: Node3D = _put("fish_creel_a", Vector3(-0.9, 0.18, 0.1), Callable(), 0.6, -INF, boat)
+			if creel != null:
+				creel.scale = Vector3.ONE * 0.7
+	else:
+		_put("fish_creel_a", seat + side * 0.75 - water_dir * 0.15, ground, yaw + 0.6)
+		_put("net_rack_a", seat - water_dir * 3.2 + side * 1.6, ground, yaw)
+		var moored: Node3D = _put("boat_rowboat_a", seat + side * 4.2 + water_dir * 2.4, ground, yaw + PI / 2.0, water_level)
+		if moored != null:
+			moored.scale = Vector3.ONE * 0.9
 	_pivot = Node3D.new()
 	_pivot.name = "RodPivot"
 	add_child(_pivot)
@@ -99,7 +115,34 @@ func _put(model: String, at: Vector3, ground: Callable, yaw: float, floor_y: flo
 	return n
 
 
+func _exit_tree() -> void:
+	if boat != null and is_instance_valid(boat):  # (D935: his boat goes with him)
+		boat.queue_free()
+
+
+## D935: his boat to `to` (on the water) over `seconds`, him in it; the rod put away meanwhile.
+func row_to(to: Vector3, seconds: float) -> void:
+	if boat == null or not is_instance_valid(boat):
+		return
+	var from: Vector3 = boat.global_position
+	var target := Vector3(to.x, boat_y, to.z)
+	var tw := create_tween()
+	tw.tween_method(func(k: float) -> void:
+		if boat == null or not is_instance_valid(boat):
+			return
+		var at: Vector3 = from.lerp(target, k)
+		boat.global_position = at
+		if character != null and is_instance_valid(character) and bool(character.get_meta(&"in_boat", false)):
+			character.global_position = Vector3(at.x, boat_y + 0.2, at.z), 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE)
+	await tw.finished
+	_land = target + water_dir * 4.4
+	_land.y = water_level
+
+
 func _process(delta: float) -> void:
+	if boat != null and is_instance_valid(boat):  # (D935: rocking on the water)
+		boat.global_position.y = boat_y + 0.03 * sin(Time.get_ticks_msec() * 0.0016)
+		boat.rotation.z = 0.025 * sin(Time.get_ticks_msec() * 0.0011)
 	if character == null or not is_instance_valid(character) or _pivot == null:
 		return
 	if not character.visible or paused:  # (D656: put away while he walks his catch to a store)

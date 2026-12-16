@@ -288,6 +288,9 @@ msgstr "%s để lại hạt giống hiếm: %s ×%d"
 msgid "%s left you %d心付"
 msgstr "%s để lại cho bạn %d心付"
 
+msgid "%s left: their day's wage couldn't be paid"
+msgstr "%s đã rời đi: không trả được lương ngày"
+
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
 
@@ -7527,6 +7530,9 @@ msgstr "Nhân viên: %d ban ngày · %d ban đêm"
 msgid "Staff wages"
 msgstr "Tiền lương"
 
+msgid "Staff who left"
+msgstr "Nhân viên đã rời đi"
+
 msgid "Stag beetle"
 msgstr "Bọ kìm"
 
@@ -9632,6 +9638,9 @@ msgstr "grow_item"
 
 msgid "hearts filled ×%d"
 msgstr "tim đầy ×%d"
+
+msgid "hire again in Staff"
+msgstr "thuê lại trong Nhân viên"
 
 msgid "hire_job"
 msgstr "hire_job"
