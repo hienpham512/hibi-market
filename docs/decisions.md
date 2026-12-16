@@ -9699,3 +9699,10 @@ The owner: "from chapter 9, remove the decoration tasks of 10, 11 and 12; and fe
 (chapter 10 had none). The challenges: placing decorations comes in a list about a third of the time (1–3, was always
 there, 3–6, often put first), furniture likewise (1–2), and one decorating challenge a list at most (decorations,
 furniture or the atmosphere).
+
+## D947 — A farm building's banner on its building, not across its yard (16 Dec 2026)
+The owner's screenshot (the sheep fold's name banner, huge, lying across the whole fold): "why is the banner like that?
+It should be on the building, like the cow barn". The banner sits on the building's highest wide roof (a part at least
+a third as wide as the whole); a fold's wide yard with a small shed has none, and the banner took the whole yard's box.
+Now, with no such roof, the highest raised part (the shed's roof) and those near its top carry it (NameBanner.fit_over),
+so it sits on the shed, sized to it. To be seen in the game: every pen and workshop of that shape.

@@ -650,6 +650,20 @@ func fit_over(model: Node3D, _lift: float = 0.0) -> void:
 				and b.position.y > whole.position.y + whole.size.y * 0.3:
 			roof = b if not roof_found else roof.merge(b)
 			roof_found = true
+	if not roof_found:
+		# D947 (the owner's sheep fold: "the banner lies across the whole fold: it should be on the building, like the cow
+		# barn"): a wide yard with a small shed has no roof as wide as a third of it; then the highest raised part (the
+		# shed's roof) and those near its top carry it, never the whole yard
+		var top: float = -INF
+		for b: AABB in parts:
+			if b.position.y > whole.position.y + whole.size.y * 0.3:
+				top = maxf(top, b.end.y)
+		if top > -INF:
+			for b: AABB in parts:
+				if b.position.y > whole.position.y + whole.size.y * 0.3 and b.end.y >= top - 0.6:
+					roof = b if not roof_found else roof.merge(b)
+					roof_found = true
+			ridge_top = top
 	var box: AABB = roof if roof_found else whole
 	var figure := AABB()
 	var figure_nodes: Array[MeshInstance3D] = []
