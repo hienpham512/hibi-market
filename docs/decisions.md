@@ -8923,3 +8923,9 @@ The owner: "the mother ship, the place for people to go from the market to the i
 ship (the sengoku-bune model at half size) lies moored on the nearest open water to the ticket office (the sea or the
 lake, 6.5 m of water all round it, never the river's narrow bed), rocking gently; it goes when the office is removed.
 Checked in a picture (tools/smoke/d838_ship.gd).
+
+## D839 — Sea glass, the island's currency: an exchange, and the sea's spirits pay with it (16 Dec 2026, overnight)
+Once the islet shrine is restored, a night prayer at any temple leaves a piece of sea glass in its donation box a
+quarter of the time (the sea's spirits; collected with the rest). The ticket office gets a second tab, the Sea glass
+exchange (once chartered): sea glass for the island's rare things: a pearl (8), a kue (20), two akamutsu (12), three
+abalone (6), five sea salt (3), four loquats or camellias (4). Request island_trade; tested in test_island_rules.

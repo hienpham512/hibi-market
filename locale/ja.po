@@ -117,6 +117,9 @@ msgstr "お参り%d回"
 msgid "%d rare seeds in hand."
 msgstr "珍しい種を %d 個手にしました。"
 
+msgid "%d sea glass"
+msgstr "シーグラス%d個"
+
 msgid "%d seats"
 msgstr "%d席"
 
@@ -6699,6 +6702,9 @@ msgstr "鯛のにぎり"
 msgid "Sea glass"
 msgstr "シーグラス"
 
+msgid "Sea glass exchange"
+msgstr "シーグラス交換所"
+
 msgid "Sea glass in the driftwood"
 msgstr "流木にまじるシーグラス"
 
@@ -8993,6 +8999,9 @@ msgstr "持っている数: %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "%d/%d匹・1匹ごとに値上がり"
+
+msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
+msgstr "シーグラスを%d個持っています。島の浜辺で見つかり、夜には海の精霊が寺に置いていきます。"
 
 msgid "You haven't found anything yet."
 msgstr "まだ何も拾っていません。"

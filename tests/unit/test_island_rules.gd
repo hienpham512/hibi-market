@@ -42,6 +42,14 @@ func test_island_restoration() -> void:
 	assert_eq(game.count(&"isaki"), fish + IslandRules.place("landing").yield_count, "isaki in the storehouse")
 	assert_eq(IslandRules.yield_left(game, "landing") > 0, true, "then it fills again")
 	assert_eq(IslandRules.yield_left(game, "salt_house"), -1, "an unrestored place makes nothing")
+	# D839: the sea glass exchange
+	game.add_item(&"sea_glass", -game.count(&"sea_glass"))
+	assert_eq((ask.call(&"island_trade", {"trade": 0}) as BackendResult).error, &"not_enough_materials", "no sea glass")
+	game.add_item(&"sea_glass", 8)
+	var pearls: int = game.count(&"pearl")
+	assert_true((ask.call(&"island_trade", {"trade": 0}) as BackendResult).accepted, "8 sea glass for a pearl")
+	assert_eq(game.count(&"pearl"), pearls + 1, "the pearl")
+	assert_eq(game.count(&"sea_glass"), 0, "the glass spent")
 	for d: IslandPlaceData in IslandRules.places().slice(1):
 		ask.call(&"island_restore", {"place": String(d.id)})
 		clock.time += d.seconds + 1

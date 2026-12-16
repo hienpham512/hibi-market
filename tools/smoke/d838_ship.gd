@@ -53,5 +53,13 @@ func _process(_d: float) -> bool:
 			m.camera.target_zoom = 0.45
 	if frame == 200:
 		_shot("ship")
+		g.add_item(&"sea_glass", 30)
+		play._overlay_busy = false
+		play.open_ticket_office()
+	if frame == 230:
+		_shot("office")
+		play._window.show_tab(1)
+	if frame == 260:
+		_shot("exchange")
 		return true
 	return false

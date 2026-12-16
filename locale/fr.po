@@ -117,6 +117,9 @@ msgstr "%d prières"
 msgid "%d rare seeds in hand."
 msgstr "%d graines rares en main."
 
+msgid "%d sea glass"
+msgstr "%d verres de mer"
+
 msgid "%d seats"
 msgstr "%d places"
 
@@ -6699,6 +6702,9 @@ msgstr "Nigiri de daurade"
 msgid "Sea glass"
 msgstr "Verre de mer"
 
+msgid "Sea glass exchange"
+msgstr "Échange de verre de mer"
+
 msgid "Sea glass in the driftwood"
 msgstr "Du verre de mer dans le bois flotté"
 
@@ -8993,6 +8999,9 @@ msgstr "Vous en avez %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "Vous en avez %d sur %d · chacun coûte plus cher"
+
+msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
+msgstr "Vous avez %d verres de mer. On en trouve sur les plages de l'île ; la nuit, les esprits de la mer en laissent à vos temples."
 
 msgid "You haven't found anything yet."
 msgstr "Vous n'avez encore rien trouvé."

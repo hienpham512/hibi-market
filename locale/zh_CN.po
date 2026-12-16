@@ -117,6 +117,9 @@ msgstr "参拜%d次"
 msgid "%d rare seeds in hand."
 msgstr "手上有 %d 颗稀有种子。"
 
+msgid "%d sea glass"
+msgstr "%d块海玻璃"
+
 msgid "%d seats"
 msgstr "%d个座位"
 
@@ -6699,6 +6702,9 @@ msgstr "鲷鱼握寿司"
 msgid "Sea glass"
 msgstr "海玻璃"
 
+msgid "Sea glass exchange"
+msgstr "海玻璃兑换处"
+
 msgid "Sea glass in the driftwood"
 msgstr "浮木间的海玻璃"
 
@@ -8993,6 +8999,9 @@ msgstr "已有 %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "已有 %d/%d · 每只更贵"
+
+msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
+msgstr "你有%d块海玻璃。可在岛上的海滩找到；夜里海之精灵会把它留在你的寺庙。"
 
 msgid "You haven't found anything yet."
 msgstr "你还没有捡到任何东西。"

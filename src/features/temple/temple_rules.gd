@@ -13,6 +13,8 @@ const DAY_COINS: Vector2i = Vector2i(4, 14)
 const TIER_COINS: int = 6            # (more a tier: rare guests give more)
 const NIGHT_KOKORO_CHANCE: float = 0.55
 const MATERIAL_CHANCE: float = 0.08
+## D839: once the island's shrine is restored, a night prayer leaves a piece of sea glass this often.
+const SEA_GLASS_CHANCE: float = 0.25
 const MATERIALS: Array[String] = ["plank", "rope", "stone", "nail", "bamboo", "iron_ore", "clay"]
 const BOX_MOST: int = 2500           # (coins a box holds; past it, prayers still count, the box is full)
 const PRAY_CHANCE_DAY: float = 0.22
@@ -78,6 +80,11 @@ func _temple_offer(r: BackendRequest) -> BackendResult:
 				items[m] = int(items.get(m, 0)) + 1
 				b["items"] = items
 				gave["item"] = m
+		if night and IslandRules.restored(game, "islet_shrine") and rng.randf() < SEA_GLASS_CHANCE:
+			var items2: Dictionary = b.get("items", {})  # (D839: the sea's spirits leave sea glass)
+			items2["sea_glass"] = int(items2.get("sea_glass", 0)) + 1
+			b["items"] = items2
+			gave["sea_glass"] = 1
 	game.donations[temple] = b
 	game.record(&"prayer")
 	var item := String(r.payload.get("item", ""))

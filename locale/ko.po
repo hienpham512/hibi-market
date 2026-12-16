@@ -117,6 +117,9 @@ msgstr "참배 %d회"
 msgid "%d rare seeds in hand."
 msgstr "희귀 씨앗 %d개를 손에 들었습니다."
 
+msgid "%d sea glass"
+msgstr "바다 유리 %d개"
+
 msgid "%d seats"
 msgstr "좌석 %d개"
 
@@ -6699,6 +6702,9 @@ msgstr "도미 초밥"
 msgid "Sea glass"
 msgstr "바다 유리"
 
+msgid "Sea glass exchange"
+msgstr "바다 유리 교환소"
+
 msgid "Sea glass in the driftwood"
 msgstr "유목 사이의 바다 유리"
 
@@ -8993,6 +8999,9 @@ msgstr "보유: %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "%d/%d마리 · 한 마리마다 더 비싸요"
+
+msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
+msgstr "바다 유리가 %d개 있어요. 섬의 해변에서 찾을 수 있고, 밤에는 바다의 정령이 사원에 두고 가요."
 
 msgid "You haven't found anything yet."
 msgstr "아직 아무것도 줍지 않았어요."

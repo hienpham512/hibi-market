@@ -117,6 +117,9 @@ msgstr "Молитв: %d"
 msgid "%d rare seeds in hand."
 msgstr "%d редких семян в руке."
 
+msgid "%d sea glass"
+msgstr "Морское стекло: %d"
+
 msgid "%d seats"
 msgstr "%d мест"
 
@@ -6699,6 +6702,9 @@ msgstr "Нигири с дорадой"
 msgid "Sea glass"
 msgstr "Морское стекло"
 
+msgid "Sea glass exchange"
+msgstr "Обмен морского стекла"
+
 msgid "Sea glass in the driftwood"
 msgstr "Морское стекло среди плавника"
 
@@ -8993,6 +8999,9 @@ msgstr "У вас %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "У вас %d из %d · каждое дороже"
+
+msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
+msgstr "У вас %d шт. морского стекла. Оно встречается на пляжах острова; ночью морские духи оставляют его у ваших храмов."
 
 msgid "You haven't found anything yet."
 msgstr "Вы пока ничего не нашли."

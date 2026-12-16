@@ -8248,6 +8248,8 @@ func open_ticket_office() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Ship ticket office")
 	w.tabs = [["ship", tr("The island's ship"), _fill_ticket_office]]
+	if IslandRules.ship(game):  # (D839: its own tab, so the ship's button stays at the top of the first)
+		w.tabs.append(["sea_glass", tr("Sea glass exchange"), _fill_sea_glass_exchange])
 	open_window(w)
 
 
@@ -8284,6 +8286,22 @@ func _fill_ticket_office(w: CatalogWindow) -> void:
 			hud.toast(tr("The ship is yours: the Lighthouse Island is open (Map)."))
 		_refresh_window())
 	w.row(b)
+
+
+## D839: the sea glass exchange: the island's own currency (gathered on its beaches, left by the sea's spirits at the
+## temples at night, from the islet shrine) for its rare things.
+func _fill_sea_glass_exchange(w: CatalogWindow) -> void:
+	w.note(tr("You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples.") % game.count(&"sea_glass"))
+	for k: int in IslandRules.TRADES.size():
+		var t: Array = IslandRules.TRADES[k]
+		var item := String(t[0])
+		w.card(item, "%s ×%d" % [_name_of(item), int(t[1])], tr("%d sea glass") % int(t[2]), game.count(&"sea_glass") >= int(t[2]),
+			func() -> void:
+				var r: BackendResult = await ask(&"island_trade", {"trade": k})
+				if r.accepted:
+					_sound(&"coin")
+					hud.toast("+%d %s" % [int(r.data.count), _name_of(item)])
+				_refresh_window())
 
 
 ## D832: an island place's card: what it was and what restoring it gives, what it takes, Restore, its wait, Finish.

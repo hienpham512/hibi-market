@@ -117,6 +117,9 @@ msgstr "%d lần cầu nguyện"
 msgid "%d rare seeds in hand."
 msgstr "Đã cầm %d hạt giống hiếm."
 
+msgid "%d sea glass"
+msgstr "%d mảnh thủy tinh biển"
+
 msgid "%d seats"
 msgstr "%d chỗ ngồi"
 
@@ -6699,6 +6702,9 @@ msgstr "Nigiri cá tráp"
 msgid "Sea glass"
 msgstr "Thủy tinh biển"
 
+msgid "Sea glass exchange"
+msgstr "Đổi thủy tinh biển"
+
 msgid "Sea glass in the driftwood"
 msgstr "Thủy tinh biển trong gỗ trôi"
 
@@ -8993,6 +8999,9 @@ msgstr "Bạn có %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "Bạn có %d/%d · mỗi con đắt hơn"
+
+msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
+msgstr "Bạn có %d mảnh thủy tinh biển. Tìm thấy trên các bãi biển của đảo; ban đêm các linh hồn biển để lại ở chùa của bạn."
 
 msgid "You haven't found anything yet."
 msgstr "Bạn chưa nhặt được gì."

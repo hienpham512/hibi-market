@@ -23,6 +23,7 @@ func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"island_restore", &"island_finish", &"island_charter"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	backend.register(&"island_collect", Callable(self, "_island_collect"))
+	backend.register(&"island_trade", Callable(self, "_island_trade"))
 
 
 ## Every place, in the order they are restored.
@@ -133,6 +134,27 @@ func _island_collect(r: BackendRequest) -> BackendResult:
 	game.add_xp(4)
 	game.notify()
 	return BackendResult.accept("", {"place": id, "item": d.yield_item, "count": d.yield_count})
+
+
+## D839: the sea glass exchange at the ticket office (once chartered): sea glass for the island's rare things.
+## [good id, how many, sea glass].
+const TRADES: Array = [["pearl", 1, 8], ["kue", 1, 20], ["akamutsu", 2, 12], ["awabi", 3, 6], ["sea_salt", 5, 3],
+	["biwa", 4, 4], ["tsubaki", 4, 4]]
+
+
+func _island_trade(r: BackendRequest) -> BackendResult:
+	var k: int = int(r.payload.get("trade", -1))
+	if k < 0 or k >= TRADES.size():
+		return BackendResult.refuse("", &"bad_request")
+	if not ship(game):
+		return BackendResult.refuse("", &"locked")
+	var t: Array = TRADES[k]
+	if game.count(&"sea_glass") < int(t[2]):
+		return BackendResult.refuse("", &"not_enough_materials")
+	game.add_item(&"sea_glass", -int(t[2]))
+	game.add_item(StringName(String(t[0])), int(t[1]))
+	game.notify()
+	return BackendResult.accept("", {"item": String(t[0]), "count": int(t[1])})
 
 
 ## D832: the ship chartered at the ticket office: the island opens.
