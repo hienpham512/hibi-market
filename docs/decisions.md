@@ -9710,3 +9710,9 @@ so it sits on the shed, sized to it. To be seen in the game: every pen and works
 ## D948 — The Lantern Festival's sales goal halved (16 Dec 2026)
 The owner's screenshot (chapter 12, "Sell 300 goods", 243/300): "reduce this, too long". Chapter 12's goal is
 "Sell 150 goods" (was 300); a game already past 150 finds it done.
+
+## D949 — The challenges open the moment chapter 12 is done (16 Dec 2026)
+The owner: "I finished chapter 12: why doesn't the Challenges button appear right away?". They opened when the next
+chapter began (next_chapter, after the twelfth chapter's goals were all claimed and its closing scene played, D870).
+Now every goal of the twelfth chapter done (claimed, or ready to claim) opens them at once (story_seen -2, for good):
+the Challenges button shows beside Chapters as the card is drawn.

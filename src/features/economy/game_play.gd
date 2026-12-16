@@ -266,6 +266,13 @@ func _show_goals() -> void:
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
 	# the card between them, any time
+	# D949 (the owner: "I finished chapter 12: why doesn't the Challenges button appear right away?"): every goal of the
+	# twelfth chapter done (claimed or ready to claim) opens them at once, before its closing scene and the next chapter
+	var twelve_done: bool = game.chapter == MarketRules.CHALLENGES_AFTER and goals.filter(func(g: GoalData) -> bool:
+		return g.chapter == game.chapter).all(func(g: GoalData) -> bool:
+			return game.goals_done.has(String(g.id)) or game.goal_have(g) >= g.target)
+	if twelve_done and not game.story_seen.has(-2):
+		game.story_seen.append(-2)  # (D870: the challenges open, for good)
 	var with_challenges: bool = MarketRules.challenges_open(game)
 	hud.challenges_open = with_challenges
 	# D876 (the owner: "entering the game, open the challenges when the chapter isn't available"): nothing to do in the
