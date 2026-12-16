@@ -219,6 +219,12 @@ msgstr "%s的故事有了新章节"
 msgid "%s has come back."
 msgstr "%s回来了。"
 
+msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
+msgstr "%s 已用完允许的加速（24分钟内 %s）：点击修改上限"
+
+msgid "%s has used all their rushes"
+msgstr "%s 已用完所有加速"
+
 msgid "%s in hand: move over growing crops."
 msgstr "手里拿着%s：在生长中的作物上移动。"
 
@@ -314,6 +320,9 @@ msgstr "%s奖励！"
 
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
+
+msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
+msgstr "%s 在过去24分钟内用完了允许用于加速的 %s。订单可能要等到上限恢复，也可以在其卡片上提高上限。"
 
 msgid "%s starts work at night (7 pm)."
 msgstr "%s晚上（下午7点）开始工作。"
@@ -1721,6 +1730,9 @@ msgstr "挑战"
 
 msgid "Change"
 msgstr "更换"
+
+msgid "Change the rush limit"
+msgstr "修改加速上限"
 
 msgid "Change the time"
 msgstr "调整时间"
@@ -6032,6 +6044,9 @@ msgstr "订单完成！"
 
 msgid "Order keeper"
 msgstr "订单管理员"
+
+msgid "Order keeper's rush limit"
+msgstr "订单管理员的加速上限"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "已接下%s的订单。在圆环走完前交付吧。"

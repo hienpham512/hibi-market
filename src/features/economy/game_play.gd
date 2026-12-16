@@ -9859,21 +9859,12 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var fa: Dictionary = game.fields.get(field_key(a), {})
 				var fb: Dictionary = game.fields.get(field_key(b), {})
 				return want.has(String(fa.get("crop", ""))) and not want.has(String(fb.get("crop", ""))))
-			# D450 (the owner 13 Dec: "the crop keeper leaves 2 × the taken orders for the order keeper"): with an order
-			# keeper hired, that many bare plots are left for the orders' crops
-			var keep_bare: int = 2 * game.taken.size() if MarketRules.role_count(game, "orders") + MarketRules.role_count(game, "errands") > 0 else 0
-			var bare: int = 0
-			for i: int in plots:
-				var bk: PlacePiece.Kind = farm.layout.pieces[i].kind
-				if (bk == PlacePiece.Kind.FIELD or bk == PlacePiece.Kind.PADDY) and MarketRules.growth(game, field_key(i)) < 0.0 \
-						and not _plot_locked(farm, i) and not (bk == PlacePiece.Kind.FIELD and game.is_untilled(field_key(i))):
-					bare += 1
+			# (D983, the owner: "the crop keeper needn't leave plots for the order keeper any more: he can rush": D450's bare
+			# plots kept for the orders' crops are gone; the order keeper rushes a busy plot when he needs one)
 			for i: int in plots:
 				var k: PlacePiece.Kind = farm.layout.pieces[i].kind
 				if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
 					continue
-				if MarketRules.growth(game, field_key(i)) < 0.0 and bare <= keep_bare and not game.is_untilled(field_key(i)):
-					continue  # (D450: left for the order keeper)
 				if _plot_locked(farm, i) and MarketRules.growth(game, field_key(i)) < 1.0:
 					continue  # (D429, the owner 12 Dec: "helpers work the plots not unlocked yet": a locked plot, or a paddy not bought (D539), is left alone)
 				var key := field_key(i)
@@ -10439,7 +10430,6 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 
 
 ## A workshop kept going: collect what is done, then queue the first recipe that can be made (while under 20 of it).
-const ORDER_SLOTS: int = 2
 
 
 func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -> bool:
@@ -10456,8 +10446,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 			return true
 	var used: int = MarketRules.slots_used(game, ws)  # (D757: a priority order has its own place)
 	var room: int = MarketRules.queue_size(MarketRules.factory_step(game, ws))
-	if MarketRules.role_count(game, "orders") + MarketRules.role_count(game, "errands") > 0:  # (D439, the owner 13 Dec: "the factory keeper leaves 2 places in each
-		room = maxi(1, room - ORDER_SLOTS)  # factory for the order keeper's goods")
+	# (D983: no places left for the order keeper's goods any more (D439): he rushes a full factory's front batch)
 	if used >= room:
 		return false
 	# (D407: what to make: the orders' goods and the market's, shared 40 / 60 by the weighted scheduler; then any
@@ -10842,8 +10831,35 @@ func _keeper_rush(who: String, need_in: Dictionary) -> bool:
 		if r.accepted:
 			return true
 		if r.error == &"rush_cap" or r.error == &"not_allowed" or r.error == &"not_enough_coins":
+			_rush_cap_reached(who, r.error)
 			return false
 	return await _keeper_make_room(who, need_in)
+
+
+var _rush_cap_told: Dictionary = {}  # who -> when the player was last told the keeper's rush limit is used up
+
+
+## D983 (the owner: "when he has spent all the rushes allowed in 24 minutes, a notification in the list and a pop-up
+## saying so; from there the player opens their card to change the limit"): once per 24 minutes at most.
+func _rush_cap_reached(who: String, error: StringName) -> void:
+	if error != &"rush_cap":
+		return
+	if game.now() - int(_rush_cap_told.get(who, -100000)) < MarketRules.WORK_LOG_SECONDS:
+		return
+	_rush_cap_told[who] = game.now()
+	var s: Dictionary = game.staff.get(who, {})
+	var name_text: String = game.staff_name(who)
+	var cap_text: String = Money.t("%d銭") % int(s.get("rush_cap", MarketRules.KEEPER_RUSH_CAP))
+	notify("keeper_rush", tr("%s has used all the rushes allowed (%s in 24 minutes): click to change the limit") % [name_text, cap_text],
+		func() -> void: open_helper_info(who), "", "coin")
+	var card := NeedCard.new()  # (the pop-up, as a gatherer out of tools: its button opens their card)
+	card.icon_id = "coin"
+	card.title_text = tr("%s has used all their rushes") % name_text
+	card.body = tr("%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card.") \
+		% [name_text, cap_text]
+	card.go_words = tr("Change the rush limit")
+	card.on_go = func() -> void: open_helper_info(who)
+	_show_overlay(card, card.closed)
 
 
 ## D731: what the keeper's orders want now, less what is stored and what is ready to collect: item -> how many short.
@@ -10912,6 +10928,7 @@ func _keeper_make_room(who: String, need: Dictionary) -> bool:
 					await _staff_ask(&"harvest", {"field": key}, who)
 					return true
 				if r.error in [&"rush_cap", &"not_allowed", &"not_enough_coins"]:
+					_rush_cap_reached(who, r.error)
 					return false
 	for id: Variant in need:  # (a needed good's workshop full: its front batch rushed and collected)
 		for rc: RecipeData in game.recipes.values():
@@ -10929,6 +10946,7 @@ func _keeper_make_room(who: String, need: Dictionary) -> bool:
 					await _staff_ask(&"collect", {"workshop": ws}, who)
 					return true
 				if r2.error in [&"rush_cap", &"not_allowed", &"not_enough_coins"]:
+					_rush_cap_reached(who, r2.error)
 					return false
 			break
 	return false

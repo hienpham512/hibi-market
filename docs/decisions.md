@@ -10011,3 +10011,13 @@ should be like the chicken coop"); "chapter 8: 10 times is fine". NameBanner.fit
 (RoofRidge, RoofRidgeMoss) for a roof figure and lifted it onto the board: a figure must now be compact (never a long
 thin piece). Every animal pen's board is at most the coop's size (0.6), never stretched to a long roof. ch8_feed:
 "Feed your animals 10 times". Seen: tools/smoke/d982_duck_banner.gd (duck house 0.6, coop 0.59, nothing lifted).
+
+## D983 — No plots or slots held for the order keeper; his rush limit used up is told (16 Dec 2026)
+The owner: "the crop keeper and the factory keeper needn't leave plots and factory places for the order keeper any
+more: he can rush; when he has spent all the rushes allowed in 24 minutes, a notification in the list and a pop-up;
+from there the player opens his card to change the limit".
+- D450's bare plots (2 × the taken orders) and D439's two factory places are gone: the crop and factory keepers use
+  them all; the order keeper rushes a busy plot or a full factory's front batch when he needs room (_keeper_make_room).
+- His rush refused for its limit (rush_cap): a "keeper_rush" note in the bell's list ("Order keeper's rush limit" in
+  the notification settings) and a NeedCard ("… has used all their rushes", the limit, "Change the rush limit" opening
+  their card); once per 24 minutes at most. Seen: tools/smoke/d983_rush_cap.gd (one note, the card, Hiro's card opened).

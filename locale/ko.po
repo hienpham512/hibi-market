@@ -219,6 +219,12 @@ msgstr "%s의 이야기에 새 장이 열렸어요"
 msgid "%s has come back."
 msgstr "%s이(가) 돌아왔습니다."
 
+msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
+msgstr "%s님이 허용된 급행을 모두 썼어요 (24분에 %s): 눌러서 한도 변경"
+
+msgid "%s has used all their rushes"
+msgstr "%s님이 급행을 모두 썼어요"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 
@@ -314,6 +320,9 @@ msgstr "%s 보상!"
 
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
+
+msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
+msgstr "%s님이 지난 24분 동안 급행에 허용된 %s를 다 썼어요. 한도가 풀릴 때까지 주문이 기다릴 수 있어요. 카드에서 한도를 올릴 수도 있어요."
 
 msgid "%s starts work at night (7 pm)."
 msgstr "%s은(는) 밤(오후 7시)부터 일해요."
@@ -1721,6 +1730,9 @@ msgstr "도전"
 
 msgid "Change"
 msgstr "바꾸기"
+
+msgid "Change the rush limit"
+msgstr "급행 한도 변경"
 
 msgid "Change the time"
 msgstr "시간 바꾸기"
@@ -6032,6 +6044,9 @@ msgstr "주문 완료!"
 
 msgid "Order keeper"
 msgstr "주문 담당"
+
+msgid "Order keeper's rush limit"
+msgstr "주문 담당의 급행 한도"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."

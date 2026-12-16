@@ -24,8 +24,9 @@ const TYPES: Dictionary = {
 	"find": ["wood", "Finds"],  # (D471: materials found on the farm, gathered in the forest and on the mountain)
 	"ready": ["star", "Ready to collect"],  # (D629: a workshop's goods, a pen's animals)
 	"staff_left": ["person", "Staff who left"],  # (D936: unpaid at the day's end)
+	"keeper_rush": ["coin", "Order keeper's rush limit"],  # (D983: the rushes allowed used up)
 }
-const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories", "Finds", "Ready to collect", "Staff who left"]  # i18n
+const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories", "Finds", "Ready to collect", "Staff who left", "Order keeper's rush limit"]  # i18n
 ## D471 (the owner: "remove these cards; the player checks the bell. They are for farming materials found, a nail,
 ## or the forest and mountain"): only these kinds also pop up on screen (NotificationStack); every kind is in the bell.
 const POP_UP: Array[String] = ["find", "staff_left"]  # (D936: someone leaving shows at once too)

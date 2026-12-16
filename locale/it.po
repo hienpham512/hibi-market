@@ -219,6 +219,12 @@ msgstr "%s ha un nuovo capitolo"
 msgid "%s has come back."
 msgstr "%s è tornato."
 
+msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
+msgstr "%s ha usato tutte le accelerazioni consentite (%s in 24 minuti): clicca per cambiare il limite"
+
+msgid "%s has used all their rushes"
+msgstr "%s ha usato tutte le accelerazioni"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s in mano: passa sulle colture che crescono."
 
@@ -314,6 +320,9 @@ msgstr "Premio del %s!"
 
 msgid "%s sell for more today."
 msgstr "%s si vendono a più oggi."
+
+msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
+msgstr "%s ha speso i %s consentiti per accelerare negli ultimi 24 minuti. Gli ordini possono attendere che il limite si liberi, oppure alzalo sulla sua scheda."
 
 msgid "%s starts work at night (7 pm)."
 msgstr "%s inizia a lavorare di notte (alle 19)."
@@ -1721,6 +1730,9 @@ msgstr "Sfide"
 
 msgid "Change"
 msgstr "Cambia"
+
+msgid "Change the rush limit"
+msgstr "Cambia il limite di accelerazione"
 
 msgid "Change the time"
 msgstr "Cambia l'ora"
@@ -6032,6 +6044,9 @@ msgstr "Ordine completato!"
 
 msgid "Order keeper"
 msgstr "Addetto agli ordini"
+
+msgid "Order keeper's rush limit"
+msgstr "Limite di accelerazione dell'addetto agli ordini"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Ordine di %s accettato. Consegnalo prima che finisca l'anello."

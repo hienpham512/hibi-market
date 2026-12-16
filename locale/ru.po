@@ -219,6 +219,12 @@ msgstr "У %s новая глава истории"
 msgid "%s has come back."
 msgstr "%s вернулся."
 
+msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
+msgstr "%s израсходовал(а) все разрешённые ускорения (%s за 24 минуты): нажмите, чтобы изменить лимит"
+
+msgid "%s has used all their rushes"
+msgstr "%s израсходовал(а) все ускорения"
+
 msgid "%s in hand: move over growing crops."
 msgstr "В руке: %s. Ведите над растущими посевами."
 
@@ -314,6 +320,9 @@ msgstr "Награда: %s!"
 
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
+
+msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
+msgstr "%s потратил(а) %s, разрешённые на ускорения за последние 24 минуты. Заказы могут подождать, пока лимит освободится, или поднимите его в карточке."
 
 msgid "%s starts work at night (7 pm)."
 msgstr "%s начинает работать ночью (в 19:00)."
@@ -1721,6 +1730,9 @@ msgstr "Задания"
 
 msgid "Change"
 msgstr "Сменить"
+
+msgid "Change the rush limit"
+msgstr "Изменить лимит ускорений"
 
 msgid "Change the time"
 msgstr "Изменить время"
@@ -6032,6 +6044,9 @@ msgstr "Заказ выполнен!"
 
 msgid "Order keeper"
 msgstr "Заказчик-помощник"
+
+msgid "Order keeper's rush limit"
+msgstr "Лимит ускорений заказчика-помощника"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Заказ принят: %s. Выполните, пока не кончилось кольцо."

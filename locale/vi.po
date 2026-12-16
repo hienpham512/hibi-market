@@ -219,6 +219,12 @@ msgstr "%s có chương truyện mới"
 msgid "%s has come back."
 msgstr "%s đã trở về."
 
+msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
+msgstr "%s đã dùng hết lượt tăng tốc được phép (%s trong 24 phút): nhấn để đổi giới hạn"
+
+msgid "%s has used all their rushes"
+msgstr "%s đã dùng hết lượt tăng tốc"
+
 msgid "%s in hand: move over growing crops."
 msgstr "Đang cầm %s: rê qua cây đang lớn."
 
@@ -314,6 +320,9 @@ msgstr "Phần thưởng %s!"
 
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
+
+msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
+msgstr "%s đã tiêu hết %s được phép dùng để tăng tốc trong 24 phút qua. Đơn hàng có thể chờ đến khi giới hạn trống lại, hoặc nâng nó trên thẻ của họ."
 
 msgid "%s starts work at night (7 pm)."
 msgstr "%s bắt đầu làm việc vào ban đêm (7 giờ tối)."
@@ -1721,6 +1730,9 @@ msgstr "Thử thách"
 
 msgid "Change"
 msgstr "Đổi"
+
+msgid "Change the rush limit"
+msgstr "Đổi giới hạn tăng tốc"
 
 msgid "Change the time"
 msgstr "Đổi giờ"
@@ -6032,6 +6044,9 @@ msgstr "Đã giao đơn!"
 
 msgid "Order keeper"
 msgstr "Người lo đơn hàng"
+
+msgid "Order keeper's rush limit"
+msgstr "Giới hạn tăng tốc của người lo đơn hàng"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."

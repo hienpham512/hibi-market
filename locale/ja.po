@@ -219,6 +219,12 @@ msgstr "%sの物語に新しい章が開きました"
 msgid "%s has come back."
 msgstr "%sが戻ってきました。"
 
+msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
+msgstr "%sは許可された急ぎを使い切りました（24分で%s）：クリックして上限を変更"
+
+msgid "%s has used all their rushes"
+msgstr "%sは急ぎを使い切りました"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%sを手に：育っている作物の上を動かしましょう。"
 
@@ -314,6 +320,9 @@ msgstr "%sのごほうび！"
 
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
+
+msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
+msgstr "%sはこの24分で急ぎ用の%sを使い切りました。上限が空くまで注文は待つかもしれません。カードで上限を上げることもできます。"
 
 msgid "%s starts work at night (7 pm)."
 msgstr "%sは夜（午後7時）から働きます。"
@@ -1721,6 +1730,9 @@ msgstr "お題"
 
 msgid "Change"
 msgstr "交換"
+
+msgid "Change the rush limit"
+msgstr "急ぎの上限を変更"
 
 msgid "Change the time"
 msgstr "時間を変える"
@@ -6032,6 +6044,9 @@ msgstr "注文完了！"
 
 msgid "Order keeper"
 msgstr "注文係"
+
+msgid "Order keeper's rush limit"
+msgstr "注文係の急ぎ上限"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "%sの注文を受けました。輪がなくなる前に届けましょう。"
