@@ -21,7 +21,22 @@ static func name_of(id: String) -> String:
 
 
 ## D772: things shown with another's picture until they have their own (logged in docs/progress/mountain-clearing.md).
-const SAME_PICTURE: Dictionary = {"mountain_permit": "land_deed"}
+const SAME_PICTURE: Dictionary = {"mountain_permit": "land_deed",
+	# D889 (the owner: "the cute chibi animal pictures are the old ones: replace them everywhere"): the creatures that are
+	# goods too show their realistic good's picture
+	"animal_hare": "hare", "animal_bug_beetle": "kabutomushi", "animal_bug_firefly": "hotaru", "animal_bug_cricket": "suzumushi",
+	"animal_bug_swallowtail": "oomurasaki", "animal_bug_butterfly": "oomurasaki"}
+
+
+## D889: a wild find's picture: its own good's when the good is the creature itself (a stag beetle, a firefly, a wild
+## hare: the realistic goods' pictures), else its animal's (from its model), else what it gives.
+static func find_picture(find: ForestFindData) -> String:
+	var item: String = String(find.item)
+	var it: ItemData = load("res://data/items/%s.tres" % item) as ItemData if ResourceLoader.exists("res://data/items/%s.tres" % item) else null
+	if it != null and it.display_name == find.display_name and get_icon(item) != null:
+		return item
+	var art: String = "animal_" + find.model.get_file().get_basename().trim_suffix("_a") if not find.model.is_empty() else ""
+	return art if not art.is_empty() and get_icon(art) != null else item
 
 
 static func get_icon(id: String) -> Texture2D:

@@ -95,8 +95,7 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 			for f: ForestFindData in MarketRules.all_finds():
 				if f.group in WILD_GROUPS:
 					# (polish-04 #22: the animal's own picture, from its model)
-					var pic: String = "animal_" + f.model.get_file().get_basename().trim_suffix("_a") if not f.model.is_empty() else ""
-					out.append({"id": String(f.id), "name": f.display_name, "icon": pic if not pic.is_empty() and Icons.get_icon(pic) != null else String(f.item),
+					out.append({"id": String(f.id), "name": f.display_name, "icon": Icons.find_picture(f),  # (D889)
 						"n": life.call("find_" + String(f.id))})
 		"forest":
 			for f: ForestFindData in MarketRules.all_finds():

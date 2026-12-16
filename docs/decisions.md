@@ -9277,3 +9277,14 @@ button (a tap moved the good to the front) says "Put first" now; the first good'
 The owner's screenshot (Priority's list: Golden rice, −20%): "add a Take off button". In Priority's lists (Priorities and
 Market) a good on sale has "Take off" beside its sale: off sale at once (`set_sale` 0). The sale's own picker still
 has "Take off sale".
+
+## D889 — The chibi animal pictures replaced by the realistic ones (16 Dec 2026; the rest to render)
+The owner's screenshot (a reward pack: Stag beetle, Wild hare…) and choice: "the cute big-eyed animal pictures are the
+old ones: replace them everywhere". The creatures that are goods too (the wild hare, the beetles, the firefly, the
+bell cricket, the butterflies) show their realistic good's picture wherever their animal picture was asked for
+(`Icons.SAME_PICTURE`), and a wild find's picture is its own good's when the good is the creature itself
+(`Icons.find_picture`: the Collection book, the catch cards). Still chibi: the farm animals (chicken, cow, shiba, cat,
+duck, heron, goat, sheep, rabbit) and the wild deer, fox, tanuki, squirrel, macaque, boar piglet, serow, white hare,
+dragonfly: their realistic pictures are to be rendered from tools/blender/animals_real.py's models (Blender, then the
+icon capture: Godot), when the owner's game is closed. The animals walking in the world are still the owner's Tripo
+models (chosen 12 Dec).

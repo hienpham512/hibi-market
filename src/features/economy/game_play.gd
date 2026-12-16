@@ -8147,8 +8147,7 @@ func _find_by_id(id: String) -> ForestFindData:
 
 ## The animal's picture: animal_<its model's name> (animal_fox, animal_deer…), else what it gives.
 func animal_icon(find: ForestFindData) -> String:
-	var art: String = "animal_" + find.model.get_file().get_basename().trim_suffix("_a")
-	return art if Icons.get_icon(art) != null else String(find.item)
+	return Icons.find_picture(find)
 
 
 ## D512: the choice for an animal just caught (or one still waiting): keep it as a pet, or sell it.
