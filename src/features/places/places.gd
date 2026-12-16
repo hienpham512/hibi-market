@@ -411,7 +411,10 @@ func switch_to(place: StringName) -> void:
 			await play.builder.finish(true, false)
 		if play.build != null and play.build.active:
 			await play.build.finish(true, false)
-	curtain.covered.connect(func() -> void: _show(place), CONNECT_ONE_SHOT)
+	curtain.hold = true  # (D961: across until the place is built and shown)
+	curtain.covered.connect(func() -> void:
+		await _show(place)
+		curtain.hold = false, CONNECT_ONE_SHOT)
 	curtain.play()
 	await curtain.finished
 	_switching = false
@@ -424,6 +427,8 @@ func _show(place: StringName) -> void:
 	add_child(places[place])
 	move_child(places[place], 0)
 	await _built(places[place])
+	if place == &"mountain" and play != null:  # (D961: its clearing's objects built behind the curtain, not after it)
+		play._mountain_view()
 	switch_ui.show_place(place)
 	if hud != null:
 		hud.set_place(place)

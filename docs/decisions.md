@@ -9829,3 +9829,12 @@ achievement check read the waters from the land (~0.3 s): now every cast member 
 loading screen ("Waking the townsfolk…", a few a frame, then freed) and the milestones counted there (Places.
 _warm_characters; the load ~0.2–0.8 s longer of ~15 s, tools/smoke/d960_load_time.gd). Now (perf_spikes, two runs):
 frames over 25 ms 2–19, the worst 30–62 ms, median 9.4–11.4 ms. 473 tests pass, smoke play clean.
+
+## D961 — Travelling: the curtain stays across until the place is ready (16 Dec 2026)
+The owner: "continue". Every place's own frames were measured (farm 9.8, forest 11.3, mountain 12.3, island 9.0 ms
+median; frames over 25 ms 0–19 in 2,400), then travelling (tools/smoke/d961_travel.gd): the noren curtain sweeps
+across, holds two frames and sweeps on, while a place seen the first time is still being built: 120–147 ms frames
+with the new place on screen, a revisit 50–76 ms. The curtain now holds (NorenCurtain.hold, at most 8 s) until the
+place is built and shown, and one frame more; the mountain's clearing (its trees, rocks and fences) is built then too,
+not on the next second's tick. After the curtain, every trip's frames now stay at 17–21 ms (the 60 fps cap); the
+building still takes its time, behind the cloth, like a loading. 473 tests pass, smoke play clean.
