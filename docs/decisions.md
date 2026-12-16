@@ -9425,3 +9425,9 @@ tanuki, squirrel, macaque, boar piglet, serow, white hare and dragonfly. Their r
 animals_real.py, built into a scratch folder: the owner's Tripo animals in the world are untouched) rendered by
 tools/blender/render_icon.py over the animal_*.png pictures (the same files: their imports stand). The animals walking
 in the world are still the Tripo models (12 Dec); the pictures now follow the realistic style the owner chose.
+
+## D909 — A shop's seller stands in front of it (16 Dec 2026)
+The owner's screenshot (the tofu shop: its seller's name plate inside the building): "the tofu stall's helper is
+inside the building: staff need to stand in front". The seller's spot came from the level's buy distance (1.5–2.3 m),
+less than a big shop's depth: when the model's own front edge (PlaceBase._local_box, by its scale) is further out,
+the seller stands 0.55 m past it, beside the middle; and an upgraded (bigger) shop places its sellers again.

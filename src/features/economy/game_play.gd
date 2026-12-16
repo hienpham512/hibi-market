@@ -11287,7 +11287,8 @@ func _show_sellers(market: MarketBase) -> void:
 		var job := String(game.staff.get(who, {}).get("job", ""))
 		var slot_now: BuildingSlot = market.layout.building(StringName(job.trim_prefix("store:"))) if job.begins_with("store:") else null
 		var moved: bool = is_instance_valid(c) and slot_now != null and (c.get_meta(&"slot_at", slot_now.position) as Vector3).distance_to(slot_now.position) > 0.05 \
-			or (is_instance_valid(c) and slot_now != null and not is_equal_approx(float(c.get_meta(&"slot_yaw", slot_now.yaw_degrees)), slot_now.yaw_degrees))
+			or (is_instance_valid(c) and slot_now != null and not is_equal_approx(float(c.get_meta(&"slot_yaw", slot_now.yaw_degrees)), slot_now.yaw_degrees)) \
+			or (is_instance_valid(c) and slot_now != null and int(c.get_meta(&"slot_level", slot_now.level)) != slot_now.level)  # (D909: upgraded, bigger)
 		# (D724: their place moved in build mode: they stand at its counter again at once)
 		if not is_instance_valid(c) or not job.begins_with("store:") or String(c.get_meta(&"store", "")) != job or moved:
 			if is_instance_valid(c):
@@ -11322,9 +11323,20 @@ func _show_sellers(market: MarketBase) -> void:
 		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
 		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
 		c.position = counter - slot.front() * 0.4 + side * (1.35 + 0.7 * n)
+		# D909 (the owner: "the tofu stall's helper is inside the building: staff stand in front"): a building deeper
+		# than its buy spot (a shop at level 2 or 3) had them inside: in front of the model's own front edge
+		var bn := market.building_nodes.get(slot.id) as Node3D
+		if bn != null and is_instance_valid(bn):
+			var box: AABB = PlaceBase._local_box(bn)
+			if box.size != Vector3.ZERO:
+				var front_edge: float = box.end.z * bn.scale.z
+				var at_front: Vector3 = bn.global_position + slot.front() * (front_edge + 0.55)
+				if (at_front - bn.global_position).dot(slot.front()) > (c.position - bn.global_position).dot(slot.front()):
+					c.position = Vector3(at_front.x, c.position.y, at_front.z) + side * (0.9 + 0.7 * n)
 		c.set_meta(&"store", job)
 		c.set_meta(&"slot_at", slot.position)
 		c.set_meta(&"slot_yaw", slot.yaw_degrees)
+		c.set_meta(&"slot_level", slot.level)
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
