@@ -1386,9 +1386,6 @@ msgstr "Construire à la ferme"
 msgid "Build the %s"
 msgstr "Construire : %s"
 
-msgid "Build the craft table"
-msgstr "Construire l'établi"
-
 msgid "Build your first home"
 msgstr "Construisez votre première maison"
 
@@ -1887,6 +1884,9 @@ msgstr "Cliquez sur l'herbe libre de votre ferme : le plant en main y est plant�
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Cliquez sur un objet pour le déplacer, ou Placer… · Terminé garde tout, Annuler défait tout"
 
+msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
+msgstr "Cliquez sur l'établi de votre ferme et choisissez quoi fabriquer : objets en bois, outils, décorations."
+
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Cliquez sur le bureau foncier, ou sur un panneau À vendre autour de la ville."
 
@@ -2126,6 +2126,9 @@ msgstr "Fourrage"
 
 msgid "Cows give milk after their feed."
 msgstr "Les vaches donnent du lait après leur ration."
+
+msgid "Craft something at the craft table"
+msgstr "Fabriquer quelque chose à l'établi"
 
 msgid "Craft table"
 msgstr "Établi"
@@ -8843,6 +8846,9 @@ msgstr "Molette pour zoomer · glisser pour déplacer · cliquer pour choisir un
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Si c'est permis, le responsable des commandes accélère ce qu'une commande attend (culture, fournée, animal, arbre), jamais plus que ceci par jour."
+
+msgid "When it is done, click the craft table again to collect it."
+msgstr "Quand c'est prêt, cliquez de nouveau sur l'établi pour le récupérer."
 
 msgid "When it is done, click the workshop to collect it."
 msgstr "Quand c'est prêt, cliquez l'atelier pour le récupérer."

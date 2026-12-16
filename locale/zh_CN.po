@@ -1386,9 +1386,6 @@ msgstr "在农场建造"
 msgid "Build the %s"
 msgstr "建造%s"
 
-msgid "Build the craft table"
-msgstr "建造工作台"
-
 msgid "Build your first home"
 msgstr "建造你的第一座住宅"
 
@@ -1887,6 +1884,9 @@ msgstr "点击农场土地上的空草地：手里的树苗就种在那里。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
 
+msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
+msgstr "点击农场上的手工台，选择要做的东西：木制品、工具、装饰。"
+
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "点击土地所，或城镇周围土地上的“出售”牌。"
 
@@ -2126,6 +2126,9 @@ msgstr "牛饲料"
 
 msgid "Cows give milk after their feed."
 msgstr "奶牛吃了饲料就产奶。"
+
+msgid "Craft something at the craft table"
+msgstr "在手工台做一样东西"
 
 msgid "Craft table"
 msgstr "手工台"
@@ -8843,6 +8846,9 @@ msgstr "滚轮缩放 · 拖动移动 · 点击选择区块"
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "允许后，订单管家会为订单等待的东西（作物、加工品、动物、树）加速，每天不超过此数。"
+
+msgid "When it is done, click the craft table again to collect it."
+msgstr "做好后，再点击手工台领取。"
 
 msgid "When it is done, click the workshop to collect it."
 msgstr "做好后点作坊领取。"

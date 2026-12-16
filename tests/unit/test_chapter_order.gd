@@ -21,7 +21,7 @@ const NEEDS: Dictionary = {
 	# (D810: a tree or a farm building by name; feeding needs a pen; gathering in the forest)
 	"plant_sakura_tree": ["start"], "plant_persimmon": ["start"], "plant_yuzu_tree": ["start"], "plant_mikan": ["start"],
 	"plant_chestnut_tree": ["start"], "plant_peach_tree": ["start"], "plant_bamboo_grove": ["start"], "plant_banana_plant": ["start"],
-	"build_craft_table": ["start"], "build_duck_house": ["start"], "build_feed_mill": ["start"], "build_cow_barn": ["start"], "build_rabbit_hutch": ["start"],
+	"build_craft_table": ["start"], "made_at_craft_table": ["start"], "build_duck_house": ["start"], "build_feed_mill": ["start"], "build_cow_barn": ["start"], "build_rabbit_hutch": ["start"],
 	"build_goat_shed": ["start"], "build_sheep_fold": ["start"],
 	"feed": ["build_chicken_coop", "build_duck_house", "pens"], "gather": ["start"],
 	"island_ship": ["start"], "island_restore": ["island_ship"], "prayer": ["start"],  # (D835)

@@ -11,7 +11,7 @@ static func where(g: GoalData) -> String:
 	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish",
 			"rush_field", "rush_make"] \
 			or kind.begins_with("plant_") or kind.begins_with("grow_") \
-			or kind.begins_with("make_"):
+			or kind.begins_with("make_") or kind.begins_with("made_at_"):  # (D854)
 		return "farm"
 	if kind in ["feed", "gather"] or is_farm_building(kind.trim_prefix("build_")):  # (D810)
 		return "farm" if kind != "gather" else "forest"
@@ -64,6 +64,10 @@ static func steps(g: GoalData) -> Array:
 			["shop", GoalGuide._t("Tap Shop in the Toolkit: in Tama's farm store, open Animal pens (or Factories) and buy it.")],
 			["build", GoalGuide._t("Tap Build (G), open Owned and place it anywhere on your farm land.")],
 			["egg", GoalGuide._t("Animals give after each meal; a workshop makes what you choose.")]]
+	if kind.begins_with("made_at_"):  # (D854: "Craft something at the craft table")
+		return [to_farm,
+			["build", GoalGuide._t("Click the craft table on your farm and choose something to make: wooden things, tools, decorations.")],
+			["clock", GoalGuide._t("When it is done, click the craft table again to collect it.")]]
 	if kind == "feed":  # (D810)
 		return [to_farm,
 			["egg", GoalGuide._t("Click a pen whose animals are hungry and choose Feed: it takes their feed from the storehouse.")],

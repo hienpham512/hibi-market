@@ -1386,9 +1386,6 @@ msgstr "농장에 짓기"
 msgid "Build the %s"
 msgstr "%s 짓기"
 
-msgid "Build the craft table"
-msgstr "작업대 짓기"
-
 msgid "Build your first home"
 msgstr "첫 집 짓기"
 
@@ -1887,6 +1884,9 @@ msgstr "농장 땅의 빈 풀밭을 클릭하세요: 손에 든 묘목이 심어
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "클릭해서 옮기거나 배치… · 완료는 저장, 취소는 되돌리기"
 
+msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
+msgstr "농장의 작업대를 클릭하고 만들 것을 고르세요: 나무 물건, 도구, 장식."
+
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "토지 사무소나 마을 주변 땅의 '판매 중' 팻말을 클릭하세요."
 
@@ -2126,6 +2126,9 @@ msgstr "소 사료"
 
 msgid "Cows give milk after their feed."
 msgstr "소는 사료를 먹으면 우유를 줘요."
+
+msgid "Craft something at the craft table"
+msgstr "작업대에서 무언가 만들기"
 
 msgid "Craft table"
 msgstr "작업대"
@@ -8843,6 +8846,9 @@ msgstr "휠로 확대 · 드래그로 이동 · 클릭해서 구역 선택"
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 가공품, 동물, 나무)을 서두르게 해요. 하루에 이 금액을 넘지 않아요."
+
+msgid "When it is done, click the craft table again to collect it."
+msgstr "다 되면 작업대를 다시 클릭해 받으세요."
 
 msgid "When it is done, click the workshop to collect it."
 msgstr "다 되면 작업장을 클릭해서 받으세요."

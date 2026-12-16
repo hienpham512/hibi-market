@@ -1386,9 +1386,6 @@ msgstr "Xây trên trang trại"
 msgid "Build the %s"
 msgstr "Xây %s"
 
-msgid "Build the craft table"
-msgstr "Xây bàn thủ công"
-
 msgid "Build your first home"
 msgstr "Xây ngôi nhà đầu tiên"
 
@@ -1887,6 +1884,9 @@ msgstr "Nhấp vào bãi cỏ trống trên đất nông trại: cây giống tr
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại tất cả, Hủy hoàn tác"
 
+msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
+msgstr "Nhấn vào bàn thủ công ở nông trại và chọn món để làm: đồ gỗ, dụng cụ, đồ trang trí."
+
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Nhấn văn phòng đất đai, hoặc biển Đang bán trên đất quanh thị trấn."
 
@@ -2126,6 +2126,9 @@ msgstr "Thức ăn cho bò"
 
 msgid "Cows give milk after their feed."
 msgstr "Bò cho sữa sau khi ăn."
+
+msgid "Craft something at the craft table"
+msgstr "Làm một món ở bàn thủ công"
 
 msgid "Craft table"
 msgstr "Bàn thủ công"
@@ -8843,6 +8846,9 @@ msgstr "Cuộn để phóng to · kéo để di chuyển · nhấn để chọn 
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Khi được phép, người lo đơn hàng sẽ tăng tốc thứ mà đơn đang chờ (cây trồng, mẻ hàng, vật nuôi, cây ăn quả), không quá số này mỗi ngày."
+
+msgid "When it is done, click the craft table again to collect it."
+msgstr "Khi xong, nhấn lại vào bàn thủ công để nhận."
 
 msgid "When it is done, click the workshop to collect it."
 msgstr "Khi xong, nhấn vào xưởng để nhận."

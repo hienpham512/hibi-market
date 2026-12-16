@@ -831,6 +831,7 @@ func _collect(r: BackendRequest) -> BackendResult:
 		game.add_xp(product.xp * 2 if product != null else 2)
 		game.record(&"collect")
 		game.record(StringName("make_" + String(recipe.output)))
+		game.record(StringName("made_at_" + ws.get_slice("#", 0)))  # (D854: "Craft something at the craft table")
 		_pass_rush_goal(&"rush_make", "make_" + String(recipe.output))
 	_set_jobs(ws, still)
 	var out := _ok()

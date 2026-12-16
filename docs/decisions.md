@@ -9037,3 +9037,10 @@ spirit hired by day hidden until dusk, and a farm helper only once a job was pic
 the job is chosen) closes: the staff are refreshed at once, the window closes, the view goes to their place (the farm
 for farm jobs, the market for a stall or taking orders), centres on them and points the arrow at them; off their
 shift, a line says when they start (7 pm or 5 am). Not tested in the game yet (the owner was playing).
+
+## D854 — Chapter 4: craft something at the craft table (16 Dec 2026)
+The owner's screenshot ("Build the craft table" 1/1, done at once: the craft table stands on every farm from the start,
+D531): "change this to craft a thing at the craft table". c4_craft is now "Craft something at the craft table" (kind
+made_at_craft_table): collecting a workshop's work records `made_at_<workshop>` for each batch, so any workshop can be
+asked for the same way. Its guide (click the craft table, choose something, collect it), its place (the farm) and its
+picture (the craft table) come with it.

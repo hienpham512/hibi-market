@@ -1386,9 +1386,6 @@ msgstr "農場に建てる"
 msgid "Build the %s"
 msgstr "%sを建てる"
 
-msgid "Build the craft table"
-msgstr "作業台を建てる"
-
 msgid "Build your first home"
 msgstr "最初の家を建てる"
 
@@ -1887,6 +1884,9 @@ msgstr "農地の空いた草地をクリック：手に持った苗木がそこ
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "クリックして動かすか「置く…」· 完了で確定、破棄で元に戻す"
 
+msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
+msgstr "農場の作業台をクリックして、作るものを選びます：木の品、道具、飾り。"
+
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "土地役所か、町の周りの「売り地」の札をクリック。"
 
@@ -2126,6 +2126,9 @@ msgstr "牛のエサ"
 
 msgid "Cows give milk after their feed."
 msgstr "牛は飼料を食べると牛乳を出します。"
+
+msgid "Craft something at the craft table"
+msgstr "作業台で何かを作る"
 
 msgid "Craft table"
 msgstr "作業台"
@@ -8843,6 +8846,9 @@ msgstr "ホイールで拡大・ドラッグで移動・クリックで区画を
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "許可すると、注文番は注文が待っているもの（作物、加工品、動物、木）を急がせます。1日にこれ以上は使いません。"
+
+msgid "When it is done, click the craft table again to collect it."
+msgstr "できあがったら、もう一度作業台をクリックして受け取ります。"
 
 msgid "When it is done, click the workshop to collect it."
 msgstr "できあがったら作業場をクリックして受け取ります。"

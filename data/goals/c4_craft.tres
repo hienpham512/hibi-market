@@ -6,8 +6,8 @@
 script = ExtResource("1_g")
 id = &"c4_craft"
 order = 20
-text = "Build the craft table"
-kind = &"build_craft_table"
+text = "Craft something at the craft table"
+kind = &"made_at_craft_table"
 target = 1
 coins = 60
 fox = 3

@@ -1386,9 +1386,6 @@ msgstr "Строить на ферме"
 msgid "Build the %s"
 msgstr "Построить: %s"
 
-msgid "Build the craft table"
-msgstr "Построить верстак"
-
 msgid "Build your first home"
 msgstr "Постройте свой первый дом"
 
@@ -1887,6 +1884,9 @@ msgstr "Нажмите на свободную траву на ферме: са�
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Щёлкните предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет, «Отменить» всё возвращает"
 
+msgid "Click the craft table on your farm and choose something to make: wooden things, tools, decorations."
+msgstr "Нажмите на верстак на ферме и выберите, что сделать: деревянные вещи, инструменты, украшения."
+
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Щёлкните земельную контору или табличку «Продаётся» на земле вокруг города."
 
@@ -2126,6 +2126,9 @@ msgstr "Корм для коров"
 
 msgid "Cows give milk after their feed."
 msgstr "Коровы дают молоко после корма."
+
+msgid "Craft something at the craft table"
+msgstr "Сделать что-нибудь на верстаке"
 
 msgid "Craft table"
 msgstr "Верстак"
@@ -8843,6 +8846,9 @@ msgstr "Колесо — масштаб · перетаскивание — сд
 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this a day."
 msgstr "Если разрешено, хранитель заказов ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), не больше этой суммы в день."
+
+msgid "When it is done, click the craft table again to collect it."
+msgstr "Когда будет готово, снова нажмите на верстак, чтобы забрать."
 
 msgid "When it is done, click the workshop to collect it."
 msgstr "Когда будет готово, щёлкните мастерскую, чтобы забрать."
