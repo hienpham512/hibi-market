@@ -6516,8 +6516,8 @@ msgstr "Semillas raras: en el rincón raro de la tienda, pagadas con kokorozuke"
 msgid "Rare!"
 msgstr "¡Raro!"
 
-msgid "Reach town level 20"
-msgstr "Alcanza el nivel 20"
+msgid "Reach town level 16"
+msgstr "Alcanza el nivel 16"
 
 msgid "Reach town level 4"
 msgstr "Alcanza el nivel de pueblo 4"

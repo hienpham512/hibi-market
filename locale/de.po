@@ -6516,8 +6516,8 @@ msgstr "Seltene Saat: in der Raritätenecke des Hofladens, bezahlt mit Kokorozuk
 msgid "Rare!"
 msgstr "Selten!"
 
-msgid "Reach town level 20"
-msgstr "Stadtstufe 20 erreichen"
+msgid "Reach town level 16"
+msgstr "Stadtstufe 16 erreichen"
 
 msgid "Reach town level 4"
 msgstr "Erreiche Stadtstufe 4"

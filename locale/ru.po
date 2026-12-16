@@ -6516,8 +6516,8 @@ msgstr "Редкие семена: в редком уголке лавки, за
 msgid "Rare!"
 msgstr "Редкое!"
 
-msgid "Reach town level 20"
-msgstr "Достичь 20-го уровня города"
+msgid "Reach town level 16"
+msgstr "Достичь 16-го уровня города"
 
 msgid "Reach town level 4"
 msgstr "Достигните 4-го уровня города"

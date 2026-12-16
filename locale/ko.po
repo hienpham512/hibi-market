@@ -6516,8 +6516,8 @@ msgstr "희귀 씨앗: 농장 상점의 희귀 코너에서 고코로즈케로 �
 msgid "Rare!"
 msgstr "희귀!"
 
-msgid "Reach town level 20"
-msgstr "마을 레벨 20 달성"
+msgid "Reach town level 16"
+msgstr "마을 레벨 16 달성"
 
 msgid "Reach town level 4"
 msgstr "마을 레벨 4 달성"

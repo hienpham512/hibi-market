@@ -6516,8 +6516,8 @@ msgstr "Graines rares : au coin rare du magasin, payées en kokorozuke"
 msgid "Rare!"
 msgstr "Rare !"
 
-msgid "Reach town level 20"
-msgstr "Atteindre le niveau 20"
+msgid "Reach town level 16"
+msgstr "Atteindre le niveau 16"
 
 msgid "Reach town level 4"
 msgstr "Atteindre le niveau de ville 4"

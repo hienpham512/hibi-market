@@ -2198,7 +2198,7 @@ static func all_plots() -> int:
 ## D870 (the owner: "chapter 13 opens only when the player reaches level 10; then keep showing the challenges and the
 ## chapters, the player switching any time"): the Town level a chapter waits for (the island's chapters: the island's
 ## level), and from which chapter's end the day's challenges are open (marked -2 in story_seen, kept).
-const CHAPTER_LEVELS: Dictionary = {13: 10, 14: 10, 15: 11, 16: 13, 17: 14, 18: 15}  # (D926: each island chapter, its first place's level)
+const CHAPTER_LEVELS: Dictionary = {13: 10, 14: 10, 15: 10, 16: 11, 17: 12, 18: 13}  # (D939: the island sooner)  # (D926: each island chapter, its first place's level)
 const CHALLENGES_AFTER: int = 12
 
 

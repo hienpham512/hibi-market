@@ -6516,8 +6516,8 @@ msgstr "Semi rari: nell'angolo rarità del negozio, pagati in kokorozuke"
 msgid "Rare!"
 msgstr "Raro!"
 
-msgid "Reach town level 20"
-msgstr "Raggiungi il livello 20"
+msgid "Reach town level 16"
+msgstr "Raggiungi il livello 16"
 
 msgid "Reach town level 4"
 msgstr "Raggiungi il livello della città 4"

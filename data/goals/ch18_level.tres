@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch18_level"
 order = 103
-text = "Reach town level 20"
+text = "Reach town level 16"
 kind = &"level"
-target = 20
+target = 16
 coins = 2000
 fox = 40
 xp = 0

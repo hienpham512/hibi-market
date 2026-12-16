@@ -6516,8 +6516,8 @@ msgstr "珍しい種：農具店の珍品コーナーで、心付けで買えま
 msgid "Rare!"
 msgstr "珍しい！"
 
-msgid "Reach town level 20"
-msgstr "町レベル20になる"
+msgid "Reach town level 16"
+msgstr "町レベル16になる"
 
 msgid "Reach town level 4"
 msgstr "町のレベル4にする"

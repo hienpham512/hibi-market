@@ -6516,8 +6516,8 @@ msgstr "稀有种子：在农具店的稀有角，用心付购买"
 msgid "Rare!"
 msgstr "稀有！"
 
-msgid "Reach town level 20"
-msgstr "城镇达到20级"
+msgid "Reach town level 16"
+msgstr "城镇达到16级"
 
 msgid "Reach town level 4"
 msgstr "小镇达到等级 4"

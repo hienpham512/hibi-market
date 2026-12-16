@@ -6516,8 +6516,8 @@ msgstr "Hạt hiếm: ở góc hàng hiếm của cửa hàng, trả bằng koko
 msgid "Rare!"
 msgstr "Hiếm!"
 
-msgid "Reach town level 20"
-msgstr "Đạt cấp thị trấn 20"
+msgid "Reach town level 16"
+msgstr "Đạt cấp thị trấn 16"
 
 msgid "Reach town level 4"
 msgstr "Đưa thị trấn lên cấp 4"

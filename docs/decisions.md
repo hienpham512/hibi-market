@@ -9643,3 +9643,10 @@ The owner's screenshot (Chrysanthemums' details, taller than the screen, cut at 
 put a scrollbar". The details card's lines sit in a scroll of their own, as tall as they are and at most what the
 screen leaves under the title (its ✕ always on screen); past that, a scrollbar. The card no longer needs shrinking to
 fit for its height.
+
+## D939 — The island sooner (16 Dec 2026)
+The owner's screenshot (chapter 15: the drying racks waiting for Town level 12): "reaching level 12 is too long: make
+it 10; lower the levels the island's chapters need". The island's places now open: the landing, the salt house and
+the drying racks at 10; the islet shrine 11; the pearl beds 12; the kitchen and the keeper's house 13; the
+lighthouse's stair 14, lamp room 15, great lamp 16 (were 10–20). The island chapters wait for 14: 10, 15: 10, 16: 11,
+17: 12, 18: 13 (D926's gates follow the places); chapter 18's last goal is Town level 16 (was 20), the great lamp's.
