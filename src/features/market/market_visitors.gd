@@ -54,9 +54,15 @@ var _spots_taken: Dictionary = {}
 var _last: Vector3 = Vector3.ZERO
 
 
+## D841: the island's people who come over on the ship as customers, once their place is restored (not in the
+## Customer Book: its pages are the town's 24 and the spirits' 24).
+const ISLANDERS: String = "res://data/customers_island"
+
+
 func _ready() -> void:
 	rng.randomize()
 	profiles = RarityTest.load_profiles()
+	profiles.append_array(CustomerBook.load_profiles(ISLANDERS))  # (D841: not in the Book; they come on the ship)
 
 
 func _process(delta: float) -> void:
@@ -251,6 +257,10 @@ func _measure() -> void:
 func _visit_allowed(p: CustomerProfile) -> bool:
 	if p.conditions != null and p.conditions.moon == &"full" and not MarketRules.full_moon(int(market.game.today.get("day", 0))):
 		return false  # (full moon only: rarity.md)
+	if p.conditions != null:  # (D841: an islander comes over on the ship once their place on the island is restored)
+		for need: String in p.conditions.needs:
+			if need.begins_with("island:") and not IslandRules.restored(market.game, need.trim_prefix("island:")):
+				return false
 	var last: int = int(market.game.last_visit.get(String(p.id), 0))
 	if last <= 0:
 		return true

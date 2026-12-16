@@ -8790,6 +8790,24 @@ msgstr "Khi xong, nhấn vào xưởng để nhận."
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
 
+msgid "When the island's drying racks are restored (comes over on the ship)"
+msgstr "Khi giàn phơi trên đảo được phục hồi (đi tàu sang)"
+
+msgid "When the island's kitchen is restored (comes over on the ship)"
+msgstr "Khi căn bếp trên đảo được phục hồi (đi tàu sang)"
+
+msgid "When the island's landing is restored (comes over on the ship)"
+msgstr "Khi bến tàu trên đảo được phục hồi (đi tàu sang)"
+
+msgid "When the island's pearl beds are restored (comes over on the ship)"
+msgstr "Khi bè nuôi ngọc trai trên đảo được phục hồi (đi tàu sang)"
+
+msgid "When the island's salt house is restored (comes over on the ship)"
+msgstr "Khi nhà làm muối trên đảo được phục hồi (đi tàu sang)"
+
+msgid "When the keeper's house is restored (comes over on the ship)"
+msgstr "Khi nhà người giữ đèn được phục hồi (đi tàu sang)"
+
 msgid "When the sea opens, ships will call at the port."
 msgstr "Khi biển mở, tàu thuyền sẽ ghé cảng."
 

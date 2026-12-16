@@ -13,7 +13,7 @@ extends Resource
 ## Festival ids (festival = any festival day).
 @export var festivals: PackedStringArray = PackedStringArray()
 ## Stores, zones or places that must be open: fishmonger, tea_house, bridge, ferry, pier, beach, islet_shrine,
-## all_store_types ...
+## all_store_types ...; "island:<place>": that island place restored (D841: its person comes over on the ship).
 @export var needs: PackedStringArray = PackedStringArray()
 ## Decoration tags that draw it: kitsune_statue, tanuki_statue, shrine, lanterns, benches, trees, koi_pond ...
 @export var decoration_tags: PackedStringArray = PackedStringArray()

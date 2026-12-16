@@ -8790,6 +8790,24 @@ msgstr "できあがったら作業場をクリックして受け取ります。
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
 
+msgid "When the island's drying racks are restored (comes over on the ship)"
+msgstr "島の干し場が修復されたら（船で渡ってくる）"
+
+msgid "When the island's kitchen is restored (comes over on the ship)"
+msgstr "島の台所が修復されたら（船で渡ってくる）"
+
+msgid "When the island's landing is restored (comes over on the ship)"
+msgstr "島の桟橋が修復されたら（船で渡ってくる）"
+
+msgid "When the island's pearl beds are restored (comes over on the ship)"
+msgstr "島の真珠の筏が修復されたら（船で渡ってくる）"
+
+msgid "When the island's salt house is restored (comes over on the ship)"
+msgstr "島の塩屋が修復されたら（船で渡ってくる）"
+
+msgid "When the keeper's house is restored (comes over on the ship)"
+msgstr "灯台守の家が修復されたら（船で渡ってくる）"
+
 msgid "When the sea opens, ships will call at the port."
 msgstr "海が開けば、港に船がやって来ます。"
 

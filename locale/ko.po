@@ -8790,6 +8790,24 @@ msgstr "다 되면 작업장을 클릭해서 받으세요."
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"
 
+msgid "When the island's drying racks are restored (comes over on the ship)"
+msgstr "섬의 건조대이(가) 복원되면 (배를 타고 와요)"
+
+msgid "When the island's kitchen is restored (comes over on the ship)"
+msgstr "섬의 부엌이(가) 복원되면 (배를 타고 와요)"
+
+msgid "When the island's landing is restored (comes over on the ship)"
+msgstr "섬의 선착장이(가) 복원되면 (배를 타고 와요)"
+
+msgid "When the island's pearl beds are restored (comes over on the ship)"
+msgstr "섬의 진주 양식장이(가) 복원되면 (배를 타고 와요)"
+
+msgid "When the island's salt house is restored (comes over on the ship)"
+msgstr "섬의 소금집이(가) 복원되면 (배를 타고 와요)"
+
+msgid "When the keeper's house is restored (comes over on the ship)"
+msgstr "등대지기의 집이 복원되면 (배를 타고 와요)"
+
 msgid "When the sea opens, ships will call at the port."
 msgstr "바다가 열리면 항구에 배가 들어와요."
 

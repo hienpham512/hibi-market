@@ -8790,6 +8790,24 @@ msgstr "Quando è pronto, clicca il laboratorio per ritirarlo."
 msgid "When the bridge is open (travellers)"
 msgstr "Quando il ponte è aperto (viaggiatori)"
 
+msgid "When the island's drying racks are restored (comes over on the ship)"
+msgstr "Quando gli essiccatoi dell'isola è restaurato (arriva con la nave)"
+
+msgid "When the island's kitchen is restored (comes over on the ship)"
+msgstr "Quando la cucina dell'isola è restaurato (arriva con la nave)"
+
+msgid "When the island's landing is restored (comes over on the ship)"
+msgstr "Quando l'approdo dell'isola è restaurato (arriva con la nave)"
+
+msgid "When the island's pearl beds are restored (comes over on the ship)"
+msgstr "Quando i vivai di perle dell'isola è restaurato (arriva con la nave)"
+
+msgid "When the island's salt house is restored (comes over on the ship)"
+msgstr "Quando la casa del sale dell'isola è restaurato (arriva con la nave)"
+
+msgid "When the keeper's house is restored (comes over on the ship)"
+msgstr "Quando la casa del guardiano è restaurata (arriva con la nave)"
+
 msgid "When the sea opens, ships will call at the port."
 msgstr "Quando il mare si aprirà, le navi faranno scalo al porto."
 

@@ -8936,3 +8936,10 @@ gull (umineko, common: it leaves a piece of sea glass, gulls pick up shiny thing
 chocolate fur: angora). Built by animals_real.py in the same style as the other animals, with their pictures; in the
 Animal book with the rest. Getting away on the island leaves driftwood or sea glass. Fix: D837's two trees had their
 textures extracted only in the test copy (the island failed to load); the six texture files are now in the project.
+
+## D841 — Islanders come over on the ship to shop (16 Dec 2026, overnight)
+The owner: "the mother ship, the place for npc to go from market to island". Once an island place is restored, its
+person rides the ship over and shops in the market by day like any customer (Isamu, Shio, Ami, Umi, Grandma Nagi,
+Hikari; data/customers_island, condition needs "island:<place>"). They are kept out of the Customer Book, whose pages
+are the town's 24 and the spirits' 24 with their stories. About one visit in eight once all are home (probe
+tools/smoke/d841_islanders.gd).

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CustomerProfile" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/customer_profile.gd" id="1_profile"]
+[ext_resource type="Resource" path="res://data/characters/i01_isamu.tres" id="2_character"]
+[ext_resource type="Resource" path="res://data/rarity/uncommon.tres" id="3_tier"]
+[ext_resource type="Script" path="res://src/features/customers/customer_conditions.gd" id="4_conditions"]
+
+[sub_resource type="Resource" id="Conditions"]
+script = ExtResource("4_conditions")
+needs = PackedStringArray("island:landing")
+tags = PackedStringArray("islanders")
+
+[resource]
+script = ExtResource("1_profile")
+character = ExtResource("2_character")
+tier = ExtResource("3_tier")
+night = false
+regular = false
+conditions = SubResource("Conditions")
+favourite_goods = PackedStringArray("fish", "sake")
+visit_limit = 0
+book_hint = "When the island's landing is restored (comes over on the ship)"
+likes = PackedStringArray("water")

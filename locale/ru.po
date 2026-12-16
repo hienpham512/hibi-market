@@ -8790,6 +8790,24 @@ msgstr "Когда будет готово, щёлкните мастерску�
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
 
+msgid "When the island's drying racks are restored (comes over on the ship)"
+msgstr "Когда на острове восстановлено: сушильные рамы (приплывает на корабле)"
+
+msgid "When the island's kitchen is restored (comes over on the ship)"
+msgstr "Когда на острове восстановлено: кухня (приплывает на корабле)"
+
+msgid "When the island's landing is restored (comes over on the ship)"
+msgstr "Когда на острове восстановлено: причал (приплывает на корабле)"
+
+msgid "When the island's pearl beds are restored (comes over on the ship)"
+msgstr "Когда на острове восстановлено: жемчужные плоты (приплывает на корабле)"
+
+msgid "When the island's salt house is restored (comes over on the ship)"
+msgstr "Когда на острове восстановлено: соляной домик (приплывает на корабле)"
+
+msgid "When the keeper's house is restored (comes over on the ship)"
+msgstr "Когда восстановлен дом смотрителя (приплывает на корабле)"
+
 msgid "When the sea opens, ships will call at the port."
 msgstr "Когда откроется море, в порт будут заходить корабли."
 

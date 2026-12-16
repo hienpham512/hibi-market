@@ -8790,6 +8790,24 @@ msgstr "做好后点作坊领取。"
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
 
+msgid "When the island's drying racks are restored (comes over on the ship)"
+msgstr "岛上的晾晒架修复后（坐船过来）"
+
+msgid "When the island's kitchen is restored (comes over on the ship)"
+msgstr "岛上的厨房修复后（坐船过来）"
+
+msgid "When the island's landing is restored (comes over on the ship)"
+msgstr "岛上的码头修复后（坐船过来）"
+
+msgid "When the island's pearl beds are restored (comes over on the ship)"
+msgstr "岛上的珍珠养殖筏修复后（坐船过来）"
+
+msgid "When the island's salt house is restored (comes over on the ship)"
+msgstr "岛上的盐屋修复后（坐船过来）"
+
+msgid "When the keeper's house is restored (comes over on the ship)"
+msgstr "灯塔守护人之家修复后（坐船过来）"
+
 msgid "When the sea opens, ships will call at the port."
 msgstr "大海开放后，船只会停靠港口。"
 
