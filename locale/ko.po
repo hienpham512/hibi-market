@@ -5154,6 +5154,9 @@ msgstr "시장에서 땅을 더 살 때 필요 (토지 사무소)"
 msgid "Needed to upgrade a building to level"
 msgstr "건물을 이 레벨로 올릴 때 필요해요"
 
+msgid "Needs"
+msgstr "필요한 것"
+
 msgid "Needs level %d"
 msgstr "레벨 %d 필요"
 

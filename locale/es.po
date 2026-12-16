@@ -5154,6 +5154,9 @@ msgstr "Necesario para comprar más tierra en el mercado (oficina de tierras)"
 msgid "Needed to upgrade a building to level"
 msgstr "Necesario para mejorar un edificio al nivel"
 
+msgid "Needs"
+msgstr "Necesita"
+
 msgid "Needs level %d"
 msgstr "Necesita nivel %d"
 

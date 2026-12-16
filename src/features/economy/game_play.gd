@@ -8625,9 +8625,12 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 		"level":
 			b.text(tr("Opens at Town level %d") % d.unlock_level)
 		"open":
-			b.wish("coin", game.coins, d.coins, [])
+			var need_list: Array = [["coin", game.coins, d.coins]]  # (D914: one compact row, not a tall list)
+			if d.kokoro > 0:
+				need_list.append(["kokorozuke", game.fox, d.kokoro])
 			for item: Variant in d.items:
-				b.wish(String(item), game.count(StringName(String(item))), int(d.items[item]), [])
+				need_list.append([String(item), game.count(StringName(String(item))), int(d.items[item])])
+			b.needs(need_list)
 			var can: bool = game.coins >= d.coins and game.fox >= d.kokoro and Materials.has_all(game, d.items)
 			b.action("build", tr("Restore") + "  ·  " + _time(d.seconds), func() -> void: _island_restore(p, id), can, "", &"primary")
 

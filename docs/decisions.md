@@ -9452,3 +9452,9 @@ The owner's screenshot (a guide's step: "Or hire Old Tetsu at the market's water
 camera to Tetsu". The step's Go there travels to the market, centres the view close on Tetsu (the one hired, else the
 first at a water part bought) and points the arrow at him; none yet: a line says he waits once a part of the water is
 the player's.
+
+## D914 — An island place's card fits the screen: its costs in one row (16 Dec 2026)
+The owner's screenshot (the salt house's card running off the screen: coins, planks, stone, clay each a big "Would
+like"): "make a proper window for this". ActionBubble.needs([[id, have, need]]): "Needs", then each cost a 48 px
+picture with have / need under it (green / red), side by side and wrapping; an island place's restoration uses it
+(coins, kokorozuke when it asks some, materials).

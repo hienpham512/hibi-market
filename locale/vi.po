@@ -5154,6 +5154,9 @@ msgstr "Cần để mua thêm đất ở chợ (văn phòng đất đai)"
 msgid "Needed to upgrade a building to level"
 msgstr "Cần để nâng công trình lên cấp"
 
+msgid "Needs"
+msgstr "Cần"
+
 msgid "Needs level %d"
 msgstr "Cần cấp %d"
 
