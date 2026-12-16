@@ -10041,3 +10041,9 @@ too". The orders goal's guide (GoalGuide "order") has a fifth step (hire a farm 
 keeper job: they make, gather and deliver what orders ask for, rushing when allowed) and a "Hire an order keeper" button
 beside Orders (Staff, the Farm helpers tab); the loading screen has the tip "Too many orders? Hire a farm helper and
 make them your Order keeper". Seen: tools/smoke/d986_order_guide.gd.
+
+## D987 — Sell challenges: a tip to put goods on sale (16 Dec 2026)
+The owner's screenshot (Sell 10 Purin's details): "a tip on this kind of task: put the item on sale, it sells faster".
+A sell challenge's details (one good, a family of shops, any goods) have a Tip line: on sale, customers take a good
+first, the more off the sooner; for one good its Sale button (the sale slider) sits on that line. Seen:
+tools/smoke/d987_sale_tip.gd.

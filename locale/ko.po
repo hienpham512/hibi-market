@@ -6528,6 +6528,9 @@ msgstr "넣기"
 msgid "Put first"
 msgstr "맨 앞으로"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "물건을 세일하면 더 빨리 팔려요 (우선 목록, 시장): 손님이 먼저 사요."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "상품을 선반에 올리면 손님들이 줄을 서서 한 명씩 사요.\n노점 위 막대가 판매 진행 상황이에요. 줄이 길면 떠나는 사람이 생겨요. 노점을 업그레이드하거나 하나 더 여세요."
 
@@ -6539,6 +6542,9 @@ msgstr "지금 주문에 넣습니다: 창고에서 빠지므로 다른 사람�
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "진열하세요: 그걸 파는 가게를 열고 진열에 추가 (또는 판매원이 채우게)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "세일하면 더 빨리 팔려요: 손님은 세일 중인 물건부터 사고, 많이 깎을수록 더 빨리 팔려요."
 
 msgid "Put on sale"
 msgstr "세일하기"

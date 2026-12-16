@@ -6528,6 +6528,9 @@ msgstr "收回"
 msgid "Put first"
 msgstr "放到最前"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "把商品设为促销能卖得更快（所有优先，市集）：顾客会先买。"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位上方的进度条显示当前的销售进度。队伍太长会有人离开：升级摊位或再开一家。"
 
@@ -6539,6 +6542,9 @@ msgstr "现在放入订单：它会离开仓库，别人就不会用掉"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "上架：打开卖它的摊位或商店，在设置中加入（或让店员补货）。"
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "促销能卖得更快：顾客会先买促销中的商品，折扣越大，卖得越快。"
 
 msgid "Put on sale"
 msgstr "设为促销"

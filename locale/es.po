@@ -6528,6 +6528,9 @@ msgstr "Guardar"
 msgid "Put first"
 msgstr "Poner primero"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "Pon productos en rebajas para venderlos más rápido (Prioridades, Mercado): los clientes los cogen primero."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Pon productos en el estante: los clientes hacen cola y compran de uno en uno.\nLa barra sobre el puesto muestra la venta en curso. Una cola larga hace que la gente se vaya: mejora el puesto o abre otro."
 
@@ -6539,6 +6542,9 @@ msgstr "Ponerlo ya en el pedido: sale del almacén y nadie más lo usa"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Ponlo en un estante: abre un puesto que lo venda, Preparar y añádelo (o deja que su vendedor reponga)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "Ponlo en rebajas para venderlo más rápido: los clientes cogen primero lo rebajado, y cuanto más descuento, antes se va."
 
 msgid "Put on sale"
 msgstr "Poner en rebajas"

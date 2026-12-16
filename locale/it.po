@@ -6528,6 +6528,9 @@ msgstr "Riponi"
 msgid "Put first"
 msgstr "Metti per primo"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "Metti la merce in saldo per venderla più in fretta (Priorità attive, Mercato): i clienti la prendono per prima."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Metti i prodotti sullo scaffale: i clienti fanno la fila e comprano uno alla volta.\nLa barra sopra la bancarella mostra la vendita in corso. Una fila lunga fa andar via la gente: migliora la bancarella o aprine un'altra."
 
@@ -6539,6 +6542,9 @@ msgstr "Mettilo ora nell'ordine: lascia il magazzino, nessun altro lo usa"
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Mettilo sullo scaffale: apri una bancarella che lo vende, Allestimento, aggiungilo (o lascia che il venditore rifornisca)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "Mettilo in saldo per venderlo più in fretta: i clienti prendono prima la merce in saldo, e più è scontata, prima va via."
 
 msgid "Put on sale"
 msgstr "Metti in saldo"

@@ -12717,6 +12717,21 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		r.add_child(words)
 		w.row(r)
 	_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
+	if String(t.kind) in ["sell_item", "sell_family", "sell_any"]:  # (D987, the owner: "a tip on this kind of task: put the item on sale, it sells faster")
+		var tip_row := HBoxContainer.new()
+		tip_row.add_theme_constant_override(&"separation", 10)
+		var tip_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
+		tip_head.custom_minimum_size = Vector2(66, 0)
+		tip_row.add_child(tip_head)
+		var tip_words: Label = _wrapped(tr("Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go.") \
+			if String(t.kind) == "sell_item" else tr("Put goods on sale to sell them faster (Priorities, Market): customers take them first."), 10,
+			Color(UiPanel.TEXT, 0.85))
+		tip_words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tip_row.add_child(tip_words)
+		var sale_item: ItemData = game.items.get(StringName(String(t.get("item", "")))) as ItemData
+		if String(t.kind) == "sell_item" and sale_item != null:  # (its Sale button right here)
+			tip_row.add_child(_sale_button(sale_item))
+		w.row(tip_row)
 	if String(t.kind) == "sell_item":  # (D743, the owner: "not clear: which shop do I sell it in?")
 		_where_to_sell(w, String(t.item))
 	elif String(t.kind) == "sell_family":  # (D885: the shops of that kind, and what they sell, as for one good)

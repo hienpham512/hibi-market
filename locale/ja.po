@@ -6528,6 +6528,9 @@ msgstr "しまう"
 msgid "Put first"
 msgstr "先頭へ"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "品物をセールにすると早く売れます（優先一覧、市場）：お客さんが先に買います。"
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "品物を棚に並べると、お客さんが並んで一人ずつ買っていきます。\n屋台の上のゲージが販売の進み具合です。列が長いと帰ってしまう人も。屋台を強化するか、もう一軒開きましょう。"
 
@@ -6539,6 +6542,9 @@ msgstr "今注文に入れます：倉庫から出るので、ほかの人は使
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "棚に並べる：それを売る店を開き、品書きで加えます（売り子に補充させても）。"
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "セールにすると早く売れます：お客さんはセール中の品から買い、値引きが大きいほど早く売れます。"
 
 msgid "Put on sale"
 msgstr "セールにする"

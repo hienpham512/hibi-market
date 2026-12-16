@@ -6528,6 +6528,9 @@ msgstr "Zurücklegen"
 msgid "Put first"
 msgstr "Nach vorn"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "Biete Waren im Angebot an, dann verkaufen sie sich schneller (Vorränge, Markt): Kunden nehmen sie zuerst."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Lege Waren ins Regal: Kunden stellen sich an und kaufen einer nach dem anderen.\nDer Balken über dem Stand zeigt den laufenden Verkauf. Eine lange Schlange lässt Leute gehen: Verbessere den Stand oder eröffne einen weiteren."
 
@@ -6539,6 +6542,9 @@ msgstr "Jetzt in den Auftrag legen: es verlässt das Lager, niemand sonst nimmt 
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Stell es ins Regal: öffne einen Stand, der es verkauft, Einrichtung, füge es hinzu (oder lass den Verkäufer auffüllen)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "Biete es im Angebot an, dann verkauft es sich schneller: Kunden nehmen Angebote zuerst, und je mehr Rabatt, desto schneller."
 
 msgid "Put on sale"
 msgstr "Ins Angebot"

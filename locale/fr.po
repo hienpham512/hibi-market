@@ -6528,6 +6528,9 @@ msgstr "Ranger"
 msgid "Put first"
 msgstr "Mettre en premier"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "Mettez des articles en solde pour les vendre plus vite (Priorités, Marché) : les clients les prennent en premier."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Mettez des produits sur l'étal : les clients font la queue et achètent un par un.\nLa barre au-dessus du stand montre la vente en cours. Une longue file fait partir des gens : améliorez le stand ou ouvrez-en un autre."
 
@@ -6539,6 +6542,9 @@ msgstr "Le mettre dans la commande maintenant : il quitte l'entrepôt, personne 
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Mettez-le en rayon : ouvrez un étal qui le vend, Mise en place, ajoutez-le (ou laissez son vendeur réapprovisionner)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "Mettez-le en solde pour le vendre plus vite : les clients prennent d'abord les articles en solde, et plus la remise est grande, plus ils partent vite."
 
 msgid "Put on sale"
 msgstr "Mettre en solde"

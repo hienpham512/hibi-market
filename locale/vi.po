@@ -6528,6 +6528,9 @@ msgstr "Cất"
 msgid "Put first"
 msgstr "Đưa lên đầu"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "Giảm giá hàng để bán nhanh hơn (Các ưu tiên, Chợ): khách sẽ mua trước."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng người.\nThanh phía trên quầy cho thấy tiến độ bán. Hàng dài thì có người bỏ đi: hãy nâng cấp quầy hoặc mở thêm quầy."
 
@@ -6539,6 +6542,9 @@ msgstr "Đưa vào đơn ngay: món này rời kho nên không ai khác dùng đ
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Bày lên kệ: mở quầy bán nó, Bày hàng, thêm vào (hoặc để người bán bổ sung)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "Giảm giá để bán nhanh hơn: khách mua hàng đang giảm giá trước, giảm càng nhiều càng bán nhanh."
 
 msgid "Put on sale"
 msgstr "Giảm giá"

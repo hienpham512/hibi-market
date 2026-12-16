@@ -6528,6 +6528,9 @@ msgstr "Убрать"
 msgid "Put first"
 msgstr "Вперёд"
 
+msgid "Put goods on sale to sell them faster (Priorities, Market): customers take them first."
+msgstr "Делайте скидки, чтобы продавать быстрее (Приоритеты, Рынок): покупатели берут такие товары первыми."
+
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Выложите товары на полку: покупатели встают в очередь и покупают по одному.\nПолоска над лавкой показывает ход продажи. Если очередь длинная, люди уходят: улучшите лавку или откройте ещё одну."
 
@@ -6539,6 +6542,9 @@ msgstr "Положить в заказ сейчас: оно уйдёт со ск
 
 msgid "Put it on a shelf: open a stall or store that sells it, Setup, and add it (or let its seller restock it)."
 msgstr "Выложите на полку: откройте лавку, где его продают, Выкладка, добавьте (или пусть пополнит продавец)."
+
+msgid "Put it on sale to sell it faster: customers take goods on sale first, and the more off, the sooner they go."
+msgstr "Сделайте скидку, чтобы продать быстрее: покупатели сначала берут товары со скидкой, и чем она больше, тем быстрее они уходят."
 
 msgid "Put on sale"
 msgstr "Сделать скидку"
