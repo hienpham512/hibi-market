@@ -10704,6 +10704,40 @@ func _welcome(who: String, d: StaffData, job: String) -> void:
 		card.special_name = _job_name(d.fixed_job)
 		card.special_words = tr("Does it all by itself")
 	await _show_overlay(card, card.closed)
+	_show_new_staff(who, job)
+
+
+## D853 (the owner: "after hiring a farm helper or market staff, show them right away; now it doesn't"): once the
+## welcome card closes, the new one is brought in at once (not on the next staff round), the window closed, the view
+## taken to where they work with the arrow over them; off their shift (a night spirit hired by day), a line says when
+## they come.
+func _show_new_staff(who: String, job: String) -> void:
+	staff_refresh_now()
+	var where: StringName = &"farm" if FarmLife.farm_job(job) else (&"market" if job.begins_with("store:") or job == "take_orders" else &"")
+	if where.is_empty() or places == null or not places.places.has(where):
+		return
+	if _window != null and is_instance_valid(_window):
+		close_window()
+	await _arrive(where)
+	staff_refresh_now()  # (the place is in the world now: anyone still missing is brought in)
+	var c: MarketCharacter = null
+	if where == &"farm":
+		var farm := places.places.get(&"farm") as FarmBase
+		c = farm.life.helpers.get(who) as MarketCharacter if farm != null and farm.life != null else null
+	else:
+		c = (_seller_nodes.get(who) if _seller_nodes.has(who) else _taker_nodes.get(who)) as MarketCharacter
+	if c == null or not is_instance_valid(c):
+		return
+	var p: PlaceBase = places.places[where]
+	if p.camera != null:
+		p.camera.target_position = Vector3(c.position.x, 0.0, c.position.z)
+		p.camera.target_zoom = minf(p.camera.target_zoom, 0.35)
+	if c._wanted_presence() < 0.5:
+		var sd: StaffData = game.staff_type(who)
+		hud.toast(tr("%s starts work at night (7 pm).") % game.staff_name(who) if sd != null and sd.shift == "night"
+			else tr("%s starts work in the morning (5 am).") % game.staff_name(who))
+		return
+	_point_world(c)
 
 
 ## D524: the jobs a new hire can do, one button each (the places still without a seller first), and Later.

@@ -294,6 +294,12 @@ msgstr "Phần thưởng %s!"
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
 
+msgid "%s starts work at night (7 pm)."
+msgstr "%s bắt đầu làm việc vào ban đêm (7 giờ tối)."
+
+msgid "%s starts work in the morning (5 am)."
+msgstr "%s bắt đầu làm việc vào buổi sáng (5 giờ sáng)."
+
 msgid "%s took an order from %s."
 msgstr "%s đã nhận đơn của %s."
 

@@ -294,6 +294,12 @@ msgstr "Награда: %s!"
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
 
+msgid "%s starts work at night (7 pm)."
+msgstr "%s начинает работать ночью (в 19:00)."
+
+msgid "%s starts work in the morning (5 am)."
+msgstr "%s начинает работать утром (в 5:00)."
+
 msgid "%s took an order from %s."
 msgstr "%s принял заказ от %s."
 

@@ -294,6 +294,12 @@ msgstr "%s 보상!"
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
 
+msgid "%s starts work at night (7 pm)."
+msgstr "%s은(는) 밤(오후 7시)부터 일해요."
+
+msgid "%s starts work in the morning (5 am)."
+msgstr "%s은(는) 아침(오전 5시)부터 일해요."
+
 msgid "%s took an order from %s."
 msgstr "%s 님이 %s 님의 주문을 받았습니다."
 

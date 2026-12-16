@@ -9029,3 +9029,11 @@ The owner: "add to chapter 6: build a feed mill before building the duck house".
 feed mill" (build_feed_mill; as the duck house: 100 coins, 3 kokorozuke, 20 XP), order 29, right
 before c6_coop (the duck house); every later goal's order moved up by one (saves keep goals by id, not order). No other
 chapter asks for the feed mill. It opens at level 4, which chapter 6 reaches (test_chapter_order's rule).
+
+## D853 — A new hire is shown at once, where they work (16 Dec 2026)
+The owner: "after hiring a farm helper or market staff, show them right away; now it doesn't". The staff were brought
+in by a deferred refresh after the request, standing at the farm yard or at their counter, often off screen, a night
+spirit hired by day hidden until dusk, and a farm helper only once a job was picked. Now, when the welcome card (after
+the job is chosen) closes: the staff are refreshed at once, the window closes, the view goes to their place (the farm
+for farm jobs, the market for a stall or taking orders), centres on them and points the arrow at them; off their
+shift, a line says when they start (7 pm or 5 am). Not tested in the game yet (the owner was playing).

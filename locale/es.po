@@ -294,6 +294,12 @@ msgstr "¡Recompensa del %s!"
 msgid "%s sell for more today."
 msgstr "%s se venden más caros hoy."
 
+msgid "%s starts work at night (7 pm)."
+msgstr "%s empieza a trabajar por la noche (7 p. m.)."
+
+msgid "%s starts work in the morning (5 am)."
+msgstr "%s empieza a trabajar por la mañana (5 a. m.)."
+
 msgid "%s took an order from %s."
 msgstr "%s tomó un pedido de %s."
 

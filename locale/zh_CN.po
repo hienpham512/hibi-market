@@ -294,6 +294,12 @@ msgstr "%s奖励！"
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
 
+msgid "%s starts work at night (7 pm)."
+msgstr "%s晚上（下午7点）开始工作。"
+
+msgid "%s starts work in the morning (5 am)."
+msgstr "%s早上（上午5点）开始工作。"
+
 msgid "%s took an order from %s."
 msgstr "%s 接下了 %s 的订单。"
 
