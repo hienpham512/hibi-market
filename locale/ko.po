@@ -135,6 +135,9 @@ msgstr "좌석 %d개"
 msgid "%d seeds · %d狐"
 msgstr "씨앗 %d개 · %d狐"
 
+msgid "%d sellers"
+msgstr "점원 %d명"
+
 msgid "%d sold"
 msgstr "%d개 판매"
 
@@ -410,6 +413,9 @@ msgstr "5명 중 1명이 하나 더 사요"
 
 msgid "1 land deed"
 msgstr "토지 증서 1장"
+
+msgid "1 seller"
+msgstr "점원 1명"
 
 msgid "10% more coins on each sale"
 msgstr "판매마다 코인 10% 더"
@@ -7122,6 +7128,9 @@ msgstr "양 우리"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "양은 먹이를 먹으면 깎을 털이 자라요."
 
+msgid "Shelf %d"
+msgstr "진열 %d"
+
 msgid "Shelf %d/%d"
 msgstr "선반 %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "축소"
 msgid "a day"
 msgstr "하루"
 
+msgid "a keeper"
+msgstr "관리인 있음"
+
 msgid "a new day"
 msgstr "새로운 날"
 
@@ -9600,8 +9612,14 @@ msgstr "아직 %s이(가) 없어요: 지으세요 (타마 상점 · 동물 우�
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "아직 %s이(가) 없어요: 지으세요 (타마 상점 · 공방)"
 
+msgid "no keeper"
+msgstr "관리인 없음"
+
 msgid "no pack"
 msgstr "꾸러미 없음"
+
+msgid "no seller"
+msgstr "점원 없음"
 
 msgid "no staff for it at night"
 msgstr "밤에는 담당자가 없어요"

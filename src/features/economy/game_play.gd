@@ -4637,8 +4637,11 @@ func _fill_places_shops(w: CatalogWindow) -> void:
 		for k: Variant in (game.stock.get(String(slot.id), {}) as Dictionary):
 			on_shelf += int(game.stock[String(slot.id)][k])
 		var target: BuildingSlot = slot
-		w.card(tt.icon if not tt.icon.is_empty() else "shop", String(_place_names().get(String(slot.id), tr(tt.display_name))),
-			tr("On its shelf: %d") % on_shelf, true, func() -> void:
+		# (D904, the owner: "show the level and the staff too"): its level by its name; the shelf and its sellers under it
+		var sellers: int = game.sellers_at(String(slot.id), true).size()
+		var staff_words: String = (tr("%d sellers") % sellers if sellers > 1 else tr("1 seller")) if sellers > 0 else tr("no seller")
+		w.card(tt.icon if not tt.icon.is_empty() else "shop", String(_place_names().get(String(slot.id), tr(tt.display_name))) + "  ·  " + tr("Lv %d") % slot.level,
+			tr("Shelf %d") % on_shelf + "  ·  " + staff_words, true, func() -> void:
 				open_store(market, target, 0), UiStyle.GOOD if on_shelf > 0 else Color(1.0, 0.72, 0.5))  # (D900: over this list: Back, or closing it, comes back here)
 	if not any:
 		w.note(tr("No shops yet: build one in the market (Build, Shops)."))
@@ -4677,7 +4680,11 @@ func _fill_places_farm(w: CatalogWindow, pens: bool) -> void:
 			colour = UiStyle.GOOD if done > 0 else (Color(1.0, 0.72, 0.5) if jobs.is_empty() else colour)
 		var target: BuildingSlot = slot
 		var pic: String = "fac_" + base if Icons.get_icon("fac_" + base) != null else String(FARM_ICONS.get(base, "build"))
-		w.card(pic, tr(String(FARM_NAMES.get(base, slot.display_name))), sub, true, func() -> void:
+		# (D904: its level (a pen's size, a workshop's step) and who works it: the keeper of its kind, or its own worker)
+		var lv: int = int(game.pen_size.get(String(slot.id), 0)) + 1 if is_pen else MarketRules.factory_step(game, String(slot.id))
+		var keeper: int = game.staff_on_job("animals") if is_pen else game.staff_on_job("factories") + game.staff_on_job("workshop:" + String(slot.id))
+		sub += "  ·  " + (tr("a keeper") if keeper > 0 else tr("no keeper"))
+		w.card(pic, tr(String(FARM_NAMES.get(base, slot.display_name))) + "  ·  " + tr("Lv %d") % lv, sub, true, func() -> void:
 			if pens:  # (D900: over this list, which comes back when it closes)
 				open_pen(farm, target)
 			else:

@@ -135,6 +135,9 @@ msgstr "%d席"
 msgid "%d seeds · %d狐"
 msgstr "種 %d 個 · %d狐"
 
+msgid "%d sellers"
+msgstr "売り子%d人"
+
 msgid "%d sold"
 msgstr "%d個売れた"
 
@@ -410,6 +413,9 @@ msgstr "5人に1人がもう1つ買う"
 
 msgid "1 land deed"
 msgstr "土地の権利書1枚"
+
+msgid "1 seller"
+msgstr "売り子1人"
 
 msgid "10% more coins on each sale"
 msgstr "売るたびに10%多くの銭"
@@ -7122,6 +7128,9 @@ msgstr "ヒツジの囲い"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "ヒツジは餌を食べると刈れる毛が育ちます。"
 
+msgid "Shelf %d"
+msgstr "棚 %d"
+
 msgid "Shelf %d/%d"
 msgstr "棚 %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "ズームアウト"
 msgid "a day"
 msgstr "1日"
 
+msgid "a keeper"
+msgstr "係あり"
+
 msgid "a new day"
 msgstr "新しい日"
 
@@ -9600,8 +9612,14 @@ msgstr "まだ%sがない：建てよう（珠の店・家畜小屋）"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "まだ%sがない：建てよう（珠の店・工房）"
 
+msgid "no keeper"
+msgstr "係なし"
+
 msgid "no pack"
 msgstr "包みなし"
+
+msgid "no seller"
+msgstr "売り子なし"
 
 msgid "no staff for it at night"
 msgstr "夜はこの担当がいません"

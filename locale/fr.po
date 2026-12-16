@@ -135,6 +135,9 @@ msgstr "%d places"
 msgid "%d seeds · %d狐"
 msgstr "%d graines · %d狐"
 
+msgid "%d sellers"
+msgstr "%d vendeurs"
+
 msgid "%d sold"
 msgstr "%d vendus"
 
@@ -410,6 +413,9 @@ msgstr "1 acheteur sur 5 en prend un de plus"
 
 msgid "1 land deed"
 msgstr "1 titre de propriété"
+
+msgid "1 seller"
+msgstr "1 vendeur"
 
 msgid "10% more coins on each sale"
 msgstr "10 % de pièces en plus à chaque vente"
@@ -7122,6 +7128,9 @@ msgstr "Bergerie"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "Les moutons font pousser une laine à tondre après leur ration."
 
+msgid "Shelf %d"
+msgstr "Étal %d"
+
 msgid "Shelf %d/%d"
 msgstr "Étal %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "Dézoomer"
 msgid "a day"
 msgstr "par jour"
 
+msgid "a keeper"
+msgstr "un gardien"
+
 msgid "a new day"
 msgstr "un nouveau jour"
 
@@ -9600,8 +9612,14 @@ msgstr "pas encore de %s : construisez-en un (boutique de Tama · Enclos)"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "pas encore de %s : construisez-en un (boutique de Tama · Ateliers)"
 
+msgid "no keeper"
+msgstr "aucun gardien"
+
 msgid "no pack"
 msgstr "pas de paquet"
+
+msgid "no seller"
+msgstr "aucun vendeur"
 
 msgid "no staff for it at night"
 msgstr "personne ne s'en occupe la nuit"

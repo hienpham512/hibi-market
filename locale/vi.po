@@ -135,6 +135,9 @@ msgstr "%d chỗ ngồi"
 msgid "%d seeds · %d狐"
 msgstr "%d hạt · %d狐"
 
+msgid "%d sellers"
+msgstr "%d người bán"
+
 msgid "%d sold"
 msgstr "Đã bán %d"
 
@@ -410,6 +413,9 @@ msgstr "1 trong 5 khách mua thêm một"
 
 msgid "1 land deed"
 msgstr "1 giấy tờ đất"
+
+msgid "1 seller"
+msgstr "1 người bán"
 
 msgid "10% more coins on each sale"
 msgstr "Thêm 10% xu mỗi lần bán"
@@ -7122,6 +7128,9 @@ msgstr "Chuồng cừu"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "Cừu mọc len để xén sau khi ăn."
 
+msgid "Shelf %d"
+msgstr "Kệ %d"
+
 msgid "Shelf %d/%d"
 msgstr "Kệ %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "Thu nhỏ"
 msgid "a day"
 msgstr "mỗi ngày"
 
+msgid "a keeper"
+msgstr "có người trông"
+
 msgid "a new day"
 msgstr "một ngày mới"
 
@@ -9600,8 +9612,14 @@ msgstr "chưa có %s: hãy xây (cửa hàng Tama · Chuồng thú)"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "chưa có %s: hãy xây (cửa hàng Tama · Xưởng)"
 
+msgid "no keeper"
+msgstr "chưa có người trông"
+
 msgid "no pack"
 msgstr "không có gói"
+
+msgid "no seller"
+msgstr "chưa có người bán"
 
 msgid "no staff for it at night"
 msgstr "ban đêm không ai phụ trách"

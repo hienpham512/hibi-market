@@ -9388,3 +9388,9 @@ challenges add "Have a <role> on the farm" (hire_job, measured: DailyOrders.meas
 with work to do and nobody on it (the fields, the orchard when trees grow, the animals when a pen stands, the
 workshops, the orders when there are some). Each: the person picture, its guide (open Staff, hire or pick, give the
 job), Go there to Staff's farm helpers, locked until farm helpers open (`_goal_lock`).
+
+## D904 — Your places: each card's level and its staff (16 Dec 2026)
+The owner's screenshot (Your places, Shops: "On its shelf: n"): "show the level and the staff too". A shop's card: its
+name with "Lv n", under it "Shelf n · 1 seller / n sellers / no seller"; a pen's: "Lv n" (its size), its animals and
+"a keeper / no keeper" (an animal keeper); a workshop's: "Lv n" (its step), what it makes and whether a factory keeper
+or its own worker is on it.

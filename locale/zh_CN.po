@@ -135,6 +135,9 @@ msgstr "%d个座位"
 msgid "%d seeds · %d狐"
 msgstr "%d 颗种子 · %d狐"
 
+msgid "%d sellers"
+msgstr "%d名店员"
+
 msgid "%d sold"
 msgstr "已售%d件"
 
@@ -410,6 +413,9 @@ msgstr "每5位顾客有1位多买一件"
 
 msgid "1 land deed"
 msgstr "1 张地契"
+
+msgid "1 seller"
+msgstr "1名店员"
 
 msgid "10% more coins on each sale"
 msgstr "每次售卖多得10%金币"
@@ -7122,6 +7128,9 @@ msgstr "羊圈"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "绵羊吃了饲料会长出可剪的羊毛。"
 
+msgid "Shelf %d"
+msgstr "货架 %d"
+
 msgid "Shelf %d/%d"
 msgstr "货架 %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "缩小"
 msgid "a day"
 msgstr "每天"
 
+msgid "a keeper"
+msgstr "有看护"
+
 msgid "a new day"
 msgstr "新的一天"
 
@@ -9600,8 +9612,14 @@ msgstr "还没有%s：建一个（珠的商店·畜栏）"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "还没有%s：建一个（珠的商店·工坊）"
 
+msgid "no keeper"
+msgstr "无看护"
+
 msgid "no pack"
 msgstr "无奖励包"
+
+msgid "no seller"
+msgstr "无店员"
 
 msgid "no staff for it at night"
 msgstr "夜里没有人负责"

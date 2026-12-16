@@ -135,6 +135,9 @@ msgstr "%d asientos"
 msgid "%d seeds · %d狐"
 msgstr "%d semillas · %d狐"
 
+msgid "%d sellers"
+msgstr "%d vendedores"
+
 msgid "%d sold"
 msgstr "%d vendidos"
 
@@ -410,6 +413,9 @@ msgstr "1 de cada 5 compradores lleva uno más"
 
 msgid "1 land deed"
 msgstr "1 escritura"
+
+msgid "1 seller"
+msgstr "1 vendedor"
 
 msgid "10% more coins on each sale"
 msgstr "10 % más de monedas en cada venta"
@@ -7122,6 +7128,9 @@ msgstr "Redil"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "Las ovejas crían lana para esquilar tras su pienso."
 
+msgid "Shelf %d"
+msgstr "Estante %d"
+
 msgid "Shelf %d/%d"
 msgstr "Estante %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "Alejar"
 msgid "a day"
 msgstr "al día"
 
+msgid "a keeper"
+msgstr "con cuidador"
+
 msgid "a new day"
 msgstr "un nuevo día"
 
@@ -9600,8 +9612,14 @@ msgstr "aún no hay %s: construye uno (tienda de Tama · Corrales)"
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "aún no hay %s: construye uno (tienda de Tama · Talleres)"
 
+msgid "no keeper"
+msgstr "sin cuidador"
+
 msgid "no pack"
 msgstr "sin paquete"
+
+msgid "no seller"
+msgstr "sin vendedor"
 
 msgid "no staff for it at night"
 msgstr "nadie se ocupa de noche"

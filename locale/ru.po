@@ -135,6 +135,9 @@ msgstr "%d мест"
 msgid "%d seeds · %d狐"
 msgstr "%d семян · %d狐"
 
+msgid "%d sellers"
+msgstr "продавцов: %d"
+
 msgid "%d sold"
 msgstr "продано: %d"
 
@@ -410,6 +413,9 @@ msgstr "1 из 5 покупателей берёт ещё один"
 
 msgid "1 land deed"
 msgstr "1 купчая"
+
+msgid "1 seller"
+msgstr "1 продавец"
 
 msgid "10% more coins on each sale"
 msgstr "На 10% больше монет за каждую продажу"
@@ -7122,6 +7128,9 @@ msgstr "Овчарня"
 msgid "Sheep grow wool to shear after their feed."
 msgstr "Овцы обрастают шерстью для стрижки после корма."
 
+msgid "Shelf %d"
+msgstr "Полка %d"
+
 msgid "Shelf %d/%d"
 msgstr "Полка %d/%d"
 
@@ -9375,6 +9384,9 @@ msgstr "Отдалить"
 msgid "a day"
 msgstr "в день"
 
+msgid "a keeper"
+msgstr "есть смотритель"
+
 msgid "a new day"
 msgstr "новый день"
 
@@ -9600,8 +9612,14 @@ msgstr "ещё нет: %s — постройте (лавка Тамы · Заг�
 msgid "no %s yet: build one (Tama's store · Factories)"
 msgstr "ещё нет: %s — постройте (лавка Тамы · Мастерские)"
 
+msgid "no keeper"
+msgstr "нет смотрителя"
+
 msgid "no pack"
 msgstr "без набора"
+
+msgid "no seller"
+msgstr "нет продавца"
 
 msgid "no staff for it at night"
 msgstr "ночью этим никто не занимается"
