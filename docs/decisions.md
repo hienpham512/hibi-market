@@ -9467,3 +9467,7 @@ times (15), gather 15 times on the island (16), trade 4 times and collect 6 time
 and the last chapter's level stay. New counts: `gather_<place>` (every gathering and catching, by its place: the
 island's fishing rocks too), `island_collect`, `island_trade` (IslandRules), `island_visit` (arriving there); each
 with its guide (sail, then what to do), its picture and Go there (to the island). Ids kept.
+
+## D916 — A restaurant's dishes: "Put first" too (16 Dec 2026)
+The owner's screenshot (a noodle place's dishes numbered 1–5): "this kind of shop too: change the number to Put
+first". As D887 for a shelf's goods: the dishes' number buttons say "Put first", the first one, dim, "First".

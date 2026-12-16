@@ -15492,9 +15492,9 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 		dish_row.add_theme_constant_override(&"separation", 12)
 		var at: int = order.find(String(it.id))
 		if at >= 0:
-			var num_text: String = str(at + 1)
-			var num: Button = UiStyle.button(num_text, 12)
-			num.custom_minimum_size = Vector2(34, 0)
+			var num_text: String = tr("First") if at == 0 else tr("Put first")  # (D916: as the shelves' D887)
+			var num: Button = UiStyle.button(num_text, 10)
+			num.custom_minimum_size = Vector2(84, 0)
 			num.disabled = at <= 0
 			num.tooltip_text = tr("First on the shelf: sells first") if at == 0 else tr("Move to the front: sell it first")
 			var dish_id: String = String(it.id)
