@@ -605,7 +605,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 8
+const TOWN_EXTRAS: int = 9
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -633,6 +633,62 @@ func _seed_extras() -> void:
 		_centre_temple()
 	if game.town_extras < 8:  # (D777: the town's default decorations go from every save; the player's own stay)
 		_remove_default_decor()
+	if game.town_extras < 9:  # (D985: the town hall off the main street's first tiles)
+		_town_hall_off_paths()
+
+
+## D985 (the owner: "the town hall still stands on the tiles: put it aside"): the hall was seeded beside the main
+## street, its footprint's corner on the street's first two tiles (the grid lets a building stand over a floor tile)
+## It moves (its uid kept) to the nearest place where no path tile is under it and the grid takes it (a path at its
+## front, as every building); none within 8 cells: it stays.
+func _town_hall_off_paths() -> void:
+	var uid: String = ""
+	for p: Variant in game.market_pieces:
+		if String(p.id) == "town_hall":
+			uid = String(p.uid)
+	if uid.is_empty() or not grid.pieces.has(uid):
+		return
+	var e: Dictionary = grid.pieces[uid]
+	var d: BuildPieceData = e.data
+	var turn: int = int(e.turn)
+	var floor_cells: Dictionary = {}
+	for other: Variant in grid.pieces:
+		var oe: Dictionary = grid.pieces[other]
+		if String(other) != uid and (oe.data as BuildPieceData).ground:
+			for c: Vector2i in grid.cells_of(oe.data, oe.at, int(oe.turn)):
+				floor_cells[c] = true
+	var clear_of_paths := func(at: Vector2i) -> bool:  # (no path tile under it; its street runs along its front)
+		for c: Vector2i in grid.cells_of(d, at, turn):
+			if floor_cells.has(c):
+				return false
+		return true
+	if clear_of_paths.call(e.at):
+		return
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	grid.town_seeding = true
+	var from: Vector2i = e.at
+	var found: bool = false
+	for dist: int in range(1, 9):
+		for dy: int in range(-dist, dist + 1):
+			for dx: int in range(-dist, dist + 1):
+				if found or maxi(absi(dx), absi(dy)) != dist:
+					continue
+				var at: Vector2i = from + Vector2i(dx, dy)
+				var inside_tutorial: bool = false
+				for c: Vector2i in grid.cells_of(d, at, turn):
+					inside_tutorial = inside_tutorial or TUTORIAL_SPOT.has_point(c)
+				if inside_tutorial or not clear_of_paths.call(at) or grid.check(d, at, turn, uid) != &"":
+					continue
+				grid.remove(uid)
+				grid.add(uid, d, at, turn, false)
+				for p: Variant in game.market_pieces:
+					if String(p.uid) == uid:
+						p["x"] = at.x
+						p["z"] = at.y
+				found = true
+	grid.town_seeding = false
+	grid.owned = owned_before
 
 
 ## D777 (the owner: "remove all the default decorations in the farm and the market"): the decorations the town seeded

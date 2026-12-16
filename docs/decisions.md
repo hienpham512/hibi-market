@@ -10026,3 +10026,11 @@ from there the player opens his card to change the limit".
 The owner: "the staff sellers stand too far from the front of the shop: right in front, please". A seller stands at
 the building's own front edge (+0.22 m), just off its middle (0.5 m: the counter's buyers keep the middle), more
 sellers on alternate sides (D954 had them 0.7 m and more to one side). Seen: tools/smoke/d984_seller.gd.
+
+## D985 — The town hall off the main street's tiles (16 Dec 2026)
+The owner's screenshot (the town hall's courtyard over the stone path): "the town hall still stands on the tiles, put
+it aside". Measured on the owner's save: the hall's footprint (17,23)–(21,26) held the main street's first tile (21,26)
+under its corner (the grid lets a building stand over a floor tile), and its walls reach 0.4 m past its footprint.
+MarketWorld._town_hall_off_paths (town fix 9, every save once, new towns too): the hall (its uid kept) moves to the
+nearest place where no path tile is under it and the grid takes it (a path at its front); on the owner's save one cell
+back, to (17,22): the street now ends at its front corner. Seen: tools/smoke/d985_town_hall.gd.
