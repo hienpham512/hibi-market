@@ -284,8 +284,7 @@ func _show_goals() -> void:
 			game.goals_seen.append(String(g.id))
 		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
-			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at),
-			"hint": func() -> void: _hint_goal(g)})  # (D969: its own ?: its steps pointed out)
+			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
@@ -12485,8 +12484,7 @@ func _show_day_orders() -> void:
 			pic = tt.icon if tt != null and not tt.icon.is_empty() else "shop"
 		var guide_at: int = ti
 		var row: Dictionary = {"icon": pic, "text": day_task_text(task), "have": have, "target": int(task.target),
-			"done": have >= int(task.target), "guide": func() -> void: open_day_task_guide(guide_at),  # (D688: like a chapter's)
-			"hint": func() -> void: _hint_task(guide_at)}  # (D969: its ?: its guide, its first way there pointed)
+			"done": have >= int(task.target), "guide": func() -> void: open_day_task_guide(guide_at)}  # (D688: like a chapter's)
 		if task.has("reward"):  # (D696: its reward a picture at the right of its row, claimed there)
 			row["reward_icon"] = _reward_icon(task.reward)
 			row["reward_n"] = int(task.reward.n)
@@ -13732,6 +13730,22 @@ func _go_store(tab: int, card: String) -> void:
 func _hint_goal(g: GoalData) -> void:
 	close_window()
 	var coach := get_node_or_null("Coach") as Coach
+	# D971 (the owner: "this task (rush the growing tea): ? shows no hint"): nothing to point at (no place to travel
+	# to, no building, field or button): its details open instead, with their ways there
+	var where: String = GoalGuide.where(g)
+	var pointable: bool = Coach.PIECE_FOR.has(String(g.kind)) or String(g.kind) == "stock" or hint_target(g) != null \
+		or (not where.is_empty() and String(places.current) != where)
+	if not pointable:
+		var at: int = 0
+		for o: GoalData in goals:
+			if o == g:
+				break
+			if o.chapter == game.chapter and not game.goals_done.has(String(o.id)):
+				at += 1
+		open_goal_guide(at)
+		if coach != null:
+			coach.guide_window()
+		return
 	if coach != null:
 		coach.guide(g)
 

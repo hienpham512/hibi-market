@@ -9929,3 +9929,11 @@ open the shop in build mode".
 The owner's screenshot ("You received: Coins +60 · Got it"): "remove this card from the chapters' and the challenges'
 reward claims only". claim_goal, claim_daily and claim_daily_all no longer open it (the goal's fanfare and its line
 say it); books, the fair's prize and the lost and found keep it.
+
+## D971 — No ? on the rows; ? opens the details when there is nothing to point at; then "click a task" (16 Dec 2026)
+The owner's screenshot ("Rush the growing tea" and its row's ?, which showed nothing): "remove every ? from the
+chapters' and challenges' tasks; after the ? hint, a hint to click a task to see its details". The rows' ? are gone
+(D969's); the card's ? guides the first open task, and when that task has nothing to point at (no travelling, no
+building, field or button), its details window opens instead with its ways there pointed. After ? is first pressed,
+the line "Click a task on the chapter card to see its details and where to go." shows (the pointer on the first task)
+until a window is first opened.

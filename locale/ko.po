@@ -1959,6 +1959,9 @@ msgstr "복원한 곳을 클릭: 바구니가 차면 받기."
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "가판대를 클릭하고 준비를 여세요: 진열할 물건을 고르거나 ‘선반 채우기’."
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "장 카드의 과제를 누르면 자세한 내용과 갈 곳을 볼 수 있어요."
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "갈아 둔 밭을 클릭하고 씨앗을 고르면 손에 들어요."
 
@@ -7346,9 +7349,6 @@ msgstr "해안 바위"
 
 msgid "Shovel"
 msgstr "삽"
-
-msgid "Show me where"
-msgstr "어디인지 보여줘"
 
 msgid "Show the card (H)"
 msgstr "카드 보기 (H)"

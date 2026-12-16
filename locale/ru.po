@@ -1959,6 +1959,9 @@ msgstr "Нажмите на восстановленное место: когд�
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Щёлкните прилавок и откройте «Подготовка»: выберите товары или «Заполнить полку»."
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "Нажмите на задание в карточке главы, чтобы увидеть подробности и куда идти."
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Щёлкните вскопанную грядку и выберите семена: они в руке."
 
@@ -7346,9 +7349,6 @@ msgstr "Прибрежные камни"
 
 msgid "Shovel"
 msgstr "Лопата"
-
-msgid "Show me where"
-msgstr "Покажите где"
 
 msgid "Show the card (H)"
 msgstr "Показать карточку (H)"

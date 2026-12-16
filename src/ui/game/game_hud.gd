@@ -1182,12 +1182,6 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
 	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	line.add_child(count)
-	if e.has("hint") and not e.done:  # (D969, the owner: "a ? on each task": its steps pointed out)
-		var hint_c: Callable = e.hint
-		var q: Button = Icons.round_button("help", tr("Show me where"), 26.0)
-		q.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		q.pressed.connect(func() -> void: hint_c.call())
-		row.add_child(q)
 	if e.has("reward_icon"):  # (D696: what it gives, a clear picture at the right: lit and clicked to claim when done)
 		row.add_child(_reward_button(e))
 	elif e.done and e.has("claim"):  # (a chapter's goal: its coins)

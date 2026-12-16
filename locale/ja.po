@@ -1959,6 +1959,9 @@ msgstr "直した場所をクリック：かごがいっぱいなら「受け取
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "屋台をクリックし「準備」を開きます：棚の品を選ぶか「棚を満たす」。"
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "章のカードのタスクをクリックすると、詳しい内容と行き先が分かります。"
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "耕した畑をクリックし種を選ぶと手に持ちます。"
 
@@ -7346,9 +7349,6 @@ msgstr "磯の岩"
 
 msgid "Shovel"
 msgstr "スコップ"
-
-msgid "Show me where"
-msgstr "場所を教えて"
 
 msgid "Show the card (H)"
 msgstr "カードを表示 (H)"

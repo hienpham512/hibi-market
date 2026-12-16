@@ -1959,6 +1959,9 @@ msgstr "Haz clic en un lugar restaurado: con la cesta llena, Recoger."
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Haz clic en un puesto y abre Preparar: elige productos o Llenar estante."
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "Pulsa una tarea de la tarjeta del capítulo para ver sus detalles y adónde ir."
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Haz clic en una parcela labrada y elige una semilla: va a tu mano."
 
@@ -7346,9 +7349,6 @@ msgstr "Rocas de la orilla"
 
 msgid "Shovel"
 msgstr "Pala"
-
-msgid "Show me where"
-msgstr "Muéstrame dónde"
 
 msgid "Show the card (H)"
 msgstr "Mostrar la tarjeta (H)"

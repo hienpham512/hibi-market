@@ -1959,6 +1959,9 @@ msgstr "点击已修复的地方：篮子满了就“领取”。"
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "点一个摊位，打开“布置”：选货架上的货，或点“补满货架”。"
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "点击章节卡上的任务，查看详情和要去的地方。"
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "点一块翻好的地，选种子：拿在手里。"
 
@@ -7346,9 +7349,6 @@ msgstr "海岸岩石"
 
 msgid "Shovel"
 msgstr "铁锹"
-
-msgid "Show me where"
-msgstr "告诉我在哪里"
 
 msgid "Show the card (H)"
 msgstr "显示卡片 (H)"

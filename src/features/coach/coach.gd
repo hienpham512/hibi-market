@@ -76,6 +76,7 @@ func _process(delta: float) -> void:
 		return
 	if play.places._switching or play.places.place_list != null and is_instance_valid(play.places.place_list) and _guided == null:
 		_say("")  # (D969: never over the travelling curtain)
+		_bubble.visible = false
 		return
 	if not _camera_lesson():
 		return
@@ -161,11 +162,16 @@ func _coach_goal() -> void:
 		_show_line = true
 		_say(tr("Stuck? Click ? on the chapter card: it shows you where to go, step by step."), play.hud._hint_b)
 		return
+	# D971 (the owner: "after the ? hint, a hint to click a task to see its details"): a line, once, until a task's
+	# details are first opened (any window: the guide's ways there are in it)
+	var window_now: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
+	if not game().guides_seen.has("details_learned") and window_now:
+		game().guides_seen.append("details_learned")
 	var now: float = Time.get_ticks_msec() / 1000.0
 	if now > _guided_until:
 		_guided = null
 		_window_hint = false
-		_say("")
+		_say("", _first_task_row() if not game().guides_seen.has("details_learned") else null)
 		return
 	if _window_hint:
 		var w: CatalogWindow = play._window if play._window != null and is_instance_valid(play._window) and play._window.visible else null
@@ -202,6 +208,16 @@ func _coach_goal() -> void:
 		_stock_steps()
 		return
 	_hint_steps(g)
+
+
+func _details_line() -> String:
+	return tr("Click a task on the chapter card to see its details and where to go.")
+
+
+func _first_task_row() -> Control:
+	if play.hud._goals != null and play.hud._goals.get_child_count() > 0:
+		return play.hud._goals.get_child(0) as Control
+	return null
 
 
 ## A guide window's first way there (a button ending with its arrow).
@@ -349,13 +365,18 @@ func _stock_steps() -> void:
 # --- showing it -----------------------------------------------------------------------------------------------------
 
 func _say(text: String, at: Control = null, world: Node3D = null) -> void:
-	if text != _last_text:
-		_last_text = text
-		_line.text = text
+	# (D971: the words shown: the lesson's; a line that must be read (stop placing, the ? tip); once ? was pressed, until a
+	# task's details are opened: "click a task to see its details"; else none: the pointer alone)
+	var shown: String = ""
+	if not game().guides_seen.has("camera_lesson") or _show_line:
+		shown = text
+	elif game().guides_seen.has("hint_learned") and not game().guides_seen.has("details_learned"):
+		shown = _details_line()
+	if shown != _last_text:
+		_last_text = shown
+		_line.text = shown
 		_bubble.reset_size()
-	# D964 (the owner: "remove the tips after the camera's lesson: just the pointer on the button"): the line only
-	# for the lesson; after it, the pointer alone
-	_bubble.visible = not text.is_empty() and (not game().guides_seen.has("camera_lesson") or _show_line)
+	_bubble.visible = not shown.is_empty()
 	# (D963, the owner: "the tip overlays the chapter card": over an open window or while building, at the very top in
 	# the middle, clear of its tabs and filters; else at the top right under the top bar, clear of the chapter card)
 	var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible

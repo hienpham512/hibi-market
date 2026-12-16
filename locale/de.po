@@ -1959,6 +1959,9 @@ msgstr "Klick auf einen wiederhergestellten Ort: Ist sein Korb voll, Abholen."
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Klicke einen Stand an und öffne Einrichtung: wähle Waren fürs Regal oder Regal füllen."
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "Klick auf eine Aufgabe der Kapitelkarte, um ihre Details zu sehen und wohin es geht."
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Klicke ein umgegrabenes Beet an und wähle Saatgut: es kommt in die Hand."
 
@@ -7346,9 +7349,6 @@ msgstr "Uferfelsen"
 
 msgid "Shovel"
 msgstr "Schaufel"
-
-msgid "Show me where"
-msgstr "Zeig mir, wo"
 
 msgid "Show the card (H)"
 msgstr "Karte zeigen (H)"

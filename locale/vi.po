@@ -1959,6 +1959,9 @@ msgstr "Nhấn vào nơi đã sửa: khi giỏ đầy, Nhận."
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Nhấn vào sạp và mở Bày hàng: chọn hàng lên kệ, hoặc Lấp đầy kệ."
 
+msgid "Click a task on the chapter card to see its details and where to go."
+msgstr "Nhấn vào một nhiệm vụ trên thẻ chương để xem chi tiết và nơi cần đến."
+
 msgid "Click a tilled plot and choose a seed: it goes in your hand."
 msgstr "Nhấn vào ô đã xới và chọn hạt: hạt vào tay."
 
@@ -7346,9 +7349,6 @@ msgstr "Đá bờ biển"
 
 msgid "Shovel"
 msgstr "Xẻng"
-
-msgid "Show me where"
-msgstr "Chỉ cho tôi chỗ"
 
 msgid "Show the card (H)"
 msgstr "Hiện thẻ (H)"
