@@ -9876,3 +9876,21 @@ after it, only the pointer on the button, tab, card or place to use. HintPointer
 soft warm amber halo breathing round the target, shaped to it (a circle round a round button, a pill round a tab, soft
 corners round a card), a crisp cream edge; the arrow rounded, outlined in sumi brown, cream to amber with a soft
 shadow, bobbing gently. The world's arrow (over a plot or a building) in the same colours.
+
+## D965 — The coach: the Map then the market's pin; "stop placing"; done after the shelf (16 Dec 2026)
+The owner's screenshots and words: (1) chapter 2 at the farm, no pointer: "this should point to the Map and select the
+market": the coach pointed at a Map button that no longer exists (the place switch's; the Map is in the dock since
+D626): now the dock's Map, and once the map is open the pin of the place to go to (the chapter hint's pointer too).
+(2) "after placing, tell the player to right-click or Esc, then show Done": placed with the piece still in hand, the
+line "Placed! Right-click or press Esc to stop placing." shows; then the pointer on Done. (3) "the first sweets stall
+without suggestions: the player does it themself" and "the suggestions stop after the goods are put in the vegetable
+stall; then tell the player to click the task to see its details": once the shelf's goal is claimed, one last line
+("Now it's up to you: click a task on the chapter card to see how to do it.") with the pointer on the chapter card's
+next task; opening a window ends the coaching for good (guides_seen "coach_done"): the home, the sweets stall and what
+follows are the player's own. A line shows after the camera's lesson only in these two places.
+
+## D966 — "Craft something at the craft table": to the table, and its button (16 Dec 2026)
+The owner's screenshot (the goal's guide: only its travel step had an arrow, and it only travelled): "going to the farm
+should point at the craft table, and a button should open its window". A made_at_<workshop> goal's travel step goes to
+the farm, the camera on the workshop, the arrow over it (_go_point_building); its other steps open the workshop's
+window; and the goal's guide has Open <workshop> (_goal_as_task: farm_building).

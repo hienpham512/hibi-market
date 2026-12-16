@@ -2355,9 +2355,6 @@ msgstr "ランクごとに心付けが5%増えます。"
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
 
-msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
-msgstr "お客さんが屋台に来て棚から買います。棚を満たしておきましょう。売れた数：%d／%d。"
-
 msgid "Customers in town now"
 msgstr "今町にいるお客さん"
 
@@ -5706,6 +5703,9 @@ msgstr "今は%s。作物と作業場は自分の時間で進みます。光、�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "ときどき、その日のお題、特上の包み、野山の土掘りからも"
 
+msgid "Now it's up to you: click a task on the chapter card to see how to do it."
+msgstr "ここからはあなたの番：章のカードのタスクをクリックするとやり方が分かります。"
+
 msgid "Now! Click!"
 msgstr "今だ！クリック！"
 
@@ -6299,6 +6299,9 @@ msgstr "置く…"
 
 msgid "Placed! Click Done to finish building."
 msgstr "置けました！「完了」をクリックして建築を終えましょう。"
+
+msgid "Placed! Right-click or press Esc to stop placing."
+msgstr "置けました！右クリックか Esc で置くのをやめましょう。"
 
 msgid "Places"
 msgstr "行き先"

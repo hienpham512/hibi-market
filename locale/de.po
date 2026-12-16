@@ -2355,9 +2355,6 @@ msgstr "Kunden geben je Rang 5 % öfter Trinkgeld."
 msgid "Customers come more often for the decorations they like."
 msgstr "Kunden kommen öfter wegen Dekorationen, die sie mögen."
 
-msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
-msgstr "Kunden kaufen am Stand aus dem Regal: Halt es gefüllt. Verkauft: %d von %d."
-
 msgid "Customers in town now"
 msgstr "Kunden jetzt in der Stadt"
 
@@ -5706,6 +5703,9 @@ msgstr "Jetzt %s. Feldfrüchte und Werkstätten behalten ihre Zeit; Licht, Kunde
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "Ab und zu aus den Tagesherausforderungen, großen Paketen und beim Graben in der Wildnis"
 
+msgid "Now it's up to you: click a task on the chapter card to see how to do it."
+msgstr "Jetzt bist du dran: Klick auf eine Aufgabe der Kapitelkarte, um zu sehen, wie es geht."
+
 msgid "Now! Click!"
 msgstr "Jetzt! Klicken!"
 
@@ -6299,6 +6299,9 @@ msgstr "Platzieren …"
 
 msgid "Placed! Click Done to finish building."
 msgstr "Aufgestellt! Klick auf Fertig, um das Bauen zu beenden."
+
+msgid "Placed! Right-click or press Esc to stop placing."
+msgstr "Aufgestellt! Rechtsklick oder Esc beendet das Platzieren."
 
 msgid "Places"
 msgstr "Orte"

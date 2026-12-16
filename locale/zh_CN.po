@@ -2355,9 +2355,6 @@ msgstr "每级顾客给小费的机会多5%。"
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
-msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
-msgstr "顾客会来摊位从货架上买东西：保持货架充足。已售：%d / %d。"
-
 msgid "Customers in town now"
 msgstr "现在镇上的客人"
 
@@ -5706,6 +5703,9 @@ msgstr "现在是%s。作物和作坊按自己的时间走；光线、客人和�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "偶尔也来自每日挑战、豪华奖励包和野外挖掘"
 
+msgid "Now it's up to you: click a task on the chapter card to see how to do it."
+msgstr "接下来交给你了：点击章节卡上的任务查看做法。"
+
 msgid "Now! Click!"
 msgstr "就是现在！点击！"
 
@@ -6299,6 +6299,9 @@ msgstr "放置…"
 
 msgid "Placed! Click Done to finish building."
 msgstr "放好了！点击“完成”结束建造。"
+
+msgid "Placed! Right-click or press Esc to stop placing."
+msgstr "放好了！右键或按 Esc 停止放置。"
 
 msgid "Places"
 msgstr "地点"

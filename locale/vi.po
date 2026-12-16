@@ -2355,9 +2355,6 @@ msgstr "Mỗi bậc khách cho tiền boa thường hơn 5%."
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
 
-msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
-msgstr "Khách đến quầy mua từ kệ: hãy giữ kệ đầy. Đã bán: %d / %d."
-
 msgid "Customers in town now"
 msgstr "Khách đang ở thị trấn"
 
@@ -5706,6 +5703,9 @@ msgstr "Bây giờ là %s. Cây trồng và xưởng giữ thời gian riêng; �
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "Thỉnh thoảng từ thử thách ngày, gói thượng hạng và đào đất ngoài hoang dã"
 
+msgid "Now it's up to you: click a task on the chapter card to see how to do it."
+msgstr "Giờ đến lượt bạn: nhấn vào một nhiệm vụ trên thẻ chương để xem cách làm."
+
 msgid "Now! Click!"
 msgstr "Ngay bây giờ! Nhấn!"
 
@@ -6299,6 +6299,9 @@ msgstr "Đặt…"
 
 msgid "Placed! Click Done to finish building."
 msgstr "Đã đặt! Nhấn Xong để kết thúc xây dựng."
+
+msgid "Placed! Right-click or press Esc to stop placing."
+msgstr "Đã đặt! Nhấn chuột phải hoặc Esc để thôi đặt."
 
 msgid "Places"
 msgstr "Địa điểm"

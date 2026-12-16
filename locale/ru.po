@@ -2355,9 +2355,6 @@ msgstr "Покупатели на 5% чаще оставляют чаевые з
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
 
-msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
-msgstr "Покупатели берут товар с полки: держите её полной. Продано: %d из %d."
-
 msgid "Customers in town now"
 msgstr "Покупатели в городе сейчас"
 
@@ -5706,6 +5703,9 @@ msgstr "Сейчас %s. Посевы и мастерские идут свои�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "Иногда — из заданий дня, великих наборов и раскопок в дикой природе"
 
+msgid "Now it's up to you: click a task on the chapter card to see how to do it."
+msgstr "Теперь сами: нажмите на задание в карточке главы, чтобы узнать, как его выполнить."
+
 msgid "Now! Click!"
 msgstr "Сейчас! Жмите!"
 
@@ -6299,6 +6299,9 @@ msgstr "Поставить…"
 
 msgid "Placed! Click Done to finish building."
 msgstr "Поставлено! Нажмите «Готово», чтобы закончить."
+
+msgid "Placed! Right-click or press Esc to stop placing."
+msgstr "Поставлено! Правый щелчок или Esc — закончить расстановку."
 
 msgid "Places"
 msgstr "Места"

@@ -22,7 +22,8 @@ var _world_at: Node3D
 var _world_since: float = 0.0
 var _camera: Dictionary = {}  # the lesson's start: {pos, zoom, turn, moved, zoomed, turned}
 var _last_text: String = ""
-var _card_wanted: bool = false  # (D963: the step is on the chapter card itself (Claim): the card stays)
+var _card_wanted: bool = false
+var _show_line: bool = false  # (D965: a line shown after the lesson too: stop placing, the last one)  # (D963: the step is on the chapter card itself (Claim): the card stays)
 
 
 func game() -> GameState:
@@ -119,6 +120,25 @@ func _camera_lesson() -> bool:
 
 func _coach_goal() -> void:
 	_card_wanted = false
+	_show_line = false
+	# D965 (the owner: "the suggestions stop after the goods are put in the vegetable stall; then tell the player to click
+	# a task to see its details"; "the first sweets stall without suggestions: the player does it themself"): once the
+	# shelf's goal is claimed, one last line points at the next task on the chapter card; opening any window ends the
+	# coaching for good
+	if game().guides_seen.has("coach_done"):
+		_say("")
+		return
+	if game().goals_done.has("c2_stock"):
+		var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
+		if window_open:
+			game().guides_seen.append("coach_done")
+			_say("")
+			return
+		_card_wanted = true
+		_show_line = true
+		var row: Control = play.hud._goals.get_child(0) as Control if play.hud._goals != null and play.hud._goals.get_child_count() > 0 else null
+		_say(tr("Now it's up to you: click a task on the chapter card to see how to do it."), row)
+		return
 	var g: GoalData = null
 	for goal: GoalData in play.goals:
 		if goal.chapter == game().chapter and not game().goals_done.has(String(goal.id)):
@@ -141,9 +161,6 @@ func _coach_goal() -> void:
 		return
 	if kind == "stock":
 		_stock_steps()
-		return
-	if kind == "sell":
-		_say(tr("Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d.") % [mini(game().goal_have(g), g.target), g.target])
 		return
 	_hint_steps(g)
 
@@ -170,7 +187,8 @@ func _hint_steps(g: GoalData) -> void:
 		return
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(play.places.current) != where:
-		_say(tr("Open the Map (M) and travel to the %s.") % tr(where), play.places.switch_ui._map_button if play.places.switch_ui != null else null)
+		_travel_to = StringName(where)
+		_say(tr("Open the Map (M) and travel to the %s.") % tr(where), _map_target())
 		return
 	GoalGuide.raw = true  # (the English words, to know which step is the travelling one)
 	var english: Array = GoalGuide.steps(g)
@@ -204,7 +222,8 @@ func _build_steps(piece: String) -> void:
 		return
 	var name_text: String = tr(d.display_name)
 	if String(play.places.current) != "market":
-		_say(tr("Open the Map (M) and travel to the market."), play.places.switch_ui._map_button if play.places.switch_ui != null else null)
+		_travel_to = &"market"
+		_say(tr("Open the Map (M) and travel to the market."), _map_target())
 		return
 	var builder: MarketBuilder = play.builder
 	var key: String = "piece:" + piece
@@ -216,10 +235,14 @@ func _build_steps(piece: String) -> void:
 		_say(tr("Click Build (G) to start building."), play.hud.dock_target("build"))
 		return
 	var held: BuildPieceData = builder._held_data()
+	var placed: bool = int(builder.session.used.get(key, 0)) > 0
+	if held != null and String(held.id) == piece and placed:  # (D965: placed, still in hand: put it down first)
+		_show_line = true
+		_say(tr("Placed! Right-click or press Esc to stop placing."))
+		return
 	if held != null and String(held.id) == piece:
 		_say(tr("Move the mouse over your land and click an open spot to place the %s (R turns it).") % name_text)
 		return
-	var placed: bool = int(builder.session.used.get(key, 0)) > 0
 	var w: CatalogWindow = play._window if play._window != null and is_instance_valid(play._window) and play._window.visible else null
 	if placed and w == null:
 		_say(tr("Placed! Click Done to finish building."), builder._bar.done_button)
@@ -252,7 +275,8 @@ func _build_steps(piece: String) -> void:
 ## Filling the vegetable stall: click it, then Fill shelf.
 func _stock_steps() -> void:
 	if String(play.places.current) != "market":
-		_say(tr("Open the Map (M) and travel to the market."), play.places.switch_ui._map_button if play.places.switch_ui != null else null)
+		_travel_to = &"market"
+		_say(tr("Open the Map (M) and travel to the market."), _map_target())
 		return
 	var w: CatalogWindow = play._window if play._window != null and is_instance_valid(play._window) and play._window.visible else null
 	if w != null:
@@ -283,7 +307,7 @@ func _say(text: String, at: Control = null, world: Node3D = null) -> void:
 		_bubble.reset_size()
 	# D964 (the owner: "remove the tips after the camera's lesson: just the pointer on the button"): the line only
 	# for the lesson; after it, the pointer alone
-	_bubble.visible = not text.is_empty() and not game().guides_seen.has("camera_lesson")
+	_bubble.visible = not text.is_empty() and (not game().guides_seen.has("camera_lesson") or _show_line)
 	# (D963, the owner: "the tip overlays the chapter card": over an open window or while building, at the very top in
 	# the middle, clear of its tabs and filters; else at the top right under the top bar, clear of the chapter card)
 	var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
@@ -320,6 +344,18 @@ static func _first_action(card: Control) -> Control:
 		if b.is_visible_in_tree() and not b.disabled and b.name != "Close":
 			return b
 	return null
+
+
+## D965 (the owner's screenshot: chapter 2 at the farm, no pointer: "this should point to the Map and then the
+## market"): the Map's button in the dock; once the map is open, the pin of the place to go to.
+var _travel_to: StringName = &""
+
+
+func _map_target() -> Control:
+	var map := play.places.place_list as WorldMap if play.places.place_list != null and is_instance_valid(play.places.place_list) else null
+	if map != null and not map.is_queued_for_deletion() and map._pins.has(_travel_to):
+		return map._pins[_travel_to] as Control
+	return play.hud.dock_target("map")
 
 
 func _buy_popup() -> Node:

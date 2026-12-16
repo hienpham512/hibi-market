@@ -2355,9 +2355,6 @@ msgstr "랭크마다 손님이 5% 더 자주 팁을 줘요."
 msgid "Customers come more often for the decorations they like."
 msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
 
-msgid "Customers come to your stall and buy from its shelf: keep it filled. Sold: %d of %d."
-msgstr "손님이 노점에 와서 선반에서 사요: 계속 채워 두세요. 판매: %d / %d."
-
 msgid "Customers in town now"
 msgstr "지금 마을에 있는 손님"
 
@@ -5706,6 +5703,9 @@ msgstr "지금은 %s. 작물과 작업장은 제 시간대로 가고, 빛·손�
 msgid "Now and then from the day's challenges, the grand reward packs and digging in the wilds"
 msgstr "가끔 그날의 도전, 특상 꾸러미, 야외 땅파기에서도"
 
+msgid "Now it's up to you: click a task on the chapter card to see how to do it."
+msgstr "이제 당신 차례예요: 장 카드의 과제를 눌러 방법을 확인하세요."
+
 msgid "Now! Click!"
 msgstr "지금! 클릭!"
 
@@ -6299,6 +6299,9 @@ msgstr "놓기…"
 
 msgid "Placed! Click Done to finish building."
 msgstr "놓았어요! 완료를 눌러 짓기를 마치세요."
+
+msgid "Placed! Right-click or press Esc to stop placing."
+msgstr "놓았어요! 오른쪽 클릭이나 Esc로 놓기를 멈추세요."
 
 msgid "Places"
 msgstr "장소"

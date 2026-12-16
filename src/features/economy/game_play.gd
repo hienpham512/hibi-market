@@ -355,7 +355,7 @@ func show_chapter_hint() -> void:
 		hud.toast(tr("Press M (or the Map button, bottom right) and travel to the farm.") if where == "farm"
 			else (tr("Press M (or the Map button) and travel to the forest.") if where == "forest"
 			else tr("Press M (or the Map button, bottom right) and travel to the market.")))  # (D626: the Map is beside the Toolkit now)
-		hud.point_at(places.switch_ui._map_button if places.switch_ui != null else null)
+		hud.point_at(hud.dock_target("map"))
 		return
 	var target: Variant = hint_target(g)
 	var steps: Array = GoalGuide.steps(g)
@@ -492,6 +492,8 @@ func open_goal_guide(at: int = 0) -> void:
 ## chapter goal as the day's challenge that leads to the same place, for its "Go there" buttons ({} when none fits).
 func _goal_as_task(g: GoalData) -> Dictionary:
 	var k: String = String(g.kind)
+	if k.begins_with("made_at_"):  # (D966: its workshop's window: Open the craft table)
+		return {"kind": "farm_building", "item": k.trim_prefix("made_at_")}
 	if k.begins_with("build_"):
 		var what: String = k.trim_prefix("build_")
 		if MarketRules.farm_building(what) != null:
@@ -12833,6 +12835,13 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 		or kind.begins_with("make_")
 	if kind == "gather" and icon in ["farm", "wood"]:  # (D810: the forest's own steps)
 		return travel.call(&"forest")
+	if kind.begins_with("made_at_"):  # (D966, the owner: "to the farm, pointing at the craft table, and a button to open it")
+		var ws_id: String = kind.trim_prefix("made_at_")
+		if icon == "farm":
+			return func() -> void: _go_point_building(ws_id)
+		return func() -> void:
+			close_window()
+			_go_farm_building(ws_id)
 	if words.contains("Old Tetsu"):  # (D913, the owner: "this should zoom the camera to Tetsu")
 		return _go_tetsu
 	match icon:
@@ -13732,6 +13741,22 @@ func _go_store(tab: int, card: String) -> void:
 
 
 ## D703: to the farm, the camera on a building of its own place (bought there), glowing a moment.
+## D966: to the farm, the camera on one of its buildings, the arrow over it (its window opens with a click).
+func _go_point_building(building: String) -> void:
+	close_window()
+	await _arrive(&"farm")
+	var farm := places.places.get(&"farm") as PlaceBase
+	if farm == null or farm.layout == null:
+		return
+	for k: Variant in farm.building_nodes:
+		if MarketRules.base_of(String(k)) == building:
+			var n := farm.building_nodes[k] as Node3D
+			if n != null:
+				farm.camera.target_position = Vector3(n.global_position.x, 0.0, n.global_position.z)
+				_point_world(n)
+			return
+
+
 func _go_farm_site(building: String) -> void:
 	places.switch_to(&"farm")
 	var farm := places.places.get(&"farm") as PlaceBase
