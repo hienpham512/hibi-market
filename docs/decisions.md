@@ -9987,3 +9987,8 @@ Seen: tools/smoke/d978_guide_over.gd.
 The owner: "chapter 6, remove the feed animals 10 times task". data/goals/c6_feed.tres removed (tools/data/
 story_data.py never had it); chapter 6: Fill 2 orders, Build a feed mill, Build a duck house, Plant a yuzu tree,
 Harvest 20 times, Reach town level 4. A save that had it done keeps the id, unused.
+
+## D980 — Place and Done green (16 Dec 2026)
+The owner: "Done and Place should be green and look attractive to the player" (and the decorations' two buttons: "let
+it be"). BuildBar.go_style: a filled green circle, a cream ring, a green glow, the icon white, a slow gentle pulse;
+brighter on hover. The bar every place shares (market, farm, farmhouse). Seen: tools/smoke/d980_green_bar.gd.

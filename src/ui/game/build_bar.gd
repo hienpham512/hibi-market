@@ -105,6 +105,62 @@ func _sync() -> void:
 	_redo.modulate.a = 1.0 if not _redo.disabled else 0.45
 
 
+## D980 (the owner: "Done and Place should be green and attract the player"): a filled green circle, a cream ring and a
+## green glow, breathing gently; brighter on hover, pressed in when clicked.
+const GO_GREEN := Color(0.27, 0.62, 0.30)
+const GO_LIGHT := Color(0.45, 0.82, 0.42)
+const GO_RING := Color(1.0, 0.95, 0.80)
+
+
+static func go_style(b: Button, size: float) -> void:
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
+		var box := StyleBoxFlat.new()
+		box.set_corner_radius_all(int(size))
+		box.anti_aliasing = true
+		box.bg_color = GO_GREEN
+		box.border_color = Color(GO_RING, 0.9)
+		box.set_border_width_all(3)
+		box.shadow_color = Color(GO_LIGHT, 0.55)
+		box.shadow_size = 10
+		match state:
+			&"hover":
+				box.bg_color = GO_LIGHT
+				box.border_color = GO_RING
+				box.shadow_color = Color(GO_LIGHT, 0.85)
+				box.shadow_size = 16
+			&"pressed", &"hover_pressed":
+				box.bg_color = GO_GREEN.darkened(0.2)
+				box.shadow_size = 5
+			&"disabled":
+				box.bg_color = Color(0.25, 0.32, 0.26, 0.6)
+				box.border_color = Color(1, 1, 1, 0.2)
+				box.shadow_size = 0
+			&"focus":
+				box.draw_center = false
+				box.border_width_left = 0
+				box.border_width_top = 0
+				box.border_width_right = 0
+				box.border_width_bottom = 0
+				box.shadow_size = 0
+		b.add_theme_stylebox_override(state, box)
+	for pic: Node in b.get_children():  # (the icon white on the green, never the warm glow: put back after its own hover)
+		if pic is TextureRect:
+			var tr_pic := pic as TextureRect
+			var plain := func() -> void:
+				tr_pic.material = null
+				tr_pic.modulate = Color(1.0, 1.0, 0.97, 0.5 if b.disabled else 1.0)
+			plain.call()
+			b.mouse_entered.connect(plain)
+			b.mouse_exited.connect(plain)
+			b.draw.connect(plain)
+	b.ready.connect(func() -> void:
+		b.pivot_offset = Vector2(size, size) * 0.5
+		var t := b.create_tween().set_loops()
+		t.tween_property(b, ^"scale", Vector2.ONE * 1.07, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		t.tween_property(b, ^"scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	, CONNECT_ONE_SHOT)
+
+
 func _build(extras: Array) -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -125,6 +181,7 @@ func _build(extras: Array) -> void:
 	var place: Button = Icons.round_button("build", tr("Place..."), 48.0, &"primary")
 	place.name = "Place"
 	place_button = place
+	go_style(place, 48.0)
 	place.pressed.connect(func() -> void: place_pressed.emit())
 	_left_row.add_child(Icons.captioned(place, tr("Place..."), 70.0))
 	for e: Array in extras:
@@ -200,6 +257,7 @@ func _build(extras: Array) -> void:
 	var done: Button = Icons.round_button("check", tr("Done (G)"), 48.0, &"primary")
 	done.name = "Done"
 	done_button = done
+	go_style(done, 48.0)
 	done.pressed.connect(func() -> void: done_pressed.emit())
 	row.add_child(Icons.captioned(done, tr("Done"), 62.0))
 	_x = Icons.round_button("close", tr("Stop placing this"), 30.0, &"cancel")
