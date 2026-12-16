@@ -8100,8 +8100,11 @@ msgstr "소금집"
 msgid "The sea cove"
 msgstr "바다 만"
 
-msgid "The shelf is full: lower a good to 0 to make room"
-msgstr "선반이 가득 찼어요: 상품 하나를 0으로 줄이면 자리가 생겨요"
+msgid "The shelf is full: a tap takes the place of the first, %s"
+msgstr "진열대가 가득 찼어요: 누르면 첫 번째인 %s와 바뀌어요"
+
+msgid "The shelf is full: it takes the place of %s"
+msgstr "진열대가 가득 찼어요: %s 대신 놓여요"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "진열대가 비었어요. 노점을 눌러 물건을 올리세요."

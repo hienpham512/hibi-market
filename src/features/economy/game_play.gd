@@ -4473,16 +4473,34 @@ func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> v
 			var mb := e as InputEventMouseButton
 			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT:
 				open_info(info_id))
-		b.disabled = not room_left
+		# D886 (the owner: "clickable even when the places are full: it replaces the first one"): a full shelf's first
+		# good comes off (as if lowered to 0) and this one goes on
 		var id := String(item.id)
 		var n: int = mini(space.y, game.count(item.id))
-		b.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, n)))
+		var first_name: String = ""
+		if not room_left and not plan.is_empty():
+			var first_item: ItemData = game.items.get(StringName(String(plan[0][0]))) as ItemData
+			first_name = tr(first_item.display_name) if first_item != null else String(plan[0][0])
+			b.tooltip_text = tr("Put out %s") % tr(item.display_name) + "\n" + tr("The shelf is full: it takes the place of %s") % first_name \
+				+ "\n" + tr("Right-click: its details")
+		b.pressed.connect(func() -> void:
+			var base: Array = plan if plan.size() < space.x else plan.slice(1)
+			_set_plan(slot, _with(base, id, n)))
 		add.add_child(b)
 	if add.get_child_count() > 0:
-		w.row(_plain(tr("Add from the storehouse") if room_left else tr("The shelf is full: lower a good to 0 to make room"), 10, Color(UiPanel.TEXT, 0.7)))
+		var full_words: String = tr("The shelf is full: a tap takes the place of the first, %s") % (first_name_of(plan))
+		w.row(_plain(tr("Add from the storehouse") if room_left else full_words, 10, Color(UiPanel.TEXT, 0.7)))
 		w.row(add)
 	elif plan.is_empty():
 		w.note(tr("Nothing for this place in the storehouse: grow or make some at the farm."))
+
+
+## D886: the name of the shelf's first good ("" none).
+func first_name_of(plan: Array) -> String:
+	if plan.is_empty():
+		return ""
+	var it: ItemData = game.items.get(StringName(String(plan[0][0]))) as ItemData
+	return tr(it.display_name) if it != null else String(plan[0][0])
 
 
 ## Is there anything Fill shelf would change (room on the shelf or below its most, and goods in the storehouse)?

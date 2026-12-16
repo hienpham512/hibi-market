@@ -8100,8 +8100,11 @@ msgstr "塩屋"
 msgid "The sea cove"
 msgstr "入り江"
 
-msgid "The shelf is full: lower a good to 0 to make room"
-msgstr "棚がいっぱいです：品物を0にすると空きができます"
+msgid "The shelf is full: a tap takes the place of the first, %s"
+msgstr "棚がいっぱいです：タップすると先頭の%sと入れ替わります"
+
+msgid "The shelf is full: it takes the place of %s"
+msgstr "棚がいっぱいです：%sと入れ替わります"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "棚がからっぽです。屋台をクリックして品を並べましょう。"

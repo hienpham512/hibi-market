@@ -8100,8 +8100,11 @@ msgstr "Nhà làm muối"
 msgid "The sea cove"
 msgstr "Vịnh biển"
 
-msgid "The shelf is full: lower a good to 0 to make room"
-msgstr "Kệ đã đầy: giảm một món về 0 để có chỗ"
+msgid "The shelf is full: a tap takes the place of the first, %s"
+msgstr "Kệ đã đầy: nhấn sẽ thay món đầu tiên, %s"
+
+msgid "The shelf is full: it takes the place of %s"
+msgstr "Kệ đã đầy: nó sẽ thay chỗ %s"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Kệ đang trống: nhấn vào quầy để bày hàng."

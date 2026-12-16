@@ -8100,8 +8100,11 @@ msgstr "Соляной домик"
 msgid "The sea cove"
 msgstr "Морская бухта"
 
-msgid "The shelf is full: lower a good to 0 to make room"
-msgstr "Полка полна: уменьшите товар до 0, чтобы освободить место"
+msgid "The shelf is full: a tap takes the place of the first, %s"
+msgstr "Полка полна: нажатие заменит первый товар, %s"
+
+msgid "The shelf is full: it takes the place of %s"
+msgstr "Полка полна: заменит %s"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Полки пусты: нажмите на лавку, чтобы выложить товар."

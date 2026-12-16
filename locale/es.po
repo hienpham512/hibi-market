@@ -8100,8 +8100,11 @@ msgstr "La casa de la sal"
 msgid "The sea cove"
 msgstr "La cala"
 
-msgid "The shelf is full: lower a good to 0 to make room"
-msgstr "El estante está lleno: baja un producto a 0 para hacer sitio"
+msgid "The shelf is full: a tap takes the place of the first, %s"
+msgstr "El estante está lleno: un toque reemplaza el primero, %s"
+
+msgid "The shelf is full: it takes the place of %s"
+msgstr "El estante está lleno: reemplaza a %s"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Los estantes están vacíos: haz clic en un puesto para poner productos."

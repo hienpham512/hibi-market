@@ -8100,8 +8100,11 @@ msgstr "盐屋"
 msgid "The sea cove"
 msgstr "海湾"
 
-msgid "The shelf is full: lower a good to 0 to make room"
-msgstr "货架满了：把一样商品减到 0 就能腾出位置"
+msgid "The shelf is full: a tap takes the place of the first, %s"
+msgstr "货架已满：点一下会替换第一个，%s"
+
+msgid "The shelf is full: it takes the place of %s"
+msgstr "货架已满：它会替换%s"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "货架是空的：点击摊位摆上货物。"

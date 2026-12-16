@@ -9261,3 +9261,10 @@ its shelf, the storehouse, how to make it): "why doesn't this have it? add it to
 your <kind of shop>" task now lists the player's shops of that kind (picture, name, on its shelf, Open: its Setup) and
 what they sell (each good: stored, on shelves, Get it), none: where to build one; "Sell n goods today" lists every shop,
 the emptiest shelves first (`_shops_panel`).
+
+## D886 — A full shelf still takes a new good: it replaces the first (16 Dec 2026)
+The owner's screenshot (a stall's Setup: "The shelf is full: lower a good to 0 to make room", every good below dim):
+"let these be clickable even when the places are full: it replaces the first one". The storehouse's goods stay
+clickable on a full shelf: a tap takes the first good off (as lowering it to 0 does: the same plan, without it) and
+puts this one on; the line says "a tap takes the place of the first, <name>", each button's tooltip which good it
+replaces.
