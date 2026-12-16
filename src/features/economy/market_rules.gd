@@ -408,9 +408,9 @@ static func farm_water_plots(terrain: WorldTerrain) -> Dictionary:
 		var pts: Array = cells[id]
 		if pts.size() < 6:
 			continue
-		if not id.begins_with("farm_river_"):
-			continue  # (D812, the owner: "remove this part to buy, we don't need it any more": the big lake and the sea cove
-			# beyond the farm are scenery; only the stream's parts are sold)
+		if not (id.begins_with("farm_river_") or id.begins_with("farm_lake_")):
+			continue  # (D812: the sea cove beyond the farm is scenery; D892, the owner: "add the lake for the farm: water
+			# the player can buy": the stream's parts and the lake's are sold)
 		var r := Rect2(pts[0], Vector2.ZERO)
 		var sum := Vector2.ZERO
 		for p: Vector2 in pts:

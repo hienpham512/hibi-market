@@ -7983,6 +7983,9 @@ msgstr "Кодама кланяется и оставляет подарок: %s
 msgid "The lake"
 msgstr "Озеро"
 
+msgid "The lakeside"
+msgstr "Берег озера"
+
 msgid "The lamp room, glazed again."
 msgstr "Фонарная комната снова застеклена."
 

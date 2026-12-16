@@ -7983,6 +7983,9 @@ msgstr "木灵鞠了一躬，留给你礼物：%s 和 %s。"
 msgid "The lake"
 msgstr "湖"
 
+msgid "The lakeside"
+msgstr "湖畔"
+
 msgid "The lamp room, glazed again."
 msgstr "重新装上玻璃的灯室。"
 

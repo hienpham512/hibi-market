@@ -265,6 +265,10 @@ func _boundary_piece(root: Node3D, scene: PackedScene, at: Vector3, yaw: float) 
 		var h: float = terrain.height(at.x, at.z)
 		if h < LookDev.WATER_LEVEL + 0.05:
 			return  # (never in the water)
+		# (D892, the owner: "the fence goes where the land reaches the lake": none along a shore, the water the edge)
+		for d: Vector2 in [Vector2(5, 0), Vector2(-5, 0), Vector2(0, 5), Vector2(0, -5)]:
+			if terrain.height(at.x + d.x, at.z + d.y) < LookDev.WATER_LEVEL:
+				return
 		at.y = h
 	var n: Node3D = scene.instantiate()
 	root.add_child(n)

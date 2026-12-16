@@ -7983,6 +7983,9 @@ msgstr "Der Kodama verbeugt sich und lässt dir ein Geschenk da: %s und %s."
 msgid "The lake"
 msgstr "Der See"
 
+msgid "The lakeside"
+msgstr "Das Seeufer"
+
 msgid "The lamp room, glazed again."
 msgstr "Der Lampenraum, wieder verglast."
 

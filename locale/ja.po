@@ -7983,6 +7983,9 @@ msgstr "木霊がおじぎをして贈り物を置いていきました：%s と
 msgid "The lake"
 msgstr "湖"
 
+msgid "The lakeside"
+msgstr "湖のほとり"
+
 msgid "The lamp room, glazed again."
 msgstr "ガラスが入りなおした灯室。"
 

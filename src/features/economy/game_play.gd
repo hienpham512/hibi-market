@@ -11298,7 +11298,10 @@ static func water_of(piece: PlacePiece) -> String:
 static func farm_water_at(x: float, z: float) -> String:
 	if z < 40.0:  # (D812: the stream down to where it meets the lake)
 		return "river"
-	return "lake" if x < 0.0 else "sea"
+	# (D892: the farm's lake (data/terrain/farm_world: centred (0, 64), 44 × 16 m), else the sea beyond)
+	var lx: float = x / 46.0
+	var lz: float = (z - 64.0) / 18.0
+	return "lake" if lx * lx + lz * lz <= 1.0 else "sea"
 
 
 func _catch_icon(water: String) -> String:

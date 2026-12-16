@@ -7983,6 +7983,9 @@ msgstr "Kodama cúi chào và để lại quà: %s và %s."
 msgid "The lake"
 msgstr "Hồ"
 
+msgid "The lakeside"
+msgstr "Bờ hồ"
+
 msgid "The lamp room, glazed again."
 msgstr "Phòng đèn đã lắp kính lại."
 

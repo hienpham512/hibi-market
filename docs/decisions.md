@@ -9303,3 +9303,13 @@ yet"): "the land in the green square is the player's once bought, but it should 
 the square". MarketGrid.owned_cell: a cell in no plot (the strips between plots, the shore, the margins) goes with the
 nearest plot within 8 m (EDGE_REACH) and is owned when that plot is; plot_at gives that plot too, so a click there
 offers the right land to buy. The water still has its own parts to buy.
+
+## D892 — The farm: its land to the fence, the lakeside to buy, the lake's water to buy, no fence on the shore (16 Dec 2026)
+The owner's screenshots (a bamboo grove by the farm's fence, its edge unusable; the meadow beyond the south fence down
+to the lake; the land map): "same for the farm: why can't the edge be used? add the lake for the farm: water the player
+can buy, also this part outside the fences: buyable, and the fence gone where it reaches the lake". The farm's land
+reaches its fence (FarmLandRules.on_farm_land: each owned rect grown 1.5 m, FENCE_OUT); a new area "The lakeside"
+(x −41..40, z 29..50: 6000銭, level 10) from the farm's south edge down to the lake; the lake's parts are sold again
+(farm_water_plots: the stream's and the lake's; D812 had dropped them), and `farm_water_at` names the lake by its shape
+(data/terrain/farm_world: (0, 64), 44 × 16 m; it named every water east of x 0 below the stream "sea"); the boundary
+fence leaves out every piece within 5 m of water, so a shore has none. Not seen in the game yet (the owner was playing).

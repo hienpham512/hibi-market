@@ -7983,6 +7983,9 @@ msgstr "고다마가 인사하고 선물을 남겼어요: %s 와 %s."
 msgid "The lake"
 msgstr "호수"
 
+msgid "The lakeside"
+msgstr "호숫가"
+
 msgid "The lamp room, glazed again."
 msgstr "다시 유리를 끼운 등실."
 
