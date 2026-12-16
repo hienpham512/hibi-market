@@ -1146,6 +1146,14 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	col.add_child(text)
 	if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
 		text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+		if e.has("action"):  # (D890: and a button of its own: a new list of challenges)
+			var act: Callable = e.action
+			var ab: Button = UiStyle.button(String(e.get("action_text", "")), 10)
+			UiStyle.kind(ab, &"primary")
+			ab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			ab.pressed.connect(func() -> void: act.call())
+			col.add_child(ab)
+			return row
 		_pass_clicks(row)
 		return row
 	var line := HBoxContainer.new()

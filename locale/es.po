@@ -603,6 +603,9 @@ msgstr "Una nueva zona necesita un permiso de montaña, que se hace en el ayunta
 msgid "A new level"
 msgstr "Un nuevo nivel"
 
+msgid "A new list of challenges!"
+msgstr "¡Una nueva lista de desafíos!"
+
 msgid "A new member of staff!"
 msgstr "¡Un nuevo miembro del equipo!"
 
@@ -980,6 +983,9 @@ msgstr "Los animales dan cada día, y más parcelas son más cosechas. Unas mano
 
 msgid "Animals ready sooner"
 msgstr "Animales listos antes"
+
+msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
+msgstr "Otra lista de desafíos para hoy, con su propio paquete al completarla. Cuesta: %s."
 
 msgid "Any"
 msgstr "Cualquiera"
@@ -7412,6 +7418,12 @@ msgstr "Farol de pie"
 
 msgid "Stands on"
 msgstr "Se coloca en"
+
+msgid "Start"
+msgstr "Empezar"
+
+msgid "Start a new list now"
+msgstr "Empezar una lista nueva ya"
 
 msgid "Start fishing"
 msgstr "Empezar a pescar"

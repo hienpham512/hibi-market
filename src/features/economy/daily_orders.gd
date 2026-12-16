@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix"]:
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -89,8 +89,53 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 	if bool(game.day_orders.get("done", false)) and not bool(game.day_orders.get("claimed", false)):
 		return BackendResult.refuse("", &"claim_first")  # (a pack earned is never lost to the next day)
 	_log_day()
+	_make_list(day, "")
+	return BackendResult.accept("", {"tasks": game.day_orders.tasks})
+
+
+## D890 (the owner: "an option to start a new challenge list, paying coins and materials, and a little night coins"):
+## today's list done and its pack claimed, another list at once for the same day (it ends with the day), for coins (by
+## the Town level), planks, nails and rope, and a few of the night's coins (fox); each more that day costs more.
+const AGAIN_COINS_A_LEVEL: int = 120
+const AGAIN_ITEMS: Dictionary = {"plank": 4, "nail": 4, "rope": 2}
+const AGAIN_KOKORO: int = 2
+
+
+static func again_price(state: GameState) -> Dictionary:
+	var n: int = int(state.day_orders.get("again", 0)) + 1
+	var items: Dictionary = {}
+	for k: Variant in AGAIN_ITEMS:
+		items[k] = int(AGAIN_ITEMS[k]) * n
+	return {"coins": maxi(500, AGAIN_COINS_A_LEVEL * state.level) * n, "kokoro": AGAIN_KOKORO * n, "items": items}
+
+
+func _daily_again(_r: BackendRequest) -> BackendResult:
+	var d: Dictionary = game.day_orders
+	if int(d.get("day", -1)) != today(game) or not bool(d.get("claimed", false)):
+		return BackendResult.refuse("", &"not_ready")
+	var price: Dictionary = again_price(game)
+	if game.coins < int(price.coins):
+		return BackendResult.refuse("", &"not_enough_coins")
+	if game.fox < int(price.kokoro):  # (the night's coins: the spirits' kitsunebi)
+		return BackendResult.refuse("", &"not_enough_fox")
+	for k: Variant in price.items:
+		if game.count(StringName(String(k))) < int(price.items[k]):
+			return BackendResult.refuse("", &"not_enough_materials")
+	game.coins -= int(price.coins)
+	game.fox -= int(price.kokoro)
+	game.spend("challenges", int(price.coins), int(price.kokoro))
+	for k2: Variant in price.items:
+		game.add_item(StringName(String(k2)), -int(price.items[k2]))
+	var again: int = int(d.get("again", 0)) + 1
+	_log_day()
+	_make_list(today(game), "again%d" % again)
+	game.day_orders["again"] = again
+	return BackendResult.accept("", {"tasks": game.day_orders.tasks, "again": again})
+
+
+func _make_list(day: int, salt: String) -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("daily" + str(day) + str(game.next_uid))
+	rng.seed = hash("daily" + str(day) + str(game.next_uid) + salt)
 	var pool: Array = _candidates(rng)
 	var tasks: Array = []
 	var kinds: Dictionary = {}
@@ -114,7 +159,6 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 			break
 	game.day_orders = {"day": day, "tasks": tasks, "done": false, "claimed": false}
 	game.notify()
-	return BackendResult.accept("", {"tasks": tasks})
 
 
 ## Every challenge the player can do now, each a target sized to their level: [{kind, key, item, target}].

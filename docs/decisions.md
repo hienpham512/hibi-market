@@ -9288,3 +9288,11 @@ duck, heron, goat, sheep, rabbit) and the wild deer, fox, tanuki, squirrel, maca
 dragonfly: their realistic pictures are to be rendered from tools/blender/animals_real.py's models (Blender, then the
 icon capture: Godot), when the owner's game is closed. The animals walking in the world are still the owner's Tripo
 models (chosen 12 Dec).
+
+## D890 — A new list of challenges, paid for (16 Dec 2026)
+The owner's screenshot (Orders of the day: "Today's orders are done. A new list comes with the next day."): "add an
+option to start a new challenge list by paying coins and materials, and just a few night coins". Once today's list is
+done and its pack claimed, the card has "Start a new list now": a card with its price (coins: 120 a Town level, at
+least 500; planks 4, nails 4, rope 2; 2 kokorozuke; each more list that day ×2, ×3…), then a fresh list for the rest of
+the game day with its own pack (`daily_again`; `DailyOrders.again_price`; the list made by `_make_list`, shared with
+`daily_new`). test_daily_again checks it.

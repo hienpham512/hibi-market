@@ -603,6 +603,9 @@ msgstr "新区域需要山林许可证，可在市场的镇公所办理。"
 msgid "A new level"
 msgstr "新的等级"
 
+msgid "A new list of challenges!"
+msgstr "新的挑战清单！"
+
 msgid "A new member of staff!"
 msgstr "新伙伴来了！"
 
@@ -980,6 +983,9 @@ msgstr "动物每天都有产出，地多了收成也多。再来几双帮手也
 
 msgid "Animals ready sooner"
 msgstr "动物更快就绪"
+
+msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
+msgstr "今天再来一份挑战清单，全部完成可得一个奖励包。花费：%s。"
 
 msgid "Any"
 msgstr "任意"
@@ -7412,6 +7418,12 @@ msgstr "座灯"
 
 msgid "Stands on"
 msgstr "可放在"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Start a new list now"
+msgstr "现在开始新清单"
 
 msgid "Start fishing"
 msgstr "开始钓鱼"

@@ -12115,7 +12115,7 @@ func _show_day_orders() -> void:
 		pack_row["claim"] = _open_day_pack
 	elif bool(d.get("claimed", false)):
 		rows = [{"icon": "bundle", "text": tr("Today's orders are done. A new list comes with the next day."), "have": 1, "target": 1,
-			"done": false, "note": true}]
+			"done": false, "note": true, "action": _ask_day_again, "action_text": tr("Start a new list now")}]  # (D890)
 		pack_row = {}
 	else:
 		pack_row["text"] = tr("Finish them all for the day's reward pack")
@@ -12129,6 +12129,24 @@ func _show_day_orders() -> void:
 		return
 	_day_sig = sig
 	hud.show_goals(rows, title)
+
+
+## D890: a new list of challenges today, after a card with its price (coins, materials, a few kokorozuke).
+func _ask_day_again() -> void:
+	var price: Dictionary = DailyOrders.again_price(game)
+	var parts: Array[String] = [Money.t("%d銭") % int(price.coins), Money.t("%d心付") % int(price.kokoro)]
+	for k: Variant in price.items:
+		parts.append("%s ×%d (%d)" % [_name_of(String(k)), int(price.items[k]), game.count(StringName(String(k)))])
+	var text: String = tr("Another list of challenges for today, its own pack when all are done. It costs: %s.") % ", ".join(parts)
+	BuildConfirm.open(hud, tr("Start a new list now"), text, [], 0, 0, [["back", tr("Back")], ["go", tr("Start")]], func(choice: String) -> void:
+		if choice != "go":
+			return
+		var r: BackendResult = await ask(&"daily_again", {})
+		if r.accepted:
+			_sound(&"fanfare")
+			hud.toast(tr("A new list of challenges!"))
+			_day_sig = ""
+			_show_goals())
 
 
 ## D683: what a challenge gives, after its words ("  ·  +6 Wood"); claimed: a tick.

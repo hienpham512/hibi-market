@@ -603,6 +603,9 @@ msgstr "新しい区域には山の許可証が必要です。市場の町役場
 msgid "A new level"
 msgstr "新しいレベル"
 
+msgid "A new list of challenges!"
+msgstr "新しいお題のリスト！"
+
 msgid "A new member of staff!"
 msgstr "新しい仲間です！"
 
@@ -980,6 +983,9 @@ msgstr "動物は毎日恵みをくれるし、畑が増えれば作物も増え
 
 msgid "Animals ready sooner"
 msgstr "動物の準備が早くなる"
+
+msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
+msgstr "今日のお題をもう一つ。全部終えるとその分のパックがもらえます。費用：%s。"
 
 msgid "Any"
 msgstr "どれでも"
@@ -7412,6 +7418,12 @@ msgstr "行灯"
 
 msgid "Stands on"
 msgstr "置ける場所"
+
+msgid "Start"
+msgstr "始める"
+
+msgid "Start a new list now"
+msgstr "新しいリストを今すぐ始める"
 
 msgid "Start fishing"
 msgstr "釣りを始める"

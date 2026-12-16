@@ -603,6 +603,9 @@ msgstr "새 구역에는 산 허가증이 필요합니다. 시장의 마을 회�
 msgid "A new level"
 msgstr "새 레벨"
 
+msgid "A new list of challenges!"
+msgstr "새 도전 목록!"
+
 msgid "A new member of staff!"
 msgstr "새 직원이 왔습니다!"
 
@@ -980,6 +983,9 @@ msgstr "동물은 매일 무언가를 주고, 밭이 늘면 작물도 늘어. �
 
 msgid "Animals ready sooner"
 msgstr "동물 준비 시간 단축"
+
+msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
+msgstr "오늘의 도전 목록 하나 더. 모두 끝내면 보상 꾸러미를 받아요. 비용: %s."
 
 msgid "Any"
 msgstr "아무거나"
@@ -7412,6 +7418,12 @@ msgstr "행등"
 
 msgid "Stands on"
 msgstr "놓을 수 있는 곳"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Start a new list now"
+msgstr "지금 새 목록 시작"
 
 msgid "Start fishing"
 msgstr "낚시 시작"

@@ -603,6 +603,9 @@ msgstr "Khu mới cần giấy phép núi, làm ở tòa thị chính trong ch�
 msgid "A new level"
 msgstr "Cấp độ mới"
 
+msgid "A new list of challenges!"
+msgstr "Danh sách thử thách mới!"
+
 msgid "A new member of staff!"
 msgstr "Một nhân viên mới!"
 
@@ -980,6 +983,9 @@ msgstr "Động vật cho mỗi ngày, thêm ô đất là thêm mùa màng. Có
 
 msgid "Animals ready sooner"
 msgstr "Vật nuôi sẵn sàng sớm hơn"
+
+msgid "Another list of challenges for today, its own pack when all are done. It costs: %s."
+msgstr "Thêm một danh sách thử thách hôm nay, xong hết có gói quà riêng. Giá: %s."
 
 msgid "Any"
 msgstr "Bất kỳ"
@@ -7412,6 +7418,12 @@ msgstr "Đèn đứng"
 
 msgid "Stands on"
 msgstr "Đặt trên"
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "Start a new list now"
+msgstr "Bắt đầu danh sách mới ngay"
 
 msgid "Start fishing"
 msgstr "Bắt đầu câu"
