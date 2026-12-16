@@ -1,6 +1,6 @@
 # HANDOFF — start here
 
-## Overnight — 16 Dec (D826-D832+, branch `feature/build-polish`, not merged or pushed)
+## Overnight — 16 Dec (D826-D836, branch `feature/build-polish`, not merged or pushed)
 The owner went to sleep asking for non-stop work: the island, temples, new content, then a full check. Done so far:
 - D826-D829: tests brought up to date; the 49 missing card pictures; no pale slab under the Inari shrine; the UI sweep
   clean; tooltips no longer lost to window refreshes.
@@ -9,8 +9,17 @@ The owner went to sleep asking for non-stop work: the island, temples, new conte
 - D831: the town's own buildings' card pictures.
 - D832: the Lighthouse Island, first playable: the ticket office (charter the ship), the island place with its village,
   gather spots and restorable places (models in tools/blender/island_models.py).
-- Next (planned): island chapters 13-15 and characters, island fish/trees/animal, the night stall (sea glass), then the
-  full check (tests, ui_sweep, farmhouse_buttons, every window).
+- D833: the island's fish from six fishing rocks (isaki, kanpachi, akamutsu, kue), with their pictures; the layout is
+  made by tools/data/island_layout.py.
+- D834: twelve island people (cast bodies in island clothes, tools/art/island_cast.py) with portraits; they move in
+  as places are restored.
+- D835: island chapters 13-18 (charter, landing, salt and seaweed, the shrine, pearls, the lighthouse; level 20).
+- D836: restored places make goods to collect (sea salt, kombu, pearls, sea glass...); fixes for engine errors when
+  the player is away from the market.
+- Checked: 469 tests pass; ui_sweep clean; island probe clean (tools/smoke/d832_island.gd).
+- Not done yet: island trees and an island animal; a night stall where sea spirits pay in sea glass; the ship shown
+  at the market port; a Diver helper. The islanders reuse cast bodies (new faces/models would need Tripo or the cast
+  pipeline: the owner's call). `project.godot` has an editor reorder left uncommitted (the owner's).
 
 ## Latest — 15 Dec, night (D773-D811, branch `feature/build-polish`, not merged or pushed)
 - Tests: 464 pass (tools/run_tests.sh). Pictures: tools/smoke/d811_shots.gd (achievements, books, Menu dot, chapter guide,
