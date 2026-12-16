@@ -127,6 +127,21 @@ const FIREFLY_CROWD: float = 1.6        # (night visitors come this much more of
 
 
 ## A creature that may be set free: the bugs, the wild hare.
+## D930 (the owner: "setting creatures free gives night coins or materials"): kokorozuke for each (a hare more), and a
+## building material for every RELEASE_PER_MATERIAL set free.
+const RELEASE_KOKORO: int = 2
+const RELEASE_KOKORO_HARE: int = 6
+const RELEASE_PER_MATERIAL: int = 4
+
+
+static func release_kokoro(id: String, n: int) -> int:
+	return n * (RELEASE_KOKORO_HARE if id == "hare" else RELEASE_KOKORO)
+
+
+static func release_materials(n: int) -> int:
+	return n / RELEASE_PER_MATERIAL
+
+
 static func releasable(state: GameState, id: String) -> bool:
 	var it: ItemData = state.items.get(StringName(id)) as ItemData
 	return it != null and (String(it.store) == "bugs" or id == "hare")
@@ -146,8 +161,17 @@ func _temple_release(r: BackendRequest) -> BackendResult:
 	if game.count(StringName(id)) < n:
 		return BackendResult.refuse("", &"missing_ingredients")
 	game.add_item(StringName(id), -n)
-	game.fox += n
-	game.earn("temple", 0, n)
+	var kokoro: int = release_kokoro(id, n)  # (D930)
+	game.fox += kokoro
+	game.earn("temple", 0, kokoro)
+	var got: Dictionary = {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("release" + str(game.now()) + str(game.next_uid))
+	for _k: int in release_materials(n):
+		var m: String = MATERIALS[rng.randi() % MATERIALS.size()]
+		got[m] = int(got.get(m, 0)) + 1
+	for m: Variant in got:
+		game.add_item(StringName(String(m)), int(got[m]))
 	var now: int = game.now()
 	game.blessing_until = mini(maxi(game.blessing_until, now) + RELEASE_BLESSING * n, now + RELEASE_BLESSING_MOST)
 	var fireflies: bool = id == "hotaru"
@@ -156,5 +180,5 @@ func _temple_release(r: BackendRequest) -> BackendResult:
 	game.record(&"release", n)
 	game.record(StringName("release_" + id), n)
 	game.notify()
-	return BackendResult.accept("", {"item": id, "count": n, "kokoro": n, "fireflies": fireflies})
+	return BackendResult.accept("", {"item": id, "count": n, "kokoro": kokoro, "items": got, "fireflies": fireflies})
 

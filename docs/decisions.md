@@ -9574,3 +9574,10 @@ for no width of its own, so a wide row no longer widens the list (that was what 
 wider than the window is scaled down to the window's width (words and buttons a little smaller, at most to 40%),
 never cut. The shelf's row is tighter too (8 between, no extra gap, the count narrower), so it mostly fits at full
 size.
+
+## D930 — Setting creatures free: Max works, kokorozuke and materials back (16 Dec 2026)
+The owner's screenshot (the firefly's Set free card, Max doing nothing, "Total: 0 coins"): "Max isn't working; setting
+an animal free gives night coins or materials". BuyPopup's Max counted what the coins buy at a price of 0 (one):
+nothing to pay now means all of them. A creature set free gives 2 kokorozuke (a wild hare 6) and every 4 set free a
+building material (TempleRules.MATERIALS, at random); the card shows what comes back for the count chosen ("You get:
++n心付 +m building materials") in place of a price total, and the kokorozuke fly to their counter.

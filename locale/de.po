@@ -378,6 +378,9 @@ msgstr "(Die Laterne des Fährmanns senkt sich einmal, eine Verbeugung. Der Nach
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Der Laternenfährmann verneigt sich wortlos. Die Geister sind heimgekehrt.)"
 
+msgid "(a material for every %d)"
+msgstr "(ein Material je %d)"
+
 msgid "(not enough coins)"
 msgstr "(nicht genug Münzen)"
 
@@ -389,6 +392,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %s-Samen"
+
+msgid "+%d building materials"
+msgstr "+%d Baumaterialien"
 
 msgid ", "
 msgstr ", "
@@ -2616,8 +2622,8 @@ msgstr "Jedes Werkzeug nutzt sich nach seinen Einsätzen ab; das nächste aus de
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Jede Stadtstufe öffnet neue Feldfrüchte, Rezepte, Gebäude und Dekorationen.\nJede Stufe gibt auch einen Fertigkeitspunkt: drücke K (oder Deine Stadt, Fertigkeiten) und lerne eine.\nDie Stufenkarte zeigt das Neue: such es in den Läden und im Baumodus."
 
-msgid "Each: +1 kokorozuke, a little blessing"
-msgstr "Jedes: +1 Kokorozuke, ein wenig Segen"
+msgid "Each: +%d心付, a little blessing"
+msgstr "Jedes: +%d心付, ein wenig Segen"
 
 msgid "Early riser"
 msgstr "Frühaufsteher"
@@ -7137,8 +7143,8 @@ msgstr "Sesam-Gerstentee"
 msgid "Set a trap here"
 msgstr "Hier eine Falle aufstellen"
 
-msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
-msgstr "Lass gefangene Tiere am Tempel frei (Hōjōe): Jedes gibt ein Kokorozuke und etwas Segen; Glühwürmchen bringen einen Glühwürmchenabend, und nachts kommen mehr Besucher."
+msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Lass gefangene Tiere am Tempel frei (Hōjōe): Jedes gibt Kokorozuke und etwas Segen, je 4 ein Baumaterial; Glühwürmchen bringen einen Glühwürmchenabend, und nachts kommen mehr Besucher."
 
 msgid "Set free"
 msgstr "Freilassen"
@@ -9323,6 +9329,9 @@ msgstr "Du hast gefangen: %s!"
 
 msgid "You dug up %s!"
 msgstr "Du hast %s ausgegraben!"
+
+msgid "You get: +%d心付"
+msgstr "Du bekommst: +%d心付"
 
 msgid "You have"
 msgstr "Du hast"

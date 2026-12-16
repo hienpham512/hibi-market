@@ -378,6 +378,9 @@ msgstr "(El farol del barquero se inclina una vez, un saludo. El mercado nocturn
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus han vuelto.)"
 
+msgid "(a material for every %d)"
+msgstr "(un material cada %d)"
+
 msgid "(not enough coins)"
 msgstr "(no hay monedas suficientes)"
 
@@ -389,6 +392,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d semillas de %s"
+
+msgid "+%d building materials"
+msgstr "+%d materiales de construcción"
 
 msgid ", "
 msgstr ", "
@@ -2616,8 +2622,8 @@ msgstr "Cada herramienta se gasta tras sus usos; la siguiente de tu montón la s
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Cada nivel del pueblo abre nuevos cultivos, recetas, edificios y decoraciones.\nCada nivel da también un punto de habilidad: pulsa K (o Tu pueblo, Habilidades) y aprende una.\nLa tarjeta de nivel muestra lo nuevo: búscalo en las tiendas y en el modo construcción."
 
-msgid "Each: +1 kokorozuke, a little blessing"
-msgstr "Cada uno: +1 kokorozuke, un poco de bendición"
+msgid "Each: +%d心付, a little blessing"
+msgstr "Cada uno: +%d心付, un poco de bendición"
 
 msgid "Early riser"
 msgstr "Madrugador"
@@ -7137,8 +7143,8 @@ msgstr "Té de cebada y sésamo"
 msgid "Set a trap here"
 msgstr "Poner una trampa aquí"
 
-msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
-msgstr "Libera en el templo las criaturas atrapadas (hōjōe): cada una da un kokorozuke y un poco de bendición; las luciérnagas traen una noche de luciérnagas y vienen más visitantes de noche."
+msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Libera en el templo las criaturas atrapadas (hōjōe): cada una da kokorozuke y un poco de bendición, cada 4 un material; las luciérnagas traen una noche de luciérnagas y vienen más visitantes de noche."
 
 msgid "Set free"
 msgstr "Liberar"
@@ -9323,6 +9329,9 @@ msgstr "¡Atrapaste: %s!"
 
 msgid "You dug up %s!"
 msgstr "¡Desenterraste %s!"
+
+msgid "You get: +%d心付"
+msgstr "Recibes: +%d心付"
 
 msgid "You have"
 msgstr "Tienes"

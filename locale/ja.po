@@ -378,6 +378,9 @@ msgstr "（渡し守の灯りが一度だけ下がる。会釈だ。夜市が息
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
 
+msgid "(a material for every %d)"
+msgstr "（%d匹ごとに材料1つ）"
+
 msgid "(not enough coins)"
 msgstr "（お金が足りません）"
 
@@ -389,6 +392,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %sの種"
+
+msgid "+%d building materials"
+msgstr "建材+%d"
 
 msgid ", "
 msgstr "、"
@@ -2616,8 +2622,8 @@ msgstr "道具は決まった回数で壊れ、手持ちの次の1つに替わ�
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "町のレベルが上がるたびに、新しい作物、レシピ、建物、飾りが開きます。\nレベルが上がるとスキルポイントももらえます：K（または「あなたの町」→「スキル」）でスキルを覚えましょう。\nレベルのカードに新しいものが出ます：店や建設モードで探してみましょう。"
 
-msgid "Each: +1 kokorozuke, a little blessing"
-msgstr "1匹につき：心付+1、少しのご加護"
+msgid "Each: +%d心付, a little blessing"
+msgstr "1匹につき：+%d心付、少しのご加護"
 
 msgid "Early riser"
 msgstr "早起き"
@@ -7137,8 +7143,8 @@ msgstr "ごま麦茶"
 msgid "Set a trap here"
 msgstr "ここに罠を仕掛ける"
 
-msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
-msgstr "捕まえた生き物をお寺で放しましょう（放生会）。1匹ごとに心付と少しのご加護。蛍を放すと蛍の宵になり、夜のお客が増えます。"
+msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "捕まえた生き物をお寺で放しましょう（放生会）。1匹ごとに心付と少しのご加護、4匹ごとに建材1つ。蛍を放すと蛍の宵になり、夜のお客が増えます。"
 
 msgid "Set free"
 msgstr "放す"
@@ -9323,6 +9329,9 @@ msgstr "%sをつかまえた！"
 
 msgid "You dug up %s!"
 msgstr "%s を掘り当てた！"
+
+msgid "You get: +%d心付"
+msgstr "もらえる：+%d心付"
 
 msgid "You have"
 msgstr "持っている物"

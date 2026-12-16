@@ -8511,7 +8511,7 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 ## evening (more visitors at night).
 func _fill_release(w: CatalogWindow) -> void:
 	w.click_hint = tr("Click to set them free")
-	w.note(tr("Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."))
+	w.note(tr("Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."))
 	var any: bool = false
 	for it: ItemData in game.items.values():
 		var id: String = String(it.id)
@@ -8521,7 +8521,12 @@ func _fill_release(w: CatalogWindow) -> void:
 		var item: ItemData = it
 		w.card(id, tr(it.display_name), "×%d" % game.count(it.id), true, func() -> void:
 			BuyPopup.ask(hud, {"icon": String(item.id), "title": tr(item.display_name), "owned": game.count(item.id), "price": 0,
-				"coins": 0, "most": game.count(item.id), "buy_text": tr("Set free"), "unit": tr("Each: +1 kokorozuke, a little blessing")},
+				"coins": 0, "most": game.count(item.id), "buy_text": tr("Set free"),
+				"unit": Money.t(tr("Each: +%d心付, a little blessing")) % TempleRules.release_kokoro(String(item.id), 1),
+				"gain": func(n: int) -> String:  # (D930: what comes back for n)
+					var t: String = Money.t(tr("You get: +%d心付")) % TempleRules.release_kokoro(String(item.id), n)
+					var mats: int = TempleRules.release_materials(n)
+					return t + (("  " + tr("+%d building materials") % mats) if mats > 0 else ("  " + tr("(a material for every %d)") % TempleRules.RELEASE_PER_MATERIAL))},
 				func(n: int) -> void: _release(String(item.id), n)))
 	if not any:
 		w.note(tr("No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."))
@@ -8532,8 +8537,12 @@ func _release(id: String, n: int) -> void:
 	if not r.accepted:
 		return
 	_sound(&"chime")
+	var mats: String = ""
+	for m: Variant in (r.data.get("items", {}) as Dictionary):
+		mats += "  %s ×%d" % [Icons.name_of(String(m)), int(r.data.items[m])]
 	hud.toast((tr("Set free: a firefly evening begins!") if bool(r.data.fireflies) else tr("Set free: the temple's blessing grows."))
-		+ Money.t("  +%d心付") % int(r.data.kokoro))
+		+ Money.t("  +%d心付") % int(r.data.kokoro) + mats)
+	hud.fly("kokorozuke", get_viewport().get_visible_rect().size * 0.5, "kokorozuke", 4)
 	_refresh_window()
 
 

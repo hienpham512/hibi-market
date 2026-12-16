@@ -378,6 +378,9 @@ msgstr "(Chiếc đèn của người lái đò khẽ nghiêng một lần, như
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
+msgid "(a material for every %d)"
+msgstr "(mỗi %d con một vật liệu)"
+
 msgid "(not enough coins)"
 msgstr "(không đủ tiền)"
 
@@ -389,6 +392,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d hạt %s"
+
+msgid "+%d building materials"
+msgstr "+%d vật liệu xây dựng"
 
 msgid ", "
 msgstr ", "
@@ -2616,8 +2622,8 @@ msgstr "Mỗi dụng cụ mòn sau số lần dùng; cái tiếp theo trong kho 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Mỗi cấp thị trấn mở ra cây trồng, công thức, công trình và đồ trang trí mới.\nMỗi cấp còn cho một điểm kỹ năng: nhấn K (hoặc Thị trấn của bạn, Kỹ năng) và học một kỹ năng.\nThẻ cấp cho thấy cái mới: hãy tìm trong cửa hàng và chế độ xây."
 
-msgid "Each: +1 kokorozuke, a little blessing"
-msgstr "Mỗi con: +1 kokorozuke, chút phước lành"
+msgid "Each: +%d心付, a little blessing"
+msgstr "Mỗi con: +%d心付, chút phước lành"
 
 msgid "Early riser"
 msgstr "Dậy sớm"
@@ -7137,8 +7143,8 @@ msgstr "Trà lúa mạch mè"
 msgid "Set a trap here"
 msgstr "Đặt bẫy ở đây"
 
-msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
-msgstr "Thả sinh vật đã bắt ở chùa (phóng sinh): mỗi con cho một kokorozuke và thêm chút phước lành; đom đóm mở đêm đom đóm, đêm có nhiều khách hơn."
+msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "Thả sinh vật đã bắt ở chùa (phóng sinh): mỗi con cho kokorozuke và thêm chút phước lành, mỗi 4 con một vật liệu; đom đóm mở đêm đom đóm, đêm có nhiều khách hơn."
 
 msgid "Set free"
 msgstr "Thả"
@@ -9323,6 +9329,9 @@ msgstr "Bạn bắt được %s!"
 
 msgid "You dug up %s!"
 msgstr "Bạn đào được %s!"
+
+msgid "You get: +%d心付"
+msgstr "Nhận được: +%d心付"
 
 msgid "You have"
 msgstr "Bạn có"

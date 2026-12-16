@@ -378,6 +378,9 @@ msgstr "（摆渡人的灯笼轻轻一低，算是鞠躬。夜市活了起来。
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
+msgid "(a material for every %d)"
+msgstr "（每%d只得一份材料）"
+
 msgid "(not enough coins)"
 msgstr "（钱不够）"
 
@@ -389,6 +392,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %s种子"
+
+msgid "+%d building materials"
+msgstr "建材+%d"
 
 msgid ", "
 msgstr "、"
@@ -2616,8 +2622,8 @@ msgstr "工具用够次数就会坏，接着换用你的下一把。"
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "小镇每升一级，都会开启新的作物、配方、建筑和装饰。\n每升一级还会得到一个技能点：按K（或“你的小镇”→“技能”）学习技能。\n等级卡片会显示新内容：去商店和建造模式里找找。"
 
-msgid "Each: +1 kokorozuke, a little blessing"
-msgstr "每只：心付+1，一点祝福"
+msgid "Each: +%d心付, a little blessing"
+msgstr "每只：+%d心付，一点祝福"
 
 msgid "Early riser"
 msgstr "早起"
@@ -7137,8 +7143,8 @@ msgstr "芝麻麦茶"
 msgid "Set a trap here"
 msgstr "在这里设陷阱"
 
-msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
-msgstr "在寺庙放生捕到的生物：每只给一个心付和多一点祝福；放萤火虫会迎来萤火之夜，夜里来的客人更多。"
+msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "在寺庙放生捕到的生物：每只给心付和多一点祝福，每4只得一份建材；放萤火虫会迎来萤火之夜，夜里来的客人更多。"
 
 msgid "Set free"
 msgstr "放生"
@@ -9323,6 +9329,9 @@ msgstr "你抓到了%s！"
 
 msgid "You dug up %s!"
 msgstr "你挖到了 %s！"
+
+msgid "You get: +%d心付"
+msgstr "获得：+%d心付"
 
 msgid "You have"
 msgstr "已拥有"

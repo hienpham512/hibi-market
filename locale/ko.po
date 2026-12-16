@@ -378,6 +378,9 @@ msgstr "(뱃사공의 등불이 한 번 숙여진다. 인사다. 밤 시장이 �
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
+msgid "(a material for every %d)"
+msgstr "(%d마리마다 재료 1개)"
+
 msgid "(not enough coins)"
 msgstr "(돈이 부족해요)"
 
@@ -389,6 +392,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %s 씨앗"
+
+msgid "+%d building materials"
+msgstr "건축 재료 +%d"
 
 msgid ", "
 msgstr ", "
@@ -2616,8 +2622,8 @@ msgstr "도구는 정해진 횟수를 쓰면 닳고, 가진 다음 것이 이어
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "마을 레벨이 오를 때마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨마다 스킬 포인트도 받아요: K(또는 내 마을 → 스킬)를 눌러 스킬을 배우세요.\n레벨 카드에 새로운 것이 보여요: 상점과 건설 모드에서 찾아보세요."
 
-msgid "Each: +1 kokorozuke, a little blessing"
-msgstr "한 마리마다: 마음 팁 +1, 약간의 축복"
+msgid "Each: +%d心付, a little blessing"
+msgstr "한 마리마다: +%d心付, 약간의 축복"
 
 msgid "Early riser"
 msgstr "일찍 일어나기"
@@ -7137,8 +7143,8 @@ msgstr "참깨 보리차"
 msgid "Set a trap here"
 msgstr "여기에 덫 놓기"
 
-msgid "Set caught creatures free at the temple (hōjōe): each gives a kokorozuke and a little more blessing; fireflies light up a firefly evening, and more visitors come at night."
-msgstr "잡은 생물을 절에서 놓아주세요(방생): 한 마리마다 마음 팁과 약간의 축복; 반딧불이는 반딧불이 저녁을 열어 밤 손님이 늘어요."
+msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
+msgstr "잡은 생물을 절에서 놓아주세요(방생): 한 마리마다 마음 팁과 약간의 축복, 4마리마다 건축 재료 1개; 반딧불이는 반딧불이 저녁을 열어 밤 손님이 늘어요."
 
 msgid "Set free"
 msgstr "놓아주기"
@@ -9323,6 +9329,9 @@ msgstr "%s을(를) 잡았어요!"
 
 msgid "You dug up %s!"
 msgstr "%s 을(를) 캐냈어요!"
+
+msgid "You get: +%d心付"
+msgstr "받는 것: +%d心付"
 
 msgid "You have"
 msgstr "가진 것"
