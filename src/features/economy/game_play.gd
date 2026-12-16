@@ -11945,7 +11945,17 @@ const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn"
 
 
 func _story_still_going() -> void:
-	if game != null and game.story_seen.has(-1) and (_chapter_goals_left() > 0 or _chapter(game.chapter + 1) != null):
+	if game == null:
+		return
+	# D871 (the owner: "I said chapter 13 starts from level 10: why does it still show?"): a save that went on before
+	# the chapter's level gate (D870) goes back to the chapter before it, its own goals done (the next one waits); the
+	# later chapter's progress is kept, its opening plays again when it really starts
+	while game.chapter > 1 and game.level < MarketRules.chapter_level(game.chapter):
+		game.story_seen.erase(game.chapter)
+		game.chapter -= 1
+		if game.chapter >= MarketRules.CHALLENGES_AFTER and not game.story_seen.has(-2):
+			game.story_seen.append(-2)  # (the challenges open meanwhile)
+	if game.story_seen.has(-1) and (_chapter_goals_left() > 0 or _chapter(game.chapter + 1) != null):
 		game.story_seen.erase(-1)
 
 

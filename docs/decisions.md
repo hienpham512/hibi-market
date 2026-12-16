@@ -9159,3 +9159,9 @@ opens at Town level 10." and points to the challenges. The day's challenges open
 `view` ("chapter" / "challenges"): Chapters and Challenges each show theirs, or fold the card when it already shows
 it; their chevron ▼ open, ▶ folded (the game's fonts have no ▾ ▸: the card picker's ▾ is ▼ now too). The "?" hint and
 the book button follow the view.
+
+## D871 — A save already in chapter 13 below level 10 goes back to chapter 12 (16 Dec 2026)
+The owner's screenshot (Town level 8, "Chapter 13 · A light out at sea"): "I said chapter 13 starts from level 10: why
+does it still show here?". The save had gone on to 13 before D870's gate. `_story_still_going` (at start and each time
+the goals card shows) now moves a save whose chapter needs a higher Town level back to the chapter before (its opening
+mark dropped, so it plays when the chapter really starts; its goals' progress kept), with the challenges open.
