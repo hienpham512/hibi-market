@@ -9506,3 +9506,9 @@ resident (regular) or of tier 2 (rare) or more; spirits are never residents, and
 uncommon, so the night had almost none. Every night spirit may now bring an order (the same 45% chance and the same
 limits: three offers at once, room in the order slots); the rest was ready for them (a night order taker takes them,
 their cancel costs kokorozuke).
+
+## D921 — After the time is moved, the challenges' card is drawn again (16 Dec 2026; to check in the game)
+The owner: "changing the time doesn't change the challenges' time" (the timer doesn't move). The day's end follows
+the moved clock already (MarketRules.game_day and day_start take time_shift; seconds_left from them); after shift_time
+the shift is applied again and the card drawn again at once (not only on its next tick). The owner's report is not
+explained by the code read: to be tried in the copy when the game is closed.

@@ -15869,7 +15869,10 @@ func _time_tab(w: CatalogWindow, forward: bool) -> void:
 			if r.accepted:
 				_sound(&"chime")
 				close_window()
-				hud.toast(tr("The time moves to %s.") % GameClock.clock_text(to_hour * 60.0, GameLanguage.current())))
+				hud.toast(tr("The time moves to %s.") % GameClock.clock_text(to_hour * 60.0, GameLanguage.current()))
+				game.apply_time_shift()  # (D921, the owner: "changing the time doesn't change the challenges' time": the
+				_day_sig = ""             # day's end moved with the clock, the card drawn again at once)
+				_show_goals())
 	if not any:
 		w.note(tr("Nothing earlier today to go back to.") if not forward else tr("Nothing to move to."))
 
