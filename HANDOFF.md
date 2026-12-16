@@ -1,5 +1,21 @@
 # HANDOFF — start here
 
+## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
+The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights: windows of one fixed
+size whose rows shrink to fit (FitRow, D919/D929); item details scroll (D938); Priority, Put first, Take off; Your
+places (D898, comes back on close D932); creatures set free at the temple (D918, D930); fishing free camera and night
+light; island chapters named place by place, sooner (D926, D939); challenges run their own 24 minutes (D928), open
+when chapter 12 is done (D949), no out-of-season goods anywhere (D937), pens and animals (D950), fewer decorations
+(D946); order keeper rushes last (D927) and shows his 24 minutes' earnings (D940-D941); unpaid staff leave with a
+notice (D936, D943); Tetsu in a boat at the sea only (D935, D942); the animals' pictures from the Tripo models (D945,
+tools/blender/render_icon.py frames rigged models now); farm banners on the shed (D947).
+- Checked at the end (D952): 473 tests pass; smoke play clean; tools/smoke/d952_shots.gd on a copy of the owner's save
+  (shop rows fit, Priority columns, details card, sheep fold banner, Tetsu at the lake).
+- Open questions for the owner: what to do with catches no shop uses and with junk (ideas given: recipes, a recycling
+  bench, a junk dealer, decorations, treasures that open); whether the beach Tetsu (a lake part) should have the boat
+  too; a loading screen on travel (the noren curtain only holds for two frames while a new place builds).
+- Not seen in the game yet: Tetsu's boat at a sea part (the owner has none), the boat's height on the water.
+
 ## Overnight — 16 Dec (D826-D841, branch `feature/build-polish`, not merged or pushed)
 The owner went to sleep asking for non-stop work: the island, temples, new content, then a full check. Done so far:
 - D826-D829: tests brought up to date; the 49 missing card pictures; no pale slab under the Inari shrine; the UI sweep
