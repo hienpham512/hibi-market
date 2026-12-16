@@ -122,6 +122,7 @@ signal challenges_book_pressed
 ## button shows its own, or folds the card when it is already showing; its chevron says which (▼ open, ▶ folded).
 signal view_changed
 var view: String = "chapter"
+var view_chosen: bool = false  # (D876: the player picked one this session: kept)
 var challenges_open: bool = false:
 	set(v):
 		if challenges_open == v:
@@ -614,6 +615,16 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 
 ## D463: a button with its line icon and its name side by side (Menu, Chapters), in the lantern-night look.
 ## D688: the story over: Chapters wears its check (and opens the chapters' book), Challenges appears.
+## D876: the card switched by the game (not the player): to `which`, unfolded.
+func show_view(which: String) -> void:
+	if view == which:
+		return
+	view = which
+	_goals_hidden = false
+	_refresh_story_buttons()
+	view_changed.emit()
+
+
 func _refresh_story_buttons() -> void:
 	if _chapters == null:
 		return
@@ -633,6 +644,7 @@ func _refresh_story_buttons() -> void:
 
 ## D870: Chapters or Challenges pressed: its own view shown (unfolded), or the card folded when it already shows it.
 func _pick_view(which: String) -> void:
+	view_chosen = true
 	if view == which:
 		_goals_hidden = not _goals_hidden
 	else:

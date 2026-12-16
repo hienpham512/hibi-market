@@ -263,6 +263,12 @@ func _show_goals() -> void:
 	# the card between them, any time
 	var with_challenges: bool = MarketRules.challenges_open(game)
 	hud.challenges_open = with_challenges
+	# D876 (the owner: "entering the game, open the challenges when the chapter isn't available"): nothing to do in the
+	# chapter (the next waits for its level): the card shows the challenges, unless the player chose this session
+	if with_challenges and open == 0 and not hud.view_chosen and hud.view != "challenges" \
+			and _chapter(game.chapter + 1) != null and game.level < MarketRules.chapter_level(game.chapter + 1):
+		hud.show_view("challenges")
+		return
 	if with_challenges and (hud.view == "challenges" or (game.story_seen.has(-1) and shown.is_empty())):
 		_show_day_orders()  # (D586: the story over; D593: the card stays; D671: the orders of the day in its place)
 		return

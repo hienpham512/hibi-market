@@ -9194,3 +9194,9 @@ The owner: "click count in the mountain" (chosen: each click = 1 swing). A press
 swing at once (it waited for the hold to build one up: a quick click did nothing); clicks on the same object add up
 before they are sent, none lost; holding still swings about 5 a second. The rule's pace check (5 a second, a few
 over) lets fast clicking through.
+
+## D876 — The card opens on the challenges when the chapter has nothing to do (16 Dec 2026)
+The owner: "entering the game, open the challenges if the chapter is not available". When the chapter's goals are all
+done and the next chapter waits for its Town level (D870), the goals card shows the day's challenges by itself
+(`hud.show_view`), on entering the game and whenever it comes to that; once the player presses Chapters or
+Challenges, their choice is kept for the session (`view_chosen`).
