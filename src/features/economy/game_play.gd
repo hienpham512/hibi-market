@@ -4633,8 +4633,7 @@ func _fill_places_shops(w: CatalogWindow) -> void:
 		var target: BuildingSlot = slot
 		w.card(tt.icon if not tt.icon.is_empty() else "shop", String(_place_names().get(String(slot.id), tr(tt.display_name))),
 			tr("On its shelf: %d") % on_shelf, true, func() -> void:
-				close_window()
-				open_store(market, target, 0), UiStyle.GOOD if on_shelf > 0 else Color(1.0, 0.72, 0.5))
+				open_store(market, target, 0), UiStyle.GOOD if on_shelf > 0 else Color(1.0, 0.72, 0.5))  # (D900: over this list: Back, or closing it, comes back here)
 	if not any:
 		w.note(tr("No shops yet: build one in the market (Build, Shops)."))
 
@@ -4673,8 +4672,7 @@ func _fill_places_farm(w: CatalogWindow, pens: bool) -> void:
 		var target: BuildingSlot = slot
 		var pic: String = "fac_" + base if Icons.get_icon("fac_" + base) != null else String(FARM_ICONS.get(base, "build"))
 		w.card(pic, tr(String(FARM_NAMES.get(base, slot.display_name))), sub, true, func() -> void:
-			close_window()
-			if pens:
+			if pens:  # (D900: over this list, which comes back when it closes)
 				open_pen(farm, target)
 			else:
 				open_workshop(farm, target), colour)

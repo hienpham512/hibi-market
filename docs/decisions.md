@@ -9363,3 +9363,8 @@ character's chapter shows their portrait in an ensō (the brush's circle) on the
 small face and name over the story, its first letter big in vermilion ink; the chapters' book tells each chapter as
 said: every line with its speaker's small round face and name (in vermilion), then its tasks under an ornament; each
 opened chapter's folio has a red seal with its number in kanji. Not seen in the game yet (the owner was playing).
+
+## D900 — "Your places" comes back when the place's window closes (16 Dec 2026)
+The owner's screenshot (Your places): "the window after it should reopen the previous one when closed". A card no longer
+closes the list before opening the place's window: it opens over it (D426), with Back, and closing it (Back, ✕, Esc)
+shows Your places again on the same tab.
