@@ -91,6 +91,10 @@ func _ready() -> void:
 		if g != null:
 			goals.append(g)
 	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool: return a.order < b.order)
+	# D867 (the owner: "I'm only at chapter 12: why did the story end and the challenges start, and the book shows every
+	# chapter?"): a save marked "story over" while its chapter still has goals or a next chapter exists (a goal added
+	# to a finished chapter, chapters added since) goes back to its chapter.
+	_story_still_going()
 	game.happened.connect(_on_happened)
 	_show_goals()
 
@@ -235,6 +239,7 @@ func _board_marker(p: PlaceBase) -> void:
 
 
 func _show_goals() -> void:
+	_story_still_going()  # (D867: a save loaded since start-up is checked too)
 	var shown: Array = []
 	var open: int = 0
 	for g: GoalData in goals:
@@ -259,8 +264,11 @@ func _show_goals() -> void:
 	# (D586, the owner: "why does it keep showing on Continue?": the last chapter's ending played again on every load;
 	# once the story has ended (-1 seen) it never plays again)
 	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter) \
-			and not game.story_seen.has(-1):
+			and not game.story_seen.has(-1) and _finish_refused != game.chapter:
 		_finish_chapter()
+
+
+var _finish_refused: int = -1  # (D867: the chapter whose next one was refused (not ready): not asked again at once)
 
 
 ## The goals window (the owner, 8 Dec: "show a guide when the player clicks in to see the details"): the open goals as
@@ -702,9 +710,12 @@ func _finish_chapter() -> void:
 	if r.accepted:
 		_sound(&"fanfare")
 		play_intro()
-	else:
+	elif r.error == &"story_done":  # (D867: only when there is no next chapter; "not ready" (a goal still open) is not the end)
 		game.story_seen.append(-1)  # (the story's end: free play from here)
 		_show_goals()  # (D593: the card says the story is complete)
+	else:
+		_finish_refused = game.chapter  # (not asked again for this chapter until a goal is claimed)
+		_show_goals()
 
 
 func _scene(title: String, lines: PackedStringArray, voice_prefix: String = "") -> void:
@@ -777,6 +788,7 @@ static func goal_icon(g: GoalData) -> String:
 func _claim(g: GoalData) -> void:
 	var r: BackendResult = await ask(&"claim_goal", {"goal": String(g.id)})
 	if r.accepted:
+		_finish_refused = -1
 		_sound(&"fanfare")
 		var parts: PackedStringArray = []
 		if int(r.data.coins) > 0:
@@ -11917,6 +11929,11 @@ const DAY_ICONS: Dictionary = {"sell_family": "shop", "sell_any": "shop", "earn"
 	"gather": "pickaxe", "export": "orders", "import": "bundle", "orders": "orders", "sell_night": "daynight", "requests": "heart",
 	"feed": "egg", "care": "care_water", "upgrade_town": "star", "hire_seller": "person", "plots": "seed_bag", "new_fish": "ayu",
 	"new_animal": "net", "atmosphere": "atmosphere", "decorate": "category_decor", "furnish": "home"}
+
+
+func _story_still_going() -> void:
+	if game != null and game.story_seen.has(-1) and (_chapter_goals_left() > 0 or _chapter(game.chapter + 1) != null):
+		game.story_seen.erase(-1)
 
 
 func _chapter_goals_left() -> int:

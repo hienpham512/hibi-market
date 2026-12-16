@@ -9131,3 +9131,14 @@ entries show the usual coins, heart and XP.
 The owner: "chapter 12: add build tofu stall". A new goal c12_tofu, "Build a tofu shop" (build_tofu_shop: the market's
 Tofu shop, open from level 2; 400 coins, 12 kokorozuke, 50 XP), chapter 12's first (order 74; every later goal's order
 moved up one; saves keep goals by id). A tofu shop already standing counts (goal_have: what stands now).
+
+## D867 — The story never ends early; a save that ended early goes back to its chapter (16 Dec 2026)
+The owner: "I'm only at chapter 12: why did the chapter end and the challenges start, and the chapters' book shows
+every chapter from 13 to the end?". The owner's save: chapter 12, every goal it had claimed, the story marked over
+(-1). When a chapter's last goal was claimed, the game asked `next_chapter`; the rule reads the goals from disk, where
+D866 had just added "Build a tofu shop" to chapter 12, so it answered "not ready"; the game took any refusal for the
+story's end (the challenges came, the book showed every chapter done). Now only "story_done" (no next chapter) ends
+it; another refusal leaves the chapter as it is and isn't asked again until a goal is claimed (no loop of endings).
+And a save marked over while its chapter still has goals or a next chapter exists goes back to its chapter
+(`_story_still_going`, at start and whenever the goals card shows): the owner's save continues chapter 12 with the
+tofu shop, then 13.
