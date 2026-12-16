@@ -1368,6 +1368,9 @@ msgstr "Hãy dựng một quầy trước: khách mua ở quầy, cửa hàng v�
 msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
 msgstr "Xây một ngôi chùa hay miếu ở chợ (đền Inari, miếu nhỏ, tượng Jizō)."
 
+msgid "Build a tofu shop"
+msgstr "Xây tiệm đậu phụ"
+
 msgid "Build all blueprints"
 msgstr "Xây tất cả bản thiết kế"
 

@@ -1368,6 +1368,9 @@ msgstr "まず屋台を建てましょう。お客さんは屋台・お店・食
 msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
 msgstr "市場に寺か社を建てましょう（稲荷神社、小さな祠、お地蔵さま）。"
 
+msgid "Build a tofu shop"
+msgstr "豆腐屋を建てる"
+
 msgid "Build all blueprints"
 msgstr "設計図をすべて建てる"
 

@@ -1368,6 +1368,9 @@ msgstr "Сначала постройте лавку: покупатели бе�
 msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
 msgstr "Постройте на рынке храм или святилище (святилище Инари, маленькое святилище, дзидзо)."
 
+msgid "Build a tofu shop"
+msgstr "Построить лавку тофу"
+
 msgid "Build all blueprints"
 msgstr "Построить все планы"
 

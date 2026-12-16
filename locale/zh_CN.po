@@ -1368,6 +1368,9 @@ msgstr "先建一个摊位：顾客在摊位、商店和餐馆购物。"
 msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
 msgstr "在市场建一座寺庙或神社（稻荷神社、小神祠、地藏）。"
 
+msgid "Build a tofu shop"
+msgstr "建一家豆腐店"
+
 msgid "Build all blueprints"
 msgstr "建造所有蓝图"
 

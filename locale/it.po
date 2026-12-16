@@ -1368,6 +1368,9 @@ msgstr "Prima costruisci una bancarella: i clienti comprano da bancarelle, negoz
 msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
 msgstr "Costruisci un tempio o un santuario al mercato (il santuario Inari, uno piccolo, un jizō)."
 
+msgid "Build a tofu shop"
+msgstr "Costruisci un negozio di tofu"
+
 msgid "Build all blueprints"
 msgstr "Costruisci tutti i progetti"
 

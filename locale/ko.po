@@ -1368,6 +1368,9 @@ msgstr "먼저 노점을 지으세요. 손님은 노점, 가게, 식당에서 �
 msgid "Build a temple or a shrine in the market (the Inari shrine, a small shrine, a jizō)."
 msgstr "시장에 사원이나 신사를 지으세요 (이나리 신사, 작은 사당, 지장보살)."
 
+msgid "Build a tofu shop"
+msgstr "두부 가게 짓기"
+
 msgid "Build all blueprints"
 msgstr "설계도 모두 건설"
 

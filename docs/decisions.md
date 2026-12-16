@@ -9126,3 +9126,8 @@ places): "make the avatars aligned and add the reward the player got". Each row 
 120 px, the arrow, the face's box 38 px, the owner's name 110 px), then the reward in gold: +25銭, +1心付 when a tip came,
 ♥ +1, +5 XP. `return_lost` now keeps each return's reward in `lost_returned` (coins, kokorozuke, hearts, xp); older
 entries show the usual coins, heart and XP.
+
+## D866 — Chapter 12: build a tofu shop (16 Dec 2026)
+The owner: "chapter 12: add build tofu stall". A new goal c12_tofu, "Build a tofu shop" (build_tofu_shop: the market's
+Tofu shop, open from level 2; 400 coins, 12 kokorozuke, 50 XP), chapter 12's first (order 74; every later goal's order
+moved up one; saves keep goals by id). A tofu shop already standing counts (goal_have: what stands now).

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c8_harvest"
-order = 79
+order = 80
 text = "Harvest 60 times"
 kind = &"harvest"
 target = 60

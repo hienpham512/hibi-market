@@ -7,7 +7,7 @@ extends "res://tests/test_case.gd"
 ## A goal kind -> the kinds of which one must come before it ("start": a new game has it).
 const NEEDS: Dictionary = {
 	"till": ["start"], "plant_rice": ["start"], "plant": ["start"], "harvest": ["plant"], "make_mochi": ["start"], "make_green_tea": ["harvest"],
-	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"],
+	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"], "build_tofu_shop": ["start"],
 	"stock": ["build_vegetable_store", "build_sweets_store", "build_tea_store", "build_shop"],
 	"sell": ["stock"], "sell_night": ["sell"], "build_home": ["start"], "resident": ["build_home"],
 	"residents": ["resident", "build_home"], "place_decor": ["start"], "place_lantern": ["start"],
