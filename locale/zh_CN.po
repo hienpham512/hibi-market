@@ -30,6 +30,9 @@ msgstr "%d / %d"
 msgid "%d a day"
 msgstr "每天 %d"
 
+msgid "%d animals"
+msgstr "%d只动物"
+
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
@@ -56,6 +59,9 @@ msgstr "后退%d小时"
 
 msgid "%d hours on"
 msgstr "前进%d小时"
+
+msgid "%d hungry"
+msgstr "%d只饿了"
 
 msgid "%d left"
 msgstr "%d人离开"
@@ -116,6 +122,9 @@ msgstr "参拜%d次"
 
 msgid "%d rare seeds in hand."
 msgstr "手上有 %d 颗稀有种子。"
+
+msgid "%d ready"
+msgstr "%d个已完成"
 
 msgid "%d sea glass"
 msgstr "%d块海玻璃"
@@ -1961,6 +1970,9 @@ msgstr "点击装货"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "点击让时间前进或后退（需要钱）"
+
+msgid "Click to open it"
+msgstr "点击打开"
 
 msgid "Click to paste · Esc cancel"
 msgstr "点击粘贴 · Esc 取消"
@@ -5304,6 +5316,9 @@ msgstr "那里还没有售货员。"
 msgid "No shop takes it: you collect"
 msgstr "没有店收：需自己收取"
 
+msgid "No shops yet: build one in the market (Build, Shops)."
+msgstr "还没有店铺：去市场建一座（建造，店铺）。"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "没有技能点了：每升一级城镇等级得一点。"
 
@@ -5354,6 +5369,9 @@ msgstr "你还没有这类店铺：去市场建一座（建造，店铺）。"
 
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "你还没有卖它的商店。卖它的商店：%s（在市场建造，商店）。"
+
+msgid "None yet: buy them at Tama's farm store, then place them with Build."
+msgstr "还没有：去珠的农场商店买，再用建造放置。"
 
 msgid "Noodle dough"
 msgstr "面团"
@@ -9254,6 +9272,9 @@ msgstr "镇公所的地契已准备好"
 
 msgid "Your paddies"
 msgstr "你的水田"
+
+msgid "Your places"
+msgstr "你的设施"
 
 msgid "Your sellers free to work"
 msgstr "有空的店员"

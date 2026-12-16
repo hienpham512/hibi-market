@@ -30,6 +30,9 @@ msgstr "%d / %d"
 msgid "%d a day"
 msgstr "1日%d"
 
+msgid "%d animals"
+msgstr "動物%d匹"
+
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
@@ -56,6 +59,9 @@ msgstr "%d時間戻す"
 
 msgid "%d hours on"
 msgstr "%d時間進める"
+
+msgid "%d hungry"
+msgstr "%d匹おなかぺこ"
 
 msgid "%d left"
 msgstr "%d人帰った"
@@ -116,6 +122,9 @@ msgstr "お参り%d回"
 
 msgid "%d rare seeds in hand."
 msgstr "珍しい種を %d 個手にしました。"
+
+msgid "%d ready"
+msgstr "%d個できあがり"
 
 msgid "%d sea glass"
 msgstr "シーグラス%d個"
@@ -1961,6 +1970,9 @@ msgstr "クリックで積み込む"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "クリックで時間を進める・戻す（銭が要ります）"
+
+msgid "Click to open it"
+msgstr "クリックで開く"
 
 msgid "Click to paste · Esc cancel"
 msgstr "クリックで貼り付け・Escでやめる"
@@ -5304,6 +5316,9 @@ msgstr "まだ売り子がいません。"
 msgid "No shop takes it: you collect"
 msgstr "扱う店なし：自分で受け取る"
 
+msgid "No shops yet: build one in the market (Build, Shops)."
+msgstr "まだお店がありません。市場で建ててください（建築、お店）。"
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "スキルポイントがありません。町レベルが上がるたびに1つもらえます。"
 
@@ -5354,6 +5369,9 @@ msgstr "この種類のお店はまだありません。市場で建ててくだ
 
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "まだ扱うお店がありません。扱うお店：%s（市場の建築、お店）。"
+
+msgid "None yet: buy them at Tama's farm store, then place them with Build."
+msgstr "まだありません。タマの農具店で買って、建築で置いてください。"
 
 msgid "Noodle dough"
 msgstr "麺の生地"
@@ -9254,6 +9272,9 @@ msgstr "町役場で権利書ができました"
 
 msgid "Your paddies"
 msgstr "あなたの田んぼ"
+
+msgid "Your places"
+msgstr "あなたの施設"
 
 msgid "Your sellers free to work"
 msgstr "手のあいている売り子"

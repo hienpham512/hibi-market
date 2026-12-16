@@ -30,6 +30,9 @@ msgstr "%d / %d"
 msgid "%d a day"
 msgstr "%d al giorno"
 
+msgid "%d animals"
+msgstr "%d animali"
+
 msgid "%d blueprints built"
 msgstr "%d progetti costruiti"
 
@@ -56,6 +59,9 @@ msgstr "%d ore indietro"
 
 msgid "%d hours on"
 msgstr "%d ore avanti"
+
+msgid "%d hungry"
+msgstr "%d affamati"
 
 msgid "%d left"
 msgstr "%d andati via"
@@ -116,6 +122,9 @@ msgstr "%d preghiere"
 
 msgid "%d rare seeds in hand."
 msgstr "%d semi rari in mano."
+
+msgid "%d ready"
+msgstr "%d pronti"
 
 msgid "%d sea glass"
 msgstr "%d vetri di mare"
@@ -1961,6 +1970,9 @@ msgstr "Clicca per caricarla"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Clicca per spostare l'ora avanti o indietro (con monete)"
+
+msgid "Click to open it"
+msgstr "Clicca per aprirlo"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Clicca per incollare · Esc annulla"
@@ -5304,6 +5316,9 @@ msgstr "Ancora nessun venditore."
 msgid "No shop takes it: you collect"
 msgstr "Nessun negozio lo prende: raccoglilo tu"
 
+msgid "No shops yet: build one in the market (Build, Shops)."
+msgstr "Ancora nessun negozio: costruiscine uno al mercato (Costruisci, Negozi)."
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Nessun punto abilità: uno per ogni livello del paese."
 
@@ -5354,6 +5369,9 @@ msgstr "Nessun tuo negozio è di questo tipo: costruiscine uno al mercato (Costr
 
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Nessuno dei tuoi negozi lo vende ancora. Negozi che lo fanno: %s (Costruisci al mercato, Negozi)."
+
+msgid "None yet: buy them at Tama's farm store, then place them with Build."
+msgstr "Ancora nessuno: comprali nel negozio di Tama, poi posizionali con Costruisci."
 
 msgid "Noodle dough"
 msgstr "Impasto per noodle"
@@ -9254,6 +9272,9 @@ msgstr "Il tuo atto è pronto al municipio"
 
 msgid "Your paddies"
 msgstr "Le tue risaie"
+
+msgid "Your places"
+msgstr "I tuoi luoghi"
 
 msgid "Your sellers free to work"
 msgstr "I tuoi venditori liberi"

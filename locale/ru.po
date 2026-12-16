@@ -30,6 +30,9 @@ msgstr "%d / %d"
 msgid "%d a day"
 msgstr "%d в день"
 
+msgid "%d animals"
+msgstr "животных: %d"
+
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
@@ -56,6 +59,9 @@ msgstr "на %d ч назад"
 
 msgid "%d hours on"
 msgstr "на %d ч вперёд"
+
+msgid "%d hungry"
+msgstr "голодных: %d"
 
 msgid "%d left"
 msgstr "ушли: %d"
@@ -116,6 +122,9 @@ msgstr "Молитв: %d"
 
 msgid "%d rare seeds in hand."
 msgstr "%d редких семян в руке."
+
+msgid "%d ready"
+msgstr "готово: %d"
 
 msgid "%d sea glass"
 msgstr "Морское стекло: %d"
@@ -1961,6 +1970,9 @@ msgstr "Нажмите, чтобы погрузить"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Щёлкните, чтобы перевести время вперёд или назад (за монеты)"
+
+msgid "Click to open it"
+msgstr "Нажмите, чтобы открыть"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Нажмите, чтобы вставить · Esc — отмена"
@@ -5304,6 +5316,9 @@ msgstr "Продавца там ещё нет."
 msgid "No shop takes it: you collect"
 msgstr "Ни одна лавка не берёт: забирайте сами"
 
+msgid "No shops yet: build one in the market (Build, Shops)."
+msgstr "Лавок пока нет: постройте на рынке (Строительство, Лавки)."
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Нет очков навыков: одно за каждый уровень города."
 
@@ -5354,6 +5369,9 @@ msgstr "У вас ещё нет лавки этого вида: постройт
 
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Пока ни одна ваша лавка этого не продаёт. Продают: %s (Строить на рынке, Лавки)."
+
+msgid "None yet: buy them at Tama's farm store, then place them with Build."
+msgstr "Пока нет: купите в лавке Тамы и поставьте через Строительство."
 
 msgid "Noodle dough"
 msgstr "Тесто для лапши"
@@ -9254,6 +9272,9 @@ msgstr "Ваша купчая готова в управе"
 
 msgid "Your paddies"
 msgstr "Ваши рисовые поля"
+
+msgid "Your places"
+msgstr "Ваши места"
 
 msgid "Your sellers free to work"
 msgstr "Свободные продавцы"

@@ -60,6 +60,7 @@ func _ready() -> void:
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
 	hud.priority_pressed.connect(open_priority)  # (D757)
+	hud.places_pressed.connect(open_places_list)  # (D898)
 	hud.today_pressed.connect(open_today)
 	hud.map_pressed.connect(func() -> void: places.open_world_map())  # (D493: the Map in the bottom bar)
 	hud.photo_pressed.connect(open_photo)
@@ -4602,6 +4603,85 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 ## first on the farm for coins"); D762 (the owner: "smarter: sections and filters; the farm too: crops, the orchard,
 ## the animals' goods"): six tabs: On sale, Market (a chip per kind of shop), Workshops (a chip per workshop),
 ## Crops, Orchard and Animals (what is under way, speeded up for coins).
+## D898 (the owner: "one more button: a window with sections, shops, animal pens and factories, where the player picks
+## one of theirs and its own window opens (no need to go there)"): every place the player has, by kind, a card each
+## with how it is doing; a click opens its window where the player is.
+func open_places_list(at_tab: int = 0) -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Your places")
+	w.tab = at_tab
+	w.tabs.append(["shop", tr("Shops"), _fill_places_shops])
+	w.tabs.append(["egg", tr("Animal pens"), func(win: CatalogWindow) -> void: _fill_places_farm(win, true)])
+	w.tabs.append(["star", tr("Factories"), func(win: CatalogWindow) -> void: _fill_places_farm(win, false)])
+	open_window(w)
+
+
+func _fill_places_shops(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to open it")
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.layout == null:
+		return
+	var any: bool = false
+	for slot: BuildingSlot in market.layout.buildings:
+		var tt: TownBuildingData = game.lot_type(slot.id)
+		if tt == null or tt.kind != TownBuildingData.Kind.SHOP:
+			continue
+		any = true
+		var on_shelf: int = 0
+		for k: Variant in (game.stock.get(String(slot.id), {}) as Dictionary):
+			on_shelf += int(game.stock[String(slot.id)][k])
+		var target: BuildingSlot = slot
+		w.card(tt.icon if not tt.icon.is_empty() else "shop", String(_place_names().get(String(slot.id), tr(tt.display_name))),
+			tr("On its shelf: %d") % on_shelf, true, func() -> void:
+				close_window()
+				open_store(market, target, 0), UiStyle.GOOD if on_shelf > 0 else Color(1.0, 0.72, 0.5))
+	if not any:
+		w.note(tr("No shops yet: build one in the market (Build, Shops)."))
+
+
+func _fill_places_farm(w: CatalogWindow, pens: bool) -> void:
+	w.click_hint = tr("Click to open it")
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	if farm == null or farm.layout == null:
+		return
+	var any: bool = false
+	for slot: BuildingSlot in farm.layout.buildings:
+		var base: String = MarketRules.base_of(String(slot.id))
+		var is_pen: bool = MarketRules.ANIMALS.has(base)
+		var fd: FarmBuildingData = MarketRules.farm_building(base)
+		if slot.has_meta(&"site") or is_pen != pens or (not is_pen and not (MarketRules.FACTORY_PRICE.has(base) or (fd != null and fd.kind == "workshop"))):
+			continue
+		any = true
+		var sub: String = ""
+		var colour := Color("ffd27a")
+		if is_pen:
+			var list: Array = MarketRules.pen(game, String(slot.id))
+			var ready: int = 0
+			var hungry: int = 0
+			for i: int in list.size():
+				var st: String = MarketRules.animal_state(game, String(slot.id), i)
+				ready += 1 if st == "ready" else 0
+				hungry += 1 if st == "hungry" else 0
+			sub = tr("%d animals") % list.size() + ("  ·  " + tr("%d ready") % ready if ready > 0 else ("  ·  " + tr("%d hungry") % hungry if hungry > 0 else ""))
+			colour = UiStyle.GOOD if ready > 0 else (Color(1.0, 0.72, 0.5) if hungry > 0 else colour)
+		else:
+			var jobs: Array = MarketRules._jobs(game, String(slot.id))
+			var done: int = jobs.filter(func(j: Variant) -> bool: return game.now() >= int((j as Dictionary).start) + int((j as Dictionary).seconds)).size()
+			sub = (tr("Making %d/%d") % [jobs.size(), MarketRules.queue_size(MarketRules.factory_step(game, String(slot.id)))]) \
+				+ ("  ·  " + tr("%d ready") % done if done > 0 else "")
+			colour = UiStyle.GOOD if done > 0 else (Color(1.0, 0.72, 0.5) if jobs.is_empty() else colour)
+		var target: BuildingSlot = slot
+		var pic: String = "fac_" + base if Icons.get_icon("fac_" + base) != null else String(FARM_ICONS.get(base, "build"))
+		w.card(pic, tr(String(FARM_NAMES.get(base, slot.display_name))), sub, true, func() -> void:
+			close_window()
+			if pens:
+				open_pen(farm, target)
+			else:
+				open_workshop(farm, target), colour)
+	if not any:
+		w.note(tr("None yet: buy them at Tama's farm store, then place them with Build."))
+
+
 func open_priority(at_tab: int = 0, blink: String = "") -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Priority")

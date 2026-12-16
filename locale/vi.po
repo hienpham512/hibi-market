@@ -30,6 +30,9 @@ msgstr "%d / %d"
 msgid "%d a day"
 msgstr "%d mỗi ngày"
 
+msgid "%d animals"
+msgstr "%d con vật"
+
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
@@ -56,6 +59,9 @@ msgstr "lùi %d giờ"
 
 msgid "%d hours on"
 msgstr "tiến %d giờ"
+
+msgid "%d hungry"
+msgstr "%d con đói"
 
 msgid "%d left"
 msgstr "%d người bỏ đi"
@@ -116,6 +122,9 @@ msgstr "%d lần cầu nguyện"
 
 msgid "%d rare seeds in hand."
 msgstr "Đã cầm %d hạt giống hiếm."
+
+msgid "%d ready"
+msgstr "%d đã xong"
 
 msgid "%d sea glass"
 msgstr "%d mảnh thủy tinh biển"
@@ -1961,6 +1970,9 @@ msgstr "Nhấn để chất hàng"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Nhấn để chỉnh giờ tới hoặc lui (tốn tiền)"
+
+msgid "Click to open it"
+msgstr "Nhấn để mở"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Bấm để dán · Esc hủy"
@@ -5304,6 +5316,9 @@ msgstr "Chưa có người bán ở đó."
 msgid "No shop takes it: you collect"
 msgstr "Không cửa hàng nhận: tự thu"
 
+msgid "No shops yet: build one in the market (Build, Shops)."
+msgstr "Chưa có cửa hàng: hãy xây ở chợ (Xây dựng, Cửa hàng)."
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điểm."
 
@@ -5354,6 +5369,9 @@ msgstr "Bạn chưa có cửa hàng loại này: hãy xây một cái ở chợ 
 
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Chưa cửa hàng nào của bạn bán nó. Cửa hàng bán: %s (Xây ở chợ, Cửa hàng)."
+
+msgid "None yet: buy them at Tama's farm store, then place them with Build."
+msgstr "Chưa có: mua ở cửa hàng của Tama rồi đặt bằng Xây dựng."
 
 msgid "Noodle dough"
 msgstr "Bột mì sợi"
@@ -9254,6 +9272,9 @@ msgstr "Giấy tờ đất của bạn đã sẵn sàng ở tòa thị chính"
 
 msgid "Your paddies"
 msgstr "Ruộng lúa của bạn"
+
+msgid "Your places"
+msgstr "Nơi của bạn"
 
 msgid "Your sellers free to work"
 msgstr "Người bán đang rảnh"

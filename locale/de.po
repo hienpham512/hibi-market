@@ -30,6 +30,9 @@ msgstr "%d / %d"
 msgid "%d a day"
 msgstr "%d pro Tag"
 
+msgid "%d animals"
+msgstr "%d Tiere"
+
 msgid "%d blueprints built"
 msgstr "%d Pläne gebaut"
 
@@ -56,6 +59,9 @@ msgstr "%d Std. zurück"
 
 msgid "%d hours on"
 msgstr "%d Std. weiter"
+
+msgid "%d hungry"
+msgstr "%d hungrig"
 
 msgid "%d left"
 msgstr "%d gegangen"
@@ -116,6 +122,9 @@ msgstr "%d Gebete"
 
 msgid "%d rare seeds in hand."
 msgstr "%d seltene Samen in der Hand."
+
+msgid "%d ready"
+msgstr "%d fertig"
 
 msgid "%d sea glass"
 msgstr "%d Meerglas"
@@ -1961,6 +1970,9 @@ msgstr "Klicken zum Beladen"
 
 msgid "Click to move the time forward or back (for coins)"
 msgstr "Klicken, um die Zeit vor- oder zurückzustellen (für Münzen)"
+
+msgid "Click to open it"
+msgstr "Klicken zum Öffnen"
 
 msgid "Click to paste · Esc cancel"
 msgstr "Klicken zum Einfügen · Esc bricht ab"
@@ -5304,6 +5316,9 @@ msgstr "Noch kein Verkäufer dort."
 msgid "No shop takes it: you collect"
 msgstr "Kein Laden nimmt es: selbst abholen"
 
+msgid "No shops yet: build one in the market (Build, Shops)."
+msgstr "Noch keine Läden: Bau einen auf dem Markt (Bauen, Läden)."
+
 msgid "No skill points left: one comes with each Town level."
 msgstr "Keine Fähigkeitspunkte mehr: einer pro Stadtstufe."
 
@@ -5354,6 +5369,9 @@ msgstr "Noch keiner deiner Läden ist von dieser Art: Bau einen auf dem Markt (B
 
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Noch verkauft es keiner deiner Läden. Läden, die es tun: %s (Bauen im Markt, Läden)."
+
+msgid "None yet: buy them at Tama's farm store, then place them with Build."
+msgstr "Noch keine: Kauf sie in Tamas Hofladen und stell sie mit Bauen auf."
 
 msgid "Noodle dough"
 msgstr "Nudelteig"
@@ -9254,6 +9272,9 @@ msgstr "Dein Grundbrief ist im Rathaus fertig"
 
 msgid "Your paddies"
 msgstr "Deine Reisfelder"
+
+msgid "Your places"
+msgstr "Deine Orte"
 
 msgid "Your sellers free to work"
 msgstr "Deine freien Verkäufer"

@@ -9347,3 +9347,10 @@ out of the water, the float swinging up to hang under the tip until the next cas
 The owner's screenshot ("Place 4 decorations: make the market and the farm cozy": only "Decorations (market shop)"):
 "there should be a button for the farm too". The task also has "Decorations (Tama's farm store)": to the farm, the
 store's Decorations tab.
+
+## D898 — "Your places": every shop, pen and factory, opened where the player is (16 Dec 2026)
+The owner's screenshot (the Toolkit): "add one more button: a window with sections, shops, animal pens, factories,
+where the player picks one of theirs and its own window opens (no need to move to the area)". The Toolkit's "Your
+places" (the town lot's line icon): Shops (each its shelf), Animal pens (animals, ready, hungry), Factories (making
+n/m, ready), a card each, coloured by how it is doing; a click opens that place's own window (open_store,
+open_pen, open_workshop) without travelling.
