@@ -9079,3 +9079,9 @@ shadow thrashing, splashes and drops; the pull: a big splash, the fish bursts ou
 on the line. Between rounds (after a catch's card, a miss or reeling in) the line waits: Cast (bottom middle), a click
 on the water, Space or E casts again; Quit or Esc leave (`ask_cast`; game_play's loop waits on it). Not tried in the
 game yet (the owner was playing).
+
+## D859 — "Upgrade n times" also offers the farm's workshops (16 Dec 2026)
+The owner's screenshot (chapter 11, "Upgrade 5 times": Upgrade Vegetable stall, Sweets stall, Tea stall, Dango café):
+"add the farm's factories to this list as well". Under the market's shops still below their top level, each workshop
+built on the farm still below its top step gets "Upgrade <name>" (up to four): it goes to the farm, centres on it and
+opens its Upgrade tab. A factory's upgrade already counted toward the goal (`upgrade_factory` records "upgrade").

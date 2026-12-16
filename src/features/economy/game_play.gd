@@ -12455,6 +12455,28 @@ func _task_go_list(t: Dictionary) -> Array:
 						places.switch_to(&"market")
 						market.camera.target_position = target_u.position
 						open_store(market, target_u, 2)])
+			# D859 (the owner: "add the farm's factories to this list as well"): each workshop on the farm still below
+			# its top step, its Upgrade tab (a factory's upgrade counts as an upgrade too)
+			var farm_u := places.places.get(&"farm") as FarmBase if places != null else null
+			if farm_u != null and farm_u.layout != null:
+				var shown_f: int = 0
+				for fslot: BuildingSlot in farm_u.layout.buildings:
+					var fid := String(fslot.id)
+					var fd: FarmBuildingData = MarketRules.farm_building(fid)
+					if fd == null or fd.kind != "workshop" or not game.farm_built.has(fid) or MarketRules.next_factory_step(game, fid).is_empty() or shown_f >= 4:
+						continue
+					shown_f += 1
+					var target_f: BuildingSlot = fslot
+					goes.append([tr("Upgrade %s") % tr(String(FARM_NAMES.get(fid, fd.display_name))), "star", func() -> void:
+						close_window()
+						await _arrive(&"farm")
+						var fm := places.places.get(&"farm") as FarmBase
+						if fm == null:
+							return
+						fm.camera.target_position = target_f.position
+						open_workshop(fm, target_f)
+						if _window != null and is_instance_valid(_window):
+							_window.show_tab(1)])
 			if goes.is_empty():
 				goes.append([tr("Open the market shop"), "shop", func() -> void:
 					close_window()
