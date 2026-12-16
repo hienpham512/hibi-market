@@ -1170,6 +1170,9 @@ msgstr "Redactándose: lista en %s"
 msgid "Being made first"
 msgstr "Se fabrica primero"
 
+msgid "Being restored: %s left"
+msgstr "Restaurándose: quedan %s"
+
 msgid "Bell cricket"
 msgstr "Grillo campana"
 
@@ -5274,8 +5277,14 @@ msgstr "Siguiente parcela · se une a tu campo"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "Siguiente parcela: %s · cada compra encarece la siguiente"
 
+msgid "Next to restore"
+msgstr "Siguiente por restaurar"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
+
+msgid "Next: opens at Town level %d"
+msgstr "Siguiente: se abre en el nivel %d"
 
 msgid "Night"
 msgstr "Noche"
@@ -6534,6 +6543,9 @@ msgstr "Listo para recoger"
 msgid "Ready to deliver"
 msgstr "Lista para entregar"
 
+msgid "Ready to finish"
+msgstr "Listo para terminar"
+
 msgid "Ready to harvest"
 msgstr "Listo para cosechar"
 
@@ -6683,6 +6695,9 @@ msgstr "Restaura primero los lugares anteriores."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Restaura la casa de la sal y los secaderos"
+
+msgid "Restored"
+msgstr "Restaurado"
 
 msgid "Restored."
 msgstr "Restaurado."
@@ -8060,6 +8075,9 @@ msgstr "La isla en sí: el ferri atraca aquí; la madera a la deriva llega a la 
 
 msgid "The island kitchen"
 msgstr "La cocina de la isla"
+
+msgid "The island's places"
+msgstr "Los lugares de la isla"
 
 msgid "The island's sea"
 msgstr "El mar de la isla"

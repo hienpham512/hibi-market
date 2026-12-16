@@ -9529,3 +9529,10 @@ no Priority… keeps its empty place, so every row's buttons stand in the same t
 ## D924 — Rush without a confirmation card (16 Dec 2026)
 The owner: "rush doesn't need a confirmation window". `rush` is out of CONFIRM_ACTIONS: a Rush button pays and
 finishes at once (rush_pen and rush_factory never asked).
+
+## D925 — "Restore the island's…": which place, where (16 Dec 2026)
+The owner's screenshot (chapter 15, "Restore the salt house and the drying racks", 2/3, its steps general): "this task
+isn't clear: I don't know which to restore". A restoration goal's guide lists the island's places in their order:
+restored (✓), being restored (its time left), ready to finish, the next to restore (gold, with Go there), the next
+waiting for a level, later; Go there (and the task's Sail to the island) sails to the island, centres on that place
+and points the arrow at it (no ship yet: the ticket office).

@@ -1170,6 +1170,9 @@ msgstr "Wird aufgesetzt: fertig in %s"
 msgid "Being made first"
 msgstr "Wird zuerst hergestellt"
 
+msgid "Being restored: %s left"
+msgstr "Wird wiederhergestellt: noch %s"
+
 msgid "Bell cricket"
 msgstr "Glockengrille"
 
@@ -5274,8 +5277,14 @@ msgstr "Nächstes Feld · kommt zu deinem Acker"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "Nächstes Feld: %s · jedes gekaufte macht das nächste teurer"
 
+msgid "Next to restore"
+msgstr "Als Nächstes wiederherstellen"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Nächste Stufe: %d Plätze, %d%% schneller"
+
+msgid "Next: opens at Town level %d"
+msgstr "Als Nächstes: ab Stadtstufe %d"
 
 msgid "Night"
 msgstr "Nacht"
@@ -6534,6 +6543,9 @@ msgstr "Bereit zum Abholen"
 msgid "Ready to deliver"
 msgstr "Bereit zur Lieferung"
 
+msgid "Ready to finish"
+msgstr "Bereit zum Abschließen"
+
 msgid "Ready to harvest"
 msgstr "Erntereif"
 
@@ -6683,6 +6695,9 @@ msgstr "Stell zuerst die Orte davor wieder her."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Salzhaus und Trockengestelle wiederherstellen"
+
+msgid "Restored"
+msgstr "Wiederhergestellt"
 
 msgid "Restored."
 msgstr "Wiederhergestellt."
@@ -8060,6 +8075,9 @@ msgstr "Die Insel selbst: die Fähre legt hier an; Treibholz wird an den Strand 
 
 msgid "The island kitchen"
 msgstr "Die Inselküche"
+
+msgid "The island's places"
+msgstr "Die Orte der Insel"
 
 msgid "The island's sea"
 msgstr "Das Meer der Insel"

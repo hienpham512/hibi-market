@@ -653,6 +653,8 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 					line.accept_event()
 					go_step.call())
 		w.row(line)
+	if String(g.kind) == "island_restore":  # (D925, the owner: "this task isn't clear: which one to restore?")
+		_island_places_list(w)
 	var as_task: Dictionary = _goal_as_task(g)  # (D779, the owner: "the chapter window should have the button too")
 	if not as_task.is_empty():
 		_task_goes(w, as_task)
@@ -8685,6 +8687,54 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 			b.action("build", tr("Restore") + "  ·  " + _time(d.seconds), func() -> void: _island_restore(p, id), can, "", &"primary")
 
 
+## D925: the island's places in their order: restored (✓), being restored (its time left), the next one (what it
+## asks, its Go there: to it on the island, the arrow over it), and the ones after (their level).
+func _island_places_list(w: CatalogWindow) -> void:
+	w.row(_plain(tr("The island's places"), 11, Color(UiPanel.TEXT, 0.7)))
+	for d: IslandPlaceData in IslandRules.places():
+		var id: String = String(d.id)
+		var st: String = IslandRules.status(game, id)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		var mark: String = {"done": "check", "working": "clock", "ready": "star", "open": "build", "level": "star", "later": "land"}.get(st, "land")
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(mark)
+		pic.material = Icons.glow_material(&"active" if st in ["open", "ready"] else &"default")
+		pic.custom_minimum_size = Vector2(26, 26)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(pic)
+		var words: String = {"done": tr("Restored"), "working": tr("Being restored: %s left") % _time(IslandRules.left(game)),
+			"ready": tr("Ready to finish"), "open": tr("Next to restore"), "level": tr("Next: opens at Town level %d") % d.unlock_level,
+			"later": tr("Later")}.get(st, "")
+		var name_l: Label = _plain(tr(d.display_name) + "  ·  " + words, 11,
+			Color("ffd27a") if st in ["open", "ready"] else (UiStyle.GOOD if st == "done" else Color(UiPanel.TEXT, 0.6)))
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(name_l)
+		if st in ["open", "ready", "working"]:
+			var go: Button = UiStyle.button(tr("Go there"), 10)
+			var pid: String = id
+			go.pressed.connect(func() -> void: _go_island_place(pid))
+			row.add_child(go)
+		w.row(row)
+
+
+## D925: to the island, the view on a place, the arrow over it (its card opens with a click).
+func _go_island_place(id: String) -> void:
+	close_window()
+	if not IslandRules.can_go(game):
+		open_ticket_office()
+		return
+	await _arrive(&"island")
+	var isl := places.places.get(&"island") as IslandBase
+	var n: Node3D = isl.view.node_of(id) if isl != null and isl.view != null else null
+	if n == null:
+		return
+	isl.camera.target_position = Vector3(n.global_position.x, 0.0, n.global_position.z)
+	isl.camera.target_zoom = minf(isl.camera.target_zoom, 0.35)
+	_point_world(n)
+
+
 func _island_collect(p: IslandBase, id: String) -> void:
 	var r: BackendResult = await ask(&"island_collect", {"place": id})
 	if r.accepted:
@@ -12917,13 +12967,11 @@ func _task_go_list(t: Dictionary) -> Array:
 				var mk := places.places.get(&"market") as MarketBase
 				if mk != null:
 					open_land_office(mk, int(item) if item.is_valid_int() else 0)])
-		"island":  # (D835: to the island, when its ship is chartered)
+		"island":  # (D835: to the island, when its ship is chartered; D925: at the next place to restore)
 			goes.append([tr("Sail to the island"), "ship", func() -> void:
-				close_window()
-				if IslandRules.can_go(game):
-					places.switch_to(&"island")
-				else:
-					open_ticket_office()])
+				var nxt: String = IslandRules.next_place(game)
+				var working: String = String((game.island.get("working", {}) as Dictionary).get("id", ""))
+				_go_island_place(working if not working.is_empty() else nxt)])
 		"hire_job":  # (D903: Staff, the farm helpers' side)
 			goes.append([tr("Staff"), "person", func() -> void:
 				close_window()

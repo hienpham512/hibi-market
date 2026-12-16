@@ -1170,6 +1170,9 @@ msgstr "Đang soạn: xong sau %s"
 msgid "Being made first"
 msgstr "Đang làm trước"
 
+msgid "Being restored: %s left"
+msgstr "Đang sửa: còn %s"
+
 msgid "Bell cricket"
 msgstr "Dế chuông"
 
@@ -5274,8 +5277,14 @@ msgstr "Ô đất tiếp theo · nối vào cánh đồng"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "Ô tiếp theo: %s · mỗi ô mua làm ô sau đắt hơn"
 
+msgid "Next to restore"
+msgstr "Nơi sửa tiếp theo"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
+
+msgid "Next: opens at Town level %d"
+msgstr "Tiếp theo: mở ở cấp %d"
 
 msgid "Night"
 msgstr "Ban đêm"
@@ -6534,6 +6543,9 @@ msgstr "Sẵn sàng để nhận"
 msgid "Ready to deliver"
 msgstr "Sẵn sàng giao"
 
+msgid "Ready to finish"
+msgstr "Sẵn sàng hoàn thành"
+
 msgid "Ready to harvest"
 msgstr "Sẵn sàng thu hoạch"
 
@@ -6683,6 +6695,9 @@ msgstr "Hãy phục hồi những nơi trước đó."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Phục hồi nhà làm muối và giàn phơi"
+
+msgid "Restored"
+msgstr "Đã sửa"
 
 msgid "Restored."
 msgstr "Đã phục hồi."
@@ -8060,6 +8075,9 @@ msgstr "Chính hòn đảo: phà ghé tại đây; gỗ trôi dạt vào bãi bi
 
 msgid "The island kitchen"
 msgstr "Bếp trên đảo"
+
+msgid "The island's places"
+msgstr "Các nơi trên đảo"
 
 msgid "The island's sea"
 msgstr "Biển quanh đảo"

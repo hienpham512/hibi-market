@@ -1170,6 +1170,9 @@ msgstr "拟定中：还需 %s"
 msgid "Being made first"
 msgstr "优先制作中"
 
+msgid "Being restored: %s left"
+msgstr "修复中：还剩%s"
+
 msgid "Bell cricket"
 msgstr "铃虫"
 
@@ -5274,8 +5277,14 @@ msgstr "下一块地 · 并入你的田地"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "下一块：%s · 每买一块，下一块更贵"
 
+msgid "Next to restore"
+msgstr "下一个要修复"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "下一级：队列 %d 个位置，快 %d%%"
+
+msgid "Next: opens at Town level %d"
+msgstr "下一个：城镇等级%d开放"
 
 msgid "Night"
 msgstr "夜晚"
@@ -6534,6 +6543,9 @@ msgstr "可以收取"
 msgid "Ready to deliver"
 msgstr "可以交付"
 
+msgid "Ready to finish"
+msgstr "可以完成了"
+
 msgid "Ready to harvest"
 msgstr "可收获"
 
@@ -6683,6 +6695,9 @@ msgstr "先修复它之前的地方。"
 
 msgid "Restore the salt house and the drying racks"
 msgstr "修复盐屋和晾晒架"
+
+msgid "Restored"
+msgstr "已修复"
 
 msgid "Restored."
 msgstr "已修复。"
@@ -8060,6 +8075,9 @@ msgstr "岛屿本身：渡船在此停靠，海滩上会漂来浮木。"
 
 msgid "The island kitchen"
 msgstr "海边厨房"
+
+msgid "The island's places"
+msgstr "岛上的地方"
 
 msgid "The island's sea"
 msgstr "岛屿之海"

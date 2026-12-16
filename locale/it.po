@@ -1170,6 +1170,9 @@ msgstr "In redazione: pronto tra %s"
 msgid "Being made first"
 msgstr "In lavorazione per primo"
 
+msgid "Being restored: %s left"
+msgstr "In restauro: mancano %s"
+
 msgid "Bell cricket"
 msgstr "Grillo campanella"
 
@@ -5274,8 +5277,14 @@ msgstr "Prossimo appezzamento · si unisce al tuo campo"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "Prossimo appezzamento: %s · ogni acquisto rende il successivo più caro"
 
+msgid "Next to restore"
+msgstr "Prossimo da restaurare"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Prossimo: %d posti in coda, %d%% più veloce"
+
+msgid "Next: opens at Town level %d"
+msgstr "Prossimo: si apre al livello %d"
 
 msgid "Night"
 msgstr "Notte"
@@ -6534,6 +6543,9 @@ msgstr "Pronto da ritirare"
 msgid "Ready to deliver"
 msgstr "Pronto da consegnare"
 
+msgid "Ready to finish"
+msgstr "Pronto da completare"
+
 msgid "Ready to harvest"
 msgstr "Pronto da raccogliere"
 
@@ -6683,6 +6695,9 @@ msgstr "Restaura prima i luoghi precedenti."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Restaura la casa del sale e gli essiccatoi"
+
+msgid "Restored"
+msgstr "Restaurato"
 
 msgid "Restored."
 msgstr "Restaurato."
@@ -8060,6 +8075,9 @@ msgstr "L'isola stessa: il traghetto attracca qui; il legno trasportato dal mare
 
 msgid "The island kitchen"
 msgstr "La cucina dell'isola"
+
+msgid "The island's places"
+msgstr "I luoghi dell'isola"
 
 msgid "The island's sea"
 msgstr "Il mare dell'isola"

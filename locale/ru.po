@@ -1170,6 +1170,9 @@ msgstr "Составляется: готово через %s"
 msgid "Being made first"
 msgstr "Делается в первую очередь"
 
+msgid "Being restored: %s left"
+msgstr "Восстанавливается: осталось %s"
+
 msgid "Bell cricket"
 msgstr "Сверчок-колокольчик"
 
@@ -5274,8 +5277,14 @@ msgstr "Следующий участок · к вашему полю"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "Следующий участок: %s · каждый купленный дорожает следующий"
 
+msgid "Next to restore"
+msgstr "Следующее к восстановлению"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
+
+msgid "Next: opens at Town level %d"
+msgstr "Следующее: откроется на %d-м уровне"
 
 msgid "Night"
 msgstr "Ночь"
@@ -6534,6 +6543,9 @@ msgstr "Можно забрать"
 msgid "Ready to deliver"
 msgstr "Можно доставить"
 
+msgid "Ready to finish"
+msgstr "Можно завершить"
+
 msgid "Ready to harvest"
 msgstr "Готово к сбору"
 
@@ -6683,6 +6695,9 @@ msgstr "Сначала восстановите места перед ним."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "Восстановить соляной домик и сушильные рамы"
+
+msgid "Restored"
+msgstr "Восстановлено"
 
 msgid "Restored."
 msgstr "Восстановлено."
@@ -8060,6 +8075,9 @@ msgstr "Сам остров: сюда причаливает паром; на б
 
 msgid "The island kitchen"
 msgstr "Островная кухня"
+
+msgid "The island's places"
+msgstr "Места острова"
 
 msgid "The island's sea"
 msgstr "Море острова"

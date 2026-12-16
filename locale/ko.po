@@ -1170,6 +1170,9 @@ msgstr "작성 중: %s 후 완료"
 msgid "Being made first"
 msgstr "먼저 만드는 중"
 
+msgid "Being restored: %s left"
+msgstr "복원 중: %s 남음"
+
 msgid "Bell cricket"
 msgstr "방울벌레"
 
@@ -5274,8 +5277,14 @@ msgstr "다음 구획 · 밭에 합쳐져요"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "다음 구획: %s · 살 때마다 다음이 비싸져요"
 
+msgid "Next to restore"
+msgstr "다음 복원 장소"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
+
+msgid "Next: opens at Town level %d"
+msgstr "다음: 마을 레벨 %d에 열려요"
 
 msgid "Night"
 msgstr "밤"
@@ -6534,6 +6543,9 @@ msgstr "받을 수 있어요"
 msgid "Ready to deliver"
 msgstr "배달할 수 있어요"
 
+msgid "Ready to finish"
+msgstr "완료할 수 있어요"
+
 msgid "Ready to harvest"
 msgstr "수확 가능"
 
@@ -6683,6 +6695,9 @@ msgstr "먼저 그 앞의 곳을 복원하세요."
 
 msgid "Restore the salt house and the drying racks"
 msgstr "소금집과 건조대 복원"
+
+msgid "Restored"
+msgstr "복원됨"
 
 msgid "Restored."
 msgstr "복원됨."
@@ -8060,6 +8075,9 @@ msgstr "섬 그 자체: 나룻배가 여기 닿고, 해변에 유목이 밀려�
 
 msgid "The island kitchen"
 msgstr "섬의 부엌"
+
+msgid "The island's places"
+msgstr "섬의 장소"
 
 msgid "The island's sea"
 msgstr "섬의 바다"

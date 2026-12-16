@@ -1170,6 +1170,9 @@ msgstr "作成中：あと%s"
 msgid "Being made first"
 msgstr "優先で製作中"
 
+msgid "Being restored: %s left"
+msgstr "修復中：残り%s"
+
 msgid "Bell cricket"
 msgstr "鈴虫"
 
@@ -5274,8 +5277,14 @@ msgstr "次の区画 · 畑につながる"
 msgid "Next plot: %s · each plot you buy makes the next one dearer"
 msgstr "次の区画：%s · 買うたびに次が少し高くなります"
 
+msgid "Next to restore"
+msgstr "次に修復する場所"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "次：列に%d枠、%d%%速く"
+
+msgid "Next: opens at Town level %d"
+msgstr "次：町のレベル%dで開く"
 
 msgid "Night"
 msgstr "夜"
@@ -6534,6 +6543,9 @@ msgstr "受け取れます"
 msgid "Ready to deliver"
 msgstr "届けられます"
 
+msgid "Ready to finish"
+msgstr "完成させられます"
+
 msgid "Ready to harvest"
 msgstr "収穫できる"
 
@@ -6683,6 +6695,9 @@ msgstr "先にその前の場所を修復しましょう。"
 
 msgid "Restore the salt house and the drying racks"
 msgstr "塩屋と干し場を修復する"
+
+msgid "Restored"
+msgstr "修復済み"
 
 msgid "Restored."
 msgstr "修復済み。"
@@ -8060,6 +8075,9 @@ msgstr "島そのもの：渡し舟がここに着き、浜には流木が流れ
 
 msgid "The island kitchen"
 msgstr "浜の台所"
+
+msgid "The island's places"
+msgstr "島の場所"
 
 msgid "The island's sea"
 msgstr "島の海"
