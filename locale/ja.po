@@ -5337,6 +5337,9 @@ msgstr "残りがありません：ショップで買い足しましょう"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "もう残っていません：もう1つ買うか、「置く…」で買い足しましょう。"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "この種類のお店はまだありません。市場で建ててください（建築、お店）。"
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "まだ扱うお店がありません。扱うお店：%s（市場の建築、お店）。"
 
@@ -8898,6 +8901,9 @@ msgstr "西の森"
 msgid "What customers need"
 msgstr "お客さんに必要なもの"
 
+msgid "What it sells"
+msgstr "売っている品"
+
 msgid "What to catch"
 msgstr "何を釣るか"
 
@@ -8960,6 +8966,9 @@ msgstr "作り方と作る場所"
 
 msgid "Where to make more"
 msgstr "もっと作るには"
+
+msgid "Where to sell"
+msgstr "売る場所"
 
 msgid "Where to sell it"
 msgstr "どこで売るか"
@@ -9221,6 +9230,9 @@ msgstr "あなたの田んぼ"
 
 msgid "Your sellers free to work"
 msgstr "手のあいている売り子"
+
+msgid "Your shops"
+msgstr "あなたのお店"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "看板に間違いがあったから、直しておきましたよ。どういたしまして。"

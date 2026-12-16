@@ -9254,3 +9254,10 @@ rare crop goes to the fields when its seeds are in hand, else to Tama's store's 
 blinking); a good not opened yet opens its details; anything else takes the first way to get it from its details
 (`_item_story`: the forest for a material, the stall that cooks a dish, a water for a fish, its tree…), else its
 details. Order-related buttons (an order task, an order's "what's missing") still open Orders, where they belong.
+
+## D885 — Shop tasks show their shops and their goods, like a good's task (16 Dec 2026)
+The owner's screenshots ("Sell 18 goods at your Tofu shop": only "Open Tofu stall"; "Sell 9 Aburaage": the shop with
+its shelf, the storehouse, how to make it): "why doesn't this have it? add it to every task of this kind". A "sell at
+your <kind of shop>" task now lists the player's shops of that kind (picture, name, on its shelf, Open: its Setup) and
+what they sell (each good: stored, on shelves, Get it), none: where to build one; "Sell n goods today" lists every shop,
+the emptiest shelves first (`_shops_panel`).

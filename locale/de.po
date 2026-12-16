@@ -5337,6 +5337,9 @@ msgstr "Keine mehr: kaufe mehr im Laden"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Keins mehr übrig: Kauf noch eins oder mehr unter „Platzieren …“"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "Noch keiner deiner Läden ist von dieser Art: Bau einen auf dem Markt (Bauen, Läden)."
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Noch verkauft es keiner deiner Läden. Läden, die es tun: %s (Bauen im Markt, Läden)."
 
@@ -8898,6 +8901,9 @@ msgstr "Westwald"
 msgid "What customers need"
 msgstr "Was Kunden brauchen"
 
+msgid "What it sells"
+msgstr "Was er verkauft"
+
 msgid "What to catch"
 msgstr "Was fangen"
 
@@ -8960,6 +8966,9 @@ msgstr "Wo es hergestellt wird"
 
 msgid "Where to make more"
 msgstr "Wo du mehr machst"
+
+msgid "Where to sell"
+msgstr "Wo verkaufen"
 
 msgid "Where to sell it"
 msgstr "Wo verkaufen"
@@ -9221,6 +9230,9 @@ msgstr "Deine Reisfelder"
 
 msgid "Your sellers free to work"
 msgstr "Deine freien Verkäufer"
+
+msgid "Your shops"
+msgstr "Deine Läden"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Dein Schild hatte einen Fehler. Ich habe ihn verbessert. Gern geschehen."

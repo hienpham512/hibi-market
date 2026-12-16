@@ -5337,6 +5337,9 @@ msgstr "Больше нет: купите ещё в магазине"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Больше нет: купите ещё один или больше в «Поставить…»"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "У вас ещё нет лавки этого вида: постройте её на рынке (Строительство, Лавки)."
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Пока ни одна ваша лавка этого не продаёт. Продают: %s (Строить на рынке, Лавки)."
 
@@ -8898,6 +8901,9 @@ msgstr "Западный лес"
 msgid "What customers need"
 msgstr "Что нужно покупателям"
 
+msgid "What it sells"
+msgstr "Что там продаётся"
+
 msgid "What to catch"
 msgstr "Что ловить"
 
@@ -8960,6 +8966,9 @@ msgstr "Где это делают"
 
 msgid "Where to make more"
 msgstr "Где сделать ещё"
+
+msgid "Where to sell"
+msgstr "Где продавать"
 
 msgid "Where to sell it"
 msgstr "Где продавать"
@@ -9221,6 +9230,9 @@ msgstr "Ваши рисовые поля"
 
 msgid "Your sellers free to work"
 msgstr "Свободные продавцы"
+
+msgid "Your shops"
+msgstr "Ваши лавки"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "На вашей вывеске была ошибка. Я исправила. Не за что."

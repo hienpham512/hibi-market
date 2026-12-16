@@ -5337,6 +5337,9 @@ msgstr "没有了：去商店再买些吧"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "没有了：再买一个，或在“放置…”里多买些。"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "你还没有这类店铺：去市场建一座（建造，店铺）。"
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "你还没有卖它的商店。卖它的商店：%s（在市场建造，商店）。"
 
@@ -8898,6 +8901,9 @@ msgstr "西边树林"
 msgid "What customers need"
 msgstr "顾客需要什么"
 
+msgid "What it sells"
+msgstr "出售的商品"
+
 msgid "What to catch"
 msgstr "钓什么"
 
@@ -8960,6 +8966,9 @@ msgstr "在哪里制作"
 
 msgid "Where to make more"
 msgstr "去哪里做更多"
+
+msgid "Where to sell"
+msgstr "在哪里卖"
 
 msgid "Where to sell it"
 msgstr "在哪里卖"
@@ -9221,6 +9230,9 @@ msgstr "你的水田"
 
 msgid "Your sellers free to work"
 msgstr "有空的店员"
+
+msgid "Your shops"
+msgstr "你的店铺"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "你的招牌有个错字，我帮你改好了。不客气。"

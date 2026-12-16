@@ -5337,6 +5337,9 @@ msgstr "남은 게 없어요: 상점에서 더 사세요"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "남은 게 없어요: 하나 더 사거나 '놓기…'에서 더 사세요."
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "아직 이런 가게가 없어요: 시장에서 지으세요(건설, 가게)."
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "아직 이것을 파는 가게가 없어요. 파는 가게: %s (시장에서 건설, 상점)."
 
@@ -8898,6 +8901,9 @@ msgstr "서쪽 숲"
 msgid "What customers need"
 msgstr "손님에게 필요한 것"
 
+msgid "What it sells"
+msgstr "파는 상품"
+
 msgid "What to catch"
 msgstr "무엇을 낚을까"
 
@@ -8960,6 +8966,9 @@ msgstr "만드는 곳"
 
 msgid "Where to make more"
 msgstr "더 만들려면"
+
+msgid "Where to sell"
+msgstr "파는 곳"
 
 msgid "Where to sell it"
 msgstr "어디서 파나요"
@@ -9221,6 +9230,9 @@ msgstr "당신의 논"
 
 msgid "Your sellers free to work"
 msgstr "일할 수 있는 점원"
+
+msgid "Your shops"
+msgstr "내 가게"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "간판에 틀린 데가 있어서 고쳐 놨어요. 천만에요."

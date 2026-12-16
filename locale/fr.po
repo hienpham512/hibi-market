@@ -5337,6 +5337,9 @@ msgstr "Plus aucun : achetez-en dans la Boutique"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Plus aucun : achetez-en un de plus, ou davantage dans Placer…"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "Aucune de vos boutiques n'est de ce type : construisez-en une au marché (Construire, Boutiques)."
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Aucune de vos boutiques ne le vend encore. Celles qui le font : %s (Construire au marché, Boutiques)."
 
@@ -8898,6 +8901,9 @@ msgstr "Bois de l'ouest"
 msgid "What customers need"
 msgstr "Ce que veulent les clients"
 
+msgid "What it sells"
+msgstr "Ce qu'elle vend"
+
 msgid "What to catch"
 msgstr "Quoi pêcher"
 
@@ -8960,6 +8966,9 @@ msgstr "Où le fabriquer"
 
 msgid "Where to make more"
 msgstr "Où en faire plus"
+
+msgid "Where to sell"
+msgstr "Où vendre"
 
 msgid "Where to sell it"
 msgstr "Où le vendre"
@@ -9221,6 +9230,9 @@ msgstr "Vos rizières"
 
 msgid "Your sellers free to work"
 msgstr "Vos vendeurs libres"
+
+msgid "Your shops"
+msgstr "Vos boutiques"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Votre enseigne avait une faute. Je l'ai corrigée. Je vous en prie."

@@ -5337,6 +5337,9 @@ msgstr "Non ne restano: comprane altri nel Negozio"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Non ne restano: comprane un altro, o di più in Posiziona…"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "Nessun tuo negozio è di questo tipo: costruiscine uno al mercato (Costruisci, Negozi)."
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Nessuno dei tuoi negozi lo vende ancora. Negozi che lo fanno: %s (Costruisci al mercato, Negozi)."
 
@@ -8898,6 +8901,9 @@ msgstr "Bosco a ovest"
 msgid "What customers need"
 msgstr "Cosa serve ai clienti"
 
+msgid "What it sells"
+msgstr "Cosa vende"
+
 msgid "What to catch"
 msgstr "Cosa pescare"
 
@@ -8960,6 +8966,9 @@ msgstr "Dove si produce"
 
 msgid "Where to make more"
 msgstr "Dove farne altri"
+
+msgid "Where to sell"
+msgstr "Dove vendere"
 
 msgid "Where to sell it"
 msgstr "Dove venderlo"
@@ -9221,6 +9230,9 @@ msgstr "Le tue risaie"
 
 msgid "Your sellers free to work"
 msgstr "I tuoi venditori liberi"
+
+msgid "Your shops"
+msgstr "I tuoi negozi"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "La tua insegna aveva un errore. L'ho corretto. Prego."

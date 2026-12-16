@@ -12224,6 +12224,10 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 	_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
 	if String(t.kind) == "sell_item":  # (D743, the owner: "not clear: which shop do I sell it in?")
 		_where_to_sell(w, String(t.item))
+	elif String(t.kind) == "sell_family":  # (D885: the shops of that kind, and what they sell, as for one good)
+		_shops_panel(w, String(t.item))
+	elif String(t.kind) == "sell_any":
+		_shops_panel(w, "")
 	if t.has("reward"):  # (D696, the owner: "and the reward info here too"): its picture, what it is, its claim
 		w.row(_plain(tr("Reward"), 11, Color(UiPanel.TEXT, 0.7)))
 		var rw: Dictionary = t.reward
@@ -12666,6 +12670,76 @@ func _task_go_list(t: Dictionary) -> Array:
 				close_window()
 				open_staff(st_tab, st_night)])
 	return goes
+
+
+## D885 (the owner: "why doesn't this have what 'Sell a good' has? add it to every task of this kind"): a shop task's
+## details: the player's shops of that kind (each its picture, name, what is on its shelf, Open: its Setup), then the
+## goods it sells (stored, on shelves, Get it); `family` "" (sell anything): every shop, the emptiest first.
+func _shops_panel(w: CatalogWindow, family: String) -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.layout == null:
+		return
+	var mine: Array[BuildingSlot] = []
+	for slot: BuildingSlot in market.layout.buildings:
+		var tt: TownBuildingData = game.lot_type(slot.id)
+		if tt != null and tt.kind == TownBuildingData.Kind.SHOP and (family.is_empty() or String(tt.sells) == family):
+			mine.append(slot)
+	var shelf_of := func(slot: BuildingSlot) -> int:
+		var n: int = 0
+		for k: Variant in (game.stock.get(String(slot.id), {}) as Dictionary):
+			n += int(game.stock[String(slot.id)][k])
+		return n
+	if family.is_empty():
+		mine.sort_custom(func(a: BuildingSlot, b: BuildingSlot) -> bool: return int(shelf_of.call(a)) < int(shelf_of.call(b)))
+	w.row(_plain(tr("Your shops") if family.is_empty() else tr("Where to sell"), 11, Color(UiPanel.TEXT, 0.7)))
+	if mine.is_empty():
+		w.row(_wrapped(tr("None of your shops is of this kind yet: build one in the market (Build, Shops)."), 10, Color(1.0, 0.72, 0.5)))
+	for slot: BuildingSlot in mine.slice(0, 8):
+		var tt2: TownBuildingData = game.lot_type(slot.id)
+		var r := HBoxContainer.new()
+		r.add_theme_constant_override(&"separation", 12)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(tt2.icon if not tt2.icon.is_empty() else "shop")
+		pic.custom_minimum_size = Vector2(44, 44)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.add_child(pic)
+		var name_l: Label = _plain(String(_place_names().get(String(slot.id), tr(tt2.display_name))), 12, UiPanel.TEXT)
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		r.add_child(name_l)
+		var on_shelf: int = int(shelf_of.call(slot))
+		r.add_child(_plain(tr("On its shelf: %d") % on_shelf, 10, UiStyle.GOOD if on_shelf > 0 else Color(1.0, 0.72, 0.5)))
+		var go: Button = UiStyle.button(tr("Open"), 10)
+		var target: BuildingSlot = slot
+		go.pressed.connect(func() -> void:
+			close_window()
+			places.switch_to(&"market")
+			market.camera.target_position = target.position
+			open_store(market, target, 0))
+		r.add_child(go)
+		w.row(r)
+	if family.is_empty():
+		return
+	var goods: Array[ItemData] = []
+	for it: ItemData in game.items.values():
+		if String(it.store) == family and it.unlock_level <= game.level:
+			goods.append(it)
+	goods.sort_custom(func(a: ItemData, b: ItemData) -> bool: return game.count(a.id) > game.count(b.id))
+	if goods.is_empty():
+		return
+	w.row(_plain(tr("What it sells"), 11, Color(UiPanel.TEXT, 0.7)))
+	var shelves: Dictionary = _on_shelves()
+	for it2: ItemData in goods.slice(0, 10):
+		var gid: String = String(it2.id)
+		var fix: Dictionary = short_fix(gid)
+		var fix_go: Callable = fix.go
+		var get_b: Button = UiStyle.button(tr("Get it"), 10)
+		get_b.pressed.connect(func() -> void:
+			close_window()
+			fix_go.call())
+		_priority_row(w, gid, tr(it2.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it2.id), int(shelves.get(gid, 0))],
+			UiStyle.GOOD if game.count(it2.id) > 0 else Color(UiPanel.TEXT, 0.6), get_b)
 
 
 ## D743: where a good is sold: the player's own shops that sell it (each its picture, name and Open: its Setup), else the

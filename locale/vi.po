@@ -5337,6 +5337,9 @@ msgstr "Hết rồi: mua thêm ở Cửa hàng"
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Hết rồi: mua thêm một cái, hoặc mua thêm trong Đặt…"
 
+msgid "None of your shops is of this kind yet: build one in the market (Build, Shops)."
+msgstr "Bạn chưa có cửa hàng loại này: hãy xây một cái ở chợ (Xây dựng, Cửa hàng)."
+
 msgid "None of your shops sells it yet. Shops that do: %s (Build in the market, Shops)."
 msgstr "Chưa cửa hàng nào của bạn bán nó. Cửa hàng bán: %s (Xây ở chợ, Cửa hàng)."
 
@@ -8898,6 +8901,9 @@ msgstr "Rừng phía tây"
 msgid "What customers need"
 msgstr "Khách cần gì"
 
+msgid "What it sells"
+msgstr "Hàng bán ở đó"
+
 msgid "What to catch"
 msgstr "Câu gì"
 
@@ -8960,6 +8966,9 @@ msgstr "Làm ở đâu"
 
 msgid "Where to make more"
 msgstr "Làm thêm ở đâu"
+
+msgid "Where to sell"
+msgstr "Bán ở đâu"
 
 msgid "Where to sell it"
 msgstr "Bán ở đâu"
@@ -9221,6 +9230,9 @@ msgstr "Ruộng lúa của bạn"
 
 msgid "Your sellers free to work"
 msgstr "Người bán đang rảnh"
+
+msgid "Your shops"
+msgstr "Cửa hàng của bạn"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Biển hiệu của bạn có lỗi chính tả. Tôi sửa rồi. Không có gì."
