@@ -70,6 +70,9 @@ var _more_row: GridContainer
 var _more_card: UiPanel
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
+## D963 (the owner: "while a tip is on, hide the chapter card until the player has done the tip or hidden it"): the
+## Coach is showing a step.
+var coaching: bool = false
 ## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by
 ## whoever opens them (the owner, 8 Dec: one pop-up at a time).
 var closers: Array[Callable] = []
@@ -847,7 +850,7 @@ func _process(delta: float) -> void:
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
 		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui \
-			and not _goals_hidden and not (_burger_card != null and _burger_card.visible) and not build_mode
+			and not _goals_hidden and not (_burger_card != null and _burger_card.visible) and not build_mode and not coaching
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)

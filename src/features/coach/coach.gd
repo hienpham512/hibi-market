@@ -266,6 +266,7 @@ func _say(text: String, at: Control = null, world: Node3D = null) -> void:
 		_line.text = text
 		_bubble.reset_size()
 	_bubble.visible = not text.is_empty()
+	play.hud.coaching = _bubble.visible  # (D963: the chapter card steps aside while a tip is shown)
 	# (over an open window: at the very top, clear of its tabs and filters; else under the top bar)
 	var window_open: bool = play._window != null and is_instance_valid(play._window) and play._window.visible
 	_bubble.offset_top = 8.0 if window_open or (play.builder != null and play.builder.active) else 112.0

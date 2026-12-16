@@ -9858,3 +9858,8 @@ Fill shelf, then the home, the sweets stall; every first action with a suggestio
   target (a tab) instead of a circle over its neighbours.
 Seen on a new game (tools/smoke/d962_coach.gd, docs/screenshots/d962_*.png): each step's line and pointer right.
 Games under way skip the lesson. 473 tests pass, smoke play clean.
+
+## D963 — The chapter card steps aside while a tip is shown (16 Dec 2026)
+The owner's screenshot (the camera lesson's tip beside the chapter 1 card): "while a tip is on, hide the chapter card
+until the player has done the tip or hidden it". The HUD's goals card is hidden while the Coach shows a line
+(GameHud.coaching); it comes back when the step is done and no tip follows, or when "Hide tips" is pressed.
