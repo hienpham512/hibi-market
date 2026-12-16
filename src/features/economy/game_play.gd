@@ -4720,7 +4720,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			_section_title(w, "%s  ·  %d/%d" % [_family_kind_name(String(fam)), (by_kind[fam] as Array).size(), PriorityRules.SALE_PER_SHOP])
 			for it: ItemData in by_kind[fam]:
 				_priority_row(w, String(it.id), tr(it.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it.id),
-					int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_button(it))
+					int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_buttons(it))
 	if (pick.is_empty() or pick == g_first) and not game.helpers_first.is_empty():
 		_section_title(w, "%s  ·  %d/%d" % [g_first, game.helpers_first.size(), PriorityRules.HELPERS_FIRST_MOST])
 		for k2: Variant in game.helpers_first:
@@ -4792,7 +4792,7 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 		for item: ItemData in goods:
 			var line: String = tr("made as it is bought") if dishes.has(String(item.id)) and game.count(item.id) <= 0 \
 				else tr("stored %d  ·  on shelves %d") % [game.count(item.id), int(shelves.get(String(item.id), 0))]
-			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), _sale_button(item))
+			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), _sale_buttons(item))  # (D888)
 
 
 ## The goods the farm's workshops make (the workshop on the farm), by workshop (a chip each), with Priority order….
@@ -4957,6 +4957,24 @@ func _sale_button(item: ItemData) -> Button:
 				_sound(&"pop")
 			_refresh_window()))
 	return b
+
+
+## D888 (the owner: "add a Take off button"): a good on sale: its sale (change it) and Take off (off sale at once).
+func _sale_buttons(item: ItemData) -> HBoxContainer:
+	var box := HBoxContainer.new()
+	box.add_theme_constant_override(&"separation", 8)
+	box.add_child(_sale_button(item))
+	if PriorityRules.sale_pct(game, String(item.id)) > 0:
+		var off: Button = UiStyle.button(tr("Take off"), 10)
+		off.tooltip_text = tr("Take off sale")
+		var gid: String = String(item.id)
+		off.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"set_sale", {"item": gid, "pct": 0})
+			if r.accepted:
+				_sound(&"pop")
+			_refresh_window())
+		box.add_child(off)
+	return box
 
 
 ## How many goods a place's setup puts out in all (its room when it has no setup yet): a full shelf shows full.

@@ -9272,3 +9272,8 @@ replaces.
 ## D887 — A shelf's goods: "Put first" instead of their number (16 Dec 2026)
 The owner's screenshot (a stall's Setup: each good with its number 1–5): "change the number to Put first". The number
 button (a tap moved the good to the front) says "Put first" now; the first good's, dim, says "First".
+
+## D888 — Take off, beside a good's sale in Priority (16 Dec 2026)
+The owner's screenshot (Priority's list: Golden rice, −20%): "add a Take off button". In Priority's lists (Priorities and
+Market) a good on sale has "Take off" beside its sale: off sale at once (`set_sale` 0). The sale's own picker still
+has "Take off sale".
