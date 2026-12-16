@@ -9471,3 +9471,8 @@ with its guide (sail, then what to do), its picture and Go there (to the island)
 ## D916 — A restaurant's dishes: "Put first" too (16 Dec 2026)
 The owner's screenshot (a noodle place's dishes numbered 1–5): "this kind of shop too: change the number to Put
 first". As D887 for a shelf's goods: the dishes' number buttons say "Put first", the first one, dim, "First".
+
+## D917 — A full shelf: the new good goes on top, the last not on sale comes off (16 Dec 2026)
+The owner: "with a full shelf, the good put in should go on top of the others, not take one out of the list (a good on
+sale or not)". D886 replaced the first good: now the good tapped goes first, the others move down, and the last good
+not on sale comes off (the last of all when every one is on sale); the line and the tooltips say so.

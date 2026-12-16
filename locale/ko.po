@@ -8187,11 +8187,11 @@ msgstr "소금집"
 msgid "The sea cove"
 msgstr "바다 만"
 
-msgid "The shelf is full: a tap takes the place of the first, %s"
-msgstr "진열대가 가득 찼어요: 누르면 첫 번째인 %s와 바뀌어요"
+msgid "The shelf is full: a tap puts it first, and the last not on sale comes off"
+msgstr "진열대가 가득 찼어요: 누르면 맨 앞에 놓이고, 할인 중이 아닌 마지막 상품이 빠져요"
 
-msgid "The shelf is full: it takes the place of %s"
-msgstr "진열대가 가득 찼어요: %s 대신 놓여요"
+msgid "The shelf is full: it goes first, and the last not on sale comes off"
+msgstr "진열대가 가득 찼어요: 맨 앞에 놓이고, 할인 중이 아닌 마지막 상품이 빠져요"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "진열대가 비었어요. 노점을 눌러 물건을 올리세요."

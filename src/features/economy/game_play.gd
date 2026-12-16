@@ -4486,18 +4486,25 @@ func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> v
 		# good comes off (as if lowered to 0) and this one goes on
 		var id := String(item.id)
 		var n: int = mini(space.y, game.count(item.id))
-		var first_name: String = ""
 		if not room_left and not plan.is_empty():
-			var first_item: ItemData = game.items.get(StringName(String(plan[0][0]))) as ItemData
-			first_name = tr(first_item.display_name) if first_item != null else String(plan[0][0])
-			b.tooltip_text = tr("Put out %s") % tr(item.display_name) + "\n" + tr("The shelf is full: it takes the place of %s") % first_name \
+			b.tooltip_text = tr("Put out %s") % tr(item.display_name) + "\n" + tr("The shelf is full: it goes first, and the last not on sale comes off") \
 				+ "\n" + tr("Right-click: its details")
 		b.pressed.connect(func() -> void:
-			var base: Array = plan if plan.size() < space.x else plan.slice(1)
-			_set_plan(slot, _with(base, id, n)))
+			# (D917, the owner: "it should go on top of the others, not take one out of the list": the new good first,
+			# the rest moving down; full, the last not on sale comes off (the last of all when each is on sale))
+			var base: Array = plan.duplicate(true)
+			if base.size() >= space.x:
+				var drop: int = base.size() - 1
+				for k: int in range(base.size() - 1, -1, -1):
+					if PriorityRules.sale_pct(game, String(base[k][0])) <= 0:
+						drop = k
+						break
+				base.remove_at(drop)
+			base.insert(0, [id, n])
+			_set_plan(slot, base))
 		add.add_child(b)
 	if add.get_child_count() > 0:
-		var full_words: String = tr("The shelf is full: a tap takes the place of the first, %s") % (first_name_of(plan))
+		var full_words: String = tr("The shelf is full: a tap puts it first, and the last not on sale comes off")
 		w.row(_plain(tr("Add from the storehouse") if room_left else full_words, 10, Color(UiPanel.TEXT, 0.7)))
 		w.row(add)
 	elif plan.is_empty():

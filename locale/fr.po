@@ -8187,11 +8187,11 @@ msgstr "La saline"
 msgid "The sea cove"
 msgstr "La crique"
 
-msgid "The shelf is full: a tap takes the place of the first, %s"
-msgstr "L'étal est plein : un appui remplace le premier, %s"
+msgid "The shelf is full: a tap puts it first, and the last not on sale comes off"
+msgstr "L'étal est plein : un appui le met en premier, et le dernier non soldé s'en va"
 
-msgid "The shelf is full: it takes the place of %s"
-msgstr "L'étal est plein : il remplace %s"
+msgid "The shelf is full: it goes first, and the last not on sale comes off"
+msgstr "L'étal est plein : il passe en premier, et le dernier non soldé s'en va"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Les rayons sont vides : cliquez sur une échoppe pour y mettre des marchandises."

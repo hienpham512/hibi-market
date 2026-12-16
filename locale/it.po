@@ -8187,11 +8187,11 @@ msgstr "La casa del sale"
 msgid "The sea cove"
 msgstr "L'insenatura"
 
-msgid "The shelf is full: a tap takes the place of the first, %s"
-msgstr "Lo scaffale è pieno: un tocco sostituisce il primo, %s"
+msgid "The shelf is full: a tap puts it first, and the last not on sale comes off"
+msgstr "Lo scaffale è pieno: un tocco lo mette per primo e l'ultimo non in offerta esce"
 
-msgid "The shelf is full: it takes the place of %s"
-msgstr "Lo scaffale è pieno: prende il posto di %s"
+msgid "The shelf is full: it goes first, and the last not on sale comes off"
+msgstr "Lo scaffale è pieno: va per primo e l'ultimo non in offerta esce"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Gli scaffali sono vuoti: clicca su una bancarella per metterci la merce."

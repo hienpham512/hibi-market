@@ -8187,11 +8187,11 @@ msgstr "Das Salzhaus"
 msgid "The sea cove"
 msgstr "Die Meeresbucht"
 
-msgid "The shelf is full: a tap takes the place of the first, %s"
-msgstr "Das Regal ist voll: Ein Tipp ersetzt das erste, %s"
+msgid "The shelf is full: a tap puts it first, and the last not on sale comes off"
+msgstr "Das Regal ist voll: Ein Tipp stellt es nach vorn, und die letzte Ware ohne Angebot geht"
 
-msgid "The shelf is full: it takes the place of %s"
-msgstr "Das Regal ist voll: Es ersetzt %s"
+msgid "The shelf is full: it goes first, and the last not on sale comes off"
+msgstr "Das Regal ist voll: Es kommt nach vorn, und die letzte Ware ohne Angebot geht"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Die Regale sind leer: Klicke auf einen Stand, um Waren hinzulegen."
