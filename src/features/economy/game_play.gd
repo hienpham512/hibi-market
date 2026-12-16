@@ -12234,7 +12234,12 @@ func _show_day_orders() -> void:
 		if not bool(r.done):
 			return 0
 		return 1 if r.has("claim") else 2
-	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(rank.call(a)) < int(rank.call(b)))
+	for ri: int in rows.size():
+		rows[ri]["_i"] = ri  # (the list's own order within each group)
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var ra: int = int(rank.call(a))
+		var rb: int = int(rank.call(b))
+		return ra < rb if ra != rb else int(a._i) < int(b._i))
 	var all: bool = DailyOrders.all_done(game)
 	if all and not bool(d.get("done", false)) and int(d.get("day", -1)) == DailyOrders.today(game):
 		Backend.submit(BackendRequest.new(&"daily_check", {}))  # (finished within the day: the pack is earned)
