@@ -71,6 +71,7 @@ var _rod_pitch: float = 0.0
 var _tip_light: OmniLight3D
 var _float_light: OmniLight3D
 var _glow_mat: StandardMaterial3D
+var _night: float = 0.0
 const LOOK_YAW: float = 1.4     # (radians each way)
 const LOOK_PITCH: float = 0.6
 const FOV_MIN: float = 28.0
@@ -112,7 +113,7 @@ func _ready() -> void:
 	_float_light.light_energy = 0.0
 	_float_light.shadow_enabled = false
 	_float_holder.add_child(_float_light)
-	_float_light.position = Vector3(0, 0.25, 0)
+	_float_light.position = Vector3(0, 0.9, 0)  # (D896: higher, its light spreading wider on the water)
 	_line = MeshInstance3D.new()
 	var lm := StandardMaterial3D.new()
 	lm.albedo_color = Color(0.95, 0.95, 0.9)
@@ -286,7 +287,7 @@ func _approach() -> void:
 	var mat := _shadow.material_override as StandardMaterial3D
 	mat.albedo_color.a = 0.0
 	var t := create_tween()
-	t.tween_property(mat, "albedo_color:a", 0.5, 0.8)
+	t.tween_property(mat, "albedo_color:a", lerpf(0.5, 0.85, _night), 0.8)  # (D896: darker at night, against the lit water)
 	# (D858: it swims in on a curve, round the bait, its head along its way, then turns to it)
 	var centre: Vector3 = _float_holder.global_position
 	var sweep: float = _rng.randf_range(0.7, 1.4) * (1.0 if _rng.randf() < 0.5 else -1.0)
@@ -407,10 +408,19 @@ func _end(result: String) -> void:
 			pull.tween_property(self, "_rod_pitch", 0.7 if k % 2 == 0 else 0.85, 0.12)
 		pull.tween_interval(1.0)
 		pull.tween_property(self, "_rod_pitch", 0.15, 0.6).set_trans(Tween.TRANS_SINE)
-	elif result in ["early", "late", "cancel"]:  # (a lift that finds nothing, the rod settling)
+	elif result in ["early", "late", "cancel"]:
+		# (D896, the owner: "when the fish gets away, pull the rod up": the rod lifted high, the line out of the water,
+		# the float hanging under its tip until the next cast)
 		var lift := create_tween()
-		lift.tween_property(self, "_rod_pitch", 0.45, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		lift.tween_property(self, "_rod_pitch", 0.0, 0.7).set_trans(Tween.TRANS_SINE)
+		lift.tween_property(self, "_rod_pitch", 0.8, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		var from: Vector3 = _float.position
+		var reel := func(f: float) -> void:
+			var hang: Vector3 = _rod_tip - _float_holder.global_position + Vector3(0, -0.7, 0)
+			_float.position = from.lerp(hang, f) + Vector3(0, sin(f * PI) * 0.5, 0)
+		var up := create_tween()
+		up.tween_method(reel, 0.0, 1.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_ripple(_float_holder.global_position, 0.8)
+		_drops(_float_holder.global_position, 4, 0.5)
 	if result in ["perfect", "good"]:
 		_ripple(_float_holder.global_position, 1.6)
 		_drops(_float_holder.global_position, 8, 0.9)
@@ -815,8 +825,11 @@ func _pose_rod() -> void:
 		night = clampf(pl.lighting.current.lantern_glow, 0.0, 1.0)
 	if _tip_light != null:
 		_tip_light.light_energy = lerpf(0.15, 2.2, night)
-	if _float_light != null:
-		_float_light.light_energy = lerpf(0.0, 1.4, night)
+	if _float_light != null:  # (D896, the owner: "the light clearer on the water so the fish's shadow shows": a wide pool)
+		_float_light.light_energy = lerpf(0.0, 2.6, night)
+		_float_light.omni_range = lerpf(1.6, 5.0, night)
+		_float_light.light_color = Color(0.9, 1.0, 0.85)
+	_night = night
 	if _glow_mat != null:
 		_glow_mat.emission_energy_multiplier = lerpf(0.6, 3.0, night)
 

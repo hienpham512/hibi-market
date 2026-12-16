@@ -9335,3 +9335,10 @@ to be looked at in the game.
 The owner's screenshot (Achievements: "The whole farm" still "Claim" after claiming it on its pop-up; the save: earned,
 not claimed): the pop-up's Claim now asks before the card closes, a refusal says why, and the window under it is
 refreshed (its card shows claimed at once).
+
+## D896 — Night fishing: a wider lit pool round the float; a miss pulls the rod up (16 Dec 2026)
+The owner's screenshots (night fishing: the float's glow small, the fish shadows hard to see; a fish gone): "make the
+light clearer on the water so the player can see the fish's shadow"; "when the fish gets away, pull the rod up". The
+float's light at night is stronger (2.6), wider (5 m) and higher over the water (0.9 m), white-green; the shadow darker
+at night (alpha 0.85, 0.5 by day) against it. A miss, a late strike or reeling in lifts the rod high and pulls the line
+out of the water, the float swinging up to hang under the tip until the next cast (which starts from there).
