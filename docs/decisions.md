@@ -10091,3 +10091,12 @@ the save was loaded; not saved) marks it: a day that ended before it ends with n
 was closed is lengthened by the time away (its time left kept). Crops, trees, animals and factories still grow and work
 on the real clock while closed, as before (Hay Day). Tests: test_days_missed_while_closed_cost_nothing,
 test_a_contract_keeps_its_time_while_closed.
+
+## D993 — The grass a fresher, lighter green (17 Dec 2026)
+The owner tried a lighting test from their "HIBI Market lighting and vibe guide" (A Day Out's palette, toon shading,
+Day / Dusk / Night presets) and dropped it ("I don't like it"; never committed). Kept from it, the owner: "the grass
+ground's colour is too dark: find a better colour that fits". The lawn under the blades was darkened three times
+(patches 0.7–1.0, then ×0.74, and greyed 18 %): ground.gdshader's lawn_gain (1.3) and lawn_tint (1.0, 1.12, 0.84: a
+little greener, less brown), greyed 8 %; the modelled blades' tints lighter and fresher (LookDev.GRASS_TINT_A 0.98,
+1.1, 0.7; GRASS_TINT_B 0.8, 0.96, 0.58; were 0.66, 0.74, 0.52 and 0.5, 0.62, 0.42). On the owner's save at 1 pm the
+farm's open grass went from #48682b toward a sunlit leaf green. Seen: tools/smoke/d993_grass.gd (before and after).

@@ -49,6 +49,8 @@ const REAL_GRASS: bool = true
 const CLEAR_WATER_SHADER: Shader = preload("res://src/world/water/clear_water.gdshader")  # (D165: modelled grass blades and wild flowers instead of painted tuft cards)
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
 const GRASS_COUNT: int = 6500
+const GRASS_TINT_A: Color = Color(0.98, 1.1, 0.7)  # (D993; was 0.66, 0.74, 0.52)
+const GRASS_TINT_B: Color = Color(0.8, 0.96, 0.58)  # (D993; was 0.5, 0.62, 0.42)
 ## The river (docs/world.md "River street"): the near bank's top edge, the far
 ## bank, the water level (metres below the street) and how far it runs along X.
 const RIVER_NEAR_Z: float = 6.0
@@ -505,8 +507,9 @@ func _build_grass() -> void:
 	var material := ShaderMaterial.new()
 	if REAL_GRASS:  # (D165: modelled blades, no painted card)
 		material.shader = BLADES_SHADER
-		material.set_shader_parameter(&"tint_a", Color(0.66, 0.74, 0.52))
-		material.set_shader_parameter(&"tint_b", Color(0.5, 0.62, 0.42))
+		# (D993, the owner: "the grass is too dark": fresher, lighter blades, still each its own green)
+		material.set_shader_parameter(&"tint_a", GRASS_TINT_A)
+		material.set_shader_parameter(&"tint_b", GRASS_TINT_B)
 		mesh = _blade_tuft()
 	else:
 		var tuft := load(GRASS_TUFT.replace(".png", "_soft.png") if ToonMaterials.soft_world else GRASS_TUFT) as Texture2D  # (fine blades: D117)
