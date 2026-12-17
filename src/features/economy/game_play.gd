@@ -13708,7 +13708,7 @@ func _needs_first(w: CatalogWindow, id: String) -> void:
 		var rc := rv as RecipeData
 		if rc != null and String(rc.output) == id and rc.workshop != &"" and not workshops.has(String(rc.workshop)):
 			workshops.append(String(rc.workshop))
-	if not workshops.is_empty() and not workshops.any(func(ws: String) -> bool: return _farm_has(ws)):
+	if not workshops.is_empty() and not workshops.any(func(ws: String) -> bool: return _farm_stands(ws)):
 		for ws: String in workshops:
 			var ws_name: String = tr(String(FARM_NAMES.get(ws, GamePlay.plain_words(ws))))
 			steps.append(["fac_" + ws, tr("First build the %s") % ws_name, 5, ws_name])
@@ -13726,7 +13726,7 @@ func _needs_first(w: CatalogWindow, id: String) -> void:
 	for pen: Variant in MarketRules.ANIMALS:
 		if String(pen).contains("@") or String(MarketRules.ANIMALS[pen].product) != id:
 			continue
-		if not _farm_has(String(pen)):
+		if not _farm_stands(String(pen)):
 			var pen_name: String = building_name(String(pen))
 			steps.append(["egg", tr("First build the %s") % pen_name, 6, pen_name])
 	if steps.is_empty():
@@ -13750,7 +13750,7 @@ func _needs_first(w: CatalogWindow, id: String) -> void:
 
 
 ## D1010: is this farm building (a workshop or a pen) on the farm, built (the farm's own first ones count)?
-func _farm_has(ws: String) -> bool:
+func _farm_stands(ws: String) -> bool:
 	var farm := places.places.get(&"farm") as FarmBase if places != null else null
 	if farm == null or farm.layout == null:
 		return game.farm_built.has(ws) or not MarketRules.FARM_BUILD.has(ws)

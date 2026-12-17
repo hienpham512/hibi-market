@@ -51,9 +51,11 @@ var is_built: bool = false
 
 
 func _ready() -> void:
-	var crowd := Crowd.new()  # (D1013: the people and animals here keep their room, never walking through each other)
+	# (D1013: the people and animals here keep their room, never walking through each other; loaded by its path, so it
+	# never waits on the editor's class list)
+	var crowd: Node = (load("res://src/world/characters/crowd.gd") as GDScript).new()
 	crowd.name = "Crowd"
-	crowd.place = self
+	crowd.set(&"place", self)
 	add_child(crowd)
 	layout = load(layout_path) as PlaceLayout if not layout_path.is_empty() else null
 	_shipped_layout = layout
