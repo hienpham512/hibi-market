@@ -1,5 +1,23 @@
 # HANDOFF — start here
 
+## 17 Dec (D953-D1073; `feature/build-polish` merged to main and pushed at D1032; now branch `feature/grass-colour`,
+## not merged or pushed)
+The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights since the merge:
+- The game stands still while closed (D1053: UtcClock and GameClock leave out closed_total); nothing pops up behind the
+  title (D1052); saved numbers come back as whole numbers (D1063: the mountain's open areas, gifts, level rewards).
+- 21 new shop goods with recipes and full-art pictures (D1045, D1047); nothing asks for a shop-made good (D1050).
+- Gatherers: drawn in the forest, walk to the nearest spot and work it with their tool (GatherWork, D1056-D1060),
+  hovered and clicked, paid by the day with no contract to run out (D1062, D1067).
+- Woods animals wander and keep apart, run when chased, escape into the cave; bugs fly tree to tree (D1055, D1061).
+- Mountain: an area opens only beside one fully cleared (D1070); the forest's tool stroke, bits while clearing, the
+  ring on hover (D1070, D1073); its area map in the town hall (D1069).
+- Pets: the cat and shiba's card, a feeding cooldown, no flying (D1051); sitters by their own hips (D1041); Ishida
+  stays at night and at his class's height (D1071, D1072); helpers first counted from marking (D1042, D1054).
+- Checked with probes on copies of the owner's save (tools/smoke/d10*.gd); 480 tests pass.
+- Open: the owner's "path tiles go on top of objects" (D1068: not reproduced, a screenshot asked for); the fish
+  shadow's motion and a real quit/reload of the paused clock are not seen in the game; the "Lambda capture was freed"
+  log lines are harmless (D1051 note).
+
 ## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
 The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights: windows of one fixed
 size whose rows shrink to fit (FitRow, D919/D929); item details scroll (D938); Priority, Put first, Take off; Your
