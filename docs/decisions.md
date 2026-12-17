@@ -10317,3 +10317,9 @@ down over path tiles (its own earlier auto path, another's, the player's): placi
 under its cells (MarketRules._lift_paths_under: off the grid; a free one laid for a building just goes, a placed one
 back to the build inventory); its own free path is then laid round it to the road (route_to_road never crosses a
 building's cells). Bridges, ground tiles and walkable pieces lift nothing. Parsed; not run.
+
+## D1025 — No "Got it" buttons: the ✕ closes the pop-ups (17 Dec 2026)
+The owner: "remove the Got it button in the level-up pop-up since we have the ✕; check the other pop-ups too". Gone from
+the level-up card, the day-over card, the first-time guide cards, the reward card ("You received"), the staff welcome
+card and the pack cards; each closes with its ✕ (or Esc: D1011); the pack cards' ✕ shows once they are open. Parsed;
+not run.

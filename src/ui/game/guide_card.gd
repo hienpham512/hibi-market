@@ -59,10 +59,7 @@ func _ready() -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size = Vector2(420, 0)
 		col.add_child(l)
-	var ok: Button = UiStyle.button(tr("Got it"), 12)
-	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	ok.pressed.connect(_close)
-	col.add_child(ok)
+	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	UiMotion.pop_in(card, 0.85)
 
 

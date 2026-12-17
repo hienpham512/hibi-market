@@ -100,10 +100,7 @@ func _ready() -> void:
 	_close_row.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_close_row.visible = false
 	add_child(_close_row)
-	var ok: Button = UiStyle.button(tr("Got it"), 13)
-	ok.custom_minimum_size = Vector2(180, 46)
-	ok.pressed.connect(close)
-	_close_row.add_child(ok)
+	# (D1025, the owner: "remove Got it: the ✕ closes it"): the cards' ✕ once they are open
 	var x: Button = Icons.round_button("close", tr("Close (Esc)"), 40.0)
 	x.anchor_left = 1.0
 	x.anchor_right = 1.0

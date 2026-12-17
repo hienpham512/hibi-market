@@ -64,11 +64,7 @@ func _ready() -> void:
 		report_pressed.emit()
 		_close())
 	buttons.add_child(see)
-	var got: Button = UiStyle.night_button(tr("Got it"), 13)
-	got.name = "GotIt"
-	got.custom_minimum_size = Vector2(120, 38)
-	got.pressed.connect(_close)
-	buttons.add_child(got)
+	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	col.add_child(buttons)
 	UiMotion.pop_in(card, 0.8)
 

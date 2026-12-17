@@ -83,11 +83,7 @@ func _ready() -> void:
 	col.add_child(_line("clock", tr("Hours"), hours))
 	if not special_name.is_empty():
 		col.add_child(_line("star", tr("Special"), "★ " + special_name + ("  ·  " + special_words if not special_words.is_empty() else "")))
-	var ok: Button = UiStyle.button(tr("Got it"), 13)
-	UiStyle.kind(ok, &"primary")
-	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	ok.pressed.connect(close)
-	col.add_child(ok)
+	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	panel.pivot_offset = Vector2(220, 220)
 	panel.scale = Vector2.ONE * 0.4
 	var pop := panel.create_tween()

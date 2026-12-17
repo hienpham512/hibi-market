@@ -160,13 +160,7 @@ func _ready() -> void:
 			grid.add_child(cell)
 	col = outer
 	_fit_scroll.call_deferred(scroll)
-	var got: Button = UiStyle.button(tr("Got it"), 13)  # (polish-04 #36: a button to close it)
-	UiStyle.kind(got, &"primary")
-	got.name = "GotIt"
-	got.custom_minimum_size = Vector2(160, 38)
-	got.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	got.pressed.connect(_close)
-	col.add_child(got)
+	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	UiMotion.pop_in(card, 0.8)
 
 
