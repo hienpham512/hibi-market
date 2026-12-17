@@ -8553,7 +8553,7 @@ func _chase(p: PlaceBase, index: int) -> void:
 	_chase_until = now_s + CHASE_HOLD
 	var mo: AnimalMotion = _motion_of(node)
 	var body: Node3D = mo.model if mo != null else node
-	var bug: bool = mo != null and mo.bug
+	var bug: bool = find != null and find.group == &"critter"  # (D1061: by what it is, not by its model's parts)
 	if r.data.has("fled"):  # (it runs off and hides, or a bug flies to another tree: after it again)
 		_sound(&"click")
 		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
@@ -9883,6 +9883,7 @@ func _bug_at(node: Node3D, find: ForestFindData) -> void:
 	var motion := AnimalMotion.new()
 	motion.name = "AnimalMotion"
 	motion.setup(bug)
+	motion.bug = true  # (D1061: a rigged bug has no wing parts to tell it by: it is one, it flies when chased)
 	bug.add_child(motion)
 
 

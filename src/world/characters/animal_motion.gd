@@ -287,7 +287,7 @@ func _pick_state() -> void:
 		_state = [&"look", &"hop", &"look"][randi() % 3]
 		_left = randf_range(1.5, 4.0)
 		return
-	if roam > 0.0 and randf() < 0.6 and _sleep < 0.1:  # (D1055: wandering more often, never onto another)
+	if roam > 0.0 and randf() < 0.75 and _sleep < 0.1:  # (D1055: wandering more often, never onto another; D1061: more)
 		for _try: int in 6:
 			var a: float = randf() * TAU
 			var r: float = randf_range(0.6, roam)
@@ -297,7 +297,11 @@ func _pick_state() -> void:
 		_state = &"walk"
 		return
 	_state = STATES[randi() % STATES.size()]
+	if roam > 0.0 and _state == &"sleep" and randf() < 0.6:  # (D1061: a wild one in the open rarely naps)
+		_state = &"look"
 	_left = randf_range(6.0, 14.0) if _state == &"sleep" else randf_range(2.5, 7.0)
+	if roam > 0.0:  # (D1061: shorter pauses between its walks)
+		_left = randf_range(4.0, 8.0) if _state == &"sleep" else randf_range(1.2, 3.5)
 
 
 func _walk(delta: float) -> void:

@@ -10614,3 +10614,12 @@ seconds; only then is it gathered ("+N") and he takes the next nearest. Resting 
 time), he walks back to the entrance, stops and sits on the ground; standing up when it is over. Out of view it all
 happens at once as before. He stands 1.7 m out from the spot (from under a canopy). Checked:
 tools/smoke/d1060_gather_cycle.gd on a copy of the owner's save (walk, basket, walk, basket, walk, shovel, … rest, sit).
+
+## D1061 — The woods' chase checked: a bug's tree no longer vanishes; livelier animals (17 Dec 2026)
+"Continue": D1055 run on a copy of the owner's save (tools/smoke/d1055_wild_chase.gd). Found and fixed: a chased bug was
+taken for an animal (a rigged bug has no wing parts, so AnimalMotion.bug was false), and catching it hid its whole tree
+(the spot's node); a bug is now told by what it is (its find's group "critter"; its motion marked a bug), so it flies
+and only it goes. Checked: an animal on screen wanders (off screen they wait, to cost nothing); a missed try makes it
+run 4–6 m (no jump) and the next ends the chase; a missed bug flies to a tree 4.5 m off ("It flew to another tree!")
+and its own tree stays. Livelier: a wild animal walks more often (75%), pauses 1.2–3.5 s, rarely naps (3.9 m in 20 s,
+was 2.1).
