@@ -1977,6 +1977,9 @@ msgstr "아직 자라는 밭을 클릭하세요: 말풍선에 남은 시간이 �
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "열린 물가의 낚시터를 클릭해 낚거나 통발을 놓으세요."
 
+msgid "Click a gold area to open it."
+msgstr "금색 구역을 클릭하면 열려요."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
 

@@ -1977,6 +1977,9 @@ msgstr "Щёлкните ещё растущее поле: в облачке в�
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Щёлкните место для рыбалки на открытой воде и ловите или поставьте вершу."
 
+msgid "Click a gold area to open it."
+msgstr "Нажмите на золотой участок, чтобы открыть его."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
 

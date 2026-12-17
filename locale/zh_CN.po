@@ -1977,6 +1977,9 @@ msgstr "点一块还在生长的田：气泡里显示剩余时间。"
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
 
+msgid "Click a gold area to open it."
+msgstr "点击金色区域即可开放。"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 

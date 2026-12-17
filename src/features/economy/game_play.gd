@@ -8808,72 +8808,78 @@ func _mountain_map() -> Control:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override(&"separation", 6)
 	box.add_child(_plain(tr("The mountain's areas"), 12, Color("ffd27a")))
-	var grid := GridContainer.new()
-	grid.columns = MountainClear.GRID.x
-	grid.add_theme_constant_override(&"h_separation", 6)
-	grid.add_theme_constant_override(&"v_separation", 6)
-	box.add_child(grid)
-	var nexts: Array[int] = MountainClear.openable(game)
+	# D1075 (the owner: "like the land office's map"): the mountain from above (MountainMap), its areas over it
+	var map: Control = MOUNTAIN_MAP.new()
+	map.set(&"game", game)
+	map.set(&"photo", _mountain_photo())
 	var lv: int = MountainClear.level_for_next(game)
-	var permits: int = game.count(&"mountain_permit")
-	var order: Array = []
-	for a: int in MountainClear.GRID.x * MountainClear.GRID.y:
-		order.append(a)
-	order.sort_custom(func(a: int, b: int) -> bool:  # (north at the top, west on the left)
-		var ra: Vector2 = MountainClear.area_rect(a).get_center()
-		var rb: Vector2 = MountainClear.area_rect(b).get_center()
-		return ra.y < rb.y - 1.0 or (absf(ra.y - rb.y) <= 1.0 and ra.x < rb.x))
-	for a: int in order:
-		var open: bool = MountainClear.is_open(game, a)
-		var next: bool = nexts.has(a)
-		var cell := Button.new()
-		cell.custom_minimum_size = Vector2(150, 64)
-		cell.focus_mode = Control.FOCUS_NONE
-		var bg := Color(0.18, 0.42, 0.22, 0.85) if open else (Color(0.36, 0.28, 0.1, 0.85) if next else Color(0.12, 0.12, 0.18, 0.6))
-		var edge := Color(0.55, 0.9, 0.55) if open else (Color(1.0, 0.82, 0.45) if next else Color(1, 1, 1, 0.15))
-		for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = bg.lightened(0.12) if state == "hover" and next else bg
-			sb.border_color = edge
-			sb.set_border_width_all(2 if next or open else 1)
-			sb.set_corner_radius_all(8)
-			sb.draw_center = state != "focus"
-			cell.add_theme_stylebox_override(state, sb)
-		var words: String
-		if open:
-			var done: float = MountainClear.progress(game, a)
-			words = tr("Open") + "  ·  " + (tr("cleared") if done >= 1.0 else tr("%d%% cleared") % int(round(done * 100.0)))
-		elif next:
-			words = tr("Open it with a permit") if game.level >= lv else tr("Town level %d") % lv
+	map.set(&"on_pick", func(area: int) -> void:
+		if game.level < lv:
+			hud.toast(tr("The next area of the mountain needs Town level %d.") % lv)
+			return
+		if game.count(&"mountain_permit") < 1:
+			hud.toast(tr("It takes a Mountain permit: request one below."))
+			return
+		var res: BackendResult = await ask(&"mountain_open", {"area": area})
+		if res.accepted:
+			_sound(&"fanfare")
+			hud.toast(tr("A new area of the mountain is open: clear it!"))
+			_refresh_window()
 		else:
-			words = tr("Clear the area beside it first")  # (D1070)
-		cell.text = words
-		cell.add_theme_font_size_override(&"font_size", UiStyle.text_size(9))
-		cell.add_theme_color_override(&"font_color", UiPanel.TEXT if open or next else Color(UiPanel.TEXT, 0.5))
-		cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var area: int = a
-		if next:
-			cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			cell.pressed.connect(func() -> void:
-				if game.level < lv:
-					hud.toast(tr("The next area of the mountain needs Town level %d.") % lv)
-					return
-				if game.count(&"mountain_permit") < 1:
-					hud.toast(tr("It takes a Mountain permit: request one below."))
-					return
-				var res: BackendResult = await ask(&"mountain_open", {"area": area})
-				if res.accepted:
-					_sound(&"fanfare")
-					hud.toast(tr("A new area of the mountain is open: clear it!"))
-					_refresh_window()
-				else:
-					hud.toast(_reason(res.error)))
-		else:
-			cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		grid.add_child(cell)
-	box.add_child(_plain(tr("Permits in hand: %d") % permits, 10, Color(UiPanel.TEXT, 0.75)))
+			hud.toast(_reason(res.error)))
+	box.add_child(map)
+	box.add_child(_plain(tr("Permits in hand: %d") % game.count(&"mountain_permit") + "  ·  " + tr("Click a gold area to open it."), 10,
+		Color(UiPanel.TEXT, 0.75)))
 	box.set_meta(&"no_card", true)
 	return box
+
+
+const MOUNTAIN_MAP: GDScript = preload("res://src/ui/game/mountain_map.gd")  # (D1075; by path: a new class)
+const MOUNTAIN_PHOTO_FILE: String = "user://mountain_map.png"
+var _mtn_photo: Texture2D = null
+var _mtn_snap_place: Node = null
+
+
+## The mountain's photo from above: the last one taken (kept in a file between plays), null before the first visit.
+func _mountain_photo() -> Texture2D:
+	if _mtn_photo == null and FileAccess.file_exists(MOUNTAIN_PHOTO_FILE):
+		var img := Image.load_from_file(MOUNTAIN_PHOTO_FILE)
+		if img != null:
+			_mtn_photo = ImageTexture.create_from_image(img)
+	return _mtn_photo
+
+
+## D1075: on the mountain, a photo of it from straight above (north up, its terrace filling the frame), taken once a
+## visit a moment after arriving (what is cleared shows) and kept.
+func _snap_mountain(p: PlaceBase) -> void:
+	if p == null or not p.is_inside_tree() or place() != p:
+		return
+	var t: Rect2 = MountainClear.TERRACE
+	var vp := SubViewport.new()
+	vp.size = Vector2i(900, int(round(900.0 * t.size.y / t.size.x)))
+	vp.world_3d = p.get_world_3d()
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	vp.msaa_3d = Viewport.MSAA_4X
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.keep_aspect = Camera3D.KEEP_WIDTH
+	cam.size = t.size.x
+	cam.near = 1.0
+	cam.far = 400.0
+	vp.add_child(cam)
+	add_child(vp)
+	var mid: Vector3 = p.to_global(Vector3(t.get_center().x, 0.0, t.get_center().y))
+	cam.global_position = Vector3(mid.x, mid.y + 150.0, mid.z)
+	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)  # (north up, as the areas are drawn)
+	cam.current = true
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img: Image = vp.get_texture().get_image()
+	vp.queue_free()
+	if img == null or img.is_empty():
+		return
+	img.save_png(MOUNTAIN_PHOTO_FILE)
+	_mtn_photo = ImageTexture.create_from_image(img)
 
 
 ## D772: a Mountain permit (to open the next area of the mountain), drawn up like a land deed: what it takes, the wait,
@@ -15179,7 +15185,12 @@ var _strike_at: float = 0.0
 func _mountain_ring_tick() -> void:
 	var p := place() as MountainBase
 	if p == null:
+		_mtn_snap_place = null
 		return
+	if _mtn_snap_place != p:  # (D1075: arrived: its photo for the town hall's map, a moment later)
+		_mtn_snap_place = p
+		var here: MountainBase = p
+		get_tree().create_timer(1.5).timeout.connect(func() -> void: _snap_mountain(here))
 	var mv := p.get_node_or_null("MountainClear") as MountainView
 	if mv == null:
 		return

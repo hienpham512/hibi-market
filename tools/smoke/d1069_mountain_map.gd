@@ -23,9 +23,13 @@ func _process(_d: float) -> bool:
 		var s = n.get_script()
 		if s != null and (String(s.resource_path).ends_with("story_scene.gd") or String(s.resource_path).ends_with("day_over_card.gd") or String(s.resource_path).ends_with("need_card.gd") or String(s.resource_path).ends_with("pack_pick.gd") or String(s.resource_path).ends_with("level_up_card.gd")):
 			n.queue_free()
-	if frame == 200:
+	if frame == 100:
+		pl.switch_to(&"mountain")  # (D1075: the visit takes the map's photo)
+	if frame == 400:
+		pl.switch_to(&"market")
+	if frame == 600:
 		pl.play.open_town_hall(1)
-	if frame == 300:
+	if frame == 700:
 		get_root().get_viewport().get_texture().get_image().save_png(out_dir.path_join("d1069_mountain_map.png"))
 		print("DONE")
 		return true

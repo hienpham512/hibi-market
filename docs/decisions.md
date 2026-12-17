@@ -10727,3 +10727,11 @@ D1053 checked with a real quit and reload (tools/smoke/d1053_quit_reload.gd, PHA
 owner's save): 43 real seconds between the runs; the ~10 s from the save to the next load's reading of it were added to
 closed_total (3090 → 3100) and left out of the game's clock; the rest was the second run loading and starting (the
 game running, counted). Growing crops lost ~40 s, the running time, not the closed time.
+
+## D1075 — The mountain's areas on a map of the mountain, as the land office's (17 Dec 2026)
+The owner (the D1069 boxes): "make it like the land office's map". MountainMap (src/ui/game/mountain_map.gd): the
+mountain from straight above (an orthographic photo taken 1.5 s after arriving there each visit, kept in
+user://mountain_map.png between plays; plain greens before the first visit) with the 3 x 3 areas over it: open ones
+washed green with how much is cleared (and a bar), those that can open edged in gold ("Open it with a permit", a click
+opens it), the rest dimmed ("Clear the area beside it first"). Checked: tools/smoke/d1069_mountain_map.gd (a visit,
+then the town hall), docs/screenshots/d1069_mountain_map.png (local).

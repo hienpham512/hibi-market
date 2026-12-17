@@ -1977,6 +1977,9 @@ msgstr "Nhấn vào ruộng đang lớn: bong bóng cho thấy thời gian còn 
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Nhấn chỗ câu ở vùng nước đã mở và câu, hoặc đặt bẫy cá."
 
+msgid "Click a gold area to open it."
+msgstr "Nhấp vào khu màu vàng để mở."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
 

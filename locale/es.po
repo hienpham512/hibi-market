@@ -1977,6 +1977,9 @@ msgstr "Haz clic en un campo que aún crece: su burbuja muestra el tiempo que fa
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "Haz clic en un sitio de pesca de un agua abierta y pesca, o pon una nasa."
 
+msgid "Click a gold area to open it."
+msgstr "Haz clic en una zona dorada para abrirla."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Haz clic en un producto para vender uno a precio base. Los pedidos pagan más."
 

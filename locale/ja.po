@@ -1977,6 +1977,9 @@ msgstr "育っている畑をクリック：吹き出しに残り時間が出ま
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "開いた水辺の釣り場をクリックして釣るか、魚の罠を置きます。"
 
+msgid "Click a gold area to open it."
+msgstr "金色の区域をクリックで開く。"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
 
