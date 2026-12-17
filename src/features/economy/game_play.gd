@@ -8801,6 +8801,81 @@ func open_town_hall(at_tab: int = 0) -> void:
 	open_window(w)
 
 
+## D1069 (the owner: "this should have the mountain's area map to open, like the land office's map"): the mountain's
+## 3 x 3 areas as a map (north at the top): open ones green with how much is cleared, the ones that can open next in gold
+## (a click opens one with a permit, or says what it still needs), the rest dim (an open area beside them first).
+func _mountain_map() -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override(&"separation", 6)
+	box.add_child(_plain(tr("The mountain's areas"), 12, Color("ffd27a")))
+	var grid := GridContainer.new()
+	grid.columns = MountainClear.GRID.x
+	grid.add_theme_constant_override(&"h_separation", 6)
+	grid.add_theme_constant_override(&"v_separation", 6)
+	box.add_child(grid)
+	var nexts: Array[int] = MountainClear.openable(game)
+	var lv: int = MountainClear.level_for_next(game)
+	var permits: int = game.count(&"mountain_permit")
+	var order: Array = []
+	for a: int in MountainClear.GRID.x * MountainClear.GRID.y:
+		order.append(a)
+	order.sort_custom(func(a: int, b: int) -> bool:  # (north at the top, west on the left)
+		var ra: Vector2 = MountainClear.area_rect(a).get_center()
+		var rb: Vector2 = MountainClear.area_rect(b).get_center()
+		return ra.y < rb.y - 1.0 or (absf(ra.y - rb.y) <= 1.0 and ra.x < rb.x))
+	for a: int in order:
+		var open: bool = MountainClear.is_open(game, a)
+		var next: bool = nexts.has(a)
+		var cell := Button.new()
+		cell.custom_minimum_size = Vector2(150, 64)
+		cell.focus_mode = Control.FOCUS_NONE
+		var bg := Color(0.18, 0.42, 0.22, 0.85) if open else (Color(0.36, 0.28, 0.1, 0.85) if next else Color(0.12, 0.12, 0.18, 0.6))
+		var edge := Color(0.55, 0.9, 0.55) if open else (Color(1.0, 0.82, 0.45) if next else Color(1, 1, 1, 0.15))
+		for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = bg.lightened(0.12) if state == "hover" and next else bg
+			sb.border_color = edge
+			sb.set_border_width_all(2 if next or open else 1)
+			sb.set_corner_radius_all(8)
+			sb.draw_center = state != "focus"
+			cell.add_theme_stylebox_override(state, sb)
+		var words: String
+		if open:
+			var done: float = MountainClear.progress(game, a)
+			words = tr("Open") + "  ·  " + (tr("cleared") if done >= 1.0 else tr("%d%% cleared") % int(round(done * 100.0)))
+		elif next:
+			words = tr("Open it with a permit") if game.level >= lv else tr("Town level %d") % lv
+		else:
+			words = tr("An open area beside it first")
+		cell.text = words
+		cell.add_theme_font_size_override(&"font_size", UiStyle.text_size(9))
+		cell.add_theme_color_override(&"font_color", UiPanel.TEXT if open or next else Color(UiPanel.TEXT, 0.5))
+		cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var area: int = a
+		if next:
+			cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			cell.pressed.connect(func() -> void:
+				if game.level < lv:
+					hud.toast(tr("The next area of the mountain needs Town level %d.") % lv)
+					return
+				if game.count(&"mountain_permit") < 1:
+					hud.toast(tr("It takes a Mountain permit: request one below."))
+					return
+				var res: BackendResult = await ask(&"mountain_open", {"area": area})
+				if res.accepted:
+					_sound(&"fanfare")
+					hud.toast(tr("A new area of the mountain is open: clear it!"))
+					_refresh_window()
+				else:
+					hud.toast(_reason(res.error)))
+		else:
+			cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		grid.add_child(cell)
+	box.add_child(_plain(tr("Permits in hand: %d") % permits, 10, Color(UiPanel.TEXT, 0.75)))
+	box.set_meta(&"no_card", true)
+	return box
+
+
 ## D772: a Mountain permit (to open the next area of the mountain), drawn up like a land deed: what it takes, the wait,
 ## and Collect; the mountain's areas cleared so far.
 func _fill_permits(w: CatalogWindow) -> void:
@@ -8827,6 +8902,7 @@ func _fill_permits(w: CatalogWindow) -> void:
 	col.add_child(why)
 	head.add_child(col)
 	w.row(head)
+	w.row(_mountain_map())  # (D1069: the mountain's areas, opened from here)
 	var m: Dictionary = game.mountain
 	if m.has("permit"):
 		var left: int = maxi(0, int((m.permit as Dictionary).get("ready_at", 0)) - game.now())

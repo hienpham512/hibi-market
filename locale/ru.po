@@ -159,6 +159,9 @@ msgstr "ушли: %d"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "расчищено %d%%"
+
 msgid "%d%% faster"
 msgstr "на %d%% быстрее"
 
@@ -947,6 +950,9 @@ msgstr "Старая рыбацкая деревня за морем, её ма�
 
 msgid "An old glass float"
 msgstr "Старый стеклянный поплавок"
+
+msgid "An open area beside it first"
+msgstr "Сначала откройте соседний участок"
 
 msgid "An orchard"
 msgstr "Сад"
@@ -4389,6 +4395,9 @@ msgstr "Убежал в заросли."
 msgid "It takes"
 msgstr "Нужно"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "Нужно горное разрешение: запросите его ниже."
+
 msgid "It takes:"
 msgstr "Нужно:"
 
@@ -6033,6 +6042,9 @@ msgstr "Сначала откройте соседний участок."
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Откройте каждую из этих лавок: «Выкладка», чтобы заполнить полку, «Работники», чтобы дать продавца."
 
+msgid "Open it with a permit"
+msgstr "Открыть по разрешению"
+
 msgid "Open land office"
 msgstr "Открыть земельную контору"
 
@@ -6275,6 +6287,9 @@ msgstr "За сбор"
 
 msgid "Perfect rows"
 msgstr "Ровные грядки"
+
+msgid "Permits in hand: %d"
+msgstr "Разрешений: %d"
 
 msgid "Persimmon tree"
 msgstr "Хурма"
@@ -8457,6 +8472,12 @@ msgstr "Торговая лодка"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Торговый корабль ждёт в порту с заказами ящиков"
 
+msgid "The mountain's areas"
+msgstr "Участки горы"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "Следующему участку горы нужен уровень города %d."
+
 msgid "The next needs Town level %d."
 msgstr "Для следующего нужен уровень города %d."
 
@@ -9827,6 +9848,9 @@ msgstr "обереги"
 
 msgid "circle the mouse to pet"
 msgstr "водите мышью по кругу"
+
+msgid "cleared"
+msgstr "расчищено"
 
 msgid "click to go there"
 msgstr "нажмите, чтобы перейти"

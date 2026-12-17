@@ -159,6 +159,9 @@ msgstr "%d người bỏ đi"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "đã dọn %d%%"
+
 msgid "%d%% faster"
 msgstr "nhanh hơn %d%%"
 
@@ -947,6 +950,9 @@ msgstr "Một làng chài cũ bên kia biển, hải đăng đã tắt: đến b
 
 msgid "An old glass float"
 msgstr "Một phao thủy tinh cũ"
+
+msgid "An open area beside it first"
+msgstr "Mở khu bên cạnh trước"
 
 msgid "An orchard"
 msgstr "Một vườn cây"
@@ -4389,6 +4395,9 @@ msgstr "Nó chạy vào bụi rậm rồi."
 msgid "It takes"
 msgstr "Cần"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "Cần giấy phép núi: hãy xin ở bên dưới."
+
 msgid "It takes:"
 msgstr "Cần có:"
 
@@ -6033,6 +6042,9 @@ msgstr "Hãy mở một khu bên cạnh trước."
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Mở từng cửa hàng đó: Bày hàng để lấp đầy kệ, Nhân viên để có người bán."
 
+msgid "Open it with a permit"
+msgstr "Mở bằng giấy phép"
+
 msgid "Open land office"
 msgstr "Mở văn phòng đất đai"
 
@@ -6275,6 +6287,9 @@ msgstr "Mỗi lần hái"
 
 msgid "Perfect rows"
 msgstr "Luống thẳng"
+
+msgid "Permits in hand: %d"
+msgstr "Giấy phép đang có: %d"
 
 msgid "Persimmon tree"
 msgstr "Cây hồng"
@@ -8457,6 +8472,12 @@ msgstr "Thuyền buôn"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
 
+msgid "The mountain's areas"
+msgstr "Các khu của núi"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "Khu núi tiếp theo cần cấp thị trấn %d."
+
 msgid "The next needs Town level %d."
 msgstr "Khu tiếp theo cần cấp thị trấn %d."
 
@@ -9827,6 +9848,9 @@ msgstr "bùa"
 
 msgid "circle the mouse to pet"
 msgstr "di chuột vòng tròn để vuốt ve"
+
+msgid "cleared"
+msgstr "đã dọn"
 
 msgid "click to go there"
 msgstr "nhấn để đến đó"

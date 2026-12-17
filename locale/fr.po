@@ -159,6 +159,9 @@ msgstr "%d partis"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "%d%% dégagé"
+
 msgid "%d%% faster"
 msgstr "%d%% plus rapide"
 
@@ -947,6 +950,9 @@ msgstr "Un vieux village de pêcheurs de l'autre côté de la mer, son phare ét
 
 msgid "An old glass float"
 msgstr "Un vieux flotteur en verre"
+
+msgid "An open area beside it first"
+msgstr "D'abord une zone ouverte à côté"
 
 msgid "An orchard"
 msgstr "Un verger"
@@ -4389,6 +4395,9 @@ msgstr "Il a filé dans les sous-bois."
 msgid "It takes"
 msgstr "Il faut"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "Il faut un permis de montagne : demandez-en un ci-dessous."
+
 msgid "It takes:"
 msgstr "Il faut :"
 
@@ -6033,6 +6042,9 @@ msgstr "Ouvrez d'abord une zone voisine."
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Ouvrez chacune de ces boutiques : Préparer pour remplir l'étal, Personnel pour lui donner un vendeur."
 
+msgid "Open it with a permit"
+msgstr "L'ouvrir avec un permis"
+
 msgid "Open land office"
 msgstr "Ouvrir le bureau foncier"
 
@@ -6275,6 +6287,9 @@ msgstr "Par récolte"
 
 msgid "Perfect rows"
 msgstr "Rangs parfaits"
+
+msgid "Permits in hand: %d"
+msgstr "Permis en main : %d"
 
 msgid "Persimmon tree"
 msgstr "Plaqueminier"
@@ -8457,6 +8472,12 @@ msgstr "Le bateau marchand"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Le navire marchand attend au port avec des commandes de caisses"
 
+msgid "The mountain's areas"
+msgstr "Les zones de la montagne"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "La prochaine zone de la montagne demande le niveau %d de la ville."
+
 msgid "The next needs Town level %d."
 msgstr "La suivante demande le niveau de ville %d."
 
@@ -9827,6 +9848,9 @@ msgstr "amulettes"
 
 msgid "circle the mouse to pet"
 msgstr "faites des cercles pour caresser"
+
+msgid "cleared"
+msgstr "dégagé"
 
 msgid "click to go there"
 msgstr "cliquez pour y aller"

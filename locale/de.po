@@ -159,6 +159,9 @@ msgstr "%d gegangen"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "%d%% geräumt"
+
 msgid "%d%% faster"
 msgstr "%d%% schneller"
 
@@ -947,6 +950,9 @@ msgstr "Ein altes Fischerdorf jenseits des Meeres, sein Leuchtturm dunkel: errei
 
 msgid "An old glass float"
 msgstr "Eine alte Glaskugel"
+
+msgid "An open area beside it first"
+msgstr "Zuerst ein offenes Gebiet daneben"
 
 msgid "An orchard"
 msgstr "Ein Obstgarten"
@@ -4389,6 +4395,9 @@ msgstr "Es lief ins Unterholz."
 msgid "It takes"
 msgstr "Es braucht"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "Dafür braucht es eine Berggenehmigung: unten beantragen."
+
 msgid "It takes:"
 msgstr "Benötigt:"
 
@@ -6033,6 +6042,9 @@ msgstr "Öffne zuerst ein Gebiet daneben."
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Öffne jeden dieser Läden: Einrichten, um das Regal zu füllen, Personal, um einen Verkäufer einzusetzen."
 
+msgid "Open it with a permit"
+msgstr "Mit einer Genehmigung öffnen"
+
 msgid "Open land office"
 msgstr "Grundbuchamt öffnen"
 
@@ -6275,6 +6287,9 @@ msgstr "Pro Ernte"
 
 msgid "Perfect rows"
 msgstr "Gerade Reihen"
+
+msgid "Permits in hand: %d"
+msgstr "Genehmigungen: %d"
 
 msgid "Persimmon tree"
 msgstr "Kakibaum"
@@ -8457,6 +8472,12 @@ msgstr "Das Händlerboot"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Das Handelsschiff wartet im Hafen mit Kistenaufträgen"
 
+msgid "The mountain's areas"
+msgstr "Die Gebiete des Bergs"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "Das nächste Gebiet des Bergs braucht Stadtstufe %d."
+
 msgid "The next needs Town level %d."
 msgstr "Das nächste braucht Stadtstufe %d."
 
@@ -9827,6 +9848,9 @@ msgstr "Amulette"
 
 msgid "circle the mouse to pet"
 msgstr "Maus kreisen zum Streicheln"
+
+msgid "cleared"
+msgstr "geräumt"
 
 msgid "click to go there"
 msgstr "klicken, um hinzugehen"

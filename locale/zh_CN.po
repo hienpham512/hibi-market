@@ -159,6 +159,9 @@ msgstr "%d人离开"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "已清理%d%%"
+
 msgid "%d%% faster"
 msgstr "快 %d%%"
 
@@ -947,6 +950,9 @@ msgstr "海那边的古老渔村，灯塔熄灭：在市场售票处租下船后
 
 msgid "An old glass float"
 msgstr "一个旧玻璃浮球"
+
+msgid "An open area beside it first"
+msgstr "先开放旁边的区域"
 
 msgid "An orchard"
 msgstr "果园"
@@ -4389,6 +4395,9 @@ msgstr "它跑进灌木丛里了。"
 msgid "It takes"
 msgstr "需要"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "需要山林许可证：在下方申请。"
+
 msgid "It takes:"
 msgstr "需要："
 
@@ -6033,6 +6042,9 @@ msgstr "请先开启旁边的区域。"
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店员。"
 
+msgid "Open it with a permit"
+msgstr "用许可证开放"
+
 msgid "Open land office"
 msgstr "打开土地所"
 
@@ -6275,6 +6287,9 @@ msgstr "每次采收"
 
 msgid "Perfect rows"
 msgstr "整齐的田垄"
+
+msgid "Permits in hand: %d"
+msgstr "持有许可证：%d"
 
 msgid "Persimmon tree"
 msgstr "柿子树"
@@ -8457,6 +8472,12 @@ msgstr "商船"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "商船在港口等着木箱订单"
 
+msgid "The mountain's areas"
+msgstr "山的区域"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "下一块山区需要城镇等级%d。"
+
 msgid "The next needs Town level %d."
 msgstr "下一个需要城镇等级%d。"
 
@@ -9827,6 +9848,9 @@ msgstr "御守"
 
 msgid "circle the mouse to pet"
 msgstr "用鼠标画圈抚摸"
+
+msgid "cleared"
+msgstr "已清理"
 
 msgid "click to go there"
 msgstr "点击前往"

@@ -10670,3 +10670,10 @@ on record: the owner's Geta) is put back on it once on load; a contract that sti
 The owner: "path tiles can be put anywhere, even where there are objects already". The rule refuses a path on a stall's
 cell (tests/unit/test_market_quarters.gd test_no_path_under_things passes); the case the owner meets is not found yet
 (asked for a screenshot). Tests: 480 pass.
+
+## D1069 — The mountain's area map in the town hall (17 Dec 2026)
+The owner (the Mountain permits tab): "this should have the mountain's area map to open, like the land office's map".
+Over the permit: the 3 x 3 areas (north at the top): open ones green with how much is cleared, those that can open next
+in gold ("Open it with a permit", or the Town level still needed; a click opens it with a permit), the rest dim ("An
+open area beside it first"), and the permits in hand. Checked on a copy of the owner's save
+(tools/smoke/d1069_mountain_map.gd; docs/screenshots/d1069_mountain_map.png, local).

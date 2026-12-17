@@ -159,6 +159,9 @@ msgstr "%d명 떠남"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "%d%% 정리됨"
+
 msgid "%d%% faster"
 msgstr "%d%% 빠름"
 
@@ -947,6 +950,9 @@ msgstr "바다 건너의 오래된 어촌, 등대는 꺼져 있습니다: 시장
 
 msgid "An old glass float"
 msgstr "오래된 유리 부표"
+
+msgid "An open area beside it first"
+msgstr "먼저 옆 구역을 여세요"
 
 msgid "An orchard"
 msgstr "과수원"
@@ -4389,6 +4395,9 @@ msgstr "덤불 속으로 도망쳤어요."
 msgid "It takes"
 msgstr "필요한 것"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "산 허가증이 필요해요: 아래에서 신청하세요."
+
 msgid "It takes:"
 msgstr "필요한 것:"
 
@@ -6033,6 +6042,9 @@ msgstr "먼저 옆 구역을 여세요."
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "각 가게를 열어 준비에서 진열대를 채우고, 직원에서 판매원을 두세요."
 
+msgid "Open it with a permit"
+msgstr "허가증으로 열기"
+
 msgid "Open land office"
 msgstr "토지 사무소 열기"
 
@@ -6275,6 +6287,9 @@ msgstr "수확 한 번에"
 
 msgid "Perfect rows"
 msgstr "가지런한 이랑"
+
+msgid "Permits in hand: %d"
+msgstr "가진 허가증: %d"
 
 msgid "Persimmon tree"
 msgstr "감나무"
@@ -8457,6 +8472,12 @@ msgstr "상선"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "상선이 항구에서 상자 주문을 기다려요"
 
+msgid "The mountain's areas"
+msgstr "산의 구역"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "다음 산 구역은 마을 레벨 %d이 필요해요."
+
 msgid "The next needs Town level %d."
 msgstr "다음은 마을 레벨 %d이 필요합니다."
 
@@ -9827,6 +9848,9 @@ msgstr "부적"
 
 msgid "circle the mouse to pet"
 msgstr "마우스를 돌려 쓰다듬기"
+
+msgid "cleared"
+msgstr "정리됨"
 
 msgid "click to go there"
 msgstr "클릭해서 이동"

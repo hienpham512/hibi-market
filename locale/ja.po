@@ -159,6 +159,9 @@ msgstr "%d人帰った"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "%d%%切り開いた"
+
 msgid "%d%% faster"
 msgstr "%d%%速い"
 
@@ -947,6 +950,9 @@ msgstr "海の向こうの古い漁村、灯台は消えたまま：市場の切
 
 msgid "An old glass float"
 msgstr "古いガラスの浮き玉"
+
+msgid "An open area beside it first"
+msgstr "先に隣の区域を開こう"
 
 msgid "An orchard"
 msgstr "果樹園"
@@ -4389,6 +4395,9 @@ msgstr "茂みの中へ逃げていった。"
 msgid "It takes"
 msgstr "必要なもの"
 
+msgid "It takes a Mountain permit: request one below."
+msgstr "山の許可証が必要です：下で申請しよう。"
+
 msgid "It takes:"
 msgstr "必要なもの："
 
@@ -6033,6 +6042,9 @@ msgstr "まず隣のエリアを開いてください。"
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "それぞれのお店を開いて、準備で棚を満たし、スタッフで売り子をつけましょう。"
 
+msgid "Open it with a permit"
+msgstr "許可証で開く"
+
 msgid "Open land office"
 msgstr "土地事務所を開く"
 
@@ -6275,6 +6287,9 @@ msgstr "一回の収穫で"
 
 msgid "Perfect rows"
 msgstr "きれいな畝"
+
+msgid "Permits in hand: %d"
+msgstr "手持ちの許可証：%d"
 
 msgid "Persimmon tree"
 msgstr "柿の木"
@@ -8457,6 +8472,12 @@ msgstr "商い船"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "商船が港で木箱の注文を待っています"
 
+msgid "The mountain's areas"
+msgstr "山の区域"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "次の山の区域は町レベル%dから。"
+
 msgid "The next needs Town level %d."
 msgstr "次は町のレベル%dが必要です。"
 
@@ -9827,6 +9848,9 @@ msgstr "お守り"
 
 msgid "circle the mouse to pet"
 msgstr "マウスをくるくるでなでる"
+
+msgid "cleared"
+msgstr "切り開いた"
 
 msgid "click to go there"
 msgstr "クリックでそこへ"
