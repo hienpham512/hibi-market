@@ -142,7 +142,7 @@ func _fill() -> void:
 		var cost: Vector2i = PriorityRules.price(game, recipe, count, s)
 		var time_text: String = tr("Instant") if s >= 100 else _time(maxi(5, int(round(whole * (100 - s) / 100.0))))
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(128, 96)
+		b.custom_minimum_size = Vector2(128, 112 if rush_short else 96)  # (D1066: room for "with what's missing", no overflow)
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var chosen: bool = s == speed

@@ -351,12 +351,6 @@ msgstr "%s ×%d：合計%d回使えます。"
 msgid "%s's"
 msgstr "%sのもの"
 
-msgid "%s's gathering contract has ended"
-msgstr "%sの採集の契約が終わりました"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "%sの採集の契約が終わりました：カードで更新しましょう"
-
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "%s のハートが満タン！贈り物：%s。建築で置けます。"
 
@@ -539,9 +533,6 @@ msgstr "漁師です。30日雇うと昼のあいだ、この水辺で袋が12�
 
 msgid "A furnished room"
 msgstr "家具のある部屋"
-
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "採集の契約はゲーム内で1日だけで、自動では更新されません。更新すると森へ戻ります。"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "この章の贈り物：%s を倉庫に入れました。"
@@ -6845,9 +6836,6 @@ msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く
 
 msgid "Rename"
 msgstr "名前を変える"
-
-msgid "Renew"
-msgstr "更新"
 
 msgid "Renowned"
 msgstr "名高い"

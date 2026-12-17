@@ -351,12 +351,6 @@ msgstr "%s ×%d: 모두 %d회 사용할 수 있어요."
 msgid "%s's"
 msgstr "%s의 것"
 
-msgid "%s's gathering contract has ended"
-msgstr "%s의 채집 계약이 끝났습니다"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "%s의 채집 계약이 끝났습니다: 카드에서 갱신하세요"
-
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "%s 님의 하트가 가득! 선물: %s. 건설에서 놓으세요."
 
@@ -539,9 +533,6 @@ msgstr "어부예요. 30일 고용하면 낮 동안 이 물가에서 자루가 1
 
 msgid "A furnished room"
 msgstr "가구를 들인 방"
-
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "채집 계약은 게임 시간 하루 동안이며 자동으로 갱신되지 않습니다. 갱신하면 숲으로 돌아갑니다."
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "이번 장의 선물: %s, 창고에 넣었어요."
@@ -6845,9 +6836,6 @@ msgstr "렌은 다리 옆에서 피리를 불어요. 시장이 붐비면 더 빨
 
 msgid "Rename"
 msgstr "이름 바꾸기"
-
-msgid "Renew"
-msgstr "갱신"
 
 msgid "Renowned"
 msgstr "이름난"

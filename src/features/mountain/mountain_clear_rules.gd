@@ -212,7 +212,8 @@ static func _m(state: GameState) -> Dictionary:
 
 
 static func is_open(state: GameState, area: int) -> bool:
-	return (_m(state).get("open", []) as Array).has(area)
+	# (D1063: by value: a save's numbers come back as 4.0, and [4.0].has(4) is false)
+	return (_m(state).get("open", []) as Array).any(func(v: Variant) -> bool: return int(v) == area)
 
 
 static func is_cleared(state: GameState, area: int, index: int) -> bool:

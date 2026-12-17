@@ -351,12 +351,6 @@ msgstr "%s ×%d: %d usi in tutto."
 msgid "%s's"
 msgstr "di %s"
 
-msgid "%s's gathering contract has ended"
-msgstr "Il contratto di raccolta di %s è finito"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "Il contratto di raccolta di %s è finito: rinnovalo dalla sua scheda"
-
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "I cuori di %s sono pieni! Un regalo: %s. Posizionalo con Costruisci."
 
@@ -539,9 +533,6 @@ msgstr "Un pescatore. Assunto per 30 giorni, pesca qui di giorno finché il sacc
 
 msgid "A furnished room"
 msgstr "Una stanza arredata"
-
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "Un contratto di raccolta dura un giorno di gioco e non si rinnova da solo. Rinnovalo per rimandarlo nel bosco."
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Un regalo per questo capitolo: %s, nel tuo magazzino."
@@ -6845,9 +6836,6 @@ msgstr "Ren suona il flauto vicino al ponte. Quando il mercato è affollato suon
 
 msgid "Rename"
 msgstr "Rinomina"
-
-msgid "Renew"
-msgstr "Rinnova"
 
 msgid "Renowned"
 msgstr "Rinomato"

@@ -114,6 +114,7 @@ var helpers_first: Array = []  # goods the helpers do before anything else (D817
 var chapter_gifts: Array = []  # chapters whose starting gift was given (D1022)
 var helpers_first_limit: Dictionary = {}  # good -> how many to make before it stops being first (D1003; 0 none)
 var helpers_first_made: Dictionary = {}  # good -> how many gained since it was marked first (D1042)
+var gather_renewed: bool = false  # (D1067)
 var closed_total: int = 0  # seconds the game has spent closed, summed: its clock stands still then (D1053)
 var saved_real: int = 0    # the real UTC of the last save (D1053)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
@@ -723,6 +724,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
 	"helpers_first_limit": {},  # a marked good's "until": how many made since marked ends it (D1003, D1042)
 	"helpers_first_made": {},   # a marked good: how many gained since it was marked (D1042)
+	"gather_renewed": false,  # D1067: gatherers whose old one-day contract had run out put back on the job (once)
 	"closed_total": 0,      # seconds the game has spent closed, summed: the game's clock stands still then (D1053)
 	"saved_real": 0,        # the real UTC of the last save (how long it was closed is measured from it) (D1053)
 	"chapter_gifts": [],    # chapters whose starting gift was given (D1022)
@@ -897,6 +899,21 @@ func from_dict(d: Dictionary) -> void:
 	story_seen = []  # (D557: whole numbers again: JSON gives 1.0, and story_seen.has(1) missed it, so a scene came back)
 	for c: Variant in d.get("story_seen", []):
 		story_seen.append(int(c))
+	# D1063 (the owner: "the mountain permit granted, but I still can't do anything on the mountain"): the same with the
+	# mountain's open areas ([4.0].has(4) is false: no area counted as open after a load), the chapters' gifts and the
+	# level rewards (they could have been given again)
+	chapter_gifts = chapter_gifts.map(func(v: Variant) -> int: return int(v))
+	level_rewards = level_rewards.map(func(v: Variant) -> int: return int(v))
+	if mountain.has("open"):
+		mountain["open"] = (mountain.open as Array).map(func(v: Variant) -> int: return int(v))
+	# D1067 (the owner: "the gathering contract renews itself like the other helpers'"): a gatherer the old one-day
+	# contract had taken off the job (no job, the contract on record) is back on it, once
+	if not gather_renewed:
+		gather_renewed = true
+		for who: Variant in staff:
+			var st: Dictionary = staff[who]
+			if String(st.get("job", "")) == "" and st.has("gather_until"):
+				st["job"] = "gather"
 	market_pieces = d.get("market_pieces", market_pieces)
 	market_pieces = market_pieces.filter(func(mp: Variant) -> bool:  # (polish-01: the market's obstacles are gone)
 		return not (mp is Dictionary and String((mp as Dictionary).get("id", "")).begins_with("obstacle_")))

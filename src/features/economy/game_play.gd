@@ -855,7 +855,7 @@ signal _overlay_done
 
 ## A card over everything (a level up, a story scene, the day's record), one at a time, and only after what the
 ## player just did has finished playing (an upgrade's light, rewards flying: hold_overlays). Every other pop-up closes.
-func _show_overlay(node: Node, done: Signal) -> void:
+func _show_overlay(node: Node, done: Signal, at_once: bool = false) -> void:
 	while _overlay_busy:
 		await _overlay_done
 	_overlay_busy = true
@@ -863,9 +863,12 @@ func _show_overlay(node: Node, done: Signal) -> void:
 	# building (the market's or the farm's), then shows; the next waits for it to close (as before)
 	while _held_back():
 		await get_tree().create_timer(0.3).timeout
-	await get_tree().create_timer(0.2).timeout  # (the action that caused it gets to say how long it plays)
-	while Time.get_ticks_msec() < _hold_until:
-		await get_tree().create_timer(0.1).timeout
+	# (D1064, the owner: "this card should appear right away after hiring: it comes 1 s late": at_once skips the waits
+	# for what the action plays)
+	if not at_once:
+		await get_tree().create_timer(0.2).timeout  # (the action that caused it gets to say how long it plays)
+		while Time.get_ticks_msec() < _hold_until:
+			await get_tree().create_timer(0.1).timeout
 	hud.overlay_open = true
 	# D825 (the owner: "if this pop-up opens while another window is open, closing it should open that window again;
 	# check every pop-up: weather, level, day end…"): the open window is kept (not closed with the other pop-ups); the
@@ -8452,6 +8455,9 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	sp.no_depth_test = true
 	sp.render_priority = 10
 	sp.pixel_size = 0.006
+	# (D1065, the owner: "hovering a mountain animal, the goat feed over it is too big": an animal's node is drawn 3x
+	# (D512) and the picture grew with it; now its own size whatever its holder's, and a little smaller over animals)
+	sp.scale = Vector3.ONE / maxf(node.scale.y, 0.01) * (0.7 if node.has_meta(&"big") else 1.0)
 	sp.position = Vector3(0, _top_of(node) + 0.6, 0) / maxf(node.scale.y, 0.01)
 	node.add_child(sp)
 	if not UiMotion.is_reduced():  # (a soft bob)
@@ -11700,7 +11706,7 @@ func _welcome(who: String, d: StaffData, job: String) -> void:
 	elif not d.fixed_job.is_empty():
 		card.special_name = _job_name(d.fixed_job)
 		card.special_words = tr("Does it all by itself")
-	await _show_overlay(card, card.closed)
+	await _show_overlay(card, card.closed, true)  # (D1064: at once)
 	staff_refresh_now()  # (D872, the owner: "remove going to the area after a hire: the pop-up is enough": D853/D864's tour is off)
 
 
@@ -14792,12 +14798,8 @@ var _gatherer_told: Dictionary = {}  # who -> "stuck" / "ended": what the player
 
 func _gatherer_turn(who: String) -> void:
 	var st: String = GatherHelper.status(game, who)
-	if st == "contract_over" or st == "no_contract":
-		if st == "no_contract":  # (an older save's gatherer: his contract begins now)
-			await Backend.submit(BackendRequest.new(&"assign_staff", {"who": who, "job": "gather"}))
-			return
-		await Backend.submit(BackendRequest.new(&"assign_staff", {"who": who, "job": ""}))  # (it doesn't renew itself)
-		_gatherer_ended(who)
+	if st == "contract_over" or st == "no_contract":  # (D1067: renewed by itself, as every helper's: never taken off)
+		await Backend.submit(BackendRequest.new(&"assign_staff", {"who": who, "job": "gather"}))
 		return
 	if st == "resting" or game.now() < int((game.staff[who] as Dictionary).get("clear_next", 0)) or game.level < GatherHelper.UNLOCK_LEVEL:
 		return
@@ -15083,22 +15085,10 @@ func _a_find(group: String) -> ForestFindData:
 
 
 ## D808: his one-day contract is over (it doesn't renew itself): a card and a notification, Renew on the card.
-func _gatherer_ended(who: String) -> void:
-	if _gatherer_told.get(who, "") == "ended":
-		return
-	_gatherer_told[who] = "ended"
-	var name_text: String = game.staff_name(who)
-	notify("staff", tr("%s's gathering contract has ended: renew it on their card") % name_text, func() -> void: open_helper_info(who), "", "tool_basket")
-	var card := NeedCard.new()
-	card.icon_id = "tool_basket"
-	card.title_text = tr("%s's gathering contract has ended") % name_text
-	card.body = tr("A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest.")
-	card.go_words = tr("Renew")
-	card.on_go = func() -> void:
-		_gatherer_told.erase(who)
-		await _assign(who, "gather")
-		_refresh_name_plates()
-	_show_overlay(card, card.closed)
+## D1067 (the owner: "remove this card: the gathering contract renews itself like the other farm helpers'"): no card,
+## no line; kept as a no-op for older callers.
+func _gatherer_ended(_who: String) -> void:
+	pass
 
 
 var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t}

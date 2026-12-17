@@ -351,12 +351,6 @@ msgstr "%s ×%d：共可用%d次。"
 msgid "%s's"
 msgstr "%s的"
 
-msgid "%s's gathering contract has ended"
-msgstr "%s的采集合约已结束"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "%s的采集合约已结束：在其卡片上续约"
-
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "%s 的心满了！送你一份礼物：%s。用建造来摆放。"
 
@@ -539,9 +533,6 @@ msgstr "一位渔夫。雇他30天，他白天在这片水域钓鱼，直到袋�
 
 msgid "A furnished room"
 msgstr "布置好的房间"
-
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "采集合约持续一个游戏日，不会自动续约。续约后会回到森林。"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "本章礼物：%s，已放进仓库。"
@@ -6845,9 +6836,6 @@ msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩
 
 msgid "Rename"
 msgstr "改名"
-
-msgid "Renew"
-msgstr "续约"
 
 msgid "Renowned"
 msgstr "声名远扬"

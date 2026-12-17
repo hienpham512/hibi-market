@@ -351,12 +351,6 @@ msgstr "%s ×%d: всего %d раз."
 msgid "%s's"
 msgstr "принадлежит: %s"
 
-msgid "%s's gathering contract has ended"
-msgstr "Договор %s на сбор закончился"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "Договор %s на сбор закончился: продлите его в карточке"
-
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "Сердечки %s полны! Подарок: %s. Поставьте его в режиме стройки."
 
@@ -539,9 +533,6 @@ msgstr "Рыбак. Нанятый на 30 дней, ловит здесь дн�
 
 msgid "A furnished room"
 msgstr "Обставленная комната"
-
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "Договор на сбор длится один игровой день и сам не продлевается. Продлите его, чтобы отправить работника в лес."
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Подарок к этой главе: %s, на вашем складе."
@@ -6845,9 +6836,6 @@ msgstr "Рэн играет на флейте у моста. Когда на р�
 
 msgid "Rename"
 msgstr "Переименовать"
-
-msgid "Renew"
-msgstr "Продлить"
 
 msgid "Renowned"
 msgstr "Знаменитый"

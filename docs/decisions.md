@@ -10639,3 +10639,34 @@ opens his card, as a farm helper's). His one-day contract (D808) no longer ends:
 rows), and leaves only when the purse can't pay it (D936). His card keeps whether he works or rests; the contract line
 and Renew are gone; his job's words say "paid by the day like every helper". tests/unit/test_gather_helper.gd: a day
 later he still works. Checked: tools/smoke/d1062_crew_hover.gd (the mouse on Iwao: "helper f06_iwao#2"). Tests pass.
+
+## D1063 — The mountain works again after a reload; its fences move out (17 Dec 2026)
+The owner: "I was granted the permit but still can't do anything on the mountain; and when I open an area, the fences
+don't move out". A save's numbers come back from JSON as 4.0, and Godot's Array.has() is strict ([4.0].has(4) is
+false): after any reload no mountain area counted as open, so every swing was refused (bad_request), no area could be
+worked, and the fence between two open areas stayed. MountainClear.is_open compares by value, and GameState.from_dict
+turns the open areas back to whole numbers, with the chapters' gifts (D1022) and level rewards (D820), which had the
+same trap (a gift or reward could have been given again). Checked on a copy of the owner's save
+(tools/smoke/d1063_mountain.gd): the middle area open, a swing accepted (1/40).
+
+## D1064 — The new helper's welcome card at once (17 Dec 2026)
+The owner: "this card should appear right after hiring: it comes 1 s late". _show_overlay waited 0.2 s and any hold for
+the action's effects; the welcome card is shown at_once.
+
+## D1065 — The hover hint over a woods animal at its own size (17 Dec 2026)
+The owner: "hovering an animal on the mountain, the goat feed over it is too big". The tool/food picture floats on the
+animal's node, drawn 3x (D512), and grew with it (4.6 m); now scaled back to its own size, a little smaller over animals.
+
+## D1066 — The Instant card no longer overflows (17 Dec 2026)
+The owner (the night coin at the card's edge): the D1039 "with what's missing" line pushed the kokorozuke row out; the
+speed cards are 112 px tall when it shows.
+
+## D1067 — No "gathering contract has ended" card (17 Dec 2026)
+The owner's screenshot (Geta's contract ended, Renew): "remove this: the gathering contract renews itself like the
+other farm helpers'". The card and its line are gone; a gatherer the old rule had taken off the job (no job, a contract
+on record: the owner's Geta) is put back on it once on load; a contract that still says over is renewed silently.
+
+## D1068 — A test: no path tile under a stall (17 Dec 2026)
+The owner: "path tiles can be put anywhere, even where there are objects already". The rule refuses a path on a stall's
+cell (tests/unit/test_market_quarters.gd test_no_path_under_things passes); the case the owner meets is not found yet
+(asked for a screenshot). Tests: 480 pass.

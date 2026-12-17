@@ -351,12 +351,6 @@ msgstr "%s ×%d: tổng cộng %d lần dùng."
 msgid "%s's"
 msgstr "của %s"
 
-msgid "%s's gathering contract has ended"
-msgstr "Hợp đồng thu nhặt của %s đã kết thúc"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "Hợp đồng thu nhặt của %s đã kết thúc: gia hạn trên thẻ"
-
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "Tim của %s đã đầy! Một món quà: %s. Đặt nó bằng Xây dựng."
 
@@ -539,9 +533,6 @@ msgstr "Một ngư phủ. Thuê 30 ngày, ông câu ở đây ban ngày đến k
 
 msgid "A furnished room"
 msgstr "Một căn phòng có nội thất"
-
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "Hợp đồng thu nhặt kéo dài một ngày trong game và không tự gia hạn. Gia hạn để họ trở lại rừng."
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Quà cho chương này: %s, đã ở trong kho."
@@ -6845,9 +6836,6 @@ msgstr "Ren thổi sáo bên cầu. Khi chợ đông, anh thổi nhanh hơn và 
 
 msgid "Rename"
 msgstr "Đổi tên"
-
-msgid "Renew"
-msgstr "Gia hạn"
 
 msgid "Renowned"
 msgstr "Lừng danh"
