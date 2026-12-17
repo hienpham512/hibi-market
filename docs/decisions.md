@@ -10870,3 +10870,5 @@ the farm (owner's save) and logs the shadow's way, turn and tail beat each frame
   frame. _peck returns how long it takes and _nibble waits for it;
 - the dart in to the bait: 0.13 s → 0.2 s, eased.
 Tests pass.
+- (D1091, then) a fish that got away (too early, too late) swam off backwards, still facing the float: it now turns
+  round (0.25 s) and swims off head first as it fades.

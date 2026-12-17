@@ -86,7 +86,7 @@ func _process(delta: float) -> bool:
 				crop.convert(Image.FORMAT_RGBA8)
 				crop.resize(280, 200)
 				shots.append(crop)
-	if frame == 1700 or shots.size() >= 16 and cast._phase == "bite":
+	if frame == 1700 or shots.size() >= 16 and cast._phase == "done" and not cast._shadow.visible:
 		var sheet := Image.create(280 * 4, 200 * 4, false, Image.FORMAT_RGBA8)
 		for i in shots.size():
 			sheet.blit_rect(shots[i], Rect2i(Vector2i.ZERO, Vector2i(280, 200)), Vector2i((i % 4) * 280, (i / 4) * 200))

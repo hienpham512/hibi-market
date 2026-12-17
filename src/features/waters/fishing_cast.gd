@@ -439,9 +439,11 @@ func _end(result: String) -> void:
 	_mark.visible = false
 	if result in ["early", "late", "cancel", "quit"] and _shadow != null and _shadow.visible:  # (it swims off)
 		var away: Vector3 = _shadow.global_position + (_shadow.global_position - _float.global_position).normalized() * 3.0
+		_face(away)  # (D1091: it swam off backwards, facing the float: now it turns round and goes head first, fading)
 		var t := create_tween()
-		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.6)
-		t.parallel().tween_property(_shadow.material_override, "shader_parameter/alpha", 0.0, 0.6)
+		t.tween_interval(0.25)
+		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.parallel().tween_property(_shadow.material_override, "shader_parameter/alpha", 0.0, 0.7)
 	if result in ["perfect", "good"]:  # (D873: the rod yanked up and held high, the fish fighting, then let down)
 		var pull := create_tween()
 		pull.tween_property(self, "_rod_pitch", 0.85, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
