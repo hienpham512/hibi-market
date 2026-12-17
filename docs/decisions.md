@@ -10225,3 +10225,13 @@ a good none of whose workshops is on the farm: "First build the …" for each (F
 blinking: D972); a fruit with no tree of it planted: "First plant a … tree" (Trees); an animal's good with no pen:
 "First build the …" (Animal pens). Nothing when the farm can already produce it (_farm_has: the farm's first workshops
 count). Not run here: the owner checks it.
+
+## D1011 — Pop-ups: never in build mode, one by one, closed only by ✕ or Esc (17 Dec 2026)
+The owner: "the pop-up doesn't show in build mode: after the player closes build mode, one after another as each is
+closed; a pop-up closes with its close button or Esc, not a click outside". GamePlay._show_overlay (every queued card:
+level up, day's report, needs, packs, catches, staff welcome…) and the first-time guide cards wait while building
+(_building_now: the market's or the farm's build mode) and still come one at a time. The cards' shades no longer close
+them on a click (guide, level up, day over, day record, info, need, pet, story book, buy popup, card picker, the
+windows; the catch, pack and staff welcome cards no longer close on a click on them either); Esc only (not any key) for
+the guide, level up, day over, day record and info cards; Esc added to the card picker. The world map still closes on
+a click outside (it is the way to travel, not a card). Not run here: the owner checks it.

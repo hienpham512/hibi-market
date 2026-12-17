@@ -19,9 +19,8 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.02, 0.02, 0.06, 0.62)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			_close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	var card: UiPanel = UiPanel.make(&"sheet", Vector4(26, 16, 26, 22))
 	card.anchor_left = 0.5
@@ -69,7 +68,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo:
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
 		get_viewport().set_input_as_handled()
 		_close()
 

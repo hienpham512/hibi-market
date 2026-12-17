@@ -68,9 +68,8 @@ func _ready() -> void:
 	shade.stretch_mode = TextureRect.STRETCH_SCALE
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	root.add_child(shade)
 	var sheet: UiPanel = UiPanel.make(&"sheet", Vector4(20, 16, 20, 18))
 	# D494 (the owner: "improve all the windows, clear and professional"): the sheet nearly solid, so the HUD and the

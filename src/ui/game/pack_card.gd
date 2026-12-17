@@ -128,9 +128,8 @@ func _process(delta: float) -> void:
 
 
 func _on_click(e: InputEvent) -> void:
-	var mb := e as InputEventMouseButton
-	if mb != null and mb.pressed and _t > 0.6:
-		close()
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click": a click does nothing)
+	pass
 
 
 func _unhandled_input(event: InputEvent) -> void:

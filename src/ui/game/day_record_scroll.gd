@@ -51,9 +51,8 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.35)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			_close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	var holder := VBoxContainer.new()
 	holder.add_theme_constant_override(&"separation", 0)
@@ -356,7 +355,7 @@ func _week() -> Control:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo:
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
 		get_viewport().set_input_as_handled()
 		_close()
 

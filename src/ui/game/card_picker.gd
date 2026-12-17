@@ -71,9 +71,8 @@ func _ready() -> void:
 	shade.color = Color(0.03, 0.03, 0.08, 0.45)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			queue_free())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(20, 16, 20, 18))
 	panel.anchor_left = 0.5
@@ -185,3 +184,11 @@ func _card(i: int) -> Button:
 		if i != current and on_pick.is_valid():
 			on_pick.call(i))
 	return b
+
+
+## D1011: Esc closes it (as its ✕); a click outside does nothing.
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		queue_free()

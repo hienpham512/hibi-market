@@ -46,9 +46,8 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.62)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	_holder = Control.new()  # (fitted to the screen; the book inside it opens with its own small animation)
 	_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
