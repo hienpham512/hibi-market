@@ -10282,3 +10282,8 @@ The owner's screenshots (a darker straight block in the middle of the market's w
 _river_rect laid the old straight river street's rectangle of flowing water (x −30…30, z 6…12.5) over the canal that
 winds now, in the river's own darker material: it returns an empty rectangle, so the market's water is all the world's
 one water (LookDev._build_terrain skips empty pieces); the fish, lotus, ducks and banks are as before. Parsed; not run.
+
+## D1019 — The pack's Start button under the cards, never over them (17 Dec 2026)
+The owner's screenshot (Start over the middle card's foot): "the button must not overlap the card". PackPick centres the
+cards and the room for a button under them together (BUTTON_ROOM), and places Start and Got it just under the cards
+(room for the picked card's ×1.1), again when the window changes size. Parsed; not run.

@@ -128,16 +128,35 @@ func _ready() -> void:
 		_start.visible = false
 		_run())
 	add_child(_start)
+	_place_buttons()
 	get_viewport().size_changed.connect(_relayout)
 
 
 func _slot_at(slot: int) -> Vector2:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var total: float = CARD.x * 3 + GAP * 2
-	return Vector2((vp.x - total) * 0.5 + slot * (CARD.x + GAP), (vp.y - CARD.y) * 0.5 + 34.0)
+	# (D1019, the owner: "the button must not overlap the card": the cards and the button under them centred together)
+	var top: float = maxf(110.0, (vp.y - CARD.y - BUTTON_ROOM) * 0.5 + 40.0)
+	return Vector2((vp.x - total) * 0.5 + slot * (CARD.x + GAP), top)
+
+
+const BUTTON_ROOM: float = 74.0  # (the gap and the button under the cards)
+
+
+## D1019: Start and Got it just under the cards, never over them.
+func _place_buttons() -> void:
+	var below: float = _slot_at(0).y + CARD.y * 1.1 + 16.0  # (the picked card grows ×1.1)
+	for c: Control in [_start, _close_row]:
+		if c == null:
+			continue
+		c.anchor_top = 0.0
+		c.anchor_bottom = 0.0
+		c.offset_top = below
+		c.offset_bottom = below + 50.0
 
 
 func _relayout() -> void:
+	_place_buttons()
 	if _phase == "shuffle":
 		return
 	for i: int in _cards.size():
