@@ -10329,3 +10329,9 @@ The owner: "the animal pens with fences: the animals need to be inside the fence
 pen's yard (PenFence.world_yard), up to the fence, and Crowd (D1013, D1017) could push a walking one aside past it.
 FarmLife: the spots are kept a body's width in from the fence (the yard shrunk by its shadow's size), and each penned
 animal carries that area (meta keep_in); Crowd clamps a pushed one into it. Parsed; not run.
+
+## D1027 — Nobody stuck on another (17 Dec 2026)
+The owner's screenshot (one stuck on Tama at her stand, on the farm): "the NPC is stuck at Tama". Crowd (D1013, D1017)
+pushed a walker whose way ended right by another (Tama at her stand) off it, frame after frame: it never arrived.
+Now: a walker whose last waypoint is by the other is not pushed off it (it may come right up to them); and one pushed
+a whole second that got less than 0.4 m is let through (not pushed) for 2 s: no deadlock. Parsed; not run.

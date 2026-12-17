@@ -18,6 +18,13 @@ var place: Node3D
 var _list: Array[MarketCharacter] = []
 var _gather: float = 0.0
 var _last: Dictionary = {}  # character -> where it stood last frame (its way)
+## D1027 (the owner's screenshot: one stuck on Tama at her stand): never a deadlock: a walker pushed but getting nowhere
+## for STUCK_SECONDS is let through (not pushed) for FREE_SECONDS; and one walking to a spot by another isn't pushed
+## off it (it may stand right by them: a helper at Tama's, a customer at a counter).
+const STUCK_SECONDS: float = 1.0
+const FREE_SECONDS: float = 2.0
+var _stuck: Dictionary = {}  # character -> [seconds pushed, where it stood when the pushing began]
+var _free: Dictionary = {}   # character -> seconds left let through
 
 
 func _physics_process(delta: float) -> void:
@@ -65,6 +72,15 @@ func _physics_process(delta: float) -> void:
 	for i: int in _list.size():
 		if not walking[i] or at[i] == Vector2.INF:
 			continue
+		var ci: MarketCharacter = _list[i]
+		if float(_free.get(ci, 0.0)) > 0.0:  # (D1027: let through a moment)
+			_free[ci] = float(_free[ci]) - delta
+			continue
+		var goal := Vector2.INF  # (D1027: where it is walking to)
+		if not ci.waypoints.is_empty():
+			var g3: Vector3 = ci.waypoints[ci.waypoints.size() - 1]
+			var g := (ci.get_parent() as Node3D).to_global(g3) if ci.get_parent() is Node3D else g3
+			goal = Vector2(g.x, g.z)
 		var push := Vector2.ZERO
 		var h: Vector2 = way[i]
 		var cell := Vector2i(floori(at[i].x / CELL), floori(at[i].y / CELL))
@@ -79,6 +95,8 @@ func _physics_process(delta: float) -> void:
 					var dist: float = d.length()
 					if dist >= need:
 						continue
+					if goal != Vector2.INF and goal.distance_to(at[jj]) < need + 0.3:
+						continue  # (D1027: its way ends by this one: it may come right up to it)
 					if dist < 0.001:  # (exactly on each other: apart sideways, the same way each time)
 						d = Vector2(1, 0).rotated(float(i) * 2.4)
 						dist = 0.001
@@ -97,6 +115,18 @@ func _physics_process(delta: float) -> void:
 						else:
 							away -= right * signf(other_side) * step  # (round the side the other isn't on)
 					push += away
+		if push != Vector2.ZERO:  # (D1027: pushed a whole second and hardly got anywhere: let through)
+			var st: Array = _stuck.get(ci, [0.0, at[i]])
+			st[0] = float(st[0]) + delta
+			if float(st[0]) > STUCK_SECONDS:
+				if at[i].distance_to(st[1] as Vector2) < 0.4:
+					_stuck.erase(ci)
+					_free[ci] = FREE_SECONDS
+					continue
+				st = [0.0, at[i]]
+			_stuck[ci] = st
+		else:
+			_stuck.erase(ci)
 		if push != Vector2.ZERO:
 			var c: MarketCharacter = _list[i]
 			c.global_position += Vector3(push.x, 0.0, push.y) * k
@@ -111,3 +141,5 @@ func _physics_process(delta: float) -> void:
 		for c: Variant in _last.keys():
 			if not seen.has(c):
 				_last.erase(c)
+				_stuck.erase(c)
+				_free.erase(c)
