@@ -826,15 +826,20 @@ func _pose_rod() -> void:
 	var pl := get_parent() as PlaceBase
 	if pl != null and pl.lighting != null and pl.lighting.current != null:
 		night = clampf(pl.lighting.current.lantern_glow, 0.0, 1.0)
+	# D1000 (the owner: "I don't like this white light fishing at night: it hurts my eyes"): a soft, warm lantern glow
+	# instead of a bright white-green one: the float's pool still wide enough for the shadows, much dimmer, amber, and
+	# no shine on the water (specular off); the rod tip's light and glow lower too
 	if _tip_light != null:
-		_tip_light.light_energy = lerpf(0.15, 2.2, night)
+		_tip_light.light_energy = lerpf(0.15, 0.7, night)
+		_tip_light.light_specular = 0.0
 	if _float_light != null:  # (D896, the owner: "the light clearer on the water so the fish's shadow shows": a wide pool)
-		_float_light.light_energy = lerpf(0.0, 2.6, night)
-		_float_light.omni_range = lerpf(1.6, 5.0, night)
-		_float_light.light_color = Color(0.9, 1.0, 0.85)
+		_float_light.light_energy = lerpf(0.0, 0.9, night)
+		_float_light.omni_range = lerpf(1.6, 4.2, night)
+		_float_light.light_color = Color(1.0, 0.8, 0.55)
+		_float_light.light_specular = 0.0
 	_night = night
 	if _glow_mat != null:
-		_glow_mat.emission_energy_multiplier = lerpf(0.6, 3.0, night)
+		_glow_mat.emission_energy_multiplier = lerpf(0.6, 1.3, night)
 
 
 ## D874 (the owner: "the keys that move the camera should work too"): held, A / D / Q / E and the arrows turn the

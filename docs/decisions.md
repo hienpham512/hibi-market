@@ -10147,3 +10147,10 @@ first, on top of the other sales". GamePlay._plan_of (a shop's shelf as its Setu
 puts the goods on sale first, the newest sale on top (PriorityRules.sale_rank: on_sale keeps the order sales were set
 in; changing a sale's discount keeps its place), the rest after them in their own order; a sale taken off goes back
 among them. Customers already take goods on sale first (sale_first). Not run here: the owner checks it.
+
+## D1000 — Night fishing: a soft warm glow, not a white glare (17 Dec 2026)
+The owner's screenshot (night fishing: a bright white glare round the float): "I don't like this white light, it hurts
+my eyes". The float's night light (D896: white-green, energy 2.6, range 5 m) is now a soft amber lantern glow (1.0, 0.8,
+0.55; energy 0.9, range 4.2 m: still a pool for the shadows) with no shine on the water (specular 0); the rod tip's
+light 2.2 → 0.7 (no specular) and its glow ×3 → ×1.3 at night. The fish shadows stay darker at night (D896). Not run
+here: the owner checks it.
