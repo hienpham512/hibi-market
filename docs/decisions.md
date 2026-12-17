@@ -10602,3 +10602,15 @@ put away when he walks on. He now stands beside the spot, across the camera's vi
 between the camera and the spot, his back to the player). A helper without hands works without the tool. The net and
 the trap are the player's (gatherers never catch). Checked: tools/smoke/d1059_gather_tools.gd (each tool in turn, on a
 copy of the owner's save; docs/screenshots/d1059_tools_sheet.png, local).
+
+## D1060 — The gatherer's round: walk, work, gathered, the next nearest spot, rest (17 Dec 2026)
+The owner: "why don't I see the gathering helper working? first he walks to the object, then does the animation, then
+goes on to the object nearby to gather; don't forget the resting". Three faults: the spot was gathered first (a rock or
+plant vanished, then he walked to empty ground); his spots came in the layout's order (across the forest each time);
+and a walk's points loop (MarketCharacter goes round them), so with several points he walked there and back again and
+his work stopped at once. Now, while the forest is in view: gather_turn (his pace and tool) first; the free spot
+nearest him; he walks there (stopped at the last point), works it with its tool (GatherWork) for the clearing's
+seconds; only then is it gathered ("+N") and he takes the next nearest. Resting (his 30 minutes after 2 hours, game
+time), he walks back to the entrance, stops and sits on the ground; standing up when it is over. Out of view it all
+happens at once as before. He stands 1.7 m out from the spot (from under a canopy). Checked:
+tools/smoke/d1060_gather_cycle.gd on a copy of the owner's save (walk, basket, walk, basket, walk, shovel, … rest, sit).

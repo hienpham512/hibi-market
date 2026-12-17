@@ -14788,11 +14788,29 @@ func _gatherer_turn(who: String) -> void:
 		return
 	if st == "resting" or game.now() < int((game.staff[who] as Dictionary).get("clear_next", 0)) or game.level < GatherHelper.UNLOCK_LEVEL:
 		return
+	if _crew_busy.has(who):  # (D1060: still walking to, or working, the last spot)
+		return
 	var forest := places.places.get(&"forest") as PlaceBase if places != null else null
 	var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
+	# D1060 (the owner: "first he walks to the object, does the animation, then goes on to the object nearby; don't forget
+	# the resting"): while the forest is in view he takes the spots nearest to him first, walks there, works it with its
+	# tool for the clearing's time, and only then is it gathered (it no longer vanishes before he gets there)
+	var seen: MarketCharacter = _forest_crew.get(who) as MarketCharacter if forest != null and forest.is_inside_tree() and place() == forest else null
+	var order: Array = []
+	for i0: int in spots.pieces.size():
+		if spots.pieces[i0].kind == PlacePiece.Kind.GATHER:
+			order.append(i0)
+	if seen != null and is_instance_valid(seen):
+		var from: Vector3 = seen.position
+		order.sort_custom(func(a: int, b: int) -> bool:
+			var na: Node3D = forest.piece_nodes[a] if a < forest.piece_nodes.size() else null
+			var nb: Node3D = forest.piece_nodes[b] if b < forest.piece_nodes.size() else null
+			var da: float = from.distance_to(na.position) if na != null else INF
+			var db: float = from.distance_to(nb.position) if nb != null else INF
+			return da < db)
 	var short: Array[String] = []
 	for pass_n: int in 2:  # (0: tools in the storehouse; 1: one bought)
-		for i: int in spots.pieces.size():
+		for i: int in order:
 			if spots.pieces[i].kind != PlacePiece.Kind.GATHER:
 				continue
 			var key: String = gather_key(i, &"forest")
@@ -14806,12 +14824,17 @@ func _gatherer_turn(who: String) -> void:
 				if t.error == &"needs_allowance" and not short.has(String(find.tool)):
 					short.append(String(find.tool))
 				continue
+			var node_i: Node3D = forest.piece_nodes[i] if seen != null and i < forest.piece_nodes.size() else null
+			if node_i != null and is_instance_valid(seen):  # (D1060: there first, the work seen, then the gathering)
+				_crew_busy[who] = true
+				await _crew_go_work(forest, seen, node_i, String(find.tool), maxf(3.0, float(t.data.get("seconds", 8))))
+				_crew_busy.erase(who)
 			var r: BackendResult = await _staff_ask(&"gather", {"spot": key}, who)
 			if r.accepted:
 				_gatherer_told.erase(who)
 				if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
 					_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
-					_crew_to(forest, who, forest.piece_nodes[i], String(find.tool))  # (D1056: he walks there; D1059: with its tool)
+					_show_orchard(forest)
 			return
 	if not short.is_empty() and _gatherer_told.get(who, "") != "stuck":
 		_gatherer_told[who] = "stuck"
@@ -14833,6 +14856,26 @@ func _gatherer_turn(who: String) -> void:
 # --- D1056 (the owner: "why don't I see the gathering helper in the forest?"): the gatherers drawn there -------------
 
 var _forest_crew: Dictionary = {}  # who -> MarketCharacter
+var _crew_busy: Dictionary = {}  # who -> true while walking to and working a spot (D1060)
+
+
+## D1060: walks to the spot (beside it, seen side-on), works it with its tool for `secs`; returns when done (or given up
+## after the walk takes too long, or he is gone).
+func _crew_go_work(p: PlaceBase, c: MarketCharacter, spot_node: Node3D, tool_id: String, secs: float) -> void:
+	_crew_to(p, String(_forest_crew.find_key(c)), spot_node, "")
+	var goal: Vector3 = c.waypoints[c.waypoints.size() - 1] if not c.waypoints.is_empty() else c.position
+	var waited: float = 0.0
+	# (a walk's points loop: he is stopped once at the last one, else he walks the way back and round again)
+	while is_instance_valid(c) and Vector2(c.position.x - goal.x, c.position.z - goal.z).length() > 0.35 and waited < 25.0:
+		await get_tree().create_timer(0.2).timeout
+		waited += 0.2
+	if not is_instance_valid(c) or not is_instance_valid(spot_node):
+		return
+	c.walk(PackedVector3Array())
+	c.face_point = spot_node.position
+	c.remove_meta(&"resting")
+	GATHER_WORK.start(c, tool_id, spot_node, p, secs)
+	await get_tree().create_timer(secs).timeout
 const GATHER_WORK: GDScript = preload("res://src/world/characters/gather_work.gd")  # (D1059; by path: a new class)
 
 
@@ -14889,10 +14932,18 @@ func _show_forest_crew(p: PlaceBase) -> void:
 	for who: Variant in _forest_crew:  # (resting: back by the entrance, idle)
 		var c1: MarketCharacter = _forest_crew[who]
 		if is_instance_valid(c1) and GatherHelper.status(game, String(who)) == "resting" and c1.state != &"walk" \
-				and not c1.has_meta(&"resting"):
+				and not c1.has_meta(&"resting") and not _crew_busy.has(String(who)):
 			c1.set_meta(&"resting", true)
 			c1.stop_action()
 			c1.walk(_crew_way(p, c1.position, _crew_rest(p, _forest_crew.keys().find(who))))
+		elif is_instance_valid(c1) and c1.has_meta(&"resting") and c1.action == &"" \
+				and Vector2(c1.position.x, c1.position.z).distance_to(Vector2(_crew_rest(p, _forest_crew.keys().find(who)).x, _crew_rest(p, _forest_crew.keys().find(who)).z)) < 0.8:
+			# (D1060: there at the entrance, he stops and sits on the ground for his rest)
+			c1.walk(PackedVector3Array())
+			c1.face_point = c1.position + Vector3(0, 0, 1)
+			c1.play_action(&"sit_ground" if c1.player != null and c1.player.has_animation(&"sit_ground") else &"sit")
+		elif is_instance_valid(c1) and not c1.has_meta(&"resting") and c1.action in [&"sit", &"sit_ground"]:
+			c1.stop_action()  # (rest over: up again)
 		elif is_instance_valid(c1) and GatherHelper.status(game, String(who)) != "resting":
 			c1.remove_meta(&"resting")
 
@@ -14932,13 +14983,14 @@ func _crew_to(p: PlaceBase, who: String, spot_node: Node3D, tool_id: String = ""
 	var across: Vector3 = side.cross(Vector3.UP).normalized()
 	if across.dot(Vector3(c.position.x - spot.x, 0, c.position.z - spot.z)) < 0.0:
 		across = -across
-	var stand: Vector3 = spot + (across * 0.9 + side * 0.45).normalized() * 1.3
+	var stand: Vector3 = spot + (across * 0.9 + side * 0.45).normalized() * 1.7  # (D1060: out from under a canopy)
 	c.stop_action()
 	c.remove_meta(&"resting")
 	c.walk(_crew_way(p, c.position, stand))
 	c.face_point = spot
-	var t := get_tree().create_timer(0.4)
-	t.timeout.connect(func() -> void: _crew_work(p, c, spot_node, tool_id))
+	if not tool_id.is_empty():
+		var t := get_tree().create_timer(0.4)
+		t.timeout.connect(func() -> void: _crew_work(p, c, spot_node, tool_id))
 
 
 ## D1059 (the owner: "the animations: chopping the trees, digging the rock…"): there, he works the spot with its own
