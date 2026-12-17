@@ -10690,3 +10690,8 @@ give the next area when the one before is fully cleared: rocks, trees, animals, 
 - The ring: over the object under the mouse (its progress so far); while working it stays, and hides 2 s after the last
   swing (was: at once on letting go, so it flickered between clicks).
 tests/unit/test_mountain_clear.gd updated; all pass.
+
+## D1071 — The land office's Ishida no longer vanishes at night (17 Dec 2026)
+The owner's screenshot (a tiny figure by the land office): "Ishida's bug: he disappears". A building's keeper (Ishida at
+the land office, Midori) was shown by day only and shrank away at nightfall, though the place stays open at night with
+no night keeper: keepers are shown always now. Parsed; not run.

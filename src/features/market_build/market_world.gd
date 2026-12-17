@@ -270,7 +270,9 @@ func _add_keeper(uid: String, d: BuildPieceData, center: Vector3, yaw: float) ->
 	c.colour_texture = data.colour_texture  # (D834)
 	c.lighting = market.lighting
 	c.pause_seconds = 9999.0
-	c.shown = MarketCharacter.Shown.DAY
+	# (D1071, the owner: "Ishida's bug: he disappears": a keeper was shown by day only and shrank away at nightfall, while
+	# the place he keeps (the land office…) stays open at night with no one to take its night shift: he stays, always)
+	c.shown = MarketCharacter.Shown.ALWAYS
 	c.still_face = data.still_face
 	c.shadow_size = 0.42 * data.height_m
 	c.position = center + front * (depth + 1.1) + side * 1.2  # (out from under the eave, beside the door)
