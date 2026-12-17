@@ -5162,7 +5162,14 @@ func _plan_of(store: String) -> Array:
 	for id: Variant in shelf:  # (goods put out before the setup card: after the planned ones)
 		if _plan_index(out, String(id)) < 0 and int(shelf[id]) > 0:
 			out.append([String(id), int(shelf[id])])
-	return out
+	# D999 (the owner: "a good on sale goes first in the shop's list by itself; with others already on sale, the new one
+	# on top of them"): the goods on sale first, the newest sale on top; the rest in their own order after them
+	var sales: Array = out.filter(func(g: Array) -> bool: return PriorityRules.sale_rank(game, String(g[0])) >= 0)
+	if sales.is_empty():
+		return out
+	sales.sort_custom(func(a: Array, b: Array) -> bool:
+		return PriorityRules.sale_rank(game, String(a[0])) < PriorityRules.sale_rank(game, String(b[0])))
+	return sales + out.filter(func(g: Array) -> bool: return PriorityRules.sale_rank(game, String(g[0])) < 0)
 
 
 func _plan_index(plan: Array, id: String) -> int:

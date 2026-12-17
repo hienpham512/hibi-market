@@ -10140,3 +10140,10 @@ umbrella looks like this". D955's mesh merge joined a stall's parasol with its o
 far versions (generate_lods), which collapsed the thin cone. MeshMerge.KEEP now keeps Parasol, PaperParasol, Umbrella
 and Wagasa parts as their own meshes, as before the merge (Canopy… was already kept by "Can"); the merge cache's version
 goes to 2, so cached stalls are built again. A few more draw calls a stall. Not run here: the owner checks it.
+
+## D999 — Goods on sale first in their shop's list, the newest sale on top (17 Dec 2026)
+The owner: "a good on sale goes first in the shop's list by itself; if goods are already on sale, the new one goes
+first, on top of the other sales". GamePlay._plan_of (a shop's shelf as its Setup shows it, and what is saved from it)
+puts the goods on sale first, the newest sale on top (PriorityRules.sale_rank: on_sale keeps the order sales were set
+in; changing a sale's discount keeps its place), the rest after them in their own order; a sale taken off goes back
+among them. Customers already take goods on sale first (sale_first). Not run here: the owner checks it.

@@ -65,6 +65,14 @@ static func sale_pct(state: GameState, item: String) -> int:
 	return int(state.on_sale.get(item, 0))
 
 
+## D999: a good's place among those on sale, the newest sale first (0); -1 when not on sale. (on_sale keeps the order
+## the sales were set in; a sale's discount changed keeps its place.)
+static func sale_rank(state: GameState, item: String) -> int:
+	var keys: Array = state.on_sale.keys()
+	var i: int = keys.find(item)
+	return -1 if i < 0 else keys.size() - 1 - i
+
+
 ## The goods on sale of the same kind of shop as `item` (its store family), besides it.
 static func shop_sales(state: GameState, family: String, besides: String = "") -> Array:
 	var out: Array = []
