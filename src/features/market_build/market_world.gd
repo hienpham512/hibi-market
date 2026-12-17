@@ -458,6 +458,8 @@ func refresh_network() -> void:
 	var net: Array = grid.walk_network()
 	market.layout.walk_points = net[0]
 	market.layout.walk_links = net[1]
+	market.layout.walk_weights = net[2]  # (D1078: the streets the easy way, A*)
+	market.layout._astar = null
 	market.layout._links_cache.clear()
 	if _paths_dirty:
 		_paint_paths()

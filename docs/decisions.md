@@ -10749,3 +10749,15 @@ stall as it is bought can't be made ahead by the helpers, and the tip opened the
 product with no workshop). Now the task's tip names and opens its first ingredient the helpers can grow or make
 ("Made at the stall as it's bought: make its Strawberries a priority…", the Crops tab, its card blinking), and a stall
 good's own details open the Market tab (its sale). Parsed; not run.
+
+## D1078 — People walk anywhere but water: placed tiles and bridges included (17 Dec 2026)
+The owner: "tiles and bridges, once placed, people walk on them too; people can walk anywhere except water". The market's
+walk network was only the walkable cells (paths, bridges, piers, the gate) joined from the road. Now MarketGrid.walk_free:
+a walkable piece there, or dry ground nothing solid stands on (a building, a stall, a fence; small things at a cell's
+side don't count), never water; walk_network spreads over those from the road, with diagonal steps where both sides are
+free, and weights (a street 1, grass 1.8, a slope 2.5) so people keep to the streets when it isn't far round. With
+thousands of points PlaceLayout.path uses A* (AStar2D, built once per network) instead of its Dijkstra (kept for the
+farm's water-checked ways). The building rules' walkable() (a shop's front on a path) are unchanged. On a copy of the
+owner's save (tools/smoke/d1078_walk_anywhere.gd): 6,429 points (212 of them street), a rebuild 22 ms (after each
+placement), a way 0.4 ms (4.6 ms the first, building A*); a long way from the gate crosses grass for 9 of 14 steps.
+Tests: 481 pass.

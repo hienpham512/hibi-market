@@ -24,6 +24,9 @@ extends Resource
 ## The townsfolk's walking network: points (x, z) and links (pairs of point indices).
 @export var walk_points: PackedVector2Array = PackedVector2Array()
 @export var walk_links: PackedInt32Array = PackedInt32Array()
+## D1078: each walk point's cost to cross (a street 1, grass more), empty: all 1; with them, ways are found by A*.
+var walk_weights: PackedFloat32Array = PackedFloat32Array()
+var _astar: AStar2D = null
 
 
 func building(id: StringName) -> BuildingSlot:
@@ -45,6 +48,8 @@ func path(from: Vector2, to: Vector2, skip: Callable = Callable()) -> PackedVect
 	if walk_points.is_empty():
 		out.append(to)
 		return out
+	if not walk_weights.is_empty() and not skip.is_valid():  # (D1078: a big network (the market's dry land): A*)
+		return _astar_path(from, to)
 	var a: int = nearest_point(from)
 	var b: int = nearest_point(to)
 	var n: int = walk_points.size()
@@ -87,6 +92,28 @@ func path(from: Vector2, to: Vector2, skip: Callable = Callable()) -> PackedVect
 		at = prev[at]
 	for i: int in chain:
 		out.append(walk_points[i])
+	out.append(to)
+	return out
+
+
+## D1078: the way by A* over the walk network, its points' weights making the streets the easier way.
+func _astar_path(from: Vector2, to: Vector2) -> PackedVector2Array:
+	if _astar == null or _astar.get_point_count() != walk_points.size():
+		_astar = AStar2D.new()
+		_astar.reserve_space(walk_points.size())
+		for i: int in walk_points.size():
+			_astar.add_point(i, walk_points[i], walk_weights[i] if i < walk_weights.size() else 1.0)
+		for k: int in range(0, walk_links.size() - 1, 2):
+			_astar.connect_points(walk_links[k], walk_links[k + 1])
+	var out := PackedVector2Array()
+	var a: int = nearest_point(from)
+	var b: int = nearest_point(to)
+	var ids: PackedInt64Array = _astar.get_id_path(a, b)
+	if ids.is_empty():  # (no dry way there: stay at the start's point)
+		out.append(walk_points[a])
+		return out
+	for id: int in ids:
+		out.append(walk_points[id])
 	out.append(to)
 	return out
 

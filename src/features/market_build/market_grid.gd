@@ -743,19 +743,52 @@ func clear_pieces() -> void:
 	half_cells.clear()
 
 
-## The walk network for customers (PlaceLayout.walk_points / walk_links): the connected walkable cells' centres,
-## linked to their neighbours.
+## D1078 (the owner: "tiles and bridges, once placed, people walk on them too; people can walk anywhere but water"):
+## where people may step: a walkable piece there (a path, a bridge, a pier, the gate), else dry ground nothing solid
+## stands on (a building, a stall, a fence: small things at a cell's side don't count); never water.
+func walk_free(cell: Vector2i) -> bool:
+	if not inside(cell):
+		return false
+	if object_at.has(cell):
+		return (pieces[object_at[cell]].data as BuildPieceData).walkable
+	if ground_at.has(cell) and (pieces[ground_at[cell]].data as BuildPieceData).walkable:
+		return true
+	for u: Variant in half_cells.get(cell, []):
+		if not (pieces[u].data as BuildPieceData).is_small():
+			return false
+	return not (kind(cell) in ["shallow", "deep"])
+
+
+## The walk network for customers (PlaceLayout.walk_points / walk_links, and walk_weights): every cell people may step
+## on reached from the road (D1078: the dry ground too, not only the paths), linked to its neighbours (diagonals where
+## both sides are free); a street costs 1 to cross, grass 1.8, a slope 2.5, so people keep to the streets when they can.
 func walk_network() -> Array:
-	var net: Dictionary = connected()
+	var net: Dictionary = {}
+	if walk_free(ROAD_START):
+		var todo: Array[Vector2i] = [ROAD_START]
+		net[ROAD_START] = true
+		while not todo.is_empty():
+			var c0: Vector2i = todo.pop_back()
+			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var m: Vector2i = c0 + d
+				if not net.has(m) and walk_free(m):
+					net[m] = true
+					todo.append(m)
 	var index: Dictionary = {}
 	var points := PackedVector2Array()
+	var weights := PackedFloat32Array()
 	for c: Vector2i in net:
 		index[c] = points.size()
 		points.append(center(c))
+		weights.append(1.0 if walkable(c) else (2.5 if kind(c) == "slope" else 1.8))
 	var links := PackedInt32Array()
 	for c: Vector2i in net:
 		for n: Vector2i in [Vector2i(1, 0), Vector2i(0, 1)]:
 			if index.has(c + n):
 				links.append(index[c])
 				links.append(index[c + n])
-	return [points, links]
+		for n2: Vector2i in [Vector2i(1, 1), Vector2i(1, -1)]:  # (a diagonal step, round no corner)
+			if index.has(c + n2) and index.has(c + Vector2i(n2.x, 0)) and index.has(c + Vector2i(0, n2.y)):
+				links.append(index[c])
+				links.append(index[c + n2])
+	return [points, links, weights]
