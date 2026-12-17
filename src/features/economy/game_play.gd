@@ -12915,7 +12915,8 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 	if String(t.kind) != "sell_item":
 		_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
 	var prio_item: ItemData = game.items.get(StringName(String(t.get("item", "")))) as ItemData
-	if String(t.kind) == "sell_item" and prio_item != null:
+	# (D1009, the owner: "this kind of task (Make 8 Rope) needs the priority tip too": making and growing ones as well)
+	if String(t.kind) in ["sell_item", "make_item", "grow_item"] and prio_item != null:
 		# D994 (the owner: "a tip: put it in priority, first, clickable, for the selling tasks"; then "put this above the
 		# sale tip"): the helpers grow or make it first; a click opens Priorities on its tab, its card blinking
 		var prio_row := HBoxContainer.new()

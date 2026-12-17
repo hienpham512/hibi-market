@@ -10213,3 +10213,7 @@ its limit (100): off the helpers' first list."). Not run here: the owner checks 
 The owner's screenshot (Sell 22 Yuzu): "reorder it: tips, where to sell, where to make; remove Get it". Its details:
 how to do it, the tips (priority, sale), where to sell (the shops, the storehouse), where to make; no Get it button (the
 ways to get it are under "Where to make"). Not run here: the owner checks it.
+
+## D1009 — The priority tip on making and growing challenges too (17 Dec 2026)
+The owner's screenshot (Make 8 Rope): "this kind of task needs the priority tip as well". The "Make it a priority: your
+helpers grow or make it first" tip (D994) shows on make and grow challenges too, under their Get it. Not run here.
