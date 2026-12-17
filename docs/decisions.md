@@ -10714,3 +10714,12 @@ Mountain tests pass; not run in the game.
 D1070/D1073 checked (tools/smoke/d1073_mountain_work.gd, a copy of the owner's save): hovering a bush shows its ring and
 it stays still; quick clicks bring the tool down on it; cleared, +6 yomogi (bits on the way and the haul); after the
 last click the ring moved to the object under the mouse (hover), as meant.
+
+## D1074 — A path tile only under lanterns and banners (17 Dec 2026)
+The owner: "path tiles can be put anywhere, even where there are objects already". A path tile is checked strictly
+(free placement, D570, is for objects), but 23 small decorations could share a cell with a path (D300, meant for
+lanterns at its edge): benches, barrels, crates, the handcart, planters, pots, the daruma stand, the menu board, the wind
+chimes. Asked, the owner chose: only lanterns and banners. "path" is gone from the other 15 pieces' sits_on
+(data/build and tools/data/build_pieces.py's SITS_ON), so a path tile is refused under them; lanterns, stone lanterns,
+toro and banners keep it. Pieces already placed stay. tests/unit/test_market_quarters.gd: a bench and a path refuse
+each other, a lantern still stands at a path's edge.

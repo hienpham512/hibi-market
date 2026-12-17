@@ -15,6 +15,6 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 2
 icon = "catalog_planter_wood_a"
 on_water = false
-sits_on = PackedStringArray("ground", "path", "deck")
+sits_on = PackedStringArray("ground", "deck")
 base = Vector2(1.27, 0.73)
 tags = PackedStringArray("flowers")
