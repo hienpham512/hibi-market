@@ -15043,7 +15043,7 @@ func _gatherer_turn(who: String) -> void:
 			var node_i: Node3D = forest.piece_nodes[i] if seen != null and i < forest.piece_nodes.size() else null
 			if node_i != null and is_instance_valid(seen):  # (D1060: there first, the work seen, then the gathering)
 				_crew_busy[who] = true
-				await _crew_go_work(forest, seen, node_i, String(find.tool), maxf(3.0, float(t.data.get("seconds", 8))))
+				await _crew_go_work(forest, seen, node_i, String(find.tool), maxf(3.0, float(t.data.get("seconds", 8))), _tool_icon(find))
 				_crew_busy.erase(who)
 			var r: BackendResult = await _staff_ask(&"gather", {"spot": key}, who)
 			if r.accepted:
@@ -15055,7 +15055,12 @@ func _gatherer_turn(who: String) -> void:
 					notify("find", "%s ×%d  ·  %s" % [Icons.name_of(got_id), int(r.data.count), game.staff_name(who)], _to_storehouse(got_id), "", got_id)
 				_show_drop(r)
 				if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
-					_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
+					if place() == forest and not got_id.is_empty():  # (D1089: the find pops and flies, as the player's)
+						var at_f: Vector3 = forest.piece_nodes[i].position + Vector3(0, 1.2, 0)
+						forest.float_pop(at_f, got_id, "+%d" % int(r.data.count))
+						_fly_from(forest, at_f, got_id, "storehouse", int(r.data.count))
+					else:
+						_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
 					_show_orchard(forest)
 			return
 	if not short.is_empty() and _gatherer_told.get(who, "") != "stuck":
@@ -15083,7 +15088,7 @@ var _crew_busy: Dictionary = {}  # who -> true while walking to and working a sp
 
 ## D1060: walks to the spot (beside it, seen side-on), works it with its tool for `secs`; returns when done (or given up
 ## after the walk takes too long, or he is gone).
-func _crew_go_work(p: PlaceBase, c: MarketCharacter, spot_node: Node3D, tool_id: String, secs: float) -> void:
+func _crew_go_work(p: PlaceBase, c: MarketCharacter, spot_node: Node3D, tool_id: String, secs: float, icon: String = "") -> void:
 	_crew_to(p, String(_forest_crew.find_key(c)), spot_node, "")
 	var goal: Vector3 = c.waypoints[c.waypoints.size() - 1] if not c.waypoints.is_empty() else c.position
 	var waited: float = 0.0
@@ -15097,7 +15102,16 @@ func _crew_go_work(p: PlaceBase, c: MarketCharacter, spot_node: Node3D, tool_id:
 	c.face_point = spot_node.position
 	c.remove_meta(&"resting")
 	GATHER_WORK.start(c, tool_id, spot_node, p, secs)
-	await get_tree().create_timer(secs).timeout
+	# D1089 (the owner: "the helper's gathering doesn't show the animation the player's does"): the tool's picture comes
+	# down on the spot, the spot shaking, as when the player clears it, again and again while he works
+	var worked: float = 0.0
+	while worked < secs and is_instance_valid(spot_node) and is_instance_valid(c) and place() == p:
+		if not icon.is_empty():
+			_tool_work(spot_node, icon)
+		await get_tree().create_timer(minf(2.4, secs - worked)).timeout
+		worked += 2.4
+	if worked < secs:
+		await get_tree().create_timer(secs - worked).timeout
 const GATHER_WORK: GDScript = preload("res://src/world/characters/gather_work.gd")  # (D1059; by path: a new class)
 
 
@@ -15332,6 +15346,22 @@ func _mountain_ring_tick() -> void:
 		mv.hide_progress()
 
 
+## D1089 (the owner: "clearing the mountain should show the same animation as the forest"): a click plays the
+## forest's whole stroke of the tool (_tool_work: three blows, the object shaking); one at a time on an object, the held
+## swings' single strokes between.
+func _mountain_tool_work(mv: MountainView, area: int, index: int) -> void:
+	var node: Node3D = mv._nodes.get("o:%d:%d" % [area, index]) as Node3D
+	if node == null or not is_instance_valid(node) or node.has_meta(&"tool_working"):
+		_tool_strike(mv, area, index)
+		return
+	var o: Dictionary = MountainClear.objects(area)[index]
+	node.set_meta(&"tool_working", true)
+	_strike_at = Time.get_ticks_msec() / 1000.0 + 0.9  # (no single strokes over it)
+	await _tool_work(node, String(MountainClear.KINDS[String(o.kind)].tool))
+	if is_instance_valid(node):
+		node.remove_meta(&"tool_working")
+
+
 ## One stroke of the object's tool on it (its picture brought down once, the object shaking), at most 4 a second.
 func _tool_strike(mv: MountainView, area: int, index: int) -> void:
 	var now_s: float = Time.get_ticks_msec() / 1000.0
@@ -15396,7 +15426,7 @@ func _mountain_press(at: Vector2) -> bool:
 	else:
 		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0}
 	_sound(&"knock")
-	_tool_strike(mv, int(mh[1]), int(mh[2]))  # (D1070)
+	_mountain_tool_work(mv, int(mh[1]), int(mh[2]))  # (D1089: the forest's animation)
 	_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 	return true
 
@@ -15416,7 +15446,7 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 				return
 			_hold = {"area": area, "index": index, "carry": 0.0, "sent_t": 0.0}
 			_sound(&"knock")
-			_tool_strike(mv, area, index)  # (D1070)
+			_mountain_tool_work(mv, area, index)  # (D1089: the forest's animation)
 			_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 		"chest":
 			var r: BackendResult = await ask(&"mountain_chest", {"area": int(mh[1])})

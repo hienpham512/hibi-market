@@ -10837,3 +10837,15 @@ rounds and their shifts follow the paused clock (D1053); nothing makes up for ti
 finished before the first run exited); ~6 s closed, none gathered in it.
 And: "Fill shelf too tries not to stock what the other shops of the same kind sell": _restock_all puts the goods the
 kind's other shops list or shelve (D1086's _siblings_goods) after the rest, into places left over only. Parsed.
+
+## D1089 — The player's tool animation for the gatherers and the mountain; the mountain map like the land office's
+The owner (17 Dec 2026): "the helper gathering trees, rocks in the forest doesn't show the animation the player's does;
+the same when the player clears the mountain; and the town hall's mountain map should be real, like the land office's".
+- A gatherer at work in view: over his own tool (GatherWork) the player's animation (_tool_work: the tool's picture
+  brought down on the spot three times, the spot shaking) again and again while he works; the find pops and flies to
+  the storehouse as the player's does.
+- The mountain: a click plays the forest's whole _tool_work on the object (one at a time on it); held swings keep their
+  single strokes between.
+- MountainMap: zooms (the wheel, round the mouse) and pans (a drag) like the land office's; the areas as its plots are:
+  dashed outlines and light washes over the photo (the trees, rocks and path showing), a paper label each, the compass.
+  Checked on the owner's save (tools/smoke/d1069_mountain_map.gd).

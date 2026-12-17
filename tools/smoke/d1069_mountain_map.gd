@@ -6,7 +6,6 @@ var out_dir: String = ""
 
 
 func _initialize() -> void:
-	root.get_node("SaveSystem").save_dir = "user://load_probe/"
 	out_dir = OS.get_environment("SHOT_DIR")
 	change_scene_to_file("res://src/features/places/places.tscn")
 
