@@ -10133,3 +10133,10 @@ changes only when a card is actually picked".
 - PackPick: face up with Start and ✕; Start shuffles; the pick asks the claim (the rules draw and give the pack then);
   ✕ before a pick closes with nothing claimed (the pack still waits); its subtitle says what it is for.
 Not run here: the owner tests it in the editor.
+
+## D998 — Parasols whole when zoomed out (17 Dec 2026)
+The owner's screenshot (a stall's big parasol, zoomed out: a pink disc in white wedges): "bug UI when zoomed out, the
+umbrella looks like this". D955's mesh merge joined a stall's parasol with its other parts and made the merged mesh's
+far versions (generate_lods), which collapsed the thin cone. MeshMerge.KEEP now keeps Parasol, PaperParasol, Umbrella
+and Wagasa parts as their own meshes, as before the merge (Canopy… was already kept by "Can"); the merge cache's version
+goes to 2, so cached stalls are built again. A few more draw calls a stall. Not run here: the owner checks it.

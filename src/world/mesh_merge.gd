@@ -17,13 +17,16 @@ static var _made: Dictionary = {}
 ## parts (their model file, mesh, surface and place): the next start reads it back instead. A changed model file (its
 ## date), another game version or another CACHE_VERSION makes new names; old versions' folders are removed.
 const CACHE_ROOT: String = "user://mesh_cache/"
-const CACHE_VERSION: int = 1
+const CACHE_VERSION: int = 2  # (2, D998: parasols kept out of the merge)
 static var disk_cache: bool = true
 static var _cache_dir: String = ""
 static var _file_times: Dictionary = {}  # model file -> its modified time (asked once a session)
 static var _writes: Array[int] = []  # the cache writes still going (waited for before the game closes)
 
-const KEEP: Array[String] = ["Daikon", "Rice", "Can", "Spout", "Hoe", "Emblem", "NameSign", "Anim", "Mascot", "RoofIcon"]  # (polish-04 #22: an animal's moving parts)
+const KEEP: Array[String] = ["Daikon", "Rice", "Can", "Spout", "Hoe", "Emblem", "NameSign", "Anim", "Mascot", "RoofIcon",
+	# (D998, the owner: "zoomed out, the umbrella looks broken": a parasol's thin cone, merged, got the merge's own
+	# simplified far meshes (generate_lods) and fell into wedges; kept as its own mesh, as before the merge)
+	"Parasol", "PaperParasol", "Umbrella", "Wagasa"]  # (polish-04 #22: an animal's moving parts)
 
 
 static func _kept(n: String) -> bool:
