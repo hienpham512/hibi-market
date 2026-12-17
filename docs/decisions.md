@@ -10623,3 +10623,5 @@ and only it goes. Checked: an animal on screen wanders (off screen they wait, to
 run 4–6 m (no jump) and the next ends the chase; a missed bug flies to a tree 4.5 m off ("It flew to another tree!")
 and its own tree stays. Livelier: a wild animal walks more often (75%), pauses 1.2–3.5 s, rarely naps (3.9 m in 20 s,
 was 2.1).
+D1041 checked (tools/smoke/d1041_bench_sit.gd, a copy of the owner's save): on an open market bench (seat top 0.42),
+Mother Nekomata's drop is 0.197 (Hana's 0.421, as POSE_HEIGHT was): she sits on the seat, no longer through it.
