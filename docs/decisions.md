@@ -10527,3 +10527,13 @@ The owner's screenshot ("Day 5 is over" behind the title menu): "no pop-up or mo
 it should show after". The queued cards (_show_overlay: the day's end, level, story, packs…) and the guides wait while
 the title menu is up (GamePlay._held_back: building, D1011, or the title), then come one by one after Continue.
 Parsed; not run.
+
+## D1053 — The game stands still while it is closed (17 Dec 2026)
+The owner (orders "ran out: they left sad" after the game was closed): "the game must stop completely every time the
+player closes or quits: every cooldown; check everything". Rather than each timer on its own: the game keeps
+closed_total (seconds spent closed, summed; saved) and saved_real (the real UTC of the last save). On load the time
+since the last save is added, and UtcClock.now() (every timer: crops, making, animals, trees, orders and offers,
+cooldowns, staff contracts and wages, rushes, packs, the market's days) and GameClock (the time of day) leave it out:
+everything goes on from where it was. A save from before this measures from its saved_at; a new game starts at 0
+(places.gd resets the clock). The market's sales while away (counted from saved_at) are therefore nothing now: the
+market is closed while the game is. Tests: tests/unit/test_closed_clock.gd; all 476 pass.

@@ -114,6 +114,8 @@ var helpers_first: Array = []  # goods the helpers do before anything else (D817
 var chapter_gifts: Array = []  # chapters whose starting gift was given (D1022)
 var helpers_first_limit: Dictionary = {}  # good -> how many to make before it stops being first (D1003; 0 none)
 var helpers_first_made: Dictionary = {}  # good -> how many gained since it was marked first (D1042)
+var closed_total: int = 0  # seconds the game has spent closed, summed: its clock stands still then (D1053)
+var saved_real: int = 0    # the real UTC of the last save (D1053)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
 var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
 var donations: Dictionary = {}  # temple uid -> {coins, kokoro, items, prayers} (D830)
@@ -721,6 +723,8 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
 	"helpers_first_limit": {},  # a marked good's "until": how many made since marked ends it (D1003, D1042)
 	"helpers_first_made": {},   # a marked good: how many gained since it was marked (D1042)
+	"closed_total": 0,      # seconds the game has spent closed, summed: the game's clock stands still then (D1053)
+	"saved_real": 0,        # the real UTC of the last save (how long it was closed is measured from it) (D1053)
 	"chapter_gifts": [],    # chapters whose starting gift was given (D1022)
 	"level_rewards": [],    # reward levels 13–20 claimed (D820)
 	"island": {},           # the Lighthouse Island's restoration (D823)
@@ -735,6 +739,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 
 
 func to_dict() -> Dictionary:
+	saved_real = UtcClock.real_now()  # (D1053)
 	var d: Dictionary = _base_dict()
 	for k: String in EXTRA_DEFAULTS:
 		d[k] = get(k)
@@ -761,6 +766,16 @@ func from_dict(d: Dictionary) -> void:
 	for k: String in EXTRA_DEFAULTS:
 		var dv: Variant = EXTRA_DEFAULTS[k]
 		set(k, d[k] if d.has(k) else (dv.duplicate(true) if dv is Array or dv is Dictionary else dv))
+	# D1053 (the owner: "the game must stop completely every time the player closes or quits: every cooldown"): the
+	# time since the last save (it was closed) is added to the closed total, and the game's clock leaves it out: every
+	# timer, cooldown, order, crop, staff contract and the time of day go on from where they were. A save from before
+	# this measures from its saved_at (the real time then).
+	var last_real: int = saved_real if saved_real > 0 else int(d.get("saved_at", 0)) + closed_total
+	var real: int = UtcClock.real_now()
+	if last_real > 1_500_000_000 and real > last_real:  # (a real time: tests' fixed clocks count small numbers)
+		closed_total += real - last_real
+	saved_real = real
+	apply_closed_time()
 	coins = int(d.get("coins", coins))
 	fox = int(d.get("fox", fox))
 	xp = int(d.get("xp", xp))
@@ -948,6 +963,14 @@ func set_tilled(key: String, on: bool) -> void:
 		untilled.erase(key)
 	else:
 		untilled[key] = true
+
+
+## D1053: the game's clocks (UtcClock for every timer, GameClock for the time of day) leave out the time it was closed.
+func apply_closed_time() -> void:
+	UtcClock.closed_seconds = closed_total
+	var clock: Node = Engine.get_main_loop().root.get_node_or_null("GameClock") if Engine.get_main_loop() is SceneTree else null
+	if clock != null:
+		clock.set(&"closed_seconds", float(closed_total))
 
 
 ## D627: the clock and the market's days follow the player's moved time.

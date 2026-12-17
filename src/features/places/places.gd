@@ -55,6 +55,7 @@ func _ready() -> void:
 	game = GameState.new()
 	game.name = "GameState"
 	add_child(game)
+	game.apply_closed_time()  # (D1053: a new game's clock starts with no closed time; a loaded one sets its own)
 	var args: Array = Array(OS.get_cmdline_user_args())
 	_keep_speed = args.has("--keep-speed")
 	Engine.max_fps = 0 if _keep_speed else PLAY_FPS
