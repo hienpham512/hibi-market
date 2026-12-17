@@ -842,6 +842,12 @@ func _building_now() -> bool:
 	return (builder != null and builder.active) or (build != null and build.active)
 
 
+## D1052 (the owner: "no pop-up or modal behind the title menu when entering the game: they show after"): cards and
+## guides wait while building (D1011) or while the title menu is up.
+func _held_back() -> bool:
+	return _building_now() or (places != null and places.title != null and is_instance_valid(places.title))
+
+
 ## Scenes and cards one at a time (never two over each other): each waits for the one before to close.
 var _overlay_busy: bool = false
 signal _overlay_done
@@ -855,7 +861,7 @@ func _show_overlay(node: Node, done: Signal) -> void:
 	_overlay_busy = true
 	# D1011 (the owner: "pop-ups don't show in build mode: after the player closes it, one by one"): it waits while
 	# building (the market's or the farm's), then shows; the next waits for it to close (as before)
-	while _building_now():
+	while _held_back():
 		await get_tree().create_timer(0.3).timeout
 	await get_tree().create_timer(0.2).timeout  # (the action that caused it gets to say how long it plays)
 	while Time.get_ticks_msec() < _hold_until:
@@ -18426,7 +18432,7 @@ func guide(id: String) -> void:
 	game.save_game()
 	var g: GuideData = Guides.get_guide(id)
 	await get_tree().create_timer(0.35).timeout  # (what was clicked opens first; the guide comes over it)
-	while _overlay_busy or _building_now():  # (after a level card or story scene; D1011: not while building)
+	while _overlay_busy or _held_back():  # (after a level card or story scene; D1011, D1052: not while building or at the title)
 		if _overlay_busy:
 			await _overlay_done
 		else:

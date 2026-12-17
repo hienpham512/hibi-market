@@ -10521,3 +10521,9 @@ air: a cooldown for feeding; they say they're hungry, or want a pat, when the co
 - Over each pet a small marker: the food it would eat when it may be fed, else a heart when it may be petted, nothing
   while it rests.
 tests/unit/test_catch.gd: full refuses a second meal, the farm's cat eats. Tests pass.
+
+## D1052 — Nothing pops up behind the title menu (17 Dec 2026)
+The owner's screenshot ("Day 5 is over" behind the title menu): "no pop-up or modal behind this when entering the game:
+it should show after". The queued cards (_show_overlay: the day's end, level, story, packs…) and the guides wait while
+the title menu is up (GamePlay._held_back: building, D1011, or the title), then come one by one after Continue.
+Parsed; not run.
