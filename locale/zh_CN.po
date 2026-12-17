@@ -4341,6 +4341,12 @@ msgstr "%s后回来。"
 msgid "It eats one crop from your storehouse."
 msgstr "它会吃掉仓库里的一个作物。"
 
+msgid "It flew off over the trees."
+msgstr "它飞过树梢走了。"
+
+msgid "It flew to another tree! After it."
+msgstr "它飞到另一棵树上了！快追。"
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "它在工坊里有自己的位置，和正在做的东西同时进行。"
 
@@ -4349,9 +4355,6 @@ msgstr "会发光，照亮周围的房间。"
 
 msgid "It got away."
 msgstr "它跑掉了。"
-
-msgid "It got away… but it left something behind."
-msgstr "它跑掉了……但留下了些东西。"
 
 msgid "It grows back in %s."
 msgstr "%s 后长回来。"
@@ -4377,14 +4380,23 @@ msgstr "风大：轻便座椅和阳伞不能用。"
 msgid "It joins your field at once: till it and plant it."
 msgstr "它会立刻并入你的田地：翻土并种植。"
 
+msgid "It left something behind."
+msgstr "它留下了点东西。"
+
 msgid "It needs"
 msgstr "所需"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "需要照料才能再次结果，在那之前不会结果。"
 
-msgid "It ran off and hid! Try again."
-msgstr "它跑去躲起来了！再试一次。"
+msgid "It ran into the cave."
+msgstr "它跑进洞里了。"
+
+msgid "It ran off and hid! After it."
+msgstr "它跑开躲起来了！快追。"
+
+msgid "It ran off into the undergrowth."
+msgstr "它跑进灌木丛里了。"
 
 msgid "It takes"
 msgstr "需要"
@@ -5975,6 +5987,9 @@ msgstr "买下后围栏会向外扩：可以放田地、棚舍、树木和装饰
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "买下后可在这块水面放东西；该水域的第一块还会开放钓鱼。"
+
+msgid "One at a time: you're after the %s."
+msgstr "一次一只：你正在追%s。"
 
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
@@ -9782,6 +9797,9 @@ msgstr "前"
 
 msgid "all ready in %s"
 msgstr "全部%s后"
+
+msgid "animal"
+msgstr "动物"
 
 msgid "animals"
 msgstr "只动物"

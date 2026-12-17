@@ -4341,6 +4341,12 @@ msgstr "%s 후에 돌아와요."
 msgid "It eats one crop from your storehouse."
 msgstr "창고의 작물 하나를 먹어요."
 
+msgid "It flew off over the trees."
+msgstr "나무 위로 날아가 버렸어요."
+
+msgid "It flew to another tree! After it."
+msgstr "다른 나무로 날아갔어요! 쫓아가요."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "공방에서 만들고 있는 것과 별도로 자기 자리에서 만들어집니다."
 
@@ -4349,9 +4355,6 @@ msgstr "빛나며 주변 방을 밝혀요."
 
 msgid "It got away."
 msgstr "도망쳤어요."
-
-msgid "It got away… but it left something behind."
-msgstr "도망쳤어요… 하지만 무언가 남기고 갔어요."
 
 msgid "It grows back in %s."
 msgstr "%s 뒤에 다시 자라요."
@@ -4377,14 +4380,23 @@ msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
 msgid "It joins your field at once: till it and plant it."
 msgstr "바로 밭에 합쳐져요: 갈고 심으세요."
 
+msgid "It left something behind."
+msgstr "뭔가 남기고 갔어요."
+
 msgid "It needs"
 msgstr "필요한 것"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "다시 열매를 맺으려면 돌봄이 필요해요. 그때까지 열매가 없어요."
 
-msgid "It ran off and hid! Try again."
-msgstr "도망가서 숨었어요! 다시 해 봐요."
+msgid "It ran into the cave."
+msgstr "동굴로 도망쳤어요."
+
+msgid "It ran off and hid! After it."
+msgstr "도망가서 숨었어요! 쫓아가요."
+
+msgid "It ran off into the undergrowth."
+msgstr "덤불 속으로 도망쳤어요."
 
 msgid "It takes"
 msgstr "필요한 것"
@@ -5975,6 +5987,9 @@ msgstr "사면 울타리가 넓어집니다: 밭, 우리, 나무, 장식을 놓�
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "사면 이 구역에 물건을 놓을 수 있어요. 그 물가의 첫 구역은 낚시도 열려요."
+
+msgid "One at a time: you're after the %s."
+msgstr "한 번에 하나씩: 지금은 %s을(를) 쫓고 있어요."
 
 msgid "One more from each gathering"
 msgstr "채집할 때마다 하나 더"
@@ -9782,6 +9797,9 @@ msgstr "전"
 
 msgid "all ready in %s"
 msgstr "전부 %s 후"
+
+msgid "animal"
+msgstr "동물"
 
 msgid "animals"
 msgstr "마리"

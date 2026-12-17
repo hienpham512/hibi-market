@@ -4341,6 +4341,12 @@ msgstr "Вернётся через %s."
 msgid "It eats one crop from your storehouse."
 msgstr "Съедает один урожай со склада."
 
+msgid "It flew off over the trees."
+msgstr "Улетел за деревья."
+
+msgid "It flew to another tree! After it."
+msgstr "Перелетел на другое дерево! За ним."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Он получает своё место в мастерской, рядом с тем, что там делается."
 
@@ -4349,9 +4355,6 @@ msgstr "Светится и освещает комнату вокруг."
 
 msgid "It got away."
 msgstr "Убежал."
-
-msgid "It got away… but it left something behind."
-msgstr "Убежал… но кое-что оставил."
 
 msgid "It grows back in %s."
 msgstr "Отрастёт через %s."
@@ -4377,14 +4380,23 @@ msgstr "Ветрено: лёгкие сиденья и зонтики не ис�
 msgid "It joins your field at once: till it and plant it."
 msgstr "Она сразу становится частью поля: вскопайте и посадите."
 
+msgid "It left something behind."
+msgstr "Он что-то оставил."
+
 msgid "It needs"
 msgstr "Нужно"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Нужен уход, прежде чем снова будет урожай: до тех пор плодов нет."
 
-msgid "It ran off and hid! Try again."
-msgstr "Убежал и спрятался! Ещё раз."
+msgid "It ran into the cave."
+msgstr "Убежал в пещеру."
+
+msgid "It ran off and hid! After it."
+msgstr "Убежал и спрятался! За ним."
+
+msgid "It ran off into the undergrowth."
+msgstr "Убежал в заросли."
 
 msgid "It takes"
 msgstr "Нужно"
@@ -5975,6 +5987,9 @@ msgstr "Купите — и забор отодвинется: ставьте т
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Купив, можно ставить вещи на этом участке; первый участок воды открывает и рыбалку."
+
+msgid "One at a time: you're after the %s."
+msgstr "По одному: вы гонитесь за: %s."
 
 msgid "One more from each gathering"
 msgstr "Ещё один с каждого сбора"
@@ -9782,6 +9797,9 @@ msgstr "назад"
 
 msgid "all ready in %s"
 msgstr "всё готово через %s"
+
+msgid "animal"
+msgstr "животное"
 
 msgid "animals"
 msgstr "животных"

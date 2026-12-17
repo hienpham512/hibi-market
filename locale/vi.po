@@ -4341,6 +4341,12 @@ msgstr "Quay lại sau %s."
 msgid "It eats one crop from your storehouse."
 msgstr "Nó ăn một nông sản trong kho."
 
+msgid "It flew off over the trees."
+msgstr "Nó bay qua ngọn cây mất rồi."
+
+msgid "It flew to another tree! After it."
+msgstr "Nó bay sang cây khác! Đuổi theo."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Nó có chỗ riêng trong xưởng, bên cạnh những thứ đang làm."
 
@@ -4349,9 +4355,6 @@ msgstr "Nó phát sáng và chiếu sáng căn phòng xung quanh."
 
 msgid "It got away."
 msgstr "Nó chạy mất rồi."
-
-msgid "It got away… but it left something behind."
-msgstr "Nó chạy mất… nhưng để lại thứ gì đó."
 
 msgid "It grows back in %s."
 msgstr "Mọc lại sau %s."
@@ -4377,14 +4380,23 @@ msgstr "Trời gió: không dùng được ghế nhẹ và dù che."
 msgid "It joins your field at once: till it and plant it."
 msgstr "Nó nhập ngay vào ruộng: xới đất và gieo trồng."
 
+msgid "It left something behind."
+msgstr "Nó để lại thứ gì đó."
+
 msgid "It needs"
 msgstr "Cần"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Cần chăm sóc trước khi ra quả lại: đến lúc đó sẽ không có quả."
 
-msgid "It ran off and hid! Try again."
-msgstr "Nó chạy đi trốn! Thử lại nào."
+msgid "It ran into the cave."
+msgstr "Nó chạy vào hang rồi."
+
+msgid "It ran off and hid! After it."
+msgstr "Nó chạy trốn rồi! Đuổi theo."
+
+msgid "It ran off into the undergrowth."
+msgstr "Nó chạy vào bụi rậm rồi."
 
 msgid "It takes"
 msgstr "Cần"
@@ -5975,6 +5987,9 @@ msgstr "Khi đã mua, hàng rào mở rộng: đặt ruộng, chuồng, cây và
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Khi đã mua, có thể đặt đồ lên phần này; phần đầu tiên của vùng nước còn mở việc câu cá."
+
+msgid "One at a time: you're after the %s."
+msgstr "Từng con một: bạn đang đuổi %s."
 
 msgid "One more from each gathering"
 msgstr "Thêm một mỗi lần thu nhặt"
@@ -9782,6 +9797,9 @@ msgstr "trước"
 
 msgid "all ready in %s"
 msgstr "xong hết sau %s"
+
+msgid "animal"
+msgstr "con vật"
 
 msgid "animals"
 msgstr "con vật"

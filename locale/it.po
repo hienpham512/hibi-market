@@ -4341,6 +4341,12 @@ msgstr "Torna tra %s."
 msgid "It eats one crop from your storehouse."
 msgstr "Mangia un raccolto del tuo magazzino."
 
+msgid "It flew off over the trees."
+msgstr "È volato via sopra gli alberi."
+
+msgid "It flew to another tree! After it."
+msgstr "È volato su un altro albero! Inseguilo."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Ha un posto tutto suo nel laboratorio, accanto a ciò che si sta facendo."
 
@@ -4349,9 +4355,6 @@ msgstr "Brilla e illumina la stanza intorno."
 
 msgid "It got away."
 msgstr "È scappato."
-
-msgid "It got away… but it left something behind."
-msgstr "È scappato… ma ha lasciato qualcosa."
 
 msgid "It grows back in %s."
 msgstr "Ricresce tra %s."
@@ -4377,14 +4380,23 @@ msgstr "C'è vento: sedili leggeri e ombrelloni non si possono usare."
 msgid "It joins your field at once: till it and plant it."
 msgstr "Si unisce subito al campo: zappalo e pianta."
 
+msgid "It left something behind."
+msgstr "Ha lasciato qualcosa."
+
 msgid "It needs"
 msgstr "Serve"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Ha bisogno di cure prima di dare frutti di nuovo: fino ad allora, niente."
 
-msgid "It ran off and hid! Try again."
-msgstr "È scappato a nascondersi! Riprova."
+msgid "It ran into the cave."
+msgstr "È corso nella grotta."
+
+msgid "It ran off and hid! After it."
+msgstr "È scappato a nascondersi! Inseguilo."
+
+msgid "It ran off into the undergrowth."
+msgstr "È fuggito nel sottobosco."
 
 msgid "It takes"
 msgstr "Serve"
@@ -5975,6 +5987,9 @@ msgstr "Una volta tua, il recinto si allarga: mettici campi, recinti, alberi e d
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Una volta tua, puoi mettere oggetti su questa parte; la prima parte di un'acqua apre anche la pesca."
+
+msgid "One at a time: you're after the %s."
+msgstr "Uno alla volta: stai inseguendo: %s."
 
 msgid "One more from each gathering"
 msgstr "Uno in più a ogni raccolta"
@@ -9782,6 +9797,9 @@ msgstr "fa"
 
 msgid "all ready in %s"
 msgstr "tutto pronto tra %s"
+
+msgid "animal"
+msgstr "animale"
 
 msgid "animals"
 msgstr "animali"

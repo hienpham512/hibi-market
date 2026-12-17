@@ -8498,6 +8498,9 @@ func _vanish(node: Node3D) -> void:
 		node.scale = rest  # (its own size back for when it returns: an animal stays 3x, D512)
 		if node.has_meta(&"home"):  # (a chased animal comes back where it lives)
 			node.position = node.get_meta(&"home")
+		var mo: AnimalMotion = _motion_of(node)  # (D1055: its model too, from wherever it ran)
+		if mo != null:
+			mo.go_home()
 		node.remove_meta(&"vanishing"))
 
 
@@ -8505,6 +8508,20 @@ func _vanish(node: Node3D) -> void:
 # gets away; caught, keep it as a pet or sell it") ---------------------------------------------------------------------
 
 var _chasing: bool = false
+## D1055 (the owner: "caught one by one"): the animal being chased now (others wait until it is caught or gets away, or
+## the player leaves it alone for a while)
+var _chase_node: Node3D
+var _chase_until: float = 0.0
+const CHASE_HOLD: float = 25.0
+
+
+## The model that moves for an animal's spot (its own model, the live one, or the bug on its tree), with its motion.
+func _motion_of(node: Node3D) -> AnimalMotion:
+	for path: String in ["Live/AnimalMotion", "AnimalMotion", "Bug/AnimalMotion"]:
+		var m := node.get_node_or_null(path) as AnimalMotion
+		if m != null:
+			return m
+	return null
 
 
 func _chase(p: PlaceBase, index: int) -> void:
@@ -8515,37 +8532,143 @@ func _chase(p: PlaceBase, index: int) -> void:
 	if left > 0:
 		hud.toast(tr("It comes back in %s.") % OrderRings.time_text(left))
 		return
-	_chasing = true
 	var node: Node3D = p.piece_nodes[index]
+	var now_s: float = Time.get_ticks_msec() / 1000.0
+	if _chase_node != null and is_instance_valid(_chase_node) and _chase_node != node and _chase_node.visible and now_s < _chase_until:
+		var after: ForestFindData = _chase_node.get_meta(&"chase_find", null) as ForestFindData
+		hud.toast(tr("One at a time: you're after the %s.") % (tr(after.display_name) if after != null else tr("animal")))
+		return
+	_chasing = true
 	var r: BackendResult = await ask(&"chase", {"spot": key})
-	_chasing = false
 	if not r.accepted:
+		_chasing = false
 		_show_drop(r)
 		return
 	var find: ForestFindData = _find_by_id(String(r.data.find))
-	if r.data.has("fled"):  # (it dashes off and hides: try again)
+	_chase_node = node
+	node.set_meta(&"chase_find", find)
+	_chase_until = now_s + CHASE_HOLD
+	var mo: AnimalMotion = _motion_of(node)
+	var body: Node3D = mo.model if mo != null else node
+	var bug: bool = mo != null and mo.bug
+	if r.data.has("fled"):  # (it runs off and hides, or a bug flies to another tree: after it again)
 		_sound(&"click")
-		hud.toast(tr("It ran off and hid! Try again."))
-		_dash(p, node)
+		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
+		hud.toast(tr("It flew to another tree! After it.") if bug else tr("It ran off and hid! After it."))
+		await _run_off(p, node, mo, bug, false)
+		_chasing = false
 		return
 	if r.data.has("escaped"):
-		_vanish(node)
 		_sound(&"click")
-		if int(r.data.count) > 0:
-			hud.toast(tr("It got away… but it left something behind."))
-			p.float_pop(node.position + Vector3(0, 1.2, 0), String(r.data.item), "+1")
-			_fly_from(p, node.position + Vector3(0, 1.2, 0), String(r.data.item), "storehouse", 1)
+		var where: String = tr("It flew off over the trees.") if bug else (tr("It ran into the cave.") if p.place_id == &"mountain" else tr("It ran off into the undergrowth."))
+		await _run_off(p, node, mo, bug, true)
+		_chase_node = null
+		_chasing = false
+		if bug:  # (the spot is its tree: only the bug goes, the tree stays)
+			_show_orchard(p)
 		else:
-			hud.toast(tr("It got away."))
+			_vanish(node)
+		if int(r.data.count) > 0:
+			hud.toast(where + " " + tr("It left something behind."))
+			var at0: Vector3 = node.position + Vector3(0, 1.2, 0)
+			p.float_pop(at0, String(r.data.item), "+1")
+			_fly_from(p, at0, String(r.data.item), "storehouse", 1)
+		else:
+			hud.toast(where + " " + tr("It got away."))
 		return
+	_chase_node = null
+	_chasing = false
 	_sound(&"chime")  # (caught: after the rules said yes)
-	_vanish(node)
-	var at: Vector3 = node.position + Vector3(0, 1.2, 0)
+	var at: Vector3 = p.to_local(body.global_position) + Vector3(0, 1.2, 0)
+	if bug:
+		_show_orchard(p)
+	else:
+		_vanish(node)
 	if int(r.data.count) > 0:
 		p.float_pop(at, String(r.data.item), "+%d" % int(r.data.count))
 		_fly_from(p, at, String(r.data.item), "storehouse", int(r.data.count))
-	if find != null:
+	if find != null and not bool(r.data.get("bug", false)):
 		open_catch(find)
+
+
+## D1055 (the owner: "they run, not teleport; into the cave means it got away; a bug jumps to another tree"): the
+## animal runs (its walk at a run) a few metres away from the player and stops, watchful; one that gets away runs into
+## the mountain's cave, or off into the woods; a bug flies in an arc to another tree, or away over the trees.
+func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: bool) -> void:
+	if mo == null or mo.model == null:
+		if not away:
+			_dash(p, node)
+		return
+	var body: Node3D = mo.model
+	var from: Vector3 = body.global_position
+	var cam: Camera3D = p.get_viewport().get_camera_3d()
+	var off := Vector3(from.x - cam.global_position.x, 0, from.z - cam.global_position.z).normalized() if cam != null else Vector3.FORWARD
+	var to: Vector3
+	if bug:
+		var tree: Vector3 = Vector3.INF if away else _other_tree(p, node, from)
+		if tree == Vector3.INF:  # (away: up and off over the trees)
+			to = from + off * 9.0 + Vector3.UP * 7.0
+		else:
+			to = tree
+	elif away and p.place_id == &"mountain" and WILD_SITES.has(&"mountain"):  # (into the cave's mouth)
+		var mouth: Vector2 = WILD_SITES[&"mountain"][0]
+		to = p.to_global(Vector3(mouth.x, 0.0, mouth.y))
+		if Vector2(to.x - from.x, to.z - from.z).length() > 45.0:
+			to = from + off.rotated(Vector3.UP, randf_range(-0.6, 0.6)) * 14.0
+	else:
+		var a: float = randf_range(-0.9, 0.9)  # (away from the player, a little to one side)
+		to = from + off.rotated(Vector3.UP, a) * (randf_range(4.5, 7.0) if not away else 14.0)
+	if not bug and p.terrain != null:
+		var local_to: Vector3 = p.to_local(to)
+		to.y = p.to_global(Vector3(local_to.x, p.terrain.height(local_to.x, local_to.z), local_to.z)).y
+	if UiMotion.is_reduced():
+		body.global_position = to
+		return
+	_dust(p, p.to_local(from))
+	mo.run_to(to, 6.0 if bug else (4.5 if not away else 5.5))
+	var waited: float = 0.0
+	while is_instance_valid(mo) and mo.model != null and waited < 4.0:  # (until it is there, or 4 s at most)
+		var done: bool = false
+		mo.ran.connect(func() -> void: done = true, CONNECT_ONE_SHOT)
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+		if done or body.global_position.distance_to(to) < 0.4:
+			break
+	if not bug and not away and is_instance_valid(body):
+		_dust(p, p.to_local(body.global_position))
+
+
+## A puff of dust where an animal sets off or stops (the woods' floor kicked up).
+func _dust(p: PlaceBase, at: Vector3) -> void:
+	for i: int in 5:
+		var a: float = i * TAU / 5.0
+		p.float_text(at + Vector3(cos(a) * 0.3, 0.2, sin(a) * 0.3), "·", Color(0.78, 0.7, 0.56, 0.8))
+
+
+## D1055: another old tree near a bug, where it lands: the nearest other critter tree or woods tree 4–15 m away
+## (INF if none): on its trunk, on the camera's side.
+func _other_tree(p: PlaceBase, own: Node3D, from: Vector3) -> Vector3:
+	var best := Vector3.INF
+	var best_d: float = INF
+	for i: int in p.layout.pieces.size():
+		if i >= p.piece_nodes.size() or p.piece_nodes[i] == null or p.piece_nodes[i] == own:
+			continue
+		var piece: PlacePiece = p.layout.pieces[i]
+		var g: String = MarketRules.group_of(piece) if piece.kind == PlacePiece.Kind.GATHER else MarketRules.clearing_group(piece)
+		if not g in ["critter", "wood", "tree"]:
+			continue
+		var n: Node3D = p.piece_nodes[i]
+		if not n.is_visible_in_tree():
+			continue
+		var d: float = Vector2(n.global_position.x - from.x, n.global_position.z - from.z).length()
+		if d >= 4.0 and d <= 15.0 and d < best_d:
+			best_d = d
+			best = n.global_position
+	if best == Vector3.INF:
+		return best
+	var cam: Camera3D = p.get_viewport().get_camera_3d()
+	var side := Vector3(cam.global_position.x - best.x, 0, cam.global_position.z - best.z).normalized() if cam != null else Vector3.BACK
+	return best + side * 0.45 + Vector3.UP * 1.3
 
 
 func _find_by_id(id: String) -> ForestFindData:
@@ -9596,7 +9719,7 @@ func _show_orchard(p: PlaceBase) -> void:
 					node.set_meta(&"big", true)
 					node.scale *= 3.0
 				if grown:  # (polish-04 #22: the animal that is there now, alive: its own model and motion)
-					_live_at(p, node, MarketRules.forest_find(game, key), piece, 2.5 if group == "animal" else 3.0)
+					_live_at(p, node, MarketRules.forest_find(game, key), piece, 5.0 if group == "animal" else 4.0)  # (D1055: farther)
 			if group == "critter":  # (polish-04 #22: the bug on its tree, fluttering, while it is there)
 				_bug_at(node, MarketRules.forest_find(game, key) if grown else null)
 			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and group == "critter" and p is ForestBase else null
@@ -9692,6 +9815,8 @@ func _add_motion(p: PlaceBase, model: Node3D, holder: Node, roam: float) -> void
 	motion.setup(model)
 	motion.roam = roam
 	motion.walk_speed = 0.6
+	if p.place_id in [&"forest", &"mountain", &"island"]:  # (D1055: the woods' animals move wherever the camera sees them)
+		motion.near = 400.0
 	var terrain: WorldTerrain = p.terrain
 	motion.ground = func(x: float, z: float) -> float: return terrain.height(x, z) if terrain != null else 0.0
 	holder.add_child(motion)

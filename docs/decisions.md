@@ -10545,3 +10545,22 @@ under what it had already made (51 made, Until 20) left it there, and a later ed
 no limit. Now set_helpers_first with a limit at or under the count takes it off at once (its limit and count gone,
 "reached its limit" said), and the Until box of a good already off the list does nothing. tests/unit/
 test_helpers_first.gd: counted from marking, off at its limit, off at once when set under. Tests pass.
+
+## D1055 — The woods' and mountain's animals wander, keep apart, run, and are caught one by one; bugs fly tree to tree
+The owner: "in the forest and mountains the animals move around, not just stand; never through each other; caught one
+by one; they run, not teleport; running into the cave means it got away; make catching real: a bug jumps to another
+tree; you are free to make it better" (17 Dec 2026).
+- Wandering: AnimalMotion froze every animal over 42 m from the camera (most of the woods at its zoom): wild animals
+  now move at any distance on screen (near 400), wander up to 5 m (was 2.5) and more often.
+- Apart: the wild animals keep 1.6 m from each other (AnimalMotion._keep_apart: they step apart) and never pick a
+  wandering spot by another.
+- One at a time: while one animal is being chased (until caught, gone, or 25 s left alone) another says "One at a time:
+  you're after the …"; a try waits for the run to finish.
+- Running: "ran off and hid" is a real run (AnimalMotion.run_to: its walk sped up, 4.5 m/s, along the ground) 4.5–7 m
+  away from the player with a "!" and dust, then it waits there (its new home) for the next try. Got away: on the
+  mountain it runs into the cave's mouth, in the woods off into the undergrowth, then it is gone ("It ran into the
+  cave", "…into the undergrowth"). Back home when its spot grows back.
+- Bugs are chased too (CatchRules.is_chased: "critter", with the net): a try that misses sends it flying in an arc to
+  another tree 4–15 m away ("It flew to another tree! After it."); got away: off over the trees. A caught bug gives its
+  good (no keep-or-sell card); the tree stays.
+Tests pass; not run in the game.

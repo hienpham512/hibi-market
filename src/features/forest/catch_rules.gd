@@ -39,7 +39,8 @@ static func _no(reason: StringName) -> BackendResult:
 ## food instead).
 static func is_chased(_state: GameState, spot: String) -> bool:
 	var place: String = MarketRules.gather_place(spot)
-	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) == "animal"
+	# (D1055, the owner: "make catching real: a bug jumps to another tree": the bugs are chased with the net too)
+	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) in ["animal", "critter"]
 
 
 ## The chance a try catches it (the `tries` before it, the Gathering skills).
@@ -69,13 +70,15 @@ func _chase(r: BackendRequest) -> BackendResult:
 		MarketRules.use_tool(game, String(find.tool))
 		var n: int = rng.randi_range(find.amount.x, find.amount.y)
 		game.add_item(find.item, n)
-		game.catches.append(String(find.id))
+		var bug: bool = find.group == &"critter"
+		if not bug:  # (D1055: a bug is what it gives, nothing to keep as a pet)
+			game.catches.append(String(find.id))
 		_gone(spot, find)
 		game.add_xp(4 + 3 * int(find.tier))
 		game.record(&"gather")
 		game.record(StringName("gather_" + MarketRules.gather_place(spot)))  # (D915)
 		game.record(StringName("find_" + String(find.id)))
-		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier)})
+		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier), "bug": bug})
 		return out
 	if tries >= 1 and roll > 1.0 - ESCAPE:
 		_gone(spot, find)

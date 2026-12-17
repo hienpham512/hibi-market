@@ -4341,6 +4341,12 @@ msgstr "%sで戻ってきます。"
 msgid "It eats one crop from your storehouse."
 msgstr "倉庫の作物を1つ食べます。"
 
+msgid "It flew off over the trees."
+msgstr "木々の上へ飛んでいってしまった。"
+
+msgid "It flew to another tree! After it."
+msgstr "別の木に飛び移った！追いかけよう。"
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "工房で作っているものとは別に、専用の場所で作ります。"
 
@@ -4349,9 +4355,6 @@ msgstr "光って、まわりの部屋を照らします。"
 
 msgid "It got away."
 msgstr "逃げられた。"
-
-msgid "It got away… but it left something behind."
-msgstr "逃げられた…でも何か落としていった。"
 
 msgid "It grows back in %s."
 msgstr "あと%sで戻ります。"
@@ -4377,14 +4380,23 @@ msgstr "風が強い：軽い席や日傘は使えません。"
 msgid "It joins your field at once: till it and plant it."
 msgstr "すぐ畑に加わります：耕して植えましょう。"
 
+msgid "It left something behind."
+msgstr "何か落としていった。"
+
 msgid "It needs"
 msgstr "必要なもの"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "また実るには手入れが必要です。それまで実はなりません。"
 
-msgid "It ran off and hid! Try again."
-msgstr "逃げて隠れた！もう一度。"
+msgid "It ran into the cave."
+msgstr "洞窟に逃げ込んだ。"
+
+msgid "It ran off and hid! After it."
+msgstr "逃げて隠れた！追いかけよう。"
+
+msgid "It ran off into the undergrowth."
+msgstr "茂みの中へ逃げていった。"
 
 msgid "It takes"
 msgstr "必要なもの"
@@ -5975,6 +5987,9 @@ msgstr "買うと柵が広がります：畑、小屋、木、飾りを置けま
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "買えばこの区画に物を置けます。その水辺の最初の区画で釣りも開きます。"
+
+msgid "One at a time: you're after the %s."
+msgstr "一匹ずつ：今は%sを追いかけています。"
 
 msgid "One more from each gathering"
 msgstr "採集ごとにもう1つ"
@@ -9782,6 +9797,9 @@ msgstr "前"
 
 msgid "all ready in %s"
 msgstr "全部%s後"
+
+msgid "animal"
+msgstr "動物"
 
 msgid "animals"
 msgstr "匹"

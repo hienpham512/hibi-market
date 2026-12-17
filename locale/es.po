@@ -4341,6 +4341,12 @@ msgstr "Vuelve en %s."
 msgid "It eats one crop from your storehouse."
 msgstr "Come un cultivo de tu almacén."
 
+msgid "It flew off over the trees."
+msgstr "Se fue volando sobre los árboles."
+
+msgid "It flew to another tree! After it."
+msgstr "¡Voló a otro árbol! Síguelo."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Tiene su propio sitio en el taller, junto a lo que se está haciendo."
 
@@ -4349,9 +4355,6 @@ msgstr "Brilla e ilumina la habitación a su alrededor."
 
 msgid "It got away."
 msgstr "Se escapó."
-
-msgid "It got away… but it left something behind."
-msgstr "Se escapó… pero dejó algo."
 
 msgid "It grows back in %s."
 msgstr "Vuelve a crecer en %s."
@@ -4377,14 +4380,23 @@ msgstr "Hace viento: no se pueden usar asientos ligeros ni sombrillas."
 msgid "It joins your field at once: till it and plant it."
 msgstr "Se une al campo al instante: lábrala y siembra."
 
+msgid "It left something behind."
+msgstr "Dejó algo atrás."
+
 msgid "It needs"
 msgstr "Necesita"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Necesita cuidados antes de volver a dar fruto: hasta entonces, nada."
 
-msgid "It ran off and hid! Try again."
-msgstr "¡Huyó y se escondió! Inténtalo otra vez."
+msgid "It ran into the cave."
+msgstr "Se metió en la cueva."
+
+msgid "It ran off and hid! After it."
+msgstr "¡Huyó y se escondió! Síguelo."
+
+msgid "It ran off into the undergrowth."
+msgstr "Huyó entre la maleza."
 
 msgid "It takes"
 msgstr "Necesita"
@@ -5975,6 +5987,9 @@ msgstr "Una vez tuya, la valla se amplía: pon allí parcelas, corrales, árbole
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Una vez tuya, puedes poner cosas en esta parte; la primera parte de un agua abre también su pesca."
+
+msgid "One at a time: you're after the %s."
+msgstr "Uno a la vez: vas tras: %s."
 
 msgid "One more from each gathering"
 msgstr "Uno más en cada recolección"
@@ -9782,6 +9797,9 @@ msgstr "atrás"
 
 msgid "all ready in %s"
 msgstr "todo listo en %s"
+
+msgid "animal"
+msgstr "animal"
 
 msgid "animals"
 msgstr "animales"

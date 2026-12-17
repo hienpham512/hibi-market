@@ -4341,6 +4341,12 @@ msgstr "Kommt in %s wieder."
 msgid "It eats one crop from your storehouse."
 msgstr "Es frisst eine Ernte aus deinem Lager."
 
+msgid "It flew off over the trees."
+msgstr "Es flog über die Bäume davon."
+
+msgid "It flew to another tree! After it."
+msgstr "Es flog zu einem anderen Baum! Hinterher."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Er bekommt einen eigenen Platz in der Werkstatt, neben dem, was dort entsteht."
 
@@ -4349,9 +4355,6 @@ msgstr "Es leuchtet und erhellt den Raum ringsum."
 
 msgid "It got away."
 msgstr "Es ist entwischt."
-
-msgid "It got away… but it left something behind."
-msgstr "Es ist entwischt … hat aber etwas dagelassen."
 
 msgid "It grows back in %s."
 msgstr "Wächst in %s nach."
@@ -4377,14 +4380,23 @@ msgstr "Es ist windig: leichte Sitze und Sonnenschirme gehen nicht."
 msgid "It joins your field at once: till it and plant it."
 msgstr "Es gehört sofort zu deinem Feld: umgraben und bepflanzen."
 
+msgid "It left something behind."
+msgstr "Es hat etwas zurückgelassen."
+
 msgid "It needs"
 msgstr "Benötigt"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "Es braucht Pflege, bevor es wieder trägt: bis dahin keine Früchte."
 
-msgid "It ran off and hid! Try again."
-msgstr "Weggelaufen und versteckt! Nochmal."
+msgid "It ran into the cave."
+msgstr "Es lief in die Höhle."
+
+msgid "It ran off and hid! After it."
+msgstr "Es rannte weg und versteckte sich! Hinterher."
+
+msgid "It ran off into the undergrowth."
+msgstr "Es lief ins Unterholz."
 
 msgid "It takes"
 msgstr "Es braucht"
@@ -5975,6 +5987,9 @@ msgstr "Einmal deins, rückt der Zaun nach außen: stell Felder, Ställe, Bäume
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Einmal deins, darf auf diesem Teil etwas stehen; der erste Teil eines Gewässers öffnet auch sein Angeln."
+
+msgid "One at a time: you're after the %s."
+msgstr "Eins nach dem anderen: Du bist hinter %s her."
 
 msgid "One more from each gathering"
 msgstr "Eins mehr bei jedem Sammeln"
@@ -9782,6 +9797,9 @@ msgstr "her"
 
 msgid "all ready in %s"
 msgstr "alle fertig in %s"
+
+msgid "animal"
+msgstr "Tier"
 
 msgid "animals"
 msgstr "Tiere"
