@@ -10187,10 +10187,3 @@ keeper kept the first one's workshop): "sharing is better, and a limit for a pri
   less again. The Priorities window's "Helpers first" rows: "Until" (a number box), "stored N / limit", "Limit
   reached: the helpers go on with the rest".
 Not run here: the owner checks it.
-
-## D1004 — A shop's Staff tab: its sellers at a glance (17 Dec 2026)
-The owner: "on a shop's Staff section: no seller, a red 0; one, a green 1 with the day icon (or the night one); both, a
-green 2 with the day and night icons together". CatalogWindow tabs take a fifth part, a tag (a Callable giving {n,
-colour, icons}: a number and line icons at the tab's right, drawn again when it changes). The shop window's Staff tab:
-GamePlay._sellers_tag: none, "0" in red; else the count in green with the day icon (a day seller), the moon (a night
-one), or both (a tsukumo counts as both). Not run here: the owner checks it.
