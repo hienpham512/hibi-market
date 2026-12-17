@@ -634,7 +634,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 9
+const TOWN_EXTRAS: int = 10
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -662,7 +662,7 @@ func _seed_extras() -> void:
 		_centre_temple()
 	if game.town_extras < 8:  # (D777: the town's default decorations go from every save; the player's own stay)
 		_remove_default_decor()
-	if game.town_extras < 9:  # (D985: the town hall off the main street's first tiles)
+	if game.town_extras < 10:  # (D985: the town hall off the main street's first tiles; D1096 again, to its left)
 		_town_hall_off_paths()
 
 
@@ -698,24 +698,32 @@ func _town_hall_off_paths() -> void:
 	grid.town_seeding = true
 	var from: Vector2i = e.at
 	var found: bool = false
+	# (D1096, the owner: "move the town hall to the left so it isn't on the tiles": straight left first (away from the
+	# main street), then the nearest place round it)
+	var tries: Array[Vector2i] = []
+	for dx: int in range(1, 5):
+		tries.append(Vector2i(-dx, 0))
 	for dist: int in range(1, 9):
 		for dy: int in range(-dist, dist + 1):
 			for dx: int in range(-dist, dist + 1):
-				if found or maxi(absi(dx), absi(dy)) != dist:
-					continue
-				var at: Vector2i = from + Vector2i(dx, dy)
-				var inside_tutorial: bool = false
-				for c: Vector2i in grid.cells_of(d, at, turn):
-					inside_tutorial = inside_tutorial or TUTORIAL_SPOT.has_point(c)
-				if inside_tutorial or not clear_of_paths.call(at) or grid.check(d, at, turn, uid) != &"":
-					continue
-				grid.remove(uid)
-				grid.add(uid, d, at, turn, false)
-				for p: Variant in game.market_pieces:
-					if String(p.uid) == uid:
-						p["x"] = at.x
-						p["z"] = at.y
-				found = true
+				if maxi(absi(dx), absi(dy)) == dist:
+					tries.append(Vector2i(dx, dy))
+	for off: Vector2i in tries:
+		if found:
+			continue
+		var at: Vector2i = from + off
+		var inside_tutorial: bool = false
+		for c: Vector2i in grid.cells_of(d, at, turn):
+			inside_tutorial = inside_tutorial or TUTORIAL_SPOT.has_point(c)
+		if inside_tutorial or not clear_of_paths.call(at) or grid.check(d, at, turn, uid) != &"":
+			continue
+		grid.remove(uid)
+		grid.add(uid, d, at, turn, false)
+		for p: Variant in game.market_pieces:
+			if String(p.uid) == uid:
+				p["x"] = at.x
+				p["z"] = at.y
+		found = true
 	grid.town_seeding = false
 	grid.owned = owned_before
 

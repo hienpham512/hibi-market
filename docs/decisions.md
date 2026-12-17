@@ -10896,3 +10896,11 @@ WebSocket, links opened), no addons or GDExtensions (no Steam yet), the Backend 
 (is_online false), the clocks read the device's clock (no time server), and no export presets. The only outside process
 is the look-dev studio's local Blender run (a developer tool). tests/unit/test_offline.gd fails if networking code
 appears in src/ or the authority stops being local.
+
+## D1096 — The town hall moved off the main street's tiles again (18 Dec 2026)
+The owner's screenshot: "move the town hall to the left so it is not placed on the tiles". On the owner's new game
+its front-right cell (21, 26) was the main street's first stone tile (D985's one-off move had run before). TOWN_EXTRAS
+9 → 10 runs _town_hall_off_paths once more in every save; it tries straight left first (1–4 cells), then the nearest
+spot round it. On the owner's save left was refused (a building needs a path at its front, and left of the hall there
+is none), so it went one cell north: no tile under it, the street ending at its front
+(tools/smoke/d1096_town_hall_cells.gd: the cell map and a shot). Tests pass.
