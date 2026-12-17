@@ -22,6 +22,8 @@ var _sheet: Control = null
 var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow), notice: Callable -> bool]]
 ## Polish-03 #31 (the owner: "a section shows a dot when it has something ready to deliver or claim"): each tab's dot.
 var _tab_dots: Array = []
+## D1004: a tab's tag (its entry's fifth part: a Callable giving {n, colour, icons}), at the tab's right
+var _tab_tags: Array = []
 var tab: int = 0
 var tab_width: float = 150.0               # (wider for long names: the goals window)
 ## D703 (the owner: "clicking the notice goes to the right place and opens the store at the exact section, the card the
@@ -209,6 +211,21 @@ func _ready() -> void:
 		dot.visible = false
 		b.add_child(dot)
 		_tab_dots.append(dot)
+		var tag := HBoxContainer.new()  # (D1004: a count and its pictures at the tab's right: a shop's sellers)
+		tag.name = "Tag"
+		tag.alignment = BoxContainer.ALIGNMENT_END
+		tag.add_theme_constant_override(&"separation", 3)
+		tag.anchor_left = 1.0
+		tag.anchor_right = 1.0
+		tag.anchor_top = 0.5
+		tag.anchor_bottom = 0.5
+		tag.offset_left = -76
+		tag.offset_right = -8
+		tag.offset_top = -11
+		tag.offset_bottom = 11
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(tag)
+		_tab_tags.append(tag)
 	_update_dots()
 	_scroll = ScrollContainer.new()
 	# D465 (the owner's screenshot: the Staff window ran off the screen, its ✕ out of reach): the list is as wide as
@@ -289,6 +306,37 @@ func _update_dots() -> void:
 	for i: int in mini(tabs.size(), _tab_dots.size()):
 		var entry: Array = tabs[i]
 		(_tab_dots[i] as Control).visible = entry.size() > 3 and (entry[3] as Callable).is_valid() and bool((entry[3] as Callable).call())
+		if i < _tab_tags.size() and entry.size() > 4 and (entry[4] as Callable).is_valid():
+			_show_tag(_tab_tags[i] as HBoxContainer, (entry[4] as Callable).call())
+
+
+## D1004: a tab's tag drawn again only when what it says changed.
+func _show_tag(tag: HBoxContainer, spec: Dictionary) -> void:
+	var sig: String = var_to_str(spec)
+	if String(tag.get_meta(&"sig", "")) == sig:
+		return
+	tag.set_meta(&"sig", sig)
+	for c: Node in tag.get_children():
+		c.queue_free()
+	var colour: Color = spec.get("colour", Color.WHITE)
+	var n := Label.new()
+	n.text = str(int(spec.get("n", 0)))
+	n.add_theme_font_size_override(&"font_size", 13)
+	n.add_theme_color_override(&"font_color", colour)
+	n.add_theme_color_override(&"font_outline_color", Color(0.08, 0.06, 0.12))
+	n.add_theme_constant_override(&"outline_size", 4)
+	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_child(n)
+	for icon: Variant in spec.get("icons", []):
+		var pic := TextureRect.new()
+		pic.texture = Icons.line_texture(String(icon))
+		pic.custom_minimum_size = Vector2(18, 18)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.modulate = colour
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.add_child(pic)
 
 
 ## Rebuilt only when what it shows changed (no blinking: D79's lesson).

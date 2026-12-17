@@ -4056,7 +4056,9 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 			_stall_name_row(win, slot)
 			_fill_stall_stock(win, p, slot)
 			_seller_swap_row(win, slot)])
-	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
+	var staff_store: String = String(slot.id)
+	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot), Callable(),
+		func() -> Dictionary: return _sellers_tag(staff_store)])  # (D1004: its sellers at a glance)
 	w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_stall_upgrade(win, p, slot)])
 	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
 	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
@@ -5118,6 +5120,27 @@ func _price_label(item: ItemData) -> Label:
 ## D760: what a sheet opens from: the open window (it outlives its rows), else the HUD.
 func _picker_host() -> Node:
 	return _window if _window != null and is_instance_valid(_window) and _window.is_inside_tree() else hud
+
+
+## D1004 (the owner: "on a shop's Staff section: no seller, a red 0; one, a green 1 with the day (or night) icon; both,
+## a green 2 with the day and night icons together"): how many sell there, and on which shifts (a tsukumo: both).
+func _sellers_tag(store: String) -> Dictionary:
+	var day: bool = false
+	var night: bool = false
+	var sellers: Array[String] = game.sellers_at(store, true)
+	for who: String in sellers:
+		var sd: StaffData = game.staff_type(who)
+		var shift: String = String(sd.shift) if sd != null else ""
+		day = day or shift != "night"
+		night = night or shift != "day"
+	if sellers.is_empty():
+		return {"n": 0, "colour": Color("ff7a5c"), "icons": []}  # (bright enough on the night-indigo tabs)
+	var icons: Array = []
+	if day:
+		icons.append("day")
+	if night:
+		icons.append("moon")
+	return {"n": sellers.size(), "colour": Color("9be07a"), "icons": icons}
 
 
 ## D757: a good's sale button: "Sale" or, on sale, "−30%" in gold; it opens the sale slider.
