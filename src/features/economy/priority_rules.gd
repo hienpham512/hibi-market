@@ -34,6 +34,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"priority_make", Callable(self, "_priority_make"))
 	backend.register(&"priority_grow", Callable(self, "_priority_grow"))
 	backend.register(&"set_helpers_first", Callable(self, "_set_helpers_first"))
+	backend.register(&"clear_reached_first", Callable(self, "_clear_reached_first"))
 
 
 ## D817 (the owner: "priority can be anything, not just what is on its way, so the helpers know and do it first"):
@@ -49,6 +50,20 @@ static func active_first(state: GameState) -> Array:
 	return state.helpers_first.filter(func(id: Variant) -> bool:
 		var limit: int = int(state.helpers_first_limit.get(String(id), 0))
 		return limit <= 0 or state.count(StringName(String(id))) < limit)
+
+
+## D1007 (the owner: "when it reaches its limit, it leaves the helpers' first list"): every marked good at its limit
+## unmarked (its limit forgotten). Answers the goods taken off.
+func _clear_reached_first(_r: BackendRequest) -> BackendResult:
+	var off: Array = []
+	for id: Variant in game.helpers_first.duplicate():
+		if first_done(game, String(id)):
+			off.append({"item": String(id), "limit": int(game.helpers_first_limit.get(String(id), 0))})
+			game.helpers_first.erase(id)
+			game.helpers_first_limit.erase(String(id))
+	if not off.is_empty():
+		game.notify()
+	return BackendResult.accept("", {"off": off})
 
 
 ## D1003: a marked good's limit reached (it waits, marked, until the storehouse holds less again).

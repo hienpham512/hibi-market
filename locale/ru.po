@@ -315,6 +315,9 @@ msgstr "%s теперь живёт на вашей ферме."
 msgid "%s or %s"
 msgstr "%s или %s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%s достиг предела (%d): убран из списка приоритетов помощников."
+
 msgid "%s reward!"
 msgstr "Награда: %s!"
 

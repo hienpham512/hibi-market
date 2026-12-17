@@ -315,6 +315,9 @@ msgstr "%s ahora vive en tu granja."
 msgid "%s or %s"
 msgstr "%s o %s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%s alcanzó su límite (%d): fuera de la lista de los ayudantes."
+
 msgid "%s reward!"
 msgstr "¡Recompensa del %s!"
 

@@ -315,6 +315,9 @@ msgstr "%s现在住在你的农场了。"
 msgid "%s or %s"
 msgstr "%s或%s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%s 已达上限（%d）：已从帮手优先列表移除。"
+
 msgid "%s reward!"
 msgstr "%s奖励！"
 

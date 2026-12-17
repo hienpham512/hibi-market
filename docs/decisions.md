@@ -10202,3 +10202,9 @@ The owner: "every kind of building (shops, services, homes, attractions…) need
 bridge and ruin pier are ways themselves); the free dirt path is looked for up to 64 cells (MarketRules.ROUTE_REACH:
 placing, moving, the town's own fix); the search keeps each cell's distance (it walked back along the way for each one)
 and the builder's ghost keeps its route while it stays on its cell. Not run here: the owner checks it.
+
+## D1007 — A priority good at its limit leaves the Helpers first list (17 Dec 2026)
+The owner's screenshot ("stored 101 / 100 · Limit reached"): "when it reaches its limit, it leaves the helpers' first
+list". clear_reached_first (PriorityRules): every marked good at its limit is unmarked and its limit forgotten;
+GamePlay._clear_reached_first asks it on each helper turn and when the Priorities window is drawn, with a line ("… reached
+its limit (100): off the helpers' first list."). Not run here: the owner checks it.

@@ -315,6 +315,9 @@ msgstr "%s이(가) 이제 농장에서 살아요."
 msgid "%s or %s"
 msgstr "%s 또는 %s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%s 한도(%d) 도달: 일꾼 우선 목록에서 빠졌어요."
+
 msgid "%s reward!"
 msgstr "%s 보상!"
 

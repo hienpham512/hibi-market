@@ -315,6 +315,9 @@ msgstr "%sが農場で暮らすことになりました。"
 msgid "%s or %s"
 msgstr "%sか%s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%sが上限（%d）に達しました：手伝いの優先から外れました。"
+
 msgid "%s reward!"
 msgstr "%sのごほうび！"
 

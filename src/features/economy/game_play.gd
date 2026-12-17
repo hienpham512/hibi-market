@@ -4866,6 +4866,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			for it: ItemData in by_kind[fam]:
 				_priority_row(w, String(it.id), tr(it.display_name), tr("stored %d  ·  on shelves %d") % [game.count(it.id),
 					int(shelves.get(String(it.id), 0))], Color(UiPanel.TEXT, 0.7), _sale_buttons(it))
+	_clear_reached_first()  # (D1007: one at its limit leaves the list)
 	if (pick.is_empty() or pick == g_first) and not game.helpers_first.is_empty():
 		_section_title(w, "%s  ·  %d/%d" % [g_first, game.helpers_first.size(), PriorityRules.HELPERS_FIRST_MOST])
 		for k2: Variant in game.helpers_first:
@@ -9881,6 +9882,7 @@ func _deliver_staff_orders(only: String) -> void:
 
 func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 	_first_turn += 1  # (D1003: each turn starts from the next marked good)
+	_clear_reached_first()
 	match job:
 		"fields":
 			# (D407: the factories' ingredients and the orders' crops, shared 70 / 30 by the weighted scheduler when a
@@ -10564,6 +10566,18 @@ const PRIORITY_BUTTON_W: float = 156.0
 
 
 ## D817: "Helpers first" on a good: lit while marked; a click marks or unmarks it.
+## D1007 (the owner: "when it reaches its limit, it leaves the helpers' first list"): any marked good at its limit
+## taken off the list, with a line saying so.
+func _clear_reached_first() -> void:
+	if not game.helpers_first.any(func(id: Variant) -> bool: return PriorityRules.first_done(game, String(id))):
+		return
+	var r: BackendResult = await ask(&"clear_reached_first", {})
+	for o: Variant in (r.data.get("off", []) as Array):
+		var it: ItemData = game.items.get(StringName(String(o.item))) as ItemData
+		hud.toast(tr("%s reached its limit (%d): off the helpers' first list.") % [tr(it.display_name) if it != null else String(o.item), int(o.limit)])
+	_refresh_window()
+
+
 ## D1003: a marked good's "until" box: first until the storehouse holds this many (0: no limit).
 func _until_box(id: String) -> SpinBox:
 	var until := SpinBox.new()

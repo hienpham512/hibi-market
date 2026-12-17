@@ -315,6 +315,9 @@ msgstr "%s giờ sống ở nông trại của bạn."
 msgid "%s or %s"
 msgstr "%s hoặc %s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%s đã đạt giới hạn (%d): bỏ khỏi danh sách ưu tiên của người giúp."
+
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
 
