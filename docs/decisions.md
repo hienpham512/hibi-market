@@ -10723,3 +10723,7 @@ chimes. Asked, the owner chose: only lanterns and banners. "path" is gone from t
 (data/build and tools/data/build_pieces.py's SITS_ON), so a path tile is refused under them; lanterns, stone lanterns,
 toro and banners keep it. Pieces already placed stay. tests/unit/test_market_quarters.gd: a bench and a path refuse
 each other, a lantern still stands at a path's edge.
+D1053 checked with a real quit and reload (tools/smoke/d1053_quit_reload.gd, PHASE=save then PHASE=load, a copy of the
+owner's save): 43 real seconds between the runs; the ~10 s from the save to the next load's reading of it were added to
+closed_total (3090 → 3100) and left out of the game's clock; the rest was the second run loading and starting (the
+game running, counted). Growing crops lost ~40 s, the running time, not the closed time.

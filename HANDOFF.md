@@ -15,7 +15,8 @@ The owner played and sent fixes one by one (each a D-number in docs/decisions.md
   stays at night and at his class's height (D1071, D1072); helpers first counted from marking (D1042, D1054).
 - Checked with probes on copies of the owner's save (tools/smoke/d10*.gd); 480 tests pass.
 - Path tiles only under lanterns and banners now (D1074, the owner's choice).
-- Open: the fish shadow's motion and a real quit/reload of the paused clock are not seen in the game; the "Lambda capture was freed"
+- The paused clock checked with a real quit and reload (D1053 note).
+- Open: the fish shadow's motion is not seen in the game; the "Lambda capture was freed"
   log lines are harmless (D1051 note).
 
 ## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
