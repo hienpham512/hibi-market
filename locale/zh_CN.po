@@ -2328,6 +2328,9 @@ msgstr "手作物品"
 msgid "Crafting"
 msgstr "制作"
 
+msgid "Crafts"
+msgstr "工艺品"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "用材料制作工具、木板、绳子、钉子和小装饰。"
 
@@ -2798,6 +2801,9 @@ msgstr "空地：建点什么呢？"
 
 msgid "Empty place"
 msgstr "空位"
+
+msgid "Empty shelf"
+msgstr "货架空了"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空的。去农田种作物，再到工坊做商品。"
@@ -3308,6 +3314,9 @@ msgstr "折扇"
 
 msgid "Folding screen"
 msgstr "屏风"
+
+msgid "Food"
+msgstr "食物"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
@@ -4235,6 +4244,9 @@ msgstr "独眼小和尚阿一最爱豆腐和恶作剧。他想吓你一跳，你
 
 msgid "Ichigo daifuku"
 msgstr "草莓大福"
+
+msgid "Idle"
+msgstr "闲置"
 
 msgid "Ikebana"
 msgstr "插花"
@@ -5603,6 +5615,9 @@ msgstr "没有种子了：去农场商店再买。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "没有种子：农场门口阿珠的商店有卖。"
+
+msgid "No seller"
+msgstr "没有店员"
 
 msgid "No seller there yet."
 msgstr "那里还没有售货员。"
@@ -7253,6 +7268,9 @@ msgstr "搜索商品或店铺"
 
 msgid "Search goods or workshops"
 msgstr "搜索商品或工坊"
+
+msgid "Search your places"
+msgstr "搜索你的地点"
 
 msgid "Seaside"
 msgstr "海边的"

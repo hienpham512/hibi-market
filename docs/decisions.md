@@ -10793,3 +10793,9 @@ The owner: "when something gets upgraded, the camera needs to zoom in". PlaceBas
 to it and in close (target_zoom at most 0.12), wherever its light moment plays (set_building_level's level up, a farm
 building added, a building site or lot built) and on a workshop's upgrade that keeps its look. It stays there. Parsed;
 not run.
+
+## D1083 — Your places: a search and filters (17 Dec 2026)
+The owner's screenshot (Your places, Shops): "this window should have a filter and a search". Each tab gets the search
+box (D768: typing hides the cards that don't match) and filter chips (D762's, kept while the window is open): Shops:
+Empty shelf, No seller, Food, Crafts; Animal pens: Ready to collect, Hungry; Factories: Ready to collect, Idle. Parsed;
+not run.

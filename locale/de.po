@@ -2328,6 +2328,9 @@ msgstr "Gefertigtes"
 msgid "Crafting"
 msgstr "Handwerk"
 
+msgid "Crafts"
+msgstr "Handwerk"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "Fertigt Werkzeuge, Bretter, Seil, Nägel und kleine Dekorationen an."
 
@@ -2798,6 +2801,9 @@ msgstr "Leeres Grundstück: Was bauen wir?"
 
 msgid "Empty place"
 msgstr "Freier Platz"
+
+msgid "Empty shelf"
+msgstr "Leeres Regal"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Leer. Säe auf den Feldern des Hofs und stelle dann in den Werkstätten Waren her."
@@ -3308,6 +3314,9 @@ msgstr "Faltfächer"
 
 msgid "Folding screen"
 msgstr "Paravent"
+
+msgid "Food"
+msgstr "Essen"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Essensstände kochen ihre Gerichte aus deinen Zutaten.\nWähle die Portionen und Kochen: Fertig gehen sie direkt ins Regal."
@@ -4235,6 +4244,9 @@ msgstr "Ichi, der einäugige Mönch, liebt Tofu und Streiche. Er versucht dich z
 
 msgid "Ichigo daifuku"
 msgstr "Ichigo-Daifuku"
+
+msgid "Idle"
+msgstr "Untätig"
 
 msgid "Ikebana"
 msgstr "Ikebana"
@@ -5603,6 +5615,9 @@ msgstr "Kein Saatgut mehr: Kauf welches im Hofladen."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Kein Saatgut: Tamas Hofladen am Tor verkauft welches."
+
+msgid "No seller"
+msgstr "Kein Verkäufer"
 
 msgid "No seller there yet."
 msgstr "Noch kein Verkäufer dort."
@@ -7253,6 +7268,9 @@ msgstr "Waren oder Läden suchen"
 
 msgid "Search goods or workshops"
 msgstr "Waren oder Werkstätten suchen"
+
+msgid "Search your places"
+msgstr "Deine Orte suchen"
 
 msgid "Seaside"
 msgstr "am Meer"

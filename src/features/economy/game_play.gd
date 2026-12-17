@@ -4780,6 +4780,13 @@ func _fill_places_shops(w: CatalogWindow) -> void:
 	var market := places.places.get(&"market") as MarketBase if places != null else null
 	if market == null or market.layout == null:
 		return
+	# D1083 (the owner: "this window should have a filter and a search"): a search box and chips over each tab
+	w.search_box(tr("Search your places"))
+	var g_empty: String = tr("Empty shelf")
+	var g_noseller: String = tr("No seller")
+	var g_food: String = tr("Food")
+	var g_craft: String = tr("Crafts")
+	var pick: String = _filter_chips(w, [g_empty, g_noseller, g_food, g_craft])
 	var any: bool = false
 	for slot: BuildingSlot in market.layout.buildings:
 		var tt: TownBuildingData = game.lot_type(slot.id)
@@ -4792,6 +4799,9 @@ func _fill_places_shops(w: CatalogWindow) -> void:
 		var target: BuildingSlot = slot
 		# (D904, the owner: "show the level and the staff too"): its level by its name; the shelf and its sellers under it
 		var sellers: int = game.sellers_at(String(slot.id), true).size()
+		if (pick == g_empty and on_shelf > 0) or (pick == g_noseller and sellers > 0) or (pick == g_food and tt.take_away) \
+				or (pick == g_craft and not tt.take_away):
+			continue
 		var staff_words: String = (tr("%d sellers") % sellers if sellers > 1 else tr("1 seller")) if sellers > 0 else tr("no seller")
 		w.card(tt.icon if not tt.icon.is_empty() else "shop", String(_place_names().get(String(slot.id), tr(tt.display_name))) + "  ·  " + tr("Lv %d") % slot.level,
 			tr("Shelf %d") % on_shelf + "  ·  " + staff_words, true, func() -> void:
@@ -4806,6 +4816,10 @@ func _fill_places_farm(w: CatalogWindow, pens: bool) -> void:
 	var farm := places.places.get(&"farm") as FarmBase if places != null else null
 	if farm == null or farm.layout == null:
 		return
+	w.search_box(tr("Search your places"))  # (D1083)
+	var g_ready: String = tr("Ready to collect")
+	var g_other: String = tr("Hungry") if pens else tr("Idle")
+	var pick: String = _filter_chips(w, [g_ready, g_other])
 	var any: bool = false
 	for slot: BuildingSlot in farm.layout.buildings:
 		var base: String = MarketRules.base_of(String(slot.id))
@@ -4826,12 +4840,16 @@ func _fill_places_farm(w: CatalogWindow, pens: bool) -> void:
 				hungry += 1 if st == "hungry" else 0
 			sub = tr("%d animals") % list.size() + ("  ·  " + tr("%d ready") % ready if ready > 0 else ("  ·  " + tr("%d hungry") % hungry if hungry > 0 else ""))
 			colour = UiStyle.GOOD if ready > 0 else (Color(1.0, 0.72, 0.5) if hungry > 0 else colour)
+			if (pick == g_ready and ready == 0) or (pick == g_other and hungry == 0):
+				continue
 		else:
 			var jobs: Array = MarketRules._jobs(game, String(slot.id))
 			var done: int = jobs.filter(func(j: Variant) -> bool: return game.now() >= int((j as Dictionary).start) + int((j as Dictionary).seconds)).size()
 			sub = (tr("Making %d/%d") % [jobs.size(), MarketRules.queue_size(MarketRules.factory_step(game, String(slot.id)))]) \
 				+ ("  ·  " + tr("%d ready") % done if done > 0 else "")
 			colour = UiStyle.GOOD if done > 0 else (Color(1.0, 0.72, 0.5) if jobs.is_empty() else colour)
+			if (pick == g_ready and done == 0) or (pick == g_other and not jobs.is_empty()):
+				continue
 		var target: BuildingSlot = slot
 		var pic: String = "fac_" + base if Icons.get_icon("fac_" + base) != null else String(FARM_ICONS.get(base, "build"))
 		# (D904: its level (a pen's size, a workshop's step) and who works it: the keeper of its kind, or its own worker)

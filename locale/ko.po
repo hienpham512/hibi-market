@@ -2328,6 +2328,9 @@ msgstr "만든 물건"
 msgid "Crafting"
 msgstr "제작"
 
+msgid "Crafts"
+msgstr "공예품"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "재료로 도구, 판자, 밧줄, 못, 작은 장식을 만들어요."
 
@@ -2798,6 +2801,9 @@ msgstr "빈 땅: 무엇을 지을까요?"
 
 msgid "Empty place"
 msgstr "빈자리"
+
+msgid "Empty shelf"
+msgstr "빈 진열대"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드세요."
@@ -3308,6 +3314,9 @@ msgstr "접부채"
 
 msgid "Folding screen"
 msgstr "병풍"
+
+msgid "Food"
+msgstr "음식"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "음식 노점은 당신의 재료로 요리를 만들어요.\n몇 인분인지 고르고 요리하기를 누르세요. 다 되면 바로 선반에 올라가요."
@@ -4235,6 +4244,9 @@ msgstr "외눈 동자승 이치는 두부와 장난을 좋아해요. 당신을 �
 
 msgid "Ichigo daifuku"
 msgstr "딸기 다이후쿠"
+
+msgid "Idle"
+msgstr "쉬는 중"
 
 msgid "Ikebana"
 msgstr "꽃꽂이"
@@ -5603,6 +5615,9 @@ msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
+
+msgid "No seller"
+msgstr "판매원 없음"
 
 msgid "No seller there yet."
 msgstr "아직 판매원이 없어요."
@@ -7253,6 +7268,9 @@ msgstr "상품이나 가게 검색"
 
 msgid "Search goods or workshops"
 msgstr "상품이나 공방 검색"
+
+msgid "Search your places"
+msgstr "내 장소 검색"
 
 msgid "Seaside"
 msgstr "바닷가의"

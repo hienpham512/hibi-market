@@ -2328,6 +2328,9 @@ msgstr "Objetos fabricados"
 msgid "Crafting"
 msgstr "Artesanía"
 
+msgid "Crafts"
+msgstr "Artesanía"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "Fabrica herramientas, tablones, cuerda, clavos y pequeñas decoraciones."
 
@@ -2798,6 +2801,9 @@ msgstr "Solar vacío: ¿qué construimos?"
 
 msgid "Empty place"
 msgstr "Hueco libre"
+
+msgid "Empty shelf"
+msgstr "Estante vacío"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Vacío. Planta en los campos de la granja y luego prepara productos en los talleres."
@@ -3308,6 +3314,9 @@ msgstr "Abanico"
 
 msgid "Folding screen"
 msgstr "Biombo"
+
+msgid "Food"
+msgstr "Comida"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Los puestos de comida cocinan sus platos con tus ingredientes.\nElige cuántas raciones y Cocinar: cuando están listas van directas al estante."
@@ -4235,6 +4244,9 @@ msgstr "Ichi, el monje de un solo ojo, adora el tofu y las bromas. Intenta asust
 
 msgid "Ichigo daifuku"
 msgstr "Ichigo daifuku"
+
+msgid "Idle"
+msgstr "Inactivo"
 
 msgid "Ikebana"
 msgstr "Ikebana"
@@ -5603,6 +5615,9 @@ msgstr "No quedan semillas: compra más en la tienda."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Sin semillas: la tienda de Tama, en la entrada, las vende."
+
+msgid "No seller"
+msgstr "Sin vendedor"
 
 msgid "No seller there yet."
 msgstr "Aún no hay vendedor."
@@ -7253,6 +7268,9 @@ msgstr "Buscar productos o tiendas"
 
 msgid "Search goods or workshops"
 msgstr "Buscar productos o talleres"
+
+msgid "Search your places"
+msgstr "Buscar tus lugares"
 
 msgid "Seaside"
 msgstr "costero"

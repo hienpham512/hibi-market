@@ -2328,6 +2328,9 @@ msgstr "Đồ chế tác"
 msgid "Crafting"
 msgstr "Chế tác"
 
+msgid "Crafts"
+msgstr "Đồ thủ công"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "Làm dụng cụ, ván, dây, đinh và đồ trang trí nhỏ từ vật liệu."
 
@@ -2798,6 +2801,9 @@ msgstr "Đất trống: xây gì đây?"
 
 msgid "Empty place"
 msgstr "Chỗ trống"
+
+msgid "Empty shelf"
+msgstr "Kệ trống"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Trống. Hãy trồng trên ruộng ở trang trại, rồi làm hàng trong xưởng."
@@ -3308,6 +3314,9 @@ msgstr "Quạt xếp"
 
 msgid "Folding screen"
 msgstr "Bình phong"
+
+msgid "Food"
+msgstr "Đồ ăn"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Quầy đồ ăn nấu món từ nguyên liệu của bạn.\nChọn số phần rồi bấm Nấu: nấu xong sẽ lên kệ ngay."
@@ -4235,6 +4244,9 @@ msgstr "Ichi, chú tiểu một mắt, mê đậu phụ và trò tinh nghịch. 
 
 msgid "Ichigo daifuku"
 msgstr "Daifuku dâu"
+
+msgid "Idle"
+msgstr "Đang rảnh"
 
 msgid "Ikebana"
 msgstr "Cắm hoa ikebana"
@@ -5603,6 +5615,9 @@ msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bán."
+
+msgid "No seller"
+msgstr "Không có người bán"
 
 msgid "No seller there yet."
 msgstr "Chưa có người bán ở đó."
@@ -7253,6 +7268,9 @@ msgstr "Tìm hàng hoặc cửa hàng"
 
 msgid "Search goods or workshops"
 msgstr "Tìm hàng hoặc xưởng"
+
+msgid "Search your places"
+msgstr "Tìm nơi của bạn"
 
 msgid "Seaside"
 msgstr "ven biển"
