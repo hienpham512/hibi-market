@@ -10889,3 +10889,10 @@ The owner's screenshot (Farm: Morning / Golden hour / Night / Live time, Charact
 the player; the day always starts at 7 AM". PlaceMenu was hidden in play, but H toggled it, and H is also the game's
 "Hide the interface" key, so hiding the UI opened it. In play (a game) it now never opens; H toggles it only in the
 look-dev scenes.
+
+## D1095 — The game is offline, and a test keeps it so (18 Dec 2026)
+The owner: "make sure the game is offline". Checked: no networking anywhere in src/ (no HTTP, sockets, ENet, WebRTC,
+WebSocket, links opened), no addons or GDExtensions (no Steam yet), the Backend autoload's service is LocalBackend
+(is_online false), the clocks read the device's clock (no time server), and no export presets. The only outside process
+is the look-dev studio's local Blender run (a developer tool). tests/unit/test_offline.gd fails if networking code
+appears in src/ or the authority stops being local.
