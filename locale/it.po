@@ -3159,6 +3159,9 @@ msgstr "Sera delle lucciole"
 msgid "First"
 msgstr "Prima"
 
+msgid "First build the %s"
+msgstr "Prima costruisci: %s"
+
 msgid "First fruit, then again every"
 msgstr "Primi frutti, poi ogni"
 
@@ -3170,6 +3173,9 @@ msgstr "Primo raccolto"
 
 msgid "First on the shelf: sells first"
 msgstr "Primo sullo scaffale: si vende per primo"
+
+msgid "First plant a %s"
+msgstr "Prima pianta: %s"
 
 msgid "First quarter"
 msgstr "Primo quarto"

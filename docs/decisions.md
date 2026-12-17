@@ -10217,3 +10217,11 @@ ways to get it are under "Where to make"). Not run here: the owner checks it.
 ## D1009 — The priority tip on making and growing challenges too (17 Dec 2026)
 The owner's screenshot (Make 8 Rope): "this kind of task needs the priority tip as well". The "Make it a priority: your
 helpers grow or make it first" tip (D994) shows on make and grow challenges too, under their Get it. Not run here.
+
+## D1010 — Making and growing challenges: what to build or plant first (17 Dec 2026)
+The owner: "these two kinds of task (make, grow): if the trees or the factories to produce it don't exist, tell the
+player to build or plant them first". Their details have a "First" section under how to do it (GamePlay._needs_first):
+a good none of whose workshops is on the farm: "First build the …" for each (Factories in build mode, its card
+blinking: D972); a fruit with no tree of it planted: "First plant a … tree" (Trees); an animal's good with no pen:
+"First build the …" (Animal pens). Nothing when the farm can already produce it (_farm_has: the farm's first workshops
+count). Not run here: the owner checks it.

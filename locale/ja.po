@@ -3159,6 +3159,9 @@ msgstr "蛍の宵"
 msgid "First"
 msgstr "優先"
 
+msgid "First build the %s"
+msgstr "まず%sを建てる"
+
 msgid "First fruit, then again every"
 msgstr "最初の実、その後は毎回"
 
@@ -3170,6 +3173,9 @@ msgstr "はじめての収穫"
 
 msgid "First on the shelf: sells first"
 msgstr "棚の一番前：最初に売れます"
+
+msgid "First plant a %s"
+msgstr "まず%sを植える"
 
 msgid "First quarter"
 msgstr "上弦の月"

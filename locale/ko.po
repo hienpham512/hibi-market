@@ -3159,6 +3159,9 @@ msgstr "반딧불이 저녁"
 msgid "First"
 msgstr "우선"
 
+msgid "First build the %s"
+msgstr "먼저 %s 짓기"
+
 msgid "First fruit, then again every"
 msgstr "첫 열매, 그 뒤로 매번"
 
@@ -3170,6 +3173,9 @@ msgstr "첫 수확"
 
 msgid "First on the shelf: sells first"
 msgstr "선반 맨 앞: 가장 먼저 팔려요"
+
+msgid "First plant a %s"
+msgstr "먼저 %s 심기"
 
 msgid "First quarter"
 msgstr "상현달"

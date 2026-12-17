@@ -3159,6 +3159,9 @@ msgstr "Đêm đom đóm"
 msgid "First"
 msgstr "Ưu tiên"
 
+msgid "First build the %s"
+msgstr "Trước tiên xây %s"
+
 msgid "First fruit, then again every"
 msgstr "Lứa quả đầu, rồi cứ mỗi"
 
@@ -3170,6 +3173,9 @@ msgstr "Vụ thu hoạch đầu"
 
 msgid "First on the shelf: sells first"
 msgstr "Đầu kệ: bán trước tiên"
+
+msgid "First plant a %s"
+msgstr "Trước tiên trồng %s"
 
 msgid "First quarter"
 msgstr "Trăng thượng huyền"

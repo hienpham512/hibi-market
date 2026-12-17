@@ -3159,6 +3159,9 @@ msgstr "Noche de luciérnagas"
 msgid "First"
 msgstr "Primero"
 
+msgid "First build the %s"
+msgstr "Primero construye: %s"
+
 msgid "First fruit, then again every"
 msgstr "Primer fruto, luego cada"
 
@@ -3170,6 +3173,9 @@ msgstr "Primera cosecha"
 
 msgid "First on the shelf: sells first"
 msgstr "Primero del estante: se vende antes"
+
+msgid "First plant a %s"
+msgstr "Primero planta: %s"
 
 msgid "First quarter"
 msgstr "Cuarto creciente"

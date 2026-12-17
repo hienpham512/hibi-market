@@ -12912,6 +12912,8 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		w.row(r)
 	# D1008 (the owner, on a "sell a good" challenge: "reorder it: tips, where to sell, where to make; remove Get it"):
 	# its ways to get the good are under "Where to make", so no Get it button here
+	if String(t.kind) in ["make_item", "grow_item"]:
+		_needs_first(w, String(t.get("item", "")))  # (D1010: what must be built or planted before it can be made)
 	if String(t.kind) != "sell_item":
 		_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
 	var prio_item: ItemData = game.items.get(StringName(String(t.get("item", "")))) as ItemData
@@ -13650,6 +13652,73 @@ func _where_to_make(w: CatalogWindow, id: String) -> void:
 		w.row(goes)
 	if not missing.is_empty() and goes.get_child_count() == 0:
 		w.row(_wrapped(tr("Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm.") % ", ".join(missing), 10, Color(1.0, 0.72, 0.5)))
+
+
+## D1010 (the owner: "for making and growing tasks: when the trees, the factories to produce it don't exist, tell the
+## player to build or plant them first"): a "First" section: a good none of whose workshops is built (each one: "First
+## build the …", to Factories in build mode); a fruit with no tree of it ("First plant a … tree", to Trees); an animal's
+## good with no pen ("First build the …", to Animal pens). Nothing when the farm can already make it.
+func _needs_first(w: CatalogWindow, id: String) -> void:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item == null:
+		return
+	var steps: Array = []  # [icon, words, tab of Tama's store, card to blink]
+	var workshops: Array[String] = []
+	for rv: Variant in game.recipes.values():
+		var rc := rv as RecipeData
+		if rc != null and String(rc.output) == id and rc.workshop != &"" and not workshops.has(String(rc.workshop)):
+			workshops.append(String(rc.workshop))
+	if not workshops.is_empty() and not workshops.any(func(ws: String) -> bool: return _farm_has(ws)):
+		for ws: String in workshops:
+			var ws_name: String = tr(String(FARM_NAMES.get(ws, GamePlay.plain_words(ws))))
+			steps.append(["fac_" + ws, tr("First build the %s") % ws_name, 5, ws_name])
+	if item.kind == ItemData.Kind.FRUIT:
+		var has_tree: bool = false
+		var tree_name: String = ""
+		for tt: Variant in game.tree_types.values():
+			if String((tt as TreeData).fruit) == id:
+				tree_name = tr((tt as TreeData).display_name)
+		for plot: Variant in game.orchard:
+			var tt2: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
+			has_tree = has_tree or (tt2 != null and String(tt2.fruit) == id)
+		if not has_tree and not tree_name.is_empty():
+			steps.append(["sapling", tr("First plant a %s") % tree_name, 1, tree_name])
+	for pen: Variant in MarketRules.ANIMALS:
+		if String(pen).contains("@") or String(MarketRules.ANIMALS[pen].product) != id:
+			continue
+		if not _farm_has(String(pen)):
+			var pen_name: String = building_name(String(pen))
+			steps.append(["egg", tr("First build the %s") % pen_name, 6, pen_name])
+	if steps.is_empty():
+		return
+	w.row(_plain(tr("First"), 11, Color(1.0, 0.72, 0.5)))
+	var goes := HFlowContainer.new()
+	goes.add_theme_constant_override(&"h_separation", 10)
+	goes.add_theme_constant_override(&"v_separation", 8)
+	for st: Array in steps:
+		var b: Button = UiStyle.button("  " + String(st[1]) + "  →", 11)
+		b.icon = Icons.best(String(st[0]))
+		b.add_theme_constant_override(&"icon_max_width", 26)
+		var tab: int = int(st[2])
+		var card: String = String(st[3])
+		b.pressed.connect(func() -> void:
+			close_window()
+			_go_store(tab, card))  # (D972: what is placed opens the farm's Place… in build mode, its card blinking)
+		goes.add_child(b)
+	goes.set_meta(&"no_card", true)
+	w.row(goes)
+
+
+## D1010: is this farm building (a workshop or a pen) on the farm, built (the farm's own first ones count)?
+func _farm_has(ws: String) -> bool:
+	var farm := places.places.get(&"farm") as FarmBase if places != null else null
+	if farm == null or farm.layout == null:
+		return game.farm_built.has(ws) or not MarketRules.FARM_BUILD.has(ws)
+	for b: BuildingSlot in farm.layout.buildings:
+		if MarketRules.base_of(String(b.id)) == ws and not b.has_meta(&"site") \
+				and (game.farm_built.has(String(b.id)) or not MarketRules.FARM_BUILD.has(MarketRules.base_of(String(b.id)))):
+			return true
+	return false
 
 
 ## D696 (the owner: "clicking the pack reward opens its details"): today's progress (its claim when earned), then each

@@ -3159,6 +3159,9 @@ msgstr "萤火之夜"
 msgid "First"
 msgstr "优先"
 
+msgid "First build the %s"
+msgstr "先建造%s"
+
 msgid "First fruit, then again every"
 msgstr "首次结果，之后每隔"
 
@@ -3170,6 +3173,9 @@ msgstr "第一次收获"
 
 msgid "First on the shelf: sells first"
 msgstr "货架最前：最先卖出"
+
+msgid "First plant a %s"
+msgstr "先种一棵%s"
 
 msgid "First quarter"
 msgstr "上弦月"

@@ -3159,6 +3159,9 @@ msgstr "Soirée des lucioles"
 msgid "First"
 msgstr "D'abord"
 
+msgid "First build the %s"
+msgstr "D'abord, construisez : %s"
+
 msgid "First fruit, then again every"
 msgstr "Premiers fruits, puis toutes les"
 
@@ -3170,6 +3173,9 @@ msgstr "Première récolte"
 
 msgid "First on the shelf: sells first"
 msgstr "En tête de l'étal : se vend en premier"
+
+msgid "First plant a %s"
+msgstr "D'abord, plantez : %s"
 
 msgid "First quarter"
 msgstr "Premier quartier"

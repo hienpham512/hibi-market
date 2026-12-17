@@ -3159,6 +3159,9 @@ msgstr "Glühwürmchenabend"
 msgid "First"
 msgstr "Zuerst"
 
+msgid "First build the %s"
+msgstr "Zuerst bauen: %s"
+
 msgid "First fruit, then again every"
 msgstr "Erste Früchte, dann alle"
 
@@ -3170,6 +3173,9 @@ msgstr "Erste Ernte"
 
 msgid "First on the shelf: sells first"
 msgstr "Vorne im Regal: wird zuerst verkauft"
+
+msgid "First plant a %s"
+msgstr "Zuerst pflanzen: %s"
 
 msgid "First quarter"
 msgstr "Erstes Viertel"

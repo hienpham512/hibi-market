@@ -3159,6 +3159,9 @@ msgstr "Вечер светлячков"
 msgid "First"
 msgstr "Сначала"
 
+msgid "First build the %s"
+msgstr "Сначала постройте: %s"
+
 msgid "First fruit, then again every"
 msgstr "Первые плоды, затем каждые"
 
@@ -3170,6 +3173,9 @@ msgstr "Первый урожай"
 
 msgid "First on the shelf: sells first"
 msgstr "Первым на полке: продаётся первым"
+
+msgid "First plant a %s"
+msgstr "Сначала посадите: %s"
 
 msgid "First quarter"
 msgstr "Первая четверть"
