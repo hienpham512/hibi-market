@@ -9669,6 +9669,9 @@ msgstr "Bạn là người bạn thân nhất của tôi ở thị trấn này. 
 msgid "Young cook proud of his broth."
 msgstr "Đầu bếp trẻ tự hào về nồi nước dùng."
 
+msgid "Your Mountain permit is ready at the town hall"
+msgstr "Giấy phép núi của bạn đã sẵn sàng ở tòa thị chính"
+
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "Cầu sẽ đặt trên đó: chọn phần nằm giữa hai bờ."
 

@@ -6447,6 +6447,7 @@ func _process(delta: float) -> void:
 				if pmark != null and pmark.visible:
 					pmark.pixel_size *= 0.5
 	elif p is MarketBase:  # (the forest has no stores or people: polish-01 item 26)
+		_town_hall_marker(p)  # (D1057)
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:
 				continue
@@ -8740,12 +8741,43 @@ const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "
 
 ## D712 (the owner: "the town hall is where the player requests land deeds: materials, coins, kokorozuke and a wait"):
 ## one deed at a time: what it needs (have / need, red while short), the wait, Request; then its time left, and Collect.
+## D1057 (the owner: "a floating icon over the building"): over the town hall, the paper waiting there (the deed or the
+## permit), bobbing like the other ready markers; nothing while none is.
+func _town_hall_marker(p: PlaceBase) -> void:
+	if not p.has_meta(&"town_hall_index"):
+		var found: int = -1
+		for i: int in p.layout.pieces.size():
+			var pc: PlacePiece = p.layout.pieces[i]
+			if pc.has_meta(&"service") and String(pc.get_meta(&"service")) == "town_hall":
+				found = i
+		p.set_meta(&"town_hall_index", found)
+	var idx: int = int(p.get_meta(&"town_hall_index"))
+	if idx < 0 or idx >= p.piece_nodes.size() or p.piece_nodes[idx] == null:
+		return
+	var node: Node3D = p.piece_nodes[idx]
+	if not node.has_meta(&"marker_top"):
+		node.set_meta(&"marker_top", maxf(4.0, PlaceBase._size_of(node).y + 0.6))
+	var icon: String = "land_deed" if _deed_ready() else ("mountain_permit" if _permit_ready() else "")
+	_marker(node, icon, float(node.get_meta(&"marker_top")), "", false, true)
+
+
+## D1057: the town hall's land deed / Mountain permit drawn up and waiting to be collected.
+func _deed_ready() -> bool:
+	return TownServices.deed_left(game) == 0
+
+
+func _permit_ready() -> bool:
+	return game.mountain.has("permit") and int((game.mountain.permit as Dictionary).get("ready_at", 0)) <= game.now()
+
+
 func open_town_hall(at_tab: int = 0) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Town hall")
 	w.info_for = open_info
 	w.tab_width = 180.0
-	w.tabs = [["land_deed", tr("Land deeds"), _fill_town_hall], ["land", tr("Mountain permits"), _fill_permits]]  # (D772)
+	# (D1057, the owner: "a dot on the section when it's ready to collect"): each tab's dot when its paper is ready
+	w.tabs = [["land_deed", tr("Land deeds"), _fill_town_hall, func() -> bool: return _deed_ready()],
+		["land", tr("Mountain permits"), _fill_permits, func() -> bool: return _permit_ready()]]  # (D772)
 	w.tab = at_tab
 	open_window(w)
 
@@ -8885,6 +8917,7 @@ func _fill_town_hall(w: CatalogWindow) -> void:
 	w.note(tr("Each deed the town hall issues makes the next a little dearer."))
 
 
+var _permit_told: bool = false  # (D1057)
 var _deed_told: bool = false
 
 
@@ -15221,6 +15254,15 @@ func _notify_tick() -> void:
 		notify("ready", tr("Your land deed is ready at the town hall") + "  ·  " + tr("click to open it"), func() -> void:
 			places.switch_to(&"market")
 			open_town_hall(), "", "land_deed")
+	elif TownServices.deed_left(game) != 0:  # (D1057: told again for the next one)
+		_deed_told = false
+	if _permit_ready() and not _permit_told:  # (D1057: the Mountain permit too)
+		_permit_told = true
+		notify("ready", tr("Your Mountain permit is ready at the town hall") + "  ·  " + tr("click to open it"), func() -> void:
+			places.switch_to(&"market")
+			open_town_hall(1), "", "mountain_permit")
+	elif not _permit_ready():
+		_permit_told = false
 	_water_signs_tick()  # (D619)
 	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
 	if not game.moved_out.is_empty():  # (D526: a home put back: its people moved out)

@@ -10571,3 +10571,10 @@ alone: only "+N" floated over the spot; no character was ever drawn there. Now e
 character in the forest (as the farm's helpers: their model, name plate, day or night shift, a night spirit floating):
 on each clearing he walks over the ground to the spot's camera side and works it (his "special") as the "+N" shows;
 resting, he goes back by the forest's entrance; when the contract ends he leaves. Parsed; not run.
+
+## D1057 — The town hall says when a deed or permit is ready (17 Dec 2026)
+The owner's screenshot (Town hall, "Collect your permit"): "a notice dot on the section when it's ready to collect, a
+notification in the list, and a floating icon over the building". The Land deeds and Mountain permits tabs show their
+dot while their paper waits (_deed_ready, _permit_ready); the notification list says so once for each one ready (the
+deed's, D712, now again for the next deed; the permit's new), opening the town hall on its tab; and over the town hall
+floats the waiting paper's picture (deed first, then permit), like the other ready markers. Parsed; not run.

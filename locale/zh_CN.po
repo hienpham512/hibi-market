@@ -9669,6 +9669,9 @@ msgstr "你是我在镇上最好的朋友。这个送给你。"
 msgid "Young cook proud of his broth."
 msgstr "为自己的高汤自豪的年轻厨师。"
 
+msgid "Your Mountain permit is ready at the town hall"
+msgstr "你的山林许可证已在镇公所备好"
+
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "你的桥会建在上面：选两岸之间的一段。"
 

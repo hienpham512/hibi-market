@@ -9669,6 +9669,9 @@ msgstr "あなたはこの町でいちばんの友だち。これ、受け取っ
 msgid "Young cook proud of his broth."
 msgstr "自慢のだしを誇る若い料理人。"
 
+msgid "Your Mountain permit is ready at the town hall"
+msgstr "山の許可証が役場でできあがりました"
+
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "橋はそこに建ちます：両岸の間の部分を選びましょう。"
 

@@ -9669,6 +9669,9 @@ msgstr "Вы мой самый дорогой друг в городе. Вот, 
 msgid "Young cook proud of his broth."
 msgstr "Молодой повар, гордится своим бульоном."
 
+msgid "Your Mountain permit is ready at the town hall"
+msgstr "Ваше горное разрешение готово в ратуше"
+
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "На нём встанет мост: выберите участок между двумя берегами."
 

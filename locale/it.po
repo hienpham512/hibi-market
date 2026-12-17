@@ -9669,6 +9669,9 @@ msgstr "Sei il mio più caro amico in città. Ecco, voglio che tu abbia questo."
 msgid "Young cook proud of his broth."
 msgstr "Giovane cuoco fiero del suo brodo."
 
+msgid "Your Mountain permit is ready at the town hall"
+msgstr "Il tuo permesso di montagna è pronto in municipio"
+
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "Il tuo ponte sorgerà lì: scegli un tratto tra due rive."
 
