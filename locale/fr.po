@@ -4989,6 +4989,9 @@ msgstr "Fait au %s"
 msgid "Made at the %s, as it is bought"
 msgstr "Fabriqué à : %s, à l'achat"
 
+msgid "Made at the stall as it's bought: make its %s a priority, grown or made first"
+msgstr "Fait au stand à l'achat : mettez en priorité son ingrédient (%s), cultivé ou fait d'abord"
+
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Fabriqué à : %s. Achetez-en un chez Tama (Ateliers), puis placez-le sur votre ferme."
 

@@ -4989,6 +4989,9 @@ msgstr "Làm tại %s"
 msgid "Made at the %s, as it is bought"
 msgstr "Làm tại %s, khi có người mua"
 
+msgid "Made at the stall as it's bought: make its %s a priority, grown or made first"
+msgstr "Làm tại quầy khi có người mua: ưu tiên nguyên liệu %s, trồng hoặc làm trước"
+
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Làm ở: %s. Mua một cái ở cửa hàng của Tama (Xưởng), rồi đặt lên nông trại."
 

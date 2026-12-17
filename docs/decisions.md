@@ -10735,3 +10735,17 @@ user://mountain_map.png between plays; plain greens before the first visit) with
 washed green with how much is cleared (and a bar), those that can open edged in gold ("Open it with a permit", a click
 opens it), the rest dimmed ("Clear the area beside it first"). Checked: tools/smoke/d1069_mountain_map.gd (a visit,
 then the town hall), docs/screenshots/d1069_mountain_map.png (local).
+
+## D1076 — No lantern post near the town gate (17 Dec 2026)
+The owner: "the market's gate still has a lantern stand in its middle by default". The gate's model has only its four
+hanging lanterns; the standing posts are GateLamps (the lit way in). A post could stand under the gate's long span
+(GATE_CLEAR 2.6 m from its middle; the gate is 6 m long) and the pair "just outside" could fall under it when the way
+meets the gate at an angle: no post (the pair's either) within 4.5 m of the gate now. In the owner's save a placed
+lantern post (p101, from the tutorial's two) stands by the gate's south side: theirs to move in build mode.
+
+## D1077 — "Make it a priority" for a good made at a stall (17 Dec 2026)
+The owner's screenshot (Sell 7 Strawberry kakigōri, Make it a priority: not in the list): a good cooked or made at a
+stall as it is bought can't be made ahead by the helpers, and the tip opened the Animals tab (the fallthrough for a
+product with no workshop). Now the task's tip names and opens its first ingredient the helpers can grow or make
+("Made at the stall as it's bought: make its Strawberries a priority…", the Crops tab, its card blinking), and a stall
+good's own details open the Market tab (its sale). Parsed; not run.

@@ -12,7 +12,8 @@ const MAX_LAMPS: int = 12
 ## Kept clear of the bridge's middle (its own lamps light it).
 const BRIDGE_CLEAR: float = 3.5
 ## D1020: kept out of the gate's passage (it is 6 m wide); the pair just outside it stays.
-const GATE_CLEAR: float = 2.6
+const GATE_CLEAR: float = 4.5  # (D1076: the whole gate (6 m long) and its eaves: was 2.6, its middle only)
+var _gate_at: Vector3 = Vector3.INF
 
 var market: MarketBase
 var lamps: Array[Node3D] = []
@@ -55,6 +56,7 @@ func build() -> void:
 		return
 	var bridge: Vector3 = _piece_at(market, &"old_bridge")
 	var gate: Vector3 = _piece_at(market, &"ruin_gate")
+	_gate_at = gate
 	var walked: float = SPACING * 0.5
 	var side: float = 1.0
 	for i: int in way.size() - 1:
@@ -84,6 +86,10 @@ func build() -> void:
 
 
 func _post(scene: PackedScene, at: Vector2) -> void:
+	# (D1076, the owner: "the market's gate still has a lantern stand in its middle": no post, the pair's either, within
+	# reach of the gate, whichever way the path meets it)
+	if _gate_at != Vector3.INF and at.distance_to(Vector2(_gate_at.x, _gate_at.z)) < GATE_CLEAR:
+		return
 	for l: Node3D in lamps:  # (never two posts on top of each other)
 		if Vector2(l.global_position.x, l.global_position.z).distance_to(at) < 1.5:
 			return

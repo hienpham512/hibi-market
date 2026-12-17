@@ -4989,6 +4989,9 @@ msgstr "在%s制作"
 msgid "Made at the %s, as it is bought"
 msgstr "在%s，购买时现做"
 
+msgid "Made at the stall as it's bought: make its %s a priority, grown or made first"
+msgstr "在摊位购买时现做：把它的%s设为优先，先种或先做"
+
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "制作地点：%s。去珠的农场商店（工坊）买一座，再放到农场上。"
 

@@ -13388,7 +13388,18 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		var prio_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
 		prio_head.custom_minimum_size = Vector2(66, 0)
 		prio_row.add_child(prio_head)
-		var prio_b: Button = UiStyle.button(tr("Make it a priority: your helpers grow or make it first") + "  →", 11)
+		# D1077 (the owner: "the new goods aren't in the priority list"): a good cooked or made at a stall as it is
+		# bought (strawberry kakigōri) can't be made ahead by the helpers: its first ingredient they can is the priority
+		var words: String = tr("Make it a priority: your helpers grow or make it first")
+		var stall_rc: RecipeData = _stall_recipe_of(String(prio_item.id))
+		if stall_rc != null:
+			for k: Variant in stall_rc.inputs:
+				var ing: ItemData = game.items.get(StringName(String(k))) as ItemData
+				if ing != null and _prio_tab_of(ing) != 1:
+					prio_item = ing
+					words = tr("Made at the stall as it's bought: make its %s a priority, grown or made first") % tr(ing.display_name)
+					break
+		var prio_b: Button = UiStyle.button(words + "  →", 11)
 		prio_b.icon = Icons.best("star")
 		prio_b.add_theme_constant_override(&"icon_max_width", 22)
 		var prio_tab: int = _prio_tab_of(prio_item)
@@ -14043,6 +14054,20 @@ func _where_to_sell(w: CatalogWindow, id: String) -> void:
 
 
 ## D879: the Priorities tab for a good (its crops, orchard, workshops, animals, or the market's sale).
+## D1077: the stall's recipe for a good made at a stall as it is bought (and nowhere else), null otherwise.
+func _stall_recipe_of(id: String) -> RecipeData:
+	var at_stall: RecipeData = null
+	for rv: Variant in game.recipes.values():
+		var rc := rv as RecipeData
+		if rc == null or String(rc.output) != id:
+			continue
+		if rc.workshop != &"":
+			return null
+		if rc.stall != &"" and at_stall == null:
+			at_stall = rc
+	return at_stall
+
+
 func _prio_tab_of(item: ItemData) -> int:
 	match item.kind:
 		ItemData.Kind.CROP:
@@ -14053,6 +14078,8 @@ func _prio_tab_of(item: ItemData) -> int:
 			for rv: Variant in game.recipes.values():
 				if rv is RecipeData and String((rv as RecipeData).output) == String(item.id) and (rv as RecipeData).workshop != &"":
 					return 2
+			if _stall_recipe_of(String(item.id)) != null:  # (D1077: made at a stall as bought: its sale, the Market tab)
+				return 1
 			return 5
 	return 1
 

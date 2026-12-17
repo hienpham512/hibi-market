@@ -4989,6 +4989,9 @@ msgstr "%s에서 만들어요"
 msgid "Made at the %s, as it is bought"
 msgstr "%s에서 살 때 만들어요"
 
+msgid "Made at the stall as it's bought: make its %s a priority, grown or made first"
+msgstr "가게에서 살 때 만들어요: 재료 %s을(를) 우선으로 해서 먼저 기르거나 만들어요"
+
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "만드는 곳: %s. 타마의 농장 상점(공방)에서 사서 농장에 놓으세요."
 

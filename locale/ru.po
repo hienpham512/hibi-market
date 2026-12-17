@@ -4989,6 +4989,9 @@ msgstr "Делают в «%s»"
 msgid "Made at the %s, as it is bought"
 msgstr "Делается в: %s, при покупке"
 
+msgid "Made at the stall as it's bought: make its %s a priority, grown or made first"
+msgstr "Готовится в лавке при покупке: сделайте приоритетом его ингредиент (%s), выращенный или сделанный первым"
+
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Делается в: %s. Купите в лавке Тамы (Мастерские) и поставьте на ферме."
 
