@@ -246,7 +246,7 @@ var _ring_sprite: Sprite3D
 var _ring_pct: int = -1
 
 
-func show_progress(area: int, index: int, frac: float) -> void:
+func show_progress(area: int, index: int, frac: float, shake: bool = true) -> void:
 	var key: String = "o:%d:%d" % [area, index]
 	var n: Node3D = _nodes.get(key) as Node3D
 	if n == null or not is_instance_valid(n):
@@ -280,8 +280,9 @@ func show_progress(area: int, index: int, frac: float) -> void:
 	_ring.position = above
 	_ring_sprite.visible = true
 	_ring.visible = true
-	_shake_key = key
-	_shake_t = 0.12
+	if shake:  # (D1073: hovered, the ring shows and the object stays still; only working it shakes it)
+		_shake_key = key
+		_shake_t = 0.12
 
 
 static func _ring_texture(frac: float) -> ImageTexture:

@@ -10701,3 +10701,13 @@ The owner: "fix Ishida: he became tiny?". Measured on a copy of the owner's save
 model stood 0.92 m where the other adults of his class stand 1.04–1.10. CharacterFixes.SIZE_FIX draws a model made
 shorter than its class bigger wherever it appears (MarketCharacter's form): Ishida ×1.15, now 1.06 m. (His vanishing at
 night was D1071.)
+
+## D1073 — Mountain: the forest's tool stroke, no shaking on hover, more materials (17 Dec 2026)
+The owner: "on the mountain, no tool animation like the forest's: add it; hovering an object, it should stay still,
+only clicking or holding animates it; it drops materials while clearing, but far less than the forest".
+- The stroke (D1070) is now the forest's (_tool_work): the tool's picture at its size brought down on the object and
+  back up, the object shaking and a knock, on each click and while held (every 0.3 s).
+- Hovered, the ring shows (MountainView.show_progress shake = false) and the object stays still.
+- Materials: an object paid only when cleared, after 40–400 swings; now bits of its main good (1–2) fall at a quarter,
+  half and three quarters ("+N" flying to the storehouse), and the haul at the end is half as much again (HAUL 1.5).
+Mountain tests pass; not run in the game.

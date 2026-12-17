@@ -15190,7 +15190,7 @@ func _mountain_ring_tick() -> void:
 		if not mh.is_empty() and String(mh[0]) == "object" and MountainClear.is_open(game, int(mh[1])) \
 				and not MountainClear.is_cleared(game, int(mh[1]), int(mh[2])):
 			var need: int = MountainClear.swings_of(int(mh[1]), int(mh[2]))
-			mv.show_progress(int(mh[1]), int(mh[2]), float(MountainClear.hits(game, int(mh[1]), int(mh[2]))) / maxf(1.0, need))
+			mv.show_progress(int(mh[1]), int(mh[2]), float(MountainClear.hits(game, int(mh[1]), int(mh[2]))) / maxf(1.0, need), false)
 			_ring_until = maxf(_ring_until, now_s + 0.15)
 	if _hold.is_empty() and now_s > _ring_until:
 		mv.hide_progress()
@@ -15199,7 +15199,7 @@ func _mountain_ring_tick() -> void:
 ## One stroke of the object's tool on it (its picture brought down once, the object shaking), at most 4 a second.
 func _tool_strike(mv: MountainView, area: int, index: int) -> void:
 	var now_s: float = Time.get_ticks_msec() / 1000.0
-	if now_s < _strike_at + 0.25 or UiMotion.is_reduced():
+	if now_s < _strike_at + 0.3 or UiMotion.is_reduced():
 		return
 	_strike_at = now_s
 	var node: Node3D = mv._nodes.get("o:%d:%d" % [area, index]) as Node3D
@@ -15211,18 +15211,16 @@ func _tool_strike(mv: MountainView, area: int, index: int) -> void:
 	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sp.no_depth_test = true
 	sp.render_priority = 11
-	sp.pixel_size = 0.005
+	sp.pixel_size = 0.0065  # (D1073: as the forest's tool at work, _tool_work: its size, its stroke, the knock)
 	mv.add_child(sp)
 	var top: float = _top_of(node) * node.scale.y
-	var high: Vector3 = node.position + Vector3(0.7, top * 0.5 + 1.1, 0.3)
-	var hit: Vector3 = node.position + Vector3(0.25, top * 0.35 + 0.3, 0.3)
+	var high: Vector3 = node.position + Vector3(0.6, top * 0.5 + 1.2, 0.3)
+	var hit: Vector3 = node.position + Vector3(0.2, top * 0.35 + 0.3, 0.3)
 	sp.position = high
-	sp.rotation.z = 0.5
 	var t := sp.create_tween()
-	t.tween_property(sp, ^"position", hit, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.parallel().tween_property(sp, ^"rotation:z", -0.4, 0.1)
+	t.tween_property(sp, ^"position", hit, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_callback(func() -> void: _shake(node))
-	t.tween_property(sp, ^"modulate:a", 0.0, 0.18)
+	t.tween_property(sp, ^"position", high, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_callback(sp.queue_free)
 var _hold_busy: bool = false
 
@@ -15341,6 +15339,13 @@ func _mountain_hold_tick(delta: float) -> void:
 		_sound(&"knock")
 		if mv != null:  # (D1070: the tool comes down on it)
 			_tool_strike(mv, area, index)
+		if mv != null and not (r.data.get("bits", {}) as Dictionary).is_empty():  # (D1073: bits as it gives way)
+			var bnode: Node3D = mv._nodes.get("o:%d:%d" % [area, index]) as Node3D
+			var bat: Vector3 = (bnode.position if bnode != null else Vector3.ZERO) + Vector3(0, 1.4, 0)
+			var mp := place() as PlaceBase
+			for bit: Variant in r.data.bits:
+				mp.float_pop(bat, String(bit), "+%d" % int(r.data.bits[bit]))
+				_fly_from(mp, bat, String(bit), "storehouse", int(r.data.bits[bit]))
 		if bool(r.data.cleared):
 			_mountain_cleared(r.data, mv)
 			_hold = {}
