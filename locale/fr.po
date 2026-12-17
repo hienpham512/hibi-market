@@ -4272,6 +4272,9 @@ msgstr "Dans une seule pièce, loin des murs"
 msgid "Instant"
 msgstr "Instantané"
 
+msgid "Instant rushes what's missing too"
+msgstr "Instantané fournit aussi ce qui manque"
+
 msgid "Iron ore"
 msgstr "Minerai de fer"
 
@@ -4934,6 +4937,9 @@ msgstr "Maquereau"
 
 msgid "Made at the %s"
 msgstr "Fait au %s"
+
+msgid "Made at the %s, as it is bought"
+msgstr "Fabriqué à : %s, à l'achat"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Fabriqué à : %s. Achetez-en un chez Tama (Ateliers), puis placez-le sur votre ferme."
@@ -10097,6 +10103,9 @@ msgstr "salaires %d銭 par jour"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "demandé %d · vendu %d · en stock %d · %d銭 pièce"
+
+msgid "with what's missing"
+msgstr "avec ce qui manque"
 
 msgid "you asked"
 msgstr "demandé"

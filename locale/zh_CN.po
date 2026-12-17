@@ -4272,6 +4272,9 @@ msgstr "放在同一个房间里，离开墙"
 msgid "Instant"
 msgstr "立即"
 
+msgid "Instant rushes what's missing too"
+msgstr "立即完成也会加急补齐缺少的材料"
+
 msgid "Iron ore"
 msgstr "铁矿石"
 
@@ -4934,6 +4937,9 @@ msgstr "鲭鱼"
 
 msgid "Made at the %s"
 msgstr "在%s制作"
+
+msgid "Made at the %s, as it is bought"
+msgstr "在%s，购买时现做"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "制作地点：%s。去珠的农场商店（工坊）买一座，再放到农场上。"
@@ -10097,6 +10103,9 @@ msgstr "工资每天 %d銭"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "需要 %d ・ 已卖 %d ・ 库存 %d ・ 每个 %d銭"
+
+msgid "with what's missing"
+msgstr "含缺少的材料"
 
 msgid "you asked"
 msgstr "你要的"

@@ -4272,6 +4272,9 @@ msgstr "В одной комнате, не у стены"
 msgid "Instant"
 msgstr "Сразу"
 
+msgid "Instant rushes what's missing too"
+msgstr "Мгновенно — с недостающим тоже"
+
 msgid "Iron ore"
 msgstr "Железная руда"
 
@@ -4934,6 +4937,9 @@ msgstr "Скумбрия"
 
 msgid "Made at the %s"
 msgstr "Делают в «%s»"
+
+msgid "Made at the %s, as it is bought"
+msgstr "Делается в: %s, при покупке"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Делается в: %s. Купите в лавке Тамы (Мастерские) и поставьте на ферме."
@@ -10097,6 +10103,9 @@ msgstr "жалованье %d銭 в день"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "нужно %d · продано %d · на складе %d · %d銭 за штуку"
+
+msgid "with what's missing"
+msgstr "с недостающим"
 
 msgid "you asked"
 msgstr "заказано"

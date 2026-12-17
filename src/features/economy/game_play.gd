@@ -18999,7 +18999,9 @@ func _item_story(item: ItemData) -> Array:
 			if r.stall != &"":
 				var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
 				var stall_id: String = String(r.stall)
-				out.append(["shop", tr("Cooked at the %s, as it is bought") % (tr(t.display_name) if t != null else String(r.stall)), "", func() -> void: _go_kind_shop(stall_id)])
+				var cooked: bool = t == null or not t.take_away  # (D1040: the craft shops (take-away goods: a lantern) make, not cook)
+				var made_words: String = tr("Cooked at the %s, as it is bought") if cooked else tr("Made at the %s, as it is bought")
+				out.append(["shop", made_words % (tr(t.display_name) if t != null else String(r.stall)), "", func() -> void: _go_kind_shop(stall_id)])
 			else:
 				var ws: String = String(r.workshop)
 				var ws_go: String = ws

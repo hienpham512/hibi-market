@@ -4272,6 +4272,9 @@ msgstr "In einem Raum, frei von den Wänden"
 msgid "Instant"
 msgstr "Sofort"
 
+msgid "Instant rushes what's missing too"
+msgstr "Sofort beschafft auch das Fehlende"
+
 msgid "Iron ore"
 msgstr "Eisenerz"
 
@@ -4934,6 +4937,9 @@ msgstr "Makrele"
 
 msgid "Made at the %s"
 msgstr "Hergestellt im %s"
+
+msgid "Made at the %s, as it is bought"
+msgstr "Hergestellt im %s, beim Kauf"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Hergestellt in: %s. Kauf eins in Tamas Hofladen (Werkstätten) und stell es auf deinen Hof."
@@ -10097,6 +10103,9 @@ msgstr "Löhne %d銭 pro Tag"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "gewünscht %d · verkauft %d · im Lager %d · je %d銭"
+
+msgid "with what's missing"
+msgstr "samt Fehlendem"
 
 msgid "you asked"
 msgstr "bestellt"

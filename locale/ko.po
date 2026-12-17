@@ -4272,6 +4272,9 @@ msgstr "한 방 안에, 벽에서 떨어지게"
 msgid "Instant"
 msgstr "즉시"
 
+msgid "Instant rushes what's missing too"
+msgstr "즉시 완성은 부족한 재료도 서둘러 마련해요"
+
 msgid "Iron ore"
 msgstr "철광석"
 
@@ -4934,6 +4937,9 @@ msgstr "고등어"
 
 msgid "Made at the %s"
 msgstr "%s에서 만들어요"
+
+msgid "Made at the %s, as it is bought"
+msgstr "%s에서 살 때 만들어요"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "만드는 곳: %s. 타마의 농장 상점(공방)에서 사서 농장에 놓으세요."
@@ -10097,6 +10103,9 @@ msgstr "급여 하루 %d銭"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "필요 %d · 판매 %d · 창고 %d · 개당 %d銭"
+
+msgid "with what's missing"
+msgstr "부족한 재료 포함"
 
 msgid "you asked"
 msgstr "부탁한 것"

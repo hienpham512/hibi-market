@@ -4272,6 +4272,9 @@ msgstr "Dentro de una habitación, lejos de las paredes"
 msgid "Instant"
 msgstr "Al instante"
 
+msgid "Instant rushes what's missing too"
+msgstr "Instantáneo también consigue lo que falta"
+
 msgid "Iron ore"
 msgstr "Mineral de hierro"
 
@@ -4934,6 +4937,9 @@ msgstr "Caballa"
 
 msgid "Made at the %s"
 msgstr "Se hace en %s"
+
+msgid "Made at the %s, as it is bought"
+msgstr "Se hace en: %s, al comprarlo"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Se hace en: %s. Compra uno en la tienda de Tama (Talleres) y colócalo en tu granja."
@@ -10097,6 +10103,9 @@ msgstr "sueldos %d銭 al día"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "pedido %d · vendido %d · en almacén %d · %d銭 cada uno"
+
+msgid "with what's missing"
+msgstr "con lo que falta"
 
 msgid "you asked"
 msgstr "lo pediste"

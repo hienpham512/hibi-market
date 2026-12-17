@@ -960,7 +960,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 				var d: float = Vector2(top.x - c.position.x, top.z - c.position.z).length() - (100.0 if own else 0.0)
 				if d < best_d:
 					best_d = d
-					best = {"kind": "stall", "key": key, "at": spot, "face": spot + other.front() * 2.0, "sit_y": top.y - Seats.POSE_HEIGHT}  # (D736: facing out)
+					best = {"kind": "stall", "key": key, "at": spot, "face": spot + other.front() * 2.0, "sit_y": top.y - c.sit_drop()}  # (D736: facing out; D1041: its own hips)
 		for i: int in (eat_seats(other) if open_ok else 0):  # (D735: a food or drink shop's eating seats only)
 			var key: String = "seat:%s:%d" % [store, i]
 			var seat: Vector3 = stall_seat_spot(other, i)
@@ -990,7 +990,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 					if out.length() > 0.2:
 						front = out.normalized()
 				best = {"kind": "bench", "key": key, "at": Vector3(top.x, 0, top.z), "face": Vector3(top.x, 0, top.z) + front,
-					"sit_y": top.y - Seats.POSE_HEIGHT, "piece": b}
+					"sit_y": top.y - c.sit_drop(), "piece": b}  # (D1041)
 	return best
 
 
@@ -1314,7 +1314,7 @@ func _sit_on_a_bench(c: MarketCharacter, sheltered_only: bool = false) -> Array[
 	_last = seat + front * 0.5
 	steps.append({"go": seat})
 	steps.append({"act": &"sit", "face": seat + front, "seconds": rng.randf_range(SIT_SECONDS.x, SIT_SECONDS.y), "bench": key,
-		"bench_piece": bench, "sit_y": top.y - Seats.POSE_HEIGHT})
+		"bench_piece": bench, "sit_y": top.y - c.sit_drop()})  # (D1041: its own hips on the seat)
 	steps.append({"go": seat + front * 0.5})
 	return steps
 

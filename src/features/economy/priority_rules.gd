@@ -198,6 +198,11 @@ static func price(state: GameState, recipe: RecipeData, count: int, speed: int) 
 	# (the least it costs grows with the speed: 5, 10, 15 coins, Instant 20; a short job still costs more the faster)
 	var coins: int = maxi(clampi(speed, 0, 100) / 5, int(ceil(saved / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE * PREMIUM)))
 	var kokoro: int = maxi(1, int(ceil(float(whole) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE))) if speed >= 100 else 0
+	if speed >= 100:  # (D1039: Instant also rushes what the storehouse is short of, at the same rate)
+		var short: int = maxi(0, short_seconds(state, recipe, count))
+		if short > 0:
+			coins += int(ceil(short / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE * PREMIUM))
+			kokoro += int(ceil(float(short) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE))
 	return Vector2i(coins, kokoro)
 
 
@@ -207,6 +212,60 @@ static func needs(recipe: RecipeData, count: int) -> Dictionary:
 	for k: Variant in recipe.inputs:
 		out[String(k)] = int(recipe.inputs[k]) * batches(recipe, count)
 	return out
+
+
+## D1039 (the owner: "this can be instant, counting the rush for the ingredients as well"): what the storehouse is
+## short of for `count`: id -> n.
+static func short_of(state: GameState, recipe: RecipeData, count: int) -> Dictionary:
+	var out: Dictionary = {}
+	var need: Dictionary = needs(recipe, count)
+	for k: Variant in need:
+		var lack: int = int(need[k]) - state.count(StringName(String(k)))
+		if lack > 0:
+			out[String(k)] = lack
+	return out
+
+
+## D1039: how long `n` of a good take to get from nothing (its crop, tree, animal or workshop, a workshop's own short
+## goods too, up to three steps down); -1 when it has no way on the farm to be rushed (a fish, a forest find).
+static func source_seconds(state: GameState, item: String, n: int, depth: int = 0) -> int:
+	if n <= 0:
+		return 0
+	if depth > 3:
+		return -1
+	var it: ItemData = state.items.get(StringName(item)) as ItemData
+	if it != null and it.kind == ItemData.Kind.CROP:
+		return it.grow_seconds * ceili(float(n) / maxf(1.0, it.harvest))
+	for t: TreeData in state.tree_types.values():
+		if String(t.fruit) == item:
+			return t.regrow_seconds * ceili(float(n) / maxf(1.0, t.fruit_count))
+		if String(t.also) == item and t.also_count > 0:
+			return t.regrow_seconds * ceili(float(n) / float(t.also_count))
+	for id: Variant in MarketRules.ANIMALS:
+		if String(MarketRules.ANIMALS[id].product) == item:
+			return int(MarketRules.ANIMALS[id].seconds) * n
+	var rc: RecipeData = recipe_for(state, item)
+	if rc != null:
+		var total: int = batches(rc, n) * MarketRules.craft_seconds(rc, 1)
+		for k: Variant in rc.inputs:  # (its own goods count as if none were kept: the whole chain, worked out once)
+			var deeper: int = source_seconds(state, String(k), int(rc.inputs[k]) * batches(rc, n), depth + 1)
+			if deeper < 0:
+				return -1
+			total += deeper
+		return total
+	return -1
+
+
+## D1039: the time to rush for what is short (-1: something short can't be rushed).
+static func short_seconds(state: GameState, recipe: RecipeData, count: int) -> int:
+	var total: int = 0
+	var short: Dictionary = short_of(state, recipe, count)
+	for k: Variant in short:
+		var sec: int = source_seconds(state, String(k), int(short[k]))
+		if sec < 0:
+			return -1
+		total += sec
+	return total
 
 
 ## Whether a workshop has a priority order under way.
@@ -230,17 +289,17 @@ func _priority_make(r: BackendRequest) -> BackendResult:
 	if not instant and busy(game, ws):
 		return BackendResult.refuse("", &"priority_busy")
 	var need: Dictionary = needs(recipe, count)
-	for k: Variant in need:
-		if game.count(StringName(String(k))) < int(need[k]):
-			return BackendResult.refuse("", &"missing_ingredients")
+	var short: Dictionary = short_of(game, recipe, count)
+	if not short.is_empty() and (not instant or short_seconds(game, recipe, count) < 0):  # (D1039: Instant rushes them)
+		return BackendResult.refuse("", &"missing_ingredients")
 	var cost: Vector2i = price(game, recipe, count, speed)
 	if game.coins < cost.x:
 		return BackendResult.refuse("", &"not_enough_coins")
 	if game.kokorozuke < cost.y:
 		return BackendResult.refuse("", &"not_enough_fox")
 	var made: int = batches(recipe, count) * recipe.output_count
-	for k: Variant in need:
-		game.add_item(StringName(String(k)), -int(need[k]))
+	for k: Variant in need:  # (D1039: what is short was rushed: only what the storehouse has is taken)
+		game.add_item(StringName(String(k)), -(int(need[k]) - int(short.get(String(k), 0))))
 	game.coins -= cost.x
 	game.kokorozuke -= cost.y
 	game.spend("rush", cost.x)

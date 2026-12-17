@@ -132,6 +132,8 @@ func _fill() -> void:
 		takes.add_child(Icons.amount(String(k), "%d/%d" % [mini(have, int(need[k])), int(need[k])], 26.0,
 			UiStyle.GOOD if ok else Color("ffb070")))
 	_body.add_child(takes)
+	# D1039 (the owner: "this can be instant, counting the rush for the ingredients as well"): Instant rushes what is short
+	var rush_short: bool = not have_all and PriorityRules.short_seconds(game, recipe, count) >= 0
 	# how fast
 	var speeds := HBoxContainer.new()
 	speeds.add_theme_constant_override(&"separation", 8)
@@ -162,6 +164,11 @@ func _fill() -> void:
 		top.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(top)
+		if s >= 100 and rush_short:
+			var with_l: Label = UiStyle.label(tr("with what's missing"), 9, Color(UiPanel.TEXT, 0.75))
+			with_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			with_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			inner.add_child(with_l)
 		if s < 100:
 			var tl: Label = UiStyle.label(time_text, 9, Color(UiPanel.TEXT, 0.75))
 			tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -185,9 +192,10 @@ func _fill() -> void:
 	var cost_now: Vector2i = PriorityRules.price(game, recipe, count, speed)
 	var go: Button = UiStyle.button(tr("Order"), 13)
 	UiStyle.kind(go, &"primary")
-	go.disabled = not have_all or game.coins < cost_now.x or game.fox < cost_now.y
-	if not have_all:
-		go.tooltip_text = tr("Not enough in the storehouse to make it")
+	var can_make: bool = have_all or (speed >= 100 and rush_short)
+	go.disabled = not can_make or game.coins < cost_now.x or game.fox < cost_now.y
+	if not can_make:
+		go.tooltip_text = tr("Not enough in the storehouse to make it") + ("\n" + tr("Instant rushes what's missing too") if rush_short else "")
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	go.pressed.connect(func() -> void:
 		queue_free()

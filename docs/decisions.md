@@ -10403,3 +10403,24 @@ the tiles should go on under the gate". GateLamps' pair "just outside the gate" 
 eaves: now 4 m before it and 3.6 m to each side (outside its posts). MarketWorld._paint_paths gives a gate's own cells
 (the ruin gate, the temple gate) the path that leads to them (the kind most painted cells round it have), so the street
 is drawn on through. Parsed; not run.
+
+## D1039 — A priority order's Instant rushes the missing goods too (17 Dec 2026)
+The owner's screenshot (Purin: Milk 0/1, Eggs 1/2, Order greyed on Instant): "this can be instant, counting the rush for
+the ingredients as well". PriorityRules.short_of / source_seconds / short_seconds: what the storehouse is short of, and
+the time each takes from nothing (a crop's growing per harvest, a tree's regrowing per picking, an animal's meal, a
+workshop's making with its own goods, up to three steps). Instant's price adds that time at the rush rate (coins and
+kokorozuke, as the order itself); priority_make accepts Instant when short (only what the storehouse has is taken). A
+good with no farm source (a fish, a forest find) still blocks it. The Instant card says "with what's missing".
+Parsed; not run.
+
+## D1040 — "Made", not "Cooked", at the craft shops (17 Dec 2026)
+The owner's screenshot (Paper lantern: "Cooked at the Lantern shop"): "why cook, not make?". A good made at a shop as it
+is bought says "Made at the %s" at the take-away craft shops (lanterns, masks, pottery, charms…), "Cooked" at the food
+places.
+
+## D1041 — Each sitter's own hips on the seat (17 Dec 2026)
+The owner's screenshot (Mother Nekomata through a bench): "NPC sitting weird". Every sitter's root went Seats.POSE_HEIGHT
+(0.42) under a seat's top, right for the people's rig (Hana: hips 0.46 over the root sitting) but Nekomata's rig is
+smaller (scale 0.34 to 0.48): her hips sat 18 cm under the bench. MarketCharacter.sit_drop(): its own hips' height in
+its "sit" pose (bones, rig scale, form size, world scale) less 0.04, read once; POSE_HEIGHT when it can't be read.
+Benches, stall seats and restaurant seats use it (Hana stays at 0.42). Parsed; not run.

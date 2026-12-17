@@ -4272,6 +4272,9 @@ msgstr "Trong một phòng, không chạm tường"
 msgid "Instant"
 msgstr "Ngay lập tức"
 
+msgid "Instant rushes what's missing too"
+msgstr "Tức thì sẽ lo luôn phần còn thiếu"
+
 msgid "Iron ore"
 msgstr "Quặng sắt"
 
@@ -4934,6 +4937,9 @@ msgstr "Cá thu"
 
 msgid "Made at the %s"
 msgstr "Làm tại %s"
+
+msgid "Made at the %s, as it is bought"
+msgstr "Làm tại %s, khi có người mua"
 
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "Làm ở: %s. Mua một cái ở cửa hàng của Tama (Xưởng), rồi đặt lên nông trại."
@@ -10097,6 +10103,9 @@ msgstr "lương %d銭 mỗi ngày"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "cần %d · đã bán %d · trong kho %d · %d銭 mỗi món"
+
+msgid "with what's missing"
+msgstr "kèm phần thiếu"
 
 msgid "you asked"
 msgstr "bạn đã đặt"
