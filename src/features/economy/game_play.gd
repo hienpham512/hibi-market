@@ -15073,10 +15073,14 @@ func _gatherer_turn(who: String) -> void:
 		var tool_names: Array = short.map(func(id: String) -> String:
 			var f: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
 			return tr(f.display_name) if f != null else id)
+		# (D1092, the owner: "so much space on top of this card": its picture was asked for by the tool's id, which has
+		# none: the tool's own icon now)
+		var first_tool: FarmItemData = game.farm_item_types.get(StringName(short[0])) as FarmItemData
+		var tool_icon: String = String(first_tool.icon) if first_tool != null and not String(first_tool.icon).is_empty() else short[0]
 		notify("staff", tr("%s is out of tools and allowance (%s): give more coins on their card") % [name_text, ", ".join(tool_names)],
-			func() -> void: open_helper_info(who), "", short[0])
+			func() -> void: open_helper_info(who), "", tool_icon)
 		var card := NeedCard.new()
-		card.icon_id = short[0]
+		card.icon_id = tool_icon
 		card.title_text = tr("%s is out of tools and allowance") % name_text
 		card.body = tr("The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop.") % [", ".join(tool_names), name_text]
 		card.go_words = tr("Give an allowance")

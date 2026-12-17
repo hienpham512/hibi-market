@@ -10872,3 +10872,8 @@ the farm (owner's save) and logs the shadow's way, turn and tail beat each frame
 Tests pass.
 - (D1091, then) a fish that got away (too early, too late) swam off backwards, still facing the float: it now turns
   round (0.25 s) and swims off head first as it fades.
+
+## D1092 — The gatherer's "out of tools" card: its picture, no empty space on top (17 Dec 2026)
+The owner's screenshot: "so much space on top of this modal, looks weird". The card asked for the tool's picture by the
+tool's id (tool_saw), which has none (the picture is saw.png, the tool's `icon`), so a blank 110 px box sat on top. It
+and its notice now use the tool's icon; and a NeedCard with no picture leaves no space for one.

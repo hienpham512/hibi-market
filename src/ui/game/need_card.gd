@@ -51,7 +51,10 @@ func _ready() -> void:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	pic.modulate = Color(1, 1, 1, 0.9)
-	col.add_child(pic)
+	if pic.texture != null:  # (D1092: no picture, no empty space for one at the top)
+		col.add_child(pic)
+	else:
+		pic.free()
 	var t: Label = UiStyle.title(title_text, 17)
 	t.add_theme_color_override(&"font_color", Color("ffd27a"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
