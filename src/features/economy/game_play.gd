@@ -13396,7 +13396,40 @@ func _where_to_sell(w: CatalogWindow, id: String) -> void:
 		have.add_child(how)
 	have.set_meta(&"no_card", true)
 	w.row(have)
+	# D994 (the owner: "a tip here: put it in priority, first, clickable, for the selling tasks"): the helpers grow or
+	# make it first; a click opens Priorities on its tab, its card blinking
+	var sell_item: ItemData = game.items.get(StringName(id)) as ItemData
+	if sell_item != null:
+		var tip_row := HBoxContainer.new()
+		tip_row.add_theme_constant_override(&"separation", 10)
+		var tip_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
+		tip_head.custom_minimum_size = Vector2(66, 0)
+		tip_row.add_child(tip_head)
+		var prio_b: Button = UiStyle.button(tr("Make it a priority: your helpers grow or make it first") + "  →", 11)
+		prio_b.icon = Icons.best("star")
+		prio_b.add_theme_constant_override(&"icon_max_width", 22)
+		var prio_tab: int = _prio_tab_of(sell_item)
+		var prio_name: String = tr(sell_item.display_name)
+		prio_b.pressed.connect(func() -> void: open_priority(prio_tab, prio_name))
+		tip_row.add_child(prio_b)
+		tip_row.set_meta(&"no_card", true)
+		w.row(tip_row)
 	_where_to_make(w, id)
+
+
+## D879: the Priorities tab for a good (its crops, orchard, workshops, animals, or the market's sale).
+func _prio_tab_of(item: ItemData) -> int:
+	match item.kind:
+		ItemData.Kind.CROP:
+			return 3
+		ItemData.Kind.FRUIT:
+			return 4
+		ItemData.Kind.PRODUCT:
+			for rv: Variant in game.recipes.values():
+				if rv is RecipeData and String((rv as RecipeData).output) == String(item.id) and (rv as RecipeData).workshop != &"":
+					return 2
+			return 5
+	return 1
 
 
 ## D878 (the owner: "these tasks should show a button to go to the factory to make it too"): where more of a good comes
@@ -18637,18 +18670,7 @@ func _item_story(item: ItemData) -> Array:
 		out.append(["shop", tr("Sold at"), sold_at_names(item), func() -> void: _go_seller_of(sold_id)])
 	# D879 (the owner: "this kind of window also has a line, clickable, to the priority window"): Priority, on the tab
 	# for this good (its crops, orchard, workshops, animals, or the market's sale), its card blinking
-	var prio_tab: int = 1
-	match item.kind:
-		ItemData.Kind.CROP:
-			prio_tab = 3
-		ItemData.Kind.FRUIT:
-			prio_tab = 4
-		ItemData.Kind.PRODUCT:
-			prio_tab = 5
-			for rv: Variant in game.recipes.values():
-				if rv is RecipeData and String((rv as RecipeData).output) == id and (rv as RecipeData).workshop != &"":
-					prio_tab = 2
-					break
+	var prio_tab: int = _prio_tab_of(item)
 	var prio_name: String = tr(item.display_name)
 	out.append(["star", tr("Make it a priority: on sale, or first in line"), "", func() -> void: open_priority(prio_tab, prio_name)])
 	return out

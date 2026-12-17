@@ -10100,3 +10100,10 @@ ground's colour is too dark: find a better colour that fits". The lawn under the
 little greener, less brown), greyed 8 %; the modelled blades' tints lighter and fresher (LookDev.GRASS_TINT_A 0.98,
 1.1, 0.7; GRASS_TINT_B 0.8, 0.96, 0.58; were 0.66, 0.74, 0.52 and 0.5, 0.62, 0.42). On the owner's save at 1 pm the
 farm's open grass went from #48682b toward a sunlit leaf green. Seen: tools/smoke/d993_grass.gd (before and after).
+
+## D994 — Sell a good: a clickable priority tip (17 Dec 2026)
+The owner's screenshot ("In your storehouse: 0 → plant your seeds and harvest"): "a tip here: put it in priority,
+first, clickable, for the selling tasks". Under the storehouse line of a "sell a good" challenge, a Tip with a button
+"Make it a priority: your helpers grow or make it first →" opening Priorities on the good's tab (crops, orchard,
+workshops, animals or the market), its card blinking (GamePlay._prio_tab_of, shared with D879's line). Seen:
+tools/smoke/d987_sale_tip.gd (Sell 11 Hōjicha).

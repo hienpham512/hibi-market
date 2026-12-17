@@ -4926,6 +4926,9 @@ msgstr "녹차 만들기"
 msgid "Make it a priority: on sale, or first in line"
 msgstr "우선으로: 할인 판매, 또는 먼저 만들기"
 
+msgid "Make it a priority: your helpers grow or make it first"
+msgstr "우선으로: 일꾼이 먼저 기르거나 만들어요"
+
 msgid "Make it bigger"
 msgstr "집 넓히기"
 

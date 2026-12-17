@@ -4926,6 +4926,9 @@ msgstr "Làm trà xanh"
 msgid "Make it a priority: on sale, or first in line"
 msgstr "Ưu tiên: giảm giá, hoặc làm trước"
 
+msgid "Make it a priority: your helpers grow or make it first"
+msgstr "Ưu tiên: người giúp sẽ trồng hoặc làm món này trước"
+
 msgid "Make it bigger"
 msgstr "Mở rộng"
 

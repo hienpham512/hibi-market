@@ -4926,6 +4926,9 @@ msgstr "Stelle grünen Tee her"
 msgid "Make it a priority: on sale, or first in line"
 msgstr "Vorrang geben: im Angebot oder als Erstes"
 
+msgid "Make it a priority: your helpers grow or make it first"
+msgstr "Vorrang geben: Deine Helfer bauen es an oder stellen es zuerst her"
+
 msgid "Make it bigger"
 msgstr "Vergrößern"
 
