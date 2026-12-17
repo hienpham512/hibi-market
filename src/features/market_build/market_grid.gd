@@ -756,7 +756,9 @@ func walk_free(cell: Vector2i) -> bool:
 	for u: Variant in half_cells.get(cell, []):
 		if not (pieces[u].data as BuildPieceData).is_small():
 			return false
-	return not (kind(cell) in ["shallow", "deep"])
+	# (D1079, the owner: "people walk anywhere, but on the bought land": open ground only on the player's own land;
+	# paths, bridges and the old road (above) wherever they are)
+	return not (kind(cell) in ["shallow", "deep"]) and owned_cell(cell)
 
 
 ## The walk network for customers (PlaceLayout.walk_points / walk_links, and walk_weights): every cell people may step
@@ -780,7 +782,8 @@ func walk_network() -> Array:
 	for c: Vector2i in net:
 		index[c] = points.size()
 		points.append(center(c))
-		weights.append(1.0 if walkable(c) else (2.5 if kind(c) == "slope" else 1.8))
+		# (D1079, the owner: "the tiles first": a street far the easier way; grass only to shorten a long way round)
+		weights.append(1.0 if walkable(c) else (4.0 if kind(c) == "slope" else 3.0))
 	var links := PackedInt32Array()
 	for c: Vector2i in net:
 		for n: Vector2i in [Vector2i(1, 0), Vector2i(0, 1)]:

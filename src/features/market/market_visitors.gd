@@ -127,7 +127,9 @@ func send_home() -> void:
 ## some by its kind: a home's 2 citizens, 2 customers; a level 1 vegetable stall 3, each level +1; at most 48 at once;
 ## when one is done buying or eating they go, and another comes"): each place to buy brings CUSTOMERS_BY[kind] and
 ## one more a level above the first, each attraction its share, each citizen one; never more than MAX_IN_TOWN.
-const MAX_IN_TOWN: int = 48
+## D1079 (the owner: "since people walk anywhere now, the people in town up to 100"): customers up to 80, with the
+## townsfolk strolling (TownFolk.DAY_COUNT, 20) at most 100 in all
+const MAX_IN_TOWN: int = 100 - TownFolk.DAY_COUNT
 const CUSTOMERS_BY: Dictionary = {"stall": 3, "store": 4, "restaurant": 4, "attraction": 2}
 const CUSTOMERS_A_LEVEL: int = 1
 static var _kind_of_town: Dictionary = {}  # town type id -> "stall" | "store" | "restaurant"

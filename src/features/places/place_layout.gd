@@ -98,13 +98,7 @@ func path(from: Vector2, to: Vector2, skip: Callable = Callable()) -> PackedVect
 
 ## D1078: the way by A* over the walk network, its points' weights making the streets the easier way.
 func _astar_path(from: Vector2, to: Vector2) -> PackedVector2Array:
-	if _astar == null or _astar.get_point_count() != walk_points.size():
-		_astar = AStar2D.new()
-		_astar.reserve_space(walk_points.size())
-		for i: int in walk_points.size():
-			_astar.add_point(i, walk_points[i], walk_weights[i] if i < walk_weights.size() else 1.0)
-		for k: int in range(0, walk_links.size() - 1, 2):
-			_astar.connect_points(walk_links[k], walk_links[k + 1])
+	_ensure_astar()
 	var out := PackedVector2Array()
 	var a: int = nearest_point(from)
 	var b: int = nearest_point(to)
@@ -118,7 +112,20 @@ func _astar_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	return out
 
 
+func _ensure_astar() -> void:
+	if _astar == null or _astar.get_point_count() != walk_points.size():
+		_astar = AStar2D.new()
+		_astar.reserve_space(walk_points.size())
+		for i: int in walk_points.size():
+			_astar.add_point(i, walk_points[i], walk_weights[i] if i < walk_weights.size() else 1.0)
+		for k: int in range(0, walk_links.size() - 1, 2):
+			_astar.connect_points(walk_links[k], walk_links[k + 1])
+
+
 func nearest_point(p: Vector2) -> int:
+	if not walk_weights.is_empty():  # (D1079: thousands of points: the A* graph's own lookup, not a loop over them all)
+		_ensure_astar()
+		return int(_astar.get_closest_point(p))
 	var best: int = 0
 	for i: int in walk_points.size():
 		if walk_points[i].distance_squared_to(p) < walk_points[best].distance_squared_to(p):

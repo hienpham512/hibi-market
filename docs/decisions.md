@@ -10761,3 +10761,13 @@ farm's water-checked ways). The building rules' walkable() (a shop's front on a 
 owner's save (tools/smoke/d1078_walk_anywhere.gd): 6,429 points (212 of them street), a rebuild 22 ms (after each
 placement), a way 0.4 ms (4.6 ms the first, building A*); a long way from the gate crosses grass for 9 of 14 steps.
 Tests: 481 pass.
+
+## D1079 — People walk on the player's land only, tiles first; up to 100 in town (17 Dec 2026)
+The owner: "people walk anywhere, but on the bought land; the tiles first; since we added that, the people in town up to
+100". MarketGrid.walk_free: open ground only on the player's own land (owned_cell); paths, bridges, piers and the old
+road wherever they are. Weights: a street 1, grass 3, a slope 4 (was 1.8 / 2.5): tiles far the easier way.
+MarketVisitors.MAX_IN_TOWN: 100 less the townsfolk strolling (TownFolk.DAY_COUNT 20): customers up to 80 (was 48).
+Measured on a copy of the owner's save (tools/smoke/save_fps.gd): at 80 the market's scripts took a median 195 ms a
+measure (48: 32 ms): PlaceLayout.nearest_point looped over every walk point (3,048) twice for each plan; it now asks
+the A* graph (get_closest_point): 31 ms, the market 84 fps median, p99 28 ms. The network on the owner's land: 3,048
+cells, rebuilt in 13 ms; a long way keeps to the tiles more (grass 8 of 21 steps). Tests: 481 pass.
