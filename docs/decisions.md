@@ -10589,3 +10589,16 @@ draws them, and one made elsewhere is made again in the forest. Parsed; not run.
 Verified with tools/smoke/d1058_forest_crew.gd on a copy of the owner's save: both gatherers are drawn in the forest
 (by its entrance signpost), the geta walks to the tree it clears and works it; Iwao (day shift) shows by day only and
 the geta (night shift) by night only, as the farm's helpers do.
+
+## D1059 — The gatherers work with their tools (17 Dec 2026)
+The owner: "what about the animations: chopping the trees, digging the rock, holding the net…?". The characters have
+one general "work" action and no tool actions, and the tools' icon models are 0.6–6 MB each (made for close-ups), so
+GatherWork (src/world/characters/gather_work.gd) makes each tool from a few simple parts (a handle, a head, its colours),
+1.8× life size as the chibi hands are, puts it in the right hand (HandHold) over the "work" action and moves it the way
+it is used: the saw level, drawn back and forth across the trunk; the pickaxe raised behind and brought down; the shovel
+blade to the ground, pushed in and lifted; the sickle swept low; the basket carried while picking. Each stroke throws a
+few bits from the spot (wood chips, grit, earth, clippings, leaves) and a tree or rock gives a small shake; the tool is
+put away when he walks on. He now stands beside the spot, across the camera's view, so he is seen side-on (he stood
+between the camera and the spot, his back to the player). A helper without hands works without the tool. The net and
+the trap are the player's (gatherers never catch). Checked: tools/smoke/d1059_gather_tools.gd (each tool in turn, on a
+copy of the owner's save; docs/screenshots/d1059_tools_sheet.png, local).

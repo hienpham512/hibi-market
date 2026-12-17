@@ -14811,7 +14811,7 @@ func _gatherer_turn(who: String) -> void:
 				_gatherer_told.erase(who)
 				if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
 					_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
-					_crew_to(forest, who, forest.piece_nodes[i].position)  # (D1056: he walks there and works it)
+					_crew_to(forest, who, forest.piece_nodes[i], String(find.tool))  # (D1056: he walks there; D1059: with its tool)
 			return
 	if not short.is_empty() and _gatherer_told.get(who, "") != "stuck":
 		_gatherer_told[who] = "stuck"
@@ -14833,6 +14833,7 @@ func _gatherer_turn(who: String) -> void:
 # --- D1056 (the owner: "why don't I see the gathering helper in the forest?"): the gatherers drawn there -------------
 
 var _forest_crew: Dictionary = {}  # who -> MarketCharacter
+const GATHER_WORK: GDScript = preload("res://src/world/characters/gather_work.gd")  # (D1059; by path: a new class)
 
 
 ## The forest's gatherers on contract, as characters: brought in when they start, sent away when the contract ends; one
@@ -14916,7 +14917,8 @@ func _crew_way(p: PlaceBase, from: Vector3, to: Vector3) -> PackedVector3Array:
 
 
 ## He walks to the spot he cleared (to its camera side) and works at it a moment (his "special": swinging his tool).
-func _crew_to(p: PlaceBase, who: String, spot: Vector3) -> void:
+func _crew_to(p: PlaceBase, who: String, spot_node: Node3D, tool_id: String = "") -> void:
+	var spot: Vector3 = spot_node.position
 	_show_forest_crew(p)
 	var c: MarketCharacter = _forest_crew.get(who) as MarketCharacter
 	if c == null or not is_instance_valid(c):
@@ -14926,26 +14928,29 @@ func _crew_to(p: PlaceBase, who: String, spot: Vector3) -> void:
 	if cam != null:
 		var cl: Vector3 = p.to_local(cam.global_position)
 		side = Vector3(cl.x - spot.x, 0, cl.z - spot.z).normalized()
-	var stand: Vector3 = spot + side * 1.3
+	# (D1059: beside the spot, across the camera's view, so he is seen side-on working it, not from behind)
+	var across: Vector3 = side.cross(Vector3.UP).normalized()
+	if across.dot(Vector3(c.position.x - spot.x, 0, c.position.z - spot.z)) < 0.0:
+		across = -across
+	var stand: Vector3 = spot + (across * 0.9 + side * 0.45).normalized() * 1.3
 	c.stop_action()
 	c.remove_meta(&"resting")
 	c.walk(_crew_way(p, c.position, stand))
 	c.face_point = spot
 	var t := get_tree().create_timer(0.4)
-	t.timeout.connect(func() -> void: _crew_work(c, spot))
+	t.timeout.connect(func() -> void: _crew_work(p, c, spot_node, tool_id))
 
 
-func _crew_work(c: MarketCharacter, spot: Vector3) -> void:
-	if not is_instance_valid(c):
+## D1059 (the owner: "the animations: chopping the trees, digging the rock…"): there, he works the spot with its own
+## tool (GatherWork: the saw, pickaxe, shovel, sickle or basket in his hand, used the way it is), for the clearing's time.
+func _crew_work(p: PlaceBase, c: MarketCharacter, spot_node: Node3D, tool_id: String) -> void:
+	if not is_instance_valid(c) or not is_instance_valid(spot_node):
 		return
 	if c.state == &"walk":  # (still on his way: look again soon)
-		get_tree().create_timer(0.4).timeout.connect(func() -> void: _crew_work(c, spot))
+		get_tree().create_timer(0.4).timeout.connect(func() -> void: _crew_work(p, c, spot_node, tool_id))
 		return
-	c.face_point = spot
-	c.play_action(&"special")
-	get_tree().create_timer(2.5).timeout.connect(func() -> void:
-		if is_instance_valid(c):
-			c.stop_action())
+	c.face_point = spot_node.position
+	GATHER_WORK.start(c, tool_id, spot_node, p, 9.0)
 
 
 ## D808: on a gatherer's card: his allowance (typed in; coins move between the purse and it), what tools cost, his
