@@ -282,6 +282,8 @@ func _maybe_offer(profile: CustomerProfile) -> void:
 	for o: Variant in game.taken:
 		if String((o as Dictionary).who) == String(profile.id):
 			return
+	if game.requests.has(String(profile.id)):  # (D1046, the owner: "one with a neighbour's wish brings no order too")
+		return
 	if rng.randf() >= OrderRules.OFFER_CHANCE or game.offers.size() >= 3:
 		return
 	var regular: bool = game.residents.has(String(profile.id))  # (special requests: regulars and rarer customers, v4 4)

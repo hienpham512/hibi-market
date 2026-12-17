@@ -10465,3 +10465,9 @@ Food priced at 1.35× its goods (as the stalls' own, 1.2–1.7×); crafts beside
 shop's own level. Also in tools/data/economy_data.py's tables (a run keeps them). Their own full-art pictures are NOT
 made yet: Icons.SAME_PICTURE shows a sibling's for now (marked TEMPORARY), to replace when rendered
 (tools/blender/item_icons_real.py + tools/capture_icons.sh). Parsed; not run.
+
+## D1046 — One ask at a time from each person: a neighbour's wish or an order (17 Dec 2026)
+The owner: "the NPC who has a neighbour order won't have an order on the order board". A customer with a wish
+(game.requests) never offers an order (MarketVisitors' offer roll), and a resident with an order offered or taken
+never gets a wish (_refill_requests). An offer already there from someone wishing (an older save) is withdrawn when
+wishes refill; a taken order is kept. Parsed; not run.

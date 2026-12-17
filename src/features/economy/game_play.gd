@@ -1064,12 +1064,17 @@ const MAX_REQUESTS: int = 4
 ## Now and then a resident thinks of something they'd like (a good of a family they love, unlocked by now): it shows
 ## as a picture over their head and in the requests list.
 func _refill_requests() -> void:
+	for who0: Variant in game.requests:  # (D1046: an offer from one already wishing (an older save) is withdrawn)
+		game.offers.erase(String(who0))
 	if game.requests.size() >= mini(MAX_REQUESTS, game.residents.size()) or game.now() < game.next_request_at:
 		return
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.visitors == null:
 		return
-	var free: Array = game.residents.filter(func(r: Variant) -> bool: return not game.requests.has(String(r)))
+	# (D1046: and not one who has an order offered or taken: one ask at a time from each)
+	var free: Array = game.residents.filter(func(r: Variant) -> bool:
+		return not game.requests.has(String(r)) and not game.offers.has(String(r)) \
+			and not game.taken.any(func(o: Variant) -> bool: return String((o as Dictionary).get("who", "")) == String(r)))
 	if free.is_empty():
 		return
 	var who := String(free[randi() % free.size()])
