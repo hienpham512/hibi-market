@@ -10358,3 +10358,9 @@ beside "Staff" (and longer words); CatalogWindow._draw_tag skips it rather than 
 The owner's screenshot (Staff, the farm helpers' tsukumo): "in this window, farm helpers and sellers, show how many you
 hired". The Sellers and Farm helpers tabs open with "Hired here: N (n by day, n by night) · see Hired", and each card
 says "Hired ×N" when some of that one are hired (the old note at the foot is gone). Parsed; not run.
+
+## D1032 — The farm's fisherman fishes like Tetsu (17 Dec 2026)
+The owner: "the farm's fisherman should show fishing like Tetsu". A farm helper on the Fisher job, at a water part he
+fishes, sits on its shore facing the water with Tetsu's FisherRig (the rod in hand, the float riding the ripples, a
+bite, the strike, the cast; his creel, net rack and moored boat round him) for 8 s (it was a bare rod held 3.5 s), then
+the rig goes and he gets up (_fisher_sit, _fisher_rise). Parsed; not run.

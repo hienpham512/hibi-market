@@ -10141,10 +10141,11 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var c2: Vector2 = MarketRules.farm_water_plots(farm.terrain)[part].centre
 				var into: Vector3 = Vector3(c2.x, LookDev.WATER_LEVEL, c2.y)
 				await _go_work(who, farm, shore, into)
-				var rod: Node3D = _cast_rod(farm, who, into, shore)
-				await get_tree().create_timer(3.5).timeout  # (the float on the water a while: the fishing seen)
-				if rod != null and is_instance_valid(rod):
-					rod.queue_free()
+				# D1032 (the owner: "the farm's fisherman should fish like Tetsu"): seated on the shore with Tetsu's rig
+				# (the rod, the float's ripples, bites and strikes, the cast; his creel, net rack and boat), a while
+				var rig: Node = _fisher_sit(farm, who, shore, into)
+				await get_tree().create_timer(8.0).timeout
+				_fisher_rise(farm, who, rig)
 				var r4: BackendResult = await _staff_ask(&"fish", {"spot": key, "water": water}, who)
 				if r4.accepted:
 					_staff_float(farm, shore + Vector3(0, 1.8, 0), "+%d" % int(r4.data.count))
@@ -12162,6 +12163,37 @@ func _part_shore(farm: PlaceBase, part: String) -> Vector3:
 
 ## D651: a fishing rod in someone's hands, its line out to a float on the water at `into` (a few metres out).
 ## `who`: a helper's id, or "player" (Hana when walking, else the shore itself).
+## D1032: a farm helper fishing as Tetsu does: seated on the shore, facing the water, his FisherRig round him.
+func _fisher_sit(farm: PlaceBase, who: String, shore: Vector3, into: Vector3) -> Node:
+	var fb := farm as FarmBase
+	if fb == null or not fb.is_inside_tree() or fb.life == null:
+		return null  # (D689: fishing on while the player is elsewhere: nothing to show)
+	var c := fb.life.helpers.get(who) as MarketCharacter
+	if c == null or not is_instance_valid(c):
+		return null
+	var dir := Vector3(into.x - shore.x, 0.0, into.z - shore.z)
+	dir = dir.normalized() if dir.length() > 0.01 else Vector3.FORWARD
+	c.face_point = shore + dir * 5.0
+	c.play_action(&"sit_ground")
+	var rig := FisherRig.new()
+	rig.name = "Rig_" + who
+	rig.character = c
+	rig.water_dir = dir
+	rig.water_level = LookDev.WATER_LEVEL
+	fb.add_child(rig)
+	rig.build(Vector3(shore.x, fb.walk_height(shore.x, shore.z), shore.z), fb.walk_height)
+	return rig
+
+
+func _fisher_rise(farm: PlaceBase, who: String, rig: Node) -> void:
+	if rig != null and is_instance_valid(rig):
+		rig.queue_free()
+	var fb := farm as FarmBase
+	var c := fb.life.helpers.get(who) as MarketCharacter if fb != null and fb.life != null else null
+	if c != null and is_instance_valid(c):
+		c.stop_action()
+
+
 func _cast_rod(farm: PlaceBase, who: String, into: Vector3, shore: Vector3 = Vector3.INF) -> Node3D:
 	if farm == null or not farm.is_inside_tree():
 		return null  # (D689: the helper fishes on while the player is elsewhere: nothing to show)
