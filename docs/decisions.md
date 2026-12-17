@@ -10276,3 +10276,9 @@ and keep going". Crowd (D1013) pushed straight apart, so two walking at each oth
 a walker's push never goes back against its way (that part is dropped); it steps aside: meeting another head-on, each
 keeps to its own right and they pass; coming up on one standing or walking, it goes round the side the other isn't on.
 Each one's way is how it walked since the last frame (not the push). Parsed; not run here: the owner checks it.
+
+## D1018 — The dark block in the market's river removed (17 Dec 2026)
+The owner's screenshots (a darker straight block in the middle of the market's winding canal): "remove it". MarketBase.
+_river_rect laid the old straight river street's rectangle of flowing water (x −30…30, z 6…12.5) over the canal that
+winds now, in the river's own darker material: it returns an empty rectangle, so the market's water is all the world's
+one water (LookDev._build_terrain skips empty pieces); the fish, lotus, ducks and banks are as before. Parsed; not run.
