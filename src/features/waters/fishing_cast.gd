@@ -277,6 +277,9 @@ func _process(delta: float) -> void:
 
 ## D1001: the shadow swims: how fast it moves sets its beat (quick strokes on its way, slow fins hovering at the bait)
 ## and how wide its tail sweeps; a sudden dash (a lunge, a bite) beats hardest.
+const TURN_MOST: float = deg_to_rad(420.0)  # (D1091: the fastest it turns, a second)
+
+
 func _swim(delta: float) -> void:
 	if _shadow == null or not _shadow.visible or delta <= 0.0:
 		_swim_last = Vector3.INF
@@ -284,14 +287,20 @@ func _swim(delta: float) -> void:
 	var at: Vector3 = _shadow.global_position
 	# (D1044, the owner: "the fish shadow's movement looks weird": it turns round smoothly, never in one frame, and only
 	# swimming head first beats the tail: drifting back or aside is the slow hovering beat)
+	# (D1091, checked frame by frame: it snapped round up to 20° a frame: now a turn eases in and out and never goes
+	# faster than TURN_MOST; turning beats the tail too, as a fish turns with a flick of it)
+	var turning: float = 0.0
 	if not is_nan(_yaw_goal):
-		_shadow.rotation.y = lerp_angle(_shadow.rotation.y, _yaw_goal, minf(1.0, delta * 7.0))
+		var left: float = angle_difference(_shadow.rotation.y, _yaw_goal)
+		var step: float = clampf(left * minf(1.0, delta * 6.0), -TURN_MOST * delta, TURN_MOST * delta)
+		_shadow.rotation.y += step
+		turning = absf(step) / delta / TURN_MOST
 	var head: Vector3 = -_shadow.global_transform.basis.z.normalized()
 	var speed: float = 0.0 if _swim_last == Vector3.INF else maxf(0.0, (at - _swim_last).dot(head)) / delta
 	_swim_last = at
 	_swim_speed = lerpf(_swim_speed, speed, minf(1.0, delta * 6.0))
 	var k: float = maxf(0.2, _scale())
-	var pace: float = clampf(_swim_speed / (k * 2.5), 0.0, 1.0)  # (0 hovering, 1 swimming hard)
+	var pace: float = maxf(clampf(_swim_speed / (k * 2.5), 0.0, 1.0), turning * 0.7)  # (0 hovering, 1 swimming hard)
 	_swim_phase = fmod(_swim_phase + delta * lerpf(4.0, 15.0, pace), TAU * 100.0)
 	var mat := _shadow.material_override as ShaderMaterial
 	if mat != null:
@@ -319,13 +328,16 @@ func _approach() -> void:
 	var sweep: float = _rng.randf_range(0.7, 1.4) * (1.0 if _rng.randf() < 0.5 else -1.0)
 	var near_r: float = _scale() * 0.6
 	var y: float = _shadow.global_position.y
-	var swim := func(f: float) -> void:
+	# (D1091: its head along its real way (the same curve a moment on): before, the point ahead was on another curve
+	# and near the end it slid backwards half a second; the last bit it turns to the bait as it slows)
+	var on_curve := func(f: float) -> Vector3:
 		var ang: float = a + sweep * f
 		var r: float = lerpf(2.6, near_r, f * f * (3.0 - 2.0 * f))
-		var at: Vector3 = centre + Vector3(cos(ang), 0, sin(ang)) * r
-		var ahead: Vector3 = centre + Vector3(cos(ang + sweep * 0.05), 0, sin(ang + sweep * 0.05)) * lerpf(2.6, near_r, minf(1.0, f + 0.05))
+		return centre + Vector3(cos(ang), 0, sin(ang)) * r
+	var swim := func(f: float) -> void:
+		var at: Vector3 = on_curve.call(f)
 		_shadow.global_position = Vector3(at.x, y, at.z)
-		_face(ahead if f < 0.92 else centre)
+		_face(on_curve.call(minf(1.0, f + 0.03)) as Vector3 if f < 0.85 else centre)
 	var glide := create_tween()
 	glide.tween_method(swim, 0.0, 1.0, 2.4)
 	glide.finished.connect(func() -> void: _nibble(_rng.randi_range(2, 4), _rng.randf() < 0.35))
@@ -338,11 +350,12 @@ func _nibble(left: int, tug: bool) -> void:
 	if left <= 0:
 		_wait_then(_rng.randf_range(0.5, 1.4), _bite)
 		return
-	_peck(0.05)
-	_wait_then(_rng.randf_range(0.7, 1.4), func() -> void:
+	# (D1091: each peck waits for the one before to end: two at once fought over the shadow, jumping it 0.8 m a frame)
+	var took: float = _peck(0.05)
+	_wait_then(took + _rng.randf_range(0.1, 0.6), func() -> void:
 		if tug:  # (it grabs the bait and lets go: no "!")
-			_peck(0.12)
-			_wait_then(_rng.randf_range(0.9, 1.5), func() -> void: _nibble(left - 1, false))
+			var took2: float = _peck(0.12)
+			_wait_then(took2 + _rng.randf_range(0.2, 0.7), func() -> void: _nibble(left - 1, false))
 		else:
 			_nibble(left - 1, false))
 
@@ -377,7 +390,7 @@ func _bite() -> void:
 
 ## D858 (the owner: "the shadow swims in and out when it bites the bait"): it darts in to the bait (the float dips),
 ## then backs off a little way to one side, and comes round again for the next.
-func _peck(depth: float) -> void:
+func _peck(depth: float) -> float:
 	var centre: Vector3 = _float_holder.global_position
 	var y: float = _shadow.global_position.y
 	var from_dir: Vector3 = Vector3(_shadow.global_position.x - centre.x, 0, _shadow.global_position.z - centre.z).normalized()
@@ -387,16 +400,17 @@ func _peck(depth: float) -> void:
 	var out_dir: Vector3 = from_dir.rotated(Vector3.UP, _rng.randf_range(-0.7, 0.7))
 	var out: Vector3 = centre + out_dir * (_scale() * 0.6 + _rng.randf_range(0.35, 0.9))
 	var t := create_tween()
-	t.tween_property(_shadow, "global_position", Vector3(mouth.x, y, mouth.z), 0.13).set_ease(Tween.EASE_OUT)
+	t.tween_property(_shadow, "global_position", Vector3(mouth.x, y, mouth.z), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_float, "position:y", -depth, 0.1)
 	t.parallel().tween_property(self, "_rod_pitch", -depth * 0.6, 0.1)  # (D873: the tip nods)
 	t.tween_callback(func() -> void:
 		_ripple(centre, 0.5)
 		_face(out))  # (D1044: it turns away and swims off head first, not backwards)
-	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.parallel().tween_property(_float, "position:y", 0.0, 0.3)
+	t.tween_property(_float, "position:y", 0.0, 0.45)  # (D1091: it turns round first (it slid sideways out as it turned))
 	t.parallel().tween_property(self, "_rod_pitch", 0.0, 0.3)
+	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.tween_callback(func() -> void: _face(centre))  # (and turns back round to the bait)
+	return 0.2 + 0.45 + 0.6 + 0.45  # (and its turn back)
 
 
 # --- the strike -------------------------------------------------------------------------------------------------------

@@ -10857,3 +10857,16 @@ what a customer's taken order waits on: MarketRules.keeper_needs(state, taken_on
 D1089 checked on the owner's save: the gatherer's round goes on (Iwao: basket, basket, shovel… each spot in turn)
 with tool pictures over the spots while he works (tools/smoke/d1060_gather_cycle.gd); a mountain click plays the
 forest's _tool_work on the object at once (tools/smoke/d1073_mountain_work.gd: a bush cleared, +7 yomogi).
+
+## D1091 — The fish shadow's motion checked frame by frame and fixed (17 Dec 2026)
+The owner asked to check the fish shadow (D1044's fix had not been seen moving). tools/smoke/d1091_fish_shadow.gd casts on
+the farm (owner's save) and logs the shadow's way, turn and tail beat each frame, plus a strip of stills. It found:
+- the end of the swim-in slid backwards ~0.5 s: its head was aimed at a point on another curve. Now it faces along its
+  own curve a moment on, and turns to the bait over the last 15%;
+- turns snapped up to ~20° a frame, often sliding sideways meanwhile, tail still. A turn now eases and never passes
+  TURN_MOST (420°/s), and turning beats the tail (a fish turns with a flick);
+- after a peck it slid out before it had turned: it now turns round first (0.45 s), then swims off head first;
+- the next peck began before the last had ended (a pre-existing bug): two tweens fought over the shadow, 0.8 m jumps in a
+  frame. _peck returns how long it takes and _nibble waits for it;
+- the dart in to the bait: 0.13 s → 0.2 s, eased.
+Tests pass.
