@@ -12910,7 +12910,10 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # (D696, the owner: "why does the text wrap for no reason?")
 		r.add_child(words)
 		w.row(r)
-	_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
+	# D1008 (the owner, on a "sell a good" challenge: "reorder it: tips, where to sell, where to make; remove Get it"):
+	# its ways to get the good are under "Where to make", so no Get it button here
+	if String(t.kind) != "sell_item":
+		_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
 	var prio_item: ItemData = game.items.get(StringName(String(t.get("item", "")))) as ItemData
 	if String(t.kind) == "sell_item" and prio_item != null:
 		# D994 (the owner: "a tip: put it in priority, first, clickable, for the selling tasks"; then "put this above the

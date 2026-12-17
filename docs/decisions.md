@@ -10208,3 +10208,8 @@ The owner's screenshot ("stored 101 / 100 · Limit reached"): "when it reaches i
 list". clear_reached_first (PriorityRules): every marked good at its limit is unmarked and its limit forgotten;
 GamePlay._clear_reached_first asks it on each helper turn and when the Priorities window is drawn, with a line ("… reached
 its limit (100): off the helpers' first list."). Not run here: the owner checks it.
+
+## D1008 — A "sell a good" challenge: tips, where to sell, where to make (17 Dec 2026)
+The owner's screenshot (Sell 22 Yuzu): "reorder it: tips, where to sell, where to make; remove Get it". Its details:
+how to do it, the tips (priority, sale), where to sell (the shops, the storehouse), where to make; no Get it button (the
+ways to get it are under "Where to make"). Not run here: the owner checks it.
