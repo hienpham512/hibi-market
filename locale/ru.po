@@ -3741,6 +3741,9 @@ msgstr "Растёт %s; каждая грядка даёт %d — продат�
 msgid "Grows on the %s"
 msgstr "Растёт на: %s"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "Растёт на: %s. Посадите на ферме, затем соберите"
+
 msgid "Guard post"
 msgstr "Сторожевой пост"
 
@@ -6209,6 +6212,9 @@ msgstr "Жемчуг"
 
 msgid "Pendulum clock"
 msgstr "Часы с маятником"
+
+msgid "Per picking"
+msgstr "За сбор"
 
 msgid "Perfect rows"
 msgstr "Ровные грядки"

@@ -19007,6 +19007,16 @@ func _item_story(item: ItemData) -> Array:
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
 			out.append(["shop", tr("The %s: bought at Tama's farm store (Animal pens), placed with Build") % building_name(String(pen)), "",
 				func() -> void: _go_store(6, building_name(pen_id))])
+	if item.kind != ItemData.Kind.FRUIT:  # (D1033, the owner: "bamboo is missing a way: plant bamboo on the farm and
+		# pick it": a tree that gives a good of another kind (the bamboo grove's bamboo), with its sapling and its picking)
+		for t2: Variant in game.tree_types.values():
+			var tree2: TreeData = t2
+			if tree2.fruit == item.id or tree2.also == item.id:
+				var tree2_id: String = String(tree2.id)
+				var tree2_name: String = tr(tree2.display_name)
+				out.append(["sapling", tr("Grows on the %s: plant one on your farm, then pick it") % tree2_name, "", func() -> void: _go_tree(tree2_id)])
+				out.append(["shop", tr("Saplings at Tama's farm store (Trees)"), Money.t("%d銭") % tree2.sapling_cost, func() -> void: _go_store(1, tree2_name)])
+				out.append(["sickle", tr("Per picking"), "×%d" % (tree2.fruit_count if tree2.fruit == item.id else tree2.also_count)])
 	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData

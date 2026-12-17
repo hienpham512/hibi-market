@@ -10364,3 +10364,10 @@ The owner: "the farm's fisherman should show fishing like Tetsu". A farm helper 
 fishes, sits on its shore facing the water with Tetsu's FisherRig (the rod in hand, the float riding the ripples, a
 bite, the strike, the cast; his creel, net rack and moored boat round him) for 8 s (it was a bare rod held 3.5 s), then
 the rig goes and he gets up (_fisher_sit, _fisher_rise). Parsed; not run.
+
+## D1033 — Bamboo's details: grow a bamboo grove on the farm (17 Dec 2026)
+The owner's screenshot (Bamboo: only the forest): "bamboo is missing a way: plant bamboo on the farm and pick it". The
+farm's Bamboo grove already gives 2 bamboo each picking (its "also", with its shoots), but a good's details listed trees
+only for fruit. Now for any good a tree gives (its fruit or its "also"): "Grows on the Bamboo grove: plant one on your
+farm, then pick it" (to the tree), its sapling at Tama's (Trees, build mode: D972) and how many a picking gives.
+Parsed; not run.

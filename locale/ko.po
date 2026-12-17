@@ -3741,6 +3741,9 @@ msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 �
 msgid "Grows on the %s"
 msgstr "%s에 열려요"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "%s에서 자라요: 농장에 심고 수확하세요"
+
 msgid "Guard post"
 msgstr "번소"
 
@@ -6209,6 +6212,9 @@ msgstr "진주"
 
 msgid "Pendulum clock"
 msgstr "괘종시계"
+
+msgid "Per picking"
+msgstr "수확 한 번에"
 
 msgid "Perfect rows"
 msgstr "가지런한 이랑"

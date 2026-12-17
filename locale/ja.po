@@ -3741,6 +3741,9 @@ msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したり�
 msgid "Grows on the %s"
 msgstr "%sに実ります"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "%sに実る：農園に植えて、収穫しよう"
+
 msgid "Guard post"
 msgstr "番所"
 
@@ -6209,6 +6212,9 @@ msgstr "真珠"
 
 msgid "Pendulum clock"
 msgstr "柱時計"
+
+msgid "Per picking"
+msgstr "一回の収穫で"
 
 msgid "Perfect rows"
 msgstr "きれいな畝"

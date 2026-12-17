@@ -3741,6 +3741,9 @@ msgstr "Wächst in %s; jedes Beet gibt %d zum Verkaufen oder Kochen."
 msgid "Grows on the %s"
 msgstr "Wächst an: %s"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "Wächst am %s: pflanze einen auf dem Hof und ernte dann"
+
 msgid "Guard post"
 msgstr "Wachposten"
 
@@ -6209,6 +6212,9 @@ msgstr "Perlen"
 
 msgid "Pendulum clock"
 msgstr "Pendeluhr"
+
+msgid "Per picking"
+msgstr "Pro Ernte"
 
 msgid "Perfect rows"
 msgstr "Gerade Reihen"

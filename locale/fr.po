@@ -3741,6 +3741,9 @@ msgstr "Pousse en %s ; chaque parcelle donne %d à vendre ou cuisiner."
 msgid "Grows on the %s"
 msgstr "Pousse sur : %s"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "Pousse sur : %s. Plantez-en un à la ferme, puis récoltez"
+
 msgid "Guard post"
 msgstr "Poste de garde"
 
@@ -6209,6 +6212,9 @@ msgstr "Perles"
 
 msgid "Pendulum clock"
 msgstr "Horloge à balancier"
+
+msgid "Per picking"
+msgstr "Par récolte"
 
 msgid "Perfect rows"
 msgstr "Rangs parfaits"

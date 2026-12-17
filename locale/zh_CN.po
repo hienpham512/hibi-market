@@ -3741,6 +3741,9 @@ msgstr "%s长成；每块地收获%d个，可卖可做菜。"
 msgid "Grows on the %s"
 msgstr "结在%s上"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "长在%s上：在农场种一棵，然后采收"
+
 msgid "Guard post"
 msgstr "番所"
 
@@ -6209,6 +6212,9 @@ msgstr "珍珠"
 
 msgid "Pendulum clock"
 msgstr "挂钟"
+
+msgid "Per picking"
+msgstr "每次采收"
 
 msgid "Perfect rows"
 msgstr "整齐的田垄"

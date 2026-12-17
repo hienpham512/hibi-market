@@ -3741,6 +3741,9 @@ msgstr "Cresce in %s; ogni lotto dà %d da vendere o cucinare."
 msgid "Grows on the %s"
 msgstr "Cresce su: %s"
 
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "Cresce su: %s. Piantane uno alla fattoria, poi raccoglilo"
+
 msgid "Guard post"
 msgstr "Posto di guardia"
 
@@ -6209,6 +6212,9 @@ msgstr "Perle"
 
 msgid "Pendulum clock"
 msgstr "Orologio a pendolo"
+
+msgid "Per picking"
+msgstr "Per raccolta"
 
 msgid "Perfect rows"
 msgstr "Filari perfetti"
