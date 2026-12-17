@@ -10287,3 +10287,8 @@ one water (LookDev._build_terrain skips empty pieces); the fish, lotus, ducks an
 The owner's screenshot (Start over the middle card's foot): "the button must not overlap the card". PackPick centres the
 cards and the room for a button under them together (BUTTON_ROOM), and places Start and Got it just under the cards
 (room for the picked card's ×1.1), again when the window changes size. Parsed; not run.
+
+## D1020 — No lantern post in the middle of the town gate (17 Dec 2026)
+The owner's screenshot (a lantern post standing in the ruin gate's passage): "remove this lantern in the centre of the
+gate". GateLamps sets a post every 4.5 m on alternate sides of the way in up to the gate; one fell under the gate. None
+now within 2.6 m of the gate's middle (GATE_CLEAR); the pair just outside it stays. Parsed; not run.
