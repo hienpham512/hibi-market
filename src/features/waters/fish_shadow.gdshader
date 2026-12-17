@@ -11,13 +11,13 @@ uniform float alpha = 0.0;
 uniform float phase = 0.0;      // (the beat's angle, advanced by the script)
 uniform float amp = 0.12;       // (the tail's sweep, a share of the body's width)
 uniform float half_width = 0.3; // (half the shadow's width, metres)
-uniform float waves = 1.1;      // (how many curves along the body at once)
+uniform float waves = 0.65;     // (how many curves along the body at once: D1044, under one, a fish's own)
 
 void vertex() {
 	float t = clamp(UV.y, 0.0, 1.0);
-	float envelope = 0.08 + 0.92 * t * t;  // (the nose still, the tail widest)
+	float envelope = 0.04 + 0.96 * t * t * t;  // (the nose and the front still, D1044: only the back half and tail bend)
 	float side = sin(phase - t * waves * TAU) * envelope;
-	VERTEX.x += side * amp * half_width * 6.0;
+	VERTEX.x += side * amp * half_width * 4.5;
 	VERTEX.z -= abs(side) * amp * half_width * 0.6 * t;  // (a little shorter as the tail sweeps out)
 }
 

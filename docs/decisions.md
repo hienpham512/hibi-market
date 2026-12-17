@@ -10437,3 +10437,12 @@ a reward or a purchase of it). Parsed; not run.
 The owner's screenshot (the "Caught!" card): "this pop-up can close by a click outside". An exception to D1011 for the
 catch card only: a left click on the shade around it closes it (after 0.4 s, so the reeling click can't), as do ✕ and
 Esc/Space/Enter/E; a click on the card itself does nothing. Parsed; not run.
+
+## D1044 — The fish shadow swims like a fish (17 Dec 2026)
+The owner: "the fish shadow's movement looks weird". What read wrong: after each peck it slid backwards and aside (0.5 s)
+still facing the bait, its tail beating hard (the beat followed any speed); every turn snapped in one frame; the tail
+swept nearly a whole body width with a full S along the body (rubbery). Now: FishingCast._face sets a heading that
+_swim turns to smoothly (lerp_angle, 7/s; the first placement at once; the bite's thrash turns it itself); after a
+peck it turns away, swims off head first (0.7 s) and turns back to the bait; only head-first speed quickens the beat;
+fish_shadow.gdshader bends the back half and tail only (t³), 0.65 of a wave along the body, the sweep about half as
+wide. Parsed; not run.

@@ -282,7 +282,12 @@ func _swim(delta: float) -> void:
 		_swim_last = Vector3.INF
 		return
 	var at: Vector3 = _shadow.global_position
-	var speed: float = 0.0 if _swim_last == Vector3.INF else (at - _swim_last).length() / delta
+	# (D1044, the owner: "the fish shadow's movement looks weird": it turns round smoothly, never in one frame, and only
+	# swimming head first beats the tail: drifting back or aside is the slow hovering beat)
+	if not is_nan(_yaw_goal):
+		_shadow.rotation.y = lerp_angle(_shadow.rotation.y, _yaw_goal, minf(1.0, delta * 7.0))
+	var head: Vector3 = -_shadow.global_transform.basis.z.normalized()
+	var speed: float = 0.0 if _swim_last == Vector3.INF else maxf(0.0, (at - _swim_last).dot(head)) / delta
 	_swim_last = at
 	_swim_speed = lerpf(_swim_speed, speed, minf(1.0, delta * 6.0))
 	var k: float = maxf(0.2, _scale())
@@ -291,7 +296,7 @@ func _swim(delta: float) -> void:
 	var mat := _shadow.material_override as ShaderMaterial
 	if mat != null:
 		mat.set_shader_parameter(&"phase", _swim_phase)
-		mat.set_shader_parameter(&"amp", lerpf(0.05, 0.16, pace))
+		mat.set_shader_parameter(&"amp", lerpf(0.035, 0.1, pace))
 
 
 # --- the fish ---------------------------------------------------------------------------------------------------------
@@ -303,7 +308,7 @@ func _approach() -> void:
 	var a: float = _rng.randf() * TAU
 	var start: Vector3 = _float.global_position + Vector3(cos(a), 0, sin(a)) * 2.6
 	_shadow.global_position = Vector3(start.x, LookDev.WATER_LEVEL + 0.012, start.z)
-	_face(_float.global_position)
+	_face(_float.global_position, true)
 	_shadow.visible = true
 	var mat := _shadow.material_override as ShaderMaterial
 	mat.set_shader_parameter(&"alpha", 0.0)
@@ -347,6 +352,7 @@ func _bite() -> void:
 		return
 	_phase = "bite"
 	_bite_at = _t
+	_yaw_goal = NAN  # (D1044: the thrashing below turns it itself)
 	# (D858: it lunges and takes it: the float yanked under and dragged about, the shadow thrashing, splashes)
 	var mouth: Vector3 = _float_holder.global_position
 	var lunge := create_tween()
@@ -386,11 +392,11 @@ func _peck(depth: float) -> void:
 	t.parallel().tween_property(self, "_rod_pitch", -depth * 0.6, 0.1)  # (D873: the tip nods)
 	t.tween_callback(func() -> void:
 		_ripple(centre, 0.5)
-		_face(centre))
-	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_face(out))  # (D1044: it turns away and swims off head first, not backwards)
+	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.parallel().tween_property(_float, "position:y", 0.0, 0.3)
 	t.parallel().tween_property(self, "_rod_pitch", 0.0, 0.3)
-	t.tween_callback(func() -> void: _face(centre))
+	t.tween_callback(func() -> void: _face(centre))  # (and turns back round to the bait)
 
 
 # --- the strike -------------------------------------------------------------------------------------------------------
@@ -662,9 +668,13 @@ func _scale() -> float:
 	return float(SHADOW_SIZE.get(shadow_size, 0.5)) * _size_jitter
 
 
-func _face(at: Vector3) -> void:
+func _face(at: Vector3, now: bool = false) -> void:
 	var d: Vector3 = at - _shadow.global_position
-	_shadow.rotation.y = atan2(d.x, d.z) + PI  # (its head, the image's top, is the plane's -Z: turned to face the float)
+	if Vector2(d.x, d.z).length() < 0.01:
+		return
+	_yaw_goal = atan2(d.x, d.z) + PI  # (its head, the image's top, is the plane's -Z: turned to face the float)
+	if now:  # (D1044: else _swim turns it there smoothly)
+		_shadow.rotation.y = _yaw_goal
 
 
 func _make_shadow() -> MeshInstance3D:
@@ -691,6 +701,7 @@ const SHADOW_SHADER: Shader = preload("res://src/features/waters/fish_shadow.gds
 var _swim_phase: float = 0.0
 var _swim_speed: float = 0.0
 var _swim_last: Vector3 = Vector3.INF
+var _yaw_goal: float = NAN  # (D1044: where its head is turning to; NAN: left alone)
 
 
 ## D711 (the owner: "the shadow before looked fine: just add a tail, blurry so it looks real"): the old soft oval (a
