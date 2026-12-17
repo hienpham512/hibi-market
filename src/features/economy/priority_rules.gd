@@ -94,7 +94,7 @@ func _set_helpers_first(r: BackendRequest) -> BackendResult:
 		game.helpers_first_limit.erase(item)
 		game.helpers_first_made.erase(item)
 	# D1003 (the owner: "a limit for a priority good would be nice"): {limit}: first until that many are made (D1042)
-	# many (0: no limit)
+	# (0: no limit)
 	if on and r.payload.has("limit"):
 		var limit: int = clampi(int(r.payload.limit), 0, FIRST_LIMIT_MOST)
 		if limit <= 0:
