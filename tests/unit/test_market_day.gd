@@ -92,6 +92,41 @@ func test_unpaid_staff_leave() -> void:
 	_teardown()
 
 
+## D992: days that ended while the game was closed (before the save was loaded) charge no wages and no rent, and
+## nobody leaves; a day ending while it runs pays as usual. A gatherer's contract keeps its time left.
+func test_days_missed_while_closed_cost_nothing() -> void:
+	_setup()
+	var who: String = String(game.staff_types.keys()[0])
+	game.staff[who] = {"job": "", "level": 1, "xp": 0}
+	_ask(&"open_market", {})
+	var day: int = MarketRules.game_day(game.now())
+	clock.time = MarketRules.day_start(day + 5) + 30  # (five days later: the game opened again now)
+	game.loaded_at = game.now()
+	game.coins = 0
+	for i: int in 5:
+		var r: BackendResult = _ask(&"end_day", {})
+		assert_true(r.accepted and bool(r.data.away), "a day missed while closed is closed")
+		assert_eq(int(r.data.wages), 0, "no wages for it")
+	assert_true(game.staff.has(who), "nobody left over the days away")
+	game.coins = 1000
+	clock.time = MarketRules.day_start(day + 6) + 30  # (a day that ended while the game ran)
+	var r2: BackendResult = _ask(&"end_day", {})
+	assert_false(bool(r2.data.away), "played through")
+	assert_eq(int(r2.data.wages), game.wages(), "its wages paid")
+	_teardown()
+
+
+func test_a_contract_keeps_its_time_while_closed() -> void:
+	_setup()
+	var who: String = String(game.staff_types.keys()[0])
+	game.staff[who] = {"job": "gather", "level": 1, "xp": 0, "gather_until": game.now() + 600}
+	var d: Dictionary = game.to_dict()
+	clock.time += 3 * 3600  # (three hours away)
+	game.from_dict(d)
+	assert_eq(int(game.staff[who].gather_until) - game.now(), 600, "ten minutes left, as when it was closed")
+	_teardown()
+
+
 func test_sales_while_away_only_with_sellers() -> void:
 	_setup()
 	game.stock["vegetable_stall"] = {"daikon": 5}

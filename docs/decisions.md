@@ -10080,3 +10080,14 @@ compact columns when many), the pack's own celebration and sound; the others tur
 then. The pack itself is still the rules' (daily_claim draws it at its odds and gives it first): the card picked shows
 it, the other two the other packs. The Reward pack's 15 kokorozuke (always given) now shows on its card and in the
 Reward packs tab (it was left out). Seen: tools/smoke/d991_pack_pick.gd (PACK_SEED=5: a grand pack).
+
+## D992 — Closed game: no wages, no rent, nobody leaves; a gatherer's contract keeps its time (17 Dec 2026)
+The owner: "when the game is closed everything stops: why does the staff's time still run, and they leave?". The game
+day is 24 real minutes on the UTC clock; on loading, every day missed while closed was closed one by one (_end_days),
+each charging a full day's wages (and land rent), though nothing sold and nobody worked while closed (D219's away sales
+are gone): a night away was dozens of wages, the purse emptied and the staff left (D936). Now GameState.loaded_at (when
+the save was loaded; not saved) marks it: a day that ended before it ends with no wages, no rent and nobody leaving
+(end_day's "away"); a day ending while the game runs pays as before. A gatherer's contract still running when the game
+was closed is lengthened by the time away (its time left kept). Crops, trees, animals and factories still grow and work
+on the real clock while closed, as before (Hay Day). Tests: test_days_missed_while_closed_cost_nothing,
+test_a_contract_keeps_its_time_while_closed.

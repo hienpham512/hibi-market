@@ -195,6 +195,8 @@ var order_slots: int = OrderRules.SLOTS
 var today: Dictionary = {}            # the day's ledger (DayRecord.fresh): income, spending, customers, orders…
 var records: Array = []               # closed days, oldest first (the last DayRecord.RECORDS_KEPT)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
+## D992: when this save was loaded (UTC; not saved). A day that ended before it ended while the game was closed.
+var loaded_at: int = 0
 var market_open_at: int = 0           # UTC: when the market opened (0: closed). It runs MarketRules.MARKET_SECONDS at most (D102)
 var market_days: int = 0              # market days held so far (each closes with its record)
 var market_always_open: bool = false  # (not saved: captures and older demos keep the market open, as before D102)
@@ -813,6 +815,14 @@ func from_dict(d: Dictionary) -> void:
 		if not items.is_empty() and not items.has(StringName(k)):
 			prices.erase(k)
 	saved_at = int(d.get("saved_at", 0))
+	loaded_at = now()
+	# D992 (the owner: "closing the game, everything stops: why does the staff's time still run, and they leave?"): a
+	# gatherer's contract still running when the game was closed keeps the time it had left (the time away added)
+	if saved_at > 0 and loaded_at > saved_at:
+		for who: Variant in staff:
+			var s: Dictionary = staff[who]
+			if s.has("gather_until") and int(s.gather_until) > saved_at:
+				s["gather_until"] = int(s.gather_until) + (loaded_at - saved_at)
 	lots = d.get("lots", lots)
 	place_names = d.get("place_names", {})
 	residents = d.get("residents", residents)

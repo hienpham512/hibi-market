@@ -1476,9 +1476,13 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 		return _no(&"not_yet")
 	# D936 (the owner: "when the staff's contract ends and the player hasn't the money to pay, they leave, with a
 	# notification"): each is paid in the order they were hired; one whose day's wage the purse can't pay leaves
+	# D992 (the owner: "closing the game, everything stops: why does the staff's time still run, and they leave?"): a day
+	# that ended while the game was closed (before this save was loaded) charges no wages and no rent, and nobody leaves:
+	# nothing sold and nobody worked then (D219's away sales are gone)
+	var away: bool = game.loaded_at > 0 and day_start(ending + 1) <= game.loaded_at
 	var paid: int = 0
 	var left: Array = []
-	for who: Variant in game.staff.keys():
+	for who: Variant in ([] if away else game.staff.keys()):
 		var d: StaffData = game.staff_type(String(who))
 		if d == null or d.wage <= 0:
 			continue
@@ -1497,12 +1501,12 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 				(o as Dictionary).erase("staff")
 	if paid > 0:
 		game.spend("wages", paid)
-	var rent: Array = LandRent.charge(game)  # (D257: rented land's day)
+	var rent: Array = [0, 0] if away else LandRent.charge(game)  # (D257: rented land's day; D992: not while closed)
 	game.tally("open_minutes", MARKET_SECONDS / 60)
 	game.last_setups = game.setups.duplicate(true)
 	game.market_open_at = day_start(ending + 1)
 	var out := _ok()
-	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1]), "left": left}
+	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1]), "left": left, "away": away}
 	return out
 
 
