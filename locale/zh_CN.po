@@ -8265,8 +8265,8 @@ msgstr "番所"
 msgid "The harvest goes to your storehouse."
 msgstr "收获会放进仓库。"
 
-msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
-msgstr "在库存达到这个数量之前，帮手会优先做它（0：不限）"
+msgid "The helpers do it first until they've made this many from now (0: no limit)"
+msgstr "从现在起帮手优先做，直到做满这个数量（0：无上限）"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "雇用费只付一次。之后每个游戏日（24分钟）付一次工资，在你游戏时的午夜支付；在你解雇之前他们会一直留下。"
@@ -9891,6 +9891,12 @@ msgstr "灯笼"
 msgid "leaves in %s"
 msgstr "%s后起航"
 
+msgid "made %d"
+msgstr "已做 %d"
+
+msgid "made %d / %d"
+msgstr "已做 %d / %d"
+
 msgid "made as it is bought"
 msgstr "顾客买时现做"
 
@@ -10049,9 +10055,6 @@ msgstr "库存 %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "库存 %d ・ 货架上 %d"
-
-msgid "stored %d / %d"
-msgstr "库存 %d / %d"
 
 msgid "sweet treats"
 msgstr "甜点"

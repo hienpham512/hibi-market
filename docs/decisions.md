@@ -10424,3 +10424,11 @@ The owner's screenshot (Mother Nekomata through a bench): "NPC sitting weird". E
 smaller (scale 0.34 to 0.48): her hips sat 18 cm under the bench. MarketCharacter.sit_drop(): its own hips' height in
 its "sit" pose (bones, rig scale, form size, world scale) less 0.04, read once; POSE_HEIGHT when it can't be read.
 Benches, stall seats and restaurant seats use it (Hana stays at 0.42). Parsed; not run.
+
+## D1042 — Helpers first "Until": counted from when it was switched on (17 Dec 2026)
+The owner (the Until 10 box): "until 10 means make 10 from when help-first was switched on, not counting what's in the
+inventory". GameState.helpers_first_made (saved): set to 0 when a good is marked first, raised by every one that comes in
+(GameState.add_item, n > 0) while it is marked, cleared when unmarked or when its limit takes it off the list.
+PriorityRules.active_first / first_done read it instead of the storehouse; changing the number keeps the count. The
+row says "made N / limit". Goods marked before this start at 0. Anything coming in counts (a harvest, a making, and also
+a reward or a purchase of it). Parsed; not run.

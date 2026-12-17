@@ -112,7 +112,8 @@ var achievements_claimed: Array = []  # those whose reward was claimed (D793)
 var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
 var helpers_first: Array = []  # goods the helpers do before anything else (D817)
 var chapter_gifts: Array = []  # chapters whose starting gift was given (D1022)
-var helpers_first_limit: Dictionary = {}  # good -> how many to have before it stops being first (D1003; 0 none)
+var helpers_first_limit: Dictionary = {}  # good -> how many to make before it stops being first (D1003; 0 none)
+var helpers_first_made: Dictionary = {}  # good -> how many gained since it was marked first (D1042)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
 var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
 var donations: Dictionary = {}  # temple uid -> {coins, kokoro, items, prayers} (D830)
@@ -358,6 +359,8 @@ func count(item: StringName) -> int:
 
 func add_item(item: StringName, n: int) -> void:
 	var key := String(item)
+	if n > 0 and helpers_first.has(key):  # (D1042: a helpers-first good counts what comes in from its marking)
+		helpers_first_made[key] = int(helpers_first_made.get(key, 0)) + n
 	storehouse[key] = count(item) + n
 	if int(storehouse[key]) <= 0:
 		storehouse.erase(key)
@@ -716,7 +719,8 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"achievements_claimed": [],  # achievements whose reward was claimed (D793)
 	"news_seen": -1,        # the market day whose town news was last opened (D802)
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
-	"helpers_first_limit": {},  # a marked good's "until": the storehouse's count that ends it (D1003)
+	"helpers_first_limit": {},  # a marked good's "until": how many made since marked ends it (D1003, D1042)
+	"helpers_first_made": {},   # a marked good: how many gained since it was marked (D1042)
 	"chapter_gifts": [],    # chapters whose starting gift was given (D1022)
 	"level_rewards": [],    # reward levels 13–20 claimed (D820)
 	"island": {},           # the Lighthouse Island's restoration (D823)

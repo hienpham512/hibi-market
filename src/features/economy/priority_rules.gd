@@ -49,7 +49,13 @@ const FIRST_LIMIT_MOST: int = 999
 static func active_first(state: GameState) -> Array:
 	return state.helpers_first.filter(func(id: Variant) -> bool:
 		var limit: int = int(state.helpers_first_limit.get(String(id), 0))
-		return limit <= 0 or state.count(StringName(String(id))) < limit)
+		return limit <= 0 or made_first(state, String(id)) < limit)
+
+
+## D1042 (the owner: "until 10 means make 10 from when help-first was switched on, not counting the storehouse"): how
+## many of a marked good came in since it was marked.
+static func made_first(state: GameState, id: String) -> int:
+	return int(state.helpers_first_made.get(id, 0))
 
 
 ## D1007 (the owner: "when it reaches its limit, it leaves the helpers' first list"): every marked good at its limit
@@ -61,15 +67,16 @@ func _clear_reached_first(_r: BackendRequest) -> BackendResult:
 			off.append({"item": String(id), "limit": int(game.helpers_first_limit.get(String(id), 0))})
 			game.helpers_first.erase(id)
 			game.helpers_first_limit.erase(String(id))
+			game.helpers_first_made.erase(String(id))
 	if not off.is_empty():
 		game.notify()
 	return BackendResult.accept("", {"off": off})
 
 
-## D1003: a marked good's limit reached (it waits, marked, until the storehouse holds less again).
+## D1003: a marked good's limit reached (D1042: that many made since it was marked).
 static func first_done(state: GameState, id: String) -> bool:
 	var limit: int = int(state.helpers_first_limit.get(id, 0))
-	return limit > 0 and state.count(StringName(id)) >= limit
+	return limit > 0 and made_first(state, id) >= limit
 
 
 func _set_helpers_first(r: BackendRequest) -> BackendResult:
@@ -81,10 +88,12 @@ func _set_helpers_first(r: BackendRequest) -> BackendResult:
 		if game.helpers_first.size() >= HELPERS_FIRST_MOST:
 			return BackendResult.refuse("", &"too_many")
 		game.helpers_first.append(item)
+		game.helpers_first_made[item] = 0  # (D1042: counted from now)
 	elif not on:
 		game.helpers_first.erase(item)
 		game.helpers_first_limit.erase(item)
-	# D1003 (the owner: "a limit for a priority good would be nice"): {limit}: first until the storehouse holds that
+		game.helpers_first_made.erase(item)
+	# D1003 (the owner: "a limit for a priority good would be nice"): {limit}: first until that many are made (D1042)
 	# many (0: no limit)
 	if on and r.payload.has("limit"):
 		var limit: int = clampi(int(r.payload.limit), 0, FIRST_LIMIT_MOST)

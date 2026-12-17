@@ -8265,8 +8265,8 @@ msgstr "El puesto de guardia"
 msgid "The harvest goes to your storehouse."
 msgstr "La cosecha va a tu almacén."
 
-msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
-msgstr "Los ayudantes lo hacen primero hasta tener tantos en el almacén (0: sin límite)"
+msgid "The helpers do it first until they've made this many from now (0: no limit)"
+msgstr "Los ayudantes lo hacen primero hasta hacer esta cantidad desde ahora (0: sin límite)"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "La cuota de contratación se paga una vez. Después, un sueldo cada día de juego (24 minutos), pagado a medianoche mientras juegas; se quedan hasta que los despidas."
@@ -9891,6 +9891,12 @@ msgstr "faroles"
 msgid "leaves in %s"
 msgstr "zarpa en %s"
 
+msgid "made %d"
+msgstr "hecho %d"
+
+msgid "made %d / %d"
+msgstr "hecho %d / %d"
+
 msgid "made as it is bought"
 msgstr "se hace al comprarlo"
 
@@ -10049,9 +10055,6 @@ msgstr "en almacén %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "en almacén %d · en estantes %d"
-
-msgid "stored %d / %d"
-msgstr "en almacén %d / %d"
 
 msgid "sweet treats"
 msgstr "dulces"

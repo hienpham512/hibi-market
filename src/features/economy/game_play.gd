@@ -4934,7 +4934,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			off.pressed.connect(func() -> void:
 				await ask(&"set_helpers_first", {"item": id2, "on": false})
 				_refresh_window())
-			# D1003 (the owner: "a limit for the priority goods"): until the storehouse holds this many (0: no limit)
+			# D1003 (the owner: "a limit for the priority goods"): until this many are made from its marking (D1042; 0: no limit)
 			var limit_row := HBoxContainer.new()
 			limit_row.add_theme_constant_override(&"separation", 6)
 			limit_row.alignment = BoxContainer.ALIGNMENT_END
@@ -4943,7 +4943,8 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			limit_row.add_child(_until_box(id2))
 			limit_row.add_child(off)
 			var lim: int = int(game.helpers_first_limit.get(id2, 0))
-			var status: String = (tr("stored %d") % game.count(it2.id)) if lim <= 0 else (tr("stored %d / %d") % [game.count(it2.id), lim])
+			var made2: int = PriorityRules.made_first(game, id2)  # (D1042: made since marked, not the storehouse)
+			var status: String = (tr("made %d") % made2) if lim <= 0 else (tr("made %d / %d") % [made2, lim])
 			if PriorityRules.first_done(game, id2):
 				status += "  ·  " + tr("Limit reached: the helpers go on with the rest")
 			_priority_row(w, id2, tr(it2.display_name), status, UiStyle.GOOD if PriorityRules.first_done(game, id2) else Color(UiPanel.TEXT, 0.7),
@@ -10687,7 +10688,7 @@ func _clear_reached_first() -> void:
 	_refresh_window()
 
 
-## D1003: a marked good's "until" box: first until the storehouse holds this many (0: no limit).
+## D1003: a marked good's "until" box: first until this many are made from its marking (D1042; 0: no limit).
 func _until_box(id: String) -> SpinBox:
 	var until := SpinBox.new()
 	until.min_value = 0
@@ -10696,7 +10697,7 @@ func _until_box(id: String) -> SpinBox:
 	until.value = int(game.helpers_first_limit.get(id, 0))
 	until.custom_minimum_size = Vector2(96, 30)
 	until.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # (the owner: "too tall": its own height, not the row's)
-	until.tooltip_text = tr("The helpers do it first until the storehouse holds this many (0: no limit)")
+	until.tooltip_text = tr("The helpers do it first until they've made this many from now (0: no limit)")
 	until.get_line_edit().focus_mode = Control.FOCUS_ALL
 	until.select_all_on_focus = true
 	until.value_changed.connect(func(v: float) -> void:

@@ -8265,8 +8265,8 @@ msgstr "番所"
 msgid "The harvest goes to your storehouse."
 msgstr "収穫は蔵に入ります。"
 
-msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
-msgstr "倉庫がこの数になるまで手伝いが優先します（0：上限なし）"
+msgid "The helpers do it first until they've made this many from now (0: no limit)"
+msgstr "今からこの数を作るまで、手伝いが優先します（0：上限なし）"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "雇い入れ料は一度だけ。その後はゲームの一日（24分）ごとに給金を、遊んでいる間の真夜中に払います。辞めさせるまで働きます。"
@@ -9891,6 +9891,12 @@ msgstr "提灯"
 msgid "leaves in %s"
 msgstr "あと%sで出航"
 
+msgid "made %d"
+msgstr "作った数 %d"
+
+msgid "made %d / %d"
+msgstr "作った数 %d / %d"
+
 msgid "made as it is bought"
 msgstr "買われるたびに作ります"
 
@@ -10049,9 +10055,6 @@ msgstr "蔵に%d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "蔵に%d ・ 棚に%d"
-
-msgid "stored %d / %d"
-msgstr "倉庫 %d / %d"
 
 msgid "sweet treats"
 msgstr "お菓子"

@@ -8265,8 +8265,8 @@ msgstr "Die Wache"
 msgid "The harvest goes to your storehouse."
 msgstr "Die Ernte kommt in dein Lager."
 
-msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
-msgstr "Die Helfer machen es zuerst, bis das Lager so viele hat (0: keine Grenze)"
+msgid "The helpers do it first until they've made this many from now (0: no limit)"
+msgstr "Die Helfer machen es zuerst, bis sie ab jetzt so viele gemacht haben (0: keine Grenze)"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "Die Einstellungsgebühr zahlst du einmal. Danach einen Lohn pro Spieltag (24 Minuten), um Mitternacht, solange du spielst; sie bleiben, bis du sie entlässt."
@@ -9891,6 +9891,12 @@ msgstr "Laternen"
 msgid "leaves in %s"
 msgstr "legt ab in %s"
 
+msgid "made %d"
+msgstr "gemacht %d"
+
+msgid "made %d / %d"
+msgstr "gemacht %d / %d"
+
 msgid "made as it is bought"
 msgstr "wird beim Kauf gemacht"
 
@@ -10049,9 +10055,6 @@ msgstr "im Lager %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "im Lager %d · im Regal %d"
-
-msgid "stored %d / %d"
-msgstr "im Lager %d / %d"
 
 msgid "sweet treats"
 msgstr "Süßigkeiten"
