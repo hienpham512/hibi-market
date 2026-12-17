@@ -1746,8 +1746,14 @@ msgstr "Глава"
 msgid "Chapter %d"
 msgstr "Глава %d"
 
+msgid "Chapter %d done: open your reward pack!"
+msgstr "Глава %d пройдена: откройте набор наград!"
+
 msgid "Chapter %d opens at Town level %d."
 msgstr "Глава %d откроется на %d-м уровне города."
+
+msgid "Chapter %d: done!"
+msgstr "Глава %d: пройдена!"
 
 msgid "Chapters"
 msgstr "Главы"

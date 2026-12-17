@@ -1746,8 +1746,14 @@ msgstr "第章"
 msgid "Chapter %d"
 msgstr "第%d章"
 
+msgid "Chapter %d done: open your reward pack!"
+msgstr "第%d章完成：打开你的奖励包！"
+
 msgid "Chapter %d opens at Town level %d."
 msgstr "第%d章在城镇等级%d时开启。"
+
+msgid "Chapter %d: done!"
+msgstr "第%d章：完成！"
 
 msgid "Chapters"
 msgstr "章节"

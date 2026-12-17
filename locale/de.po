@@ -1746,8 +1746,14 @@ msgstr "Kapitel"
 msgid "Chapter %d"
 msgstr "Kapitel %d"
 
+msgid "Chapter %d done: open your reward pack!"
+msgstr "Kapitel %d geschafft: Öffne dein Belohnungspaket!"
+
 msgid "Chapter %d opens at Town level %d."
 msgstr "Kapitel %d beginnt ab Stadtstufe %d."
+
+msgid "Chapter %d: done!"
+msgstr "Kapitel %d: geschafft!"
 
 msgid "Chapters"
 msgstr "Kapitel"

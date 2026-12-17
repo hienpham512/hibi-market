@@ -10120,3 +10120,16 @@ still count 24 minutes?". The hire price was never a prepaid period: a one-time 
 real minutes, paid at midnight; none while the game is closed, D992). The owner chose to keep that and make it clear:
 the card says "Next wage (25) in 21:37" and "Hiring fee 750 (once)", and its note says how it works. Not run here: the
 owner tests it in the editor.
+
+## D997 — Chapter packs; the pack's cards wait for Start and claim only on a pick (17 Dec 2026)
+The owner: "finishing a chapter gives a pack reward too, working the same as the challenges'"; "the 3 cards appear and
+wait for the player to click Start, then shuffle; if the player quits without picking, fine: the pack's status
+changes only when a card is actually picked".
+- Rules: the pack's draw and gift (DailyOrders._grant_pack, the same odds and contents) shared by daily_claim and a new
+  chapter_pack {chapter}. next_chapter, with every goal of the chapter done, sets that chapter's pack waiting
+  (GameState.chapter_packs, saved: chapter -> "waiting" / "claimed"); chapters finished before this give none.
+- The chapter card: each waiting chapter pack on top ("Chapter N done: open your reward pack!", Claim; the row opens it
+  too); the card stays on the chapters (not the challenges) while one waits.
+- PackPick: face up with Start and ✕; Start shuffles; the pick asks the claim (the rules draw and give the pack then);
+  ✕ before a pick closes with nothing claimed (the pack still waits); its subtitle says what it is for.
+Not run here: the owner tests it in the editor.

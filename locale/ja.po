@@ -1746,8 +1746,14 @@ msgstr "第"
 msgid "Chapter %d"
 msgstr "第%d章"
 
+msgid "Chapter %d done: open your reward pack!"
+msgstr "第%d章クリア：ご褒美の包みを開けよう！"
+
 msgid "Chapter %d opens at Town level %d."
 msgstr "第%d章は町のレベル%dで始まります。"
+
+msgid "Chapter %d: done!"
+msgstr "第%d章：クリア！"
 
 msgid "Chapters"
 msgstr "章"

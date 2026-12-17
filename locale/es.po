@@ -1746,8 +1746,14 @@ msgstr "Capítulo"
 msgid "Chapter %d"
 msgstr "Capítulo %d"
 
+msgid "Chapter %d done: open your reward pack!"
+msgstr "Capítulo %d terminado: ¡abre tu paquete de recompensas!"
+
 msgid "Chapter %d opens at Town level %d."
 msgstr "El capítulo %d se abre en el nivel %d del pueblo."
+
+msgid "Chapter %d: done!"
+msgstr "Capítulo %d: ¡terminado!"
 
 msgid "Chapters"
 msgstr "Capítulos"

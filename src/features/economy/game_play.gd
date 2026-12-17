@@ -293,6 +293,15 @@ func _show_goals() -> void:
 		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
+	# D997: each finished chapter's pack waiting to be opened, on top, with its Claim (as the challenges' pack)
+	var waiting_packs: Array = game.chapter_packs.keys().filter(func(k: Variant) -> bool: return String(game.chapter_packs[k]) == "waiting")
+	waiting_packs.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a) < int(b))
+	for k: Variant in waiting_packs:
+		var ch_n: int = int(k)
+		shown.push_front({"pack": true, "icon": "bundle", "text": tr("Chapter %d done: open your reward pack!") % ch_n, "have": 1,
+			"target": 1, "done": true, "claim": func() -> void: _open_chapter_pack(ch_n), "guide": func() -> void: _open_chapter_pack(ch_n),
+			"reward_icon": "bundle", "reward_n": 0,
+			"reward_tip": tr("Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one")})
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
@@ -308,7 +317,7 @@ func _show_goals() -> void:
 	hud.challenges_open = with_challenges
 	# D876 (the owner: "entering the game, open the challenges when the chapter isn't available"): nothing to do in the
 	# chapter (the next waits for its level): the card shows the challenges, unless the player chose this session
-	if with_challenges and open == 0 and not hud.view_chosen and hud.view != "challenges" \
+	if with_challenges and open == 0 and waiting_packs.is_empty() and not hud.view_chosen and hud.view != "challenges" \
 			and _chapter(game.chapter + 1) != null and game.level < MarketRules.chapter_level(game.chapter + 1):
 		hud.show_view("challenges")
 		return
@@ -13640,25 +13649,36 @@ func day_task_text(t: Dictionary) -> String:
 
 
 func _open_day_pack() -> void:
-	var r: BackendResult = await ask(&"daily_claim", {})
-	if not r.accepted:
-		return
-	# D991 (the owner: "three cards, Japanese style, the packs and what is in them; they shuffle; the player picks one"):
-	# the pack is the rules' (drawn and given above, its odds unchanged); the cards show it on the one picked
+	await _open_pack(&"daily_claim", {}, tr("Orders of the day: all done!"))
+
+
+## D997 (the owner: "finishing a chapter gives a pack reward too, the same as the challenges'"): a finished chapter's.
+func _open_chapter_pack(chapter: int) -> void:
+	await _open_pack(&"chapter_pack", {"chapter": chapter}, tr("Chapter %d: done!") % chapter)
+
+
+## D991, D997: three cards (the packs and what they hold), Start shuffles them, a pick claims the pack (`action`): the
+## rules draw it at its odds and give it then; closed before a pick, nothing is claimed and the pack still waits.
+func _open_pack(action: StringName, payload: Dictionary, subtitle: String) -> void:
 	var card := PackPick.new()
-	card.pack = String(r.data.pack)
+	card.subtitle = subtitle
 	card.contents = _pack_contents
 	card.sound = _sound
-	var got: Array = [["coin", "%d" % int(r.data.coins)]]
-	if int(r.data.kokoro) > 0:
-		got.append(["kokorozuke", "%d" % int(r.data.kokoro)])
-	for id: Variant in (r.data.items as Dictionary):
-		got.append([String(id), "%s ×%d" % [_thing_name(String(id)), int(r.data.items[id])]])
-	for model: Variant in r.data.decor:
-		var e: Dictionary = _entry_for_key(String(model))
-		got.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
-	card.got = got
+	card.claim = func() -> Dictionary:
+		var r: BackendResult = await ask(action, payload)
+		if not r.accepted:
+			return {}
+		var got: Array = [["coin", "%d" % int(r.data.coins)]]
+		if int(r.data.kokoro) > 0:
+			got.append(["kokorozuke", "%d" % int(r.data.kokoro)])
+		for id: Variant in (r.data.items as Dictionary):
+			got.append([String(id), "%s ×%d" % [_thing_name(String(id)), int(r.data.items[id])]])
+		for model: Variant in r.data.decor:
+			var e: Dictionary = _entry_for_key(String(model))
+			got.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+		return {"pack": String(r.data.pack), "got": got}
 	await _show_overlay(card, card.closed)
+	_day_sig = ""
 	_show_goals()
 
 

@@ -2222,6 +2222,8 @@ func _next_chapter(_r: BackendRequest) -> BackendResult:
 			return _no(&"not_ready")
 	if game.chapter >= CHALLENGES_AFTER and not game.story_seen.has(-2):
 		game.story_seen.append(-2)  # (D870: the challenges open, for good)
+	if not game.chapter_packs.has(str(game.chapter)):  # (D997: every goal done: the chapter's pack waits to be opened)
+		game.chapter_packs[str(game.chapter)] = "waiting"
 	if not ResourceLoader.exists("res://data/story/chapter_%d.tres" % (game.chapter + 1)):
 		return _no(&"story_done")
 	if game.level < chapter_level(game.chapter + 1):

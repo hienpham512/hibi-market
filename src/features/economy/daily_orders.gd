@@ -21,7 +21,8 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again"]:
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again",
+			&"chapter_pack"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -519,8 +520,30 @@ func _daily_check(_r: BackendRequest) -> BackendResult:
 func _daily_claim(_r: BackendRequest) -> BackendResult:
 	if not bool(game.day_orders.get("done", false)) or bool(game.day_orders.get("claimed", false)):
 		return BackendResult.refuse("", &"not_ready")
+	var data: Dictionary = _grant_pack("pack" + str(game.day_orders.get("day", 0)))
+	game.day_orders["claimed"] = true
+	game.day_orders["pack"] = String(data.pack)
+	game.record(&"daily_pack")
+	game.notify()
+	return BackendResult.accept("", data)
+
+
+## D997 (the owner: "finishing a chapter gives a pack reward too, the same as the challenges'"): a finished chapter's
+## pack, claimed once (when a card is picked). payload: {chapter}
+func _chapter_pack(r: BackendRequest) -> BackendResult:
+	var ch: String = str(int(r.payload.get("chapter", 0)))
+	if String(game.chapter_packs.get(ch, "")) != "waiting":
+		return BackendResult.refuse("", &"not_ready")
+	var data: Dictionary = _grant_pack("chapter_pack" + ch)
+	game.chapter_packs[ch] = "claimed"
+	game.notify()
+	return BackendResult.accept("", data)
+
+
+## A pack drawn at its odds (PACKS) and given: coins, kokorozuke, materials, decorations, a land deed in a grand one.
+func _grant_pack(seed_key: String) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("pack" + str(game.day_orders.get("day", 0)) + str(game.next_uid))
+	rng.seed = hash(seed_key + str(game.next_uid))
 	game.next_uid += 1
 	var roll: float = rng.randf() * 100.0
 	var kind: String = "normal"
@@ -558,8 +581,4 @@ func _daily_claim(_r: BackendRequest) -> BackendResult:
 			var model: String = String((e as Dictionary).model)
 			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 			decor.append(model)
-	game.day_orders["claimed"] = true
-	game.day_orders["pack"] = kind
-	game.record(&"daily_pack")
-	game.notify()
-	return BackendResult.accept("", {"pack": kind, "coins": coins, "kokoro": kokoro, "items": items, "decor": decor})
+	return {"pack": kind, "coins": coins, "kokoro": kokoro, "items": items, "decor": decor}

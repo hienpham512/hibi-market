@@ -195,6 +195,8 @@ var order_slots: int = OrderRules.SLOTS
 var today: Dictionary = {}            # the day's ledger (DayRecord.fresh): income, spending, customers, orders…
 var records: Array = []               # closed days, oldest first (the last DayRecord.RECORDS_KEPT)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
+## D997: each finished chapter's reward pack: chapter (as text) -> "waiting" until a card is picked, then "claimed".
+var chapter_packs: Dictionary = {}
 ## D992: when this save was loaded (UTC; not saved). A day that ended before it ended while the game was closed.
 var loaded_at: int = 0
 var market_open_at: int = 0           # UTC: when the market opened (0: closed). It runs MarketRules.MARKET_SECONDS at most (D102)
@@ -740,7 +742,7 @@ func _base_dict() -> Dictionary:
 		"next_order_at": next_order_at, "prices": prices, "on_sale": on_sale, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "chases": chases, "catches": catches, "wild_traps": wild_traps, "wishes": wishes, "welcomed": welcomed, "books_claimed": books_claimed, "traps": traps,
-		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
+		"chapter": chapter, "chapter_packs": chapter_packs, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "quick_start": quick_start, "town_seeded": town_seeded, "extras_first": extras_first, "town_extras": town_extras, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
 		"order_slots": order_slots, "today": today, "records": records,
@@ -815,6 +817,7 @@ func from_dict(d: Dictionary) -> void:
 		if not items.is_empty() and not items.has(StringName(k)):
 			prices.erase(k)
 	saved_at = int(d.get("saved_at", 0))
+	chapter_packs = d.get("chapter_packs", {})
 	loaded_at = now()
 	# D992 (the owner: "closing the game, everything stops: why does the staff's time still run, and they leave?"): a
 	# gatherer's contract still running when the game was closed keeps the time it had left (the time away added)
