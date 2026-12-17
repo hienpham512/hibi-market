@@ -280,6 +280,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
 	backend.register(&"set_keeper_rush", Callable(self, "_set_keeper_rush"))  # (D499)
+	backend.register(&"chapter_gift", Callable(self, "_chapter_gift_request"))  # (D1022)
 	backend.register(&"welcome_home", Callable(self, "_welcome_home"))  # (D526)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
@@ -2236,7 +2237,33 @@ func _next_chapter(_r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	game.chapter += 1
 	game.add_xp(25)
-	return _ok()
+	var out := _ok()
+	out.data = {"gift": _chapter_gift()}
+	return out
+
+
+## D1022 (the owner, on chapter 4's "Craft something at the craft table": "put 8 wood in the player's storehouse so they
+## can do it with no need to go to the forest"): a chapter's starting gift, given once (when it starts, or, for a save
+## already in it, by chapter_gift).
+const CHAPTER_GIFTS: Dictionary = {4: {"wood": 8}}
+
+
+func _chapter_gift() -> Dictionary:
+	var gift: Dictionary = CHAPTER_GIFTS.get(game.chapter, {})
+	if gift.is_empty() or game.chapter_gifts.has(game.chapter):
+		return {}
+	game.chapter_gifts.append(game.chapter)
+	for id: Variant in gift:
+		game.add_item(StringName(String(id)), int(gift[id]))
+	game.notify()
+	return gift
+
+
+## D1022: chapter_gift {}: the chapter now's gift, if it wasn't given (a save already in it).
+func _chapter_gift_request(_r: BackendRequest) -> BackendResult:
+	var out := _ok()
+	out.data = {"gift": _chapter_gift()}
+	return out
 
 
 ## A resident's request given from the storehouse: their reward, one more heart (10 at most); at 10 hearts a gift

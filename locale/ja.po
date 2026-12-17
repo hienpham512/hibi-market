@@ -546,6 +546,9 @@ msgstr "家具のある部屋"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "採集の契約はゲーム内で1日だけで、自動では更新されません。更新すると森へ戻ります。"
 
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "この章の贈り物：%s を倉庫に入れました。"
+
 msgid "A gift for your experience: +%d心付"
 msgstr "経験のごほうび：+%d心付"
 

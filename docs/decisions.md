@@ -10298,3 +10298,9 @@ The owner: "a window opened from the level pop-up: when it closes, the level pop
 get lost". The level card's Skill tree and Hire now open their window as before, wait for it to close (_until_closed),
 then show the same card again (_show_level_card: its lines kept, its reward claimed only the first time), through the
 pop-up queue (one at a time, after build mode: D1011); again each time. Parsed; not run.
+
+## D1022 — Chapter 4 starts with 8 wood (17 Dec 2026)
+The owner's screenshot (Chapter 4: "Craft something at the craft table"): "put 8 wood in the player's storehouse so they
+can do it with no need to go to the forest". MarketRules.CHAPTER_GIFTS {4: 8 wood}: given once, when the chapter
+starts (next_chapter's answer, told with a line and the wood flying to the storehouse), or, for a save already in it,
+by chapter_gift when its card is first drawn (GameState.chapter_gifts, saved). Parsed; not run.

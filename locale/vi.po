@@ -546,6 +546,9 @@ msgstr "Một căn phòng có nội thất"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Hợp đồng thu nhặt kéo dài một ngày trong game và không tự gia hạn. Gia hạn để họ trở lại rừng."
 
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "Quà cho chương này: %s, đã ở trong kho."
+
 msgid "A gift for your experience: +%d心付"
 msgstr "Quà cho kinh nghiệm của bạn: +%d心付"
 

@@ -546,6 +546,9 @@ msgstr "布置好的房间"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "采集合约持续一个游戏日，不会自动续约。续约后会回到森林。"
 
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "本章礼物：%s，已放进仓库。"
+
 msgid "A gift for your experience: +%d心付"
 msgstr "经验的礼物：+%d心付"
 

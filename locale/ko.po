@@ -546,6 +546,9 @@ msgstr "가구를 들인 방"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "채집 계약은 게임 시간 하루 동안이며 자동으로 갱신되지 않습니다. 갱신하면 숲으로 돌아갑니다."
 
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "이번 장의 선물: %s, 창고에 넣었어요."
+
 msgid "A gift for your experience: +%d心付"
 msgstr "경험의 선물: +%d心付"
 

@@ -546,6 +546,9 @@ msgstr "Una stanza arredata"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Un contratto di raccolta dura un giorno di gioco e non si rinnova da solo. Rinnovalo per rimandarlo nel bosco."
 
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "Un regalo per questo capitolo: %s, nel tuo magazzino."
+
 msgid "A gift for your experience: +%d心付"
 msgstr "Un dono per la tua esperienza: +%d心付"
 

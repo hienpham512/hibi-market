@@ -546,6 +546,9 @@ msgstr "Обставленная комната"
 msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
 msgstr "Договор на сбор длится один игровой день и сам не продлевается. Продлите его, чтобы отправить работника в лес."
 
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "Подарок к этой главе: %s, на вашем складе."
+
 msgid "A gift for your experience: +%d心付"
 msgstr "Подарок за опыт: +%d心付"
 

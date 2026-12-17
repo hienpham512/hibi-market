@@ -302,8 +302,32 @@ func _board_marker(p: PlaceBase) -> void:
 
 
 
+var _gift_asked: bool = false
+
+
+func _ask_chapter_gift() -> void:
+	var rg: BackendResult = await Backend.submit(BackendRequest.new(&"chapter_gift", {}))
+	_gift_asked = false
+	if rg.accepted:
+		_tell_gift(rg.data.get("gift", {}))
+
+
+## D1022: a chapter's starting gift, told (8 Wood: for the craft table, no need to go to the forest).
+func _tell_gift(gift: Variant) -> void:
+	if not (gift is Dictionary) or (gift as Dictionary).is_empty():
+		return
+	var parts: PackedStringArray = []
+	for id: Variant in gift:
+		parts.append("%d %s" % [int(gift[id]), _thing_name(String(id))])
+		hud.fly(String(id), get_viewport().get_visible_rect().size * 0.5, "storehouse", mini(4, int(gift[id])))
+	hud.toast(tr("A gift for this chapter: %s, in your storehouse.") % ", ".join(parts))
+
+
 func _show_goals() -> void:
 	_story_still_going()  # (D867: a save loaded since start-up is checked too)
+	if MarketRules.CHAPTER_GIFTS.has(game.chapter) and not game.chapter_gifts.has(game.chapter) and not _gift_asked:
+		_gift_asked = true  # (D1022: a save already in it)
+		_ask_chapter_gift()
 	var shown: Array = []
 	var open: int = 0
 	for g: GoalData in goals:
@@ -800,6 +824,7 @@ func _finish_chapter() -> void:
 	_story_busy = false
 	if r.accepted:
 		_sound(&"fanfare")
+		_tell_gift(r.data.get("gift", {}))  # (D1022: the new chapter's starting gift)
 		play_intro()
 	elif r.error == &"story_done":  # (D867: only when there is no next chapter; "not ready" (a goal still open) is not the end)
 		game.story_seen.append(-1)  # (the story's end: free play from here)
