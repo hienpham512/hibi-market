@@ -123,3 +123,37 @@ func test_priority_grow() -> void:  # (D762: crops, trees and animals under way,
 	assert_true(_ask(&"priority_grow", {"item": id, "count": 1, "instant": true}).accepted and game.fox < fox, "Instant takes kokorozuke")
 	assert_eq(MarketRules.rush_left(game, "field", "t2"), 0, "ready now")
 	_teardown()
+
+
+## D1039 (the owner: "this can be instant, counting the rush for the ingredients as well"): Purin with no milk and one
+## egg short: not at a speed, but Instant, priced with the missing goods' time; only what the storehouse has is taken.
+func test_instant_rushes_what_is_missing() -> void:
+	_setup()
+	var rc: RecipeData = PriorityRules.recipe_for(game, "purin")
+	assert_true(rc != null, "purin is made in a workshop")
+	game.farm_built[String(rc.workshop)] = true
+	var need: Dictionary = PriorityRules.needs(rc, rc.output_count)
+	var first: String = String(need.keys()[0])
+	for k: Variant in need:  # (the first good missing entirely, the others one short)
+		if String(k) != first:
+			game.add_item(StringName(String(k)), maxi(0, int(need[k]) - 1))
+	var short: Dictionary = PriorityRules.short_of(game, rc, rc.output_count)
+	assert_true(short.has(first), "short of %s" % first)
+	assert_true(PriorityRules.short_seconds(game, rc, rc.output_count) > 0, "the missing goods can be rushed")
+	assert_eq(_ask(&"priority_make", {"item": "purin", "count": rc.output_count, "speed": 75}).error, &"missing_ingredients",
+		"at a speed: the goods first")
+	var plain: Vector2i = Vector2i(PriorityRules.price(game, rc, rc.output_count, 75).x, 0)
+	var full: Vector2i = PriorityRules.price(game, rc, rc.output_count, 100)
+	assert_true(full.x > plain.x and full.y >= 2, "Instant costs the rush of what is missing too")
+	var had: Dictionary = {}
+	for k: Variant in need:
+		had[k] = game.count(StringName(String(k)))
+	var coins: int = game.coins
+	var have: int = game.count(&"purin")
+	var r: BackendResult = _ask(&"priority_make", {"item": "purin", "count": rc.output_count, "instant": true})
+	assert_true(r.accepted, "Instant with what is missing: %s" % r.error)
+	assert_eq(game.coins, coins - full.x, "paid its price")
+	assert_eq(game.count(&"purin") - have, rc.output_count, "made at once")
+	for k: Variant in need:
+		assert_eq(game.count(StringName(String(k))), 0, "what the storehouse had of %s taken, no more" % k)
+	_teardown()
