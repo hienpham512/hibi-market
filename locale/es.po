@@ -1683,6 +1683,9 @@ msgstr "Prueba de personajes"
 msgid "Castella"
 msgstr "Castella"
 
+msgid "Cat"
+msgstr "Gato"
+
 msgid "Cat's bed"
 msgstr "Cama del gato"
 
@@ -3423,6 +3426,12 @@ msgstr "Luna llena"
 msgid "Full moon only"
 msgstr "Solo con luna llena"
 
+msgid "Full · %s"
+msgstr "Lleno · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "Lleno · volverá a tener hambre en %s"
+
 msgid "Full: expand the building for more room."
 msgstr "Lleno: amplía el edificio para tener más sitio."
 
@@ -4154,6 +4163,9 @@ msgstr "Hambriento"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "Hambriento: aliméntalo para recibir regalos"
+
+msgid "Hungry: it would like something to eat"
+msgstr "Hambriento: quiere comer algo"
 
 msgid "Hydrangea"
 msgstr "Hortensia"
@@ -7430,6 +7442,9 @@ msgstr "Pastor"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Shh... no le digas a nadie que estoy aquí. Solo me gusta tu mercado."
+
+msgid "Shiba"
+msgstr "Shiba"
 
 msgid "Shijimi clams"
 msgstr "Almejas shijimi"

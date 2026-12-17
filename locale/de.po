@@ -1683,6 +1683,9 @@ msgstr "Figurentest"
 msgid "Castella"
 msgstr "Castella"
 
+msgid "Cat"
+msgstr "Katze"
+
 msgid "Cat's bed"
 msgstr "Katzenbett"
 
@@ -3423,6 +3426,12 @@ msgstr "Vollmond"
 msgid "Full moon only"
 msgstr "Nur bei Vollmond"
 
+msgid "Full · %s"
+msgstr "Satt · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "Satt · wieder hungrig in %s"
+
 msgid "Full: expand the building for more room."
 msgstr "Voll: Erweitere das Gebäude für mehr Platz."
 
@@ -4154,6 +4163,9 @@ msgstr "Hungrig"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "Hungrig: füttern für Geschenke"
+
+msgid "Hungry: it would like something to eat"
+msgstr "Hungrig: es möchte etwas fressen"
 
 msgid "Hydrangea"
 msgstr "Hortensie"
@@ -7430,6 +7442,9 @@ msgstr "Hirte"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Pst... sag niemandem, dass ich hier bin. Ich mag einfach deinen Markt."
+
+msgid "Shiba"
+msgstr "Shiba"
 
 msgid "Shijimi clams"
 msgstr "Shijimi-Muscheln"

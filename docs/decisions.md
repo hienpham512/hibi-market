@@ -10507,3 +10507,17 @@ workshop one) is never stored, so three costs could never be paid: Tetsu's night
 island's lighthouse lamp (4) and islet shrine (2). Each now asks for as many candles (the farm's candle workshop, from
 beeswax). tests/unit/test_economy_check.gd test_nothing_asks_for_a_shop_made_good: no recipe, Tetsu's night fishing or
 island place asks for one (the island test's stock gives candles now). Tests pass.
+
+## D1051 — The farm's cat and shiba get the pet card; a feeding cooldown; no more flying pets; they ask (17 Dec 2026)
+The owner: "the shiba and the cat in the farm need a pet card too; feeding them again and again, the pet flies in the
+air: a cooldown for feeding; they say they're hungry, or want a pat, when the cooldown is ready".
+- Clicking the cat or the shiba opens the pet card (D518) like a kept wild animal: its name (renameable), hearts, Feed
+  (the crop the storehouse has most of) and Pet. feed_pet and rename_pet take the farm's own pets too.
+- Feeding: once every 30 minutes (MarketRules.PET_FEED_EVERY, from the last meal: "ate"); while full, Feed shows
+  "Full · 12:00" and the rules refuse (too_soon). The card says "Full · hungry again in …" or "Hungry".
+- The flying: each happy hop rose from where the last had got to (fed again mid-hop, it climbed). Hops now start from
+  the pet's resting height (kept once) and a hop under way is replaced. The cat and dog walk the farm, so they wave
+  and show a heart instead of hopping.
+- Over each pet a small marker: the food it would eat when it may be fed, else a heart when it may be petted, nothing
+  while it rests.
+tests/unit/test_catch.gd: full refuses a second meal, the farm's cat eats. Tests pass.

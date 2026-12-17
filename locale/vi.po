@@ -1683,6 +1683,9 @@ msgstr "Thử nhân vật"
 msgid "Castella"
 msgstr "Bánh castella"
 
+msgid "Cat"
+msgstr "Mèo"
+
 msgid "Cat's bed"
 msgstr "Ổ mèo"
 
@@ -3423,6 +3426,12 @@ msgstr "Trăng tròn"
 msgid "Full moon only"
 msgstr "Chỉ vào đêm trăng tròn"
 
+msgid "Full · %s"
+msgstr "No rồi · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "No rồi · đói lại sau %s"
+
 msgid "Full: expand the building for more room."
 msgstr "Đầy rồi: mở rộng chuồng để có thêm chỗ."
 
@@ -4154,6 +4163,9 @@ msgstr "Đói"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "Đói rồi: cho ăn để nhận quà"
+
+msgid "Hungry: it would like something to eat"
+msgstr "Đói rồi: nó muốn ăn gì đó"
 
 msgid "Hydrangea"
 msgstr "Cẩm tú cầu"
@@ -7430,6 +7442,9 @@ msgstr "Người chăn cừu"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Suỵt... đừng nói ai biết tôi ở đây. Tôi chỉ thích khu chợ của bạn thôi."
+
+msgid "Shiba"
+msgstr "Shiba"
 
 msgid "Shijimi clams"
 msgstr "Nghêu shijimi"

@@ -1683,6 +1683,9 @@ msgstr "Проверка персонажей"
 msgid "Castella"
 msgstr "Кастелла"
 
+msgid "Cat"
+msgstr "Кошка"
+
 msgid "Cat's bed"
 msgstr "Кошачья лежанка"
 
@@ -3423,6 +3426,12 @@ msgstr "Полнолуние"
 msgid "Full moon only"
 msgstr "Только в полнолуние"
 
+msgid "Full · %s"
+msgstr "Сыт · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "Сыт · снова проголодается через %s"
+
 msgid "Full: expand the building for more room."
 msgstr "Мест нет: расширьте постройку."
 
@@ -4154,6 +4163,9 @@ msgstr "Голоден"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "Голоден: покормите, чтобы получать подарки"
+
+msgid "Hungry: it would like something to eat"
+msgstr "Голоден: хочет чего-нибудь поесть"
 
 msgid "Hydrangea"
 msgstr "Гортензия"
@@ -7430,6 +7442,9 @@ msgstr "Пастух"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Тсс… никому не говорите, что я здесь. Просто мне нравится ваш рынок."
+
+msgid "Shiba"
+msgstr "Сиба"
 
 msgid "Shijimi clams"
 msgstr "Моллюски сидзими"

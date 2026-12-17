@@ -2064,6 +2064,20 @@ func _claim_book(r: BackendRequest) -> BackendResult:
 ## the day brings a gift: seed packets of a crop, a fertilizer, or a few coins (the rules draw it, seeded by the day).
 const PETS: Array[String] = ["a04_cat", "a03_shiba"]
 const PET_EVERY: int = 1800
+## D1051 (the owner: "feeding them again and again: a cooldown for feeding; they say they're hungry when it's ready"):
+## a pet eats once every half hour.
+const PET_FEED_EVERY: int = 1800
+
+
+## D1051: seconds until a pet may be petted again / fed again (0: now).
+static func pet_pat_left(state: GameState, id: String) -> int:
+	return maxi(0, int((state.pets.get(id, {}) as Dictionary).get("petted", 0)) + PET_EVERY - state.now())
+
+
+static func pet_feed_left(state: GameState, id: String) -> int:
+	# ("ate": the last meal the player gave; "fed" also starts when a catch is kept, for its gifts)
+	var fed: int = int((state.pets.get(id, {}) as Dictionary).get("ate", 0))
+	return maxi(0, fed + PET_FEED_EVERY - state.now()) if fed > 0 else 0
 
 
 func _pet(r: BackendRequest) -> BackendResult:
@@ -2126,15 +2140,21 @@ const PET_GIFTS: Array[String] = ["wood", "bamboo", "stone", "rope", "yomogi", "
 ## D513 (the owner: "a pet card: the player has to feed them, pet them"): a caught pet fed one crop from the storehouse.
 func _feed_pet(r: BackendRequest) -> BackendResult:
 	var id := String(r.payload.get("pet", ""))
-	if not id.begins_with("wild_") or not game.pets.has(id):
+	if not PETS.has(id) and (not id.begins_with("wild_") or not game.pets.has(id)):  # (D1051: the cat and dog eat too)
 		return _no(&"bad_request")
+	var left: int = pet_feed_left(game, id)  # (D1051: once every half hour)
+	if left > 0:
+		var no := _no(&"too_soon")
+		no.data = {"left": left}
+		return no
 	var food := StringName(String(r.payload.get("item", "")))
 	var item: ItemData = game.items.get(food) as ItemData
 	if item == null or item.kind != ItemData.Kind.CROP or game.count(food) < 1:
 		return _no(&"no_food")
 	game.add_item(food, -1)
-	var p: Dictionary = game.pets[id]
+	var p: Dictionary = game.pets.get(id, {"petted": 0, "gift_day": -1, "hearts": 0})
 	p["fed"] = game.now()
+	p["ate"] = game.now()  # (D1051: the feeding cooldown's start)
 	p["hearts"] = int(p.get("hearts", 0)) + 1
 	game.pets[id] = p
 	game.record(&"pet_fed")

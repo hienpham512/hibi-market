@@ -2073,10 +2073,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		match String(near.kind):
 			"pet":
 				hud.bubble.close()
-				if String(near.id).begins_with("wild_"):  # (D513: a kept animal: its card)
-					open_pet(farm_here, String(near.id))
-				else:
-					_pet(farm_here, String(near.id))
+				open_pet(farm_here, String(near.id))  # (D513: its card; D1051, the owner: the cat and the shiba too)
 			"helper":  # (polish-02 #30: a hired helper's card)
 				hud.bubble.close()
 				open_helper_info(String(near.id))
@@ -3525,6 +3522,8 @@ func _pet_name(id: String) -> String:
 	var own: String = String((game.pets.get(id, {}) as Dictionary).get("name", ""))  # (D518: the name the player gave it)
 	if not own.is_empty():
 		return own
+	if MarketRules.PETS.has(id):  # (D1051: the farm's own cat and dog)
+		return tr("The cat") if id == "a04_cat" else tr("The dog")
 	var f: ForestFindData = _pet_find(id)
 	return tr(f.display_name) if f != null else id
 
@@ -3543,23 +3542,29 @@ var _pet_card: PetCard
 
 ## D518: the pet's small card (its name to change, hearts, fed or hungry, Feed and Pet); made again after each action.
 func open_pet(farm: FarmBase, id: String) -> void:
-	var find: ForestFindData = _pet_find(id)
-	if find == null:
+	var house_pet: bool = MarketRules.PETS.has(id)  # (D1051, the owner: "the shiba and the cat need a pet card too")
+	var find: ForestFindData = _pet_find(id) if not house_pet else null
+	if find == null and not house_pet:
 		return
 	if is_instance_valid(_pet_card):
 		_pet_card.queue_free()
 	var p: Dictionary = game.pets.get(id, {})
 	var card := PetCard.new()
-	card.icon_id = animal_icon(find)
+	card.icon_id = ("animal_" + id) if house_pet else animal_icon(find)
 	card.name_text = _pet_name(id)
-	card.kind_text = tr(find.display_name)
+	card.kind_text = (tr("Cat") if id == "a04_cat" else tr("Shiba")) if house_pet else tr(find.display_name)
 	card.hearts = int(p.get("hearts", 0))
 	var fed_left: int = int(p.get("fed", 0)) + MarketRules.PET_FED_FOR - game.now()
-	card.fed = fed_left > 0
-	card.fed_text = tr("Fed: brings gifts for %s") % _time_words(fed_left) if fed_left > 0 else tr("Hungry: feed it to get gifts")
+	var feed_left: int = MarketRules.pet_feed_left(game, id)  # (D1051: once every half hour)
+	card.fed = feed_left > 0
+	if house_pet:
+		card.fed_text = tr("Full · hungry again in %s") % _time_words(feed_left) if feed_left > 0 else tr("Hungry: it would like something to eat")
+	else:
+		card.fed_text = tr("Fed: brings gifts for %s") % _time_words(fed_left) if fed_left > 0 else tr("Hungry: feed it to get gifts")
 	var food: String = _pet_food()
-	card.feed_text = tr("Feed") + ("  ·  " + Icons.name_of(food) if not food.is_empty() else "")
-	card.can_feed = not food.is_empty()
+	card.feed_text = (tr("Feed") + ("  ·  " + Icons.name_of(food) if not food.is_empty() else "")) if feed_left <= 0 \
+		else tr("Full · %s") % _time(feed_left)
+	card.can_feed = not food.is_empty() and feed_left <= 0
 	var pet_left: int = int(p.get("petted", 0)) + MarketRules.PET_EVERY - game.now()
 	card.can_pet = pet_left <= 0
 	card.pet_text = tr("Pet") if pet_left <= 0 else tr("Resting · %s") % _time(pet_left)
@@ -3570,7 +3575,13 @@ func open_pet(farm: FarmBase, id: String) -> void:
 			var node: Node3D = farm.life.wild.get(id) as Node3D
 			if node != null:
 				_happy(farm, node)
+			var walker: MarketCharacter = farm.life.pet_node(id) if node == null else null
+			if walker != null:  # (D1051: the cat or dog walks the farm: its happy wave and a heart, no hop on its walk)
+				walker.play_action(&"wave")
+				farm.float_text(walker.position + Vector3(0, 0.9, 0), "♥", Color("ff7a9a"))
 			open_pet(farm, id)
+		elif r.error == &"too_soon":
+			hud.toast(tr("Full · %s") % _time(int(r.data.left)))
 	card.on_pet = func() -> void:
 		await _pet(farm, id)
 		open_pet(farm, id)
@@ -3589,8 +3600,17 @@ func _happy(farm: FarmBase, node: Node3D) -> void:
 	farm.float_text(node.position + Vector3(0, 1.6, 0), "♥", Color("ff7a9a"))
 	if UiMotion.is_reduced():
 		return
-	var y: float = node.position.y
+	# (D1051, the owner: "feeding again and again, the pet flies in the air": each hop rose from where the last one had
+	# got to; now every hop starts from its resting height, kept once, and a hop under way is replaced, not stacked)
+	if not node.has_meta(&"rest_y"):
+		node.set_meta(&"rest_y", node.position.y)
+	var y: float = float(node.get_meta(&"rest_y"))
+	var old: Variant = node.get_meta(&"hop_tween", null) if node.has_meta(&"hop_tween") else null
+	if old is Tween and (old as Tween).is_valid():
+		(old as Tween).kill()
+	node.position.y = y
 	var t := node.create_tween()
+	node.set_meta(&"hop_tween", t)
 	t.tween_property(node, ^"position:y", y + 0.5, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, ^"position:y", y, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
@@ -6405,6 +6425,20 @@ func _process(delta: float) -> void:
 					var mark: Sprite3D = _labels.get(c) as Sprite3D
 					if mark != null and mark.visible:
 						mark.pixel_size *= 0.5  # (small over each animal: the pen stays readable)
+			# D1051 (the owner: "they say they're hungry, or want a pat, when the cooldown is ready"): over each pet, the
+			# food it would eat when it may be fed, else a heart when it may be petted
+			var pets_here: Dictionary = _pet_nodes(fb)
+			var food_now: String = _pet_food()
+			for pid: Variant in pets_here:
+				var pn := pets_here[pid] as Node3D
+				if pn == null or not is_instance_valid(pn):
+					continue
+				var wants: String = (food_now if not food_now.is_empty() else "seed_bag") if MarketRules.pet_feed_left(game, String(pid)) <= 0 \
+					else ("heart" if MarketRules.pet_pat_left(game, String(pid)) <= 0 else "")
+				_marker(pn, wants, 0.9, "", false, true)
+				var pmark: Sprite3D = _labels.get(pn) as Sprite3D
+				if pmark != null and pmark.visible:
+					pmark.pixel_size *= 0.5
 	elif p is MarketBase:  # (the forest has no stores or people: polish-01 item 26)
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:

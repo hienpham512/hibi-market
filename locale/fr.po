@@ -1683,6 +1683,9 @@ msgstr "Test des personnages"
 msgid "Castella"
 msgstr "Castella"
 
+msgid "Cat"
+msgstr "Chat"
+
 msgid "Cat's bed"
 msgstr "Panier du chat"
 
@@ -3423,6 +3426,12 @@ msgstr "Pleine lune"
 msgid "Full moon only"
 msgstr "Seulement à la pleine lune"
 
+msgid "Full · %s"
+msgstr "Repu · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "Repu · faim à nouveau dans %s"
+
 msgid "Full: expand the building for more room."
 msgstr "Plein : agrandissez le bâtiment pour plus de place."
 
@@ -4154,6 +4163,9 @@ msgstr "A faim"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "Affamé : nourrissez-le pour avoir des cadeaux"
+
+msgid "Hungry: it would like something to eat"
+msgstr "Affamé : il aimerait manger quelque chose"
 
 msgid "Hydrangea"
 msgstr "Hortensia"
@@ -7430,6 +7442,9 @@ msgstr "Berger"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Chut... ne dites à personne que je suis là. J'aime juste votre marché."
+
+msgid "Shiba"
+msgstr "Shiba"
 
 msgid "Shijimi clams"
 msgstr "Palourdes shijimi"

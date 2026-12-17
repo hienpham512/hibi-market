@@ -1683,6 +1683,9 @@ msgstr "角色测试"
 msgid "Castella"
 msgstr "长崎蛋糕"
 
+msgid "Cat"
+msgstr "猫"
+
 msgid "Cat's bed"
 msgstr "猫窝"
 
@@ -3423,6 +3426,12 @@ msgstr "满月"
 msgid "Full moon only"
 msgstr "仅限满月"
 
+msgid "Full · %s"
+msgstr "吃饱了 · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "吃饱了 · %s后又会饿"
+
 msgid "Full: expand the building for more room."
 msgstr "满了：扩建建筑才能放更多。"
 
@@ -4154,6 +4163,9 @@ msgstr "饿了"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "饿了：喂它才会带礼物"
+
+msgid "Hungry: it would like something to eat"
+msgstr "饿了：想吃点东西"
 
 msgid "Hydrangea"
 msgstr "绣球花"
@@ -7430,6 +7442,9 @@ msgstr "牧羊人"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
+
+msgid "Shiba"
+msgstr "柴犬"
 
 msgid "Shijimi clams"
 msgstr "蚬"

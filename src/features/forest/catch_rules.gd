@@ -137,12 +137,12 @@ const NAME_MOST: int = 16
 
 func _rename_pet(r: BackendRequest) -> BackendResult:
 	var id := String(r.payload.get("pet", ""))
-	if not id.begins_with("wild_") or not game.pets.has(id):
+	if not MarketRules.PETS.has(id) and (not id.begins_with("wild_") or not game.pets.has(id)):  # (D1051: the cat, the dog)
 		return _no(&"bad_request")
 	var name_text: String = String(r.payload.get("name", "")).strip_edges()
 	if name_text.length() > NAME_MOST:
 		return _no(&"too_long")
-	var p: Dictionary = game.pets[id]
+	var p: Dictionary = game.pets.get(id, {"petted": 0, "gift_day": -1, "hearts": 0})
 	if name_text.is_empty():
 		p.erase("name")
 	else:

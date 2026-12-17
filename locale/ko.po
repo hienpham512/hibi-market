@@ -1683,6 +1683,9 @@ msgstr "캐스트 테스트"
 msgid "Castella"
 msgstr "카스텔라"
 
+msgid "Cat"
+msgstr "고양이"
+
 msgid "Cat's bed"
 msgstr "고양이 침대"
 
@@ -3423,6 +3426,12 @@ msgstr "보름달"
 msgid "Full moon only"
 msgstr "보름달에만"
 
+msgid "Full · %s"
+msgstr "배불러요 · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "배불러요 · %s 뒤에 다시 배고파요"
+
 msgid "Full: expand the building for more room."
 msgstr "꽉 찼어요: 건물을 넓히면 더 들어가요."
 
@@ -4154,6 +4163,9 @@ msgstr "배고파요"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "배고파요: 먹이를 주면 선물을 가져와요"
+
+msgid "Hungry: it would like something to eat"
+msgstr "배고파요: 뭔가 먹고 싶어 해요"
 
 msgid "Hydrangea"
 msgstr "수국"
@@ -7430,6 +7442,9 @@ msgstr "양치기"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "쉿… 제가 여기 있다고 아무에게도 말하지 마세요. 그냥 이 시장이 좋아서요."
+
+msgid "Shiba"
+msgstr "시바견"
 
 msgid "Shijimi clams"
 msgstr "재첩"

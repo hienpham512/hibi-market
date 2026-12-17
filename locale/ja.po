@@ -1683,6 +1683,9 @@ msgstr "キャストテスト"
 msgid "Castella"
 msgstr "カステラ"
 
+msgid "Cat"
+msgstr "猫"
+
 msgid "Cat's bed"
 msgstr "猫の寝床"
 
@@ -3423,6 +3426,12 @@ msgstr "満月"
 msgid "Full moon only"
 msgstr "満月の夜だけ"
 
+msgid "Full · %s"
+msgstr "満腹 · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "満腹 · あと%sでお腹がすきます"
+
 msgid "Full: expand the building for more room."
 msgstr "満員：建物を広げると入れられます。"
 
@@ -4154,6 +4163,9 @@ msgstr "お腹ぺこぺこ"
 
 msgid "Hungry: feed it to get gifts"
 msgstr "おなかぺこぺこ：ごはんをあげるとおみやげ"
+
+msgid "Hungry: it would like something to eat"
+msgstr "お腹がすいた：何か食べたいようです"
 
 msgid "Hydrangea"
 msgstr "アジサイ"
@@ -7430,6 +7442,9 @@ msgstr "羊飼い"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "しーっ…僕がここにいるって誰にも言わないで。ただこの市が好きなんだ。"
+
+msgid "Shiba"
+msgstr "柴犬"
 
 msgid "Shijimi clams"
 msgstr "しじみ"
