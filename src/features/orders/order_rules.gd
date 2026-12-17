@@ -105,8 +105,9 @@ static func farm_makes(game: GameState, item: ItemData) -> bool:
 	return false
 
 
+## D937 (the owner: "never ask for goods out of season, in any task or order"): in season only, stored or not.
 static func orderable_or_stocked(game: GameState, item: ItemData) -> bool:
-	return orderable(game, item) or (item != null and not in_season(game, item) and game.count(item.id) > 0)
+	return orderable(game, item)
 
 
 ## The goods of an order (its items dictionary) that are out of season now.
@@ -169,6 +170,11 @@ static func make_board_order(game: GameState, rng: RandomNumberGenerator) -> Dic
 
 ## Is the good one the player can make at their level (a crop unlocked, or a recipe for it unlocked)?
 static func can_make(game: GameState, item: ItemData) -> bool:
+	if String(item.store) == "bugs":  # (D918: a creature the player has caught before can be asked for)
+		for f: ForestFindData in MarketRules.all_finds():
+			if f.item == item.id and game.catches.has(String(f.id)):
+				return true
+		return game.count(item.id) > 0
 	if item.kind == ItemData.Kind.MATERIAL:
 		return false
 	if item.kind == ItemData.Kind.FISH:  # (D242: the fish pond raises it, once built and its water open)
@@ -299,9 +305,26 @@ static func time_left(order: Dictionary, now: int) -> float:
 ## Has the storehouse everything the order wants?
 static func ready_to_deliver(game: GameState, order: Dictionary) -> bool:
 	for id: Variant in order.items:
-		if game.count(StringName(id)) < int(order.items[id]):
+		if game.count(StringName(id)) < still_needed(order, String(id)):
 			return false
 	return true
+
+
+## D816 (the owner: "orders need Fill all and a Fill on each item; once filled it leaves the storehouse, so the staff
+## can't take it any more"): how many of an item are already in the order (put in with its Fill), and how many more.
+static func filled(order: Dictionary, item: String) -> int:
+	return int((order.get("filled", {}) as Dictionary).get(item, 0))
+
+
+static func still_needed(order: Dictionary, item: String) -> int:
+	return maxi(0, int(order.items.get(item, 0)) - filled(order, item))
+
+
+## D816: what an order holds goes back to the storehouse (it was changed, cancelled or ran out).
+static func give_back(game: GameState, order: Dictionary) -> void:
+	for item: Variant in (order.get("filled", {}) as Dictionary):
+		game.add_item(StringName(String(item)), int(order.filled[item]))
+	order.erase("filled")
 
 
 ## How a customer's chance to come is weighed now: less while away after a run-out order; rare ones less during a

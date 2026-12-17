@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"salt_house"
+display_name = "The salt house"
+order = 2
+unlock_level = 10
+coins = 1500
+kokoro = 4
+items = {"plank": 12, "stone": 15, "clay": 6}
+seconds = 600
+resident = "i02_shio"
+description = "Salt pans: sea salt."
+ruin_model = "res://assets/models/world/island_salt_house_ruin.glb"
+model = "res://assets/models/world/island_salt_house.glb"
+yield_item = "sea_salt"
+yield_count = 6
+yield_hours = 4.0

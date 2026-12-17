@@ -16,6 +16,31 @@ const BLESSING_SECONDS: int = 1440
 ## id, name, the title it gives (shown on the gate), its test (over the game's state), target, page (D261: the
 ## achievements book's pages). Steam achievements later map to the same ids.
 const PAGES: Array[String] = ["Farm", "Market", "Customers", "Waters", "Town", "Story", "Collections"]
+## D793 (the owner: "achievements can also have a reward to claim"): what claiming one gives, by its tier (bronze,
+## silver, gold): coins, kokorozuke, and for a gold one some materials.
+const CLAIM_REWARDS: Array = [{"coins": 150, "kokoro": 1}, {"coins": 400, "kokoro": 3},
+	{"coins": 1000, "kokoro": 6, "items": {"plank": 5, "nail": 5}}]
+
+
+## An achievement's tier: bronze, silver or gold by where it stands in its chain (the same count, rising targets); one
+## that gives a title is gold.
+static func tier(a: Array) -> int:
+	if not String(a[2]).is_empty():
+		return 2
+	var chain: Array = []
+	for b: Array in ACHIEVEMENTS:
+		if String(b[3]) == String(a[3]):
+			chain.append(int(b[4]))
+	chain.sort()
+	if chain.size() <= 1:
+		return 1
+	return clampi(int(float(chain.find(int(a[4]))) / (chain.size() - 1) * 2.0 + 0.01), 0, 2)
+
+
+static func reward_of(a: Array) -> Dictionary:
+	return CLAIM_REWARDS[tier(a)]
+
+
 const ACHIEVEMENTS: Array = [
 	["first_harvest", "First harvest", "", "harvest", 1, "Farm"],
 	["harvest_25", "Twenty-five harvests", "", "harvest", 25, "Farm"],
@@ -77,7 +102,81 @@ const ACHIEVEMENTS: Array = [
 	["recipes_all", "Every recipe", "Gourmet", "recipes", 45, "Collections"],
 	["decor_30", "Thirty decorations", "", "place_decor", 30, "Collections"],
 	["furniture_10", "Ten pieces of furniture", "", "furniture", 10, "Collections"],
+	["level_15", "Town level 15", "Pillar of the town", "level", 15, "Town"],  # (D820, D822)
+	["prayers_10", "Ten prayers", "", "prayer", 10, "Town"],  # (D830: prayers at your temples)
+	["prayers_200", "Two hundred prayers", "Shrine keeper", "prayer", 200, "Town"],
+	["level_top", "The top level", "Master of the market", "level", 20, "Town"],  # (D820; D822: the top level is 20)
+	# D819 (the owner: "every time the player unlocks all the land or waters of the market or the farm, the whole
+	# mountain, every kind of shop, every animal pen or every factory: a card of congratulations and an achievement"):
+	# milestones, each counted against the game's own total (their target is worked out: MILESTONES)
+	["all_market_land", "Every plot of the market", "Lord of the land", "all_market_land", 0, "Town"],
+	["all_market_water", "All the market's waters", "Keeper of the waters", "all_market_water", 0, "Waters"],
+	["all_farm_land", "The whole farm", "Master of the farm", "all_farm_land", 0, "Farm"],
+	["all_farm_water", "The farm's whole stream", "Stream keeper", "all_farm_water", 0, "Waters"],
+	["all_mountain", "The whole mountain open", "Mountain guardian", "all_mountain", 0, "Farm"],
+	["all_shops", "Every kind of shop", "Merchant of every trade", "all_shops", 0, "Market"],
+	["all_pens", "Every animal pen", "Friend of every animal", "all_pens", 0, "Farm"],
+	["all_factories", "Every factory", "Master maker", "all_factories", 0, "Farm"],
 ]
+const MILESTONES: Array[String] = ["all_market_land", "all_market_water", "all_farm_land", "all_farm_water", "all_mountain",
+	"all_shops", "all_pens", "all_factories"]
+const _WORDS_MILESTONES: Array = ["Every plot of the market", "Lord of the land", "All the market's waters",  # i18n
+	"Keeper of the waters", "The whole farm", "Master of the farm", "The farm's whole stream", "Stream keeper",  # i18n
+	"The whole mountain open", "Mountain guardian", "Every kind of shop", "Merchant of every trade", "Every animal pen",  # i18n
+	"Friend of every animal", "Every factory", "Master maker", "Town level 15", "Pillar of the town", "The top level",  # i18n
+	"Master of the market", "Ten prayers", "Two hundred prayers", "Shrine keeper"]  # i18n
+
+
+## D819: a milestone's [have, total] from the game's own content: the market's plots and water parts, the farm's
+## meadows and stream parts, the mountain's areas, the kinds of shop, pen and factory there are.
+static var _farm_kinds: Array[FarmBuildingData] = []
+
+
+static func milestone(game: GameState, kind: String) -> Vector2i:
+	match kind:
+		"all_market_land":
+			return Vector2i(MarketGrid.PLOTS.keys().filter(func(k: Variant) -> bool: return game.land_plots.has(String(k))).size(), MarketGrid.PLOTS.size())
+		"all_market_water":
+			var parts: Dictionary = MarketRules.water_plots((load(MarketRules.MARKET_TERRAIN) as WorldTerrain))
+			return Vector2i(parts.keys().filter(func(k: Variant) -> bool: return game.water_plots.has(String(k))).size(), parts.size())
+		"all_farm_land":
+			return Vector2i(FarmLandRules.AREAS.keys().filter(func(k: Variant) -> bool: return game.farm_areas.has(String(k))).size(), FarmLandRules.AREAS.size())
+		"all_farm_water":
+			var fparts: Dictionary = MarketRules.farm_water_plots(load(FarmBase.TERRAIN) as WorldTerrain)
+			return Vector2i(fparts.keys().filter(func(k: Variant) -> bool: return game.water_plots.has(String(k))).size(), fparts.size())
+		"all_mountain":
+			return Vector2i((game.mountain.get("open", [MountainClear.FIRST]) as Array).size(), MountainClear.GRID.x * MountainClear.GRID.y)
+		"all_shops":
+			var kinds: Dictionary = {}
+			for d: BuildPieceData in MarketGrid.all_pieces():
+				var t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d.town != &"" else null
+				if t != null and t.kind == TownBuildingData.Kind.SHOP and not d.fixed:
+					kinds[String(t.id)] = true
+			var have: int = 0
+			for v: Variant in game.lots.values():
+				if kinds.has(String(v)):
+					kinds[String(v)] = false
+			for k: Variant in kinds:
+				if kinds[k] == false:
+					have += 1
+			return Vector2i(have, kinds.size())
+		"all_pens", "all_factories":
+			var want: String = "pen" if kind == "all_pens" else "workshop"
+			var total: int = 0
+			var built: int = 0
+			if _farm_kinds.is_empty():  # (D953: read from disk once)
+				for f: String in ResourceLoader.list_directory("res://data/farm_buildings"):
+					var fb0 := load("res://data/farm_buildings".path_join(f.trim_suffix(".remap"))) as FarmBuildingData if f.contains(".tres") else null
+					if fb0 != null:
+						_farm_kinds.append(fb0)
+			for fb: FarmBuildingData in _farm_kinds:
+				if String(fb.kind) != want:
+					continue
+				total += 1
+				if game.farm_built.keys().any(func(k: Variant) -> bool: return MarketRules.base_of(String(k)) == String(fb.id)):
+					built += 1
+			return Vector2i(built, total)
+	return Vector2i(0, 1)
 const _WORDS: Array = ["Farm", "Market", "Customers", "Waters", "Town", "Story", "Collections",  # i18n
 	"First harvest", "Twenty-five harvests", "Green thumb", "Green-thumbed", "Five hundred harvests", "Master farmer",  # i18n
 	"A hundred seeds sown", "An orchard", "Fed the animals fifty times", "Fifty goods made", "Five hundred goods made", "Artisan",  # i18n
@@ -123,6 +222,9 @@ static func blessed(game: GameState) -> bool:
 
 ## How far an achievement has got (have, target).
 static func progress(game: GameState, a: Array) -> Vector2i:
+	if MILESTONES.has(String(a[3])):  # (D819: against the game's own total)
+		var m: Vector2i = milestone(game, String(a[3]))
+		return Vector2i(mini(m.x, m.y), maxi(1, m.y))
 	var target: int = int(a[4])
 	var have: int = 0
 	match String(a[3]):

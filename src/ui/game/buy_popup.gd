@@ -15,6 +15,7 @@ const WIDTH: float = 340.0
 var price: int = 0
 var most: int = 99
 var coins: int = 0
+var gain: Callable
 var kokoro: bool = false
 var count: int = 1
 var _done: Callable
@@ -31,6 +32,7 @@ static func ask(parent: Node, options: Dictionary, on_confirm: Callable) -> BuyP
 	popup.coins = int(options.get("coins", 0))
 	popup.kokoro = bool(options.get("kokoro", false))  # (D505: priced in kokorozuke)
 	popup.most = maxi(1, int(options.get("most", 99)))
+	popup.gain = options.get("gain", Callable())  # (D930: what the player gets for n, shown in place of a price)
 	popup._done = on_confirm
 	popup._build(options)
 	var layer := CanvasLayer.new()  # (its own top layer: always over the store's window)
@@ -130,7 +132,9 @@ func _build(options: Dictionary) -> void:
 
 ## How many the player can afford (at least one, at most `most`).
 func affordable() -> int:
-	return clampi(coins / maxi(1, price), 1, most)
+	if price <= 0:  # (D930, the owner: "Max does nothing": nothing to pay, all of them)
+		return most
+	return clampi(coins / price, 1, most)
 
 
 func set_count(value: int) -> void:
@@ -142,6 +146,13 @@ func _sync() -> void:
 	_count.text = str(count)
 	var total: int = price * count
 	var short: bool = total > coins
+	if gain.is_valid():  # (D930: a gift, not a purchase: what comes back)
+		_total.text = String(gain.call(count))
+		_total.add_theme_color_override(&"font_color", Color(0.7, 0.85, 1.0))
+		_buy.disabled = false
+		_less.disabled = count <= 1
+		_more.disabled = count >= most
+		return
 	_total.text = Money.t(tr("Total: %d心付") if kokoro else tr("Total: %d銭")) % total \
 		+ ("   " + (tr("(not enough kokorozuke)") if kokoro else tr("(not enough coins)")) if short else "")
 	_total.add_theme_color_override(&"font_color", Color("ff8a72") if short else Color("ffd27a"))

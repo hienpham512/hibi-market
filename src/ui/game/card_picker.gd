@@ -6,7 +6,7 @@ extends CanvasLayer
 ## a card chosen closes it and calls back. Used in place of every OptionButton in the game.
 
 const CARD: Vector2 = Vector2(132, 92)
-const CARD_DETAILED: Vector2 = Vector2(176, 150)  # (D607: room for what each one is)
+const CARD_DETAILED: Vector2 = Vector2(176, 168)  # (D607: room for what each one is; D720: and who works there)
 var _card_size: Vector2 = CARD
 const COLUMNS: int = 4
 
@@ -45,6 +45,11 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 				still.set_meta(&"chosen", i)
 				_show(still, choices, i)
 			picked.call(i)
+		# (D709, the owner: "the language list opened behind the settings": always one layer over what opened it)
+		var host: Node = field.get_parent()
+		while host != null and not host is CanvasLayer:
+			host = host.get_parent()
+		p.set_meta(&"layer", maxi(60, (host as CanvasLayer).layer + 1 if host != null else 60))
 		field.get_tree().root.add_child(p)
 	b.pressed.connect(open_from.bind(b))
 	return b
@@ -52,7 +57,7 @@ static func button(choices: Array, chosen: int, picked: Callable, sheet_title: S
 
 static func _show(b: Button, choices: Array, i: int) -> void:
 	var item: Array = choices[i] if i >= 0 and i < choices.size() else ["—", ""]
-	b.text = "  %s   ▾" % String(item[0])
+	b.text = "  %s   ▼" % String(item[0])  # (D870: ▼, which the game's fonts have)
 	var icon_id: String = String(item[1]) if item.size() > 1 else ""
 	b.icon = Icons.best(icon_id) if not icon_id.is_empty() else null
 	b.expand_icon = false
@@ -60,7 +65,8 @@ static func _show(b: Button, choices: Array, i: int) -> void:
 
 
 func _ready() -> void:
-	layer = 60
+	layer = int(get_meta(&"layer", 60))
+	ModalGate.join(self)  # (D709: one pop-up at a time; the one it came from shows again after)
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.45)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -166,6 +172,14 @@ func _card(i: int) -> Button:
 		what.custom_minimum_size = Vector2(_card_size.x - 14, 0)
 		what.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(what)
+	if item.size() > 3 and not String(item[3]).is_empty():  # (D720: a line of its own: who works there by day and night)
+		var extra: Label = UiStyle.label(String(item[3]), 8, Color(0.62, 0.86, 1.0))
+		extra.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		extra.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		extra.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		extra.custom_minimum_size = Vector2(_card_size.x - 14, 0)
+		extra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(extra)
 	b.pressed.connect(func() -> void:
 		queue_free()
 		if i != current and on_pick.is_valid():

@@ -20,10 +20,29 @@ static func name_of(id: String) -> String:
 	return String(TranslationServer.translate(String(item_names[id]))) if item_names.has(id) else ""
 
 
+## D772: things shown with another's picture until they have their own (logged in docs/progress/mountain-clearing.md).
+const SAME_PICTURE: Dictionary = {"mountain_permit": "land_deed",
+	# D889 (the owner: "the cute chibi animal pictures are the old ones: replace them everywhere"): the creatures that are
+	# goods too show their realistic good's picture
+	"animal_hare": "hare", "animal_bug_beetle": "kabutomushi", "animal_bug_firefly": "hotaru", "animal_bug_cricket": "suzumushi",
+	"animal_bug_swallowtail": "oomurasaki", "animal_bug_butterfly": "oomurasaki"}
+
+
+## D889: a wild find's picture: its own good's when the good is the creature itself (a stag beetle, a firefly, a wild
+## hare: the realistic goods' pictures), else its animal's (from its model), else what it gives.
+static func find_picture(find: ForestFindData) -> String:
+	var item: String = String(find.item)
+	var it: ItemData = load("res://data/items/%s.tres" % item) as ItemData if ResourceLoader.exists("res://data/items/%s.tres" % item) else null
+	if it != null and it.display_name == find.display_name and get_icon(item) != null:
+		return item
+	var art: String = "animal_" + find.model.get_file().get_basename().trim_suffix("_a") if not find.model.is_empty() else ""
+	return art if not art.is_empty() and get_icon(art) != null else item
+
+
 static func get_icon(id: String) -> Texture2D:
 	if _cache.has(id):
 		return _cache[id]
-	var path: String = FOLDER + id + ".png"
+	var path: String = FOLDER + String(SAME_PICTURE.get(id, id)) + ".png"
 	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	_cache[id] = tex
 	return tex
@@ -74,6 +93,10 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		badge: String = "", fallback: String = "", art: bool = false, line_only: bool = false) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(size, size)
+	# (D740, the owner: "fix this UI": a ✕ in a tall title row stretched into an oval: a round button keeps its circle,
+	# centred in whatever row holds it)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -200,11 +223,14 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 		pic.texture = tex
 		if line_tex != null:
 			pic.material = glow_material(&"default")
-		pic.custom_minimum_size = Vector2(size, size)
+		# (D765: a good's full picture beside a sentence is never under 32 px; a line icon keeps the size asked)
+		var side: float = size if line_tex != null else maxf(size, PICTURE_MIN)
+		pic.custom_minimum_size = Vector2(side, side)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pic)
+		_clickable(pic, id)  # (D806)
 	var l: Label = UiStyle.label(text, 10, colour)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(l)
@@ -214,7 +240,50 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 ## Polish-02 #45: an item as a tile: its picture, the amount tucked on its corner (×3, 2/5), its name under it in the
 ## player's language, wrapping to two lines and never wider than the tile. Every item icon of the game goes through
 ## here (orders, ingredients, recipes, rewards, storehouse, stalls, notes, tasks, ships, land and pens).
-static func item_tile(id: String, text: String, size: float = 36.0, colour: Color = UiStyle.TEXT) -> HBoxContainer:
+## D765 (the owner: "icon too small; I don't want to see this kind of UI error again"): a good's tile is never drawn
+## smaller than this, whatever a caller asks (its count badge sits on the picture's corner and hid a 26 px picture).
+const TILE_MIN: float = 44.0
+const PICTURE_MIN: float = 32.0
+## D806 (the owner: "once more: every item in every window clickable, to show its details"): the game sets these
+## (GamePlay: open_info): whether an id has a details card, and opening it. Every good's tile and picture uses them.
+static var has_info: Callable
+static var show_info: Callable
+
+
+## D806: a good's picture clickable to its details card, unless it sits in a button (an order, a recipe card: that
+## click keeps its own job). A pointing hand and "Details" while it can.
+static func _clickable(c: Control, id: String) -> void:  # (D919: used by every window's pictures)
+	if not has_info.is_valid() or not show_info.is_valid() or id.is_empty() or id in ["coin", "kokorozuke", "fox", "xp"]:
+		return
+	if not is_instance_id_valid(has_info.get_object_id()):  # (D975: a game left for the title: its links gone)
+		return
+	if not bool(has_info.call(id)):
+		return
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	c.ready.connect(func() -> void:
+		if not _in_button(c):
+			c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			if c.tooltip_text.is_empty():  # (D919: what it is, and that a click shows its details)
+				c.tooltip_text = name_of(id) + "\n" + GameLanguage.t("Click to see details")
+	, CONNECT_ONE_SHOT)
+	c.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not _in_button(c):
+			c.accept_event()
+			show_info.call(id))
+
+
+static func _in_button(c: Node) -> bool:
+	var n: Node = c.get_parent()
+	while n != null:
+		if n is BaseButton:
+			return true
+		n = n.get_parent()
+	return false
+
+
+static func item_tile(id: String, text: String, size: float = 36.0, colour: Color = UiStyle.TEXT, name_text: String = "") -> HBoxContainer:
+	size = maxf(size, TILE_MIN)
 	var row := HBoxContainer.new()
 	row.name = "ItemTile"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -227,6 +296,7 @@ static func item_tile(id: String, text: String, size: float = 36.0, colour: Colo
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(holder)
+	_clickable(holder, id)  # (D806)
 	var tex: Texture2D = get_icon(id)
 	if tex == null:
 		tex = line_texture(id)
@@ -254,7 +324,7 @@ static func item_tile(id: String, text: String, size: float = 36.0, colour: Colo
 		badge.offset_top = 0
 		badge.offset_right = size * 0.22
 		badge.offset_bottom = 2
-	var label: Label = UiStyle.label(name_of(id), NAME_SIZE, UiStyle.TEXT)
+	var label: Label = UiStyle.label(name_text if not name_text.is_empty() else name_of(id), NAME_SIZE, UiStyle.TEXT)
 	label.name = "ItemName"
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -350,7 +420,7 @@ static var _materials: Dictionary = {}
 static func line_texture(id: String) -> Texture2D:
 	if _line_cache.has(id):
 		return _line_cache[id]
-	var path: String = LINE_DIR + id + ".svg"
+	var path: String = LINE_DIR + String(SAME_PICTURE.get(id, id)) + ".svg"
 	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	_line_cache[id] = tex
 	return tex

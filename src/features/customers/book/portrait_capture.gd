@@ -131,6 +131,7 @@ func _run() -> void:
 func _portrait(data: CastCharacterData) -> Image:
 	var character := MarketCharacter.new()
 	character.model_scene = data.model
+	character.colour_texture = data.colour_texture  # (D834)
 	character.lighting = _lighting
 	character.shadow_size = 0.0
 	if not data.special_face.is_empty():

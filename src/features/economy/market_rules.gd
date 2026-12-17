@@ -132,6 +132,26 @@ static func copy_block(state: GameState, base: String) -> StringName:
 	return &""
 
 
+## D778 (the owner: "as on the farm, the player can't open a 2nd same shop until the first is fully upgraded"): why
+## another of a market shop piece can't be bought now: &"" (it can, or it is no shop), &"waiting" (one is in storage to
+## be placed), &"upgrade" (one standing is below its top level).
+static func shop_copy_block(state: GameState, piece_id: String) -> StringName:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(piece_id))
+	if d == null or d.town == &"":
+		return &""
+	var t: TownBuildingData = state.town_types.get(d.town) as TownBuildingData
+	if t == null or t.kind != TownBuildingData.Kind.SHOP:
+		return &""
+	if int(state.build_inventory.get(piece_id, 0)) > 0:
+		return &"waiting"
+	var top: int = maxi(1, t.levels.size())
+	for slot: Variant in state.lots:
+		var lt: TownBuildingData = state.lot_type(StringName(String(slot)))
+		if lt != null and lt.id == t.id and state.building_level(&"market", StringName(String(slot)), 1) < top:
+			return &"upgrade"
+	return &""
+
+
 ## A copy's entries in the tables under its own id (on load and when it is placed).
 static func register_copy(id: String) -> void:
 	var base: String = base_of(id)
@@ -232,6 +252,26 @@ func register(backend: LocalBackend) -> void:
 			game.staff.erase(who)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
+	for store: Variant in game.setups.keys():  # (D775: a list longer than its shelf: the sold-out goods past it go)
+		var st: Dictionary = game.setups[store]
+		var order: Array = st.get("order", [])
+		var places: int = room(game, String(store), game.building_level(&"market", StringName(String(store)), 1)).x
+		var kt: TownBuildingData = game.lot_type(StringName(String(store)))
+		if kt != null and StallKitchen.is_kitchen(game, kt.id):
+			continue  # (a kitchen's list is its dishes' order: D767)
+		var shelf: Dictionary = game.stock.get(store, {})
+		var i: int = order.size() - 1
+		while order.size() > places and i >= 0:
+			if not shelf.has(String(order[i])):
+				(st.get("qty", {}) as Dictionary).erase(String(order[i]))
+				order.remove_at(i)
+			i -= 1
+	for store: Variant in game.stock.keys():  # (D750: materials on a shelf go back to the storehouse)
+		var shelf: Dictionary = game.stock[store]
+		for k: Variant in shelf.keys():
+			if is_building_material(game, String(k)):
+				game.add_item(StringName(String(k)), int(shelf[k]))
+				shelf.erase(k)
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
 	backend.register(&"set_taking", Callable(self, "_set_taking"))  # (D421)
 	backend.register(&"rename_staff", Callable(self, "_rename_staff"))  # (D423)
@@ -245,11 +285,11 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -368,6 +408,9 @@ static func farm_water_plots(terrain: WorldTerrain) -> Dictionary:
 		var pts: Array = cells[id]
 		if pts.size() < 6:
 			continue
+		if not (id.begins_with("farm_river_") or id.begins_with("farm_lake_")):
+			continue  # (D812: the sea cove beyond the farm is scenery; D892, the owner: "add the lake for the farm: water
+			# the player can buy": the stream's parts and the lake's are sold)
 		var r := Rect2(pts[0], Vector2.ZERO)
 		var sum := Vector2.ZERO
 		for p: Vector2 in pts:
@@ -694,13 +737,18 @@ func _craft(r: BackendRequest) -> BackendResult:
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
 		return _no(&"not_built")
 	var at_level: int = factory_step(game, ws)  # (the factory's own upgrade step: D123)
-	if game.crafting.has(ws) and 1 + (game.queues.get(ws, []) as Array).size() >= queue_size(at_level):
+	if slots_used(game, ws) >= queue_size(at_level):
 		return _no(&"queue_full")  # (polish-02 #8: every slot is making something)
 	if recipe.unlock_level > game.level:
 		return _no(&"locked")
+	# (D722, the owner: "the goods put aside for an order are reserved: other staff can't use them": a helper (not the
+	# order keeper, who makes them for the orders) uses only what the orders don't hold)
+	var by := String(r.payload.get("by", ""))
+	var keeper: bool = not by.is_empty() and game.staff.has(by) and String(game.staff[by].job) in ["orders", "errands"]
 	for item: Variant in recipe.inputs:
-		if game.count(StringName(item)) < int(recipe.inputs[item]):
-			return _no(&"missing_ingredients")
+		var free: int = game.count(StringName(item)) - (held_for_orders(game, String(item)) if not by.is_empty() and not keeper else 0)
+		if free < int(recipe.inputs[item]):
+			return _no(&"missing_ingredients" if game.count(StringName(item)) < int(recipe.inputs[item]) else &"held_for_orders")
 	for item: Variant in recipe.inputs:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
 	var job: Dictionary = {"recipe": String(recipe.id), "start": game.now(),
@@ -710,6 +758,11 @@ func _craft(r: BackendRequest) -> BackendResult:
 	# in front (the factory's "ready" is its front job)
 	_set_jobs(ws, _jobs(game, ws) + [job])
 	return _ok()
+
+
+## A factory's places in use, a priority order (D757: its own extra place) not counted.
+static func slots_used(state: GameState, ws: String) -> int:
+	return _jobs(state, ws).filter(func(j: Variant) -> bool: return not bool((j as Dictionary).get("priority", false))).size()
 
 
 ## Polish-02 #8: a factory's jobs, all running side by side: the front one (crafting) and the others (queues).
@@ -765,18 +818,20 @@ func _collect(r: BackendRequest) -> BackendResult:
 			still.append(job)
 			continue
 		recipe = game.recipes.get(StringName(job.recipe)) as RecipeData
+		var out_n: int = recipe.output_count * maxi(1, int(job.get("batches", 1)))  # (D757: a priority order's batches)
 		if String(recipe.output).begins_with("decor:"):  # (polish-03 #21: the craft table's decorations and tools)
 			var model: String = String(recipe.output).trim_prefix("decor:")
-			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + recipe.output_count
+			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + out_n
 		elif game.farm_item_types.has(recipe.output):
-			game.farm_items[String(recipe.output)] = int(game.farm_items.get(String(recipe.output), 0)) + recipe.output_count
+			game.farm_items[String(recipe.output)] = int(game.farm_items.get(String(recipe.output), 0)) + out_n
 		else:
-			game.add_item(recipe.output, recipe.output_count)
-		made += recipe.output_count
+			game.add_item(recipe.output, out_n)
+		made += out_n
 		var product: ItemData = game.items.get(recipe.output) as ItemData
 		game.add_xp(product.xp * 2 if product != null else 2)
 		game.record(&"collect")
 		game.record(StringName("make_" + String(recipe.output)))
+		game.record(StringName("made_at_" + ws.get_slice("#", 0)))  # (D854: "Craft something at the craft table")
 		_pass_rush_goal(&"rush_make", "make_" + String(recipe.output))
 	_set_jobs(ws, still)
 	var out := _ok()
@@ -813,10 +868,22 @@ func _stock_ingredient(r: BackendRequest, store: String, item: ItemData, n: int,
 	return out
 
 
+## D750 (the owner: "materials used for upgrades and the craft table can't be listed or sold"): wood, bamboo,
+## stone, clay, iron ore, moss, planks, nails and rope are kept for building: never on a shelf, never sold.
+const BUILDING_MATERIALS: Array[String] = ["wood", "bamboo", "stone", "clay", "iron_ore", "koke", "plank", "nail", "rope"]
+
+
+static func is_building_material(state: GameState, id: String) -> bool:
+	var it: ItemData = state.items.get(StringName(id)) as ItemData
+	return it != null and it.kind == ItemData.Kind.MATERIAL and (BUILDING_MATERIALS.has(id) or id == "mountain_permit")  # (D772: kept too)
+
+
 func _stock(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
+	if item != null and is_building_material(game, String(item.id)):
+		return _no(&"wrong_store")  # (D750)
 	var store_level: int = int(r.payload.get("level", 1))
 	var kitchen_type: TownBuildingData = game.lot_type(StringName(store))
 	if item != null and n > 0 and kitchen_type != null and StallKitchen.is_kitchen(game, kitchen_type.id):
@@ -872,6 +939,8 @@ func _keep_on_list(store: String, key: String) -> void:
 	var order: Array = setup.get("order", [])
 	var qty: Dictionary = setup.get("qty", {})
 	if not order.has(key):
+		if order.size() >= room(game, store, game.building_level(&"market", StringName(store), 1)).x:
+			return  # (D775: never more on the list than the shelf has places: "Shelf 5/4" seen)
 		order.append(key)
 	if int(qty.get(key, 0)) <= 0:
 		qty[key] = room(game, store, game.building_level(&"market", StringName(store), 1)).y
@@ -932,6 +1001,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 		paid = int(round(paid * StaffSkills.SHREWD_PRICE))
 	if StaffSkills.at_store(game, store, "counts_twice"):  # (D501: Ishida)
 		paid = int(round(paid * StaffSkills.COUNTS_TWICE_PRICE))
+	if item != null:  # (D757: a good on sale pays its discount)
+		paid = PriorityRules.after_sale(game, String(item.id), paid)
 	game.coins += paid
 	game.earn("sales", paid)
 	game.earned_today += paid
@@ -1027,14 +1098,15 @@ func _upgrade(r: BackendRequest) -> BackendResult:
 func _buy_decor(r: BackendRequest) -> BackendResult:
 	var model := String(r.payload.get("model", ""))
 	var cost: int = int(r.payload.get("cost", 0))
+	var n: int = clampi(int(r.payload.get("count", 1)), 1, 99)  # (D901, the owner: "decorations can't be bought several at once")
 	if model.is_empty() or cost < 0:
 		return _no(&"bad_request")
-	if game.coins < cost:
+	if game.coins < cost * n:
 		return _no(&"not_enough_coins")
-	game.coins -= cost
-	game.spend("decorations", cost)
-	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
-	game.record(&"buy_decor")
+	game.coins -= cost * n
+	game.spend("decorations", cost * n)
+	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + n
+	game.record(&"buy_decor", n)
 	return _ok()
 
 
@@ -1139,10 +1211,10 @@ func _fill_order(r: BackendRequest) -> BackendResult:
 	if order.is_empty():
 		return _no(&"bad_request")
 	for item: Variant in order.items:
-		if game.count(StringName(item)) < int(order.items[item]):
+		if game.count(StringName(item)) < OrderRules.still_needed(order, String(item)):
 			return _no(&"missing_ingredients")
 	for item: Variant in order.items:
-		game.add_item(StringName(item), -int(order.items[item]))
+		game.add_item(StringName(item), -OrderRules.still_needed(order, String(item)))  # (D816: what is in it already, kept)
 	game.orders.erase(order)
 	var paid: int = int(round(int(order.coins) * (1.0 + skill_bonus(game, "order_bonus"))))  # (polish-04 #40)
 	game.coins += paid
@@ -1402,16 +1474,39 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 	var ending: int = game_day(game.market_open_at)
 	if ending >= game_day(game.now()):
 		return _no(&"not_yet")
-	var paid: int = mini(game.wages(), game.coins)
-	game.coins -= paid
+	# D936 (the owner: "when the staff's contract ends and the player hasn't the money to pay, they leave, with a
+	# notification"): each is paid in the order they were hired; one whose day's wage the purse can't pay leaves
+	# D992 (the owner: "closing the game, everything stops: why does the staff's time still run, and they leave?"): a day
+	# that ended while the game was closed (before this save was loaded) charges no wages and no rent, and nobody leaves:
+	# nothing sold and nobody worked then (D219's away sales are gone)
+	var away: bool = game.loaded_at > 0 and day_start(ending + 1) <= game.loaded_at
+	var paid: int = 0
+	var left: Array = []
+	for who: Variant in ([] if away else game.staff.keys()):
+		var d: StaffData = game.staff_type(String(who))
+		if d == null or d.wage <= 0:
+			continue
+		if game.coins >= d.wage:
+			game.coins -= d.wage
+			paid += d.wage
+		else:
+			left.append(String(who))
+	for who: String in left:
+		var d2: StaffData = game.staff_type(who)
+		left[left.find(who)] = {"who": who, "type": String(d2.id) if d2 != null else "", "name": d2.display_name if d2 != null else who}
+		game.coins += GatherHelper.allowance(game, who)  # (what is left of a gatherer's allowance comes back)
+		game.staff.erase(who)
+		for o: Variant in game.taken:  # (their order comes back to the player)
+			if String((o as Dictionary).get("staff", "")) == who:
+				(o as Dictionary).erase("staff")
 	if paid > 0:
 		game.spend("wages", paid)
-	var rent: Array = LandRent.charge(game)  # (D257: rented land's day)
+	var rent: Array = [0, 0] if away else LandRent.charge(game)  # (D257: rented land's day; D992: not while closed)
 	game.tally("open_minutes", MARKET_SECONDS / 60)
 	game.last_setups = game.setups.duplicate(true)
 	game.market_open_at = day_start(ending + 1)
 	var out := _ok()
-	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1])}
+	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1]), "left": left, "away": away}
 	return out
 
 
@@ -1567,14 +1662,23 @@ func _seller_swap(r: BackendRequest) -> BackendResult:
 	var qty: Dictionary = setup.get("qty", {})
 	var shelf: Dictionary = game.stock.get(store, {})
 	var item: ItemData = game.items.get(StringName(in_id)) as ItemData
-	if not order.has(out_id) or order.has(in_id) or item == null or String(item.store) != game.family_of(store):
+	if order.has(in_id) or item == null or String(item.store) != game.family_of(store):
 		return _no(&"bad_request")
-	if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
-		return _no(&"not_ready")
-	order[order.find(out_id)] = in_id
-	qty[in_id] = maxi(1, int(qty.get(out_id, 1)))
-	qty.erase(out_id)
-	shelf.erase(out_id)
+	if out_id.is_empty():  # (D705, the owner: "with staff and the switch on, they fill the list's empty places too")
+		var space: Vector2i = room(game, store, game.building_level(&"market", StringName(store), 1))
+		if order.size() >= space.x or game.count(item.id) <= 0:
+			return _no(&"not_ready")
+		order.append(in_id)
+		qty[in_id] = space.y
+	else:
+		if not order.has(out_id):
+			return _no(&"bad_request")
+		if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
+			return _no(&"not_ready")
+		order[order.find(out_id)] = in_id
+		qty[in_id] = maxi(1, int(qty.get(out_id, 1)))
+		qty.erase(out_id)
+		shelf.erase(out_id)
 	game.stock[store] = shelf
 	game.setups[store] = {"order": order, "qty": qty}
 	var out := _ok()
@@ -1830,7 +1934,7 @@ func _feed_animal(r: BackendRequest) -> BackendResult:
 		var no := _no(&"missing_ingredients")
 		no.data = {"item": String(spec.feed)}
 		return no
-	game.record(&"feed")
+	game.record(&"feed", fed)  # (D851, the owner: "Feed all counts as 1 time": each animal fed counts)
 	var out := _ok()
 	out.data = {"count": fed, "feed": String(spec.feed)}
 	return out
@@ -2095,13 +2199,34 @@ static func all_plots() -> int:
 
 
 ## The story moves on once every goal of the chapter is claimed.
+## D870 (the owner: "chapter 13 opens only when the player reaches level 10; then keep showing the challenges and the
+## chapters, the player switching any time"): the Town level a chapter waits for (the island's chapters: the island's
+## level), and from which chapter's end the day's challenges are open (marked -2 in story_seen, kept).
+const CHAPTER_LEVELS: Dictionary = {13: 10, 14: 10, 15: 10, 16: 11, 17: 12, 18: 13}  # (D939: the island sooner)  # (D926: each island chapter, its first place's level)
+const CHALLENGES_AFTER: int = 12
+
+
+static func chapter_level(n: int) -> int:
+	return int(CHAPTER_LEVELS.get(n, 0))
+
+
+## Whether the day's challenges are open: the story over, the first twelve chapters done, or past them.
+static func challenges_open(state: GameState) -> bool:
+	return state.story_seen.has(-1) or state.story_seen.has(-2) or state.chapter > CHALLENGES_AFTER
+
+
 func _next_chapter(_r: BackendRequest) -> BackendResult:
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
 			return _no(&"not_ready")
+	if game.chapter >= CHALLENGES_AFTER and not game.story_seen.has(-2):
+		game.story_seen.append(-2)  # (D870: the challenges open, for good)
 	if not ResourceLoader.exists("res://data/story/chapter_%d.tres" % (game.chapter + 1)):
 		return _no(&"story_done")
+	if game.level < chapter_level(game.chapter + 1):
+		game.notify()
+		return _no(&"locked")
 	game.chapter += 1
 	game.add_xp(25)
 	return _ok()
@@ -2496,16 +2621,16 @@ func _rush(r: BackendRequest) -> BackendResult:
 	var price: Vector2i = rush_price(game, kind, key)
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (D499: the order keeper, allowed to, with coins, up to his day's limit)
-		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", false)) or pay != "coins":
+		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)) or pay != "coins":
 			return _no(&"not_allowed")
 		var s: Dictionary = game.staff[by]
-		var day: int = int(game.today.get("day", 0))
-		if int(s.get("rush_day", -1)) != day:
-			s["rush_day"] = day
-			s["rush_spent"] = 0
-		if int(s.rush_spent) + price.x > int(s.get("rush_cap", KEEPER_RUSH_CAP)):
+		# (D941, the owner: "today means 24 minutes, right? if not, make it 24 minutes"): the limit over the last 24
+		# minutes, whatever the clock's day
+		if keeper_rush_spent(game, by) + price.x > int(s.get("rush_cap", KEEPER_RUSH_CAP)):
 			return _no(&"rush_cap")
-		s["rush_spent"] = int(s.rush_spent) + price.x
+		var rl: Array = s.get("rush_log", [])
+		rl.append([game.now(), price.x])
+		s["rush_log"] = rl
 	if pay == "kokorozuke":
 		if game.kokorozuke < price.y:
 			return _no(&"not_enough_fox")
@@ -2542,6 +2667,84 @@ func _rush(r: BackendRequest) -> BackendResult:
 		game.record(&"rush_make")
 	var out := _ok()
 	out.data = {"seconds": left}
+	return out
+
+
+## D850 (the owner: "a rush button for the animals too, and a rush all"): every animal of a pen still eating, made
+## ready now, for the sum of their rush prices, in coins or kokorozuke. payload: {pen, pay}
+static func pen_rush_price(state: GameState, id: String) -> Vector2i:
+	var total := Vector2i.ZERO
+	for i: int in pen(state, id).size():
+		if animal_state(state, id, i) == "eating":
+			total += rush_price(state, "animal", "%s:%d" % [id, i])
+	return total
+
+
+## D863 (the owner: "a rush all button in the factories too"): every job of a factory still being made, done now, for
+## the sum of their rush prices. payload: {workshop, pay}
+static func factory_rush_price(state: GameState, ws: String) -> Vector2i:
+	var total := Vector2i.ZERO
+	for j: int in _jobs(state, ws).size():
+		total += rush_price(state, "job", "%s#%d" % [ws, j])
+	return total
+
+
+func _rush_factory(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	var pay := String(r.payload.get("pay", "coins"))
+	var price: Vector2i = factory_rush_price(game, ws)
+	if price == Vector2i.ZERO:
+		return _no(&"not_ready")
+	if pay == "kokorozuke":
+		if game.kokorozuke < price.y:
+			return _no(&"not_enough_fox")
+		game.kokorozuke -= price.y
+	else:
+		if game.coins < price.x:
+			return _no(&"not_enough_coins")
+		game.coins -= price.x
+		game.spend("rush", price.x)
+	var all: Array = _jobs(game, ws)
+	var n: int = 0
+	for j: int in all.size():
+		var left: int = int(all[j].start) + int(all[j].seconds) - game.now()
+		if left > 0:
+			all[j]["start"] = int(all[j].start) - left
+			n += 1
+	_set_jobs(ws, all)
+	game.record(&"rush")
+	game.record(&"rush_make")
+	var out := _ok()
+	out.data = {"count": n}
+	return out
+
+
+func _rush_pen(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pen", ""))
+	var pay := String(r.payload.get("pay", "coins"))
+	if not ANIMALS.has(id):
+		return _no(&"bad_request")
+	var price: Vector2i = pen_rush_price(game, id)
+	if price == Vector2i.ZERO:
+		return _no(&"not_ready")
+	if pay == "kokorozuke":
+		if game.kokorozuke < price.y:
+			return _no(&"not_enough_fox")
+		game.kokorozuke -= price.y
+	else:
+		if game.coins < price.x:
+			return _no(&"not_enough_coins")
+		game.coins -= price.x
+		game.spend("rush", price.x)
+	var list: Array = pen(game, id)
+	var n: int = 0
+	for i: int in list.size():
+		if animal_state(game, id, i) == "eating":
+			list[i] = game.now()
+			n += 1
+	game.record(&"rush")
+	var out := _ok()
+	out.data = {"count": n, "coins": price.x if pay != "kokorozuke" else 0}
 	return out
 
 
@@ -2746,7 +2949,7 @@ static func order_needs(state: GameState) -> Dictionary:
 	var want: Dictionary = {}
 	for o: Variant in state.taken:
 		for id: Variant in (o as Dictionary).get("items", {}):
-			want[String(id)] = int(want.get(String(id), 0)) + int(o.items[id])
+			want[String(id)] = int(want.get(String(id), 0)) + OrderRules.still_needed(o, String(id))  # (D816: what is in it already: no more)
 	for id: String in want.keys():
 		want[id] = int(want[id]) - state.count(StringName(id))
 		if int(want[id]) <= 0:
@@ -2758,6 +2961,16 @@ static func order_needs(state: GameState) -> Dictionary:
 ## order: neighbours, the order board"): every order the order keeper works for, first to last: the taken orders an
 ## order taker took, the other taken orders (ending soonest first), the neighbours' requests, the order board's (ship
 ## crates too). Each: {kind: "taken" | "request" | "board", id, items}.
+## D818: an order's goods still needed (those already filled in left out).
+static func _still(o: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for id: Variant in (o.get("items", {}) as Dictionary):
+		var n: int = OrderRules.still_needed(o, String(id))
+		if n > 0:
+			out[String(id)] = n
+	return out
+
+
 static func keeper_queue(state: GameState) -> Array:
 	var taken: Array = state.taken.duplicate()
 	taken.sort_custom(func(a: Variant, b: Variant) -> bool:
@@ -2768,14 +2981,14 @@ static func keeper_queue(state: GameState) -> Array:
 		return int((a as Dictionary).get("ends", 0)) < int((b as Dictionary).get("ends", 0)))
 	var out: Array = []
 	for o: Variant in taken:
-		out.append({"kind": "taken", "id": String(o.id), "items": (o as Dictionary).get("items", {})})
+		out.append({"kind": "taken", "id": String(o.id), "items": _still(o)})  # (D818: what it still needs)
 	var who_list: Array = state.requests.keys()
 	who_list.sort()
 	for who: Variant in who_list:
 		var ask: Dictionary = state.requests[who]
 		out.append({"kind": "request", "id": String(who), "items": {String(ask.item): int(ask.count)}})
 	for o: Variant in state.orders:
-		out.append({"kind": "board", "id": String(o.id), "items": (o as Dictionary).get("items", {})})
+		out.append({"kind": "board", "id": String(o.id), "items": _still(o)})
 	return out
 
 
@@ -2812,6 +3025,14 @@ static func coming(state: GameState) -> Dictionary:
 		var crop: ItemData = state.items.get(StringName(String((state.fields[key] as Dictionary).get("crop", "")))) as ItemData
 		if crop != null and growth(state, String(key)) >= 0.0:
 			out[String(crop.id)] = int(out.get(String(crop.id), 0)) + crop.harvest
+	# (D731, the owner: "the order keeper keeps rushing the same things": the animals eating, or ready to collect, count
+	# as on their way too: rushed once, their goods are the order's, not rushed again)
+	for pen_id: String in ANIMALS.keys():
+		var list: Array = pen(state, pen_id)
+		for i: int in list.size():
+			if int(list[i]) != 0:
+				var product: String = animal_product(state, pen_id, i)
+				out[product] = int(out.get(product, 0)) + 1
 	return out
 
 
@@ -2821,14 +3042,23 @@ static func keeper_needs(state: GameState) -> Dictionary:
 	var on_way: Dictionary = coming(state)
 	var used: Dictionary = {}
 	var want: Dictionary = {}
-	for e: Variant in keeper_queue(state):
-		for id: Variant in (e.items as Dictionary):
-			var k := String(id)
-			var n: int = int(e.items[id])
-			var free: int = maxi(0, state.count(StringName(k)) + int(on_way.get(k, 0)) - int(used.get(k, 0)))
-			used[k] = int(used.get(k, 0)) + n
-			if n > free:
-				want[k] = int(want.get(k, 0)) + n - free
+	# D821 (the owner: "the order keeper always puts the taken orders first"): while a customer's taken order still
+	# lacks something, only the taken orders' needs are worked on; the neighbours' and the board's come after
+	var taken_short: bool = false
+	for pass_n: int in 2:
+		for e: Variant in keeper_queue(state):
+			if (String(e.kind) == "taken") != (pass_n == 0):
+				continue
+			for id: Variant in (e.items as Dictionary):
+				var k := String(id)
+				var n: int = int(e.items[id])
+				var free: int = maxi(0, state.count(StringName(k)) + int(on_way.get(k, 0)) - int(used.get(k, 0)))
+				used[k] = int(used.get(k, 0)) + n
+				if n > free:
+					want[k] = int(want.get(k, 0)) + n - free
+					taken_short = taken_short or pass_n == 0
+		if taken_short:
+			break
 	return want
 
 
@@ -2868,6 +3098,68 @@ func _place_farm_building(r: BackendRequest) -> BackendResult:
 	game.record(StringName("build_" + base))
 	var out := _ok()
 	out.data = {"id": id}
+	return out
+
+
+## D860 (the owner: "a resell option for animal pens and factories, with a confirmation that the player gets 50% of
+## the total spent back"): what a farm building has cost so far, in coins: the building (its copy's price), every
+## upgrade step or pen expansion done, and the animals bought for it. Materials are not counted.
+const RESELL_FARM_SHARE: float = 0.5
+
+
+static func farm_building_spent(state: GameState, id: String) -> int:
+	var base: String = base_of(id)
+	var d: FarmBuildingData = farm_building(base)
+	if d == null:
+		return 0
+	var n: int = copy_number(id) - 1
+	var times: float = COPY_PRICE[n] if n < COPY_PRICE.size() else float(n)
+	var total: int = int(round(float(d.cost) * times / 10.0)) * 10
+	if ANIMALS.has(base):
+		var expand: Array = ANIMALS[base].expand
+		for k: int in mini(int(state.pen_size.get(id, 0)), expand.size()):
+			total += int(round(UPGRADE_PRICE * int(expand[k][0]) / 10.0)) * 10
+		for j: int in int(state.animals_bought.get(id, 0)):
+			total += int(round(float(ANIMALS[base].price) * (1.0 + 0.25 * j) / 5.0)) * 5
+	elif FACTORY_PRICE.has(base):
+		for st: int in range(1, factory_step(state, id)):
+			total += int(round(UPGRADE_PRICE * float(FACTORY_STEPS[st][2]) * float(FACTORY_PRICE.get(base, 1.0)) / 10.0)) * 10
+	return total
+
+
+## What selling it gives back (half of what it cost, to 10).
+static func farm_building_resale(state: GameState, id: String) -> int:
+	return int(round(float(farm_building_spent(state, id)) * RESELL_FARM_SHARE / 10.0)) * 10
+
+
+## Whether it can be sold: a pen or a workshop the player placed (not the craft table every farm has), with no work
+## under way.
+static func farm_building_sellable(state: GameState, id: String) -> StringName:
+	var base: String = base_of(id)
+	if not state.farm_built.has(id) or farm_building(base) == null or base == "craft_table":
+		return &"fixed"
+	if not _jobs(state, id).is_empty():
+		return &"busy"
+	return &""
+
+
+func _sell_farm_building(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	var why: StringName = farm_building_sellable(game, id)
+	if why != &"":
+		return _no(why)
+	var back: int = farm_building_resale(game, id)
+	game.coins += back
+	game.earn("resale", back)
+	game.farm_built.erase(id)
+	(game.place_edits(&"farm").buildings as Dictionary).erase(id)
+	for d: Dictionary in [game.animals, game.pen_size, game.animals_bought, game.factory_steps, game.queues, game.crafting]:
+		d.erase(id)
+	for who: Variant in game.staff:  # (whoever worked there has no job now)
+		if String((game.staff[who] as Dictionary).get("job", "")) == "workshop:" + id:
+			game.staff[who]["job"] = ""
+	var out := _ok()
+	out.data = {"coins": back}
 	return out
 
 
@@ -2953,8 +3245,8 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 	var spec: Array = MarketGrid.PLOTS[id]
 	if game.level < int(spec[2]):
 		return _no(&"locked")
-	if id == "port" and not game.waters_open.has("sea"):  # (the port needs the sea open: D92)
-		return _no(&"water_closed")
+	# (D708, the owner: "the port can't be bought: old code, we buy the water in parts now": the D92 rule that the sea be
+	# opened first is gone)
 	if game.coins < int(spec[1]):
 		return _no(&"not_enough_coins")
 	var deeds: int = Materials.deeds_for(id)  # (D223: land deeds, like Hay Day's)
@@ -3048,6 +3340,8 @@ func _change_order(r: BackendRequest) -> BackendResult:
 		fresh.items = items
 		fresh.coins = maxi(int(old.coins), int(priced.coins))
 		fresh["off_season"] = OrderRules.off_season(game, items)
+	OrderRules.give_back(game, old)  # (D816: what was put in comes back)
+	fresh.erase("filled")
 	if pay == "coins":
 		game.coins -= price
 		game.spend("order_changes", price)
@@ -3064,6 +3358,17 @@ func _change_order(r: BackendRequest) -> BackendResult:
 
 ## D449 (the owner 13 Dec: "hire 4 order takers at most, and 4 taken orders at a time"): both limits.
 const TAKERS_MOST: int = 4
+
+
+## D722 (the owner: "how many orders can be taken depends on the order takers and keepers: 2 takers and 1 keeper → 4,
+## 2 and 2 → 5…; at most 4 takers and 4 keepers; at least 3"): the taken orders' room: 3, or one more than the takers
+## and keepers together (each counted up to 4); a bigger room bought before is kept.
+const KEEPERS_MOST: int = 4
+
+
+static func order_room(state: GameState) -> int:
+	var staffed: int = mini(role_count(state, "take_orders"), TAKERS_MOST) + mini(role_count(state, "orders"), KEEPERS_MOST)
+	return maxi(maxi(OrderRules.SLOTS, staffed + 1), state.order_slots)
 
 
 ## D449: the taken orders an order taker took, still open.
@@ -3084,10 +3389,8 @@ func _take_order(r: BackendRequest) -> BackendResult:
 			return _no(&"bad_request")
 		if not taker_accepts(game, taker, who, game.offers[who]):
 			return _no(&"not_wanted")
-		if player_orders() >= game.order_slots:
+		if player_orders() >= order_room(game):
 			return _no(&"no_order_slot")
-		if taker_orders(game) >= TAKERS_MOST:
-			return _no(&"takers_full")  # (D449: four orders taken by the takers at a time)
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (a seller takes it: Common and Uncommon only, one order each)
 		if not game.staff.has(by) or not String(game.staff[by].job).begins_with("store:"):
@@ -3097,7 +3400,7 @@ func _take_order(r: BackendRequest) -> BackendResult:
 		for o: Variant in game.taken:
 			if String((o as Dictionary).get("staff", "")) == by:
 				return _no(&"staff_busy")
-	elif player_orders() >= game.order_slots:
+	elif player_orders() >= order_room(game):
 		return _no(&"no_order_slot")
 	var offer: Dictionary = game.offers[who]
 	var seconds: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
@@ -3132,6 +3435,31 @@ static func cancel_price(order: Dictionary) -> Dictionary:
 
 
 ## cancel_order {id}: a taken order called off, paid for; no heart lost, the customer not sent away.
+## D816: fill_order_item {list: "orders" (the board) or "taken", id, item}: as many of it as the storehouse has and the
+## order still needs go into the order (out of the storehouse: nobody else takes them now); refused when none.
+func _fill_order_item(r: BackendRequest) -> BackendResult:
+	var list: Array = game.orders if String(r.payload.get("list", "orders")) == "orders" else game.taken
+	var id := String(r.payload.get("id", ""))
+	var item := String(r.payload.get("item", ""))
+	var order: Dictionary = {}
+	for o: Variant in list:
+		if String((o as Dictionary).get("id", "")) == id:
+			order = o
+	if order.is_empty() or not (order.items as Dictionary).has(item):
+		return _no(&"bad_request")
+	var n: int = mini(game.count(StringName(item)), OrderRules.still_needed(order, item))
+	if n <= 0:
+		return _no(&"missing_ingredients")
+	game.add_item(StringName(item), -n)
+	var f: Dictionary = order.get("filled", {})
+	f[item] = int(f.get(item, 0)) + n
+	order["filled"] = f
+	game.notify()
+	var out := _ok()
+	out.data = {"item": item, "count": n, "left": OrderRules.still_needed(order, item)}
+	return out
+
+
 func _cancel_order(r: BackendRequest) -> BackendResult:
 	var order: Dictionary = _find_taken(String(r.payload.get("id", "")))
 	if order.is_empty():
@@ -3147,6 +3475,7 @@ func _cancel_order(r: BackendRequest) -> BackendResult:
 			return _no(&"not_enough_coins")
 		game.coins -= int(c.price)
 		game.spend("order_changes", int(c.price))
+	OrderRules.give_back(game, order)  # (D816)
 	game.taken.erase(order)
 	game.tally("cancelled")
 	var out := _ok()
@@ -3305,7 +3634,7 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	if not OrderRules.ready_to_deliver(game, order):
 		return _no(&"missing_ingredients")
 	for id: Variant in order.items:
-		game.add_item(StringName(id), -int(order.items[id]))
+		game.add_item(StringName(id), -OrderRules.still_needed(order, String(id)))  # (D816)
 	game.taken.erase(order)
 	var tip: int = 0
 	if not order.has("staff") and OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
@@ -3390,6 +3719,7 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 		var order: Dictionary = o
 		if int(order.ends) > game.now():
 			continue
+		OrderRules.give_back(game, order)  # (D816)
 		game.taken.erase(order)
 		var who := String(order.who)
 		if int(game.hearts.get(who, 0)) > 0:
@@ -3503,6 +3833,8 @@ func _sell_goods(r: BackendRequest) -> BackendResult:
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
 	if item == null or n <= 0:
+		return _no(&"bad_request")
+	if is_building_material(game, String(item.id)):  # (D750: materials are for building and crafting, never sold)
 		return _no(&"bad_request")
 	if game.count(item.id) < n:
 		return _no(&"missing_ingredients")
@@ -3719,7 +4051,8 @@ const MOUNTAIN_LEVEL: int = 4
 ## Polish-03 #38–39: the places where things are gathered with tools: [their layout, their finds]. A spot is
 ## "gather:<place>:<piece index>".
 const GATHER_PLACES: Dictionary = {"forest": ["res://data/forest/forest_base.tres", "res://data/forest/finds"],
-	"mountain": ["res://data/mountain/mountain_base.tres", "res://data/mountain/finds"]}
+	"mountain": ["res://data/mountain/mountain_base.tres", "res://data/mountain/finds"],
+	"island": ["res://data/island/island_base.tres", "res://data/island/finds"]}  # (D832)
 static var _finds_by_place: Dictionary = {}
 static var _layouts: Dictionary = {}
 
@@ -3793,6 +4126,14 @@ static func group_of(piece: PlacePiece) -> String:
 	for k: String in WILD_GROUPS:
 		if path.get_file().begins_with(k):
 			return String(WILD_GROUPS[k])
+	if path.contains("driftwood"):  # (D832: the island's shore)
+		return "driftwood"
+	if path.contains("tide_pool"):
+		return "tidepool"
+	if path.contains("fishing_rock"):  # (D833: the island's fish, with the rod)
+		return "fishing_rock"
+	if path.contains("seaweed"):
+		return "seaweed"
 	if path.contains("ore_vein"):  # (polish-03 #39: the mountain's ore veins, its serows and chestnut trees)
 		return "ore"
 	if path.contains("serow"):
@@ -3851,6 +4192,10 @@ func _gather(r: BackendRequest) -> BackendResult:
 	if not gather_place(spot).is_empty():  # (the Woods, the Mountain)
 		if gather_place(spot) == "mountain" and game.level < MOUNTAIN_LEVEL:
 			return _no(&"locked")
+		if gather_place(spot) == "mountain" and not MountainClear.spot_open(game, spot):
+			return _no(&"area_uncleared")  # (D772: its area is cleared first)
+		if gather_place(spot) == "island" and not IslandRules.can_go(game):
+			return _no(&"locked")  # (D832: the ship first)
 		return _gather_forest(spot, r)
 	var material := String(r.payload.get("material", ""))
 	if not spot.begins_with("gather:") or not (GATHER_MATERIALS.has(material) or FOREST_FINDS.has(material)):
@@ -3872,6 +4217,7 @@ func _gather(r: BackendRequest) -> BackendResult:
 	game.gathered[spot] = game.now()
 	game.add_xp(2)
 	game.record(&"gather")
+	game.record(StringName("gather_" + gather_place(spot)))  # (D915: where: "gather_island"…)
 	var out := _ok()
 	out.data = {"item": material, "count": n}
 	_drop(out, "gather", r)
@@ -3920,6 +4266,7 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 	game.gather_wait[spot] = find.respawn_seconds
 	game.add_xp(2 + 2 * int(find.tier))
 	game.record(&"gather")
+	game.record(StringName("gather_" + gather_place(spot)))  # (D915: where: "gather_island"…)
 	game.record(StringName("find_" + String(find.id)))
 	var out := _ok()
 	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier), "nothing": nothing, "bonus": bonus,
@@ -3970,8 +4317,8 @@ const STAFF_MAX_LEVEL: int = 5
 ## D407 (the owner 12 Dec): "factories" (a factory keeper: keeps every farm factory going). D419: "orders" (an order
 ## keeper: grows, makes, buys seeds for the player's taken orders and delivers them) replaces the delivery job
 ## ("errands": a farm helper on it from before works as an order keeper).
-const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard", "factories", "orders", "fishing", "gather"]  # (D530: gather again: Iwao, Kago)  # (D444, the
-# owner 13 Dec: "the fisherman can be hired too": a helper fishes the farm's fishing spots into the storehouse)
+const HELPER_JOBS: Array[String] = ["fields", "factories", "animals", "orchard", "orders", "fishing", "gather"]  # (D796, the owner: "the same order in every job picker: crops, factories, animals, orchard…")
+# (D530: gather again: Iwao, Kago; D444, the owner 13 Dec: "the fisherman can be hired too": a helper fishes the farm's fishing spots into the storehouse)
 ## (an older save's helper on another job keeps it until it is changed: its work still runs)
 const OLD_HELPER_JOBS: Array[String] = ["gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster", "workshop:tofu_press",
 	"workshop:smokehouse"]
@@ -4004,10 +4351,25 @@ func _log_work(s: Dictionary, action: String, out: BackendResult, r: BackendRequ
 		var recipe: RecipeData = game.recipes.get(StringName(item)) as RecipeData
 		item = String(recipe.output) if recipe != null else item
 	var log: Array = s.get("log", [])
-	log.append([game.now(), action, item, int(out.data.get("count", 1))])
+	# (D940: what it paid, an order's coins and tip, its kokorozuke: the order keeper's 24 minutes in coins too)
+	log.append([game.now(), action, item, int(out.data.get("count", 1)),
+		int(out.data.get("coins", 0)) + int(out.data.get("tip", 0)) if action in ["deliver_order", "give_request", "fill_order"] else 0,
+		int(out.data.get("fox", 0)) if action in ["deliver_order", "give_request", "fill_order"] else 0])
 	while not log.is_empty() and (int(log[0][0]) < game.now() - WORK_LOG_SECONDS or log.size() > WORK_LOG_MAX):
 		log.pop_front()
 	s["log"] = log
+
+
+## D941: the coins the order keeper rushed with in the last 24 minutes (older entries dropped).
+static func keeper_rush_spent(state: GameState, who: String) -> int:
+	var s: Dictionary = state.staff.get(who, {})
+	var rl: Array = s.get("rush_log", [])
+	while not rl.is_empty() and int(rl[0][0]) < state.now() - WORK_LOG_SECONDS:
+		rl.pop_front()
+	var n: int = 0
+	for e: Variant in rl:
+		n += int(e[1])
+	return n
 
 
 ## #30: a helper's work in the last 24 minutes.
@@ -4054,7 +4416,7 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 	if d.role == StaffData.Role.SELLER and job == "take_orders":
 		if String(game.staff[who].job) != "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
 			return _no(&"too_many_takers")  # (D449: four order takers at most)
-	elif d.role == StaffData.Role.SELLER:
+	elif d.role == StaffData.Role.SELLER and job != "":  # (D845: "" takes them off: no job, always allowed)
 		var store := job.trim_prefix("store:")
 		var t: TownBuildingData = game.lot_type(StringName(store))
 		if not job.begins_with("store:") or t == null or t.kind != TownBuildingData.Kind.SHOP:
@@ -4066,6 +4428,12 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 				game.staff[x]["job"] = ""
 	elif job != "" and not HELPER_JOBS.has(job):
 		return _no(&"bad_request")
+	if job == "orders" and String(game.staff[who].job) != "orders" and role_count(game, "orders") >= KEEPERS_MOST:
+		return _no(&"too_many_keepers")  # (D722: four order keepers at most)
+	if job == "gather":  # (D808: opens at level 8; assigning it, again too, starts a one-day contract)
+		if game.level < GatherHelper.UNLOCK_LEVEL:
+			return _no(&"locked")
+		GatherHelper.start_contract(game, who)
 	game.staff[who]["job"] = job
 	return _ok()
 
@@ -4074,6 +4442,7 @@ func _let_go(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.staff.has(who):
 		return _no(&"bad_request")
+	game.coins += GatherHelper.allowance(game, who)  # (D808: what is left of his allowance comes back)
 	game.staff.erase(who)
 	for o: Variant in game.taken:  # (their order comes back to the player)
 		if String((o as Dictionary).get("staff", "")) == who:
@@ -4199,7 +4568,7 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 # --- the waters (game-flow.md v3 sections 8–9; D92) ---------------------------------------------------------------------
 
 ## river, lake, sea: [level, coins], each after the one before.
-const WATERS: Dictionary = {"river": [4, 300], "lake": [8, 900], "sea": [12, 2000]}
+const WATERS: Dictionary = {"river": [4, 1500], "lake": [8, 4500], "sea": [12, 10000]}  # (D856, the owner: "water x5, farm and market")
 const WATER_ORDER: Array[String] = ["river", "lake", "sea"]
 ## How long a fishing spot rests after a catch (seconds).
 const FISH_SECONDS: Dictionary = {"river": 180, "lake": 300, "sea": 420}
@@ -4256,10 +4625,11 @@ func _fish(r: BackendRequest) -> BackendResult:
 	if not part.is_valid_int() and not game.water_plots.has(part):  # (D656: the market's parts too)
 		return _no(&"water_closed")
 	var by: String = String(r.payload.get("by", ""))
-	if by.is_empty() or part.is_valid_int():
+	# (D689, the owner: "the waters can be fished on and on, no cooldown": only a pond spot rests; a water part never)
+	if part.is_valid_int():
 		if fish_left(game, spot, water) > 0:
 			return _no(&"not_ready")
-	elif helper_fish_left(game, by) > 0:  # (D659: a helper at a water part: their own catch time)
+	elif not by.is_empty() and helper_fish_left(game, by) > 0:  # (D659: a helper at a water part: their own catch time)
 		return _no(&"not_ready")
 	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
 		return _no(&"no_tool")
@@ -4328,7 +4698,8 @@ func _cast_line(r: BackendRequest) -> BackendResult:
 	game.next_uid += 1
 	_casts[spot] = {"item": String(catch.id), "until": game.now() + CAST_WINDOW}
 	var out := _ok()
-	out.data = {"shadow": String(catch.shadow)}
+	# (D699, the owner: "shadows of different sizes, even giant"): the greatest of the huge ones looms giant
+	out.data = {"shadow": "giant" if catch.shadow == &"huge" and catch.rarity == &"legendary" else String(catch.shadow)}
 	return out
 
 
@@ -4401,6 +4772,27 @@ func _fair_prize(_r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"gift": Extras.FAIR_PRIZE}
 	return out
+
+
+## D793: an earned achievement's reward, claimed once: claim_achievement {id}.
+func _claim_achievement(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	if not game.achievements.has(id) or game.achievements_claimed.has(id):
+		return _no(&"bad_request")
+	for a: Array in Extras.ACHIEVEMENTS:
+		if String(a[0]) == id:
+			var rw: Dictionary = Extras.reward_of(a)
+			game.coins += int(rw.coins)
+			game.fox += int(rw.kokoro)
+			game.earn("achievements", int(rw.coins), int(rw.kokoro))
+			for k: Variant in rw.get("items", {}):
+				game.add_item(StringName(String(k)), int(rw["items"][k]))
+			game.achievements_claimed.append(id)
+			game.notify()
+			var out := _ok()
+			out.data = rw.duplicate(true)
+			return out
+	return _no(&"bad_request")
 
 
 func _earn_achievement(r: BackendRequest) -> BackendResult:

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch10_harvest"
+order = 67
+text = "Harvest 40 times"
+kind = &"harvest"
+target = 40
+coins = 300
+fox = 8
+xp = 40
+chapter = 10
+state = false

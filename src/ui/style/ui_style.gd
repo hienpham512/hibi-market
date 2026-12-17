@@ -423,8 +423,7 @@ static func apply_night_theme() -> void:
 		theme.set_color(colour, &"PopupMenu", UiPanel.TEXT)
 	theme.set_color(&"font_hover_color", &"PopupMenu", Color("ffe2b0"))
 	theme.set_font(&"font", &"PopupMenu", BODY_FONT)
-	theme.set_stylebox(&"panel", &"TooltipPanel", UiPanel.style(&"tag", Vector4(10, 6, 10, 6)))
-	theme.set_color(&"font_color", &"TooltipLabel", UiPanel.TEXT)
+	_note_tooltips(theme)  # (D789)
 	var field: StyleBoxFlat = UiPanel.style(&"tag", Vector4(10, 6, 10, 6))
 	var field_focus := field.duplicate() as StyleBoxFlat
 	field_focus.border_color = Color(UiPanel.GLOW, 0.9)
@@ -478,8 +477,7 @@ static func install_theme() -> void:
 	theme.set_stylebox(&"hover", &"PopupMenu", hover)
 	for colour: StringName in [&"font_color", &"font_hover_color", &"font_accelerator_color", &"font_separator_color"]:
 		theme.set_color(colour, &"PopupMenu", TEXT)
-	theme.set_stylebox(&"panel", &"TooltipPanel", panel(CREAM, 8, 5))
-	theme.set_color(&"font_color", &"TooltipLabel", TEXT)
+	_note_tooltips(theme)  # (D789)
 	theme.set_stylebox(&"panel", &"PanelContainer", panel())
 	theme.set_stylebox(&"panel", &"Panel", panel(CREAM_DEEP, 10, 0))
 	var grabber := StyleBoxFlat.new()
@@ -615,3 +613,50 @@ static func rush_button(price: int, fox: bool = false) -> Button:
 	UiMotion.attach_button(b)
 	return b
 
+
+## D789 (the owner: "change every tooltip in the game: like a Japanese note, the words wrapping, never too long"): a
+## tooltip is a slip of washi paper: cream, a vermilion strip down its left edge like a seal
+## ribbon, a soft shadow, the words in dark ink. (Their wrapping: GamePlay._wrap_tooltip.)
+## D824 (the owner: "all tooltips the same one, the Japanese style: check everything"): the paper note every tooltip
+## wears (the engine's tooltips, the world's hover label, the skill tree's card): its box and its inks.
+const NOTE_INK: Color = Color(0.18, 0.12, 0.08)
+const NOTE_RED: Color = Color(0.62, 0.16, 0.1)
+const NOTE_GREEN: Color = Color(0.2, 0.42, 0.18)
+
+
+static func note_box() -> StyleBoxFlat:
+	var note := StyleBoxFlat.new()
+	note.bg_color = Color(0.965, 0.93, 0.85, 0.98)
+	note.set_corner_radius_all(4)
+	note.shadow_color = Color(0, 0, 0, 0.35)
+	note.shadow_size = 6
+	note.shadow_offset = Vector2(1, 3)
+	note.content_margin_left = 14
+	note.content_margin_right = 12
+	note.content_margin_top = 7
+	note.content_margin_bottom = 8
+	note.border_color = Color(0.78, 0.2, 0.15, 0.95)  # (the vermilion ribbon down the left)
+	note.border_width_left = 5
+	return note
+
+
+## D824: a label in the note's ink (no outline), the body font.
+static func note_label(text: String, size: int, colour: Color = NOTE_INK) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override(&"font", BODY_FONT)
+	l.add_theme_font_size_override(&"font_size", text_size(size))
+	l.add_theme_color_override(&"font_color", colour)
+	l.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0))
+	l.add_theme_constant_override(&"outline_size", 0)
+	return l
+
+
+static func _note_tooltips(theme: Theme) -> void:
+	var note: StyleBoxFlat = note_box()  # (D824: the one note every tooltip wears)
+	theme.set_stylebox(&"panel", &"TooltipPanel", note)
+	theme.set_color(&"font_color", &"TooltipLabel", NOTE_INK)
+	theme.set_color(&"font_outline_color", &"TooltipLabel", Color(0, 0, 0, 0))
+	theme.set_constant(&"outline_size", &"TooltipLabel", 0)
+	theme.set_font(&"font", &"TooltipLabel", BODY_FONT)
+	theme.set_font_size(&"font_size", &"TooltipLabel", text_size(10))

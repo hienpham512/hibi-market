@@ -21,6 +21,8 @@ const TIPS: Array[String] = [
 	"Tip: Fill a customer's wishes to open new chapters of their story.",  # i18n
 	"Tip: Crops grow while you are at the market: helpers keep the farm going.",  # i18n
 	"Tip: Q and E turn the camera; the mouse wheel zooms.",  # i18n
+	# (D986, the owner: "hiring an order keeper helps: add it to the tips")
+	"Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you.",  # i18n
 ]
 const SKY_TOP: Color = Color("090c1d")
 const SKY_MID: Color = Color("121630")

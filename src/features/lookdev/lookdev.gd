@@ -297,7 +297,7 @@ static func _water(path: String) -> Material:
 		if dir != null:
 			clear.set_shader_parameter(&"flow_direction", dir)
 		clear.set_shader_parameter(&"murk", 0.75 if path.contains("lake") else 0.95)
-		clear.set_shader_parameter(&"deep_colour", Color(0.10, 0.22, 0.24) if path.contains("lake") else Color(0.11, 0.24, 0.2))
+		clear.set_shader_parameter(&"deep_colour", Color(0.08, 0.16, 0.23) if path.contains("lake") else Color(0.08, 0.17, 0.22))  # (D862, the owner: "remove this green thing under water": deep water blue, not green)
 		return clear
 	return m
 

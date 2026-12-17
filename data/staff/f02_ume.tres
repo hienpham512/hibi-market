@@ -14,5 +14,5 @@ start_level = 1
 special = "perfect_rows"
 shift = "day"
 wage = 30
-unlock_level = 6
+unlock_level = 5
 description = "Steady and patient, plants rice in perfect rows."

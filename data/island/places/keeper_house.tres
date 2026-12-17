@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"keeper_house"
+display_name = "The keeper's house"
+order = 7
+unlock_level = 13
+coins = 3500
+kokoro = 8
+items = {"plank": 16, "stone": 10, "nail": 10}
+seconds = 1200
+resident = "i06_hikari"
+description = "The lighthouse's story begins."
+ruin_model = "res://assets/models/world/island_keeper_house_ruin.glb"
+model = "res://assets/models/world/island_keeper_house.glb"
+yield_item = "ashitaba"
+yield_count = 5
+yield_hours = 4.0

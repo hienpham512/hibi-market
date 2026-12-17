@@ -234,8 +234,13 @@ static func parse(material_name: String) -> Look:
 
 ## Replaces every material under `root`. Returns the world positions of
 ## glowing parts (where lantern lights go).
-const CLEAN_OF_SNOW: Array[String] = ["parasol", "umbrella", "wagasa", "karakasa", "bangasa", "nodate"]
+const CLEAN_OF_SNOW: Array[String] = ["parasol", "umbrella", "wagasa", "karakasa", "bangasa", "nodate",
+	"field_plot", "paddy"]  # (D782, the owner: "don't cover the plots in snow, nor the rice paddies")
 static var _clean_copies: Dictionary = {}  # shared material -> its copy without snow (D672)
+
+
+## D827: the market's gravel tiles' colour, for a model's own gravel court.
+const GRAVEL_COLOUR: Color = Color(0.45, 0.42, 0.355)
 
 
 static func apply(root: Node, allow_soft: bool = true) -> Array[Vector3]:
@@ -262,6 +267,17 @@ static func apply(root: Node, allow_soft: bool = true) -> Array[Vector3]:
 				mesh_instance.set_surface_override_material(surface, natural_base())
 				parsed += 1
 				continue
+			# D827 (the owner: "a flat pale patch under the Inari shrine", D790): a model's own flat gravel ground: the
+			# shrine's takes the land's own look (it blends in); any other's (the town hall's court) the market's gravel
+			if look.base == "Gravel":
+				if path.contains("shrine_inari"):
+					mesh_instance.set_surface_override_material(surface, natural_base())
+					parsed += 1
+					continue
+				if source is BaseMaterial3D:
+					var darker := (source as BaseMaterial3D).duplicate() as BaseMaterial3D
+					darker.albedo_color = GRAVEL_COLOUR
+					source = darker
 			var made: Material = material_for(look, source)
 			if clean and made is ShaderMaterial:  # (D672: an umbrella or a parasol: no snow on it)
 				if not _clean_copies.has(made):

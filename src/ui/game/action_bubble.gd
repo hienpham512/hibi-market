@@ -221,6 +221,7 @@ func wish(item_id: String, have: int, need: int, rewards: Array) -> void:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	if Icons.is_line(item_id):
 		pic.material = Icons.glow_material(&"default")
+	Icons._clickable(pic, item_id)  # (D919)
 	item.add_child(pic)
 	var words := VBoxContainer.new()
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -245,6 +246,47 @@ func wish(item_id: String, have: int, need: int, rewards: Array) -> void:
 	col.add_child(gain)
 	_top.add_child(col)
 	_row = null
+
+
+## D914 (the owner: "the window runs off the screen: make a proper one"): several costs at once, compact: "Needs", then
+## each a picture with have / need under it (green once there are enough, red while short), side by side, wrapping.
+func needs(list: Array) -> void:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
+	var ask: Label = UiStyle.label(tr("Needs"), 10, Color(UiPanel.TEXT, 0.7))
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(ask)
+	var flow := HFlowContainer.new()
+	flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	flow.add_theme_constant_override(&"h_separation", 14)
+	flow.add_theme_constant_override(&"v_separation", 8)
+	flow.custom_minimum_size = Vector2(300, 0)
+	for nd: Array in list:
+		var have: int = int(nd[1])
+		var need: int = int(nd[2])
+		var tile := VBoxContainer.new()
+		tile.add_theme_constant_override(&"separation", 2)
+		tile.tooltip_text = Icons.name_of(String(nd[0]))
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(String(nd[0]))
+		pic.custom_minimum_size = Vector2(48, 48)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.mouse_filter = Control.MOUSE_FILTER_PASS
+		Icons._clickable(pic, String(nd[0]))  # (D919: its details on a click, its name on hover)
+		tile.add_child(pic)
+		var n: Label = UiStyle.title("%s / %s" % [_short(have), _short(need)], 11, UiStyle.GOOD if have >= need else Color("ff9c86"))
+		n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tile.add_child(n)
+		flow.add_child(tile)
+	col.add_child(flow)
+	_top.add_child(col)
+	_row = null
+
+
+static func _short(n: int) -> String:
+	return "%.1fk" % (n / 1000.0) if n >= 10000 else str(n)
 
 
 ## A new row of buttons.

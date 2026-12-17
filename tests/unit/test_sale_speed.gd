@@ -24,6 +24,6 @@ func test_seats_are_bought_and_keep_lines_waiting() -> void:  # (polish-01 item 
 	for i: int in 3:
 		backend.submit(BackendRequest.new(&"buy_seat", {"store": "p1"}))
 	assert_eq(backend.submit(BackendRequest.new(&"buy_seat", {"store": "p1"})).error, &"fully_upgraded", "at most four")
-	assert_true(MarketVisitors.SEAT_PATIENCE > 0.0 and MarketVisitors.EAT_ON_SEAT.x >= 6.0 and MarketVisitors.EAT_RESTING.y <= 12.0,
-		"seats add patience; 6–8 s on a seat, 10–12 s resting")
+	assert_true(MarketVisitors.SEAT_PATIENCE > 0.0 and is_equal_approx(MarketVisitors.EAT_ON_SEAT.x, 7.5) and is_equal_approx(MarketVisitors.EAT_RESTING.y, 15.0),
+		"seats add patience; D730: ×1.25: 7.5–10 s on a seat, 12.5–15 s resting")
 	g.free()

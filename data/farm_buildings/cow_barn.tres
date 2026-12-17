@@ -12,6 +12,7 @@ cost = 450
 unlock_level = 4
 models = Array[String](["res://assets/models/world/farm_cow_barn.glb", "res://assets/models/world/farm_cow_barn_lv2.glb", "res://assets/models/world/farm_cow_barn_lv3.glb"])
 icon = "fac_cow_barn"
+model_scale = 0.75
 feed = &"cow_feed"
 product = &"milk"
 seconds = 480

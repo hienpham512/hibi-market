@@ -73,3 +73,4 @@ func _put(model: String, at: Vector3, yaw: float) -> void:
 	n.position = at
 	n.rotation.y = yaw
 	market.set_glows(n, ToonMaterials.apply(n))
+	MeshMerge.merge(n)  # (D955: the quay, piers, warehouse and cargo: one mesh per material each, ~870 pieces before)

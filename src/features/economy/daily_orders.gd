@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim"]:
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -52,6 +52,8 @@ static func measure(state: GameState, what: String, arg: String) -> int:
 			return state.top_level_of(StringName(arg), &"")
 		"staffed":  # (that place has a seller)
 			return 1 if not state.sellers_at(arg, true).is_empty() else 0
+		"job":  # (D903: helpers on that job)
+			return state.staff_on_job(arg)
 		"plots":
 			return state.field_bought.size() + state.paddy_bought.size() + state.extra_plots.size()
 		"fish_kinds":
@@ -60,6 +62,10 @@ static func measure(state: GameState, what: String, arg: String) -> int:
 			return Books.found(state, "animals")
 		"atmosphere":
 			return state.atmosphere
+		"pen_size":  # (D950: how many times that pen was made bigger)
+			return int(state.pen_size.get(arg, 0))
+		"pen_animals":  # (D950: the animals in that pen)
+			return MarketRules.pen(state, arg).size() if state.farm_built.has(arg) else 0
 	return 0
 
 
@@ -75,21 +81,86 @@ static func all_done(state: GameState) -> bool:
 
 ## Seconds left in the list's day.
 static func seconds_left(state: GameState) -> int:
+	if state.day_orders.has("ends"):  # (D928: a list's own 24 minutes, from when it began)
+		return int(state.day_orders.ends) - state.now()
 	return MarketRules.day_start(int(state.day_orders.get("day", today(state))) + 1) - state.now()
+
+
+## D928 (the owner: "the day's end won't affect the challenges' time since a new list can be started: each counts 24
+## minutes from its start to its end"): a list runs LIST_SECONDS from when it was made, whatever the clock or the day.
+const LIST_SECONDS: int = 1440
+
+
+static func running(state: GameState) -> bool:
+	if state.day_orders.is_empty():
+		return false
+	if state.day_orders.has("ends"):
+		return state.now() < int(state.day_orders.ends)
+	return int(state.day_orders.get("day", -1)) == today(state)  # (a list from before: its game day)
 
 
 # --- a new list ------------------------------------------------------------------------------------------------------
 
 func _daily_new(_r: BackendRequest) -> BackendResult:
-	if not game.story_seen.has(-1):
+	if not MarketRules.challenges_open(game):  # (D870: from the twelfth chapter's end, beside the chapters)
 		return BackendResult.refuse("", &"locked")
 	var day: int = today(game)
-	if int(game.day_orders.get("day", -1)) == day:
+	if running(game):  # (D928: the list still has its time)
 		return BackendResult.refuse("", &"already")
 	if bool(game.day_orders.get("done", false)) and not bool(game.day_orders.get("claimed", false)):
 		return BackendResult.refuse("", &"claim_first")  # (a pack earned is never lost to the next day)
+	_log_day()
+	_make_list(day, "")
+	return BackendResult.accept("", {"tasks": game.day_orders.tasks})
+
+
+## D890 (the owner: "an option to start a new challenge list, paying coins and materials, and a little night coins"):
+## today's list done and its pack claimed, another list at once for the same day (it ends with the day), for coins (by
+## the Town level), planks, nails and rope, and a few of the night's coins (fox); each more that day costs more.
+const AGAIN_COINS_A_LEVEL: int = 120
+const AGAIN_ITEMS: Dictionary = {"plank": 4, "nail": 4, "rope": 2}
+const AGAIN_KOKORO: int = 2
+
+
+static func again_price(state: GameState) -> Dictionary:
+	var n: int = int(state.day_orders.get("again", 0)) + 1
+	var items: Dictionary = {}
+	for k: Variant in AGAIN_ITEMS:
+		items[k] = int(AGAIN_ITEMS[k]) * n
+	return {"coins": maxi(500, AGAIN_COINS_A_LEVEL * state.level) * n, "kokoro": AGAIN_KOKORO * n, "items": items}
+
+
+func _daily_again(_r: BackendRequest) -> BackendResult:
+	var d: Dictionary = game.day_orders
+	if not bool(d.get("claimed", false)):  # (D928: today's done and claimed, whenever)
+		return BackendResult.refuse("", &"not_ready")
+	var price: Dictionary = again_price(game)
+	if game.coins < int(price.coins):
+		return BackendResult.refuse("", &"not_enough_coins")
+	if game.fox < int(price.kokoro):  # (the night's coins: the spirits' kitsunebi)
+		return BackendResult.refuse("", &"not_enough_fox")
+	for k: Variant in price.items:
+		if game.count(StringName(String(k))) < int(price.items[k]):
+			return BackendResult.refuse("", &"not_enough_materials")
+	game.coins -= int(price.coins)
+	game.fox -= int(price.kokoro)
+	game.spend("challenges", int(price.coins), int(price.kokoro))
+	for k2: Variant in price.items:
+		game.add_item(StringName(String(k2)), -int(price.items[k2]))
+	var again: int = int(d.get("again", 0)) + 1
+	_log_day()
+	_make_list(today(game), "again%d" % again)
+	game.day_orders["again"] = again
+	return BackendResult.accept("", {"tasks": game.day_orders.tasks, "again": again})
+
+
+## D946: the challenges about decorating (one a list at most).
+const DECOR_KINDS: Array[String] = ["decorate", "furnish", "atmosphere"]
+
+
+func _make_list(day: int, salt: String) -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("daily" + str(day) + str(game.next_uid))
+	rng.seed = hash("daily" + str(day) + str(game.next_uid) + salt)
 	var pool: Array = _candidates(rng)
 	var tasks: Array = []
 	var kinds: Dictionary = {}
@@ -100,22 +171,58 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 		var k: String = String(t.kind)
 		if int(kinds.get(k, 0)) >= (2 if k in ["sell_item", "make_item"] else 1):
 			continue
+		if k in DECOR_KINDS and int(kinds.get("_decor", 0)) >= 1:
+			continue  # (D946: one decorating challenge a list at most: placing decorations, furniture or the atmosphere)
+		if k in DECOR_KINDS:
+			kinds["_decor"] = 1
 		if t.has("measure") and int(kinds.get("_growth", 0)) >= 2:
 			continue  # (D673: two of what the town lacks a day, the rest its everyday trade)
 		if t.has("measure"):
 			kinds["_growth"] = int(kinds.get("_growth", 0)) + 1
 		kinds[k] = int(kinds.get(k, 0)) + 1
 		t["from"] = measure(game, String(t.measure), String(t.item)) if t.has("measure") else int(game.lifetime.get(String(t.key), 0))
+		t["reward"] = _task_reward(rng)  # (D683: each challenge its own reward, anything)
 		t.erase("first")
 		tasks.append(t)
 		if tasks.size() >= TASKS_A_DAY:
 			break
-	game.day_orders = {"day": day, "tasks": tasks, "done": false, "claimed": false}
+	game.day_orders = {"day": day, "tasks": tasks, "done": false, "claimed": false, "start": game.now(), "ends": game.now() + LIST_SECONDS}
 	game.notify()
-	return BackendResult.accept("", {"tasks": tasks})
 
 
 ## Every challenge the player can do now, each a target sized to their level: [{kind, key, item, target}].
+## D744 (the owner: "it's a seasonal good that doesn't fit the season"): a crop whose season it isn't, with not enough
+## stored for the task, is never asked for (sold or grown); nor what a crop out of season is made from.
+## D937 (the owner: "tasks should not ask for goods out of season: fix it in every task and order"): only what can be
+## grown or made this season (its ingredients too: OrderRules.in_season), stored or not. (The season was compared as
+## "Spring" against the items' "spring": never equal, so a good passed only when enough was stored.)
+func _in_season(id: String, _need: int = 0) -> bool:
+	var it: ItemData = game.items.get(StringName(id)) as ItemData
+	if it == null:
+		return false
+	return String(it.season) == "all" or OrderRules.in_season(game, it)
+
+
+## D758 (the owner: "why does the number keep going up? It should depend on the level, the shops, the staff and the
+## citizens the player has"; 2029 asked, 364 sold the day before): about a day's sales for what the town has: each
+## selling shop (4 + level / 2), each seller there 3 more, each citizen 1 (a family: only its shops and their sellers);
+## the owner's town (26 shops, ~50 sellers, 24 citizens, level 13) about 430, a little over a good day (364).
+static func sell_target(state: GameState, family: String = "") -> int:
+	var lv: int = maxi(state.level, 1)
+	var shops: int = 0
+	var sellers: int = 0
+	for slot: Variant in state.lots:
+		var t: TownBuildingData = state.lot_type(StringName(String(slot)))
+		if t == null or t.kind != TownBuildingData.Kind.SHOP:
+			continue
+		if not family.is_empty() and String(t.sells) != family:
+			continue
+		shops += 1
+		sellers += state.sellers_at(String(slot), true).size()
+	var people: int = mini(state.housing(), GameState.MAX_CITIZENS) if family.is_empty() else 0
+	return maxi(20 if family.is_empty() else 10, shops * (4 + lv / 2) + sellers * 3 + people)
+
+
 func _candidates(rng: RandomNumberGenerator) -> Array:
 	var lv: int = maxi(game.level, 1)
 	var out: Array = []
@@ -128,20 +235,22 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		if String(k).begins_with("sold_item_") and int(life[k]) > 0:
 			sold.append(String(k).trim_prefix("sold_item_"))
 	sold.shuffle()
-	for id: String in sold.slice(0, 3):
+	var picked: int = 0
+	for id: String in sold:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
-		if it != null:
-			add.call("sell_item", "sold_item_" + id, id, clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4), 2)
+		if it == null or picked >= 3:
+			continue
+		var n: int = clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4)
+		if not _in_season(id, n) or String(it.store) == "imported":
+			continue  # (D744: out of season and not enough stored; D752, the owner: "not imported goods: rare and hard")
+		add.call("sell_item", "sold_item_" + id, id, n, 2)
+		picked += 1
 	for k: Variant in life:
-		if String(k).begins_with("sold_in_") and int(life[k]) > 20:
+		if String(k).begins_with("sold_in_") and int(life[k]) > 20 and String(k) != "sold_in_imported":  # (D752)
 			# (D681: sized to how many places of that kind the town has: a street of vegetable stalls sells far more)
 			var fam: String = String(k).trim_prefix("sold_in_")
-			var places: int = 0
-			for slot: Variant in game.lots:
-				if game.family_of(String(slot)) == fam:
-					places += 1
-			add.call("sell_family", String(k), fam, (20 + lv * 4) * maxi(1, places) + rng.randi_range(0, 15))
-	add.call("sell_any", "sell", "", (40 + lv * 6) * maxi(1, game.lots.size() / 2) + rng.randi_range(0, 30), 1)  # (D681: by the town's size)
+			add.call("sell_family", String(k), fam, sell_target(game, fam) + rng.randi_range(0, 10))
+	add.call("sell_any", "sell", "", sell_target(game) + rng.randi_range(0, 20), 1)  # (D758: what the town can sell in a day)
 	add.call("earn", "sales_coins", "", (1200 + lv * 260) / 100 * 100)
 	# making, growing
 	var made: Array = []
@@ -154,9 +263,9 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 			grown.append(key.trim_prefix("grow_"))
 	made.shuffle()
 	grown.shuffle()
-	for id: String in made.slice(0, 2):
+	for id: String in made.filter(func(g: String) -> bool: return _in_season(g)).slice(0, 2):  # (D937: made from what grows now)
 		add.call("make_item", "make_" + id, id, rng.randi_range(3, 6) + lv / 4)
-	for id: String in grown.slice(0, 1):
+	for id: String in grown.filter(func(g: String) -> bool: return _in_season(g)).slice(0, 1):  # (D744: only what grows now)
 		add.call("grow_item", "grow_" + id, id, rng.randi_range(12, 24) + lv)
 	# the waters, the woods, the ships, the customers
 	if not game.waters_open.is_empty():
@@ -191,8 +300,12 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 	for d: FarmBuildingData in MarketRules.farm_buildings():  # (a farm building of a kind not built yet)
 		if d.unlock_level <= lv and measure(game, "farm_built", String(d.id)) == 0:
 			grow.call("build_farm", "farm_built", String(d.id), 1)
+	var buildable: Dictionary = {}  # (D748, the owner: "there is nothing called a goods stall": only kinds a shop piece builds)
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.town != &"" and not d.fixed:
+			buildable[String(d.town)] = true
 	for t: TownBuildingData in game.town_types.values():  # (a kind of shop, restaurant or attraction not built yet)
-		if t.kind != TownBuildingData.Kind.HOME and t.unlock_level <= lv and game.built_now(String(t.id)) == 0:
+		if t.kind != TownBuildingData.Kind.HOME and t.unlock_level <= lv and game.built_now(String(t.id)) == 0 and buildable.has(String(t.id)):
 			grow.call("build_town", "town_built", String(t.id), 1)
 	for t: TownBuildingData in game.town_types.values():  # (one standing, below its top level: one level more)
 		var at: int = game.top_level_of(t.id, &"")
@@ -202,23 +315,201 @@ func _growth(out: Array, rng: RandomNumberGenerator) -> void:
 		var lt: TownBuildingData = game.lot_type(StringName(String(slot)))
 		if lt != null and lt.kind == TownBuildingData.Kind.SHOP and game.sellers_at(String(slot), true).is_empty():
 			grow.call("hire_seller", "staffed", String(slot), 1)
+	if lv >= 5:  # (D903: a farm job with work to do and nobody on it: a helper there)
+		var has_work: Dictionary = {"fields": true, "orchard": not game.orchard.is_empty(),
+			"animals": game.farm_built.keys().any(func(k: Variant) -> bool: return MarketRules.ANIMALS.has(MarketRules.base_of(String(k)))),
+			"factories": true, "orders": not game.orders.is_empty()}
+		for job: String in has_work:
+			if bool(has_work[job]) and game.staff_on_job(job) == 0:
+				grow.call("hire_job", "job", job, 1)
 	grow.call("plots", "plots", "", 2)
+	# D950 (the owner: "the challenges can ask to expand an animal pen or buy more animals, only when possible"): one pen
+	# whose next size the town's level allows; one with room for more animals (as many as it has room for, 1-3)
+	var pens: Array = game.farm_built.keys().filter(func(k: Variant) -> bool: return MarketRules.ANIMALS.has(String(k)))
+	pens.shuffle()
+	for pk: Variant in pens:
+		var nxt: Dictionary = MarketRules.next_pen_step(game, String(pk))
+		if not nxt.is_empty() and lv >= int(nxt.level):
+			grow.call("expand_pen", "pen_size", String(pk), 1)  # (counted from where it is: one step bigger)
+			break
+	for pk2: Variant in pens:
+		var room: int = MarketRules.pen_capacity(game, String(pk2)) - MarketRules.pen(game, String(pk2)).size()
+		if room > 0:
+			grow.call("buy_animals", "pen_animals", String(pk2), mini(room, rng.randi_range(1, 3)))  # (that many more)
+			break
 	if not game.waters_open.is_empty():
 		grow.call("new_fish", "fish_kinds", "", 1)
 	grow.call("new_animal", "animal_kinds", "", 1)
 	grow.call("atmosphere", "atmosphere", "", 5 + lv / 2)
-	out.append({"kind": "decorate", "key": "place_decor", "item": "", "target": rng.randi_range(3, 6), "first": 2 if rng.randf() < 0.5 else 0})
-	if int(game.lifetime.get("furniture", 0)) > 0 or lv >= 6:
-		out.append({"kind": "furnish", "key": "furniture", "item": "", "target": rng.randi_range(2, 4)})
+	# (D946, the owner: "fewer decoration tasks in the challenges"): now and then, a few, never put first
+	if rng.randf() < 0.35:
+		out.append({"kind": "decorate", "key": "place_decor", "item": "", "target": rng.randi_range(1, 3)})
+	if (int(game.lifetime.get("furniture", 0)) > 0 or lv >= 6) and rng.randf() < 0.35:
+		out.append({"kind": "furnish", "key": "furniture", "item": "", "target": rng.randi_range(1, 2)})
+
+
+# --- D683 (the owner: "a reward for each too, not just coins: it can be anything") ----------------------------------
+
+## D688: the list that ends goes into the challenges' book: how many were done, the pack it gave.
+func _log_day() -> void:
+	var d: Dictionary = game.day_orders
+	if d.is_empty() or d.get("logged", false):
+		return
+	var tasks: Array = d.get("tasks", [])
+	var done: int = tasks.filter(func(t: Dictionary) -> bool: return progress(game, t) >= int(t.target)).size()
+	game.day_log.push_front({"day": int(d.get("day", 0)), "done": done, "of": tasks.size(), "pack": String(d.get("pack", ""))})
+	if game.day_log.size() > 30:
+		game.day_log.resize(30)
+	d["logged"] = true
+
+
+## A challenge's own reward: kokorozuke, materials, seeds, a farm item (fertilizer, a fish trap), a land deed (rare) or a
+## decoration; {kind, id, n}.
+func _task_reward(rng: RandomNumberGenerator) -> Dictionary:
+	var lv: int = maxi(game.level, 1)
+	var roll: float = rng.randf()
+	if roll < 0.2:
+		return {"kind": "kokoro", "id": "kokorozuke", "n": rng.randi_range(5, 12)}
+	if roll < 0.45:
+		var mats: Array = game.items.values().filter(func(i: ItemData) -> bool: return i.kind == ItemData.Kind.MATERIAL and i.unlock_level <= lv and i.id != &"land_deed")
+		if not mats.is_empty():
+			var m: ItemData = mats[rng.randi() % mats.size()]
+			return {"kind": "item", "id": String(m.id), "n": rng.randi_range(3, 8)}
+	if roll < 0.65:
+		var crops: Array = game.items.values().filter(func(i: ItemData) -> bool: return i.kind == ItemData.Kind.CROP and i.unlock_level <= lv and not i.rare)
+		if not crops.is_empty():
+			var c: ItemData = crops[rng.randi() % crops.size()]
+			return {"kind": "seeds", "id": String(c.id), "n": rng.randi_range(5, 10)}
+	if roll < 0.8:
+		var fi: Array = ["fertilizer", "fish_trap"].filter(func(id: String) -> bool: return game.farm_item_types.has(StringName(id)))
+		if not fi.is_empty():
+			return {"kind": "farm_item", "id": String(fi[rng.randi() % fi.size()]), "n": rng.randi_range(1, 3)}
+	if roll < 0.82:  # (D712: rarer: the town hall issues deeds)
+		return {"kind": "item", "id": "land_deed", "n": 1}
+	var catalog := load("res://data/catalog/catalog.tres") as DecorCatalog
+	if catalog != null:
+		var cheap: Array = catalog.entries.filter(func(e: Dictionary) -> bool:
+			return String(e.kind) == "decor" and int(e.get("unlock", 1)) <= lv and int(e.cost) <= 90)
+		if not cheap.is_empty():
+			return {"kind": "decor", "id": String((cheap[rng.randi() % cheap.size()] as Dictionary).model), "n": 1}
+	return {"kind": "kokoro", "id": "kokorozuke", "n": 8}
+
+
+func _daily_task_claim(r: BackendRequest) -> BackendResult:
+	var i: int = int(r.payload.get("index", -1))
+	var tasks: Array = game.day_orders.get("tasks", [])
+	if i < 0 or i >= tasks.size():
+		return BackendResult.refuse("", &"bad_request")
+	var t: Dictionary = tasks[i]
+	if bool(t.get("claimed", false)) or progress(game, t) < int(t.target) or not t.has("reward"):
+		return BackendResult.refuse("", &"not_ready")
+	var rw: Dictionary = t.reward
+	var n: int = int(rw.n)
+	match String(rw.kind):
+		"kokoro":
+			game.fox += n
+		"item":
+			game.add_item(StringName(String(rw.id)), n)
+		"seeds":
+			game.seeds[String(rw.id)] = int(game.seeds.get(String(rw.id), 0)) + n
+		"farm_item":
+			game.farm_items[String(rw.id)] = int(game.farm_items.get(String(rw.id), 0)) + n
+		"decor":
+			game.decor_owned[String(rw.id)] = int(game.decor_owned.get(String(rw.id), 0)) + n
+	t["claimed"] = true
+	game.notify()
+	return BackendResult.accept("", {"reward": rw})
 
 
 # --- finished in time, and the pack --------------------------------------------------------------------------------------
 
 ## Done within its day: marked so (the pack can be opened even after the day turns).
+## D749 (the owner: "even with the shop built, I can't finish this task"): a Build challenge made before D748 for a kind
+## no shop piece builds (the old "goods stall") is swapped for a kind that can be built and isn't yet (its reward kept).
+func _daily_fix(_r: BackendRequest) -> BackendResult:
+	var buildable: Dictionary = {}
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.town != &"" and not d.fixed:
+			buildable[String(d.town)] = true
+	var tasks: Array = game.day_orders.get("tasks", [])
+	var fixed: int = 0
+	for t: Variant in tasks:  # (D758: a day's sales target asked of an old day, brought down to what the town can sell)
+		var sd: Dictionary = t
+		var fam_now: String = String(sd.get("item", "")) if String(sd.get("kind", "")) == "sell_family" else ""
+		if String(sd.get("kind", "")) in ["sell_any", "sell_family"]:
+			var fair: int = sell_target(game, fam_now) + 20
+			if int(sd.get("target", 0)) > fair:
+				sd["target"] = fair
+				fixed += 1
+	for t: Variant in tasks:  # (D752: a Sell challenge for an imported good: another good the player has sold, in season)
+		var st: Dictionary = t
+		var sit: ItemData = game.items.get(StringName(String(st.get("item", "")))) as ItemData
+		if String(st.get("kind", "")) != "sell_item" or sit == null or String(sit.store) != "imported":
+			continue
+		var other: String = ""
+		for k: Variant in game.lifetime:
+			var cand: String = String(k).trim_prefix("sold_item_")
+			var cit: ItemData = game.items.get(StringName(cand)) as ItemData
+			if String(k).begins_with("sold_item_") and cit != null and String(cit.store) != "imported" and _in_season(cand) \
+					and not tasks.any(func(o: Variant) -> bool: return String((o as Dictionary).get("item", "")) == cand):
+				other = cand
+				break
+		if other.is_empty():
+			st["target"] = 0
+		else:
+			st["item"] = other
+			st["key"] = "sold_item_" + other
+			st["from"] = int(game.lifetime.get("sold_item_" + other, 0))
+		fixed += 1
+	# D937: a list made before (a Sell, Make or Grow challenge for a good out of season, not yet done): another good of
+	# that kind the player has sold, made or grown before, in season; none: the challenge is dropped (target 0)
+	var prefixes: Dictionary = {"sell_item": "sold_item_", "make_item": "make_", "grow_item": "grow_"}
+	for t: Variant in tasks:
+		var so: Dictionary = t
+		var pre: String = String(prefixes.get(String(so.get("kind", "")), ""))
+		if pre.is_empty() or _in_season(String(so.get("item", ""))) or bool(so.get("claimed", false)) or progress(game, so) >= int(so.get("target", 0)):
+			continue
+		var swap: String = ""
+		for k: Variant in game.lifetime:
+			var cand: String = String(k).trim_prefix(pre)
+			var cit: ItemData = game.items.get(StringName(cand)) as ItemData
+			if String(k).begins_with(pre) and int(game.lifetime[k]) > 0 and cit != null and String(cit.store) != "imported" \
+					and _in_season(cand) and not tasks.any(func(o: Variant) -> bool: return String((o as Dictionary).get("item", "")) == cand):
+				swap = cand
+				break
+		if swap.is_empty():
+			so["target"] = 0
+		else:
+			so["item"] = swap
+			so["key"] = pre + swap
+			so["from"] = int(game.lifetime.get(pre + swap, 0))
+		fixed += 1
+	for t: Variant in tasks:
+		var task: Dictionary = t
+		if String(task.get("kind", "")) != "build_town" or buildable.has(String(task.get("item", ""))):
+			continue
+		var pick: String = ""
+		for tt: TownBuildingData in game.town_types.values():
+			if buildable.has(String(tt.id)) and tt.unlock_level <= game.level and game.built_now(String(tt.id)) == 0 \
+					and tt.kind != TownBuildingData.Kind.HOME and not tasks.any(func(o: Variant) -> bool: return String((o as Dictionary).get("item", "")) == String(tt.id)):
+				pick = String(tt.id)
+				break
+		if pick.is_empty():  # (every kind built already: the task counts as done)
+			task["target"] = 0
+		else:
+			task["item"] = pick
+			task["from"] = measure(game, String(task.get("measure", "town_built")), pick)
+		fixed += 1
+	if fixed == 0:
+		return BackendResult.refuse("", &"bad_request")
+	game.notify()
+	return BackendResult.accept("", {"fixed": fixed})
+
+
 func _daily_check(_r: BackendRequest) -> BackendResult:
 	if game.day_orders.is_empty() or bool(game.day_orders.get("done", false)):
 		return BackendResult.refuse("", &"bad_request")
-	if int(game.day_orders.get("day", -1)) != today(game) or not all_done(game):
+	if not running(game) or not all_done(game):  # (D928: within the list's own time)
 		return BackendResult.refuse("", &"not_ready")
 	game.day_orders["done"] = true
 	game.notify()
@@ -254,7 +545,7 @@ func _daily_claim(_r: BackendRequest) -> BackendResult:
 	for id: String in mats.slice(0, 2 + k):
 		items[id] = rng.randi_range(3, 5) * k
 	if kind == "grand":
-		items["land_deed"] = 2
+		items["land_deed"] = 1
 	for id: Variant in items:
 		game.add_item(StringName(String(id)), int(items[id]))
 	var decor: Array = []
@@ -268,6 +559,7 @@ func _daily_claim(_r: BackendRequest) -> BackendResult:
 			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 			decor.append(model)
 	game.day_orders["claimed"] = true
+	game.day_orders["pack"] = kind
 	game.record(&"daily_pack")
 	game.notify()
 	return BackendResult.accept("", {"pack": kind, "coins": coins, "kokoro": kokoro, "items": items, "decor": decor})

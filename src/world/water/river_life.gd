@@ -12,7 +12,7 @@ const KOI: Array[String] = ["res://assets/models/world/koi_a.glb", "res://assets
 const LOTUS: Array[String] = ["res://assets/models/world/lotus_cluster_a.glb", "res://assets/models/world/lotus_cluster_b.glb",
 	"res://assets/models/world/lotus_cluster_c.glb"]
 const WEEDS: Array[String] = ["res://assets/models/world/weed_clump_a.glb", "res://assets/models/world/weed_clump_b.glb"]
-const DUCK: String = "res://assets/models/world/duck_a.glb"
+const DUCK: String = "res://assets/models/animals/mallard_a.glb"  # (D700: the owner's mallard, not the old blob duck)
 ## Polish-02 #35 (the owner: "the right water for the right life: no koi in the sea; lotus only in fresh water; sea
 ## plants"): the sea has its own fish and weed, and wakame drying on racks along its beach.
 const SEA_FISH: Array[String] = ["res://assets/models/world/sea_tai_a.glb", "res://assets/models/world/sea_aji_a.glb"]
@@ -137,12 +137,38 @@ func _place_plant(path: String, at: Vector3, s: float, rng: RandomNumberGenerato
 	n.rotation.y = rng.randf() * TAU
 	n.scale = Vector3.ONE * s
 	ToonMaterials.apply(n)
+	# D955 (the owner: "do the mesh merging too"): a plant was every leaf its own mesh, moved one by one for its sway
+	# (a lotus cluster 170-352 meshes: ~7,300 of the market's 12,300 pieces drawn): now its leaves sway in the shader
+	# (the toon shader's wind, by height: pads on the water barely, flowers and weeds more) and the plant is joined into
+	# one mesh per material
+	var sway: float = SWAY_WEED if path.contains("weed") or path.contains("kelp") or path.contains("eelgrass") else SWAY_LOTUS
+	for g0: Node in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := g0 as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for si: int in mi.mesh.get_surface_count():
+			var m: Material = mi.get_active_material(si)
+			if m is ShaderMaterial:
+				mi.set_surface_override_material(si, _swaying(m as ShaderMaterial, sway))
+	MeshMerge.merge(n)
 	for g: Node in n.find_children("*", "GeometryInstance3D", true, false):  # (D215: water plants cast no shadow)
 		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		(g as GeometryInstance3D).visibility_range_end = PLANT_RANGE  # (D456: ~7,000 of the market's meshes)
-	var life := PondLife.new()
-	n.add_child(life)
-	life.animate_only(n, 0.0)
+		(g as GeometryInstance3D).visibility_range_end = PLANT_RANGE  # (D456)
+
+
+## D955: how much a river plant sways in the shader's wind.
+const SWAY_LOTUS: float = 0.035
+const SWAY_WEED: float = 0.08
+static var _sway_copies: Dictionary = {}  # "material id|amount" -> its swaying copy, shared by every plant
+
+
+static func _swaying(m: ShaderMaterial, amount: float) -> ShaderMaterial:
+	var key: String = "%d|%s" % [m.get_instance_id(), amount]
+	if not _sway_copies.has(key):
+		var copy := m.duplicate() as ShaderMaterial
+		copy.set_shader_parameter(&"sway_amount", amount)
+		_sway_copies[key] = copy
+	return _sway_copies[key]
 
 
 func _add_swimmer(path: String, anchor: Vector3, radius: float, rng: RandomNumberGenerator, depth: float, is_duck: bool) -> void:
@@ -157,9 +183,18 @@ func _add_swimmer(path: String, anchor: Vector3, radius: float, rng: RandomNumbe
 	else:
 		for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
 			(mi as MeshInstance3D).material_override = _koi_material
-			(mi as MeshInstance3D).set_instance_shader_parameter(&"phase", rng.randf() * TAU)
+		# (D957: a koi's 7 parts (body, fins, eyes) one mesh: 90 koi were ~630 pieces drawn; the swim is in the shader, by
+		# the vertex's place along the body, the same in the joined mesh)
+		MeshMerge.merge(f)
+		var phase: float = rng.randf() * TAU
+		for mi2: Node in f.find_children("*", "MeshInstance3D", true, false):
+			if (mi2 as MeshInstance3D).material_override == null and (mi2 as MeshInstance3D).mesh != null \
+					and (mi2 as MeshInstance3D).mesh.surface_get_material(0) == null:
+				(mi2 as MeshInstance3D).material_override = _koi_material
+			(mi2 as MeshInstance3D).set_instance_shader_parameter(&"phase", phase)
 	var ways := Vector4(rng.randf_range(0.05, 0.11), rng.randf_range(0.07, 0.13), rng.randf() * TAU, rng.randf_range(0.7, 1.2))
-	_swimmers.append([f, anchor, radius, ways, depth, is_duck])
+	# (D953: its meshes found once, not every frame)
+	_swimmers.append([f, anchor, radius, ways, depth, is_duck, [] if is_duck else f.find_children("*", "MeshInstance3D", true, false)])
 
 
 func _process(delta: float) -> void:
@@ -182,7 +217,7 @@ func _process(delta: float) -> void:
 			f.rotation.x = sin(_time * 1.7 + w.z) * 0.04
 		else:
 			var pace: float = d.length() / 0.1
-			for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
+			for mi: Node in (s[6] as Array):
 				(mi as MeshInstance3D).set_instance_shader_parameter(&"speed", clampf(pace * 1.6, 0.5, 1.8))
 
 

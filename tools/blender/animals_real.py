@@ -390,6 +390,22 @@ def white_hare_a():
     finish("white_hare_a")
 
 
+def amami_hare_a():
+    """D840: the Amami rabbit, the island's rare wild rabbit: dark chocolate fur, short round ears, small eyes, stocky,
+    short legs and long claws."""
+    quad(dict(seed=840, L=0.46, H=0.24, R=0.13, lr=0.03, nl=0.04, nu=0.1, hr=0.09, ml=0.03, fur=rgb(62, 44, 32), belly=rgb(84, 62, 46),
+              ears="long", eartip=rgb(40, 28, 20), tail="tuft", nose=rgb(120, 86, 70), leg=rgb(48, 34, 26)))
+    finish("amami_hare_a")
+
+
+def umineko_a():
+    """D840: an umineko (black-tailed gull) on the island's shore: white head and breast, slate-grey back and wings, a
+    yellow bill tipped red and black, yellow legs, a black band on the tail."""
+    bird(dict(seed=841, L=0.38, H=0.36, body=rgb(244, 244, 242), wing=rgb(108, 116, 128), beak=rgb(236, 206, 70),
+              leg=rgb(230, 196, 70), tail="short", tail_c=rgb(36, 36, 40), neck=0.1, head_c=rgb(248, 248, 246)))
+    finish("umineko_a")
+
+
 # --- bugs --------------------------------------------------------------------------------------------------------------
 
 def bug(s):
@@ -463,7 +479,7 @@ def bug_firefly_a():
 
 
 ITEMS = {f.__name__: f for f in (a01_chicken, a02_cow, a03_shiba, a04_cat, a05_duck, a06_heron, a07_goat, a08_sheep, a09_rabbit,
-                                   hare_a, serow_a, tanuki_a, fox_a, deer_a, squirrel_a, macaque_a, boar_piglet_a, white_hare_a,
+                                   hare_a, serow_a, tanuki_a, amami_hare_a, umineko_a, fox_a, deer_a, squirrel_a, macaque_a, boar_piglet_a, white_hare_a,
                                    bug_butterfly_a, bug_swallowtail_a, bug_dragonfly_a, bug_beetle_a, bug_cricket_a, bug_firefly_a)}
 
 

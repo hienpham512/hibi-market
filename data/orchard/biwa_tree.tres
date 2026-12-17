@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"biwa_tree"
+display_name = "Loquat tree"
+fruit = &"biwa"
+sapling_cost = 160
+unlock_level = 11
+first_seconds = 2100
+regrow_seconds = 1000
+fruit_count = 5
+model = "res://assets/models/world/tree_biwa_a.glb"
+kind = "fruit_tree"
+care = &"worms"

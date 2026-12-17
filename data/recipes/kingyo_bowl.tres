@@ -6,7 +6,7 @@
 script = ExtResource("1_s")
 id = &"kingyo_bowl"
 workshop = &""
-inputs = {"clay": 2, "carp": 1, "koke": 1}
+inputs = {"carp": 1, "charcoal": 2, "dye": 1}
 output = &"kingyo_bowl"
 seconds = 60
 unlock_level = 8

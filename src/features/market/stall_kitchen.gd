@@ -18,8 +18,45 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"cook", &"plate", &"buy_seat"]:
+	for action: StringName in [&"cook", &"plate", &"buy_seat", &"dish_order"]:
 		backend.register(action, Callable(self, "_" + String(action)))
+
+
+## D767 (the owner: "restaurants like this should have the numbered list too: what is first, and on sale, sells
+## first"): a kitchen's dishes in the player's order (kept in its setup's order, as a shelf's goods are; the dishes not
+## placed yet after them), unlocked ones only.
+static func dish_order(state: GameState, store: String) -> Array[String]:
+	var t: TownBuildingData = state.lot_type(StringName(store))
+	var out: Array[String] = []
+	if t == null:
+		return out
+	var known: Array[String] = []
+	for r: RecipeData in recipes_for(state, t.id):
+		if r.unlock_level <= state.level and not known.has(String(r.output)):
+			known.append(String(r.output))
+	for id: Variant in (state.setups.get(store, {}) as Dictionary).get("order", []):
+		if known.has(String(id)) and not out.has(String(id)):
+			out.append(String(id))
+	for id: String in known:
+		if not out.has(id):
+			out.append(id)
+	return out
+
+
+## dish_order {store, item}: that dish first in the kitchen's list.
+func _dish_order(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var item := String(r.payload.get("item", ""))
+	var order: Array[String] = dish_order(game, store)
+	if not order.has(item):
+		return BackendResult.refuse("", &"bad_request")
+	order.erase(item)
+	order.push_front(item)
+	var setup: Dictionary = game.setups.get(store, {"order": [], "qty": {}})
+	setup["order"] = order
+	game.setups[store] = setup
+	game.notify()
+	return BackendResult.accept("", {"order": order})
 
 
 ## The recipes a stall of this town type cooks, unlocked first then by level.

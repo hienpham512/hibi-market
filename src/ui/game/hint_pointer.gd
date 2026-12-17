@@ -30,16 +30,47 @@ func _draw() -> void:
 		return
 	var r: Rect2 = target.get_global_rect()
 	r.position -= get_global_rect().position
+	var pulse: float = 0.5 + 0.5 * sin(_t * 3.2)
+	# D964 (the owner: "make the pointer and the suggested button look better, fitting the game"): the lantern-night
+	# look: a soft warm halo shaped to the button (round, a pill, a card), breathing, with a crisp cream edge
+	var corner: float = minf(r.size.x, r.size.y) * 0.5 if minf(r.size.x, r.size.y) < 64.0 else 14.0  # (a card: soft corners)
+	for i: int in 4:
+		var grow: float = 3.0 + i * 4.0 + pulse * 3.0
+		_rounded(r.grow(grow), corner + grow, Color(AMBER, (0.42 - i * 0.09) * (0.65 + 0.35 * pulse)), 4.0)
+	_rounded(r.grow(2.0), corner + 2.0, Color(CREAM, 0.85), 2.0)
+	# the arrow: rounded, outlined in sumi brown, cream to amber, its soft shadow under it; bobbing gently
+	var bob: float = sin(_t * 3.0) * 6.0
 	var c: Vector2 = r.get_center()
-	var radius: float = maxf(r.size.x, r.size.y) * 0.5 + 6.0
-	var pulse: float = 0.5 + 0.5 * sin(_t * 4.0)
-	draw_arc(c, radius + pulse * 4.0, 0.0, TAU, 48, Color(GOLD, 0.35 + 0.3 * pulse), 4.0, true)
-	draw_arc(c, radius + 10.0 + pulse * 6.0, 0.0, TAU, 48, Color(GOLD, 0.15), 6.0, true)
-	var tip := Vector2(c.x, r.position.y - 6.0 - absf(sin(_t * 3.2)) * 10.0)
-	if tip.y < 40.0:  # (no room above: the arrow points up from under it)
-		tip = Vector2(c.x, r.end.y + 6.0 + absf(sin(_t * 3.2)) * 10.0)
-		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-14, 20), tip + Vector2(-5, 20), tip + Vector2(-5, 36),
-			tip + Vector2(5, 36), tip + Vector2(5, 20), tip + Vector2(14, 20)]), GOLD)
-	else:
-		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-14, -20), tip + Vector2(-5, -20), tip + Vector2(-5, -36),
-			tip + Vector2(5, -36), tip + Vector2(5, -20), tip + Vector2(14, -20)]), GOLD)
+	var up: bool = r.position.y - 64.0 < 20.0  # (no room above: under it, pointing up)
+	var tip := Vector2(c.x, (r.end.y + 10.0 + bob) if up else (r.position.y - 10.0 + bob))
+	var d: float = 1.0 if up else -1.0  # (the way from the tip into the arrow's body)
+	var pts := PackedVector2Array([tip, tip + Vector2(-17, 21 * d), tip + Vector2(-7, 21 * d), tip + Vector2(-7, 42 * d),
+		tip + Vector2(7, 42 * d), tip + Vector2(7, 21 * d), tip + Vector2(17, 21 * d)])
+	var shadow := PackedVector2Array()
+	for p: Vector2 in pts:
+		shadow.append(p + Vector2(2.5, 3.5))
+	draw_colored_polygon(shadow, Color(0, 0, 0, 0.28))
+	draw_polyline(pts + PackedVector2Array([pts[0]]), INK, 5.0, true)
+	var cols := PackedColorArray()
+	for p: Vector2 in pts:
+		cols.append(CREAM.lerp(AMBER, clampf(absf(p.y - tip.y) / 42.0, 0.0, 1.0)))
+	draw_polygon(pts, cols)
+	draw_polyline(pts + PackedVector2Array([pts[0]]), Color(INK, 0.9), 2.0, true)
+
+
+const AMBER: Color = Color(1.0, 0.66, 0.30)
+const CREAM: Color = Color(1.0, 0.95, 0.80)
+const INK: Color = Color(0.22, 0.13, 0.08)
+var _box: StyleBoxFlat
+
+
+## An outline with rounded corners (a circle round a round button, a pill round a tab, soft corners round a card).
+func _rounded(rect: Rect2, radius: float, colour: Color, width: float) -> void:
+	if _box == null:
+		_box = StyleBoxFlat.new()
+		_box.draw_center = false
+		_box.anti_aliasing = true
+	_box.border_color = colour
+	_box.set_border_width_all(int(width))
+	_box.set_corner_radius_all(int(minf(radius, minf(rect.size.x, rect.size.y) * 0.5)))
+	draw_style_box(_box, rect)

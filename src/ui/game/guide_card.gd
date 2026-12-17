@@ -11,10 +11,13 @@ var lines: PackedStringArray = []
 
 
 func _ready() -> void:
+	# D978 (the owner: "this kind of card may pop up over the current window, with a darker background, without closing
+	# it"): it shows over the window it came with (never stacked: the window stays open behind a darker shade)
+	set_meta(&"modal_free", true)
 	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 40
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.03, 0.08, 0.3)
+	shade.color = Color(0.02, 0.02, 0.06, 0.62)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:

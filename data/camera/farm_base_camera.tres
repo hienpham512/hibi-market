@@ -8,4 +8,4 @@ max_distance = 80.0
 fov = 30.0
 pitch_far = 55.0
 pitch_near = 40.0
-bounds = Rect2(-46, -36, 92, 70)
+bounds = Rect2(-70, -50, 140, 150)

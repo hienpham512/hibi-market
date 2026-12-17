@@ -48,6 +48,8 @@ const ACTION_FACES: Dictionary[StringName, int] = {
 const ACTION_LOOKS: Dictionary[StringName, Vector2] = {&"look": Vector2(0.0, 0.7)}
 
 @export var model_scene: PackedScene
+## D834: the model's colour texture replaced by this one (its own clothes on a shared body), null: the model's own.
+var colour_texture: Texture2D
 ## The animal form (spirits), or null.
 @export var animal_scene: PackedScene
 @export var shown: Shown = Shown.ALWAYS
@@ -308,15 +310,21 @@ func _process(delta: float) -> void:
 ## walking"): `thing`, inside `container` (the old placement by the body, kept for those without hands), goes into the
 ## right hand instead when the character has one (HandHold), the arm raised to hold it; when `container` goes, the hand
 ## lets go. `size`: its scale in the world; `offset` from the hand; `high`: the forearm up (an umbrella).
-func hold_item(container: Node3D, thing: Node3D, size: float = 1.0, offset: Vector3 = Vector3.ZERO, high: bool = false) -> void:
+## D715: `hand` "" picks one: the right when it is free, else the left (an umbrella in the right: the good in the left).
+func hold_item(container: Node3D, thing: Node3D, size: float = 1.0, offset: Vector3 = Vector3.ZERO, high: bool = false,
+		hand: String = "") -> HandHold:
 	if not is_node_ready():
-		ready.connect(func() -> void: hold_item(container, thing, size, offset, high), CONNECT_ONE_SHOT)
-		return
+		ready.connect(func() -> void: hold_item(container, thing, size, offset, high, hand), CONNECT_ONE_SHOT)
+		return null
 	if not is_instance_valid(container) or not is_instance_valid(thing):
-		return
-	var h: HandHold = HandHold.of(self, model)
+		return null
+	var side: String = hand
+	if side.is_empty():
+		var right: HandHold = HandHold.of(self, model, "r")
+		side = "l" if right != null and right.held() != null and HandHold.of(self, model, "l") != null else "r"
+	var h: HandHold = HandHold.of(self, model, side)
 	if h == null:
-		return  # (no hands: it stays where it was put)
+		return null  # (no hands: it stays where it was put)
 	var keep_turn: Vector3 = thing.rotation
 	if thing.get_parent() != null:
 		thing.get_parent().remove_child(thing)
@@ -326,6 +334,7 @@ func hold_item(container: Node3D, thing: Node3D, size: float = 1.0, offset: Vect
 	container.tree_exiting.connect(func() -> void:
 		if is_instance_valid(h) and h.held() == thing:
 			h.release())
+	return h
 
 
 func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
@@ -334,6 +343,15 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 	form.model.name = form_name
 	form.size = size
 	add_child(form.model)
+	if colour_texture != null:  # (D834: repainted before the toon look is made from it)
+		for node0: Node in form.model.find_children("*", "MeshInstance3D", true, false):
+			var mi0 := node0 as MeshInstance3D
+			for surface0: int in mi0.mesh.get_surface_count():
+				var m0 := mi0.get_active_material(surface0) as BaseMaterial3D
+				if m0 != null and m0.albedo_texture != null and not String(m0.resource_name).to_lower().contains("face"):
+					var copy0 := m0.duplicate() as BaseMaterial3D
+					copy0.albedo_texture = colour_texture
+					mi0.set_surface_override_material(surface0, copy0)
 	ToonMaterials.apply(form.model, false)
 	var id: String = CharacterFixes.id_of(scene)
 	var own_face: Texture2D = CharacterFixes.face(id)  # (D196: the face as painted in the Character Studio)
@@ -347,6 +365,7 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 				_faces.append(mesh_instance)
 				break
 	_dress(form.model)
+	HandHold.setup(self, form.model)  # (D715: both arms rest naturally, ready to hold)
 	TextureBudget.fit_node(form.model)
 	if AnimalMotion.has_parts(form.model):  # (polish-04 #22: a realistic animal: its legs, head and tail move)
 		var motion := AnimalMotion.new()

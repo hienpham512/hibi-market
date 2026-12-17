@@ -24,6 +24,10 @@ var tabs: Array = []                       # [[icon id, name, fill: Callable(Cat
 var _tab_dots: Array = []
 var tab: int = 0
 var tab_width: float = 150.0               # (wider for long names: the goals window)
+## D703 (the owner: "clicking the notice goes to the right place and opens the store at the exact section, the card the
+## player has to buy blinking"): the card whose name starts with this blinks (a pulsing gold frame), scrolled into view.
+var highlight: String = ""
+var _highlight_shown: bool = false
 var _grid: GridContainer
 var _rows: VBoxContainer
 ## D425: where a refresh builds its new cards and rows, hidden, before comparing them with the ones on screen.
@@ -210,7 +214,10 @@ func _ready() -> void:
 	# D465 (the owner's screenshot: the Staff window ran off the screen, its ✕ out of reach): the list is as wide as
 	# its rows but never wider than the screen leaves; what is still wider scrolls inside the window (_fit)
 	# D505 (the owner: "no horizontal scroll in any window"): never sideways; rows shrink to fit instead (_tidy_row)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# D919 (the owner: "the window overflows the screen: windows of a type the same fixed size, everything fitting
+	# inside"): sideways the list may hold a row wider than the window without growing it (no bar shown: no sideways
+	# scroll), so the sheet keeps its one size; a wide row is cut at the window's edge, never past the screen
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
 	var list_col := VBoxContainer.new()  # (D490: the tab's sticky header over its scrolling list)
 	list_col.add_theme_constant_override(&"separation", 8)
@@ -252,7 +259,22 @@ func show_tab(i: int) -> void:
 		_tab_buttons[k].button_pressed = k == tab
 	if tab != was:  # (the owner, 12 Dec: "the scroll jumps up when I click something in a window": only a new tab
 		_scroll.scroll_vertical = 0  # starts at the top; refreshing the same one after a click keeps the place)
+		# D843 (the owner: "switching sections in a window, the old section's content stays (buying land and water,
+		# achievements)"): the mouse rests on the tab just clicked, and a tab has a tooltip, so D829's hover hold kept
+		# the old cards up to four seconds; a field of the old section still typed in stopped the rebuild too. A new
+		# section is now always shown at once: the old one cleared, the new one faded in (a short "loading" moment).
+		_switching = true
+		var focus: Control = get_viewport().gui_get_focus_owner() if get_viewport() != null else null
+		if focus != null and is_ancestor_of(focus):
+			focus.release_focus()
+		for n: Node in _head_box.get_children() + _grid.get_children() + _rows.get_children():
+			n.get_parent().remove_child(n)  # (out at once: the rebuild below then puts the new section in whole)
+			n.queue_free()
+		for box: Control in [_head_box, _scroll]:
+			box.modulate.a = 0.0
+			box.create_tween().tween_property(box, ^"modulate:a", 1.0, 0.16)
 	_rebuild()
+	_switching = false
 
 
 func _process(delta: float) -> void:
@@ -275,10 +297,46 @@ func _update_dots() -> void:
 ## then: nothing changed, the new ones are dropped; only what they say changed (a timer, a count), the ones on screen
 ## take the new words in place; only when the window's make-up really changed are the shown ones swapped for the new.
 ## So a hover, a click under way, a field being typed in, an open list and the scroll are never disturbed by it.
+## D829 (the owner: "hovering in a window, the tooltip doesn't show"): a window whose make-up changes (a good in or out
+## of the storehouse) swapped all its cards, the one under the mouse too, before its tooltip's delay was over: while
+## the mouse rests on something of the window that has a tooltip, the swap waits (at most HOVER_HOLD seconds).
+const HOVER_HOLD: float = 4.0
+var _held_since: float = -1.0
+var _switching: bool = false  # (D843: a new section is being shown: nothing holds the old one)
+
+
+func _hover_hold() -> bool:
+	var hovered: Control = get_viewport().gui_get_hovered_control()
+	# (D846, the owner: "choosing on this window doesn't show what is chosen": the card just clicked is under the mouse,
+	# so the hold kept the old cards (the old ticks) while the count above changed: never right after a click)
+	if Time.get_ticks_msec() - clicked_at < int(HOVER_HOLD * 1000.0) + 500:
+		_held_since = -1.0
+		return false
+	if hovered == null or _scroll == null or not _scroll.is_ancestor_of(hovered):  # (D843: only the list's cards hold
+		_held_since = -1.0  # it, never the section tabs or the title row)
+		return false
+	var over: bool = false
+	var n: Node = hovered
+	while n != null and n != self:
+		if n is Control and not (n as Control).tooltip_text.is_empty():
+			over = true
+		n = n.get_parent()
+	if not over or n != self:
+		_held_since = -1.0
+		return false
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if _held_since < 0.0:
+		_held_since = now
+	if now - _held_since > HOVER_HOLD:
+		return false
+	_refresh = 0.3  # (looked at again soon)
+	return true
+
+
 func _rebuild() -> void:
 	_refresh = REFRESH
 	_update_dots()
-	if tabs.is_empty() or UiStyle.dropdown_open(self) or _typing():  # (item 35: never under an open dropdown; D424: nor
+	if tabs.is_empty() or (not _switching and (UiStyle.dropdown_open(self) or _typing())):  # (item 35: never under an open dropdown; D424: nor
 		return  # while the player types in one of its fields)
 	var shown_grid: GridContainer = _grid
 	var shown_rows: VBoxContainer = _rows
@@ -293,6 +351,7 @@ func _rebuild() -> void:
 	_grid = fresh_grid  # (the tab's fill writes into the stage: card(), row(), note()…)
 	_rows = fresh_rows
 	_head = fresh_head
+	click_hint = ""
 	(tabs[tab][2] as Callable).call(self)
 	_head = null
 	# (D490: the sticky header: swapped only when what it shows changed, so a click on it is never lost)
@@ -322,7 +381,10 @@ func _rebuild() -> void:
 			_patch(old_cards[k], new_cards[k])
 		for k: int in new_rows.size():
 			_patch(old_rows[k], new_rows[k])
+	elif not _switching and _hover_hold():  # (D829: the mouse rests on something with a tooltip: the swap waits, a few seconds at most)
+		pass
 	else:  # (the window's make-up changed: the new ones go on screen, the place in the list kept)
+		_held_since = -1.0
 		var at: int = _scroll.scroll_vertical
 		for n: Node in old_cards + old_rows:
 			n.queue_free()
@@ -383,7 +445,11 @@ static func _patch(old: Node, fresh: Node) -> void:
 	if old is Control:
 		var oc := old as Control
 		var fc := fresh as Control
-		oc.tooltip_text = fc.tooltip_text
+		# (D824, the owner: "hovering in a window, the tooltip doesn't show": the plain words came back here each refresh
+		# and were wrapped again (D789) the next frame; a tooltip's text changing under the mouse starts it over, so it
+		# never showed: only words that really changed are put back)
+		if oc.tooltip_text != fc.tooltip_text and String(oc.get_meta(&"tip_done", "")) != GamePlay.wrap_words(fc.tooltip_text):
+			oc.tooltip_text = fc.tooltip_text
 		oc.custom_minimum_size = fc.custom_minimum_size
 		for c: StringName in [&"font_color", &"font_hover_color", &"font_disabled_color"]:
 			if fc.has_theme_color_override(c):
@@ -418,7 +484,14 @@ static func _patch(old: Node, fresh: Node) -> void:
 				if not _bound_to_node(c.callable):
 					ob.connect(sig, c.callable)
 	for k: int in old.get_child_count():
-		_patch(old.get_child(k), fresh.get_child(k))
+		if k < fresh.get_child_count():
+			_patch(old.get_child(k), fresh.get_child(k))
+	# D977: the card to buy's blinking frame (an extra child on the fresh card) carried over to the card on screen; it was
+	# dropped here, so the highlight showed for a moment and the scroll to it found nothing
+	var ring: Node = fresh.get_node_or_null(^"Blink")
+	if ring != null and old.get_node_or_null(^"Blink") == null:
+		fresh.remove_child(ring)
+		old.add_child(ring)
 
 
 ## Polish-02 #27 (the owner: "stores list the items available at the player's level first, locked items after"):
@@ -456,6 +529,11 @@ static func _signature(nodes: Array[Node]) -> String:
 ## Polish-01 item 38: when set, every card whose picture is a known thing gets a small "i" in its corner that opens
 ## its details (info_for(icon id) returns false for ids it doesn't know: no "i" then).
 var info_for: Callable
+## D846 (the owner: "hovering something clickable shows a tooltip: click to see details; in Tama's store, click to
+## buy"): what a click on this section's cards does, under each enabled card's name in its tooltip ("" none). Set by
+## the section's fill (reset before each fill). A card with no action of its own (Callable()) and details opens its
+## details when clicked, its tooltip saying so.
+var click_hint: String = ""
 
 
 ## D451 (the owner 13 Dec: "in the store, every item card needs a details button"): `details`, when given, is what
@@ -465,10 +543,23 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	var b := Button.new()
 	if not enabled and _is_level_line(sub):
 		b.set_meta(&"locked", true)
-	if details.is_valid() or (info_for.is_valid() and bool(info_for.call(icon_id, true))):
+	var has_details: bool = details.is_valid() or (info_for.is_valid() and bool(info_for.call(icon_id, true)))
+	var hint: String = click_hint
+	if not action.is_valid():  # (D846: no action of its own: a click opens its details, when it has any)
+		if has_details:
+			action = func() -> void:
+				if details.is_valid():
+					details.call()
+				else:
+					info_for.call(icon_id, false)
+			hint = tr("Click to see details")
+		else:
+			action = func() -> void: pass
+			hint = ""
+	if has_details:
 		var i := Button.new()
 		i.text = "i"
-		i.tooltip_text = tr("Details")
+		i.tooltip_text = tr("Click to see details")
 		i.focus_mode = Control.FOCUS_NONE
 		i.custom_minimum_size = Vector2(22, 22)
 		i.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
@@ -489,7 +580,7 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 				info_for.call(icon_id, false))
 		b.add_child(i)
 	b.custom_minimum_size = CARD
-	b.tooltip_text = name_text
+	b.tooltip_text = name_text + ("\n" + hint if enabled and not hint.is_empty() else "")
 	b.disabled = not enabled
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -540,7 +631,61 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 		action.call()
 		_refresh = 0.1)
 	_grid.add_child(b)
+	if not highlight.is_empty() and name_text.begins_with(highlight):
+		_blink(b)
 	return b
+
+
+func _blink(b: Control) -> void:
+	var ring := Panel.new()
+	ring.name = "Blink"
+	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ring.offset_left = -3
+	ring.offset_top = -3
+	ring.offset_right = 3
+	ring.offset_bottom = 3
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box := StyleBoxFlat.new()
+	box.draw_center = false
+	box.border_color = Color(1.0, 0.82, 0.3)
+	box.set_border_width_all(4)
+	box.set_corner_radius_all(14)
+	box.shadow_color = Color(1.0, 0.7, 0.2, 0.6)
+	box.shadow_size = 14
+	ring.add_theme_stylebox_override(&"panel", box)
+	b.add_child(ring)
+	var t := ring.create_tween().set_loops()
+	t.tween_property(ring, ^"modulate:a", 0.15, 0.45).set_trans(Tween.TRANS_SINE)
+	t.tween_property(ring, ^"modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
+	if not _highlight_shown:
+		_highlight_shown = true
+		_scroll_to.call_deferred(b)
+
+
+## D748: once the window has laid its cards out (two frames), the blinking card scrolled into view.
+func _scroll_to(b: Control) -> void:
+	# D977 (the owner: "the button opens the right window and section, scrolled to the item, blinking"): a section still
+	# loading (D843's fade-in) or being rebuilt has no laid-out card at three frames: tried for up to half a second, until
+	# the blinking card is on the list with its size, then scrolled to (once more a frame later, the layout settled)
+	var target: Control = null
+	for _i: int in 30:
+		await get_tree().process_frame
+		if not is_inside_tree() or _scroll == null:
+			return
+		target = b if is_instance_valid(b) and b.is_inside_tree() and (_grid.is_ancestor_of(b) or _rows.is_ancestor_of(b)) else null
+		if target == null:  # (the card on screen may be the one patched in its place: the blinking one by its frame)
+			for c: Node in _grid.get_children() + _rows.get_children():
+				if (c as Node).get_node_or_null("Blink") != null:
+					target = c as Control
+					break
+		if target != null and target.size.y > 0.0:
+			break
+	if target == null:
+		return
+	_scroll.ensure_control_visible(target)
+	await get_tree().process_frame
+	if is_instance_valid(target) and target.is_inside_tree() and _scroll != null:
+		_scroll.ensure_control_visible(target)
 
 
 ## A full-width row under the cards (a note, or a line built by the caller: selling, a queue).
@@ -573,8 +718,8 @@ func _fit() -> void:
 	var cols: int = clampi(int((want.x - 16.0 - 18.0 + 8.0) / (CARD.x + 8.0)), 1, 8)
 	if _grid != null and _grid.columns != cols:
 		_grid.columns = cols
-	var m: Vector2 = _sheet.get_combined_minimum_size()  # (centred, shrinking as well as growing)
-	m = Vector2(maxf(m.x, sheet_size.x), maxf(m.y, sheet_size.y))  # (D590: never smaller than the one size)
+	var m: Vector2 = sheet_size  # (D919: the one size, whatever the list holds; the tabs and title fit it as laid out)
+	_sheet.clip_contents = true
 	if not is_equal_approx(_sheet.offset_right - _sheet.offset_left, m.x) or not is_equal_approx(_sheet.offset_bottom - _sheet.offset_top, m.y):
 		_sheet.offset_left = -m.x * 0.5
 		_sheet.offset_right = m.x * 0.5
@@ -601,6 +746,8 @@ static func _states(box: Node) -> String:
 
 ## D490: a control kept over the tab's list (filters, a search): it never scrolls away.
 func header(control: Control) -> void:
+	if control is BoxContainer and not control is VBoxContainer:  # (D929: a wide header row shrinks to fit)
+		control = FitRow.wrap(control)
 	if _head != null:
 		_head.add_child(control)
 	else:
@@ -623,10 +770,25 @@ func row(control: Control) -> void:
 		box.content_margin_bottom = 6
 		box.anti_aliasing = true
 		card.add_theme_stylebox_override(&"panel", box)
-		card.add_child(control)
+		card.add_child(FitRow.wrap(control))  # (D929: shrunk to the window's width when wider, never cut)
 		_rows.add_child(card)
+		_maybe_blink(card, control)
+		return
+	if control is HBoxContainer and not control.has_meta(&"section"):
+		var fit := FitRow.wrap(control)  # (D929)
+		_rows.add_child(fit)
+		_maybe_blink(fit, control)
 		return
 	_rows.add_child(control)
+	_maybe_blink(control, control)
+
+
+## D882 (the owner: "clicking it should open the right window and section, scrolled to the item, blinking"): a row
+## about the highlighted thing (its words hold the name) blinks and is scrolled to, as a card does (D703).
+func _maybe_blink(holder: Control, content: Control) -> void:
+	if highlight.is_empty() or content.has_meta(&"section") or not _all_text(content).contains(highlight):
+		return
+	_blink(holder)
 
 
 ## D505 (the owner: "the buttons and selectors scale when they should not"): in a row, buttons and selectors keep
@@ -662,6 +824,73 @@ static func _has_picture(row_node: Control) -> bool:
 		if c is TextureRect and (c as TextureRect).custom_minimum_size.y >= 32.0:
 			return true
 	return false
+
+
+## D768 (the owner: "all of these should have a search box; make sure typing in it works"): a search field on top of
+## the tab (kept while the list scrolls). Typing hides the rows, cards and section titles that don't match, in place
+## (the field keeps the keyboard: the window never rebuilds under it while it has it); the words are kept for the tab
+## while the window is open. A section title is a row with the meta "section".
+func search_box(placeholder: String = "") -> LineEdit:
+	var meta := StringName("search_%d" % tab)
+	var field := LineEdit.new()
+	field.name = "Search"
+	field.placeholder_text = placeholder if not placeholder.is_empty() else GameLanguage.t("Search")
+	field.text = String(get_meta(meta, ""))
+	field.clear_button_enabled = true
+	field.custom_minimum_size = Vector2(260, 32)
+	field.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
+	field.text_changed.connect(func(t: String) -> void:
+		set_meta(meta, t)
+		apply_search(t))
+	field.gui_input.connect(func(e: InputEvent) -> void:  # (Esc leaves the field, not the window)
+		var k := e as InputEventKey
+		if k != null and k.pressed and k.keycode == KEY_ESCAPE:
+			field.release_focus()
+			field.accept_event())
+	header(field)
+	(func() -> void: apply_search(field.text)).call_deferred()
+	return field
+
+
+## Shows only what matches `words` (every word, anywhere in a row's or card's text), and the section titles above them.
+func apply_search(words: String) -> void:
+	var q: PackedStringArray = words.strip_edges().to_lower().split(" ", false)
+	for box: Node in [_rows, _grid]:
+		if box == null or not is_instance_valid(box):
+			continue
+		var title: Control = null
+		var title_has: bool = false
+		for c: Node in box.get_children():
+			var ctl := c as Control
+			if ctl == null:
+				continue
+			if ctl.has_meta(&"section"):
+				if title != null:
+					title.visible = q.is_empty() or title_has
+				title = ctl
+				title_has = false
+				continue
+			if ctl is Label and not ctl.has_meta(&"section"):  # (a note stays)
+				continue
+			var text: String = _all_text(ctl).to_lower()
+			var hit: bool = true
+			for w: String in q:
+				hit = hit and text.contains(w)
+			ctl.visible = hit
+			title_has = title_has or hit
+		if title != null:
+			title.visible = q.is_empty() or title_has
+
+
+static func _all_text(n: Node) -> String:
+	var out: String = ""
+	if n is Label:
+		out += (n as Label).text + " "
+	elif n is Button:
+		out += (n as Button).text + " "
+	for c: Node in n.get_children():
+		out += _all_text(c)
+	return out
 
 
 func note(text: String) -> void:

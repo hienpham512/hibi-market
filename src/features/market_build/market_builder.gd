@@ -20,9 +20,8 @@ const CATEGORIES: Array = [  # [name, line icon, piece categories]
 	["Paths", "category_ground", [BuildPieceData.Category.GROUND]],
 	["Water edge", "pier", [BuildPieceData.Category.WATER_EDGE]],
 	["Bridges", "bridge", [BuildPieceData.Category.BRIDGE]],
-	["Stalls", "shop", [BuildPieceData.Category.STALL]],
-	["Stores", "storehouse", [BuildPieceData.Category.STORE]],
-	["Restaurants", "category_restaurant", [BuildPieceData.Category.RESTAURANT]],
+	# (D725, the owner: "stalls, restaurants and stores in the same section, Shops, with a filter on top")
+	["Shops", "shop", [BuildPieceData.Category.STALL, BuildPieceData.Category.STORE, BuildPieceData.Category.RESTAURANT]],
 	["Boats", "boat_stall", [BuildPieceData.Category.BOAT]],
 	["Homes", "home", [BuildPieceData.Category.HOME]],
 	["Services", "category_service", [BuildPieceData.Category.SERVICE]],
@@ -44,6 +43,7 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 const _WORDS_REASONS_3: Array = ["None left: buy more in the Shop"]  # i18n
 
 ## (the words of the tables above, for the translation tool)
+const _WORDS_CATEGORIES_2: Array = ["Shops"]  # i18n
 const _WORDS_CATEGORIES: Array = ["You have", "Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
 const _WORDS_REASONS: Array = ["This water isn't yours yet: buy it at the land office", "Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
@@ -327,14 +327,15 @@ func _build_catalogue() -> void:
 
 
 ## Polish-03 #5: Place…: the pieces the player has (and what the session's cart holds), and the Shop button.
-func open_catalogue() -> void:
+func open_catalogue(highlight: String = "") -> void:
 	hud.close_popups()
 	_more.visible = false
 	_cancel()
 	_choose("")
 	if not active:
 		toggle()
-	BuildShop.open_place(play, session, tr("Place"), _owned_entries, func(e: Dictionary) -> void: _select(e.piece), shop_sections(), _place_tab)
+	BuildShop.open_place(play, session, tr("Place"), _owned_entries, func(e: Dictionary) -> void: _select(e.piece), shop_sections(), _place_tab,
+		Callable(), highlight)  # (D792, D977: the one asked for, blinking, scrolled to)
 	_place_tab = 0
 
 
@@ -368,9 +369,24 @@ func _owned_entries() -> Array:
 
 func _entry(d: BuildPieceData) -> Dictionary:
 	var water_closed: bool = not d.needs_water.is_empty() and not game.waters_open.has(d.needs_water)
-	return {"key": "piece:" + String(d.id), "name": tr(d.display_name), "icon": _art_id(d), "price": d.cost,
+	var built: int = 0  # (D747, the owner: "a shop's card should say how many the player has": the placed ones too)
+	for p: Variant in game.market_pieces:
+		if String((p as Dictionary).get("id", "")) == String(d.id) and not bool((p as Dictionary).get("bp", false)):
+			built += 1
+	return {"key": "piece:" + String(d.id), "name": tr(d.display_name), "icon": _art_id(d), "price": d.cost, "built": built,
 		"unlock": d.unlock_level if not water_closed else 999, "owned": int(game.build_inventory.get(String(d.id), 0)),
-		"piece": d, "note": tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water))) if water_closed else ""}
+		"piece": d, "note": tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water))) if water_closed else "",
+		"blocked": _shop_block_words(String(d.id))}
+
+
+## D778: why another of this shop can't be bought yet, in words ("" when it can).
+func _shop_block_words(piece_id: String) -> String:
+	match MarketRules.shop_copy_block(game, piece_id):
+		&"waiting":
+			return tr("Place the one you have first")
+		&"upgrade":
+			return tr("Upgrade it fully first")
+	return ""
 
 
 ## The shop's sections: the market's categories (paths, water edge, bridges, stalls…).
@@ -386,7 +402,11 @@ func shop_sections() -> Array:
 			return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
 		var entries: Array = []
 		for d: BuildPieceData in list:
-			entries.append(_entry(d))
+			var e: Dictionary = _entry(d)
+			if cats.size() > 1:  # (D725: Shops: each card's kind, for the filter)
+				e["group"] = tr(String({BuildPieceData.Category.STALL: "Stalls", BuildPieceData.Category.STORE: "Stores",
+					BuildPieceData.Category.RESTAURANT: "Restaurants"}.get(d.category, "Shops")))
+			entries.append(e)
 		out.append([String(c[1]), tr(String(c[0])), entries])
 	return out
 
@@ -398,8 +418,38 @@ func open_shop(first: int = 0) -> void:
 
 
 ## Polish-03 #10: the market's shop outside build mode: what is bought waits in the inventory.
-func open_shop_direct(first: int = 0) -> void:
-	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first)
+## D753 (the owner: "it opens the shop but the card doesn't blink": a bathhouse is in Services, not Shops): the
+## market shop's section (as shop_sections numbers them) that sells this kind of piece.
+static func section_of(category: int) -> int:
+	var k: int = 0
+	for c: Array in CATEGORIES:
+		var cats: Array = c[2]
+		if cats.is_empty() or cats.has(-1):
+			continue
+		if cats.has(category):
+			return k
+		k += 1
+	return 3
+
+
+## D969 (the owner: "a task's button like this should open the shop in build mode"): Place… on that shop section, in
+## build mode (bought, it waits in Owned, placed at once), the card blinking, the filter chosen.
+func open_build_shop(first: int = 0, highlight: String = "", group: String = "") -> void:
+	_place_tab = first + 1
+	open_catalogue(highlight)
+	if not group.is_empty() and play._window != null and is_instance_valid(play._window):
+		play._window.set_meta(StringName("group_filter_%d" % (first + 1)), group)
+		play._window.show_tab(play._window.tab)
+
+
+func open_shop_direct(first: int = 0, highlight: String = "", group: String = "") -> void:
+	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first, highlight, group)
+
+
+## D803: the Shops section's filter name for a piece category ("" when the section has no filter).
+static func group_of(category: int) -> String:
+	return GameLanguage.t(String({BuildPieceData.Category.STALL: "Stalls", BuildPieceData.Category.STORE: "Stores",
+		BuildPieceData.Category.RESTAURANT: "Restaurants"}.get(category, "")))
 
 
 func _toggle_more() -> void:
@@ -536,7 +586,7 @@ func _card(d: BuildPieceData) -> Button:
 
 
 ## The picture id a piece's card shows (for its details card).
-func _art_id(d: BuildPieceData) -> String:
+static func _art_id(d: BuildPieceData) -> String:
 	for id: String in ["catalog_" + String(d.id).trim_prefix("decor_"), d.icon]:
 		if not id.is_empty() and Icons.get_icon(id) != null:
 			return id
@@ -608,7 +658,7 @@ func _select(d: BuildPieceData) -> void:
 	_last = d
 	_make_ghost(d, false)
 	if _ghost != null:
-		_ghost.scale = Vector3.ONE * _new_size  # (D572: the size chosen for what is placed next)
+		_ghost.scale = Vector3.ONE * _ghost_scale() * _new_size  # (D572: the size chosen for what is placed next)
 	_update_chip()
 	_update_keys_hint()  # (D572: the keys while placing too)
 
@@ -929,7 +979,7 @@ func _start_move(uid: String) -> void:
 	# (the owner, 12 Dec: a level 2 stall moved looked like level 1: the ghost is its own level's model)
 	_make_ghost(p.data, true, game.building_level(&"market", StringName(uid), 1) - 1)
 	if _ghost != null:
-		_ghost.scale = Vector3.ONE * float(MarketRules.find_piece(game, uid).get("size", 1.0))
+		_ghost.scale = Vector3.ONE * _ghost_scale() * float(MarketRules.find_piece(game, uid).get("size", 1.0))
 	var n: Node3D = m.world.nodes.get(uid) as Node3D
 	if n != null:
 		n.visible = false
@@ -961,7 +1011,7 @@ func _resize(step: int) -> void:
 		var k: int = clampi(MarketRules.PIECE_SIZES.find(_new_size) + step, 0, MarketRules.PIECE_SIZES.size() - 1)
 		_new_size = MarketRules.PIECE_SIZES[k]
 		if _ghost != null:
-			_ghost.scale = Vector3.ONE * _new_size
+			_ghost.scale = Vector3.ONE * _ghost_scale() * _new_size
 		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[k], roundi(_new_size * 100.0)])
 		return
 	if uid.is_empty():
@@ -974,7 +1024,7 @@ func _resize(step: int) -> void:
 	var r: BackendResult = await play.ask(&"set_piece_look", {"uid": uid, "size": MarketRules.PIECE_SIZES[j]})
 	if r.accepted:
 		if moving == uid and _ghost != null:
-			_ghost.scale = Vector3.ONE * MarketRules.PIECE_SIZES[j]
+			_ghost.scale = Vector3.ONE * _ghost_scale() * MarketRules.PIECE_SIZES[j]
 		else:
 			market().world.sync()
 		hud.toast("%s  ·  %d%%" % [BuildBar.SIZE_NAMES[j], roundi(MarketRules.PIECE_SIZES[j] * 100.0)])
@@ -1089,6 +1139,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
+		if active and key.keycode in [KEY_ENTER, KEY_KP_ENTER] and not Controls.typing() and not ModalGate.blocking(get_viewport()):
+			ask_done()  # (D782, the owner: "in build mode, Enter is Done")
+			get_viewport().set_input_as_handled()
+			return
 		if Controls.pressed(event, &"hibi_build"):  # (D615: the player's keys)
 			if active:
 				ask_done()
@@ -1334,11 +1388,17 @@ func _make_ghost(d: BuildPieceData, keep_turn: bool, level_index: int = 0) -> vo
 	var scene := load(d.models[clampi(level_index, 0, d.models.size() - 1)]) as PackedScene if d.paint == -1 else null  # (painted paths: just their cells)
 	if scene != null:  # (polish-03 #9: the piece as it is, over the farm's soft footprint: no grid)
 		_ghost = scene.instantiate()
+		_ghost.scale = Vector3.ONE * d.model_scale  # (D922: as placed (MarketWorld: size × the piece's own scale))
 		market().add_child(_ghost)
 		ToonMaterials.apply(_ghost)
 	_ghost_cells = Footprint.patch()
 	market().add_child(_ghost_cells)
 	_cell = Vector2i(-999, -999)
+
+
+## D922: the piece in hand's own scale (its data's model_scale), so it shows as big as it will stand.
+func _ghost_scale() -> float:
+	return _ghost_data.model_scale if _ghost_data != null else 1.0
 
 
 func _clear_ghost() -> void:
@@ -1526,6 +1586,7 @@ static func _vertex_material() -> StandardMaterial3D:
 		_vmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_vmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_vmat.no_depth_test = false
+		_vmat.render_priority = -10  # (D857: drawn first: the footprint and the ghost always show over it)
 	return _vmat
 
 
@@ -1948,7 +2009,9 @@ func _show_overlay(on: bool) -> void:
 			var col := Color(0, 0, 0, 0)
 			var k: String = grid.kind(c)
 			if not grid.owned_cell(c):
-				col = Color(0.04, 0.04, 0.1, 0.42)
+				# (D857, the owner: "the dark thing over the water covers the footprint: remove it from all the water"):
+				# water not yet bought is left as it is; only land not owned is darkened
+				col = Color(0, 0, 0, 0) if k in ["shallow", "deep"] else Color(0.04, 0.04, 0.1, 0.42)
 			elif grid.walkable(c):
 				col = Color(0.35, 1.0, 0.5, 0.6) if net.has(c) else Color(1.0, 0.55, 0.2, 0.7)
 			elif k == "shallow" or k == "deep":

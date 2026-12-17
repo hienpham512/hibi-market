@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"landing"
+display_name = "The landing"
+order = 1
+unlock_level = 10
+coins = 800
+kokoro = 2
+items = {"plank": 10, "rope": 6}
+seconds = 300
+resident = "i01_isamu"
+description = "The island itself: the ferry calls here; driftwood washes up on the beach."
+ruin_model = "res://assets/models/world/island_landing_ruin.glb"
+model = "res://assets/models/world/island_landing.glb"
+yield_item = "isaki"
+yield_count = 4
+yield_hours = 3.0

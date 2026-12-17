@@ -108,6 +108,10 @@ func _pay_build_cart(r: BackendRequest) -> BackendResult:
 			return _no(&"bad_request")
 		if price.y > game.level:
 			return _no(&"locked")
+		if key.begins_with("piece:"):  # (D778: a second shop of a kind once the first is fully upgraded, one at a time)
+			var block: StringName = MarketRules.shop_copy_block(game, key.trim_prefix("piece:"))
+			if block != &"" or (qty > 1 and _is_shop(key.trim_prefix("piece:"))):
+				return _no(&"shop_waiting" if block == &"waiting" else (&"shop_upgrade" if block == &"upgrade" else &"bad_request"))
 		if key.begins_with("plot:"):  # (each one dearer than the last, as if bought one by one)
 			var kind: String = key.trim_prefix("plot:")
 			var spec: Array = {"plot": FarmLandRules.EXTRA_FIELD, "paddy": FarmLandRules.EXTRA_PADDY, "pond": FarmLandRules.EXTRA_POND}[kind]
@@ -127,6 +131,11 @@ func _pay_build_cart(r: BackendRequest) -> BackendResult:
 			game.record(&"buy_decor")
 	game.notify()
 	return BackendResult.accept("", {"total": total})
+
+
+static func _is_shop(piece_id: String) -> bool:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(piece_id))
+	return d != null and d.town != &"" and d.category in [BuildPieceData.Category.STALL, BuildPieceData.Category.STORE, BuildPieceData.Category.RESTAURANT]
 
 
 func _farm_model(i: int) -> String:

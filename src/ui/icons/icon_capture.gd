@@ -10,6 +10,7 @@ const CATALOG: String = "res://data/catalog/catalog.tres"
 const OUT: String = "res://assets/ui/art/items"
 ## Polish-01 item 29 (D301): pictures that are the world's own models (no separate goods model).
 const WORLD_ICONS: Dictionary = {"storehouse": "res://assets/models/world/farm_kura_storehouse.glb",
+	"fishing_rod": "res://assets/models/world/fishing_rod_a.glb",  # (D869: the rod's own picture, not its line icon)
 	"shop": "res://assets/models/world/store_vegetable_lv1.glb", "home": "res://assets/models/world/town_machiya_a.glb",
 	# (D505, the owner: "factory cards show the building, not its goods": the farm's own workshops)
 	"fac_sweets_kitchen": "res://assets/models/world/ws_sweets_kitchen_lv2.glb",
@@ -142,7 +143,7 @@ func _run() -> void:
 		# polish-02 #28: every market build piece its own picture from its own model (catalog_<id>), not a shared one
 		for f: String in ResourceLoader.list_directory("res://data/build"):
 			var d := load("res://data/build".path_join(f)) as BuildPieceData
-			if d != null and not d.fixed and not d.models.is_empty() and ResourceLoader.exists(d.models[0]):
+			if d != null and not d.models.is_empty() and ResourceLoader.exists(d.models[0]):  # (D831: the town's own too)
 				var key: String = "catalog_" + String(d.id).trim_prefix("decor_")
 				if not jobs.any(func(j: Array) -> bool: return String(j[1]) == key):
 					jobs.append([d.models[0], key])

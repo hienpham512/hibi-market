@@ -15,9 +15,14 @@ const MAX_PONDS: int = 6
 ## D260 (the owner: "the farm land can be expanded: new land areas, not only plots"): the farm's own land (west of
 ## the stream) and areas to buy east of it; extra plots and ponds go only on land the farm has.
 const BASE_LAND: Rect2 = Rect2(-41.0, -31.0, 52.0, 60.0)
-const AREAS: Dictionary = {"east_meadow": [Rect2(11.0, -31.0, 29.0, 30.0), 2400, 6], "south_meadow": [Rect2(11.0, -1.0, 29.0, 30.0), 4500, 9]}  # (D620: ×3)
-const AREA_NAMES: Dictionary = {"east_meadow": "The east meadow", "south_meadow": "The south meadow"}
-const _WORDS: Array = ["The east meadow", "The south meadow"]  # i18n
+const AREAS: Dictionary = {"east_meadow": [Rect2(11.0, -31.0, 29.0, 30.0), 2400, 6], "south_meadow": [Rect2(11.0, -1.0, 29.0, 30.0), 4500, 9],
+	# D892 (the owner: "the part outside the fences down to the lake should be buyable, the fence gone where it reaches
+	# the lake"): the lakeside, from the farm's south edge down to the lake's shore (the water itself bought apart)
+	"lakeside": [Rect2(-41.0, 29.0, 81.0, 21.0), 6000, 10]}  # (D620: ×3)
+const AREA_NAMES: Dictionary = {"east_meadow": "The east meadow", "south_meadow": "The south meadow", "lakeside": "The lakeside"}
+const _WORDS: Array = ["The east meadow", "The south meadow", "The lakeside"]  # i18n
+## D892 (the owner: "the farm's edge can't be used"): the land the player has reaches its fence, FENCE_OUT past it.
+const FENCE_OUT: float = 1.5
 ## Where extra plots may go: the farm inside its boundary fence (FarmBase.BOUNDARY), not on the fenced field.
 const FARM_RECT: Rect2 = Rect2(-41.0, -31.0, 81.0, 60.0)
 const FIELD_RECT: Rect2 = Rect2(-32.0, -9.0, 15.8, 8.6)
@@ -60,10 +65,10 @@ static func price(state: GameState, paddy: bool, kind: String = "") -> Vector2i:
 
 ## Is the point on land the farm has (its own, or an area bought)?
 static func on_farm_land(state: GameState, at: Vector2) -> bool:
-	if BASE_LAND.has_point(at):
+	if BASE_LAND.grow(FENCE_OUT).has_point(at):
 		return true
 	for id: Variant in state.farm_areas:
-		if AREAS.has(String(id)) and (AREAS[String(id)][0] as Rect2).has_point(at):
+		if AREAS.has(String(id)) and (AREAS[String(id)][0] as Rect2).grow(FENCE_OUT).has_point(at):
 			return true
 	return false
 

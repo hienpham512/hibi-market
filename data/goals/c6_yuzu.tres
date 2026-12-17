@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c6_yuzu"
+order = 31
+text = "Plant a yuzu tree"
+kind = &"plant_yuzu_tree"
+target = 1
+coins = 100
+fox = 4
+xp = 20
+chapter = 6
+state = false

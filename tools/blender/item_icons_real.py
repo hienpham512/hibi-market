@@ -6942,6 +6942,116 @@ GLOSSY["kaeru"] = [(("Body", "Thigh", "Shin", "Foot", "Arm", "Lid"), 0.6), (("Ir
 
 _REAL_NAMES.update(NEW_CATCHES + ["ayu", "carp", "tai", "tako", "shijimi", "nori"])  # (D679: every catch lit as a photo is)
 
+# --- D832: the Lighthouse Island's goods ---------------------------------------------------------------------------
+
+def sea_glass_i():
+    """Sea glass: five pebbles of frosted glass worn smooth by the sea, soft green, aqua, brown and white, a small shell."""
+    rnd = _plant_start(8321)
+    cols = [rgb(150, 205, 180), rgb(130, 190, 200), rgb(170, 140, 90), rgb(230, 236, 232), rgb(120, 180, 150)]
+    for i, c in enumerate(cols):
+        a = i / 5 * math.tau + rnd.uniform(-0.3, 0.3)
+        r = rnd.uniform(0.035, 0.05)
+        ball(f"SeaGlass{i}", r, (math.cos(a) * 0.08, math.sin(a) * 0.07, r * 0.5), c, sc=(1.3, 1.0, 0.5), bump=0.15, seed=i)
+    ball("Shell", 0.03, (0.0, 0.0, 0.02), rgb(240, 222, 204), sc=(1.0, 1.3, 0.5), bump=0.3, seed=9)
+    _plant_finish("sea_glass")
+
+
+def kombu_i():
+    """Kombu: broad dried kelp, dark olive-brown with a pale salt bloom, three ribbons folded over each other, tied."""
+    rnd = _plant_start(8322)
+    for i in range(3):
+        y = -0.05 + i * 0.05
+        box(f"Kombu{i}", (0.34, 0.08, 0.012), (rnd.uniform(-0.02, 0.02), y, 0.012 + i * 0.013), rgb(44 + i * 5, 46 + i * 4, 26),
+            bevel=0.004, rot=(0, 0, rnd.uniform(-0.12, 0.12)))
+    for j in range(14):
+        ball(f"Bloom{j}", 0.006, (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.06, 0.06), 0.05), rgb(220, 214, 196), sc=(1.4, 1.0, 0.3))
+    cyl("Tie", 0.02, 0.1, (0, 0, 0.03), rgb(196, 168, 110), verts=12, rot=(math.pi / 2, 0, 0))
+    _plant_finish("kombu")
+
+
+def sea_salt_i():
+    """Sea salt: a heap of coarse white crystals in a square wooden masu, a little spilt beside it."""
+    rnd = _plant_start(8323)
+    wood = rgb(196, 160, 112)
+    box("MasuBase", (0.2, 0.2, 0.012), (0, 0, 0.006), wood, bevel=0.002)
+    for sx, sy, w, d in ((0, -0.094, 0.2, 0.012), (0, 0.094, 0.2, 0.012), (-0.094, 0, 0.012, 0.2), (0.094, 0, 0.012, 0.2)):
+        box("MasuSide", (w, d, 0.1), (sx, sy, 0.05), wood, bevel=0.002)
+    ball("SaltHeap", 0.09, (0, 0, 0.1), rgb(246, 246, 242), sc=(1.0, 1.0, 0.55), bump=0.25, seed=3)
+    pts = [(rnd.uniform(-0.16, 0.16), rnd.uniform(-0.16, -0.11), 0.004) for _ in range(20)]
+    grains("Spilt", pts, 0.006, rgb(246, 246, 242), rnd)
+    _plant_finish("sea_salt")
+
+
+def ashitaba_i():
+    """Ashitaba: a bunch of the island herb, glossy deep-green divided leaves on pale juicy stems, tied with straw."""
+    rnd = _plant_start(8324)
+    for i in range(7):
+        a = -0.9 + i * 0.3
+        leaf(f"Ashitaba{i}", (0, 0, 0.12), a + math.pi / 2, 1.0 - abs(a) * 0.25, 0.22, 0.1, rgb(56, 112, 52), bend=0.35)
+    for i in range(5):
+        rod(f"Stem{i}", (rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01), 0.0), (0, 0, 0.13), 0.009, rgb(170, 190, 120))
+    cyl("Band", 0.022, 0.022, (0, 0, 0.06), rgb(206, 182, 120), verts=16)
+    _plant_finish("ashitaba")
+
+
+def biwa_i():
+    """Biwa (loquats): three small apricot-yellow oval fruit on a twig with a long stiff leaf (D837)."""
+    rnd = _plant_start(8371)
+    twig_with_fruit(rnd, 0.055, rgb(246, 176, 60), n=3, sc=(1.0, 1.0, 1.15), calyx=None, leaf_c=rgb(52, 92, 50))
+    _plant_finish("biwa")
+
+
+def tsubaki_i():
+    """Tsubaki (camellias): two red cup-shaped flowers with gold stamens among glossy dark leaves (D837)."""
+    rnd = _plant_start(8372)
+    for h, (cx, cy) in enumerate(((-0.07, 0.0), (0.08, 0.03))):
+        cz = 0.07
+        for ring_ in range(2):
+            for p_ in range(5):
+                a = p_ * math.tau / 5 + ring_ * 0.6 + rnd.uniform(-0.1, 0.1)
+                r = 0.05 - ring_ * 0.015
+                ball(f"Petal{h}_{ring_}_{p_}", 0.034 - ring_ * 0.008,
+                     (cx + math.cos(a) * r * 0.8, cy + math.sin(a) * r * 0.8, cz + 0.02 + ring_ * 0.02), rgb(200 - ring_ * 20, 28, 42),
+                     sc=(1.0, 1.0, 0.95), bump=0.05, seed=p_)
+        for s_ in range(9):
+            a = s_ * math.tau / 9
+            rod(f"Stamen{h}_{s_}", (cx, cy, cz + 0.02), (cx + math.cos(a) * 0.012, cy + math.sin(a) * 0.012, cz + 0.06), 0.003, rgb(250, 214, 80))
+    for k_ in range(4):
+        leaf(f"Leaf{k_}", (0.0, 0.0, 0.04), k_ * 1.6 + 0.3, 0.3, 0.1, 0.05, rgb(34, 74, 40), bend=0.3)
+    _plant_finish("tsubaki")
+
+
+ALL.update({"biwa": biwa_i, "tsubaki": tsubaki_i})
+ALL.update({"sea_glass": sea_glass_i, "kombu": kombu_i, "sea_salt": sea_salt_i, "ashitaba": ashitaba_i})
+
+# D833: the Lighthouse Island's fish (caught from its fishing rocks)
+SPECIES.update({
+    "isaki": dict(L=0.32, H=0.1, W=0.045, deep=0.5, stalk=0.15, front=0.5, top=0.57, back=rgb(96, 92, 64), mid=rgb(150, 146, 112),
+                  belly=rgb(226, 222, 200), fin=rgb(120, 112, 80), fin_tip=rgb(90, 84, 60), scale=260.0, gill=0.8,
+                  mark=(*rgb(70, 66, 44), 0.5), dorsal=(0.36, 0.66, 0.05), anal=(0.12, 0.3, 0.035)),
+    "kanpachi": dict(L=0.46, H=0.12, W=0.06, deep=0.5, stalk=0.12, front=0.52, top=0.56, back=rgb(70, 96, 120), mid=rgb(176, 186, 196),
+                     belly=rgb(240, 240, 236), fin=rgb(214, 190, 90), fin_tip=rgb(236, 212, 110), scale=400.0, gill=0.8,
+                     mark=(*rgb(214, 186, 70), 0.6), dorsal=(0.48, 0.66, 0.05), anal=(0.14, 0.3, 0.04)),
+    "akamutsu": dict(L=0.34, H=0.1, W=0.05, deep=0.5, stalk=0.16, front=0.5, top=0.57, back=rgb(200, 66, 56), mid=rgb(226, 118, 104),
+                     belly=rgb(246, 214, 206), fin=rgb(220, 90, 78), fin_tip=rgb(240, 140, 120), scale=240.0, gill=0.82,
+                     dorsal=(0.36, 0.66, 0.06), anal=(0.12, 0.3, 0.04)),
+    "kue": dict(L=0.52, H=0.16, W=0.09, deep=0.55, stalk=0.2, front=0.6, top=0.56, back=rgb(92, 72, 52), mid=rgb(136, 110, 80),
+                belly=rgb(206, 190, 160), fin=rgb(96, 76, 54), fin_tip=rgb(70, 54, 40), scale=500.0, scale_dark=0.12, gill=0.84,
+                spots=rgb(60, 46, 34), dorsal=(0.48, 0.72, 0.06), anal=(0.14, 0.32, 0.05)),
+})
+_ISLAND_FISH = ["isaki", "kanpachi", "akamutsu", "kue"]
+
+
+def _island_fish_maker(kind):
+    def make():
+        _plant_start(800 + _ISLAND_FISH.index(kind))
+        fish2(kind, zc=0.02 + SPECIES[kind]["H"] * 0.62)
+        _plant_finish(kind)
+    return make
+
+
+ALL.update({k_: _island_fish_maker(k_) for k_ in _ISLAND_FISH})
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):

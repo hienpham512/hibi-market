@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"island_uni"
+display_name = "Sea urchins"
+group = &"tidepool"
+tool = &"tool_basket"
+item = &"uni"
+amount = Vector2i(1, 2)
+tier = 1
+respawn_seconds = 1800
+weight = 25.0

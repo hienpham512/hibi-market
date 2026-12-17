@@ -123,6 +123,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		close()
+	elif key.keycode == KEY_H:
+		get_viewport().set_input_as_handled()
+		_toggle_bar()
 	elif key.keycode == KEY_Q or key.keycode == KEY_LEFT:
 		get_viewport().set_input_as_handled()
 		_angle -= TURN_STEP
@@ -175,9 +178,31 @@ func _build_bar() -> void:
 	var shoot: Button = Icons.round_button("camera", tr("Photo"), 44.0)
 	shoot.pressed.connect(take_photo)
 	row.add_child(Icons.captioned(shoot, tr("Photo"), 56.0))
+	# D706 (the owner: "a hide button for this card, so the player can see the full screen"): the card away; a small eye
+	# in the corner (or H) brings it back
+	var hide_b: Button = Icons.round_button("eye_off", tr("Hide (H)"), 40.0)
+	hide_b.pressed.connect(_toggle_bar)
+	row.add_child(Icons.captioned(hide_b, tr("Hide (H)").get_slice(" (", 0), 50.0))
 	var back: Button = Icons.round_button("close", tr("Back (Esc)"), 40.0)
 	back.pressed.connect(close)
 	row.add_child(Icons.captioned(back, tr("Back (Esc)").get_slice(" (", 0), 52.0))
+	_show_b = Icons.round_button("eye", tr("Show the card (H)"), 40.0)
+	_show_b.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_show_b.offset_left = -64
+	_show_b.offset_top = -64
+	_show_b.offset_right = -20
+	_show_b.offset_bottom = -20
+	_show_b.visible = false
+	_show_b.pressed.connect(_toggle_bar)
+	add_child(_show_b)
+
+
+var _show_b: Button
+
+
+func _toggle_bar() -> void:
+	_bar.visible = not _bar.visible
+	_show_b.visible = not _bar.visible
 
 
 func _update_bar() -> void:
@@ -205,11 +230,14 @@ func _update_bar() -> void:
 
 ## The view without the bar, saved as a PNG in the photos folder (like photo mode's).
 func take_photo() -> String:
+	var was: bool = _bar.visible
 	_bar.visible = false
+	_show_b.visible = false
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var img: Image = get_viewport().get_texture().get_image()
-	_bar.visible = true
+	_bar.visible = was
+	_show_b.visible = not was
 	DirAccess.make_dir_recursive_absolute(folder)
 	var t: Dictionary = Time.get_datetime_dict_from_system()
 	var path: String = folder.path_join("hibi_market_%04d%02d%02d_%02d%02d%02d_front.png" % [t.year, t.month, t.day, t.hour, t.minute, t.second])

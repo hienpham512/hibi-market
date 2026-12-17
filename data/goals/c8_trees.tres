@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c8_trees"
+order = 81
+text = "Plant 5 more trees"
+kind = &"plant_tree"
+target = 5
+coins = 400
+fox = 12
+xp = 50
+chapter = 12
+state = false

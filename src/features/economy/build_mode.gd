@@ -206,13 +206,13 @@ func shop_sections() -> Array:
 
 
 ## Place…: the player's own things, and the Shop button.
-func open_place() -> void:
+func open_place(highlight: String = "") -> void:
 	if not active:
 		start()
 	_cancel_hand()
 	_choose({})
 	_place_window = BuildShop.open_place(play, session, tr("Place"), owned_entries, start_placing, shop_sections(), _place_tab,
-		func(e: Dictionary, qty: int) -> void: _bought(String(e.key), qty))
+		func(e: Dictionary, qty: int) -> void: _bought(String(e.key), qty), highlight)  # (D977: the card asked for, blinking)
 	_place_tab = 0
 
 
@@ -535,6 +535,14 @@ func _model_of(entry: Dictionary) -> Node3D:
 	var n: Node3D = scene.instantiate()
 	if String(entry.kind) == "sapling":
 		n.scale = Vector3.ONE * 0.45  # (a young tree)
+	if String(entry.kind) == "building":
+		# (D894, the owner: "in hand it shows bigger than when placed": placed, a farm building loses its yard, edge
+		# stones and banner pole (PlaceBase._place_scene): the same off it in hand; and its own size)
+		for part: Node in n.find_children("Yard*", "", true, false) + n.find_children("EdgeStone*", "", true, false) \
+				+ n.find_children("BannerPole*", "", true, false):
+			part.get_parent().remove_child(part)
+			part.free()
+		n.scale = Vector3.ONE * (entry.building as FarmBuildingData).model_scale
 	return n
 
 
@@ -596,6 +604,8 @@ func _choose(c: Dictionary) -> void:
 			actions.append("clear")  # (polish-01 #23: trees are moved, or cleared with the tool for half back)
 		elif _storable(piece):
 			actions.append_array(["sell", "store"])
+	elif c.type == "building" and MarketRules.farm_building_sellable(game, String((c.slot as BuildingSlot).id)) != &"fixed":
+		actions.append("sell")  # (D860: a pen or a workshop, for half of what it cost)
 	_bar.show_pill(_screen_top(c.node as Node3D), actions)
 	_update_hint()
 
@@ -747,6 +757,8 @@ func _on_action(id: String) -> void:
 		"sell":  # (the owner, 12 Dec: at once, after "Sell it?")
 			if c.type == "piece":
 				_ask_sell_now(p, int(c.index))
+			elif c.type == "building":
+				_ask_sell_building(p, c.slot as BuildingSlot)
 		"store", "destroy", "clear":
 			if c.type == "piece":
 				_take_away(p, int(c.index), id)
@@ -913,6 +925,7 @@ func _put_down(p: PlaceBase) -> void:
 				piece.yaw_degrees = float(v[1])
 				if is_instance_valid(node):
 					node.transform = v[2]
+					p.moved(node)  # (D742: its grass, its pond's water, with it)
 				_save_piece(p, game.place_edits(p.place_id), i)
 			set_to.call(now)
 			session.push(func() -> void: set_to.call(was), func() -> void: set_to.call(now))
@@ -925,9 +938,11 @@ func _put_down(p: PlaceBase) -> void:
 				slot.yaw_degrees = float(v[1])
 				if is_instance_valid(node):
 					node.transform = v[2]
+					p.moved(node)  # (D742: its grass, its pond's water, with it)
 				_save_building(p, slot)
 			set_b.call(now_b)
 			session.push(func() -> void: set_b.call(was_b), func() -> void: set_b.call(now_b))
+			play.staff_refresh_now()  # (D724: its staff where it stands now)
 		"new":
 			_place_new(p, at)
 			return
@@ -1153,6 +1168,33 @@ func _cancel_hand() -> void:
 
 ## The owner, 12 Dec ("Sell takes effect right away, with the confirmation"): "Sell it?" with half its price, then
 ## sold at once (one request); it can't be undone, so it is not an Undo step.
+## D860: a pen or a workshop sold, after a card that says it gives back half of all it cost (the building, its
+## upgrades, its animals); not while it is making something.
+func _ask_sell_building(p: PlaceBase, slot: BuildingSlot) -> void:
+	var id := String(slot.id)
+	if MarketRules.farm_building_sellable(game, id) == &"busy":
+		hud.toast(tr("It is still making something: collect its work first."))
+		return
+	var spent: int = MarketRules.farm_building_spent(game, id)
+	var back: int = MarketRules.farm_building_resale(game, id)
+	var name_text: String = tr(String(GamePlay.FARM_NAMES.get(MarketRules.base_of(id), slot.display_name)))
+	var text: String = Money.t(tr("%s: you spent %d銭 on it (the building, its upgrades and animals); you get half back, %d銭. Its animals and upgrades go with it. It can't be undone.")) % [name_text, spent, back]
+	BuildConfirm.open(hud, tr("Sell it?"), text, [], 0, 0, [["back", tr("Back")], ["sell", tr("Sell")]], func(choice: String) -> void:
+		if choice != "sell":
+			return
+		var r: BackendResult = await play.ask(&"sell_farm_building", {"id": id})
+		if not r.accepted:
+			return
+		play._sound(&"coin")
+		hud.toast(Money.t(tr("Sold: +%d銭")) % int(r.data.coins))
+		p.remove_farm_building(id)
+		var farm := p as FarmBase
+		if farm != null and farm.life != null:
+			farm.life.refresh_animals()
+			farm.life.refresh_staff()
+		game.save_game())
+
+
 func _ask_sell_now(p: PlaceBase, i: int) -> void:
 	var piece: PlacePiece = p.layout.pieces[i]
 	var model := String(piece.model.resource_path)
@@ -1187,7 +1229,10 @@ func _take_away(p: PlaceBase, i: int, how: String) -> void:
 	var node: Node3D = p.piece_nodes[i]
 	var model := String(piece.model.resource_path)
 	if how == "clear" and int(game.farm_items.get("cleaning_tool", 0)) <= 0:
-		hud.toast(tr("Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."))
+		if play != null:  # (D804: the tool's buying card)
+			play._need_tool("cleaning_tool")
+		else:
+			hud.toast(tr("Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."))
 		return
 	var op: Dictionary = {"kind": how, "alive": true, "model": model, "x": piece.position.x, "z": piece.position.z, "yaw": piece.yaw_degrees}
 	if how == "sell":
@@ -1232,6 +1277,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	# (D615: the player's own keys, Controls)
+	if active and key.keycode in [KEY_ENTER, KEY_KP_ENTER] and held.is_empty() and not Controls.typing() \
+			and not ModalGate.blocking(get_viewport()):  # (D782, the owner: "in build mode, Enter is Done")
+		ask_done()
+		get_viewport().set_input_as_handled()
+		return
 	if Controls.pressed(event, &"hibi_build"):
 		if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
 			toggle()
@@ -1239,8 +1289,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":
 			_on_action("move")  # (D572: R on a chosen thing picks it up to turn it)
 		if active and not held.is_empty():
-			# (D252: decorations and trees turn 15° a press, buildings a quarter; D572: Shift+R turns back)
-			var step: float = 90.0 if held.type == "building" else 15.0
+			# (D252: 15° a press; D572: Shift+R turns back; D860, the owner: "a placed pen or factory turned only a few
+			# ways when moved": buildings too, all the way round, as when first placed)
+			var step: float = 15.0
 			held.yaw = fposmod(float(held.yaw) + (-step if key.shift_pressed else step), 360.0)
 	elif Controls.pressed(event, &"hibi_bigger"):  # (D572: + and − step through the sizes)
 		if active:

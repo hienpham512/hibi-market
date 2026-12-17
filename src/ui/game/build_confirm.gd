@@ -8,14 +8,19 @@ extends Control
 const WIDTH: float = 420.0
 
 var _done: Callable
+## D893 (the owner: "show an icon with how many the player has and how many are needed; the icons not too small"):
+## what a choice costs as big pictures, each "have / need" (red when short): [[icon id, have, need]]; any short, the main
+## choice ("go" or "pay") is off.
+var needs: Array = []
 
 
 ## `lines`: [[icon, name, qty, price each]]; `choices`: [[id, words]] left to right (the last is the main one).
 static func open(parent: Node, title_text: String, text: String, lines: Array, total: int, coins: int, choices: Array,
-		on_answer: Callable) -> BuildConfirm:
+		on_answer: Callable, need_list: Array = []) -> BuildConfirm:
 	var popup := BuildConfirm.new()
 	popup.name = "BuildConfirm"
 	popup._done = on_answer
+	popup.needs = need_list
 	popup._build(title_text, text, lines, total, coins, choices)
 	var layer := CanvasLayer.new()
 	layer.layer = 60
@@ -54,6 +59,34 @@ func _build(title_text: String, text: String, lines: Array, total: int, coins: i
 	note.custom_minimum_size = Vector2(WIDTH - 44, 0)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(note)
+	var short_any: bool = false
+	if not needs.is_empty():  # (D893: each cost a big picture, have / need under it)
+		var flow := HFlowContainer.new()
+		flow.alignment = FlowContainer.ALIGNMENT_CENTER
+		flow.add_theme_constant_override(&"h_separation", 18)
+		flow.add_theme_constant_override(&"v_separation", 10)
+		flow.custom_minimum_size = Vector2(WIDTH - 44, 0)
+		col.add_child(flow)
+		for nd: Array in needs:
+			var have: int = int(nd[1])
+			var need: int = int(nd[2])
+			var short: bool = have < need
+			short_any = short_any or short
+			var tile := VBoxContainer.new()
+			tile.add_theme_constant_override(&"separation", 2)
+			tile.alignment = BoxContainer.ALIGNMENT_CENTER
+			var pic := TextureRect.new()
+			pic.texture = Icons.best(String(nd[0]))
+			pic.custom_minimum_size = Vector2(56, 56)
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			Icons._clickable(pic, String(nd[0]))  # (D919: its details on a click, its name on hover)
+			tile.add_child(pic)
+			var n: Label = UiStyle.label("%s / %s" % [_short_num(have), _short_num(need)], 12, Color("ff8a72") if short else Color("9fd88a"))
+			n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			tile.add_child(n)
+			flow.add_child(tile)
 	if not lines.is_empty():
 		var scroll := ScrollContainer.new()
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -107,8 +140,14 @@ func _build(title_text: String, text: String, lines: Array, total: int, coins: i
 		b.pressed.connect(func() -> void: answer(id))
 		if id == "pay" and total > coins:
 			b.disabled = true
+		if id in ["go", "pay"] and short_any:  # (D893: something short)
+			b.disabled = true
 		buttons.add_child(b)
 	UiMotion.pop_in(card)
+
+
+static func _short_num(n: int) -> String:
+	return "%.1fk" % (n / 1000.0) if n >= 10000 else str(n)
 
 
 func answer(choice: String) -> void:

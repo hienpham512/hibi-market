@@ -87,7 +87,7 @@ static func ensure_actions() -> void:
 
 
 func _process(delta: float) -> void:
-	if input_enabled and not ModalGate.blocking(get_viewport()):  # (polish-01 item 34: no panning under a pop-up)
+	if input_enabled and not ModalGate.blocking(get_viewport()) and not Controls.typing():  # (polish-01 item 34: no panning under a pop-up; D768: nor while typing)
 		var move := Vector2(Input.get_axis(&"camera_left", &"camera_right"), Input.get_axis(&"camera_forward", &"camera_back"))
 		if move != Vector2.ZERO:
 			pan_by(move.normalized() * limits.pan_speed * lerpf(0.45, 1.0, _zoom) * delta)
@@ -129,10 +129,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:  # (sideways turns, up and down tilts)
 			yaw_offset += motion.relative.x * DRAG_TURN_SPEED
 			_tilt(motion.relative.y * DRAG_TILT_SPEED)
-	elif event is InputEventPanGesture:  # (a Mac trackpad: two fingers move the camera)
+	elif event is InputEventPanGesture:
+		# D877 (the owner: "on the laptop's pad, two fingers move the camera like WASD; zoom is two fingers apart and
+		# together"): a two-finger move pans every way (D873's up/down zoom undone); the pinch zooms
 		pan_by((event as InputEventPanGesture).delta * _metres_per_pixel() * 12.0)
-	elif event is InputEventMagnifyGesture:  # (pinch to zoom)
-		zoom_by((1.0 - (event as InputEventMagnifyGesture).factor) * 6.0)
+	elif event is InputEventMagnifyGesture:  # (pinch to zoom; D873: stronger)
+		zoom_by((1.0 - (event as InputEventMagnifyGesture).factor) * 14.0)
 	# (Q / E turn while held: see _process)
 
 

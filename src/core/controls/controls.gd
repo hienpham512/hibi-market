@@ -107,4 +107,12 @@ static func reset() -> void:
 ## Whether `event` is a fresh press of `action` (not a held key's repeat).
 static func pressed(event: InputEvent, action: StringName) -> bool:
 	var k := event as InputEventKey
-	return k != null and k.pressed and not k.echo and event.is_action_pressed(action)
+	return k != null and k.pressed and not k.echo and event.is_action_pressed(action) and not typing()
+
+
+## D768 (the owner: "a search box; make sure typing in it works"): whether a text field has the keyboard (the game's
+## keys wait while the player types).
+static func typing() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	var focus: Control = tree.root.gui_get_focus_owner() if tree != null and tree.root != null else null
+	return focus != null and (focus is LineEdit or focus is TextEdit) and focus.is_visible_in_tree()

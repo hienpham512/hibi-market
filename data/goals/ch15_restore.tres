@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch15_restore"
+order = 92
+text = "Restore the salt house and the drying racks"
+kind = &"island_places:salt_house,drying_racks"
+target = 2
+coins = 600
+fox = 18
+xp = 70
+chapter = 15
+state = true

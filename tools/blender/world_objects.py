@@ -3244,6 +3244,12 @@ def boat_stall_big():
     lantern on a pole at the prow, a coil of rope and a mooring rope down to the water."""
     k.reset()
     kt = Kit(111)
+    _boat_stall_parts(kt)
+    return "boat_stall_a"
+
+
+def _boat_stall_parts(kt):
+    """The boat stall as it is (D259): returns the top of its posts."""
     hull_at("Hull", 5.8, 2.9, 0.75, 0.3, kt.wood, rise=0.5, rings=13)
     k.box("Wale", (5.0, 0.08, 0.1), (0, -1.38, 0.38), kt.dark, bevel=0.02, segments=1)
     k.box("Wale", (5.0, 0.08, 0.1), (0, 1.38, 0.38), kt.dark, bevel=0.02, segments=1)
@@ -3272,7 +3278,62 @@ def boat_stall_big():
     k.cyl("RopeCoil", 0.2, 0.08, (-2.2, 0.6, 0.48), k.mat("Rope", (0.84, 0.74, 0.52)), verts=14)
     k.cyl("MooringRope", 0.025, 1.4, (-2.7, -1.2, 0.1), k.mat("Rope", (0.84, 0.74, 0.52)), verts=6, rot=(0.9, 0.3, 0))
     k.box("Sign", (1.0, 0.06, 0.4), (0, -1.0, top + 0.95), kt.dark, bevel=0.02, segments=1)
-    return "boat_stall_a"
+    return top
+
+
+def _boat_stall_dressing(kt, top):
+    """D906 (the owner: "the sushi stand has only one level? add more"): level 2's dressing, on the same hull (it keeps
+    its 6 × 4 m on the water): a vermilion bench under the eaves, a nobori banner at the stern, a string of
+    lanterns from the prow pole to the roof, flower boxes on the rails."""
+    red = k.mat("Vermilion", (0.84, 0.24, 0.18))
+    # (the wagasa cut through the roof's corner in the preview: the bench stays under the eaves, no umbrella)
+    k.box("Bench", (0.9, 0.35, 0.08), (-2.0, -0.6, 0.45 + 0.42), red, bevel=0.02, segments=1)
+    for x in (-2.35, -1.65):
+        k.box("BenchLeg", (0.06, 0.3, 0.42), (x, -0.6, 0.45 + 0.21), kt.dark, bevel=0.01, segments=1)
+    k.cyl("BannerPole", 0.025, 2.6, (-2.4, 0.9, 0.45 + 1.3), kt.dark, verts=8)
+    k.box("Banner", (0.05, 0.45, 1.5), (-2.4, 0.66, 0.45 + 1.75), k.mat("BannerRed", (0.88, 0.30, 0.22)), bevel=0.0, segments=1)
+    k.box("BannerBand", (0.06, 0.46, 0.12), (-2.4, 0.66, 0.45 + 2.45), k.mat("BannerWhite", (0.98, 0.95, 0.88)), bevel=0.0, segments=1)
+    for i in range(3):  # (a string of little lanterns from the prow pole up to the eave)
+        t = (i + 1) / 4.0
+        lantern(kt, f"StringLantern{i}", (2.7 - t * 1.0, -0.4 * t, 1.75 + t * (top - 1.75)), scale=0.55, paper=kt.paper, cord=0.08)
+    flower_box(kt, (0.9, -1.35, 0.5), 1.0)
+    flower_box(kt, (-0.9, 1.35, 0.5), 1.0)
+
+
+def boat_stall_lv2():
+    k.reset()
+    kt = Kit(111)
+    top = _boat_stall_parts(kt)
+    _boat_stall_dressing(kt, top)
+    return "boat_stall_lv2"
+
+
+def boat_stall_lv3():
+    """D906: level 3: level 2's dressing and a little upper room on the roof (a yakatabune's), with its railing, paper
+    windows and its own tiled roof, a gold-edged sign, more lanterns."""
+    k.reset()
+    kt = Kit(111)
+    top = _boat_stall_parts(kt)
+    _boat_stall_dressing(kt, top)
+    base = top + 0.75
+    k.box("LoftFloor", (2.2, 1.5, 0.08), (0, 0.1, base), kt.light, bevel=0.01, segments=1)
+    for x in (-1.0, 1.0):
+        for y in (-0.55, 0.75):
+            k.box("LoftPost", (0.1, 0.1, 1.1), (x, y, base + 0.55), kt.dark, bevel=0.015, segments=1)
+    paper = k.mat("Shoji", (0.98, 0.95, 0.86))
+    k.box("LoftWall", (2.0, 0.06, 0.8), (0, 0.75, base + 0.5), paper, bevel=0.0, segments=1)
+    for x in (-0.5, 0.5):
+        k.box("ShojiBar", (0.04, 0.07, 0.8), (x, 0.74, base + 0.5), kt.dark, bevel=0.0, segments=1)
+    k.box("Railing", (2.1, 0.06, 0.06), (0, -0.6, base + 0.35), kt.dark, bevel=0.01, segments=1)
+    for x in (-0.9, -0.3, 0.3, 0.9):
+        k.box("Baluster", (0.05, 0.05, 0.3), (x, -0.6, base + 0.2), kt.dark, bevel=0.0, segments=1)
+    k.gable_roof("LoftRoof", 2.5, 1.7, 0.5, (0, 0.1, base + 1.12), kt.tile, overhang=0.3, rnd=kt.rnd)
+    for i, x in enumerate((-0.8, 0.0, 0.8)):
+        lantern(kt, f"LoftLantern{i}", (x, -0.75, base + 0.85), scale=0.6, paper=kt.paper, cord=0.12)
+    k.box("SignGold", (1.15, 0.05, 0.5), (0, -1.02, top + 0.95), k.mat("Gold", (0.86, 0.68, 0.32)), bevel=0.02, segments=1)
+    k.cyl("BannerPole2", 0.025, 2.6, (2.1, 0.9, 0.45 + 1.3), kt.dark, verts=8)
+    k.box("Banner2", (0.05, 0.45, 1.5), (2.1, 0.66, 0.45 + 1.75), k.mat("BannerIndigo", (0.22, 0.28, 0.52)), bevel=0.0, segments=1)
+    return "boat_stall_lv3"
 
 
 def cargo_ship():
@@ -3332,7 +3393,7 @@ OBJECTS = {f.__name__: f for f in (
     farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_order_board,  # (farm_fish_pond: real_pond.py, D181)
     farm_signpost, paddy_plot, terrace_wall, debris_set,
     tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
-    mooring_post, boat_stall_big, cargo_ship, trader_ship) + C4_OBJECTS}
+    mooring_post, boat_stall_big, boat_stall_lv2, boat_stall_lv3, cargo_ship, trader_ship) + C4_OBJECTS}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench", "noodle_stall", "smokehouse"):
     for _lv in (1, 2, 3):
         OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))

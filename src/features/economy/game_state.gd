@@ -52,9 +52,20 @@ var tetsu: Dictionary = {}
 var seller_fixed: Dictionary = {}
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
 var day_orders: Dictionary = {}
+## D688: the past days' challenges, newest first: [{day, done (n), of (n), pack ("" none)}], 30 kept.
+var day_log: Array = []
+## D712: a land deed being drawn up at the town hall: {ready}; {} for none.
+var deed_order: Dictionary = {}
+## D695: the forest's and the mountain's day: {day, forage [...], digs [...], chest {...}, kodama {...}}.
+var wilds: Dictionary = {}
 var fishers_refunded: bool = false  # (D656: the old waterside fishermen's hire paid back, once)
 var fishers_hired: Dictionary = {}  # plot -> UTC hired: the fishermen hired at the plots by the water (polish-02 #33)
 var boat_bought: Dictionary = {}  # cargo ship's away visit -> {fish: bought from the fishing boats} (polish-02 #36)
+var boat_requests: Dictionary = {}  # {visit, items: [ids]}: what the player asked the boats to bring next (D766)
+var boat_exported: Dictionary = {}  # cargo ship's away visit -> {good: sold to the fishing boats} (D766)
+var shop_ask: Dictionary = {}       # a customer at the Import shop asking for a good (D766), {} when none
+var shop_ask_next: int = 0          # when the next one may come (UTC)
+var mountain: Dictionary = {}       # the mountain's clearing (D772, MountainClear)
 var gather_wait: Dictionary = {}  # forest spot -> seconds it takes to grow back after its last find (polish-02 #31)
 var goals_seen: Array = []
 var field_bought: Array = []
@@ -95,7 +106,14 @@ var water_parts_given: bool = false
 ## D627: the game minutes the player has moved their clock forward (or back), paid in coins (MarketRules shift_time).
 var time_shift: int = 0           # the waters opened: river, lake, sea (D92)
 var blessing_until: int = 0           # UTC: a Mythic spirit's favour lasts until then (D93)
+var firefly_until: int = 0            # UTC: D918's firefly evening (fireflies released at a temple) lasts until then
 var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEMENTS)
+var achievements_claimed: Array = []  # those whose reward was claimed (D793)
+var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
+var helpers_first: Array = []  # goods the helpers do before anything else (D817)
+var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
+var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
+var donations: Dictionary = {}  # temple uid -> {coins, kokoro, items, prayers} (D830)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
 var fair_prizes: Array = []           # the days whose fair prize was won
 var fished: Dictionary = {}           # fishing spot key -> UTC it was last fished
@@ -112,6 +130,7 @@ var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # good id -> -1 lower, 1 higher (absent: the suggested price; D102)
+var on_sale: Dictionary = {}          # good id -> % off (10..90): sold first, faster (D757)
 var untilled: Dictionary = {}         # field key -> true: bare soil after a harvest, to hoe (D136)
 ## Polish-04 #17 (the owner: "plots start untilled, new plots and the plots at the start of the game"): from this save
 ## on, a plot is bare soil until it is tilled (`tilled`); older saves keep their own (`untilled`, D136).
@@ -176,6 +195,8 @@ var order_slots: int = OrderRules.SLOTS
 var today: Dictionary = {}            # the day's ledger (DayRecord.fresh): income, spending, customers, orders…
 var records: Array = []               # closed days, oldest first (the last DayRecord.RECORDS_KEPT)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
+## D992: when this save was loaded (UTC; not saved). A day that ended before it ended while the game was closed.
+var loaded_at: int = 0
 var market_open_at: int = 0           # UTC: when the market opened (0: closed). It runs MarketRules.MARKET_SECONDS at most (D102)
 var market_days: int = 0              # market days held so far (each closes with its record)
 var market_always_open: bool = false  # (not saved: captures and older demos keep the market open, as before D102)
@@ -257,6 +278,7 @@ static func staff_plate(game_state: GameState, who: String, height: float) -> Ra
 	var plate: RarityPlate = RarityPlate.make(common, "%s · Lv%d" % [game_state.staff_name(who), level], height)
 	if plate != null:
 		plate.name = "RarityPlate"
+		plate.staff = true  # (D714: bigger, outlined: staff, not a customer)
 	return plate
 
 
@@ -308,11 +330,15 @@ func add_xp(amount: int) -> void:
 	if amount > 0 and not skills.is_empty():  # (polish-04 #40: the XP skills, decided by the rules' own sum)
 		amount = int(round(amount * (1.0 + MarketRules.skill_bonus(self, "xp_bonus"))))
 	xp += amount
-	while xp >= xp_for(level):
+	while xp >= xp_for(level) and level < LevelTrack.MAX_LEVEL:  # (D820: the cap at 30)
 		xp -= xp_for(level)
 		level += 1
 		levelled_up.emit(level)
 		happened.emit(&"level", level)
+	while level >= LevelTrack.MAX_LEVEL and xp >= LevelTrack.GIFT_XP:  # (D820: past the cap, XP turns into gifts)
+		xp -= LevelTrack.GIFT_XP
+		fox += LevelTrack.GIFT_KOKORO
+		happened.emit(&"xp_gift", LevelTrack.GIFT_KOKORO)
 
 
 ## Counts something the player did for the goals.
@@ -406,7 +432,26 @@ func quick() -> bool:
 	return tutorial_active or (quick_start and chapter <= 1)
 
 
+## D903 (the owner: "tasks like hiring a helper for a specific role, in the chapters and the challenges"): how many staff
+## are on that job now (their job, or the job a tool spirit always does).
+func staff_on_job(job: String) -> int:
+	var n: int = 0
+	for k: Variant in staff:
+		var d: StaffData = staff_type(String(k))
+		if String((staff[k] as Dictionary).get("job", "")) == job or (d != null and d.fixed_job == job):
+			n += 1
+	return n
+
+
 func goal_have(g: GoalData) -> int:
+	if g.state and String(g.kind).begins_with("island_places:"):  # (D926: those places of the island restored)
+		var n: int = 0
+		for pid: String in String(g.kind).trim_prefix("island_places:").split(","):
+			if IslandRules.restored(self, pid):
+				n += 1
+		return n
+	if g.state and String(g.kind).begins_with("job_"):  # (D903: a helper on that job)
+		return staff_on_job(String(g.kind).trim_prefix("job_"))
 	if g.state:
 		match String(g.kind):
 			"level":
@@ -439,6 +484,12 @@ func goal_have(g: GoalData) -> int:
 				return waters_open.size()
 			"market_land":
 				return land_plots.size()
+			"island_ship":  # (D835: the island's ship chartered)
+				return 1 if IslandRules.ship(self) else 0
+			"island_restore":  # (D835: the island's places restored, all told)
+				return (island.get("restored", []) as Array).size()
+			"market_water":  # (D801: water parts bought at the market, for a bridge to stand on)
+				return water_plots.filter(func(w: Variant) -> bool: return not String(w).begins_with("farm_")).size()
 			"bridges", "restaurants":
 				# (D616, the owner: "they must build it themselves; the town's own don't count": what the player placed,
 				# from their placements' record: the town's starting bridges are set down without one)
@@ -648,8 +699,22 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"tetsu": {},            # market water part -> Old Tetsu hired there (D656)
 	"seller_fixed": {},     # store -> true: its seller keeps the list as set (D668)
 	"day_orders": {},       # the orders of the day after the story (D671)
+	"day_log": [],          # the past days' challenges (D688)
+	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)
+	"deed_order": {},       # a land deed being drawn up at the town hall (D712)
 	"fishers_refunded": false,  # (D656)
 	"boat_bought": {},      # what was bought from the fishing boats this time (polish-02 #36)
+	"boat_requests": {},    # what the boats are asked to bring next (D766)
+	"boat_exported": {},    # what was sold to the boats this time (D766)
+	"shop_ask": {},         # a customer at the Import shop asking for a good (D766)
+	"shop_ask_next": 0,     # when the next may come (D766)
+	"mountain": {},         # the mountain's clearing: open areas, swings, cleared objects, chests (D772)
+	"achievements_claimed": [],  # achievements whose reward was claimed (D793)
+	"news_seen": -1,        # the market day whose town news was last opened (D802)
+	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
+	"level_rewards": [],    # reward levels 13–20 claimed (D820)
+	"island": {},           # the Lighthouse Island's restoration (D823)
+	"donations": {},        # the temples' donation boxes (D830)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)
@@ -669,10 +734,10 @@ func to_dict() -> Dictionary:
 func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "skills": skills, "tool_save_carry": tool_save_carry, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until, "firefly_until": firefly_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "on_sale": on_sale, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "chases": chases, "catches": catches, "wild_traps": wild_traps, "wishes": wishes, "welcomed": welcomed, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -716,6 +781,7 @@ func from_dict(d: Dictionary) -> void:
 	time_shift = int(d.get("time_shift", 0))
 	apply_time_shift()
 	blessing_until = int(d.get("blessing_until", 0))
+	firefly_until = int(d.get("firefly_until", 0))
 	achievements = d.get("achievements", [])
 	lifetime = _ints(d.get("lifetime", {}))
 	fair_prizes = d.get("fair_prizes", [])
@@ -732,6 +798,7 @@ func from_dict(d: Dictionary) -> void:
 	orders = d.get("orders", [])
 	next_order_at = int(d.get("next_order_at", 0))
 	prices = _ints(d.get("prices", {}))
+	on_sale = _ints(d.get("on_sale", {}))
 	setups = d.get("setups", {})
 	factory_steps = _ints(d.get("factory_steps", {}))
 	untilled = d.get("untilled", {})
@@ -748,6 +815,14 @@ func from_dict(d: Dictionary) -> void:
 		if not items.is_empty() and not items.has(StringName(k)):
 			prices.erase(k)
 	saved_at = int(d.get("saved_at", 0))
+	loaded_at = now()
+	# D992 (the owner: "closing the game, everything stops: why does the staff's time still run, and they leave?"): a
+	# gatherer's contract still running when the game was closed keeps the time it had left (the time away added)
+	if saved_at > 0 and loaded_at > saved_at:
+		for who: Variant in staff:
+			var s: Dictionary = staff[who]
+			if s.has("gather_until") and int(s.gather_until) > saved_at:
+				s["gather_until"] = int(s.gather_until) + (loaded_at - saved_at)
 	lots = d.get("lots", lots)
 	place_names = d.get("place_names", {})
 	residents = d.get("residents", residents)

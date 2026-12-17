@@ -25,6 +25,15 @@ func _teardown() -> void:
 	UtcClock.set_shared(null)
 
 
+## D772: the whole mountain cleared (its gathering spots come out only where an area is cleared).
+func _clear_all() -> void:
+	var cleared: Dictionary = {}
+	for a: int in 9:
+		for o: Dictionary in MountainClear.objects(a):
+			cleared["%d:%d" % [a, int(o.i)]] = true
+	game.mountain = {"open": [0, 1, 2, 3, 4, 5, 6, 7, 8], "hits": {}, "cleared": cleared, "chest": {}, "caught": {}}
+
+
 func _spot(group: String) -> String:
 	var layout := load(MountainBase.MOUNTAIN_LAYOUT) as PlaceLayout
 	for i: int in layout.pieces.size():
@@ -42,7 +51,12 @@ func test_the_place_list() -> void:  # (the owner, 12 Dec: a list of places, no 
 	assert_false(PlaceList.is_open_place(&"island", 99), "the island: later")
 	assert_eq(PlaceList.line_for(&"farm", &"farm", 1), "You are here")
 	assert_eq(PlaceList.line_for(&"market", &"farm", 1), "Travel")
-	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Later")
+	PlaceList.island_ship = false  # (D832: the island opens with its ship, chartered at the ticket office)
+	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Charter the ship at the market's ticket office")
+	assert_false(PlaceList.is_open_place(&"island", 99), "not without the ship")
+	PlaceList.island_ship = true
+	assert_true(PlaceList.is_open_place(&"island", 10), "the ship chartered: open from level 10")
+	PlaceList.island_ship = false
 	assert_eq(PlaceList.line_for(&"mountain", &"farm", 1), "Opens at Town level %d" % MarketRules.MOUNTAIN_LEVEL)
 
 
@@ -53,6 +67,10 @@ func test_the_mountain_is_gathered_like_the_woods() -> void:
 	game.farm_items["tool_pickaxe"] = 1
 	assert_eq(backend.submit(BackendRequest.new(&"gather", {"spot": rock})).error, &"locked", "not before its Town level")
 	game.level = MarketRules.MOUNTAIN_LEVEL
+	if MountainClear.area_at(Vector2((load(MountainBase.MOUNTAIN_LAYOUT) as PlaceLayout).pieces[int(rock.get_slice(":", 2))].position.x,
+			(load(MountainBase.MOUNTAIN_LAYOUT) as PlaceLayout).pieces[int(rock.get_slice(":", 2))].position.z)) >= 0:
+		assert_eq(backend.submit(BackendRequest.new(&"gather", {"spot": rock})).error, &"area_uncleared", "its area cleared first (D772)")
+	_clear_all()
 	var r: BackendResult = backend.submit(BackendRequest.new(&"gather", {"spot": rock}))
 	assert_true(r.accepted, "a rock broken with the pickaxe")
 	assert_true(String(r.data.item) in ["stone", "iron_ore", "clay"], "it gives stone (%s)" % r.data.item)
@@ -65,6 +83,7 @@ func test_the_mountain_is_gathered_like_the_woods() -> void:
 func test_a_serow_is_calmed_with_feed() -> void:
 	_setup()
 	game.level = MarketRules.MOUNTAIN_LEVEL
+	_clear_all()
 	var serow: String = _spot("serow")
 	assert_eq(backend.submit(BackendRequest.new(&"gather", {"spot": serow})).error, &"needs_food_goat_feed", "it needs goat feed")
 	game.add_item(&"goat_feed", 2)

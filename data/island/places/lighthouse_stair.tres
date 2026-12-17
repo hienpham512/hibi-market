@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"lighthouse_stair"
+display_name = "The lighthouse: its stair"
+order = 8
+unlock_level = 14
+coins = 4000
+kokoro = 10
+items = {"plank": 20, "nail": 15, "rope": 10}
+seconds = 1800
+resident = ""
+description = "The way up the lighthouse."
+ruin_model = "res://assets/models/world/island_lighthouse_ruin.glb"
+model = "res://assets/models/world/island_lighthouse_repaired.glb"

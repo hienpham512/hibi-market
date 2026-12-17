@@ -8,6 +8,7 @@ id = &"land_office"
 display_name = "Land office"
 category = 8
 size = Vector2i(3, 3)
+model_scale = 0.75
 models = PackedStringArray("res://assets/models/world/town_land_office.glb")
 cost = 0
 unlock_level = 1

@@ -71,17 +71,30 @@ func _ready() -> void:
 	x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	x.pressed.connect(queue_free)
 	head.add_child(x)
-	var facts: VBoxContainer = col
+	# D938 (the owner: "over the screen again: put a scrollbar"): the facts scroll inside the card when there are more
+	# than the screen holds; the card itself keeps its full size, its title and ✕ always on screen
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	var facts := VBoxContainer.new()
+	facts.add_theme_constant_override(&"separation", 8)
+	facts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var gap := MarginContainer.new()  # (room on the right for the bar)
+	gap.add_theme_constant_override(&"margin_right", 12)
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.add_child(facts)
+	scroll.add_child(gap)
 	if preview != null:  # (the model on the left, its facts beside it: the card stays on the screen)
 		var split := HBoxContainer.new()
 		split.add_theme_constant_override(&"separation", 18)
 		col.add_child(split)
 		split.add_child(_preview_box())
-		facts = VBoxContainer.new()
 		facts.add_theme_constant_override(&"separation", 6)
 		facts.custom_minimum_size = Vector2(340, 0)
-		facts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		split.add_child(facts)
+		scroll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		split.add_child(scroll)
+	else:
+		col.add_child(scroll)
 	for line: Array in lines:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 10)
@@ -105,8 +118,57 @@ func _ready() -> void:
 			v.custom_minimum_size = Vector2(170, 0)
 			v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(v)
+		# (D786, the owner: "every line of where and how to get it clickable: to that place, its window, its section"):
+		# a line with somewhere to go: an arrow, a glow under the mouse, a click closes the card and goes there
+		var go: Callable = line[3] if line.size() > 3 and line[3] is Callable else Callable()
+		if go.is_valid():
+			var arrow_sign: String = "→"
+			var arrow: Label = UiStyle.title(arrow_sign, 14, Color("ffd27a"))
+			row.add_child(arrow)
+			var hit := PanelContainer.new()
+			var calm := StyleBoxFlat.new()
+			calm.bg_color = Color(1.0, 0.85, 0.6, 0.05)
+			calm.set_corner_radius_all(8)
+			calm.content_margin_left = 6
+			calm.content_margin_right = 6
+			calm.content_margin_top = 3
+			calm.content_margin_bottom = 3
+			var lit := calm.duplicate() as StyleBoxFlat
+			lit.bg_color = Color(1.0, 0.85, 0.6, 0.16)
+			lit.border_color = Color(1.0, 0.82, 0.48, 0.6)
+			lit.set_border_width_all(1)
+			hit.add_theme_stylebox_override(&"panel", calm)
+			hit.mouse_filter = Control.MOUSE_FILTER_STOP
+			hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			hit.tooltip_text = tr("Go there")
+			hit.mouse_entered.connect(func() -> void: hit.add_theme_stylebox_override(&"panel", lit))
+			hit.mouse_exited.connect(func() -> void: hit.add_theme_stylebox_override(&"panel", calm))
+			hit.gui_input.connect(func(e: InputEvent) -> void:
+				var mb := e as InputEventMouseButton
+				if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+					hit.accept_event()
+					queue_free()  # (the card goes; the place opens)
+					go.call())
+			for ch: Node in row.get_children():
+				if ch is Control:
+					(ch as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			hit.add_child(row)
+			facts.add_child(hit)
+			continue
 		facts.add_child(row)
+	_fit_scroll(scroll, gap, 0.0)
+	gap.minimum_size_changed.connect(_fit_scroll.bind(scroll, gap, 0.0))  # (wrapped lines measured once laid out)
 	UiMotion.pop_in(card, 0.9)
+
+
+## D938: the facts' scroll as tall as they are, at most what the screen leaves under the title.
+func _fit_scroll(scroll: ScrollContainer, content: Control, _col_h: float) -> void:
+	if not is_instance_valid(scroll) or not is_instance_valid(content) or not scroll.is_inside_tree():
+		return  # (the card is closing)
+	var need: Vector2 = content.get_combined_minimum_size()
+	var screen_h: float = scroll.get_viewport().get_visible_rect().size.y if scroll.get_viewport() != null else 720.0
+	var most: float = maxf(160.0, screen_h - 64.0 - 140.0)  # (the card's margins, its title row, a gap at top and bottom)
+	scroll.custom_minimum_size = Vector2(need.x, minf(need.y, most))
 
 
 ## The 3D view: the model on a turntable under a soft light, the camera fitted to its size.

@@ -7844,3 +7844,2250 @@ katakana; the voice script regenerated). The orders of the day: selling at one k
 each place of that kind the town has (a street of five vegetable stalls: five times one stall's); selling anything asks
 (40 + 6 a level) for each two places the town has. So the targets grow with the town, as the owner's "sell 1000
 vegetables" example implied, without asking a small town for the impossible. All 445 tests pass.
+
+## D682 — The chapter / day-orders card folds (14 Dec 2026)
+The owner (the orders of the day's card): "this should be foldable". A "-" / "+" button beside the "?" and the book
+folds the list away, the title (the chapter, or the day's time left) staying. (Plain signs: the ▾ arrow wasn't in every
+font.)
+
+## D683 — Each of the day's challenges has its own reward (14 Dec 2026)
+The owner: "a reward for each too, not just coins: it can be anything". Each challenge is given a reward when the list
+is made, shown after its words ("· +6 Wood"): kokorozuke, materials, seeds, a farm item (fertilizer, a fish trap), now
+and then a land deed, or a decoration. Done, its row shows Claim (daily_task_claim); claimed, a tick. The whole list
+done still opens the pack.
+
+## D684 — The hearts-full gift notice shows who gave it (14 Dec 2026)
+The owner: "this notification should show the avatar too". Their face first, then the gift's picture (as D598's).
+
+## D685 — The name banner is a real signboard on the roof, readable from both sides (14 Dec 2026)
+The owner ("not the game's text UI: the banner is art, and both of its sides readable"): NameBanner is now a kanban built
+in the world: two wooden boards in dark lacquer frames leaning together like a tent (so each face tips up toward the
+high camera from its side), a tiled ridge cap, feet on the roof; each face carries the building's picture and its short
+name in ink (translated by its Label3D). Squared to the map whatever the building's turn, so from each of the camera's
+four corners one face is read at an angle; never wider than the building. At night two paper lanterns at its ends glow
+and the boards are lit warm. Seen on the land office (docs/screenshots/banners/j3_office_building.jpg).
+
+## D686 — Never an id with "_" shown; building names for every kind (15 Dec 2026)
+The owner ("no tea_roaster yet": "an error name with '_': check everywhere, I don't want to see it anywhere"):
+GamePlay.building_name gives any building's translated name (store-bought farm buildings, the farm's own buildings from
+its layout, market kinds), used by the order reasons, item cards and day orders; the farm's own buildings are "bought at
+their place on the farm", not in Tama's store. Every name lookup that fell back to the bare id now falls back to
+GamePlay.plain_words (Tea roaster, never tea_roaster). A probe (tools/smoke/crash_probe.gd) on a copy of the owner's save
+ran the day orders' "?" and the farmhouse's Place: neither crashed.
+
+## D687 — Each building's sign on its roof, in its own old-Japanese style (15 Dec 2026)
+The owner: "the banner sits on the rooftop with the iconic picture included, not floating, and they don't look the same:
+each fits its building, like real banners of old Japan". NameBanner stands on the ridge (feet on it, no gap), runs along
+it, sized to the roof, carries the building's picture and name on both faces, and replaces the old emblem board. By kind:
+a shop's wooden kanban under a tiled cap; a restaurant's indigo noren on a bamboo pole; a farm workshop's charred board
+with a straw rope; a service's black lacquer, gold frame and letters, small gable; an attraction's vermilion frame with a
+torii-like beam. Lanterns glow at night.
+
+## D688 — Challenges get their own button, book and guides; Chapters shows its check (15 Dec 2026)
+The owner: "fix this UI" (the card's three buttons each a different look); "show what finishing them all gives"; "when
+the chapters are done, show the done check on the Chapters button; the challenges have their own button like Menu and
+Chapters"; "clicking a challenge opens its guide like a chapter's; the challenges' book button shows the challenges'
+book". The card's "?", book and fold are one look (round, line icons: help, book, minus/plus). Story over: Chapters
+wears a check and opens the chapters' book; a Challenges button shows or hides the day's list; the list ends with what
+finishing it all gives; a challenge row (and "?", for the first not done) opens its guide (what it asks, progress,
+reward, how to do it, Claim); the book button opens the challenges' book (Today, Past days from GameState.day_log, and
+what each pack can hold, with its odds).
+
+## D689 — The waters fish on and on (15 Dec 2026)
+The owner: "the waters can be fished continually, no cooldown". A water part never rests (only a pond's spot does); the
+helper's rod isn't drawn on the farm while the player is elsewhere (it spammed errors).
+
+## D690 — Old Tetsu catches what the player orders, from their Fish Book (15 Dec 2026)
+The owner: "the player can only order what is in their collection book; the fisherman's level decides how many kinds at
+once, so the player has to fish to fill the book". His card shows what he's catching and "What to catch": his water's
+catches as cards: those caught by the player can be chosen, up to 1/2/3 kinds at levels 1/2/3; the rest show "？ ·
+Catch it yourself first". He catches one of the ordered kinds each time (no order: his usual mostly-common catch).
+
+## D691 — Land deeds: their card from the land office, and where they come from (15 Dec 2026)
+The owner: "where do I get land deeds? Clicking one in the land office should open its details like other items". The
+deeds count in the office is clickable (its item card, like every item's); the card says they buy more market land
+(not rent: D663) and where they come from: found now and then (harvests, workshops, customers, gathering: Materials
+DROPS), the day's challenges' rewards and the grand reward packs.
+
+## D692 — The settings in sections (15 Dec 2026)
+The owner: "make a better settings window, with sections". Settings opens wider, the game dimmed behind it: a column of
+section tabs at the left (General: language; Sound: master, music and sounds as sliders that start where the player
+left them, with their percent; Graphics: quality, reduce motion; Gameplay: relaxed orders, weather tips, the day's
+record closing by itself; Controls: every key, reassignable; Developer in debug builds), the chosen section at the right,
+Back below. (The sliders used to start at the defaults whatever the player had set.)
+
+## D693 — The catch card in our own Japanese style (15 Dec 2026)
+The owner: "the rare-catch celebration UI needs to be our own art, Japanese style: redraw it". FishCatchCard is a sheet
+of washi (deckled edges, fibres, a soft shadow), an ink-brushed border (a gold band inside it from rare up), the catch
+on an ink-wash ensō, its name in ink, a red hanko seal with its rarity's kanji (並 良 稀 極 伝) beside the rarity and kind,
+its price, "New!" stamped in red, a little crooked. From rare up the sheet pops in from a tilt, sakura petals drift down
+the screen, and from epic up gold leaf falls with them (the light rays are gone; PackCard keeps its own).
+
+## D694 — Fishing in first person: the rod, the float, the catch pulled up (15 Dec 2026)
+The owner: "a better screen for fishing: first person, with the rod, and the fish when it's pulled up". Casting puts the
+player's own eyes on the shore (a camera of the cast's own, the HUD away), looking down the rod from the bottom right
+of the view to the float; the shadow, nibbles and bite play out there. A strike in time brings the catch up out of the
+water on the line toward the player, swaying, a splash under it (its picture), then its card; the player's own view and
+the HUD come back when the line is in. (Captures: docs/screenshots/fpp_wait.png, fpp_catch.png.)
+
+## D695 — The forest and the mountain change every day: forage, digs, a hidden chest, a kodama (15 Dec 2026)
+The owner: "make the forest and the mountain better, more interesting to play; check Stardew Valley, how it draws players
+back". What brings Stardew players back to its woods each day is that they are never the same: fresh forage lying about by
+the season, artifact spots wriggling in the dirt, hidden things, a shy spirit to meet. WildsRules (src/features/wilds)
+makes each game day (once, a request): 8 wild things lying about the forest and 8 on the mountain (by the season: bamboo
+shoots, mugwort and ume in spring; berries in summer; matsutake, persimmons, chestnuts and kiku in autumn; yuzu in winter;
+moss and honey any time; 1 in 12 a rare one: a whole honeycomb in the forest, ancient tea on the mountain), picked by hand
+with one click; 3 twitching mounds in each, dug with a shovel (clay, iron, stone, moss, a lost kanzashi; rarely a gold
+koban or a land deed); one hidden chest (coins, kokorozuke, materials) in one of the two; and 2 days in 3 a kodama in
+the forest who bows and leaves kokorozuke and a seasonal gift. WildsView shows them on glowing rings (gold for rare);
+everything is on dry, gentle ground. Saved in GameState.wilds; tests/unit/test_wilds.gd.
+
+## D696 — The challenges card: rewards as pictures, the pack on top, a scrolling list; the guide fixed (15 Dec 2026)
+The owner's screenshots: "remove this button: the Challenges button folds it"; "it should scroll when it overflows, never
+run off the screen; each task's reward a clear icon at the right, clicked to claim like the coins in the chapters; the
+pack reward on top with its claim button"; the guide: "why does the text wrap for no reason? the reward info here too";
+"clicking the pack reward opens its details". The fold button is gone. The card's rows scroll inside it, taking at most the
+room above the order rings. Each task's reward is a 40 px round button at the right of its row (its picture, "+n"):
+dim until done, then lit and pulsing, a click claims it; a tick once claimed. The day's pack is the first row (done of
+all, its button lit to open the pack once earned); a click on it opens the challenges book on Reward packs, which now
+shows today's progress (and its Open button) and, per pack, how often it comes and what it holds at the player's level
+(coins, kokorozuke, materials, decorations, land deeds). The task guide: the steps fill the page's width; a Reward section
+(its picture, what it is, claimed or not, Claim); a line about the day's pack with "What's in it". The guide that showed
+one task's tab over another's page: the day had turned over while it was open; it now opens again on the new day's list.
+
+## D697 — Every building its own sign (15 Dec 2026)
+The owner: "you only redrew the land office's; redraw them all: each building its own style, its short word translated
+and its iconic picture; square, rectangle… by what the building is". NameBanner has ten shapes (kanban, square, tall,
+round, noren, chochin, fan, nobori, sugidama, umbrella) and DESIGNS gives each building its shape and colours: the
+izakaya and yakitori a big red paper lantern, the lantern shop a cream one; noodles, sushi, gyoza, oden, okonomiyaki,
+takoyaki, tempura and the bathhouse noren in their own colours; fans and kites a half-open fan; dango, taiyaki and
+kakigōri flags with their kanji; the sake shop a cedar ball; the umbrella shop an open umbrella; tea, sweets, imports,
+the pharmacy, the inn and the school a tall standing board; fortune, goldfish, charms, masks, flowers and the rest
+pavilion a round board; pottery, tofu, the fishmonger and the guard post a square one. The ryokan has a sign now. Farm
+workshops get one of four shapes by their id (pens keep the straw-roped board). Names are Label3D (translated).
+
+## D698 — The catch card: the catch in the middle of its ensō (15 Dec 2026)
+The owner: "the item caught in the centre of the circle; the 'a … catch' heading not over the circle". The ensō is drawn
+round the picture itself (its own control under the heading), so it is always centred and never under the words.
+
+## D699 — Fishing mode: asked first, stays until Quit; fish-shaped shadows of every size; the float on the water (15 Dec 2026)
+The owner: "the shadows of different sizes, even giant; a Quit button in fishing mode, only quitting when it is clicked,
+otherwise staying even after a catch; clicking the water shows a modal to start fishing; the shadow needs a tail; the
+float looks like it floats in the air". Clicking a water part (or a spot) opens Go fishing? (the water, how many of its
+catches are in the Fish Book, the rod's uses; Start fishing or ✕). Fishing then goes on cast after cast in first person
+until Quit fishing (top right) or Esc, or the rod wears out; right-click reels in and casts again. The shadow is a fish
+seen from above (head, side fins, a narrowing body, a forked tail; its tail sways), each a little bigger or smaller
+than its size class, and a legendary huge one shows giant. The float bobbed round the cast node's own height (above the
+lower water); it now sits in a holder on the water's surface. The catch comes up hanging from the line, head up.
+
+## D700 — The river's ducks are the owner's mallard (15 Dec 2026)
+The owner: "the duck in fishing mode looks weird: use the multicolour duck model I sent". The mallard (art_source/ref/
+"duck 3d model.glb", green head, white collar, chestnut breast) cleaned and sized by animals_tripo's loader, set low in
+the water, exported as assets/models/animals/mallard_a.glb; RiverLife's ducks use it (the old duck_a blob retired).
+
+## D701 — Old Tetsu: a bag of 12 a trip, sent out any time; delivery at level 3; his catch on his line (15 Dec 2026)
+The owner: "the selected catch isn't clear: highlight it, and show the selected catches here too; notify when Tetsu is
+ready to collect (12 catches); hire Tetsu as often as wanted, any time, no cooldown; he stops with 12 fish in his bag;
+at a low level or with no stall, store or restaurant needing fish yet the player collects them, otherwise he walks to
+each one to deliver while his bag has fish; the player can collect while he walks (a fish icon on his head); when
+fishing show the fish caught on the rod and line". One hire is a trip: he fishes into his bag (every level) until it
+holds 12, then rests. "Send him fishing again" (60 coins; the first hire 300) any time he is resting and his bag is
+emptied. A full bag: at level 3, if a place takes one of his fish, he walks round them (tetsu_hand moves the fish to
+the storehouse, stock shelves it); what is left, or at level 1–2 all of it, waits for the player, with a notice that
+takes them there. A fish and n/12 float over him while his bag has fish; a click collects them, even on his round.
+His rig strikes only on a real catch, the fish hanging from his line, swaying (bites without one are nibbles); his rod
+rests while his bag is full. His card lists the chosen catches as pictures; in What to catch the chosen cards glow green
+with a tick. Levels: 2 quicker and two kinds to order, 3 quicker still and the delivery round.
+
+## D702 — The wilds' finds named on hover; a real chest; the kodama alive (15 Dec 2026)
+The owner: "also do what you didn't fix". The forest's and mountain's finds name themselves by the mouse (their tooltip).
+The chest is an old travelling chest (planked body, rounded lid, iron bands and corners, brass lock, a red cord). The
+kodama rattles its head now and then, says a few words over it, and when met bows, hops and fades away.
+(D697, after the captures: the ridge is found from the building's own wide, low parts (its roof slopes and ridge beam),
+not its whole box: the roof mascots (the big daikon, the dango skewer, the matcha bowl) and overlays (the sale bar)
+had lifted the signs far above the roofs. With a mascot the sign stands beside it along the ridge, a little smaller.)
+
+## D703 — An order's notice shows what to get and goes there (15 Dec 2026)
+The owner: "this notice needs a clear icon; a click goes to the right place and opens the store at the exact section,
+the card the player has to buy blinking". An order that can't be delivered tells its first missing good's fix
+(short_fix, the steps why_short follows): its picture beside the customer's face; a click opens Tama's store on the tab
+(seeds, trees, factories, animal pens, waters) with that card blinking gold and scrolled into view
+(CatalogWindow.highlight), or goes to the farm's own building site (the camera on it, glowing), or opens the workshop.
+
+## D704 — Old Tetsu hired for 30 game days (15 Dec 2026)
+The owner: "no paying Tetsu to fish again, we hired him; but ×3 his price, hired for 30 days (game time); hire as much
+as wanted while he's there; with 12/12 he walks to every stall, store and restaurant until all is delivered; all full:
+he waits; the player can collect too". A hire is 900 for 30 game days (hired again any time, the days added on); while
+hired he fishes whenever his bag has room. A full bag at level 3 goes round every place that takes its fish (up to 12
+stops); if nothing could be shelved he waits and tries again a minute later. Saves from before have their 30 days start
+at his next catch. His card: Collect (whenever his bag has fish), days left, Hire 30 more days.
+
+## D705 — Staff fill the empty places of a list when changes are allowed (15 Dec 2026)
+The owner: "with staff, an empty place on the list and the allow-changes switch on, they should fill the empty places
+too". seller_swap with no "out" fills a free place (the place's room per good), the dearest good the storehouse has for
+it, one a turn.
+
+## D706 — Hide on the front view (15 Dec 2026)
+A Hide button (and H) on a place's front-view card; an eye at the corner brings it back. Photos are taken without it.
+
+## D707 — A claimed reward's tick no longer looks clickable (15 Dec 2026)
+
+## D708 — The port can be bought (15 Dec 2026)
+The owner: "a bug buying this land: old code; we buy the water in parts now". The D92 rule that the port needs the sea
+opened (buy and rent) is gone.
+
+## D709 — One pop-up at a time, the one under it back after (15 Dec 2026)
+The owner: "the language list opened behind the settings; check one modal at a time for the whole game: while one is
+open no other shows over it, and closing a child brings the mother back". ModalGate.join keeps a stack: a new pop-up
+makes the one showing step aside (hidden); when it goes, the one under it shows again; one hidden by its own code (a map
+toggled off) is never brought back by the stack. Every pop-up that joins the modal group (windows, cards, pickers,
+books, the map…) follows it. The card picker joins it and always sits a layer above what opened it.
+
+## D710 — Settings as tall as what it holds (15 Dec 2026)
+The panel no longer keeps a fixed 540 px: it fits its sections (centred, both ways) and shrinks back.
+
+## D711 — The fish shadow: the old soft oval with a blurred, forked tail (15 Dec 2026)
+
+## D712 — Land deeds from the town hall (15 Dec 2026)
+The owner: "the town hall is where the player requests land deeds: materials, coins, kokorozuke and a wait; so the
+drops of deeds less". Click the town hall: one deed a request (coins 1200 + 400 a deed issued, kokorozuke 15 + 5 a
+deed, 8 planks, 10 stone, 4 iron ore, 4 rope; 15 minutes); a notice when it's ready; Collect. Drops made rarer: the
+farm's material drops (weight 6 → 2), a challenge reward (6% → 2%), the grand pack (2 → 1), digging in the wilds (3 → 1).
+
+## D713 — The sign under the building's roof figure, one piece (15 Dec 2026)
+The owner: "the daikon on the roof belongs to the building's art, and so does the banner: it should include that
+figure, centred and attached; only the words change with the language". A building with a roof figure (the small
+things standing above its ridge) has its sign centred under it, the figure lifted to stand on the sign's top; the sign
+then shows the name only (the figure is its picture).
+
+## D714 — Staff name tags bigger and outlined; night helpers' tags over them (15 Dec 2026)
+Staff plates are 1.375× with their words outlined in warm light, so staff read apart from customers. A night helper's
+tag counted the float twice (its height and its model's): now over their head.
+
+## D715 — Both hands: holding, eating, arms at rest (15 Dec 2026)
+The owner: "both hands empty, the right holds what was bought; the right holding an umbrella, the left holds it; food and
+drink in the hand, not a box; a sitting hold and an eating pose; the idle and sitting arms closer to the body". HandHold
+has a hold for each hand; hold_item picks the right, or the left when the right is busy (a customer who came with an
+umbrella now shows what they bought in the left). Food and drink bought are held, with no paper bag at the hip. Seated
+customers bring their bowl or cup to the mouth and down. An empty arm of a character standing or sitting still rests
+half way closer in by the body.
+
+## D716 — "The town has one already" was the lost-and-found's (15 Dec 2026)
+The notice the owner saw came from a customer dropping something when enough lost things lay about already (refused
+"limit"), asked through the player's own request path, so its refusal was shown. The world's own requests (a customer's
+drop, Old Tetsu's catches) are asked quietly now.
+
+## D717 — Old Tetsu's round goes to every place; hired again only when his days are up (15 Dec 2026)
+The owner: "some level-3 Tetsu don't deliver (old code?); a full bag walks to all the stalls, stores and restaurants,
+not just one; don't show 'hire 30 more days': only when his contract has run out, when he says 'hire me again', with a
+notification". His round visits every place that takes any of his fish, the nearest next, while his bag has some. His
+walk always goes: the dry way, else the town's paths (from his seat at the water's edge the dry way was often empty and
+he never left). A place takes his fish when it sells that kind or cooks with it; with none in the market (the owner's
+save has no fishmonger, sushi or fish dish yet) the player collects, as told. His card shows Hire only when his 30 days
+are over; then he says "My 30 days are up. Hire me again?" and a notice says so once.
+
+## D718 — Settings → Back keeps the menu whole; the in-game menu is a pop-up of the stack (15 Dec 2026)
+
+## D719 — Notices about a thing open the storehouse on it (15 Dec 2026)
+A rare seed left by a customer opens the storehouse's Seeds with it blinking; a found thing opens All with it blinking;
+a hearts-full gift opens Decorations with it blinking (CatalogWindow.highlight, scrolled into view).
+
+## D720 — The job picker tells who works each job, by day and by night (15 Dec 2026)
+Each job card in the picker has a line "Staff now: n by day · n by night" (a night helper counts at night, a day one by
+day, a tsukumogami both), so the player knows before choosing.
+
+## D721 — Order reasons right about the farm's own workshops; the order keeper rushes what is queued too (15 Dec 2026)
+The owner: "wrong: the player has the tea roaster, the goods just come late; the order keeper allowed to rush has to use
+it". The farm's own workshops (the tea roaster, the sweets kitchen…) are always there; only a bought one (FARM_BUILD) can
+be missing. A good being made, or waiting in a workshop's queue, is told as "being made at the …: ready in m:ss" (or
+"ready: collect it"). The order keeper's rush now covers what the orders need and what those are made from (two steps),
+and a workshop's batch whose queue holds one of them.
+
+## D722 — Order takers and keepers: the room for orders, the farm's first, reserved goods, rushing for room (15 Dec 2026)
+The owner: "order takers take first what is available on the farm, else any; the order keeper allowed to rush prepares:
+goods in stock go to the order at once, reserved, so other staff can't use them; no free plot or factory slot: rush the
+plots and slots to make room for the order's goods, then rush those; trees too; what the keeper makes, other staff
+can't touch until the order is delivered or runs out; the number of orders taken depends on the takers and keepers
+(2 takers and 1 keeper: 4; 2 and 2: 5…), at most 4 takers and 4 keepers, at least 3". MarketRules.order_room: 3, or one
+more than the takers and keepers together (4 of each at most counted), a bigger room bought before kept; at most 4
+keepers (too_many_keepers). Takers score an order whose goods are all in the storehouse (beyond what orders hold) first,
+then by how many are. A helper other than the order keeper can't use goods the orders hold in a recipe (sellers already
+couldn't shelve them). The keeper, allowed to rush, rushes what the orders wait on and what it is made from; with no
+free plot for a needed crop he rushes and harvests a plot growing something else; with a needed good's workshop full,
+its batch is rushed and collected; then plants or starts the good and rushes it on his next turns.
+
+## D723 — Old Tetsu's own window (15 Dec 2026)
+The owner: "make a proper modal for Tetsu". A window with his portrait: Old Tetsu (level, days left, day or night,
+his bag fish by fish, Collect, Hire when his days are up, training), What to catch, Night fishing (have / need, Teach).
+
+## D724 — Staff appear at once; a moved building's staff and water move with it (15 Dec 2026)
+The owner: "a hired staff should appear right away; moving a building with staff or water in build mode, they move right
+away too". A hire, a job change or a dismissal shows the staff at once (staff_refresh_now); a building set down in
+build mode re-places its sellers at its counter; the lantern's streak on the water follows its piece.
+
+## D725 — Shops: stalls, stores and restaurants in one section, with a filter (15 Dec 2026)
+The owner: "put stalls, restaurants and stores into the same section called Shops, with a filter on top; from now on I
+call them shops". The market's Build catalogue has one Shops section; chips on top (All, Stalls, Stores, Restaurants)
+filter it (BuildShop._section_cards: any section whose cards carry a group).
+
+## D726 — Eating and drinking customers sit, anywhere free, one to a spot (15 Dec 2026)
+The owner: "shops for eating and drinking have seats: after buying, the customer sits there and eats or drinks what
+they bought; all full, they go somewhere else with a seat; never two in one spot". A shop with seats, or whose shelf
+holds made goods (food, drink), sends its buyers to sit (eat_in). The seat: their shop's own first, else the nearest
+free seat of any shop or any bench in the market (was within 14 m). A seat standing in the same spot as a taken one
+(within 0.6 m) is never given.
+
+## D727 — An order's "can't be delivered" notice told once (15 Dec 2026)
+The owner: "why does it keep sending this notification?". The reason's countdown changed every second and each change
+was told again. A reason is told once (its numbers aside), and not at all when what the order lacks is being made or
+queued: it comes by itself.
+
+## D728 — Signs on the highest roof (15 Dec 2026)
+The owner's town hall: its sign stood half inside its tall upper roof. The roof is now the wide parts that start high on
+the building, whatever their height, so the sign stands on the highest ridge.
+
+## D729 — Taken orders read clearly (15 Dec 2026)
+The owner: "make this look better, more logical". Each good shows have/need with the have never past the need ("1/1 ✓",
+green; short in red); under the goods one line: "Ready to deliver" or "Still missing: …"; the time left with its clock;
+the reward under a "Reward" heading; Deliver lit only when it is ready.
+
+## D730 — Waiting seats and eating seats apart; waiting, serving and eating times (15 Dec 2026)
+The owner: "the seats for waiting and for eating separate, in the art and the code; eating and drinking ×1.25; an upgrade
+of the shop: longer waiting, shorter eating, shorter serving; the waiting time is the time in line until their turn,
+then it no longer matters; then serving, then eating; waiting run out: they leave". A shop with seats has a waiting bench
+beside its line (as many places as its seats, at least two; a 待 plaque), used only by those queueing (keys "wait:…");
+its eating seats (each with a little red lacquer tray table) only by those eating or drinking. Patience runs only while
+someone is ahead of them, and is 10% longer a level of the shop; eating and drinking take 1.25× as long, 8% less a level
+(to 60%); serving was already quicker by level (12% a level).
+
+## D731 — The order keeper rushes just enough (15 Dec 2026)
+The owner: "he keeps rushing duplicated things; what he makes is the orders', so just enough for the orders in time".
+What is on its way now counts the animals eating or ready to collect; the keeper rushes from what the orders lack right
+now (all they want, less what is stored and what is ready to collect), and an ingredient only when it is short too; one
+thing a turn, so a rushed hen's egg is counted before anything else is rushed.
+
+## D732 — Old Tetsu a minute a catch (level 1; 50 s at level 2, 40 s at level 3).
+
+## D733 — People sit on the seat, not on the air beside it (15 Dec 2026)
+The owner's screenshot: a customer sitting on the air beside a bench. A bench's, chair's or stool's seats were saved as
+points in the world when it was placed; moved in build mode, the piece left them behind. They are kept in the piece's
+own space and read from where its model stands now (probe: a bench moved 3 m, its seat moved 3 m).
+
+## D734 — A shop's own stools are seats (15 Dec 2026)
+The owner: "this stall sells food: why don't they sit and eat?". The stools that come with a building's art are read
+from its model (Seats.collect, before the merge) and kept in its space: a food or drink shop's buyers sit on them to
+eat, its own first (seen on the owner's save: buyers took the stalls' own stools).
+
+## D735 — Eating seats only at food and drink shops (15 Dec 2026)
+The owner: "the vegetable shop should only have waiting seats: it doesn't sell food or drink; only food and drink shops
+have eating seats". A shop is for eating or drinking by its kind (sweets, tea, sake, gyoza, noodles, oden, okonomiyaki,
+takoyaki, tempura, grills, kakigōri) or when it cooks; restaurants seat their diners as before. Any other shop's bought
+seats and own stools are waiting places for its line only; the tray tables and eating seats appear only at food and
+drink shops.
+
+## D736 — Seated customers face out (15 Dec 2026)
+The owner: "they sit facing outside". At a shop's eating seats, its own stools and its waiting seats, customers sit
+facing away from the shop, toward the street (as restaurant diners already did); the tray table stands before them.
+
+## D737 — Seats drawn to fit (15 Dec 2026)
+The owner: "the seat art needs fixing" (a bench model with cushions crossing the sitter). Every shop's and restaurant's
+seat is drawn where its sitter sits: a round wooden stool (its top at sitting height) and a little red lacquer tray
+table before them, both facing out; the waiting bench is a plain wooden bench running across the sitter, with its 待
+plaque. (Seen on the owner's save: the tea house's stools and tables.)
+
+## D738 — Night sellers at a counter not too big (15 Dec 2026)
+The owner: "the seller is too big: it covers the seats". A night spirit selling at a shop is at most 1.3x (2.5x on the
+farm stays); its name plate follows its float, not counted twice.
+
+## D739 — What no shop takes is marked in Tetsu's What to catch (15 Dec 2026)
+The owner: "this Tetsu doesn't go to deliver his fish: why?". His bag held 12 pond turtles, which no shop sells (a
+creature): with nowhere to take them he waits for the player to collect (told by the bag-full notice). In What to
+catch, a catch no shop in the market takes reads "you collect" (its tooltip says why), so the choice is clear.
+
+## D740 — Round buttons stay round (15 Dec 2026)
+The owner: "fix this UI" (a window's ✕ stretched into an oval in a tall title row). Every round button keeps its circle,
+centred in whatever row holds it (Icons.round_button).
+
+## D741 — A moved shop's seats move with it (15 Dec 2026)
+The owner: "moving the shop, its seats stay". A shop's seats are drawn again when it stands somewhere else (its place
+and turn are part of what is drawn).
+
+## D742 — A moved pond's water, and all a moved thing's art, move with it (15 Dec 2026)
+The owner: "moving the fish pond, its water stays; check everything: when moved, all the art attached moves too". The
+pond's hole in the ground over its bed follows its model (PondLife.moved); the grass a building cleared grows back and is
+cleared where it stands (PlaceBase.moved, called from build mode's set-down and its undo). Already following: its sign,
+fence, bees, workshop life, glow points (kept in its own space), its lantern's light on the water (D724), its seats
+(D741), its sellers (D724), a bench's seats (D733).
+
+## D743 — A "Sell …" challenge says where to sell it, and how to get it (15 Dec 2026)
+The owner: "this isn't clear: which shop do I sell it in?". The guide of a Sell challenge has "Where to sell it": the
+player's own shops that sell it (picture, name, how many on its shelf, Open: its Setup), else the kinds of shop that
+would (built in the market's Shops); then how many the storehouse has, with how to get more. That hint now knows a
+crop's season ("plant it in autumn…" when out of season) and the wild things (matsutake, bamboo shoots, berries…:
+"or gather it in the forest or on the mountain").
+
+## D744 — Challenges never ask for a crop out of its season (15 Dec 2026)
+The owner: "it's a seasonal good that doesn't fit the season". A "Sell …" or "Grow …" challenge never names a crop
+whose season it isn't, unless the storehouse already holds enough for it (from the next day's list on).
+
+## D745 — The drawn eating seats first; the art's stools only when there are none (15 Dec 2026)
+The owner: "why do they sit on the art instead of the eating seat?". A shop's own stools (part of its model) are used to
+eat only when it has no eating seats of its own; with seats bought, its buyers sit at those (stool and tray table).
+
+## D746 — Every challenge's guide has a button to where it is done (15 Dec 2026)
+The owner: "all of these need clearer instructions, with an Open to the place; to buy: the right store, the right
+section, the item's card blinking". Each challenge's guide has its "→" buttons: Upgrade (each of that kind the player
+has: its Upgrade tab), Build in the market (the market shop's Shops, its card blinking), Build on the farm (Tama's
+Factories or Animal pens, its card blinking), Make / Grow / Sell (Get it: where it comes from, short_fix), the waters,
+the forest, Staff, the market shop's Decorations, the orders' lists, the farm, the market.
+
+## D747 — A shop's card says how many the player has (15 Dec 2026)
+The owner: "in Shops, each card should say how many the player has". Every market-shop card reads "you have N" (placed
+and in storage), the "N built" tag not drawn over the kind's tag.
+
+## D748 — Build challenges only for what can be built; the card found and scrolled to (15 Dec 2026)
+The owner: "there is nothing called a goods stall; clicking, it doesn't blink the item or scroll to it". The town had a
+"Goods stall" kind no shop piece builds: a Build challenge now only names a kind some market-shop piece builds, and its
+button highlights that piece's own card. The blinking card is scrolled into view once the window has laid its cards
+out (it was asked too early, before the layout). (Seen: the Noodle house far down Shops, scrolled to and blinking.)
+
+## D749 — An old day's impossible Build challenge is swapped (15 Dec 2026)
+The owner: "even with the shop built, I can't finish this task" (a goods stall: nothing builds it). Once a day, a Build
+challenge for a kind no shop piece builds is swapped for one that can be built and isn't yet (its reward kept; if
+every kind is built, it counts as done).
+
+## D750 — Building materials are kept for building (15 Dec 2026)
+The owner: "materials used for upgrades and the craft table can't be listed or sold" (asked: keep them for building;
+craft shops' recipes changed to use no materials). Wood, bamboo, stone, clay, iron ore, moss, planks, nails and rope:
+never on a shelf (refused; any already on one go back to the storehouse when a save loads), not in the storehouse's
+Sell tab, refused by the sale rule. The 16 craft-shop recipes that took them use dye, cloth, dyed cloth, candles,
+beeswax, charcoal and wool instead (tools/data/economy_data.py too). Caught bugs still sell.
+
+## D751 — The animal keeper makes the feed and grows what the animals eat (15 Dec 2026)
+The owner: "why doesn't the animal keeper plant, make the feed, collect what the animals need?". The keeper looked only
+for a feed mill in the built list, where the farm's own buildings never are. Now: every pen's feed, wherever it is made,
+made (only the feed) and collected; a crop the animals eat (rice, soybeans) planted when under 30.
+
+## D752 — No Sell challenges for imported goods (15 Dec 2026)
+The owner: "don't ask to sell imported goods: rare and hard". Sell challenges skip imported goods (and the import shop);
+today's is swapped for another good sold before.
+
+## D753 — A Build challenge opens the section its card is in (15 Dec 2026)
+The owner: "it opens the right store and section, but the card doesn't blink" (a bathhouse). The button always opened
+Shops; a bathhouse is in Services. It now opens the section that sells that piece (Shops, Boats, Homes, Services),
+its card blinking and scrolled to. (Seen: the Bathhouse in Services, blinking.)
+
+## D754 — The shelf's "Add from the storehouse" buttons say what each good is (15 Dec 2026)
+The owner: "this should have a name". Each button reads "Name ×N" beside its picture, not only "×N".
+
+## D755 — Tetsu's order is mixed into his usual catch (15 Dec 2026)
+The owner: "with only 1 or 2 fish chosen, he still catches 12 of them" (asked: the chosen kinds mixed in). About half
+his catches (ORDER_SHARE 50 in 100) are one of the chosen kinds; the rest is his usual catch. His order tab says so.
+
+## D756 — "Hire a seller for X" opens X's own Staff tab (15 Dec 2026)
+The owner: "this should open the shop, its Staff section". The button ("Staff · Goldfish scooping") goes to the
+market, the camera on that place, its window open on Staff; the staff list only when the place can't be found.
+
+## D757 — Goods on sale, and priority making on the farm (15 Dec 2026)
+The owner: "in a shop the player picks goods to put first, so all customers buy them first, at least 10% off; the more
+off, the faster it sells. A Toolkit button opens a window of all goods: put them on sale for the market, or have them
+made with priority on the farm for coins: a quantity and how much faster, the faster the dearer; Instant for coins and
+kokorozuke." Asked: a slider 10–90%; up to 3 goods on sale per kind of shop; a priority order jumps the queue, made
+25/50/75% faster; "nights" = kokorozuke.
+- **On sale** (`set_sale`, PriorityRules): 10–90% off in steps of 5, saved in `on_sale`. A good on sale is never passed by
+  as too dear, comes first in a customer's picks (the most off first), and the more off, the more often a customer takes
+  one more of it; a shop with a good on sale draws ×(1 + 2 × % off) people (90% off: ×2.8); the sale pays the discount.
+  Each Setup row has a Sale button ("−30%" in gold when on sale) opening a slider sheet (SalePicker).
+- **Priority making** (`priority_make`): any good a farm workshop on the farm makes; a quantity (in batches) and 25/50/75%
+  faster or Instant. Costs coins for the time saved at 1.25× the Rush rate (at least 10); Instant also takes kokorozuke
+  (one per 5 minutes of the whole time) and puts the goods in the storehouse at once. A priority order has its own
+  extra place in its workshop (gold frame; not counted in the workshop's places, for the player or the helpers), one
+  per workshop at a time (MakePicker).
+- **Toolkit → Priority**: Market sale (every good the player has, on sale first, each with its shop and Sale button) and
+  Farm making (every good the farm's workshops make, with Priority order…).
+
+## D758 — Sales challenges sized to what the town can sell (15 Dec 2026)
+The owner: "why does the number keep going up? It should depend on the level, the shops, the staff and the citizens"
+(Sell 2029 goods asked; 364 sold the day before). It was (40 + level × 6) × half of every lot (homes and services too).
+Now DailyOrders.sell_target: each selling shop (4 + level / 2), each seller there 3, each citizen 1 (first tried 8 + level, 6, 2: 918 for the owner's town, still too many) (a kind of shop: only
+its shops and sellers). An old day's larger target is brought down to it, once.
+
+## D759 — The Goods stall can be built; workshops named on the info card (15 Dec 2026)
+The owner: "it should tell the name of the workshop; check everything else". The card says "The Dye house: bought at
+Tama's farm store (Factories), placed with Build" (and the pen's own name). Checking the rest: 15 goods (eggs, honeycomb,
+tsukemono, candles, cloth, wool, dye, charcoal, soap, beeswax…) were for a Goods stall nothing built (asked: add it).
+The market shop's Shops sells a Goods stall (品, 90 coins, level 2), on the pottery stall's model until it has its own.
+"Sold at" names only shops that can be built. The Priority window uses the workshops' own names too.
+
+Priority making's least price grows with the speed (5, 10, 15 coins; Instant 20): a short job's 25/50/75% all cost 10
+before (seen in the picker).
+
+## D760 — Sale and Priority order open from the window, not the button (15 Dec 2026)
+The owner's log on clicking Sale: "Lambda capture at index 0 was freed … Cannot call method 'get_tree' on a null value"
+(sale_picker.gd:24). The window patches its rows in place, freeing the button the click came from; the sale sheet and the
+priority-order sheet now open from the open window (else the HUD). My pictures opened the sheets directly and missed it.
+
+## D761 — Challenges name the real shops; clearer steps (15 Dec 2026)
+The owner: "what are grill places? The instructions aren't clear; check all the others". "Sell 19 goods at your grill
+places" now names the kind of shop ("at your Yakitori stall"; two kinds: "Sweets store or Dango café"), and its guide
+has an "Open <shop>" button for each of the player's shops of that kind (its Setup tab). Rewritten steps: sell by
+kind (Setup fills the shelf, Staff gives it a seller), Build in the market (buy it in the market shop, then Build),
+Hire a seller (that shop's Staff tab), Sell at night (after 7 pm; Staff: Hire for the night).
+
+## D762 — The Priority window in sections, with filters; crops, orchard and animals too (15 Dec 2026)
+The owner: "this window needs to be smarter: sections, filters; the farm too: priority for crops, the orchard, the
+animals' goods". Six tabs: On sale (what is on sale, by kind of shop, n/3 each), Market (every good the player has, a
+filter chip per kind of shop, a section per kind with "on sale n/3"), Workshops (a chip and a section per workshop),
+Crops, Orchard, Animals. The last three list what is under way (how many plots, trees or animals, when the next is
+ready) with Priority…: a sheet (GrowPicker) to choose how many (the soonest first, or All) and 25/50/75% faster or
+Instant, priced like priority making (`priority_grow`: their time left shortened; Instant also takes kokorozuke).
+
+## D763 — Restaurants and food stalls have Sale too (15 Dec 2026)
+The owner: "what about restaurants and stores, should they have sale there too?" Stores already had it (their Setup
+rows). A restaurant's or food stall's Ingredients tab now lists each dish on its own row with its Sale button, and the
+Priority window's Market tab lists the dishes the player's kitchens cook ("cooked as it is bought"). The sale rules
+already worked for dishes (sold first, the discount paid, the kitchen drawing more people).
+
+## D764 — A restaurant's dishes show their price (15 Dec 2026)
+The owner: "stores like this don't show the price". Each dish row in a restaurant's or food stall's Ingredients tab
+shows its price like a Setup row (gold with ×N on a special); on sale, both show the sale price and the full one.
+
+## D765 — Never a tiny picture of a good (15 Dec 2026)
+The owner (a reward pack: Wild hare, Emperor butterfly and Pickaxe as 26 px pictures under their ×5 badge, the Hedge
+laid out differently): "icon too small; I don't want to see this kind of UI error again". At the source, for every
+caller: a good's tile (Icons.item_tile) is never under 44 px; a good's full picture beside a sentence (Icons.amount) never
+under 32 px (line icons keep their size); the pack preview's pictures 40 px. The reward pack draws goods and decorations
+alike as 52 px tiles, the name under each.
+
+## D766 — The fishing boats import, export and take requests; Import shop customers ask (15 Dec 2026)
+The owner: "the fishing boats should have import, export, import requests: the player imports goods and exports
+their own, and asks for up to 3 goods for next time; at the import-export store customers come and ask, the player
+accepts or refuses". Asked: the sea's catch and the imports; a list each visit; anything importable; 1.5× and sometimes
+kokorozuke. The boats' window has three tabs: **Import** (the sea's common and uncommon catch, 6 each, sea bream 8 and
+nori 10 as before, ×1.3 the price; the trader's imports 3 each at ×0.9; what was asked for comes three times as many),
+**Export** (4–6 goods the player has made or grown, 3–15 of each wanted, paid ×1.3, a new list each visit; counts for the
+day's export challenge), **Requests** (up to 3 goods, chosen as cards, for the next time the boats come in).
+**Import shop** (ShopAsks): every 4 minutes at most, a customer walks to the player's Import shop asking for 2–5 of a
+good the town has sold; the good shows over their head and the player is told. Give: handed over from the storehouse,
+paid 1.5× its price, 3 in 10 times 1–2 kokorozuke too (counts for the day's requests challenge). Not today, or 10
+minutes unanswered: they go.
+
+## D767 — A restaurant's dishes in the player's order (15 Dec 2026)
+The owner: "restaurants like this should have the numbered list too: what is first, and on sale, sells first". The
+Ingredients tab lists the dishes in the player's order, a number each (tap: first), as Setup does; customers take what
+is on sale first, then mostly from the front.
+
+## D768 — A search box on the lists; the game's keys wait while typing (15 Dec 2026)
+The owner: "all of these should have a search box; make sure typing in it works". Every Priority tab and every boats
+tab has a search field on top: typing hides, in place, the rows, cards and section titles that don't match (the field
+keeps the keyboard; the window never rebuilds under it while it has it; Esc leaves the field, not the window). The
+game's keys (Controls.pressed) and the camera's panning wait while any text field has the keyboard.
+
+## D769 — One Port window for all sea trade (15 Dec 2026)
+The owner, on the trader ship's window: "why don't I see import, export, requests?" (they were in the fishing boats'
+window, open only while the cargo ship is away). Chose one window: every boat and ship (and their notices) opens the
+Port: Import, Export, Requests, The trader ship, The cargo ship, on the tab of what was clicked; a tab whose boat is
+away says when it is back.
+
+## D770 — The reward pack fits the screen; a celebration of our own (15 Dec 2026)
+The owner: "the window overflows the screen; the celebration effect is copied from Hibi Town: make our own, Japanese
+style". The pack card: the money on one line, the goods and decorations three to a row (scrolling if a pack is very
+big), the game's round ✕. The turning rays and pink squares are gone (the rays class removed); OmedetoEffect is drawn
+by the game: a gold glow breathing behind the card, sakura petals drifting and turning down the whole screen, a ring
+spreading like a temple bell's sound (fine and grand packs), small hanabi bursts of gold and pink beside the card
+(grand).
+
+## D771 — A restaurant is only listed for its own dishes (15 Dec 2026)
+The owner: "the Dango café doesn't sell imo yōkan: why is it here?" A Sell challenge's "Where to sell it" and an info
+card's "Sold at" listed every shop of the good's family; a restaurant or food stall (its shelf holds ingredients)
+now only for the dishes it cooks.
+
+## D772 — The mountain is cleared area by area (15 Dec 2026)
+The owner: "the mountain a place to clean up by level: square areas, cleared with the clearing tools, nothing
+respawning, a chest hidden in each, many objects covering the ground (trees, rocks, bushes, caves, bees, ponds), e.g.
+300 saw swings for a tree, like Hibi Town's Wildwood clearing; each area its own rare animal; the chest a lot of
+materials; the goal the whole mountain; the next area needs a permit deed from the town hall". Asked: hold to clear
+(~5 swings a second, one tool use an object); 3×3 areas, deed + Town level; cleared areas get the old gathering spots
+back; Gathering helpers help slowly. See docs/progress/mountain-clearing.md.
+
+## D773 — Checked in pictures; a picker for many kinds; readable mountain signs (15 Dec 2026)
+Seen on a copy of the owner's save: the search keeps the keyboard and filters ("tofu": 1 row of 148, kept through the
+window's refresh); a restaurant's numbered dishes with prices and Sale; the Setup rows with Sale; the Import shop's
+asker card (Give / Not today); the mountain's chest, rare animal and closed-area signs once an area is cleared. Fixed
+from them: a tab with more than 10 kinds shows one picker field ("All ▾") instead of rows of chips; a craft is "made as
+it is bought"; the permit signs' words larger, gold with an outline.
+
+## D774 — The Port seen with the boats in; the Import shop's customers come at night too (15 Dec 2026)
+Seen on a copy (the clock moved on to the boats' time): Import lists the sea's catch with price and how many are left,
+Export the boats' wants with wanted/sold/stored and Sell, Requests the goods to choose. Fixed: the card tabs' words sit
+above the cards (they were below the whole list). The Import shop's asker was picked only among customers not in town
+at all, and at night every spirit is strolling about: now anyone not already shopping (a stroller leaves the stroll);
+seen: Kappa walking to the Import shop asking for 4 ikechogai (450 coins). When every customer is out shopping, the
+next round tries again.
+
+## D775 — A drawn clearing ring; a store's window never wider than the screen; a list never longer than its shelf (15 Dec 2026)
+- The mountain's hold ring is drawn (a dark track, a gold arc turning green as it fills, the percent in the middle;
+  redrawn only when the percent changes), not text dots.
+- Seen: the Fishmonger's window 1003 px wide on a 960 px screen (its title and ✕ cut off): a sold-out row's line
+  ("Sold out: refilled as soon as…") didn't wrap and, with the new Sale button, the row passed the screen. It wraps now
+  (the window 900 px).
+- Seen: "Shelf 5/4". A sold-out good was put back on the list (D523) after the seller had filled its place (D705):
+  that only happens while the list has room, and a list longer than its shelf loses its sold-out goods past it when the
+  save loads (the owner's Fishmonger: umeboshi).
+
+## D777 — The default decorations are gone from the farm and the market (15 Dec 2026)
+The owner: "remove all decorations in the farm and market" — "the default ones". Farm: the layout's own decorations,
+benches, lanterns and trees are left out (as the old pen fences were: their places in the list stay, saves use the
+indices); kept: the farmhouse, the storehouse, the well, the order board, the warehouse, the signpost, the bridge and the
+pier; the player's own placed things stay. Market: the town seeds no decorations in a new game, and every save loses
+the ones it seeded (uid "s…", id "decor_…") once (TOWN_EXTRAS 8); the player's own ("p…") stay. The owner's save: 44
+default market decorations go, their 44 own stay.
+
+## D778 — A second shop of a kind only once the first is fully upgraded (15 Dec 2026)
+The owner: "as on the farm, the player can't open a 2nd same shop if the first isn't fully upgraded". A market shop piece
+(a stall, store or restaurant) can't be bought again while one waits in storage or one standing is below its top
+level, nor two at once (`pay_build_cart` refuses: shop_waiting, shop_upgrade); its card in the market shop says why
+("Place the one you have first" / "Upgrade it fully first"), as Tama's farm store does. Shops already built stay.
+
+## D779 — Chapter goals have the "Go there" buttons too (15 Dec 2026)
+The owner: "the chapter window should also have the button that opens the right window and section". Each chapter
+goal is read as the day's challenge leading to the same place (`_goal_as_task`) and shows its buttons: build a shop (the
+market shop's section, its card blinking), build on the farm (Tama's store), make or grow a good (where it comes from),
+fish, decorate, sell, orders, staff; new ones: a market shop section (homes, services, bridges, shops) and the land
+office.
+
+## D780 — Achievements as drawn Japanese crests (15 Dec 2026)
+The owner: "make the achievements look better, drawn, Japanese style, all of them". Each of the 60 is a mon crest drawn
+by the game (AchievementBadge): a scalloped flower-edged disc with a double rim in its tier's metal (bronze, silver, gold:
+by its place in its chain; one that gives a title is gold), the picture of its subject in the middle (each chosen:
+daikon for harvests, a maneki-neko for customers met, a kanzashi for lost things returned…), its page's kanji (農 市 客
+水 町 話 集) on a plaque at the top in the signs' brush lettering, a progress arc while under way (the crest dimmed), a red
+hanko seal 済 once done (a shine sweeping across a gold one), and a red cord with a tassel on the titled ones.
+
+## D781 — The world map painted (15 Dec 2026)
+The owner: "redraw the map: make it look like a real art painting by a professional artist". An old Japanese painted
+map (ezu) made by tools/paint/paint_ezu_map.py, 2400 × 1500, in layers like watercolour and sumi on washi: paper fibres
+and stains; meadow washes in passes lit from the upper left; the sea graded with little ink waves, the island in it
+(its torii); ink-wash mountain ranges, paler far away, misting downward, snow on the peaks; the lake, the stream and the
+river down to the sea (the paper lifted where water goes, blue laid on it, inked banks); the farm's patchwork of fields;
+the forest's crowd of trees; the town's roofs by the river; dotted red roads between the places; long stepped bars of
+gold-leaf kasumi; a title cartouche 日々市場絵図 and a red seal in brush lettering; an aged edge. The game's own pictures
+(trees, the farm's buildings, the shops and homes, the shrine, boats) are set in, warmed toward the paper with an ink
+line round each. WorldMap shows it (the pins where they were).
+
+## D782 — No snow on plots and paddies; Enter is Done in build mode; Hire opens the right side (15 Dec 2026)
+The owner: "don't cover the plots in snow, nor the rice plots; in build mode Enter is Done; at level 3 night sellers can
+be hired, but Hire now opens the day side; check the others". Field plots and paddies are kept clean of snow like the
+umbrellas (ToonMaterials.CLEAN_OF_SNOW). Enter (or the keypad's) is Done in the farm's and the market's build mode
+(not while typing, holding something or under a pop-up). `open_staff(tab, night)`: the level-up card's Hire opens the
+sellers' or the farm helpers' tab on the unlocked staff's own side (by night for night staff); the chapter goals "farm
+helpers by day / by night" open the farm helpers on that side.
+
+## D783 — A welcome card when someone is hired (15 Dec 2026)
+The owner: "after hiring staff and choosing their position, show a congratulations card: where they work, at what time,
+their character and their role's special". WelcomeStaffCard over a soft celebration: their portrait in a gold ring,
+"Welcome, <name>!", their role, Works at (the place's picture and name, or the job), Hours (by day 5 am–7 pm, by night
+7 pm–5 am), Special (★ the skill and what it does; a tsukumogami's own job), Got it. Shown after the job is chosen, after
+a hire from a shop's Staff tab, and for a tsukumogami with its own job.
+
+## D784 — Upgrade goals open the shop to upgrade (15 Dec 2026)
+The owner (on "Upgrade the vegetable stall to level 2" opening the market shop): "it should open the vegetable stall you
+have; if there is none, the shop to buy one". stall_level: the player's vegetable stall's Upgrade tab (each one), else
+the market shop with its card blinking; "Upgrade 5 times": an Upgrade button for each shop below its top level (up to
+four), else the market shop; "Build a restaurant": the market shop's restaurants.
+
+## D785 — Every chapter goal's button goes to the right place (15 Dec 2026)
+The owner (on "Plant 3 trees" going to the farm): "open the store's Trees section; check every other chapter, make it
+right". All 46 goals checked; new destinations: a tab of Tama's farm store (a card blinking), a farm building's window,
+the farm's land board, a decoration card in the market shop. Plant trees → Tama's store, Trees; plant crops → Seeds;
+animal pens → Animal pens; open the river → Waters; rush the green tea → the tea roaster; buy field plots → the land
+board; hire a fisherman → the farm helpers; lanterns → the market shop's Street lantern card. The rest were already
+right (harvest, till, rush the tea → the farm; make → its workshop; build → the shop's card; sell, orders, night
+sales, residents, homes, attractions, bridges, fish, market land, staff, upgrades as in D779–D784); Reach a level has
+none.
+
+## D786 — An item card's lines lead there (15 Dec 2026)
+The owner: "in every card like this, each line of where and how to get it clickable: it goes to that area and opens the
+right window and section". A line with somewhere to go has an arrow and glows under the mouse; a click closes the card
+and goes: seeds and saplings → Tama's store (Seeds / Trees, the card blinking); made at a workshop or given by a pen →
+its window (Tama's Factories / Animal pens when there is none); the workshop's or pen's "bought at" → that store tab;
+cooked at a stall → the player's one, else the market shop's card; the woods' finds → the forest or the mountain; Iwao's
+tools → his shop; fish → the market's waters (Tama's Waters when not open); fish traps → Farming items; the merchant ship
+→ the Port; wishes → the temple; land deeds → the land office and the town hall; Sold at → the player's shop that sells
+it, else the kind to build; a farm item's "Sold at" → Tama's Tools / Farming items.
+
+## D787 — The map's pins float and glow; the painting moves (15 Dec 2026)
+The owner: "the icons on the map should float up and down and glow when highlighted; add some animation to the painting,
+the same kind of drawing". Each pin bobs at its own pace; under the mouse it rises, grows a little and glows gold.
+MapLife, laid over the painting in its own brush and ink: mist wisps drifting across the mountains, little ink waves
+forming and fading on the sea, glints running down the river, a flock of ink birds gliding across now and then. With
+reduced motion, all of it stays still.
+
+## D788 — A missing tool gets a card with a way to buy it (15 Dec 2026)
+The owner (on "This needs a Saw" as a passing message): "a card saying there is no saw, with its picture: buy it, opening
+the right store at the right section". Every refusal for a missing tool or net (needs_<tool>), and the mountain's
+clearing, shows NeedCard: the tool's picture, "No Saw left", "This takes a Saw. One lasts 10 uses.", Not now, and Buy:
+Iwao's store in the woods and on the mountain, Tama's elsewhere, on Tools, the tool's card blinking.
+
+## D789 — Tooltips as Japanese paper notes, wrapped short (15 Dec 2026)
+The owner: "change every tooltip in the game: like a Japanese note; make sure the words wrap; never too long". Every
+tooltip (both themes) is a slip of washi: cream paper, a vermilion ribbon down its left edge, a soft shadow, the words
+in dark ink in the body font. Before the tooltip of the control under the mouse shows, its words are broken into lines
+of about 40 letters (20 for Japanese and Chinese, where words have no spaces); its own line breaks are kept.
+
+## D791 — Farm helpers from level 5; a locked goal says so (15 Dec 2026)
+The owner: "this task should tell the player to reach level 5 to unlock farm helpers; reduce the farm helpers' unlock to
+level 5". Hiro and Ume (the first day farm helpers) unlock at Town level 5 (were 6; the others stay at 7). A chapter goal
+for farm helpers by day, by night or a fisherman shows, while they are still locked, "<Farm helpers by day> unlock at
+town level N (yours is M): level up first." above How to do it.
+
+## D792 — Notices that opened nothing now go somewhere (15 Dec 2026)
+The owner: "clicking this notification, nothing opens" (a rare sapling left by a customer). A rare sapling: the market,
+Build's Place window, the sapling blinking. Checking the others that opened nothing: a good found (Plank ×2…) → the
+storehouse on its kind's tab, it blinking; the mountain's hidden chest → the mountain; an area cleared → the town hall's
+Mountain permits; residents moving out → the market shop's Homes.
+
+## D793 — Achievements give a reward to claim; their words back inside the card (15 Dec 2026)
+The owner: "the text is too low; achievements can also have a reward to claim". The crest is shorter (its words sit in
+the card again). An earned achievement's card reads "Claim: +150銭 +1心付" (bronze; silver 400 and 3; gold 1000 and 6, with
+5 planks and 5 nails) until clicked (`claim_achievement`, once; `achievements_claimed`); a page's tab shows a dot while
+a reward waits there.
+
+## D794 — Every market card's picture from its own model (15 Dec 2026)
+The owner: "the icon doesn't match the object (the Inari shrine); check all the others". Checked all 170 market pieces:
+the cards take a piece's own picture (catalog_<id>) first; shops without one fall back to their kind's picture, made
+from the same model (they match). Wrong: the Inari shrine (the small shrine's picture: its own was never captured) and
+the 48 keepsakes (one generic picture for all). Their own pictures are to be captured with the icon tool (the command in
+docs/progress/mountain-clearing.md); no code change is needed (the card prefers them once they exist).
+
+## D795 — A smaller town hall, land office and pharmacy (15 Dec 2026)
+The owner: "reduce the size of the town hall, it is too big; the land office and the pharmacy too". BuildPieceData has
+`model_scale` (the model drawn that much smaller; its half-cell footprint hugs it as drawn). The town hall: 5 × 4 cells
+(was 7 × 6), drawn at 66% (about 9 × 8 m, was 14 × 12); the pharmacy 3 × 3 (was 4 × 4) at 75%; the land office at 75%
+on its 3 × 3. Those already standing shrink where they are (their corner cell kept).
+
+## D796 — One job order everywhere (15 Dec 2026)
+The owner: "put the same order in the other job picker: crops, factories, animals, orchard…". MarketRules.HELPER_JOBS
+(which every job picker, the hire card's and the staff card's, and the town overview read) is now: crops, factories,
+animals, orchard, orders, fishing, gathering.
+
+## D797 — Bamboo fences round the mountain's open areas (15 Dec 2026)
+The owner: "on the mountain I don't know which area is open and which is not: add fences or something". A bamboo fence
+(a piece every 2.1 m, on the slope) runs along every edge between an open area and a closed one; it goes when the area
+beyond opens. The closed side keeps its "Mountain permit" sign.
+
+## D798 — Customers go to the shops with a sale first (15 Dec 2026)
+The owner: "when goods are on sale, customers go to that shop to buy them first: push the sale". When shops have goods
+on sale, a customer's first shop is one of them 45% of the time at 10% off, up to 85% at 90% off (the one with the most
+off likelier); the others choose as before (where a sale still draws ×1 to ×2.8). Sales while away: 65% from a shop with
+a sale.
+
+## D799 — A used-up seed or farm item leaves the hand (15 Dec 2026)
+The owner: "no more seeds, but still held in the hand". While nothing is being planted, a seed in hand with none left
+(or fertilizer, any farm item, used up) leaves the hand, with "No Daikon seeds left".
+
+## D800 — The farm: no sea beyond, the camera past the lake (15 Dec 2026)
+The owner: "remove the sea in the far part, keep only the lake; why can't the camera go farther than the lake?". The
+farm's far mountains close the south too (no sea gap). The camera's bounds were Rect2(-46, -36, 92, 70): it stopped at
+z 34, before the lake (z 48–80); now Rect2(-70, -50, 140, 150): past the lake to z 100 and wider each side (the terrain
+runs far beyond: 420 × 380 m round (0, 20)).
+
+## D801 — Chapter 10: buy a water part before the bridge; Tetsu's own catch slow and plain (15 Dec 2026)
+The owner: "add a task to buy the water part at the market before building the bridge; its instructions: build it
+where you bought the water part" and "for Catch 10 fish, Tetsu can be hired: with nothing chosen to catch he catches at
+random but slower, about 1.5 min a fish, and the chance of a rare fish is really low".
+- New goal ch10_market_water "Buy a water part at the market" (kind market_water: water parts bought at the market),
+  between "Catch 10 fish" and "Build a bridge" (later goals' order +1; goals are kept by id, so saves are unchanged). Its
+  Go button opens the land office on Waters. The bridge's steps say "Build it where you bought the water part".
+- Old Tetsu with nothing chosen to catch: one fish a time, every 90 s at level 1 (×1.5 his usual time), with odds 86 /
+  12.5 / 1.3 / 0.2 / 0 (common → legendary; was the helpers' 72 / 21 / 6 / 1). With fish chosen, as before. His
+  catches now count for "Catch 10 fish"; the goal's steps name him.
+
+## D802 — Menu's dot, book claims at the top (×5), washi book pages, crest card words inside (15 Dec 2026)
+The owner: "the bottom text must be inside the card; achievements to collect, town news, a collection book to claim:
+a notice dot on the Menu button; the book's claim at the top, ×5 coins; redraw the collection books, Japanese art".
+- Achievement cards 22 px taller and the crest 80 px: the Done / progress / Claim line sits inside the card.
+- Menu shows a dot while an achievement's reward, a book reward or today's town news waits; inside the Menu,
+  Achievements, Collection book and Town news carry their own count dots. Town news counts as read once opened that
+  market day (GameState.news_seen).
+- A book reward ready is a washi banner with a red 賞 seal and a large Claim, first in its book; the book's tab has a
+  dot and the Books window opens on the first book with one. Rewards ×5: half 750 coins (was 150), whole 2500 (was 500)
+  plus 10 kokorozuke. Claiming flies coins.
+- The book's cards are washi pages (WashiPage): fibred paper, a double ink frame with corner mounts, words in ink, a
+  red 済 seal once found; one not found yet is a sumi-ink shape.
+
+## D803 — Every "How to do it" step goes somewhere; the market shop opens on Restaurants (15 Dec 2026)
+The owner: "all the how and where in the instructions clickable: to the right area, the right window and section" and
+"this (Open the market shop, for Build a restaurant) opens the shop's section with the Restaurants filter chosen".
+- A step with somewhere to go has an arrow and a pointing hand; a click goes there (GamePlay._guide_step_go, from the
+  step's picture and its English words, so it works in every language: GoalGuide.raw / GoalGuide._t, which the
+  translation extractor reads too). Travel steps travel; Tama's store opens on its tab (Seeds, Trees, Factories,
+  Animal pens, Waters); Build steps open build mode or the market shop's section (Bridges, Restaurants, Homes);
+  staff steps open Staff's helpers (by night for night helpers); land and water steps the land office (Waters for
+  water parts and Old Tetsu), the farm's land board for plots; storehouse, orders, decorations, upgrades, the craft
+  table, the time card. Pure advice stays plain.
+- The task buttons' destinations (_task_go_list) are shared with the steps.
+- Opening the market shop for a stall, store or restaurant goal chooses that kind in the Shops filter
+  (BuildShop.open_shop's group; MarketBuilder.group_of).
+
+## D804 — Every missing tool opens its buying card (15 Dec 2026)
+The owner (on "Something is buried here: dig it with a shovel" as a passing line): "the same for everything that needs
+a tool: show the buying card". The NeedCard (D788: the tool's picture, why, and Buy at Tama's or Iwao's store) now
+opens for: a buried spot without a shovel; fishing without a rod, and a rod worn out mid-fishing; a mountain object
+whose tool runs out mid-swing; clearing a tree without the cleaning tool; and every refused request naming its tool
+by its short name too ("needs_net" → the net; "needs_rod" → tool_rod). A tool with one use says "This takes a …".
+
+## D805 — Chapter 11: one more plot; deeds and permits drawn up in 5 minutes (15 Dec 2026)
+The owner: "just buying one more is enough; the time to apply for land deeds and permits: a third". ch11_land is "Buy
+1 more plot of market land" (2 plots owned; was 3). The town hall draws up a land deed (TownServices.DEED_WAIT) and a
+Mountain permit (MountainClear.PERMIT_WAIT) in 300 s (was 900).
+
+## D806 — Every good's picture, in every window, opens its details card (15 Dec 2026)
+The owner (on the Mountain permit card's plank, rope and stone): "once more: every item in every window clickable, to
+show its details". Instead of window by window, the shared pictures do it: Icons.item_tile (every good's tile: orders,
+ingredients, recipes, rewards, costs, storehouse, ships…) and Icons.amount's picture open GamePlay.open_info for any id
+that has a details card (goods, farm items and tools, decorations, build pieces), with a pointing hand and "Details".
+A picture inside a button (an order card, a recipe card) leaves the click to the button; money and XP have no card.
+
+## D807 — Book rewards above the pages; the washi pages drawn at their size (15 Dec 2026)
+The owner: "put this (the claim banner) on top" and "the names need to show, in the player's language". The claim
+banner, "Found n of m" and the reward lines go in the window's header, above the pages (they were rows after them).
+WashiPage drew once before its card had a size, so no paper showed and the ink-coloured names were dark on dark: it
+fills the card (anchors and offsets) and draws again on resize; its 済 seal uses the game's font (kanji), not the
+fallback. The names were already translated (tr of each page's name).
+
+## D808 — The Gathering job: clearing the forest with tools and an allowance, shifts, a one-day contract, level 8 (15 Dec 2026)
+The owner: "for the gathering job, he goes to the forest and starts clearing it, with an allowance he can spend on more
+clearing tools; he goes round the forest using all the tools in the storehouse; when they're used up he buys one of each
+and goes on; out of tools and money: a card and a notification. Each clearing of trees, rocks… depends on the skill tree
+and the helper's level: by default 15 s a tree, 12 s a rock…; works 2 h (game time), rests 30 min; the contract doesn't
+renew itself; opens at level 8" — and "it is the forest, not the mountain".
+- GatherHelper (src/features/forest/gather_helper_rules.gd): the job opens at Town level 8; assigning it (or Renew)
+  starts a one-game-day contract that ends on its own (he goes jobless, with a card "…'s gathering contract has ended"
+  with Renew, and a notification). On the job: 2 game hours of work, 30 minutes of rest, from the contract's start.
+- He clears the forest's spots (not net or trap ones) one at a time: trees 15 s, rocks and bamboo 12 s, digging 10 s,
+  plants and fruit 8 s, ÷ (1 + 10% a level above 1) ÷ (1 + the Gathering skills' bonus), at least 3 s.
+- Tools: the spots whose tool the storehouse has first; then one tool bought from his allowance (coins the player sets
+  aside on his card: typed, +100, +500; given back when he is let go). Neither: a card "… is out of tools and
+  allowance" (the tools the forest needs, Give an allowance → his card) and a notification, once until he works again.
+- His card: allowance, contract time left or Renew, working or resting (back in …), his times for a tree and a rock.
+- Gatherers no longer spend half their turns on the mountain (D772's part for them).
+Test: tests/unit/test_gather_helper.gd.
+
+## D809 — A wild find's ring fainter; an achievement's notification opens it (15 Dec 2026)
+The owner's screenshots: a big pale ring on the grass ("UI bug") and "Achievement: Ten residents" that "should open the
+right window and section, the item to collect blinking". A wild find's light on the ground is 0.9 m (was 1.6) at 28%
+(was 55%). An achievement's notification opens Achievements on its page with its card blinking (scrolled to);
+Achievements opened from the Menu starts on the first page with a reward to claim.
+
+## D810 — More tasks in every chapter from 4 (15 Dec 2026)
+The owner: "from chapter 4, each chapter needs more tasks: plant different kinds of trees, buy more animal pens,
+harvest… to level up faster and not get bored". 28 tasks added (3–4 a chapter, each open by that chapter's level):
+a different tree each chapter (sakura, persimmon, yuzu, mikan, chestnut, peach, bamboo ×2, banana; then 5 more trees),
+a new building (craft table, duck house, cow barn, rabbit hutch, goat shed, sheep fold; then 4 and 6 pens), harvests
+(10, 20, 40, 60), feeding (5, 10, 15), boat orders (3, 8, 10) and forest gathering (10); coins, kokorozuke and XP
+growing with the chapter. A chapter's "Reach town level" stays last; goals are kept by id, so saves are unchanged.
+Their guides (GoalGuide: a tree by name, a farm building by name, feed, gather; the forest as a place) and buttons
+(the tree's card blinking in Tama's Trees; the building's card; the farm; the forest).
+
+## D811 — Every line of a good's details card lands on the thing (15 Dec 2026)
+The owner (the Stone card): "this should go to the right place, open the right window and section with the item's card
+blinking; check everything else, I don't want to mention it again". A good's details lines now go:
+- "In the forest: Rocks, with the Pickaxe": travels there, the camera on a spot of that find (a ready one first) and an
+  arrow over it (GamePlay._go_find; the mountain's finds likewise);
+- "Tools at Iwao's shop": the tool shop with that tool's card blinking;
+- "Wish for it at the old temple": the temple on the good's tab, its card blinking (open_temple(item));
+- "Brought by the merchant ship": the Port's Import, its card blinking (open_port(tab, highlight));
+- "Needed to upgrade a building": a shop of yours, its Upgrade tab (or the market shop);
+- "Sown on a tilled plot / in a rice paddy": the farm, an arrow over a field (paddy);
+- "Grows on the …": a tree of that kind on the farm, an arrow over it; none yet: Tama's Trees, its sapling blinking.
+Notifications checked one by one: a mountain chest's notice points an arrow at the chest; "the whole mountain is
+cleared" goes to the mountain; the others already open their window and section with the thing blinking.
+
+## D812 — Farm land in Tama's store (a map), the fence follows it; only the stream's water for sale; decoration tasks (15 Dec 2026)
+The owner: "add tasks like placing decorations"; "when a permit opens more, the fences expand too"; "remove this part
+(the big water) to buy, we don't need it; zoom in on just what can be bought"; "the farm has fences: like the market,
+clicking land not bought yet opens a window with the land in parts like the land office; after buying, the fences
+update"; "remove this section (Land for sale → More land), add it to Tama's store as a Land section".
+- Tama's store has a Land section (STORE_LAND = 8): the farm live from above (FarmLandMap) with your farm (green),
+  each meadow for sale (gold, its price) or not open yet (grey, its level); pick one, Buy this land. Clicking a meadow
+  not bought yet at the farm opens it there. "More land" left the Land-for-sale window.
+- The farm's fence runs round the land owned (the base land and each meadow bought), rebuilt when a meadow is bought
+  (FarmBase.refresh_boundary); a side shared by two owned parts has none; the lane's gates on the west and wherever
+  the east side ends.
+- The farm's water for sale is the stream only (down to z 40); the big lake and the sea cove beyond are scenery (a
+  click on them does nothing); the Waters map zooms to what can be bought.
+- The mountain's fences already follow a newly opened area (the open redraws them): checked in a picture.
+- Five "Place N decorations" tasks (chapters 5, 7, 9, 11, 12: 8, 10, 12, 15, 20).
+Pictures: tools/smoke/d812_shots.gd.
+
+## D813 — The farmhouse's shop no longer breaks on its cards (15 Dec 2026)
+The owner: "the farmhouse still crashes the game on any button: check all of them". A probe (tools/smoke/
+farmhouse_buttons.gd) enters the farmhouse and presses every button shown (the view bar, Build, the build bar, the
+rooms panel, the shop's tabs and cards, Save, Done), about 870 presses: the one error was BuildShop._shop_card typing a
+farmhouse card's "piece" (its furniture id, a String) as a BuildPieceData, on every card each time the shop opened
+(Place…, Shop): now typed only when it is one.
+
+## D814 — "Fill N orders" counts every kind of order, fewer of them (15 Dec 2026)
+The owner (on "Fill 10 merchant boat orders"): "this should count every kind of order; 10 is too much". Chapter goals
+of kind order count the order board, customers' orders delivered, neighbours' wishes, the Import shop's asks and ship
+crates. Targets: 2, 3, 5 (was 8), 6 (was 10); their names "Fill N orders"; the guide says what counts.
+
+## D815 — The sickle picks trees too (15 Dec 2026)
+The owner: "with the sickle in hand it can harvest the trees too, and clicking a tree puts the sickle in hand". Trees
+planted anywhere on the farm: with the sickle in hand, passing over a ripe one picks it (orchard plots already did);
+clicking a ripe one puts the sickle in hand and picks it. A tree waiting for care isn't picked (its card shows the care).
+
+## D816 — Orders filled item by item, then Fill all (15 Dec 2026)
+The owner: "in orders, all need Fill all, and a Fill button on each item; once filled it leaves the storehouse, so the
+staff can't take it when there is no order keeper". Each good of a board order and of a taken order shows what is in
+the order / what it needs and a Fill under it: fill_order_item {list, id, item} puts in as many as the storehouse has,
+up to what is still needed (out of the storehouse: sellers, workshops and the staff don't use them). "Fill all" (the
+board) and "Fill all and deliver" (taken orders) take only what is still needed. What is in an order goes back to the
+storehouse when it is changed, cancelled or runs out. OrderRules.filled / still_needed / give_back. Test: test_order_fill.
+
+## D817 — Rushing on by default; "Helpers first" for any good (15 Dec 2026)
+The owner (the order keeper's card): "this should be on by default" and "priority can be anything, not just what is
+on its way, so the helpers know and do it first". An order keeper may rush with coins unless the player turned it off
+(up to their daily cap). Priority's Crops, Orchard, Animals and Workshops list every good open at the player's level,
+growing or not, each with "Helpers first" (GameState.helpers_first, at most 12; set_helpers_first {item, on}): the
+crop keeper sows those first, the animal keeper feeds their pens first, the orchard keeper picks their trees first,
+the factory keeper goes to their workshop first and starts their recipe first. Speeding up what grows is unchanged.
+
+## D818 — The order keeper fills as goods come, then delivers (15 Dec 2026)
+The owner: "since orders have Fill, the order keeper fills a good as soon as it is in stock, goes to prepare the
+others, fills again until it is done, then delivers it". Each turn the order keeper first puts into an order (a taken
+order or the board's) any good it still needs that the storehouse has (fill_order_item, one a turn); then delivers a
+complete one; then prepares what is still missing. Its queue counts only what each order still needs
+(MarketRules._still), so what is in an order is never made twice.
+
+## D819 — Milestones: a card of congratulations and an achievement (15 Dec 2026)
+The owner: "any time the player unlocks all the land or waters of the market or the farm, the whole mountain, every
+kind of shop, every animal pen or every factory: a card of congratulations and an achievement". Eight gold
+achievements with a title each, counted against the game's own totals (Extras.MILESTONES / milestone()): every plot of
+the market (Lord of the land), all the market's waters (Keeper of the waters), the whole farm (Master of the farm), the
+farm's whole stream (Stream keeper), the whole mountain open (Mountain guardian), every kind of shop (Merchant of
+every trade), every animal pen (Friend of every animal), every factory (Master maker). Earned: the MilestoneCard
+(celebration, the gold crest, "Congratulations!", the title, the reward) with Claim or Later. ("Forest" read as the
+mountain's areas: the forest itself has nothing to unlock.) Test: test_milestones.
+
+## D820 — The endgame frame: cap 30, reward levels, gifts past the cap, the unlocks spread to 20 (15 Dec 2026)
+The owner approved docs/island.md ("yes, as written"; sea glass for the island; the endgame frame first). LevelTrack:
+- Town level stops at 30; XP past it becomes 5 kokorozuke every 2,000 XP (a toast); the HUD's bar shows the way to the
+  next gift.
+- Levels 21–30 give a reward each (3,000–10,000 coins, 10–30 kokorozuke, a decoration on even levels into build
+  mode's storage), claimed once by the level-up card (claim_level_reward {level}); level 30's card says XP turns into
+  gifts. Titles: "Pillar of the town" (level 25) and "Master of the market" (level 30).
+- The late unlocks spread past 12: the market's east terraces 13 (was 11) and east meadows 14 (was 12); the market's
+  sea 14 (was 12); the smokehouse 14 (was 9); the Imported goods store 15 (was 10); the bathhouse 17 (was 8). The
+  mountain's areas stay 6–20. The island (level 15) and chapters 13–18 come next (docs/island.md §6, steps 2–6).
+Test: test_level_track.
+
+## D821 — The order keeper: taken orders first; the order taker's choices in colour (15 Dec 2026)
+The owner: "order keepers always put the taken orders first" and (the order taker's goods) "a different colour
+highlight, the text bigger, clearer". MarketRules.keeper_needs: while a customer's taken order still lacks a good, the
+keeper works only on the taken orders' needs; the neighbours' wishes and the board's come once those are covered (its
+fills and deliveries already went taken first). The order taker's cards: First (★) green, Never (✕) red, each card
+tinted and framed in its colour, Any plain; the choice in 15-point type; the "Tap a good" line larger, in gold.
+
+## D822 — A shorter game: everything open by 12, the island at 10, the cap at 20 (16 Dec 2026)
+The owner: "no, everything should unlock sooner: don't make the game too long". D820's spread is undone (the east
+terraces 11, east meadows 12, the market's sea 12, the smokehouse 9, Imported goods 10, the bathhouse 8). The
+mountain's areas open at 5, 6, 7, 8, 9, 10, 11, 12 (were 6–20). LevelTrack: the cap is 20 (was 30); the reward levels
+are 13–20 (3,000–10,000 coins, 10–30 kokorozuke, decorations on even levels); titles "Pillar of the town" at 15 and
+"Master of the market" at 20. docs/island.md: the island opens at 10, its places 10–16, the lighthouse lit at 20 (the
+finale). About 68,000 XP for the whole game (was ~180,000).
+
+## D823 — The Lighthouse Island's restoration rules (16 Dec 2026)
+docs/island.md §2.1, the rules only (the place comes with its art). IslandRules: the island opens at Town level 10;
+its ten places (data/island/places, IslandPlaceData: order, Town level, coins, kokorozuke, materials, wait, who comes
+back, its ruin and restored models) are restored one after another: island_restore {place} pays and starts its wait
+(UTC), island_finish {place} after it: the place is restored, its person comes back, XP; the last (the lighthouse's
+great lamp, level 20) is the finale. Saved in GameState.island. Levels: landing 10, salt house 11, drying racks 12,
+islet shrine 13, pearl beds 14, kitchen 15, keeper's house 16, the lighthouse's stair 17, lamp room 18, great lamp 20.
+Costs use the game's own materials (island goods join later with their items). Test: test_island_rules.
+
+## D824 — Tooltips show in windows again; every tooltip the same paper note (16 Dec 2026)
+The owner: "hovering something in a window, the tooltip doesn't work", "all tooltips the same, the Japanese style:
+check everything", "the same for the skill tree". The cause: a window's refresh put each card's plain tooltip words
+back every second (CatalogWindow._patch) and D789's wrapping rewrote them the next frame; a tooltip whose text keeps
+changing under the mouse starts over and never shows. Now only words that really changed are put back.
+One style for every tooltip (UiStyle.note_box / note_label: cream paper, a vermilion ribbon down the left, ink text):
+the engine's tooltips (the theme, from the same box), the world's hover label (it was a dark pill), the skill tree's
+hover card (its name in vermilion, its rank in green, the rest in ink), and "Right-click to put it away" beside the hand.
+
+## D825 — A card over a window gives the window back when it closes (16 Dec 2026)
+The owner (the welcome card over a window): "when this pop-up opens while another window is open, closing it should
+open that window again; check every pop-up: weather, level, day end…". GamePlay._show_overlay closed every pop-up
+before a card, the open window too; now the window is kept: the card steps it aside (ModalGate) and it shows again,
+as it was, when the card closes. It covers every card shown this way: level-up, day's end, welcome, milestone, the
+need-a-tool card, packs, the story scenes, fish catches. The weather tips already wait until no window is open.
+
+## D826 — The night's checks: tests, the missing card pictures (16 Dec 2026)
+The owner closed the game ("check and fix everything"). Tests: 468 pass after two were brought up to tonight's rules
+(test_keeper_queue: the taken orders first, D821; test_keeper_rush: rushing on by default, D817). D794's pictures are
+taken: the Inari shrine's own (the red shrine with its torii) and the 48 keepsakes' (each its character's plaque),
+with their import files.
+
+## D827 — No pale slab under the Inari shrine (16 Dec 2026)
+D790's "flat pale patch, the same in town" found: the shrine's model has a 5 × 4 m flat "Gravel" ground in a pale
+sand colour, drawn untextured. ToonMaterials: a model's gravel ground takes the land's own look under the Inari
+shrine (it blends into the grass; its stepping stones stay), and the market's gravel colour anywhere else (the town
+hall's court). Checked in a picture (tools/smoke/d790_ground.gd); the farm's fish pond had no patch.
+
+## D828 — The whole-UI sweep run: two spills fixed (16 Dec 2026)
+tools/smoke/ui_sweep.gd (D776) opened 26 windows and every tab on a copy of the owner's save: the taken orders' window
+ran 41 px past the screen (D816's Fill under each good: goods three a row now, was four), and a shop's Sales tab drew
+its best seller at 26 px (the 32 px minimum now). Run again: no window or tab spills.
+
+## D829 — A window waits to swap its cards while the mouse rests on one (16 Dec 2026)
+Following D824: tested on a copy of the save, a window whose make-up changes (a good coming into or running out of
+the storehouse, often in a busy market) replaced every card, the one under the mouse too, before its tooltip's delay
+was over. CatalogWindow: while the mouse rests on something of the window with a tooltip, that swap waits (at most
+4 s); words that only changed are still updated in place.
+
+## D830 — Prayers at the temples, donation boxes (16 Dec 2026)
+The owner: "the NPCs go to the temples to pray: they buy goods from a store nearby and put them in the temple; the
+night customers go too and put night coins in the donation box, the same as the humans; the player can collect the
+donations; sometimes there are materials". TempleRules (src/features/temple): every temple or shrine standing in the
+market (the old temple, the Inari shrine, a small shrine, a jizō) has a donation box. After their shopping, a customer
+now and then (22% by day, 32% by night) buys an offering at the shop nearest a temple, walks to its front, prays (the
+pray action) and leaves: coins by day (more from rarer guests), kokorozuke by night (55%), a material now and then
+(8%). A coin over a temple whose box holds something; clicking a temple, or the old temple's window (its new first
+tab, Donations), shows every box and collects them all. Achievements: ten prayers; two hundred ("Shrine keeper").
+Checked on the owner's save: 11 prayers in a short run, coins and a nail in the boxes, collected. Test: test_temple_rules.
+
+## D831 — The town's own buildings have their own card pictures (16 Dec 2026)
+Following D794: the picture tool now renders the town's fixed pieces too; the old temple, its gate, the town gate, the
+guard post, the land office and the old bridge have their own pictures (the old temple and the gates showed the small
+shrine's and a small gate's before).
+
+## D832 — The Lighthouse Island, first playable (16 Dec 2026, overnight)
+The owner (going to sleep): "for the island, first unlock the mother ship: add a ticket office; then the island has new
+chapters, new characters (12), new animals, trees, fish, goods; draw the models in the style we have; make your own
+decisions; make sure everything works". First step, playable:
+- The market's Ship ticket office (a Service piece, level 10, 800 coins; model ship_ticket_office): its window charters
+  the island's ship (3,000 coins, 20 planks, 12 rope, 10 nails: island_charter); then "Sail to the island".
+- The Places list: "Lighthouse Island" opens at level 10 with the ship (before: "Charter the ship at the market's
+  ticket office").
+- IslandBase (src/features/island): a terrain with the sea all round (WorldTerrain.island), a village round a bay, a
+  rocky hill with the lighthouse; pines, grass, lanterns; 29 gather spots: driftwood (wood, sea glass, a glass float),
+  tide pools (turban shells, urchins, abalone), seaweed rocks (kombu, nori), shore rocks, ashitaba.
+- IslandView: the ten places of D823 where they stand, their ruin model until restored, then restored (the
+  lighthouse: ruin, repaired, lit); clicking one opens its card (what it takes, Restore, its wait, Finish).
+- Models (tools/blender/island_models.py, the real_props style): the lighthouse in three stages, each place ruined and
+  restored, the ticket office, a tide pool, seaweed rocks. New goods with their pictures and line icons: sea glass,
+  kombu, ashitaba, sea salt (tools/blender/item_icons_real.py).
+
+## D833 — The island's fish, from its fishing rocks (16 Dec 2026, overnight)
+Six fishing rocks on the island's shore (fishing_rock_a: a flat stone, a rod in a crack, a bucket, a float), gathered
+with the rod like the other spots: four new sea fish of the island's own water ("The island's sea" in the Fish Book):
+isaki (common), kanpachi (uncommon), akamutsu (rare), kue (legendary), each with its picture drawn like the others
+(item_icons_real.py SPECIES) and a line icon. The layout is now made by tools/data/island_layout.py.
+
+## D834 — Twelve island people (16 Dec 2026, overnight)
+The owner: "new characters (12 maybe), drawn according to the models we have". Each islander is a cast body (its model
+and painted face) in its own clothes: the base's colour texture repainted, skin and hair kept, the clothes moved to the
+island's palette (tools/art/island_cast.py; CastCharacterData.colour_texture, MarketCharacter.colour_texture). Isamu
+the ferryman, Shio the salt-maker, Ami the net-mender, Umi the pearl diver, Grandma Nagi the cook, Hikari the keeper's
+grandchild, Kai a young fisherman, Granny Tsuru the shell gatherer, Minato the harbour master, Kaede the herbalist,
+Rokuro the boat builder, Little Nami. Their portraits are captured (portrait_capture.gd --portrait-cast). On the island
+each restored place's person lives by it and the other islanders come back one more for each place restored, strolling
+round their homes (IslandView.residents).
+
+## D835 — The island's story: chapters 13–18 (16 Dec 2026, overnight)
+Six chapters after the mountain's, told by the island's people: 13 "A light out at sea" (Tetsu sees a light; Kuroda:
+build the ticket office, charter the ship), 14 "The ferryman" (Isamu; the landing), 15 "Salt and seaweed" (Shio and
+Ami; the salt house and racks), 16 "Lanterns on the water" (Amabie; the islet shrine, night sales, prayers), 17
+"Pearls" (Umi; the pearl beds), 18 "The keeper's grandchild" (Hikari and Grandma Nagi; the village, the great lamp,
+level 20). New goal kinds: island_ship, island_restore (places restored, all told), prayer; each with its guide steps
+and a button (the ticket office's section, "Sail to the island", the decorations). The islanders' data carry their
+base's painted face; their colour textures import at 512 like every character's (D238).
+
+## D836 — Restored island places make goods; places away never ask for positions (16 Dec 2026, overnight)
+Each restored place fills a basket over time (UTC), collected from its card (island_collect): the landing isaki 4 / 3 h,
+the salt house sea salt 6 / 4 h, the drying racks kombu 6 / 4 h, the islet shrine sea glass 5 / 6 h, the pearl beds a
+pearl / 8 h, the kitchen awabi 2 / 6 h, the keeper's house ashitaba 5 / 4 h. A toast says once when a basket is full.
+The islet shrine's resident is Amabie (Shiranui isn't in the cast). Fixes found by the island probe: the temples' fronts,
+the map markers and the order keeper's walk asked a market node for its position while the player was on another place
+(engine errors every frame); the island's models get their toon look once in the tree.
+
+## D837 — Two island trees for the orchard: loquat and camellia (16 Dec 2026, overnight)
+The owner asked for new trees in the same realistic style. The loquat (biwa, level 11, 160 coins, five loquats sold
+at the greengrocer) and the camellia bush (tsubaki, level 13, 150 coins, four camellias sold at the florist), built
+like the other orchard trees (soft_trees.py: real branches, leaf cards, fruit or flowers hung on the twigs), with
+their fruit pictures (item_icons_real.py), catalog pictures and line icons. A few of each grow wild on the island.
+
+## D838 — The chartered ship moored at the market (16 Dec 2026, overnight)
+The owner: "the mother ship, the place for people to go from the market to the island". Once chartered, the island's
+ship (the sengoku-bune model at half size) lies moored on the nearest open water to the ticket office (the sea or the
+lake, 6.5 m of water all round it, never the river's narrow bed), rocking gently; it goes when the office is removed.
+Checked in a picture (tools/smoke/d838_ship.gd).
+
+## D839 — Sea glass, the island's currency: an exchange, and the sea's spirits pay with it (16 Dec 2026, overnight)
+Once the islet shrine is restored, a night prayer at any temple leaves a piece of sea glass in its donation box a
+quarter of the time (the sea's spirits; collected with the rest). The ticket office gets a second tab, the Sea glass
+exchange (once chartered): sea glass for the island's rare things: a pearl (8), a kue (20), two akamutsu (12), three
+abalone (6), five sea salt (3), four loquats or camellias (4). Request island_trade; tested in test_island_rules.
+
+## D840 — The island's wild animals: the Amami rabbit and the black-tailed gull (16 Dec 2026, overnight)
+Four animal spots inland on the island, chased with the trap like the woods' animals (CatchRules): the black-tailed
+gull (umineko, common: it leaves a piece of sea glass, gulls pick up shiny things) and the Amami rabbit (rare, dark
+chocolate fur: angora). Built by animals_real.py in the same style as the other animals, with their pictures; in the
+Animal book with the rest. Getting away on the island leaves driftwood or sea glass. Fix: D837's two trees had their
+textures extracted only in the test copy (the island failed to load); the six texture files are now in the project.
+
+## D841 — Islanders come over on the ship to shop (16 Dec 2026, overnight)
+The owner: "the mother ship, the place for npc to go from market to island". Once an island place is restored, its
+person rides the ship over and shops in the market by day like any customer (Isamu, Shio, Ami, Umi, Grandma Nagi,
+Hikari; data/customers_island, condition needs "island:<place>"). They are kept out of the Customer Book, whose pages
+are the town's 24 and the spirits' 24 with their stories. About one visit in eight once all are home (probe
+tools/smoke/d841_islanders.gd).
+
+## D842 — No Diver helper for now (16 Dec 2026, overnight)
+The island plan listed a Diver helper job. Left out tonight: Umi's restored pearl beds already bring pearls through
+their basket (D836), and a new helper walking the island's spots is a big change to make without the owner awake.
+Can be added later on GatherHelper's pattern (island spots: tide pools, seaweed rocks).
+
+## D843 — Switching sections in a window shows the new section at once (16 Dec 2026)
+The owner: "switching sections in a window, the old section's content stays (buying land and water, achievements);
+maybe a loading screen". Cause: a section's tab button has a tooltip, and the mouse rests on it just after the click,
+so D829's hover hold (meant for a card's tooltip) kept the old cards on screen up to four seconds; a text field of the
+old section still focused stopped the rebuild too. Now `CatalogWindow.show_tab` to a new section takes the old
+section's header, cards and rows out at once, releases a field's focus, builds the new section regardless of hover or
+typing, and fades the list in over 0.16 s (the short "loading" moment instead of a loading screen: the swap is
+immediate, so a screen would only add waiting). The hover hold now counts only the list's own cards, never the tabs or
+the title row. The settings window's sections (title_overlay) also take the old section out at once and start at the
+top.
+
+## D844 — The farm's Waters map as big as the Land map (16 Dec 2026)
+The owner's screenshot (Tama's store, Waters: a tall, thin map) — "make this bigger, the same size as the other land
+map". The Waters map showed only the river's strip (`_farm_water_area`: the parts' rect, grown 12 m), so it came out
+narrow. It now shows the whole farm, the Land section's area (`_farm_map_area`), at the Land map's size (330 tall,
+at most 560 wide), and matches the farm's live photo, which was already taken of that area. The parts stay clickable
+and the map still zooms onto the part picked.
+
+## D845 — Take off works in a store's Staff section (16 Dec 2026)
+The owner: "Take off in a store's Staff doesn't work". `assign_staff` with job "" (no job) went into the sellers'
+branch, which accepts only "store:<id>", so it was refused as a bad request and nothing happened. The sellers' check
+now applies only to a real job; "" (take off) is always allowed, for every staff member. test_staff checks it.
+
+## D846 — A window shows what was just chosen; clickable cards say what a click does (16 Dec 2026)
+The owner's screenshot (the Port's Requests: "Chosen: 1/3" over three cards marked chosen): "choosing on this window
+doesn't show what is chosen right". The card just clicked is under the mouse, and D829's hover hold (kept so a card's
+tooltip can show) held the old cards up to four seconds while the count above them changed. No hold within the hold's
+time after a click in the window now. And, the owner: "hovering something clickable shows a tooltip: click to see
+details; in Tama's store, click to buy": `CatalogWindow.click_hint`, set by each section (reset before its fill), goes
+under an enabled card's name in its tooltip: Click to buy (Tama's store, the shop, the build shop, the boats' imports,
+the trees, seeds, tools, rare seeds), Click to hire, Click to sell one, Click to trade, Click to wish for it, Click to
+place it, Click to take it in hand and use it, Click to choose or unchoose, Click to load it, Click to see how, Click to
+go there, Click to see details (people); an achievement ready says Click to claim. A card with no action of its own
+(`Callable()`: the storehouse's goods, the news's goods in season) opens its details when clicked, its tooltip saying
+so; the "i" says Click to see details.
+
+## D847 — The next mountain area opens beside any open one (16 Dec 2026)
+The owner's screenshot (a Mountain permit 1/1, Level 5 met, "Clear an area beside it first", Open greyed): "got the
+permit but still can't clear the mountain". The next area needed an area beside it cleared to the last object
+(hundreds of swings each), which nothing had made clear; the owner's save had the middle area open and nothing cleared.
+The permit and the Town level are the gate now: any area beside an open one can be opened (`MountainClear.openable`);
+the card says "Open an area beside it first." for the far ones. test_mountain_clear updated.
+
+## D848 — A cargo crate shows its reward (16 Dec 2026)
+The owner's screenshot (the cargo ship, every crate "Loaded"): "loading a cargo crate should give a reward". Loading
+already paid coins (its goods' price × 1.35) and XP, and every crate a bonus of kokorozuke and a rare seed, but only a
+passing toast said so. Each crate's card now shows what it pays (+n銭, before and after loading), a line above says the
+bonus for loading every crate (or that it is yours), and the coins fly to the purse with a coin sound when it loads.
+`Ships.crate_coins` is the one sum for the card and the rule.
+
+## D849 — Chapter 5: plant 5 bamboo groves and build a chicken coop (16 Dec 2026)
+The owner's screenshot (chapter 5: "Plant a persimmon tree", "Build a duck house"): "change this to plant 5 bamboo
+trees and build a chicken coop instead". c5_persimmon is now "Plant 5 bamboo groves" (plant_bamboo_grove, 5) and
+c5_ducks "Build a chicken coop" (build_chicken_coop); their ids are kept, so a save that finished them keeps them
+finished. Chapter 6 asked for the first chicken coop: it asks for the duck house now (c6_coop: build_duck_house), so no
+task repeats and the ducks stay in the story; Kinzo's chapter 6 line and pictures speak of ducks and duck eggs. Both
+the bamboo grove and the coop open at level 2.
+
+## D850 — Rush in a pen's window, Rush all, and Claim all in Achievements (16 Dec 2026)
+The owner's screenshot (the Duck house window: three ducks eating, 4:52 each): "a rush button for the animals too, and
+a rush all; the same in achievements: a claim all button". A pen's Animals tab shows the Rush button (the lightning,
+the price, the coin: UiStyle.rush_button) under each animal still eating (the existing `rush {kind: animal}`), and
+"Rush all · n銭" beside Feed all and Collect all: a new request `rush_pen {pen, pay}` makes every animal still eating
+ready for the sum of their rush prices (`MarketRules.pen_rush_price`), in coins or kokorozuke; test_market_rules
+checks it. Achievements: "Claim all (n)" on top of every section claims every reward earned and not claimed, in any
+section, each through `claim_achievement`, one toast with the total.
+
+## D851 — Feed all counts every animal fed; goal pictures for trees, farm buildings and feeding (16 Dec 2026)
+The owner's screenshot (chapter 6, "Feed your animals 10 times" at 2/10): "Feed all counts as 1 time instead of the
+number of animals fed". `feed_animal` recorded one "feed" a request; it records the number fed now (the goals and the
+achievements add that amount). test_market_rules checks it. The same screenshot: "Plant a yuzu tree" had no picture
+(it looked for an icon named yuzu_tree) and the feeding goal showed the generic page: a tree goal shows the tree's
+picture (tree_<id>, else its fruit), a farm building goal the building's (fac_<id>), feeding the feed mill, gathering
+the basket.
+
+## D852 — Chapter 6: build a feed mill before the duck house (16 Dec 2026)
+The owner: "add to chapter 6: build a feed mill before building the duck house". A new goal c6_feed_mill, "Build a
+feed mill" (build_feed_mill; as the duck house: 100 coins, 3 kokorozuke, 20 XP), order 29, right
+before c6_coop (the duck house); every later goal's order moved up by one (saves keep goals by id, not order). No other
+chapter asks for the feed mill. It opens at level 4, which chapter 6 reaches (test_chapter_order's rule).
+
+## D853 — A new hire is shown at once, where they work (16 Dec 2026)
+The owner: "after hiring a farm helper or market staff, show them right away; now it doesn't". The staff were brought
+in by a deferred refresh after the request, standing at the farm yard or at their counter, often off screen, a night
+spirit hired by day hidden until dusk, and a farm helper only once a job was picked. Now, when the welcome card (after
+the job is chosen) closes: the staff are refreshed at once, the window closes, the view goes to their place (the farm
+for farm jobs, the market for a stall or taking orders), centres on them and points the arrow at them; off their
+shift, a line says when they start (7 pm or 5 am). Not tested in the game yet (the owner was playing).
+
+## D854 — Chapter 4: craft something at the craft table (16 Dec 2026)
+The owner's screenshot ("Build the craft table" 1/1, done at once: the craft table stands on every farm from the start,
+D531): "change this to craft a thing at the craft table". c4_craft is now "Craft something at the craft table" (kind
+made_at_craft_table): collecting a workshop's work records `made_at_<workshop>` for each batch, so any workshop can be
+asked for the same way. Its guide (click the craft table, choose something, collect it), its place (the farm) and its
+picture (the craft table) come with it.
+
+## D855 — Chapter 5: feed your animals 3 times (16 Dec 2026)
+The owner's screenshot (chapter 5, "Feed your animals 5 times"): "3 times is enough". c5_feed's target is 3 (with D851
+a coop's three chickens fed at once count 3).
+
+## D856 — Water five times dearer, on the farm and in the market (16 Dec 2026)
+The owner: "increase the price of water ×5, both farm and market". `MarketRules.WATERS` (one table for every water
+part, the farm's and the market's, and for opening a water): the river 1500銭 (was 300), the lake 4500 (900), the sea
+10000 (2000); the levels stay 4, 8 and 12. Parts already bought stay bought. The tests that open waters were given the
+coins.
+
+## D857 — No red lines turning on the maps; no dark shade over the water in build mode (16 Dec 2026)
+The owner's screenshot (the market's land map: long red lines across it that turn): "what is the red line turning on
+the map? remove it". The lanterns' warm streaks on the water (MarketWorld._add_reflection) are cards turned toward the
+player's camera; the maps' cameras (the land office, the waters, the farm's land and waters: from straight above, with
+the live world) drew them as long red strokes turning with the player's view. They are on `MarketWorld.VIEW_ONLY_LAYER`
+now, which those four cameras leave out. The owner's second screenshot (build mode, a bridge in hand: a dark slab over
+the river hiding the green footprint): "what is that? remove it from all the water". It was the overlay's shade for
+cells not owned (water parts not bought among them), drawn above the footprint: water is no longer shaded (land not
+owned still is), and the overlay draws first (render_priority -10), so the footprint and a piece in hand always show
+over it. Not seen in the game yet (the owner was playing).
+
+## D858 — Fishing: a free view, livelier fish, a leap on the pull, and the player casts again (16 Dec 2026)
+The owner: "in fishing mode the player can move the camera as they like, zoom in and out; improve the bait's animation
+when the fish bites: the shadow swims in and out, an animation when it really bites, and for the bait and the fish
+when the player pulls; it doesn't cast again by itself: the player clicks the water or the button to cast again".
+FishingCast: the first-person view turns round the eyes (drag with the mouse, or the arrow keys; up to 80° each way,
+35° up and down) and zooms (the wheel, + and −; field of view 28°–80°); a click (press and let go without moving)
+strikes, a bite is struck at the press so its timing is kept; a small line says how. The float flies out from the rod
+in an arc and lands with a splash; the shadow swims in on a curve round the bait, head first; each nibble darts in
+(the float dips) and backs off to one side; the real bite: it lunges, the float is yanked under and dragged about, the
+shadow thrashing, splashes and drops; the pull: a big splash, the fish bursts out, leaps high wriggling and swings in
+on the line. Between rounds (after a catch's card, a miss or reeling in) the line waits: Cast (bottom middle), a click
+on the water, Space or E casts again; Quit or Esc leave (`ask_cast`; game_play's loop waits on it). Not tried in the
+game yet (the owner was playing).
+
+## D859 — "Upgrade n times" also offers the farm's workshops (16 Dec 2026)
+The owner's screenshot (chapter 11, "Upgrade 5 times": Upgrade Vegetable stall, Sweets stall, Tea stall, Dango café):
+"add the farm's factories to this list as well". Under the market's shops still below their top level, each workshop
+built on the farm still below its top step gets "Upgrade <name>" (up to four): it goes to the farm, centres on it and
+opens its Upgrade tab. A factory's upgrade already counted toward the goal (`upgrade_factory` records "upgrade").
+
+## D860 — Farm buildings turn all the way round when moved; pens and workshops can be sold for half (16 Dec 2026)
+The owner: "after placing an animal pen or a factory on the farm, clicking it again it turns only a few ways, not 360;
+add a resell option to pens and factories, with a confirmation that the player gets 50% of the total spent back".
+Build mode turned a placed building 90° a press (a new one 15°): every held thing turns 15° now. A chosen pen or
+workshop (not the craft table every farm has) gets Sell: a card says what it cost in all (its copy's price, every
+upgrade step or pen expansion, the animals bought; materials not counted: `MarketRules.farm_building_spent`) and that
+half comes back (`farm_building_resale`, to 10); `sell_farm_building {id}` refuses while it is making something,
+removes it with its animals, upgrades and jobs (its worker has no job then). test_market_rules checks it.
+
+## D861 — Fewer decorations asked by the chapters, at most 10 (16 Dec 2026)
+The owner's screenshot (chapter 12, "Place 20 decorations"): "20 decorations is too much: reduce it from chapter 1,
+like 1-3-5-9-10 at most". The decoration goals now climb 1 (chapter 3, "Place a decoration"), 3 (chapter 5), 5
+(chapter 7), 7 (chapter 9), 9 (chapter 11), 10 (chapter 12); chapter 15's 6 stays. Ids kept (saves unchanged).
+
+## D862 — Deep water blue, not green (16 Dec 2026)
+The owner's screenshot (the market's river at golden hour: its deeper channel a green slab with straight sides beside
+a bluish shallow strip): "remove this green thing under water". Nothing is placed there (the save's pieces checked);
+it is the clear water's colour for deep water (`deep_colour`, the more water is seen through, the more of it), a dark
+green: now a dark blue-teal like the shallow water's (river 0.08/0.17/0.22, lake 0.08/0.16/0.23, the shader's
+default too). Not seen in the game yet (the owner was playing): if a straight-edged band still shows, it is the
+river's bed, to look at in the copy.
+
+## D863 — Rush all in a factory (16 Dec 2026)
+The owner: "a rush all button in the factory too". A factory's Make tab has "Rush all · n銭" beside Collect all: a new
+request `rush_factory {workshop, pay}` finishes every job still being made for the sum of their rush prices
+(`MarketRules.factory_rush_price`); it counts as a rush and as rushing what is made (the chapters' goal).
+test_market_rules checks it.
+
+## D864 — A new hire shown for 4 s, then the window comes back (16 Dec 2026)
+The owner's screenshot (D853's arrow over a new seller, staying): "reduce the time to 4 s, then open again the window
+that was open". The window the hire was made from is set aside (hidden), not closed; the view goes to the new hire with
+the arrow (or the line saying when their shift starts); after 4 s the arrow goes, the view returns to the place the
+player was in, and the same window shows again, refreshed.
+
+## D865 — The lost & found's returned list: aligned, with what each return gave (16 Dec 2026)
+The owner's screenshot (Returned: Letter → Shio, Folding fan → Karakasa, Little bell → Konta, the faces at different
+places): "make the avatars aligned and add the reward the player got". Each row has fixed columns (the thing, its name
+120 px, the arrow, the face's box 38 px, the owner's name 110 px), then the reward in gold: +25銭, +1心付 when a tip came,
+♥ +1, +5 XP. `return_lost` now keeps each return's reward in `lost_returned` (coins, kokorozuke, hearts, xp); older
+entries show the usual coins, heart and XP.
+
+## D866 — Chapter 12: build a tofu shop (16 Dec 2026)
+The owner: "chapter 12: add build tofu stall". A new goal c12_tofu, "Build a tofu shop" (build_tofu_shop: the market's
+Tofu shop, open from level 2; 400 coins, 12 kokorozuke, 50 XP), chapter 12's first (order 74; every later goal's order
+moved up one; saves keep goals by id). A tofu shop already standing counts (goal_have: what stands now).
+
+## D867 — The story never ends early; a save that ended early goes back to its chapter (16 Dec 2026)
+The owner: "I'm only at chapter 12: why did the chapter end and the challenges start, and the chapters' book shows
+every chapter from 13 to the end?". The owner's save: chapter 12, every goal it had claimed, the story marked over
+(-1). When a chapter's last goal was claimed, the game asked `next_chapter`; the rule reads the goals from disk, where
+D866 had just added "Build a tofu shop" to chapter 12, so it answered "not ready"; the game took any refusal for the
+story's end (the challenges came, the book showed every chapter done). Now only "story_done" (no next chapter) ends
+it; another refusal leaves the chapter as it is and isn't asked again until a goal is claimed (no loop of endings).
+And a save marked over while its chapter still has goals or a next chapter exists goes back to its chapter
+(`_story_still_going`, at start and whenever the goals card shows): the owner's save continues chapter 12 with the
+tofu shop, then 13.
+
+## D868 — "Furnish the farmhouse" has its Go there buttons (16 Dec 2026)
+The owner's screenshot (the orders of the day: "Furnish the farmhouse: place 2 pieces", no button): "it needs to go to
+the farm, pointing at the farmhouse: add that button". The challenge has "Go to the farmhouse" (to the farm, the view
+on the farmhouse, the arrow over it) and "Open the farmhouse" (its window at once). `_farmhouse_node` finds it among
+the farm's pieces.
+
+## D870 — Chapter 13 waits for level 10; the challenges stay beside the chapters; chevrons on both buttons (16 Dec 2026)
+The owner's screenshot (chapter 13 started, the island's ship to charter): "13 only opens when the player reaches
+level 10; then keep showing the challenges and the chapters, the player can switch any time; add a chevron to the
+Chapters and Challenges buttons so the player knows they fold and expand". `MarketRules.CHAPTER_LEVELS` {13: 10}:
+`next_chapter` refuses "locked" below it (the island opens at 10 too); meanwhile the chapter card says "Chapter 13
+opens at Town level 10." and points to the challenges. The day's challenges open at the twelfth chapter's end
+(`challenges_open`: story_seen -2, kept; or the story over; or past chapter 12) and stay, beside the chapters: the HUD's
+`view` ("chapter" / "challenges"): Chapters and Challenges each show theirs, or fold the card when it already shows
+it; their chevron ▼ open, ▶ folded (the game's fonts have no ▾ ▸: the card picker's ▾ is ▼ now too). The "?" hint and
+the book button follow the view.
+
+## D871 — A save already in chapter 13 below level 10 goes back to chapter 12 (16 Dec 2026)
+The owner's screenshot (Town level 8, "Chapter 13 · A light out at sea"): "I said chapter 13 starts from level 10: why
+does it still show here?". The save had gone on to 13 before D870's gate. `_story_still_going` (at start and each time
+the goals card shows) now moves a save whose chapter needs a higher Town level back to the chapter before (its opening
+mark dropped, so it plays when the chapter really starts; its goals' progress kept), with the challenges open.
+
+## D872 — No tour after a hire: the welcome card is enough (16 Dec 2026)
+The owner: "remove going to the area and showing them working after hiring a helper or staff: just the pop-up is
+enough". After the welcome card the staff are refreshed (they are there at once) and nothing more: the view stays and
+the window stays open. `_show_new_staff` (D853, D864) is no longer called.
+
+## D873 — Night fishing lights, a rod that casts and pulls, and zoom on a laptop's trackpad (16 Dec 2026)
+The owner: "at night it's too hard to see when fishing: add a light glowing on the rod; a real animation to pull up
+and cast the rod, as in real fishing; and why can't I zoom in and out on a laptop?". FishingCast: the rod turns at
+the hand now (a grip, a tapering length; `_rod_pitch` tweened): the cast swings it back over the shoulder, whips it
+forward (the float leaves on the whip and flies out in an arc), and it settles with a spring; each nibble nods its
+tip, the bite pulls it down jerking; a strike yanks it up and holds it high while the fish fights, a miss lifts it
+and lets it down. A lamp at its tip (a warm light, 4.5 m) and the float's glowing top (with a small green light on
+the water) brighten as night falls (the place's lantern_glow). The trackpad: MarketCamera's two-finger swipe zooms up
+and down like a wheel (sideways it still moves the view), the pinch is stronger; fishing takes the pinch and the
+two-finger swipe too. Not tried in the game yet (the owner was playing).
+
+## D874 — Fishing: cast where the player clicks on the water; the camera keys turn the view (16 Dec 2026)
+The owner: "wherever the player clicks on the water, the rod and the float go there in fishing mode; the keys that
+move the camera should work too". Between rounds a click casts to the water under the mouse (2.5 to 16 m from where
+the player stands; land, too near or too far: a line says so): the float lands there, the rod turns toward it (its
+height and length kept). Held, A / D / Q / E and the arrows turn the view, W / S tilt it (as the world's camera keys);
+Space strikes or casts (E no longer strikes: it turns, with Q). Not tried in the game yet.
+
+## D875 — In the mountain each click is a swing (16 Dec 2026)
+The owner: "click count in the mountain" (chosen: each click = 1 swing). A press on an object to clear counts one
+swing at once (it waited for the hold to build one up: a quick click did nothing); clicks on the same object add up
+before they are sent, none lost; holding still swings about 5 a second. The rule's pace check (5 a second, a few
+over) lets fast clicking through.
+
+## D876 — The card opens on the challenges when the chapter has nothing to do (16 Dec 2026)
+The owner: "entering the game, open the challenges if the chapter is not available". When the chapter's goals are all
+done and the next chapter waits for its Town level (D870), the goals card shows the day's challenges by itself
+(`hud.show_view`), on entering the game and whenever it comes to that; once the player presses Chapters or
+Challenges, their choice is kept for the session (`view_chosen`).
+
+## D877 — The laptop's pad: two fingers move, the pinch zooms (16 Dec 2026)
+The owner: "fix the pad on the laptop: two fingers move like WASD, and zoom in and out is two fingers apart and
+together". D873's two-finger up/down zoom is undone: a two-finger move pans the camera every way (in fishing it turns
+the view); the pinch zooms (D873's stronger pinch kept).
+
+## D878 — A "sell" challenge also says where to make more, with a button (16 Dec 2026)
+The owner's screenshot (Orders of the day, "Sell 8 Matcha": where to sell it, the storehouse's count): "these tasks
+should show a button to go to the factory to make it too". Under the storehouse's count, "Where to make more": each
+farm workshop that makes the good and is built ("Make at <name> →": to the farm, the view on it, its Make tab); a
+crop: "Plant it on the farm"; a fruit: "Pick it from your trees"; a workshop not built yet: where to buy it.
+
+## D879 — A good's details lead to Priority (16 Dec 2026)
+The owner's screenshot (the Azuki beans' details: where it comes from, sold at, its numbers): "this kind of window
+also has an instruction, clickable, to the priority window". The last of a good's "where" rows: "Make it a priority:
+on sale, or first in line" opens Priority on the good's own tab (a crop: Crops; a fruit: Orchard; a workshop's good:
+Workshops; an animal's: Animals; else the market's sale), its card blinking (`open_priority(tab, blink)`).
+
+## D880 — "Get it" always on a good's task; the farm's own workshops counted (16 Dec 2026)
+The owner's screenshots ("Sell 8 Matcha": no Get it, "Made at: Tea Roaster. Buy one…"; "Sell 5 Imo yōkan": Get it,
+yet "Made at: Sweets Kitchen. Buy one…" while it is being made there): "still no Get it button like this one". Get it
+showed only while the storehouse had none: it shows on every make, grow and sell task now. D878's "Where to make
+more" took only the workshops bought (farm_built): the farm's own (the sweets kitchen, the tea roaster…) count now
+(a farm building not bought is not in the layout at all), so their "Make at …" buttons show.
+
+## D881 — Priority's first tab lists every priority, with filters (16 Dec 2026)
+The owner's screenshot (Priority, "On sale": the goods on sale by kind of shop): "this should not just show what is on
+sale: also the priority (making) and the helpers-do-it-first goods, with filters". The first tab is "Priorities": the
+goods on sale (by kind of shop, with their sale button), the goods the helpers do first (with "Not first"), the
+workshops' priority jobs (the workshop, the time left, Open); chips (All, On sale, Helpers do it first, Being made
+first) show one kind. Nothing yet: a line says where each kind is set.
+
+## D882 — A highlighted row blinks and is scrolled to, like a card (16 Dec 2026)
+The owner's screenshot (a good's details: "Make it a priority: on sale, or first in line" → Go there): "clicking this
+should open the right window and section, scrolled to the item, blinking". D879 opened Priority on the right tab with
+the good as `highlight`, but only grid cards blinked (D703); Priority's tabs are rows. CatalogWindow.row() now blinks
+a row whose words hold the highlighted name (`_maybe_blink`; not section titles) and scrolls to it once, as a card;
+`_blink` and `_scroll_to` take any control, and the scroll looks through the rows too. Every window that sets
+`highlight` gains it.
+
+## D883 — Achievements' Claim all shows the reward card (16 Dec 2026)
+The owner: "the Claim all button shows the reward pop-up". Achievements' Claim all (D850) said its total in a toast:
+it claims every earned reward, then shows the reward card ("You received", `_reward_card` from the state before and
+after), with the fanfare and the coins flying. The daily tasks' Claim all and the lost & found's Return all already
+show it (REWARD_ACTIONS).
+
+## D884 — "Get it" never sends to the orders' list: rare crops to the rare corner, the rest by their details (16 Dec 2026)
+The owner's screenshot ("Sell 21 Golden rice": Get it opened Orders): "Get it for a rare seed's good still needs to
+open Tama's store: why does it open Orders? fix it and check everything else". `short_fix`'s fallback was the orders'
+list (rare crops, goods with no recipe or tree known, materials, dishes cooked at stalls, goods not opened yet). Now: a
+rare crop goes to the fields when its seeds are in hand, else to Tama's store's seeds (the rare corner, its card
+blinking); a good not opened yet opens its details; anything else takes the first way to get it from its details
+(`_item_story`: the forest for a material, the stall that cooks a dish, a water for a fish, its tree…), else its
+details. Order-related buttons (an order task, an order's "what's missing") still open Orders, where they belong.
+
+## D885 — Shop tasks show their shops and their goods, like a good's task (16 Dec 2026)
+The owner's screenshots ("Sell 18 goods at your Tofu shop": only "Open Tofu stall"; "Sell 9 Aburaage": the shop with
+its shelf, the storehouse, how to make it): "why doesn't this have it? add it to every task of this kind". A "sell at
+your <kind of shop>" task now lists the player's shops of that kind (picture, name, on its shelf, Open: its Setup) and
+what they sell (each good: stored, on shelves, Get it), none: where to build one; "Sell n goods today" lists every shop,
+the emptiest shelves first (`_shops_panel`).
+
+## D886 — A full shelf still takes a new good: it replaces the first (16 Dec 2026)
+The owner's screenshot (a stall's Setup: "The shelf is full: lower a good to 0 to make room", every good below dim):
+"let these be clickable even when the places are full: it replaces the first one". The storehouse's goods stay
+clickable on a full shelf: a tap takes the first good off (as lowering it to 0 does: the same plan, without it) and
+puts this one on; the line says "a tap takes the place of the first, <name>", each button's tooltip which good it
+replaces.
+
+## D887 — A shelf's goods: "Put first" instead of their number (16 Dec 2026)
+The owner's screenshot (a stall's Setup: each good with its number 1–5): "change the number to Put first". The number
+button (a tap moved the good to the front) says "Put first" now; the first good's, dim, says "First".
+
+## D888 — Take off, beside a good's sale in Priority (16 Dec 2026)
+The owner's screenshot (Priority's list: Golden rice, −20%): "add a Take off button". In Priority's lists (Priorities and
+Market) a good on sale has "Take off" beside its sale: off sale at once (`set_sale` 0). The sale's own picker still
+has "Take off sale".
+
+## D889 — The chibi animal pictures replaced by the realistic ones (16 Dec 2026; the rest to render)
+The owner's screenshot (a reward pack: Stag beetle, Wild hare…) and choice: "the cute big-eyed animal pictures are the
+old ones: replace them everywhere". The creatures that are goods too (the wild hare, the beetles, the firefly, the
+bell cricket, the butterflies) show their realistic good's picture wherever their animal picture was asked for
+(`Icons.SAME_PICTURE`), and a wild find's picture is its own good's when the good is the creature itself
+(`Icons.find_picture`: the Collection book, the catch cards). Still chibi: the farm animals (chicken, cow, shiba, cat,
+duck, heron, goat, sheep, rabbit) and the wild deer, fox, tanuki, squirrel, macaque, boar piglet, serow, white hare,
+dragonfly: their realistic pictures are to be rendered from tools/blender/animals_real.py's models (Blender, then the
+icon capture: Godot), when the owner's game is closed. The animals walking in the world are still the owner's Tripo
+models (chosen 12 Dec).
+
+## D890 — A new list of challenges, paid for (16 Dec 2026)
+The owner's screenshot (Orders of the day: "Today's orders are done. A new list comes with the next day."): "add an
+option to start a new challenge list by paying coins and materials, and just a few night coins". Once today's list is
+done and its pack claimed, the card has "Start a new list now": a card with its price (coins: 120 a Town level, at
+least 500; planks 4, nails 4, rope 2; 2 kokorozuke; each more list that day ×2, ×3…), then a fresh list for the rest of
+the game day with its own pack (`daily_again`; `DailyOrders.again_price`; the list made by `_make_list`, shared with
+`daily_new`). test_daily_again checks it.
+
+## D891 — A bought plot's land goes to its edges (16 Dec 2026)
+The owner's screenshots (the land map's squares "Yours"; by the shore, beside a tree on bought land: "Not your land
+yet"): "the land in the green square is the player's once bought, but it should reach the land's edge, not just inside
+the square". MarketGrid.owned_cell: a cell in no plot (the strips between plots, the shore, the margins) goes with the
+nearest plot within 8 m (EDGE_REACH) and is owned when that plot is; plot_at gives that plot too, so a click there
+offers the right land to buy. The water still has its own parts to buy.
+
+## D892 — The farm: its land to the fence, the lakeside to buy, the lake's water to buy, no fence on the shore (16 Dec 2026)
+The owner's screenshots (a bamboo grove by the farm's fence, its edge unusable; the meadow beyond the south fence down
+to the lake; the land map): "same for the farm: why can't the edge be used? add the lake for the farm: water the player
+can buy, also this part outside the fences: buyable, and the fence gone where it reaches the lake". The farm's land
+reaches its fence (FarmLandRules.on_farm_land: each owned rect grown 1.5 m, FENCE_OUT); a new area "The lakeside"
+(x −41..40, z 29..50: 6000銭, level 10) from the farm's south edge down to the lake; the lake's parts are sold again
+(farm_water_plots: the stream's and the lake's; D812 had dropped them), and `farm_water_at` names the lake by its shape
+(data/terrain/farm_world: (0, 64), 44 × 16 m; it named every water east of x 0 below the stream "sea"); the boundary
+fence leaves out every piece within 5 m of water, so a shore has none. Not seen in the game yet (the owner was playing).
+
+## D893 — Costs as big pictures, have / need; the land's edge goes with any owned plot near it (16 Dec 2026)
+The owner's screenshot (Start a new list now: its price as words): "show an icon, how many the player has and how many
+are needed; make sure the icons are not too small". BuildConfirm takes `need_list` [[icon, have, need]]: each a 56 px
+picture with "have / need" under it (green, red when short; 10.0k past ten thousand), the main choice off while one is
+short; the new list's card uses it (coins, kokorozuke, planks, nails, rope). And the owner's next screenshot (the shore
+by the owned town still "Not your land yet": "still bug"): D891 gave a cell in no plot to the nearest plot, here the far
+bank (not bought), nearer than the town; now a cell in no plot is the player's when any plot they own is within 8 m.
+
+## D894 — A farm building the same size in hand and placed; the cow barn smaller (16 Dec 2026)
+The owner: "the cow barn shows bigger in hand than when placed: fix it; reduce the cow barn, it is too big; check the
+others". Placed, a farm building loses its yard, edge stones and banner pole (PlaceBase._place_scene, D252); in hand
+(build mode's `_model_of`) it kept them: they come off in hand too. FarmBuildingData.model_scale (1 as made): the cow
+barn 0.75 (its model 8.7 × 6.5 m, 4.8 m high, against 4–7 m and 1.6–3.6 m high for every other pen and workshop,
+measured from their .glb files), used in hand and placed (a player's size multiplies it). The others are kept. The
+owner's town hall over the path tiles: its footprint (5 × 4 cells) holds its model (9.3 × 8.0 m at 0.66) on paper:
+to be looked at in the game.
+
+## D895 — A milestone's pop-up claim asks first and never fails silently (16 Dec 2026)
+The owner's screenshot (Achievements: "The whole farm" still "Claim" after claiming it on its pop-up; the save: earned,
+not claimed): the pop-up's Claim now asks before the card closes, a refusal says why, and the window under it is
+refreshed (its card shows claimed at once).
+
+## D896 — Night fishing: a wider lit pool round the float; a miss pulls the rod up (16 Dec 2026)
+The owner's screenshots (night fishing: the float's glow small, the fish shadows hard to see; a fish gone): "make the
+light clearer on the water so the player can see the fish's shadow"; "when the fish gets away, pull the rod up". The
+float's light at night is stronger (2.6), wider (5 m) and higher over the water (0.9 m), white-green; the shadow darker
+at night (alpha 0.85, 0.5 by day) against it. A miss, a late strike or reeling in lifts the rod high and pulls the line
+out of the water, the float swinging up to hang under the tip until the next cast (which starts from there).
+
+## D897 — "Place decorations" also leads to the farm's decorations (16 Dec 2026)
+The owner's screenshot ("Place 4 decorations: make the market and the farm cozy": only "Decorations (market shop)"):
+"there should be a button for the farm too". The task also has "Decorations (Tama's farm store)": to the farm, the
+store's Decorations tab.
+
+## D898 — "Your places": every shop, pen and factory, opened where the player is (16 Dec 2026)
+The owner's screenshot (the Toolkit): "add one more button: a window with sections, shops, animal pens, factories,
+where the player picks one of theirs and its own window opens (no need to move to the area)". The Toolkit's "Your
+places" (the town lot's line icon): Shops (each its shelf), Animal pens (animals, ready, hungry), Factories (making
+n/m, ready), a card each, coloured by how it is doing; a click opens that place's own window (open_store,
+open_pen, open_workshop) without travelling.
+
+## D899 — The story books: faces, a brush circle, watercolour, a seal (16 Dec 2026)
+The owner's screenshot (a character's story book: 第一章 and the story's words on plain paper): "add the people's small
+avatars, more like painting, make the books interesting to read, not boring; the same for the chapters' book".
+StoryBook: every page has a soft watercolour wash at its edges (sakura, indigo, leaf, amber: the same each time); a
+character's chapter shows their portrait in an ensō (the brush's circle) on the left page, and on the right their
+small face and name over the story, its first letter big in vermilion ink; the chapters' book tells each chapter as
+said: every line with its speaker's small round face and name (in vermilion), then its tasks under an ornament; each
+opened chapter's folio has a red seal with its number in kanji. Not seen in the game yet (the owner was playing).
+
+## D900 — "Your places" comes back when the place's window closes (16 Dec 2026)
+The owner's screenshot (Your places): "the window after it should reopen the previous one when closed". A card no longer
+closes the list before opening the place's window: it opens over it (D426), with Back, and closing it (Back, ✕, Esc)
+shows Your places again on the same tab.
+
+## D901 — Decorations bought several at once in Tama's store (16 Dec 2026)
+The owner's screenshot (Tama's store, Decorations): "why can't decorations be bought several at once?". A decoration's
+card opens the buy card (how many, up to 99, what is owned, the total), as seeds, tools and saplings do; `buy_decor`
+takes a count (its price × the count; counted as that many bought for the tasks).
+
+## D902 — The Priority button's green dot (16 Dec 2026)
+The owner's screenshot (the Toolkit's Priority): "when there are goods on priority, show a green dot". The button has a
+green dot with how many priorities there are (goods on sale, the helpers' first goods, the workshops' priority jobs),
+none: no dot; kept up to date with the HUD's other badges.
+
+## D903 — Tasks to put a helper on a job: in the chapters and the challenges (16 Dec 2026)
+The owner: "in the challenges or the chapters, add tasks like hiring a helper for a specific role". A goal kind
+`job_<job>` (state: how many staff are on that job now, GameState.staff_on_job; a tool spirit's own job counts): three
+new chapter goals at their chapter's end: chapter 8 "Have a crop keeper (a helper on the fields)", chapter 9 "Have an
+animal keeper", chapter 10 "Have a factory keeper" (every later goal's order moved up; ids for saves). The day's
+challenges add "Have a <role> on the farm" (hire_job, measured: DailyOrders.measure "job") from level 5 for a farm job
+with work to do and nobody on it (the fields, the orchard when trees grow, the animals when a pen stands, the
+workshops, the orders when there are some). Each: the person picture, its guide (open Staff, hire or pick, give the
+job), Go there to Staff's farm helpers, locked until farm helpers open (`_goal_lock`).
+
+## D904 — Your places: each card's level and its staff (16 Dec 2026)
+The owner's screenshot (Your places, Shops: "On its shelf: n"): "show the level and the staff too". A shop's card: its
+name with "Lv n", under it "Shelf n · 1 seller / n sellers / no seller"; a pen's: "Lv n" (its size), its animals and
+"a keeper / no keeper" (an animal keeper); a workshop's: "Lv n" (its step), what it makes and whether a factory keeper
+or its own worker is on it.
+
+## D905 — Goods on sale go on the shelf first (16 Dec 2026)
+The owner's screenshot (a stall's Setup, Soybeans −20%): "when Fill shelf is clicked, the goods on sale always first".
+Fill shelf orders the goods on sale first (the bigger sale first), then the special, then as before; a seller filling an
+empty place or swapping a sold-out good picks a good on sale first too, then the dearest (`_better_pick`).
+
+## D906 — The lantern boat stall upgrades like the other shops (16 Dec 2026)
+The owner's screenshot ("Upgrade your sushi stall one level" → "Upgrade Lantern boat stall"): "the sushi stand has only
+one level? add more". The lantern boat stall (a sushi stall on the water) had one model, so one level: its piece's
+models are its levels. It has three now (the sushi kind's levels: a bigger shelf, faster sales), all the boat stall's
+model for now: the other boats don't fit its 6 × 4 m on the water (the lantern boat 2.4 m, the yakatabune 9.3 m long).
+A grown look for levels 2 and 3 is to be modelled (Blender), at the owner's word.
+
+## D907 — The lantern boat stall grows with its levels; the missing pictures rendered in Blender (16 Dec 2026)
+The owner: "ok, continue" (the grown look for D906's levels), then "it still shows the outline icon: fix it" (the
+Ship ticket office's card). tools/blender/world_objects.py: the boat stall's parts shared (`_boat_stall_parts`;
+level 1 exports byte for byte as before), boat_stall_lv2 (a vermilion bench under the eaves, a red nobori banner at
+the stern, a string of lanterns from the prow pole to the roof, flower boxes on the rails) and boat_stall_lv3 (that,
+and a little upper room on the roof: railing, shoji wall, its own tiled roof, lanterns; a gold-edged sign, an indigo
+banner), 6.1 × 3.3 m like level 1 (5.5 m high at 3); a preview showed level 2's wagasa through the roof's corner: no
+umbrella. The lantern boat stall's levels are the three. tools/blender/render_icon.py renders a model's full-art
+picture as the icon capture frames them (FOV 24°, 24° turn, 30° down, 256 px, transparent) when Godot can't run (the
+owner's game open): catalog_ship_ticket_office, catalog_old_road and fishing_rod (the rod thickened for its picture).
+Their .import files come from the owner's editor on its next look at the folder.
+
+## D908 — The rest of the chibi animal pictures replaced by realistic ones (16 Dec 2026)
+D889's left-over: the farm animals (chicken, cow, shiba, cat, duck, heron, goat, sheep, rabbit) and the wild deer, fox,
+tanuki, squirrel, macaque, boar piglet, serow, white hare and dragonfly. Their realistic models (tools/blender/
+animals_real.py, built into a scratch folder: the owner's Tripo animals in the world are untouched) rendered by
+tools/blender/render_icon.py over the animal_*.png pictures (the same files: their imports stand). The animals walking
+in the world are still the Tripo models (12 Dec); the pictures now follow the realistic style the owner chose.
+
+## D909 — A shop's seller stands in front of it (16 Dec 2026)
+The owner's screenshot (the tofu shop: its seller's name plate inside the building): "the tofu stall's helper is
+inside the building: staff need to stand in front". The seller's spot came from the level's buy distance (1.5–2.3 m),
+less than a big shop's depth: when the model's own front edge (PlaceBase._local_box, by its scale) is further out,
+the seller stands 0.55 m past it, beside the middle; and an upgraded (bigger) shop places its sellers again.
+
+## D910 — The day's challenges: the ones to do first (16 Dec 2026)
+The owner's screenshot (Orders of the day: four done ones on top, Sell 29 Tea leaves under them): "show the challenges
+not done first". The card's rows: the ones to do first, then the done ones with a reward still to claim, then the
+claimed ones (a stable order within each; each row keeps its own guide).
+
+## D911 — Sales stay at 3 for each kind of shop (16 Dec 2026)
+The owner: "at most 3 goods on sale in the list", then "I mean in the same shop": D911's "3 in all" was undone (git
+revert); the rule stays as D757 made it: at most 3 goods on sale for each kind of shop (a vegetable store's goods, a
+sweets store's…), Priority's lists saying "Up to 3 per kind of shop" and counting each kind's n/3.
+
+## D912 — Messages show over windows (16 Dec 2026)
+The owner's screenshot (a refusal's message half under the Priority window): "this kind of notice needs to be on top
+of the window, not under it, so the player knows what is going on". The HUD's toast is on a CanvasLayer of its own at
+80, over every window (35) and card (45–60); its place (under the top bar) is kept.
+
+## D913 — "Hire Old Tetsu" goes to Tetsu (16 Dec 2026)
+The owner's screenshot (a guide's step: "Or hire Old Tetsu at the market's water…" → Go there): "this should zoom the
+camera to Tetsu". The step's Go there travels to the market, centres the view close on Tetsu (the one hired, else the
+first at a water part bought) and points the arrow at him; none yet: a line says he waits once a part of the water is
+the player's.
+
+## D914 — An island place's card fits the screen: its costs in one row (16 Dec 2026)
+The owner's screenshot (the salt house's card running off the screen: coins, planks, stone, clay each a big "Would
+like"): "make a proper window for this". ActionBubble.needs([[id, have, need]]): "Needs", then each cost a 48 px
+picture with have / need under it (green / red), side by side and wrapping; an island place's restoration uses it
+(coins, kokorozuke when it asks some, materials).
+
+## D915 — The island's chapters ask for the island (16 Dec 2026)
+The owner's screenshot (chapter 15: "Sell 60 goods", "Place 6 decorations"): "the island's chapters should be on the
+island". The market's and farm's tasks in chapters 13–17 become the island's: sail to the island (13), collect the
+landing's catch and gather 12 times on the island (14), collect from its places 3 times and trade at the island 2
+times (15), gather 15 times on the island (16), trade 4 times and collect 6 times (17); the restorations, the prayers
+and the last chapter's level stay. New counts: `gather_<place>` (every gathering and catching, by its place: the
+island's fishing rocks too), `island_collect`, `island_trade` (IslandRules), `island_visit` (arriving there); each
+with its guide (sail, then what to do), its picture and Go there (to the island). Ids kept.
+
+## D916 — A restaurant's dishes: "Put first" too (16 Dec 2026)
+The owner's screenshot (a noodle place's dishes numbered 1–5): "this kind of shop too: change the number to Put
+first". As D887 for a shelf's goods: the dishes' number buttons say "Put first", the first one, dim, "First".
+
+## D917 — A full shelf: the new good goes on top, the last not on sale comes off (16 Dec 2026)
+The owner: "with a full shelf, the good put in should go on top of the others, not take one out of the list (a good on
+sale or not)". D886 replaced the first good: now the good tapped goes first, the others move down, and the last good
+not on sale comes off (the last of all when every one is on sale); the line and the tooltips say so.
+
+## D918 — The creatures in storage: a bug seller, cages to display, release at a temple, a firefly evening, asks (16 Dec 2026)
+The owner: "what should we do with the animals and bugs in the storage?" (chosen: all four ideas). The six bugs
+(stag, rhinoceros and jewel beetles, firefly, bell cricket, emperor butterfly) are goods of a new shop family "bugs":
+the Bug seller (mushi-uri, an Edo cricket seller's stand; data/town/bugs, data/build/bug_stall, level 6, 260銭),
+modelled in tools/blender/stall_levels.py (stall_bugs_lv1–3: cages on a table and hung from a bar under a leaf-green
+canopy; an awning with rails of cages; and a firefly tower in front, its cages lit at night; `mushikago()` the cage).
+Three decorations (Tama's store, level 6, and the craft table from the creatures): the firefly cage (3 fireflies, 2
+bamboo; it glows at night: a lantern), the cricket cage (2 crickets, 2 bamboo), the wild hare pen (a hare, 4 bamboo,
+2 wood). The temple's new Release tab (hōjōe, the rite of setting creatures free): `temple_release {item, count}`: a
+kokorozuke each, the Mythic's favour (Blessed) 90 s more a creature (at most 30 min ahead), fireflies a firefly
+evening (5 min each, at most an hour: night visitors come 1.6× as often; its chip on the HUD). Orders may ask for a
+bug once one was caught and a bug seller stands (OrderRules.can_make). Pictures rendered (render_icon.py). Not tried in
+the game yet (the owner was playing).
+
+## D919 — Windows one fixed size; every item picture clickable with its name; wishes by the game's day (16 Dec 2026)
+Three of the owner's notes. "The window overflows the screen: a window of one type should have one fixed size,
+everything fitting inside" (the temple's donations row past the screen's edge): CatalogWindow's sheet is always its
+one size (D590's SHEET, less on a small screen), never grown by a wide row: the list may hold a row wider than itself
+(no sideways bar shown), cut at the window's edge, never past the screen; the donations row wraps. "Items in every
+window should be clickable, a tooltip on hover" (the island card's costs): Icons._clickable's tooltip is the item's
+name and "Click to see details"; the bubble's costs (needs) and wishes, and the confirm card's costs, use it. "The
+wishes counted by the game day": WishRules counts a game day (24 real minutes), not a real day.
+
+## D920 — Night customers bring orders too (16 Dec 2026)
+The owner: "why do the night customers have no orders? check and fix". A customer walked in with an order only when a
+resident (regular) or of tier 2 (rare) or more; spirits are never residents, and most night spirits are common or
+uncommon, so the night had almost none. Every night spirit may now bring an order (the same 45% chance and the same
+limits: three offers at once, room in the order slots); the rest was ready for them (a night order taker takes them,
+their cancel costs kokorozuke).
+
+## D921 — After the time is moved, the challenges' card is drawn again (16 Dec 2026; to check in the game)
+The owner: "changing the time doesn't change the challenges' time" (the timer doesn't move). The day's end follows
+the moved clock already (MarketRules.game_day and day_start take time_shift; seconds_left from them); after shift_time
+the shift is applied again and the card drawn again at once (not only on its next tick). The owner's report is not
+explained by the code read: to be tried in the copy when the game is closed.
+
+## D922 — A market building in hand as big as placed; the bathhouse smaller (16 Dec 2026)
+The owner's screenshot (the bathhouse in hand, much bigger than when placed): "reduce it, and its size too". The piece
+in hand (market build mode's ghost) took no account of the piece's own scale (BuildPieceData.model_scale, D795); a
+town building placed as a slot took none either (only the player's size): both now (MarketBuilder._ghost_scale,
+PlaceBase._build_building), so the land office, the pharmacy and the town hall stand at their scale and show so in
+hand. The bathhouse's model_scale is 0.75. (The bathhouse itself had no scale: why it looked bigger in hand is to be
+seen in the game.)
+
+## D923 — Priority's buttons in columns (16 Dec 2026)
+The owner's screenshots (Priority's grow tabs: "Helpers first" and "Priority…" at different places row by row): "the
+buttons are not aligned". "Helpers first" (★ or not) and "Priority order…" are 150 wide, "Priority…" 130; a row with
+no Priority… keeps its empty place, so every row's buttons stand in the same two columns.
+
+## D924 — Rush without a confirmation card (16 Dec 2026)
+The owner: "rush doesn't need a confirmation window". `rush` is out of CONFIRM_ACTIONS: a Rush button pays and
+finishes at once (rush_pen and rush_factory never asked).
+
+## D925 — "Restore the island's…": which place, where (16 Dec 2026)
+The owner's screenshot (chapter 15, "Restore the salt house and the drying racks", 2/3, its steps general): "this task
+isn't clear: I don't know which to restore". A restoration goal's guide lists the island's places in their order:
+restored (✓), being restored (its time left), ready to finish, the next to restore (gold, with Go there), the next
+waiting for a level, later; Go there (and the task's Sail to the island) sails to the island, centres on that place
+and points the arrow at it (no ship yet: the ticket office).
+
+## D926 — Every island chapter task says what to do (16 Dec 2026)
+The owner: "all the tasks in the island's chapters need to be clear: check everything". The restorations counted every
+place restored (the salt house goal said 2/3 with the landing in it): each is now its own places by name
+(`island_places:<id>,<id>`, state: how many of those are restored): "Restore the landing (the island's first place)",
+"the salt house and the drying racks" (2), "the islet shrine", "the pearl beds", "the island kitchen and the keeper's
+house" (2), "the lighthouse: its stair, its lamp room and its great lamp" (3); their guide names the places in order
+("Restore, in this order: …"), how (pay, Restore, its Town level, Finish), and lists every place with the goal's own
+marked (▶) and Go there to the next. The island chapters wait for their first place's Town level (14: 10, 15: 11,
+16: 13, 17: 14, 18: 15) as 13 does. A restored place's first basket is full at once (its person's welcome), so
+"Collect the landing's catch" can be done right after it: then a wait each time. The others (charter the ship, sail
+there, gather, trade, collect, prayers, level 20) were made clear by D915 and checked. test_chapter_order and
+test_island_rules follow.
+
+## D927 — The order keeper rushes last (16 Dec 2026)
+The owner: "the order keeper wastes rush money: if there are empty plots or slots, use them, no need to rush; if the
+goods needed are in the storehouse, fill the order; then, when needed, use rush". His turn: the storehouse's goods into
+the orders (D818), a finished order handed over, then his usual work (collect a done batch, collect or feed a pen,
+start a batch in a free workshop slot, harvest or sow a free plot); only when none of that could be done this turn does
+he rush (D499's rush, D722's room-making), once, for what an order still lacks. (It came before his usual work: a free
+plot or slot was passed over for a paid rush.)
+
+## D928 — A challenge list runs its own 24 minutes (16 Dec 2026)
+The owner: "the day's end won't affect the challenges' time, since we added starting a new list: it counts 24 minutes
+from its start to its end". A list keeps its start and its end (start + 24 min, DailyOrders.LIST_SECONDS); its time
+left, whether it still runs (`running`), when its pack is earned and when the next comes follow that, not the game
+day nor the clock (moving the time doesn't touch it: D921's question gone). When a list's time is up a new one comes
+by itself (a pack earned and not claimed still waits); "Start a new list now" (D890) after one is done and claimed,
+whenever; the done list's line says so. A list from before (no end) keeps its game day.
+
+## D929 — Every window's rows fit its width (16 Dec 2026)
+The owner's screenshot (a shop's shelf: each good's row wider than the window, its price and ✕ cut at the edge, Fill
+shelf half out): "no sideways scroll in a window: fit the content inside, for every window". A window's list row
+(every row with a picture, on its card, and every other row of buttons) and header row now sits in a FitRow: it asks
+for no width of its own, so a wide row no longer widens the list (that was what pushed Fill shelf off), and a row
+wider than the window is scaled down to the window's width (words and buttons a little smaller, at most to 40%),
+never cut. The shelf's row is tighter too (8 between, no extra gap, the count narrower), so it mostly fits at full
+size.
+
+## D930 — Setting creatures free: Max works, kokorozuke and materials back (16 Dec 2026)
+The owner's screenshot (the firefly's Set free card, Max doing nothing, "Total: 0 coins"): "Max isn't working; setting
+an animal free gives night coins or materials". BuyPopup's Max counted what the coins buy at a price of 0 (one):
+nothing to pay now means all of them. A creature set free gives 2 kokorozuke (a wild hare 6) and every 4 set free a
+building material (TempleRules.MATERIALS, at random); the card shows what comes back for the count chosen ("You get:
++n心付 +m building materials") in place of a price total, and the kokorozuke fly to their counter.
+
+## D931 — Priority's buttons in line, whatever they say (16 Dec 2026)
+The owner's screenshot (Helpers first, one row's further left): "the buttons aren't aligned". The second column's
+buttons were 130 and 150 wide (Priority…, Priority order…) and widened with longer words, and a long info line could
+make a row wider than the window (shrunk to fit since D929). Every Priority button is now one fixed width (156, words
+clipped past it, Helpers first, Priority…, Priority order… and the empty place alike), and the row's info line wraps.
+
+## D932 — Your places comes back, always (16 Dec 2026)
+The owner: "closing a shop's, a factory's or an animal pen's window opened from Your places should reopen Your
+places". D900 relied on D426's guess (a click inside the open window in the last 4 s: `_from_inside`), which could miss.
+A Your places card now names its window as the one it opens from (`_open_from`, set just before open_store, open_pen,
+open_workshop); open_window takes it as the parent whatever the click, so Back, ✕ or Esc on the place's
+window show Your places again, on the tab it was on, refreshed.
+
+## D933 — The temple's wish links on the right tab (16 Dec 2026)
+The owner's screenshot (an item's "Wish for it at the old temple (the market), 3 a day →"): "this should open the right
+window and section; check all the others". The Release tab (D918) came in at 1, after Donations, and the wishes' tabs
+moved one on, but the link still counted from 1: a good's wish opened the tab before its own (a fish's opened Fruit,
+Goods' opened Release). WISH_TAB_FIRST (2) now: the link opens the good's kind's tab, its card blinking; the temple
+opened plainly shows Donations when there is something, else the first wishes tab. The other "go there" lines of an
+item's details were checked against their windows' tabs (Tama's store, the port, the town hall, the land office,
+Priority): right.
+
+## D934 — The town news dot, once read, stays off on entering (16 Dec 2026)
+The owner's screenshot (Menu, Town news with its 1): "once opened, the town news should not show the notice again on
+entering the game". The dot lit for every market day not yet read, and days pass while away, so each start lit it
+again. Once the news has been read, the days that passed while away no longer light it (on start the read day catches
+up); a day that begins while playing still does. Opening the news saves at once.
+
+## D935 — Old Tetsu fishes from his rowboat (16 Dec 2026)
+The owner's screenshot (Tetsu at the sea, standing at the water's edge, feet in the waves): "he just stands there, under
+the water; at the sea he stands on the water: give him a boat, he fishes standing in it; when his bag is full the boat
+goes to the port, then he walks to the shop to deliver". Hired, he sits in his rowboat (×1.25, his creel in it), out
+from the bank on water deep enough (FisherRig.on_boat; the boat rocks); his rod, line and float as before, cast further
+out. A full bag at level 3: he rows to the bank by his place (3.5 s), steps ashore and walks his round of the shops
+(D717), walks back, gets in and rows out again. Not hired, he waits a step up the bank on dry ground (never at the
+water's edge). To be seen in the game: the boat's height on the water and him sitting in it.
+
+## D936 — Staff who can't be paid leave, with a notification (16 Dec 2026)
+The owner: "when the staff's contract ends and the player hasn't the money to pay, they leave, with a notification".
+At a game day's end each is paid in turn (the order hired); one whose day's wage the purse can't hold leaves (their
+taken order back to the player, a gatherer's allowance back), named in end_day's result: a notification for each
+("… left: their day's wage couldn't be paid · hire again in Staff", their face; it pops up on screen too, a click opens
+Staff). No debt, as before. test_market_day covers it.
+
+## D937 — No task or order asks for a good out of season (16 Dec 2026)
+The owner's screenshot (Orders of the day in autumn: "Sell 29 Sakura leaves", a spring crop, 55 in the storehouse):
+"tasks should not ask for goods out of season: fix it in every task and order". The challenges' season check compared
+"Autumn" with the items' "autumn" (never equal), so a crop passed only when enough was stored, in season or not (D744's
+exception). Now every task and order (the day's challenges, the order board, customers' orders, ships, the daily
+quests) asks only for what can be grown or made this season (OrderRules.in_season: its own season and its
+ingredients'), stored or not. An order already standing for a good out of season keeps its stock-based check
+(still_doable). test_orders_season follows.
+D937, the list already made: daily_fix (run once more on every list: `fixed_day5`) swaps a Sell, Make or Grow
+challenge for a good out of season, not yet done, for another of that kind the player has sold, made or grown before,
+in season (none: dropped); Make challenges are now picked in season too (a dish of a crop out of season).
+
+## D938 — An item's details scroll inside the card (16 Dec 2026)
+The owner's screenshot (Chrysanthemums' details, taller than the screen, cut at the bottom): "over the screen again:
+put a scrollbar". The details card's lines sit in a scroll of their own, as tall as they are and at most what the
+screen leaves under the title (its ✕ always on screen); past that, a scrollbar. The card no longer needs shrinking to
+fit for its height.
+
+## D939 — The island sooner (16 Dec 2026)
+The owner's screenshot (chapter 15: the drying racks waiting for Town level 12): "reaching level 12 is too long: make
+it 10; lower the levels the island's chapters need". The island's places now open: the landing, the salt house and
+the drying racks at 10; the islet shrine 11; the pearl beds 12; the kitchen and the keeper's house 13; the
+lighthouse's stair 14, lamp room 15, great lamp 16 (were 10–20). The island chapters wait for 14: 10, 15: 10, 16: 11,
+17: 12, 18: 13 (D926's gates follow the places); chapter 18's last goal is Town level 16 (was 20), the great lamp's.
+
+## D940 — The order keeper's 24 minutes in orders, coins and kokorozuke (16 Dec 2026)
+The owner: "in the order keeper's details, also show the orders, the coins and the night coins made in the 24
+minutes". A helper's work log keeps what an order paid (its coins and tip, its kokorozuke) for every order they hand
+over (deliver_order, give_request, fill_order); the order keeper's window shows, under "In the last 24 minutes": n
+orders delivered, +coins, +kokorozuke.
+
+## D941 — The order keeper's rush limit: any 24 minutes (16 Dec 2026)
+The owner's screenshot (the limit 5000 "a day", "today 2000"): "today means 24 minutes, right? If not, make it 24
+minutes". It was the clock's game day (reset at its midnight, however soon). Now it is the last 24 minutes, rolling:
+each rush is kept with its time and coins (`rush_log`), the limit counts those of the last 24 minutes
+(MarketRules.keeper_rush_spent); the window says "per 24 minutes" and "used n in the last 24 min". test_keeper_rush
+covers it.
+
+## D942 — Tetsu's boat at the sea only (16 Dec 2026)
+The owner's screenshot (two Tetsus' boats on top of each other at the lake): "why two Tetsus on the boat? The one on the
+pond is fine, he can sit to fish too: I meant the sea one". D935's boat is now only for a part of the sea; at a river or
+a lake part Old Tetsu sits on the bank to fish as before (D656), with his creel, net rack and moored boat. Waiting to be
+hired he still stands a step up the bank, on dry ground.
+
+## D943 — "… left" stays in the notification list (16 Dec 2026)
+The owner: "the helper-left notification should be in the notification list as well". D936's notice popped up on
+screen only (pop-ups are kept out of the bell's list, D598); `staff_left` now pops up and is listed (unread, a click
+opens Staff), Notifications.LISTED_TOO.
+
+## D944 — "Buy field plots" says how it is done (16 Dec 2026)
+The owner's screenshot (chapter 8, "Buy 2 more field plots": "Tap Build (G) and open Land: buy a field plot. Place it
+on your farm land"): "change the instructions: first tell the player to click the locked plots nearby, then the
+others; check how it really works". As the game does it: click a greyed-out plot by the field (Land for sale opens,
+the next plot bought, each dearer), it joins the field at once (till, plant); once the whole field is the player's,
+Land for sale's Place plots sets more anywhere on the farm land. The goal's Buy plots (and its step's →) now travels to
+the farm, centres on the next locked plot and points the arrow at it (the field all bought: Land for sale).
+
+## D945 — The animals' pictures from the owner's Tripo models (16 Dec 2026)
+The owner's screenshot (the wild hare caught: its realistic Blender picture): "the animals' icons and images are
+wrong: use the Tripo ones, except the bugs". The pictures follow the animals the player sees in the world: rendered
+(tools/blender/render_icon.py) from the Tripo models in assets/models/animals (chicken, cow, shiba, cat, duck, heron,
+goat, sheep, rabbit, boar piglet, deer, fox, macaque, squirrel, tanuki, white hare) and the wild hare's
+(assets/models/world/hare_a.glb, its good's picture "hare": the catch card, the storehouse) over the same files (D908's
+realistic renders replaced; their imports stand). The bugs keep theirs; the Amami hare, the gull and the serow have no
+Tripo model and keep theirs. render_icon.py now frames a rigged model by its posed mesh and leaves out a rig's helper
+shape (the Tripo files carry a hidden icosphere).
+
+## D946 — Fewer decoration tasks (16 Dec 2026)
+The owner: "from chapter 9, remove the decoration tasks of 10, 11 and 12; and fewer in the challenges". Chapter 9's
+"Place 7 decorations" stays; chapter 11's "Place 9 decorations" and chapter 12's "Place 10 decorations" are gone
+(chapter 10 had none). The challenges: placing decorations comes in a list about a third of the time (1–3, was always
+there, 3–6, often put first), furniture likewise (1–2), and one decorating challenge a list at most (decorations,
+furniture or the atmosphere).
+
+## D947 — A farm building's banner on its building, not across its yard (16 Dec 2026)
+The owner's screenshot (the sheep fold's name banner, huge, lying across the whole fold): "why is the banner like that?
+It should be on the building, like the cow barn". The banner sits on the building's highest wide roof (a part at least
+a third as wide as the whole); a fold's wide yard with a small shed has none, and the banner took the whole yard's box.
+Now, with no such roof, the highest raised part (the shed's roof) and those near its top carry it (NameBanner.fit_over),
+so it sits on the shed, sized to it. To be seen in the game: every pen and workshop of that shape.
+
+## D948 — The Lantern Festival's sales goal halved (16 Dec 2026)
+The owner's screenshot (chapter 12, "Sell 300 goods", 243/300): "reduce this, too long". Chapter 12's goal is
+"Sell 150 goods" (was 300); a game already past 150 finds it done.
+
+## D949 — The challenges open the moment chapter 12 is done (16 Dec 2026)
+The owner: "I finished chapter 12: why doesn't the Challenges button appear right away?". They opened when the next
+chapter began (next_chapter, after the twelfth chapter's goals were all claimed and its closing scene played, D870).
+Now every goal of the twelfth chapter done (claimed, or ready to claim) opens them at once (story_seen -2, for good):
+the Challenges button shows beside Chapters as the card is drawn.
+
+## D950 — Challenges to grow a pen or buy animals, when possible (16 Dec 2026)
+The owner: "the challenges can include expanding animal pens or buying more animals, only if possible". Two more of
+the town's growth challenges (D673): "Make your <pen> bigger" when a pen the player has can grow at their level (one
+step), and "Buy n more animals for your <pen>" when a pen has room (1–3, never more than its room); counted from where
+the pen stands when the list is made. Their button opens the pen on the farm, on its Grow tab.
+
+## D951 — Fishing challenges point to the market's water and Old Tetsu too (16 Dec 2026)
+The owner's screenshot ("Catch something you have never caught": only "Waters (Tama's store)"): "this can suggest
+Tetsu and fishing in the market as well". A catching challenge (catch, a rare catch, a new fish) now offers, when the
+player has market water: Fish at the market (to the market, the view on a part of theirs, the arrow over it: a rod in
+hand, click it) and Old Tetsu (the view on him, D913); without market water: Buy market water (the land office, its
+Waters tab); and the farm's Waters in Tama's store as before.
+
+## D952 — The test run after the owner's session: fixed and green (16 Dec 2026)
+The owner stopped playing; the whole suite ran in the synced copy. Fixed: D951's market-water check called keys() on
+the player's water parts (an Array): a parse error that kept GamePlay from compiling (and with it 20 tests); the cargo
+crates' "a bonus of %d kokorozuke" now shows its sign (%d心付, every language: no currency word by a number); the
+Chinese cricket cage "鸣虫笼" (the fonts have no 蟋蟀); line icons for the bug stall, the firefly and cricket cages
+(their bugs' icons) and the hare pen (the hare's). 473 passed, 0 failed.
+
+## D953 — Smoother: the world's markers 15 times a second, the koi's meshes found once (16 Dec 2026)
+The owner: "check the FPS, optimise, make the game smooth". Measured on a copy of the owner's save (tools/smoke/
+save_fps.gd, d953_cost.gd, d953_growth.gd): the market 1.7–3.1 M triangles, 3,300–5,900 draw calls, frames 12–25 ms
+and GPU-bound (the times fall on the display's steps), nothing growing over three minutes (nodes flat). First fixes,
+CPU side: GamePlay redrew every plot's crop, every building's and animal's marker, every shop's bar, the clock and the
+weather line every frame: now VIEW_HZ (15) times a second, the markers' bounce alone every frame (_bounce_markers),
+and the markers of freed nodes dropped (the list grew all session); the river's koi looked up their meshes every
+frame (now once); a freed asker in the markers' list no longer errs every frame (the typed loop). The GPU side next:
+what each part costs (d953_cost.gd measures the GPU time with each part off and on in turn).
+
+## D954 — Sellers stand closer to their shop (16 Dec 2026)
+The owner: "the staff stand too far from the shops: closer, but not inside". A seller's spot was 0.55 m in front of
+the building's box, and that box took in what hangs on it (the name banner, the sale bar, the seats and the dressing),
+so they stood well out; and 1.35 m to the side. Now the box is the building's own model (_body_box), the seller 0.3 m
+in front of it, 0.95 m beside the counter (0.7 m when in front of a big shop), the next one 0.65 m further along.
+Sellers take their new spot when they are placed again (a restart, a move, a hire).
+D953, the hitches (tools/smoke/d953_ticks.gd times each of GamePlay's periodic jobs; perf_spikes.gd the frames): every
+second _notify_tick took ~18 ms, nearly all of it the Menu's dots (Books.claimable made every book's pages twice):
+now counted after something happened (at most every 2 s) or every 15 s, and the pages made once (~6 ms then); every
+4 s _extras_tick took ~10 ms looking at every achievement (the milestones reading the farm buildings from disk): now
+after something happened (GameState.happened) or every 20 s, the farm buildings read once. On the owner's save: the
+farm 14.5 → 9.7 ms a frame, its once-a-second hitch gone (frames over 25 ms 37 → 0, worst 34 → 20 ms); the market
+17.3 → 13.6 ms, frames over 50 ms 42 → 0, over 25 ms 173 → 32. Left: the market is GPU-bound (~3,300 draw calls, the
+river's plants a leaf a mesh, every building its parts); a new customer costs ~7 ms to build. 473 tests pass, the
+smoke play has no errors.
+
+## D955 — Mesh merging: river plants, the harbour, umbrellas, the farm fence (16 Dec 2026)
+The owner: "do the mesh merging too". tools/smoke/d955_census.gd counted what each place draws (mesh surfaces, before
+culling) on a copy of the owner's save: the market 12,330, the farm 10,055; the river's plants alone ~7,300 of them
+(a lotus cluster 170–352 leaves, each its own mesh, moved one by one for its sway, with only 19 materials in all), the
+harbour 870 (never merged), each snow umbrella 166 (panels, ribs, spokes), the farm's fence 317 (its pieces nested:
+MeshMerge only joined direct children). Now: a river plant's leaves sway in the toon shader's wind (sway_amount, by
+height: pads barely, flowers and weeds more; shared swaying copies of its materials) and the plant is joined, one mesh
+per material, its per-leaf PondLife gone; the harbour's models merged as placed; an umbrella merged when made;
+MeshMerge.merge(root, deep) joins plain nested models (the whole fence one mesh a material). Market 12,330 → ~5,700
+surfaces, the farm 10,055 → ~3,600; nodes 16,250 → 7,860; save_fps: market p99 41.8 → 16.7 ms, worst 116 → 26 ms
+(draw calls 5,923 → 3,259). The frame now sits on the 60 fps cap almost everywhere; past it only where many buildings
+(~2.8 ms) and placed pieces (~1.4 ms) are on screen: their hundreds of different materials (colours) can't be joined.
+Looks checked (docs/screenshots/d955_*.png): lotus, umbrellas, harbour as before. 473 tests pass, smoke play clean.
+
+## D956 — A building's plain parts joined across their colours (16 Dec 2026)
+The owner: "continue" (the merging). A building's parts were joined one mesh a material, and its plain parts have
+hundreds of colours (a market's buildings ~950 pieces, 400 materials). The soft shader takes a part's colour from its
+vertices (use_vertex_colour; linear colour, albedo white); MeshMerge joins a model's plain soft parts of one family
+(the same in every setting but their colour: wood, plaster, tile, straw…) into one mesh with each part's colour in
+its vertices, drawn with the family's one shared material (_coloured, _join_coloured; the disk cache keeps them under
+their colours' names). Looks kept: what joining by material alone would leave whole (a part alone in its material,
+often the figure on a roof or a fern on a ridge) stays whole and out of the colour join, figure parts ("Mascot",
+"RoofIcon") are never joined, and each merged model keeps its old groups' boxes (part_boxes) so the name banner finds
+its roof and figure as before. Compared on and off (tools/smoke/d956_compare.gd, the same view at noon): the same
+picture, the market street 2,097 → 1,411 draw calls, the farm 663 → 572, the triangles the same; the market's pieces
+in all 5,750 → 3,750. MeshMerge.colour_join turns it off. 473 tests pass, smoke play clean.
+
+## D957 — Koi joined into one mesh each (16 Dec 2026)
+The owner: "continue". The river's 90 koi (and the farm ponds') were 7 meshes each (body, fins, eyes: ~630 pieces in
+the market); each is now joined as it is made (MeshMerge; no part offsets, one swim material, the swim in the shader by
+the vertex's place along the body: the same), its phase on the joined mesh. Market pieces 3,750 → 3,371. A customer's
+arrival measured (tools/smoke/d957_spawn.gd): ~4 ms in all, the character itself 0.5 ms: not the hitch. Market on the
+owner's save now (perf_spikes, two runs): median 10.6–12.7 ms (was 16–17 before D955–D957), frames over 25 ms 12–38
+in 2,400 (was 105–200).
+
+## D958 — The wild places merged: trap sites, the mountain, the gather spots (16 Dec 2026)
+The owner: "continue". The forest (4,454 pieces drawn) and the mountain (3,765) were measured the same way: the trap
+site's model (a lake shore, a cave mouth) was never merged (~1,400 pieces): now one mesh a material; the mountain's
+trees, rocks, signs and fence lines (MountainView) were never merged: now each joined (deep); the gather spots and the
+wild places' trees and decorations joined deep too, across colours (MeshMerge.merge(root, deep, keep_lone false): no
+banner stands on them; the colour join now also takes plain toon parts: no picture, card, pattern or colours of their
+own). Forest 4,454 → 2,893, mountain 3,765 → 2,155, island 1,164 → 1,056; the look the same (d956_compare.gd's forest,
+on and off). The forest's and mountain's frames sit on the 60 fps cap (16–16.4 ms median in perf_spikes: the cap, not
+the load); what is left there is a tree's few families (soil, stone, leaves, wood) times ~570 spots, each hidden and
+grown on its own. 473 tests pass, smoke play clean.
+
+## D959 — The market's last hitches looked into (16 Dec 2026)
+The owner: "continue". The remaining hitches (a few per minute, 25–100 ms) were followed frame by frame
+(tools/smoke/d959_spikes.gd: each frame's time, render CPU, draw calls, the nodes that came; d959_first.gd: a customer's
+first frames drawn, hidden or without animation). Ruled out: a customer's arrival (its next frames stay on the 60 fps
+cap, drawn or not), the snow shelter's top-down render (once, at the start), the periodic jobs (D953). Seen, not
+explained: now and then a frame or two with the draw calls doubled and two nodes made and freed, and runs of slow frames
+with the render CPU up to 10 ms; they don't repeat from run to run and the Godot editor was open beside the test game
+(its GPU work lands in ours). To be looked at again with the editor closed. Nothing changed in the game here.
+
+## D960 — The market's hitches found: every sale, and the first minute (16 Dec 2026)
+The owner closed the editor ("run it again"): the hitches were real, and worse on a fresh run (frames over 25 ms
+161–344 in 2,400, the worst 229–443 ms). Followed by timing each script's frame (the test copy only): (1) a sale
+recorded several things (the sale, its good, its kind of shop, its coins) and each redrew the goals card (~5 ms):
+~30 ms with every customer served; the card is now drawn once at the end of the frame (_show_goals_soon): a sale under
+1 ms. (2) The first seconds after Continue: each person's first build (their face, their animation fixes, their
+textures fitted, their materials, all kept after) came as they first appeared, 50–500 ms at a time, and the first
+achievement check read the waters from the land (~0.3 s): now every cast member is built once, hidden, behind the
+loading screen ("Waking the townsfolk…", a few a frame, then freed) and the milestones counted there (Places.
+_warm_characters; the load ~0.2–0.8 s longer of ~15 s, tools/smoke/d960_load_time.gd). Now (perf_spikes, two runs):
+frames over 25 ms 2–19, the worst 30–62 ms, median 9.4–11.4 ms. 473 tests pass, smoke play clean.
+
+## D961 — Travelling: the curtain stays across until the place is ready (16 Dec 2026)
+The owner: "continue". Every place's own frames were measured (farm 9.8, forest 11.3, mountain 12.3, island 9.0 ms
+median; frames over 25 ms 0–19 in 2,400), then travelling (tools/smoke/d961_travel.gd): the noren curtain sweeps
+across, holds two frames and sweeps on, while a place seen the first time is still being built: 120–147 ms frames
+with the new place on screen, a revisit 50–76 ms. The curtain now holds (NorenCurtain.hold, at most 8 s) until the
+place is built and shown, and one frame more; the mountain's clearing (its trees, rocks and fences) is built then too,
+not on the next second's tick. After the curtain, every trip's frames now stay at 17–21 ms (the 60 fps cap); the
+building still takes its time, behind the cloth, like a loading. 473 tests pass, smoke play clean.
+
+## D962 — The opening: the morning, the camera's lesson, and a coach that points at every first step (16 Dec 2026)
+The owner: "on first entering it should be the start of the day; the vegetable stall and the home not in the
+inventory: the player buys them; on first entering the game teaches moving the camera, then chapter 1; in chapter 2 a
+suggestion of exactly where to click: Build, where to place, buy the vegetable stall, place it, Done, click the stall,
+Fill shelf, then the home, the sweets stall; every first action with a suggestion and a pointer".
+- A new game's clock reads 7 in the morning (time_shift), its market day starting then (no "Day 1 is over" at once).
+- The starting inventory is 30 dirt paths only (MarketWorld.STARTER_INVENTORY): the stall and the home are bought.
+- Chapter 2, in the owner's order: buy a vegetable stall and place it; fill its shelf; build your first home (from
+  chapter 3); buy a sweets stall and place it; sell 5 goods.
+- The Coach (src/features/coach/coach.gd, on its own top layer, over every window and pop-up): on a new game first the
+  camera's lesson (drag or W A S D to move, the wheel or a pinch to zoom, Q / E or the right button to turn: each ticked
+  as it is done), then chapter 1's scene; then, for every goal of a kind not done before (every goal of chapters 1 and
+  2), a line saying the one next thing and a pointer on it: the Map when it is done elsewhere; for a shop or a home:
+  Build → Place… → its shop section (Shops, Homes) → its card → Buy → Owned → its card → "click an open spot" →
+  Done; filling: the stall (an arrow over it) → Fill shelf; a done goal: Claim; other goals: the guide's step and its
+  building, field or dock button (hint_target). "Hide tips" stops it. HintPointer draws an outline round a wide or tall
+  target (a tab) instead of a circle over its neighbours.
+Seen on a new game (tools/smoke/d962_coach.gd, docs/screenshots/d962_*.png): each step's line and pointer right.
+Games under way skip the lesson. 473 tests pass, smoke play clean.
+
+## D963 — The chapter card hidden for the camera's lesson; the tips clear of it (16 Dec 2026)
+The owner's screenshots (the tip bubble over the chapter card): "while the tip is on, hide the chapter card", then: "I
+mean for the camera movement only; when done, the chapter on; fix this UI: the tips overlay the chapter card". The
+HUD's goals card is hidden during the camera's lesson only (GameHud.coaching); after it, the chapter card stays and the
+Coach's line sits at the top right under the top bar, clear of it (over an open window or while building: at the very
+top in the middle, as before).
+D963, the second screenshot (a plot's card open, the tip over it saying to buy seeds at Tama's): with a card open the
+tip says what to choose on it (Till, a seed, rice, Harvest) and points at its first choice; planting with seeds in
+hand skips the shop's step.
+
+## D964 — After the camera's lesson, the pointer alone, in the game's look (16 Dec 2026)
+The owner: "remove the tips after the camera movement: just keep the pointer and the button suggestion; make the
+pointer and the suggestion look better, fitting the game". The Coach's line shows only during the camera's lesson;
+after it, only the pointer on the button, tab, card or place to use. HintPointer redrawn in the lantern-night look: a
+soft warm amber halo breathing round the target, shaped to it (a circle round a round button, a pill round a tab, soft
+corners round a card), a crisp cream edge; the arrow rounded, outlined in sumi brown, cream to amber with a soft
+shadow, bobbing gently. The world's arrow (over a plot or a building) in the same colours.
+
+## D965 — The coach: the Map then the market's pin; "stop placing"; done after the shelf (16 Dec 2026)
+The owner's screenshots and words: (1) chapter 2 at the farm, no pointer: "this should point to the Map and select the
+market": the coach pointed at a Map button that no longer exists (the place switch's; the Map is in the dock since
+D626): now the dock's Map, and once the map is open the pin of the place to go to (the chapter hint's pointer too).
+(2) "after placing, tell the player to right-click or Esc, then show Done": placed with the piece still in hand, the
+line "Placed! Right-click or press Esc to stop placing." shows; then the pointer on Done. (3) "the first sweets stall
+without suggestions: the player does it themself" and "the suggestions stop after the goods are put in the vegetable
+stall; then tell the player to click the task to see its details": once the shelf's goal is claimed, one last line
+("Now it's up to you: click a task on the chapter card to see how to do it.") with the pointer on the chapter card's
+next task; opening a window ends the coaching for good (guides_seen "coach_done"): the home, the sweets stall and what
+follows are the player's own. A line shows after the camera's lesson only in these two places.
+
+## D966 — "Craft something at the craft table": to the table, and its button (16 Dec 2026)
+The owner's screenshot (the goal's guide: only its travel step had an arrow, and it only travelled): "going to the farm
+should point at the craft table, and a button should open its window". A made_at_<workshop> goal's travel step goes to
+the farm, the camera on the workshop, the arrow over it (_go_point_building); its other steps open the workshop's
+window; and the goal's guide has Open <workshop> (_goal_as_task: farm_building).
+
+## D967 — No pointer on Claim (16 Dec 2026)
+The owner's screenshot (the coach's arrow and glow on a done goal's Claim coin): "remove this pointer". The Coach
+passes over a goal that is done (its reward waiting) and points at the next open one; the shelf's goal ends the
+coaching (D965) as soon as it is done, claimed or not.
+
+## D968 — "Stop placing", then Done, whatever the goal (16 Dec 2026)
+The owner's screenshot (the vegetable stall placed, still in hand, "None left", no line): "missing: after placing, tell
+the player to right-click or Esc, then the Done pointer". Placing counts the stall's goal at once, so the coach had
+moved on to the shelf's goal. Now, first of all while coaching: building at the market with something placed this
+session, still in hand: the line "Placed! Right-click or press Esc to stop placing."; nothing in hand: the pointer on
+Done. Seen in tools/smoke/d962_coach.gd.
+
+## D969 — The ? guides; nothing points by itself; build-mode shop from tasks (16 Dec 2026)
+The owner's screenshots and words: the coach's pointer on the travelling curtain, the market's loading stalling a
+little; "I don't like it when it moves the camera and shows the pointer by itself: remove that in the first chapter;
+show one more tip, to click ? on the chapter card; then ? shows the right pointer for every chapter and challenge";
+"a ? on each task of the chapters and the challenges"; "a task's button like this (Buy it in the market shop) should
+open the shop in build mode".
+- The Coach: the camera's lesson, then one tip (its line and the pointer on the chapter card's ?) until ? is first
+  pressed; then nothing by itself. A ? (the card's, or a task's own on its row: "Show me where") guides that task: its
+  steps pointed out one by one (the Map, the place's pin, Build, Place…, the section, the card, Buy, Owned, "stop
+  placing", Done; the stall then Fill shelf; a field, a building, a dock button), until it is done or two minutes pass;
+  a challenge's ? opens its guide window and points at its first way there. Hidden while the curtain is across or the
+  map is open with nothing guided. The pop-up search looks only under the HUD (it scanned the whole tree every quarter
+  second while guiding: a cost of its own on a big market).
+- The card's ? (show_chapter_hint) guides the first goal still to do (a done one waits for its Claim).
+- Tasks' shop buttons (build a shop or a home, decorate, a section, a decoration's card, the item details' "Sold at")
+  open Place… in build mode on that section, the card blinking, its filter chosen (MarketBuilder.open_build_shop,
+  GamePlay._open_build_shop: at the market first). The Toolkit's Shop is as before.
+
+## D970 — No reward card for the chapters' and challenges' claims (16 Dec 2026)
+The owner's screenshot ("You received: Coins +60 · Got it"): "remove this card from the chapters' and the challenges'
+reward claims only". claim_goal, claim_daily and claim_daily_all no longer open it (the goal's fanfare and its line
+say it); books, the fair's prize and the lost and found keep it.
+
+## D971 — No ? on the rows; ? opens the details when there is nothing to point at; then "click a task" (16 Dec 2026)
+The owner's screenshot ("Rush the growing tea" and its row's ?, which showed nothing): "remove every ? from the
+chapters' and challenges' tasks; after the ? hint, a hint to click a task to see its details". The rows' ? are gone
+(D969's); the card's ? guides the first open task, and when that task has nothing to point at (no travelling, no
+building, field or button), its details window opens instead with its ways there pointed. After ? is first pressed,
+the line "Click a task on the chapter card to see its details and where to go." shows (the pointer on the first task)
+until a window is first opened.
+
+## D972 — The farm's tasks open its store in build mode (16 Dec 2026)
+The owner's screenshot (Plant a sakura tree: Open Tama's store): "tasks like planting a tree or flowers, building a
+factory or an animal pen should open the store in build mode, and decorations, farm and market both". _go_store sends
+what is placed (Tama's Trees, Decorations, Factories, Animal pens) to the farm's Place… in build mode on that section,
+the card blinking (GamePlay._open_farm_build_shop, FARM_BUILD_TAB); seeds, tools, farming items, waters and land stay
+Tama's store. Such a task's button reads "Buy it in Build (Place…)". The market's decorations already open its Place…
+(D969). Seen: tools/smoke/d972_farm_shop.gd (build mode on, Place, the Trees tab).
+
+## D973 — What is bought in build mode flies into Owned (16 Dec 2026)
+The owner: "after buying items in build mode, an animation of the item going into the Owned section of the window".
+Bought in Place… (the market's and the farm's), its picture lifts off its card, arcs over to the Owned tab shrinking,
+and the tab gives a little bounce and glow (BuildShop.fly_to_owned; the shop outside build mode has no Owned tab and
+stays as it was). Seen: tools/smoke/d973_fly.gd.
+
+## D974 — The coach never over the menu (16 Dec 2026)
+The owner's screenshot ("bug UI": the "click a task" line over the game menu): the Coach hides (no line, no pointer)
+while the title or the game menu is open, besides a scene, a card, the travelling curtain and the map; _hide() shows
+nothing at all (a quiet _say("") could still show the "click a task" line).
+
+## D975 — Buying the stall by the guide: two errors (16 Dec 2026)
+The owner's errors (chapter 2, buying the vegetable stall by the pointer): "Left operand of 'is' is a previously
+freed instance" (build_shop.gd: paying redraws Place…, so the card clicked was gone when D973's flight looked for it):
+its place is now taken before paying, and the flight starts there. "slot >= slot_max" in Icons._clickable (its link to
+the details cards still pointed at a game left for the title): GamePlay clears Icons' links when it leaves, and Icons
+checks the link's game is alive. Seen: tools/smoke/d975_ch2_guide.gd (a new game, chapter 2, ?, then whatever the
+pointer points at clicked, Buy pressed: the stall bought, no error). The second error was not reproduced (d975_reload).
+
+## D976 — From chapter 3, ? opens the task's window only; Sell 15 goods (16 Dec 2026)
+The owner: "after chapter 2, ? only opens the task's window, no pointer nor suggested button; challenges the same";
+"sell 15 is enough". From chapter 3 the card's ? opens the first open task's details, a challenge's its guide window,
+with no pointer; the coach's tips ("Stuck? Click ?", "click a task") show in chapters 1–2 only. c4_sell: 15 goods
+(and tools/data/story_data.py).
+
+## D977 — The asked-for card blinks and is scrolled to (16 Dec 2026)
+The owner: "this button (Buy it in Build) should open the right window and section, scrolled to the item, blinking".
+Place… (the farm's and the market's) set its highlight after the window was built, and the redraw that followed lost
+it (no blinking frame, no scroll): BuildShop.open_place takes the highlight before building. _scroll_to tries up to
+half a second for the card to be laid out; _patch carries a blinking frame over. Seen: d972_farm_shop (Trees, the
+sakura scrolled into view and blinking).
+
+## D978 — First-time cards over the window (16 Dec 2026)
+The owner's screenshot (The pharmacy · Got it): "this kind of card may pop up over the current window with a darker
+background, without closing it". GuideCard is modal_free (D709's stack leaves the window showing) with a 62 % shade.
+Seen: tools/smoke/d978_guide_over.gd.
+
+## D979 — Chapter 6 without "Feed your animals 10 times" (16 Dec 2026)
+The owner: "chapter 6, remove the feed animals 10 times task". data/goals/c6_feed.tres removed (tools/data/
+story_data.py never had it); chapter 6: Fill 2 orders, Build a feed mill, Build a duck house, Plant a yuzu tree,
+Harvest 20 times, Reach town level 4. A save that had it done keeps the id, unused.
+
+## D980 — Place and Done green (16 Dec 2026)
+The owner: "Done and Place should be green and look attractive to the player" (and the decorations' two buttons: "let
+it be"). BuildBar.go_style: a filled green circle, a cream ring, a green glow, the icon white, a slow gentle pulse;
+brighter on hover. The bar every place shares (market, farm, farmhouse). Seen: tools/smoke/d980_green_bar.gd.
+
+## D981 — Ancient tea and napa cabbage redrawn (16 Dec 2026)
+The owner: "ancient tea and tea leaves look identical, redraw the ancient tea; the same for cabbage and napa cabbage,
+redraw the napa; different but in the style". Both were their base crop recoloured (crop_plants.py); now plants of
+their own, in the field and in the pictures:
+- **Ancient tea:** an old wild tea tree, not a clipped bush: a tall, leaning, gnarled trunk with knots, lichen
+  patches, moss and roots at its foot; crooked limbs with side twigs; an umbrella crown of large, dark, leathery,
+  toothed leaves in clusters; buds, then white tea flowers with golden hearts and round seed pods.
+- **Napa cabbage:** a tall upright hakusai head (about twice as tall as wide) of long leaves wrapped tight, each white
+  at its thick base fading up into a crinkled pale-green frilled top, the inner ones paler; big loose darker outer
+  leaves round its foot.
+Pictures: tools/capture_icons.sh ancient_tea,napa_cabbage.
+
+## D982 — The duck house's banner like the chicken coop's; chapter 8 feeds 10 times (16 Dec 2026)
+The owner's screenshots: the duck house's name board huge along its roof, a bar floating over it ("UI bug, the banner
+should be like the chicken coop"); "chapter 8: 10 times is fine". NameBanner.fit_over took the roof's ridge log
+(RoofRidge, RoofRidgeMoss) for a roof figure and lifted it onto the board: a figure must now be compact (never a long
+thin piece). Every animal pen's board is at most the coop's size (0.6), never stretched to a long roof. ch8_feed:
+"Feed your animals 10 times". Seen: tools/smoke/d982_duck_banner.gd (duck house 0.6, coop 0.59, nothing lifted).
+
+## D983 — No plots or slots held for the order keeper; his rush limit used up is told (16 Dec 2026)
+The owner: "the crop keeper and the factory keeper needn't leave plots and factory places for the order keeper any
+more: he can rush; when he has spent all the rushes allowed in 24 minutes, a notification in the list and a pop-up;
+from there the player opens his card to change the limit".
+- D450's bare plots (2 × the taken orders) and D439's two factory places are gone: the crop and factory keepers use
+  them all; the order keeper rushes a busy plot or a full factory's front batch when he needs room (_keeper_make_room).
+- His rush refused for its limit (rush_cap): a "keeper_rush" note in the bell's list ("Order keeper's rush limit" in
+  the notification settings) and a NeedCard ("… has used all their rushes", the limit, "Change the rush limit" opening
+  their card); once per 24 minutes at most. Seen: tools/smoke/d983_rush_cap.gd (one note, the card, Hiro's card opened).
+
+## D984 — Sellers right in front of their shops (16 Dec 2026)
+The owner: "the staff sellers stand too far from the front of the shop: right in front, please". A seller stands at
+the building's own front edge (+0.22 m), just off its middle (0.5 m: the counter's buyers keep the middle), more
+sellers on alternate sides (D954 had them 0.7 m and more to one side). Seen: tools/smoke/d984_seller.gd.
+
+## D985 — The town hall off the main street's tiles (16 Dec 2026)
+The owner's screenshot (the town hall's courtyard over the stone path): "the town hall still stands on the tiles, put
+it aside". Measured on the owner's save: the hall's footprint (17,23)–(21,26) held the main street's first tile (21,26)
+under its corner (the grid lets a building stand over a floor tile), and its walls reach 0.4 m past its footprint.
+MarketWorld._town_hall_off_paths (town fix 9, every save once, new towns too): the hall (its uid kept) moves to the
+nearest place where no path tile is under it and the grid takes it (a path at its front); on the owner's save one cell
+back, to (17,22): the street now ends at its front corner. Seen: tools/smoke/d985_town_hall.gd.
+
+## D986 — Hiring an order keeper, in the orders goal's guide and the tips (16 Dec 2026)
+The owner's screenshot (Fill 6 orders: How to do it): "add a section: hiring an order helper helps; add it to the tips
+too". The orders goal's guide (GoalGuide "order") has a fifth step (hire a farm helper in Staff and give them the Order
+keeper job: they make, gather and deliver what orders ask for, rushing when allowed) and a "Hire an order keeper" button
+beside Orders (Staff, the Farm helpers tab); the loading screen has the tip "Too many orders? Hire a farm helper and
+make them your Order keeper". Seen: tools/smoke/d986_order_guide.gd.
+
+## D987 — Sell challenges: a tip to put goods on sale (16 Dec 2026)
+The owner's screenshot (Sell 10 Purin's details): "a tip on this kind of task: put the item on sale, it sells faster".
+A sell challenge's details (one good, a family of shops, any goods) have a Tip line: on sale, customers take a good
+first, the more off the sooner; for one good its Sale button (the sale slider) sits on that line. Seen:
+tools/smoke/d987_sale_tip.gd.
+
+## D988 — A first catch: a green 新 seal beside its name (16 Dec 2026)
+The owner: "on the catch card, one never caught before: a Japanese-style 'new' mark in green next to the catch". The
+catch card's first-time "New!" (red, under the price) is now a green hanko (tokiwa green) with 新 beside the catch's
+name; a long name wraps beside it. Seen: tools/smoke/d988_new_catch.gd (Ayu; Sunken treasure chest).
+
+## D989 — The fishing challenges say how to fish (17 Dec 2026)
+The owner's screenshot (Land a rare catch or better: two short lines): "this should tell how to fish". The fishing
+challenges' steps (FISH_STEPS) now walk it through: a rod (Iwao's or Tama's, worn a little each cast); click water you
+own (the market's parts at the land office, the farm's at Tama's); wait while the shadow nibbles (clicking then is too
+early); when the float goes under and "!" shows, click or Space; click the water to cast again, Quit when done, the
+night light shows the shadows. The rare one adds: bigger shadows, a perfect strike; right-click reels in to try again.
+Seen: tools/smoke/d989_fish_steps.gd.
+
+## D990 — Fishing on the farm's stream: a natural first-person view (17 Dec 2026)
+The owner: "fishing on the farm, the rod and the float sit oddly, maybe because the stream is narrow: the view back a
+bit, natural; make it look better in first person". _fish_part: the float lands in the middle of the water on the
+line out (sampled across it; at most 3 m past the bank, never on a narrow stream's far bank) and the player stands a
+metre back on dry land (not when walking). FishingCast: the eyes at 1.9 m, 0.6 m behind the feet (2.3 m right over
+the edge before); the rod held low at the right, its tip 60 % of the way to a point a metre over the float (it stood
+high at the top of the view). Seen: tools/smoke/d990_farm_fishing.gd (the farm's river part: the float mid-stream).
+
+## D991 — The day's pack: pick one of three cards (17 Dec 2026)
+The owner: "collecting the challenges' pack: 3 cards on screen, Japanese style, the 3 packs with their materials and
+rewards inside, clear icons; they shuffle fast; the player picks one, it is highlighted, scales and opens; the 2 others
+turn open too, plain; no other pop-up over it: they come once it is closed". PackPick (a view only; layer 60, through
+_show_overlay, so every other card waits): the three packs face up on washi cards (their colour's border and name
+band, their bundle, what each holds with its picture, an omikuji seal 吉 / 中吉 / 大吉), turned face down (night indigo,
+a gold 福 in a ring), nine fast swaps, "Choose one"; the card picked glows, grows and turns to show what was given (two
+compact columns when many), the pack's own celebration and sound; the others turn after it, plain; ✕ and "Got it" only
+then. The pack itself is still the rules' (daily_claim draws it at its odds and gives it first): the card picked shows
+it, the other two the other packs. The Reward pack's 15 kokorozuke (always given) now shows on its card and in the
+Reward packs tab (it was left out). Seen: tools/smoke/d991_pack_pick.gd (PACK_SEED=5: a grand pack).
+
+## D992 — Closed game: no wages, no rent, nobody leaves; a gatherer's contract keeps its time (17 Dec 2026)
+The owner: "when the game is closed everything stops: why does the staff's time still run, and they leave?". The game
+day is 24 real minutes on the UTC clock; on loading, every day missed while closed was closed one by one (_end_days),
+each charging a full day's wages (and land rent), though nothing sold and nobody worked while closed (D219's away sales
+are gone): a night away was dozens of wages, the purse emptied and the staff left (D936). Now GameState.loaded_at (when
+the save was loaded; not saved) marks it: a day that ended before it ends with no wages, no rent and nobody leaving
+(end_day's "away"); a day ending while the game runs pays as before. A gatherer's contract still running when the game
+was closed is lengthened by the time away (its time left kept). Crops, trees, animals and factories still grow and work
+on the real clock while closed, as before (Hay Day). Tests: test_days_missed_while_closed_cost_nothing,
+test_a_contract_keeps_its_time_while_closed.

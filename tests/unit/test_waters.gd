@@ -14,7 +14,7 @@ func _setup() -> void:
 	game = GameState.new()
 	game.saving = false
 	game.load_data()
-	game.coins = 5000
+	game.coins = 50000
 	game.level = 12
 	game.today = DayRecord.fresh(0)
 	backend = LocalBackend.new()
@@ -33,7 +33,7 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 func test_waters_open_in_order() -> void:
 	_setup()
 	assert_eq(_ask(&"open_water", {"water": "lake"}).error, &"water_closed", "the river first")
-	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 5000 - 300, "the river")
+	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 50000 - int(MarketRules.WATERS["river"][1]), "the river")
 	assert_true(_ask(&"open_water", {"water": "lake"}).accepted, "then the lake")
 	game.level = 10
 	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 12")
@@ -63,7 +63,7 @@ func test_the_market_needs_its_waters() -> void:
 	var r: BackendResult = _ask(&"place_piece", {"id": "lantern_boat_stall", "x": 30, "z": 30, "turn": 0})
 	assert_eq(r.error, &"water_closed", "boat stalls need the river")
 	game.land_plots = ["west_town"]
-	assert_eq(_ask(&"buy_plot", {"plot": "port"}).error, &"water_closed", "the port needs the sea")
+	assert_true(_ask(&"buy_plot", {"plot": "port"}).error != &"water_closed", "D708: the port is land: the sea need not be opened")
 	_teardown()
 
 

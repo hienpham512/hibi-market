@@ -8,8 +8,89 @@ extends RefCounted
 const GROUP: StringName = &"modal"
 
 
+## D709 (the owner: "only one modal open at a time: while one is open, no other shows over it; when a child modal
+## closes, the one it came from opens again; check it for the whole game"): every pop-up joins a stack. A new one makes
+## the one showing step aside (hidden, remembered); when it goes, the one under it shows again. A pop-up that was
+## already hidden by its own code (a map toggled off) is never brought back by the stack.
+static var _stack: Array[WeakRef] = []
+
+
 static func join(node: Node) -> void:
 	node.add_to_group(GROUP)
+	if node.has_meta(&"modal_free"):  # (shown alongside others: never stacked)
+		return
+	var top: Node = _top()
+	if top != null and top != node:
+		_step_aside(top)
+	var ref: WeakRef = weakref(node)  # (one ref: the stack and the signals compare the same one)
+	_stack.append(ref)
+	node.tree_exiting.connect(_gone.bind(ref), CONNECT_ONE_SHOT)
+	if node.has_signal(&"visibility_changed"):
+		node.connect(&"visibility_changed", _toggled.bind(ref))
+
+
+## The pop-up showing now: the newest one still here that is visible, or stepped aside by the stack.
+static func _top() -> Node:
+	for i: int in range(_stack.size() - 1, -1, -1):
+		var n: Node = _stack[i].get_ref() as Node
+		if n == null or not n.is_inside_tree() or n.is_queued_for_deletion():
+			continue
+		if n.has_meta(&"modal_aside") or _shown(n):
+			return n
+	return null
+
+
+static func _shown(n: Node) -> bool:
+	if n is CanvasLayer:
+		return (n as CanvasLayer).visible
+	if n is CanvasItem:
+		return (n as CanvasItem).visible
+	return true
+
+
+static func _set_shown(n: Node, on: bool) -> void:
+	if n is CanvasLayer:
+		(n as CanvasLayer).visible = on
+	elif n is CanvasItem:
+		(n as CanvasItem).visible = on
+
+
+static func _step_aside(n: Node) -> void:
+	if not _shown(n):
+		return
+	n.set_meta(&"modal_aside", true)
+	_set_shown(n, false)
+
+
+static func _gone(ref: WeakRef) -> void:
+	var was_top: bool = not _stack.is_empty() and _stack[_stack.size() - 1] == ref
+	_stack = _stack.filter(func(r: WeakRef) -> bool: return r != ref and r.get_ref() != null)
+	if not was_top:
+		return
+	var under: Node = _top()
+	if under != null and under.has_meta(&"modal_aside"):  # (the one it came from shows again)
+		under.remove_meta(&"modal_aside")
+		_set_shown(under, true)
+
+
+## A pop-up hidden by its own code while on top (a map closed with its key): the one under it shows again too.
+static func _toggled(ref: WeakRef) -> void:
+	var n: Node = ref.get_ref() as Node
+	if n == null or n.has_meta(&"modal_aside") or _shown(n):
+		return
+	if _stack.is_empty() or _stack[_stack.size() - 1] != ref:
+		return
+	_stack.erase(ref)
+	_stack.append(ref)  # (kept, at the top, for when it shows again)
+	var under: Node = null
+	for i: int in range(_stack.size() - 2, -1, -1):
+		var m: Node = _stack[i].get_ref() as Node
+		if m != null and m.is_inside_tree() and m.has_meta(&"modal_aside"):
+			under = m
+			break
+	if under != null:
+		under.remove_meta(&"modal_aside")
+		_set_shown(under, true)
 
 
 ## Polish-04 #1 (the owner: "while the mouse is over a modal, only the modal gets hover, click and scroll"): whether the

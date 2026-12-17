@@ -12,9 +12,10 @@ extends RefCounted
 ## `sections`: [[icon, title, entries]] as the shop's; `first`: the tab to open on (0 Owned); `on_bought(entry, qty)`:
 ## after an accepted purchase (a place that keeps counts of its own adds them).
 static func open_place(play: GamePlay, session: BuildSession, title_text: String, owned_fn: Callable, on_pick: Callable,
-		sections: Array = [], first: int = 0, on_bought: Callable = Callable()) -> CatalogWindow:
+		sections: Array = [], first: int = 0, on_bought: Callable = Callable(), highlight: String = "") -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	w.highlight = highlight  # (D977: set before the window is built: set after, its blinking frame and scroll were lost)
 	w.head_extra = CoinsTag.make(play.game, 14)  # (the owner, 12 Dec: the coins left, in the title row)
 	# D482 (the owner: "in build mode, the Owned section should have filters"): a row of chips, All and each of the
 	# shop's sections the player owns something from; the choice is kept while the window is open
@@ -57,6 +58,7 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 				continue
 			any = true
 			var entry: Dictionary = e
+			win.click_hint = GameLanguage.t("Click to place it")  # (D846)
 			win.card(String(e.icon), String(e.name), "×%d" % maxi(0, have), true, func() -> void:
 				win.close()
 				on_pick.call(entry), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
@@ -66,11 +68,83 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 		var entries: Array = s[2]
 		w.tabs.append([String(s[0]), String(s[1]), func(win: CatalogWindow) -> void:
 			win.note(GameLanguage.t("What you buy is paid at once and waits in Owned."))
-			for e: Dictionary in entries:
-				_shop_card(play, win, e, on_bought)])
+			_section_cards(play, win, entries, on_bought)])
 	w.tab = clampi(first, 0, w.tabs.size() - 1)
+	w.set_meta(&"has_owned", true)  # (D973: what is bought flies into Owned)
 	play.open_window(w)
 	return w
+
+
+## D973 (the owner: "after buying in build mode, an animation of the item going into the Owned section"): its picture
+## lifts off its card, arcs over to the Owned tab, shrinking, and the tab gives a little bounce and glow.
+static func fly_to_owned(win: CatalogWindow, from: Rect2, icon_id: String) -> void:
+	if win == null or not is_instance_valid(win) or win._tab_buttons.is_empty():
+		return
+	var tab: Button = win._tab_buttons[0]
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(icon_id)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.z_index = 60
+	var size := Vector2(96, 96)
+	pic.size = size
+	pic.pivot_offset = size * 0.5
+	win.add_child(pic)
+	var start: Vector2 = from.get_center() - size * 0.5
+	var end: Vector2 = tab.get_global_rect().get_center() - size * 0.5
+	pic.global_position = start
+	var t := pic.create_tween()
+	t.tween_property(pic, ^"scale", Vector2.ONE * 1.15, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(k: float) -> void:
+		if not is_instance_valid(pic):
+			return
+		var p: Vector2 = start.lerp(end, k)
+		p.y -= sin(k * PI) * 90.0  # (an arc)
+		pic.global_position = p
+		pic.scale = Vector2.ONE * lerpf(1.15, 0.3, k), 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_callback(func() -> void:
+		if is_instance_valid(pic):
+			pic.queue_free()
+		if is_instance_valid(tab):
+			tab.pivot_offset = tab.size * 0.5
+			var b := tab.create_tween()
+			b.tween_property(tab, ^"scale", Vector2.ONE * 1.12, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			b.parallel().tween_property(tab, ^"modulate", Color(1.4, 1.25, 0.9), 0.1)
+			b.tween_property(tab, ^"scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
+			b.parallel().tween_property(tab, ^"modulate", Color.WHITE, 0.3))
+
+
+## D725 (the owner: "stalls, restaurants and stores in one section, Shops, with a filter on top"): a section whose
+## cards have a "group" shows chips on top (All and each group, kept while the window is open), then its cards.
+static func _section_cards(play: GamePlay, win: CatalogWindow, entries: Array, on_bought: Callable) -> void:
+	var groups: Array = []
+	for e: Dictionary in entries:
+		var g: String = String(e.get("group", ""))
+		if not g.is_empty() and not groups.has(g):
+			groups.append(g)
+	var meta := StringName("group_filter_%d" % win.tab)
+	var pick: String = String(win.get_meta(meta, ""))
+	if groups.size() > 1:
+		var chips := HFlowContainer.new()
+		chips.add_theme_constant_override(&"h_separation", 6)
+		chips.add_theme_constant_override(&"v_separation", 6)
+		for g: String in [""] + groups:
+			var b: Button = UiStyle.button(GameLanguage.t("All") if g.is_empty() else g, 10)
+			b.toggle_mode = true
+			b.button_pressed = g == pick
+			b.focus_mode = Control.FOCUS_NONE
+			var choice: String = g
+			b.pressed.connect(func() -> void:
+				win.set_meta(meta, choice)
+				win.show_tab(win.tab))
+			chips.add_child(b)
+		chips.set_meta(&"state", pick)
+		win.header(chips)
+	for e: Dictionary in entries:
+		if not pick.is_empty() and String(e.get("group", "")) != pick:
+			continue
+		_shop_card(play, win, e, on_bought)
 
 
 ## One shop card: locked (its level) or its price; a click asks how many and pays at once.
@@ -79,7 +153,9 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 	var locked: bool = int(e.get("unlock", 1)) > play.game.level
 	var blocked: String = String(e.get("blocked", ""))  # (D510c: a farm building can't be bought again yet: why)
 	var sub: String = (GameLanguage.t("Level %d") % int(e.unlock)) if locked else (blocked if not blocked.is_empty() else Money.t("%d銭") % int(e.price))
-	if not locked and blocked.is_empty() and int(e.get("owned", 0)) > 0:
+	if not locked and blocked.is_empty() and e.has("built"):  # (D747: always: how many the player has, placed and stored)
+		sub += "  ·  " + GameLanguage.t("you have %d") % (int(e.get("owned", 0)) + int(e.built))
+	elif not locked and blocked.is_empty() and int(e.get("owned", 0)) > 0:
 		sub += "  ·  " + GameLanguage.t("owned ×%d") % int(e.owned)
 	if e.has("open"):  # (D611: a card that opens where it is bought: the land for sale)
 		var opens: Callable = e.open
@@ -87,25 +163,35 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 		if not String(e.get("what", "")).is_empty():
 			what_line(oc, String(e.what))
 		return
+	win.click_hint = GameLanguage.t("Click to buy")  # (D846)
 	var c: Button = win.card(String(e.icon), String(e.name), sub, not locked and blocked.is_empty(), func() -> void:
 		BuyPopup.ask(play.hud, {"icon": String(entry.icon), "title": String(entry.name), "owned": int(entry.get("owned", 0)),
 			"price": int(entry.price), "coins": play.game.coins, "most": 1 if String(entry.key).get_slice(":", 0) in ["building", "plot"] else 99,
 			"note": String(entry.get("note", "")), "buy_text": GameLanguage.t("Buy")}, func(qty: int) -> void:
+				# (D975: where its card is, taken before paying: paying redraws the window and frees that card)
+				var from := Rect2(win.get_viewport().get_visible_rect().get_center(), Vector2.ZERO)
+				var card_v: Variant = entry.get("_card")
+				if is_instance_valid(card_v) and card_v is Control:
+					from = (card_v as Control).get_global_rect()
 				var r: BackendResult = await play.ask(&"pay_build_cart", {"items": [{"key": String(entry.key), "qty": qty}], "confirmed": true})
 				if not r.accepted:
 					return
 				play._sound(&"coin")  # (rule 7: after the rules took it)
+				if is_instance_valid(win) and win.has_meta(&"has_owned"):  # (D973: from its card into Owned)
+					fly_to_owned(win, from, String(entry.icon))
 				entry["owned"] = int(entry.get("owned", 0)) + qty
 				if on_bought.is_valid():
 					on_bought.call(entry, qty)
 				play.hud.toast(GameLanguage.t("Bought: it waits in Owned."))
 				if is_instance_valid(win):
 					win.show_tab(win.tab)), Color("ffd27a"), func() -> void: play.open_entry_info(entry))  # (D454: its details)
-	if int(e.get("built", 0)) > 0:  # (D510c: how many stand on the farm; what it makes)
+	entry["_card"] = c  # (D973: the card the bought thing flies from)
+	if int(e.get("built", 0)) > 0 and e.get("piece") == null:  # (D510c: how many stand on the farm; D747: a market piece says it in its line)
 		tag(c, GameLanguage.t("%d built") % int(e.built), Color("8a6a3a"))
 	if not String(e.get("what", "")).is_empty():
 		what_line(c, String(e.what))
-	var piece: BuildPieceData = e.get("piece") as BuildPieceData
+	var piece_v: Variant = e.get("piece")  # (D813: a farmhouse card's "piece" is its furniture id, not a building piece)
+	var piece: BuildPieceData = piece_v as BuildPieceData if piece_v is BuildPieceData else null
 	if piece != null:
 		var info: Array = kind_info(play.game, piece)
 		if not String(info[0]).is_empty():
@@ -210,16 +296,18 @@ static func tag(card: Control, text: String, colour: Color) -> void:
 
 ## The shop outside build mode (polish-03 #10: "clicking an item in a shop only buys it into inventory; it never
 ## opens build mode"): `sections`: [[icon, title, entries]]; "Buy" pays at once and the things wait in Owned.
-static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0) -> CatalogWindow:
+static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0, highlight: String = "", group: String = "") -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	w.highlight = highlight  # (D746: the card to buy, blinking)
 	w.head_extra = CoinsTag.make(play.game, 14)
 	for s: Array in sections:
 		var entries: Array = s[2]
 		w.tabs.append([String(s[0]), String(s[1]), func(win: CatalogWindow) -> void:
 			win.note(GameLanguage.t("What you buy waits in your storehouse: place it with Build (Place…)."))
-			for e: Dictionary in entries:
-				_shop_card(play, win, e, Callable())])
+			_section_cards(play, win, entries, Callable())])
 	w.tab = clampi(first, 0, maxi(0, sections.size() - 1))
+	if not group.is_empty():  # (D803: opened with that kind's filter chosen, e.g. Shops → Restaurants)
+		w.set_meta(StringName("group_filter_%d" % w.tab), group)
 	play.open_window(w)
 	return w

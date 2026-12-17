@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch13_ship"
+order = 86
+text = "Charter the island's ship at the ticket office"
+kind = &"island_ship"
+target = 1
+coins = 500
+fox = 15
+xp = 60
+chapter = 13
+state = true

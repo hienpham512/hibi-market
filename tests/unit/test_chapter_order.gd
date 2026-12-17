@@ -7,16 +7,25 @@ extends "res://tests/test_case.gd"
 ## A goal kind -> the kinds of which one must come before it ("start": a new game has it).
 const NEEDS: Dictionary = {
 	"till": ["start"], "plant_rice": ["start"], "plant": ["start"], "harvest": ["plant"], "make_mochi": ["start"], "make_green_tea": ["harvest"],
-	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"],
+	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"], "build_tofu_shop": ["start"],
 	"stock": ["build_vegetable_store", "build_sweets_store", "build_tea_store", "build_shop"],
 	"sell": ["stock"], "sell_night": ["sell"], "build_home": ["start"], "resident": ["build_home"],
 	"residents": ["resident", "build_home"], "place_decor": ["start"], "place_lantern": ["start"],
 	"atmosphere": ["place_decor", "place_lantern"], "order": ["sell"], "build_chicken_coop": ["start"],
 	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"], "stall_level": ["start"],
-	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "helpers_night": ["start"],  # (D606)
+	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "helpers_night": ["start"], "job_fields": ["start"], "job_animals": ["pens"], "job_factories": ["start"],  # (D606; D903)
 	"plant_tea_leaves": ["start"], "grow_tea_leaves": ["plant_tea_leaves"],  # (D624)
 	"rush_field": ["plant", "plant_tea_leaves"], "rush_make": ["make_mochi", "make_green_tea"],  # (D625)
 	"fishers": ["start"], "waters": ["start"], "fish": ["waters"], "bridges": ["start"], "restaurants": ["start"], "market_land": ["start"],
+	"market_water": ["start"],  # (D801)
+	# (D810: a tree or a farm building by name; feeding needs a pen; gathering in the forest)
+	"plant_sakura_tree": ["start"], "plant_persimmon": ["start"], "plant_yuzu_tree": ["start"], "plant_mikan": ["start"],
+	"plant_chestnut_tree": ["start"], "plant_peach_tree": ["start"], "plant_bamboo_grove": ["start"], "plant_banana_plant": ["start"],
+	"build_craft_table": ["start"], "made_at_craft_table": ["start"], "build_duck_house": ["start"], "build_feed_mill": ["start"], "build_cow_barn": ["start"], "build_rabbit_hutch": ["start"],
+	"build_goat_shed": ["start"], "build_sheep_fold": ["start"],
+	"feed": ["build_chicken_coop", "build_duck_house", "pens"], "gather": ["start"],
+	"island_ship": ["start"], "island_restore": ["island_ship"], "prayer": ["start"],  # (D835)
+	"island_visit": ["island_ship"], "gather_island": ["island_ship"], "island_trade": ["island_ship"], "island_collect": ["island_restore"],  # (D915)
 }
 
 
@@ -37,6 +46,8 @@ func test_no_step_needs_a_later_one() -> void:
 		assert_true(g.chapter >= last_chapter, "%s: in its chapter's order" % g.id)
 		last_chapter = g.chapter
 		var kind := String(g.kind)
+		if kind.begins_with("island_places:"):  # (D926: named places of the island: a restoration)
+			kind = "island_restore"
 		assert_true(NEEDS.has(kind), "%s: its kind %s is known to the check" % [g.id, kind])
 		var ok: bool = false
 		for need: String in NEEDS.get(kind, []):

@@ -10,4 +10,4 @@ kind = 3
 price = 32
 colour = Color(0.14, 0.1, 0.08, 1)
 xp = 1
-store = &""
+store = &"bugs"

@@ -11,6 +11,8 @@ const SWEEP_SECONDS: float = 0.45
 
 var _cloth: TextureRect
 var _fade: ColorRect
+## D961: while true the curtain stays across (the place behind it still being built or shown), then sweeps on.
+var hold: bool = false
 
 
 func _ready() -> void:
@@ -29,6 +31,16 @@ func _ready() -> void:
 	add_child(_fade)
 
 
+## D961: until the place behind is ready (at most a few seconds: never stuck across the screen).
+func _wait_hold() -> void:
+	var waited: float = 0.0
+	while hold and waited < 8.0:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	hold = false
+	await get_tree().process_frame  # (one more frame drawn behind it: the new place's first, often the slowest)
+
+
 ## Covers the screen (emits covered), waits for `swap` to be done by the caller, then uncovers (emits finished).
 func play() -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
@@ -39,6 +51,7 @@ func play() -> void:
 		covered.emit()
 		await get_tree().process_frame
 		await get_tree().process_frame
+		await _wait_hold()
 		var back := create_tween()
 		back.tween_property(_fade, ^"color:a", 0.0, 0.3)
 		await back.finished
@@ -53,6 +66,7 @@ func play() -> void:
 	covered.emit()
 	await get_tree().process_frame
 	await get_tree().process_frame
+	await _wait_hold()
 	var on := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	on.tween_property(_cloth, ^"position:x", size.x * 1.02, SWEEP_SECONDS)
 	await on.finished

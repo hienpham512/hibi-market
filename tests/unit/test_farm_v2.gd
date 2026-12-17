@@ -105,6 +105,7 @@ func test_books_and_the_stall_kitchen() -> void:
 func test_fish_traps_and_sushi() -> void:
 	_setup()
 	game.level = 12
+	game.coins += 20000  # (D856: the waters cost five times more)
 	assert_true(_ask(&"open_water", {"water": "river"}).accepted, "the river")
 	assert_eq(_ask(&"set_trap", {"spot": "fishing:1", "water": "river"}).error, &"no_trap", "a trap is bought first")
 	assert_true(_ask(&"buy_farm_item", {"item": "fish_trap", "count": 3}).accepted, "three traps")
@@ -146,6 +147,7 @@ func test_noodle_stall_and_smokehouse() -> void:
 func test_the_timing_catch() -> void:
 	_setup()
 	game.level = 12
+	game.coins += 20000  # (D856)
 	_ask(&"open_water", {"water": "river"})
 	var miss: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river", "timing": "miss"})
 	assert_true(miss.accepted and int(miss.data.count) == 1, "a miss: still a small catch")

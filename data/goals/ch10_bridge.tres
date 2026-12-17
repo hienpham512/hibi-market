@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"ch10_bridge"
-order = 39
+order = 64
 text = "Build a bridge"
 kind = &"bridges"
 target = 1

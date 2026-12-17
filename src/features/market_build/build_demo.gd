@@ -29,7 +29,7 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(market, Vector3(-26, 0, -26), 0.45, 0)
 	await _shot("b02_empty_ground_old_gate")
 	builder.toggle()
-	builder._choose_category(11)  # (land: the plots and their prices)
+	builder._choose_category(9)  # (land: the plots and their prices)
 	await _view(market, Vector3(-4, 0, -30), 1.0, 0)
 	await _wait(0.5)
 	await _shot("b03_overlay_land_plots")

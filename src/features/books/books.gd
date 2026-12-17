@@ -19,8 +19,9 @@ const TAB_ICONS: Dictionary = {"recipes": "mochi", "fish": "ayu", "harvest": "da
 const _WORDS: Array = ["Recipe Book", "Fish Book", "Harvest Book", "Sea and river fish", "Trees and plants", "Animals",  # i18n
 	"Forest finds", "Imported goods", "Crafted items", "Decorations", "Rare customers"]  # i18n
 const WILD_GROUPS: Array[StringName] = [&"animal", &"critter", &"serow"]
-const HALF_COINS: int = 150
-const ALL_COINS: int = 500
+## D802 (the owner: "more coins to claim, it is too low: ×5"): was 150 and 500.
+const HALF_COINS: int = 750
+const ALL_COINS: int = 2500
 const ALL_FOX: int = 10
 
 
@@ -94,8 +95,7 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 			for f: ForestFindData in MarketRules.all_finds():
 				if f.group in WILD_GROUPS:
 					# (polish-04 #22: the animal's own picture, from its model)
-					var pic: String = "animal_" + f.model.get_file().get_basename().trim_suffix("_a") if not f.model.is_empty() else ""
-					out.append({"id": String(f.id), "name": f.display_name, "icon": pic if not pic.is_empty() and Icons.get_icon(pic) != null else String(f.item),
+					out.append({"id": String(f.id), "name": f.display_name, "icon": Icons.find_picture(f),  # (D889)
 						"n": life.call("find_" + String(f.id))})
 		"forest":
 			for f: ForestFindData in MarketRules.all_finds():
@@ -137,3 +137,23 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 					"n": int(state.met.get(String(prof.id), 0)), "tier": int(prof.tier.tier)})
 			out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.tier) < int(b.tier) or (int(a.tier) == int(b.tier) and String(a.id) < String(b.id)))
 	return out
+
+
+## D802: the rewards waiting to be claimed in a book (half, whole), or in every book with "".
+static func claimable(state: GameState, book: String = "") -> int:
+	var n: int = 0
+	for b: String in ORDER:
+		if not book.is_empty() and b != book:
+			continue
+		var ps: Array[Dictionary] = pages(state, b)  # (D953: the pages made once, not twice)
+		var total: int = ps.size()
+		if total == 0:
+			continue
+		var have: int = 0
+		for pg: Dictionary in ps:
+			have += 1 if int(pg.n) > 0 else 0
+		if have >= int(ceil(total / 2.0)) and not state.books_claimed.has(b + ":half"):
+			n += 1
+		if have >= total and not state.books_claimed.has(b + ":all"):
+			n += 1
+	return n

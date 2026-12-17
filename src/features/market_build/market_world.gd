@@ -13,7 +13,7 @@ const STARTING: Array = [
 ]
 const ROAD_CELLS: Array = [[0, 9, 36], [15, 17, 36], [19, 21, 36]]  # (x from, x to, z): the old road's tiles
 ## The pieces a new player is given to place for free (the first stall, a home, some path).
-const STARTER_INVENTORY: Dictionary = {"vegetable_stall": 1, "townhouse": 1, "dirt_path": 30}
+const STARTER_INVENTORY: Dictionary = {"dirt_path": 30}  # (D962: the stall and the home are bought: chapter 2 shows how)
 const GHOST_SHADER: String = """
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
@@ -179,7 +179,7 @@ func _spawn(p: Dictionary) -> void:
 	add_child(model)
 	model.position = center
 	model.rotation_degrees.y = yaw
-	model.scale = Vector3.ONE * size  # (D570: the player's size)
+	model.scale = Vector3.ONE * size * d.model_scale  # (D570: the player's size; D795: the building's own scale)
 	var seat_points: Array[Vector3] = Seats.collect(model)  # (D487: its real seats, before MeshMerge joins their meshes)
 	if bp and not bool(p.get("cart", false)):  # (polish-03: the cart's pieces look as they will once paid)
 		_ghostify(model, _blue)
@@ -196,15 +196,18 @@ func _spawn(p: Dictionary) -> void:
 	nodes[uid] = model
 	if not bp and (d.category == BuildPieceData.Category.SERVICE or d.id in [&"ruin_temple", &"inari_shrine"]):
 		# (D675: the pharmacy, the guard post, the land office, the temple…: their name and picture over them)
-		var banner := NameBanner.make(d.display_name, Icons.best(d.icon) if not d.icon.is_empty() else null)
+		var banner := NameBanner.make(d.display_name, Icons.best(d.icon) if not d.icon.is_empty() else null,
+			NameBanner.Style.ATTRACTION if d.id in [&"ruin_temple", &"inari_shrine"] else NameBanner.Style.SERVICE, String(d.id))
 		model.add_child(banner)
 		banner.fit_over.call_deferred(model)
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE or d.id == &"ruin_temple"):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
 		if d.id == &"land_office":
 			piece.set_meta(&"land_office", true)
-		if d.id == &"bansho" or d.id == &"pharmacy":  # (D258: tapped for the lost and found, the herbal requests)
+		if d.id == &"bansho" or d.id == &"pharmacy" or d.id == &"ship_ticket_office":  # (D258; D832: the island's ship)
 			piece.set_meta(&"service", String(d.id))
+		if d.id == &"town_hall":  # (D712: land deeds requested there)
+			piece.set_meta(&"service", "town_hall")
 		if d.id == &"ruin_temple":  # (D517: the temple, for wishes)
 			piece.set_meta(&"service", "temple")
 		piece.model = scene
@@ -218,6 +221,10 @@ func _spawn(p: Dictionary) -> void:
 			for sp: Vector3 in seat_points:
 				seat_at.append(model.transform * sp)
 			piece.set_meta(&"seats", seat_at)
+			# (D733, the owner: "they sit on air": the seats were where the piece first stood; moved, it left them behind:
+			# kept in the piece's own space too, read from where its model stands now)
+			piece.set_meta(&"seats_local", seat_points.duplicate())
+			piece.set_meta(&"seats_model", model)
 			piece.kind = PlacePiece.Kind.BENCH
 		market.layout.pieces.append(piece)
 		market.piece_nodes.append(model)
@@ -260,6 +267,7 @@ func _add_keeper(uid: String, d: BuildPieceData, center: Vector3, yaw: float) ->
 	var c := MarketCharacter.new()
 	c.name = "Keeper_%s" % String(d.keeper)
 	c.model_scene = data.model
+	c.colour_texture = data.colour_texture  # (D834)
 	c.lighting = market.lighting
 	c.pause_seconds = 9999.0
 	c.shown = MarketCharacter.Shown.DAY
@@ -288,6 +296,11 @@ var _reflections: Array[MeshInstance3D] = []
 var _reflect_wait: float = 0.0
 
 
+## D857 (the owner: "what is the red line turning on the map? remove it"): what is aimed at the player's camera (the
+## lanterns' streaks on the water) is on this layer, which the maps' cameras from above don't draw.
+const VIEW_ONLY_LAYER: int = 1 << 18
+
+
 ## A warm streak on the water under a lantern on a deck, a rail, a pond's rim or the water (the look-dev river's cards),
 ## only where there is water below. It belongs to the lantern (goes when it goes).
 func _add_reflection(model: Node3D, center: Vector3) -> void:
@@ -303,9 +316,13 @@ func _add_reflection(model: Node3D, center: Vector3) -> void:
 	material.set_shader_parameter(&"strength", 2.0)
 	card.material_override = material
 	card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	card.layers = VIEW_ONLY_LAYER  # (D857: turned toward the player's camera: a map's camera from above saw red lines turning)
 	card.top_level = true  # (on the water, upright whatever the lantern's turn)
 	model.add_child(card)
 	card.global_position = Vector3(center.x, LookDev.WATER_LEVEL + 0.02, center.z)
+	# (D724, the owner: "moving a building in build mode, its water must move right away": the streak keeps its place
+	# under the lantern, wherever the piece is moved)
+	card.set_meta(&"under", model.global_transform.affine_inverse() * card.global_position)
 	_reflections.append(card)
 	_aim_reflection(card)
 
@@ -320,6 +337,10 @@ func _aim_reflection(card: MeshInstance3D) -> void:
 		return
 	to_cam = to_cam.normalized()
 	var base: Vector3 = card.get_meta(&"base", card.global_position)
+	var holder := card.get_parent() as Node3D
+	if holder != null and card.has_meta(&"under"):
+		base = holder.global_transform * (card.get_meta(&"under") as Vector3)
+		base.y = LookDev.WATER_LEVEL + 0.02
 	card.set_meta(&"base", base)
 	card.global_rotation = Vector3(0, atan2(to_cam.x, to_cam.y), 0)
 	card.global_position = base + Vector3(to_cam.x, 0, to_cam.y) * 1.8  # (it starts under the lantern)
@@ -328,6 +349,13 @@ func _aim_reflection(card: MeshInstance3D) -> void:
 
 func _process(delta: float) -> void:
 	_reflect_wait -= delta
+	for card: MeshInstance3D in _reflections:  # (D724: a moved piece's streak follows it at once)
+		if is_instance_valid(card) and card.get_parent() is Node3D and card.has_meta(&"under"):
+			var holder := card.get_parent() as Node3D
+			var want: Vector3 = holder.global_transform * (card.get_meta(&"under") as Vector3)
+			var had: Vector3 = card.get_meta(&"base", want)
+			if Vector2(want.x - had.x, want.z - had.z).length() > 0.05:
+				_aim_reflection(card)
 	if _reflect_wait > 0.0 or _reflections.is_empty():
 		return
 	_reflect_wait = 0.25  # (the camera turns slowly: four times a second is enough)
@@ -568,16 +596,7 @@ func _seed_town() -> void:
 			]:
 		_seed_near(String(entry[0]), entry[1], int(entry[2]))
 	_seed_bridges()
-	for entry: Array in [["decor_sakura", Vector2i(25, 39)], ["decor_sakura", Vector2i(19, 41)], ["decor_pine", Vector2i(16, 37)],
-			["decor_keyaki", Vector2i(13, 33)],  # (polish-04 #23: no willows by the guard post)
-			["decor_tree_maple_a", Vector2i(19, 25)], ["decor_tree_maple_a", Vector2i(27, 47)], ["decor_tree_ginkgo_a", Vector2i(15, 42)],
-			["decor_bamboo", Vector2i(13, 46)], ["decor_tree_small_round_a", Vector2i(23, 46)], ["decor_pine", Vector2i(28, 27)],
-			["decor_lantern_post", Vector2i(20, 30)], ["decor_lantern_post", Vector2i(22, 41)], ["decor_lantern_post", Vector2i(20, 45)],
-			["decor_toro", Vector2i(25, 37)], ["decor_toro", Vector2i(17, 45)], ["decor_bench_wood", Vector2i(25, 40)],
-			["decor_bench_felt", Vector2i(22, 37)], ["decor_flowerbed_a", Vector2i(20, 38)], ["decor_flowerbed_b", Vector2i(22, 43)],
-			["decor_well", Vector2i(18, 38)], ["decor_stone_lantern_small_a", Vector2i(22, 27)], ["decor_hydrangea_bush_a", Vector2i(20, 47)],
-			["decor_rocks", Vector2i(26, 33)], ["decor_nobori_banner_a", Vector2i(20, 27)]]:
-		_seed_near(String(entry[0]), entry[1], 4)
+	# (D777, the owner: "remove all the default decorations in the farm and the market": none seeded)
 	grid.owned = owned_before
 
 
@@ -586,7 +605,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 7
+const TOWN_EXTRAS: int = 9
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -612,6 +631,73 @@ func _seed_extras() -> void:
 	if game.town_extras < 7:  # (polish-04 #26: the temple's gate and hall on the north bridge's middle line)
 		_remove_guard_willows()
 		_centre_temple()
+	if game.town_extras < 8:  # (D777: the town's default decorations go from every save; the player's own stay)
+		_remove_default_decor()
+	if game.town_extras < 9:  # (D985: the town hall off the main street's first tiles)
+		_town_hall_off_paths()
+
+
+## D985 (the owner: "the town hall still stands on the tiles: put it aside"): the hall was seeded beside the main
+## street, its footprint's corner on the street's first two tiles (the grid lets a building stand over a floor tile)
+## It moves (its uid kept) to the nearest place where no path tile is under it and the grid takes it (a path at its
+## front, as every building); none within 8 cells: it stays.
+func _town_hall_off_paths() -> void:
+	var uid: String = ""
+	for p: Variant in game.market_pieces:
+		if String(p.id) == "town_hall":
+			uid = String(p.uid)
+	if uid.is_empty() or not grid.pieces.has(uid):
+		return
+	var e: Dictionary = grid.pieces[uid]
+	var d: BuildPieceData = e.data
+	var turn: int = int(e.turn)
+	var floor_cells: Dictionary = {}
+	for other: Variant in grid.pieces:
+		var oe: Dictionary = grid.pieces[other]
+		if String(other) != uid and (oe.data as BuildPieceData).ground:
+			for c: Vector2i in grid.cells_of(oe.data, oe.at, int(oe.turn)):
+				floor_cells[c] = true
+	var clear_of_paths := func(at: Vector2i) -> bool:  # (no path tile under it; its street runs along its front)
+		for c: Vector2i in grid.cells_of(d, at, turn):
+			if floor_cells.has(c):
+				return false
+		return true
+	if clear_of_paths.call(e.at):
+		return
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	grid.town_seeding = true
+	var from: Vector2i = e.at
+	var found: bool = false
+	for dist: int in range(1, 9):
+		for dy: int in range(-dist, dist + 1):
+			for dx: int in range(-dist, dist + 1):
+				if found or maxi(absi(dx), absi(dy)) != dist:
+					continue
+				var at: Vector2i = from + Vector2i(dx, dy)
+				var inside_tutorial: bool = false
+				for c: Vector2i in grid.cells_of(d, at, turn):
+					inside_tutorial = inside_tutorial or TUTORIAL_SPOT.has_point(c)
+				if inside_tutorial or not clear_of_paths.call(at) or grid.check(d, at, turn, uid) != &"":
+					continue
+				grid.remove(uid)
+				grid.add(uid, d, at, turn, false)
+				for p: Variant in game.market_pieces:
+					if String(p.uid) == uid:
+						p["x"] = at.x
+						p["z"] = at.y
+				found = true
+	grid.town_seeding = false
+	grid.owned = owned_before
+
+
+## D777 (the owner: "remove all the default decorations in the farm and the market"): the decorations the town seeded
+## (their uids start "s"; the player's own never do) are taken away.
+func _remove_default_decor() -> void:
+	for p: Variant in game.market_pieces.duplicate():
+		var d: Dictionary = p
+		if String(d.get("uid", "")).begins_with("s") and String(d.get("id", "")).begins_with("decor_"):
+			game.market_pieces.erase(d)
 
 
 ## Polish-04 #23 (the owner: "remove the willow trees under the guard post"): the town's own willows near it go.
@@ -723,16 +809,7 @@ func _seed_extras_1() -> void:
 	grid.owned = MarketGrid.PLOTS.keys()
 	_seed_near("school", Vector2i(30, 45), 3)  # (the open ground by the dirt lane, its front on the lane)
 	_seed_near("pharmacy", Vector2i(24, 23), 4)  # (beside the town hall, on the main street's head)
-	for entry: Array in [["decor_lantern_post", Vector2i(23, 34)], ["decor_lantern_post", Vector2i(28, 34)],
-			["decor_bench_shogi_red_a", Vector2i(22, 31)], ["decor_wind_chime_stand_a", Vector2i(23, 32)],
-			["decor_planter_wood_a", Vector2i(20, 33)], ["decor_pot_cluster_a", Vector2i(20, 29)],
-			["decor_nobori_banner_b", Vector2i(22, 26)], ["decor_nobori_banner_c", Vector2i(20, 35)],
-			["decor_stone_lantern_tall_a", Vector2i(21, 38)], ["decor_tsukubai_a", Vector2i(25, 41)],
-			["decor_jizo_statue_a", Vector2i(18, 47)], ["decor_azalea_bush_a", Vector2i(23, 39)],
-			["decor_hydrangea_bush_a", Vector2i(19, 36)], ["decor_sakura", Vector2i(29, 36)], ["decor_tree_maple_a", Vector2i(30, 31)],
-			["decor_pot_plant_a", Vector2i(24, 38)], ["decor_bench_stone_a", Vector2i(19, 43)], ["decor_daruma_stand_a", Vector2i(22, 45)],
-			["decor_lantern_string_a", Vector2i(21, 41)], ["decor_flowerbed_b", Vector2i(27, 30)]]:
-		_seed_near(String(entry[0]), entry[1], 4)
+	# (D777: no default decorations)
 	grid.owned = owned_before
 
 

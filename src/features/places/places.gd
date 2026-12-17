@@ -10,6 +10,7 @@ const FARM: String = "res://src/features/farm/farm_base.tscn"
 const MARKET: String = "res://src/features/market/market_base.tscn"
 const FOREST: String = "res://src/features/forest/forest_base.tscn"  # (polish-01 item 26)
 const MOUNTAIN: String = "res://src/features/mountain/mountain_base.tscn"  # (polish-03 #39)
+const ISLAND: String = "res://src/features/island/island_base.tscn"  # (D832)
 
 var places: Dictionary = {}
 var current: StringName = &""
@@ -82,6 +83,7 @@ func _ready() -> void:
 	places[&"market"] = (load(MARKET) as PackedScene).instantiate()
 	places[&"forest"] = (load(FOREST) as PackedScene).instantiate()
 	places[&"mountain"] = (load(MOUNTAIN) as PackedScene).instantiate()
+	places[&"island"] = (load(ISLAND) as PackedScene).instantiate()  # (D832: the Lighthouse Island)
 	for p: Node in places.values():
 		(p as PlaceBase).game = game
 	hud = GameHud.new()
@@ -166,6 +168,8 @@ func _ready() -> void:
 		switch_ui.visible = false
 	skip_title = false
 	if _loading != null:
+		await _loading_step(0.95, tr("Waking the townsfolk…"))
+		await _warm_characters()  # (D960)
 		await _loading_step(0.97, tr("Lighting the lanterns…"))
 		if game.rules is MarketRules:  # (D575: the rules' market grid read from the land now, 0.7 s once, not on the first build)
 			(game.rules as MarketRules).market_grid()
@@ -321,6 +325,41 @@ func _read_files() -> void:
 
 
 ## D461: one build step's progress and words, drawn before the step (which may take a moment) starts.
+## D960 (the owner: "run it again", the editor closed): the first seconds after Continue stalled 50–500 ms at a time:
+## each person's first build (their face, their animation fixes, their textures fitted, their materials made, all kept
+## after) came as they first walked in. Behind the loading screen now: every cast member built once, hidden, a few a
+## frame, then freed; and the milestones' totals (the waters read from the land, ~0.3 s the first time) counted once.
+func _warm_characters() -> void:
+	var market := places.get(&"market") as Node3D
+	if market == null or not market.is_inside_tree():
+		market = places.get(current) as Node3D
+	if market == null:
+		return
+	var holder := Node3D.new()
+	holder.name = "WarmCast"
+	holder.visible = false
+	market.add_child(holder)
+	var n: int = 0
+	for file: String in ResourceLoader.list_directory("res://data/characters"):
+		if not file.contains(".tres"):
+			continue
+		var data := load("res://data/characters".path_join(file.trim_suffix(".remap"))) as CastCharacterData
+		if data == null or data.model == null:
+			continue
+		var c := MarketCharacter.new()
+		c.model_scene = data.model
+		c.colour_texture = data.colour_texture
+		holder.add_child(c)
+		n += 1
+		if n % 6 == 0:
+			await get_tree().process_frame
+	holder.queue_free()
+	if game != null:
+		for k: String in Extras.MILESTONES:
+			Extras.milestone(game, k)
+	await get_tree().process_frame
+
+
 func _loading_step(progress: float, text: String, next: float = -1.0, seconds: float = 0.0) -> void:
 	_loading.set_progress(progress)
 	_loading.set_status(text)
@@ -372,7 +411,10 @@ func switch_to(place: StringName) -> void:
 			await play.builder.finish(true, false)
 		if play.build != null and play.build.active:
 			await play.build.finish(true, false)
-	curtain.covered.connect(func() -> void: _show(place), CONNECT_ONE_SHOT)
+	curtain.hold = true  # (D961: across until the place is built and shown)
+	curtain.covered.connect(func() -> void:
+		await _show(place)
+		curtain.hold = false, CONNECT_ONE_SHOT)
 	curtain.play()
 	await curtain.finished
 	_switching = false
@@ -385,6 +427,8 @@ func _show(place: StringName) -> void:
 	add_child(places[place])
 	move_child(places[place], 0)
 	await _built(places[place])
+	if place == &"mountain" and play != null:  # (D961: its clearing's objects built behind the curtain, not after it)
+		play._mountain_view()
 	switch_ui.show_place(place)
 	if hud != null:
 		hud.set_place(place)
@@ -392,6 +436,8 @@ func _show(place: StringName) -> void:
 		hud.panel.hide_panel()
 	if place == &"forest" and play != null:
 		play.guide("forest")  # (its first visit: what grows here)
+	if place == &"island" and game != null:  # (D915: "Sail to the island", a chapter's goal)
+		game.record(&"island_visit")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -470,7 +516,13 @@ func _start() -> void:
 	# (D418, the owner: "everything stops when the game is quit or closed": no sales while it was closed; the market
 	# sells while the game runs, wherever the player is: D405)
 	game.tutorial_step = -1  # (polish-03 #35: the chapters are the tutorial; an older save's tutorial is over)
-	play.play_intro()  # (the story: the current chapter's opening scene, once)
+	# D962: a new game first learns the camera (the Coach), then its first chapter's scene; a game under way goes on
+	if game.story_seen.is_empty() and not game.guides_seen.has("camera_lesson") and not _keep_speed:
+		pass  # (the Coach plays the intro once the lesson is done)
+	else:
+		if not game.guides_seen.has("camera_lesson"):
+			game.guides_seen.append("camera_lesson")
+		play.play_intro()  # (the story: the current chapter's opening scene, once)
 
 
 ## A new game: name the market and farm, choose the tutorial, then play.
@@ -506,6 +558,14 @@ func _starter_game() -> void:
 	game.quick_start = true  # (polish-03 #35: the first chapter goes quickly)
 	game.coins = GameState.STARTER_COINS
 	game.storehouse = {"rice": 10, "daikon": 6}
+	# D962 (the owner: "on first entering it should be the start of the day"): the clock set to 7 in the morning
+	game.time_shift = 0
+	game.apply_time_shift()
+	var now_min: float = (get_node("/root/GameClock") as Node).call(&"minute_of_day") if has_node("/root/GameClock") else 0.0
+	game.time_shift = int(round(fposmod(7.0 * 60.0 - now_min, 1440.0)))
+	game.apply_time_shift()
+	game.market_open_at = MarketRules.day_start(MarketRules.game_day(game.now()))  # (its first day: today, as the clock now reads)
+	game.today = {}
 	game.seeds = GameState.STARTER_SEEDS.duplicate()
 	# the market built from scratch (D75): the story's ruins and the old road, the first pieces to place for free
 	MarketWorld.seed_new_game(game)

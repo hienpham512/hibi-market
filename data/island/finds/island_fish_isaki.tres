@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"island_fish_isaki"
+display_name = "Isaki"
+group = &"fishing_rock"
+tool = &"tool_rod"
+item = &"isaki"
+amount = Vector2i(1, 2)
+tier = 0
+respawn_seconds = 400
+weight = 60.0

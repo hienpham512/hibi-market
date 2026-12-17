@@ -1,6 +1,146 @@
 # HANDOFF — start here
 
-## Latest — 14 Dec, late night (D578-D680, branch `feature/build-polish`, not merged or pushed)
+## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
+The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights: windows of one fixed
+size whose rows shrink to fit (FitRow, D919/D929); item details scroll (D938); Priority, Put first, Take off; Your
+places (D898, comes back on close D932); creatures set free at the temple (D918, D930); fishing free camera and night
+light; island chapters named place by place, sooner (D926, D939); challenges run their own 24 minutes (D928), open
+when chapter 12 is done (D949), no out-of-season goods anywhere (D937), pens and animals (D950), fewer decorations
+(D946); order keeper rushes last (D927) and shows his 24 minutes' earnings (D940-D941); unpaid staff leave with a
+notice (D936, D943); Tetsu in a boat at the sea only (D935, D942); the animals' pictures from the Tripo models (D945,
+tools/blender/render_icon.py frames rigged models now); farm banners on the shed (D947).
+- Checked at the end (D952): 473 tests pass; smoke play clean; tools/smoke/d952_shots.gd on a copy of the owner's save
+  (shop rows fit, Priority columns, details card, sheep fold banner, Tetsu at the lake).
+- Open questions for the owner: what to do with catches no shop uses and with junk (ideas given: recipes, a recycling
+  bench, a junk dealer, decorations, treasures that open); whether the beach Tetsu (a lake part) should have the boat
+  too; a loading screen on travel (the noren curtain only holds for two frames while a new place builds).
+- Not seen in the game yet: Tetsu's boat at a sea part (the owner has none), the boat's height on the water.
+- Performance (D953-D959, measured on a copy of the owner's save with tools/smoke/save_fps, perf_spikes, d953_ticks,
+  d955_census, d956_compare, d959_spikes): periodic jobs throttled (the Menu's dots, achievements, the world's markers);
+  river plants, koi, the harbour, umbrellas, fences, the wild places' trees and trap sites merged; buildings' plain parts
+  joined across colours with vertex colours (MeshMerge.colour_join). Market pieces drawn 12,330 → ~3,400, farm 10,055
+  → ~3,000; market median 16–17 → 10.6–12.7 ms, the farm ~10 ms, forest and mountain on the 60 fps cap. Left: rare
+  25–100 ms hitches that don't repeat run to run; look again with the Godot editor closed.
+
+## Overnight — 16 Dec (D826-D841, branch `feature/build-polish`, not merged or pushed)
+The owner went to sleep asking for non-stop work: the island, temples, new content, then a full check. Done so far:
+- D826-D829: tests brought up to date; the 49 missing card pictures; no pale slab under the Inari shrine; the UI sweep
+  clean; tooltips no longer lost to window refreshes.
+- D830: prayers at temples (visitors buy an offering nearby, pray, leave coins / kokorozuke / materials in a donation
+  box; the old temple's Donations tab collects).
+- D831: the town's own buildings' card pictures.
+- D832: the Lighthouse Island, first playable: the ticket office (charter the ship), the island place with its village,
+  gather spots and restorable places (models in tools/blender/island_models.py).
+- D833: the island's fish from six fishing rocks (isaki, kanpachi, akamutsu, kue), with their pictures; the layout is
+  made by tools/data/island_layout.py.
+- D834: twelve island people (cast bodies in island clothes, tools/art/island_cast.py) with portraits; they move in
+  as places are restored.
+- D835: island chapters 13-18 (charter, landing, salt and seaweed, the shrine, pearls, the lighthouse; level 20).
+- D836: restored places make goods to collect (sea salt, kombu, pearls, sea glass...); fixes for engine errors when
+  the player is away from the market.
+- D837: two island trees for the orchard, loquat (level 11) and camellia (level 13), also growing wild on the island.
+- D838: the chartered ship moored on open water by the market's ticket office.
+- D839: sea glass exchange (a second tab at the ticket office); the sea's spirits leave sea glass at temples at night
+  once the islet shrine is restored.
+- D840: the island's wild animals (Amami rabbit, black-tailed gull), caught with the trap; fix: the new trees'
+  textures were missing from the project (the island failed to load), now in.
+- D841: islanders ride the ship to shop in the market once their place is restored (not in the Customer Book).
+- New check: tools/smoke/load_everything.gd loads every model, data file and picture (5005, none fail).
+- Checked at the end: 469 tests pass; every resource loads; ui_sweep, island and ship probes clean (only the Mac's
+  audio device message); farmhouse buttons run (see below).
+- Left out on purpose: a Diver helper job (Umi's pearl beds already "dive" for pearls through their basket; a new
+  walking job on the island is a big change for a later day). The islanders reuse cast bodies (new faces/models would
+  need Tripo or the cast pipeline: the owner's call). `project.godot` has an editor reorder left uncommitted (the
+  owner's). Waiting on the owner: merge/push of `feature/build-polish`.
+
+## Latest — 15 Dec, night (D773-D811, branch `feature/build-polish`, not merged or pushed)
+- Tests: 464 pass (tools/run_tests.sh). Pictures: tools/smoke/d811_shots.gd (achievements, books, Menu dot, chapter guide,
+  a gatherer's card, the need-a-tool card, a good's details card, a forest find pointed at) — checked by eye.
+- Big pieces: the Gathering job (D808: forest clearing, allowance, 2 h / 30 min shifts, one-day contract, level 8);
+  28 more chapter tasks from chapter 4 (D810); guide steps and details-card lines that go to the place, window and
+  section with the thing blinking or an arrow over it (D803, D811); every missing tool opens the buying card (D804);
+  item pictures everywhere open their details (D806); Menu dot and book rewards ×5 on top, washi book pages (D802, D807);
+  chapter 10 buys a market water part before the bridge, Tetsu's own catch slow (D801); smaller town hall, land office,
+  pharmacy (D795); bamboo fences on the mountain (D797); sales pull customers (D798); farm camera past the lake (D800).
+- Still to do: the Inari shrine's and the 48 keepsakes' own pictures (D794: the capture command is in
+  docs/progress/mountain-clearing.md); D790 ground patches and D776 UI sweep probes not yet run.
+- Later the same night (D812-D816): farm land in Tama's store (Land, a map) with the fence following owned land;
+  stream-only farm water; decoration tasks; farmhouse shop crash fixed (tools/smoke/farmhouse_buttons.gd presses
+  every farmhouse button); order tasks count every order (2/3/5/6); the sickle picks trees anywhere; orders filled
+  item by item with Fill all (filled goods leave the storehouse). 465 tests pass; pictures d812/d816 checked.
+- Owner decisions pending: merge/push; the gatherer's contract length (one game day = 24 real min) and shift lengths.
+
+## Latest — 15 Dec, evening (D753-D772, branch `feature/build-polish`, not merged or pushed)
+- Priority window (Toolkit): sales 10–90% off (3 per kind of shop), priority making and growing for coins, sections,
+  filters, search (D757–D768); restaurants' dishes numbered, priced, on sale (D763–D767).
+- One Port window (Import, Export, Requests, the trader, the cargo ship); Import shop customers ask (D766, D769).
+- Never a tiny picture (tiles ≥ 44 px, D765); the reward pack fits the screen, our own sakura/hanabi celebration (D770).
+- The mountain cleared area by area with Mountain permits from the town hall (D772, docs/progress/mountain-clearing.md).
+- 461 tests pass. Waiting on the owner: merge/push; Tetsu speeds; challenge targets; wilds rates.
+
+## Latest — 15 Dec, late afternoon (D733-D752, branch `feature/build-polish`, not merged or pushed)
+- Tetsu's own window, round of all places, rehire notice; order keeper rushes only what in-time orders lack (D733–D739).
+- Shops merged with filters; seats for waiting and eating apart, procedural, moving with the shop; eating 1.25× (D724–D745).
+- Challenge guides: a "Go there" button per kind, store section opened and card blinking and scrolled to (D746, D748);
+  shop cards say "you have N" (D747); impossible Build and imported Sell challenges swapped (D749, D752).
+- Building materials (wood, bamboo, stone, clay, iron ore, moss, plank, nail, rope) never shelved or sold; 16 craft
+  recipes now use dye, cloth, charcoal, wool, candles, beeswax (D750). Animal keeper makes feed and plants rice and soybeans (D751).
+- Waiting on the owner: merge/push; Tetsu level speeds; challenge sales targets; wilds rare rates.
+
+## Latest — 15 Dec, afternoon (D717-D732, branch `feature/build-polish`, not merged or pushed)
+**All 452 tests pass.** Tetsu: 30-day hires, his own window, a minute a catch, his round to every shop that takes his
+fish (seen on the owner's save: a full bag of aji delivered to the two fishmongers in ~40 s). Orders: room = max(3,
+takers + keepers + 1), takers pick what the farm has first, goods held for orders untouchable by other staff, the keeper
+rushes just what the orders lack (one thing a turn, ready goods counted). Shops: one Build section with filters; eaters
+sit anywhere free, one to a spot; waiting bench apart from eating seats (tray tables); times: patience only while
+someone is ahead (+10% a level), eating ×1.25 (−8% a level). Not yet seen in a picture: the new seat art.
+Probes refresh their save copy from saves/main.json (tools/smoke/d733_probe.gd).
+
+## Latest — 15 Dec, afternoon (D703-D716, branch `feature/build-polish`, not merged or pushed)
+**All 452 tests pass** (new: tests/unit/test_modal_stack.gd). Order notices go to their fix (store card blinking);
+Tetsu hired for 30 game days; staff fill empty list places; Hide on the front view; the port buyable; one pop-up at a
+time (ModalGate stack) and the picker above what opened it; Settings fits; the fish shadow's blurred tail; land deeds
+at the town hall (drops rarer); signs under their roof figure; staff tags bigger and outlined; both hands hold, eat,
+and rest. Captures: docs/screenshots/d703_*.png. Not seen in a picture yet: customers holding with the left hand and
+eating, the arms' rest pose, the staff tags' new look.
+
+## Latest — 15 Dec, midday (D696-D702, branch `feature/build-polish`, not merged or pushed)
+**All 449 tests pass.** Captured on a copy of the owner's save: docs/screenshots/d696_*.png, sign_*.png (local only).
+- Challenges card: no fold button, scrolls inside, reward pictures to claim at the right, the pack row on top (D696);
+  task guide fills its width, has a Reward section, reopens when the day turns over; pack details page (D696).
+- Every building its own sign shape and colours (NameBanner.DESIGNS, ten shapes), on the ridge found from the roof's
+  wide parts, beside a roof mascot when there is one (D697).
+- Catch card: the ensō round the picture (D698).
+- Fishing: Go fishing? card; fishing goes on until Quit; fish-shaped shadows with a tail, sizes vary, giant; the float
+  on the water (D699). River ducks are the owner's mallard (D700, new assets/models/animals/mallard_a.glb).
+- Old Tetsu: a bag of 12 a trip, sent out again any time (60), delivery round at level 3, notice when full, catch on
+  his line, chosen catches highlighted (D701). tests/unit/test_weather_rules.gd updated for it.
+- Wilds: hover names, a real chest, the kodama's lines and farewell (D702).
+To check in captures: a market street of signs by day and night; the challenges card with 6 tasks on a short window;
+first-person fishing (float on the water, a fish shadow, Quit); Tetsu's round at level 3.
+
+## Earlier — 15 Dec, overnight (D681-D695, branch `feature/build-polish`, not merged or pushed)
+**All 449 tests pass.** Worked through the owner's night list:
+- Challenges (the orders of the day): sales targets grow with the town, Hiro is ヒロ (D681); the card folds (D682); a
+  reward for each task plus a preview of the full-list pack (D683, D688); a Challenges button like Menu/Chapters, a
+  check on Chapters when the story is done; clicking a task opens its guide; the book shows a challenges book (today,
+  past days, packs) (D688). The "?" crash and the farmhouse "Place" crash could not be reproduced on a copy of the
+  owner's save; guards were added where a freed farm could be touched (D688). Gift notices show avatars (D684).
+- No "_" names anywhere: every id falls back to plain words (GamePlay.plain_words, D686).
+- Building banners redrawn as real signboards on the roof ridge, two faces, each fitted to its building, five styles
+  (shop, restaurant noren, workshop, service, shrine), lanterns at night (D685, D687).
+- Waters fish without a cooldown (D689); Tetsu's orders only from Fish Book species, kinds by his level (D690).
+- Land deeds: where to get them, and a details card in the land office (D691).
+- Settings in sections: General, Sound, Graphics, Gameplay, Controls (+ Developer in dev builds) (D692).
+- Fishing: the catch card redrawn on washi with an ink border, ensō, hanko seal, sakura and gold leaf (D693); first-person
+  casting with the rod and the catch pulled up on the line (D694).
+- Forest and mountain (Stardew-style daily reasons to visit): seasonal forage, twitching dig spots, a hidden chest, a
+  kodama to meet, new every game day (D695).
+Captures (local only): docs/screenshots/catch_card_*.png, fpp_wait.png, fpp_catch.png, wilds_forest.png.
+**Open for the owner:** merging to main; the day orders' sales targets; how often the wilds' rare finds and the kodama
+should come (now 1 in 12 and 2 days in 3).
+
+## Earlier — 14 Dec, late night (D578-D680, branch `feature/build-polish`, not merged or pushed)
 **All 445 tests pass** (D676: the tests brought up to today's game; trap catches, CJK fonts, line icons fixed). The 61
 catches are rendered and finished like photos (D674, D677-D680: real shapes, traced occlusion, gloss; the frog rebuilt).
 Every building wears a name banner with its picture, glowing at night (D675; the night glow not yet seen in a capture:

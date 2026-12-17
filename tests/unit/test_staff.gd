@@ -48,6 +48,11 @@ func test_hire_assign_and_wages() -> void:
 	_ask(&"hire_staff", {"who": "h05_lantern"})
 	assert_true(_ask(&"assign_staff", {"who": "h05_lantern", "job": "store:p1"}).accepted, "Tōrō by night")
 	assert_eq(game.sellers_at("p1", true).size(), 2, "one by day, one by night")
+	# (D845, the owner: "Take off in a store's Staff doesn't work": a seller's job "" was refused)
+	assert_true(_ask(&"assign_staff", {"who": "h05_lantern", "job": ""}).accepted, "Take off is accepted")
+	assert_eq(game.sellers_at("p1", true), ["s02_momo"] as Array[String], "Tōrō off the stall")
+	assert_eq(String(game.staff["h05_lantern"].job), "", "and free")
+	_ask(&"assign_staff", {"who": "h05_lantern", "job": "store:p1"})
 	_ask(&"assign_staff", {"who": "s01_okane", "job": "store:p1"})
 	var coins: int = game.coins
 	var r: BackendResult = _ask(&"pay_wages", {})

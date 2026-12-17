@@ -137,13 +137,29 @@ func _attach_lamps() -> void:
 ## Pieces kept in the layout (their indices stay, so saves keep their fields) but not built: the owner (11 Dec) took
 ## the bamboo fence away from round the farm's field.
 ## Polish-01 item 27: the farm's old gathering spots are gone too (materials come from the Forest now).
+## D777 (the owner: "remove all the default decorations in the farm and the market"): the farm layout's own
+## decorations, benches, lanterns and trees are left out; what the game uses stays (the farmhouse, the storehouse, the
+## well, the order board, the warehouse, the signpost, the bridge and the pier).
+const FARM_KEEP: Array[String] = ["farm_farmhouse.glb", "farm_kura_storehouse.glb", "farm_well.glb", "farm_order_board.glb",
+	"store_warehouse_tonya.glb", "farm_signpost.glb", "town_stone_bridge.glb", "pier_straight_a.glb"]
+
+
 func _left_out(piece: PlacePiece) -> bool:
 	if not self is FarmBase:
 		return false
 	# polish-04 #16 (the owner: "pens bring their own fences; remove the old fences around the default cow barn and
 	# chicken coop"): the old paddock segments are left out (their places in the list stay: saves use the indices)
-	return piece.kind == PlacePiece.Kind.GATHER or (piece.model != null and (piece.model.resource_path.ends_with("fence_bamboo_a.glb")
-		or piece.model.resource_path.ends_with("fence_wood_short_a.glb")))
+	if piece.kind == PlacePiece.Kind.GATHER:
+		return true
+	if piece.has_meta(&"entry"):
+		return false  # (the player's own: kept)
+	if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.BENCH, PlacePiece.Kind.LANTERN, PlacePiece.Kind.TREE]:
+		var path: String = piece.model.resource_path if piece.model != null else ""
+		for keep: String in FARM_KEEP:
+			if path.ends_with(keep):
+				return false
+		return true
+	return false
 
 
 func _build_props() -> Array[Vector3]:
@@ -180,6 +196,11 @@ func _build_props() -> Array[Vector3]:
 		apply_look(piece_nodes[-1], "piece:%d" % (piece_nodes.size() - 1))  # (D570: the player's size, on or under water)
 		if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.TREE, PlacePiece.Kind.WHEEL, PlacePiece.Kind.GATHER]:
 			ground_contact(piece_nodes[-1], piece.model.resource_path if piece.model != null else "")
+		if piece_nodes[-1] != null and (piece.kind == PlacePiece.Kind.GATHER or (self is ForestBase
+				and piece.kind in [PlacePiece.Kind.TREE, PlacePiece.Kind.DECORATION])):
+			# (D958: a gather spot (a tree, a rock, a fern) shown, hidden and sized only as a whole: its nested parts joined
+			# too: the forest's ~2,900 pieces)
+			MeshMerge.merge(piece_nodes[-1], true, false)
 	for slot: BuildingSlot in own_buildings:
 		await BuildBudget.pause()
 		glows.append_array(await _build_building(slot))
@@ -322,6 +343,8 @@ func clear_grass_under(node: Node3D) -> void:
 				(idx[c] as PackedInt32Array).append(i)
 			_grass_index[mm] = idx
 		var cells: Dictionary = _grass_index[mm]
+		var hidden: Array = node.get_meta(&"grass_hidden", [])
+		node.set_meta(&"grass_hidden", hidden)
 		# polish-02 #6: only where it touches the ground (its contact footprint), never a merged mesh's whole bounds
 		# (a roof's eaves, a tree's crown): the grass grows right up to its base
 		node.remove_meta(&"foot_key")
@@ -334,8 +357,26 @@ func clear_grass_under(node: Node3D) -> void:
 						continue
 					for i: int in list as PackedInt32Array:
 						var t: Transform3D = mm.get_instance_transform(i)
-						if r.has_point(Vector2(t.origin.x, t.origin.z)):
+						if r.has_point(Vector2(t.origin.x, t.origin.z)) and t.basis.get_scale().x > 0.0001:
+							hidden.append([mm, i, t])  # (D742: kept, to grow back if it is moved)
 							mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), t.origin))
+
+
+## D742 (the owner: "moving a thing, everything attached to it moves too"): a building or piece moved in build mode: the
+## grass it had cleared grows back, the grass where it stands now is cleared, its pond's hole in the ground follows it.
+func moved(node: Node3D) -> void:
+	if node == null:
+		return
+	for e: Variant in (node.get_meta(&"grass_hidden", []) as Array):
+		var mm := (e as Array)[0] as MultiMesh
+		if mm != null:
+			mm.set_instance_transform(int(e[1]), e[2] as Transform3D)
+	node.set_meta(&"grass_hidden", [])
+	if clears_grass:
+		clear_grass_under(node)
+	for pl: Node in node.find_children("*", "", true, false):
+		if pl is PondLife:
+			(pl as PondLife).moved()
 
 
 static func _in_plant(mi: Node, top: Node) -> bool:
@@ -416,18 +457,23 @@ static func _fit_to_footprint(model: Node3D, d: BuildPieceData, level: int) -> v
 func _banner_for(slot: BuildingSlot) -> NameBanner:
 	var t: TownBuildingData = slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
 	if t != null:
-		if t.kind == TownBuildingData.Kind.HOME:
+		if t.kind == TownBuildingData.Kind.HOME and not NameBanner.DESIGNS.has(String(t.id)):  # (D697: the ryokan has its sign)
 			return null
 		var pic: Texture2D = Icons.get_icon(BuildingEmblem._family_item(game, String(t.sells))) if t.kind == TownBuildingData.Kind.SHOP else null
 		if pic == null and not t.icon.is_empty():
 			pic = Icons.best(t.icon)
-		return NameBanner.make(t.display_name, pic)
+		# (D687: each kind its own sign: a restaurant's noren, an attraction's vermilion frame, a shop's kanban)
+		var kind: NameBanner.Style = NameBanner.Style.ATTRACTION if t.kind == TownBuildingData.Kind.ATTRACTION \
+			else (NameBanner.Style.RESTAURANT if StallKitchen.is_kitchen(game, t.id) else NameBanner.Style.SHOP)
+		return NameBanner.make(t.display_name, pic, kind, String(t.id), t.emblem)  # (D697: its own sign)
 	if self is FarmBase and not slot.has_meta(&"site"):
 		var base: String = MarketRules.base_of(String(slot.id))
 		var title: String = String(GamePlay.FARM_NAMES.get(base, slot.display_name))
 		if title.is_empty():
 			return null
-		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))))
+		var pen: bool = MarketRules.ANIMALS.has(base)
+		return NameBanner.make(title, Icons.best(String(GamePlay.FARM_ICONS.get(base, "build"))), NameBanner.Style.WORKSHOP,
+			"" if pen else base, "", true)  # (D697: a pen keeps the straw-roped board; each workshop its own shape)
 	return null
 
 
@@ -438,8 +484,14 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	building_nodes[slot.id] = model
 	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
 		model.scale = Vector3.ONE * FARM_SITE_SCALE  # (D214: a farm building's site only as big as what goes there)
+	if model != null and place_id == &"farm" and not slot.has_meta(&"site"):  # (D894: the building's own size)
+		var fbd: FarmBuildingData = MarketRules.farm_building(MarketRules.base_of(String(slot.id)))
+		if fbd != null and not is_equal_approx(fbd.model_scale, 1.0):
+			model.scale = Vector3.ONE * fbd.model_scale
+	if model != null and slot.has_meta(&"piece") and slot.get_meta(&"piece") is BuildPieceData:  # (D922: a market piece's
+		model.scale = Vector3.ONE * (slot.get_meta(&"piece") as BuildPieceData).model_scale  # own scale, as in hand)
 	if model != null and slot.has_meta(&"size"):  # (D570: the player's size; D564/D567's fit to the footprint retired)
-		model.scale = Vector3.ONE * float(slot.get_meta(&"size"))
+		model.scale = model.scale * float(slot.get_meta(&"size"))  # (D894: on the building's own size)
 	elif model != null and place_id == &"farm":
 		apply_look(model, "building:%s" % slot.id)  # (D570: a farm building's size, on or under water)
 	ground_contact(model, "")
@@ -466,12 +518,14 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 			yard.queue_free()
 		for edge: Node in model.find_children("EdgeStone*", "", true, false):
 			edge.queue_free()
+	var signed: bool = false
 	if model != null and game != null:  # (D675: its name and picture on a banner over it, glowing at night)
 		var banner: NameBanner = _banner_for(slot)
 		if banner != null:
 			model.add_child(banner)
 			banner.fit_over.call_deferred(model)
-	if model != null and not (self is FarmBase):  # (its own iconic sign over the roof: D88; the market's only, D209)
+			signed = true
+	if model != null and not (self is FarmBase) and not signed:  # (its own iconic sign: D88; D687: the banner carries it now)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
 			emblem.name = "Emblem"
@@ -499,6 +553,11 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	RealGreenery.swap(model)  # (D202: its flat greenery made real)
 	decks_changed()  # (D211: a new bridge or pier to walk on)
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
+	# (D734, the owner: "this stall sells food: why don't they sit and eat?": the stools that come with a building's art
+	# are its own eating seats: read from their names before the merge joins them, kept in the model's space)
+	var own_seats: Array[Vector3] = Seats.collect(model)
+	if not own_seats.is_empty():
+		model.set_meta(&"own_seats", own_seats)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
 	set_glows(model, glows)
 	if scene.resource_path.get_file().contains("bridge"):
@@ -682,6 +741,17 @@ func farm_building_slot(id: String) -> BuildingSlot:
 		slot.position = Vector3(float(v[0]), 0, float(v[1]))
 		slot.yaw_degrees = float(v[2])
 	return slot
+
+
+## D860: a farm building sold (after the request was accepted): gone from the farm.
+func remove_farm_building(id: String) -> void:
+	var slot: BuildingSlot = layout.building(StringName(id))
+	if slot != null:
+		layout.buildings.erase(slot)
+	var node := building_nodes.get(StringName(id)) as Node3D
+	if node != null and is_instance_valid(node):
+		node.queue_free()
+	building_nodes.erase(StringName(id))
 
 
 ## Polish-03 #14: a farm building set down from build mode (after the request was accepted): on the farm, with the

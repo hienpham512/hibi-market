@@ -29,7 +29,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"fill_crate", &"buy_trader", &"buy_boat_fish"]:
+	for action: StringName in [&"fill_crate", &"buy_trader", &"buy_boat_fish", &"boat_request", &"boat_export"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -49,23 +49,162 @@ static func boats_in(state: GameState) -> bool:
 	return open(state) and not bool(phase("cargo", state.now()).docked)
 
 
-## How many of a fish the boats still have this time.
+## D766 (the owner: "the fishing boats: import, export, import requests: the player imports goods, exports their own,
+## and asks for up to 3 goods to come next time"; chose: the sea's catch and the trader's imports; a list each visit;
+## anything importable): what the boats bring (the sea's common and uncommon catch, and the imports), how many of
+## each a visit (a requested good three times as many), what they want bought from the farm, and the requests.
+const SEA_LOT: int = 6
+const IMPORT_BOAT_LOT: int = 3
+const IMPORT_BOAT_PRICE: float = 0.9   # (the trader's imports, dearer than at the trader ship, cheaper than the shop)
+const REQUESTED_LOT: int = 3           # (×: what the player asked for)
+const MOST_REQUESTS: int = 3
+const EXPORT_PAY: float = 1.3
+const EXPORT_GOODS: Vector2i = Vector2i(4, 6)
+
+
+## Everything the boats can bring: the sea's catch (not the rare ones) and the trader's imports.
+static func boat_goods(state: GameState) -> Array[String]:
+	var out: Array[String] = []
+	for id: Variant in BOAT_CATCH:
+		out.append(String(id))
+	var sea: Array[String] = []
+	for it: ItemData in state.items.values():
+		if String(it.water) == "sea" and it.kind == ItemData.Kind.FISH and CatchRoll.rank(it) <= 1 and String(it.catch_kind) != "junk" \
+				and not out.has(String(it.id)):
+			sea.append(String(it.id))
+	sea.sort()
+	out.append_array(sea)
+	for id: String in IMPORTS:
+		if state.items.has(StringName(id)):
+			out.append(id)
+	return out
+
+
+## The away visit the boats are in now (or come in next, while the cargo ship is docked).
+static func boat_visit(state: GameState) -> int:
+	return int(phase("cargo", state.now()).visit)
+
+
+## The visit the player's requests are for: the next time the boats come in.
+static func request_visit(state: GameState) -> int:
+	return boat_visit(state) + (1 if boats_in(state) else 0)
+
+
+## Whether the player asked for `item` this time the boats are in.
+static func requested_now(state: GameState, item: String) -> bool:
+	return int(state.boat_requests.get("visit", -1)) == boat_visit(state) and (state.boat_requests.get("items", []) as Array).has(item)
+
+
+## The player's requests waiting for the next boats.
+static func requests_next(state: GameState) -> Array:
+	return (state.boat_requests.get("items", []) as Array) if int(state.boat_requests.get("visit", -1)) == request_visit(state) else []
+
+
+## How many of a good the boats bring this time.
+static func boat_lot(state: GameState, item: String) -> int:
+	var lot: int = int(BOAT_CATCH.get(item, IMPORT_BOAT_LOT if IMPORTS.has(item) else SEA_LOT))
+	return lot * (REQUESTED_LOT if requested_now(state, item) else 1)
+
+
+## How many of a good the boats still have this time.
 static func boat_left(state: GameState, item: String) -> int:
-	var key: String = str(int(phase("cargo", state.now()).visit))
+	var key: String = str(boat_visit(state))
 	var bought: Dictionary = (state.boat_bought.get(key, {}) as Dictionary)
-	return maxi(0, int(BOAT_CATCH.get(item, 0)) - int(bought.get(item, 0)))
+	return maxi(0, boat_lot(state, item) - int(bought.get(item, 0)))
 
 
 static func boat_price(state: GameState, item: String) -> int:
 	var d: ItemData = state.items.get(StringName(item)) as ItemData
-	return maxi(1, int(round((d.price if d != null else 10) * BOAT_PRICE)))
+	return maxi(1, int(round((d.price if d != null else 10) * (IMPORT_BOAT_PRICE if IMPORTS.has(item) else BOAT_PRICE))))
+
+
+## boat_request {items}: up to 3 goods the boats bring three times as many of next time.
+func _boat_request(r: BackendRequest) -> BackendResult:
+	var want: Array = r.payload.get("items", [])
+	if want.size() > MOST_REQUESTS or not open(game):
+		return BackendResult.refuse("", &"bad_request")
+	var goods: Array[String] = boat_goods(game)
+	for id: Variant in want:
+		if not goods.has(String(id)):
+			return BackendResult.refuse("", &"bad_request")
+	game.boat_requests = {"visit": request_visit(game), "items": want.duplicate()}
+	game.notify()
+	return BackendResult.accept("", {"visit": request_visit(game), "items": want})
+
+
+## What the boats want from the farm this time: [[good, how many]] (the same all visit): goods the player has made or
+## grown, not imports, not building materials, not the sea's catch.
+static func boat_wants(state: GameState) -> Array:
+	var pool: Array[String] = []
+	for k: Variant in state.lifetime:
+		var key: String = String(k)
+		var id: String = ""
+		if key.begins_with("make_"):
+			id = key.trim_prefix("make_")
+		elif key.begins_with("grow_"):
+			id = key.trim_prefix("grow_")
+		var it: ItemData = state.items.get(StringName(id)) as ItemData
+		if it == null or pool.has(id) or IMPORTS.has(id) or String(it.water) == "sea" or String(it.store) == "" \
+				or MarketRules.is_building_material(state, id):
+			continue
+		pool.append(id)
+	pool.sort()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("boats:%d" % boat_visit(state))
+	var out: Array = []
+	var n: int = mini(pool.size(), rng.randi_range(EXPORT_GOODS.x, EXPORT_GOODS.y))
+	for i: int in n:
+		var id: String = pool[rng.randi() % pool.size()]
+		pool.erase(id)
+		var it: ItemData = state.items.get(StringName(id)) as ItemData
+		out.append([id, clampi(int(round(400.0 / maxf(it.price, 5.0))), 3, 15)])
+	return out
+
+
+## How many of a wanted good were sold to the boats this time.
+static func exported(state: GameState, item: String) -> int:
+	return int((state.boat_exported.get(str(boat_visit(state)), {}) as Dictionary).get(item, 0))
+
+
+static func export_price(state: GameState, item: String) -> int:
+	var d: ItemData = state.items.get(StringName(item)) as ItemData
+	return maxi(1, int(round((d.price if d != null else 10) * EXPORT_PAY)))
+
+
+## boat_export {item, count}: goods the boats want, sold to them while they are in.
+func _boat_export(r: BackendRequest) -> BackendResult:
+	var item := String(r.payload.get("item", ""))
+	var n: int = int(r.payload.get("count", 1))
+	if not boats_in(game):
+		return BackendResult.refuse("", &"not_ready")
+	var want: int = 0
+	for w: Variant in boat_wants(game):
+		if String((w as Array)[0]) == item:
+			want = int((w as Array)[1])
+	n = mini(n, want - exported(game, item))
+	if want <= 0 or n <= 0:
+		return BackendResult.refuse("", &"bad_request")
+	if game.count(StringName(item)) < n:
+		return BackendResult.refuse("", &"missing_ingredients")
+	game.add_item(StringName(item), -n)
+	var paid: int = export_price(game, item) * n
+	game.coins += paid
+	game.earn("crates", paid)
+	game.add_xp(n)
+	var key: String = str(boat_visit(game))
+	var sold: Dictionary = game.boat_exported.get(key, {})
+	sold[item] = int(sold.get(item, 0)) + n
+	game.boat_exported = {key: sold}  # (only this time's)
+	game.record(&"crate", n)  # (the day's "export" challenge counts it)
+	game.notify()
+	return BackendResult.accept("", {"item": item, "count": n, "coins": paid})
 
 
 ## buy_boat_fish {item, count}: from the fishing boats while they are in.
 func _buy_boat_fish(r: BackendRequest) -> BackendResult:
 	var item := String(r.payload.get("item", ""))
 	var n: int = int(r.payload.get("count", 1))
-	if not BOAT_CATCH.has(item) or n <= 0:
+	if not boat_goods(game).has(item) or n <= 0:
 		return BackendResult.refuse("", &"bad_request")
 	if not boats_in(game):
 		return BackendResult.refuse("", &"not_ready")
@@ -141,6 +280,13 @@ static func trader_stock(state: GameState) -> Array:
 	return stock
 
 
+## D848 (the owner: "loading a cargo crate should give a reward"): what a crate pays (shown on its card before it
+## is loaded): its goods' price × CRATE_PAY.
+static func crate_coins(state: GameState, e: Dictionary) -> int:
+	var it: ItemData = state.items.get(StringName(String(e.item))) as ItemData
+	return int(round((it.price if it != null else 5) * int(e.count) * CRATE_PAY))
+
+
 func _fill_crate(r: BackendRequest) -> BackendResult:
 	if not open(game) or not bool(phase("cargo", game.now()).docked):
 		return BackendResult.refuse("", &"not_ready")
@@ -154,8 +300,7 @@ func _fill_crate(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"missing_ingredients")
 	game.add_item(item, -n)
 	list[i].filled = true
-	var it: ItemData = game.items.get(item) as ItemData
-	var coins: int = int(round((it.price if it != null else 5) * n * CRATE_PAY))
+	var coins: int = crate_coins(game, list[i])
 	game.coins += coins
 	game.earn("crates", coins)
 	game.add_xp(4 + n)

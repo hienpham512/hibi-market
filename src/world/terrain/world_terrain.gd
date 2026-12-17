@@ -35,6 +35,10 @@ const SHORE: float = -1.0       # just under the water: the land at a lake's edg
 @export var narrows: Array[Vector4] = []
 @export var sea: Vector4 = Vector4.ZERO
 @export var sea_depth: float = -9.0
+## D832 (the Lighthouse Island, docs/island.md): an island in the sea: (x, z, radius x, radius z); beyond its wavy
+## shore the land slopes over island_beach metres into the sea (sea_depth) all round. Zero: none.
+@export var island: Vector4 = Vector4.ZERO
+@export var island_beach: float = 10.0
 @export var cliffs: Array[Vector4] = []
 @export var seed: int = 7
 
@@ -130,6 +134,14 @@ func height(x: float, z: float) -> float:
 		var s: float = Vector2(sea.x, sea.y).normalized().dot(Vector2(x, z)) - sea.z
 		if s > -sea.w:
 			carve = minf(carve, lerpf(0.35, sea_depth, smoothstep(-sea.w, sea.w * 1.5, s)) if s < sea.w * 1.5 else sea_depth)
+	if island.z > 0.0:  # (D832: the sea all round the island)
+		var a: float = atan2(z - island.y, x - island.x)
+		var wav: float = 1.0 + 0.10 * sin(a * 3.0 + 0.7) + 0.06 * sin(a * 7.0 + 2.1) + _noise_at(x * 0.6 + 500.0, z * 0.6) * 0.08
+		var d2: float = Vector2((x - island.x) / island.z, (z - island.y) / island.w).length() / wav
+		var r: float = minf(island.z, island.w)
+		var past: float = (d2 - 1.0) * r  # (metres beyond the shore)
+		if past > -island_beach * 0.4:
+			carve = minf(carve, lerpf(0.3, sea_depth, smoothstep(-island_beach * 0.4, island_beach, past)) if past < island_beach else sea_depth)
 	if carve < INF:
 		var keep: float = flat * 0.0
 		h = lerpf(minf(h, carve), h, keep)
@@ -168,6 +180,8 @@ func water_body(x: float, z: float) -> String:
 
 ## Polish-02 #35: is this the sea (salt water: its fish and weed), not a lake, river or pond?
 func in_sea(x: float, z: float) -> bool:
+	if island.z > 0.0:  # (D832: round an island, all the water is the sea)
+		return height(x, z) < LookDev.WATER_LEVEL
 	if sea.z == 0.0 and sea.x == 0.0 and sea.y == 0.0:
 		return false
 	return Vector2(sea.x, sea.y).normalized().dot(Vector2(x, z)) - sea.z > -sea.w * 0.6

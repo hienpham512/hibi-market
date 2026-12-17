@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c8_sell"
-order = 46
-text = "Sell 300 goods"
+order = 80
+text = "Sell 150 goods"
 kind = &"sell"
-target = 300
+target = 150
 coins = 800
 fox = 30
 xp = 60

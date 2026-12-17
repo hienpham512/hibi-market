@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch15_sell"
+order = 93
+text = "Collect from the island's places 3 times"
+kind = &"island_collect"
+target = 3
+coins = 500
+fox = 12
+xp = 60
+chapter = 15
+state = false

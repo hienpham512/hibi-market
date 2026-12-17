@@ -6,7 +6,7 @@
 script = ExtResource("1_s")
 id = &"hyottoko_mask"
 workshop = &""
-inputs = {"wood": 2, "dye": 1, "rope": 1}
+inputs = {"dye": 1, "wool": 1}
 output = &"hyottoko_mask"
 seconds = 60
 unlock_level = 5

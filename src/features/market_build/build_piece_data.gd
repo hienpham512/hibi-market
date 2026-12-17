@@ -11,6 +11,9 @@ enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME
 @export var category: Category = Category.DECORATION
 ## Footprint in grid cells (2 m), before turning: x across, y deep (the front is the +y side).
 @export var size: Vector2i = Vector2i.ONE
+## D795 (the owner: "the town hall is too big, the land office and the pharmacy too"): the model drawn this much
+## smaller (or larger) than it was made, its footprint (`size`) fitted to match.
+@export var model_scale: float = 1.0
 ## The model for each level (res:// paths); one for most pieces.
 @export var models: PackedStringArray = PackedStringArray()
 @export var cost: int = 10
@@ -76,7 +79,8 @@ func hsize(turn: int) -> Vector2i:
 	if is_small():
 		s = Vector2i.ONE
 	elif base != Vector2.ZERO:
-		s = Vector2i(clampi(ceili(base.x - 0.15), 1, size.x * 2), clampi(ceili(base.y - 0.15), 1, size.y * 2))
+		var b: Vector2 = base * model_scale  # (D795: the model as drawn)
+		s = Vector2i(clampi(ceili(b.x - 0.15), 1, size.x * 2), clampi(ceili(b.y - 0.15), 1, size.y * 2))
 	return s if turn % 2 == 0 else Vector2i(s.y, s.x)
 
 

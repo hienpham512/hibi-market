@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"bugs"
+display_name = "Bug seller"
+kind = 0
+levels = PackedStringArray("res://assets/models/world/stall_bugs_lv1.glb", "res://assets/models/world/stall_bugs_lv2.glb", "res://assets/models/world/stall_bugs_lv3.glb")
+cost = 260
+unlock_level = 6
+sells = &"bugs"
+residents = 0
+appeal = 4
+keeper = &""
+icon = "town_bugs"
+limit = 0
+emblem = "虫"
+stock_each = PackedInt32Array()
+take_away = true

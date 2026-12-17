@@ -177,6 +177,7 @@ func test_the_farm_grows() -> void:
 	game.add_item(&"rice", 2)
 	var fed: BackendResult = _ask(&"feed_animal", {"pen": "chicken_coop", "index": -1})
 	assert_true(fed.accepted and int(fed.data.count) == 2, "two fed (only two rice)")
+	assert_eq(int(game.lifetime.get("feed", 0)), 2, "Feed all counts each animal fed (D851)")
 	assert_eq(_ask(&"feed_animal", {"pen": "chicken_coop", "index": 2}).error, &"missing_ingredients", "no rice for the third")
 	assert_eq(_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1}).error, &"not_ready", "laying")
 	clock.time += 250
@@ -184,6 +185,17 @@ func test_the_farm_grows() -> void:
 	assert_true(_ask(&"collect_animal", {"pen": "chicken_coop", "index": 0}).accepted and game.count(&"egg") == 1, "one egg, one chicken")
 	assert_true(_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1}).accepted and game.count(&"egg") == 2, "the rest")
 	assert_eq(MarketRules.animal_state(game, "chicken_coop", 0), "hungry", "hungry again")
+	# (D850: Rush all: every chicken still eating, ready now, for the sum of their prices)
+	assert_eq(_ask(&"rush_pen", {"pen": "chicken_coop", "pay": "coins"}).error, &"not_ready", "nobody eating: nothing to rush")
+	game.add_item(&"rice", 2)
+	_ask(&"feed_animal", {"pen": "chicken_coop", "index": -1})
+	var all_price: Vector2i = MarketRules.pen_rush_price(game, "chicken_coop")
+	assert_true(all_price.x > 0, "a price for the two eating")
+	var before: int = game.coins
+	var rushed: BackendResult = _ask(&"rush_pen", {"pen": "chicken_coop", "pay": "coins"})
+	assert_true(rushed.accepted and int(rushed.data.count) == 2 and game.coins == before - all_price.x, "both ready, paid once")
+	assert_eq(MarketRules.animal_state(game, "chicken_coop", 1), "ready", "ready now")
+	_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1})
 	var coins: int = game.coins
 	var bought: BackendResult = _ask(&"buy_animal", {"pen": "chicken_coop"})
 	assert_eq(bought.error, &"pen_full", "three is the coop's room")
@@ -251,7 +263,7 @@ func test_the_pond_raises_each_open_waters_fish() -> void:
 	_setup()
 	game.farm_built["fish_pond"] = true
 	game.level = 12
-	game.coins = 5000
+	game.coins = 50000
 	game.add_item(&"soybeans", 10)
 	var nori: ItemData = game.items[&"nori"]
 	var onigiri: ItemData = game.items[&"onigiri"]
@@ -274,3 +286,41 @@ func test_the_pond_raises_each_open_waters_fish() -> void:
 	assert_true(OrderRules.can_make(game, nori) and OrderRules.can_make(game, onigiri), "nori and onigiri, now")
 	var saved: Dictionary = game.to_dict()
 	assert_eq(String(saved.pond_fish), "carp", "the choice is saved")
+
+
+## D860: a pen sold for half of all it cost (the building, its expansions, its animals); the craft table never; a
+## workshop not while it is making something.
+func test_a_farm_building_sells_for_half() -> void:
+	_setup()
+	game.level = 10
+	game.coins = 100000
+	assert_true(_ask(&"build_farm", {"id": "chicken_coop"}).accepted, "a coop")
+	var spent: int = MarketRules.farm_building_spent(game, "chicken_coop")
+	assert_true(spent > 0, "it cost something")
+	var coins: int = game.coins
+	var r: BackendResult = _ask(&"sell_farm_building", {"id": "chicken_coop"})
+	assert_true(r.accepted and game.coins == coins + int(r.data.coins), "paid back")
+	assert_eq(int(r.data.coins), int(round(spent * 0.5 / 10.0)) * 10, "half of what it cost")
+	assert_false(game.farm_built.has("chicken_coop") or game.animals.has("chicken_coop"), "gone, its animals too")
+	assert_eq(_ask(&"sell_farm_building", {"id": "craft_table"}).error, &"fixed", "the craft table stays")
+	_teardown_if_any()
+
+
+func _teardown_if_any() -> void:
+	UtcClock.set_shared(null)
+
+
+## D863: Rush all in a factory: every job still being made, done now, paid once.
+func test_a_factory_rushes_all() -> void:
+	_setup()
+	game.coins = 5000
+	game.add_item(&"rice", 6)
+	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": 1}).accepted, "one mochi")
+	assert_eq(_ask(&"collect", {"workshop": "sweets_kitchen"}).error, &"not_ready", "being made")
+	var price: Vector2i = MarketRules.factory_rush_price(game, "sweets_kitchen")
+	assert_true(price.x > 0, "a price")
+	var before: int = game.coins
+	assert_true(_ask(&"rush_factory", {"workshop": "sweets_kitchen", "pay": "coins"}).accepted and game.coins == before - price.x, "rushed, paid once")
+	assert_true(_ask(&"collect", {"workshop": "sweets_kitchen"}).accepted, "ready now")
+	assert_eq(_ask(&"rush_factory", {"workshop": "sweets_kitchen", "pay": "coins"}).error, &"not_ready", "nothing left to rush")
+	_teardown_if_any()

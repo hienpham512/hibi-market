@@ -29,6 +29,8 @@ signal news_pressed  # (D247: the town news board)
 signal hint_pressed  # (polish-04 #38: the chapter's hint for the current step)
 signal map_pressed  # (D493: the Map, in the bottom bar now)
 signal walk_pressed  # (D578: walk as the hero, third person)
+signal priority_pressed  # (D757: goods on sale, priority making)
+signal places_pressed  # (D898: the player's shops, pens and factories, each opened where the player is)
 ## D247: Hide UI on (the eye button or H): everything but the notifications is hidden; the world still takes clicks.
 signal hidden_ui_changed(hidden: bool)
 
@@ -55,6 +57,10 @@ var _goals_title: Label
 ## Polish-03 #33 (the owner: "chapter card: remove fold/expand; there's a Chapters button now"): the card is never
 ## folded; the Chapters button shows or hides it.
 var _goals_folded: bool = false
+## D696 (the owner: "it should scroll when it overflows, never run off the screen"; "the pack reward on top, with its
+## claim"): the rows scroll inside the card; the pack's row stays above them.
+var _goals_scroll: ScrollContainer
+var _goals_top: VBoxContainer
 var _goal_entries: Array = []
 var _orders_badge: Control
 var _today_badge: Control
@@ -64,6 +70,9 @@ var _more_row: GridContainer
 var _more_card: UiPanel
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
+## D963 (the owner: "while a tip is on, hide the chapter card until the player has done the tip or hidden it"): the
+## Coach is showing a step.
+var coaching: bool = false
 ## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by
 ## whoever opens them (the owner, 8 Dec: one pop-up at a time).
 var closers: Array[Callable] = []
@@ -105,8 +114,28 @@ var _burger: Button                    # (polish-02 #17)
 var _burger_card: UiPanel
 var _chapters: Button
 ## D594: every chapter done: the Chapters button opens their book.
-var story_done: bool = false
+var story_done: bool = false:
+	set(v):
+		story_done = v
+		_refresh_story_buttons()
 signal chapters_book_pressed
+## D688: the end game's own book (the days' challenges, their packs).
+signal challenges_book_pressed
+## D870 (the owner: "keep showing the challenges and the chapters, the player switching any time; a chevron on Chapters
+## and Challenges so the player knows they fold and unfold"): what the card shows ("chapter" or "challenges"); each
+## button shows its own, or folds the card when it is already showing; its chevron says which (▼ open, ▶ folded).
+signal view_changed
+var view: String = "chapter"
+var view_chosen: bool = false  # (D876: the player picked one this session: kept)
+var challenges_open: bool = false:
+	set(v):
+		if challenges_open == v:
+			return
+		challenges_open = v
+		_refresh_story_buttons()
+var _challenges: Button
+var _hint_b: Button
+var _book_b: Button
 var _goals_hidden: bool = false        # (Chapters hides or shows the chapter's goals)
 var _customers: HBoxContainer          # (polish-02 #19: customers in town now)
 ## D247: the interface is hidden (Hide UI): only the notifications and a small eye to bring it back.
@@ -292,8 +321,17 @@ func _ready() -> void:
 		if story_done:  # (D594, the owner: "once every chapter is done, Chapters shows the book of chapters")
 			chapters_book_pressed.emit()
 			return
-		_goals_hidden = not _goals_hidden)
+		_pick_view("chapter"))
 	row2.add_child(_chapters)
+	# D688 (the owner: "when the chapters are done, show the done check on Chapters; the challenges have their own
+	# button like Menu and Chapters"): Challenges shows or hides the day's list
+	_challenges = _labelled_button("star", tr("Challenges"))
+	_challenges.tooltip_text = tr("The orders of the day")
+	_challenges.visible = false
+	_challenges.pressed.connect(func() -> void:
+		_burger_card.visible = false
+		_pick_view("challenges"))
+	row2.add_child(_challenges)
 	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_burger_card.name = "BurgerMenu"
 	_burger_card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -367,7 +405,9 @@ func _ready() -> void:
 			["build", Controls.with_key(tr("Build"), &"hibi_build"), build_pressed, &"default", DOCK_BUTTON],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", DOCK_BUTTON],
 			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON],
-			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON]]:  # (D578)
+			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON],  # (D578)
+			["coin", tr("Priority"), priority_pressed, &"default", DOCK_BUTTON],  # (D757)
+			["town_lot", tr("Your places"), places_pressed, &"default", DOCK_BUTTON]]:  # (D898)
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
@@ -427,7 +467,17 @@ func _ready() -> void:
 	_toast_pill.offset_top = 70
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toast_pill.add_to_group(&"build_ui")  # (polish-03 #4: what build mode says still shows)
-	add_child(_toast_pill)
+	# D912 (the owner: "this kind of notice needs to be over the window, not under it, so the player knows what is
+	# going on"): the messages on a layer of their own over every window and card (windows 35, cards 45–60)
+	var toast_layer := CanvasLayer.new()
+	toast_layer.name = "ToastLayer"
+	toast_layer.layer = 80
+	add_child(toast_layer)
+	var toast_root := Control.new()
+	toast_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	toast_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_layer.add_child(toast_root)
+	toast_root.add_child(_toast_pill)
 	_toast = UiStyle.label("", 12, UiPanel.TEXT)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_pill.add_child(_toast)
@@ -465,25 +515,43 @@ func _ready() -> void:
 	head.add_child(_goals_title)
 	# polish-04 #38 (the owner: "a chapter hint button: a hint for the current step; it can point at the right building
 	# or button"): a small round "?" at the card's top right
-	var hint_b: Button = UiStyle.button("?", 12)
+	# (D688, the owner: "fix this UI": the three buttons one look: round, a line icon each)
+	var hint_b: Button = Icons.round_button("help", tr("Hint: what to do next"), 30.0)
 	hint_b.name = "Hint"
-	hint_b.tooltip_text = tr("Hint: what to do next")
-	hint_b.custom_minimum_size = Vector2(26, 26)
 	hint_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	hint_b.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint_b.pressed.connect(func() -> void: hint_pressed.emit())
 	head.add_child(hint_b)
+	_hint_b = hint_b
 	# D606 (the owner: "clicking Chapters should give the option to view the chapters' book, even before it is done"):
 	# a book beside the "?" opens it
-	var book_b: Button = Icons.round_button("book", tr("The chapters' book"), 26.0)
+	var book_b: Button = Icons.round_button("book", tr("The chapters' book"), 30.0)
 	book_b.name = "ChaptersBook"
 	book_b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	book_b.mouse_filter = Control.MOUSE_FILTER_STOP
-	book_b.pressed.connect(func() -> void: chapters_book_pressed.emit())
+	book_b.pressed.connect(func() -> void:
+		if story_done or view == "challenges":  # (D688: the challenges' own book once the story is over; D870: or shown)
+			challenges_book_pressed.emit()
+		else:
+			chapters_book_pressed.emit())
 	head.add_child(book_b)
+	_book_b = book_b
+	# (D696, the owner: "remove this button: the Challenges button folds it": the fold button of D682 is gone)
+	_goals_top = VBoxContainer.new()
+	_goals_top.add_theme_constant_override(&"separation", 6)
+	col.add_child(_goals_top)
+	_goals_scroll = ScrollContainer.new()
+	_goals_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_goals_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	col.add_child(_goals_scroll)
+	var gutter := MarginContainer.new()  # (room at the right for the scroll bar: never over the reward buttons)
+	gutter.add_theme_constant_override(&"margin_right", 14)
+	gutter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_goals_scroll.add_child(gutter)
 	_goals = VBoxContainer.new()
 	_goals.add_theme_constant_override(&"separation", 6)
-	col.add_child(_goals)
+	_goals.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gutter.add_child(_goals)
 	_goals_card.visible = false
 	# --- bottom left: the market's sign (D102): closed → "Open the market"; open → the time left, "Close the market"
 	_market_sign = UiPanel.make(&"tag", Vector4(10, 6, 12, 6))  # (polish-02 #19: the day, first in the top-right group)
@@ -561,6 +629,46 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 
 
 ## D463: a button with its line icon and its name side by side (Menu, Chapters), in the lantern-night look.
+## D688: the story over: Chapters wears its check (and opens the chapters' book), Challenges appears.
+## D876: the card switched by the game (not the player): to `which`, unfolded.
+func show_view(which: String) -> void:
+	if view == which:
+		return
+	view = which
+	_goals_hidden = false
+	_refresh_story_buttons()
+	view_changed.emit()
+
+
+func _refresh_story_buttons() -> void:
+	if _chapters == null:
+		return
+	if story_done:
+		view = "challenges"
+	elif not challenges_open:
+		view = "chapter"
+	var open_mark: String = "  ▼"  # (D870: open; folded ▶; the game's fonts have these two, not ▾ ▸)
+	var shut_mark: String = "  ▶"
+	_chapters.text = tr("Chapters") + ("" if story_done else (open_mark if view == "chapter" and not _goals_hidden else shut_mark))
+	_chapters.icon = Icons.line_texture("check" if story_done else "book")
+	_challenges.visible = story_done or challenges_open
+	_challenges.text = tr("Challenges") + (open_mark if view == "challenges" and not _goals_hidden else shut_mark)
+	if _book_b != null:
+		_book_b.tooltip_text = tr("The challenges' book") if story_done else tr("The chapters' book")
+
+
+## D870: Chapters or Challenges pressed: its own view shown (unfolded), or the card folded when it already shows it.
+func _pick_view(which: String) -> void:
+	view_chosen = true
+	if view == which:
+		_goals_hidden = not _goals_hidden
+	else:
+		view = which
+		_goals_hidden = false
+		view_changed.emit()
+	_refresh_story_buttons()
+
+
 func _labelled_button(icon_id: String, text: String) -> Button:
 	var b: Button = UiStyle.night_button(text, 11)
 	b.icon = Icons.line_texture(icon_id)
@@ -638,6 +746,22 @@ func _fit_top() -> void:
 		first = false
 
 
+## D696: the goals card never runs off the screen: its rows take what they need, up to the room above the bottom (the
+## order rings, the dock); past that they scroll.
+func _fit_goals() -> void:
+	if _goals_scroll == null or not _goals_card.is_visible_in_tree():
+		return
+	var inner: Control = _goals.get_parent() as Control
+	var want: float = inner.get_combined_minimum_size().y
+	var room: float = get_viewport().get_visible_rect().size.y - _goals_scroll.global_position.y - 120.0
+	var h: float = clampf(want, 0.0, maxf(140.0, room))
+	if not is_equal_approx(_goals_scroll.custom_minimum_size.y, h):
+		_goals_scroll.custom_minimum_size.y = h
+		_goals_card.reset_size()
+	if not is_equal_approx(_goals_scroll.custom_minimum_size.x, inner.get_combined_minimum_size().x):
+		_goals_scroll.custom_minimum_size.x = inner.get_combined_minimum_size().x
+
+
 ## Today's chips beside the time (inline) or on the second line.
 func _place_chips() -> void:
 	var at: int = _clock_pill.get_index() + 1
@@ -692,6 +816,7 @@ static func _as_section(p: UiPanel, line: bool) -> void:
 
 func _process(delta: float) -> void:
 	_fit_top()
+	_fit_goals()
 	if game != null:
 		rings.game = game
 		# (the counters roll toward their new value, so a sale is seen arriving)
@@ -702,7 +827,7 @@ func _process(delta: float) -> void:
 		_level.text = str(game.level)
 		if _skill_dot != null:
 			_skill_dot.visible = game.skill_points() > 0
-		_xp.value = float(game.xp) / float(GameState.xp_for(game.level))
+		_xp.value = float(game.xp) / float(GameState.xp_for(game.level) if game.level < LevelTrack.MAX_LEVEL else LevelTrack.GIFT_XP)  # (D820)
 		_atmos.text = grouped(atmosphere)
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
 			var n: int = DailyQuests.claimable(game)
@@ -725,7 +850,7 @@ func _process(delta: float) -> void:
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
 		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui \
-			and not _goals_hidden and not (_burger_card != null and _burger_card.visible) and not build_mode
+			and not _goals_hidden and not (_burger_card != null and _burger_card.visible) and not build_mode and not coaching
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
@@ -927,16 +1052,18 @@ func close_popups(keep: Object = null) -> void:
 
 ## D247: a small tooltip by the mouse naming what it is over in the world ("" hides it). Words live here, never
 ## floating over objects.
-var _tip: UiPanel
+var _tip: PanelContainer
 var _tip_text: Label
 
 
 func world_tip(text: String) -> void:
-	if _tip == null:
-		_tip = UiPanel.make(&"tag", Vector4(10, 4, 10, 5))
+	if _tip == null:  # (D824: the same paper note as every tooltip)
+		_tip = PanelContainer.new()
+		_tip.add_theme_stylebox_override(&"panel", UiStyle.note_box())
 		_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tip.z_index = 50
 		add_child(_tip)
-		_tip_text = UiStyle.label("", 10, UiPanel.TEXT)
+		_tip_text = UiStyle.note_label("", 10)
 		_tip_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		_tip.add_child(_tip_text)
 	_tip.visible = not text.is_empty() and not hidden_ui
@@ -982,61 +1109,138 @@ func set_goals_title(title: String) -> void:
 func _fill_goals() -> void:
 	if _goals == null:
 		return
-	for c: Node in _goals.get_children():  # (removed at once: never two lists for a frame)
-		_goals.remove_child(c)
-		c.queue_free()
+	for box: VBoxContainer in [_goals, _goals_top]:
+		for c: Node in box.get_children():  # (removed at once: never two lists for a frame)
+			box.remove_child(c)
+			c.queue_free()
 	_goals.visible = not _goals_folded
 	for e: Dictionary in _goal_entries:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 8)
-		row.tooltip_text = String(e.text) + "\n" + tr("Click to see how")
-		row.mouse_filter = Control.MOUSE_FILTER_STOP
-		row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		if e.has("guide"):
-			var guide: Callable = e.guide
-			row.gui_input.connect(func(ev: InputEvent) -> void:
-				var mb := ev as InputEventMouseButton
-				if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-					guide.call())
-		var pic := TextureRect.new()
-		pic.texture = Icons.best(String(e.get("icon", "goals")))
-		if Icons.is_line(String(e.get("icon", "goals"))):
-			pic.material = Icons.glow_material(&"active" if e.done else &"default")
-		pic.custom_minimum_size = Vector2(32, 32)
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		row.add_child(pic)
-		var col := VBoxContainer.new()
-		col.add_theme_constant_override(&"separation", 2)
-		row.add_child(col)
-		var text: Label = UiStyle.label(String(e.text), 9, UiStyle.GOOD if e.done else UiStyle.TEXT)
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text.custom_minimum_size = Vector2(150, 0)
-		col.add_child(text)
-		if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
-			text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+		var row: HBoxContainer = _goal_row(e)
+		if bool(e.get("pack", false)):  # (D696: the day's pack on top, a faint line under it)
+			_goals_top.add_child(row)
+			var sep := HSeparator.new()
+			sep.add_theme_constant_override(&"separation", 4)
+			sep.modulate = Color(1, 1, 1, 0.35)
+			_goals_top.add_child(sep)
+		else:
 			_goals.add_child(row)
-			continue
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override(&"separation", 6)
-		col.add_child(line)
-		var bar := _bar(110.0)
-		bar.max_value = float(e.target)
-		bar.value = float(e.have)
-		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(bar)
-		var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
-		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		line.add_child(count)
-		if e.done and e.has("claim"):  # (D671: a challenge of the day turns green; only the pack is claimed)
-			var claim: Callable = e.claim
-			var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
-			b.pressed.connect(func() -> void: claim.call())
-			row.add_child(b)
-		for n: Node in row.find_children("*", "Control", true, false):  # (a click anywhere on the row opens its guide)
-			if not n is Button:
-				(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
-		_goals.add_child(row)
+	_goals_top.visible = _goals_top.get_child_count() > 0
+	_goals_scroll.custom_minimum_size = Vector2.ZERO
+	_fit_goals.call_deferred()
+
+
+func _goal_row(e: Dictionary) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 8)
+	row.tooltip_text = String(e.text) + "\n" + tr("Click to see how")
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if e.has("guide"):
+		var guide: Callable = e.guide
+		row.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				guide.call())
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(String(e.get("icon", "goals")))
+	if Icons.is_line(String(e.get("icon", "goals"))):
+		pic.material = Icons.glow_material(&"active" if e.done else &"default")
+	pic.custom_minimum_size = Vector2(36, 36) if bool(e.get("pack", false)) else Vector2(32, 32)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(col)
+	var text: Label = UiStyle.label(String(e.text), 9, UiStyle.GOOD if e.done else UiStyle.TEXT)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size = Vector2(160, 0)
+	col.add_child(text)
+	if bool(e.get("note", false)):  # (D593: a line of words only: the story's end)
+		text.add_theme_color_override(&"font_color", UiStyle.TEXT)
+		if e.has("action"):  # (D890: and a button of its own: a new list of challenges)
+			var act: Callable = e.action
+			var ab: Button = UiStyle.button(String(e.get("action_text", "")), 10)
+			UiStyle.kind(ab, &"primary")
+			ab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			ab.pressed.connect(func() -> void: act.call())
+			col.add_child(ab)
+			return row
+		_pass_clicks(row)
+		return row
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 6)
+	col.add_child(line)
+	var bar := _bar(110.0)
+	bar.max_value = float(e.target)
+	bar.value = float(e.have)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(bar)
+	var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
+	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	line.add_child(count)
+	if e.has("reward_icon"):  # (D696: what it gives, a clear picture at the right: lit and clicked to claim when done)
+		row.add_child(_reward_button(e))
+	elif e.done and e.has("claim"):  # (a chapter's goal: its coins)
+		var claim: Callable = e.claim
+		var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.pressed.connect(func() -> void: claim.call())
+		row.add_child(b)
+	_pass_clicks(row)
+	return row
+
+
+## D696 (the owner: "each task's reward a clear icon, at the right, clicked to claim like the coins in the chapters"):
+## its picture with "+n" on it; done: lit, and a click claims it; not yet: dim (its tooltip says what it is); claimed: a
+## tick.
+func _reward_button(e: Dictionary) -> Button:
+	var claimed: bool = bool(e.get("claimed", false))
+	var ready: bool = e.has("claim") and not claimed
+	var tip: String = String(e.get("reward_tip", ""))
+	var pic_id: String = String(e.reward_icon) if Icons.best(String(e.reward_icon)) != null else "bundle"  # (never a words pill)
+	var b: Button = Icons.round_button("check" if claimed else pic_id,
+		(tr("Claim") + ": " + tip) if ready else (tr("Claimed") if claimed else tip), 40.0, &"primary" if ready else &"default")
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if ready:
+		var claim: Callable = e.claim
+		b.pressed.connect(func() -> void: claim.call())
+		var pulse := b.create_tween().set_loops()
+		pulse.tween_property(b, ^"modulate", Color(1.25, 1.15, 0.9), 0.6)
+		pulse.tween_property(b, ^"modulate", Color.WHITE, 0.6)
+	elif e.has("info"):  # (the pack before it is earned: a click shows what it holds)
+		var info: Callable = e.info
+		b.pressed.connect(func() -> void: info.call())
+	else:
+		b.modulate = Color(1, 1, 1, 0.75) if not claimed else Color.WHITE
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_ARROW
+		b.disabled = claimed  # (D707, the owner: "the ✓ shouldn't look clickable once done": no glow, no hover)
+	var n: int = int(e.get("reward_n", 0))
+	if n > 1 and not claimed:
+		var tag: Label = UiStyle.label("+%d" % n, 8, Color("ffd27a"))
+		tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		tag.add_theme_constant_override(&"outline_size", 5)
+		tag.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+		tag.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		tag.offset_left = -26
+		tag.offset_top = -16
+		tag.offset_right = 2
+		tag.offset_bottom = 2
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(tag)
+	return b
+
+
+## (a click anywhere on the row opens its guide; its buttons keep their own)
+static func _pass_clicks(row: Control) -> void:
+	for n: Node in row.find_children("*", "Control", true, false):
+		if not n is Button and not (n.get_parent() is Button):
+			(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 ## A reward flying to its counter (a picture only, after the accepted answer: rule 7): `icon_id` from `from` (screen)
@@ -1189,6 +1393,58 @@ func toggle_kit() -> void:
 		var is_build: bool = _dock.has("build") and c.is_ancestor_of(_dock["build"] as Control)
 		c.visible = not is_build or _build_here
 	_update_kit_dot()
+
+
+## D802 (the owner: "achievements to collect, town news, a collection book to claim: a notice dot on the Menu button"):
+## {button id: how many} — a dot on each such button in the Menu, and one on Menu itself while any waits.
+var _menu_dots: Dictionary = {}
+var _menu_dot: Control
+
+
+## D902 (the owner: "when there are goods on priority, a green dot"): the Priority button's green dot, how many
+## priorities there are (goods on sale, the helpers' first goods, the workshops' priority jobs); none: no dot.
+var _priority_dot: Control
+
+
+func set_priority_dot(n: int) -> void:
+	var b: Button = _dock.get("coin") as Button
+	if b == null:
+		return
+	if _priority_dot == null:
+		_priority_dot = _dot("0")
+		_priority_dot.name = "PriorityDot"
+		var box := (_priority_dot.get_theme_stylebox(&"panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		box.bg_color = UiStyle.GOOD.darkened(0.15)
+		_priority_dot.add_theme_stylebox_override(&"panel", box)
+		b.add_child(_priority_dot)
+	_priority_dot.visible = n > 0
+	(_priority_dot.get_child(0) as Label).text = str(n)
+
+
+func set_menu_waiting(waiting: Dictionary) -> void:
+	if _burger == null:
+		return
+	if _menu_dot == null:
+		_menu_dot = _dot("!")
+		_menu_dot.name = "MenuDot"
+		_burger.add_child(_menu_dot)
+	var any: bool = false
+	for id: Variant in waiting:
+		var n: int = int(waiting[id])
+		any = any or n > 0
+		var b := _dock.get(String(id)) as Control
+		if b == null:
+			continue
+		if not _menu_dots.has(id):
+			var d: Control = _dot("0")
+			d.name = "MenuItemDot"
+			b.add_child(d)
+			_menu_dots[id] = d
+		var dot: Control = _menu_dots[id]
+		dot.visible = n > 0
+		(dot.get_child(0) as Label).text = str(n) if n < 100 else "99+"
+	_menu_dot.visible = any and not hidden_ui
+	_menu_dot.tooltip_text = tr("Something waits in the Menu")
 
 
 ## D506: the closed toolkit shows a dot when one of its buttons has a badge lit.

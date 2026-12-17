@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch11_sheep"
+order = 74
+text = "Build a sheep fold"
+kind = &"build_sheep_fold"
+target = 1
+coins = 300
+fox = 10
+xp = 40
+chapter = 11
+state = false

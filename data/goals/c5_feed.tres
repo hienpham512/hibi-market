@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c5_feed"
+order = 26
+text = "Feed your animals 3 times"
+kind = &"feed"
+target = 3
+coins = 60
+fox = 3
+xp = 15
+chapter = 5
+state = false

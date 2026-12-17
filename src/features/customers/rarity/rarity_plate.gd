@@ -36,6 +36,10 @@ var character: MarketCharacter
 var _time: float = 0.0
 var _rest_y: float = 0.0
 var _words: String = ""  # (the full text, as first translated)
+## D714 (the owner: "the staff's name tags 1.375 bigger, with a highlighted outline, so the player knows who is staff"):
+## a staff plate: bigger, its words outlined in warm light.
+var staff: bool = false
+const STAFF_SIZE: float = 1.375
 
 static var _plates: Dictionary[String, ImageTexture] = {}
 
@@ -119,6 +123,10 @@ func _ready() -> void:
 	label.pixel_size = PIXEL_SIZE
 	label.outline_size = 0
 	label.modulate = text_colour(tier.colour)
+	if staff:
+		label.outline_size = 10
+		label.outline_modulate = Color(1.0, 0.72, 0.28, 0.95)
+		label.outline_render_priority = PRIORITY - 1  # (drawn under its words)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	# polish-01 item 42 (the owner: "the text over NPCs spills outside its background"): the text drew at a higher
@@ -203,8 +211,9 @@ func _process(delta: float) -> void:
 	var host: Node3D = get_parent() as Node3D
 	if host != null:  # (every plate the same size, whatever its character's class height: the host's scale undone)
 		var hs: Vector3 = host.global_transform.basis.get_scale()
-		if hs.x > 0.01 and not is_equal_approx(hs.x * scale.x, 1.0):
-			scale = Vector3.ONE / hs
+		var want: float = STAFF_SIZE if staff else 1.0
+		if hs.x > 0.01 and not is_equal_approx(hs.x * scale.x, want):
+			scale = Vector3.ONE * want / hs
 	if glow != null:
 		var mat := glow.mesh.surface_get_material(0) as StandardMaterial3D
 		mat.albedo_color.a = 0.42 + 0.18 * sin(_time * TAU / GLOW_PERIOD)
