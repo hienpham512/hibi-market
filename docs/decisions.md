@@ -10829,3 +10829,11 @@ the day shift, none): the work went on, only unseen: their finds floated over th
 nowhere. Now each gatherer clearing gives a "find" notice (the good ×N · who found it) wherever the player is, and its
 drop as the player's do (_show_drop); the mountain's haul (a cleared object) and its bits as it gives way (D1073) are
 "find" notices too (was a passing line, or nothing).
+
+## D1088 — The gatherers stop while the game is closed (checked); Fill shelf avoids the sibling shops' goods (17 Dec 2026)
+The owner: "make sure the gathering stops when the game stops or is closed". Helpers only work in the running game's
+rounds and their shifts follow the paused clock (D1053); nothing makes up for time away. Checked on the owner's save
+(tools/smoke/d1088_gather_stops.gd: play, save, quit, load): 464 clearings at the quit, 465 at the load (one under way
+finished before the first run exited); ~6 s closed, none gathered in it.
+And: "Fill shelf too tries not to stock what the other shops of the same kind sell": _restock_all puts the goods the
+kind's other shops list or shelve (D1086's _siblings_goods) after the rest, into places left over only. Parsed.

@@ -5505,6 +5505,18 @@ func _restock_all(slot: BuildingSlot) -> void:
 		if wa >= 0:
 			return wa < wb
 		return int(have.call(String(a.id))) > int(have.call(String(b.id))))
+	# D1088 (the owner: "Fill shelf too tries not to stock what the other shops of the same kind sell"): their goods
+	# go after the rest, only into places left over
+	var avoid: Dictionary = _siblings_goods(store)
+	var theirs: Array[ItemData] = []
+	var ours: Array[ItemData] = []
+	for it: ItemData in goods:
+		if avoid.has(String(it.id)):
+			theirs.append(it)
+		else:
+			ours.append(it)
+	ours.append_array(theirs)
+	goods = ours
 	var out: Array = []
 	for item: ItemData in goods.slice(0, space.x):
 		out.append([String(item.id), mini(space.y, int(have.call(String(item.id))))])
