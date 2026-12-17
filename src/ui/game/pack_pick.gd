@@ -25,7 +25,9 @@ const _WORDS: Array = ["Pick a pack", "They shuffle…", "Choose one", "Your pac
 
 var pack: String = "normal"            # (the pack the rules drew and gave, once picked)
 var got: Array = []                     # [[icon id, words]]: what was in it
-## (D997) () -> Dictionary {pack, got}, awaited when a card is picked: the claim; {} if refused (the card then closes)
+## (D997) (kind) -> Dictionary {pack, got}, awaited when a card is picked: the claim; {} if refused (the card then
+## closes). D1085 (the owner: "the cards must be real: when they shuffle, the one chosen opens as the right one"): the
+## kind is the picked card's own pack, followed through the shuffle; the rules give that pack.
 var claim: Callable
 var subtitle: String = ""               # (what the pack is for: the day's orders, a chapter)
 var _start: Button
@@ -211,12 +213,15 @@ func _run() -> void:
 	# (the cards' order now is the slots': which pack each shows is set when one is picked)
 	var faces: Array[Control] = []
 	var backs: Array[Control] = []
+	var kinds: Array[String] = []
 	for s: int in 3:
 		faces.append(_faces[order[s]])
 		backs.append(_backs[order[s]])
+		kinds.append(_kind_of[order[s]])  # (D1085: each card's own pack goes with it)
 	_cards = by_slot
 	_faces = faces
 	_backs = backs
+	_kind_of = kinds
 	_phase = "pick"
 	_head.text = tr("Choose one")
 
@@ -239,25 +244,18 @@ func _pick(slot: int) -> void:
 		return
 	_phase = "open"
 	_x.visible = false  # (claiming: the card stays till it's open)
-	if claim.is_valid():  # (D997: the pack is drawn and given now, on the pick)
-		var res: Dictionary = await claim.call()
+	pack = _kind_of[slot]  # (D1085: the card picked is the pack given: its own, followed through the shuffle)
+	if claim.is_valid():  # (D997: the pack is given now, on the pick)
+		var res: Dictionary = await claim.call(pack)
 		if res.is_empty():
 			close()
 			return
 		pack = String(res.pack)
 		got = res.got
 	_head.text = tr("Your pack")
-	# (the picked card holds the pack the rules gave; the others the other two, in either order)
-	var others: Array[String] = []
-	for k: String in KINDS:
-		if k != pack:
-			others.append(k)
-	others.shuffle()
-	var j: int = 0
+	# (each card keeps its own pack; the picked one shows exactly what was given)
 	for s: int in 3:
-		var kind: String = pack if s == slot else others[j]
-		if s != slot:
-			j += 1
+		var kind: String = pack if s == slot else _kind_of[s]
 		var fresh: Control = _face(kind, got if s == slot else (contents.call(kind) if contents.is_valid() else []), s == slot)
 		fresh.visible = false
 		_cards[s].remove_child(_faces[s])

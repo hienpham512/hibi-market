@@ -10803,3 +10803,12 @@ not run.
 ## D1084 — The upgrade's zoom frames the whole place (17 Dec 2026)
 The owner: "the zoom on an upgrade is too close: zoom out more so the whole place is seen". focus_upgrade sets the zoom
 to frame the building whole (0.3, up to 0.45 for a big one: was 0.12), out or in from where the camera was. Parsed; not run.
+
+## D1085 — The reward pack's cards are real: the card picked is the pack given (17 Dec 2026)
+The owner: "the pack cards must be real: when they shuffle, the one the player chose opens as the right one". The three
+cards were shown face up (normal, fine, grand) and shuffled, but the rules drew the pack at their odds on the pick and
+the picked card was repainted to show it (and the shuffle didn't even carry each card's pack along). Now PackPick
+follows each card's own pack through the shuffle (_kind_of moves with the cards), the pick claims that kind
+(payload "pick"), DailyOrders._grant_pack gives it (the odds only when no pick is sent), and every card opens as the
+pack it was; the picked one shows exactly what was given. So a player who follows the grand card gets it.
+tests/unit/test_daily_again.gd; tests pass.

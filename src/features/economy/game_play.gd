@@ -14407,8 +14407,10 @@ func _open_pack(action: StringName, payload: Dictionary, subtitle: String) -> vo
 	card.subtitle = subtitle
 	card.contents = _pack_contents
 	card.sound = _sound
-	card.claim = func() -> Dictionary:
-		var r: BackendResult = await ask(action, payload)
+	card.claim = func(kind: String) -> Dictionary:
+		var p2: Dictionary = payload.duplicate()
+		p2["pick"] = kind  # (D1085: the card picked)
+		var r: BackendResult = await ask(action, p2)
 		if not r.accepted:
 			return {}
 		var got: Array = [["coin", "%d" % int(r.data.coins)]]
