@@ -10537,3 +10537,11 @@ cooldowns, staff contracts and wages, rushes, packs, the market's days) and Game
 everything goes on from where it was. A save from before this measures from its saved_at; a new game starts at 0
 (places.gd resets the clock). The market's sales while away (counted from saved_at) are therefore nothing now: the
 market is closed while the game is. Tests: tests/unit/test_closed_clock.gd; all 476 pass.
+
+## D1054 — Helpers first: past its limit, off the list at once, back to 0 (17 Dec 2026)
+The owner's screenshot (Azuki "made 51", still first): "after making more than required, it should leave the priority
+list and reset to 0". A good only left the list when the window was built or a helper took a turn, so a limit typed
+under what it had already made (51 made, Until 20) left it there, and a later edit of its box could put it back with
+no limit. Now set_helpers_first with a limit at or under the count takes it off at once (its limit and count gone,
+"reached its limit" said), and the Until box of a good already off the list does nothing. tests/unit/
+test_helpers_first.gd: counted from marking, off at its limit, off at once when set under. Tests pass.

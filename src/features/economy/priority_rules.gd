@@ -101,6 +101,14 @@ func _set_helpers_first(r: BackendRequest) -> BackendResult:
 			game.helpers_first_limit.erase(item)
 		else:
 			game.helpers_first_limit[item] = limit
+		# D1054 (the owner: "made more than required: it should leave the priority list and reset to 0"): a limit set at
+		# or under what it has made already is reached now: off the list, its count back to 0
+		if limit > 0 and made_first(game, item) >= limit:
+			game.helpers_first.erase(item)
+			game.helpers_first_limit.erase(item)
+			game.helpers_first_made.erase(item)
+			game.notify()
+			return BackendResult.accept("", {"on": false, "off": true, "limit": limit, "list": game.helpers_first.duplicate()})
 	game.notify()
 	return BackendResult.accept("", {"on": on, "list": game.helpers_first.duplicate()})
 

@@ -10746,7 +10746,12 @@ func _until_box(id: String) -> SpinBox:
 	until.get_line_edit().focus_mode = Control.FOCUS_ALL
 	until.select_all_on_focus = true
 	until.value_changed.connect(func(v: float) -> void:
-		await ask(&"set_helpers_first", {"item": id, "on": true, "limit": int(v)})
+		if not game.helpers_first.has(id):  # (D1054: already off the list: a late edit never puts it back)
+			return
+		var r: BackendResult = await ask(&"set_helpers_first", {"item": id, "on": true, "limit": int(v)})
+		if r.accepted and bool(r.data.get("off", false)):
+			var it: ItemData = game.items.get(StringName(id)) as ItemData
+			hud.toast(tr("%s reached its limit (%d): off the helpers' first list.") % [tr(it.display_name) if it != null else id, int(r.data.limit)])
 		_refresh_window())
 	return until
 
