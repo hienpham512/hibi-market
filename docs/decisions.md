@@ -10711,3 +10711,6 @@ only clicking or holding animates it; it drops materials while clearing, but far
 - Materials: an object paid only when cleared, after 40–400 swings; now bits of its main good (1–2) fall at a quarter,
   half and three quarters ("+N" flying to the storehouse), and the haul at the end is half as much again (HAUL 1.5).
 Mountain tests pass; not run in the game.
+D1070/D1073 checked (tools/smoke/d1073_mountain_work.gd, a copy of the owner's save): hovering a bush shows its ring and
+it stays still; quick clicks bring the tool down on it; cleared, +6 yomogi (bits on the way and the haul); after the
+last click the ring moved to the object under the mouse (hover), as meant.
