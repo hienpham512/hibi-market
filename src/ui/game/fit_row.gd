@@ -46,6 +46,8 @@ func _notification(what: int) -> void:
 	fit_child_in_rect(c, Rect2(Vector2.ZERO, Vector2(w, maxf(need.y, size.y / s))))
 	c.pivot_offset = Vector2.ZERO
 	c.scale = Vector2(s, s)
-	if not is_equal_approx(s, _scale):
+	# (D1058: the owner's crash, signal 11 in fit_child_in_rect: asking to be measured again from inside the sort could
+	# flip the scale back and forth and recurse until the stack ran out; now only a real change, after the sort)
+	if absf(s - _scale) > 0.01:
 		_scale = s
-		update_minimum_size()
+		update_minimum_size.call_deferred()

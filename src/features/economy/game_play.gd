@@ -6370,7 +6370,8 @@ func _process(delta: float) -> void:
 		hud.set_customers(mk.visitors.walking.size() if mk != null and mk.visitors != null else 0)  # (polish-02 #19)
 	if p is ForestBase:
 		_show_orchard(p)  # (its gathering spots smaller while they grow back)
-		_show_forest_crew(p)  # (D1056: the gatherers at work there)
+		if p.place_id == &"forest":  # (D1056: the gatherers at work there; D1058: the forest only, not the mountain or island)
+			_show_forest_crew(p)
 	if p is FarmBase:
 		_board_marker(p)
 	if p is FarmBase:
@@ -14839,6 +14840,10 @@ var _forest_crew: Dictionary = {}  # who -> MarketCharacter
 func _show_forest_crew(p: PlaceBase) -> void:
 	for who: Variant in _forest_crew.keys():
 		var c0: MarketCharacter = _forest_crew[who]
+		if is_instance_valid(c0) and c0.get_parent() != p:  # (D1058: made in another place: made again here)
+			c0.queue_free()
+			_forest_crew.erase(who)
+			continue
 		var st0: String = GatherHelper.status(game, String(who)) if game.staff.has(String(who)) else "gone"
 		if String((game.staff.get(String(who), {}) as Dictionary).get("job", "")) != "gather" or st0 in ["contract_over", "no_contract", "gone"]:
 			if is_instance_valid(c0):

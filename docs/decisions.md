@@ -10578,3 +10578,11 @@ notification in the list, and a floating icon over the building". The Land deeds
 dot while their paper waits (_deed_ready, _permit_ready); the notification list says so once for each one ready (the
 deed's, D712, now again for the next deed; the permit's new), opening the town hall on its tab; and over the town hall
 floats the waiting paper's picture (deed first, then permit), like the other ready markers. Parsed; not run.
+
+## D1058 — A window-layout crash fixed; the gatherers only in the forest (17 Dec 2026)
+The owner: "still don't see the staff in the forest gathering". The run at 13:42 had crashed (signal 11) in
+FitRow._notification (D929) at fit_child_in_rect: the row asked to be measured again from inside its own sort, and a
+scale that flips between two values recursed until the stack ran out. It now re-measures after the sort and only for a
+real change (over 1%). And the gatherers (D1056) were drawn by the forest's refresh, which the mountain and the island
+share (their places are built on the forest's): seen first on the mountain they stayed there; now only the forest
+draws them, and one made elsewhere is made again in the forest. Parsed; not run.
