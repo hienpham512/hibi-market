@@ -10162,3 +10162,16 @@ the nose to the tail (the head nearly still, the body curving, the tail sweeping
 sweeps). FishingCast._swim drives it from how fast the shadow moves: quick, wide strokes on its way and in a lunge,
 slow fin beats hovering at the bait. Its fade in and out is the shader's alpha. Not run here: the owner checks it
 (if the wave is at the head instead of the tail, the strip's UVs run the other way: flip `t` in the shader).
+
+## D1002 — Priorities: the helpers grow their crops and buy the seeds (17 Dec 2026)
+The owner: "goods in priority, e.g. crops: the helper buys the seeds himself when there are none; a good in priority
+that needs crops: no crops, plant them; no seeds, buy them". Before, a marked crop's seeds were bought only when the
+crop keeper had nothing at all to sow, and a marked good's crops were never asked for (only crops were planted; the
+factory keeper grew ingredients only when no workshop could make anything).
+- GamePlay._priority_crop_needs: the marked goods as crops (a marked crop itself; a marked good's recipe crops short of
+  two batches, and one step further for a made ingredient it lacks).
+- The crop keeper: those crops first in what it sows; on a bare plot, a priority crop with no seeds has them bought
+  first (_priority_seed_to_buy: sowable now, the coins for one), before sowing anything else.
+- The factory keeper: the marked good's workshop first; when it can't make it, its crops grown first (_grow_for:
+  harvested, sown, seeds bought when out), before the other workshops.
+Not run here: the owner checks it.

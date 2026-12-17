@@ -9872,7 +9872,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			# (D407: the factories' ingredients and the orders' crops, shared 70 / 30 by the weighted scheduler when a
 			# plot is sown; ripe plots are harvested first whatever they grow)
 			var want_orders: Dictionary = {}  # (D419: the orders are the order keeper's)
-			var want_factory: Dictionary = _first_wants().merged(_factory_crop_needs(farm))  # (D817: the marked goods first)
+			# (D817: the marked goods first; D1002: a marked good's crops too, before anything else)
+			var want_factory: Dictionary = _priority_crop_needs().merged(_first_wants()).merged(_factory_crop_needs(farm))
 			var want: Dictionary = want_factory.merged(want_orders)
 			var plots: Array[int] = []
 			for i: int in farm.layout.pieces.size():
@@ -9908,6 +9909,18 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
 					if rt.accepted:
+						return
+				elif g < 0.0 and not (k == PlacePiece.Kind.FIELD and game.is_untilled(key)) \
+						and not _priority_seed_to_buy(k == PlacePiece.Kind.PADDY).is_empty():
+					# D1002 (the owner: "a crop in priority: the helper buys its seeds himself when there are none; a good in
+					# priority that needs crops: none stored, plant them; no seeds, buy them"): a priority crop with no
+					# seeds: bought first, before sowing anything else
+					var pri: String = _priority_seed_to_buy(k == PlacePiece.Kind.PADDY)
+					var pit: ItemData = game.items.get(StringName(pri)) as ItemData
+					var pn: int = mini(SEED_PACK, game.coins / maxi(1, pit.seed_cost))
+					var rp: BackendResult = await _staff_ask(&"buy_seeds", {"crop": pri, "count": pn}, who)
+					if rp.accepted:
+						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (pit.seed_cost * pn))
 						return
 				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) == "" \
 						and _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want) != "":
@@ -10077,6 +10090,17 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				if _recipes_for(ws0).any(func(rc: RecipeData) -> bool: return game.helpers_first.has(String(rc.output))):
 					shops.erase(ws0)
 					shops.push_front(ws0)
+			# D1002: a marked good its workshop can't make for want of crops: those crops grown first (their seeds bought
+			# when there are none), before the other workshops are kept
+			var pri_need: Dictionary = _priority_crop_needs()
+			if not pri_need.is_empty():
+				for ws1: String in shops:
+					if _recipes_for(ws1).any(func(rc: RecipeData) -> bool: return game.helpers_first.has(String(rc.output))):
+						if await _keep_workshop(who, ws1, farm):
+							return
+						if await _grow_for(who, farm, pri_need):
+							return
+						break
 			var start: int = int(_factory_turn.get(who, 0))
 			for k: int in shops.size():
 				var ws: String = shops[(start + k) % shops.size()]
@@ -10540,6 +10564,42 @@ func _first_toggle(id: String) -> Button:
 
 
 ## D817: the goods marked for the helpers to do first, as a want list (item -> 1), in the order they were marked.
+## D1002: the crops the marked goods need, in their order: a marked crop itself; a marked good made from crops, those
+## of its recipe short of two batches (and, one step further, the crops of a made ingredient it lacks).
+func _priority_crop_needs() -> Dictionary:
+	var out: Dictionary = {}
+	for id: Variant in game.helpers_first:
+		_crops_for(String(id), 0, out)
+	return out
+
+
+func _crops_for(id: String, depth: int, out: Dictionary) -> void:
+	var it: ItemData = game.items.get(StringName(id)) as ItemData
+	if it == null or depth > 2:
+		return
+	if it.kind == ItemData.Kind.CROP:
+		if not out.has(id):
+			out[id] = 1
+		return
+	for rv: Variant in game.recipes.values():
+		var rc := rv as RecipeData
+		if rc == null or String(rc.output) != id or rc.unlock_level > game.level:
+			continue
+		for input: Variant in rc.inputs:
+			if game.count(StringName(String(input))) < 2 * int(rc.inputs[input]):
+				_crops_for(String(input), depth + 1, out)
+		return
+
+
+## D1002: a priority crop to buy seeds of for this kind of plot: sowable now, none held, the coins for one ("" if none).
+func _priority_seed_to_buy(paddy: bool) -> String:
+	for id: Variant in _priority_crop_needs():
+		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if _sowable(it, paddy) and int(game.seeds.get(String(id), 0)) <= 0 and it.seed_cost > 0 and game.coins >= it.seed_cost:
+			return String(id)
+	return ""
+
+
 func _first_wants() -> Dictionary:
 	var out: Dictionary = {}
 	for id: Variant in game.helpers_first:
