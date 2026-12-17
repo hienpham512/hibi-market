@@ -10371,3 +10371,8 @@ farm's Bamboo grove already gives 2 bamboo each picking (its "also", with its sh
 only for fruit. Now for any good a tree gives (its fruit or its "also"): "Grows on the Bamboo grove: plant one on your
 farm, then pick it" (to the tree), its sapling at Tama's (Trees, build mode: D972) and how many a picking gives.
 Parsed; not run.
+
+## D1034 — The homes smaller (17 Dec 2026)
+The owner: "reduce all the houses' size, they are too big". The four homes (townhouse, shop house, garden house, corner
+house: the machiya) are drawn at 0.8 (BuildPieceData.model_scale, D795), their half-cell footprint fitted to it; homes
+already placed shrink on the next load. The ryokan (a service) is unchanged. Not run.

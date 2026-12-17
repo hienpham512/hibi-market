@@ -8,6 +8,7 @@ id = &"corner_house"
 display_name = "Corner house"
 category = 7
 size = Vector2i(2, 3)
+model_scale = 0.8
 models = PackedStringArray("res://assets/models/world/town_machiya_d.glb")
 cost = 200
 unlock_level = 3
