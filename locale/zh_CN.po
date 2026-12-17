@@ -4788,6 +4788,9 @@ msgstr "今天可能来"
 msgid "Likes: %s"
 msgstr "喜欢：%s"
 
+msgid "Limit reached: the helpers go on with the rest"
+msgstr "已达上限：帮手转去做其他事"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "听，河边街上孩子们在笑。好久没听到了。"
 
@@ -8220,6 +8223,9 @@ msgstr "番所"
 msgid "The harvest goes to your storehouse."
 msgstr "收获会放进仓库。"
 
+msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
+msgstr "在库存达到这个数量之前，帮手会优先做它（0：不限）"
+
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "雇用费只付一次。之后每个游戏日（24分钟）付一次工资，在你游戏时的午夜支付；在你解雇之前他们会一直留下。"
 
@@ -9008,6 +9014,9 @@ msgstr "小镇等级更高时解锁。"
 
 msgid "Unlocks at level %d"
 msgstr "等级 %d 解锁"
+
+msgid "Until"
+msgstr "直到"
 
 msgid "Up to"
 msgstr "最多"
@@ -10001,6 +10010,9 @@ msgstr "库存 %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "库存 %d ・ 货架上 %d"
+
+msgid "stored %d / %d"
+msgstr "库存 %d / %d"
 
 msgid "sweet treats"
 msgstr "甜点"

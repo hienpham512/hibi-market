@@ -4788,6 +4788,9 @@ msgstr "Сегодня, вероятно"
 msgid "Likes: %s"
 msgstr "Любит: %s"
 
+msgid "Limit reached: the helpers go on with the rest"
+msgstr "Предел достигнут: помощники переходят к остальному"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Слышите? На речной улице смеются дети. Давно такого не было."
 
@@ -8220,6 +8223,9 @@ msgstr "Сторожевой пост"
 msgid "The harvest goes to your storehouse."
 msgstr "Урожай отправляется на склад."
 
+msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
+msgstr "Помощники делают это первым, пока на складе не станет столько (0: без предела)"
+
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "Плата за найм вносится один раз. Дальше — плата за каждый игровой день (24 минуты), в полночь, пока вы играете; работник остаётся, пока вы его не отпустите."
 
@@ -9008,6 +9014,9 @@ msgstr "Откроется на более высоком уровне горо�
 
 msgid "Unlocks at level %d"
 msgstr "Открывается на уровне %d"
+
+msgid "Until"
+msgstr "До"
 
 msgid "Up to"
 msgstr "До"
@@ -10001,6 +10010,9 @@ msgstr "на складе %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "на складе %d · на полках %d"
+
+msgid "stored %d / %d"
+msgstr "на складе %d / %d"
 
 msgid "sweet treats"
 msgstr "сладости"

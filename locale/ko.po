@@ -4788,6 +4788,9 @@ msgstr "오늘 올 것 같은 손님"
 msgid "Likes: %s"
 msgstr "좋아하는 것: %s"
 
+msgid "Limit reached: the helpers go on with the rest"
+msgstr "한도 도달: 일꾼이 다른 일을 해요"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "들어 봐요. 강변 거리에서 아이들이 웃고 있어요. 정말 오랜만이네요."
 
@@ -8220,6 +8223,9 @@ msgstr "파수소"
 msgid "The harvest goes to your storehouse."
 msgstr "수확물은 창고로 가요."
 
+msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
+msgstr "창고가 이만큼 찰 때까지 일꾼이 먼저 해요 (0: 한도 없음)"
+
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "고용비는 한 번만 냅니다. 그 뒤로는 게임 하루(24분)마다 급여를, 플레이하는 동안 자정에 냅니다. 내보내기 전까지 계속 일해요."
 
@@ -9008,6 +9014,9 @@ msgstr "마을 레벨이 오르면 열려요."
 
 msgid "Unlocks at level %d"
 msgstr "레벨 %d에 열려요"
+
+msgid "Until"
+msgstr "까지"
 
 msgid "Up to"
 msgstr "최대"
@@ -10001,6 +10010,9 @@ msgstr "창고 %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "창고 %d · 진열 %d"
+
+msgid "stored %d / %d"
+msgstr "창고 %d / %d"
 
 msgid "sweet treats"
 msgstr "과자"

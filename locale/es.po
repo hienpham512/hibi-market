@@ -4788,6 +4788,9 @@ msgstr "Probables hoy"
 msgid "Likes: %s"
 msgstr "Le gusta: %s"
 
+msgid "Limit reached: the helpers go on with the rest"
+msgstr "Límite alcanzado: los ayudantes siguen con lo demás"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Escucha: niños riendo en la calle del río. Hacía mucho tiempo."
 
@@ -8220,6 +8223,9 @@ msgstr "El puesto de guardia"
 msgid "The harvest goes to your storehouse."
 msgstr "La cosecha va a tu almacén."
 
+msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
+msgstr "Los ayudantes lo hacen primero hasta tener tantos en el almacén (0: sin límite)"
+
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "La cuota de contratación se paga una vez. Después, un sueldo cada día de juego (24 minutos), pagado a medianoche mientras juegas; se quedan hasta que los despidas."
 
@@ -9008,6 +9014,9 @@ msgstr "Se desbloquea con un nivel de pueblo más alto."
 
 msgid "Unlocks at level %d"
 msgstr "Se desbloquea en el nivel %d"
+
+msgid "Until"
+msgstr "Hasta"
 
 msgid "Up to"
 msgstr "Hasta"
@@ -10001,6 +10010,9 @@ msgstr "en almacén %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "en almacén %d · en estantes %d"
+
+msgid "stored %d / %d"
+msgstr "en almacén %d / %d"
 
 msgid "sweet treats"
 msgstr "dulces"

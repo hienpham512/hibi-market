@@ -4877,7 +4877,30 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			off.pressed.connect(func() -> void:
 				await ask(&"set_helpers_first", {"item": id2, "on": false})
 				_refresh_window())
-			_priority_row(w, id2, tr(it2.display_name), tr("stored %d") % game.count(it2.id), Color(UiPanel.TEXT, 0.7), off)
+			# D1003 (the owner: "a limit for the priority goods"): until the storehouse holds this many (0: no limit)
+			var limit_row := HBoxContainer.new()
+			limit_row.add_theme_constant_override(&"separation", 6)
+			limit_row.add_child(_plain(tr("Until"), 10, Color(UiPanel.TEXT, 0.75)))
+			var until := SpinBox.new()
+			until.min_value = 0
+			until.max_value = PriorityRules.FIRST_LIMIT_MOST
+			until.step = 5
+			until.value = int(game.helpers_first_limit.get(id2, 0))
+			until.custom_minimum_size = Vector2(96, 30)
+			until.tooltip_text = tr("The helpers do it first until the storehouse holds this many (0: no limit)")
+			until.get_line_edit().focus_mode = Control.FOCUS_ALL
+			until.select_all_on_focus = true
+			until.value_changed.connect(func(v: float) -> void:
+				await ask(&"set_helpers_first", {"item": id2, "on": true, "limit": int(v)})
+				_refresh_window())
+			limit_row.add_child(until)
+			limit_row.add_child(off)
+			var lim: int = int(game.helpers_first_limit.get(id2, 0))
+			var status: String = (tr("stored %d") % game.count(it2.id)) if lim <= 0 else (tr("stored %d / %d") % [game.count(it2.id), lim])
+			if PriorityRules.first_done(game, id2):
+				status += "  ·  " + tr("Limit reached: the helpers go on with the rest")
+			_priority_row(w, id2, tr(it2.display_name), status, UiStyle.GOOD if PriorityRules.first_done(game, id2) else Color(UiPanel.TEXT, 0.7),
+				limit_row)
 	if (pick.is_empty() or pick == g_make) and not jobs.is_empty():
 		_section_title(w, g_make)
 		for e: Array in jobs:
@@ -9867,6 +9890,7 @@ func _deliver_staff_orders(only: String) -> void:
 
 
 func _helper_work(who: String, job: String, farm: FarmBase) -> void:
+	_first_turn += 1  # (D1003: each turn starts from the next marked good)
 	match job:
 		"fields":
 			# (D407: the factories' ingredients and the orders' crops, shared 70 / 30 by the weighted scheduler when a
@@ -10087,18 +10111,21 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			if shops.is_empty():
 				return
 			for ws0: String in shops.duplicate():  # (D817: a workshop making a marked good first)
-				if _recipes_for(ws0).any(func(rc: RecipeData) -> bool: return game.helpers_first.has(String(rc.output))):
+				if _recipes_for(ws0).any(func(rc: RecipeData) -> bool: return PriorityRules.active_first(game).has(String(rc.output))):
 					shops.erase(ws0)
 					shops.push_front(ws0)
 			# D1002: a marked good its workshop can't make for want of crops: those crops grown first (their seeds bought
 			# when there are none), before the other workshops are kept
+			# (D1003: the marked goods in turn: this turn's first one's workshop)
 			var pri_need: Dictionary = _priority_crop_needs()
-			if not pri_need.is_empty():
+			var turn_first: Array = _first_in_turn()
+			if not turn_first.is_empty():
+				var lead: String = String(turn_first[0])
 				for ws1: String in shops:
-					if _recipes_for(ws1).any(func(rc: RecipeData) -> bool: return game.helpers_first.has(String(rc.output))):
+					if _recipes_for(ws1).any(func(rc: RecipeData) -> bool: return String(rc.output) == lead):
 						if await _keep_workshop(who, ws1, farm):
 							return
-						if await _grow_for(who, farm, pri_need):
+						if not pri_need.is_empty() and await _grow_for(who, farm, pri_need):
 							return
 						break
 			var start: int = int(_factory_turn.get(who, 0))
@@ -10520,7 +10547,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 	var pick: RecipeData = null
 	var kind: String = ""
 	for recipe0: RecipeData in makeable:  # (D817: a good marked for the helpers comes first)
-		if game.helpers_first.has(String(recipe0.output)):
+		if PriorityRules.active_first(game).has(String(recipe0.output)):
 			pick = recipe0
 			break
 	for k: Variant in (_weighted_order(who, FACTORY_WEIGHTS) if pick == null else []):
@@ -10568,7 +10595,7 @@ func _first_toggle(id: String) -> Button:
 ## of its recipe short of two batches (and, one step further, the crops of a made ingredient it lacks).
 func _priority_crop_needs() -> Dictionary:
 	var out: Dictionary = {}
-	for id: Variant in game.helpers_first:
+	for id: Variant in _first_in_turn():
 		_crops_for(String(id), 0, out)
 	return out
 
@@ -10600,9 +10627,23 @@ func _priority_seed_to_buy(paddy: bool) -> String:
 	return ""
 
 
+## D1003 (the owner: "several priorities share, better"): the marked goods still first, starting from a different one
+## each helper turn (round robin): the crop keeper sows and buys for each in turn, the factory keeper keeps each one's
+## workshop in turn; a good past its limit is left out.
+var _first_turn: int = 0
+
+
+func _first_in_turn() -> Array:
+	var active: Array = PriorityRules.active_first(game)
+	if active.size() < 2:
+		return active
+	var at: int = _first_turn % active.size()
+	return active.slice(at) + active.slice(0, at)
+
+
 func _first_wants() -> Dictionary:
 	var out: Dictionary = {}
-	for id: Variant in game.helpers_first:
+	for id: Variant in _first_in_turn():
 		out[String(id)] = 1
 	return out
 

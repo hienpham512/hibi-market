@@ -4788,6 +4788,9 @@ msgstr "今日来そう"
 msgid "Likes: %s"
 msgstr "好きなもの：%s"
 
+msgid "Limit reached: the helpers go on with the rest"
+msgstr "上限に達しました：手伝いは他の仕事に移ります"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "ほら、川沿いの通りで子どもたちが笑っている。久しぶりだな。"
 
@@ -8220,6 +8223,9 @@ msgstr "番所"
 msgid "The harvest goes to your storehouse."
 msgstr "収穫は蔵に入ります。"
 
+msgid "The helpers do it first until the storehouse holds this many (0: no limit)"
+msgstr "倉庫がこの数になるまで手伝いが優先します（0：上限なし）"
+
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "雇い入れ料は一度だけ。その後はゲームの一日（24分）ごとに給金を、遊んでいる間の真夜中に払います。辞めさせるまで働きます。"
 
@@ -9008,6 +9014,9 @@ msgstr "町のレベルが上がると解放されます。"
 
 msgid "Unlocks at level %d"
 msgstr "レベル%dで解放"
+
+msgid "Until"
+msgstr "まで"
 
 msgid "Up to"
 msgstr "上限"
@@ -10001,6 +10010,9 @@ msgstr "蔵に%d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "蔵に%d ・ 棚に%d"
+
+msgid "stored %d / %d"
+msgstr "倉庫 %d / %d"
 
 msgid "sweet treats"
 msgstr "お菓子"

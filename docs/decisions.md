@@ -10175,3 +10175,15 @@ factory keeper grew ingredients only when no workshop could make anything).
 - The factory keeper: the marked good's workshop first; when it can't make it, its crops grown first (_grow_for:
   harvested, sown, seeds bought when out), before the other workshops.
 Not run here: the owner checks it.
+
+## D1003 — Several priorities share; a limit for each (17 Dec 2026)
+The owner (on how several "helpers first" goods are handled: the first marked took every free plot and the factory
+keeper kept the first one's workshop): "sharing is better, and a limit for a priority good would be nice".
+- Sharing: GamePlay._first_in_turn: the marked goods still first, starting from the next one each helper turn (round
+  robin): the crop keeper sows and buys seeds for each in turn; the factory keeper keeps this turn's first one's
+  workshop (and grows its crops when it can't make it).
+- A limit: set_helpers_first {item, on, limit} (0: none, at most 999; GameState.helpers_first_limit, saved). Past it
+  (the storehouse holds that many) the good stays marked but is left out (PriorityRules.active_first) until it holds
+  less again. The Priorities window's "Helpers first" rows: "Until" (a number box), "stored N / limit", "Limit
+  reached: the helpers go on with the rest".
+Not run here: the owner checks it.

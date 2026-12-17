@@ -41,6 +41,20 @@ func register(backend: LocalBackend) -> void:
 ## sows it first, the animal keeper feeds its pens first, the factory keeper makes it first, the orchard keeper picks
 ## its trees first. Any good the farm can grow or make, growing or not.
 const HELPERS_FIRST_MOST: int = 12
+const FIRST_LIMIT_MOST: int = 999
+
+
+## D1003: the marked goods still first: those under their limit (or with none), in the order they were marked.
+static func active_first(state: GameState) -> Array:
+	return state.helpers_first.filter(func(id: Variant) -> bool:
+		var limit: int = int(state.helpers_first_limit.get(String(id), 0))
+		return limit <= 0 or state.count(StringName(String(id))) < limit)
+
+
+## D1003: a marked good's limit reached (it waits, marked, until the storehouse holds less again).
+static func first_done(state: GameState, id: String) -> bool:
+	var limit: int = int(state.helpers_first_limit.get(id, 0))
+	return limit > 0 and state.count(StringName(id)) >= limit
 
 
 func _set_helpers_first(r: BackendRequest) -> BackendResult:
@@ -54,6 +68,15 @@ func _set_helpers_first(r: BackendRequest) -> BackendResult:
 		game.helpers_first.append(item)
 	elif not on:
 		game.helpers_first.erase(item)
+		game.helpers_first_limit.erase(item)
+	# D1003 (the owner: "a limit for a priority good would be nice"): {limit}: first until the storehouse holds that
+	# many (0: no limit)
+	if on and r.payload.has("limit"):
+		var limit: int = clampi(int(r.payload.limit), 0, FIRST_LIMIT_MOST)
+		if limit <= 0:
+			game.helpers_first_limit.erase(item)
+		else:
+			game.helpers_first_limit[item] = limit
 	game.notify()
 	return BackendResult.accept("", {"on": on, "list": game.helpers_first.duplicate()})
 
