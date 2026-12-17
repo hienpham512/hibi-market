@@ -10154,3 +10154,11 @@ my eyes". The float's night light (D896: white-green, energy 2.6, range 5 m) is 
 0.55; energy 0.9, range 4.2 m: still a pool for the shadows) with no shine on the water (specular 0); the rod tip's
 light 2.2 → 0.7 (no specular) and its glow ×3 → ×1.3 at night. The fish shadows stay darker at night (D896). Not run
 here: the owner checks it.
+
+## D1001 — The fish shadow swims like a fish (17 Dec 2026)
+The owner: "make the fish shadow's tail and body move like a real fish swimming". The shadow (D711's blurred fish, a
+flat quad that only wobbled as a whole) is now a strip of 18 rows bent by fish_shadow.gdshader: a wave running from
+the nose to the tail (the head nearly still, the body curving, the tail sweeping widest, a little shorter as it
+sweeps). FishingCast._swim drives it from how fast the shadow moves: quick, wide strokes on its way and in a lunge,
+slow fin beats hovering at the bait. Its fade in and out is the shader's alpha. Not run here: the owner checks it
+(if the wave is at the head instead of the tail, the strip's UVs run the other way: flip `t` in the shader).

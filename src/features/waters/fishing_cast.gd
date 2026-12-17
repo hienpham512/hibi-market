@@ -272,8 +272,26 @@ func _process(delta: float) -> void:
 	_draw_line()
 	if _phase == "bite" and _t - _bite_at > BITE_WINDOW:
 		_end("late")
-	if _shadow != null and _shadow.visible and _phase in ["approach", "nibble"]:  # (its tail sways as it swims)
-		_shadow.rotation.y += sin(_t * 7.0) * 0.004
+	_swim(delta)
+
+
+## D1001: the shadow swims: how fast it moves sets its beat (quick strokes on its way, slow fins hovering at the bait)
+## and how wide its tail sweeps; a sudden dash (a lunge, a bite) beats hardest.
+func _swim(delta: float) -> void:
+	if _shadow == null or not _shadow.visible or delta <= 0.0:
+		_swim_last = Vector3.INF
+		return
+	var at: Vector3 = _shadow.global_position
+	var speed: float = 0.0 if _swim_last == Vector3.INF else (at - _swim_last).length() / delta
+	_swim_last = at
+	_swim_speed = lerpf(_swim_speed, speed, minf(1.0, delta * 6.0))
+	var k: float = maxf(0.2, _scale())
+	var pace: float = clampf(_swim_speed / (k * 2.5), 0.0, 1.0)  # (0 hovering, 1 swimming hard)
+	_swim_phase = fmod(_swim_phase + delta * lerpf(4.0, 15.0, pace), TAU * 100.0)
+	var mat := _shadow.material_override as ShaderMaterial
+	if mat != null:
+		mat.set_shader_parameter(&"phase", _swim_phase)
+		mat.set_shader_parameter(&"amp", lerpf(0.05, 0.16, pace))
 
 
 # --- the fish ---------------------------------------------------------------------------------------------------------
@@ -287,10 +305,10 @@ func _approach() -> void:
 	_shadow.global_position = Vector3(start.x, LookDev.WATER_LEVEL + 0.012, start.z)
 	_face(_float.global_position)
 	_shadow.visible = true
-	var mat := _shadow.material_override as StandardMaterial3D
-	mat.albedo_color.a = 0.0
+	var mat := _shadow.material_override as ShaderMaterial
+	mat.set_shader_parameter(&"alpha", 0.0)
 	var t := create_tween()
-	t.tween_property(mat, "albedo_color:a", lerpf(0.5, 0.85, _night), 0.8)  # (D896: darker at night, against the lit water)
+	t.tween_property(mat, "shader_parameter/alpha", lerpf(0.5, 0.85, _night), 0.8)  # (D896: darker at night, against the lit water)
 	# (D858: it swims in on a curve, round the bait, its head along its way, then turns to it)
 	var centre: Vector3 = _float_holder.global_position
 	var sweep: float = _rng.randf_range(0.7, 1.4) * (1.0 if _rng.randf() < 0.5 else -1.0)
@@ -403,7 +421,7 @@ func _end(result: String) -> void:
 		var away: Vector3 = _shadow.global_position + (_shadow.global_position - _float.global_position).normalized() * 3.0
 		var t := create_tween()
 		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.6)
-		t.parallel().tween_property(_shadow.material_override, "albedo_color:a", 0.0, 0.6)
+		t.parallel().tween_property(_shadow.material_override, "shader_parameter/alpha", 0.0, 0.6)
 	if result in ["perfect", "good"]:  # (D873: the rod yanked up and held high, the fish fighting, then let down)
 		var pull := create_tween()
 		pull.tween_property(self, "_rod_pitch", 0.85, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -651,16 +669,17 @@ func _face(at: Vector3) -> void:
 
 func _make_shadow() -> MeshInstance3D:
 	var m := MeshInstance3D.new()
-	var q := QuadMesh.new()
+	var q := PlaneMesh.new()  # (D1001: in thin strips along it, so it bends as it swims)
 	var k: float = _scale()
 	q.size = Vector2(k * 0.6, k * 1.95)  # (long along its swimming way: its body, then its tail)
-	q.orientation = PlaneMesh.FACE_Y
+	q.subdivide_depth = 18
+	q.subdivide_width = 2
 	m.mesh = q
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = _fish_shape()
-	mat.albedo_color = Color(0.03, 0.08, 0.12, 0.0)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADOW_SHADER
+	mat.set_shader_parameter(&"shape", _fish_shape())
+	mat.set_shader_parameter(&"alpha", 0.0)
+	mat.set_shader_parameter(&"half_width", k * 0.3)
 	mat.render_priority = 2
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -668,6 +687,10 @@ func _make_shadow() -> MeshInstance3D:
 
 
 static var _fish: ImageTexture
+const SHADOW_SHADER: Shader = preload("res://src/features/waters/fish_shadow.gdshader")
+var _swim_phase: float = 0.0
+var _swim_speed: float = 0.0
+var _swim_last: Vector3 = Vector3.INF
 
 
 ## D711 (the owner: "the shadow before looked fine: just add a tail, blurry so it looks real"): the old soft oval (a
