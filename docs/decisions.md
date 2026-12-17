@@ -10113,3 +10113,10 @@ The owner's screenshot (Priority order: Ichigo daifuku): "a max button next to t
 MakePicker: Max beside + (as many as the storehouse has what it takes for, in the recipe's steps, up to the most). After
 Order: the "You received" card (StateDiff: what it gave and paid, Instant), or "Priority order placed: ready in …" with
 what it took (a timed order). _reward_card takes an optional title. Not run here: the owner tests it in the editor.
+
+## D996 — A staff card: the hiring fee once, the next wage's clock (17 Dec 2026)
+The owner's screenshot ("Contract: 21:37 left · Hired for 750 · 25 a day"): "hiring already prepays a period: why does it
+still count 24 minutes?". The hire price was never a prepaid period: a one-time fee, then a wage each game day (24
+real minutes, paid at midnight; none while the game is closed, D992). The owner chose to keep that and make it clear:
+the card says "Next wage (25) in 21:37" and "Hiring fee 750 (once)", and its note says how it works. Not run here: the
+owner tests it in the editor.

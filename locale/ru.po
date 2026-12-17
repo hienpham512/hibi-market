@@ -2235,9 +2235,6 @@ msgstr "Поздравляем!"
 msgid "Continue"
 msgstr "Продолжить"
 
-msgid "Contract: %s left"
-msgstr "Контракт: осталось %s"
-
 msgid "Controls"
 msgstr "Управление"
 
@@ -4044,14 +4041,14 @@ msgstr "Нанять работников"
 msgid "Hired"
 msgstr "Нанятые"
 
-msgid "Hired for %d銭 · %d a day"
-msgstr "Наём %d銭 · %d в день"
-
 msgid "Hired: %d days left."
 msgstr "Нанят: осталось %d дн."
 
 msgid "Hiring"
 msgstr "Найм"
+
+msgid "Hiring fee %d銭 (once)"
+msgstr "Плата за найм %d銭 (один раз)"
 
 msgid "Hiro"
 msgstr "Хиро"
@@ -5403,6 +5400,9 @@ msgstr "Следующий участок: %s · каждый купленный
 msgid "Next to restore"
 msgstr "Следующее к восстановлению"
 
+msgid "Next wage (%d銭) in %s"
+msgstr "Следующая плата (%d銭) через %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
@@ -6116,9 +6116,6 @@ msgstr "Устричные плоты: жемчуг; работа помощни
 
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "На рисовых полях растёт только рис. Ещё полей: «Строить» на ферме → «Земля»."
-
-msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
-msgstr "Оплата каждый день в полночь; контракт продлевается сам, пока вы не отпустите."
 
 msgid "Pale chub"
 msgstr "Бледный голавль"
@@ -8216,6 +8213,9 @@ msgstr "Сторожевой пост"
 
 msgid "The harvest goes to your storehouse."
 msgstr "Урожай отправляется на склад."
+
+msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
+msgstr "Плата за найм вносится один раз. Дальше — плата за каждый игровой день (24 минуты), в полночь, пока вы играете; работник остаётся, пока вы его не отпустите."
 
 msgid "The homes are full: build another home."
 msgstr "Дома заполнены: постройте ещё один."

@@ -2235,9 +2235,6 @@ msgstr "축하합니다!"
 msgid "Continue"
 msgstr "이어하기"
 
-msgid "Contract: %s left"
-msgstr "계약: %s 남음"
-
 msgid "Controls"
 msgstr "조작"
 
@@ -4044,14 +4041,14 @@ msgstr "직원 고용"
 msgid "Hired"
 msgstr "고용됨"
 
-msgid "Hired for %d銭 · %d a day"
-msgstr "고용 %d銭 · 하루 %d"
-
 msgid "Hired: %d days left."
 msgstr "고용 중: %d일 남음."
 
 msgid "Hiring"
 msgstr "고용"
+
+msgid "Hiring fee %d銭 (once)"
+msgstr "고용비 %d銭 (한 번)"
 
 msgid "Hiro"
 msgstr "히로"
@@ -5403,6 +5400,9 @@ msgstr "다음 구획: %s · 살 때마다 다음이 비싸져요"
 msgid "Next to restore"
 msgstr "다음 복원 장소"
 
+msgid "Next wage (%d銭) in %s"
+msgstr "다음 급여(%d銭)까지 %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
@@ -6116,9 +6116,6 @@ msgstr "굴 뗏목: 진주; 도우미의 '해녀' 일."
 
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "논에는 벼만 자라요. 논을 늘리려면 농장에서 건설 → 땅."
-
-msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
-msgstr "매일 자정에 급여를 지급해요. 내보내기 전까지 계약은 자동으로 이어져요."
 
 msgid "Pale chub"
 msgstr "피라미"
@@ -8216,6 +8213,9 @@ msgstr "파수소"
 
 msgid "The harvest goes to your storehouse."
 msgstr "수확물은 창고로 가요."
+
+msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
+msgstr "고용비는 한 번만 냅니다. 그 뒤로는 게임 하루(24분)마다 급여를, 플레이하는 동안 자정에 냅니다. 내보내기 전까지 계속 일해요."
 
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."

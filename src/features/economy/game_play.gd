@@ -11087,10 +11087,12 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	# polish-03 #23 (the owner: "Details: role, speed, price, contract time, work done in the last 24 min")
 	facts.add_child(Icons.amount("person", tr(String(STAFF_TABS[int(d.role)][1])), 24.0))
 	facts.add_child(Icons.amount("star", tr("Speed ×%.2f") % MarketRules.staff_speed(game, who), 24.0))
-	facts.add_child(Icons.amount("clock", tr("Contract: %s left") % _time(MarketRules.contract_left(game)), 24.0))
-	facts.add_child(Icons.amount("coin", Money.t(tr("Hired for %d銭 · %d a day")) % [d.hire_cost, d.wage], 24.0))
+	# D996 (the owner: "hiring already prepays a period: why does it still count 24 minutes?"; chose to keep the fee and
+	# the wage and make it clear): the hire price is a one-time fee, the clock counts to the next day's wage
+	facts.add_child(Icons.amount("clock", Money.t(tr("Next wage (%d銭) in %s")) % [d.wage, _time(MarketRules.contract_left(game))], 24.0))
+	facts.add_child(Icons.amount("coin", Money.t(tr("Hiring fee %d銭 (once)")) % d.hire_cost, 24.0))
 	w.row(facts)
-	w.note(tr("Paid day by day at midnight; the contract renews by itself until you let them go."))
+	w.note(tr("The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."))
 	var log: Array = MarketRules.work_log(game, who)
 	var sums: Dictionary = {}  # "action|item" -> count, in the order first done
 	for e: Variant in log:

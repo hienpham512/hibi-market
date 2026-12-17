@@ -2235,9 +2235,6 @@ msgstr "Chúc mừng!"
 msgid "Continue"
 msgstr "Tiếp tục"
 
-msgid "Contract: %s left"
-msgstr "Hợp đồng: còn %s"
-
 msgid "Controls"
 msgstr "Điều khiển"
 
@@ -4044,14 +4041,14 @@ msgstr "Thuê nhân viên"
 msgid "Hired"
 msgstr "Đã thuê"
 
-msgid "Hired for %d銭 · %d a day"
-msgstr "Thuê %d銭 · %d mỗi ngày"
-
 msgid "Hired: %d days left."
 msgstr "Đã thuê: còn %d ngày."
 
 msgid "Hiring"
 msgstr "Thuê người"
+
+msgid "Hiring fee %d銭 (once)"
+msgstr "Phí thuê %d銭 (một lần)"
 
 msgid "Hiro"
 msgstr "Hiro"
@@ -5403,6 +5400,9 @@ msgstr "Ô tiếp theo: %s · mỗi ô mua làm ô sau đắt hơn"
 msgid "Next to restore"
 msgstr "Nơi sửa tiếp theo"
 
+msgid "Next wage (%d銭) in %s"
+msgstr "Lương tiếp theo (%d銭) sau %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
@@ -6116,9 +6116,6 @@ msgstr "Bè hàu: ngọc trai; công việc người giúp Thợ lặn."
 
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "Ruộng lúa chỉ trồng lúa. Thêm ruộng: Xây ở trang trại, rồi Đất."
-
-msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
-msgstr "Trả lương mỗi ngày lúc nửa đêm; hợp đồng tự gia hạn cho đến khi bạn cho nghỉ."
 
 msgid "Pale chub"
 msgstr "Cá mại"
@@ -8216,6 +8213,9 @@ msgstr "Trạm canh"
 
 msgid "The harvest goes to your storehouse."
 msgstr "Thu hoạch sẽ vào kho."
+
+msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
+msgstr "Phí thuê chỉ trả một lần. Sau đó trả lương mỗi ngày trong game (24 phút), vào nửa đêm khi bạn đang chơi; họ ở lại cho đến khi bạn cho nghỉ."
 
 msgid "The homes are full: build another home."
 msgstr "Nhà đã đầy: hãy xây thêm nhà."

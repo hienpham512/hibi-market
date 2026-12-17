@@ -2235,9 +2235,6 @@ msgstr "おめでとうございます！"
 msgid "Continue"
 msgstr "つづきから"
 
-msgid "Contract: %s left"
-msgstr "契約：残り %s"
-
 msgid "Controls"
 msgstr "操作"
 
@@ -4044,14 +4041,14 @@ msgstr "スタッフを雇う"
 msgid "Hired"
 msgstr "雇用中"
 
-msgid "Hired for %d銭 · %d a day"
-msgstr "雇用%d銭 · 1日%d"
-
 msgid "Hired: %d days left."
 msgstr "雇用中：あと%d日。"
 
 msgid "Hiring"
 msgstr "雇い入れ"
+
+msgid "Hiring fee %d銭 (once)"
+msgstr "雇い入れ料 %d銭（一度だけ）"
 
 msgid "Hiro"
 msgstr "ヒロ"
@@ -5403,6 +5400,9 @@ msgstr "次の区画：%s · 買うたびに次が少し高くなります"
 msgid "Next to restore"
 msgstr "次に修復する場所"
 
+msgid "Next wage (%d銭) in %s"
+msgstr "次の給金（%d銭）まで %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "次：列に%d枠、%d%%速く"
 
@@ -6116,9 +6116,6 @@ msgstr "牡蠣の筏：真珠。手伝いの「海女」の仕事。"
 
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "田んぼで育つのは米だけ。田んぼを増やすには農場で「建てる」→「土地」。"
-
-msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
-msgstr "毎日真夜中に支払い。辞めてもらうまで契約は自動で続きます。"
 
 msgid "Pale chub"
 msgstr "オイカワ"
@@ -8216,6 +8213,9 @@ msgstr "番所"
 
 msgid "The harvest goes to your storehouse."
 msgstr "収穫は蔵に入ります。"
+
+msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
+msgstr "雇い入れ料は一度だけ。その後はゲームの一日（24分）ごとに給金を、遊んでいる間の真夜中に払います。辞めさせるまで働きます。"
 
 msgid "The homes are full: build another home."
 msgstr "家がいっぱいです。もう一軒建てましょう。"

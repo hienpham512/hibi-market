@@ -2235,9 +2235,6 @@ msgstr "¡Enhorabuena!"
 msgid "Continue"
 msgstr "Continuar"
 
-msgid "Contract: %s left"
-msgstr "Contrato: quedan %s"
-
 msgid "Controls"
 msgstr "Controles"
 
@@ -4044,14 +4041,14 @@ msgstr "Contratar personal"
 msgid "Hired"
 msgstr "Contratados"
 
-msgid "Hired for %d銭 · %d a day"
-msgstr "Contratación %d銭 · %d al día"
-
 msgid "Hired: %d days left."
 msgstr "Contratado: quedan %d días."
 
 msgid "Hiring"
 msgstr "Contrataciones"
+
+msgid "Hiring fee %d銭 (once)"
+msgstr "Cuota de contratación %d銭 (una vez)"
 
 msgid "Hiro"
 msgstr "Hiro"
@@ -5403,6 +5400,9 @@ msgstr "Siguiente parcela: %s · cada compra encarece la siguiente"
 msgid "Next to restore"
 msgstr "Siguiente por restaurar"
 
+msgid "Next wage (%d銭) in %s"
+msgstr "Próximo sueldo (%d銭) en %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
 
@@ -6116,9 +6116,6 @@ msgstr "Balsas de ostras: perlas; el trabajo de ayudante Buceador."
 
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "Los arrozales solo dan arroz. Más arrozales: Construir en la granja, luego Terreno."
-
-msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
-msgstr "Se paga cada día a medianoche; el contrato se renueva solo hasta que lo despidas."
 
 msgid "Pale chub"
 msgstr "Cacho pálido"
@@ -8216,6 +8213,9 @@ msgstr "El puesto de guardia"
 
 msgid "The harvest goes to your storehouse."
 msgstr "La cosecha va a tu almacén."
+
+msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
+msgstr "La cuota de contratación se paga una vez. Después, un sueldo cada día de juego (24 minutos), pagado a medianoche mientras juegas; se quedan hasta que los despidas."
 
 msgid "The homes are full: build another home."
 msgstr "Las casas están llenas: construye otra."
