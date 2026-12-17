@@ -10485,3 +10485,8 @@ a horned red oni mask, an iron-glazed tokkuri with its cup, a tall yuzu bottle w
 white edge. Reviewed on a contact sheet beside their siblings (docs/screenshots/d1045_new_goods.png, local); six
 redrawn after the first look (gyoza wrappers, rolls, matcha, prawns, arrow, parasol). The TEMPORARY sibling pictures
 (Icons.SAME_PICTURE, D1045) are gone.
+
+## D1048 — The daruma's blank eye outlined (17 Dec 2026)
+The owner (the daruma's picture): "where is the other eye?". A daruma is sold with one eye blank (painted in when the
+wish comes true), so it keeps one pupil; but the blank eye was white on the white face and vanished. Both eyes now
+have an ink rim (tools/blender/item_icons_real.py daruma3), re-rendered.

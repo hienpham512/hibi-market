@@ -5228,6 +5228,10 @@ def daruma3():
     ball("Face", 0.055, (0, -0.07, 0.12), rgb(246, 236, 220), sc=(1.0, 0.45, 0.9))
     for sx in (-1, 1):
         ball(f"Eye{sx}", 0.016, (sx * 0.022, -0.094, 0.13), rgb(250, 250, 250), sc=(1, 0.4, 1))
+        # (D1048, the owner: "where is the other eye?": a daruma is sold with one eye blank, painted in when the wish comes
+        # true; the blank one is outlined in ink so it reads as an eye, not as more white face)
+        _tube(f"EyeRim{sx}", [(sx * 0.022 + math.cos(a) * 0.017, -0.1, 0.13 + math.sin(a) * 0.017) for a in [t * math.tau / 20 for t in range(21)]],
+              [0.0022] * 21, rgb(24, 22, 22), ring=6, cap=False)
         _tube(f"Brow{sx}", [(sx * 0.008, -0.095, 0.155), (sx * 0.035, -0.09, 0.16)], [0.004, 0.003], rgb(20, 20, 20), ring=6)
         _tube(f"Moustache{sx}", [(sx * 0.004, -0.098, 0.104), (sx * 0.03, -0.092, 0.098)], [0.004, 0.002], rgb(20, 20, 20), ring=6)
     ball("Pupil", 0.009, (-0.022, -0.1, 0.13), rgb(20, 20, 20), sc=(1, 0.4, 1))
