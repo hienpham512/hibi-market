@@ -6309,6 +6309,14 @@ func _process(delta: float) -> void:
 						made = MarketRules.animal_product(game, "fish_pond", i)
 						break
 			_marker(node, made, 3.6 if String(slot.id) != "fish_pond" else 2.0, "", false, true)
+			# D1014 (the owner: "light glowing to all the factories and animal pens"): goods ready to collect, an
+			# animal's product ready: the ripe crops' twinkling stars over it too
+			var base_id: String = MarketRules.base_of(String(slot.id))
+			var pen_ready: bool = false
+			if MarketRules.ANIMALS.has(base_id) and base_id != "fish_pond":
+				for ai: int in MarketRules.pen(game, String(slot.id)).size():
+					pen_ready = pen_ready or MarketRules.animal_state(game, String(slot.id), ai) == "ready"
+			_ready_sparkle(node, not made.is_empty() or pen_ready)
 		var fb := p as FarmBase
 		if fb != null and fb.life != null:  # (each animal: what it wants when hungry, its product when ready: D97)
 			for id: String in MarketRules.ANIMALS:
@@ -6533,6 +6541,27 @@ func _crop_scene(crop: String, stage: int) -> PackedScene:
 	if not _crop_scenes.has(path):
 		_crop_scenes[path] = load(path) as PackedScene if ResourceLoader.exists(path) else null
 	return _crop_scenes[path]
+
+
+## D1014: the ripe crops' twinkling stars (RipeSparkle, D141) over a tree, a bush, a flower bed, a workshop or a pen
+## while what it gives is ready; made once, sized to the thing (over its top, as wide as it is), then shown or hidden.
+func _ready_sparkle(node: Node3D, on: bool) -> void:
+	var sp := node.get_node_or_null("ReadySparkle") as Node3D
+	if not on:
+		if sp != null:
+			sp.visible = false
+		return
+	if sp == null:
+		var size: Vector3 = PlaceBase._size_of(node)
+		if size.y < 0.4:
+			return  # (its model not in yet: sized on the next turn)
+		sp = RipeSparkle.new()
+		sp.name = "ReadySparkle"
+		var k: float = clampf(maxf(size.x, size.z) / 1.4, 1.0, 4.0)
+		sp.scale = Vector3.ONE * k
+		sp.position = Vector3(0, maxf(0.0, size.y - 0.9 * k), 0)  # (the stars just over its top)
+		node.add_child(sp)
+	sp.visible = true
 
 
 ## D153: a paddy's rice clumps (3 rows of 4) in the new crops' style.
@@ -9348,6 +9377,9 @@ func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
 	var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
 	if t == null:
 		return
+	# D1014 (the owner: "the trees, bushes and flowers glow like the crops ready to harvest"): its fruit ready to pick
+	# (no care wanted first): the ripe crops' twinkling stars over it
+	_ready_sparkle(holder, MarketRules.fruit_progress(game, key) >= 1.0 and MarketRules.care_needed(game, key).is_empty())
 	var tree_node := holder.get_node_or_null("Tree") as Node3D
 	if tree_node == null or String(tree_node.get_meta(&"tree", "")) != String(t.id):
 		if tree_node != null:

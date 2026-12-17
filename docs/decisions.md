@@ -10249,3 +10249,10 @@ gathered twice a second; each frame one walking into another's room (each one's 
 gently aside; only the walker is moved (one sitting, queueing or serving keeps its spot; two walkers share the push); a
 grid of 1.6 m cells keeps it cheap; only in the place shown. Not run here: the owner checks it (a new class: the editor
 registers it on its first scan).
+
+## D1014 — Trees, bushes, flowers, factories and pens twinkle when ready (17 Dec 2026)
+The owner: "light glowing on all the factories", "on all the animal pens", "like the crops ready to harvest, on all the
+trees, bushes and flowers". GamePlay._ready_sparkle: the ripe crops' twinkling stars (RipeSparkle, D141), sized to the
+thing and over its top, while what it gives is ready: a tree, bush or flower bed whose fruit can be picked (no care
+wanted first), a farm workshop with goods to collect, a pen with an animal's product ready. Taken as the "ready" glow,
+like the crops (not lights at night). Not run here: the owner checks it.
