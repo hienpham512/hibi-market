@@ -993,6 +993,9 @@ msgstr "Lana d'angora"
 msgid "Animal goods"
 msgstr "Prodotti animali"
 
+msgid "Animal keeper"
+msgstr "Custode degli animali"
+
 msgid "Animal pens"
 msgstr "Recinti"
 
@@ -2348,6 +2351,9 @@ msgstr "Creature"
 
 msgid "Cricket cage"
 msgstr "Gabbia per grilli"
+
+msgid "Crop keeper"
+msgstr "Custode dei campi"
 
 msgid "Crop land"
 msgstr "Terreno coltivabile"
@@ -6167,6 +6173,9 @@ msgstr "Frutteto"
 
 msgid "Orchard eye"
 msgstr "Occhio del frutteto"
+
+msgid "Orchard keeper"
+msgstr "Custode del frutteto"
 
 msgid "Order"
 msgstr "Ordina"

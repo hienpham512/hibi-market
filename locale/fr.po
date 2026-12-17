@@ -993,6 +993,9 @@ msgstr "Laine angora"
 msgid "Animal goods"
 msgstr "Produits animaux"
 
+msgid "Animal keeper"
+msgstr "Soigneur des animaux"
+
 msgid "Animal pens"
 msgstr "Enclos"
 
@@ -2348,6 +2351,9 @@ msgstr "Créatures"
 
 msgid "Cricket cage"
 msgstr "Cage à grillons"
+
+msgid "Crop keeper"
+msgstr "Gardien des cultures"
 
 msgid "Crop land"
 msgstr "Terres cultivables"
@@ -6167,6 +6173,9 @@ msgstr "Verger"
 
 msgid "Orchard eye"
 msgstr "Œil du verger"
+
+msgid "Orchard keeper"
+msgstr "Gardien du verger"
 
 msgid "Order"
 msgstr "Commander"

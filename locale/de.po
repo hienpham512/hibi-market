@@ -993,6 +993,9 @@ msgstr "Angorawolle"
 msgid "Animal goods"
 msgstr "Tierprodukte"
 
+msgid "Animal keeper"
+msgstr "Tierpfleger"
+
 msgid "Animal pens"
 msgstr "Tiergehege"
 
@@ -2348,6 +2351,9 @@ msgstr "Tiere"
 
 msgid "Cricket cage"
 msgstr "Grillenkäfig"
+
+msgid "Crop keeper"
+msgstr "Feldhüter"
 
 msgid "Crop land"
 msgstr "Ackerland"
@@ -6167,6 +6173,9 @@ msgstr "Obstgarten"
 
 msgid "Orchard eye"
 msgstr "Obstgartenblick"
+
+msgid "Orchard keeper"
+msgstr "Obstgartenhüter"
 
 msgid "Order"
 msgstr "Bestellen"

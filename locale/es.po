@@ -993,6 +993,9 @@ msgstr "Lana de angora"
 msgid "Animal goods"
 msgstr "Productos animales"
 
+msgid "Animal keeper"
+msgstr "Cuidador de animales"
+
 msgid "Animal pens"
 msgstr "Corrales"
 
@@ -2348,6 +2351,9 @@ msgstr "Criaturas"
 
 msgid "Cricket cage"
 msgstr "Jaula de grillos"
+
+msgid "Crop keeper"
+msgstr "Cuidador de cultivos"
 
 msgid "Crop land"
 msgstr "Tierra de cultivo"
@@ -6167,6 +6173,9 @@ msgstr "Huerto"
 
 msgid "Orchard eye"
 msgstr "Ojo del huerto"
+
+msgid "Orchard keeper"
+msgstr "Cuidador del huerto"
 
 msgid "Order"
 msgstr "Encargar"

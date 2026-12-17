@@ -993,6 +993,9 @@ msgstr "安哥拉毛"
 msgid "Animal goods"
 msgstr "动物产品"
 
+msgid "Animal keeper"
+msgstr "动物饲养员"
+
 msgid "Animal pens"
 msgstr "畜栏"
 
@@ -2348,6 +2351,9 @@ msgstr "生物"
 
 msgid "Cricket cage"
 msgstr "鸣虫笼"
+
+msgid "Crop keeper"
+msgstr "农田管理员"
 
 msgid "Crop land"
 msgstr "耕地"
@@ -6167,6 +6173,9 @@ msgstr "果园"
 
 msgid "Orchard eye"
 msgstr "果园之眼"
+
+msgid "Orchard keeper"
+msgstr "果园管理员"
 
 msgid "Order"
 msgstr "下单"

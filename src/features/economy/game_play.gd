@@ -11215,6 +11215,9 @@ const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lant
 const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumo", "No job", "Fields", "Orchard", "Animals",  # i18n
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing",  # i18n
 	"Delivery", "Factory keeper", "Order keeper", "Order taker"]  # i18n
+## D1097: JOB_NAMES' names, for the translation files (its keys are ids, not words).
+const _WORDS_JOBS: Array = ["Crop keeper", "Orchard keeper", "Animal keeper", "Charcoal grill", "Sushi bench",  # i18n
+	"Noodle stall", "Smokehouse", "Fisher"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard": "Orchard keeper", "animals": "Animal keeper", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
 	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",

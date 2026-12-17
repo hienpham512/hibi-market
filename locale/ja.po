@@ -993,6 +993,9 @@ msgstr "アンゴラの毛"
 msgid "Animal goods"
 msgstr "動物の品"
 
+msgid "Animal keeper"
+msgstr "動物の世話係"
+
 msgid "Animal pens"
 msgstr "家畜小屋"
 
@@ -2348,6 +2351,9 @@ msgstr "生き物"
 
 msgid "Cricket cage"
 msgstr "鈴虫かご"
+
+msgid "Crop keeper"
+msgstr "畑の世話係"
 
 msgid "Crop land"
 msgstr "畑"
@@ -6167,6 +6173,9 @@ msgstr "果樹園"
 
 msgid "Orchard eye"
 msgstr "果樹園の目"
+
+msgid "Orchard keeper"
+msgstr "果樹園の世話係"
 
 msgid "Order"
 msgstr "注文する"

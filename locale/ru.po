@@ -993,6 +993,9 @@ msgstr "Ангорская шерсть"
 msgid "Animal goods"
 msgstr "Продукты животных"
 
+msgid "Animal keeper"
+msgstr "Смотритель животных"
+
 msgid "Animal pens"
 msgstr "Загоны"
 
@@ -2348,6 +2351,9 @@ msgstr "Существа"
 
 msgid "Cricket cage"
 msgstr "Клетка для сверчков"
+
+msgid "Crop keeper"
+msgstr "Смотритель полей"
 
 msgid "Crop land"
 msgstr "Пашня"
@@ -6167,6 +6173,9 @@ msgstr "Сад"
 
 msgid "Orchard eye"
 msgstr "Глаз садовника"
+
+msgid "Orchard keeper"
+msgstr "Смотритель сада"
 
 msgid "Order"
 msgstr "Заказать"

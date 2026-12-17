@@ -993,6 +993,9 @@ msgstr "Len angora"
 msgid "Animal goods"
 msgstr "Sản phẩm vật nuôi"
 
+msgid "Animal keeper"
+msgstr "Người chăm thú"
+
 msgid "Animal pens"
 msgstr "Chuồng thú"
 
@@ -2348,6 +2351,9 @@ msgstr "Sinh vật"
 
 msgid "Cricket cage"
 msgstr "Lồng dế"
+
+msgid "Crop keeper"
+msgstr "Người chăm ruộng"
 
 msgid "Crop land"
 msgstr "Đất trồng trọt"
@@ -6167,6 +6173,9 @@ msgstr "Vườn cây"
 
 msgid "Orchard eye"
 msgstr "Mắt vườn cây"
+
+msgid "Orchard keeper"
+msgstr "Người chăm vườn cây"
 
 msgid "Order"
 msgstr "Đặt"

@@ -10904,3 +10904,9 @@ its front-right cell (21, 26) was the main street's first stone tile (D985's one
 spot round it. On the owner's save left was refused (a building needs a path at its front, and left of the hall there
 is none), so it went one cell north: no tile under it, the street ending at its front
 (tools/smoke/d1096_town_hall_cells.gd: the cell map and a shot). Tests pass.
+
+## D1097 — Job names translated (18 Dec 2026)
+The owner's screenshot (Vietnamese): "Animal keeper", "Orchard keeper" in English on the job cards. JOB_NAMES' names
+were never collected for the translation files (its lines had no `# i18n` marker; its keys are ids, so the marker can't
+go there). A `_WORDS_JOBS` list carries its names; "Crop keeper", "Orchard keeper", "Animal keeper" (the three missing)
+translated in all 9 languages.

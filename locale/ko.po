@@ -993,6 +993,9 @@ msgstr "앙고라 털"
 msgid "Animal goods"
 msgstr "동물 산물"
 
+msgid "Animal keeper"
+msgstr "동물 관리인"
+
 msgid "Animal pens"
 msgstr "동물 우리"
 
@@ -2348,6 +2351,9 @@ msgstr "생물"
 
 msgid "Cricket cage"
 msgstr "방울벌레 바구니"
+
+msgid "Crop keeper"
+msgstr "밭 관리인"
 
 msgid "Crop land"
 msgstr "밭"
@@ -6167,6 +6173,9 @@ msgstr "과수원"
 
 msgid "Orchard eye"
 msgstr "과수원의 눈"
+
+msgid "Orchard keeper"
+msgstr "과수원 관리인"
 
 msgid "Order"
 msgstr "주문"
