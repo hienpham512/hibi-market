@@ -12753,6 +12753,23 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 		r.add_child(words)
 		w.row(r)
 	_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
+	var prio_item: ItemData = game.items.get(StringName(String(t.get("item", "")))) as ItemData
+	if String(t.kind) == "sell_item" and prio_item != null:
+		# D994 (the owner: "a tip: put it in priority, first, clickable, for the selling tasks"; then "put this above the
+		# sale tip"): the helpers grow or make it first; a click opens Priorities on its tab, its card blinking
+		var prio_row := HBoxContainer.new()
+		prio_row.add_theme_constant_override(&"separation", 10)
+		var prio_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
+		prio_head.custom_minimum_size = Vector2(66, 0)
+		prio_row.add_child(prio_head)
+		var prio_b: Button = UiStyle.button(tr("Make it a priority: your helpers grow or make it first") + "  →", 11)
+		prio_b.icon = Icons.best("star")
+		prio_b.add_theme_constant_override(&"icon_max_width", 22)
+		var prio_tab: int = _prio_tab_of(prio_item)
+		var prio_name: String = tr(prio_item.display_name)
+		prio_b.pressed.connect(func() -> void: open_priority(prio_tab, prio_name))
+		prio_row.add_child(prio_b)
+		w.row(prio_row)
 	if String(t.kind) in ["sell_item", "sell_family", "sell_any"]:  # (D987, the owner: "a tip on this kind of task: put the item on sale, it sells faster")
 		var tip_row := HBoxContainer.new()
 		tip_row.add_theme_constant_override(&"separation", 10)
@@ -13396,24 +13413,6 @@ func _where_to_sell(w: CatalogWindow, id: String) -> void:
 		have.add_child(how)
 	have.set_meta(&"no_card", true)
 	w.row(have)
-	# D994 (the owner: "a tip here: put it in priority, first, clickable, for the selling tasks"): the helpers grow or
-	# make it first; a click opens Priorities on its tab, its card blinking
-	var sell_item: ItemData = game.items.get(StringName(id)) as ItemData
-	if sell_item != null:
-		var tip_row := HBoxContainer.new()
-		tip_row.add_theme_constant_override(&"separation", 10)
-		var tip_head: Label = UiStyle.label(tr("Tip"), 10, Color("ffd27a"))
-		tip_head.custom_minimum_size = Vector2(66, 0)
-		tip_row.add_child(tip_head)
-		var prio_b: Button = UiStyle.button(tr("Make it a priority: your helpers grow or make it first") + "  →", 11)
-		prio_b.icon = Icons.best("star")
-		prio_b.add_theme_constant_override(&"icon_max_width", 22)
-		var prio_tab: int = _prio_tab_of(sell_item)
-		var prio_name: String = tr(sell_item.display_name)
-		prio_b.pressed.connect(func() -> void: open_priority(prio_tab, prio_name))
-		tip_row.add_child(prio_b)
-		tip_row.set_meta(&"no_card", true)
-		w.row(tip_row)
 	_where_to_make(w, id)
 
 

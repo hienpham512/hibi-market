@@ -10105,5 +10105,5 @@ farm's open grass went from #48682b toward a sunlit leaf green. Seen: tools/smok
 The owner's screenshot ("In your storehouse: 0 → plant your seeds and harvest"): "a tip here: put it in priority,
 first, clickable, for the selling tasks". Under the storehouse line of a "sell a good" challenge, a Tip with a button
 "Make it a priority: your helpers grow or make it first →" opening Priorities on the good's tab (crops, orchard,
-workshops, animals or the market), its card blinking (GamePlay._prio_tab_of, shared with D879's line). Seen:
+workshops, animals or the market), its card blinking (GamePlay._prio_tab_of, shared with D879's line), above the sale tip (the owner: "put this above"). Seen:
 tools/smoke/d987_sale_tip.gd (Sell 11 Hōjicha).

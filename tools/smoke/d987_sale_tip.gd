@@ -32,7 +32,7 @@ func _process(_d: float) -> bool:
 		print("TASK ", tasks[at].kind if not tasks.is_empty() else "none")
 		pl.play.open_day_task_guide(at)
 	if frame == 270:
-		pl.play._window._scroll.scroll_vertical = 260
+		pl.play._window._scroll.scroll_vertical = 120
 	if frame == 300:
 		root.get_texture().get_image().save_png("res://docs/screenshots/d987_sale_tip.png")
 		print("SHOT done")
