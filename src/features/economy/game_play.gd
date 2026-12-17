@@ -4880,6 +4880,8 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			# D1003 (the owner: "a limit for the priority goods"): until the storehouse holds this many (0: no limit)
 			var limit_row := HBoxContainer.new()
 			limit_row.add_theme_constant_override(&"separation", 6)
+			limit_row.alignment = BoxContainer.ALIGNMENT_END
+			limit_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			limit_row.add_child(_plain(tr("Until"), 10, Color(UiPanel.TEXT, 0.75)))
 			var until := SpinBox.new()
 			until.min_value = 0
@@ -4887,6 +4889,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			until.step = 5
 			until.value = int(game.helpers_first_limit.get(id2, 0))
 			until.custom_minimum_size = Vector2(96, 30)
+			until.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # (the owner: "too tall": its own height, not the row's)
 			until.tooltip_text = tr("The helpers do it first until the storehouse holds this many (0: no limit)")
 			until.get_line_edit().focus_mode = Control.FOCUS_ALL
 			until.select_all_on_focus = true
