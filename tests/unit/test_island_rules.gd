@@ -20,7 +20,7 @@ func test_island_restoration() -> void:
 	game.coins = 100000
 	assert_eq((ask.call(&"island_restore", {"place": "landing"}) as BackendResult).error, &"locked", "the ship first (D832)")
 	game.fox = 200
-	for id: String in ["plank", "rope", "stone", "clay", "bamboo", "chochin_lantern", "iron_ore", "nail"]:
+	for id: String in ["plank", "rope", "stone", "clay", "bamboo", "candle", "iron_ore", "nail"]:
 		game.add_item(StringName(id), 200)
 	assert_true((ask.call(&"island_charter", {}) as BackendResult).accepted, "the ship chartered at the ticket office")
 	assert_true(IslandRules.can_go(game), "the island open")

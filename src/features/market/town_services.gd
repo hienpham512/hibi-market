@@ -66,7 +66,7 @@ const TETSU_OWN_ODDS: Array[float] = [86.0, 12.5, 1.3, 0.2, 0.0]
 
 const TETSU_LEVEL_COST: Array[int] = [0, 0, 800, 2000]  # (to level 2, to level 3)
 const TETSU_NIGHT_FOX: int = 30
-const TETSU_NIGHT_ITEMS: Dictionary = {"wood": 20, "plank": 10, "rope": 10, "iron_ore": 10, "chochin_lantern": 2}
+const TETSU_NIGHT_ITEMS: Dictionary = {"wood": 20, "plank": 10, "rope": 10, "iron_ore": 10, "candle": 2}  # (D1050: candles, not shop-made lanterns)
 
 
 static func tetsu_at_work(state: GameState, part: String) -> bool:

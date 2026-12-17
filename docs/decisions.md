@@ -10499,3 +10499,11 @@ The owner: "continue, try to run again" (the tests after D1047: 471 passed, 4 fa
   icons not in its tables (restored at once): it only writes its own now.
 - Market: D1024 lifted a path tile from under anything placed on it, so a lantern or toro at a path's edge (D300)
   removed the path: small decorations and pieces in a cell's quarter leave the path.
+
+## D1050 — Nothing asks for a good made at a shop (17 Dec 2026)
+The owner: "for the upgrades' needs, don't use anything made at a shop: Tetsu's night fishing asks for paper lanterns,
+which can't be put in the storehouse". A good made only at a shop as it is bought (62 of them: a stall recipe, no
+workshop one) is never stored, so three costs could never be paid: Tetsu's night fishing (2 paper lanterns), the
+island's lighthouse lamp (4) and islet shrine (2). Each now asks for as many candles (the farm's candle workshop, from
+beeswax). tests/unit/test_economy_check.gd test_nothing_asks_for_a_shop_made_good: no recipe, Tetsu's night fishing or
+island place asks for one (the island test's stock gives candles now). Tests pass.
