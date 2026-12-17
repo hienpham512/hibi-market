@@ -10432,3 +10432,8 @@ inventory". GameState.helpers_first_made (saved): set to 0 when a good is marked
 PriorityRules.active_first / first_done read it instead of the storehouse; changing the number keeps the count. The
 row says "made N / limit". Goods marked before this start at 0. Anything coming in counts (a harvest, a making, and also
 a reward or a purchase of it). Parsed; not run.
+
+## D1043 — The catch card closes on a click outside (17 Dec 2026)
+The owner's screenshot (the "Caught!" card): "this pop-up can close by a click outside". An exception to D1011 for the
+catch card only: a left click on the shade around it closes it (after 0.4 s, so the reeling click can't), as do ✕ and
+Esc/Space/Enter/E; a click on the card itself does nothing. Parsed; not run.
