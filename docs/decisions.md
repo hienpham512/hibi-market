@@ -10883,3 +10883,9 @@ The owner: "when the gathering helper is resting, show the status resting like t
 (D476, the farm helpers' tag over the head) now covers the forest's gatherers too (GatherHelper.rest_left while his
 status is resting); the tag's making moved to _rest_tag. Checked on the owner's save (tools/smoke/d1093_gather_rest_tag.gd:
 "Resting · 0:22", shown).
+
+## D1094 — The place's developer menu never opens in play (18 Dec 2026)
+The owner's screenshot (Farm: Morning / Golden hour / Night / Live time, Characters, Cast test): "this should not show to
+the player; the day always starts at 7 AM". PlaceMenu was hidden in play, but H toggled it, and H is also the game's
+"Hide the interface" key, so hiding the UI opened it. In play (a game) it now never opens; H toggles it only in the
+look-dev scenes.

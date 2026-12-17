@@ -72,7 +72,7 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: get_tree().change_scene_to_file(path))
 		tools.add_child(b)
 	box.add_child(UiStyle.label(tr("H hides this menu"), 8, UiStyle.MUTED))
-	_panel.visible = place.game == null  # (in play this is a developer menu: H shows it)
+	_panel.visible = place.game == null  # (in play this developer menu never shows: D1094)
 
 
 func _store_row(slot: BuildingSlot) -> Control:
@@ -165,5 +165,9 @@ func open_book() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	# (D1094, the owner: "this mustn't show to the player: the day always starts at 7 AM": in play it never opens; H
+	# works only in the look-dev scenes, without a game)
+	if place != null and place.game != null:
+		return
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_H:
 		_panel.visible = not _panel.visible
