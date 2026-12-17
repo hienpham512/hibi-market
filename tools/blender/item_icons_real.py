@@ -7052,6 +7052,523 @@ def _island_fish_maker(kind):
 
 ALL.update({k_: _island_fish_maker(k_) for k_ in _ISLAND_FISH})
 
+
+# === D1045 (the owner: "a lot of shops sell just 1-2 products: at least 3 each"): the 21 new shop goods, made the
+# realistic way like their siblings (real parts, every surface patterned), each told apart from its sibling at a glance --
+
+def ebi_gyoza_i():
+    """Shrimp gyoza (har gow style): steamed, translucent pleated wrappers flushed pink by the prawn inside, a red tail
+    peeking from each, on a bamboo steamer's slatted base."""
+    rnd = _plant_start(10451)
+    pat(cyl("Steamer", 0.17, 0.05, (0, 0, 0.025), rgb(206, 170, 110), verts=48), "grain", axis="z")
+    pat(cyl("SteamerIn", 0.155, 0.004, (0, 0, 0.051), rgb(190, 156, 100), verts=48), "fibre")
+    for k_ in range(7):
+        box(f"Slat{k_}", (0.3, 0.012, 0.004), (0, -0.09 + k_ * 0.03, 0.055), rgb(214, 182, 124), bevel=0.001)
+    z = 0.056
+    for i, (x, y, yaw) in enumerate(((-0.07, -0.04, 0.3), (0.06, -0.05, -0.2), (0.0, 0.05, 0.1), (0.09, 0.05, 0.5))):
+        o = ball(f"Wrap{i}", 0.042, (x, y, z + 0.022), rgb(242, 206, 196), sc=(1.15, 0.8, 0.7), bump=0.03, seed=i)
+        o["vgrad"] = [*rgb(236, 150, 128), *rgb(248, 226, 218), z, z + 0.045]
+        for k_ in range(3):  # (the prawn's pink bands showing through the thin wrapper)
+            t = -0.022 + k_ * 0.022
+            ball(f"Prawn{i}{k_}", 0.014, (x + math.cos(yaw) * t, y + math.sin(yaw) * t - 0.024, z + 0.022), rgb(236, 130, 106), sc=(1.2, 0.35, 0.7))
+        o.rotation_euler = (0, 0, yaw)
+        pat(o, "mottle", amp=0.08, f=60.0)
+        for k_ in range(5):  # (the fine pleats on its crest)
+            t = -0.03 + k_ * 0.015
+            rod(f"Pleat{i}{k_}", (x + math.cos(yaw) * t, y + math.sin(yaw) * t, z + 0.046), (x + math.cos(yaw) * t + 0.006, y + math.sin(yaw) * t - 0.008, z + 0.036),
+                0.003, rgb(248, 234, 228))
+        for k_ in (-1, 1):
+            leaf(f"Tail{i}{k_}", (x + math.cos(yaw) * 0.044, y + math.sin(yaw) * 0.044, z + 0.026), yaw + k_ * 0.35, 0.5, 0.035, 0.022, rgb(226, 72, 44), bend=0.2)
+    _plant_finish("ebi_gyoza")
+
+
+def harumaki_i():
+    """Spring rolls: three golden crackling rolls on a white plate, one cut open showing purple carrot and cabbage
+    shreds, a little dish of dark sauce."""
+    rnd = _plant_start(10452)
+    z = plate(0.17, GLAZE_WHITE)
+    for i, (y, ln) in enumerate(((-0.07, 0.19), (0.0, 0.19), (0.07, 0.1))):
+        x0 = -0.1
+        o = cyl(f"Roll{i}", 0.026, ln, (x0 + ln / 2, y, z + 0.026), rgb(214, 150, 66), verts=24, rot=(0, math.pi / 2, 0))
+        pat(o, "char", f=90.0, charc=(0.6, 0.36, 0.12))
+        bpy.context.view_layer.update()
+        grains(f"Blisters{i}", surface_points(o, 70, rnd, above=z + 0.02), 0.0035, rgb(226, 168, 80), rnd, jitter=0.25)
+        for sx in (0, 1):
+            ball(f"End{i}{sx}", 0.026, (x0 + ln * sx, y, z + 0.026), rgb(196, 128, 50), sc=(0.35, 1, 1))
+    cx = 0.0  # (the cut one's open face: the filling)
+    pat(cyl("Cut", 0.024, 0.004, (cx + 0.002, 0.07, z + 0.026), rgb(236, 222, 190), verts=24, rot=(0, math.pi / 2, 0)), "mottle")
+    for k_ in range(14):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.016)
+        c = (rgb(120, 50, 120), rgb(200, 220, 150), rgb(236, 150, 60))[k_ % 3]
+        box(f"Shred{k_}", (0.004, 0.006, 0.0025), (cx + 0.005, 0.07 + math.cos(a) * d, z + 0.026 + math.sin(a) * d), c, bevel=0.0005)
+    pat(lath("Dish", [(0.0, 0.0), (0.03, 0.0), (0.04, 0.015), (0.037, 0.016)], (0.12, 0.09, z), GLAZE_INDIGO, verts=32), "glaze")
+    pat(cyl("Sauce", 0.035, 0.003, (0.12, 0.09, z + 0.012), rgb(80, 36, 20), verts=24), "mottle")
+    _plant_finish("harumaki")
+
+
+def _shaved_ice(rnd, syrup, extra=None):
+    """A cut-glass bowl heaped with shaved ice, its top soaked with syrup and a drizzle of condensed milk."""
+    pat(lath("Cup", [(0.0, 0.0), (0.04, 0.0), (0.045, 0.03), (0.1, 0.1), (0.096, 0.1)], (0, 0, 0), rgb(210, 226, 236), verts=48),
+        "glaze", rim=0.1)
+    for k_ in range(12):  # (its cut facets)
+        a = k_ * math.tau / 12
+        rod(f"Facet{k_}", (math.cos(a) * 0.045, math.sin(a) * 0.045, 0.032), (math.cos(a) * 0.098, math.sin(a) * 0.098, 0.098), 0.002,
+            rgb(236, 244, 250))
+    ice = ball("Ice", 0.1, (0, 0, 0.12), rgb(242, 246, 250), sc=(1, 1, 0.85), bump=0.08)
+    bpy.context.view_layer.update()
+    grains("IceShavings", surface_points(ice, 500, rnd, above=0.1), 0.004, rgb(248, 250, 252), rnd, jitter=0.06)
+    syr = ball("Syrup", 0.085, (0.0, 0, 0.165), syrup, sc=(1, 1, 0.38), bump=0.1)
+    pat(syr, "mottle", amp=0.15, f=40.0)
+    _tube("Milk", [(-0.06, -0.03, 0.2), (-0.02, -0.06, 0.205), (0.03, -0.03, 0.208), (0.06, 0.01, 0.2)], [0.005] * 4, rgb(250, 246, 232), ring=8)
+
+
+def ichigo_kakigori_i():
+    """Strawberry kakigōri: shaved ice soaked in bright strawberry syrup, condensed milk over it, three fresh
+    strawberries (seeds and green tops) on the crown."""
+    rnd = _plant_start(10453)
+    _shaved_ice(rnd, rgb(232, 52, 84))
+    for i, (x, y) in enumerate(((-0.03, 0.02), (0.03, 0.03), (0.0, -0.03))):
+        b = ball(f"Berry{i}", 0.022, (x, y, 0.215), rgb(214, 30, 44), sc=(1, 1, 1.25), bump=0.04, seed=i)
+        b.rotation_euler = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), 0)
+        bpy.context.view_layer.update()
+        grains(f"Seeds{i}", surface_points(b, 30, rnd, above=0.2), 0.0016, rgb(240, 210, 90), rnd, jitter=0.1)
+        for k_ in range(5):
+            leaf(f"Calyx{i}{k_}", (x, y, 0.24), k_ * 1.25, 1.2, 0.016, 0.006, rgb(70, 130, 50), bend=0.2)
+    _plant_finish("ichigo_kakigori")
+
+
+def uji_kintoki_i():
+    """Uji kintoki: shaved ice under deep green matcha syrup, a mound of sweet azuki beans on one side, two white
+    shiratama dumplings and a drizzle of milk."""
+    rnd = _plant_start(10454)
+    _shaved_ice(rnd, rgb(70, 128, 40))
+    pat(ball("Matcha", 0.098, (0, 0, 0.16), rgb(84, 140, 46), sc=(1, 1, 0.55), bump=0.1), "mottle", amp=0.18, f=40.0)
+    pts = []
+    for i in range(40):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.035)
+        pts.append(Vector((0.03 + math.cos(a) * d, -0.01 + math.sin(a) * d, 0.215 + (0.035 - d) * 0.6)))
+    grains("Azuki", pts, 0.0065, rgb(84, 30, 34), rnd, jitter=0.2)
+    for i, (x, y) in enumerate(((-0.04, 0.03), (-0.035, -0.035))):
+        pat(ball(f"Shiratama{i}", 0.018, (x, y, 0.215), rgb(248, 246, 240), sc=(1, 1, 0.85)), "mottle", amp=0.04)
+    _plant_finish("uji_kintoki")
+
+
+def furofuki_daikon_i():
+    """Furofuki daikon: a thick round of simmered daikon, pale and translucent, in a dark earthenware bowl, topped with
+    glossy sweet miso and threads of yuzu peel."""
+    rnd = _plant_start(10455)
+    z = bowl(0.13, 0.06, GLAZE_BROWN, rgb(110, 76, 50))
+    broth(0.12, z, rgb(214, 190, 130), rnd)
+    d = cyl("Daikon", 0.07, 0.05, (0, 0, z + 0.025), rgb(236, 226, 196), verts=40)
+    d["vgrad"] = [*rgb(220, 200, 150), *rgb(244, 238, 216), z, z + 0.05]
+    pat(d, "mottle", amp=0.08, f=50.0)
+    pat(ball("Miso", 0.06, (0, 0, z + 0.052), rgb(160, 86, 36), sc=(1, 1, 0.3), bump=0.04), "mottle", amp=0.12, f=40.0)
+    for k_ in range(7):
+        a = rnd.uniform(0, math.tau)
+        box(f"Yuzu{k_}", (0.018, 0.003, 0.002), (math.cos(a) * 0.015, math.sin(a) * 0.015, z + 0.072), rgb(250, 210, 40), bevel=0.0005,
+            rot=(0, 0, rnd.uniform(0, 3)))
+    _plant_finish("furofuki_daikon")
+
+
+def mochi_kinchaku_i():
+    """Mochi kinchaku: two golden fried-tofu pouches stuffed with mochi, tied at the neck with a gourd-ribbon, simmered
+    in oden broth; one cut open showing the stretchy white mochi."""
+    rnd = _plant_start(10456)
+    z = bowl(0.15, 0.07, GLAZE_INDIGO)
+    broth(0.14, z, rgb(200, 164, 100), rnd)
+    for i, (x, y) in enumerate(((-0.045, 0.01), (0.05, -0.01))):
+        o = ball(f"Pouch{i}", 0.042, (x, y, z + 0.035), rgb(206, 150, 70), sc=(1, 0.9, 1.05), bump=0.06, seed=i)
+        pat(o, "pores", f=200.0)
+        ball(f"Neck{i}", 0.018, (x, y, z + 0.08), rgb(196, 140, 64), sc=(1, 1, 0.8), bump=0.05)
+        _tube(f"Tie{i}", [(x - 0.016, y, z + 0.072), (x, y - 0.018, z + 0.074), (x + 0.016, y, z + 0.072), (x, y + 0.018, z + 0.07)],
+              [0.003] * 4, rgb(150, 110, 60), ring=6, cap=False)
+    pat(ball("Mochi", 0.02, (0.05, -0.045, z + 0.03), rgb(250, 248, 240), sc=(1.2, 0.6, 0.8)), "mottle", amp=0.03)
+    _plant_finish("mochi_kinchaku")
+
+
+def hiroshimayaki_i():
+    """Hiroshima okonomiyaki: a tall layered cake on the griddle (a crisp noodle layer showing at its side under the
+    cabbage, a fried egg on top), brown sauce, mayonnaise lines, green nori; a steel spatula beside."""
+    rnd = _plant_start(10457)
+    pat(cyl("Griddle", 0.19, 0.02, (0, 0, 0.01), rgb(52, 48, 46), verts=48), "metal")
+    z = 0.02
+    for k_ in range(70):  # (the noodle layer: crisp tangled strands round its base)
+        a = rnd.uniform(0, math.tau)
+        r_ = rnd.uniform(0.1, 0.125)
+        b = a + rnd.uniform(0.2, 0.5)
+        rod(f"Soba{k_}", (math.cos(a) * r_, math.sin(a) * r_, z + rnd.uniform(0.004, 0.02)),
+            (math.cos(b) * r_, math.sin(b) * r_, z + rnd.uniform(0.004, 0.02)), 0.0035, rgb(200, 150, 70), curve=True)
+    pat(cyl("Cabbage", 0.11, 0.03, (0, 0, z + 0.035), rgb(214, 206, 150), verts=40), "mottle", amp=0.15, f=70.0)
+    pat(ball("Egg", 0.115, (0, 0, z + 0.05), rgb(236, 196, 80), sc=(1, 1, 0.14), bump=0.04), "char", f=40.0, charc=(0.7, 0.5, 0.2))
+    pat(ball("Sauce", 0.1, (0, 0, z + 0.06), rgb(84, 40, 20), sc=(1, 1, 0.1), bump=0.03), "mottle", amp=0.15, f=60.0)
+    for i in range(4):
+        _tube(f"Mayo{i}", [(-0.08, -0.06 + i * 0.04, z + 0.072), (0.0, -0.05 + i * 0.04, z + 0.073), (0.08, -0.06 + i * 0.04, z + 0.072)],
+              [0.0035] * 3, rgb(250, 244, 220), ring=6)
+    _dots(rnd, 60, 0, 0, 0.09, z + 0.075, rgb(70, 120, 40), size=0.0022)
+    blade("Spatula", [(0.0, 0.0), (0.08, 0.0), (0.08, 0.05), (0.0, 0.05)], 0.003, rgb(190, 190, 194), loc=(0.11, -0.12, 0.022), rot=(math.pi / 2, 0, 0.4), kind="metal")
+    rod("SpatulaHandle", (0.2, -0.08, 0.03), (0.26, -0.03, 0.06), 0.008, rgb(120, 80, 50), wood=True)
+    _plant_finish("hiroshimayaki")
+
+
+def monjayaki_i():
+    """Monjayaki: on a black iron griddle, a ring bank of chopped cabbage holding a runny, bubbling brown batter in its
+    middle, bits of squid in it, a tiny steel hera spatula pressing at its edge."""
+    rnd = _plant_start(10458)
+    pat(cyl("Griddle", 0.19, 0.02, (0, 0, 0.01), rgb(40, 38, 38), verts=48), "metal")
+    z = 0.02
+    pts = []
+    for i in range(220):
+        a = rnd.uniform(0, math.tau)
+        r_ = rnd.uniform(0.09, 0.13)
+        pts.append(Vector((math.cos(a) * r_, math.sin(a) * r_, z + rnd.uniform(0.004, 0.024))))
+    grains("CabbageBank", pts, 0.009, rgb(214, 220, 170), rnd, jitter=0.3)
+    pat(ball("Batter", 0.095, (0, 0, z + 0.004), rgb(150, 100, 50), sc=(1, 1, 0.08), bump=0.04), "mottle", amp=0.18, f=50.0)
+    for i in range(12):  # (bubbles)
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.07)
+        ball(f"Bubble{i}", rnd.uniform(0.003, 0.007), (math.cos(a) * d, math.sin(a) * d, z + 0.01), rgb(170, 120, 64), sc=(1, 1, 0.6))
+    for i in range(5):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0.02, 0.07)
+        cyl(f"Squid{i}", 0.01, 0.004, (math.cos(a) * d, math.sin(a) * d, z + 0.012), rgb(244, 236, 226), verts=16)
+    blade("Hera", [(0.0, 0.0), (0.03, 0.0), (0.03, 0.05), (0.0, 0.05)], 0.002, rgb(196, 196, 200), loc=(0.1, -0.08, 0.04), rot=(1.2, 0, 0.6), kind="metal")
+    rod("HeraHandle", (0.12, -0.06, 0.06), (0.17, -0.02, 0.1), 0.004, rgb(190, 190, 194))
+    _plant_finish("monjayaki")
+
+
+def ikayaki_i():
+    """Ikayaki: a whole squid grilled on a skewer, lacquered brown with soy, scored and charred across its body, its
+    fins and arms crisped, on a paper tray."""
+    rnd = _plant_start(10459)
+    pat(box("Tray", (0.34, 0.14, 0.008), (0, 0, 0.004), rgb(240, 234, 220), bevel=0.003), "fibre")
+    glaze_c = rgb(168, 84, 38)
+    path = [(0.1, 0, 0.04), (0.02, 0, 0.042), (-0.07, 0, 0.04), (-0.13, 0, 0.034)]
+    mantle = tube("Mantle", path, lambda t: (0.034 * (1.0 - t ** 1.6 * 0.7), 0.026), glaze_c, ring=32, steps=90, rough=0.006)
+    pat(mantle, "char", f=60.0, charc=(0.42, 0.18, 0.06))
+    for k_ in range(6):  # (the scores across its back)
+        box(f"Score{k_}", (0.004, 0.05, 0.003), (-0.08 + k_ * 0.03, 0, 0.068), rgb(110, 46, 20), bevel=0.0)
+    for side in (-1, 1):
+        fin = ball(f"Fin{side}", 0.04, (-0.13, side * 0.03, 0.035), glaze_c, sc=(1.0, 0.7, 0.08))
+        fin.rotation_euler = (0, 0, side * 0.35)
+        pat(fin, "char", f=80.0, charc=(0.4, 0.16, 0.05))
+    for i in range(8):
+        a = (i - 3.5) / 3.5
+        pts = [Vector((0.11, a * 0.014, 0.036))]
+        for k_ in range(1, 4):
+            pts.append(pts[-1] + Vector((0.018, a * 0.01, -0.006 + 0.003 * (k_ % 2))))
+        for k_ in range(3):
+            cp.stem(f"Arm{i}{k_}", tuple(pts[k_]), tuple(pts[k_ + 1]), 0.005, 0.0035, rgb(150, 66, 28), verts=8, curve=False)
+            pat(cp.PARTS[-1][0], "char", f=120.0, charc=(0.35, 0.14, 0.05))
+    rod("Skewer", (-0.2, 0.0, 0.03), (0.17, 0.0, 0.05), 0.004, rgb(214, 186, 130), wood=True)
+    _plant_finish("ikayaki")
+
+
+def akashiyaki_i():
+    """Akashiyaki: soft, egg-yellow round dumplings (eggier and softer than takoyaki, no sauce) in rows on a tilted
+    wooden board, a bowl of clear golden dashi beside with a sprig of mitsuba."""
+    rnd = _plant_start(10460)
+    pat(box("Board", (0.26, 0.15, 0.02), (-0.03, 0.0, 0.03), rgb(196, 154, 100), bevel=0.004, rot=(0.12, 0, 0)), "grain", axis="x")
+    for sx in (-1, 1):
+        pat(box(f"Foot{sx}", (0.02, 0.14, 0.03), (-0.03 + sx * 0.1, 0.0, 0.012), rgb(170, 130, 84), bevel=0.003), "grain", axis="y")
+    for i in range(8):
+        x, y = -0.12 + (i % 4) * 0.06, -0.035 + (i // 4) * 0.07
+        b = ball(f"Ball{i}", 0.026, (x, y, 0.062 + y * 0.12), rgb(242, 200, 96), sc=(1, 1, 0.9), bump=0.03, seed=i)
+        b["vgrad"] = [*rgb(220, 156, 70), *rgb(246, 214, 120), 0.04, 0.085]
+        pat(b, "mottle", amp=0.08, f=50.0)
+    z = bowl(0.06, 0.05, GLAZE_WHITE, GLAZE_WHITE, z=0.0)
+    for o in bpy.context.scene.objects:
+        if o.name.startswith("Bowl"):
+            o.location.x += 0.15
+            o.location.y += 0.03
+    pat(cyl("Dashi", 0.055, 0.004, (0.15, 0.03, z - 0.004), rgb(226, 190, 110), verts=32), "mottle", amp=0.06)
+    for k_ in range(3):
+        leaf(f"Mitsuba{k_}", (0.15, 0.03, z), k_ * 2.1, 1.3, 0.025, 0.016, rgb(90, 150, 60), bend=0.2)
+    _plant_finish("akashiyaki")
+
+
+def _fried_prawn(name, a, b, rnd, z):
+    """A prawn in crisp tempura batter from a to b, its red tail fanned at b."""
+    a, b = Vector(a), Vector(b)
+    for s_ in range(5):
+        p0 = a.lerp(b, s_ / 5)
+        p1 = a.lerp(b, (s_ + 1) / 5)
+        cp.stem(f"{name}{s_}", tuple(p0), tuple(p1), 0.026 - s_ * 0.003, 0.024 - s_ * 0.003, rgb(230, 186, 100), verts=12, curve=False)
+        sh = cp.PARTS[-1][0]
+        pat(sh, "char", f=90.0, charc=(0.72, 0.5, 0.22))
+        bpy.context.view_layer.update()
+        grains(f"{name}Batter{s_}", surface_points(sh, 45, rnd, above=z), 0.0045, rgb(238, 204, 120), rnd, jitter=0.25)
+    d = (b - a).normalized()
+    for k_ in (-1, 0, 1):
+        leaf(f"{name}Tail{k_}", tuple(b), math.atan2(d.y, d.x) + k_ * 0.35, 0.3, 0.035, 0.02, rgb(220, 64, 44), bend=0.15)
+
+
+def ebi_tempura_i():
+    """Shrimp tempura: two long straight prawns in lacy golden batter, bright red tails, on folded paper in a round
+    bamboo zaru, a mound of grated daikon with ginger."""
+    rnd = _plant_start(10461)
+    pat(cyl("Zaru", 0.17, 0.02, (0, 0, 0.01), rgb(196, 160, 100), verts=48), "fibre")
+    for k_ in range(10):
+        _tube(f"Weave{k_}", [(math.cos(k_ * 0.63) * 0.16, math.sin(k_ * 0.63) * 0.16, 0.021), (math.cos(k_ * 0.63 + 0.6) * 0.16, math.sin(k_ * 0.63 + 0.6) * 0.16, 0.021)],
+              [0.003] * 2, rgb(176, 140, 84), ring=6)
+    pat(box("Paper", (0.22, 0.17, 0.002), (0, 0, 0.022), rgb(246, 242, 230), bevel=0.001, rot=(0, 0, 0.6)), "fibre")
+    z = 0.024
+    _fried_prawn("PrawnA", (-0.12, -0.075, z + 0.028), (0.1, -0.035, z + 0.045), rnd, z)
+    _fried_prawn("PrawnB", (-0.09, 0.06, z + 0.028), (0.13, 0.1, z + 0.045), rnd, z)
+    pat(ball("Oroshi", 0.025, (0.1, -0.11, z + 0.012), rgb(244, 240, 226), sc=(1, 1, 0.6), bump=0.1), "mottle", amp=0.06)
+    ball("Ginger", 0.008, (0.1, -0.11, z + 0.03), rgb(236, 190, 80))
+    _plant_finish("ebi_tempura")
+
+
+def kakiage_i():
+    """Kakiage: a round, lacy fritter of tangled vegetable strips (purple carrot, eggplant, cabbage) fried golden and
+    crisp, on paper on a plate, a cup of tentsuyu dipping sauce."""
+    rnd = _plant_start(10462)
+    z = plate(0.17, GLAZE_INDIGO)
+    pat(box("Paper", (0.2, 0.16, 0.002), (0, 0, z + 0.002), rgb(244, 240, 228), bevel=0.001, rot=(0, 0, -0.3)), "fibre")
+    for k_ in range(90):  # (the strips, each battered)
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.075)
+        c = (rgb(130, 60, 120), rgb(90, 50, 90), rgb(214, 214, 160), rgb(220, 140, 60))[k_ % 4]
+        c = tuple(Vector(c).lerp(Vector(rgb(226, 180, 90)), 0.45))
+        cx_, cy_ = math.cos(a) * d - 0.02, math.sin(a) * d
+        yaw = rnd.uniform(0, math.pi)
+        box(f"Strip{k_}", (0.04, 0.006, 0.005), (cx_, cy_, z + 0.01 + (0.075 - d) * 0.35 + rnd.uniform(0, 0.01)), c, bevel=0.0015,
+            rot=(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), yaw))
+    pts = [Vector((math.cos(a) * d - 0.02, math.sin(a) * d, z + 0.012 + (0.075 - d) * 0.35)) for a, d in
+           ((rnd.uniform(0, math.tau), rnd.uniform(0, 0.08)) for _ in range(160))]
+    grains("Batter", pts, 0.005, rgb(232, 196, 110), rnd, jitter=0.3)
+    pat(lath("Tsuyu", [(0.0, 0.0), (0.03, 0.0), (0.038, 0.035), (0.035, 0.036)], (0.12, 0.08, z), GLAZE_WHITE, verts=32), "glaze")
+    pat(cyl("Sauce", 0.034, 0.003, (0.12, 0.08, z + 0.03), rgb(110, 60, 30), verts=24), "mottle")
+    _plant_finish("kakiage")
+
+
+def hamaya_i():
+    """A hamaya (demon-breaking arrow): a white lacquered shaft with gold bands, three big white feathers, a gilded tip,
+    a wooden ema tag and a gold bell tied on with red cord, a folded white paper streamer; leaning across."""
+    rnd = _plant_start(10463)
+    a, b = Vector((-0.1, 0.0, 0.02)), Vector((0.1, 0.0, 0.32))
+    d = (b - a).normalized()
+    rod("Shaft", tuple(a), tuple(b), 0.011, rgb(246, 242, 234))
+    for t in (0.18, 0.5, 0.82):
+        rod(f"Band{t}", tuple(a.lerp(b, t - 0.015)), tuple(a.lerp(b, t + 0.015)), 0.0125, rgb(222, 180, 70))
+    tip = b + d * 0.04
+    _tube("Tip", [tuple(b), tuple(tip)], [0.013, 0.001], rgb(230, 190, 80), ring=12)
+    for k_, roll in enumerate((0.0, 2.09, 4.19)):  # (three feathers round the shaft's foot)
+        side = Vector((math.cos(roll), math.sin(roll), 0.0))
+        side = (side - d * side.dot(d)).normalized()
+        p0 = a + d * 0.015
+        pts = [p0, p0 + d * 0.11, p0 + d * 0.1 + side * 0.04, p0 + d * 0.02 + side * 0.035]
+        me = bpy.data.meshes.new(f"Feather{k_}")
+        me.from_pydata([tuple(q) for q in pts], [], [[0, 1, 2, 3]])
+        o = bpy.data.objects.new(f"Feather{k_}", me)
+        bpy.context.scene.collection.objects.link(o)
+        o.modifiers.new("T", "SOLIDIFY").thickness = 0.002
+        me.materials.append(M())
+        pat(o, "fibre")
+        P(o, rgb(250, 250, 248))
+    at = a.lerp(b, 0.62)
+    _tube("Cord", [tuple(at), tuple(at + Vector((-0.02, -0.01, -0.04))), tuple(at + Vector((-0.03, -0.012, -0.07)))], [0.003] * 3, rgb(210, 40, 40), ring=6)
+    blade("Tag", [(-0.035, 0.0), (0.035, 0.0), (0.035, 0.045), (0.0, 0.065), (-0.035, 0.045)], 0.008, rgb(214, 172, 116),
+          loc=tuple(at + Vector((-0.03, -0.015, -0.135))), kind="grain")
+    for k_ in range(3):
+        box(f"Ink{k_}", (0.004, 0.002, 0.03), (at.x - 0.045 + k_ * 0.015, at.y - 0.021, at.z - 0.11), rgb(30, 26, 24), bevel=0.0)
+    pat(ball("Bell", 0.018, tuple(at + Vector((0.03, -0.012, -0.05))), rgb(226, 186, 70)), "metal")
+    _tube("BellCord", [tuple(at), tuple(at + Vector((0.03, -0.012, -0.035)))], [0.0025] * 2, rgb(210, 40, 40), ring=6)
+    for k_ in range(3):  # (the folded white shide streamer)
+        blade(f"Shide{k_}", [(0.0, 0.0), (0.022, 0.0), (0.022, -0.025), (0.0, -0.025)], 0.0015, rgb(250, 250, 246),
+              loc=tuple(a.lerp(b, 0.78) + Vector((0.012 + k_ * 0.006, -0.012, -0.025 * k_))), kind="fibre")
+    _plant_finish("hamaya")
+
+
+def sensu_i():
+    """A sensu folding fan, open: thin dark-lacquered bamboo slats under pleated indigo paper painted with gold waves,
+    a pivot rivet at its base."""
+    rnd = _plant_start(10464)
+    n = 22
+    a0, a1 = math.radians(20), math.radians(160)
+    r_in, r_out = 0.06, 0.2
+    for i in range(n):
+        u0 = a0 + (a1 - a0) * i / n
+        u1 = a0 + (a1 - a0) * (i + 1) / n
+        shade = 1.0 if i % 2 == 0 else 0.82  # (the pleats: each fold catches the light its own way)
+        me = bpy.data.meshes.new(f"Pleat{i}")
+        v = [(math.cos(u0) * r_in, 0.0, math.sin(u0) * r_in + 0.01), (math.cos(u1) * r_in, 0.0, math.sin(u1) * r_in + 0.01),
+             (math.cos(u1) * r_out, 0.006 * (1 if i % 2 else -1), math.sin(u1) * r_out + 0.01),
+             (math.cos(u0) * r_out, 0.006 * (-1 if i % 2 else 1), math.sin(u0) * r_out + 0.01)]
+        me.from_pydata(v, [], [[0, 1, 2, 3]])
+        o = bpy.data.objects.new(f"Pleat{i}", me)
+        bpy.context.scene.collection.objects.link(o)
+        o.modifiers.new("T", "SOLIDIFY").thickness = 0.002
+        me.materials.append(M())
+        pat(o, "fibre")
+        P(o, tuple(Vector(rgb(46, 60, 120)) * shade))
+    for i in range(n + 1):
+        u = a0 + (a1 - a0) * i / n
+        rod(f"Slat{i}", (0.0, 0.004, 0.01), (math.cos(u) * r_in * 1.05, 0.004, math.sin(u) * r_in * 1.05 + 0.01), 0.0025, rgb(60, 40, 30), wood=True)
+    for k_ in range(3):  # (gold waves across the paper)
+        r_ = 0.1 + k_ * 0.03
+        pts = [(math.cos(a0 + (a1 - a0) * t / 10) * r_, -0.008, math.sin(a0 + (a1 - a0) * t / 10) * r_ + 0.01 + 0.006 * math.sin(t * 2.0))
+               for t in range(11)]
+        _tube(f"Wave{k_}", pts, [0.0025] * len(pts), rgb(226, 186, 80), ring=6)
+    pat(cyl("Rivet", 0.008, 0.016, (0, 0, 0.01), rgb(200, 170, 90), verts=16, rot=(math.pi / 2, 0, 0)), "metal")
+    _plant_finish("sensu")
+
+
+def maneki_neko_i():
+    """A maneki-neko: a white glazed porcelain cat sitting up, its left paw raised beckoning, a red collar with a gold
+    bell, a gold koban coin held to its chest, pink-lined ears and painted calico spots."""
+    rnd = _plant_start(10465)
+    white = rgb(248, 246, 240)
+    body = ball("Body", 0.07, (0, 0, 0.07), white, sc=(1.0, 0.85, 1.0))
+    pat(body, "glaze", rim=0.3, rimc=(0.95, 0.9, 0.85))
+    head = ball("Head", 0.06, (0, -0.005, 0.17), white, sc=(1.1, 0.95, 0.95))
+    pat(head, "glaze", rim=0.3)
+    for sx in (-1, 1):
+        blade(f"Ear{sx}", [(-0.02, 0.0), (0.02, 0.0), (0.0, 0.035)], 0.012, white, loc=(sx * 0.04, 0.0, 0.215), rot=(0, sx * 0.25, 0), kind="glaze")
+        blade(f"EarIn{sx}", [(-0.012, 0.0), (0.012, 0.0), (0.0, 0.024)], 0.003, rgb(240, 150, 150), loc=(sx * 0.04, -0.008, 0.218), rot=(0, sx * 0.25, 0), kind="mottle")
+        _tube(f"Eye{sx}", [(sx * 0.012, -0.062, 0.18), (sx * 0.032, -0.058, 0.184)], [0.004, 0.003], rgb(30, 26, 24), ring=6)
+        for k_ in range(2):
+            _tube(f"Whisker{sx}{k_}", [(sx * 0.02, -0.06, 0.16 - k_ * 0.006), (sx * 0.06, -0.05, 0.163 - k_ * 0.01)], [0.0012] * 2, rgb(40, 36, 34), ring=5)
+    ball("Nose", 0.006, (0, -0.064, 0.168), rgb(230, 120, 130))
+    pat(cyl("Collar", 0.052, 0.012, (0, -0.002, 0.125), rgb(200, 30, 36), verts=36), "glaze")
+    pat(ball("Bell", 0.014, (0, -0.052, 0.112), rgb(232, 190, 70)), "metal")
+    pat(ball("Koban", 0.03, (0.02, -0.062, 0.07), rgb(230, 190, 76), sc=(0.8, 0.15, 1.2)), "metal")
+    ball("Paw", 0.022, (-0.075, -0.02, 0.2), white)  # (the raised one, by its cheek)
+    rod("Arm", (-0.055, -0.01, 0.12), (-0.075, -0.02, 0.19), 0.017, white)
+    ball("PawDown", 0.02, (0.05, -0.055, 0.05), white)
+    for i, (x, z_) in enumerate(((0.05, 0.1), (-0.03, 0.04), (0.035, 0.2))):
+        ball(f"Spot{i}", 0.018, (x, -0.05 if z_ < 0.15 else -0.035, z_), (rgb(230, 150, 50), rgb(40, 36, 34))[i % 2], sc=(1, 0.2, 0.8))
+    _plant_finish("maneki_neko")
+
+
+def yoyo_balloon_i():
+    """Water yo-yos (mizu yōyō): two round rubber balloons full of water, swirled with bright painted stripes, each
+    with its looped elastic band, a few drops of water on the ground."""
+    rnd = _plant_start(10466)
+    for i, (x, y, c, c2) in enumerate(((-0.06, 0.02, rgb(80, 150, 230), rgb(250, 230, 90)), (0.07, -0.02, rgb(240, 100, 150), rgb(120, 220, 160)))):
+        b = ball(f"Balloon{i}", 0.065, (x, y, 0.06), c, sc=(1, 1, 0.92), bump=0.02, seed=i)
+        pat(b, "glaze", rim=0.9, rimc=(1.0, 1.0, 1.0))
+        for k_ in range(4):  # (the painted swirls)
+            a = k_ * math.tau / 4 + i
+            pts = [(x + math.cos(a + t * 0.25) * 0.066 * math.sin(0.4 + t * 0.3), y + math.sin(a + t * 0.25) * 0.066 * math.sin(0.4 + t * 0.3) - 0.004,
+                    0.06 + 0.06 * math.cos(0.4 + t * 0.3)) for t in range(8)]
+            _tube(f"Swirl{i}{k_}", pts, [0.003] * len(pts), c2 if k_ % 2 else rgb(250, 250, 250), ring=5)
+        ball(f"Knot{i}", 0.009, (x, y, 0.125), c)
+        _tube(f"Band{i}", [(x, y, 0.13), (x + 0.01, y - 0.01, 0.2), (x - 0.01, y - 0.02, 0.27), (x, y - 0.02, 0.29)], [0.0018] * 4,
+              rgb(240, 236, 226), ring=5)
+        _tube(f"Loop{i}", [(x - 0.012, y - 0.02, 0.29), (x, y - 0.02, 0.305), (x + 0.012, y - 0.02, 0.29)], [0.0018] * 3, rgb(240, 236, 226), ring=5, cap=False)
+    for k_ in range(5):
+        ball(f"Drop{k_}", rnd.uniform(0.004, 0.008), (rnd.uniform(-0.12, 0.14), rnd.uniform(-0.1, -0.05), 0.002), rgb(170, 210, 236), sc=(1, 1, 0.3))
+    _plant_finish("yoyo_balloon")
+
+
+def toro_nagashi_i():
+    """A floating lantern (tōrō nagashi): a small square paper lantern glowing warm on its wooden float, a brushed
+    character on its side, set on a patch of dark water with rings spreading round it."""
+    rnd = _plant_start(10467)
+    pat(cyl("Water", 0.19, 0.006, (0, 0, 0.003), rgb(40, 60, 80), verts=48), "mottle", amp=0.12, f=20.0)
+    for k_ in range(3):
+        _tube(f"RingW{k_}", [(math.cos(a) * (0.1 + k_ * 0.03), math.sin(a) * (0.1 + k_ * 0.03), 0.008) for a in [t * math.tau / 24 for t in range(25)]],
+              [0.0018] * 25, rgb(120, 150, 170), ring=5, cap=False)
+    pat(box("Float", (0.13, 0.13, 0.025), (0, 0, 0.02), rgb(150, 110, 70), bevel=0.004), "grain", axis="x")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            rod(f"Post{sx}{sy}", (sx * 0.05, sy * 0.05, 0.03), (sx * 0.05, sy * 0.05, 0.17), 0.004, rgb(120, 84, 52), wood=True)
+    paper = box("Paper", (0.096, 0.096, 0.13), (0, 0, 0.1), rgb(255, 226, 160), bevel=0.002)
+    paper["vgrad"] = [*rgb(255, 196, 110), *rgb(255, 240, 200), 0.04, 0.16]
+    pat(paper, "fibre")
+    for z_ in (0.035, 0.168):
+        pat(box(f"Rim{z_}", (0.11, 0.11, 0.008), (0, 0, z_), rgb(120, 84, 52), bevel=0.002), "grain", axis="x")
+    for k_ in range(3):
+        box(f"Char{k_}", (0.004, 0.003, 0.05 - k_ * 0.01), (-0.016 + k_ * 0.016, -0.05, 0.1), rgb(40, 30, 30), bevel=0.0)
+    ball("Flame", 0.012, (0, 0, 0.09), rgb(255, 220, 120), sc=(1, 1, 1.6))
+    _plant_finish("toro_nagashi")
+
+
+def oni_mask_i():
+    """An oni mask: a fierce red face, two curved ivory horns, bristling black brows and wild hair, bulging gold eyes,
+    a wide snarling mouth with white fangs; on its red cord."""
+    rnd = _plant_start(10468)
+    red = rgb(200, 44, 36)
+    shell = lath("Shell", [(0.0, 0.0), (0.06, 0.004), (0.095, 0.03), (0.1, 0.065)], (0, 0, 0.11), red, verts=40)
+    shell.rotation_euler = (math.pi / 2, 0, 0)
+    pat(shell, "glaze", rim=0.2, rimc=(0.9, 0.6, 0.5))
+    for sx in (-1, 1):
+        _tube(f"Horn{sx}", [(sx * 0.05, -0.05, 0.19), (sx * 0.065, -0.06, 0.23), (sx * 0.06, -0.075, 0.26)], [0.016, 0.01, 0.002],
+              rgb(236, 226, 196), ring=12)
+        ball(f"Eye{sx}", 0.018, (sx * 0.035, -0.1, 0.13), rgb(232, 190, 60), sc=(1.1, 0.6, 0.9))
+        ball(f"Pupil{sx}", 0.007, (sx * 0.035, -0.112, 0.13), rgb(20, 18, 18))
+        _tube(f"Brow{sx}", [(sx * 0.012, -0.102, 0.158), (sx * 0.04, -0.1, 0.168), (sx * 0.065, -0.09, 0.172)], [0.008, 0.007, 0.003], rgb(24, 20, 20), ring=6)
+        _tube(f"Fang{sx}", [(sx * 0.03, -0.11, 0.075), (sx * 0.032, -0.115, 0.05)], [0.007, 0.001], rgb(248, 246, 236), ring=8)
+    ball("Nose", 0.022, (0, -0.115, 0.105), red, sc=(1.2, 0.7, 0.8))
+    blade("Mouth", [(-0.05, 0.0), (0.05, 0.0), (0.035, 0.02), (-0.035, 0.02)], 0.004, rgb(70, 16, 16), loc=(0, -0.112, 0.06), kind="mottle")
+    for k_ in range(14):  # (wild hair over the brow)
+        a = rnd.uniform(-1.2, 1.2)
+        rod(f"Hair{k_}", (math.sin(a) * 0.07, -0.04, 0.19 + rnd.uniform(0, 0.01)), (math.sin(a) * 0.1, -0.02 + rnd.uniform(-0.02, 0.02), 0.24 + rnd.uniform(0, 0.03)),
+            0.004, rgb(30, 26, 26), curve=True)
+    _tube("Cord", [(-0.1, -0.04, 0.11), (-0.07, 0.02, 0.21), (0.0, 0.04, 0.25), (0.07, 0.02, 0.21), (0.1, -0.04, 0.11)], [0.003] * 5, rgb(200, 40, 40), ring=6, cap=False)
+    _plant_finish("oni_mask")
+
+
+def tokkuri_i():
+    """A sake flask from the potter: a hand-thrown tokkuri in a dark iron glaze with a pale ash glaze running down its
+    shoulder, its throwing rings showing, a matching small guinomi cup, on a wooden board."""
+    rnd = _plant_start(10469)
+    pat(box("Board", (0.28, 0.16, 0.016), (0.02, 0, 0.008), rgb(170, 124, 80), bevel=0.003), "grain", axis="x")
+    z = 0.016
+    o = lath("Flask", [(0.0, 0.0), (0.045, 0.0), (0.06, 0.03), (0.064, 0.08), (0.05, 0.12), (0.022, 0.155), (0.016, 0.19), (0.024, 0.2), (0.018, 0.205)],
+             (-0.03, 0, z), rgb(80, 50, 34), verts=48)
+    o["vgrad"] = [*rgb(70, 44, 30), *rgb(200, 190, 160), z + 0.08, z + 0.15]
+    pat(o, "glaze", rim=z + 0.205, rimc=(0.86, 0.82, 0.7))
+    for k_ in range(5):
+        cyl(f"Throw{k_}", 0.0645 - abs(k_ - 2) * 0.004, 0.002, (-0.03, 0, z + 0.04 + k_ * 0.015), rgb(96, 60, 40), verts=40)
+    for k_ in range(5):  # (the ash glaze runs)
+        a = -1.9 + k_ * 0.35
+        _tube(f"Run{k_}", [(-0.03 + math.cos(a) * 0.05, math.sin(a) * 0.05, z + 0.12), (-0.03 + math.cos(a) * 0.064, math.sin(a) * 0.064, z + 0.07)],
+              [0.004, 0.002], rgb(196, 190, 150), ring=6)
+    pat(lath("Guinomi", [(0.0, 0.0), (0.02, 0.0), (0.03, 0.035), (0.027, 0.036), (0.0, 0.008)], (0.08, -0.04, z), rgb(84, 54, 36), verts=32),
+        "glaze", rim=z + 0.036, rimc=(0.86, 0.82, 0.7))
+    _plant_finish("tokkuri")
+
+
+def yuzushu_i():
+    """Yuzu liqueur: a tall clear glass bottle of pale golden yuzu-shu with a paper label and a stopper, two bumpy
+    yellow yuzu fruits beside it, one with its glossy leaf."""
+    rnd = _plant_start(10470)
+    o = lath("Bottle", [(0.0, 0.0), (0.045, 0.0), (0.05, 0.01), (0.05, 0.17), (0.02, 0.22), (0.016, 0.27), (0.019, 0.275)], (-0.03, 0, 0),
+             rgb(236, 210, 110), verts=48)
+    o["vgrad"] = [*rgb(226, 188, 70), *rgb(246, 232, 170), 0.0, 0.2]
+    pat(o, "glaze", rim=0.9, rimc=(1.0, 1.0, 0.95))
+    pat(cyl("Stopper", 0.018, 0.03, (-0.03, 0, 0.285), rgb(170, 130, 86), verts=20), "pores")
+    pat(box("Label", (0.07, 0.004, 0.08), (-0.03, -0.051, 0.09), rgb(244, 236, 214), bevel=0.001), "fibre")
+    for k_ in range(3):
+        box(f"Ink{k_}", (0.005, 0.002, 0.04 - k_ * 0.01), (-0.045 + k_ * 0.015, -0.054, 0.095), rgb(40, 30, 30), bevel=0.0)
+    ball("Seal", 0.008, (-0.005, -0.054, 0.06), rgb(200, 40, 40), sc=(1, 0.3, 1))
+    for i, (x, y) in enumerate(((0.07, -0.04), (0.1, 0.04))):
+        f = ball(f"Yuzu{i}", 0.038, (x, y, 0.034), rgb(246, 200, 40), sc=(1, 1, 0.85), bump=0.12, seed=i)
+        pat(f, "pores", f=180.0)
+        ball(f"Stem{i}", 0.005, (x, y, 0.066), rgb(110, 120, 50))
+    leaf("Leaf", (0.07, -0.04, 0.066), 0.6, 0.6, 0.06, 0.03, rgb(50, 100, 50), bend=0.3)
+    _plant_finish("yuzushu")
+
+
+def higasa_i():
+    """A sun parasol (higasa): a pale pink silk canopy with a white lace edge, open on fine bamboo ribs, its slim
+    lacquered handle."""
+    rnd = _plant_start(10471)
+    # (the umbrella's own build, a light canopy with a white band at its edge for the lace)
+    _umbrella("higasa", rgb(226, 130, 156), rgb(252, 248, 244), 10471, janome=True)
+
+
+ALL.update({"ebi_gyoza": ebi_gyoza_i, "harumaki": harumaki_i, "ichigo_kakigori": ichigo_kakigori_i, "uji_kintoki": uji_kintoki_i,
+            "furofuki_daikon": furofuki_daikon_i, "mochi_kinchaku": mochi_kinchaku_i, "hiroshimayaki": hiroshimayaki_i,
+            "monjayaki": monjayaki_i, "ikayaki": ikayaki_i, "akashiyaki": akashiyaki_i, "ebi_tempura": ebi_tempura_i,
+            "kakiage": kakiage_i, "hamaya": hamaya_i, "sensu": sensu_i, "maneki_neko": maneki_neko_i,
+            "yoyo_balloon": yoyo_balloon_i, "toro_nagashi": toro_nagashi_i, "oni_mask": oni_mask_i, "tokkuri": tokkuri_i,
+            "yuzushu": yuzushu_i, "higasa": higasa_i})
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):

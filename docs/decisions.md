@@ -10471,3 +10471,17 @@ The owner: "the NPC who has a neighbour order won't have an order on the order b
 (game.requests) never offers an order (MarketVisitors' offer roll), and a resident with an order offered or taken
 never gets a wish (_refill_requests). An offer already there from someone wishing (an older save) is withdrawn when
 wishes refill; a taken order is kept. Parsed; not run.
+
+## D1047 — The 21 new goods' own pictures (17 Dec 2026)
+The owner (after D1045, having stopped playing): "keep continuing". Each new good is modelled the realistic way in
+tools/blender/item_icons_real.py (D1045 section: ebi_gyoza_i … higasa_i, real parts, patterned surfaces) and rendered
+with tools/capture_icons.sh into assets/ui/art/items (with their .import files). Each is told apart from its sibling:
+shrimp gyoza steamed pink on a steamer (not the pan-fried row), spring rolls with a cut end, strawberry and matcha-azuki
+kakigōri, a simmered daikon round under miso, tied tofu pouches, the layered Hiroshima cake with its noodles and a
+spatula, monjayaki's cabbage ring on an iron griddle, a whole skewered grilled squid, egg-yellow akashiyaki on a board
+with dashi, two big prawns in a zaru, a lacy kakiage, a standing hamaya arrow with its tag, bell and streamer, an
+indigo folding fan with gold waves, a beckoning maneki-neko, two striped water yo-yos, a floating lantern on dark water,
+a horned red oni mask, an iron-glazed tokkuri with its cup, a tall yuzu bottle with the fruit, a pink parasol with a
+white edge. Reviewed on a contact sheet beside their siblings (docs/screenshots/d1045_new_goods.png, local); six
+redrawn after the first look (gyoza wrappers, rolls, matcha, prawns, arrow, parasol). The TEMPORARY sibling pictures
+(Icons.SAME_PICTURE, D1045) are gone.
