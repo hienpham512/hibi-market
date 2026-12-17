@@ -8496,9 +8496,6 @@ msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "Tòa thị chính đang làm giấy phép núi cho bạn."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "Tòa thị chính đang soạn giấy tờ đất của bạn."
-
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
 

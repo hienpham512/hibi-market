@@ -8496,9 +8496,6 @@ msgstr "Desde que acabó el festival de los farolillos, el pueblo se quedó en s
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "El ayuntamiento está preparando tu permiso de montaña."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "El ayuntamiento está redactando tu escritura."
-
 msgid "The town has one already."
 msgstr "El pueblo ya tiene uno."
 

@@ -8496,9 +8496,6 @@ msgstr "Seit das Laternenfest aufhörte, ist die Stadt unten still geworden. Lä
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "Das Rathaus stellt deine Berggenehmigung aus."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "Das Rathaus setzt deinen Grundbrief auf."
-
 msgid "The town has one already."
 msgstr "Die Stadt hat schon eins."
 

@@ -8496,9 +8496,6 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "마을 회관이 산 허가증을 만들고 있습니다."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "마을 회관이 토지 증서를 작성하고 있어요."
-
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
 

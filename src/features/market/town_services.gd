@@ -331,9 +331,12 @@ func _deed_request(_r: BackendRequest) -> BackendResult:
 	game.spend("land", price.x)
 	for id: Variant in DEED_ITEMS:
 		game.add_item(StringName(String(id)), -int(DEED_ITEMS[id]))
-	game.deed_order = {"ready": game.now() + DEED_WAIT}
+	# D1016 (the owner: "this request is instant: remove the waiting"): the deed is sealed at once, into the storehouse
+	# (a deed already being drawn up on an older save is still collected as before)
+	game.add_item(&"land_deed", 1)
+	game.record(&"deed_issued")
 	game.notify()
-	return BackendResult.accept("", {"ready": int(game.deed_order.ready)})
+	return BackendResult.accept("", {"item": "land_deed", "count": 1})
 
 
 func _deed_collect(_r: BackendRequest) -> BackendResult:

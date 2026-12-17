@@ -8496,9 +8496,6 @@ msgstr "Depuis la fin de la fête des lanternes, la ville en bas s'est tue. Les 
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "La mairie établit votre permis de montagne."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "La mairie rédige votre titre."
-
 msgid "The town has one already."
 msgstr "La ville en a déjà un."
 

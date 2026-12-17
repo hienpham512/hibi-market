@@ -8496,9 +8496,6 @@ msgstr "灯籠祭りがなくなってから、下の町はすっかり静かに
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "町役場が山の許可証を作っています。"
 
-msgid "The town hall is drawing up your land deed."
-msgstr "町役場が権利書を作っています。"
-
 msgid "The town has one already."
 msgstr "町にはもうあります。"
 

@@ -8496,9 +8496,6 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "镇公所正在办理你的山林许可证。"
 
-msgid "The town hall is drawing up your land deed."
-msgstr "镇公所正在拟定你的地契。"
-
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
 

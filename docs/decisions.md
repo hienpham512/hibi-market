@@ -10263,3 +10263,9 @@ the ground she stands on), turned by yaw and pitch: right-drag looks round and u
 looks up); the wheel zooms the field of view (40–80°, from 66); her meshes go on a layer the walk camera doesn't draw;
 she faces where you look, so E uses what is in front of the view. WASD, Shift, the walls, bridges and water as before
 (D578–D580). Not run here: the owner checks it.
+
+## D1016 — A land deed from the town hall at once (17 Dec 2026)
+The owner's screenshot (the town hall's land deed: "Drawn up in 5:00"): "this request is instant: remove the waiting".
+deed_request pays and gives the deed at once (into the storehouse, recorded as issued); the window has no "drawn up in"
+line, and the request plays the fanfare and flies the deed to the storehouse. A deed already being drawn up on an older
+save is still collected as before (deed_collect). Not run here: the owner checks it.

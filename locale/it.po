@@ -8496,9 +8496,6 @@ msgstr "Da quando la festa delle lanterne è finita, la città è diventata sile
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "Il municipio sta preparando il tuo permesso di montagna."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "Il municipio sta redigendo il tuo atto."
-
 msgid "The town has one already."
 msgstr "La città ne ha già uno."
 

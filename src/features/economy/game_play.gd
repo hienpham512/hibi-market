@@ -8632,17 +8632,16 @@ func _fill_town_hall(w: CatalogWindow) -> void:
 		needs.add_child(Icons.amount(String(pr[0]), String(pr[1]), 30.0, pr[2]))
 	needs.set_meta(&"no_card", true)
 	w.row(needs)
-	w.row(Icons.amount("clock", tr("Drawn up in %s") % OrderRings.time_text(TownServices.DEED_WAIT), 26.0, UiPanel.TEXT))
-	var ask_b: Button = UiStyle.button(tr("Request a land deed"), 12)
+	var ask_b: Button = UiStyle.button(tr("Request a land deed"), 12)  # (D1016: sealed at once, no waiting)
 	ask_b.icon = Icons.best("land_deed")
 	ask_b.add_theme_constant_override(&"icon_max_width", 26)
 	ask_b.disabled = not can
 	ask_b.pressed.connect(func() -> void:
 		var r: BackendResult = await ask(&"deed_request", {})
 		if r.accepted:
-			_sound(&"chime")
-			hud.toast(tr("The town hall is drawing up your land deed."))
-			_deed_told = false
+			_sound(&"fanfare")
+			hud.fly("land_deed", get_viewport().get_visible_rect().size * 0.5, "storehouse", 1)
+			hud.toast(tr("A land deed, sealed: into the storehouse."))
 			_refresh_window())
 	w.row(ask_b)
 	w.note(tr("Each deed the town hall issues makes the next a little dearer."))

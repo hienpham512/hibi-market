@@ -8496,9 +8496,6 @@ msgstr "С тех пор как прекратился праздник фона
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "Ратуша оформляет ваше горное разрешение."
 
-msgid "The town hall is drawing up your land deed."
-msgstr "Управа составляет вашу купчую."
-
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
 
