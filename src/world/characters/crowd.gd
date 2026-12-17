@@ -100,6 +100,12 @@ func _physics_process(delta: float) -> void:
 		if push != Vector2.ZERO:
 			var c: MarketCharacter = _list[i]
 			c.global_position += Vector3(push.x, 0.0, push.y) * k
+			# D1026: a penned animal never pushed out of its fence (its area, in its parent's space)
+			var keep: Variant = c.get_meta(&"keep_in", null)
+			if keep is Rect2:
+				var r: Rect2 = keep
+				c.position.x = clampf(c.position.x, r.position.x, r.end.x)
+				c.position.z = clampf(c.position.z, r.position.y, r.end.y)
 			_last[c] = Vector2(c.global_position.x, c.global_position.z)  # (its way is its own walking, not the push)
 	if _gather == GATHER_SECONDS:  # (the gone ones forgotten when the list is gathered again)
 		for c: Variant in _last.keys():

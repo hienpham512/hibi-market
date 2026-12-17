@@ -10323,3 +10323,9 @@ The owner: "remove the Got it button in the level-up pop-up since we have the �
 the level-up card, the day-over card, the first-time guide cards, the reward card ("You received"), the staff welcome
 card and the pack cards; each closes with its ✕ (or Esc: D1011); the pack cards' ✕ shows once they are open. Parsed;
 not run.
+
+## D1026 — Penned animals stay inside their fence (17 Dec 2026)
+The owner: "the animal pens with fences: the animals need to be inside the fences". Their spots were anywhere in the
+pen's yard (PenFence.world_yard), up to the fence, and Crowd (D1013, D1017) could push a walking one aside past it.
+FarmLife: the spots are kept a body's width in from the fence (the yard shrunk by its shadow's size), and each penned
+animal carries that area (meta keep_in); Crowd clamps a pushed one into it. Parsed; not run.
