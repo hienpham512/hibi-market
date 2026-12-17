@@ -10292,3 +10292,9 @@ cards and the room for a button under them together (BUTTON_ROOM), and places St
 The owner's screenshot (a lantern post standing in the ruin gate's passage): "remove this lantern in the centre of the
 gate". GateLamps sets a post every 4.5 m on alternate sides of the way in up to the gate; one fell under the gate. None
 now within 2.6 m of the gate's middle (GATE_CLEAR); the pair just outside it stays. Parsed; not run.
+
+## D1021 — The level card comes back after the window it opened (17 Dec 2026)
+The owner: "a window opened from the level pop-up: when it closes, the level pop-up opens again, so the player doesn't
+get lost". The level card's Skill tree and Hire now open their window as before, wait for it to close (_until_closed),
+then show the same card again (_show_level_card: its lines kept, its reward claimed only the first time), through the
+pop-up queue (one at a time, after build mode: D1011); again each time. Parsed; not run.

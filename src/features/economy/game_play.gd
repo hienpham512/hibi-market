@@ -149,18 +149,43 @@ func _level_card(lv: int) -> void:
 					card.unlocked.append(["catalog_" + String(pd.id).trim_prefix("decor_"), tr(pd.display_name) + "  ·  " + tr("in build mode")])
 	if lv >= LevelTrack.MAX_LEVEL:
 		card.unlocked.append(["star", tr("The top level: from now on, XP turns into kokorozuke gifts")])
+	_show_level_card(lv, card.unlocked)
+	card.free()
+
+
+## The level card shown (again): D1021 (the owner: "a window opened from the level card: when it closes, the level card
+## opens again so the player doesn't get lost"): its Skill tree and Hire now open their window, and when that closes the
+## same card comes back (its reward was claimed the first time: the same lines, nothing given again).
+func _show_level_card(lv: int, unlocked: Array) -> void:
+	var card := LevelUpCard.new()
+	card.level = lv
+	card.unlocked = unlocked.duplicate()
 	# (polish-03 #24; D608: its own part of the card, with the way to the tree; D633, the owner: "only for levels 1 to 3:
 	# after that don't show it on the level card": the first level-ups teach it, K and Your town keep it after)
 	card.skill_point = lv >= 2 and lv <= 3
-	card.skills_pressed.connect(func() -> void: Later.after(self, 0.2).connect(open_skill_tree))
+	card.skills_pressed.connect(func() -> void:
+		await get_tree().create_timer(0.2).timeout
+		open_skill_tree()
+		await _until_closed(func() -> bool: return _skill_screen != null and is_instance_valid(_skill_screen))
+		_show_level_card(lv, unlocked))
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		# (D782, the owner: "at level 3 night sellers can be hired: Hire now should open the night side, not the day")
 		var first: Array = card.staff[0] if not card.staff.is_empty() else []
 		var role: int = int(first[3]) if first.size() > 3 else StaffData.Role.SELLER
 		var night: bool = first.size() > 4 and String(first[4]) == "night"
-		Later.after(self, 0.2).connect(func() -> void: open_staff(2 if role == StaffData.Role.HELPER else 1, night)))
+		await get_tree().create_timer(0.2).timeout
+		open_staff(2 if role == StaffData.Role.HELPER else 1, night)
+		await _until_closed(func() -> bool: return _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion())
+		_show_level_card(lv, unlocked))
 	_show_overlay(card, card.closed)
+
+
+## D1021: waits while `open` says the window is still there (checked a few times a second).
+func _until_closed(open: Callable) -> void:
+	await get_tree().process_frame
+	while open.call():
+		await get_tree().create_timer(0.3).timeout
 
 
 ## Polish-04 #36 (the owner: "when a level unlocks hiring staff, the level-up card explains what that staff does"):
