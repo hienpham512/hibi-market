@@ -14,8 +14,8 @@ The owner played and sent fixes one by one (each a D-number in docs/decisions.md
 - Pets: the cat and shiba's card, a feeding cooldown, no flying (D1051); sitters by their own hips (D1041); Ishida
   stays at night and at his class's height (D1071, D1072); helpers first counted from marking (D1042, D1054).
 - Checked with probes on copies of the owner's save (tools/smoke/d10*.gd); 480 tests pass.
-- Open: the owner's "path tiles go on top of objects" (D1068: not reproduced, a screenshot asked for); the fish
-  shadow's motion and a real quit/reload of the paused clock are not seen in the game; the "Lambda capture was freed"
+- Path tiles only under lanterns and banners now (D1074, the owner's choice).
+- Open: the fish shadow's motion and a real quit/reload of the paused clock are not seen in the game; the "Lambda capture was freed"
   log lines are harmless (D1051 note).
 
 ## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
