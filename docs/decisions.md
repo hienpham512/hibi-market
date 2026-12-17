@@ -10310,3 +10310,10 @@ The owner's screenshot (Start below the bottom of the screen): "make sure everyt
 overflowing". PackPick scales its stage of cards to fit the window (never above their own size; at least 0.35): the
 title room over them, the three cards with the picked one's ×1.1, and Start / Got it under them, all inside; worked out
 again when the window changes size. Parsed; not run.
+
+## D1024 — Paths go round a building, never under it (17 Dec 2026)
+The owner: "the auto tiles should not go under the building: round it". Free placement (D576) lets a building be set
+down over path tiles (its own earlier auto path, another's, the player's): placing or moving it now lifts the path tiles
+under its cells (MarketRules._lift_paths_under: off the grid; a free one laid for a building just goes, a placed one
+back to the build inventory); its own free path is then laid round it to the road (route_to_road never crosses a
+building's cells). Bridges, ground tiles and walkable pieces lift nothing. Parsed; not run.

@@ -2428,6 +2428,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	if blueprint and bool(r.payload.get("cart", false)):
 		entry["cart"] = true  # (polish-03 #5: from the build session's cart, unpaid until Done; drawn as it will be)
 	game.market_pieces.append(entry)
+	_lift_paths_under(d, at, turn, q, uid)  # (D1024: no path left under it)
 	var laid: Array = _lay_path(route, uid)
 	_sync_lots()
 	if not blueprint:
@@ -2447,6 +2448,36 @@ func _drop_laid_path(for_uid: String) -> void:
 	for q: Variant in game.market_pieces.duplicate():
 		if String((q as Dictionary).get("laid_for", "")) == for_uid:
 			game.market_pieces.erase(q)
+
+
+## D1024 (the owner: "the auto tiles should not go under the building: round it"): a building set down where path tiles
+## are (free placement lets it, D576) lifts them: off the grid; a free one laid for another building just goes, one the
+## player placed goes back to the build inventory. Its own path is then laid round it, to the road.
+func _lift_paths_under(d: BuildPieceData, at: Vector2i, turn: int, q: int, uid: String) -> void:
+	if d.ground or d.walkable or d.bridge:
+		return
+	var grid: MarketGrid = market_grid()
+	if grid == null:
+		return
+	var cells: Dictionary = {}
+	for c: Vector2i in grid.cells_of(d, at, turn, q):
+		cells[c] = true
+	for piece: Variant in game.market_pieces.duplicate():
+		var pe: Dictionary = piece
+		if String(pe.uid) == uid:
+			continue
+		var pd: BuildPieceData = MarketGrid.piece_data(StringName(String(pe.id)))
+		if pd == null or not pd.ground or not pd.walkable:
+			continue
+		var under: bool = false
+		for c: Vector2i in grid.cells_of(pd, Vector2i(int(pe.x), int(pe.z)), int(pe.turn)):
+			under = under or cells.has(c)
+		if not under:
+			continue
+		game.market_pieces.erase(pe)
+		grid.remove(String(pe.uid))
+		if String(pe.get("laid_for", "")).is_empty() and not bool(pe.get("bp", false)):
+			game.build_inventory[String(pe.id)] = int(game.build_inventory.get(String(pe.id), 0)) + 1
 
 
 func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
@@ -2534,6 +2565,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	elif q >= 0:
 		p["q"] = q
 	_carry_riders(String(p.uid), d, from, from_turn, at, turn)
+	_lift_paths_under(d, at, turn, q, String(p.uid))  # (D1024: no path left under it)
 	var out := _ok()
 	out.data = {"path": _lay_path(route, String(p.uid))}
 	return out
