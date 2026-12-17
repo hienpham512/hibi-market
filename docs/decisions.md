@@ -10187,3 +10187,10 @@ keeper kept the first one's workshop): "sharing is better, and a limit for a pri
   less again. The Priorities window's "Helpers first" rows: "Until" (a number box), "stored N / limit", "Limit
   reached: the helpers go on with the rest".
 Not run here: the owner checks it.
+
+## D1005 — The stall window crash: the Staff tab tag undone to test (17 Dec 2026)
+The owner: "the game keeps crashing when I open the shop" (a stall's window). Their logs: an engine crash (signal 11,
+no script error), in both runs after D1004 (10:48); a run before it (10:41) had repeated "Lambda capture … was freed"
+errors. tools/smoke/d1005_stall_crash.gd (a copy of their save: all 16 stall windows, Setup then Staff, a few seconds
+each) does not crash. The owner chose to undo D1004 (the tag nodes inside the tab buttons) to test; if that ends it,
+the tag comes back drawn as part of the tab, with no nodes in the button. The freed-lambda errors are still to trace.
