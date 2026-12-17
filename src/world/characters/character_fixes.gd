@@ -16,7 +16,8 @@ const ORIGINAL: StringName = &"hibi_original"
 ## A cast model's id from its scene's path (…/characters/<id>/char_<kind>_<id>.glb), "" for any other scene.
 ## D1072 (the owner: "fix Ishida: he became tiny?"): a model made shorter than its class (Ishida: 0.92 m drawn where his
 ## class's adults are 1.04-1.10) drawn this much bigger, wherever it appears.
-const SIZE_FIX: Dictionary = {"s12_ishida": 1.15}
+## D1081: Ishida's was no size but a broken rig (fixed by his model); the table stays for a model really made small.
+const SIZE_FIX: Dictionary = {}
 
 
 static func size_fix(scene: PackedScene) -> float:

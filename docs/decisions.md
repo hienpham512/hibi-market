@@ -10777,3 +10777,13 @@ The owner's screenshot (Tofu, Until 0): "when Until is 0, remove it from the hel
 5 by default". set_helpers_first: a new mark with no number given waits for 5 made (FIRST_LIMIT_DEFAULT); a limit of 0
 takes the good off the list (its count gone; "%s is off the helpers' first list."). Goods already marked with no
 limit get 5 once on load (first_limit_v2). tests/unit/test_helpers_first.gd; 482 pass.
+
+## D1081 — Ishida's broken rig fixed (17 Dec 2026)
+The owner: "Ishida's model is still tiny: a wrong rig". It was the rig, not his size (D1072 was wrong): skinned in his
+idle pose (the model's own weights and joints, worked out offline), his body was 0.39 m tall, floating 0.82–1.21 m up
+(Okane: 1.34 m from the ground); the re-rig of D577 (auto weights) had collapsed his skin onto a few bones. Re-running
+it does the same (bone heat fails on this mesh), so his model is the one from before that re-rig (art_source/
+characters/s12_ishida/work/…before_rerig_20261214_122517.glb: 1.30 m, on the ground) and his rig_fix.json keeps its
+weights now. CharacterFixes.SIZE_FIX empty again. Every other character model checked the same way: all stand on the
+ground at their size (the small ones are animals, tsukumo and children). In the game (tools/smoke/d1081_ishida_look.gd):
+his head at 1.38 m beside Hana 1.40, Okane 1.47.
