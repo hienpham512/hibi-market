@@ -10342,3 +10342,8 @@ window crash, D1005). It is back, drawn by the tab button itself (CatalogWindow.
 number in its colour and the line icons at its right; redrawn when what it says changes): no nodes are added inside the
 button, the likely cause of the crash. The same look: no seller, a red 0; else the count in green with the day icon,
 the moon, or both. Parsed; not run.
+
+## D1029 — The karakasa carries no umbrella (17 Dec 2026)
+The owner's screenshot (Karakasa, the umbrella spirit, holding an umbrella in the rain): "he needs no umbrella: he is
+already an umbrella". MarketVisitors: for the karakasa the rain counts as dry (no umbrella of his own, no trip to the
+umbrella shop), and one bought is never opened over him (each customer carries its profile id). Parsed; not run.

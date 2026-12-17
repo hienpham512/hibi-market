@@ -321,6 +321,7 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
 	c.shadow_size = 0.42 * data.height_m
 	c.shown = MarketCharacter.Shown.NIGHT if profile.night else MarketCharacter.Shown.DAY
+	c.set_meta(&"profile_id", String(profile.id))  # (D1029: who it is, for what it may carry)
 	c.position = layout.gate_point + Vector3(0, 0, rng.randf_range(-0.6, 0.6))
 	market.add_child(c)
 	if not data.effects.is_empty():
@@ -331,7 +332,9 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	var plan: Array[Dictionary] = []
 	# D535 (the owner: "rain or snow: 40% of the town's customers have an umbrella, some stay without, others go and buy
 	# one and use it"): their own umbrella, open from the start; of the rest, half go to the umbrella shop first
-	var wet: bool = _wet()
+	# D1029 (the owner: "this NPC needs no umbrella: he is already an umbrella"): the karakasa (an umbrella spirit) never
+	# carries one, nor goes to buy one; the rain doesn't trouble him
+	var wet: bool = _wet() and not String(profile.id).contains("karakasa")
 	var own_umbrella: bool = wet and rng.randf() < RAIN_OWN_UMBRELLA
 	var first: BuildingSlot = to if to != null else _choose_store()
 	if to == null and wet and not own_umbrella and rng.randf() < RAIN_BUY_UMBRELLA:
@@ -619,6 +622,8 @@ const USE_STYLE: Dictionary = {"umbrella": "umbrella", "masks": "mask", "fans_ki
 
 
 func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item: String) -> void:
+	if String(c.name).to_lower().contains("karakasa") or String(c.get_meta(&"profile_id", "")).contains("karakasa"):
+		return  # (D1029: an umbrella himself: none in hand)
 	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
 	if t == null or c.get_node_or_null("Bought") != null:
 		return
