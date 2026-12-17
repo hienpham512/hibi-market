@@ -2862,6 +2862,9 @@ msgstr "Tutti i semi rari"
 msgid "Every recipe"
 msgstr "Tutte le ricette"
 
+msgid "Every rice paddy: twelve"
+msgstr "Ogni risaia: dodici"
+
 msgid "Every room furnished"
 msgstr "Tutte le stanze arredate"
 
@@ -5007,6 +5010,9 @@ msgstr "Maestro artigiano"
 msgid "Master of the farm"
 msgstr "Padrone della fattoria"
 
+msgid "Master of the fields"
+msgstr "Maestro dei campi"
+
 msgid "Master of the market"
 msgstr "Maestro del mercato"
 
@@ -6918,6 +6924,9 @@ msgstr "Cassa del riso"
 msgid "Rice land"
 msgstr "Risaie"
 
+msgid "Rice master"
+msgstr "Maestro del riso"
+
 msgid "Rice paddies"
 msgstr "Risaie"
 
@@ -8225,6 +8234,9 @@ msgstr "Oggi il bosco è gentile."
 
 msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
 msgstr "Il bosco richiede: %s. Dai a %s altre monete per gli attrezzi o comprali da Iwao."
+
+msgid "The full field: fifty crop plots"
+msgstr "Il campo pieno: cinquanta appezzamenti"
 
 msgid "The guard post"
 msgstr "Il posto di guardia"

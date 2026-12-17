@@ -2862,6 +2862,9 @@ msgstr "すべての珍しい種"
 msgid "Every recipe"
 msgstr "すべてのレシピ"
 
+msgid "Every rice paddy: twelve"
+msgstr "田んぼ十二枚すべて"
+
 msgid "Every room furnished"
 msgstr "全部屋に家具"
 
@@ -5007,6 +5010,9 @@ msgstr "名工"
 msgid "Master of the farm"
 msgstr "農場の主"
 
+msgid "Master of the fields"
+msgstr "畑の名人"
+
 msgid "Master of the market"
 msgstr "市の名人"
 
@@ -6918,6 +6924,9 @@ msgstr "米びつ"
 msgid "Rice land"
 msgstr "田んぼ"
 
+msgid "Rice master"
+msgstr "米の名人"
+
 msgid "Rice paddies"
 msgstr "田んぼ"
 
@@ -8225,6 +8234,9 @@ msgstr "今日の森はやさしいね。"
 
 msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
 msgstr "森に必要なもの：%s。%sに道具を買う銭を渡すか、岩男の道具屋で買いましょう。"
+
+msgid "The full field: fifty crop plots"
+msgstr "畑いっぱい：作物の区画五十"
 
 msgid "The guard post"
 msgstr "番所"

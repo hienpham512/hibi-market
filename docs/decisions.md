@@ -10235,3 +10235,9 @@ them on a click (guide, level up, day over, day record, info, need, pet, story b
 windows; the catch, pack and staff welcome cards no longer close on a click on them either); Esc only (not any key) for
 the guide, level up, day over, day record and info cards; Esc added to the card picker. The world map still closes on
 a click outside (it is the way to travel, not a card). Not run here: the owner checks it.
+
+## D1012 — Achievements: the full field (50 plots) and every paddy (12) (17 Dec 2026)
+The owner: "a reward and an achievement for buying 50 crop plots and 12 rice plots". Two Farm achievements:
+"The full field: fifty crop plots" (title "Master of the fields": MarketRules.open_plots reaching 50, the field's 15 first
+plots and its 35 bought) and "Every rice paddy: twelve" (title "Rice master": the 4 first paddies and the 8 bought).
+Earned and claimed as every achievement (its claim reward by its tier, +25 XP, +3 kokorozuke). Not run here.

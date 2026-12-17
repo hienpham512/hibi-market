@@ -2862,6 +2862,9 @@ msgstr "所有稀有种子"
 msgid "Every recipe"
 msgstr "所有食谱"
 
+msgid "Every rice paddy: twelve"
+msgstr "全部十二块稻田"
+
 msgid "Every room furnished"
 msgstr "所有房间都布置好了"
 
@@ -5007,6 +5010,9 @@ msgstr "制作大师"
 msgid "Master of the farm"
 msgstr "农场之主"
 
+msgid "Master of the fields"
+msgstr "农田大师"
+
 msgid "Master of the market"
 msgstr "市场大师"
 
@@ -6918,6 +6924,9 @@ msgstr "米柜"
 msgid "Rice land"
 msgstr "稻田"
 
+msgid "Rice master"
+msgstr "稻米大师"
+
 msgid "Rice paddies"
 msgstr "稻田"
 
@@ -8225,6 +8234,9 @@ msgstr "今天的森林很温柔。"
 
 msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
 msgstr "森林需要：%s。给%s更多钱买工具，或在岩男的工具店购买。"
+
+msgid "The full field: fifty crop plots"
+msgstr "满田：五十块农田"
 
 msgid "The guard post"
 msgstr "番所"
