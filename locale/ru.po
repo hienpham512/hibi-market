@@ -51,9 +51,6 @@ msgstr "%d ч"
 msgid "%d hearts"
 msgstr "Сердец: %d"
 
-msgid "%d hired: see Hired."
-msgstr "Нанято: %d — см. «Нанятые»."
-
 msgid "%d hours back"
 msgstr "на %d ч назад"
 
@@ -4061,6 +4058,12 @@ msgstr "Нанять работников"
 
 msgid "Hired"
 msgstr "Нанятые"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "Нанято: %d (днём %d, ночью %d) · см. «Нанятые»"
+
+msgid "Hired ×%d"
+msgstr "Нанято ×%d"
 
 msgid "Hired: %d days left."
 msgstr "Нанят: осталось %d дн."

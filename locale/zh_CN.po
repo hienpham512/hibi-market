@@ -51,9 +51,6 @@ msgstr "%d小时"
 msgid "%d hearts"
 msgstr "%d颗心"
 
-msgid "%d hired: see Hired."
-msgstr "已雇用%d人：见“已雇用”。"
-
 msgid "%d hours back"
 msgstr "后退%d小时"
 
@@ -4061,6 +4058,12 @@ msgstr "雇用员工"
 
 msgid "Hired"
 msgstr "已雇用"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "已雇用：%d（白天 %d，夜晚 %d）· 见“已雇用”"
+
+msgid "Hired ×%d"
+msgstr "已雇用 ×%d"
 
 msgid "Hired: %d days left."
 msgstr "雇用中：还剩 %d 天。"

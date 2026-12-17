@@ -51,9 +51,6 @@ msgstr "%d시간"
 msgid "%d hearts"
 msgstr "하트 %d"
 
-msgid "%d hired: see Hired."
-msgstr "%d명 고용됨: '고용됨'을 보세요."
-
 msgid "%d hours back"
 msgstr "%d시간 되돌리기"
 
@@ -4061,6 +4058,12 @@ msgstr "직원 고용"
 
 msgid "Hired"
 msgstr "고용됨"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "고용: %d (낮 %d, 밤 %d) · 고용됨 보기"
+
+msgid "Hired ×%d"
+msgstr "고용 ×%d"
 
 msgid "Hired: %d days left."
 msgstr "고용 중: %d일 남음."

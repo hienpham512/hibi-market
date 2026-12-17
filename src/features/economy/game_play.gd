@@ -10852,6 +10852,13 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 	for d: StaffData in game.staff_types.values():
 		if int(d.role) == role and (d.shift == "night") == _staff_night:
 			list.append(d)
+	# D1031 (the owner: "in this window, farm helpers and sellers, show how many you hired"): the count first, by day and
+	# by night, then on each card its own
+	var all_here: Array = _hired_of(role)
+	var by_night: int = all_here.filter(func(k: Variant) -> bool:
+		var sd0: StaffData = game.staff_type(String(k))
+		return sd0 != null and sd0.shift == "night").size()
+	w.note(tr("Hired here: %d (%d by day, %d by night) · see Hired") % [all_here.size(), all_here.size() - by_night, by_night])
 	w.note(tr("The tsukumo work by night (7 pm to 5 am), while the day staff are home.") if _staff_night
 		else tr("They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."))
 	list.sort_custom(func(a: StaffData, b: StaffData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
@@ -10867,9 +10874,9 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 			hc.tooltip_text = "%s\n★ %s: %s" % [tr(d.display_name), sk[0], sk[1]]
 		if d.start_level > 1:
 			BuildShop.tag(hc, "Lv%d" % d.start_level, Color("d8902e"))
-	var n: int = _hired_of(role).size()
-	if n > 0:  # (D470: who is hired of this kind is in Hired)
-		w.note(tr("%d hired: see Hired.") % n)
+		var mine: int = game.staff.keys().filter(func(k: Variant) -> bool: return GameState.staff_base(String(k)) == String(d.id)).size()
+		if mine > 0:  # (D1031: how many of this one are hired)
+			BuildShop.what_line(hc, tr("Hired ×%d") % mine)
 
 
 func _hired_of(role: int) -> Array:

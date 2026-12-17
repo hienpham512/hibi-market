@@ -51,9 +51,6 @@ msgstr "%d Std."
 msgid "%d hearts"
 msgstr "%d Herzen"
 
-msgid "%d hired: see Hired."
-msgstr "%d eingestellt: siehe Eingestellt."
-
 msgid "%d hours back"
 msgstr "%d Std. zurück"
 
@@ -4061,6 +4058,12 @@ msgstr "Personal einstellen"
 
 msgid "Hired"
 msgstr "Eingestellt"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "Eingestellt: %d (%d tagsüber, %d nachts) · siehe Eingestellt"
+
+msgid "Hired ×%d"
+msgstr "Eingestellt ×%d"
 
 msgid "Hired: %d days left."
 msgstr "Angeheuert: noch %d Tage."

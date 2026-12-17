@@ -51,9 +51,6 @@ msgstr "%d h"
 msgid "%d hearts"
 msgstr "%d cœurs"
 
-msgid "%d hired: see Hired."
-msgstr "%d embauché(s) : voir Embauchés."
-
 msgid "%d hours back"
 msgstr "%d h en arrière"
 
@@ -4061,6 +4058,12 @@ msgstr "Embaucher"
 
 msgid "Hired"
 msgstr "Embauchés"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "Engagés : %d (%d de jour, %d de nuit) · voir Engagés"
+
+msgid "Hired ×%d"
+msgstr "Engagé ×%d"
 
 msgid "Hired: %d days left."
 msgstr "Engagé : encore %d jours."

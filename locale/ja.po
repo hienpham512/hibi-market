@@ -51,9 +51,6 @@ msgstr "%d時間"
 msgid "%d hearts"
 msgstr "ハート%d"
 
-msgid "%d hired: see Hired."
-msgstr "%d人雇用中：「雇用中」を見てね。"
-
 msgid "%d hours back"
 msgstr "%d時間戻す"
 
@@ -4061,6 +4058,12 @@ msgstr "スタッフを雇う"
 
 msgid "Hired"
 msgstr "雇用中"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "雇った数：%d（昼 %d、夜 %d）・「雇用中」を見る"
+
+msgid "Hired ×%d"
+msgstr "雇用中 ×%d"
 
 msgid "Hired: %d days left."
 msgstr "雇用中：あと%d日。"

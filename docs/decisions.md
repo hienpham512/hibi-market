@@ -10353,3 +10353,8 @@ The owner: "make sure the staff status is in every shop, not just the stalls". E
 restaurants and food stalls: slot.in_menu) opens GamePlay.open_store, whose Staff tab carries the count (D1028);
 services, homes and lots have no sellers. Its tabs are wider (176, from 138) so the count and the day / night icons fit
 beside "Staff" (and longer words); CatalogWindow._draw_tag skips it rather than draw over a tab's name. Parsed; not run.
+
+## D1031 — The Staff window says how many are hired (17 Dec 2026)
+The owner's screenshot (Staff, the farm helpers' tsukumo): "in this window, farm helpers and sellers, show how many you
+hired". The Sellers and Farm helpers tabs open with "Hired here: N (n by day, n by night) · see Hired", and each card
+says "Hired ×N" when some of that one are hired (the old note at the foot is gone). Parsed; not run.

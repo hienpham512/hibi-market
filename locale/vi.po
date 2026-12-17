@@ -51,9 +51,6 @@ msgstr "%d giờ"
 msgid "%d hearts"
 msgstr "%d trái tim"
 
-msgid "%d hired: see Hired."
-msgstr "Đã thuê %d: xem Đã thuê."
-
 msgid "%d hours back"
 msgstr "lùi %d giờ"
 
@@ -4061,6 +4058,12 @@ msgstr "Thuê nhân viên"
 
 msgid "Hired"
 msgstr "Đã thuê"
+
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "Đã thuê: %d (%d ban ngày, %d ban đêm) · xem Đã thuê"
+
+msgid "Hired ×%d"
+msgstr "Đã thuê ×%d"
 
 msgid "Hired: %d days left."
 msgstr "Đã thuê: còn %d ngày."
