@@ -8846,7 +8846,7 @@ func _mountain_map() -> Control:
 		elif next:
 			words = tr("Open it with a permit") if game.level >= lv else tr("Town level %d") % lv
 		else:
-			words = tr("An open area beside it first")
+			words = tr("Clear the area beside it first")  # (D1070)
 		cell.text = words
 		cell.add_theme_font_size_override(&"font_size", UiStyle.text_size(9))
 		cell.add_theme_color_override(&"font_color", UiPanel.TEXT if open or next else Color(UiPanel.TEXT, 0.5))
@@ -15168,6 +15168,62 @@ func _gatherer_ended(_who: String) -> void:
 
 
 var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t}
+## D1070 (the owner: "the percentage circle keeps appearing and disappearing: it should go only 2 s after no clicking or
+## holding; when hovering it appears too"; "clicking a tree or a rock shows the clearing animation"):
+const RING_KEEP: float = 2.0
+var _ring_until: float = 0.0
+var _strike_at: float = 0.0
+
+
+## The ring over the object under the mouse (its progress so far), and hidden RING_KEEP after the last swing.
+func _mountain_ring_tick() -> void:
+	var p := place() as MountainBase
+	if p == null:
+		return
+	var mv := p.get_node_or_null("MountainClear") as MountainView
+	if mv == null:
+		return
+	var now_s: float = Time.get_ticks_msec() / 1000.0
+	if _hold.is_empty() and held.is_empty():
+		var point: Vector3 = p.ground_point(get_viewport().get_mouse_position())
+		var mh: Array = mv.hit(point) if point != Vector3.INF else []
+		if not mh.is_empty() and String(mh[0]) == "object" and MountainClear.is_open(game, int(mh[1])) \
+				and not MountainClear.is_cleared(game, int(mh[1]), int(mh[2])):
+			var need: int = MountainClear.swings_of(int(mh[1]), int(mh[2]))
+			mv.show_progress(int(mh[1]), int(mh[2]), float(MountainClear.hits(game, int(mh[1]), int(mh[2]))) / maxf(1.0, need))
+			_ring_until = maxf(_ring_until, now_s + 0.15)
+	if _hold.is_empty() and now_s > _ring_until:
+		mv.hide_progress()
+
+
+## One stroke of the object's tool on it (its picture brought down once, the object shaking), at most 4 a second.
+func _tool_strike(mv: MountainView, area: int, index: int) -> void:
+	var now_s: float = Time.get_ticks_msec() / 1000.0
+	if now_s < _strike_at + 0.25 or UiMotion.is_reduced():
+		return
+	_strike_at = now_s
+	var node: Node3D = mv._nodes.get("o:%d:%d" % [area, index]) as Node3D
+	if node == null or not is_instance_valid(node):
+		return
+	var o: Dictionary = MountainClear.objects(area)[index]
+	var sp := Sprite3D.new()
+	sp.texture = Icons.best(String(MountainClear.KINDS[String(o.kind)].tool))
+	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sp.no_depth_test = true
+	sp.render_priority = 11
+	sp.pixel_size = 0.005
+	mv.add_child(sp)
+	var top: float = _top_of(node) * node.scale.y
+	var high: Vector3 = node.position + Vector3(0.7, top * 0.5 + 1.1, 0.3)
+	var hit: Vector3 = node.position + Vector3(0.25, top * 0.35 + 0.3, 0.3)
+	sp.position = high
+	sp.rotation.z = 0.5
+	var t := sp.create_tween()
+	t.tween_property(sp, ^"position", hit, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(sp, ^"rotation:z", -0.4, 0.1)
+	t.tween_callback(func() -> void: _shake(node))
+	t.tween_property(sp, ^"modulate:a", 0.0, 0.18)
+	t.tween_callback(sp.queue_free)
 var _hold_busy: bool = false
 
 
@@ -15206,6 +15262,8 @@ func _mountain_press(at: Vector2) -> bool:
 	else:
 		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0}
 	_sound(&"knock")
+	_tool_strike(mv, int(mh[1]), int(mh[2]))  # (D1070)
+	_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 	return true
 
 
@@ -15224,6 +15282,8 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 				return
 			_hold = {"area": area, "index": index, "carry": 0.0, "sent_t": 0.0}
 			_sound(&"knock")
+			_tool_strike(mv, area, index)  # (D1070)
+			_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 		"chest":
 			var r: BackendResult = await ask(&"mountain_chest", {"area": int(mh[1])})
 			if r.accepted:
@@ -15249,6 +15309,7 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 ## While the player holds on an object: about 5 swings a second, sent a few at a time; let go, it stops. Cleared:
 ## its finds, the chest under it, the area done.
 func _mountain_hold_tick(delta: float) -> void:
+	_mountain_ring_tick()  # (D1070: the ring on hover, and kept 2 s after the last swing)
 	if _hold.is_empty():
 		return
 	var mv := (place().get_node_or_null("MountainClear") as MountainView) if place() is MountainBase else null
@@ -15260,6 +15321,7 @@ func _mountain_hold_tick(delta: float) -> void:
 	var need: int = MountainClear.swings_of(area, index)
 	if mv != null:
 		mv.show_progress(area, index, float(MountainClear.hits(game, area, index) + int(_hold.carry)) / maxf(1.0, need))
+		_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 	if (_hold.sent_t >= 0.4 or not holding) and int(_hold.carry) > 0 and not _hold_busy:
 		var n: int = int(_hold.carry)
 		_hold.carry = float(_hold.carry) - n
@@ -15277,14 +15339,14 @@ func _mountain_hold_tick(delta: float) -> void:
 				mv.hide_progress()
 			return
 		_sound(&"knock")
+		if mv != null:  # (D1070: the tool comes down on it)
+			_tool_strike(mv, area, index)
 		if bool(r.data.cleared):
 			_mountain_cleared(r.data, mv)
 			_hold = {}
 			return
 	if not holding and int(_hold.get("carry", 0.0)) <= 0:
-		_hold = {}
-		if mv != null:
-			mv.hide_progress()
+		_hold = {}  # (D1070: the ring stays RING_KEEP seconds more: _mountain_ring_tick hides it)
 
 
 func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
@@ -15324,8 +15386,8 @@ func _mountain_area_card(p: PlaceBase, area: int) -> void:
 		var lv: int = MountainClear.level_for_next(game)
 		var permits: int = game.count(&"mountain_permit")
 		b.wish("mountain_permit", permits, 1, [["star", tr("Level %d") % lv]])
-		if not ok_area:
-			b.text(tr("Open an area beside it first."))
+		if not ok_area:  # (D1070: beside one cleared to the end: every tree, rock, plant, clay, and its animal caught)
+			b.text(tr("Clear the area beside it first: every tree, rock and plant, and catch its animal."))
 		b.action("land", tr("Open"), func() -> void:
 			var res: BackendResult = await ask(&"mountain_open", {"area": area})
 			if res.accepted:

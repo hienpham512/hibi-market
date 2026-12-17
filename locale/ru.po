@@ -951,9 +951,6 @@ msgstr "Старая рыбацкая деревня за морем, её ма�
 msgid "An old glass float"
 msgstr "Старый стеклянный поплавок"
 
-msgid "An open area beside it first"
-msgstr "Сначала откройте соседний участок"
-
 msgid "An orchard"
 msgstr "Сад"
 
@@ -1928,6 +1925,12 @@ msgstr "Ясно"
 
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
+
+msgid "Clear the area beside it first"
+msgstr "Сначала расчистите соседний участок"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "Сначала расчистите соседний участок: каждое дерево, камень и растение, и поймайте его зверя."
 
 msgid "Clear the old shoots"
 msgstr "Убрать старые побеги"
@@ -6035,9 +6038,6 @@ msgstr "Откройте Персонал: наймите помощника и�
 
 msgid "Open Tama's store"
 msgstr "Открыть лавку Тамы"
-
-msgid "Open an area beside it first."
-msgstr "Сначала откройте соседний участок."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Откройте каждую из этих лавок: «Выкладка», чтобы заполнить полку, «Работники», чтобы дать продавца."

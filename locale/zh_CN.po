@@ -951,9 +951,6 @@ msgstr "海那边的古老渔村，灯塔熄灭：在市场售票处租下船后
 msgid "An old glass float"
 msgstr "一个旧玻璃浮球"
 
-msgid "An open area beside it first"
-msgstr "先开放旁边的区域"
-
 msgid "An orchard"
 msgstr "果园"
 
@@ -1928,6 +1925,12 @@ msgstr "晴"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
+
+msgid "Clear the area beside it first"
+msgstr "先清理旁边的区域"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "先清理旁边的区域：每棵树、每块石头和每株植物，并抓住那里的动物。"
 
 msgid "Clear the old shoots"
 msgstr "清理老竹笋"
@@ -6035,9 +6038,6 @@ msgstr "打开员工：雇一位农场帮手或选一位已有的，把这份工
 
 msgid "Open Tama's store"
 msgstr "打开阿玉的店"
-
-msgid "Open an area beside it first."
-msgstr "请先开启旁边的区域。"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店员。"

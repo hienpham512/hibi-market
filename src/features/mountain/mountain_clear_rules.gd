@@ -245,6 +245,13 @@ static func area_done(state: GameState, area: int) -> bool:
 	return progress(state, area) >= 1.0
 
 
+## D1070 (the owner: "only open the next area of the mountain when the one before is fully cleared: rocks, trees,
+## animals, brush, herbs, clay…"; D847 had let any area beside an open one open): every object of it cleared and its
+## animal caught (once).
+static func area_complete(state: GameState, area: int) -> bool:
+	return area_done(state, area) and (_m(state).get("caught", {}) as Dictionary).has(str(area))
+
+
 static func chest_shown(state: GameState, area: int) -> bool:
 	return is_cleared(state, area, chest_under(area)) and not (_m(state).get("chest", {}) as Dictionary).has(str(area))
 
@@ -262,6 +269,8 @@ static func animal_out(state: GameState, area: int) -> bool:
 static func openable(state: GameState) -> Array[int]:
 	var out: Array[int] = []
 	for a: Variant in _m(state).get("open", []):
+		if not area_complete(state, int(a)):  # (D1070: only beside an area cleared to the end)
+			continue
 		for n: int in neighbours(int(a)):
 			if not is_open(state, n) and not out.has(n):
 				out.append(n)

@@ -951,9 +951,6 @@ msgstr "Một làng chài cũ bên kia biển, hải đăng đã tắt: đến b
 msgid "An old glass float"
 msgstr "Một phao thủy tinh cũ"
 
-msgid "An open area beside it first"
-msgstr "Mở khu bên cạnh trước"
-
 msgid "An orchard"
 msgstr "Một vườn cây"
 
@@ -1928,6 +1925,12 @@ msgstr "Trời quang"
 
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
+
+msgid "Clear the area beside it first"
+msgstr "Dọn khu bên cạnh trước"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "Dọn khu bên cạnh trước: mọi cây, đá và cây cỏ, và bắt con vật ở đó."
 
 msgid "Clear the old shoots"
 msgstr "Dọn măng già"
@@ -6035,9 +6038,6 @@ msgstr "Mở Nhân viên: thuê người giúp hoặc chọn người bạn có,
 
 msgid "Open Tama's store"
 msgstr "Mở cửa hàng của Tama"
-
-msgid "Open an area beside it first."
-msgstr "Hãy mở một khu bên cạnh trước."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Mở từng cửa hàng đó: Bày hàng để lấp đầy kệ, Nhân viên để có người bán."

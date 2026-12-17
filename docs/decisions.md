@@ -10677,3 +10677,16 @@ Over the permit: the 3 x 3 areas (north at the top): open ones green with how mu
 in gold ("Open it with a permit", or the Town level still needed; a click opens it with a permit), the rest dim ("An
 open area beside it first"), and the permits in hand. Checked on a copy of the owner's save
 (tools/smoke/d1069_mountain_map.gd; docs/screenshots/d1069_mountain_map.png, local).
+
+## D1070 — Mountain: an area opens only beside one cleared to the end; the tool strikes; the ring stays (17 Dec 2026)
+The owner: "mountain clearing needs its tools: clicking a tree or a rock shows the clearing animation; the percentage
+circle keeps appearing and disappearing: it should go only 2 s after no clicking or holding, and show on hover"; "only
+give the next area when the one before is fully cleared: rocks, trees, animals, brush, herbs, clay…".
+- MountainClear.area_complete: every object cleared and its animal caught; openable() only beside such an area (D847
+  had let any area beside an open one open). The map says "Clear the area beside it first", the area card lists what.
+  Areas already open stay open.
+- Each swing (the press, the click, the held swings sent) brings the object's tool picture down on it once, the object
+  shaking (at most 4 a second). Tools were already used up, one an object cleared.
+- The ring: over the object under the mouse (its progress so far); while working it stays, and hides 2 s after the last
+  swing (was: at once on letting go, so it flickered between clicks).
+tests/unit/test_mountain_clear.gd updated; all pass.

@@ -951,9 +951,6 @@ msgstr "Un viejo pueblo pesquero al otro lado del mar, su faro apagado: se llega
 msgid "An old glass float"
 msgstr "Una vieja boya de cristal"
 
-msgid "An open area beside it first"
-msgstr "Primero una zona abierta al lado"
-
 msgid "An orchard"
 msgstr "Un huerto"
 
@@ -1928,6 +1925,12 @@ msgstr "Despejado"
 
 msgid "Clear cold nights by the lake"
 msgstr "Noches claras y frías junto al lago"
+
+msgid "Clear the area beside it first"
+msgstr "Primero despeja la zona de al lado"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "Primero despeja la zona de al lado: cada árbol, roca y planta, y atrapa su animal."
 
 msgid "Clear the old shoots"
 msgstr "Quitar los brotes viejos"
@@ -6035,9 +6038,6 @@ msgstr "Abre Personal: contrata un ayudante o elige uno y dale este trabajo."
 
 msgid "Open Tama's store"
 msgstr "Abrir la tienda de Tama"
-
-msgid "Open an area beside it first."
-msgstr "Abre primero una zona contigua."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Abre cada una de esas tiendas: Preparar para llenar el estante, Personal para darle un vendedor."

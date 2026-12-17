@@ -951,9 +951,6 @@ msgstr "바다 건너의 오래된 어촌, 등대는 꺼져 있습니다: 시장
 msgid "An old glass float"
 msgstr "오래된 유리 부표"
 
-msgid "An open area beside it first"
-msgstr "먼저 옆 구역을 여세요"
-
 msgid "An orchard"
 msgstr "과수원"
 
@@ -1928,6 +1925,12 @@ msgstr "맑음"
 
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
+
+msgid "Clear the area beside it first"
+msgstr "먼저 옆 구역을 정리하세요"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "먼저 옆 구역을 정리하세요: 나무, 바위, 풀을 모두 치우고 그곳의 동물을 잡으세요."
 
 msgid "Clear the old shoots"
 msgstr "오래된 죽순 정리하기"
@@ -6035,9 +6038,6 @@ msgstr "직원을 열고 농장 도우미를 고용하거나 있는 사람을 �
 
 msgid "Open Tama's store"
 msgstr "타마의 가게 열기"
-
-msgid "Open an area beside it first."
-msgstr "먼저 옆 구역을 여세요."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "각 가게를 열어 준비에서 진열대를 채우고, 직원에서 판매원을 두세요."

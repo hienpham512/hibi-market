@@ -951,9 +951,6 @@ msgstr "海の向こうの古い漁村、灯台は消えたまま：市場の切
 msgid "An old glass float"
 msgstr "古いガラスの浮き玉"
 
-msgid "An open area beside it first"
-msgstr "先に隣の区域を開こう"
-
 msgid "An orchard"
 msgstr "果樹園"
 
@@ -1928,6 +1925,12 @@ msgstr "晴れ"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
+
+msgid "Clear the area beside it first"
+msgstr "先に隣の区域を切り開こう"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "先に隣の区域を切り開こう：木、岩、草をすべて片づけ、その動物を捕まえよう。"
 
 msgid "Clear the old shoots"
 msgstr "古いタケノコを片付ける"
@@ -6035,9 +6038,6 @@ msgstr "スタッフを開き、農場の手伝いを雇うか今いる人を選
 
 msgid "Open Tama's store"
 msgstr "タマのお店を開く"
-
-msgid "Open an area beside it first."
-msgstr "まず隣のエリアを開いてください。"
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "それぞれのお店を開いて、準備で棚を満たし、スタッフで売り子をつけましょう。"

@@ -951,9 +951,6 @@ msgstr "Ein altes Fischerdorf jenseits des Meeres, sein Leuchtturm dunkel: errei
 msgid "An old glass float"
 msgstr "Eine alte Glaskugel"
 
-msgid "An open area beside it first"
-msgstr "Zuerst ein offenes Gebiet daneben"
-
 msgid "An orchard"
 msgstr "Ein Obstgarten"
 
@@ -1928,6 +1925,12 @@ msgstr "Klar"
 
 msgid "Clear cold nights by the lake"
 msgstr "Klare, kalte Nächte am See"
+
+msgid "Clear the area beside it first"
+msgstr "Zuerst das Gebiet daneben räumen"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "Zuerst das Gebiet daneben räumen: jeden Baum, Felsen und jede Pflanze, und sein Tier fangen."
 
 msgid "Clear the old shoots"
 msgstr "Alte Triebe entfernen"
@@ -6035,9 +6038,6 @@ msgstr "Öffne Personal: Stell einen Helfer ein oder wähl einen und gib ihm die
 
 msgid "Open Tama's store"
 msgstr "Tamas Laden öffnen"
-
-msgid "Open an area beside it first."
-msgstr "Öffne zuerst ein Gebiet daneben."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Öffne jeden dieser Läden: Einrichten, um das Regal zu füllen, Personal, um einen Verkäufer einzusetzen."

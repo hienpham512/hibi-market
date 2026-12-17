@@ -951,9 +951,6 @@ msgstr "Un vecchio villaggio di pescatori oltre il mare, il faro spento: ci si a
 msgid "An old glass float"
 msgstr "Un vecchio galleggiante di vetro"
 
-msgid "An open area beside it first"
-msgstr "Prima un'area aperta accanto"
-
 msgid "An orchard"
 msgstr "Un frutteto"
 
@@ -1928,6 +1925,12 @@ msgstr "Sereno"
 
 msgid "Clear cold nights by the lake"
 msgstr "Notti limpide e fredde vicino al lago"
+
+msgid "Clear the area beside it first"
+msgstr "Prima ripulisci l'area accanto"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "Prima ripulisci l'area accanto: ogni albero, roccia e pianta, e cattura il suo animale."
 
 msgid "Clear the old shoots"
 msgstr "Togliere i germogli vecchi"
@@ -6035,9 +6038,6 @@ msgstr "Apri Personale: assumi un aiutante o scegline uno e affidagli questo lav
 
 msgid "Open Tama's store"
 msgstr "Apri il negozio di Tama"
-
-msgid "Open an area beside it first."
-msgstr "Apri prima un'area accanto."
 
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "Apri ognuno di quei negozi: Allestisci per riempire lo scaffale, Personale per dargli un venditore."
