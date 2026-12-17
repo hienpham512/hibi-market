@@ -10812,3 +10812,11 @@ follows each card's own pack through the shuffle (_kind_of moves with the cards)
 (payload "pick"), DailyOrders._grant_pack gives it (the odds only when no pick is sent), and every card opens as the
 pack it was; the picked one shows exactly what was given. So a player who follows the grand card gets it.
 tests/unit/test_daily_again.gd; tests pass.
+
+## D1086 — Shops of the same kind sell different goods where they can (17 Dec 2026)
+The owner: "with more than one of the same shop, the staff try not to sell the same things; when that's not possible,
+selling the same goods is fine". Without a list (no setup), a seller stocked every good of the kind: now the kind's
+goods are dealt out in turn between its shops with sellers (GamePlay._my_share), each stocking its share, and all of
+them as before when its share has none in the storehouse. With a list and the seller's switch on (D668, D705), the good
+they bring in (for a sold-out one or an empty place) is one the kind's other shops don't list or shelve when there is
+one (_siblings_goods), else any. The player's own lists are untouched. Tests pass; not run in the game.

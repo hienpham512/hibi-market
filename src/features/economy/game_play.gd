@@ -1487,6 +1487,48 @@ const RESTOCK_AT: int = 1
 var _seller_dry: Dictionary = {}  # store -> true while its seller has nothing left to put out (polish-02 #7)
 
 
+## D1086: the goods the other shops of this one's kind sell (on their lists or their shelves): id -> true.
+func _siblings_goods(key: String) -> Dictionary:
+	var out: Dictionary = {}
+	var fam: String = game.family_of(key)
+	for other: Variant in game.lots:
+		var o := String(other)
+		if o == key or game.family_of(o) != fam:
+			continue
+		for id: Variant in ((game.setups.get(o, {}) as Dictionary).get("order", []) as Array):
+			out[String(id)] = true
+		for id2: Variant in (game.stock.get(o, {}) as Dictionary):
+			if int(game.stock[o][id2]) > 0:
+				out[String(id2)] = true
+	return out
+
+
+## D1086: a shop's share of its kind's goods when the kind has more than one shop and it has no list: the kind's goods
+## dealt out in turn between its shops (by id); {} (everything) when it is the only one, or its share has none left.
+func _my_share(key: String, keep: Dictionary) -> Dictionary:
+	var fam: String = game.family_of(key)
+	var shops: Array[String] = []
+	for other: Variant in game.lots:
+		if game.family_of(String(other)) == fam and not game.sellers_at(String(other)).is_empty():
+			shops.append(String(other))
+	if shops.size() <= 1 or not shops.has(key):
+		return {}
+	shops.sort()
+	var goods: Array[String] = []
+	for item: ItemData in game.items.values():
+		if String(item.store) == fam:
+			goods.append(String(item.id))
+	goods.sort()
+	var mine: Dictionary = {}
+	var spare_mine: bool = false
+	var me: int = shops.find(key)
+	for i: int in goods.size():
+		if i % shops.size() == me:
+			mine[goods[i]] = true
+			spare_mine = spare_mine or game.count(StringName(goods[i])) - int(keep.get(goods[i], 0)) > 0
+	return mine if spare_mine else {}
+
+
 func _helpers_restock() -> void:
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.layout == null or game.market_open_at <= 0:
@@ -1520,10 +1562,15 @@ func _helpers_restock() -> void:
 		var key := String(slot.id)
 		var wanted: bool = false  # (polish-02 #7: something on the setup is short on the shelf)
 		var any_spare: bool = false
+		# D1086 (the owner: "with more than one of the same shop, the staff try not to sell the same things; when it
+		# can't be helped, the same goods are fine"): without a list, the kind's goods are shared out between its shops
+		var share: Dictionary = {} if set_up else _my_share(key, keep)
 		for item: ItemData in game.items.values():
 			var id := String(item.id)
 			if String(item.store) != game.family_of(key):
 				continue
+			if not share.is_empty() and not share.has(id):
+				continue  # (another shop of this kind sells it)
 			var short: bool = int(shelf.get(id, 0)) < (int(planned.get(id, 0)) if not planned.is_empty() else 1)
 			if planned.is_empty() or int(planned.get(id, 0)) > 0:
 				wanted = wanted or short
@@ -1555,10 +1602,15 @@ func _helpers_restock() -> void:
 					break
 			if not gone.is_empty():
 				var best: ItemData = null
-				for item: ItemData in game.items.values():
-					if String(item.store) == game.family_of(key) and not planned.has(String(item.id)) \
-							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and _better_pick(item, best):
-						best = item
+				var avoid: Dictionary = _siblings_goods(key)  # (D1086: what the kind's other shops sell, passed over first)
+				for pass_n: int in 2:
+					for item: ItemData in game.items.values():
+						if String(item.store) == game.family_of(key) and not planned.has(String(item.id)) \
+								and (pass_n == 1 or not avoid.has(String(item.id))) \
+								and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and _better_pick(item, best):
+							best = item
+					if best != null:
+						break
 				if best != null:
 					var sw: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": gone,
 						"in": String(best.id), "by": sellers[0]}))
@@ -1569,10 +1621,15 @@ func _helpers_restock() -> void:
 			var free: int = MarketRules.room(game, key, slot.level).x - ((game.setups.get(key, {}) as Dictionary).get("order", []) as Array).size()
 			if free > 0:
 				var pick: ItemData = null
-				for item: ItemData in game.items.values():
-					if String(item.store) == game.family_of(key) and not listed.has(String(item.id)) \
-							and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and _better_pick(item, pick):
-						pick = item
+				var avoid2: Dictionary = _siblings_goods(key)  # (D1086)
+				for pass_n: int in 2:
+					for item: ItemData in game.items.values():
+						if String(item.store) == game.family_of(key) and not listed.has(String(item.id)) \
+								and (pass_n == 1 or not avoid2.has(String(item.id))) \
+								and game.count(item.id) - int(keep.get(String(item.id), 0)) > 0 and _better_pick(item, pick):
+							pick = item
+					if pick != null:
+						break
 				if pick != null:
 					var fill: BackendResult = await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": "",
 						"in": String(pick.id), "by": sellers[0]}))
