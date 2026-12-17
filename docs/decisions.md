@@ -10269,3 +10269,10 @@ The owner's screenshot (the town hall's land deed: "Drawn up in 5:00"): "this re
 deed_request pays and gives the deed at once (into the storehouse, recorded as issued); the window has no "drawn up in"
 line, and the request plays the fanfare and flies the deed to the storehouse. A deed already being drawn up on an older
 save is still collected as before (deed_collect). Not run here: the owner checks it.
+
+## D1017 — People avoid each other and keep going (17 Dec 2026)
+The owner's screenshot (a crowd jammed head-on on a bridge): "don't let the NPCs get stuck on each other: they avoid
+and keep going". Crowd (D1013) pushed straight apart, so two walking at each other pushed each other back and stood. Now
+a walker's push never goes back against its way (that part is dropped); it steps aside: meeting another head-on, each
+keeps to its own right and they pass; coming up on one standing or walking, it goes round the side the other isn't on.
+Each one's way is how it walked since the last frame (not the push). Parsed; not run here: the owner checks it.

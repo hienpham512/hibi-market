@@ -5,6 +5,10 @@ extends Node
 ## walking into another's is pushed gently aside, frame by frame (only the walker: one sitting, queueing or serving at
 ## a counter is never shoved off its spot; two walkers share the push). Each one's room is from its own size (its
 ## shadow's), so a cow keeps more than a hen. A grid of cells keeps it cheap; the list is gathered twice a second.
+## D1017 (the owner's screenshot: a crowd stuck head-on on a bridge: "don't let them get stuck on each other: they
+## avoid and keep going"): a walker is never pushed back against its way (that part of the push is dropped); it steps
+## aside instead: meeting another head-on, each keeps to its own right and they pass; coming up on one, it goes round
+## the side the other isn't on. Its way is how it moved since the last frame.
 
 const CELL: float = 1.6
 const GATHER_SECONDS: float = 0.5
@@ -13,6 +17,7 @@ var place: Node3D
 
 var _list: Array[MarketCharacter] = []
 var _gather: float = 0.0
+var _last: Dictionary = {}  # character -> where it stood last frame (its way)
 
 
 func _physics_process(delta: float) -> void:
@@ -31,16 +36,24 @@ func _physics_process(delta: float) -> void:
 	var at: Array[Vector2] = []
 	var room: Array[float] = []
 	var walking: Array[bool] = []
+	var way: Array[Vector2] = []
 	var grid: Dictionary = {}
+	var seen: Dictionary = {}
 	for i: int in _list.size():
 		var c: MarketCharacter = _list[i]
 		if not is_instance_valid(c) or not c.is_inside_tree():
 			at.append(Vector2.INF)
 			room.append(0.0)
 			walking.append(false)
+			way.append(Vector2.ZERO)
 			continue
 		var p: Vector3 = c.global_position
 		var v := Vector2(p.x, p.z)
+		var before: Variant = _last.get(c)
+		var moved: Vector2 = (v - (before as Vector2)) if before is Vector2 else Vector2.ZERO
+		way.append(moved.normalized() if moved.length() > 0.0005 else Vector2.ZERO)
+		_last[c] = v
+		seen[c] = true
 		at.append(v)
 		room.append(clampf(c.shadow_size * 0.5, 0.18, 1.4))
 		walking.append(c.state == &"walk")
@@ -53,6 +66,7 @@ func _physics_process(delta: float) -> void:
 		if not walking[i] or at[i] == Vector2.INF:
 			continue
 		var push := Vector2.ZERO
+		var h: Vector2 = way[i]
 		var cell := Vector2i(floori(at[i].x / CELL), floori(at[i].y / CELL))
 		for dy: int in range(-1, 2):
 			for dx: int in range(-1, 2):
@@ -69,7 +83,25 @@ func _physics_process(delta: float) -> void:
 						d = Vector2(1, 0).rotated(float(i) * 2.4)
 						dist = 0.001
 					var share: float = 0.5 if walking[jj] else 1.0
-					push += d / dist * (need - dist) * share
+					var away: Vector2 = d / dist * (need - dist) * share
+					if h != Vector2.ZERO:
+						var back: float = away.dot(h)
+						if back < 0.0:  # (never pushed back against its way: that part dropped)
+							away -= h * back
+						var right := Vector2(-h.y, h.x)  # (its right, on the ground seen from above)
+						var other_side: float = (at[jj] - at[i]).dot(right)
+						var head_on: bool = way[jj] != Vector2.ZERO and way[jj].dot(h) < -0.5
+						var step: float = (need - dist) * 0.8
+						if head_on or absf(other_side) < 0.05:
+							away += right * step  # (meeting head-on: each keeps to its right, they pass)
+						else:
+							away -= right * signf(other_side) * step  # (round the side the other isn't on)
+					push += away
 		if push != Vector2.ZERO:
 			var c: MarketCharacter = _list[i]
 			c.global_position += Vector3(push.x, 0.0, push.y) * k
+			_last[c] = Vector2(c.global_position.x, c.global_position.z)  # (its way is its own walking, not the push)
+	if _gather == GATHER_SECONDS:  # (the gone ones forgotten when the list is gathered again)
+		for c: Variant in _last.keys():
+			if not seen.has(c):
+				_last.erase(c)
