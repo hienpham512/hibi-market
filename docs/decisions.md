@@ -10107,3 +10107,9 @@ first, clickable, for the selling tasks". Under the storehouse line of a "sell a
 "Make it a priority: your helpers grow or make it first →" opening Priorities on the good's tab (crops, orchard,
 workshops, animals or the market), its card blinking (GamePlay._prio_tab_of, shared with D879's line), above the sale tip (the owner: "put this above"). Seen:
 tools/smoke/d987_sale_tip.gd (Sell 11 Hōjicha).
+
+## D995 — Priority order: a Max button and a card after ordering (17 Dec 2026)
+The owner's screenshot (Priority order: Ichigo daifuku): "a max button next to the plus; a reward card after this".
+MakePicker: Max beside + (as many as the storehouse has what it takes for, in the recipe's steps, up to the most). After
+Order: the "You received" card (StateDiff: what it gave and paid, Instant), or "Priority order placed: ready in …" with
+what it took (a timed order). _reward_card takes an optional title. Not run here: the owner tests it in the editor.

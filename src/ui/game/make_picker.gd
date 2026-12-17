@@ -98,6 +98,26 @@ func _fill() -> void:
 		count = mini(PriorityRules.MAX_COUNT, count + step)
 		_fill())
 	qty.add_child(more)
+	# D995 (the owner: "a max button next to the plus"): as many as the storehouse has what it takes for (up to the most)
+	var most: int = step
+	var c: int = step
+	while c <= PriorityRules.MAX_COUNT:
+		var enough: bool = true
+		var needs: Dictionary = PriorityRules.needs(recipe, c)
+		for k: Variant in needs:
+			enough = enough and game.count(StringName(String(k))) >= int(needs[k])
+		if not enough:
+			break
+		most = c
+		c += step
+	var max_b: Button = UiStyle.button(tr("Max"), 12)
+	max_b.custom_minimum_size = Vector2(64, 0)
+	max_b.tooltip_text = tr("As many as your storehouse has what it takes for")
+	max_b.disabled = most == count
+	max_b.pressed.connect(func() -> void:
+		count = most
+		_fill())
+	qty.add_child(max_b)
 	_body.add_child(qty)
 	# what it takes
 	var need: Dictionary = PriorityRules.needs(recipe, count)

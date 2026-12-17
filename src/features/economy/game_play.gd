@@ -2187,10 +2187,10 @@ func _confirm(_action: StringName, pv: Dictionary) -> bool:
 const REWARD_LAYER: int = 60
 
 
-func _reward_card(got: Array) -> void:
+func _reward_card(got: Array, title: String = "") -> void:
 	var card := TradeCard.new()
 	card.reward = true
-	card.title_text = tr("You received")
+	card.title_text = title if not title.is_empty() else tr("You received")
 	card.changes = got
 	card.names = _change_name
 	add_child(card)
@@ -4965,12 +4965,18 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 			b.clip_text = true
 			b.pressed.connect(func() -> void:
 				MakePicker.open(_picker_host(), game, recipe, func(n: int, s: int) -> void:
+					var before: Dictionary = StateDiff.snapshot(game)
 					var r: BackendResult = await ask(&"priority_make", {"item": String(recipe.output), "count": n, "speed": s, "instant": s >= 100})
 					if r.accepted:
 						_sound(&"coin" if bool(r.data.get("instant", false)) else &"pop")
 						var nm2: String = tr(item.display_name)
 						hud.toast(tr("%d %s made: in the storehouse.") % [int(r.data.count), nm2] if bool(r.data.get("instant", false))
 							else tr("Priority order: %d %s, ready in %s.") % [int(r.data.count), nm2, MakePicker._time(int(r.data.seconds))])
+						# D995 (the owner: "a reward card after this"): what it gave (Instant) or what it took (an order)
+						var got: Array = StateDiff.between(before, StateDiff.snapshot(game))
+						if not got.is_empty():
+							_reward_card(got, "" if bool(r.data.get("instant", false))
+								else tr("Priority order placed: ready in %s") % MakePicker._time(int(r.data.seconds)))
 					_refresh_window()))
 			var both2 := HBoxContainer.new()
 			both2.add_theme_constant_override(&"separation", 8)

@@ -1056,6 +1056,9 @@ msgstr "整地済みの区域：%d/%d ・ 開放：%d"
 msgid "Artisan"
 msgstr "職人"
 
+msgid "As many as your storehouse has what it takes for"
+msgstr "倉庫の材料で作れるだけ"
+
 msgid "Ashitaba herbs"
 msgstr "明日葉"
 
@@ -6491,6 +6494,9 @@ msgstr "優先"
 
 msgid "Priority order"
 msgstr "優先注文"
+
+msgid "Priority order placed: ready in %s"
+msgstr "優先注文しました：あと%sでできあがり"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "優先注文：%d個の%s、%s後にできあがります。"

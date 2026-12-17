@@ -1056,6 +1056,9 @@ msgstr "Zone ripulite: %d/%d · aperte: %d"
 msgid "Artisan"
 msgstr "Artigiano"
 
+msgid "As many as your storehouse has what it takes for"
+msgstr "Quanti ne permettono gli ingredienti del magazzino"
+
 msgid "Ashitaba herbs"
 msgstr "Erbe ashitaba"
 
@@ -6491,6 +6494,9 @@ msgstr "Priorità"
 
 msgid "Priority order"
 msgstr "Ordine prioritario"
+
+msgid "Priority order placed: ready in %s"
+msgstr "Ordine prioritario fatto: pronto tra %s"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Ordine prioritario: %d %s, pronto tra %s."

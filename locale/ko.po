@@ -1056,6 +1056,9 @@ msgstr "정리한 구역: %d/%d · 열림: %d"
 msgid "Artisan"
 msgstr "장인"
 
+msgid "As many as your storehouse has what it takes for"
+msgstr "창고 재료로 만들 수 있는 만큼"
+
 msgid "Ashitaba herbs"
 msgstr "신선초"
 
@@ -6491,6 +6494,9 @@ msgstr "우선"
 
 msgid "Priority order"
 msgstr "우선 주문"
+
+msgid "Priority order placed: ready in %s"
+msgstr "우선 주문 완료: %s 후 완성"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "우선 주문: %d개의 %s, %s 후 완성."

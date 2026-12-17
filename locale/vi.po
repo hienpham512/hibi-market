@@ -1056,6 +1056,9 @@ msgstr "Khu đã dọn: %d/%d · đã mở: %d"
 msgid "Artisan"
 msgstr "Nghệ nhân"
 
+msgid "As many as your storehouse has what it takes for"
+msgstr "Nhiều nhất mà kho đủ nguyên liệu để làm"
+
 msgid "Ashitaba herbs"
 msgstr "Rau ashitaba"
 
@@ -6491,6 +6494,9 @@ msgstr "Ưu tiên"
 
 msgid "Priority order"
 msgstr "Đơn ưu tiên"
+
+msgid "Priority order placed: ready in %s"
+msgstr "Đã đặt đơn ưu tiên: xong sau %s"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Đơn ưu tiên: %d %s, xong sau %s."
