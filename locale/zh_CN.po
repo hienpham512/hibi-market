@@ -1950,8 +1950,8 @@ msgstr "清理工具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "在建造模式下清除自己土地上的树或石头；树可退回一半价钱。"
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "开垦森林：树木、岩石、竹子、挖掘和植物；先用仓库的工具，用完再用零用钱买。工作2小时休息30分钟；合约一天。城镇等级8开放。"
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "清理森林：树木、岩石、竹子、挖掘和花草，先用仓库的工具，用完再用零用钱买。工作2小时，休息30分钟；和其他帮手一样按日付薪。城镇等级8开放。"
 
 msgid "Click Build (G) to start building."
 msgstr "点击“建造”(G) 开始建造。"
@@ -3494,9 +3494,6 @@ msgstr "采集"
 
 msgid "Gathering"
 msgstr "采集"
-
-msgid "Gathering contract: %s left"
-msgstr "采集合约：剩余%s"
 
 msgid "Gathering the goods…"
 msgstr "正在收集货物…"
@@ -6851,9 +6848,6 @@ msgstr "改名"
 
 msgid "Renew"
 msgstr "续约"
-
-msgid "Renew the gathering contract"
-msgstr "续签采集合约"
 
 msgid "Renowned"
 msgstr "声名远扬"

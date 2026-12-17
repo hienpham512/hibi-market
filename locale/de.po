@@ -1950,8 +1950,8 @@ msgstr "Rodungswerkzeug"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Räumt im Baumodus einen Baum oder Felsen auf deinem Land; die Hälfte des Baumpreises zurück."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "Rodet den Wald: Bäume, Felsen, Bambus, Graben und Pflanzen, mit den Werkzeugen des Lagers, dann mit Taschengeld gekauften. Arbeitet 2 Std., ruht 30 Min.; Vertrag für einen Tag. Ab Stufe 8."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Räumt den Wald: Bäume, Felsen, Bambus, Graben und Pflanzen, mit den Werkzeugen aus dem Lager, dann mit Werkzeugen von seinem Taschengeld. Arbeitet 2 Stunden, ruht 30 Minuten; wird täglich bezahlt wie jeder Helfer. Ab Stadtstufe 8."
 
 msgid "Click Build (G) to start building."
 msgstr "Klick auf Bauen (G), um anzufangen."
@@ -3494,9 +3494,6 @@ msgstr "Gesammelt"
 
 msgid "Gathering"
 msgstr "Sammeln"
-
-msgid "Gathering contract: %s left"
-msgstr "Sammelvertrag: noch %s"
 
 msgid "Gathering the goods…"
 msgstr "Waren werden gesammelt…"
@@ -6851,9 +6848,6 @@ msgstr "Umbenennen"
 
 msgid "Renew"
 msgstr "Verlängern"
-
-msgid "Renew the gathering contract"
-msgstr "Sammelvertrag verlängern"
 
 msgid "Renowned"
 msgstr "Berühmt"

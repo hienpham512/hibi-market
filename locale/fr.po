@@ -1950,8 +1950,8 @@ msgstr "Outil de défrichage"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Dégage un arbre ou un rocher sur votre terrain en mode construction ; la moitié du prix de l'arbre est rendue."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "Défriche la forêt : arbres, rochers, bambous, fouilles et plantes, avec les outils de l'entrepôt puis ceux achetés avec son argent de poche. Travaille 2 h, se repose 30 min ; contrat d'un jour. Dès le niveau 8."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Défriche la forêt : arbres, rochers, bambous, fouilles et plantes, avec les outils de l'entrepôt, puis des outils achetés avec son argent de poche. Travaille 2 heures, se repose 30 minutes ; payé à la journée comme tous les aides. Ouvert au niveau 8 de la ville."
 
 msgid "Click Build (G) to start building."
 msgstr "Cliquez sur Construire (G) pour commencer."
@@ -3494,9 +3494,6 @@ msgstr "Ramassé"
 
 msgid "Gathering"
 msgstr "Cueillette"
-
-msgid "Gathering contract: %s left"
-msgstr "Contrat de cueillette : encore %s"
 
 msgid "Gathering the goods…"
 msgstr "Rassemblement des marchandises…"
@@ -6851,9 +6848,6 @@ msgstr "Renommer"
 
 msgid "Renew"
 msgstr "Renouveler"
-
-msgid "Renew the gathering contract"
-msgstr "Renouveler le contrat de cueillette"
 
 msgid "Renowned"
 msgstr "Renommé"

@@ -10630,3 +10630,12 @@ when it may eat; clicked, its card ("The cat", hearts, Feed, Pet); fed, "Full ·
 "Full · 30:00", a heart over it (a pat is ready); five more feeds refused, and it rose 0.0 (no more flying).
 The "Lambda capture at index 1 was freed" lines in the logs (since before D1005) are left: a timer's lambda finding a
 node it remembered already freed; Godot passes null and the code checks for it (nothing fails after them).
+
+## D1062 — The gatherer: hovered and clicked in the forest; paid by the day like every helper (17 Dec 2026)
+The owner: "the gathering helper can also be hovered and clicked; his contract like the other helpers: a fee and pay
+by the day, renewed by itself". _farm_nearest finds the forest's gatherers by their own shape (hover glow; a click
+opens his card, as a farm helper's). His one-day contract (D808) no longer ends: GatherHelper.status never says
+"contract_over"; like every helper he paid his hiring fee once and his wage each day (the card's Next wage / Hiring fee
+rows), and leaves only when the purse can't pay it (D936). His card keeps whether he works or rests; the contract line
+and Renew are gone; his job's words say "paid by the day like every helper". tests/unit/test_gather_helper.gd: a day
+later he still works. Checked: tools/smoke/d1062_crew_hover.gd (the mouse on Iwao: "helper f06_iwao#2"). Tests pass.

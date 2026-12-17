@@ -1950,8 +1950,8 @@ msgstr "정리 도구"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "건설 모드에서 내 땅의 나무나 바위를 치워요. 나무는 값의 절반을 돌려받아요."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "숲을 정리합니다: 나무, 바위, 대나무, 캐기, 식물. 창고의 도구를 쓰고, 없으면 용돈으로 삽니다. 2시간 일하고 30분 휴식; 하루 계약. 마을 레벨 8에 열립니다."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "숲을 정리해요: 나무, 바위, 대나무, 파내기, 풀꽃. 창고의 도구를 쓰고, 다 쓰면 용돈으로 사요. 2시간 일하고 30분 쉬어요. 다른 도우미처럼 일당을 받아요. 마을 레벨 8에 열려요."
 
 msgid "Click Build (G) to start building."
 msgstr "건설(G)을 눌러 짓기를 시작하세요."
@@ -3494,9 +3494,6 @@ msgstr "채집함"
 
 msgid "Gathering"
 msgstr "채집"
-
-msgid "Gathering contract: %s left"
-msgstr "채집 계약: %s 남음"
 
 msgid "Gathering the goods…"
 msgstr "물건을 모으는 중…"
@@ -6851,9 +6848,6 @@ msgstr "이름 바꾸기"
 
 msgid "Renew"
 msgstr "갱신"
-
-msgid "Renew the gathering contract"
-msgstr "채집 계약 갱신"
 
 msgid "Renowned"
 msgstr "이름난"

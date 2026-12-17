@@ -1950,8 +1950,8 @@ msgstr "伐採道具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "建築モードで自分の土地の木や岩を片付ける。木なら値段の半分が戻ります。"
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "森を切り開く：木、岩、竹、掘り出し、草花。倉庫の道具を使い、尽きたらお小遣いで買います。2時間働き30分休憩、契約は1日。町レベル8で解放。"
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "森を切り開く：木、岩、竹、掘り出し、草花。倉庫の道具を使い、尽きたらお小遣いで買います。2時間働き30分休憩、ほかの手伝いと同じく日払い。町レベル8で解放。"
 
 msgid "Click Build (G) to start building."
 msgstr "「建てる」(G) をクリックして建築を始めましょう。"
@@ -3494,9 +3494,6 @@ msgstr "採集した"
 
 msgid "Gathering"
 msgstr "採集"
-
-msgid "Gathering contract: %s left"
-msgstr "採集の契約：残り%s"
 
 msgid "Gathering the goods…"
 msgstr "品物を集めています…"
@@ -6851,9 +6848,6 @@ msgstr "名前を変える"
 
 msgid "Renew"
 msgstr "更新"
-
-msgid "Renew the gathering contract"
-msgstr "採集の契約を更新"
 
 msgid "Renowned"
 msgstr "名高い"

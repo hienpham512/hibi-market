@@ -1950,8 +1950,8 @@ msgstr "Attrezzo da disbosco"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Sgombra un albero o una roccia sul tuo terreno in modalità costruzione; metà del prezzo dell'albero torna indietro."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "Ripulisce il bosco: alberi, rocce, bambù, scavi e piante, con gli attrezzi del magazzino, poi comprati con la paghetta. Lavora 2 ore, riposa 30 min; contratto di un giorno. Dal livello 8."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Ripulisce la foresta: alberi, rocce, bambù, scavi e piante, con gli attrezzi del magazzino, poi con quelli comprati con la sua paghetta. Lavora 2 ore, riposa 30 minuti; pagato a giornata come ogni aiutante. Si sblocca al livello 8 della città."
 
 msgid "Click Build (G) to start building."
 msgstr "Clicca Costruisci (G) per iniziare."
@@ -3494,9 +3494,6 @@ msgstr "Raccolto"
 
 msgid "Gathering"
 msgstr "Raccolta"
-
-msgid "Gathering contract: %s left"
-msgstr "Contratto di raccolta: mancano %s"
 
 msgid "Gathering the goods…"
 msgstr "Raccolta delle merci…"
@@ -6851,9 +6848,6 @@ msgstr "Rinomina"
 
 msgid "Renew"
 msgstr "Rinnova"
-
-msgid "Renew the gathering contract"
-msgstr "Rinnova il contratto di raccolta"
 
 msgid "Renowned"
 msgstr "Rinomato"

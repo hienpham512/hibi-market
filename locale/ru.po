@@ -1950,8 +1950,8 @@ msgstr "Инструмент расчистки"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Убирает дерево или камень на своей земле в режиме стройки; за дерево вернётся половина цены."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "Расчищает лес: деревья, камни, бамбук, раскопки и растения — инструментами со склада, затем купленными на выданные деньги. 2 ч работы, 30 мин отдыха; договор на день. С 8-го уровня."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Расчищает лес: деревья, камни, бамбук, раскопки и растения — инструментами со склада, затем купленными на свои карманные. Работает 2 часа, отдыхает 30 минут; получает плату за день, как все помощники. Открывается на 8-м уровне города."
 
 msgid "Click Build (G) to start building."
 msgstr "Нажмите «Строить» (G), чтобы начать."
@@ -3494,9 +3494,6 @@ msgstr "Собрано"
 
 msgid "Gathering"
 msgstr "Сбор"
-
-msgid "Gathering contract: %s left"
-msgstr "Договор на сбор: осталось %s"
 
 msgid "Gathering the goods…"
 msgstr "Собираем товары…"
@@ -6851,9 +6848,6 @@ msgstr "Переименовать"
 
 msgid "Renew"
 msgstr "Продлить"
-
-msgid "Renew the gathering contract"
-msgstr "Продлить договор на сбор"
 
 msgid "Renowned"
 msgstr "Знаменитый"

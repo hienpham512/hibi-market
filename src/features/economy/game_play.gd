@@ -1269,7 +1269,7 @@ const JOB_DETAILS: Dictionary = {
 	"orders": "Fills orders on the board with what is in the storehouse; may rush what an order waits on.",
 	"take_orders": "Takes the customers' orders for you.",
 	"fishing": "Fishes the waters you have opened and empties the fish traps.",
-	"gather": "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8.",
+	"gather": "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8.",
 	"storehouse": "Keeps the storehouse tidy and carries goods where they are needed.",
 	"errands": "Runs errands: carries goods between the farm and the market.",
 	"atmosphere": "Looks after the town's decorations: the atmosphere stays high."}
@@ -1280,7 +1280,7 @@ const _WORDS_JOB_DETAILS: Array = ["Has no job: rests at home.",  # i18n
 	"Starts the workshops' recipes from the storehouse and collects what they make.",  # i18n
 	"Fills orders on the board with what is in the storehouse; may rush what an order waits on.",  # i18n
 	"Takes the customers' orders for you.", "Fishes the waters you have opened and empties the fish traps.",  # i18n
-	"Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8.",  # i18n
+	"Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8.",  # i18n
 	"Keeps the storehouse tidy and carries goods where they are needed.",  # i18n
 	"Runs errands: carries goods between the farm and the market.",  # i18n
 	"Looks after the town's decorations: the atmosphere stays high."]  # i18n
@@ -1676,6 +1676,18 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 ## {kind: "pet" / "helper" / "animal" / "tree", id, node, d (along the ray)}; {} for none. Hover and click both ask it,
 ## then compare it with _object_under's distance: the nearer wins.
 func _farm_nearest(p: PlaceBase) -> Dictionary:
+	if p is ForestBase and p.place_id == &"forest" and held.is_empty():  # (D1062: the gatherers there, hovered and clicked)
+		var fbest: Dictionary = {}
+		var fd: float = INF
+		for id: Variant in _forest_crew:
+			var c: Node3D = _forest_crew[id] as Node3D
+			if c == null or not is_instance_valid(c) or not c.is_visible_in_tree():
+				continue
+			var d0: float = _body_hit(c)
+			if d0 < fd:
+				fd = d0
+				fbest = {"kind": "helper", "id": String(id), "node": c, "d": d0}
+		return fbest
 	if not (p is FarmBase) or (p as FarmBase).life == null or not (held.is_empty() or held.begins_with("feed:") or held == "basket"):
 		return {}
 	var f := p as FarmBase
@@ -2074,7 +2086,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				open_waters()
 			return
 	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
-	var near: Dictionary = _farm_nearest(p) if farm_here != null and point != Vector3.INF else {}
+	var near: Dictionary = _farm_nearest(p) if (farm_here != null or p is ForestBase) and point != Vector3.INF else {}
 	if not near.is_empty() and (hit.is_empty() or float(near.d) <= float(hit.get("d", INF))):
 		match String(near.kind):
 			"pet":
@@ -15053,20 +15065,11 @@ func _gatherer_rows(w: CatalogWindow, who: String) -> void:
 	facts.add_theme_constant_override(&"separation", 18)
 	var st: String = GatherHelper.status(game, who)
 	var on_job: bool = String((game.staff[who] as Dictionary).get("job", "")) == "gather"
-	if on_job and st != "contract_over" and st != "no_contract":
-		facts.add_child(Icons.amount("clock", tr("Gathering contract: %s left") % _time(GatherHelper.contract_left(game, who)), 22.0))
+	# (D1062: no contract of his own to renew: paid by the day like every helper (the wage and fee rows above); only
+	# whether he works or rests)
+	if on_job:
 		facts.add_child(Icons.amount("moon" if st == "resting" else "day", tr("Resting: back in %s") % _time(GatherHelper.rest_left(game, who))
 			if st == "resting" else tr("Working (2 h on, 30 min rest)"), 22.0))
-	else:
-		var renew: Button = UiStyle.button(tr("Renew the gathering contract"), 10)
-		UiStyle.kind(renew, &"primary")
-		renew.disabled = game.level < GatherHelper.UNLOCK_LEVEL
-		renew.pressed.connect(func() -> void:
-			_gatherer_told.erase(who)
-			await _assign(who, "gather")
-			_refresh_name_plates()
-			_refresh_window())
-		facts.add_child(renew)
 	w.row(facts)
 	w.note(tr("A tree takes about %d s, a rock %d s; faster with their level and the Gathering skills.") % [
 		GatherHelper.seconds_for(game, who, _a_find("tree")), GatherHelper.seconds_for(game, who, _a_find("rock"))])

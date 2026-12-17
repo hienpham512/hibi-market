@@ -1950,8 +1950,8 @@ msgstr "Dụng cụ dọn"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây dựng; được trả lại nửa giá cây."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "Dọn rừng: cây, đá, tre, đào và cây cỏ, bằng dụng cụ trong kho, rồi dụng cụ mua bằng tiền tiêu. Làm 2 giờ, nghỉ 30 phút; hợp đồng một ngày. Mở ở cấp thị trấn 8."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Dọn rừng: cây, đá, tre, đào bới và cây cỏ, dùng dụng cụ trong kho, hết thì mua bằng tiền tiêu vặt. Làm 2 giờ, nghỉ 30 phút; được trả lương theo ngày như mọi người giúp việc. Mở ở cấp thị trấn 8."
 
 msgid "Click Build (G) to start building."
 msgstr "Nhấn Xây dựng (G) để bắt đầu."
@@ -3494,9 +3494,6 @@ msgstr "Đã hái lượm"
 
 msgid "Gathering"
 msgstr "Nhặt nhạnh"
-
-msgid "Gathering contract: %s left"
-msgstr "Hợp đồng thu nhặt: còn %s"
 
 msgid "Gathering the goods…"
 msgstr "Đang gom hàng…"
@@ -6851,9 +6848,6 @@ msgstr "Đổi tên"
 
 msgid "Renew"
 msgstr "Gia hạn"
-
-msgid "Renew the gathering contract"
-msgstr "Gia hạn hợp đồng thu nhặt"
 
 msgid "Renowned"
 msgstr "Lừng danh"
