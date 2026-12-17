@@ -10389,3 +10389,17 @@ collect, each collected one by one". The last chapter's pack waits like the othe
 the story is done). The waiting chapter packs show as one row (one: "Chapter N done: open your reward pack!"; more:
 "Chapter reward packs to open: N (chapter n first)", ×N on its picture); its Claim opens the oldest, then the next.
 After the story the row sits over the day's challenges too. Parsed; not run.
+
+## D1037 — The crowd's error flood fixed (the rename crash) (17 Dec 2026)
+The owner: "clicking Rename crashes the game". tools/smoke/d1037_rename.gd (a copy of their save: a stall's window, its
+name typed, Rename pressed) does not crash. Their logs had no crash report but were flooded: Crowd (D1026) read
+get_meta("keep_in", null), which logs an error for every character without it, every frame (one log 13 MB); in the
+editor that flood can stall the game. It reads has_meta first now. Also: a challenge's "Open the land office" waits to
+be at the market before opening it (its map read the market out of view).
+
+## D1038 — No lantern under the town gate; the street runs on through it (17 Dec 2026)
+The owner's screenshot (a lantern post under the ruin gate): "remove this lantern stand in the middle of the gate; and
+the tiles should go on under the gate". GateLamps' pair "just outside the gate" stood 2.2 m before its middle, under its
+eaves: now 4 m before it and 3.6 m to each side (outside its posts). MarketWorld._paint_paths gives a gate's own cells
+(the ruin gate, the temple gate) the path that leads to them (the kind most painted cells round it have), so the street
+is drawn on through. Parsed; not run.

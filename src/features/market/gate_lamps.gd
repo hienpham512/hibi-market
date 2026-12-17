@@ -79,8 +79,8 @@ func build() -> void:
 	var last: Vector2 = way[way.size() - 1]  # (a pair either side of the way, just outside the gate)
 	var prev: Vector2 = way[way.size() - 2]
 	var d: Vector2 = (last - prev).normalized()
-	for sgn: float in [-1.0, 1.0]:
-		_post(scene, last - d * 2.2 + Vector2(-d.y, d.x) * (SIDE + 0.4) * sgn)
+	for sgn: float in [-1.0, 1.0]:  # (D1038: clear of the gate's eaves and outside its posts, never under it)
+		_post(scene, last - d * 4.0 + Vector2(-d.y, d.x) * (SIDE + 1.9) * sgn)
 
 
 func _post(scene: PackedScene, at: Vector2) -> void:

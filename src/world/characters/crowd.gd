@@ -133,7 +133,7 @@ func _physics_process(delta: float) -> void:
 			var c: MarketCharacter = _list[i]
 			c.global_position += Vector3(push.x, 0.0, push.y) * k
 			# D1026: a penned animal never pushed out of its fence (its area, in its parent's space)
-			var keep: Variant = c.get_meta(&"keep_in", null)
+			var keep: Variant = c.get_meta(&"keep_in") if c.has_meta(&"keep_in") else null  # (has_meta first: no error spam)
 			if keep is Rect2:
 				var r: Rect2 = keep
 				c.position.x = clampf(c.position.x, r.position.x, r.end.x)

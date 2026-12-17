@@ -552,6 +552,31 @@ func _paint_paths() -> void:
 		if k >= 0:
 			painted[c] = k
 			cover.set_pixel(c.x - MarketGrid.MIN.x, c.y - MarketGrid.MIN.y, Color.WHITE)
+	# D1038 (the owner: "the tiles should go on under the gate"): a gate's own cells take the path that leads to it (the
+	# kind most of the painted cells round it have), so the street runs on through it
+	for uid: Variant in grid.pieces:
+		var gp: Dictionary = grid.pieces[uid]
+		var gd: BuildPieceData = gp.data
+		if not (gd.id in [&"ruin_gate", &"ruin_temple_gate"]) or bool(gp.bp):
+			continue
+		var gate_cells: Array[Vector2i] = grid.cells_of(gd, gp.at, int(gp.turn))
+		var votes: Dictionary = {}
+		for gc: Vector2i in gate_cells:
+			for dy: int in range(-2, 3):
+				for dx: int in range(-2, 3):
+					var nb: Vector2i = gc + Vector2i(dx, dy)
+					if painted.has(nb) and not gate_cells.has(nb):
+						votes[painted[nb]] = int(votes.get(painted[nb], 0)) + 1
+		if votes.is_empty():
+			continue
+		var best: Variant = votes.keys()[0]
+		for kv: Variant in votes:
+			if int(votes[kv]) > int(votes[best]):
+				best = kv
+		for gc: Vector2i in gate_cells:
+			if grid.inside(gc) and not painted.has(gc):
+				painted[gc] = best
+				cover.set_pixel(gc.x - MarketGrid.MIN.x, gc.y - MarketGrid.MIN.y, Color.WHITE)
 	for c: Vector2i in painted:  # (the kind, and one ring around it for the soft edges)
 		for dy: int in range(-1, 2):
 			for dx: int in range(-1, 2):

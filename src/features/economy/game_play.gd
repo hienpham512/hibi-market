@@ -13583,7 +13583,7 @@ func _task_go_list(t: Dictionary) -> Array:
 		"land_office":
 			goes.append([tr("Open the land office"), "land", func() -> void:
 				close_window()
-				places.switch_to(&"market")
+				await _arrive(&"market")  # (D1038: there first: its map reads the market, which must be in view)
 				var mk := places.places.get(&"market") as MarketBase
 				if mk != null:
 					open_land_office(mk, int(item) if item.is_valid_int() else 0)])
