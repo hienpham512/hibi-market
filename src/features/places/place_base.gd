@@ -827,7 +827,9 @@ func focus_upgrade(node: Node3D) -> void:
 		return
 	var at: Vector3 = node.global_position
 	camera.target_position = Vector3(at.x, camera.target_position.y, at.z)
-	camera.target_zoom = minf(camera.target_zoom, 0.12)
+	# (D1084, the owner: "too close: zoom out more so the whole place is seen"): framed whole, a big one further out
+	var big: float = _size_of(node).length()
+	camera.target_zoom = clampf(0.28 + big * 0.008, 0.3, 0.45)
 
 
 ## Where the mouse points on the land (the terrain, or the ground plane), INF if at the sky.

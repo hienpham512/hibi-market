@@ -10799,3 +10799,7 @@ The owner's screenshot (Your places, Shops): "this window should have a filter a
 box (D768: typing hides the cards that don't match) and filter chips (D762's, kept while the window is open): Shops:
 Empty shelf, No seller, Food, Crafts; Animal pens: Ready to collect, Hungry; Factories: Ready to collect, Idle. Parsed;
 not run.
+
+## D1084 — The upgrade's zoom frames the whole place (17 Dec 2026)
+The owner: "the zoom on an upgrade is too close: zoom out more so the whole place is seen". focus_upgrade sets the zoom
+to frame the building whole (0.3, up to 0.45 for a big one: was 0.12), out or in from where the camera was. Parsed; not run.
