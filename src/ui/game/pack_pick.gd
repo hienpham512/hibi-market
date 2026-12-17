@@ -132,20 +132,37 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_relayout)
 
 
+## D1023 (the owner: "the button is off the screen: make sure everything is on the screen, nothing overflowing"): the
+## cards drawn at the scale that fits the window (never bigger than their own size): the title over them, the three
+## cards (room for the picked one's ×1.1) and the button under them, all inside.
+const HEAD_ROOM: float = 110.0   # (the title and its line, over the cards)
+const BUTTON_ROOM: float = 74.0  # (the gap and the button under the cards)
+const EDGE: float = 16.0
+
+
+func _fit() -> float:
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	var tall: float = (vp.y - HEAD_ROOM - BUTTON_ROOM - EDGE) / (CARD.y * 1.1)
+	var wide: float = (vp.x - EDGE * 2.0) / (CARD.x * 3 + GAP * 2)
+	return clampf(minf(tall, wide), 0.35, 1.0)
+
+
+## A card's place, in the stage's own (scaled) space.
 func _slot_at(slot: int) -> Vector2:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var total: float = CARD.x * 3 + GAP * 2
-	# (D1019, the owner: "the button must not overlap the card": the cards and the button under them centred together)
-	var top: float = maxf(110.0, (vp.y - CARD.y - BUTTON_ROOM) * 0.5 + 40.0)
-	return Vector2((vp.x - total) * 0.5 + slot * (CARD.x + GAP), top)
-
-
-const BUTTON_ROOM: float = 74.0  # (the gap and the button under the cards)
+	var k: float = _fit()
+	var total: float = (CARD.x * 3 + GAP * 2) * k
+	var spare: float = maxf(0.0, vp.y - HEAD_ROOM - CARD.y * 1.1 * k - BUTTON_ROOM - EDGE)
+	var top: float = HEAD_ROOM + spare * 0.5  # (D1019: the cards and the button under them centred together)
+	return Vector2((vp.x - total) * 0.5, top) / k + Vector2(slot * (CARD.x + GAP), 0.0)
 
 
 ## D1019: Start and Got it just under the cards, never over them.
 func _place_buttons() -> void:
-	var below: float = _slot_at(0).y + CARD.y * 1.1 + 16.0  # (the picked card grows ×1.1)
+	var k: float = _fit()
+	if _stage != null:
+		_stage.scale = Vector2.ONE * k  # (D1023: the cards at the scale that fits)
+	var below: float = (_slot_at(0).y + CARD.y * 1.1) * k + 12.0  # (the picked card grows ×1.1)
 	for c: Control in [_start, _close_row]:
 		if c == null:
 			continue

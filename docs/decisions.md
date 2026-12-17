@@ -10304,3 +10304,9 @@ The owner's screenshot (Chapter 4: "Craft something at the craft table"): "put 8
 can do it with no need to go to the forest". MarketRules.CHAPTER_GIFTS {4: 8 wood}: given once, when the chapter
 starts (next_chapter's answer, told with a line and the wood flying to the storehouse), or, for a save already in it,
 by chapter_gift when its card is first drawn (GameState.chapter_gifts, saved). Parsed; not run.
+
+## D1023 — The pack's cards fit any window (17 Dec 2026)
+The owner's screenshot (Start below the bottom of the screen): "make sure everything is on the screen, not
+overflowing". PackPick scales its stage of cards to fit the window (never above their own size; at least 0.35): the
+title room over them, the three cards with the picked one's ×1.1, and Start / Got it under them, all inside; worked out
+again when the window changes size. Parsed; not run.
