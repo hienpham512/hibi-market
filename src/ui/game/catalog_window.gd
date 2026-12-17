@@ -309,6 +309,10 @@ func _draw_tag(b: Button, spec: Dictionary) -> void:
 	var text: String = str(int(spec.get("n", 0)))
 	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	x -= w + 2.0
+	# (D1030: never over the tab's own name: its words end here)
+	var words_end: float = 10.0 + 22.0 + 8.0 + font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size(&"font_size")).x
+	if x < words_end + 4.0:
+		return
 	var base: float = (b.size.y + font.get_ascent(fs) - font.get_descent(fs)) * 0.5
 	b.draw_string_outline(font, Vector2(x, base), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.08, 0.06, 0.12))
 	b.draw_string(font, Vector2(x, base), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, colour)

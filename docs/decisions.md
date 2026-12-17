@@ -10347,3 +10347,9 @@ the moon, or both. Parsed; not run.
 The owner's screenshot (Karakasa, the umbrella spirit, holding an umbrella in the rain): "he needs no umbrella: he is
 already an umbrella". MarketVisitors: for the karakasa the rain counts as dry (no umbrella of his own, no trip to the
 umbrella shop), and one bought is never opened over him (each customer carries its profile id). Parsed; not run.
+
+## D1030 — The sellers' count on every shop's Staff tab, with room (17 Dec 2026)
+The owner: "make sure the staff status is in every shop, not just the stalls". Every shop that sells (stalls, stores,
+restaurants and food stalls: slot.in_menu) opens GamePlay.open_store, whose Staff tab carries the count (D1028);
+services, homes and lots have no sellers. Its tabs are wider (176, from 138) so the count and the day / night icons fit
+beside "Staff" (and longer words); CatalogWindow._draw_tag skips it rather than draw over a tab's name. Parsed; not run.

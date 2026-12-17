@@ -4103,7 +4103,7 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 		guide("stall")
 	var w := CatalogWindow.new()
 	w.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
-	w.tab_width = 138.0  # (D416: "Ingredients" whole)
+	w.tab_width = 176.0  # (D416: "Ingredients" whole; D1030: room for the Staff tab's count and day / night icons)
 	var town := game.lot_type(slot.id)
 	var cooks: bool = town != null and not StallKitchen.recipes_for(game, town.id).is_empty()
 	if cooks:  # (D416: a food stall's shelf holds the ingredients; its dishes are made as they are bought)
