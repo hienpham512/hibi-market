@@ -9,7 +9,6 @@ var last: Dictionary = {}
 
 
 func _initialize() -> void:
-	root.get_node("SaveSystem").save_dir = "user://load_probe/"
 	out_dir = OS.get_environment("SHOT_DIR")
 	change_scene_to_file("res://src/features/places/places.tscn")
 
@@ -46,7 +45,16 @@ func _process(_d: float) -> bool:
 			if w != null and shots < 3 and frame % 300 == 120:
 				shots += 1
 				get_root().get_viewport().get_texture().get_image().save_png(out_dir.path_join("d1060_cycle_%d.png" % shots))
+	if frame > 300 and frame % 20 == 0:  # (D1089: the player's tool pictures over the spots while they work)
+		var f = pl.places[&"forest"]
+		var n: int = 0
+		for sp in f.find_children("*", "Sprite3D", true, false):
+			if sp.get_parent() != null and sp.get_parent().get_parent() == f and sp.texture != null:
+				n += 1
+		if n > int(get_meta("tools_seen", 0)):
+			set_meta("tools_seen", n)
 	if frame == 5400:
+		print("TOOL pictures seen at once over the spots: ", get_meta("tools_seen", 0))
 		print("DONE")
 		return true
 	return false

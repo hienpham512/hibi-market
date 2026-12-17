@@ -12,7 +12,6 @@ var main: String = ""
 
 
 func _initialize() -> void:
-	root.get_node("SaveSystem").save_dir = "user://load_probe/"
 	out_dir = OS.get_environment("SHOT_DIR")
 	change_scene_to_file("res://src/features/places/places.tscn")
 
@@ -59,6 +58,12 @@ func _process(_d: float) -> bool:
 		pl.play._mountain_press(screen)
 		if frame == 520:
 			get_root().get_viewport().get_texture().get_image().save_png(out_dir.path_join("d1073_strike.png"))
+	if frame == 470:
+		var tw: int = 0
+		for c in mv.get_children():
+			if c is Sprite3D and c != mv._ring_sprite:
+				tw += 1
+		print("CLICK: tool pictures over the object right after the first click: ", tw, " working=", mv._nodes["o:%d:%d" % target].has_meta(&"tool_working"))
 	if frame == 700:
 		var strikes: int = 0
 		for c in mv.get_children():

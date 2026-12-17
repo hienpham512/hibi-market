@@ -10854,3 +10854,6 @@ the same when the player clears the mountain; and the town hall's mountain map s
 The owner: "for the order helper, only the taken orders may be rushed". His work still covers the neighbours' wishes and
 the order board (plots, workshops, pens, the storehouse's goods), but his rush (D499, the last resort) is spent only on
 what a customer's taken order waits on: MarketRules.keeper_needs(state, taken_only). Tests pass.
+D1089 checked on the owner's save: the gatherer's round goes on (Iwao: basket, basket, shovel… each spot in turn)
+with tool pictures over the spots while he works (tools/smoke/d1060_gather_cycle.gd); a mountain click plays the
+forest's _tool_work on the object at once (tools/smoke/d1073_mountain_work.gd: a bush cleared, +7 yomogi).
