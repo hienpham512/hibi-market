@@ -51,6 +51,10 @@ var is_built: bool = false
 
 
 func _ready() -> void:
+	var crowd := Crowd.new()  # (D1013: the people and animals here keep their room, never walking through each other)
+	crowd.name = "Crowd"
+	crowd.place = self
+	add_child(crowd)
 	layout = load(layout_path) as PlaceLayout if not layout_path.is_empty() else null
 	_shipped_layout = layout
 	if layout != null:

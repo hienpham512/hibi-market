@@ -10241,3 +10241,11 @@ The owner: "a reward and an achievement for buying 50 crop plots and 12 rice plo
 "The full field: fifty crop plots" (title "Master of the fields": MarketRules.open_plots reaching 50, the field's 15 first
 plots and its 35 bought) and "Every rice paddy: twelve" (title "Rice master": the 4 first paddies and the 8 bought).
 Earned and claimed as every achievement (its claim reward by its tier, +25 XP, +3 kokorozuke). Not run here.
+
+## D1013 — People and animals keep their room (17 Dec 2026)
+The owner: "the NPCs and animals mustn't walk through each other, not overlapped". Crowd (src/world/characters/
+crowd.gd), one in every place: the MarketCharacters shown (customers, spirits, staff, the farm's animals and pets)
+gathered twice a second; each frame one walking into another's room (each one's from its shadow's size) is pushed
+gently aside; only the walker is moved (one sitting, queueing or serving keeps its spot; two walkers share the push); a
+grid of 1.6 m cells keeps it cheap; only in the place shown. Not run here: the owner checks it (a new class: the editor
+registers it on its first scan).
