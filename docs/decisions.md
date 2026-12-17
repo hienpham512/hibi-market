@@ -10335,3 +10335,10 @@ The owner's screenshot (one stuck on Tama at her stand, on the farm): "the NPC i
 pushed a walker whose way ended right by another (Tama at her stand) off it, frame after frame: it never arrived.
 Now: a walker whose last waypoint is by the other is not pushed off it (it may come right up to them); and one pushed
 a whole second that got less than 0.4 m is let through (not pushed) for 2 s: no deadlock. Parsed; not run.
+
+## D1028 — A shop's Staff tab shows its sellers again, drawn safely (17 Dec 2026)
+The owner: "why doesn't the stall show the staff's status and number any more?" (D1004 was undone to test the stall
+window crash, D1005). It is back, drawn by the tab button itself (CatalogWindow._draw_tag on its draw signal: the
+number in its colour and the line icons at its right; redrawn when what it says changes): no nodes are added inside the
+button, the likely cause of the crash. The same look: no seller, a red 0; else the count in green with the day icon,
+the moon, or both. Parsed; not run.
