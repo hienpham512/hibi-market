@@ -10376,3 +10376,9 @@ Parsed; not run.
 The owner: "reduce all the houses' size, they are too big". The four homes (townhouse, shop house, garden house, corner
 house: the machiya) are drawn at 0.8 (BuildPieceData.model_scale, D795), their half-cell footprint fitted to it; homes
 already placed shrink on the next load. The ryokan (a service) is unchanged. Not run.
+
+## D1035 — Sellers stay at their shop's front (17 Dec 2026)
+The owner: "some of the night staff stand too far from the shop: closer, in front of it, not inside". Their spot is the
+shop's front edge (D984), but Crowd (D1013) could push one whose idle round read as walking, and each push stayed: the
+bigger night spirits drifted off. A seller (meta "store") is never pushed now; the others go round it. One already
+drifted is back at its spot on the next load. Parsed; not run.

@@ -63,7 +63,9 @@ func _physics_process(delta: float) -> void:
 		seen[c] = true
 		at.append(v)
 		room.append(clampf(c.shadow_size * 0.5, 0.18, 1.4))
-		walking.append(c.state == &"walk")
+		# (D1035, the owner: "the night staff stand too far from their shop": a seller at its counter is never pushed: its
+		# idle round (calling out, waving) can read as walking, and each push stayed, so it drifted off; others go round it)
+		walking.append(c.state == &"walk" and not c.has_meta(&"store"))
 		var key := Vector2i(floori(v.x / CELL), floori(v.y / CELL))
 		if not grid.has(key):
 			grid[key] = []
