@@ -1758,6 +1758,9 @@ msgstr "第%d章は町のレベル%dで始まります。"
 msgid "Chapter %d: done!"
 msgstr "第%d章：クリア！"
 
+msgid "Chapter reward packs to open: %d (chapter %d first)"
+msgstr "開けていない章のご褒美の包み：%d（第%d章から）"
+
 msgid "Chapters"
 msgstr "章"
 

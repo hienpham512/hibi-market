@@ -343,14 +343,9 @@ func _show_goals() -> void:
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	# D997: each finished chapter's pack waiting to be opened, on top, with its Claim (as the challenges' pack)
-	var waiting_packs: Array = game.chapter_packs.keys().filter(func(k: Variant) -> bool: return String(game.chapter_packs[k]) == "waiting")
-	waiting_packs.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a) < int(b))
-	for k: Variant in waiting_packs:
-		var ch_n: int = int(k)
-		shown.push_front({"pack": true, "icon": "bundle", "text": tr("Chapter %d done: open your reward pack!") % ch_n, "have": 1,
-			"target": 1, "done": true, "claim": func() -> void: _open_chapter_pack(ch_n), "guide": func() -> void: _open_chapter_pack(ch_n),
-			"reward_icon": "bundle", "reward_n": 0,
-			"reward_tip": tr("Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one")})
+	var waiting_packs: Array = _waiting_chapter_packs()
+	if not waiting_packs.is_empty():
+		shown.push_front(_chapter_packs_row(waiting_packs))
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
@@ -12894,6 +12889,9 @@ func _show_day_orders() -> void:
 		pack_row["text"] = tr("Finish them all for the day's reward pack")
 	if not pack_row.is_empty():
 		rows.push_front(pack_row)
+	var chapter_waiting: Array = _waiting_chapter_packs()  # (D1036: after the story too, the chapters' packs over the challenges)
+	if not chapter_waiting.is_empty():
+		rows.push_front(_chapter_packs_row(chapter_waiting))
 	var left: int = maxi(0, DailyOrders.seconds_left(game))
 	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
 	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s" % [r.text, int(r.have), str(r.has("claim")), str(r.get("claimed", false))]))
@@ -14016,6 +14014,25 @@ func day_task_text(t: Dictionary) -> String:
 
 func _open_day_pack() -> void:
 	await _open_pack(&"daily_claim", {}, tr("Orders of the day: all done!"))
+
+
+## D1036 (the owner: "after chapter 12 the player collects its pack too; two chapters done and not collected: +1 pack
+## to collect, each collected one by one"): the finished chapters' packs still to open, the oldest first.
+func _waiting_chapter_packs() -> Array:
+	var out: Array = game.chapter_packs.keys().filter(func(k: Variant) -> bool: return String(game.chapter_packs[k]) == "waiting")
+	out.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a) < int(b))
+	return out
+
+
+## D1036: one row for them all, with how many there are; its Claim opens the oldest, then the next, one by one.
+func _chapter_packs_row(waiting: Array) -> Dictionary:
+	var first: int = int(waiting[0])
+	var words: String = tr("Chapter %d done: open your reward pack!") % first if waiting.size() == 1 \
+		else tr("Chapter reward packs to open: %d (chapter %d first)") % [waiting.size(), first]
+	return {"pack": true, "icon": "bundle", "text": words, "have": 1, "target": 1, "done": true,
+		"claim": func() -> void: _open_chapter_pack(first), "guide": func() -> void: _open_chapter_pack(first),
+		"reward_icon": "bundle", "reward_n": waiting.size() if waiting.size() > 1 else 0,
+		"reward_tip": tr("Reward pack: coins, kokorozuke, materials, decorations; sometimes a fine or a grand one")}
 
 
 ## D997 (the owner: "finishing a chapter gives a pack reward too, the same as the challenges'"): a finished chapter's.

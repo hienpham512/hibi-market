@@ -10382,3 +10382,10 @@ The owner: "some of the night staff stand too far from the shop: closer, in fron
 shop's front edge (D984), but Crowd (D1013) could push one whose idle round read as walking, and each push stayed: the
 bigger night spirits drifted off. A seller (meta "store") is never pushed now; the others go round it. One already
 drifted is back at its spot on the next load. Parsed; not run.
+
+## D1036 — Chapter packs: after chapter 12 too, collected one by one (17 Dec 2026)
+The owner: "after chapter 12 the player collects its reward pack as well; two chapters done and not collected: +1 pack to
+collect, each collected one by one". The last chapter's pack waits like the others (next_chapter sets it before saying
+the story is done). The waiting chapter packs show as one row (one: "Chapter N done: open your reward pack!"; more:
+"Chapter reward packs to open: N (chapter n first)", ×N on its picture); its Claim opens the oldest, then the next.
+After the story the row sits over the day's challenges too. Parsed; not run.

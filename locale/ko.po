@@ -1758,6 +1758,9 @@ msgstr "%d장은 마을 레벨 %d에 열려요."
 msgid "Chapter %d: done!"
 msgstr "%d장: 완료!"
 
+msgid "Chapter reward packs to open: %d (chapter %d first)"
+msgstr "열지 않은 장 보상 꾸러미: %d (%d장부터)"
+
 msgid "Chapters"
 msgstr "챕터"
 

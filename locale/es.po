@@ -1758,6 +1758,9 @@ msgstr "El capítulo %d se abre en el nivel %d del pueblo."
 msgid "Chapter %d: done!"
 msgstr "Capítulo %d: ¡terminado!"
 
+msgid "Chapter reward packs to open: %d (chapter %d first)"
+msgstr "Paquetes de capítulo por abrir: %d (primero el capítulo %d)"
+
 msgid "Chapters"
 msgstr "Capítulos"
 

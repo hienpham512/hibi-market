@@ -1758,6 +1758,9 @@ msgstr "Chương %d mở ở cấp thị trấn %d."
 msgid "Chapter %d: done!"
 msgstr "Chương %d: xong!"
 
+msgid "Chapter reward packs to open: %d (chapter %d first)"
+msgstr "Gói thưởng chương chưa mở: %d (chương %d trước)"
+
 msgid "Chapters"
 msgstr "Chương"
 
