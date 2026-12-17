@@ -10625,3 +10625,8 @@ and its own tree stays. Livelier: a wild animal walks more often (75%), pauses 1
 was 2.1).
 D1041 checked (tools/smoke/d1041_bench_sit.gd, a copy of the owner's save): on an open market bench (seat top 0.42),
 Mother Nekomata's drop is 0.197 (Hana's 0.421, as POSE_HEIGHT was): she sits on the seat, no longer through it.
+D1051 checked (tools/smoke/d1051_pet_card.gd, a copy of the owner's save): the farm's cat shows its food (rice) over it
+when it may eat; clicked, its card ("The cat", hearts, Feed, Pet); fed, "Full · hungry again in 30 min", Feed greyed
+"Full · 30:00", a heart over it (a pat is ready); five more feeds refused, and it rose 0.0 (no more flying).
+The "Lambda capture at index 1 was freed" lines in the logs (since before D1005) are left: a timer's lambda finding a
+node it remembered already freed; Godot passes null and the code checks for it (nothing fails after them).
