@@ -864,6 +864,9 @@ msgstr "Akane"
 msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
 msgstr "Akane mua bánh để dâng lên đền trên đồi. Cô bảo con cáo ở cổng thích nhất bánh nhân đậu đỏ."
 
+msgid "Akashiyaki"
+msgstr "Akashiyaki"
+
 msgid "Akko"
 msgstr "Akko"
 
@@ -3255,6 +3258,9 @@ msgstr "Năm lần cầu nguyện ở chùa của bạn"
 msgid "Flagstones"
 msgstr "Đá lát"
 
+msgid "Floating lantern"
+msgstr "Đèn lồng thả nước"
+
 msgid "Floating lanterns"
 msgstr "Đèn lồng thả nước"
 
@@ -3437,6 +3443,9 @@ msgstr "Trang trí nhà nông: đặt %d món"
 
 msgid "Furniture"
 msgstr "Nội thất"
+
+msgid "Furofuki daikon"
+msgstr "Củ cải furofuki"
 
 msgid "Futon"
 msgstr "Nệm futon"
@@ -3723,6 +3732,9 @@ msgstr "Cá ayu nướng"
 msgid "Grilled bream"
 msgstr "Cá tráp nướng"
 
+msgid "Grilled squid"
+msgstr "Mực nướng"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "Xay ngũ cốc và đậu thành thức ăn cho mọi vật nuôi."
 
@@ -3782,6 +3794,9 @@ msgstr "Nửa cuốn sách: có thưởng!"
 
 msgid "Halibut"
 msgstr "Cá bơn lớn"
+
+msgid "Hamaya arrow"
+msgstr "Mũi tên hamaya"
 
 msgid "Hana"
 msgstr "Hana"
@@ -4082,6 +4097,9 @@ msgstr "Phí thuê %d銭 (một lần)"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hiroshima okonomiyaki"
+msgstr "Okonomiyaki Hiroshima"
 
 msgid "His bag is full: %d of %d."
 msgstr "Túi đã đầy: %d/%d con."
@@ -4442,6 +4460,9 @@ msgstr "Kaito"
 
 msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
 msgstr "Kaito, người buôn lưu động, mua cả thùng. Anh bảo hàng của bạn được nhắc đến tận ba thị trấn bên kia."
+
+msgid "Kakiage"
+msgstr "Kakiage"
 
 msgid "Kakigōri"
 msgstr "Kakigōri"
@@ -4992,6 +5013,9 @@ msgstr "Làm xà phòng từ sữa dê và mật ong."
 msgid "Making %d/%d"
 msgstr "Đang làm %d/%d"
 
+msgid "Maneki-neko"
+msgstr "Mèo vẫy tay"
+
 msgid "Map"
 msgstr "Bản đồ"
 
@@ -5151,11 +5175,17 @@ msgstr "Kho thiếu nguyên liệu."
 msgid "Mochi"
 msgstr "Bánh mochi"
 
+msgid "Mochi kinchaku"
+msgstr "Túi mochi kinchaku"
+
 msgid "Momo"
 msgstr "Momo"
 
 msgid "Money after"
 msgstr "Tiền còn lại"
+
+msgid "Monjayaki"
+msgstr "Monjayaki"
 
 msgid "Moon"
 msgstr "Trăng"
@@ -5948,6 +5978,9 @@ msgstr "Một cây · %d心付"
 
 msgid "One · %d心付"
 msgstr "Một · %d心付"
+
+msgid "Oni mask"
+msgstr "Mặt nạ quỷ"
 
 msgid "Only when it rains"
 msgstr "Chỉ khi trời mưa"
@@ -7065,6 +7098,9 @@ msgstr "Đi thuyền ra đảo: quầy vé ở cảng chợ, hoặc Bản đồ.
 msgid "Sake"
 msgstr "Rượu sake"
 
+msgid "Sake flask"
+msgstr "Bình rượu sake"
+
 msgid "Sake shop"
 msgstr "Tiệm rượu sake"
 
@@ -7449,6 +7485,12 @@ msgstr "Hiện các lô đất"
 msgid "Show these tips when the weather changes"
 msgstr "Hiện mẹo này khi thời tiết thay đổi"
 
+msgid "Shrimp gyoza"
+msgstr "Gyoza tôm"
+
+msgid "Shrimp tempura"
+msgstr "Tempura tôm"
+
 msgid "Shrine charm"
 msgstr "Bùa hộ mệnh"
 
@@ -7692,6 +7734,9 @@ msgstr "Yêu quái đã phục vụ đêm nay"
 msgid "Spring"
 msgstr "Mùa xuân"
 
+msgid "Spring rolls"
+msgstr "Chả giò"
+
 msgid "Squid"
 msgstr "Mực"
 
@@ -7854,6 +7899,9 @@ msgstr "Người kể chuyện"
 msgid "Strawberries"
 msgstr "Dâu tây"
 
+msgid "Strawberry kakigōri"
+msgstr "Đá bào dâu"
+
 msgid "Stream keeper"
 msgstr "Người giữ suối"
 
@@ -7871,6 +7919,9 @@ msgstr "Phòng đọc sách"
 
 msgid "Summer"
 msgstr "Mùa hè"
+
+msgid "Sun parasol"
+msgstr "Ô che nắng"
 
 msgid "Sunflower bed"
 msgstr "Bồn hướng dương"
@@ -9012,6 +9063,9 @@ msgstr "Quạt uchiwa"
 msgid "Udon"
 msgstr "Udon"
 
+msgid "Uji kintoki"
+msgstr "Uji kintoki"
+
 msgid "Umbrella shop"
 msgstr "Tiệm ô"
 
@@ -9227,6 +9281,9 @@ msgstr "Tưới nước"
 
 msgid "Water torii"
 msgstr "Cổng torii trên nước"
+
+msgid "Water yo-yo"
+msgstr "Bóng nước yo-yo"
 
 msgid "Water, prune or brush your trees and flowers after picking."
 msgstr "Tưới, tỉa hoặc chăm cây và hoa sau khi hái."
@@ -9674,6 +9731,9 @@ msgstr "Anh đào yusura"
 
 msgid "Yuzu"
 msgstr "Quả yuzu"
+
+msgid "Yuzu liqueur"
+msgstr "Rượu yuzu"
 
 msgid "Yuzu tree"
 msgstr "Cây yuzu"

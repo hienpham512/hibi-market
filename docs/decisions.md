@@ -10446,3 +10446,22 @@ _swim turns to smoothly (lerp_angle, 7/s; the first placement at once; the bite'
 peck it turns away, swims off head first (0.7 s) and turns back to the bait; only head-first speed quickens the beat;
 fish_shadow.gdshader bends the back half and tail only (t³), 0.65 of a wave along the body, the sweep about half as
 wide. Parsed; not run.
+
+## D1045 — Every shop sells at least three goods: 21 new goods and recipes (17 Dec 2026)
+The owner: "a lot of shops sell just 1-2 products: at least 3 each, add recipes and products". The 15 shops under three
+get new goods, made at the shop as they are bought (RecipeData.stall), from goods the farm makes or grows:
+- Gyoza: Shrimp gyoza (dough, kuruma prawn, napa cabbage) 250; Spring rolls (dough, purple carrot, cabbage) 130.
+- Kakigōri: Strawberry kakigōri (strawberries ×2) 155; Uji kintoki (tea leaves, azuki, milk) 75.
+- Oden: Furofuki daikon (daikon ×2, miso) 70; Mochi kinchaku (aburaage, rice ×2) 145.
+- Okonomiyaki: Hiroshima okonomiyaki (wheat, cabbage ×2, dough, egg) 125; Monjayaki (wheat, cabbage, squid) 80.
+- Takoyaki: Grilled squid (squid, soy sauce) 105; Akashiyaki (egg ×2, octopus, dashi) 215.
+- Tempura: Shrimp tempura (prawn, wheat, egg) 220; Kakiage (wheat, egg, eggplant, purple carrot) 135.
+- Charms: Hamaya arrow (bamboo ×2, dye) 130. Fans and kites: Folding fan (bamboo ×2, dyed cloth) 330.
+- Fortune: Maneki-neko (clay ×2, dye) 230. Goldfish: Water yo-yo (dye, rope) 120.
+- Lanterns: Floating lantern (cloth, candle, wood ×2) 540. Masks: Oni mask (dye ×2, wool) 220.
+- Pottery: Sake flask (clay ×2, charcoal) 75. Sake (and the izakaya): Yuzu liqueur (yuzu ×3, rice ×2) 240.
+- Umbrellas: Sun parasol (dyed cloth, bamboo ×2) 330.
+Food priced at 1.35× its goods (as the stalls' own, 1.2–1.7×); crafts beside their siblings. Unlocked at or after the
+shop's own level. Also in tools/data/economy_data.py's tables (a run keeps them). Their own full-art pictures are NOT
+made yet: Icons.SAME_PICTURE shows a sibling's for now (marked TEMPORARY), to replace when rendered
+(tools/blender/item_icons_real.py + tools/capture_icons.sh). Parsed; not run.

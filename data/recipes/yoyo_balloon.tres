@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"yoyo_balloon"
+workshop = &""
+inputs = {"dye": 1, "rope": 1}
+output = &"yoyo_balloon"
+seconds = 60
+unlock_level = 6
+output_count = 1
+stall = &"goldfish"

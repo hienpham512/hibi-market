@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"uji_kintoki"
+workshop = &""
+inputs = {"tea_leaves": 1, "azuki": 1, "milk": 1}
+output = &"uji_kintoki"
+seconds = 25
+unlock_level = 5
+output_count = 1
+stall = &"kakigori"

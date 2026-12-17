@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"toro_nagashi"
+display_name = "Floating lantern"
+kind = 1
+price = 540
+colour = Color(0.98, 0.8, 0.46, 1)
+xp = 5
+store = &"lanterns"

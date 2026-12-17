@@ -135,6 +135,27 @@ PRODUCTS = [
     ("okonomiyaki", "Okonomiyaki", 110, (0.72, 0.46, 0.28), 6, "okonomiyaki"),
     ("tempura", "Tempura", 130, (0.96, 0.80, 0.46), 6, "tempura"),
     ("kakigori", "Kakigōri", 60, (0.96, 0.62, 0.40), 4, "kakigori"),
+    ("ebi_gyoza", "Shrimp gyoza", 250, (0.93, 0.78, 0.62), 6, "gyoza"),  # D1045
+    ("harumaki", "Spring rolls", 130, (0.85, 0.62, 0.30), 5, "gyoza"),  # D1045
+    ("ichigo_kakigori", "Strawberry kakigōri", 155, (0.95, 0.45, 0.52), 5, "kakigori"),  # D1045
+    ("uji_kintoki", "Uji kintoki", 75, (0.50, 0.68, 0.36), 4, "kakigori"),  # D1045
+    ("furofuki_daikon", "Furofuki daikon", 70, (0.92, 0.86, 0.70), 5, "oden"),  # D1045
+    ("mochi_kinchaku", "Mochi kinchaku", 145, (0.80, 0.60, 0.32), 5, "oden"),  # D1045
+    ("hiroshimayaki", "Hiroshima okonomiyaki", 125, (0.72, 0.48, 0.26), 6, "okonomiyaki"),  # D1045
+    ("monjayaki", "Monjayaki", 80, (0.78, 0.62, 0.40), 6, "okonomiyaki"),  # D1045
+    ("ikayaki", "Grilled squid", 105, (0.70, 0.36, 0.22), 5, "takoyaki"),  # D1045
+    ("akashiyaki", "Akashiyaki", 215, (0.96, 0.84, 0.52), 6, "takoyaki"),  # D1045
+    ("ebi_tempura", "Shrimp tempura", 220, (0.95, 0.76, 0.42), 6, "tempura"),  # D1045
+    ("kakiage", "Kakiage", 135, (0.86, 0.66, 0.34), 6, "tempura"),  # D1045
+    ("hamaya", "Hamaya arrow", 130, (0.95, 0.93, 0.88), 4, "charms"),  # D1045
+    ("sensu", "Folding fan", 330, (0.40, 0.30, 0.62), 4, "fans"),  # D1045
+    ("maneki_neko", "Maneki-neko", 230, (0.97, 0.95, 0.92), 5, "fortune"),  # D1045
+    ("yoyo_balloon", "Water yo-yo", 120, (0.40, 0.66, 0.92), 3, "goldfish"),  # D1045
+    ("toro_nagashi", "Floating lantern", 540, (0.98, 0.80, 0.46), 5, "lanterns"),  # D1045
+    ("oni_mask", "Oni mask", 220, (0.80, 0.20, 0.18), 4, "masks"),  # D1045
+    ("tokkuri", "Sake flask", 75, (0.62, 0.55, 0.46), 4, "pottery"),  # D1045
+    ("yuzushu", "Yuzu liqueur", 240, (0.96, 0.84, 0.30), 5, "sake"),  # D1045
+    ("higasa", "Sun parasol", 330, (0.92, 0.72, 0.78), 4, "umbrella"),  # D1045
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
 FRUITS = [
@@ -392,6 +413,28 @@ RECIPES = [
     ("tool_trap", "craft_table", {"bamboo": 2, "rope": 1}, "tool_trap", 120, 3),
     ("craft_bench", "craft_table", {"plank": 3, "nail": 1}, "decor:res://assets/models/world/bench_wood_a.glb", 180, 2),
     ("craft_lantern", "craft_table", {"wood": 2, "candle": 1}, "decor:res://assets/models/world/town_lantern_post.glb", 180, 5),
+    ("ebi_gyoza", "", {"noodle_dough": 1, "kurumaebi": 1, "napa_cabbage": 1}, "ebi_gyoza", 50, 7, "gyoza"),  # D1045
+    ("harumaki", "", {"noodle_dough": 1, "purple_carrot": 1, "cabbage": 1}, "harumaki", 45, 6, "gyoza"),  # D1045
+    ("ichigo_kakigori", "", {"strawberry": 2}, "ichigo_kakigori", 25, 8, "kakigori"),  # D1045
+    ("uji_kintoki", "", {"tea_leaves": 1, "azuki": 1, "milk": 1}, "uji_kintoki", 25, 5, "kakigori"),  # D1045
+    ("furofuki_daikon", "", {"daikon": 2, "miso": 1}, "furofuki_daikon", 50, 4, "oden"),  # D1045
+    ("mochi_kinchaku", "", {"aburaage": 1, "rice": 2}, "mochi_kinchaku", 50, 5, "oden"),  # D1045
+    ("hiroshimayaki", "", {"wheat": 1, "cabbage": 2, "noodle_dough": 1, "egg": 1}, "hiroshimayaki", 55, 7, "okonomiyaki"),  # D1045
+    ("monjayaki", "", {"wheat": 1, "cabbage": 1, "ika": 1}, "monjayaki", 45, 8, "okonomiyaki"),  # D1045
+    ("ikayaki", "", {"ika": 1, "soy_sauce": 1}, "ikayaki", 40, 6, "takoyaki"),  # D1045
+    ("akashiyaki", "", {"egg": 2, "tako": 1, "dashi": 1}, "akashiyaki", 50, 8, "takoyaki"),  # D1045
+    ("ebi_tempura", "", {"kurumaebi": 1, "wheat": 1, "egg": 1}, "ebi_tempura", 55, 8, "tempura"),  # D1045
+    ("kakiage", "", {"wheat": 1, "egg": 1, "eggplant": 1, "purple_carrot": 1}, "kakiage", 55, 7, "tempura"),  # D1045
+    ("hamaya", "", {"bamboo": 2, "dye": 1}, "hamaya", 60, 9, "charm_shop"),  # D1045
+    ("sensu", "", {"bamboo": 2, "dyed_cloth": 1}, "sensu", 60, 6, "fans_kites"),  # D1045
+    ("maneki_neko", "", {"clay": 2, "dye": 1}, "maneki_neko", 60, 10, "fortune"),  # D1045
+    ("yoyo_balloon", "", {"dye": 1, "rope": 1}, "yoyo_balloon", 60, 6, "goldfish"),  # D1045
+    ("toro_nagashi", "", {"cloth": 1, "candle": 1, "wood": 2}, "toro_nagashi", 60, 8, "lantern_shop"),  # D1045
+    ("oni_mask", "", {"dye": 2, "wool": 1}, "oni_mask", 60, 6, "masks"),  # D1045
+    ("tokkuri", "", {"clay": 2, "charcoal": 1}, "tokkuri", 60, 8, "pottery"),  # D1045
+    ("yuzushu", "", {"yuzu": 3, "rice": 2}, "yuzushu", 60, 8, "sake"),  # D1045
+    ("izakaya_yuzushu", "", {"yuzu": 3, "rice": 2}, "yuzushu", 60, 8, "izakaya"),  # D1045
+    ("higasa", "", {"dyed_cloth": 1, "bamboo": 2}, "higasa", 60, 7, "umbrella"),  # D1045
 ]
 
 

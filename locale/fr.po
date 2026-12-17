@@ -864,6 +864,9 @@ msgstr "Akane"
 msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
 msgstr "Akane achète des douceurs en offrande pour le sanctuaire de la colline. Elle dit que le renard de la porte préfère celles aux haricots rouges."
 
+msgid "Akashiyaki"
+msgstr "Akashiyaki"
+
 msgid "Akko"
 msgstr "Akko"
 
@@ -3255,6 +3258,9 @@ msgstr "Cinq prières à vos temples"
 msgid "Flagstones"
 msgstr "Dalles"
 
+msgid "Floating lantern"
+msgstr "Lanterne flottante"
+
 msgid "Floating lanterns"
 msgstr "Lanternes flottantes"
 
@@ -3437,6 +3443,9 @@ msgstr "Meublez la ferme : placez %d meubles"
 
 msgid "Furniture"
 msgstr "Mobilier"
+
+msgid "Furofuki daikon"
+msgstr "Daikon furofuki"
 
 msgid "Futon"
 msgstr "Futon"
@@ -3723,6 +3732,9 @@ msgstr "Ayu grillé"
 msgid "Grilled bream"
 msgstr "Daurade grillée"
 
+msgid "Grilled squid"
+msgstr "Calmar grillé"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "Moud grains et haricots en nourriture pour tous les animaux."
 
@@ -3782,6 +3794,9 @@ msgstr "La moitié du livre : une récompense !"
 
 msgid "Halibut"
 msgstr "Flétan"
+
+msgid "Hamaya arrow"
+msgstr "Flèche hamaya"
 
 msgid "Hana"
 msgstr "Hana"
@@ -4082,6 +4097,9 @@ msgstr "Frais d'embauche %d銭 (une fois)"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hiroshima okonomiyaki"
+msgstr "Okonomiyaki de Hiroshima"
 
 msgid "His bag is full: %d of %d."
 msgstr "Son sac est plein : %d sur %d."
@@ -4442,6 +4460,9 @@ msgstr "Kaito"
 
 msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
 msgstr "Kaito, le marchand ambulant, achète à la caisse. Il dit qu'on parle de vos produits à trois villes d'ici."
+
+msgid "Kakiage"
+msgstr "Kakiage"
 
 msgid "Kakigōri"
 msgstr "Kakigōri"
@@ -4992,6 +5013,9 @@ msgstr "Fait du savon au lait de chèvre et au miel."
 msgid "Making %d/%d"
 msgstr "En cours %d/%d"
 
+msgid "Maneki-neko"
+msgstr "Maneki-neko"
+
 msgid "Map"
 msgstr "Carte"
 
@@ -5151,11 +5175,17 @@ msgstr "Il manque des ingrédients dans l'entrepôt."
 msgid "Mochi"
 msgstr "Mochi"
 
+msgid "Mochi kinchaku"
+msgstr "Kinchaku au mochi"
+
 msgid "Momo"
 msgstr "Momo"
 
 msgid "Money after"
 msgstr "Argent restant"
+
+msgid "Monjayaki"
+msgstr "Monjayaki"
 
 msgid "Moon"
 msgstr "Lune"
@@ -5948,6 +5978,9 @@ msgstr "Un arbre · %d心付"
 
 msgid "One · %d心付"
 msgstr "Un · %d心付"
+
+msgid "Oni mask"
+msgstr "Masque d'oni"
 
 msgid "Only when it rains"
 msgstr "Seulement quand il pleut"
@@ -7065,6 +7098,9 @@ msgstr "Naviguez vers l'île : le guichet du port du marché, ou la Carte."
 msgid "Sake"
 msgstr "Saké"
 
+msgid "Sake flask"
+msgstr "Flacon à saké"
+
 msgid "Sake shop"
 msgstr "Boutique de saké"
 
@@ -7449,6 +7485,12 @@ msgstr "Afficher les parcelles"
 msgid "Show these tips when the weather changes"
 msgstr "Afficher ces conseils quand le temps change"
 
+msgid "Shrimp gyoza"
+msgstr "Gyoza aux crevettes"
+
+msgid "Shrimp tempura"
+msgstr "Tempura de crevette"
+
 msgid "Shrine charm"
 msgstr "Amulette du sanctuaire"
 
@@ -7692,6 +7734,9 @@ msgstr "Esprits servis cette nuit"
 msgid "Spring"
 msgstr "Printemps"
 
+msgid "Spring rolls"
+msgstr "Rouleaux de printemps"
+
 msgid "Squid"
 msgstr "Calmar"
 
@@ -7854,6 +7899,9 @@ msgstr "Conteur"
 msgid "Strawberries"
 msgstr "Fraises"
 
+msgid "Strawberry kakigōri"
+msgstr "Kakigōri à la fraise"
+
 msgid "Stream keeper"
 msgstr "Gardien du ruisseau"
 
@@ -7871,6 +7919,9 @@ msgstr "Bureau"
 
 msgid "Summer"
 msgstr "Été"
+
+msgid "Sun parasol"
+msgstr "Ombrelle"
 
 msgid "Sunflower bed"
 msgstr "Parterre de tournesols"
@@ -9012,6 +9063,9 @@ msgstr "Éventail uchiwa"
 msgid "Udon"
 msgstr "Udon"
 
+msgid "Uji kintoki"
+msgstr "Uji kintoki"
+
 msgid "Umbrella shop"
 msgstr "Boutique d'ombrelles"
 
@@ -9227,6 +9281,9 @@ msgstr "L'arroser"
 
 msgid "Water torii"
 msgstr "Torii sur l'eau"
+
+msgid "Water yo-yo"
+msgstr "Yoyo à eau"
 
 msgid "Water, prune or brush your trees and flowers after picking."
 msgstr "Arrosez, taillez ou brossez vos arbres et fleurs après la cueillette."
@@ -9674,6 +9731,9 @@ msgstr "Cerises de Nankin"
 
 msgid "Yuzu"
 msgstr "Yuzu"
+
+msgid "Yuzu liqueur"
+msgstr "Liqueur de yuzu"
 
 msgid "Yuzu tree"
 msgstr "Yuzu"

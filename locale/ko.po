@@ -864,6 +864,9 @@ msgstr "아카네"
 msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
 msgstr "아카네는 언덕 신사에 바칠 과자를 사요. 문 앞 여우는 팥 과자를 제일 좋아한대요."
 
+msgid "Akashiyaki"
+msgstr "아카시야키"
+
 msgid "Akko"
 msgstr "앗코"
 
@@ -3255,6 +3258,9 @@ msgstr "사원에서 참배 5회"
 msgid "Flagstones"
 msgstr "포석"
 
+msgid "Floating lantern"
+msgstr "띄우는 등롱"
+
 msgid "Floating lanterns"
 msgstr "물 위 등불"
 
@@ -3437,6 +3443,9 @@ msgstr "농가 꾸미기: 가구 %d개 놓기"
 
 msgid "Furniture"
 msgstr "가구"
+
+msgid "Furofuki daikon"
+msgstr "후로후키 무"
 
 msgid "Futon"
 msgstr "이불"
@@ -3723,6 +3732,9 @@ msgstr "은어 소금구이"
 msgid "Grilled bream"
 msgstr "도미 소금구이"
 
+msgid "Grilled squid"
+msgstr "오징어구이"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "곡식과 콩을 갈아 모든 동물의 사료를 만들어요."
 
@@ -3782,6 +3794,9 @@ msgstr "책의 절반: 보상!"
 
 msgid "Halibut"
 msgstr "넙치"
+
+msgid "Hamaya arrow"
+msgstr "하마야 화살"
 
 msgid "Hana"
 msgstr "하나"
@@ -4082,6 +4097,9 @@ msgstr "고용비 %d銭 (한 번)"
 
 msgid "Hiro"
 msgstr "히로"
+
+msgid "Hiroshima okonomiyaki"
+msgstr "히로시마 오코노미야키"
 
 msgid "His bag is full: %d of %d."
 msgstr "자루가 가득: %d/%d마리."
@@ -4442,6 +4460,9 @@ msgstr "카이토"
 
 msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
 msgstr "떠돌이 상인 카이토는 상자째 사요. 당신의 물건이 세 마을 너머까지 소문났대요."
+
+msgid "Kakiage"
+msgstr "가키아게"
 
 msgid "Kakigōri"
 msgstr "빙수"
@@ -4992,6 +5013,9 @@ msgstr "염소젖과 꿀로 비누를 만들어요."
 msgid "Making %d/%d"
 msgstr "만드는 중 %d/%d"
 
+msgid "Maneki-neko"
+msgstr "마네키네코"
+
 msgid "Map"
 msgstr "지도"
 
@@ -5151,11 +5175,17 @@ msgstr "창고에 재료가 부족해요."
 msgid "Mochi"
 msgstr "모찌"
 
+msgid "Mochi kinchaku"
+msgstr "모치 긴차쿠"
+
 msgid "Momo"
 msgstr "모모"
 
 msgid "Money after"
 msgstr "남는 돈"
+
+msgid "Monjayaki"
+msgstr "몬자야키"
 
 msgid "Moon"
 msgstr "달"
@@ -5948,6 +5978,9 @@ msgstr "나무 한 그루 · %d心付"
 
 msgid "One · %d心付"
 msgstr "하나 · %d心付"
+
+msgid "Oni mask"
+msgstr "도깨비 가면"
 
 msgid "Only when it rains"
 msgstr "비 올 때만"
@@ -7065,6 +7098,9 @@ msgstr "섬으로 가기: 시장 항구의 매표소나 지도에서."
 msgid "Sake"
 msgstr "청주"
 
+msgid "Sake flask"
+msgstr "도쿠리"
+
 msgid "Sake shop"
 msgstr "술 가게"
 
@@ -7449,6 +7485,12 @@ msgstr "구획 보기"
 msgid "Show these tips when the weather changes"
 msgstr "날씨가 바뀌면 이 팁 보기"
 
+msgid "Shrimp gyoza"
+msgstr "새우 교자"
+
+msgid "Shrimp tempura"
+msgstr "새우튀김"
+
 msgid "Shrine charm"
 msgstr "부적"
 
@@ -7692,6 +7734,9 @@ msgstr "오늘 밤 응대한 요괴"
 msgid "Spring"
 msgstr "봄"
 
+msgid "Spring rolls"
+msgstr "춘권"
+
 msgid "Squid"
 msgstr "오징어"
 
@@ -7854,6 +7899,9 @@ msgstr "이야기꾼"
 msgid "Strawberries"
 msgstr "딸기"
 
+msgid "Strawberry kakigōri"
+msgstr "딸기 빙수"
+
 msgid "Stream keeper"
 msgstr "개울 지킴이"
 
@@ -7871,6 +7919,9 @@ msgstr "서재"
 
 msgid "Summer"
 msgstr "여름"
+
+msgid "Sun parasol"
+msgstr "양산"
 
 msgid "Sunflower bed"
 msgstr "해바라기 화단"
@@ -9012,6 +9063,9 @@ msgstr "우치와 부채"
 msgid "Udon"
 msgstr "우동"
 
+msgid "Uji kintoki"
+msgstr "우지킨토키"
+
 msgid "Umbrella shop"
 msgstr "우산 가게"
 
@@ -9227,6 +9281,9 @@ msgstr "물 주기"
 
 msgid "Water torii"
 msgstr "물 위 도리이"
+
+msgid "Water yo-yo"
+msgstr "물풍선 요요"
 
 msgid "Water, prune or brush your trees and flowers after picking."
 msgstr "딴 뒤 나무와 꽃에 물 주기, 가지치기, 손질을 하세요."
@@ -9674,6 +9731,9 @@ msgstr "앵두"
 
 msgid "Yuzu"
 msgstr "유자"
+
+msgid "Yuzu liqueur"
+msgstr "유자주"
 
 msgid "Yuzu tree"
 msgstr "유자나무"

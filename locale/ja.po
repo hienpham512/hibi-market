@@ -864,6 +864,9 @@ msgstr "茜"
 msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
 msgstr "茜は丘の神社へのお供えにお菓子を買います。門の狐はあんこのお菓子がいちばん好きなんだそうです。"
 
+msgid "Akashiyaki"
+msgstr "明石焼"
+
 msgid "Akko"
 msgstr "赤鬼"
 
@@ -3255,6 +3258,9 @@ msgstr "寺でお参り5回"
 msgid "Flagstones"
 msgstr "敷石"
 
+msgid "Floating lantern"
+msgstr "灯籠流し"
+
 msgid "Floating lanterns"
 msgstr "灯籠流し"
 
@@ -3437,6 +3443,9 @@ msgstr "農家を飾る：家具を%d置く"
 
 msgid "Furniture"
 msgstr "家具"
+
+msgid "Furofuki daikon"
+msgstr "ふろふき大根"
 
 msgid "Futon"
 msgstr "布団"
@@ -3723,6 +3732,9 @@ msgstr "鮎の塩焼き"
 msgid "Grilled bream"
 msgstr "鯛の塩焼き"
 
+msgid "Grilled squid"
+msgstr "いか焼き"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "穀物や豆を挽いて、どの動物の飼料も作ります。"
 
@@ -3782,6 +3794,9 @@ msgstr "本の半分：ごほうび！"
 
 msgid "Halibut"
 msgstr "ヒラメ"
+
+msgid "Hamaya arrow"
+msgstr "破魔矢"
 
 msgid "Hana"
 msgstr "花"
@@ -4082,6 +4097,9 @@ msgstr "雇い入れ料 %d銭（一度だけ）"
 
 msgid "Hiro"
 msgstr "ヒロ"
+
+msgid "Hiroshima okonomiyaki"
+msgstr "広島焼き"
 
 msgid "His bag is full: %d of %d."
 msgstr "袋はいっぱい：%d/%d匹。"
@@ -4442,6 +4460,9 @@ msgstr "海斗"
 
 msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
 msgstr "旅商人の海斗は箱ごと買っていきます。あなたの品は三つ先の町でも評判だそうです。"
+
+msgid "Kakiage"
+msgstr "かき揚げ"
 
 msgid "Kakigōri"
 msgstr "かき氷"
@@ -4992,6 +5013,9 @@ msgstr "ヤギの乳とはちみつで石けんを作ります。"
 msgid "Making %d/%d"
 msgstr "製作中 %d/%d"
 
+msgid "Maneki-neko"
+msgstr "招き猫"
+
 msgid "Map"
 msgstr "地図"
 
@@ -5151,11 +5175,17 @@ msgstr "蔵に材料が足りません。"
 msgid "Mochi"
 msgstr "餅"
 
+msgid "Mochi kinchaku"
+msgstr "餅巾着"
+
 msgid "Momo"
 msgstr "桃"
 
 msgid "Money after"
 msgstr "残りのお金"
+
+msgid "Monjayaki"
+msgstr "もんじゃ焼き"
 
 msgid "Moon"
 msgstr "月"
@@ -5948,6 +5978,9 @@ msgstr "木1本 · %d心付"
 
 msgid "One · %d心付"
 msgstr "1つ · %d心付"
+
+msgid "Oni mask"
+msgstr "鬼の面"
 
 msgid "Only when it rains"
 msgstr "雨の日だけ"
@@ -7065,6 +7098,9 @@ msgstr "島へ渡る：市場の港の切符売り場か、地図から。"
 msgid "Sake"
 msgstr "酒"
 
+msgid "Sake flask"
+msgstr "徳利"
+
 msgid "Sake shop"
 msgstr "酒屋"
 
@@ -7449,6 +7485,12 @@ msgstr "区画を見せる"
 msgid "Show these tips when the weather changes"
 msgstr "天気が変わったらこのヒントを表示"
 
+msgid "Shrimp gyoza"
+msgstr "海老餃子"
+
+msgid "Shrimp tempura"
+msgstr "海老天"
+
 msgid "Shrine charm"
 msgstr "お守り"
 
@@ -7692,6 +7734,9 @@ msgstr "今夜応対した妖怪"
 msgid "Spring"
 msgstr "春"
 
+msgid "Spring rolls"
+msgstr "春巻き"
+
 msgid "Squid"
 msgstr "イカ"
 
@@ -7854,6 +7899,9 @@ msgstr "語り部"
 msgid "Strawberries"
 msgstr "いちご"
 
+msgid "Strawberry kakigōri"
+msgstr "いちごかき氷"
+
 msgid "Stream keeper"
 msgstr "小川の守り手"
 
@@ -7871,6 +7919,9 @@ msgstr "書斎"
 
 msgid "Summer"
 msgstr "夏"
+
+msgid "Sun parasol"
+msgstr "日傘"
 
 msgid "Sunflower bed"
 msgstr "ひまわり花壇"
@@ -9012,6 +9063,9 @@ msgstr "うちわ"
 msgid "Udon"
 msgstr "うどん"
 
+msgid "Uji kintoki"
+msgstr "宇治金時"
+
 msgid "Umbrella shop"
 msgstr "傘屋"
 
@@ -9227,6 +9281,9 @@ msgstr "水をやる"
 
 msgid "Water torii"
 msgstr "水中の鳥居"
+
+msgid "Water yo-yo"
+msgstr "水ヨーヨー"
 
 msgid "Water, prune or brush your trees and flowers after picking."
 msgstr "摘んだ後、木や花に水やり・剪定・手入れをします。"
@@ -9674,6 +9731,9 @@ msgstr "ゆすらうめ"
 
 msgid "Yuzu"
 msgstr "柚子"
+
+msgid "Yuzu liqueur"
+msgstr "柚子酒"
 
 msgid "Yuzu tree"
 msgstr "柚子の木"

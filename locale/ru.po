@@ -864,6 +864,9 @@ msgstr "Аканэ"
 msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
 msgstr "Аканэ покупает сладости в дар храму на холме. Говорит, лис у ворот больше всего любит с красной фасолью."
 
+msgid "Akashiyaki"
+msgstr "Акасияки"
+
 msgid "Akko"
 msgstr "Акко"
 
@@ -3255,6 +3258,9 @@ msgstr "Пять молитв в ваших храмах"
 msgid "Flagstones"
 msgstr "Каменные плиты"
 
+msgid "Floating lantern"
+msgstr "Плавучий фонарик"
+
 msgid "Floating lanterns"
 msgstr "Плавучие фонарики"
 
@@ -3437,6 +3443,9 @@ msgstr "Обставьте дом: поставьте %d предметов"
 
 msgid "Furniture"
 msgstr "Мебель"
+
+msgid "Furofuki daikon"
+msgstr "Фурофуки дайкон"
 
 msgid "Futon"
 msgstr "Футон"
@@ -3723,6 +3732,9 @@ msgstr "Жареный аю"
 msgid "Grilled bream"
 msgstr "Жареный лещ"
 
+msgid "Grilled squid"
+msgstr "Жареный кальмар"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "Мелет зерно и бобы в корм для любых животных."
 
@@ -3782,6 +3794,9 @@ msgstr "Половина книги: награда!"
 
 msgid "Halibut"
 msgstr "Палтус"
+
+msgid "Hamaya arrow"
+msgstr "Стрела хамая"
 
 msgid "Hana"
 msgstr "Хана"
@@ -4082,6 +4097,9 @@ msgstr "Плата за найм %d銭 (один раз)"
 
 msgid "Hiro"
 msgstr "Хиро"
+
+msgid "Hiroshima okonomiyaki"
+msgstr "Окономияки по-хиросимски"
 
 msgid "His bag is full: %d of %d."
 msgstr "Мешок полон: %d из %d."
@@ -4442,6 +4460,9 @@ msgstr "Кайто"
 
 msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
 msgstr "Кайто, странствующий торговец, берёт ящиками. Говорит, о ваших товарах судачат за три города отсюда."
+
+msgid "Kakiage"
+msgstr "Какиагэ"
 
 msgid "Kakigōri"
 msgstr "Какигори"
@@ -4992,6 +5013,9 @@ msgstr "Варит мыло из козьего молока и мёда."
 msgid "Making %d/%d"
 msgstr "Делается %d/%d"
 
+msgid "Maneki-neko"
+msgstr "Манэки-нэко"
+
 msgid "Map"
 msgstr "Карта"
 
@@ -5151,11 +5175,17 @@ msgstr "На складе не хватает продуктов."
 msgid "Mochi"
 msgstr "Моти"
 
+msgid "Mochi kinchaku"
+msgstr "Моти-кинтяку"
+
 msgid "Momo"
 msgstr "Момо"
 
 msgid "Money after"
 msgstr "Останется денег"
+
+msgid "Monjayaki"
+msgstr "Монджаяки"
 
 msgid "Moon"
 msgstr "Луна"
@@ -5948,6 +5978,9 @@ msgstr "Одно дерево · %d心付"
 
 msgid "One · %d心付"
 msgstr "Одно · %d心付"
+
+msgid "Oni mask"
+msgstr "Маска они"
 
 msgid "Only when it rains"
 msgstr "Только в дождь"
@@ -7065,6 +7098,9 @@ msgstr "Отплывите на остров: касса в порту рынк�
 msgid "Sake"
 msgstr "Сакэ"
 
+msgid "Sake flask"
+msgstr "Токкури"
+
 msgid "Sake shop"
 msgstr "Лавка сакэ"
 
@@ -7449,6 +7485,12 @@ msgstr "Показать участки"
 msgid "Show these tips when the weather changes"
 msgstr "Показывать эти советы при смене погоды"
 
+msgid "Shrimp gyoza"
+msgstr "Гёдза с креветками"
+
+msgid "Shrimp tempura"
+msgstr "Темпура с креветкой"
+
 msgid "Shrine charm"
 msgstr "Храмовый оберег"
 
@@ -7692,6 +7734,9 @@ msgstr "Духов обслужено ночью"
 msgid "Spring"
 msgstr "Весна"
 
+msgid "Spring rolls"
+msgstr "Спринг-роллы"
+
 msgid "Squid"
 msgstr "Кальмар"
 
@@ -7854,6 +7899,9 @@ msgstr "Сказитель"
 msgid "Strawberries"
 msgstr "Клубника"
 
+msgid "Strawberry kakigōri"
+msgstr "Какигори с клубникой"
+
 msgid "Stream keeper"
 msgstr "Хранитель ручья"
 
@@ -7871,6 +7919,9 @@ msgstr "Кабинет"
 
 msgid "Summer"
 msgstr "Лето"
+
+msgid "Sun parasol"
+msgstr "Зонтик от солнца"
 
 msgid "Sunflower bed"
 msgstr "Клумба с подсолнухами"
@@ -9012,6 +9063,9 @@ msgstr "Веер утива"
 msgid "Udon"
 msgstr "Удон"
 
+msgid "Uji kintoki"
+msgstr "Удзи кинтоки"
+
 msgid "Umbrella shop"
 msgstr "Лавка зонтов"
 
@@ -9227,6 +9281,9 @@ msgstr "Полить"
 
 msgid "Water torii"
 msgstr "Тории в воде"
+
+msgid "Water yo-yo"
+msgstr "Водяной йо-йо"
 
 msgid "Water, prune or brush your trees and flowers after picking."
 msgstr "Поливайте, подрезайте или чистите деревья и цветы после сбора."
@@ -9674,6 +9731,9 @@ msgstr "Войлочная вишня"
 
 msgid "Yuzu"
 msgstr "Юдзу"
+
+msgid "Yuzu liqueur"
+msgstr "Ликёр юдзу"
 
 msgid "Yuzu tree"
 msgstr "Юдзу"
