@@ -10820,3 +10820,12 @@ goods are dealt out in turn between its shops with sellers (GamePlay._my_share),
 them as before when its share has none in the storehouse. With a list and the seller's switch on (D668, D705), the good
 they bring in (for a sold-out one or an empty place) is one the kind's other shops don't list or shelve when there is
 one (_siblings_goods), else any. The player's own lists are untouched. Tests pass; not run in the game.
+
+## D1087 — The gatherers' finds and the mountain's told wherever the player is (17 Dec 2026)
+The owner: "I don't see the night gathering helper working like the day one: it only works when I go to the forest,
+and only there do I get the found notices; the same when clearing drops something". Checked on the owner's save
+(tools/smoke/d1087_night_gatherer.gd, the player in the market at 11 pm): the geta did 4 clearings in a minute (Iwao,
+the day shift, none): the work went on, only unseen: their finds floated over the forest's spots and were told
+nowhere. Now each gatherer clearing gives a "find" notice (the good ×N · who found it) wherever the player is, and its
+drop as the player's do (_show_drop); the mountain's haul (a cleared object) and its bits as it gives way (D1073) are
+"find" notices too (was a passing line, or nothing).

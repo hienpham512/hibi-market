@@ -15036,6 +15036,12 @@ func _gatherer_turn(who: String) -> void:
 			var r: BackendResult = await _staff_ask(&"gather", {"spot": key}, who)
 			if r.accepted:
 				_gatherer_told.erase(who)
+				# D1087 (the owner: "the gathering helper only seems to work when I'm in the forest; I only get the found
+				# notices there"): what each clearing gives is told wherever the player is, as their own finds are
+				var got_id: String = String(r.data.get("item", ""))
+				if not got_id.is_empty() and int(r.data.get("count", 0)) > 0:
+					notify("find", "%s ×%d  ·  %s" % [Icons.name_of(got_id), int(r.data.count), game.staff_name(who)], _to_storehouse(got_id), "", got_id)
+				_show_drop(r)
 				if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
 					_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
 					_show_orchard(forest)
@@ -15463,6 +15469,7 @@ func _mountain_hold_tick(delta: float) -> void:
 			var mp := place() as PlaceBase
 			for bit: Variant in r.data.bits:
 				mp.float_pop(bat, String(bit), "+%d" % int(r.data.bits[bit]))
+				notify("find", "%s ×%d" % [Icons.name_of(String(bit)), int(r.data.bits[bit])], _to_storehouse(String(bit)), "", String(bit))  # (D1087)
 				_fly_from(mp, bat, String(bit), "storehouse", int(r.data.bits[bit]))
 		if bool(r.data.cleared):
 			_mountain_cleared(r.data, mv)
@@ -15477,11 +15484,8 @@ func _mountain_cleared(data: Dictionary, mv: MountainView) -> void:
 	if mv != null:
 		mv.hide_progress()
 		mv.sync()
-	var words: Array[String] = []
-	for k: Variant in data.get("got", {}):
-		words.append("%s +%d" % [Icons.name_of(String(k)), int(data.got[k])])
-	if not words.is_empty():
-		hud.toast(", ".join(words))
+	for k: Variant in data.get("got", {}):  # (D1087: each find told as the forest's are, not a passing line)
+		notify("find", "%s ×%d" % [Icons.name_of(String(k)), int(data.got[k])], _to_storehouse(String(k)), "", String(k))
 	if bool(data.get("chest", false)):
 		var chest_area: int = int(data.get("area", -1))
 		notify("ship", tr("A chest was hidden under it!"), func() -> void:  # (D792; D811: an arrow over the chest)
