@@ -3445,7 +3445,7 @@ msgid "Furniture"
 msgstr "家具"
 
 msgid "Furofuki daikon"
-msgstr "味噌炖萝卜"
+msgstr "味噌煮萝卜"
 
 msgid "Futon"
 msgstr "被褥"

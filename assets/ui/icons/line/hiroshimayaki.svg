@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="32" cy="40" rx="24" ry="8" transform="rotate(0 32 40)"/>
+  <path d="M8,40 L8,34"/>
+  <path d="M56,40 L56,34"/>
+  <ellipse cx="32" cy="32" rx="24" ry="8" transform="rotate(0 32 32)"/>
+  <path d="M14,30 Q32,26 50,30"/>
+  <polyline points="44,16 56,26"/>
+</svg>

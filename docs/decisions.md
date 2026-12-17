@@ -10490,3 +10490,12 @@ redrawn after the first look (gyoza wrappers, rolls, matcha, prawns, arrow, para
 The owner (the daruma's picture): "where is the other eye?". A daruma is sold with one eye blank (painted in when the
 wish comes true), so it keeps one pupil; but the blank eye was white on the white face and vanished. Both eyes now
 have an ink rim (tools/blender/item_icons_real.py daruma3), re-rendered.
+
+## D1049 — Tests green again: a font glyph, 21 line icons, lanterns by a path (17 Dec 2026)
+The owner: "continue, try to run again" (the tests after D1047: 471 passed, 4 failed). Now 475 passed, 0 failed:
+- Fonts: zh_CN "味噌炖萝卜" (Furofuki daikon, D1045) used 炖, which the fonts lack: now "味噌煮萝卜".
+- Icons: every good needs its line icon too: the 21 new goods' are drawn in tools/ui/line_icons.py (with .import files
+  at svg/scale 2.0 and mipmaps, as the others). The script used to empty the folder first and wiped the 145 hand-made
+  icons not in its tables (restored at once): it only writes its own now.
+- Market: D1024 lifted a path tile from under anything placed on it, so a lantern or toro at a path's edge (D300)
+  removed the path: small decorations and pieces in a cell's quarter leave the path.

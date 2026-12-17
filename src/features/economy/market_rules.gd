@@ -2456,6 +2456,8 @@ func _drop_laid_path(for_uid: String) -> void:
 func _lift_paths_under(d: BuildPieceData, at: Vector2i, turn: int, q: int, uid: String) -> void:
 	if d.ground or d.walkable or d.bridge:
 		return
+	if q >= 0 or d.is_small():  # (D1049: a lantern or toro by a path stands on its edge: the path stays (D300))
+		return
 	var grid: MarketGrid = market_grid()
 	if grid == null:
 		return
