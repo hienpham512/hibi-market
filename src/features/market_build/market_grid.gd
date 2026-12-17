@@ -662,22 +662,20 @@ func route_to_road(d: BuildPieceData, at: Vector2i, turn: int, limit: int = 24, 
 	for c: Vector2i in cells_of(d, at, turn, q):
 		own[c] = true
 	var came: Dictionary = {}
+	var depth: Dictionary = {}  # (D1006: each cell's distance kept, not walked back each time: the search reaches 64)
 	var todo: Array[Vector2i] = []
 	for c: Vector2i in front_of(d, at, turn, q):
 		if net.has(c):
 			return out
 		if not own.has(c) and check(path_piece, c, 0, ignore_uid) == &"":
 			came[c] = c
+			depth[c] = 1
 			todo.append(c)
 	var head: int = 0
 	while head < todo.size():
 		var c: Vector2i = todo[head]
 		head += 1
-		var steps: int = 1
-		var back: Vector2i = c
-		while came[back] != back:
-			back = came[back]
-			steps += 1
+		var steps: int = int(depth[c])
 		for n: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			var m: Vector2i = c + n
 			if net.has(m):  # (reached: walk back to the front)
@@ -689,6 +687,7 @@ func route_to_road(d: BuildPieceData, at: Vector2i, turn: int, limit: int = 24, 
 				return out
 			if steps < limit and not came.has(m) and not own.has(m) and check(path_piece, m, 0, ignore_uid) == &"":
 				came[m] = c
+				depth[m] = steps + 1
 				todo.append(m)
 	return out
 

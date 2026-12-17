@@ -53,6 +53,8 @@ const _WORDS_TOOLS_3: Array = ["Pieces (Tab)", "Move: click a piece", "More tool
 	"Click to place · R turn · Right-click or Esc to put back", "Click a plot on the map to buy it", "Land", "Level %d"]  # i18n
 const _WORDS_TOOLS_2: Array = ["Overlay (O): land, water, paths", "Day / night preview (N)", "Done (G)", "Copy (C): drag over pieces", "Paste (V)"]  # i18n
 
+var _route_key: String = ""  # (D1006: the ghost's path to the road, kept while it stays on its cell)
+var _route_cache: Array[Vector2i] = []
 var play: GamePlay
 var hud: GameHud
 var game: GameState
@@ -1448,7 +1450,12 @@ func _update_ghost() -> void:
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (fine: a free dirt path is laid to the road; shown where it will go)
 		if not blueprint:
-			route = m.world.grid.route_to_road(d, at, turn, 24, moving, _q)
+			# (D1006: looked for again only when the cell, turn or piece changes: not on every mouse move)
+			var rkey: String = "%s|%s|%d|%s|%d|%d" % [d.id, at, turn, moving, _q, m.world.grid.pieces.size()]
+			if rkey != _route_key:
+				_route_key = rkey
+				_route_cache = m.world.grid.route_to_road(d, at, turn, MarketRules.ROUTE_REACH, moving, _q)
+			route = _route_cache
 		why = &""
 	_cell = at
 	var host_here: bool = not String(spot.get("host", "")).is_empty()

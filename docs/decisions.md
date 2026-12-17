@@ -10194,3 +10194,11 @@ no script error), in both runs after D1004 (10:48); a run before it (10:41) had 
 errors. tools/smoke/d1005_stall_crash.gd (a copy of their save: all 16 stall windows, Setup then Staff, a few seconds
 each) does not crash. The owner chose to undo D1004 (the tag nodes inside the tab buttons) to test; if that ends it,
 the tag comes back drawn as part of the tab, with no nodes in the button. The freed-lambda errors are still to trace.
+
+## D1006 — Every building gets its path to the street (17 Dec 2026)
+The owner: "every kind of building (shops, services, homes, attractions…) needs its auto path too". Shops, services
+(the attractions among them), homes and restaurants already had needs_path; a building placed with no path met within
+24 cells was placed with none. Now: the ruin buildings (temple, temple gate, gate) need a path too (the old road, old
+bridge and ruin pier are ways themselves); the free dirt path is looked for up to 64 cells (MarketRules.ROUTE_REACH:
+placing, moving, the town's own fix); the search keeps each cell's distance (it walked back along the way for each one)
+and the builder's ghost keeps its route while it stays on its cell. Not run here: the owner checks it.

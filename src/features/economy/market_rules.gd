@@ -1468,6 +1468,11 @@ func _close_market(_r: BackendRequest) -> BackendResult:
 ## v5 (D219): a game day is over (the next has begun): the sellers are paid a day's wages (as much as the purse holds,
 ## no debt); the goods stay on the shelves and the orders keep their own timers; the next day starts at its midnight.
 ## payload: {} (one day at a time; days missed while away are closed one by one by the game)
+## D1006 (the owner: "every kind of building needs its path to the street"): how far (cells) a placed building's free
+## dirt path is looked for; it was 24, and a building farther from any path was placed with none.
+const ROUTE_REACH: int = 64
+
+
 func _end_day(_r: BackendRequest) -> BackendResult:
 	if game.market_open_at <= 0:
 		return _no(&"closed")
@@ -2362,7 +2367,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 			replaced = _find_piece(old_uid)
 			why = &""
 	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
-		route = grid.route_to_road(d, at, turn, 24, "", q)
+		route = grid.route_to_road(d, at, turn, ROUTE_REACH, "", q)
 		why = &""
 	if why != &"":
 		return _no(why)
@@ -2482,7 +2487,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
-		route = grid.route_to_road(d, at, turn, 24, String(p.uid), q)
+		route = grid.route_to_road(d, at, turn, ROUTE_REACH, String(p.uid), q)
 		why = &""
 	if why != &"":
 		game.market_pieces.append_array(old_path)  # (refused: it stays, and so does its path)
@@ -3199,7 +3204,7 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 		why = &""  # (sitting on a host: checked when it was set down)
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
-		route = grid.route_to_road(d, Vector2i(int(p.x), int(p.z)), int(p.turn), 24, String(p.uid))
+		route = grid.route_to_road(d, Vector2i(int(p.x), int(p.z)), int(p.turn), ROUTE_REACH, String(p.uid))
 		why = &""
 	if why != &"":
 		return _no(why)
