@@ -10787,3 +10787,9 @@ characters/s12_ishida/work/…before_rerig_20261214_122517.glb: 1.30 m, on the g
 weights now. CharacterFixes.SIZE_FIX empty again. Every other character model checked the same way: all stand on the
 ground at their size (the small ones are animals, tsukumo and children). In the game (tools/smoke/d1081_ishida_look.gd):
 his head at 1.38 m beside Hana 1.40, Okane 1.47.
+
+## D1082 — The camera zooms in on what was upgraded (17 Dec 2026)
+The owner: "when something gets upgraded, the camera needs to zoom in". PlaceBase.focus_upgrade(node): the camera glides
+to it and in close (target_zoom at most 0.12), wherever its light moment plays (set_building_level's level up, a farm
+building added, a building site or lot built) and on a workshop's upgrade that keeps its look. It stays there. Parsed;
+not run.

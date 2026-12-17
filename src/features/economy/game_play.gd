@@ -4072,6 +4072,7 @@ func _upgrade_factory(p: PlaceBase, slot: BuildingSlot) -> void:
 		return
 	_sound(&"chime")
 	hud.toast(tr("Upgraded! %d places in the queue.") % MarketRules.queue_size(int(r.data.step)))
+	p.focus_upgrade(p.building_nodes.get(slot.id) as Node3D)  # (D1082: the camera to it, also when its look stays)
 	if bool(r.data.new_look):  # (a new look at steps 3 and 6: the building springs up in its light)
 		close_window()
 		hud.close_popups()
