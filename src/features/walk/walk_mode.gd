@@ -8,6 +8,10 @@ extends Node
 ## D579 (the owner: "use a character we have, don't make a new one"): the hero is Hana (the cast standard); her own
 ## character is hidden while you walk as her, so there is never two of her. E uses what is in front of her (as a click
 ## there would); the camera comes in front of a wall or a stall between it and her.
+## D1015 (the owner: "change the third person in walking mode to first person"): the view is her eyes (EYE_HEIGHT over
+## the ground she stands on); right-drag looks round and up and down; the wheel zooms the view (its field of view); her
+## own model is on a layer the walk camera doesn't draw (she still walks, stops at walls and water, and E uses what is in
+## the middle of the view, in front of her).
 
 const HERO: String = "res://data/characters/c01_hana.tres"
 const HERO_ID: StringName = &"c01_hana"
@@ -19,6 +23,11 @@ const DIST_MIN: float = 2.5
 const DIST_MAX: float = 10.0
 const PITCH_MIN: float = 0.08
 const PITCH_MAX: float = 1.1
+const EYE_HEIGHT: float = 1.55
+const FOV_MIN: float = 40.0
+const FOV_MAX: float = 80.0
+const LOOK_PITCH: float = 1.25  # (radians up or down)
+const HERO_LAYER: int = 1 << 19  # (her meshes: not drawn by the walk camera)
 const DEEP: float = 0.12  # (deeper than this under the water's top: no wading; D580: ankle-deep at most)
 
 var play: GamePlay
@@ -62,16 +71,19 @@ func start() -> void:
 	place.add_child(hero)
 	cam = Camera3D.new()
 	cam.name = "WalkCamera"
-	cam.fov = 55.0
+	cam.fov = 66.0
+	cam.near = 0.08
 	cam.far = 600.0
+	cam.cull_mask = cam.cull_mask & ~HERO_LAYER
 	place.add_child(cam)
 	cam.make_current()
 	place.camera.input_enabled = false
 	yaw = 0.0
+	pitch = 0.0
 	active = true
 	var moves: String = "".join([Controls.key_text(&"hibi_walk_forward"), Controls.key_text(&"hibi_walk_left"),
 		Controls.key_text(&"hibi_walk_back"), Controls.key_text(&"hibi_walk_right")])  # (D615: the player's keys)
-	play.hud.hint(tr("Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop")
+	play.hud.hint(tr("Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop")
 		% [moves, Controls.key_text(&"hibi_use"), Controls.key_text(&"hibi_walk")])
 	_place_camera()
 
@@ -191,15 +203,13 @@ func _process(delta: float) -> void:
 			hero.position += Vector3(step.x, 0, 0)
 		elif _can_step(here, here + Vector3(0, 0, step.z)):
 			hero.position += Vector3(0, 0, step.z)
-		hero.rotation.y = lerp_angle(hero.rotation.y, atan2(want.x, want.z), 1.0 - exp(-12.0 * delta))  # (the model's front is +Z)
 		hero.pace = 1.9 if Input.is_key_pressed(KEY_SHIFT) else 1.0
+	hero.rotation.y = yaw + PI  # (D1015: she faces where you look: the model's front is +Z, the view's -Z)
 	hero.walk_in_place = moving
 	hero.position.y = place.walk_height(hero.position.x, hero.position.z)
 	_show_her_twin(false)
-	_clear_t -= delta
-	if _clear_t <= 0.0:
-		_clear_t = 0.1
-		_clear_dist = _camera_room()
+	for vi: Node in hero.find_children("*", "VisualInstance3D", true, false):  # (D1015: not drawn by her own eyes)
+		(vi as VisualInstance3D).layers = HERO_LAYER
 	_place_camera()
 
 
@@ -263,13 +273,9 @@ func _use_in_front() -> void:
 func _place_camera() -> void:
 	if cam == null or hero == null:
 		return
-	var target: Vector3 = hero.position + Vector3(0, 1.2, 0)
-	var back := Vector3(sin(yaw), 0.0, cos(yaw)) * cos(pitch) + Vector3.UP * sin(pitch)
-	var at: Vector3 = target + back * minf(dist, _clear_dist)  # (D579: in front of what is in the way)
-	var ground: float = place.walk_height(at.x, at.z) + 0.4
-	at.y = maxf(at.y, ground)  # (never under the ground on a slope)
-	cam.global_position = at
-	cam.look_at(target, Vector3.UP)
+	# D1015: her eyes, looking where you look (yaw round, pitch up and down)
+	cam.global_position = hero.position + Vector3(0, EYE_HEIGHT, 0)
+	cam.rotation = Vector3(pitch, yaw, 0.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -292,11 +298,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	var mm := event as InputEventMouseMotion
 	if mm != null and mm.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 		yaw -= mm.relative.x * TURN_RADIANS_PER_PIXEL
-		pitch = clampf(pitch + mm.relative.y * TURN_RADIANS_PER_PIXEL, PITCH_MIN, PITCH_MAX)
+		pitch = clampf(pitch - mm.relative.y * TURN_RADIANS_PER_PIXEL, -LOOK_PITCH, LOOK_PITCH)  # (D1015: drag up looks up)
 		get_viewport().set_input_as_handled()
 	var mb := event as InputEventMouseButton
 	if mb != null and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-		dist = clampf(dist + (-0.6 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 0.6), DIST_MIN, DIST_MAX)
+		cam.fov = clampf(cam.fov + (-4.0 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 4.0), FOV_MIN, FOV_MAX)  # (D1015)
 		get_viewport().set_input_as_handled()
 
 

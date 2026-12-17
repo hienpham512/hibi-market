@@ -9162,8 +9162,8 @@ msgstr "Andati via da una fila: %d"
 msgid "Walking"
 msgstr "Camminata"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
-msgstr "Camminare: %s per camminare · Maiusc per correre · %s per usare · tasto destro ruota la vista · rotella per lo zoom · %s o Esc per smettere"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
+msgstr "Camminare: %s per camminare · Maiusc per correre · %s per usare · tasto destro guarda intorno · rotella per lo zoom · %s o Esc per smettere"
 
 msgid "Walls"
 msgstr "Muri"

@@ -9162,7 +9162,7 @@ msgstr "Ушли из очереди: %d"
 msgid "Walking"
 msgstr "Ходьба"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "Прогулка: %s — идти · Shift — бежать · %s — использовать · правая кнопка — поворот вида · колесо — приближение · %s или Esc — выйти"
 
 msgid "Walls"

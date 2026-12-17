@@ -9162,8 +9162,8 @@ msgstr "Bỏ hàng chờ: %d"
 msgid "Walking"
 msgstr "Đi bộ"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
-msgstr "Đi bộ: %s để đi · Shift để chạy · %s để dùng · chuột phải xoay góc nhìn · con lăn phóng to · %s hoặc Esc để dừng"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
+msgstr "Đi bộ: %s để đi · Shift để chạy · %s để dùng · chuột phải nhìn quanh · con lăn phóng to · %s hoặc Esc để dừng"
 
 msgid "Walls"
 msgstr "Tường"

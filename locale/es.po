@@ -9162,8 +9162,8 @@ msgstr "Se fueron de una cola: %d"
 msgid "Walking"
 msgstr "Caminar"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
-msgstr "Caminar: %s para caminar · Mayús para correr · %s para usar · botón derecho gira la vista · rueda para acercar · %s o Esc para parar"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
+msgstr "Caminar: %s para caminar · Mayús para correr · %s para usar · botón derecho mira alrededor · rueda para acercar · %s o Esc para parar"
 
 msgid "Walls"
 msgstr "Paredes"

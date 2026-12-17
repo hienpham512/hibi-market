@@ -9162,7 +9162,7 @@ msgstr "行列から帰った人：%d"
 msgid "Walking"
 msgstr "歩き"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "歩く：%sで歩く · Shiftで走る · %sで使う · 右ドラッグで向きを変える · ホイールで近く・遠く · %sかEscで終わる"
 
 msgid "Walls"

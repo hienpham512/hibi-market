@@ -10256,3 +10256,10 @@ trees, bushes and flowers". GamePlay._ready_sparkle: the ripe crops' twinkling s
 thing and over its top, while what it gives is ready: a tree, bush or flower bed whose fruit can be picked (no care
 wanted first), a farm workshop with goods to collect, a pen with an animal's product ready. Taken as the "ready" glow,
 like the crops (not lights at night). Not run here: the owner checks it.
+
+## D1015 — Walk mode in first person (17 Dec 2026)
+The owner: "change the third person in walking mode to first person". WalkMode: the camera is Hana's eyes (1.55 m over
+the ground she stands on), turned by yaw and pitch: right-drag looks round and up and down (±1.25 rad, dragging up
+looks up); the wheel zooms the field of view (40–80°, from 66); her meshes go on a layer the walk camera doesn't draw;
+she faces where you look, so E uses what is in front of the view. WASD, Shift, the walls, bridges and water as before
+(D578–D580). Not run here: the owner checks it.

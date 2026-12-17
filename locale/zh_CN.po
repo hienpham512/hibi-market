@@ -9162,7 +9162,7 @@ msgstr "离开队伍的人：%d"
 msgid "Walking"
 msgstr "行走"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "行走：%s 走动 · Shift 奔跑 · %s 使用 · 右键拖动转视角 · 滚轮缩放 · %s 或 Esc 结束"
 
 msgid "Walls"

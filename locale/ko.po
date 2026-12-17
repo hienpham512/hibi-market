@@ -9162,7 +9162,7 @@ msgstr "줄에서 떠난 손님: %d"
 msgid "Walking"
 msgstr "걷기"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "걷기: %s 걷기 · Shift 달리기 · %s 사용 · 오른쪽 마우스로 시점 돌리기 · 휠로 확대 · %s 또는 Esc로 끝내기"
 
 msgid "Walls"

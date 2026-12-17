@@ -9162,7 +9162,7 @@ msgstr "Aus der Schlange gegangen: %d"
 msgid "Walking"
 msgstr "Gehen"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "Gehen: %s gehen · Umschalt rennen · %s benutzen · rechte Maustaste dreht die Sicht · Mausrad zoomt · %s oder Esc beendet"
 
 msgid "Walls"

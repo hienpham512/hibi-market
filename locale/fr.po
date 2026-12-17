@@ -9162,7 +9162,7 @@ msgstr "Partis d'une file : %d"
 msgid "Walking"
 msgstr "Marche"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "Marche : %s pour marcher · Maj pour courir · %s pour utiliser · clic droit pour tourner la vue · molette pour zoomer · %s ou Échap pour arrêter"
 
 msgid "Walls"
