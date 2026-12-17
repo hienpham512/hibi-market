@@ -1,6 +1,6 @@
 # HANDOFF — start here
 
-## 17 Dec (D953-D1073; `feature/build-polish` merged to main and pushed at D1032; now branch `feature/grass-colour`,
+## 17 Dec (D953-D1081; `feature/build-polish` merged to main and pushed at D1032; now branch `feature/grass-colour`,
 ## not merged or pushed)
 The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights since the merge:
 - The game stands still while closed (D1053: UtcClock and GameClock leave out closed_total); nothing pops up behind the
@@ -15,6 +15,11 @@ The owner played and sent fixes one by one (each a D-number in docs/decisions.md
   stays at night and at his class's height (D1071, D1072); helpers first counted from marking (D1042, D1054).
 - Checked with probes on copies of the owner's save (tools/smoke/d10*.gd); 480 tests pass.
 - Path tiles only under lanterns and banners now (D1074, the owner's choice).
+- Later the same day: the mountain's areas on a photo map in the town hall (D1075); no gate lamp near the gate
+  (D1076); "Make it a priority" for stall-made goods goes to their ingredient or the Market tab (D1077); people walk
+  on the player's land, tiles first, by A* (D1078, D1079; customers up to 80, townsfolk 20; the market ~84 fps on the
+  owner's save); helpers first Until 5 by default, 0 takes it off (D1080); Ishida's collapsed rig fixed by his
+  pre-D577 model (D1081: every other model checked on the ground at its size).
 - The paused clock checked with a real quit and reload (D1053 note).
 - Open: the fish shadow's motion is not seen in the game; the "Lambda capture was freed"
   log lines are harmless (D1051 note).
