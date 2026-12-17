@@ -237,6 +237,9 @@ msgstr "%s freut sich!"
 msgid "%s is in port"
 msgstr "%s liegt im Hafen"
 
+msgid "%s is off the helpers' first list."
+msgstr "%s ist nicht mehr zuerst für die Helfer."
+
 msgid "%s is out of stock"
 msgstr "%s ist ausverkauft"
 
@@ -8349,8 +8352,8 @@ msgstr "Die Wache"
 msgid "The harvest goes to your storehouse."
 msgstr "Die Ernte kommt in dein Lager."
 
-msgid "The helpers do it first until they've made this many from now (0: no limit)"
-msgstr "Die Helfer machen es zuerst, bis sie ab jetzt so viele gemacht haben (0: keine Grenze)"
+msgid "The helpers do it first until they've made this many from now (0: off the list)"
+msgstr "Die Helfer machen es zuerst, bis sie ab jetzt so viele gemacht haben (0: von der Liste)"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "Die Einstellungsgebühr zahlst du einmal. Danach einen Lohn pro Spieltag (24 Minuten), um Mitternacht, solange du spielst; sie bleiben, bis du sie entlässt."

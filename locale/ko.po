@@ -237,6 +237,9 @@ msgstr "%s 님이 기뻐해요!"
 msgid "%s is in port"
 msgstr "%s이(가) 항구에 들어왔어요"
 
+msgid "%s is off the helpers' first list."
+msgstr "%s을(를) 도우미 우선 목록에서 뺐어요."
+
 msgid "%s is out of stock"
 msgstr "%s 품절"
 
@@ -8349,8 +8352,8 @@ msgstr "파수소"
 msgid "The harvest goes to your storehouse."
 msgstr "수확물은 창고로 가요."
 
-msgid "The helpers do it first until they've made this many from now (0: no limit)"
-msgstr "지금부터 이만큼 만들 때까지 도우미가 먼저 해요 (0: 제한 없음)"
+msgid "The helpers do it first until they've made this many from now (0: off the list)"
+msgstr "지금부터 이만큼 만들 때까지 도우미가 먼저 해요 (0: 목록에서 빼기)"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "고용비는 한 번만 냅니다. 그 뒤로는 게임 하루(24분)마다 급여를, 플레이하는 동안 자정에 냅니다. 내보내기 전까지 계속 일해요."

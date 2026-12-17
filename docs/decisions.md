@@ -10771,3 +10771,9 @@ Measured on a copy of the owner's save (tools/smoke/save_fps.gd): at 80 the mark
 measure (48: 32 ms): PlaceLayout.nearest_point looped over every walk point (3,048) twice for each plan; it now asks
 the A* graph (get_closest_point): 31 ms, the market 84 fps median, p99 28 ms. The network on the owner's land: 3,048
 cells, rebuilt in 13 ms; a long way keeps to the tiles more (grass 8 of 21 steps). Tests: 481 pass.
+
+## D1080 — Helpers first: Until 5 by default, Until 0 takes it off (17 Dec 2026)
+The owner's screenshot (Tofu, Until 0): "when Until is 0, remove it from the helpers-first list; clicking Helpers first,
+5 by default". set_helpers_first: a new mark with no number given waits for 5 made (FIRST_LIMIT_DEFAULT); a limit of 0
+takes the good off the list (its count gone; "%s is off the helpers' first list."). Goods already marked with no
+limit get 5 once on load (first_limit_v2). tests/unit/test_helpers_first.gd; 482 pass.

@@ -237,6 +237,9 @@ msgstr "%s est ravi !"
 msgid "%s is in port"
 msgstr "%s est au port"
 
+msgid "%s is off the helpers' first list."
+msgstr "%s n'est plus en priorité pour les aides."
+
 msgid "%s is out of stock"
 msgstr "%s est en rupture de stock"
 
@@ -8349,8 +8352,8 @@ msgstr "Le poste de garde"
 msgid "The harvest goes to your storehouse."
 msgstr "La récolte va dans votre entrepôt."
 
-msgid "The helpers do it first until they've made this many from now (0: no limit)"
-msgstr "Les aides le font d'abord jusqu'à en avoir fait autant à partir de maintenant (0 : sans limite)"
+msgid "The helpers do it first until they've made this many from now (0: off the list)"
+msgstr "Les aides le font d'abord jusqu'à en avoir fait autant à partir de maintenant (0 : retiré de la liste)"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "Les frais d'embauche se paient une fois. Ensuite un salaire chaque jour de jeu (24 minutes), payé à minuit pendant que vous jouez ; ils restent jusqu'à ce que vous les renvoyiez."

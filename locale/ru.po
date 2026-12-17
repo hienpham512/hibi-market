@@ -237,6 +237,9 @@ msgstr "%s доволен!"
 msgid "%s is in port"
 msgstr "%s в порту"
 
+msgid "%s is off the helpers' first list."
+msgstr "%s убран из приоритета помощников."
+
 msgid "%s is out of stock"
 msgstr "%s: всё распродано"
 
@@ -8349,8 +8352,8 @@ msgstr "Сторожевой пост"
 msgid "The harvest goes to your storehouse."
 msgstr "Урожай отправляется на склад."
 
-msgid "The helpers do it first until they've made this many from now (0: no limit)"
-msgstr "Помощники делают это первым, пока не сделают столько с этого момента (0: без предела)"
+msgid "The helpers do it first until they've made this many from now (0: off the list)"
+msgstr "Помощники делают это первым, пока не сделают столько с этого момента (0: убрать из списка)"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "Плата за найм вносится один раз. Дальше — плата за каждый игровой день (24 минуты), в полночь, пока вы играете; работник остаётся, пока вы его не отпустите."

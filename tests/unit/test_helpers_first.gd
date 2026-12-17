@@ -42,3 +42,14 @@ func test_until_counts_from_marking_and_leaves_at_its_limit() -> void:
 	assert_true(r.accepted and bool(r.data.get("off", false)), "a limit under what it made: reached at once")
 	assert_true(not game.helpers_first.has("wheat") and PriorityRules.made_first(game, "wheat") == 0, "off the list, back to 0")
 	game.free()
+
+
+## D1080 (the owner: "clicking Helpers first: 5 by default; Until 0 takes it off the list").
+func test_default_five_and_zero_takes_it_off() -> void:
+	_setup()
+	assert_true(_ask(&"set_helpers_first", {"item": "tofu", "on": true}).accepted, "marked")
+	assert_eq(int(game.helpers_first_limit.get("tofu", 0)), PriorityRules.FIRST_LIMIT_DEFAULT, "until 5 by default")
+	var r: BackendResult = _ask(&"set_helpers_first", {"item": "tofu", "on": true, "limit": 0})
+	assert_true(r.accepted and bool(r.data.get("off", false)), "until 0: off")
+	assert_true(not game.helpers_first.has("tofu"), "off the list")
+	game.free()

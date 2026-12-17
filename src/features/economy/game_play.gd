@@ -11003,7 +11003,7 @@ func _until_box(id: String) -> SpinBox:
 	until.value = int(game.helpers_first_limit.get(id, 0))
 	until.custom_minimum_size = Vector2(96, 30)
 	until.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # (the owner: "too tall": its own height, not the row's)
-	until.tooltip_text = tr("The helpers do it first until they've made this many from now (0: no limit)")
+	until.tooltip_text = tr("The helpers do it first until they've made this many from now (0: off the list)")  # (D1080)
 	until.get_line_edit().focus_mode = Control.FOCUS_ALL
 	until.select_all_on_focus = true
 	until.value_changed.connect(func(v: float) -> void:
@@ -11012,7 +11012,9 @@ func _until_box(id: String) -> SpinBox:
 		var r: BackendResult = await ask(&"set_helpers_first", {"item": id, "on": true, "limit": int(v)})
 		if r.accepted and bool(r.data.get("off", false)):
 			var it: ItemData = game.items.get(StringName(id)) as ItemData
-			hud.toast(tr("%s reached its limit (%d): off the helpers' first list.") % [tr(it.display_name) if it != null else id, int(r.data.limit)])
+			var nm: String = tr(it.display_name) if it != null else id
+			hud.toast(tr("%s is off the helpers' first list.") % nm if int(r.data.limit) <= 0 \
+				else tr("%s reached its limit (%d): off the helpers' first list.") % [nm, int(r.data.limit)])
 		_refresh_window())
 	return until
 

@@ -115,6 +115,7 @@ var chapter_gifts: Array = []  # chapters whose starting gift was given (D1022)
 var helpers_first_limit: Dictionary = {}  # good -> how many to make before it stops being first (D1003; 0 none)
 var helpers_first_made: Dictionary = {}  # good -> how many gained since it was marked first (D1042)
 var gather_renewed: bool = false  # (D1067)
+var first_limit_v2: bool = false  # (D1080)
 var closed_total: int = 0  # seconds the game has spent closed, summed: its clock stands still then (D1053)
 var saved_real: int = 0    # the real UTC of the last save (D1053)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
@@ -724,6 +725,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
 	"helpers_first_limit": {},  # a marked good's "until": how many made since marked ends it (D1003, D1042)
 	"helpers_first_made": {},   # a marked good: how many gained since it was marked (D1042)
+	"first_limit_v2": false,  # D1080: goods marked first with no Until given the default (once)
 	"gather_renewed": false,  # D1067: gatherers whose old one-day contract had run out put back on the job (once)
 	"closed_total": 0,      # seconds the game has spent closed, summed: the game's clock stands still then (D1053)
 	"saved_real": 0,        # the real UTC of the last save (how long it was closed is measured from it) (D1053)
@@ -908,6 +910,11 @@ func from_dict(d: Dictionary) -> void:
 		mountain["open"] = (mountain.open as Array).map(func(v: Variant) -> int: return int(v))
 	# D1067 (the owner: "the gathering contract renews itself like the other helpers'"): a gatherer the old one-day
 	# contract had taken off the job (no job, the contract on record) is back on it, once
+	if not first_limit_v2:  # (D1080: "Until 0" means off the list now: one marked with none waits for 5 made)
+		first_limit_v2 = true
+		for id: Variant in helpers_first:
+			if int(helpers_first_limit.get(String(id), 0)) <= 0:
+				helpers_first_limit[String(id)] = PriorityRules.FIRST_LIMIT_DEFAULT
 	if not gather_renewed:
 		gather_renewed = true
 		for who: Variant in staff:

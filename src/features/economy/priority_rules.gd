@@ -43,6 +43,8 @@ func register(backend: LocalBackend) -> void:
 ## its trees first. Any good the farm can grow or make, growing or not.
 const HELPERS_FIRST_MOST: int = 12
 const FIRST_LIMIT_MOST: int = 999
+## D1080 (the owner: "clicking Helpers first: 5 by default; Until 0 takes it off the list"): a new mark's Until.
+const FIRST_LIMIT_DEFAULT: int = 5
 
 
 ## D1003: the marked goods still first: those under their limit (or with none), in the order they were marked.
@@ -89,6 +91,8 @@ func _set_helpers_first(r: BackendRequest) -> BackendResult:
 			return BackendResult.refuse("", &"too_many")
 		game.helpers_first.append(item)
 		game.helpers_first_made[item] = 0  # (D1042: counted from now)
+		if not r.payload.has("limit"):  # (D1080: until 5 made, unless a number was given)
+			game.helpers_first_limit[item] = FIRST_LIMIT_DEFAULT
 	elif not on:
 		game.helpers_first.erase(item)
 		game.helpers_first_limit.erase(item)
@@ -97,10 +101,13 @@ func _set_helpers_first(r: BackendRequest) -> BackendResult:
 	# (0: no limit)
 	if on and r.payload.has("limit"):
 		var limit: int = clampi(int(r.payload.limit), 0, FIRST_LIMIT_MOST)
-		if limit <= 0:
+		if limit <= 0:  # (D1080: Until 0: off the list, its count gone)
+			game.helpers_first.erase(item)
 			game.helpers_first_limit.erase(item)
-		else:
-			game.helpers_first_limit[item] = limit
+			game.helpers_first_made.erase(item)
+			game.notify()
+			return BackendResult.accept("", {"on": false, "off": true, "limit": 0, "list": game.helpers_first.duplicate()})
+		game.helpers_first_limit[item] = limit
 		# D1054 (the owner: "made more than required: it should leave the priority list and reset to 0"): a limit set at
 		# or under what it has made already is reached now: off the list, its count back to 0
 		if limit > 0 and made_first(game, item) >= limit:

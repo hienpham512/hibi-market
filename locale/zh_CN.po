@@ -237,6 +237,9 @@ msgstr "%s很开心！"
 msgid "%s is in port"
 msgstr "%s已经进港"
 
+msgid "%s is off the helpers' first list."
+msgstr "%s已从帮手优先列表移除。"
+
 msgid "%s is out of stock"
 msgstr "%s缺货了"
 
@@ -8349,8 +8352,8 @@ msgstr "番所"
 msgid "The harvest goes to your storehouse."
 msgstr "收获会放进仓库。"
 
-msgid "The helpers do it first until they've made this many from now (0: no limit)"
-msgstr "从现在起帮手优先做，直到做满这个数量（0：无上限）"
+msgid "The helpers do it first until they've made this many from now (0: off the list)"
+msgstr "从现在起帮手优先做，直到做满这个数量（0：移出列表）"
 
 msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
 msgstr "雇用费只付一次。之后每个游戏日（24分钟）付一次工资，在你游戏时的午夜支付；在你解雇之前他们会一直留下。"
