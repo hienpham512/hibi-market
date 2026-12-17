@@ -6370,6 +6370,7 @@ func _process(delta: float) -> void:
 		hud.set_customers(mk.visitors.walking.size() if mk != null and mk.visitors != null else 0)  # (polish-02 #19)
 	if p is ForestBase:
 		_show_orchard(p)  # (its gathering spots smaller while they grow back)
+		_show_forest_crew(p)  # (D1056: the gatherers at work there)
 	if p is FarmBase:
 		_board_marker(p)
 	if p is FarmBase:
@@ -14776,6 +14777,7 @@ func _gatherer_turn(who: String) -> void:
 				_gatherer_told.erase(who)
 				if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
 					_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
+					_crew_to(forest, who, forest.piece_nodes[i].position)  # (D1056: he walks there and works it)
 			return
 	if not short.is_empty() and _gatherer_told.get(who, "") != "stuck":
 		_gatherer_told[who] = "stuck"
@@ -14792,6 +14794,120 @@ func _gatherer_turn(who: String) -> void:
 		card.go_words = tr("Give an allowance")
 		card.on_go = func() -> void: open_helper_info(who)
 		_show_overlay(card, card.closed)
+
+
+# --- D1056 (the owner: "why don't I see the gathering helper in the forest?"): the gatherers drawn there -------------
+
+var _forest_crew: Dictionary = {}  # who -> MarketCharacter
+
+
+## The forest's gatherers on contract, as characters: brought in when they start, sent away when the contract ends; one
+## resting stands by the forest's entrance.
+func _show_forest_crew(p: PlaceBase) -> void:
+	for who: Variant in _forest_crew.keys():
+		var c0: MarketCharacter = _forest_crew[who]
+		var st0: String = GatherHelper.status(game, String(who)) if game.staff.has(String(who)) else "gone"
+		if String((game.staff.get(String(who), {}) as Dictionary).get("job", "")) != "gather" or st0 in ["contract_over", "no_contract", "gone"]:
+			if is_instance_valid(c0):
+				c0.queue_free()
+			_forest_crew.erase(who)
+	for who: Variant in game.staff:
+		var id: String = String(who)
+		if String((game.staff[who] as Dictionary).get("job", "")) != "gather" or _forest_crew.has(id):
+			continue
+		if GatherHelper.status(game, id) in ["contract_over", "no_contract"]:
+			continue
+		var path: String = "res://data/characters/%s.tres" % GameState.staff_base(id)
+		var data := load(path) as CastCharacterData if ResourceLoader.exists(path) else null
+		if data == null or data.model == null:
+			continue
+		var c := MarketCharacter.new()
+		c.name = "Crew_" + id.replace("#", "_")
+		c.model_scene = data.model
+		c.colour_texture = data.colour_texture
+		c.lighting = p.lighting
+		c.walk_speed = data.walk_speed_m_s
+		c.pace = HELPER_PACE
+		c.pause_seconds = 0.0
+		c.still_face = data.still_face
+		var sd: StaffData = game.staff_type(id) as StaffData
+		var k: float = FarmLife.size_of(sd)
+		c.shadow_size = 0.42 * data.height_m * k
+		var shift: String = sd.shift if sd != null else "all"  # (D527: day staff by day, night spirits by night)
+		c.shown = MarketCharacter.Shown.DAY if shift == "day" else (MarketCharacter.Shown.NIGHT if shift == "night" else MarketCharacter.Shown.ALWAYS)
+		if sd != null and sd.shift == "night":  # (a night spirit floats, bigger, as on the farm)
+			c.float_height = FarmLife.NIGHT_FLOAT
+			c.model_scale = k
+			c.spirit_motion = true
+		c.position = _crew_rest(p, _forest_crew.size())
+		p.add_child(c)
+		if not data.effects.is_empty():
+			c.add_child(SpiritEffects.from_data(data))
+		var plate: RarityPlate = GameState.staff_plate(game, id, data.height_m * (k if sd != null and sd.shift == "night" else 1.0))
+		if plate != null:
+			c.add_child(plate)
+		_forest_crew[id] = c
+	for who: Variant in _forest_crew:  # (resting: back by the entrance, idle)
+		var c1: MarketCharacter = _forest_crew[who]
+		if is_instance_valid(c1) and GatherHelper.status(game, String(who)) == "resting" and c1.state != &"walk" \
+				and not c1.has_meta(&"resting"):
+			c1.set_meta(&"resting", true)
+			c1.stop_action()
+			c1.walk(_crew_way(p, c1.position, _crew_rest(p, _forest_crew.keys().find(who))))
+		elif is_instance_valid(c1) and GatherHelper.status(game, String(who)) != "resting":
+			c1.remove_meta(&"resting")
+
+
+## Where a gatherer rests: by the forest's entrance, side by side.
+func _crew_rest(p: PlaceBase, n: int) -> Vector3:
+	var g: Vector3 = p.layout.gate_point if p.layout != null else Vector3.ZERO
+	var at := Vector3(g.x - 2.0 + n * 1.4, 0.0, g.z - 4.0)
+	at.y = p.terrain.height(at.x, at.z) if p.terrain != null else 0.0
+	return at
+
+
+## A walk over the forest's ground: points every 2 m at the ground's height (no floating over a rise or sinking in a dip).
+func _crew_way(p: PlaceBase, from: Vector3, to: Vector3) -> PackedVector3Array:
+	var way := PackedVector3Array()
+	var steps: int = maxi(1, int(Vector2(to.x - from.x, to.z - from.z).length() / 2.0))
+	for i: int in range(1, steps + 1):
+		var q: Vector3 = from.lerp(to, float(i) / steps)
+		q.y = p.terrain.height(q.x, q.z) if p.terrain != null else q.y
+		way.append(q)
+	return way
+
+
+## He walks to the spot he cleared (to its camera side) and works at it a moment (his "special": swinging his tool).
+func _crew_to(p: PlaceBase, who: String, spot: Vector3) -> void:
+	_show_forest_crew(p)
+	var c: MarketCharacter = _forest_crew.get(who) as MarketCharacter
+	if c == null or not is_instance_valid(c):
+		return
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p.is_inside_tree() else null
+	var side := Vector3(c.position.x - spot.x, 0, c.position.z - spot.z).normalized()
+	if cam != null:
+		var cl: Vector3 = p.to_local(cam.global_position)
+		side = Vector3(cl.x - spot.x, 0, cl.z - spot.z).normalized()
+	var stand: Vector3 = spot + side * 1.3
+	c.stop_action()
+	c.remove_meta(&"resting")
+	c.walk(_crew_way(p, c.position, stand))
+	c.face_point = spot
+	var t := get_tree().create_timer(0.4)
+	t.timeout.connect(func() -> void: _crew_work(c, spot))
+
+
+func _crew_work(c: MarketCharacter, spot: Vector3) -> void:
+	if not is_instance_valid(c):
+		return
+	if c.state == &"walk":  # (still on his way: look again soon)
+		get_tree().create_timer(0.4).timeout.connect(func() -> void: _crew_work(c, spot))
+		return
+	c.face_point = spot
+	c.play_action(&"special")
+	get_tree().create_timer(2.5).timeout.connect(func() -> void:
+		if is_instance_valid(c):
+			c.stop_action())
 
 
 ## D808: on a gatherer's card: his allowance (typed in; coins move between the purse and it), what tools cost, his

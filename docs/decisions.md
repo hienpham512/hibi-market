@@ -10564,3 +10564,10 @@ tree; you are free to make it better" (17 Dec 2026).
   another tree 4–15 m away ("It flew to another tree! After it."); got away: off over the trees. A caught bug gives its
   good (no keep-or-sell card); the tree stays.
 Tests pass; not run in the game.
+
+## D1056 — The gatherers are seen working in the forest (17 Dec 2026)
+The owner: "why don't I see the gathering helper in the forest?". A gatherer (D808) cleared the forest by the rules
+alone: only "+N" floated over the spot; no character was ever drawn there. Now each gatherer on contract is a
+character in the forest (as the farm's helpers: their model, name plate, day or night shift, a night spirit floating):
+on each clearing he walks over the ground to the spot's camera side and works it (his "special") as the "+N" shows;
+resting, he goes back by the forest's entrance; when the contract ends he leaves. Parsed; not run.
