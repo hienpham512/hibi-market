@@ -4883,20 +4883,7 @@ func _fill_priority_on_sale(w: CatalogWindow) -> void:
 			limit_row.alignment = BoxContainer.ALIGNMENT_END
 			limit_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			limit_row.add_child(_plain(tr("Until"), 10, Color(UiPanel.TEXT, 0.75)))
-			var until := SpinBox.new()
-			until.min_value = 0
-			until.max_value = PriorityRules.FIRST_LIMIT_MOST
-			until.step = 5
-			until.value = int(game.helpers_first_limit.get(id2, 0))
-			until.custom_minimum_size = Vector2(96, 30)
-			until.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # (the owner: "too tall": its own height, not the row's)
-			until.tooltip_text = tr("The helpers do it first until the storehouse holds this many (0: no limit)")
-			until.get_line_edit().focus_mode = Control.FOCUS_ALL
-			until.select_all_on_focus = true
-			until.value_changed.connect(func(v: float) -> void:
-				await ask(&"set_helpers_first", {"item": id2, "on": true, "limit": int(v)})
-				_refresh_window())
-			limit_row.add_child(until)
+			limit_row.add_child(_until_box(id2))
 			limit_row.add_child(off)
 			var lim: int = int(game.helpers_first_limit.get(id2, 0))
 			var status: String = (tr("stored %d") % game.count(it2.id)) if lim <= 0 else (tr("stored %d / %d") % [game.count(it2.id), lim])
@@ -5015,7 +5002,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 					_refresh_window()))
 			var both2 := HBoxContainer.new()
 			both2.add_theme_constant_override(&"separation", 8)
-			both2.add_child(_first_toggle(String(item.id)))  # (D817)
+			_add_first(both2, String(item.id))  # (D817; D1003: its Until box when marked)
 			both2.add_child(b)
 			_priority_row(w, String(item.id), tr(item.display_name), tr("stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.7), both2)
 
@@ -5037,7 +5024,7 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 		if keys.is_empty():  # (D817: not under way: only the mark for the helpers)
 			var lone := HBoxContainer.new()  # (D923, the owner: "the buttons aren't aligned": the same two columns,
 			lone.add_theme_constant_override(&"separation", 8)  # an empty place where Priority… would be)
-			lone.add_child(_first_toggle(id))
+			_add_first(lone, id)
 			var gap := Control.new()
 			gap.custom_minimum_size = Vector2(PRIORITY_BUTTON_W, 0)
 			lone.add_child(gap)
@@ -5055,7 +5042,7 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 				_refresh_window()))
 		var both := HBoxContainer.new()
 		both.add_theme_constant_override(&"separation", 8)
-		both.add_child(_first_toggle(id))
+		_add_first(both, id)
 		both.add_child(b)
 		_priority_row(w, id, tr(item.display_name), tr("%d %s under way  ·  next ready in %s  ·  stored %d") % [keys.size(), under,
 			MakePicker._time(int(keys[0][2])), game.count(item.id)], Color(UiPanel.TEXT, 0.7), both)
@@ -10577,6 +10564,35 @@ const PRIORITY_BUTTON_W: float = 156.0
 
 
 ## D817: "Helpers first" on a good: lit while marked; a click marks or unmarks it.
+## D1003: a marked good's "until" box: first until the storehouse holds this many (0: no limit).
+func _until_box(id: String) -> SpinBox:
+	var until := SpinBox.new()
+	until.min_value = 0
+	until.max_value = PriorityRules.FIRST_LIMIT_MOST
+	until.step = 5
+	until.value = int(game.helpers_first_limit.get(id, 0))
+	until.custom_minimum_size = Vector2(96, 30)
+	until.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # (the owner: "too tall": its own height, not the row's)
+	until.tooltip_text = tr("The helpers do it first until the storehouse holds this many (0: no limit)")
+	until.get_line_edit().focus_mode = Control.FOCUS_ALL
+	until.select_all_on_focus = true
+	until.value_changed.connect(func(v: float) -> void:
+		await ask(&"set_helpers_first", {"item": id, "on": true, "limit": int(v)})
+		_refresh_window())
+	return until
+
+
+## D1003 (the owner: "put the input here too"): on the Crops, Orchard, Animals and Workshops rows, a marked good's
+## "Until" box before its Helpers first button.
+func _add_first(row: Container, id: String) -> void:
+	if game.helpers_first.has(id):
+		var lbl: Label = _plain(tr("Until"), 10, Color(UiPanel.TEXT, 0.75))
+		lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(lbl)
+		row.add_child(_until_box(id))
+	row.add_child(_first_toggle(id))
+
+
 func _first_toggle(id: String) -> Button:
 	var on: bool = game.helpers_first.has(id)
 	var b: Button = UiStyle.button(("★ " if on else "") + tr("Helpers first"), 10)
