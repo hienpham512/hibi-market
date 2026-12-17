@@ -10893,7 +10893,11 @@ func _order_work(who: String, farm: FarmBase) -> void:
 	if await _grow_for(who, farm, grow):
 		return
 	if bool((game.staff.get(who, {}) as Dictionary).get("rush", true)):
-		await _keeper_rush(who, need_all)  # (D499: one rush a turn, for what an order waits on: the last resort, D927)
+		# (D1090, the owner: "only the taken orders may be rushed": the neighbours' wishes and the board are worked on,
+		# never rushed for)
+		var taken_need: Dictionary = MarketRules.keeper_needs(game, true)
+		if not taken_need.is_empty():
+			await _keeper_rush(who, taken_need)  # (D499: one rush a turn, for what an order waits on: the last resort, D927)
 
 
 ## D431: the order keeper hands an order over: a customer's (deliver_order), a neighbour's (give_request), the order

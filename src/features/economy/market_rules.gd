@@ -3126,7 +3126,9 @@ static func coming(state: GameState) -> Dictionary:
 
 ## D431: what the keeper's orders still lack, in their order (the first order's goods first): item -> count short.
 ## D440: what is cooking or growing counts as had: nothing made twice, the keeper goes on to the next order's goods.
-static func keeper_needs(state: GameState) -> Dictionary:
+## D1090 (the owner: "the order helper only rushes for the taken orders"): taken_only leaves the neighbours' wishes
+## and the order board out (what his rushes may be spent on).
+static func keeper_needs(state: GameState, taken_only: bool = false) -> Dictionary:
 	var on_way: Dictionary = coming(state)
 	var used: Dictionary = {}
 	var want: Dictionary = {}
@@ -3145,7 +3147,7 @@ static func keeper_needs(state: GameState) -> Dictionary:
 				if n > free:
 					want[k] = int(want.get(k, 0)) + n - free
 					taken_short = taken_short or pass_n == 0
-		if taken_short:
+		if taken_short or taken_only:
 			break
 	return want
 

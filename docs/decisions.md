@@ -10849,3 +10849,8 @@ the same when the player clears the mountain; and the town hall's mountain map s
 - MountainMap: zooms (the wheel, round the mouse) and pans (a drag) like the land office's; the areas as its plots are:
   dashed outlines and light washes over the photo (the trees, rocks and path showing), a paper label each, the compass.
   Checked on the owner's save (tools/smoke/d1069_mountain_map.gd).
+
+## D1090 — The order keeper rushes only for taken orders (17 Dec 2026)
+The owner: "for the order helper, only the taken orders may be rushed". His work still covers the neighbours' wishes and
+the order board (plots, workshops, pens, the storehouse's goods), but his rush (D499, the last resort) is spent only on
+what a customer's taken order waits on: MarketRules.keeper_needs(state, taken_only). Tests pass.
