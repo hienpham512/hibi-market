@@ -10586,3 +10586,6 @@ scale that flips between two values recursed until the stack ran out. It now re-
 real change (over 1%). And the gatherers (D1056) were drawn by the forest's refresh, which the mountain and the island
 share (their places are built on the forest's): seen first on the mountain they stayed there; now only the forest
 draws them, and one made elsewhere is made again in the forest. Parsed; not run.
+Verified with tools/smoke/d1058_forest_crew.gd on a copy of the owner's save: both gatherers are drawn in the forest
+(by its entrance signpost), the geta walks to the tree it clears and works it; Iwao (day shift) shows by day only and
+the geta (night shift) by night only, as the farm's helpers do.
