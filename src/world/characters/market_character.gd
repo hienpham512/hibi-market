@@ -152,7 +152,7 @@ func _ready() -> void:
 		walk_speed *= world_scale
 	if model_scene == null:
 		return
-	_forms.append(_build_form(model_scene, model_scale, "Model"))
+	_forms.append(_build_form(model_scene, model_scale * CharacterFixes.size_fix(model_scene), "Model"))  # (D1072)
 	if animal_scene != null:
 		_forms.append(_build_form(animal_scene, animal_scale, "Animal"))
 		_puff = _make_puff()

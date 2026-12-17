@@ -10695,3 +10695,9 @@ tests/unit/test_mountain_clear.gd updated; all pass.
 The owner's screenshot (a tiny figure by the land office): "Ishida's bug: he disappears". A building's keeper (Ishida at
 the land office, Midori) was shown by day only and shrank away at nightfall, though the place stays open at night with
 no night keeper: keepers are shown always now. Parsed; not run.
+
+## D1072 — Ishida the size of the other adults (17 Dec 2026)
+The owner: "fix Ishida: he became tiny?". Measured on a copy of the owner's save (tools/smoke/d1072_keeper_size.gd): his
+model stood 0.92 m where the other adults of his class stand 1.04–1.10. CharacterFixes.SIZE_FIX draws a model made
+shorter than its class bigger wherever it appears (MarketCharacter's form): Ishida ×1.15, now 1.06 m. (His vanishing at
+night was D1071.)
