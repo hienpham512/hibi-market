@@ -10196,40 +10196,45 @@ var _helpers_round_n: int = 0
 var _rest_tags_in: float = 0.0
 
 
-## D476: over a resting farm helper, "Resting" and the time left (under it nothing while they work).
+## D476: over a resting farm helper, "Resting" and the time left (under it nothing while they work); D1093 (the owner:
+## "the gathering helper resting should show the status like the other helpers"): the forest's gatherers too.
 func _show_rest_tags() -> void:
 	var farm := places.places.get(&"farm") as FarmBase if places != null else null
-	if farm == null or farm.life == null:
+	if farm != null and farm.life != null:
+		for who: Variant in farm.life.helpers:
+			_rest_tag(farm.life.helpers[who] as Node3D, MarketRules.resting_left(game, String(who)))
+	for who: Variant in _forest_crew:
+		var left: int = GatherHelper.rest_left(game, String(who)) if GatherHelper.status(game, String(who)) == "resting" else 0
+		_rest_tag(_forest_crew[who] as Node3D, left)
+
+
+func _rest_tag(c: Node3D, left: int) -> void:
+	if not is_instance_valid(c):
 		return
-	for who: Variant in farm.life.helpers:
-		var c := farm.life.helpers[who] as Node3D
-		if not is_instance_valid(c):
-			continue
-		var left: int = MarketRules.resting_left(game, String(who))
-		var tag := c.get_node_or_null(^"RestTag") as Label3D
-		if left <= 0:
-			if tag != null:
-				tag.visible = false
-			continue
-		if tag == null:
-			tag = Label3D.new()
-			tag.name = "RestTag"
-			# (D485, the owner: "the resting text is too big and keeps its size when zoomed out": a small word of the
-			# world like the name plates, shrinking with the distance; under the plate, quieter)
-			tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			tag.no_depth_test = true
-			tag.fixed_size = false
-			tag.pixel_size = 0.0022
-			tag.font = UiStyle.BODY_FONT
-			tag.font_size = 28
-			tag.outline_size = 8
-			tag.modulate = Color(1.0, 0.89, 0.7, 0.92)
-			tag.outline_modulate = Color(0.08, 0.06, 0.12, 0.85)
-			var plate := c.get_node_or_null(^"RarityPlate") as Node3D
-			tag.position = (plate.position if plate != null else Vector3(0, 1.4, 0)) + Vector3(0, 0.2, 0)
-			c.add_child(tag)
-		tag.visible = true
-		tag.text = "%s · %d:%02d" % [tr("Resting"), left / 60, left % 60]
+	var tag := c.get_node_or_null(^"RestTag") as Label3D
+	if left <= 0:
+		if tag != null:
+			tag.visible = false
+		return
+	if tag == null:
+		tag = Label3D.new()
+		tag.name = "RestTag"
+		# (D485, the owner: "the resting text is too big and keeps its size when zoomed out": a small word of the
+		# world like the name plates, shrinking with the distance; under the plate, quieter)
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = true
+		tag.fixed_size = false
+		tag.pixel_size = 0.0022
+		tag.font = UiStyle.BODY_FONT
+		tag.font_size = 28
+		tag.outline_size = 8
+		tag.modulate = Color(1.0, 0.89, 0.7, 0.92)
+		tag.outline_modulate = Color(0.08, 0.06, 0.12, 0.85)
+		var plate := c.get_node_or_null(^"RarityPlate") as Node3D
+		tag.position = (plate.position if plate != null else Vector3(0, 1.4, 0)) + Vector3(0, 0.2, 0)
+		c.add_child(tag)
+	tag.visible = true
+	tag.text = "%s · %d:%02d" % [tr("Resting"), left / 60, left % 60]
 
 
 ## D402: the farm helpers' round, HELPER_PACE times as often as the staff's: each helper not busy starts a turn

@@ -10877,3 +10877,9 @@ Tests pass.
 The owner's screenshot: "so much space on top of this modal, looks weird". The card asked for the tool's picture by the
 tool's id (tool_saw), which has none (the picture is saw.png, the tool's `icon`), so a blank 110 px box sat on top. It
 and its notice now use the tool's icon; and a NeedCard with no picture leaves no space for one.
+
+## D1093 — A resting gatherer shows "Resting · m:ss" like the other helpers (17 Dec 2026)
+The owner: "when the gathering helper is resting, show the status resting like the other helpers". _show_rest_tags
+(D476, the farm helpers' tag over the head) now covers the forest's gatherers too (GatherHelper.rest_left while his
+status is resting); the tag's making moved to _rest_tag. Checked on the owner's save (tools/smoke/d1093_gather_rest_tag.gd:
+"Resting · 0:22", shown).
