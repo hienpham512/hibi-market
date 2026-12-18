@@ -290,7 +290,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -2241,11 +2241,28 @@ static func challenges_open(state: GameState) -> bool:
 	return state.story_seen.has(-1) or state.story_seen.has(-2) or state.chapter > CHALLENGES_AFTER
 
 
-func _next_chapter(_r: BackendRequest) -> BackendResult:
+## D1099 (the owner: "a button to collect the reward pack here: no need to wait for chapter 13"): every goal of the
+## chapter claimed: its pack waits to be opened at once, though the next chapter waits for its Town level (before, it
+## was marked only on the way into the next one, so chapter 12's waited for level 10).
+func _chapter_done(_r: BackendRequest) -> BackendResult:
+	if not _chapter_goals_done():
+		return _no(&"not_ready")
+	if not game.chapter_packs.has(str(game.chapter)):
+		game.chapter_packs[str(game.chapter)] = "waiting"
+	return _ok()
+
+
+func _chapter_goals_done() -> bool:
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
-			return _no(&"not_ready")
+			return false
+	return true
+
+
+func _next_chapter(_r: BackendRequest) -> BackendResult:
+	if not _chapter_goals_done():
+		return _no(&"not_ready")
 	if game.chapter >= CHALLENGES_AFTER and not game.story_seen.has(-2):
 		game.story_seen.append(-2)  # (D870: the challenges open, for good)
 	if not game.chapter_packs.has(str(game.chapter)):  # (D997: every goal done: the chapter's pack waits to be opened)

@@ -10925,3 +10925,11 @@ Checked on the owner's save in Vietnamese: tools/smoke/d1098_untranslated.gd ope
 English text: none left but names, the brand, the dev buttons and Vietnamese words without accents;
 tools/smoke/d1098_language_switch.gd: vi → ja → vi while playing. A code scan of UI calls and data fields found no
 other uncollected text. Tests and the smoke play pass.
+
+## D1099 — A chapter's pack to open as soon as it is done, not when the next chapter opens (18 Dec 2026)
+The owner (chapter 12 done, chapter 13 waiting for Town level 10): "a button to collect the reward pack here: no need
+to wait for chapter 13". The pack was marked waiting only in next_chapter, which _show_goals never asks while the next
+chapter waits for its level. A new request chapter_done (MarketRules) marks it waiting once every goal is claimed; the
+card asks it then and shows D1036's "Chapter 12 done: open your reward pack!" row with its Claim, above the wait note.
+next_chapter still marks it (older paths), never twice. Test: test_chapter_pack_before_the_next_chapter; on the
+owner's save: tools/smoke/d1099_chapter_pack.gd. Tests pass.

@@ -342,6 +342,17 @@ func _show_goals() -> void:
 		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
+	# D1099 (the owner: "a button to collect the reward pack here: no need to wait for chapter 13"): every goal claimed
+	# and the next chapter waiting for its Town level: the chapter's pack to open now (before, only on the way into the
+	# next chapter); the card drawn again with its row
+	if open == 0 and _chapter(game.chapter + 1) != null and game.level < MarketRules.chapter_level(game.chapter + 1) \
+			and not game.chapter_packs.has(str(game.chapter)) and not _pack_asked:
+		_pack_asked = true
+		var done_r: BackendResult = await Backend.submit(BackendRequest.new(&"chapter_done", {}))
+		_pack_asked = false
+		if done_r.accepted:
+			_show_goals()
+			return
 	# D997: each finished chapter's pack waiting to be opened, on top, with its Claim (as the challenges' pack)
 	var waiting_packs: Array = _waiting_chapter_packs()
 	if not waiting_packs.is_empty():
@@ -383,6 +394,7 @@ func _show_goals() -> void:
 		_finish_chapter()
 
 
+var _pack_asked: bool = false  # (D1099: a chapter_done request on its way)
 var _finish_refused: int = -1  # (D867: the chapter whose next one was refused (not ready): not asked again at once)
 
 

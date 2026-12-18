@@ -324,3 +324,19 @@ func test_a_factory_rushes_all() -> void:
 	assert_true(_ask(&"collect", {"workshop": "sweets_kitchen"}).accepted, "ready now")
 	assert_eq(_ask(&"rush_factory", {"workshop": "sweets_kitchen", "pay": "coins"}).error, &"not_ready", "nothing left to rush")
 	_teardown_if_any()
+
+
+## D1099: a chapter's goals all claimed while the next waits for its Town level: its pack waits to be opened at once.
+func test_chapter_pack_before_the_next_chapter() -> void:
+	_setup()
+	game.chapter = 12
+	game.level = 8
+	assert_eq(_ask(&"chapter_done", {}).error, &"not_ready", "not while a goal is open")
+	assert_false(game.chapter_packs.has("12"), "no pack yet")
+	for id: String in ["c12_tofu", "c8_harvest", "c8_residents", "c8_orders", "c8_level", "c8_pens", "c8_trees", "c8_sell"]:
+		game.goals_done.append(id)
+	assert_true(_ask(&"chapter_done", {}).accepted, "every goal claimed")
+	assert_eq(String(game.chapter_packs.get("12", "")), "waiting", "chapter 12's pack waits to be opened, at level 8")
+	assert_eq(_ask(&"next_chapter", {}).error, &"locked", "chapter 13 still waits for Town level 10")
+	assert_eq(String(game.chapter_packs.get("12", "")), "waiting", "still waiting, not given twice")
+	_teardown_if_any()
