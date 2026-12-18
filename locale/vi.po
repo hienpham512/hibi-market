@@ -6024,9 +6024,6 @@ msgstr "Không đủ tiền"
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
 
-msgid "Not enough of its favourite goods: it is still hungry."
-msgstr "Không đủ món nó thích: nó vẫn còn đói."
-
 msgid "Not first"
 msgstr "Bỏ ưu tiên"
 

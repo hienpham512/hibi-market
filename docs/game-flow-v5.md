@@ -170,11 +170,13 @@ From Town level 5, 3–6 times a game day between 07:00 and 17:00, a thief comes
 at the market, steals a few goods from it and runs; clicking fills its catch meter (the goods back and a bag of
 loot), or it gets away with what it took. Nothing happens while the game is closed or the player is elsewhere.
 
-## Market events: giant spirits (D1126–D1140, docs/events.md)
+## Market events: giant spirits (D1126–D1154, docs/events.md)
 From Town level 8 a giant comes every night at a random hour (19:00–22:30 or 00:00–03:30), shown in the forecast
-(click the clock) and told at dusk and 30 minutes before. At the market in its window it walks in (about 35 s),
-customers run home and sales pause; its meter over its head shows how full it is and its time left. Pick a liked good
-in the tray and click the giant (or Feed); fed full in time: the grand pack; almost (60%) when its time is up: the fine
-pack; less: the normal pack, and a hungry giant smashes buildings it walks into, which must be repaired (click them).
-The temple bell pushes it back; shrines, lanterns, braziers and the rope gate hold it off; a defended town turns calm
-nights' giants away with a bow. The weather changes 2–4 times a game day (the forecast shows 7 days).
+(click the clock) and told at dusk and 30 minutes before (with a tip: build a shrine or the temple in its way). At the
+market in its window it walks in (about 35 s); no customers come and those near it run. Its meter over its head shows
+how full it is and its time left (about 2.5 minutes). Click a good in the small tray to throw it (it stands still to
+eat); no food: click the giant itself, slowly. While under 60% full it roams the market smashing every building and
+service it reaches; smashed ones are repaired by clicking them (coins, planks, nails). Near a shrine or the temple, a
+glowing bell over it rings to push the giant back. Full in time: the grand pack; 60% or more when its time is up: the
+fine pack; less: the normal pack. Lanterns and braziers slow it; a defended town turns calm nights' giants away. The
+weather changes 2–4 times a game day (the forecast shows 7 days).

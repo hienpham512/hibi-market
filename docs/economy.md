@@ -238,6 +238,6 @@ Bakekujira 128; × 0.7 / 1 / 1.4 by the night's strength. Its time: 150 s (calm 
 | defended calm night | normal | × 1 | 0 | one roll |
 All amounts × 0.7 / 1 / 1.4 by strength. No skill point or land deed (those are the day's grand pack's).
 Losses (time up under 60%): 5–10% of the goods of the three fullest stalls (Umibōzu: fish stalls first; Ōgama: the
-stall it sat on), never rare goods or the storehouse; Bakekujira never. Smashed buildings: 1 / 2 / 3 a night by
-strength, never inside a shrine's or temple's circle; a repair costs 150 coins, 3 planks and 2 nails a building level.
+stall it sat on), never rare goods or the storehouse; Bakekujira never. Smashed buildings: every building and service a hungry giant
+reaches (D1148, no limit), never inside a shrine's or temple's circle; a repair costs 150 coins, 3 planks and 2 nails a building level.
 Defences: shrine and temple circles, stone lanterns, the shimenawa gate (360 coins), the brazier (240), watchtowers.

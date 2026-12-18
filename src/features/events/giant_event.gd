@@ -3,14 +3,16 @@ extends Node
 ## The giant spirits in the market (docs/events.md Phase 2; D1126): what the player sees and does. Every change goes
 ## through GiantRules as a request; sounds and the reward follow an accepted result (rule 7).
 ##
-## From Town level 8 a giant comes every night (GiantRules.giant_plan: which one, its window, its strength). At dusk a
-## notice names it, its window and its liked items with how many the player has; 30 game minutes before, a warning.
-## In its window, with the player at the market, it walks in from the market's edge toward its middle (sales pause
-## meanwhile); its banner shows the satisfaction meter and the tray the liked items: pick one and click the giant to
-## throw it (it catches and eats where it stands; favourites fill more), or Feed to give enough at once. Full, it
-## sits, eats, waves and goes: the reward pack. Sat in the middle unfed for giant_patience seconds: it knocks the
-## fullest stalls about (a capped loss) and goes. The player leaving the market lets it go (no loss, no reward). The
-## whole visit is one batch request at its end (giant_end).
+## From Town level 8 a giant comes every night at a random hour (GiantRules.plan_for: which one, its window, its
+## strength; the forecast shows it). At dusk a notice names it, its window and its liked goods with how many the player
+## has; 30 game minutes before, a warning with the tip about shrines. In its window, with the player at the market, it
+## walks in from the market's edge (about 35 s); no customers come and those near it run (D1151). Its meter over its
+## head (GiantMeter) shows how full it is and its time left; the tray (GiantBar) shows its liked goods: a click on one
+## throws it (it stands still to eat, D1154), a click on the giant itself counts a little (D1146). Hungry (under 60%),
+## it roams the market smashing every building and service it reaches (D1148, D1150); a glowing bell over a shrine or
+## the temple it is near pushes it back (D1152). Full in time: it sits, eats, waves and goes, the grand pack; its time
+## up at 60% or more: the fine pack; less: the normal pack and a last smash (D1139). The player leaving the market lets
+## it go (no loss, no reward). The whole visit is one batch request at its end (giant_end).
 
 enum Phase { NONE, WALK, CENTRE, HAPPY, LEAVING }
 
@@ -451,39 +453,6 @@ func _throw(id: String) -> void:
 	# (D1140, the owner: "no push back when throwing at the giant": it catches and eats where it stands; only the temple
 	# bell pushes it)
 	_refresh_bar()
-
-
-## Feed: favourites first, then the rest, until its meter is full (or nothing is left).
-func _feed_all() -> void:
-	if giant == null or (phase != Phase.WALK and phase != Phase.CENTRE):
-		return
-	var need: float = float(play.game.giant.get("need", INF))
-	var order: Array = GiantRules.liked_now(play.game, data).keys()
-	order.sort_custom(func(a: Variant, b: Variant) -> bool:
-		return GiantRules.fill_of(data, String(a)) > GiantRules.fill_of(data, String(b)))
-	var give: Dictionary = {}  # (what Feed would give: favourites first, until the meter is full)
-	var meter: float = _meter
-	for q: String in _queue:
-		meter += GiantRules.fill_of(data, q)
-	for id: Variant in order:
-		while meter < need and _left(String(id)) - int(give.get(String(id), 0)) > 0:
-			give[String(id)] = int(give.get(String(id), 0)) + 1
-			meter += GiantRules.fill_of(data, String(id))
-	if give.is_empty():
-		play.hud.toast(tr("Not enough of its favourite goods: it is still hungry."))
-		return
-	# (D1145, the owner: "no need for the confirmation": Feed gives at once; the goods show in the tiles' counts)
-	for id: Variant in give:
-		_thrown[String(id)] = int(_thrown.get(String(id), 0)) + int(give[id])
-		for _n: int in int(give[id]):
-			_queue.append(String(id))  # (D1139: it eats them one by one, the bar filling)
-	_fly(String(give.keys()[0]))
-	_pause_for(&"catch_eat", 1.1)
-	play._sound(&"throw")
-	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
-	_refresh_bar()
-	if meter < need:
-		play.hud.toast(tr("Not enough of its favourite goods: it is still hungry."))
 
 
 ## A picture of the good flying from the near side of the screen to its hands.

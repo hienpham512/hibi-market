@@ -6024,9 +6024,6 @@ msgstr "钱不够"
 msgid "Not enough money yet."
 msgstr "钱还不够。"
 
-msgid "Not enough of its favourite goods: it is still hungry."
-msgstr "爱吃的东西不够：它还饿着。"
-
 msgid "Not first"
 msgstr "取消优先"
 

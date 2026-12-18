@@ -6024,9 +6024,6 @@ msgstr "Soldi insufficienti"
 msgid "Not enough money yet."
 msgstr "Non hai ancora abbastanza soldi."
 
-msgid "Not enough of its favourite goods: it is still hungry."
-msgstr "Non bastano i suoi cibi preferiti: ha ancora fame."
-
 msgid "Not first"
 msgstr "Non più per primo"
 

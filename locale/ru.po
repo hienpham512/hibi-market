@@ -6024,9 +6024,6 @@ msgstr "Не хватает денег"
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
 
-msgid "Not enough of its favourite goods: it is still hungry."
-msgstr "Не хватает любимых товаров: он всё ещё голоден."
-
 msgid "Not first"
 msgstr "Не первым"
 

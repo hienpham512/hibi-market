@@ -23,7 +23,6 @@ const DEFENCE_DIR: String = "res://data/events/defences"
 const STRENGTHS: Array[String] = ["calm", "normal", "strong"]
 ## How a night's strength is shown (D1134: "normal" alone is an id other texts use, left untranslated).
 const STRENGTH_WORDS: Array[String] = ["Calm night", "Normal night", "Strong night"]  # i18n
-const RAMPAGE_AFTER: int = 30  # (real seconds into a visit before a rampage can be asked: it must have walked in)
 
 var game: GameState
 static var _giants: Dictionary = {}

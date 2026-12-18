@@ -6024,9 +6024,6 @@ msgstr "돈이 부족해요"
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
 
-msgid "Not enough of its favourite goods: it is still hungry."
-msgstr "좋아하는 물건이 모자라요: 아직 배고파해요."
-
 msgid "Not first"
 msgstr "우선 해제"
 

@@ -1,16 +1,15 @@
 # HANDOFF — start here
 
-## 18 Dec, night (D1117–D1142, branch `feature/market-events`, not merged or pushed)
-- Market events (docs/requests/market-event-01.md, docs/events.md), all five phases: thieves, guards, guard posts,
-  bags (D1117–D1125); six giants (D1126–D1130) with their own clips and sounds (D1137), a meter over the head with a
-  countdown (D1138–D1139), three packs by how it went, smashed buildings to repair (D1139), no push back on throws
-  (D1140), a random arrival every night (D1138); defences and the temple bell, also on the temple (D1131, D1142); the
-  forecast and 2–4 weather changes a day (D1134); Wanted posters and giant pages (D1136); debug tools in F8 (D1141).
-- Also: two skill points a level, +1 from a grand pack (D1132); sell challenges' tips and smaller targets (D1133);
-  save_game() never writes while saving is off (D1135).
-- Checks: 512 tests; tools/smoke_play.sh clean; 60 fps with a giant and a thief (tools/smoke/d1141_fps.gd).
-  Probes in tools/smoke/d1134–d1142 run in the owner's town with saving off (the save stays untouched).
-- The editor must import the new giant clips and the event sounds (click into it once).
+## 18 Dec, night (D1117–D1155, branch `feature/market-events`, not merged or pushed)
+- Market events (docs/requests/market-event-01.md, docs/events.md "As built"), all phases: thieves, guards, guard
+  posts, bags; six giants with their clips and sounds; a meter over the head with a countdown; a small foldable tray
+  whose goods are thrown by a click (the giant stands still to eat), plain clicks counting slowly; grand / fine /
+  normal packs by how it went; a hungry giant roaming and smashing every building and service it reaches, repaired by
+  clicking them; people fleeing it; bells over nearby shrines and the temple; defences; the forecast and 2–4 weather
+  changes a day; Wanted posters and giant pages; debug tools in F8 and Settings › Developer (release any giant).
+- Also: two skill points a level, +1 from a grand pack (D1132); sell challenges' tips and smaller targets (D1133).
+- Saving: save_game() never writes while saving is off (D1135); probes run with `-- --no-save` (D1153).
+- Checks: 513 tests; tools/smoke_play.sh clean; 60 fps with a giant and a thief (tools/smoke/d1141_fps.gd).
 - Not built: Mikoshi-nyūdō's tea clip (it bent the sleeve), a bigger circle for an upgraded temple (one level).
   The owner's Studio rig_fix.json edits (e01–e05, e08–e10) stay uncommitted (they would undo D1114).
 - Separately, branch `feature/shop-pause` (D1108) is committed, not merged.

@@ -117,3 +117,10 @@ D1122.
 ## Phase 2 as built so far (D1126)
 GiantData (data/events/giants/), GiantRules (giant_plan, giant_come, giant_end, giant_tidy), GiantEvent and GiantBar
 in the market. Daidarabotchi only (the fallback); the other giants are data plus their behaviours, next.
+
+## As built (D1117–D1154)
+See docs/game-flow-v5.md "Market events: giant spirits" for the player's view and docs/decisions.md D1117–D1154 for
+each rule. Changes from the design above, at the owner's word: no push back on throws (D1140), no Feed button and no
+confirmation (D1145, D1152: goods are thrown from the tray), the bell only near a shrine or the temple (D1152), a time
+limit with grand / fine / normal packs instead of patience (D1139), a hungry giant smashing every building it reaches
+instead of a capped shelf loss alone (D1148, D1150), plain clicks counting slowly (D1146).

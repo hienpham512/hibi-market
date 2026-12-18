@@ -11546,3 +11546,8 @@ meanwhile; the last one eaten, it walks on where it was going. Seen in the owner
 walking Daidarabotchi: it moved 0 m while eating, then walked on.
 Also (D1149): a stall smashed after it froze loses its frost sign (the smashed sign showed over it); the frost sign
 seen in the owner's town over a working stall: a snowflake on a pale-blue disc, "Đóng băng 2:44".
+
+## D1155 — Tidy after the giant changes (18 Dec 2026)
+The Feed-all routine (no button since D1152), the nightly smash caps (D1148) and the rampage delay (D1139) removed;
+GiantEvent's header, game-flow-v5.md, economy.md and events.md ("As built") say the giants as they are now;
+giant_patience is now only Mikoshi-nyūdō's growing time. 513 tests; smoke play clean (market p99 16.3 ms).

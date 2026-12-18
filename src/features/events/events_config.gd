@@ -35,7 +35,8 @@ extends Resource
 ## Warnings: the dusk hint at this game hour, the near warning this many game minutes before the window.
 @export var giant_dusk_hour: float = 18.0
 @export var giant_warn_minutes: float = 30.0
-## Real seconds it may sit in the market's middle unfed before the stalls round it suffer.
+## Real seconds Mikoshi-nyūdō takes to grow to its full height while it stands (D1128; it was also the patience
+## before a rampage, replaced by the time limit, D1139).
 @export var giant_patience: int = 60
 ## D1131: the defences. A calm night in a town with this many defences the giant is weak to ends by itself (it bows
 ## at the edge and goes, a small reward); the temple bell's push (metres), its stun (s), its cooldown (real s).
@@ -61,7 +62,6 @@ extends Resource
 ## click fills this share of its need; at most this many clicks a second count.
 @export var giant_click_share: float = 0.004
 @export var giant_click_rate: float = 6.0
-@export var giant_smash_caps: Vector3i = Vector3i(1, 2, 3)  # (D1148: no longer used: it smashes all it reaches)
 @export var giant_smash_reach: float = 7.0  # (D1148: from a building's middle: big buildings are reached too)
 @export var repair_coins: int = 150
 @export var repair_planks: int = 3

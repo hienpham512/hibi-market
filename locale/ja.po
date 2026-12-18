@@ -6024,9 +6024,6 @@ msgstr "お金が足りません"
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
 
-msgid "Not enough of its favourite goods: it is still hungry."
-msgstr "好物が足りない：まだお腹をすかせている。"
-
 msgid "Not first"
 msgstr "優先をやめる"
 
