@@ -891,9 +891,6 @@ msgstr "Xưởng tự làm theo hàng đợi: xếp vài món trước khi đi."
 msgid "Abalone"
 msgstr "Bào ngư"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "Khoảng một nửa số cá ông câu là loại bạn chọn; phần còn lại là mẻ cá thường ngày."
-
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
 
@@ -4160,6 +4157,9 @@ msgstr "Hayato"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "Ông nhờ bạn giữ chiếc bát trên kệ, để bà có thể cùng ông ngắm khu chợ thức giấc."
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "Ông chỉ câu những gì bạn chọn, giỏ 12 chia đều cho các loại, thỉnh thoảng có ít đồ linh tinh."
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "Cậu đang hồi hộp vì giải đấu. Bạn để ý thấy càng lo cậu càng ăn nhiều hơn."

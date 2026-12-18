@@ -891,9 +891,6 @@ msgstr "Un laboratorio procede da solo nella coda: mettine diverse prima di anda
 msgid "Abalone"
 msgstr "Abalone"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "Circa metà di ciò che pesca è quello che hai scelto; il resto è la sua pesca solita."
-
 msgid "Aburaage"
 msgstr "Aburaage"
 
@@ -4160,6 +4157,9 @@ msgstr "Hayato"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "Ti chiede di custodire la ciotola sul tuo scaffale, così lei può vedere il mercato svegliarsi con lui."
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "Pesca solo ciò che hai scelto, il suo cesto da 12 diviso in parti uguali, e ogni tanto un po' di cianfrusaglie."
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "È nervoso per il torneo. Noti che mangia ancora di più quando è preoccupato."

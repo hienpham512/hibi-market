@@ -891,9 +891,6 @@ msgstr "Un taller sigue su cola solo: pon varias antes de irte."
 msgid "Abalone"
 msgstr "Oreja de mar"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "Más o menos la mitad de lo que pesca es lo que elegiste; el resto, su pesca habitual."
-
 msgid "Aburaage"
 msgstr "Aburaage"
 
@@ -4160,6 +4157,9 @@ msgstr "Hayato"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "Te pide que guardes el cuenco en tu estante, para que ella vea despertar el mercado junto a él."
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "Solo pesca lo que elegiste, su cesta de 12 repartida a partes iguales, y de vez en cuando algo de chatarra."
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "Está nervioso por el torneo. Notas que come todavía más cuando se preocupa."

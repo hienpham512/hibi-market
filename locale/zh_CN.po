@@ -891,9 +891,6 @@ msgstr "作坊会自己按顺序做：出门前多排几个。"
 msgid "Abalone"
 msgstr "鲍鱼"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "他钓到的鱼约一半是你选的，其余是他平常的渔获。"
-
 msgid "Aburaage"
 msgstr "油豆腐皮"
 
@@ -4160,6 +4157,9 @@ msgstr "隼人"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "他请你把碗好好放在你的货架上，这样她就能和他一起看着集市醒来。"
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "他只钓你选的鱼，12格鱼篓平均分给它们，偶尔也会钓到些杂物。"
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "他对比赛很紧张。你发现他越担心吃得越多。"

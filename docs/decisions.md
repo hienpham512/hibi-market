@@ -11586,3 +11586,16 @@ and disappears: investigate and fix"; "from the gate means right after the bridg
 - It comes in (and goes out) at the street point just past the bridge nearest the gate, on the town side
   (GiantEvent._entry_point; the gate itself when no bridge is near). Seen in the test copy: it entered past the
   stone bridge and stayed (a shrine's circle by the entrance stopped it there, its bell glowing).
+
+## D1161 — Old Tetsu catches only what was chosen (18 Dec 2026)
+The owner: "with a fish asked for, Tetsu fishes only that, some junk maybe, never other fish; his bag shared: one kind,
+that fish and some junk till the bag is full; two, 6 and 6; three, an equal share each". With a What to catch list
+each catch is one of the chosen kinds (the one he has fewest of, under its share: 12 ÷ kinds) or, about one catch in
+seven (ORDER_JUNK 14%), a bit of cheap junk (driftwood, kelp, old geta, zōri, a broken umbrella or lantern, a glass
+float; never koban, pearls or treasure); never another fish. His note in What to catch says so. Tests:
+test_tetsu_order (one kind: 12 of it and junk, nothing else; two: at most 6 of each).
+
+## D1162 — The giant keeps walking while it is fed (18 Dec 2026)
+The owner: "when throwing at the giant it stops now; it should keep walking forward". D1154's standing still to eat is
+undone: it catches and eats on the move (a good still counts at once, D1157). Seen in the test copy: five thrown, it
+walked on (3.3 m in the next 2 s).

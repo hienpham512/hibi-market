@@ -53,8 +53,6 @@ var _base_pace: float = 1.0
 var _defended: bool = false
 var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)
 var _clicks: int = 0  # (D1146: plain clicks on it this visit)
-var _feeding_until: float = -1.0  # (D1154: it stands to eat until then, and while goods wait to be eaten)
-var _was_feeding: bool = false
 var _hop_tw: Tween
 var _last_click: int = 0
 var _queue: Array[String] = []  # (D1139: goods caught and not yet eaten: the meter fills as it eats each)
@@ -330,23 +328,11 @@ func _animate(delta: float) -> void:
 	_eat(delta)
 	if meter != null and is_instance_valid(meter) and not play.game.giant.is_empty():
 		meter.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
-	if (phase == Phase.WALK or phase == Phase.CENTRE) and not data.never_loss and _queue.is_empty() and _time >= _feeding_until:
-		_smash_in -= delta  # (D1154: not while it eats)
+	if (phase == Phase.WALK or phase == Phase.CENTRE) and not data.never_loss:
+		_smash_in -= delta
 		if _smash_in <= 0.0:
 			_smash_in = 0.5
 			_smash_near()
-	if (phase == Phase.WALK or phase == Phase.CENTRE) and (not _queue.is_empty() or _time < _feeding_until):
-		_was_feeding = true
-		if not _hopping and not giant.waypoints.is_empty():
-			giant.walk(PackedVector3Array())  # (D1154: it stands while it eats)
-		return
-	if _was_feeding:  # (the last good eaten: on it goes, where it was going)
-		_was_feeding = false
-		giant.stop_action()
-		if phase == Phase.WALK and _landed.is_empty():
-			_walk_to(_centre)
-		elif phase == Phase.CENTRE:
-			giant.play_action(data.centre_action)
 	if phase == Phase.WALK:
 		if _time < _stunned_until:
 			return
@@ -449,9 +435,8 @@ func _throw(id: String) -> void:
 	# (D1157, the owner: "each good counts 1, at once": the meter fills the moment it is thrown)
 	_meter += GiantRules.fill_of(data, id)
 	_fly(id)
-	# (D1154, D1157: "when throwing it still keeps going": it stops and eats, and stays while goods keep coming)
-	_feeding_until = maxf(_feeding_until, _time + 2.5)
-	_stop_for_food()
+	# (D1162, the owner: "when throwing it should keep walking forward": it catches and eats on the move; D1154's
+	# standing still to eat is undone)
 	giant.play_action(&"catch_eat")
 	_refresh_bar()
 	if _meter >= float(play.game.giant.get("need", INF)):
@@ -1022,7 +1007,7 @@ func _pause_for(act: StringName, seconds: float) -> void:
 	giant.play_action(act)
 	var g := giant
 	Later.after(self, seconds).connect(func() -> void:
-		if g != giant or not is_instance_valid(g) or _time < _stunned_until or not _queue.is_empty() or _time < _feeding_until:
+		if g != giant or not is_instance_valid(g) or _time < _stunned_until:
 			return
 		g.stop_action()
 		if phase == Phase.WALK and _landed.is_empty():
@@ -1310,8 +1295,6 @@ var _target: String = ""
 func _roam(market: MarketBase) -> void:
 	if giant == null or data == null or data.never_loss or _defended or _smashing or _time < _stunned_until:
 		return
-	if not _queue.is_empty() or _time < _feeding_until:
-		return  # (D1154: eating: it goes nowhere)
 	if phase != Phase.WALK and phase != Phase.CENTRE:
 		return
 	var need: float = maxf(float(play.game.giant.get("need", 1.0)), 0.001)
@@ -1384,18 +1367,6 @@ func _run_off(c: MarketCharacter, from: Vector2) -> void:
 	c.pace = MarketCharacter.RUN_PACE
 	c.walk(PackedVector3Array([Vector3(to.x, 0, to.y)]), true)
 	c.leaving = true
-
-
-## D1157: it stops where it is for food: no walking, no hop in the air (Ōgama lands where it is).
-func _stop_for_food() -> void:
-	if giant == null or not is_instance_valid(giant):
-		return
-	giant.walk(PackedVector3Array())
-	if _hopping and _hop_tw != null and _hop_tw.is_valid():
-		_hop_tw.kill()  # (Ōgama lands where it is)
-	_hopping = false
-	if data.float_m <= 0.0 and giant.float_height > 0.0 and _landed.is_empty():
-		giant.float_height = 0.0
 
 
 ## D1159: the smash itself: a burst of dust and splinters bursting out of the building's base.

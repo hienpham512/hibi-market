@@ -143,17 +143,34 @@ func _tetsu_catch(r: BackendRequest) -> BackendResult:
 	if basket_count(t) >= TETSU_BASKET:
 		return BackendResult.refuse("", &"basket_full")
 	var roll: int = hash(part + str(game.now()))
-	# (D690: what the player ordered (from their Fish Book), one of them each time; no order: his own mostly-common catch)
-	# (D755, the owner: "with only 1 or 2 chosen he still catches 12 of them": the chosen kinds are about half his
-	# catch, mixed in with his usual one)
+	# (D690: what the player ordered (from their Fish Book); no order: his own mostly-common catch)
+	# D1161 (the owner: "with a fish asked for, he fishes only that, maybe some junk, never other fish; his bag shared
+	# out: one kind, that fish and some junk till the bag is full; two, 6 and 6; three, an equal share each"): each catch
+	# is one of the chosen kinds (the one with the fewest in his bag, under its share: TETSU_BASKET / kinds) or, now and
+	# then (ORDER_JUNK %), a bit of cheap junk; never another fish.
 	var order: Array = t.get("order", [])
-	var ordered: bool = not order.is_empty() and posmod(roll >> 8, 100) < ORDER_SHARE
-	var caught: ItemData = game.items.get(StringName(String(order[posmod(roll, order.size())]))) as ItemData if ordered \
-		else CatchRoll.roll(game, String(info.water), CatchRoll.HELPER if not order.is_empty() else TETSU_OWN_ODDS, roll)  # (D662, D801)
+	var caught: ItemData = null
+	var room: int = TETSU_BASKET
+	if order.is_empty():
+		caught = CatchRoll.roll(game, String(info.water), TETSU_OWN_ODDS, roll)  # (D662, D801)
+	else:
+		var share: int = maxi(1, TETSU_BASKET / order.size())
+		var bag: Dictionary = t.get("basket", {})
+		var fewest: String = ""
+		for k: Variant in order:
+			var have: int = int(bag.get(String(k), 0))
+			if have < share and (fewest.is_empty() or have < int(bag.get(fewest, 0))):
+				fewest = String(k)
+		if fewest.is_empty() or posmod(roll >> 8, 100) < ORDER_JUNK:
+			caught = _junk(roll)  # (every kind has its share, or a bit of junk now and then)
+		else:
+			caught = game.items.get(StringName(fewest)) as ItemData
+			room = share - int(bag.get(fewest, 0))
 	if caught == null:
 		return BackendResult.refuse("", &"bad_request")
 	var fish: String = String(caught.id)
 	var n: int = 1 if CatchRoll.rank(caught) >= 2 or caught.catch_kind == &"junk" or order.is_empty() else 1 + posmod(roll >> 4, 2)
+	n = mini(n, room)
 	t["next"] = game.now() + int(TETSU_EVERY[clampi(level, 1, 3)] * (TETSU_OWN_SLOW if order.is_empty() else 1.0))
 	n = mini(n, TETSU_BASKET - basket_count(t))
 	var basket: Dictionary = t.get("basket", {})
@@ -242,7 +259,18 @@ func _tetsu_night(r: BackendRequest) -> BackendResult:
 ## D690 (the owner: "the player can only order what is in their collection book, and the fisherman's level decides how
 ## many kinds can be ordered at once: so the player has to fish to fill the book"): tetsu_order {part, fish: [ids]}.
 ## D755: how often (in 100) a catch is one of the chosen kinds; the rest is his usual catch.
-const ORDER_SHARE: int = 50
+const ORDER_SHARE: int = 50  # (D755: no longer used: D1161 catches only the chosen kinds)
+## D1161: how often (%) a catch for a chosen list is junk instead; and the cheap junk he brings up (never koban,
+## pearls or treasure boxes).
+const ORDER_JUNK: int = 14
+const CHEAP_JUNK: Array[String] = ["driftwood", "kelp_tangle", "old_geta", "zori", "broken_kasa", "broken_lantern", "ukidama"]
+
+
+func _junk(roll: int) -> ItemData:
+	var have: Array = CHEAP_JUNK.filter(func(id: String) -> bool: return game.items.has(StringName(id)))
+	if have.is_empty():
+		return null
+	return game.items.get(StringName(String(have[posmod(roll >> 12, have.size())]))) as ItemData
 
 
 static func tetsu_kinds(level: int) -> int:

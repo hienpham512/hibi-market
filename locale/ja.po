@@ -891,9 +891,6 @@ msgstr "作業場は順番どおりに作ります：出かける前にいくつ
 msgid "Abalone"
 msgstr "アワビ"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "釣れる魚の約半分が選んだ魚、残りはいつもの釣果です。"
-
 msgid "Aburaage"
 msgstr "油揚げ"
 
@@ -4160,6 +4157,9 @@ msgstr "隼人"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "茶碗をお店の棚に置いて守ってほしい、と彼は頼みます。彼女も一緒に、市が目覚めるのを見られるように。"
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "選んだものだけを釣ります。12匹入る籠を選んだ魚で同じ数ずつ分け、たまにガラクタも混じります。"
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "彼は場所のことで緊張しています。心配な時ほどよく食べることに、あなたは気づきます。"

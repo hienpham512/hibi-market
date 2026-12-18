@@ -891,9 +891,6 @@ msgstr "Мастерская сама идёт по очереди: постав
 msgid "Abalone"
 msgstr "Морское ушко"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "Примерно половина улова — то, что вы выбрали; остальное — его обычный улов."
-
 msgid "Aburaage"
 msgstr "Абураагэ"
 
@@ -4160,6 +4157,9 @@ msgstr "Хаято"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "Он просит хранить чашу на вашей полке, чтобы она вместе с ним смотрела, как просыпается рынок."
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "Он ловит только то, что вы выбрали, делит корзину на 12 поровну между ними, а иногда попадается хлам."
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "Он волнуется перед турниром. Вы замечаете, что от тревоги он ест ещё больше."

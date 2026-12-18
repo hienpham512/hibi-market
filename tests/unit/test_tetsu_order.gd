@@ -28,7 +28,7 @@ func _teardown() -> void:
 	UtcClock.set_shared(null)
 
 
-func test_order_is_mixed_in() -> void:
+func test_order_only_the_chosen_kinds() -> void:
 	_setup()
 	var parts: Dictionary = MarketRules.water_plots(load(MarketRules.MARKET_TERRAIN) as WorldTerrain)
 	var part: String = String(parts.keys()[0])
@@ -43,20 +43,43 @@ func test_order_is_mixed_in() -> void:
 	assert_true(not pick.is_empty(), "his water has a common fish")
 	game.lifetime["catch_" + pick] = 1
 	assert_true(backend.submit(BackendRequest.new(&"tetsu_order", {"part": part, "fish": [pick]})).accepted, "one kind ordered")
+	# (D1161: only the chosen kind, or a bit of junk; never another fish; his bag of 12 fills)
 	var chosen: int = 0
+	var junk: int = 0
 	var other: int = 0
-	for i: int in 400:  # (many catches, the bag emptied each time)
+	game.tetsu[part]["basket"] = {}
+	for i: int in 60:
 		clock.time += 61
 		game.tetsu[part]["next"] = 0
-		game.tetsu[part]["basket"] = {}
 		var r: BackendResult = backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part}))
 		if not r.accepted:
-			continue
+			break
+		var it: ItemData = game.items[StringName(String(r.data.fish))]
 		if String(r.data.fish) == pick:
-			chosen += 1
+			chosen += int(r.data.count)
+		elif it.catch_kind == &"junk":
+			junk += int(r.data.count)
 		else:
 			other += 1
-	var share: float = float(chosen) / float(maxi(1, chosen + other))
-	assert_true(other > 0, "his usual catch comes too (%d chosen, %d other)" % [chosen, other])
-	assert_true(share > 0.4 and share < 0.85, "about half or a little more is the chosen kind (%.2f)" % share)
+	assert_eq(other, 0, "never another fish")
+	assert_eq(chosen + junk, 12, "the bag fills: %d chosen, %d junk" % [chosen, junk])
+	assert_true(chosen >= 6, "mostly the chosen kind (%d)" % chosen)
+	# two kinds: an equal share each (6 and 6, less what junk takes)
+	var second: String = ""
+	for item: ItemData in game.items.values():
+		if item.kind == ItemData.Kind.FISH and String(item.water) == water and CatchRoll.rank(item) == 0 and String(item.id) != pick:
+			second = String(item.id)
+			break
+	if not second.is_empty():
+		game.lifetime["catch_" + second] = 1
+		game.tetsu[part]["level"] = 2  # (two kinds from his level 2)
+		assert_true(backend.submit(BackendRequest.new(&"tetsu_order", {"part": part, "fish": [pick, second]})).accepted, "two kinds")
+		game.tetsu[part]["basket"] = {}
+		for i: int in 60:
+			clock.time += 61
+			game.tetsu[part]["next"] = 0
+			if not backend.submit(BackendRequest.new(&"tetsu_catch", {"part": part})).accepted:
+				break
+		var bag: Dictionary = game.tetsu[part]["basket"]
+		assert_true(int(bag.get(pick, 0)) <= 6 and int(bag.get(second, 0)) <= 6, "at most 6 of each: %s" % str(bag))
 	_teardown()

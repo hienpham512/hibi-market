@@ -891,9 +891,6 @@ msgstr "Un atelier enchaîne sa file tout seul : lancez-en plusieurs avant de pa
 msgid "Abalone"
 msgstr "Ormeau"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "Environ la moitié de sa pêche est ce que vous avez choisi ; le reste, sa pêche habituelle."
-
 msgid "Aburaage"
 msgstr "Aburaage"
 
@@ -4160,6 +4157,9 @@ msgstr "Hayato"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "Il vous demande de garder le bol sur votre étagère, pour qu'elle puisse voir le marché s'éveiller avec lui."
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "Il ne pêche que ce que vous avez choisi, son panier de 12 partagé à parts égales, et de temps en temps un peu de bric-à-brac."
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "Il est nerveux à l'approche du tournoi. Vous remarquez qu'il mange encore plus quand il s'inquiète."

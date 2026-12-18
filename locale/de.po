@@ -891,9 +891,6 @@ msgstr "Eine Werkstatt arbeitet ihre Reihe selbst ab: reih mehrere ein, bevor du
 msgid "Abalone"
 msgstr "Abalone"
 
-msgid "About half of what he catches is what you chose; the rest is his usual catch."
-msgstr "Etwa die Hälfte seines Fangs ist, was du gewählt hast; der Rest ist sein üblicher Fang."
-
 msgid "Aburaage"
 msgstr "Aburaage"
 
@@ -4160,6 +4157,9 @@ msgstr "Hayato"
 
 msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
 msgstr "Er bittet dich, die Schale in deinem Regal zu verwahren, damit sie mit ihm zusehen kann, wie der Markt erwacht."
+
+msgid "He catches only what you chose, his bag of 12 shared equally between them, and now and then some junk."
+msgstr "Er fängt nur, was du gewählt hast – sein Korb mit 12 Plätzen gleich aufgeteilt –, und ab und zu etwas Kram."
 
 msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
 msgstr "Er ist nervös wegen des Turniers. Dir fällt auf, dass er noch mehr isst, wenn er sich Sorgen macht."
