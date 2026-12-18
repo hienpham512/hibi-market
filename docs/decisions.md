@@ -11474,3 +11474,11 @@ pushes it.
 The request: "the temple bell: a button on the temple". While a giant visits, clicking a temple that has a bell (the
 old temple) rings it, as the tray's bell does (same request, cooldown and push); otherwise the temple opens as before.
 Seen in the owner's town with saving off (tools/smoke/d1142_temple_bell.gd): the click rang the bell, no window opened.
+
+## D1143 — Release a giant from Settings › Developer (18 Dec 2026)
+The owner: "add an option in dev mode to release the giant to test". In the game menu, Settings › Developer (debug
+builds) now starts with "Giant spirits: release one now at the market": a strength choice (tonight's, calm, normal,
+strong), a button for tonight's giant and for each of the six, "+ its liked goods" and "Its time is up now". A giant
+button closes the menu, goes to the market and the giant comes at once (any Town level, any season or weather). The
+F8 panel and this section share EventTest.release_giant. Seen in the owner's town with saving off
+(tools/smoke/d1143_dev_giant.gd): Ōgama released from Settings came to the market.

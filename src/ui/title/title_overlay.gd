@@ -250,6 +250,8 @@ func _section(i: int, sections: Array) -> void:
 				b.focus_mode = Control.FOCUS_NONE
 				b.pressed.connect(func() -> void: open_dev_tool(path))
 				tools.add_child(b)
+			if in_game:  # (D1143: first, the giants to release)
+				_dev_giants()
 			_dev_weather_time()
 
 
@@ -300,6 +302,51 @@ func _dev_weather_time() -> void:
 	_into.add_child(state)
 	show_state.call()
 	_sec.visibility_changed.connect(func() -> void: show_state.call())
+
+
+## D1143 (the owner: "an option in dev mode to release the giant to test"): in the game, the Developer section can
+## release any giant now at the market (at a strength), give its liked goods and end its time; the menu closes so the
+## giant is seen. Uses the game's EventTest (debug builds).
+func _dev_giants() -> void:
+	var tester: Node = get_tree().root.find_child("EventTest", true, false)
+	if tester == null:
+		return
+	var said: Label = UiStyle.label("", 9, UiStyle.MUTED)
+	said.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var head: Label = UiStyle.label("Giant spirits: release one now at the market", 9, UiStyle.MUTED)
+	head.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_into.add_child(head)
+	var strength := OptionButton.new()
+	for word: String in ["Tonight's strength", "Calm", "Normal", "Strong"]:
+		strength.add_item(word)
+	strength.focus_mode = Control.FOCUS_NONE
+	_into.add_child(strength)
+	var flow := HFlowContainer.new()
+	_into.add_child(flow)
+	var ids: Array = GiantRules.giants().keys()
+	ids.sort()
+	var specs: Array = [["Tonight's giant", ""]]
+	for id: Variant in ids:
+		specs.append([GiantRules.giant_of(String(id)).display_name, String(id)])
+	for spec: Array in specs:
+		var gid: String = String(spec[1])
+		var b: Button = UiStyle.button(String(spec[0]), 9)
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(func() -> void:
+			said.text = String(await tester.call(&"release_giant", gid, strength.selected - 1))
+			queue_free())  # (the menu closes, as Resume does: the giant is seen coming)
+		flow.add_child(b)
+	var more := HFlowContainer.new()
+	_into.add_child(more)
+	for spec2: Array in [["+ its liked goods", &"giant_goods"], ["Its time is up now", &"giant_time_up"]]:
+		var method: StringName = spec2[1]
+		var b2: Button = UiStyle.button(String(spec2[0]), 9)
+		b2.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		b2.focus_mode = Control.FOCUS_NONE
+		b2.pressed.connect(func() -> void: said.text = String(await tester.call(method)))
+		more.add_child(b2)
+	_into.add_child(said)
 
 
 ## Opens a developer tool; its Back button returns to the game (the main scene).

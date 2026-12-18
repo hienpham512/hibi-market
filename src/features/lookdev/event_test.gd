@@ -71,9 +71,7 @@ func _ready() -> void:
 	giant_tools.add_child(_strength)
 	giant_tools.add_child(_button("Skip to tonight's window", _skip_to_window))
 	giant_tools.add_child(_button("+ its liked goods", _giant_goods))
-	giant_tools.add_child(_button("Its time is up now", func() -> void:
-		var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_time_up", {}))
-		_status.text = "Its time is up." if r.accepted else "No giant here now."))
+	giant_tools.add_child(_button("Its time is up now", func() -> void: _say(await giant_time_up())))
 	box.add_child(giant_tools)
 	var guards := HBoxContainer.new()
 	guards.add_child(_button("Add a test guard (free)", func() -> void: _add_guard("e02_guard_b")))
@@ -247,10 +245,24 @@ func _send_thief(kind_id: String) -> void:
 
 ## D1126: tonight's giant comes now (its window opened at once; at the market). D1130: or the one named, at any level.
 func _send_giant(which: String = "") -> void:
+	var strength: int = _strength.selected - 1 if _strength != null and _strength.selected > 0 else -1
+	_say(await release_giant(which, strength))
+
+
+func _say(text: String) -> void:
+	if _status != null and is_instance_valid(_status):
+		_status.text = text
+
+
+## D1143 (the owner: "an option in dev mode to release the giant to test"): a giant comes now, at the market, at any
+## Town level (debug builds): `which` "" tonight's, else that giant; `strength` -1 tonight's, else 0 calm, 1 normal,
+## 2 strong. The F8 panel and Settings › Developer both use it. Returns what happened, in words.
+func release_giant(which: String = "", strength: int = -1) -> String:
 	var game: GameState = play.game
 	if play.places.current != &"market":
-		_status.text = "Go to the market first."
-		return
+		play.places.switch_to(&"market")
+	if not game.giant.is_empty():
+		return "A giant is here already."
 	var ev: Node = play.get_node_or_null(^"GiantEvent")
 	if ev != null:
 		ev.set(&"test_any_level", true)  # (D1130: the test panel brings a giant at any Town level)
@@ -260,17 +272,20 @@ func _send_giant(which: String = "") -> void:
 		game.giant_night = {"day": MarketRules.game_day(game.now()), "giant": "daidarabotchi", "from": game.now(),
 			"to": game.now() + 600, "strength": 1}
 	var plan: Dictionary = GiantRules.tonight(game)
-	if plan.is_empty() or not game.giant.is_empty():
-		_status.text = "No giant can come now."
-		return
 	if not which.is_empty():
 		plan["giant"] = which
-	if _strength != null and _strength.selected > 0:  # (D1141: calm, normal or strong, as picked)
-		plan["strength"] = _strength.selected - 1
+	if strength >= 0:
+		plan["strength"] = strength
 	plan["from"] = game.now()
 	plan["to"] = game.now() + 600
 	plan.erase("came")
-	_status.text = "Tonight's giant (%s) comes now." % String(plan.giant)
+	return "%s comes now (%s)." % [String(plan.giant), String(GiantRules.STRENGTH_WORDS[int(plan.strength)])]
+
+
+## D1143: the visiting giant's time is up now.
+func giant_time_up() -> String:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_time_up", {}))
+	return "Its time is up." if r.accepted else "No giant here now."
 
 
 ## D1141: tonight's window moved to now, as it is (its giant, its strength): the arrival as the game makes it.
@@ -280,21 +295,25 @@ func _skip_to_window() -> void:
 		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
 	var plan: Dictionary = GiantRules.tonight(game)
 	if plan.is_empty():
-		_status.text = "No plan tonight (Town level %d)." % ThiefRules.config().giant_level
+		_say("No plan tonight (Town level %d)." % ThiefRules.config().giant_level)
 		return
 	var length: int = int(plan.to) - int(plan.from)
 	plan["from"] = game.now()
 	plan["to"] = game.now() + length
 	plan.erase("came")
-	_status.text = "Tonight's window is now: %s, at the market." % String(plan.giant)
+	_say("Tonight's window is now: %s, at the market." % String(plan.giant))
 
 
 ## D1141: 20 of each good tonight's (or the visiting) giant likes, into the storehouse (a debug request).
 func _giant_goods() -> void:
+	_say(await giant_goods())
+
+
+func giant_goods() -> String:
 	var game: GameState = play.game
 	var id: String = String(game.giant.get("giant", GiantRules.tonight(game).get("giant", "daidarabotchi")))
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_items", {"giant": id}))
-	_status.text = ("Added for %s: %s" % [id, ", ".join((r.data.items as Dictionary).keys())]) if r.accepted else "Could not add goods."
+	return ("Added for %s: %s" % [id, ", ".join((r.data.items as Dictionary).keys())]) if r.accepted else "Could not add goods."
 
 
 ## D1121: a guard hired at no cost (debug builds), on duty at once.
