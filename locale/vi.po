@@ -2406,6 +2406,9 @@ msgstr "Cá diếc"
 msgid "Cucumbers"
 msgstr "Dưa chuột"
 
+msgid "Custard taiyaki"
+msgstr "Bánh cá taiyaki nhân sữa trứng"
+
 msgid "Customer Book"
 msgstr "Sổ tay khách hàng"
 
@@ -3668,6 +3671,9 @@ msgstr "Bể cá vàng"
 
 msgid "Goldfish scooping"
 msgstr "Vớt cá vàng"
+
+msgid "Goma dango"
+msgstr "Dango mè đen"
 
 msgid "Good feed"
 msgstr "Thức ăn tốt"
@@ -5163,6 +5169,9 @@ msgstr "Matcha"
 msgid "Matcha latte"
 msgstr "Matcha latte"
 
+msgid "Matcha taiyaki"
+msgstr "Bánh cá taiyaki matcha"
+
 msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
 msgstr "Đồ trang trí hợp nhau thành bộ và có thưởng: xem Bộ trang trí trong menu Thêm của Xây ở chợ."
 
@@ -5261,6 +5270,9 @@ msgstr "Thiếu %s ×%d"
 
 msgid "Missing ingredients in the storehouse."
 msgstr "Kho thiếu nguyên liệu."
+
+msgid "Mitarashi dango"
+msgstr "Dango mitarashi"
 
 msgid "Mochi"
 msgstr "Bánh mochi"

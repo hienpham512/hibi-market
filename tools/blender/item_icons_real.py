@@ -7566,6 +7566,79 @@ def higasa_i():
     _umbrella("higasa", rgb(226, 130, 156), rgb(252, 248, 244), 10471, janome=True)
 
 
+# --- D1105: the dango café's and the taiyaki stall's new dishes ------------------------------------------------------
+
+def mitarashi_dango_i():
+    """Mitarashi dango: four toasted rice dumplings on a skewer, scorched at their tops, under a glossy amber soy
+    glaze running down them, on a white plate."""
+    rnd = _plant_start(11051)
+    z = plate(0.17, GLAZE_WHITE)
+    skewer((-0.2, 0.0, z + 0.035), (0.2, 0.0, z + 0.035))
+    for i in range(4):
+        x = -0.11 + i * 0.07
+        b = ball(f"Dango{i}", 0.04, (x, 0.0, z + 0.04), rgb(236, 214, 170), sc=(0.92, 1.0, 0.95), bump=0.012, seed=i)
+        pat(b, "char", f=80.0, charc=(0.55, 0.32, 0.14))
+        g = ball(f"Glaze{i}", 0.0425, (x, 0.0, z + 0.042), rgb(128, 62, 20), sc=(0.94, 1.02, 0.93), bump=0.025, seed=i + 9)
+        pat(g, "mottle", amp=0.18, f=45.0)
+    pool = ball("GlazePool", 0.09, (0.01, 0.025, z + 0.003), rgb(118, 56, 18), sc=(1.5, 0.45, 0.03), bump=0.06, seed=4)
+    pat(pool, "mottle", amp=0.15, f=30.0)
+    pat(skewer_part(), "grain", axis="x")
+    _plant_finish("mitarashi_dango")
+
+
+def goma_dango_i():
+    """Goma dango: three dumplings rolled in black sesame paste, flecked with seeds, on a skewer on a red lacquer
+    plate."""
+    rnd = _plant_start(11052)
+    z = plate(0.16, LACQUER_RED)
+    skewer((-0.17, 0.0, z + 0.035), (0.17, 0.0, z + 0.035))
+    for i in range(3):
+        b = ball(f"Dango{i}", 0.046, (-0.09 + i * 0.088, 0.0, z + 0.042), rgb(58, 54, 54), sc=(0.92, 1.0, 0.95), bump=0.015, seed=i)
+        pat(b, "speckle", f=700.0, dark=(0.86, 0.82, 0.74))  # (the seeds, pale on the dark paste)
+    pat(skewer_part(), "grain", axis="x")
+    _plant_finish("goma_dango")
+
+
+def _taiyaki_body(name, back, belly, fin, z, x=0.0, rot=0.0):
+    b = fish(name, length=0.24, height=0.12, back=back, belly=belly, fin=fin, z=0.0, flat=0.024, tail=0.8)
+    pat(b, "scales", f=70.0, mid=999.0)
+    for o, _ in cp.PARTS:
+        if o.name.startswith((name, "Tail", "Dorsal", "Anal", "Iris", "Pupil", "Glint", "Pectoral")) and o.get("_tb") is None:
+            o["_tb"] = 1
+            o.rotation_euler = (math.pi / 2, 0, rot)
+            o.location.z += z + 0.025
+            o.location.x += x
+            if not o.name.startswith(("Iris", "Pupil", "Glint", name)):
+                pat(o, "char", f=60.0, charc=(0.5, 0.28, 0.1))
+    return b
+
+
+def custard_taiyaki_i():
+    """Custard taiyaki: a pale golden fish-shaped cake, and its head broken off beside it, the thick yellow custard
+    showing inside."""
+    rnd = _plant_start(11053)
+    z = plate(0.17, GLAZE_WHITE)
+    _taiyaki_body("Taiyaki", rgb(206, 140, 60), rgb(236, 196, 120), rgb(214, 156, 80), z, x=-0.03)
+    crust = ball("Crust", 0.06, (0.08, -0.075, z + 0.012), rgb(212, 146, 64), sc=(1.0, 0.85, 0.32), bump=0.04)
+    pat(crust, "char", f=60.0, charc=(0.5, 0.28, 0.1))
+    c = ball("Custard", 0.05, (0.08, -0.075, z + 0.028), rgb(250, 210, 92), sc=(0.85, 0.7, 0.28), bump=0.05, seed=3)
+    pat(c, "mottle", amp=0.08, f=60.0)
+    _plant_finish("custard_taiyaki")
+
+
+def matcha_taiyaki_i():
+    """Matcha taiyaki: a fish-shaped cake of green tea batter, its scales toasted darker, dusted with matcha, on a
+    dark plate."""
+    rnd = _plant_start(11054)
+    z = plate(0.17, LACQUER_BLACK)
+    _taiyaki_body("Taiyaki", rgb(104, 132, 54), rgb(156, 178, 88), rgb(120, 146, 64), z)
+    _plant_finish("matcha_taiyaki")
+
+
+ALL.update({"mitarashi_dango": mitarashi_dango_i, "goma_dango": goma_dango_i, "custard_taiyaki": custard_taiyaki_i,
+            "matcha_taiyaki": matcha_taiyaki_i})
+
+
 ALL.update({"ebi_gyoza": ebi_gyoza_i, "harumaki": harumaki_i, "ichigo_kakigori": ichigo_kakigori_i, "uji_kintoki": uji_kintoki_i,
             "furofuki_daikon": furofuki_daikon_i, "mochi_kinchaku": mochi_kinchaku_i, "hiroshimayaki": hiroshimayaki_i,
             "monjayaki": monjayaki_i, "ikayaki": ikayaki_i, "akashiyaki": akashiyaki_i, "ebi_tempura": ebi_tempura_i,

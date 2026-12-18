@@ -10981,3 +10981,17 @@ place when the player has the kokorozuke for a packet, and _seeds_to_buy offers 
 corner (_buy_rare_seeds, shared with D1103's priority path), with a notice of what it cost. He never picks a rare crop
 at random for an empty plot (that is still the cheapest coin crop). Checked on the owner's save
 (tools/smoke/d1104_rare_rebuy.gd: no priority, no seeds: two packets bought, every paddy kept in golden rice). Tests pass.
+
+## D1105 — The dango café and the taiyaki stall get three dishes each (18 Dec 2026)
+The owner: "the dango café sells only 1 item? check all the shops with fewer than 3 items and add more". D1045 counted
+a cooking shop's family goods, but a shop that cooks (StallKitchen.recipes_for not empty) sells only its own dishes.
+Counted that way, every shop type now: two were under three, the dango café (dango) and the taiyaki stall (taiyaki).
+New dishes, made at the stall as they sell from farm goods (never another shop's: D1050), about 1.35× their goods:
+- Dango café: Mitarashi dango (rice ×2, soy sauce) 75, level 4; Goma dango (rice ×2, sesame ×2) 105, level 6 (not a
+  hanami dango: the plain dango's picture already is one).
+- Taiyaki stall: Custard taiyaki (wheat ×2, eggs ×2, milk) 115, level 5; Matcha taiyaki (wheat ×2, sweet bean paste,
+  matcha) 230, level 7.
+Data in data/items, data/recipes and tools/data/economy_data.py; full-art pictures in item_icons_real.py (D1105
+section; rendered with tools/capture_icons.sh, reviewed beside their siblings: docs/screenshots/d1105_new_dishes.png,
+local) and line icons in tools/ui/line_icons.py; names in 9 languages. Seen in the owner's dango café
+(tools/smoke/d1105_dango_cafe.gd). Tests pass.

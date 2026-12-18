@@ -140,6 +140,10 @@ PRODUCTS = [
     ("ichigo_kakigori", "Strawberry kakigōri", 155, (0.95, 0.45, 0.52), 5, "kakigori"),  # D1045
     ("uji_kintoki", "Uji kintoki", 75, (0.50, 0.68, 0.36), 4, "kakigori"),  # D1045
     ("furofuki_daikon", "Furofuki daikon", 70, (0.92, 0.86, 0.70), 5, "oden"),  # D1045
+    ("mitarashi_dango", "Mitarashi dango", 75, (0.78, 0.52, 0.24), 4, "sweets"),  # D1105
+    ("goma_dango", "Goma dango", 105, (0.26, 0.24, 0.24), 5, "sweets"),  # D1105
+    ("custard_taiyaki", "Custard taiyaki", 115, (0.92, 0.74, 0.36), 5, "sweets"),  # D1105
+    ("matcha_taiyaki", "Matcha taiyaki", 230, (0.50, 0.62, 0.30), 7, "sweets"),  # D1105
     ("mochi_kinchaku", "Mochi kinchaku", 145, (0.80, 0.60, 0.32), 5, "oden"),  # D1045
     ("hiroshimayaki", "Hiroshima okonomiyaki", 125, (0.72, 0.48, 0.26), 6, "okonomiyaki"),  # D1045
     ("monjayaki", "Monjayaki", 80, (0.78, 0.62, 0.40), 6, "okonomiyaki"),  # D1045
@@ -418,6 +422,10 @@ RECIPES = [
     ("ichigo_kakigori", "", {"strawberry": 2}, "ichigo_kakigori", 25, 8, "kakigori"),  # D1045
     ("uji_kintoki", "", {"tea_leaves": 1, "azuki": 1, "milk": 1}, "uji_kintoki", 25, 5, "kakigori"),  # D1045
     ("furofuki_daikon", "", {"daikon": 2, "miso": 1}, "furofuki_daikon", 50, 4, "oden"),  # D1045
+    ("mitarashi_dango", "", {"rice": 2, "soy_sauce": 1}, "mitarashi_dango", 40, 4, "dango_cafe"),  # D1105
+    ("goma_dango", "", {"rice": 2, "sesame": 2}, "goma_dango", 45, 6, "dango_cafe"),  # D1105
+    ("custard_taiyaki", "", {"wheat": 2, "egg": 2, "milk": 1}, "custard_taiyaki", 60, 5, "taiyaki_stall"),  # D1105
+    ("matcha_taiyaki", "", {"wheat": 2, "anko": 1, "matcha": 1}, "matcha_taiyaki", 70, 7, "taiyaki_stall"),  # D1105
     ("mochi_kinchaku", "", {"aburaage": 1, "rice": 2}, "mochi_kinchaku", 50, 5, "oden"),  # D1045
     ("hiroshimayaki", "", {"wheat": 1, "cabbage": 2, "noodle_dough": 1, "egg": 1}, "hiroshimayaki", 55, 7, "okonomiyaki"),  # D1045
     ("monjayaki", "", {"wheat": 1, "cabbage": 1, "ika": 1}, "monjayaki", 45, 8, "okonomiyaki"),  # D1045

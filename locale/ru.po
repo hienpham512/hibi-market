@@ -2406,6 +2406,9 @@ msgstr "Карась"
 msgid "Cucumbers"
 msgstr "Огурцы"
 
+msgid "Custard taiyaki"
+msgstr "Тайяки с заварным кремом"
+
 msgid "Customer Book"
 msgstr "Книга гостей"
 
@@ -3668,6 +3671,9 @@ msgstr "Аквариум с золотыми рыбками"
 
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
+
+msgid "Goma dango"
+msgstr "Кунжутные данго"
 
 msgid "Good feed"
 msgstr "Хороший корм"
@@ -5163,6 +5169,9 @@ msgstr "Матча"
 msgid "Matcha latte"
 msgstr "Матча-латте"
 
+msgid "Matcha taiyaki"
+msgstr "Тайяки с матча"
+
 msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
 msgstr "Подходящие украшения составляют набор и дают бонус: см. «Наборы» в меню «Ещё» режима «Строить» на рынке."
 
@@ -5261,6 +5270,9 @@ msgstr "Не хватает: %s ×%d"
 
 msgid "Missing ingredients in the storehouse."
 msgstr "На складе не хватает продуктов."
+
+msgid "Mitarashi dango"
+msgstr "Митараси-данго"
 
 msgid "Mochi"
 msgstr "Моти"

@@ -2406,6 +2406,9 @@ msgstr "Carpín"
 msgid "Cucumbers"
 msgstr "Pepinos"
 
+msgid "Custard taiyaki"
+msgstr "Taiyaki de crema pastelera"
+
 msgid "Customer Book"
 msgstr "Libro de clientes"
 
@@ -3668,6 +3671,9 @@ msgstr "Pecera"
 
 msgid "Goldfish scooping"
 msgstr "Pesca de peces de colores"
+
+msgid "Goma dango"
+msgstr "Dango de sésamo negro"
 
 msgid "Good feed"
 msgstr "Buen pienso"
@@ -5163,6 +5169,9 @@ msgstr "Matcha"
 msgid "Matcha latte"
 msgstr "Matcha latte"
 
+msgid "Matcha taiyaki"
+msgstr "Taiyaki de matcha"
+
 msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
 msgstr "Las decoraciones a juego forman un conjunto y dan bonificación: mira Conjuntos en el menú Más de Construir, en el mercado."
 
@@ -5261,6 +5270,9 @@ msgstr "Falta %s ×%d"
 
 msgid "Missing ingredients in the storehouse."
 msgstr "Faltan ingredientes en el almacén."
+
+msgid "Mitarashi dango"
+msgstr "Dango mitarashi"
 
 msgid "Mochi"
 msgstr "Mochi"

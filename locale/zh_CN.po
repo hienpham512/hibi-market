@@ -2406,6 +2406,9 @@ msgstr "鲫鱼"
 msgid "Cucumbers"
 msgstr "黄瓜"
 
+msgid "Custard taiyaki"
+msgstr "奶黄鲷鱼烧"
+
 msgid "Customer Book"
 msgstr "客人图鉴"
 
@@ -3668,6 +3671,9 @@ msgstr "金鱼缸"
 
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
+
+msgid "Goma dango"
+msgstr "芝麻团子"
 
 msgid "Good feed"
 msgstr "好饲料"
@@ -5163,6 +5169,9 @@ msgstr "抹茶"
 msgid "Matcha latte"
 msgstr "抹茶拿铁"
 
+msgid "Matcha taiyaki"
+msgstr "抹茶鲷鱼烧"
+
 msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
 msgstr "成套的装饰能组成套装并有加成：在集市“建造”的“更多”菜单里查看装饰套装。"
 
@@ -5261,6 +5270,9 @@ msgstr "缺少%s ×%d"
 
 msgid "Missing ingredients in the storehouse."
 msgstr "仓库里的材料不够。"
+
+msgid "Mitarashi dango"
+msgstr "御手洗团子"
 
 msgid "Mochi"
 msgstr "麻糬"

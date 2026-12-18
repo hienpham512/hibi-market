@@ -2406,6 +2406,9 @@ msgstr "フナ"
 msgid "Cucumbers"
 msgstr "きゅうり"
 
+msgid "Custard taiyaki"
+msgstr "カスタードたい焼き"
+
 msgid "Customer Book"
 msgstr "お客さま図鑑"
 
@@ -3668,6 +3671,9 @@ msgstr "金魚鉢"
 
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
+
+msgid "Goma dango"
+msgstr "ごま団子"
 
 msgid "Good feed"
 msgstr "良い飼料"
@@ -5163,6 +5169,9 @@ msgstr "抹茶"
 msgid "Matcha latte"
 msgstr "抹茶ラテ"
 
+msgid "Matcha taiyaki"
+msgstr "抹茶たい焼き"
+
 msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
 msgstr "そろいの飾りはセットになりボーナスがあります：市場の「建てる」の「その他」メニューで飾りセットを見ましょう。"
 
@@ -5261,6 +5270,9 @@ msgstr "%s が%d足りない"
 
 msgid "Missing ingredients in the storehouse."
 msgstr "蔵に材料が足りません。"
+
+msgid "Mitarashi dango"
+msgstr "みたらし団子"
 
 msgid "Mochi"
 msgstr "餅"
