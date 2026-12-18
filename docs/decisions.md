@@ -11223,3 +11223,24 @@ highlighted".
 - Thief state keys written as plain strings (thief["away"]...), as every saved key is.
 Seen on the owner's save (tools/smoke/d1123_away_probe.gd): an away theft at the farm with its notice, the notice
 taking the player to the market, the thief there running with its time restarted and its plate. Tests: 496 passed.
+
+## D1124 — Thieves' bags: opened by the player, claimed at guard posts (18 Dec 2026)
+The owner: "when a guard catches the thief, the bag reward is claimed at the guard post; if the player catches them,
+a pop-up bag: click Open, then ✕ or Esc closes it; a click outside does not close it"; then "the modals never off the
+screen, the bag like the Japanese reward pack, a section in the guard post to claim the bags, and in the guards'
+list the ones to hire on top, the other guards at the bottom".
+- Rules: a catch makes a bag (GameState.thief_bags: id, post, kind, stolen, manual, by, at) and gives nothing yet;
+  thief_bag_open {id} gives the stolen goods back, the loot and +1 item for a manual catch, exactly once. A guard's
+  catch puts the bag at that guard's post; the player's at the town's post (the bansho) until opened. A post that is
+  gone: its bags at the town's post (bags_at).
+- The player's catch: the bag pops up (ThiefBagCard, one at a time): the reward pack's look (PackCard: coloured edge
+  and glow, the glowing bundle, the Japanese celebration on Open, the money on one line, the goods as tiles with names
+  three or four to a row, scrolling when many: never off the screen). Open, then ✕ or Esc; the shade takes clicks
+  without closing. Closed unopened, it says where the bag waits.
+- Guards' catch: "<guard> caught the <thief>! Its bag is at <post>." (the notice opens that post on its bags tab).
+- Guard posts (built ones and the bansho) gain a "Thieves' bags" tab with a count: each bag, who caught it and when,
+  Claim (the same card). The Guards tab: this post's guards, then the guards to hire (when there is room), then the
+  other guards at the bottom.
+Seen on the owner's save (tools/smoke/d1124_bag_probe.gd): the card before and after Open, a click outside ignored,
+Esc closing it, a guard's bag at the bansho's tab, claimed through the card. Tests: 496 passed. The owner's save: two
+bags left waiting at the bansho from the probe, and its six guards put back four at the bansho, two at Guard post 1.

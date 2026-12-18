@@ -296,11 +296,23 @@ func _away_guard_catch(by: Array[String]) -> void:
 	if not r.accepted:
 		return
 	play._sound(&"fanfare")
-	play._reward_card(r.data.get("got", []), tr("Thief caught!"))
+	_told_bag_at_post(by, r.data.bag as Dictionary, k)
+
+
+## D1124: the player caught it: the bag pops up to be opened (one pop-up at a time); closed unopened, it waits at the
+## town's guard post.
+func _bag_card(bag_id: String, thief_name: String) -> void:
+	play.open_thief_bag(bag_id, thief_name, play.post_name(ThiefRules.post_of(play.game, "guard")))
+
+
+## D1124: guards caught it: its bag waits at their post; the notice opens that post's window.
+func _told_bag_at_post(by: Array, bag: Dictionary, k: ThiefData) -> void:
 	var names: Array[String] = []
-	for w: String in by:
-		names.append(play.game.staff_name(w))
-	play.notify("thief", tr("%s caught the %s!") % [", ".join(names), tr(k.display_name) if k != null else ""])
+	for w: Variant in by:
+		names.append(play.game.staff_name(String(w)))
+	var post: String = String(bag.get("post", ""))
+	play.notify("thief", tr("%s caught the %s! Its bag is at %s.") % [", ".join(names), tr(k.display_name) if k != null else "",
+		play.post_name(post)], func() -> void: play.open_post(post))
 
 
 ## D1123: the player left the market mid-chase: the thief is no longer shown (it stays on record and runs on).
@@ -600,9 +612,8 @@ func _caught() -> void:
 	thief.play_action(&"give_up")
 	_drop_bag()
 	play._sound(&"fanfare")
-	var got: Array = r.data.get("got", [])
-	play._reward_card(got, tr("Thief caught!"))
 	play.notify("thief", tr("You caught the %s!") % tr(kind.display_name))
+	_bag_card(String((r.data.bag as Dictionary).id), tr(kind.display_name))
 
 
 ## D1118: guards got to it: the catch asked for in their names; the net, the grab, the bag and the card.
@@ -619,11 +630,7 @@ func _caught_by(by: Array) -> void:
 	thief.play_action(&"give_up")
 	_drop_bag()
 	play._sound(&"fanfare")
-	play._reward_card(r.data.get("got", []), tr("Thief caught!"))
-	var names: Array[String] = []
-	for w: Variant in by:
-		names.append(play.game.staff_name(String(w)))
-	play.notify("thief", tr("%s caught the %s!") % [", ".join(names), tr(kind.display_name)])
+	_told_bag_at_post(by, r.data.bag as Dictionary, kind)
 
 
 func _escaped() -> void:

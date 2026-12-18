@@ -195,14 +195,17 @@ msgstr "Ferme de %s"
 msgid "%s Market"
 msgstr "Marché de %s"
 
+msgid "%s ago"
+msgstr "il y a %s"
+
 msgid "%s brought you a gift: %s"
 msgstr "%s vous a apporté un cadeau : %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s est venu à la boutique d'import et demande %d %s"
 
-msgid "%s caught the %s!"
-msgstr "%s a attrapé : %s !"
+msgid "%s caught the %s! Its bag is at %s."
+msgstr "%s a attrapé : %s ! Son sac est à %s."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s a perdu quelque chose : %s. Ça brille là où c'est tombé."
@@ -326,6 +329,9 @@ msgstr "%s a atteint sa limite (%d) : retiré de la liste des aides."
 
 msgid "%s reward!"
 msgstr "Récompense du %s !"
+
+msgid "%s seeds"
+msgstr "Graines de %s"
 
 msgid "%s sell for more today."
 msgstr "%s se vendent plus cher aujourd'hui."
@@ -5700,6 +5706,9 @@ msgstr "Plus de graines de %s"
 msgid "No %s to feed them: %s"
 msgstr "Pas de %s pour les nourrir : %s"
 
+msgid "No bags waiting."
+msgstr "Aucun sac en attente."
+
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "Aucune créature dans l'entrepôt : attrapez insectes et lièvres en forêt et sur la montagne (le filet, le piège)."
 
@@ -5894,6 +5903,9 @@ msgstr "Pas encore rencontré"
 
 msgid "Not now"
 msgstr "Pas maintenant"
+
+msgid "Not opened, it waits at %s."
+msgstr "S'il n'est pas ouvert, il attend à %s."
 
 msgid "Not possible right now."
 msgstr "Impossible pour le moment."
@@ -8412,6 +8424,9 @@ msgstr "Ce magasin a tous les vendeurs possibles : améliorez-le pour en avoir p
 msgid "The %s got away with %d goods."
 msgstr "%s s'est enfui avec %d marchandises."
 
+msgid "The %s's bag"
+msgstr "Le sac de : %s"
+
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s : s'achète à la boutique de Tama (Enclos), se place avec Construire"
 
@@ -8769,6 +8784,9 @@ msgstr "La cloche du temple"
 msgid "The temple gate"
 msgstr "La porte du temple"
 
+msgid "The thief's bag"
+msgstr "Le sac du voleur"
+
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "L'échange de verre de mer au guichet : du verre de mer contre les produits de l'île."
 
@@ -8882,6 +8900,9 @@ msgstr "Voleurs"
 
 msgid "Thieves caught"
 msgstr "Voleurs attrapés"
+
+msgid "Thieves' bags"
+msgstr "Sacs de voleurs"
 
 msgid "Things ready on the farm"
 msgstr "Prêt à la ferme"
@@ -9636,6 +9657,9 @@ msgstr "Quand le navire marchand est au port, achetez ses marchandises."
 msgid "When the trade ship is in port, load its crates (Orders, Ships)."
 msgstr "Quand le navire marchand est au port, chargez ses caisses (Commandes, Navires)."
 
+msgid "When this post's guards catch a thief, its bag waits here for you."
+msgstr "Quand les gardes de ce poste attrapent un voleur, son sac vous attend ici."
+
 msgid "Where it is made"
 msgstr "Où le fabriquer"
 
@@ -10062,6 +10086,12 @@ msgstr "care"
 msgid "catch_rare"
 msgstr "catch_rare"
 
+msgid "caught by %s"
+msgstr "attrapé par %s"
+
+msgid "caught by you"
+msgstr "attrapé par vous"
+
 msgid "charms"
 msgstr "amulettes"
 
@@ -10466,6 +10496,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s : %s"
+
+msgid "✕ or Esc to close"
+msgstr "✕ ou Échap pour fermer"
 
 msgid "ひびの市"
 msgstr "ひびの市"

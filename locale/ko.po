@@ -195,14 +195,17 @@ msgstr "%s 농장"
 msgid "%s Market"
 msgstr "%s 시장"
 
+msgid "%s ago"
+msgstr "%s 전"
+
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s 님이 수입품 가게에 와서 %d개의 %s을(를) 찾습니다"
 
-msgid "%s caught the %s!"
-msgstr "%s이(가) %s을(를) 잡았어요!"
+msgid "%s caught the %s! Its bag is at %s."
+msgstr "%s이(가) %s을(를) 잡았어요! 자루는 %s에 있어요."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고 있어요."
@@ -326,6 +329,9 @@ msgstr "%s 한도(%d) 도달: 일꾼 우선 목록에서 빠졌어요."
 
 msgid "%s reward!"
 msgstr "%s 보상!"
+
+msgid "%s seeds"
+msgstr "%s 씨앗"
 
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
@@ -5700,6 +5706,9 @@ msgstr "%s 씨앗이 다 떨어졌습니다"
 msgid "No %s to feed them: %s"
 msgstr "먹일 %s이(가) 없어요: %s"
 
+msgid "No bags waiting."
+msgstr "기다리는 자루가 없어요."
+
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "창고에 생물이 없어요: 숲과 산에서 벌레와 산토끼를 잡으세요(그물, 덫)."
 
@@ -5894,6 +5903,9 @@ msgstr "아직 만나지 못함"
 
 msgid "Not now"
 msgstr "나중에"
+
+msgid "Not opened, it waits at %s."
+msgstr "열지 않으면 %s에서 기다려요."
 
 msgid "Not possible right now."
 msgstr "지금은 할 수 없어요."
@@ -8412,6 +8424,9 @@ msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어�
 msgid "The %s got away with %d goods."
 msgstr "%s이(가) 물건 %d개를 가지고 도망쳤어요."
 
+msgid "The %s's bag"
+msgstr "%s의 자루"
+
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: 타마의 농장 가게(동물 우리)에서 사서 짓기로 놓습니다"
 
@@ -8769,6 +8784,9 @@ msgstr "절의 종"
 msgid "The temple gate"
 msgstr "절의 문"
 
+msgid "The thief's bag"
+msgstr "도둑의 자루"
+
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "매표소의 바다 유리 교환: 바다 유리를 섬의 상품과 바꿔요."
 
@@ -8882,6 +8900,9 @@ msgstr "도둑"
 
 msgid "Thieves caught"
 msgstr "잡은 도둑"
+
+msgid "Thieves' bags"
+msgstr "도둑의 자루"
 
 msgid "Things ready on the farm"
 msgstr "농장에서 준비된 것"
@@ -9636,6 +9657,9 @@ msgstr "무역선이 입항하면 그 물건을 사세요."
 msgid "When the trade ship is in port, load its crates (Orders, Ships)."
 msgstr "무역선이 입항하면 상자를 실으세요 (주문 · 배)."
 
+msgid "When this post's guards catch a thief, its bag waits here for you."
+msgstr "이 번소의 경비가 도둑을 잡으면 그 자루가 여기서 기다려요."
+
 msgid "Where it is made"
 msgstr "만드는 곳"
 
@@ -10062,6 +10086,12 @@ msgstr "care"
 msgid "catch_rare"
 msgstr "catch_rare"
 
+msgid "caught by %s"
+msgstr "%s이(가) 잡음"
+
+msgid "caught by you"
+msgstr "직접 잡음"
+
 msgid "charms"
 msgstr "부적"
 
@@ -10466,6 +10496,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕ or Esc to close"
+msgstr "✕ 또는 Esc로 닫기"
 
 msgid "ひびの市"
 msgstr "ひびの市"

@@ -7,8 +7,8 @@ extends RefCounted
 ##   thief_steal {}           it takes up to its steal_max goods from that stall's shelf (that stall only)
 ##   thief_click {}           a click on it: the catch meter fills by one
 ##   thief_caught {by}        the meter full (by: [] the player) or caught by guards (by: their staff keys, D1118):
-##                            the stolen goods back to the storehouse, its bag (loot), +1 item for a manual catch;
-##                            granted exactly once
+##                            its bag is made (D1124: at the catching guard's post, or the town's post)
+##   thief_bag_open {id}      a bag opened: the stolen goods back, the loot, +1 item for a manual catch; once
 ##   thief_escaped {left}     its time is up (or the player left the market): what it stole is gone
 ##   thief_tidy {}            the game started with a thief recorded (it was closed mid-chase): no offline losses, the
 ##                            goods go back and the thief is gone
@@ -38,7 +38,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"thief_plan", &"thief_come", &"thief_steal", &"thief_click", &"thief_caught",
-			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard", &"thief_arrive"]:
+			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard", &"thief_arrive", &"thief_bag_open"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -217,25 +217,63 @@ func _thief_caught(r: BackendRequest) -> BackendResult:
 		for w: Variant in by:
 			if not near.has(String(w)):
 				return BackendResult.refuse("", &"bad_request")
-	var got: Array = []  # ([kind, id, n] as the reward card reads them)
-	for k: Variant in game.thief.stolen:  # (the stolen goods back, into the storehouse)
-		game.add_item(StringName(String(k)), int(game.thief.stolen[k]))
-		got.append(["item", String(k), int(game.thief.stolen[k])])
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("loot:%s:%d" % [String(kind.id), game.now()])
-	for _i: int in kind.loot_rolls:
-		_grant(_roll(kind, rng), rng, got)
-	for _i: int in (MANUAL_BONUS if by.is_empty() else 0):  # (a manual catch: +1 item, so clicking stays worth it)
-		var bonus: Dictionary = {"kind": "item", "min": 1, "max": 1, "pool": "material", "tier": "good"}
-		_grant(bonus, rng, got)
+	# D1124 (the owner: "when a guard catches the thief, its bag is claimed at the guard post; caught by the player, a
+	# pop-up bag to open"): the catch makes a bag; what is in it (the stolen goods back and the loot) is given when it
+	# is opened (thief_bag_open), exactly once. A guard's catch: at that guard's post; the player's: at the town's post
+	# until the pop-up opens it.
+	var post: String = post_of(game, String(game.staff[String(by[0])].job)) if not by.is_empty() else post_of(game, "guard")
+	var bag: Dictionary = {"id": "bag%d" % game.next_uid, "post": post, "kind": String(kind.id),
+		"stolen": (game.thief.stolen as Dictionary).duplicate(), "manual": by.is_empty(), "by": by.duplicate(), "at": game.now()}
+	game.next_uid += 1
+	game.thief_bags.append(bag)
 	game.record(&"thief_caught")
 	game.record(StringName("thief_caught_" + String(kind.id)))
 	if not by.is_empty():
 		game.record(&"thief_caught_by_guard")
-	var out: Dictionary = {"kind": String(kind.id), "got": _merge(got), "by": by}
+	var out: Dictionary = {"kind": String(kind.id), "bag": bag.duplicate(true), "by": by}
 	game.thief = {}
 	game.notify()
 	return BackendResult.accept("", out)
+
+
+## D1124: a thief's bag opened (in the pop-up, or claimed at a guard post): the stolen goods back into the storehouse,
+## its kind's loot, +1 item when the player caught it; the bag is gone.
+func _thief_bag_open(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	var bag: Dictionary = {}
+	for b: Variant in game.thief_bags:
+		if String((b as Dictionary).get("id", "")) == id:
+			bag = b
+	if bag.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	var kind: ThiefData = kind_of(String(bag.kind))
+	var got: Array = []  # ([kind, id, n] as the reward card reads them)
+	for k: Variant in bag.stolen:  # (the stolen goods back, into the storehouse)
+		game.add_item(StringName(String(k)), int(bag.stolen[k]))
+		got.append(["item", String(k), int(bag.stolen[k])])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("loot:%s:%s:%d" % [String(bag.kind), id, int(bag.at)])
+	if kind != null:
+		for _i: int in kind.loot_rolls:
+			_grant(_roll(kind, rng), rng, got)
+	if bool(bag.get("manual", false)):  # (a manual catch: +1 item, so clicking stays worth it)
+		_grant({"kind": "item", "min": 1, "max": 1, "pool": "material", "tier": "good"}, rng, got)
+	game.thief_bags.erase(bag)
+	game.notify()
+	return BackendResult.accept("", {"got": _merge(got), "kind": String(bag.kind)})
+
+
+## D1124: the bags waiting at a post (a post that is gone: the town's).
+static func bags_at(state: GameState, uid: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for b: Variant in state.thief_bags:
+		var bag: Dictionary = b
+		var at: String = String(bag.get("post", ""))
+		if job_for_post(state, at).is_empty():
+			at = post_of(state, "guard")
+		if at == uid:
+			out.append(bag)
+	return out
 
 
 func _thief_escaped(r: BackendRequest) -> BackendResult:

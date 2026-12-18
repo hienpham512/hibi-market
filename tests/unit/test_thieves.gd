@@ -93,10 +93,18 @@ func test_steal_caught_once() -> void:
 	assert_eq(int(game.thief.clicks), kind.clicks, "the meter full")
 	var r: BackendResult = _ask(&"thief_caught")
 	assert_true(r.accepted, "caught")
-	assert_true(game.count(&"daikon") >= before + taken, "the stolen goods back in the storehouse")
-	assert_true((r.data.got as Array).size() >= 2, "the goods and its bag")
 	assert_true(game.thief.is_empty(), "gone")
-	assert_eq(_ask(&"thief_caught").error, &"bad_request", "granted exactly once")
+	assert_eq(_ask(&"thief_caught").error, &"bad_request", "caught once")
+	assert_eq(game.count(&"daikon"), before, "nothing given before the bag is opened (D1124)")
+	var bag: Dictionary = r.data.bag
+	assert_true(bool(bag.manual), "the player's catch")
+	assert_eq(String(bag.post), "f1", "kept at the town's post until opened")
+	var o: BackendResult = _ask(&"thief_bag_open", {"id": String(bag.id)})
+	assert_true(o.accepted, "opened")
+	assert_true(game.count(&"daikon") >= before + taken, "the stolen goods back in the storehouse")
+	assert_true((o.data.got as Array).size() >= 2, "the goods and its loot")
+	assert_eq(_ask(&"thief_bag_open", {"id": String(bag.id)}).error, &"bad_request", "opened exactly once")
+	assert_true(game.thief_bags.is_empty(), "no bag left")
 	_teardown()
 
 
@@ -143,7 +151,9 @@ func test_guards_catch() -> void:  # (D1118)
 	var r: BackendResult = _ask(&"thief_caught", {"by": ["e02_guard_b"]})
 	assert_true(r.accepted, "caught by the guard without clicks")
 	assert_eq((r.data.by as Array).size(), 1, "in the guard's name")
-	assert_true(game.thief.is_empty(), "granted once")
+	assert_true(game.thief.is_empty(), "caught once")
+	assert_eq(ThiefRules.bags_at(game, "f1").size(), 1, "its bag waits at the guard's post (D1124)")
+	assert_false(bool((r.data.bag as Dictionary).manual), "no manual bonus")
 	_teardown()
 
 

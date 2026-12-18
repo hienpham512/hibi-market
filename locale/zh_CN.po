@@ -195,14 +195,17 @@ msgstr "%s农场"
 msgid "%s Market"
 msgstr "%s市集"
 
+msgid "%s ago"
+msgstr "%s前"
+
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s来到进口商店，想要%d个%s"
 
-msgid "%s caught the %s!"
-msgstr "%s抓住了%s！"
+msgid "%s caught the %s! Its bag is at %s."
+msgstr "%s抓住了%s！袋子在%s。"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s掉了东西：%s。它在掉落的地方发着光。"
@@ -326,6 +329,9 @@ msgstr "%s 已达上限（%d）：已从帮手优先列表移除。"
 
 msgid "%s reward!"
 msgstr "%s奖励！"
+
+msgid "%s seeds"
+msgstr "%s种子"
 
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
@@ -5700,6 +5706,9 @@ msgstr "%s种子用完了"
 msgid "No %s to feed them: %s"
 msgstr "没有%s可以喂：%s"
 
+msgid "No bags waiting."
+msgstr "没有等待的袋子。"
+
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "仓库里没有生物：去森林和山里捕虫和野兔（网、陷阱）。"
 
@@ -5894,6 +5903,9 @@ msgstr "尚未相遇"
 
 msgid "Not now"
 msgstr "暂时不用"
+
+msgid "Not opened, it waits at %s."
+msgstr "不打开的话，它会在%s等着。"
 
 msgid "Not possible right now."
 msgstr "现在还不行。"
@@ -8412,6 +8424,9 @@ msgstr "那家店的店员已满：升级后可以增加。"
 msgid "The %s got away with %d goods."
 msgstr "%s带着%d件商品逃走了。"
 
+msgid "The %s's bag"
+msgstr "%s的袋子"
+
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s：在阿玉的农场商店（动物棚舍）购买，用建造放置"
 
@@ -8769,6 +8784,9 @@ msgstr "寺院的钟"
 msgid "The temple gate"
 msgstr "寺庙山门"
 
+msgid "The thief's bag"
+msgstr "小偷的袋子"
+
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "售票处的海玻璃兑换：用海玻璃换岛上的商品。"
 
@@ -8882,6 +8900,9 @@ msgstr "小偷"
 
 msgid "Thieves caught"
 msgstr "抓到的小偷"
+
+msgid "Thieves' bags"
+msgstr "小偷的袋子"
 
 msgid "Things ready on the farm"
 msgstr "农场上已就绪的东西"
@@ -9636,6 +9657,9 @@ msgstr "贸易船进港时，购买它的货物。"
 msgid "When the trade ship is in port, load its crates (Orders, Ships)."
 msgstr "贸易船进港时，装载它的货箱（订单·船）。"
 
+msgid "When this post's guards catch a thief, its bag waits here for you."
+msgstr "这个番所的守卫抓到小偷后，袋子会在这里等你。"
+
 msgid "Where it is made"
 msgstr "在哪里制作"
 
@@ -10062,6 +10086,12 @@ msgstr "care"
 msgid "catch_rare"
 msgstr "catch_rare"
 
+msgid "caught by %s"
+msgstr "由%s抓住"
+
+msgid "caught by you"
+msgstr "由你抓住"
+
 msgid "charms"
 msgstr "御守"
 
@@ -10466,6 +10496,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"
+
+msgid "✕ or Esc to close"
+msgstr "按✕或Esc关闭"
 
 msgid "ひびの市"
 msgstr "ひびの市"

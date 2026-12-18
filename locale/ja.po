@@ -195,14 +195,17 @@ msgstr "%sの畑"
 msgid "%s Market"
 msgstr "%sの市"
 
+msgid "%s ago"
+msgstr "%s前"
+
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%sが輸入品店に来て、%d個の%sを頼んでいます"
 
-msgid "%s caught the %s!"
-msgstr "%sが%sを捕まえた！"
+msgid "%s caught the %s! Its bag is at %s."
+msgstr "%sが%sを捕まえた！袋は%sにあります。"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
@@ -326,6 +329,9 @@ msgstr "%sが上限（%d）に達しました：手伝いの優先から外れ�
 
 msgid "%s reward!"
 msgstr "%sのごほうび！"
+
+msgid "%s seeds"
+msgstr "%sの種"
 
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
@@ -5700,6 +5706,9 @@ msgstr "%sの種がなくなりました"
 msgid "No %s to feed them: %s"
 msgstr "エサの%sがありません：%s"
 
+msgid "No bags waiting."
+msgstr "待っている袋はありません。"
+
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "倉庫に生き物がいません。森や山で虫や野うさぎを捕まえましょう（網、罠）。"
 
@@ -5894,6 +5903,9 @@ msgstr "まだ会っていない"
 
 msgid "Not now"
 msgstr "今はやめる"
+
+msgid "Not opened, it waits at %s."
+msgstr "開けないと、%sで待っています。"
 
 msgid "Not possible right now."
 msgstr "今はできません。"
@@ -8412,6 +8424,9 @@ msgstr "その店はもう売り子でいっぱい。改良すると増やせま
 msgid "The %s got away with %d goods."
 msgstr "%sは%d個の品を持って逃げた。"
 
+msgid "The %s's bag"
+msgstr "%sの袋"
+
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s：タマの農場の店（動物小屋）で買い、建てるで置きます"
 
@@ -8769,6 +8784,9 @@ msgstr "お寺の鐘"
 msgid "The temple gate"
 msgstr "お寺の門"
 
+msgid "The thief's bag"
+msgstr "泥棒の袋"
+
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "切符売り場の海ガラス交換：海ガラスを島の品と交換します。"
 
@@ -8882,6 +8900,9 @@ msgstr "泥棒"
 
 msgid "Thieves caught"
 msgstr "捕まえた泥棒"
+
+msgid "Thieves' bags"
+msgstr "泥棒の袋"
 
 msgid "Things ready on the farm"
 msgstr "畑で準備ができたもの"
@@ -9636,6 +9657,9 @@ msgstr "交易船が入港したら、その品を買います。"
 msgid "When the trade ship is in port, load its crates (Orders, Ships)."
 msgstr "交易船が入港したら、木箱を積みます（注文・船）。"
 
+msgid "When this post's guards catch a thief, its bag waits here for you."
+msgstr "この番所の警備が泥棒を捕まえると、その袋がここであなたを待っています。"
+
 msgid "Where it is made"
 msgstr "作り方と作る場所"
 
@@ -10062,6 +10086,12 @@ msgstr "care"
 msgid "catch_rare"
 msgstr "catch_rare"
 
+msgid "caught by %s"
+msgstr "%sが捕まえた"
+
+msgid "caught by you"
+msgstr "あなたが捕まえた"
+
 msgid "charms"
 msgstr "お守り"
 
@@ -10466,6 +10496,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"
+
+msgid "✕ or Esc to close"
+msgstr "✕かEscで閉じる"
 
 msgid "ひびの市"
 msgstr "ひびの市"

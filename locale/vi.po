@@ -195,14 +195,17 @@ msgstr "Trang trại %s"
 msgid "%s Market"
 msgstr "Chợ %s"
 
+msgid "%s ago"
+msgstr "%s trước"
+
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s đến cửa hàng nhập khẩu và hỏi mua %d %s"
 
-msgid "%s caught the %s!"
-msgstr "%s đã bắt được %s!"
+msgid "%s caught the %s! Its bag is at %s."
+msgstr "%s đã bắt được %s! Túi của nó ở %s."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
@@ -326,6 +329,9 @@ msgstr "%s đã đạt giới hạn (%d): bỏ khỏi danh sách ưu tiên của
 
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
+
+msgid "%s seeds"
+msgstr "Hạt giống %s"
 
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
@@ -5700,6 +5706,9 @@ msgstr "Hết hạt giống %s"
 msgid "No %s to feed them: %s"
 msgstr "Không có %s để cho ăn: %s"
 
+msgid "No bags waiting."
+msgstr "Không có túi nào đang chờ."
+
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "Kho không có sinh vật: hãy bắt côn trùng và thỏ rừng ở rừng và núi (lưới, bẫy)."
 
@@ -5894,6 +5903,9 @@ msgstr "Chưa gặp"
 
 msgid "Not now"
 msgstr "Để sau"
+
+msgid "Not opened, it waits at %s."
+msgstr "Nếu chưa mở, túi sẽ chờ ở %s."
 
 msgid "Not possible right now."
 msgstr "Hiện chưa làm được."
@@ -8412,6 +8424,9 @@ msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
 msgid "The %s got away with %d goods."
 msgstr "%s đã chạy thoát với %d món hàng."
 
+msgid "The %s's bag"
+msgstr "Túi của %s"
+
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: mua ở cửa hàng nông trại của Tama (Chuồng), đặt bằng Xây"
 
@@ -8769,6 +8784,9 @@ msgstr "Chuông chùa"
 msgid "The temple gate"
 msgstr "Cổng chùa"
 
+msgid "The thief's bag"
+msgstr "Túi của kẻ trộm"
+
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "Đổi thủy tinh biển ở quầy vé: lấy hàng của đảo."
 
@@ -8882,6 +8900,9 @@ msgstr "Kẻ trộm"
 
 msgid "Thieves caught"
 msgstr "Trộm đã bắt"
+
+msgid "Thieves' bags"
+msgstr "Túi của kẻ trộm"
 
 msgid "Things ready on the farm"
 msgstr "Đã sẵn sàng ở nông trại"
@@ -9636,6 +9657,9 @@ msgstr "Khi tàu buôn cập cảng, mua hàng của nó."
 msgid "When the trade ship is in port, load its crates (Orders, Ships)."
 msgstr "Khi tàu buôn cập cảng, chất thùng hàng (Đơn hàng, Tàu)."
 
+msgid "When this post's guards catch a thief, its bag waits here for you."
+msgstr "Khi lính gác của trạm này bắt được kẻ trộm, túi của nó sẽ chờ bạn ở đây."
+
 msgid "Where it is made"
 msgstr "Làm ở đâu"
 
@@ -10062,6 +10086,12 @@ msgstr "care"
 msgid "catch_rare"
 msgstr "catch_rare"
 
+msgid "caught by %s"
+msgstr "do %s bắt"
+
+msgid "caught by you"
+msgstr "do bạn bắt"
+
 msgid "charms"
 msgstr "bùa"
 
@@ -10466,6 +10496,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕ or Esc to close"
+msgstr "Bấm ✕ hoặc Esc để đóng"
 
 msgid "ひびの市"
 msgstr "ひびの市"

@@ -195,14 +195,17 @@ msgstr "Ферма %s"
 msgid "%s Market"
 msgstr "Рынок %s"
 
+msgid "%s ago"
+msgstr "%s назад"
+
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s пришёл в лавку привозных товаров и просит %d (%s)"
 
-msgid "%s caught the %s!"
-msgstr "%s поймал(а): %s!"
+msgid "%s caught the %s! Its bag is at %s."
+msgstr "%s поймал(а): %s! Мешок ждёт: %s."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s что-то обронил: %s. Оно светится там, где упало."
@@ -326,6 +329,9 @@ msgstr "%s достиг предела (%d): убран из списка при
 
 msgid "%s reward!"
 msgstr "Награда: %s!"
+
+msgid "%s seeds"
+msgstr "Семена: %s"
 
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
@@ -5700,6 +5706,9 @@ msgstr "Семена (%s) закончились"
 msgid "No %s to feed them: %s"
 msgstr "Нет %s, чтобы их покормить: %s"
 
+msgid "No bags waiting."
+msgstr "Мешков нет."
+
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "На складе нет существ: ловите насекомых и зайцев в лесу и на горе (сачок, ловушка)."
 
@@ -5894,6 +5903,9 @@ msgstr "Ещё не встречались"
 
 msgid "Not now"
 msgstr "Не сейчас"
+
+msgid "Not opened, it waits at %s."
+msgstr "Если не открыть, он подождёт: %s."
 
 msgid "Not possible right now."
 msgstr "Сейчас нельзя."
@@ -8412,6 +8424,9 @@ msgstr "В этом магазине уже все продавцы: улучш�
 msgid "The %s got away with %d goods."
 msgstr "%s сбежал с товарами: %d."
 
+msgid "The %s's bag"
+msgstr "Мешок: %s"
+
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: покупается в лавке Тамы (Загоны), ставится через «Строить»"
 
@@ -8769,6 +8784,9 @@ msgstr "Храмовый колокол"
 msgid "The temple gate"
 msgstr "Ворота храма"
 
+msgid "The thief's bag"
+msgstr "Мешок вора"
+
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "Обмен морского стекла в кассе: морское стекло на товары острова."
 
@@ -8882,6 +8900,9 @@ msgstr "Воры"
 
 msgid "Thieves caught"
 msgstr "Пойманные воры"
+
+msgid "Thieves' bags"
+msgstr "Мешки воров"
 
 msgid "Things ready on the farm"
 msgstr "Готово на ферме"
@@ -9636,6 +9657,9 @@ msgstr "Когда торговый корабль в порту, покупай
 msgid "When the trade ship is in port, load its crates (Orders, Ships)."
 msgstr "Когда торговый корабль в порту, грузите ящики (Заказы, Корабли)."
 
+msgid "When this post's guards catch a thief, its bag waits here for you."
+msgstr "Когда стражники этого поста ловят вора, его мешок ждёт вас здесь."
+
 msgid "Where it is made"
 msgstr "Где это делают"
 
@@ -10062,6 +10086,12 @@ msgstr "care"
 msgid "catch_rare"
 msgstr "catch_rare"
 
+msgid "caught by %s"
+msgstr "поймал(а) %s"
+
+msgid "caught by you"
+msgstr "пойман вами"
+
 msgid "charms"
 msgstr "обереги"
 
@@ -10466,6 +10496,9 @@ msgstr "◀"
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
+
+msgid "✕ or Esc to close"
+msgstr "✕ или Esc — закрыть"
 
 msgid "ひびの市"
 msgstr "ひびの市"

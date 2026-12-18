@@ -17859,6 +17859,8 @@ func open_bansho(_market: MarketBase = null, _node: Node3D = null) -> void:
 		w.tabs.append(["guard", tr("Guards"), func(win: CatalogWindow) -> void: _guard_post_tab(win, town_post),
 			Callable(), func() -> Dictionary: return {"n": ThiefRules.guards_at(game, town_post).size(),
 				"colour": Color("9fd88a"), "icons": []}])
+		w.tabs.append(["bundle", tr("Thieves' bags"), func(win: CatalogWindow) -> void: _post_bags_tab(win, town_post),
+			Callable(), func() -> Dictionary: return _bags_tag(town_post)])
 	open_window(w)
 
 
@@ -17869,8 +17871,77 @@ func open_guard_post(uid: String) -> void:
 		return
 	var w := CatalogWindow.new()
 	w.title = post_name(uid)
-	w.tabs = [["guard", tr("Guards"), func(win: CatalogWindow) -> void: _guard_post_tab(win, uid)]]
+	w.tabs = [["guard", tr("Guards"), func(win: CatalogWindow) -> void: _guard_post_tab(win, uid)],
+		["bundle", tr("Thieves' bags"), func(win: CatalogWindow) -> void: _post_bags_tab(win, uid), Callable(),
+			func() -> Dictionary: return _bags_tag(uid)]]
 	open_window(w)
+
+
+## D1124: a guard post's window, whichever it is, on its Thieves' bags tab.
+func open_post(uid: String) -> void:
+	var town: String = ThiefRules.post_of(game, "guard")
+	if uid == town or ThiefRules.job_for_post(game, uid).is_empty():
+		open_bansho()
+		var w: CatalogWindow = _window
+		if w != null and is_instance_valid(w) and w.tabs.size() > 2:
+			w.show_tab(2)  # (its Thieves' bags)
+		return
+	open_guard_post(uid)
+	var pw: CatalogWindow = _window
+	if pw != null and is_instance_valid(pw) and pw.tabs.size() > 1:
+		pw.show_tab(1)
+
+
+## D1124: a guard post's Thieves' bags tab: the bags its guards caught (and the player's unopened ones, at the town's
+## post), each opened here in the reward-pack card.
+func _post_bags_tab(w: CatalogWindow, uid: String) -> void:
+	var bags: Array[Dictionary] = ThiefRules.bags_at(game, uid)
+	w.note(tr("When this post's guards catch a thief, its bag waits here for you."))
+	if bags.is_empty():
+		w.note(tr("No bags waiting."))
+		return
+	for bag: Dictionary in bags:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		row.add_child(_row_picture(Icons.best("bundle"), 44.0))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var k: ThiefData = ThiefRules.kind_of(String(bag.kind))
+		var thief_name: String = tr(k.display_name) if k != null else ""
+		col.add_child(_plain(tr("The %s's bag") % thief_name, 12))
+		var who: Array[String] = []
+		for x: Variant in bag.get("by", []):
+			who.append(game.staff_name(String(x)))
+		var line: String = (tr("caught by %s") % ", ".join(who)) if not who.is_empty() else tr("caught by you")
+		col.add_child(_plain(line + "  ·  " + tr("%s ago") % OrderRings.time_text(maxi(1, game.now() - int(bag.get("at", game.now())))), 9, Color(UiPanel.TEXT, 0.65)))
+		row.add_child(col)
+		var claim: Button = UiStyle.button(tr("Claim"), 11)
+		UiStyle.kind(claim, &"primary")
+		claim.custom_minimum_size = Vector2(110, 34)
+		var bag_id: String = String(bag.id)
+		claim.pressed.connect(func() -> void: open_thief_bag(bag_id, thief_name, ""))
+		row.add_child(claim)
+		w.row(row)
+
+
+## D1124: a thief's bag in the reward-pack card: Open (thief_bag_open), what was in it, ✕ or Esc to close. `waits_at`:
+## where it stays when closed unopened ("" when opened at its post).
+func open_thief_bag(bag_id: String, thief_name: String, waits_at: String) -> void:
+	var card: CanvasLayer = (load("res://src/ui/game/thief_bag_card.gd") as GDScript).new()
+	card.set(&"thief_name", thief_name)
+	card.set(&"waits_at", waits_at)
+	card.set(&"opener", func() -> BackendResult:
+		var r: BackendResult = await ask(&"thief_bag_open", {"id": bag_id})
+		if r.accepted:
+			_sound(&"coin")
+			_refresh_window()
+		return r)
+	_show_overlay(card, Signal(card, &"closed"), true)
+
+
+func _bags_tag(uid: String) -> Dictionary:
+	var n: int = ThiefRules.bags_at(game, uid).size()
+	return {"n": n, "colour": Color("ffd27a"), "icons": []}
 
 
 ## A guard post's name: the town's own (the bansho), or "Guard post 2"… in the order they were built.
@@ -17905,50 +17976,51 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 		row.add_child(off)
 		w.row(row)
 	var room: bool = here.size() < cfg.guards_per_post
+	if not room:
+		w.note(tr("This post is full: build another guard post (Build, Services) for more guards."))
+	else:  # (D1124, the owner: "the ones to hire on top, the other guards at the bottom")
+		for d: StaffData in game.staff_types.values():
+			if d.role != StaffData.Role.GUARD:
+				continue
+			var dd: StaffData = d
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override(&"separation", 12)
+			var tex: Texture2D = CustomerBook.portrait(d.id)
+			row.add_child(_row_picture(tex if tex != null else Icons.line_texture("guard"), 44.0, Color(1, 1, 1, 0.6)))
+			var col := VBoxContainer.new()
+			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			col.add_child(_plain(tr(d.display_name), 12))
+			col.add_child(_plain(tr(d.description), 9, Color(UiPanel.TEXT, 0.65)))
+			row.add_child(col)
+			row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
+			var hire: Button = UiStyle.button(tr("Hire here") + "  " + Money.t("%d銭") % d.hire_cost, 10)
+			UiStyle.kind(hire, &"primary")
+			hire.disabled = d.unlock_level > game.level
+			if hire.disabled:
+				hire.tooltip_text = tr("Opens at Town level %d") % d.unlock_level
+			hire.pressed.connect(func() -> void:
+				await _hire(dd, job)
+				_refresh_window())
+			row.add_child(hire)
+			w.row(row)
 	var others: Array[String] = []
 	for who: Variant in game.staff:
 		var d: StaffData = game.staff_type(String(who))
 		if d != null and d.role == StaffData.Role.GUARD and not here.has(String(who)):
 			others.append(String(who))
-	if not others.is_empty() and room:
+	if not others.is_empty():
 		w.row(_plain(tr("Your other guards"), 12, Color("ffd27a")))
 		for who: String in others:
 			var now_job: String = String(game.staff[who].get("job", ""))
 			var row: HBoxContainer = _staff_pick_row(who, _plain(tr("Now: %s") % (_job_name(now_job) if not now_job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
 			var put: Button = UiStyle.button(tr("Work here"), 10)
+			put.disabled = not room
 			var wk: String = who
 			put.pressed.connect(func() -> void:
 				await _assign(wk, job)
 				_refresh_window())
 			row.add_child(put)
 			w.row(row)
-	if not room:
-		w.note(tr("This post is full: build another guard post (Build, Services) for more guards."))
-		return
-	for d: StaffData in game.staff_types.values():
-		if d.role != StaffData.Role.GUARD:
-			continue
-		var dd: StaffData = d
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 12)
-		var tex: Texture2D = CustomerBook.portrait(d.id)
-		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("guard"), 44.0, Color(1, 1, 1, 0.6)))
-		var col := VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_child(_plain(tr(d.display_name), 12))
-		col.add_child(_plain(tr(d.description), 9, Color(UiPanel.TEXT, 0.65)))
-		row.add_child(col)
-		row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
-		var hire: Button = UiStyle.button(tr("Hire here") + "  " + Money.t("%d銭") % d.hire_cost, 10)
-		UiStyle.kind(hire, &"primary")
-		hire.disabled = d.unlock_level > game.level
-		if hire.disabled:
-			hire.tooltip_text = tr("Opens at Town level %d") % d.unlock_level
-		hire.pressed.connect(func() -> void:
-			await _hire(dd, job)
-			_refresh_window())
-		row.add_child(hire)
-		w.row(row)
 
 
 func _lost_found_tab(w: CatalogWindow) -> void:
