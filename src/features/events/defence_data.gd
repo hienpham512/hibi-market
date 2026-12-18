@@ -21,5 +21,5 @@ extends Resource
 ## A watchtower: the warning comes this many game minutes earlier, the giant comes in this many metres farther out.
 @export var warn_minutes: float = 0.0
 @export var spawn_farther: float = 0.0
-## A temple: its bell can be rung during a visit.
+## A temple or a shrine (D1152): its bell can be rung during a visit, when the giant is near it.
 @export var bell: bool = false

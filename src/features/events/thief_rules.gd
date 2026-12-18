@@ -382,7 +382,8 @@ static func posts(state: GameState) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for p: Variant in state.market_pieces:
 		var d: Dictionary = p
-		if String(d.get("id", "")) in [TOWN_POST, POST_PIECE] and not bool(d.get("bp", false)):
+		if String(d.get("id", "")) in [TOWN_POST, POST_PIECE] and not bool(d.get("bp", false)) \
+				and not state.damaged.has(String(d.get("uid", ""))):  # (D1148: a smashed post has no guards on duty)
 			out.append(d)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if String(a.id) != String(b.id):

@@ -50,6 +50,8 @@ var _stunned_until: float = -1.0
 var _base_pace: float = 1.0
 var _defended: bool = false
 var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)
+var _clicks: int = 0  # (D1146: plain clicks on it this visit)
+var _last_click: int = 0
 var _queue: Array[String] = []  # (D1139: goods caught and not yet eaten: the meter fills as it eats each)
 var _eat_in: float = 0.0
 var _smash_in: float = 0.0
@@ -126,6 +128,10 @@ func _step() -> void:
 	if giant != null and (phase == Phase.WALK or phase == Phase.CENTRE) and not game.giant.is_empty() \
 			and game.now() >= int(game.giant.get("until", 0)):
 		await _time_up()
+		return
+	if giant != null and market != null and not game.giant.is_empty():
+		_roam(market)  # (D1150: hungry, it goes building to building)
+		_flee(market)  # (D1151: everyone near it runs away)
 
 
 ## The liked items tonight as words with what the player has: "rice (6), pumpkins (0)".
@@ -156,7 +162,8 @@ func _dusk_notice(g: GiantData, plan: Dictionary) -> void:
 
 
 func _near_notice(g: GiantData) -> void:
-	play.notify("giant", tr("%s is coming soon! Have its favourite goods ready: %s.") % [tr(g.display_name), _liked_words(g)],
+	play.notify("giant", tr("%s is coming soon! Have its favourite goods ready: %s.") % [tr(g.display_name), _liked_words(g)] + " "
+		+ tr("Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."),
 		func() -> void: play.open_storehouse())
 	play._sound(StringName("%s_warn" % g.id))  # (D1137: its own warning)
 
@@ -176,8 +183,10 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 		return
 	_thrown = {}
 	_meter = 0.0
+	_clicks = 0
 	_queue.clear()
 	_smash_in = 3.0
+	_target = ""
 	_centre = _middle(market)
 	_landed = ""
 	_grow = 1.0
@@ -356,9 +365,9 @@ func _show_bar() -> void:
 	var plan: Dictionary = GiantRules.tonight(play.game)
 	bar.call(&"set_giant", tr(data.display_name), tr(String(GiantRules.STRENGTH_WORDS[int(plan.get("strength", 1))])),
 		CustomerBook.portrait(StringName(String(data.character))))
-	bar.connect(&"picked", func(_id: String) -> void: _refresh_bar())
-	bar.connect(&"feed_pressed", _feed_all)
-	bar.connect(&"bell_pressed", _ring_bell)
+	bar.connect(&"picked", func(id: String) -> void:  # (D1152: a click on a good throws it to the giant)
+		if giant != null and (phase == Phase.WALK or phase == Phase.CENTRE) and _left(id) > 0:
+			_throw(id))
 	_refresh_bar()
 
 
@@ -382,6 +391,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT or giant == null or bar == null:
 		return
+	var cam0: Camera3D = get_viewport().get_camera_3d()
+	if cam0 != null:  # (D1152: a glowing bell over a shrine or the temple near it: ring it)
+		for uid: Variant in _bells:
+			var bell := _bells[uid] as Node3D
+			if bell != null and is_instance_valid(bell) and bell.visible and not cam0.is_position_behind(bell.global_position) \
+					and cam0.unproject_position(bell.global_position).distance_to(mb.position) < 46.0:
+				get_viewport().set_input_as_handled()
+				_ring_bell(String(uid))
+				return
 	if phase != Phase.WALK and phase != Phase.CENTRE:
 		return
 	var cam: Camera3D = get_viewport().get_camera_3d()
@@ -400,11 +418,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if cam.is_position_behind(at) or cam.unproject_position(at).distance_to(mb.position) > HIT_PIXELS * _grow:
 		return
 	get_viewport().set_input_as_handled()
-	var id: String = String(bar.call(&"selected"))
-	if id.is_empty() or _left(id) <= 0:
-		play.hud.toast(tr("Pick one of its favourite goods below first."))
-		return
-	_throw(id)
+	_pat()  # (D1146, D1152: a click on the giant itself calms it a little; goods are given from the tray)
 
 
 ## One thrown: it flies in an arc, it catches and eats it (no push back, D1140); the meter fills (the storehouse is
@@ -480,6 +494,11 @@ func _end(how: String) -> void:
 	if _busy:
 		return
 	_busy = true
+	for uid: Variant in _bells.keys():  # (D1152: the bells go with it)
+		var bs := _bells[uid] as Node
+		if bs != null and is_instance_valid(bs):
+			bs.queue_free()
+	_bells.clear()
 	if meter != null and is_instance_valid(meter):  # (D1139: the visit is over: its meter goes with it)
 		var m := meter
 		Later.after(self, 1.2 if how == "full" else 0.3).connect(func() -> void:
@@ -487,7 +506,7 @@ func _end(how: String) -> void:
 				m.queue_free())
 		meter = null
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_end", {"items": _thrown.duplicate(), "how": how,
-		"store": _landed}))
+		"store": _landed, "clicks": _clicks}))
 	_busy = false
 	if not r.accepted:
 		if how != "left":  # (refused: let it go rather than leave it standing)
@@ -671,23 +690,58 @@ func _freeze_near(market: MarketBase) -> void:
 		if not r.accepted:
 			continue
 		_pause_for(&"freeze_breath", 1.8)  # (D1137: it stops to breathe the cold out over the stall)
-		var sign := Label3D.new()
-		sign.text = "氷"
-		sign.font_size = 96
-		sign.outline_size = 18
-		sign.modulate = Color("bfe8ff")
-		sign.outline_modulate = Color(0.1, 0.2, 0.35)
-		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		sign.no_depth_test = true
-		sign.pixel_size = 0.01
-		sign.position = b.position + Vector3(0, 4.5, 0)
+		# (D1149, the owner: "what is this cold sign?": the bare 氷 said nothing; now a snowflake on a pale-blue disc,
+		# "Frozen" and the time until it thaws under it)
+		var sign := Node3D.new()
+		sign.position = b.position + Vector3(0, 4.6, 0)
 		market.add_child(sign)
+		var disc := Sprite3D.new()
+		disc.texture = _disc_texture(Color(0.55, 0.8, 1.0, 0.95), Color(0.92, 0.97, 1.0))
+		disc.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		disc.no_depth_test = true
+		disc.render_priority = 3
+		disc.pixel_size = 0.011
+		sign.add_child(disc)
+		var flake := Sprite3D.new()
+		flake.texture = Icons.line_texture("snow")
+		flake.modulate = Color(0.12, 0.3, 0.55)
+		flake.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		flake.no_depth_test = true
+		flake.render_priority = 4
+		flake.pixel_size = 0.009
+		sign.add_child(flake)
+		var words := Label3D.new()
+		words.name = "Words"
+		words.font = UiStyle.BODY_FONT
+		words.font_size = 34
+		words.outline_size = 8
+		words.outline_modulate = Color(0.06, 0.12, 0.22, 0.95)
+		words.modulate = Color(0.88, 0.96, 1.0)
+		words.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		words.no_depth_test = true
+		words.render_priority = 5
+		words.pixel_size = 0.0075
+		words.position = Vector3(0, -0.75, 0)
+		words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		sign.add_child(words)
 		_ice[store] = sign
+		_frost_words(store)
 
 
-## Thawed stalls lose their frost sign.
+## A frozen stall's words: "Frozen 2:45" (until it thaws).
+func _frost_words(store: String) -> void:
+	var sign := _ice.get(store) as Node3D
+	var words := sign.get_node_or_null(^"Words") as Label3D if sign != null and is_instance_valid(sign) else null
+	if words == null:
+		return
+	var left: int = maxi(0, int(play.game.frozen.get(store, 0)) - play.game.now())
+	words.text = tr("Frozen %s") % ("%d:%02d" % [left / 60, left % 60])
+
+
+## Thawed stalls lose their frost sign; the others count down.
 func _thaw() -> void:
 	for store: Variant in _ice.keys():
+		_frost_words(String(store))
 		if not GiantRules.frozen_now(play.game, String(store)):
 			var sign := _ice[store] as Node
 			if sign != null and is_instance_valid(sign):
@@ -733,11 +787,14 @@ func _defences_stop() -> bool:
 
 
 ## The temple bell (giant_bell): a strong push away from the middle, a short stop, its patience anew.
-func _ring_bell() -> void:
+func _ring_bell(at: String = "") -> void:
 	if giant == null or (phase != Phase.WALK and phase != Phase.CENTRE) or _busy:
 		return
+	if at.is_empty() or not _near_bells().has(at):
+		play.hud.toast(tr("Its bell rings only when the giant is near a shrine or the temple."))
+		return
 	_busy = true
-	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_bell", {}))
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_bell", {"at": at}))
 	_busy = false
 	if not r.accepted:
 		_refresh_bell()
@@ -760,12 +817,97 @@ func _ring_bell() -> void:
 	_refresh_bell()
 
 
+## D1152 (the owner: "the bell only when the giant is near a shrine or the temple: the bell icon on top of it glows"):
+## each shrine or temple with a bell the giant is near (its circle and a little more) shows a glowing bell over it
+## (the seconds until it can ring again while it rests); click it to ring. The others show none.
+var _bells: Dictionary = {}  # uid -> its bell sign
+
+
+func _near_bells() -> Array[String]:
+	var out: Array[String] = []
+	if giant == null or not is_instance_valid(giant) or data == null or data.never_loss:
+		return out
+	var gp := Vector2(giant.position.x, giant.position.z)
+	for e: Dictionary in _defs:
+		var def: DefenceData = e.def
+		if def.bell and (e.at as Vector2).distance_to(gp) <= def.radius + 8.0:
+			out.append(String(e.uid))
+	return out
+
+
 func _refresh_bell() -> void:
-	if bar == null or not is_instance_valid(bar) or play.game.giant.is_empty():
+	var near: Array[String] = _near_bells() if not play.game.giant.is_empty() else ([] as Array[String])
+	for uid: Variant in _bells.keys():
+		if not near.has(String(uid)):
+			var old := _bells[uid] as Node
+			if old != null and is_instance_valid(old):
+				old.queue_free()
+			_bells.erase(uid)
+	if near.is_empty():
 		return
+	var market := _market()
 	var cfg: EventsConfig = ThiefRules.config()
-	var wait: int = int(play.game.giant.get("bell_at", -cfg.bell_cooldown)) + cfg.bell_cooldown - play.game.now()
-	bar.call(&"set_bell", GiantRules.has_bell(play.game) and not data.never_loss, maxi(0, wait))
+	var wait: int = maxi(0, int(play.game.giant.get("bell_at", -cfg.bell_cooldown)) + cfg.bell_cooldown - play.game.now())
+	for uid: String in near:
+		var sign := _bells.get(uid) as Node3D
+		if sign == null or not is_instance_valid(sign):
+			sign = _bell_sign()
+			var at: Vector2 = Vector2.ZERO
+			for e: Dictionary in _defs:
+				if String(e.uid) == uid:
+					at = e.at
+			sign.position = Vector3(at.x, 5.5, at.y)
+			market.add_child(sign)
+			_bells[uid] = sign
+		var words := sign.get_node(^"Words") as Label3D
+		words.text = "" if wait <= 0 else "%ds" % wait
+		(sign.get_node(^"Glow") as Sprite3D).visible = wait <= 0
+
+
+## A bell over a shrine: a warm glow behind a gold disc with the bell, pulsing, and its wait under it.
+func _bell_sign() -> Node3D:
+	var sign := Node3D.new()
+	sign.name = "BellSign"
+	var glow := Sprite3D.new()
+	glow.name = "Glow"
+	glow.texture = _disc_texture(Color(1.0, 0.85, 0.4, 0.35), Color(1.0, 0.85, 0.4, 0.0))
+	glow.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	glow.no_depth_test = true
+	glow.render_priority = 2
+	glow.pixel_size = 0.02
+	sign.add_child(glow)
+	var tw := glow.create_tween().set_loops()
+	tw.tween_property(glow, "scale", Vector3.ONE * 1.25, 0.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(glow, "scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_SINE)
+	var disc := Sprite3D.new()
+	disc.texture = _disc_texture(Color(0.95, 0.72, 0.3, 0.97), Color(1.0, 0.95, 0.8))
+	disc.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	disc.no_depth_test = true
+	disc.render_priority = 3
+	disc.pixel_size = 0.012
+	sign.add_child(disc)
+	var bell := Sprite3D.new()
+	bell.texture = Icons.line_texture("bell")
+	bell.modulate = Color(0.35, 0.18, 0.05)
+	bell.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	bell.no_depth_test = true
+	bell.render_priority = 4
+	bell.pixel_size = 0.01
+	sign.add_child(bell)
+	var words := Label3D.new()
+	words.name = "Words"
+	words.font = UiStyle.BODY_FONT
+	words.font_size = 34
+	words.outline_size = 8
+	words.outline_modulate = Color(0.1, 0.06, 0.02, 0.95)
+	words.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	words.no_depth_test = true
+	words.render_priority = 5
+	words.pixel_size = 0.0075
+	words.position = Vector3(0, -0.8, 0)
+	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	sign.add_child(words)
+	return sign
 
 
 ## In build mode, the circles no giant enters (shrines, temples, rope gates) as gold rings on the ground.
@@ -912,7 +1054,7 @@ func _time_up() -> void:
 	_queue.clear()
 	var share: float = _meter / maxf(float(play.game.giant.get("need", 1.0)), 0.001)
 	if share < ThiefRules.config().giant_almost and not data.never_loss:
-		for _i: int in 3:  # (the rules stop it at its cap)
+		for _i: int in 24:  # (D1148: everything near it, one after another)
 			if not await _smash_near(true):
 				break
 	await _end("timeout")
@@ -924,40 +1066,42 @@ func _time_up() -> void:
 func _smash_near(anywhere: bool = false) -> bool:
 	if _smashing or giant == null or play.game.giant.is_empty():
 		return false
-	if not anywhere and _meter / maxf(float(play.game.giant.get("need", 1.0)), 0.001) >= 0.5:
+	# (D1148: it keeps smashing until it is nearly content: giant_almost of its meter)
+	if not anywhere and _meter / maxf(float(play.game.giant.get("need", 1.0)), 0.001) >= ThiefRules.config().giant_almost:
 		return false
 	var market := _market()
 	if market == null or market.layout == null:
 		return false
 	var reach: float = ThiefRules.config().giant_smash_reach * (2.0 if anywhere else 1.0) * _grow
-	var best: BuildingSlot = null
+	var best_id: String = ""
+	var best_at: Vector3 = Vector3.ZERO
+	var best_name: String = ""
 	var best_d: float = INF
-	for b: BuildingSlot in market.layout.buildings:
-		var id := String(b.id)
-		if not play.game.lots.has(id) or play.game.damaged.has(id) or GiantRules.safe(play.game, id):
-			continue
-		var d: float = Vector2(b.position.x, b.position.z).distance_to(Vector2(giant.position.x, giant.position.z))
+	for sp: Array in _targets(market):
+		var id := String(sp[0])
+		var at: Vector3 = sp[1]
+		var d: float = Vector2(at.x, at.z).distance_to(Vector2(giant.position.x, giant.position.z))
 		if d < reach and d < best_d:
 			best_d = d
-			best = b
-	if best == null:
+			best_id = id
+			best_at = at
+			best_name = String(sp[2])
+	if best_id.is_empty():
 		return false
 	_smashing = true
-	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash", {"store": String(best.id)}))
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash", {"store": best_id}))
 	_smashing = false
 	if not r.accepted:
-		if r.error == &"too_many":
-			_smash_in = 9999.0  # (its cap tonight: no more)
 		return false
 	if giant != null and is_instance_valid(giant):
-		giant.face_point = best.position
+		giant.face_point = best_at
 		_pause_for(&"pushed_back", 0.9)
 	_shake(0.14)
 	play._sound(&"knock")
 	if market.visitors != null:  # (its line gives up and goes)
-		market.visitors.close_line(String(best.id))
-	var where: String = String(play._place_names().get(String(best.id), tr(best.display_name)))
-	var at: String = String(best.id)
+		market.visitors.close_line(best_id)
+	var where: String = String(play._place_names().get(best_id, tr(best_name)))
+	var at: String = best_id
 	play.notify("giant", tr("%s smashed %s! Repair it to open it again.") % [tr(data.display_name), where],
 		func() -> void: play.open_repair(at))
 	_sync_wrecks()
@@ -1058,19 +1202,149 @@ func _wreck(house: Node3D, lot: String) -> Node3D:
 	return w
 
 
-static var _disc: ImageTexture
+static var _discs: Dictionary = {}
 
 
-## A red disc with a warm rim (the smashed building's sign under its saw).
-static func _disc_texture() -> ImageTexture:
-	if _disc != null:
-		return _disc
+## A disc with a rim (the smashed building's red sign under its saw; the frozen stall's pale blue one).
+static func _disc_texture(fill: Color = Color(0.82, 0.24, 0.2, 0.95), rim: Color = Color(1.0, 0.82, 0.55)) -> ImageTexture:
+	var key: String = fill.to_html() + rim.to_html()
+	if _discs.has(key):
+		return _discs[key]
 	var n: int = 96
 	var img := Image.create_empty(n, n, false, Image.FORMAT_RGBA8)
 	for y: int in n:
 		for x: int in n:
 			var d: float = Vector2(x - n * 0.5 + 0.5, y - n * 0.5 + 0.5).length()
 			if d <= n * 0.5 - 1:
-				img.set_pixel(x, y, Color(1.0, 0.82, 0.55) if d > n * 0.5 - 6 else Color(0.82, 0.24, 0.2, 0.95))
-	_disc = ImageTexture.create_from_image(img)
-	return _disc
+				img.set_pixel(x, y, rim if d > n * 0.5 - 6 else fill)
+	var tex := ImageTexture.create_from_image(img)
+	_discs[key] = tex
+	return tex
+
+
+## D1146 (the owner: "a plain click on the giant counts too, but very slowly: fair when the player has no food"):
+## each click (at most giant_click_rate a second) fills a sliver of its meter, a soft sound and a small bounce; the
+## clicks go with the visit's batch (giant_end) and the rules count them, capped by the visit's length.
+func _pat() -> void:
+	var cfg: EventsConfig = ThiefRules.config()
+	var now_ms: int = Time.get_ticks_msec()
+	if now_ms - _last_click < int(1000.0 / cfg.giant_click_rate):
+		return
+	_last_click = now_ms
+	_clicks += 1
+	var need: float = float(play.game.giant.get("need", 1.0))
+	_meter += need * cfg.giant_click_share
+	play._sound(&"click")
+	if meter != null and is_instance_valid(meter):
+		meter.call(&"set_value", _meter, need)
+		var tw := meter.create_tween()
+		tw.tween_property(meter, "scale", Vector3.ONE * 1.06, 0.06)
+		tw.tween_property(meter, "scale", Vector3.ONE, 0.1)
+	if _meter >= need and _queue.is_empty():
+		_end("full")
+
+
+## The build piece id of a market piece by its uid ("" none).
+func _piece_id(uid: String) -> String:
+	for p: Variant in play.game.market_pieces:
+		if String((p as Dictionary).get("uid", "")) == uid:
+			return String((p as Dictionary).get("id", ""))
+	return ""
+
+
+## D1148: what it can still smash, anywhere in the market: [[uid, position, name]] (every building on a lot and every
+## service piece: shops, homes, the bansho, the temple…; not one smashed already, not one in a shrine's circle).
+func _targets(market: MarketBase) -> Array:
+	var spots: Array = []
+	for b: BuildingSlot in market.layout.buildings:
+		spots.append([String(b.id), b.position, b.display_name])
+	for piece: PlacePiece in market.layout.pieces:
+		if piece.has_meta(&"uid"):
+			var pd: BuildPieceData = MarketGrid.piece_data(StringName(_piece_id(String(piece.get_meta(&"uid")))))
+			spots.append([String(piece.get_meta(&"uid")), piece.position, pd.display_name if pd != null else ""])
+	return spots.filter(func(sp: Array) -> bool:
+		var id := String(sp[0])
+		return not play.game.damaged.has(id) and GiantRules.smashable(play.game, id) and not GiantRules.safe(play.game, id))
+
+
+## D1150 (the owner: "the giant keeps on smashing buildings, any one in the market"): while it is hungry (under
+## giant_almost) it goes from building to building over the whole market, the nearest one not yet smashed each time
+## (Ōgama hops onto it), smashing each as it reaches it; fed enough, it stops and stands where it is. Once a second.
+var _target: String = ""
+
+
+func _roam(market: MarketBase) -> void:
+	if giant == null or data == null or data.never_loss or _defended or _smashing or _time < _stunned_until:
+		return
+	if phase != Phase.WALK and phase != Phase.CENTRE:
+		return
+	var need: float = maxf(float(play.game.giant.get("need", 1.0)), 0.001)
+	if _meter / need >= ThiefRules.config().giant_almost:
+		_target = ""  # (content enough: no more smashing)
+		return
+	if not _target.is_empty() and not play.game.damaged.has(_target):
+		return  # (on its way there)
+	var best: Array = []
+	var best_d: float = INF
+	for sp: Array in _targets(market):
+		var at: Vector3 = sp[1]
+		var d: float = Vector2(at.x, at.z).distance_to(Vector2(giant.position.x, giant.position.z))
+		if d < best_d:
+			best_d = d
+			best = sp
+	if best.is_empty():
+		_target = ""
+		return
+	_target = String(best[0])
+	var at2: Vector3 = best[1]
+	if data.behaviour == &"hops_onto_stalls":  # (Ōgama: hops onto it)
+		_landed = _target
+		_centre = at2
+		giant.float_height = 0.0
+	else:  # (walks up to it: a few metres short of its middle)
+		var from := Vector3(giant.position.x, 0, giant.position.z)
+		_centre = at2 + (from - at2).normalized() * 3.0 if from.distance_to(at2) > 3.0 else at2
+		_walk_to(_centre)
+	phase = Phase.WALK
+
+
+## D1151 (the owner: "the customers run away from the giant"): every second, the customers and the strolling
+## townsfolk within FLEE_METRES of it turn and run away from it, and leave (fading as they go). None come meanwhile
+## (MarketVisitors, TownFolk).
+const FLEE_METRES: float = 14.0
+
+
+func _flee(market: MarketBase) -> void:
+	if giant == null or not is_instance_valid(giant):
+		return
+	var gp := Vector2(giant.position.x, giant.position.z)
+	var reach: float = FLEE_METRES * _grow
+	if market.visitors != null:
+		for c: Variant in market.visitors.walking.keys():
+			var ch := c as MarketCharacter
+			if ch == null or not is_instance_valid(ch) or ch.leaving:
+				continue
+			if Vector2(ch.position.x, ch.position.z).distance_to(gp) > reach:
+				continue
+			_run_off(ch, gp)
+			market.visitors._leave_soon(ch)
+	var folk: TownFolk = market.get(&"town_folk") as TownFolk
+	if folk != null:
+		for c2: Variant in folk.folk.keys():
+			var f := c2 as MarketCharacter
+			if f == null or not is_instance_valid(f) or Vector2(f.position.x, f.position.z).distance_to(gp) > reach:
+				continue
+			_run_off(f, gp)
+			folk._leave(f)
+
+
+## Off at a run, straight away from the giant, fading as it goes.
+func _run_off(c: MarketCharacter, from: Vector2) -> void:
+	var away := Vector2(c.position.x, c.position.z) - from
+	if away.length() < 0.1:
+		away = Vector2(1, 0)
+	var to: Vector2 = Vector2(c.position.x, c.position.z) + away.normalized() * 12.0
+	c.stop_action()
+	c.pace = MarketCharacter.RUN_PACE
+	c.walk(PackedVector3Array([Vector3(to.x, 0, to.y)]), true)
+	c.leaving = true

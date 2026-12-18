@@ -11493,3 +11493,43 @@ resting), all the tiles' height. The "Pick, then click the giant" line sits smal
 ## D1145 — Feed without a confirmation (18 Dec 2026)
 The owner: "no need for the confirmation modal". Feed gives what fills the meter at once (favourites first); the
 tiles' counts show what was given. (The request's polish-01 #6 confirmation is dropped for this button.)
+
+## D1146 — A plain click on the giant counts, slowly (18 Dec 2026)
+The owner: "a normal click on the giant also counts but very slowly: fair when the player has no food". Each click
+fills 0.4% of its need (giant_click_share), at most 6 a second counting (giant_click_rate; the rules cap the clicks
+sent with the visit's batch by its length): about 250 clicks fill it, in reach within its time.
+
+## D1147 — The tray smaller, and foldable (18 Dec 2026)
+The owner: "make this small and minimisable": tiles 44 px, a smaller portrait and words, and a fold button at its
+left: folded, only the face and name stay (remembered for the next giant).
+
+## D1148 — A hungry giant smashes everything it reaches; repairs cost coins (18 Dec 2026)
+The owner: "the giant keeps destroying every shop, building, service, house, everything; repairing costs coins". No
+limit a night: every building on a lot and every service piece (the bansho, guard posts, bath house, inn, land
+office, pharmacy, school, ship office, town hall, shrines, the temple) can be smashed (GiantRules.smashable), never a
+decoration, never one in a shrine's or temple's circle, never by Bakekujira. Its reach is 7 m from a building's
+middle. A smashed guard post has no guards on duty; a smashed shrine or temple keeps nothing out and has no bell. A
+smashed service opens its repair card when clicked (its own name on it). Repairs: coins, planks and nails as before.
+
+## D1149 — The frost sign explained (18 Dec 2026)
+The owner: "what is this cold sign on top of the building?" (the bare 氷). Now a snowflake on a pale-blue disc with
+"Frozen 2:45" under it, counting down to its thaw. (Not yet seen in the game: the test copy's town has no stalls.)
+
+## D1150 — It roams the market, building to building (18 Dec 2026)
+The owner: "the giant keeps on smashing buildings, any one in the market". While it is under 60% full it goes to the
+nearest building it can still smash, anywhere in the market (Ōgama hops onto it), smashes it, and goes on to the
+next; fed to 60% it stops and stands. Seen in the test copy: six buildings smashed in about 40 s on a calm night.
+
+## D1151 — People run away from the giant (18 Dec 2026)
+The owner: "the customers run away from the giant". While it visits no customer or stroller comes, and every second
+those within 14 m of it run straight away from it and leave, fading.
+
+## D1152 — Feed by clicking the goods; the bell only near a shrine or the temple (18 Dec 2026)
+The owner's screenshot: "remove the Feed button and the bell; feed it by clicking the goods; the bell only when it is
+near a shrine or the temple, its bell icon glowing on top; the player can place a shrine or temple while it comes:
+say so in a tip". The tray: the face, the name, the goods; a click on a good throws one at once (a click on the giant
+itself still counts slowly). Shrines have bells too now. When the giant is within a shrine's or the temple's circle
+and 8 m more, a glowing gold bell floats over it (its seconds while it rests); a click on it, or on the shrine or
+temple itself, rings it (giant_bell {at}: that one, standing, not smashed). A tip over the tray and in the
+30-minute warning: build a shrine or the temple in its way, then ring its bell when the giant is near. Seen in the
+test copy: the tray, a good thrown by its tile, the bell over the shrine the giant was near.

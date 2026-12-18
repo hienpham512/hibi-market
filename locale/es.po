@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d respecto al día anterior"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d %s hechos: en el almacén."
 
@@ -2100,6 +2097,9 @@ msgstr "Haz clic en un sitio de pesca de un agua abierta y pesca, o pon una nasa
 msgid "Click a gold area to open it."
 msgstr "Haz clic en una zona dorada para abrirla."
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "Haz clic en un producto para alimentarlo (sin comida: haz clic en el gigante, despacio)"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Haz clic en un producto para vender uno a precio base. Los pedidos pagan más."
 
@@ -3171,6 +3171,9 @@ msgstr "Alimentar"
 msgid "Feed all"
 msgstr "Alimentar a todos"
 
+msgid "Feed it: %s"
+msgstr "Alimentarlo: %s"
+
 msgid "Feed mill"
 msgstr "Molino de pienso"
 
@@ -3573,6 +3576,9 @@ msgstr "Vista frontal"
 msgid "Front views"
 msgstr "Vistas frontales"
 
+msgid "Frozen %s"
+msgstr "Congelado %s"
+
 msgid "Fruit"
 msgstr "Fruta"
 
@@ -3734,9 +3740,6 @@ msgstr "Dar"
 
 msgid "Give an allowance"
 msgstr "Dar una asignación"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "Darle suficiente de una vez (favoritos primero)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Dales el trabajo de Pesca: pescan en las aguas que has abierto."
@@ -4650,6 +4653,9 @@ msgstr "Bloquearía un camino"
 msgid "It's yours: open Owned."
 msgstr "Es tuyo: abre Tuyos."
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "Su campana solo suena cuando el gigante está cerca de un santuario o del templo."
+
 msgid "Its front needs a path"
 msgstr "Necesita un camino delante"
 
@@ -5456,6 +5462,9 @@ msgstr "Leche"
 
 msgid "Minato"
 msgstr "Minato"
+
+msgid "Minimise"
+msgstr "Minimizar"
 
 msgid "Mio"
 msgstr "Mio"
@@ -6648,9 +6657,6 @@ msgstr "Elígelo y haz clic donde quieras en tu terreno: se traza un camino hast
 msgid "Pick it from your trees"
 msgstr "Recógelo de tus árboles"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "Elige primero uno de sus favoritos abajo."
-
 msgid "Pick the fruit"
 msgstr "Recoger la fruta"
 
@@ -6659,9 +6665,6 @@ msgstr "Coger y mover (clic)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Coge cualquier cosa de la granja y muévela, o coloca algo nuevo.\nR lo gira 15° (con Mayús, 1°)."
-
-msgid "Pick, then click the giant"
-msgstr "Elige y luego haz clic en el gigante"
 
 msgid "Pickaxe"
 msgstr "Pico"
@@ -7358,9 +7361,6 @@ msgstr "Riku"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Riku, el oficinista del pueblo, almuerza de pie. Dice que el papeleo lo echa de menos si se sienta."
-
-msgid "Ring the bell"
-msgstr "Tocar la campana"
 
 msgid "River nights"
 msgstr "Noches junto al río"
@@ -8952,9 +8952,6 @@ msgstr "La casa de té"
 msgid "The temple bell"
 msgstr "La campana del templo"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "La campana del templo hace retroceder al gigante (no llena su medidor)"
-
 msgid "The temple gate"
 msgstr "La puerta del templo"
 
@@ -9212,6 +9209,9 @@ msgstr "Consejo: Tab cambia entre la granja y el mercado."
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "Consejo: ¿demasiados pedidos? Contrata un ayudante de la granja como Encargado de pedidos: los completa por ti."
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "Consejo: construye un santuario o el templo en su camino y toca su campana cuando el gigante esté cerca."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Consejo: mueve el ratón en círculos sobre una mascota para acariciarla. Si comió hace poco, la primera caricia del día trae un regalo."
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

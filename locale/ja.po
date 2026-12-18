@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "前日比 %+d"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d個の%sができました。蔵にあります。"
 
@@ -2100,6 +2097,9 @@ msgstr "開いた水辺の釣り場をクリックして釣るか、魚の罠を
 msgid "Click a gold area to open it."
 msgstr "金色の区域をクリックで開く。"
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "品物をクリックして食べさせる（食べ物がなければ大妖怪をクリック、ゆっくり）"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
 
@@ -3171,6 +3171,9 @@ msgstr "ごはん"
 msgid "Feed all"
 msgstr "全員にエサ"
 
+msgid "Feed it: %s"
+msgstr "食べさせる：%s"
+
 msgid "Feed mill"
 msgstr "飼料小屋"
 
@@ -3573,6 +3576,9 @@ msgstr "正面から"
 msgid "Front views"
 msgstr "お店の正面"
 
+msgid "Frozen %s"
+msgstr "凍結中 %s"
+
 msgid "Fruit"
 msgstr "果物"
 
@@ -3734,9 +3740,6 @@ msgstr "渡す"
 
 msgid "Give an allowance"
 msgstr "お小遣いを渡す"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "一度に十分あげる（好物から）"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "「釣り」の仕事を任せると、開いた水辺で釣ってくれます。"
@@ -4650,6 +4653,9 @@ msgstr "道をふさいでしまいます"
 msgid "It's yours: open Owned."
 msgstr "あなたのものです：「所持」を開きましょう。"
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "鐘は大妖怪が祠かお寺の近くにいるときだけ鳴らせます。"
+
 msgid "Its front needs a path"
 msgstr "正面に道が必要です"
 
@@ -5456,6 +5462,9 @@ msgstr "牛乳"
 
 msgid "Minato"
 msgstr "港"
+
+msgid "Minimise"
+msgstr "小さくする"
 
 msgid "Mio"
 msgstr "美緒"
@@ -6648,9 +6657,6 @@ msgstr "選んで自分の土地の好きな場所をクリック：道まで小
 msgid "Pick it from your trees"
 msgstr "木から摘む"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "まず下から好物を選んでください。"
-
 msgid "Pick the fruit"
 msgstr "実を摘む"
 
@@ -6659,9 +6665,6 @@ msgstr "持ち上げて移動（クリック）"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "農園の物を持ち上げて動かしたり、新しい物を置いたりできます。\nRで15°回転（Shiftを押しながらだと1°）。"
-
-msgid "Pick, then click the giant"
-msgstr "選んで、大妖怪をクリック"
 
 msgid "Pickaxe"
 msgstr "つるはし"
@@ -7358,9 +7361,6 @@ msgstr "陸"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "町役場の陸は立ったままお昼を食べます。座ると書類がさみしがるのだそうです。"
-
-msgid "Ring the bell"
-msgstr "鐘を鳴らす"
 
 msgid "River nights"
 msgstr "川の夜"
@@ -8952,9 +8952,6 @@ msgstr "茶屋"
 msgid "The temple bell"
 msgstr "お寺の鐘"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "お寺の鐘で大妖怪を押し返す（満足度は増えません）"
-
 msgid "The temple gate"
 msgstr "お寺の門"
 
@@ -9212,6 +9209,9 @@ msgstr "ヒント：Tabキーで畑と市場を行き来できます。"
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "ヒント：注文が多すぎる？農園の手伝いを雇って注文係にしましょう。代わりに注文をこなしてくれます。"
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "ヒント：通り道に祠やお寺を建てて、大妖怪が近づいたら鐘を鳴らそう。"
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "ヒント：ペットの上でマウスをくるくる回すとなでられます。ごはんをもらったペットは、その日最初になでるとおみやげを持ってきます。"
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"

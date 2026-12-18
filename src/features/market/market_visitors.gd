@@ -79,6 +79,8 @@ func _process(delta: float) -> void:
 		if not walking.is_empty():
 			send_home()
 		_next_in = 1.0
+	elif not market.game.giant.is_empty():  # (D1151: while a giant visits, no customer comes)
+		_next_in = 1.0
 	elif _next_in <= 0.0:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) * 3.0 / (1.0 + pull() / 6.0) / _crowd()  # (v5: a bigger town draws more, more often)
 		if walking.size() * 2 < max_visitors():

@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "比前一天 %+d"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "已做好%d个%s，放在仓库里。"
 
@@ -2100,6 +2097,9 @@ msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
 msgid "Click a gold area to open it."
 msgstr "点击金色区域即可开放。"
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "点击物品来喂它（没有食物：点击巨大妖怪，很慢）"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 
@@ -3171,6 +3171,9 @@ msgstr "喂食"
 msgid "Feed all"
 msgstr "全部喂食"
 
+msgid "Feed it: %s"
+msgstr "喂它：%s"
+
 msgid "Feed mill"
 msgstr "饲料磨坊"
 
@@ -3573,6 +3576,9 @@ msgstr "正面视角"
 msgid "Front views"
 msgstr "店铺正面"
 
+msgid "Frozen %s"
+msgstr "冰冻 %s"
+
 msgid "Fruit"
 msgstr "水果"
 
@@ -3734,9 +3740,6 @@ msgstr "给予"
 
 msgid "Give an allowance"
 msgstr "给零用钱"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "一次给够（先给最爱的）"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "给他们“钓鱼”工作：他们会在你开放的水域钓鱼。"
@@ -4650,6 +4653,9 @@ msgstr "会挡住道路"
 msgid "It's yours: open Owned."
 msgstr "它是你的了：打开“已拥有”。"
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "只有巨大妖怪靠近神社或寺庙时才能敲钟。"
+
 msgid "Its front needs a path"
 msgstr "正面需要道路"
 
@@ -5456,6 +5462,9 @@ msgstr "牛奶"
 
 msgid "Minato"
 msgstr "阿港"
+
+msgid "Minimise"
+msgstr "收起"
 
 msgid "Mio"
 msgstr "美绪"
@@ -6648,9 +6657,6 @@ msgstr "选好后在自己的土地上点想放的位置：会铺一条通往大
 msgid "Pick it from your trees"
 msgstr "从你的树上摘"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "请先在下面选一样它爱吃的东西。"
-
 msgid "Pick the fruit"
 msgstr "摘果实"
 
@@ -6659,9 +6665,6 @@ msgstr "拿起并移动（点击物件）"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "可以拿起农场上的任何东西移动，或放置新物品。\nR 旋转 15°（按住 Shift 为 1°）。"
-
-msgid "Pick, then click the giant"
-msgstr "选好后点击巨大妖怪"
 
 msgid "Pickaxe"
 msgstr "十字镐"
@@ -7358,9 +7361,6 @@ msgstr "陆"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "镇公所职员陆站着吃午饭。他说一坐下，文件就会想他。"
-
-msgid "Ring the bell"
-msgstr "敲钟"
 
 msgid "River nights"
 msgstr "河边的夜晚"
@@ -8952,9 +8952,6 @@ msgstr "茶屋"
 msgid "The temple bell"
 msgstr "寺院的钟"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "寺庙的钟声能把巨大妖怪推回去（不会增加满足度）"
-
 msgid "The temple gate"
 msgstr "寺庙山门"
 
@@ -9212,6 +9209,9 @@ msgstr "提示：按 Tab 在农场和市场之间切换。"
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "提示：订单太多？雇一位农场帮手当订单管理员：替你完成订单。"
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "提示：在它经过的路上建神社或寺庙，等它靠近时敲钟。"
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "提示：在宠物上方用鼠标画圈即可抚摸。最近喂过的宠物，每天第一次抚摸会带来礼物。"
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"

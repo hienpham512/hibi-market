@@ -57,8 +57,12 @@ extends Resource
 ## How long its walk from the market's edge to its middle takes (real seconds), whatever the distance: its time is
 ## mostly for feeding it.
 @export var giant_walk_in: float = 35.0
-@export var giant_smash_caps: Vector3i = Vector3i(1, 2, 3)
-@export var giant_smash_reach: float = 4.5
+## D1146 (the owner: "a plain click on the giant counts too, very slowly: fair when the player has no food"): each
+## click fills this share of its need; at most this many clicks a second count.
+@export var giant_click_share: float = 0.004
+@export var giant_click_rate: float = 6.0
+@export var giant_smash_caps: Vector3i = Vector3i(1, 2, 3)  # (D1148: no longer used: it smashes all it reaches)
+@export var giant_smash_reach: float = 7.0  # (D1148: from a building's middle: big buildings are reached too)
 @export var repair_coins: int = 150
 @export var repair_planks: int = 3
 @export var repair_nails: int = 2

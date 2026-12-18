@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d par rapport à la veille"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d %s fabriqués : dans l'entrepôt."
 
@@ -2100,6 +2097,9 @@ msgstr "Cliquez un coin de pêche sur une eau ouverte et pêchez, ou posez une n
 msgid "Click a gold area to open it."
 msgstr "Cliquez une zone dorée pour l'ouvrir."
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "Cliquez sur un produit pour le nourrir (sans nourriture : cliquez sur le géant, lentement)"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Cliquez sur un produit pour en vendre un au prix de base. Les commandes paient plus."
 
@@ -3171,6 +3171,9 @@ msgstr "Nourrir"
 msgid "Feed all"
 msgstr "Tout nourrir"
 
+msgid "Feed it: %s"
+msgstr "Le nourrir : %s"
+
 msgid "Feed mill"
 msgstr "Moulin à fourrage"
 
@@ -3573,6 +3576,9 @@ msgstr "Vue de face"
 msgid "Front views"
 msgstr "Vues de face"
 
+msgid "Frozen %s"
+msgstr "Gelé %s"
+
 msgid "Fruit"
 msgstr "Fruits"
 
@@ -3734,9 +3740,6 @@ msgstr "Donner"
 
 msgid "Give an allowance"
 msgstr "Donner de l'argent de poche"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "Lui en donner assez d'un coup (préférés d'abord)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Donnez-leur le travail Pêche : ils pêchent dans les eaux ouvertes."
@@ -4650,6 +4653,9 @@ msgstr "Cela bloquerait un chemin"
 msgid "It's yours: open Owned."
 msgstr "C'est à vous : ouvrez Possédé."
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "Sa cloche ne sonne que quand le géant est près d'un sanctuaire ou du temple."
+
 msgid "Its front needs a path"
 msgstr "Il faut un chemin devant"
 
@@ -5456,6 +5462,9 @@ msgstr "Lait"
 
 msgid "Minato"
 msgstr "Minato"
+
+msgid "Minimise"
+msgstr "Réduire"
 
 msgid "Mio"
 msgstr "Mio"
@@ -6648,9 +6657,6 @@ msgstr "Choisissez-le et cliquez où vous voulez sur votre terrain : un chemin j
 msgid "Pick it from your trees"
 msgstr "Le cueillir sur vos arbres"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "Choisissez d'abord un de ses mets préférés en bas."
-
 msgid "Pick the fruit"
 msgstr "Cueillir les fruits"
 
@@ -6659,9 +6665,6 @@ msgstr "Prendre et déplacer (cliquer)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Prenez n'importe quoi sur la ferme pour le déplacer, ou placez quelque chose de nouveau.\nR le tourne de 15° (avec Maj, 1°)."
-
-msgid "Pick, then click the giant"
-msgstr "Choisissez, puis cliquez sur le géant"
 
 msgid "Pickaxe"
 msgstr "Pioche"
@@ -7358,9 +7361,6 @@ msgstr "Riku"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Riku, le greffier du bourg, déjeune debout. Il dit que les papiers s'ennuient de lui s'il s'assoit."
-
-msgid "Ring the bell"
-msgstr "Sonner la cloche"
 
 msgid "River nights"
 msgstr "Les nuits au bord de la rivière"
@@ -8952,9 +8952,6 @@ msgstr "La maison de thé"
 msgid "The temple bell"
 msgstr "La cloche du temple"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "La cloche du temple repousse le géant (sans remplir sa jauge)"
-
 msgid "The temple gate"
 msgstr "La porte du temple"
 
@@ -9212,6 +9209,9 @@ msgstr "Astuce : Tab passe de la ferme au marché."
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "Astuce : trop de commandes ? Engagez une aide de la ferme comme Responsable des commandes : elle les remplit pour vous."
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "Astuce : construisez un sanctuaire ou le temple sur son chemin, puis sonnez sa cloche quand le géant est proche."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Astuce : faites des cercles avec la souris sur un animal pour le caresser. Nourri récemment, sa première caresse du jour apporte un cadeau."
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s : %s"

@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d по сравнению с прошлым днём"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "Готово: %d %s, на складе."
 
@@ -2100,6 +2097,9 @@ msgstr "Щёлкните место для рыбалки на открытой 
 msgid "Click a gold area to open it."
 msgstr "Нажмите на золотой участок, чтобы открыть его."
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "Нажмите на товар, чтобы накормить (нет еды — нажимайте на великана, медленно)"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
 
@@ -3171,6 +3171,9 @@ msgstr "Покормить"
 msgid "Feed all"
 msgstr "Покормить всех"
 
+msgid "Feed it: %s"
+msgstr "Накормить: %s"
+
 msgid "Feed mill"
 msgstr "Кормовая мельница"
 
@@ -3573,6 +3576,9 @@ msgstr "Вид спереди"
 msgid "Front views"
 msgstr "Виды спереди"
 
+msgid "Frozen %s"
+msgstr "Заморожено %s"
+
 msgid "Fruit"
 msgstr "Фрукты"
 
@@ -3734,9 +3740,6 @@ msgstr "Отдать"
 
 msgid "Give an allowance"
 msgstr "Дать денег"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "Дать сразу сколько нужно (сначала любимое)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Дайте им работу «Рыбалка»: они ловят в открытых водах."
@@ -4650,6 +4653,9 @@ msgstr "Это перекроет дорожку"
 msgid "It's yours: open Owned."
 msgstr "Теперь оно ваше: откройте «Есть»."
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "Колокол звонит, только когда великан рядом со святилищем или храмом."
+
 msgid "Its front needs a path"
 msgstr "Перед ним нужна дорожка"
 
@@ -5456,6 +5462,9 @@ msgstr "Молоко"
 
 msgid "Minato"
 msgstr "Минато"
+
+msgid "Minimise"
+msgstr "Свернуть"
 
 msgid "Mio"
 msgstr "Мио"
@@ -6648,9 +6657,6 @@ msgstr "Выберите и щёлкните где хотите на своей
 msgid "Pick it from your trees"
 msgstr "Собрать с деревьев"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "Сначала выберите внизу одно из его любимых."
-
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -6659,9 +6665,6 @@ msgstr "Взять и переместить (нажмите)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Поднимите любую вещь на ферме и переставьте её или поставьте что-то новое.\nR поворачивает на 15° (с Shift — на 1°)."
-
-msgid "Pick, then click the giant"
-msgstr "Выберите, затем нажмите на великана"
 
 msgid "Pickaxe"
 msgstr "Кирка"
@@ -7358,9 +7361,6 @@ msgstr "Рику"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Рику, городской писарь, обедает стоя. Говорит, если сядет, бумаги заскучают."
-
-msgid "Ring the bell"
-msgstr "Ударить в колокол"
 
 msgid "River nights"
 msgstr "Ночи у реки"
@@ -8952,9 +8952,6 @@ msgstr "Чайный дом"
 msgid "The temple bell"
 msgstr "Храмовый колокол"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "Храмовый колокол отталкивает великана (не наполняет его шкалу)"
-
 msgid "The temple gate"
 msgstr "Ворота храма"
 
@@ -9212,6 +9209,9 @@ msgstr "Совет: Tab переключает между фермой и рын
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "Совет: слишком много заказов? Наймите помощника фермы и сделайте его заказчиком-помощником: он выполняет заказы за вас."
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "Совет: постройте святилище или храм у него на пути и ударьте в колокол, когда великан будет рядом."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Совет: водите мышью по кругу над питомцем, чтобы погладить. Если его недавно кормили, первое поглаживание за день приносит подарок."
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

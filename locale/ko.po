@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "전날 대비 %+d"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d개의 %s 완성: 창고에 있습니다."
 
@@ -2100,6 +2097,9 @@ msgstr "열린 물가의 낚시터를 클릭해 낚거나 통발을 놓으세요
 msgid "Click a gold area to open it."
 msgstr "금색 구역을 클릭하면 열려요."
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "물건을 클릭해 먹이기 (먹을 게 없으면 거대 요괴를 클릭, 천천히)"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
 
@@ -3171,6 +3171,9 @@ msgstr "먹이 주기"
 msgid "Feed all"
 msgstr "모두 먹이 주기"
 
+msgid "Feed it: %s"
+msgstr "먹이기: %s"
+
 msgid "Feed mill"
 msgstr "사료 방앗간"
 
@@ -3573,6 +3576,9 @@ msgstr "정면 보기"
 msgid "Front views"
 msgstr "가게 정면"
 
+msgid "Frozen %s"
+msgstr "얼어붙음 %s"
+
 msgid "Fruit"
 msgstr "과일"
 
@@ -3734,9 +3740,6 @@ msgstr "주기"
 
 msgid "Give an allowance"
 msgstr "용돈 주기"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "한 번에 충분히 주기(좋아하는 것부터)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "‘낚시’ 일을 맡기면 열어 둔 물가에서 낚아요."
@@ -4650,6 +4653,9 @@ msgstr "길을 막아요"
 msgid "It's yours: open Owned."
 msgstr "이제 당신 것이에요: 보유를 여세요."
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "거대 요괴가 사당이나 절 근처에 있을 때만 종을 울릴 수 있어요."
+
 msgid "Its front needs a path"
 msgstr "앞에 길이 필요해요"
 
@@ -5456,6 +5462,9 @@ msgstr "우유"
 
 msgid "Minato"
 msgstr "미나토"
+
+msgid "Minimise"
+msgstr "접기"
 
 msgid "Mio"
 msgstr "미오"
@@ -6648,9 +6657,6 @@ msgstr "골라서 내 땅의 원하는 곳을 클릭하세요: 길까지 오솔�
 msgid "Pick it from your trees"
 msgstr "나무에서 따기"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "먼저 아래에서 좋아하는 물건을 고르세요."
-
 msgid "Pick the fruit"
 msgstr "열매 따기"
 
@@ -6659,9 +6665,6 @@ msgstr "들어서 이동 (클릭)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "농장의 무엇이든 들어 옮기거나 새것을 놓을 수 있어요.\nR로 15° 회전(Shift를 누르면 1°)."
-
-msgid "Pick, then click the giant"
-msgstr "고른 뒤 거대 요괴를 클릭"
 
 msgid "Pickaxe"
 msgstr "곡괭이"
@@ -7358,9 +7361,6 @@ msgstr "리쿠"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "마을 서기 리쿠는 서서 점심을 먹어요. 앉으면 서류가 자기를 그리워한대요."
-
-msgid "Ring the bell"
-msgstr "종 울리기"
 
 msgid "River nights"
 msgstr "강가의 밤"
@@ -8952,9 +8952,6 @@ msgstr "찻집"
 msgid "The temple bell"
 msgstr "절의 종"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "절의 종이 거대 요괴를 밀어내요(만족도는 오르지 않아요)"
-
 msgid "The temple gate"
 msgstr "절의 문"
 
@@ -9212,6 +9209,9 @@ msgstr "팁: Tab 키로 농장과 시장을 오갈 수 있습니다."
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "팁: 주문이 너무 많나요? 농장 일꾼을 고용해 주문 담당으로 두세요: 대신 주문을 채워 줘요."
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "팁: 지나가는 길에 사당이나 절을 짓고, 거대 요괴가 가까이 오면 종을 울리세요."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "팁: 반려동물 위에서 마우스를 빙글빙글 돌리면 쓰다듬어요. 최근에 먹이를 줬다면 그날 첫 쓰다듬기에 선물을 가져와요."
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

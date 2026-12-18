@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d gegenüber dem Vortag"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "%d %s gemacht: im Lager."
 
@@ -2100,6 +2097,9 @@ msgstr "Klicke eine Angelstelle an einem geöffneten Gewässer an und angle, ode
 msgid "Click a gold area to open it."
 msgstr "Ein goldenes Gebiet anklicken, um es zu öffnen."
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "Klicke eine Ware, um es zu füttern (ohne Essen: den Riesen anklicken, langsam)"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Klick auf eine Ware, um eine zum Grundpreis zu verkaufen. Bestellungen zahlen mehr."
 
@@ -3171,6 +3171,9 @@ msgstr "Füttern"
 msgid "Feed all"
 msgstr "Alle füttern"
 
+msgid "Feed it: %s"
+msgstr "Füttern: %s"
+
 msgid "Feed mill"
 msgstr "Futtermühle"
 
@@ -3573,6 +3576,9 @@ msgstr "Vorderansicht"
 msgid "Front views"
 msgstr "Vorderansichten"
 
+msgid "Frozen %s"
+msgstr "Gefroren %s"
+
 msgid "Fruit"
 msgstr "Obst"
 
@@ -3734,9 +3740,6 @@ msgstr "Geben"
 
 msgid "Give an allowance"
 msgstr "Taschengeld geben"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "Auf einmal genug geben (Lieblinge zuerst)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Gib ihnen die Arbeit Angeln: sie angeln in den geöffneten Gewässern."
@@ -4650,6 +4653,9 @@ msgstr "Es würde einen Weg blockieren"
 msgid "It's yours: open Owned."
 msgstr "Es gehört dir: Öffne Besitz."
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "Die Glocke läutet nur, wenn der Riese nahe bei einem Schrein oder dem Tempel ist."
+
 msgid "Its front needs a path"
 msgstr "Vorne muss ein Weg sein"
 
@@ -5456,6 +5462,9 @@ msgstr "Milch"
 
 msgid "Minato"
 msgstr "Minato"
+
+msgid "Minimise"
+msgstr "Minimieren"
 
 msgid "Mio"
 msgstr "Mio"
@@ -6648,9 +6657,6 @@ msgstr "Wähle es und klicke auf deinem Land, wo du willst: ein Weg zur Straße 
 msgid "Pick it from your trees"
 msgstr "Von deinen Bäumen pflücken"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "Wähle zuerst unten eine seiner Lieblingswaren."
-
 msgid "Pick the fruit"
 msgstr "Früchte pflücken"
 
@@ -6659,9 +6665,6 @@ msgstr "Aufheben und bewegen (anklicken)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Heb alles auf dem Hof auf und versetze es, oder platziere etwas Neues.\nR dreht es um 15° (mit Umschalt um 1°)."
-
-msgid "Pick, then click the giant"
-msgstr "Wählen, dann den Riesen anklicken"
 
 msgid "Pickaxe"
 msgstr "Spitzhacke"
@@ -7358,9 +7361,6 @@ msgstr "Riku"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Riku, der Stadtschreiber, isst im Stehen. Setzt er sich, vermissen ihn die Akten, sagt er."
-
-msgid "Ring the bell"
-msgstr "Glocke läuten"
 
 msgid "River nights"
 msgstr "Nächte am Fluss"
@@ -8952,9 +8952,6 @@ msgstr "Das Teehaus"
 msgid "The temple bell"
 msgstr "Die Tempelglocke"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "Die Tempelglocke drängt den Riesen zurück (füllt seine Anzeige nicht)"
-
 msgid "The temple gate"
 msgstr "Das Tempeltor"
 
@@ -9212,6 +9209,9 @@ msgstr "Tipp: Mit Tab wechselst du zwischen Hof und Markt."
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "Tipp: Zu viele Aufträge? Stelle einen Hofhelfer als Auftragshelfer ein: Er erfüllt Aufträge für dich."
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "Tipp: Baue einen Schrein oder den Tempel in seinen Weg und läute die Glocke, wenn der Riese nah ist."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Tipp: Kreise mit der Maus über einem Haustier, um es zu streicheln. Kürzlich gefüttert, bringt das erste Streicheln des Tages ein Geschenk."
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

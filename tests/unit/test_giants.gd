@@ -298,7 +298,12 @@ func test_smash_and_repair() -> void:
 	game.giant["strength"] = 0
 	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "safe in the shrine's circle")
 	assert_true(_ask(&"giant_smash", {"store": "s2"}).accepted, "smashed")
-	assert_eq(_ask(&"giant_smash", {"store": "s3"}).error, &"too_many", "a calm night: one at most")
+	assert_true(_ask(&"giant_smash", {"store": "s3"}).accepted, "D1148: no limit: it keeps smashing")
+	_piece("bn", "bansho", 80, 40)
+	assert_true(_ask(&"giant_smash", {"store": "bn"}).accepted, "services too")
+	assert_true(ThiefRules.posts(game).is_empty(), "a smashed bansho has no guards on duty")
+	_piece("dc", "decor_bench_wood", 90, 40)
+	assert_eq(_ask(&"giant_smash", {"store": "dc"}).error, &"bad_request", "never a decoration")
 	assert_eq(_ask(&"sell", {"store": "s2", "item": "daikon", "night": true, "spend": 1.0}).error, &"damaged", "a smashed stall sells nothing")
 	var cost: Dictionary = GiantRules.repair_cost(game, "s2")
 	game.coins = int(cost.coins) - 1
@@ -309,6 +314,23 @@ func test_smash_and_repair() -> void:
 	assert_true(_ask(&"giant_repair", {"store": "s2"}).accepted, "repaired")
 	assert_false(game.damaged.has("s2"), "working again")
 	assert_eq(game.coins, 5, "paid")
+	_piece("s4", "vegetable_stall", 100, 40)
+	game.lots["s4"] = "vegetable_stall"
 	_visit("bakekujira")
-	assert_eq(_ask(&"giant_smash", {"store": "s3"}).error, &"not_ready", "Bakekujira never smashes")
+	assert_eq(_ask(&"giant_smash", {"store": "s4"}).error, &"not_ready", "Bakekujira never smashes")
+	_teardown()
+
+
+## D1146: plain clicks count a little each (giant_click_share of its need), never more than giant_click_rate a second
+## of its visit: enough clicks alone can fill it in time.
+func test_clicks_count_slowly() -> void:
+	_setup()
+	var g: GiantData = _arrived()
+	var cfg: EventsConfig = ThiefRules.config()
+	var need_clicks: int = int(ceil(1.0 / cfg.giant_click_share))
+	assert_eq(_ask(&"giant_end", {"items": {}, "how": "full", "clicks": need_clicks}).error, &"not_ready",
+		"not that many clicks in no time")
+	clock.time += int(ceil(need_clicks / cfg.giant_click_rate)) + 1
+	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "full", "clicks": need_clicks})
+	assert_true(r.accepted and String(r.data.pack) == "grand", "clicked full in time: the grand pack (%s)" % g.id)
 	_teardown()

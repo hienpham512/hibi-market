@@ -3,26 +3,31 @@ extends CanvasLayer
 ## D1126 (docs/events.md Phase 2), D1144 (the owner's screenshot: "this bar needs fixing: minimal and more orderly"):
 ## while a giant spirit visits, one slim strip at the bottom: its round portrait with its name and the night's
 ## strength; the liked goods the player has as even square tiles (picture, the count in a corner badge, a star on
-## favourites; the picked one outlined in gold, the empty ones faded); Feed and the temple bell (an icon, its wait when
-## resting) the tiles' height. A small line over the strip says what to do. Its satisfaction and time are the meter
+## favourites, the empty ones faded): D1152 (the owner: "no Feed button, no bell here: feed it by clicking the goods"):
+## a click on a good throws it to the giant. Two small lines over the strip: what to do, and the tip about shrines and
+## the temple (their bells are over them, when the giant is near). Its satisfaction and time are the meter
 ## over its head (GiantMeter). A view only: GiantEvent owns the rules side.
 
 signal picked(item: String)
-signal feed_pressed
-signal bell_pressed  # (D1131: the temple bell)
+signal feed_pressed  # (D1152: no Feed button any more; kept for older callers)
+signal bell_pressed
 
 const COLOUR: Color = Color(0.62, 0.46, 0.84)
-const TILE: Vector2 = Vector2(60, 60)
+const TILE: Vector2 = Vector2(44, 44)  # (D1147, the owner: "make it small")
 const GOLD: Color = Color(1.0, 0.82, 0.48)
+const STAR: String = "★"
 
 var _items: HBoxContainer
-var _feed: Button
 var _selected: String = ""
 var _title: Label
 var _sub: Label
 var _pic: TextureRect
-var _bell: Button
+var _tip: Label
 var _hint: Label
+var _fold: Button
+var _body: Array[Control] = []  # (what folds away: the goods, Feed, the bell, the dividers, the hint)
+## D1147 (the owner: "minimisable"): folded down to the giant's face and name; remembered for the next giant too.
+static var folded: bool = false
 
 
 func _ready() -> void:
@@ -36,7 +41,7 @@ func _ready() -> void:
 	bottom.add_theme_constant_override(&"separation", 4)
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bottom)
-	_hint = UiStyle.label(tr("Pick, then click the giant"), 10, Color(UiPanel.TEXT, 0.85))
+	_hint = UiStyle.label(tr("Click a good to feed it (no food: click the giant, slowly)"), 9, Color(UiPanel.TEXT, 0.85))
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_color_override(&"font_outline_color", Color(0.04, 0.03, 0.07, 0.9))
 	_hint.add_theme_constant_override(&"outline_size", 5)
@@ -48,21 +53,30 @@ func _ready() -> void:
 	sb.bg_color = Color(0.07, 0.05, 0.12, 0.88)
 	sb.border_color = Color(GOLD, 0.55)
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(18)
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
+	sb.set_corner_radius_all(14)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 5
+	sb.content_margin_bottom = 5
 	sb.shadow_color = Color(0, 0, 0, 0.35)
 	sb.shadow_size = 6
 	strip.add_theme_stylebox_override(&"panel", sb)
 	bottom.add_child(strip)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 10)
+	row.add_theme_constant_override(&"separation", 7)
 	strip.add_child(row)
+	_fold = UiStyle.button("", 9)  # (D1147: fold or open the strip)
+	_fold.focus_mode = Control.FOCUS_NONE
+	_fold.flat = true
+	_fold.custom_minimum_size = Vector2(22, 22)
+	_fold.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_fold.pressed.connect(func() -> void:
+		folded = not folded
+		_apply_fold())
+	row.add_child(_fold)
 	# who: a round portrait, its name over the night's strength
 	_pic = TextureRect.new()
-	_pic.custom_minimum_size = Vector2(44, 44)
+	_pic.custom_minimum_size = Vector2(32, 32)
 	_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -71,38 +85,35 @@ func _ready() -> void:
 	var who := VBoxContainer.new()
 	who.add_theme_constant_override(&"separation", 0)
 	who.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	who.custom_minimum_size = Vector2(110, 0)
+	who.custom_minimum_size = Vector2(80, 0)
 	row.add_child(who)
-	_title = UiStyle.title("", 12, Color(1.0, 0.95, 0.88))
+	_title = UiStyle.title("", 10, Color(1.0, 0.95, 0.88))
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	who.add_child(_title)
-	_sub = UiStyle.label("", 9, Color(0.82, 0.74, 1.0))
+	_sub = UiStyle.label("", 8, Color(0.82, 0.74, 1.0))
 	_sub.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	who.add_child(_sub)
-	row.add_child(_divider())
+	var d1: Control = _divider()
+	row.add_child(d1)
 	_items = HBoxContainer.new()
-	_items.add_theme_constant_override(&"separation", 6)
+	_items.add_theme_constant_override(&"separation", 4)
 	row.add_child(_items)
-	row.add_child(_divider())
-	_feed = UiStyle.button(tr("Feed"), 12)
-	UiStyle.kind(_feed, &"primary")
-	_feed.focus_mode = Control.FOCUS_NONE
-	_feed.custom_minimum_size = Vector2(84, TILE.y)
-	_feed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_feed.tooltip_text = tr("Give it enough at once (favourites first)")
-	_feed.pressed.connect(func() -> void: feed_pressed.emit())
-	row.add_child(_feed)
-	_bell = UiStyle.button("", 11)  # (D1131: a temple standing: a strong push, a long cooldown)
-	_bell.focus_mode = Control.FOCUS_NONE
-	_bell.icon = Icons.line_texture("bell")
-	_bell.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_bell.add_theme_constant_override(&"icon_max_width", 26)
-	_bell.custom_minimum_size = Vector2(TILE.y, TILE.y)
-	_bell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_bell.tooltip_text = tr("Ring the bell") + "\n" + tr("The temple bell pushes the giant back (it does not fill its meter)")
-	_bell.pressed.connect(func() -> void: bell_pressed.emit())
-	_bell.visible = false
-	row.add_child(_bell)
+	_tip = UiStyle.label(tr("Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."), 8, Color(1.0, 0.86, 0.6, 0.9))
+	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tip.add_theme_color_override(&"font_outline_color", Color(0.04, 0.03, 0.07, 0.9))
+	_tip.add_theme_constant_override(&"outline_size", 5)
+	bottom.add_child(_tip)
+	bottom.move_child(_tip, 1)
+	_body = [d1, _items, _hint, _tip]
+	_apply_fold()
+
+
+## Folded: only the fold button, the face and the name; open: everything.
+func _apply_fold() -> void:
+	for c: Control in _body:
+		c.visible = not folded
+	_fold.text = "▸" if folded else "▾"
+	_fold.tooltip_text = tr("Open") if folded else tr("Minimise")
 
 
 func _divider() -> Control:
@@ -157,7 +168,6 @@ func set_items(list: Array) -> void:
 		c.queue_free()
 	for e: Array in list:
 		_items.add_child(_tile(String(e[0]), int(e[1]), bool(e[2])))
-	_feed.disabled = list.all(func(e: Array) -> bool: return int(e[1]) <= 0)
 
 
 ## One good: a square tile, its picture in the middle, its count in a badge at the bottom right, a star at the top
@@ -168,12 +178,12 @@ func _tile(id: String, have: int, favourite: bool) -> Control:
 	b.custom_minimum_size = TILE
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.disabled = have <= 0
-	b.tooltip_text = Icons.name_of(id) + ("  ·  " + tr("Favourite") if favourite else "")
-	var picked_now: bool = id == _selected and have > 0
+	b.tooltip_text = tr("Feed it: %s") % Icons.name_of(id) + ("  ·  " + tr("Favourite") if favourite else "")
+	var picked_now: bool = false  # (D1152: a click feeds it at once: nothing stays picked)
 	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var st := StyleBoxFlat.new()
 		st.bg_color = Color(1, 1, 1, 0.1 if state == "hover" else 0.05)
-		st.set_corner_radius_all(12)
+		st.set_corner_radius_all(9)
 		st.border_color = GOLD if picked_now else Color(1, 1, 1, 0.3 if state == "hover" else 0.12)
 		st.set_border_width_all(2 if picked_now else 1)
 		if state == "focus":
@@ -185,13 +195,13 @@ func _tile(id: String, have: int, favourite: bool) -> Control:
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
-	pic.offset_left = 9
-	pic.offset_top = 7
-	pic.offset_right = -9
-	pic.offset_bottom = -11
+	pic.offset_left = 6
+	pic.offset_top = 4
+	pic.offset_right = -6
+	pic.offset_bottom = -8
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(pic)
-	var count: Label = UiStyle.label("%d" % have, 9, Color(1, 1, 1) if have > 0 else Color(1, 1, 1, 0.6))
+	var count: Label = UiStyle.label(str(have), 8, Color(1, 1, 1) if have > 0 else Color(1, 1, 1, 0.6))
 	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	var badge := PanelContainer.new()
 	var bs := StyleBoxFlat.new()
@@ -211,7 +221,7 @@ func _tile(id: String, have: int, favourite: bool) -> Control:
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(badge)
 	if favourite:
-		var star: Label = UiStyle.label("★", 11, GOLD)
+		var star: Label = UiStyle.label(STAR, 9, GOLD)
 		star.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		star.position = Vector2(5, 1)
 		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -225,10 +235,9 @@ func _tile(id: String, have: int, favourite: bool) -> Control:
 
 
 ## D1131: the bell's button: shown when a temple stands; its wait in seconds (0 ready).
-func set_bell(shown: bool, wait: int) -> void:
-	_bell.visible = shown
-	_bell.disabled = wait > 0
-	_bell.text = "" if wait <= 0 else "%ds" % wait
+## (D1152: the bell is over the shrine or temple the giant is near, not here; kept so older callers do nothing)
+func set_bell(_shown: bool, _wait: int) -> void:
+	pass
 
 
 func selected() -> String:

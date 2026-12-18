@@ -12,9 +12,6 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d so với hôm trước"
 
-msgid "%d"
-msgstr ""
-
 msgid "%d %s made: in the storehouse."
 msgstr "Đã làm xong %d %s: trong kho."
 
@@ -2100,6 +2097,9 @@ msgstr "Nhấn chỗ câu ở vùng nước đã mở và câu, hoặc đặt b�
 msgid "Click a gold area to open it."
 msgstr "Nhấp vào khu màu vàng để mở."
 
+msgid "Click a good to feed it (no food: click the giant, slowly)"
+msgstr "Bấm vào một món để cho ăn (không có đồ ăn: bấm vào yêu quái, chậm thôi)"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
 
@@ -3171,6 +3171,9 @@ msgstr "Cho ăn"
 msgid "Feed all"
 msgstr "Cho tất cả ăn"
 
+msgid "Feed it: %s"
+msgstr "Cho ăn: %s"
+
 msgid "Feed mill"
 msgstr "Cối xay thức ăn"
 
@@ -3573,6 +3576,9 @@ msgstr "Nhìn trực diện"
 msgid "Front views"
 msgstr "Mặt tiền quầy"
 
+msgid "Frozen %s"
+msgstr "Đóng băng %s"
+
 msgid "Fruit"
 msgstr "Trái cây"
 
@@ -3734,9 +3740,6 @@ msgstr "Tặng"
 
 msgid "Give an allowance"
 msgstr "Cho tiền tiêu"
-
-msgid "Give it enough at once (favourites first)"
-msgstr "Cho đủ một lần (món thích nhất trước)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Giao việc Câu cá: họ câu ở các vùng nước bạn đã mở."
@@ -4650,6 +4653,9 @@ msgstr "Sẽ chắn mất đường"
 msgid "It's yours: open Owned."
 msgstr "Nó là của bạn: mở Đã có."
 
+msgid "Its bell rings only when the giant is near a shrine or the temple."
+msgstr "Chỉ gõ chuông được khi yêu quái ở gần miếu hoặc chùa."
+
 msgid "Its front needs a path"
 msgstr "Phía trước cần có đường"
 
@@ -5456,6 +5462,9 @@ msgstr "Sữa"
 
 msgid "Minato"
 msgstr "Minato"
+
+msgid "Minimise"
+msgstr "Thu nhỏ"
 
 msgid "Mio"
 msgstr "Mio"
@@ -6648,9 +6657,6 @@ msgstr "Chọn rồi nhấn nơi bạn muốn trên đất của mình: một l�
 msgid "Pick it from your trees"
 msgstr "Hái từ cây của bạn"
 
-msgid "Pick one of its favourite goods below first."
-msgstr "Hãy chọn một món nó thích ở dưới trước."
-
 msgid "Pick the fruit"
 msgstr "Hái quả"
 
@@ -6659,9 +6665,6 @@ msgstr "Nhấc và dời (bấm vào)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Nhấc bất cứ thứ gì trong trại để di chuyển, hoặc đặt món mới.\nR để xoay 15° (giữ Shift là 1°)."
-
-msgid "Pick, then click the giant"
-msgstr "Chọn rồi bấm vào yêu quái khổng lồ"
 
 msgid "Pickaxe"
 msgstr "Cuốc chim"
@@ -7358,9 +7361,6 @@ msgstr "Riku"
 
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Riku, viên thư ký thị trấn, ăn trưa đứng. Anh bảo hễ ngồi xuống là giấy tờ nhớ anh ngay."
-
-msgid "Ring the bell"
-msgstr "Gõ chuông"
 
 msgid "River nights"
 msgstr "Những đêm bên sông"
@@ -8952,9 +8952,6 @@ msgstr "Quán trà"
 msgid "The temple bell"
 msgstr "Chuông chùa"
 
-msgid "The temple bell pushes the giant back (it does not fill its meter)"
-msgstr "Chuông chùa đẩy lùi yêu quái khổng lồ (không làm đầy thanh hài lòng)"
-
 msgid "The temple gate"
 msgstr "Cổng chùa"
 
@@ -9212,6 +9209,9 @@ msgstr "Mẹo: Phím Tab chuyển giữa nông trại và chợ."
 
 msgid "Tip: Too many orders? Hire a farm helper and make them your Order keeper: they fill orders for you."
 msgstr "Mẹo: Quá nhiều đơn? Thuê một người giúp trang trại làm Người lo đơn hàng: họ hoàn thành đơn giúp bạn."
+
+msgid "Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."
+msgstr "Mẹo: xây miếu hoặc chùa trên đường nó đi, rồi gõ chuông khi yêu quái đến gần."
 
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Mẹo: di chuột thành vòng tròn trên thú cưng để vuốt ve. Nếu vừa được cho ăn, lần vuốt ve đầu tiên trong ngày sẽ mang quà."
@@ -10712,9 +10712,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
-
-msgid "★"
-msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

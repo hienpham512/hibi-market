@@ -2256,6 +2256,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"land_office"):  # (D229: the land office: the map)
 		open_land_office(p as MarketBase)
 		return
+	if hit.type == "piece" and p is MarketBase and game.damaged.has(String((hit.piece as PlacePiece).get_meta(&"uid", "-"))):
+		open_repair(String((hit.piece as PlacePiece).get_meta(&"uid", "")))  # (D1148: a smashed service: repair it first)
+		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"service"):  # (D258: the guard post, the pharmacy)
 		var svc: String = String((hit.piece as PlacePiece).get_meta(&"service"))
 		if svc == "bansho":
@@ -5753,18 +5756,16 @@ func _build_lot(p: PlaceBase, slot: BuildingSlot, t: TownBuildingData) -> void:
 
 ## A home: who lives there (their names), and its upgrade (one more resident a level).
 ## Polish-02 #21 (the owner: "clicking a home shows who lives there with their NPC avatars"): straight to its people.
-## D1142 (the request: "the temple bell: a button on the temple"): while a giant visits, clicking a temple that has
-## a bell rings it (as the bell on the giant's tray does); true when it did.
+## D1142, D1152: while a giant visits and is near this shrine or temple, clicking it rings its bell (as its glowing bell
+## sign does); true when it did. Not near: the shrine or temple opens as usual.
 func _temple_bell_click(uid: String) -> bool:
 	if game.giant.is_empty():
 		return false
-	for e: Dictionary in GiantRules.placed_defences(game):
-		if (e.def as DefenceData).bell and (uid.is_empty() or String(e.uid) == uid):
-			var ev: Node = get_node_or_null(^"GiantEvent")
-			if ev != null:
-				ev.call(&"_ring_bell")
-			return true
-	return false
+	var ev: Node = get_node_or_null(^"GiantEvent")
+	if ev == null or not (ev.call(&"_near_bells") as Array).has(uid):
+		return false
+	ev.call(&"_ring_bell", uid)
+	return true
 
 
 ## D1139 (the owner: "the giant destroys shops and buildings; the player then repairs them to work again"): a smashed
@@ -5781,7 +5782,13 @@ func open_repair(lot: String) -> void:
 		slot = market.layout.building(StringName(lot))
 	if slot != null and market != null:
 		market.camera.target_position = Vector3(slot.position.x, market.camera.target_position.y, slot.position.z)
-	var name_text: String = String(_place_names().get(lot, tr(slot.display_name) if slot != null else lot))
+	var piece_name: String = lot  # (D1148: a service is a piece, not a lot: its own name)
+	for mp: Variant in game.market_pieces:
+		if String((mp as Dictionary).get("uid", "")) == lot:
+			var pd: BuildPieceData = MarketGrid.piece_data(StringName(String((mp as Dictionary).get("id", ""))))
+			if pd != null:
+				piece_name = tr(pd.display_name)
+	var name_text: String = String(_place_names().get(lot, tr(slot.display_name) if slot != null else piece_name))
 	var cost: Dictionary = GiantRules.repair_cost(game, lot)
 	var by: GiantData = GiantRules.giant_of(String((game.damaged[lot] as Dictionary).get("by", "")))
 	var w := CatalogWindow.new()

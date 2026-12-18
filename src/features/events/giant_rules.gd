@@ -196,6 +196,9 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 			fav += fill_of(g, id) * n
 	var need: float = float(game.giant.need)
 	var cfg: EventsConfig = ThiefRules.config()
+	# (D1146: plain clicks on it count a little each, no more than giant_click_rate a second of its visit)
+	var clicks: int = clampi(int(r.payload.get("clicks", 0)), 0, int((game.now() - int(game.giant.since) + 1) * cfg.giant_click_rate))
+	meter += clicks * need * cfg.giant_click_share
 	var until: int = int(game.giant.get("until", int(game.giant.since) + cfg.giant_time_limit))
 	if not how in ["full", "timeout", "left", "defended"]:
 		return BackendResult.refuse("", &"bad_request")
@@ -295,8 +298,14 @@ static func frozen_now(state: GameState, store: String) -> bool:
 	return int(state.frozen.get(store, 0)) > state.now() and not warm(state, store)  # (D1131: a brazier thaws it)
 
 
-func _giant_bell(_r: BackendRequest) -> BackendResult:
-	if game.giant.is_empty() or not has_bell(game):
+func _giant_bell(r: BackendRequest) -> BackendResult:
+	# (D1152: rung at a shrine or the temple ("at", its uid), standing and not smashed; "" any, for older callers)
+	var at := String(r.payload.get("at", ""))
+	var standing: bool = false
+	for e: Dictionary in placed_defences(game):
+		if (e.def as DefenceData).bell and (at.is_empty() or String(e.uid) == at):
+			standing = true
+	if game.giant.is_empty() or not standing:
 		return BackendResult.refuse("", &"bad_request")
 	var g: GiantData = giant_of(String(game.giant.giant))
 	if g != null and g.never_loss:
@@ -338,8 +347,8 @@ static func placed_defences(state: GameState) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for p: Variant in state.market_pieces:
 		var d: Dictionary = p
-		if bool(d.get("bp", false)):
-			continue
+		if bool(d.get("bp", false)) or state.damaged.has(String(d.get("uid", ""))):
+			continue  # (D1148: a smashed shrine or temple keeps nothing out until repaired)
 		var def: DefenceData = defence_of_piece(String(d.get("id", "")))
 		if def != null:
 			out.append({"uid": String(d.get("uid", "")), "def": def, "at": piece_world(d)})
@@ -402,17 +411,29 @@ static func watch(state: GameState) -> Vector2:
 	return Vector2(minf(w.x, 60.0), minf(w.y, 24.0))
 
 
+## D1148 (the owner: "the giant keeps destroying every shop, building, service, house, everything"): what a giant can
+## smash: every building on a lot (shops, restaurants, homes) and every service (the bansho, guard posts, the bath
+## house, the inn, the land office, the pharmacy, the school, the ship office, the town hall, the shrines, the temple).
+static func smashable(state: GameState, uid: String) -> bool:
+	if state.lots.has(uid):
+		return true
+	for p: Variant in state.market_pieces:
+		var d: Dictionary = p
+		if String(d.get("uid", "")) != uid or bool(d.get("bp", false)):
+			continue
+		var data: BuildPieceData = MarketGrid.piece_data(StringName(String(d.get("id", ""))))
+		return data != null and (data.category == BuildPieceData.Category.SERVICE or data.id == &"ruin_temple")
+	return false
+
+
 func _giant_smash(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
-	if game.giant.is_empty() or not game.lots.has(store) or game.damaged.has(store):
+	if game.giant.is_empty() or not smashable(game, store) or game.damaged.has(store):
 		return BackendResult.refuse("", &"bad_request")
 	var g: GiantData = giant_of(String(game.giant.giant))
 	if g == null or g.never_loss or safe(game, store):
 		return BackendResult.refuse("", &"not_ready")  # (Bakekujira never; a shrine's circle keeps its buildings)
-	var caps: Vector3i = ThiefRules.config().giant_smash_caps
-	var smashed: Array = game.giant.get("smashed", [])
-	if smashed.size() >= [caps.x, caps.y, caps.z][clampi(int(game.giant.strength), 0, 2)]:
-		return BackendResult.refuse("", &"too_many")
+	var smashed: Array = game.giant.get("smashed", [])  # (D1148: no limit a night: it keeps smashing while hungry)
 	smashed.append(store)
 	game.giant["smashed"] = smashed
 	game.damaged[store] = {"by": String(g.id), "at": game.now()}

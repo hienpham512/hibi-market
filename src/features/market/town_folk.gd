@@ -87,6 +87,8 @@ func _process(delta: float) -> void:
 ## is laggy"): a walker's model is read from disk on a background thread first, and they step out once it is in, one
 ## walker built per check. Before, up to three were read and built in one frame: a 60–140 ms stall.
 func _top_up() -> void:
+	if market.game != null and not market.game.giant.is_empty():
+		return  # (D1151: while a giant visits, no one strolls out)
 	var night: bool = market.is_night()
 	for id: StringName in _loading.keys():
 		var path: String = _path_of(id)
