@@ -379,14 +379,12 @@ func test_guardian_levels() -> void:
 		if String(e2.uid) == "sh":
 			assert_true(float(e2.radius) > r1, "its circle grew")
 	assert_true(_ask(&"shrine_upgrade", {"uid": "sh"}).accepted, "level 3")
-	assert_eq(GiantRules.hits_needed(game, "s1"), 6, "level 3: six hits (D1164)")
+	assert_eq(GiantRules.hits_needed(game, "s1"), 0, "level 3: untouchable (D1177)")
 	_visit("daidarabotchi")
-	assert_eq(GiantRules.smash_seconds(game, "s1"), 36, "level 3: six times as long (36 s)")
-	assert_true(_ask(&"giant_smash_start", {"store": "s1"}).accepted, "it starts on it")
-	clock.time += 30
-	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "30 s in: it still holds")
-	clock.time += 6
-	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "at 36 s it falls")
+	assert_false(_ask(&"giant_smash_start", {"store": "s1"}).accepted, "level 3: it can't start on it")
+	clock.time += 600
+	var final: BackendResult = _ask(&"giant_smash", {"store": "s1", "final": true})
+	assert_false(final.accepted and bool(final.data.get("smashed", false)), "not even at the end")
 	assert_eq(_ask(&"shrine_upgrade", {"uid": "sh"}).error, &"maxed", "three levels at most")
 	_teardown()
 

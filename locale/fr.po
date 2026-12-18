@@ -4611,6 +4611,9 @@ msgstr "Il s'est envolé par-dessus les arbres."
 msgid "It flew to another tree! After it."
 msgstr "Il s'est envolé vers un autre arbre ! Suivez-le."
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "Il s'est envolé vers un autre arbre : cliquez sur cet arbre pour l'attraper."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Elle a sa propre place dans l'atelier, à côté de ce qui s'y fait."
 
@@ -6332,9 +6335,6 @@ msgstr "Une fois à vous, la clôture s'élargit : placez-y parcelles, enclos, a
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Une fois à vous, on peut poser des choses sur cette partie ; la première partie d'une eau ouvre aussi sa pêche."
-
-msgid "One at a time: you're after the %s."
-msgstr "Un à la fois : vous poursuivez : %s."
 
 msgid "One more from each gathering"
 msgstr "Un de plus à chaque cueillette"
@@ -9249,8 +9249,8 @@ msgstr "Astuce : construisez un sanctuaire ou le temple sur son chemin, puis son
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Astuce : faites des cercles avec la souris sur un animal pour le caresser. Nourri récemment, sa première caresse du jour apporte un cadeau."
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "Astuce : les cercles dorés sont la protection des sanctuaires et du temple : dedans, le géant marche plus lentement et doit frapper davantage."
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "Astuce : les cercles dorés sont la protection des sanctuaires et du temple : à l'intérieur, le géant marche plus lentement et doit frapper plus de fois ; au niveau 3, il ne peut rien démolir."
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "Astuce : améliorez les sanctuaires et le temple (temple, Protection) pour des cercles plus larges et une meilleure garde."
@@ -10289,9 +10289,6 @@ msgstr "plus tôt"
 
 msgid "all ready in %s"
 msgstr "tout prêt dans %s"
-
-msgid "animal"
-msgstr "animal"
 
 msgid "animals"
 msgstr "animaux"

@@ -4611,6 +4611,9 @@ msgstr "木々の上へ飛んでいってしまった。"
 msgid "It flew to another tree! After it."
 msgstr "別の木に飛び移った！追いかけよう。"
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "別の木へ飛んでいきました。その木をクリックして捕まえましょう。"
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "工房で作っているものとは別に、専用の場所で作ります。"
 
@@ -6332,9 +6335,6 @@ msgstr "買うと柵が広がります：畑、小屋、木、飾りを置けま
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "買えばこの区画に物を置けます。その水辺の最初の区画で釣りも開きます。"
-
-msgid "One at a time: you're after the %s."
-msgstr "一匹ずつ：今は%sを追いかけています。"
 
 msgid "One more from each gathering"
 msgstr "採集ごとにもう1つ"
@@ -9249,8 +9249,8 @@ msgstr "ヒント：通り道に祠やお寺を建てて、大妖怪が近づい
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "ヒント：ペットの上でマウスをくるくる回すとなでられます。ごはんをもらったペットは、その日最初になでるとおみやげを持ってきます。"
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "ヒント：金色の輪は祠とお寺の守りです。その中では大妖怪の歩みが遅くなり、建物を壊すのに何度も叩く必要があります。"
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "ヒント：金色の円は神社と寺の守りです。中では巨人の足が遅くなり、壊すのに何度も叩く必要があります。レベル3なら壊せません。"
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "ヒント：祠やお寺を強化すると（お寺の「守り」）、輪が広がり守りが強くなります。"
@@ -10289,9 +10289,6 @@ msgstr "前"
 
 msgid "all ready in %s"
 msgstr "全部%s後"
-
-msgid "animal"
-msgstr "動物"
 
 msgid "animals"
 msgstr "匹"

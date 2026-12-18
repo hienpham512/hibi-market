@@ -4611,6 +4611,9 @@ msgstr "Улетел за деревья."
 msgid "It flew to another tree! After it."
 msgstr "Перелетел на другое дерево! За ним."
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "Он перелетел на другое дерево: нажмите на то дерево, чтобы поймать его."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Он получает своё место в мастерской, рядом с тем, что там делается."
 
@@ -6332,9 +6335,6 @@ msgstr "Купите — и забор отодвинется: ставьте т
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Купив, можно ставить вещи на этом участке; первый участок воды открывает и рыбалку."
-
-msgid "One at a time: you're after the %s."
-msgstr "По одному: вы гонитесь за: %s."
 
 msgid "One more from each gathering"
 msgstr "Ещё один с каждого сбора"
@@ -9249,8 +9249,8 @@ msgstr "Совет: постройте святилище или храм у н�
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Совет: водите мышью по кругу над питомцем, чтобы погладить. Если его недавно кормили, первое поглаживание за день приносит подарок."
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "Совет: золотые круги — защита святилищ и храма: внутри великан идёт медленнее и бьёт больше раз."
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "Совет: золотые круги — защита святилищ и храма: внутри великан идёт медленнее и бьёт дольше; на 3-м уровне он вообще ничего не разрушит."
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "Совет: улучшайте святилища и храм (храм, «Защита»), чтобы круги стали шире, а защита сильнее."
@@ -10289,9 +10289,6 @@ msgstr "назад"
 
 msgid "all ready in %s"
 msgstr "всё готово через %s"
-
-msgid "animal"
-msgstr "животное"
 
 msgid "animals"
 msgstr "животных"

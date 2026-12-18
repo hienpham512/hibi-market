@@ -4611,6 +4611,9 @@ msgstr "나무 위로 날아가 버렸어요."
 msgid "It flew to another tree! After it."
 msgstr "다른 나무로 날아갔어요! 쫓아가요."
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "다른 나무로 날아갔어요. 그 나무를 클릭해 잡으세요."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "공방에서 만들고 있는 것과 별도로 자기 자리에서 만들어집니다."
 
@@ -6332,9 +6335,6 @@ msgstr "사면 울타리가 넓어집니다: 밭, 우리, 나무, 장식을 놓�
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "사면 이 구역에 물건을 놓을 수 있어요. 그 물가의 첫 구역은 낚시도 열려요."
-
-msgid "One at a time: you're after the %s."
-msgstr "한 번에 하나씩: 지금은 %s을(를) 쫓고 있어요."
 
 msgid "One more from each gathering"
 msgstr "채집할 때마다 하나 더"
@@ -9249,8 +9249,8 @@ msgstr "팁: 지나가는 길에 사당이나 절을 짓고, 거대 요괴가 �
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "팁: 반려동물 위에서 마우스를 빙글빙글 돌리면 쓰다듬어요. 최근에 먹이를 줬다면 그날 첫 쓰다듬기에 선물을 가져와요."
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "팁: 금빛 원은 사당과 절의 수호 범위예요. 안에서는 거대 요괴가 느려지고 더 많이 쳐야 해요."
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "팁: 금색 원은 신사와 절의 보호 범위예요. 안에서는 거인이 느려지고 더 많이 두드려야 해요. 레벨 3이면 전혀 부수지 못해요."
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "팁: 사당과 절을 강화하면(절의 '수호') 원이 넓어지고 수호가 강해져요."
@@ -10289,9 +10289,6 @@ msgstr "전"
 
 msgid "all ready in %s"
 msgstr "전부 %s 후"
-
-msgid "animal"
-msgstr "동물"
 
 msgid "animals"
 msgstr "마리"

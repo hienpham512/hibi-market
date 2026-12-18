@@ -99,7 +99,12 @@ func _process(d: float) -> bool:
 			_chase(bug_i)
 			print("TRY ", tries, " net uses ", before, " -> ", load("res://src/features/economy/market_rules.gd").tool_uses(pl.play.game, "net"), " toast '", pl.play.hud._toast.text, "'")
 			shot_at = frame
-	if shot_at > 0 and frame in [shot_at + 6, shot_at + 12, shot_at + 18] and tries <= 2:
+	if shot_at > 0 and frame == shot_at + 150 and bug_i >= 0:
+		var nb = forest.piece_nodes[bug_i]
+		var host = nb.get_meta(&"bug_host") if nb.has_meta(&"bug_host") else null
+		var mk = pl.play._labels.get(nb)
+		print("  after: host ", (host.name if host != null and is_instance_valid(host) else "own"), " first tree's picture shown ", mk != null and is_instance_valid(mk) and mk.visible, " trail ", nb.find_children("Trail", "", true, false).size())
+	if shot_at > 0 and frame in [shot_at + 6, shot_at + 12, shot_at + 18, shot_at + 40] and tries <= 2:
 		get_root().get_viewport().get_texture().get_image().save_png(out_dir.path_join("d1176_net_%d_%d.png" % [tries, frame - shot_at]))
 	if frame == 3300:
 		quit()

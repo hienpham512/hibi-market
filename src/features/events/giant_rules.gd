@@ -522,7 +522,7 @@ func _giant_smash_start(r: BackendRequest) -> BackendResult:
 	if game.giant.is_empty() or not smashable(game, store) or game.damaged.has(store):
 		return BackendResult.refuse("", &"bad_request")
 	var g: GiantData = giant_of(String(game.giant.giant))
-	if g == null or g.never_loss:
+	if g == null or g.never_loss or hits_needed(game, store) <= 0:  # (D1177: a level-3 circle: untouchable)
 		return BackendResult.refuse("", &"not_ready")
 	var secs: int = smash_seconds(game, store)
 	game.giant["smashing"] = {"store": store, "at": game.now(), "seconds": secs}
@@ -530,7 +530,7 @@ func _giant_smash_start(r: BackendRequest) -> BackendResult:
 
 
 ## D1169: how long a building holds once the giant is at it: giant_smash_seconds, times its guardian's level_hits
-## (2 / 3 / 6: the owner's "3 times", "6 hits") inside a shrine's or the temple's circle.
+## (2 / 3: the owner's "3 times"; level 3 none, D1177) inside a shrine's or the temple's circle.
 static func smash_seconds(state: GameState, store: String) -> int:
 	return ThiefRules.config().giant_smash_seconds * maxi(1, hits_needed(state, store))
 

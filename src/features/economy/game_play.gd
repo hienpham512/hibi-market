@@ -2204,9 +2204,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					open_temple("", true, String(tp[0]))  # (D1171: this one's own wishes)
 				return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
-	var chased: int = _chased_near(p, mb.position)  # (D1176: the bug or animal being chased, small and on the move:
-	if chased >= 0:                                 # a click by it is a try at it, not the tree it landed on)
-		_gather(p, chased)
+	var chased: int = _chased_near(p, mb.position, hit)  # (D1176, D1177: a bug or animal, small and on the move: a
+	if chased >= 0:                                       # click by it, or on the tree a bug flew to, is a try at it)
+		_chase_redirect = true
+		await _gather(p, chased)
+		_chase_redirect = false
 		return
 	if p is MarketBase and not hit.is_empty():  # (D1156, the owner: "can't repair the town hall or the land office: their
 		# window opens": a smashed building or service opens its repair first, whatever else it is)
@@ -8804,7 +8806,7 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	if old != null:
 		old.queue_free()
 	var find: ForestFindData = _find_at(p, node) if on else null
-	if find == null:
+	if find == null or find.group == &"critter":  # (D1177: a bug's tree: the net itself swings when clicked)
 		return
 	var sp := Sprite3D.new()
 	sp.name = "ToolHint"
@@ -8886,12 +8888,10 @@ func _vanish(node: Node3D) -> void:
 # --- D512 (the owner: "catching an animal: touched, it runs and hides; keep after it till you get it; sometimes it
 # gets away; caught, keep it as a pet or sell it") ---------------------------------------------------------------------
 
-var _chasing: bool = false
+var _chasing: Dictionary = {}  # (D1177: spot index -> mid-try)
+var _chase_redirect: bool = false  # (D1177: this try came from a click on the bug or its new tree)
 ## D1055 (the owner: "caught one by one"): the animal being chased now (others wait until it is caught or gets away, or
 ## the player leaves it alone for a while)
-var _chase_node: Node3D
-var _chase_until: float = 0.0
-const CHASE_HOLD: float = 25.0
 
 
 ## The model that moves for an animal's spot (its own model, the live one, or the bug on its tree), with its motion.
@@ -8904,7 +8904,7 @@ func _motion_of(node: Node3D) -> AnimalMotion:
 
 
 func _chase(p: PlaceBase, index: int) -> void:
-	if _chasing:
+	if _chasing.has(index):  # (D1177: that one is mid-try; any other may be tried at once)
 		return
 	var key := gather_key(index, p.place_id)
 	var left: int = MarketRules.gather_left(game, key)
@@ -8912,43 +8912,44 @@ func _chase(p: PlaceBase, index: int) -> void:
 		hud.toast(tr("It comes back in %s.") % OrderRings.time_text(left))
 		return
 	var node: Node3D = p.piece_nodes[index]
-	var now_s: float = Time.get_ticks_msec() / 1000.0
-	if _chase_node != null and is_instance_valid(_chase_node) and _chase_node != node and _chase_node.visible and now_s < _chase_until:
-		var after: ForestFindData = _chase_node.get_meta(&"chase_find", null) as ForestFindData
-		hud.toast(tr("One at a time: you're after the %s.") % (tr(after.display_name) if after != null else tr("animal")))
+	var host := node.get_meta(&"bug_host") as Node3D if node.has_meta(&"bug_host") else null  # (D1177: the bug flew to another tree: it is caught there)
+	if host != null and is_instance_valid(host) and host != node and not _chase_redirect:
+		var mo0: AnimalMotion = _motion_of(node)
+		if mo0 != null and mo0.model != null:
+			p.float_text(p.to_local(mo0.model.global_position) + Vector3(0, 0.8, 0), "!", Color("ffd27a"))
+		hud.toast(tr("It flew to another tree: click that tree to catch it."))
 		return
-	_chasing = true
+	_chasing[index] = true
 	var r: BackendResult = await ask(&"chase", {"spot": key})
 	if not r.accepted:
-		_chasing = false
+		_chasing.erase(index)
 		_show_drop(r)
 		return
 	var find: ForestFindData = _find_by_id(String(r.data.find))
-	_chase_node = node
 	node.set_meta(&"chase_find", find)
-	_chase_until = now_s + CHASE_HOLD
 	var mo: AnimalMotion = _motion_of(node)
 	var body: Node3D = mo.model if mo != null else node
 	var bug: bool = find != null and find.group == &"critter"  # (D1061: by what it is, not by its model's parts)
 	var body_at: Vector3 = body.global_position  # (D1176: kept: a caught bug's model may be gone after the swing)
-	if bug and is_instance_valid(body):  # (D1176, the owner: "catching bugs: the net swung"; the try is accepted first)
-		await _net_swing(p, body, r.data.has("caught"))
+	if is_instance_valid(body):  # (D1176, D1177: the net swung at a bug or an animal; the try is accepted first)
+		await _net_swing(p, body, r.data.has("caught"), 2.4 if bug else 3.4, bug)
 	if r.data.has("fled") and not is_instance_valid(body):
-		_chasing = false
+		_chasing.erase(index)
 		return
 	if r.data.has("fled"):  # (it runs off and hides, or a bug flies to another tree: after it again)
 		_sound(&"click")
 		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
 		hud.toast(tr("It flew to another tree! After it.") if bug else tr("It ran off and hid! After it."))
 		await _run_off(p, node, mo, bug, false)
-		_chasing = false
+		_chasing.erase(index)
 		return
 	if r.data.has("escaped"):
 		_sound(&"click")
 		var where: String = tr("It flew off over the trees.") if bug else (tr("It ran into the cave.") if p.place_id == &"mountain" else tr("It ran off into the undergrowth."))
 		await _run_off(p, node, mo, bug, true)
-		_chase_node = null
-		_chasing = false
+		if node.has_meta(&"bug_host"):
+			node.remove_meta(&"bug_host")
+		_chasing.erase(index)
 		if bug:  # (the spot is its tree: only the bug goes, the tree stays)
 			_show_orchard(p)
 		else:
@@ -8961,8 +8962,9 @@ func _chase(p: PlaceBase, index: int) -> void:
 		else:
 			hud.toast(where + " " + tr("It got away."))
 		return
-	_chase_node = null
-	_chasing = false
+	if node.has_meta(&"bug_host"):
+		node.remove_meta(&"bug_host")
+	_chasing.erase(index)
 	_sound(&"chime")  # (caught: after the rules said yes)
 	var at: Vector3 = p.to_local(body_at) + Vector3(0, 1.2, 0)
 	if bug:
@@ -8990,15 +8992,20 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 	var off := Vector3(from.x - cam.global_position.x, 0, from.z - cam.global_position.z).normalized() if cam != null else Vector3.FORWARD
 	var to: Vector3
 	if bug:
-		var tree: Vector3 = Vector3.INF if away else _other_tree(p, node, from)
+		var host := node.get_meta(&"bug_host", node) as Node3D  # (the tree it sits on now)
+		if host == null or not is_instance_valid(host):
+			host = node
+		var landing: Array = [] if away else _other_tree_of(p, node, host, from)
 		if away:  # (away: up and off over the trees)
 			to = from + off * 9.0 + Vector3.UP * 7.0
-		elif tree == Vector3.INF:  # (D1176: no other tree near: round to the far side of its own trunk, higher up)
-			var round_to: Vector3 = (from - node.global_position) * Vector3(1, 0, 1)
+		elif landing.is_empty():  # (D1176: no other tree near: round to the far side of its tree's trunk, higher up)
+			var round_to: Vector3 = (from - host.global_position) * Vector3(1, 0, 1)
 			round_to = round_to.rotated(Vector3.UP, randf_range(2.0, 3.0)) if round_to.length() > 0.05 else Vector3(0.45, 0, 0)
-			to = node.global_position + round_to.normalized() * 0.45 + Vector3.UP * randf_range(1.5, 2.2)
-		else:
-			to = tree
+			to = host.global_position + round_to.normalized() * 0.45 + Vector3.UP * randf_range(1.5, 2.2)
+		else:  # (D1177, the owner: "it flew to another tree: it is caught there, and gone from the first")
+			to = landing[0]
+			node.set_meta(&"bug_host", landing[1])
+			_marker(node, "", 0.0, "")  # (the first tree's bug picture goes)
 	elif away and p.place_id == &"mountain" and WILD_SITES.has(&"mountain"):  # (into the cave's mouth)
 		var mouth: Vector2 = WILD_SITES[&"mountain"][0]
 		to = p.to_global(Vector3(mouth.x, 0.0, mouth.y))
@@ -9014,6 +9021,7 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 		body.global_position = to
 		return
 	_dust(p, p.to_local(from))
+	_trail(body, bug, 1.6 if bug else 1.2)  # (D1177: sparkles behind a flying bug, dust behind a running animal)
 	mo.run_to(to, 6.0 if bug else (4.5 if not away else 5.5))
 	var waited: float = 0.0
 	while is_instance_valid(mo) and mo.model != null and waited < 4.0:  # (until it is there, or 4 s at most)
@@ -9027,32 +9035,48 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 		_dust(p, p.to_local(body.global_position))
 
 
-## D1176: the piece index of the bug or animal being chased when its body is within 48 px of the click (-1 none).
-func _chased_near(p: PlaceBase, at: Vector2) -> int:
-	if _chase_node == null or not is_instance_valid(_chase_node) or not _chase_node.is_visible_in_tree() or p.layout == null:
+## D1176, D1177: the spot index of a wild bug or animal whose body is within 48 px of the click, or of a bug that flew
+## to the tree under the mouse (-1 none).
+func _chased_near(p: PlaceBase, at: Vector2, hit: Dictionary) -> int:
+	if p.layout == null or not p.place_id in [&"forest", &"mountain", &"island"]:
 		return -1
-	var i: int = p.piece_nodes.find(_chase_node)
-	var mo: AnimalMotion = _motion_of(_chase_node)
 	var cam: Camera3D = p.get_viewport().get_camera_3d()
-	if i < 0 or mo == null or mo.model == null or not mo.model.is_visible_in_tree() or cam == null:
+	if cam == null:
 		return -1
-	var body: Vector3 = mo.model.global_position + Vector3(0, 0.3, 0)
-	if cam.is_position_behind(body) or cam.unproject_position(body).distance_to(at) > 48.0:
-		return -1
-	return i
+	var hit_node: Node3D = p.piece_nodes[int(hit.index)] if String(hit.get("type", "")) == "piece" and int(hit.index) < p.piece_nodes.size() else null
+	var best: int = -1
+	var best_d: float = 48.0
+	for i: int in p.piece_nodes.size():
+		var node: Node3D = p.piece_nodes[i]
+		if node == null or not node.is_visible_in_tree() or (node.get_node_or_null("Bug") == null and node.get_node_or_null("Live") == null):
+			continue
+		var host := node.get_meta(&"bug_host") as Node3D if node.has_meta(&"bug_host") else null
+		if host != null and is_instance_valid(host) and host == hit_node and host != node and best < 0:
+			best = i  # (its new tree clicked; a body right by the click still comes first)
+		var mo: AnimalMotion = _motion_of(node)
+		if mo == null or mo.model == null or not mo.model.is_visible_in_tree():
+			continue
+		var body: Vector3 = mo.model.global_position + Vector3(0, 0.3, 0)
+		if cam.is_position_behind(body):
+			continue
+		var d: float = cam.unproject_position(body).distance_to(at)
+		if d < best_d:
+			best_d = d
+			best = i
+	return best
 
 
 ## D1176 (the owner: "catching bugs should have an animation when using the net"): a bamboo net swung down over the
 ## bug from the camera's side, a swish; caught, the bug is gone into the net and the net is lifted away; missed, the net
 ## comes up empty (the bug then flies off). About half a second.
-func _net_swing(p: PlaceBase, body: Node3D, caught: bool) -> void:
+func _net_swing(p: PlaceBase, body: Node3D, caught: bool, big: float = 2.4, hide_caught: bool = true) -> void:
 	var at: Vector3 = body.global_position
 	var cam: Camera3D = p.get_viewport().get_camera_3d()
 	var side := Vector3(cam.global_position.x - at.x, 0, cam.global_position.z - at.z).normalized() if cam != null else Vector3.BACK
 	var net := Node3D.new()
 	net.name = "NetSwing"
 	p.add_child(net)
-	const BIG: float = 2.4  # (seen from the woods' camera, over the leaves)
+	var BIG: float = big  # (seen from the woods' camera, over the leaves; bigger for an animal)
 	net.global_position = at + side * 1.6 * BIG + Vector3.UP * 0.6  # (the hand's end, towards the camera)
 	net.look_at(Vector3(at.x, net.global_position.y, at.z), Vector3.UP)
 	var swing := Node3D.new()  # (turns about the hand: the pole lies along -Z towards the bug)
@@ -9101,15 +9125,15 @@ func _net_swing(p: PlaceBase, body: Node3D, caught: bool) -> void:
 	_sound(&"throw")
 	if UiMotion.is_reduced():
 		net.queue_free()
-		if caught:
+		if caught and hide_caught:
 			body.visible = false
 		return
 	var tw := create_tween()
 	tw.tween_property(net, "scale", Vector3.ONE * BIG, 0.12)
 	tw.tween_property(swing, "rotation:x", -0.15, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
-	if caught and is_instance_valid(body):
-		body.visible = false  # (in the net)
+	if caught and hide_caught and is_instance_valid(body):
+		body.visible = false  # (in the net; an animal shrinks away after, as before)
 	p.float_text(p.to_local(at) + Vector3(0, 0.6, 0), "!" if caught else "…", Color("ffe6a0") if caught else Color(0.9, 0.9, 0.95))
 	var back := create_tween()
 	back.tween_interval(0.18)
@@ -9124,6 +9148,70 @@ func _dust(p: PlaceBase, at: Vector3) -> void:
 	for i: int in 5:
 		var a: float = i * TAU / 5.0
 		p.float_text(at + Vector3(cos(a) * 0.3, 0.2, sin(a) * 0.3), "·", Color(0.78, 0.7, 0.56, 0.8))
+
+
+## D1177: [where it lands, that tree's node] for a bug sitting on `host` (its own tree `own`), or [] if no tree near.
+func _other_tree_of(p: PlaceBase, own: Node3D, host: Node3D, from: Vector3) -> Array:
+	var spot: Vector3 = _other_tree(p, host, from)
+	if spot == Vector3.INF:
+		return []
+	var best: Node3D = null
+	var best_d: float = INF
+	for n: Node3D in p.piece_nodes:
+		if n == null or n == host:
+			continue
+		var d: float = Vector2(n.global_position.x - spot.x, n.global_position.z - spot.z).length()
+		if d < best_d:
+			best_d = d
+			best = n
+	return [spot, own if best == own else best]
+
+
+## D1177 (the owner: "when the bug jumps to another tree, show its effect and animation; the same for the animals"):
+## a short trail behind it as it goes: gold sparkles behind a flying bug, puffs of dust at a running animal's feet.
+func _trail(body: Node3D, bug: bool, seconds: float) -> void:
+	if body == null or not is_instance_valid(body) or UiMotion.is_reduced():
+		return
+	var fx := CPUParticles3D.new()
+	fx.name = "Trail"
+	fx.local_coords = false
+	fx.amount = 28 if bug else 22
+	fx.lifetime = 0.7 if bug else 0.6
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE * (0.12 if bug else 0.35)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.no_depth_test = bug
+	if bug:
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	q.material = m
+	fx.mesh = q
+	fx.direction = Vector3.UP
+	fx.spread = 180.0
+	fx.initial_velocity_min = 0.2
+	fx.initial_velocity_max = 0.8 if bug else 1.2
+	fx.gravity = Vector3(0, -0.4, 0) if bug else Vector3(0, 0.6, 0)
+	fx.scale_amount_min = 0.6
+	fx.scale_amount_max = 1.3
+	var g := Gradient.new()
+	g.set_color(0, Color(1.0, 0.92, 0.55, 1.0) if bug else Color(0.8, 0.7, 0.55, 0.75))
+	g.set_color(1, Color(1.0, 0.75, 0.3, 0.0) if bug else Color(0.75, 0.66, 0.52, 0.0))
+	fx.color_ramp = g
+	fx.scale = Vector3.ONE / maxf(body.global_basis.get_scale().y, 0.01)  # (its own size, whatever the body's)
+	body.add_child(fx)
+	fx.emitting = true
+	var stop := Timer.new()  # (its own timer: gone with it if the body goes first)
+	stop.one_shot = true
+	stop.wait_time = seconds
+	fx.add_child(stop)
+	stop.timeout.connect(func() -> void:
+		fx.emitting = false
+		stop.timeout.connect(fx.queue_free)
+		stop.start(1.0), CONNECT_ONE_SHOT)
+	stop.start()
 
 
 ## D1055: another old tree near a bug, where it lands: the nearest other critter tree or woods tree 4–15 m away
@@ -10439,6 +10527,10 @@ func _show_orchard(p: PlaceBase) -> void:
 			if group == "critter":  # (polish-04 #22: the bug on its tree, fluttering, while it is there)
 				_bug_at(node, MarketRules.forest_find(game, key) if grown else null)
 			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and group == "critter" and p is ForestBase else null
+			if not grown and node.has_meta(&"bug_host"):
+				node.remove_meta(&"bug_host")  # (D1177: caught or gone: a new one comes on its own tree)
+			if node.has_meta(&"bug_host") and is_instance_valid(node.get_meta(&"bug_host")) and node.get_meta(&"bug_host") != node:
+				find = null  # (D1177: its bug sits on another tree now)
 			_marker(node, String(find.item) if find != null else "", 3.6, "", false, true)
 			continue
 		if piece.kind == PlacePiece.Kind.FISHING:  # (a lock while its water is closed; its catch when it bites)

@@ -11710,3 +11710,18 @@ them; each catch costs a use of the tool".
 - Wild animals in the forest, the mountain and the island are restless: from spot to spot with short looks
   (0.4–1.3 s), never a nap, a wider range (7 m) and a quicker walk. Off screen they still rest, as everything does.
 - Probe tools/smoke/d1176_net_catch.gd (--no-save): on-screen animals stood 4–6 s out of 15; nets 36 → 35 → 34; shots.
+
+## D1177 — Catch any bug; a bug that flew is caught on its new tree; trails; level 3 untouchable; the night clock (18 Dec 2026)
+The owner: "no need to follow just one bug: try to catch as many as the player wants"; "when the bug jumps to another
+tree show its effect and animation, the same for the animals"; "when it jumps, the player must click the other tree,
+and the bug is still on the first tree: fix it"; "remove the old net shown over the tree on hover"; "level 3: the
+buildings by the shrine untouchable"; a screenshot: "the giant may come tonight between 14:15 and 15:45: wrong time?".
+- No "one at a time": any bug or animal may be tried while another is chased (only the same one waits for its try).
+- A bug that flies to another tree now sits there (its spot's `bug_host`): a click on that tree, or by the bug, is a
+  try at it; a click on its first tree says "It flew to another tree: click that tree to catch it." and spends
+  nothing; the first tree's bug picture goes. Caught or gone, its next one comes on its own tree.
+- Gold sparkles trail a flying bug, dust a running animal (CPUParticles3D, ~1.5 s); the net swings at animals too
+  (bigger; the animal shrinks away as before). No net picture over a bug's tree on hover.
+- Guardian level 3: no building in its circle is smashed (level_hits 2 / 3 / 0; D1164's 6 hits undone); the tip says so.
+- MarketRules.hour_of now counts the player's moved clock (time_shift), as day_start and the HUD do: the giant's
+  window read 5 hours early on a moved clock (14:15 for 19:15), and the giant's dusk and the thieves' hours with it.

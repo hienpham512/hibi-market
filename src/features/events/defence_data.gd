@@ -32,6 +32,6 @@ extends Resource
 @export var guardian: bool = false
 @export var level_radius: PackedFloat32Array = [1.0, 1.3, 1.6]
 @export var level_slow: PackedFloat32Array = [0.8, 0.6, 0.5]
-@export var level_hits: PackedInt32Array = [2, 3, 6]  # (D1164, the owner: level 3 smashable too, in 6 hits)
+@export var level_hits: PackedInt32Array = [2, 3, 0]  # (D1177, the owner: level 3 untouchable again; was 6, D1164)
 @export var upgrade_coins: PackedInt32Array = [0, 600, 1500]
 @export var upgrade_items: Array[Dictionary] = [{}, {"stone": 5, "plank": 5}, {"stone": 10, "plank": 10}]

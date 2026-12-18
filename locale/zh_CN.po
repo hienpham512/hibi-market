@@ -4611,6 +4611,9 @@ msgstr "它飞过树梢走了。"
 msgid "It flew to another tree! After it."
 msgstr "它飞到另一棵树上了！快追。"
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "它飞到另一棵树上了：点击那棵树来捕捉。"
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "它在工坊里有自己的位置，和正在做的东西同时进行。"
 
@@ -6332,9 +6335,6 @@ msgstr "买下后围栏会向外扩：可以放田地、棚舍、树木和装饰
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "买下后可在这块水面放东西；该水域的第一块还会开放钓鱼。"
-
-msgid "One at a time: you're after the %s."
-msgstr "一次一只：你正在追%s。"
 
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
@@ -9249,8 +9249,8 @@ msgstr "提示：在它经过的路上建神社或寺庙，等它靠近时敲钟
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "提示：在宠物上方用鼠标画圈即可抚摸。最近喂过的宠物，每天第一次抚摸会带来礼物。"
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "提示：金色的圈是神社和寺庙的守护范围：在里面，巨大妖怪走得更慢，要砸更多下。"
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "提示：金色圆圈是神社和寺庙的守护范围：圈内巨人走得更慢，需要砸更多下；3级时完全砸不坏。"
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "提示：升级神社和寺庙（寺庙的“守护”），圈更大，守护更强。"
@@ -10289,9 +10289,6 @@ msgstr "前"
 
 msgid "all ready in %s"
 msgstr "全部%s后"
-
-msgid "animal"
-msgstr "动物"
 
 msgid "animals"
 msgstr "只动物"

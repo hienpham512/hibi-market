@@ -1385,9 +1385,11 @@ static func day_start(day: int) -> int:
 	return GameClock.DEFAULT_EPOCH - GameClock.DEFAULT_START_MINUTE + (day - 1) * MARKET_SECONDS - time_shift
 
 
-## The hour of the game day at `unix` (0..24).
+## The hour of the game day at `unix` (0..24), on the player's moved clock as the HUD shows it (D1177, the owner's
+## screenshot: "a giant tonight between 14:15 and 15:45": the time shift was left out, so its window, the thieves' and
+## the giant's hours read hours off the clock).
 static func hour_of(unix: int) -> float:
-	return float(posmod(unix - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE, MARKET_SECONDS)) / 60.0
+	return float(posmod(unix + time_shift - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE, MARKET_SECONDS)) / 60.0
 
 
 ## The market is always open (v5). (Before v5 the player opened it for MARKET_SECONDS.)

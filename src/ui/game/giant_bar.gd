@@ -18,7 +18,7 @@ const GOLD: Color = Color(1.0, 0.82, 0.48)
 const STAR: String = "★"
 ## D1168: the tips over the strip, one after another every few seconds.
 const TIPS: Array[String] = ["Tip: build a shrine or the temple in its way, then ring its bell when the giant is near.",  # i18n
-	"Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits.",  # i18n
+	"Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all.",  # i18n
 	"Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."]  # i18n
 var _tip_at: float = 0.0
 var _tip_i: int = 0

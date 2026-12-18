@@ -4611,6 +4611,9 @@ msgstr "Es flog über die Bäume davon."
 msgid "It flew to another tree! After it."
 msgstr "Es flog zu einem anderen Baum! Hinterher."
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "Es ist zu einem anderen Baum geflogen: Klicke auf diesen Baum, um es zu fangen."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Er bekommt einen eigenen Platz in der Werkstatt, neben dem, was dort entsteht."
 
@@ -6332,9 +6335,6 @@ msgstr "Einmal deins, rückt der Zaun nach außen: stell Felder, Ställe, Bäume
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Einmal deins, darf auf diesem Teil etwas stehen; der erste Teil eines Gewässers öffnet auch sein Angeln."
-
-msgid "One at a time: you're after the %s."
-msgstr "Eins nach dem anderen: Du bist hinter %s her."
 
 msgid "One more from each gathering"
 msgstr "Eins mehr bei jedem Sammeln"
@@ -9249,8 +9249,8 @@ msgstr "Tipp: Baue einen Schrein oder den Tempel in seinen Weg und läute die Gl
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Tipp: Kreise mit der Maus über einem Haustier, um es zu streicheln. Kürzlich gefüttert, bringt das erste Streicheln des Tages ein Geschenk."
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "Tipp: Die goldenen Kreise sind der Schutz der Schreine und des Tempels: Darin geht der Riese langsamer und braucht mehr Schläge."
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "Tipp: Die goldenen Kreise sind der Schutz der Schreine und des Tempels: Darin geht der Riese langsamer und braucht mehr Schläge; ab Stufe 3 kann er dort gar nichts zertrümmern."
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "Tipp: Verbessere Schreine und den Tempel (Tempel, Schutz) für größere Kreise und stärkeren Schutz."
@@ -10289,9 +10289,6 @@ msgstr "her"
 
 msgid "all ready in %s"
 msgstr "alle fertig in %s"
-
-msgid "animal"
-msgstr "Tier"
 
 msgid "animals"
 msgstr "Tiere"

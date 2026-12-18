@@ -4611,6 +4611,9 @@ msgstr "Nó bay qua ngọn cây mất rồi."
 msgid "It flew to another tree! After it."
 msgstr "Nó bay sang cây khác! Đuổi theo."
 
+msgid "It flew to another tree: click that tree to catch it."
+msgstr "Nó đã bay sang cây khác: bấm vào cây đó để bắt."
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "Nó có chỗ riêng trong xưởng, bên cạnh những thứ đang làm."
 
@@ -6332,9 +6335,6 @@ msgstr "Khi đã mua, hàng rào mở rộng: đặt ruộng, chuồng, cây và
 
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "Khi đã mua, có thể đặt đồ lên phần này; phần đầu tiên của vùng nước còn mở việc câu cá."
-
-msgid "One at a time: you're after the %s."
-msgstr "Từng con một: bạn đang đuổi %s."
 
 msgid "One more from each gathering"
 msgstr "Thêm một mỗi lần thu nhặt"
@@ -9249,8 +9249,8 @@ msgstr "Mẹo: xây miếu hoặc chùa trên đường nó đi, rồi gõ chuô
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Mẹo: di chuột thành vòng tròn trên thú cưng để vuốt ve. Nếu vừa được cho ăn, lần vuốt ve đầu tiên trong ngày sẽ mang quà."
 
-msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
-msgstr "Mẹo: vòng vàng là vùng bảo vệ của miếu và chùa: bên trong, yêu quái đi chậm hơn và phải đập nhiều lần hơn."
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits; at level 3 it can't smash them at all."
+msgstr "Mẹo: các vòng vàng là vùng bảo vệ của đền và chùa: bên trong, gã khổng lồ đi chậm hơn và cần đập nhiều lần hơn; ở cấp 3 thì không phá được gì."
 
 msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
 msgstr "Mẹo: nâng cấp miếu và chùa (chùa, Bảo vệ) để vòng rộng hơn và bảo vệ mạnh hơn."
@@ -10289,9 +10289,6 @@ msgstr "trước"
 
 msgid "all ready in %s"
 msgstr "xong hết sau %s"
-
-msgid "animal"
-msgstr "con vật"
 
 msgid "animals"
 msgstr "con vật"
