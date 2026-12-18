@@ -1929,6 +1929,9 @@ msgstr "Vena d'argilla"
 msgid "Clear"
 msgstr "Sereno"
 
+msgid "Clear (tool)"
+msgstr "Sgombra (attrezzo)"
+
 msgid "Clear cold nights by the lake"
 msgstr "Notti limpide e fredde vicino al lago"
 
@@ -2346,6 +2349,9 @@ msgstr "Casse"
 msgid "Cream plaster"
 msgstr "Intonaco crema"
 
+msgid "Creature"
+msgstr "Creatura"
+
 msgid "Creatures"
 msgstr "Creature"
 
@@ -2555,6 +2561,9 @@ msgstr "Ordine consegnato"
 
 msgid "Delivery"
 msgstr "Consegne"
+
+msgid "Destroy"
+msgstr "Distruggi"
 
 msgid "Details"
 msgstr "Dettagli"
@@ -4095,6 +4104,9 @@ msgstr "Assumi per la notte (dalle 19 alle 5)"
 msgid "Hire him first."
 msgstr "Prima assumilo."
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "Assumimi: pescherò in queste acque per te."
+
 msgid "Hire one now"
 msgstr "Assumine uno ora"
 
@@ -4238,6 +4250,9 @@ msgstr "Sono Akane, del santuario sulla collina. La città è di nuovo viva."
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "Sono Hiro! Aiuto nei campi. Clicca un campo per piantare e torna quando è pronto."
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "Sono il vecchio Tetsu, un pescatore."
 
 msgid "Iburigakko"
 msgstr "Iburigakko (daikon affumicato)"
@@ -4481,6 +4496,9 @@ msgstr "Lavoro"
 
 msgid "Journeyman"
 msgstr "Artigiano esperto"
+
+msgid "Junk"
+msgstr "Cianfrusaglie"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Solo il terreno, senza i riquadri dei lotti"
@@ -5318,6 +5336,9 @@ msgstr "Permessi di montagna"
 
 msgid "Mountain rocks"
 msgstr "Rocce di montagna"
+
+msgid "Move"
+msgstr "Sposta"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "Spostala ovunque sul tuo terreno e clicca per metterla; Fatto paga ciò che hai messo."
@@ -7329,6 +7350,9 @@ msgstr "Vendi %d merci agli spiriti di notte"
 msgid "Sell %d goods today"
 msgstr "Vendi %d merci oggi"
 
+msgid "Sell (50%)"
+msgstr "Vendi (50%)"
+
 msgid "Sell 1 · %d銭"
 msgstr "Vendi 1 · %d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "Il traghettatore"
 
 msgid "The first stall"
 msgstr "La prima bottega"
+
+msgid "The fish are biting today!"
+msgstr "Oggi i pesci abboccano!"
 
 msgid "The fish are shy: try again in %s."
 msgstr "I pesci sono timidi: riprova tra %s."

@@ -1929,6 +1929,9 @@ msgstr "黏土层"
 msgid "Clear"
 msgstr "晴"
 
+msgid "Clear (tool)"
+msgstr "清理（工具）"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
@@ -2346,6 +2349,9 @@ msgstr "木箱"
 msgid "Cream plaster"
 msgstr "米色灰泥"
 
+msgid "Creature"
+msgstr "生物"
+
 msgid "Creatures"
 msgstr "生物"
 
@@ -2555,6 +2561,9 @@ msgstr "送达订单"
 
 msgid "Delivery"
 msgstr "送货员"
+
+msgid "Destroy"
+msgstr "拆除"
 
 msgid "Details"
 msgstr "详情"
@@ -4095,6 +4104,9 @@ msgstr "雇夜里的（晚7点至早5点）"
 msgid "Hire him first."
 msgstr "先雇用他。"
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "雇我吧：我来替你在这片水里钓鱼。"
+
 msgid "Hire one now"
 msgstr "现在就雇一个"
 
@@ -4238,6 +4250,9 @@ msgstr "我是山丘神社的茜。小镇又有生气了。"
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "我是浩！我在田里帮忙。点击田地种下，成熟了再来收。"
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "我是老铁，一个渔夫。"
 
 msgid "Iburigakko"
 msgstr "烟熏腌萝卜"
@@ -4481,6 +4496,9 @@ msgstr "工作"
 
 msgid "Journeyman"
 msgstr "熟练工"
+
+msgid "Junk"
+msgstr "杂物"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "只看土地本身，不显示地块方框"
@@ -5318,6 +5336,9 @@ msgstr "山林许可证"
 
 msgid "Mountain rocks"
 msgstr "山石"
+
+msgid "Move"
+msgstr "移动"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "在自己的土地上随意移动并点击放下；点“完成”为放下的东西付款。"
@@ -7329,6 +7350,9 @@ msgstr "夜里向妖怪卖出%d件商品"
 msgid "Sell %d goods today"
 msgstr "今天卖出%d件商品"
 
+msgid "Sell (50%)"
+msgstr "出售（50%）"
+
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "摆渡人"
 
 msgid "The first stall"
 msgstr "第一家铺子"
+
+msgid "The fish are biting today!"
+msgstr "今天鱼儿很爱咬钩！"
 
 msgid "The fish are shy: try again in %s."
 msgstr "鱼儿很害羞：%s 后再试。"

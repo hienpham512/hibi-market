@@ -10910,3 +10910,18 @@ The owner's screenshot (Vietnamese): "Animal keeper", "Orchard keeper" in Englis
 were never collected for the translation files (its lines had no `# i18n` marker; its keys are ids, so the marker can't
 go there). A `_WORDS_JOBS` list carries its names; "Crop keeper", "Orchard keeper", "Animal keeper" (the three missing)
 translated in all 9 languages.
+
+## D1098 — The game in the player's language everywhere (18 Dec 2026)
+The owner (Vietnamese): "a lot of things in the game are not translated: check everywhere". Found:
+- the root cause: the game starts in places.tscn, never boot.gd, so the saved language was never applied at start;
+  everything was made in the computer's language, and picking one on the title only changed the texts that translate
+  themselves (captions, cards and lists put in once stayed English: the Toolkit's). Places applies it first now.
+- a language chosen later (the title, Settings): the scene reloads (the game saved on the way), straight back into play
+  when it was under way, everything made again in it (not in scripted captures, which switch languages themselves).
+- texts never collected for translation: three of Tetsu's four lines, the build bar's Move / Sell (50%) / Destroy /
+  Clear (tool), the catch's Creature / Junk (only the last line of each list had `# i18n`): translated in 9 languages.
+- "Lv" written raw in 8 places (the helpers' plates, the Staff list, locks): tr("Lv%d") ("Cấp %d").
+Checked on the owner's save in Vietnamese: tools/smoke/d1098_untranslated.gd opens 29 screens and lists every shown
+English text: none left but names, the brand, the dev buttons and Vietnamese words without accents;
+tools/smoke/d1098_language_switch.gd: vi → ja → vi while playing. A code scan of UI calls and data fields found no
+other uncollected text. Tests and the smoke play pass.

@@ -2651,7 +2651,7 @@ func open_farm_site(p: PlaceBase, slot: BuildingSlot) -> void:
 		var icon := String(FARM_ICONS[String(slot.id)])
 		b.header(icon, tr(slot.display_name))
 		b.action(icon, tr("Build the %s") % tr(slot.display_name), func() -> void: _build_farm(p, slot),
-			game.level >= int(spec[1]) and game.coins >= int(spec[0]), ("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else str(int(spec[0])), &"buy"))
+			game.level >= int(spec[1]) and game.coins >= int(spec[0]), (tr("Lv%d") % int(spec[1])) if game.level < int(spec[1]) else str(int(spec[0])), &"buy"))
 
 
 # --- photo mode (D100) -------------------------------------------------------------------------------------------------
@@ -4076,7 +4076,7 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	make.disabled = locked or full or not have
 	make.tooltip_text = (tr("Unlocks at level %d") % recipe.unlock_level) if locked else (tr("The queue is full") if full else short)
 	if locked:
-		make.text = "Lv%d" % recipe.unlock_level
+		make.text = tr("Lv%d") % recipe.unlock_level
 	make.pressed.connect(func() -> void:
 		if await _craft(p, slot, recipe):
 			_sound(&"pop"))  # (only once accepted: rule 7)
@@ -5542,7 +5542,7 @@ func open_lot(p: PlaceBase, slot: BuildingSlot) -> void:
 					var full: bool = t.limit > 0 and game.count_built(t.id) >= t.limit
 					b.action("town_" + String(t.id), "%s · %s" % [tr(t.display_name), _town_hint(t)],
 						func() -> void: _build_lot(p, slot, t), not locked and not full and game.coins >= t.cost,
-						("Lv%d" % t.unlock_level) if locked else str(t.cost), &"default", 46.0)
+						(tr("Lv%d") % t.unlock_level) if locked else str(t.cost), &"default", 46.0)
 				b.new_row())
 
 
@@ -11283,7 +11283,7 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 			BuildShop.what_line(hc, "★ " + String(sk[0]))
 			hc.tooltip_text = "%s\n★ %s: %s" % [tr(d.display_name), sk[0], sk[1]]
 		if d.start_level > 1:
-			BuildShop.tag(hc, "Lv%d" % d.start_level, Color("d8902e"))
+			BuildShop.tag(hc, tr("Lv%d") % d.start_level, Color("d8902e"))
 		var mine: int = game.staff.keys().filter(func(k: Variant) -> bool: return GameState.staff_base(String(k)) == String(d.id)).size()
 		if mine > 0:  # (D1031: how many of this one are hired)
 			BuildShop.what_line(hc, tr("Hired ×%d") % mine)
@@ -11361,7 +11361,7 @@ func _staff_row(who: String) -> Control:
 	col.add_theme_constant_override(&"separation", 0)
 	col.custom_minimum_size = Vector2(150, 0)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var name_line: String = game.staff_name(who) + "  Lv" + str(int(s.level))
+	var name_line: String = game.staff_name(who) + "  " + tr("Lv%d") % int(s.level)  # (D1098: translated)
 	var n: Label = UiStyle.label(name_line, 11, UiPanel.TEXT)
 	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	col.add_child(n)
@@ -16961,7 +16961,7 @@ func _land_sale_tab(w: CatalogWindow, paddy: bool) -> void:
 		var pr: Vector2i = FarmLandRules.price(game, paddy)
 		w.note(tr("All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."))
 		var tab_p: bool = paddy
-		w.card("plus", tr("Place rice paddies") if paddy else tr("Place plots"), ("Lv%d" % pr.y) if game.level < pr.y else Money.t("%d銭") % pr.x,
+		w.card("plus", tr("Place rice paddies") if paddy else tr("Place plots"), (tr("Lv%d") % pr.y) if game.level < pr.y else Money.t("%d銭") % pr.x,
 			game.level >= pr.y, func() -> void:
 				close_window()
 				if places.current != &"farm":
@@ -17250,7 +17250,7 @@ func _cook_row(_p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, portions: 
 		needs.add_child(Icons.amount(String(item), "%d/%d" % [n, want], 28.0, UiStyle.GOOD if n >= want else UiStyle.ERROR))
 	row.add_child(needs)
 	var locked: bool = recipe.unlock_level > game.level
-	var cook: Button = UiStyle.button(tr("Cook") if not locked else "Lv%d" % recipe.unlock_level, 12)
+	var cook: Button = UiStyle.button(tr("Cook") if not locked else tr("Lv%d") % recipe.unlock_level, 12)
 	UiStyle.kind(cook, &"primary")
 	cook.custom_minimum_size = Vector2(84, 0)
 	cook.disabled = locked or busy or not have
@@ -17905,7 +17905,7 @@ func _show_fishers(market: MarketBase) -> void:
 # --- Old Tetsu at the market's water parts (D656) ------------------------------------------------------------------
 
 const TETSU_MODEL: String = "res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu.glb"
-const TETSU_LINES: Array = ["I'm Old Tetsu, a fisherman.", "Hire me: I'll fish this water for you.", "The fish are biting today!",
+const TETSU_LINES: Array = ["I'm Old Tetsu, a fisherman.", "Hire me: I'll fish this water for you.", "The fish are biting today!",  # i18n
 	"Forty years on this water. I know where they hide."]  # i18n
 var _tetsu: Dictionary = {}        # part -> {node, rig, state, seat, dir, busy}
 var _tetsu_ended_told: Dictionary = {}  # part -> true: told his hire ran out (D717)

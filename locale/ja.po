@@ -1929,6 +1929,9 @@ msgstr "粘土の層"
 msgid "Clear"
 msgstr "晴れ"
 
+msgid "Clear (tool)"
+msgstr "片付ける（道具）"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
 
@@ -2346,6 +2349,9 @@ msgstr "木箱"
 msgid "Cream plaster"
 msgstr "生成りの漆喰"
 
+msgid "Creature"
+msgstr "生き物"
+
 msgid "Creatures"
 msgstr "生き物"
 
@@ -2555,6 +2561,9 @@ msgstr "注文を届けた"
 
 msgid "Delivery"
 msgstr "配達係"
+
+msgid "Destroy"
+msgstr "取り壊す"
 
 msgid "Details"
 msgstr "くわしく"
@@ -4095,6 +4104,9 @@ msgstr "夜に雇う（夜7時〜朝5時）"
 msgid "Hire him first."
 msgstr "まず雇いましょう。"
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "雇ってくれ。この水で魚を釣ってやるよ。"
+
 msgid "Hire one now"
 msgstr "今すぐ雇う"
 
@@ -4238,6 +4250,9 @@ msgstr "丘の神社の茜です。町がまた生き生きしてきましたね
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "ヒロです！畑の手伝いをしています。畑をクリックして植えて、実ったらまた来てね。"
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "わしは鉄じいさん、漁師だ。"
 
 msgid "Iburigakko"
 msgstr "いぶりがっこ"
@@ -4481,6 +4496,9 @@ msgstr "仕事"
 
 msgid "Journeyman"
 msgstr "職人"
+
+msgid "Junk"
+msgstr "がらくた"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "区画の枠なしで、土地をそのまま見る"
@@ -5318,6 +5336,9 @@ msgstr "山の許可証"
 
 msgid "Mountain rocks"
 msgstr "山の岩"
+
+msgid "Move"
+msgstr "移動"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "自分の土地のどこにでも動かしてクリックで置きます。「完了」で置いた分を支払います。"
@@ -7329,6 +7350,9 @@ msgstr "夜に妖怪へ品を%d売る"
 msgid "Sell %d goods today"
 msgstr "今日、品を%d売る"
 
+msgid "Sell (50%)"
+msgstr "売る（50%）"
+
 msgid "Sell 1 · %d銭"
 msgstr "1つ売る・%d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "渡し守"
 
 msgid "The first stall"
 msgstr "最初の店"
+
+msgid "The fish are biting today!"
+msgstr "今日は魚がよく食うぞ！"
 
 msgid "The fish are shy: try again in %s."
 msgstr "魚は警戒中：%s後にまた。"

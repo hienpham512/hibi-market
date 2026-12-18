@@ -1929,6 +1929,9 @@ msgstr "Filon d'argile"
 msgid "Clear"
 msgstr "Dégagé"
 
+msgid "Clear (tool)"
+msgstr "Dégager (outil)"
+
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
 
@@ -2346,6 +2349,9 @@ msgstr "Caisses"
 msgid "Cream plaster"
 msgstr "Plâtre crème"
 
+msgid "Creature"
+msgstr "Créature"
+
 msgid "Creatures"
 msgstr "Créatures"
 
@@ -2555,6 +2561,9 @@ msgstr "Commande livrée"
 
 msgid "Delivery"
 msgstr "Livraison"
+
+msgid "Destroy"
+msgstr "Détruire"
 
 msgid "Details"
 msgstr "Détails"
@@ -4095,6 +4104,9 @@ msgstr "Embaucher pour la nuit (19 h à 5 h)"
 msgid "Hire him first."
 msgstr "Engagez-le d'abord."
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "Engage-moi : je pêcherai ces eaux pour toi."
+
 msgid "Hire one now"
 msgstr "En embaucher un"
 
@@ -4238,6 +4250,9 @@ msgstr "Je suis Akane, du sanctuaire de la colline. La ville revit."
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "Je suis Hiro ! J'aide aux champs. Cliquez sur un champ pour planter, revenez quand c'est prêt."
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "Je suis le vieux Tetsu, pêcheur."
 
 msgid "Iburigakko"
 msgstr "Iburigakko (radis fumé)"
@@ -4481,6 +4496,9 @@ msgstr "Poste"
 
 msgid "Journeyman"
 msgstr "Compagnon"
+
+msgid "Junk"
+msgstr "Bric-à-brac"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Le terrain tel quel, sans les carrés des parcelles"
@@ -5318,6 +5336,9 @@ msgstr "Permis de montagne"
 
 msgid "Mountain rocks"
 msgstr "Rochers de montagne"
+
+msgid "Move"
+msgstr "Déplacer"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "Déplacez-la où vous voulez sur votre terrain et cliquez pour la poser ; Terminé paie ce que vous avez posé."
@@ -7329,6 +7350,9 @@ msgstr "Vendez %d produits aux esprits la nuit"
 msgid "Sell %d goods today"
 msgstr "Vendez %d produits aujourd'hui"
 
+msgid "Sell (50%)"
+msgstr "Vendre (50 %)"
+
 msgid "Sell 1 · %d銭"
 msgstr "Vendre 1 · %d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "Le passeur"
 
 msgid "The first stall"
 msgstr "La première échoppe"
+
+msgid "The fish are biting today!"
+msgstr "Ça mord bien aujourd'hui !"
 
 msgid "The fish are shy: try again in %s."
 msgstr "Les poissons sont timides : réessayez dans %s."

@@ -1929,6 +1929,9 @@ msgstr "Mạch đất sét"
 msgid "Clear"
 msgstr "Trời quang"
 
+msgid "Clear (tool)"
+msgstr "Dọn (dụng cụ)"
+
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
@@ -2346,6 +2349,9 @@ msgstr "Thùng thưa"
 msgid "Cream plaster"
 msgstr "Vữa màu kem"
 
+msgid "Creature"
+msgstr "Sinh vật"
+
 msgid "Creatures"
 msgstr "Sinh vật"
 
@@ -2555,6 +2561,9 @@ msgstr "Đã giao đơn"
 
 msgid "Delivery"
 msgstr "Giao hàng"
+
+msgid "Destroy"
+msgstr "Phá bỏ"
 
 msgid "Details"
 msgstr "Chi tiết"
@@ -4095,6 +4104,9 @@ msgstr "Thuê ca đêm (7 giờ tối đến 5 giờ sáng)"
 msgid "Hire him first."
 msgstr "Hãy thuê ông trước."
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "Thuê tôi đi: tôi sẽ câu cá ở vùng nước này cho bạn."
+
 msgid "Hire one now"
 msgstr "Thuê ngay"
 
@@ -4238,6 +4250,9 @@ msgstr "Tôi là Akane ở đền trên đồi. Thị trấn lại tràn đầy 
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "Tôi là Hiro! Tôi phụ việc đồng áng. Bấm vào ruộng để trồng, chín rồi quay lại nhé."
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "Tôi là lão Tetsu, một ngư dân."
 
 msgid "Iburigakko"
 msgstr "Iburigakko (củ cải hun khói)"
@@ -4481,6 +4496,9 @@ msgstr "Việc"
 
 msgid "Journeyman"
 msgstr "Thợ lành nghề"
+
+msgid "Junk"
+msgstr "Đồ bỏ"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Chỉ mặt đất, không có ô của các lô"
@@ -5318,6 +5336,9 @@ msgstr "Giấy phép núi"
 
 msgid "Mountain rocks"
 msgstr "Đá núi"
+
+msgid "Move"
+msgstr "Di chuyển"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "Di chuyển đến bất kỳ đâu trên đất của bạn và nhấn để đặt; Xong sẽ trả tiền cho những gì đã đặt."
@@ -7329,6 +7350,9 @@ msgstr "Bán %d món cho yêu quái ban đêm"
 msgid "Sell %d goods today"
 msgstr "Hôm nay bán %d món"
 
+msgid "Sell (50%)"
+msgstr "Bán (50%)"
+
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "Người lái đò"
 
 msgid "The first stall"
 msgstr "Quầy hàng đầu tiên"
+
+msgid "The fish are biting today!"
+msgstr "Hôm nay cá cắn câu nhiều lắm!"
 
 msgid "The fish are shy: try again in %s."
 msgstr "Cá đang nhát: thử lại sau %s."

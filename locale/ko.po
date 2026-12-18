@@ -1929,6 +1929,9 @@ msgstr "점토층"
 msgid "Clear"
 msgstr "맑음"
 
+msgid "Clear (tool)"
+msgstr "치우기 (도구)"
+
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
 
@@ -2346,6 +2349,9 @@ msgstr "나무 상자"
 msgid "Cream plaster"
 msgstr "크림색 회반죽"
 
+msgid "Creature"
+msgstr "생물"
+
 msgid "Creatures"
 msgstr "생물"
 
@@ -2555,6 +2561,9 @@ msgstr "주문 배달"
 
 msgid "Delivery"
 msgstr "배달 담당"
+
+msgid "Destroy"
+msgstr "철거"
 
 msgid "Details"
 msgstr "자세히"
@@ -4095,6 +4104,9 @@ msgstr "밤 근무 고용 (오후 7시~오전 5시)"
 msgid "Hire him first."
 msgstr "먼저 고용하세요."
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "날 고용해 줘. 이 물에서 대신 낚시해 주지."
+
 msgid "Hire one now"
 msgstr "지금 고용하기"
 
@@ -4238,6 +4250,9 @@ msgstr "언덕 신사의 아카네예요. 마을이 다시 살아난 것 같아�
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "저는 히로예요! 밭일을 도와요. 밭을 클릭해 심고, 다 자라면 다시 와요."
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "난 늙은 테츠, 어부라네."
 
 msgid "Iburigakko"
 msgstr "이부리갓코"
@@ -4481,6 +4496,9 @@ msgstr "일"
 
 msgid "Journeyman"
 msgstr "숙련공"
+
+msgid "Junk"
+msgstr "잡동사니"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "구획 테두리 없이 땅 그대로 보기"
@@ -5318,6 +5336,9 @@ msgstr "산 허가증"
 
 msgid "Mountain rocks"
 msgstr "산 바위"
+
+msgid "Move"
+msgstr "이동"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "내 땅 어디로든 옮겨서 클릭해 놓으세요. 완료를 누르면 놓은 것을 결제해요."
@@ -7329,6 +7350,9 @@ msgstr "밤에 요괴에게 상품 %d개 팔기"
 msgid "Sell %d goods today"
 msgstr "오늘 상품 %d개 팔기"
 
+msgid "Sell (50%)"
+msgstr "판매 (50%)"
+
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "뱃사공"
 
 msgid "The first stall"
 msgstr "첫 번째 가게"
+
+msgid "The fish are biting today!"
+msgstr "오늘은 고기가 잘 무는군!"
 
 msgid "The fish are shy: try again in %s."
 msgstr "물고기가 숨었어요: %s 뒤에 다시."

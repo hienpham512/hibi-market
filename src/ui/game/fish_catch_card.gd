@@ -15,7 +15,7 @@ const RARITY_NAMES: Dictionary = {&"common": "Common", &"uncommon": "Uncommon", 
 	&"legendary": "Legendary"}
 const RARITY_KANJI: Array[String] = ["並", "良", "稀", "極", "伝"]
 const KIND_NAMES: Dictionary = {&"fish": "Fish", &"creature": "Creature", &"junk": "Junk"}
-const _WORDS: Array = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Fish", "Creature", "Junk", "New!",
+const _WORDS: Array = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Fish", "Creature", "Junk", "New!",  # i18n
 	"Caught!", "A rare catch!", "An epic catch!", "A legendary catch!"]  # i18n
 const PAPER := Color(0.95, 0.91, 0.82)
 const INK := Color(0.13, 0.1, 0.09)

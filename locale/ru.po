@@ -1929,6 +1929,9 @@ msgstr "Глиняный пласт"
 msgid "Clear"
 msgstr "Ясно"
 
+msgid "Clear (tool)"
+msgstr "Расчистить (инструмент)"
+
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
 
@@ -2346,6 +2349,9 @@ msgstr "Ящики"
 msgid "Cream plaster"
 msgstr "Кремовая штукатурка"
 
+msgid "Creature"
+msgstr "Существо"
+
 msgid "Creatures"
 msgstr "Существа"
 
@@ -2555,6 +2561,9 @@ msgstr "Доставлен заказ"
 
 msgid "Delivery"
 msgstr "Доставка"
+
+msgid "Destroy"
+msgstr "Снести"
 
 msgid "Details"
 msgstr "Подробнее"
@@ -4095,6 +4104,9 @@ msgstr "Нанять на ночь (с 19:00 до 5:00)"
 msgid "Hire him first."
 msgstr "Сначала наймите его."
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "Найми меня: я буду рыбачить здесь для тебя."
+
 msgid "Hire one now"
 msgstr "Нанять сейчас"
 
@@ -4238,6 +4250,9 @@ msgstr "Я Аканэ из храма на холме. Город снова о�
 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "Я Хиро! Помогаю в поле. Нажмите на поле, чтобы посадить, и возвращайтесь, когда созреет."
+
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "Я старик Тэцу, рыбак."
 
 msgid "Iburigakko"
 msgstr "Ибуригакко"
@@ -4481,6 +4496,9 @@ msgstr "Работа"
 
 msgid "Journeyman"
 msgstr "Мастеровой"
+
+msgid "Junk"
+msgstr "Хлам"
 
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Просто земля, без квадратов участков"
@@ -5318,6 +5336,9 @@ msgstr "Горные разрешения"
 
 msgid "Mountain rocks"
 msgstr "Горные камни"
+
+msgid "Move"
+msgstr "Переместить"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "Двигайте куда угодно по своей земле и щёлкните, чтобы поставить; «Готово» оплачивает поставленное."
@@ -7329,6 +7350,9 @@ msgstr "Продайте ночью %d товаров духам"
 msgid "Sell %d goods today"
 msgstr "Продайте сегодня %d товаров"
 
+msgid "Sell (50%)"
+msgstr "Продать (50%)"
+
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
 
@@ -8351,6 +8375,9 @@ msgstr "Паромщик"
 
 msgid "The first stall"
 msgstr "Первая лавка"
+
+msgid "The fish are biting today!"
+msgstr "Сегодня клюёт!"
 
 msgid "The fish are shy: try again in %s."
 msgstr "Рыба пуглива: попробуйте через %s."

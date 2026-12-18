@@ -284,7 +284,7 @@ static func staff_plate(game_state: GameState, who: String, height: float) -> Ra
 	var common := load("res://data/rarity/common.tres") as RarityTier
 	# (D475, the owner: "the level on top of the helper": their name and level)
 	var level: int = int((game_state.staff.get(who, {}) as Dictionary).get("level", 1))
-	var plate: RarityPlate = RarityPlate.make(common, "%s · Lv%d" % [game_state.staff_name(who), level], height)
+	var plate: RarityPlate = RarityPlate.make(common, "%s · %s" % [game_state.staff_name(who), GameLanguage.t("Lv%d") % level], height)  # (D1098)
 	if plate != null:
 		plate.name = "RarityPlate"
 		plate.staff = true  # (D714: bigger, outlined: staff, not a customer)
