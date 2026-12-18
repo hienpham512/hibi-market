@@ -18,6 +18,7 @@ const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
 const GROUPS: Array[Array] = [
 	["c", "Day customers", "Day"], ["s", "Sellers", "Sellers"], ["f", "Farm workers", "Farm"],
 	["x", "Special", "Special"], ["y", "Spirits", "Spirits"], ["h", "Helpers", "Helpers"], ["a", "Animals", "Animals"],
+	["e", "Market events", "Events"],  # (D1110: the thieves, guards and giants, docs/events.md)
 ]
 ## The shared animations first, in this order; the rest (group ones: serve, call_out, work, ...) alphabetical.
 const ANIMATION_ORDER: Array[StringName] = [&"idle", &"walk", &"look", &"buy", &"wave", &"sit", &"special"]

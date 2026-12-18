@@ -208,7 +208,7 @@ func set_stress(on: bool) -> void:
 
 
 ## The groups to show (user argument --cast-group=sf: the ids' first letters, or ids: c01_hana,s05_ryo; c customers, s sellers, f farm
-## workers, x special, y spirits, h helpers, a animals); "" for everyone.
+## workers, x special, y spirits, h helpers, a animals, e market events); "" for everyone.
 static func requested_groups() -> String:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--cast-group="):

@@ -11035,3 +11035,9 @@ asks; the models are its first step (no gameplay yet).
 - The giants are built a person's size (1.45 m; the whale 2 m long) and scaled by their event data in the game.
 Checked in Blender renders only (docs/screenshots/events/, local). Not seen in Godot yet (no Godot runs: the owner's
 standing instruction): the face cards on the people and the glow effects are drawn by the game's shaders.
+
+## D1110 — The market events' characters in the developer Characters viewer (18 Dec 2026)
+The owner: "why I can not see new models in developer mode? add it". The Characters viewer (developer place menu)
+groups the cast by the id's first letter and had no group for "e": the twelve fell to the end under "Other", with no
+filter chip, and the models the editor had not imported yet were skipped. GROUPS gains ["e", "Market events",
+"Events"] (heading and chip); the Cast test's --cast-group takes "e" too.
