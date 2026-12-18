@@ -588,8 +588,8 @@ msgstr "一只山羊"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "海对面的绿色小岛。尚未开放：以后再来。"
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "守卫：白天在市场巡逻，抓住附近的小偷。"
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "守卫：日夜在市场巡逻，抓住附近的小偷。"
 
 msgid "A happy customer"
 msgstr "开心的客人"

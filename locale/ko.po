@@ -588,8 +588,8 @@ msgstr "염소 한 마리"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "바다 건너 초록 섬. 아직 열리지 않았어요: 나중에."
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "경비: 낮에 시장을 순찰하며 근처의 도둑을 잡아요."
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "경비: 밤낮으로 시장을 순찰하며 근처의 도둑을 잡아요."
 
 msgid "A happy customer"
 msgstr "기쁜 손님"

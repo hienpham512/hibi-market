@@ -588,8 +588,8 @@ msgstr "Một con dê"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Một hòn đảo xanh bên kia biển. Chưa mở: để sau."
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "Lính gác: tuần tra chợ ban ngày và bắt kẻ trộm ở gần."
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "Lính gác: tuần tra chợ cả ngày lẫn đêm và bắt kẻ trộm ở gần."
 
 msgid "A happy customer"
 msgstr "Một vị khách vui vẻ"

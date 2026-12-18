@@ -11281,3 +11281,9 @@ strong 15, hunger and reward ×0.7 / ×1 / ×1.4; the dusk notice at 18:00, the 
 Not built yet: the temple bell and the weaknesses/defences (Phase 3), customers visibly fleeing, the camera shake,
 the other five giants (data and their behaviours), the forecast (Phase 4), the collection pages. Written and
 parse-checked only: the owner was playing a new game, so no game runs or tests (tests/unit/test_giants.gd waits).
+
+## D1127 — The level-up card's Hire now opens the right staff tab (18 Dec 2026)
+The owner's screenshot (Town level 5: Kaze, Hiro, Ume, Geta): "clicking Hire now should open the right section, but
+it opens the guards". It opened the tab of the first one listed (Kaze, a guard). Now it opens the tab most of them
+belong to (the farm helpers there; on a tie, not the guards), and the card lists the guards last. The guard's line
+on the card says "day and night" (D1121), in every language.

@@ -588,8 +588,8 @@ msgstr "Eine Ziege"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Eine grüne Insel jenseits des Meeres. Noch nicht offen: später."
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "Eine Wache: patrouilliert tagsüber auf dem Markt und fängt Diebe in der Nähe."
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "Eine Wache: patrouilliert Tag und Nacht auf dem Markt und fängt Diebe in der Nähe."
 
 msgid "A happy customer"
 msgstr "Ein glücklicher Kunde"

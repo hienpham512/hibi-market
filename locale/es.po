@@ -588,8 +588,8 @@ msgstr "Una cabra"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Una isla verde al otro lado del mar. Aún no está abierta: más adelante."
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "Un guardia: patrulla el mercado de día y atrapa a los ladrones cercanos."
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "Un guardia: patrulla el mercado de día y de noche y atrapa a los ladrones cercanos."
 
 msgid "A happy customer"
 msgstr "Un cliente feliz"

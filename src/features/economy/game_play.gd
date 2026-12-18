@@ -184,8 +184,22 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		# (D782, the owner: "at level 3 night sellers can be hired: Hire now should open the night side, not the day")
-		var first: Array = card.staff[0] if not card.staff.is_empty() else []
-		var role: int = int(first[3]) if first.size() > 3 else StaffData.Role.SELLER
+		# (D1127, the owner: "Hire now opened the guards' tab": the tab most of them belong to, not the first one's)
+		var counts: Dictionary = {}
+		for st: Variant in card.staff:
+			var r: int = int((st as Array)[3]) if (st as Array).size() > 3 else StaffData.Role.SELLER
+			counts[r] = int(counts.get(r, 0)) + 1
+		var role: int = StaffData.Role.SELLER
+		var most: int = -1
+		for r2: Variant in counts:
+			if int(counts[r2]) > most or (int(counts[r2]) == most and int(r2) != StaffData.Role.GUARD):
+				most = int(counts[r2])
+				role = int(r2)
+		var first: Array = []
+		for st2: Variant in card.staff:
+			if int((st2 as Array)[3]) == role:
+				first = st2
+				break
 		var night: bool = first.size() > 4 and String(first[4]) == "night"
 		await get_tree().create_timer(0.2).timeout
 		open_staff(3 if role == StaffData.Role.GUARD else (2 if role == StaffData.Role.HELPER else 1), night)
@@ -215,10 +229,12 @@ func staff_unlocked_at(lv: int) -> Array:
 			StaffData.Role.HELPER:
 				what = tr("A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s.") % _job_name(d.favourite)
 			StaffData.Role.GUARD:  # (D1118)
-				what = tr("A guard: patrols the market by day and catches thieves near them.")
+				what = tr("A guard: patrols the market day and night and catches thieves near them.")
 			_:
 				what = tr("A tsukumogami (a tool spirit): does one job by itself: %s.") % _job_name(d.fixed_job)
 		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what, int(d.role), d.shift])
+	out.sort_custom(func(a: Array, b: Array) -> bool:  # (D1127: guards after the others)
+		return int(a[3] == StaffData.Role.GUARD) < int(b[3] == StaffData.Role.GUARD))
 	return out
 
 

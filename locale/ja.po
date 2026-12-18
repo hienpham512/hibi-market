@@ -588,8 +588,8 @@ msgstr "ヤギを1頭"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "海の向こうの緑の島。まだ行けません：また今度。"
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "警備：昼の市場を見回り、近くの泥棒を捕まえます。"
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "警備：昼も夜も市場を見回り、近くの泥棒を捕まえます。"
 
 msgid "A happy customer"
 msgstr "うれしいお客さん"

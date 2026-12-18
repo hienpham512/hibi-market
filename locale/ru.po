@@ -588,8 +588,8 @@ msgstr "Коза"
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Зелёный остров за морем. Пока закрыт: позже."
 
-msgid "A guard: patrols the market by day and catches thieves near them."
-msgstr "Стражник: днём обходит рынок и ловит воров поблизости."
+msgid "A guard: patrols the market day and night and catches thieves near them."
+msgstr "Стражник: днём и ночью обходит рынок и ловит воров поблизости."
 
 msgid "A happy customer"
 msgstr "Довольный покупатель"
