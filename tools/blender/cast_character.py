@@ -35,7 +35,8 @@ import hibi_body as hb  # noqa: E402
 U = hb.U
 RAW = "art_source/characters/{id}/raw/{id}_raw.glb"
 OUT = "assets/models/characters/{id}/char_{kind}_{id}.glb"  # (asset-pipeline 6.6: char_<type>_<id>.glb)
-KINDS = {"c": "customer", "s": "seller", "f": "farmer", "x": "special", "y": "spirit", "h": "helper", "a": "animal"}
+KINDS = {"c": "customer", "s": "seller", "f": "farmer", "x": "special", "y": "spirit", "h": "helper", "a": "animal",
+         "e": "event"}  # (D1109: the market events' thieves, guards and giants)
 DATA = "docs/screenshots/cast_test/data"
 WORK = "art_source/characters/{id}/work"  # cleaned texture and the fitted-skeleton pictures (outside Godot: .gdignore)
 FACE_ATLAS = "face_{id}"  # each character its own painted face (tools/paint/paint_cards.py CAST_FACES)
@@ -247,6 +248,17 @@ TUNE = {
     "y12_komainu": {"arms_below": 0.54, "keep_head": True},  # (his mane was taken for the arms; his own proportions)
     "y23_aka_oni": {"skin_any": True, "arms_below": 0.55},  # (his spiky hair was taken for the arms)
     "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
+    # the market events (D1109, docs/cast.md section 10): people with a face card, spirits with their own faces
+    "e01_guard_a": {"beard": True, "flatten": "lines", "triangles": 6000},
+    "e02_guard_b": {"flatten": "lines", "triangles": 6000},
+    "e03_pickpocket": {"triangles": 6000},
+    "e04_cat_burglar": {"narrow": 0.55, "triangles": 6000},
+    "e05_master_thief": {"sleeves": 1.0, "triangles": 6000},
+    "e06_tanuki": {"no_face": True, "keep_head": True, "triangles": 6000},
+    "e07_daidarabotchi": {"no_face": True, "keep_head": True, "triangles": 8000},
+    "e08_mikoshi_nyudo": {"no_face": True, "keep_head": True, "sleeves": 1.0, "chin": 0.8, "triangles": 8000},  # (his bald scalp passes for skin)
+    "e10_ogama": {"no_face": True, "keep_head": True, "triangles": 8000},
+    "e11_yuki_nyudo": {"no_face": True, "keep_head": True, "triangles": 8000},
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)
@@ -576,6 +588,51 @@ SPECIAL_POSES = {
                      "head": (-0.2, 0.1, 0.2)},
 }
 WORK_POSES.update(SPECIAL_POSES)
+# D1109 (docs/events.md, the market events): the guards', thieves' and giants' moves, in the same terms. Running,
+# patrolling and fleeing are the walk played faster and leaning (the game's), so they need no clip of their own.
+EVENT_POSES = {
+    # guards: alert (crouched, hands ready, looking about), the net throw (wound up high, then flung forward), the
+    # grab (lunging low, then pulling in), escorting (a hand on the thief's shoulder), the salute
+    "alert_a": dict(_both((5.6, 17.8, 2.0), (3.6, 19.4, 5.4)), bend=0.2, head=(0.4, -0.1, 0.2), shift=(0.0, -0.6, 0.0)),
+    "alert_b": dict(_both((5.6, 17.8, 2.0), (3.6, 19.4, 5.4)), bend=0.2, head=(-0.4, -0.1, 0.2), shift=(0.0, -0.6, 0.0)),
+    "throw_up": dict(_both((5.0, 23.5, -1.0), (4.0, 27.5, -3.0)), head=(0.0, 0.3, -0.3), bend=-0.1),
+    "throw_out": dict(_both((4.0, 21.0, 5.0), (3.0, 22.0, 10.0)), bend=0.2, head=(0.0, 0.1, 0.1)),
+    "grab_a": dict(_both((4.4, 17.0, 4.5), (2.6, 16.0, 9.0)), bend=0.35, head=(0.0, -0.2, 0.4), shift=(0.0, -0.4, 0.0)),
+    "grab_b": dict(_both((4.2, 17.6, 3.6), (2.0, 17.0, 6.4)), bend=0.15, head=(0.0, 0.0, 0.2)),
+    "escort_a": {"r": ((4.4, 17.2, 4.0), (2.2, 16.6, 8.0)), "l": _DOWN_L, "head": (0.3, 0.0, 0.0)},
+    "salute": {"r": ((7.0, 22.0, 2.0), (2.8, 26.6, 5.0)), "l": _DOWN_L, "head": (0.0, 0.2, -0.2)},
+    # thieves: sneaking (bent low on tiptoe, peeking side to side), stealing (a hand out, then tucked behind), dodging
+    # side to side, a jump (crouch, spring up), giving up (hands up, head down)
+    "sneak_a": dict(_both((4.6, 16.0, 3.0), (3.0, 15.0, 6.5)), bend=0.35, head=(0.3, -0.1, 0.2), shift=(0.0, -1.0, 0.0)),
+    "sneak_b": dict(_both((4.6, 16.0, 3.0), (3.0, 15.0, 6.5)), bend=0.35, head=(-0.3, -0.1, 0.2), shift=(0.0, -1.0, 0.0)),
+    "steal_a": {"r": ((4.6, 18.0, 4.6), (3.6, 17.0, 10.0)), "l": _DOWN_L, "bend": 0.2, "head": (0.0, -0.1, 0.3)},
+    "steal_b": {"r": ((5.0, 17.0, 0.0), (4.0, 15.0, -2.0)), "l": _DOWN_L, "bend": 0.1, "head": (0.4, 0.0, 0.0)},
+    "dodge_a": dict(_both((6.4, 19.6, 0.0), (9.0, 19.0, 0.5)), head=(0.5, 0.0, 0.0), shift=(1.5, -0.4, 0.0)),
+    "dodge_b": dict(_both((6.4, 19.6, 0.0), (9.0, 19.0, 0.5)), head=(-0.5, 0.0, 0.0), shift=(-1.5, -0.4, 0.0)),
+    "jump_a": dict(_both((4.6, 16.4, -1.5), (4.6, 14.0, -3.0)), bend=0.3, shift=(0.0, -1.2, 0.0)),
+    "jump_b": dict(_both((6.0, 23.4, 0.8), (5.0, 28.4, 1.0)), shift=(0.0, 2.4, 0.0), head=(0.0, 0.4, -0.4)),
+    "giveup_a": dict(_both((6.0, 23.0, 0.5), (6.2, 28.2, 0.6)), head=(0.0, -0.2, 0.3)),
+    "giveup_b": dict(_both((6.0, 22.6, 0.5), (6.4, 27.6, 0.6)), head=(0.3, -0.2, 0.4), shift=(0.0, -0.8, 0.0)),
+    # giants: looking around, catching food (reaching up, then to the mouth), pushed back (flailing, leaning back)
+    "look_left": {"r": ((6.0, 16.0, -1.0), (3.6, 14.0, 0.5)), "l": _HIP_L, "head": (0.6, 0.2, 0.0)},
+    "look_right": {"r": ((6.0, 16.0, -1.0), (3.6, 14.0, 0.5)), "l": _HIP_L, "head": (-0.6, 0.2, 0.0)},
+    "catch_a": dict(_both((5.4, 22.0, 3.0), (3.0, 25.0, 7.0)), head=(0.0, 0.4, -0.4)),
+    "catch_b": dict(_both((4.4, 19.6, 4.6), (1.2, 22.4, 6.6)), head=(0.0, 0.0, 0.2)),
+    "pushed_a": dict(_both((6.4, 20.0, -2.0), (8.0, 22.0, -3.0)), bend=-0.25, head=(0.0, 0.3, -0.5), shift=(0.0, 0.0, -1.0)),
+    "pushed_b": dict(_both((6.0, 21.0, -1.0), (8.4, 24.0, -1.0)), bend=-0.15, head=(0.2, 0.3, -0.4)),
+}
+WORK_POSES.update(EVENT_POSES)
+GUARD_ACTIONS = {"alert": (["alert_a", "alert_b"], 0.6), "net_throw": (["throw_up", "throw_out", "throw_out"], 0.25),
+                 "grab": (["grab_a", "grab_b"], 0.3), "escort": (["escort_a"], 1.0), "salute": (["salute"], 1.0)}
+THIEF_ACTIONS = {"sneak": (["sneak_a", "sneak_b"], 0.6), "steal": (["steal_a", "steal_b"], 0.35),
+                 "dodge": (["dodge_a", "dodge_b"], 0.25), "jump": (["jump_a", "jump_b", "jump_a"], 0.2),
+                 "give_up": (["giveup_a", "giveup_b"], 0.4)}
+GIANT_ACTIONS = {"look_around": (["look_left", "look_right"], 1.0), "catch_eat": (["catch_a", "catch_b", "catch_b"], 0.35),
+                 "pushed_back": (["pushed_a", "pushed_b"], 0.3), "eat": (["eat_hold", "eat_bite"], 0.5)}
+EVENT_GROUPS = {"e01_guard_a": GUARD_ACTIONS, "e02_guard_b": GUARD_ACTIONS, "e03_pickpocket": THIEF_ACTIONS,
+                "e04_cat_burglar": THIEF_ACTIONS, "e05_master_thief": THIEF_ACTIONS, "e06_tanuki": THIEF_ACTIONS,
+                "e07_daidarabotchi": GIANT_ACTIONS, "e08_mikoshi_nyudo": GIANT_ACTIONS, "e10_ogama": GIANT_ACTIONS,
+                "e11_yuki_nyudo": GIANT_ACTIONS}
 # per character: (poses in turn, seconds each, face); Genzo, Emi, Momo, Toshi and Natsu use Hibi Town's drink,
 # dance, eat, pray and cheer
 SPECIALS = {
@@ -649,6 +706,11 @@ EFFECTS.update({
     "y18_ittan": (["glow", "float"], 0.25, None, 1.0),                      # the cloth floats
     "y20_kodama": (["glow", "float"], 0.08, None, 1.0),                     # the little tree spirit floats
     "x06_ferryman": (["glow", "hood_glow"], 0.0, None, 1.0),                 # a soft glow inside the hood
+    # the market events' spirits (D1109)
+    "e06_tanuki": _GLOW, "e07_daidarabotchi": _GLOW, "e08_mikoshi_nyudo": _GLOW, "e10_ogama": _GLOW,
+    "e11_yuki_nyudo": (["glow", "frost"], 0.0, (0.75, 0.88, 1.0), 1.0),
+    "e09_umibozu": _GLOW,
+    "e12_bakekujira": (["glow", "translucent"], 0.0, (0.75, 0.9, 1.0), 0.85),  # (the ghost whale, a little see-through)
 })
 # Per group, the actions on top of the shared ones (wave, look, buy): (poses in turn, seconds each)
 SELLER_ACTIONS = {"idle_counter": (["counter_a", "counter_b"], 1.2), "serve": (["serve_a", "serve_b", "serve_b"], 0.35),
@@ -672,6 +734,7 @@ def group_actions(cid):
         acts["react"] = (["cheer_a", "cheer_b"], 0.2)
     if cid in SPECIALS:
         acts["special"] = SPECIALS[cid][:2]
+    acts.update(EVENT_GROUPS.get(cid, {}))  # (D1109)
     return acts
 
 

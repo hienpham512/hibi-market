@@ -1,5 +1,11 @@
 # HANDOFF — start here
 
+## 18 Dec, later (D1109, branch `feature/market-events` from main, not merged or pushed)
+- Market events (docs/requests/market-event-01.md): design in docs/events.md; the twelve event models built, rigged
+  and faced (docs/cast.md section 10, docs/progress/market-events-cast.md). No gameplay yet; next is Phase 1 thieves.
+- Separately, branch `feature/shop-pause` (D1108: pausing a shop from Setup) is committed, not merged.
+- No Godot runs (standing instruction): the event characters were checked in Blender renders only.
+
 ## 18 Dec (D1091-D1107; `feature/grass-colour` merged to main and pushed at D1107, merge 813aab40)
 Everything up to D1107 is on main and on origin. The owner played on their new game (Town level 9, Vietnamese) and sent
 fixes one by one (each a D-number in docs/decisions.md):

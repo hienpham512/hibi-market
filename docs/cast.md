@@ -851,3 +851,60 @@ Stylized anime chibi 3D game character for a cozy Japanese countryside market ga
 ```
 Stylized anime chibi 3D game character for a cozy Japanese countryside market game: a gentle, friendly Japanese yokai spirit, cute not scary, slightly mysterious. Round head with soft rounded cheeks and a smooth blank face (no eyes, no mouth), full soft hair or fur volume, simple hands or paws. Proportions (adult, fixed for the whole cast): about 3.5 heads tall; the head is about 24% of the total height; the head is narrower than the shoulders; an adult body with a clear waist; legs about 1.7 heads long; total height about 1.35 m in a cast where an average adult is 1.35 m. Like a soft stylized collectible figure: a round head that is big but not huge, a natural small body with visible neck, simple hands with fingers. The head is never oversized or tiny for the age.  Soft flat hand-painted colours, gentle magical feel. Clear readable silhouette, simple soft shapes, no fine detail. T-pose with arms straight out to the sides, empty hands, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a shiranui ghost-light spirit, tiny and round like a soft flame. Outfit: a round soft body of warm orange and gold flame shapes, two tiny arms, no legs (it floats). Hair/headwear: a flame-tip top like a little curl of fire. Small details: a faint blue glow at the base. Mood: cheerful. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.
 ```
+
+## 10. Market events: thieves, guards and giant spirits (docs/events.md, D1109)
+The owner's own Tripo models (18 Dec, `art_source/ref/new-market-events/`), copied to `art_source/characters/<id>/raw/`.
+Humans get the shared rig and a painted face card (the guard Kaze: eyes only); spirits keep the face painted on the
+model (no card). The giants are built at a person's size here and made huge in the game (their event data's scale).
+Umibōzu (no legs, a wave for a base) and Bakekujira (a whale) have their own rigs (tools/blender/event_creatures.py).
+
+| Id | Name | Role | Summary |
+| --- | --- | --- | --- |
+| `e01_guard_a` | Captain Gonzaemon (権左衛門) | Guard | A bearded samurai guard captain, calm and kind. |
+| `e02_guard_b` | Kaze (風) | Guard | A young ninja guard with a headband, quick on his feet. |
+| `e03_pickpocket` | Nezumi (鼠) | Thief | A scruffy boy pickpocket with a big sack and a cloth mask. |
+| `e04_cat_burglar` | Koneko (子猫) | Thief | A cat-eared ninja girl who jumps over stalls. |
+| `e05_master_thief` | Kitsune-kamen (狐面) | Thief | The master thief in a dark robe, a fox mask on the side of his head. |
+| `e06_tanuki` | Bake-danuki (化け狸) | Thief | A tanuki trickster in a leaf hat, disguised as a customer. |
+| `e07_daidarabotchi` | Daidarabotchi (ダイダラボッチ) | Giant | A mossy mountain giant with a shimenawa rope. |
+| `e08_mikoshi_nyudo` | Mikoshi-nyūdō (見越し入道) | Giant | A tall gentle monk spirit who grows while he stands. |
+| `e09_umibozu` | Umibōzu (海坊主) | Giant | A dark sea giant rising from a wave. |
+| `e10_ogama` | Ōgama (大蝦蟇) | Giant | A giant toad with a lotus on its head. |
+| `e11_yuki_nyudo` | Yuki-nyūdō (雪入道) | Giant | A snow giant in a straw hat and cape. |
+| `e12_bakekujira` | Bakekujira (化け鯨) | Giant | A glowing ghost whale that floats over the town. |
+
+### e01_guard_a — Captain Gonzaemon (権左衛門)
+*Guard.* Character: a bearded samurai guard captain. Proportion class: **big_adult**. Raw: samurai character.
+
+### e02_guard_b — Kaze (風)
+*Guard.* Character: a young ninja guard boy with a headband. Proportion class: **teen**. Raw: ninja boy. Face: eyes only.
+
+### e03_pickpocket — Nezumi (鼠)
+*Thief.* Character: a scruffy boy with a sack and a cloth mask. Proportion class: **child**. Raw: wandering boy.
+
+### e04_cat_burglar — Koneko (子猫)
+*Thief.* Character: a cat-eared ninja girl. Proportion class: **teen**. Raw: cat ninja.
+
+### e05_master_thief — Kitsune-kamen (狐面)
+*Thief.* Character: a master thief in a dark robe with a fox mask. Proportion class: **adult**. Raw: masked anime character.
+
+### e06_tanuki — Bake-danuki (化け狸)
+*Thief (spirit).* Character: a round tanuki trickster. Proportion class: **big_adult**. Raw: raccoon character.
+
+### e07_daidarabotchi — Daidarabotchi (ダイダラボッチ)
+*Giant spirit.* Character: a heavy mossy mountain giant. Proportion class: **big_adult**. Raw: earth spirit.
+
+### e08_mikoshi_nyudo — Mikoshi-nyūdō (見越し入道)
+*Giant spirit.* Character: a tall thin monk spirit. Proportion class: **tall**. Raw: monk character.
+
+### e09_umibozu — Umibōzu (海坊主)
+*Giant spirit.* Character: a dark sea giant rising from a wave. Raw: sea spirit. Its own rig.
+
+### e10_ogama — Ōgama (大蝦蟇)
+*Giant spirit.* Character: a heavy round giant toad. Proportion class: **big_adult**. Raw: frog character.
+
+### e11_yuki_nyudo — Yuki-nyūdō (雪入道)
+*Giant spirit.* Character: a heavy round snow giant. Proportion class: **big_adult**. Raw: snowman character.
+
+### e12_bakekujira — Bakekujira (化け鯨)
+*Giant spirit.* Character: a glowing ghost whale. Raw: glowing whale. Its own rig.

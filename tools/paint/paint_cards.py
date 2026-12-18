@@ -704,7 +704,9 @@ FACE_BASE = {"ew": 0.092, "eh": 0.07, "low": 0.85, "iris": (122, 72, 46), "iris_
              "no_eyes": False,
              # "cat_mouth": the closed mouths as a small soft cat mouth (two little curves side by side) for the cat,
              # fox and rabbit spirits; talking still opens a normal small mouth.
-             "cat_mouth": False}
+             "cat_mouth": False,
+             # "no_nose": no nose shadow (D1109: the guard Kaze's face is his eyes only)
+             "no_nose": False}
 CAST_FACES = {
     # Hana, the bright schoolgirl: big warm eyes with two lashes, soft brown brows, rosy cheeks
     "c01_hana": {"hana_style": True, "ew": 0.096, "eh": 0.078, "iris": (104, 66, 52), "iris_dark": (56, 34, 30), "iris_r": 0.072, "lashes": 2,
@@ -967,6 +969,25 @@ CAST_FACES = {
     "h08_ricetub": {"eyes": "dots", "dot_r": 0.034, "mouth_w": 0.03, "mouth_curve": 0.014, "blush": 0.6, "no_brows": True},
     "a02_cow": {"ew": 0.085, "eh": 0.068, "iris": (70, 48, 40), "iris_r": 0.064, "flick": False, "no_brows": True,
                 "mouth_w": 0.034, "mouth_curve": 0.014, "blush": 0.6, "cat_mouth": False},
+    # the market events' people (D1109, docs/cast.md section 10); the spirits keep the faces painted on their models
+    # Captain Gonzaemon, the samurai guard: calm steady eyes under his own thick brows; his own beard and mouth
+    "e01_guard_a": {"no_mouth": True, "no_brows": True, "ew": 0.074, "eh": 0.054, "low": 0.6, "iris": (70, 46, 34),
+                    "iris_r": 0.05, "lid": 0.18, "flick": False, "lower": False, "blush": 0.15},
+    # Kaze, the young ninja guard: eyes only, keen and bright (the owner, 18 Dec: "e02_guard_b just need eyes only")
+    "e02_guard_b": {"no_mouth": True, "no_brows": True, "no_nose": True, "blush": 0.0, "ew": 0.088, "eh": 0.07,
+                    "iris": (64, 44, 36), "iris_dark": (34, 24, 20), "iris_r": 0.064, "lid": 0.08, "flick": True},
+    # Nezumi, the pickpocket: quick mischievous eyes glancing aside; his cloth mask covers his mouth
+    "e03_pickpocket": {"no_mouth": True, "ew": 0.09, "eh": 0.07, "iris": (92, 60, 40), "iris_r": 0.066,
+                       "iris_at": (0.012, 0.0), "brow": (40, 30, 28), "brow_w": 0.02, "brow_raise": (0.0, 0.02),
+                       "blush": 0.2},
+    # Koneko, the cat burglar: big amber cat-like eyes with lashes, a small cat mouth, rosy cheeks
+    "e04_cat_burglar": {"ew": 0.096, "eh": 0.078, "iris": (176, 120, 40), "iris_dark": (110, 70, 24), "iris_r": 0.07,
+                        "lashes": 2, "brow": (48, 34, 40), "brow_w": 0.016, "brow_arch": 0.1, "cat_mouth": True,
+                        "blush": 0.5},
+    # Kitsune-kamen, the master thief: narrow sly eyes, a raised brow, a little smirk
+    "e05_master_thief": {"ew": 0.084, "eh": 0.054, "iris": (120, 60, 40), "iris_r": 0.056, "lid": 0.32, "flick": True,
+                         "brow": (34, 26, 28), "brow_w": 0.02, "brow_tilt": 0.01, "brow_raise": (0.0, 0.026),
+                         "mouth_w": 0.04, "mouth_curve": 0.012, "mouth_tilt": -0.008, "blush": 0.15},
 }
 
 
@@ -989,7 +1010,7 @@ def cute(st):
     st["iris_r"] = max(st["iris_r"], 0.054)
     st["lid"] = min(st["lid"], 0.22)
     st["brow_y"] -= CUTE_BROW_UP
-    st["blush"] = max(st["blush"], CUTE_BLUSH_MIN)
+    st["blush"] = st["blush"] if st.get("no_nose") else max(st["blush"], CUTE_BLUSH_MIN)  # (D1109: an eyes-only face keeps no blush)
     return st
 
 
@@ -1040,7 +1061,7 @@ def face_layer(layer, look, size=256):
     if eyes == 1:  # one big eye sits a little higher, so the mouth has room under it
         ey = 0.47
     # a nose shadow only on a face with the usual pair of eyes (no nose on a lantern, an umbrella, a cloth, a kodama)
-    nosed = eyes == 2 and not st["big_mouth"]
+    nosed = eyes == 2 and not st["big_mouth"] and not st["no_nose"]
 
     def oval(box, colour):
         c.put(c.mask(lambda d: d.ellipse([v * s for v in box], fill=255)), colour)

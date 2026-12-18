@@ -11009,3 +11009,29 @@ batter. Re-rendered (docs/screenshots/d1106_taiyaki.png, local). Tests pass.
 The owner (the list full of "Hiro bought golden rice seeds in Tama's rare corner: −4"): "no longer need this
 notification". _buy_rare_seeds (D1103, D1104) buys quietly: only the "+3" float over the plot; its text left the
 translations. The ones already listed are not saved: gone at the next start.
+
+## D1109 — The market events' cast: models, rigs and faces (18 Dec 2026)
+The owner (docs/requests/market-event-01.md and twelve Tripo models in art_source/ref/new-market-events/): "help me
+implement it; for the face and rigs, each of them have different kind of rigs and face; for spirits no need render
+face; for human model, the e02_guard_b just need eyes only". Design written to docs/events.md first, as the request
+asks; the models are its first step (no gameplay yet).
+- The models matched to the request's ids by look: samurai → e01_guard_a, ninja boy → e02_guard_b, wandering boy →
+  e03_pickpocket, cat ninja → e04_cat_burglar, masked character → e05_master_thief, raccoon → e06_tanuki, earth
+  spirit → e07_daidarabotchi, monk → e08_mikoshi_nyudo, sea spirit → e09_umibozu, frog → e10_ogama, snowman →
+  e11_yuki_nyudo, whale → e12_bakekujira. Added to docs/cast.md section 10 (group letter "e", kind "event").
+- People (e01–e05): the cast pipeline (shared skeleton, bone-heat weights, painted face card). Kaze (e02) has eyes
+  only: no brows, nose, mouth or blush (`no_nose`, new in paint_cards; it also keeps cute()'s blush floor off).
+  Nezumi has no painted mouth (his cloth mask); Gonzaemon keeps his own brows, beard and mouth.
+- Spirits keep their model's own painted face (no card). The two-legged ones (tanuki, Daidarabotchi, Mikoshi-nyūdō,
+  Ōgama, Yuki-nyūdō) use the shared skeleton with their own proportions (keep_head); where the arms pulled at the
+  wrong parts, owner spheres in rig_fix.json hand them back: the tanuki's hood and Daidarabotchi's head moss to the
+  head, Yuki-nyūdō's straw hat brim to the head and his cape to the chest (checked in renders of each clip).
+- Umibōzu and Bakekujira are not two-legged: their own rigs (tools/blender/event_creatures.py): Umibōzu a wave base,
+  spine, head and arms, with rise / sink / reach / catch_eat / pushed_back / wading; the whale a body, head, three
+  tail bones and two fins, swimming (a wave down the tail), look_down, catch_eat, happy_spin.
+- Event clips on the shared skeleton: guards alert, net_throw, grab, escort, salute; thieves sneak, steal, dodge,
+  jump, give_up; giants look_around, catch_eat, pushed_back, eat. Run / patrol / flee are the walk sped up (the
+  game's), growing and fading are the game's scale and opacity.
+- The giants are built a person's size (1.45 m; the whale 2 m long) and scaled by their event data in the game.
+Checked in Blender renders only (docs/screenshots/events/, local). Not seen in Godot yet (no Godot runs: the owner's
+standing instruction): the face cards on the people and the glow effects are drawn by the game's shaders.

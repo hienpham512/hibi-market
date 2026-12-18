@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/e07_daidarabotchi/char_event_e07_daidarabotchi.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"e07_daidarabotchi"
+display_name = "Daidarabotchi"
+role = "Giant"
+proportion_class = &"big_adult"
+height_m = 1.45
+model = ExtResource("2_model")
+keeps_model_face = true
+effects = PackedStringArray("glow")
+walk_speed_m_s = 0.647
+seat_height_m = 0.118
+head_scale = 1.0

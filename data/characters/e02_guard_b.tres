@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/e02_guard_b/char_event_e02_guard_b.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/e02_guard_b/face_e02_guard_b.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"e02_guard_b"
+display_name = "Kaze"
+role = "Guard"
+proportion_class = &"teen"
+height_m = 1.2
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+walk_speed_m_s = 0.493
+seat_height_m = 0.212
+head_scale = 1.0

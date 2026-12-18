@@ -1,0 +1,7 @@
+{
+  "weights": "auto",
+  "owners": [
+    {"bone": "head", "at": [0.0, 1.08, -0.04], "radius": 0.40},
+    {"bone": "head", "at": [0.0, 0.86, -0.12], "radius": 0.30}
+  ]
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/e01_guard_a/char_event_e01_guard_a.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/e01_guard_a/face_e01_guard_a.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"e01_guard_a"
+display_name = "Captain Gonzaemon"
+role = "Guard"
+proportion_class = &"big_adult"
+height_m = 1.45
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+walk_speed_m_s = 0.521
+seat_height_m = 0.109
+head_scale = 1.0

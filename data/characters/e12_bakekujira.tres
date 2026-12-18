@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/e12_bakekujira/char_event_e12_bakekujira.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"e12_bakekujira"
+display_name = "Bakekujira"
+role = "Giant"
+proportion_class = &"object"
+height_m = 2.0
+model = ExtResource("2_model")
+keeps_model_face = true
+effects = PackedStringArray("glow", "translucent")
+glow_color = Color(0.75, 0.9, 1.0, 1)
+opacity = 0.85
+walk_speed_m_s = 0.35
+seat_height_m = 0.0
+head_scale = 1.0
