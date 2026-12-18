@@ -2099,6 +2099,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if build.active:
 		build.click(point)
 		return
+	if p is MarketBase and held.is_empty() and not game.damaged.is_empty():  # (D1156, D1173: a smashed building or
+		# service under the mouse opens its repair before anything else there (a resident, a board, a person in front))
+		var first_hit: Dictionary = _object_under(p, mb.position)
+		var first_uid: String = ""
+		if String(first_hit.get("type", "")) == "piece" and first_hit.get("piece") != null:
+			first_uid = String((first_hit.piece as PlacePiece).get_meta(&"uid", ""))
+		elif first_hit.get("slot") != null:
+			first_uid = String((first_hit.slot as BuildingSlot).id)
+		if first_uid.is_empty() or not game.damaged.has(first_uid):
+			first_uid = _damaged_near_screen(p as MarketBase, mb.position)  # (or a smashed one, or its saw sign, by it)
+		if not first_uid.is_empty() and game.damaged.has(first_uid):
+			open_repair(first_uid)
+			return
 	var offering: String = _offer_at(p, point)
 	if not offering.is_empty():
 		open_offer(p, offering)
@@ -9837,6 +9850,28 @@ func _temple_markers() -> void:
 		var bx: Dictionary = TempleRules.box(game, String(tp[0]))
 		var has: bool = int(bx.get("coins", 0)) > 0 or int(bx.get("kokoro", 0)) > 0 or not (bx.get("items", {}) as Dictionary).is_empty()
 		_marker(node, "coin" if has else "", 3.2, ("%d" % int(bx.get("coins", 0))) if has else "")
+
+
+## D1173: the smashed building whose middle or saw sign is near this screen point (within 70 px), "" none.
+func _damaged_near_screen(market: MarketBase, at: Vector2) -> String:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or market.world == null:
+		return ""
+	var best: String = ""
+	var best_d: float = 70.0
+	for uid: Variant in game.damaged:
+		var node := market.world.nodes.get(String(uid)) as Node3D
+		if node == null or not is_instance_valid(node):
+			continue
+		for h: float in [1.5, 5.0]:  # (its body; its saw sign over it)
+			var p: Vector3 = node.global_position + Vector3(0, h, 0)
+			if cam.is_position_behind(p):
+				continue
+			var d: float = cam.unproject_position(p).distance_to(at)
+			if d < best_d:
+				best_d = d
+				best = String(uid)
+	return best
 
 
 ## D1171: the shrine the temple window is for (its uid) and its name.

@@ -11672,3 +11672,11 @@ separately; one that can't take more wishes: the button goes to an available one
   camera to it, on the same tab. Test: test_each_shrine_on_its_own.
 - The giant's meter is drawn over every sign and ring (render priority 40).
 Seen in the test copy: the one thief notice in the middle, held, in the bell's list too.
+
+## D1173 — Repairs open first; checked in the owner's town (18 Dec 2026)
+In the owner's town (--no-save): each shrine's bell has its own cooldown (the temple's refused a second ring, a
+shrine's rang), a shrine's window opens under its name, the countdown starts at the building the giant reaches. The
+repair click: a smashed building or service under the mouse is now checked before every other click there (a
+resident's request, an offer, a person, a board, the land office, the town hall: they had taken the click), and when
+the ray misses, a smashed building whose body or saw sign is within 70 px of the click opens its repair too. (A
+scripted click could not show it: the injected mouse nudged the camera between press and release, ~120 px off.)
