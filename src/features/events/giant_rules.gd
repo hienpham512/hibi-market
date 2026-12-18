@@ -19,6 +19,8 @@ extends RefCounted
 const DIR: String = "res://data/events/giants"
 const DEFENCE_DIR: String = "res://data/events/defences"
 const STRENGTHS: Array[String] = ["calm", "normal", "strong"]
+## How a night's strength is shown (D1134: "normal" alone is an id other texts use, left untranslated).
+const STRENGTH_WORDS: Array[String] = ["Calm night", "Normal night", "Strong night"]  # i18n
 const RAMPAGE_AFTER: int = 30  # (real seconds into a visit before a rampage can be asked: it must have walked in)
 
 var game: GameState
@@ -79,32 +81,29 @@ static func need_of(g: GiantData, strength: int) -> float:
 	return g.hunger * [scale.x, scale.y, scale.z][clampi(strength, 0, 2)]
 
 
-## A giant's conditions at a time: its seasons, weathers, the sea, once a season.
-func _fits(g: GiantData, at: int) -> bool:
+## A giant's conditions at a time: its seasons, weathers, the sea, the full moon, once a season.
+static func fits(state: GameState, g: GiantData, at: int) -> bool:
 	if not g.seasons.is_empty() and not g.seasons.has(Weather.season_of(at)):
 		return false
 	if not g.weathers.is_empty():
 		var kind: int = int(Weather.draw(at)[0])
 		if not g.weathers.has(String(Weather.Kind.keys()[kind])):
 			return false
-	if g.needs_sea and not game.waters_open.has("sea"):
+	if g.needs_sea and not state.waters_open.has("sea"):
 		return false
 	if g.full_moon and not MarketRules.full_moon(MarketRules.game_day(at)):  # (D1128: Bakekujira, full moons only)
 		return false
-	if g.once_a_season and game.lifetime.has("giant_season_%s_%s" % [String(g.id), Weather.season_of(at)]):
+	if g.once_a_season and state.lifetime.has("giant_season_%s_%s" % [String(g.id), Weather.season_of(at)]):
 		return false
 	return true
 
 
-func _giant_plan(_r: BackendRequest) -> BackendResult:
+## D1134: a night's plan, the same whenever it is asked (seeded by the day: the forecast shows it days ahead, and the
+## night keeps it): {day, giant, from, to, strength}; {} none (no giant at all).
+static func plan_for(state: GameState, day: int) -> Dictionary:
 	var cfg: EventsConfig = ThiefRules.config()
-	if game.level < cfg.giant_level:
-		return BackendResult.refuse("", &"locked")
-	var day: int = MarketRules.game_day(game.now())
-	if int(game.giant_night.get("day", -1)) == day:
-		return BackendResult.accept("", game.giant_night.duplicate(true))
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("giant:%d:%s" % [day, game.town_name])  # (one seeded plan a night: the forecast can read it too)
+	rng.seed = hash("giant:%d:%s" % [day, state.town_name])
 	var start: int = MarketRules.day_start(day)
 	var from: int = start + int(rng.randf_range(cfg.giant_start_hours.x, cfg.giant_start_hours.y) * 60.0)
 	var to: int = from + int(cfg.giant_window_hours * 60.0)
@@ -117,7 +116,7 @@ func _giant_plan(_r: BackendRequest) -> BackendResult:
 		var g: GiantData = giants()[k]
 		if g.fallback:
 			fallback = g
-		if _fits(g, from) and g.weight > 0.0:
+		if fits(state, g, from) and g.weight > 0.0:
 			pool.append(g)
 			total += g.weight
 	var chosen: GiantData = fallback
@@ -128,11 +127,24 @@ func _giant_plan(_r: BackendRequest) -> BackendResult:
 			chosen = g
 			break
 	if chosen == null:
-		return BackendResult.refuse("", &"not_ready")
+		return {}
 	var w: Vector3 = cfg.giant_strength_weights
 	var s_roll: float = rng.randf() * (w.x + w.y + w.z)
 	var strength: int = 0 if s_roll < w.x else (1 if s_roll < w.x + w.y else 2)
-	game.giant_night = {"day": day, "giant": String(chosen.id), "from": from, "to": to, "strength": strength}
+	return {"day": day, "giant": String(chosen.id), "from": from, "to": to, "strength": strength}
+
+
+func _giant_plan(_r: BackendRequest) -> BackendResult:
+	var cfg: EventsConfig = ThiefRules.config()
+	if game.level < cfg.giant_level:
+		return BackendResult.refuse("", &"locked")
+	var day: int = MarketRules.game_day(game.now())
+	if int(game.giant_night.get("day", -1)) == day:
+		return BackendResult.accept("", game.giant_night.duplicate(true))
+	var plan: Dictionary = plan_for(game, day)
+	if plan.is_empty():
+		return BackendResult.refuse("", &"not_ready")
+	game.giant_night = plan
 	return BackendResult.accept("", game.giant_night.duplicate(true))
 
 

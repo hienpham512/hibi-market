@@ -135,7 +135,7 @@ func _clock(t: int) -> String:
 
 func _dusk_notice(g: GiantData, plan: Dictionary) -> void:
 	play.notify("giant", tr("%s may come tonight between %s and %s (%s). It loves: %s.") % [tr(g.display_name),
-		_clock(int(plan.from)), _clock(int(plan.to)), tr(String(GiantRules.STRENGTHS[int(plan.strength)])), _liked_words(g)])
+		_clock(int(plan.from)), _clock(int(plan.to)), tr(String(GiantRules.STRENGTH_WORDS[int(plan.strength)])), _liked_words(g)])
 
 
 func _near_notice(g: GiantData) -> void:
@@ -302,7 +302,7 @@ func _show_bar() -> void:
 	bar = (load("res://src/ui/game/giant_bar.gd") as GDScript).new()
 	add_child(bar)
 	var plan: Dictionary = GiantRules.tonight(play.game)
-	bar.call(&"set_giant", tr(data.display_name), tr(String(GiantRules.STRENGTHS[int(plan.get("strength", 1))])),
+	bar.call(&"set_giant", tr(data.display_name), tr(String(GiantRules.STRENGTH_WORDS[int(plan.get("strength", 1))])),
 		CustomerBook.portrait(StringName(String(data.character))))
 	bar.connect(&"picked", func(_id: String) -> void: _refresh_bar())
 	bar.connect(&"feed_pressed", _feed_all)
@@ -391,11 +391,28 @@ func _feed_all() -> void:
 	var order: Array = GiantRules.liked_now(play.game, data).keys()
 	order.sort_custom(func(a: Variant, b: Variant) -> bool:
 		return GiantRules.fill_of(data, String(a)) > GiantRules.fill_of(data, String(b)))
+	var give: Dictionary = {}  # (what Feed would give: favourites first, until the meter is full)
+	var meter: float = _meter
 	for id: Variant in order:
-		while _meter < need and _left(String(id)) > 0:
-			_thrown[String(id)] = int(_thrown.get(String(id), 0)) + 1
-			_meter += GiantRules.fill_of(data, String(id))
-	_fly(String(order[0]) if not order.is_empty() else "rice")
+		while meter < need and _left(String(id)) - int(give.get(String(id), 0)) > 0:
+			give[String(id)] = int(give.get(String(id), 0)) + 1
+			meter += GiantRules.fill_of(data, String(id))
+	if give.is_empty():
+		play.hud.toast(tr("Not enough of its favourite goods: it is still hungry."))
+		return
+	# (the request, polish-01 #6: a confirmation showing the goods and how many)
+	var card := TradeCard.new()
+	card.title_text = tr("Feed it?")
+	card.changes = give.keys().map(func(k: Variant) -> Array: return ["item", String(k), -int(give[k])])
+	card.coins_after = play.game.coins
+	card.names = play._change_name
+	play.add_child(card)
+	if not await card.decided or giant == null or (phase != Phase.WALK and phase != Phase.CENTRE):
+		return
+	for id: Variant in give:
+		_thrown[String(id)] = int(_thrown.get(String(id), 0)) + int(give[id])
+	_meter = meter
+	_fly(String(give.keys()[0]))
 	giant.play_action(&"catch_eat")
 	_refresh_bar()
 	if _meter >= need:

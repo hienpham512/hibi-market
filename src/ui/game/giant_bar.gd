@@ -62,11 +62,12 @@ func _ready() -> void:
 	col.add_child(_meter_text)
 	var bottom := CenterContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top = -178
-	bottom.offset_bottom = -96
+	bottom.offset_top = -250  # (D1134: above the bottom bar, never over it)
+	bottom.offset_bottom = -132
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bottom)
 	var tray: UiPanel = UiPanel.make(&"sheet", Vector4(12, 8, 12, 8))
+	tray.mouse_filter = Control.MOUSE_FILTER_STOP
 	bottom.add_child(tray)
 	var trow := HBoxContainer.new()
 	trow.add_theme_constant_override(&"separation", 10)
@@ -74,6 +75,7 @@ func _ready() -> void:
 	var hint: Label = UiStyle.label(tr("Pick, then click the giant"), 9, Color(UiPanel.TEXT, 0.7))
 	hint.custom_minimum_size = Vector2(90, 0)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	trow.add_child(hint)
 	_items = HBoxContainer.new()
 	_items.add_theme_constant_override(&"separation", 8)
@@ -81,12 +83,15 @@ func _ready() -> void:
 	_feed = UiStyle.button(tr("Feed"), 12)
 	UiStyle.kind(_feed, &"primary")
 	_feed.focus_mode = Control.FOCUS_NONE
+	_feed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_feed.tooltip_text = tr("Give it enough at once (favourites first)")
 	_feed.pressed.connect(func() -> void: feed_pressed.emit())
 	trow.add_child(_feed)
 	_bell = UiStyle.button(tr("Ring the bell"), 12)  # (D1131: a temple standing: a strong push, a long cooldown)
 	_bell.focus_mode = Control.FOCUS_NONE
+	_bell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_bell.icon = Icons.best("bell")
+	_bell.add_theme_constant_override(&"icon_max_width", 24)  # (D1134: the bell was drawn huge)
 	_bell.tooltip_text = tr("The temple bell pushes the giant back (it does not fill its meter)")
 	_bell.pressed.connect(func() -> void: bell_pressed.emit())
 	_bell.visible = false
@@ -117,10 +122,14 @@ func set_items(list: Array) -> void:
 		b.toggle_mode = true
 		b.button_pressed = id == _selected
 		b.disabled = have <= 0
-		b.icon = Icons.best(id)
-		b.expand_icon = true
-		b.custom_minimum_size = Vector2(64, 56)
+		b.icon = Icons.best(id)  # (D1134: the good's picture over its count, each tile the same size)
+		b.add_theme_constant_override(&"icon_max_width", 40)
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.custom_minimum_size = Vector2(68, 70)
 		b.text = ("★ " if bool(e[2]) else "") + "×%d" % have
+		if b.button_pressed:  # (the picked one lit)
+			b.modulate = Color(1.15, 1.05, 0.8)
 		b.tooltip_text = Icons.name_of(id) + ("  ·  " + tr("Favourite") if bool(e[2]) else "")
 		b.add_theme_font_size_override(&"font_size", 11)
 		b.pressed.connect(func() -> void:

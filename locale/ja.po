@@ -222,6 +222,9 @@ msgstr "%s が注文板の注文を納めました。"
 msgid "%s find: %s!"
 msgstr "%sの発見：%s！"
 
+msgid "%s from %s"
+msgstr "%sは%sから"
+
 msgid "%s gave %s their request."
 msgstr "%s が %s に頼まれた品を届けました。"
 
@@ -1704,6 +1707,9 @@ msgstr "静か"
 msgid "Calm and graceful tea master."
 msgstr "落ち着いて優雅な茶の師匠。"
 
+msgid "Calm night"
+msgstr "おだやかな夜"
+
 msgid "Camellia bush"
 msgstr "椿の木"
 
@@ -2118,6 +2124,9 @@ msgstr "何もない土をクリック：くわで耕します。\n耕した土�
 msgid "Click for details"
 msgstr "クリックで詳細"
 
+msgid "Click for the forecast (and to move the time)"
+msgstr "クリックで天気予報（時間の変更も）"
+
 msgid "Click one to take it in hand."
 msgstr "クリックで手に持ちます。"
 
@@ -2189,9 +2198,6 @@ msgstr "クリックで雇う"
 
 msgid "Click to load it"
 msgstr "クリックで積み込む"
-
-msgid "Click to move the time forward or back (for coins)"
-msgstr "クリックで時間を進める・戻す（銭が要ります）"
 
 msgid "Click to open it"
 msgstr "クリックで開く"
@@ -2925,6 +2931,9 @@ msgstr "秘"
 msgid "Errands"
 msgstr "使い走り"
 
+msgid "Evening"
+msgstr "夕方"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "茶屋の夕方、月の夜"
 
@@ -3072,6 +3081,9 @@ msgstr "工場係"
 msgid "Fair"
 msgstr "市"
 
+msgid "Fair day"
+msgstr "市の日"
+
 msgid "Falling leaves"
 msgstr "落ち葉"
 
@@ -3134,6 +3146,9 @@ msgstr "ごはん"
 
 msgid "Feed all"
 msgstr "全員にエサ"
+
+msgid "Feed it?"
+msgstr "食べさせる？"
 
 msgid "Feed mill"
 msgstr "飼料小屋"
@@ -3456,6 +3471,9 @@ msgstr "採集名人"
 msgid "Forager's basket"
 msgstr "採集かご"
 
+msgid "Forecast"
+msgstr "天気予報"
+
 msgid "Forest"
 msgstr "森"
 
@@ -3591,6 +3609,9 @@ msgstr "家具"
 msgid "Furofuki daikon"
 msgstr "ふろふき大根"
 
+msgid "Further days may still change with your town."
+msgstr "先の日は町の様子で変わることがあります。"
+
 msgid "Futon"
 msgstr "布団"
 
@@ -3656,6 +3677,9 @@ msgstr "釣り竿を手に入れる：巌の道具屋か、たまの農園の店
 
 msgid "Get it"
 msgstr "手に入れる"
+
+msgid "Get it first"
+msgstr "まず用意"
 
 msgid "Geta"
 msgstr "下駄"
@@ -5916,6 +5940,9 @@ msgstr "海苔おにぎり"
 msgid "Norimaki"
 msgstr "のり巻き"
 
+msgid "Normal night"
+msgstr "ふつうの夜"
+
 msgid "North ridge"
 msgstr "北の尾根"
 
@@ -6065,6 +6092,9 @@ msgstr "今だ！クリック！"
 
 msgid "Now: %s"
 msgstr "いま：%s"
+
+msgid "Now: %s, %s"
+msgstr "今：%s、%s"
 
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
@@ -7995,6 +8025,9 @@ msgstr "本日の品 ×2"
 msgid "Special: %s sells for double"
 msgstr "おすすめ：%sが2倍で売れます"
 
+msgid "Special: %s ×2"
+msgstr "目玉商品：%s ×2"
+
 msgid "Sped up: %d of %s."
 msgstr "急がせました：%d（%s）。"
 
@@ -8207,6 +8240,9 @@ msgstr "街灯"
 
 msgid "Strong arms"
 msgstr "力持ち"
+
+msgid "Strong night"
+msgstr "強い夜"
 
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "迷ったら？章のカードの「?」をクリック：どこへ行けばいいか一歩ずつ教えてくれます。"
@@ -9087,6 +9123,12 @@ msgstr "耕した"
 msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
 msgstr "むき出しの畑を耕し、注文に要る物（または前の作物）を植え、実った畑をみな収穫します。"
 
+msgid "Time back"
+msgstr "時間を戻す"
+
+msgid "Time forward"
+msgstr "時間を進める"
+
 msgid "Time of day"
 msgstr "時間帯"
 
@@ -9167,6 +9209,9 @@ msgstr "豆腐の屋台"
 
 msgid "Tomorrow"
 msgstr "明日"
+
+msgid "Tonight: %s, %s–%s (%s)"
+msgstr "今夜：%s、%s〜%s（%s）"
 
 msgid "Too close to another tree."
 msgstr "ほかの木に近すぎます。"
@@ -10317,6 +10362,9 @@ msgstr "建築モードに"
 msgid "in line"
 msgstr "並んでいる"
 
+msgid "it came"
+msgstr "来た"
+
 msgid "it opens at level %d"
 msgstr "レベル%dで解放"
 
@@ -10334,6 +10382,9 @@ msgstr "提灯"
 
 msgid "leaves in %s"
 msgstr "あと%sで出航"
+
+msgid "likely"
+msgstr "予想"
 
 msgid "made %d"
 msgstr "作った数 %d"

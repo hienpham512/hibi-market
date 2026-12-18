@@ -222,6 +222,9 @@ msgstr "%s 님이 주문판의 주문을 채웠습니다."
 msgid "%s find: %s!"
 msgstr "%s 발견: %s!"
 
+msgid "%s from %s"
+msgstr "%s, %s부터"
+
 msgid "%s gave %s their request."
 msgstr "%s 님이 %s 님에게 부탁한 물건을 전했습니다."
 
@@ -1704,6 +1707,9 @@ msgstr "고요"
 msgid "Calm and graceful tea master."
 msgstr "차분하고 우아한 다도 선생."
 
+msgid "Calm night"
+msgstr "잔잔한 밤"
+
 msgid "Camellia bush"
 msgstr "동백나무"
 
@@ -2118,6 +2124,9 @@ msgstr "맨땅을 클릭하면 괭이로 갈아요.\n갈아 둔 땅을 클릭하
 msgid "Click for details"
 msgstr "클릭하면 자세히"
 
+msgid "Click for the forecast (and to move the time)"
+msgstr "클릭하면 일기 예보 (시간 이동도)"
+
 msgid "Click one to take it in hand."
 msgstr "클릭하면 손에 들어요."
 
@@ -2189,9 +2198,6 @@ msgstr "클릭하여 고용"
 
 msgid "Click to load it"
 msgstr "클릭하여 싣기"
-
-msgid "Click to move the time forward or back (for coins)"
-msgstr "클릭해서 시간을 앞으로·뒤로 옮기기(돈이 들어요)"
 
 msgid "Click to open it"
 msgstr "클릭하여 열기"
@@ -2925,6 +2931,9 @@ msgstr "에픽"
 msgid "Errands"
 msgstr "심부름"
 
+msgid "Evening"
+msgstr "저녁"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "찻집의 저녁, 달밤"
 
@@ -3072,6 +3081,9 @@ msgstr "공방 관리인"
 msgid "Fair"
 msgstr "장터"
 
+msgid "Fair day"
+msgstr "장날"
+
 msgid "Falling leaves"
 msgstr "낙엽"
 
@@ -3134,6 +3146,9 @@ msgstr "먹이 주기"
 
 msgid "Feed all"
 msgstr "모두 먹이 주기"
+
+msgid "Feed it?"
+msgstr "먹일까요?"
 
 msgid "Feed mill"
 msgstr "사료 방앗간"
@@ -3456,6 +3471,9 @@ msgstr "채집가"
 msgid "Forager's basket"
 msgstr "채집 바구니"
 
+msgid "Forecast"
+msgstr "일기 예보"
+
 msgid "Forest"
 msgstr "숲"
 
@@ -3591,6 +3609,9 @@ msgstr "가구"
 msgid "Furofuki daikon"
 msgstr "후로후키 무"
 
+msgid "Further days may still change with your town."
+msgstr "먼 날은 마을에 따라 바뀔 수 있어요."
+
 msgid "Futon"
 msgstr "이불"
 
@@ -3656,6 +3677,9 @@ msgstr "낚싯대를 구하세요: 이와오의 도구점이나 타마의 농장
 
 msgid "Get it"
 msgstr "구하러 가기"
+
+msgid "Get it first"
+msgstr "먼저 구하기"
 
 msgid "Geta"
 msgstr "게타"
@@ -5916,6 +5940,9 @@ msgstr "김 주먹밥"
 msgid "Norimaki"
 msgstr "김초밥"
 
+msgid "Normal night"
+msgstr "보통 밤"
+
 msgid "North ridge"
 msgstr "북쪽 능선"
 
@@ -6065,6 +6092,9 @@ msgstr "지금! 클릭!"
 
 msgid "Now: %s"
 msgstr "지금: %s"
+
+msgid "Now: %s, %s"
+msgstr "지금: %s, %s"
 
 msgid "Nurarihyon"
 msgstr "누라리횬"
@@ -7995,6 +8025,9 @@ msgstr "오늘의 상품 ×2"
 msgid "Special: %s sells for double"
 msgstr "오늘의 특선: %s 두 배 가격"
 
+msgid "Special: %s ×2"
+msgstr "특가: %s ×2"
+
 msgid "Sped up: %d of %s."
 msgstr "서둘렀습니다: %d개 (%s)."
 
@@ -8207,6 +8240,9 @@ msgstr "가로등"
 
 msgid "Strong arms"
 msgstr "힘장사"
+
+msgid "Strong night"
+msgstr "강한 밤"
 
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "막히셨나요? 장 카드의 ?를 누르세요: 어디로 갈지 한 단계씩 보여줘요."
@@ -9087,6 +9123,12 @@ msgstr "갈았음"
 msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
 msgstr "맨땅을 갈고, 주문에 필요한 것(또는 전에 자란 것)을 심고, 다 익은 밭을 모두 수확해요."
 
+msgid "Time back"
+msgstr "시간 되돌리기"
+
+msgid "Time forward"
+msgstr "시간 앞당기기"
+
 msgid "Time of day"
 msgstr "시간대"
 
@@ -9167,6 +9209,9 @@ msgstr "두부 노점"
 
 msgid "Tomorrow"
 msgstr "내일"
+
+msgid "Tonight: %s, %s–%s (%s)"
+msgstr "오늘 밤: %s, %s–%s (%s)"
 
 msgid "Too close to another tree."
 msgstr "다른 나무와 너무 가까워요."
@@ -10317,6 +10362,9 @@ msgstr "건축 모드에"
 msgid "in line"
 msgstr "줄 서는 중"
 
+msgid "it came"
+msgstr "왔어요"
+
 msgid "it opens at level %d"
 msgstr "레벨 %d에 열려요"
 
@@ -10334,6 +10382,9 @@ msgstr "등롱"
 
 msgid "leaves in %s"
 msgstr "%s 후 출항"
+
+msgid "likely"
+msgstr "예상"
 
 msgid "made %d"
 msgstr "만든 수 %d"

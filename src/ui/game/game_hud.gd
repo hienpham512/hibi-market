@@ -253,7 +253,8 @@ func _ready() -> void:
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 5, 14, 5))
 	_clock_pill = clock_pill
 	clock_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND  # (D627: a click moves the time, for coins)
-	clock_pill.tooltip_text = tr("Click to move the time forward or back (for coins)")
+	# (D1134: and the forecast first)
+	clock_pill.tooltip_text = tr("Click for the forecast (and to move the time)")
 	clock_pill.gui_input.connect(func(e: InputEvent) -> void:
 		var mb := e as InputEventMouseButton
 		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:

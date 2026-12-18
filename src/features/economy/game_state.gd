@@ -980,6 +980,8 @@ static func _ints(d: Variant) -> Dictionary:
 
 
 func save_game() -> void:
+	if not saving:  # (D1135: a dry-run copy, a test, a probe: never written over the player's save)
+		return
 	SaveSystem.save_slot(SaveSystem.MAIN_SLOT, to_dict())
 
 

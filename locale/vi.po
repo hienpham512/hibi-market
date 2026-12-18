@@ -222,6 +222,9 @@ msgstr "%s đã hoàn thành một đơn trên bảng."
 msgid "%s find: %s!"
 msgstr "Phát hiện %s: %s!"
 
+msgid "%s from %s"
+msgstr "%s từ %s"
+
 msgid "%s gave %s their request."
 msgstr "%s đã giao yêu cầu cho %s."
 
@@ -1704,6 +1707,9 @@ msgstr "Yên tĩnh"
 msgid "Calm and graceful tea master."
 msgstr "Bậc thầy trà điềm tĩnh, thanh lịch."
 
+msgid "Calm night"
+msgstr "Đêm êm"
+
 msgid "Camellia bush"
 msgstr "Bụi hoa trà"
 
@@ -2118,6 +2124,9 @@ msgstr "Bấm vào đất trống: cuốc sẽ xới đất.\nBấm vào đất 
 msgid "Click for details"
 msgstr "Nhấn để xem chi tiết"
 
+msgid "Click for the forecast (and to move the time)"
+msgstr "Bấm để xem dự báo (và chỉnh giờ)"
+
 msgid "Click one to take it in hand."
 msgstr "Bấm để cầm lên tay."
 
@@ -2189,9 +2198,6 @@ msgstr "Nhấn để thuê"
 
 msgid "Click to load it"
 msgstr "Nhấn để chất hàng"
-
-msgid "Click to move the time forward or back (for coins)"
-msgstr "Nhấn để chỉnh giờ tới hoặc lui (tốn tiền)"
 
 msgid "Click to open it"
 msgstr "Nhấn để mở"
@@ -2925,6 +2931,9 @@ msgstr "Sử thi"
 msgid "Errands"
 msgstr "Việc vặt"
 
+msgid "Evening"
+msgstr "Chiều tối"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "Buổi tối ở quán trà, đêm trăng"
 
@@ -3072,6 +3081,9 @@ msgstr "Người coi xưởng"
 msgid "Fair"
 msgstr "Hội chợ"
 
+msgid "Fair day"
+msgstr "Ngày hội chợ"
+
 msgid "Falling leaves"
 msgstr "Lá rơi"
 
@@ -3134,6 +3146,9 @@ msgstr "Cho ăn"
 
 msgid "Feed all"
 msgstr "Cho tất cả ăn"
+
+msgid "Feed it?"
+msgstr "Cho nó ăn?"
 
 msgid "Feed mill"
 msgstr "Cối xay thức ăn"
@@ -3456,6 +3471,9 @@ msgstr "Người hái lượm"
 msgid "Forager's basket"
 msgstr "Giỏ hái lượm"
 
+msgid "Forecast"
+msgstr "Dự báo"
+
 msgid "Forest"
 msgstr "Rừng"
 
@@ -3591,6 +3609,9 @@ msgstr "Nội thất"
 msgid "Furofuki daikon"
 msgstr "Củ cải furofuki"
 
+msgid "Further days may still change with your town."
+msgstr "Những ngày xa hơn vẫn có thể thay đổi theo thị trấn của bạn."
+
 msgid "Futon"
 msgstr "Nệm futon"
 
@@ -3656,6 +3677,9 @@ msgstr "Có cần câu: Tiệm dụng cụ của Iwao hoặc Cửa hàng của T
 
 msgid "Get it"
 msgstr "Lấy nó"
+
+msgid "Get it first"
+msgstr "Cần có trước"
 
 msgid "Geta"
 msgstr "Geta"
@@ -5916,6 +5940,9 @@ msgstr "Cơm nắm rong biển"
 msgid "Norimaki"
 msgstr "Cơm cuộn rong biển"
 
+msgid "Normal night"
+msgstr "Đêm thường"
+
 msgid "North ridge"
 msgstr "Sườn núi phía bắc"
 
@@ -6065,6 +6092,9 @@ msgstr "Ngay bây giờ! Nhấn!"
 
 msgid "Now: %s"
 msgstr "Hiện tại: %s"
+
+msgid "Now: %s, %s"
+msgstr "Bây giờ: %s, %s"
 
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
@@ -7995,6 +8025,9 @@ msgstr "Món đặc biệt ×2"
 msgid "Special: %s sells for double"
 msgstr "Món đặc biệt: %s bán giá gấp đôi"
 
+msgid "Special: %s ×2"
+msgstr "Món đặc biệt: %s ×2"
+
 msgid "Sped up: %d of %s."
 msgstr "Đã làm nhanh: %d %s."
 
@@ -8207,6 +8240,9 @@ msgstr "Đèn đường"
 
 msgid "Strong arms"
 msgstr "Tay khỏe"
+
+msgid "Strong night"
+msgstr "Đêm dữ"
 
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Bí rồi? Nhấn ? trên thẻ chương: nó chỉ bạn từng bước nên đi đâu."
@@ -9087,6 +9123,12 @@ msgstr "Đã cày"
 msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
 msgstr "Xới ô trống, trồng thứ đơn cần (hoặc thứ đã mọc ở đó) và thu hoạch mọi ruộng chín."
 
+msgid "Time back"
+msgstr "Lùi giờ"
+
+msgid "Time forward"
+msgstr "Tới giờ"
+
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
 
@@ -9167,6 +9209,9 @@ msgstr "Sạp đậu phụ"
 
 msgid "Tomorrow"
 msgstr "Ngày mai"
+
+msgid "Tonight: %s, %s–%s (%s)"
+msgstr "Tối nay: %s, %s–%s (%s)"
 
 msgid "Too close to another tree."
 msgstr "Quá gần một cây khác."
@@ -10317,6 +10362,9 @@ msgstr "trong chế độ xây"
 msgid "in line"
 msgstr "đang xếp hàng"
 
+msgid "it came"
+msgstr "đã đến"
+
 msgid "it opens at level %d"
 msgstr "mở ở cấp %d"
 
@@ -10334,6 +10382,9 @@ msgstr "đèn lồng"
 
 msgid "leaves in %s"
 msgstr "rời cảng sau %s"
+
+msgid "likely"
+msgstr "dự kiến"
 
 msgid "made %d"
 msgstr "đã làm %d"

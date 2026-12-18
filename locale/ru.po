@@ -222,6 +222,9 @@ msgstr "%s выполнил(а) заказ с доски."
 msgid "%s find: %s!"
 msgstr "Находка (%s): %s!"
 
+msgid "%s from %s"
+msgstr "%s с %s"
+
 msgid "%s gave %s their request."
 msgstr "%s отдал(а) просьбу: %s."
 
@@ -1704,6 +1707,9 @@ msgstr "Покой"
 msgid "Calm and graceful tea master."
 msgstr "Спокойная и изящная мастер чая."
 
+msgid "Calm night"
+msgstr "Спокойная ночь"
+
 msgid "Camellia bush"
 msgstr "Куст камелии"
 
@@ -2118,6 +2124,9 @@ msgstr "Нажмите на голую землю — мотыга её вско
 msgid "Click for details"
 msgstr "Нажмите для подробностей"
 
+msgid "Click for the forecast (and to move the time)"
+msgstr "Нажмите для прогноза (и чтобы сдвинуть время)"
+
 msgid "Click one to take it in hand."
 msgstr "Нажмите, чтобы взять в руку."
 
@@ -2189,9 +2198,6 @@ msgstr "Нажмите, чтобы нанять"
 
 msgid "Click to load it"
 msgstr "Нажмите, чтобы погрузить"
-
-msgid "Click to move the time forward or back (for coins)"
-msgstr "Щёлкните, чтобы перевести время вперёд или назад (за монеты)"
 
 msgid "Click to open it"
 msgstr "Нажмите, чтобы открыть"
@@ -2925,6 +2931,9 @@ msgstr "Эпический"
 msgid "Errands"
 msgstr "Поручения"
 
+msgid "Evening"
+msgstr "Вечер"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "Вечера в чайной, лунные ночи"
 
@@ -3072,6 +3081,9 @@ msgstr "Смотритель мастерских"
 msgid "Fair"
 msgstr "Ярмарка"
 
+msgid "Fair day"
+msgstr "Ярмарочный день"
+
 msgid "Falling leaves"
 msgstr "Листопад"
 
@@ -3134,6 +3146,9 @@ msgstr "Покормить"
 
 msgid "Feed all"
 msgstr "Покормить всех"
+
+msgid "Feed it?"
+msgstr "Накормить?"
 
 msgid "Feed mill"
 msgstr "Кормовая мельница"
@@ -3456,6 +3471,9 @@ msgstr "Собиратель"
 msgid "Forager's basket"
 msgstr "Корзинка собирателя"
 
+msgid "Forecast"
+msgstr "Прогноз"
+
 msgid "Forest"
 msgstr "Лес"
 
@@ -3591,6 +3609,9 @@ msgstr "Мебель"
 msgid "Furofuki daikon"
 msgstr "Фурофуки дайкон"
 
+msgid "Further days may still change with your town."
+msgstr "Дальние дни ещё могут измениться вместе с городом."
+
 msgid "Futon"
 msgstr "Футон"
 
@@ -3656,6 +3677,9 @@ msgstr "Возьмите удочку: её продают в лавке инс�
 
 msgid "Get it"
 msgstr "Достать"
+
+msgid "Get it first"
+msgstr "Сначала добыть"
 
 msgid "Geta"
 msgstr "Гэта"
@@ -5916,6 +5940,9 @@ msgstr "Онигири с нори"
 msgid "Norimaki"
 msgstr "Нори-маки"
 
+msgid "Normal night"
+msgstr "Обычная ночь"
+
 msgid "North ridge"
 msgstr "Северный хребет"
 
@@ -6065,6 +6092,9 @@ msgstr "Сейчас! Жмите!"
 
 msgid "Now: %s"
 msgstr "Сейчас: %s"
+
+msgid "Now: %s, %s"
+msgstr "Сейчас: %s, %s"
 
 msgid "Nurarihyon"
 msgstr "Нурарихён"
@@ -7995,6 +8025,9 @@ msgstr "Особое ×2"
 msgid "Special: %s sells for double"
 msgstr "Особое: %s продаётся вдвое дороже"
 
+msgid "Special: %s ×2"
+msgstr "Товар дня: %s ×2"
+
 msgid "Sped up: %d of %s."
 msgstr "Ускорено: %d (%s)."
 
@@ -8207,6 +8240,9 @@ msgstr "Уличный фонарь"
 
 msgid "Strong arms"
 msgstr "Сильные руки"
+
+msgid "Strong night"
+msgstr "Сильная ночь"
 
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Не знаете, что делать? Нажмите ? на карточке главы: она шаг за шагом покажет, куда идти."
@@ -9087,6 +9123,12 @@ msgstr "Вспахано"
 msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
 msgstr "Вскапывает голые грядки, сажает то, что нужно заказам (или что там росло), и убирает все спелые поля."
 
+msgid "Time back"
+msgstr "Время назад"
+
+msgid "Time forward"
+msgstr "Время вперёд"
+
 msgid "Time of day"
 msgstr "Время суток"
 
@@ -9167,6 +9209,9 @@ msgstr "Прилавок тофу"
 
 msgid "Tomorrow"
 msgstr "Завтра"
+
+msgid "Tonight: %s, %s–%s (%s)"
+msgstr "Сегодня ночью: %s, %s–%s (%s)"
 
 msgid "Too close to another tree."
 msgstr "Слишком близко к другому дереву."
@@ -10317,6 +10362,9 @@ msgstr "в режиме стройки"
 msgid "in line"
 msgstr "в очереди"
 
+msgid "it came"
+msgstr "приходил"
+
 msgid "it opens at level %d"
 msgstr "откроется на уровне %d"
 
@@ -10334,6 +10382,9 @@ msgstr "фонари"
 
 msgid "leaves in %s"
 msgstr "отплывает через %s"
+
+msgid "likely"
+msgstr "вероятно"
 
 msgid "made %d"
 msgstr "сделано %d"

@@ -222,6 +222,9 @@ msgstr "%s 完成了订单板上的订单。"
 msgid "%s find: %s!"
 msgstr "%s发现：%s！"
 
+msgid "%s from %s"
+msgstr "%s，从%s开始"
+
 msgid "%s gave %s their request."
 msgstr "%s 把请求的东西交给了 %s。"
 
@@ -1704,6 +1707,9 @@ msgstr "宁静"
 msgid "Calm and graceful tea master."
 msgstr "沉静优雅的茶道师傅。"
 
+msgid "Calm night"
+msgstr "平静之夜"
+
 msgid "Camellia bush"
 msgstr "山茶花丛"
 
@@ -2118,6 +2124,9 @@ msgstr "点击空地：用锄头翻土。\n点击翻好的土：选择要种的�
 msgid "Click for details"
 msgstr "点击查看详情"
 
+msgid "Click for the forecast (and to move the time)"
+msgstr "点击查看天气预报（也可调整时间）"
+
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
 
@@ -2189,9 +2198,6 @@ msgstr "点击雇用"
 
 msgid "Click to load it"
 msgstr "点击装货"
-
-msgid "Click to move the time forward or back (for coins)"
-msgstr "点击让时间前进或后退（需要钱）"
 
 msgid "Click to open it"
 msgstr "点击打开"
@@ -2925,6 +2931,9 @@ msgstr "史诗"
 msgid "Errands"
 msgstr "跑腿"
 
+msgid "Evening"
+msgstr "傍晚"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "茶屋的傍晚，月夜"
 
@@ -3072,6 +3081,9 @@ msgstr "工坊管理员"
 msgid "Fair"
 msgstr "集市"
 
+msgid "Fair day"
+msgstr "集市日"
+
 msgid "Falling leaves"
 msgstr "落叶"
 
@@ -3134,6 +3146,9 @@ msgstr "喂食"
 
 msgid "Feed all"
 msgstr "全部喂食"
+
+msgid "Feed it?"
+msgstr "要喂它吗？"
 
 msgid "Feed mill"
 msgstr "饲料磨坊"
@@ -3456,6 +3471,9 @@ msgstr "采集者"
 msgid "Forager's basket"
 msgstr "采集篮"
 
+msgid "Forecast"
+msgstr "天气预报"
+
 msgid "Forest"
 msgstr "森林"
 
@@ -3591,6 +3609,9 @@ msgstr "家具"
 msgid "Furofuki daikon"
 msgstr "味噌煮萝卜"
 
+msgid "Further days may still change with your town."
+msgstr "更远的日子可能会随小镇变化。"
+
 msgid "Futon"
 msgstr "被褥"
 
@@ -3656,6 +3677,9 @@ msgstr "准备钓竿：岩男的工具店或阿珠的农场商店有卖（每抛
 
 msgid "Get it"
 msgstr "去获取"
+
+msgid "Get it first"
+msgstr "先准备"
 
 msgid "Geta"
 msgstr "木屐"
@@ -5916,6 +5940,9 @@ msgstr "海苔饭团"
 msgid "Norimaki"
 msgstr "紫菜卷"
 
+msgid "Normal night"
+msgstr "普通之夜"
+
 msgid "North ridge"
 msgstr "北岭"
 
@@ -6065,6 +6092,9 @@ msgstr "就是现在！点击！"
 
 msgid "Now: %s"
 msgstr "现在：%s"
+
+msgid "Now: %s, %s"
+msgstr "现在：%s，%s"
 
 msgid "Nurarihyon"
 msgstr "滑瓢"
@@ -7995,6 +8025,9 @@ msgstr "特价 ×2"
 msgid "Special: %s sells for double"
 msgstr "特价：%s双倍卖出"
 
+msgid "Special: %s ×2"
+msgstr "特价：%s ×2"
+
 msgid "Sped up: %d of %s."
 msgstr "已加急：%d个%s。"
 
@@ -8207,6 +8240,9 @@ msgstr "街灯"
 
 msgid "Strong arms"
 msgstr "力气大"
+
+msgid "Strong night"
+msgstr "强大之夜"
 
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "卡住了？点击章节卡上的“?”：它会一步步告诉你去哪里。"
@@ -9087,6 +9123,12 @@ msgstr "翻地"
 msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
 msgstr "翻裸土，种订单需要的（或原来种的），收获所有成熟的田。"
 
+msgid "Time back"
+msgstr "时间后退"
+
+msgid "Time forward"
+msgstr "时间前进"
+
 msgid "Time of day"
 msgstr "时段"
 
@@ -9167,6 +9209,9 @@ msgstr "豆腐摊"
 
 msgid "Tomorrow"
 msgstr "明天"
+
+msgid "Tonight: %s, %s–%s (%s)"
+msgstr "今晚：%s，%s–%s（%s）"
 
 msgid "Too close to another tree."
 msgstr "离另一棵树太近了。"
@@ -10317,6 +10362,9 @@ msgstr "在建造模式中"
 msgid "in line"
 msgstr "排队中"
 
+msgid "it came"
+msgstr "已来过"
+
 msgid "it opens at level %d"
 msgstr "%d级解锁"
 
@@ -10334,6 +10382,9 @@ msgstr "灯笼"
 
 msgid "leaves in %s"
 msgstr "%s后起航"
+
+msgid "likely"
+msgstr "可能"
 
 msgid "made %d"
 msgstr "已做 %d"

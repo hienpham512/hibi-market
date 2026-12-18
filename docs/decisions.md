@@ -11363,3 +11363,30 @@ and the priority too; reduce the amount to sell in the challenges, it is too muc
 - Targets: Sell a good about a third (220 ÷ price, 3–10, +0–2; was 600 ÷ price, 3–25, +0–4); Sell a kind and Sell
   anything half of a day's sales (sell_target × 0.5); Sell at night 10 + 2 × level (+0–8). Today's list is brought
   down once (daily_fix runs again).
+
+## D1134 — Phase 4: the forecast; the weather changes 2–4 times a game day (18 Dec 2026)
+The owner: "continue implementing these features, make it perfect".
+- Weather: each game day has one seeded plan (Weather.day_plan) of 3 to 5 spells (2 to 4 changes), the first from
+  midnight, each at least 2.5 game hours, the season's odds, never the same kind twice running when another can come.
+  Weather.draw reads it (it used to draw a new weather each real hour, about every 2.5 game days); the temperature
+  follows the game day's hour. Weather.next_change gives the next spell. Everything that reads the weather (the sky,
+  customers, demand, the giants, the forecast) reads the same plan, so the forecast is always right.
+- Changes crossfade over 20 s: the light's mood eases, the old rain or snow thins out (amount_ratio) while the new
+  comes in. A scene's first weather is at once.
+- Forecast: the clock and weather card opens a Forecast window (its Time forward and Time back tabs after it, D627):
+  seven day cards, today's lit, each with morning, afternoon, evening and night (a line icon and the name: new sun,
+  snow and maple icons), the temperatures, the special (×2, for three days) and the fair; today's says the weather now
+  and its next change ("Clear from 03:00"); from Town level 8 the night's giant (GiantRules.plan_for, the same plan
+  the night keeps): its portrait, window, strength, its liked goods with how many you have (orange when none). Days 4
+  to 7 say "likely".
+- The weather tips card shows once a game day for each kind of weather.
+- Seen in the game (docs/screenshots/events/d1134_*.png): the forecast, Ōgama hopping in, Daidarabotchi walking in.
+  Fixed from those: the giant bar's bell was drawn huge and the tray overlapped the bottom bar (now above it, the
+  goods as even tiles); "normal" showed untranslated (the nights are now "Calm night", "Normal night", "Strong night");
+  Feed now asks first, listing the goods and how many (the request, polish-01 #6).
+
+## D1135 — Nothing writes the save while saving is off (18 Dec 2026)
+GameState.save_game() wrote even when `saving` was off (only the timed save checked it): a place switch, a quit or a
+rule's explicit save wrote a probe's (or a dry run's copy's) state over the player's save. Now save_game() does
+nothing while saving is off. Found when the Phase 4 probe's test changes reached the owner's save (12 each of eight
+goods per run, the day's challenge list, a giant visit): the save was backed up and the repair left for the owner.

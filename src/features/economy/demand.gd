@@ -64,8 +64,7 @@ static func tip(unix: int, name_of: Callable, limit: int = 3) -> String:
 	var lines: Array[String] = []
 	if not names.is_empty():
 		lines.append(TranslationServer.translate("Wanted: %s") % ", ".join(names))
-	var next_hour: int = (unix / 3600 + 1) * 3600
-	if weather_at(next_hour) != weather_at(unix):
-		var next: Array = Weather.draw(next_hour)
-		lines.append(TranslationServer.translate("Next hour: %s") % TranslationServer.translate(String(Weather.NAMES[int(next[0])])))
+	var next: Array = Weather.next_change(unix)  # (D1134: the next spell, within the next game hour)
+	if not next.is_empty() and int(next[0]) - unix <= 60 and int(next[1]) != weather_at(unix):
+		lines.append(TranslationServer.translate("Next hour: %s") % TranslationServer.translate(String(Weather.NAMES[int(next[1])])))
 	return "\n".join(lines)

@@ -69,11 +69,17 @@ func test_tips_double_for_a_busy_business() -> void:
 
 
 func test_the_tip_tells_the_next_hour() -> void:
-	for h: int in 200:
-		var t: int = 1_800_000_000 + h * 3600
-		if Weather.draw(t)[0] != Weather.draw(t + 3600)[0]:
-			assert_true(Demand.tip(t + 3599, func(id: String) -> String: return id).contains("Next hour"), "a change ahead is told")
+	# (D1134: the weather changes within the game day; "the next hour" is the next game hour, 60 real seconds)
+	var t: int = 1_800_000_000
+	for _i: int in 50:
+		var nx: Array = Weather.next_change(t)
+		if nx.is_empty():
+			t += 1440
+			continue
+		if int(nx[1]) != int(Weather.draw(t)[0]):
+			assert_true(Demand.tip(int(nx[0]) - 30, func(id: String) -> String: return id).contains("Next hour"), "a change ahead is told")
 			return
+		t = int(nx[0])
 	assert_true(false, "the weather changes some hour")
 
 

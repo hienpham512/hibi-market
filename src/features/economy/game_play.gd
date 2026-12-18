@@ -95,7 +95,7 @@ func _ready() -> void:
 	hud.view_changed.connect(func() -> void:  # (D870: Chapters or Challenges chosen: the card shows it now)
 		_day_sig = ""
 		_show_goals())
-	hud.time_pressed.connect(open_time)  # (D627; its price is on the card: no dry-run confirmation, which would move the clock)
+	hud.time_pressed.connect(open_forecast)  # (D1134: the forecast, the time's tabs after it; D627; its price is on the card: no dry-run confirmation, which would move the clock)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
@@ -982,6 +982,7 @@ func _claim(g: GoalData) -> void:
 ## Polish-02 #39: when the weather's rules change, a short card says what customers need now (data/weather_rules'
 ## tips); it waits while another window is open; Settings can turn it off. Not at the start of a session.
 var _weather_sig: String = "-"
+var _weather_seen: Dictionary = {}  # (D1134: "day:kind" already told)
 
 
 func _weather_tips() -> void:
@@ -997,6 +998,12 @@ func _weather_tips() -> void:
 	if _window != null and is_instance_valid(_window):
 		return  # (one pop-up at a time: told once this one closes)
 	_weather_sig = sig
+	# D1134 (the request: "the weather tips show only the first time a weather type appears that day"): with the
+	# weather changing several times a day, each kind's card once a game day
+	var seen_key: String = "%d:%d" % [MarketRules.game_day(game.now()), int(Weather.draw(game.now())[0])]
+	if _weather_seen.has(seen_key):
+		return
+	_weather_seen[seen_key] = true
 	open_weather_tips()
 
 
@@ -14249,7 +14256,7 @@ func _get_first(w: CatalogWindow, t: Dictionary, have: int) -> void:
 		return
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 10)
-	var first_l: Label = UiStyle.label(tr("First"), 10, Color("ffd27a"))
+	var first_l: Label = UiStyle.label(tr("Get it first"), 10, Color("ffd27a"))
 	first_l.custom_minimum_size = Vector2(66, 0)
 	head.add_child(first_l)
 	var words: Label = _wrapped(tr("Get %d more %s: %s.") % [need, tr(item.display_name), why_short(id)], 11, Color(1.0, 0.82, 0.55))
@@ -17629,11 +17636,146 @@ const _WORDS_TIME: Array = ["Dawn", "Morning", "Noon", "Afternoon", "Dusk", "Nig
 
 
 func open_time() -> void:
+	open_forecast(1)
+
+
+## D1134 (docs/requests/market-event-01.md Phase 4: "clicking the time and weather opens a Forecast"): the next seven
+## game days, a card each: the weather through the day (morning, afternoon, evening, night) and its temperatures, the
+## day's special and the fair, and tonight's giant spirit (its portrait, when, how strong, what it loves and how many
+## the player has). Today's card first and lit, with the weather now and its next change. Read from the same seeded
+## plans the game plays (Weather.day_plan, GiantRules.plan_for): never wrong; days 4 to 7 marked "likely" (the
+## player's town may change before then). The time's tabs (D627) follow.
+const FORECAST_DAYS: int = 7
+const WEATHER_ICONS: Dictionary = {Weather.Kind.CLEAR: "sun", Weather.Kind.CLOUDY: "cloud", Weather.Kind.RAIN: "rain",
+	Weather.Kind.SNOW: "snow", Weather.Kind.PETALS: "sakura_leaf", Weather.Kind.LEAVES: "maple"}
+const DAY_PARTS: Array = [["Morning", 9.0], ["Afternoon", 15.0], ["Evening", 20.0], ["Night", 23.5]]  # i18n
+
+
+func open_forecast(at: int = 0) -> void:
 	var w := CatalogWindow.new()
-	w.title = tr("Change the time")
-	w.tabs = [["clock", tr("Forward"), func(win: CatalogWindow) -> void: _time_tab(win, true)],
-		["clock", tr("Back"), func(win: CatalogWindow) -> void: _time_tab(win, false)]]
+	w.title = tr("Forecast")
+	w.tab_width = 170.0
+	w.tabs = [["sun", tr("Forecast"), _forecast_tab],
+		["clock", tr("Time forward"), func(win: CatalogWindow) -> void: _time_tab(win, true)],
+		["clock", tr("Time back"), func(win: CatalogWindow) -> void: _time_tab(win, false)]]
+	w.tab = at
 	open_window(w)
+
+
+func _forecast_tab(w: CatalogWindow) -> void:
+	var now: int = game.now()
+	var today: int = MarketRules.game_day(now)
+	for i: int in FORECAST_DAYS:
+		w.row(_forecast_card(today + i, i, now))
+
+
+func _forecast_card(day: int, i: int, now: int) -> Control:
+	var start: int = MarketRules.day_start(day)
+	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(14, 10, 14, 10))
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if i == 0:  # (today lit)
+		var lit := panel.get_theme_stylebox(&"panel").duplicate() as StyleBoxFlat
+		if lit != null:
+			lit.border_color = Color("ffd27a")
+			lit.set_border_width_all(2)
+			panel.add_theme_stylebox_override(&"panel", lit)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
+	panel.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	var name_text: String = tr("Today") if i == 0 else (tr("Tomorrow") if i == 1 else tr("Day %d") % day)
+	var title: Label = _plain(name_text, 13, Color("ffd27a") if i == 0 else UiPanel.TEXT)
+	head.add_child(title)
+	var lo: int = 99
+	var hi: int = -99
+	for h: int in range(0, 24, 2):
+		var t: int = Weather.temperature(start + h * 60)
+		lo = mini(lo, t)
+		hi = maxi(hi, t)
+	var sub: Label = _plain("%s  ·  %d–%d°C" % [tr(Weather.season_of(start + 720)), lo, hi], 10, Color(UiPanel.TEXT, 0.75))
+	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(sub)
+	if i >= 3:  # (the request: days 4 to 7 "likely", for flavour)
+		var likely: Label = _plain(tr("likely"), 9, Color(UiPanel.TEXT, 0.55))
+		likely.tooltip_text = tr("Further days may still change with your town.")
+		head.add_child(likely)
+	col.add_child(head)
+	var parts := HBoxContainer.new()
+	parts.add_theme_constant_override(&"separation", 18)
+	for part: Array in DAY_PARTS:
+		var at: int = start + int(float(part[1]) * 60.0)
+		var wk: Array = Weather.draw(at)
+		var cell := VBoxContainer.new()
+		cell.add_theme_constant_override(&"separation", 0)
+		cell.add_child(_plain(tr(String(part[0])), 9, Color(UiPanel.TEXT, 0.6)))
+		cell.add_child(Icons.amount(String(WEATHER_ICONS.get(int(wk[0]), "cloud")), tr(Weather.kind_name(int(wk[0]), bool(wk[1]))), 22.0, UiPanel.TEXT))
+		parts.add_child(cell)
+	col.add_child(parts)
+	if i == 0:  # (the weather now and its next change: "Rain from 14:00")
+		var wn: Array = Weather.draw(now)
+		var line: String = tr("Now: %s, %s") % [tr(Weather.kind_name(int(wn[0]), bool(wn[1]))), Weather.temperature_text(now)]
+		var nx: Array = Weather.next_change(now)
+		if not nx.is_empty():
+			line += "  ·  " + tr("%s from %s") % [tr(Weather.kind_name(int(nx[1]), bool(nx[2]))), _clock_at(int(nx[0]))]
+		col.add_child(_plain(line, 10, Color("ffd59a")))
+	var extras: Array[String] = []
+	if i <= 2:
+		var special: ItemData = game.items.get(StringName(Extras.special_for(game, day))) as ItemData
+		if special != null:
+			extras.append(tr("Special: %s ×2") % tr(special.display_name))
+	if Extras.is_fair(day):
+		extras.append(tr("Fair day"))
+	if not extras.is_empty():
+		col.add_child(_plain("  ·  ".join(extras), 10, Color(UiPanel.TEXT, 0.85)))
+	var giant_row: Control = _forecast_giant(day, i)
+	if giant_row != null:
+		col.add_child(giant_row)
+	panel.set_meta(&"no_card", true)
+	return panel
+
+
+## A game time as the clock shows it ("21:30").
+func _clock_at(unix: int) -> String:
+	return GameClock.clock_text(Weather.game_hour(unix) * 60.0, GameLanguage.current())
+
+
+## The night's giant in a forecast card: its portrait, name, window and strength, its liked goods (picture, name, how
+## many the player has, a star on favourites). Nothing below Town level 8.
+func _forecast_giant(day: int, i: int) -> Control:
+	if game.level < ThiefRules.config().giant_level:
+		return null
+	var plan: Dictionary = GiantRules.tonight(game) if i == 0 and not GiantRules.tonight(game).is_empty() else GiantRules.plan_for(game, day)
+	var g: GiantData = GiantRules.giant_of(String(plan.get("giant", "")))
+	if g == null:
+		return null
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	var pic := TextureRect.new()
+	pic.texture = CustomerBook.portrait(StringName(String(g.character)))
+	pic.custom_minimum_size = Vector2(44, 44)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(pic)
+	var gc := VBoxContainer.new()
+	gc.add_theme_constant_override(&"separation", 2)
+	gc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gc)
+	var came: bool = i == 0 and bool(plan.get("came", false))
+	gc.add_child(_plain(tr("Tonight: %s, %s–%s (%s)") % [tr(g.display_name), _clock_at(int(plan.from)), _clock_at(int(plan.to)),
+		tr(String(GiantRules.STRENGTH_WORDS[int(plan.strength)]))] + ("  ·  " + tr("it came") if came else ""), 10, Color("e0c8ff")))
+	var likes := HFlowContainer.new()
+	likes.add_theme_constant_override(&"h_separation", 14)
+	likes.add_theme_constant_override(&"v_separation", 4)
+	var liked: Dictionary = GiantRules.liked_now(game, g)
+	if liked.is_empty():
+		likes.add_child(_plain(tr("nothing in season"), 9, Color(UiPanel.TEXT, 0.6)))
+	for id: Variant in liked:
+		var have: int = game.count(StringName(String(id)))
+		likes.add_child(Icons.amount(String(id), "%s%s ×%d" % ["★ " if g.favourites.has(String(id)) else "", Icons.name_of(String(id)), have],
+			20.0, UiPanel.TEXT if have > 0 else Color(1.0, 0.72, 0.5)))
+	gc.add_child(likes)
+	return row
 
 
 func _time_tab(w: CatalogWindow, forward: bool) -> void:

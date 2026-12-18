@@ -222,6 +222,9 @@ msgstr "%s hat einen Auftrag vom Brett erfüllt."
 msgid "%s find: %s!"
 msgstr "%s Fund: %s!"
 
+msgid "%s from %s"
+msgstr "%s ab %s"
+
 msgid "%s gave %s their request."
 msgstr "%s hat %s den Wunsch erfüllt."
 
@@ -1704,6 +1707,9 @@ msgstr "Ruhe"
 msgid "Calm and graceful tea master."
 msgstr "Ruhige, anmutige Teemeisterin."
 
+msgid "Calm night"
+msgstr "Ruhige Nacht"
+
 msgid "Camellia bush"
 msgstr "Kamelienstrauch"
 
@@ -2118,6 +2124,9 @@ msgstr "Klicke auf blanke Erde: Die Hacke lockert sie.\nKlicke auf gelockerte Er
 msgid "Click for details"
 msgstr "Klicke für Details"
 
+msgid "Click for the forecast (and to move the time)"
+msgstr "Klicken für die Wettervorhersage (und um die Zeit zu verschieben)"
+
 msgid "Click one to take it in hand."
 msgstr "Klicken, um es in die Hand zu nehmen."
 
@@ -2189,9 +2198,6 @@ msgstr "Klicken zum Einstellen"
 
 msgid "Click to load it"
 msgstr "Klicken zum Beladen"
-
-msgid "Click to move the time forward or back (for coins)"
-msgstr "Klicken, um die Zeit vor- oder zurückzustellen (für Münzen)"
 
 msgid "Click to open it"
 msgstr "Klicken zum Öffnen"
@@ -2925,6 +2931,9 @@ msgstr "Episch"
 msgid "Errands"
 msgstr "Botengänge"
 
+msgid "Evening"
+msgstr "Abend"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "Abends im Teehaus, Mondnächte"
 
@@ -3072,6 +3081,9 @@ msgstr "Werkstattwart"
 msgid "Fair"
 msgstr "Markt-Fest"
 
+msgid "Fair day"
+msgstr "Markttag"
+
 msgid "Falling leaves"
 msgstr "Fallende Blätter"
 
@@ -3134,6 +3146,9 @@ msgstr "Füttern"
 
 msgid "Feed all"
 msgstr "Alle füttern"
+
+msgid "Feed it?"
+msgstr "Füttern?"
 
 msgid "Feed mill"
 msgstr "Futtermühle"
@@ -3456,6 +3471,9 @@ msgstr "Sammler"
 msgid "Forager's basket"
 msgstr "Sammelkorb"
 
+msgid "Forecast"
+msgstr "Vorhersage"
+
 msgid "Forest"
 msgstr "Wald"
 
@@ -3591,6 +3609,9 @@ msgstr "Möbel"
 msgid "Furofuki daikon"
 msgstr "Furofuki-Daikon"
 
+msgid "Further days may still change with your town."
+msgstr "Spätere Tage können sich mit deiner Stadt noch ändern."
+
 msgid "Futon"
 msgstr "Futon"
 
@@ -3656,6 +3677,9 @@ msgstr "Besorge dir eine Angelrute: Iwaos Werkzeugladen oder Tamas Hofladen verk
 
 msgid "Get it"
 msgstr "Besorgen"
+
+msgid "Get it first"
+msgstr "Erst besorgen"
 
 msgid "Geta"
 msgstr "Geta"
@@ -5916,6 +5940,9 @@ msgstr "Nori-Onigiri"
 msgid "Norimaki"
 msgstr "Norimaki"
 
+msgid "Normal night"
+msgstr "Normale Nacht"
+
 msgid "North ridge"
 msgstr "Nordgrat"
 
@@ -6065,6 +6092,9 @@ msgstr "Jetzt! Klicken!"
 
 msgid "Now: %s"
 msgstr "Jetzt: %s"
+
+msgid "Now: %s, %s"
+msgstr "Jetzt: %s, %s"
 
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
@@ -7995,6 +8025,9 @@ msgstr "Spezial ×2"
 msgid "Special: %s sells for double"
 msgstr "Spezialität: %s bringt das Doppelte"
 
+msgid "Special: %s ×2"
+msgstr "Angebot: %s ×2"
+
 msgid "Sped up: %d of %s."
 msgstr "Beschleunigt: %d von %s."
 
@@ -8207,6 +8240,9 @@ msgstr "Straßenlaterne"
 
 msgid "Strong arms"
 msgstr "Starke Arme"
+
+msgid "Strong night"
+msgstr "Starke Nacht"
 
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Nicht weiter? Klick auf ? auf der Kapitelkarte: Sie zeigt dir Schritt für Schritt, wohin."
@@ -9087,6 +9123,12 @@ msgstr "Gepflügt"
 msgid "Tills bare plots, plants what orders need (or what grew there) and harvests every ripe field."
 msgstr "Gräbt kahle Beete um, pflanzt, was Aufträge brauchen (oder was dort wuchs), und erntet jedes reife Feld."
 
+msgid "Time back"
+msgstr "Zeit zurück"
+
+msgid "Time forward"
+msgstr "Zeit vor"
+
 msgid "Time of day"
 msgstr "Tageszeit"
 
@@ -9167,6 +9209,9 @@ msgstr "Tofustand"
 
 msgid "Tomorrow"
 msgstr "Morgen"
+
+msgid "Tonight: %s, %s–%s (%s)"
+msgstr "Heute Nacht: %s, %s–%s (%s)"
 
 msgid "Too close to another tree."
 msgstr "Zu nah an einem anderen Baum."
@@ -10317,6 +10362,9 @@ msgstr "im Baumodus"
 msgid "in line"
 msgstr "in der Schlange"
 
+msgid "it came"
+msgstr "war da"
+
 msgid "it opens at level %d"
 msgstr "ab Stufe %d"
 
@@ -10334,6 +10382,9 @@ msgstr "Laternen"
 
 msgid "leaves in %s"
 msgstr "legt ab in %s"
+
+msgid "likely"
+msgstr "wahrscheinlich"
 
 msgid "made %d"
 msgstr "gemacht %d"

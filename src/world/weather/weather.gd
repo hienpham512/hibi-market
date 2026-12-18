@@ -62,7 +62,7 @@ const WEATHER_SHIFT: Dictionary = {Kind.CLEAR: 2.0, Kind.CLOUDY: 0.0, Kind.RAIN:
 
 static func temperature(unix: int) -> int:
 	var season: String = season_of(unix)
-	var hour: float = float(Time.get_datetime_dict_from_unix_time(unix).hour)
+	var hour: float = game_hour(unix)  # (D1134: the game day's hour, as the forecast shows it)
 	var day_swing: float = 4.0 * sin((hour - 9.0) / 24.0 * TAU)  # (warmest mid-afternoon, coldest before dawn)
 	var kind: int = int(draw(unix)[0])
 	return int(round(float(SEASON_MEAN.get(season, 15.0)) + day_swing + float(WEATHER_SHIFT.get(kind, 0.0))))
@@ -77,34 +77,94 @@ static func season_of(unix: int) -> String:
 	return SEASONS[(month % 12) / 3]
 
 
-## [kind, heavy] for the hour of `unix`.
-static func draw(unix: int) -> Array:
-	if dev_kind >= 0:  # (D537: the Developer settings' weather)
-		return [dev_kind, dev_heavy]
-	var season: String = season_of(unix)
+## D1134 (docs/requests/market-event-01.md Phase 4: "2–4 weather changes a game day; the forecast always matches"): each
+## game day has one seeded plan of 3 to 5 spells, [[from hour, kind, heavy]], the first from midnight; the season's
+## odds, and never the same kind twice running when another can come. Everything (the sky, customers, demand, the
+## giants, the forecast) reads it, so what the forecast shows is what happens.
+static var _plans: Dictionary = {}
+
+
+static func day_plan(day: int) -> Array:
+	if _plans.has(day):
+		return _plans[day]
+	var season: String = season_of(MarketRules.day_start(day) + 720)
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("weather:%d" % (unix / 3600))
+	rng.seed = hash("weather:day:%d" % day)
+	var spells: int = rng.randi_range(3, 5)
+	var hours: Array[float] = [0.0]
+	while hours.size() < spells:
+		var h: float = float(rng.randi_range(3, 21)) + (0.5 if rng.randf() < 0.5 else 0.0)
+		if hours.all(func(o: float) -> bool: return absf(o - h) >= 2.5):  # (a spell lasts 2.5 hours at least)
+			hours.append(h)
+	hours.sort()
 	var total: int = 0
 	for o: Array in ODDS[season]:
 		total += int(o[1])
-	var roll: int = rng.randi() % total
-	var kind: int = Kind.CLEAR
-	for o: Array in ODDS[season]:
-		roll -= int(o[1])
-		if roll < 0:
-			kind = int(o[0])
-			break
-	return [kind, rng.randf() < 0.34]
+	var plan: Array = []
+	var last: int = -1
+	for h: float in hours:
+		var kind: int = Kind.CLEAR
+		for _try: int in 4:
+			var roll: int = rng.randi() % total
+			for o: Array in ODDS[season]:
+				roll -= int(o[1])
+				if roll < 0:
+					kind = int(o[0])
+					break
+			if kind != last:
+				break
+		plan.append([h, kind, rng.randf() < 0.34])
+		last = kind
+	if _plans.size() > 64:
+		_plans.clear()
+	_plans[day] = plan
+	return plan
+
+
+## The hour of the game day at `unix` (0..24), as its day counts it.
+static func game_hour(unix: int) -> float:
+	return float(unix - MarketRules.day_start(MarketRules.game_day(unix))) / 60.0
+
+
+## [kind, heavy] at `unix`: the spell of its game day's plan.
+static func draw(unix: int) -> Array:
+	if dev_kind >= 0:  # (D537: the Developer settings' weather)
+		return [dev_kind, dev_heavy]
+	var plan: Array = day_plan(MarketRules.game_day(unix))
+	var h: float = game_hour(unix)
+	var now: Array = plan[0]
+	for spell: Array in plan:
+		if float(spell[0]) <= h:
+			now = spell
+	return [int(now[1]), bool(now[2])]
+
+
+## D1134: the next change after `unix` within its day or the next: [UTC, kind, heavy]; [] none in that time.
+static func next_change(unix: int) -> Array:
+	var now: Array = draw(unix)
+	var day: int = MarketRules.game_day(unix)
+	for d: int in [day, day + 1]:
+		var start: int = MarketRules.day_start(d)
+		for spell: Array in day_plan(d):
+			var at: int = start + int(float(spell[0]) * 60.0)
+			if at > unix and (int(spell[1]) != int(now[0]) or bool(spell[2]) != bool(now[1])):
+				return [at, int(spell[1]), bool(spell[2])]
+	return []
+
+
+## A kind's name with its strength ("Heavy rain").
+static func kind_name(kind: int, heavy: bool) -> String:
+	if heavy and kind == Kind.RAIN:
+		return "Heavy rain"
+	if heavy and kind == Kind.SNOW:
+		return "Heavy snow"
+	return String(NAMES[kind])
 
 
 ## "Winter · Heavy snow": the HUD's line.
 static func label(unix: int) -> String:
 	var w: Array = draw(unix)
-	var name_text: String = String(NAMES[int(w[0])])
-	if bool(w[1]) and int(w[0]) == Kind.RAIN:
-		name_text = "Heavy rain"
-	elif bool(w[1]) and int(w[0]) == Kind.SNOW:
-		name_text = "Heavy snow"
+	var name_text: String = kind_name(int(w[0]), bool(w[1]))
 	return TranslationServer.translate("%s · %s") % [TranslationServer.translate(season_of(unix)), TranslationServer.translate(name_text)]
 
 
@@ -131,19 +191,43 @@ func _ready() -> void:
 			(c as Camera3D).cull_mask &= ~WeatherShelter.PASS_LAYER
 
 
+## D1134: a change of weather crossfades over FADE seconds (the light's mood, the falling things thinning out and in);
+## the first one of a scene is at once.
+const FADE: float = 20.0
+var _first: bool = true
+
+
 func _change(kind: int, heavy: bool) -> void:
 	_kind = kind
 	_heavy = heavy
-	for n: Node in [_particles, _splashes, _floor]:
-		if n != null:
-			n.queue_free()
+	var fade: float = 0.0 if _first or forced >= 0 else FADE
+	_first = false
+	var old: Array = [_particles, _splashes, _floor]
 	_particles = null
 	_splashes = null
 	_floor = null
+	var old_p := old[0] as GPUParticles3D
+	if fade > 0.0 and old_p != null and is_instance_valid(old_p):  # (what fell thins out, then goes)
+		var tw := old_p.create_tween()
+		tw.tween_property(old_p, "amount_ratio", 0.0, fade)
+		tw.tween_callback(func() -> void:
+			for n: Variant in old:
+				if n != null and is_instance_valid(n):
+					(n as Node).queue_free())
+	else:
+		for n: Variant in old:
+			if n != null and is_instance_valid(n):
+				(n as Node).queue_free()
 	if lighting != null:
 		var dim: float = {Kind.RAIN: 0.86, Kind.SNOW: 0.96, Kind.CLOUDY: 0.92}.get(kind, 1.0)
-		lighting.mood_brightness = dim
-		lighting.mood_saturation = {Kind.RAIN: 0.92, Kind.CLOUDY: 0.94}.get(kind, 1.0)
+		var sat: float = {Kind.RAIN: 0.92, Kind.CLOUDY: 0.94}.get(kind, 1.0)
+		if fade > 0.0:
+			var lt := create_tween().set_parallel()
+			lt.tween_property(lighting, "mood_brightness", dim, fade)
+			lt.tween_property(lighting, "mood_saturation", sat, fade)
+		else:
+			lighting.mood_brightness = dim
+			lighting.mood_saturation = sat
 	if kind == Kind.CLEAR or kind == Kind.CLOUDY:
 		return
 	if UiMotion.is_reduced():
@@ -235,6 +319,9 @@ func _change(kind: int, heavy: bool) -> void:
 	_particles.process_material = pm
 	_particles.draw_pass_1 = mesh
 	add_child(_particles)
+	if fade > 0.0:  # (D1134: the new weather comes in gently)
+		_particles.amount_ratio = 0.0
+		_particles.create_tween().tween_property(_particles, "amount_ratio", 1.0, fade)
 	if _splashes != null:
 		add_child(_splashes)
 		_particles.sub_emitter = _particles.get_path_to(_splashes)
