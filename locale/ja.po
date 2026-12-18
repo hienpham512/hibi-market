@@ -447,6 +447,9 @@ msgstr "+%d %sの種"
 msgid "+%d building materials"
 msgstr "建材+%d"
 
+msgid "+%d skill point"
+msgstr "スキルポイント+%d"
+
 msgid ", "
 msgstr "、"
 
@@ -479,6 +482,9 @@ msgstr "売るたびに10%多くの銭"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "ランクごとに採集物が10%増えます。"
+
+msgid "2 skill points to spend!"
+msgstr "スキルポイントが2つ！"
 
 msgid "2% more XP from everything a rank."
 msgstr "ランクごとに経験値が2%増えます。"
@@ -797,9 +803,6 @@ msgstr "港から灯台島へ船が出ます：海の向こうの古い漁村で
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"
-
-msgid "A skill point to spend!"
-msgstr "使えるスキルポイント！"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "店先を照らし、夜のお客さんを迎える石灯籠。"
@@ -1121,6 +1124,9 @@ msgstr "倉庫の材料で作れるだけ"
 
 msgid "Ashitaba herbs"
 msgstr "明日葉"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "鉄じいに釣ってもらう：釣るものリスト"
 
 msgid "At least 2 letters"
 msgstr "2文字以上"
@@ -3642,6 +3648,9 @@ msgstr "やさしい大男"
 msgid "Gentle hands"
 msgstr "やさしい手"
 
+msgid "Get %d more %s: %s."
+msgstr "あと%d個の%sを用意：%s。"
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "釣り竿を手に入れる：巌の道具屋か、たまの農園の店で売っています（一回投げるごとに少し傷みます）。"
 
@@ -4199,6 +4208,9 @@ msgstr "昼の手伝いを2人雇う"
 
 msgid "Hire Old Tetsu"
 msgstr "鉄じいさんを雇う"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "鉄じいを雇う：代わりに釣ってくれます"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "仲間で農園の手伝いを雇い、注文係の仕事を任せましょう：注文の品を作り、集め、届けてくれます。許可すれば急ぎも使います。"
@@ -5820,8 +5832,8 @@ msgstr "扱う店なし：自分で受け取る"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "まだお店がありません。市場で建ててください（建築、お店）。"
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "スキルポイントがありません。町レベルが上がるたびに1つもらえます。"
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "スキルポイントがありません：町レベルごとに2つ、特大報酬パックでさらに1つ。"
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
@@ -7815,8 +7827,8 @@ msgstr "スキルポイント"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "使えるスキルポイントがあります：あなたの町 → スキル"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "スキルポイント：%d · 町のレベルごとに1つ"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "スキルポイント：%d ・ 町レベルごとに2つ"
 
 msgid "Skill tree"
 msgstr "スキルの木"

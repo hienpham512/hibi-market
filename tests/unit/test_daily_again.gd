@@ -57,6 +57,8 @@ func test_the_picked_card_is_the_pack_given() -> void:
 	assert_true(r.accepted, "claimed")
 	assert_eq(String(r.data.pack), "grand", "the card picked: grand")
 	assert_true((r.data.items as Dictionary).has("land_deed"), "with what a grand pack holds")
+	assert_eq(int(r.data.skill), 1, "and one more skill point (D1132)")
+	assert_eq(game.bonus_skill_points, 1, "kept in the save")
 	game.chapter_packs["4"] = "waiting"
 	assert_eq(String(_ask(&"chapter_pack", {"chapter": 4, "pick": "normal"}).data.pack), "normal", "the card picked: normal")
 	game.free()

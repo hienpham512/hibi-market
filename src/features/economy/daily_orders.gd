@@ -208,6 +208,8 @@ func _in_season(id: String, _need: int = 0) -> bool:
 ## citizens the player has"; 2029 asked, 364 sold the day before): about a day's sales for what the town has: each
 ## selling shop (4 + level / 2), each seller there 3 more, each citizen 1 (a family: only its shops and their sellers);
 ## the owner's town (26 shops, ~50 sellers, 24 citizens, level 13) about 430, a little over a good day (364).
+## D1133: the challenges ask about half of that (the owner: "too much to sell").
+const SELL_SHARE: float = 0.5
 static func sell_target(state: GameState, family: String = "") -> int:
 	var lv: int = maxi(state.level, 1)
 	var shops: int = 0
@@ -241,7 +243,8 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
 		if it == null or picked >= 3:
 			continue
-		var n: int = clampi(int(round(600.0 / maxf(it.price, 5.0))), 3, 25) + rng.randi_range(0, 4)
+		# (D1133, the owner: "reduce the amount to sell in the challenges, it is too much": about a third as many)
+		var n: int = clampi(int(round(220.0 / maxf(it.price, 5.0))), 3, 10) + rng.randi_range(0, 2)
 		if not _in_season(id, n) or String(it.store) == "imported":
 			continue  # (D744: out of season and not enough stored; D752, the owner: "not imported goods: rare and hard")
 		add.call("sell_item", "sold_item_" + id, id, n, 2)
@@ -250,8 +253,8 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		if String(k).begins_with("sold_in_") and int(life[k]) > 20 and String(k) != "sold_in_imported":  # (D752)
 			# (D681: sized to how many places of that kind the town has: a street of vegetable stalls sells far more)
 			var fam: String = String(k).trim_prefix("sold_in_")
-			add.call("sell_family", String(k), fam, sell_target(game, fam) + rng.randi_range(0, 10))
-	add.call("sell_any", "sell", "", sell_target(game) + rng.randi_range(0, 20), 1)  # (D758: what the town can sell in a day)
+			add.call("sell_family", String(k), fam, int(sell_target(game, fam) * SELL_SHARE) + rng.randi_range(0, 5))
+	add.call("sell_any", "sell", "", int(sell_target(game) * SELL_SHARE) + rng.randi_range(0, 10), 1)  # (D758: what the town can sell in a day)
 	add.call("earn", "sales_coins", "", (1200 + lv * 260) / 100 * 100)
 	# making, growing
 	var made: Array = []
@@ -282,7 +285,7 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 	if int(life.get("order", 0)) > 0:
 		add.call("orders", "order", "", rng.randi_range(3, 6))
 	if int(life.get("sell_night", 0)) > 0:
-		add.call("sell_night", "sell_night", "", 20 + lv * 3 + rng.randi_range(0, 15))
+		add.call("sell_night", "sell_night", "", 10 + lv * 2 + rng.randi_range(0, 8))
 	if int(life.get("request", 0)) > 0:
 		add.call("requests", "request", "", rng.randi_range(2, 4))
 	if int(life.get("feed", 0)) > 0:
@@ -438,10 +441,19 @@ func _daily_fix(_r: BackendRequest) -> BackendResult:
 		var sd: Dictionary = t
 		var fam_now: String = String(sd.get("item", "")) if String(sd.get("kind", "")) == "sell_family" else ""
 		if String(sd.get("kind", "")) in ["sell_any", "sell_family"]:
-			var fair: int = sell_target(game, fam_now) + 20
+			var fair: int = int(sell_target(game, fam_now) * SELL_SHARE) + (10 if fam_now.is_empty() else 5)  # (D1133)
 			if int(sd.get("target", 0)) > fair:
 				sd["target"] = fair
 				fixed += 1
+		elif String(sd.get("kind", "")) == "sell_item" and not bool(sd.get("claimed", false)):  # (D1133: a list made before)
+			var it_s: ItemData = game.items.get(StringName(String(sd.get("item", "")))) as ItemData
+			var most: int = (clampi(int(round(220.0 / maxf(it_s.price, 5.0))), 3, 10) + 2) if it_s != null else 12
+			if int(sd.get("target", 0)) > most:
+				sd["target"] = most
+				fixed += 1
+		elif String(sd.get("kind", "")) == "sell_night" and int(sd.get("target", 0)) > 18 + game.level * 2:
+			sd["target"] = 18 + game.level * 2
+			fixed += 1
 	for t: Variant in tasks:  # (D752: a Sell challenge for an imported good: another good the player has sold, in season)
 		var st: Dictionary = t
 		var sit: ItemData = game.items.get(StringName(String(st.get("item", "")))) as ItemData
@@ -571,8 +583,11 @@ func _grant_pack(seed_key: String, pick: String = "") -> Dictionary:
 	mats.shuffle()
 	for id: String in mats.slice(0, 2 + k):
 		items[id] = rng.randi_range(3, 5) * k
+	var skill: int = 0
 	if kind == "grand":
 		items["land_deed"] = 1
+		skill = 1  # (D1132: a grand pack, one more skill point)
+		game.bonus_skill_points += 1
 	for id: Variant in items:
 		game.add_item(StringName(String(id)), int(items[id]))
 	var decor: Array = []
@@ -585,4 +600,4 @@ func _grant_pack(seed_key: String, pick: String = "") -> Dictionary:
 			var model: String = String((e as Dictionary).model)
 			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 			decor.append(model)
-	return {"pack": kind, "coins": coins, "kokoro": kokoro, "items": items, "decor": decor}
+	return {"pack": kind, "coins": coins, "kokoro": kokoro, "items": items, "decor": decor, "skill": skill}

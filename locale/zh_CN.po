@@ -447,6 +447,9 @@ msgstr "+%d %s种子"
 msgid "+%d building materials"
 msgstr "建材+%d"
 
+msgid "+%d skill point"
+msgstr "技能点 +%d"
+
 msgid ", "
 msgstr "、"
 
@@ -479,6 +482,9 @@ msgstr "每次售卖多得10%金币"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "每级采集所得多10%。"
+
+msgid "2 skill points to spend!"
+msgstr "有2个技能点可用！"
 
 msgid "2% more XP from everything a rank."
 msgstr "每级所有经验多2%。"
@@ -797,9 +803,6 @@ msgstr "一艘船从港口驶往灯塔岛：海那边的一个古老渔村，灯
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "之后学的技能还需要它：请先退回那个。"
-
-msgid "A skill point to spend!"
-msgstr "有技能点可以用啦！"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "照亮柜台、迎接夜间客人的石灯笼。"
@@ -1121,6 +1124,9 @@ msgstr "按仓库里的材料能做的最多数量"
 
 msgid "Ashitaba herbs"
 msgstr "明日叶"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "请铁爷爷帮你钓：他的“要钓什么”清单"
 
 msgid "At least 2 letters"
 msgstr "至少 2 个字"
@@ -3642,6 +3648,9 @@ msgstr "温柔巨人"
 msgid "Gentle hands"
 msgstr "温柔的手"
 
+msgid "Get %d more %s: %s."
+msgstr "先再准备%d个%s：%s。"
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "准备钓竿：岩男的工具店或阿珠的农场商店有卖（每抛一次会稍微磨损）。"
 
@@ -4199,6 +4208,9 @@ msgstr "雇2个白天的农场帮手"
 
 msgid "Hire Old Tetsu"
 msgstr "雇用老铁"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "雇用铁爷爷：他替你钓"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "在员工中雇一位农场帮手，交给其订单管理员的工作：会制作、收集并交付订单所需物品，你允许时还会加速。"
@@ -5820,8 +5832,8 @@ msgstr "没有店收：需自己收取"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "还没有店铺：去市场建一座（建造，店铺）。"
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "没有技能点了：每升一级城镇等级得一点。"
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "没有技能点了：每升一级城镇等级得2点，豪华奖励包再得1点。"
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
@@ -7815,8 +7827,8 @@ msgstr "技能点"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "有可用的技能点：你的城镇 → 技能"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "技能点：%d · 每升一级城镇得1点"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "技能点：%d ・ 每级城镇等级2点"
 
 msgid "Skill tree"
 msgstr "技能树"

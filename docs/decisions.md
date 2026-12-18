@@ -11345,3 +11345,21 @@ Yuki-nyūdō braziers and the temple; Bakekujira none).
   tools/blender/real_props.py; shop pictures rendered in Blender. The Chinese font subset gained 瞭 and 篝.
 Not built: the temple's bigger circle when upgraded (the old temple has one level), a bell button on the
 temple itself (it is on the giant bar for now). Tests: 505 pass; the giant scenes are parse-checked, not yet seen in game.
+
+## D1132 — Two skill points a level; a grand reward pack gives one more (18 Dec 2026)
+The owner: "each level gives 2 skill points; the grand (pink) reward pack one more, said on the reward card".
+GameState.skill_points() = (level − 1) × 2 + bonus_skill_points − skills learned; bonus_skill_points (saved) grows by
+one with each grand pack (DailyOrders._grant_pack, the day's and the chapters' packs). The pack's reveal lists
+"+1 skill point" with a star, and the pack's contents (before picking) say so too. The level card says "2 skill points
+to spend!"; Your town and the refusal say two a level.
+
+## D1133 — Challenge tips: what's missing first, Old Tetsu for fish; smaller sell targets (18 Dec 2026)
+The owner: "a lot of tasks don't show the right tips: selling crabs should point to Tetsu and say to get crabs first,
+and the priority too; reduce the amount to sell in the challenges, it is too much".
+- A Sell challenge's guide now opens with "First: get N more <good>: <how>" when the storehouse and the shelves hold
+  too few; for a fish, its buttons (Hire Old Tetsu or Old Tetsu, then fishing at the market and on the farm); for
+  other goods, what must be built or planted first (Make buttons stay under Where to make more, D1008). Then the
+  priority tip, moved above How to do it; for a fish it is Old Tetsu's What to catch (or hiring him).
+- Targets: Sell a good about a third (220 ÷ price, 3–10, +0–2; was 600 ÷ price, 3–25, +0–4); Sell a kind and Sell
+  anything half of a day's sales (sell_target × 0.5); Sell at night 10 + 2 × level (+0–8). Today's list is brought
+  down once (daily_fix runs again).

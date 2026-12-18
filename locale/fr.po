@@ -447,6 +447,9 @@ msgstr "+%d graines de %s"
 msgid "+%d building materials"
 msgstr "+%d matériaux de construction"
 
+msgid "+%d skill point"
+msgstr "+%d point de compétence"
+
 msgid ", "
 msgstr ", "
 
@@ -479,6 +482,9 @@ msgstr "10 % de pièces en plus à chaque vente"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "10 % de plus par récolte, par rang."
+
+msgid "2 skill points to spend!"
+msgstr "2 points de compétence à dépenser !"
 
 msgid "2% more XP from everything a rank."
 msgstr "2 % d'XP en plus sur tout, par rang."
@@ -797,9 +803,6 @@ msgstr "Un bateau part du port vers l'île du Phare : un vieux village de pêche
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Une compétence apprise après en a encore besoin : reprenez-la d'abord."
-
-msgid "A skill point to spend!"
-msgstr "Un point de compétence à dépenser !"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Une lanterne de pierre qui éclaire le comptoir et accueille les clients de nuit."
@@ -1121,6 +1124,9 @@ msgstr "Autant que votre entrepôt a de quoi en faire"
 
 msgid "Ashitaba herbs"
 msgstr "Herbes d'ashitaba"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "Demander au vieux Tetsu de le pêcher : sa liste À pêcher"
 
 msgid "At least 2 letters"
 msgstr "Au moins 2 lettres"
@@ -3642,6 +3648,9 @@ msgstr "Doux géant"
 msgid "Gentle hands"
 msgstr "Mains douces"
 
+msgid "Get %d more %s: %s."
+msgstr "Obtenez encore %d %s : %s."
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "Procurez-vous une canne à pêche : la boutique d'outils d'Iwao ou la boutique de Tama en vendent (chaque lancer l'use un peu)."
 
@@ -4199,6 +4208,9 @@ msgstr "Engager 2 aides de ferme pour le jour"
 
 msgid "Hire Old Tetsu"
 msgstr "Engager le vieux Tetsu"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "Engager le vieux Tetsu : il le pêche pour vous"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Engagez une aide de la ferme dans Personnel et confiez-lui le poste de Responsable des commandes : elle fabrique, récolte et livre ce que les commandes demandent, et peut accélérer si vous l'autorisez."
@@ -5820,8 +5832,8 @@ msgstr "Aucune boutique : à récupérer"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Pas encore de boutique : construisez-en une au marché (Construire, Boutiques)."
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "Plus de points de compétence : un par niveau de ville."
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "Plus de points de compétence : deux à chaque niveau de ville, un de plus avec un grand pack de récompenses."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
@@ -7815,8 +7827,8 @@ msgstr "Points de compétence"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Points de compétence à dépenser : Votre ville → Compétences"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "Points de compétence : %d · un par niveau de la ville"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "Points de compétence : %d  ·  deux par niveau de ville"
 
 msgid "Skill tree"
 msgstr "Arbre des compétences"

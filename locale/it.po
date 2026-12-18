@@ -447,6 +447,9 @@ msgstr "+%d semi di %s"
 msgid "+%d building materials"
 msgstr "+%d materiali da costruzione"
 
+msgid "+%d skill point"
+msgstr "+%d punto abilità"
+
 msgid ", "
 msgstr ", "
 
@@ -479,6 +482,9 @@ msgstr "10% di monete in più a ogni vendita"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "10% in più da ogni raccolta per grado."
+
+msgid "2 skill points to spend!"
+msgstr "2 punti abilità da spendere!"
 
 msgid "2% more XP from everything a rank."
 msgstr "2% di PE in più da tutto per grado."
@@ -797,9 +803,6 @@ msgstr "Una nave salpa dal porto per l'isola del Faro: un vecchio villaggio di p
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Un'abilità imparata dopo ne ha ancora bisogno: riprendi prima quella."
-
-msgid "A skill point to spend!"
-msgstr "Un punto abilità da spendere!"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Una lanterna di pietra che illumina il banco e accoglie i clienti notturni."
@@ -1121,6 +1124,9 @@ msgstr "Quanti ne permettono gli ingredienti del magazzino"
 
 msgid "Ashitaba herbs"
 msgstr "Erbe ashitaba"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "Chiedi al vecchio Tetsu di pescarlo: la sua lista Cosa pescare"
 
 msgid "At least 2 letters"
 msgstr "Almeno 2 lettere"
@@ -3642,6 +3648,9 @@ msgstr "Gigante gentile"
 msgid "Gentle hands"
 msgstr "Mani gentili"
 
+msgid "Get %d more %s: %s."
+msgstr "Procurati altri %d %s: %s."
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "Procurati una canna da pesca: la vendono il negozio di attrezzi di Iwao o il negozio di Tama (ogni lancio la consuma un po')."
 
@@ -4199,6 +4208,9 @@ msgstr "Assumere 2 aiutanti di giorno"
 
 msgid "Hire Old Tetsu"
 msgstr "Assumi il vecchio Tetsu"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "Assumi il vecchio Tetsu: lo pesca per te"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Assumi un aiutante della fattoria in Personale e affidagli il lavoro di Addetto agli ordini: prepara, raccoglie e consegna ciò che chiedono gli ordini, e può accelerare se lo permetti."
@@ -5820,8 +5832,8 @@ msgstr "Nessun negozio lo prende: raccoglilo tu"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Ancora nessun negozio: costruiscine uno al mercato (Costruisci, Negozi)."
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "Nessun punto abilità: uno per ogni livello del paese."
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "Niente punti abilità: due a ogni livello del paese, uno in più con un grande pacchetto premio."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Ancora nessuna bancarella o negozio: costruiscine uno al mercato (Costruisci)."
@@ -7815,8 +7827,8 @@ msgstr "Punti abilità"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Punti abilità da spendere: Il tuo paese → Abilità"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "Punti abilità: %d · uno per livello della città"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "Punti abilità: %d  ·  due per livello del paese"
 
 msgid "Skill tree"
 msgstr "Albero delle abilità"

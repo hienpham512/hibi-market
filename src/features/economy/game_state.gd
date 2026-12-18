@@ -98,6 +98,7 @@ var farm_items: Dictionary = {}       # farm item id -> count (fertilizer…; a 
 var tool_wear: Dictionary = {}
 ## Polish-03 #24: the skills learned (ids, data/skills); a point a Town level from level 2 (skill_points()).
 var skills: Array = []
+var bonus_skill_points: int = 0  # (D1132: one from each grand reward pack)
 var tool_save_carry: float = 0.0  # (the Careful hands skill: a use saved each time this reaches 1)
 var orchard: Dictionary = {}          # orchard plot key -> {tree, planted_at, picked_at} (D89)
 var saplings: Dictionary = {}         # tree id -> saplings bought, to plant
@@ -443,9 +444,11 @@ func count_built(type_id: StringName) -> int:
 
 
 ## A goal's progress: counted from what was done, or read from the game (level, residents, atmosphere).
-## Polish-03 #24: skill points not spent yet (one a Town level from level 2).
+## Polish-03 #24: skill points not spent yet. D1132 (the owner: "each level gives 2 skill points; a grand (pink) reward
+## pack one more"): two a Town level from level 2, plus the grand packs' (bonus_skill_points).
+const SKILL_POINTS_A_LEVEL: int = 2
 func skill_points() -> int:
-	return maxi(0, level - 1 - skills.size())
+	return maxi(0, (level - 1) * SKILL_POINTS_A_LEVEL + bonus_skill_points - skills.size())
 
 
 ## Polish-03 #35: quick timers (the old tutorial's, now the first chapter's).
@@ -768,7 +771,7 @@ func to_dict() -> Dictionary:
 
 func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
-		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "skills": skills, "tool_save_carry": tool_save_carry, "orchard": orchard, "saplings": saplings, "gathered": gathered,
+		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "skills": skills, "bonus_skill_points": bonus_skill_points, "tool_save_carry": tool_save_carry, "orchard": orchard, "saplings": saplings, "gathered": gathered,
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "water_plots": water_plots, "water_parts_given": water_parts_given, "time_shift": time_shift, "fished": fished, "blessing_until": blessing_until, "firefly_until": firefly_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
@@ -811,6 +814,7 @@ func from_dict(d: Dictionary) -> void:
 	farm_items = _ints(d.get("farm_items", {}))
 	tool_wear = _ints(d.get("tool_wear", {}))
 	skills = Array(d.get("skills", []))
+	bonus_skill_points = int(d.get("bonus_skill_points", 0))
 	tool_save_carry = float(d.get("tool_save_carry", 0.0))
 	orchard = d.get("orchard", {})
 	saplings = _ints(d.get("saplings", {}))

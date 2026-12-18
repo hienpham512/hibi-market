@@ -447,6 +447,9 @@ msgstr "+%d семян: %s"
 msgid "+%d building materials"
 msgstr "+%d стройматериалов"
 
+msgid "+%d skill point"
+msgstr "+%d очко навыка"
+
 msgid ", "
 msgstr ", "
 
@@ -479,6 +482,9 @@ msgstr "На 10% больше монет за каждую продажу"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "На 10% больше с каждой находки за ранг."
+
+msgid "2 skill points to spend!"
+msgstr "2 очка навыков на выбор!"
 
 msgid "2% more XP from everything a rank."
 msgstr "На 2% больше опыта за всё за ранг."
@@ -797,9 +803,6 @@ msgstr "Из порта к Острову маяка ходит корабль: 
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Навык, изученный позже, всё ещё нуждается в нём: сначала верните тот."
-
-msgid "A skill point to spend!"
-msgstr "Есть очко навыка!"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Каменный фонарь, что освещает прилавок и встречает ночных покупателей."
@@ -1121,6 +1124,9 @@ msgstr "Столько, на сколько хватает запасов на �
 
 msgid "Ashitaba herbs"
 msgstr "Трава аситаба"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "Попросить старика Тэцу поймать: его список «Что ловить»"
 
 msgid "At least 2 letters"
 msgstr "Не меньше 2 букв"
@@ -3642,6 +3648,9 @@ msgstr "Добрый великан"
 msgid "Gentle hands"
 msgstr "Нежные руки"
 
+msgid "Get %d more %s: %s."
+msgstr "Добудьте ещё %d: %s — %s."
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "Возьмите удочку: её продают в лавке инструментов Ивао или в лавке Тамы (каждый заброс немного её изнашивает)."
 
@@ -4199,6 +4208,9 @@ msgstr "Нанять 2 дневных помощника"
 
 msgid "Hire Old Tetsu"
 msgstr "Нанять старика Тэцу"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "Нанять старика Тэцу: он поймает за вас"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Наймите помощника фермы в разделе «Работники» и дайте ему работу «Заказчик-помощник»: он делает, собирает и доставляет то, что просят заказы, и может ускорять, если вы разрешите."
@@ -5820,8 +5832,8 @@ msgstr "Ни одна лавка не берёт: забирайте сами"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Лавок пока нет: постройте на рынке (Строительство, Лавки)."
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "Нет очков навыков: одно за каждый уровень города."
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "Очков навыков нет: два за каждый уровень города, ещё одно за большой набор наград."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
@@ -7815,8 +7827,8 @@ msgstr "Очки навыков"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Есть очки навыков: Ваш город → Навыки"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "Очки навыков: %d · одно за уровень города"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "Очки навыков: %d  ·  два за уровень города"
 
 msgid "Skill tree"
 msgstr "Древо навыков"

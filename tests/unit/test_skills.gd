@@ -45,8 +45,10 @@ func test_points_and_order() -> void:
 	game.level = 1
 	assert_eq(game.skill_points(), 0, "none at level 1")
 	assert_eq(_ask(&"learn_skill", {"id": "farming_1"}).error, &"no_skill_points", "a point first")
-	game.level = 4
-	assert_eq(game.skill_points(), 3, "one a level from level 2")
+	game.level = 2
+	assert_eq(game.skill_points(), 2, "two a level from level 2 (D1132)")
+	game.bonus_skill_points = 1
+	assert_eq(game.skill_points(), 3, "one more from a grand reward pack")
 	assert_eq(_ask(&"learn_skill", {"id": "farming_2"}).error, &"needs_skill", "the node before it first")
 	assert_true(_ask(&"learn_skill", {"id": "farming_1"}).accepted, "learned")
 	assert_eq(MarketRules.skill_rank(game, "farming_1"), 1, "rank 1")

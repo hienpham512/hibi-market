@@ -447,6 +447,9 @@ msgstr "+%d %s 씨앗"
 msgid "+%d building materials"
 msgstr "건축 재료 +%d"
 
+msgid "+%d skill point"
+msgstr "스킬 포인트 +%d"
+
 msgid ", "
 msgstr ", "
 
@@ -479,6 +482,9 @@ msgstr "판매마다 코인 10% 더"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "랭크마다 채집물이 10% 늘어나요."
+
+msgid "2 skill points to spend!"
+msgstr "스킬 포인트 2개를 쓸 수 있어요!"
 
 msgid "2% more XP from everything a rank."
 msgstr "랭크마다 모든 경험치가 2% 늘어나요."
@@ -797,9 +803,6 @@ msgstr "항구에서 등대섬으로 배가 갑니다: 바다 건너의 오래�
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "나중에 배운 스킬이 아직 이것을 필요로 해요: 그것부터 되돌리세요."
-
-msgid "A skill point to spend!"
-msgstr "쓸 수 있는 스킬 포인트!"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "가게 앞을 밝히고 밤 손님을 맞는 석등."
@@ -1121,6 +1124,9 @@ msgstr "창고 재료로 만들 수 있는 만큼"
 
 msgid "Ashitaba herbs"
 msgstr "신선초"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "테츠 할아버지에게 잡아 달라고 하기: 잡을 것 목록"
 
 msgid "At least 2 letters"
 msgstr "2글자 이상"
@@ -3642,6 +3648,9 @@ msgstr "온화한 거인"
 msgid "Gentle hands"
 msgstr "다정한 손"
 
+msgid "Get %d more %s: %s."
+msgstr "%s %d개를 더 구하세요: %s."
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "낚싯대를 구하세요: 이와오의 도구점이나 타마의 농장 가게에서 팔아요 (던질 때마다 조금씩 닳아요)."
 
@@ -4199,6 +4208,9 @@ msgstr "낮 농장 도우미 2명 고용하기"
 
 msgid "Hire Old Tetsu"
 msgstr "늙은 테츠 고용"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "테츠 할아버지 고용: 대신 잡아 줘요"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "직원에서 농장 일꾼을 고용해 주문 담당 일을 맡기세요: 주문에 필요한 것을 만들고 모으고 배달해 줘요. 허락하면 급행도 써요."
@@ -5820,8 +5832,8 @@ msgstr "받는 가게 없음: 직접 거두기"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "아직 가게가 없어요: 시장에서 지으세요(건설, 가게)."
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "스킬 포인트가 없어요. 마을 레벨마다 하나씩 생겨요."
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "스킬 포인트가 없어요: 마을 레벨마다 2개, 특별 보상 팩에서 1개 더."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."
@@ -7815,8 +7827,8 @@ msgstr "스킬 포인트"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "쓸 수 있는 스킬 포인트가 있어요: 우리 마을 → 스킬"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "스킬 포인트: %d · 마을 레벨마다 1개"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "스킬 포인트: %d ・ 마을 레벨마다 2개"
 
 msgid "Skill tree"
 msgstr "스킬 트리"

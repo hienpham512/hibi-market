@@ -447,6 +447,9 @@ msgstr "+%d hạt %s"
 msgid "+%d building materials"
 msgstr "+%d vật liệu xây dựng"
 
+msgid "+%d skill point"
+msgstr "+%d điểm kỹ năng"
+
 msgid ", "
 msgstr ", "
 
@@ -479,6 +482,9 @@ msgstr "Thêm 10% xu mỗi lần bán"
 
 msgid "10% more from each thing gathered a rank."
 msgstr "Mỗi bậc thu thêm 10% từ mỗi lần hái lượm."
+
+msgid "2 skill points to spend!"
+msgstr "Có 2 điểm kỹ năng để dùng!"
 
 msgid "2% more XP from everything a rank."
 msgstr "Mỗi bậc thêm 2% kinh nghiệm từ mọi việc."
@@ -797,9 +803,6 @@ msgstr "Một con tàu đi từ cảng đến Đảo Hải Đăng: một làng c
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Một kỹ năng học sau vẫn cần nó: hãy lấy lại kỹ năng đó trước."
-
-msgid "A skill point to spend!"
-msgstr "Có một điểm kỹ năng để dùng!"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Đèn đá thắp sáng quầy và đón khách đêm."
@@ -1121,6 +1124,9 @@ msgstr "Nhiều nhất mà kho đủ nguyên liệu để làm"
 
 msgid "Ashitaba herbs"
 msgstr "Rau ashitaba"
+
+msgid "Ask Old Tetsu to catch it: his What to catch list"
+msgstr "Nhờ ông Tetsu câu giúp: danh sách Câu gì của ông"
 
 msgid "At least 2 letters"
 msgstr "Ít nhất 2 chữ"
@@ -3642,6 +3648,9 @@ msgstr "Người khổng lồ hiền"
 msgid "Gentle hands"
 msgstr "Bàn tay dịu dàng"
 
+msgid "Get %d more %s: %s."
+msgstr "Cần thêm %d %s: %s."
+
 msgid "Get a rod: Iwao's tool shop or Tama's store sells them (each cast wears it a little)."
 msgstr "Có cần câu: Tiệm dụng cụ của Iwao hoặc Cửa hàng của Tama có bán (mỗi lần quăng sẽ mòn một chút)."
 
@@ -4199,6 +4208,9 @@ msgstr "Thuê 2 người giúp ca ngày"
 
 msgid "Hire Old Tetsu"
 msgstr "Thuê lão Tetsu"
+
+msgid "Hire Old Tetsu: he catches it for you"
+msgstr "Thuê ông Tetsu: ông câu giúp bạn"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Thuê một người giúp trang trại trong Nhân viên và giao việc Người lo đơn hàng: họ làm, thu gom và giao những gì đơn hàng cần, và có thể tăng tốc khi bạn cho phép."
@@ -5820,8 +5832,8 @@ msgstr "Không cửa hàng nhận: tự thu"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Chưa có cửa hàng: hãy xây ở chợ (Xây dựng, Cửa hàng)."
 
-msgid "No skill points left: one comes with each Town level."
-msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điểm."
+msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
+msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được hai điểm, thêm một từ gói thưởng lớn."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
@@ -7815,8 +7827,8 @@ msgstr "Điểm kỹ năng"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Có điểm kỹ năng để dùng: Thị trấn của bạn → Kỹ năng"
 
-msgid "Skill points: %d  ·  one each Town level"
-msgstr "Điểm kỹ năng: %d · mỗi cấp thị trấn được 1"
+msgid "Skill points: %d  ·  two each Town level"
+msgstr "Điểm kỹ năng: %d  ·  hai điểm mỗi cấp thị trấn"
 
 msgid "Skill tree"
 msgstr "Cây kỹ năng"

@@ -2591,7 +2591,7 @@ func _reason(error: StringName) -> String:
 		&"maxed":
 			return tr("That skill is at its highest rank.")
 		&"no_skill_points":
-			return tr("No skill points left: one comes with each Town level.")
+			return tr("No skill points left: two come with each Town level, one more with a grand reward pack.")
 		&"not_here":
 			return tr("A tree can't grow here: choose open grass.")
 		&"not_enough_materials":
@@ -13343,8 +13343,8 @@ func _show_day_orders() -> void:
 			await Backend.submit(BackendRequest.new(&"daily_new", {}))
 			_day_asking = false
 		d = game.day_orders
-	if int(d.get("fixed_day5", -1)) != int(d.get("day", -2)):  # (D749, D752, D937: an old day's impossible challenge, once a day)
-		d["fixed_day5"] = int(d.get("day", -2))
+	if int(d.get("fixed_day6", -1)) != int(d.get("day", -2)):  # (D1133: again, the smaller targets; D749, D752, D937: an old day's impossible challenge, once a day)
+		d["fixed_day6"] = int(d.get("day", -2))
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])
@@ -13569,27 +13569,8 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 	line.add_child(Icons.amount("star", "%d/%d" % [have, int(t.target)], 26.0, UiStyle.GOOD if have >= int(t.target) else UiPanel.TEXT))
 	line.add_child(Icons.amount("clock", tr("%s left") % OrderRings.time_text(maxi(0, DailyOrders.seconds_left(game))), 26.0, UiPanel.TEXT))
 	w.row(line)
-	w.row(_plain(tr("How to do it"), 11, Color(UiPanel.TEXT, 0.7)))
-	var steps: Array = DAY_STEPS.get(String(t.kind), []).duplicate()
-	if String(t.kind) in ["catch", "catch_rare", "new_fish"]:
-		steps = _fish_plan() + steps  # (D1101: the buttons' order, in words)
-	if String(t.kind) == "gather":
-		# D1102 (the owner: "this task should tip hiring a gathering helper as well"): his finds count for it too
-		steps.append("A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8).")  # i18n
-	for step: Variant in steps:
-		var r := HBoxContainer.new()
-		r.add_theme_constant_override(&"separation", 10)
-		r.add_child(_plain("•", 12, Color("ffd27a")))
-		var words: Label = _wrapped(tr(String(step)), 10, UiPanel.TEXT)
-		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # (D696, the owner: "why does the text wrap for no reason?")
-		r.add_child(words)
-		w.row(r)
-	# D1008 (the owner, on a "sell a good" challenge: "reorder it: tips, where to sell, where to make; remove Get it"):
-	# its ways to get the good are under "Where to make", so no Get it button here
-	if String(t.kind) in ["make_item", "grow_item"]:
-		_needs_first(w, String(t.get("item", "")))  # (D1010: what must be built or planted before it can be made)
-	if String(t.kind) != "sell_item":
-		_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
+	if String(t.kind) == "sell_item":  # (D1133: what is missing first, then its priority, then how)
+		_get_first(w, t, have)
 	var prio_item: ItemData = game.items.get(StringName(String(t.get("item", "")))) as ItemData
 	# (D1009, the owner: "this kind of task (Make 8 Rope) needs the priority tip too": making and growing ones as well)
 	if String(t.kind) in ["sell_item", "make_item", "grow_item"] and prio_item != null:
@@ -13611,14 +13592,41 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 					prio_item = ing
 					words = tr("Made at the stall as it's bought: make its %s a priority, grown or made first") % tr(ing.display_name)
 					break
+		var fish: bool = prio_item.kind == ItemData.Kind.FISH
+		if fish:  # (D1133, the owner: "selling crabs should point to Tetsu": his What to catch is a fish's priority)
+			words = tr("Ask Old Tetsu to catch it: his What to catch list") if _tetsu_hired_any() else tr("Hire Old Tetsu: he catches it for you")
 		var prio_b: Button = UiStyle.button(words + "  →", 11)
-		prio_b.icon = Icons.best("star")
+		prio_b.icon = Icons.best("person" if fish else "star")
 		prio_b.add_theme_constant_override(&"icon_max_width", 22)
 		var prio_tab: int = _prio_tab_of(prio_item)
 		var prio_name: String = tr(prio_item.display_name)
-		prio_b.pressed.connect(func() -> void: open_priority(prio_tab, prio_name))
+		if fish:
+			prio_b.pressed.connect(func() -> void: _go_tetsu_catch())
+		else:
+			prio_b.pressed.connect(func() -> void: open_priority(prio_tab, prio_name))
 		prio_row.add_child(prio_b)
 		w.row(prio_row)
+	w.row(_plain(tr("How to do it"), 11, Color(UiPanel.TEXT, 0.7)))
+	var steps: Array = DAY_STEPS.get(String(t.kind), []).duplicate()
+	if String(t.kind) in ["catch", "catch_rare", "new_fish"]:
+		steps = _fish_plan() + steps  # (D1101: the buttons' order, in words)
+	if String(t.kind) == "gather":
+		# D1102 (the owner: "this task should tip hiring a gathering helper as well"): his finds count for it too
+		steps.append("A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8).")  # i18n
+	for step: Variant in steps:
+		var r := HBoxContainer.new()
+		r.add_theme_constant_override(&"separation", 10)
+		r.add_child(_plain("•", 12, Color("ffd27a")))
+		var words: Label = _wrapped(tr(String(step)), 10, UiPanel.TEXT)
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # (D696, the owner: "why does the text wrap for no reason?")
+		r.add_child(words)
+		w.row(r)
+	# D1008 (the owner, on a "sell a good" challenge: "reorder it: tips, where to sell, where to make; remove Get it"):
+	# its ways to get the good are under "Where to make", so no Get it button here
+	if String(t.kind) in ["make_item", "grow_item"]:
+		_needs_first(w, String(t.get("item", "")))  # (D1010: what must be built or planted before it can be made)
+	if String(t.kind) != "sell_item":
+		_task_goes(w, t)  # (D746, the owner: "clearer: a button to where to go; to buy: the right store, the right section, its card blinking")
 	if String(t.kind) in ["sell_item", "sell_family", "sell_any"]:  # (D987, the owner: "a tip on this kind of task: put the item on sale, it sells faster")
 		var tip_row := HBoxContainer.new()
 		tip_row.add_theme_constant_override(&"separation", 10)
@@ -14225,6 +14233,60 @@ func _shops_panel(w: CatalogWindow, family: String) -> void:
 
 ## D743: where a good is sold: the player's own shops that sell it (each its picture, name and Open: its Setup), else the
 ## kinds of shop that would (built in the market with Build); how many the storehouse has, and how to get more.
+## D1133 (the owner: "selling crabs: it should point to Tetsu and tell to get crabs first"): a sell task whose good the
+## player hasn't enough of (in the storehouse and on the shelves): "First: get N more" with how, and its buttons (a
+## fish: Old Tetsu first, then the waters; a good made or grown: where, and what to build or plant first).
+func _get_first(w: CatalogWindow, t: Dictionary, have: int) -> void:
+	var id: String = String(t.get("item", ""))
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item == null:
+		return
+	var on_shelves: int = 0
+	for store: Variant in game.stock:
+		on_shelves += int((game.stock[store] as Dictionary).get(id, 0))
+	var need: int = int(t.target) - have - game.count(StringName(id)) - on_shelves
+	if need <= 0:
+		return
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	var first_l: Label = UiStyle.label(tr("First"), 10, Color("ffd27a"))
+	first_l.custom_minimum_size = Vector2(66, 0)
+	head.add_child(first_l)
+	var words: Label = _wrapped(tr("Get %d more %s: %s.") % [need, tr(item.display_name), why_short(id)], 11, Color(1.0, 0.82, 0.55))
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(words)
+	w.row(head)
+	if item.kind == ItemData.Kind.FISH:  # (Old Tetsu first, then the waters)
+		_task_goes(w, {"kind": "catch", "item": id, "target": need})
+	else:  # (its Make or Plant buttons are under Where to make more, D1008; here what must come first)
+		_needs_first(w, id)
+
+
+## D1133: is Old Tetsu hired at any part of the market's water?
+func _tetsu_hired_any() -> bool:
+	for part: Variant in game.tetsu:
+		if TownServices.tetsu_hired(game, game.tetsu[part]):
+			return true
+	return false
+
+
+## D1133: to Old Tetsu's What to catch (a hired one), else to hire him.
+func _go_tetsu_catch() -> void:
+	if not _tetsu_hired_any():
+		_go_tetsu(true)
+		return
+	close_window()
+	await _arrive(&"market")
+	var market := places.places.get(&"market") as MarketBase
+	for part: Variant in _tetsu:
+		if game.tetsu.has(part) and TownServices.tetsu_hired(game, game.tetsu[part]) and market != null:
+			open_tetsu(market, String(part))
+			if _window != null and is_instance_valid(_window):
+				_window.show_tab(1)
+			return
+	_go_tetsu()
+
+
 func _where_to_sell(w: CatalogWindow, id: String) -> void:
 	var item: ItemData = game.items.get(StringName(id)) as ItemData
 	if item == null:
@@ -14625,6 +14687,8 @@ func _open_pack(action: StringName, payload: Dictionary, subtitle: String) -> vo
 		for model: Variant in r.data.decor:
 			var e: Dictionary = _entry_for_key(String(model))
 			got.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+		if int(r.data.get("skill", 0)) > 0:  # (D1132: the grand pack's extra skill point, said on the card)
+			got.append(["star", tr("+%d skill point") % int(r.data.skill)])
 		return {"pack": String(r.data.pack), "got": got}
 	await _show_overlay(card, card.closed)
 	_day_sig = ""
@@ -14638,6 +14702,8 @@ func _pack_contents(kind: String) -> Array:
 	var out: Array = [["coin", "%d" % ((500 + lv * 40) * k)], ["kokorozuke", "%d" % [0, 15, 40, 90][k]]]  # (every pack gives some)
 	out.append(["plank", tr("%d materials, %d–%d each") % [2 + k, 3 * k, 5 * k]])
 	out.append(["lantern", tr("%d decorations") % k if k > 1 else tr("1 decoration")])
+	if kind == "grand":  # (D1132)
+		out.append(["star", tr("+%d skill point") % 1])
 	if k == 3:
 		out.append(["land_deed", tr("1 land deed")])
 	return out
@@ -19478,7 +19544,7 @@ func _town_skills(w: CatalogWindow) -> void:
 	var holder := CenterContainer.new()
 	holder.add_child(open_tree)
 	w.row(holder)
-	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
+	w.note(tr("Skill points: %d  ·  two each Town level") % game.skill_points())
 	for b: Array in SKILL_BRANCHES:
 		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
 
@@ -19519,7 +19585,7 @@ func open_skill_tree() -> void:
 
 
 func _skills_title() -> String:
-	return tr("Skills") + "  ·  " + tr("Skill points: %d  ·  one each Town level") % game.skill_points()
+	return tr("Skills") + "  ·  " + tr("Skill points: %d  ·  two each Town level") % game.skill_points()
 
 
 func _fill_skill_tree(view: SkillTreeView) -> void:
