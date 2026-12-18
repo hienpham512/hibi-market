@@ -351,6 +351,9 @@ msgstr "%s ha raggiunto il limite (%d): tolto dalla lista degli aiutanti."
 msgid "%s reward!"
 msgstr "Premio del %s!"
 
+msgid "%s saw how well the town is guarded, bowed and went home."
+msgstr "%s ha visto quanto è ben difesa la città, si è inchinato ed è tornato a casa."
+
 msgid "%s seeds"
 msgstr "Semi di %s"
 
@@ -365,6 +368,9 @@ msgstr "%s inizia a lavorare di notte (alle 19)."
 
 msgid "%s starts work in the morning (5 am)."
 msgstr "%s inizia a lavorare di mattina (alle 5)."
+
+msgid "%s stopped at the %s's edge."
+msgstr "%s si è fermato al bordo: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s ha preso un ordine da %s."
@@ -1260,6 +1266,9 @@ msgstr "In restauro: mancano %s"
 msgid "Bell cricket"
 msgstr "Grillo campanella"
 
+msgid "Bell in %ds"
+msgstr "Campana tra %d s"
+
 msgid "Beloved"
 msgstr "Amato"
 
@@ -1409,6 +1418,9 @@ msgstr "Comprato: ti aspetta in «Posseduti»."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Acquistato: ti aspetta nel magazzino. Posizionalo con Costruisci."
+
+msgid "Brazier"
+msgstr "Braciere"
 
 msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
 msgstr "Spacca le rocce del bosco: pietra, muschio, argilla e minerale di ferro."
@@ -7254,6 +7266,9 @@ msgstr "Riku"
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Riku, l'impiegato comunale, pranza in piedi. Dice che le scartoffie sentono la sua mancanza se si siede."
 
+msgid "Ring the bell"
+msgstr "Suona la campana"
+
 msgid "River nights"
 msgstr "Notti sul fiume"
 
@@ -7698,6 +7713,9 @@ msgstr "Shiba"
 msgid "Shijimi clams"
 msgstr "Vongole shijimi"
 
+msgid "Shimenawa rope gate"
+msgstr "Portale di shimenawa"
+
 msgid "Shio"
 msgstr "Shio"
 
@@ -7811,6 +7829,9 @@ msgstr "Tonnetto striato"
 
 msgid "Small lantern"
 msgstr "Lanterna piccola"
+
+msgid "Small shrine"
+msgstr "Piccolo santuario"
 
 msgid "Small tree"
 msgstr "Alberello"
@@ -8412,6 +8433,9 @@ msgstr "Bancarella del tè"
 msgid "Teach night fishing"
 msgstr "Insegna la pesca notturna"
 
+msgid "Temple"
+msgstr "Tempio"
+
 msgid "Temple hill"
 msgstr "Collina del tempio"
 
@@ -8465,6 +8489,9 @@ msgstr "Quell'abilità è al grado massimo."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Quel negozio ha tutti i venditori possibili: miglioralo per averne di più."
+
+msgid "The %s dazzles %s: it stops a while."
+msgstr "%s abbaglia %s: si ferma un po'."
 
 msgid "The %s got away with %d goods."
 msgstr "%s è scappato con %d merci."
@@ -8825,6 +8852,9 @@ msgstr "La casa da tè"
 
 msgid "The temple bell"
 msgstr "La campana del tempio"
+
+msgid "The temple bell pushes the giant back (it does not fill its meter)"
+msgstr "La campana del tempio respinge il gigante (non riempie il suo indicatore)"
 
 msgid "The temple gate"
 msgstr "La porta del tempio"
@@ -9572,6 +9602,9 @@ msgstr "Guarda di fronte"
 
 msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
 msgstr "Guarda il posto di fronte: il banco, il venditore, la fila, le lanterne. Resta quanto vuoi; Indietro torna alla vista del mercato."
+
+msgid "Watchtower"
+msgstr "Torre di guardia"
 
 msgid "Water"
 msgstr "Acqua"

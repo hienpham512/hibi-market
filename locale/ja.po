@@ -351,6 +351,9 @@ msgstr "%sが上限（%d）に達しました：手伝いの優先から外れ�
 msgid "%s reward!"
 msgstr "%sのごほうび！"
 
+msgid "%s saw how well the town is guarded, bowed and went home."
+msgstr "%sは町の守りの固さを見て、お辞儀をして帰っていった。"
+
 msgid "%s seeds"
 msgstr "%sの種"
 
@@ -365,6 +368,9 @@ msgstr "%sは夜（午後7時）から働きます。"
 
 msgid "%s starts work in the morning (5 am)."
 msgstr "%sは朝（午前5時）から働きます。"
+
+msgid "%s stopped at the %s's edge."
+msgstr "%sは%sの結界の手前で止まった。"
 
 msgid "%s took an order from %s."
 msgstr "%s が %s から注文を受けました。"
@@ -1260,6 +1266,9 @@ msgstr "修復中：残り%s"
 msgid "Bell cricket"
 msgstr "鈴虫"
 
+msgid "Bell in %ds"
+msgstr "鐘まで%d秒"
+
 msgid "Beloved"
 msgstr "皆に愛される"
 
@@ -1409,6 +1418,9 @@ msgstr "購入しました：「持ち物」に入っています。"
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "購入しました：倉庫に入っています。建築で置きましょう。"
+
+msgid "Brazier"
+msgstr "篝火"
 
 msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
 msgstr "森の岩を砕く：石・苔・粘土・鉄鉱石。"
@@ -7254,6 +7266,9 @@ msgstr "陸"
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "町役場の陸は立ったままお昼を食べます。座ると書類がさみしがるのだそうです。"
 
+msgid "Ring the bell"
+msgstr "鐘を鳴らす"
+
 msgid "River nights"
 msgstr "川の夜"
 
@@ -7698,6 +7713,9 @@ msgstr "柴犬"
 msgid "Shijimi clams"
 msgstr "しじみ"
 
+msgid "Shimenawa rope gate"
+msgstr "しめ縄の門"
+
 msgid "Shio"
 msgstr "汐"
 
@@ -7811,6 +7829,9 @@ msgstr "カツオ"
 
 msgid "Small lantern"
 msgstr "小さな石灯籠"
+
+msgid "Small shrine"
+msgstr "小さな祠"
 
 msgid "Small tree"
 msgstr "小さな木"
@@ -8412,6 +8433,9 @@ msgstr "お茶の屋台"
 msgid "Teach night fishing"
 msgstr "夜釣りを教える"
 
+msgid "Temple"
+msgstr "お寺"
+
 msgid "Temple hill"
 msgstr "寺の丘"
 
@@ -8465,6 +8489,9 @@ msgstr "このスキルは最高ランクです。"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
+
+msgid "The %s dazzles %s: it stops a while."
+msgstr "%sの光に%sは目がくらみ、しばらく立ち止まる。"
 
 msgid "The %s got away with %d goods."
 msgstr "%sは%d個の品を持って逃げた。"
@@ -8825,6 +8852,9 @@ msgstr "茶屋"
 
 msgid "The temple bell"
 msgstr "お寺の鐘"
+
+msgid "The temple bell pushes the giant back (it does not fill its meter)"
+msgstr "お寺の鐘で大妖怪を押し返す（満足度は増えません）"
 
 msgid "The temple gate"
 msgstr "お寺の門"
@@ -9572,6 +9602,9 @@ msgstr "正面から見る"
 
 msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
 msgstr "お店を正面から眺めましょう。カウンター、売り子、行列、ちょうちん。好きなだけどうぞ。「戻る」で市の眺めに戻ります。"
+
+msgid "Watchtower"
+msgstr "見張り櫓"
 
 msgid "Water"
 msgstr "水"

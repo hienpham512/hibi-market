@@ -14,7 +14,7 @@ const ROUND_POINTS: int = 6
 const RETARGET: float = 0.3
 const GIVE_UP_DISTANCE: float = 1.6  # (× the post's radius: a chaser left this far behind goes back to its rounds)
 const AFTER_CATCH: float = 3.5
-const RING_COLOUR: Color = Color(1.0, 0.82, 0.45, 0.32)
+const RING_COLOUR: Color = Color(0.45, 0.66, 1.0, 0.36)  # (D1131: blue for guards, gold for shrines and temples)
 
 var event: Node  # (ThiefEvent)
 var guards: Dictionary = {}  # staff key -> MarketCharacter

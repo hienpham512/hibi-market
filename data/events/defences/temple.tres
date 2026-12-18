@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DefenceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/defence_data.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"temple"
+display_name = "Temple"
+kind = &"temple"
+pieces = PackedStringArray("ruin_temple")
+radius = 11.0
+keep_out = true
+bell = true

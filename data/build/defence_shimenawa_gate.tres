@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"defence_shimenawa_gate"
+display_name = "Shimenawa rope gate"
+category = 9
+size = Vector2i(3, 1)
+models = PackedStringArray("res://assets/models/world/defence_shimenawa_gate_a.glb")
+cost = 360
+unlock_level = 8
+cells = PackedStringArray("land")
+atmosphere = 3
+icon = "catalog_defence_shimenawa_gate_a"
+on_water = false
+sits_on = PackedStringArray("ground", "path")
+base = Vector2(2.9, 0.4)
+tags = PackedStringArray("shrine", "defence")

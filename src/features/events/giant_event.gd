@@ -43,7 +43,13 @@ var _grow: float = 1.0  # (D1128: Mikoshi-nyūdō's height now, times its size)
 var _landed: String = ""  # (D1128: the stall Ōgama hops to)
 var _hopping: bool = false
 var _step_in: float = 0.0  # (heavy footsteps: the camera shakes a little)
-var _ice: Dictionary = {}  # (D1128: store -> its frost sign, while Yuki-nyūdō's freeze lasts)
+var _ice: Dictionary = {}
+var _defs: Array[Dictionary] = []  # (D1131: the defences standing, refreshed each second)
+var _hit: Dictionary = {}  # (defence uids that already stopped it this visit)
+var _stunned_until: float = -1.0
+var _base_pace: float = 1.0
+var _defended: bool = false
+var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)  # (D1128: store -> its frost sign, while Yuki-nyūdō's freeze lasts)
 
 
 func _process(delta: float) -> void:
@@ -69,6 +75,9 @@ func _step() -> void:
 		await Backend.submit(BackendRequest.new(&"giant_tidy", {}))
 		_busy = false
 		return
+	_defs = GiantRules.placed_defences(game)  # (D1131: the defences, and in build mode their rings, at any level)
+	_show_rings()
+	_refresh_bell()
 	if game.level < cfg.giant_level and not (test_any_level and OS.is_debug_build()):
 		return
 	var plan: Dictionary = GiantRules.tonight(game)
@@ -86,7 +95,8 @@ func _step() -> void:
 		_told_dusk = day
 		_dusk_notice(g, plan)
 	# (a game minute is a real second: MARKET_SECONDS 1440)
-	if game.now() >= int(plan.from) - int(cfg.giant_warn_minutes) and game.now() < int(plan.from) and _told_near != day:
+	var warn: int = int(cfg.giant_warn_minutes + GiantRules.watch(game).x)  # (D1131: watchtowers warn earlier)
+	if game.now() >= int(plan.from) - warn and game.now() < int(plan.from) and _told_near != day:
 		_told_near = day
 		_near_notice(g)
 	var market := _market()
@@ -163,6 +173,13 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 				_landed = String(full.id)
 				_centre = full.position
 	_edge = _far_edge(market, _centre)
+	_hit = {}
+	_stunned_until = -1.0
+	_defended = int(r.data.get("strength", 1)) == 0 and not g.never_loss \
+		and GiantRules.defence_score(play.game, g) >= ThiefRules.config().defended_score
+	if _defended:  # (D1131: a calm night in a defended town: it stops at the edge, bows and goes)
+		_centre = _edge.lerp(_centre, 0.18)
+		_landed = ""
 	var c := MarketCharacter.new()
 	c.name = "Giant_%s" % g.id
 	c.model_scene = cast.model
@@ -171,6 +188,7 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	c.lighting = market.lighting
 	c.walk_speed = cast.walk_speed_m_s * sqrt(SIZE)
 	c.pace = MarketCharacter.WALK_PACE * g.pace
+	_base_pace = c.pace
 	c.pause_seconds = 0.0
 	c.still_face = cast.still_face
 	c.shadow_size = 0.42 * cast.height_m * SIZE
@@ -212,7 +230,7 @@ func _far_edge(market: MarketBase, mid: Vector3) -> Vector3:
 	var far: float = 0.0
 	for w: Vector2 in market.layout.walk_points:
 		var d: float = w.distance_to(Vector2(mid.x, mid.z))
-		if d > far and d < 45.0:
+		if d > far and d < 45.0 + GiantRules.watch(play.game).y:  # (D1131: watchtowers: it comes in farther out)
 			far = d
 			best = Vector3(w.x, 0, w.y)
 	return best
@@ -249,10 +267,25 @@ func _animate(delta: float) -> void:
 		if _step_in <= 0.0:
 			_step_in = 1.1 if data.behaviour != &"hops_onto_stalls" else 99.0
 			_shake(0.05)
+	if phase == Phase.WALK:
+		if _time < _stunned_until:
+			return
+		if _stunned_until > 0.0:  # (the stop is over: on it goes)
+			_stunned_until = -1.0
+			if _landed.is_empty():
+				_walk_to(_centre)
+		if _defences_stop():
+			return
 	match phase:
 		Phase.WALK:
 			if not _landed.is_empty() and not _hopping and not _arrived(_centre):
 				_hop_toward(_centre)
+			if _arrived(_centre) and not _hopping and _defended:
+				giant.walk(PackedVector3Array())
+				giant.play_action(&"wave")  # (it bows and goes)
+				phase = Phase.HAPPY
+				_end("defended")
+				return
 			if _arrived(_centre) and not _hopping:
 				giant.walk(PackedVector3Array())
 				if not _landed.is_empty():  # (Ōgama sits up on its stall's roof)
@@ -273,6 +306,7 @@ func _show_bar() -> void:
 		CustomerBook.portrait(StringName(String(data.character))))
 	bar.connect(&"picked", func(_id: String) -> void: _refresh_bar())
 	bar.connect(&"feed_pressed", _feed_all)
+	bar.connect(&"bell_pressed", _ring_bell)
 	_refresh_bar()
 
 
@@ -417,6 +451,9 @@ func _end(how: String) -> void:
 				giant.play_action(&"wave")
 			await get_tree().create_timer(1.5).timeout
 			play.notify("giant", tr("%s ate its fill and goes home happy.") % g_name)
+		"defended":
+			play.notify("giant", tr("%s saw how well the town is guarded, bowed and went home.") % g_name)
+			_reward_pack(r.data.get("got", []), g_name)
 		"rampage":
 			var n: int = 0
 			for store: Variant in (r.data.get("lost", {}) as Dictionary):
@@ -570,3 +607,117 @@ func _thaw() -> void:
 			if sign != null and is_instance_valid(sign):
 				sign.queue_free()
 			_ice.erase(store)
+
+
+# --- D1131: the defences -----------------------------------------------------------------------------------------------
+
+## While it walks: a shrine's, a temple's or a rope gate's circle stops it at its edge (it stands there: its patience
+## runs, the stalls in the circle are safe); a lantern or a brazier slows it, and one it is weak to stops it a while
+## (once each). Bakekujira floats over everything. True when it was stopped now.
+func _defences_stop() -> bool:
+	if data.never_loss or _defs.is_empty():
+		giant.pace = _base_pace
+		return false
+	var at := Vector2(giant.position.x, giant.position.z)
+	var factor: float = 1.0
+	for e: Dictionary in _defs:
+		var def: DefenceData = e.def
+		var d: float = (e.at as Vector2).distance_to(at)
+		if def.keep_out and d <= def.radius + 0.8:
+			giant.walk(PackedVector3Array())
+			giant.play_action(&"look_around")
+			_hopping = false
+			phase = Phase.CENTRE
+			_at_centre_since = _time
+			if not _hit.has(String(e.uid)):
+				_hit[String(e.uid)] = true
+				play.hud.toast(tr("%s stopped at the %s's edge.") % [tr(data.display_name), tr(def.display_name)])
+			return true
+		if def.slow < 1.0 and d <= def.radius:
+			if data.weaknesses.has(String(def.kind)) and def.stun_seconds > 0.0 and not _hit.has(String(e.uid)):
+				_hit[String(e.uid)] = true
+				_stunned_until = _time + def.stun_seconds
+				giant.walk(PackedVector3Array())
+				giant.play_action(&"look_around")
+				play.hud.toast(tr("The %s dazzles %s: it stops a while.") % [tr(def.display_name), tr(data.display_name)])
+				return true
+			factor = minf(factor, def.slow)
+	giant.pace = _base_pace * factor
+	return false
+
+
+## The temple bell (giant_bell): a strong push away from the middle, a short stop, its patience anew.
+func _ring_bell() -> void:
+	if giant == null or (phase != Phase.WALK and phase != Phase.CENTRE) or _busy:
+		return
+	_busy = true
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_bell", {}))
+	_busy = false
+	if not r.accepted:
+		_refresh_bell()
+		return
+	play._sound(&"bell")
+	_shake(0.08)
+	var away: Vector3 = giant.position - _centre
+	away.y = 0.0
+	if away.length() < 0.1:
+		away = _edge - _centre
+	giant.walk(PackedVector3Array())
+	giant.float_height = data.float_m
+	var to: Vector3 = giant.position + away.normalized() * float(r.data.push)
+	giant.create_tween().tween_property(giant, "position", to, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	giant.play_action(&"look_around")
+	_hopping = false
+	phase = Phase.WALK
+	_stunned_until = _time + float(r.data.stun) + 0.6
+	_at_centre_since = -1.0
+	_refresh_bell()
+
+
+func _refresh_bell() -> void:
+	if bar == null or not is_instance_valid(bar) or play.game.giant.is_empty():
+		return
+	var cfg: EventsConfig = ThiefRules.config()
+	var wait: int = int(play.game.giant.get("bell_at", -cfg.bell_cooldown)) + cfg.bell_cooldown - play.game.now()
+	bar.call(&"set_bell", GiantRules.has_bell(play.game) and not data.never_loss, maxi(0, wait))
+
+
+## In build mode, the circles no giant enters (shrines, temples, rope gates) as gold rings on the ground.
+func _show_rings() -> void:
+	var market := _market()
+	var show: bool = market != null and play.places.current == &"market" and MarketCharacter.hidden_for_build
+	var want: Dictionary = {}
+	if show:
+		for e: Dictionary in _defs:
+			if (e.def as DefenceData).keep_out:
+				want[String(e.uid)] = e
+	for uid: Variant in _rings.keys():
+		if not want.has(uid):
+			var m := _rings[uid] as Node
+			if m != null and is_instance_valid(m):
+				m.queue_free()
+			_rings.erase(uid)
+	for uid: Variant in want:
+		if _rings.has(uid) and is_instance_valid(_rings[uid]):
+			continue
+		var e: Dictionary = want[uid]
+		var r: float = (e.def as DefenceData).radius
+		var ring := MeshInstance3D.new()
+		var torus := TorusMesh.new()
+		torus.inner_radius = r - 0.2
+		torus.outer_radius = r + 0.2
+		torus.rings = 64
+		torus.ring_segments = 6
+		ring.mesh = torus
+		ring.scale = Vector3(1.0, 0.15, 1.0)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color = Color(1.0, 0.78, 0.28, 0.4)
+		mat.no_depth_test = true
+		ring.material_override = mat
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var at: Vector2 = e.at
+		ring.position = Vector3(at.x, 0.14, at.y)
+		market.add_child(ring)
+		_rings[uid] = ring

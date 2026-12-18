@@ -34,3 +34,9 @@ extends Resource
 @export var giant_warn_minutes: float = 30.0
 ## Real seconds it may sit in the market's middle unfed before the stalls round it suffer.
 @export var giant_patience: int = 60
+## D1131: the defences. A calm night in a town with this many defences the giant is weak to ends by itself (it bows
+## at the edge and goes, a small reward); the temple bell's push (metres), its stun (s), its cooldown (real s).
+@export var defended_score: int = 3
+@export var bell_push: float = 6.0
+@export var bell_stun: float = 4.0
+@export var bell_cooldown: int = 120

@@ -11321,3 +11321,27 @@ the game: the owner was playing.
 For the owner's tests: the F8 panel has a button for each of the six giants (it comes now, whatever the season,
 weather or moon), and in debug builds the panel brings one below Town level 8 too (a test plan when the rules plan
 none). Release builds are unchanged.
+
+## D1131 — Phase 3: the defences against the giant spirits (18 Dec 2026)
+The owner: "continue" (docs/requests/market-event-01.md Phase 3). Data-driven: DefenceData (data/events/defences/)
+names the build pieces that are each defence; each giant lists the kinds it is weak to (GiantData.weaknesses:
+Daidarabotchi temple and shrines, Mikoshi-nyūdō temple and lanterns, Umibōzu the rope gate, Ōgama lanterns,
+Yuki-nyūdō braziers and the temple; Bakekujira none).
+- Small shrine (the mini shrine, the Inari shrine): no giant enters its 6 m circle; the stalls inside are safe from a
+  rampage. Temple (the old temple): an 11 m circle, and its bell. Shimenawa rope gate (new, 360 coins, Town level 8):
+  a 3.5 m circle across a path. A giant reaching a circle stops at its edge and stands there (its patience runs).
+- Stone lanterns (small, tall, tōrō, lantern post): slow a giant ×0.6 within 4 m; one weak to them stops 6 s (once
+  each). Brazier (new, 240 coins, Town level 8): ×0.7 within 6 m, a weak giant stops 5 s; stalls in its warmth never
+  freeze and frozen ones thaw.
+- Watchtower (the bansho and guard posts): each warns 15 game minutes earlier (at most 60) and the giant comes in 8 m
+  farther out (at most 24).
+- Temple bell: a button on the giant bar while a temple stands: giant_bell, a 6 m push and a 4 s stop, its patience
+  anew, 120 s cooldown; it never fills the meter; Bakekujira is never pushed.
+- Defended town: on a calm night, with 3 or more defences the giant is weak to, it walks a little way in, bows and
+  goes (giant_end "defended"): one reward roll at half.
+- Build mode: gold rings for the circles no giant enters, blue for the guard posts' areas (were gold).
+- Models: defence_brazier_a (a kagaribi: three tied legs, an iron basket, split logs, glowing flames lit at night, a
+  stone ring) and defence_shimenawa_gate_a (cedar posts, a three-strand straw rope, shide papers, tassels), in
+  tools/blender/real_props.py; shop pictures rendered in Blender. The Chinese font subset gained 瞭 and 篝.
+Not built: the temple's bigger circle when upgraded (the old temple has one level), the camera for the bell on the
+temple itself (it is on the giant bar). Tests: 505 pass; the giant scenes are parse-checked, not yet seen in game.

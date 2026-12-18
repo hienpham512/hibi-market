@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DefenceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/defence_data.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"watchtower"
+display_name = "Watchtower"
+kind = &"watchtower"
+pieces = PackedStringArray("bansho", "guard_post")
+radius = 0.0
+warn_minutes = 15.0
+spawn_farther = 8.0

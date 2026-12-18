@@ -2013,6 +2013,104 @@ def thatch_fringe_strip():
     return finish("thatch_fringe_strip")
 
 
+# --- D1131: the market's defences against the giant spirits (docs/requests/market-event-01.md Phase 3) -------------
+def defence_brazier_a():
+    """A kagaribi brazier: three pale wooden legs crossed and tied with rope a little above the middle, an iron
+    basket of bands and hoops on top (each band its own rust), split logs heaped in it, charred at the top, a ring of
+    stones round the feet against sparks. The fire itself is the game's (lights and sparks)."""
+    k.reset()
+    rnd = random.Random(1131)
+    legs = shades("WoodLeg", WOOD, rnd, 3, 0.05)
+    tie = 1.0
+    for i in range(3):
+        a = i / 3 * math.tau + 0.3
+        foot = Vector((math.cos(a) * 0.42, math.sin(a) * 0.42, 0.0))
+        top = Vector((-math.cos(a) * 0.16, -math.sin(a) * 0.16, 1.32))
+        st.tube("WoodLeg", [tuple(foot), tuple(foot.lerp(top, 0.5)), tuple(top)], [0.04, 0.036, 0.032], rnd.choice(legs), ring=8, per=1)
+    rope_ring("Rope", (0, 0, 0), 0.075, 0.018, k.mat("Rope", STRAW_OLD), z=tie)
+    rope_ring("Rope", (0, 0, 0), 0.07, 0.016, k.mat("Rope", STRAW_OLD), z=tie + 0.05)
+    irons = [k.mat("IronBasket", jit(IRON, rnd, 0.05)) for _ in range(3)]
+    rust = k.mat("IronRust", (0.42, 0.26, 0.18))
+    for z, r in ((1.18, 0.2), (1.32, 0.26), (1.46, 0.3)):  # (open hoops, the fire seen through them)
+        ring = [(math.cos(i / 28 * math.tau) * r, math.sin(i / 28 * math.tau) * r, z) for i in range(29)]
+        st.tube("IronBasket", ring, [0.014] * len(ring), rnd.choice(irons), ring=5, per=1)
+    for i in range(10):
+        a = i / 10 * math.tau
+        st.tube("IronBasket", [(math.cos(a) * 0.2, math.sin(a) * 0.2, 1.17), (math.cos(a) * 0.26, math.sin(a) * 0.26, 1.32),
+                               (math.cos(a) * 0.31, math.sin(a) * 0.31, 1.48)], [0.011, 0.011, 0.011],
+                rust if i % 4 == 0 else rnd.choice(irons), ring=4, per=1)
+    barks = shades("LogBark", BARK, rnd, 3, 0.05)
+    ends = shades("LogEnd", END_GRAIN, rnd, 3, 0.05)
+    char = k.mat("LogCharred", (0.12, 0.10, 0.09))
+    for i in range(11):  # (split logs leaning in a cone, as a fire is laid)
+        a = i / 11 * math.tau + rnd.uniform(-0.15, 0.15)
+        base = Vector((math.cos(a) * rnd.uniform(0.2, 0.25), math.sin(a) * rnd.uniform(0.2, 0.25), 1.22))
+        tip = Vector((math.cos(a + 2.4) * 0.04, math.sin(a + 2.4) * 0.04, rnd.uniform(1.62, 1.74)))
+        log("LogSplit", tuple(base), tuple(tip), rnd.uniform(0.03, 0.045), rnd.choice(barks) if i % 3 else char, rnd.choice(ends), rnd)
+    do.ecyl("Embers", 0.2, 0.04, (0, 0, 1.22), k.mat("Embers", (0.95, 0.42, 0.12), glow=True), verts=16)
+    flames = [k.mat("FireFlame", c, glow=True) for c in ((1.0, 0.56, 0.16), (1.0, 0.74, 0.3))]
+    for i in range(7):  # (flame tongues licking up between the logs: lit at night, the light's point)
+        a = i / 7 * math.tau + rnd.uniform(-0.2, 0.2)
+        r0 = rnd.uniform(0.04, 0.13)
+        base = Vector((math.cos(a) * r0, math.sin(a) * r0, 1.3))
+        h = rnd.uniform(0.32, 0.55)
+        tip = base + Vector((rnd.uniform(-0.05, 0.05), rnd.uniform(-0.05, 0.05), h))
+        st.tube("FireFlame", [tuple(base), tuple(base.lerp(tip, 0.45) + Vector((0.02, 0, 0))), tuple(tip)],
+                [rnd.uniform(0.06, 0.08), 0.05, 0.004], flames[i % 2], ring=6, per=1)
+    stones = shades("StoneRing", STONE, rnd, 4, 0.06)
+    for i in range(18):  # (river stones touching, each its own size)
+        a = i / 18 * math.tau + rnd.uniform(-0.05, 0.05)
+        rock("StoneRing", (rnd.uniform(0.2, 0.26), rnd.uniform(0.17, 0.22), rnd.uniform(0.1, 0.14)),
+             (math.cos(a) * 0.6, math.sin(a) * 0.6, 0.04), rnd.choice(stones), rnd, sink=0.3, detail=2)
+    do.ecyl("Ash", 0.5, 0.01, (0, 0, 0.005), k.mat("Ash", (0.30, 0.28, 0.26)), verts=24)
+    return finish("defence_brazier_a")
+
+
+def defence_shimenawa_gate_a():
+    """A shimenawa rope gate over a path: two unpainted cedar posts on stone footings, a thick twisted straw rope
+    sagging between them (thickest in the middle, tapering to the posts, bound at each end), white zigzag shide papers
+    and straw tassels hanging from it."""
+    k.reset()
+    rnd = random.Random(1132)
+    posts = shades("WoodPost", (0.66, 0.52, 0.38), rnd, 2, 0.04)
+    stones = shades("StoneFooting", STONE, rnd, 2, 0.05)
+    span = 1.3
+    for sx in (-span, span):
+        k.box("StoneFooting", (0.3, 0.3, 0.16), (sx, 0, 0.08), rnd.choice(stones), bevel=0.03, segments=1)
+        do.ecyl("WoodPost", 0.085, 2.3, (sx, 0, 1.31), rnd.choice(posts), verts=12)
+        do.ecyl("WoodPostCap", 0.095, 0.05, (sx, 0, 2.48), k.mat("CopperCap", (0.40, 0.56, 0.48)), verts=12)
+    straw = [k.mat("StrawRope", jit(STRAW, rnd, 0.05)) for _ in range(3)]
+    n = 24
+    for s in range(3):  # (three strands twisted round each other)
+        pts, rad = [], []
+        for i in range(n + 1):
+            t = i / n
+            x = -span + t * 2 * span
+            sag = 0.32 * math.sin(math.pi * t)
+            thick = 0.05 + 0.08 * math.sin(math.pi * t)
+            a = t * 9 * math.pi + s * math.tau / 3
+            pts.append((x, math.cos(a) * thick * 0.55, 2.05 - sag + math.sin(a) * thick * 0.55))
+            rad.append(thick * 0.62)
+        st.tube("StrawRope", pts, rad, straw[s], ring=8, per=1)
+    for sx in (-span, span):
+        rope_ring("Rope", (sx, 0, 0), 0.1, 0.014, k.mat("Rope", STRAW_OLD), z=2.05)
+    paper = k.mat("PaperShide", (0.98, 0.97, 0.94))
+    for i, t in enumerate((0.25, 0.5, 0.75)):
+        x = -span + t * 2 * span
+        z = 2.05 - 0.32 * math.sin(math.pi * t) - 0.1
+        for j in range(4):  # (the shide zigzag: four steps)
+            do.ebox("PaperShide", (0.1, 0.006, 0.09), (x + (0.025 if j % 2 else -0.025), -0.08, z - j * 0.085), paper,
+                    rot=(0, 0, 0), segments=1)
+    for t in (0.375, 0.625):  # (straw tassels between the papers)
+        x = -span + t * 2 * span
+        top = 2.05 - 0.32 * math.sin(math.pi * t) - 0.08
+        for _ in range(16):
+            dx = rnd.uniform(-0.04, 0.04)
+            strand("StrawTassel", (x + dx, -0.02, top), (x + dx * 1.6, -0.02 + rnd.uniform(-0.02, 0.02), top - rnd.uniform(0.28, 0.36)),
+                   0.006, rnd.choice(straw), 0.02, rnd)
+    return finish("defence_shimenawa_gate_a")
+
+
 def finish(name, vertex_colours=False):
     st.finish(name, OUT)
     path = os.path.join(OUT, name + ".glb")
@@ -2035,7 +2133,7 @@ PROPS = {f.__name__: f for f in (tatefuda_rent_a, fence_wood_short_a, farm_hay_b
                                   water_mooring_post_a, lawn_flowers_a, lawn_mushrooms_a, lawn_reeds_a, lawn_stone_a,
                                   farm_kura_storehouse, farm_water_wheel, farm_order_board, gate_small_a, boardwalk_a,
                                   pier_straight_a, pier_end_platform, fence_plaster_wall_a, fence_stone_wall_a,
-                                  thatch_fringe_strip)}
+                                  thatch_fringe_strip, defence_brazier_a, defence_shimenawa_gate_a)}
 # (shrine_komainu_pair is not built: made of blobs it read as a poodle, not a carved guardian; it needs a sculpted
 # model, D207. The function stays as a start.)
 

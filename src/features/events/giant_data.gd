@@ -40,6 +40,9 @@ extends Resource
 @export var loss_stalls: int = 3
 ## D1128: the stalls it takes from first (a goods family: Umibōzu "fish"; "" the fullest), from the stall it landed on
 ## (Ōgama), or never any loss (Bakekujira: only calmed, never pushed).
+## D1131: the defence kinds it is weak to (DefenceData.kind): stopped a while by them, and they count toward a
+## defended town (EventsConfig.defended_score).
+@export var weaknesses: PackedStringArray = []
 @export var loss_family: String = ""
 @export var loss_landed: bool = false
 @export var never_loss: bool = false

@@ -20,3 +20,4 @@ rewards = Array[Dictionary]([{"kind": "item", "id": "pearl", "min": 1, "max": 2,
 needs_sea = true
 loss_family = "fish"
 reward_rolls = 2
+weaknesses = PackedStringArray("shimenawa")

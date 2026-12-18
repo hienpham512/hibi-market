@@ -19,3 +19,4 @@ hunger = 22.0
 rewards = Array[Dictionary]([{"kind": "item", "id": "marimo", "min": 1, "max": 2, "weight": 3}, {"kind": "rare_seed", "min": 1, "max": 2, "weight": 3}, {"kind": "kokorozuke", "min": 2, "max": 4, "weight": 3}, {"kind": "coins", "min": 60, "max": 120, "weight": 2}])
 loss_landed = true
 reward_rolls = 2
+weaknesses = PackedStringArray("lantern")

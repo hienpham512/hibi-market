@@ -21,3 +21,4 @@ rewards = Array[Dictionary]([{"kind": "kokorozuke", "min": 2, "max": 5, "weight"
 reward_rolls = 2
 loss_share = Vector2(0.05, 0.1)
 loss_stalls = 3
+weaknesses = PackedStringArray("temple", "shrine")

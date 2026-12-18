@@ -351,6 +351,9 @@ msgstr "%s đã đạt giới hạn (%d): bỏ khỏi danh sách ưu tiên của
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
 
+msgid "%s saw how well the town is guarded, bowed and went home."
+msgstr "%s thấy thị trấn được canh giữ chặt chẽ, cúi chào rồi về nhà."
+
 msgid "%s seeds"
 msgstr "Hạt giống %s"
 
@@ -365,6 +368,9 @@ msgstr "%s bắt đầu làm việc vào ban đêm (7 giờ tối)."
 
 msgid "%s starts work in the morning (5 am)."
 msgstr "%s bắt đầu làm việc vào buổi sáng (5 giờ sáng)."
+
+msgid "%s stopped at the %s's edge."
+msgstr "%s dừng lại ở rìa: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s đã nhận đơn của %s."
@@ -1260,6 +1266,9 @@ msgstr "Đang sửa: còn %s"
 msgid "Bell cricket"
 msgstr "Dế chuông"
 
+msgid "Bell in %ds"
+msgstr "Chuông sau %d giây"
+
 msgid "Beloved"
 msgstr "Được yêu mến"
 
@@ -1409,6 +1418,9 @@ msgstr "Đã mua: món này nằm trong mục “Đang có”."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Đã mua: đang chờ trong kho. Đặt nó bằng Xây dựng."
+
+msgid "Brazier"
+msgstr "Lò lửa"
 
 msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
 msgstr "Đập đá trong rừng: đá, rêu, đất sét và quặng sắt."
@@ -7254,6 +7266,9 @@ msgstr "Riku"
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Riku, viên thư ký thị trấn, ăn trưa đứng. Anh bảo hễ ngồi xuống là giấy tờ nhớ anh ngay."
 
+msgid "Ring the bell"
+msgstr "Gõ chuông"
+
 msgid "River nights"
 msgstr "Những đêm bên sông"
 
@@ -7698,6 +7713,9 @@ msgstr "Shiba"
 msgid "Shijimi clams"
 msgstr "Nghêu shijimi"
 
+msgid "Shimenawa rope gate"
+msgstr "Cổng dây shimenawa"
+
 msgid "Shio"
 msgstr "Shio"
 
@@ -7811,6 +7829,9 @@ msgstr "Cá ngừ vằn"
 
 msgid "Small lantern"
 msgstr "Đèn đá nhỏ"
+
+msgid "Small shrine"
+msgstr "Miếu nhỏ"
 
 msgid "Small tree"
 msgstr "Cây nhỏ"
@@ -8412,6 +8433,9 @@ msgstr "Sạp trà"
 msgid "Teach night fishing"
 msgstr "Dạy câu đêm"
 
+msgid "Temple"
+msgstr "Chùa"
+
 msgid "Temple hill"
 msgstr "Đồi chùa"
 
@@ -8465,6 +8489,9 @@ msgstr "Kỹ năng này đã ở bậc cao nhất."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
+
+msgid "The %s dazzles %s: it stops a while."
+msgstr "%s làm %s chói mắt: nó dừng lại một lúc."
 
 msgid "The %s got away with %d goods."
 msgstr "%s đã chạy thoát với %d món hàng."
@@ -8825,6 +8852,9 @@ msgstr "Quán trà"
 
 msgid "The temple bell"
 msgstr "Chuông chùa"
+
+msgid "The temple bell pushes the giant back (it does not fill its meter)"
+msgstr "Chuông chùa đẩy lùi yêu quái khổng lồ (không làm đầy thanh hài lòng)"
 
 msgid "The temple gate"
 msgstr "Cổng chùa"
@@ -9572,6 +9602,9 @@ msgstr "Xem từ phía trước"
 
 msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
 msgstr "Ngắm quầy từ phía trước: quầy hàng, người bán, hàng chờ, đèn lồng. Ở lại bao lâu tùy thích; Quay lại để về khung cảnh chợ."
+
+msgid "Watchtower"
+msgstr "Tháp canh"
 
 msgid "Water"
 msgstr "Nước"

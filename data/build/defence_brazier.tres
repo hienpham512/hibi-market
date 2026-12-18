@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"defence_brazier"
+display_name = "Brazier"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/defence_brazier_a.glb")
+cost = 240
+unlock_level = 8
+cells = PackedStringArray("land")
+atmosphere = 2
+icon = "catalog_defence_brazier_a"
+on_water = false
+sits_on = PackedStringArray("ground", "path")
+base = Vector2(1.3, 1.3)
+tags = PackedStringArray("shrine", "defence")

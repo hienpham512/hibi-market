@@ -7,6 +7,7 @@ extends CanvasLayer
 
 signal picked(item: String)
 signal feed_pressed
+signal bell_pressed  # (D1131: the temple bell)
 
 const COLOUR: Color = Color(0.62, 0.46, 0.84)
 
@@ -16,6 +17,7 @@ var _items: HBoxContainer
 var _feed: Button
 var _selected: String = ""
 var _title: Label
+var _bell: Button
 
 
 func _ready() -> void:
@@ -82,6 +84,13 @@ func _ready() -> void:
 	_feed.tooltip_text = tr("Give it enough at once (favourites first)")
 	_feed.pressed.connect(func() -> void: feed_pressed.emit())
 	trow.add_child(_feed)
+	_bell = UiStyle.button(tr("Ring the bell"), 12)  # (D1131: a temple standing: a strong push, a long cooldown)
+	_bell.focus_mode = Control.FOCUS_NONE
+	_bell.icon = Icons.best("bell")
+	_bell.tooltip_text = tr("The temple bell pushes the giant back (it does not fill its meter)")
+	_bell.pressed.connect(func() -> void: bell_pressed.emit())
+	_bell.visible = false
+	trow.add_child(_bell)
 
 
 ## Its picture, its name and the night's strength.
@@ -119,6 +128,13 @@ func set_items(list: Array) -> void:
 			picked.emit(id))
 		_items.add_child(b)
 	_feed.disabled = list.all(func(e: Array) -> bool: return int(e[1]) <= 0)
+
+
+## D1131: the bell's button: shown when a temple stands; its wait in seconds (0 ready).
+func set_bell(shown: bool, wait: int) -> void:
+	_bell.visible = shown
+	_bell.disabled = wait > 0
+	_bell.text = tr("Ring the bell") if wait <= 0 else tr("Bell in %ds") % wait
 
 
 func selected() -> String:

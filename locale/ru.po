@@ -351,6 +351,9 @@ msgstr "%s достиг предела (%d): убран из списка при
 msgid "%s reward!"
 msgstr "Награда: %s!"
 
+msgid "%s saw how well the town is guarded, bowed and went home."
+msgstr "%s увидел, как хорошо охраняется город, поклонился и ушёл домой."
+
 msgid "%s seeds"
 msgstr "Семена: %s"
 
@@ -365,6 +368,9 @@ msgstr "%s начинает работать ночью (в 19:00)."
 
 msgid "%s starts work in the morning (5 am)."
 msgstr "%s начинает работать утром (в 5:00)."
+
+msgid "%s stopped at the %s's edge."
+msgstr "%s остановился у края: %s."
 
 msgid "%s took an order from %s."
 msgstr "%s принял заказ от %s."
@@ -1260,6 +1266,9 @@ msgstr "Восстанавливается: осталось %s"
 msgid "Bell cricket"
 msgstr "Сверчок-колокольчик"
 
+msgid "Bell in %ds"
+msgstr "Колокол через %d с"
+
 msgid "Beloved"
 msgstr "Любимый"
 
@@ -1409,6 +1418,9 @@ msgstr "Куплено: ждёт в разделе «Есть»."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Куплено: ждёт на складе. Поставьте через «Строить»."
+
+msgid "Brazier"
+msgstr "Жаровня"
 
 msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
 msgstr "Разбивает лесные камни: камень, мох, глина и железная руда."
@@ -7254,6 +7266,9 @@ msgstr "Рику"
 msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
 msgstr "Рику, городской писарь, обедает стоя. Говорит, если сядет, бумаги заскучают."
 
+msgid "Ring the bell"
+msgstr "Ударить в колокол"
+
 msgid "River nights"
 msgstr "Ночи у реки"
 
@@ -7698,6 +7713,9 @@ msgstr "Сиба"
 msgid "Shijimi clams"
 msgstr "Моллюски сидзими"
 
+msgid "Shimenawa rope gate"
+msgstr "Ворота симэнава"
+
 msgid "Shio"
 msgstr "Сио"
 
@@ -7811,6 +7829,9 @@ msgstr "Полосатый тунец"
 
 msgid "Small lantern"
 msgstr "Малый фонарь"
+
+msgid "Small shrine"
+msgstr "Маленькое святилище"
 
 msgid "Small tree"
 msgstr "Деревце"
@@ -8412,6 +8433,9 @@ msgstr "Чайный прилавок"
 msgid "Teach night fishing"
 msgstr "Научить ночной рыбалке"
 
+msgid "Temple"
+msgstr "Храм"
+
 msgid "Temple hill"
 msgstr "Храмовый холм"
 
@@ -8465,6 +8489,9 @@ msgstr "Этот навык на высшем ранге."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
+
+msgid "The %s dazzles %s: it stops a while."
+msgstr "%s ослепляет: %s ненадолго останавливается."
 
 msgid "The %s got away with %d goods."
 msgstr "%s сбежал с товарами: %d."
@@ -8825,6 +8852,9 @@ msgstr "Чайный дом"
 
 msgid "The temple bell"
 msgstr "Храмовый колокол"
+
+msgid "The temple bell pushes the giant back (it does not fill its meter)"
+msgstr "Храмовый колокол отталкивает великана (не наполняет его шкалу)"
 
 msgid "The temple gate"
 msgstr "Ворота храма"
@@ -9572,6 +9602,9 @@ msgstr "Смотреть спереди"
 
 msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
 msgstr "Посмотрите на место спереди: прилавок, продавец, очередь, фонари. Оставайтесь сколько хотите; «Назад» вернёт к виду рынка."
+
+msgid "Watchtower"
+msgstr "Сторожевая башня"
 
 msgid "Water"
 msgstr "Вода"

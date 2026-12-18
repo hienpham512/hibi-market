@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DefenceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/defence_data.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"brazier"
+display_name = "Brazier"
+kind = &"brazier"
+pieces = PackedStringArray("defence_brazier")
+radius = 6.0
+slow = 0.7
+stun_seconds = 5.0
+thaw = true

@@ -161,3 +161,56 @@ func test_frozen_stalls_thaw() -> void:
 	_visit("daidarabotchi")
 	assert_eq(_ask(&"giant_freeze", {"store": "vegetable"}).error, &"bad_request", "only Yuki-nyūdō freezes")
 	_teardown()
+
+
+## D1131: the defences. A stall in a shrine's circle is safe from a rampage; one by a brazier never freezes; a calm
+## night in a town defended enough ends by itself; the temple bell pushes, with a cooldown, never Bakekujira.
+func _piece(uid: String, id: String, x: int, z: int) -> void:
+	game.market_pieces.append({"uid": uid, "id": id, "x": x, "z": z, "turn": 0, "bp": false, "paid": 0})
+
+
+func test_shrine_keeps_stalls_safe_and_brazier_warm() -> void:
+	_setup()
+	game.market_pieces = []
+	_piece("s1", "vegetable_stall", 10, 10)
+	_piece("s2", "vegetable_stall", 40, 40)
+	_piece("sh", "decor_shrine_mini_a", 12, 10)
+	_piece("br", "defence_brazier", 41, 40)
+	game.stock["s1"] = {"daikon": 50}
+	game.stock["s2"] = {"daikon": 10}
+	assert_true(GiantRules.safe(game, "s1"), "inside the shrine's circle")
+	assert_false(GiantRules.safe(game, "s2"), "far from it")
+	_visit("daidarabotchi")
+	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "rampage"})
+	assert_true(r.accepted, "a rampage")
+	assert_false((r.data.lost as Dictionary).has("s1"), "never the safe stall, though fullest")
+	assert_eq(int(game.stock.s1.daikon), 50, "untouched")
+	_visit("yuki_nyudo")
+	assert_eq(_ask(&"giant_freeze", {"store": "s2"}).error, &"warm", "a brazier's warmth: no frost")
+	_teardown()
+
+
+func test_defended_calm_night_and_bell() -> void:
+	_setup()
+	game.market_pieces = []
+	_piece("t1", "ruin_temple", 0, 0)
+	_piece("sh1", "decor_shrine_mini_a", 20, 0)
+	_visit("daidarabotchi")
+	game.giant["strength"] = 0
+	assert_eq(_ask(&"giant_end", {"items": {}, "how": "defended"}).error, &"not_ready", "two defences: not enough")
+	_piece("sh2", "inari_shrine", 30, 0)
+	game.giant["strength"] = 1
+	assert_eq(_ask(&"giant_end", {"items": {}, "how": "defended"}).error, &"not_ready", "calm nights only")
+	game.giant["strength"] = 0
+	assert_true(_ask(&"giant_bell").accepted, "a temple: the bell rings")
+	assert_eq(_ask(&"giant_bell").error, &"cooldown", "then waits")
+	clock.time += ThiefRules.config().bell_cooldown
+	assert_true(_ask(&"giant_bell").accepted, "rings again after its cooldown")
+	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "defended"})
+	assert_true(r.accepted and (r.data.got as Array).size() >= 1, "defended: it bows and goes, a small bag")
+	_visit("bakekujira")
+	assert_eq(_ask(&"giant_bell").error, &"not_ready", "Bakekujira is never pushed")
+	game.market_pieces = []
+	_visit("daidarabotchi")
+	assert_eq(_ask(&"giant_bell").error, &"bad_request", "no temple: no bell")
+	_teardown()

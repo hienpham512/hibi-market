@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DefenceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/defence_data.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"shimenawa"
+display_name = "Shimenawa rope gate"
+kind = &"shimenawa"
+pieces = PackedStringArray("defence_shimenawa_gate")
+radius = 3.5
+keep_out = true

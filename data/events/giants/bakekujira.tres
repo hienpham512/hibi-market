@@ -22,3 +22,4 @@ once_a_season = true
 never_loss = true
 float_m = 6.0
 reward_rolls = 3
+weaknesses = PackedStringArray()

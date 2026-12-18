@@ -11,14 +11,19 @@ extends RefCounted
 ##                               "left" (the player went away: no reward, no loss)
 ##   giant_tidy {}               a visit left from another session (the game was closed): it ends, nothing lost
 ##   giant_freeze {store}        D1128: Yuki-nyūdō passed this stall: frozen a while (it sells slowly until it thaws)
+##   giant_bell {}               D1131: the temple bell rung (a temple standing, its cooldown over): a strong push
+##   giant_end {how: "defended"} D1131: a calm night in a town defended against this giant: it bows and goes, a small
+##                               reward
 ## State: GameState.giant (the visit now, {} none), GameState.giant_night (tonight's plan).
 
 const DIR: String = "res://data/events/giants"
+const DEFENCE_DIR: String = "res://data/events/defences"
 const STRENGTHS: Array[String] = ["calm", "normal", "strong"]
 const RAMPAGE_AFTER: int = 30  # (real seconds into a visit before a rampage can be asked: it must have walked in)
 
 var game: GameState
 static var _giants: Dictionary = {}
+static var _defences: Dictionary = {}  # (D1131: piece id -> DefenceData)
 
 
 func _init(state: GameState) -> void:
@@ -26,7 +31,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze"]:
+	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -172,8 +177,10 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 	var landed := String(r.payload.get("store", ""))
 	if how == "rampage" and g.loss_landed and (game.stock.get(landed, {}) as Dictionary).is_empty():
 		landed = ""  # (it landed on an empty stall: the usual fullest ones)
-	if not how in ["full", "rampage", "left"]:
+	if not how in ["full", "rampage", "left", "defended"]:
 		return BackendResult.refuse("", &"bad_request")
+	if how == "defended" and (int(game.giant.strength) != 0 or defence_score(game, g) < ThiefRules.config().defended_score):
+		return BackendResult.refuse("", &"not_ready")  # (D1131: calm nights only, defences it is weak to enough)
 	for k: Variant in items:  # (what it ate: gone from the storehouse)
 		game.add_item(StringName(String(k)), -int(items[k]))
 	var out: Dictionary = {"giant": String(g.id), "how": how, "meter": meter, "need": need}
@@ -185,6 +192,9 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 				game.record(StringName("giant_season_%s_%s" % [String(g.id), Weather.season_of(game.now())]))
 		"rampage":
 			out["lost"] = _rampage(g, landed if g.loss_landed else "")
+		"defended":  # (D1131: the small bag: one roll at half)
+			out["got"] = _reward(g, 0, 0.0, 1, 0.5)
+			game.record(StringName("giant_defended_" + String(g.id)))
 			game.record(StringName("giant_rampage_" + String(g.id)))
 	game.giant = {}
 	game.notify()
@@ -206,13 +216,122 @@ func _giant_freeze(r: BackendRequest) -> BackendResult:
 	var g: GiantData = giant_of(String(game.giant.giant))
 	if g == null or g.freeze_seconds <= 0:
 		return BackendResult.refuse("", &"bad_request")
+	if warm(game, store):
+		return BackendResult.refuse("", &"warm")  # (D1131: a brazier's warmth: no frost here)
 	game.frozen[store] = game.now() + g.freeze_seconds
 	return BackendResult.accept("", {"store": store, "until": int(game.frozen[store])})
 
 
 ## D1128: a stall Yuki-nyūdō froze, still frozen.
 static func frozen_now(state: GameState, store: String) -> bool:
-	return int(state.frozen.get(store, 0)) > state.now()
+	return int(state.frozen.get(store, 0)) > state.now() and not warm(state, store)  # (D1131: a brazier thaws it)
+
+
+func _giant_bell(_r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty() or not has_bell(game):
+		return BackendResult.refuse("", &"bad_request")
+	var g: GiantData = giant_of(String(game.giant.giant))
+	if g != null and g.never_loss:
+		return BackendResult.refuse("", &"not_ready")  # (Bakekujira is never pushed)
+	var cfg: EventsConfig = ThiefRules.config()
+	if game.now() < int(game.giant.get("bell_at", -cfg.bell_cooldown)) + cfg.bell_cooldown:
+		return BackendResult.refuse("", &"cooldown")
+	game.giant["bell_at"] = game.now()
+	return BackendResult.accept("", {"push": cfg.bell_push, "stun": cfg.bell_stun, "next": game.now() + cfg.bell_cooldown})
+
+
+# --- D1131: the defences ---------------------------------------------------------------------------------------------
+
+## Every defence kind by the pieces that are it (data/events/defences/*.tres).
+static func defence_of_piece(piece_id: String) -> DefenceData:
+	if _defences.is_empty():
+		for file: String in ResourceLoader.list_directory(DEFENCE_DIR):
+			if file.contains(".tres"):
+				var d := load(DEFENCE_DIR.path_join(file.trim_suffix(".remap"))) as DefenceData
+				if d != null:
+					for pid: String in d.pieces:
+						_defences[pid] = d
+	return _defences.get(piece_id) as DefenceData
+
+
+## A placed piece's middle in the world (metres, x and z).
+static func piece_world(d: Dictionary) -> Vector2:
+	var size := Vector2.ONE
+	var data: BuildPieceData = MarketGrid.piece_data(StringName(String(d.get("id", ""))))
+	if data != null:
+		size = Vector2(data.size)
+		if int(d.get("turn", 0)) % 2 == 1:
+			size = Vector2(size.y, size.x)
+	return MarketGrid.ORIGIN + (Vector2(float(d.get("x", 0)), float(d.get("z", 0))) + size * 0.5) * MarketGrid.CELL
+
+
+## The defences standing in the market (built, not blueprints): [{uid, def: DefenceData, at: Vector2}].
+static func placed_defences(state: GameState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for p: Variant in state.market_pieces:
+		var d: Dictionary = p
+		if bool(d.get("bp", false)):
+			continue
+		var def: DefenceData = defence_of_piece(String(d.get("id", "")))
+		if def != null:
+			out.append({"uid": String(d.get("uid", "")), "def": def, "at": piece_world(d)})
+	return out
+
+
+## How well the town is defended against a giant: the defences it is weak to (each counts once, at most 6).
+static func defence_score(state: GameState, g: GiantData) -> int:
+	var n: int = 0
+	for e: Dictionary in placed_defences(state):
+		if g.weaknesses.has(String((e.def as DefenceData).kind)):
+			n += 1
+	return mini(n, 6)
+
+
+static func _store_at(state: GameState, store: String) -> Variant:
+	for p: Variant in state.market_pieces:
+		if String((p as Dictionary).get("uid", "")) == store:
+			return piece_world(p)
+	return null
+
+
+## A stall inside a shrine's, a temple's or a rope gate's circle: no giant takes from it.
+static func safe(state: GameState, store: String) -> bool:
+	var at: Variant = _store_at(state, store)
+	if at == null:
+		return false
+	for e: Dictionary in placed_defences(state):
+		var def: DefenceData = e.def
+		if def.keep_out and (e.at as Vector2).distance_to(at) <= def.radius:
+			return true
+	return false
+
+
+## A stall in a brazier's warmth: it never freezes.
+static func warm(state: GameState, store: String) -> bool:
+	var at: Variant = _store_at(state, store)
+	if at == null:
+		return false
+	for e: Dictionary in placed_defences(state):
+		var def: DefenceData = e.def
+		if def.thaw and (e.at as Vector2).distance_to(at) <= def.radius:
+			return true
+	return false
+
+
+static func has_bell(state: GameState) -> bool:
+	for e: Dictionary in placed_defences(state):
+		if (e.def as DefenceData).bell:
+			return true
+	return false
+
+
+## The watchtowers' share: [earlier warning (game minutes, at most 60), farther arrival (metres, at most 24)].
+static func watch(state: GameState) -> Vector2:
+	var w := Vector2.ZERO
+	for e: Dictionary in placed_defences(state):
+		var def: DefenceData = e.def
+		w += Vector2(def.warn_minutes, def.spawn_farther)
+	return Vector2(minf(w.x, 60.0), minf(w.y, 24.0))
 
 
 func _ok_empty() -> BackendResult:
@@ -221,10 +340,12 @@ func _ok_empty() -> BackendResult:
 
 ## The reward: its rolls (one more on a strong night, one more when favourites filled half its meter or more), the
 ## amounts scaled by the night's strength. Granted here; returned as [kind, id, n] (the reward card's way).
-func _reward(g: GiantData, strength: int, fav_share: float) -> Array:
+func _reward(g: GiantData, strength: int, fav_share: float, only_rolls: int = 0, times: float = 1.0) -> Array:
 	var scale: Vector3 = ThiefRules.config().giant_strength_scale
-	var k: float = [scale.x, scale.y, scale.z][clampi(strength, 0, 2)]
+	var k: float = [scale.x, scale.y, scale.z][clampi(strength, 0, 2)] * times
 	var rolls: int = g.reward_rolls + (1 if strength == 2 else 0) + (1 if fav_share >= 0.5 else 0)
+	if only_rolls > 0:
+		rolls = only_rolls
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("giantgift:%s:%d" % [String(g.id), game.now()])
 	var got: Array = []
@@ -277,14 +398,15 @@ static func _pick(table: Array[Dictionary], rng: RandomNumberGenerator) -> Dicti
 func _rampage(g: GiantData, landed: String = "") -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("giantloss:%s:%d" % [String(g.id), game.now()])
-	var stores: Array = game.stock.keys().filter(func(k: Variant) -> bool: return not (game.stock[k] as Dictionary).is_empty())
+	var stores: Array = game.stock.keys().filter(func(k: Variant) -> bool:  # (D1131: never a stall in a safe circle)
+		return not (game.stock[k] as Dictionary).is_empty() and not safe(game, String(k)))
 	stores.sort_custom(func(a: Variant, b: Variant) -> bool:  # (D1128: its own family first: Umibōzu the fish stalls)
 		var fa: bool = not g.loss_family.is_empty() and game.family_of(String(a)) == g.loss_family
 		var fb: bool = not g.loss_family.is_empty() and game.family_of(String(b)) == g.loss_family
 		if fa != fb:
 			return fa
 		return game.stock_total(StringName(String(a))) > game.stock_total(StringName(String(b))))
-	if not landed.is_empty():  # (D1128: Ōgama eats from the stall it sat on, that one only)
+	if not landed.is_empty() and not safe(game, landed):  # (D1128: Ōgama eats from the stall it sat on, that one only)
 		stores = [landed]
 	var lost: Dictionary = {}
 	for store: Variant in stores.slice(0, g.loss_stalls):
