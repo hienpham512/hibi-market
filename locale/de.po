@@ -1512,6 +1512,9 @@ msgstr "1 weiteres Marktgrundstück kaufen"
 msgid "Buy 2 more field plots"
 msgstr "2 weitere Beete kaufen"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "Kauf am Grundbuchamt einen Teil des Marktwassers."
+
 msgid "Buy a seat"
 msgstr "Einen Sitz kaufen"
 
@@ -3219,6 +3222,9 @@ msgstr "Zuerst pflanzen: %s"
 msgid "First quarter"
 msgstr "Erstes Viertel"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "Stell zuerst den alten Tetsu am Marktwasser ein: Er fischt für dich."
+
 msgid "Fish"
 msgstr "Fisch"
 
@@ -3228,14 +3234,17 @@ msgstr "Fischbuch"
 msgid "Fish at the market"
 msgstr "Am Markt angeln"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "Fische am Marktwasser und am Wasser des Hofs: Jedes hat seine eigenen Fänge."
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Mit Sojabohnen gefütterte Fische werden zu Ayu, Karpfen oder Muscheln."
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "Angle vom Ufer deiner Gewässer auf dem Hof: klicke aufs Wasser."
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "Angle in anderen Gewässern und Teilen: jedes hat seinen eigenen Fang."
+msgid "Fish on the farm"
+msgstr "Am Hof fischen"
 
 msgid "Fish pond"
 msgstr "Fischteich"
@@ -4073,6 +4082,9 @@ msgstr "Tipp: was als Nächstes zu tun ist"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "2 Hofhelfer für den Tag einstellen"
+
+msgid "Hire Old Tetsu"
+msgstr "Den alten Tetsu einstellen"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Stelle im Personal einen Hofhelfer ein und gib ihm die Aufgabe Auftragshelfer: Er stellt her, sammelt und liefert, was Aufträge verlangen, und darf beschleunigen, wenn du es erlaubst."
@@ -9389,9 +9401,6 @@ msgstr "Wassermelone"
 
 msgid "Waters"
 msgstr "Gewässer"
-
-msgid "Waters (Tama's store)"
-msgstr "Gewässer (Tamas Laden)"
 
 msgid "Waxing crescent"
 msgstr "Zunehmende Sichel"

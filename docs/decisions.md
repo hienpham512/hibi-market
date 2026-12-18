@@ -10945,3 +10945,12 @@ oldest hanging dried; the young leaf still rolled; the fruit stalk arching out a
 five-sided bananas spiralling round it, turned up, the bare stalk and the purple heart with its bracts; a sucker at
 its foot. tools/blender/plant_preview.py renders a soft_trees plant with its vertex colours (EEVEE, two views).
 Seen in the owner's farm (tools/smoke/d1100_banana.gd).
+
+## D1101 — A fishing challenge's guide in order: Tetsu, the water, then fishing at the market and the farm (18 Dec 2026)
+The owner, on a "catch one you've never caught" challenge: "first suggest Tetsu (there but not hired), then buying the
+water when it isn't bought, then fishing in the market and the farm (buttons too)". The catch / catch_rare / new_fish
+guide's steps (_fish_plan) and buttons follow that order: Hire Old Tetsu (while a market water part has him unhired;
+the camera goes to an unhired one) → Buy market water (land office), when none is bought → Fish at the market (when
+some is) → Fish on the farm (new: _go_farm_water points at the farm's water) → Old Tetsu (all hired: to see him). The
+old "fish other waters" step left (said by the plan); 5 texts in 9 languages. Seen on the owner's save
+(tools/smoke/d1101_fish_plan.gd; it turned the day's first challenge into a fishing one to show it).

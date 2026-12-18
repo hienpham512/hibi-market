@@ -1512,6 +1512,9 @@ msgstr "Mua thêm 1 mảnh đất chợ"
 msgid "Buy 2 more field plots"
 msgstr "Mua thêm 2 ô ruộng"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "Mua một phần vùng nước của chợ ở văn phòng đất đai."
+
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"
 
@@ -3219,6 +3222,9 @@ msgstr "Trước tiên trồng %s"
 msgid "First quarter"
 msgstr "Trăng thượng huyền"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "Trước tiên, thuê lão Tetsu bên vùng nước của chợ: ông ấy câu cá cho bạn."
+
 msgid "Fish"
 msgstr "Cá"
 
@@ -3228,14 +3234,17 @@ msgstr "Sổ cá"
 msgid "Fish at the market"
 msgstr "Câu cá ở chợ"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "Câu cá ở vùng nước của chợ và của trang trại: mỗi nơi có loài riêng."
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Cá cho ăn đậu nành lớn thành cá ayu, cá chép hoặc hến."
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "Câu cá từ bờ vùng nước nông trại của bạn: nhấn vào mặt nước."
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "Câu ở vùng nước và phần khác: mỗi nơi có loài riêng."
+msgid "Fish on the farm"
+msgstr "Câu cá ở trang trại"
 
 msgid "Fish pond"
 msgstr "Ao cá"
@@ -4073,6 +4082,9 @@ msgstr "Gợi ý: việc tiếp theo"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Thuê 2 người giúp ca ngày"
+
+msgid "Hire Old Tetsu"
+msgstr "Thuê lão Tetsu"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Thuê một người giúp trang trại trong Nhân viên và giao việc Người lo đơn hàng: họ làm, thu gom và giao những gì đơn hàng cần, và có thể tăng tốc khi bạn cho phép."
@@ -9389,9 +9401,6 @@ msgstr "Dưa hấu"
 
 msgid "Waters"
 msgstr "Vùng nước"
-
-msgid "Waters (Tama's store)"
-msgstr "Vùng nước (cửa hàng Tama)"
 
 msgid "Waxing crescent"
 msgstr "Trăng lưỡi liềm đầu tháng"

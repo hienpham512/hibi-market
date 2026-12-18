@@ -1512,6 +1512,9 @@ msgstr "Acheter 1 parcelle de plus au marché"
 msgid "Buy 2 more field plots"
 msgstr "Acheter 2 parcelles de plus"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "Achetez une partie de l'eau du marché au bureau foncier."
+
 msgid "Buy a seat"
 msgstr "Acheter un siège"
 
@@ -3219,6 +3222,9 @@ msgstr "D'abord, plantez : %s"
 msgid "First quarter"
 msgstr "Premier quartier"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "D'abord, engagez le vieux Tetsu au bord de l'eau du marché : il pêche pour vous."
+
 msgid "Fish"
 msgstr "Poissons"
 
@@ -3228,14 +3234,17 @@ msgstr "Livre des poissons"
 msgid "Fish at the market"
 msgstr "Pêcher au marché"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "Pêchez dans l'eau du marché et dans celle de la ferme : chacune a ses prises."
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Les poissons nourris de soja deviennent ayu, carpes ou palourdes."
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "Pêchez depuis la rive des eaux de la ferme qui sont à vous : cliquez sur l'eau."
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "Pêchez d'autres eaux et parties : chacune a ses prises."
+msgid "Fish on the farm"
+msgstr "Pêcher à la ferme"
 
 msgid "Fish pond"
 msgstr "Étang à poissons"
@@ -4073,6 +4082,9 @@ msgstr "Indice : que faire ensuite"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Engager 2 aides de ferme pour le jour"
+
+msgid "Hire Old Tetsu"
+msgstr "Engager le vieux Tetsu"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Engagez une aide de la ferme dans Personnel et confiez-lui le poste de Responsable des commandes : elle fabrique, récolte et livre ce que les commandes demandent, et peut accélérer si vous l'autorisez."
@@ -9389,9 +9401,6 @@ msgstr "Pastèque"
 
 msgid "Waters"
 msgstr "Eaux"
-
-msgid "Waters (Tama's store)"
-msgstr "Eaux (chez Tama)"
 
 msgid "Waxing crescent"
 msgstr "Premier croissant"

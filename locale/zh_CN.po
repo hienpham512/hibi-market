@@ -1512,6 +1512,9 @@ msgstr "再买1块市场土地"
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "在土地事务所买下市场的一片水域。"
+
 msgid "Buy a seat"
 msgstr "购买座位"
 
@@ -3219,6 +3222,9 @@ msgstr "先种一棵%s"
 msgid "First quarter"
 msgstr "上弦月"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "先在市场水边雇用老铁：他会替你钓鱼。"
+
 msgid "Fish"
 msgstr "鱼"
 
@@ -3228,14 +3234,17 @@ msgstr "鱼类图鉴"
 msgid "Fish at the market"
 msgstr "在市场钓鱼"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "在市场和农场的水边钓鱼：各处有各自的渔获。"
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "喂大豆的鱼会长成香鱼、鲤鱼或蚬。"
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "在你拥有的农场水域岸边钓鱼：点击水面。"
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "去别的水域和区块钓鱼：每处渔获不同。"
+msgid "Fish on the farm"
+msgstr "在农场钓鱼"
 
 msgid "Fish pond"
 msgstr "鱼塘"
@@ -4073,6 +4082,9 @@ msgstr "提示：下一步做什么"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "雇2个白天的农场帮手"
+
+msgid "Hire Old Tetsu"
+msgstr "雇用老铁"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "在员工中雇一位农场帮手，交给其订单管理员的工作：会制作、收集并交付订单所需物品，你允许时还会加速。"
@@ -9389,9 +9401,6 @@ msgstr "西瓜"
 
 msgid "Waters"
 msgstr "水域"
-
-msgid "Waters (Tama's store)"
-msgstr "水域（珠的商店）"
 
 msgid "Waxing crescent"
 msgstr "蛾眉月"

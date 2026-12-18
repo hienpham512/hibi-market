@@ -1512,6 +1512,9 @@ msgstr "Купить ещё 1 участок рынка"
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "Купите участок воды у рынка в земельной конторе."
+
 msgid "Buy a seat"
 msgstr "Купить место"
 
@@ -3219,6 +3222,9 @@ msgstr "Сначала посадите: %s"
 msgid "First quarter"
 msgstr "Первая четверть"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "Сначала наймите старика Тэцу у воды рынка: он будет рыбачить за вас."
+
 msgid "Fish"
 msgstr "Рыба"
 
@@ -3228,14 +3234,17 @@ msgstr "Книга рыб"
 msgid "Fish at the market"
 msgstr "Рыбачить у рынка"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "Рыбачьте у воды рынка и фермы: в каждой свой улов."
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Рыба на сое вырастает в аю, карпа или моллюсков."
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "Ловите рыбу с берега своих вод на ферме: щёлкните по воде."
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "Ловите в других водах и участках: у каждого свой улов."
+msgid "Fish on the farm"
+msgstr "Рыбачить на ферме"
 
 msgid "Fish pond"
 msgstr "Пруд с рыбой"
@@ -4073,6 +4082,9 @@ msgstr "Подсказка: что делать дальше"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Нанять 2 дневных помощника"
+
+msgid "Hire Old Tetsu"
+msgstr "Нанять старика Тэцу"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Наймите помощника фермы в разделе «Работники» и дайте ему работу «Заказчик-помощник»: он делает, собирает и доставляет то, что просят заказы, и может ускорять, если вы разрешите."
@@ -9389,9 +9401,6 @@ msgstr "Арбуз"
 
 msgid "Waters"
 msgstr "Воды"
-
-msgid "Waters (Tama's store)"
-msgstr "Воды (у Тамы)"
 
 msgid "Waxing crescent"
 msgstr "Растущий серп"

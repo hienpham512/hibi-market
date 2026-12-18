@@ -1512,6 +1512,9 @@ msgstr "市場の土地をもう1区画買う"
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "土地事務所で市場の水辺を一区画買いましょう。"
+
 msgid "Buy a seat"
 msgstr "席を買う"
 
@@ -3219,6 +3222,9 @@ msgstr "まず%sを植える"
 msgid "First quarter"
 msgstr "上弦の月"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "まず市場の水辺で鉄じいさんを雇いましょう。代わりに釣ってくれます。"
+
 msgid "Fish"
 msgstr "魚"
 
@@ -3228,14 +3234,17 @@ msgstr "魚図鑑"
 msgid "Fish at the market"
 msgstr "市場で釣る"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "市場の水辺と農場の水辺で釣りましょう。それぞれ獲れるものが違います。"
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "大豆を与えた魚はアユ・コイ・シジミに育ちます。"
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "自分の農場の水辺で岸から釣りができます。水面をクリック。"
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "ほかの水辺や区画でも釣りましょう：それぞれ獲物が違います。"
+msgid "Fish on the farm"
+msgstr "農場で釣る"
 
 msgid "Fish pond"
 msgstr "釣り池"
@@ -4073,6 +4082,9 @@ msgstr "ヒント：次にすること"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "昼の手伝いを2人雇う"
+
+msgid "Hire Old Tetsu"
+msgstr "鉄じいさんを雇う"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "仲間で農園の手伝いを雇い、注文係の仕事を任せましょう：注文の品を作り、集め、届けてくれます。許可すれば急ぎも使います。"
@@ -9389,9 +9401,6 @@ msgstr "すいか"
 
 msgid "Waters"
 msgstr "水辺"
-
-msgid "Waters (Tama's store)"
-msgstr "水辺（珠の店）"
 
 msgid "Waxing crescent"
 msgstr "三日月"

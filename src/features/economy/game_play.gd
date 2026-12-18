@@ -13428,7 +13428,7 @@ const DAY_STEPS: Dictionary = {
 	"upgrade_town": ["Click the place and open its Upgrade tab."],  # i18n
 	"hire_seller": ["Open that shop's Staff tab and hire a seller for it."],  # i18n
 	"plots": ["Buy plots at Tama's store (Land), or click a locked plot."],  # i18n
-	"new_fish": ["Fish other waters and parts: each has its own catches.", "The Fish Book shows what you haven't caught."],  # i18n
+	"new_fish": ["The Fish Book shows what you haven't caught."],  # (D1101: where to fish: _fish_plan)  # i18n
 	"new_animal": ["Set traps in the forest's lake or cave, or chase animals in the woods."],  # i18n
 	"atmosphere": ["Place decorations, lanterns and attractions in the market."],  # i18n
 	"decorate": ["Place decorations with Build, in the market or on the farm."],  # i18n
@@ -13478,7 +13478,10 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 	line.add_child(Icons.amount("clock", tr("%s left") % OrderRings.time_text(maxi(0, DailyOrders.seconds_left(game))), 26.0, UiPanel.TEXT))
 	w.row(line)
 	w.row(_plain(tr("How to do it"), 11, Color(UiPanel.TEXT, 0.7)))
-	for step: Variant in DAY_STEPS.get(String(t.kind), []):
+	var steps: Array = DAY_STEPS.get(String(t.kind), []).duplicate()
+	if String(t.kind) in ["catch", "catch_rare", "new_fish"]:
+		steps = _fish_plan() + steps  # (D1101: the buttons' order, in words)
+	for step: Variant in steps:
 		var r := HBoxContainer.new()
 		r.add_theme_constant_override(&"separation", 10)
 		r.add_child(_plain("•", 12, Color("ffd27a")))
@@ -13855,23 +13858,32 @@ func _task_go_list(t: Dictionary) -> Array:
 		"catch", "catch_rare", "new_fish":
 			# D951 (the owner: "this can suggest Tetsu and fishing in the market as well"): the market's own water (a part
 			# the player has: the view on it, the arrow over it) and Old Tetsu there, besides the farm's waters
-			var has_market_water: bool = game.water_plots.any(func(k: Variant) -> bool: return not String(k).begins_with("farm_"))
-			if has_market_water:
-				goes.append([tr("Fish at the market"), "ayu", func() -> void:
-					close_window()
-					_go_market_water()])
-				goes.append([tr("Old Tetsu"), "person", func() -> void:
-					_go_tetsu()])
-			else:
+			# D1101 (the owner: "first suggest Tetsu when he is there but not hired, then buying the water when it isn't
+			# bought, then fishing at the market and the farm; buttons too"): in that order
+			var market_parts: Array = game.water_plots.filter(func(k: Variant) -> bool: return not String(k).begins_with("farm_"))
+			var has_market_water: bool = not market_parts.is_empty()
+			var tetsu_free: bool = market_parts.any(func(k: Variant) -> bool:
+				return not game.tetsu.has(String(k)) or not TownServices.tetsu_hired(game, game.tetsu[String(k)]))
+			if tetsu_free:
+				goes.append([tr("Hire Old Tetsu"), "person", func() -> void:
+					_go_tetsu(true)])
+			if not has_market_water:
 				goes.append([tr("Buy market water (land office)"), "land", func() -> void:
 					close_window()
 					await _arrive(&"market")
 					var mk := places.places.get(&"market") as MarketBase
 					if mk != null:
 						open_land_office(mk, 1)])
-			goes.append([tr("Waters (Tama's store)"), "ayu", func() -> void:
+			else:
+				goes.append([tr("Fish at the market"), "ayu", func() -> void:
+					close_window()
+					_go_market_water()])
+			goes.append([tr("Fish on the farm"), "carp", func() -> void:
 				close_window()
-				_go_store(7, "")])
+				_go_farm_water()])
+			if has_market_water and not tetsu_free:
+				goes.append([tr("Old Tetsu"), "person", func() -> void:
+					_go_tetsu()])
 		"gather", "new_animal":
 			goes.append([tr("Go to the forest"), "sapling", func() -> void:
 				close_window()
@@ -18232,6 +18244,47 @@ func _tetsu_walk(market: MarketBase, c: MarketCharacter, to: Vector3) -> bool:
 ## D913: to the market, the view on Old Tetsu at its water (the one hired, else the first), the arrow over him.
 ## D951: to the market, the view on a part of its water the player has (the open water, not a farm part), an arrow
 ## over it: a rod in hand, a click there fishes.
+## D1101: a fishing challenge's plan, in the buttons' order: Tetsu (there, not hired), the market's water (not bought),
+## then fishing at the market and on the farm.
+func _fish_plan() -> Array:
+	var market_parts: Array = game.water_plots.filter(func(k: Variant) -> bool: return not String(k).begins_with("farm_"))
+	var out: Array = []
+	if market_parts.any(func(k: Variant) -> bool:
+			return not game.tetsu.has(String(k)) or not TownServices.tetsu_hired(game, game.tetsu[String(k)])):
+		out.append("First, hire Old Tetsu by the market's water: he fishes it for you.")  # i18n
+	if market_parts.is_empty():
+		out.append("Buy a part of the market's water at the land office.")  # i18n
+	out.append("Fish at the market's water and on the farm's: each has its own catches.")  # i18n
+	return out
+
+
+## D1101: the farm's water, pointed at, to fish there (always allowed: the farm's own waters).
+func _go_farm_water() -> void:
+	await _arrive(&"farm")
+	var farm := places.places.get(&"farm") as PlaceBase
+	if farm == null or farm.terrain == null:
+		return
+	var parts: Dictionary = MarketRules.farm_water_plots(farm.terrain)
+	if parts.is_empty():
+		return
+	var pick: String = String(parts.keys()[0])
+	for k: Variant in game.water_plots:  # (a part of it the player has, first)
+		if parts.has(String(k)):
+			pick = String(k)
+			break
+	var c: Vector2 = parts[pick].centre
+	var mark := Node3D.new()
+	mark.name = "FishHere"
+	farm.add_child(mark)
+	mark.global_position = Vector3(c.x, LookDev.WATER_LEVEL, c.y)
+	farm.camera.target_position = Vector3(c.x, 0.0, c.y)
+	_point_world(mark)
+	hud.toast(tr("A rod in hand (Tools), click this water to fish."))
+	get_tree().create_timer(12.0).timeout.connect(func() -> void:
+		if is_instance_valid(mark):
+			mark.queue_free())
+
+
 func _go_market_water() -> void:
 	await _arrive(&"market")
 	var market := places.places.get(&"market") as MarketBase
@@ -18254,14 +18307,15 @@ func _go_market_water() -> void:
 		return
 
 
-func _go_tetsu() -> void:
+func _go_tetsu(to_hire: bool = false) -> void:
 	close_window()
 	await _arrive(&"market")
 	var market := places.places.get(&"market") as MarketBase
 	var best: Node3D = null
 	for part: Variant in _tetsu:
 		var n := (_tetsu[part] as Dictionary).get("node") as Node3D
-		if n != null and is_instance_valid(n) and (best == null or game.tetsu.has(part)):
+		var hired: bool = game.tetsu.has(part) and TownServices.tetsu_hired(game, game.tetsu[part])
+		if n != null and is_instance_valid(n) and (best == null or hired != to_hire):  # (D1101: to hire, one not hired)
 			best = n
 	if best == null or market == null:
 		hud.toast(tr("Old Tetsu waits by the market's water once a part of it is yours."))

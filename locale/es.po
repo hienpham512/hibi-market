@@ -1512,6 +1512,9 @@ msgstr "Compra 1 parcela más del mercado"
 msgid "Buy 2 more field plots"
 msgstr "Comprar 2 parcelas más"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "Compra una parte del agua del mercado en la oficina de tierras."
+
 msgid "Buy a seat"
 msgstr "Comprar un asiento"
 
@@ -3219,6 +3222,9 @@ msgstr "Primero planta: %s"
 msgid "First quarter"
 msgstr "Cuarto creciente"
 
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "Primero, contrata al viejo Tetsu junto al agua del mercado: pesca por ti."
+
 msgid "Fish"
 msgstr "Pescado"
 
@@ -3228,14 +3234,17 @@ msgstr "Libro de peces"
 msgid "Fish at the market"
 msgstr "Pescar en el mercado"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "Pesca en el agua del mercado y en la de la granja: cada una tiene sus capturas."
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "Los peces alimentados con soja se convierten en ayu, carpas o almejas."
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "Pesca desde la orilla de tus aguas de la granja: haz clic en el agua."
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "Pesca en otras aguas y partes: cada una tiene sus capturas."
+msgid "Fish on the farm"
+msgstr "Pescar en la granja"
 
 msgid "Fish pond"
 msgstr "Estanque de peces"
@@ -4073,6 +4082,9 @@ msgstr "Pista: qué hacer ahora"
 
 msgid "Hire 2 farm helpers for the day"
 msgstr "Contratar 2 ayudantes de granja de día"
+
+msgid "Hire Old Tetsu"
+msgstr "Contratar al viejo Tetsu"
 
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Contrata un ayudante de la granja en Personal y dale el trabajo de Encargado de pedidos: hace, recoge y entrega lo que piden los pedidos, y puede acelerar si lo permites."
@@ -9389,9 +9401,6 @@ msgstr "Sandía"
 
 msgid "Waters"
 msgstr "Aguas"
-
-msgid "Waters (Tama's store)"
-msgstr "Aguas (tienda de Tama)"
 
 msgid "Waxing crescent"
 msgstr "Luna creciente"
