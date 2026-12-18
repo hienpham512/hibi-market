@@ -260,13 +260,20 @@ TUNE = {
     # (fractions of his height, 1.45 m): short arms hanging down and out (shoulder 0.66 m, paw 0.40 m, slope 0.7),
     # hips 0.22 m, feet 0.2 m apart, the neck under his huge head at 0.78 m
     "e06_tanuki": {"no_face": True, "keep_head": True, "triangles": 6000, "centre_feet": True, "arms_front": True,
-                   "joints": {"tip": 0.345, "wrist_x": 0.29, "shoulder_x": 0.09, "torso_x": 0.2, "arm_y": -0.04,
-                              "arm_thick": 0.05, "arm_slope": -0.7, "arm_z": 0.353, "hip_z": 0.15, "crotch": 0.09,
-                              "foot_x": 0.141, "toe_y": -0.11, "neck_z": 0.54, "top": 1.0}},
+                   # (D1113, the owner: "keep their fat body and the arms need to be correct": the arms from where they
+                   # leave his body, ±0.27 m at 0.64 m, down to the paws, ±0.5 m at 0.38 m; feet ±0.2 m)
+                   "joints": {"tip": 0.345, "wrist_x": 0.303, "shoulder_x": 0.186, "torso_x": 0.22, "arm_y": -0.034,
+                              "arm_thick": 0.05, "arm_slope": -1.13, "arm_z": 0.394, "hip_z": 0.15, "crotch": 0.09,
+                              "foot_x": 0.138, "toe_y": -0.11, "neck_z": 0.54, "top": 1.0}},
     "e07_daidarabotchi": {"no_face": True, "keep_head": True, "triangles": 8000},
     "e08_mikoshi_nyudo": {"no_face": True, "keep_head": True, "sleeves": 1.0, "chin": 0.8, "triangles": 8000},  # (his bald scalp passes for skin)
     "e10_ogama": {"no_face": True, "keep_head": True, "triangles": 8000},
-    "e11_yuki_nyudo": {"no_face": True, "keep_head": True, "triangles": 8000},
+    # D1113: his level icy arms from his round body's edge (±0.30 m) to their tips (±0.76 m) at 0.72 m, the head above
+    # the collar (0.88 m), legs ±0.16 m (fractions of his 1.45 m)
+    "e11_yuki_nyudo": {"no_face": True, "keep_head": True, "triangles": 8000,
+                       "joints": {"tip": 0.523, "wrist_x": 0.447, "shoulder_x": 0.206, "torso_x": 0.24, "arm_y": 0.0,
+                                  "arm_thick": 0.08, "arm_slope": 0.0, "arm_z": 0.471, "hip_z": 0.24, "crotch": 0.2,
+                                  "foot_x": 0.11, "toe_y": -0.04, "neck_z": 0.606, "top": 1.0}},
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)

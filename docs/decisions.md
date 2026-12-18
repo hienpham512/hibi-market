@@ -11071,3 +11071,16 @@ renders), so CAST gives "facing": "+X" for every e-id and face_front uses it (no
 rebuilt (the others had come out the right way; Daidarabotchi only after the skin check turned him round), and
 re-rigged with his rig_fix (symmetric, so his D1111 joints still hold). Checked in renders: face, capelet and arms
 at the front, every clip clean.
+
+## D1113 — Bake-danuki and Yuki-nyūdō: arms on their real arms, the fat body kept (18 Dec 2026)
+The owner (after re-rigging both in the Character Studio, 11:23-11:31): "re-rig Bake and Yuki again, keep their fat
+body and the arms need to be correct". Both built fresh with every joint given (cast TUNE `joints`), then re-rigged
+with owner spheres only (rig_fix.json, no joints; the owner's last files kept outside the repo):
+- Bake-danuki: the arms from where they leave his body (±0.27 m, 0.64 m) sloping down to the paws (±0.5 m, 0.38 m),
+  a little in front of the body's middle, as modelled (the arm bones had run through his belly); his belly owned by
+  the spine, his chest by the chest, the tail by the hips, the hood by the head.
+- Yuki-nyūdō: level arms from his round body's edge (±0.30 m) to the tips (±0.76 m) at 0.72 m (they sloped down to
+  0.55 m); the head above the collar (0.88 m); the belly owned by the spine, the upper body by the chest, the hat by
+  the head.
+So only the arms move with the arms and the round bodies stay round. Checked on the gridded views (skeleton drawn
+over front and side), the weight colours and renders of idle, walk, wave, catch / give_up and pushed_back / sneak.

@@ -14,5 +14,5 @@ model = ExtResource("2_model")
 keeps_model_face = true
 effects = PackedStringArray("glow")
 walk_speed_m_s = 0.183
-seat_height_m = 0.208
+seat_height_m = 0.12
 head_scale = 1.0
