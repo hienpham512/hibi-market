@@ -11572,3 +11572,17 @@ The watchtowers' "farther away" no longer applies (their earlier warning stays).
 The owner: "add an animation when it destroys a building". A building smashed before your eyes shakes, then lurches
 over and sinks (0.8 s), a burst of dust and splinters puffs out of its base, and its boards fly out in arcs and land
 round it. One already smashed when the market loads is simply broken. Seen in the test copy (the land office).
+
+## D1160 — Even snow on buildings; the giant past the bridge; no more vanishing on calm nights (18 Dec 2026)
+The owner: on the blotched thatch "looks weird, change it"; "when the giant comes from the gate it walks a few steps
+and disappears: investigate and fix"; "from the gate means right after the bridge".
+- Snow on things (roofs, parasols, carts: weather_cover.gdshaderinc snow_on_part): an even cap on what faces up,
+  fullest on flat tops, thinner down slopes, the whole cap fading together as it melts; no clumps breaking into grey
+  blotches. The ground's drifts are as they were. Seen in the test copy on the town hall's roof, full and melting.
+- The vanishing: the owner's town has the temple and two shrines, the three defences Daidarabotchi is weak to, so on
+  calm nights the defended-town rule (D1131) had it walk a little way in, bow and fade (three times in the save).
+  That shortcut is now off (EventsConfig.giant_defended_ends, false): shrines and the temple work through their
+  circles and bells. (On, it comes back as it was.)
+- It comes in (and goes out) at the street point just past the bridge nearest the gate, on the town side
+  (GiantEvent._entry_point; the gate itself when no bridge is near). Seen in the test copy: it entered past the
+  stone bridge and stayed (a shrine's circle by the entrance stopped it there, its bell glowing).

@@ -41,6 +41,9 @@ extends Resource
 ## D1131: the defences. A calm night in a town with this many defences the giant is weak to ends by itself (it bows
 ## at the edge and goes, a small reward); the temple bell's push (metres), its stun (s), its cooldown (real s).
 @export var defended_score: int = 3
+## D1160 (the owner saw a calm-night giant walk a few steps in and vanish: "a bug"): the defended town's turning away
+## is off; shrines and the temple work through their circles and bells instead. On, it comes back as D1131 made it.
+@export var giant_defended_ends: bool = false
 @export var bell_push: float = 6.0
 @export var bell_stun: float = 4.0
 @export var bell_cooldown: int = 120

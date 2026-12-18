@@ -206,11 +206,12 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 			if full != null:
 				_landed = String(full.id)
 				_centre = full.position
-	# (D1158, the owner: "the giant appears from the gate": it comes in, and goes out, by the market's gate)
-	_edge = market.layout.gate_point
+	# (D1158, D1160, the owner: "from the gate: right after the bridge": it comes in, and goes out, on the town side of
+	# the bridge nearest the gate)
+	_edge = _entry_point(market)
 	_hit = {}
 	_stunned_until = -1.0
-	_defended = int(r.data.get("strength", 1)) == 0 and not g.never_loss \
+	_defended = ThiefRules.config().giant_defended_ends and int(r.data.get("strength", 1)) == 0 and not g.never_loss \
 		and GiantRules.defence_score(play.game, g) >= ThiefRules.config().defended_score
 	if _defended:  # (D1131: a calm night in a defended town: it stops at the edge, bows and goes)
 		_centre = _edge.lerp(_centre, 0.18)
@@ -1436,3 +1437,35 @@ func _smash_burst(house: Node3D) -> void:
 	burst.global_position = house.global_position + Vector3(0, 0.8, 0)
 	burst.emitting = true
 	Later.after(burst, 2.5).connect(burst.queue_free)
+
+
+## D1160: where a giant comes in: the street point just past the bridge nearest the market's gate (on the town side);
+## no bridge near the gate: the gate itself.
+func _entry_point(market: MarketBase) -> Vector3:
+	var gate: Vector3 = market.layout.gate_point
+	var g2 := Vector2(gate.x, gate.z)
+	var bridge := Vector2.INF
+	var half: float = 0.0
+	for p: Variant in play.game.market_pieces:
+		var d: Dictionary = p
+		var pd: BuildPieceData = MarketGrid.piece_data(StringName(String(d.get("id", ""))))
+		if pd == null or pd.category != BuildPieceData.Category.BRIDGE or bool(d.get("bp", false)):
+			continue
+		var at: Vector2 = GiantRules.piece_world(d)
+		if at.distance_to(g2) < 45.0 and (bridge == Vector2.INF or at.distance_to(g2) < bridge.distance_to(g2)):
+			bridge = at
+			half = float(maxi(pd.size.x, pd.size.y)) * MarketGrid.CELL * 0.5
+	if bridge == Vector2.INF:
+		return gate
+	var into: Vector2 = (bridge - g2).normalized()
+	var want: Vector2 = bridge + into * (half + 3.0)
+	var best: Vector2 = want
+	var best_d: float = INF
+	for w: Vector2 in market.layout.walk_points:  # (the street point there, on the town side of the bridge)
+		if (w - bridge).dot(into) < half * 0.6:
+			continue
+		var dd: float = w.distance_to(want)
+		if dd < best_d:
+			best_d = dd
+			best = w
+	return Vector3(best.x, 0, best.y)
