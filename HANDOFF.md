@@ -1,13 +1,19 @@
 # HANDOFF — start here
 
-## 18 Dec, late (D1156–D1176, same branch, not merged or pushed)
+## 18 Dec, late (D1156–D1181, same branch, not merged or pushed)
 - Giants: repairs open first on a click (D1156, D1173); the giant keeps walking while fed (D1162); guardian levels for
   shrines and the temple, buildings touching a ring guarded (D1163–D1167, D1174), glowing rings (D1165, D1168);
   the countdown starts at the building (D1169); one held thief notice (D1170); per-shrine bells and wishes, the meter
   on top (D1171–D1172); a summary notice of what the giant smashed (D1174). Tetsu fishes only the chosen kinds (D1161).
 - Production twice as fast (D1175). Catching: a net swing, bugs hopping on, restless wild animals, every try uses the
   tool (D1176).
-- Checks: 515 tests; probes d1173_town_checks, d1176_net_catch (--no-save; the save unchanged).
+- Then (D1177–D1181): catch any bug, a bug caught on the tree it flew to, trails, level 3 untouchable, the night
+  clock on a moved clock; one animal per spot (the still twin hidden), caves (3 forest, 3 mountain) with animal spots
+  by them, mountain boars/macaques/white hares chased, harder catches; gatherers clear the woods' own trees and are
+  drawn where they last worked; each shrine's own donations and protection; shrine upgrades with the shop's light
+  moment and level dressing (bespoke level models not made).
+- Checks: 515 tests; probes d1173–d1181 (--no-save; while the owner played, in the test copy on a copy of their save,
+  the test copy's own save restored after).
 
 ## 18 Dec, night (D1117–D1155, branch `feature/market-events`, not merged or pushed)
 - Market events (docs/requests/market-event-01.md, docs/events.md "As built"), all phases: thieves, guards, guard
