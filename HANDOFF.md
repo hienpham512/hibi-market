@@ -1,7 +1,40 @@
 # HANDOFF — start here
 
-## 17 Dec (D953-D1090; `feature/build-polish` merged to main and pushed at D1032; now branch `feature/grass-colour`,
-## not merged or pushed)
+## 18 Dec (D1091-D1107; `feature/grass-colour` merged to main and pushed at D1107, merge 813aab40)
+Everything up to D1107 is on main and on origin. The owner played on their new game (Town level 9, Vietnamese) and sent
+fixes one by one (each a D-number in docs/decisions.md):
+- **Language (D1098):** the game starts in places.tscn, never boot.gd, so the saved language was never applied at
+  start: now applied first in Places._ready; a language picked later reloads the scene (saved on the way, straight back
+  into play). Missed texts translated (Tetsu's lines, build bar, catch kinds, "Lv" → tr("Lv%d")); job names (D1097).
+  Mark every line of a multi-line list with `# i18n` (the marker must END the line), else the tool skips it.
+  tools/smoke/d1098_untranslated.gd lists any English text shown in 29 screens.
+- **Offline (D1095):** no networking anywhere; tests/unit/test_offline.gd fails if any appears.
+- **Chapters:** a finished chapter's pack opens at once, not when the next chapter (level-gated) opens (D1099, request
+  chapter_done).
+- **Challenges' guides:** fishing in order (hire Tetsu → buy market water → fish at the market / on the farm, D1101);
+  gathering tips a gathering helper (D1102).
+- **Helpers:** rare seeds (golden rice) bought by the crop keeper in Tama's rare corner with kokorozuke, for a
+  Helpers-first crop (D1103) and when a wanted or last-grown rare crop runs out (D1104), quietly (D1107); buy_seeds
+  refuses rare crops (they were free for coins). Resting gatherers show "Resting · m:ss" (D1093). The order keeper
+  rushes only for taken orders (D1090).
+- **Shops:** a shop that cooks sells only its own dishes: the dango café and the taiyaki stall get three each
+  (mitarashi and goma dango, custard and matcha taiyaki, D1105). Every shop type has at least three goods now.
+- **Art:** the banana plant redrawn real (D1100, tools/blender/soft_trees.py; tools/blender/plant_preview.py renders a
+  plant with its vertex colours); taiyaki drawn as a moulded cake, not a fish (D1106, item_icons_real.taiyaki_cake);
+  the fish shadow's motion fixed frame by frame (D1091, tools/smoke/d1091_fish_shadow.gd).
+- **UI:** the out-of-tools card's picture (D1092); the developer place menu never opens in play (H hides the UI, D1094);
+  the town hall off the main street's tiles again (D1096: one cell north; left has no path at its front).
+- Tests: 486 passed at D1106 (D1107 parse-checked only). Smoke play clean at D1098.
+- **The owner's standing instructions:** run Godot directly in the project on the real save (no copies), BUT
+  (18 Dec, at the merge) "do not run tests or the game until I say so": no tests, probes or game runs until they ask;
+  still parse-check changed .gd with --check-only before committing. Never merge or push without their yes.
+- Open / to watch: probes ran on the owner's live save and changed it a little (D1101's probe turned the day's first
+  challenge into a fishing one; tips and coins moved while probes played). Untracked leftovers in the repo root
+  (d1060_cycle_*.png and .import) and an Ishida backup .glb in art_source/ can be deleted or kept; docs/requests/
+  test-assets/ must never be committed.
+
+## 17 Dec (D953-D1090; `feature/build-polish` merged to main and pushed at D1032; then branch `feature/grass-colour`,
+## merged and pushed 18 Dec at D1107)
 The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights since the merge:
 - The game stands still while closed (D1053: UtcClock and GameClock leave out closed_total); nothing pops up behind the
   title (D1052); saved numbers come back as whole numbers (D1063: the mountain's open areas, gifts, level rewards).
@@ -27,7 +60,7 @@ The owner played and sent fixes one by one (each a D-number in docs/decisions.md
   land office's (D1089); the order keeper rushes only for taken orders (D1090).
 - The owner asked (17 Dec) to run Godot directly in the project on the real (test) save, no copies.
 - The paused clock checked with a real quit and reload (D1053 note).
-- Open: the fish shadow's motion is not seen in the game; the "Lambda capture was freed"
+- The fish shadow was checked and fixed on 18 Dec (D1091). The "Lambda capture was freed"
   log lines are harmless (D1051 note).
 
 ## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
