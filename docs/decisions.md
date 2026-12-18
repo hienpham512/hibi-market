@@ -11343,5 +11343,5 @@ Yuki-nyūdō braziers and the temple; Bakekujira none).
 - Models: defence_brazier_a (a kagaribi: three tied legs, an iron basket, split logs, glowing flames lit at night, a
   stone ring) and defence_shimenawa_gate_a (cedar posts, a three-strand straw rope, shide papers, tassels), in
   tools/blender/real_props.py; shop pictures rendered in Blender. The Chinese font subset gained 瞭 and 篝.
-Not built: the temple's bigger circle when upgraded (the old temple has one level), the camera for the bell on the
-temple itself (it is on the giant bar). Tests: 505 pass; the giant scenes are parse-checked, not yet seen in game.
+Not built: the temple's bigger circle when upgraded (the old temple has one level), a bell button on the
+temple itself (it is on the giant bar for now). Tests: 505 pass; the giant scenes are parse-checked, not yet seen in game.
