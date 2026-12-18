@@ -11147,3 +11147,9 @@ staff portraits fall back to the person icon until a capture run. Tests added (n
 The owner's run: "Trying to assign an array of type "Array" to a variable of type "Array[String]"" at
 guard_patrol.gd:30. A typed array chosen with `x if c else y` comes out untyped in GDScript; sync() and chase()'s
 return now pick it with a plain if. The other one-line choices in the events code give plain values (checked).
+
+## D1120 — Fix: releasing a character from the F8 panel stopped the game (18 Dec 2026)
+The owner's run: "Invalid assignment of property 'pixelsize' on Label3D" (event_test.gd:234). D1116's whole-file
+rename of `_size` to `size` also turned the name tag's pixel_size, font_size and outline_size into pixelsize,
+fontsize and outlinesize; restored (every other "size" word compared with D1115's file: only these three). The
+headless parse check did not catch it: a script whose dependencies need the autoloads is not fully type-checked there.

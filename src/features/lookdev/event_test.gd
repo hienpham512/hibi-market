@@ -231,9 +231,9 @@ func _tag(data: CastCharacterData, size: float) -> Label3D:
 	tag.position = Vector3(0, data.height_m * size * 1.08 + 0.2, 0)
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.no_depth_test = true
-	tag.pixelsize = 0.004
-	tag.fontsize = 28
-	tag.outlinesize = 8
+	tag.pixel_size = 0.004
+	tag.font_size = 28
+	tag.outline_size = 8
 	tag.modulate = Color(1.0, 0.97, 0.88)
 	tag.outline_modulate = Color(0.25, 0.16, 0.1)
 	return tag
