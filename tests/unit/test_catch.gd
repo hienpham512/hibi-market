@@ -38,7 +38,8 @@ func test_chase_catch_keep_and_sell() -> void:
 	var spot: String = _animal_spot()
 	assert_false(spot.is_empty(), "an animal spot in the woods")
 	assert_eq(_ask(&"chase", {"spot": spot}).error, &"needs_tool_trap", "the trap first")
-	game.farm_items["tool_trap"] = 50
+	game.farm_items["tool_trap"] = 400
+	var uses: int = MarketRules.tool_uses(game, "tool_trap")
 	var caught: int = 0
 	var fled: int = 0
 	var escaped: int = 0
@@ -54,6 +55,7 @@ func test_chase_catch_keep_and_sell() -> void:
 			fled += 1
 			assert_eq(int(game.chases[spot]), int(r.data.tries), "it hid: the tries counted")
 	assert_true(caught > 30 and fled > 30 and escaped > 3, "caught %d, ran %d, got away %d" % [caught, fled, escaped])
+	assert_eq(MarketRules.tool_uses(game, "tool_trap"), uses - 200, "D1176: every try used the trap once")
 	assert_eq(game.catches.size(), caught, "each caught one waits for a choice")
 	var first: String = String(game.catches[0])
 	var kept: BackendResult = _ask(&"keep_catch", {"find": first})

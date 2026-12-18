@@ -4,7 +4,8 @@ extends RefCounted
 ## keep after it until you get it; sometimes it gets away and drops nothing, sometimes a material; caught, the player
 ## keeps it on the farm as a pet or sells it; with skill points more animals come, and rare ones"): the chase.
 ##
-## `chase` {spot}: one try at the animal there (the trap must be in hand; one use when it is caught). The rules decide:
+## `chase` {spot}: one try at the animal there (the trap, or the net for a bug, must be in hand; D1176: each try uses
+## one). The rules decide:
 ## caught (likelier each try: CATCH_FIRST + CATCH_STEP a try, more with the Gathering skills), got away (ESCAPE a try
 ## after the first; half the time it leaves a material), or it runs and hides (try again). Caught: what it gives as
 ## before (the D511 haul), and the animal waits in `catches` for `keep_catch` (a pet on the farm) or `sell_catch`.
@@ -66,8 +67,9 @@ func _chase(r: BackendRequest) -> BackendResult:
 	rng.seed = hash("chase:%s:%d:%d" % [spot, tries, game.now()])
 	var roll: float = rng.randf()
 	var out := BackendResult.accept("", {"find": String(find.id), "tries": tries + 1})
+	MarketRules.use_tool(game, String(find.tool))  # (D1176, the owner: "each catch costs a use of the tool": every try)
+	out.data["uses_left"] = MarketRules.tool_uses(game, String(find.tool))
 	if roll < catch_chance(game, tries):
-		MarketRules.use_tool(game, String(find.tool))
 		var n: int = rng.randi_range(find.amount.x, find.amount.y)
 		game.add_item(find.item, n)
 		var bug: bool = find.group == &"critter"

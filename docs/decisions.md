@@ -11695,3 +11695,18 @@ trees, animals…". Every time halved, in the data and in the generators (tools/
 farm_buildings.py): workshop recipes (median 60 → 30 s, at least 10 s), crops (median 200 → 100 s, at least 20 s),
 trees (first fruit 30 → 15 min, again 15 → 7.5 min; at least 5 and 3 min), animal pens (median 450 → 225 s, at least
 2 min). Skills, staff and upgrades still shorten them from there. Tests that waited "30 s, still growing" now wait 6 s.
+
+## D1176 — The net swung, bugs hop on, animals keep moving, each try uses the tool (18 Dec 2026)
+The owner: "bug catching should have an animation when using the net; the bug may (or may not) jump at the first try
+to another tree, so the player keeps catching; the animals keep moving, not standing still, till the player catches
+them; each catch costs a use of the tool".
+- Each try at a bug or an animal uses one of its tool (net or trap), caught or not (CatchRules `chase`; "Careful
+  hands" may still spare one). Before, only a catch used it.
+- A bamboo net (pole, hoop, see-through bag; drawn over the leaves) swings down over the bug from the camera's side
+  with a swish once the try is accepted; caught, the bug is gone into it; missed, it comes up empty and the bug flies
+  off: to another tree 4–15 m away as before, or, with none near, round its own trunk (it used to fly up into the sky
+  and stay there).
+- A click near the bug or animal being chased (48 px) is a try at it, not the tree it landed on.
+- Wild animals in the forest, the mountain and the island are restless: from spot to spot with short looks
+  (0.4–1.3 s), never a nap, a wider range (7 m) and a quicker walk. Off screen they still rest, as everything does.
+- Probe tools/smoke/d1176_net_catch.gd (--no-save): on-screen animals stood 4–6 s out of 15; nets 36 → 35 → 34; shots.

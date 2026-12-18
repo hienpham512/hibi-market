@@ -18,6 +18,9 @@ var bug: bool = false
 var roam: float = 0.0              # (alone: how far it wanders from home, metres; 0 stays)
 var ground: Callable               # (alone: height of the ground at (x, z), world)
 var walk_speed: float = 0.5
+## D1176 (the owner: "the animals in the forest and the mountain keep moving, never standing still, until caught"):
+## a wild one wanders on from spot to spot with only short looks about, and never naps.
+var restless: bool = false
 ## D1055 (the owner: "in the forest and on the mountain the animals move about, not just stand; never through each
 ## other; caught one by one, they run (not teleport), into a cave means it got away; a bug jumps to another tree"):
 ## how far from the camera it still moves (wild animals: the whole view), and the run and flight the chase uses.
@@ -178,8 +181,8 @@ func _roam(delta: float) -> bool:
 	var at: Vector3 = model.global_position
 	var to: Vector3 = Vector3(_target.x - at.x, 0, _target.z - at.z)
 	if to.length() < 0.08:
-		_state = &"look"
-		_left = randf_range(2.0, 6.0)
+		_state = &"look" if not restless or randf() < 0.6 else &"eat"
+		_left = randf_range(2.0, 6.0) if not restless else randf_range(0.4, 1.3)
 		return false
 	var step: Vector3 = to.normalized() * minf(walk_speed * delta, to.length())
 	var p: Vector3 = at + step
@@ -236,7 +239,7 @@ func _arrive() -> void:
 	_target = _home
 	_run_to = Vector3.INF
 	_state = &"look"
-	_left = randf_range(1.5, 3.0)
+	_left = randf_range(1.5, 3.0) if not restless else randf_range(0.6, 1.2)
 	if bug:
 		_model_y = model.position.y
 	ran.emit()
@@ -287,7 +290,7 @@ func _pick_state() -> void:
 		_state = [&"look", &"hop", &"look"][randi() % 3]
 		_left = randf_range(1.5, 4.0)
 		return
-	if roam > 0.0 and randf() < 0.75 and _sleep < 0.1:  # (D1055: wandering more often, never onto another; D1061: more)
+	if roam > 0.0 and randf() < (0.92 if restless else 0.75) and _sleep < 0.1:  # (D1055: wandering more often, never onto another; D1061: more)
 		for _try: int in 6:
 			var a: float = randf() * TAU
 			var r: float = randf_range(0.6, roam)
@@ -297,11 +300,13 @@ func _pick_state() -> void:
 		_state = &"walk"
 		return
 	_state = STATES[randi() % STATES.size()]
-	if roam > 0.0 and _state == &"sleep" and randf() < 0.6:  # (D1061: a wild one in the open rarely naps)
+	if roam > 0.0 and _state == &"sleep" and (restless or randf() < 0.6):  # (D1061: a wild one in the open rarely naps)
 		_state = &"look"
 	_left = randf_range(6.0, 14.0) if _state == &"sleep" else randf_range(2.5, 7.0)
 	if roam > 0.0:  # (D1061: shorter pauses between its walks)
 		_left = randf_range(4.0, 8.0) if _state == &"sleep" else randf_range(1.2, 3.5)
+	if restless:
+		_left = randf_range(0.4, 1.3)
 
 
 func _walk(delta: float) -> void:
