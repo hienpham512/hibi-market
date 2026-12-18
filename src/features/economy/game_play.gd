@@ -2184,7 +2184,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if p is MarketBase and point != Vector3.INF and held.is_empty() and (p as MarketBase).visitors != null:  # (D830)
 		for tp: Array in (p as MarketBase).visitors.temples():
 			if Vector2(point.x - (tp[1] as Vector3).x, point.z - (tp[1] as Vector3).z).length() < 1.8:
-				open_temple("", true)
+				if not _temple_bell_click(String(tp[0])):
+					open_temple("", true)
 				return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
 	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
@@ -2261,8 +2262,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_bansho(p as MarketBase, p.piece_nodes[int(hit.index)] as Node3D)
 		elif svc == "guard_post":  # (D1122: a guard post the player built: its guards)
 			open_guard_post(String((hit.piece as PlacePiece).get_meta(&"uid", "")))
-		elif svc == "temple":  # (D517: wishes)
-			open_temple()
+		elif svc == "temple":  # (D517: wishes; D1142: while a giant visits, its bell)
+			if not _temple_bell_click(String((hit.piece as PlacePiece).get_meta(&"uid", ""))):
+				open_temple()
 		elif svc == "ship_ticket_office":  # (D832: the island's ship)
 			open_ticket_office()
 		elif svc == "town_hall":  # (D712: land deeds)
@@ -5751,6 +5753,20 @@ func _build_lot(p: PlaceBase, slot: BuildingSlot, t: TownBuildingData) -> void:
 
 ## A home: who lives there (their names), and its upgrade (one more resident a level).
 ## Polish-02 #21 (the owner: "clicking a home shows who lives there with their NPC avatars"): straight to its people.
+## D1142 (the request: "the temple bell: a button on the temple"): while a giant visits, clicking a temple that has
+## a bell rings it (as the bell on the giant's tray does); true when it did.
+func _temple_bell_click(uid: String) -> bool:
+	if game.giant.is_empty():
+		return false
+	for e: Dictionary in GiantRules.placed_defences(game):
+		if (e.def as DefenceData).bell and (uid.is_empty() or String(e.uid) == uid):
+			var ev: Node = get_node_or_null(^"GiantEvent")
+			if ev != null:
+				ev.call(&"_ring_bell")
+			return true
+	return false
+
+
 ## D1139 (the owner: "the giant destroys shops and buildings; the player then repairs them to work again"): a smashed
 ## building's repair: what it costs (coins, planks, nails by its level) and what you have; Repair asks the rules
 ## (giant_repair) and it stands and works again.

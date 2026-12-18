@@ -11469,3 +11469,8 @@ pushes it.
   8.7 / 15.3 ms). FPS in the owner's town (tools/smoke/d1141_fps.gd, saving off): 20 s without events, median
   16.7 ms (60 fps, the frame cap), p99 16.7 ms; with a giant visiting and a thief running, the same (median 16.7 ms,
   p99 16.7 ms). Docs: economy.md, game-flow-v5.md, world.md, seasons.md updated.
+
+## D1142 — The bell on the temple itself (18 Dec 2026)
+The request: "the temple bell: a button on the temple". While a giant visits, clicking a temple that has a bell (the
+old temple) rings it, as the tray's bell does (same request, cooldown and push); otherwise the temple opens as before.
+Seen in the owner's town with saving off (tools/smoke/d1142_temple_bell.gd): the click rang the bell, no window opened.

@@ -1,20 +1,18 @@
 # HANDOFF — start here
 
-## 18 Dec, evening (D1117–D1136, branch `feature/market-events`, not merged or pushed)
-- Market events (docs/requests/market-event-01.md, docs/events.md) built through all five phases: thieves, guards,
-  guard posts and bags (D1117–D1125); the six giant spirits (D1126–D1130); defences: shrines, the temple bell, stone
-  lanterns, the shimenawa gate and the brazier (new models), watchtowers (D1131); the seven-day forecast and 2–4
-  weather changes a day with crossfades (D1134); Wanted posters and giant pages in Books (D1136). F8 sends thieves
-  and any giant (debug builds). 509 tests pass; probes tools/smoke/d1134_phase4.gd, d1136_books.gd.
-- Also: two skill points a level, +1 from a grand pack (D1132); sell challenges tell what to get first, Old Tetsu for
-  fish, smaller targets (D1133).
-- **Save:** save_game() now does nothing while `game.saving` is off (D1135). Before that fix the Phase 4 probe wrote
-  its test changes into the owner's save (`~/Library/Application Support/HIBI Market/saves/main.json`): +60 each of
-  rice, sweet potato, kabocha, honey, strawberry, tai, candle, daikon (fewer where some sold), today's challenge list
-  replaced by one crab task, a Bakekujira visit and giant_* counts. A copy from before any repair is in the session
-  scratchpad (main_backup_before_repair.json); the repair waits for the owner's yes.
-- Not built: the giants' own sounds and special animations, a bell button on the temple itself, a bigger circle for
-  an upgraded temple. The owner's Studio rig_fix.json edits (e01–e05, e08–e10) stay uncommitted (they would undo D1114).
+## 18 Dec, night (D1117–D1142, branch `feature/market-events`, not merged or pushed)
+- Market events (docs/requests/market-event-01.md, docs/events.md), all five phases: thieves, guards, guard posts,
+  bags (D1117–D1125); six giants (D1126–D1130) with their own clips and sounds (D1137), a meter over the head with a
+  countdown (D1138–D1139), three packs by how it went, smashed buildings to repair (D1139), no push back on throws
+  (D1140), a random arrival every night (D1138); defences and the temple bell, also on the temple (D1131, D1142); the
+  forecast and 2–4 weather changes a day (D1134); Wanted posters and giant pages (D1136); debug tools in F8 (D1141).
+- Also: two skill points a level, +1 from a grand pack (D1132); sell challenges' tips and smaller targets (D1133);
+  save_game() never writes while saving is off (D1135).
+- Checks: 512 tests; tools/smoke_play.sh clean; 60 fps with a giant and a thief (tools/smoke/d1141_fps.gd).
+  Probes in tools/smoke/d1134–d1142 run in the owner's town with saving off (the save stays untouched).
+- The editor must import the new giant clips and the event sounds (click into it once).
+- Not built: Mikoshi-nyūdō's tea clip (it bent the sleeve), a bigger circle for an upgraded temple (one level).
+  The owner's Studio rig_fix.json edits (e01–e05, e08–e10) stay uncommitted (they would undo D1114).
 - Separately, branch `feature/shop-pause` (D1108) is committed, not merged.
 
 ## 18 Dec, later (D1109, branch `feature/market-events` from main, not merged or pushed)
