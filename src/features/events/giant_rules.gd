@@ -35,7 +35,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_repair", &"giant_debug_items", &"giant_debug_time_up"]:
+			&"giant_smash", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -350,8 +350,54 @@ static func placed_defences(state: GameState) -> Array[Dictionary]:
 			continue  # (D1148: a smashed shrine or temple keeps nothing out until repaired)
 		var def: DefenceData = defence_of_piece(String(d.get("id", "")))
 		if def != null:
-			out.append({"uid": String(d.get("uid", "")), "def": def, "at": piece_world(d)})
+			var uid := String(d.get("uid", ""))
+			var lv: int = guardian_level(state, uid) if def.guardian else 1
+			out.append({"uid": uid, "def": def, "at": piece_world(d), "level": lv, "radius": defence_radius(def, d, lv)})
 	return out
+
+
+## D1163: a guardian's level (1 to 3; GameState.shrine_levels).
+static func guardian_level(state: GameState, uid: String) -> int:
+	return clampi(int(state.shrine_levels.get(uid, 1)), 1, 3)
+
+
+## D1163: a defence's reach: a guardian's from its size (half its footprint plus its own radius) and its level; the
+## others their own radius.
+static func defence_radius(def: DefenceData, piece: Dictionary, level: int) -> float:
+	if not def.guardian:
+		return def.radius
+	var data: BuildPieceData = MarketGrid.piece_data(StringName(String(piece.get("id", ""))))
+	var half: float = float(maxi(data.size.x, data.size.y)) * MarketGrid.CELL * 0.5 if data != null else 1.0
+	return (half + def.radius) * def.level_radius[clampi(level, 1, 3) - 1]
+
+
+## D1163: the highest guardian level whose circle holds this building (0: none).
+static func protection_level(state: GameState, store: String) -> int:
+	var at: Variant = _store_at(state, store)
+	if at == null:
+		return 0
+	var best: int = 0
+	for e: Dictionary in placed_defences(state):
+		if (e.def as DefenceData).guardian and (e.at as Vector2).distance_to(at) <= float(e.radius):
+			best = maxi(best, int(e.level))
+	return best
+
+
+## D1163: the hits it takes to smash a building (1 unguarded; a guardian's level_hits; 0: it can't be smashed).
+static func hits_needed(state: GameState, store: String) -> int:
+	var lv: int = protection_level(state, store)
+	if lv <= 0:
+		return 1
+	var best: int = 1
+	for e: Dictionary in placed_defences(state):
+		var def: DefenceData = e.def
+		var at: Variant = _store_at(state, store)
+		if def.guardian and int(e.level) == lv and at != null and (e.at as Vector2).distance_to(at) <= float(e.radius):
+			var h: int = def.level_hits[lv - 1]
+			if h <= 0:
+				return 0
+			best = maxi(best, h)
+	return best
 
 
 ## How well the town is defended against a giant: the defences it is weak to (each counts once, at most 6).
@@ -377,8 +423,8 @@ static func safe(state: GameState, store: String) -> bool:
 		return false
 	for e: Dictionary in placed_defences(state):
 		var def: DefenceData = e.def
-		if def.keep_out and (e.at as Vector2).distance_to(at) <= def.radius:
-			return true
+		if (def.keep_out or def.guardian) and (e.at as Vector2).distance_to(at) <= float(e.radius):
+			return true  # (D1163: the goods on its shelves are safe in a guardian's circle)
 	return false
 
 
@@ -389,7 +435,7 @@ static func warm(state: GameState, store: String) -> bool:
 		return false
 	for e: Dictionary in placed_defences(state):
 		var def: DefenceData = e.def
-		if def.thaw and (e.at as Vector2).distance_to(at) <= def.radius:
+		if def.thaw and (e.at as Vector2).distance_to(at) <= float(e.radius):
 			return true
 	return false
 
@@ -430,15 +476,51 @@ func _giant_smash(r: BackendRequest) -> BackendResult:
 	if game.giant.is_empty() or not smashable(game, store) or game.damaged.has(store):
 		return BackendResult.refuse("", &"bad_request")
 	var g: GiantData = giant_of(String(game.giant.giant))
-	if g == null or g.never_loss or safe(game, store):
-		return BackendResult.refuse("", &"not_ready")  # (Bakekujira never; a shrine's circle keeps its buildings)
+	var need: int = hits_needed(game, store)
+	if g == null or g.never_loss or need <= 0:
+		return BackendResult.refuse("", &"not_ready")  # (Bakekujira never; a level 3 guardian keeps it whole)
+	# (D1163: in a guardian's circle a building takes more than one hit: counted on this visit)
+	var hits: Dictionary = game.giant.get("hits", {})
+	hits[store] = int(hits.get(store, 0)) + 1
+	game.giant["hits"] = hits
+	if int(hits[store]) < need:
+		return BackendResult.accept("", {"store": store, "smashed": false, "hit": int(hits[store]), "of": need})
 	var smashed: Array = game.giant.get("smashed", [])  # (D1148: no limit a night: it keeps smashing while hungry)
 	smashed.append(store)
 	game.giant["smashed"] = smashed
 	game.damaged[store] = {"by": String(g.id), "at": game.now()}
 	game.record(&"giant_smashed")
 	game.notify()
-	return BackendResult.accept("", {"store": store})
+	return BackendResult.accept("", {"store": store, "smashed": true, "hit": need, "of": need})
+
+
+## D1163: a shrine or the temple a level up (2, then 3): its coins and goods; its circle grows, the giant slows more,
+## buildings in it take more hits (level 3: none smashed).
+func _shrine_upgrade(r: BackendRequest) -> BackendResult:
+	var uid := String(r.payload.get("uid", ""))
+	var def: DefenceData = null
+	for e: Dictionary in placed_defences(game):
+		if String(e.uid) == uid and (e.def as DefenceData).guardian:
+			def = e.def
+	if def == null:
+		return BackendResult.refuse("", &"bad_request")
+	var lv: int = guardian_level(game, uid)
+	if lv >= 3:
+		return BackendResult.refuse("", &"maxed")
+	var coins: int = def.upgrade_coins[lv]
+	var items: Dictionary = def.upgrade_items[lv]
+	if game.coins < coins:
+		return BackendResult.refuse("", &"not_enough_coins")
+	for k: Variant in items:
+		if game.count(StringName(String(k))) < int(items[k]):
+			return BackendResult.refuse("", &"not_enough")
+	game.coins -= coins
+	game.spend("buildings", coins)
+	for k2: Variant in items:
+		game.add_item(StringName(String(k2)), -int(items[k2]))
+	game.shrine_levels[uid] = lv + 1
+	game.notify()
+	return BackendResult.accept("", {"uid": uid, "level": lv + 1, "coins": coins, "items": items})
 
 
 ## D1139: what a smashed building's repair costs: coins, planks and nails by its level.
@@ -459,6 +541,7 @@ func _giant_repair(r: BackendRequest) -> BackendResult:
 		if game.count(StringName(id)) < int(cost[id]):
 			return BackendResult.refuse("", &"not_enough")
 	game.coins -= int(cost.coins)
+	game.spend("buildings", int(cost.coins))
 	for id: String in ["plank", "nail"]:
 		game.add_item(StringName(id), -int(cost[id]))
 	game.damaged.erase(store)

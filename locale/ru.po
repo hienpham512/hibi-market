@@ -51,6 +51,9 @@ msgstr "%d ч"
 msgid "%d hearts"
 msgstr "Сердец: %d"
 
+msgid "%d hits to smash a building"
+msgstr "%d ударов, чтобы разрушить здание"
+
 msgid "%d hours back"
 msgstr "на %d ч назад"
 
@@ -257,6 +260,9 @@ msgstr "%s доволен!"
 
 msgid "%s is in port"
 msgstr "%s в порту"
+
+msgid "%s is now level %d."
+msgstr "%s теперь уровня %d."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s убран из приоритета помощников."
@@ -824,6 +830,9 @@ msgstr "Овца"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Из порта к Острову маяка ходит корабль: за морем старая рыбацкая деревня, её маяк тёмен много лет. Зафрахтуйте его один раз, и он будет возить вас и горожан, когда захотите."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "Святилище или храм защищают здания в своём круге от духов-великанов: там великан идёт медленнее и бьёт несколько раз, чтобы разрушить. Уровень 3: ничего не разрушается. Чем больше святилище, тем шире круг."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Навык, изученный позже, всё ещё нуждается в нём: сначала верните тот."
@@ -1994,6 +2003,9 @@ msgstr "Хризантемы"
 
 msgid "Chōchin"
 msgstr "Тётин"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "Круг %d м · великан ×%.1f · %s"
 
 msgid "Citizens"
 msgstr "Жители"
@@ -3837,6 +3849,9 @@ msgstr "Умелый торговец"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Отлично! Теперь масштаб: колесо мыши (или щипок на тачпаде)."
 
+msgid "Goods"
+msgstr "Товары"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
 
@@ -4250,6 +4265,9 @@ msgstr "Высокое"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
+
+msgid "Highest level"
+msgstr "Наивысший уровень"
 
 msgid "Hikari"
 msgstr "Хикари"
@@ -5904,6 +5922,9 @@ msgstr "Ни одна лавка не берёт: забирайте сами"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Лавок пока нет: постройте на рынке (Строительство, Лавки)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "Пока нет ни святилища, ни храма: постройте на рынке (Украшения, Службы)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "Очков навыков нет: два за каждый уровень города, ещё одно за большой набор наград."
 
@@ -6954,6 +6975,9 @@ msgstr "Прогресс"
 msgid "Prosperous"
 msgstr "процветающий"
 
+msgid "Protection"
+msgstr "Защита"
+
 msgid "Prune it"
 msgstr "Обрезать"
 
@@ -7925,6 +7949,9 @@ msgstr "Деревце"
 
 msgid "Smaller"
 msgstr "Мельче"
+
+msgid "Smashed: repair it to guard again."
+msgstr "Разрушено: отремонтируйте, чтобы снова защищало."
 
 msgid "Smoked ayu"
 msgstr "Копчёный аю"
@@ -9582,6 +9609,9 @@ msgstr "Сначала улучшите имеющуюся лавку до вы�
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Улучшить овощной прилавок до 2-го уровня"
 
+msgid "Upgrade to Lv%d"
+msgstr "До уровня %d"
+
 msgid "Upgrade to level %d"
 msgstr "Улучшить до уровня %d"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "здания нельзя разрушить"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "купите участок: %s (лавка Тамы · Воды, или земельная контора)"

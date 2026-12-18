@@ -51,6 +51,9 @@ msgstr "%d h"
 msgid "%d hearts"
 msgstr "%d corazones"
 
+msgid "%d hits to smash a building"
+msgstr "%d golpes para destrozar un edificio"
+
 msgid "%d hours back"
 msgstr "%d h atrás"
 
@@ -257,6 +260,9 @@ msgstr "¡%s está feliz!"
 
 msgid "%s is in port"
 msgstr "%s está en el puerto"
+
+msgid "%s is now level %d."
+msgstr "%s ahora es de nivel %d."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s ya no es prioridad de los ayudantes."
@@ -824,6 +830,9 @@ msgstr "Una oveja"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Un barco zarpa del puerto a la isla del Faro: un viejo pueblo pesquero al otro lado del mar, su faro apagado desde hace años. Flétalo una vez y te llevará a ti y a la gente del pueblo cuando quieras."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "Un santuario o el templo protege los edificios de su círculo de los espíritus gigantes: el gigante camina más lento allí y necesita varios golpes para destrozarlos. Nivel 3: no destroza ninguno. Cuanto más grande el santuario, mayor el círculo."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Una habilidad aprendida después aún la necesita: devuelve esa primero."
@@ -1994,6 +2003,9 @@ msgstr "Crisantemos"
 
 msgid "Chōchin"
 msgstr "Chōchin"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "Círculo %d m · el gigante ×%.1f · %s"
 
 msgid "Citizens"
 msgstr "Vecinos"
@@ -3837,6 +3849,9 @@ msgstr "Buen regateador"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "¡Bien! Ahora el zoom: gira la rueda del ratón (o pellizca en el panel táctil)."
 
+msgid "Goods"
+msgstr "Productos"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Los productos salen de tu almacén: cultívalos y fabrícalos en la granja."
 
@@ -4250,6 +4265,9 @@ msgstr "Alto"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Buen ambiente; trae suerte a la tienda que visita (ventas extra esa noche)"
+
+msgid "Highest level"
+msgstr "Nivel máximo"
 
 msgid "Hikari"
 msgstr "Hikari"
@@ -5904,6 +5922,9 @@ msgstr "Ninguna tienda lo acepta: recógelo tú"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Aún no hay tiendas: construye una en el mercado (Construir, Tiendas)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "Aún no hay santuario ni templo: construye uno en el mercado (Decoraciones, Servicios)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "No quedan puntos de habilidad: dos por cada nivel del pueblo, uno más con un gran paquete de recompensas."
 
@@ -6954,6 +6975,9 @@ msgstr "Progreso"
 msgid "Prosperous"
 msgstr "próspero"
 
+msgid "Protection"
+msgstr "Protección"
+
 msgid "Prune it"
 msgstr "Podarlo"
 
@@ -7925,6 +7949,9 @@ msgstr "Árbol pequeño"
 
 msgid "Smaller"
 msgstr "Más pequeño"
+
+msgid "Smashed: repair it to guard again."
+msgstr "Destrozado: repáralo para que vuelva a proteger."
 
 msgid "Smoked ayu"
 msgstr "Ayu ahumado"
@@ -9582,6 +9609,9 @@ msgstr "Mejora primero la que tienes al nivel máximo: luego podrás construir u
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Mejora el puesto de verduras al nivel 2"
 
+msgid "Upgrade to Lv%d"
+msgstr "Subir a nivel %d"
+
 msgid "Upgrade to level %d"
 msgstr "Mejorar al nivel %d"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "los edificios no pueden destrozarse"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "compra una parte de %s (tienda de Tama · Aguas, o la oficina de tierras)"

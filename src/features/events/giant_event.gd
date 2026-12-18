@@ -753,7 +753,7 @@ func _defences_stop() -> bool:
 	for e: Dictionary in _defs:
 		var def: DefenceData = e.def
 		var d: float = (e.at as Vector2).distance_to(at)
-		if def.keep_out and d <= def.radius + 0.8:
+		if def.keep_out and d <= float(e.radius) + 0.8:
 			giant.walk(PackedVector3Array())
 			giant.play_action(&"look_around")
 			_hopping = false
@@ -763,7 +763,10 @@ func _defences_stop() -> bool:
 				_hit[String(e.uid)] = true
 				play.hud.toast(tr("%s stopped at the %s's edge.") % [tr(data.display_name), tr(def.display_name)])
 			return true
-		if def.slow < 1.0 and d <= def.radius:
+		if def.guardian and d <= float(e.radius):  # (D1163: in a shrine's or the temple's circle it slows, by its level)
+			factor = minf(factor, def.level_slow[clampi(int(e.level), 1, 3) - 1])
+			continue
+		if def.slow < 1.0 and d <= float(e.radius):
 			if data.weaknesses.has(String(def.kind)) and def.stun_seconds > 0.0 and not _hit.has(String(e.uid)):
 				_hit[String(e.uid)] = true
 				_stunned_until = _time + def.stun_seconds
@@ -820,7 +823,7 @@ func _near_bells() -> Array[String]:
 	var gp := Vector2(giant.position.x, giant.position.z)
 	for e: Dictionary in _defs:
 		var def: DefenceData = e.def
-		if def.bell and (e.at as Vector2).distance_to(gp) <= def.radius + 8.0:
+		if def.bell and (e.at as Vector2).distance_to(gp) <= float(e.radius) + 8.0:
 			out.append(String(e.uid))
 	return out
 
@@ -907,8 +910,8 @@ func _show_rings() -> void:
 	var want: Dictionary = {}
 	if show:
 		for e: Dictionary in _defs:
-			if (e.def as DefenceData).keep_out:
-				want[String(e.uid)] = e
+			if (e.def as DefenceData).keep_out or (e.def as DefenceData).guardian:
+				want[String(e.uid) + ":%d" % int(e.level)] = e
 	for uid: Variant in _rings.keys():
 		if not want.has(uid):
 			var m := _rings[uid] as Node
@@ -919,7 +922,7 @@ func _show_rings() -> void:
 		if _rings.has(uid) and is_instance_valid(_rings[uid]):
 			continue
 		var e: Dictionary = want[uid]
-		var r: float = (e.def as DefenceData).radius
+		var r: float = float(e.radius)
 		var ring := MeshInstance3D.new()
 		var torus := TorusMesh.new()
 		torus.inner_radius = r - 0.2
@@ -1080,6 +1083,12 @@ func _smash_near(anywhere: bool = false) -> bool:
 		return false
 	if giant != null and is_instance_valid(giant):
 		giant.face_point = best_at
+	if not bool(r.data.get("smashed", true)):  # (D1163: a guarded building holds: it shakes, the giant tries again soon)
+		_shake(0.06)
+		play._sound(&"knock")
+		_hit_shake(best_id, int(r.data.hit), int(r.data.of))
+		_smash_in = 2.0
+		return false
 		_pause_for(&"pushed_back", 0.9)
 	_shake(0.14)
 	play._sound(&"knock")
@@ -1283,7 +1292,7 @@ func _targets(market: MarketBase) -> Array:
 			spots.append([String(piece.get_meta(&"uid")), piece.position, pd.display_name if pd != null else ""])
 	return spots.filter(func(sp: Array) -> bool:
 		var id := String(sp[0])
-		return not play.game.damaged.has(id) and GiantRules.smashable(play.game, id) and not GiantRules.safe(play.game, id))
+		return not play.game.damaged.has(id) and GiantRules.smashable(play.game, id) and GiantRules.hits_needed(play.game, id) > 0)
 
 
 ## D1150 (the owner: "the giant keeps on smashing buildings, any one in the market"): while it is hungry (under
@@ -1440,3 +1449,35 @@ func _entry_point(market: MarketBase) -> Vector3:
 			best_d = dd
 			best = w
 	return Vector3(best.x, 0, best.y)
+
+
+## D1163: a guarded building hit but standing: it shudders, dust puffs, and "1/3" rises over it.
+func _hit_shake(lot: String, hit: int, of: int) -> void:
+	var market := _market()
+	if market == null or market.world == null:
+		return
+	var house := market.world.nodes.get(lot) as Node3D
+	if house == null or not is_instance_valid(house):
+		return
+	var b0: Basis = house.basis
+	var tw := house.create_tween()
+	for k: int in 4:
+		tw.tween_property(house, "basis", b0 * Basis(Vector3(0, 0, 1), deg_to_rad(2.5 * (1.0 if k % 2 == 0 else -1.0))), 0.05)
+	tw.tween_property(house, "basis", b0, 0.06)
+	var words := Label3D.new()
+	words.text = "%d/%d" % [hit, of]
+	words.font = UiStyle.TITLE_FONT
+	words.font_size = 48
+	words.outline_size = 10
+	words.modulate = Color(1.0, 0.85, 0.5)
+	words.outline_modulate = Color(0.2, 0.08, 0.05)
+	words.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	words.no_depth_test = true
+	words.pixel_size = 0.012
+	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	market.add_child(words)
+	words.global_position = house.global_position + Vector3(0, 5.0, 0)
+	var up := words.create_tween()
+	up.tween_property(words, "global_position:y", words.global_position.y + 1.5, 1.2)
+	up.parallel().tween_property(words, "modulate:a", 0.0, 1.2).set_delay(0.5)
+	up.tween_callback(words.queue_free)

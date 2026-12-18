@@ -11599,3 +11599,21 @@ test_tetsu_order (one kind: 12 of it and junk, nothing else; two: at most 6 of e
 The owner: "when throwing at the giant it stops now; it should keep walking forward". D1154's standing still to eat is
 undone: it catches and eats on the move (a good still counts at once, D1157). Seen in the test copy: five thrown, it
 walked on (3.3 m in the next 2 s).
+
+## D1163 — Shrines and the temple guard the buildings round them, with levels (18 Dec 2026)
+The owner: "shrines and the temple are like a guard post but for the buildings round them: the giant goes slower and
+doesn't destroy the buildings near them; each has a level: 2 makes it slower and a building takes 3 times to destroy,
+3 not at all; their size makes the circle".
+- A guardian's circle (DefenceData.guardian): half its footprint plus 4 m, × 1 / 1.3 / 1.6 by level (the small
+  shrine 5 m, the Inari shrine 7 m, the old temple 12 m at level 1). The giant now walks in (no more stopping at its
+  edge) but slows there: × 0.8 / 0.6 / 0.5. A building inside takes 2 / 3 hits to smash; level 3: none smashed
+  (GiantRules.hits_needed, counted on the visit: giant_smash answers {smashed, hit, of}). A hit that doesn't smash
+  shakes the building and shows "1/3" over it; the giant tries again 2 s later. Goods on shelves inside are safe at
+  any level. The shimenawa gate still blocks its path.
+- Levels (GameState.shrine_levels): Upgrade in the temple window's new Protection tab (every shrine and the temple:
+  level, circle, what it does, the next level's price): a shrine 600 coins + 5 stone + 5 planks for level 2, 1,500 +
+  10 + 10 for level 3; the temple twice that (shrine_upgrade). A smashed one guards nothing until repaired.
+- Build mode shows each guardian's circle at its level. Repairs now count in the day's spending (buildings).
+- Also: the temple's "Goods" wishes tab was never translated (its names were not marked): now in every language.
+Seen in the test copy: the Protection tab (the old temple 12 m, the Inari shrine 7 m, their prices). Tests:
+test_guardian_levels, test_smash_and_repair (two hits in a level 1 circle).

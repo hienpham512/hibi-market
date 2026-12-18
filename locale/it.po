@@ -51,6 +51,9 @@ msgstr "%d h"
 msgid "%d hearts"
 msgstr "%d cuori"
 
+msgid "%d hits to smash a building"
+msgstr "%d colpi per distruggere un edificio"
+
 msgid "%d hours back"
 msgstr "%d ore indietro"
 
@@ -257,6 +260,9 @@ msgstr "%s è felice!"
 
 msgid "%s is in port"
 msgstr "%s è in porto"
+
+msgid "%s is now level %d."
+msgstr "%s ora è di livello %d."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s non è più prioritario per gli aiutanti."
@@ -824,6 +830,9 @@ msgstr "Una pecora"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Una nave salpa dal porto per l'isola del Faro: un vecchio villaggio di pescatori oltre il mare, il suo faro spento da anni. Noleggiala una volta e porterà te e la gente del paese di là quando vuoi."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "Un santuario o il tempio protegge gli edifici nel suo cerchio dagli spiriti giganti: lì il gigante cammina più piano e servono più colpi per distruggerli. Livello 3: nessuno viene distrutto. Più grande è il santuario, più ampio il cerchio."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Un'abilità imparata dopo ne ha ancora bisogno: riprendi prima quella."
@@ -1994,6 +2003,9 @@ msgstr "Crisantemi"
 
 msgid "Chōchin"
 msgstr "Chōchin"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "Cerchio %d m · il gigante ×%.1f · %s"
 
 msgid "Citizens"
 msgstr "Abitanti"
@@ -3837,6 +3849,9 @@ msgstr "Buon contrattatore"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Bene! Ora lo zoom: gira la rotella del mouse (o pizzica sul trackpad)."
 
+msgid "Goods"
+msgstr "Merci"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "I prodotti vengono dal magazzino: coltivali e producili alla fattoria."
 
@@ -4250,6 +4265,9 @@ msgstr "Alta"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Bella atmosfera; porta fortuna al negozio che visita (vendite bonus per la notte)"
+
+msgid "Highest level"
+msgstr "Livello massimo"
 
 msgid "Hikari"
 msgstr "Hikari"
@@ -5904,6 +5922,9 @@ msgstr "Nessun negozio lo prende: raccoglilo tu"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Ancora nessun negozio: costruiscine uno al mercato (Costruisci, Negozi)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "Ancora nessun santuario o tempio: costruiscine uno al mercato (Decorazioni, Servizi)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "Niente punti abilità: due a ogni livello del paese, uno in più con un grande pacchetto premio."
 
@@ -6954,6 +6975,9 @@ msgstr "Progressi"
 msgid "Prosperous"
 msgstr "prospero"
 
+msgid "Protection"
+msgstr "Protezione"
+
 msgid "Prune it"
 msgstr "Potarlo"
 
@@ -7925,6 +7949,9 @@ msgstr "Alberello"
 
 msgid "Smaller"
 msgstr "Più piccolo"
+
+msgid "Smashed: repair it to guard again."
+msgstr "Distrutto: riparalo perché protegga di nuovo."
 
 msgid "Smoked ayu"
 msgstr "Ayu affumicato"
@@ -9582,6 +9609,9 @@ msgstr "Prima porta quello che hai al livello massimo: poi potrai costruirne un 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Porta la bancarella di verdure al livello 2"
 
+msgid "Upgrade to Lv%d"
+msgstr "Porta al liv. %d"
+
 msgid "Upgrade to level %d"
 msgstr "Migliora al livello %d"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "gli edifici non possono essere distrutti"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "compra una parte di %s (negozio di Tama · Acque, o ufficio fondiario)"

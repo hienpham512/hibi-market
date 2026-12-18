@@ -51,6 +51,9 @@ msgstr "%d Std."
 msgid "%d hearts"
 msgstr "%d Herzen"
 
+msgid "%d hits to smash a building"
+msgstr "%d Schläge, um ein Gebäude zu zertrümmern"
+
 msgid "%d hours back"
 msgstr "%d Std. zurück"
 
@@ -257,6 +260,9 @@ msgstr "%s freut sich!"
 
 msgid "%s is in port"
 msgstr "%s liegt im Hafen"
+
+msgid "%s is now level %d."
+msgstr "%s ist jetzt Stufe %d."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s ist nicht mehr zuerst für die Helfer."
@@ -824,6 +830,9 @@ msgstr "Ein Schaf"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Ein Schiff fährt vom Hafen zur Leuchtturminsel: ein altes Fischerdorf jenseits des Meeres, sein Leuchtturm seit Jahren dunkel. Einmal gechartert, bringt es dich und die Leute aus der Stadt hinüber, wann immer du willst."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "Ein Schrein oder der Tempel schützt die Gebäude in seinem Kreis vor den Riesengeistern: Der Riese geht dort langsamer und braucht mehrere Schläge. Stufe 3: nichts wird zertrümmert. Größere Schreine schützen einen größeren Kreis."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Eine später gelernte Fähigkeit braucht sie noch: nimm zuerst jene zurück."
@@ -1994,6 +2003,9 @@ msgstr "Chrysanthemen"
 
 msgid "Chōchin"
 msgstr "Chōchin"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "Kreis %d m · der Riese ×%.1f · %s"
 
 msgid "Citizens"
 msgstr "Bewohner"
@@ -3837,6 +3849,9 @@ msgstr "Gute Händlerin"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Gut! Jetzt zoomen: das Mausrad drehen (oder auf dem Trackpad zusammenziehen)."
 
+msgid "Goods"
+msgstr "Waren"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Waren kommen aus deinem Lager: baue sie auf dem Hof an und stelle sie her."
 
@@ -4250,6 +4265,9 @@ msgstr "Hoch"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Gute Stimmung; bringt dem besuchten Laden Glück (Verkaufsbonus für die Nacht)"
+
+msgid "Highest level"
+msgstr "Höchste Stufe"
 
 msgid "Hikari"
 msgstr "Hikari"
@@ -5904,6 +5922,9 @@ msgstr "Kein Laden nimmt es: selbst abholen"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Noch keine Läden: Bau einen auf dem Markt (Bauen, Läden)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "Noch kein Schrein oder Tempel: Baue einen auf dem Markt (Dekoration, Dienste)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "Keine Fertigkeitspunkte mehr: zwei pro Stadtstufe, einer mehr aus einem großen Belohnungspaket."
 
@@ -6954,6 +6975,9 @@ msgstr "Fortschritt"
 msgid "Prosperous"
 msgstr "wohlhabend"
 
+msgid "Protection"
+msgstr "Schutz"
+
 msgid "Prune it"
 msgstr "Beschneiden"
 
@@ -7925,6 +7949,9 @@ msgstr "Kleiner Baum"
 
 msgid "Smaller"
 msgstr "Kleiner"
+
+msgid "Smashed: repair it to guard again."
+msgstr "Zertrümmert: Repariere ihn, damit er wieder schützt."
 
 msgid "Smoked ayu"
 msgstr "Geräucherter Ayu"
@@ -9582,6 +9609,9 @@ msgstr "Bau zuerst den vorhandenen bis zur höchsten Stufe aus: Dann kann ein zw
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Den Gemüsestand auf Stufe 2 ausbauen"
 
+msgid "Upgrade to Lv%d"
+msgstr "Auf Stufe %d"
+
 msgid "Upgrade to level %d"
 msgstr "Auf Stufe %d verbessern"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "Gebäude können nicht zertrümmert werden"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "kaufe einen Teil von %s (Tamas Laden · Gewässer, oder Grundbuchamt)"

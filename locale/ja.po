@@ -51,6 +51,9 @@ msgstr "%d時間"
 msgid "%d hearts"
 msgstr "ハート%d"
 
+msgid "%d hits to smash a building"
+msgstr "建物を壊すのに%d回"
+
 msgid "%d hours back"
 msgstr "%d時間戻す"
 
@@ -257,6 +260,9 @@ msgstr "%sが喜んでいます！"
 
 msgid "%s is in port"
 msgstr "%sが港に着きました"
+
+msgid "%s is now level %d."
+msgstr "%sがレベル%dになりました。"
 
 msgid "%s is off the helpers' first list."
 msgstr "%sを手伝いの優先から外しました。"
@@ -824,6 +830,9 @@ msgstr "ヒツジを1頭"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "港から灯台島へ船が出ます：海の向こうの古い漁村で、灯台は何年も消えたまま。一度借りれば、いつでもあなたと町の人を渡してくれます。"
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "祠やお寺は、まわりの建物を大妖怪から守ります。その中では大妖怪の歩みが遅くなり、建物を壊すのに何度も叩く必要があります。レベル3なら壊されません。大きな祠ほど広く守ります。"
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"
@@ -1994,6 +2003,9 @@ msgstr "菊"
 
 msgid "Chōchin"
 msgstr "提灯"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "範囲 %d m ・ 大妖怪 ×%.1f ・ %s"
 
 msgid "Citizens"
 msgstr "住人"
@@ -3837,6 +3849,9 @@ msgstr "値切り上手"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "いいですね！次はズーム：マウスホイールを回す（またはトラックパッドでピンチ）。"
 
+msgid "Goods"
+msgstr "品物"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
 
@@ -4250,6 +4265,9 @@ msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
+
+msgid "Highest level"
+msgstr "最高レベル"
 
 msgid "Hikari"
 msgstr "光"
@@ -5904,6 +5922,9 @@ msgstr "扱う店なし：自分で受け取る"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "まだお店がありません。市場で建ててください（建築、お店）。"
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "祠もお寺もまだありません：市場に建てましょう（飾り、施設）。"
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "スキルポイントがありません：町レベルごとに2つ、特大報酬パックでさらに1つ。"
 
@@ -6954,6 +6975,9 @@ msgstr "進み具合"
 msgid "Prosperous"
 msgstr "繁盛"
 
+msgid "Protection"
+msgstr "守り"
+
 msgid "Prune it"
 msgstr "剪定する"
 
@@ -7925,6 +7949,9 @@ msgstr "小さな木"
 
 msgid "Smaller"
 msgstr "小さく"
+
+msgid "Smashed: repair it to guard again."
+msgstr "壊されています：修理すれば再び守ります。"
 
 msgid "Smoked ayu"
 msgstr "鮎の燻製"
@@ -9582,6 +9609,9 @@ msgstr "まず今あるお店を最高レベルまで上げましょう。そう
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "八百屋をレベル2に上げる"
 
+msgid "Upgrade to Lv%d"
+msgstr "Lv%dに上げる"
+
 msgid "Upgrade to level %d"
 msgstr "レベル%dに強化"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "建物は壊されない"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "%sの区画を買う（珠の店・水辺、または土地役所）"

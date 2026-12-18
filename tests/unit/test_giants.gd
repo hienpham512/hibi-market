@@ -296,7 +296,9 @@ func test_smash_and_repair() -> void:
 		game.stock[id] = {"daikon": 10}
 	_visit("daidarabotchi")
 	game.giant["strength"] = 0
-	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "safe in the shrine's circle")
+	var h1: BackendResult = _ask(&"giant_smash", {"store": "s1"})  # (D1163: a level 1 shrine: two hits)
+	assert_true(h1.accepted and not bool(h1.data.smashed) and int(h1.data.of) == 2, "a guarded building holds the first hit")
+	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "and falls to the second")
 	assert_true(_ask(&"giant_smash", {"store": "s2"}).accepted, "smashed")
 	assert_true(_ask(&"giant_smash", {"store": "s3"}).accepted, "D1148: no limit: it keeps smashing")
 	_piece("bn", "bansho", 80, 40)
@@ -333,4 +335,35 @@ func test_clicks_count_slowly() -> void:
 	clock.time += int(ceil(need_clicks / cfg.giant_click_rate)) + 1
 	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "full", "clicks": need_clicks})
 	assert_true(r.accepted and String(r.data.pack) == "grand", "clicked full in time: the grand pack (%s)" % g.id)
+	_teardown()
+
+
+
+## D1163: a shrine's level: its circle grows with its size and level; level 2 needs 3 hits, level 3 none smashed;
+## upgrades cost coins and goods, up to level 3.
+func test_guardian_levels() -> void:
+	_setup()
+	game.market_pieces = []
+	_piece("s1", "vegetable_stall", 10, 10)
+	_piece("sh", "decor_shrine_mini_a", 12, 10)
+	game.lots["s1"] = "vegetable_stall"
+	var r1: float = 0.0
+	for e: Dictionary in GiantRules.placed_defences(game):
+		if String(e.uid) == "sh":
+			r1 = float(e.radius)
+	game.coins = 0
+	assert_eq(_ask(&"shrine_upgrade", {"uid": "sh"}).error, &"not_enough_coins", "its price first")
+	game.coins = 100000
+	game.add_item(&"stone", 50)
+	game.add_item(&"plank", 50)
+	assert_true(_ask(&"shrine_upgrade", {"uid": "sh"}).accepted, "level 2")
+	assert_eq(GiantRules.hits_needed(game, "s1"), 3, "level 2: three hits")
+	for e2: Dictionary in GiantRules.placed_defences(game):
+		if String(e2.uid) == "sh":
+			assert_true(float(e2.radius) > r1, "its circle grew")
+	assert_true(_ask(&"shrine_upgrade", {"uid": "sh"}).accepted, "level 3")
+	assert_eq(GiantRules.hits_needed(game, "s1"), 0, "level 3: it can't be smashed")
+	_visit("daidarabotchi")
+	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "the giant can't smash it")
+	assert_eq(_ask(&"shrine_upgrade", {"uid": "sh"}).error, &"maxed", "three levels at most")
 	_teardown()

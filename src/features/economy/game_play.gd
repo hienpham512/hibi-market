@@ -9097,6 +9097,7 @@ func _dash(p: PlaceBase, node: Node3D) -> void:
 const WISH_TAB_FIRST: int = 2
 const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "Crops", ItemData.Kind.CROP],
 	["persimmon", "Fruit", ItemData.Kind.FRUIT], ["ayu", "Fish", ItemData.Kind.FISH], ["wood", "Materials", ItemData.Kind.MATERIAL]]
+const _WISH_WORDS: Array = ["Goods", "Crops", "Fruit", "Fish", "Materials"]  # i18n
 
 
 ## D712 (the owner: "the town hall is where the player requests land deeds: materials, coins, kokorozuke and a wait"):
@@ -9370,6 +9371,7 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 	# (D830: the donation boxes of every temple and shrine, first when they hold something)
 	w.tabs.append(["coin", tr("Donations"), _fill_donations, func() -> bool: return TempleRules.has_any(game)])
 	w.tabs.append(["hotaru", tr("Release"), _fill_release])  # (D918: hōjōe)
+	w.tabs.append(["bell", tr("Protection"), _fill_protection])  # (D1163: the guardians' levels)
 	for t: Array in WISH_TABS:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
@@ -9382,6 +9384,65 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 				w.tab = k + WISH_TAB_FIRST
 		w.highlight = tr(it.display_name)
 	open_window(w)
+
+
+## D1163 (the owner: "shrines and the temple guard the buildings round them; each has a level"): every shrine and
+## the temple: its level, its circle, what it does there, and its next level's price (Upgrade).
+func _fill_protection(w: CatalogWindow) -> void:
+	w.note(tr("A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."))
+	var any: bool = false
+	for e: Dictionary in GiantRules.placed_defences(game):
+		var def: DefenceData = e.def
+		if not def.guardian:
+			continue
+		any = true
+		var uid: String = String(e.uid)
+		var lv: int = int(e.level)
+		var piece_name: String = tr(def.display_name)
+		for mp: Variant in game.market_pieces:
+			if String((mp as Dictionary).get("uid", "")) == uid:
+				var pd: BuildPieceData = MarketGrid.piece_data(StringName(String((mp as Dictionary).get("id", ""))))
+				if pd != null:
+					piece_name = tr(pd.display_name)
+		var hits: int = def.level_hits[lv - 1]
+		var does: String = tr("Circle %d m · the giant ×%.1f · %s") % [int(round(float(e.radius))), def.level_slow[lv - 1],
+			tr("buildings can't be smashed") if hits <= 0 else tr("%d hits to smash a building") % hits]
+		var panel := HBoxContainer.new()
+		panel.add_theme_constant_override(&"separation", 14)
+		panel.add_child(Icons.amount("bell", "", 30.0, UiPanel.TEXT))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_plain("%s  ·  %s" % [piece_name, tr("Lv%d") % lv], 12, Color("ffd27a")))
+		col.add_child(_plain(does, 10, Color(UiPanel.TEXT, 0.85)))
+		if game.damaged.has(uid):
+			col.add_child(_plain(tr("Smashed: repair it to guard again."), 10, Color(1.0, 0.6, 0.5)))
+		panel.add_child(col)
+		if lv < 3:
+			var coins: int = def.upgrade_coins[lv]
+			var items: Dictionary = def.upgrade_items[lv]
+			var parts: Array[String] = [Money.t("%d銭") % coins]
+			for k: Variant in items:
+				parts.append("%s ×%d" % [Icons.name_of(String(k)), int(items[k])])
+			var next_hits: int = def.level_hits[lv]
+			var b: Button = UiStyle.button(tr("Upgrade to Lv%d") % (lv + 1), 11)
+			b.tooltip_text = ", ".join(parts) + "\n" + (tr("buildings can't be smashed") if next_hits <= 0 else tr("%d hits to smash a building") % next_hits)
+			var price: Label = _plain(", ".join(parts), 9, Color(UiPanel.TEXT, 0.7))
+			var right := VBoxContainer.new()
+			right.add_child(b)
+			right.add_child(price)
+			b.pressed.connect(func() -> void:
+				var r: BackendResult = await ask(&"shrine_upgrade", {"uid": uid})
+				if r.accepted:
+					_sound(&"chime")
+					hud.toast(tr("%s is now level %d.") % [piece_name, int(r.data.level)])
+					_refresh_window())
+			panel.add_child(right)
+		else:
+			panel.add_child(_plain(tr("Highest level"), 10, UiStyle.GOOD))
+		panel.set_meta(&"no_card", true)
+		w.row(panel)
+	if not any:
+		w.note(tr("No shrine or temple yet: build one in the market (Decorations, Services)."))
 
 
 ## D918 (the owner: "the animals and bugs in storage"): hōjōe, the old rite of setting creatures free at a temple:

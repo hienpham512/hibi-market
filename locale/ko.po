@@ -51,6 +51,9 @@ msgstr "%d시간"
 msgid "%d hearts"
 msgstr "하트 %d"
 
+msgid "%d hits to smash a building"
+msgstr "건물을 부수려면 %d번"
+
 msgid "%d hours back"
 msgstr "%d시간 되돌리기"
 
@@ -257,6 +260,9 @@ msgstr "%s 님이 기뻐해요!"
 
 msgid "%s is in port"
 msgstr "%s이(가) 항구에 들어왔어요"
+
+msgid "%s is now level %d."
+msgstr "%s이(가) %d레벨이 되었어요."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s을(를) 도우미 우선 목록에서 뺐어요."
@@ -824,6 +830,9 @@ msgstr "양 한 마리"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "항구에서 등대섬으로 배가 갑니다: 바다 건너의 오래된 어촌으로, 등대는 몇 년째 꺼져 있습니다. 한 번 빌리면 언제든 당신과 마을 사람들을 태워 줍니다."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "사당이나 절은 둘레의 건물을 거대 요괴로부터 지켜요. 그 안에서는 거대 요괴가 느려지고, 건물을 부수려면 여러 번 쳐야 해요. 3레벨이면 부서지지 않아요. 큰 사당일수록 넓게 지켜요."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "나중에 배운 스킬이 아직 이것을 필요로 해요: 그것부터 되돌리세요."
@@ -1994,6 +2003,9 @@ msgstr "국화"
 
 msgid "Chōchin"
 msgstr "초친"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "범위 %d m ・ 거대 요괴 ×%.1f ・ %s"
 
 msgid "Citizens"
 msgstr "주민"
@@ -3837,6 +3849,9 @@ msgstr "흥정의 달인"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "좋아요! 이제 확대/축소: 마우스 휠을 돌리세요 (또는 트랙패드에서 핀치)."
 
+msgid "Goods"
+msgstr "상품"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
 
@@ -4250,6 +4265,9 @@ msgstr "높음"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
+
+msgid "Highest level"
+msgstr "최고 레벨"
 
 msgid "Hikari"
 msgstr "히카리"
@@ -5904,6 +5922,9 @@ msgstr "받는 가게 없음: 직접 거두기"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "아직 가게가 없어요: 시장에서 지으세요(건설, 가게)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "아직 사당도 절도 없어요: 시장에 지으세요 (장식, 시설)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "스킬 포인트가 없어요: 마을 레벨마다 2개, 특별 보상 팩에서 1개 더."
 
@@ -6954,6 +6975,9 @@ msgstr "진행"
 msgid "Prosperous"
 msgstr "번성하는"
 
+msgid "Protection"
+msgstr "수호"
+
 msgid "Prune it"
 msgstr "가지치기하기"
 
@@ -7925,6 +7949,9 @@ msgstr "작은 나무"
 
 msgid "Smaller"
 msgstr "작게"
+
+msgid "Smashed: repair it to guard again."
+msgstr "부서졌어요: 수리하면 다시 지켜요."
 
 msgid "Smoked ayu"
 msgstr "은어 훈제"
@@ -9582,6 +9609,9 @@ msgstr "먼저 지금 가게를 최고 레벨까지 올리세요: 그러면 두 
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "채소 가판대를 레벨 2로 올리기"
 
+msgid "Upgrade to Lv%d"
+msgstr "Lv%d로 올리기"
+
 msgid "Upgrade to level %d"
 msgstr "레벨 %d로 업그레이드"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "건물이 부서지지 않음"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "%s 구역을 사세요 (타마 상점 · 물가, 또는 토지 사무소)"

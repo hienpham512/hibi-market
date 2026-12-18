@@ -60,6 +60,8 @@ var giant_night: Dictionary = {}
 var frozen: Dictionary = {}
 ## D1139: buildings a giant smashed: lot -> {by, at}; they don't work (sell, house) until repaired.
 var damaged: Dictionary = {}
+## D1163: each shrine's and the temple's guardian level (uid -> 2 or 3; 1 when absent).
+var shrine_levels: Dictionary = {}
 ## D1124: the caught thieves' bags not opened yet: [{id, post, kind, stolen, manual, by, at}].
 var thief_bags: Array = []
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
@@ -731,6 +733,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"giant_night": {},      # tonight's giant: day, giant, from, to, strength, came (D1126)
 	"frozen": {},           # stalls frozen by Yuki-nyūdō: store -> until (D1128)
 	"damaged": {},          # buildings a giant smashed, until repaired (D1139)
+	"shrine_levels": {},    # shrines' and the temple's guardian levels (D1163)
 	"day_orders": {},       # the orders of the day after the story (D671)
 	"day_log": [],          # the past days' challenges (D688)
 	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)

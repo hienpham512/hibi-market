@@ -51,6 +51,9 @@ msgstr "%d giờ"
 msgid "%d hearts"
 msgstr "%d trái tim"
 
+msgid "%d hits to smash a building"
+msgstr "%d lần đập mới phá được công trình"
+
 msgid "%d hours back"
 msgstr "lùi %d giờ"
 
@@ -257,6 +260,9 @@ msgstr "%s rất vui!"
 
 msgid "%s is in port"
 msgstr "%s đã cập cảng"
+
+msgid "%s is now level %d."
+msgstr "%s đã lên cấp %d."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s đã bỏ khỏi danh sách ưu tiên của người giúp."
@@ -824,6 +830,9 @@ msgstr "Một con cừu"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Một con tàu đi từ cảng đến Đảo Hải Đăng: một làng chài cũ bên kia biển, ngọn hải đăng đã tắt nhiều năm. Thuê một lần, tàu sẽ đưa bạn và người trong thị trấn qua bất cứ lúc nào."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "Miếu hoặc chùa bảo vệ công trình trong vòng của nó khỏi yêu quái khổng lồ: yêu quái đi chậm hơn ở đó và phải đập nhiều lần mới phá được. Cấp 3: không phá được gì. Miếu càng lớn, vòng bảo vệ càng rộng."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Một kỹ năng học sau vẫn cần nó: hãy lấy lại kỹ năng đó trước."
@@ -1994,6 +2003,9 @@ msgstr "Hoa cúc"
 
 msgid "Chōchin"
 msgstr "Chōchin"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "Vòng %d m · yêu quái ×%.1f · %s"
 
 msgid "Citizens"
 msgstr "Cư dân"
@@ -3837,6 +3849,9 @@ msgstr "Giỏi mặc cả"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Tốt! Giờ phóng to/thu nhỏ: lăn chuột (hoặc chụm hai ngón trên bàn di)."
 
+msgid "Goods"
+msgstr "Hàng hóa"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
 
@@ -4250,6 +4265,9 @@ msgstr "Cao"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
+
+msgid "Highest level"
+msgstr "Cấp cao nhất"
 
 msgid "Hikari"
 msgstr "Hikari"
@@ -5904,6 +5922,9 @@ msgstr "Không cửa hàng nhận: tự thu"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Chưa có cửa hàng: hãy xây ở chợ (Xây dựng, Cửa hàng)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "Chưa có miếu hay chùa: hãy xây ở chợ (Trang trí, Dịch vụ)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được hai điểm, thêm một từ gói thưởng lớn."
 
@@ -6954,6 +6975,9 @@ msgstr "Tiến độ"
 msgid "Prosperous"
 msgstr "thịnh vượng"
 
+msgid "Protection"
+msgstr "Bảo vệ"
+
 msgid "Prune it"
 msgstr "Tỉa cành"
 
@@ -7925,6 +7949,9 @@ msgstr "Cây nhỏ"
 
 msgid "Smaller"
 msgstr "Nhỏ hơn"
+
+msgid "Smashed: repair it to guard again."
+msgstr "Đã bị phá: sửa lại để bảo vệ tiếp."
 
 msgid "Smoked ayu"
 msgstr "Cá ayu hun khói"
@@ -9582,6 +9609,9 @@ msgstr "Hãy nâng cái bạn có lên cấp cao nhất trước: rồi mới x�
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Nâng sạp rau lên cấp 2"
 
+msgid "Upgrade to Lv%d"
+msgstr "Lên cấp %d"
+
 msgid "Upgrade to level %d"
 msgstr "Nâng lên cấp %d"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "công trình không thể bị phá"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "mua một phần %s (cửa hàng Tama · Vùng nước, hoặc văn phòng đất)"

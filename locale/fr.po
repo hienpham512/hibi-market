@@ -51,6 +51,9 @@ msgstr "%d h"
 msgid "%d hearts"
 msgstr "%d cœurs"
 
+msgid "%d hits to smash a building"
+msgstr "%d coups pour démolir un bâtiment"
+
 msgid "%d hours back"
 msgstr "%d h en arrière"
 
@@ -257,6 +260,9 @@ msgstr "%s est ravi !"
 
 msgid "%s is in port"
 msgstr "%s est au port"
+
+msgid "%s is now level %d."
+msgstr "%s passe au niveau %d."
 
 msgid "%s is off the helpers' first list."
 msgstr "%s n'est plus en priorité pour les aides."
@@ -824,6 +830,9 @@ msgstr "Un mouton"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Un bateau part du port vers l'île du Phare : un vieux village de pêcheurs de l'autre côté de la mer, son phare éteint depuis des années. Affrétez-le une fois, et il vous emmène, vous et les habitants, quand vous voulez."
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "Un sanctuaire ou le temple protège les bâtiments de son cercle des esprits géants : le géant y marche plus lentement et doit frapper plusieurs fois pour démolir. Niveau 3 : rien n'est démoli. Plus le sanctuaire est grand, plus le cercle l'est."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Une compétence apprise après en a encore besoin : reprenez-la d'abord."
@@ -1994,6 +2003,9 @@ msgstr "Chrysanthèmes"
 
 msgid "Chōchin"
 msgstr "Chōchin"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "Cercle %d m · le géant ×%.1f · %s"
 
 msgid "Citizens"
 msgstr "Habitants"
@@ -3837,6 +3849,9 @@ msgstr "Bon marchandeur"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Bien ! Maintenant le zoom : la molette de la souris (ou pincez sur le pavé tactile)."
 
+msgid "Goods"
+msgstr "Marchandises"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Les produits viennent de l'entrepôt : cultivez-les et fabriquez-les à la ferme."
 
@@ -4250,6 +4265,9 @@ msgstr "Élevé"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Belle ambiance ; porte chance à la boutique qu'elle visite (ventes en bonus pour la nuit)"
+
+msgid "Highest level"
+msgstr "Niveau maximal"
 
 msgid "Hikari"
 msgstr "Hikari"
@@ -5904,6 +5922,9 @@ msgstr "Aucune boutique : à récupérer"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "Pas encore de boutique : construisez-en une au marché (Construire, Boutiques)."
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "Aucun sanctuaire ni temple : construisez-en un au marché (Décorations, Services)."
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "Plus de points de compétence : deux à chaque niveau de ville, un de plus avec un grand pack de récompenses."
 
@@ -6954,6 +6975,9 @@ msgstr "Progression"
 msgid "Prosperous"
 msgstr "prospère"
 
+msgid "Protection"
+msgstr "Protection"
+
 msgid "Prune it"
 msgstr "Le tailler"
 
@@ -7925,6 +7949,9 @@ msgstr "Petit arbre"
 
 msgid "Smaller"
 msgstr "Plus petit"
+
+msgid "Smashed: repair it to guard again."
+msgstr "Démoli : réparez-le pour qu'il protège à nouveau."
 
 msgid "Smoked ayu"
 msgstr "Ayu fumé"
@@ -9582,6 +9609,9 @@ msgstr "Améliorez d'abord celle que vous avez au niveau maximum : une deuxième
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "Améliorer l'étal de légumes au niveau 2"
 
+msgid "Upgrade to Lv%d"
+msgstr "Passer au niv. %d"
+
 msgid "Upgrade to level %d"
 msgstr "Améliorer au niveau %d"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "les bâtiments ne peuvent pas être démolis"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "achetez une partie de %s (boutique de Tama · Eaux, ou bureau foncier)"

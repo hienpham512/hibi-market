@@ -51,6 +51,9 @@ msgstr "%d小时"
 msgid "%d hearts"
 msgstr "%d颗心"
 
+msgid "%d hits to smash a building"
+msgstr "砸坏建筑要%d下"
+
 msgid "%d hours back"
 msgstr "后退%d小时"
 
@@ -257,6 +260,9 @@ msgstr "%s很开心！"
 
 msgid "%s is in port"
 msgstr "%s已经进港"
+
+msgid "%s is now level %d."
+msgstr "%s升到了%d级。"
 
 msgid "%s is off the helpers' first list."
 msgstr "%s已从帮手优先列表移除。"
@@ -824,6 +830,9 @@ msgstr "一只绵羊"
 
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "一艘船从港口驶往灯塔岛：海那边的一个古老渔村，灯塔熄灭多年。租下一次，它就随时载你和镇民过去。"
+
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
+msgstr "神社或寺庙会保护范围内的建筑免受巨大妖怪破坏：巨大妖怪在那里走得更慢，要砸好几下才能砸坏建筑。3级：完全砸不坏。神社越大，保护范围越大。"
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "之后学的技能还需要它：请先退回那个。"
@@ -1994,6 +2003,9 @@ msgstr "菊花"
 
 msgid "Chōchin"
 msgstr "提灯"
+
+msgid "Circle %d m · the giant ×%.1f · %s"
+msgstr "范围 %d 米 ・ 巨大妖怪 ×%.1f ・ %s"
 
 msgid "Citizens"
 msgstr "居民"
@@ -3837,6 +3849,9 @@ msgstr "讨价能手"
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "很好！现在缩放：滚动鼠标滚轮（或在触控板上捏合）。"
 
+msgid "Goods"
+msgstr "商品"
+
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "货物来自仓库：在农场种植和制作。"
 
@@ -4250,6 +4265,9 @@ msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
+
+msgid "Highest level"
+msgstr "最高等级"
 
 msgid "Hikari"
 msgstr "阿光"
@@ -5904,6 +5922,9 @@ msgstr "没有店收：需自己收取"
 msgid "No shops yet: build one in the market (Build, Shops)."
 msgstr "还没有店铺：去市场建一座（建造，店铺）。"
 
+msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
+msgstr "还没有神社或寺庙：在市场里建一座（装饰、设施）。"
+
 msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
 msgstr "没有技能点了：每升一级城镇等级得2点，豪华奖励包再得1点。"
 
@@ -6954,6 +6975,9 @@ msgstr "进度"
 msgid "Prosperous"
 msgstr "繁荣的"
 
+msgid "Protection"
+msgstr "守护"
+
 msgid "Prune it"
 msgstr "修剪"
 
@@ -7925,6 +7949,9 @@ msgstr "小树"
 
 msgid "Smaller"
 msgstr "缩小"
+
+msgid "Smashed: repair it to guard again."
+msgstr "已被砸坏：修好后才能再守护。"
 
 msgid "Smoked ayu"
 msgstr "烟熏香鱼"
@@ -9582,6 +9609,9 @@ msgstr "先把现有的店升到最高级：之后才能建第二家。"
 msgid "Upgrade the vegetable stall to level 2"
 msgstr "把蔬菜摊升到2级"
 
+msgid "Upgrade to Lv%d"
+msgstr "升到%d级"
+
 msgid "Upgrade to level %d"
 msgstr "升级到等级 %d"
 
@@ -10268,6 +10298,9 @@ msgstr "build_farm"
 
 msgid "build_town"
 msgstr "build_town"
+
+msgid "buildings can't be smashed"
+msgstr "建筑不会被砸坏"
 
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "买下%s的一块（珠的商店·水域，或土地所）"
