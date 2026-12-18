@@ -11061,3 +11061,13 @@ it) and each vertex coloured by the bone that owns it:
   collar (0.90 m).
 Each checked in renders of every clip (idle, walk, wave, catch_eat, pushed_back, eat, sit; the tanuki's thief clips).
 Not seen in Godot yet.
+
+## D1112 — The market-event models' facing is given, not guessed (18 Dec 2026)
+The owner: "Yuki, you detected him opposite, his back became his front; for all the new models just detect the head
+and body, nothing else". The cast build guessed which way a model faces from its feet (ahead of the legs) and then
+from skin seen at face height; Yuki-nyūdō's round snow feet and snow-white body fooled both (built backwards: his
+straw cape's long back was taken for his front). Every market-event model faces +X as Tripo made it (seen in the raw
+renders), so CAST gives "facing": "+X" for every e-id and face_front uses it (no feet or skin guess). Only Yuki was
+rebuilt (the others had come out the right way; Daidarabotchi only after the skin check turned him round), and
+re-rigged with his rig_fix (symmetric, so his D1111 joints still hold). Checked in renders: face, capelet and arms
+at the front, every clip clean.

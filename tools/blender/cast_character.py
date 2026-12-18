@@ -270,6 +270,11 @@ TUNE = {
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)
+# D1112 (the owner: "Yuki, you detected him opposite, his back became his front; for all the new models just detect
+# the head and body, nothing else"): every market-event model faces +X as Tripo made it (seen in the raw renders), so
+# its facing is given, not guessed from the feet (round snow feet) or the skin colour (snow-white reads as skin)
+for _cid in [c for c in CAST if c.startswith("e")]:
+    CAST[_cid].setdefault("facing", "+X")
 CAST["c01_hana"]["triangles"] = 15000  # (D195: the new Hana model, light enough for the game; D192's 60000 was too heavy)
 
 
@@ -893,8 +898,11 @@ def load(cid, rep):
     obj = bpy.context.view_layer.objects.active
     obj.parent = None
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    rep["raw"]["facing"] = face_front(obj)
-    if skin_behind(obj) != bool(CAST.get(cid, {}).get("turn") or OBJECTS.get(cid, {}).get("turn")):  # the face is on the back: the feet were fooled
+    fixed = CAST.get(cid, {}).get("facing")  # (D1112: the way the raw model faces, given: no feet or skin guess)
+    rep["raw"]["facing"] = face_front(obj, fixed)
+    if fixed:
+        pass
+    elif skin_behind(obj) != bool(CAST.get(cid, {}).get("turn") or OBJECTS.get(cid, {}).get("turn")):  # the face is on the back: the feet were fooled
         # (Chiyo's umbrella); or CAST says the check is fooled (Sanzo's long grey hair down his back reads as skin)
         obj.rotation_mode = "XYZ"
         obj.rotation_euler = (0.0, 0.0, math.pi)
@@ -920,9 +928,17 @@ def load(cid, rep):
     return obj
 
 
-def face_front(obj):
+def face_front(obj, fixed=None):
     """Turns the model to face -Y (Tripo's second batch faces +X). The arms (T-pose) lie along the wider horizontal
-    axis; the feet point forward of the legs. Returns the way it faced."""
+    axis; the feet point forward of the legs. Returns the way it faced. `fixed` ("+X", "-X", "+Y", "-Y"): the way it
+    faces, given (D1112), instead of the feet's guess."""
+    if fixed:
+        turn = {"+X": -90.0, "-X": 90.0, "+Y": 180.0, "-Y": 0.0}[fixed]
+        if turn:
+            obj.rotation_mode = "XYZ"
+            obj.rotation_euler = (0.0, 0.0, math.radians(turn))
+            bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+        return fixed + " (given)"
     co = np.array([vv.co for vv in obj.data.vertices])
     z0, h = co[:, 2].min(), co[:, 2].max() - co[:, 2].min()
     along_y = np.ptp(co[:, 1]) > np.ptp(co[:, 0])

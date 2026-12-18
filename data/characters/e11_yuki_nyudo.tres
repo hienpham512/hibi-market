@@ -15,5 +15,5 @@ keeps_model_face = true
 effects = PackedStringArray("glow", "frost")
 glow_color = Color(0.75, 0.88, 1.0, 1)
 walk_speed_m_s = 0.411
-seat_height_m = 0.018
+seat_height_m = 0.107
 head_scale = 1.0
