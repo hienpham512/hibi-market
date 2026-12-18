@@ -36,7 +36,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_repair"]:
+			&"giant_smash", &"giant_repair", &"giant_debug_items", &"giant_debug_time_up"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -445,6 +445,29 @@ func _giant_repair(r: BackendRequest) -> BackendResult:
 	game.record(&"giant_repaired")
 	game.notify()
 	return BackendResult.accept("", cost)
+
+
+## D1141 (the request's Debug: "add liked items to storage"): debug builds only, 20 of each good the giant likes now.
+func _giant_debug_items(r: BackendRequest) -> BackendResult:
+	if not OS.is_debug_build():
+		return BackendResult.refuse("", &"bad_request")
+	var g: GiantData = giant_of(String(r.payload.get("giant", "")))
+	if g == null:
+		return BackendResult.refuse("", &"bad_request")
+	var got: Dictionary = {}
+	for id: Variant in liked_now(game, g):
+		game.add_item(StringName(String(id)), 20)
+		got[String(id)] = 20
+	game.notify()
+	return BackendResult.accept("", {"items": got})
+
+
+## D1141: debug builds only: the visiting giant's time is up now.
+func _giant_debug_time_up(_r: BackendRequest) -> BackendResult:
+	if not OS.is_debug_build() or game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	game.giant["until"] = game.now()
+	return _ok_empty()
 
 
 func _ok_empty() -> BackendResult:

@@ -22,6 +22,7 @@ var _wander: bool = true
 var _released: Array[MarketCharacter] = []
 var _list: VBoxContainer
 var _clips: HFlowContainer
+var _strength: OptionButton
 var _status: Label
 
 
@@ -60,6 +61,20 @@ func _ready() -> void:
 		var gid := String(id)
 		giants_row.add_child(_button(GiantRules.giant_of(gid).display_name, func() -> void: _send_giant(gid)))
 	box.add_child(giants_row)
+	# D1141 (the request's Debug: "each giant at each strength, skip to tonight's arrival window, add liked items")
+	var giant_tools := HFlowContainer.new()
+	giant_tools.add_theme_constant_override(&"h_separation", 3)
+	_strength = OptionButton.new()
+	for word: String in ["Tonight's strength", "Calm", "Normal", "Strong"]:
+		_strength.add_item(word)
+	_strength.focus_mode = Control.FOCUS_NONE
+	giant_tools.add_child(_strength)
+	giant_tools.add_child(_button("Skip to tonight's window", _skip_to_window))
+	giant_tools.add_child(_button("+ its liked goods", _giant_goods))
+	giant_tools.add_child(_button("Its time is up now", func() -> void:
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_time_up", {}))
+		_status.text = "Its time is up." if r.accepted else "No giant here now."))
+	box.add_child(giant_tools)
 	var guards := HBoxContainer.new()
 	guards.add_child(_button("Add a test guard (free)", func() -> void: _add_guard("e02_guard_b")))
 	guards.add_child(_button("+ Gonzaemon", func() -> void: _add_guard("e01_guard_a")))
@@ -250,10 +265,36 @@ func _send_giant(which: String = "") -> void:
 		return
 	if not which.is_empty():
 		plan["giant"] = which
+	if _strength != null and _strength.selected > 0:  # (D1141: calm, normal or strong, as picked)
+		plan["strength"] = _strength.selected - 1
 	plan["from"] = game.now()
 	plan["to"] = game.now() + 600
 	plan.erase("came")
 	_status.text = "Tonight's giant (%s) comes now." % String(plan.giant)
+
+
+## D1141: tonight's window moved to now, as it is (its giant, its strength): the arrival as the game makes it.
+func _skip_to_window() -> void:
+	var game: GameState = play.game
+	if GiantRules.tonight(game).is_empty():
+		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
+	var plan: Dictionary = GiantRules.tonight(game)
+	if plan.is_empty():
+		_status.text = "No plan tonight (Town level %d)." % ThiefRules.config().giant_level
+		return
+	var length: int = int(plan.to) - int(plan.from)
+	plan["from"] = game.now()
+	plan["to"] = game.now() + length
+	plan.erase("came")
+	_status.text = "Tonight's window is now: %s, at the market." % String(plan.giant)
+
+
+## D1141: 20 of each good tonight's (or the visiting) giant likes, into the storehouse (a debug request).
+func _giant_goods() -> void:
+	var game: GameState = play.game
+	var id: String = String(game.giant.get("giant", GiantRules.tonight(game).get("giant", "daidarabotchi")))
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_items", {"giant": id}))
+	_status.text = ("Added for %s: %s" % [id, ", ".join((r.data.items as Dictionary).keys())]) if r.accepted else "Could not add goods."
 
 
 ## D1121: a guard hired at no cost (debug builds), on duty at once.

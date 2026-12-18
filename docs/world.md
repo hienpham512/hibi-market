@@ -423,3 +423,10 @@ Exact unlock levels live in `economy.md`/data and will be tuned.
 - **The farm**: plots start as bare soil (till first); 15 open, 50 to a group. Every pen has live animals and its own
   fence.
 - **The World Map** is a living 3D miniature of the land; the place switch is gone (the Map button, bottom left).
+
+## Market events in the world (D1117–D1139)
+Guard posts (the bansho and built ones) each secure a 16 m circle (blue rings in build mode); shrines (6 m) and the
+temple (11 m) are circles no giant enters (gold rings); stone lanterns (4 m) and braziers (6 m) slow giants; the
+shimenawa gate blocks its path (3.5 m). Giants come in from the market's far streets; Umibōzu rises from the ground
+by the water and goes to a fish stall; Bakekujira floats 6 m up. Smashed buildings lean, with planks round them and a
+red sign over them until repaired.

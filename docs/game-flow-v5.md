@@ -169,3 +169,12 @@ placed), Rare customers (met). A page is found once it has happened; half a sect
 From Town level 5, 3–6 times a game day between 07:00 and 17:00, a thief comes to a stocked stall while the player is
 at the market, steals a few goods from it and runs; clicking fills its catch meter (the goods back and a bag of
 loot), or it gets away with what it took. Nothing happens while the game is closed or the player is elsewhere.
+
+## Market events: giant spirits (D1126–D1140, docs/events.md)
+From Town level 8 a giant comes every night at a random hour (19:00–22:30 or 00:00–03:30), shown in the forecast
+(click the clock) and told at dusk and 30 minutes before. At the market in its window it walks in (about 35 s),
+customers run home and sales pause; its meter over its head shows how full it is and its time left. Pick a liked good
+in the tray and click the giant (or Feed); fed full in time: the grand pack; almost (60%) when its time is up: the fine
+pack; less: the normal pack, and a hungry giant smashes buildings it walks into, which must be repaired (click them).
+The temple bell pushes it back; shrines, lanterns, braziers and the rope gate hold it off; a defended town turns calm
+nights' giants away with a bow. The weather changes 2–4 times a game day (the forecast shows 7 days).

@@ -10083,6 +10083,9 @@ msgstr "У вас %d из %d · каждое дороже"
 msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
 msgstr "У вас %d шт. морского стекла. Оно встречается на пляжах острова; ночью морские духи оставляют его у ваших храмов."
 
+msgid "You have none yet: %s, %s"
+msgstr "У вас пока нет ничего: %s — %s"
+
 msgid "You haven't found anything yet."
 msgstr "Вы пока ничего не нашли."
 

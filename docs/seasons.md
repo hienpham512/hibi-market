@@ -47,3 +47,9 @@ Each season has a mean temperature (spring 14, summer 28, autumn 17, winter 3 °
 and shown top right. The weather's rules for customers are data (`data/weather_rules`): summer's hot clear hours want
 shade and cool sweets, winter's cold and snow want covered or warm places and hot food, rain closes open seats, wind
 the light ones; blossom breeze (spring) and falling leaves (autumn) bring their own wanted goods.
+
+## Weather through the day and the giants (D1134, D1128)
+Each game day has one seeded weather plan of 3–5 spells (2–4 changes), from the season's odds; changes fade over 20 s;
+the forecast (7 days) reads the same plan. The giants follow it: Mikoshi-nyūdō on cloudy autumn nights, Umibōzu on
+rainy nights once the sea is open, Ōgama on rainy spring and summer nights, Yuki-nyūdō on snowy winter nights,
+Bakekujira at the full moon once a season, Daidarabotchi otherwise. Their liked goods are only those in season.

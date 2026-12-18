@@ -10083,6 +10083,9 @@ msgstr "%d/%d匹・1匹ごとに値上がり"
 msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
 msgstr "シーグラスを%d個持っています。島の浜辺で見つかり、夜には海の精霊が寺に置いていきます。"
 
+msgid "You have none yet: %s, %s"
+msgstr "まだ持っていません：%s（%s）"
+
 msgid "You haven't found anything yet."
 msgstr "まだ何も拾っていません。"
 

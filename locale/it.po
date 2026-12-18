@@ -10083,6 +10083,9 @@ msgstr "Ne hai %d su %d · ognuno costa di più"
 msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
 msgstr "Hai %d vetri di mare. Si trova sulle spiagge dell'isola; di notte gli spiriti del mare lo lasciano ai tuoi templi."
 
+msgid "You have none yet: %s, %s"
+msgstr "Non ne hai ancora: %s, %s"
+
 msgid "You haven't found anything yet."
 msgstr "Non hai ancora trovato nulla."
 

@@ -10083,6 +10083,9 @@ msgstr "%d/%d마리 · 한 마리마다 더 비싸요"
 msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
 msgstr "바다 유리가 %d개 있어요. 섬의 해변에서 찾을 수 있고, 밤에는 바다의 정령이 사원에 두고 가요."
 
+msgid "You have none yet: %s, %s"
+msgstr "아직 하나도 없어요: %s, %s"
+
 msgid "You haven't found anything yet."
 msgstr "아직 아무것도 줍지 않았어요."
 

@@ -226,9 +226,18 @@ never from the storehouse.
 | Tanuki trickster | 2 | 1 rare seed (3), 1–3 kokorozuke (4), 20–50 coins (2) |
 | Master thief | 3 | 1–2 rare-third products (4), 1–2 rare-third fish (3), 1–2 rare seeds (2), 2–5 kokorozuke (3), 80–160 coins (3) |
 
-## Giant spirits (Phase 2, D1126)
-A giant eats only farm crops, farm factory goods and fish, in season (its liked list; favourites fill ×3). Fed full,
-its reward: reward_rolls of its table (+1 on a strong night, +1 when favourites filled half the meter), amounts ×0.7 /
-×1 / ×1.4 by strength. Daidarabotchi: hunger 24; rice 2 (★ ×3), sweet potato 2, pumpkin 3, chestnut 1.5; rewards
-kokorozuke 2–5, rare seeds 1–2, moss 2–5, stone 3–8, coins 60–140. Unfed in the middle for 60 s: 5–10% of the goods of
-the three fullest stalls (at least one each), never rare goods, never the storehouse.
+## Giant spirits (D1126, D1139)
+A giant eats only farm crops, farm factory goods and fish, in season (its liked list; favourites fill ×2), one good at
+a time (0.7 s each). Hunger by giant: Daidarabotchi 90, Ōgama 82, Mikoshi-nyūdō and Yuki-nyūdō 98, Umibōzu 105,
+Bakekujira 128; × 0.7 / 1 / 1.4 by the night's strength. Its time: 150 s (calm ×1.2, strong ×0.85).
+| Outcome | Pack | Coins | Kokorozuke | Its own gifts |
+| --- | --- | --- | --- | --- |
+| full in time | grand (pink) | (300 + 30 × level) × 3 | 60 | its rolls + 1, +1 favourites ≥ half, +1 strong |
+| time up, ≥ 60% | fine (blue) | × 2 | 25 | its rolls |
+| time up, < 60% | normal (yellow) | × 1 | 0 | one roll at 60% |
+| defended calm night | normal | × 1 | 0 | one roll |
+All amounts × 0.7 / 1 / 1.4 by strength. No skill point or land deed (those are the day's grand pack's).
+Losses (time up under 60%): 5–10% of the goods of the three fullest stalls (Umibōzu: fish stalls first; Ōgama: the
+stall it sat on), never rare goods or the storehouse; Bakekujira never. Smashed buildings: 1 / 2 / 3 a night by
+strength, never inside a shrine's or temple's circle; a repair costs 150 coins, 3 planks and 2 nails a building level.
+Defences: shrine and temple circles, stone lanterns, the shimenawa gate (360 coins), the brazier (240), watchtowers.

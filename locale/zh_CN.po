@@ -10083,6 +10083,9 @@ msgstr "已有 %d/%d · 每只更贵"
 msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
 msgstr "你有%d块海玻璃。可在岛上的海滩找到；夜里海之精灵会把它留在你的寺庙。"
 
+msgid "You have none yet: %s, %s"
+msgstr "你还没有：%s，%s"
+
 msgid "You haven't found anything yet."
 msgstr "你还没有捡到任何东西。"
 

@@ -11458,3 +11458,14 @@ player repairs to work again; make the feeding bar look more professional".
 ## D1140 — No push back when a good is thrown (18 Dec 2026)
 The owner: "no push back when throwing stuff at the giant". It catches and eats where it stands; only the temple bell
 pushes it.
+
+## D1141 — The request's last items: debug tools, the "none yet" warning, the checks (18 Dec 2026)
+- F8 (debug builds): the night's strength to send a giant at (tonight's, calm, normal, strong), "Skip to tonight's
+  window" (tonight's plan comes now, as the game makes it), "+ its liked goods" (giant_debug_items: 20 of each, debug
+  only), "Its time is up now" (giant_debug_time_up). Each thief type and giant was already there.
+- The dusk and 30-minute warnings, when the player has none of its liked goods, say so and how to get its favourite
+  ("You have none yet: Rice, plant it at the farm…").
+- Checks: 512 tests; tools/smoke_play.sh on the synced copy: no errors (market median 6.1 ms, p99 16.5 ms; forest
+  8.7 / 15.3 ms). FPS in the owner's town (tools/smoke/d1141_fps.gd, saving off): 20 s without events, median
+  16.7 ms (60 fps, the frame cap), p99 16.7 ms; with a giant visiting and a thief running, the same (median 16.7 ms,
+  p99 16.7 ms). Docs: economy.md, game-flow-v5.md, world.md, seasons.md updated.

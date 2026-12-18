@@ -10083,6 +10083,9 @@ msgstr "Bạn có %d/%d · mỗi con đắt hơn"
 msgid "You have %d sea glass. Find it on the island's beaches; at night the sea's spirits leave it at your temples."
 msgstr "Bạn có %d mảnh thủy tinh biển. Tìm thấy trên các bãi biển của đảo; ban đêm các linh hồn biển để lại ở chùa của bạn."
 
+msgid "You have none yet: %s, %s"
+msgstr "Bạn chưa có món nào: %s, %s"
+
 msgid "You haven't found anything yet."
 msgstr "Bạn chưa nhặt được gì."
 

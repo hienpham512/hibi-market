@@ -134,7 +134,15 @@ func _liked_words(g: GiantData) -> String:
 	for id: Variant in GiantRules.liked_now(play.game, g):
 		parts.append("%s (%d)%s" % [Icons.name_of(String(id)), play.game.count(StringName(String(id))),
 			" ★" if g.favourites.has(String(id)) else ""])
-	return ", ".join(parts) if not parts.is_empty() else tr("nothing in season")
+	if parts.is_empty():
+		return tr("nothing in season")
+	# D1141 (the request: "if the player has none of the liked items, the warning says so and suggests what to make or
+	# harvest"): its favourite (else its first liked good), and how to get it
+	var liked: Dictionary = GiantRules.liked_now(play.game, g)
+	if liked.keys().all(func(k: Variant) -> bool: return play.game.count(StringName(String(k))) <= 0):
+		var pick: String = String(g.favourites[0]) if not g.favourites.is_empty() and liked.has(String(g.favourites[0])) else String(liked.keys()[0])
+		return ", ".join(parts) + ". " + tr("You have none yet: %s, %s") % [Icons.name_of(pick), play.why_short(pick)]
+	return ", ".join(parts)
 
 
 func _clock(t: int) -> String:
