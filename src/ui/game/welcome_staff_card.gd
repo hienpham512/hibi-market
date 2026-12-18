@@ -83,11 +83,7 @@ func _ready() -> void:
 	col.add_child(_line("clock", tr("Hours"), hours))
 	if not special_name.is_empty():
 		col.add_child(_line("star", tr("Special"), "★ " + special_name + ("  ·  " + special_words if not special_words.is_empty() else "")))
-	var ok: Button = UiStyle.button(tr("Got it"), 13)
-	UiStyle.kind(ok, &"primary")
-	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	ok.pressed.connect(close)
-	col.add_child(ok)
+	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	panel.pivot_offset = Vector2(220, 220)
 	panel.scale = Vector2.ONE * 0.4
 	var pop := panel.create_tween()
@@ -122,9 +118,8 @@ func _process(delta: float) -> void:
 
 
 func _on_click(e: InputEvent) -> void:
-	var mb := e as InputEventMouseButton
-	if mb != null and mb.pressed and _t > 0.6:
-		close()
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click": a click does nothing)
+	pass
 
 
 func _unhandled_input(event: InputEvent) -> void:

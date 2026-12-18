@@ -127,7 +127,9 @@ func send_home() -> void:
 ## some by its kind: a home's 2 citizens, 2 customers; a level 1 vegetable stall 3, each level +1; at most 48 at once;
 ## when one is done buying or eating they go, and another comes"): each place to buy brings CUSTOMERS_BY[kind] and
 ## one more a level above the first, each attraction its share, each citizen one; never more than MAX_IN_TOWN.
-const MAX_IN_TOWN: int = 48
+## D1079 (the owner: "since people walk anywhere now, the people in town up to 100"): customers up to 80, with the
+## townsfolk strolling (TownFolk.DAY_COUNT, 20) at most 100 in all
+const MAX_IN_TOWN: int = 100 - TownFolk.DAY_COUNT
 const CUSTOMERS_BY: Dictionary = {"stall": 3, "store": 4, "restaurant": 4, "attraction": 2}
 const CUSTOMERS_A_LEVEL: int = 1
 static var _kind_of_town: Dictionary = {}  # town type id -> "stall" | "store" | "restaurant"
@@ -282,6 +284,8 @@ func _maybe_offer(profile: CustomerProfile) -> void:
 	for o: Variant in game.taken:
 		if String((o as Dictionary).who) == String(profile.id):
 			return
+	if game.requests.has(String(profile.id)):  # (D1046, the owner: "one with a neighbour's wish brings no order too")
+		return
 	if rng.randf() >= OrderRules.OFFER_CHANCE or game.offers.size() >= 3:
 		return
 	var regular: bool = game.residents.has(String(profile.id))  # (special requests: regulars and rarer customers, v4 4)
@@ -321,6 +325,7 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
 	c.shadow_size = 0.42 * data.height_m
 	c.shown = MarketCharacter.Shown.NIGHT if profile.night else MarketCharacter.Shown.DAY
+	c.set_meta(&"profile_id", String(profile.id))  # (D1029: who it is, for what it may carry)
 	c.position = layout.gate_point + Vector3(0, 0, rng.randf_range(-0.6, 0.6))
 	market.add_child(c)
 	if not data.effects.is_empty():
@@ -331,7 +336,9 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	var plan: Array[Dictionary] = []
 	# D535 (the owner: "rain or snow: 40% of the town's customers have an umbrella, some stay without, others go and buy
 	# one and use it"): their own umbrella, open from the start; of the rest, half go to the umbrella shop first
-	var wet: bool = _wet()
+	# D1029 (the owner: "this NPC needs no umbrella: he is already an umbrella"): the karakasa (an umbrella spirit) never
+	# carries one, nor goes to buy one; the rain doesn't trouble him
+	var wet: bool = _wet() and not String(profile.id).contains("karakasa")
 	var own_umbrella: bool = wet and rng.randf() < RAIN_OWN_UMBRELLA
 	var first: BuildingSlot = to if to != null else _choose_store()
 	if to == null and wet and not own_umbrella and rng.randf() < RAIN_BUY_UMBRELLA:
@@ -619,6 +626,8 @@ const USE_STYLE: Dictionary = {"umbrella": "umbrella", "masks": "mask", "fans_ki
 
 
 func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item: String) -> void:
+	if String(c.name).to_lower().contains("karakasa") or String(c.get_meta(&"profile_id", "")).contains("karakasa"):
+		return  # (D1029: an umbrella himself: none in hand)
 	var t: TownBuildingData = market.game.lot_type(slot.id) if market.game != null else null
 	if t == null or c.get_node_or_null("Bought") != null:
 		return
@@ -955,7 +964,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 				var d: float = Vector2(top.x - c.position.x, top.z - c.position.z).length() - (100.0 if own else 0.0)
 				if d < best_d:
 					best_d = d
-					best = {"kind": "stall", "key": key, "at": spot, "face": spot + other.front() * 2.0, "sit_y": top.y - Seats.POSE_HEIGHT}  # (D736: facing out)
+					best = {"kind": "stall", "key": key, "at": spot, "face": spot + other.front() * 2.0, "sit_y": top.y - c.sit_drop()}  # (D736: facing out; D1041: its own hips)
 		for i: int in (eat_seats(other) if open_ok else 0):  # (D735: a food or drink shop's eating seats only)
 			var key: String = "seat:%s:%d" % [store, i]
 			var seat: Vector3 = stall_seat_spot(other, i)
@@ -985,7 +994,7 @@ func _find_meal_seat(c: MarketCharacter, slot: BuildingSlot, open_ok: bool, shel
 					if out.length() > 0.2:
 						front = out.normalized()
 				best = {"kind": "bench", "key": key, "at": Vector3(top.x, 0, top.z), "face": Vector3(top.x, 0, top.z) + front,
-					"sit_y": top.y - Seats.POSE_HEIGHT, "piece": b}
+					"sit_y": top.y - c.sit_drop(), "piece": b}  # (D1041)
 	return best
 
 
@@ -1309,7 +1318,7 @@ func _sit_on_a_bench(c: MarketCharacter, sheltered_only: bool = false) -> Array[
 	_last = seat + front * 0.5
 	steps.append({"go": seat})
 	steps.append({"act": &"sit", "face": seat + front, "seconds": rng.randf_range(SIT_SECONDS.x, SIT_SECONDS.y), "bench": key,
-		"bench_piece": bench, "sit_y": top.y - Seats.POSE_HEIGHT})
+		"bench_piece": bench, "sit_y": top.y - c.sit_drop()})  # (D1041: its own hips on the seat)
 	steps.append({"go": seat + front * 0.5})
 	return steps
 

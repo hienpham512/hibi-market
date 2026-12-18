@@ -15,6 +15,6 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 1
 icon = "catalog_maneki_signboard_a"
 on_water = false
-sits_on = PackedStringArray("ground", "path", "wall")
+sits_on = PackedStringArray("ground", "wall")
 base = Vector2(0.8, 0.64)
 tags = PackedStringArray("cats", "festive")

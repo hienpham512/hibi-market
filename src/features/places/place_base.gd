@@ -51,6 +51,12 @@ var is_built: bool = false
 
 
 func _ready() -> void:
+	# (D1013: the people and animals here keep their room, never walking through each other; loaded by its path, so it
+	# never waits on the editor's class list)
+	var crowd: Node = (load("res://src/world/characters/crowd.gd") as GDScript).new()
+	crowd.name = "Crowd"
+	crowd.set(&"place", self)
+	add_child(crowd)
 	layout = load(layout_path) as PlaceLayout if not layout_path.is_empty() else null
 	_shipped_layout = layout
 	if layout != null:
@@ -277,6 +283,7 @@ func set_building_level(id: StringName, at_level: int) -> int:
 		effect.size = _size_of(effect.building)
 		effect.position = effect.building.position
 		add_child(effect)
+		focus_upgrade(effect.building)  # (D1082)
 	return slot.level
 
 
@@ -769,6 +776,7 @@ func add_farm_building(id: String) -> void:
 	effect.size = _size_of(effect.building)
 	effect.position = effect.building.position
 	add_child(effect)
+	focus_upgrade(effect.building)  # (D1082)
 
 
 ## A farm building site built (after the request was accepted): its real models back, the light moment.
@@ -790,6 +798,7 @@ func build_on_site(slot_id: StringName) -> void:
 	effect.size = _size_of(effect.building)
 	effect.position = effect.building.position
 	add_child(effect)
+	focus_upgrade(effect.building)  # (D1082)
 
 
 ## Builds on a lot (after the request was accepted): the new building springs up with the light moment.
@@ -808,6 +817,19 @@ func build_on_lot(slot_id: StringName) -> void:
 	effect.size = _size_of(effect.building)
 	effect.position = effect.building.position
 	add_child(effect)
+	focus_upgrade(effect.building)  # (D1082)
+
+
+## D1082 (the owner: "when something is upgraded, the camera zooms in"): the camera glides to it and in close, so its
+## light moment is seen (it stays there; the player moves on from it).
+func focus_upgrade(node: Node3D) -> void:
+	if node == null or not is_instance_valid(node) or camera == null or not is_inside_tree():
+		return
+	var at: Vector3 = node.global_position
+	camera.target_position = Vector3(at.x, camera.target_position.y, at.z)
+	# (D1084, the owner: "too close: zoom out more so the whole place is seen"): framed whole, a big one further out
+	var big: float = _size_of(node).length()
+	camera.target_zoom = clampf(0.28 + big * 0.008, 0.3, 0.45)
 
 
 ## Where the mouse points on the land (the terrain, or the ground plane), INF if at the sky.

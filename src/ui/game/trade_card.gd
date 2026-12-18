@@ -55,10 +55,7 @@ func _ready() -> void:
 	buttons.add_theme_constant_override(&"separation", 14)
 	col.add_child(buttons)
 	if reward:
-		var ok: Button = UiStyle.button(tr("Got it"), 12)
-		UiStyle.kind(ok, &"primary")
-		ok.pressed.connect(_answer.bind(true))
-		buttons.add_child(ok)
+		pass  # (D1025, the owner: "remove Got it: the ✕ closes it")
 	else:
 		var no: Button = UiStyle.button(tr("Cancel"), 12)
 		no.pressed.connect(_answer.bind(false))

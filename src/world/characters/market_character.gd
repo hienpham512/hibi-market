@@ -152,7 +152,7 @@ func _ready() -> void:
 		walk_speed *= world_scale
 	if model_scene == null:
 		return
-	_forms.append(_build_form(model_scene, model_scale, "Model"))
+	_forms.append(_build_form(model_scene, model_scale * CharacterFixes.size_fix(model_scene), "Model"))  # (D1072)
 	if animal_scene != null:
 		_forms.append(_build_form(animal_scene, animal_scale, "Animal"))
 		_puff = _make_puff()
@@ -225,6 +225,59 @@ func play_action(name: StringName) -> void:
 	elif ACTION_FACES.has(name):
 		set_expression(ACTION_FACES[name] as FaceExpression)
 	set_look(ACTION_LOOKS.get(name, Vector2.ZERO))
+
+
+## D1041 (the owner's screenshot: Mother Nekomata sunk through a bench, "NPC sitting weird"): how far under a seat's
+## top its root goes when it sits: its own hips' height in its "sit" pose (rig, animation, form size, world scale),
+## less HIPS_OVER_SEAT; Seats.POSE_HEIGHT (made for the people's rig) when it can't be read. Worked out once.
+const HIPS_OVER_SEAT: float = 0.04
+var _sit_drop: float = -1.0
+
+
+func sit_drop() -> float:
+	if _sit_drop >= 0.0:
+		return _sit_drop
+	_sit_drop = Seats.POSE_HEIGHT
+	if _forms.is_empty():
+		return _sit_drop
+	var form: Form = _forms[0]  # (its person form: a spirit's animal form never sits)
+	if form.player == null or not form.player.has_animation(&"sit"):
+		return _sit_drop
+	var skeleton: Skeleton3D = null
+	for n: Node in form.model.find_children("*", "Skeleton3D", true, false):
+		skeleton = n as Skeleton3D
+		break
+	if skeleton == null:
+		return _sit_drop
+	var bone: int = skeleton.find_bone("hips")
+	if bone < 0:
+		return _sit_drop
+	var anim: Animation = form.player.get_animation(&"sit")
+	var pose := Transform3D.IDENTITY
+	var b: int = bone
+	while b >= 0:  # (the hips up through their parents, each as the sit pose has it at its start, else at rest)
+		var local: Transform3D = skeleton.get_bone_rest(b)
+		var bname: String = skeleton.get_bone_name(b)
+		for t: int in anim.get_track_count():
+			if anim.track_get_path(t).get_concatenated_subnames() != bname or anim.track_get_key_count(t) == 0:
+				continue
+			match anim.track_get_type(t):
+				Animation.TYPE_POSITION_3D:
+					local.origin = anim.position_track_interpolate(t, 0.0)
+				Animation.TYPE_ROTATION_3D:
+					local.basis = Basis(anim.rotation_track_interpolate(t, 0.0)).scaled(local.basis.get_scale())
+		pose = local * pose
+		b = skeleton.get_bone_parent(b)
+	var in_model: Transform3D = Transform3D.IDENTITY  # (the skeleton's place in the model: its rig's scale)
+	var node: Node = skeleton
+	while node != null and node != form.model:
+		if node is Node3D:
+			in_model = (node as Node3D).transform * in_model
+		node = node.get_parent()
+	var hips: float = (in_model * pose.origin).y * form.size * world_scale
+	if hips > 0.1:
+		_sit_drop = maxf(0.05, hips - HIPS_OVER_SEAT)
+	return _sit_drop
 
 
 func stop_action() -> void:

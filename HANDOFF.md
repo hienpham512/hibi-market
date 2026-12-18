@@ -1,5 +1,35 @@
 # HANDOFF — start here
 
+## 17 Dec (D953-D1090; `feature/build-polish` merged to main and pushed at D1032; now branch `feature/grass-colour`,
+## not merged or pushed)
+The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights since the merge:
+- The game stands still while closed (D1053: UtcClock and GameClock leave out closed_total); nothing pops up behind the
+  title (D1052); saved numbers come back as whole numbers (D1063: the mountain's open areas, gifts, level rewards).
+- 21 new shop goods with recipes and full-art pictures (D1045, D1047); nothing asks for a shop-made good (D1050).
+- Gatherers: drawn in the forest, walk to the nearest spot and work it with their tool (GatherWork, D1056-D1060),
+  hovered and clicked, paid by the day with no contract to run out (D1062, D1067).
+- Woods animals wander and keep apart, run when chased, escape into the cave; bugs fly tree to tree (D1055, D1061).
+- Mountain: an area opens only beside one fully cleared (D1070); the forest's tool stroke, bits while clearing, the
+  ring on hover (D1070, D1073); its area map in the town hall (D1069).
+- Pets: the cat and shiba's card, a feeding cooldown, no flying (D1051); sitters by their own hips (D1041); Ishida
+  stays at night and at his class's height (D1071, D1072); helpers first counted from marking (D1042, D1054).
+- Checked with probes on copies of the owner's save (tools/smoke/d10*.gd); 480 tests pass.
+- Path tiles only under lanterns and banners now (D1074, the owner's choice).
+- Later the same day: the mountain's areas on a photo map in the town hall (D1075); no gate lamp near the gate
+  (D1076); "Make it a priority" for stall-made goods goes to their ingredient or the Market tab (D1077); people walk
+  on the player's land, tiles first, by A* (D1078, D1079; customers up to 80, townsfolk 20; the market ~84 fps on the
+  owner's save); helpers first Until 5 by default, 0 takes it off (D1080); Ishida's collapsed rig fixed by his
+  pre-D577 model (D1081: every other model checked on the ground at its size).
+- Then: the camera frames what is upgraded (D1082, D1084); Your places has a search and filters (D1083); pack cards are
+  real: the card picked is the pack given (D1085); same-kind shops' sellers and Fill shelf avoid each other's goods
+  (D1086, D1088); gatherers' and the mountain's finds are notices anywhere (D1087), gathering checked to stop while
+  closed (D1088); gatherers and the mountain show the player's tool animation, the mountain map zooms and pans like the
+  land office's (D1089); the order keeper rushes only for taken orders (D1090).
+- The owner asked (17 Dec) to run Godot directly in the project on the real (test) save, no copies.
+- The paused clock checked with a real quit and reload (D1053 note).
+- Open: the fish shadow's motion is not seen in the game; the "Lambda capture was freed"
+  log lines are harmless (D1051 note).
+
 ## 16 Dec, afternoon (D842-D952, branch `feature/build-polish`, not merged or pushed)
 The owner played and sent fixes one by one (each a D-number in docs/decisions.md). Highlights: windows of one fixed
 size whose rows shrink to fit (FitRow, D919/D929); item details scroll (D938); Priority, Put first, Take off; Your

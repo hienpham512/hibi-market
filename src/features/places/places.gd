@@ -45,6 +45,10 @@ var _boot: BootLoader
 
 
 func _ready() -> void:
+	# D1098 (the owner: "a lot is in English though I play in Vietnamese"): the game starts in this scene, never in
+	# boot.gd, so the saved language was never applied: everything was built in the computer's language and only what
+	# translates itself changed when a language was picked. It is applied first now, before anything is made.
+	GameLanguage.apply_saved()
 	Controls.apply()  # (D615: the player's own keys)
 	MarketCharacter.world_scale = WORLD_CHARACTER_SCALE
 	UiStyle.night = true  # (the game's interface: the lantern-night look, D74)
@@ -55,12 +59,14 @@ func _ready() -> void:
 	game = GameState.new()
 	game.name = "GameState"
 	add_child(game)
+	game.apply_closed_time()  # (D1053: a new game's clock starts with no closed time; a loaded one sets its own)
 	var args: Array = Array(OS.get_cmdline_user_args())
 	_keep_speed = args.has("--keep-speed")
 	Engine.max_fps = 0 if _keep_speed else PLAY_FPS
 	if args.has("--toon-world"):  # (the old toon look on every surface: before/after pictures, D115)
 		ToonMaterials.soft_world = false
 	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo") or a.begins_with("--playtest-fixes-demo") or a.begins_with("--farm-v2-demo") or a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo") or a.begins_with("--open-front-demo") or a.begins_with("--soft-street-demo") or a.begins_with("--soft-farm-demo"))
+	_scripted = scripted
 	if scripted:  # (captures and demos time their own frames: D243's caps stay off)
 		_keep_speed = true
 		Engine.max_fps = 0
@@ -185,6 +191,10 @@ func _ready() -> void:
 		_boot.release()  # (the places hold what they use now; D215's smaller pictures let the full ones go)
 		get_tree().create_timer(2.0).timeout.connect(_boot.save_snapshot)  # (next start's list, once things settle)
 	loaded = true
+	EventBus.language_changed.connect(_language_changed)  # (D1098)
+	if _resume_play and not dev_skipped:
+		_start.call_deferred()
+	_resume_play = false
 	if dev_skipped:  # (D557: the dev account: built the first time, then played)
 		if not had_save:
 			hud.visible = false
@@ -502,6 +512,23 @@ func _open_menu() -> void:
 		game.save_game()
 		get_tree().change_scene_to_file(path))
 	add_child(_menu)
+
+
+## D1098: another language chosen (on the title or in Settings): many words are put in once when made (captions,
+## cards), so the whole game is made again in it: the scene reloads (the game saved on the way out), straight back into
+## play when it was under way.
+func _language_changed(_code: String) -> void:
+	if not loaded or _reloading_for_language or _scripted:  # (captures switch languages themselves)
+		return
+	_reloading_for_language = true
+	skip_title = title == null
+	_resume_play = title == null
+	get_tree().reload_current_scene.call_deferred()
+
+
+var _reloading_for_language: bool = false
+var _scripted: bool = false
+static var _resume_play: bool = false  # (D1098: reloaded for a language while playing: play goes on at once)
 
 
 ## Play begins: the title goes, the HUD and the place switch come.

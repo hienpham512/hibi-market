@@ -10091,3 +10091,921 @@ the save was loaded; not saved) marks it: a day that ended before it ends with n
 was closed is lengthened by the time away (its time left kept). Crops, trees, animals and factories still grow and work
 on the real clock while closed, as before (Hay Day). Tests: test_days_missed_while_closed_cost_nothing,
 test_a_contract_keeps_its_time_while_closed.
+
+## D993 — The grass a fresher, lighter green (17 Dec 2026)
+The owner tried a lighting test from their "HIBI Market lighting and vibe guide" (A Day Out's palette, toon shading,
+Day / Dusk / Night presets) and dropped it ("I don't like it"; never committed). Kept from it, the owner: "the grass
+ground's colour is too dark: find a better colour that fits". The lawn under the blades was darkened three times
+(patches 0.7–1.0, then ×0.74, and greyed 18 %): ground.gdshader's lawn_gain (1.3) and lawn_tint (1.0, 1.12, 0.84: a
+little greener, less brown), greyed 8 %; the modelled blades' tints lighter and fresher (LookDev.GRASS_TINT_A 0.98,
+1.1, 0.7; GRASS_TINT_B 0.8, 0.96, 0.58; were 0.66, 0.74, 0.52 and 0.5, 0.62, 0.42). On the owner's save at 1 pm the
+farm's open grass went from #48682b toward a sunlit leaf green. Seen: tools/smoke/d993_grass.gd (before and after).
+
+## D994 — Sell a good: a clickable priority tip (17 Dec 2026)
+The owner's screenshot ("In your storehouse: 0 → plant your seeds and harvest"): "a tip here: put it in priority,
+first, clickable, for the selling tasks". Under the storehouse line of a "sell a good" challenge, a Tip with a button
+"Make it a priority: your helpers grow or make it first →" opening Priorities on the good's tab (crops, orchard,
+workshops, animals or the market), its card blinking (GamePlay._prio_tab_of, shared with D879's line), above the sale tip (the owner: "put this above"). Seen:
+tools/smoke/d987_sale_tip.gd (Sell 11 Hōjicha).
+
+## D995 — Priority order: a Max button and a card after ordering (17 Dec 2026)
+The owner's screenshot (Priority order: Ichigo daifuku): "a max button next to the plus; a reward card after this".
+MakePicker: Max beside + (as many as the storehouse has what it takes for, in the recipe's steps, up to the most). After
+Order: the "You received" card (StateDiff: what it gave and paid, Instant), or "Priority order placed: ready in …" with
+what it took (a timed order). _reward_card takes an optional title. Not run here: the owner tests it in the editor.
+
+## D996 — A staff card: the hiring fee once, the next wage's clock (17 Dec 2026)
+The owner's screenshot ("Contract: 21:37 left · Hired for 750 · 25 a day"): "hiring already prepays a period: why does it
+still count 24 minutes?". The hire price was never a prepaid period: a one-time fee, then a wage each game day (24
+real minutes, paid at midnight; none while the game is closed, D992). The owner chose to keep that and make it clear:
+the card says "Next wage (25) in 21:37" and "Hiring fee 750 (once)", and its note says how it works. Not run here: the
+owner tests it in the editor.
+
+## D997 — Chapter packs; the pack's cards wait for Start and claim only on a pick (17 Dec 2026)
+The owner: "finishing a chapter gives a pack reward too, working the same as the challenges'"; "the 3 cards appear and
+wait for the player to click Start, then shuffle; if the player quits without picking, fine: the pack's status
+changes only when a card is actually picked".
+- Rules: the pack's draw and gift (DailyOrders._grant_pack, the same odds and contents) shared by daily_claim and a new
+  chapter_pack {chapter}. next_chapter, with every goal of the chapter done, sets that chapter's pack waiting
+  (GameState.chapter_packs, saved: chapter -> "waiting" / "claimed"); chapters finished before this give none.
+- The chapter card: each waiting chapter pack on top ("Chapter N done: open your reward pack!", Claim; the row opens it
+  too); the card stays on the chapters (not the challenges) while one waits.
+- PackPick: face up with Start and ✕; Start shuffles; the pick asks the claim (the rules draw and give the pack then);
+  ✕ before a pick closes with nothing claimed (the pack still waits); its subtitle says what it is for.
+Not run here: the owner tests it in the editor.
+
+## D998 — Parasols whole when zoomed out (17 Dec 2026)
+The owner's screenshot (a stall's big parasol, zoomed out: a pink disc in white wedges): "bug UI when zoomed out, the
+umbrella looks like this". D955's mesh merge joined a stall's parasol with its other parts and made the merged mesh's
+far versions (generate_lods), which collapsed the thin cone. MeshMerge.KEEP now keeps Parasol, PaperParasol, Umbrella
+and Wagasa parts as their own meshes, as before the merge (Canopy… was already kept by "Can"); the merge cache's version
+goes to 2, so cached stalls are built again. A few more draw calls a stall. Not run here: the owner checks it.
+
+## D999 — Goods on sale first in their shop's list, the newest sale on top (17 Dec 2026)
+The owner: "a good on sale goes first in the shop's list by itself; if goods are already on sale, the new one goes
+first, on top of the other sales". GamePlay._plan_of (a shop's shelf as its Setup shows it, and what is saved from it)
+puts the goods on sale first, the newest sale on top (PriorityRules.sale_rank: on_sale keeps the order sales were set
+in; changing a sale's discount keeps its place), the rest after them in their own order; a sale taken off goes back
+among them. Customers already take goods on sale first (sale_first). Not run here: the owner checks it.
+
+## D1000 — Night fishing: a soft warm glow, not a white glare (17 Dec 2026)
+The owner's screenshot (night fishing: a bright white glare round the float): "I don't like this white light, it hurts
+my eyes". The float's night light (D896: white-green, energy 2.6, range 5 m) is now a soft amber lantern glow (1.0, 0.8,
+0.55; energy 0.9, range 4.2 m: still a pool for the shadows) with no shine on the water (specular 0); the rod tip's
+light 2.2 → 0.7 (no specular) and its glow ×3 → ×1.3 at night. The fish shadows stay darker at night (D896). Not run
+here: the owner checks it.
+
+## D1001 — The fish shadow swims like a fish (17 Dec 2026)
+The owner: "make the fish shadow's tail and body move like a real fish swimming". The shadow (D711's blurred fish, a
+flat quad that only wobbled as a whole) is now a strip of 18 rows bent by fish_shadow.gdshader: a wave running from
+the nose to the tail (the head nearly still, the body curving, the tail sweeping widest, a little shorter as it
+sweeps). FishingCast._swim drives it from how fast the shadow moves: quick, wide strokes on its way and in a lunge,
+slow fin beats hovering at the bait. Its fade in and out is the shader's alpha. Not run here: the owner checks it
+(if the wave is at the head instead of the tail, the strip's UVs run the other way: flip `t` in the shader).
+
+## D1002 — Priorities: the helpers grow their crops and buy the seeds (17 Dec 2026)
+The owner: "goods in priority, e.g. crops: the helper buys the seeds himself when there are none; a good in priority
+that needs crops: no crops, plant them; no seeds, buy them". Before, a marked crop's seeds were bought only when the
+crop keeper had nothing at all to sow, and a marked good's crops were never asked for (only crops were planted; the
+factory keeper grew ingredients only when no workshop could make anything).
+- GamePlay._priority_crop_needs: the marked goods as crops (a marked crop itself; a marked good's recipe crops short of
+  two batches, and one step further for a made ingredient it lacks).
+- The crop keeper: those crops first in what it sows; on a bare plot, a priority crop with no seeds has them bought
+  first (_priority_seed_to_buy: sowable now, the coins for one), before sowing anything else.
+- The factory keeper: the marked good's workshop first; when it can't make it, its crops grown first (_grow_for:
+  harvested, sown, seeds bought when out), before the other workshops.
+Not run here: the owner checks it.
+
+## D1003 — Several priorities share; a limit for each (17 Dec 2026)
+The owner (on how several "helpers first" goods are handled: the first marked took every free plot and the factory
+keeper kept the first one's workshop): "sharing is better, and a limit for a priority good would be nice".
+- Sharing: GamePlay._first_in_turn: the marked goods still first, starting from the next one each helper turn (round
+  robin): the crop keeper sows and buys seeds for each in turn; the factory keeper keeps this turn's first one's
+  workshop (and grows its crops when it can't make it).
+- A limit: set_helpers_first {item, on, limit} (0: none, at most 999; GameState.helpers_first_limit, saved). Past it
+  (the storehouse holds that many) the good stays marked but is left out (PriorityRules.active_first) until it holds
+  less again. The Priorities window's "Helpers first" rows: "Until" (a number box), "stored N / limit", "Limit
+  reached: the helpers go on with the rest".
+Not run here: the owner checks it.
+
+## D1005 — The stall window crash: the Staff tab tag undone to test (17 Dec 2026)
+The owner: "the game keeps crashing when I open the shop" (a stall's window). Their logs: an engine crash (signal 11,
+no script error), in both runs after D1004 (10:48); a run before it (10:41) had repeated "Lambda capture … was freed"
+errors. tools/smoke/d1005_stall_crash.gd (a copy of their save: all 16 stall windows, Setup then Staff, a few seconds
+each) does not crash. The owner chose to undo D1004 (the tag nodes inside the tab buttons) to test; if that ends it,
+the tag comes back drawn as part of the tab, with no nodes in the button. The freed-lambda errors are still to trace.
+
+## D1006 — Every building gets its path to the street (17 Dec 2026)
+The owner: "every kind of building (shops, services, homes, attractions…) needs its auto path too". Shops, services
+(the attractions among them), homes and restaurants already had needs_path; a building placed with no path met within
+24 cells was placed with none. Now: the ruin buildings (temple, temple gate, gate) need a path too (the old road, old
+bridge and ruin pier are ways themselves); the free dirt path is looked for up to 64 cells (MarketRules.ROUTE_REACH:
+placing, moving, the town's own fix); the search keeps each cell's distance (it walked back along the way for each one)
+and the builder's ghost keeps its route while it stays on its cell. Not run here: the owner checks it.
+
+## D1007 — A priority good at its limit leaves the Helpers first list (17 Dec 2026)
+The owner's screenshot ("stored 101 / 100 · Limit reached"): "when it reaches its limit, it leaves the helpers' first
+list". clear_reached_first (PriorityRules): every marked good at its limit is unmarked and its limit forgotten;
+GamePlay._clear_reached_first asks it on each helper turn and when the Priorities window is drawn, with a line ("… reached
+its limit (100): off the helpers' first list."). Not run here: the owner checks it.
+
+## D1008 — A "sell a good" challenge: tips, where to sell, where to make (17 Dec 2026)
+The owner's screenshot (Sell 22 Yuzu): "reorder it: tips, where to sell, where to make; remove Get it". Its details:
+how to do it, the tips (priority, sale), where to sell (the shops, the storehouse), where to make; no Get it button (the
+ways to get it are under "Where to make"). Not run here: the owner checks it.
+
+## D1009 — The priority tip on making and growing challenges too (17 Dec 2026)
+The owner's screenshot (Make 8 Rope): "this kind of task needs the priority tip as well". The "Make it a priority: your
+helpers grow or make it first" tip (D994) shows on make and grow challenges too, under their Get it. Not run here.
+
+## D1010 — Making and growing challenges: what to build or plant first (17 Dec 2026)
+The owner: "these two kinds of task (make, grow): if the trees or the factories to produce it don't exist, tell the
+player to build or plant them first". Their details have a "First" section under how to do it (GamePlay._needs_first):
+a good none of whose workshops is on the farm: "First build the …" for each (Factories in build mode, its card
+blinking: D972); a fruit with no tree of it planted: "First plant a … tree" (Trees); an animal's good with no pen:
+"First build the …" (Animal pens). Nothing when the farm can already produce it (_farm_has: the farm's first workshops
+count). Not run here: the owner checks it.
+
+## D1011 — Pop-ups: never in build mode, one by one, closed only by ✕ or Esc (17 Dec 2026)
+The owner: "the pop-up doesn't show in build mode: after the player closes build mode, one after another as each is
+closed; a pop-up closes with its close button or Esc, not a click outside". GamePlay._show_overlay (every queued card:
+level up, day's report, needs, packs, catches, staff welcome…) and the first-time guide cards wait while building
+(_building_now: the market's or the farm's build mode) and still come one at a time. The cards' shades no longer close
+them on a click (guide, level up, day over, day record, info, need, pet, story book, buy popup, card picker, the
+windows; the catch, pack and staff welcome cards no longer close on a click on them either); Esc only (not any key) for
+the guide, level up, day over, day record and info cards; Esc added to the card picker. The world map still closes on
+a click outside (it is the way to travel, not a card). Not run here: the owner checks it.
+
+## D1012 — Achievements: the full field (50 plots) and every paddy (12) (17 Dec 2026)
+The owner: "a reward and an achievement for buying 50 crop plots and 12 rice plots". Two Farm achievements:
+"The full field: fifty crop plots" (title "Master of the fields": MarketRules.open_plots reaching 50, the field's 15 first
+plots and its 35 bought) and "Every rice paddy: twelve" (title "Rice master": the 4 first paddies and the 8 bought).
+Earned and claimed as every achievement (its claim reward by its tier, +25 XP, +3 kokorozuke). Not run here.
+
+## D1013 — People and animals keep their room (17 Dec 2026)
+The owner: "the NPCs and animals mustn't walk through each other, not overlapped". Crowd (src/world/characters/
+crowd.gd), one in every place: the MarketCharacters shown (customers, spirits, staff, the farm's animals and pets)
+gathered twice a second; each frame one walking into another's room (each one's from its shadow's size) is pushed
+gently aside; only the walker is moved (one sitting, queueing or serving keeps its spot; two walkers share the push); a
+grid of 1.6 m cells keeps it cheap; only in the place shown. Not run here: the owner checks it (a new class: the editor
+registers it on its first scan).
+
+## D1014 — Trees, bushes, flowers, factories and pens twinkle when ready (17 Dec 2026)
+The owner: "light glowing on all the factories", "on all the animal pens", "like the crops ready to harvest, on all the
+trees, bushes and flowers". GamePlay._ready_sparkle: the ripe crops' twinkling stars (RipeSparkle, D141), sized to the
+thing and over its top, while what it gives is ready: a tree, bush or flower bed whose fruit can be picked (no care
+wanted first), a farm workshop with goods to collect, a pen with an animal's product ready. Taken as the "ready" glow,
+like the crops (not lights at night). Not run here: the owner checks it.
+
+## D1015 — Walk mode in first person (17 Dec 2026)
+The owner: "change the third person in walking mode to first person". WalkMode: the camera is Hana's eyes (1.55 m over
+the ground she stands on), turned by yaw and pitch: right-drag looks round and up and down (±1.25 rad, dragging up
+looks up); the wheel zooms the field of view (40–80°, from 66); her meshes go on a layer the walk camera doesn't draw;
+she faces where you look, so E uses what is in front of the view. WASD, Shift, the walls, bridges and water as before
+(D578–D580). Not run here: the owner checks it.
+
+## D1016 — A land deed from the town hall at once (17 Dec 2026)
+The owner's screenshot (the town hall's land deed: "Drawn up in 5:00"): "this request is instant: remove the waiting".
+deed_request pays and gives the deed at once (into the storehouse, recorded as issued); the window has no "drawn up in"
+line, and the request plays the fanfare and flies the deed to the storehouse. A deed already being drawn up on an older
+save is still collected as before (deed_collect). Not run here: the owner checks it.
+
+## D1017 — People avoid each other and keep going (17 Dec 2026)
+The owner's screenshot (a crowd jammed head-on on a bridge): "don't let the NPCs get stuck on each other: they avoid
+and keep going". Crowd (D1013) pushed straight apart, so two walking at each other pushed each other back and stood. Now
+a walker's push never goes back against its way (that part is dropped); it steps aside: meeting another head-on, each
+keeps to its own right and they pass; coming up on one standing or walking, it goes round the side the other isn't on.
+Each one's way is how it walked since the last frame (not the push). Parsed; not run here: the owner checks it.
+
+## D1018 — The dark block in the market's river removed (17 Dec 2026)
+The owner's screenshots (a darker straight block in the middle of the market's winding canal): "remove it". MarketBase.
+_river_rect laid the old straight river street's rectangle of flowing water (x −30…30, z 6…12.5) over the canal that
+winds now, in the river's own darker material: it returns an empty rectangle, so the market's water is all the world's
+one water (LookDev._build_terrain skips empty pieces); the fish, lotus, ducks and banks are as before. Parsed; not run.
+
+## D1019 — The pack's Start button under the cards, never over them (17 Dec 2026)
+The owner's screenshot (Start over the middle card's foot): "the button must not overlap the card". PackPick centres the
+cards and the room for a button under them together (BUTTON_ROOM), and places Start and Got it just under the cards
+(room for the picked card's ×1.1), again when the window changes size. Parsed; not run.
+
+## D1020 — No lantern post in the middle of the town gate (17 Dec 2026)
+The owner's screenshot (a lantern post standing in the ruin gate's passage): "remove this lantern in the centre of the
+gate". GateLamps sets a post every 4.5 m on alternate sides of the way in up to the gate; one fell under the gate. None
+now within 2.6 m of the gate's middle (GATE_CLEAR); the pair just outside it stays. Parsed; not run.
+
+## D1021 — The level card comes back after the window it opened (17 Dec 2026)
+The owner: "a window opened from the level pop-up: when it closes, the level pop-up opens again, so the player doesn't
+get lost". The level card's Skill tree and Hire now open their window as before, wait for it to close (_until_closed),
+then show the same card again (_show_level_card: its lines kept, its reward claimed only the first time), through the
+pop-up queue (one at a time, after build mode: D1011); again each time. Parsed; not run.
+
+## D1022 — Chapter 4 starts with 8 wood (17 Dec 2026)
+The owner's screenshot (Chapter 4: "Craft something at the craft table"): "put 8 wood in the player's storehouse so they
+can do it with no need to go to the forest". MarketRules.CHAPTER_GIFTS {4: 8 wood}: given once, when the chapter
+starts (next_chapter's answer, told with a line and the wood flying to the storehouse), or, for a save already in it,
+by chapter_gift when its card is first drawn (GameState.chapter_gifts, saved). Parsed; not run.
+
+## D1023 — The pack's cards fit any window (17 Dec 2026)
+The owner's screenshot (Start below the bottom of the screen): "make sure everything is on the screen, not
+overflowing". PackPick scales its stage of cards to fit the window (never above their own size; at least 0.35): the
+title room over them, the three cards with the picked one's ×1.1, and Start / Got it under them, all inside; worked out
+again when the window changes size. Parsed; not run.
+
+## D1024 — Paths go round a building, never under it (17 Dec 2026)
+The owner: "the auto tiles should not go under the building: round it". Free placement (D576) lets a building be set
+down over path tiles (its own earlier auto path, another's, the player's): placing or moving it now lifts the path tiles
+under its cells (MarketRules._lift_paths_under: off the grid; a free one laid for a building just goes, a placed one
+back to the build inventory); its own free path is then laid round it to the road (route_to_road never crosses a
+building's cells). Bridges, ground tiles and walkable pieces lift nothing. Parsed; not run.
+
+## D1025 — No "Got it" buttons: the ✕ closes the pop-ups (17 Dec 2026)
+The owner: "remove the Got it button in the level-up pop-up since we have the ✕; check the other pop-ups too". Gone from
+the level-up card, the day-over card, the first-time guide cards, the reward card ("You received"), the staff welcome
+card and the pack cards; each closes with its ✕ (or Esc: D1011); the pack cards' ✕ shows once they are open. Parsed;
+not run.
+
+## D1026 — Penned animals stay inside their fence (17 Dec 2026)
+The owner: "the animal pens with fences: the animals need to be inside the fences". Their spots were anywhere in the
+pen's yard (PenFence.world_yard), up to the fence, and Crowd (D1013, D1017) could push a walking one aside past it.
+FarmLife: the spots are kept a body's width in from the fence (the yard shrunk by its shadow's size), and each penned
+animal carries that area (meta keep_in); Crowd clamps a pushed one into it. Parsed; not run.
+
+## D1027 — Nobody stuck on another (17 Dec 2026)
+The owner's screenshot (one stuck on Tama at her stand, on the farm): "the NPC is stuck at Tama". Crowd (D1013, D1017)
+pushed a walker whose way ended right by another (Tama at her stand) off it, frame after frame: it never arrived.
+Now: a walker whose last waypoint is by the other is not pushed off it (it may come right up to them); and one pushed
+a whole second that got less than 0.4 m is let through (not pushed) for 2 s: no deadlock. Parsed; not run.
+
+## D1028 — A shop's Staff tab shows its sellers again, drawn safely (17 Dec 2026)
+The owner: "why doesn't the stall show the staff's status and number any more?" (D1004 was undone to test the stall
+window crash, D1005). It is back, drawn by the tab button itself (CatalogWindow._draw_tag on its draw signal: the
+number in its colour and the line icons at its right; redrawn when what it says changes): no nodes are added inside the
+button, the likely cause of the crash. The same look: no seller, a red 0; else the count in green with the day icon,
+the moon, or both. Parsed; not run.
+
+## D1029 — The karakasa carries no umbrella (17 Dec 2026)
+The owner's screenshot (Karakasa, the umbrella spirit, holding an umbrella in the rain): "he needs no umbrella: he is
+already an umbrella". MarketVisitors: for the karakasa the rain counts as dry (no umbrella of his own, no trip to the
+umbrella shop), and one bought is never opened over him (each customer carries its profile id). Parsed; not run.
+
+## D1030 — The sellers' count on every shop's Staff tab, with room (17 Dec 2026)
+The owner: "make sure the staff status is in every shop, not just the stalls". Every shop that sells (stalls, stores,
+restaurants and food stalls: slot.in_menu) opens GamePlay.open_store, whose Staff tab carries the count (D1028);
+services, homes and lots have no sellers. Its tabs are wider (176, from 138) so the count and the day / night icons fit
+beside "Staff" (and longer words); CatalogWindow._draw_tag skips it rather than draw over a tab's name. Parsed; not run.
+
+## D1031 — The Staff window says how many are hired (17 Dec 2026)
+The owner's screenshot (Staff, the farm helpers' tsukumo): "in this window, farm helpers and sellers, show how many you
+hired". The Sellers and Farm helpers tabs open with "Hired here: N (n by day, n by night) · see Hired", and each card
+says "Hired ×N" when some of that one are hired (the old note at the foot is gone). Parsed; not run.
+
+## D1032 — The farm's fisherman fishes like Tetsu (17 Dec 2026)
+The owner: "the farm's fisherman should show fishing like Tetsu". A farm helper on the Fisher job, at a water part he
+fishes, sits on its shore facing the water with Tetsu's FisherRig (the rod in hand, the float riding the ripples, a
+bite, the strike, the cast; his creel, net rack and moored boat round him) for 8 s (it was a bare rod held 3.5 s), then
+the rig goes and he gets up (_fisher_sit, _fisher_rise). Parsed; not run.
+
+## D1033 — Bamboo's details: grow a bamboo grove on the farm (17 Dec 2026)
+The owner's screenshot (Bamboo: only the forest): "bamboo is missing a way: plant bamboo on the farm and pick it". The
+farm's Bamboo grove already gives 2 bamboo each picking (its "also", with its shoots), but a good's details listed trees
+only for fruit. Now for any good a tree gives (its fruit or its "also"): "Grows on the Bamboo grove: plant one on your
+farm, then pick it" (to the tree), its sapling at Tama's (Trees, build mode: D972) and how many a picking gives.
+Parsed; not run.
+
+## D1034 — The homes smaller (17 Dec 2026)
+The owner: "reduce all the houses' size, they are too big". The four homes (townhouse, shop house, garden house, corner
+house: the machiya) are drawn at 0.8 (BuildPieceData.model_scale, D795), their half-cell footprint fitted to it; homes
+already placed shrink on the next load. The ryokan (a service) is unchanged. Not run.
+
+## D1035 — Sellers stay at their shop's front (17 Dec 2026)
+The owner: "some of the night staff stand too far from the shop: closer, in front of it, not inside". Their spot is the
+shop's front edge (D984), but Crowd (D1013) could push one whose idle round read as walking, and each push stayed: the
+bigger night spirits drifted off. A seller (meta "store") is never pushed now; the others go round it. One already
+drifted is back at its spot on the next load. Parsed; not run.
+
+## D1036 — Chapter packs: after chapter 12 too, collected one by one (17 Dec 2026)
+The owner: "after chapter 12 the player collects its reward pack as well; two chapters done and not collected: +1 pack to
+collect, each collected one by one". The last chapter's pack waits like the others (next_chapter sets it before saying
+the story is done). The waiting chapter packs show as one row (one: "Chapter N done: open your reward pack!"; more:
+"Chapter reward packs to open: N (chapter n first)", ×N on its picture); its Claim opens the oldest, then the next.
+After the story the row sits over the day's challenges too. Parsed; not run.
+
+## D1037 — The crowd's error flood fixed (the rename crash) (17 Dec 2026)
+The owner: "clicking Rename crashes the game". tools/smoke/d1037_rename.gd (a copy of their save: a stall's window, its
+name typed, Rename pressed) does not crash. Their logs had no crash report but were flooded: Crowd (D1026) read
+get_meta("keep_in", null), which logs an error for every character without it, every frame (one log 13 MB); in the
+editor that flood can stall the game. It reads has_meta first now. Also: a challenge's "Open the land office" waits to
+be at the market before opening it (its map read the market out of view).
+
+## D1038 — No lantern under the town gate; the street runs on through it (17 Dec 2026)
+The owner's screenshot (a lantern post under the ruin gate): "remove this lantern stand in the middle of the gate; and
+the tiles should go on under the gate". GateLamps' pair "just outside the gate" stood 2.2 m before its middle, under its
+eaves: now 4 m before it and 3.6 m to each side (outside its posts). MarketWorld._paint_paths gives a gate's own cells
+(the ruin gate, the temple gate) the path that leads to them (the kind most painted cells round it have), so the street
+is drawn on through. Parsed; not run.
+
+## D1039 — A priority order's Instant rushes the missing goods too (17 Dec 2026)
+The owner's screenshot (Purin: Milk 0/1, Eggs 1/2, Order greyed on Instant): "this can be instant, counting the rush for
+the ingredients as well". PriorityRules.short_of / source_seconds / short_seconds: what the storehouse is short of, and
+the time each takes from nothing (a crop's growing per harvest, a tree's regrowing per picking, an animal's meal, a
+workshop's making with its own goods, up to three steps). Instant's price adds that time at the rush rate (coins and
+kokorozuke, as the order itself); priority_make accepts Instant when short (only what the storehouse has is taken). A
+good with no farm source (a fish, a forest find) still blocks it. The Instant card says "with what's missing".
+Parsed; not run.
+
+## D1040 — "Made", not "Cooked", at the craft shops (17 Dec 2026)
+The owner's screenshot (Paper lantern: "Cooked at the Lantern shop"): "why cook, not make?". A good made at a shop as it
+is bought says "Made at the %s" at the take-away craft shops (lanterns, masks, pottery, charms…), "Cooked" at the food
+places.
+
+## D1041 — Each sitter's own hips on the seat (17 Dec 2026)
+The owner's screenshot (Mother Nekomata through a bench): "NPC sitting weird". Every sitter's root went Seats.POSE_HEIGHT
+(0.42) under a seat's top, right for the people's rig (Hana: hips 0.46 over the root sitting) but Nekomata's rig is
+smaller (scale 0.34 to 0.48): her hips sat 18 cm under the bench. MarketCharacter.sit_drop(): its own hips' height in
+its "sit" pose (bones, rig scale, form size, world scale) less 0.04, read once; POSE_HEIGHT when it can't be read.
+Benches, stall seats and restaurant seats use it (Hana stays at 0.42). Parsed; not run.
+
+## D1042 — Helpers first "Until": counted from when it was switched on (17 Dec 2026)
+The owner (the Until 10 box): "until 10 means make 10 from when help-first was switched on, not counting what's in the
+inventory". GameState.helpers_first_made (saved): set to 0 when a good is marked first, raised by every one that comes in
+(GameState.add_item, n > 0) while it is marked, cleared when unmarked or when its limit takes it off the list.
+PriorityRules.active_first / first_done read it instead of the storehouse; changing the number keeps the count. The
+row says "made N / limit". Goods marked before this start at 0. Anything coming in counts (a harvest, a making, and also
+a reward or a purchase of it). Parsed; not run.
+
+## D1043 — The catch card closes on a click outside (17 Dec 2026)
+The owner's screenshot (the "Caught!" card): "this pop-up can close by a click outside". An exception to D1011 for the
+catch card only: a left click on the shade around it closes it (after 0.4 s, so the reeling click can't), as do ✕ and
+Esc/Space/Enter/E; a click on the card itself does nothing. Parsed; not run.
+
+## D1044 — The fish shadow swims like a fish (17 Dec 2026)
+The owner: "the fish shadow's movement looks weird". What read wrong: after each peck it slid backwards and aside (0.5 s)
+still facing the bait, its tail beating hard (the beat followed any speed); every turn snapped in one frame; the tail
+swept nearly a whole body width with a full S along the body (rubbery). Now: FishingCast._face sets a heading that
+_swim turns to smoothly (lerp_angle, 7/s; the first placement at once; the bite's thrash turns it itself); after a
+peck it turns away, swims off head first (0.7 s) and turns back to the bait; only head-first speed quickens the beat;
+fish_shadow.gdshader bends the back half and tail only (t³), 0.65 of a wave along the body, the sweep about half as
+wide. Parsed; not run.
+
+## D1045 — Every shop sells at least three goods: 21 new goods and recipes (17 Dec 2026)
+The owner: "a lot of shops sell just 1-2 products: at least 3 each, add recipes and products". The 15 shops under three
+get new goods, made at the shop as they are bought (RecipeData.stall), from goods the farm makes or grows:
+- Gyoza: Shrimp gyoza (dough, kuruma prawn, napa cabbage) 250; Spring rolls (dough, purple carrot, cabbage) 130.
+- Kakigōri: Strawberry kakigōri (strawberries ×2) 155; Uji kintoki (tea leaves, azuki, milk) 75.
+- Oden: Furofuki daikon (daikon ×2, miso) 70; Mochi kinchaku (aburaage, rice ×2) 145.
+- Okonomiyaki: Hiroshima okonomiyaki (wheat, cabbage ×2, dough, egg) 125; Monjayaki (wheat, cabbage, squid) 80.
+- Takoyaki: Grilled squid (squid, soy sauce) 105; Akashiyaki (egg ×2, octopus, dashi) 215.
+- Tempura: Shrimp tempura (prawn, wheat, egg) 220; Kakiage (wheat, egg, eggplant, purple carrot) 135.
+- Charms: Hamaya arrow (bamboo ×2, dye) 130. Fans and kites: Folding fan (bamboo ×2, dyed cloth) 330.
+- Fortune: Maneki-neko (clay ×2, dye) 230. Goldfish: Water yo-yo (dye, rope) 120.
+- Lanterns: Floating lantern (cloth, candle, wood ×2) 540. Masks: Oni mask (dye ×2, wool) 220.
+- Pottery: Sake flask (clay ×2, charcoal) 75. Sake (and the izakaya): Yuzu liqueur (yuzu ×3, rice ×2) 240.
+- Umbrellas: Sun parasol (dyed cloth, bamboo ×2) 330.
+Food priced at 1.35× its goods (as the stalls' own, 1.2–1.7×); crafts beside their siblings. Unlocked at or after the
+shop's own level. Also in tools/data/economy_data.py's tables (a run keeps them). Their own full-art pictures are NOT
+made yet: Icons.SAME_PICTURE shows a sibling's for now (marked TEMPORARY), to replace when rendered
+(tools/blender/item_icons_real.py + tools/capture_icons.sh). Parsed; not run.
+
+## D1046 — One ask at a time from each person: a neighbour's wish or an order (17 Dec 2026)
+The owner: "the NPC who has a neighbour order won't have an order on the order board". A customer with a wish
+(game.requests) never offers an order (MarketVisitors' offer roll), and a resident with an order offered or taken
+never gets a wish (_refill_requests). An offer already there from someone wishing (an older save) is withdrawn when
+wishes refill; a taken order is kept. Parsed; not run.
+
+## D1047 — The 21 new goods' own pictures (17 Dec 2026)
+The owner (after D1045, having stopped playing): "keep continuing". Each new good is modelled the realistic way in
+tools/blender/item_icons_real.py (D1045 section: ebi_gyoza_i … higasa_i, real parts, patterned surfaces) and rendered
+with tools/capture_icons.sh into assets/ui/art/items (with their .import files). Each is told apart from its sibling:
+shrimp gyoza steamed pink on a steamer (not the pan-fried row), spring rolls with a cut end, strawberry and matcha-azuki
+kakigōri, a simmered daikon round under miso, tied tofu pouches, the layered Hiroshima cake with its noodles and a
+spatula, monjayaki's cabbage ring on an iron griddle, a whole skewered grilled squid, egg-yellow akashiyaki on a board
+with dashi, two big prawns in a zaru, a lacy kakiage, a standing hamaya arrow with its tag, bell and streamer, an
+indigo folding fan with gold waves, a beckoning maneki-neko, two striped water yo-yos, a floating lantern on dark water,
+a horned red oni mask, an iron-glazed tokkuri with its cup, a tall yuzu bottle with the fruit, a pink parasol with a
+white edge. Reviewed on a contact sheet beside their siblings (docs/screenshots/d1045_new_goods.png, local); six
+redrawn after the first look (gyoza wrappers, rolls, matcha, prawns, arrow, parasol). The TEMPORARY sibling pictures
+(Icons.SAME_PICTURE, D1045) are gone.
+
+## D1048 — The daruma's blank eye outlined (17 Dec 2026)
+The owner (the daruma's picture): "where is the other eye?". A daruma is sold with one eye blank (painted in when the
+wish comes true), so it keeps one pupil; but the blank eye was white on the white face and vanished. Both eyes now
+have an ink rim (tools/blender/item_icons_real.py daruma3), re-rendered.
+
+## D1049 — Tests green again: a font glyph, 21 line icons, lanterns by a path (17 Dec 2026)
+The owner: "continue, try to run again" (the tests after D1047: 471 passed, 4 failed). Now 475 passed, 0 failed:
+- Fonts: zh_CN "味噌炖萝卜" (Furofuki daikon, D1045) used 炖, which the fonts lack: now "味噌煮萝卜".
+- Icons: every good needs its line icon too: the 21 new goods' are drawn in tools/ui/line_icons.py (with .import files
+  at svg/scale 2.0 and mipmaps, as the others). The script used to empty the folder first and wiped the 145 hand-made
+  icons not in its tables (restored at once): it only writes its own now.
+- Market: D1024 lifted a path tile from under anything placed on it, so a lantern or toro at a path's edge (D300)
+  removed the path: small decorations and pieces in a cell's quarter leave the path.
+
+## D1050 — Nothing asks for a good made at a shop (17 Dec 2026)
+The owner: "for the upgrades' needs, don't use anything made at a shop: Tetsu's night fishing asks for paper lanterns,
+which can't be put in the storehouse". A good made only at a shop as it is bought (62 of them: a stall recipe, no
+workshop one) is never stored, so three costs could never be paid: Tetsu's night fishing (2 paper lanterns), the
+island's lighthouse lamp (4) and islet shrine (2). Each now asks for as many candles (the farm's candle workshop, from
+beeswax). tests/unit/test_economy_check.gd test_nothing_asks_for_a_shop_made_good: no recipe, Tetsu's night fishing or
+island place asks for one (the island test's stock gives candles now). Tests pass.
+
+## D1051 — The farm's cat and shiba get the pet card; a feeding cooldown; no more flying pets; they ask (17 Dec 2026)
+The owner: "the shiba and the cat in the farm need a pet card too; feeding them again and again, the pet flies in the
+air: a cooldown for feeding; they say they're hungry, or want a pat, when the cooldown is ready".
+- Clicking the cat or the shiba opens the pet card (D518) like a kept wild animal: its name (renameable), hearts, Feed
+  (the crop the storehouse has most of) and Pet. feed_pet and rename_pet take the farm's own pets too.
+- Feeding: once every 30 minutes (MarketRules.PET_FEED_EVERY, from the last meal: "ate"); while full, Feed shows
+  "Full · 12:00" and the rules refuse (too_soon). The card says "Full · hungry again in …" or "Hungry".
+- The flying: each happy hop rose from where the last had got to (fed again mid-hop, it climbed). Hops now start from
+  the pet's resting height (kept once) and a hop under way is replaced. The cat and dog walk the farm, so they wave
+  and show a heart instead of hopping.
+- Over each pet a small marker: the food it would eat when it may be fed, else a heart when it may be petted, nothing
+  while it rests.
+tests/unit/test_catch.gd: full refuses a second meal, the farm's cat eats. Tests pass.
+
+## D1052 — Nothing pops up behind the title menu (17 Dec 2026)
+The owner's screenshot ("Day 5 is over" behind the title menu): "no pop-up or modal behind this when entering the game:
+it should show after". The queued cards (_show_overlay: the day's end, level, story, packs…) and the guides wait while
+the title menu is up (GamePlay._held_back: building, D1011, or the title), then come one by one after Continue.
+Parsed; not run.
+
+## D1053 — The game stands still while it is closed (17 Dec 2026)
+The owner (orders "ran out: they left sad" after the game was closed): "the game must stop completely every time the
+player closes or quits: every cooldown; check everything". Rather than each timer on its own: the game keeps
+closed_total (seconds spent closed, summed; saved) and saved_real (the real UTC of the last save). On load the time
+since the last save is added, and UtcClock.now() (every timer: crops, making, animals, trees, orders and offers,
+cooldowns, staff contracts and wages, rushes, packs, the market's days) and GameClock (the time of day) leave it out:
+everything goes on from where it was. A save from before this measures from its saved_at; a new game starts at 0
+(places.gd resets the clock). The market's sales while away (counted from saved_at) are therefore nothing now: the
+market is closed while the game is. Tests: tests/unit/test_closed_clock.gd; all 476 pass.
+
+## D1054 — Helpers first: past its limit, off the list at once, back to 0 (17 Dec 2026)
+The owner's screenshot (Azuki "made 51", still first): "after making more than required, it should leave the priority
+list and reset to 0". A good only left the list when the window was built or a helper took a turn, so a limit typed
+under what it had already made (51 made, Until 20) left it there, and a later edit of its box could put it back with
+no limit. Now set_helpers_first with a limit at or under the count takes it off at once (its limit and count gone,
+"reached its limit" said), and the Until box of a good already off the list does nothing. tests/unit/
+test_helpers_first.gd: counted from marking, off at its limit, off at once when set under. Tests pass.
+
+## D1055 — The woods' and mountain's animals wander, keep apart, run, and are caught one by one; bugs fly tree to tree
+The owner: "in the forest and mountains the animals move around, not just stand; never through each other; caught one
+by one; they run, not teleport; running into the cave means it got away; make catching real: a bug jumps to another
+tree; you are free to make it better" (17 Dec 2026).
+- Wandering: AnimalMotion froze every animal over 42 m from the camera (most of the woods at its zoom): wild animals
+  now move at any distance on screen (near 400), wander up to 5 m (was 2.5) and more often.
+- Apart: the wild animals keep 1.6 m from each other (AnimalMotion._keep_apart: they step apart) and never pick a
+  wandering spot by another.
+- One at a time: while one animal is being chased (until caught, gone, or 25 s left alone) another says "One at a time:
+  you're after the …"; a try waits for the run to finish.
+- Running: "ran off and hid" is a real run (AnimalMotion.run_to: its walk sped up, 4.5 m/s, along the ground) 4.5–7 m
+  away from the player with a "!" and dust, then it waits there (its new home) for the next try. Got away: on the
+  mountain it runs into the cave's mouth, in the woods off into the undergrowth, then it is gone ("It ran into the
+  cave", "…into the undergrowth"). Back home when its spot grows back.
+- Bugs are chased too (CatchRules.is_chased: "critter", with the net): a try that misses sends it flying in an arc to
+  another tree 4–15 m away ("It flew to another tree! After it."); got away: off over the trees. A caught bug gives its
+  good (no keep-or-sell card); the tree stays.
+Tests pass; not run in the game.
+
+## D1056 — The gatherers are seen working in the forest (17 Dec 2026)
+The owner: "why don't I see the gathering helper in the forest?". A gatherer (D808) cleared the forest by the rules
+alone: only "+N" floated over the spot; no character was ever drawn there. Now each gatherer on contract is a
+character in the forest (as the farm's helpers: their model, name plate, day or night shift, a night spirit floating):
+on each clearing he walks over the ground to the spot's camera side and works it (his "special") as the "+N" shows;
+resting, he goes back by the forest's entrance; when the contract ends he leaves. Parsed; not run.
+
+## D1057 — The town hall says when a deed or permit is ready (17 Dec 2026)
+The owner's screenshot (Town hall, "Collect your permit"): "a notice dot on the section when it's ready to collect, a
+notification in the list, and a floating icon over the building". The Land deeds and Mountain permits tabs show their
+dot while their paper waits (_deed_ready, _permit_ready); the notification list says so once for each one ready (the
+deed's, D712, now again for the next deed; the permit's new), opening the town hall on its tab; and over the town hall
+floats the waiting paper's picture (deed first, then permit), like the other ready markers. Parsed; not run.
+
+## D1058 — A window-layout crash fixed; the gatherers only in the forest (17 Dec 2026)
+The owner: "still don't see the staff in the forest gathering". The run at 13:42 had crashed (signal 11) in
+FitRow._notification (D929) at fit_child_in_rect: the row asked to be measured again from inside its own sort, and a
+scale that flips between two values recursed until the stack ran out. It now re-measures after the sort and only for a
+real change (over 1%). And the gatherers (D1056) were drawn by the forest's refresh, which the mountain and the island
+share (their places are built on the forest's): seen first on the mountain they stayed there; now only the forest
+draws them, and one made elsewhere is made again in the forest. Parsed; not run.
+Verified with tools/smoke/d1058_forest_crew.gd on a copy of the owner's save: both gatherers are drawn in the forest
+(by its entrance signpost), the geta walks to the tree it clears and works it; Iwao (day shift) shows by day only and
+the geta (night shift) by night only, as the farm's helpers do.
+
+## D1059 — The gatherers work with their tools (17 Dec 2026)
+The owner: "what about the animations: chopping the trees, digging the rock, holding the net…?". The characters have
+one general "work" action and no tool actions, and the tools' icon models are 0.6–6 MB each (made for close-ups), so
+GatherWork (src/world/characters/gather_work.gd) makes each tool from a few simple parts (a handle, a head, its colours),
+1.8× life size as the chibi hands are, puts it in the right hand (HandHold) over the "work" action and moves it the way
+it is used: the saw level, drawn back and forth across the trunk; the pickaxe raised behind and brought down; the shovel
+blade to the ground, pushed in and lifted; the sickle swept low; the basket carried while picking. Each stroke throws a
+few bits from the spot (wood chips, grit, earth, clippings, leaves) and a tree or rock gives a small shake; the tool is
+put away when he walks on. He now stands beside the spot, across the camera's view, so he is seen side-on (he stood
+between the camera and the spot, his back to the player). A helper without hands works without the tool. The net and
+the trap are the player's (gatherers never catch). Checked: tools/smoke/d1059_gather_tools.gd (each tool in turn, on a
+copy of the owner's save; docs/screenshots/d1059_tools_sheet.png, local).
+
+## D1060 — The gatherer's round: walk, work, gathered, the next nearest spot, rest (17 Dec 2026)
+The owner: "why don't I see the gathering helper working? first he walks to the object, then does the animation, then
+goes on to the object nearby to gather; don't forget the resting". Three faults: the spot was gathered first (a rock or
+plant vanished, then he walked to empty ground); his spots came in the layout's order (across the forest each time);
+and a walk's points loop (MarketCharacter goes round them), so with several points he walked there and back again and
+his work stopped at once. Now, while the forest is in view: gather_turn (his pace and tool) first; the free spot
+nearest him; he walks there (stopped at the last point), works it with its tool (GatherWork) for the clearing's
+seconds; only then is it gathered ("+N") and he takes the next nearest. Resting (his 30 minutes after 2 hours, game
+time), he walks back to the entrance, stops and sits on the ground; standing up when it is over. Out of view it all
+happens at once as before. He stands 1.7 m out from the spot (from under a canopy). Checked:
+tools/smoke/d1060_gather_cycle.gd on a copy of the owner's save (walk, basket, walk, basket, walk, shovel, … rest, sit).
+
+## D1061 — The woods' chase checked: a bug's tree no longer vanishes; livelier animals (17 Dec 2026)
+"Continue": D1055 run on a copy of the owner's save (tools/smoke/d1055_wild_chase.gd). Found and fixed: a chased bug was
+taken for an animal (a rigged bug has no wing parts, so AnimalMotion.bug was false), and catching it hid its whole tree
+(the spot's node); a bug is now told by what it is (its find's group "critter"; its motion marked a bug), so it flies
+and only it goes. Checked: an animal on screen wanders (off screen they wait, to cost nothing); a missed try makes it
+run 4–6 m (no jump) and the next ends the chase; a missed bug flies to a tree 4.5 m off ("It flew to another tree!")
+and its own tree stays. Livelier: a wild animal walks more often (75%), pauses 1.2–3.5 s, rarely naps (3.9 m in 20 s,
+was 2.1).
+D1041 checked (tools/smoke/d1041_bench_sit.gd, a copy of the owner's save): on an open market bench (seat top 0.42),
+Mother Nekomata's drop is 0.197 (Hana's 0.421, as POSE_HEIGHT was): she sits on the seat, no longer through it.
+D1051 checked (tools/smoke/d1051_pet_card.gd, a copy of the owner's save): the farm's cat shows its food (rice) over it
+when it may eat; clicked, its card ("The cat", hearts, Feed, Pet); fed, "Full · hungry again in 30 min", Feed greyed
+"Full · 30:00", a heart over it (a pat is ready); five more feeds refused, and it rose 0.0 (no more flying).
+The "Lambda capture at index 1 was freed" lines in the logs (since before D1005) are left: a timer's lambda finding a
+node it remembered already freed; Godot passes null and the code checks for it (nothing fails after them).
+
+## D1062 — The gatherer: hovered and clicked in the forest; paid by the day like every helper (17 Dec 2026)
+The owner: "the gathering helper can also be hovered and clicked; his contract like the other helpers: a fee and pay
+by the day, renewed by itself". _farm_nearest finds the forest's gatherers by their own shape (hover glow; a click
+opens his card, as a farm helper's). His one-day contract (D808) no longer ends: GatherHelper.status never says
+"contract_over"; like every helper he paid his hiring fee once and his wage each day (the card's Next wage / Hiring fee
+rows), and leaves only when the purse can't pay it (D936). His card keeps whether he works or rests; the contract line
+and Renew are gone; his job's words say "paid by the day like every helper". tests/unit/test_gather_helper.gd: a day
+later he still works. Checked: tools/smoke/d1062_crew_hover.gd (the mouse on Iwao: "helper f06_iwao#2"). Tests pass.
+
+## D1063 — The mountain works again after a reload; its fences move out (17 Dec 2026)
+The owner: "I was granted the permit but still can't do anything on the mountain; and when I open an area, the fences
+don't move out". A save's numbers come back from JSON as 4.0, and Godot's Array.has() is strict ([4.0].has(4) is
+false): after any reload no mountain area counted as open, so every swing was refused (bad_request), no area could be
+worked, and the fence between two open areas stayed. MountainClear.is_open compares by value, and GameState.from_dict
+turns the open areas back to whole numbers, with the chapters' gifts (D1022) and level rewards (D820), which had the
+same trap (a gift or reward could have been given again). Checked on a copy of the owner's save
+(tools/smoke/d1063_mountain.gd): the middle area open, a swing accepted (1/40).
+
+## D1064 — The new helper's welcome card at once (17 Dec 2026)
+The owner: "this card should appear right after hiring: it comes 1 s late". _show_overlay waited 0.2 s and any hold for
+the action's effects; the welcome card is shown at_once.
+
+## D1065 — The hover hint over a woods animal at its own size (17 Dec 2026)
+The owner: "hovering an animal on the mountain, the goat feed over it is too big". The tool/food picture floats on the
+animal's node, drawn 3x (D512), and grew with it (4.6 m); now scaled back to its own size, a little smaller over animals.
+
+## D1066 — The Instant card no longer overflows (17 Dec 2026)
+The owner (the night coin at the card's edge): the D1039 "with what's missing" line pushed the kokorozuke row out; the
+speed cards are 112 px tall when it shows.
+
+## D1067 — No "gathering contract has ended" card (17 Dec 2026)
+The owner's screenshot (Geta's contract ended, Renew): "remove this: the gathering contract renews itself like the
+other farm helpers'". The card and its line are gone; a gatherer the old rule had taken off the job (no job, a contract
+on record: the owner's Geta) is put back on it once on load; a contract that still says over is renewed silently.
+
+## D1068 — A test: no path tile under a stall (17 Dec 2026)
+The owner: "path tiles can be put anywhere, even where there are objects already". The rule refuses a path on a stall's
+cell (tests/unit/test_market_quarters.gd test_no_path_under_things passes); the case the owner meets is not found yet
+(asked for a screenshot). Tests: 480 pass.
+
+## D1069 — The mountain's area map in the town hall (17 Dec 2026)
+The owner (the Mountain permits tab): "this should have the mountain's area map to open, like the land office's map".
+Over the permit: the 3 x 3 areas (north at the top): open ones green with how much is cleared, those that can open next
+in gold ("Open it with a permit", or the Town level still needed; a click opens it with a permit), the rest dim ("An
+open area beside it first"), and the permits in hand. Checked on a copy of the owner's save
+(tools/smoke/d1069_mountain_map.gd; docs/screenshots/d1069_mountain_map.png, local).
+
+## D1070 — Mountain: an area opens only beside one cleared to the end; the tool strikes; the ring stays (17 Dec 2026)
+The owner: "mountain clearing needs its tools: clicking a tree or a rock shows the clearing animation; the percentage
+circle keeps appearing and disappearing: it should go only 2 s after no clicking or holding, and show on hover"; "only
+give the next area when the one before is fully cleared: rocks, trees, animals, brush, herbs, clay…".
+- MountainClear.area_complete: every object cleared and its animal caught; openable() only beside such an area (D847
+  had let any area beside an open one open). The map says "Clear the area beside it first", the area card lists what.
+  Areas already open stay open.
+- Each swing (the press, the click, the held swings sent) brings the object's tool picture down on it once, the object
+  shaking (at most 4 a second). Tools were already used up, one an object cleared.
+- The ring: over the object under the mouse (its progress so far); while working it stays, and hides 2 s after the last
+  swing (was: at once on letting go, so it flickered between clicks).
+tests/unit/test_mountain_clear.gd updated; all pass.
+
+## D1071 — The land office's Ishida no longer vanishes at night (17 Dec 2026)
+The owner's screenshot (a tiny figure by the land office): "Ishida's bug: he disappears". A building's keeper (Ishida at
+the land office, Midori) was shown by day only and shrank away at nightfall, though the place stays open at night with
+no night keeper: keepers are shown always now. Parsed; not run.
+
+## D1072 — Ishida the size of the other adults (17 Dec 2026)
+The owner: "fix Ishida: he became tiny?". Measured on a copy of the owner's save (tools/smoke/d1072_keeper_size.gd): his
+model stood 0.92 m where the other adults of his class stand 1.04–1.10. CharacterFixes.SIZE_FIX draws a model made
+shorter than its class bigger wherever it appears (MarketCharacter's form): Ishida ×1.15, now 1.06 m. (His vanishing at
+night was D1071.)
+
+## D1073 — Mountain: the forest's tool stroke, no shaking on hover, more materials (17 Dec 2026)
+The owner: "on the mountain, no tool animation like the forest's: add it; hovering an object, it should stay still,
+only clicking or holding animates it; it drops materials while clearing, but far less than the forest".
+- The stroke (D1070) is now the forest's (_tool_work): the tool's picture at its size brought down on the object and
+  back up, the object shaking and a knock, on each click and while held (every 0.3 s).
+- Hovered, the ring shows (MountainView.show_progress shake = false) and the object stays still.
+- Materials: an object paid only when cleared, after 40–400 swings; now bits of its main good (1–2) fall at a quarter,
+  half and three quarters ("+N" flying to the storehouse), and the haul at the end is half as much again (HAUL 1.5).
+Mountain tests pass; not run in the game.
+D1070/D1073 checked (tools/smoke/d1073_mountain_work.gd, a copy of the owner's save): hovering a bush shows its ring and
+it stays still; quick clicks bring the tool down on it; cleared, +6 yomogi (bits on the way and the haul); after the
+last click the ring moved to the object under the mouse (hover), as meant.
+
+## D1074 — A path tile only under lanterns and banners (17 Dec 2026)
+The owner: "path tiles can be put anywhere, even where there are objects already". A path tile is checked strictly
+(free placement, D570, is for objects), but 23 small decorations could share a cell with a path (D300, meant for
+lanterns at its edge): benches, barrels, crates, the handcart, planters, pots, the daruma stand, the menu board, the wind
+chimes. Asked, the owner chose: only lanterns and banners. "path" is gone from the other 15 pieces' sits_on
+(data/build and tools/data/build_pieces.py's SITS_ON), so a path tile is refused under them; lanterns, stone lanterns,
+toro and banners keep it. Pieces already placed stay. tests/unit/test_market_quarters.gd: a bench and a path refuse
+each other, a lantern still stands at a path's edge.
+D1053 checked with a real quit and reload (tools/smoke/d1053_quit_reload.gd, PHASE=save then PHASE=load, a copy of the
+owner's save): 43 real seconds between the runs; the ~10 s from the save to the next load's reading of it were added to
+closed_total (3090 → 3100) and left out of the game's clock; the rest was the second run loading and starting (the
+game running, counted). Growing crops lost ~40 s, the running time, not the closed time.
+
+## D1075 — The mountain's areas on a map of the mountain, as the land office's (17 Dec 2026)
+The owner (the D1069 boxes): "make it like the land office's map". MountainMap (src/ui/game/mountain_map.gd): the
+mountain from straight above (an orthographic photo taken 1.5 s after arriving there each visit, kept in
+user://mountain_map.png between plays; plain greens before the first visit) with the 3 x 3 areas over it: open ones
+washed green with how much is cleared (and a bar), those that can open edged in gold ("Open it with a permit", a click
+opens it), the rest dimmed ("Clear the area beside it first"). Checked: tools/smoke/d1069_mountain_map.gd (a visit,
+then the town hall), docs/screenshots/d1069_mountain_map.png (local).
+
+## D1076 — No lantern post near the town gate (17 Dec 2026)
+The owner: "the market's gate still has a lantern stand in its middle by default". The gate's model has only its four
+hanging lanterns; the standing posts are GateLamps (the lit way in). A post could stand under the gate's long span
+(GATE_CLEAR 2.6 m from its middle; the gate is 6 m long) and the pair "just outside" could fall under it when the way
+meets the gate at an angle: no post (the pair's either) within 4.5 m of the gate now. In the owner's save a placed
+lantern post (p101, from the tutorial's two) stands by the gate's south side: theirs to move in build mode.
+
+## D1077 — "Make it a priority" for a good made at a stall (17 Dec 2026)
+The owner's screenshot (Sell 7 Strawberry kakigōri, Make it a priority: not in the list): a good cooked or made at a
+stall as it is bought can't be made ahead by the helpers, and the tip opened the Animals tab (the fallthrough for a
+product with no workshop). Now the task's tip names and opens its first ingredient the helpers can grow or make
+("Made at the stall as it's bought: make its Strawberries a priority…", the Crops tab, its card blinking), and a stall
+good's own details open the Market tab (its sale). Parsed; not run.
+
+## D1078 — People walk anywhere but water: placed tiles and bridges included (17 Dec 2026)
+The owner: "tiles and bridges, once placed, people walk on them too; people can walk anywhere except water". The market's
+walk network was only the walkable cells (paths, bridges, piers, the gate) joined from the road. Now MarketGrid.walk_free:
+a walkable piece there, or dry ground nothing solid stands on (a building, a stall, a fence; small things at a cell's
+side don't count), never water; walk_network spreads over those from the road, with diagonal steps where both sides are
+free, and weights (a street 1, grass 1.8, a slope 2.5) so people keep to the streets when it isn't far round. With
+thousands of points PlaceLayout.path uses A* (AStar2D, built once per network) instead of its Dijkstra (kept for the
+farm's water-checked ways). The building rules' walkable() (a shop's front on a path) are unchanged. On a copy of the
+owner's save (tools/smoke/d1078_walk_anywhere.gd): 6,429 points (212 of them street), a rebuild 22 ms (after each
+placement), a way 0.4 ms (4.6 ms the first, building A*); a long way from the gate crosses grass for 9 of 14 steps.
+Tests: 481 pass.
+
+## D1079 — People walk on the player's land only, tiles first; up to 100 in town (17 Dec 2026)
+The owner: "people walk anywhere, but on the bought land; the tiles first; since we added that, the people in town up to
+100". MarketGrid.walk_free: open ground only on the player's own land (owned_cell); paths, bridges, piers and the old
+road wherever they are. Weights: a street 1, grass 3, a slope 4 (was 1.8 / 2.5): tiles far the easier way.
+MarketVisitors.MAX_IN_TOWN: 100 less the townsfolk strolling (TownFolk.DAY_COUNT 20): customers up to 80 (was 48).
+Measured on a copy of the owner's save (tools/smoke/save_fps.gd): at 80 the market's scripts took a median 195 ms a
+measure (48: 32 ms): PlaceLayout.nearest_point looped over every walk point (3,048) twice for each plan; it now asks
+the A* graph (get_closest_point): 31 ms, the market 84 fps median, p99 28 ms. The network on the owner's land: 3,048
+cells, rebuilt in 13 ms; a long way keeps to the tiles more (grass 8 of 21 steps). Tests: 481 pass.
+
+## D1080 — Helpers first: Until 5 by default, Until 0 takes it off (17 Dec 2026)
+The owner's screenshot (Tofu, Until 0): "when Until is 0, remove it from the helpers-first list; clicking Helpers first,
+5 by default". set_helpers_first: a new mark with no number given waits for 5 made (FIRST_LIMIT_DEFAULT); a limit of 0
+takes the good off the list (its count gone; "%s is off the helpers' first list."). Goods already marked with no
+limit get 5 once on load (first_limit_v2). tests/unit/test_helpers_first.gd; 482 pass.
+
+## D1081 — Ishida's broken rig fixed (17 Dec 2026)
+The owner: "Ishida's model is still tiny: a wrong rig". It was the rig, not his size (D1072 was wrong): skinned in his
+idle pose (the model's own weights and joints, worked out offline), his body was 0.39 m tall, floating 0.82–1.21 m up
+(Okane: 1.34 m from the ground); the re-rig of D577 (auto weights) had collapsed his skin onto a few bones. Re-running
+it does the same (bone heat fails on this mesh), so his model is the one from before that re-rig (art_source/
+characters/s12_ishida/work/…before_rerig_20261214_122517.glb: 1.30 m, on the ground) and his rig_fix.json keeps its
+weights now. CharacterFixes.SIZE_FIX empty again. Every other character model checked the same way: all stand on the
+ground at their size (the small ones are animals, tsukumo and children). In the game (tools/smoke/d1081_ishida_look.gd):
+his head at 1.38 m beside Hana 1.40, Okane 1.47.
+
+## D1082 — The camera zooms in on what was upgraded (17 Dec 2026)
+The owner: "when something gets upgraded, the camera needs to zoom in". PlaceBase.focus_upgrade(node): the camera glides
+to it and in close (target_zoom at most 0.12), wherever its light moment plays (set_building_level's level up, a farm
+building added, a building site or lot built) and on a workshop's upgrade that keeps its look. It stays there. Parsed;
+not run.
+
+## D1083 — Your places: a search and filters (17 Dec 2026)
+The owner's screenshot (Your places, Shops): "this window should have a filter and a search". Each tab gets the search
+box (D768: typing hides the cards that don't match) and filter chips (D762's, kept while the window is open): Shops:
+Empty shelf, No seller, Food, Crafts; Animal pens: Ready to collect, Hungry; Factories: Ready to collect, Idle. Parsed;
+not run.
+
+## D1084 — The upgrade's zoom frames the whole place (17 Dec 2026)
+The owner: "the zoom on an upgrade is too close: zoom out more so the whole place is seen". focus_upgrade sets the zoom
+to frame the building whole (0.3, up to 0.45 for a big one: was 0.12), out or in from where the camera was. Parsed; not run.
+
+## D1085 — The reward pack's cards are real: the card picked is the pack given (17 Dec 2026)
+The owner: "the pack cards must be real: when they shuffle, the one the player chose opens as the right one". The three
+cards were shown face up (normal, fine, grand) and shuffled, but the rules drew the pack at their odds on the pick and
+the picked card was repainted to show it (and the shuffle didn't even carry each card's pack along). Now PackPick
+follows each card's own pack through the shuffle (_kind_of moves with the cards), the pick claims that kind
+(payload "pick"), DailyOrders._grant_pack gives it (the odds only when no pick is sent), and every card opens as the
+pack it was; the picked one shows exactly what was given. So a player who follows the grand card gets it.
+tests/unit/test_daily_again.gd; tests pass.
+
+## D1086 — Shops of the same kind sell different goods where they can (17 Dec 2026)
+The owner: "with more than one of the same shop, the staff try not to sell the same things; when that's not possible,
+selling the same goods is fine". Without a list (no setup), a seller stocked every good of the kind: now the kind's
+goods are dealt out in turn between its shops with sellers (GamePlay._my_share), each stocking its share, and all of
+them as before when its share has none in the storehouse. With a list and the seller's switch on (D668, D705), the good
+they bring in (for a sold-out one or an empty place) is one the kind's other shops don't list or shelve when there is
+one (_siblings_goods), else any. The player's own lists are untouched. Tests pass; not run in the game.
+
+## D1087 — The gatherers' finds and the mountain's told wherever the player is (17 Dec 2026)
+The owner: "I don't see the night gathering helper working like the day one: it only works when I go to the forest,
+and only there do I get the found notices; the same when clearing drops something". Checked on the owner's save
+(tools/smoke/d1087_night_gatherer.gd, the player in the market at 11 pm): the geta did 4 clearings in a minute (Iwao,
+the day shift, none): the work went on, only unseen: their finds floated over the forest's spots and were told
+nowhere. Now each gatherer clearing gives a "find" notice (the good ×N · who found it) wherever the player is, and its
+drop as the player's do (_show_drop); the mountain's haul (a cleared object) and its bits as it gives way (D1073) are
+"find" notices too (was a passing line, or nothing).
+
+## D1088 — The gatherers stop while the game is closed (checked); Fill shelf avoids the sibling shops' goods (17 Dec 2026)
+The owner: "make sure the gathering stops when the game stops or is closed". Helpers only work in the running game's
+rounds and their shifts follow the paused clock (D1053); nothing makes up for time away. Checked on the owner's save
+(tools/smoke/d1088_gather_stops.gd: play, save, quit, load): 464 clearings at the quit, 465 at the load (one under way
+finished before the first run exited); ~6 s closed, none gathered in it.
+And: "Fill shelf too tries not to stock what the other shops of the same kind sell": _restock_all puts the goods the
+kind's other shops list or shelve (D1086's _siblings_goods) after the rest, into places left over only. Parsed.
+
+## D1089 — The player's tool animation for the gatherers and the mountain; the mountain map like the land office's
+The owner (17 Dec 2026): "the helper gathering trees, rocks in the forest doesn't show the animation the player's does;
+the same when the player clears the mountain; and the town hall's mountain map should be real, like the land office's".
+- A gatherer at work in view: over his own tool (GatherWork) the player's animation (_tool_work: the tool's picture
+  brought down on the spot three times, the spot shaking) again and again while he works; the find pops and flies to
+  the storehouse as the player's does.
+- The mountain: a click plays the forest's whole _tool_work on the object (one at a time on it); held swings keep their
+  single strokes between.
+- MountainMap: zooms (the wheel, round the mouse) and pans (a drag) like the land office's; the areas as its plots are:
+  dashed outlines and light washes over the photo (the trees, rocks and path showing), a paper label each, the compass.
+  Checked on the owner's save (tools/smoke/d1069_mountain_map.gd).
+
+## D1090 — The order keeper rushes only for taken orders (17 Dec 2026)
+The owner: "for the order helper, only the taken orders may be rushed". His work still covers the neighbours' wishes and
+the order board (plots, workshops, pens, the storehouse's goods), but his rush (D499, the last resort) is spent only on
+what a customer's taken order waits on: MarketRules.keeper_needs(state, taken_only). Tests pass.
+D1089 checked on the owner's save: the gatherer's round goes on (Iwao: basket, basket, shovel… each spot in turn)
+with tool pictures over the spots while he works (tools/smoke/d1060_gather_cycle.gd); a mountain click plays the
+forest's _tool_work on the object at once (tools/smoke/d1073_mountain_work.gd: a bush cleared, +7 yomogi).
+
+## D1091 — The fish shadow's motion checked frame by frame and fixed (17 Dec 2026)
+The owner asked to check the fish shadow (D1044's fix had not been seen moving). tools/smoke/d1091_fish_shadow.gd casts on
+the farm (owner's save) and logs the shadow's way, turn and tail beat each frame, plus a strip of stills. It found:
+- the end of the swim-in slid backwards ~0.5 s: its head was aimed at a point on another curve. Now it faces along its
+  own curve a moment on, and turns to the bait over the last 15%;
+- turns snapped up to ~20° a frame, often sliding sideways meanwhile, tail still. A turn now eases and never passes
+  TURN_MOST (420°/s), and turning beats the tail (a fish turns with a flick);
+- after a peck it slid out before it had turned: it now turns round first (0.45 s), then swims off head first;
+- the next peck began before the last had ended (a pre-existing bug): two tweens fought over the shadow, 0.8 m jumps in a
+  frame. _peck returns how long it takes and _nibble waits for it;
+- the dart in to the bait: 0.13 s → 0.2 s, eased.
+Tests pass.
+- (D1091, then) a fish that got away (too early, too late) swam off backwards, still facing the float: it now turns
+  round (0.25 s) and swims off head first as it fades.
+
+## D1092 — The gatherer's "out of tools" card: its picture, no empty space on top (17 Dec 2026)
+The owner's screenshot: "so much space on top of this modal, looks weird". The card asked for the tool's picture by the
+tool's id (tool_saw), which has none (the picture is saw.png, the tool's `icon`), so a blank 110 px box sat on top. It
+and its notice now use the tool's icon; and a NeedCard with no picture leaves no space for one.
+
+## D1093 — A resting gatherer shows "Resting · m:ss" like the other helpers (17 Dec 2026)
+The owner: "when the gathering helper is resting, show the status resting like the other helpers". _show_rest_tags
+(D476, the farm helpers' tag over the head) now covers the forest's gatherers too (GatherHelper.rest_left while his
+status is resting); the tag's making moved to _rest_tag. Checked on the owner's save (tools/smoke/d1093_gather_rest_tag.gd:
+"Resting · 0:22", shown).
+
+## D1094 — The place's developer menu never opens in play (18 Dec 2026)
+The owner's screenshot (Farm: Morning / Golden hour / Night / Live time, Characters, Cast test): "this should not show to
+the player; the day always starts at 7 AM". PlaceMenu was hidden in play, but H toggled it, and H is also the game's
+"Hide the interface" key, so hiding the UI opened it. In play (a game) it now never opens; H toggles it only in the
+look-dev scenes.
+
+## D1095 — The game is offline, and a test keeps it so (18 Dec 2026)
+The owner: "make sure the game is offline". Checked: no networking anywhere in src/ (no HTTP, sockets, ENet, WebRTC,
+WebSocket, links opened), no addons or GDExtensions (no Steam yet), the Backend autoload's service is LocalBackend
+(is_online false), the clocks read the device's clock (no time server), and no export presets. The only outside process
+is the look-dev studio's local Blender run (a developer tool). tests/unit/test_offline.gd fails if networking code
+appears in src/ or the authority stops being local.
+
+## D1096 — The town hall moved off the main street's tiles again (18 Dec 2026)
+The owner's screenshot: "move the town hall to the left so it is not placed on the tiles". On the owner's new game
+its front-right cell (21, 26) was the main street's first stone tile (D985's one-off move had run before). TOWN_EXTRAS
+9 → 10 runs _town_hall_off_paths once more in every save; it tries straight left first (1–4 cells), then the nearest
+spot round it. On the owner's save left was refused (a building needs a path at its front, and left of the hall there
+is none), so it went one cell north: no tile under it, the street ending at its front
+(tools/smoke/d1096_town_hall_cells.gd: the cell map and a shot). Tests pass.
+
+## D1097 — Job names translated (18 Dec 2026)
+The owner's screenshot (Vietnamese): "Animal keeper", "Orchard keeper" in English on the job cards. JOB_NAMES' names
+were never collected for the translation files (its lines had no `# i18n` marker; its keys are ids, so the marker can't
+go there). A `_WORDS_JOBS` list carries its names; "Crop keeper", "Orchard keeper", "Animal keeper" (the three missing)
+translated in all 9 languages.
+
+## D1098 — The game in the player's language everywhere (18 Dec 2026)
+The owner (Vietnamese): "a lot of things in the game are not translated: check everywhere". Found:
+- the root cause: the game starts in places.tscn, never boot.gd, so the saved language was never applied at start;
+  everything was made in the computer's language, and picking one on the title only changed the texts that translate
+  themselves (captions, cards and lists put in once stayed English: the Toolkit's). Places applies it first now.
+- a language chosen later (the title, Settings): the scene reloads (the game saved on the way), straight back into play
+  when it was under way, everything made again in it (not in scripted captures, which switch languages themselves).
+- texts never collected for translation: three of Tetsu's four lines, the build bar's Move / Sell (50%) / Destroy /
+  Clear (tool), the catch's Creature / Junk (only the last line of each list had `# i18n`): translated in 9 languages.
+- "Lv" written raw in 8 places (the helpers' plates, the Staff list, locks): tr("Lv%d") ("Cấp %d").
+Checked on the owner's save in Vietnamese: tools/smoke/d1098_untranslated.gd opens 29 screens and lists every shown
+English text: none left but names, the brand, the dev buttons and Vietnamese words without accents;
+tools/smoke/d1098_language_switch.gd: vi → ja → vi while playing. A code scan of UI calls and data fields found no
+other uncollected text. Tests and the smoke play pass.
+
+## D1099 — A chapter's pack to open as soon as it is done, not when the next chapter opens (18 Dec 2026)
+The owner (chapter 12 done, chapter 13 waiting for Town level 10): "a button to collect the reward pack here: no need
+to wait for chapter 13". The pack was marked waiting only in next_chapter, which _show_goals never asks while the next
+chapter waits for its level. A new request chapter_done (MarketRules) marks it waiting once every goal is claimed; the
+card asks it then and shows D1036's "Chapter 12 done: open your reward pack!" row with its Claim, above the wait note.
+next_chapter still marks it (older paths), never twice. Test: test_chapter_pack_before_the_next_chapter; on the
+owner's save: tools/smoke/d1099_chapter_pack.gd. Tests pass.
+
+## D1100 — The banana plant redrawn real (18 Dec 2026)
+The owner: "redraw the banana tree, it does not look like a banana tree: make it look real". The old one was a thin
+stick with fern-like combs of tube strips. soft_trees.plant_banana_a now builds a bashō as it grows: a thick
+pseudostem of wrapped sheaths (green, brown streaks and blotches, dry sheaths peeling at its foot); nine leaves in a
+spiral, each a real blade (_banana_leaf: a steep petiole, a long oblong blade about three times as long as wide on a
+pale midrib, rising then arching over and drooping, its halves folded up a little, torn across into ribbons by the
+wind, both faces built, vertex-coloured from shade to sun with faint side veins), the newest steep and whole, the
+oldest hanging dried; the young leaf still rolled; the fruit stalk arching out and hanging with six hands of
+five-sided bananas spiralling round it, turned up, the bare stalk and the purple heart with its bracts; a sucker at
+its foot. tools/blender/plant_preview.py renders a soft_trees plant with its vertex colours (EEVEE, two views).
+Seen in the owner's farm (tools/smoke/d1100_banana.gd).
+
+## D1101 — A fishing challenge's guide in order: Tetsu, the water, then fishing at the market and the farm (18 Dec 2026)
+The owner, on a "catch one you've never caught" challenge: "first suggest Tetsu (there but not hired), then buying the
+water when it isn't bought, then fishing in the market and the farm (buttons too)". The catch / catch_rare / new_fish
+guide's steps (_fish_plan) and buttons follow that order: Hire Old Tetsu (while a market water part has him unhired;
+the camera goes to an unhired one) → Buy market water (land office), when none is bought → Fish at the market (when
+some is) → Fish on the farm (new: _go_farm_water points at the farm's water) → Old Tetsu (all hired: to see him). The
+old "fish other waters" step left (said by the plan); 5 texts in 9 languages. Seen on the owner's save
+(tools/smoke/d1101_fish_plan.gd; it turned the day's first challenge into a fishing one to show it).
+
+## D1102 — The gathering challenge tips a gathering helper (18 Dec 2026)
+The owner: "this task should have a tip to hire a gathering helper as well". A gatherer's finds go through the same
+gather rule (it records "gather"), so they count. The gather challenge's guide adds the step "A gathering helper gathers
+for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)." and a "Hire a gathering
+helper" button (Staff, its Farm helpers tab), beside Go to the forest; 2 texts in 9 languages. Seen on the owner's save
+(tools/smoke/d1102_gather_tip.gd).
+
+## D1103 — A rare crop in Helpers first: the crop keeper buys its seeds in the rare corner (18 Dec 2026)
+The owner: "I put golden rice in priority, the only one, but I don't see a helper buy and plant it". Golden rice is
+rare: its seeds are not sold for coins (seed_cost 0), only in Tama's rare corner for kokorozuke (RareSeeds.buy) or as
+drops, and _priority_seed_to_buy took only coin seeds, so nothing happened. A rare priority crop with no seeds now
+makes the crop keeper buy one packet (3 seeds) there with the player's kokorozuke (buy_rare, when enough), with a
+notice (the amount shown with the kokorozuke icon), then sow the paddies, until the priority's limit counts what grows.
+buy_seeds now refuses a rare crop or one with no coin price (it would have given them for nothing).
+Checked on the owner's save (tools/smoke/d1103_golden_rice.gd: kokorozuke 1575 → 1571, seeds 1 → 3, up to 4 paddies
+growing). Also (tools/smoke/d1103_new_goods.gd) the owner asked where D1045's new goods are: in each shop's goods,
+made as they sell; this game has 2 of the 15 shop kinds (oden: furofuki daikon, mochi kinchaku; fans & kites: folding
+fan), both shown in their panels. Tests pass.
+
+## D1104 — The crop keeper re-buys rare seeds with the night coins, not only for a priority (18 Dec 2026)
+The owner: "the crops helper can buy rare seeds too, as long as the player has enough night coins (kokorozuke)". A
+rare crop wanted, or the one a plot grew last, its seeds run out: _crop_to_plant no longer sows another crop in its
+place when the player has the kokorozuke for a packet, and _seeds_to_buy offers it; the packet is bought in the rare
+corner (_buy_rare_seeds, shared with D1103's priority path), with a notice of what it cost. He never picks a rare crop
+at random for an empty plot (that is still the cheapest coin crop). Checked on the owner's save
+(tools/smoke/d1104_rare_rebuy.gd: no priority, no seeds: two packets bought, every paddy kept in golden rice). Tests pass.
+
+## D1105 — The dango café and the taiyaki stall get three dishes each (18 Dec 2026)
+The owner: "the dango café sells only 1 item? check all the shops with fewer than 3 items and add more". D1045 counted
+a cooking shop's family goods, but a shop that cooks (StallKitchen.recipes_for not empty) sells only its own dishes.
+Counted that way, every shop type now: two were under three, the dango café (dango) and the taiyaki stall (taiyaki).
+New dishes, made at the stall as they sell from farm goods (never another shop's: D1050), about 1.35× their goods:
+- Dango café: Mitarashi dango (rice ×2, soy sauce) 75, level 4; Goma dango (rice ×2, sesame ×2) 105, level 6 (not a
+  hanami dango: the plain dango's picture already is one).
+- Taiyaki stall: Custard taiyaki (wheat ×2, eggs ×2, milk) 115, level 5; Matcha taiyaki (wheat ×2, sweet bean paste,
+  matcha) 230, level 7.
+Data in data/items, data/recipes and tools/data/economy_data.py; full-art pictures in item_icons_real.py (D1105
+section; rendered with tools/capture_icons.sh, reviewed beside their siblings: docs/screenshots/d1105_new_dishes.png,
+local) and line icons in tools/ui/line_icons.py; names in 9 languages. Seen in the owner's dango café
+(tools/smoke/d1105_dango_cafe.gd). Tests pass.
+
+## D1106 — Taiyaki drawn as taiyaki, not as a fish (18 Dec 2026)
+The owner: "why does the dish with the fish look weird? It doesn't look like a fish at all". The taiyaki pictures (the
+plain one and D1105's custard and matcha) used `fish()`, a real fish's thin body with spiky fins turned on its side:
+from above it read as a bird or a lizard. item_icons_real.taiyaki_cake builds the cake as it comes out of its mould,
+lying flat: a fish's outline (a round body, a narrow waist, a notched fan tail, soft fin lobes, a rounded head) puffed
+highest in the middle, its edges thin and toasted; a new "taiyaki" pattern paints the scale arcs, fin ridges and the gill
+arc; an eye boss. Custard: a whole one and its broken-off head half with the custard welling out; matcha: deep tea-green
+batter. Re-rendered (docs/screenshots/d1106_taiyaki.png, local). Tests pass.
+
+## D1107 — No notice when the crop keeper buys rare seeds (18 Dec 2026)
+The owner (the list full of "Hiro bought golden rice seeds in Tama's rare corner: −4"): "no longer need this
+notification". _buy_rare_seeds (D1103, D1104) buys quietly: only the "+3" float over the plot; its text left the
+translations. The ones already listed are not saved: gone at the next start.

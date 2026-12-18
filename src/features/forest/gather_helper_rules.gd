@@ -56,8 +56,8 @@ static func status(state: GameState, who: String) -> String:
 	var s: Dictionary = state.staff.get(who, {})
 	if not s.has("gather_until"):
 		return "no_contract"
-	if state.now() >= int(s.gather_until):
-		return "contract_over"
+	# (D1062, the owner: "update his contract like the other helpers: a fee, paid by the day, renewed by itself": it no
+	# longer ends: his daily wage keeps him, as every helper; his shifts of work and rest go on from when it began)
 	var phase: int = posmod(state.now() - int(s.get("gather_from", 0)), WORK + REST)
 	return "resting" if phase >= WORK else ""
 

@@ -74,8 +74,9 @@ func test_gathering_job() -> void:
 	assert_eq(GatherHelper.status(game, who), "resting", "after 2 hours, 30 minutes' rest")
 	assert_eq(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error, &"off_shift", "no clearing while resting")
 	clock.time += MarketRules.MARKET_SECONDS
-	assert_eq(GatherHelper.status(game, who), "contract_over", "the contract ends on its own")
-	assert_eq(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error, &"contract_over", "nothing after it")
+	# (D1062: paid by the day like every helper, his job renews itself: a day later he still works his shifts)
+	assert_true(GatherHelper.status(game, who) in ["", "resting"], "still on the job a day later")
+	assert_true(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error != &"contract_over", "no contract to run out")
 	var left: int = GatherHelper.allowance(game, who)
 	var purse: int = game.coins
 	assert_true(_ask(&"let_go", {"who": who}).accepted, "let go")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"hiroshimayaki"
+display_name = "Hiroshima okonomiyaki"
+kind = 1
+price = 125
+colour = Color(0.72, 0.48, 0.26, 1)
+xp = 6
+store = &"okonomiyaki"

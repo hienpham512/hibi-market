@@ -20,9 +20,8 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.02, 0.02, 0.06, 0.55)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	var centre := CenterContainer.new()
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -52,7 +51,10 @@ func _ready() -> void:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	pic.modulate = Color(1, 1, 1, 0.9)
-	col.add_child(pic)
+	if pic.texture != null:  # (D1092: no picture, no empty space for one at the top)
+		col.add_child(pic)
+	else:
+		pic.free()
 	var t: Label = UiStyle.title(title_text, 17)
 	t.add_theme_color_override(&"font_color", Color("ffd27a"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -111,6 +111,13 @@ var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEME
 var achievements_claimed: Array = []  # those whose reward was claimed (D793)
 var news_seen: int = -1  # the market day whose town news was last opened (D802: Menu's dot)
 var helpers_first: Array = []  # goods the helpers do before anything else (D817)
+var chapter_gifts: Array = []  # chapters whose starting gift was given (D1022)
+var helpers_first_limit: Dictionary = {}  # good -> how many to make before it stops being first (D1003; 0 none)
+var helpers_first_made: Dictionary = {}  # good -> how many gained since it was marked first (D1042)
+var gather_renewed: bool = false  # (D1067)
+var first_limit_v2: bool = false  # (D1080)
+var closed_total: int = 0  # seconds the game has spent closed, summed: its clock stands still then (D1053)
+var saved_real: int = 0    # the real UTC of the last save (D1053)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
 var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
 var donations: Dictionary = {}  # temple uid -> {coins, kokoro, items, prayers} (D830)
@@ -195,6 +202,8 @@ var order_slots: int = OrderRules.SLOTS
 var today: Dictionary = {}            # the day's ledger (DayRecord.fresh): income, spending, customers, orders…
 var records: Array = []               # closed days, oldest first (the last DayRecord.RECORDS_KEPT)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
+## D997: each finished chapter's reward pack: chapter (as text) -> "waiting" until a card is picked, then "claimed".
+var chapter_packs: Dictionary = {}
 ## D992: when this save was loaded (UTC; not saved). A day that ended before it ended while the game was closed.
 var loaded_at: int = 0
 var market_open_at: int = 0           # UTC: when the market opened (0: closed). It runs MarketRules.MARKET_SECONDS at most (D102)
@@ -275,7 +284,7 @@ static func staff_plate(game_state: GameState, who: String, height: float) -> Ra
 	var common := load("res://data/rarity/common.tres") as RarityTier
 	# (D475, the owner: "the level on top of the helper": their name and level)
 	var level: int = int((game_state.staff.get(who, {}) as Dictionary).get("level", 1))
-	var plate: RarityPlate = RarityPlate.make(common, "%s · Lv%d" % [game_state.staff_name(who), level], height)
+	var plate: RarityPlate = RarityPlate.make(common, "%s · %s" % [game_state.staff_name(who), GameLanguage.t("Lv%d") % level], height)  # (D1098)
 	if plate != null:
 		plate.name = "RarityPlate"
 		plate.staff = true  # (D714: bigger, outlined: staff, not a customer)
@@ -354,6 +363,8 @@ func count(item: StringName) -> int:
 
 func add_item(item: StringName, n: int) -> void:
 	var key := String(item)
+	if n > 0 and helpers_first.has(key):  # (D1042: a helpers-first good counts what comes in from its marking)
+		helpers_first_made[key] = int(helpers_first_made.get(key, 0)) + n
 	storehouse[key] = count(item) + n
 	if int(storehouse[key]) <= 0:
 		storehouse.erase(key)
@@ -712,6 +723,13 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"achievements_claimed": [],  # achievements whose reward was claimed (D793)
 	"news_seen": -1,        # the market day whose town news was last opened (D802)
 	"helpers_first": [],    # goods the helpers do first: plant, feed, make, pick (D817)
+	"helpers_first_limit": {},  # a marked good's "until": how many made since marked ends it (D1003, D1042)
+	"helpers_first_made": {},   # a marked good: how many gained since it was marked (D1042)
+	"first_limit_v2": false,  # D1080: goods marked first with no Until given the default (once)
+	"gather_renewed": false,  # D1067: gatherers whose old one-day contract had run out put back on the job (once)
+	"closed_total": 0,      # seconds the game has spent closed, summed: the game's clock stands still then (D1053)
+	"saved_real": 0,        # the real UTC of the last save (how long it was closed is measured from it) (D1053)
+	"chapter_gifts": [],    # chapters whose starting gift was given (D1022)
 	"level_rewards": [],    # reward levels 13–20 claimed (D820)
 	"island": {},           # the Lighthouse Island's restoration (D823)
 	"donations": {},        # the temples' donation boxes (D830)
@@ -725,6 +743,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 
 
 func to_dict() -> Dictionary:
+	saved_real = UtcClock.real_now()  # (D1053)
 	var d: Dictionary = _base_dict()
 	for k: String in EXTRA_DEFAULTS:
 		d[k] = get(k)
@@ -740,7 +759,7 @@ func _base_dict() -> Dictionary:
 		"next_order_at": next_order_at, "prices": prices, "on_sale": on_sale, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "place_names": place_names, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "chases": chases, "catches": catches, "wild_traps": wild_traps, "wishes": wishes, "welcomed": welcomed, "books_claimed": books_claimed, "traps": traps,
-		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
+		"chapter": chapter, "chapter_packs": chapter_packs, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "quick_start": quick_start, "town_seeded": town_seeded, "extras_first": extras_first, "town_extras": town_extras, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
 		"order_slots": order_slots, "today": today, "records": records,
@@ -751,6 +770,16 @@ func from_dict(d: Dictionary) -> void:
 	for k: String in EXTRA_DEFAULTS:
 		var dv: Variant = EXTRA_DEFAULTS[k]
 		set(k, d[k] if d.has(k) else (dv.duplicate(true) if dv is Array or dv is Dictionary else dv))
+	# D1053 (the owner: "the game must stop completely every time the player closes or quits: every cooldown"): the
+	# time since the last save (it was closed) is added to the closed total, and the game's clock leaves it out: every
+	# timer, cooldown, order, crop, staff contract and the time of day go on from where they were. A save from before
+	# this measures from its saved_at (the real time then).
+	var last_real: int = saved_real if saved_real > 0 else int(d.get("saved_at", 0)) + closed_total
+	var real: int = UtcClock.real_now()
+	if last_real > 1_500_000_000 and real > last_real:  # (a real time: tests' fixed clocks count small numbers)
+		closed_total += real - last_real
+	saved_real = real
+	apply_closed_time()
 	coins = int(d.get("coins", coins))
 	fox = int(d.get("fox", fox))
 	xp = int(d.get("xp", xp))
@@ -815,6 +844,7 @@ func from_dict(d: Dictionary) -> void:
 		if not items.is_empty() and not items.has(StringName(k)):
 			prices.erase(k)
 	saved_at = int(d.get("saved_at", 0))
+	chapter_packs = d.get("chapter_packs", {})
 	loaded_at = now()
 	# D992 (the owner: "closing the game, everything stops: why does the staff's time still run, and they leave?"): a
 	# gatherer's contract still running when the game was closed keeps the time it had left (the time away added)
@@ -871,6 +901,26 @@ func from_dict(d: Dictionary) -> void:
 	story_seen = []  # (D557: whole numbers again: JSON gives 1.0, and story_seen.has(1) missed it, so a scene came back)
 	for c: Variant in d.get("story_seen", []):
 		story_seen.append(int(c))
+	# D1063 (the owner: "the mountain permit granted, but I still can't do anything on the mountain"): the same with the
+	# mountain's open areas ([4.0].has(4) is false: no area counted as open after a load), the chapters' gifts and the
+	# level rewards (they could have been given again)
+	chapter_gifts = chapter_gifts.map(func(v: Variant) -> int: return int(v))
+	level_rewards = level_rewards.map(func(v: Variant) -> int: return int(v))
+	if mountain.has("open"):
+		mountain["open"] = (mountain.open as Array).map(func(v: Variant) -> int: return int(v))
+	# D1067 (the owner: "the gathering contract renews itself like the other helpers'"): a gatherer the old one-day
+	# contract had taken off the job (no job, the contract on record) is back on it, once
+	if not first_limit_v2:  # (D1080: "Until 0" means off the list now: one marked with none waits for 5 made)
+		first_limit_v2 = true
+		for id: Variant in helpers_first:
+			if int(helpers_first_limit.get(String(id), 0)) <= 0:
+				helpers_first_limit[String(id)] = PriorityRules.FIRST_LIMIT_DEFAULT
+	if not gather_renewed:
+		gather_renewed = true
+		for who: Variant in staff:
+			var st: Dictionary = staff[who]
+			if String(st.get("job", "")) == "" and st.has("gather_until"):
+				st["job"] = "gather"
 	market_pieces = d.get("market_pieces", market_pieces)
 	market_pieces = market_pieces.filter(func(mp: Variant) -> bool:  # (polish-01: the market's obstacles are gone)
 		return not (mp is Dictionary and String((mp as Dictionary).get("id", "")).begins_with("obstacle_")))
@@ -937,6 +987,14 @@ func set_tilled(key: String, on: bool) -> void:
 		untilled.erase(key)
 	else:
 		untilled[key] = true
+
+
+## D1053: the game's clocks (UtcClock for every timer, GameClock for the time of day) leave out the time it was closed.
+func apply_closed_time() -> void:
+	UtcClock.closed_seconds = closed_total
+	var clock: Node = Engine.get_main_loop().root.get_node_or_null("GameClock") if Engine.get_main_loop() is SceneTree else null
+	if clock != null:
+		clock.set(&"closed_seconds", float(closed_total))
 
 
 ## D627: the clock and the market's days follow the player's moved time.

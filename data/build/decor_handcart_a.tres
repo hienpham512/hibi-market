@@ -15,5 +15,5 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 2
 icon = "catalog_handcart_a"
 on_water = false
-sits_on = PackedStringArray("ground", "path")
+sits_on = PackedStringArray("ground")
 base = Vector2(2.72, 1.16)

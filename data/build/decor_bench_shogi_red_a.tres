@@ -15,6 +15,6 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 3
 icon = "catalog_bench_shogi_red_a"
 on_water = false
-sits_on = PackedStringArray("ground", "path", "deck", "rim")
+sits_on = PackedStringArray("ground", "deck", "rim")
 base = Vector2(3.37, 2.97)
 tags = PackedStringArray("calm")

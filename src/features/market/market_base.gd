@@ -92,8 +92,11 @@ func _shape_backdrop(backdrop: WorldBackdrop) -> void:
 	backdrop.volcano = Vector4(-240.0, -420.0, 260.0, 230.0)  # (far to the north-west, over the river's source)
 
 
+## D1018 (the owner's screenshot: a darker straight block in the river: "remove it"): the old straight river street's
+## rectangle of flowing water (60 × 6.5 m) lay over the canal that winds now, darker than the water round it: gone; the
+## whole canal is the world's one water (its fish, lotus and banks as before).
 func _river_rect() -> Rect2:
-	return Rect2(-30.0, RIVER_NEAR_Z, 60.0, RIVER_FAR_Z - RIVER_NEAR_Z)
+	return Rect2()
 
 
 ## Polish-02 #37 (the owner: "keep the fence only where it makes sense"): the stone quay with its railing only by the

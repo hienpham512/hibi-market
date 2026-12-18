@@ -50,9 +50,8 @@ func _build(options: Dictionary) -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.02, 0.03, 0.08, 0.55)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			answer(0))
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	var card := UiPanel.make(&"sheet", Vector4(22, 18, 22, 18))
 	card.anchor_left = 0.5

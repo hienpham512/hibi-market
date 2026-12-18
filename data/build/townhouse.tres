@@ -8,6 +8,7 @@ id = &"townhouse"
 display_name = "Townhouse"
 category = 7
 size = Vector2i(2, 3)
+model_scale = 0.8
 models = PackedStringArray("res://assets/models/world/town_machiya_a.glb")
 cost = 80
 unlock_level = 1

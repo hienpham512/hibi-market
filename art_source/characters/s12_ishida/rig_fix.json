@@ -7,5 +7,6 @@
     ]
   },
   "owners": [],
-  "weights": "auto"
+  "weights": "keep",
+  "note": "D1081: auto weights collapse this model's skin (bone heat fails): keep the pre-D577 weights"
 }

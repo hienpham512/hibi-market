@@ -52,6 +52,10 @@ const ACHIEVEMENTS: Array = [
 	["maker", "Fifty goods made", "", "collect", 50, "Farm"],
 	["maker_500", "Five hundred goods made", "Artisan", "collect", 500, "Farm"],
 	["new_plots", "A plot past the fence", "", "extra_plots", 1, "Farm"],
+	# D1012 (the owner: "a reward and an achievement for buying 50 crop plots and 12 rice paddies"): the whole field
+	# (its 15 first plots and the 35 bought) and every paddy (4 and 8 bought)
+	["field_50", "The full field: fifty crop plots", "Master of the fields", "field_plots", 50, "Farm"],
+	["paddies_12", "Every rice paddy: twelve", "Rice master", "paddies", 12, "Farm"],
 	["pond_keeper", "Three ponds", "", "ponds", 3, "Farm"],
 	["farm_grows", "The farm grows", "Landowner", "areas", 1, "Farm"],
 	["first_stall", "First goods on a shelf", "", "stock", 1, "Market"],
@@ -179,6 +183,7 @@ static func milestone(game: GameState, kind: String) -> Vector2i:
 	return Vector2i(0, 1)
 const _WORDS: Array = ["Farm", "Market", "Customers", "Waters", "Town", "Story", "Collections",  # i18n
 	"First harvest", "Twenty-five harvests", "Green thumb", "Green-thumbed", "Five hundred harvests", "Master farmer",  # i18n
+	"The full field: fifty crop plots", "Master of the fields", "Every rice paddy: twelve", "Rice master",  # i18n
 	"A hundred seeds sown", "An orchard", "Fed the animals fifty times", "Fifty goods made", "Five hundred goods made", "Artisan",  # i18n
 	"A plot past the fence", "Three ponds", "The farm grows", "Landowner", "First goods on a shelf", "A hundred sold",  # i18n
 	"A thousand sold", "Merchant", "Fifty sold to spirits", "Moonlit", "A happy customer", "Fifty orders", "Well-loved",  # i18n
@@ -246,6 +251,10 @@ static func progress(game: GameState, a: Array) -> Vector2i:
 			have = game.kokorozuke
 		"extra_plots":
 			have = game.extra_plots.filter(func(e: Dictionary) -> bool: return FarmLandRules.kind_of(e) != "pond").size()
+		"field_plots":  # (D1012: the field's plots open: its first ones and each bought)
+			have = MarketRules.open_plots(game)
+		"paddies":  # (D1012: the paddies open: the first ones and each bought)
+			have = MarketRules.PADDIES_OPEN + game.paddy_bought.filter(func(o: Variant) -> bool: return int(o) >= MarketRules.PADDIES_OPEN).size()
 		"ponds":
 			have = FarmLandRules.extra_count(game, false, "pond")
 		"areas":

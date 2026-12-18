@@ -51,9 +51,6 @@ msgstr "%d小时"
 msgid "%d hearts"
 msgstr "%d颗心"
 
-msgid "%d hired: see Hired."
-msgstr "已雇用%d人：见“已雇用”。"
-
 msgid "%d hours back"
 msgstr "后退%d小时"
 
@@ -162,6 +159,9 @@ msgstr "%d人离开"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%% cleared"
+msgstr "已清理%d%%"
+
 msgid "%d%% faster"
 msgstr "快 %d%%"
 
@@ -236,6 +236,9 @@ msgstr "%s很开心！"
 
 msgid "%s is in port"
 msgstr "%s已经进港"
+
+msgid "%s is off the helpers' first list."
+msgstr "%s已从帮手优先列表移除。"
 
 msgid "%s is out of stock"
 msgstr "%s缺货了"
@@ -315,6 +318,9 @@ msgstr "%s现在住在你的农场了。"
 msgid "%s or %s"
 msgstr "%s或%s"
 
+msgid "%s reached its limit (%d): off the helpers' first list."
+msgstr "%s 已达上限（%d）：已从帮手优先列表移除。"
+
 msgid "%s reward!"
 msgstr "%s奖励！"
 
@@ -350,12 +356,6 @@ msgstr "%s ×%d：共可用%d次。"
 
 msgid "%s's"
 msgstr "%s的"
-
-msgid "%s's gathering contract has ended"
-msgstr "%s的采集合约已结束"
-
-msgid "%s's gathering contract has ended: renew it on their card"
-msgstr "%s的采集合约已结束：在其卡片上续约"
 
 msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
 msgstr "%s 的心满了！送你一份礼物：%s。用建造来摆放。"
@@ -540,8 +540,11 @@ msgstr "一位渔夫。雇他30天，他白天在这片水域钓鱼，直到袋�
 msgid "A furnished room"
 msgstr "布置好的房间"
 
-msgid "A gathering contract lasts one game day and doesn't renew itself. Renew it to send them back to the forest."
-msgstr "采集合约持续一个游戏日，不会自动续约。续约后会回到森林。"
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "采集帮手会替你采集，每次收获都算数：在员工中给农场帮手安排“采集”工作（城镇等级8起）。"
+
+msgid "A gift for this chapter: %s, in your storehouse."
+msgstr "本章礼物：%s，已放进仓库。"
 
 msgid "A gift for your experience: +%d心付"
 msgstr "经验的礼物：+%d心付"
@@ -861,6 +864,9 @@ msgstr "茜"
 msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
 msgstr "茜买点心供奉山上的神社。她说门口的狐狸最喜欢红豆馅的。"
 
+msgid "Akashiyaki"
+msgstr "明石烧"
+
 msgid "Akko"
 msgstr "赤鬼"
 
@@ -990,6 +996,9 @@ msgstr "安哥拉毛"
 msgid "Animal goods"
 msgstr "动物产品"
 
+msgid "Animal keeper"
+msgstr "动物饲养员"
+
 msgid "Animal pens"
 msgstr "畜栏"
 
@@ -1055,6 +1064,9 @@ msgstr "已清理区域：%d/%d ・ 已开放：%d"
 
 msgid "Artisan"
 msgstr "匠人"
+
+msgid "As many as your storehouse has what it takes for"
+msgstr "按仓库里的材料能做的最多数量"
 
 msgid "Ashitaba herbs"
 msgstr "明日叶"
@@ -1503,6 +1515,9 @@ msgstr "再买1块市场土地"
 msgid "Buy 2 more field plots"
 msgstr "再买2块田地"
 
+msgid "Buy a part of the market's water at the land office."
+msgstr "在土地事务所买下市场的一片水域。"
+
 msgid "Buy a seat"
 msgstr "购买座位"
 
@@ -1674,6 +1689,9 @@ msgstr "角色测试"
 msgid "Castella"
 msgstr "长崎蛋糕"
 
+msgid "Cat"
+msgstr "猫"
+
 msgid "Cat's bed"
 msgstr "猫窝"
 
@@ -1743,8 +1761,17 @@ msgstr "第章"
 msgid "Chapter %d"
 msgstr "第%d章"
 
+msgid "Chapter %d done: open your reward pack!"
+msgstr "第%d章完成：打开你的奖励包！"
+
 msgid "Chapter %d opens at Town level %d."
 msgstr "第%d章在城镇等级%d时开启。"
+
+msgid "Chapter %d: done!"
+msgstr "第%d章：完成！"
+
+msgid "Chapter reward packs to open: %d (chapter %d first)"
+msgstr "待打开的章节奖励包：%d（先开第%d章）"
 
 msgid "Chapters"
 msgstr "章节"
@@ -1908,8 +1935,17 @@ msgstr "黏土层"
 msgid "Clear"
 msgstr "晴"
 
+msgid "Clear (tool)"
+msgstr "清理（工具）"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
+
+msgid "Clear the area beside it first"
+msgstr "先清理旁边的区域"
+
+msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
+msgstr "先清理旁边的区域：每棵树、每块石头和每株植物，并抓住那里的动物。"
 
 msgid "Clear the old shoots"
 msgstr "清理老竹笋"
@@ -1929,8 +1965,8 @@ msgstr "清理工具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "在建造模式下清除自己土地上的树或石头；树可退回一半价钱。"
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; a one-day contract. Opens at Town level 8."
-msgstr "开垦森林：树木、岩石、竹子、挖掘和植物；先用仓库的工具，用完再用零用钱买。工作2小时休息30分钟；合约一天。城镇等级8开放。"
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "清理森林：树木、岩石、竹子、挖掘和花草，先用仓库的工具，用完再用零用钱买。工作2小时，休息30分钟；和其他帮手一样按日付薪。城镇等级8开放。"
 
 msgid "Click Build (G) to start building."
 msgstr "点击“建造”(G) 开始建造。"
@@ -1955,6 +1991,9 @@ msgstr "点一块还在生长的田：气泡里显示剩余时间。"
 
 msgid "Click a fishing spot on an opened water and catch, or set a fish trap."
 msgstr "点已开放水域的钓点钓鱼，或放鱼笼。"
+
+msgid "Click a gold area to open it."
+msgstr "点击金色区域即可开放。"
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
@@ -2232,9 +2271,6 @@ msgstr "恭喜！"
 msgid "Continue"
 msgstr "继续"
 
-msgid "Contract: %s left"
-msgstr "合同：剩余 %s"
-
 msgid "Controls"
 msgstr "按键"
 
@@ -2304,6 +2340,9 @@ msgstr "手作物品"
 msgid "Crafting"
 msgstr "制作"
 
+msgid "Crafts"
+msgstr "工艺品"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "用材料制作工具、木板、绳子、钉子和小装饰。"
 
@@ -2316,11 +2355,17 @@ msgstr "木箱"
 msgid "Cream plaster"
 msgstr "米色灰泥"
 
+msgid "Creature"
+msgstr "生物"
+
 msgid "Creatures"
 msgstr "生物"
 
 msgid "Cricket cage"
 msgstr "鸣虫笼"
+
+msgid "Crop keeper"
+msgstr "农田管理员"
 
 msgid "Crop land"
 msgstr "耕地"
@@ -2357,6 +2402,9 @@ msgstr "鲫鱼"
 
 msgid "Cucumbers"
 msgstr "黄瓜"
+
+msgid "Custard taiyaki"
+msgstr "奶黄鲷鱼烧"
 
 msgid "Customer Book"
 msgstr "客人图鉴"
@@ -2522,6 +2570,9 @@ msgstr "送达订单"
 
 msgid "Delivery"
 msgstr "送货员"
+
+msgid "Destroy"
+msgstr "拆除"
 
 msgid "Details"
 msgstr "详情"
@@ -2775,6 +2826,9 @@ msgstr "空地：建点什么呢？"
 msgid "Empty place"
 msgstr "空位"
 
+msgid "Empty shelf"
+msgstr "货架空了"
+
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空的。去农田种作物，再到工坊做商品。"
 
@@ -2852,6 +2906,9 @@ msgstr "所有稀有种子"
 
 msgid "Every recipe"
 msgstr "所有食谱"
+
+msgid "Every rice paddy: twelve"
+msgstr "全部十二块稻田"
 
 msgid "Every room furnished"
 msgstr "所有房间都布置好了"
@@ -3150,6 +3207,9 @@ msgstr "萤火之夜"
 msgid "First"
 msgstr "优先"
 
+msgid "First build the %s"
+msgstr "先建造%s"
+
 msgid "First fruit, then again every"
 msgstr "首次结果，之后每隔"
 
@@ -3162,8 +3222,14 @@ msgstr "第一次收获"
 msgid "First on the shelf: sells first"
 msgstr "货架最前：最先卖出"
 
+msgid "First plant a %s"
+msgstr "先种一棵%s"
+
 msgid "First quarter"
 msgstr "上弦月"
+
+msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
+msgstr "先在市场水边雇用老铁：他会替你钓鱼。"
 
 msgid "Fish"
 msgstr "鱼"
@@ -3174,14 +3240,17 @@ msgstr "鱼类图鉴"
 msgid "Fish at the market"
 msgstr "在市场钓鱼"
 
+msgid "Fish at the market's water and on the farm's: each has its own catches."
+msgstr "在市场和农场的水边钓鱼：各处有各自的渔获。"
+
 msgid "Fish fed soybeans grow into ayu, carp or clams."
 msgstr "喂大豆的鱼会长成香鱼、鲤鱼或蚬。"
 
 msgid "Fish from the shore of the farm's waters you own: click the water."
 msgstr "在你拥有的农场水域岸边钓鱼：点击水面。"
 
-msgid "Fish other waters and parts: each has its own catches."
-msgstr "去别的水域和区块钓鱼：每处渔获不同。"
+msgid "Fish on the farm"
+msgstr "在农场钓鱼"
 
 msgid "Fish pond"
 msgstr "鱼塘"
@@ -3234,6 +3303,9 @@ msgstr "在你的寺庙参拜5次"
 msgid "Flagstones"
 msgstr "石板地"
 
+msgid "Floating lantern"
+msgstr "水上灯笼"
+
 msgid "Floating lanterns"
 msgstr "水上灯笼"
 
@@ -3272,6 +3344,9 @@ msgstr "折扇"
 
 msgid "Folding screen"
 msgstr "屏风"
+
+msgid "Food"
+msgstr "食物"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
@@ -3396,6 +3471,12 @@ msgstr "满月"
 msgid "Full moon only"
 msgstr "仅限满月"
 
+msgid "Full · %s"
+msgstr "吃饱了 · %s"
+
+msgid "Full · hungry again in %s"
+msgstr "吃饱了 · %s后又会饿"
+
 msgid "Full: expand the building for more room."
 msgstr "满了：扩建建筑才能放更多。"
 
@@ -3416,6 +3497,9 @@ msgstr "布置农舍：摆放%d件家具"
 
 msgid "Furniture"
 msgstr "家具"
+
+msgid "Furofuki daikon"
+msgstr "味噌煮萝卜"
 
 msgid "Futon"
 msgstr "被褥"
@@ -3455,9 +3539,6 @@ msgstr "采集"
 
 msgid "Gathering"
 msgstr "采集"
-
-msgid "Gathering contract: %s left"
-msgstr "采集合约：剩余%s"
 
 msgid "Gathering the goods…"
 msgstr "正在收集货物…"
@@ -3588,6 +3669,9 @@ msgstr "金鱼缸"
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
 
+msgid "Goma dango"
+msgstr "芝麻团子"
+
 msgid "Good feed"
 msgstr "好饲料"
 
@@ -3702,6 +3786,9 @@ msgstr "盐烤香鱼"
 msgid "Grilled bream"
 msgstr "盐烤鲷鱼"
 
+msgid "Grilled squid"
+msgstr "烤鱿鱼"
+
 msgid "Grinds grain and beans into feed for every animal."
 msgstr "把谷物和豆子磨成各种动物的饲料。"
 
@@ -3722,6 +3809,9 @@ msgstr "%s长成；每块地收获%d个，可卖可做菜。"
 
 msgid "Grows on the %s"
 msgstr "结在%s上"
+
+msgid "Grows on the %s: plant one on your farm, then pick it"
+msgstr "长在%s上：在农场种一棵，然后采收"
 
 msgid "Guard post"
 msgstr "番所"
@@ -3758,6 +3848,9 @@ msgstr "收集过半：有奖励！"
 
 msgid "Halibut"
 msgstr "比目鱼"
+
+msgid "Hamaya arrow"
+msgstr "破魔矢"
 
 msgid "Hana"
 msgstr "花"
@@ -3999,11 +4092,17 @@ msgstr "提示：下一步做什么"
 msgid "Hire 2 farm helpers for the day"
 msgstr "雇2个白天的农场帮手"
 
+msgid "Hire Old Tetsu"
+msgstr "雇用老铁"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "在员工中雇一位农场帮手，交给其订单管理员的工作：会制作、收集并交付订单所需物品，你允许时还会加速。"
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "雇一个渔夫（做“钓鱼”的帮手）"
+
+msgid "Hire a gathering helper"
+msgstr "雇用采集帮手"
 
 msgid "Hire a seller for %s"
 msgstr "为%s雇一名店员"
@@ -4029,6 +4128,9 @@ msgstr "雇夜里的（晚7点至早5点）"
 msgid "Hire him first."
 msgstr "先雇用他。"
 
+msgid "Hire me: I'll fish this water for you."
+msgstr "雇我吧：我来替你在这片水里钓鱼。"
+
 msgid "Hire one now"
 msgstr "现在就雇一个"
 
@@ -4041,8 +4143,11 @@ msgstr "雇用员工"
 msgid "Hired"
 msgstr "已雇用"
 
-msgid "Hired for %d銭 · %d a day"
-msgstr "雇用费%d銭 · 每天%d"
+msgid "Hired here: %d (%d by day, %d by night) · see Hired"
+msgstr "已雇用：%d（白天 %d，夜晚 %d）· 见“已雇用”"
+
+msgid "Hired ×%d"
+msgstr "已雇用 ×%d"
 
 msgid "Hired: %d days left."
 msgstr "雇用中：还剩 %d 天。"
@@ -4050,8 +4155,14 @@ msgstr "雇用中：还剩 %d 天。"
 msgid "Hiring"
 msgstr "雇用"
 
+msgid "Hiring fee %d銭 (once)"
+msgstr "雇用费 %d銭（仅一次）"
+
 msgid "Hiro"
 msgstr "浩"
+
+msgid "Hiroshima okonomiyaki"
+msgstr "广岛烧"
 
 msgid "His bag is full: %d of %d."
 msgstr "袋子满了：%d/%d 条。"
@@ -4107,6 +4218,9 @@ msgstr "饿了"
 msgid "Hungry: feed it to get gifts"
 msgstr "饿了：喂它才会带礼物"
 
+msgid "Hungry: it would like something to eat"
+msgstr "饿了：想吃点东西"
+
 msgid "Hydrangea"
 msgstr "绣球花"
 
@@ -4161,6 +4275,9 @@ msgstr "我是山丘神社的茜。小镇又有生气了。"
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "我是浩！我在田里帮忙。点击田地种下，成熟了再来收。"
 
+msgid "I'm Old Tetsu, a fisherman."
+msgstr "我是老铁，一个渔夫。"
+
 msgid "Iburigakko"
 msgstr "烟熏腌萝卜"
 
@@ -4172,6 +4289,9 @@ msgstr "独眼小和尚阿一最爱豆腐和恶作剧。他想吓你一跳，你
 
 msgid "Ichigo daifuku"
 msgstr "草莓大福"
+
+msgid "Idle"
+msgstr "闲置"
 
 msgid "Ikebana"
 msgstr "插花"
@@ -4242,6 +4362,9 @@ msgstr "放在同一个房间里，离开墙"
 msgid "Instant"
 msgstr "立即"
 
+msgid "Instant rushes what's missing too"
+msgstr "立即完成也会加急补齐缺少的材料"
+
 msgid "Iron ore"
 msgstr "铁矿石"
 
@@ -4278,6 +4401,12 @@ msgstr "%s后回来。"
 msgid "It eats one crop from your storehouse."
 msgstr "它会吃掉仓库里的一个作物。"
 
+msgid "It flew off over the trees."
+msgstr "它飞过树梢走了。"
+
+msgid "It flew to another tree! After it."
+msgstr "它飞到另一棵树上了！快追。"
+
 msgid "It gets a place of its own in the workshop, beside what is making there."
 msgstr "它在工坊里有自己的位置，和正在做的东西同时进行。"
 
@@ -4286,9 +4415,6 @@ msgstr "会发光，照亮周围的房间。"
 
 msgid "It got away."
 msgstr "它跑掉了。"
-
-msgid "It got away… but it left something behind."
-msgstr "它跑掉了……但留下了些东西。"
 
 msgid "It grows back in %s."
 msgstr "%s 后长回来。"
@@ -4314,17 +4440,29 @@ msgstr "风大：轻便座椅和阳伞不能用。"
 msgid "It joins your field at once: till it and plant it."
 msgstr "它会立刻并入你的田地：翻土并种植。"
 
+msgid "It left something behind."
+msgstr "它留下了点东西。"
+
 msgid "It needs"
 msgstr "所需"
 
 msgid "It needs care before it bears again: no fruit until then."
 msgstr "需要照料才能再次结果，在那之前不会结果。"
 
-msgid "It ran off and hid! Try again."
-msgstr "它跑去躲起来了！再试一次。"
+msgid "It ran into the cave."
+msgstr "它跑进洞里了。"
+
+msgid "It ran off and hid! After it."
+msgstr "它跑开躲起来了！快追。"
+
+msgid "It ran off into the undergrowth."
+msgstr "它跑进灌木丛里了。"
 
 msgid "It takes"
 msgstr "需要"
+
+msgid "It takes a Mountain permit: request one below."
+msgstr "需要山林许可证：在下方申请。"
 
 msgid "It takes:"
 msgstr "需要："
@@ -4383,6 +4521,9 @@ msgstr "工作"
 msgid "Journeyman"
 msgstr "熟练工"
 
+msgid "Junk"
+msgstr "杂物"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "只看土地本身，不显示地块方框"
 
@@ -4409,6 +4550,9 @@ msgstr "海斗"
 
 msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
 msgstr "行商海斗总是整箱地买。他说三个镇子外都有人在谈论你的货。"
+
+msgid "Kakiage"
+msgstr "什锦天妇罗"
 
 msgid "Kakigōri"
 msgstr "刨冰"
@@ -4782,6 +4926,9 @@ msgstr "今天可能来"
 msgid "Likes: %s"
 msgstr "喜欢：%s"
 
+msgid "Limit reached: the helpers go on with the rest"
+msgstr "已达上限：帮手转去做其他事"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "听，河边街上孩子们在笑。好久没听到了。"
 
@@ -4902,6 +5049,12 @@ msgstr "鲭鱼"
 msgid "Made at the %s"
 msgstr "在%s制作"
 
+msgid "Made at the %s, as it is bought"
+msgstr "在%s，购买时现做"
+
+msgid "Made at the stall as it's bought: make its %s a priority, grown or made first"
+msgstr "在摊位购买时现做：把它的%s设为优先，先种或先做"
+
 msgid "Made at: %s. Buy one at Tama's farm store (Factories), then place it on your farm."
 msgstr "制作地点：%s。去珠的农场商店（工坊）买一座，再放到农场上。"
 
@@ -4926,6 +5079,9 @@ msgstr "做绿茶"
 msgid "Make it a priority: on sale, or first in line"
 msgstr "设为优先：促销，或优先制作"
 
+msgid "Make it a priority: your helpers grow or make it first"
+msgstr "设为优先：帮手会先种或先做它"
+
 msgid "Make it bigger"
 msgstr "扩建房子"
 
@@ -4949,6 +5105,9 @@ msgstr "用羊奶和蜂蜜做肥皂。"
 
 msgid "Making %d/%d"
 msgstr "制作中 %d/%d"
+
+msgid "Maneki-neko"
+msgstr "招财猫"
 
 msgid "Map"
 msgstr "地图"
@@ -4986,6 +5145,9 @@ msgstr "制作大师"
 msgid "Master of the farm"
 msgstr "农场之主"
 
+msgid "Master of the fields"
+msgstr "农田大师"
+
 msgid "Master of the market"
 msgstr "市场大师"
 
@@ -5003,6 +5165,9 @@ msgstr "抹茶"
 
 msgid "Matcha latte"
 msgstr "抹茶拿铁"
+
+msgid "Matcha taiyaki"
+msgstr "抹茶鲷鱼烧"
 
 msgid "Matching decorations make a set and give a bonus: see Decoration sets in Build's More menu at the market."
 msgstr "成套的装饰能组成套装并有加成：在集市“建造”的“更多”菜单里查看装饰套装。"
@@ -5103,14 +5268,23 @@ msgstr "缺少%s ×%d"
 msgid "Missing ingredients in the storehouse."
 msgstr "仓库里的材料不够。"
 
+msgid "Mitarashi dango"
+msgstr "御手洗团子"
+
 msgid "Mochi"
 msgstr "麻糬"
+
+msgid "Mochi kinchaku"
+msgstr "年糕福袋"
 
 msgid "Momo"
 msgstr "桃"
 
 msgid "Money after"
 msgstr "剩余的钱"
+
+msgid "Monjayaki"
+msgstr "文字烧"
 
 msgid "Moon"
 msgstr "月亮"
@@ -5192,6 +5366,9 @@ msgstr "山林许可证"
 
 msgid "Mountain rocks"
 msgstr "山石"
+
+msgid "Move"
+msgstr "移动"
 
 msgid "Move it anywhere on land you own and click to place it; Done pays for what you placed."
 msgstr "在自己的土地上随意移动并点击放下；点“完成”为放下的东西付款。"
@@ -5397,6 +5574,9 @@ msgstr "下一块：%s · 每买一块，下一块更贵"
 msgid "Next to restore"
 msgstr "下一个要修复"
 
+msgid "Next wage (%d銭) in %s"
+msgstr "下次工资（%d銭）还有 %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "下一级：队列 %d 个位置，快 %d%%"
 
@@ -5492,6 +5672,9 @@ msgstr "没有种子了：去农场商店再买。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "没有种子：农场门口阿珠的商店有卖。"
+
+msgid "No seller"
+msgstr "没有店员"
 
 msgid "No seller there yet."
 msgstr "那里还没有售货员。"
@@ -5886,6 +6069,9 @@ msgstr "买下后围栏会向外扩：可以放田地、棚舍、树木和装饰
 msgid "Once yours, things may go on this part of the water; its first part also opens its fishing."
 msgstr "买下后可在这块水面放东西；该水域的第一块还会开放钓鱼。"
 
+msgid "One at a time: you're after the %s."
+msgstr "一次一只：你正在追%s。"
+
 msgid "One more from each gathering"
 msgstr "每次采集多1个"
 
@@ -5900,6 +6086,9 @@ msgstr "一棵树 · %d心付"
 
 msgid "One · %d心付"
 msgstr "一个 · %d心付"
+
+msgid "Oni mask"
+msgstr "鬼面具"
 
 msgid "Only when it rains"
 msgstr "只在下雨时"
@@ -5931,11 +6120,11 @@ msgstr "打开员工：雇一位农场帮手或选一位已有的，把这份工
 msgid "Open Tama's store"
 msgstr "打开阿玉的店"
 
-msgid "Open an area beside it first."
-msgstr "请先开启旁边的区域。"
-
 msgid "Open each of those shops: Setup to fill its shelf, Staff to give it a seller."
 msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店员。"
+
+msgid "Open it with a permit"
+msgstr "用许可证开放"
 
 msgid "Open land office"
 msgstr "打开土地所"
@@ -6036,6 +6225,9 @@ msgstr "果园"
 msgid "Orchard eye"
 msgstr "果园之眼"
 
+msgid "Orchard keeper"
+msgstr "果园管理员"
+
 msgid "Order"
 msgstr "下单"
 
@@ -6111,9 +6303,6 @@ msgstr "牡蛎筏：珍珠；帮手的“潜水员”工作。"
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "稻田只能种稻。要更多稻田：在农场点“建造”→“土地”。"
 
-msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
-msgstr "每天午夜付薪；合同自动续约，直到你辞退。"
-
 msgid "Pale chub"
 msgstr "宽鳍鱲"
 
@@ -6177,8 +6366,14 @@ msgstr "珍珠"
 msgid "Pendulum clock"
 msgstr "挂钟"
 
+msgid "Per picking"
+msgstr "每次采收"
+
 msgid "Perfect rows"
 msgstr "整齐的田垄"
+
+msgid "Permits in hand: %d"
+msgstr "持有许可证：%d"
 
 msgid "Persimmon tree"
 msgstr "柿子树"
@@ -6489,6 +6684,9 @@ msgstr "优先"
 msgid "Priority order"
 msgstr "优先订单"
 
+msgid "Priority order placed: ready in %s"
+msgstr "已下优先订单：%s后完成"
+
 msgid "Priority order: %d %s, ready in %s."
 msgstr "优先订单：%d个%s，%s后完成。"
 
@@ -6738,12 +6936,6 @@ msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩
 msgid "Rename"
 msgstr "改名"
 
-msgid "Renew"
-msgstr "续约"
-
-msgid "Renew the gathering contract"
-msgstr "续签采集合约"
-
 msgid "Renowned"
 msgstr "声名远扬"
 
@@ -6894,6 +7086,9 @@ msgstr "米柜"
 msgid "Rice land"
 msgstr "稻田"
 
+msgid "Rice master"
+msgstr "稻米大师"
+
 msgid "Rice paddies"
 msgstr "稻田"
 
@@ -7010,6 +7205,9 @@ msgstr "航行到岛上：市场港口的售票处，或地图。"
 
 msgid "Sake"
 msgstr "清酒"
+
+msgid "Sake flask"
+msgstr "德利酒壶"
 
 msgid "Sake shop"
 msgstr "酒铺"
@@ -7131,6 +7329,9 @@ msgstr "搜索商品或店铺"
 msgid "Search goods or workshops"
 msgstr "搜索商品或工坊"
 
+msgid "Search your places"
+msgstr "搜索你的地点"
+
 msgid "Seaside"
 msgstr "海边的"
 
@@ -7178,6 +7379,9 @@ msgstr "夜里向妖怪卖出%d件商品"
 
 msgid "Sell %d goods today"
 msgstr "今天卖出%d件商品"
+
+msgid "Sell (50%)"
+msgstr "出售（50%）"
 
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
@@ -7341,6 +7545,9 @@ msgstr "牧羊人"
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
 
+msgid "Shiba"
+msgstr "柴犬"
+
 msgid "Shijimi clams"
 msgstr "蚬"
 
@@ -7394,6 +7601,12 @@ msgstr "显示地块"
 
 msgid "Show these tips when the weather changes"
 msgstr "天气变化时显示这些提示"
+
+msgid "Shrimp gyoza"
+msgstr "虾饺"
+
+msgid "Shrimp tempura"
+msgstr "炸虾天妇罗"
 
 msgid "Shrine charm"
 msgstr "护身符"
@@ -7638,6 +7851,9 @@ msgstr "今晚接待的妖怪"
 msgid "Spring"
 msgstr "春"
 
+msgid "Spring rolls"
+msgstr "春卷"
+
 msgid "Squid"
 msgstr "鱿鱼"
 
@@ -7800,6 +8016,9 @@ msgstr "讲述者"
 msgid "Strawberries"
 msgstr "草莓"
 
+msgid "Strawberry kakigōri"
+msgstr "草莓刨冰"
+
 msgid "Stream keeper"
 msgstr "溪流守护者"
 
@@ -7817,6 +8036,9 @@ msgstr "书房"
 
 msgid "Summer"
 msgstr "夏"
+
+msgid "Sun parasol"
+msgstr "阳伞"
 
 msgid "Sunflower bed"
 msgstr "向日葵花坛"
@@ -8184,6 +8406,9 @@ msgstr "摆渡人"
 msgid "The first stall"
 msgstr "第一家铺子"
 
+msgid "The fish are biting today!"
+msgstr "今天鱼儿很爱咬钩！"
+
 msgid "The fish are shy: try again in %s."
 msgstr "鱼儿很害羞：%s 后再试。"
 
@@ -8202,11 +8427,20 @@ msgstr "今天的森林很温柔。"
 msgid "The forest needs: %s. Give %s more coins to buy tools, or buy them at Iwao's tool shop."
 msgstr "森林需要：%s。给%s更多钱买工具，或在岩男的工具店购买。"
 
+msgid "The full field: fifty crop plots"
+msgstr "满田：五十块农田"
+
 msgid "The guard post"
 msgstr "番所"
 
 msgid "The harvest goes to your storehouse."
 msgstr "收获会放进仓库。"
+
+msgid "The helpers do it first until they've made this many from now (0: off the list)"
+msgstr "从现在起帮手优先做，直到做满这个数量（0：移出列表）"
+
+msgid "The hiring fee is paid once. Then a wage each game day (24 minutes), paid at midnight while you play; they stay until you let them go."
+msgstr "雇用费只付一次。之后每个游戏日（24分钟）付一次工资，在你游戏时的午夜支付；在你解雇之前他们会一直留下。"
 
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
@@ -8331,6 +8565,12 @@ msgstr "商船"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "商船在港口等着木箱订单"
 
+msgid "The mountain's areas"
+msgstr "山的区域"
+
+msgid "The next area of the mountain needs Town level %d."
+msgstr "下一块山区需要城镇等级%d。"
+
 msgid "The next needs Town level %d."
 msgstr "下一个需要城镇等级%d。"
 
@@ -8453,9 +8693,6 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 
 msgid "The town hall is drawing up your Mountain permit."
 msgstr "镇公所正在办理你的山林许可证。"
-
-msgid "The town hall is drawing up your land deed."
-msgstr "镇公所正在拟定你的地契。"
 
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
@@ -8952,6 +9189,9 @@ msgstr "团扇"
 msgid "Udon"
 msgstr "乌冬面"
 
+msgid "Uji kintoki"
+msgstr "宇治金时"
+
 msgid "Umbrella shop"
 msgstr "伞铺"
 
@@ -8993,6 +9233,9 @@ msgstr "小镇等级更高时解锁。"
 
 msgid "Unlocks at level %d"
 msgstr "等级 %d 解锁"
+
+msgid "Until"
+msgstr "直到"
 
 msgid "Up to"
 msgstr "最多"
@@ -9117,7 +9360,7 @@ msgstr "离开队伍的人：%d"
 msgid "Walking"
 msgstr "行走"
 
-msgid "Walking: %s to walk · Shift to run · %s to use · right mouse turns the view · wheel zooms · %s or Esc to stop"
+msgid "Walking: %s to walk · Shift to run · %s to use · right mouse looks around · wheel zooms · %s or Esc to stop"
 msgstr "行走：%s 走动 · Shift 奔跑 · %s 使用 · 右键拖动转视角 · 滚轮缩放 · %s 或 Esc 结束"
 
 msgid "Walls"
@@ -9165,6 +9408,9 @@ msgstr "浇水"
 msgid "Water torii"
 msgstr "水中鸟居"
 
+msgid "Water yo-yo"
+msgstr "水溜溜球"
+
 msgid "Water, prune or brush your trees and flowers after picking."
 msgstr "采摘后给树和花浇水、修剪或打理。"
 
@@ -9173,9 +9419,6 @@ msgstr "西瓜"
 
 msgid "Waters"
 msgstr "水域"
-
-msgid "Waters (Tama's store)"
-msgstr "水域（珠的商店）"
 
 msgid "Waxing crescent"
 msgstr "蛾眉月"
@@ -9519,6 +9762,9 @@ msgstr "你是我在镇上最好的朋友。这个送给你。"
 msgid "Young cook proud of his broth."
 msgstr "为自己的高汤自豪的年轻厨师。"
 
+msgid "Your Mountain permit is ready at the town hall"
+msgstr "你的山林许可证已在镇公所备好"
+
 msgid "Your bridge will stand on it: choose a part between two banks."
 msgstr "你的桥会建在上面：选两岸之间的一段。"
 
@@ -9612,6 +9858,9 @@ msgstr "毛樱桃"
 msgid "Yuzu"
 msgstr "柚子"
 
+msgid "Yuzu liqueur"
+msgstr "柚子酒"
+
 msgid "Yuzu tree"
 msgstr "柚子树"
 
@@ -9644,6 +9893,9 @@ msgstr "前"
 
 msgid "all ready in %s"
 msgstr "全部%s后"
+
+msgid "animal"
+msgstr "动物"
 
 msgid "animals"
 msgstr "只动物"
@@ -9686,6 +9938,9 @@ msgstr "御守"
 
 msgid "circle the mouse to pet"
 msgstr "用鼠标画圈抚摸"
+
+msgid "cleared"
+msgstr "已清理"
 
 msgid "click to go there"
 msgstr "点击前往"
@@ -9827,6 +10082,12 @@ msgstr "灯笼"
 
 msgid "leaves in %s"
 msgstr "%s后起航"
+
+msgid "made %d"
+msgstr "已做 %d"
+
+msgid "made %d / %d"
+msgstr "已做 %d / %d"
 
 msgid "made as it is bought"
 msgstr "顾客买时现做"
@@ -10037,6 +10298,9 @@ msgstr "工资每天 %d銭"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "需要 %d ・ 已卖 %d ・ 库存 %d ・ 每个 %d銭"
+
+msgid "with what's missing"
+msgstr "含缺少的材料"
 
 msgid "you asked"
 msgstr "你要的"

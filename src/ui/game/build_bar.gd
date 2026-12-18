@@ -27,7 +27,7 @@ const ACTIONS: Dictionary = {
 	"destroy": ["close", "Destroy"], "clear": ["cleaning_tool", "Clear (tool)"],
 	"size": ["plus", "Size"], "water": ["care_water", "On or under the water"],  # (D570)
 }
-const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more", "Take another",
+const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more", "Take another",  # i18n
 	"Size", "On or under the water"]  # i18n
 ## D570: the sizes' names, smallest to biggest (MarketRules.PIECE_SIZES).
 const SIZE_NAMES: Array[String] = ["XS", "S", "M", "L", "XL"]

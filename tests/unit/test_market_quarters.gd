@@ -156,3 +156,35 @@ func test_repainting_a_tile() -> void:  # (polish-02 #3)
 	assert_eq(int(game.build_inventory.get("dirt_path", 0)), earth_before + 1, "the earth tile back in storage")
 	assert_eq(_ask(&"place_piece", {"id": "stone_path", "x": c.x, "z": c.y, "turn": 0}).error, &"occupied", "the same kind: nothing to repaint")
 	game.free()
+
+
+## D1068 (the owner: "path tiles can be put anywhere, even where there are objects already"): a path tile never goes on
+## a cell that a stall, a tree or a big decoration stands on.
+func test_no_path_under_things() -> void:
+	_setup()
+	var c: Vector2i = _free_cell(rules.market_grid())
+	var stall: BackendResult = _ask(&"place_piece", {"id": "vegetable_stall", "x": c.x, "z": c.y, "turn": 0, "q": 0, "confirmed": true})
+	assert_true(stall.accepted, "a stall: %s" % stall.error)
+	var grid: MarketGrid = rules.market_grid()
+	var under: Array[Vector2i] = []
+	for h: Variant in grid.half_at:
+		if String(grid.half_at[h]) == String(stall.data.get("uid", "")):
+			under.append(Vector2i(floori(float((h as Vector2i).x) / 2.0), floori(float((h as Vector2i).y) / 2.0)))
+	assert_true(not under.is_empty(), "the stall's cells known")
+	var p: BackendResult = _ask(&"place_piece", {"id": "stone_path", "x": under[0].x, "z": under[0].y, "turn": 0})
+	assert_true(not p.accepted, "no path tile on the stall's cell (got %s)" % ("placed" if p.accepted else p.error))
+	game.free()
+
+
+## D1074 (the owner chose: "only lanterns and banners may stand on a path"): a bench neither goes on a path tile nor lets
+## one be painted under it; a lantern still may stand at a path's edge (D300).
+func test_only_lanterns_and_banners_on_a_path() -> void:
+	_setup()
+	var c: Vector2i = _free_cell(rules.market_grid())
+	assert_true(_ask(&"place_piece", {"id": "dirt_path", "x": c.x, "z": c.y, "turn": 0}).accepted, "a path tile")
+	assert_true(not _ask(&"place_piece", {"id": "decor_bench_wood", "x": c.x, "z": c.y, "turn": 0, "q": 0}).accepted, "no bench on it")
+	assert_true(_ask(&"place_piece", {"id": "decor_lantern_post", "x": c.x, "z": c.y, "turn": 0, "q": 0}).accepted, "a lantern at its edge")
+	var d: Vector2i = _free_cell(rules.market_grid())
+	assert_true(_ask(&"place_piece", {"id": "decor_bench_wood", "x": d.x, "z": d.y, "turn": 0, "q": 0}).accepted, "a bench on grass")
+	assert_true(not _ask(&"place_piece", {"id": "stone_path", "x": d.x, "z": d.y, "turn": 0}).accepted, "no path tile under it")
+	game.free()

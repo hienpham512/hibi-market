@@ -280,6 +280,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
 	backend.register(&"set_keeper_rush", Callable(self, "_set_keeper_rush"))  # (D499)
+	backend.register(&"chapter_gift", Callable(self, "_chapter_gift_request"))  # (D1022)
 	backend.register(&"welcome_home", Callable(self, "_welcome_home"))  # (D526)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
@@ -289,7 +290,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1468,6 +1469,11 @@ func _close_market(_r: BackendRequest) -> BackendResult:
 ## v5 (D219): a game day is over (the next has begun): the sellers are paid a day's wages (as much as the purse holds,
 ## no debt); the goods stay on the shelves and the orders keep their own timers; the next day starts at its midnight.
 ## payload: {} (one day at a time; days missed while away are closed one by one by the game)
+## D1006 (the owner: "every kind of building needs its path to the street"): how far (cells) a placed building's free
+## dirt path is looked for; it was 24, and a building farther from any path was placed with none.
+const ROUTE_REACH: int = 64
+
+
 func _end_day(_r: BackendRequest) -> BackendResult:
 	if game.market_open_at <= 0:
 		return _no(&"closed")
@@ -2058,6 +2064,20 @@ func _claim_book(r: BackendRequest) -> BackendResult:
 ## the day brings a gift: seed packets of a crop, a fertilizer, or a few coins (the rules draw it, seeded by the day).
 const PETS: Array[String] = ["a04_cat", "a03_shiba"]
 const PET_EVERY: int = 1800
+## D1051 (the owner: "feeding them again and again: a cooldown for feeding; they say they're hungry when it's ready"):
+## a pet eats once every half hour.
+const PET_FEED_EVERY: int = 1800
+
+
+## D1051: seconds until a pet may be petted again / fed again (0: now).
+static func pet_pat_left(state: GameState, id: String) -> int:
+	return maxi(0, int((state.pets.get(id, {}) as Dictionary).get("petted", 0)) + PET_EVERY - state.now())
+
+
+static func pet_feed_left(state: GameState, id: String) -> int:
+	# ("ate": the last meal the player gave; "fed" also starts when a catch is kept, for its gifts)
+	var fed: int = int((state.pets.get(id, {}) as Dictionary).get("ate", 0))
+	return maxi(0, fed + PET_FEED_EVERY - state.now()) if fed > 0 else 0
 
 
 func _pet(r: BackendRequest) -> BackendResult:
@@ -2120,15 +2140,21 @@ const PET_GIFTS: Array[String] = ["wood", "bamboo", "stone", "rope", "yomogi", "
 ## D513 (the owner: "a pet card: the player has to feed them, pet them"): a caught pet fed one crop from the storehouse.
 func _feed_pet(r: BackendRequest) -> BackendResult:
 	var id := String(r.payload.get("pet", ""))
-	if not id.begins_with("wild_") or not game.pets.has(id):
+	if not PETS.has(id) and (not id.begins_with("wild_") or not game.pets.has(id)):  # (D1051: the cat and dog eat too)
 		return _no(&"bad_request")
+	var left: int = pet_feed_left(game, id)  # (D1051: once every half hour)
+	if left > 0:
+		var no := _no(&"too_soon")
+		no.data = {"left": left}
+		return no
 	var food := StringName(String(r.payload.get("item", "")))
 	var item: ItemData = game.items.get(food) as ItemData
 	if item == null or item.kind != ItemData.Kind.CROP or game.count(food) < 1:
 		return _no(&"no_food")
 	game.add_item(food, -1)
-	var p: Dictionary = game.pets[id]
+	var p: Dictionary = game.pets.get(id, {"petted": 0, "gift_day": -1, "hearts": 0})
 	p["fed"] = game.now()
+	p["ate"] = game.now()  # (D1051: the feeding cooldown's start)
 	p["hearts"] = int(p.get("hearts", 0)) + 1
 	game.pets[id] = p
 	game.record(&"pet_fed")
@@ -2215,13 +2241,32 @@ static func challenges_open(state: GameState) -> bool:
 	return state.story_seen.has(-1) or state.story_seen.has(-2) or state.chapter > CHALLENGES_AFTER
 
 
-func _next_chapter(_r: BackendRequest) -> BackendResult:
+## D1099 (the owner: "a button to collect the reward pack here: no need to wait for chapter 13"): every goal of the
+## chapter claimed: its pack waits to be opened at once, though the next chapter waits for its Town level (before, it
+## was marked only on the way into the next one, so chapter 12's waited for level 10).
+func _chapter_done(_r: BackendRequest) -> BackendResult:
+	if not _chapter_goals_done():
+		return _no(&"not_ready")
+	if not game.chapter_packs.has(str(game.chapter)):
+		game.chapter_packs[str(game.chapter)] = "waiting"
+	return _ok()
+
+
+func _chapter_goals_done() -> bool:
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
-			return _no(&"not_ready")
+			return false
+	return true
+
+
+func _next_chapter(_r: BackendRequest) -> BackendResult:
+	if not _chapter_goals_done():
+		return _no(&"not_ready")
 	if game.chapter >= CHALLENGES_AFTER and not game.story_seen.has(-2):
 		game.story_seen.append(-2)  # (D870: the challenges open, for good)
+	if not game.chapter_packs.has(str(game.chapter)):  # (D997: every goal done: the chapter's pack waits to be opened)
+		game.chapter_packs[str(game.chapter)] = "waiting"
 	if not ResourceLoader.exists("res://data/story/chapter_%d.tres" % (game.chapter + 1)):
 		return _no(&"story_done")
 	if game.level < chapter_level(game.chapter + 1):
@@ -2229,7 +2274,33 @@ func _next_chapter(_r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	game.chapter += 1
 	game.add_xp(25)
-	return _ok()
+	var out := _ok()
+	out.data = {"gift": _chapter_gift()}
+	return out
+
+
+## D1022 (the owner, on chapter 4's "Craft something at the craft table": "put 8 wood in the player's storehouse so they
+## can do it with no need to go to the forest"): a chapter's starting gift, given once (when it starts, or, for a save
+## already in it, by chapter_gift).
+const CHAPTER_GIFTS: Dictionary = {4: {"wood": 8}}
+
+
+func _chapter_gift() -> Dictionary:
+	var gift: Dictionary = CHAPTER_GIFTS.get(game.chapter, {})
+	if gift.is_empty() or game.chapter_gifts.has(game.chapter):
+		return {}
+	game.chapter_gifts.append(game.chapter)
+	for id: Variant in gift:
+		game.add_item(StringName(String(id)), int(gift[id]))
+	game.notify()
+	return gift
+
+
+## D1022: chapter_gift {}: the chapter now's gift, if it wasn't given (a save already in it).
+func _chapter_gift_request(_r: BackendRequest) -> BackendResult:
+	var out := _ok()
+	out.data = {"gift": _chapter_gift()}
+	return out
 
 
 ## A resident's request given from the storehouse: their reward, one more heart (10 at most); at 10 hearts a gift
@@ -2360,7 +2431,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 			replaced = _find_piece(old_uid)
 			why = &""
 	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
-		route = grid.route_to_road(d, at, turn, 24, "", q)
+		route = grid.route_to_road(d, at, turn, ROUTE_REACH, "", q)
 		why = &""
 	if why != &"":
 		return _no(why)
@@ -2394,6 +2465,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	if blueprint and bool(r.payload.get("cart", false)):
 		entry["cart"] = true  # (polish-03 #5: from the build session's cart, unpaid until Done; drawn as it will be)
 	game.market_pieces.append(entry)
+	_lift_paths_under(d, at, turn, q, uid)  # (D1024: no path left under it)
 	var laid: Array = _lay_path(route, uid)
 	_sync_lots()
 	if not blueprint:
@@ -2413,6 +2485,38 @@ func _drop_laid_path(for_uid: String) -> void:
 	for q: Variant in game.market_pieces.duplicate():
 		if String((q as Dictionary).get("laid_for", "")) == for_uid:
 			game.market_pieces.erase(q)
+
+
+## D1024 (the owner: "the auto tiles should not go under the building: round it"): a building set down where path tiles
+## are (free placement lets it, D576) lifts them: off the grid; a free one laid for another building just goes, one the
+## player placed goes back to the build inventory. Its own path is then laid round it, to the road.
+func _lift_paths_under(d: BuildPieceData, at: Vector2i, turn: int, q: int, uid: String) -> void:
+	if d.ground or d.walkable or d.bridge:
+		return
+	if q >= 0 or d.is_small():  # (D1049: a lantern or toro by a path stands on its edge: the path stays (D300))
+		return
+	var grid: MarketGrid = market_grid()
+	if grid == null:
+		return
+	var cells: Dictionary = {}
+	for c: Vector2i in grid.cells_of(d, at, turn, q):
+		cells[c] = true
+	for piece: Variant in game.market_pieces.duplicate():
+		var pe: Dictionary = piece
+		if String(pe.uid) == uid:
+			continue
+		var pd: BuildPieceData = MarketGrid.piece_data(StringName(String(pe.id)))
+		if pd == null or not pd.ground or not pd.walkable:
+			continue
+		var under: bool = false
+		for c: Vector2i in grid.cells_of(pd, Vector2i(int(pe.x), int(pe.z)), int(pe.turn)):
+			under = under or cells.has(c)
+		if not under:
+			continue
+		game.market_pieces.erase(pe)
+		grid.remove(String(pe.uid))
+		if String(pe.get("laid_for", "")).is_empty() and not bool(pe.get("bp", false)):
+			game.build_inventory[String(pe.id)] = int(game.build_inventory.get(String(pe.id), 0)) + 1
 
 
 func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
@@ -2480,7 +2584,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
-		route = grid.route_to_road(d, at, turn, 24, String(p.uid), q)
+		route = grid.route_to_road(d, at, turn, ROUTE_REACH, String(p.uid), q)
 		why = &""
 	if why != &"":
 		game.market_pieces.append_array(old_path)  # (refused: it stays, and so does its path)
@@ -2500,6 +2604,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	elif q >= 0:
 		p["q"] = q
 	_carry_riders(String(p.uid), d, from, from_turn, at, turn)
+	_lift_paths_under(d, at, turn, q, String(p.uid))  # (D1024: no path left under it)
 	var out := _ok()
 	out.data = {"path": _lay_path(route, String(p.uid))}
 	return out
@@ -3038,7 +3143,9 @@ static func coming(state: GameState) -> Dictionary:
 
 ## D431: what the keeper's orders still lack, in their order (the first order's goods first): item -> count short.
 ## D440: what is cooking or growing counts as had: nothing made twice, the keeper goes on to the next order's goods.
-static func keeper_needs(state: GameState) -> Dictionary:
+## D1090 (the owner: "the order helper only rushes for the taken orders"): taken_only leaves the neighbours' wishes
+## and the order board out (what his rushes may be spent on).
+static func keeper_needs(state: GameState, taken_only: bool = false) -> Dictionary:
 	var on_way: Dictionary = coming(state)
 	var used: Dictionary = {}
 	var want: Dictionary = {}
@@ -3057,7 +3164,7 @@ static func keeper_needs(state: GameState) -> Dictionary:
 				if n > free:
 					want[k] = int(want.get(k, 0)) + n - free
 					taken_short = taken_short or pass_n == 0
-		if taken_short:
+		if taken_short or taken_only:
 			break
 	return want
 
@@ -3197,7 +3304,7 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 		why = &""  # (sitting on a host: checked when it was set down)
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
-		route = grid.route_to_road(d, Vector2i(int(p.x), int(p.z)), int(p.turn), 24, String(p.uid))
+		route = grid.route_to_road(d, Vector2i(int(p.x), int(p.z)), int(p.turn), ROUTE_REACH, String(p.uid))
 		why = &""
 	if why != &"":
 		return _no(why)
@@ -3748,6 +3855,8 @@ func _buy_seeds(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if crop.unlock_level > game.level:
 		return _no(&"locked")
+	if crop.rare or crop.seed_cost <= 0:  # (D1103: rare seeds are the rare corner's, for kokorozuke: never free for coins)
+		return _no(&"bad_request")
 	var cost: int = crop.seed_cost * n
 	if game.coins < cost:
 		return _no(&"not_enough_coins")

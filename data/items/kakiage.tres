@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kakiage"
+display_name = "Kakiage"
+kind = 1
+price = 135
+colour = Color(0.86, 0.66, 0.34, 1)
+xp = 6
+store = &"tempura"

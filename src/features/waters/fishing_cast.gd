@@ -272,8 +272,40 @@ func _process(delta: float) -> void:
 	_draw_line()
 	if _phase == "bite" and _t - _bite_at > BITE_WINDOW:
 		_end("late")
-	if _shadow != null and _shadow.visible and _phase in ["approach", "nibble"]:  # (its tail sways as it swims)
-		_shadow.rotation.y += sin(_t * 7.0) * 0.004
+	_swim(delta)
+
+
+## D1001: the shadow swims: how fast it moves sets its beat (quick strokes on its way, slow fins hovering at the bait)
+## and how wide its tail sweeps; a sudden dash (a lunge, a bite) beats hardest.
+const TURN_MOST: float = deg_to_rad(420.0)  # (D1091: the fastest it turns, a second)
+
+
+func _swim(delta: float) -> void:
+	if _shadow == null or not _shadow.visible or delta <= 0.0:
+		_swim_last = Vector3.INF
+		return
+	var at: Vector3 = _shadow.global_position
+	# (D1044, the owner: "the fish shadow's movement looks weird": it turns round smoothly, never in one frame, and only
+	# swimming head first beats the tail: drifting back or aside is the slow hovering beat)
+	# (D1091, checked frame by frame: it snapped round up to 20° a frame: now a turn eases in and out and never goes
+	# faster than TURN_MOST; turning beats the tail too, as a fish turns with a flick of it)
+	var turning: float = 0.0
+	if not is_nan(_yaw_goal):
+		var left: float = angle_difference(_shadow.rotation.y, _yaw_goal)
+		var step: float = clampf(left * minf(1.0, delta * 6.0), -TURN_MOST * delta, TURN_MOST * delta)
+		_shadow.rotation.y += step
+		turning = absf(step) / delta / TURN_MOST
+	var head: Vector3 = -_shadow.global_transform.basis.z.normalized()
+	var speed: float = 0.0 if _swim_last == Vector3.INF else maxf(0.0, (at - _swim_last).dot(head)) / delta
+	_swim_last = at
+	_swim_speed = lerpf(_swim_speed, speed, minf(1.0, delta * 6.0))
+	var k: float = maxf(0.2, _scale())
+	var pace: float = maxf(clampf(_swim_speed / (k * 2.5), 0.0, 1.0), turning * 0.7)  # (0 hovering, 1 swimming hard)
+	_swim_phase = fmod(_swim_phase + delta * lerpf(4.0, 15.0, pace), TAU * 100.0)
+	var mat := _shadow.material_override as ShaderMaterial
+	if mat != null:
+		mat.set_shader_parameter(&"phase", _swim_phase)
+		mat.set_shader_parameter(&"amp", lerpf(0.035, 0.1, pace))
 
 
 # --- the fish ---------------------------------------------------------------------------------------------------------
@@ -285,24 +317,27 @@ func _approach() -> void:
 	var a: float = _rng.randf() * TAU
 	var start: Vector3 = _float.global_position + Vector3(cos(a), 0, sin(a)) * 2.6
 	_shadow.global_position = Vector3(start.x, LookDev.WATER_LEVEL + 0.012, start.z)
-	_face(_float.global_position)
+	_face(_float.global_position, true)
 	_shadow.visible = true
-	var mat := _shadow.material_override as StandardMaterial3D
-	mat.albedo_color.a = 0.0
+	var mat := _shadow.material_override as ShaderMaterial
+	mat.set_shader_parameter(&"alpha", 0.0)
 	var t := create_tween()
-	t.tween_property(mat, "albedo_color:a", lerpf(0.5, 0.85, _night), 0.8)  # (D896: darker at night, against the lit water)
+	t.tween_property(mat, "shader_parameter/alpha", lerpf(0.5, 0.85, _night), 0.8)  # (D896: darker at night, against the lit water)
 	# (D858: it swims in on a curve, round the bait, its head along its way, then turns to it)
 	var centre: Vector3 = _float_holder.global_position
 	var sweep: float = _rng.randf_range(0.7, 1.4) * (1.0 if _rng.randf() < 0.5 else -1.0)
 	var near_r: float = _scale() * 0.6
 	var y: float = _shadow.global_position.y
-	var swim := func(f: float) -> void:
+	# (D1091: its head along its real way (the same curve a moment on): before, the point ahead was on another curve
+	# and near the end it slid backwards half a second; the last bit it turns to the bait as it slows)
+	var on_curve := func(f: float) -> Vector3:
 		var ang: float = a + sweep * f
 		var r: float = lerpf(2.6, near_r, f * f * (3.0 - 2.0 * f))
-		var at: Vector3 = centre + Vector3(cos(ang), 0, sin(ang)) * r
-		var ahead: Vector3 = centre + Vector3(cos(ang + sweep * 0.05), 0, sin(ang + sweep * 0.05)) * lerpf(2.6, near_r, minf(1.0, f + 0.05))
+		return centre + Vector3(cos(ang), 0, sin(ang)) * r
+	var swim := func(f: float) -> void:
+		var at: Vector3 = on_curve.call(f)
 		_shadow.global_position = Vector3(at.x, y, at.z)
-		_face(ahead if f < 0.92 else centre)
+		_face(on_curve.call(minf(1.0, f + 0.03)) as Vector3 if f < 0.85 else centre)
 	var glide := create_tween()
 	glide.tween_method(swim, 0.0, 1.0, 2.4)
 	glide.finished.connect(func() -> void: _nibble(_rng.randi_range(2, 4), _rng.randf() < 0.35))
@@ -315,11 +350,12 @@ func _nibble(left: int, tug: bool) -> void:
 	if left <= 0:
 		_wait_then(_rng.randf_range(0.5, 1.4), _bite)
 		return
-	_peck(0.05)
-	_wait_then(_rng.randf_range(0.7, 1.4), func() -> void:
+	# (D1091: each peck waits for the one before to end: two at once fought over the shadow, jumping it 0.8 m a frame)
+	var took: float = _peck(0.05)
+	_wait_then(took + _rng.randf_range(0.1, 0.6), func() -> void:
 		if tug:  # (it grabs the bait and lets go: no "!")
-			_peck(0.12)
-			_wait_then(_rng.randf_range(0.9, 1.5), func() -> void: _nibble(left - 1, false))
+			var took2: float = _peck(0.12)
+			_wait_then(took2 + _rng.randf_range(0.2, 0.7), func() -> void: _nibble(left - 1, false))
 		else:
 			_nibble(left - 1, false))
 
@@ -329,6 +365,7 @@ func _bite() -> void:
 		return
 	_phase = "bite"
 	_bite_at = _t
+	_yaw_goal = NAN  # (D1044: the thrashing below turns it itself)
 	# (D858: it lunges and takes it: the float yanked under and dragged about, the shadow thrashing, splashes)
 	var mouth: Vector3 = _float_holder.global_position
 	var lunge := create_tween()
@@ -353,7 +390,7 @@ func _bite() -> void:
 
 ## D858 (the owner: "the shadow swims in and out when it bites the bait"): it darts in to the bait (the float dips),
 ## then backs off a little way to one side, and comes round again for the next.
-func _peck(depth: float) -> void:
+func _peck(depth: float) -> float:
 	var centre: Vector3 = _float_holder.global_position
 	var y: float = _shadow.global_position.y
 	var from_dir: Vector3 = Vector3(_shadow.global_position.x - centre.x, 0, _shadow.global_position.z - centre.z).normalized()
@@ -363,16 +400,17 @@ func _peck(depth: float) -> void:
 	var out_dir: Vector3 = from_dir.rotated(Vector3.UP, _rng.randf_range(-0.7, 0.7))
 	var out: Vector3 = centre + out_dir * (_scale() * 0.6 + _rng.randf_range(0.35, 0.9))
 	var t := create_tween()
-	t.tween_property(_shadow, "global_position", Vector3(mouth.x, y, mouth.z), 0.13).set_ease(Tween.EASE_OUT)
+	t.tween_property(_shadow, "global_position", Vector3(mouth.x, y, mouth.z), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_float, "position:y", -depth, 0.1)
 	t.parallel().tween_property(self, "_rod_pitch", -depth * 0.6, 0.1)  # (D873: the tip nods)
 	t.tween_callback(func() -> void:
 		_ripple(centre, 0.5)
-		_face(centre))
-	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_property(_float, "position:y", 0.0, 0.3)
+		_face(out))  # (D1044: it turns away and swims off head first, not backwards)
+	t.tween_property(_float, "position:y", 0.0, 0.45)  # (D1091: it turns round first (it slid sideways out as it turned))
 	t.parallel().tween_property(self, "_rod_pitch", 0.0, 0.3)
-	t.tween_callback(func() -> void: _face(centre))
+	t.tween_property(_shadow, "global_position", Vector3(out.x, y, out.z), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void: _face(centre))  # (and turns back round to the bait)
+	return 0.2 + 0.45 + 0.6 + 0.45  # (and its turn back)
 
 
 # --- the strike -------------------------------------------------------------------------------------------------------
@@ -401,9 +439,11 @@ func _end(result: String) -> void:
 	_mark.visible = false
 	if result in ["early", "late", "cancel", "quit"] and _shadow != null and _shadow.visible:  # (it swims off)
 		var away: Vector3 = _shadow.global_position + (_shadow.global_position - _float.global_position).normalized() * 3.0
+		_face(away)  # (D1091: it swam off backwards, facing the float: now it turns round and goes head first, fading)
 		var t := create_tween()
-		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.6)
-		t.parallel().tween_property(_shadow.material_override, "albedo_color:a", 0.0, 0.6)
+		t.tween_interval(0.25)
+		t.tween_property(_shadow, "global_position", Vector3(away.x, _shadow.global_position.y, away.z), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.parallel().tween_property(_shadow.material_override, "shader_parameter/alpha", 0.0, 0.7)
 	if result in ["perfect", "good"]:  # (D873: the rod yanked up and held high, the fish fighting, then let down)
 		var pull := create_tween()
 		pull.tween_property(self, "_rod_pitch", 0.85, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -644,23 +684,28 @@ func _scale() -> float:
 	return float(SHADOW_SIZE.get(shadow_size, 0.5)) * _size_jitter
 
 
-func _face(at: Vector3) -> void:
+func _face(at: Vector3, now: bool = false) -> void:
 	var d: Vector3 = at - _shadow.global_position
-	_shadow.rotation.y = atan2(d.x, d.z) + PI  # (its head, the image's top, is the plane's -Z: turned to face the float)
+	if Vector2(d.x, d.z).length() < 0.01:
+		return
+	_yaw_goal = atan2(d.x, d.z) + PI  # (its head, the image's top, is the plane's -Z: turned to face the float)
+	if now:  # (D1044: else _swim turns it there smoothly)
+		_shadow.rotation.y = _yaw_goal
 
 
 func _make_shadow() -> MeshInstance3D:
 	var m := MeshInstance3D.new()
-	var q := QuadMesh.new()
+	var q := PlaneMesh.new()  # (D1001: in thin strips along it, so it bends as it swims)
 	var k: float = _scale()
 	q.size = Vector2(k * 0.6, k * 1.95)  # (long along its swimming way: its body, then its tail)
-	q.orientation = PlaneMesh.FACE_Y
+	q.subdivide_depth = 18
+	q.subdivide_width = 2
 	m.mesh = q
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = _fish_shape()
-	mat.albedo_color = Color(0.03, 0.08, 0.12, 0.0)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADOW_SHADER
+	mat.set_shader_parameter(&"shape", _fish_shape())
+	mat.set_shader_parameter(&"alpha", 0.0)
+	mat.set_shader_parameter(&"half_width", k * 0.3)
 	mat.render_priority = 2
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -668,6 +713,11 @@ func _make_shadow() -> MeshInstance3D:
 
 
 static var _fish: ImageTexture
+const SHADOW_SHADER: Shader = preload("res://src/features/waters/fish_shadow.gdshader")
+var _swim_phase: float = 0.0
+var _swim_speed: float = 0.0
+var _swim_last: Vector3 = Vector3.INF
+var _yaw_goal: float = NAN  # (D1044: where its head is turning to; NAN: left alone)
 
 
 ## D711 (the owner: "the shadow before looked fine: just add a tail, blurry so it looks real"): the old soft oval (a
@@ -826,15 +876,20 @@ func _pose_rod() -> void:
 	var pl := get_parent() as PlaceBase
 	if pl != null and pl.lighting != null and pl.lighting.current != null:
 		night = clampf(pl.lighting.current.lantern_glow, 0.0, 1.0)
+	# D1000 (the owner: "I don't like this white light fishing at night: it hurts my eyes"): a soft, warm lantern glow
+	# instead of a bright white-green one: the float's pool still wide enough for the shadows, much dimmer, amber, and
+	# no shine on the water (specular off); the rod tip's light and glow lower too
 	if _tip_light != null:
-		_tip_light.light_energy = lerpf(0.15, 2.2, night)
+		_tip_light.light_energy = lerpf(0.15, 0.7, night)
+		_tip_light.light_specular = 0.0
 	if _float_light != null:  # (D896, the owner: "the light clearer on the water so the fish's shadow shows": a wide pool)
-		_float_light.light_energy = lerpf(0.0, 2.6, night)
-		_float_light.omni_range = lerpf(1.6, 5.0, night)
-		_float_light.light_color = Color(0.9, 1.0, 0.85)
+		_float_light.light_energy = lerpf(0.0, 0.9, night)
+		_float_light.omni_range = lerpf(1.6, 4.2, night)
+		_float_light.light_color = Color(1.0, 0.8, 0.55)
+		_float_light.light_specular = 0.0
 	_night = night
 	if _glow_mat != null:
-		_glow_mat.emission_energy_multiplier = lerpf(0.6, 3.0, night)
+		_glow_mat.emission_energy_multiplier = lerpf(0.6, 1.3, night)
 
 
 ## D874 (the owner: "the keys that move the camera should work too"): held, A / D / Q / E and the arrows turn the

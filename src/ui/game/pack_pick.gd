@@ -7,6 +7,9 @@ extends CanvasLayer
 ## picked shows it, the other two the other packs. Three cards face up (each pack's name, colour and contents), turned
 ## face down (a night-indigo back with a gold 福), shuffled; a click picks one: it glows, grows and turns, the pack's
 ## celebration plays; the other two turn after it. Closes on its ✕ or "Got it" only, never by itself.
+## D997 (the owner: "the 3 cards appear and wait for the player to click Start, then they shuffle; if the player quits
+## without picking it's fine: the pack is only claimed when a card is actually picked"): face up with Start and ✕;
+## Start shuffles; the pick asks `claim` (the rules draw and give the pack then); closed before: nothing claimed.
 
 signal closed
 
@@ -18,10 +21,16 @@ const GOLD := Color(0.93, 0.76, 0.38)
 const KINDS: Array[String] = ["normal", "fine", "grand"]
 ## (each pack's omikuji fortune on a red seal at its foot: good, better, great luck)
 const FORTUNE: Dictionary = {"normal": "吉", "fine": "中吉", "grand": "大吉"}
-const _WORDS: Array = ["Pick a pack", "They shuffle…", "Choose one", "Your pack", "Got it", "Orders of the day: all done!"]  # i18n
+const _WORDS: Array = ["Pick a pack", "They shuffle…", "Choose one", "Your pack", "Got it", "Orders of the day: all done!", "Start"]  # i18n
 
-var pack: String = "normal"            # (the pack the rules drew and gave)
+var pack: String = "normal"            # (the pack the rules drew and gave, once picked)
 var got: Array = []                     # [[icon id, words]]: what was in it
+## (D997) (kind) -> Dictionary {pack, got}, awaited when a card is picked: the claim; {} if refused (the card then
+## closes). D1085 (the owner: "the cards must be real: when they shuffle, the one chosen opens as the right one"): the
+## kind is the picked card's own pack, followed through the shuffle; the rules give that pack.
+var claim: Callable
+var subtitle: String = ""               # (what the pack is for: the day's orders, a chapter)
+var _start: Button
 var contents: Callable                  # (kind) -> [[icon id, words]]: what each pack holds
 var sound: Callable                     # (id) -> void: the game's sounds
 
@@ -54,7 +63,7 @@ func _ready() -> void:
 	_head.offset_top = 40
 	_head.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	add_child(_head)
-	var sub: Label = UiStyle.label(tr("Orders of the day: all done!"), 11, Color(UiPanel.TEXT, 0.75))
+	var sub: Label = UiStyle.label(subtitle if not subtitle.is_empty() else tr("Orders of the day: all done!"), 11, Color(UiPanel.TEXT, 0.75))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	sub.offset_top = 80
@@ -93,10 +102,7 @@ func _ready() -> void:
 	_close_row.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_close_row.visible = false
 	add_child(_close_row)
-	var ok: Button = UiStyle.button(tr("Got it"), 13)
-	ok.custom_minimum_size = Vector2(180, 46)
-	ok.pressed.connect(close)
-	_close_row.add_child(ok)
+	# (D1025, the owner: "remove Got it: the ✕ closes it"): the cards' ✕ once they are open
 	var x: Button = Icons.round_button("close", tr("Close (Esc)"), 40.0)
 	x.anchor_left = 1.0
 	x.anchor_right = 1.0
@@ -105,20 +111,68 @@ func _ready() -> void:
 	x.offset_top = 36
 	x.offset_bottom = 76
 	x.pressed.connect(close)
-	x.visible = false  # (once the cards are open: the pick can't be skipped)
-	_x = x
+	_x = x  # (D997: from the start: closed before a pick, nothing is claimed)
 	add_child(x)
+	_start = UiStyle.button(tr("Start"), 14)  # (D997: the shuffle waits for the player)
+	_start.custom_minimum_size = Vector2(200, 50)
+	_start.anchor_left = 0.5
+	_start.anchor_right = 0.5
+	_start.anchor_top = 1.0
+	_start.anchor_bottom = 1.0
+	_start.offset_left = -100
+	_start.offset_right = 100
+	_start.offset_top = -100
+	_start.offset_bottom = -50
+	_start.pressed.connect(func() -> void:
+		_start.visible = false
+		_run())
+	add_child(_start)
+	_place_buttons()
 	get_viewport().size_changed.connect(_relayout)
-	_run()
 
 
+## D1023 (the owner: "the button is off the screen: make sure everything is on the screen, nothing overflowing"): the
+## cards drawn at the scale that fits the window (never bigger than their own size): the title over them, the three
+## cards (room for the picked one's ×1.1) and the button under them, all inside.
+const HEAD_ROOM: float = 110.0   # (the title and its line, over the cards)
+const BUTTON_ROOM: float = 74.0  # (the gap and the button under the cards)
+const EDGE: float = 16.0
+
+
+func _fit() -> float:
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	var tall: float = (vp.y - HEAD_ROOM - BUTTON_ROOM - EDGE) / (CARD.y * 1.1)
+	var wide: float = (vp.x - EDGE * 2.0) / (CARD.x * 3 + GAP * 2)
+	return clampf(minf(tall, wide), 0.35, 1.0)
+
+
+## A card's place, in the stage's own (scaled) space.
 func _slot_at(slot: int) -> Vector2:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var total: float = CARD.x * 3 + GAP * 2
-	return Vector2((vp.x - total) * 0.5 + slot * (CARD.x + GAP), (vp.y - CARD.y) * 0.5 + 34.0)
+	var k: float = _fit()
+	var total: float = (CARD.x * 3 + GAP * 2) * k
+	var spare: float = maxf(0.0, vp.y - HEAD_ROOM - CARD.y * 1.1 * k - BUTTON_ROOM - EDGE)
+	var top: float = HEAD_ROOM + spare * 0.5  # (D1019: the cards and the button under them centred together)
+	return Vector2((vp.x - total) * 0.5, top) / k + Vector2(slot * (CARD.x + GAP), 0.0)
+
+
+## D1019: Start and Got it just under the cards, never over them.
+func _place_buttons() -> void:
+	var k: float = _fit()
+	if _stage != null:
+		_stage.scale = Vector2.ONE * k  # (D1023: the cards at the scale that fits)
+	var below: float = (_slot_at(0).y + CARD.y * 1.1) * k + 12.0  # (the picked card grows ×1.1)
+	for c: Control in [_start, _close_row]:
+		if c == null:
+			continue
+		c.anchor_top = 0.0
+		c.anchor_bottom = 0.0
+		c.offset_top = below
+		c.offset_bottom = below + 50.0
 
 
 func _relayout() -> void:
+	_place_buttons()
 	if _phase == "shuffle":
 		return
 	for i: int in _cards.size():
@@ -127,9 +181,6 @@ func _relayout() -> void:
 
 ## Face up a moment, turned down, shuffled: then the player chooses.
 func _run() -> void:
-	await get_tree().create_timer(1.9).timeout
-	if not is_inside_tree():
-		return
 	_head.text = tr("They shuffle…")
 	for i: int in 3:
 		_turn(i, false, 0.0)
@@ -162,12 +213,15 @@ func _run() -> void:
 	# (the cards' order now is the slots': which pack each shows is set when one is picked)
 	var faces: Array[Control] = []
 	var backs: Array[Control] = []
+	var kinds: Array[String] = []
 	for s: int in 3:
 		faces.append(_faces[order[s]])
 		backs.append(_backs[order[s]])
+		kinds.append(_kind_of[order[s]])  # (D1085: each card's own pack goes with it)
 	_cards = by_slot
 	_faces = faces
 	_backs = backs
+	_kind_of = kinds
 	_phase = "pick"
 	_head.text = tr("Choose one")
 
@@ -189,18 +243,19 @@ func _pick(slot: int) -> void:
 	if slot < 0:
 		return
 	_phase = "open"
+	_x.visible = false  # (claiming: the card stays till it's open)
+	pack = _kind_of[slot]  # (D1085: the card picked is the pack given: its own, followed through the shuffle)
+	if claim.is_valid():  # (D997: the pack is given now, on the pick)
+		var res: Dictionary = await claim.call(pack)
+		if res.is_empty():
+			close()
+			return
+		pack = String(res.pack)
+		got = res.got
 	_head.text = tr("Your pack")
-	# (the picked card holds the pack the rules gave; the others the other two, in either order)
-	var others: Array[String] = []
-	for k: String in KINDS:
-		if k != pack:
-			others.append(k)
-	others.shuffle()
-	var j: int = 0
+	# (each card keeps its own pack; the picked one shows exactly what was given)
 	for s: int in 3:
-		var kind: String = pack if s == slot else others[j]
-		if s != slot:
-			j += 1
+		var kind: String = pack if s == slot else _kind_of[s]
 		var fresh: Control = _face(kind, got if s == slot else (contents.call(kind) if contents.is_valid() else []), s == slot)
 		fresh.visible = false
 		_cards[s].remove_child(_faces[s])
@@ -407,7 +462,7 @@ func _sound(id: StringName) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and key.keycode == KEY_ESCAPE and _close_row.visible:
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE and _x.visible:
 		get_viewport().set_input_as_handled()
 		close()
 

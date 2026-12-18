@@ -8,6 +8,7 @@ id = &"garden_house"
 display_name = "Garden house"
 category = 7
 size = Vector2i(2, 3)
+model_scale = 0.8
 models = PackedStringArray("res://assets/models/world/town_machiya_c.glb")
 cost = 150
 unlock_level = 2

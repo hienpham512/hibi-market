@@ -66,7 +66,7 @@ const TETSU_OWN_ODDS: Array[float] = [86.0, 12.5, 1.3, 0.2, 0.0]
 
 const TETSU_LEVEL_COST: Array[int] = [0, 0, 800, 2000]  # (to level 2, to level 3)
 const TETSU_NIGHT_FOX: int = 30
-const TETSU_NIGHT_ITEMS: Dictionary = {"wood": 20, "plank": 10, "rope": 10, "iron_ore": 10, "chochin_lantern": 2}
+const TETSU_NIGHT_ITEMS: Dictionary = {"wood": 20, "plank": 10, "rope": 10, "iron_ore": 10, "candle": 2}  # (D1050: candles, not shop-made lanterns)
 
 
 static func tetsu_at_work(state: GameState, part: String) -> bool:
@@ -331,9 +331,12 @@ func _deed_request(_r: BackendRequest) -> BackendResult:
 	game.spend("land", price.x)
 	for id: Variant in DEED_ITEMS:
 		game.add_item(StringName(String(id)), -int(DEED_ITEMS[id]))
-	game.deed_order = {"ready": game.now() + DEED_WAIT}
+	# D1016 (the owner: "this request is instant: remove the waiting"): the deed is sealed at once, into the storehouse
+	# (a deed already being drawn up on an older save is still collected as before)
+	game.add_item(&"land_deed", 1)
+	game.record(&"deed_issued")
 	game.notify()
-	return BackendResult.accept("", {"ready": int(game.deed_order.ready)})
+	return BackendResult.accept("", {"item": "land_deed", "count": 1})
 
 
 func _deed_collect(_r: BackendRequest) -> BackendResult:

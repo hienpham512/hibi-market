@@ -59,6 +59,7 @@ const ANIMAL_GOODS: Dictionary = {"white_hare": "hare", "serow": "wool", "macaqu
 const CHEST_GOODS: Array = [["wood", 15, 30], ["stone", 15, 30], ["plank", 6, 12], ["nail", 6, 12], ["rope", 6, 12],
 	["iron_ore", 6, 12], ["clay", 8, 16]]
 ## A Mountain permit at the town hall (like a land deed: D712).
+const HAUL: float = 1.5  # (D1073: a cleared object's haul, half as much again: nearer the forest's rate)
 const PERMIT_COINS: int = 1500
 const PERMIT_KOKORO: int = 6
 const PERMIT_ITEMS: Dictionary = {"plank": 10, "rope": 6, "stone": 12}
@@ -212,7 +213,8 @@ static func _m(state: GameState) -> Dictionary:
 
 
 static func is_open(state: GameState, area: int) -> bool:
-	return (_m(state).get("open", []) as Array).has(area)
+	# (D1063: by value: a save's numbers come back as 4.0, and [4.0].has(4) is false)
+	return (_m(state).get("open", []) as Array).any(func(v: Variant) -> bool: return int(v) == area)
 
 
 static func is_cleared(state: GameState, area: int, index: int) -> bool:
@@ -244,6 +246,13 @@ static func area_done(state: GameState, area: int) -> bool:
 	return progress(state, area) >= 1.0
 
 
+## D1070 (the owner: "only open the next area of the mountain when the one before is fully cleared: rocks, trees,
+## animals, brush, herbs, clay…"; D847 had let any area beside an open one open): every object of it cleared and its
+## animal caught (once).
+static func area_complete(state: GameState, area: int) -> bool:
+	return area_done(state, area) and (_m(state).get("caught", {}) as Dictionary).has(str(area))
+
+
 static func chest_shown(state: GameState, area: int) -> bool:
 	return is_cleared(state, area, chest_under(area)) and not (_m(state).get("chest", {}) as Dictionary).has(str(area))
 
@@ -261,6 +270,8 @@ static func animal_out(state: GameState, area: int) -> bool:
 static func openable(state: GameState) -> Array[int]:
 	var out: Array[int] = []
 	for a: Variant in _m(state).get("open", []):
+		if not area_complete(state, int(a)):  # (D1070: only beside an area cleared to the end)
+			continue
 		for n: int in neighbours(int(a)):
 			if not is_open(state, n) and not out.has(n):
 				out.append(n)
@@ -302,11 +313,24 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 	else:
 		n = mini(n, HELPER_SWINGS)
 	var key: String = "%d:%d" % [area, index]
-	var now_hits: int = int((m.hits as Dictionary).get(key, 0)) + n
+	var was_hits: int = int((m.hits as Dictionary).get(key, 0))
+	var now_hits: int = was_hits + n
 	var need: int = int(spec.swings)
+	# D1073 (the owner: "it drops materials while clearing the mountain, but much less than the forest"): bits of its
+	# main good fall as it gives way, at a quarter, half and three quarters (1-2 each), on top of the haul at the end
+	var bits: Dictionary = {}
+	var main: String = String((spec.finds[0] as Array)[0])
+	for q: float in [0.25, 0.5, 0.75]:
+		var mark: int = int(ceil(need * q))
+		if was_hits < mark and now_hits >= mark and game.items.has(StringName(main)):
+			var k0: int = 1 + absi(hash(key + str(q))) % 2
+			game.add_item(StringName(main), k0)
+			bits[main] = int(bits.get(main, 0)) + k0
 	if now_hits < need:
 		m.hits[key] = now_hits
-		return BackendResult.accept("", {"hits": now_hits, "need": need, "cleared": false})
+		if not bits.is_empty():
+			game.notify()
+		return BackendResult.accept("", {"hits": now_hits, "need": need, "cleared": false, "bits": bits})
 	(m.hits as Dictionary).erase(key)
 	m.cleared[key] = true
 	MarketRules.use_tool(game, tool)
@@ -316,7 +340,7 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 	for f: Variant in spec.finds:
 		var fa: Array = f
 		if rng.randf() <= float(fa[3]) and game.items.has(StringName(String(fa[0]))):
-			var k: int = rng.randi_range(int(fa[1]), int(fa[2]))
+			var k: int = int(round(rng.randi_range(int(fa[1]), int(fa[2])) * HAUL))  # (D1073: half as much again)
 			game.add_item(StringName(String(fa[0])), k)
 			got[String(fa[0])] = int(got.get(String(fa[0]), 0)) + k
 	game.add_xp(maxi(1, need / 40))

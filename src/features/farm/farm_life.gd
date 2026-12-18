@@ -231,6 +231,12 @@ func refresh_animals() -> void:
 			c.still_face = data.still_face
 			c.shadow_size = 0.42 * data.height_m
 			c.shown = MarketCharacter.Shown.ALWAYS
+			# D1026 (the owner: "the animals of a fenced pen must stay inside its fence"): their spots kept a body's
+			# width in from the fence, and the area they may be pushed in (Crowd keeps them in it)
+			var inner: Rect2 = area.grow(-clampf(c.shadow_size * 0.6, 0.25, 1.2))
+			if inner.size.x <= 0.1 or inner.size.y <= 0.1:
+				inner = area
+			c.set_meta(&"keep_in", inner)
 			var spots: Array[Dictionary] = []
 			var pond: Node3D = pen_model.find_child("PondArea", true, false) as Node3D if pen_model != null and is_instance_valid(pen_model) else null
 			if id == "duck_house" and pond != null:  # (D466: the ducks swim about their pond: their spots on its water)
@@ -248,7 +254,7 @@ func refresh_animals() -> void:
 				var tries: int = 0
 				while spots.size() < 7 and tries < 60:
 					tries += 1
-					var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
+					var at := Vector3(rng.randf_range(inner.position.x, inner.end.x), 0, rng.randf_range(inner.position.y, inner.end.y))
 					if _in_pond(pond, farm.to_global(at), 1.25):
 						continue
 					spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
@@ -256,7 +262,7 @@ func refresh_animals() -> void:
 					spots.push_front(spots.pop_back())
 			else:
 				for j: int in 6:
-					var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
+					var at := Vector3(rng.randf_range(inner.position.x, inner.end.x), 0, rng.randf_range(inner.position.y, inner.end.y))
 					spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
 			c.position = spots[0].go
 			farm.add_child(c)

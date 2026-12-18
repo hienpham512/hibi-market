@@ -15,6 +15,6 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 3
 icon = "catalog_daruma_stand_a"
 on_water = false
-sits_on = PackedStringArray("ground", "path", "counter")
+sits_on = PackedStringArray("ground", "counter")
 base = Vector2(1.42, 0.76)
 tags = PackedStringArray("festive")

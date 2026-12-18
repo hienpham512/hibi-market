@@ -105,6 +105,38 @@ func test_every_ingredient_can_be_got() -> void:
 	assert_true(missing.is_empty(), "every ingredient has a source: missing " + ", ".join(missing))
 
 
+## D1050 (the owner: "for the upgrades' needs, never anything made at a shop: Tetsu's night fishing asked for paper
+## lanterns, which can't be stored"): a good made only at a shop as it is bought (a stall recipe, no workshop one) is
+## never asked for by a recipe, Tetsu's night fishing or an island place's restoration.
+func test_nothing_asks_for_a_shop_made_good() -> void:
+	_setup()
+	var shop_only: Dictionary = {}
+	var workshop_made: Dictionary = {}
+	for r: RecipeData in game.recipes.values():
+		if r.stall != &"":
+			shop_only[String(r.output)] = true
+		if r.workshop != &"":
+			workshop_made[String(r.output)] = true
+	for id: Variant in workshop_made:
+		shop_only.erase(id)
+	var bad: PackedStringArray = []
+	for r: RecipeData in game.recipes.values():
+		for id: Variant in r.inputs:
+			if shop_only.has(String(id)):
+				bad.append("recipe %s: %s" % [r.id, id])
+	for id: Variant in TownServices.TETSU_NIGHT_ITEMS:
+		if shop_only.has(String(id)):
+			bad.append("Tetsu's night fishing: %s" % id)
+	for f: String in DirAccess.get_files_at("res://data/island/places"):
+		var place := load("res://data/island/places/" + f.trim_suffix(".remap")) as IslandPlaceData
+		if place == null:
+			continue
+		for id: Variant in place.items:
+			if shop_only.has(String(id)):
+				bad.append("island %s: %s" % [f, id])
+	assert_true(bad.is_empty(), "nothing asks for a shop-made good: " + ", ".join(bad))
+
+
 func test_upgrades_climb() -> void:
 	var last: int = 0
 	for lv: int in range(1, 8):

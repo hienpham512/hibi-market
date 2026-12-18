@@ -19,9 +19,8 @@ func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.1, 0.07, 0.04, 0.2)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			_close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	add_child(shade)
 	var card: UiPanel = UiPanel.make(&"sheet", Vector4(28, 16, 28, 18))
 	card.anchor_left = 0.5
@@ -65,11 +64,7 @@ func _ready() -> void:
 		report_pressed.emit()
 		_close())
 	buttons.add_child(see)
-	var got: Button = UiStyle.night_button(tr("Got it"), 13)
-	got.name = "GotIt"
-	got.custom_minimum_size = Vector2(120, 38)
-	got.pressed.connect(_close)
-	buttons.add_child(got)
+	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	col.add_child(buttons)
 	UiMotion.pop_in(card, 0.8)
 
@@ -89,7 +84,7 @@ func _fact(label: String, value: String, colour: Color) -> VBoxContainer:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo:
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
 		get_viewport().set_input_as_handled()
 		_close()
 

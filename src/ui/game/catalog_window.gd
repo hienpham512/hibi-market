@@ -68,9 +68,8 @@ func _ready() -> void:
 	shade.stretch_mode = TextureRect.STRETCH_SCALE
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			close())
+	# (D1011, the owner: "a pop-up closes only with its close button or Esc, not a click outside": the shade only
+	# blocks the world)
 	root.add_child(shade)
 	var sheet: UiPanel = UiPanel.make(&"sheet", Vector4(20, 16, 20, 18))
 	# D494 (the owner: "improve all the windows, clear and professional"): the sheet nearly solid, so the HUD and the
@@ -195,6 +194,12 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: show_tab(index))
 		side.add_child(b)
 		_tab_buttons.append(b)
+		if tabs[i].size() > 4 and (tabs[i][4] as Callable).is_valid():
+			# D1028 (the owner: "why doesn't the stall show the staff's status and number any more?"): a tab's tag, its
+			# number and line icons drawn by the tab button itself at its right (no nodes inside it: D1005's crash)
+			var tag_of: Callable = tabs[i][4]
+			var tab_b: Button = b
+			b.draw.connect(func() -> void: _draw_tag(tab_b, tag_of.call()))
 		var dot := Panel.new()  # (a small warm dot at the tab's icon: something to deliver or claim there)
 		dot.name = "Notice"
 		var st := StyleBoxFlat.new()
@@ -285,10 +290,44 @@ func _process(delta: float) -> void:
 
 
 ## Polish-03 #31: each section's dot from its notice (shown while it says true).
+## D1028: the tag drawn on its tab: the number in its colour, then its icons, at the tab's right.
+func _draw_tag(b: Button, spec: Dictionary) -> void:
+	if spec.is_empty():
+		return
+	var colour: Color = spec.get("colour", Color.WHITE)
+	var font: Font = b.get_theme_font(&"font")
+	var fs: int = 13
+	var x: float = b.size.x - 10.0
+	var icons: Array = spec.get("icons", [])
+	for k: int in range(icons.size() - 1, -1, -1):
+		var tex: Texture2D = Icons.line_texture(String(icons[k]))
+		if tex == null:
+			continue
+		x -= 18.0
+		b.draw_texture_rect(tex, Rect2(Vector2(x, (b.size.y - 18.0) * 0.5), Vector2(18, 18)), false, colour)
+		x -= 2.0
+	var text: String = str(int(spec.get("n", 0)))
+	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	x -= w + 2.0
+	# (D1030: never over the tab's own name: its words end here)
+	var words_end: float = 10.0 + 22.0 + 8.0 + font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size(&"font_size")).x
+	if x < words_end + 4.0:
+		return
+	var base: float = (b.size.y + font.get_ascent(fs) - font.get_descent(fs)) * 0.5
+	b.draw_string_outline(font, Vector2(x, base), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.08, 0.06, 0.12))
+	b.draw_string(font, Vector2(x, base), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, colour)
+
+
 func _update_dots() -> void:
 	for i: int in mini(tabs.size(), _tab_dots.size()):
 		var entry: Array = tabs[i]
 		(_tab_dots[i] as Control).visible = entry.size() > 3 and (entry[3] as Callable).is_valid() and bool((entry[3] as Callable).call())
+		if entry.size() > 4 and (entry[4] as Callable).is_valid() and i < _tab_buttons.size():  # (D1028: its tag again)
+			var sig: String = var_to_str((entry[4] as Callable).call())
+			var tb: Button = _tab_buttons[i]
+			if String(tb.get_meta(&"tag_sig", "")) != sig:
+				tb.set_meta(&"tag_sig", sig)
+				tb.queue_redraw()
 
 
 ## Rebuilt only when what it shows changed (no blinking: D79's lesson).

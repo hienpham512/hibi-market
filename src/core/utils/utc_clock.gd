@@ -22,7 +22,18 @@ static func set_shared(clock: UtcClock) -> void:
 	_shared = clock
 
 
+## D1053 (the owner: "the game must stop completely while it is closed: every timer and cooldown"): the seconds the
+## game has spent closed, summed (GameState.closed_total, set on load). The game's time is the real time less them, so
+## every timer (start + duration, compared with now) stands still while the game is closed and goes on after.
+static var closed_seconds: int = 0
+
+
 func now() -> int:
+	return int(Time.get_unix_time_from_system()) - closed_seconds
+
+
+## The real UTC now, not paused (only for measuring how long the game was closed).
+static func real_now() -> int:
 	return int(Time.get_unix_time_from_system())
 
 

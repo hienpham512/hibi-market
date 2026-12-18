@@ -18,6 +18,16 @@ var bug: bool = false
 var roam: float = 0.0              # (alone: how far it wanders from home, metres; 0 stays)
 var ground: Callable               # (alone: height of the ground at (x, z), world)
 var walk_speed: float = 0.5
+## D1055 (the owner: "in the forest and on the mountain the animals move about, not just stand; never through each
+## other; caught one by one, they run (not teleport), into a cave means it got away; a bug jumps to another tree"):
+## how far from the camera it still moves (wild animals: the whole view), and the run and flight the chase uses.
+var near: float = NEAR
+signal ran                          # (a run or a flight has ended where it was going)
+var _run_to: Vector3 = Vector3.INF
+var _run_speed: float = 0.0
+var _origin: Vector3                # (where it lived first: back there when it returns after being caught)
+const GAP: float = 1.6              # (wild animals keep this far apart, metres)
+static var _loose: Array = []       # (the wild animals wandering on their own, to keep apart)
 var _head: Node3D
 var _tail: Node3D
 var _legs: Array[Node3D] = []
@@ -85,6 +95,7 @@ func setup(m: Node3D, ch: MarketCharacter = null) -> void:
 	bug = _legs.is_empty() and not _wings.is_empty()
 	_model_y = m.position.y
 	_home = (ch if ch != null else m).global_position if m.is_inside_tree() else m.position
+	_origin = _home
 	_target = _home
 	_t = randf() * 10.0
 	_left = randf_range(1.0, 5.0)
@@ -101,13 +112,17 @@ func _ready() -> void:
 		if not model.is_inside_tree():
 			await model.tree_entered
 		_home = (character if character != null else model).global_position
+		_origin = _home
+	if character == null and roam > 0.0:
+		_loose.append(self)
+		tree_exiting.connect(func() -> void: _loose.erase(self))
 
 
 func _process(delta: float) -> void:
 	if model == null or not is_instance_valid(model) or not model.is_visible_in_tree():
 		return
 	var cam: Camera3D = model.get_viewport().get_camera_3d()
-	var far: bool = cam != null and cam.global_position.distance_to(model.global_position) > NEAR
+	var far: bool = cam != null and cam.global_position.distance_to(model.global_position) > near
 	if _player != null:  # (off screen or far: its actions wait, costing nothing)
 		_player.speed_scale = 0.0 if (not _seen or far) else _player.speed_scale
 	if not _seen:
@@ -118,8 +133,11 @@ func _process(delta: float) -> void:
 	var moving: bool = false
 	if character != null:
 		moving = character.state == &"walk"
+	elif _run_to != Vector3.INF:  # (D1055: running from the player, or a bug flying to another tree)
+		moving = _run(delta)
 	elif roam > 0.0:
 		moving = _roam(delta)
+		_keep_apart(delta)
 	if _player != null:
 		_act(moving, delta)
 		return
@@ -139,10 +157,10 @@ func _act(moving: bool, delta: float) -> void:
 	var want: StringName = &"walk"
 	var speed: float = 1.0
 	if moving:
-		var pace: float = walk_speed
+		var pace: float = _run_speed if _run_to != Vector3.INF else walk_speed
 		if character != null and "speed" in character:
 			pace = float(character.get("speed"))
-		speed = clampf(pace / WALK_SPEED_AT_1, 0.6, 2.2)
+		speed = clampf(pace / WALK_SPEED_AT_1, 0.6, 2.2 if _run_to == Vector3.INF else 4.0)
 	else:
 		_left -= delta
 		if _left <= 0.0:
@@ -173,19 +191,117 @@ func _roam(delta: float) -> bool:
 	return true
 
 
+## D1055: it runs (or a bug flies, in an arc) to `to` at `speed` m/s; `ran` when it is there, which becomes its home.
+func run_to(to: Vector3, speed: float) -> void:
+	_run_to = to
+	_run_speed = speed
+	_sleep = 0.0
+	_state = &"walk"
+	_fly_from = model.global_position
+	_fly_t = 0.0
+
+
+var _fly_from: Vector3
+var _fly_t: float = 0.0
+
+
+func _run(delta: float) -> bool:
+	var at: Vector3 = model.global_position
+	if bug:  # (a flight: an arc from tree to tree, wings beating hard)
+		var length: float = maxf(0.1, _fly_from.distance_to(_run_to))
+		_fly_t = minf(1.0, _fly_t + delta * _run_speed / length)
+		var p: Vector3 = _fly_from.lerp(_run_to, _fly_t) + Vector3.UP * sin(_fly_t * PI) * minf(2.5, length * 0.35)
+		var dir: Vector3 = Vector3(_run_to.x - _fly_from.x, 0, _run_to.z - _fly_from.z)
+		if dir.length() > 0.01:
+			model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-delta * 8.0))
+		model.global_position = p
+		_wing_pose(delta, 1.0)
+		if _fly_t >= 1.0:
+			_arrive()
+		return true
+	var to: Vector3 = Vector3(_run_to.x - at.x, 0, _run_to.z - at.z)
+	if to.length() < 0.15:
+		_arrive()
+		return false
+	var p2: Vector3 = at + to.normalized() * minf(_run_speed * delta, to.length())
+	if ground.is_valid():
+		p2.y = float(ground.call(p2.x, p2.z))
+	model.global_position = p2
+	model.rotation.y = lerp_angle(model.rotation.y, atan2(to.x, to.z), 1.0 - exp(-delta * 10.0))
+	return true
+
+
+func _arrive() -> void:
+	_home = _run_to
+	_target = _home
+	_run_to = Vector3.INF
+	_state = &"look"
+	_left = randf_range(1.5, 3.0)
+	if bug:
+		_model_y = model.position.y
+	ran.emit()
+
+
+## D1055: back where it first lived (a caught or escaped animal returns there when its spot grows back).
+func go_home() -> void:
+	_run_to = Vector3.INF
+	_home = _origin
+	_target = _origin
+	if model != null and model.is_inside_tree():
+		model.global_position = _origin
+		if bug:
+			_model_y = model.position.y
+
+
+## D1055 (the owner: "never through each other"): wild animals near one another step apart, and a new wandering spot
+## is never right by another.
+func _keep_apart(delta: float) -> void:
+	var at: Vector3 = model.global_position
+	var push := Vector3.ZERO
+	for o: Variant in _loose:
+		var other := o as AnimalMotion
+		if other == null or other == self or not is_instance_valid(other) or other.model == null or not is_instance_valid(other.model) \
+				or not other.model.is_visible_in_tree():
+			continue
+		var d := Vector3(at.x - other.model.global_position.x, 0, at.z - other.model.global_position.z)
+		if d.length() < GAP:
+			push += (d.normalized() if d.length() > 0.01 else Vector3(randf() - 0.5, 0, randf() - 0.5).normalized()) * (GAP - d.length())
+	if push.length() > 0.001:
+		var p: Vector3 = at + push.limit_length(1.0) * delta * 2.0
+		if ground.is_valid():
+			p.y = float(ground.call(p.x, p.z))
+		model.global_position = p
+
+
+func _crowded(p: Vector3) -> bool:
+	for o: Variant in _loose:
+		var other := o as AnimalMotion
+		if other != null and other != self and is_instance_valid(other) and other.model != null and is_instance_valid(other.model):
+			if Vector2(p.x - other.model.global_position.x, p.z - other.model.global_position.z).length() < GAP:
+				return true
+	return false
+
+
 func _pick_state() -> void:
 	if bug:
 		_state = [&"look", &"hop", &"look"][randi() % 3]
 		_left = randf_range(1.5, 4.0)
 		return
-	if roam > 0.0 and randf() < 0.4 and _sleep < 0.1:
-		var a: float = randf() * TAU
-		var r: float = randf_range(0.4, roam)
-		_target = _home + Vector3(cos(a) * r, 0, sin(a) * r)
+	if roam > 0.0 and randf() < 0.75 and _sleep < 0.1:  # (D1055: wandering more often, never onto another; D1061: more)
+		for _try: int in 6:
+			var a: float = randf() * TAU
+			var r: float = randf_range(0.6, roam)
+			_target = _home + Vector3(cos(a) * r, 0, sin(a) * r)
+			if not _crowded(_target):
+				break
 		_state = &"walk"
 		return
 	_state = STATES[randi() % STATES.size()]
+	if roam > 0.0 and _state == &"sleep" and randf() < 0.6:  # (D1061: a wild one in the open rarely naps)
+		_state = &"look"
 	_left = randf_range(6.0, 14.0) if _state == &"sleep" else randf_range(2.5, 7.0)
+	if roam > 0.0:  # (D1061: shorter pauses between its walks)
+		_left = randf_range(4.0, 8.0) if _state == &"sleep" else randf_range(1.2, 3.5)
 
 
 func _walk(delta: float) -> void:

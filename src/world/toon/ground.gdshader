@@ -57,6 +57,10 @@ uniform float hole_yaw[4];
 uniform int hole_count = 0;
 uniform sampler2D lawn : source_color, filter_linear_mipmap, repeat_enable;
 uniform float lawn_tile = 1.5;
+// D993 (the owner: "the grass ground's colour is too dark: find a better colour that fits"): the lawn's brightness
+// (it was darkened to 0.74 on top of its patches) and a tint toward a fresh, sunlit green
+uniform float lawn_gain = 1.3;
+uniform vec3 lawn_tint = vec3(1.0, 1.12, 0.84);
 
 varying vec3 world_pos;
 varying vec3 world_normal;
@@ -180,8 +184,8 @@ void fragment() {
 			vec2 q = p.xz / lawn_tile;
 			vec2 r = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p.xz / (lawn_tile * 2.3) + vec2(0.37, 0.71);
 			vec3 l = mix(texture(lawn, q).rgb, texture(lawn, r).rgb, 0.45);
-			l = mix(l, vec3(dot(l, vec3(0.3, 0.55, 0.15))), 0.18);  // (a touch less vivid)
-			grass = l * mix(0.7, 1.0, smoothstep(0.25, 0.8, patches)) * (0.86 + 0.22 * fbm(p * 0.7)) * 0.74;
+			l = mix(l, vec3(dot(l, vec3(0.3, 0.55, 0.15))), 0.08);  // (a touch less vivid)
+			grass = l * lawn_tint * mix(0.78, 1.0, smoothstep(0.25, 0.8, patches)) * (0.88 + 0.2 * fbm(p * 0.7)) * lawn_gain;
 		}
 	}
 	vec2 d = (p.xz - plaza.xy) / plaza.zw;

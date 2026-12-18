@@ -79,13 +79,14 @@ func test_chest_animal_next_area() -> void:
 	assert_true(_ask(&"mountain_chest", {"area": a}).accepted and game.count(&"wood") > wood, "a lot of materials")
 	assert_eq(_ask(&"mountain_chest", {"area": a}).error, &"not_ready", "once")
 	assert_eq(_ask(&"mountain_open", {"area": 0}).error, &"bad_request", "the next only beside an open area (D847)")
-	assert_true(MountainClear.openable(game).has(1), "beside the open one, even before it is cleared (D847)")
+	assert_true(not MountainClear.openable(game).has(1), "D1070: not until the area beside it is cleared to the end")
 	for o: Dictionary in MountainClear.objects(a):
 		if not MountainClear.is_cleared(game, a, int(o.i)):
 			_clear(a, int(o.i))
 		if MountainClear.progress(game, a) >= 0.5 and MountainClear.animal_out(game, a):
 			assert_true(_ask(&"mountain_catch", {"area": a}).accepted, "the area's rare animal, caught")
 	assert_true(MountainClear.area_done(game, a), "the whole area cleared")
+	assert_true(MountainClear.area_complete(game, a), "and its animal caught: complete (D1070)")
 	assert_true(MountainClear.openable(game).has(1), "its neighbours can open")
 	assert_eq(_ask(&"mountain_open", {"area": 1}).error, &"needs_permit", "a Mountain permit first")
 	assert_true(_ask(&"permit_request", {}).accepted, "asked for at the town hall")

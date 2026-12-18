@@ -46,3 +46,17 @@ func test_a_new_list_for_a_price() -> void:
 	game.day_orders["claimed"] = true
 	assert_true(int(DailyOrders.again_price(game).coins) > int(price.coins), "the next costs more")
 	UtcClock.set_shared(null)
+
+
+## D1085 (the owner: "the cards must be real: the one chosen after the shuffle opens as the right one"): the card the
+## player picks is the pack given: a chapter's pack picked as "grand" is the grand one (its land deed in it).
+func test_the_picked_card_is_the_pack_given() -> void:
+	_setup()
+	game.chapter_packs["3"] = "waiting"
+	var r: BackendResult = _ask(&"chapter_pack", {"chapter": 3, "pick": "grand"})
+	assert_true(r.accepted, "claimed")
+	assert_eq(String(r.data.pack), "grand", "the card picked: grand")
+	assert_true((r.data.items as Dictionary).has("land_deed"), "with what a grand pack holds")
+	game.chapter_packs["4"] = "waiting"
+	assert_eq(String(_ask(&"chapter_pack", {"chapter": 4, "pick": "normal"}).data.pack), "normal", "the card picked: normal")
+	game.free()

@@ -959,38 +959,197 @@ def bush_tea_a():
     return finish("bush_tea_a", WORLD)
 
 
+def _banana_leaf(name, base, d, length, width, lift, droop, rnd, tears, pal, mat, age=0.0, petiole=0.35):
+    """One banana leaf (D1100): a petiole out of the crown, then a long oblong blade on a pale midrib that arches up and
+    droops at its tip, its halves folded up a little from the rib, the wind's tears cutting it across into ribbons
+    (`tears` per side), each ribbon hanging a little. Both faces built (seen from below too). `age` 0 green .. 1 dried
+    brown. Vertex colours: `pal` (shade, leaf, light, sun) from below to the sunlit top, the rib pale, torn edges and old
+    leaves yellowing."""
+    d = Vector((d.x, d.y, 0.0)).normalized()
+    side = Vector((-d.y, d.x, 0.0))
+    up = Vector((0, 0, 1))
+
+    rise = petiole * 1.1  # (the petiole climbs steeply out of the crown, as a banana's do)
+
+    def rib(s):  # (the midrib's point at s 0..1 along the blade, after the petiole)
+        return base + d * (petiole * 0.55 + length * s) + up * (rise + lift * math.sin(math.pi * min(1.0, s * 1.4) * 0.5) - droop * s * s)
+
+    def width_at(s):
+        return width * (math.sin(math.pi * min(1.0, s * 1.05)) ** 0.45) * (1.0 - 0.15 * s)
+
+    # (the petiole: a thick channelled stalk from the crown to the blade)
+    p_end = rib(0.0)
+    stalk = tube(name + "Pet", [tuple(base), tuple(base + d * petiole * 0.15 + up * rise * 0.6), tuple(p_end)],
+                 [0.045, 0.035, 0.026], mat, ring=6, per=4)
+    obj = _new(name)
+    bm = bmesh.new()
+    n_s = 26
+    cuts = {sgn: sorted(rnd.uniform(0.1, 0.92) for _ in range(tears)) for sgn in (-1, 1)}
+    meta = {}
+    for sgn in (-1, 1):
+        edges = [0.0] + cuts[sgn] + [1.0]
+        for k_i in range(len(edges) - 1):
+            s0, s1 = edges[k_i], edges[k_i + 1]
+            if s1 - s0 < 0.02:
+                continue
+            gap = 0.006 if k_i > 0 else 0.0
+            hang = rnd.uniform(0.0, 0.09) * (1 if tears else 0)  # (a torn ribbon droops on its own)
+            steps = max(2, int((s1 - s0) * n_s))
+            rows = []
+            for i in range(steps + 1):
+                s_ = s0 + gap + (s1 - s0 - gap * 2) * i / steps
+                m = rib(s_)
+                row = []
+                for j in range(5):  # (rib to edge)
+                    u = j / 4
+                    w = width_at(s_) * u
+                    v = m + side * sgn * w + up * (0.10 * width * u - (0.16 + hang) * width * u * u)
+                    v = v - d * (0.04 * width * u * u)  # (the edge swept back a touch, as the veins run)
+                    vert = bm.verts.new(v)
+                    meta[vert] = (s_, u, k_i > 0 or k_i < len(edges) - 2)
+                    row.append(vert)
+                rows.append(row)
+            for r0, r1 in zip(rows, rows[1:]):
+                for j in range(4):
+                    q = [r0[j], r0[j + 1], r1[j + 1], r1[j]] if sgn > 0 else [r0[j], r1[j], r1[j + 1], r0[j + 1]]
+                    bm.faces.new(q)
+    top_faces = list(bm.faces)
+    dup = bmesh.ops.duplicate(bm, geom=top_faces)  # (its underside: the same blade, its faces turned the other way)
+    bmesh.ops.reverse_faces(bm, faces=[g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)])
+    for old, new_v in dup["vert_map"].items():
+        if old in meta:
+            meta[new_v] = meta[old]
+    for f in bm.faces:
+        f.smooth = True
+    bm.verts.index_update()
+    vmeta = {v.index: meta[v] for v in bm.verts if v in meta}
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(vcol_mat("BananaLeaf"))
+    yellow = (0.80, 0.74, 0.30)
+    brown = (0.52, 0.38, 0.20)
+    me = obj.data
+    attr = me.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
+    nrm = [Vector(n.vector) for n in me.corner_normals]
+    tone = rnd.uniform(-0.06, 0.06)  # (each leaf its own shade)
+    for li, loop in enumerate(me.loops):
+        s_, u, torn = vmeta.get(loop.vertex_index, (0.5, 0.5, False))
+        n = nrm[li]
+        light = 0.5 + 0.5 * n.z
+        vein = 0.04 * math.sin(s_ * 140.0 + u * 3.0)  # (the fine side veins, faint lines across)
+        c = ramp(pal, 0.2 + 0.5 * light + 0.15 * (1 - u) + tone + vein)
+        if u < 0.08:  # (the pale midrib)
+            c = tuple(c[i] * 0.4 + (0.78, 0.84, 0.50)[i] * 0.6 for i in range(3))
+        edge = max(0.0, u - 0.82) / 0.18
+        tip = max(0.0, s_ - 0.85) / 0.15
+        dry = max(age, 0.35 * edge * (0.5 if torn else 0.2) + 0.3 * tip * age + 0.12 * edge)
+        if dry > 0:
+            to = yellow if age < 0.6 else brown
+            c = tuple(c[i] * (1 - min(1.0, dry)) + to[i] * min(1.0, dry) for i in range(3))
+        attr.data[li].color_srgb = (c[0], c[1], c[2], 1.0)
+    me.color_attributes.active_color = attr
+    return obj, stalk
+
+
 def plant_banana_a():
-    """A bashō (banana plant): a fleshy trunk of sheathing leaf bases, great paddle leaves torn into strips by the
-    wind, a hanging bunch of green-yellow bananas under its purple flower bud."""
+    """D1100 (the owner: "redraw the banana tree, it does not look like one: make it look real"): a bashō as it grows: a
+    thick soft pseudostem of wrapped leaf sheaths (green, streaked and blotched brown, old sheaths peeling dry at its
+    foot), a crown of great oblong paddle leaves on pale midribs, arching out and drooping, torn across into ribbons by
+    the wind; a young leaf still rolled upright in the middle; old leaves yellowed and brown, hanging down the stem; the
+    fruit stalk arching out of the crown and hanging, its hands of five-sided curved bananas turned up in tiers, the bare
+    stalk below them and the purple heart (the flower bud) at its end; a sucker at its foot."""
     k.reset()
     rnd = random.Random(235)
-    foot(rnd, 0.9, ferns=2)
-    stem = k.mat("BananaStem", (0.46, 0.58, 0.30))
-    tube("Stem", [(0, 0, 0), (0.03, 0, 0.9), (0.0, 0.02, 1.8)], [0.16, 0.13, 0.1], stem, ring=12)
-    leaf_mat = k.mat("BananaLeaf", (0.36, 0.60, 0.24))
-    for i in range(7):  # (the paddle leaves: a midrib, then the torn blade in strips along it)
-        a = i / 7 * math.tau + rnd.uniform(-0.2, 0.2)
-        d = Vector((math.cos(a), math.sin(a), 0.0))
-        base = Vector((0, 0, 1.7 + rnd.uniform(-0.1, 0.1)))
-        tip = base + d * rnd.uniform(1.2, 1.6) + Vector((0, 0, rnd.uniform(0.2, 0.6)))
-        mid = base.lerp(tip, 0.5) + Vector((0, 0, 0.25))
-        tube(f"Rib{i}", [tuple(base), tuple(mid), tuple(tip)], [0.025, 0.015, 0.004], stem, ring=6, per=4)
-        side = Vector((-d.y, d.x, 0.0))
-        for j in range(9):  # (each strip its own width and droop)
-            t = 0.15 + j * 0.09
-            p = base.lerp(mid, t * 2) if t < 0.5 else mid.lerp(tip, (t - 0.5) * 2)
-            for sgn in (-1, 1):
-                w = 0.32 * math.sin(math.pi * t) * rnd.uniform(0.8, 1.1)
-                e = p + side * sgn * w + Vector((0, 0, -0.12 * rnd.uniform(0.5, 1.2)))
-                tube(f"Strip{i}_{j}_{sgn}", [tuple(p), tuple(p.lerp(e, 0.5) + Vector((0, 0, 0.03))), tuple(e)], [0.03, 0.035, 0.015],
-                     leaf_mat, ring=4, per=2, flare=0.0)
-    for b in range(10):  # (the bunch: hands of curved fruit round a hanging stalk)
-        z = 1.35 - b * 0.04
-        a = b * 2.4
-        tube(f"Fruit{b}", [(0.25 + math.cos(a) * 0.06, math.sin(a) * 0.06, z), (0.25 + math.cos(a) * 0.14, math.sin(a) * 0.14, z + 0.12)],
-             [0.025, 0.016], k.mat("Banana", (0.80, 0.82, 0.30)), ring=6, per=2)
-    k.blob("Bud", (0.07, 0.07, 0.12), (0.26, 0, 0.9), k.mat("BananaBud", (0.46, 0.18, 0.30)), subdiv=2)
-    tube("Stalk", [(0.1, 0, 1.6), (0.25, 0, 1.4), (0.26, 0, 0.95)], [0.03, 0.025, 0.02], stem, ring=6)
+    foot(rnd, 0.95, ferns=1)
+    leaf_pal = ((0.10, 0.26, 0.10), (0.20, 0.44, 0.14), (0.34, 0.58, 0.18), (0.56, 0.76, 0.28))
+    sheath = vcol_mat("BananaStem")
+    top = Vector((0.06, 0.02, 2.05))
+    stem = tube("Stem", [(0, 0, 0), (0.02, 0.0, 0.7), (0.05, 0.01, 1.4), tuple(top)], [0.21, 0.18, 0.15, 0.12], sheath,
+                ring=16, per=6, flare=0.25, lobes=6, seed=1.3)
+
+    def stem_colour(p, n):  # (green sheaths, brown streaks running up them, darker blotches, lighter towards the top)
+        a = math.atan2(p.y, p.x)
+        streak = 0.5 + 0.5 * math.sin(a * 9 + p.z * 1.7)
+        blot = noise.noise(Vector((p.x * 9, p.y * 9, p.z * 3)))
+        c = ramp(((0.24, 0.30, 0.14), (0.38, 0.48, 0.20), (0.52, 0.62, 0.28), (0.66, 0.74, 0.36)), 0.3 + 0.35 * (p.z / 2.0) + 0.2 * n.z)
+        b = max(0.0, streak - 0.78) * 2.5 + max(0.0, blot - 0.25) * 1.2 + max(0.0, 0.5 - p.z) * 0.6
+        b = min(0.75, b)
+        return tuple(c[i] * (1 - b) + (0.36, 0.25, 0.16)[i] * b for i in range(3))
+    paint(stem, stem_colour)
+    dry_mat = k.mat("BananaDry", (0.55, 0.42, 0.26))
+    for i in range(5):  # (old sheaths peeling off low on the stem, dry)
+        a = rnd.uniform(0, math.tau)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        z = rnd.uniform(0.15, 0.9)
+        r = 0.19 - z * 0.03
+        tube(f"Peel{i}", [tuple(d * r + Vector((0, 0, z + 0.35))), tuple(d * (r + 0.04) + Vector((0, 0, z + 0.12))),
+                          tuple(d * (r + 0.1) + Vector((0, 0, z - 0.08)))], [0.05, 0.045, 0.02], dry_mat, ring=5, per=3)
+    stalk_mat = vcol_mat("BananaStalk")
+    stalks = []
+    # (the crown: mature leaves all round, arching; the two newest steeper; the oldest hanging, dried)
+    n = 9
+    for i in range(n):  # (D1100)
+        a = i * 2.39996 + rnd.uniform(-0.15, 0.15)  # (a spiral, as they unroll one after another)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        if i < 2:  # (the newest: steep, short, untorn)
+            o, s = _banana_leaf(f"Leaf{i}", top + Vector((0, 0, 0.05)), d, rnd.uniform(1.0, 1.2), 0.30, 1.0, 0.35, rnd, 0,
+                                leaf_pal, stalk_mat, 0.0, petiole=0.15)
+        elif i < 8:  # (the mature ones: long, rising then arching over, torn)
+            o, s = _banana_leaf(f"Leaf{i}", top - Vector((0, 0, 0.04 * i)), d, rnd.uniform(1.6, 2.0), rnd.uniform(0.26, 0.3),
+                                rnd.uniform(0.55, 0.8), rnd.uniform(1.0, 1.4), rnd, rnd.randint(2, 6), leaf_pal, stalk_mat,
+                                0.15 if i == 7 else 0.0, petiole=rnd.uniform(0.35, 0.5))
+        else:  # (the oldest: broken at its stalk, hanging close down the stem, dried brown)
+            o, s = _banana_leaf(f"Leaf{i}", top - Vector((0, 0, 0.35)) + d * 0.12, d, 0.95, 0.16, -0.5, 0.4, rnd,
+                                3, leaf_pal, stalk_mat, 0.9, petiole=0.02)
+        stalks.append(s)
+    # (the young leaf, still rolled: a slim cone up out of the crown)
+    tube("Rolled", [tuple(top), tuple(top + Vector((0.02, 0.0, 0.35))), tuple(top + Vector((0.05, 0.02, 0.7)))],
+         [0.05, 0.035, 0.008], stalk_mat, ring=8, per=4)
+    stalks.append(bpy.data.objects["Rolled"])
+    for o in stalks:
+        paint(o, lambda p, nn: ramp(((0.26, 0.40, 0.16), (0.40, 0.56, 0.22), (0.56, 0.70, 0.30), (0.72, 0.82, 0.42)), 0.4 + 0.4 * nn.z))
+    # (the fruit: the stalk arches out of the crown and hangs; hands of bananas up it, turned up; the bare stalk; the heart)
+    out = Vector((math.cos(-1.9), math.sin(-1.9), 0))  # (towards the front, -Y, where the camera mostly is)
+    hang = top + out * 0.6 + Vector((0, 0, -0.2))
+    path = [tuple(top - Vector((0, 0, 0.1))), tuple(top + out * 0.42 + Vector((0, 0, 0.06))), tuple(hang),
+            tuple(hang + out * 0.03 + Vector((0, 0, -0.7))), tuple(hang + out * 0.04 + Vector((0, 0, -1.15)))]
+    tube("FruitStalk", path, [0.045, 0.04, 0.035, 0.028, 0.022], k.mat("BananaFruitStalk", (0.42, 0.50, 0.22)), ring=8, per=5)
+    fruit = vcol_mat("Banana")
+    hands = 6
+    for h in range(hands):
+        z = hang.z - 0.1 - h * 0.11
+        c = Vector((hang.x + out.x * 0.01 * h, hang.y + out.y * 0.01 * h, z))
+        fingers = 11 - h
+        spread = 4.2 - h * 0.25  # (most of the way round the stalk, each hand turned on from the last: a spiral)
+        start = h * 1.3
+        for f in range(fingers):
+            a = start + spread * (f / (fingers - 1) - 0.5)
+            rd = Vector((math.cos(a), math.sin(a), 0))
+            ln = 0.24 - h * 0.015 + rnd.uniform(-0.012, 0.012)
+            pts = [tuple(c + rd * 0.03), tuple(c + rd * (0.03 + ln * 0.35) + Vector((0, 0, -0.01))),
+                   tuple(c + rd * (0.03 + ln * 0.62) + Vector((0, 0, ln * 0.25))), tuple(c + rd * (0.03 + ln * 0.75) + Vector((0, 0, ln * 0.62)))]
+            o = tube(f"Fruit{h}_{f}", pts, [0.016, 0.03, 0.029, 0.011], fruit, ring=5, per=4, twist=0.0)
+            paint(o, lambda p, nn, h=h: ramp(((0.36, 0.44, 0.12), (0.56, 0.66, 0.20), (0.72, 0.78, 0.28), (0.86, 0.86, 0.40)),
+                                               0.25 + 0.45 * (0.5 + 0.5 * nn.z) + 0.04 * (hands - h)))
+            k.blob(f"FruitTip{h}_{f}", (0.008, 0.008, 0.01), pts[-1], k.mat("BananaTip", (0.20, 0.16, 0.10)), subdiv=1)
+    heart_at = Vector(path[-1]) + Vector((0, 0, -0.12))
+    k.blob("Heart", (0.09, 0.09, 0.2), tuple(heart_at), k.mat("BananaHeart", (0.42, 0.12, 0.22)), subdiv=2)
+    for b in range(3):  # (its outer bracts, lifting)
+        a = b * 2.1
+        rd = Vector((math.cos(a), math.sin(a), 0))
+        k.blob(f"Bract{b}", (0.05, 0.012, 0.09), tuple(heart_at + rd * 0.06 + Vector((0, 0, 0.06))),
+               k.mat("BananaHeart", (0.42, 0.12, 0.22)), rot=(0.4 * rd.y, -0.4 * rd.x, a), subdiv=2)
+    # (a sucker at its foot: a short stem and three small upright leaves)
+    sb = Vector((0.42, -0.25, 0.0))
+    tube("Sucker", [tuple(sb), tuple(sb + Vector((0, 0, 0.3))), tuple(sb + Vector((0.01, 0, 0.55)))], [0.07, 0.055, 0.04], sheath,
+         ring=10, per=4)
+    paint(bpy.data.objects["Sucker"], stem_colour)
+    for i in range(3):
+        a = i * 2.1 + 0.4
+        d = Vector((math.cos(a), math.sin(a), 0))
+        o, s = _banana_leaf(f"SuckerLeaf{i}", sb + Vector((0, 0, 0.5)), d, 0.45, 0.13, 0.5, 0.15, rnd, 0, leaf_pal, stalk_mat,
+                            petiole=0.08)
+        paint(s, lambda p, nn: (0.40, 0.56, 0.22))
     return finish("plant_banana_a", WORLD)
 
 
