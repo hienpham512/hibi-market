@@ -3720,6 +3720,9 @@ msgstr "巨大妖怪"
 msgid "Giant spirits fed"
 msgstr "喂饱巨大妖怪"
 
+msgid "Giant spirits: release one now at the market"
+msgstr "巨大妖怪：现在就放到市场"
+
 msgid "Gifts"
 msgstr "礼物"
 

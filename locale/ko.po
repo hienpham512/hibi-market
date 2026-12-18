@@ -3720,6 +3720,9 @@ msgstr "거대 요괴"
 msgid "Giant spirits fed"
 msgstr "거대 요괴에게 먹인 것"
 
+msgid "Giant spirits: release one now at the market"
+msgstr "거대 요괴: 지금 시장에 풀기"
+
 msgid "Gifts"
 msgstr "선물"
 

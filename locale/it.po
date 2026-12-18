@@ -3720,6 +3720,9 @@ msgstr "Spiriti giganti"
 msgid "Giant spirits fed"
 msgstr "Spiriti giganti sfamati"
 
+msgid "Giant spirits: release one now at the market"
+msgstr "Spiriti giganti: liberane uno ora al mercato"
+
 msgid "Gifts"
 msgstr "Regali"
 

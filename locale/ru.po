@@ -3720,6 +3720,9 @@ msgstr "Духи-великаны"
 msgid "Giant spirits fed"
 msgstr "Накормлено духов-великанов"
 
+msgid "Giant spirits: release one now at the market"
+msgstr "Духи-великаны: выпустить одного на рынок сейчас"
+
 msgid "Gifts"
 msgstr "Подарки"
 

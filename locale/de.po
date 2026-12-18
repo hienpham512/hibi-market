@@ -3720,6 +3720,9 @@ msgstr "Riesengeister"
 msgid "Giant spirits fed"
 msgstr "Riesengeister gefüttert"
 
+msgid "Giant spirits: release one now at the market"
+msgstr "Riesengeister: jetzt einen auf dem Markt freilassen"
+
 msgid "Gifts"
 msgstr "Geschenke"
 

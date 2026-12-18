@@ -3720,6 +3720,9 @@ msgstr "Yêu quái khổng lồ"
 msgid "Giant spirits fed"
 msgstr "Đã cho yêu quái khổng lồ ăn"
 
+msgid "Giant spirits: release one now at the market"
+msgstr "Yêu quái khổng lồ: thả một con ra chợ ngay"
+
 msgid "Gifts"
 msgstr "Quà"
 
