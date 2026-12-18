@@ -11741,3 +11741,17 @@ animals appear near the caves".
   (group "animal"; the serow stays calmed with feed), and there are twice the forest spots.
 - Catching: an animal is never caught on its first try; then 15 % + 10 % a try (at most 60 %); it escapes 20 % a try
   after the first (bugs as before). Wild animals dash now and then (×3.5) as they roam.
+
+## D1179 — Gatherers seen where they work; the woods cleared, and gone while they grow back (18 Dec 2026)
+The owner: "the gathering helpers need to keep working while the player isn't in the forest, but every time I go to
+the forest I see them at the default place and the forest is still full of trees: fix it".
+- They did work away from the forest (their turns run from the staff tick wherever the player is), but only on the 104
+  gathering spots; the woods' own trees, rocks and plants (polish-04 #30, clearable by the player) were never theirs,
+  and a cleared one never changed on screen. Now a gatherer's rounds take those too (after the spots, nearest first
+  when seen), and a cleared woods piece is gone while it grows back and grows in from small when it returns, as a
+  spot does (forest and mountain).
+- Where a gatherer last worked is kept on their record (`last_spot`, set by the `gather` rule for the one who did
+  it); entering the forest, a working gatherer is drawn beside that spot instead of at the entrance (resting ones still
+  sit by the entrance).
+- Probe tools/smoke/d1179_gatherers.gd (the test copy, on a copy of the owner's save, restored after): from the market,
+  97 spots and 104 woods pieces cleared; in the forest the gatherer stood by his last spot and all 104 were hidden.

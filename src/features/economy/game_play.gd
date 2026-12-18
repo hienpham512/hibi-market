@@ -10578,6 +10578,22 @@ func _show_orchard(p: PlaceBase) -> void:
 			else:
 				_marker(node, "", 0.0, "")
 			continue
+		if p.place_id in [&"forest", &"mountain"] and piece.kind in [PlacePiece.Kind.TREE, PlacePiece.Kind.DECORATION] \
+				and MarketRules.forest_group(i, String(p.place_id)) != "":
+			# D1179 (the owner: "the forest is still full of trees"): a tree, rock or plant of the woods cleared by the
+			# player or a gatherer is gone while it grows back, and grows in from small when it is back, as a spot does
+			var back: bool = MarketRules.gather_left(game, gather_key(i, p.place_id)) <= 0
+			var was_back: bool = bool(node.get_meta(&"grown", true))
+			if back and not was_back:
+				node.visible = true
+				var rest_s: Vector3 = node.get_meta(&"rest_scale", node.scale)
+				node.scale = rest_s * 0.2
+				node.create_tween().tween_property(node, ^"scale", rest_s, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			elif not back and was_back:
+				node.set_meta(&"rest_scale", node.scale)
+				node.visible = false
+			node.set_meta(&"grown", back)
+			continue
 		if piece.kind != PlacePiece.Kind.ORCHARD:
 			continue
 		var key := orchard_key(i)
@@ -15763,8 +15779,8 @@ func _gatherer_turn(who: String) -> void:
 	# tool for the clearing's time, and only then is it gathered (it no longer vanishes before he gets there)
 	var seen: MarketCharacter = _forest_crew.get(who) as MarketCharacter if forest != null and forest.is_inside_tree() and place() == forest else null
 	var order: Array = []
-	for i0: int in spots.pieces.size():
-		if spots.pieces[i0].kind == PlacePiece.Kind.GATHER:
+	for i0: int in spots.pieces.size():  # (D1179, the owner: "the forest is still full of trees": the woods' own trees,
+		if spots.pieces[i0].kind == PlacePiece.Kind.GATHER or MarketRules.forest_group(i0, "forest") != "":  # rocks, plants too)
 			order.append(i0)
 	if seen != null and is_instance_valid(seen):
 		var from: Vector3 = seen.position
@@ -15777,8 +15793,6 @@ func _gatherer_turn(who: String) -> void:
 	var short: Array[String] = []
 	for pass_n: int in 2:  # (0: tools in the storehouse; 1: one bought)
 		for i: int in order:
-			if spots.pieces[i].kind != PlacePiece.Kind.GATHER:
-				continue
 			var key: String = gather_key(i, &"forest")
 			var find: ForestFindData = MarketRules.forest_find(game, key)
 			if not GatherHelper.clears(game, find) or MarketRules.gather_left(game, key) > 0:
@@ -15912,6 +15926,11 @@ func _show_forest_crew(p: PlaceBase) -> void:
 			c.model_scale = k
 			c.spirit_motion = true
 		c.position = _crew_rest(p, _forest_crew.size())
+		var last: String = String((game.staff.get(id, {}) as Dictionary).get("last_spot", ""))  # (D1179, the owner: "every time
+		var last_i: int = int(last.get_slice(":", 2)) if last.begins_with("gather:forest:") else -1  # I come, they're at the
+		if GatherHelper.status(game, id) == "" and last_i >= 0 and last_i < p.piece_nodes.size() and p.piece_nodes[last_i] != null:
+			var spot_at: Vector3 = p.piece_nodes[last_i].position  # default place": working on, where they were)
+			c.position = Vector3(spot_at.x + 1.2, p.terrain.height(spot_at.x + 1.2, spot_at.z) if p.terrain != null else 0.0, spot_at.z + 0.6)
 		p.add_child(c)
 		if not data.effects.is_empty():
 			c.add_child(SpiritEffects.from_data(data))

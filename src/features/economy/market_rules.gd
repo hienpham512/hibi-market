@@ -4352,6 +4352,9 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		game.add_item(find.tool, -1)
 	elif not use_tool(game, String(find.tool)):  # (polish-03 #15: one use of its tool)
 		return _no(StringName("needs_" + String(find.tool)))
+	var by: String = String(r.payload.get("by", ""))  # (D1179: where a gatherer last worked: seen there next time)
+	if game.staff.has(by):
+		(game.staff[by] as Dictionary)["last_spot"] = spot
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d:n" % [spot, game.now() / 60])  # (the rules decide how many, never the client)
 	var n: int = rng.randi_range(find.amount.x, find.amount.y)
