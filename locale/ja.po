@@ -540,6 +540,9 @@ msgstr "漁師です。30日雇うと昼のあいだ、この水辺で袋が12�
 msgid "A furnished room"
 msgstr "家具のある部屋"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "採集の手伝いが代わりに採集し、その分も数えられます：スタッフで農場の手伝いに「採集」の仕事を（町レベル8から）。"
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "この章の贈り物：%s を倉庫に入れました。"
 
@@ -4091,6 +4094,9 @@ msgstr "仲間で農園の手伝いを雇い、注文係の仕事を任せまし
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "漁師を雇う（「釣り」の手伝い）"
+
+msgid "Hire a gathering helper"
+msgstr "採集の手伝いを雇う"
 
 msgid "Hire a seller for %s"
 msgstr "%sに売り子を雇う"

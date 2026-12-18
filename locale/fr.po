@@ -540,6 +540,9 @@ msgstr "Un pêcheur. Engagé 30 jours, il pêche ici le jour jusqu'à 12 prises 
 msgid "A furnished room"
 msgstr "Une pièce meublée"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "Un aide de cueillette récolte pour vous, et chaque trouvaille compte : Personnel, un aide de la ferme sur le travail Cueillette (dès le niveau de ville 8)."
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Un cadeau pour ce chapitre : %s, dans votre entrepôt."
 
@@ -4091,6 +4094,9 @@ msgstr "Engagez une aide de la ferme dans Personnel et confiez-lui le poste de R
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Engager un pêcheur (un aide sur Pêche)"
+
+msgid "Hire a gathering helper"
+msgstr "Engager un aide de cueillette"
 
 msgid "Hire a seller for %s"
 msgstr "Engagez un vendeur pour %s"

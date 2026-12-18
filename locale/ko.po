@@ -540,6 +540,9 @@ msgstr "어부예요. 30일 고용하면 낮 동안 이 물가에서 자루가 1
 msgid "A furnished room"
 msgstr "가구를 들인 방"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "채집 도우미가 대신 채집하고, 찾은 것마다 계산됩니다: 직원에서 농장 도우미에게 '채집' 일을 맡기세요 (마을 레벨 8부터)."
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "이번 장의 선물: %s, 창고에 넣었어요."
 
@@ -4091,6 +4094,9 @@ msgstr "직원에서 농장 일꾼을 고용해 주문 담당 일을 맡기세�
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "어부 고용하기(‘낚시’ 도우미)"
+
+msgid "Hire a gathering helper"
+msgstr "채집 도우미 고용"
 
 msgid "Hire a seller for %s"
 msgstr "%s에 판매원 고용"

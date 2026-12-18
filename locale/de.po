@@ -540,6 +540,9 @@ msgstr "Ein Fischer. Für 30 Tage angeheuert, angelt er hier tagsüber, bis 12 i
 msgid "A furnished room"
 msgstr "Ein eingerichtetes Zimmer"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "Ein Sammelhelfer sammelt für dich, und jeder Fund zählt: Personal, ein Hofhelfer mit der Aufgabe Sammeln (ab Stadtstufe 8)."
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Ein Geschenk zu diesem Kapitel: %s, in deinem Lager."
 
@@ -4091,6 +4094,9 @@ msgstr "Stelle im Personal einen Hofhelfer ein und gib ihm die Aufgabe Auftragsh
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Einen Fischer einstellen (ein Helfer beim Angeln)"
+
+msgid "Hire a gathering helper"
+msgstr "Einen Sammelhelfer einstellen"
 
 msgid "Hire a seller for %s"
 msgstr "Stelle einen Verkäufer für %s ein"

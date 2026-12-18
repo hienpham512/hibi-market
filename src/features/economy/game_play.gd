@@ -13481,6 +13481,9 @@ func _fill_day_task(w: CatalogWindow, i: int) -> void:
 	var steps: Array = DAY_STEPS.get(String(t.kind), []).duplicate()
 	if String(t.kind) in ["catch", "catch_rare", "new_fish"]:
 		steps = _fish_plan() + steps  # (D1101: the buttons' order, in words)
+	if String(t.kind) == "gather":
+		# D1102 (the owner: "this task should tip hiring a gathering helper as well"): his finds count for it too
+		steps.append("A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8).")  # i18n
 	for step: Variant in steps:
 		var r := HBoxContainer.new()
 		r.add_theme_constant_override(&"separation", 10)
@@ -13888,6 +13891,10 @@ func _task_go_list(t: Dictionary) -> Array:
 			goes.append([tr("Go to the forest"), "sapling", func() -> void:
 				close_window()
 				places.switch_to(&"forest")])
+			if String(t.kind) == "gather":  # (D1102: a gatherer's finds count too)
+				goes.append([tr("Hire a gathering helper"), "basket", func() -> void:
+					close_window()
+					open_staff(2)])
 		"hire_seller":  # (D756, the owner: "this should open the shop, its Staff section")
 			var staff_at: BuildingSlot = null
 			if market != null and market.layout != null:

@@ -10954,3 +10954,10 @@ the camera goes to an unhired one) → Buy market water (land office), when none
 some is) → Fish on the farm (new: _go_farm_water points at the farm's water) → Old Tetsu (all hired: to see him). The
 old "fish other waters" step left (said by the plan); 5 texts in 9 languages. Seen on the owner's save
 (tools/smoke/d1101_fish_plan.gd; it turned the day's first challenge into a fishing one to show it).
+
+## D1102 — The gathering challenge tips a gathering helper (18 Dec 2026)
+The owner: "this task should have a tip to hire a gathering helper as well". A gatherer's finds go through the same
+gather rule (it records "gather"), so they count. The gather challenge's guide adds the step "A gathering helper gathers
+for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)." and a "Hire a gathering
+helper" button (Staff, its Farm helpers tab), beside Go to the forest; 2 texts in 9 languages. Seen on the owner's save
+(tools/smoke/d1102_gather_tip.gd).

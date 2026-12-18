@@ -540,6 +540,9 @@ msgstr "Un pescador. Contratado 30 días, pesca aquí de día hasta tener 12 en 
 msgid "A furnished room"
 msgstr "Una habitación amueblada"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "Un ayudante de recolección recoge por ti, y cada hallazgo cuenta: Personal, un ayudante de granja con el trabajo Recolección (desde el nivel de pueblo 8)."
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Un regalo para este capítulo: %s, en tu almacén."
 
@@ -4091,6 +4094,9 @@ msgstr "Contrata un ayudante de la granja en Personal y dale el trabajo de Encar
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Contratar a un pescador (un ayudante en Pesca)"
+
+msgid "Hire a gathering helper"
+msgstr "Contratar un ayudante de recolección"
 
 msgid "Hire a seller for %s"
 msgstr "Contrata un vendedor para %s"

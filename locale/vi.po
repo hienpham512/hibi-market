@@ -540,6 +540,9 @@ msgstr "Một ngư phủ. Thuê 30 ngày, ông câu ở đây ban ngày đến k
 msgid "A furnished room"
 msgstr "Một căn phòng có nội thất"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "Người giúp hái lượm sẽ hái thay bạn, mỗi lần tìm được đều được tính: Nhân viên, giao việc Hái lượm cho một người giúp trang trại (từ cấp thị trấn 8)."
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Quà cho chương này: %s, đã ở trong kho."
 
@@ -4091,6 +4094,9 @@ msgstr "Thuê một người giúp trang trại trong Nhân viên và giao việ
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Thuê một ngư dân (người giúp làm Câu cá)"
+
+msgid "Hire a gathering helper"
+msgstr "Thuê người giúp hái lượm"
 
 msgid "Hire a seller for %s"
 msgstr "Thuê người bán cho %s"

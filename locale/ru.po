@@ -540,6 +540,9 @@ msgstr "Рыбак. Нанятый на 30 дней, ловит здесь дн�
 msgid "A furnished room"
 msgstr "Обставленная комната"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "Помощник-сборщик собирает за вас, и каждая находка засчитывается: Персонал, помощник фермы на работе «Сбор» (с уровня города 8)."
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Подарок к этой главе: %s, на вашем складе."
 
@@ -4091,6 +4094,9 @@ msgstr "Наймите помощника фермы в разделе «Раб�
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "Нанять рыбака (помощник на «Рыбалке»)"
+
+msgid "Hire a gathering helper"
+msgstr "Нанять помощника-сборщика"
 
 msgid "Hire a seller for %s"
 msgstr "Наймите продавца в: %s"

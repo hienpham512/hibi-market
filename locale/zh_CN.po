@@ -540,6 +540,9 @@ msgstr "一位渔夫。雇他30天，他白天在这片水域钓鱼，直到袋�
 msgid "A furnished room"
 msgstr "布置好的房间"
 
+msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
+msgstr "采集帮手会替你采集，每次收获都算数：在员工中给农场帮手安排“采集”工作（城镇等级8起）。"
+
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "本章礼物：%s，已放进仓库。"
 
@@ -4091,6 +4094,9 @@ msgstr "在员工中雇一位农场帮手，交给其订单管理员的工作：
 
 msgid "Hire a fisherman (a helper on Fishing)"
 msgstr "雇一个渔夫（做“钓鱼”的帮手）"
+
+msgid "Hire a gathering helper"
+msgstr "雇用采集帮手"
 
 msgid "Hire a seller for %s"
 msgstr "为%s雇一名店员"
