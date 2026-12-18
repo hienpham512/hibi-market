@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GiantData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/giant_data.gd" id="1_giant"]
+
+[resource]
+script = ExtResource("1_giant")
+id = &"ogama"
+display_name = "Ōgama"
+character = &"e10_ogama"
+weight = 1.2
+seasons = PackedStringArray("Spring", "Summer")
+weathers = PackedStringArray("RAIN")
+behaviour = &"hops_onto_stalls"
+pace = 0.7
+liked = {"strawberry": 2.0, "watermelon": 3.0, "momo": 2.5, "honey": 2.0}
+favourites = PackedStringArray("honey")
+favourite_bonus = 3.0
+hunger = 22.0
+rewards = Array[Dictionary]([{"kind": "item", "id": "marimo", "min": 1, "max": 2, "weight": 3}, {"kind": "rare_seed", "min": 1, "max": 2, "weight": 3}, {"kind": "kokorozuke", "min": 2, "max": 4, "weight": 3}, {"kind": "coins", "min": 60, "max": 120, "weight": 2}])
+loss_landed = true
+reward_rolls = 2

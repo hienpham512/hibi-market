@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GiantData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/giant_data.gd" id="1_giant"]
+
+[resource]
+script = ExtResource("1_giant")
+id = &"bakekujira"
+display_name = "Bakekujira"
+character = &"e12_bakekujira"
+weight = 3.0
+seasons = PackedStringArray()
+weathers = PackedStringArray()
+behaviour = &"floats_calm_only"
+pace = 0.35
+liked = {"jam": 2.0, "honey": 2.0, "tsukemono": 2.0, "golden_rice": 4.0, "golden_ayu": 5.0}
+favourites = PackedStringArray("golden_ayu")
+favourite_bonus = 3.0
+hunger = 34.0
+rewards = Array[Dictionary]([{"kind": "kokorozuke", "min": 6, "max": 12, "weight": 5}, {"kind": "item", "id": "pearl", "min": 2, "max": 3, "weight": 2}, {"kind": "item", "id": "treasure_box", "min": 1, "max": 1, "weight": 1}, {"kind": "rare_seed", "min": 2, "max": 3, "weight": 2}])
+full_moon = true
+once_a_season = true
+never_loss = true
+float_m = 6.0
+reward_rolls = 3

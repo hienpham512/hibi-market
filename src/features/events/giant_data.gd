@@ -38,3 +38,13 @@ extends Resource
 ## goods, never the storehouse).
 @export var loss_share: Vector2 = Vector2(0.05, 0.10)
 @export var loss_stalls: int = 3
+## D1128: the stalls it takes from first (a goods family: Umibōzu "fish"; "" the fullest), from the stall it landed on
+## (Ōgama), or never any loss (Bakekujira: only calmed, never pushed).
+@export var loss_family: String = ""
+@export var loss_landed: bool = false
+@export var never_loss: bool = false
+## D1128: how big it may grow standing (Mikoshi-nyūdō, times its size), how long a stall it passes stays frozen (Yuki-
+## nyūdō, real seconds), how high it floats (Bakekujira, metres).
+@export var grow_to: float = 1.0
+@export var freeze_seconds: int = 0
+@export var float_m: float = 0.0

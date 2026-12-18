@@ -210,6 +210,9 @@ msgstr "%sが輸入品店に来て、%d個の%sを頼んでいます"
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%sが%sを捕まえた！袋は%sにあります。"
 
+msgid "%s drifted away, still hungry."
+msgstr "%sはお腹をすかせたまま、ふわりと去っていった。"
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
 

@@ -11287,3 +11287,24 @@ The owner's screenshot (Town level 5: Kaze, Hiro, Ume, Geta): "clicking Hire now
 it opens the guards". It opened the tab of the first one listed (Kaze, a guard). Now it opens the tab most of them
 belong to (the farm helpers there; on a tie, not the guards), and the card lists the guards last. The guard's line
 on the card says "day and night" (D1121), in every language.
+
+## D1128 — The other five giants, customers fleeing, heavy steps (18 Dec 2026)
+The owner: "continue the feature". Each giant is data (data/events/giants/) plus its way of moving in GiantEvent:
+- Mikoshi-nyūdō (autumn, cloudy; tea leaves ★, persimmons, honey, jam): grows to 1.8× while it stands in the middle;
+  clicking its feet shrinks it back and restarts its patience. Rewards omamori, ema, beeswax, kokorozuke.
+- Umibōzu (rain, the sea open; sea bream ★, mackerel, sardines, turban shells, prawns): rises out of the ground as
+  from the water and heads for the fullest fish stall; its loss takes from fish stalls first. Pearls, sea glass,
+  glass floats, coins.
+- Ōgama (spring and summer rain; honey ★, strawberries, watermelon, peaches): hops in 4 m jumps (a thump each) to the
+  fullest stall and sits on its roof; fed there it stays put; its loss is from that stall only. Marimo, rare seeds,
+  kokorozuke, coins.
+- Yuki-nyūdō (winter snow; candles ★, daikon, cabbage, napa cabbage, charcoal): every stall it passes within 6 m is
+  frozen for 180 s (giant_freeze; a 氷 sign over it): half its sales are refused until it thaws. Rare seeds, beeswax,
+  yuzu, kokorozuke.
+- Bakekujira (full moon only, once a season, weight 3; golden ayu ★, golden rice, jam, honey, pickles): floats 6 m
+  over the town; never takes anything: unfed, it drifts away hungry. Three rolls: kokorozuke 6–12, pearls, a treasure
+  box, rare seeds.
+- All giants: customers in town run home when one arrives (and none buy until it goes); its steps jolt the camera a
+  little (not the floating whale).
+- Tests: tests/unit/test_giants.gd (each giant's loss, the freeze and thaw). Parse-checked only; not run (the owner
+  playing). Portraits for Umibōzu, Ōgama, Yuki-nyūdō and Bakekujira still to capture.

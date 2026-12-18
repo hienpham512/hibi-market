@@ -952,6 +952,8 @@ func _keep_on_list(store: String, key: String) -> void:
 
 func _sell(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
+	if GiantRules.frozen_now(game, store) and randf() < 0.5:
+		return _no(&"frozen")  # (D1128: a stall Yuki-nyūdō froze sells slowly until it thaws)
 	var shelf: Dictionary = game.stock.get(store, {})
 	if shelf.is_empty():
 		return _no(&"sold_out")

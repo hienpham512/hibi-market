@@ -210,6 +210,9 @@ msgstr "%s est venu à la boutique d'import et demande %d %s"
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s a attrapé : %s ! Son sac est à %s."
 
+msgid "%s drifted away, still hungry."
+msgstr "%s s'est éloigné en flottant, toujours affamé."
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s a perdu quelque chose : %s. Ça brille là où c'est tombé."
 

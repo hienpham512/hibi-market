@@ -119,3 +119,45 @@ func test_liked_goods_are_farm_goods_in_season() -> void:
 		for id: Variant in GiantRules.liked_now(game, g):
 			assert_true(OrderRules.in_season(game, game.items[StringName(String(id))]), "asked only in season")
 	_teardown()
+
+
+## D1128: the five other giants' rules: Umibōzu takes from fish stalls first, Ōgama only from its stall, Bakekujira
+## never takes anything, Yuki-nyūdō's frozen stalls thaw.
+func _visit(id: String) -> GiantData:
+	var g: GiantData = GiantRules.giant_of(id)
+	game.giant = {"giant": id, "since": game.now(), "strength": 1, "need": g.hunger}
+	clock.time += GiantRules.RAMPAGE_AFTER + 1
+	return g
+
+
+func test_each_giants_loss() -> void:
+	_setup()
+	assert_eq(GiantRules.giants().size(), 6, "the six giants")
+	game.stock["vegetable"] = {"daikon": 40}
+	game.stock["fish"] = {"saba": 10}
+	var fam: String = game.family_of("fish")
+	_visit("umibozu")
+	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "rampage"})
+	assert_true(r.accepted, "Umibōzu knocked the stalls about")
+	if fam == "fish":
+		assert_true((r.data.lost as Dictionary).has("fish"), "the fish stall first")
+	_visit("ogama")
+	r = _ask(&"giant_end", {"items": {}, "how": "rampage", "store": "vegetable"})
+	assert_true(r.accepted and (r.data.lost as Dictionary).keys() == ["vegetable"], "Ōgama: only the stall it sat on")
+	_visit("bakekujira")
+	assert_eq(_ask(&"giant_end", {"items": {}, "how": "rampage"}).error, &"not_ready", "Bakekujira never takes")
+	assert_true(_ask(&"giant_end", {"items": {}, "how": "left"}).accepted, "it drifts away")
+	_teardown()
+
+
+func test_frozen_stalls_thaw() -> void:
+	_setup()
+	game.stock["vegetable"] = {"daikon": 5}
+	var g: GiantData = _visit("yuki_nyudo")
+	assert_true(_ask(&"giant_freeze", {"store": "vegetable"}).accepted, "frozen as it passes")
+	assert_true(GiantRules.frozen_now(game, "vegetable"), "frozen now")
+	clock.time += g.freeze_seconds + 1
+	assert_false(GiantRules.frozen_now(game, "vegetable"), "thawed")
+	_visit("daidarabotchi")
+	assert_eq(_ask(&"giant_freeze", {"store": "vegetable"}).error, &"bad_request", "only Yuki-nyūdō freezes")
+	_teardown()

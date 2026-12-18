@@ -37,6 +37,11 @@ var _centre: Vector3 = Vector3.ZERO
 var _edge: Vector3 = Vector3.ZERO
 var _at_centre_since: float = -1.0
 var _time: float = 0.0
+var _grow: float = 1.0  # (D1128: Mikoshi-nyūdō's height now, times its size)
+var _landed: String = ""  # (D1128: the stall Ōgama hops to)
+var _hopping: bool = false
+var _step_in: float = 0.0  # (heavy footsteps: the camera shakes a little)
+var _ice: Dictionary = {}  # (D1128: store -> its frost sign, while Yuki-nyūdō's freeze lasts)
 
 
 func _process(delta: float) -> void:
@@ -90,9 +95,16 @@ func _step() -> void:
 	if giant == null and game.giant.is_empty() and at_market and market.layout != null \
 			and game.now() >= int(plan.from) and game.now() <= int(plan.to) and not bool(plan.get("came", false)):
 		await _arrive(market, g)
+	_thaw()
+	if giant != null and data != null and data.freeze_seconds > 0 and phase == Phase.WALK:
+		await _freeze_near(market)
 	if phase == Phase.CENTRE and _at_centre_since >= 0.0 and _time - _at_centre_since >= cfg.giant_patience \
 			and _meter < float(game.giant.get("need", INF)):
-		await _end("rampage")
+		if data.never_loss:  # (D1128: Bakekujira is never pushed: unfed, it only drifts away)
+			play.notify("giant", tr("%s drifted away, still hungry.") % tr(data.display_name))
+			await _end("left")
+		else:
+			await _end("rampage")
 
 
 ## The liked items tonight as words with what the player has: "rice (6), pumpkins (0)".
@@ -136,6 +148,18 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	_thrown = {}
 	_meter = 0.0
 	_centre = _middle(market)
+	_landed = ""
+	_grow = 1.0
+	match String(g.behaviour):
+		"from_sea_targets_fish_stalls":  # (D1128: Umibōzu heads for a fish stall first)
+			var fish: BuildingSlot = _stall_of(market, "fish")
+			if fish != null:
+				_centre = fish.buy_spot(fish.level)
+		"hops_onto_stalls":  # (D1128: Ōgama hops to the fullest stall and sits on it)
+			var full: BuildingSlot = _stall_of(market, "")
+			if full != null:
+				_landed = String(full.id)
+				_centre = full.position
 	_edge = _far_edge(market, _centre)
 	var c := MarketCharacter.new()
 	c.name = "Giant_%s" % g.id
@@ -149,13 +173,19 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	c.still_face = cast.still_face
 	c.shadow_size = 0.42 * cast.height_m * SIZE
 	c.position = _edge
+	c.float_height = g.float_m  # (D1128: Bakekujira floats over the town)
 	market.add_child(c)
+	if String(g.behaviour) == "from_sea_targets_fish_stalls":  # (it rises out of the water)
+		c.float_height = -cast.height_m * SIZE
+		c.create_tween().tween_property(c, "float_height", 0.0, 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if not cast.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(cast))
 	c.add_child(ThiefRules.event_plate(g.display_name, Color(0.5, 0.33, 0.56), "", cast.height_m * SIZE))
 	giant = c
-	_walk_to(_centre)
+	if _landed.is_empty():
+		_walk_to(_centre)
 	phase = Phase.WALK
+	_scare_customers(market)
 	_at_centre_since = -1.0
 	_show_bar()
 	play.notify("giant", tr("%s is coming! Customers are running away!") % tr(g.display_name), func() -> void: _look())
@@ -206,13 +236,25 @@ func _look() -> void:
 		m.camera.target_position = Vector3(giant.global_position.x, m.camera.target_position.y, giant.global_position.z)
 
 
-func _animate(_delta: float) -> void:
+func _animate(delta: float) -> void:
 	if giant == null or not is_instance_valid(giant):
 		return
+	if data.grow_to > 1.0 and phase == Phase.CENTRE:  # (D1128: Mikoshi-nyūdō grows while it stands)
+		_grow = minf(data.grow_to, _grow + delta * (data.grow_to - 1.0) / ThiefRules.config().giant_patience)
+		giant.scale = Vector3.ONE * _grow
+	if phase == Phase.WALK and data.float_m <= 0.0:
+		_step_in -= delta
+		if _step_in <= 0.0:
+			_step_in = 1.1 if data.behaviour != &"hops_onto_stalls" else 99.0
+			_shake(0.05)
 	match phase:
 		Phase.WALK:
-			if _arrived(_centre):
+			if not _landed.is_empty() and not _hopping and not _arrived(_centre):
+				_hop_toward(_centre)
+			if _arrived(_centre) and not _hopping:
 				giant.walk(PackedVector3Array())
+				if not _landed.is_empty():  # (Ōgama sits up on its stall's roof)
+					giant.float_height = 3.0
 				giant.play_action(&"look_around")
 				phase = Phase.CENTRE
 				_at_centre_since = _time
@@ -256,8 +298,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam == null:
 		return
-	var at: Vector3 = giant.global_position + Vector3(0, cast.height_m * SIZE * 0.5, 0)
-	if cam.is_position_behind(at) or cam.unproject_position(at).distance_to(mb.position) > HIT_PIXELS:
+	var at: Vector3 = giant.global_position + Vector3(0, cast.height_m * SIZE * _grow * 0.5 + data.float_m, 0)
+	var feet: Vector3 = giant.global_position
+	if data.grow_to > 1.0 and _grow > 1.05 and not cam.is_position_behind(feet) \
+			and cam.unproject_position(feet).distance_to(mb.position) < HIT_PIXELS * 0.5:
+		get_viewport().set_input_as_handled()  # (D1128: its feet clicked: Mikoshi-nyūdō shrinks back, patience anew)
+		_grow = 1.0
+		giant.create_tween().tween_property(giant, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_BACK)
+		_at_centre_since = _time
+		play._sound(&"pop")
+		return
+	if cam.is_position_behind(at) or cam.unproject_position(at).distance_to(mb.position) > HIT_PIXELS * _grow:
 		return
 	get_viewport().set_input_as_handled()
 	var id: String = String(bar.call(&"selected"))
@@ -274,6 +325,13 @@ func _throw(id: String) -> void:
 	_meter += GiantRules.fill_of(data, id)
 	_fly(id)
 	giant.play_action(&"catch_eat")
+	if not _landed.is_empty() and phase == Phase.CENTRE:  # (Ōgama sat on its stall: it stays, patience anew)
+		_at_centre_since = _time
+		play._sound(&"pop")
+		_refresh_bar()
+		if _meter >= float(play.game.giant.get("need", INF)):
+			await _end("full")
+		return
 	var back: Vector3 = (giant.position - _centre)
 	back.y = 0.0
 	if back.length() < 0.1:
@@ -336,7 +394,8 @@ func _end(how: String) -> void:
 	if _busy:
 		return
 	_busy = true
-	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_end", {"items": _thrown.duplicate(), "how": how}))
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_end", {"items": _thrown.duplicate(), "how": how,
+		"store": _landed}))
 	_busy = false
 	if not r.accepted:
 		if how != "left":  # (refused: let it go rather than leave it standing)
@@ -374,6 +433,10 @@ func _leave() -> void:
 		_clear()
 		return
 	giant.stop_action()
+	_landed = ""
+	if _grow > 1.0:
+		giant.create_tween().tween_property(giant, "scale", Vector3.ONE, 0.6)
+		_grow = 1.0
 	phase = Phase.LEAVING
 	_walk_to(_edge)
 
@@ -408,3 +471,100 @@ func _reward_pack(got: Array, g_name: String) -> void:
 				items[String(c[1])] = int(items.get(String(c[1]), 0)) + int(c[2])
 	card.items = items
 	play._show_overlay(card, card.closed, true)
+
+
+## D1128: a stall of a goods family ("" the fullest stall of any): Umibōzu's fish stall, Ōgama's seat.
+func _stall_of(market: MarketBase, family: String) -> BuildingSlot:
+	var best: BuildingSlot = null
+	var most: int = -1
+	for b: BuildingSlot in market.layout.buildings:
+		var store := String(b.id)
+		if not b.in_menu or not play.game.stock.has(store):
+			continue
+		if not family.is_empty() and play.game.family_of(store) != family:
+			continue
+		var n: int = play.game.stock_total(StringName(store))
+		if n > most:
+			most = n
+			best = b
+	return best
+
+
+## The customers run off (the request: they flee while a giant visits); no one buys until it goes (sellable).
+func _scare_customers(market: MarketBase) -> void:
+	if market.visitors == null:
+		return
+	for c: Variant in market.visitors.walking.keys():
+		if is_instance_valid(c):
+			(c as MarketCharacter).pace = MarketCharacter.RUN_PACE
+	market.visitors.send_home()
+
+
+## A heavy step or a landing: the camera jolts a little.
+func _shake(amount: float) -> void:
+	var m := _market()
+	if m == null or m.camera == null or m.camera.camera == null or play.places.current != &"market":
+		return
+	var cam: Camera3D = m.camera.camera
+	var tw := cam.create_tween()
+	tw.tween_property(cam, "v_offset", amount, 0.05)
+	tw.tween_property(cam, "v_offset", -amount * 0.6, 0.07)
+	tw.tween_property(cam, "v_offset", 0.0, 0.1)
+
+
+## D1128: Ōgama's hops: a big jump of up to 4 m toward its stall, a thump on landing.
+func _hop_toward(to: Vector3) -> void:
+	_hopping = true
+	var from: Vector3 = giant.position
+	var flat := Vector3(to.x - from.x, 0, to.z - from.z)
+	var land: Vector3 = from + flat.limit_length(4.0)
+	giant.walk(PackedVector3Array())
+	giant.face_point = to
+	var c := giant
+	var tw := c.create_tween()
+	tw.tween_interval(0.5)
+	tw.tween_method(func(t: float) -> void:
+		if is_instance_valid(c):
+			c.position = from.lerp(land, t)
+			c.float_height = 2.2 * sin(PI * t), 0.0, 1.0, 0.7)
+	tw.tween_callback(func() -> void:
+		_hopping = false
+		_shake(0.09)
+		play._sound(&"knock"))
+
+
+## D1128: Yuki-nyūdō freezes the stalls it passes (giant_freeze): a frost sign over each until it thaws.
+func _freeze_near(market: MarketBase) -> void:
+	for b: BuildingSlot in market.layout.buildings:
+		var store := String(b.id)
+		if not b.in_menu or _ice.has(store) or not play.game.stock.has(store):
+			continue
+		if Vector2(b.position.x, b.position.z).distance_to(Vector2(giant.position.x, giant.position.z)) > 6.0:
+			continue
+		_busy = true
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_freeze", {"store": store}))
+		_busy = false
+		if not r.accepted:
+			continue
+		var sign := Label3D.new()
+		sign.text = "氷"
+		sign.font_size = 96
+		sign.outline_size = 18
+		sign.modulate = Color("bfe8ff")
+		sign.outline_modulate = Color(0.1, 0.2, 0.35)
+		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sign.no_depth_test = true
+		sign.pixel_size = 0.01
+		sign.position = b.position + Vector3(0, 4.5, 0)
+		market.add_child(sign)
+		_ice[store] = sign
+
+
+## Thawed stalls lose their frost sign.
+func _thaw() -> void:
+	for store: Variant in _ice.keys():
+		if not GiantRules.frozen_now(play.game, String(store)):
+			var sign := _ice[store] as Node
+			if sign != null and is_instance_valid(sign):
+				sign.queue_free()
+			_ice.erase(store)

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GiantData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/giant_data.gd" id="1_giant"]
+
+[resource]
+script = ExtResource("1_giant")
+id = &"yuki_nyudo"
+display_name = "Yuki-nyūdō"
+character = &"e11_yuki_nyudo"
+weight = 1.3
+seasons = PackedStringArray("Winter")
+weathers = PackedStringArray("SNOW")
+behaviour = &"freezes_stalls"
+pace = 0.5
+liked = {"daikon": 1.5, "cabbage": 1.5, "napa_cabbage": 2.0, "candle": 3.0, "charcoal": 2.5}
+favourites = PackedStringArray("candle")
+favourite_bonus = 3.0
+hunger = 26.0
+rewards = Array[Dictionary]([{"kind": "rare_seed", "min": 1, "max": 2, "weight": 4}, {"kind": "item", "id": "beeswax", "min": 2, "max": 4, "weight": 2}, {"kind": "item", "id": "yuzu", "min": 2, "max": 5, "weight": 2}, {"kind": "kokorozuke", "min": 2, "max": 5, "weight": 3}])
+freeze_seconds = 180
+reward_rolls = 2

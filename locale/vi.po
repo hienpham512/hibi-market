@@ -210,6 +210,9 @@ msgstr "%s đến cửa hàng nhập khẩu và hỏi mua %d %s"
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s đã bắt được %s! Túi của nó ở %s."
 
+msgid "%s drifted away, still hungry."
+msgstr "%s đã trôi đi, vẫn còn đói."
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
 

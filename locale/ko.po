@@ -210,6 +210,9 @@ msgstr "%s 님이 수입품 가게에 와서 %d개의 %s을(를) 찾습니다"
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s이(가) %s을(를) 잡았어요! 자루는 %s에 있어요."
 
+msgid "%s drifted away, still hungry."
+msgstr "%s은(는) 배고픈 채로 둥실 떠나갔어요."
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고 있어요."
 

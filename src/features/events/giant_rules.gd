@@ -10,6 +10,7 @@ extends RefCounted
 ##                               the middle unfed: a capped loss from the stalls, never rare goods or the storehouse),
 ##                               "left" (the player went away: no reward, no loss)
 ##   giant_tidy {}               a visit left from another session (the game was closed): it ends, nothing lost
+##   giant_freeze {store}        D1128: Yuki-nyūdō passed this stall: frozen a while (it sells slowly until it thaws)
 ## State: GameState.giant (the visit now, {} none), GameState.giant_night (tonight's plan).
 
 const DIR: String = "res://data/events/giants"
@@ -25,7 +26,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy"]:
+	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -83,7 +84,7 @@ func _fits(g: GiantData, at: int) -> bool:
 			return false
 	if g.needs_sea and not game.waters_open.has("sea"):
 		return false
-	if g.full_moon:  # (the moon phase comes with the forecast: no full-moon giant yet)
+	if g.full_moon and not MarketRules.full_moon(MarketRules.game_day(at)):  # (D1128: Bakekujira, full moons only)
 		return false
 	if g.once_a_season and game.lifetime.has("giant_season_%s_%s" % [String(g.id), Weather.season_of(at)]):
 		return false
@@ -166,8 +167,11 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 	var need: float = float(game.giant.need)
 	if how == "full" and meter < need:
 		return BackendResult.refuse("", &"not_ready")
-	if how == "rampage" and (meter >= need or game.now() < int(game.giant.since) + RAMPAGE_AFTER):
+	if how == "rampage" and (meter >= need or game.now() < int(game.giant.since) + RAMPAGE_AFTER or g.never_loss):
 		return BackendResult.refuse("", &"not_ready")
+	var landed := String(r.payload.get("store", ""))
+	if how == "rampage" and g.loss_landed and (game.stock.get(landed, {}) as Dictionary).is_empty():
+		landed = ""  # (it landed on an empty stall: the usual fullest ones)
 	if not how in ["full", "rampage", "left"]:
 		return BackendResult.refuse("", &"bad_request")
 	for k: Variant in items:  # (what it ate: gone from the storehouse)
@@ -180,7 +184,7 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 			if g.once_a_season:
 				game.record(StringName("giant_season_%s_%s" % [String(g.id), Weather.season_of(game.now())]))
 		"rampage":
-			out["lost"] = _rampage(g)
+			out["lost"] = _rampage(g, landed if g.loss_landed else "")
 			game.record(StringName("giant_rampage_" + String(g.id)))
 	game.giant = {}
 	game.notify()
@@ -193,6 +197,22 @@ func _giant_tidy(_r: BackendRequest) -> BackendResult:
 	game.giant = {}  # (no offline losses)
 	game.notify()
 	return _ok_empty()
+
+
+func _giant_freeze(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if game.giant.is_empty() or not game.stock.has(store):
+		return BackendResult.refuse("", &"bad_request")
+	var g: GiantData = giant_of(String(game.giant.giant))
+	if g == null or g.freeze_seconds <= 0:
+		return BackendResult.refuse("", &"bad_request")
+	game.frozen[store] = game.now() + g.freeze_seconds
+	return BackendResult.accept("", {"store": store, "until": int(game.frozen[store])})
+
+
+## D1128: a stall Yuki-nyūdō froze, still frozen.
+static func frozen_now(state: GameState, store: String) -> bool:
+	return int(state.frozen.get(store, 0)) > state.now()
 
 
 func _ok_empty() -> BackendResult:
@@ -254,12 +274,18 @@ static func _pick(table: Array[Dictionary], rng: RandomNumberGenerator) -> Dicti
 ## The failure: on the fullest stalls (at most loss_stalls), a share of each stall's goods (loss_share: 5–10%, at
 ## least one), taken from its biggest piles, never a rare good; the storehouse is never touched. Returns
 ## {store: {item: n}}.
-func _rampage(g: GiantData) -> Dictionary:
+func _rampage(g: GiantData, landed: String = "") -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("giantloss:%s:%d" % [String(g.id), game.now()])
 	var stores: Array = game.stock.keys().filter(func(k: Variant) -> bool: return not (game.stock[k] as Dictionary).is_empty())
-	stores.sort_custom(func(a: Variant, b: Variant) -> bool:
+	stores.sort_custom(func(a: Variant, b: Variant) -> bool:  # (D1128: its own family first: Umibōzu the fish stalls)
+		var fa: bool = not g.loss_family.is_empty() and game.family_of(String(a)) == g.loss_family
+		var fb: bool = not g.loss_family.is_empty() and game.family_of(String(b)) == g.loss_family
+		if fa != fb:
+			return fa
 		return game.stock_total(StringName(String(a))) > game.stock_total(StringName(String(b))))
+	if not landed.is_empty():  # (D1128: Ōgama eats from the stall it sat on, that one only)
+		stores = [landed]
 	var lost: Dictionary = {}
 	for store: Variant in stores.slice(0, g.loss_stalls):
 		var shelf: Dictionary = game.stock[store]

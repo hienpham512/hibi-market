@@ -210,6 +210,9 @@ msgstr "%s пришёл в лавку привозных товаров и пр�
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s поймал(а): %s! Мешок ждёт: %s."
 
+msgid "%s drifted away, still hungry."
+msgstr "%s уплыл прочь, всё ещё голодный."
+
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s что-то обронил: %s. Оно светится там, где упало."
 

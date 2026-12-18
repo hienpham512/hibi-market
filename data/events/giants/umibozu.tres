@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GiantData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/giant_data.gd" id="1_giant"]
+
+[resource]
+script = ExtResource("1_giant")
+id = &"umibozu"
+display_name = "Umibōzu"
+character = &"e09_umibozu"
+weight = 1.5
+seasons = PackedStringArray()
+weathers = PackedStringArray("RAIN")
+behaviour = &"from_sea_targets_fish_stalls"
+pace = 0.55
+liked = {"tai": 2.5, "saba": 2.0, "iwashi": 1.5, "sazae": 2.0, "kurumaebi": 3.0}
+favourites = PackedStringArray("tai")
+favourite_bonus = 3.0
+hunger = 28.0
+rewards = Array[Dictionary]([{"kind": "item", "id": "pearl", "min": 1, "max": 2, "weight": 3}, {"kind": "item", "id": "sea_glass", "min": 2, "max": 4, "weight": 3}, {"kind": "item", "id": "ukidama", "min": 1, "max": 2, "weight": 2}, {"kind": "coins", "min": 80, "max": 160, "weight": 3}])
+needs_sea = true
+loss_family = "fish"
+reward_rolls = 2
