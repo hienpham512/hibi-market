@@ -296,13 +296,16 @@ func test_smash_and_repair() -> void:
 		game.stock[id] = {"daikon": 10}
 	_visit("daidarabotchi")
 	game.giant["strength"] = 0
-	var h1: BackendResult = _ask(&"giant_smash", {"store": "s1"})  # (D1163: a level 1 shrine: two hits)
-	assert_true(h1.accepted and not bool(h1.data.smashed) and int(h1.data.of) == 2, "a guarded building holds the first hit")
-	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "and falls to the second")
-	assert_true(_ask(&"giant_smash", {"store": "s2"}).accepted, "smashed")
-	assert_true(_ask(&"giant_smash", {"store": "s3"}).accepted, "D1148: no limit: it keeps smashing")
+	# (D1169: a countdown from when the giant reaches it: 6 s, a level 1 shrine's circle twice that)
+	assert_eq(GiantRules.smash_seconds(game, "s1"), 12, "guarded: 12 s")
+	assert_true(_ask(&"giant_smash_start", {"store": "s1"}).accepted, "its countdown starts")
+	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "not before its countdown ends")
+	clock.time += 12
+	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "then it falls")
+	assert_true(_smash("s2"), "smashed")
+	assert_true(_smash("s3"), "D1148: no limit: it keeps smashing")
 	_piece("bn", "bansho", 80, 40)
-	assert_true(_ask(&"giant_smash", {"store": "bn"}).accepted, "services too")
+	assert_true(_smash("bn"), "services too")
 	assert_true(ThiefRules.posts(game).is_empty(), "a smashed bansho has no guards on duty")
 	assert_false(GiantRules.smashable(game, "sh"), "D1167: never the shrine itself")
 	_piece("dc", "decor_bench_wood", 90, 40)
@@ -344,6 +347,15 @@ func test_clicks_count_slowly() -> void:
 
 
 
+## D1169: a smash, as the giant does it: its countdown begun at the building, then its end.
+func _smash(store: String) -> bool:
+	var st: BackendResult = _ask(&"giant_smash_start", {"store": store})
+	if not st.accepted:
+		return false
+	clock.time += int(st.data.seconds)
+	return _ask(&"giant_smash", {"store": store}).accepted
+
+
 ## D1163: a shrine's level: its circle grows with its size and level; level 2 needs 3 hits, level 3 none smashed;
 ## upgrades cost coins and goods, up to level 3.
 func test_guardian_levels() -> void:
@@ -369,8 +381,11 @@ func test_guardian_levels() -> void:
 	assert_true(_ask(&"shrine_upgrade", {"uid": "sh"}).accepted, "level 3")
 	assert_eq(GiantRules.hits_needed(game, "s1"), 6, "level 3: six hits (D1164)")
 	_visit("daidarabotchi")
-	for i: int in 5:
-		assert_false(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "it holds hit %d" % (i + 1))
-	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "the sixth hit smashes it")
+	assert_eq(GiantRules.smash_seconds(game, "s1"), 36, "level 3: six times as long (36 s)")
+	assert_true(_ask(&"giant_smash_start", {"store": "s1"}).accepted, "it starts on it")
+	clock.time += 30
+	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "30 s in: it still holds")
+	clock.time += 6
+	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "at 36 s it falls")
 	assert_eq(_ask(&"shrine_upgrade", {"uid": "sh"}).error, &"maxed", "three levels at most")
 	_teardown()

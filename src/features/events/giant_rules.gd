@@ -35,7 +35,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up"]:
+			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -479,22 +479,46 @@ func _giant_smash(r: BackendRequest) -> BackendResult:
 	if game.giant.is_empty() or not smashable(game, store) or game.damaged.has(store):
 		return BackendResult.refuse("", &"bad_request")
 	var g: GiantData = giant_of(String(game.giant.giant))
-	var need: int = hits_needed(game, store)
-	if g == null or g.never_loss or need <= 0:
-		return BackendResult.refuse("", &"not_ready")  # (Bakekujira never; a level 3 guardian keeps it whole)
-	# (D1163: in a guardian's circle a building takes more than one hit: counted on this visit)
-	var hits: Dictionary = game.giant.get("hits", {})
-	hits[store] = int(hits.get(store, 0)) + 1
-	game.giant["hits"] = hits
-	if int(hits[store]) < need:
-		return BackendResult.accept("", {"store": store, "smashed": false, "hit": int(hits[store]), "of": need})
+	if g == null or g.never_loss or hits_needed(game, store) <= 0:
+		return BackendResult.refuse("", &"not_ready")  # (Bakekujira never)
+	# (D1169, the owner: "the countdown starts when it reaches the building": smashed only when its countdown, begun
+	# there (giant_smash_start), has run; its time up ("final"), the last smash is at once)
+	var final: bool = bool(r.payload.get("final", false))
+	var until: int = int(game.giant.get("until", int(game.giant.since) + ThiefRules.config().giant_time_limit))
+	if final:
+		if game.now() < until - 3:
+			return BackendResult.refuse("", &"not_ready")
+	else:
+		var sm: Dictionary = game.giant.get("smashing", {})
+		if String(sm.get("store", "")) != store or game.now() < int(sm.get("at", 0)) + int(sm.get("seconds", 0)) - 1:
+			return BackendResult.refuse("", &"not_ready")
+	game.giant["smashing"] = {}
 	var smashed: Array = game.giant.get("smashed", [])  # (D1148: no limit a night: it keeps smashing while hungry)
 	smashed.append(store)
 	game.giant["smashed"] = smashed
 	game.damaged[store] = {"by": String(g.id), "at": game.now()}
 	game.record(&"giant_smashed")
 	game.notify()
-	return BackendResult.accept("", {"store": store, "smashed": true, "hit": need, "of": need})
+	return BackendResult.accept("", {"store": store, "smashed": true})
+
+
+## D1169: the giant has reached a building and starts on it: its countdown (smash_seconds) from now.
+func _giant_smash_start(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if game.giant.is_empty() or not smashable(game, store) or game.damaged.has(store):
+		return BackendResult.refuse("", &"bad_request")
+	var g: GiantData = giant_of(String(game.giant.giant))
+	if g == null or g.never_loss:
+		return BackendResult.refuse("", &"not_ready")
+	var secs: int = smash_seconds(game, store)
+	game.giant["smashing"] = {"store": store, "at": game.now(), "seconds": secs}
+	return BackendResult.accept("", {"store": store, "seconds": secs, "at": game.now()})
+
+
+## D1169: how long a building holds once the giant is at it: giant_smash_seconds, times its guardian's level_hits
+## (2 / 3 / 6: the owner's "3 times", "6 hits") inside a shrine's or the temple's circle.
+static func smash_seconds(state: GameState, store: String) -> int:
+	return ThiefRules.config().giant_smash_seconds * maxi(1, hits_needed(state, store))
 
 
 ## D1163: a shrine or the temple a level up (2, then 3): its coins and goods; its circle grows, the giant slows more,

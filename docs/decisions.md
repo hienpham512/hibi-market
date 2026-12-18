@@ -11645,3 +11645,13 @@ The owner: "make the protection ring look better, like an effect; this should be
   the test copy: the old temple's ring and a level 3 shrine's double ring.
 - The tray's tip line now turns through three tips every 6 s: build a shrine or the temple in its way and ring its
   bell; the gold circles are protection (slower giant, more hits); upgrade them in the temple's Protection tab.
+
+## D1169 — A building's countdown starts when the giant reaches it (18 Dec 2026)
+The owner: "destroying inside a shrine's level is still too fast" then "I mean the countdown starts when it reaches
+the building". The giant no longer smashes what it passes: it goes to a building; once there (6.5 m) its countdown
+starts (giant_smash_start; the rules note when), a red "!" sign with the seconds over the building; it stands and
+pounds (a blow every 1.5 s: a jolt, a knock, the building shudders); at the end it falls (giant_smash, refused
+before its time). The countdown: 6 s (EventsConfig.giant_smash_seconds) × a guardian's level_hits inside its circle:
+12 s at level 1, 18 s at level 2, 36 s at level 3. Fed past 60% meanwhile, it stops (the building is saved); pushed
+off by the bell, it begins again when back. Its last smash when its time is up stays at once. Seen in the test copy:
+the countdown over a stall, the stall falling at its end. Tests updated (test_smash_and_repair, test_guardian_levels).

@@ -329,11 +329,8 @@ func _animate(delta: float) -> void:
 	_eat(delta)
 	if meter != null and is_instance_valid(meter) and not play.game.giant.is_empty():
 		meter.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
-	if (phase == Phase.WALK or phase == Phase.CENTRE) and not data.never_loss:
-		_smash_in -= delta
-		if _smash_in <= 0.0:
-			_smash_in = 0.5
-			_smash_near()
+	if _cd_store != "" and (phase == Phase.WALK or phase == Phase.CENTRE):
+		_pound(delta)  # (D1169: at a building, pounding it while its countdown runs)
 	if phase == Phase.WALK:
 		if _time < _stunned_until:
 			return
@@ -479,6 +476,8 @@ func _end(how: String) -> void:
 	if _busy:
 		return
 	_busy = true
+	_target = ""
+	_end_countdown()  # (D1169: no building left counting down)
 	for uid: Variant in _bells.keys():  # (D1152: the bells go with it)
 		var bs := _bells[uid] as Node
 		if bs != null and is_instance_valid(bs):
@@ -1135,19 +1134,18 @@ func _smash_near(anywhere: bool = false) -> bool:
 	if best_id.is_empty():
 		return false
 	_smashing = true
-	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash", {"store": best_id}))
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash", {"store": best_id, "final": anywhere}))
 	_smashing = false
 	if not r.accepted:
 		return false
+	_smashed_fx(market, best_id, best_at, best_name)
+	return true
+
+
+## A building falling to the giant: the jolt, its line going home, the notice, and its fall (D1159).
+func _smashed_fx(market: MarketBase, best_id: String, best_at: Vector3, best_name: String) -> void:
 	if giant != null and is_instance_valid(giant):
 		giant.face_point = best_at
-	if not bool(r.data.get("smashed", true)):  # (D1163: a guarded building holds: it shakes, the giant tries again soon)
-		_shake(0.06)
-		play._sound(&"knock")
-		_hit_shake(best_id, int(r.data.hit), int(r.data.of))
-		_smash_in = 2.0
-		return false
-		_pause_for(&"pushed_back", 0.9)
 	_shake(0.14)
 	play._sound(&"knock")
 	if market.visitors != null:  # (its line gives up and goes)
@@ -1158,7 +1156,6 @@ func _smash_near(anywhere: bool = false) -> bool:
 		func() -> void: play.open_repair(at))
 	_fresh[best_id] = true  # (D1159: this one breaks before your eyes)
 	_sync_wrecks()
-	return true
 
 
 ## Each smashed building, broken: leaning, sunk a little, darkened planks strewn round it, a wisp of dust, and a saw
@@ -1367,9 +1364,11 @@ func _roam(market: MarketBase) -> void:
 	var need: float = maxf(float(play.game.giant.get("need", 1.0)), 0.001)
 	if _meter / need >= ThiefRules.config().giant_almost:
 		_target = ""  # (content enough: no more smashing)
+		_end_countdown()
 		return
 	if not _target.is_empty() and not play.game.damaged.has(_target):
-		return  # (on its way there)
+		await _at_target(market)  # (D1169: on its way there, or at it: its countdown)
+		return
 	var best: Array = []
 	var best_d: float = INF
 	for sp: Array in _targets(market):
@@ -1509,33 +1508,133 @@ func _entry_point(market: MarketBase) -> Vector3:
 	return Vector3(best.x, 0, best.y)
 
 
-## D1163: a guarded building hit but standing: it shudders, dust puffs, and "1/3" rises over it.
-func _hit_shake(lot: String, hit: int, of: int) -> void:
+# --- D1169 (the owner: "the countdown starts when it reaches the building") -----------------------------------------
+var _cd_store: String = ""
+var _cd_end: int = 0  # (UTC: when it falls)
+var _cd_sign: Node3D
+var _pound_in: float = 0.0
+
+
+## At its target (within a few metres): the countdown starts (giant_smash_start), shown over the building; it stands
+## and pounds; at its end the building falls (giant_smash). Pushed away (the bell), it starts again on arrival.
+func _at_target(market: MarketBase) -> void:
+	var at: Vector3 = Vector3.INF
+	var name_text: String = ""
+	for sp: Array in _targets(market):
+		if String(sp[0]) == _target:
+			at = sp[1]
+			name_text = String(sp[2])
+	if at == Vector3.INF:
+		_target = ""
+		_end_countdown()
+		return
+	var near: bool = Vector2(at.x, at.z).distance_to(Vector2(giant.position.x, giant.position.z)) <= 6.5 * _grow
+	if not near:
+		if _cd_store == _target:
+			_end_countdown()  # (pushed off: it begins again when it is back)
+		return
+	if _cd_store != _target:
+		_smashing = true
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash_start", {"store": _target}))
+		_smashing = false
+		if not r.accepted:
+			_target = ""
+			return
+		_cd_store = _target
+		_cd_end = int(r.data.at) + int(r.data.seconds)
+		giant.walk(PackedVector3Array())
+		giant.face_point = at
+		_countdown_sign(market, at)
+		return
+	if play.game.now() >= _cd_end:
+		var store: String = _cd_store
+		_smashing = true
+		var r2: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash", {"store": store}))
+		_smashing = false
+		_end_countdown()
+		if r2.accepted:
+			_smashed_fx(market, store, at, name_text)
+		_target = ""
+
+
+## While it pounds: a blow every 1.5 s (a jolt, a knock, the building shudders), the seconds over the building.
+func _pound(delta: float) -> void:
+	if giant == null or not is_instance_valid(giant):
+		return
+	_pound_in -= delta
+	if _cd_sign != null and is_instance_valid(_cd_sign):
+		var left: int = maxi(0, _cd_end - play.game.now())
+		(_cd_sign.get_node(^"Words") as Label3D).text = "%d:%02d" % [left / 60, left % 60]
+	if _pound_in > 0.0:
+		return
+	_pound_in = 1.5
+	giant.play_action(&"pushed_back")
+	_shake(0.05)
+	play._sound(&"knock")
 	var market := _market()
-	if market == null or market.world == null:
-		return
-	var house := market.world.nodes.get(lot) as Node3D
-	if house == null or not is_instance_valid(house):
-		return
-	var b0: Basis = house.basis
-	var tw := house.create_tween()
-	for k: int in 4:
-		tw.tween_property(house, "basis", b0 * Basis(Vector3(0, 0, 1), deg_to_rad(2.5 * (1.0 if k % 2 == 0 else -1.0))), 0.05)
-	tw.tween_property(house, "basis", b0, 0.06)
+	var house := market.world.nodes.get(_cd_store) as Node3D if market != null and market.world != null else null
+	if house != null and is_instance_valid(house) and not house.has_meta(&"wreck_basis"):
+		var b0: Basis = house.basis
+		var tw := house.create_tween()
+		for k: int in 4:
+			tw.tween_property(house, "basis", b0 * Basis(Vector3(0, 0, 1), deg_to_rad(2.0 * (1.0 if k % 2 == 0 else -1.0))), 0.05)
+		tw.tween_property(house, "basis", b0, 0.06)
+
+
+## Over the building: a red warning disc with "!", pulsing, and the seconds until it falls.
+func _countdown_sign(market: MarketBase, at: Vector3) -> void:
+	_end_countdown_sign()
+	var sign := Node3D.new()
+	sign.position = at + Vector3(0, 5.2, 0)
+	market.add_child(sign)
+	var disc := Sprite3D.new()
+	disc.texture = _disc_texture(Color(0.85, 0.22, 0.18, 0.95), Color(1.0, 0.85, 0.55))
+	disc.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	disc.no_depth_test = true
+	disc.render_priority = 3
+	disc.pixel_size = 0.012
+	sign.add_child(disc)
+	var mark := Label3D.new()
+	mark.text = "!"
+	mark.font = UiStyle.TITLE_FONT
+	mark.font_size = 64
+	mark.modulate = Color(1, 0.96, 0.9)
+	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	mark.no_depth_test = true
+	mark.render_priority = 4
+	mark.pixel_size = 0.01
+	mark.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	sign.add_child(mark)
 	var words := Label3D.new()
-	words.text = "%d/%d" % [hit, of]
+	words.name = "Words"
 	words.font = UiStyle.TITLE_FONT
-	words.font_size = 48
-	words.outline_size = 10
-	words.modulate = Color(1.0, 0.85, 0.5)
-	words.outline_modulate = Color(0.2, 0.08, 0.05)
+	words.font_size = 40
+	words.outline_size = 9
+	words.outline_modulate = Color(0.25, 0.05, 0.04, 0.95)
+	words.modulate = Color(1.0, 0.9, 0.75)
 	words.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	words.no_depth_test = true
-	words.pixel_size = 0.012
+	words.render_priority = 5
+	words.pixel_size = 0.0085
+	words.position = Vector3(0, -0.85, 0)
 	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	market.add_child(words)
-	words.global_position = house.global_position + Vector3(0, 5.0, 0)
-	var up := words.create_tween()
-	up.tween_property(words, "global_position:y", words.global_position.y + 1.5, 1.2)
-	up.parallel().tween_property(words, "modulate:a", 0.0, 1.2).set_delay(0.5)
-	up.tween_callback(words.queue_free)
+	sign.add_child(words)
+	var bob := disc.create_tween().set_loops()
+	bob.tween_property(disc, "scale", Vector3.ONE * 1.12, 0.35).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(disc, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_SINE)
+	_cd_sign = sign
+
+
+func _end_countdown_sign() -> void:
+	if _cd_sign != null and is_instance_valid(_cd_sign):
+		_cd_sign.queue_free()
+	_cd_sign = null
+
+
+func _end_countdown() -> void:
+	_cd_store = ""
+	_end_countdown_sign()
+	if giant != null and is_instance_valid(giant):
+		giant.stop_action()
+		if phase == Phase.WALK and _landed.is_empty() and not _target.is_empty():
+			_walk_to(_centre)

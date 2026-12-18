@@ -65,6 +65,8 @@ extends Resource
 ## click fills this share of its need; at most this many clicks a second count.
 @export var giant_click_share: float = 0.000667  # (D1166: about 1,500 taps: three times slower again, the owner)
 @export var giant_click_rate: float = 6.0
+## D1169: how long an unguarded building holds once the giant has reached it (real seconds; × a guardian's level_hits).
+@export var giant_smash_seconds: int = 6
 @export var giant_smash_reach: float = 7.0  # (D1148: from a building's middle: big buildings are reached too)
 @export var repair_coins: int = 150
 @export var repair_planks: int = 3
