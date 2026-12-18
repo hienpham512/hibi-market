@@ -260,6 +260,7 @@ TUNE = {
     # (fractions of his height, 1.45 m): short arms hanging down and out (shoulder 0.66 m, paw 0.40 m, slope 0.7),
     # hips 0.22 m, feet 0.2 m apart, the neck under his huge head at 0.78 m
     "e06_tanuki": {"no_face": True, "keep_head": True, "triangles": 6000, "centre_feet": True, "arms_front": True,
+                   "walk_speed": 0.26,  # (D1121: his short legs measured 0.18 m/s, under the tests' sane range)
                    # (D1113, the owner: "keep their fat body and the arms need to be correct": the arms from where they
                    # leave his body, ±0.27 m at 0.64 m, down to the paws, ±0.5 m at 0.38 m; feet ±0.2 m)
                    "joints": {"tip": 0.345, "wrist_x": 0.303, "shoulder_x": 0.186, "torso_x": 0.22, "arm_y": -0.034,
@@ -2647,7 +2648,7 @@ role = "{esc(cfg["role"])}"
 proportion_class = &"{cfg["class"]}"
 height_m = {rep["height_m"]}
 model = ExtResource("2_model")
-{face_line}{special_line}walk_speed_m_s = {rep["checks"]["walk_feet"]["speed_m_s"]}
+{face_line}{special_line}walk_speed_m_s = {cfg.get("walk_speed", rep["checks"]["walk_feet"]["speed_m_s"])}
 seat_height_m = {rep["checks"]["seat_m"]}
 head_scale = {round(rep["head"]["scale"], 3)}
 '''

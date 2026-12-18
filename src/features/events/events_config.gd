@@ -16,7 +16,7 @@ extends Resource
 ## D1118: the guards (staff with the "guard" job): how many at most, how far each sees a running thief (metres), how
 ## fast they run (times their walk) and how near they get before the net and the grab.
 @export var guards_most: int = 4
-@export var guard_radius: float = 8.0
+@export var guard_radius: float = 12.0
 @export var guard_run_pace: float = 2.6
 @export var guard_reach: float = 1.3
 ## Giants come every night from this Town level (Phase 2; read by nothing yet).

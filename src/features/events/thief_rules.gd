@@ -13,6 +13,7 @@ extends RefCounted
 ##   thief_tidy {}            the game started with a thief recorded (it was closed mid-chase): no offline losses, the
 ##                            goods go back and the thief is gone
 ##   thief_debug {kind}       debug builds only (the F8 panel): a thief of this kind is due now
+##   thief_debug_guard {who}  debug builds only (the F8 panel): a guard of this kind hired free (D1121)
 ## State: GameState.thief (the one thief now, {} none), GameState.thief_day (today's plan).
 
 const CONFIG: String = "res://data/events/events.tres"
@@ -33,7 +34,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"thief_plan", &"thief_come", &"thief_steal", &"thief_click", &"thief_caught",
-			&"thief_escaped", &"thief_tidy", &"thief_debug"]:
+			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -288,6 +289,21 @@ static func guards(state: GameState) -> Array[String]:
 			out.append(String(w))
 	out.sort()
 	return out
+
+
+func _thief_debug_guard(r: BackendRequest) -> BackendResult:
+	if not OS.is_debug_build():  # (never in a release build)
+		return BackendResult.refuse("", &"bad_request")
+	var base := String(r.payload.get("who", ""))
+	var d: StaffData = game.staff_type(base)
+	if d == null or d.fixed_job != "guard":
+		return BackendResult.refuse("", &"bad_request")
+	if guards(game).size() >= config().guards_most:
+		return BackendResult.refuse("", &"too_many_guards")
+	var who: String = game.next_staff_key(base)
+	game.staff[who] = {"job": "guard", "level": 1, "xp": 0, "hired": game.now()}
+	game.notify()
+	return BackendResult.accept("", {"who": who})
 
 
 ## One loot entry by weight.

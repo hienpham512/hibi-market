@@ -74,7 +74,7 @@ func test_tree_talker_brings_fruit_sooner() -> void:
 func test_every_seller_and_helper_has_a_skill() -> void:
 	_setup()
 	for d: StaffData in game.staff_types.values():
-		if d.role != StaffData.Role.TSUKUMOGAMI:
+		if d.role != StaffData.Role.TSUKUMOGAMI and d.role != StaffData.Role.GUARD:  # (D1118: the guards have none)
 			assert_true(StaffSkills.SKILLS.has(d.special), "%s has a skill" % d.id)
 	_teardown()
 

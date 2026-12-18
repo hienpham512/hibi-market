@@ -11153,3 +11153,24 @@ The owner's run: "Invalid assignment of property 'pixelsize' on Label3D" (event_
 rename of `_size` to `size` also turned the name tag's pixel_size, font_size and outline_size into pixelsize,
 fontsize and outlinesize; restored (every other "size" word compared with D1115's file: only these three). The
 headless parse check did not catch it: a script whose dependencies need the autoloads is not fully type-checked there.
+
+## D1121 — Thieves and guards working end to end in the game (18 Dec 2026)
+The owner (Godot runs allowed): "I release the thief but don't see the guard coming or anything happen; implement
+the full feature". Run on the owner's save with a probe (tools/smoke/d1121_thief_probe.gd: to the market, two guards,
+a thief sent as F8 does, its phase and the guards every second, screenshots following it):
+- A thief left on record from an earlier session (the save loads after the controller's first tick, so the one-off
+  start tidy missed it) blocked every new thief as "busy". Now any record with no thief in the world is tidied (the
+  goods back), at any tick and before an F8 send.
+- The owner's clock was at night: guards were on duty 05–19 only. Now on duty whenever the player is at the market.
+- Guards never met a thief: beats spread over the whole market, 8 m reach measured from where the guard walked. Now
+  each beat is in front of the stalls (spread among them), and a guard covers the circle round their post (12 m),
+  wherever on the beat they are; reach measured on the ground.
+- The meter and the "!" were unreadable at the usual zoom: now fixed on screen (pixel 0.00045), with a bouncing ▼
+  over the running thief; the thief starts 6–12 m from the stall and goes there briskly.
+- F8 panel: "Market events: send a thief now" first, "Add a test guard (free)" (thief_debug_guard, debug builds),
+  and "Release (look only)" said plainly (the owner had released a thief character, which starts no event).
+Seen in runs: a pickpocket caught by a guard within seconds of the theft (no clicks), the bag card and "Kaze 2 caught
+the Pickpocket!"; a master thief not chased by one guard alone, escaping in time; master thieves caught by clicks (12)
+with dodges; planned daytime thieves coming by themselves. Not seen in a run: the tanuki's disguise (rules tested).
+Tests: 493 passed (Bakekujira built 1.8 m long, Bake-danuki's walk 0.26 m/s, the event characters' textures at
+512 px, guards exempt from staff skills).

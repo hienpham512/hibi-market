@@ -5034,6 +5034,9 @@ msgstr "已装船"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "看啊：母鸡、一排排绿苗，还有照料它们的人。你奶奶一定会笑出声来。"
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "仅查看：“放出”会在镜头所看之处放出角色（不触发活动）。F8隐藏。"
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "照看小镇的装饰：让氛围保持高涨。"
 
@@ -5174,6 +5177,9 @@ msgstr "市集"
 
 msgid "Market day %d report"
 msgstr "第%d天市集报告"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "市场活动：立刻派一个小偷（去有货的店）"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
@@ -6480,9 +6486,6 @@ msgstr "选好后在自己的土地上点想放的位置：会铺一条通往大
 msgid "Pick it from your trees"
 msgstr "从你的树上摘"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "选择后点“放出”：出现在镜头所看之处。F8隐藏。"
-
 msgid "Pick the fruit"
 msgstr "摘果实"
 
@@ -7517,9 +7520,6 @@ msgstr "出售：%s"
 
 msgid "Senbei"
 msgstr "仙贝"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "立刻派一个小偷（去有货的店）"
 
 msgid "Serow"
 msgstr "羚羊"

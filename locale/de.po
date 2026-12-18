@@ -5034,6 +5034,9 @@ msgstr "Verladen"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Schau nur: Hühner, grüne Reihen und Leute, die sich kümmern. Deine Großmutter würde laut lachen."
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "Nur ansehen: Freilassen zeigt eine Figur, wo die Kamera hinschaut (kein Ereignis). F8 blendet dies aus."
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "Pflegt die Dekorationen der Stadt: die Stimmung bleibt hoch."
 
@@ -5174,6 +5177,9 @@ msgstr "Markt"
 
 msgid "Market day %d report"
 msgstr "Bericht zum Markttag %d"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "Marktereignisse: jetzt einen Dieb schicken (zu einem bestückten Stand)"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Heute ist Markt-Fest! Mehr Kunden; verkaufe 30 Waren für den Preis."
@@ -6480,9 +6486,6 @@ msgstr "Wähle es und klicke auf deinem Land, wo du willst: ein Weg zur Straße 
 msgid "Pick it from your trees"
 msgstr "Von deinen Bäumen pflücken"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "Auswählen, Freilassen: erscheint, wo die Kamera hinschaut. F8 blendet dies aus."
-
 msgid "Pick the fruit"
 msgstr "Früchte pflücken"
 
@@ -7517,9 +7520,6 @@ msgstr "Verkauft: %s"
 
 msgid "Senbei"
 msgstr "Senbei"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "Jetzt einen Dieb schicken (zu einem bestückten Stand)"
 
 msgid "Serow"
 msgstr "Serau"

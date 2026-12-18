@@ -5034,6 +5034,9 @@ msgstr "Đã chất"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Nhìn kìa: gà mái, những luống xanh, và người chăm sóc. Bà của bạn hẳn sẽ cười to lắm."
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "Chỉ xem: Thả sẽ hiện nhân vật ở chỗ máy quay đang nhìn (không có sự kiện). F8 để ẩn."
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "Chăm sóc đồ trang trí của thị trấn: bầu không khí luôn cao."
 
@@ -5174,6 +5177,9 @@ msgstr "Chợ"
 
 msgid "Market day %d report"
 msgstr "Báo cáo phiên chợ thứ %d"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "Sự kiện chợ: gửi một tên trộm ngay (tới quầy có hàng)"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhận quà."
@@ -6480,9 +6486,6 @@ msgstr "Chọn rồi nhấn nơi bạn muốn trên đất của mình: một l�
 msgid "Pick it from your trees"
 msgstr "Hái từ cây của bạn"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "Chọn rồi bấm Thả: xuất hiện ở chỗ máy quay đang nhìn. F8 để ẩn."
-
 msgid "Pick the fruit"
 msgstr "Hái quả"
 
@@ -7517,9 +7520,6 @@ msgstr "Bán: %s"
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "Gửi một tên trộm ngay (tới quầy có hàng)"
 
 msgid "Serow"
 msgstr "Sơn dương"

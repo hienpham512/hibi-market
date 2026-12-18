@@ -57,11 +57,11 @@ never scary, never ruining a player's day.
   level 7), master thief (Kitsune-kamen, very fast, 12 clicks, 25 s, takes 6, level 9, rare).
 - A catch: the stolen goods back to the storehouse, the kind's loot rolls, +1 material (manual catch); the reward
   card "Thief caught!"; the day report's income "Thieves caught". An escape: what it took is gone (that stall only).
-- Debug: the F8 panel (debug builds) sends any kind now.
+- Debug: the F8 panel (debug builds) sends any kind now and adds a free test guard (D1121).
 - Guards (D1118): staff with the role GUARD and the fixed job "guard" (data/staff/e01_guard_a.tres Captain
   Gonzaemon, e02_guard_b.tres Kaze), hired in the Staff window's Guards tab (wages as all staff), at most
-  EventsConfig.guards_most (4). By day at the market each walks a beat of their own spread over the streets
-  (GuardPatrol); a found, running thief within guard_radius (8 m) is chased at guard_run_pace; when enough are within
+  EventsConfig.guards_most (4). At the market (day and night, D1121) each walks a beat in front of the stalls
+  (GuardPatrol); a found, running thief within guard_radius (12 m round their post, D1121) is chased at guard_run_pace; when enough are within
   guard_reach (two for the master thief) they throw the net and grab it: thief_caught {by} (no clicks needed, no
   manual bonus), the bag and the card as usual, an alert "<guard> caught the <thief>!". The tanuki must be found by
   the player first. Until the guard post (Phase 3) the guards are hired straight from Staff.

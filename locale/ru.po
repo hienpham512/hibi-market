@@ -5034,6 +5034,9 @@ msgstr "Погружено"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Только посмотрите: куры, зелёные грядки и люди при деле. Ваша бабушка рассмеялась бы."
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "Только посмотреть: «Выпустить» показывает персонажа там, куда смотрит камера (без события). F8 скрывает панель."
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "Ухаживает за украшениями города: атмосфера остаётся высокой."
 
@@ -5174,6 +5177,9 @@ msgstr "Рынок"
 
 msgid "Market day %d report"
 msgstr "Отчёт за рыночный день %d"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "События рынка: отправить вора сейчас (к лавке с товаром)"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Сегодня ярмарка! Покупателей больше; продайте 30 товаров ради приза."
@@ -6480,9 +6486,6 @@ msgstr "Выберите и щёлкните где хотите на своей
 msgid "Pick it from your trees"
 msgstr "Собрать с деревьев"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "Выберите и нажмите «Выпустить»: появится там, куда смотрит камера. F8 скрывает панель."
-
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -7517,9 +7520,6 @@ msgstr "Продаёт: %s"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "Отправить вора сейчас (к лавке с товаром)"
 
 msgid "Serow"
 msgstr "Серау"

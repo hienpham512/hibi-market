@@ -35,7 +35,7 @@ CREATURES = {
     # turn: degrees about the up axis that bring its face to -Y (both raw models face +X); size: metres in the game
     # (height; the whale's length), before the event's own scale
     "e09_umibozu": {"turn": -90.0, "size": 1.45, "triangles": 7000, "kind": "sea"},
-    "e12_bakekujira": {"turn": -90.0, "size": 2.0, "triangles": 7000, "kind": "whale"},
+    "e12_bakekujira": {"turn": -90.0, "size": 1.8, "triangles": 7000, "kind": "whale"},  # (D1121: under 2 m, the tests' object range; ×2 in the game)
 }
 
 

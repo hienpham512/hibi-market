@@ -43,7 +43,19 @@ func _ready() -> void:
 	box.add_theme_constant_override(&"separation", 6)
 	_panel.add_child(box)
 	box.add_child(UiStyle.title("Event characters (dev)", 13))
-	box.add_child(UiStyle.label("Pick one, Release: it comes where the camera looks. F8 hides this.", 9, UiStyle.MUTED))
+	# D1121 (the owner released a thief and nothing happened: Release only shows a character): the events first
+	box.add_child(UiStyle.label("Market events: send a thief now (to a stocked stall)", 9, UiStyle.MUTED))
+	var thieves := HFlowContainer.new()
+	thieves.add_theme_constant_override(&"h_separation", 3)
+	for t: Variant in ThiefRules.kinds().values():
+		var td := t as ThiefData
+		thieves.add_child(_button(td.display_name, func() -> void: _send_thief(String(td.id))))
+	box.add_child(thieves)
+	var guards := HBoxContainer.new()
+	guards.add_child(_button("Add a test guard (free)", func() -> void: _add_guard("e02_guard_b")))
+	guards.add_child(_button("+ Gonzaemon", func() -> void: _add_guard("e01_guard_a")))
+	box.add_child(guards)
+	box.add_child(UiStyle.label("Look only: Release shows a character where the camera looks (no event). F8 hides this.", 9, UiStyle.MUTED))
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(280, 220)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -62,16 +74,9 @@ func _ready() -> void:
 				_set_walking(c, on))
 	box.add_child(walk_sw)
 	var row := HBoxContainer.new()
-	row.add_child(_button("Release", _release))
+	row.add_child(_button("Release (look only)", _release))
 	row.add_child(_button("Remove all", _remove_all))
 	box.add_child(row)
-	box.add_child(UiStyle.label("Send a thief now (to a stocked stall)", 9, UiStyle.MUTED))
-	var thieves := HFlowContainer.new()
-	thieves.add_theme_constant_override(&"h_separation", 3)
-	for t: Variant in ThiefRules.kinds().values():
-		var td := t as ThiefData
-		thieves.add_child(_button(td.display_name, func() -> void: _send_thief(String(td.id))))
-	box.add_child(thieves)
 	box.add_child(UiStyle.label("Clips of the last released", 9, UiStyle.MUTED))
 	_clips = HFlowContainer.new()
 	_clips.add_theme_constant_override(&"h_separation", 3)
@@ -213,6 +218,13 @@ func _send_thief(kind_id: String) -> void:
 		_status.text = "No thief event in this game."
 		return
 	_status.text = String(await ev.call(&"send_now", kind_id))
+
+
+## D1121: a guard hired at no cost (debug builds), on duty at once.
+func _add_guard(who: String) -> void:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_debug_guard", {"who": who}))
+	_status.text = ("Guard added: %s. Guards: %d" % [r.data.get("who", who), ThiefRules.guards(play.game).size()]) if r.accepted \
+		else ("No more guards (%d at most)." % ThiefRules.config().guards_most if r.error == &"too_many_guards" else "Could not add a guard.")
 
 
 func _remove_all() -> void:

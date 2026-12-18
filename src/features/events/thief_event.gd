@@ -27,12 +27,12 @@ var kind: ThiefData
 var data: CastCharacterData
 var slot: BuildingSlot
 var _tick: float = 0.0
-var _tidied: bool = false
 var _busy: bool = false
 var _phase_time: float = 0.0
 var _chase_time: float = 0.0
 var _route_end: Vector3 = Vector3.INF
 var _meter: Label3D
+var _mark: Label3D
 var _alarm: Label3D
 var _alarm_time: float = 0.0
 var _dust: CPUParticles3D
@@ -71,6 +71,7 @@ func send_now(kind_id: String) -> String:
 		return "Debug builds only."
 	if play.places.current != &"market":
 		return "Go to the market first."
+	await _tidy_stale()
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_debug", {"kind": kind_id}))
 	if not r.accepted:
 		return "A thief is already here." if r.error == &"busy" else "Could not send it."
@@ -79,15 +80,22 @@ func send_now(kind_id: String) -> String:
 	return "Sent: it comes to a stocked stall."
 
 
+## D1121: a thief on record with none in the world is left from before (the game closed or the scene changed
+## mid-event; the save loads after this node's first tick): its goods go back (no offline loss) and the next can come.
+## It blocked every thief ("busy") on the owner's save.
+func _tidy_stale() -> bool:
+	if play.game.thief.is_empty() or thief != null or phase != Phase.NONE:
+		return false
+	_busy = true
+	await Backend.submit(BackendRequest.new(&"thief_tidy", {}))
+	_busy = false
+	return true
+
+
 ## Once a second: start, follow and end the thief.
 func _step() -> void:
 	var game: GameState = play.game
-	if not _tidied:
-		_tidied = true
-		if not game.thief.is_empty() and thief == null:  # (closed mid-chase: the goods back, no offline loss)
-			_busy = true
-			await Backend.submit(BackendRequest.new(&"thief_tidy", {}))
-			_busy = false
+	if await _tidy_stale():
 		return
 	var market := _market()
 	patrol.call(&"sync", market, game, market != null and play.places.current == &"market")  # (D1118)
@@ -155,7 +163,7 @@ func _spawn(market: MarketBase) -> void:
 		var near: Array[Vector2] = []
 		for w: Vector2 in layout.walk_points:
 			var d: float = w.distance_to(Vector2(front.x, front.z))
-			if d > 7.0 and d < 16.0:
+			if d > 6.0 and d < 12.0:  # (D1121: near, so the theft comes soon after the alert's plan)
 				near.append(w)
 		if not near.is_empty():
 			var w2: Vector2 = near[randi() % near.size()]
@@ -165,12 +173,17 @@ func _spawn(market: MarketBase) -> void:
 	if not data.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(data))
 	thief = c
-	_meter = _label3d(Color(1.0, 0.95, 0.85), Color(0.25, 0.12, 0.08), 26)
+	_meter = _label3d(Color(1.0, 0.95, 0.85), Color(0.25, 0.12, 0.08), 32)
 	_meter.position = Vector3(0, data.height_m * 1.12 + 0.25, 0)
 	_meter.visible = false
 	c.add_child(_meter)
+	_mark = _label3d(Color(1.0, 0.92, 0.85), UiStyle.VERMILION, 44)  # (D1121: a bouncing mark over the thief)
+	_mark.text = "▼"
+	_mark.visible = false
+	c.add_child(_mark)
 	_dust = _make_dust()
 	c.add_child(_dust)
+	c.pace = MarketCharacter.WALK_PACE * 1.3  # (a brisk sneak to the stall)
 	_route(start, front)
 	_set_phase(Phase.APPROACH)
 
@@ -224,6 +237,8 @@ func _animate(delta: float) -> void:
 			if _arrived() or thief.waypoints.is_empty():
 				_run_on()
 			_show_meter()
+			_mark.visible = _meter.visible
+			_mark.position = Vector3(0, data.height_m * 1.12 + 0.75 + 0.15 * absf(sin(_phase_time * 6.0)), 0)
 			if not _busy:  # (D1118: guards near it give chase; enough of them at it: caught)
 				var by: Array = patrol.call(&"chase", delta, _market(), thief.position, kind, bool(play.game.thief.get("found", true)))
 				if not by.is_empty():
@@ -256,7 +271,7 @@ func _steal() -> void:
 	var market := _market()
 	var node: Node3D = market.building_nodes.get(slot.id) as Node3D
 	if node != null:  # (the stall shows a shaking "!")
-		_alarm = _label3d(Color(1.0, 0.92, 0.85), UiStyle.VERMILION, 64)
+		_alarm = _label3d(Color(1.0, 0.92, 0.85), UiStyle.VERMILION, 72)
 		_alarm.text = "!"
 		_alarm.position = Vector3(0, maxf(3.2, float(node.get_meta(&"marker_top", 3.6))) + 0.6, 0)
 		node.add_child(_alarm)
@@ -370,6 +385,7 @@ func _caught() -> void:
 		return
 	_set_phase(Phase.CAUGHT)
 	_meter.visible = false
+	_mark.visible = false
 	thief.walk(PackedVector3Array())
 	thief.play_action(&"give_up")
 	_drop_bag()
@@ -388,6 +404,7 @@ func _caught_by(by: Array) -> void:
 		return
 	_set_phase(Phase.CAUGHT)
 	_meter.visible = false
+	_mark.visible = false
 	thief.walk(PackedVector3Array())
 	patrol.call(&"caught", _market(), by, thief.position)
 	thief.play_action(&"give_up")
@@ -426,6 +443,7 @@ func _go_away() -> void:
 	if thief == null:
 		return
 	_meter.visible = false
+	_mark.visible = false
 	thief.stop_action()
 	thief.pace = MarketCharacter.WALK_PACE * maxf(kind.run_pace, 1.5)
 	_route(thief.position, _market().layout.gate_point)
@@ -476,15 +494,16 @@ func _drop_bag() -> void:
 	tw.tween_callback(bag.queue_free)
 
 
+## A word over the world that stays readable at any zoom (D1121: fixed on screen, the owner could not see the meter).
 func _label3d(fill: Color, outline: Color, size: int) -> Label3D:
 	var l := Label3D.new()
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l.no_depth_test = true
-	l.fixed_size = false
-	l.pixel_size = 0.004
+	l.fixed_size = true
+	l.pixel_size = 0.00045  # (D1121: on screen about the size of the game's own markers; 0.0011 covered the view)
 	l.font = UiStyle.BODY_FONT
 	l.font_size = size
-	l.outline_size = 9
+	l.outline_size = 10
 	l.modulate = fill
 	l.outline_modulate = outline
 	l.render_priority = 3

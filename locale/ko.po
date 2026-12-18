@@ -5034,6 +5034,9 @@ msgstr "실음"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "저것 봐: 닭, 초록 이랑, 돌보는 사람들. 할머니가 보셨다면 크게 웃으셨을 거야."
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "보기만: '내보내기'는 카메라가 보는 곳에 캐릭터를 내보내요(이벤트 없음). F8로 숨기기."
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "마을 장식을 돌봐 분위기를 높게 유지해요."
 
@@ -5174,6 +5177,9 @@ msgstr "시장"
 
 msgid "Market day %d report"
 msgstr "%d번째 장 보고서"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "시장 이벤트: 지금 도둑 보내기 (물건 있는 가게로)"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요."
@@ -6480,9 +6486,6 @@ msgstr "골라서 내 땅의 원하는 곳을 클릭하세요: 길까지 오솔�
 msgid "Pick it from your trees"
 msgstr "나무에서 따기"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "골라서 '내보내기': 카메라가 보는 곳에 나타나요. F8로 숨기기."
-
 msgid "Pick the fruit"
 msgstr "열매 따기"
 
@@ -7517,9 +7520,6 @@ msgstr "판매: %s"
 
 msgid "Senbei"
 msgstr "센베이"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "지금 도둑 보내기 (물건 있는 가게로)"
 
 msgid "Serow"
 msgstr "산양"

@@ -5034,6 +5034,9 @@ msgstr "Cargada"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Mira: gallinas, hileras verdes y gente que las cuida. Tu abuela se reiría a carcajadas."
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "Solo ver: Soltar muestra un personaje donde mira la cámara (sin evento). F8 oculta esto."
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "Cuida las decoraciones del pueblo: el ambiente sigue alto."
 
@@ -5174,6 +5177,9 @@ msgstr "Mercado"
 
 msgid "Market day %d report"
 msgstr "Informe del día de mercado %d"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "Eventos del mercado: enviar un ladrón ahora (a un puesto con género)"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "¡Hoy hay feria! Vienen más clientes; vende 30 productos para el premio."
@@ -6480,9 +6486,6 @@ msgstr "Elígelo y haz clic donde quieras en tu terreno: se traza un camino hast
 msgid "Pick it from your trees"
 msgstr "Recógelo de tus árboles"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "Elige uno, Soltar: aparece donde mira la cámara. F8 oculta esto."
-
 msgid "Pick the fruit"
 msgstr "Recoger la fruta"
 
@@ -7517,9 +7520,6 @@ msgstr "Vende: %s"
 
 msgid "Senbei"
 msgstr "Senbei"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "Enviar un ladrón ahora (a un puesto con género)"
 
 msgid "Serow"
 msgstr "Serau"

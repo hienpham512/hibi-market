@@ -5034,6 +5034,9 @@ msgstr "Caricata"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Guarda: galline, file di verde e gente che se ne occupa. Tua nonna riderebbe di gusto."
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "Solo vedere: Rilascia mostra un personaggio dove guarda la telecamera (nessun evento). F8 lo nasconde."
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "Cura le decorazioni del paese: l'atmosfera resta alta."
 
@@ -5174,6 +5177,9 @@ msgstr "Mercato"
 
 msgid "Market day %d report"
 msgstr "Resoconto della giornata di mercato %d"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "Eventi del mercato: manda subito un ladro (a una bancarella rifornita)"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Oggi c'è la fiera! Più clienti; vendi 30 prodotti per il premio."
@@ -6480,9 +6486,6 @@ msgstr "Sceglilo e clicca dove vuoi sul tuo terreno: viene tracciato un sentiero
 msgid "Pick it from your trees"
 msgstr "Raccoglilo dai tuoi alberi"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "Scegline uno, Rilascia: appare dove guarda la telecamera. F8 lo nasconde."
-
 msgid "Pick the fruit"
 msgstr "Raccogli i frutti"
 
@@ -7517,9 +7520,6 @@ msgstr "Vende: %s"
 
 msgid "Senbei"
 msgstr "Senbei"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "Manda subito un ladro (a una bancarella rifornita)"
 
 msgid "Serow"
 msgstr "Serow"

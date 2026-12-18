@@ -5034,6 +5034,9 @@ msgstr "積み込み済み"
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "見てごらん：鶏に、緑の畝に、世話をする人たち。おばあさんなら大笑いしただろうね。"
 
+msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
+msgstr "見るだけ：「出す」でカメラの見ている所にキャラを出します（イベントなし）。F8で隠す。"
+
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "町の飾りの世話をして、雰囲気を高く保ちます。"
 
@@ -5174,6 +5177,9 @@ msgstr "市場"
 
 msgid "Market day %d report"
 msgstr "市の%d日目の報告"
+
+msgid "Market events: send a thief now (to a stocked stall)"
+msgstr "市場イベント：今すぐ泥棒を送る（品のある店へ）"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今日は市の日！お客さんが増えます。30個売るとご褒美。"
@@ -6480,9 +6486,6 @@ msgstr "選んで自分の土地の好きな場所をクリック：道まで小
 msgid "Pick it from your trees"
 msgstr "木から摘む"
 
-msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
-msgstr "選んで「出す」：カメラの見ている所に現れます。F8で隠す。"
-
 msgid "Pick the fruit"
 msgstr "実を摘む"
 
@@ -7517,9 +7520,6 @@ msgstr "売り物：%s"
 
 msgid "Senbei"
 msgstr "せんべい"
-
-msgid "Send a thief now (to a stocked stall)"
-msgstr "今すぐ泥棒を送る（品のある店へ）"
 
 msgid "Serow"
 msgstr "カモシカ"

@@ -20,3 +20,8 @@ Staff role GUARD, a Guards tab in Staff (Gonzaemon from level 6, Kaze from level
 chase, net, grab, salute), thief_caught {by}. To test: hire a guard, go to the market by day, send a thief from F8;
 watch the guard's beat, the chase when the thief comes near, the catch and the alert; the master thief with one
 guard (not caught by him alone) and with two; the tanuki (guards ignore him until clicked).
+
+## Run and fixed (D1121)
+Runs on the owner's save (tools/smoke/d1121_thief_probe.gd; THIEF_KIND, PROBE_CLICK=1 to click by script). Fixed: a
+stale thief record blocking all thieves, guards off duty at night, guards too far from the stalls, labels unreadable,
+F8 panel unclear. 493 tests pass. Seen: guard catch, master thief needing two, click catches, planned thieves.
