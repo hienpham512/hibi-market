@@ -11551,3 +11551,24 @@ seen in the owner's town over a working stall: a snowflake on a pale-blue disc, 
 The Feed-all routine (no button since D1152), the nightly smash caps (D1148) and the rampage delay (D1139) removed;
 GiantEvent's header, game-flow-v5.md, economy.md and events.md ("As built") say the giants as they are now;
 giant_patience is now only Mikoshi-nyūdō's growing time. 513 tests; smoke play clean (market p99 16.3 ms).
+
+## D1156 — A smashed town hall or land office opens its repair (18 Dec 2026)
+The owner: "can't repair the town hall or the land office: their window keeps opening". The click on a smashed
+building or service is checked first (piece or slot, and the temples' and shrines' own click), before the land
+office's map, the town hall's deeds or any other window: its repair card opens.
+
+## D1157 — A good counts at once, and feeding takes longer (18 Dec 2026)
+The owner: "throwing a good should count 1 and at once; clearing the giant with goods is too fast, the clicks too".
+Every liked good fills 1 (a favourite 2), the moment it is thrown (the chewing after is a look only). Hunger in goods:
+Daidarabotchi 40, Ōgama 36, Mikoshi-nyūdō and Yuki-nyūdō 44, Umibōzu 48, Bakekujira 60 (× 0.7 / 1 / 1.4 by
+strength). A plain click fills 0.2% (about 500 clicks). It stands 2.5 s after each throw (Ōgama stops its hop), so
+while goods keep coming it stays put. Seen in the test copy: three thrown, 0 → 3 of 40 at once.
+
+## D1158 — Giants come in by the gate (18 Dec 2026)
+The owner: "the giant appears from the gate". It comes in and goes out by the market's gate (Umibōzu rises there).
+The watchtowers' "farther away" no longer applies (their earlier warning stays).
+
+## D1159 — The smash, animated (18 Dec 2026)
+The owner: "add an animation when it destroys a building". A building smashed before your eyes shakes, then lurches
+over and sinks (0.8 s), a burst of dust and splinters puffs out of its base, and its boards fly out in arcs and land
+round it. One already smashed when the market loads is simply broken. Seen in the test copy (the land office).

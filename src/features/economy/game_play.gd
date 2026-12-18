@@ -2184,10 +2184,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	if p is MarketBase and point != Vector3.INF and held.is_empty() and (p as MarketBase).visitors != null:  # (D830)
 		for tp: Array in (p as MarketBase).visitors.temples():
 			if Vector2(point.x - (tp[1] as Vector3).x, point.z - (tp[1] as Vector3).z).length() < 1.8:
+				if game.damaged.has(String(tp[0])):  # (D1156: smashed: its repair, never its own window)
+					open_repair(String(tp[0]))
+					return
 				if not _temple_bell_click(String(tp[0])):
 					open_temple("", true)
 				return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
+	if p is MarketBase and not hit.is_empty():  # (D1156, the owner: "can't repair the town hall or the land office: their
+		# window opens": a smashed building or service opens its repair first, whatever else it is)
+		var hit_uid: String = ""
+		if String(hit.get("type", "")) == "piece" and hit.get("piece") != null:
+			hit_uid = String((hit.piece as PlacePiece).get_meta(&"uid", ""))
+		elif hit.get("slot") != null:
+			hit_uid = String((hit.slot as BuildingSlot).id)
+		if not hit_uid.is_empty() and game.damaged.has(hit_uid):
+			open_repair(hit_uid)
+			return
 	if hit.is_empty() and held.is_empty() and point != Vector3.INF and p.terrain != null \
 			and p.terrain.height(point.x, point.z) < LookDev.WATER_LEVEL:
 		# D639 (the owner: "clicking the river, the lake or the sea not bought yet opens the land office's waters")

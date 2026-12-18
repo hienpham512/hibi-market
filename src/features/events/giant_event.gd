@@ -55,12 +55,14 @@ var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)
 var _clicks: int = 0  # (D1146: plain clicks on it this visit)
 var _feeding_until: float = -1.0  # (D1154: it stands to eat until then, and while goods wait to be eaten)
 var _was_feeding: bool = false
+var _hop_tw: Tween
 var _last_click: int = 0
 var _queue: Array[String] = []  # (D1139: goods caught and not yet eaten: the meter fills as it eats each)
 var _eat_in: float = 0.0
 var _smash_in: float = 0.0
 var _smashing: bool = false
 var _wrecks: Dictionary = {}  # (lot -> its wreck node, over the building)
+var _fresh: Dictionary = {}  # (D1159: smashed just now: its fall is animated)
 
 
 func _process(delta: float) -> void:
@@ -204,7 +206,8 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 			if full != null:
 				_landed = String(full.id)
 				_centre = full.position
-	_edge = _far_edge(market, _centre)
+	# (D1158, the owner: "the giant appears from the gate": it comes in, and goes out, by the market's gate)
+	_edge = market.layout.gate_point
 	_hit = {}
 	_stunned_until = -1.0
 	_defended = int(r.data.get("strength", 1)) == 0 and not g.never_loss \
@@ -441,13 +444,21 @@ func _unhandled_input(event: InputEvent) -> void:
 ## settled at the visit's end, in one batch).
 func _throw(id: String) -> void:
 	_thrown[id] = int(_thrown.get(id, 0)) + 1
-	_queue.append(id)  # (D1139: eaten in its time, the meter filling as it chews)
+	_queue.append(id)  # (its chewing, one after another: a look only)
+	# (D1157, the owner: "each good counts 1, at once": the meter fills the moment it is thrown)
+	_meter += GiantRules.fill_of(data, id)
 	_fly(id)
-	# (D1154, the owner: "when throwing at the giant it still walks non-stop": it stops and eats while there is food)
-	_feeding_until = maxf(_feeding_until, _time + 1.2)
-	if not _hopping:
-		giant.walk(PackedVector3Array())
+	# (D1154, D1157: "when throwing it still keeps going": it stops and eats, and stays while goods keep coming)
+	_feeding_until = maxf(_feeding_until, _time + 2.5)
+	_stop_for_food()
 	giant.play_action(&"catch_eat")
+	_refresh_bar()
+	if _meter >= float(play.game.giant.get("need", INF)):
+		var g := giant
+		Later.after(self, 0.8).connect(func() -> void:  # (it swallows the last one first)
+			if giant == g and is_instance_valid(g) and (phase == Phase.WALK or phase == Phase.CENTRE):
+				_queue.clear()
+				_end("full"))
 	play._sound(&"throw")  # (D1137: a whoosh, then it munches as it catches)
 	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
 	# (D1140, the owner: "no push back when throwing at the giant": it catches and eats where it stands; only the temple
@@ -652,6 +663,7 @@ func _hop_toward(to: Vector3) -> void:
 	giant.play_action(&"hop")  # (D1137: crouch, spring, land: 0.5 s crouched, 0.7 s up)
 	var c := giant
 	var tw := c.create_tween()
+	_hop_tw = tw
 	tw.tween_interval(0.5)
 	tw.tween_method(func(t: float) -> void:
 		if is_instance_valid(c):
@@ -1029,22 +1041,15 @@ func _eat(delta: float) -> void:
 	if _eat_in > 0.0:
 		return
 	_eat_in = ThiefRules.config().giant_eat_seconds
-	var id: String = _queue.pop_front()
-	_meter += GiantRules.fill_of(data, id)
+	_queue.pop_front()  # (D1157: counted when thrown; here only its chewing)
 	play._sound(&"munch")
 	if giant != null and is_instance_valid(giant):
 		giant.play_action(&"catch_eat" if _queue.is_empty() else &"eat")
-	_refresh_bar()
-	if _meter >= float(play.game.giant.get("need", INF)):
-		_queue.clear()
-		_end("full")
 
 
 ## Its time is up: what it ate (and what it was still chewing) decides: almost full, the fine pack; less, a last
 ## smash of the buildings near it (its night's cap) and the normal pack.
 func _time_up() -> void:
-	for q: String in _queue:
-		_meter += GiantRules.fill_of(data, q)
 	_queue.clear()
 	var share: float = _meter / maxf(float(play.game.giant.get("need", 1.0)), 0.001)
 	if share < ThiefRules.config().giant_almost and not data.never_loss:
@@ -1098,6 +1103,7 @@ func _smash_near(anywhere: bool = false) -> bool:
 	var at: String = best_id
 	play.notify("giant", tr("%s smashed %s! Repair it to open it again.") % [tr(data.display_name), where],
 		func() -> void: play.open_repair(at))
+	_fresh[best_id] = true  # (D1159: this one breaks before your eyes)
 	_sync_wrecks()
 	return true
 
@@ -1125,17 +1131,33 @@ func _sync_wrecks() -> void:
 		var house := market.world.nodes.get(String(lot)) as Node3D
 		if house == null or not is_instance_valid(house):
 			continue
-		_wrecks[lot] = _wreck(house, String(lot))
+		_wrecks[lot] = _wreck(house, String(lot), _fresh.has(lot))
+		_fresh.erase(lot)
 
 
-func _wreck(house: Node3D, lot: String) -> Node3D:
+func _wreck(house: Node3D, lot: String, animate: bool = false) -> Node3D:
 	if not house.has_meta(&"wreck_basis"):
 		house.set_meta(&"wreck_basis", house.basis)
 		house.set_meta(&"wreck_y", house.position.y)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(lot)
-	house.basis = house.basis * Basis(Vector3(0, 0, 1), deg_to_rad(rng.randf_range(9.0, 12.0) * (1.0 if rng.randf() < 0.5 else -1.0)))
-	house.position.y = float(house.get_meta(&"wreck_y")) - 0.35
+	var lean: float = deg_to_rad(rng.randf_range(9.0, 12.0) * (1.0 if rng.randf() < 0.5 else -1.0))
+	var start_basis: Basis = house.get_meta(&"wreck_basis")
+	var start_y: float = float(house.get_meta(&"wreck_y"))
+	var end_basis: Basis = start_basis * Basis(Vector3(0, 0, 1), lean)
+	if animate:  # (D1159, the owner: "an animation when it destroys a building": it shakes, then lurches and sinks)
+		var tw := house.create_tween()
+		for k: int in 6:
+			var wob: float = deg_to_rad(3.5) * (1.0 if k % 2 == 0 else -1.0) * (1.0 - k / 7.0)
+			tw.tween_property(house, "basis", start_basis * Basis(Vector3(0, 0, 1), wob), 0.06)
+		tw.tween_method(func(t: float) -> void:
+			if is_instance_valid(house):
+				house.basis = start_basis * Basis(Vector3(0, 0, 1), lean * ease(t, 0.4))
+				house.position.y = start_y - 0.35 * t, 0.0, 1.0, 0.5)
+		_smash_burst(house)
+	else:
+		house.basis = end_basis
+		house.position.y = start_y - 0.35
 	var w := Node3D.new()
 	w.name = "Wreck"
 	house.add_child(w)
@@ -1149,9 +1171,26 @@ func _wreck(house: Node3D, lot: String) -> Node3D:
 		plank.mesh = box
 		var a: float = rng.randf() * TAU
 		var d: float = rng.randf_range(1.2, 3.2)
-		plank.position = Vector3(cos(a) * d, 0.05 + rng.randf() * 0.25, sin(a) * d)
-		plank.rotation = Vector3(rng.randf_range(-0.6, 0.6), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))
+		var land := Vector3(cos(a) * d, 0.05 + rng.randf() * 0.25, sin(a) * d)
+		var spin := Vector3(rng.randf_range(-0.6, 0.6), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))
 		w.add_child(plank)
+		if animate:  # (each board flies out of the building in an arc and lands)
+			var from := Vector3(rng.randf_range(-0.6, 0.6), rng.randf_range(2.0, 3.5), rng.randf_range(-0.6, 0.6))
+			var up: float = rng.randf_range(1.0, 2.2)
+			var delay: float = 0.3 + rng.randf() * 0.25
+			plank.position = from
+			plank.visible = false
+			var pt := plank.create_tween()
+			pt.tween_interval(delay)
+			pt.tween_callback(func() -> void: plank.visible = true)
+			pt.tween_method(func(t: float) -> void:
+				if is_instance_valid(plank):
+					plank.position = from.lerp(land, t) + Vector3(0, up * sin(PI * t), 0)
+					plank.rotation = spin * t * 2.0, 0.0, 1.0, rng.randf_range(0.5, 0.8))
+			pt.tween_property(plank, "rotation", spin, 0.1)
+		else:
+			plank.position = land
+			plank.rotation = spin
 	var dust := CPUParticles3D.new()  # (a slow wisp of dust)
 	dust.amount = 18
 	dust.lifetime = 3.0
@@ -1344,3 +1383,56 @@ func _run_off(c: MarketCharacter, from: Vector2) -> void:
 	c.pace = MarketCharacter.RUN_PACE
 	c.walk(PackedVector3Array([Vector3(to.x, 0, to.y)]), true)
 	c.leaving = true
+
+
+## D1157: it stops where it is for food: no walking, no hop in the air (Ōgama lands where it is).
+func _stop_for_food() -> void:
+	if giant == null or not is_instance_valid(giant):
+		return
+	giant.walk(PackedVector3Array())
+	if _hopping and _hop_tw != null and _hop_tw.is_valid():
+		_hop_tw.kill()  # (Ōgama lands where it is)
+	_hopping = false
+	if data.float_m <= 0.0 and giant.float_height > 0.0 and _landed.is_empty():
+		giant.float_height = 0.0
+
+
+## D1159: the smash itself: a burst of dust and splinters bursting out of the building's base.
+func _smash_burst(house: Node3D) -> void:
+	var market := _market()
+	if market == null:
+		return
+	var burst := CPUParticles3D.new()
+	burst.one_shot = true
+	burst.amount = 48
+	burst.lifetime = 1.6
+	burst.explosiveness = 0.9
+	burst.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	burst.emission_sphere_radius = 1.6
+	burst.direction = Vector3.UP
+	burst.spread = 80.0
+	burst.initial_velocity_min = 2.0
+	burst.initial_velocity_max = 5.0
+	burst.gravity = Vector3(0, -2.5, 0)
+	burst.damping_min = 1.5
+	burst.damping_max = 3.0
+	burst.scale_amount_min = 0.5
+	burst.scale_amount_max = 1.4
+	var curve := Curve.new()  # (each puff swells, then thins away)
+	curve.add_point(Vector2(0, 0.4))
+	curve.add_point(Vector2(0.3, 1.0))
+	curve.add_point(Vector2(1, 0.0))
+	burst.scale_amount_curve = curve
+	var puff := SphereMesh.new()
+	puff.radius = 0.5
+	puff.height = 1.0
+	var pm := StandardMaterial3D.new()
+	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pm.albedo_color = Color(0.62, 0.56, 0.5, 0.5)
+	puff.material = pm
+	burst.mesh = puff
+	market.add_child(burst)
+	burst.global_position = house.global_position + Vector3(0, 0.8, 0)
+	burst.emitting = true
+	Later.after(burst, 2.5).connect(burst.queue_free)
