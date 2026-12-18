@@ -11316,3 +11316,8 @@ All 503 tests pass in the synced copy (tools/run_tests.sh), the seven giant test
 textures of the event cast were at their first import's size (0) and failed test_character_textures_import_at_512;
 remade in the copy and set to 512 px there (the project's files were already right). The giants are not yet seen in
 the game: the owner was playing.
+
+## D1130 — F8: send any giant, at any Town level (18 Dec 2026)
+For the owner's tests: the F8 panel has a button for each of the six giants (it comes now, whatever the season,
+weather or moon), and in debug builds the panel brings one below Town level 8 too (a test plan when the rules plan
+none). Release builds are unchanged.

@@ -37,6 +37,8 @@ var _centre: Vector3 = Vector3.ZERO
 var _edge: Vector3 = Vector3.ZERO
 var _at_centre_since: float = -1.0
 var _time: float = 0.0
+## D1130: the F8 test panel lets a giant come below Town level 8 (debug builds only).
+var test_any_level: bool = false
 var _grow: float = 1.0  # (D1128: Mikoshi-nyūdō's height now, times its size)
 var _landed: String = ""  # (D1128: the stall Ōgama hops to)
 var _hopping: bool = false
@@ -67,7 +69,7 @@ func _step() -> void:
 		await Backend.submit(BackendRequest.new(&"giant_tidy", {}))
 		_busy = false
 		return
-	if game.level < cfg.giant_level:
+	if game.level < cfg.giant_level and not (test_any_level and OS.is_debug_build()):
 		return
 	var plan: Dictionary = GiantRules.tonight(game)
 	if plan.is_empty():

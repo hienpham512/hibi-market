@@ -53,6 +53,13 @@ func _ready() -> void:
 		thieves.add_child(_button(td.display_name, func() -> void: _send_thief(String(td.id))))
 	box.add_child(thieves)
 	box.add_child(_button("Send tonight's giant now", _send_giant))  # (D1126)
+	var giants_row := HFlowContainer.new()  # (D1130: any giant now, whatever the season and weather)
+	var ids: Array = GiantRules.giants().keys()
+	ids.sort()
+	for id: Variant in ids:
+		var gid := String(id)
+		giants_row.add_child(_button(GiantRules.giant_of(gid).display_name, func() -> void: _send_giant(gid)))
+	box.add_child(giants_row)
 	var guards := HBoxContainer.new()
 	guards.add_child(_button("Add a test guard (free)", func() -> void: _add_guard("e02_guard_b")))
 	guards.add_child(_button("+ Gonzaemon", func() -> void: _add_guard("e01_guard_a")))
@@ -223,18 +230,26 @@ func _send_thief(kind_id: String) -> void:
 	_status.text = String(await ev.call(&"send_now", kind_id))
 
 
-## D1126: tonight's giant comes now (its window opened at once; Town level 8 and the market needed).
-func _send_giant() -> void:
+## D1126: tonight's giant comes now (its window opened at once; at the market). D1130: or the one named, at any level.
+func _send_giant(which: String = "") -> void:
 	var game: GameState = play.game
-	if game.level < ThiefRules.config().giant_level or play.places.current != &"market":
-		_status.text = "Giants need Town level %d and the market." % ThiefRules.config().giant_level
+	if play.places.current != &"market":
+		_status.text = "Go to the market first."
 		return
+	var ev: Node = play.get_node_or_null(^"GiantEvent")
+	if ev != null:
+		ev.set(&"test_any_level", true)  # (D1130: the test panel brings a giant at any Town level)
 	if GiantRules.tonight(game).is_empty():
 		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
+	if GiantRules.tonight(game).is_empty():  # (below Town level 8 the rules plan nothing: a test plan, debug only)
+		game.giant_night = {"day": MarketRules.game_day(game.now()), "giant": "daidarabotchi", "from": game.now(),
+			"to": game.now() + 600, "strength": 1}
 	var plan: Dictionary = GiantRules.tonight(game)
 	if plan.is_empty() or not game.giant.is_empty():
 		_status.text = "No giant can come now."
 		return
+	if not which.is_empty():
+		plan["giant"] = which
 	plan["from"] = game.now()
 	plan["to"] = game.now() + 600
 	plan.erase("came")
