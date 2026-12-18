@@ -831,8 +831,8 @@ msgstr "양 한 마리"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "항구에서 등대섬으로 배가 갑니다: 바다 건너의 오래된 어촌으로, 등대는 몇 년째 꺼져 있습니다. 한 번 빌리면 언제든 당신과 마을 사람들을 태워 줍니다."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
-msgstr "사당이나 절은 둘레의 건물을 거대 요괴로부터 지켜요. 그 안에서는 거대 요괴가 느려지고, 건물을 부수려면 여러 번 쳐야 해요. 3레벨이면 부서지지 않아요. 큰 사당일수록 넓게 지켜요."
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
+msgstr "사당이나 절은 둘레의 건물을 거대 요괴로부터 지켜요. 그 안에서는 거대 요괴가 느려지고, 건물을 부수려면 여러 번 쳐야 해요(레벨별 2, 3, 6번). 큰 사당일수록 넓게 지켜요."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "나중에 배운 스킬이 아직 이것을 필요로 해요: 그것부터 되돌리세요."

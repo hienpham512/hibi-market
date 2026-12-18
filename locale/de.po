@@ -831,8 +831,8 @@ msgstr "Ein Schaf"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Ein Schiff fährt vom Hafen zur Leuchtturminsel: ein altes Fischerdorf jenseits des Meeres, sein Leuchtturm seit Jahren dunkel. Einmal gechartert, bringt es dich und die Leute aus der Stadt hinüber, wann immer du willst."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
-msgstr "Ein Schrein oder der Tempel schützt die Gebäude in seinem Kreis vor den Riesengeistern: Der Riese geht dort langsamer und braucht mehrere Schläge. Stufe 3: nichts wird zertrümmert. Größere Schreine schützen einen größeren Kreis."
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
+msgstr "Ein Schrein oder der Tempel schützt die Gebäude in seinem Kreis vor den Riesengeistern: Der Riese geht dort langsamer und braucht mehrere Schläge (je nach Stufe 2, 3, dann 6). Größere Schreine schützen einen größeren Kreis."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Eine später gelernte Fähigkeit braucht sie noch: nimm zuerst jene zurück."

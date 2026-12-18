@@ -831,8 +831,8 @@ msgstr "ヒツジを1頭"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "港から灯台島へ船が出ます：海の向こうの古い漁村で、灯台は何年も消えたまま。一度借りれば、いつでもあなたと町の人を渡してくれます。"
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
-msgstr "祠やお寺は、まわりの建物を大妖怪から守ります。その中では大妖怪の歩みが遅くなり、建物を壊すのに何度も叩く必要があります。レベル3なら壊されません。大きな祠ほど広く守ります。"
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
+msgstr "祠やお寺は、まわりの建物を大妖怪から守ります。その中では大妖怪の歩みが遅くなり、建物を壊すのに何度も叩く必要があります（レベルごとに2、3、6回）。大きな祠ほど広く守ります。"
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"

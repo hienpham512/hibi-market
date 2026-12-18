@@ -831,8 +831,8 @@ msgstr "Un mouton"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Un bateau part du port vers l'île du Phare : un vieux village de pêcheurs de l'autre côté de la mer, son phare éteint depuis des années. Affrétez-le une fois, et il vous emmène, vous et les habitants, quand vous voulez."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
-msgstr "Un sanctuaire ou le temple protège les bâtiments de son cercle des esprits géants : le géant y marche plus lentement et doit frapper plusieurs fois pour démolir. Niveau 3 : rien n'est démoli. Plus le sanctuaire est grand, plus le cercle l'est."
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
+msgstr "Un sanctuaire ou le temple protège les bâtiments de son cercle des esprits géants : le géant y marche plus lentement et doit frapper plusieurs fois pour démolir (2, 3 puis 6 selon le niveau). Plus le sanctuaire est grand, plus le cercle l'est."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Une compétence apprise après en a encore besoin : reprenez-la d'abord."

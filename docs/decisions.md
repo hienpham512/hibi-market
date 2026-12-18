@@ -11617,3 +11617,7 @@ doesn't destroy the buildings near them; each has a level: 2 makes it slower and
 - Also: the temple's "Goods" wishes tab was never translated (its names were not marked): now in every language.
 Seen in the test copy: the Protection tab (the old temple 12 m, the Inari shrine 7 m, their prices). Tests:
 test_guardian_levels, test_smash_and_repair (two hits in a level 1 circle).
+
+## D1164 — A level 3 guardian: six hits, not unbreakable (18 Dec 2026)
+The owner: "at level 3 the building can be smashed, but longer: 6 hits". DefenceData.level_hits 2 / 3 / 6; the
+Protection tab's note says so. Test: test_guardian_levels (five hits hold, the sixth smashes).

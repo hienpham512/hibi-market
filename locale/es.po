@@ -831,8 +831,8 @@ msgstr "Una oveja"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Un barco zarpa del puerto a la isla del Faro: un viejo pueblo pesquero al otro lado del mar, su faro apagado desde hace años. Flétalo una vez y te llevará a ti y a la gente del pueblo cuando quieras."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."
-msgstr "Un santuario o el templo protege los edificios de su círculo de los espíritus gigantes: el gigante camina más lento allí y necesita varios golpes para destrozarlos. Nivel 3: no destroza ninguno. Cuanto más grande el santuario, mayor el círculo."
+msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
+msgstr "Un santuario o el templo protege los edificios de su círculo de los espíritus gigantes: el gigante camina más lento allí y necesita varios golpes para destrozarlos (2, 3 y luego 6 según el nivel). Cuanto más grande el santuario, mayor el círculo."
 
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Una habilidad aprendida después aún la necesita: devuelve esa primero."

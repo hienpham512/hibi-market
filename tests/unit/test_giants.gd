@@ -362,8 +362,10 @@ func test_guardian_levels() -> void:
 		if String(e2.uid) == "sh":
 			assert_true(float(e2.radius) > r1, "its circle grew")
 	assert_true(_ask(&"shrine_upgrade", {"uid": "sh"}).accepted, "level 3")
-	assert_eq(GiantRules.hits_needed(game, "s1"), 0, "level 3: it can't be smashed")
+	assert_eq(GiantRules.hits_needed(game, "s1"), 6, "level 3: six hits (D1164)")
 	_visit("daidarabotchi")
-	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "the giant can't smash it")
+	for i: int in 5:
+		assert_false(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "it holds hit %d" % (i + 1))
+	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "the sixth hit smashes it")
 	assert_eq(_ask(&"shrine_upgrade", {"uid": "sh"}).error, &"maxed", "three levels at most")
 	_teardown()

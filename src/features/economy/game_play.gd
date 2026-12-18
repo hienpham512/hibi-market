@@ -9389,7 +9389,7 @@ func open_temple(item_id: String = "", donations_first: bool = false) -> void:
 ## D1163 (the owner: "shrines and the temple guard the buildings round them; each has a level"): every shrine and
 ## the temple: its level, its circle, what it does there, and its next level's price (Upgrade).
 func _fill_protection(w: CatalogWindow) -> void:
-	w.note(tr("A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them. Level 3: none smashed. Bigger shrines guard a bigger circle."))
+	w.note(tr("A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."))
 	var any: bool = false
 	for e: Dictionary in GiantRules.placed_defences(game):
 		var def: DefenceData = e.def
