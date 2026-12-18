@@ -3588,6 +3588,9 @@ msgstr "Repu · %s"
 msgid "Full · hungry again in %s"
 msgstr "Repu · faim à nouveau dans %s"
 
+msgid "Full!"
+msgstr "Repu !"
+
 msgid "Full: expand the building for more room."
 msgstr "Plein : agrandissez le bâtiment pour plus de place."
 

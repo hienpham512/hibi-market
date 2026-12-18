@@ -3588,6 +3588,9 @@ msgstr "No rồi · %s"
 msgid "Full · hungry again in %s"
 msgstr "No rồi · đói lại sau %s"
 
+msgid "Full!"
+msgstr "No rồi!"
+
 msgid "Full: expand the building for more room."
 msgstr "Đầy rồi: mở rộng chuồng để có thêm chỗ."
 

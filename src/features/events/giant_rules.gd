@@ -105,7 +105,12 @@ static func plan_for(state: GameState, day: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("giant:%d:%s" % [day, state.town_name])
 	var start: int = MarketRules.day_start(day)
-	var from: int = start + int(rng.randf_range(cfg.giant_start_hours.x, cfg.giant_start_hours.y) * 60.0)
+	# (D1138: any time of the night, at random: the evening's hours or the small hours of this game day, by their length)
+	var eve: float = cfg.giant_start_hours.y - cfg.giant_start_hours.x
+	var early: float = cfg.giant_early_hours.y - cfg.giant_early_hours.x
+	var pick: float = rng.randf() * (eve + early)
+	var hour: float = cfg.giant_start_hours.x + pick if pick < eve else cfg.giant_early_hours.x + (pick - eve)
+	var from: int = start + int(hour * 60.0)
 	var to: int = from + int(cfg.giant_window_hours * 60.0)
 	var pool: Array[GiantData] = []
 	var total: float = 0.0

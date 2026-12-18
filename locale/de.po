@@ -3588,6 +3588,9 @@ msgstr "Satt · %s"
 msgid "Full · hungry again in %s"
 msgstr "Satt · wieder hungrig in %s"
 
+msgid "Full!"
+msgstr "Satt!"
+
 msgid "Full: expand the building for more room."
 msgstr "Voll: Erweitere das Gebäude für mehr Platz."
 

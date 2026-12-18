@@ -26,6 +26,7 @@ var giant: MarketCharacter
 var data: GiantData
 var cast: CastCharacterData
 var bar: CanvasLayer  # (GiantBar)
+var meter: Node3D  # (D1138: GiantMeter, over its head)
 var _tick: float = 0.0
 var _busy: bool = false
 var _session_since: int = -1
@@ -91,9 +92,15 @@ func _step() -> void:
 		return
 	var day: int = int(plan.day)
 	var hour: float = MarketRules.hour_of(game.now())
-	if hour >= cfg.giant_dusk_hour and _told_dusk != day and game.now() < int(plan.from):
+	if hour >= cfg.giant_dusk_hour and _told_dusk != day:
 		_told_dusk = day
-		_dusk_notice(g, plan)
+		if game.now() < int(plan.from):
+			_dusk_notice(g, plan)
+		else:  # (D1138: tonight's giant comes after midnight: the next game day's plan, early hours)
+			var next: Dictionary = GiantRules.plan_for(game, day + 1)
+			var ng: GiantData = GiantRules.giant_of(String(next.get("giant", "")))
+			if ng != null and Weather.game_hour(int(next.from)) < cfg.giant_dusk_hour:
+				_dusk_notice(ng, next)
 	# (a game minute is a real second: MARKET_SECONDS 1440)
 	var warn: int = int(cfg.giant_warn_minutes + GiantRules.watch(game).x)  # (D1131: watchtowers warn earlier)
 	if game.now() >= int(plan.from) - warn and game.now() < int(plan.from) and _told_near != day:
@@ -202,6 +209,9 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	if not cast.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(cast))
 	c.add_child(ThiefRules.event_plate(g.display_name, Color(0.5, 0.33, 0.56), "", cast.height_m * SIZE))
+	meter = (load("res://src/features/events/giant_meter.gd") as GDScript).new()  # (D1138: its satisfaction overhead)
+	meter.set(&"height", cast.height_m * SIZE * RarityPlate.HEIGHT_FACTOR + RarityPlate.HEIGHT_OFFSET + 0.5 + g.float_m)
+	c.add_child(meter)
 	giant = c
 	if g.leave_style == &"sink":  # (D1137: it walks once it has risen)
 		var risen := c
@@ -337,7 +347,8 @@ func _refresh_bar() -> void:
 	for id: Variant in GiantRules.liked_now(play.game, data):
 		list.append([String(id), _left(String(id)), data.favourites.has(String(id))])
 	bar.call(&"set_items", list)
-	bar.call(&"set_meter", _meter, float(play.game.giant.get("need", 1.0)))
+	if meter != null and is_instance_valid(meter):
+		meter.call(&"set_value", _meter, float(play.game.giant.get("need", 1.0)))
 
 
 func _unhandled_input(event: InputEvent) -> void:

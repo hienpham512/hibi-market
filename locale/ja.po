@@ -3588,6 +3588,9 @@ msgstr "満腹 · %s"
 msgid "Full · hungry again in %s"
 msgstr "満腹 · あと%sでお腹がすきます"
 
+msgid "Full!"
+msgstr "満腹！"
+
 msgid "Full: expand the building for more room."
 msgstr "満員：建物を広げると入れられます。"
 

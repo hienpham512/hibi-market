@@ -3588,6 +3588,9 @@ msgstr "吃饱了 · %s"
 msgid "Full · hungry again in %s"
 msgstr "吃饱了 · %s后又会饿"
 
+msgid "Full!"
+msgstr "吃饱了！"
+
 msgid "Full: expand the building for more room."
 msgstr "满了：扩建建筑才能放更多。"
 

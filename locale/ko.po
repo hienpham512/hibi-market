@@ -3588,6 +3588,9 @@ msgstr "배불러요 · %s"
 msgid "Full · hungry again in %s"
 msgstr "배불러요 · %s 뒤에 다시 배고파요"
 
+msgid "Full!"
+msgstr "배불러요!"
+
 msgid "Full: expand the building for more room."
 msgstr "꽉 찼어요: 건물을 넓히면 더 들어가요."
 

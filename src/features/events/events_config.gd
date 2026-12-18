@@ -24,7 +24,10 @@ extends Resource
 ## Giants come every night from this Town level (Phase 2, D1126).
 @export var giant_level: int = 8
 ## The nightly arrival window: it starts between these game hours, and lasts this many game hours.
-@export var giant_start_hours: Vector2 = Vector2(20.0, 22.5)
+@export var giant_start_hours: Vector2 = Vector2(19.0, 22.5)
+## D1138 (the owner: "the giant comes every night at a random time"): or after midnight, in these hours of the day (its
+## window starts in the evening or the small hours, at random: the whole night).
+@export var giant_early_hours: Vector2 = Vector2(0.0, 3.5)
 @export var giant_window_hours: float = 1.5
 ## Strength: weights of calm, normal and strong nights, and how much each scales the hunger and the reward.
 @export var giant_strength_weights: Vector3 = Vector3(50, 35, 15)

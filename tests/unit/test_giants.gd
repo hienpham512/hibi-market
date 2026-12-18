@@ -50,7 +50,9 @@ func test_the_nightly_plan() -> void:
 	var cfg: EventsConfig = ThiefRules.config()
 	var start: int = MarketRules.day_start(MarketRules.game_day(game.now()))
 	var hour: float = float(int(game.giant_night.from) - start) / 60.0
-	assert_true(hour >= cfg.giant_start_hours.x and hour <= cfg.giant_start_hours.y, "its window starts in the night's hours")
+	var evening: bool = hour >= cfg.giant_start_hours.x and hour <= cfg.giant_start_hours.y
+	var small_hours: bool = hour >= cfg.giant_early_hours.x and hour <= cfg.giant_early_hours.y
+	assert_true(evening or small_hours, "its window starts at night (%.2f h)" % hour)
 	assert_true(GiantRules.giant_of(String(game.giant_night.giant)) != null, "a real giant (the fallback at least)")
 	var again: Dictionary = game.giant_night.duplicate()
 	_ask(&"giant_plan")
@@ -236,4 +238,23 @@ func test_collection_counts() -> void:
 	assert_eq(int(game.lifetime.get("giant_rampage_daidarabotchi", 0)), 1, "a defended night is no rampage")
 	assert_eq(int(game.lifetime.get("giant_defended_daidarabotchi", 0)), 1, "turned away once")
 	assert_eq(int(game.lifetime.get("giant_given_daidarabotchi_rice", 0)), 2, "the rice it was given")
+	_teardown()
+
+
+## D1138: a giant every night, at a random time over the whole night (evening or small hours), never by day.
+func test_every_night_at_a_random_time() -> void:
+	_setup()
+	var cfg: EventsConfig = ThiefRules.config()
+	var hours: Dictionary = {}
+	var early: int = 0
+	for day: int in range(500, 560):
+		var plan: Dictionary = GiantRules.plan_for(game, day)
+		assert_false(plan.is_empty(), "day %d: a giant" % day)
+		var h: float = float(int(plan.from) - MarketRules.day_start(day)) / 60.0
+		assert_true((h >= cfg.giant_start_hours.x and h <= cfg.giant_start_hours.y) or h <= cfg.giant_early_hours.y, "at night: %.2f" % h)
+		hours[int(h)] = true
+		if h < 12.0:
+			early += 1
+	assert_true(hours.size() >= 6, "at many different hours")
+	assert_true(early > 0 and early < 60, "some after midnight, some in the evening")
 	_teardown()

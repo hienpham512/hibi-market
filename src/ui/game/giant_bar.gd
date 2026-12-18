@@ -1,7 +1,8 @@
 class_name GiantBar
 extends CanvasLayer
-## D1126 (docs/events.md Phase 2): while a giant spirit visits, its banner at the top (its picture, name, the night's
-## strength, the satisfaction meter) and, at the bottom, the liked items the player has (picture, name, how many, a
+## D1126 (docs/events.md Phase 2): while a giant spirit visits, at the bottom its picture, name and the night's strength
+## (D1138: no banner at the top any more; its satisfaction is a bar over its head, GiantMeter), and the liked items the
+## player has (picture, name, how many, a
 ## star on favourites): pick one, then click the giant to throw it; Feed gives enough at once. A view only: GiantEvent
 ## owns the rules side.
 
@@ -11,8 +12,6 @@ signal bell_pressed  # (D1131: the temple bell)
 
 const COLOUR: Color = Color(0.62, 0.46, 0.84)
 
-var _meter: ProgressBar
-var _meter_text: Label
 var _items: HBoxContainer
 var _feed: Button
 var _selected: String = ""
@@ -22,44 +21,6 @@ var _bell: Button
 
 func _ready() -> void:
 	layer = 18
-	var top := CenterContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_top = 96
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(top)
-	var banner: UiPanel = UiPanel.make(&"sheet", Vector4(16, 8, 16, 10))
-	banner.custom_minimum_size = Vector2(380, 0)
-	top.add_child(banner)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 12)
-	banner.add_child(row)
-	var pic := TextureRect.new()
-	pic.name = "Portrait"
-	pic.custom_minimum_size = Vector2(52, 52)
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	row.add_child(pic)
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(col)
-	_title = UiStyle.label("", 13, Color("e0c8ff"))
-	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	col.add_child(_title)
-	_meter = ProgressBar.new()
-	_meter.custom_minimum_size = Vector2(260, 16)
-	_meter.show_percentage = false
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("ffb36a")
-	fill.set_corner_radius_all(8)
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0, 0, 0, 0.35)
-	back.set_corner_radius_all(8)
-	_meter.add_theme_stylebox_override(&"fill", fill)
-	_meter.add_theme_stylebox_override(&"background", back)
-	col.add_child(_meter)
-	_meter_text = UiStyle.label("", 9, Color(UiPanel.TEXT, 0.75))
-	_meter_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	col.add_child(_meter_text)
 	var bottom := CenterContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_top = -250  # (D1134: above the bottom bar, never over it)
@@ -72,11 +33,23 @@ func _ready() -> void:
 	var trow := HBoxContainer.new()
 	trow.add_theme_constant_override(&"separation", 10)
 	tray.add_child(trow)
+	var pic := TextureRect.new()  # (D1138: the giant's face and name here; its satisfaction is the bar over its head)
+	pic.name = "Portrait"
+	pic.custom_minimum_size = Vector2(46, 46)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	trow.add_child(pic)
+	var words := VBoxContainer.new()
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	trow.add_child(words)
+	_title = UiStyle.label("", 11, Color("e0c8ff"))
+	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	words.add_child(_title)
 	var hint: Label = UiStyle.label(tr("Pick, then click the giant"), 9, Color(UiPanel.TEXT, 0.7))
-	hint.custom_minimum_size = Vector2(90, 0)
+	hint.custom_minimum_size = Vector2(110, 0)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	trow.add_child(hint)
+	words.add_child(hint)
 	_items = HBoxContainer.new()
 	_items.add_theme_constant_override(&"separation", 8)
 	trow.add_child(_items)
@@ -100,14 +73,13 @@ func _ready() -> void:
 
 ## Its picture, its name and the night's strength.
 func set_giant(name_text: String, strength_text: String, portrait: Texture2D) -> void:
-	_title.text = "%s  ·  %s" % [name_text, strength_text]
+	_title.text = "%s · %s" % [name_text, strength_text]
 	(find_child("Portrait", true, false) as TextureRect).texture = portrait
 
 
-func set_meter(value: float, need: float) -> void:
-	_meter.max_value = need
-	_meter.value = minf(value, need)
-	_meter_text.text = tr("Satisfied %d%%") % int(round(100.0 * clampf(value / maxf(need, 0.001), 0.0, 1.0)))
+## (D1138: the satisfaction is GiantMeter's, over the giant's head; kept so older callers do nothing)
+func set_meter(_value: float, _need: float) -> void:
+	pass
 
 
 ## The liked items: [[id, have, favourite]]; the picked one lit.

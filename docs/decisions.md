@@ -11419,3 +11419,14 @@ The owner: "continue with the giant sounds and animations" (the request's Phase 
   and snow crunch; whale song). GameSounds loads the folder by name; footsteps play soft (−11 dB). Preview:
   docs/screenshots/events/d1137_sounds_preview.m4a (local). The sound files wait for the owner's listen before commit.
 - Seen in the game (the test copy, nothing saved): every giant's whole visit (tools/smoke/d1137_giant_visit.gd).
+
+## D1138 — A satisfaction bar over the giant's head; a giant at a random time every night (18 Dec 2026)
+The owner: "I don't like the feeding bar: it should have a health bar to know when it is done; the giant comes every
+night at a random time".
+- GiantMeter (src/features/events/giant_meter.gd): over the giant's name plate, facing the camera, a rounded bar that
+  fills as it eats (red, orange, green), "Satisfied N%" over it, "Full!" at the end; it moves, grows and floats with
+  the giant. The banner at the top is gone; the tray at the bottom keeps its portrait, name and strength, the liked
+  goods, Feed and the bell.
+- Its window now starts anywhere in the night, at random: 19:00–22:30 or, after midnight, 00:00–03:30 of the game day
+  (EventsConfig.giant_early_hours), each night seeded (the forecast shows it). The dusk notice tells of a giant coming
+  after midnight too. Tests: test_every_night_at_a_random_time.
