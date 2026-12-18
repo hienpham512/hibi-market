@@ -27,8 +27,9 @@ func _init(owner_event: Node) -> void:
 ## Once a second: the guards on screen are the ones hired, at the market by day (none otherwise).
 func sync(market: MarketBase, game: GameState, at_market: bool) -> void:
 	var hour: float = MarketRules.hour_of(game.now())
-	var want: Array[String] = ThiefRules.guards(game) if at_market and market != null and market.layout != null \
-		and hour >= 5.0 and hour < 19.0 else [] as Array[String]
+	var want: Array[String] = []  # (a typed array never through `x if c else y`: the crash of 18 Dec)
+	if at_market and market != null and market.layout != null and hour >= 5.0 and hour < 19.0:
+		want = ThiefRules.guards(game)
 	for who: Variant in guards.keys():
 		if not want.has(String(who)):
 			var c := guards[who] as MarketCharacter
@@ -147,7 +148,9 @@ func chase(delta: float, market: MarketBase, thief: Vector3, kind: ThiefData, fo
 	for who: String in chasing:
 		if (guards[who] as MarketCharacter).position.distance_to(thief) <= cfg.guard_reach:
 			close.append(who)
-	return close if close.size() >= need else none
+	if close.size() >= need:  # (typed arrays returned plainly, never through `x if c else y`)
+		return close
+	return none
 
 
 ## The catch accepted: the catchers throw the net and grab, then go back to their beats.

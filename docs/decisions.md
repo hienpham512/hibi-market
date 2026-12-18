@@ -11142,3 +11142,8 @@ guard is chased (2.6× their walk); when enough of them reach it (1.3 m; two for
 grab it and salute, and the catch is asked in their names (thief_caught {by}: each a hired guard, none twice, enough of
 them, the thief found): the goods back and the bag, no manual bonus. Clicking still works alongside them. Their
 staff portraits fall back to the person icon until a capture run. Tests added (not run).
+
+## D1119 — Fix: the game stopped on GuardPatrol.sync (18 Dec 2026)
+The owner's run: "Trying to assign an array of type "Array" to a variable of type "Array[String]"" at
+guard_patrol.gd:30. A typed array chosen with `x if c else y` comes out untyped in GDScript; sync() and chase()'s
+return now pick it with a plain if. The other one-line choices in the events code give plain values (checked).
