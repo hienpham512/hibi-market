@@ -12,6 +12,9 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d so với hôm trước"
 
+msgid "%d"
+msgstr ""
+
 msgid "%d %s made: in the storehouse."
 msgstr "Đã làm xong %d %s: trong kho."
 
@@ -1295,9 +1298,6 @@ msgstr "Đang sửa: còn %s"
 
 msgid "Bell cricket"
 msgstr "Dế chuông"
-
-msgid "Bell in %ds"
-msgstr "Chuông sau %d giây"
 
 msgid "Beloved"
 msgstr "Được yêu mến"
@@ -3170,9 +3170,6 @@ msgstr "Cho ăn"
 
 msgid "Feed all"
 msgstr "Cho tất cả ăn"
-
-msgid "Feed it?"
-msgstr "Cho nó ăn?"
 
 msgid "Feed mill"
 msgstr "Cối xay thức ăn"
@@ -10715,6 +10712,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★"
+msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

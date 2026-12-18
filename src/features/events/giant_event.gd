@@ -440,15 +440,7 @@ func _feed_all() -> void:
 	if give.is_empty():
 		play.hud.toast(tr("Not enough of its favourite goods: it is still hungry."))
 		return
-	# (the request, polish-01 #6: a confirmation showing the goods and how many)
-	var card := TradeCard.new()
-	card.title_text = tr("Feed it?")
-	card.changes = give.keys().map(func(k: Variant) -> Array: return ["item", String(k), -int(give[k])])
-	card.coins_after = play.game.coins
-	card.names = play._change_name
-	play.add_child(card)
-	if not await card.decided or giant == null or (phase != Phase.WALK and phase != Phase.CENTRE):
-		return
+	# (D1145, the owner: "no need for the confirmation": Feed gives at once; the goods show in the tiles' counts)
 	for id: Variant in give:
 		_thrown[String(id)] = int(_thrown.get(String(id), 0)) + int(give[id])
 		for _n: int in int(give[id]):

@@ -1,5 +1,5 @@
 extends SceneTree
-## A giant fed full in time through Feed (its confirmation accepted): it eats good by good, the meter fills, the grand
+## A giant fed full in time through Feed (no confirmation: D1145): it eats good by good, the meter fills, the grand
 ## (pink) pack opens. Nothing saved.
 var frame: int = 0
 var pl
@@ -38,13 +38,6 @@ func _process(_d: float) -> bool:
 		tester.giant_goods()
 	if frame == 460:
 		ev._feed_all()
-	if frame == 480:
-		var tc = _find(play, "TradeCard")
-		print("CONFIRM ", tc != null)
-		if tc != null:
-			root.get_texture().get_image().save_png("res://docs/screenshots/events/d1144_feed_confirm.png")
-			tc.decided.emit(true)
-			tc.queue_free()
 	if frame in [700, 1200]:
 		print("METER ", ev._meter, " / ", play.game.giant.get("need", "-"), " queue ", ev._queue.size(), " phase ", ev.phase)
 	if frame == 1200:

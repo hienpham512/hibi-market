@@ -41,6 +41,13 @@ func _process(_d: float) -> bool:
 		print("BUTTON ", b != null)
 		if b != null:
 			b.pressed.emit()
+	if frame == 300:
+		pl.play.get_node(^"EventTest").giant_goods()
+	if frame == 360:
+		var ev0 = pl.play.get_node(^"GiantEvent")
+		if ev0.bar != null:
+			var liked: Array = load("res://src/features/events/giant_rules.gd").liked_now(pl.play.game, ev0.data).keys()
+			ev0.bar.picked.emit(String(liked[0]))
 	if frame == 500:
 		var ev = pl.play.get_node(^"GiantEvent")
 		print("GIANT ", ev.giant != null, " at ", pl.play.places.current, " menu ", is_instance_valid(menu), " state ", pl.play.game.giant.get("giant", "-"))

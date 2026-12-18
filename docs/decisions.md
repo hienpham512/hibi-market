@@ -11482,3 +11482,14 @@ strong), a button for tonight's giant and for each of the six, "+ its liked good
 button closes the menu, goes to the market and the giant comes at once (any Town level, any season or weather). The
 F8 panel and this section share EventTest.release_giant. Seen in the owner's town with saving off
 (tools/smoke/d1143_dev_giant.gd): Ōgama released from Settings came to the market.
+
+## D1144 — The feeding tray: one slim, orderly strip (18 Dec 2026)
+The owner's screenshot: "this bar needs fixing: minimal and more orderly". GiantBar is now one slim strip at the
+bottom: a round portrait (a thin gold ring), the giant's name over the night's strength, a hairline divider, the liked
+goods as even 60 px square tiles (the picture in the middle, the count in a corner badge, red at 0, a gold star on
+favourites, the picked one outlined in gold, empty ones faded), a divider, Feed and an icon-only bell (its wait when
+resting), all the tiles' height. The "Pick, then click the giant" line sits small over the strip.
+
+## D1145 — Feed without a confirmation (18 Dec 2026)
+The owner: "no need for the confirmation modal". Feed gives what fills the meter at once (favourites first); the
+tiles' counts show what was given. (The request's polish-01 #6 confirmation is dropped for this button.)

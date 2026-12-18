@@ -12,6 +12,9 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "比前一天 %+d"
 
+msgid "%d"
+msgstr ""
+
 msgid "%d %s made: in the storehouse."
 msgstr "已做好%d个%s，放在仓库里。"
 
@@ -1295,9 +1298,6 @@ msgstr "修复中：还剩%s"
 
 msgid "Bell cricket"
 msgstr "铃虫"
-
-msgid "Bell in %ds"
-msgstr "钟声 %d秒后"
 
 msgid "Beloved"
 msgstr "深受喜爱"
@@ -3170,9 +3170,6 @@ msgstr "喂食"
 
 msgid "Feed all"
 msgstr "全部喂食"
-
-msgid "Feed it?"
-msgstr "要喂它吗？"
 
 msgid "Feed mill"
 msgstr "饲料磨坊"
@@ -10715,6 +10712,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★"
+msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"

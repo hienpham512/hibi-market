@@ -12,6 +12,9 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "前日比 %+d"
 
+msgid "%d"
+msgstr ""
+
 msgid "%d %s made: in the storehouse."
 msgstr "%d個の%sができました。蔵にあります。"
 
@@ -1295,9 +1298,6 @@ msgstr "修復中：残り%s"
 
 msgid "Bell cricket"
 msgstr "鈴虫"
-
-msgid "Bell in %ds"
-msgstr "鐘まで%d秒"
 
 msgid "Beloved"
 msgstr "皆に愛される"
@@ -3170,9 +3170,6 @@ msgstr "ごはん"
 
 msgid "Feed all"
 msgstr "全員にエサ"
-
-msgid "Feed it?"
-msgstr "食べさせる？"
 
 msgid "Feed mill"
 msgstr "飼料小屋"
@@ -10715,6 +10712,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★"
+msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s：%s"

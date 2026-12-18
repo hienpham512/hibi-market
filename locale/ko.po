@@ -12,6 +12,9 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "전날 대비 %+d"
 
+msgid "%d"
+msgstr ""
+
 msgid "%d %s made: in the storehouse."
 msgstr "%d개의 %s 완성: 창고에 있습니다."
 
@@ -1295,9 +1298,6 @@ msgstr "복원 중: %s 남음"
 
 msgid "Bell cricket"
 msgstr "방울벌레"
-
-msgid "Bell in %ds"
-msgstr "종까지 %d초"
 
 msgid "Beloved"
 msgstr "사랑받는"
@@ -3170,9 +3170,6 @@ msgstr "먹이 주기"
 
 msgid "Feed all"
 msgstr "모두 먹이 주기"
-
-msgid "Feed it?"
-msgstr "먹일까요?"
 
 msgid "Feed mill"
 msgstr "사료 방앗간"
@@ -10715,6 +10712,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★"
+msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"

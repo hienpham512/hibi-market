@@ -12,6 +12,9 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d par rapport à la veille"
 
+msgid "%d"
+msgstr ""
+
 msgid "%d %s made: in the storehouse."
 msgstr "%d %s fabriqués : dans l'entrepôt."
 
@@ -1295,9 +1298,6 @@ msgstr "En restauration : encore %s"
 
 msgid "Bell cricket"
 msgstr "Grillon chanteur"
-
-msgid "Bell in %ds"
-msgstr "Cloche dans %d s"
 
 msgid "Beloved"
 msgstr "Adoré"
@@ -3170,9 +3170,6 @@ msgstr "Nourrir"
 
 msgid "Feed all"
 msgstr "Tout nourrir"
-
-msgid "Feed it?"
-msgstr "Le nourrir ?"
 
 msgid "Feed mill"
 msgstr "Moulin à fourrage"
@@ -10715,6 +10712,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★"
+msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s : %s"

@@ -12,6 +12,9 @@ msgstr "  "
 msgid "%+d against the day before"
 msgstr "%+d по сравнению с прошлым днём"
 
+msgid "%d"
+msgstr ""
+
 msgid "%d %s made: in the storehouse."
 msgstr "Готово: %d %s, на складе."
 
@@ -1295,9 +1298,6 @@ msgstr "Восстанавливается: осталось %s"
 
 msgid "Bell cricket"
 msgstr "Сверчок-колокольчик"
-
-msgid "Bell in %ds"
-msgstr "Колокол через %d с"
 
 msgid "Beloved"
 msgstr "Любимый"
@@ -3170,9 +3170,6 @@ msgstr "Покормить"
 
 msgid "Feed all"
 msgstr "Покормить всех"
-
-msgid "Feed it?"
-msgstr "Накормить?"
 
 msgid "Feed mill"
 msgstr "Кормовая мельница"
@@ -10715,6 +10712,9 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "★"
+msgstr ""
 
 msgid "★ %s: %s"
 msgstr "★ %s: %s"
