@@ -195,8 +195,8 @@ msgstr "%s农场"
 msgid "%s Market"
 msgstr "%s市集"
 
-msgid "%s bought %s seeds in Tama's rare corner for your priority: %s."
-msgstr "%s为了你的优先事项，在玉的稀有角买了%s种子：%s。"
+msgid "%s bought %s seeds in Tama's rare corner: %s."
+msgstr "%s在玉的稀有角买了%s种子：%s。"
 
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"

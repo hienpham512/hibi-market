@@ -195,8 +195,8 @@ msgstr "Trang trại %s"
 msgid "%s Market"
 msgstr "Chợ %s"
 
-msgid "%s bought %s seeds in Tama's rare corner for your priority: %s."
-msgstr "%s đã mua hạt %s ở góc hiếm của Tama cho mục ưu tiên của bạn: %s."
+msgid "%s bought %s seeds in Tama's rare corner: %s."
+msgstr "%s đã mua hạt %s ở góc hiếm của Tama: %s."
 
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"

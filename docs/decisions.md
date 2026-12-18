@@ -10973,3 +10973,11 @@ Checked on the owner's save (tools/smoke/d1103_golden_rice.gd: kokorozuke 1575 â
 growing). Also (tools/smoke/d1103_new_goods.gd) the owner asked where D1045's new goods are: in each shop's goods,
 made as they sell; this game has 2 of the 15 shop kinds (oden: furofuki daikon, mochi kinchaku; fans & kites: folding
 fan), both shown in their panels. Tests pass.
+
+## D1104 â€” The crop keeper re-buys rare seeds with the night coins, not only for a priority (18 Dec 2026)
+The owner: "the crops helper can buy rare seeds too, as long as the player has enough night coins (kokorozuke)". A
+rare crop wanted, or the one a plot grew last, its seeds run out: _crop_to_plant no longer sows another crop in its
+place when the player has the kokorozuke for a packet, and _seeds_to_buy offers it; the packet is bought in the rare
+corner (_buy_rare_seeds, shared with D1103's priority path), with a notice of what it cost. He never picks a rare crop
+at random for an empty plot (that is still the cheapest coin crop). Checked on the owner's save
+(tools/smoke/d1104_rare_rebuy.gd: no priority, no seeds: two packets bought, every paddy kept in golden rice). Tests pass.

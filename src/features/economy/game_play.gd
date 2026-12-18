@@ -10454,11 +10454,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					var pri: String = _priority_seed_to_buy(k == PlacePiece.Kind.PADDY)
 					var pit: ItemData = game.items.get(StringName(pri)) as ItemData
 					if pit.rare:  # (D1103: a packet from the rare corner, for kokorozuke; the player told)
-						var rr: BackendResult = await _staff_ask(&"buy_rare", {"kind": "seed", "id": pri, "qty": 1}, who)
-						if rr.accepted:
-							_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(rr.data.count))
-							notify("staff", tr("%s bought %s seeds in Tama's rare corner for your priority: %s.")
-								% [game.staff_name(who), tr(pit.display_name), Money.t("−%d心付") % int(rr.data.paid)], func() -> void: open_staff(0), "", pri)
+						if (await _buy_rare_seeds(who, farm, i, pri)).accepted:
 							return
 						continue
 					var pn: int = mini(SEED_PACK, game.coins / maxi(1, pit.seed_cost))
@@ -10476,6 +10472,10 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						_weighted_done(who, CROP_WEIGHTS, "")
 						return
 					var it: ItemData = game.items.get(StringName(buy)) as ItemData
+					if it.rare:  # (D1104: the rare corner, for kokorozuke)
+						var rb2: BackendResult = await _buy_rare_seeds(who, farm, i, buy)
+						_weighted_done(who, CROP_WEIGHTS, String(by_kind.get(buy, "")) if rb2.accepted else "")
+						return
 					var n: int = mini(SEED_PACK, game.coins / maxi(1, it.seed_cost))
 					var rb: BackendResult = await _staff_ask(&"buy_seeds", {"crop": buy, "count": n}, who)
 					if rb.accepted:
@@ -10992,6 +10992,13 @@ func _crop_to_plant(field: String, paddy: bool, want: Dictionary) -> String:
 		return last
 	if last.is_empty() and want.is_empty():
 		return ""
+	# D1104: a rare crop wanted, or grown here last, its seeds run out and the kokorozuke there: its seeds are bought
+	# (the rare corner: _seeds_to_buy) rather than another crop sown in its place
+	for id: Variant in want.keys() + [last]:
+		var rit: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if rit != null and rit.rare and _sowable(rit, paddy) and int(game.seeds.get(String(id), 0)) <= 0 \
+				and game.kokorozuke >= RareSeeds.seed_price(rit):
+			return ""
 	var best: String = ""
 	for id: Variant in game.seeds:
 		if int(game.seeds[id]) > int(game.seeds.get(best, 0)) and _sowable(game.items.get(StringName(String(id))) as ItemData, paddy):
@@ -11023,6 +11030,10 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 	for id: String in choices:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
 		if _sowable(it, paddy) and int(game.seeds.get(id, 0)) <= 0 and it.seed_cost > 0 and game.coins >= it.seed_cost:
+			return id
+		# D1104 (the owner: "the crop helper can buy rare seeds too, as long as the player has enough night coins"): a
+		# rare crop wanted or grown there last: a packet from the rare corner, for kokorozuke (the night customers' tips)
+		if _sowable(it, paddy) and it.rare and int(game.seeds.get(id, 0)) <= 0 and game.kokorozuke >= RareSeeds.seed_price(it):
 			return id
 	return ""
 
@@ -11189,6 +11200,18 @@ func _crops_for(id: String, depth: int, out: Dictionary) -> void:
 			if game.count(StringName(String(input))) < 2 * int(rc.inputs[input]):
 				_crops_for(String(input), depth + 1, out)
 		return
+
+
+## D1103 / D1104: a packet of a rare crop's seeds from Tama's rare corner, paid with the player's kokorozuke (the night
+## customers' tips), by a crop keeper; the player told what it cost.
+func _buy_rare_seeds(who: String, farm: FarmBase, i: int, crop: String) -> BackendResult:
+	var r: BackendResult = await _staff_ask(&"buy_rare", {"kind": "seed", "id": crop, "qty": 1}, who)
+	if r.accepted:
+		var it: ItemData = game.items.get(StringName(crop)) as ItemData
+		_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
+		notify("staff", tr("%s bought %s seeds in Tama's rare corner: %s.") % [game.staff_name(who),
+			tr(it.display_name) if it != null else crop, Money.t("−%d心付") % int(r.data.paid)], func() -> void: open_staff(0), "", crop)
+	return r
 
 
 ## D1002: a priority crop to buy seeds of for this kind of plot: sowable now, none held, the coins for one ("" if none).
