@@ -198,6 +198,9 @@ msgstr "%s市集"
 msgid "%s ago"
 msgstr "%s前"
 
+msgid "%s ate its fill and goes home happy."
+msgstr "%s吃饱了，开开心心地回家了。"
+
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"
 
@@ -219,6 +222,9 @@ msgstr "%s发现：%s！"
 msgid "%s gave %s their request."
 msgstr "%s 把请求的东西交给了 %s。"
 
+msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
+msgstr "%s等得不耐烦，把摊位弄乱了：损失了%d件商品。"
+
 msgid "%s has a new story chapter"
 msgstr "%s的故事有了新章节"
 
@@ -236,6 +242,15 @@ msgstr "手里拿着%s：在生长中的作物上移动。"
 
 msgid "%s is built!"
 msgstr "%s建好了！"
+
+msgid "%s is coming soon! Have its favourite goods ready: %s."
+msgstr "%s快来了！准备好它爱吃的东西：%s。"
+
+msgid "%s is coming! Customers are running away!"
+msgstr "%s来了！客人们都跑掉了！"
+
+msgid "%s is full and happy"
+msgstr "%s吃饱了，很开心"
 
 msgid "%s is happy!"
 msgstr "%s很开心！"
@@ -308,6 +323,9 @@ msgstr "%s留下了%d心付"
 
 msgid "%s left: their day's wage couldn't be paid"
 msgstr "%s离开了：付不起当天的工钱"
+
+msgid "%s may come tonight between %s and %s (%s). It loves: %s."
+msgstr "今晚%s可能会在%s到%s之间来（%s）。它爱吃：%s。"
 
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
@@ -3075,6 +3093,9 @@ msgstr "农耕"
 msgid "Farming items"
 msgstr "农用品"
 
+msgid "Favourite"
+msgstr "最爱"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
@@ -3618,6 +3639,12 @@ msgstr "木屐"
 msgid "Giant salamander"
 msgstr "大鲵"
 
+msgid "Giant spirits"
+msgstr "巨大妖怪"
+
+msgid "Giant spirits fed"
+msgstr "喂饱巨大妖怪"
+
 msgid "Gifts"
 msgstr "礼物"
 
@@ -3632,6 +3659,9 @@ msgstr "给予"
 
 msgid "Give an allowance"
 msgstr "给零用钱"
+
+msgid "Give it enough at once (favourites first)"
+msgstr "一次给够（先给最爱的）"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "给他们“钓鱼”工作：他们会在你开放的水域钓鱼。"
@@ -5889,6 +5919,9 @@ msgstr "钱不够"
 msgid "Not enough money yet."
 msgstr "钱还不够。"
 
+msgid "Not enough of its favourite goods: it is still hungry."
+msgstr "爱吃的东西不够：它还饿着。"
+
 msgid "Not first"
 msgstr "取消优先"
 
@@ -6513,6 +6546,9 @@ msgstr "选好后在自己的土地上点想放的位置：会铺一条通往大
 msgid "Pick it from your trees"
 msgstr "从你的树上摘"
 
+msgid "Pick one of its favourite goods below first."
+msgstr "请先在下面选一样它爱吃的东西。"
+
 msgid "Pick the fruit"
 msgstr "摘果实"
 
@@ -6521,6 +6557,9 @@ msgstr "拿起并移动（点击物件）"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "可以拿起农场上的任何东西移动，或放置新物品。\nR 旋转 15°（按住 Shift 为 1°）。"
+
+msgid "Pick, then click the giant"
+msgstr "选好后点击巨大妖怪"
 
 msgid "Pickaxe"
 msgstr "十字镐"
@@ -7361,6 +7400,9 @@ msgstr "树苗放在仓库：用建造（摆放…）来种。长大后会一次
 
 msgid "Sardine"
 msgstr "沙丁鱼"
+
+msgid "Satisfied %d%%"
+msgstr "满足度 %d%%"
 
 msgid "Save"
 msgstr "保存"
@@ -10080,6 +10122,9 @@ msgstr "从贸易船购买"
 msgid "buy_animals"
 msgstr "buy_animals"
 
+msgid "calm"
+msgstr "温和"
+
 msgid "care"
 msgstr "care"
 
@@ -10311,6 +10356,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "无"
 
+msgid "nothing in season"
+msgstr "没有当季的"
+
 msgid "on sale %d/%d"
 msgstr "促销中 %d/%d"
 
@@ -10406,6 +10454,9 @@ msgstr "库存 %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "库存 %d ・ 货架上 %d"
+
+msgid "strong"
+msgstr "强大"
 
 msgid "sweet treats"
 msgstr "甜点"

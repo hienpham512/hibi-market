@@ -286,7 +286,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game), ThiefRules.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game), ThiefRules.new(game), GiantRules.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",

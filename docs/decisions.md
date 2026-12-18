@@ -11255,3 +11255,29 @@ The owner: "add the avatars; the guard characters clickable like the customers a
   (open_helper_info, its tab "Guard"). A probe showed the general pick lost the click behind the watchtower; the
   screen-distance click was then written and parse-checked, not run: the owner was playing a new game (the probes
   load and autosave the same save), so runs stopped.
+
+## D1126 — Phase 2 begins: the giant spirits, Daidarabotchi first (18 Dec 2026)
+The owner: "continue implementing the giant spirit" (docs/requests/market-event-01.md Phase 2; Daidarabotchi first).
+Data-driven (GiantData, data/events/giants/daidarabotchi.tres: clear or cloudy nights, the fallback; likes rice ★,
+sweet potatoes, pumpkins, chestnuts; rewards kokorozuke, rare seeds, moss, stone, coins), the night's numbers in
+EventsConfig (from Town level 8; its window starts 20:00–22:30 and lasts 1.5 game hours; calm 50 / normal 35 /
+strong 15, hunger and reward ×0.7 / ×1 / ×1.4; the dusk notice at 18:00, the warning 30 game minutes before;
+60 s of patience in the middle).
+- Rules (GiantRules): giant_plan (seeded per night: the giants whose season, weather and sea conditions fit, by
+  weight, else the fallback), giant_come (in its window, once, one at a time), giant_end {items, how} — the request's
+  one batch per visit: only liked goods in season, only what the storehouse has, taken then; "full" needs the meter
+  full and gives the reward (one more roll on a strong night and when favourites filled half the meter, amounts by
+  strength); "rampage" (not before 30 s in) takes 5–10% of the goods of the three fullest stalls, at least one each,
+  from their biggest piles, never rare goods, never the storehouse; "left" ends it with nothing more; giant_tidy ends a
+  visit left from a closed game.
+- In the market (GiantEvent, GiantBar): the notices (dusk: who, when, how strong, its liked goods and how many the
+  player has; near: the same with a bell, it opens the storehouse); in its window with the player at the market it
+  walks in from a far street toward the stalls' middle at 2× size with a purple name plate; sales pause (no customer
+  picks a stall); the banner (portrait, strength, satisfaction meter) and the tray of liked goods (★ favourites): pick
+  one, click the giant: the good flies to it, it catches and eats, pushed back a step (its patience starts again);
+  Feed gives enough at once (favourites first); full: it eats, waves and goes, the reward in the reward pack's card
+  (a grand pack on a strong night); unfed in the middle for 60 s: the loss notice; the player leaving: it goes.
+- F8 panel: "Send tonight's giant now" (debug builds).
+Not built yet: the temple bell and the weaknesses/defences (Phase 3), customers visibly fleeing, the camera shake,
+the other five giants (data and their behaviours), the forecast (Phase 4), the collection pages. Written and
+parse-checked only: the owner was playing a new game, so no game runs or tests (tests/unit/test_giants.gd waits).

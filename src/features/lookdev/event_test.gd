@@ -52,6 +52,7 @@ func _ready() -> void:
 		var td := t as ThiefData
 		thieves.add_child(_button(td.display_name, func() -> void: _send_thief(String(td.id))))
 	box.add_child(thieves)
+	box.add_child(_button("Send tonight's giant now", _send_giant))  # (D1126)
 	var guards := HBoxContainer.new()
 	guards.add_child(_button("Add a test guard (free)", func() -> void: _add_guard("e02_guard_b")))
 	guards.add_child(_button("+ Gonzaemon", func() -> void: _add_guard("e01_guard_a")))
@@ -220,6 +221,24 @@ func _send_thief(kind_id: String) -> void:
 		_status.text = "No thief event in this game."
 		return
 	_status.text = String(await ev.call(&"send_now", kind_id))
+
+
+## D1126: tonight's giant comes now (its window opened at once; Town level 8 and the market needed).
+func _send_giant() -> void:
+	var game: GameState = play.game
+	if game.level < ThiefRules.config().giant_level or play.places.current != &"market":
+		_status.text = "Giants need Town level %d and the market." % ThiefRules.config().giant_level
+		return
+	if GiantRules.tonight(game).is_empty():
+		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
+	var plan: Dictionary = GiantRules.tonight(game)
+	if plan.is_empty() or not game.giant.is_empty():
+		_status.text = "No giant can come now."
+		return
+	plan["from"] = game.now()
+	plan["to"] = game.now() + 600
+	plan.erase("came")
+	_status.text = "Tonight's giant (%s) comes now." % String(plan.giant)
 
 
 ## D1121: a guard hired at no cost (debug builds), on duty at once.

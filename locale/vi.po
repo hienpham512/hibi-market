@@ -198,6 +198,9 @@ msgstr "Chợ %s"
 msgid "%s ago"
 msgstr "%s trước"
 
+msgid "%s ate its fill and goes home happy."
+msgstr "%s đã ăn no và vui vẻ về nhà."
+
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"
 
@@ -219,6 +222,9 @@ msgstr "Phát hiện %s: %s!"
 msgid "%s gave %s their request."
 msgstr "%s đã giao yêu cầu cho %s."
 
+msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
+msgstr "%s chờ mãi chán nên làm đổ các quầy hàng: mất %d món hàng."
+
 msgid "%s has a new story chapter"
 msgstr "%s có chương truyện mới"
 
@@ -236,6 +242,15 @@ msgstr "Đang cầm %s: rê qua cây đang lớn."
 
 msgid "%s is built!"
 msgstr "Đã xây xong %s!"
+
+msgid "%s is coming soon! Have its favourite goods ready: %s."
+msgstr "%s sắp đến! Hãy chuẩn bị món nó thích: %s."
+
+msgid "%s is coming! Customers are running away!"
+msgstr "%s đến rồi! Khách chạy hết rồi!"
+
+msgid "%s is full and happy"
+msgstr "%s đã no và vui"
 
 msgid "%s is happy!"
 msgstr "%s rất vui!"
@@ -308,6 +323,9 @@ msgstr "%s để lại cho bạn %d心付"
 
 msgid "%s left: their day's wage couldn't be paid"
 msgstr "%s đã rời đi: không trả được lương ngày"
+
+msgid "%s may come tonight between %s and %s (%s). It loves: %s."
+msgstr "Tối nay %s có thể đến trong khoảng %s đến %s (%s). Nó thích: %s."
 
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
@@ -3075,6 +3093,9 @@ msgstr "Trồng trọt"
 msgid "Farming items"
 msgstr "Đồ làm nông"
 
+msgid "Favourite"
+msgstr "Món thích nhất"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
@@ -3618,6 +3639,12 @@ msgstr "Geta"
 msgid "Giant salamander"
 msgstr "Kỳ giông khổng lồ"
 
+msgid "Giant spirits"
+msgstr "Yêu quái khổng lồ"
+
+msgid "Giant spirits fed"
+msgstr "Đã cho yêu quái khổng lồ ăn"
+
 msgid "Gifts"
 msgstr "Quà"
 
@@ -3632,6 +3659,9 @@ msgstr "Tặng"
 
 msgid "Give an allowance"
 msgstr "Cho tiền tiêu"
+
+msgid "Give it enough at once (favourites first)"
+msgstr "Cho đủ một lần (món thích nhất trước)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Giao việc Câu cá: họ câu ở các vùng nước bạn đã mở."
@@ -5889,6 +5919,9 @@ msgstr "Không đủ tiền"
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
 
+msgid "Not enough of its favourite goods: it is still hungry."
+msgstr "Không đủ món nó thích: nó vẫn còn đói."
+
 msgid "Not first"
 msgstr "Bỏ ưu tiên"
 
@@ -6513,6 +6546,9 @@ msgstr "Chọn rồi nhấn nơi bạn muốn trên đất của mình: một l�
 msgid "Pick it from your trees"
 msgstr "Hái từ cây của bạn"
 
+msgid "Pick one of its favourite goods below first."
+msgstr "Hãy chọn một món nó thích ở dưới trước."
+
 msgid "Pick the fruit"
 msgstr "Hái quả"
 
@@ -6521,6 +6557,9 @@ msgstr "Nhấc và dời (bấm vào)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Nhấc bất cứ thứ gì trong trại để di chuyển, hoặc đặt món mới.\nR để xoay 15° (giữ Shift là 1°)."
+
+msgid "Pick, then click the giant"
+msgstr "Chọn rồi bấm vào yêu quái khổng lồ"
 
 msgid "Pickaxe"
 msgstr "Cuốc chim"
@@ -7361,6 +7400,9 @@ msgstr "Cây con chờ trong kho: trồng chúng bằng Xây dựng (Đặt…).
 
 msgid "Sardine"
 msgstr "Cá mòi"
+
+msgid "Satisfied %d%%"
+msgstr "Hài lòng %d%%"
 
 msgid "Save"
 msgstr "Lưu"
@@ -10080,6 +10122,9 @@ msgstr "mua từ tàu buôn"
 msgid "buy_animals"
 msgstr "buy_animals"
 
+msgid "calm"
+msgstr "hiền"
+
 msgid "care"
 msgstr "care"
 
@@ -10311,6 +10356,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "không có"
 
+msgid "nothing in season"
+msgstr "không có món đúng mùa"
+
 msgid "on sale %d/%d"
 msgstr "giảm giá %d/%d"
 
@@ -10406,6 +10454,9 @@ msgstr "trong kho %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "trong kho %d · trên kệ %d"
+
+msgid "strong"
+msgstr "mạnh"
 
 msgid "sweet treats"
 msgstr "bánh kẹo"

@@ -53,6 +53,9 @@ var seller_fixed: Dictionary = {}
 ## D1117: the market events' thief now ({} none: ThiefRules) and today's plan of thieves.
 var thief: Dictionary = {}
 var thief_day: Dictionary = {}
+## D1126: the giant spirit visiting now ({} none: GiantRules) and tonight's plan.
+var giant: Dictionary = {}
+var giant_night: Dictionary = {}
 ## D1124: the caught thieves' bags not opened yet: [{id, post, kind, stolen, manual, by, at}].
 var thief_bags: Array = []
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
@@ -717,6 +720,8 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"thief": {},            # the thief now: kind, store, stolen, until, clicks (D1117)
 	"thief_day": {},        # today's planned thieves: day, times, kinds, used (D1117)
 	"thief_bags": [],       # caught thieves' bags, to open or claim at a guard post (D1124)
+	"giant": {},            # the giant spirit visiting now (D1126)
+	"giant_night": {},      # tonight's giant: day, giant, from, to, strength, came (D1126)
 	"day_orders": {},       # the orders of the day after the story (D671)
 	"day_log": [],          # the past days' challenges (D688)
 	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)

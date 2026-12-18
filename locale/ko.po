@@ -198,6 +198,9 @@ msgstr "%s 시장"
 msgid "%s ago"
 msgstr "%s 전"
 
+msgid "%s ate its fill and goes home happy."
+msgstr "%s이(가) 배불리 먹고 기분 좋게 돌아갔어요."
+
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
 
@@ -219,6 +222,9 @@ msgstr "%s 발견: %s!"
 msgid "%s gave %s their request."
 msgstr "%s 님이 %s 님에게 부탁한 물건을 전했습니다."
 
+msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
+msgstr "%s이(가) 기다리다 지쳐 가판대를 어지럽혔어요: 물건 %d개를 잃었어요."
+
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
 
@@ -236,6 +242,15 @@ msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 
 msgid "%s is built!"
 msgstr "%s 완성!"
+
+msgid "%s is coming soon! Have its favourite goods ready: %s."
+msgstr "%s이(가) 곧 와요! 좋아하는 물건을 준비하세요: %s."
+
+msgid "%s is coming! Customers are running away!"
+msgstr "%s이(가) 왔어요! 손님들이 도망가요!"
+
+msgid "%s is full and happy"
+msgstr "%s은(는) 배부르고 행복해요"
 
 msgid "%s is happy!"
 msgstr "%s 님이 기뻐해요!"
@@ -308,6 +323,9 @@ msgstr "%s님이 %d心付를 두고 갔어요"
 
 msgid "%s left: their day's wage couldn't be paid"
 msgstr "%s 님이 떠났어요: 하루 임금을 줄 수 없었어요"
+
+msgid "%s may come tonight between %s and %s (%s). It loves: %s."
+msgstr "오늘 밤 %s이(가) %s부터 %s 사이에 올지도 몰라요(%s). 좋아하는 것: %s."
 
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
@@ -3075,6 +3093,9 @@ msgstr "농사"
 msgid "Farming items"
 msgstr "농사 용품"
 
+msgid "Favourite"
+msgstr "가장 좋아함"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
@@ -3618,6 +3639,12 @@ msgstr "게타"
 msgid "Giant salamander"
 msgstr "장수도롱뇽"
 
+msgid "Giant spirits"
+msgstr "거대 요괴"
+
+msgid "Giant spirits fed"
+msgstr "거대 요괴에게 먹인 것"
+
 msgid "Gifts"
 msgstr "선물"
 
@@ -3632,6 +3659,9 @@ msgstr "주기"
 
 msgid "Give an allowance"
 msgstr "용돈 주기"
+
+msgid "Give it enough at once (favourites first)"
+msgstr "한 번에 충분히 주기(좋아하는 것부터)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "‘낚시’ 일을 맡기면 열어 둔 물가에서 낚아요."
@@ -5889,6 +5919,9 @@ msgstr "돈이 부족해요"
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
 
+msgid "Not enough of its favourite goods: it is still hungry."
+msgstr "좋아하는 물건이 모자라요: 아직 배고파해요."
+
 msgid "Not first"
 msgstr "우선 해제"
 
@@ -6513,6 +6546,9 @@ msgstr "골라서 내 땅의 원하는 곳을 클릭하세요: 길까지 오솔�
 msgid "Pick it from your trees"
 msgstr "나무에서 따기"
 
+msgid "Pick one of its favourite goods below first."
+msgstr "먼저 아래에서 좋아하는 물건을 고르세요."
+
 msgid "Pick the fruit"
 msgstr "열매 따기"
 
@@ -6521,6 +6557,9 @@ msgstr "들어서 이동 (클릭)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "농장의 무엇이든 들어 옮기거나 새것을 놓을 수 있어요.\nR로 15° 회전(Shift를 누르면 1°)."
+
+msgid "Pick, then click the giant"
+msgstr "고른 뒤 거대 요괴를 클릭"
 
 msgid "Pickaxe"
 msgstr "곡괭이"
@@ -7361,6 +7400,9 @@ msgstr "묘목은 창고에 있어요: 건설(배치…)로 심으세요. 자라
 
 msgid "Sardine"
 msgstr "정어리"
+
+msgid "Satisfied %d%%"
+msgstr "만족도 %d%%"
 
 msgid "Save"
 msgstr "저장"
@@ -10080,6 +10122,9 @@ msgstr "무역선에서 사세요"
 msgid "buy_animals"
 msgstr "buy_animals"
 
+msgid "calm"
+msgstr "온화함"
+
 msgid "care"
 msgstr "care"
 
@@ -10311,6 +10356,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "없음"
 
+msgid "nothing in season"
+msgstr "제철인 것 없음"
+
 msgid "on sale %d/%d"
 msgstr "세일 중 %d/%d"
 
@@ -10406,6 +10454,9 @@ msgstr "창고 %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "창고 %d · 진열 %d"
+
+msgid "strong"
+msgstr "강함"
 
 msgid "sweet treats"
 msgstr "과자"

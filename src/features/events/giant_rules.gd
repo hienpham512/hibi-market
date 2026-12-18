@@ -1,0 +1,292 @@
+class_name GiantRules
+extends RefCounted
+## The giant spirits, rules side (docs/events.md Phase 2; D1126). Every change is a request with a validated result
+## (architecture rule 6); the game (GiantEvent) shows what was accepted.
+##   giant_plan {}               tonight's seeded plan: which giant (its conditions met; the fallback otherwise), its
+##                               arrival window, its strength (calm, normal, strong); from Town level 8
+##   giant_come {}               the giant arrives (in its window, one at a time): the visit starts
+##   giant_end {items, how}      one batch for the whole visit (the request's rule): every liked item thrown is taken
+##                               from the storehouse; how "full" (its meter filled: the reward), "rampage" (it sat in
+##                               the middle unfed: a capped loss from the stalls, never rare goods or the storehouse),
+##                               "left" (the player went away: no reward, no loss)
+##   giant_tidy {}               a visit left from another session (the game was closed): it ends, nothing lost
+## State: GameState.giant (the visit now, {} none), GameState.giant_night (tonight's plan).
+
+const DIR: String = "res://data/events/giants"
+const STRENGTHS: Array[String] = ["calm", "normal", "strong"]
+const RAMPAGE_AFTER: int = 30  # (real seconds into a visit before a rampage can be asked: it must have walked in)
+
+var game: GameState
+static var _giants: Dictionary = {}
+
+
+func _init(state: GameState) -> void:
+	game = state
+
+
+func register(backend: LocalBackend) -> void:
+	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy"]:
+		backend.register(action, Callable(self, "_" + String(action)))
+
+
+## Every GiantData by id (data/events/giants/*.tres).
+static func giants() -> Dictionary:
+	if _giants.is_empty():
+		for file: String in ResourceLoader.list_directory(DIR):
+			if file.contains(".tres"):
+				var g := load(DIR.path_join(file.trim_suffix(".remap"))) as GiantData
+				if g != null:
+					_giants[String(g.id)] = g
+	return _giants
+
+
+static func giant_of(id: String) -> GiantData:
+	return giants().get(id) as GiantData
+
+
+## The liked items a giant asks for now: those in season (an item out of season is never asked for), id -> fill.
+static func liked_now(state: GameState, g: GiantData) -> Dictionary:
+	var out: Dictionary = {}
+	for k: Variant in g.liked:
+		var it: ItemData = state.items.get(StringName(String(k))) as ItemData
+		if it != null and OrderRules.in_season(state, it):
+			out[String(k)] = float(g.liked[k])
+	return out
+
+
+## How much one of `id` fills a giant's meter (favourites more).
+static func fill_of(g: GiantData, id: String) -> float:
+	return float(g.liked.get(id, 0.0)) * (g.favourite_bonus if g.favourites.has(id) else 1.0)
+
+
+## Tonight's plan, if it is for today ({} none).
+static func tonight(state: GameState) -> Dictionary:
+	var plan: Dictionary = state.giant_night
+	if plan.is_empty() or int(plan.get("day", -1)) != MarketRules.game_day(state.now()):
+		return {}
+	return plan
+
+
+## The giant's meter tonight (its hunger scaled by the night's strength).
+static func need_of(g: GiantData, strength: int) -> float:
+	var scale: Vector3 = ThiefRules.config().giant_strength_scale
+	return g.hunger * [scale.x, scale.y, scale.z][clampi(strength, 0, 2)]
+
+
+## A giant's conditions at a time: its seasons, weathers, the sea, once a season.
+func _fits(g: GiantData, at: int) -> bool:
+	if not g.seasons.is_empty() and not g.seasons.has(Weather.season_of(at)):
+		return false
+	if not g.weathers.is_empty():
+		var kind: int = int(Weather.draw(at)[0])
+		if not g.weathers.has(String(Weather.Kind.keys()[kind])):
+			return false
+	if g.needs_sea and not game.waters_open.has("sea"):
+		return false
+	if g.full_moon:  # (the moon phase comes with the forecast: no full-moon giant yet)
+		return false
+	if g.once_a_season and game.lifetime.has("giant_season_%s_%s" % [String(g.id), Weather.season_of(at)]):
+		return false
+	return true
+
+
+func _giant_plan(_r: BackendRequest) -> BackendResult:
+	var cfg: EventsConfig = ThiefRules.config()
+	if game.level < cfg.giant_level:
+		return BackendResult.refuse("", &"locked")
+	var day: int = MarketRules.game_day(game.now())
+	if int(game.giant_night.get("day", -1)) == day:
+		return BackendResult.accept("", game.giant_night.duplicate(true))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("giant:%d:%s" % [day, game.town_name])  # (one seeded plan a night: the forecast can read it too)
+	var start: int = MarketRules.day_start(day)
+	var from: int = start + int(rng.randf_range(cfg.giant_start_hours.x, cfg.giant_start_hours.y) * 60.0)
+	var to: int = from + int(cfg.giant_window_hours * 60.0)
+	var pool: Array[GiantData] = []
+	var total: float = 0.0
+	var fallback: GiantData = null
+	var ids: Array = giants().keys()
+	ids.sort()
+	for k: Variant in ids:
+		var g: GiantData = giants()[k]
+		if g.fallback:
+			fallback = g
+		if _fits(g, from) and g.weight > 0.0:
+			pool.append(g)
+			total += g.weight
+	var chosen: GiantData = fallback
+	var roll: float = rng.randf() * total
+	for g: GiantData in pool:
+		roll -= g.weight
+		if roll <= 0.0:
+			chosen = g
+			break
+	if chosen == null:
+		return BackendResult.refuse("", &"not_ready")
+	var w: Vector3 = cfg.giant_strength_weights
+	var s_roll: float = rng.randf() * (w.x + w.y + w.z)
+	var strength: int = 0 if s_roll < w.x else (1 if s_roll < w.x + w.y else 2)
+	game.giant_night = {"day": day, "giant": String(chosen.id), "from": from, "to": to, "strength": strength}
+	return BackendResult.accept("", game.giant_night.duplicate(true))
+
+
+func _giant_come(_r: BackendRequest) -> BackendResult:
+	var plan: Dictionary = tonight(game)
+	if plan.is_empty() or not game.giant.is_empty():
+		return BackendResult.refuse("", &"busy" if not game.giant.is_empty() else &"not_ready")
+	if game.now() < int(plan.from) or game.now() > int(plan.to) or bool(plan.get("came", false)):
+		return BackendResult.refuse("", &"not_ready")
+	var g: GiantData = giant_of(String(plan.giant))
+	if g == null:
+		return BackendResult.refuse("", &"bad_request")
+	plan["came"] = true
+	game.giant = {"giant": String(g.id), "since": game.now(), "strength": int(plan.strength),
+		"need": need_of(g, int(plan.strength))}
+	game.record(StringName("giant_met_" + String(g.id)))
+	return BackendResult.accept("", game.giant.duplicate(true))
+
+
+func _giant_end(r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	var g: GiantData = giant_of(String(game.giant.giant))
+	var how := String(r.payload.get("how", "left"))
+	var items: Dictionary = r.payload.get("items", {})
+	var liked: Dictionary = liked_now(game, g)
+	var meter: float = 0.0
+	var fav: float = 0.0
+	for k: Variant in items:  # (only liked items in season, only what the storehouse has)
+		var id := String(k)
+		var n: int = int(items[k])
+		if n <= 0 or not liked.has(id) or game.count(StringName(id)) < n:
+			return BackendResult.refuse("", &"bad_request")
+		meter += fill_of(g, id) * n
+		if g.favourites.has(id):
+			fav += fill_of(g, id) * n
+	var need: float = float(game.giant.need)
+	if how == "full" and meter < need:
+		return BackendResult.refuse("", &"not_ready")
+	if how == "rampage" and (meter >= need or game.now() < int(game.giant.since) + RAMPAGE_AFTER):
+		return BackendResult.refuse("", &"not_ready")
+	if not how in ["full", "rampage", "left"]:
+		return BackendResult.refuse("", &"bad_request")
+	for k: Variant in items:  # (what it ate: gone from the storehouse)
+		game.add_item(StringName(String(k)), -int(items[k]))
+	var out: Dictionary = {"giant": String(g.id), "how": how, "meter": meter, "need": need}
+	match how:
+		"full":
+			out["got"] = _reward(g, int(game.giant.strength), fav / maxf(meter, 0.001))
+			game.record(StringName("giant_fed_" + String(g.id)))
+			if g.once_a_season:
+				game.record(StringName("giant_season_%s_%s" % [String(g.id), Weather.season_of(game.now())]))
+		"rampage":
+			out["lost"] = _rampage(g)
+			game.record(StringName("giant_rampage_" + String(g.id)))
+	game.giant = {}
+	game.notify()
+	return BackendResult.accept("", out)
+
+
+func _giant_tidy(_r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	game.giant = {}  # (no offline losses)
+	game.notify()
+	return _ok_empty()
+
+
+func _ok_empty() -> BackendResult:
+	return BackendResult.accept("", {})
+
+
+## The reward: its rolls (one more on a strong night, one more when favourites filled half its meter or more), the
+## amounts scaled by the night's strength. Granted here; returned as [kind, id, n] (the reward card's way).
+func _reward(g: GiantData, strength: int, fav_share: float) -> Array:
+	var scale: Vector3 = ThiefRules.config().giant_strength_scale
+	var k: float = [scale.x, scale.y, scale.z][clampi(strength, 0, 2)]
+	var rolls: int = g.reward_rolls + (1 if strength == 2 else 0) + (1 if fav_share >= 0.5 else 0)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("giantgift:%s:%d" % [String(g.id), game.now()])
+	var got: Array = []
+	for _i: int in rolls:
+		var e: Dictionary = _pick(g.rewards, rng)
+		if e.is_empty():
+			continue
+		var n: int = maxi(1, int(round(rng.randi_range(int(e.get("min", 1)), int(e.get("max", 1))) * k)))
+		match String(e.get("kind", "")):
+			"coins":
+				game.coins += n
+				game.earn("giants", n)
+				got.append(["coins", "coins", n])
+			"kokorozuke":
+				game.fox += n
+				game.earn("giants", 0, n)
+				got.append(["kokorozuke", "kokorozuke", n])
+			"rare_seed":
+				var crops: Array[ItemData] = RareSeeds.rare_crops(game)
+				if crops.is_empty():
+					continue
+				var crop: ItemData = crops[rng.randi() % crops.size()]
+				var id := String(crop.id)
+				game.seeds[id] = int(game.seeds.get(id, 0)) + n
+				game.rare_seeds[id] = int(game.rare_seeds.get(id, 0)) + n
+				got.append(["seed", id, n])
+			"item":
+				var item_id := String(e.get("id", ""))
+				if game.items.has(StringName(item_id)):
+					game.add_item(StringName(item_id), n)
+					got.append(["item", item_id, n])
+	return ThiefRules._merge(got)
+
+
+static func _pick(table: Array[Dictionary], rng: RandomNumberGenerator) -> Dictionary:
+	var total: float = 0.0
+	for e: Dictionary in table:
+		total += float(e.get("weight", 1))
+	var x: float = rng.randf() * total
+	for e: Dictionary in table:
+		x -= float(e.get("weight", 1))
+		if x <= 0.0:
+			return e
+	return {}
+
+
+## The failure: on the fullest stalls (at most loss_stalls), a share of each stall's goods (loss_share: 5–10%, at
+## least one), taken from its biggest piles, never a rare good; the storehouse is never touched. Returns
+## {store: {item: n}}.
+func _rampage(g: GiantData) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("giantloss:%s:%d" % [String(g.id), game.now()])
+	var stores: Array = game.stock.keys().filter(func(k: Variant) -> bool: return not (game.stock[k] as Dictionary).is_empty())
+	stores.sort_custom(func(a: Variant, b: Variant) -> bool:
+		return game.stock_total(StringName(String(a))) > game.stock_total(StringName(String(b))))
+	var lost: Dictionary = {}
+	for store: Variant in stores.slice(0, g.loss_stalls):
+		var shelf: Dictionary = game.stock[store]
+		var total: int = 0
+		var piles: Array = []
+		for k: Variant in shelf:
+			var it: ItemData = game.items.get(StringName(String(k))) as ItemData
+			if it != null and not it.rare:
+				total += int(shelf[k])
+				piles.append(String(k))
+		if piles.is_empty():
+			continue
+		var budget: int = maxi(1, int(floor(total * rng.randf_range(g.loss_share.x, g.loss_share.y))))
+		var gone: Dictionary = {}
+		while budget > 0:
+			piles.sort_custom(func(a: String, b: String) -> bool: return int(shelf.get(a, 0)) > int(shelf.get(b, 0)))
+			var top: String = piles[0]
+			if int(shelf.get(top, 0)) <= 0:
+				break
+			shelf[top] = int(shelf[top]) - 1
+			gone[top] = int(gone.get(top, 0)) + 1
+			if int(shelf[top]) <= 0:
+				shelf.erase(top)
+				piles.erase(top)
+				if piles.is_empty():
+					break
+			budget -= 1
+		if not gone.is_empty():
+			lost[String(store)] = gone
+	return lost

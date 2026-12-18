@@ -81,6 +81,10 @@ func _ready() -> void:
 	thief_event.name = "ThiefEvent"
 	thief_event.set(&"play", self)
 	add_child(thief_event)
+	var giant_event: Node = (load("res://src/features/events/giant_event.gd") as GDScript).new()  # (D1126: the giants)
+	giant_event.name = "GiantEvent"
+	giant_event.set(&"play", self)
+	add_child(giant_event)
 	if OS.is_debug_build():  # (D1115: the event characters' test panel, F8; never in a release build)
 		var event_test: Node = (load("res://src/features/lookdev/event_test.gd") as GDScript).new()
 		event_test.name = "EventTest"

@@ -26,11 +26,12 @@ const TYPES: Dictionary = {
 	"staff_left": ["person", "Staff who left"],  # (D936: unpaid at the day's end)
 	"keeper_rush": ["coin", "Order keeper's rush limit"],  # (D983: the rushes allowed used up)
 	"thief": ["guard", "Thieves"],  # (D1117: a thief at a stall, caught or got away)
+	"giant": ["moon", "Giant spirits"],  # (D1126: tonight's giant, its warning, its visit)
 }
-const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories", "Finds", "Ready to collect", "Staff who left", "Order keeper's rush limit", "Thieves"]  # i18n
+const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories", "Finds", "Ready to collect", "Staff who left", "Order keeper's rush limit", "Thieves", "Giant spirits"]  # i18n
 ## D471 (the owner: "remove these cards; the player checks the bell. They are for farming materials found, a nail,
 ## or the forest and mountain"): only these kinds also pop up on screen (NotificationStack); every kind is in the bell.
-const POP_UP: Array[String] = ["find", "staff_left", "thief"]  # (D1117: a thief pops up at once)  # (D936: someone leaving shows at once too)
+const POP_UP: Array[String] = ["find", "staff_left", "thief", "giant"]  # (D1117: a thief pops up at once)  # (D936: someone leaving shows at once too)
 ## D943 (the owner: "the helper-left notification should be in the notification list too"): these pop up and are kept in
 ## the bell's list as well.
 const LISTED_TOO: Array[String] = ["staff_left"]

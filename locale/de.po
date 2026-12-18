@@ -198,6 +198,9 @@ msgstr "%s-Markt"
 msgid "%s ago"
 msgstr "vor %s"
 
+msgid "%s ate its fill and goes home happy."
+msgstr "%s hat sich sattgegessen und geht glücklich heim."
+
 msgid "%s brought you a gift: %s"
 msgstr "%s hat dir ein Geschenk gebracht: %s"
 
@@ -219,6 +222,9 @@ msgstr "%s Fund: %s!"
 msgid "%s gave %s their request."
 msgstr "%s hat %s den Wunsch erfüllt."
 
+msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
+msgstr "%s wurde das Warten leid und hat die Stände umgestoßen: %d Waren verloren."
+
 msgid "%s has a new story chapter"
 msgstr "%s hat ein neues Kapitel"
 
@@ -236,6 +242,15 @@ msgstr "%s in der Hand: über wachsende Pflanzen fahren."
 
 msgid "%s is built!"
 msgstr "%s ist gebaut!"
+
+msgid "%s is coming soon! Have its favourite goods ready: %s."
+msgstr "%s kommt bald! Halte seine Lieblingswaren bereit: %s."
+
+msgid "%s is coming! Customers are running away!"
+msgstr "%s kommt! Die Kunden laufen weg!"
+
+msgid "%s is full and happy"
+msgstr "%s ist satt und glücklich"
 
 msgid "%s is happy!"
 msgstr "%s freut sich!"
@@ -308,6 +323,9 @@ msgstr "%s hat dir %d心付 dagelassen"
 
 msgid "%s left: their day's wage couldn't be paid"
 msgstr "%s ist gegangen: Der Tageslohn konnte nicht gezahlt werden"
+
+msgid "%s may come tonight between %s and %s (%s). It loves: %s."
+msgstr "%s kommt heute Nacht vielleicht zwischen %s und %s (%s). Es liebt: %s."
 
 msgid "%s moved into town!"
 msgstr "%s ist in die Stadt gezogen!"
@@ -3075,6 +3093,9 @@ msgstr "Ackerbau"
 msgid "Farming items"
 msgstr "Landwirtschaftsbedarf"
 
+msgid "Favourite"
+msgstr "Liebling"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Lieblingswaren gefunden: %d/%d"
 
@@ -3618,6 +3639,12 @@ msgstr "Geta"
 msgid "Giant salamander"
 msgstr "Riesensalamander"
 
+msgid "Giant spirits"
+msgstr "Riesengeister"
+
+msgid "Giant spirits fed"
+msgstr "Riesengeister gefüttert"
+
 msgid "Gifts"
 msgstr "Geschenke"
 
@@ -3632,6 +3659,9 @@ msgstr "Geben"
 
 msgid "Give an allowance"
 msgstr "Taschengeld geben"
+
+msgid "Give it enough at once (favourites first)"
+msgstr "Auf einmal genug geben (Lieblinge zuerst)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Gib ihnen die Arbeit Angeln: sie angeln in den geöffneten Gewässern."
@@ -5889,6 +5919,9 @@ msgstr "Nicht genug Geld"
 msgid "Not enough money yet."
 msgstr "Noch nicht genug Geld."
 
+msgid "Not enough of its favourite goods: it is still hungry."
+msgstr "Nicht genug seiner Lieblingswaren: Es ist noch hungrig."
+
 msgid "Not first"
 msgstr "Nicht mehr zuerst"
 
@@ -6513,6 +6546,9 @@ msgstr "Wähle es und klicke auf deinem Land, wo du willst: ein Weg zur Straße 
 msgid "Pick it from your trees"
 msgstr "Von deinen Bäumen pflücken"
 
+msgid "Pick one of its favourite goods below first."
+msgstr "Wähle zuerst unten eine seiner Lieblingswaren."
+
 msgid "Pick the fruit"
 msgstr "Früchte pflücken"
 
@@ -6521,6 +6557,9 @@ msgstr "Aufheben und bewegen (anklicken)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Heb alles auf dem Hof auf und versetze es, oder platziere etwas Neues.\nR dreht es um 15° (mit Umschalt um 1°)."
+
+msgid "Pick, then click the giant"
+msgstr "Wählen, dann den Riesen anklicken"
 
 msgid "Pickaxe"
 msgstr "Spitzhacke"
@@ -7361,6 +7400,9 @@ msgstr "Setzlinge warten im Lager: pflanze sie mit Bauen (Platzieren …). Jeder
 
 msgid "Sardine"
 msgstr "Sardine"
+
+msgid "Satisfied %d%%"
+msgstr "Zufrieden: %d %%"
 
 msgid "Save"
 msgstr "Speichern"
@@ -10080,6 +10122,9 @@ msgstr "kaufe es von den Handelsschiffen"
 msgid "buy_animals"
 msgstr "buy_animals"
 
+msgid "calm"
+msgstr "ruhig"
+
 msgid "care"
 msgstr "care"
 
@@ -10311,6 +10356,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "nichts"
 
+msgid "nothing in season"
+msgstr "nichts der Saison"
+
 msgid "on sale %d/%d"
 msgstr "im Angebot %d/%d"
 
@@ -10406,6 +10454,9 @@ msgstr "im Lager %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "im Lager %d · im Regal %d"
+
+msgid "strong"
+msgstr "stark"
 
 msgid "sweet treats"
 msgstr "Süßigkeiten"

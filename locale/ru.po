@@ -198,6 +198,9 @@ msgstr "Рынок %s"
 msgid "%s ago"
 msgstr "%s назад"
 
+msgid "%s ate its fill and goes home happy."
+msgstr "%s наелся досыта и довольный ушёл домой."
+
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
 
@@ -219,6 +222,9 @@ msgstr "Находка (%s): %s!"
 msgid "%s gave %s their request."
 msgstr "%s отдал(а) просьбу: %s."
 
+msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
+msgstr "%s устал ждать и разворошил лавки: потеряно товаров: %d."
+
 msgid "%s has a new story chapter"
 msgstr "У %s новая глава истории"
 
@@ -236,6 +242,15 @@ msgstr "В руке: %s. Ведите над растущими посевами
 
 msgid "%s is built!"
 msgstr "%s построено!"
+
+msgid "%s is coming soon! Have its favourite goods ready: %s."
+msgstr "Скоро придёт %s! Приготовьте его любимые товары: %s."
+
+msgid "%s is coming! Customers are running away!"
+msgstr "Пришёл %s! Покупатели разбегаются!"
+
+msgid "%s is full and happy"
+msgstr "%s сыт и доволен"
 
 msgid "%s is happy!"
 msgstr "%s доволен!"
@@ -308,6 +323,9 @@ msgstr "%s оставил вам %d心付"
 
 msgid "%s left: their day's wage couldn't be paid"
 msgstr "%s ушёл: не хватило денег на дневную плату"
+
+msgid "%s may come tonight between %s and %s (%s). It loves: %s."
+msgstr "Сегодня ночью может прийти %s, между %s и %s (%s). Любит: %s."
 
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
@@ -3075,6 +3093,9 @@ msgstr "Земледелие"
 msgid "Farming items"
 msgstr "Товары для фермы"
 
+msgid "Favourite"
+msgstr "Любимое"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
@@ -3618,6 +3639,12 @@ msgstr "Гэта"
 msgid "Giant salamander"
 msgstr "Исполинская саламандра"
 
+msgid "Giant spirits"
+msgstr "Духи-великаны"
+
+msgid "Giant spirits fed"
+msgstr "Накормлено духов-великанов"
+
 msgid "Gifts"
 msgstr "Подарки"
 
@@ -3632,6 +3659,9 @@ msgstr "Отдать"
 
 msgid "Give an allowance"
 msgstr "Дать денег"
+
+msgid "Give it enough at once (favourites first)"
+msgstr "Дать сразу сколько нужно (сначала любимое)"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "Дайте им работу «Рыбалка»: они ловят в открытых водах."
@@ -5889,6 +5919,9 @@ msgstr "Не хватает денег"
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
 
+msgid "Not enough of its favourite goods: it is still hungry."
+msgstr "Не хватает любимых товаров: он всё ещё голоден."
+
 msgid "Not first"
 msgstr "Не первым"
 
@@ -6513,6 +6546,9 @@ msgstr "Выберите и щёлкните где хотите на своей
 msgid "Pick it from your trees"
 msgstr "Собрать с деревьев"
 
+msgid "Pick one of its favourite goods below first."
+msgstr "Сначала выберите внизу одно из его любимых."
+
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -6521,6 +6557,9 @@ msgstr "Взять и переместить (нажмите)"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "Поднимите любую вещь на ферме и переставьте её или поставьте что-то новое.\nR поворачивает на 15° (с Shift — на 1°)."
+
+msgid "Pick, then click the giant"
+msgstr "Выберите, затем нажмите на великана"
 
 msgid "Pickaxe"
 msgstr "Кирка"
@@ -7361,6 +7400,9 @@ msgstr "Саженцы ждут на складе: сажайте их чере�
 
 msgid "Sardine"
 msgstr "Сардина"
+
+msgid "Satisfied %d%%"
+msgstr "Сытость %d%%"
 
 msgid "Save"
 msgstr "Сохранить"
@@ -10080,6 +10122,9 @@ msgstr "купите у торговых кораблей"
 msgid "buy_animals"
 msgstr "buy_animals"
 
+msgid "calm"
+msgstr "спокойная"
+
 msgid "care"
 msgstr "care"
 
@@ -10311,6 +10356,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "ничего"
 
+msgid "nothing in season"
+msgstr "ничего по сезону"
+
 msgid "on sale %d/%d"
 msgstr "со скидкой %d/%d"
 
@@ -10406,6 +10454,9 @@ msgstr "на складе %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "на складе %d · на полках %d"
+
+msgid "strong"
+msgstr "сильная"
 
 msgid "sweet treats"
 msgstr "сладости"

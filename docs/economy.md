@@ -225,3 +225,10 @@ never from the storehouse.
 | Cat burglar | 2 | 30–80 coins (4), 1–3 good materials (5), 1–2 good products (2) |
 | Tanuki trickster | 2 | 1 rare seed (3), 1–3 kokorozuke (4), 20–50 coins (2) |
 | Master thief | 3 | 1–2 rare-third products (4), 1–2 rare-third fish (3), 1–2 rare seeds (2), 2–5 kokorozuke (3), 80–160 coins (3) |
+
+## Giant spirits (Phase 2, D1126)
+A giant eats only farm crops, farm factory goods and fish, in season (its liked list; favourites fill ×3). Fed full,
+its reward: reward_rolls of its table (+1 on a strong night, +1 when favourites filled half the meter), amounts ×0.7 /
+×1 / ×1.4 by strength. Daidarabotchi: hunger 24; rice 2 (★ ×3), sweet potato 2, pumpkin 3, chestnut 1.5; rewards
+kokorozuke 2–5, rare seeds 1–2, moss 2–5, stone 3–8, coins 60–140. Unfed in the middle for 60 s: 5–10% of the goods of
+the three fullest stalls (at least one each), never rare goods, never the storehouse.

@@ -198,6 +198,9 @@ msgstr "%sの市"
 msgid "%s ago"
 msgstr "%s前"
 
+msgid "%s ate its fill and goes home happy."
+msgstr "%sはお腹いっぱいになって、うれしそうに帰っていった。"
+
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
 
@@ -219,6 +222,9 @@ msgstr "%sの発見：%s！"
 msgid "%s gave %s their request."
 msgstr "%s が %s に頼まれた品を届けました。"
 
+msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
+msgstr "%sは待ちくたびれて屋台を荒らした：%d個の品を失った。"
+
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
 
@@ -236,6 +242,15 @@ msgstr "%sを手に：育っている作物の上を動かしましょう。"
 
 msgid "%s is built!"
 msgstr "%sが建ちました！"
+
+msgid "%s is coming soon! Have its favourite goods ready: %s."
+msgstr "%sがもうすぐ来ます！好物を用意して：%s。"
+
+msgid "%s is coming! Customers are running away!"
+msgstr "%sが来た！お客さんが逃げていく！"
+
+msgid "%s is full and happy"
+msgstr "%sは満腹で大喜び"
 
 msgid "%s is happy!"
 msgstr "%sが喜んでいます！"
@@ -308,6 +323,9 @@ msgstr "%sが%d心付を置いていきました"
 
 msgid "%s left: their day's wage couldn't be paid"
 msgstr "%sが去りました：一日の給金を払えませんでした"
+
+msgid "%s may come tonight between %s and %s (%s). It loves: %s."
+msgstr "今夜、%sが%sから%sの間に来るかも（%s）。好物：%s。"
 
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
@@ -3075,6 +3093,9 @@ msgstr "農業"
 msgid "Farming items"
 msgstr "農具・資材"
 
+msgid "Favourite"
+msgstr "好物"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
@@ -3618,6 +3639,12 @@ msgstr "下駄"
 msgid "Giant salamander"
 msgstr "オオサンショウウオ"
 
+msgid "Giant spirits"
+msgstr "大妖怪"
+
+msgid "Giant spirits fed"
+msgstr "大妖怪に食べさせた"
+
 msgid "Gifts"
 msgstr "おみやげ"
 
@@ -3632,6 +3659,9 @@ msgstr "渡す"
 
 msgid "Give an allowance"
 msgstr "お小遣いを渡す"
+
+msgid "Give it enough at once (favourites first)"
+msgstr "一度に十分あげる（好物から）"
 
 msgid "Give them the Fishing job: they fish the waters you have opened."
 msgstr "「釣り」の仕事を任せると、開いた水辺で釣ってくれます。"
@@ -5889,6 +5919,9 @@ msgstr "お金が足りません"
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
 
+msgid "Not enough of its favourite goods: it is still hungry."
+msgstr "好物が足りない：まだお腹をすかせている。"
+
 msgid "Not first"
 msgstr "優先をやめる"
 
@@ -6513,6 +6546,9 @@ msgstr "選んで自分の土地の好きな場所をクリック：道まで小
 msgid "Pick it from your trees"
 msgstr "木から摘む"
 
+msgid "Pick one of its favourite goods below first."
+msgstr "まず下から好物を選んでください。"
+
 msgid "Pick the fruit"
 msgstr "実を摘む"
 
@@ -6521,6 +6557,9 @@ msgstr "持ち上げて移動（クリック）"
 
 msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
 msgstr "農園の物を持ち上げて動かしたり、新しい物を置いたりできます。\nRで15°回転（Shiftを押しながらだと1°）。"
+
+msgid "Pick, then click the giant"
+msgstr "選んで、大妖怪をクリック"
 
 msgid "Pickaxe"
 msgstr "つるはし"
@@ -7361,6 +7400,9 @@ msgstr "苗木は倉庫に入ります：建築（置く…）で植えましょ
 
 msgid "Sardine"
 msgstr "イワシ"
+
+msgid "Satisfied %d%%"
+msgstr "満足度 %d%%"
 
 msgid "Save"
 msgstr "保存"
@@ -10080,6 +10122,9 @@ msgstr "交易船から買う"
 msgid "buy_animals"
 msgstr "buy_animals"
 
+msgid "calm"
+msgstr "おだやか"
+
 msgid "care"
 msgstr "care"
 
@@ -10311,6 +10356,9 @@ msgstr "normal"
 msgid "nothing"
 msgstr "なし"
 
+msgid "nothing in season"
+msgstr "旬のものなし"
+
 msgid "on sale %d/%d"
 msgstr "セール中 %d/%d"
 
@@ -10406,6 +10454,9 @@ msgstr "蔵に%d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "蔵に%d ・ 棚に%d"
+
+msgid "strong"
+msgstr "強い"
 
 msgid "sweet treats"
 msgstr "お菓子"

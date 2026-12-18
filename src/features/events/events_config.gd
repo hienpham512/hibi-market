@@ -21,5 +21,16 @@ extends Resource
 @export var guard_radius: float = 12.0
 @export var guard_run_pace: float = 2.6
 @export var guard_reach: float = 1.3
-## Giants come every night from this Town level (Phase 2; read by nothing yet).
+## Giants come every night from this Town level (Phase 2, D1126).
 @export var giant_level: int = 8
+## The nightly arrival window: it starts between these game hours, and lasts this many game hours.
+@export var giant_start_hours: Vector2 = Vector2(20.0, 22.5)
+@export var giant_window_hours: float = 1.5
+## Strength: weights of calm, normal and strong nights, and how much each scales the hunger and the reward.
+@export var giant_strength_weights: Vector3 = Vector3(50, 35, 15)
+@export var giant_strength_scale: Vector3 = Vector3(0.7, 1.0, 1.4)
+## Warnings: the dusk hint at this game hour, the near warning this many game minutes before the window.
+@export var giant_dusk_hour: float = 18.0
+@export var giant_warn_minutes: float = 30.0
+## Real seconds it may sit in the market's middle unfed before the stalls round it suffer.
+@export var giant_patience: int = 60

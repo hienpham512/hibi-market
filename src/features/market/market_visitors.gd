@@ -545,7 +545,7 @@ func serve(store: String) -> bool:
 ## places too"): whether a place has something to sell now: a stall that makes its goods (a restaurant, the umbrella
 ## shop…) enough materials for at least one; any other its shelf not empty.
 func sellable(store: String) -> bool:
-	if market.game == null:
+	if market.game == null or not market.game.giant.is_empty():  # (D1126: a giant in the market: sales pause)
 		return false
 	var t: TownBuildingData = market.game.lot_type(StringName(store))
 	if t != null and StallKitchen.is_kitchen(market.game, t.id):

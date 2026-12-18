@@ -1,7 +1,7 @@
 # Market events: thieves, giant spirits, forecast
 
 Source: the owner's request `docs/requests/market-event-01.md` (18 Dec 2026). Decisions: D1109 onward.
-Status: **Phase 1 thieves, guards and guard posts built (D1117–D1122); the cast modelled, rigged and faced (D1109–D1116).** Build
+Status: **Phase 1 built (D1117–D1125); Phase 2 begun: Daidarabotchi (D1126, not yet run in the game).** Build
 order below.
 
 ## Goal
@@ -113,3 +113,7 @@ Guard posts (the town's bansho and the ones built from Build › Services) each 
 guards, who go round their post day and night. Thieves come day and night. The cat burglar sometimes runs over the
 shops' roofs. The thief's icon is the game's marker (a bundle with the clicks left), the run is its own clip. See
 D1122.
+
+## Phase 2 as built so far (D1126)
+GiantData (data/events/giants/), GiantRules (giant_plan, giant_come, giant_end, giant_tidy), GiantEvent and GiantBar
+in the market. Daidarabotchi only (the fallback); the other giants are data plus their behaviours, next.
