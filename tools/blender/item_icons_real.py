@@ -129,6 +129,31 @@ def _pattern(c, pl, kw, nrm):
         if abs(pl.x - gill) < 0.003:
             c = c * 0.7
         return c
+    if kind == "taiyaki":  # (D1106: a moulded cake seen from above: scale arcs, fin ridges, toasted edges)
+        h = float(kw.get("h", 0.03))
+        tail_x = float(kw.get("tail_x", -0.06))
+        head_x = float(kw.get("head_x", 0.05))
+        f = float(kw.get("f", 110.0))
+        if pl.x < tail_x:  # (the tail: ridges fanning back)
+            a = math.atan2(pl.y, pl.x - tail_x)
+            c = c * (0.84 + 0.16 * abs(math.sin(a * 14.0)))
+        elif pl.x > head_x:  # (the head: smooth, a gill arc)
+            gx = head_x + 0.006 + 0.012 * (1.0 - min(1.0, abs(pl.y) / 0.05)) ** 2
+            if abs(pl.x - gx) < 0.0028:
+                c = c * 0.72
+        else:  # (the body: rows of overlapping scale arcs)
+            u = (pl.x - tail_x) * f
+            v = pl.y * f + 0.5 * math.floor(u)
+            fu, fv = u - math.floor(u), v - math.floor(v)
+            r = math.hypot(fu - 0.0, fv - 0.5)
+            if 0.42 < r < 0.56:
+                c = c * 0.78
+            if abs(pl.y) > 0.045 and abs(math.sin(pl.x * 260.0)) > 0.75:  # (the back and belly fins' ridges)
+                c = c * 0.85
+        t = max(0.0, min(1.0, pl.z / h))
+        charc = Vector(kw.get("charc", (0.46, 0.24, 0.08)))
+        c = c.lerp(charc, max(0.0, 0.7 - t) * 0.75)  # (the edges toasted darker than the puffed top)
+        return c * (1.0 + 0.07 * _n(pl, 160, seed))
     if kind == "rays":  # (a fin: fine rays from its root, the edge paler)
         a = math.atan2(pl.z - float(kw.get("oz", 0.0)), pl.x - float(kw.get("ox", 0.0)))
         return c * (0.82 + 0.18 * abs(math.sin(a * float(kw.get("n", 40.0)))))
@@ -2210,17 +2235,10 @@ def senbei2():
 
 
 def taiyaki2():
+    """D1106: a taiyaki, golden from its mould, on a white plate (taiyaki_cake: a fish cake, not a fish)."""
     _plant_start(94)
     z = plate(0.17, GLAZE_WHITE)
-    b = fish("Taiyaki", length=0.24, height=0.12, back=rgb(170, 100, 40), belly=rgb(222, 164, 84), fin=rgb(196, 128, 54), z=0.0,
-             flat=0.024, tail=0.8)
-    pat(b, "scales", f=70.0, mid=999.0)
-    for o, _ in cp.PARTS:
-        if o.name.startswith(("Taiyaki", "Tail", "Dorsal", "Anal", "Iris", "Pupil", "Glint", "Pectoral")):
-            o.rotation_euler = (math.pi / 2, 0, 0)
-            o.location.z += z + 0.025
-            if not o.name.startswith(("Iris", "Pupil", "Glint", "Taiyaki")):
-                pat(o, "char", f=60.0, charc=(0.5, 0.28, 0.1))
+    taiyaki_cake("Taiyaki", rgb(222, 160, 78), (0.0, 0.0, z), rot=0.25)
     _plant_finish("taiyaki")
 
 
@@ -7599,6 +7617,82 @@ def goma_dango_i():
     _plant_finish("goma_dango")
 
 
+def taiyaki_cake(name, c, loc, h=0.032, length=0.25, cut=None, rot=0.0, charc=(0.46, 0.24, 0.08)):
+    """D1106 (the owner: "the dish with the fish does not look like a fish at all"): a taiyaki as it comes out of its
+    iron mould, lying on its side: a plump cake in a fish's outline seen from above (a round body, a narrow waist, a
+    notched fan tail, the back and belly fins as soft lobes), puffed highest in the middle and thin at its edges; the
+    head to +x. `cut` (0..1 along it): only the part ahead of it (a broken-off head), its broken face open."""
+    L = length
+    N_U, N_V = 64, 22
+
+    def half_width(u):  # (u 0 tail end .. 1 nose)
+        if u < 0.22:  # (the fan tail, notched at its end)
+            fan = 0.075 * L / 0.25 * (1.0 - u / 0.22) ** 0.7 + 0.016 * L / 0.25
+            return fan
+        if u < 0.3:  # (the waist)
+            return 0.018 * L / 0.25 + (u - 0.22) / 0.08 * 0.02 * L / 0.25
+        b = (u - 0.3) / 0.7  # (the body: an egg, fullest a third of the way, round at the nose)
+        nose = 1.0 if b < 0.78 else math.cos((b - 0.78) / 0.22 * math.pi / 2) ** 0.8  # (the head rounding to the mouth)
+        return 0.072 * L / 0.25 * (math.sin(math.pi * min(1.0, b * 0.7 + 0.18)) ** 0.5) * nose * (1.0 + 0.12 * math.sin(math.pi * b)) + 0.004
+
+    def fins(u, v):  # (soft lobes for the back and belly fins along the body's top and bottom edges)
+        if 0.38 < u < 0.78:
+            return 1.0 + 0.16 * math.sin(math.pi * (u - 0.38) / 0.4)
+        return 1.0
+
+    u0 = 0.0 if cut is None else cut
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    rows = []
+    for i in range(N_U + 1):
+        u = u0 + (1.0 - u0) * i / N_U
+        hw = half_width(u)
+        x = -L / 2 + u * L
+        if u < 0.06:  # (the tail's notch)
+            notch = 0.6 * (1.0 - u / 0.06)
+        else:
+            notch = 0.0
+        row = []
+        for j in range(N_V + 1):
+            v = -1.0 + 2.0 * j / N_V
+            w = hw * fins(u, v)
+            y = v * w
+            if notch and abs(v) < notch:
+                x_ = x + (notch - abs(v)) * 0.04 * L / 0.25
+            else:
+                x_ = x
+            body = 1.0 if u > 0.3 else (0.45 if u < 0.22 else 0.45 + (u - 0.22) / 0.08 * 0.55)
+            nose = 1.0 if u < 0.92 else max(0.2, 1.0 - (u - 0.92) / 0.08 * 0.8)
+            z = h * body * nose * (1.0 - v * v) ** 0.55
+            row.append(bm.verts.new((x_, y, z)))
+        rows.append(row)
+    for a, b in zip(rows, rows[1:]):
+        for j in range(N_V):
+            bm.faces.new([a[j], b[j], b[j + 1], a[j + 1]])
+    if cut is not None:  # (its broken face: closed up, to be covered by what is inside)
+        bm.faces.new(list(reversed(rows[0])))
+    for f_ in bm.faces:
+        f_.smooth = True
+    if cut is not None:  # (closed: Blender turns its faces outward; an open top is wound facing up already)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = (0, 0, rot)
+    me.materials.append(M())
+    pat(o, "taiyaki", h=h, tail_x=-L / 2 + 0.3 * L, head_x=-L / 2 + 0.8 * L, f=95.0 * 0.25 / L, charc=charc)
+    P(o, c)
+    # (the eye: a round boss; the mouth: a small curved slit)
+    if cut is None or cut < 0.8:
+        ex = loc[0] + math.cos(rot) * (L * 0.36) - math.sin(rot) * (L * 0.025)
+        ey = loc[1] + math.sin(rot) * (L * 0.36) + math.cos(rot) * (L * 0.025)
+        ball(name + "Eye", 0.017 * L / 0.25, (ex, ey, loc[2] + h * 0.62), tuple(Vector(c) * 0.86), sc=(1, 1, 0.5))
+        ball(name + "EyeDot", 0.008 * L / 0.25, (ex, ey, loc[2] + h * 0.74), tuple(Vector(c) * 0.5), sc=(1, 1, 0.5))
+    return o
+
+
 def _taiyaki_body(name, back, belly, fin, z, x=0.0, rot=0.0):
     b = fish(name, length=0.24, height=0.12, back=back, belly=belly, fin=fin, z=0.0, flat=0.024, tail=0.8)
     pat(b, "scales", f=70.0, mid=999.0)
@@ -7618,11 +7712,13 @@ def custard_taiyaki_i():
     showing inside."""
     rnd = _plant_start(11053)
     z = plate(0.17, GLAZE_WHITE)
-    _taiyaki_body("Taiyaki", rgb(206, 140, 60), rgb(236, 196, 120), rgb(214, 156, 80), z, x=-0.03)
-    crust = ball("Crust", 0.06, (0.08, -0.075, z + 0.012), rgb(212, 146, 64), sc=(1.0, 0.85, 0.32), bump=0.04)
-    pat(crust, "char", f=60.0, charc=(0.5, 0.28, 0.1))
-    c = ball("Custard", 0.05, (0.08, -0.075, z + 0.028), rgb(250, 210, 92), sc=(0.85, 0.7, 0.28), bump=0.05, seed=3)
-    pat(c, "mottle", amp=0.08, f=60.0)
+    taiyaki_cake("Taiyaki", rgb(236, 184, 100), (-0.03, 0.04, z), rot=0.3, length=0.2)
+    head = taiyaki_cake("Head", rgb(236, 184, 100), (0.02, -0.04, z), rot=-0.6, length=0.18, cut=0.55)
+    # (its broken face: the thick custard welling out)
+    bx, by = 0.02 + math.cos(-0.6) * (-0.09 + 0.55 * 0.18), -0.04 + math.sin(-0.6) * (-0.09 + 0.55 * 0.18)
+    cu = ball("Custard", 0.032, (bx, by, z + 0.016), rgb(250, 212, 96), sc=(0.5, 1.0, 0.6), bump=0.06, seed=3)
+    cu.rotation_euler = (0, 0, -0.6)
+    pat(cu, "mottle", amp=0.08, f=60.0)
     _plant_finish("custard_taiyaki")
 
 
@@ -7631,7 +7727,7 @@ def matcha_taiyaki_i():
     dark plate."""
     rnd = _plant_start(11054)
     z = plate(0.17, LACQUER_BLACK)
-    _taiyaki_body("Taiyaki", rgb(104, 132, 54), rgb(156, 178, 88), rgb(120, 146, 64), z)
+    taiyaki_cake("Taiyaki", rgb(112, 140, 62), (0.0, 0.0, z), rot=0.25, charc=(0.28, 0.30, 0.12))
     _plant_finish("matcha_taiyaki")
 
 

@@ -10995,3 +10995,12 @@ Data in data/items, data/recipes and tools/data/economy_data.py; full-art pictur
 section; rendered with tools/capture_icons.sh, reviewed beside their siblings: docs/screenshots/d1105_new_dishes.png,
 local) and line icons in tools/ui/line_icons.py; names in 9 languages. Seen in the owner's dango café
 (tools/smoke/d1105_dango_cafe.gd). Tests pass.
+
+## D1106 — Taiyaki drawn as taiyaki, not as a fish (18 Dec 2026)
+The owner: "why does the dish with the fish look weird? It doesn't look like a fish at all". The taiyaki pictures (the
+plain one and D1105's custard and matcha) used `fish()`, a real fish's thin body with spiky fins turned on its side:
+from above it read as a bird or a lizard. item_icons_real.taiyaki_cake builds the cake as it comes out of its mould,
+lying flat: a fish's outline (a round body, a narrow waist, a notched fan tail, soft fin lobes, a rounded head) puffed
+highest in the middle, its edges thin and toasted; a new "taiyaki" pattern paints the scale arcs, fin ridges and the gill
+arc; an eye boss. Custard: a whole one and its broken-off head half with the custard welling out; matcha: deep tea-green
+batter. Re-rendered (docs/screenshots/d1106_taiyaki.png, local). Tests pass.
