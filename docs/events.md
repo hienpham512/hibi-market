@@ -47,7 +47,7 @@ never scary, never ruining a player's day.
 ## The cast (D1109)
 From the owner's Tripo models (`art_source/ref/new-market-events/`), in `docs/cast.md` section 10. People get the
 shared skeleton and a painted face card; spirits keep the face painted on their model (no card). The giants are
-built a person's size; the game makes them huge (their event data's scale).
+built a person's size; in the game every giant is shown at ×2 and everyone else at ×1 (the owner, D1116).
 
 | Id | Who | Model | Rig | Face |
 | --- | --- | --- | --- | --- |

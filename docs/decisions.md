@@ -11109,3 +11109,9 @@ camera looks, at 1×, 2×, 3× or 5× (the giants' real size comes with their ev
 with its name and id over it and its spirit effects (the whale swims in the air); a button per clip of the last
 released (it stands and plays it; walk walks; run is the walk faster; stop), and Remove all. Shown only: nothing is
 saved, and they go when the place is left. Not translated (a developer tool).
+
+## D1116 — Giants ×2, everyone else ×1 (18 Dec 2026)
+The owner: "giants will be ×2, others ×1". The market events' giants (role "Giant": Daidarabotchi, Mikoshi-nyūdō,
+Umibōzu, Ōgama, Yuki-nyūdō, Bakekujira) are shown at twice their built size, the thieves and guards as built. The
+F8 panel releases each at that size (EventTest.size_of; its size buttons removed); the events will use the same.
+docs/events.md updated.

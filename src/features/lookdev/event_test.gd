@@ -2,13 +2,14 @@ class_name EventTest
 extends Node
 ## D1115 (the owner: "set up a dev mode I can release the new models to test"): a developer panel in the running game
 ## (debug builds only, never in a release export) that releases the market events' characters (docs/events.md,
-## data/characters/e*.tres) into the place on screen, where the camera looks: walking about or standing, at a size
-## (the giants are made huge by their events later), and plays any of their clips. F8 opens and closes it. Nothing here
-## touches the save: the characters are only shown, and go when the place is left or with "Remove all".
+## data/characters/e*.tres) into the place on screen, where the camera looks: walking about or standing, each at its
+## game size (giants ×2, D1116), and plays any of their clips. F8 opens and closes it. Nothing here touches the save:
+## the characters are only shown, and go when the place is left or with "Remove all".
 ## Not translated (a developer tool, like the developer place menu).
 
 const GROUPS: String = "e"  # (CastTest.load_cast: the market events' cast)
-const SIZES: Array[float] = [1.0, 2.0, 3.0, 5.0]
+## D1116 (the owner: "giants will be ×2, others ×1"): each released at its role's size
+const GIANT_SIZE: float = 2.0
 const WANDER_RADIUS: float = 3.5
 
 var play: GamePlay
@@ -16,7 +17,6 @@ var _layer: CanvasLayer
 var _panel: PanelContainer
 var _cast: Array[CastCharacterData] = []
 var _chosen: int = 0
-var _size: float = 1.0
 var _wander: bool = true
 var _released: Array[MarketCharacter] = []
 var _list: VBoxContainer
@@ -51,16 +51,6 @@ func _ready() -> void:
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
-	var sizes := HBoxContainer.new()
-	sizes.add_child(UiStyle.label("Size", 9, UiStyle.MUTED))
-	for k: float in SIZES:
-		var b: Button = _button("%s×" % ("%d" % int(k)), func() -> void:
-			_size = k
-			_refresh())
-		b.toggle_mode = true
-		b.set_meta(&"size", k)
-		sizes.add_child(b)
-	box.add_child(sizes)
 	var walk_sw := CheckButton.new()
 	walk_sw.text = "Walk about (off: stand still)"
 	walk_sw.button_pressed = _wander
@@ -111,56 +101,57 @@ func _refresh() -> void:
 		c.queue_free()
 	for i: int in _cast.size():
 		var data: CastCharacterData = _cast[i]
-		var b: Button = _button("%s  ·  %s  (%s)" % [data.display_name, data.role, data.id], func() -> void:
+		var b: Button = _button("%s  ·  %s  ×%d  (%s)" % [data.display_name, data.role, int(size_of(data)), data.id], func() -> void:
 			_chosen = i
 			_refresh())
 		b.toggle_mode = true
 		b.button_pressed = i == _chosen
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_list.add_child(b)
-	for b: Node in (_panel.get_child(0) as VBoxContainer).get_children():
-		if b is HBoxContainer:
-			for s: Node in b.get_children():
-				if s is Button and s.has_meta(&"size"):
-					(s as Button).button_pressed = is_equal_approx(float(s.get_meta(&"size")), _size)
 	_released = _released.filter(func(c: MarketCharacter) -> bool: return is_instance_valid(c))
 	_status.text = "%d released in this place." % _released.size()
 
 
-## The chosen character, where the camera looks, at the chosen size; walking about there or standing.
+## The chosen character, where the camera looks, at its game size (size_of); walking about there or standing.
 func _release() -> void:
 	var place: PlaceBase = play.place() if play != null else null
 	if place == null or _cast.is_empty() or place.camera == null:
 		_status.text = "No place on screen."
 		return
 	var data: CastCharacterData = _cast[clampi(_chosen, 0, _cast.size() - 1)]
+	var size: float = size_of(data)
 	var at: Vector3 = place.camera.target_position
 	at += Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
 	var c := MarketCharacter.new()
 	c.name = "EventTest_%s" % data.id
 	c.model_scene = data.model
 	c.colour_texture = data.colour_texture
-	c.model_scale = _size
+	c.model_scale = size
 	c.lighting = place.lighting
-	c.walk_speed = data.walk_speed_m_s * maxf(1.0, sqrt(_size))  # (a big one strides further)
+	c.walk_speed = data.walk_speed_m_s * maxf(1.0, sqrt(size))  # (a big one strides further)
 	c.still_face = data.still_face
 	if not data.special_face.is_empty():
 		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
-	c.shadow_size = 0.42 * data.height_m * _size
+	c.shadow_size = 0.42 * data.height_m * size
 	if data.effects.has("float"):
 		c.float_height = data.float_height_m
 	if String(data.id) == "e12_bakekujira":  # (the ghost whale swims in the air)
-		c.float_height = 1.6 * _size
+		c.float_height = 1.6 * size
 	c.position = at
 	place.add_child(c)
 	var fx := SpiritEffects.from_data(data)
 	if fx != null:
 		c.add_child(fx)
-	c.add_child(_tag(data))
+	c.add_child(_tag(data, size))
 	_set_walking(c, _wander)
 	_released.append(c)
 	_show_clips(c)
 	_refresh()
+
+
+## Its size in the game: a giant twice its built size, everyone else as built (D1116).
+static func size_of(data: CastCharacterData) -> float:
+	return GIANT_SIZE if data.role == "Giant" else 1.0
 
 
 func _set_walking(c: MarketCharacter, on: bool) -> void:
@@ -218,15 +209,15 @@ func _remove_all() -> void:
 	_refresh()
 
 
-func _tag(data: CastCharacterData) -> Label3D:
+func _tag(data: CastCharacterData, size: float) -> Label3D:
 	var tag := Label3D.new()
 	tag.text = "%s\n%s" % [data.display_name, data.id]
-	tag.position = Vector3(0, data.height_m * _size * 1.08 + 0.2, 0)
+	tag.position = Vector3(0, data.height_m * size * 1.08 + 0.2, 0)
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tag.no_depth_test = true
-	tag.pixel_size = 0.004
-	tag.font_size = 28
-	tag.outline_size = 8
+	tag.pixelsize = 0.004
+	tag.fontsize = 28
+	tag.outlinesize = 8
 	tag.modulate = Color(1.0, 0.97, 0.88)
 	tag.outline_modulate = Color(0.25, 0.16, 0.1)
 	return tag
