@@ -214,3 +214,26 @@ func test_defended_calm_night_and_bell() -> void:
 	_visit("daidarabotchi")
 	assert_eq(_ask(&"giant_bell").error, &"bad_request", "no temple: no bell")
 	_teardown()
+
+
+## D1136: the collection page's counts: a rampage counted as one (never a defended night as a rampage), the strongest
+## night, the goods given.
+func test_collection_counts() -> void:
+	_setup()
+	game.stock["vegetable"] = {"daikon": 20}
+	_visit("daidarabotchi")
+	game.giant["strength"] = 2
+	assert_true(_ask(&"giant_end", {"items": {}, "how": "rampage"}).accepted, "a rampage")
+	assert_eq(int(game.lifetime.get("giant_rampage_daidarabotchi", 0)), 1, "counted")
+	assert_eq(int(game.lifetime.get("giant_strongest_daidarabotchi", -1)), 2, "its strongest night")
+	game.market_pieces = []
+	for i: int in 3:
+		_piece("sh%d" % i, "decor_shrine_mini_a", i * 20, 0)
+	_visit("daidarabotchi")
+	game.giant["strength"] = 0
+	game.add_item(&"rice", 2)
+	assert_true(_ask(&"giant_end", {"items": {"rice": 2}, "how": "defended"}).accepted, "defended")
+	assert_eq(int(game.lifetime.get("giant_rampage_daidarabotchi", 0)), 1, "a defended night is no rampage")
+	assert_eq(int(game.lifetime.get("giant_defended_daidarabotchi", 0)), 1, "turned away once")
+	assert_eq(int(game.lifetime.get("giant_given_daidarabotchi_rice", 0)), 2, "the rice it was given")
+	_teardown()

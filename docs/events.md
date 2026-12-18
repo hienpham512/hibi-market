@@ -1,7 +1,7 @@
 # Market events: thieves, giant spirits, forecast
 
 Source: the owner's request `docs/requests/market-event-01.md` (18 Dec 2026). Decisions: D1109 onward.
-Status: **Phase 1 built (D1117–D1125); Phase 2 begun: Daidarabotchi (D1126, not yet run in the game).** Build
+Status: **Phases 1–4 built (D1117–D1135), Phase 5's collection pages (D1136); seen in the game 18 Dec. Not built: the giants' own sounds and special animations (Phase 5), the bell button on the temple itself.** Build
 order below.
 
 ## Goal

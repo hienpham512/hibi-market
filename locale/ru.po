@@ -1821,6 +1821,9 @@ msgstr "Поймал!"
 msgid "Caught! +%d %s"
 msgstr "Поймано! +%d %s"
 
+msgid "Caught: %d"
+msgstr "Поймано: %d"
+
 msgid "Cave"
 msgstr "Пещера"
 
@@ -3720,6 +3723,9 @@ msgstr "Поручите им эту работу: дальше они спра�
 msgid "Given by the animals of the %s"
 msgstr "Дают животные: %s"
 
+msgid "Given most: %s"
+msgstr "Чаще всего давали: %s"
+
 msgid "Given: +%d"
 msgstr "Отдано: +%d"
 
@@ -4209,6 +4215,9 @@ msgstr "Скрыть участки"
 msgid "Hide tips"
 msgstr "Скрыть подсказки"
 
+msgid "Hides among the customers: find him first."
+msgstr "Прячется среди покупателей: сначала найдите его."
+
 msgid "High"
 msgstr "Высокое"
 
@@ -4664,6 +4673,9 @@ msgstr "Работа"
 
 msgid "Journeyman"
 msgstr "Мастеровой"
+
+msgid "Jumps onto the roofs."
+msgstr "Прыгает на крыши."
 
 msgid "Junk"
 msgstr "Хлам"
@@ -5382,6 +5394,9 @@ msgstr "Больше всего дают заказы торговой лодк�
 msgid "Merchant of every trade"
 msgstr "Купец всех ремёсел"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "Встреч %d  ·  накормлен %d  ·  отогнан колоколом %d  ·  повернул назад %d  ·  погромов %d"
+
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
 
@@ -5949,6 +5964,9 @@ msgstr "Северный хребет"
 msgid "North-east terraces"
 msgstr "Северо-восточные террасы"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "Ещё не пойман. Появляется с уровня города %d."
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Не хватает монет на покупки в корзине."
 
@@ -5987,6 +6005,9 @@ msgstr "Не сезон: сажать можно только в свой сез
 
 msgid "Not met yet"
 msgstr "Ещё не встречались"
+
+msgid "Not met yet."
+msgstr "Ещё не встречали."
 
 msgid "Not now"
 msgstr "Не сейчас"
@@ -8244,6 +8265,9 @@ msgstr "Сильные руки"
 msgid "Strong night"
 msgstr "Сильная ночь"
 
+msgid "Strongest night: %s"
+msgstr "Самая сильная ночь: %s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Не знаете, что делать? Нажмите ? на карточке главы: она шаг за шагом покажет, куда идти."
 
@@ -9024,6 +9048,9 @@ msgstr "Воры"
 msgid "Thieves caught"
 msgstr "Пойманные воры"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "Поймано воров: %d  ·  стражей: %d  ·  сбежало: %d"
+
 msgid "Thieves' bags"
 msgstr "Мешки воров"
 
@@ -9438,6 +9465,9 @@ msgstr "Встречено двадцать пять гостей"
 msgid "Twenty-five harvests"
 msgstr "Двадцать пять урожаев"
 
+msgid "Two guards are needed to catch this one."
+msgstr "Чтобы поймать, нужны двое стражников."
+
 msgid "Two hundred orders"
 msgstr "Двести заказов"
 
@@ -9642,6 +9672,9 @@ msgstr "Убывающий серп"
 msgid "Waning gibbous"
 msgstr "Убывающая луна"
 
+msgid "Wanted posters"
+msgstr "Розыск"
+
 msgid "Wanted: %s"
 msgstr "Спрос: %s"
 
@@ -9698,6 +9731,9 @@ msgstr "Растущий серп"
 
 msgid "Waxing gibbous"
 msgstr "Растущая луна"
+
+msgid "Weak to: %s"
+msgstr "Слабость: %s"
 
 msgid "Weather: %s"
 msgstr "Погода: %s"
@@ -10457,6 +10493,9 @@ msgstr "ничего"
 
 msgid "nothing in season"
 msgstr "ничего по сезону"
+
+msgid "nothing: only feeding calms it"
+msgstr "нет: успокоить можно только едой"
 
 msgid "on sale %d/%d"
 msgstr "со скидкой %d/%d"

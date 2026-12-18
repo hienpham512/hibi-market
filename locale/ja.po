@@ -1821,6 +1821,9 @@ msgstr "釣れた！"
 msgid "Caught! +%d %s"
 msgstr "捕まえた！ +%d %s"
 
+msgid "Caught: %d"
+msgstr "捕まえた数：%d"
+
 msgid "Cave"
 msgstr "洞窟"
 
@@ -3720,6 +3723,9 @@ msgstr "この仕事を任せましょう。あとは自分でやってくれま
 msgid "Given by the animals of the %s"
 msgstr "%sの動物から"
 
+msgid "Given most: %s"
+msgstr "よくあげたもの：%s"
+
 msgid "Given: +%d"
 msgstr "渡しました：+%d"
 
@@ -4209,6 +4215,9 @@ msgstr "区画を隠す"
 msgid "Hide tips"
 msgstr "ヒントを隠す"
 
+msgid "Hides among the customers: find him first."
+msgstr "お客さんにまぎれている：まず見つけて。"
+
 msgid "High"
 msgstr "高"
 
@@ -4664,6 +4673,9 @@ msgstr "仕事"
 
 msgid "Journeyman"
 msgstr "職人"
+
+msgid "Jumps onto the roofs."
+msgstr "屋根に飛び乗る。"
 
 msgid "Junk"
 msgstr "がらくた"
@@ -5382,6 +5394,9 @@ msgstr "商い舟の注文がいちばん多くもらえます。"
 msgid "Merchant of every trade"
 msgstr "よろず商人"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "会った %d ・ 満腹 %d ・ 鐘で押し返した %d ・ 追い返した %d ・ 大暴れ %d"
+
 msgid "Midori-sensei"
 msgstr "翠先生"
 
@@ -5949,6 +5964,9 @@ msgstr "北の尾根"
 msgid "North-east terraces"
 msgstr "北東の段々畑"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "まだ捕まえていません。町レベル%dから現れます。"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "カートの品を買うお金が足りません。"
 
@@ -5987,6 +6005,9 @@ msgstr "季節外れです：その季節にしか植えられません。"
 
 msgid "Not met yet"
 msgstr "まだ会っていない"
+
+msgid "Not met yet."
+msgstr "まだ会っていません。"
 
 msgid "Not now"
 msgstr "今はやめる"
@@ -8244,6 +8265,9 @@ msgstr "力持ち"
 msgid "Strong night"
 msgstr "強い夜"
 
+msgid "Strongest night: %s"
+msgstr "いちばん強い夜：%s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "迷ったら？章のカードの「?」をクリック：どこへ行けばいいか一歩ずつ教えてくれます。"
 
@@ -9024,6 +9048,9 @@ msgstr "泥棒"
 msgid "Thieves caught"
 msgstr "捕まえた泥棒"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "捕まえた泥棒：%d ・ 警備が捕まえた：%d ・ 逃げられた：%d"
+
 msgid "Thieves' bags"
 msgstr "泥棒の袋"
 
@@ -9438,6 +9465,9 @@ msgstr "お客さん二十五人に会った"
 msgid "Twenty-five harvests"
 msgstr "収穫二十五回"
 
+msgid "Two guards are needed to catch this one."
+msgstr "捕まえるには警備が2人必要。"
+
 msgid "Two hundred orders"
 msgstr "注文二百件"
 
@@ -9642,6 +9672,9 @@ msgstr "有明月"
 msgid "Waning gibbous"
 msgstr "寝待月"
 
+msgid "Wanted posters"
+msgstr "手配書"
+
 msgid "Wanted: %s"
 msgstr "人気：%s"
 
@@ -9698,6 +9731,9 @@ msgstr "三日月"
 
 msgid "Waxing gibbous"
 msgstr "十三夜"
+
+msgid "Weak to: %s"
+msgstr "弱点：%s"
 
 msgid "Weather: %s"
 msgstr "天気：%s"
@@ -10457,6 +10493,9 @@ msgstr "なし"
 
 msgid "nothing in season"
 msgstr "旬のものなし"
+
+msgid "nothing: only feeding calms it"
+msgstr "なし：食べさせるしかない"
 
 msgid "on sale %d/%d"
 msgstr "セール中 %d/%d"

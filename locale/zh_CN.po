@@ -1821,6 +1821,9 @@ msgstr "钓到了！"
 msgid "Caught! +%d %s"
 msgstr "抓到了！+%d %s"
 
+msgid "Caught: %d"
+msgstr "抓到：%d"
+
 msgid "Cave"
 msgstr "洞穴"
 
@@ -3720,6 +3723,9 @@ msgstr "把这份工作交给他们：之后他们会自己做。"
 msgid "Given by the animals of the %s"
 msgstr "由%s的动物产出"
 
+msgid "Given most: %s"
+msgstr "喂得最多：%s"
+
 msgid "Given: +%d"
 msgstr "已交付：+%d"
 
@@ -4209,6 +4215,9 @@ msgstr "隐藏地块"
 msgid "Hide tips"
 msgstr "隐藏提示"
 
+msgid "Hides among the customers: find him first."
+msgstr "混在客人里：先找到他。"
+
 msgid "High"
 msgstr "高"
 
@@ -4664,6 +4673,9 @@ msgstr "工作"
 
 msgid "Journeyman"
 msgstr "熟练工"
+
+msgid "Jumps onto the roofs."
+msgstr "会跳上屋顶。"
 
 msgid "Junk"
 msgstr "杂物"
@@ -5382,6 +5394,9 @@ msgstr "商船订单给得最多。"
 msgid "Merchant of every trade"
 msgstr "百业商人"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "遇见 %d ・ 喂饱 %d ・ 敲钟推回 %d ・ 被挡回 %d ・ 大闹 %d"
+
 msgid "Midori-sensei"
 msgstr "翠老师"
 
@@ -5949,6 +5964,9 @@ msgstr "北岭"
 msgid "North-east terraces"
 msgstr "东北梯田"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "还没抓到。城镇等级%d起出现。"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "钱不够买购物车里的东西。"
 
@@ -5987,6 +6005,9 @@ msgstr "不是当季：只能在对应季节种植。"
 
 msgid "Not met yet"
 msgstr "尚未相遇"
+
+msgid "Not met yet."
+msgstr "还没遇见。"
 
 msgid "Not now"
 msgstr "暂时不用"
@@ -8244,6 +8265,9 @@ msgstr "力气大"
 msgid "Strong night"
 msgstr "强大之夜"
 
+msgid "Strongest night: %s"
+msgstr "最强之夜：%s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "卡住了？点击章节卡上的“?”：它会一步步告诉你去哪里。"
 
@@ -9024,6 +9048,9 @@ msgstr "小偷"
 msgid "Thieves caught"
 msgstr "抓到的小偷"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "抓到小偷：%d ・ 守卫抓到：%d ・ 逃走：%d"
+
 msgid "Thieves' bags"
 msgstr "小偷的袋子"
 
@@ -9438,6 +9465,9 @@ msgstr "见过二十五位客人"
 msgid "Twenty-five harvests"
 msgstr "收获二十五次"
 
+msgid "Two guards are needed to catch this one."
+msgstr "要两名守卫才能抓住。"
+
 msgid "Two hundred orders"
 msgstr "两百个订单"
 
@@ -9642,6 +9672,9 @@ msgstr "残月"
 msgid "Waning gibbous"
 msgstr "亏凸月"
 
+msgid "Wanted posters"
+msgstr "通缉令"
+
 msgid "Wanted: %s"
 msgstr "热卖：%s"
 
@@ -9698,6 +9731,9 @@ msgstr "蛾眉月"
 
 msgid "Waxing gibbous"
 msgstr "盈凸月"
+
+msgid "Weak to: %s"
+msgstr "弱点：%s"
 
 msgid "Weather: %s"
 msgstr "天气：%s"
@@ -10457,6 +10493,9 @@ msgstr "无"
 
 msgid "nothing in season"
 msgstr "没有当季的"
+
+msgid "nothing: only feeding calms it"
+msgstr "没有：只能喂饱它"
 
 msgid "on sale %d/%d"
 msgstr "促销中 %d/%d"

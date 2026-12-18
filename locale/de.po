@@ -1821,6 +1821,9 @@ msgstr "Gefangen!"
 msgid "Caught! +%d %s"
 msgstr "Gefangen! +%d %s"
 
+msgid "Caught: %d"
+msgstr "Gefangen: %d"
+
 msgid "Cave"
 msgstr "Höhle"
 
@@ -3720,6 +3723,9 @@ msgstr "Gib ihnen diese Arbeit: Danach erledigen sie sie selbst."
 msgid "Given by the animals of the %s"
 msgstr "Von den Tieren aus: %s"
 
+msgid "Given most: %s"
+msgstr "Am meisten gegeben: %s"
+
 msgid "Given: +%d"
 msgstr "Gegeben: +%d"
 
@@ -4209,6 +4215,9 @@ msgstr "Parzellen ausblenden"
 msgid "Hide tips"
 msgstr "Tipps ausblenden"
 
+msgid "Hides among the customers: find him first."
+msgstr "Versteckt sich unter den Kunden: finde ihn zuerst."
+
 msgid "High"
 msgstr "Hoch"
 
@@ -4664,6 +4673,9 @@ msgstr "Aufgabe"
 
 msgid "Journeyman"
 msgstr "Geselle"
+
+msgid "Jumps onto the roofs."
+msgstr "Springt auf die Dächer."
 
 msgid "Junk"
 msgstr "Krempel"
@@ -5382,6 +5394,9 @@ msgstr "Aufträge des Handelsboots bringen am meisten."
 msgid "Merchant of every trade"
 msgstr "Händler aller Zünfte"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "Getroffen %d  ·  satt %d  ·  von der Glocke zurückgedrängt %d  ·  abgewiesen %d  ·  Verwüstungen %d"
+
 msgid "Midori-sensei"
 msgstr "Frau Midori"
 
@@ -5949,6 +5964,9 @@ msgstr "Nordgrat"
 msgid "North-east terraces"
 msgstr "Nordostterrassen"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "Noch nicht gefangen. Kommt ab Stadtstufe %d."
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Nicht genug Münzen für den Korb."
 
@@ -5987,6 +6005,9 @@ msgstr "Keine Saison: nur in seiner Jahreszeit pflanzbar."
 
 msgid "Not met yet"
 msgstr "Noch nicht getroffen"
+
+msgid "Not met yet."
+msgstr "Noch nicht getroffen."
 
 msgid "Not now"
 msgstr "Nicht jetzt"
@@ -8244,6 +8265,9 @@ msgstr "Starke Arme"
 msgid "Strong night"
 msgstr "Starke Nacht"
 
+msgid "Strongest night: %s"
+msgstr "Stärkste Nacht: %s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Nicht weiter? Klick auf ? auf der Kapitelkarte: Sie zeigt dir Schritt für Schritt, wohin."
 
@@ -9024,6 +9048,9 @@ msgstr "Diebe"
 msgid "Thieves caught"
 msgstr "Gefangene Diebe"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "Gefangene Diebe: %d  ·  von deinen Wachen: %d  ·  entkommen: %d"
+
 msgid "Thieves' bags"
 msgstr "Diebesbeutel"
 
@@ -9438,6 +9465,9 @@ msgstr "Fünfundzwanzig Gäste getroffen"
 msgid "Twenty-five harvests"
 msgstr "Fünfundzwanzig Ernten"
 
+msgid "Two guards are needed to catch this one."
+msgstr "Zwei Wachen sind nötig, um ihn zu fangen."
+
 msgid "Two hundred orders"
 msgstr "Zweihundert Bestellungen"
 
@@ -9642,6 +9672,9 @@ msgstr "Abnehmende Sichel"
 msgid "Waning gibbous"
 msgstr "Abnehmender Mond"
 
+msgid "Wanted posters"
+msgstr "Steckbriefe"
+
 msgid "Wanted: %s"
 msgstr "Gefragt: %s"
 
@@ -9698,6 +9731,9 @@ msgstr "Zunehmende Sichel"
 
 msgid "Waxing gibbous"
 msgstr "Zunehmender Mond"
+
+msgid "Weak to: %s"
+msgstr "Schwach gegen: %s"
 
 msgid "Weather: %s"
 msgstr "Wetter: %s"
@@ -10457,6 +10493,9 @@ msgstr "nichts"
 
 msgid "nothing in season"
 msgstr "nichts der Saison"
+
+msgid "nothing: only feeding calms it"
+msgstr "nichts: nur Füttern beruhigt es"
 
 msgid "on sale %d/%d"
 msgstr "im Angebot %d/%d"

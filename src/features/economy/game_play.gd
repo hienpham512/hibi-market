@@ -2785,6 +2785,12 @@ func open_books(tab: int = 0) -> void:
 		var b: String = book
 		w.tabs.append([String(Books.TAB_ICONS[book]), tr(String(Books.NAMES[book])),
 			func(win: CatalogWindow) -> void: _fill_book(win, b), func() -> bool: return Books.claimable(game, b) > 0])  # (D802)
+	# D1136 (the request, Phase 5: "Wanted posters: thieves caught, by type; one page per giant: times met, fed, pushed
+	# away, strongest night, favourite goods it was given"): from Town level 5 and 8
+	if game.level >= ThiefRules.config().thief_level:
+		w.tabs.append(["guard", tr("Wanted posters"), _fill_wanted])
+	if game.level >= ThiefRules.config().giant_level:
+		w.tabs.append(["moon", tr("Giant spirits"), _fill_giants_book])
 	if tab == 0 and Books.claimable(game) > 0:  # (D802: opened where a reward waits)
 		for i: int in Books.ORDER.size():
 			if Books.claimable(game, String(Books.ORDER[i])) > 0:
@@ -2792,6 +2798,94 @@ func open_books(tab: int = 0) -> void:
 				break
 	w.tab = tab
 	open_window(w)
+
+
+const DEFENCE_NAMES: Dictionary = {"temple": "Temple", "shrine": "Small shrine", "lantern": "Stone lantern",
+	"shimenawa": "Shimenawa rope gate", "brazier": "Brazier", "watchtower": "Watchtower"}
+
+
+## D1136: a portrait row of the event collections: the picture (dark and "?" until met), its name, its lines.
+func _event_page(pic: Texture2D, known: bool, title: String, lines: Array[String], colour: Color) -> Control:
+	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(12, 8, 12, 8))
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	panel.add_child(row)
+	var face := TextureRect.new()
+	face.texture = pic
+	face.custom_minimum_size = Vector2(64, 64)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if not known:
+		face.modulate = Color(0.05, 0.05, 0.08, 0.85)  # (a silhouette until met)
+	row.add_child(face)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	col.add_child(_plain(title if known else "？？？", 13, colour if known else Color(UiPanel.TEXT, 0.5)))
+	for l: String in lines:
+		var lab: Label = _wrapped(l, 10, Color(UiPanel.TEXT, 0.85))
+		lab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(lab)
+	panel.set_meta(&"no_card", true)
+	return panel
+
+
+## D1136: the thieves caught, by kind, as wanted posters.
+func _fill_wanted(w: CatalogWindow) -> void:
+	var life: Dictionary = game.lifetime
+	w.note(tr("Thieves caught: %d  ·  by your guards: %d  ·  got away: %d") % [int(life.get("thief_caught", 0)),
+		int(life.get("thief_caught_by_guard", 0)), int(life.get("thief_escaped", 0))])
+	var ids: Array = ThiefRules.kinds().keys()
+	ids.sort_custom(func(a: Variant, b: Variant) -> bool:
+		return (ThiefRules.kinds()[a] as ThiefData).min_level < (ThiefRules.kinds()[b] as ThiefData).min_level)
+	for id: Variant in ids:
+		var t: ThiefData = ThiefRules.kinds()[id]
+		var n: int = int(life.get("thief_caught_" + String(id), 0))
+		var lines: Array[String] = []
+		lines.append(tr("Caught: %d") % n if n > 0 else tr("Not caught yet. Comes from Town level %d.") % t.min_level)
+		if n > 0:
+			if t.roof_jumps:
+				lines.append(tr("Jumps onto the roofs."))
+			if t.disguised:
+				lines.append(tr("Hides among the customers: find him first."))
+			if t.needs_two_guards:
+				lines.append(tr("Two guards are needed to catch this one."))
+		w.row(_event_page(CustomerBook.portrait(t.character), n > 0, tr(t.display_name), lines, Color(1.0, 0.6, 0.42)))
+
+
+## D1136: a page for each giant spirit: times met, fed full, pushed away with the bell, turned away by the town's
+## defences, its rampages, its strongest night, the goods it was given most.
+func _fill_giants_book(w: CatalogWindow) -> void:
+	var life: Dictionary = game.lifetime
+	var ids: Array = GiantRules.giants().keys()
+	ids.sort()
+	for id: Variant in ids:
+		var g: GiantData = GiantRules.giants()[id]
+		var gid: String = String(id)
+		var met: int = int(life.get("giant_met_" + gid, 0))
+		var lines: Array[String] = []
+		if met <= 0:
+			lines.append(tr("Not met yet."))
+		else:
+			lines.append(tr("Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d") % [met,
+				int(life.get("giant_fed_" + gid, 0)), int(life.get("giant_pushed_" + gid, 0)),
+				int(life.get("giant_defended_" + gid, 0)), int(life.get("giant_rampage_" + gid, 0))])
+			var best: int = int(life.get("giant_strongest_" + gid, -1))
+			if best >= 0:
+				lines.append(tr("Strongest night: %s") % tr(GiantRules.STRENGTH_WORDS[clampi(best, 0, 2)]))
+			var given: Array = []
+			for k: Variant in life:
+				if String(k).begins_with("giant_given_%s_" % gid):
+					given.append([String(k).trim_prefix("giant_given_%s_" % gid), int(life[k])])
+			given.sort_custom(func(a: Array, b: Array) -> bool: return int(a[1]) > int(b[1]))
+			if not given.is_empty():
+				lines.append(tr("Given most: %s") % ", ".join(given.slice(0, 3).map(func(e: Array) -> String:
+					return "%s ×%d" % [Icons.name_of(String(e[0])), int(e[1])])))
+			var weak: Array = Array(g.weaknesses).map(func(k: String) -> String: return tr(String(DEFENCE_NAMES.get(k, k))))
+			lines.append(tr("Weak to: %s") % (", ".join(weak) if not weak.is_empty() else tr("nothing: only feeding calms it")))
+		w.row(_event_page(CustomerBook.portrait(g.character), met > 0, tr(g.display_name), lines, Color("e0c8ff")))
 
 
 func _fill_customers_book(w: CatalogWindow) -> void:

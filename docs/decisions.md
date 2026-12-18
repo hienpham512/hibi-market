@@ -11390,3 +11390,11 @@ GameState.save_game() wrote even when `saving` was off (only the timed save chec
 rule's explicit save wrote a probe's (or a dry run's copy's) state over the player's save. Now save_game() does
 nothing while saving is off. Found when the Phase 4 probe's test changes reached the owner's save (12 each of eight
 goods per run, the day's challenge list, a giant visit): the save was backed up and the repair left for the owner.
+
+## D1136 — Phase 5: Wanted posters and the giant spirits' pages (18 Dec 2026)
+The request's Phase 5: two new tabs in Books. Wanted posters (from Town level 5): the thieves caught in all, by the
+guards, got away; a poster per kind (its portrait, how many caught and its way: roof hops, hiding among customers, two
+guards), a dark silhouette and "？？？" with the level it comes from until caught. Giant spirits (from Town level 8): a
+page per giant (times met, fed full, pushed by the bell, turned away by the defences, rampages; its strongest night;
+the three goods given most; its weaknesses). New counts recorded at a visit's end: giant_strongest_<id>,
+giant_given_<id>_<good>, giant_pushed_<id>. Fixed: a rampage wasn't counted and a defended night counted as one.

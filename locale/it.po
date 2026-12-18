@@ -1821,6 +1821,9 @@ msgstr "Preso!"
 msgid "Caught! +%d %s"
 msgstr "Preso! +%d %s"
 
+msgid "Caught: %d"
+msgstr "Presi: %d"
+
 msgid "Cave"
 msgstr "Grotta"
 
@@ -3720,6 +3723,9 @@ msgstr "Affida loro questo lavoro: da lì in poi lo fanno da soli."
 msgid "Given by the animals of the %s"
 msgstr "Dato dagli animali di: %s"
 
+msgid "Given most: %s"
+msgstr "Dato di più: %s"
+
 msgid "Given: +%d"
 msgstr "Consegnato: +%d"
 
@@ -4209,6 +4215,9 @@ msgstr "Nascondi i lotti"
 msgid "Hide tips"
 msgstr "Nascondi suggerimenti"
 
+msgid "Hides among the customers: find him first."
+msgstr "Si nasconde tra i clienti: trovalo prima."
+
 msgid "High"
 msgstr "Alta"
 
@@ -4664,6 +4673,9 @@ msgstr "Lavoro"
 
 msgid "Journeyman"
 msgstr "Artigiano esperto"
+
+msgid "Jumps onto the roofs."
+msgstr "Salta sui tetti."
 
 msgid "Junk"
 msgstr "Cianfrusaglie"
@@ -5382,6 +5394,9 @@ msgstr "Gli ordini della barca mercantile danno di più."
 msgid "Merchant of every trade"
 msgstr "Mercante d'ogni arte"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "Incontrato %d  ·  sazio %d  ·  respinto con la campana %d  ·  mandato via %d  ·  devastazioni %d"
+
 msgid "Midori-sensei"
 msgstr "Maestra Midori"
 
@@ -5949,6 +5964,9 @@ msgstr "Crinale nord"
 msgid "North-east terraces"
 msgstr "Terrazze a nord-est"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "Non ancora preso. Arriva dal livello del paese %d."
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Non hai abbastanza monete per il carrello."
 
@@ -5987,6 +6005,9 @@ msgstr "Fuori stagione: si pianta solo nella sua stagione."
 
 msgid "Not met yet"
 msgstr "Non ancora incontrato"
+
+msgid "Not met yet."
+msgstr "Non ancora incontrato."
 
 msgid "Not now"
 msgstr "Non ora"
@@ -8244,6 +8265,9 @@ msgstr "Braccia forti"
 msgid "Strong night"
 msgstr "Notte forte"
 
+msgid "Strongest night: %s"
+msgstr "Notte più forte: %s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Bloccato? Clicca ? sulla scheda del capitolo: ti mostra dove andare, passo dopo passo."
 
@@ -9024,6 +9048,9 @@ msgstr "Ladri"
 msgid "Thieves caught"
 msgstr "Ladri presi"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "Ladri presi: %d  ·  dalle tue guardie: %d  ·  scappati: %d"
+
 msgid "Thieves' bags"
 msgstr "Sacchi dei ladri"
 
@@ -9438,6 +9465,9 @@ msgstr "Venticinque clienti incontrati"
 msgid "Twenty-five harvests"
 msgstr "Venticinque raccolti"
 
+msgid "Two guards are needed to catch this one."
+msgstr "Servono due guardie per prenderlo."
+
 msgid "Two hundred orders"
 msgstr "Duecento ordini"
 
@@ -9642,6 +9672,9 @@ msgstr "Falce calante"
 msgid "Waning gibbous"
 msgstr "Gibbosa calante"
 
+msgid "Wanted posters"
+msgstr "Manifesti da ricercato"
+
 msgid "Wanted: %s"
 msgstr "Richiesto: %s"
 
@@ -9698,6 +9731,9 @@ msgstr "Falce crescente"
 
 msgid "Waxing gibbous"
 msgstr "Gibbosa crescente"
+
+msgid "Weak to: %s"
+msgstr "Debole contro: %s"
 
 msgid "Weather: %s"
 msgstr "Meteo: %s"
@@ -10457,6 +10493,9 @@ msgstr "niente"
 
 msgid "nothing in season"
 msgstr "niente di stagione"
+
+msgid "nothing: only feeding calms it"
+msgstr "niente: solo sfamarlo lo calma"
 
 msgid "on sale %d/%d"
 msgstr "in saldo %d/%d"

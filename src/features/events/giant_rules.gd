@@ -204,10 +204,18 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 				game.record(StringName("giant_season_%s_%s" % [String(g.id), Weather.season_of(game.now())]))
 		"rampage":
 			out["lost"] = _rampage(g, landed if g.loss_landed else "")
+			game.record(StringName("giant_rampage_" + String(g.id)))
 		"defended":  # (D1131: the small bag: one roll at half)
 			out["got"] = _reward(g, 0, 0.0, 1, 0.5)
 			game.record(StringName("giant_defended_" + String(g.id)))
-			game.record(StringName("giant_rampage_" + String(g.id)))
+	# (D1136: its collection page: the strongest night met, the goods it was given)
+	var best_key: String = "giant_strongest_" + String(g.id)
+	game.lifetime[best_key] = maxi(int(game.lifetime.get(best_key, -1)), int(game.giant.strength))
+	for k: Variant in items:
+		var given_key: String = "giant_given_%s_%s" % [String(g.id), String(k)]
+		game.lifetime[given_key] = int(game.lifetime.get(given_key, 0)) + int(items[k])
+	if int(game.giant.get("bell_at", -1)) >= 0:
+		game.record(StringName("giant_pushed_" + String(g.id)))
 	game.giant = {}
 	game.notify()
 	return BackendResult.accept("", out)

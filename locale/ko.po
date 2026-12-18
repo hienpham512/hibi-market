@@ -1821,6 +1821,9 @@ msgstr "잡았다!"
 msgid "Caught! +%d %s"
 msgstr "잡았다! +%d %s"
 
+msgid "Caught: %d"
+msgstr "잡은 수: %d"
+
 msgid "Cave"
 msgstr "동굴"
 
@@ -3720,6 +3723,9 @@ msgstr "이 일을 맡기세요: 그 뒤로는 알아서 해요."
 msgid "Given by the animals of the %s"
 msgstr "%s의 동물이 줘요"
 
+msgid "Given most: %s"
+msgstr "가장 많이 준 것: %s"
+
 msgid "Given: +%d"
 msgstr "건넸습니다: +%d"
 
@@ -4209,6 +4215,9 @@ msgstr "구획 숨기기"
 msgid "Hide tips"
 msgstr "팁 숨기기"
 
+msgid "Hides among the customers: find him first."
+msgstr "손님 사이에 숨어 있어요: 먼저 찾아내세요."
+
 msgid "High"
 msgstr "높음"
 
@@ -4664,6 +4673,9 @@ msgstr "일"
 
 msgid "Journeyman"
 msgstr "숙련공"
+
+msgid "Jumps onto the roofs."
+msgstr "지붕 위로 뛰어올라요."
 
 msgid "Junk"
 msgstr "잡동사니"
@@ -5382,6 +5394,9 @@ msgstr "상선 주문이 가장 많이 줘요."
 msgid "Merchant of every trade"
 msgstr "만물 상인"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "만남 %d ・ 배부름 %d ・ 종으로 밀어냄 %d ・ 돌려보냄 %d ・ 난동 %d"
+
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
 
@@ -5949,6 +5964,9 @@ msgstr "북쪽 능선"
 msgid "North-east terraces"
 msgstr "북동쪽 계단밭"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "아직 못 잡았어요. 마을 레벨 %d부터 나타나요."
+
 msgid "Not enough coins for what is in the cart."
 msgstr "장바구니 물건을 살 돈이 부족해요."
 
@@ -5987,6 +6005,9 @@ msgstr "제철이 아니에요: 해당 계절에만 심을 수 있어요."
 
 msgid "Not met yet"
 msgstr "아직 만나지 못함"
+
+msgid "Not met yet."
+msgstr "아직 만나지 못했어요."
 
 msgid "Not now"
 msgstr "나중에"
@@ -8244,6 +8265,9 @@ msgstr "힘장사"
 msgid "Strong night"
 msgstr "강한 밤"
 
+msgid "Strongest night: %s"
+msgstr "가장 강한 밤: %s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "막히셨나요? 장 카드의 ?를 누르세요: 어디로 갈지 한 단계씩 보여줘요."
 
@@ -9024,6 +9048,9 @@ msgstr "도둑"
 msgid "Thieves caught"
 msgstr "잡은 도둑"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "잡은 도둑: %d ・ 경비가 잡음: %d ・ 놓침: %d"
+
 msgid "Thieves' bags"
 msgstr "도둑의 자루"
 
@@ -9438,6 +9465,9 @@ msgstr "손님 스물다섯 명 만남"
 msgid "Twenty-five harvests"
 msgstr "수확 스물다섯 번"
 
+msgid "Two guards are needed to catch this one."
+msgstr "잡으려면 경비 2명이 필요해요."
+
 msgid "Two hundred orders"
 msgstr "주문 이백 개"
 
@@ -9642,6 +9672,9 @@ msgstr "그믐달"
 msgid "Waning gibbous"
 msgstr "기우는 달"
 
+msgid "Wanted posters"
+msgstr "수배서"
+
 msgid "Wanted: %s"
 msgstr "인기: %s"
 
@@ -9698,6 +9731,9 @@ msgstr "초승달"
 
 msgid "Waxing gibbous"
 msgstr "차오르는 달"
+
+msgid "Weak to: %s"
+msgstr "약점: %s"
 
 msgid "Weather: %s"
 msgstr "날씨: %s"
@@ -10457,6 +10493,9 @@ msgstr "없음"
 
 msgid "nothing in season"
 msgstr "제철인 것 없음"
+
+msgid "nothing: only feeding calms it"
+msgstr "없음: 먹여야만 진정돼요"
 
 msgid "on sale %d/%d"
 msgstr "세일 중 %d/%d"

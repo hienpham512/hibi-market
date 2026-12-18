@@ -1821,6 +1821,9 @@ msgstr "Câu được rồi!"
 msgid "Caught! +%d %s"
 msgstr "Bắt được! +%d %s"
 
+msgid "Caught: %d"
+msgstr "Đã bắt: %d"
+
 msgid "Cave"
 msgstr "Hang"
 
@@ -3720,6 +3723,9 @@ msgstr "Giao việc này cho họ: từ đó họ tự làm."
 msgid "Given by the animals of the %s"
 msgstr "Do vật nuôi ở %s cho"
 
+msgid "Given most: %s"
+msgstr "Cho nhiều nhất: %s"
+
 msgid "Given: +%d"
 msgstr "Đã giao: +%d"
 
@@ -4209,6 +4215,9 @@ msgstr "Ẩn các lô đất"
 msgid "Hide tips"
 msgstr "Ẩn gợi ý"
 
+msgid "Hides among the customers: find him first."
+msgstr "Trốn giữa khách hàng: hãy tìm ra hắn trước."
+
 msgid "High"
 msgstr "Cao"
 
@@ -4664,6 +4673,9 @@ msgstr "Việc"
 
 msgid "Journeyman"
 msgstr "Thợ lành nghề"
+
+msgid "Jumps onto the roofs."
+msgstr "Nhảy lên mái nhà."
 
 msgid "Junk"
 msgstr "Đồ bỏ"
@@ -5382,6 +5394,9 @@ msgstr "Đơn của thuyền buôn cho nhiều nhất."
 msgid "Merchant of every trade"
 msgstr "Thương nhân đủ nghề"
 
+msgid "Met %d  ·  fed full %d  ·  pushed by the bell %d  ·  turned away %d  ·  rampages %d"
+msgstr "Gặp %d  ·  no bụng %d  ·  bị chuông đẩy lùi %d  ·  bị đuổi về %d  ·  quậy phá %d"
+
 msgid "Midori-sensei"
 msgstr "Cô Midori"
 
@@ -5949,6 +5964,9 @@ msgstr "Sườn núi phía bắc"
 msgid "North-east terraces"
 msgstr "Ruộng bậc thang đông bắc"
 
+msgid "Not caught yet. Comes from Town level %d."
+msgstr "Chưa bắt được. Xuất hiện từ cấp thị trấn %d."
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Không đủ tiền cho những thứ trong giỏ."
 
@@ -5987,6 +6005,9 @@ msgstr "Trái mùa: chỉ trồng được vào mùa của nó."
 
 msgid "Not met yet"
 msgstr "Chưa gặp"
+
+msgid "Not met yet."
+msgstr "Chưa gặp."
 
 msgid "Not now"
 msgstr "Để sau"
@@ -8244,6 +8265,9 @@ msgstr "Tay khỏe"
 msgid "Strong night"
 msgstr "Đêm dữ"
 
+msgid "Strongest night: %s"
+msgstr "Đêm mạnh nhất: %s"
+
 msgid "Stuck? Click ? on the chapter card: it shows you where to go, step by step."
 msgstr "Bí rồi? Nhấn ? trên thẻ chương: nó chỉ bạn từng bước nên đi đâu."
 
@@ -9024,6 +9048,9 @@ msgstr "Kẻ trộm"
 msgid "Thieves caught"
 msgstr "Trộm đã bắt"
 
+msgid "Thieves caught: %d  ·  by your guards: %d  ·  got away: %d"
+msgstr "Trộm đã bắt: %d  ·  lính gác bắt: %d  ·  trốn thoát: %d"
+
 msgid "Thieves' bags"
 msgstr "Túi của kẻ trộm"
 
@@ -9438,6 +9465,9 @@ msgstr "Gặp hai mươi lăm vị khách"
 msgid "Twenty-five harvests"
 msgstr "Hai mươi lăm lần thu hoạch"
 
+msgid "Two guards are needed to catch this one."
+msgstr "Cần hai lính gác mới bắt được."
+
 msgid "Two hundred orders"
 msgstr "Hai trăm đơn hàng"
 
@@ -9642,6 +9672,9 @@ msgstr "Trăng lưỡi liềm cuối tháng"
 msgid "Waning gibbous"
 msgstr "Trăng khuyết cuối tháng"
 
+msgid "Wanted posters"
+msgstr "Lệnh truy nã"
+
 msgid "Wanted: %s"
 msgstr "Đang được chuộng: %s"
 
@@ -9698,6 +9731,9 @@ msgstr "Trăng lưỡi liềm đầu tháng"
 
 msgid "Waxing gibbous"
 msgstr "Trăng khuyết đầu tháng"
+
+msgid "Weak to: %s"
+msgstr "Sợ: %s"
 
 msgid "Weather: %s"
 msgstr "Thời tiết: %s"
@@ -10457,6 +10493,9 @@ msgstr "không có"
 
 msgid "nothing in season"
 msgstr "không có món đúng mùa"
+
+msgid "nothing: only feeding calms it"
+msgstr "không có: chỉ cho ăn mới yên"
 
 msgid "on sale %d/%d"
 msgstr "giảm giá %d/%d"
