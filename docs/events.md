@@ -56,12 +56,12 @@ built a person's size; the game makes them huge (their event data's scale).
 | `e03_pickpocket` | Nezumi | wandering boy | shared | card, no mouth (his cloth mask) |
 | `e04_cat_burglar` | Koneko | cat ninja | shared | card, cat mouth |
 | `e05_master_thief` | Kitsune-kamen | masked character | shared (sleeves follow the arms) | card |
-| `e06_tanuki` | Bake-danuki | raccoon | shared; hood owned by the head | own |
-| `e07_daidarabotchi` | Daidarabotchi | earth spirit | shared; head moss owned by the head | own |
+| `e06_tanuki` | Bake-danuki | raccoon | shared, hand-read joints, centred on his feet; tail owned by the hips, hood by the head (D1111) | own |
+| `e07_daidarabotchi` | Daidarabotchi | earth spirit | shared, arm joints on his level arms; face and moss owned by the head (D1111) | own |
 | `e08_mikoshi_nyudo` | Mikoshi-nyūdō | monk | shared (sleeves follow the arms) | own |
 | `e09_umibozu` | Umibōzu | sea spirit | **own**: wave base, spine, head, arms | own |
 | `e10_ogama` | Ōgama | frog | shared | own |
-| `e11_yuki_nyudo` | Yuki-nyūdō | snowman | shared; hat owned by the head, cape by the chest | own |
+| `e11_yuki_nyudo` | Yuki-nyūdō | snowman | shared, arms from the cape's edge; hat owned by the head, cape by the chest (D1111) | own |
 | `e12_bakekujira` | Bakekujira | glowing whale | **own**: body, head, three tail bones, two fins | own |
 
 Clips (besides the shared idle, walk, sit, wave, look, buy):

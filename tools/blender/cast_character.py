@@ -254,7 +254,15 @@ TUNE = {
     "e03_pickpocket": {"triangles": 6000},
     "e04_cat_burglar": {"narrow": 0.55, "triangles": 6000},
     "e05_master_thief": {"sleeves": 1.0, "triangles": 6000},
-    "e06_tanuki": {"no_face": True, "keep_head": True, "triangles": 6000},
+    # D1111 (the owner: "Bake-danuki's rig is a bit special, check it carefully and rerig it better"): his big tail to
+    # his left pulled the bounding box 0.12 m off his body and was measured as his left arm; centred on his feet, the
+    # tail left out of the arm measure (behind the back), and his joints read off the gridded front and side views
+    # (fractions of his height, 1.45 m): short arms hanging down and out (shoulder 0.66 m, paw 0.40 m, slope 0.7),
+    # hips 0.22 m, feet 0.2 m apart, the neck under his huge head at 0.78 m
+    "e06_tanuki": {"no_face": True, "keep_head": True, "triangles": 6000, "centre_feet": True, "arms_front": True,
+                   "joints": {"tip": 0.345, "wrist_x": 0.29, "shoulder_x": 0.09, "torso_x": 0.2, "arm_y": -0.04,
+                              "arm_thick": 0.05, "arm_slope": -0.7, "arm_z": 0.353, "hip_z": 0.15, "crotch": 0.09,
+                              "foot_x": 0.141, "toe_y": -0.11, "neck_z": 0.54, "top": 1.0}},
     "e07_daidarabotchi": {"no_face": True, "keep_head": True, "triangles": 8000},
     "e08_mikoshi_nyudo": {"no_face": True, "keep_head": True, "sleeves": 1.0, "chin": 0.8, "triangles": 8000},  # (his bald scalp passes for skin)
     "e10_ogama": {"no_face": True, "keep_head": True, "triangles": 8000},
@@ -1157,6 +1165,18 @@ def measure(co, tree, arms_below=None, arms_front=False, shoulder=None, waist_sh
     return {"arm_y": arm_y, "tip": float(tip), "arm_z": arm_z, "arm_thick": float(t_arm), "arm_slope": slope, "shoulder_x": float(shoulder_x), "torso_x": torso_x, "wrist_x": float(wrist_x),
             "neck_z": neck_z, "hip_z": hip_z, "crotch": crotch, "foot_x": foot_x, "toe_y": toe_y,
             "top": float(z.max()), "arm_drop_deg": round(drop, 1)}
+
+
+def centre_on_feet(body):
+    """D1111: moves the mesh so the middle of its feet (the lowest 4% of it, side to side and front to back) is at
+    x = y = 0: the body's own middle, where a tail or a bag to one side pulls the bounding box off it."""
+    co = np.array([vv.co for vv in body.data.vertices])
+    low = co[:, 2] < co[:, 2].min() + 0.04 * (co[:, 2].max() - co[:, 2].min())
+    shift = np.array([(co[low, 0].max() + co[low, 0].min()) / 2, (co[low, 1].max() + co[low, 1].min()) / 2, 0.0])
+    for vv, c in zip(body.data.vertices, co):
+        vv.co = Vector(c - shift)
+    body.data.update()
+    return [round(float(v), 4) for v in shift]
 
 
 def fit_rig(rig, j, s):
@@ -2620,6 +2640,8 @@ def build(cid):
     img = colour_texture(body)
     if cfg.get("cut"):
         rep["cut_vertices"] = cut_parts(body, img, cfg["cut"])
+    if cfg.get("centre_feet"):  # (D1111: a big tail to one side moved the bounding box off the body: centred on the feet)
+        rep["centred_by_feet"] = centre_on_feet(body)
     co = np.array([vv.co for vv in body.data.vertices])
     co[:, 2] -= co[:, 2].min()
     hgt = co[:, 2].max()
@@ -2628,6 +2650,8 @@ def build(cid):
                 cfg.get("arms_below"), cfg.get("arms_front", False), cfg.get("shoulder"), cid[0] == "y" or cfg.get("waist_shoulder", False))
     # the arms' slope only where given (the owner, 7 Dec: the measured slope read kimono sleeves as raised arms)
     j["arm_slope"] = float(cfg.get("arm_slope", 0.0))
+    if cfg.get("joints"):  # (D1111: joints read off the model by hand where slicing is fooled: the tanuki's tail)
+        j.update(cfg["joints"])
     if cfg.get("reach"):  # (the hands' and wrists' reach measured by eye: wings past the hands fooled the measure)
         j["tip"], j["wrist_x"] = cfg["reach"]
     rep["raw"]["pose"] = pose_name(j)
@@ -2635,6 +2659,8 @@ def build(cid):
     s = hb.HIP_UP * U / j["hip_z"]
     raw = np.array([vv.co for vv in body.data.vertices])
     centre = np.array([(raw[:, 0].max() + raw[:, 0].min()) / 2, (raw[:, 1].max() + raw[:, 1].min()) / 2, raw[:, 2].min()])
+    if cfg.get("centre_feet"):  # (already centred on its feet: D1111)
+        centre[0] = centre[1] = 0.0
     if cfg.get("prop"):  # (a prop lying on the ground beside the feet is left out of the centring)
         up = raw[:, 2] > raw[:, 2].min() + 0.15 * hgt
         centre[0] = (raw[up, 0].max() + raw[up, 0].min()) / 2
@@ -2729,6 +2755,8 @@ def build(cid):
     body.name = body.data.name = "Body"
     # skeleton, weights, animations
     rig = hb.kaykit_rig()
+    if cfg.get("joints"):  # (D1111: the hand-read joints win over the face's chin, set by face_region)
+        j.update(cfg["joints"])
     fit_rig(rig, j, s)
     bpy.ops.object.select_all(action="DESELECT")
     body.select_set(True)

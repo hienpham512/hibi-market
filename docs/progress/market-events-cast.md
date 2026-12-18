@@ -19,3 +19,5 @@ Next (the request's order): Phase 1 thieves (data in data/events/, the schedule,
 Daidarabotchi; economy.md / game-flow-v5.md / world.md / seasons.md updates go with those phases.
 Open: Yuki-nyūdō's hat brim still bends a little on the wave; Mikoshi-nyūdō's long sleeves stretch a little on
 big arm moves; the owner's raw files in art_source/ref/new-market-events/ are left untracked (copied into raw/).
+
+D1111 (same day): Bake-danuki, Daidarabotchi and Yuki-nyūdō re-rigged by hand-read joints after the owner found them wrong (see decisions).

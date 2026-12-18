@@ -11041,3 +11041,23 @@ The owner: "why I can not see new models in developer mode? add it". The Charact
 groups the cast by the id's first letter and had no group for "e": the twelve fell to the end under "Other", with no
 filter chip, and the models the editor had not imported yet were skipped. GROUPS gains ["e", "Market events",
 "Events"] (heading and chip); the Cast test's --cast-group takes "e" too.
+
+## D1111 — Bake-danuki, Daidarabotchi and Yuki-nyūdō re-rigged by hand-read joints (18 Dec 2026)
+The owner: "Bake-danuki's rig is a bit special, check it carefully and rerig it better", then "Daidara, Yuki need to
+rerig specially, it's all wrong". Checked each with a front and side view on a 10 cm grid (the skeleton drawn over
+it) and each vertex coloured by the bone that owns it:
+- Bake-danuki: his big tail to his left pulled the bounding box 0.12 m off his body, so the spine and legs stood beside
+  him, and the slicing measure took the tail for his left arm (the tail moved with the hand). New cast options:
+  `centre_feet` (centred on the middle of the feet) and `joints` (hand-read joints that win over the measured ones and
+  over the face's chin); his arms laid along their own downward slope (shoulder 0.66 m, paw 0.40 m), neck 0.78 m under
+  his huge head; rig_fix owners: the tail wholly to the hips (spheres big enough for its hollow shell), the hood to
+  the head.
+- Daidarabotchi: his rig_fix (edited in the Character Studio at 11:16) had put the arm joints at 0.6-0.9 m while his
+  T-pose arms are level at 1.03 m: every arm move bent his body. Joints now on his arms (shoulders where they meet
+  the body, ±0.32 m), the face and head moss owned by the head. (The Studio's joints are in the T-pose's space, not
+  the posed view's.)
+- Yuki-nyūdō: his arm bones ran from the chest's middle through the cape; now they start where his icy arms come out
+  from under the cape (±0.45 m, 0.72 m), the whole cape is the chest's, the hat the head's, the head joint above the
+  collar (0.90 m).
+Each checked in renders of every clip (idle, walk, wave, catch_eat, pushed_back, eat, sit; the tanuki's thief clips).
+Not seen in Godot yet.
