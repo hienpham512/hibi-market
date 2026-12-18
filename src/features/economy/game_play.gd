@@ -2188,7 +2188,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					open_repair(String(tp[0]))
 					return
 				if not _temple_bell_click(String(tp[0])):
-					open_temple("", true)
+					open_temple("", true, String(tp[0]))  # (D1171: this one's own wishes)
 				return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
 	if p is MarketBase and not hit.is_empty():  # (D1156, the owner: "can't repair the town hall or the land office: their
@@ -2280,7 +2280,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_guard_post(String((hit.piece as PlacePiece).get_meta(&"uid", "")))
 		elif svc == "temple":  # (D517: wishes; D1142: while a giant visits, its bell)
 			if not _temple_bell_click(String((hit.piece as PlacePiece).get_meta(&"uid", ""))):
-				open_temple()
+				open_temple("", false, String((hit.piece as PlacePiece).get_meta(&"uid", "")))
 		elif svc == "ship_ticket_office":  # (D832: the island's ship)
 			open_ticket_office()
 		elif svc == "town_hall":  # (D712: land deeds)
@@ -9364,9 +9364,12 @@ var _permit_told: bool = false  # (D1057)
 var _deed_told: bool = false
 
 
-func open_temple(item_id: String = "", donations_first: bool = false) -> void:
+func open_temple(item_id: String = "", donations_first: bool = false, at: String = "") -> void:
+	# (D1171: the window is for one temple or shrine: the one clicked, else one with wishes left, else the first)
+	var places: Array[String] = WishRules.places(game)
+	_temple_at = at if places.has(at) else (WishRules.available(game) if not WishRules.available(game).is_empty() else (places[0] if not places.is_empty() else ""))
 	var w := CatalogWindow.new()
-	w.title = tr("The old temple") + "  ·  " + tr("Wishes")
+	w.title = _shrine_name(_temple_at) + "  ·  " + tr("Wishes")
 	w.info_for = open_info
 	# (D830: the donation boxes of every temple and shrine, first when they hold something)
 	w.tabs.append(["coin", tr("Donations"), _fill_donations, func() -> bool: return TempleRules.has_any(game)])
@@ -9443,6 +9446,20 @@ func _fill_protection(w: CatalogWindow) -> void:
 		w.row(panel)
 	if not any:
 		w.note(tr("No shrine or temple yet: build one in the market (Decorations, Services)."))
+
+
+## D1171: to another shrine with wishes left: the camera there, its window on the same kind of wish.
+func _go_pray_at(uid: String, kind: int) -> void:
+	close_window()
+	var market := places.places.get(&"market") as MarketBase
+	for mp: Variant in game.market_pieces:
+		if String((mp as Dictionary).get("uid", "")) == uid and market != null:
+			var at: Vector2 = GiantRules.piece_world(mp)
+			market.camera.target_position = Vector3(at.x, market.camera.target_position.y, at.y)
+	open_temple("", false, uid)
+	for k: int in WISH_TABS.size():
+		if int(WISH_TABS[k][2]) == kind and _window != null and is_instance_valid(_window):
+			_window.show_tab(k + WISH_TAB_FIRST)
 
 
 ## D918 (the owner: "the animals and bugs in storage"): hōjōe, the old rite of setting creatures free at a temple:
@@ -9822,9 +9839,22 @@ func _temple_markers() -> void:
 		_marker(node, "coin" if has else "", 3.2, ("%d" % int(bx.get("coins", 0))) if has else "")
 
 
+## D1171: the shrine the temple window is for (its uid) and its name.
+var _temple_at: String = ""
+
+
+func _shrine_name(uid: String) -> String:
+	for mp: Variant in game.market_pieces:
+		if String((mp as Dictionary).get("uid", "")) == uid:
+			var pd: BuildPieceData = MarketGrid.piece_data(StringName(String((mp as Dictionary).get("id", ""))))
+			if pd != null:
+				return tr(pd.display_name)
+	return tr("The old temple")
+
+
 func _fill_wishes(w: CatalogWindow, kind: int) -> void:
 	w.click_hint = tr("Click to wish for it")  # (D846)
-	var left: int = WishRules.wishes_left(game)
+	var left: int = WishRules.wishes_left(game, _temple_at)
 	w.header(Icons.amount("kokorozuke", Money.t(tr("Offer kokorozuke and wish for one thing: %d心付 · wishes left today: %d")) % [game.kokorozuke, left], 24.0, Color(0.7, 0.85, 1.0)))
 	for item: ItemData in _sorted_items(kind):
 		if not WishRules.can_wish_for(game, item):
@@ -9837,11 +9867,19 @@ func _fill_wishes(w: CatalogWindow, kind: int) -> void:
 				"unit": Money.t(tr("One · %d心付")) % price, "note": tr("Your wish is granted at once, into the storehouse.")},
 				func(n: int) -> void: _make_wish(it, n)), Color(0.7, 0.85, 1.0))
 	if left <= 0:
-		w.note(tr("No wishes left today: the temple listens again tomorrow."))
+		var other: String = WishRules.available(game)
+		if other.is_empty():
+			w.note(tr("No wishes left today: the temple listens again tomorrow."))
+		else:  # (D1171: another shrine still listens: a button there)
+			w.note(tr("%s has heard enough wishes today.") % _shrine_name(_temple_at))
+			var go: Button = UiStyle.button(tr("Pray at %s (%d left)") % [_shrine_name(other), WishRules.wishes_left(game, other)] + "  →", 11)
+			UiStyle.kind(go, &"primary")
+			go.pressed.connect(func() -> void: _go_pray_at(other, kind))
+			w.row(go)
 
 
 func _make_wish(item: ItemData, n: int) -> void:
-	var r: BackendResult = await ask(&"make_wish", {"item": String(item.id), "count": n})
+	var r: BackendResult = await ask(&"make_wish", {"item": String(item.id), "count": n, "at": _temple_at})
 	if not r.accepted:
 		_show_drop(r)
 		return

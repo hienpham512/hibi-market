@@ -49,6 +49,7 @@ var debug_sent: bool = false
 var _session_since: int = -1
 ## D1123: the notice clicked from elsewhere: the camera finds the thief once it is back in the market.
 var _focus_on_spawn: bool = false
+const THIEF_TOAST: Color = Color(1.0, 0.45, 0.35)
 const AWAY_GUARD_SECONDS: float = 6.0
 
 
@@ -279,6 +280,7 @@ func _away_theft(market: MarketBase) -> void:
 	var k: ThiefData = ThiefRules.kind_of(String(r.data.kind))
 	var where: String = String(play._place_names().get(store, tr("a stall")))
 	play.notify("thief", tr("A thief is stealing from %s! Go to the market and catch them!") % where, func() -> void: _go_to_thief())
+	play.hud.toast(tr("A thief is stealing from %s! Go to the market and catch them!") % where, THIEF_TOAST, "guard", true)  # (D1170, D1172: in the middle, until it is gone)
 	play._sound(&"thief_alert")  # (D1137)
 	var by: Array[String] = ThiefRules.covering_guards(game, store)
 	if k != null and by.size() >= (2 if k.needs_two_guards else 1):
@@ -347,6 +349,8 @@ func _arrived() -> bool:
 func _set_phase(p: Phase) -> void:
 	phase = p
 	_phase_time = 0.0
+	if (p == Phase.NONE or p == Phase.CAUGHT) and play != null and play.hud != null:
+		play.hud.release_toast()  # (D1172: caught or gone: its notice lets go)
 
 
 ## Every frame: the approach, the theft, running from street to street, the meter and the alarm.
@@ -422,6 +426,7 @@ func _steal() -> void:
 		_alarm_time = 0.0
 	var where: String = String(play._place_names().get(String(slot.id), tr(slot.display_name)))
 	play.notify("thief", tr("A thief is stealing from %s! Catch them!") % where, func() -> void: _go_to_thief())
+	play.hud.toast(tr("A thief is stealing from %s! Catch them!") % where, THIEF_TOAST, "guard", true)  # (D1170, D1172: in the middle, until it is gone)
 	play._sound(&"thief_alert")  # (D1137)
 	_chase_time = 0.0
 	_set_phase(Phase.CHASE)

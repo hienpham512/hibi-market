@@ -49,6 +49,9 @@ var _clock: Label
 var _weather: Label
 var _toast: Label
 var _toast_pill: UiPanel
+var _toast_icon: TextureRect
+var _toast_plain: StyleBox  # (D1170: the pill's own look, back after a highlighted notice)
+var _toast_high: bool = false
 var _hint: Label
 var _toast_t: float = 0.0
 var _goals_card: UiPanel
@@ -479,10 +482,22 @@ func _ready() -> void:
 	toast_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_layer.add_child(toast_root)
 	toast_root.add_child(_toast_pill)
+	var toast_row := HBoxContainer.new()  # (D1170: an icon before the words, for the highlighted notices)
+	toast_row.add_theme_constant_override(&"separation", 8)
+	toast_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_toast_pill.add_child(toast_row)
+	_toast_icon = TextureRect.new()
+	_toast_icon.custom_minimum_size = Vector2(22, 22)
+	_toast_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_toast_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_toast_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_toast_icon.visible = false
+	toast_row.add_child(_toast_icon)
 	_toast = UiStyle.label("", 12, UiPanel.TEXT)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_toast_pill.add_child(_toast)
+	toast_row.add_child(_toast)
 	_toast_pill.visible = false
+	_toast_plain = _toast_pill.get_theme_stylebox(&"panel")
 	_hint = UiStyle.label("", 11, UiStyle.WORLD_TEXT)
 	_hint.anchor_left = 0.5
 	_hint.anchor_right = 0.5
@@ -1082,10 +1097,43 @@ func world_tip(text: String) -> void:
 		_tip.position = get_viewport().get_mouse_position() + Vector2(18, 14)
 
 
-func toast(text: String) -> void:
+## D1170 (the owner: "put the thief notice, highlighted, in the middle of the screen like the other notices"):
+## `highlight` (its alpha above 0) gives it that colour's edge and glow, `icon` a picture before it; it pops a little
+## and stays longer.
+func toast(text: String, highlight: Color = Color(0, 0, 0, 0), icon: String = "", hold: bool = false) -> void:
+	if highlight.a <= 0.0 and _toast_high and _toast_pill.visible and _toast_t > 0.0:
+		return  # (D1171: a highlighted notice stays up until its time; a plain one never covers it)
+	_toast_high = highlight.a > 0.0
 	_toast.text = text
 	_toast_pill.visible = true
 	_toast_t = clampf(1.6 + text.length() * 0.06, 2.6, 7.0)  # (long words of welcome stay longer)
+	_toast_icon.visible = not icon.is_empty()
+	if not icon.is_empty():
+		_toast_icon.texture = Icons.best(icon)
+	if highlight.a <= 0.0:
+		_toast_pill.add_theme_stylebox_override(&"panel", _toast_plain)
+		_toast.add_theme_color_override(&"font_color", UiPanel.TEXT)
+		return
+	var box := (_toast_plain as StyleBoxFlat).duplicate() as StyleBoxFlat if _toast_plain is StyleBoxFlat else StyleBoxFlat.new()
+	box.border_color = highlight
+	box.set_border_width_all(2)
+	box.shadow_color = Color(highlight, 0.55)
+	box.shadow_size = 12
+	box.bg_color = Color(0.16, 0.06, 0.06, 0.94)
+	_toast_pill.add_theme_stylebox_override(&"panel", box)
+	_toast.add_theme_color_override(&"font_color", Color(1.0, 0.92, 0.86))
+	_toast_t += 2.0
+	if hold:  # (D1172: held until release_toast(): the thief's notice stays while it is about)
+		_toast_t = 1.0e9
+	_toast_pill.pivot_offset = _toast_pill.size * 0.5
+	_toast_pill.scale = Vector2.ONE * 1.12
+	_toast_pill.create_tween().tween_property(_toast_pill, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
+
+
+## D1172: a held highlighted notice lets go (it fades out in a moment).
+func release_toast() -> void:
+	if _toast_high and _toast_t > 1.0:
+		_toast_t = 0.6
 
 
 ## A lasting hint (build mode's keys); empty hides it.

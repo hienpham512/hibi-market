@@ -261,6 +261,7 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	_at_centre_since = -1.0
 	_show_bar()
 	play.notify("giant", tr("%s is coming! Customers are running away!") % tr(g.display_name), func() -> void: _look())
+	play.hud.toast(tr("%s is coming! Customers are running away!") % tr(g.display_name), Color(0.72, 0.52, 1.0), "moon")  # (D1170)
 	play._sound(StringName("%s_warn" % g.id))
 	_look()
 
@@ -840,8 +841,9 @@ func _refresh_bell() -> void:
 		return
 	var market := _market()
 	var cfg: EventsConfig = ThiefRules.config()
-	var wait: int = maxi(0, int(play.game.giant.get("bell_at", -cfg.bell_cooldown)) + cfg.bell_cooldown - play.game.now())
+	var bells: Dictionary = play.game.giant.get("bells", {})
 	for uid: String in near:
+		var wait: int = maxi(0, int(bells.get(uid, -cfg.bell_cooldown)) + cfg.bell_cooldown - play.game.now())  # (D1171: its own)
 		var sign := _bells.get(uid) as Node3D
 		if sign == null or not is_instance_valid(sign):
 			sign = _bell_sign()

@@ -234,6 +234,9 @@ msgstr "%s tiene un nuevo capítulo"
 msgid "%s has come back."
 msgstr "%s ha vuelto."
 
+msgid "%s has heard enough wishes today."
+msgstr "%s ya ha escuchado bastantes deseos hoy."
+
 msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
 msgstr "%s ha usado todas las prisas permitidas (%s en 24 minutos): pulsa para cambiar el límite"
 
@@ -6908,6 +6911,9 @@ msgstr "Raciones"
 
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
+
+msgid "Pray at %s (%d left)"
+msgstr "Rezar en %s (quedan %d)"
 
 msgid "Prayers so far: %d"
 msgstr "Oraciones hasta ahora: %d"

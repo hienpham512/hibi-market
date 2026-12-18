@@ -11655,3 +11655,20 @@ before its time). The countdown: 6 s (EventsConfig.giant_smash_seconds) × a gua
 12 s at level 1, 18 s at level 2, 36 s at level 3. Fed past 60% meanwhile, it stops (the building is saved); pushed
 off by the bell, it begins again when back. Its last smash when its time is up stays at once. Seen in the test copy:
 the countdown over a stall, the stall falling at its end. Tests updated (test_smash_and_repair, test_guardian_levels).
+
+## D1170–D1172 — Thief notices in the middle; each shrine on its own; the giant's bar on top (18 Dec 2026)
+The owner: "the thief notice should be in the notifications too, highlighted in the middle like the other notices";
+then "just one notice: it showed two; the thief notice in the middle stays till the thief goes away"; and "the health
+bar always on top of the giant; each shrine rings on its own cooldown, not one for all; each shrine is prayed at
+separately; one that can't take more wishes: the button goes to an available one".
+- The middle notice (GameHud.toast) can be highlighted: a coloured edge and glow, an icon, a small pop; a held one
+  stays until release_toast(), and a plain notice never covers a highlighted one while it shows. The thief's alarm is
+  that, in red with the guard icon, held until the thief is caught or gone (ThiefEvent._set_phase); it no longer pops
+  up in the corner, and is kept in the bell's list. The giant's arrival is highlighted in purple (its notice still
+  pops up as before).
+- Bells: each shrine's and the temple's own cooldown (game.giant.bells; its sign shows its own seconds).
+- Wishes: each temple and shrine has its own 3 a day (WishRules.wishes_left(at); make_wish {at}); the temple window is
+  for the one clicked (its name in the title); when it has heard enough, a button goes to one with wishes left, the
+  camera to it, on the same tab. Test: test_each_shrine_on_its_own.
+- The giant's meter is drawn over every sign and ring (render priority 40).
+Seen in the test copy: the one thief notice in the middle, held, in the bell's list too.

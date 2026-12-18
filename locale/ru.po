@@ -234,6 +234,9 @@ msgstr "У %s новая глава истории"
 msgid "%s has come back."
 msgstr "%s вернулся."
 
+msgid "%s has heard enough wishes today."
+msgstr "%s сегодня уже выслушал достаточно желаний."
+
 msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
 msgstr "%s израсходовал(а) все разрешённые ускорения (%s за 24 минуты): нажмите, чтобы изменить лимит"
 
@@ -6908,6 +6911,9 @@ msgstr "Порции"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
+
+msgid "Pray at %s (%d left)"
+msgstr "Молиться: %s (осталось %d)"
 
 msgid "Prayers so far: %d"
 msgstr "Молитв пока: %d"

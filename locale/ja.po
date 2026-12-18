@@ -234,6 +234,9 @@ msgstr "%sの物語に新しい章が開きました"
 msgid "%s has come back."
 msgstr "%sが戻ってきました。"
 
+msgid "%s has heard enough wishes today."
+msgstr "%sは今日はもう願いを聞き終えました。"
+
 msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
 msgstr "%sは許可された急ぎを使い切りました（24分で%s）：クリックして上限を変更"
 
@@ -6908,6 +6911,9 @@ msgstr "人前"
 
 msgid "Pottery stall"
 msgstr "焼き物屋台"
+
+msgid "Pray at %s (%d left)"
+msgstr "%sで祈る（残り%d）"
 
 msgid "Prayers so far: %d"
 msgstr "これまでのお参り：%d回"

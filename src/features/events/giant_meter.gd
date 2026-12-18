@@ -10,7 +10,7 @@ extends Node3D
 const W: int = 560
 const H: int = 150
 const PIXEL_SIZE: float = 0.0078  # (about 4.4 m wide over a giant twice its size)
-const PRIORITY: int = 4
+const PRIORITY: int = 40  # (D1171, the owner: "the health bar always on top": over every sign and ring)
 const EMPTY: Color = Color(0.9, 0.33, 0.26)
 const HALF: Color = Color(1.0, 0.72, 0.3)
 const FULL: Color = Color(0.42, 0.86, 0.46)

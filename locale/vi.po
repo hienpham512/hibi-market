@@ -234,6 +234,9 @@ msgstr "%s có chương truyện mới"
 msgid "%s has come back."
 msgstr "%s đã trở về."
 
+msgid "%s has heard enough wishes today."
+msgstr "%s hôm nay đã nghe đủ điều ước."
+
 msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
 msgstr "%s đã dùng hết lượt tăng tốc được phép (%s trong 24 phút): nhấn để đổi giới hạn"
 
@@ -6908,6 +6911,9 @@ msgstr "Phần"
 
 msgid "Pottery stall"
 msgstr "Sạp gốm"
+
+msgid "Pray at %s (%d left)"
+msgstr "Cầu nguyện ở %s (còn %d)"
 
 msgid "Prayers so far: %d"
 msgstr "Số lần cầu nguyện: %d"

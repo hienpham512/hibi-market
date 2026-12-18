@@ -389,3 +389,22 @@ func test_guardian_levels() -> void:
 	assert_true(bool(_ask(&"giant_smash", {"store": "s1"}).data.smashed), "at 36 s it falls")
 	assert_eq(_ask(&"shrine_upgrade", {"uid": "sh"}).error, &"maxed", "three levels at most")
 	_teardown()
+
+
+## D1171: each shrine and the temple: its own wishes a day and its own bell cooldown.
+func test_each_shrine_on_its_own() -> void:
+	_setup()
+	game.market_pieces = []
+	_piece("t1", "ruin_temple", 0, 0)
+	_piece("sh", "decor_shrine_mini_a", 30, 0)
+	game.kokorozuke = 100000
+	for i: int in WishRules.WISHES_A_DAY:
+		assert_true(_ask(&"make_wish", {"item": "daikon", "count": 1, "at": "t1"}).accepted, "a wish at the temple")
+	assert_eq(_ask(&"make_wish", {"item": "daikon", "count": 1, "at": "t1"}).error, &"no_wishes_left", "the temple has heard enough")
+	assert_eq(WishRules.available(game), "sh", "the shrine still listens")
+	assert_true(_ask(&"make_wish", {"item": "daikon", "count": 1, "at": "sh"}).accepted, "a wish at the shrine")
+	_visit("daidarabotchi")
+	assert_true(_ask(&"giant_bell", {"at": "t1"}).accepted, "the temple's bell")
+	assert_eq(_ask(&"giant_bell", {"at": "t1"}).error, &"cooldown", "its own cooldown")
+	assert_true(_ask(&"giant_bell", {"at": "sh"}).accepted, "the shrine's bell rings all the same")
+	_teardown()

@@ -234,6 +234,9 @@ msgstr "%s的故事有了新章节"
 msgid "%s has come back."
 msgstr "%s回来了。"
 
+msgid "%s has heard enough wishes today."
+msgstr "%s今天已经听够了心愿。"
+
 msgid "%s has used all the rushes allowed (%s in 24 minutes): click to change the limit"
 msgstr "%s 已用完允许的加速（24分钟内 %s）：点击修改上限"
 
@@ -6908,6 +6911,9 @@ msgstr "份数"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
+
+msgid "Pray at %s (%d left)"
+msgstr "去%s祈愿（剩%d次）"
 
 msgid "Prayers so far: %d"
 msgstr "至今参拜：%d次"

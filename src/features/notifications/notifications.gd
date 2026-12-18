@@ -31,10 +31,10 @@ const TYPES: Dictionary = {
 const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories", "Finds", "Ready to collect", "Staff who left", "Order keeper's rush limit", "Thieves", "Giant spirits"]  # i18n
 ## D471 (the owner: "remove these cards; the player checks the bell. They are for farming materials found, a nail,
 ## or the forest and mountain"): only these kinds also pop up on screen (NotificationStack); every kind is in the bell.
-const POP_UP: Array[String] = ["find", "staff_left", "thief", "giant"]  # (D1117: a thief pops up at once)  # (D936: someone leaving shows at once too)
+const POP_UP: Array[String] = ["find", "staff_left", "giant"]  # (D1172: the thief's only in the middle of the screen)  # (D1117: a thief pops up at once)  # (D936: someone leaving shows at once too)
 ## D943 (the owner: "the helper-left notification should be in the notification list too"): these pop up and are kept in
 ## the bell's list as well.
-const LISTED_TOO: Array[String] = ["staff_left"]
+const LISTED_TOO: Array[String] = ["staff_left", "giant"]  # (D1170: the thieves and giants kept in the bell too)
 ## Polish-01 item 11: a note deletes itself after this many real seconds (one game day, 24 minutes); none outlive
 ## the game (they are never saved).
 const LIFETIME: int = 24 * 60

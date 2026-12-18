@@ -310,8 +310,12 @@ func _giant_bell(r: BackendRequest) -> BackendResult:
 	if g != null and g.never_loss:
 		return BackendResult.refuse("", &"not_ready")  # (Bakekujira is never pushed)
 	var cfg: EventsConfig = ThiefRules.config()
-	if game.now() < int(game.giant.get("bell_at", -cfg.bell_cooldown)) + cfg.bell_cooldown:
+	# (D1171, the owner: "each shrine rings on its own cooldown, not one for all")
+	var bells: Dictionary = game.giant.get("bells", {})
+	if game.now() < int(bells.get(at, -cfg.bell_cooldown)) + cfg.bell_cooldown:
 		return BackendResult.refuse("", &"cooldown")
+	bells[at] = game.now()
+	game.giant["bells"] = bells
 	game.giant["bell_at"] = game.now()
 	return BackendResult.accept("", {"push": cfg.bell_push, "stun": cfg.bell_stun, "next": game.now() + cfg.bell_cooldown})
 
