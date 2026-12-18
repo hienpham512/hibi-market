@@ -1,5 +1,22 @@
 # HANDOFF — start here
 
+## 18 Dec, evening (D1117–D1136, branch `feature/market-events`, not merged or pushed)
+- Market events (docs/requests/market-event-01.md, docs/events.md) built through all five phases: thieves, guards,
+  guard posts and bags (D1117–D1125); the six giant spirits (D1126–D1130); defences: shrines, the temple bell, stone
+  lanterns, the shimenawa gate and the brazier (new models), watchtowers (D1131); the seven-day forecast and 2–4
+  weather changes a day with crossfades (D1134); Wanted posters and giant pages in Books (D1136). F8 sends thieves
+  and any giant (debug builds). 509 tests pass; probes tools/smoke/d1134_phase4.gd, d1136_books.gd.
+- Also: two skill points a level, +1 from a grand pack (D1132); sell challenges tell what to get first, Old Tetsu for
+  fish, smaller targets (D1133).
+- **Save:** save_game() now does nothing while `game.saving` is off (D1135). Before that fix the Phase 4 probe wrote
+  its test changes into the owner's save (`~/Library/Application Support/HIBI Market/saves/main.json`): +60 each of
+  rice, sweet potato, kabocha, honey, strawberry, tai, candle, daikon (fewer where some sold), today's challenge list
+  replaced by one crab task, a Bakekujira visit and giant_* counts. A copy from before any repair is in the session
+  scratchpad (main_backup_before_repair.json); the repair waits for the owner's yes.
+- Not built: the giants' own sounds and special animations, a bell button on the temple itself, a bigger circle for
+  an upgraded temple. The owner's Studio rig_fix.json edits (e01–e05, e08–e10) stay uncommitted (they would undo D1114).
+- Separately, branch `feature/shop-pause` (D1108) is committed, not merged.
+
 ## 18 Dec, later (D1109, branch `feature/market-events` from main, not merged or pushed)
 - Market events (docs/requests/market-event-01.md): design in docs/events.md; the twelve event models built, rigged
   and faced (D1109-D1114), an F8 developer panel to release them (D1115; giants x2, D1116), and Phase 1 thieves and
