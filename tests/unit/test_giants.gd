@@ -304,6 +304,7 @@ func test_smash_and_repair() -> void:
 	_piece("bn", "bansho", 80, 40)
 	assert_true(_ask(&"giant_smash", {"store": "bn"}).accepted, "services too")
 	assert_true(ThiefRules.posts(game).is_empty(), "a smashed bansho has no guards on duty")
+	assert_false(GiantRules.smashable(game, "sh"), "D1167: never the shrine itself")
 	_piece("dc", "decor_bench_wood", 90, 40)
 	assert_eq(_ask(&"giant_smash", {"store": "dc"}).error, &"bad_request", "never a decoration")
 	assert_eq(_ask(&"sell", {"store": "s2", "item": "daikon", "night": true, "spend": 1.0}).error, &"damaged", "a smashed stall sells nothing")
@@ -327,14 +328,18 @@ func test_smash_and_repair() -> void:
 ## of its visit: enough clicks alone can fill it in time.
 func test_clicks_count_slowly() -> void:
 	_setup()
-	var g: GiantData = _arrived()
+	_arrived()
 	var cfg: EventsConfig = ThiefRules.config()
-	var need_clicks: int = int(ceil(1.0 / cfg.giant_click_share))
-	assert_eq(_ask(&"giant_end", {"items": {}, "how": "full", "clicks": need_clicks}).error, &"not_ready",
-		"not that many clicks in no time")
-	clock.time += int(ceil(need_clicks / cfg.giant_click_rate)) + 1
-	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "full", "clicks": need_clicks})
-	assert_true(r.accepted and String(r.data.pack) == "grand", "clicked full in time: the grand pack (%s)" % g.id)
+	var need: float = float(game.giant.need)
+	# (D1166: taps alone, as fast as they count for its whole time, almost fill it: the fine pack, not the grand)
+	var span: int = int(game.giant.until) - int(game.giant.since)
+	clock.time = int(game.giant.until)
+	var taps: int = int(span * cfg.giant_click_rate)
+	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "timeout", "clicks": taps * 10})
+	assert_true(r.accepted, "its time up")
+	var counted: float = float(r.data.meter)
+	assert_true(counted <= (span + 1) * cfg.giant_click_rate * need * cfg.giant_click_share + 0.01, "no more taps count than its time allows")
+	assert_true(String(r.data.pack) in ["fine", "normal"], "taps alone never the grand pack (%s, %.0f of %.0f)" % [r.data.pack, counted, need])
 	_teardown()
 
 

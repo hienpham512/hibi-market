@@ -63,7 +63,7 @@ extends Resource
 @export var giant_walk_in: float = 35.0
 ## D1146 (the owner: "a plain click on the giant counts too, very slowly: fair when the player has no food"): each
 ## click fills this share of its need; at most this many clicks a second count.
-@export var giant_click_share: float = 0.002  # (D1157: about 500 clicks: slower, the owner)
+@export var giant_click_share: float = 0.000667  # (D1166: about 1,500 taps: three times slower again, the owner)
 @export var giant_click_rate: float = 6.0
 @export var giant_smash_reach: float = 7.0  # (D1148: from a building's middle: big buildings are reached too)
 @export var repair_coins: int = 150

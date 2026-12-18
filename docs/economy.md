@@ -228,8 +228,8 @@ never from the storehouse.
 
 ## Giant spirits (D1126, D1139)
 A giant eats only farm crops, farm factory goods and fish, in season (its liked list; favourites fill ×2), one good at
-a time (0.7 s each). Hunger by giant: Daidarabotchi 90, Ōgama 82, Mikoshi-nyūdō and Yuki-nyūdō 98, Umibōzu 105,
-Bakekujira 128; × 0.7 / 1 / 1.4 by the night's strength. Its time: 150 s (calm ×1.2, strong ×0.85).
+a time (0.7 s each). Hunger by giant (D1166, in goods: each 1, favourites 2): Daidarabotchi 120, Ōgama 108, Mikoshi-nyūdō and Yuki-nyūdō 132,
+Umibōzu 144, Bakekujira 180; × 0.7 / 1 / 1.4 by the night's strength. Its time: 150 s (calm ×1.2, strong ×0.85).
 | Outcome | Pack | Coins | Kokorozuke | Its own gifts |
 | --- | --- | --- | --- | --- |
 | full in time | grand (pink) | (300 + 30 × level) × 3 | 60 | its rolls + 1, +1 favourites ≥ half, +1 strong |

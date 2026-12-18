@@ -11621,3 +11621,18 @@ test_guardian_levels, test_smash_and_repair (two hits in a level 1 circle).
 ## D1164 — A level 3 guardian: six hits, not unbreakable (18 Dec 2026)
 The owner: "at level 3 the building can be smashed, but longer: 6 hits". DefenceData.level_hits 2 / 3 / 6; the
 Protection tab's note says so. Test: test_guardian_levels (five hits hold, the sixth smashes).
+
+## D1165 — The rings of protection glow while a giant visits (18 Dec 2026)
+The owner: "when the giant comes we can see the ring of protection, with an effect". While a giant is in the market
+(as in build mode) every shrine's and the temple's circle (gold; the rope gate's red) glows on the ground at its real
+size, thicker by level, breathing gently, sparkles rising all round it; with the giant inside, brighter and livelier.
+They fade when it goes. Seen in the test copy: the old temple's 12 m ring.
+
+## D1166 — Feeding three times slower again (18 Dec 2026)
+The owner: "reduce the rate by goods and taps three times: it is too fast". Hunger ×3 (Daidarabotchi 120, Ōgama
+108, Mikoshi-nyūdō and Yuki-nyūdō 132, Umibōzu 144, Bakekujira 180; × 0.7 / 1 / 1.4 by strength); a tap 0.0667% of
+its need (about 1,500). Taps alone, as fast as they count, reach about 60% in its time: the fine pack, never the
+grand (test_clicks_count_slowly).
+
+## D1167 — The temple and shrines are never smashed (18 Dec 2026)
+The owner: "the giant can't destroy the temple or a shrine". GiantRules.smashable leaves out every guardian.

@@ -467,7 +467,10 @@ static func smashable(state: GameState, uid: String) -> bool:
 		if String(d.get("uid", "")) != uid or bool(d.get("bp", false)):
 			continue
 		var data: BuildPieceData = MarketGrid.piece_data(StringName(String(d.get("id", ""))))
-		return data != null and (data.category == BuildPieceData.Category.SERVICE or data.id == &"ruin_temple")
+		var def: DefenceData = defence_of_piece(String(d.get("id", "")))
+		if def != null and def.guardian:
+			return false  # (D1167, the owner: "the giant can't destroy the temple or a shrine")
+		return data != null and data.category == BuildPieceData.Category.SERVICE
 	return false
 
 

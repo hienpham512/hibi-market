@@ -906,7 +906,10 @@ func _bell_sign() -> Node3D:
 ## In build mode, the circles no giant enters (shrines, temples, rope gates) as gold rings on the ground.
 func _show_rings() -> void:
 	var market := _market()
-	var show: bool = market != null and play.places.current == &"market" and MarketCharacter.hidden_for_build
+	# (D1165, the owner: "when the giant comes we can see the ring of protection, with an effect": in build mode, and
+	# while a giant is here: each guardian's (and the rope gate's) circle glowing on the ground, sparkles rising round it)
+	var visiting: bool = giant != null and is_instance_valid(giant) and phase != Phase.NONE
+	var show: bool = market != null and play.places.current == &"market" and (MarketCharacter.hidden_for_build or visiting)
 	var want: Dictionary = {}
 	if show:
 		for e: Dictionary in _defs:
@@ -914,34 +917,93 @@ func _show_rings() -> void:
 				want[String(e.uid) + ":%d" % int(e.level)] = e
 	for uid: Variant in _rings.keys():
 		if not want.has(uid):
-			var m := _rings[uid] as Node
+			var m := _rings[uid] as Node3D
 			if m != null and is_instance_valid(m):
-				m.queue_free()
+				var fade := m.create_tween()  # (it fades away as the giant goes)
+				fade.tween_property(m, "scale", Vector3(1.04, 0.01, 1.04), 0.6)
+				fade.tween_callback(m.queue_free)
 			_rings.erase(uid)
+	var gp := Vector2(giant.position.x, giant.position.z) if visiting else Vector2.INF
 	for uid: Variant in want:
-		if _rings.has(uid) and is_instance_valid(_rings[uid]):
-			continue
 		var e: Dictionary = want[uid]
-		var r: float = float(e.radius)
-		var ring := MeshInstance3D.new()
-		var torus := TorusMesh.new()
-		torus.inner_radius = r - 0.2
-		torus.outer_radius = r + 0.2
-		torus.rings = 64
-		torus.ring_segments = 6
-		ring.mesh = torus
-		ring.scale = Vector3(1.0, 0.15, 1.0)
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.albedo_color = Color(1.0, 0.78, 0.28, 0.4)
-		mat.no_depth_test = true
-		ring.material_override = mat
-		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var at: Vector2 = e.at
-		ring.position = Vector3(at.x, 0.14, at.y)
-		market.add_child(ring)
-		_rings[uid] = ring
+		var ring := _rings.get(uid) as Node3D
+		if ring == null or not is_instance_valid(ring):
+			ring = _ring_node(e)
+			market.add_child(ring)
+			_rings[uid] = ring
+		# (the giant inside it: brighter, more sparkles)
+		var inside: bool = gp != Vector2.INF and (e.at as Vector2).distance_to(gp) <= float(e.radius)
+		var band := ring.get_node(^"Band") as MeshInstance3D
+		var mat := band.material_override as StandardMaterial3D
+		mat.albedo_color.a = 0.75 if inside else 0.42
+		var sparks := ring.get_node(^"Sparks") as CPUParticles3D
+		sparks.speed_scale = 1.8 if inside else 1.0  # (livelier with the giant in it)
+
+
+## A guardian's ring: a glowing band on the ground (thicker by level; gold, the rope gate's red and white), gently
+## breathing, with sparkles rising all round it.
+func _ring_node(e: Dictionary) -> Node3D:
+	var def: DefenceData = e.def
+	var r: float = float(e.radius)
+	var lv: int = int(e.level)
+	var colour: Color = Color(1.0, 0.8, 0.32) if def.guardian else Color(1.0, 0.45, 0.4)
+	var root := Node3D.new()
+	var at: Vector2 = e.at
+	root.position = Vector3(at.x, 0.14, at.y)
+	var band := MeshInstance3D.new()
+	band.name = "Band"
+	var torus := TorusMesh.new()
+	var w: float = 0.18 + 0.1 * lv
+	torus.inner_radius = r - w
+	torus.outer_radius = r + w
+	torus.rings = 96
+	torus.ring_segments = 6
+	band.mesh = torus
+	band.scale = Vector3(1.0, 0.15, 1.0)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.albedo_color = Color(colour, 0.42)
+	mat.no_depth_test = true
+	band.material_override = mat
+	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(band)
+	var breathe := band.create_tween().set_loops()  # (it breathes: a little wider and back)
+	breathe.tween_property(band, "scale", Vector3(1.015, 0.15, 1.015), 1.1).set_trans(Tween.TRANS_SINE)
+	breathe.tween_property(band, "scale", Vector3(1.0, 0.15, 1.0), 1.1).set_trans(Tween.TRANS_SINE)
+	var sparks := CPUParticles3D.new()
+	sparks.name = "Sparks"
+	sparks.amount = clampi(int(r * 4.0), 16, 96)
+	sparks.lifetime = 1.8
+	sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	sparks.emission_ring_axis = Vector3.UP
+	sparks.emission_ring_radius = r
+	sparks.emission_ring_inner_radius = r - 0.15
+	sparks.emission_ring_height = 0.05
+	sparks.direction = Vector3.UP
+	sparks.spread = 8.0
+	sparks.gravity = Vector3.ZERO
+	sparks.initial_velocity_min = 0.5
+	sparks.initial_velocity_max = 1.1
+	sparks.scale_amount_min = 0.14
+	sparks.scale_amount_max = 0.26
+	var fade := Curve.new()
+	fade.add_point(Vector2(0, 0.3))
+	fade.add_point(Vector2(0.25, 1.0))
+	fade.add_point(Vector2(1, 0.0))
+	sparks.scale_amount_curve = fade
+	var dot := SphereMesh.new()
+	dot.radius = 0.5
+	dot.height = 1.0
+	var dm := StandardMaterial3D.new()
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	dm.albedo_color = colour
+	dot.material = dm
+	sparks.mesh = dot
+	root.add_child(sparks)
+	return root
 
 
 ## D1137: a giant going for good: "fade" (its own fade, as spirits go), "sink" (its sink clip, down into the water),
