@@ -11636,3 +11636,12 @@ grand (test_clicks_count_slowly).
 
 ## D1167 — The temple and shrines are never smashed (18 Dec 2026)
 The owner: "the giant can't destroy the temple or a shrine". GiantRules.smashable leaves out every guardian.
+
+## D1168 — The protection ring as an effect; its tips (18 Dec 2026)
+The owner: "make the protection ring look better, like an effect; this should be in the tips too".
+- protection_ring.gdshader on a flat square over the circle (added light, over the world): a bright band with a soft
+  halo, a faint glow filling the circle, a ring of marks turning slowly inside the band (level 3: a second ring
+  turning the other way), the whole breathing; brighter with the giant inside. Sparkles still rise round it. Seen in
+  the test copy: the old temple's ring and a level 3 shrine's double ring.
+- The tray's tip line now turns through three tips every 6 s: build a shrine or the temple in its way and ring its
+  bell; the gold circles are protection (slower giant, more hits); upgrade them in the temple's Protection tab.

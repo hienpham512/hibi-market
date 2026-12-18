@@ -19,6 +19,7 @@ enum Phase { NONE, WALK, CENTRE, HAPPY, LEAVING }
 const TICK: float = 1.0
 const SIZE: float = 2.0  # (D1116: the giants twice their built size)
 const HIT_PIXELS: float = 170.0
+const RING_SHADER: Shader = preload("res://src/features/events/protection_ring.gdshader")
 const _WORDS: Array = ["calm", "normal", "strong"]  # i18n
 
 var play: GamePlay
@@ -934,8 +935,7 @@ func _show_rings() -> void:
 		# (the giant inside it: brighter, more sparkles)
 		var inside: bool = gp != Vector2.INF and (e.at as Vector2).distance_to(gp) <= float(e.radius)
 		var band := ring.get_node(^"Band") as MeshInstance3D
-		var mat := band.material_override as StandardMaterial3D
-		mat.albedo_color.a = 0.75 if inside else 0.42
+		(band.material_override as ShaderMaterial).set_shader_parameter(&"strength", 1.0 if inside else 0.6)
 		var sparks := ring.get_node(^"Sparks") as CPUParticles3D
 		sparks.speed_scale = 1.8 if inside else 1.0  # (livelier with the giant in it)
 
@@ -950,28 +950,24 @@ func _ring_node(e: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	var at: Vector2 = e.at
 	root.position = Vector3(at.x, 0.14, at.y)
-	var band := MeshInstance3D.new()
+	var band := MeshInstance3D.new()  # (D1168: the ring drawn as an effect: protection_ring.gdshader)
 	band.name = "Band"
-	var torus := TorusMesh.new()
-	var w: float = 0.18 + 0.1 * lv
-	torus.inner_radius = r - w
-	torus.outer_radius = r + w
-	torus.rings = 96
-	torus.ring_segments = 6
-	band.mesh = torus
-	band.scale = Vector3(1.0, 0.15, 1.0)
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.albedo_color = Color(colour, 0.42)
-	mat.no_depth_test = true
+	var quad := PlaneMesh.new()
+	var half: float = r + 3.0
+	quad.size = Vector2(half * 2.0, half * 2.0)
+	band.mesh = quad
+	var mat := ShaderMaterial.new()
+	mat.shader = RING_SHADER
+	mat.set_shader_parameter(&"colour", colour)
+	mat.set_shader_parameter(&"radius", r)
+	mat.set_shader_parameter(&"half_size", half)
+	mat.set_shader_parameter(&"width", 0.16 + 0.06 * lv)
+	mat.set_shader_parameter(&"level", float(lv))
+	mat.set_shader_parameter(&"strength", 0.6)
 	band.material_override = mat
 	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	band.position.y = 0.02
 	root.add_child(band)
-	var breathe := band.create_tween().set_loops()  # (it breathes: a little wider and back)
-	breathe.tween_property(band, "scale", Vector3(1.015, 0.15, 1.015), 1.1).set_trans(Tween.TRANS_SINE)
-	breathe.tween_property(band, "scale", Vector3(1.0, 0.15, 1.0), 1.1).set_trans(Tween.TRANS_SINE)
 	var sparks := CPUParticles3D.new()
 	sparks.name = "Sparks"
 	sparks.amount = clampi(int(r * 4.0), 16, 96)

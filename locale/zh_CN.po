@@ -9240,6 +9240,12 @@ msgstr "提示：在它经过的路上建神社或寺庙，等它靠近时敲钟
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "提示：在宠物上方用鼠标画圈即可抚摸。最近喂过的宠物，每天第一次抚摸会带来礼物。"
 
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
+msgstr "提示：金色的圈是神社和寺庙的守护范围：在里面，巨大妖怪走得更慢，要砸更多下。"
+
+msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
+msgstr "提示：升级神社和寺庙（寺庙的“守护”），圈更大，守护更强。"
+
 msgid "Tips"
 msgstr "小费"
 

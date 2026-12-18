@@ -9240,6 +9240,12 @@ msgstr "Mẹo: xây miếu hoặc chùa trên đường nó đi, rồi gõ chuô
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Mẹo: di chuột thành vòng tròn trên thú cưng để vuốt ve. Nếu vừa được cho ăn, lần vuốt ve đầu tiên trong ngày sẽ mang quà."
 
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
+msgstr "Mẹo: vòng vàng là vùng bảo vệ của miếu và chùa: bên trong, yêu quái đi chậm hơn và phải đập nhiều lần hơn."
+
+msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
+msgstr "Mẹo: nâng cấp miếu và chùa (chùa, Bảo vệ) để vòng rộng hơn và bảo vệ mạnh hơn."
+
 msgid "Tips"
 msgstr "Tiền boa"
 

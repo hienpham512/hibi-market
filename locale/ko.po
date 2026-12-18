@@ -9240,6 +9240,12 @@ msgstr "팁: 지나가는 길에 사당이나 절을 짓고, 거대 요괴가 �
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "팁: 반려동물 위에서 마우스를 빙글빙글 돌리면 쓰다듬어요. 최근에 먹이를 줬다면 그날 첫 쓰다듬기에 선물을 가져와요."
 
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
+msgstr "팁: 금빛 원은 사당과 절의 수호 범위예요. 안에서는 거대 요괴가 느려지고 더 많이 쳐야 해요."
+
+msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
+msgstr "팁: 사당과 절을 강화하면(절의 '수호') 원이 넓어지고 수호가 강해져요."
+
 msgid "Tips"
 msgstr "팁"
 

@@ -9240,6 +9240,12 @@ msgstr "Astuce : construisez un sanctuaire ou le temple sur son chemin, puis son
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Astuce : faites des cercles avec la souris sur un animal pour le caresser. Nourri récemment, sa première caresse du jour apporte un cadeau."
 
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
+msgstr "Astuce : les cercles dorés sont la protection des sanctuaires et du temple : dedans, le géant marche plus lentement et doit frapper davantage."
+
+msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
+msgstr "Astuce : améliorez les sanctuaires et le temple (temple, Protection) pour des cercles plus larges et une meilleure garde."
+
 msgid "Tips"
 msgstr "Pourboires"
 

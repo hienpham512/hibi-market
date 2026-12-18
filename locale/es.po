@@ -9240,6 +9240,12 @@ msgstr "Consejo: construye un santuario o el templo en su camino y toca su campa
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Consejo: mueve el ratón en círculos sobre una mascota para acariciarla. Si comió hace poco, la primera caricia del día trae un regalo."
 
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
+msgstr "Consejo: los círculos dorados son la protección de los santuarios y del templo: dentro, el gigante camina más lento y necesita más golpes."
+
+msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
+msgstr "Consejo: mejora los santuarios y el templo (templo, Protección) para círculos más amplios y más protección."
+
 msgid "Tips"
 msgstr "Propinas"
 

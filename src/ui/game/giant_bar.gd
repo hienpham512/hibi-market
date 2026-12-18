@@ -16,6 +16,12 @@ const COLOUR: Color = Color(0.62, 0.46, 0.84)
 const TILE: Vector2 = Vector2(44, 44)  # (D1147, the owner: "make it small")
 const GOLD: Color = Color(1.0, 0.82, 0.48)
 const STAR: String = "★"
+## D1168: the tips over the strip, one after another every few seconds.
+const TIPS: Array[String] = ["Tip: build a shrine or the temple in its way, then ring its bell when the giant is near.",  # i18n
+	"Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits.",  # i18n
+	"Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."]  # i18n
+var _tip_at: float = 0.0
+var _tip_i: int = 0
 
 var _items: HBoxContainer
 var _selected: String = ""
@@ -98,7 +104,7 @@ func _ready() -> void:
 	_items = HBoxContainer.new()
 	_items.add_theme_constant_override(&"separation", 4)
 	row.add_child(_items)
-	_tip = UiStyle.label(tr("Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."), 8, Color(1.0, 0.86, 0.6, 0.9))
+	_tip = UiStyle.label(tr(TIPS[0]), 8, Color(1.0, 0.86, 0.6, 0.9))
 	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tip.add_theme_color_override(&"font_outline_color", Color(0.04, 0.03, 0.07, 0.9))
 	_tip.add_theme_constant_override(&"outline_size", 5)
@@ -242,3 +248,13 @@ func set_bell(_shown: bool, _wait: int) -> void:
 
 func selected() -> String:
 	return _selected
+
+
+func _process(delta: float) -> void:
+	if _tip == null or not _tip.visible:
+		return
+	_tip_at += delta
+	if _tip_at >= 6.0:  # (D1168: the next tip)
+		_tip_at = 0.0
+		_tip_i = (_tip_i + 1) % TIPS.size()
+		_tip.text = tr(TIPS[_tip_i])

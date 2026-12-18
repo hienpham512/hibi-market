@@ -9240,6 +9240,12 @@ msgstr "Tipp: Baue einen Schrein oder den Tempel in seinen Weg und läute die Gl
 msgid "Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."
 msgstr "Tipp: Kreise mit der Maus über einem Haustier, um es zu streicheln. Kürzlich gefüttert, bringt das erste Streicheln des Tages ein Geschenk."
 
+msgid "Tip: the gold circles are the shrines' and the temple's protection: inside, the giant walks slower and needs more hits."
+msgstr "Tipp: Die goldenen Kreise sind der Schutz der Schreine und des Tempels: Darin geht der Riese langsamer und braucht mehr Schläge."
+
+msgid "Tip: upgrade shrines and the temple (temple, Protection) for wider circles and stronger guard."
+msgstr "Tipp: Verbessere Schreine und den Tempel (Tempel, Schutz) für größere Kreise und stärkeren Schutz."
+
 msgid "Tips"
 msgstr "Trinkgeld"
 

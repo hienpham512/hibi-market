@@ -17,6 +17,12 @@ func _process(_d: float) -> bool:
 	var play = pl.play
 	if frame == 30 and pl.title != null:
 		pl.title.continue_pressed.emit()
+	if frame == 90:  # (one shrine at level 3, in memory only, to see its second ring)
+		var GR0 = load("res://src/features/events/giant_rules.gd")
+		for e in GR0.placed_defences(play.game):
+			if e.def.guardian and String(e.uid) != "f4":
+				play.game.shrine_levels[String(e.uid)] = 3
+				break
 	if frame == 100:
 		play.get_node(^"EventTest").release_giant("daidarabotchi", 1)
 	if frame == 220:
@@ -33,5 +39,14 @@ func _process(_d: float) -> bool:
 				break
 	if frame == 300:
 		root.get_texture().get_image().save_png("res://docs/screenshots/events/d1165_rings.png")
+		var GR2 = load("res://src/features/events/giant_rules.gd")
+		var m2 = play.places.places[&"market"]
+		for e2 in GR2.placed_defences(play.game):
+			if e2.def.guardian and int(e2.level) == 3:
+				var at2: Vector2 = e2.at
+				m2.camera.target_position = Vector3(at2.x, m2.camera.target_position.y, at2.y)
+				m2.camera.target_zoom = 0.4
+	if frame == 380:
+		root.get_texture().get_image().save_png("res://docs/screenshots/events/d1168_ring_lv3.png")
 		return true
 	return false
