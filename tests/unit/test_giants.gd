@@ -84,10 +84,11 @@ func test_rampage_is_capped_and_never_rare() -> void:
 	_setup()
 	_arrived()
 	game.stock["vegetable"] = {"daikon": 20, "golden_rice": 5}
-	assert_eq(_ask(&"giant_end", {"items": {}, "how": "rampage"}).error, &"not_ready", "not before it walked in")
-	clock.time += GiantRules.RAMPAGE_AFTER + 1
-	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "rampage"})
-	assert_true(r.accepted, "it knocked the stalls about")
+	assert_eq(_ask(&"giant_end", {"items": {}, "how": "timeout"}).error, &"not_ready", "not before its time is up")
+	clock.time = int(game.giant.until)
+	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "timeout"})
+	assert_true(r.accepted, "its time ran out: it knocked the stalls about")
+	assert_eq(String(r.data.pack), "normal", "unfed: the normal (yellow) pack")
 	var lost: int = 0
 	for k: Variant in (r.data.lost.get("vegetable", {}) as Dictionary):
 		lost += int(r.data.lost.vegetable[k])
@@ -127,8 +128,8 @@ func test_liked_goods_are_farm_goods_in_season() -> void:
 ## never takes anything, Yuki-nyūdō's frozen stalls thaw.
 func _visit(id: String) -> GiantData:
 	var g: GiantData = GiantRules.giant_of(id)
-	game.giant = {"giant": id, "since": game.now(), "strength": 1, "need": g.hunger}
-	clock.time += GiantRules.RAMPAGE_AFTER + 1
+	game.giant = {"giant": id, "since": game.now(), "strength": 1, "need": g.hunger, "until": game.now() + 30, "smashed": []}
+	clock.time += 31
 	return g
 
 
@@ -147,8 +148,8 @@ func test_each_giants_loss() -> void:
 	r = _ask(&"giant_end", {"items": {}, "how": "rampage", "store": "vegetable"})
 	assert_true(r.accepted and (r.data.lost as Dictionary).keys() == ["vegetable"], "Ōgama: only the stall it sat on")
 	_visit("bakekujira")
-	assert_eq(_ask(&"giant_end", {"items": {}, "how": "rampage"}).error, &"not_ready", "Bakekujira never takes")
-	assert_true(_ask(&"giant_end", {"items": {}, "how": "left"}).accepted, "it drifts away")
+	r = _ask(&"giant_end", {"items": {}, "how": "timeout"})
+	assert_true(r.accepted and not (r.data as Dictionary).has("lost"), "Bakekujira drifts away, never takes")
 	_teardown()
 
 
@@ -257,4 +258,57 @@ func test_every_night_at_a_random_time() -> void:
 			early += 1
 	assert_true(hours.size() >= 6, "at many different hours")
 	assert_true(early > 0 and early < 60, "some after midnight, some in the evening")
+	_teardown()
+
+
+
+## D1139: in time, the grand pack; almost (60% or more) when time runs out, the fine one; less, the normal one. A
+## hungry giant smashes buildings (its cap a night, never one in a shrine's circle); a smashed one sells and houses
+## nothing until repaired (coins, planks, nails by its level).
+func test_packs_by_how_it_went() -> void:
+	_setup()
+	var g: GiantData = _arrived()
+	var fav: String = String(g.favourites[0])
+	var n: int = int(ceil(float(game.giant.need) / GiantRules.fill_of(g, fav)))
+	game.add_item(StringName(fav), n * 3)
+	var r: BackendResult = _ask(&"giant_end", {"items": {fav: n}, "how": "full"})
+	assert_true(r.accepted and String(r.data.pack) == "grand", "full in time: the grand (pink) pack")
+	game.giant_night.erase("came")  # (another visit, for the test)
+	g = _arrived()
+	clock.time = int(game.giant.until) + 10
+	assert_eq(_ask(&"giant_end", {"items": {fav: n}, "how": "full"}).error, &"not_ready", "too late for the grand pack")
+	var almost: int = int(ceil(n * 0.7))
+	r = _ask(&"giant_end", {"items": {fav: almost}, "how": "timeout"})
+	assert_true(r.accepted and String(r.data.pack) == "fine", "almost full: the fine (blue) pack")
+	assert_false((r.data as Dictionary).has("lost"), "almost full: nothing taken")
+	_teardown()
+
+
+func test_smash_and_repair() -> void:
+	_setup()
+	game.market_pieces = []
+	_piece("s1", "vegetable_stall", 10, 10)
+	_piece("s2", "vegetable_stall", 40, 40)
+	_piece("s3", "vegetable_stall", 60, 40)
+	_piece("sh", "decor_shrine_mini_a", 12, 10)
+	for id: String in ["s1", "s2", "s3"]:
+		game.lots[id] = "vegetable_stall"
+		game.stock[id] = {"daikon": 10}
+	_visit("daidarabotchi")
+	game.giant["strength"] = 0
+	assert_eq(_ask(&"giant_smash", {"store": "s1"}).error, &"not_ready", "safe in the shrine's circle")
+	assert_true(_ask(&"giant_smash", {"store": "s2"}).accepted, "smashed")
+	assert_eq(_ask(&"giant_smash", {"store": "s3"}).error, &"too_many", "a calm night: one at most")
+	assert_eq(_ask(&"sell", {"store": "s2", "item": "daikon", "night": true, "spend": 1.0}).error, &"damaged", "a smashed stall sells nothing")
+	var cost: Dictionary = GiantRules.repair_cost(game, "s2")
+	game.coins = int(cost.coins) - 1
+	assert_eq(_ask(&"giant_repair", {"store": "s2"}).error, &"not_enough_coins", "its price first")
+	game.coins = int(cost.coins) + 5
+	game.add_item(&"plank", int(cost.plank))
+	game.add_item(&"nail", int(cost.nail))
+	assert_true(_ask(&"giant_repair", {"store": "s2"}).accepted, "repaired")
+	assert_false(game.damaged.has("s2"), "working again")
+	assert_eq(game.coins, 5, "paid")
+	_visit("bakekujira")
+	assert_eq(_ask(&"giant_smash", {"store": "s3"}).error, &"not_ready", "Bakekujira never smashes")
 	_teardown()

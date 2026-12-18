@@ -58,6 +58,8 @@ var giant: Dictionary = {}
 var giant_night: Dictionary = {}
 ## D1128: stalls frozen by Yuki-nyūdō: store -> until (UTC); they sell slowly until then.
 var frozen: Dictionary = {}
+## D1139: buildings a giant smashed: lot -> {by, at}; they don't work (sell, house) until repaired.
+var damaged: Dictionary = {}
 ## D1124: the caught thieves' bags not opened yet: [{id, post, kind, stolen, manual, by, at}].
 var thief_bags: Array = []
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
@@ -430,7 +432,7 @@ func housing_built() -> int:
 	var total: int = 0
 	for slot_id: Variant in lots:
 		var t: TownBuildingData = lot_type(StringName(slot_id))
-		if t != null:
+		if t != null and not damaged.has(String(slot_id)):  # (D1139: a smashed home houses no one until repaired)
 			total += t.residents_at(building_level(&"market", StringName(slot_id), 1))
 	return total
 
@@ -728,6 +730,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"giant": {},            # the giant spirit visiting now (D1126)
 	"giant_night": {},      # tonight's giant: day, giant, from, to, strength, came (D1126)
 	"frozen": {},           # stalls frozen by Yuki-nyūdō: store -> until (D1128)
+	"damaged": {},          # buildings a giant smashed, until repaired (D1139)
 	"day_orders": {},       # the orders of the day after the story (D671)
 	"day_log": [],          # the past days' challenges (D688)
 	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)

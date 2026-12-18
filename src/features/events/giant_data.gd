@@ -27,7 +27,7 @@ extends Resource
 @export var liked: Dictionary = {}
 ## Favourites fill this many times more.
 @export var favourites: PackedStringArray = PackedStringArray()
-@export var favourite_bonus: float = 3.0
+@export var favourite_bonus: float = 2.0
 ## The meter to fill (at normal strength; calm and strong nights scale it).
 @export var hunger: float = 20.0
 ## A full meter's reward: rolls of {"kind": "coins" | "kokorozuke" | "rare_seed" | "item", "id" (item), "min", "max",

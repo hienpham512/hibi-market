@@ -2319,6 +2319,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_pen(p, slot)
 	elif p is FarmBase:
 		open_workshop(p, slot)
+	elif p is MarketBase and game.damaged.has(String(slot.id)):  # (D1139: smashed by a giant: repair it first)
+		open_repair(String(slot.id))
 	elif slot.has_meta(&"lot") and slot.get_meta(&"type") == null:
 		open_lot(p, slot)
 	elif slot.has_meta(&"type") and (slot.get_meta(&"type") as TownBuildingData).kind == TownBuildingData.Kind.HOME:
@@ -5749,6 +5751,56 @@ func _build_lot(p: PlaceBase, slot: BuildingSlot, t: TownBuildingData) -> void:
 
 ## A home: who lives there (their names), and its upgrade (one more resident a level).
 ## Polish-02 #21 (the owner: "clicking a home shows who lives there with their NPC avatars"): straight to its people.
+## D1139 (the owner: "the giant destroys shops and buildings; the player then repairs them to work again"): a smashed
+## building's repair: what it costs (coins, planks, nails by its level) and what you have; Repair asks the rules
+## (giant_repair) and it stands and works again.
+func open_repair(lot: String) -> void:
+	if not game.damaged.has(lot):
+		return
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market != null and places.current != &"market":
+		await _arrive(&"market")
+	var slot: BuildingSlot = null
+	if market != null and market.layout != null:
+		slot = market.layout.building(StringName(lot))
+	if slot != null and market != null:
+		market.camera.target_position = Vector3(slot.position.x, market.camera.target_position.y, slot.position.z)
+	var name_text: String = String(_place_names().get(lot, tr(slot.display_name) if slot != null else lot))
+	var cost: Dictionary = GiantRules.repair_cost(game, lot)
+	var by: GiantData = GiantRules.giant_of(String((game.damaged[lot] as Dictionary).get("by", "")))
+	var w := CatalogWindow.new()
+	w.title = tr("Repair %s") % name_text
+	w.tabs = [["saw", tr("Repair"), func(win: CatalogWindow) -> void:
+		win.note(tr("%s smashed it. It sells nothing and houses no one until it is repaired.") % (tr(by.display_name) if by != null else tr("A giant spirit")))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 22)
+		row.add_child(Icons.amount("coin", Money.t("%d銭") % int(cost.coins), 28.0,
+			UiPanel.TEXT if game.coins >= int(cost.coins) else Color(1.0, 0.6, 0.5)))
+		for id: String in ["plank", "nail"]:  # (its picture and name, then needed / you have)
+			var have: int = game.count(StringName(id))
+			var need_row := HBoxContainer.new()
+			need_row.add_theme_constant_override(&"separation", 8)
+			need_row.add_child(Icons.amount(id, Icons.name_of(id), 28.0, UiPanel.TEXT))
+			need_row.add_child(_plain("%d / %d" % [int(cost[id]), have], 12, UiPanel.TEXT if have >= int(cost[id]) else Color(1.0, 0.6, 0.5)))
+			row.add_child(need_row)
+		row.set_meta(&"no_card", true)
+		win.row(row)
+		var go: Button = UiStyle.button(tr("Repair"), 13)
+		UiStyle.kind(go, &"primary")
+		go.icon = Icons.best("saw")
+		go.add_theme_constant_override(&"icon_max_width", 24)
+		go.custom_minimum_size = Vector2(200, 42)
+		go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		go.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"giant_repair", {"store": lot})
+			if r.accepted:
+				_sound(&"chime")
+				close_window()
+				hud.toast(tr("%s is repaired and open again.") % name_text))
+		win.row(go)]]
+	open_window(w)
+
+
 func open_home(p: PlaceBase, slot: BuildingSlot) -> void:
 	open_home_info(slot, p)
 

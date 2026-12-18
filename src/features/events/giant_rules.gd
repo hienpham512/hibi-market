@@ -11,6 +11,8 @@ extends RefCounted
 ##                               "left" (the player went away: no reward, no loss)
 ##   giant_tidy {}               a visit left from another session (the game was closed): it ends, nothing lost
 ##   giant_freeze {store}        D1128: Yuki-nyūdō passed this stall: frozen a while (it sells slowly until it thaws)
+##   giant_smash {store}         D1139: a hungry giant smashed this building (its cap a night; never a safe one)
+##   giant_repair {store}        D1139: a smashed building repaired (coins, planks, nails by its level): it works again
 ##   giant_bell {}               D1131: the temple bell rung (a temple standing, its cooldown over): a strong push
 ##   giant_end {how: "defended"} D1131: a calm night in a town defended against this giant: it bows and goes, a small
 ##                               reward
@@ -33,7 +35,8 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell"]:
+	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
+			&"giant_smash", &"giant_repair"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -163,8 +166,11 @@ func _giant_come(_r: BackendRequest) -> BackendResult:
 	if g == null:
 		return BackendResult.refuse("", &"bad_request")
 	plan["came"] = true
+	var cfg2: EventsConfig = ThiefRules.config()
+	var ts: Vector3 = cfg2.giant_time_scale
+	var limit: int = int(round(cfg2.giant_time_limit * [ts.x, ts.y, ts.z][clampi(int(plan.strength), 0, 2)]))
 	game.giant = {"giant": String(g.id), "since": game.now(), "strength": int(plan.strength),
-		"need": need_of(g, int(plan.strength))}
+		"need": need_of(g, int(plan.strength)), "until": game.now() + limit, "smashed": []}  # (D1139: its time)
 	game.record(StringName("giant_met_" + String(g.id)))
 	return BackendResult.accept("", game.giant.duplicate(true))
 
@@ -174,6 +180,8 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"bad_request")
 	var g: GiantData = giant_of(String(game.giant.giant))
 	var how := String(r.payload.get("how", "left"))
+	if how == "rampage":  # (D1139: the old name of a visit that ran out of time)
+		how = "timeout"
 	var items: Dictionary = r.payload.get("items", {})
 	var liked: Dictionary = liked_now(game, g)
 	var meter: float = 0.0
@@ -187,35 +195,45 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 		if g.favourites.has(id):
 			fav += fill_of(g, id) * n
 	var need: float = float(game.giant.need)
-	if how == "full" and meter < need:
-		return BackendResult.refuse("", &"not_ready")
-	if how == "rampage" and (meter >= need or game.now() < int(game.giant.since) + RAMPAGE_AFTER or g.never_loss):
-		return BackendResult.refuse("", &"not_ready")
-	var landed := String(r.payload.get("store", ""))
-	if how == "rampage" and g.loss_landed and (game.stock.get(landed, {}) as Dictionary).is_empty():
-		landed = ""  # (it landed on an empty stall: the usual fullest ones)
-	if not how in ["full", "rampage", "left", "defended"]:
+	var cfg: EventsConfig = ThiefRules.config()
+	var until: int = int(game.giant.get("until", int(game.giant.since) + cfg.giant_time_limit))
+	if not how in ["full", "timeout", "left", "defended"]:
 		return BackendResult.refuse("", &"bad_request")
-	if how == "defended" and (int(game.giant.strength) != 0 or defence_score(game, g) < ThiefRules.config().defended_score):
+	if how == "full" and (meter < need or game.now() > until + 5):
+		return BackendResult.refuse("", &"not_ready")  # (full, and in time)
+	if how == "timeout" and game.now() < until - 3:
+		return BackendResult.refuse("", &"not_ready")
+	if how == "defended" and (int(game.giant.strength) != 0 or defence_score(game, g) < cfg.defended_score):
 		return BackendResult.refuse("", &"not_ready")  # (D1131: calm nights only, defences it is weak to enough)
+	var landed := String(r.payload.get("store", ""))
+	if g.loss_landed and (game.stock.get(landed, {}) as Dictionary).is_empty():
+		landed = ""  # (it landed on an empty stall: the usual fullest ones)
 	for k: Variant in items:  # (what it ate: gone from the storehouse)
 		game.add_item(StringName(String(k)), -int(items[k]))
-	var out: Dictionary = {"giant": String(g.id), "how": how, "meter": meter, "need": need}
+	var share: float = meter / maxf(need, 0.001)
+	var out: Dictionary = {"giant": String(g.id), "how": how, "meter": meter, "need": need, "share": share}
+	var strength: int = int(game.giant.strength)
 	match how:
-		"full":
-			out["got"] = _reward(g, int(game.giant.strength), fav / maxf(meter, 0.001))
+		"full":  # (D1139: in time: the grand pack)
+			out["pack"] = "grand"
+			out["got"] = _pack_reward(g, "grand", strength, fav / maxf(meter, 0.001))
 			game.record(StringName("giant_fed_" + String(g.id)))
 			if g.once_a_season:
 				game.record(StringName("giant_season_%s_%s" % [String(g.id), Weather.season_of(game.now())]))
-		"rampage":
-			out["lost"] = _rampage(g, landed if g.loss_landed else "")
-			game.record(StringName("giant_rampage_" + String(g.id)))
-		"defended":  # (D1131: the small bag: one roll at half)
-			out["got"] = _reward(g, 0, 0.0, 1, 0.5)
+		"timeout":  # (its time ran out: almost full, the fine pack; less, the normal one and its anger)
+			out["pack"] = "fine" if share >= cfg.giant_almost else "normal"
+			out["got"] = _pack_reward(g, String(out.pack), strength, fav / maxf(meter, 0.001))
+			if share < cfg.giant_almost and not g.never_loss:
+				out["lost"] = _rampage(g, landed if g.loss_landed else "")
+				game.record(StringName("giant_rampage_" + String(g.id)))
+			game.record(StringName("giant_timeout_" + String(g.id)))
+		"defended":  # (D1131: it bows and goes: the normal pack)
+			out["pack"] = "normal"
+			out["got"] = _pack_reward(g, "normal", 0, 0.0)
 			game.record(StringName("giant_defended_" + String(g.id)))
 	# (D1136: its collection page: the strongest night met, the goods it was given)
 	var best_key: String = "giant_strongest_" + String(g.id)
-	game.lifetime[best_key] = maxi(int(game.lifetime.get(best_key, -1)), int(game.giant.strength))
+	game.lifetime[best_key] = maxi(int(game.lifetime.get(best_key, -1)), strength)
 	for k: Variant in items:
 		var given_key: String = "giant_given_%s_%s" % [String(g.id), String(k)]
 		game.lifetime[given_key] = int(game.lifetime.get(given_key, 0)) + int(items[k])
@@ -224,6 +242,31 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 	game.giant = {}
 	game.notify()
 	return BackendResult.accept("", out)
+
+
+## D1139: a reward pack by how it went (grand: in time; fine: almost; normal: not): money as the day's packs give it
+## (less), and the giant's own gifts (rolls by the pack, more for a strong night and for favourites).
+func _pack_reward(g: GiantData, pack: String, strength: int, fav_share: float) -> Array:
+	var k: int = {"normal": 1, "fine": 2, "grand": 3}.get(pack, 1)
+	var scale: Vector3 = ThiefRules.config().giant_strength_scale
+	var times: float = [scale.x, scale.y, scale.z][clampi(strength, 0, 2)]
+	var lv: int = maxi(game.level, 1)
+	var coins: int = int(round((300 + lv * 30) * k * times))
+	var kokoro: int = int(round([0, 10, 25, 60][k] * times))
+	game.coins += coins
+	game.fox += kokoro
+	game.earn("giants", coins, kokoro)
+	var got: Array = [["coins", "coins", coins]]
+	if kokoro > 0:
+		got.append(["kokorozuke", "kokorozuke", kokoro])
+	var rolls: int = 1
+	match pack:
+		"fine":
+			rolls = g.reward_rolls
+		"grand":
+			rolls = g.reward_rolls + 1 + (1 if fav_share >= 0.5 else 0) + (1 if strength == 2 else 0)
+	got.append_array(_reward(g, strength, 0.0, rolls, 0.6 if pack == "normal" else 1.0))
+	return ThiefRules._merge(got)
 
 
 func _giant_tidy(_r: BackendRequest) -> BackendResult:
@@ -357,6 +400,51 @@ static func watch(state: GameState) -> Vector2:
 		var def: DefenceData = e.def
 		w += Vector2(def.warn_minutes, def.spawn_farther)
 	return Vector2(minf(w.x, 60.0), minf(w.y, 24.0))
+
+
+func _giant_smash(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if game.giant.is_empty() or not game.lots.has(store) or game.damaged.has(store):
+		return BackendResult.refuse("", &"bad_request")
+	var g: GiantData = giant_of(String(game.giant.giant))
+	if g == null or g.never_loss or safe(game, store):
+		return BackendResult.refuse("", &"not_ready")  # (Bakekujira never; a shrine's circle keeps its buildings)
+	var caps: Vector3i = ThiefRules.config().giant_smash_caps
+	var smashed: Array = game.giant.get("smashed", [])
+	if smashed.size() >= [caps.x, caps.y, caps.z][clampi(int(game.giant.strength), 0, 2)]:
+		return BackendResult.refuse("", &"too_many")
+	smashed.append(store)
+	game.giant["smashed"] = smashed
+	game.damaged[store] = {"by": String(g.id), "at": game.now()}
+	game.record(&"giant_smashed")
+	game.notify()
+	return BackendResult.accept("", {"store": store})
+
+
+## D1139: what a smashed building's repair costs: coins, planks and nails by its level.
+static func repair_cost(state: GameState, store: String) -> Dictionary:
+	var cfg: EventsConfig = ThiefRules.config()
+	var lv: int = maxi(1, state.building_level(&"market", StringName(store), 1))
+	return {"coins": cfg.repair_coins * lv, "plank": cfg.repair_planks * lv, "nail": cfg.repair_nails * lv}
+
+
+func _giant_repair(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if not game.damaged.has(store):
+		return BackendResult.refuse("", &"bad_request")
+	var cost: Dictionary = repair_cost(game, store)
+	if game.coins < int(cost.coins):
+		return BackendResult.refuse("", &"not_enough_coins")
+	for id: String in ["plank", "nail"]:
+		if game.count(StringName(id)) < int(cost[id]):
+			return BackendResult.refuse("", &"not_enough")
+	game.coins -= int(cost.coins)
+	for id: String in ["plank", "nail"]:
+		game.add_item(StringName(id), -int(cost[id]))
+	game.damaged.erase(store)
+	game.record(&"giant_repaired")
+	game.notify()
+	return BackendResult.accept("", cost)
 
 
 func _ok_empty() -> BackendResult:

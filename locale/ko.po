@@ -198,8 +198,8 @@ msgstr "%s 시장"
 msgid "%s ago"
 msgstr "%s 전"
 
-msgid "%s ate its fill and goes home happy."
-msgstr "%s이(가) 배불리 먹고 기분 좋게 돌아갔어요."
+msgid "%s ate its fill in time and goes home happy."
+msgstr "%s이(가) 시간 안에 배불리 먹고 기분 좋게 돌아갔어요."
 
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
@@ -209,9 +209,6 @@ msgstr "%s 님이 수입품 가게에 와서 %d개의 %s을(를) 찾습니다"
 
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s이(가) %s을(를) 잡았어요! 자루는 %s에 있어요."
-
-msgid "%s drifted away, still hungry."
-msgstr "%s은(는) 배고픈 채로 둥실 떠나갔어요."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고 있어요."
@@ -227,9 +224,6 @@ msgstr "%s, %s부터"
 
 msgid "%s gave %s their request."
 msgstr "%s 님이 %s 님에게 부탁한 물건을 전했습니다."
-
-msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
-msgstr "%s이(가) 기다리다 지쳐 가판대를 어지럽혔어요: 물건 %d개를 잃었어요."
 
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
@@ -284,6 +278,9 @@ msgstr "%s에서 받을 수 있어요"
 
 msgid "%s is ready to finish on the island"
 msgstr "섬의 %s을(를) 마무리할 수 있습니다"
+
+msgid "%s is repaired and open again."
+msgstr "%s을(를) 수리해서 다시 문을 열었어요."
 
 msgid "%s is restored!"
 msgstr "%s이(가) 복원되었습니다!"
@@ -363,6 +360,12 @@ msgstr "%s 씨앗"
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
 
+msgid "%s smashed %s! Repair it to open it again."
+msgstr "%s이(가) %s을(를) 부쉈어요! 수리하면 다시 열 수 있어요."
+
+msgid "%s smashed it. It sells nothing and houses no one until it is repaired."
+msgstr "%s이(가) 부쉈어요. 수리하기 전까지는 팔지도, 살지도 못해요."
+
 msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
 msgstr "%s님이 지난 24분 동안 급행에 허용된 %s를 다 썼어요. 한도가 풀릴 때까지 주문이 기다릴 수 있어요. 카드에서 한도를 올릴 수도 있어요."
 
@@ -380,6 +383,21 @@ msgstr "%s 님이 %s 님의 주문을 받았습니다."
 
 msgid "%s unlock at town level %d (yours is %d): level up first."
 msgstr "%s은(는) 마을 레벨 %d에서 열립니다 (지금 %d): 먼저 레벨을 올리세요."
+
+msgid "%s was almost full"
+msgstr "%s은(는) 거의 배불렀어요"
+
+msgid "%s was almost full when its time ran out: it goes, content enough."
+msgstr "시간이 다 됐을 때 %s은(는) 거의 배불렀어요: 꽤 만족하고 떠나요."
+
+msgid "%s was still hungry when its time ran out and knocked the stalls about: %d goods lost."
+msgstr "시간이 다 돼도 %s은(는) 배고파서 가판대를 어지럽혔어요: 물건 %d개를 잃었어요."
+
+msgid "%s was still hungry when its time ran out and went away."
+msgstr "시간이 다 돼도 %s은(는) 배고픈 채로 떠났어요."
+
+msgid "%s went away hungry"
+msgstr "%s은(는) 배고픈 채로 떠났어요"
 
 msgid "%s · %s"
 msgstr "%s · %s"
@@ -590,6 +608,9 @@ msgstr "가구를 들인 방"
 
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "채집 도우미가 대신 채집하고, 찾은 것마다 계산됩니다: 직원에서 농장 도우미에게 '채집' 일을 맡기세요 (마을 레벨 8부터)."
+
+msgid "A giant spirit"
+msgstr "거대 요괴"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "이번 장의 선물: %s, 창고에 넣었어요."
@@ -7170,6 +7191,12 @@ msgstr "임대 중"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "임대 중: 하루 %s, 자정에 지불."
 
+msgid "Repair"
+msgstr "수리"
+
+msgid "Repair %s"
+msgstr "%s 수리"
+
 msgid "Replace"
 msgstr "교대"
 
@@ -7484,9 +7511,6 @@ msgstr "묘목은 창고에 있어요: 건설(배치…)로 심으세요. 자라
 
 msgid "Sardine"
 msgstr "정어리"
-
-msgid "Satisfied %d%%"
-msgstr "만족도 %d%%"
 
 msgid "Save"
 msgstr "저장"

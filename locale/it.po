@@ -198,8 +198,8 @@ msgstr "Mercato di %s"
 msgid "%s ago"
 msgstr "%s fa"
 
-msgid "%s ate its fill and goes home happy."
-msgstr "%s ha mangiato a sazietà e torna a casa felice."
+msgid "%s ate its fill in time and goes home happy."
+msgstr "%s ha mangiato a sazietà in tempo e torna a casa felice."
 
 msgid "%s brought you a gift: %s"
 msgstr "%s ti ha portato un regalo: %s"
@@ -209,9 +209,6 @@ msgstr "%s è venuto al negozio d'importazione e chiede %d %s"
 
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s ha preso: %s! Il suo sacco è a %s."
-
-msgid "%s drifted away, still hungry."
-msgstr "%s si è allontanato fluttuando, ancora affamato."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s ha perso qualcosa: %s. Brilla dove è caduto."
@@ -227,9 +224,6 @@ msgstr "%s dalle %s"
 
 msgid "%s gave %s their request."
 msgstr "%s ha consegnato la richiesta a %s."
-
-msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
-msgstr "%s si è stancato di aspettare e ha messo sottosopra le bancarelle: %d merci perse."
 
 msgid "%s has a new story chapter"
 msgstr "%s ha un nuovo capitolo"
@@ -284,6 +278,9 @@ msgstr "%s è pronto da ritirare"
 
 msgid "%s is ready to finish on the island"
 msgstr "%s è pronto da completare sull'isola"
+
+msgid "%s is repaired and open again."
+msgstr "%s è riparato e di nuovo aperto."
 
 msgid "%s is restored!"
 msgstr "%s è restaurato!"
@@ -363,6 +360,12 @@ msgstr "Semi di %s"
 msgid "%s sell for more today."
 msgstr "%s si vendono a più oggi."
 
+msgid "%s smashed %s! Repair it to open it again."
+msgstr "%s ha distrutto %s! Riparalo per riaprirlo."
+
+msgid "%s smashed it. It sells nothing and houses no one until it is repaired."
+msgstr "L'ha distrutto %s. Non vende nulla e non ospita nessuno finché non lo ripari."
+
 msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
 msgstr "%s ha speso i %s consentiti per accelerare negli ultimi 24 minuti. Gli ordini possono attendere che il limite si liberi, oppure alzalo sulla sua scheda."
 
@@ -380,6 +383,21 @@ msgstr "%s ha preso un ordine da %s."
 
 msgid "%s unlock at town level %d (yours is %d): level up first."
 msgstr "%s: si sbloccano al livello città %d (sei al %d): sali di livello prima."
+
+msgid "%s was almost full"
+msgstr "%s era quasi sazio"
+
+msgid "%s was almost full when its time ran out: it goes, content enough."
+msgstr "%s era quasi sazio quando il tempo è scaduto: se ne va abbastanza contento."
+
+msgid "%s was still hungry when its time ran out and knocked the stalls about: %d goods lost."
+msgstr "%s aveva ancora fame quando il tempo è scaduto e ha messo sottosopra le bancarelle: %d merci perse."
+
+msgid "%s was still hungry when its time ran out and went away."
+msgstr "%s aveva ancora fame quando il tempo è scaduto e se n'è andato."
+
+msgid "%s went away hungry"
+msgstr "%s se n'è andato affamato"
 
 msgid "%s · %s"
 msgstr "%s · %s"
@@ -590,6 +608,9 @@ msgstr "Una stanza arredata"
 
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "Un aiutante di raccolta raccoglie per te, e ogni ritrovamento conta: Personale, un aiutante della fattoria sul lavoro Raccolta (dal livello città 8)."
+
+msgid "A giant spirit"
+msgstr "Uno spirito gigante"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Un regalo per questo capitolo: %s, nel tuo magazzino."
@@ -7170,6 +7191,12 @@ msgstr "In affitto"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "In affitto: %s al giorno, pagati a mezzanotte."
 
+msgid "Repair"
+msgstr "Ripara"
+
+msgid "Repair %s"
+msgstr "Ripara %s"
+
 msgid "Replace"
 msgstr "Sostituisci"
 
@@ -7484,9 +7511,6 @@ msgstr "Gli alberelli aspettano in magazzino: piantali con Costruisci (Posiziona
 
 msgid "Sardine"
 msgstr "Sardina"
-
-msgid "Satisfied %d%%"
-msgstr "Soddisfatto al %d%%"
 
 msgid "Save"
 msgstr "Salva"

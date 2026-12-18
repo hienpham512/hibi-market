@@ -198,8 +198,8 @@ msgstr "%sの市"
 msgid "%s ago"
 msgstr "%s前"
 
-msgid "%s ate its fill and goes home happy."
-msgstr "%sはお腹いっぱいになって、うれしそうに帰っていった。"
+msgid "%s ate its fill in time and goes home happy."
+msgstr "%sは時間内にお腹いっぱいになり、うれしそうに帰っていった。"
 
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
@@ -209,9 +209,6 @@ msgstr "%sが輸入品店に来て、%d個の%sを頼んでいます"
 
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%sが%sを捕まえた！袋は%sにあります。"
-
-msgid "%s drifted away, still hungry."
-msgstr "%sはお腹をすかせたまま、ふわりと去っていった。"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
@@ -227,9 +224,6 @@ msgstr "%sは%sから"
 
 msgid "%s gave %s their request."
 msgstr "%s が %s に頼まれた品を届けました。"
-
-msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
-msgstr "%sは待ちくたびれて屋台を荒らした：%d個の品を失った。"
 
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
@@ -284,6 +278,9 @@ msgstr "%sの品を受け取れます"
 
 msgid "%s is ready to finish on the island"
 msgstr "島の%sが仕上げられます"
+
+msgid "%s is repaired and open again."
+msgstr "%sは修理されて、また営業できます。"
 
 msgid "%s is restored!"
 msgstr "%sがよみがえりました！"
@@ -363,6 +360,12 @@ msgstr "%sの種"
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
 
+msgid "%s smashed %s! Repair it to open it again."
+msgstr "%sが%sを壊した！修理すればまた開けます。"
+
+msgid "%s smashed it. It sells nothing and houses no one until it is repaired."
+msgstr "%sに壊されました。修理するまで売り物も住まいもありません。"
+
 msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
 msgstr "%sはこの24分で急ぎ用の%sを使い切りました。上限が空くまで注文は待つかもしれません。カードで上限を上げることもできます。"
 
@@ -380,6 +383,21 @@ msgstr "%s が %s から注文を受けました。"
 
 msgid "%s unlock at town level %d (yours is %d): level up first."
 msgstr "%sは町のレベル%dで解放されます（今は%d）：まずレベルを上げましょう。"
+
+msgid "%s was almost full"
+msgstr "%sはほぼ満腹"
+
+msgid "%s was almost full when its time ran out: it goes, content enough."
+msgstr "%sは時間切れのとき、ほぼ満腹だった：まあ満足して帰っていく。"
+
+msgid "%s was still hungry when its time ran out and knocked the stalls about: %d goods lost."
+msgstr "%sは時間切れでもお腹をすかせたまま、屋台を荒らした：%d個の品を失った。"
+
+msgid "%s was still hungry when its time ran out and went away."
+msgstr "%sは時間切れでもお腹をすかせたまま去っていった。"
+
+msgid "%s went away hungry"
+msgstr "%sはお腹をすかせて帰った"
 
 msgid "%s · %s"
 msgstr "%s・%s"
@@ -590,6 +608,9 @@ msgstr "家具のある部屋"
 
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "採集の手伝いが代わりに採集し、その分も数えられます：スタッフで農場の手伝いに「採集」の仕事を（町レベル8から）。"
+
+msgid "A giant spirit"
+msgstr "大妖怪"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "この章の贈り物：%s を倉庫に入れました。"
@@ -7170,6 +7191,12 @@ msgstr "賃借中"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "借りています：1日%s、真夜中に支払い。"
 
+msgid "Repair"
+msgstr "修理"
+
+msgid "Repair %s"
+msgstr "%sを修理"
+
 msgid "Replace"
 msgstr "交代"
 
@@ -7484,9 +7511,6 @@ msgstr "苗木は倉庫に入ります：建築（置く…）で植えましょ
 
 msgid "Sardine"
 msgstr "イワシ"
-
-msgid "Satisfied %d%%"
-msgstr "満足度 %d%%"
 
 msgid "Save"
 msgstr "保存"

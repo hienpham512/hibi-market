@@ -198,8 +198,8 @@ msgstr "%s市集"
 msgid "%s ago"
 msgstr "%s前"
 
-msgid "%s ate its fill and goes home happy."
-msgstr "%s吃饱了，开开心心地回家了。"
+msgid "%s ate its fill in time and goes home happy."
+msgstr "%s及时吃饱了，开开心心地回家了。"
 
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"
@@ -209,9 +209,6 @@ msgstr "%s来到进口商店，想要%d个%s"
 
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s抓住了%s！袋子在%s。"
-
-msgid "%s drifted away, still hungry."
-msgstr "%s还饿着，飘走了。"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s掉了东西：%s。它在掉落的地方发着光。"
@@ -227,9 +224,6 @@ msgstr "%s，从%s开始"
 
 msgid "%s gave %s their request."
 msgstr "%s 把请求的东西交给了 %s。"
-
-msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
-msgstr "%s等得不耐烦，把摊位弄乱了：损失了%d件商品。"
 
 msgid "%s has a new story chapter"
 msgstr "%s的故事有了新章节"
@@ -284,6 +278,9 @@ msgstr "%s的成品可以收取了"
 
 msgid "%s is ready to finish on the island"
 msgstr "岛上的%s可以完工了"
+
+msgid "%s is repaired and open again."
+msgstr "%s修好了，可以重新营业。"
 
 msgid "%s is restored!"
 msgstr "%s修复好了！"
@@ -363,6 +360,12 @@ msgstr "%s种子"
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
 
+msgid "%s smashed %s! Repair it to open it again."
+msgstr "%s砸坏了%s！修好后才能重新开张。"
+
+msgid "%s smashed it. It sells nothing and houses no one until it is repaired."
+msgstr "被%s砸坏了。修好之前既不卖东西也不能住人。"
+
 msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
 msgstr "%s 在过去24分钟内用完了允许用于加速的 %s。订单可能要等到上限恢复，也可以在其卡片上提高上限。"
 
@@ -380,6 +383,21 @@ msgstr "%s 接下了 %s 的订单。"
 
 msgid "%s unlock at town level %d (yours is %d): level up first."
 msgstr "%s在城镇等级%d解锁（你现在是%d）：先升级吧。"
+
+msgid "%s was almost full"
+msgstr "%s差点吃饱"
+
+msgid "%s was almost full when its time ran out: it goes, content enough."
+msgstr "时间到时%s差点吃饱了：还算满意地走了。"
+
+msgid "%s was still hungry when its time ran out and knocked the stalls about: %d goods lost."
+msgstr "时间到了%s还饿着，把摊位弄乱了：损失了%d件商品。"
+
+msgid "%s was still hungry when its time ran out and went away."
+msgstr "时间到了%s还饿着，走掉了。"
+
+msgid "%s went away hungry"
+msgstr "%s饿着肚子走了"
 
 msgid "%s · %s"
 msgstr "%s · %s"
@@ -590,6 +608,9 @@ msgstr "布置好的房间"
 
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "采集帮手会替你采集，每次收获都算数：在员工中给农场帮手安排“采集”工作（城镇等级8起）。"
+
+msgid "A giant spirit"
+msgstr "巨大妖怪"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "本章礼物：%s，已放进仓库。"
@@ -7170,6 +7191,12 @@ msgstr "已租用"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "已租用：每天%s，午夜支付。"
 
+msgid "Repair"
+msgstr "修理"
+
+msgid "Repair %s"
+msgstr "修理%s"
+
 msgid "Replace"
 msgstr "替换"
 
@@ -7484,9 +7511,6 @@ msgstr "树苗放在仓库：用建造（摆放…）来种。长大后会一次
 
 msgid "Sardine"
 msgstr "沙丁鱼"
-
-msgid "Satisfied %d%%"
-msgstr "满足度 %d%%"
 
 msgid "Save"
 msgstr "保存"

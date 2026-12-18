@@ -7,7 +7,7 @@ extends Node
 ## notice names it, its window and its liked items with how many the player has; 30 game minutes before, a warning.
 ## In its window, with the player at the market, it walks in from the market's edge toward its middle (sales pause
 ## meanwhile); its banner shows the satisfaction meter and the tray the liked items: pick one and click the giant to
-## throw it (it catches and eats, pushed back a step; favourites fill more), or Feed to give enough at once. Full, it
+## throw it (it catches and eats where it stands; favourites fill more), or Feed to give enough at once. Full, it
 ## sits, eats, waves and goes: the reward pack. Sat in the middle unfed for giant_patience seconds: it knocks the
 ## fullest stalls about (a capped loss) and goes. The player leaving the market lets it go (no loss, no reward). The
 ## whole visit is one batch request at its end (giant_end).
@@ -17,7 +17,6 @@ enum Phase { NONE, WALK, CENTRE, HAPPY, LEAVING }
 const TICK: float = 1.0
 const SIZE: float = 2.0  # (D1116: the giants twice their built size)
 const HIT_PIXELS: float = 170.0
-const PUSH_BACK: float = 1.6
 const _WORDS: Array = ["calm", "normal", "strong"]  # i18n
 
 var play: GamePlay
@@ -51,6 +50,11 @@ var _stunned_until: float = -1.0
 var _base_pace: float = 1.0
 var _defended: bool = false
 var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)
+var _queue: Array[String] = []  # (D1139: goods caught and not yet eaten: the meter fills as it eats each)
+var _eat_in: float = 0.0
+var _smash_in: float = 0.0
+var _smashing: bool = false
+var _wrecks: Dictionary = {}  # (lot -> its wreck node, over the building)
 
 
 func _process(delta: float) -> void:
@@ -78,6 +82,7 @@ func _step() -> void:
 		return
 	_defs = GiantRules.placed_defences(game)  # (D1131: the defences, and in build mode their rings, at any level)
 	_show_rings()
+	_sync_wrecks()  # (D1139: the smashed buildings, broken until repaired)
 	_refresh_bell()
 	if game.level < cfg.giant_level and not (test_any_level and OS.is_debug_build()):
 		return
@@ -117,13 +122,10 @@ func _step() -> void:
 	_thaw()
 	if giant != null and data != null and data.freeze_seconds > 0 and phase == Phase.WALK:
 		await _freeze_near(market)
-	if phase == Phase.CENTRE and _at_centre_since >= 0.0 and _time - _at_centre_since >= cfg.giant_patience \
-			and _meter < float(game.giant.get("need", INF)):
-		if data.never_loss:  # (D1128: Bakekujira is never pushed: unfed, it only drifts away)
-			play.notify("giant", tr("%s drifted away, still hungry.") % tr(data.display_name))
-			await _end("left")
-		else:
-			await _end("rampage")
+	# D1139 (the owner: "a time-out for the giant to disappear"): its time up, it goes; what it got decides the pack
+	if giant != null and (phase == Phase.WALK or phase == Phase.CENTRE) and not game.giant.is_empty() \
+			and game.now() >= int(game.giant.get("until", 0)):
+		await _time_up()
 
 
 ## The liked items tonight as words with what the player has: "rice (6), pumpkins (0)".
@@ -166,6 +168,8 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 		return
 	_thrown = {}
 	_meter = 0.0
+	_queue.clear()
+	_smash_in = 3.0
 	_centre = _middle(market)
 	_landed = ""
 	_grow = 1.0
@@ -195,6 +199,9 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	c.lighting = market.lighting
 	c.walk_speed = cast.walk_speed_m_s * sqrt(SIZE)
 	c.pace = MarketCharacter.WALK_PACE * g.pace
+	var path_m: float = Vector2(_edge.x, _edge.z).distance_to(Vector2(_centre.x, _centre.z)) * 1.25
+	if c.walk_speed > 0.0:  # (D1139: in about giant_walk_in seconds, near or far: never so slow its time runs out first)
+		c.pace = maxf(c.pace, path_m / (ThiefRules.config().giant_walk_in * c.walk_speed))
 	_base_pace = c.pace
 	c.pause_seconds = 0.0
 	c.still_face = cast.still_face
@@ -208,10 +215,14 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 		c.create_tween().tween_property(c, "float_height", 0.0, 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if not cast.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(cast))
-	c.add_child(ThiefRules.event_plate(g.display_name, Color(0.5, 0.33, 0.56), "", cast.height_m * SIZE))
+	# (D1139: its name is on its meter now, no plate under it)
 	meter = (load("res://src/features/events/giant_meter.gd") as GDScript).new()  # (D1138: its satisfaction overhead)
-	meter.set(&"height", cast.height_m * SIZE * RarityPlate.HEIGHT_FACTOR + RarityPlate.HEIGHT_OFFSET + 0.5 + g.float_m)
+	meter.set(&"height", cast.height_m * SIZE * RarityPlate.HEIGHT_FACTOR + RarityPlate.HEIGHT_OFFSET + 0.6 + g.float_m)
+	meter.set(&"giant_name", tr(g.display_name))
+	meter.set(&"strength", int(r.data.get("strength", 1)))
+	meter.set(&"almost", ThiefRules.config().giant_almost)
 	c.add_child(meter)
+	meter.call(&"set_time_left", int(r.data.get("until", play.game.now())) - play.game.now())
 	giant = c
 	if g.leave_style == &"sink":  # (D1137: it walks once it has risen)
 		var risen := c
@@ -291,6 +302,14 @@ func _animate(delta: float) -> void:
 		if _step_in <= 0.0:
 			_step_in = 4.0
 			play._sound(StringName("%s_move" % data.id))
+	_eat(delta)
+	if meter != null and is_instance_valid(meter) and not play.game.giant.is_empty():
+		meter.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
+	if (phase == Phase.WALK or phase == Phase.CENTRE) and not data.never_loss:
+		_smash_in -= delta
+		if _smash_in <= 0.0:
+			_smash_in = 0.5
+			_smash_near()
 	if phase == Phase.WALK:
 		if _time < _stunned_until:
 			return
@@ -380,32 +399,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	_throw(id)
 
 
-## One thrown: it flies in an arc, it catches and eats it, pushed back a step; the meter fills (the storehouse is
+## One thrown: it flies in an arc, it catches and eats it (no push back, D1140); the meter fills (the storehouse is
 ## settled at the visit's end, in one batch).
 func _throw(id: String) -> void:
 	_thrown[id] = int(_thrown.get(id, 0)) + 1
-	_meter += GiantRules.fill_of(data, id)
+	_queue.append(id)  # (D1139: eaten in its time, the meter filling as it chews)
 	_fly(id)
 	_pause_for(&"catch_eat", 1.1)  # (D1137: it stops to catch and eat it)
 	play._sound(&"throw")  # (D1137: a whoosh, then it munches as it catches)
 	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
-	if not _landed.is_empty() and phase == Phase.CENTRE:  # (Ōgama sat on its stall: it stays, patience anew)
-		_at_centre_since = _time
-		_refresh_bar()
-		if _meter >= float(play.game.giant.get("need", INF)):
-			await _end("full")
-		return
-	var back: Vector3 = (giant.position - _centre)
-	back.y = 0.0
-	if back.length() < 0.1:
-		back = (_edge - _centre)
-	giant.position += back.normalized() * PUSH_BACK * (0.5 if phase == Phase.CENTRE else 1.0)
-	if phase == Phase.CENTRE:
-		_at_centre_since = _time  # (pushed off the middle: its patience starts again; it walks back after eating)
-		phase = Phase.WALK
+	# (D1140, the owner: "no push back when throwing at the giant": it catches and eats where it stands; only the temple
+	# bell pushes it)
 	_refresh_bar()
-	if _meter >= float(play.game.giant.get("need", INF)):
-		await _end("full")
 
 
 ## Feed: favourites first, then the rest, until its meter is full (or nothing is left).
@@ -418,6 +423,8 @@ func _feed_all() -> void:
 		return GiantRules.fill_of(data, String(a)) > GiantRules.fill_of(data, String(b)))
 	var give: Dictionary = {}  # (what Feed would give: favourites first, until the meter is full)
 	var meter: float = _meter
+	for q: String in _queue:
+		meter += GiantRules.fill_of(data, q)
 	for id: Variant in order:
 		while meter < need and _left(String(id)) - int(give.get(String(id), 0)) > 0:
 			give[String(id)] = int(give.get(String(id), 0)) + 1
@@ -436,15 +443,14 @@ func _feed_all() -> void:
 		return
 	for id: Variant in give:
 		_thrown[String(id)] = int(_thrown.get(String(id), 0)) + int(give[id])
-	_meter = meter
+		for _n: int in int(give[id]):
+			_queue.append(String(id))  # (D1139: it eats them one by one, the bar filling)
 	_fly(String(give.keys()[0]))
 	_pause_for(&"catch_eat", 1.1)
 	play._sound(&"throw")
 	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
 	_refresh_bar()
-	if _meter >= need:
-		await _end("full")
-	else:
+	if meter < need:
 		play.hud.toast(tr("Not enough of its favourite goods: it is still hungry."))
 
 
@@ -474,6 +480,12 @@ func _end(how: String) -> void:
 	if _busy:
 		return
 	_busy = true
+	if meter != null and is_instance_valid(meter):  # (D1139: the visit is over: its meter goes with it)
+		var m := meter
+		Later.after(self, 1.2 if how == "full" else 0.3).connect(func() -> void:
+			if is_instance_valid(m):
+				m.queue_free())
+		meter = null
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_end", {"items": _thrown.duplicate(), "how": how,
 		"store": _landed}))
 	_busy = false
@@ -496,23 +508,34 @@ func _end(how: String) -> void:
 					break
 				giant.play_action(StringName(act))
 				await get_tree().create_timer(data.happy_seconds).timeout
-			play.notify("giant", tr("%s ate its fill and goes home happy.") % g_name)
+			play.notify("giant", tr("%s ate its fill in time and goes home happy.") % g_name)
 			var got: Array = r.data.get("got", [])  # (its reward once it is gone: its going is seen first, D1137)
-			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got, g_name))
+			var pack: String = String(r.data.get("pack", "grand"))
+			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got, g_name, pack))
 		"defended":
 			if giant != null and is_instance_valid(giant):
 				giant.play_action(data.bow_action)
 				await get_tree().create_timer(1.6).timeout
 			play.notify("giant", tr("%s saw how well the town is guarded, bowed and went home.") % g_name)
 			var got2: Array = r.data.get("got", [])
-			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got2, g_name))
-		"rampage":
+			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got2, g_name, "normal"))
+		"timeout":  # (D1139: its time up: almost full, it waves and goes (the fine pack); less, it is cross (normal))
+			var pack2: String = String(r.data.get("pack", "normal"))
+			var got3: Array = r.data.get("got", [])
 			var n: int = 0
 			for store: Variant in (r.data.get("lost", {}) as Dictionary):
 				for k: Variant in (r.data.lost[store] as Dictionary):
 					n += int(r.data.lost[store][k])
-			play.notify("giant", tr("%s grew tired of waiting and knocked the stalls about: %d goods lost.") % [g_name, n])
-			play._sound(&"knock")
+			if pack2 == "fine":
+				if giant != null and is_instance_valid(giant):
+					giant.play_action(&"wave")
+				play.notify("giant", tr("%s was almost full when its time ran out: it goes, content enough.") % g_name)
+			elif n > 0:
+				play.notify("giant", tr("%s was still hungry when its time ran out and knocked the stalls about: %d goods lost.") % [g_name, n])
+				play._sound(&"knock")
+			else:
+				play.notify("giant", tr("%s was still hungry when its time ran out and went away.") % g_name)
+			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got3, g_name, pack2))
 	_leave()
 
 
@@ -552,11 +575,13 @@ func _clear() -> void:
 	bar = null
 
 
-## The reward in the reward pack's card (its money, its goods).
-func _reward_pack(got: Array, g_name: String) -> void:
+## The reward in the reward pack's card (its money, its goods), in the pack's colour (D1139: grand pink in time, fine
+## blue almost, normal yellow otherwise).
+func _reward_pack(got: Array, g_name: String, pack: String = "grand") -> void:
 	var card := PackCard.new()
-	card.pack = "grand" if int(GiantRules.tonight(play.game).get("strength", 1)) == 2 else "fine"
-	card.subtitle = tr("%s is full and happy") % g_name
+	card.pack = pack
+	card.subtitle = {"grand": tr("%s is full and happy"), "fine": tr("%s was almost full"),
+		"normal": tr("%s went away hungry")}.get(pack, tr("%s is full and happy")) % g_name
 	var items: Dictionary = {}
 	for e: Variant in got:
 		var c: Array = e
@@ -857,3 +882,195 @@ func _pause_for(act: StringName, seconds: float) -> void:
 			_walk_to(_centre)
 		elif phase == Phase.CENTRE:
 			g.play_action(data.centre_action))
+
+
+# --- D1139: eating in its time, the time limit, smashed buildings ---------------------------------------------------------
+
+## The goods it caught, eaten one by one (EventsConfig.giant_eat_seconds each): the bar fills as it chews; the last
+## eaten with the meter full, the visit ends (in time: the grand pack).
+func _eat(delta: float) -> void:
+	if _queue.is_empty() or (phase != Phase.WALK and phase != Phase.CENTRE) or play.game.giant.is_empty():
+		return
+	_eat_in -= delta
+	if _eat_in > 0.0:
+		return
+	_eat_in = ThiefRules.config().giant_eat_seconds
+	var id: String = _queue.pop_front()
+	_meter += GiantRules.fill_of(data, id)
+	play._sound(&"munch")
+	_refresh_bar()
+	if _meter >= float(play.game.giant.get("need", INF)):
+		_queue.clear()
+		_end("full")
+
+
+## Its time is up: what it ate (and what it was still chewing) decides: almost full, the fine pack; less, a last
+## smash of the buildings near it (its night's cap) and the normal pack.
+func _time_up() -> void:
+	for q: String in _queue:
+		_meter += GiantRules.fill_of(data, q)
+	_queue.clear()
+	var share: float = _meter / maxf(float(play.game.giant.get("need", 1.0)), 0.001)
+	if share < ThiefRules.config().giant_almost and not data.never_loss:
+		for _i: int in 3:  # (the rules stop it at its cap)
+			if not await _smash_near(true):
+				break
+	await _end("timeout")
+
+
+## A hungry giant (under half full) smashes a building it walks into (within giant_smash_reach): giant_smash, its cap
+## a night; never in a shrine's or temple's circle. `anywhere`: at its time-up, the nearest one whatever the distance
+## (within twice the reach). True when one was smashed.
+func _smash_near(anywhere: bool = false) -> bool:
+	if _smashing or giant == null or play.game.giant.is_empty():
+		return false
+	if not anywhere and _meter / maxf(float(play.game.giant.get("need", 1.0)), 0.001) >= 0.5:
+		return false
+	var market := _market()
+	if market == null or market.layout == null:
+		return false
+	var reach: float = ThiefRules.config().giant_smash_reach * (2.0 if anywhere else 1.0) * _grow
+	var best: BuildingSlot = null
+	var best_d: float = INF
+	for b: BuildingSlot in market.layout.buildings:
+		var id := String(b.id)
+		if not play.game.lots.has(id) or play.game.damaged.has(id) or GiantRules.safe(play.game, id):
+			continue
+		var d: float = Vector2(b.position.x, b.position.z).distance_to(Vector2(giant.position.x, giant.position.z))
+		if d < reach and d < best_d:
+			best_d = d
+			best = b
+	if best == null:
+		return false
+	_smashing = true
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_smash", {"store": String(best.id)}))
+	_smashing = false
+	if not r.accepted:
+		if r.error == &"too_many":
+			_smash_in = 9999.0  # (its cap tonight: no more)
+		return false
+	if giant != null and is_instance_valid(giant):
+		giant.face_point = best.position
+		_pause_for(&"pushed_back", 0.9)
+	_shake(0.14)
+	play._sound(&"knock")
+	if market.visitors != null:  # (its line gives up and goes)
+		market.visitors.close_line(String(best.id))
+	var where: String = String(play._place_names().get(String(best.id), tr(best.display_name)))
+	var at: String = String(best.id)
+	play.notify("giant", tr("%s smashed %s! Repair it to open it again.") % [tr(data.display_name), where],
+		func() -> void: play.open_repair(at))
+	_sync_wrecks()
+	return true
+
+
+## Each smashed building, broken: leaning, sunk a little, darkened planks strewn round it, a wisp of dust, and a saw
+## marker over it (click: repair); repaired, it stands again.
+func _sync_wrecks() -> void:
+	var market := _market()
+	if market == null or market.world == null:
+		return
+	for lot: Variant in _wrecks.keys():
+		var w := _wrecks[lot] as Node3D
+		if not play.game.damaged.has(String(lot)) or w == null or not is_instance_valid(w):
+			if w != null and is_instance_valid(w):
+				var house := w.get_parent() as Node3D
+				if house != null and house.has_meta(&"wreck_basis"):
+					house.basis = house.get_meta(&"wreck_basis")
+					house.position.y = float(house.get_meta(&"wreck_y"))
+					house.remove_meta(&"wreck_basis")
+				w.queue_free()
+			_wrecks.erase(lot)
+	for lot: Variant in play.game.damaged:
+		if _wrecks.has(lot):
+			continue
+		var house := market.world.nodes.get(String(lot)) as Node3D
+		if house == null or not is_instance_valid(house):
+			continue
+		_wrecks[lot] = _wreck(house, String(lot))
+
+
+func _wreck(house: Node3D, lot: String) -> Node3D:
+	if not house.has_meta(&"wreck_basis"):
+		house.set_meta(&"wreck_basis", house.basis)
+		house.set_meta(&"wreck_y", house.position.y)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(lot)
+	house.basis = house.basis * Basis(Vector3(0, 0, 1), deg_to_rad(rng.randf_range(9.0, 12.0) * (1.0 if rng.randf() < 0.5 else -1.0)))
+	house.position.y = float(house.get_meta(&"wreck_y")) - 0.35
+	var w := Node3D.new()
+	w.name = "Wreck"
+	house.add_child(w)
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.32, 0.24, 0.18)
+	for i: int in 18:  # (broken planks and roof boards strewn round it)
+		var plank := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(rng.randf_range(0.8, 2.0), 0.08, rng.randf_range(0.15, 0.3))
+		box.material = wood
+		plank.mesh = box
+		var a: float = rng.randf() * TAU
+		var d: float = rng.randf_range(1.2, 3.2)
+		plank.position = Vector3(cos(a) * d, 0.05 + rng.randf() * 0.25, sin(a) * d)
+		plank.rotation = Vector3(rng.randf_range(-0.6, 0.6), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))
+		w.add_child(plank)
+	var dust := CPUParticles3D.new()  # (a slow wisp of dust)
+	dust.amount = 18
+	dust.lifetime = 3.0
+	dust.direction = Vector3.UP
+	dust.spread = 25.0
+	dust.initial_velocity_min = 0.2
+	dust.initial_velocity_max = 0.5
+	dust.gravity = Vector3.ZERO
+	dust.scale_amount_min = 0.4
+	dust.scale_amount_max = 0.9
+	var puff := SphereMesh.new()
+	puff.radius = 0.5
+	puff.height = 1.0
+	var dm := StandardMaterial3D.new()
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dm.albedo_color = Color(0.55, 0.5, 0.45, 0.25)
+	puff.material = dm
+	dust.mesh = puff
+	dust.position = Vector3(0, 1.0, 0)
+	w.add_child(dust)
+	var mark := Node3D.new()  # (a red round sign with the saw over it: it wants repairing)
+	mark.position = Vector3(0, 5.0, 0)
+	w.add_child(mark)
+	var disc := Sprite3D.new()
+	disc.texture = _disc_texture()
+	disc.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	disc.no_depth_test = true
+	disc.render_priority = 3
+	disc.pixel_size = 0.012
+	mark.add_child(disc)
+	var saw := Sprite3D.new()
+	saw.texture = Icons.line_texture("saw")
+	saw.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	saw.no_depth_test = true
+	saw.render_priority = 4
+	saw.pixel_size = 0.012
+	mark.add_child(saw)
+	var tw := mark.create_tween().set_loops()
+	tw.tween_property(mark, "position:y", 5.4, 0.8).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(mark, "position:y", 5.0, 0.8).set_trans(Tween.TRANS_SINE)
+	return w
+
+
+static var _disc: ImageTexture
+
+
+## A red disc with a warm rim (the smashed building's sign under its saw).
+static func _disc_texture() -> ImageTexture:
+	if _disc != null:
+		return _disc
+	var n: int = 96
+	var img := Image.create_empty(n, n, false, Image.FORMAT_RGBA8)
+	for y: int in n:
+		for x: int in n:
+			var d: float = Vector2(x - n * 0.5 + 0.5, y - n * 0.5 + 0.5).length()
+			if d <= n * 0.5 - 1:
+				img.set_pixel(x, y, Color(1.0, 0.82, 0.55) if d > n * 0.5 - 6 else Color(0.82, 0.24, 0.2, 0.95))
+	_disc = ImageTexture.create_from_image(img)
+	return _disc

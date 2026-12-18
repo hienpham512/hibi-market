@@ -198,8 +198,8 @@ msgstr "Chợ %s"
 msgid "%s ago"
 msgstr "%s trước"
 
-msgid "%s ate its fill and goes home happy."
-msgstr "%s đã ăn no và vui vẻ về nhà."
+msgid "%s ate its fill in time and goes home happy."
+msgstr "%s đã ăn no kịp giờ và vui vẻ về nhà."
 
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"
@@ -209,9 +209,6 @@ msgstr "%s đến cửa hàng nhập khẩu và hỏi mua %d %s"
 
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s đã bắt được %s! Túi của nó ở %s."
-
-msgid "%s drifted away, still hungry."
-msgstr "%s đã trôi đi, vẫn còn đói."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
@@ -227,9 +224,6 @@ msgstr "%s từ %s"
 
 msgid "%s gave %s their request."
 msgstr "%s đã giao yêu cầu cho %s."
-
-msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
-msgstr "%s chờ mãi chán nên làm đổ các quầy hàng: mất %d món hàng."
 
 msgid "%s has a new story chapter"
 msgstr "%s có chương truyện mới"
@@ -284,6 +278,9 @@ msgstr "%s đã sẵn sàng để nhận"
 
 msgid "%s is ready to finish on the island"
 msgstr "%s trên đảo đã sẵn sàng hoàn thành"
+
+msgid "%s is repaired and open again."
+msgstr "%s đã được sửa xong và mở cửa lại."
 
 msgid "%s is restored!"
 msgstr "%s đã được phục hồi!"
@@ -363,6 +360,12 @@ msgstr "Hạt giống %s"
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
 
+msgid "%s smashed %s! Repair it to open it again."
+msgstr "%s đã đập phá %s! Sửa lại để mở cửa lại."
+
+msgid "%s smashed it. It sells nothing and houses no one until it is repaired."
+msgstr "%s đã đập phá nơi này. Không bán gì và không ai ở được cho đến khi sửa xong."
+
 msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
 msgstr "%s đã tiêu hết %s được phép dùng để tăng tốc trong 24 phút qua. Đơn hàng có thể chờ đến khi giới hạn trống lại, hoặc nâng nó trên thẻ của họ."
 
@@ -380,6 +383,21 @@ msgstr "%s đã nhận đơn của %s."
 
 msgid "%s unlock at town level %d (yours is %d): level up first."
 msgstr "%s mở ở cấp thị trấn %d (bạn đang %d): hãy lên cấp trước."
+
+msgid "%s was almost full"
+msgstr "%s gần no"
+
+msgid "%s was almost full when its time ran out: it goes, content enough."
+msgstr "Khi hết giờ, %s đã gần no: nó rời đi, khá hài lòng."
+
+msgid "%s was still hungry when its time ran out and knocked the stalls about: %d goods lost."
+msgstr "Hết giờ mà %s vẫn còn đói nên làm đổ các quầy hàng: mất %d món hàng."
+
+msgid "%s was still hungry when its time ran out and went away."
+msgstr "Hết giờ mà %s vẫn còn đói và bỏ đi."
+
+msgid "%s went away hungry"
+msgstr "%s bỏ đi khi còn đói"
 
 msgid "%s · %s"
 msgstr "%s · %s"
@@ -590,6 +608,9 @@ msgstr "Một căn phòng có nội thất"
 
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "Người giúp hái lượm sẽ hái thay bạn, mỗi lần tìm được đều được tính: Nhân viên, giao việc Hái lượm cho một người giúp trang trại (từ cấp thị trấn 8)."
+
+msgid "A giant spirit"
+msgstr "Một yêu quái khổng lồ"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Quà cho chương này: %s, đã ở trong kho."
@@ -7170,6 +7191,12 @@ msgstr "Đang thuê"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "Đang thuê: %s mỗi ngày, trả lúc nửa đêm."
 
+msgid "Repair"
+msgstr "Sửa"
+
+msgid "Repair %s"
+msgstr "Sửa %s"
+
 msgid "Replace"
 msgstr "Thay"
 
@@ -7484,9 +7511,6 @@ msgstr "Cây con chờ trong kho: trồng chúng bằng Xây dựng (Đặt…).
 
 msgid "Sardine"
 msgstr "Cá mòi"
-
-msgid "Satisfied %d%%"
-msgstr "Hài lòng %d%%"
 
 msgid "Save"
 msgstr "Lưu"

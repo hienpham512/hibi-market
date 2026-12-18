@@ -198,8 +198,8 @@ msgstr "Рынок %s"
 msgid "%s ago"
 msgstr "%s назад"
 
-msgid "%s ate its fill and goes home happy."
-msgstr "%s наелся досыта и довольный ушёл домой."
+msgid "%s ate its fill in time and goes home happy."
+msgstr "%s вовремя наелся досыта и довольный ушёл домой."
 
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
@@ -209,9 +209,6 @@ msgstr "%s пришёл в лавку привозных товаров и пр�
 
 msgid "%s caught the %s! Its bag is at %s."
 msgstr "%s поймал(а): %s! Мешок ждёт: %s."
-
-msgid "%s drifted away, still hungry."
-msgstr "%s уплыл прочь, всё ещё голодный."
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s что-то обронил: %s. Оно светится там, где упало."
@@ -227,9 +224,6 @@ msgstr "%s с %s"
 
 msgid "%s gave %s their request."
 msgstr "%s отдал(а) просьбу: %s."
-
-msgid "%s grew tired of waiting and knocked the stalls about: %d goods lost."
-msgstr "%s устал ждать и разворошил лавки: потеряно товаров: %d."
 
 msgid "%s has a new story chapter"
 msgstr "У %s новая глава истории"
@@ -284,6 +278,9 @@ msgstr "%s: можно забрать"
 
 msgid "%s is ready to finish on the island"
 msgstr "%s на острове можно завершить"
+
+msgid "%s is repaired and open again."
+msgstr "%s отремонтирован и снова открыт."
 
 msgid "%s is restored!"
 msgstr "%s восстановлен!"
@@ -363,6 +360,12 @@ msgstr "Семена: %s"
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
 
+msgid "%s smashed %s! Repair it to open it again."
+msgstr "%s разрушил: %s! Отремонтируйте, чтобы снова открыть."
+
+msgid "%s smashed it. It sells nothing and houses no one until it is repaired."
+msgstr "Это разрушил %s. Здесь ничего не продают и никто не живёт, пока не отремонтируете."
+
 msgid "%s spent the %s allowed for rushing in the last 24 minutes. Orders may wait until the limit frees up, or raise it on their card."
 msgstr "%s потратил(а) %s, разрешённые на ускорения за последние 24 минуты. Заказы могут подождать, пока лимит освободится, или поднимите его в карточке."
 
@@ -380,6 +383,21 @@ msgstr "%s принял заказ от %s."
 
 msgid "%s unlock at town level %d (yours is %d): level up first."
 msgstr "%s: открываются на уровне города %d (у вас %d): сначала повысьте уровень."
+
+msgid "%s was almost full"
+msgstr "%s почти наелся"
+
+msgid "%s was almost full when its time ran out: it goes, content enough."
+msgstr "Когда время вышло, %s почти наелся: уходит довольный."
+
+msgid "%s was still hungry when its time ran out and knocked the stalls about: %d goods lost."
+msgstr "Когда время вышло, %s был всё ещё голоден и разворошил лавки: потеряно товаров: %d."
+
+msgid "%s was still hungry when its time ran out and went away."
+msgstr "Когда время вышло, %s был всё ещё голоден и ушёл."
+
+msgid "%s went away hungry"
+msgstr "%s ушёл голодным"
 
 msgid "%s · %s"
 msgstr "%s · %s"
@@ -590,6 +608,9 @@ msgstr "Обставленная комната"
 
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "Помощник-сборщик собирает за вас, и каждая находка засчитывается: Персонал, помощник фермы на работе «Сбор» (с уровня города 8)."
+
+msgid "A giant spirit"
+msgstr "Дух-великан"
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Подарок к этой главе: %s, на вашем складе."
@@ -7170,6 +7191,12 @@ msgstr "В аренде"
 msgid "Rented: %s a day, paid at midnight."
 msgstr "В аренде: %s в день, оплата в полночь."
 
+msgid "Repair"
+msgstr "Ремонт"
+
+msgid "Repair %s"
+msgstr "Ремонт: %s"
+
 msgid "Replace"
 msgstr "Заменить"
 
@@ -7484,9 +7511,6 @@ msgstr "Саженцы ждут на складе: сажайте их чере�
 
 msgid "Sardine"
 msgstr "Сардина"
-
-msgid "Satisfied %d%%"
-msgstr "Сытость %d%%"
 
 msgid "Save"
 msgstr "Сохранить"

@@ -11430,3 +11430,31 @@ night at a random time".
 - Its window now starts anywhere in the night, at random: 19:00–22:30 or, after midnight, 00:00–03:30 of the game day
   (EventsConfig.giant_early_hours), each night seeded (the forecast shows it). The dusk notice tells of a giant coming
   after midnight too. Tests: test_every_night_at_a_random_time.
+
+## D1139 — Feeding takes longer; a time limit with three packs; giants smash buildings to repair; a better meter (18 Dec 2026)
+The owner: "feeding fills too fast: make it longer; a time-out for the giant to disappear: in time the grand pink
+reward, almost the blue, not the yellow; the giant comes to the market and destroys shops and buildings, which the
+player repairs to work again; make the feeding bar look more professional".
+- Slower: every giant 3.75× as hungry (Daidarabotchi 24 → 90), favourites ×2 (was ×3), and each good caught is eaten
+  in its time (0.7 s each, giant_eat_seconds): the meter fills as it chews, Feed included.
+- Its time: 150 s (calm ×1.2, strong ×0.85; game.giant.until); it walks in from the edge in about 35 s whatever the
+  distance (giant_walk_in). Full in time: the grand (pink) pack. Time up at 60% or more (giant_almost): it waves and
+  goes, the fine (blue) pack. Less: the normal (yellow) pack, the old capped loss of shelf goods, and a last smash.
+  Packs: coins (300 + 30 × level) × 1/2/3 and kokorozuke 0/10/25/60, by strength; the giant's own gifts, rolls by the
+  pack (giant_end "timeout" replaces "rampage", which stays as its old name). No skill point or land deed in a giant's
+  pack (those stay the day's grand pack's).
+- Smashing: a giant under half full smashes a building it walks into (4.5 m), up to 1 / 2 / 3 a night (calm, normal,
+  strong); at its time-up, the nearest within 9 m (giant_smash). Never one in a shrine's or temple's circle, never
+  Bakekujira. A smashed building (game.damaged) sells nothing (the sell rule refuses, customers don't choose it, its
+  line gives up and goes) and a smashed home houses no one. It leans and sinks, planks strewn round it, dust rising, a
+  red sign with a saw over it; clicking it opens its repair (150 coins, 3 planks, 2 nails a level; giant_repair):
+  it stands again.
+- The meter (GiantMeter, a SubViewport panel on a sprite): the giant's name, a coloured strength chip, a countdown
+  (red under 20 s), a rounded glossy bar red → amber → green with its percent, a blue mark at 60% (the fine pack) and a
+  pink one at the end (the grand pack); it replaces the giant's name plate and goes when the visit ends.
+- Seen in the owner's town with saving off (tools/smoke/d1139_timeout_smash.gd): a strong-night giant half fed smashed
+  three buildings, the yellow pack, the wrecks and the repair card.
+
+## D1140 — No push back when a good is thrown (18 Dec 2026)
+The owner: "no push back when throwing stuff at the giant". It catches and eats where it stands; only the temple bell
+pushes it.

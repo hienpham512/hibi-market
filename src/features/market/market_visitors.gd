@@ -511,6 +511,16 @@ func line_length(store: String) -> int:
 
 
 ## The first in line is served (by the player or a seller): false if nobody is ready at the counter.
+## D1139: a building smashed by a giant: everyone waiting in its line gives up and goes.
+func close_line(store: String) -> void:
+	var line: Array = queues.get(store, [])
+	for c: Variant in line.duplicate():
+		if is_instance_valid(c) and walking.has(c):
+			(c as MarketCharacter).leaving = true
+			_leave_soon(c)
+	queues.erase(store)
+
+
 func serve(store: String) -> bool:
 	var line: Array = queues.get(store, [])
 	if line.is_empty():
@@ -545,7 +555,7 @@ func serve(store: String) -> bool:
 ## places too"): whether a place has something to sell now: a stall that makes its goods (a restaurant, the umbrella
 ## shop…) enough materials for at least one; any other its shelf not empty.
 func sellable(store: String) -> bool:
-	if market.game == null or not market.game.giant.is_empty():  # (D1126: a giant in the market: sales pause)
+	if market.game == null or not market.game.giant.is_empty() or market.game.damaged.has(store):  # (D1126, D1139)
 		return false
 	var t: TownBuildingData = market.game.lot_type(StringName(store))
 	if t != null and StallKitchen.is_kitchen(market.game, t.id):

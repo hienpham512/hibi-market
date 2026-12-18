@@ -43,3 +43,22 @@ extends Resource
 @export var bell_push: float = 6.0
 @export var bell_stun: float = 4.0
 @export var bell_cooldown: int = 120
+
+## D1139 (the owner: "feeding fills too fast: make it longer; a time-out for the giant to disappear: in time the grand
+## (pink) pack, almost the fine (blue) one, not the normal (yellow) one; the giant destroys shops and buildings, which
+## must be repaired to work again"):
+## the visit's time (real seconds; calm nights a little longer, strong ones shorter), the share that counts as "almost",
+## how long it takes to eat one good, the buildings it may smash (calm, normal, strong) and how near, and a repair's
+## price for each level of the building.
+@export var giant_time_limit: int = 150
+@export var giant_time_scale: Vector3 = Vector3(1.2, 1.0, 0.85)
+@export var giant_almost: float = 0.6
+@export var giant_eat_seconds: float = 0.7
+## How long its walk from the market's edge to its middle takes (real seconds), whatever the distance: its time is
+## mostly for feeding it.
+@export var giant_walk_in: float = 35.0
+@export var giant_smash_caps: Vector3i = Vector3i(1, 2, 3)
+@export var giant_smash_reach: float = 4.5
+@export var repair_coins: int = 150
+@export var repair_planks: int = 3
+@export var repair_nails: int = 2
