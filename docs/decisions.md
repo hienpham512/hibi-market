@@ -11009,3 +11009,14 @@ batter. Re-rendered (docs/screenshots/d1106_taiyaki.png, local). Tests pass.
 The owner (the list full of "Hiro bought golden rice seeds in Tama's rare corner: −4"): "no longer need this
 notification". _buy_rare_seeds (D1103, D1104) buys quietly: only the "+3" float over the plot; its text left the
 translations. The ones already listed are not saved: gone at the next start.
+
+## D1108 — A shop can be paused from Setup (18 Dec 2026)
+The owner: "make the shop can be paused in setup, then the player can pause the shop selling and stock". A switch
+"Pause this shop" on top of a shop's Setup tab (Ingredients for a food stall), under its name. Paused (saved,
+`GameState.shop_paused`, store -> true; request `set_shop_paused {store, on}`):
+- no customer picks it (MarketVisitors.sellable is false) and `sell` refuses with `paused` (anyone already in its
+  line leaves without buying);
+- its sellers put nothing out: `_helpers_restock` skips it and `stock` with `by` refuses with `paused`;
+- nothing is sold there while the game is closed (`away_sales` skips it).
+The goods already on the shelf stay there, and the player can still change the setup and put goods out by hand.
+Turning the switch off lets it sell and restock again at once.

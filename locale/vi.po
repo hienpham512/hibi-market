@@ -6345,6 +6345,15 @@ msgstr "Dán (V)"
 msgid "Paths"
 msgstr "Đường đi"
 
+msgid "Pause this shop"
+msgstr "Tạm nghỉ cửa hàng này"
+
+msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
+msgstr "Tạm nghỉ: không ai mua ở đây và người bán không bày thêm hàng. Hàng trên kệ vẫn giữ nguyên."
+
+msgid "Paused: not selling or restocking"
+msgstr "Tạm nghỉ: không bán, không bày thêm"
+
 msgid "Pay and keep"
 msgstr "Trả tiền và giữ"
 

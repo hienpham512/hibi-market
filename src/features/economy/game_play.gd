@@ -1546,7 +1546,7 @@ func _helpers_restock() -> void:
 	if market == null or market.layout == null or game.market_open_at <= 0:
 		return  # (sellers put the setup out while the market is open; it goes back to the storehouse at the close)
 	for slot: BuildingSlot in market.layout.buildings:
-		if not slot.in_menu:
+		if not slot.in_menu or game.shop_paused.has(String(slot.id)):  # (D1108: a paused shop's sellers rest)
 			continue
 		var sellers: Array[String] = game.sellers_at(String(slot.id))
 		if sellers.is_empty():
@@ -4220,10 +4220,12 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	if cooks:  # (D416: a food stall's shelf holds the ingredients; its dishes are made as they are bought)
 		w.tabs.append(["shop", tr("Ingredients"), func(win: CatalogWindow) -> void:
 			_stall_name_row(win, slot)
+			_shop_pause_row(win, slot)
 			_fill_stall_ingredients(win, p, slot)])
 	else:
 		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void:
 			_stall_name_row(win, slot)
+			_shop_pause_row(win, slot)
 			_fill_stall_stock(win, p, slot)
 			_seller_swap_row(win, slot)])
 	var staff_store: String = String(slot.id)
@@ -5445,6 +5447,30 @@ func _seller_swap_row(w: CatalogWindow, slot: BuildingSlot) -> void:
 	line.add_child(sw)
 	w.row(line)
 	w.note(tr("On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."))
+
+
+## D1108 (the owner: "the shop can be paused in setup, then the player can pause the shop's selling and stock"): a
+## switch on top of Setup (Ingredients for a food stall). Paused: no customer buys there and its sellers put nothing out;
+## the goods on the shelf stay, and the setup can still be changed.
+func _shop_pause_row(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var paused: bool = game.shop_paused.has(store)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 10)
+	var sw := CheckButton.new()
+	sw.text = tr("Pause this shop")
+	sw.button_pressed = paused
+	sw.focus_mode = Control.FOCUS_NONE
+	sw.tooltip_text = tr("Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay.")
+	sw.toggled.connect(func(on: bool) -> void:
+		var r: BackendResult = await ask(&"set_shop_paused", {"store": store, "on": on})
+		if r.accepted:
+			_sound(&"pop")
+		_refresh_window())
+	line.add_child(sw)
+	if paused:
+		line.add_child(_plain(tr("Paused: not selling or restocking"), 11, UiStyle.ERROR))
+	w.row(line)
 
 
 func _set_plan(slot: BuildingSlot, plan: Array) -> void:

@@ -6345,6 +6345,15 @@ msgstr "붙여넣기 (V)"
 msgid "Paths"
 msgstr "길"
 
+msgid "Pause this shop"
+msgstr "이 가게 잠시 쉬기"
+
+msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
+msgstr "휴업 중: 여기서는 아무도 사지 않고 점원도 물건을 채우지 않아요. 선반의 물건은 그대로 남아요."
+
+msgid "Paused: not selling or restocking"
+msgstr "휴업 중: 판매·보충 없음"
+
 msgid "Pay and keep"
 msgstr "결제하고 저장"
 

@@ -1,5 +1,10 @@
 # HANDOFF — start here
 
+## 18 Dec, later (D1108, branch `feature/shop-pause`, not committed, merged or pushed)
+- A shop can be paused from its Setup tab (Ingredients for food stalls): no selling (live or while away) and no
+  restocking by its sellers; the shelf stays. See docs/progress/shop-pause.md. Parse-checked only; tests not run
+  (standing instruction), including the new test in tests/unit/test_market_day.gd.
+
 ## 18 Dec (D1091-D1107; `feature/grass-colour` merged to main and pushed at D1107, merge 813aab40)
 Everything up to D1107 is on main and on origin. The owner played on their new game (Town level 9, Vietnamese) and sent
 fixes one by one (each a D-number in docs/decisions.md):

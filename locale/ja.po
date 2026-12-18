@@ -6345,6 +6345,15 @@ msgstr "貼り付け (V)"
 msgid "Paths"
 msgstr "道"
 
+msgid "Pause this shop"
+msgstr "この店を休む"
+
+msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
+msgstr "休業中：ここでは誰も買わず、売り子も品出ししません。棚の品はそのまま残ります。"
+
+msgid "Paused: not selling or restocking"
+msgstr "休業中：販売・補充なし"
+
 msgid "Pay and keep"
 msgstr "支払って確定"
 
