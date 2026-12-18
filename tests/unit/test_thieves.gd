@@ -188,3 +188,33 @@ func test_guard_posts() -> void:  # (D1122)
 	game.market_pieces.remove_at(1)  # (the post sold: its guards back at the bansho)
 	assert_eq(ThiefRules.post_of(game, "guard:p9"), "f1", "a post that is gone: the bansho")
 	_teardown()
+
+
+func test_away_theft_waits_for_the_player() -> void:  # (D1123)
+	_setup()
+	_due("pickpocket")
+	_ask(&"thief_come", {"store": "vegetable"})
+	assert_true(_ask(&"thief_steal", {"away": true}).accepted, "stolen while the player is elsewhere")
+	var kind: ThiefData = ThiefRules.kind_of("pickpocket")
+	assert_eq(int(game.thief.until) - game.now(), kind.time_limit + ThiefRules.AWAY_WAIT, "it waits for the player")
+	clock.time += 50
+	assert_true(_ask(&"thief_arrive").accepted, "the player arrives")
+	assert_eq(int(game.thief.until) - game.now(), kind.time_limit, "the chase's own time from now")
+	assert_eq(_ask(&"thief_arrive").error, &"bad_request", "once")
+	_teardown()
+
+
+func test_away_guards_cover_the_stall() -> void:  # (D1123)
+	_setup()
+	game.coins = 50000
+	game.market_pieces.append({"uid": "vegetable", "id": "vegetable_stall", "x": 30, "z": 33, "turn": 0, "bp": false, "paid": 0})
+	game.market_pieces.append({"uid": "fish", "id": "fishmonger", "x": 90, "z": 90, "turn": 0, "bp": false, "paid": 0})
+	_ask(&"hire_staff", {"who": "e02_guard_b"})
+	assert_eq(ThiefRules.covering_guards(game, "vegetable"), ["e02_guard_b"] as Array[String], "the bansho's guard covers a stall near it")
+	assert_true(ThiefRules.covering_guards(game, "fish").is_empty(), "not one far off")
+	_due("pickpocket")
+	game.stock["fish"] = {"daikon": 5}
+	_ask(&"thief_come", {"store": "fish"})
+	_ask(&"thief_steal", {"away": true})
+	assert_eq(_ask(&"thief_caught", {"by": ["e02_guard_b"], "away": true}).error, &"bad_request", "no guard covers that stall")
+	_teardown()

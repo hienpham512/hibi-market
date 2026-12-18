@@ -783,6 +783,9 @@ msgstr "Ấm trà rót và phục vụ trong chớp mắt."
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Có trộm đang lấy đồ ở %s! Bắt nó!"
 
+msgid "A thief is stealing from %s! Go to the market and catch them!"
+msgstr "Có trộm đang lấy đồ ở %s! Hãy đến chợ bắt nó!"
+
 msgid "A thousand sold"
 msgstr "Bán được một nghìn"
 
@@ -10007,6 +10010,9 @@ msgstr "một ngày mới"
 
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"
+
+msgid "a stall"
+msgstr "một quầy hàng"
 
 msgid "about %d s"
 msgstr "khoảng %d giây"

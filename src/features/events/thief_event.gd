@@ -45,6 +45,11 @@ const GUARD_PATROL: GDScript = preload("res://src/features/events/guard_patrol.g
 var patrol: RefCounted
 ## A thief sent from the F8 panel (debug builds): comes at the next tick, at any hour.
 var debug_sent: bool = false
+## D1123: the thief this session started (its "since"): a record from another session is stale (the game was closed).
+var _session_since: int = -1
+## D1123: the notice clicked from elsewhere: the camera finds the thief once it is back in the market.
+var _focus_on_spawn: bool = false
+const AWAY_GUARD_SECONDS: float = 6.0
 
 
 func _ready() -> void:
@@ -71,15 +76,13 @@ func _process(delta: float) -> void:
 func send_now(kind_id: String) -> String:
 	if not OS.is_debug_build() or play == null:
 		return "Debug builds only."
-	if play.places.current != &"market":
-		return "Go to the market first."
 	await _tidy_stale()
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_debug", {"kind": kind_id}))
 	if not r.accepted:
 		return "A thief is already here." if r.error == &"busy" else "Could not send it."
 	debug_sent = true
 	_tick = 0.0
-	return "Sent: it comes to a stocked stall."
+	return "Sent: it comes to a stocked stall." if play.places.current == &"market" else "Sent: it robs a stall while you are away."
 
 
 ## D1121: a thief on record with none in the world is left from before (the game closed or the scene changed
@@ -87,6 +90,8 @@ func send_now(kind_id: String) -> String:
 ## It blocked every thief ("busy") on the owner's save.
 func _tidy_stale() -> bool:
 	if play.game.thief.is_empty() or thief != null or phase != Phase.NONE:
+		return false
+	if int(play.game.thief.get("since", -2)) == _session_since:  # (D1123: this session's, the player away: not stale)
 		return false
 	_busy = true
 	await Backend.submit(BackendRequest.new(&"thief_tidy", {}))
@@ -100,13 +105,21 @@ func _step() -> void:
 	if await _tidy_stale():
 		return
 	var market := _market()
-	patrol.call(&"sync", market, game, market != null and play.places.current == &"market")  # (D1118)
-	if thief != null and (market == null or play.places.current != &"market"):
-		await _let_go(true)  # (the player left the market: it slips away)
+	var at_market: bool = market != null and play.places.current == &"market"
+	patrol.call(&"sync", market, game, at_market)  # (D1118)
+	if thief != null and not at_market:  # (D1123: the player left: the thief stays on record, shown again on return)
+		_drop_node()
+		return
+	var stolen: bool = not game.thief.is_empty() and int(game.thief.get("until", 0)) > 0
+	if stolen and thief == null:  # (D1123: a theft going on with no thief shown: the player is away, or just back)
+		if game.now() > int(game.thief.until):
+			await _escaped()
+		elif at_market and market.layout != null:
+			await _show_returning(market)
 		return
 	match phase:
 		Phase.NONE:
-			await _maybe_start(market)
+			await _maybe_start(market, at_market)
 		Phase.CHASE:
 			if game.now() > int(game.thief.get("until", 0)):
 				await _escaped()
@@ -116,9 +129,14 @@ func _market() -> MarketBase:
 	return play.places.places.get(&"market") as MarketBase if play.places != null else null
 
 
-func _maybe_start(market: MarketBase) -> void:
+func _maybe_start(market: MarketBase, at_market: bool) -> void:
 	var game: GameState = play.game
-	if market == null or market.layout == null or play.places.current != &"market" or not game.thief.is_empty():
+	if not game.thief.is_empty():
+		return
+	if not at_market:  # (D1123: the player elsewhere: the thief comes all the same)
+		await _away_theft(market)
+		return
+	if market == null or market.layout == null:
 		return
 	if not ThiefRules.open_now(game) and not debug_sent:
 		return
@@ -139,6 +157,7 @@ func _maybe_start(market: MarketBase) -> void:
 	debug_sent = false
 	if not r.accepted:
 		return
+	_session_since = int(r.data.since)
 	kind = ThiefRules.kind_of(String(r.data.kind))
 	data = load("res://data/characters/%s.tres" % String(kind.character)) as CastCharacterData if kind != null else null
 	if data == null:
@@ -150,6 +169,28 @@ func _maybe_start(market: MarketBase) -> void:
 
 func _spawn(market: MarketBase) -> void:
 	var layout: PlaceLayout = market.layout
+	var front: Vector3 = slot.position + slot.front() * 1.7  # (at its counter)
+	var c: MarketCharacter = _make_thief(market, _street_near(layout, front))
+	c.pace = MarketCharacter.WALK_PACE * 1.3  # (a brisk sneak to the stall)
+	_route(c.position, front)
+	_set_phase(Phase.APPROACH)
+
+
+## A street point 6–12 m from `at` (in from a street nearby, as the customers do); the gate when there is none.
+func _street_near(layout: PlaceLayout, at: Vector3) -> Vector3:
+	var near: Array[Vector2] = []
+	for w: Vector2 in layout.walk_points:
+		var d: float = w.distance_to(Vector2(at.x, at.z))
+		if d > 6.0 and d < 12.0:  # (D1121: near, so the theft comes soon after the alert's plan)
+			near.append(w)
+	if near.is_empty():
+		return layout.gate_point
+	var w2: Vector2 = near[randi() % near.size()]
+	return Vector3(w2.x, 0, w2.y)
+
+
+## The thief's character at `start` in the market (its effects, its dust).
+func _make_thief(market: MarketBase, start: Vector3) -> MarketCharacter:
 	var c := MarketCharacter.new()
 	c.name = "Thief_%s" % kind.id
 	c.model_scene = data.model
@@ -159,17 +200,6 @@ func _spawn(market: MarketBase) -> void:
 	c.pause_seconds = 0.0
 	c.still_face = data.still_face
 	c.shadow_size = 0.42 * data.height_m
-	var front: Vector3 = slot.position + slot.front() * 1.7  # (at its counter)
-	var start: Vector3 = layout.gate_point
-	if not layout.walk_points.is_empty():  # (in from a street nearby, as the customers do)
-		var near: Array[Vector2] = []
-		for w: Vector2 in layout.walk_points:
-			var d: float = w.distance_to(Vector2(front.x, front.z))
-			if d > 6.0 and d < 12.0:  # (D1121: near, so the theft comes soon after the alert's plan)
-				near.append(w)
-		if not near.is_empty():
-			var w2: Vector2 = near[randi() % near.size()]
-			start = Vector3(w2.x, 0, w2.y)
 	c.position = start
 	market.add_child(c)
 	if not data.effects.is_empty():
@@ -177,9 +207,111 @@ func _spawn(market: MarketBase) -> void:
 	thief = c
 	_dust = _make_dust()
 	c.add_child(_dust)
-	c.pace = MarketCharacter.WALK_PACE * 1.3  # (a brisk sneak to the stall)
-	_route(start, front)
-	_set_phase(Phase.APPROACH)
+	var plate: RarityPlate = ThiefRules.event_plate(kind.display_name, ThiefRules.THIEF_PLATE, "盗", data.height_m)  # (D1123)
+	plate.visible = bool(play.game.thief.get("found", true))  # (the tanuki's disguise: no plate until found)
+	c.add_child(plate)
+	return c
+
+
+## D1123: the player is back at the market while a theft goes on: the thief is there, running, near the stall it
+## robbed; its time starts now if it was waiting (thief_arrive). The camera finds it when the notice brought the
+## player here.
+func _show_returning(market: MarketBase) -> void:
+	var game: GameState = play.game
+	kind = ThiefRules.kind_of(String(game.thief.kind))
+	data = load("res://data/characters/%s.tres" % String(kind.character)) as CastCharacterData if kind != null else null
+	slot = market.layout.building(StringName(String(game.thief.store)))
+	if data == null or slot == null:
+		return
+	if bool(game.thief.get("away", false)):
+		_busy = true
+		await Backend.submit(BackendRequest.new(&"thief_arrive", {}))
+		_busy = false
+	if thief != null or game.thief.is_empty():
+		return
+	var c: MarketCharacter = _make_thief(market, _street_near(market.layout, slot.position + slot.front() * 1.7))
+	c.pace = MarketCharacter.WALK_PACE * kind.run_pace
+	_chase_time = 0.0
+	_set_phase(Phase.CHASE)
+	_run_on()
+	if _focus_on_spawn:
+		_focus_on_spawn = false
+		await get_tree().process_frame
+		_look_at_thief()
+
+
+## D1123: a theft while the player is elsewhere: a planned thief robs a stocked stall all the same (it waits for the
+## player a while: ThiefRules.AWAY_WAIT); the notice takes the player to the market. Guards of posts round that stall
+## catch it by themselves a little later.
+func _away_theft(market: MarketBase) -> void:
+	var game: GameState = play.game
+	if not ThiefRules.open_now(game) and not debug_sent:
+		return
+	_busy = true
+	if int(game.thief_day.get("day", -1)) != MarketRules.game_day(game.now()) and not debug_sent:
+		await Backend.submit(BackendRequest.new(&"thief_plan", {}))
+	if ThiefRules.due_index(game) < 0:
+		_busy = false
+		return
+	var stores: Array[String] = []
+	if market != null and market.layout != null:
+		for b: BuildingSlot in market.layout.buildings:
+			if b.in_menu and game.stock_total(b.id) > 0:
+				stores.append(String(b.id))
+	else:
+		for k: Variant in game.stock:
+			if not (game.stock[k] as Dictionary).is_empty():
+				stores.append(String(k))
+	if stores.is_empty():
+		_busy = false
+		return
+	var store: String = stores[randi() % stores.size()]
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_come", {"store": store}))
+	debug_sent = false
+	if not r.accepted:
+		_busy = false
+		return
+	_session_since = int(r.data.since)
+	var st: BackendResult = await Backend.submit(BackendRequest.new(&"thief_steal", {"away": true}))
+	_busy = false
+	if not st.accepted:
+		return
+	var k: ThiefData = ThiefRules.kind_of(String(r.data.kind))
+	var where: String = String(play._place_names().get(store, tr("a stall")))
+	play.notify("thief", tr("A thief is stealing from %s! Go to the market and catch them!") % where, func() -> void: _go_to_thief())
+	play._sound(&"knock")
+	var by: Array[String] = ThiefRules.covering_guards(game, store)
+	if k != null and by.size() >= (2 if k.needs_two_guards else 1):
+		await get_tree().create_timer(AWAY_GUARD_SECONDS).timeout
+		if thief == null and not game.thief.is_empty() and int(game.thief.get("since", -1)) == _session_since:
+			await _away_guard_catch(by)
+
+
+## D1123: the guards of posts round the robbed stall caught the thief while the player was away.
+func _away_guard_catch(by: Array[String]) -> void:
+	var k: ThiefData = ThiefRules.kind_of(String(play.game.thief.kind))
+	_busy = true
+	var r: BackendResult = await play.ask(&"thief_caught", {"by": by, "away": true})
+	_busy = false
+	if not r.accepted:
+		return
+	play._sound(&"fanfare")
+	play._reward_card(r.data.get("got", []), tr("Thief caught!"))
+	var names: Array[String] = []
+	for w: String in by:
+		names.append(play.game.staff_name(w))
+	play.notify("thief", tr("%s caught the %s!") % [", ".join(names), tr(k.display_name) if k != null else ""])
+
+
+## D1123: the player left the market mid-chase: the thief is no longer shown (it stays on record and runs on).
+func _drop_node() -> void:
+	_end_hop()
+	if thief != null and is_instance_valid(thief):
+		thief.queue_free()
+	thief = null
+	_arrow.visible = false
+	_route_end = Vector3.INF
+	_set_phase(Phase.NONE)
 
 
 ## Walks the streets from `a` to `b` (one way: the last point ends it).
@@ -277,7 +409,7 @@ func _steal() -> void:
 		node.add_child(_alarm)
 		_alarm_time = 0.0
 	var where: String = String(play._place_names().get(String(slot.id), tr(slot.display_name)))
-	play.notify("thief", tr("A thief is stealing from %s! Catch them!") % where, func() -> void: _look_at_thief())
+	play.notify("thief", tr("A thief is stealing from %s! Catch them!") % where, func() -> void: _go_to_thief())
 	play._sound(&"knock")
 	_chase_time = 0.0
 	_set_phase(Phase.CHASE)
@@ -376,11 +508,14 @@ static func _arc(a: Vector3, b: Vector3, t: float, lift: float) -> Vector3:
 ## the disguised tanuki until he is found.
 func _show_meter() -> void:
 	var t: Dictionary = play.game.thief
+	var plate := thief.get_node_or_null(^"RarityPlate") as Node3D
+	if plate != null:
+		plate.visible = bool(t.get("found", true))
 	if not bool(t.get("found", true)):
 		_hide_icon()
 		return
 	var left: int = maxi(0, int(t.get("need", 1)) - int(t.get("clicks", 0)))
-	play._marker(thief, "bundle", data.height_m + 0.3, str(left), false, true)
+	play._marker(thief, "bundle", data.height_m * RarityPlate.HEIGHT_FACTOR + 0.55, str(left), false, true)  # (over its plate)
 	play._half_marker(thief)
 
 
@@ -500,17 +635,11 @@ func _escaped() -> void:
 	var n: int = 0
 	for k: Variant in (r.data.get("stolen", {}) as Dictionary):
 		n += int(r.data.stolen[k])
-	play.notify("thief", tr("The %s got away with %d goods.") % [tr(kind.display_name), n])
-	_go_away()
-
-
-## The player left the market (or it could not steal): it slips away.
-func _let_go(left: bool) -> void:
-	_busy = true
-	if not play.game.thief.is_empty():
-		await Backend.submit(BackendRequest.new(&"thief_escaped", {"left": left}))
-	_busy = false
-	_clear()
+	var gone_kind: ThiefData = ThiefRules.kind_of(String(r.data.get("kind", "")))
+	var k_name: String = tr(gone_kind.display_name) if gone_kind != null else ""
+	play.notify("thief", tr("The %s got away with %d goods.") % [k_name, n])
+	if thief != null:
+		_go_away()
 
 
 func _go_away() -> void:
@@ -534,6 +663,18 @@ func _clear() -> void:
 	_arrow.visible = false
 	_route_end = Vector3.INF
 	_set_phase(Phase.NONE)
+
+
+## D1123: the notice clicked: to the market (the thief is shown there on arrival and the camera finds it), or the
+## camera to it when already there.
+func _go_to_thief() -> void:
+	if play.game.thief.is_empty():
+		return
+	if play.places.current != &"market":
+		_focus_on_spawn = true
+		play.places.switch_to(&"market")
+		return
+	_look_at_thief()
 
 
 func _look_at_thief() -> void:

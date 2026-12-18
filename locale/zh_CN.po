@@ -783,6 +783,9 @@ msgstr "一眨眼就倒好端上的茶壶。"
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "小偷正在偷%s的东西！快抓住他！"
 
+msgid "A thief is stealing from %s! Go to the market and catch them!"
+msgstr "小偷正在偷%s的东西！快去市场抓住他！"
+
 msgid "A thousand sold"
 msgstr "卖出一千件"
 
@@ -10007,6 +10010,9 @@ msgstr "新的一天"
 
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"
+
+msgid "a stall"
+msgstr "一家店"
 
 msgid "about %d s"
 msgstr "约%d秒"

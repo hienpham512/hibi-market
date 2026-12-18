@@ -12,6 +12,7 @@ extends RefCounted
 ##   thief_escaped {left}     its time is up (or the player left the market): what it stole is gone
 ##   thief_tidy {}            the game started with a thief recorded (it was closed mid-chase): no offline losses, the
 ##                            goods go back and the thief is gone
+##   thief_arrive {}          D1123: the player reached the market after a theft while away: the chase's time starts
 ##   thief_debug {kind}       debug builds only (the F8 panel): a thief of this kind is due now
 ##   thief_debug_guard {who}  debug builds only (the F8 panel): a guard of this kind hired free (D1121)
 ## State: GameState.thief (the one thief now, {} none), GameState.thief_day (today's plan).
@@ -19,6 +20,9 @@ extends RefCounted
 const CONFIG: String = "res://data/events/events.tres"
 const KINDS_DIR: String = "res://data/events/thieves"
 const MANUAL_BONUS: int = 1
+## D1123 (the owner: "the thief can come even when the player is not at the market; a notice, and the notification
+## takes the player there"): a theft while away waits this long (real seconds) for the player before its own time.
+const AWAY_WAIT: int = 120
 const CLICK_GAP_MS: int = 60  # (clicks closer than this count once: a held mouse is not a catch)
 
 var game: GameState
@@ -34,7 +38,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"thief_plan", &"thief_come", &"thief_steal", &"thief_click", &"thief_caught",
-			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard"]:
+			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard", &"thief_arrive"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -151,7 +155,7 @@ func _thief_come(r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", game.thief.duplicate(true))
 
 
-func _thief_steal(_r: BackendRequest) -> BackendResult:
+func _thief_steal(r: BackendRequest) -> BackendResult:
 	if game.thief.is_empty() or int(game.thief.until) > 0:
 		return BackendResult.refuse("", &"bad_request")
 	var kind: ThiefData = kind_of(String(game.thief.kind))
@@ -177,8 +181,9 @@ func _thief_steal(_r: BackendRequest) -> BackendResult:
 	if stolen.is_empty():
 		game.thief = {}
 		return BackendResult.refuse("", &"sold_out")
-	game.thief.stolen = stolen
-	game.thief.until = game.now() + kind.time_limit
+	game.thief["stolen"] = stolen
+	game.thief["away"] = bool(r.payload.get("away", false))  # (D1123: the player elsewhere: it waits for them a while)
+	game.thief["until"] = game.now() + kind.time_limit + (AWAY_WAIT if bool(game.thief.away) else 0)
 	game.notify()
 	return BackendResult.accept("", game.thief.duplicate(true))
 
@@ -191,9 +196,9 @@ func _thief_click(_r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"too_soon")
 	_last_click_ms = ms
 	if not bool(game.thief.found):  # (the tanuki: the first click finds him)
-		game.thief.found = true
+		game.thief["found"] = true
 		return BackendResult.accept("", {"found": true, "clicks": 0, "need": int(game.thief.need)})
-	game.thief.clicks = mini(int(game.thief.clicks) + 1, int(game.thief.need))
+	game.thief["clicks"] = mini(int(game.thief.clicks) + 1, int(game.thief.need))
 	return BackendResult.accept("", {"clicks": int(game.thief.clicks), "need": int(game.thief.need)})
 
 
@@ -207,6 +212,11 @@ func _thief_caught(r: BackendRequest) -> BackendResult:
 			return BackendResult.refuse("", &"bad_request")
 	elif not guards_may_catch(game, kind, by):
 		return BackendResult.refuse("", &"bad_request")
+	elif bool(r.payload.get("away", false)):  # (D1123: caught with the player away: by the guards of posts round the stall)
+		var near: Array[String] = covering_guards(game, String(game.thief.store))
+		for w: Variant in by:
+			if not near.has(String(w)):
+				return BackendResult.refuse("", &"bad_request")
 	var got: Array = []  # ([kind, id, n] as the reward card reads them)
 	for k: Variant in game.thief.stolen:  # (the stolen goods back, into the storehouse)
 		game.add_item(StringName(String(k)), int(game.thief.stolen[k]))
@@ -253,6 +263,34 @@ func _thief_tidy(_r: BackendRequest) -> BackendResult:
 	game.thief = {}
 	game.notify()
 	return BackendResult.accept("", {"returned": back})
+
+
+func _thief_arrive(_r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty() or int(game.thief.until) <= 0 or not bool(game.thief.get("away", false)):
+		return BackendResult.refuse("", &"bad_request")
+	if game.now() > int(game.thief.until):
+		return BackendResult.refuse("", &"not_ready")
+	var kind: ThiefData = kind_of(String(game.thief.kind))
+	game.thief["away"] = false
+	game.thief["until"] = game.now() + kind.time_limit
+	return BackendResult.accept("", game.thief.duplicate(true))
+
+
+## D1123: the guards whose post's area takes in this stall (grid cells: MarketGrid.CELL metres), in order.
+static func covering_guards(state: GameState, store: String) -> Array[String]:
+	var out: Array[String] = []
+	var at: Dictionary = {}
+	for p: Variant in state.market_pieces:
+		if String((p as Dictionary).get("uid", "")) == store:
+			at = p
+	if at.is_empty():
+		return out
+	for post: Dictionary in posts(state):
+		var d: float = Vector2(float(post.x), float(post.z)).distance_to(Vector2(float(at.x), float(at.z))) * MarketGrid.CELL
+		if d <= config().post_radius:
+			out.append_array(guards_at(state, String(post.uid)))
+	out.sort()
+	return out
 
 
 func _thief_debug(r: BackendRequest) -> BackendResult:
@@ -368,6 +406,24 @@ func _thief_debug_guard(r: BackendRequest) -> BackendResult:
 	game.staff[who] = {"job": job, "level": 1, "xp": 0, "hired": game.now()}
 	game.notify()
 	return BackendResult.accept("", {"who": who})
+
+
+## D1123 (the owner: "the new characters should have name tags too, and highlighted"): a highlighted name plate for
+## the market events' characters: the staff's bigger outlined plate, in its own colour with a gold edge and a badge
+## (shown in Japanese, as the tiers' are). Thieves red (盗), guards indigo (番).
+const THIEF_PLATE: Color = Color(0.78, 0.26, 0.2)
+const GUARD_PLATE: Color = Color(0.24, 0.34, 0.62)
+
+
+static func event_plate(words: String, colour: Color, badge: String, height: float) -> RarityPlate:
+	var t := RarityTier.new()
+	t.colour = colour
+	t.edge = Color(1.0, 0.84, 0.45)
+	t.badge = badge
+	var plate: RarityPlate = RarityPlate.make(t, words, height)
+	plate.name = "RarityPlate"
+	plate.staff = true
+	return plate
 
 
 ## One loot entry by weight.

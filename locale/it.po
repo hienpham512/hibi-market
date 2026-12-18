@@ -783,6 +783,9 @@ msgstr "Una teiera che versa e serve in un batter d'occhio."
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Un ladro sta rubando da %s! Prendilo!"
 
+msgid "A thief is stealing from %s! Go to the market and catch them!"
+msgstr "Un ladro sta rubando da %s! Vai al mercato a prenderlo!"
+
 msgid "A thousand sold"
 msgstr "Mille vendite"
 
@@ -10007,6 +10010,9 @@ msgstr "un nuovo giorno"
 
 msgid "a new face may visit (%s)"
 msgstr "potrebbe arrivare un volto nuovo (%s)"
+
+msgid "a stall"
+msgstr "una bancarella"
 
 msgid "about %d s"
 msgstr "circa %d s"

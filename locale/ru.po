@@ -783,6 +783,9 @@ msgstr "Чайник, что наливает и подаёт в мгновен�
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Вор обкрадывает %s! Лови его!"
 
+msgid "A thief is stealing from %s! Go to the market and catch them!"
+msgstr "Вор обкрадывает %s! Скорее на рынок, лови его!"
+
 msgid "A thousand sold"
 msgstr "Тысяча продаж"
 
@@ -10007,6 +10010,9 @@ msgstr "новый день"
 
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"
+
+msgid "a stall"
+msgstr "лавку"
 
 msgid "about %d s"
 msgstr "около %d с"

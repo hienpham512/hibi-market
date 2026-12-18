@@ -783,6 +783,9 @@ msgstr "Eine Teekanne, die im Nu einschenkt und serviert."
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Ein Dieb bestiehlt %s! Fang ihn!"
 
+msgid "A thief is stealing from %s! Go to the market and catch them!"
+msgstr "Ein Dieb bestiehlt %s! Geh zum Markt und fang ihn!"
+
 msgid "A thousand sold"
 msgstr "Tausend verkauft"
 
@@ -10007,6 +10010,9 @@ msgstr "ein neuer Tag"
 
 msgid "a new face may visit (%s)"
 msgstr "ein neues Gesicht könnte kommen (%s)"
+
+msgid "a stall"
+msgstr "einen Stand"
 
 msgid "about %d s"
 msgstr "etwa %d s"

@@ -783,6 +783,9 @@ msgstr "Una tetera que sirve en un abrir y cerrar de ojos."
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "¡Un ladrón está robando en %s! ¡Atrápalo!"
 
+msgid "A thief is stealing from %s! Go to the market and catch them!"
+msgstr "¡Un ladrón está robando en %s! ¡Ve al mercado a atraparlo!"
+
 msgid "A thousand sold"
 msgstr "Mil vendidos"
 
@@ -10007,6 +10010,9 @@ msgstr "un nuevo día"
 
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"
+
+msgid "a stall"
+msgstr "un puesto"
 
 msgid "about %d s"
 msgstr "unos %d s"

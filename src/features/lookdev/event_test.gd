@@ -10,6 +10,7 @@ extends Node
 const GROUPS: String = "e"  # (CastTest.load_cast: the market events' cast)
 ## D1116 (the owner: "giants will be ×2, others ×1"): each released at its role's size
 const GIANT_SIZE: float = 2.0
+const GIANT_PLATE: Color = Color(0.5, 0.33, 0.56)  # (D1123: the giants' plates, a soft purple)
 const WANDER_RADIUS: float = 3.5
 
 var play: GamePlay
@@ -154,7 +155,8 @@ func _release() -> void:
 	var fx := SpiritEffects.from_data(data)
 	if fx != null:
 		c.add_child(fx)
-	c.add_child(_tag(data, size))
+	var plate_colour: Color = ThiefRules.GUARD_PLATE if data.role == "Guard" else (GIANT_PLATE if data.role == "Giant" else ThiefRules.THIEF_PLATE)
+	c.add_child(ThiefRules.event_plate(data.display_name, plate_colour, "", data.height_m * size))  # (D1123: highlighted, as in the game)
 	_set_walking(c, _wander)
 	_released.append(c)
 	_show_clips(c)
@@ -235,17 +237,3 @@ func _remove_all() -> void:
 	for b: Node in _clips.get_children():
 		b.queue_free()
 	_refresh()
-
-
-func _tag(data: CastCharacterData, size: float) -> Label3D:
-	var tag := Label3D.new()
-	tag.text = "%s\n%s" % [data.display_name, data.id]
-	tag.position = Vector3(0, data.height_m * size * 1.08 + 0.2, 0)
-	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	tag.no_depth_test = true
-	tag.pixel_size = 0.004
-	tag.font_size = 28
-	tag.outline_size = 8
-	tag.modulate = Color(1.0, 0.97, 0.88)
-	tag.outline_modulate = Color(0.25, 0.16, 0.1)
-	return tag

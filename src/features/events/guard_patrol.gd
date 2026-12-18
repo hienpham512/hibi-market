@@ -72,6 +72,8 @@ func sync(market: MarketBase, game: GameState, at_market: bool) -> void:
 		c.position = round_pts[0] if not round_pts.is_empty() else (post_at[post] as Vector3)
 		c.set_meta(&"staff", who)
 		market.add_child(c)
+		var lv: int = int((game.staff.get(who, {}) as Dictionary).get("level", 1))  # (D1123: their name and level, highlighted)
+		c.add_child(ThiefRules.event_plate("%s · %s" % [game.staff_name(who), GameLanguage.t("Lv%d") % lv], ThiefRules.GUARD_PLATE, "番", data.height_m))
 		guards[who] = c
 		post_of[who] = post
 		c.walk(round_pts, true)

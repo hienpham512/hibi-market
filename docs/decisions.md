@@ -11202,3 +11202,24 @@ the icon over the thief is too large: like the order icon; the running doesn't l
 Seen in runs on the owner's save: a post built and a guard moved there, its window, the bansho's Guards tab, the
 rings in build mode, the cat burglar on three roofs in one chase, "run" while fleeing. Tests: 494 passed (guard post
 tests added). The probes built one guard post on the owner's save (grid 10,18) and added coins for it.
+
+## D1123 — Thieves while the player is away; the event characters' name plates (18 Dec 2026)
+The owner: "the thief can come even when the player is not at the market; the player gets a notice and a
+notification, and clicking it takes them to the market"; then "the new characters should have name tags too, and
+highlighted".
+- A planned thief comes wherever the player is. Away from the market it robs a stocked stall at once (thief_steal
+  {away}) and waits for the player ThiefRules.AWAY_WAIT (120 s) on top of its own time; the "Thieves" notice pops up
+  and stays in the bell: "A thief is stealing from <stall>! Go to the market and catch them!". Clicking it switches to
+  the market; there the thief is shown running near the stall it robbed, its own time starting then (thief_arrive),
+  and the camera finds it. Not reached in time, it gets away with what it took (told the same way).
+- Away, the guards of the posts whose area takes in the robbed stall (ThiefRules.covering_guards, by grid cells)
+  catch it by themselves after a few seconds (thief_caught {by, away}, checked against that cover): the reward card
+  and "<guard> caught the <thief>!".
+- Leaving the market mid-chase no longer lets the thief go: it stays on record and is shown again on return; a
+  record from another session (the game closed) is still tidied with the goods back (_session_since).
+- Name plates: the staff's bigger outlined plate in the events' own colours with a gold edge (ThiefRules.event_plate):
+  thieves red with 盗 (hidden on the tanuki until found), guards indigo with 番 and their level, the F8 panel's
+  released characters too (giants a soft purple). The thief's marker sits above its plate.
+- Thief state keys written as plain strings (thief["away"]...), as every saved key is.
+Seen on the owner's save (tools/smoke/d1123_away_probe.gd): an away theft at the farm with its notice, the notice
+taking the player to the market, the thief there running with its time restarted and its plate. Tests: 496 passed.
