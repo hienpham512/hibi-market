@@ -6615,7 +6615,9 @@ func _process(delta: float) -> void:
 				if mv != null:
 					bar.show_state(mv.sale_progress(String(slot.id)), mv.line_length(String(slot.id)),
 						int((game.today.get("walked_at", {}) as Dictionary).get(String(slot.id), 0)))
-				if game.stock_total(slot.id) == 0:
+				var paused: bool = game.shop_paused.has(String(slot.id))
+				_paused_tag(node, top, paused)  # (D1108)
+				if game.stock_total(slot.id) == 0 and not paused:
 					_marker(node, "shop", top, "0", true)
 				else:  # (D224: places serve themselves: no "serve" marker)
 					_marker(node, "", top, "0", true)
@@ -10244,6 +10246,32 @@ func _show_rest_tags() -> void:
 	for who: Variant in _forest_crew:
 		var left: int = GatherHelper.rest_left(game, String(who)) if GatherHelper.status(game, String(who)) == "resting" else 0
 		_rest_tag(_forest_crew[who] as Node3D, left)
+
+
+## D1108: a paused shop says so over its roof, a small word of the world like the helpers' "Resting".
+func _paused_tag(node: Node3D, top: float, on: bool) -> void:
+	var tag := node.get_node_or_null(^"PausedTag") as Label3D
+	if not on:
+		if tag != null:
+			tag.visible = false
+		return
+	if tag == null:
+		tag = Label3D.new()
+		tag.name = "PausedTag"
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = true
+		tag.fixed_size = false
+		tag.pixel_size = 0.004
+		tag.font = UiStyle.BODY_FONT
+		tag.font_size = 32
+		tag.outline_size = 10
+		tag.modulate = Color(1.0, 0.89, 0.7, 0.95)
+		tag.outline_modulate = UiStyle.VERMILION
+		tag.render_priority = 2
+		node.add_child(tag)
+	tag.position = Vector3(0, top, 0)
+	tag.text = tr("Paused")
+	tag.visible = photo == null or not is_instance_valid(photo)
 
 
 func _rest_tag(c: Node3D, left: int) -> void:

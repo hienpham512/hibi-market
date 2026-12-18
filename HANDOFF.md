@@ -1,8 +1,8 @@
 # HANDOFF — start here
 
-## 18 Dec, later (D1108, branch `feature/shop-pause`, not committed, merged or pushed)
+## 18 Dec, later (D1108, branch `feature/shop-pause`, committed, not merged or pushed)
 - A shop can be paused from its Setup tab (Ingredients for food stalls): no selling (live or while away) and no
-  restocking by its sellers; the shelf stays. See docs/progress/shop-pause.md. Parse-checked only; tests not run
+  restocking by its sellers; the shelf stays; a "Paused" word floats over it. See docs/progress/shop-pause.md. Parse-checked only; tests not run
   (standing instruction), including the new test in tests/unit/test_market_day.gd.
 
 ## 18 Dec (D1091-D1107; `feature/grass-colour` merged to main and pushed at D1107, merge 813aab40)

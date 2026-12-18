@@ -6348,6 +6348,9 @@ msgstr "Wege"
 msgid "Pause this shop"
 msgstr "Diesen Laden pausieren"
 
+msgid "Paused"
+msgstr "Pausiert"
+
 msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
 msgstr "Pausiert: Hier kauft niemand, und die Verkäufer füllen nichts nach. Die Waren im Regal bleiben."
 

@@ -11020,3 +11020,7 @@ The owner: "make the shop can be paused in setup, then the player can pause the 
 - nothing is sold there while the game is closed (`away_sales` skips it).
 The goods already on the shelf stay there, and the player can still change the setup and put goods out by hand.
 Turning the switch off lets it sell and restock again at once.
+
+A paused shop shows a small "Paused" word over its roof (Label3D `PausedTag`, vermilion outline, like the helpers'
+"Resting"), and its empty-shelf "0" marker is not shown while paused. The market's "Sold out" line is left as it was:
+goods kept on a paused shelf are not sold out, so it doesn't call the market sold out.

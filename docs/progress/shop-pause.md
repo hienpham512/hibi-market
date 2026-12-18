@@ -13,5 +13,7 @@ Done:
 Checked: the four changed scripts parse-checked with --check-only (same output as main: only the usual autoload
 notices). Tests and the game NOT run (the owner's standing instruction, 18 Dec), so the new test has not run yet.
 
-Not done / ideas: no sign on the shop itself in the world (e.g. a "休" board or a dark lantern) and nothing in the
-HUD; a paused shop still counts as "has stock" in the market's sold-out line.
+Then: a "Paused" word over a paused shop's roof (its empty-shelf marker hidden). The sold-out line left as it was
+on purpose (goods on a paused shelf are not sold out).
+
+Not done / ideas: nothing in the HUD; a modelled "休" board on the shop instead of the floating word.

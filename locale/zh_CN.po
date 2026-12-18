@@ -6348,6 +6348,9 @@ msgstr "道路"
 msgid "Pause this shop"
 msgstr "暂停这家店"
 
+msgid "Paused"
+msgstr "暂停中"
+
 msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
 msgstr "暂停中：没有人在这里购买，店员也不会补货。货架上的商品会保留。"
 

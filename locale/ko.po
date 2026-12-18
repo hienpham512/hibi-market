@@ -6348,6 +6348,9 @@ msgstr "길"
 msgid "Pause this shop"
 msgstr "이 가게 잠시 쉬기"
 
+msgid "Paused"
+msgstr "휴업 중"
+
 msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
 msgstr "휴업 중: 여기서는 아무도 사지 않고 점원도 물건을 채우지 않아요. 선반의 물건은 그대로 남아요."
 

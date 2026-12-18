@@ -6348,6 +6348,9 @@ msgstr "Sentieri"
 msgid "Pause this shop"
 msgstr "Metti in pausa questo negozio"
 
+msgid "Paused"
+msgstr "In pausa"
+
 msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
 msgstr "In pausa: qui non compra nessuno e i venditori non riforniscono nulla. La merce sullo scaffale resta."
 

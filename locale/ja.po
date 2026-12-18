@@ -6348,6 +6348,9 @@ msgstr "道"
 msgid "Pause this shop"
 msgstr "この店を休む"
 
+msgid "Paused"
+msgstr "休業中"
+
 msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
 msgstr "休業中：ここでは誰も買わず、売り子も品出ししません。棚の品はそのまま残ります。"
 
