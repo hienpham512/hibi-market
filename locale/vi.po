@@ -768,6 +768,9 @@ msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ 
 msgid "A teapot who pours and serves in a blink."
 msgstr "Ấm trà rót và phục vụ trong chớp mắt."
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "Có trộm đang lấy đồ ở %s! Bắt nó!"
+
 msgid "A thousand sold"
 msgstr "Bán được một nghìn"
 
@@ -1127,6 +1130,12 @@ msgstr "Quay lại (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Trở về khi tàu hàng lại ra khơi."
+
+msgid "Bake-danuki"
+msgstr "Bake-danuki"
+
+msgid "Bakekujira"
+msgstr "Bakekujira"
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -1656,6 +1665,9 @@ msgstr "Xưởng nến"
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
 
+msgid "Captain Gonzaemon"
+msgstr "Đội trưởng Gonzaemon"
+
 msgid "Care for plants %d times"
 msgstr "Chăm cây %d lần"
 
@@ -1691,6 +1703,9 @@ msgstr "Bánh castella"
 
 msgid "Cat"
 msgstr "Mèo"
+
+msgid "Cat burglar"
+msgstr "Mèo trộm"
 
 msgid "Cat's bed"
 msgstr "Ổ mèo"
@@ -2172,6 +2187,9 @@ msgstr "Nhấn vào quầy của bạn để mở."
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Nhấp: học · Chuột phải: lấy lại · Kéo: di chuyển · Con lăn: thu phóng"
 
+msgid "Clips of the last released"
+msgstr "Động tác của nhân vật thả gần nhất"
+
 msgid "Close"
 msgstr "Đóng"
 
@@ -2471,6 +2489,9 @@ msgstr "Daichi"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "Bác thợ mộc Daichi đã sửa nửa số mái nhà trong thị trấn. Bác gõ gõ xà quầy hàng của bạn rồi gật đầu."
+
+msgid "Daidarabotchi"
+msgstr "Daidarabotchi"
 
 msgid "Daikon"
 msgstr "Củ cải trắng"
@@ -2849,6 +2870,9 @@ msgstr "Buổi tối ở quán trà, đêm trăng"
 
 msgid "Evenings near the bridge"
 msgstr "Buổi tối gần cây cầu"
+
+msgid "Event characters (dev)"
+msgstr "Nhân vật sự kiện (dev)"
 
 msgid "Every animal pen"
 msgstr "Mọi chuồng vật nuôi"
@@ -4581,6 +4605,9 @@ msgstr "Karakasa nhảy lò cò bằng một chân từ quầy này sang quầy 
 msgid "Kata kata…"
 msgstr "Kata kata…"
 
+msgid "Kaze"
+msgstr "Kaze"
+
 msgid "Kazu"
 msgstr "Kazu"
 
@@ -4668,6 +4695,9 @@ msgstr "Tượng kitsune giúp ích"
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
 
+msgid "Kitsune-kamen"
+msgstr "Kitsune-kamen"
+
 msgid "Kodama"
 msgstr "Kodama"
 
@@ -4694,6 +4724,9 @@ msgstr "Koma canh cổng đền ban ngày. Ban đêm chú đến chợ, vẫn đ
 
 msgid "Kombu"
 msgstr "Tảo bẹ kombu"
+
+msgid "Koneko"
+msgstr "Koneko"
 
 msgid "Konta"
 msgstr "Konta"
@@ -5151,6 +5184,9 @@ msgstr "Bậc thầy đồng ruộng"
 msgid "Master of the market"
 msgstr "Bậc thầy của chợ"
 
+msgid "Master thief"
+msgstr "Siêu trộm"
+
 msgid "Master volume"
 msgstr "Âm lượng chung"
 
@@ -5243,6 +5279,9 @@ msgstr "Cây quýt"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Mikoshi-nyūdō"
+msgstr "Mikoshi-nyūdō"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "Thời tiết dịu: khách ăn ở đâu cũng được."
@@ -5582,6 +5621,9 @@ msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
 msgid "Next: opens at Town level %d"
 msgstr "Tiếp theo: mở ở cấp %d"
+
+msgid "Nezumi"
+msgstr "Nezumi"
 
 msgid "Night"
 msgstr "Ban đêm"
@@ -6417,6 +6459,9 @@ msgstr "Chọn rồi nhấn nơi bạn muốn trên đất của mình: một l�
 msgid "Pick it from your trees"
 msgstr "Hái từ cây của bạn"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "Chọn rồi bấm Thả: xuất hiện ở chỗ máy quay đang nhìn. F8 để ẩn."
+
 msgid "Pick the fruit"
 msgstr "Hái quả"
 
@@ -6437,6 +6482,9 @@ msgstr "Nhà muối dưa"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "Muối củ cải và dưa chuột trong cám gạo (tsukemono)."
+
+msgid "Pickpocket"
+msgstr "Kẻ móc túi"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Hái nấm, quả mọng và cây dại."
@@ -7449,6 +7497,9 @@ msgstr "Bán: %s"
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "Gửi một tên trộm ngay (tới quầy có hàng)"
+
 msgid "Serow"
 msgstr "Sơn dương"
 
@@ -8163,6 +8214,9 @@ msgstr "Tủ tansu"
 msgid "Tanuki"
 msgstr "Lửng chó"
 
+msgid "Tanuki trickster"
+msgstr "Tanuki lừa đảo"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "Nhấn Xây (G) và mở Cầu."
 
@@ -8315,6 +8369,9 @@ msgstr "Kỹ năng này đã ở bậc cao nhất."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
+
+msgid "The %s got away with %d goods."
+msgstr "%s đã chạy thoát với %d món hàng."
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: mua ở cửa hàng nông trại của Tama (Chuồng), đặt bằng Xây"
@@ -8778,6 +8835,15 @@ msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "Họ làm ban ngày (5 giờ sáng đến 7 giờ tối). Ban đêm các tsukumo thay ca: xem Ban đêm."
 
+msgid "Thief caught!"
+msgstr "Bắt được trộm!"
+
+msgid "Thieves"
+msgstr "Kẻ trộm"
+
+msgid "Thieves caught"
+msgstr "Trộm đã bắt"
+
 msgid "Things ready on the farm"
 msgstr "Đã sẵn sàng ở nông trại"
 
@@ -9212,6 +9278,9 @@ msgstr "Rượu mơ"
 
 msgid "Umi"
 msgstr "Umi"
+
+msgid "Umibōzu"
+msgstr "Umibōzu"
 
 msgid "Uncommon"
 msgstr "Hiếm gặp"
@@ -9723,6 +9792,9 @@ msgstr "Bạn đã mua những thứ này ở cửa hàng khi đang xây. Trả 
 msgid "You caught a %s!"
 msgstr "Bạn bắt được %s!"
 
+msgid "You caught the %s!"
+msgstr "Bạn đã bắt được %s!"
+
 msgid "You dug up %s!"
 msgstr "Bạn đào được %s!"
 
@@ -9848,6 +9920,9 @@ msgstr "Yuki"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "Yuki, linh hồn tuyết, chỉ mua đồ ngọt lạnh. Cô đứng đâu, trên quầy lại nở những bông sương nhỏ."
+
+msgid "Yuki-nyūdō"
+msgstr "Yuki-nyūdō"
 
 msgid "Yusura bush"
 msgstr "Bụi anh đào yusura"
@@ -10313,6 +10388,9 @@ msgstr "bạn có %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "Ōgama"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

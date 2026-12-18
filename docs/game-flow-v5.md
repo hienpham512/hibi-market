@@ -164,3 +164,8 @@ placed), Rare customers (met). A page is found once it has happened; half a sect
 - **Skills:** a tree like Diablo 4's: 54 nodes in six branches, ranks, links, points in a branch to go deeper.
 - **Rush:** every timer (each making place, fields, pens) with one fixed Rush button.
 - **Make:** the job shows on its place at once (pending), then its timer once accepted.
+
+## Market events: thieves (D1117, docs/events.md)
+From Town level 5, 3–6 times a game day between 07:00 and 17:00, a thief comes to a stocked stall while the player is
+at the market, steals a few goods from it and runs; clicking fills its catch meter (the goods back and a bag of
+loot), or it gets away with what it took. Nothing happens while the game is closed or the player is elsewhere.

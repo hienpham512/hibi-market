@@ -9,16 +9,18 @@ const DAY_MINUTES: int = 1440
 const DAY_STARTS_AT_MINUTE: int = 360   # 06:00
 const RECORDS_KEPT: int = 28
 ## Income and spending kinds, in the order the scroll shows them (English keys, translated on the scroll).
-const INCOME: Array[String] = ["orders", "sales", "tips", "requests", "crates", "goals", "quests", "gifts", "farm_sales"]
+const INCOME: Array[String] = ["orders", "sales", "tips", "requests", "crates", "goals", "quests", "gifts", "farm_sales", "thieves"]
 const SPENDING: Array[String] = ["wages", "hiring", "seeds", "farm_items", "trees", "animals", "buildings", "upgrades", "decorations", "land",
 	"order_changes"]
 const INCOME_NAMES: Dictionary = {"orders": "Special requests", "sales": "Queue sales", "tips": "Tips", "requests": "Neighbours' requests",
-	"crates": "Merchant boat", "goals": "Goals", "quests": "Today's tasks", "gifts": "Gifts", "farm_sales": "Sold at the farm store"}
+	"crates": "Merchant boat", "goals": "Goals", "quests": "Today's tasks", "gifts": "Gifts", "farm_sales": "Sold at the farm store",
+	"thieves": "Thieves caught"}  # (D1117)
 const SPENDING_NAMES: Dictionary = {"order_changes": "Order changes", "wages": "Staff wages", "seeds": "Seeds", "buildings": "Buildings", "upgrades": "Upgrades",
 	"decorations": "Decorations", "land": "Land", "farm_items": "Farming items", "trees": "Saplings", "hiring": "Hiring", "animals": "Animals",
 	"rent": "Land rent"}  # (D257: rent for land from the land office)
 const _WORDS: Array = ["Order changes", "Special requests", "Queue sales", "Tips", "Neighbours' requests", "Merchant boat", "Goals", "Staff wages",  # i18n
-	"Seeds", "Buildings", "Upgrades", "Decorations", "Land", "Sold at the farm store", "Farming items", "Saplings", "Hiring", "Animals", "Today's tasks", "Gifts", "Land rent"]  # i18n
+	"Seeds", "Buildings", "Upgrades", "Decorations", "Land", "Sold at the farm store", "Farming items", "Saplings", "Hiring", "Animals", "Today's tasks", "Gifts", "Land rent",  # i18n
+	"Thieves caught"]  # i18n
 
 
 ## The game day a clock time belongs to (it turns at 06:00).

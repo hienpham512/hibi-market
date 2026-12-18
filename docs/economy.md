@@ -212,3 +212,16 @@ Furniture 40–300 coins (`HouseRules.FURNITURE`); the new pieces 70–220. Each
 | North-east terraces | 90 × 50 | 2,600 | 6 | 12 | ″ |
 | East terraces | 52 × 46 | 3,000 | 7 | 13 | ″ |
 | East meadows | 52 × 44 | 3,400 | 7 | 14 | ″ |
+
+## Thieves' bags (market events Phase 1, D1117)
+A caught thief gives back what it stole (into the storehouse) plus its bag: `loot_rolls` draws from its loot table
+(data/events/thieves/*.tres), and +1 material of the middle price third for a manual catch. Item pools are the goods
+the player can have now (materials any; crops, products, fish unlocked and in season), never rare crops, cut by price
+into thirds (common, good, rare). An escaped thief keeps what it took: at most its steal_max goods, from one stall,
+never from the storehouse.
+| Kind | Rolls | Loot (weight) |
+| --- | --- | --- |
+| Pickpocket | 2 | 20–60 coins (6), 1–3 common materials (5) |
+| Cat burglar | 2 | 30–80 coins (4), 1–3 good materials (5), 1–2 good products (2) |
+| Tanuki trickster | 2 | 1 rare seed (3), 1–3 kokorozuke (4), 20–50 coins (2) |
+| Master thief | 3 | 1–2 rare-third products (4), 1–2 rare-third fish (3), 1–2 rare seeds (2), 2–5 kokorozuke (3), 80–160 coins (3) |

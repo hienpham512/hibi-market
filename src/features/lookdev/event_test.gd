@@ -65,6 +65,13 @@ func _ready() -> void:
 	row.add_child(_button("Release", _release))
 	row.add_child(_button("Remove all", _remove_all))
 	box.add_child(row)
+	box.add_child(UiStyle.label("Send a thief now (to a stocked stall)", 9, UiStyle.MUTED))
+	var thieves := HFlowContainer.new()
+	thieves.add_theme_constant_override(&"h_separation", 3)
+	for t: Variant in ThiefRules.kinds().values():
+		var td := t as ThiefData
+		thieves.add_child(_button(td.display_name, func() -> void: _send_thief(String(td.id))))
+	box.add_child(thieves)
 	box.add_child(UiStyle.label("Clips of the last released", 9, UiStyle.MUTED))
 	_clips = HFlowContainer.new()
 	_clips.add_theme_constant_override(&"h_separation", 3)
@@ -197,6 +204,15 @@ func _show_clips(c: MarketCharacter) -> void:
 			c.pace = MarketCharacter.WALK_PACE
 			c.walk(PackedVector3Array())
 			c.stop_action()))
+
+
+## D1117: a thief of this kind comes now (ThiefEvent.send_now; debug builds).
+func _send_thief(kind_id: String) -> void:
+	var ev: Node = play.get_node_or_null(^"ThiefEvent") if play != null else null
+	if ev == null:
+		_status.text = "No thief event in this game."
+		return
+	_status.text = String(await ev.call(&"send_now", kind_id))
 
 
 func _remove_all() -> void:

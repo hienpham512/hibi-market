@@ -768,6 +768,9 @@ msgstr "Di nuovo una pasticceria! Sono Momo. Terrò gli scaffali pieni dei tuoi 
 msgid "A teapot who pours and serves in a blink."
 msgstr "Una teiera che versa e serve in un batter d'occhio."
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "Un ladro sta rubando da %s! Prendilo!"
+
 msgid "A thousand sold"
 msgstr "Mille vendite"
 
@@ -1127,6 +1130,12 @@ msgstr "Indietro (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Tornano quando la nave mercantile ripartirà."
+
+msgid "Bake-danuki"
+msgstr "Bake-danuki"
+
+msgid "Bakekujira"
+msgstr "Bakekujira"
 
 msgid "Bamboo"
 msgstr "Bambù"
@@ -1656,6 +1665,9 @@ msgstr "Laboratorio di candele"
 msgid "Captain Funaki"
 msgstr "Capitano Funaki"
 
+msgid "Captain Gonzaemon"
+msgstr "Capitano Gonzaemon"
+
 msgid "Care for plants %d times"
 msgstr "Cura le piante %d volte"
 
@@ -1691,6 +1703,9 @@ msgstr "Castella"
 
 msgid "Cat"
 msgstr "Gatto"
+
+msgid "Cat burglar"
+msgstr "Ladra gatta"
 
 msgid "Cat's bed"
 msgstr "Cuccia del gatto"
@@ -2172,6 +2187,9 @@ msgstr "Clicca la tua bancarella per aprirla."
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Clic: impara · Clic destro: riprendi · Trascina: muovi · Rotellina: zoom"
 
+msgid "Clips of the last released"
+msgstr "Animazioni dell'ultimo rilasciato"
+
 msgid "Close"
 msgstr "Chiudi"
 
@@ -2471,6 +2489,9 @@ msgstr "Daichi"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "Daichi il falegname ha riparato metà dei tetti del paese. Controlla le travi del tuo banco con un colpetto e un cenno."
+
+msgid "Daidarabotchi"
+msgstr "Daidarabotchi"
 
 msgid "Daikon"
 msgstr "Daikon"
@@ -2849,6 +2870,9 @@ msgstr "Le sere alla casa da tè, notti di luna"
 
 msgid "Evenings near the bridge"
 msgstr "Le sere vicino al ponte"
+
+msgid "Event characters (dev)"
+msgstr "Personaggi evento (dev)"
 
 msgid "Every animal pen"
 msgstr "Tutti i recinti"
@@ -4581,6 +4605,9 @@ msgstr "Karakasa saltella sulla sua unica gamba da un banco all'altro. Preferisc
 msgid "Kata kata…"
 msgstr "Kata kata…"
 
+msgid "Kaze"
+msgstr "Kaze"
+
 msgid "Kazu"
 msgstr "Kazu"
 
@@ -4668,6 +4695,9 @@ msgstr "Le statue di kitsune aiutano"
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
 
+msgid "Kitsune-kamen"
+msgstr "Kitsune-kamen"
+
 msgid "Kodama"
 msgstr "Kodama"
 
@@ -4694,6 +4724,9 @@ msgstr "Koma sorveglia il cancello del santuario di giorno. Di notte viene al me
 
 msgid "Kombu"
 msgstr "Kombu"
+
+msgid "Koneko"
+msgstr "Koneko"
 
 msgid "Konta"
 msgstr "Konta"
@@ -5151,6 +5184,9 @@ msgstr "Maestro dei campi"
 msgid "Master of the market"
 msgstr "Maestro del mercato"
 
+msgid "Master thief"
+msgstr "Ladro maestro"
+
 msgid "Master volume"
 msgstr "Volume generale"
 
@@ -5243,6 +5279,9 @@ msgstr "Albero di mikan"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Mikoshi-nyūdō"
+msgstr "Mikoshi-nyūdō"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "Tempo mite: i clienti mangiano ovunque."
@@ -5582,6 +5621,9 @@ msgstr "Prossimo: %d posti in coda, %d%% più veloce"
 
 msgid "Next: opens at Town level %d"
 msgstr "Prossimo: si apre al livello %d"
+
+msgid "Nezumi"
+msgstr "Nezumi"
 
 msgid "Night"
 msgstr "Notte"
@@ -6417,6 +6459,9 @@ msgstr "Sceglilo e clicca dove vuoi sul tuo terreno: viene tracciato un sentiero
 msgid "Pick it from your trees"
 msgstr "Raccoglilo dai tuoi alberi"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "Scegline uno, Rilascia: appare dove guarda la telecamera. F8 lo nasconde."
+
 msgid "Pick the fruit"
 msgstr "Raccogli i frutti"
 
@@ -6437,6 +6482,9 @@ msgstr "Casa delle conserve"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "Mette in salamoia daikon e cetrioli nella crusca di riso (tsukemono)."
+
+msgid "Pickpocket"
+msgstr "Borseggiatore"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Raccoglie funghi, bacche e piante selvatiche."
@@ -7449,6 +7497,9 @@ msgstr "Vende: %s"
 msgid "Senbei"
 msgstr "Senbei"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "Manda subito un ladro (a una bancarella rifornita)"
+
 msgid "Serow"
 msgstr "Serow"
 
@@ -8163,6 +8214,9 @@ msgstr "Cassettiera tansu"
 msgid "Tanuki"
 msgstr "Tanuki"
 
+msgid "Tanuki trickster"
+msgstr "Tanuki imbroglione"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "Tocca Costruisci (G) e apri Ponti."
 
@@ -8315,6 +8369,9 @@ msgstr "Quell'abilità è al grado massimo."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Quel negozio ha tutti i venditori possibili: miglioralo per averne di più."
+
+msgid "The %s got away with %d goods."
+msgstr "%s è scappato con %d merci."
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: si compra al negozio di Tama (Recinti), si posa con Costruisci"
@@ -8778,6 +8835,15 @@ msgstr "Salutano con la mano; puoi riassumerli quando vuoi."
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "Lavorano di giorno (dalle 5 alle 19). Di notte subentrano i tsukumo: vedi Di notte."
 
+msgid "Thief caught!"
+msgstr "Ladro preso!"
+
+msgid "Thieves"
+msgstr "Ladri"
+
+msgid "Thieves caught"
+msgstr "Ladri presi"
+
 msgid "Things ready on the farm"
 msgstr "Pronto alla fattoria"
 
@@ -9212,6 +9278,9 @@ msgstr "Umeshu"
 
 msgid "Umi"
 msgstr "Umi"
+
+msgid "Umibōzu"
+msgstr "Umibōzu"
 
 msgid "Uncommon"
 msgstr "Non comune"
@@ -9723,6 +9792,9 @@ msgstr "Li hai comprati nel negozio mentre costruivi. Paga per tenerli; senza pa
 msgid "You caught a %s!"
 msgstr "Hai catturato: %s!"
 
+msgid "You caught the %s!"
+msgstr "Hai preso: %s!"
+
 msgid "You dug up %s!"
 msgstr "Hai dissotterrato %s!"
 
@@ -9848,6 +9920,9 @@ msgstr "Yuki"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "Yuki, lo spirito della neve, compra solo dolci freddi. Dove si ferma, sul banco fiorisce un po' di brina."
+
+msgid "Yuki-nyūdō"
+msgstr "Yuki-nyūdō"
 
 msgid "Yusura bush"
 msgstr "Ciliegio di Nanchino"
@@ -10313,6 +10388,9 @@ msgstr "ne hai %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "Ōgama"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

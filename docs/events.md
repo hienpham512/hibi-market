@@ -1,7 +1,8 @@
 # Market events: thieves, giant spirits, forecast
 
 Source: the owner's request `docs/requests/market-event-01.md` (18 Dec 2026). Decisions: D1109 onward.
-Status: **the cast is modelled, rigged and faced (D1109); no gameplay yet.** Build order below.
+Status: **Phase 1 thieves built (D1117) except the guards; the cast modelled, rigged and faced (D1109–D1116).** Build
+order below.
 
 ## Goal
 Moments of action in the calm market loop, and a new use for farm goods at night, while staying **cozy**: playful,
@@ -43,6 +44,22 @@ never scary, never ruining a player's day.
    specials, the giant with its window, strength and liked items); 2–4 weather changes a day with ~20 s crossfades;
    days 1–3 exact, 4–7 "likely" but never wrong on the day.
 5. **Collections, sounds, polish:** wanted posters, a page per giant; the throw arc; each giant's sounds.
+
+## Phase 1 as built (D1117)
+- Data: `data/events/events.tres` (EventsConfig: thief level 5, 3–6 a game day, the hours 07–17, 60 s apart at least,
+  a planned one not met within 180 s does not come) and `data/events/thieves/*.tres` (ThiefData).
+- Rules: `src/features/events/thief_rules.gd` (requests thief_plan, thief_come, thief_steal, thief_click,
+  thief_caught, thief_escaped, thief_tidy, thief_debug); state GameState.thief and thief_day.
+- In the market: `src/features/events/thief_event.gd` (ThiefEvent, made by GamePlay) and its edge arrow
+  (`thief_arrow.gd`). The thief comes only while the player is at the market by day; leaving lets it go.
+- Kinds: pickpocket (Nezumi, slow, 5 clicks, 30 s, takes 3), cat burglar (Koneko, fast, 7 clicks, 28 s, takes 4,
+  from Town level 6), tanuki trickster (Bake-danuki, strolls like a customer until clicked, 6 clicks, 40 s, takes 4,
+  level 7), master thief (Kitsune-kamen, very fast, 12 clicks, 25 s, takes 6, level 9, rare).
+- A catch: the stolen goods back to the storehouse, the kind's loot rolls, +1 material (manual catch); the reward
+  card "Thief caught!"; the day report's income "Thieves caught". An escape: what it took is gone (that stall only).
+- Debug: the F8 panel (debug builds) sends any kind now.
+- Not yet: guards (with the guard post, Phase 3), the exclusive decoration in the master thief's bag, the cat
+  burglar jumping over stalls (it runs the streets), thief sounds of their own (the game's knock, click, fanfare).
 
 ## The cast (D1109)
 From the owner's Tripo models (`art_source/ref/new-market-events/`), in `docs/cast.md` section 10. People get the

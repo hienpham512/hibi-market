@@ -768,6 +768,9 @@ msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 msgid "A teapot who pours and serves in a blink."
 msgstr "一眨眼就倒好端上的茶壶。"
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "小偷正在偷%s的东西！快抓住他！"
+
 msgid "A thousand sold"
 msgstr "卖出一千件"
 
@@ -1127,6 +1130,12 @@ msgstr "返回 (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "货船再次出航时就回来。"
+
+msgid "Bake-danuki"
+msgstr "化狸"
+
+msgid "Bakekujira"
+msgstr "化鲸"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -1656,6 +1665,9 @@ msgstr "蜡烛工坊"
 msgid "Captain Funaki"
 msgstr "船木船长"
 
+msgid "Captain Gonzaemon"
+msgstr "权左卫门队长"
+
 msgid "Care for plants %d times"
 msgstr "照料植物%d次"
 
@@ -1691,6 +1703,9 @@ msgstr "长崎蛋糕"
 
 msgid "Cat"
 msgstr "猫"
+
+msgid "Cat burglar"
+msgstr "猫贼"
 
 msgid "Cat's bed"
 msgstr "猫窝"
@@ -2172,6 +2187,9 @@ msgstr "点击你的摊位打开它。"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "点击：学习 · 右键：退回 · 拖动：移动 · 滚轮：缩放"
 
+msgid "Clips of the last released"
+msgstr "最后放出角色的动画"
+
 msgid "Close"
 msgstr "关闭"
 
@@ -2471,6 +2489,9 @@ msgstr "大地"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "木匠大地修过镇上一半的屋顶。他敲了敲你摊位的横梁，点了点头。"
+
+msgid "Daidarabotchi"
+msgstr "大太法师"
 
 msgid "Daikon"
 msgstr "白萝卜"
@@ -2849,6 +2870,9 @@ msgstr "茶屋的傍晚，月夜"
 
 msgid "Evenings near the bridge"
 msgstr "桥边的傍晚"
+
+msgid "Event characters (dev)"
+msgstr "活动角色（开发）"
 
 msgid "Every animal pen"
 msgstr "所有动物棚舍"
@@ -4581,6 +4605,9 @@ msgstr "唐伞用一条腿从这个摊跳到那个摊。他最喜欢下雨的夜
 msgid "Kata kata…"
 msgstr "咯咯咯…"
 
+msgid "Kaze"
+msgstr "风"
+
 msgid "Kazu"
 msgstr "和"
 
@@ -4668,6 +4695,9 @@ msgstr "狐狸像有帮助"
 msgid "Kitsune udon"
 msgstr "狐狸乌冬面"
 
+msgid "Kitsune-kamen"
+msgstr "狐面"
+
 msgid "Kodama"
 msgstr "木灵"
 
@@ -4694,6 +4724,9 @@ msgstr "狛白天守护神社大门。夜里他来集市，依旧站得笔直。
 
 msgid "Kombu"
 msgstr "海带"
+
+msgid "Koneko"
+msgstr "小猫"
 
 msgid "Konta"
 msgstr "小狐太"
@@ -5151,6 +5184,9 @@ msgstr "农田大师"
 msgid "Master of the market"
 msgstr "市场大师"
 
+msgid "Master thief"
+msgstr "大盗"
+
 msgid "Master volume"
 msgstr "总音量"
 
@@ -5243,6 +5279,9 @@ msgstr "橘子树"
 
 msgid "Mike"
 msgstr "三花"
+
+msgid "Mikoshi-nyūdō"
+msgstr "见越入道"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "天气温和：顾客在哪儿都能吃。"
@@ -5582,6 +5621,9 @@ msgstr "下一级：队列 %d 个位置，快 %d%%"
 
 msgid "Next: opens at Town level %d"
 msgstr "下一个：城镇等级%d开放"
+
+msgid "Nezumi"
+msgstr "老鼠"
 
 msgid "Night"
 msgstr "夜晚"
@@ -6417,6 +6459,9 @@ msgstr "选好后在自己的土地上点想放的位置：会铺一条通往大
 msgid "Pick it from your trees"
 msgstr "从你的树上摘"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "选择后点“放出”：出现在镜头所看之处。F8隐藏。"
+
 msgid "Pick the fruit"
 msgstr "摘果实"
 
@@ -6437,6 +6482,9 @@ msgstr "腌菜坊"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "用米糠腌萝卜和黄瓜（腌菜）。"
+
+msgid "Pickpocket"
+msgstr "扒手"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "采蘑菇、浆果和野菜。"
@@ -7449,6 +7497,9 @@ msgstr "出售：%s"
 msgid "Senbei"
 msgstr "仙贝"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "立刻派一个小偷（去有货的店）"
+
 msgid "Serow"
 msgstr "羚羊"
 
@@ -8163,6 +8214,9 @@ msgstr "和式柜"
 msgid "Tanuki"
 msgstr "貉"
 
+msgid "Tanuki trickster"
+msgstr "狸猫骗子"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "点“建造”（G），打开“桥”。"
 
@@ -8315,6 +8369,9 @@ msgstr "这个技能已到最高等级。"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "那家店的店员已满：升级后可以增加。"
+
+msgid "The %s got away with %d goods."
+msgstr "%s带着%d件商品逃走了。"
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s：在阿玉的农场商店（动物棚舍）购买，用建造放置"
@@ -8778,6 +8835,15 @@ msgstr "挥手道别；随时可以再雇用。"
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "他们白天工作（早5点到晚7点）。夜里由付丧神接班：见“夜里”。"
 
+msgid "Thief caught!"
+msgstr "抓到小偷了！"
+
+msgid "Thieves"
+msgstr "小偷"
+
+msgid "Thieves caught"
+msgstr "抓到的小偷"
+
 msgid "Things ready on the farm"
 msgstr "农场上已就绪的东西"
 
@@ -9212,6 +9278,9 @@ msgstr "梅酒"
 
 msgid "Umi"
 msgstr "阿海女"
+
+msgid "Umibōzu"
+msgstr "海坊主"
 
 msgid "Uncommon"
 msgstr "少见"
@@ -9723,6 +9792,9 @@ msgstr "这些是建造时在商店买的。付款即可保留；不付款，已
 msgid "You caught a %s!"
 msgstr "你抓到了%s！"
 
+msgid "You caught the %s!"
+msgstr "你抓住了%s！"
+
 msgid "You dug up %s!"
 msgstr "你挖到了 %s！"
 
@@ -9848,6 +9920,9 @@ msgstr "雪"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "雪精雪只买冰凉的甜点。她站过的地方，柜台上会开出小小的霜花。"
+
+msgid "Yuki-nyūdō"
+msgstr "雪入道"
 
 msgid "Yusura bush"
 msgstr "毛樱桃丛"
@@ -10313,6 +10388,9 @@ msgstr "拥有 %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "巨蛙"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ThiefData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/thief_data.gd" id="1_thief"]
+
+[resource]
+script = ExtResource("1_thief")
+id = &"cat_burglar"
+display_name = "Cat burglar"
+character = &"e04_cat_burglar"
+weight = 3.0
+min_level = 6
+run_pace = 2.6
+clicks = 7
+time_limit = 28
+dodge = 0.7
+steal_max = 4
+disguised = false
+needs_two_guards = false
+loot = Array[Dictionary]([{"kind": "coins", "min": 30, "max": 80, "weight": 4}, {"kind": "item", "min": 1, "max": 3, "weight": 5, "pool": "material", "tier": "good"}, {"kind": "item", "min": 1, "max": 2, "weight": 2, "pool": "product", "tier": "good"}])
+loot_rolls = 2

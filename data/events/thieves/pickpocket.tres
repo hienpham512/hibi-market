@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ThiefData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/thief_data.gd" id="1_thief"]
+
+[resource]
+script = ExtResource("1_thief")
+id = &"pickpocket"
+display_name = "Pickpocket"
+character = &"e03_pickpocket"
+weight = 5.0
+min_level = 5
+run_pace = 1.7
+clicks = 5
+time_limit = 30
+dodge = 0.3
+steal_max = 3
+disguised = false
+needs_two_guards = false
+loot = Array[Dictionary]([{"kind": "coins", "min": 20, "max": 60, "weight": 6}, {"kind": "item", "min": 1, "max": 3, "weight": 5, "pool": "material", "tier": "common"}])
+loot_rolls = 2

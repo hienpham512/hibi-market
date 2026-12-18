@@ -1,0 +1,344 @@
+class_name ThiefRules
+extends RefCounted
+## The market events' thieves, rules side (docs/events.md Phase 1; D1117). Every change is a request with a validated
+## result (architecture rule 6); the game (ThiefEvent) shows what was accepted.
+##   thief_plan {}            today's seeded plan: 3–6 times in the day hours, each with its kind (made once a day)
+##   thief_come {store}       the next planned thief, if it is due, heads for this stocked stall
+##   thief_steal {}           it takes up to its steal_max goods from that stall's shelf (that stall only)
+##   thief_click {}           a click on it: the catch meter fills by one
+##   thief_caught {}          the meter full: the stolen goods back to the storehouse, its bag (loot) and +1 item for
+##                            a manual catch; granted exactly once
+##   thief_escaped {left}     its time is up (or the player left the market): what it stole is gone
+##   thief_tidy {}            the game started with a thief recorded (it was closed mid-chase): no offline losses, the
+##                            goods go back and the thief is gone
+##   thief_debug {kind}       debug builds only (the F8 panel): a thief of this kind is due now
+## State: GameState.thief (the one thief now, {} none), GameState.thief_day (today's plan).
+
+const CONFIG: String = "res://data/events/events.tres"
+const KINDS_DIR: String = "res://data/events/thieves"
+const MANUAL_BONUS: int = 1
+const CLICK_GAP_MS: int = 60  # (clicks closer than this count once: a held mouse is not a catch)
+
+var game: GameState
+var _last_click_ms: int = 0
+var _debug_due: bool = false  # (a thief sent from the F8 panel: it may come at any hour)
+static var _config: EventsConfig
+static var _kinds: Dictionary = {}
+
+
+func _init(state: GameState) -> void:
+	game = state
+
+
+func register(backend: LocalBackend) -> void:
+	for action: StringName in [&"thief_plan", &"thief_come", &"thief_steal", &"thief_click", &"thief_caught",
+			&"thief_escaped", &"thief_tidy", &"thief_debug"]:
+		backend.register(action, Callable(self, "_" + String(action)))
+
+
+static func config() -> EventsConfig:
+	if _config == null:
+		_config = load(CONFIG) as EventsConfig
+		if _config == null:
+			_config = EventsConfig.new()
+	return _config
+
+
+## Every ThiefData by id (data/events/thieves/*.tres).
+static func kinds() -> Dictionary:
+	if _kinds.is_empty():
+		for file: String in ResourceLoader.list_directory(KINDS_DIR):
+			if file.contains(".tres"):
+				var t := load(KINDS_DIR.path_join(file.trim_suffix(".remap"))) as ThiefData
+				if t != null:
+					_kinds[String(t.id)] = t
+	return _kinds
+
+
+static func kind_of(id: String) -> ThiefData:
+	return kinds().get(id) as ThiefData
+
+
+## Thieves may come now: the Town level reached, and the day hours.
+static func open_now(state: GameState) -> bool:
+	var cfg: EventsConfig = config()
+	var hour: float = MarketRules.hour_of(state.now())
+	return state.level >= cfg.thief_level and hour >= cfg.thief_hours.x and hour < cfg.thief_hours.y
+
+
+## The plan's next thief that is due now (index into thief_day.times), -1 none. Ones missed by more than
+## thief_late_seconds are skipped (events only while the game runs).
+static func due_index(state: GameState) -> int:
+	var plan: Dictionary = state.thief_day
+	if plan.is_empty() or int(plan.get("day", -1)) != MarketRules.game_day(state.now()):
+		return -1
+	var times: Array = plan.get("times", [])
+	var used: Array = plan.get("used", [])
+	for i: int in times.size():
+		if used.has(i):
+			continue
+		var t: int = int(times[i])
+		if state.now() >= t and state.now() <= t + config().thief_late_seconds:
+			return i
+	return -1
+
+
+func _thief_plan(_r: BackendRequest) -> BackendResult:
+	var day: int = MarketRules.game_day(game.now())
+	if int(game.thief_day.get("day", -1)) == day:
+		return BackendResult.accept("", game.thief_day.duplicate(true))
+	var cfg: EventsConfig = config()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("thieves:%d:%s" % [day, game.town_name])  # (one seeded plan a day: the forecast can read it too)
+	var start: int = MarketRules.day_start(day)
+	var from: int = start + int(cfg.thief_hours.x * 60.0)  # (a game hour is a real minute: MARKET_SECONDS 1440)
+	var to: int = start + int(cfg.thief_hours.y * 60.0)
+	var n: int = rng.randi_range(cfg.thieves_per_day.x, cfg.thieves_per_day.y)
+	var times: Array = []
+	var tries: int = 0
+	while times.size() < n and tries < 200:
+		tries += 1
+		var t: int = rng.randi_range(from, to - 30)
+		if times.all(func(o: Variant) -> bool: return absi(int(o) - t) >= cfg.thief_gap_seconds):
+			times.append(t)
+	times.sort()
+	var kinds_now: Array = []
+	for t: Variant in times:
+		kinds_now.append(_pick_kind(rng))
+	game.thief_day = {"day": day, "times": times, "kinds": kinds_now, "used": []}
+	return BackendResult.accept("", game.thief_day.duplicate(true))
+
+
+## A kind allowed at this Town level, by weight ("" none).
+func _pick_kind(rng: RandomNumberGenerator) -> String:
+	var pool: Array[ThiefData] = []
+	var total: float = 0.0
+	for t: Variant in kinds().values():
+		var d := t as ThiefData
+		if d.min_level <= maxi(game.level, config().thief_level) and d.weight > 0.0:
+			pool.append(d)
+			total += d.weight
+	pool.sort_custom(func(a: ThiefData, b: ThiefData) -> bool: return String(a.id) < String(b.id))
+	var roll: float = rng.randf() * total
+	for d: ThiefData in pool:
+		roll -= d.weight
+		if roll <= 0.0:
+			return String(d.id)
+	return String(pool[0].id) if not pool.is_empty() else ""
+
+
+func _thief_come(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if not game.thief.is_empty():
+		return BackendResult.refuse("", &"busy")  # (one thief at a time)
+	var i: int = due_index(game)
+	var debug_one: bool = OS.is_debug_build() and _debug_due and i >= 0
+	if not open_now(game) and not debug_one:
+		return BackendResult.refuse("", &"not_ready")
+	if i < 0:
+		return BackendResult.refuse("", &"not_ready")
+	var kind: ThiefData = kind_of(String((game.thief_day.kinds as Array)[i]))
+	if kind == null:
+		return BackendResult.refuse("", &"bad_request")
+	if store.is_empty() or (game.stock.get(store, {}) as Dictionary).is_empty():
+		return BackendResult.refuse("", &"sold_out")
+	(game.thief_day.used as Array).append(i)
+	_debug_due = false
+	game.thief = {"kind": String(kind.id), "store": store, "stolen": {}, "since": game.now(), "until": 0, "clicks": 0,
+		"need": kind.clicks, "found": not kind.disguised}
+	return BackendResult.accept("", game.thief.duplicate(true))
+
+
+func _thief_steal(_r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty() or int(game.thief.until) > 0:
+		return BackendResult.refuse("", &"bad_request")
+	var kind: ThiefData = kind_of(String(game.thief.kind))
+	var store := String(game.thief.store)
+	var shelf: Dictionary = game.stock.get(store, {})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("steal:%s:%d" % [store, game.now()])
+	var keys: Array = shelf.keys()
+	keys.sort()
+	var left: int = kind.steal_max
+	var stolen: Dictionary = {}
+	var tries: int = 0
+	while left > 0 and not shelf.is_empty() and tries < 50:  # (that stall only, capped)
+		tries += 1
+		keys = shelf.keys()
+		keys.sort()
+		var k: String = String(keys[rng.randi() % keys.size()])
+		shelf[k] = int(shelf[k]) - 1
+		if int(shelf[k]) <= 0:
+			shelf.erase(k)
+		stolen[k] = int(stolen.get(k, 0)) + 1
+		left -= 1
+	if stolen.is_empty():
+		game.thief = {}
+		return BackendResult.refuse("", &"sold_out")
+	game.thief.stolen = stolen
+	game.thief.until = game.now() + kind.time_limit
+	game.notify()
+	return BackendResult.accept("", game.thief.duplicate(true))
+
+
+func _thief_click(_r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty() or int(game.thief.until) <= 0 or game.now() > int(game.thief.until):
+		return BackendResult.refuse("", &"bad_request")
+	var ms: int = Time.get_ticks_msec()
+	if ms - _last_click_ms < CLICK_GAP_MS:
+		return BackendResult.refuse("", &"too_soon")
+	_last_click_ms = ms
+	if not bool(game.thief.found):  # (the tanuki: the first click finds him)
+		game.thief.found = true
+		return BackendResult.accept("", {"found": true, "clicks": 0, "need": int(game.thief.need)})
+	game.thief.clicks = mini(int(game.thief.clicks) + 1, int(game.thief.need))
+	return BackendResult.accept("", {"clicks": int(game.thief.clicks), "need": int(game.thief.need)})
+
+
+func _thief_caught(_r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty() or int(game.thief.until) <= 0 or int(game.thief.clicks) < int(game.thief.need):
+		return BackendResult.refuse("", &"bad_request")
+	var kind: ThiefData = kind_of(String(game.thief.kind))
+	var got: Array = []  # ([kind, id, n] as the reward card reads them)
+	for k: Variant in game.thief.stolen:  # (the stolen goods back, into the storehouse)
+		game.add_item(StringName(String(k)), int(game.thief.stolen[k]))
+		got.append(["item", String(k), int(game.thief.stolen[k])])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("loot:%s:%d" % [String(kind.id), game.now()])
+	for _i: int in kind.loot_rolls:
+		_grant(_roll(kind, rng), rng, got)
+	for _i: int in MANUAL_BONUS:  # (a manual catch: +1 item, so clicking stays worth it)
+		var bonus: Dictionary = {"kind": "item", "min": 1, "max": 1, "pool": "material", "tier": "good"}
+		_grant(bonus, rng, got)
+	game.record(&"thief_caught")
+	game.record(StringName("thief_caught_" + String(kind.id)))
+	var out: Dictionary = {"kind": String(kind.id), "got": _merge(got)}
+	game.thief = {}
+	game.notify()
+	return BackendResult.accept("", out)
+
+
+func _thief_escaped(r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	var left: bool = bool(r.payload.get("left", false))
+	if int(game.thief.until) <= 0:  # (gone before it stole anything)
+		game.thief = {}
+		return BackendResult.accept("", {"stolen": {}})
+	if not left and game.now() <= int(game.thief.until):
+		return BackendResult.refuse("", &"not_ready")
+	var out: Dictionary = {"kind": String(game.thief.kind), "stolen": (game.thief.stolen as Dictionary).duplicate()}
+	game.record(&"thief_escaped")
+	game.thief = {}
+	game.notify()
+	return BackendResult.accept("", out)
+
+
+func _thief_tidy(_r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	for k: Variant in game.thief.get("stolen", {}):  # (no offline losses)
+		game.add_item(StringName(String(k)), int(game.thief.stolen[k]))
+	var back: Dictionary = (game.thief.get("stolen", {}) as Dictionary).duplicate()
+	game.thief = {}
+	game.notify()
+	return BackendResult.accept("", {"returned": back})
+
+
+func _thief_debug(r: BackendRequest) -> BackendResult:
+	if not OS.is_debug_build():  # (never in a release build)
+		return BackendResult.refuse("", &"bad_request")
+	var id := String(r.payload.get("kind", ""))
+	if kind_of(id) == null or not game.thief.is_empty():
+		return BackendResult.refuse("", &"busy" if not game.thief.is_empty() else &"bad_request")
+	if int(game.thief_day.get("day", -1)) != MarketRules.game_day(game.now()):
+		_thief_plan(r)  # (today's own thieves still come)
+	(game.thief_day.times as Array).append(game.now())
+	(game.thief_day.kinds as Array).append(id)
+	_debug_due = true
+	return BackendResult.accept("", {"kind": id})
+
+
+## One loot entry by weight.
+func _roll(kind: ThiefData, rng: RandomNumberGenerator) -> Dictionary:
+	var total: float = 0.0
+	for e: Dictionary in kind.loot:
+		total += float(e.get("weight", 1))
+	var x: float = rng.randf() * total
+	for e: Dictionary in kind.loot:
+		x -= float(e.get("weight", 1))
+		if x <= 0.0:
+			return e
+	return kind.loot[0] if not kind.loot.is_empty() else {}
+
+
+func _grant(e: Dictionary, rng: RandomNumberGenerator, got: Array) -> void:
+	if e.is_empty():
+		return
+	var n: int = rng.randi_range(int(e.get("min", 1)), int(e.get("max", 1)))
+	match String(e.get("kind", "")):
+		"coins":
+			game.coins += n
+			game.earn("thieves", n)
+			got.append(["coins", "coins", n])
+		"kokorozuke":
+			game.fox += n
+			game.earn("thieves", 0, n)
+			got.append(["kokorozuke", "kokorozuke", n])
+		"rare_seed":
+			var crops: Array[ItemData] = RareSeeds.rare_crops(game)
+			if crops.is_empty():
+				_grant({"kind": "kokorozuke", "min": 1, "max": 2}, rng, got)
+				return
+			var crop: ItemData = crops[rng.randi() % crops.size()]
+			var id := String(crop.id)
+			game.seeds[id] = int(game.seeds.get(id, 0)) + n
+			game.rare_seeds[id] = int(game.rare_seeds.get(id, 0)) + n
+			got.append(["seed", id, n])
+		"item":
+			var pool: Array[ItemData] = pool_of(game, String(e.get("pool", "material")), String(e.get("tier", "common")))
+			if pool.is_empty():
+				_grant({"kind": "coins", "min": 20, "max": 40}, rng, got)
+				return
+			var it: ItemData = pool[rng.randi() % pool.size()]
+			game.add_item(it.id, n)
+			got.append(["item", String(it.id), n])
+
+
+## The goods of a pool the player can have now (materials: any; the rest: unlocked and in season), cheapest first,
+## cut to its tier: the cheaper, middle or dearest third.
+static func pool_of(state: GameState, pool: String, tier: String) -> Array[ItemData]:
+	var want: int = {"crop": ItemData.Kind.CROP, "product": ItemData.Kind.PRODUCT, "fruit": ItemData.Kind.FRUIT,
+		"material": ItemData.Kind.MATERIAL, "fish": ItemData.Kind.FISH}.get(pool, ItemData.Kind.MATERIAL)
+	var all: Array[ItemData] = []
+	for it: ItemData in state.items.values():
+		if it.kind != want or it.price <= 0 or it.rare:
+			continue
+		if want != ItemData.Kind.MATERIAL and not OrderRules.orderable(state, it):
+			continue
+		all.append(it)
+	all.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		return a.price < b.price if a.price != b.price else String(a.id) < String(b.id))
+	if all.size() < 3:
+		return all
+	var third: int = int(ceil(all.size() / 3.0))
+	match tier:
+		"good":
+			return all.slice(third, mini(all.size(), third * 2))
+		"rare":
+			return all.slice(all.size() - third)
+	return all.slice(0, third)
+
+
+## Same kind and id added together, in order.
+static func _merge(got: Array) -> Array:
+	var out: Array = []
+	for g: Array in got:
+		var found: bool = false
+		for o: Array in out:
+			if o[0] == g[0] and o[1] == g[1]:
+				o[2] = int(o[2]) + int(g[2])
+				found = true
+		if not found:
+			out.append(g.duplicate())
+	return out

@@ -768,6 +768,9 @@ msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과
 msgid "A teapot who pours and serves in a blink."
 msgstr "눈 깜짝할 새 따라 내는 찻주전자."
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "도둑이 %s에서 훔치고 있어요! 잡으세요!"
+
 msgid "A thousand sold"
 msgstr "천 개 판매"
 
@@ -1127,6 +1130,12 @@ msgstr "돌아가기 (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "화물선이 다시 떠나면 돌아와요."
+
+msgid "Bake-danuki"
+msgstr "바케다누키"
+
+msgid "Bakekujira"
+msgstr "바케쿠지라"
 
 msgid "Bamboo"
 msgstr "대나무"
@@ -1656,6 +1665,9 @@ msgstr "초 공방"
 msgid "Captain Funaki"
 msgstr "후나키 선장"
 
+msgid "Captain Gonzaemon"
+msgstr "곤자에몬 대장"
+
 msgid "Care for plants %d times"
 msgstr "식물을 %d번 돌보기"
 
@@ -1691,6 +1703,9 @@ msgstr "카스텔라"
 
 msgid "Cat"
 msgstr "고양이"
+
+msgid "Cat burglar"
+msgstr "고양이 도둑"
 
 msgid "Cat's bed"
 msgstr "고양이 침대"
@@ -2172,6 +2187,9 @@ msgstr "노점을 눌러 여세요."
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "클릭: 배우기 · 우클릭: 되돌리기 · 드래그: 이동 · 휠: 확대/축소"
 
+msgid "Clips of the last released"
+msgstr "마지막으로 내보낸 캐릭터의 동작"
+
 msgid "Close"
 msgstr "닫기"
 
@@ -2471,6 +2489,9 @@ msgstr "다이치"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "목수 다이치는 마을 지붕의 절반을 고쳤어요. 가게 들보를 똑똑 두드리고 고개를 끄덕여요."
+
+msgid "Daidarabotchi"
+msgstr "다이다라봇치"
 
 msgid "Daikon"
 msgstr "무"
@@ -2849,6 +2870,9 @@ msgstr "찻집의 저녁, 달밤"
 
 msgid "Evenings near the bridge"
 msgstr "다리 근처의 저녁"
+
+msgid "Event characters (dev)"
+msgstr "이벤트 캐릭터 (개발)"
 
 msgid "Every animal pen"
 msgstr "모든 동물 우리"
@@ -4581,6 +4605,9 @@ msgstr "카라카사는 외다리로 가게에서 가게로 깡충깡충 뛰어�
 msgid "Kata kata…"
 msgstr "딸깍딸깍…"
 
+msgid "Kaze"
+msgstr "카제"
+
 msgid "Kazu"
 msgstr "카즈"
 
@@ -4668,6 +4695,9 @@ msgstr "여우 석상이 도움이 됨"
 msgid "Kitsune udon"
 msgstr "키쓰네 우동"
 
+msgid "Kitsune-kamen"
+msgstr "키츠네카멘"
+
 msgid "Kodama"
 msgstr "고다마"
 
@@ -4694,6 +4724,9 @@ msgstr "코마는 낮에는 신사 문을 지켜요. 밤에는 시장에 오지�
 
 msgid "Kombu"
 msgstr "다시마"
+
+msgid "Koneko"
+msgstr "코네코"
 
 msgid "Konta"
 msgstr "콘타"
@@ -5151,6 +5184,9 @@ msgstr "밭의 달인"
 msgid "Master of the market"
 msgstr "시장의 명인"
 
+msgid "Master thief"
+msgstr "대도둑"
+
 msgid "Master volume"
 msgstr "전체 음량"
 
@@ -5243,6 +5279,9 @@ msgstr "귤나무"
 
 msgid "Mike"
 msgstr "미케"
+
+msgid "Mikoshi-nyūdō"
+msgstr "미코시뉴도"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "온화한 날씨: 손님들은 어디서든 먹어요."
@@ -5582,6 +5621,9 @@ msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
 msgid "Next: opens at Town level %d"
 msgstr "다음: 마을 레벨 %d에 열려요"
+
+msgid "Nezumi"
+msgstr "네즈미"
 
 msgid "Night"
 msgstr "밤"
@@ -6417,6 +6459,9 @@ msgstr "골라서 내 땅의 원하는 곳을 클릭하세요: 길까지 오솔�
 msgid "Pick it from your trees"
 msgstr "나무에서 따기"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "골라서 '내보내기': 카메라가 보는 곳에 나타나요. F8로 숨기기."
+
 msgid "Pick the fruit"
 msgstr "열매 따기"
 
@@ -6437,6 +6482,9 @@ msgstr "절임 공방"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "무와 오이를 쌀겨에 절여요 (쓰케모노)."
+
+msgid "Pickpocket"
+msgstr "소매치기"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "버섯, 열매, 산나물을 따요."
@@ -7449,6 +7497,9 @@ msgstr "판매: %s"
 msgid "Senbei"
 msgstr "센베이"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "지금 도둑 보내기 (물건 있는 가게로)"
+
 msgid "Serow"
 msgstr "산양"
 
@@ -8163,6 +8214,9 @@ msgstr "장롱"
 msgid "Tanuki"
 msgstr "너구리"
 
+msgid "Tanuki trickster"
+msgstr "너구리 사기꾼"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "건설(G)에서 다리를 여세요."
 
@@ -8315,6 +8369,9 @@ msgstr "이 스킬은 최고 랭크예요."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어요."
+
+msgid "The %s got away with %d goods."
+msgstr "%s이(가) 물건 %d개를 가지고 도망쳤어요."
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: 타마의 농장 가게(동물 우리)에서 사서 짓기로 놓습니다"
@@ -8778,6 +8835,15 @@ msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요.
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "낮에 일해요 (오전 5시~오후 7시). 밤엔 츠쿠모가미가 교대해요: 밤 참고."
 
+msgid "Thief caught!"
+msgstr "도둑을 잡았어요!"
+
+msgid "Thieves"
+msgstr "도둑"
+
+msgid "Thieves caught"
+msgstr "잡은 도둑"
+
 msgid "Things ready on the farm"
 msgstr "농장에서 준비된 것"
 
@@ -9212,6 +9278,9 @@ msgstr "매실주"
 
 msgid "Umi"
 msgstr "우미"
+
+msgid "Umibōzu"
+msgstr "우미보즈"
 
 msgid "Uncommon"
 msgstr "드묾"
@@ -9723,6 +9792,9 @@ msgstr "건설 중에 상점에서 산 물건이에요. 결제하면 남고, 결
 msgid "You caught a %s!"
 msgstr "%s을(를) 잡았어요!"
 
+msgid "You caught the %s!"
+msgstr "%s을(를) 잡았어요!"
+
 msgid "You dug up %s!"
 msgstr "%s 을(를) 캐냈어요!"
 
@@ -9848,6 +9920,9 @@ msgstr "유키"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "눈의 정령 유키는 차가운 과자만 사요. 그녀가 선 자리엔 계산대에 작은 서리꽃이 피어요."
+
+msgid "Yuki-nyūdō"
+msgstr "유키뉴도"
 
 msgid "Yusura bush"
 msgstr "앵두나무"
@@ -10313,6 +10388,9 @@ msgstr "보유 %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "오가마"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"

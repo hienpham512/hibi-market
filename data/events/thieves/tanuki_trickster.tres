@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ThiefData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/thief_data.gd" id="1_thief"]
+
+[resource]
+script = ExtResource("1_thief")
+id = &"tanuki_trickster"
+display_name = "Tanuki trickster"
+character = &"e06_tanuki"
+weight = 2.0
+min_level = 7
+run_pace = 1.0
+clicks = 6
+time_limit = 40
+dodge = 0.4
+steal_max = 4
+disguised = true
+needs_two_guards = false
+loot = Array[Dictionary]([{"kind": "rare_seed", "min": 1, "max": 1, "weight": 3}, {"kind": "kokorozuke", "min": 1, "max": 3, "weight": 4}, {"kind": "coins", "min": 20, "max": 50, "weight": 2}])
+loot_rolls = 2

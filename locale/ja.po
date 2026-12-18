@@ -768,6 +768,9 @@ msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓
 msgid "A teapot who pours and serves in a blink."
 msgstr "あっという間に注いで出す急須。"
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "泥棒が%sから盗んでいます！捕まえて！"
+
 msgid "A thousand sold"
 msgstr "千個売れた"
 
@@ -1127,6 +1130,12 @@ msgstr "戻る (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "貨物船がまた出航したら戻ってきます。"
+
+msgid "Bake-danuki"
+msgstr "化け狸"
+
+msgid "Bakekujira"
+msgstr "化け鯨"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -1656,6 +1665,9 @@ msgstr "ろうそく工房"
 msgid "Captain Funaki"
 msgstr "船木船長"
 
+msgid "Captain Gonzaemon"
+msgstr "権左衛門隊長"
+
 msgid "Care for plants %d times"
 msgstr "植物の世話を%d回する"
 
@@ -1691,6 +1703,9 @@ msgstr "カステラ"
 
 msgid "Cat"
 msgstr "猫"
+
+msgid "Cat burglar"
+msgstr "猫泥棒"
 
 msgid "Cat's bed"
 msgstr "猫の寝床"
@@ -2172,6 +2187,9 @@ msgstr "屋台をクリックして開きましょう。"
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "クリック：覚える・右クリック：戻す・ドラッグ：移動・ホイール：ズーム"
 
+msgid "Clips of the last released"
+msgstr "最後に出したキャラのクリップ"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -2471,6 +2489,9 @@ msgstr "大地"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "大工の大地は町の屋根の半分を直してきました。あなたの店の梁をこんこんと叩き、うなずきます。"
+
+msgid "Daidarabotchi"
+msgstr "ダイダラボッチ"
 
 msgid "Daikon"
 msgstr "大根"
@@ -2849,6 +2870,9 @@ msgstr "茶屋の夕方、月の夜"
 
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
+
+msgid "Event characters (dev)"
+msgstr "イベントキャラ（開発）"
 
 msgid "Every animal pen"
 msgstr "すべての動物小屋"
@@ -4581,6 +4605,9 @@ msgstr "唐傘は一本足で店から店へぴょんぴょん跳ねます。雨
 msgid "Kata kata…"
 msgstr "カタカタ…"
 
+msgid "Kaze"
+msgstr "風"
+
 msgid "Kazu"
 msgstr "和"
 
@@ -4668,6 +4695,9 @@ msgstr "狐の像があると来やすい"
 msgid "Kitsune udon"
 msgstr "きつねうどん"
 
+msgid "Kitsune-kamen"
+msgstr "狐面"
+
 msgid "Kodama"
 msgstr "木霊"
 
@@ -4694,6 +4724,9 @@ msgstr "狛は昼間は神社の門を守っています。夜は市に来ます
 
 msgid "Kombu"
 msgstr "昆布"
+
+msgid "Koneko"
+msgstr "子猫"
 
 msgid "Konta"
 msgstr "コン太"
@@ -5151,6 +5184,9 @@ msgstr "畑の名人"
 msgid "Master of the market"
 msgstr "市の名人"
 
+msgid "Master thief"
+msgstr "大泥棒"
+
 msgid "Master volume"
 msgstr "全体の音量"
 
@@ -5243,6 +5279,9 @@ msgstr "みかんの木"
 
 msgid "Mike"
 msgstr "ミケ"
+
+msgid "Mikoshi-nyūdō"
+msgstr "見越し入道"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "おだやかな天気：お客さんはどこででも食べます。"
@@ -5582,6 +5621,9 @@ msgstr "次：列に%d枠、%d%%速く"
 
 msgid "Next: opens at Town level %d"
 msgstr "次：町のレベル%dで開く"
+
+msgid "Nezumi"
+msgstr "鼠"
 
 msgid "Night"
 msgstr "夜"
@@ -6417,6 +6459,9 @@ msgstr "選んで自分の土地の好きな場所をクリック：道まで小
 msgid "Pick it from your trees"
 msgstr "木から摘む"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "選んで「出す」：カメラの見ている所に現れます。F8で隠す。"
+
 msgid "Pick the fruit"
 msgstr "実を摘む"
 
@@ -6437,6 +6482,9 @@ msgstr "漬物小屋"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "大根やきゅうりをぬかに漬けます（漬物）。"
+
+msgid "Pickpocket"
+msgstr "スリ"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "キノコ・木の実・山菜を摘む。"
@@ -7449,6 +7497,9 @@ msgstr "売り物：%s"
 msgid "Senbei"
 msgstr "せんべい"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "今すぐ泥棒を送る（品のある店へ）"
+
 msgid "Serow"
 msgstr "カモシカ"
 
@@ -8163,6 +8214,9 @@ msgstr "箪笥"
 msgid "Tanuki"
 msgstr "タヌキ"
 
+msgid "Tanuki trickster"
+msgstr "化け狸の詐欺師"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "「建てる」（G）で「橋」を開きます。"
 
@@ -8315,6 +8369,9 @@ msgstr "このスキルは最高ランクです。"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
+
+msgid "The %s got away with %d goods."
+msgstr "%sは%d個の品を持って逃げた。"
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s：タマの農場の店（動物小屋）で買い、建てるで置きます"
@@ -8778,6 +8835,15 @@ msgstr "手を振ってお別れ。いつでもまた雇えます。"
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "昼に働きます（午前5時〜午後7時）。夜は付喪神が交代します：「夜」へ。"
 
+msgid "Thief caught!"
+msgstr "泥棒を捕まえた！"
+
+msgid "Thieves"
+msgstr "泥棒"
+
+msgid "Thieves caught"
+msgstr "捕まえた泥棒"
+
 msgid "Things ready on the farm"
 msgstr "畑で準備ができたもの"
 
@@ -9212,6 +9278,9 @@ msgstr "梅酒"
 
 msgid "Umi"
 msgstr "うみ"
+
+msgid "Umibōzu"
+msgstr "海坊主"
 
 msgid "Uncommon"
 msgstr "稀"
@@ -9723,6 +9792,9 @@ msgstr "建築中にショップで買ったものです。支払えば確定し
 msgid "You caught a %s!"
 msgstr "%sをつかまえた！"
 
+msgid "You caught the %s!"
+msgstr "%sを捕まえた！"
+
 msgid "You dug up %s!"
 msgstr "%s を掘り当てた！"
 
@@ -9848,6 +9920,9 @@ msgstr "雪"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "雪の精の雪は、冷たいお菓子しか買いません。彼女が立つと、カウンターに小さな霜の花が咲きます。"
+
+msgid "Yuki-nyūdō"
+msgstr "雪入道"
 
 msgid "Yusura bush"
 msgstr "ゆすらうめの木"
@@ -10313,6 +10388,9 @@ msgstr "所持 %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "大蝦蟇"
 
 msgid "Ōmagatoki"
 msgstr "逢魔時"

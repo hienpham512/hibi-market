@@ -50,6 +50,9 @@ var tetsu: Dictionary = {}
 ## D668: stores whose seller must keep the player's list as it is (the switch off); absent: the seller may swap a sold-out
 ## good for another one of theirs in the storehouse.
 var seller_fixed: Dictionary = {}
+## D1117: the market events' thief now ({} none: ThiefRules) and today's plan of thieves.
+var thief: Dictionary = {}
+var thief_day: Dictionary = {}
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
 var day_orders: Dictionary = {}
 ## D688: the past days' challenges, newest first: [{day, done (n), of (n), pack ("" none)}], 30 kept.
@@ -709,6 +712,8 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"fishers_hired": {},    # plot -> when its fisherman was hired (polish-02 #33)
 	"tetsu": {},            # market water part -> Old Tetsu hired there (D656)
 	"seller_fixed": {},     # store -> true: its seller keeps the list as set (D668)
+	"thief": {},            # the thief now: kind, store, stolen, until, clicks (D1117)
+	"thief_day": {},        # today's planned thieves: day, times, kinds, used (D1117)
 	"day_orders": {},       # the orders of the day after the story (D671)
 	"day_log": [],          # the past days' challenges (D688)
 	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)

@@ -11115,3 +11115,18 @@ The owner: "giants will be ×2, others ×1". The market events' giants (role "Gi
 Umibōzu, Ōgama, Yuki-nyūdō, Bakekujira) are shown at twice their built size, the thieves and guards as built. The
 F8 panel releases each at that size (EventTest.size_of; its size buttons removed); the events will use the same.
 docs/events.md updated.
+
+## D1117 — Market events Phase 1: thieves (18 Dec 2026)
+The owner: "let's implement in the game" (docs/requests/market-event-01.md, Phase 1 first). Built as the request
+asks: data-driven (EventsConfig, ThiefData .tres), every change a request (ThiefRules), one thief at a time, a seeded
+plan of 3–6 a game day in the day hours (07–17) from Town level 5, only while the game runs and the player is at the
+market (a planned thief missed by 3 minutes does not come; leaving the market lets a thief go; a game closed
+mid-chase gives the goods back: thief_tidy). The thief walks the streets to a stocked stall, steals up to its
+steal_max from that stall only (a shaking "!" over it, a pop-up "Thieves" alert that also focuses the camera), runs
+with a dust trail, the catch meter (●○ and its time) over its head, an arrow at the screen's edge after 15 s; each
+click fills the meter and makes it dodge; full, it gives up, drops its bag and the reward card shows the goods back
+and its loot (+1 material for a manual catch); time up, it gets away with what it took. The tanuki strolls like a
+customer after the theft: the first click finds him in a puff of smoke. Clicks closer than 60 ms count once.
+Not built yet: guards (they come with the guard post, Phase 3), the master thief's exclusive decoration, the cat
+burglar's jumps over stalls, sounds of their own. Tests: tests/unit/test_thieves.gd (not run: the owner tests first).
+New texts in all languages (Ōgama in Chinese 巨蛙: 蟆 is not in the font's subset).

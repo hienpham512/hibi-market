@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ThiefData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/events/thief_data.gd" id="1_thief"]
+
+[resource]
+script = ExtResource("1_thief")
+id = &"master_thief"
+display_name = "Master thief"
+character = &"e05_master_thief"
+weight = 0.6
+min_level = 9
+run_pace = 3.2
+clicks = 12
+time_limit = 25
+dodge = 0.9
+steal_max = 6
+disguised = false
+needs_two_guards = true
+loot = Array[Dictionary]([{"kind": "item", "min": 1, "max": 2, "weight": 4, "pool": "product", "tier": "rare"}, {"kind": "item", "min": 1, "max": 2, "weight": 3, "pool": "fish", "tier": "rare"}, {"kind": "rare_seed", "min": 1, "max": 2, "weight": 2}, {"kind": "kokorozuke", "min": 2, "max": 5, "weight": 3}, {"kind": "coins", "min": 80, "max": 160, "weight": 3}])
+loot_rolls = 3

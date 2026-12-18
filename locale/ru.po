@@ -768,6 +768,9 @@ msgstr "Снова кондитерская! Я Момо. Полки всегд�
 msgid "A teapot who pours and serves in a blink."
 msgstr "Чайник, что наливает и подаёт в мгновение ока."
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "Вор обкрадывает %s! Лови его!"
+
 msgid "A thousand sold"
 msgstr "Тысяча продаж"
 
@@ -1127,6 +1130,12 @@ msgstr "Назад (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Вернутся, когда грузовое судно снова уйдёт."
+
+msgid "Bake-danuki"
+msgstr "Бакэ-дануки"
+
+msgid "Bakekujira"
+msgstr "Бакэкудзира"
 
 msgid "Bamboo"
 msgstr "Бамбук"
@@ -1656,6 +1665,9 @@ msgstr "Свечная мастерская"
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
 
+msgid "Captain Gonzaemon"
+msgstr "Капитан Гондзаэмон"
+
 msgid "Care for plants %d times"
 msgstr "Ухаживайте за растениями %d раз"
 
@@ -1691,6 +1703,9 @@ msgstr "Кастелла"
 
 msgid "Cat"
 msgstr "Кошка"
+
+msgid "Cat burglar"
+msgstr "Кошка-воровка"
 
 msgid "Cat's bed"
 msgstr "Кошачья лежанка"
@@ -2172,6 +2187,9 @@ msgstr "Нажмите на свою лавку, чтобы открыть."
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Клик: изучить · ПКМ: вернуть · Перетаскивание: двигать · Колесо: масштаб"
 
+msgid "Clips of the last released"
+msgstr "Анимации последнего выпущенного"
+
 msgid "Close"
 msgstr "Закрыть"
 
@@ -2471,6 +2489,9 @@ msgstr "Дайти"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "Плотник Даити починил полгорода крыш. Он простукивает балки вашей лавки и одобрительно кивает."
+
+msgid "Daidarabotchi"
+msgstr "Дайдарабоччи"
 
 msgid "Daikon"
 msgstr "Дайкон"
@@ -2849,6 +2870,9 @@ msgstr "Вечера в чайной, лунные ночи"
 
 msgid "Evenings near the bridge"
 msgstr "Вечера у моста"
+
+msgid "Event characters (dev)"
+msgstr "Персонажи событий (разработка)"
 
 msgid "Every animal pen"
 msgstr "Все загоны"
@@ -4581,6 +4605,9 @@ msgstr "Каракаса скачет на одной ноге от лавки �
 msgid "Kata kata…"
 msgstr "Ката-ката…"
 
+msgid "Kaze"
+msgstr "Кадзэ"
+
 msgid "Kazu"
 msgstr "Кадзу"
 
@@ -4668,6 +4695,9 @@ msgstr "Помогают статуи кицунэ"
 msgid "Kitsune udon"
 msgstr "Кицунэ-удон"
 
+msgid "Kitsune-kamen"
+msgstr "Кицунэ-камэн"
+
 msgid "Kodama"
 msgstr "Кодама"
 
@@ -4694,6 +4724,9 @@ msgstr "Кома днём охраняет ворота храма. Ночью �
 
 msgid "Kombu"
 msgstr "Комбу"
+
+msgid "Koneko"
+msgstr "Конэко"
 
 msgid "Konta"
 msgstr "Конта"
@@ -5151,6 +5184,9 @@ msgstr "Мастер полей"
 msgid "Master of the market"
 msgstr "Мастер рынка"
 
+msgid "Master thief"
+msgstr "Мастер-вор"
+
 msgid "Master volume"
 msgstr "Общая громкость"
 
@@ -5243,6 +5279,9 @@ msgstr "Мандариновое дерево"
 
 msgid "Mike"
 msgstr "Микэ"
+
+msgid "Mikoshi-nyūdō"
+msgstr "Микоси-нюдо"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "Мягкая погода: покупатели едят где угодно."
@@ -5582,6 +5621,9 @@ msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
 msgid "Next: opens at Town level %d"
 msgstr "Следующее: откроется на %d-м уровне"
+
+msgid "Nezumi"
+msgstr "Нэдзуми"
 
 msgid "Night"
 msgstr "Ночь"
@@ -6417,6 +6459,9 @@ msgstr "Выберите и щёлкните где хотите на своей
 msgid "Pick it from your trees"
 msgstr "Собрать с деревьев"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "Выберите и нажмите «Выпустить»: появится там, куда смотрит камера. F8 скрывает панель."
+
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -6437,6 +6482,9 @@ msgstr "Соленья"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "Солит дайкон и огурцы в рисовых отрубях (цукэмоно)."
+
+msgid "Pickpocket"
+msgstr "Карманник"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Собирает грибы, ягоды и дикие травы."
@@ -7449,6 +7497,9 @@ msgstr "Продаёт: %s"
 msgid "Senbei"
 msgstr "Сэнбэй"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "Отправить вора сейчас (к лавке с товаром)"
+
 msgid "Serow"
 msgstr "Серау"
 
@@ -8163,6 +8214,9 @@ msgstr "Комод тансу"
 msgid "Tanuki"
 msgstr "Тануки"
 
+msgid "Tanuki trickster"
+msgstr "Тануки-обманщик"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "Нажмите «Строить» (G) и откройте «Мосты»."
 
@@ -8315,6 +8369,9 @@ msgstr "Этот навык на высшем ранге."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
+
+msgid "The %s got away with %d goods."
+msgstr "%s сбежал с товарами: %d."
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: покупается в лавке Тамы (Загоны), ставится через «Строить»"
@@ -8778,6 +8835,15 @@ msgstr "Машут на прощание; их можно снова нанят�
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "Работают днём (с 5 до 19). Ночью их сменяют цукумо: см. «Ночью»."
 
+msgid "Thief caught!"
+msgstr "Вор пойман!"
+
+msgid "Thieves"
+msgstr "Воры"
+
+msgid "Thieves caught"
+msgstr "Пойманные воры"
+
 msgid "Things ready on the farm"
 msgstr "Готово на ферме"
 
@@ -9212,6 +9278,9 @@ msgstr "Умэсю"
 
 msgid "Umi"
 msgstr "Уми"
+
+msgid "Umibōzu"
+msgstr "Умибодзу"
 
 msgid "Uncommon"
 msgstr "Необычный"
@@ -9723,6 +9792,9 @@ msgstr "Это куплено в магазине во время стройки
 msgid "You caught a %s!"
 msgstr "Вы поймали: %s!"
 
+msgid "You caught the %s!"
+msgstr "Вы поймали: %s!"
+
 msgid "You dug up %s!"
 msgstr "Вы выкопали %s!"
 
@@ -9848,6 +9920,9 @@ msgstr "Юки"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "Юки, дух снега, покупает только холодные сладости. Там, где она стоит, на прилавке расцветает иней."
+
+msgid "Yuki-nyūdō"
+msgstr "Юки-нюдо"
 
 msgid "Yusura bush"
 msgstr "Куст войлочной вишни"
@@ -10313,6 +10388,9 @@ msgstr "у вас %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "Огама"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"

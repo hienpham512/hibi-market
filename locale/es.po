@@ -768,6 +768,9 @@ msgstr "¡Otra vez una tienda de dulces! Soy Momo. Mantendré sus estantes lleno
 msgid "A teapot who pours and serves in a blink."
 msgstr "Una tetera que sirve en un abrir y cerrar de ojos."
 
+msgid "A thief is stealing from %s! Catch them!"
+msgstr "¡Un ladrón está robando en %s! ¡Atrápalo!"
+
 msgid "A thousand sold"
 msgstr "Mil vendidos"
 
@@ -1127,6 +1130,12 @@ msgstr "Volver (Esc)"
 
 msgid "Back when the cargo ship sails again."
 msgstr "Vuelven cuando el barco de carga zarpe de nuevo."
+
+msgid "Bake-danuki"
+msgstr "Bake-danuki"
+
+msgid "Bakekujira"
+msgstr "Bakekujira"
 
 msgid "Bamboo"
 msgstr "Bambú"
@@ -1656,6 +1665,9 @@ msgstr "Taller de velas"
 msgid "Captain Funaki"
 msgstr "Capitán Funaki"
 
+msgid "Captain Gonzaemon"
+msgstr "Capitán Gonzaemon"
+
 msgid "Care for plants %d times"
 msgstr "Cuida plantas %d veces"
 
@@ -1691,6 +1703,9 @@ msgstr "Castella"
 
 msgid "Cat"
 msgstr "Gato"
+
+msgid "Cat burglar"
+msgstr "Gata ladrona"
 
 msgid "Cat's bed"
 msgstr "Cama del gato"
@@ -2172,6 +2187,9 @@ msgstr "Pulsa tu puesto para abrirlo."
 msgid "Click: learn · Right-click: take back · Drag: move · Wheel: zoom"
 msgstr "Clic: aprender · Clic derecho: devolver · Arrastrar: mover · Rueda: zoom"
 
+msgid "Clips of the last released"
+msgstr "Animaciones del último soltado"
+
 msgid "Close"
 msgstr "Cerrar"
 
@@ -2471,6 +2489,9 @@ msgstr "Daichi"
 
 msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
 msgstr "Daichi el carpintero ha arreglado la mitad de los tejados del pueblo. Revisa las vigas de tu puesto con un golpecito y un gesto de aprobación."
+
+msgid "Daidarabotchi"
+msgstr "Daidarabotchi"
 
 msgid "Daikon"
 msgstr "Daikon"
@@ -2849,6 +2870,9 @@ msgstr "Tardes en la casa de té, noches de luna"
 
 msgid "Evenings near the bridge"
 msgstr "Tardes cerca del puente"
+
+msgid "Event characters (dev)"
+msgstr "Personajes de evento (dev)"
 
 msgid "Every animal pen"
 msgstr "Todos los corrales"
@@ -4581,6 +4605,9 @@ msgstr "Karakasa salta a la pata coja de puesto en puesto. Las noches de lluvia 
 msgid "Kata kata…"
 msgstr "Kata kata…"
 
+msgid "Kaze"
+msgstr "Kaze"
+
 msgid "Kazu"
 msgstr "Kazu"
 
@@ -4668,6 +4695,9 @@ msgstr "Las estatuas de kitsune ayudan"
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
 
+msgid "Kitsune-kamen"
+msgstr "Kitsune-kamen"
+
 msgid "Kodama"
 msgstr "Kodama"
 
@@ -4694,6 +4724,9 @@ msgstr "Koma guarda la puerta del santuario de día. De noche viene al mercado, 
 
 msgid "Kombu"
 msgstr "Kombu"
+
+msgid "Koneko"
+msgstr "Koneko"
 
 msgid "Konta"
 msgstr "Konta"
@@ -5151,6 +5184,9 @@ msgstr "Maestro de los campos"
 msgid "Master of the market"
 msgstr "Maestro del mercado"
 
+msgid "Master thief"
+msgstr "Maestro ladrón"
+
 msgid "Master volume"
 msgstr "Volumen general"
 
@@ -5243,6 +5279,9 @@ msgstr "Mandarino"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Mikoshi-nyūdō"
+msgstr "Mikoshi-nyūdō"
 
 msgid "Mild weather: customers eat anywhere."
 msgstr "Tiempo suave: los clientes comen en cualquier sitio."
@@ -5582,6 +5621,9 @@ msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
 
 msgid "Next: opens at Town level %d"
 msgstr "Siguiente: se abre en el nivel %d"
+
+msgid "Nezumi"
+msgstr "Nezumi"
 
 msgid "Night"
 msgstr "Noche"
@@ -6417,6 +6459,9 @@ msgstr "Elígelo y haz clic donde quieras en tu terreno: se traza un camino hast
 msgid "Pick it from your trees"
 msgstr "Recógelo de tus árboles"
 
+msgid "Pick one, Release: it comes where the camera looks. F8 hides this."
+msgstr "Elige uno, Soltar: aparece donde mira la cámara. F8 oculta esto."
+
 msgid "Pick the fruit"
 msgstr "Recoger la fruta"
 
@@ -6437,6 +6482,9 @@ msgstr "Casa de encurtidos"
 
 msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
 msgstr "Encurte daikon y pepinos en salvado de arroz (tsukemono)."
+
+msgid "Pickpocket"
+msgstr "Carterista"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Recoge setas, bayas y plantas silvestres."
@@ -7449,6 +7497,9 @@ msgstr "Vende: %s"
 msgid "Senbei"
 msgstr "Senbei"
 
+msgid "Send a thief now (to a stocked stall)"
+msgstr "Enviar un ladrón ahora (a un puesto con género)"
+
 msgid "Serow"
 msgstr "Serau"
 
@@ -8163,6 +8214,9 @@ msgstr "Cómoda tansu"
 msgid "Tanuki"
 msgstr "Tanuki"
 
+msgid "Tanuki trickster"
+msgstr "Tanuki embaucador"
+
 msgid "Tap Build (G) and open Bridges."
 msgstr "Pulsa Construir (G) y abre Puentes."
 
@@ -8315,6 +8369,9 @@ msgstr "Esa habilidad está en su rango máximo."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Esa tienda tiene todos los vendedores que caben: mejórala para más."
+
+msgid "The %s got away with %d goods."
+msgstr "%s escapó con %d productos."
 
 msgid "The %s: bought at Tama's farm store (Animal pens), placed with Build"
 msgstr "%s: se compra en la tienda de Tama (Corrales) y se coloca con Construir"
@@ -8778,6 +8835,15 @@ msgstr "Se despiden con la mano; puedes contratarlos cuando quieras."
 msgid "They work by day (5 am to 7 pm). At night the tsukumo take over: see By night."
 msgstr "Trabajan de día (5 a 19 h). De noche toman el relevo los tsukumo: ver De noche."
 
+msgid "Thief caught!"
+msgstr "¡Ladrón atrapado!"
+
+msgid "Thieves"
+msgstr "Ladrones"
+
+msgid "Thieves caught"
+msgstr "Ladrones atrapados"
+
 msgid "Things ready on the farm"
 msgstr "Listo en la granja"
 
@@ -9212,6 +9278,9 @@ msgstr "Umeshu"
 
 msgid "Umi"
 msgstr "Umi"
+
+msgid "Umibōzu"
+msgstr "Umibōzu"
 
 msgid "Uncommon"
 msgstr "Poco común"
@@ -9723,6 +9792,9 @@ msgstr "Los compraste en la tienda mientras construías. Paga para quedártelos;
 msgid "You caught a %s!"
 msgstr "¡Atrapaste: %s!"
 
+msgid "You caught the %s!"
+msgstr "¡Atrapaste: %s!"
+
 msgid "You dug up %s!"
 msgstr "¡Desenterraste %s!"
 
@@ -9848,6 +9920,9 @@ msgstr "Yuki"
 
 msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
 msgstr "Yuki, el espíritu de la nieve, solo compra dulces fríos. Donde se pone, florece un poco de escarcha en el mostrador."
+
+msgid "Yuki-nyūdō"
+msgstr "Yuki-nyūdō"
 
 msgid "Yusura bush"
 msgstr "Arbusto de yusura"
@@ -10313,6 +10388,9 @@ msgstr "tienes %d"
 
 msgid "×%d"
 msgstr "×%d"
+
+msgid "Ōgama"
+msgstr "Ōgama"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"
