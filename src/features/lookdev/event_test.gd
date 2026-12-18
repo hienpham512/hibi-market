@@ -224,7 +224,7 @@ func _send_thief(kind_id: String) -> void:
 func _add_guard(who: String) -> void:
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_debug_guard", {"who": who}))
 	_status.text = ("Guard added: %s. Guards: %d" % [r.data.get("who", who), ThiefRules.guards(play.game).size()]) if r.accepted \
-		else ("No more guards (%d at most)." % ThiefRules.config().guards_most if r.error == &"too_many_guards" else "Could not add a guard.")
+		else ("Every guard post is full (%d each)." % ThiefRules.config().guards_per_post if r.error == &"too_many_guards" else "Could not add a guard.")
 
 
 func _remove_all() -> void:

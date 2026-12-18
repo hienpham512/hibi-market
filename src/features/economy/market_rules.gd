@@ -4505,13 +4505,16 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	if d.fixed_job == "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
 		return _no(&"too_many_takers")  # (D449)
-	if d.fixed_job == "guard" and role_count(game, "guard") >= ThiefRules.config().guards_most:
-		return _no(&"too_many_guards")  # (D1118)
+	var first_job: String = d.fixed_job
+	if d.role == StaffData.Role.GUARD:  # (D1118, D1122: a guard starts at a post with room, the bansho first)
+		first_job = ThiefRules.post_with_room(game)
+		if first_job.is_empty():
+			return _no(&"too_many_guards")
 	if game.coins < d.hire_cost:
 		return _no(&"not_enough_coins")
 	game.coins -= d.hire_cost
 	game.spend("hiring", d.hire_cost)
-	game.staff[who] = {"job": d.fixed_job, "level": maxi(1, d.start_level), "xp": 0, "hired": game.now()}
+	game.staff[who] = {"job": first_job, "level": maxi(1, d.start_level), "xp": 0, "hired": game.now()}
 	game.record(&"hire")
 	var out := _ok()
 	out.data = {"who": who}
@@ -4524,6 +4527,21 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 	var d: StaffData = game.staff_type(String(who))
 	if d == null or not game.staff.has(who) or not d.fixed_job.is_empty():
 		return _no(&"bad_request")
+	if d.role == StaffData.Role.GUARD:  # (D1122: a guard goes to a post with room, or off duty)
+		if job == "":
+			game.staff[who]["job"] = ""
+			return _ok()
+		if not ThiefRules.is_guard_job(job):
+			return _no(&"bad_request")
+		var uid: String = ThiefRules.post_of(game, job)
+		if ThiefRules.job_for_post(game, uid) != job:
+			return _no(&"bad_request")
+		var there: Array[String] = ThiefRules.guards_at(game, uid)
+		there.erase(who)
+		if there.size() >= ThiefRules.config().guards_per_post:
+			return _no(&"post_full")
+		game.staff[who]["job"] = job
+		return _ok()
 	if d.role == StaffData.Role.SELLER and job == "take_orders":
 		if String(game.staff[who].job) != "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
 			return _no(&"too_many_takers")  # (D449: four order takers at most)

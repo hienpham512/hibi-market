@@ -2217,6 +2217,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var svc: String = String((hit.piece as PlacePiece).get_meta(&"service"))
 		if svc == "bansho":
 			open_bansho(p as MarketBase, p.piece_nodes[int(hit.index)] as Node3D)
+		elif svc == "guard_post":  # (D1122: a guard post the player built: its guards)
+			open_guard_post(String((hit.piece as PlacePiece).get_meta(&"uid", "")))
 		elif svc == "temple":  # (D517: wishes)
 			open_temple()
 		elif svc == "ship_ticket_office":  # (D832: the island's ship)
@@ -2509,8 +2511,10 @@ func _reason(error: StringName) -> String:
 			return tr("Four order takers at most.")
 		&"too_many_keepers":
 			return tr("Four order keepers at most.")
-		&"too_many_guards":  # (D1118)
-			return tr("%d guards at most.") % ThiefRules.config().guards_most
+		&"too_many_guards":  # (D1118, D1122)
+			return tr("Every guard post is full (%d guards each): build another guard post (Build, Services).") % ThiefRules.config().guards_per_post
+		&"post_full":
+			return tr("This guard post has %d guards already.") % ThiefRules.config().guards_per_post
 		&"held_for_orders":
 			return tr("Those goods are kept for the orders.")
 		&"store_full_of_staff":
@@ -11880,6 +11884,10 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 
 func _jobs_for(d: StaffData) -> Array[String]:
 	var out: Array[String] = [""]
+	if d.role == StaffData.Role.GUARD:  # (D1122: a guard post, the town's first)
+		for p: Dictionary in ThiefRules.posts(game):
+			out.append(ThiefRules.job_for_post(game, String(p.uid)))
+		return out
 	if d.role == StaffData.Role.SELLER:
 		out.append("take_orders")  # (D421: taking the customers' orders round the market)
 		for slot_id: Variant in game.lots:
@@ -11892,6 +11900,8 @@ func _jobs_for(d: StaffData) -> Array[String]:
 
 
 func _job_name(job: String) -> String:
+	if ThiefRules.is_guard_job(job):  # (D1122: the guard post they are at)
+		return post_name(ThiefRules.post_of(game, job))
 	if job.begins_with("store:"):  # (D468: the place's own name, or its town name numbered when there are several)
 		var id: String = job.trim_prefix("store:")
 		var names: Dictionary = _place_names()
@@ -17844,7 +17854,101 @@ func open_bansho(_market: MarketBase = null, _node: Node3D = null) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Guard post") + "  ·  " + tr("Lost & Found")
 	w.tabs = [["bundle", tr("Lost & Found"), _lost_found_tab]]
+	var town_post: String = ThiefRules.post_of(game, "guard")  # (D1122: the town's own guard post keeps guards too)
+	if not town_post.is_empty():
+		w.tabs.append(["guard", tr("Guards"), func(win: CatalogWindow) -> void: _guard_post_tab(win, town_post),
+			Callable(), func() -> Dictionary: return {"n": ThiefRules.guards_at(game, town_post).size(),
+				"colour": Color("9fd88a"), "icons": []}])
 	open_window(w)
+
+
+## D1122 (the owner: "the player can build guard posts too; each secures its area and has at most 4 guards; the
+## guards go round the market day and night"): a guard post the player built: its guards.
+func open_guard_post(uid: String) -> void:
+	if ThiefRules.job_for_post(game, uid).is_empty():
+		return
+	var w := CatalogWindow.new()
+	w.title = post_name(uid)
+	w.tabs = [["guard", tr("Guards"), func(win: CatalogWindow) -> void: _guard_post_tab(win, uid)]]
+	open_window(w)
+
+
+## A guard post's name: the town's own (the bansho), or "Guard post 2"… in the order they were built.
+func post_name(uid: String) -> String:
+	var n: int = 0
+	for p: Dictionary in ThiefRules.posts(game):
+		if String(p.id) == ThiefRules.TOWN_POST:
+			if String(p.uid) == uid:
+				return tr("Town guard post")
+			continue
+		n += 1
+		if String(p.uid) == uid:
+			return tr("Guard post %d") % n
+	return tr("Guard post")
+
+
+## D1122: a guard post's guards (at most guards_per_post), guards free or at other posts to move here, and guards to
+## hire straight to this post. The area it secures, on top.
+func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
+	var cfg: EventsConfig = ThiefRules.config()
+	var job: String = ThiefRules.job_for_post(game, uid)
+	var here: Array[String] = ThiefRules.guards_at(game, uid)
+	w.note(tr("Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards.") % [int(cfg.post_radius), cfg.guards_per_post])
+	w.row(Icons.amount("guard", tr("Guards here: %d/%d") % [here.size(), cfg.guards_per_post], 22.0, Color("ffd27a")))
+	for who: String in here:
+		var row: HBoxContainer = _staff_pick_row(who, _plain(tr("On rounds"), 10, Color("9fd88a")))
+		var off: Button = UiStyle.night_button(tr("Take off"), 9)
+		var wk: String = who
+		off.pressed.connect(func() -> void:
+			await _assign(wk, "")
+			_refresh_window())
+		row.add_child(off)
+		w.row(row)
+	var room: bool = here.size() < cfg.guards_per_post
+	var others: Array[String] = []
+	for who: Variant in game.staff:
+		var d: StaffData = game.staff_type(String(who))
+		if d != null and d.role == StaffData.Role.GUARD and not here.has(String(who)):
+			others.append(String(who))
+	if not others.is_empty() and room:
+		w.row(_plain(tr("Your other guards"), 12, Color("ffd27a")))
+		for who: String in others:
+			var now_job: String = String(game.staff[who].get("job", ""))
+			var row: HBoxContainer = _staff_pick_row(who, _plain(tr("Now: %s") % (_job_name(now_job) if not now_job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
+			var put: Button = UiStyle.button(tr("Work here"), 10)
+			var wk: String = who
+			put.pressed.connect(func() -> void:
+				await _assign(wk, job)
+				_refresh_window())
+			row.add_child(put)
+			w.row(row)
+	if not room:
+		w.note(tr("This post is full: build another guard post (Build, Services) for more guards."))
+		return
+	for d: StaffData in game.staff_types.values():
+		if d.role != StaffData.Role.GUARD:
+			continue
+		var dd: StaffData = d
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var tex: Texture2D = CustomerBook.portrait(d.id)
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("guard"), 44.0, Color(1, 1, 1, 0.6)))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_plain(tr(d.display_name), 12))
+		col.add_child(_plain(tr(d.description), 9, Color(UiPanel.TEXT, 0.65)))
+		row.add_child(col)
+		row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
+		var hire: Button = UiStyle.button(tr("Hire here") + "  " + Money.t("%d銭") % d.hire_cost, 10)
+		UiStyle.kind(hire, &"primary")
+		hire.disabled = d.unlock_level > game.level
+		if hire.disabled:
+			hire.tooltip_text = tr("Opens at Town level %d") % d.unlock_level
+		hire.pressed.connect(func() -> void:
+			await _hire(dd, job)
+			_refresh_window())
+		row.add_child(hire)
+		w.row(row)
 
 
 func _lost_found_tab(w: CatalogWindow) -> void:

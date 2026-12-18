@@ -1,7 +1,7 @@
 # Market events: thieves, giant spirits, forecast
 
 Source: the owner's request `docs/requests/market-event-01.md` (18 Dec 2026). Decisions: D1109 onward.
-Status: **Phase 1 thieves and guards built (D1117, D1118); the cast modelled, rigged and faced (D1109–D1116).** Build
+Status: **Phase 1 thieves, guards and guard posts built (D1117–D1122); the cast modelled, rigged and faced (D1109–D1116).** Build
 order below.
 
 ## Goal
@@ -107,3 +107,9 @@ Tools: `tools/blender/cast_character.py -- e01_guard_a ...` (the two-legged ones
 - Liked items: farm crops, farm factory goods and fish only; no stall dishes.
 - The temple bell pushes the giant back but doesn't fill its meter.
 - Six giants built one by one from Daidarabotchi; Bakekujira the rare full-moon event.
+
+## Guard posts and the D1122 changes
+Guard posts (the town's bansho and the ones built from Build › Services) each secure 16 m round them and keep up to 4
+guards, who go round their post day and night. Thieves come day and night. The cat burglar sometimes runs over the
+shops' roofs. The thief's icon is the game's marker (a bundle with the clicks left), the run is its own clip. See
+D1122.

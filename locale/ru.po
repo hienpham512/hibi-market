@@ -45,9 +45,6 @@ msgstr "украшений: %d"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d товаров на полке, до %d каждого"
 
-msgid "%d guards at most."
-msgstr "Не больше %d стражников."
-
 msgid "%d h"
 msgstr "%d ч"
 
@@ -2922,6 +2919,9 @@ msgstr "Считается каждый проданный товар, днём 
 msgid "Every good sold there counts."
 msgstr "Считается каждый товар, проданный там."
 
+msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
+msgstr "Все сторожевые посты заполнены (по %d стражника): постройте ещё один (Стройка, Службы)."
+
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Считается любой заказ: доска заказов, заказы покупателей, просьбы соседей и ящики для кораблей."
 
@@ -3858,8 +3858,14 @@ msgstr "Стражник"
 msgid "Guard post"
 msgstr "Сторожевой пост"
 
+msgid "Guard post %d"
+msgstr "Сторожевой пост %d"
+
 msgid "Guards"
 msgstr "Стражники"
+
+msgid "Guards here: %d/%d"
+msgstr "Стражники здесь: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Пескарь"
@@ -4169,6 +4175,9 @@ msgstr "Нанять на день (с 5:00 до 19:00)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "Нанять на ночь (с 19:00 до 5:00)"
+
+msgid "Hire here"
+msgstr "Нанять сюда"
 
 msgid "Hire him first."
 msgstr "Сначала наймите его."
@@ -6102,6 +6111,9 @@ msgstr "На полке: %d"
 msgid "On or under the water"
 msgstr "На воде или под водой"
 
+msgid "On rounds"
+msgstr "В обходе"
+
 msgid "On sale"
 msgstr "Со скидкой"
 
@@ -7415,6 +7427,9 @@ msgstr "Мест: %d"
 
 msgid "Seaweed racks: nori and kombu."
 msgstr "Рамы для водорослей: нори и комбу."
+
+msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
+msgstr "Охраняет округу радиусом %d м: стражники обходят её днём и ночью и гонятся за любым вором. До %d стражников."
 
 msgid "See the report"
 msgstr "Открыть отчёт"
@@ -8877,6 +8892,9 @@ msgstr "Этот участок расчищен: появились места 
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "На этой доске продаётся земля рядом с вашими полями.\nПокупайте здесь следующие участки. Когда вся огороженная земля станет вашей, новые грядки можно ставить где угодно на ферме."
 
+msgid "This guard post has %d guards already."
+msgstr "На этом посту уже %d стражника."
+
 msgid "This is our name"
 msgstr "Это наше имя"
 
@@ -8897,6 +8915,9 @@ msgstr "Этот участок воды ваш: на нём можно став
 
 msgid "This piece belongs in another room"
 msgstr "Этому предмету место в другой комнате"
+
+msgid "This post is full: build another guard post (Build, Services) for more guards."
+msgstr "Пост заполнен: постройте ещё один сторожевой пост (Стройка, Службы), чтобы нанять больше стражников."
 
 msgid "This room opens when you make the house bigger"
 msgstr "Эта комната откроется, когда вы расширите дом"
@@ -9098,6 +9119,9 @@ msgstr "Итого: %d銭"
 
 msgid "Town"
 msgstr "Город"
+
+msgid "Town guard post"
+msgstr "Городской сторожевой пост"
 
 msgid "Town hall"
 msgstr "Ратуша"
@@ -9884,6 +9908,9 @@ msgstr "Ваши помощники нашли её в камышах? Моя с
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Ваша купчая готова в управе"
+
+msgid "Your other guards"
+msgstr "Ваши другие стражники"
 
 msgid "Your pack"
 msgstr "Ваш набор"

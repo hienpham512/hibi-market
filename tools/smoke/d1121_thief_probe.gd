@@ -31,7 +31,26 @@ func _process(_d: float) -> bool:
 		print("LEVEL ", g.level, " hour ", MR.hour_of(g.now()), " coins ", g.coins, " guards ", TR.guards(g))
 		while TR.guards(g).size() < 2:
 			root.get_node("Backend").submit(BackendRequest.new(&"thief_debug_guard", {"who": "e02_guard_b"}))
-		print("GUARDS ", TR.guards(g))
+		if OS.get_environment("PROBE_POST") == "1" and TR.posts(g).size() < 2:  # (D1122: a guard post built)
+			g.coins += 3000
+			var placed: bool = false
+			for x in range(10, 70, 4):
+				for z in range(10, 70, 4):
+					if placed:
+						break
+					var r = root.get_node("Backend").submit(BackendRequest.new(&"place_piece", {"id": "guard_post", "x": x, "z": z, "turn": 0}))
+					if r.accepted:
+						placed = true
+						print("POST PLACED at ", x, ",", z)
+			var built: String = ""
+			for p in TR.posts(g):
+				if String(p.id) == "guard_post":
+					built = String(p.uid)
+			if not built.is_empty():
+				var who: String = TR.guards(g)[-1]
+				var a = root.get_node("Backend").submit(BackendRequest.new(&"assign_staff", {"who": who, "job": "guard:" + built}))
+				print("MOVED ", who, " to ", built, " ", a.accepted)
+		print("GUARDS ", TR.guards(g), " POSTS ", TR.posts(g).map(func(p): return [p.id, p.uid]))
 		var stocked: int = 0
 		for s in g.stock:
 			if not (g.stock[s] as Dictionary).is_empty():
@@ -45,14 +64,25 @@ func _process(_d: float) -> bool:
 	if t0 > 0 and frame > t0 and (frame - t0) % 60 == 0 and (frame - t0) <= 60 * 45:
 		var g = pl.play.game
 		var th = ev.thief
+		if (frame - t0) == 60 * 16 and th != null:  # (D1122: what buildings are near enough to jump on)
+			var mk = pl.play.places.places[&"market"]
+			var near: Array = []
+			for k in mk.building_nodes:
+				var n = mk.building_nodes[k]
+				if n == null or not is_instance_valid(n):
+					continue
+				var d: float = Vector2(n.global_position.x, n.global_position.z).distance_to(Vector2(th.position.x, th.position.z))
+				if d < 14.0:
+					near.append("%s d=%.1f size=%s vis=%s" % [k, d, load("res://src/features/places/place_base.gd")._size_of(n).snapped(Vector3(0.1, 0.1, 0.1)), n.visible])
+			print("NEAR BUILDINGS ", near, " has_run=", th.player.has_animation(&"run") if th.player != null else "-")
 		if OS.get_environment("PROBE_CLICK") == "1" and ev.phase == 3 and not ev._busy:
 			ev._click()  # (as a click on it does)
 		var gp = ev.patrol
 		var gs: Array = []
 		for w in gp.guards:
 			var c = gp.guards[w]
-			gs.append("%s@%s home%s%s" % [w, Vector3i(c.position.round()), Vector3i(gp.homes[w].round()), " CHASE" if gp.chasing.has(w) else ""])
-		print("T+%ds phase=%s thief=%s pos=%s state=%s g.thief=%s guards=%s" % [(frame - t0) / 60, ev.phase,
+			gs.append("%s@%s post=%s%s" % [w, Vector3i(c.position.round()), gp.post_of.get(w, "?"), " CHASE" if gp.chasing.has(w) else ""])
+		print("T+%ds phase=%s roof=%s thief=%s pos=%s state=%s g.thief=%s guards=%s" % [(frame - t0) / 60, ev.phase, ev._on_roof,
 			th != null, Vector3i(th.position.round()) if th != null else "-", th.state if th != null else "-",
 			{"clicks": g.thief.get("clicks"), "until": int(g.thief.get("until", 0)) - g.now(), "found": g.thief.get("found")} if not g.thief.is_empty() else {}, gs])
 		if th != null:  # (the camera follows the thief, close)

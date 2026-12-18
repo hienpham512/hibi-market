@@ -45,9 +45,6 @@ msgstr "%d 件装饰"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "货架上%d种商品，每种最多%d个"
 
-msgid "%d guards at most."
-msgstr "守卫最多%d名。"
-
 msgid "%d h"
 msgstr "%d小时"
 
@@ -2922,6 +2919,9 @@ msgstr "日夜卖出的每件都算。"
 msgid "Every good sold there counts."
 msgstr "在那里卖出的每件都算。"
 
+msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
+msgstr "每个番所都满了（各%d名）：再建一个番所（建造·设施）。"
+
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "任何订单都算：订单板、顾客订单、邻居的心愿和船的货箱。"
 
@@ -3858,8 +3858,14 @@ msgstr "守卫"
 msgid "Guard post"
 msgstr "番所"
 
+msgid "Guard post %d"
+msgstr "番所 %d"
+
 msgid "Guards"
 msgstr "守卫"
+
+msgid "Guards here: %d/%d"
+msgstr "这里的守卫：%d/%d"
 
 msgid "Gudgeon"
 msgstr "麦穗鱼"
@@ -4169,6 +4175,9 @@ msgstr "雇白天的（早5点至晚7点）"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "雇夜里的（晚7点至早5点）"
+
+msgid "Hire here"
+msgstr "在这里雇用"
 
 msgid "Hire him first."
 msgstr "先雇用他。"
@@ -6102,6 +6111,9 @@ msgstr "货架上：%d"
 msgid "On or under the water"
 msgstr "水上或水下"
 
+msgid "On rounds"
+msgstr "巡逻中"
+
 msgid "On sale"
 msgstr "促销中"
 
@@ -7415,6 +7427,9 @@ msgstr "座位：%d"
 
 msgid "Seaweed racks: nori and kombu."
 msgstr "海藻架：海苔和海带。"
+
+msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
+msgstr "守护周围%d米：守卫日夜巡逻，追捕那里的小偷。最多%d名守卫。"
 
 msgid "See the report"
 msgstr "查看报告"
@@ -8877,6 +8892,9 @@ msgstr "山的这个区域清理完了：采集点出现了，可以开放下一
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "这块告示牌出售你田地旁边的土地。\n在这里购买下一批地块。围起来的土地都归你之后，就可以在农场任意位置放置新地块。"
 
+msgid "This guard post has %d guards already."
+msgstr "这个番所已有%d名守卫。"
+
 msgid "This is our name"
 msgstr "就用这个名字"
 
@@ -8897,6 +8915,9 @@ msgstr "这块水域归你了：可以在上面放东西。"
 
 msgid "This piece belongs in another room"
 msgstr "这件家具属于另一个房间"
+
+msgid "This post is full: build another guard post (Build, Services) for more guards."
+msgstr "这个番所满了：要更多守卫，请再建一个番所（建造·设施）。"
 
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
@@ -9098,6 +9119,9 @@ msgstr "合计：%d銭"
 
 msgid "Town"
 msgstr "城镇"
+
+msgid "Town guard post"
+msgstr "镇上的番所"
 
 msgid "Town hall"
 msgstr "镇公所"
@@ -9884,6 +9908,9 @@ msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我
 
 msgid "Your land deed is ready at the town hall"
 msgstr "镇公所的地契已准备好"
+
+msgid "Your other guards"
+msgstr "你的其他守卫"
 
 msgid "Your pack"
 msgstr "你的礼包"

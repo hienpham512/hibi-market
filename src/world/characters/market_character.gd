@@ -60,6 +60,8 @@ var colour_texture: Texture2D
 const WALK_PACE: float = 1.5
 ## The stride's playback is sped up at most this much (a helper's ×3 walk would look frantic at ×3 steps).
 const MAX_STRIDE_RATE: float = 2.2
+## D1122: at this pace or faster a character with a "run" clip runs.
+const RUN_PACE: float = 2.4
 var pace: float = WALK_PACE
 @export var pause_seconds: float = 2.5
 ## Width of the contact shadow, metres.
@@ -352,7 +354,9 @@ func _process(delta: float) -> void:
 	if walk_as_animal and _morph <= 0.0:
 		transform_to(moving)
 	if moving or walk_in_place:
-		_set_state(&"walk")
+		# D1122 (the owner: "the running animation does not look like running"): fast enough, its own run clip (the
+		# thieves and guards: tools/blender/add_run_clip.py), else the walk
+		_set_state(&"run" if moving and pace >= RUN_PACE and player != null and player.has_animation(&"run") else &"walk")
 	elif action != &"" and animation_tree != null and player != null and player.has_animation(action):
 		_set_state(action)
 	else:

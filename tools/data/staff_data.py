@@ -34,9 +34,9 @@ STAFF = [
     ("h06_ricebale", "Tawara", "HELPER", "", "animals", 200, 12, 5, "A rice bale who keeps the animals company at night."),
     ("h04_geta", "Geta", "HELPER", "", "orders", 200, 14, 5, "A pair of sandals who run the night's orders."),
     ("h09_chochin", "Chōchin", "SELLER", "", "vegetable", 180, 12, 5, "A paper lantern who calls the night's spirits to the stall."),
-    # D1118: the market events' guards (docs/events.md): patrol the market by day and catch thieves near them
-    ("e02_guard_b", "Kaze", "GUARD", "guard", "", 160, 22, 5, "A quick young ninja who never loses sight of a thief."),
-    ("e01_guard_a", "Captain Gonzaemon", "GUARD", "guard", "", 240, 30, 6, "A calm samurai captain; his net never misses."),
+    # D1118: the market events' guards (docs/events.md); D1122: each placed at a guard post (no fixed job)
+    ("e02_guard_b", "Kaze", "GUARD", "", "", 160, 22, 5, "A quick young ninja who never loses sight of a thief."),
+    ("e01_guard_a", "Captain Gonzaemon", "GUARD", "", "", 240, 30, 6, "A calm samurai captain; his net never misses."),
 ]
 
 

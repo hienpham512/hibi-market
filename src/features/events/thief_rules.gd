@@ -269,26 +269,89 @@ func _thief_debug(r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {"kind": id})
 
 
-## D1118: these guards may catch this thief: each hired with the guard job, no one twice, enough of them (two for a
-## thief that needs two), and the thief found (a disguised one is first found by the player).
+## D1118: these guards may catch this thief: each hired on a guard job, no one twice, enough of them (two for a thief
+## that needs two), and the thief found (a disguised one is first found by the player).
 static func guards_may_catch(state: GameState, kind: ThiefData, by: Array) -> bool:
 	var seen: Dictionary = {}
 	for w: Variant in by:
 		var who := String(w)
-		if seen.has(who) or not state.staff.has(who) or String(state.staff[who].get("job", "")) != "guard":
+		if seen.has(who) or not state.staff.has(who) or not is_guard_job(String(state.staff[who].get("job", ""))):
 			return false
 		seen[who] = true
 	return bool(state.thief.get("found", true)) and seen.size() >= (2 if kind.needs_two_guards else 1)
 
 
-## The hired guards (staff with the guard job), in order.
+## The hired guards on duty (a guard job), in order.
 static func guards(state: GameState) -> Array[String]:
 	var out: Array[String] = []
 	for w: Variant in state.staff:
-		if String(state.staff[w].get("job", "")) == "guard":
+		if is_guard_job(String(state.staff[w].get("job", ""))):
 			out.append(String(w))
 	out.sort()
 	return out
+
+
+## D1122: guard posts. A guard's job is "guard" (the town's own post, the bansho) or "guard:<piece uid>" (a guard post
+## the player built). A post that is gone sends its guards back to the bansho.
+const POST_PIECE: String = "guard_post"
+const TOWN_POST: String = "bansho"
+
+
+static func is_guard_job(job: String) -> bool:
+	return job == "guard" or job.begins_with("guard:")
+
+
+## Every guard post: [{"uid", "id", "x", "z"}] (grid cells), the town's bansho first.
+static func posts(state: GameState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for p: Variant in state.market_pieces:
+		var d: Dictionary = p
+		if String(d.get("id", "")) in [TOWN_POST, POST_PIECE] and not bool(d.get("bp", false)):
+			out.append(d)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if String(a.id) != String(b.id):
+			return String(a.id) == TOWN_POST
+		return String(a.uid).naturalnocasecmp_to(String(b.uid)) < 0)
+	return out
+
+
+## The guard job for a post (the bansho's: "guard"; "" no such post).
+static func job_for_post(state: GameState, uid: String) -> String:
+	for p: Dictionary in posts(state):
+		if String(p.uid) == uid:
+			return "guard" if String(p.id) == TOWN_POST else "guard:" + uid
+	return ""
+
+
+## The post a guard job belongs to (its uid; the bansho's for "guard" or for a post that is gone; "" no post at all).
+static func post_of(state: GameState, job: String) -> String:
+	var all: Array[Dictionary] = posts(state)
+	if job.begins_with("guard:"):
+		var uid: String = job.trim_prefix("guard:")
+		for p: Dictionary in all:
+			if String(p.uid) == uid:
+				return uid
+	for p: Dictionary in all:
+		if String(p.id) == TOWN_POST:
+			return String(p.uid)
+	return String(all[0].uid) if not all.is_empty() else ""
+
+
+## The guards at a post (by its uid).
+static func guards_at(state: GameState, uid: String) -> Array[String]:
+	var out: Array[String] = []
+	for w: String in guards(state):
+		if post_of(state, String(state.staff[w].job)) == uid:
+			out.append(w)
+	return out
+
+
+## A post with room for one more guard (its job), the bansho first; "" when every post is full (or there is none).
+static func post_with_room(state: GameState) -> String:
+	for p: Dictionary in posts(state):
+		if guards_at(state, String(p.uid)).size() < config().guards_per_post:
+			return job_for_post(state, String(p.uid))
+	return ""
 
 
 func _thief_debug_guard(r: BackendRequest) -> BackendResult:
@@ -296,12 +359,13 @@ func _thief_debug_guard(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"bad_request")
 	var base := String(r.payload.get("who", ""))
 	var d: StaffData = game.staff_type(base)
-	if d == null or d.fixed_job != "guard":
+	if d == null or d.role != StaffData.Role.GUARD:
 		return BackendResult.refuse("", &"bad_request")
-	if guards(game).size() >= config().guards_most:
+	var job: String = post_with_room(game)
+	if job.is_empty():
 		return BackendResult.refuse("", &"too_many_guards")
 	var who: String = game.next_staff_key(base)
-	game.staff[who] = {"job": "guard", "level": 1, "xp": 0, "hired": game.now()}
+	game.staff[who] = {"job": job, "level": 1, "xp": 0, "hired": game.now()}
 	game.notify()
 	return BackendResult.accept("", {"who": who})
 

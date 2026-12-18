@@ -31,9 +31,11 @@ var _busy: bool = false
 var _phase_time: float = 0.0
 var _chase_time: float = 0.0
 var _route_end: Vector3 = Vector3.INF
-var _meter: Label3D
-var _mark: Label3D
-var _alarm: Label3D
+var _alarm: Sprite3D
+var _on_roof: bool = false
+var _hop: Tween
+var _ground_y: float = 0.0
+const ROOF_CHANCE: float = 0.55
 var _alarm_time: float = 0.0
 var _dust: CPUParticles3D
 var _arrow: ThiefArrow
@@ -173,14 +175,6 @@ func _spawn(market: MarketBase) -> void:
 	if not data.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(data))
 	thief = c
-	_meter = _label3d(Color(1.0, 0.95, 0.85), Color(0.25, 0.12, 0.08), 32)
-	_meter.position = Vector3(0, data.height_m * 1.12 + 0.25, 0)
-	_meter.visible = false
-	c.add_child(_meter)
-	_mark = _label3d(Color(1.0, 0.92, 0.85), UiStyle.VERMILION, 44)  # (D1121: a bouncing mark over the thief)
-	_mark.text = "▼"
-	_mark.visible = false
-	c.add_child(_mark)
 	_dust = _make_dust()
 	c.add_child(_dust)
 	c.pace = MarketCharacter.WALK_PACE * 1.3  # (a brisk sneak to the stall)
@@ -215,7 +209,7 @@ func _set_phase(p: Phase) -> void:
 func _animate(delta: float) -> void:
 	if _alarm != null and is_instance_valid(_alarm):
 		_alarm_time += delta
-		_alarm.position.x = sin(_alarm_time * 40.0) * 0.08  # (shaking)
+		_alarm.position.x = sin(_alarm_time * 40.0) * 0.12  # (shaking)
 		if _alarm_time > 4.0:
 			_alarm.queue_free()
 			_alarm = null
@@ -234,12 +228,10 @@ func _animate(delta: float) -> void:
 				_steal()
 		Phase.CHASE:
 			_chase_time += delta
-			if _arrived() or thief.waypoints.is_empty():
+			if not _on_roof and (_arrived() or thief.waypoints.is_empty()):
 				_run_on()
 			_show_meter()
-			_mark.visible = _meter.visible
-			_mark.position = Vector3(0, data.height_m * 1.12 + 0.75 + 0.15 * absf(sin(_phase_time * 6.0)), 0)
-			if not _busy:  # (D1118: guards near it give chase; enough of them at it: caught)
+			if not _busy and not _on_roof:  # (D1118: guards near it give chase; enough of them at it: caught)
 				var by: Array = patrol.call(&"chase", delta, _market(), thief.position, kind, bool(play.game.thief.get("found", true)))
 				if not by.is_empty():
 					_caught_by(by)
@@ -271,9 +263,17 @@ func _steal() -> void:
 	var market := _market()
 	var node: Node3D = market.building_nodes.get(slot.id) as Node3D
 	if node != null:  # (the stall shows a shaking "!")
-		_alarm = _label3d(Color(1.0, 0.92, 0.85), UiStyle.VERMILION, 72)
-		_alarm.text = "!"
-		_alarm.position = Vector3(0, maxf(3.2, float(node.get_meta(&"marker_top", 3.6))) + 0.6, 0)
+		# (D1122, the owner: "the icon on top of the thief is too large: make it like the order icon"): a ringing bell
+		# the game's marker size, shaking over the stall
+		_alarm = Sprite3D.new()
+		_alarm.texture = Icons.line_texture("bell")
+		_alarm.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_alarm.fixed_size = false
+		_alarm.pixel_size = 0.00028 * GamePlay.MARKER_AT
+		_alarm.no_depth_test = true
+		_alarm.render_priority = 2
+		_alarm.modulate = Color(1.0, 0.55, 0.42)
+		_alarm.position = Vector3(0, maxf(3.2, float(node.get_meta(&"marker_top", 3.6))) + 0.4, 0)
 		node.add_child(_alarm)
 		_alarm_time = 0.0
 	var where: String = String(play._place_names().get(String(slot.id), tr(slot.display_name)))
@@ -288,6 +288,8 @@ func _steal() -> void:
 func _run_on() -> void:
 	var market := _market()
 	var found: bool = bool(play.game.thief.get("found", true))
+	if kind.roof_jumps and found and randf() < ROOF_CHANCE and _roof_hop(market):
+		return
 	thief.pace = MarketCharacter.WALK_PACE * (kind.run_pace if found else 1.0)
 	var here := Vector2(thief.position.x, thief.position.z)
 	var pts: Array[Vector2] = []
@@ -302,16 +304,89 @@ func _run_on() -> void:
 	_route(thief.position, to)
 
 
+## D1122 (the owner: "the cat thief can jump onto the roofs of the shops, or walk"): a building 3–11 m away, not too
+## tall: a leap up onto its roof, a run across it, a jump down the far side, then on through the streets. False when
+## there is none near (it runs the streets).
+func _roof_hop(market: MarketBase) -> bool:
+	var here: Vector3 = thief.position
+	var best: Node3D = null
+	var best_d: float = INF
+	for k: Variant in market.building_nodes:
+		var n := market.building_nodes[k] as Node3D
+		if n == null or not is_instance_valid(n) or not n.visible:
+			continue
+		var d: float = Vector2(n.global_position.x, n.global_position.z).distance_to(Vector2(here.x, here.z))
+		if d > 3.0 and d < 11.0 and d < best_d:
+			best = n
+			best_d = d
+	if best == null:
+		return false
+	var size: Vector3 = PlaceBase._size_of(best)
+	if size.y < 1.5 or size.y > 10.0:  # (a shop measures 7-8 m with its sign and banners: D1122's run)
+		return false
+	var centre: Vector3 = best.global_position
+	var top: float = centre.y + size.y * 0.62  # (about the roof's slope: its measure includes the sign above it)
+	var across: Vector3 = (centre - here)
+	across.y = 0.0
+	across = across.normalized()
+	var half: float = maxf(size.x, size.z) * 0.5
+	var up_at := Vector3(centre.x - across.x * half * 0.35, top, centre.z - across.z * half * 0.35)
+	var over_at := Vector3(centre.x + across.x * half * 0.35, top, centre.z + across.z * half * 0.35)
+	var down_at: Vector3 = centre + across * (half + 1.6)
+	down_at.y = here.y
+	_on_roof = true
+	_ground_y = here.y
+	thief.walk(PackedVector3Array())
+	thief.face_point = over_at
+	var tw := thief.create_tween()
+	_hop = tw
+	tw.tween_callback(func() -> void: thief.play_action(&"jump"))
+	tw.tween_method(func(t: float) -> void: thief.position = _arc(here, up_at, t, 1.2), 0.0, 1.0, 0.55)
+	tw.tween_callback(func() -> void: thief.play_action(&"run" if thief.player != null and thief.player.has_animation(&"run") else &"walk"))
+	tw.tween_property(thief, "position", over_at, maxf(0.4, up_at.distance_to(over_at) / (data.walk_speed_m_s * MarketCharacter.WALK_PACE * kind.run_pace)))
+	tw.tween_callback(func() -> void: thief.play_action(&"jump"))
+	tw.tween_method(func(t: float) -> void: thief.position = _arc(over_at, down_at, t, 0.6), 0.0, 1.0, 0.5)
+	tw.tween_callback(func() -> void:
+		_on_roof = false
+		if thief != null and is_instance_valid(thief) and phase == Phase.CHASE:
+			thief.stop_action()
+			thief.face_point = Vector3.INF
+			_run_on())
+	return true
+
+
+## Caught, gone or out of time mid-hop: the hop stops and it comes down from the roof where it is.
+func _end_hop() -> void:
+	if _hop != null and _hop.is_valid():
+		_hop.kill()
+	_hop = null
+	if _on_roof and thief != null and is_instance_valid(thief):
+		var down := Vector3(thief.position.x, _ground_y, thief.position.z)
+		thief.create_tween().tween_method(func(t: float) -> void: thief.position = _arc(thief.position, down, t, 0.3), 0.0, 1.0, 0.35)
+	_on_roof = false
+
+
+## A jump from a to b with a hop of `lift` metres over the straight line.
+static func _arc(a: Vector3, b: Vector3, t: float, lift: float) -> Vector3:
+	return a.lerp(b, t) + Vector3(0, 4.0 * lift * t * (1.0 - t), 0)
+
+
+## D1122 (the owner: "make it like the order icon"): over the running thief, the game's own marker (as the order
+## bubble over a customer): a small bundle, half size, bouncing, the clicks still needed on its corner badge. None over
+## the disguised tanuki until he is found.
 func _show_meter() -> void:
 	var t: Dictionary = play.game.thief
-	var found: bool = bool(t.get("found", true))
-	_meter.visible = found
-	if not found:
+	if not bool(t.get("found", true)):
+		_hide_icon()
 		return
-	var need: int = maxi(1, int(t.get("need", 1)))
-	var got: int = int(t.get("clicks", 0))
-	var left: int = maxi(0, int(t.get("until", 0)) - play.game.now())
-	_meter.text = "%s%s  %d:%02d" % ["●".repeat(got), "○".repeat(need - got), left / 60, left % 60]
+	var left: int = maxi(0, int(t.get("need", 1)) - int(t.get("clicks", 0)))
+	play._marker(thief, "bundle", data.height_m + 0.3, str(left), false, true)
+	play._half_marker(thief)
+
+
+func _hide_icon() -> void:
+	if thief != null and is_instance_valid(thief):
+		play._marker(thief, "", 0.0, "")
 
 
 func _point_arrow() -> void:
@@ -383,9 +458,9 @@ func _caught() -> void:
 	_busy = false
 	if not r.accepted or thief == null:
 		return
+	_end_hop()
 	_set_phase(Phase.CAUGHT)
-	_meter.visible = false
-	_mark.visible = false
+	_hide_icon()
 	thief.walk(PackedVector3Array())
 	thief.play_action(&"give_up")
 	_drop_bag()
@@ -403,8 +478,7 @@ func _caught_by(by: Array) -> void:
 	if not r.accepted or thief == null:
 		return
 	_set_phase(Phase.CAUGHT)
-	_meter.visible = false
-	_mark.visible = false
+	_hide_icon()
 	thief.walk(PackedVector3Array())
 	patrol.call(&"caught", _market(), by, thief.position)
 	thief.play_action(&"give_up")
@@ -442,8 +516,8 @@ func _let_go(left: bool) -> void:
 func _go_away() -> void:
 	if thief == null:
 		return
-	_meter.visible = false
-	_mark.visible = false
+	_end_hop()
+	_hide_icon()
 	thief.stop_action()
 	thief.pace = MarketCharacter.WALK_PACE * maxf(kind.run_pace, 1.5)
 	_route(thief.position, _market().layout.gate_point)
@@ -451,6 +525,7 @@ func _go_away() -> void:
 
 
 func _clear() -> void:
+	_end_hop()
 	if _market() != null:
 		patrol.call(&"stop", _market())
 	if thief != null and is_instance_valid(thief):

@@ -976,6 +976,7 @@ res://assets/ui/icons/line/undo.svg
 res://data/audio/sound_library.tres
 res://data/build/arched_bridge.tres
 res://data/build/bansho.tres
+res://data/build/guard_post.tres
 res://data/build/cobbles.tres
 res://data/build/corner_house.tres
 res://data/build/dango_cafe.tres

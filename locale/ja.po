@@ -45,9 +45,6 @@ msgstr "飾り%d個"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "棚に%d品、各%d個まで"
 
-msgid "%d guards at most."
-msgstr "警備は%d人まで。"
-
 msgid "%d h"
 msgstr "%d時間"
 
@@ -2922,6 +2919,9 @@ msgstr "昼も夜も、売れた品はすべて数えます。"
 msgid "Every good sold there counts."
 msgstr "そこで売れた品はすべて数えます。"
 
+msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
+msgstr "どの番所も満員です（各%d人）：番所をもう一つ建ててください（建てる・施設）。"
+
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "どんな注文も数えます：注文板、お客の注文、ご近所の願い、船の荷。"
 
@@ -3858,8 +3858,14 @@ msgstr "警備"
 msgid "Guard post"
 msgstr "番所"
 
+msgid "Guard post %d"
+msgstr "番所 %d"
+
 msgid "Guards"
 msgstr "警備"
+
+msgid "Guards here: %d/%d"
+msgstr "ここの警備：%d/%d"
 
 msgid "Gudgeon"
 msgstr "モロコ"
@@ -4169,6 +4175,9 @@ msgstr "昼に雇う（朝5時〜夜7時）"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "夜に雇う（夜7時〜朝5時）"
+
+msgid "Hire here"
+msgstr "ここで雇う"
 
 msgid "Hire him first."
 msgstr "まず雇いましょう。"
@@ -6102,6 +6111,9 @@ msgstr "棚に：%d"
 msgid "On or under the water"
 msgstr "水の上か水の中"
 
+msgid "On rounds"
+msgstr "見回り中"
+
 msgid "On sale"
 msgstr "セール中"
 
@@ -7415,6 +7427,9 @@ msgstr "席：%d"
 
 msgid "Seaweed racks: nori and kombu."
 msgstr "海藻の干し場：海苔と昆布。"
+
+msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
+msgstr "周り%dメートルを守ります：警備が昼も夜も見回り、そこにいる泥棒を追います。警備は%d人まで。"
 
 msgid "See the report"
 msgstr "報告を見る"
@@ -8877,6 +8892,9 @@ msgstr "この山の区域が整地されました。採集場所が現れ、次
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "この看板で畑のとなりの土地を売っています。\nここで次の区画を買いましょう。囲いの中の土地がすべて自分の物になったら、農園のどこにでも新しい畑を置けます。"
 
+msgid "This guard post has %d guards already."
+msgstr "この番所にはもう%d人の警備がいます。"
+
 msgid "This is our name"
 msgstr "この名前にする"
 
@@ -8897,6 +8915,9 @@ msgstr "この区画はあなたのもの：物を置けます。"
 
 msgid "This piece belongs in another room"
 msgstr "これは別の部屋に置く物です"
+
+msgid "This post is full: build another guard post (Build, Services) for more guards."
+msgstr "この番所は満員です：警備を増やすには番所をもう一つ建ててください（建てる・施設）。"
 
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
@@ -9098,6 +9119,9 @@ msgstr "合計: %d銭"
 
 msgid "Town"
 msgstr "町"
+
+msgid "Town guard post"
+msgstr "町の番所"
 
 msgid "Town hall"
 msgstr "町役場"
@@ -9884,6 +9908,9 @@ msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！
 
 msgid "Your land deed is ready at the town hall"
 msgstr "町役場で権利書ができました"
+
+msgid "Your other guards"
+msgstr "ほかの警備"
 
 msgid "Your pack"
 msgstr "あなたの包み"

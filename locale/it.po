@@ -45,9 +45,6 @@ msgstr "%d decorazioni"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d prodotti sullo scaffale, fino a %d ciascuno"
 
-msgid "%d guards at most."
-msgstr "Al massimo %d guardie."
-
 msgid "%d h"
 msgstr "%d h"
 
@@ -2922,6 +2919,9 @@ msgstr "Ogni merce venduta conta, di giorno e di notte."
 msgid "Every good sold there counts."
 msgstr "Ogni merce venduta lì conta."
 
+msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
+msgstr "Tutti i posti di guardia sono pieni (%d guardie ciascuno): costruiscine un altro (Costruisci, Servizi)."
+
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Ogni ordine conta: la bacheca, gli ordini dei clienti, i desideri dei vicini e le casse delle navi."
 
@@ -3858,8 +3858,14 @@ msgstr "Guardia"
 msgid "Guard post"
 msgstr "Posto di guardia"
 
+msgid "Guard post %d"
+msgstr "Posto di guardia %d"
+
 msgid "Guards"
 msgstr "Guardie"
+
+msgid "Guards here: %d/%d"
+msgstr "Guardie qui: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Gobione"
@@ -4169,6 +4175,9 @@ msgstr "Assumi per il giorno (dalle 5 alle 19)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "Assumi per la notte (dalle 19 alle 5)"
+
+msgid "Hire here"
+msgstr "Assumi qui"
 
 msgid "Hire him first."
 msgstr "Prima assumilo."
@@ -6102,6 +6111,9 @@ msgstr "Sullo scaffale: %d"
 msgid "On or under the water"
 msgstr "Sopra o sotto l'acqua"
 
+msgid "On rounds"
+msgstr "Di ronda"
+
 msgid "On sale"
 msgstr "In saldo"
 
@@ -7415,6 +7427,9 @@ msgstr "Posti: %d"
 
 msgid "Seaweed racks: nori and kombu."
 msgstr "Essiccatoi di alghe: nori e kombu."
+
+msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
+msgstr "Protegge la zona entro %d m: le sue guardie la percorrono giorno e notte e inseguono ogni ladro. Fino a %d guardie."
 
 msgid "See the report"
 msgstr "Vedi il resoconto"
@@ -8877,6 +8892,9 @@ msgstr "Questa zona è ripulita: i suoi punti di raccolta sono comparsi e si pu�
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Questo cartello vende altro terreno accanto ai tuoi campi.\nCompra qui i prossimi appezzamenti. Quando tutto il terreno recintato è tuo, puoi mettere nuovi appezzamenti ovunque nella fattoria."
 
+msgid "This guard post has %d guards already."
+msgstr "Questo posto di guardia ha già %d guardie."
+
 msgid "This is our name"
 msgstr "Questo è il nostro nome"
 
@@ -8897,6 +8915,9 @@ msgstr "Questa parte d'acqua è tua: puoi metterci oggetti."
 
 msgid "This piece belongs in another room"
 msgstr "Questo mobile va in un'altra stanza"
+
+msgid "This post is full: build another guard post (Build, Services) for more guards."
+msgstr "Questo posto è pieno: costruisci un altro posto di guardia (Costruisci, Servizi) per più guardie."
 
 msgid "This room opens when you make the house bigger"
 msgstr "Questa stanza si apre quando ingrandisci la casa"
@@ -9098,6 +9119,9 @@ msgstr "Totale: %d銭"
 
 msgid "Town"
 msgstr "Paese"
+
+msgid "Town guard post"
+msgstr "Posto di guardia del paese"
 
 msgid "Town hall"
 msgstr "Municipio"
@@ -9884,6 +9908,9 @@ msgstr "I tuoi aiutanti l'hanno trovata tra le canne? La mia esca fortunata! Vie
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Il tuo atto è pronto al municipio"
+
+msgid "Your other guards"
+msgstr "Le tue altre guardie"
 
 msgid "Your pack"
 msgstr "Il tuo pacco"

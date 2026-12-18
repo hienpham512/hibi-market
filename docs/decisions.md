@@ -11174,3 +11174,31 @@ the Pickpocket!"; a master thief not chased by one guard alone, escaping in time
 with dodges; planned daytime thieves coming by themselves. Not seen in a run: the tanuki's disguise (rules tested).
 Tests: 493 passed (Bakekujira built 1.8 m long, Bake-danuki's walk 0.26 m/s, the event characters' textures at
 512 px, guards exempt from staff skills).
+
+## D1122 — Guard posts, thieves at night, the cat burglar's roofs, the order-style icon, a real run (18 Dec 2026)
+The owner: "the player can build guard posts too; each secures its area and has at most 4 guards; the guards go round
+the market day and night; thieves can come at night too; show the cat thief jumping onto the shops' roofs or walking;
+the icon over the thief is too large: like the order icon; the running doesn't look like running".
+- Guard posts: a buildable "Guard post" (data/build/guard_post.tres: Services, 800 coins, Town level 5, the
+  watchtower model the bansho uses). The town's bansho is a post too. A guard's job is "guard" (the bansho) or
+  "guard:<piece uid>"; at most EventsConfig.guards_per_post (4) at each; a new guard starts at the first post with
+  room (the bansho first; "too_many_guards" when all are full), and is moved in the job picker or the post's window
+  ("post_full"). A post sold or stored sends its guards back to the bansho. The guards' StaffData have no fixed job
+  any more. Windows: a built post opens its Guards tab (its guards, Take off; your other guards, Work here; hire
+  straight here); the bansho gains a Guards tab beside Lost & Found. Post names: "Town guard post", "Guard post 1"….
+- Patrols (GuardPatrol rewritten): each guard goes round its own post (street points within its area, round the
+  post, each guard starting a share of the way round), day and night; a thief inside a post's area (post_radius 16 m)
+  or within guard_radius of a guard is chased; build mode shows each post's area as a golden ring on the ground.
+- Thieves day and night (thief_hours 0–24).
+- Cat burglar: ThiefData.roof_jumps; while running, about half the time it leaps onto a building 3–11 m away (up to
+  10 m tall with its sign), runs across the roof and jumps down the far side (guards cannot grab it up there; clicks
+  can; caught or out of time up there, it drops down first).
+- The thief's icon is the game's marker, as the order bubble: a small bundle, half size, bouncing, the clicks left on
+  its badge (none over the tanuki until found); the robbed stall shows the bell line icon at marker size. The big
+  ●○ meter and ▼ are gone.
+- A run clip (tools/blender/add_run_clip.py) added to the ten two-legged event characters from each one's own walk
+  (legs ×2.3–2.6, arms ×1.8, elbows bent 70° pumping, lean 10°, bob ×1.7, a 30% quicker beat), written into the
+  models in place (the Studio's fixes kept); MarketCharacter plays "run" at RUN_PACE (2.4) or faster.
+Seen in runs on the owner's save: a post built and a guard moved there, its window, the bansho's Guards tab, the
+rings in build mode, the cat burglar on three roofs in one chase, "run" while fleeing. Tests: 494 passed (guard post
+tests added). The probes built one guard post on the owner's save (grid 10,18) and added coins for it.

@@ -18,6 +18,7 @@ func _setup() -> void:
 	game.today = DayRecord.fresh(0)
 	var day: int = MarketRules.game_day(game.now())
 	clock.time = MarketRules.day_start(day) + 10 * 60  # (10:00, in the day hours)
+	game.market_pieces = [{"uid": "f1", "id": "bansho", "x": 27, "z": 33, "turn": 0, "bp": false, "paid": 0}]  # (D1122: the town's guard post)
 	backend = LocalBackend.new()
 	MarketRules.new(game).register(backend)
 
@@ -59,7 +60,7 @@ func test_the_plan() -> void:
 	_teardown()
 
 
-func test_not_below_the_level_or_at_night() -> void:
+func test_not_below_the_level_but_at_night_too() -> void:  # (D1122: thieves come day and night)
 	_setup()
 	_due("pickpocket")
 	game.level = 4
@@ -67,7 +68,7 @@ func test_not_below_the_level_or_at_night() -> void:
 	game.level = 9
 	clock.time = MarketRules.day_start(MarketRules.game_day(game.now())) + 22 * 60
 	game.thief_day.times = [game.now()]
-	assert_eq(_ask(&"thief_come", {"store": "vegetable"}).error, &"not_ready", "not at night")
+	assert_true(_ask(&"thief_come", {"store": "vegetable"}).accepted, "at night too")
 	_teardown()
 
 
@@ -146,9 +147,9 @@ func test_guards_catch() -> void:  # (D1118)
 	_teardown()
 
 
-func test_master_thief_needs_two_guards_and_the_limit() -> void:  # (D1118)
+func test_master_thief_needs_two_guards_and_the_limit() -> void:  # (D1118, D1122)
 	_setup()
-	game.coins = 20000
+	game.coins = 50000
 	_ask(&"hire_staff", {"who": "e02_guard_b"})
 	_due("master_thief")
 	_ask(&"thief_come", {"store": "vegetable"})
@@ -157,8 +158,33 @@ func test_master_thief_needs_two_guards_and_the_limit() -> void:  # (D1118)
 	assert_eq(_ask(&"thief_caught", {"by": ["e02_guard_b", "e02_guard_b"]}).error, &"bad_request", "not the same one twice")
 	_ask(&"hire_staff", {"who": "e01_guard_a"})
 	assert_true(_ask(&"thief_caught", {"by": ["e02_guard_b", "e01_guard_a"]}).accepted, "two guards together")
-	for i: int in ThiefRules.config().guards_most:
+	var per: int = ThiefRules.config().guards_per_post
+	for i: int in per:
 		_ask(&"hire_staff", {"who": "e02_guard_b"})
-	assert_eq(ThiefRules.guards(game).size(), ThiefRules.config().guards_most, "no more than guards_most")
-	assert_eq(_ask(&"hire_staff", {"who": "e02_guard_b"}).error, &"too_many_guards", "the limit refused")
+	assert_eq(ThiefRules.guards_at(game, "f1").size(), per, "the bansho holds guards_per_post")
+	assert_eq(_ask(&"hire_staff", {"who": "e02_guard_b"}).error, &"too_many_guards", "every post full: refused")
+	_teardown()
+
+
+func test_guard_posts() -> void:  # (D1122)
+	_setup()
+	game.coins = 50000
+	assert_eq(String(game.staff.get("e02_guard_b", {}).get("job", "-")), "-", "nobody yet")
+	_ask(&"hire_staff", {"who": "e02_guard_b"})
+	assert_eq(String(game.staff["e02_guard_b"].job), "guard", "a new guard starts at the town's post")
+	game.market_pieces.append({"uid": "p9", "id": "guard_post", "x": 10, "z": 10, "turn": 0, "bp": false, "paid": 800})
+	assert_eq(ThiefRules.posts(game).size(), 2, "the bansho and the one built")
+	assert_eq(String(ThiefRules.posts(game)[0].id), "bansho", "the town's first")
+	assert_true(_ask(&"assign_staff", {"who": "e02_guard_b", "job": "guard:p9"}).accepted, "moved to the built post")
+	assert_eq(ThiefRules.guards_at(game, "p9"), ["e02_guard_b"] as Array[String], "now there")
+	assert_eq(_ask(&"assign_staff", {"who": "e02_guard_b", "job": "guard:p404"}).error, &"bad_request", "no such post")
+	for i: int in ThiefRules.config().guards_per_post - 1:
+		_ask(&"hire_staff", {"who": "e02_guard_b"})
+		var k: String = ThiefRules.guards_at(game, "f1")[-1]
+		_ask(&"assign_staff", {"who": k, "job": "guard:p9"})
+	assert_eq(ThiefRules.guards_at(game, "p9").size(), ThiefRules.config().guards_per_post, "the built post full")
+	_ask(&"hire_staff", {"who": "e01_guard_a"})
+	assert_eq(_ask(&"assign_staff", {"who": "e01_guard_a", "job": "guard:p9"}).error, &"post_full", "no fifth guard there")
+	game.market_pieces.remove_at(1)  # (the post sold: its guards back at the bansho)
+	assert_eq(ThiefRules.post_of(game, "guard:p9"), "f1", "a post that is gone: the bansho")
 	_teardown()

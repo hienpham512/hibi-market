@@ -1,21 +1,27 @@
 class_name GuardPatrol
 extends RefCounted
-## D1118 (the owner: "now add the guards"; docs/events.md Phase 1 "Guards"): the hired guards (staff with the guard
-## job) in the market (day and night, D1121), each walking a beat of their own spread over the market. A running thief inside a
-## guard's reach (EventsConfig.guard_radius) is chased; when enough guards (two for a master thief) get to it they throw
-## the net and grab it, and ThiefEvent asks the rules for the catch (thief_caught {by}). A disguised tanuki is
-## caught only once the player has found him. Driven by ThiefEvent (its tick and frames); shows only, saves nothing.
+## D1118, D1122 (the owner: "the player can build guard posts; each secures its area and has at most 4 guards; the
+## guards go round the market day and night"): the hired guards in the market, each on rounds round their own guard
+## post (the town's bansho or one the player built) through the streets of its area, day and night. A running thief
+## inside a post's area (EventsConfig.post_radius) or near a guard (guard_radius) is chased by that post's guards near
+## enough; when enough of them (two for a master thief) get to it they throw the net and grab it, and ThiefEvent asks
+## the rules for the catch (thief_caught {by}). A disguised tanuki is caught only once the player has found him. In
+## build mode each post shows the area it secures as a ring on the ground. Driven by ThiefEvent; shows only, saves
+## nothing.
 
-const PATROL_PAUSE: float = 1.6
-const BEAT_SIZE: float = 7.0
+const PATROL_PAUSE: float = 1.2
+const ROUND_POINTS: int = 6
 const RETARGET: float = 0.3
-const GIVE_UP_DISTANCE: float = 1.6  # (× the radius: a chaser left this far behind goes back to its beat)
+const GIVE_UP_DISTANCE: float = 1.6  # (× the post's radius: a chaser left this far behind goes back to its rounds)
 const AFTER_CATCH: float = 3.5
+const RING_COLOUR: Color = Color(1.0, 0.82, 0.45, 0.32)
 
 var event: Node  # (ThiefEvent)
 var guards: Dictionary = {}  # staff key -> MarketCharacter
-var homes: Dictionary = {}  # staff key -> Vector3
+var post_of: Dictionary = {}  # staff key -> post uid
+var post_at: Dictionary = {}  # post uid -> Vector3 (its place in the world)
 var chasing: Array[String] = []
+var rings: Dictionary = {}  # post uid -> MeshInstance3D
 var _retarget: float = 0.0
 var _resting: float = 0.0
 
@@ -24,26 +30,31 @@ func _init(owner_event: Node) -> void:
 	event = owner_event
 
 
-## Once a second: the guards on screen are the ones hired, at the market (D1121: day and night, so a thief at any
-## hour, sent from the F8 panel too, meets them; none when the player is elsewhere).
+## Once a second: the guards on screen are the ones hired on a guard job, at the market (day and night); each knows
+## its post. None when the player is elsewhere.
 func sync(market: MarketBase, game: GameState, at_market: bool) -> void:
 	var want: Array[String] = []  # (a typed array never through `x if c else y`: the crash of 18 Dec)
 	if at_market and market != null and market.layout != null:
 		want = ThiefRules.guards(game)
+		_find_posts(market)
 	for who: Variant in guards.keys():
-		if not want.has(String(who)):
+		var gone: bool = not want.has(String(who))
+		var moved: bool = not gone and String(post_of.get(who, "")) != ThiefRules.post_of(game, String(game.staff[who].job))
+		if gone or moved:
 			var c := guards[who] as MarketCharacter
 			if c != null and is_instance_valid(c):
 				c.queue_free()
 			guards.erase(who)
-			homes.erase(who)
+			post_of.erase(who)
 			chasing.erase(String(who))
+	_show_rings(market, at_market)
 	if want.is_empty():
 		return
-	var spots: Array[Vector3] = _beats(market, want.size())
-	for i: int in want.size():
-		var who: String = want[i]
+	for who: String in want:
 		if guards.has(who) and is_instance_valid(guards[who]):
+			continue
+		var post: String = ThiefRules.post_of(game, String(game.staff[who].job))
+		if not post_at.has(post):
 			continue
 		var data := load("res://data/characters/%s.tres" % GameState.staff_base(who)) as CastCharacterData
 		if data == null:
@@ -57,42 +68,53 @@ func sync(market: MarketBase, game: GameState, at_market: bool) -> void:
 		c.pause_seconds = PATROL_PAUSE
 		c.still_face = data.still_face
 		c.shadow_size = 0.42 * data.height_m
-		c.position = spots[i]
+		var round_pts: PackedVector3Array = _round(market, post, ThiefRules.guards_at(game, post).find(who))
+		c.position = round_pts[0] if not round_pts.is_empty() else (post_at[post] as Vector3)
 		c.set_meta(&"staff", who)
 		market.add_child(c)
 		guards[who] = c
-		homes[who] = spots[i]
-		_patrol(market, who)
+		post_of[who] = post
+		c.walk(round_pts, true)
 
 
-## `count` beats spread over the market's stalls (D1121: in front of the stalls, what thieves rob; a guard's beat
-## somewhere far off never met one), evenly round them; the street points when the market has no stalls.
-func _beats(market: MarketBase, count: int) -> Array[Vector3]:
-	var pts: Array[Vector2] = []
-	for b: BuildingSlot in market.layout.buildings:
-		if b.in_menu:
-			var f: Vector3 = b.position + b.front() * 2.6
-			pts.append(Vector2(f.x, f.z))
-	if pts.is_empty():
-		for w: Vector2 in market.layout.walk_points:
-			pts.append(w)
-	var out: Array[Vector3] = []
-	if pts.is_empty():
-		for i: int in count:
-			out.append(market.layout.gate_point + Vector3(float(i) * 2.0, 0, 0))
-		return out
-	var mid := Vector2.ZERO
-	for p: Vector2 in pts:
-		mid += p
-	mid /= float(pts.size())
-	pts.sort_custom(func(a: Vector2, b: Vector2) -> bool: return (a - mid).angle() < (b - mid).angle())
-	for i: int in count:
-		var p: Vector2 = pts[int(floor(float(i) * float(pts.size()) / float(count) + float(pts.size()) / float(2 * count))) % pts.size()]
-		out.append(Vector3(p.x, 0, p.y))
-	return out
+## Where every guard post stands (the market's service pieces with a uid).
+func _find_posts(market: MarketBase) -> void:
+	post_at.clear()
+	for piece: PlacePiece in market.layout.pieces:
+		var svc: String = String(piece.get_meta(&"service", ""))
+		if (svc == ThiefRules.TOWN_POST or svc == ThiefRules.POST_PIECE) and piece.has_meta(&"uid"):
+			post_at[String(piece.get_meta(&"uid"))] = piece.position
 
 
-## Walks its beat: its home and a few street points near it, round and round.
+## A guard's rounds: the street points of its post's area, round the post in order, from a start of its own (the n-th
+## guard of a post starts a share of the way round), so a post's guards spread over its area.
+func _round(market: MarketBase, post: String, n: int) -> PackedVector3Array:
+	var at: Vector3 = post_at.get(post, Vector3.ZERO)
+	var r: float = ThiefRules.config().post_radius
+	var near: Array[Vector2] = []
+	for w: Vector2 in market.layout.walk_points:
+		var d: float = w.distance_to(Vector2(at.x, at.z))
+		if d > 2.5 and d < r * 0.85:
+			near.append(w)
+	var centre := Vector2(at.x, at.z)
+	near.sort_custom(func(a: Vector2, b: Vector2) -> bool: return (a - centre).angle() < (b - centre).angle())
+	var pts := PackedVector3Array()
+	if near.is_empty():
+		pts.append(at + Vector3(2.5, 0, 0))
+		pts.append(at + Vector3(-2.5, 0, 0))
+		return pts
+	var step: int = maxi(1, near.size() / ROUND_POINTS)
+	var picked: Array[Vector2] = []
+	for i: int in range(0, near.size(), step):
+		picked.append(near[i])
+	var start: int = (maxi(0, n) * picked.size()) / maxi(1, ThiefRules.config().guards_per_post)
+	for i: int in picked.size():
+		var w2: Vector2 = picked[(start + i) % picked.size()]
+		pts.append(Vector3(w2.x, 0, w2.y))
+	return pts
+
+
+## Back on their rounds.
 func _patrol(market: MarketBase, who: String) -> void:
 	var c := guards.get(who) as MarketCharacter
 	if c == null or not is_instance_valid(c):
@@ -100,21 +122,25 @@ func _patrol(market: MarketBase, who: String) -> void:
 	c.pace = MarketCharacter.WALK_PACE
 	c.pause_seconds = PATROL_PAUSE
 	c.stop_action()
-	var home: Vector3 = homes[who]
-	var pts := PackedVector3Array([home])
-	for w: Vector2 in market.layout.walk_points:
-		if pts.size() >= 4:
-			break
-		var d: float = w.distance_to(Vector2(home.x, home.z))
-		if d > 2.0 and d < BEAT_SIZE:
-			pts.append(Vector3(w.x, 0, w.y))
-	if pts.size() == 1:
-		pts.append(home + Vector3(2.0, 0, 0))
-	c.walk(pts, true)
+	c.face_point = Vector3.INF
+	var game: GameState = (event.get(&"play") as GamePlay).game
+	var post: String = String(post_of.get(who, ""))
+	c.walk(_round(market, post, ThiefRules.guards_at(game, post).find(who)), true)
 
 
-## Each frame of a chase: the guards that see the thief run at it; returns the keys of those who caught it (enough of
-## them within reach), [] while it runs on.
+## How far a thief is from a guard's cover: 0 inside its post's area, else its distance from the guard in guard_radius
+## (1 at the edge of the guard's own sight).
+func _cover(who: String, c: MarketCharacter, thief: Vector3) -> float:
+	var cfg: EventsConfig = ThiefRules.config()
+	var at: Vector3 = post_at.get(String(post_of.get(who, "")), c.position)
+	var to_post: float = Vector2(at.x, at.z).distance_to(Vector2(thief.x, thief.z))
+	if to_post <= cfg.post_radius:
+		return 0.0
+	return Vector2(c.position.x, c.position.z).distance_to(Vector2(thief.x, thief.z)) / cfg.guard_radius
+
+
+## Each frame of a chase: the guards whose area the thief is in (or who see it) run at it; returns the keys of those who
+## caught it (enough of them within reach), [] while it runs on.
 func chase(delta: float, market: MarketBase, thief: Vector3, kind: ThiefData, found: bool) -> Array[String]:
 	var none: Array[String] = []
 	if not found or guards.is_empty() or _resting > 0.0:
@@ -123,13 +149,13 @@ func chase(delta: float, market: MarketBase, thief: Vector3, kind: ThiefData, fo
 	var cfg: EventsConfig = ThiefRules.config()
 	var need: int = 2 if kind.needs_two_guards else 1
 	var seeing: Array[String] = []
-	for who: Variant in guards:  # (D1121: a guard covers the circle round their post, wherever on the beat they are)
+	for who: Variant in guards:
 		var c := guards[who] as MarketCharacter
-		if c != null and is_instance_valid(c) and _near(String(who), c, thief) <= cfg.guard_radius:
+		if c != null and is_instance_valid(c) and _cover(String(who), c, thief) <= 1.0:
 			seeing.append(String(who))
-	for who: String in chasing.duplicate():  # (left far behind: back to the beat)
+	for who: String in chasing.duplicate():  # (left far behind: back to the rounds)
 		var c := guards.get(who) as MarketCharacter
-		if c == null or not is_instance_valid(c) or _near(who, c, thief) > cfg.guard_radius * GIVE_UP_DISTANCE:
+		if c == null or not is_instance_valid(c) or _cover(who, c, thief) > GIVE_UP_DISTANCE:
 			chasing.erase(who)
 			_patrol(market, who)
 	var together: Dictionary = {}  # (enough of them, chasing or seeing, before any sets off: two for a master thief)
@@ -160,14 +186,7 @@ func chase(delta: float, market: MarketBase, thief: Vector3, kind: ThiefData, fo
 	return none
 
 
-## How near a thief is to a guard's cover: the nearer of the guard and their post.
-func _near(who: String, c: MarketCharacter, thief: Vector3) -> float:
-	var home: Vector3 = homes.get(who, c.position)
-	return minf(Vector2(c.position.x, c.position.z).distance_to(Vector2(thief.x, thief.z)),
-		Vector2(home.x, home.z).distance_to(Vector2(thief.x, thief.z)))
-
-
-## The catch accepted: the catchers throw the net and grab, then go back to their beats.
+## The catch accepted: the catchers throw the net and grab, then go back to their rounds.
 func caught(market: MarketBase, by: Array, thief: Vector3) -> void:
 	_resting = AFTER_CATCH
 	for w: Variant in by:
@@ -192,25 +211,59 @@ func caught(market: MarketBase, by: Array, thief: Vector3) -> void:
 	stop(market)
 
 
-## The chase is over (caught, gone): everyone back to their beat.
+## The chase is over (caught, gone): everyone back to their rounds.
 func stop(market: MarketBase) -> void:
 	for who: String in chasing.duplicate():
 		_patrol(market, who)
 	chasing.clear()
-	for who: Variant in guards:
-		var c := guards[who] as MarketCharacter
-		if c != null and is_instance_valid(c):
-			c.face_point = Vector3.INF
-			if c.waypoints.is_empty():
-				_patrol(market, String(who))
 
 
-## Leaving: no guards left in the world.
+## D1122: in build mode, each guard post's area as a soft ring on the ground (the coverage the request asks for).
+func _show_rings(market: MarketBase, at_market: bool) -> void:
+	var show: bool = at_market and market != null and MarketCharacter.hidden_for_build
+	for uid: Variant in rings.keys():
+		if not show or not post_at.has(uid):
+			var m := rings[uid] as MeshInstance3D
+			if m != null and is_instance_valid(m):
+				m.queue_free()
+			rings.erase(uid)
+	if not show:
+		return
+	for uid: Variant in post_at:
+		if rings.has(uid) and is_instance_valid(rings[uid]):
+			continue
+		var ring := MeshInstance3D.new()
+		var torus := TorusMesh.new()
+		var r: float = ThiefRules.config().post_radius
+		torus.inner_radius = r - 0.25
+		torus.outer_radius = r + 0.25
+		torus.rings = 64
+		torus.ring_segments = 6
+		ring.mesh = torus
+		ring.scale = Vector3(1.0, 0.15, 1.0)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color = RING_COLOUR
+		mat.no_depth_test = true
+		ring.material_override = mat
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ring.position = (post_at[uid] as Vector3) + Vector3(0, 0.12, 0)
+		market.add_child(ring)
+		rings[uid] = ring
+
+
+## Leaving: no guards or rings left in the world.
 func clear() -> void:
 	for who: Variant in guards:
 		var c := guards[who] as MarketCharacter
 		if c != null and is_instance_valid(c):
 			c.queue_free()
+	for uid: Variant in rings:
+		var m := rings[uid] as MeshInstance3D
+		if m != null and is_instance_valid(m):
+			m.queue_free()
 	guards.clear()
-	homes.clear()
+	post_of.clear()
+	rings.clear()
 	chasing.clear()

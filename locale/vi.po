@@ -45,9 +45,6 @@ msgstr "%d đồ trang trí"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d mặt hàng trên kệ, tối đa %d mỗi loại"
 
-msgid "%d guards at most."
-msgstr "Tối đa %d lính gác."
-
 msgid "%d h"
 msgstr "%d giờ"
 
@@ -2922,6 +2919,9 @@ msgstr "Mỗi món bán ra đều tính, cả ngày lẫn đêm."
 msgid "Every good sold there counts."
 msgstr "Mỗi món bán ở đó đều tính."
 
+msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
+msgstr "Trạm canh nào cũng đã đủ người (mỗi trạm %d lính gác): hãy xây thêm trạm canh (Xây, Dịch vụ)."
+
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Mọi loại đơn đều tính: bảng đơn, đơn của khách, mong muốn của hàng xóm và thùng hàng của tàu."
 
@@ -3858,8 +3858,14 @@ msgstr "Lính gác"
 msgid "Guard post"
 msgstr "Trạm canh"
 
+msgid "Guard post %d"
+msgstr "Trạm canh %d"
+
 msgid "Guards"
 msgstr "Lính gác"
+
+msgid "Guards here: %d/%d"
+msgstr "Lính gác ở đây: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Cá đục"
@@ -4169,6 +4175,9 @@ msgstr "Thuê ca ngày (5 giờ sáng đến 7 giờ tối)"
 
 msgid "Hire for the night (7 pm to 5 am)"
 msgstr "Thuê ca đêm (7 giờ tối đến 5 giờ sáng)"
+
+msgid "Hire here"
+msgstr "Thuê ở đây"
 
 msgid "Hire him first."
 msgstr "Hãy thuê ông trước."
@@ -6102,6 +6111,9 @@ msgstr "Trên kệ: %d"
 msgid "On or under the water"
 msgstr "Trên hoặc dưới nước"
 
+msgid "On rounds"
+msgstr "Đang tuần tra"
+
 msgid "On sale"
 msgstr "Đang giảm giá"
 
@@ -7415,6 +7427,9 @@ msgstr "Chỗ ngồi: %d"
 
 msgid "Seaweed racks: nori and kombu."
 msgstr "Giàn phơi rong biển: nori và kombu."
+
+msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
+msgstr "Bảo vệ khu vực trong bán kính %d m: lính gác tuần tra ngày đêm và đuổi bắt mọi kẻ trộm ở đó. Tối đa %d lính gác."
 
 msgid "See the report"
 msgstr "Xem báo cáo"
@@ -8877,6 +8892,9 @@ msgstr "Khu này đã dọn xong: các chỗ hái lượm đã hiện ra, và c�
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Tấm bảng này bán thêm đất cạnh ruộng của bạn.\nMua các ô tiếp theo ở đây. Khi toàn bộ đất trong rào là của bạn, bạn có thể đặt ô mới ở bất cứ đâu trong trại."
 
+msgid "This guard post has %d guards already."
+msgstr "Trạm canh này đã có %d lính gác."
+
 msgid "This is our name"
 msgstr "Đây là tên của chúng ta"
 
@@ -8897,6 +8915,9 @@ msgstr "Phần nước này là của bạn: có thể đặt đồ lên."
 
 msgid "This piece belongs in another room"
 msgstr "Món này thuộc phòng khác"
+
+msgid "This post is full: build another guard post (Build, Services) for more guards."
+msgstr "Trạm này đã đủ người: hãy xây thêm trạm canh (Xây, Dịch vụ) để có thêm lính gác."
 
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
@@ -9098,6 +9119,9 @@ msgstr "Tổng: %d銭"
 
 msgid "Town"
 msgstr "Thị trấn"
+
+msgid "Town guard post"
+msgstr "Trạm canh của thị trấn"
 
 msgid "Town hall"
 msgstr "Tòa thị chính"
@@ -9884,6 +9908,9 @@ msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu m
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Giấy tờ đất của bạn đã sẵn sàng ở tòa thị chính"
+
+msgid "Your other guards"
+msgstr "Các lính gác khác của bạn"
 
 msgid "Your pack"
 msgstr "Gói của bạn"
