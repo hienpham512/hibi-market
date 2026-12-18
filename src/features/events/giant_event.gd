@@ -51,6 +51,8 @@ var _base_pace: float = 1.0
 var _defended: bool = false
 var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)
 var _clicks: int = 0  # (D1146: plain clicks on it this visit)
+var _feeding_until: float = -1.0  # (D1154: it stands to eat until then, and while goods wait to be eaten)
+var _was_feeding: bool = false
 var _last_click: int = 0
 var _queue: Array[String] = []  # (D1139: goods caught and not yet eaten: the meter fills as it eats each)
 var _eat_in: float = 0.0
@@ -322,11 +324,23 @@ func _animate(delta: float) -> void:
 	_eat(delta)
 	if meter != null and is_instance_valid(meter) and not play.game.giant.is_empty():
 		meter.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
-	if (phase == Phase.WALK or phase == Phase.CENTRE) and not data.never_loss:
-		_smash_in -= delta
+	if (phase == Phase.WALK or phase == Phase.CENTRE) and not data.never_loss and _queue.is_empty() and _time >= _feeding_until:
+		_smash_in -= delta  # (D1154: not while it eats)
 		if _smash_in <= 0.0:
 			_smash_in = 0.5
 			_smash_near()
+	if (phase == Phase.WALK or phase == Phase.CENTRE) and (not _queue.is_empty() or _time < _feeding_until):
+		_was_feeding = true
+		if not _hopping and not giant.waypoints.is_empty():
+			giant.walk(PackedVector3Array())  # (D1154: it stands while it eats)
+		return
+	if _was_feeding:  # (the last good eaten: on it goes, where it was going)
+		_was_feeding = false
+		giant.stop_action()
+		if phase == Phase.WALK and _landed.is_empty():
+			_walk_to(_centre)
+		elif phase == Phase.CENTRE:
+			giant.play_action(data.centre_action)
 	if phase == Phase.WALK:
 		if _time < _stunned_until:
 			return
@@ -427,7 +441,11 @@ func _throw(id: String) -> void:
 	_thrown[id] = int(_thrown.get(id, 0)) + 1
 	_queue.append(id)  # (D1139: eaten in its time, the meter filling as it chews)
 	_fly(id)
-	_pause_for(&"catch_eat", 1.1)  # (D1137: it stops to catch and eat it)
+	# (D1154, the owner: "when throwing at the giant it still walks non-stop": it stops and eats while there is food)
+	_feeding_until = maxf(_feeding_until, _time + 1.2)
+	if not _hopping:
+		giant.walk(PackedVector3Array())
+	giant.play_action(&"catch_eat")
 	play._sound(&"throw")  # (D1137: a whoosh, then it munches as it catches)
 	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
 	# (D1140, the owner: "no push back when throwing at the giant": it catches and eats where it stands; only the temple
@@ -690,42 +708,47 @@ func _freeze_near(market: MarketBase) -> void:
 		if not r.accepted:
 			continue
 		_pause_for(&"freeze_breath", 1.8)  # (D1137: it stops to breathe the cold out over the stall)
-		# (D1149, the owner: "what is this cold sign?": the bare 氷 said nothing; now a snowflake on a pale-blue disc,
-		# "Frozen" and the time until it thaws under it)
-		var sign := Node3D.new()
-		sign.position = b.position + Vector3(0, 4.6, 0)
-		market.add_child(sign)
-		var disc := Sprite3D.new()
-		disc.texture = _disc_texture(Color(0.55, 0.8, 1.0, 0.95), Color(0.92, 0.97, 1.0))
-		disc.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		disc.no_depth_test = true
-		disc.render_priority = 3
-		disc.pixel_size = 0.011
-		sign.add_child(disc)
-		var flake := Sprite3D.new()
-		flake.texture = Icons.line_texture("snow")
-		flake.modulate = Color(0.12, 0.3, 0.55)
-		flake.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		flake.no_depth_test = true
-		flake.render_priority = 4
-		flake.pixel_size = 0.009
-		sign.add_child(flake)
-		var words := Label3D.new()
-		words.name = "Words"
-		words.font = UiStyle.BODY_FONT
-		words.font_size = 34
-		words.outline_size = 8
-		words.outline_modulate = Color(0.06, 0.12, 0.22, 0.95)
-		words.modulate = Color(0.88, 0.96, 1.0)
-		words.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		words.no_depth_test = true
-		words.render_priority = 5
-		words.pixel_size = 0.0075
-		words.position = Vector3(0, -0.75, 0)
-		words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		sign.add_child(words)
-		_ice[store] = sign
-		_frost_words(store)
+		_frost_sign(market, store, b.position)
+
+
+## D1149: a frozen stall's sign over it.
+func _frost_sign(market: MarketBase, store: String, at: Vector3) -> void:
+	# (D1149, the owner: "what is this cold sign?": the bare 氷 said nothing; now a snowflake on a pale-blue disc,
+	# "Frozen" and the time until it thaws under it)
+	var sign := Node3D.new()
+	sign.position = at + Vector3(0, 4.6, 0)
+	market.add_child(sign)
+	var disc := Sprite3D.new()
+	disc.texture = _disc_texture(Color(0.55, 0.8, 1.0, 0.95), Color(0.92, 0.97, 1.0))
+	disc.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	disc.no_depth_test = true
+	disc.render_priority = 3
+	disc.pixel_size = 0.011
+	sign.add_child(disc)
+	var flake := Sprite3D.new()
+	flake.texture = Icons.line_texture("snow")
+	flake.modulate = Color(0.12, 0.3, 0.55)
+	flake.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	flake.no_depth_test = true
+	flake.render_priority = 4
+	flake.pixel_size = 0.009
+	sign.add_child(flake)
+	var words := Label3D.new()
+	words.name = "Words"
+	words.font = UiStyle.BODY_FONT
+	words.font_size = 34
+	words.outline_size = 8
+	words.outline_modulate = Color(0.06, 0.12, 0.22, 0.95)
+	words.modulate = Color(0.88, 0.96, 1.0)
+	words.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	words.no_depth_test = true
+	words.render_priority = 5
+	words.pixel_size = 0.0075
+	words.position = Vector3(0, -0.75, 0)
+	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	sign.add_child(words)
+	_ice[store] = sign
+	_frost_words(store)
 
 
 ## A frozen stall's words: "Frozen 2:45" (until it thaws).
@@ -742,7 +765,7 @@ func _frost_words(store: String) -> void:
 func _thaw() -> void:
 	for store: Variant in _ice.keys():
 		_frost_words(String(store))
-		if not GiantRules.frozen_now(play.game, String(store)):
+		if not GiantRules.frozen_now(play.game, String(store)) or play.game.damaged.has(String(store)):  # (smashed: no frost sign)
 			var sign := _ice[store] as Node
 			if sign != null and is_instance_valid(sign):
 				sign.queue_free()
@@ -1017,7 +1040,7 @@ func _pause_for(act: StringName, seconds: float) -> void:
 	giant.play_action(act)
 	var g := giant
 	Later.after(self, seconds).connect(func() -> void:
-		if g != giant or not is_instance_valid(g) or _time < _stunned_until:
+		if g != giant or not is_instance_valid(g) or _time < _stunned_until or not _queue.is_empty() or _time < _feeding_until:
 			return
 		g.stop_action()
 		if phase == Phase.WALK and _landed.is_empty():
@@ -1040,6 +1063,8 @@ func _eat(delta: float) -> void:
 	var id: String = _queue.pop_front()
 	_meter += GiantRules.fill_of(data, id)
 	play._sound(&"munch")
+	if giant != null and is_instance_valid(giant):
+		giant.play_action(&"catch_eat" if _queue.is_empty() else &"eat")
 	_refresh_bar()
 	if _meter >= float(play.game.giant.get("need", INF)):
 		_queue.clear()
@@ -1276,6 +1301,8 @@ var _target: String = ""
 func _roam(market: MarketBase) -> void:
 	if giant == null or data == null or data.never_loss or _defended or _smashing or _time < _stunned_until:
 		return
+	if not _queue.is_empty() or _time < _feeding_until:
+		return  # (D1154: eating: it goes nowhere)
 	if phase != Phase.WALK and phase != Phase.CENTRE:
 		return
 	var need: float = maxf(float(play.game.giant.get("need", 1.0)), 0.001)

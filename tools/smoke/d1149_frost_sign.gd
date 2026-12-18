@@ -18,14 +18,15 @@ func _process(_d: float) -> bool:
 	play.game.saving = false
 	if frame == 30 and pl.title != null:
 		pl.title.continue_pressed.emit()
-	if frame == 160:  # (a new town's stalls may be empty: some goods on each shelf, in memory only)
+	if frame == 160 and OS.get_cmdline_user_args().has("--stock"):  # (a new town's stalls may be empty: goods, in memory only)
 		for b in play.places.places[&"market"].layout.buildings:
 			if b.in_menu:
 				play.game.stock[String(b.id)] = {"daikon": 10}
 	if frame == 100:
 		play.get_node(^"EventTest").release_giant("yuki_nyudo", 0)
-	if frame > 200 and frame % 120 == 0 and not play.game.frozen.is_empty():
-		var store: String = String(play.game.frozen.keys()[0])
+	var now_frozen: Array = play.game.frozen.keys().filter(func(k): return int(play.game.frozen[k]) > play.game.now())
+	if frame > 200 and frame % 120 == 0 and not now_frozen.is_empty():
+		var store: String = String(now_frozen[0])
 		var m = play.places.places[&"market"]
 		var sl = m.layout.building(StringName(store))
 		if sl != null:

@@ -11533,3 +11533,16 @@ and 8 m more, a glowing gold bell floats over it (its seconds while it rests); a
 temple itself, rings it (giant_bell {at}: that one, standing, not smashed). A tip over the tray and in the
 30-minute warning: build a shrine or the temple in its way, then ring its bell when the giant is near. Seen in the
 test copy: the tray, a good thrown by its tile, the bell over the shrine the giant was near.
+
+## D1153 — `--no-save` for probes (18 Dec 2026)
+A probe sets game.saving off only once the game has loaded; the game saves once while starting, so the owner's save
+file was rewritten (same game, new time) by probe runs. Places now turns saving off from the first frame when run
+with `-- --no-save`: every probe in the owner's town runs with it (its file stays byte for byte the same, checked).
+
+## D1154 — The giant stands still to eat (18 Dec 2026)
+The owner: "when throwing at the giant it still walks non-stop". A good thrown (a tile clicked) stops it: it stands,
+catches and eats while goods wait to be eaten (and 1.2 s after the last throw), neither walking, roaming nor smashing
+meanwhile; the last one eaten, it walks on where it was going. Seen in the owner's town (--no-save): five thrown at a
+walking Daidarabotchi: it moved 0 m while eating, then walked on.
+Also (D1149): a stall smashed after it froze loses its frost sign (the smashed sign showed over it); the frost sign
+seen in the owner's town over a working stall: a snowflake on a pale-blue disc, "Đóng băng 2:44".

@@ -57,6 +57,8 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_size_changed)  # (D399: its budget; D561 a method: dropped when this is freed)
 	TextureBudget.enabled = true  # (D215: characters' pictures at the graphics level's size)
 	game = GameState.new()
+	if OS.get_cmdline_user_args().has("--no-save"):  # (D1153: probes: nothing ever written, from the first frame)
+		game.saving = false
 	game.name = "GameState"
 	add_child(game)
 	game.apply_closed_time()  # (D1053: a new game's clock starts with no closed time; a loaded one sets its own)
