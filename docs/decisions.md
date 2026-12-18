@@ -10961,3 +10961,15 @@ gather rule (it records "gather"), so they count. The gather challenge's guide a
 for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)." and a "Hire a gathering
 helper" button (Staff, its Farm helpers tab), beside Go to the forest; 2 texts in 9 languages. Seen on the owner's save
 (tools/smoke/d1102_gather_tip.gd).
+
+## D1103 — A rare crop in Helpers first: the crop keeper buys its seeds in the rare corner (18 Dec 2026)
+The owner: "I put golden rice in priority, the only one, but I don't see a helper buy and plant it". Golden rice is
+rare: its seeds are not sold for coins (seed_cost 0), only in Tama's rare corner for kokorozuke (RareSeeds.buy) or as
+drops, and _priority_seed_to_buy took only coin seeds, so nothing happened. A rare priority crop with no seeds now
+makes the crop keeper buy one packet (3 seeds) there with the player's kokorozuke (buy_rare, when enough), with a
+notice (the amount shown with the kokorozuke icon), then sow the paddies, until the priority's limit counts what grows.
+buy_seeds now refuses a rare crop or one with no coin price (it would have given them for nothing).
+Checked on the owner's save (tools/smoke/d1103_golden_rice.gd: kokorozuke 1575 → 1571, seeds 1 → 3, up to 4 paddies
+growing). Also (tools/smoke/d1103_new_goods.gd) the owner asked where D1045's new goods are: in each shop's goods,
+made as they sell; this game has 2 of the 15 shop kinds (oden: furofuki daikon, mochi kinchaku; fans & kites: folding
+fan), both shown in their panels. Tests pass.

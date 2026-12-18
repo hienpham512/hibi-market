@@ -3855,6 +3855,8 @@ func _buy_seeds(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if crop.unlock_level > game.level:
 		return _no(&"locked")
+	if crop.rare or crop.seed_cost <= 0:  # (D1103: rare seeds are the rare corner's, for kokorozuke: never free for coins)
+		return _no(&"bad_request")
 	var cost: int = crop.seed_cost * n
 	if game.coins < cost:
 		return _no(&"not_enough_coins")

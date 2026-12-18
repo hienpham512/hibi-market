@@ -10453,6 +10453,14 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					# seeds: bought first, before sowing anything else
 					var pri: String = _priority_seed_to_buy(k == PlacePiece.Kind.PADDY)
 					var pit: ItemData = game.items.get(StringName(pri)) as ItemData
+					if pit.rare:  # (D1103: a packet from the rare corner, for kokorozuke; the player told)
+						var rr: BackendResult = await _staff_ask(&"buy_rare", {"kind": "seed", "id": pri, "qty": 1}, who)
+						if rr.accepted:
+							_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(rr.data.count))
+							notify("staff", tr("%s bought %s seeds in Tama's rare corner for your priority: %s.")
+								% [game.staff_name(who), tr(pit.display_name), Money.t("−%d心付") % int(rr.data.paid)], func() -> void: open_staff(0), "", pri)
+							return
+						continue
 					var pn: int = mini(SEED_PACK, game.coins / maxi(1, pit.seed_cost))
 					var rp: BackendResult = await _staff_ask(&"buy_seeds", {"crop": pri, "count": pn}, who)
 					if rp.accepted:
@@ -11188,6 +11196,10 @@ func _priority_seed_to_buy(paddy: bool) -> String:
 	for id: Variant in _priority_crop_needs():
 		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
 		if _sowable(it, paddy) and int(game.seeds.get(String(id), 0)) <= 0 and it.seed_cost > 0 and game.coins >= it.seed_cost:
+			return String(id)
+		# D1103 (the owner: "golden rice in priority, but the helper doesn't buy and plant it"): a rare crop's seeds
+		# aren't sold for coins: a packet from Tama's rare corner, for kokorozuke, when the player has enough
+		if _sowable(it, paddy) and it.rare and int(game.seeds.get(String(id), 0)) <= 0 and game.kokorozuke >= RareSeeds.seed_price(it):
 			return String(id)
 	return ""
 
