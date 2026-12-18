@@ -6679,6 +6679,7 @@ func _process(delta: float) -> void:
 		_expire_tick = 1.0
 		_check_expired()
 		_temple_markers()  # (D830)
+		_dress_guardians()  # (D1181)
 		PlaceList.island_ship = IslandRules.ship(game)  # (D832)
 		_sync_island_ship()
 		_island_tick()
@@ -9662,10 +9663,12 @@ func _fill_protection(w: CatalogWindow) -> void:
 			right.add_child(price)
 			b.pressed.connect(func() -> void:
 				var r: BackendResult = await ask(&"shrine_upgrade", {"uid": uid})
-				if r.accepted:
+				if r.accepted:  # (D1181: as a shop's upgrade: the window closes, the light moment, its new look)
+					close_window()
+					_dress_guardians()
+					_guardian_upgrade_fx(uid)
 					_sound(&"chime")
-					hud.toast(tr("%s is now level %d.") % [piece_name, int(r.data.level)])
-					_refresh_window())
+					hud.toast(tr("%s is now level %d.") % [piece_name, int(r.data.level)]))
 			panel.add_child(right)
 		else:
 			panel.add_child(_plain(tr("Highest level"), 10, UiStyle.GOOD))
@@ -10061,6 +10064,93 @@ func _temple_markers() -> void:
 		var bx: Dictionary = TempleRules.box(game, String(tp[0]))
 		var has: bool = int(bx.get("coins", 0)) > 0 or int(bx.get("kokoro", 0)) > 0 or not (bx.get("items", {}) as Dictionary).is_empty()
 		_marker(node, "coin" if has else "", 3.2, ("%d" % int(bx.get("coins", 0))) if has else "")
+
+
+## D1181 (the owner: "when a shrine or the temple goes up a level it should be like a shop: new art and an upgrade
+## animation"): each level its own look, dressed round the shrine or temple from the shrine set's own pieces:
+## level 2 a pair of stone lanterns before it and nobori banners at its front corners; level 3 those, a pair of
+## komainu guarding the way in and a warm glow. Made again only when its level changes.
+const GUARD_DRESS: Dictionary = {
+	"lanterns": "res://assets/models/world/shrine_stone_lanterns.glb",
+	"banner": "res://assets/models/world/nobori_banner_a.glb",
+	"komainu": "res://assets/models/world/shrine_komainu_pair.glb",
+}
+
+
+func _dress_guardians() -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.world == null:
+		return
+	for e: Dictionary in GiantRules.placed_defences(game):
+		if not (e.def as DefenceData).guardian:
+			continue
+		var node := market.world.nodes.get(String(e.uid)) as Node3D
+		if node == null or not is_instance_valid(node):
+			continue
+		var lv: int = GiantRules.guardian_level(game, String(e.uid))
+		if int(node.get_meta(&"dress_level", 1)) == lv and (lv == 1 or node.get_node_or_null("LevelDress") != null):
+			continue
+		var old: Node = node.get_node_or_null("LevelDress")
+		if old != null:
+			old.free()
+		node.set_meta(&"dress_level", lv)
+		if lv <= 1:
+			continue
+		var size: Vector3 = PlaceBase._size_of(node)
+		var dress := Node3D.new()
+		dress.name = "LevelDress"
+		var s: Vector3 = node.scale
+		dress.scale = Vector3(1.0 / maxf(s.x, 0.01), 1.0 / maxf(s.y, 0.01), 1.0 / maxf(s.z, 0.01))  # (metres, whatever its scale)
+		node.add_child(dress)
+		var w: float = maxf(size.x * s.x, 1.6)
+		var h: float = maxf(size.y * s.y, 1.5)
+		var front: float = size.z * s.z * 0.5 + 0.35
+		_dress_piece(dress, "lanterns", Vector3(0, 0, front + 0.3), h * 0.45, w * 1.2)
+		for side: float in [-1.0, 1.0]:
+			_dress_piece(dress, "banner", Vector3(side * (w * 0.5 + 0.15), 0, front - 0.3), h * 0.8, 0.8)
+		if lv >= 3:
+			_dress_piece(dress, "komainu", Vector3(0, 0, front + 1.0), h * 0.3, w * 1.3)
+			var glow := OmniLight3D.new()
+			glow.light_color = Color(1.0, 0.78, 0.45)
+			glow.light_energy = 1.2
+			glow.omni_range = maxf(w * 1.6, 4.0)
+			glow.shadow_enabled = false
+			glow.position = Vector3(0, size.y * s.y * 0.6 + 0.5, front * 0.5)
+			dress.add_child(glow)
+
+
+## One dressing piece, `height` metres tall (and never wider than `most_wide`), on the ground at `at` (the shrine's
+## own space).
+func _dress_piece(dress: Node3D, which: String, at: Vector3, height: float, most_wide: float) -> void:
+	var scene := load(String(GUARD_DRESS[which])) as PackedScene
+	if scene == null:
+		return
+	var n: Node3D = scene.instantiate() as Node3D
+	dress.add_child(n)
+	ToonMaterials.apply(n)
+	var sz: Vector3 = PlaceBase._size_of(n)
+	var k: float = minf(height / maxf(sz.y, 0.05), most_wide / maxf(maxf(sz.x, sz.z), 0.05))
+	n.scale = Vector3.ONE * clampf(k, 0.05, 10.0)
+	n.position = at
+
+
+## D1181: the shop's upgrade moment on a shrine or the temple: the pillar of light, the ring, the sparkles; the
+## camera frames it. Played only after the upgrade was accepted (rule 7).
+func _guardian_upgrade_fx(uid: String) -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.world == null or places.current != &"market":
+		return
+	var node := market.world.nodes.get(uid) as Node3D
+	if node == null:
+		return
+	hud.close_popups()
+	var effect := UpgradeEffect.new()
+	effect.building = node
+	effect.size = PlaceBase._size_of(node) * node.scale
+	market.add_child(effect)
+	effect.global_position = node.global_position
+	market.focus_upgrade(node)
+	hold_overlays(UpgradeEffect.SECONDS)
 
 
 ## D1173: the smashed building whose middle or saw sign is near this screen point (within 70 px), "" none.

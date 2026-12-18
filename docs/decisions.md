@@ -11764,3 +11764,14 @@ now shows only its own box (its coins, kokorozuke and materials, its prayers) an
 named ("Roadside shrine ×5"), to be collected at their own place. The Donations tab's dot is this box's. Protection
 lists only this one's level, circle and upgrade, and its note says level 3 is never smashed (D1177).
 Probe tools/smoke/d1180_shrine_window.gd (test copy, on a copy of the owner's save, restored after).
+
+## D1181 — A shrine's or the temple's upgrade: the shop's light moment and a look for each level (18 Dec 2026)
+The owner: "when upgrading a level it should be like a shop: new art and an upgrade animation". On an accepted
+`shrine_upgrade` the window closes and the shop's UpgradeEffect plays on it (the building springs up, the pillar of
+light, the ring, the sparkles), the camera framing it (focus_upgrade). Each level its own look, dressed round it from
+the shrine set's existing models, each fitted to the shrine's height: level 2 a pair of stone lanterns before it and
+nobori banners at its front corners; level 3 those, komainu by the way in and a warm glow. Remade only when its level
+changes (`dress_level`), on load and after an upgrade. Not done: bespoke level-2/3 models of each shrine (Blender),
+which would read better from the default camera than the dressing does.
+Probe tools/smoke/d1181_shrine_levels.gd (test copy, on a copy of the owner's save, restored after): shots of levels
+1–3 and the moment.
