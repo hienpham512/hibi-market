@@ -120,9 +120,6 @@ msgstr "%d pièces copiées : V pour coller"
 msgid "%d points in this branch"
 msgstr "%d points dans cette branche"
 
-msgid "%d prayers"
-msgstr "%d prières"
-
 msgid "%d rare seeds in hand."
 msgstr "%d graines rares en main."
 
@@ -837,9 +834,6 @@ msgstr "Un mouton"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Un bateau part du port vers l'île du Phare : un vieux village de pêcheurs de l'autre côté de la mer, son phare éteint depuis des années. Affrétez-le une fois, et il vous emmène, vous et les habitants, quand vous voulez."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
-msgstr "Un sanctuaire ou le temple protège les bâtiments de son cercle des esprits géants : le géant y marche plus lentement et doit frapper plusieurs fois pour démolir (2, 3 puis 6 selon le niveau). Plus le sanctuaire est grand, plus le cercle l'est."
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Une compétence apprise après en a encore besoin : reprenez-la d'abord."
 
@@ -1013,6 +1007,9 @@ msgstr "Déjà au niveau maximum."
 
 msgid "Also gives"
 msgstr "Donne aussi"
+
+msgid "Also waiting at: %s. Click each in the market to collect it."
+msgstr "Aussi en attente à : %s. Cliquez sur chacun au marché pour les récupérer."
 
 msgid "Amabie"
 msgstr "Amabie"
@@ -2580,8 +2577,8 @@ msgstr "Attente des clients"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Les clients passent et achètent ce qu'ils aiment : les pièces arrivent toutes seules."
 
-msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
-msgstr "Les clients qui prient à vos temples et sanctuaires laissent une offrande : des pièces le jour, des kokorozuke la nuit, parfois un matériau."
+msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
+msgstr "Les clients qui prient ici laissent une offrande : des pièces le jour, des kokorozuke la nuit, parfois un matériau. Chaque temple et sanctuaire a sa propre boîte : récupérez-la sur place."
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Coupe herbes, graminées et roseaux."
@@ -5940,9 +5937,6 @@ msgstr "Plus de points de compétence : deux à chaque niveau de ville, un de pl
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
 
-msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
-msgstr "Pas encore de temple ni de sanctuaire au marché : construisez le sanctuaire Inari, un petit sanctuaire ou un jizō (Construire)."
-
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Plus d'outils et pas assez d'argent de poche pour en acheter."
 
@@ -6918,8 +6912,8 @@ msgstr "Étal de poterie"
 msgid "Pray at %s (%d left)"
 msgstr "Prier à %s (%d restants)"
 
-msgid "Prayers so far: %d"
-msgstr "Prières jusqu'ici : %d"
+msgid "Prayers here so far: %d"
+msgstr "Prières ici jusqu'à présent : %d"
 
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "Appuyez sur M (ou le bouton Carte) et naviguez vers l'île du Phare."
@@ -9152,6 +9146,9 @@ msgstr "Ce poste est plein : construisez un autre poste de garde (Construire, Se
 
 msgid "This room opens when you make the house bigger"
 msgstr "Cette pièce s'ouvre quand vous agrandissez la maison"
+
+msgid "This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."
+msgstr "Ce sanctuaire ou temple protège des géants les bâtiments qui touchent son cercle : le géant y marche plus lentement et doit frapper davantage (niveau 1 : 2, niveau 2 : 3 ; niveau 3 : jamais). Plus le sanctuaire est grand, plus le cercle l'est."
 
 msgid "This takes a %s."
 msgstr "Il faut : %s."

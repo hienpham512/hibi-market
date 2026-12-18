@@ -120,9 +120,6 @@ msgstr "Đã sao chép %d món: V để dán"
 msgid "%d points in this branch"
 msgstr "%d điểm ở nhánh này"
 
-msgid "%d prayers"
-msgstr "%d lần cầu nguyện"
-
 msgid "%d rare seeds in hand."
 msgstr "Đã cầm %d hạt giống hiếm."
 
@@ -837,9 +834,6 @@ msgstr "Một con cừu"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Một con tàu đi từ cảng đến Đảo Hải Đăng: một làng chài cũ bên kia biển, ngọn hải đăng đã tắt nhiều năm. Thuê một lần, tàu sẽ đưa bạn và người trong thị trấn qua bất cứ lúc nào."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
-msgstr "Miếu hoặc chùa bảo vệ công trình trong vòng của nó khỏi yêu quái khổng lồ: yêu quái đi chậm hơn ở đó và phải đập nhiều lần mới phá được (2, 3, rồi 6 theo cấp). Miếu càng lớn, vòng bảo vệ càng rộng."
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Một kỹ năng học sau vẫn cần nó: hãy lấy lại kỹ năng đó trước."
 
@@ -1013,6 +1007,9 @@ msgstr "Đã ở cấp cao nhất."
 
 msgid "Also gives"
 msgstr "Cũng cho"
+
+msgid "Also waiting at: %s. Click each in the market to collect it."
+msgstr "Còn đang chờ ở: %s. Bấm vào từng nơi trong chợ để thu."
 
 msgid "Amabie"
 msgstr "Amabie"
@@ -2580,8 +2577,8 @@ msgstr "Khách chờ trong hàng"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Khách đi ngang và mua thứ họ thích: tiền tự vào."
 
-msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
-msgstr "Khách cầu nguyện ở chùa và miếu của bạn để lại tiền công đức: ban ngày là tiền, ban đêm là kokorozuke, thỉnh thoảng có vật liệu."
+msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
+msgstr "Khách cầu nguyện ở đây để lại tiền công đức: ban ngày là tiền, ban đêm là kokorozuke, thỉnh thoảng có vật liệu. Mỗi chùa và miếu có hòm riêng: hãy thu tại chỗ của nó."
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Cắt thảo mộc, cỏ và lau sậy."
@@ -5940,9 +5937,6 @@ msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được hai điểm,
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
-msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
-msgstr "Chợ của bạn chưa có chùa hay miếu: hãy xây đền Inari, một miếu nhỏ hoặc tượng Jizō (Xây dựng)."
-
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Hết dụng cụ và không đủ tiền để mua."
 
@@ -6918,8 +6912,8 @@ msgstr "Sạp gốm"
 msgid "Pray at %s (%d left)"
 msgstr "Cầu nguyện ở %s (còn %d)"
 
-msgid "Prayers so far: %d"
-msgstr "Số lần cầu nguyện: %d"
+msgid "Prayers here so far: %d"
+msgstr "Số lần cầu nguyện ở đây: %d"
 
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "Nhấn M (hoặc nút Bản đồ) và đi thuyền ra Đảo Hải Đăng."
@@ -9152,6 +9146,9 @@ msgstr "Trạm này đã đủ người: hãy xây thêm trạm canh (Xây, Dị
 
 msgid "This room opens when you make the house bigger"
 msgstr "Phòng này mở khi bạn mở rộng ngôi nhà"
+
+msgid "This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."
+msgstr "Miếu hoặc chùa này bảo vệ các công trình chạm vào vòng của nó khỏi gã khổng lồ: ở đó gã đi chậm hơn và cần đập nhiều lần hơn (cấp 1: 2, cấp 2: 3; cấp 3: không phá được). Miếu càng lớn, vòng càng rộng."
 
 msgid "This takes a %s."
 msgstr "Cần có %s."

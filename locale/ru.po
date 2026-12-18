@@ -120,9 +120,6 @@ msgstr "Скопировано: %d. V — вставить"
 msgid "%d points in this branch"
 msgstr "%d очков в этой ветке"
 
-msgid "%d prayers"
-msgstr "Молитв: %d"
-
 msgid "%d rare seeds in hand."
 msgstr "%d редких семян в руке."
 
@@ -837,9 +834,6 @@ msgstr "Овца"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Из порта к Острову маяка ходит корабль: за морем старая рыбацкая деревня, её маяк тёмен много лет. Зафрахтуйте его один раз, и он будет возить вас и горожан, когда захотите."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
-msgstr "Святилище или храм защищают здания в своём круге от духов-великанов: там великан идёт медленнее и бьёт несколько раз, чтобы разрушить (2, 3, затем 6 по уровню). Чем больше святилище, тем шире круг."
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Навык, изученный позже, всё ещё нуждается в нём: сначала верните тот."
 
@@ -1013,6 +1007,9 @@ msgstr "Уже максимальный уровень."
 
 msgid "Also gives"
 msgstr "Также даёт"
+
+msgid "Also waiting at: %s. Click each in the market to collect it."
+msgstr "Ещё ждут: %s. Нажмите на каждое на рынке, чтобы забрать."
 
 msgid "Amabie"
 msgstr "Амабиэ"
@@ -2580,8 +2577,8 @@ msgstr "Ожидание покупателей"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Покупатели проходят и берут что нравится: монеты приходят сами."
 
-msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
-msgstr "Покупатели, молящиеся в ваших храмах и святилищах, оставляют пожертвование: днём монеты, ночью кокородзукэ, иногда материалы."
+msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
+msgstr "Покупатели, молящиеся здесь, оставляют пожертвования: днём монеты, ночью кокородзукэ, иногда материалы. У каждого храма и святилища свой ящик: забирайте на месте."
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Срезает травы, траву и камыш."
@@ -5940,9 +5937,6 @@ msgstr "Очков навыков нет: два за каждый уровен�
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
-msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
-msgstr "На рынке пока нет ни храма, ни святилища: постройте святилище Инари, маленькое святилище или дзидзо (Стройка)."
-
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Инструментов нет, а денег на новый не хватает."
 
@@ -6918,8 +6912,8 @@ msgstr "Прилавок керамики"
 msgid "Pray at %s (%d left)"
 msgstr "Молиться: %s (осталось %d)"
 
-msgid "Prayers so far: %d"
-msgstr "Молитв пока: %d"
+msgid "Prayers here so far: %d"
+msgstr "Молитв здесь: %d"
 
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "Нажмите M (или кнопку карты) и плывите на Остров маяка."
@@ -9152,6 +9146,9 @@ msgstr "Пост заполнен: постройте ещё один сторо
 
 msgid "This room opens when you make the house bigger"
 msgstr "Эта комната откроется, когда вы расширите дом"
+
+msgid "This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."
+msgstr "Это святилище или храм защищает от великанов здания, касающиеся его круга: там великан идёт медленнее и бьёт дольше (уровень 1: 2 удара, уровень 2: 3; уровень 3: никогда). Чем больше святилище, тем шире круг."
 
 msgid "This takes a %s."
 msgstr "Нужно: %s."

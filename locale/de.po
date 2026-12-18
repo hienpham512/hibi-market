@@ -120,9 +120,6 @@ msgstr "%d Teile kopiert: V zum Einfügen"
 msgid "%d points in this branch"
 msgstr "%d Punkte in diesem Zweig"
 
-msgid "%d prayers"
-msgstr "%d Gebete"
-
 msgid "%d rare seeds in hand."
 msgstr "%d seltene Samen in der Hand."
 
@@ -837,9 +834,6 @@ msgstr "Ein Schaf"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "Ein Schiff fährt vom Hafen zur Leuchtturminsel: ein altes Fischerdorf jenseits des Meeres, sein Leuchtturm seit Jahren dunkel. Einmal gechartert, bringt es dich und die Leute aus der Stadt hinüber, wann immer du willst."
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
-msgstr "Ein Schrein oder der Tempel schützt die Gebäude in seinem Kreis vor den Riesengeistern: Der Riese geht dort langsamer und braucht mehrere Schläge (je nach Stufe 2, 3, dann 6). Größere Schreine schützen einen größeren Kreis."
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Eine später gelernte Fähigkeit braucht sie noch: nimm zuerst jene zurück."
 
@@ -1013,6 +1007,9 @@ msgstr "Schon auf der höchsten Stufe."
 
 msgid "Also gives"
 msgstr "Gibt auch"
+
+msgid "Also waiting at: %s. Click each in the market to collect it."
+msgstr "Auch noch bei: %s. Klicke sie auf dem Markt einzeln an, um sie abzuholen."
 
 msgid "Amabie"
 msgstr "Amabie"
@@ -2580,8 +2577,8 @@ msgstr "Wartezeit der Kunden"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "Kunden kommen vorbei und kaufen, was sie mögen: die Münzen kommen von selbst."
 
-msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
-msgstr "Kunden, die an deinen Tempeln und Schreinen beten, lassen eine Spende da: tagsüber Münzen, nachts Kokorozuke, ab und zu ein Material."
+msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
+msgstr "Kunden, die hier beten, hinterlassen eine Spende: tagsüber Münzen, nachts Kokorozuke, ab und zu ein Material. Jeder Tempel und Schrein hat seinen eigenen Kasten: hol ihn dort ab."
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Schneidet Kräuter, Gras und Schilf."
@@ -5940,9 +5937,6 @@ msgstr "Keine Fertigkeitspunkte mehr: zwei pro Stadtstufe, einer mehr aus einem 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Noch keine Stände oder Läden: Bau einen auf dem Markt (Bauen)."
 
-msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
-msgstr "Noch kein Tempel oder Schrein im Markt: bau den Inari-Schrein, einen kleinen Schrein oder einen Jizō (Bauen)."
-
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Keine Werkzeuge mehr und nicht genug Taschengeld für eins."
 
@@ -6918,8 +6912,8 @@ msgstr "Töpferstand"
 msgid "Pray at %s (%d left)"
 msgstr "Bei %s beten (%d übrig)"
 
-msgid "Prayers so far: %d"
-msgstr "Gebete bisher: %d"
+msgid "Prayers here so far: %d"
+msgstr "Gebete hier bisher: %d"
 
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "Drück M (oder die Karte) und segle zur Leuchtturminsel."
@@ -9152,6 +9146,9 @@ msgstr "Dieser Posten ist voll: Baue einen weiteren Wachposten (Bauen, Einrichtu
 
 msgid "This room opens when you make the house bigger"
 msgstr "Dieses Zimmer öffnet sich, wenn du das Haus vergrößerst"
+
+msgid "This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."
+msgstr "Dieser Schrein oder Tempel schützt die Gebäude, die seinen Kreis berühren, vor den Riesen: Dort geht der Riese langsamer und braucht mehr Schläge (Stufe 1: 2, Stufe 2: 3; Stufe 3: gar nicht). Größere Schreine schützen einen größeren Kreis."
 
 msgid "This takes a %s."
 msgstr "Dafür brauchst du: %s."

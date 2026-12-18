@@ -120,9 +120,6 @@ msgstr "%d個をコピーしました：Vで貼り付け"
 msgid "%d points in this branch"
 msgstr "この系統に%dポイント"
 
-msgid "%d prayers"
-msgstr "お参り%d回"
-
 msgid "%d rare seeds in hand."
 msgstr "珍しい種を %d 個手にしました。"
 
@@ -837,9 +834,6 @@ msgstr "ヒツジを1頭"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "港から灯台島へ船が出ます：海の向こうの古い漁村で、灯台は何年も消えたまま。一度借りれば、いつでもあなたと町の人を渡してくれます。"
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
-msgstr "祠やお寺は、まわりの建物を大妖怪から守ります。その中では大妖怪の歩みが遅くなり、建物を壊すのに何度も叩く必要があります（レベルごとに2、3、6回）。大きな祠ほど広く守ります。"
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"
 
@@ -1013,6 +1007,9 @@ msgstr "すでに最高レベルです。"
 
 msgid "Also gives"
 msgstr "ほかに"
+
+msgid "Also waiting at: %s. Click each in the market to collect it."
+msgstr "ほかにも待っています：%s。市場でそれぞれクリックして集めましょう。"
 
 msgid "Amabie"
 msgstr "アマビエ"
@@ -2580,8 +2577,8 @@ msgstr "お客が列で待つ時間"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "客が通りかかって好きな物を買います：銭は自然に入ります。"
 
-msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
-msgstr "寺や社でお参りしたお客はお賽銭を置いていきます：昼は銭、夜は心付、ときどき材料も。"
+msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
+msgstr "ここで祈る客はお賽銭を残します：昼は銭、夜は心付、ときどき素材も。寺と神社はそれぞれ自分の箱を持っています。その場所で集めましょう。"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "草・薬草・葦を刈る。"
@@ -5940,9 +5937,6 @@ msgstr "スキルポイントがありません：町レベルごとに2つ、�
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
 
-msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
-msgstr "市場にはまだ寺も社もありません：稲荷神社、小さな祠、お地蔵さまを建てましょう（建築）。"
-
 msgid "No tools left and not enough allowance to buy one."
 msgstr "道具がなく、買うお小遣いも足りません。"
 
@@ -6918,8 +6912,8 @@ msgstr "焼き物屋台"
 msgid "Pray at %s (%d left)"
 msgstr "%sで祈る（残り%d）"
 
-msgid "Prayers so far: %d"
-msgstr "これまでのお参り：%d回"
+msgid "Prayers here so far: %d"
+msgstr "ここでの参拝数：%d"
 
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "M（またはマップボタン）を押して灯台島へ渡りましょう。"
@@ -9152,6 +9146,9 @@ msgstr "この番所は満員です：警備を増やすには番所をもう一
 
 msgid "This room opens when you make the house bigger"
 msgstr "家を広げるとこの部屋が開きます"
+
+msgid "This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."
+msgstr "この神社や寺は、円に触れている建物を巨人から守ります。そこでは巨人の足が遅くなり、壊すのに多くの打撃が必要です（レベル1：2回、レベル2：3回、レベル3：壊せない）。大きな神社ほど円が広くなります。"
 
 msgid "This takes a %s."
 msgstr "%sが必要です。"

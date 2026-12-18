@@ -9599,7 +9599,7 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 	w.title = _shrine_name(_temple_at) + "  ·  " + tr("Wishes")
 	w.info_for = open_info
 	# (D830: the donation boxes of every temple and shrine, first when they hold something)
-	w.tabs.append(["coin", tr("Donations"), _fill_donations, func() -> bool: return TempleRules.has_any(game)])
+	w.tabs.append(["coin", tr("Donations"), _fill_donations, func() -> bool: return TempleRules.has_in(game, _temple_at)])
 	w.tabs.append(["hotaru", tr("Release"), _fill_release])  # (D918: hōjōe)
 	w.tabs.append(["bell", tr("Protection"), _fill_protection])  # (D1163: the guardians' levels)
 	for t: Array in WISH_TABS:
@@ -9607,7 +9607,7 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
 	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
 	# (D933: the wishes' tabs come after Donations and Release: WISH_TAB_FIRST; a wish link opens the first of them)
-	w.tab = 0 if donations_first or (TempleRules.has_any(game) and it == null) else WISH_TAB_FIRST
+	w.tab = 0 if donations_first or (TempleRules.has_in(game, _temple_at) and it == null) else WISH_TAB_FIRST
 	if it != null:  # (D811: on its tab, its card blinking)
 		for k: int in WISH_TABS.size():
 			if int(WISH_TABS[k][2]) == int(it.kind):
@@ -9619,11 +9619,11 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 ## D1163 (the owner: "shrines and the temple guard the buildings round them; each has a level"): every shrine and
 ## the temple: its level, its circle, what it does there, and its next level's price (Upgrade).
 func _fill_protection(w: CatalogWindow) -> void:
-	w.note(tr("A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."))
+	w.note(tr("This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."))
 	var any: bool = false
 	for e: Dictionary in GiantRules.placed_defences(game):
 		var def: DefenceData = e.def
-		if not def.guardian:
+		if not def.guardian or (not _temple_at.is_empty() and String(e.uid) != _temple_at):  # (D1180: this one only)
 			continue
 		any = true
 		var uid: String = String(e.uid)
@@ -9731,22 +9731,27 @@ func _release(id: String, n: int) -> void:
 
 ## D830: what the temples' donation boxes hold (coins by day, kokorozuke by night, now and then a material), each
 ## temple's, and Collect.
+## D1180 (the owner, on the Donations tab: "this should be for each shrine and temple when they are separate: the
+## player clicks each place to collect"): this window's own shrine or temple only: its box, its Collect; the others
+## holding donations are named, to be collected at their own place.
 func _fill_donations(w: CatalogWindow) -> void:
-	var t: Dictionary = TempleRules.total(game)
-	w.note(tr("Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."))
-	var row := HFlowContainer.new()  # (D919: what the boxes hold wraps inside the window)
+	var here: String = _temple_at
+	var t: Dictionary = TempleRules.box(game, here)
+	w.note(tr("Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."))
+	var row := HFlowContainer.new()  # (D919: what the box holds wraps inside the window)
 	row.add_theme_constant_override(&"h_separation", 18)
 	row.add_theme_constant_override(&"v_separation", 8)
 	row.set_meta(&"no_card", true)
-	row.add_child(Icons.amount("coin", Money.t("%d銭") % int(t.coins), 30.0, Color("ffd27a")))
-	row.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % int(t.kokoro), 30.0, Color(0.7, 0.85, 1.0)))
-	for id: Variant in (t.items as Dictionary):
-		row.add_child(Icons.item_tile(String(id), "×%d" % int(t.items[id]), 44.0))
+	row.add_child(Icons.amount("coin", Money.t("%d銭") % int(t.get("coins", 0)), 30.0, Color("ffd27a")))
+	row.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % int(t.get("kokoro", 0)), 30.0, Color(0.7, 0.85, 1.0)))
+	var items: Dictionary = t.get("items", {})
+	for id: Variant in items:
+		row.add_child(Icons.item_tile(String(id), "×%d" % int(items[id]), 44.0))
 	var b: Button = UiStyle.button(tr("Collect the donations"), 12)
 	UiStyle.kind(b, &"primary")
-	b.disabled = not TempleRules.has_any(game)
+	b.disabled = here.is_empty() or not TempleRules.has_in(game, here)
 	b.pressed.connect(func() -> void:
-		var r: BackendResult = await ask(&"temple_collect", {"temple": ""})
+		var r: BackendResult = await ask(&"temple_collect", {"temple": here})
 		if r.accepted:
 			_sound(&"coin")
 			hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 6)
@@ -9755,25 +9760,17 @@ func _fill_donations(w: CatalogWindow) -> void:
 		_refresh_window())
 	row.add_child(b)
 	w.row(row)
-	w.note(tr("Prayers so far: %d") % int(t.prayers))
-	var market := places.places.get(&"market") as MarketBase if places != null else null
-	if market == null or market.visitors == null:
-		return
-	if market.visitors.temples().is_empty():
-		w.note(tr("No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."))
-		return
-	for tp: Array in market.visitors.temples():
-		var bx: Dictionary = TempleRules.box(game, String(tp[0]))
-		var d: BuildPieceData = (market.world.grid.pieces[tp[0]].data as BuildPieceData) if market.world.grid.pieces.has(tp[0]) else null
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override(&"separation", 12)
-		var art: String = MarketBuilder._art_id(d) if d != null else "shrine"  # (the market shop's own picture for it)
-		line.add_child(Icons.amount(art, tr(d.display_name) if d != null else "", 36.0))
-		var sp := Control.new()
-		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(sp)
-		line.add_child(_plain(Money.t("%d銭  ·  %d心付") % [int(bx.get("coins", 0)), int(bx.get("kokoro", 0))] + "  ·  " + tr("%d prayers") % int(bx.get("prayers", 0)), 10, Color(UiPanel.TEXT, 0.8)))
-		w.row(line)
+	w.note(tr("Prayers here so far: %d") % int(t.get("prayers", 0)))
+	var counted: Dictionary = {}  # (name -> how many: "Roadside shrine ×5")
+	for k: Variant in game.donations:
+		if String(k) != here and TempleRules.has_in(game, String(k)):
+			var nm: String = _shrine_name(String(k))
+			counted[nm] = int(counted.get(nm, 0)) + 1
+	var others: Array[String] = []
+	for nm: Variant in counted:
+		others.append(String(nm) if int(counted[nm]) == 1 else "%s ×%d" % [nm, int(counted[nm])])
+	if not others.is_empty():
+		w.note(tr("Also waiting at: %s. Click each in the market to collect it.") % ", ".join(others))
 
 
 ## D832 (the owner: "first unlock the mother ship: add a ticket office to unlock it"): the ticket office: the island's

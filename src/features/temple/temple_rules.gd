@@ -49,6 +49,12 @@ static func total(state: GameState) -> Dictionary:
 	return out
 
 
+## D1180: whether this one temple's or shrine's box holds anything to collect.
+static func has_in(state: GameState, temple: String) -> bool:
+	var b: Dictionary = box(state, temple)
+	return int(b.get("coins", 0)) > 0 or int(b.get("kokoro", 0)) > 0 or not (b.get("items", {}) as Dictionary).is_empty()
+
+
 static func has_any(state: GameState) -> bool:
 	var t: Dictionary = total(state)
 	return int(t.coins) > 0 or int(t.kokoro) > 0 or not (t.items as Dictionary).is_empty()

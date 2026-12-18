@@ -11755,3 +11755,12 @@ the forest I see them at the default place and the forest is still full of trees
   sit by the entrance).
 - Probe tools/smoke/d1179_gatherers.gd (the test copy, on a copy of the owner's save, restored after): from the market,
   97 spots and 104 woods pieces cleared; in the forest the gatherer stood by his last spot and all 104 were hidden.
+
+## D1180 — Each shrine and temple: its own donations and protection (18 Dec 2026)
+The owner (screenshots of the Donations and Protection tabs): "this should be for each shrine and temple when they are
+separate: the player has to click each place to collect, the same for protection". A shrine's or the temple's window
+now shows only its own box (its coins, kokorozuke and materials, its prayers) and Collect takes only that box
+(`temple_collect` {temple: its uid}; the "all" collect is no longer offered); the others still holding donations are
+named ("Roadside shrine ×5"), to be collected at their own place. The Donations tab's dot is this box's. Protection
+lists only this one's level, circle and upgrade, and its note says level 3 is never smashed (D1177).
+Probe tools/smoke/d1180_shrine_window.gd (test copy, on a copy of the owner's save, restored after).

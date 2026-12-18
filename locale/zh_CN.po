@@ -120,9 +120,6 @@ msgstr "已复制 %d 个：按 V 粘贴"
 msgid "%d points in this branch"
 msgstr "此分支投入%d点"
 
-msgid "%d prayers"
-msgstr "参拜%d次"
-
 msgid "%d rare seeds in hand."
 msgstr "手上有 %d 颗稀有种子。"
 
@@ -837,9 +834,6 @@ msgstr "一只绵羊"
 msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
 msgstr "一艘船从港口驶往灯塔岛：海那边的一个古老渔村，灯塔熄灭多年。租下一次，它就随时载你和镇民过去。"
 
-msgid "A shrine or the temple guards the buildings in its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (2, 3, then 6 by level). Bigger shrines guard a bigger circle."
-msgstr "神社或寺庙会保护范围内的建筑免受巨大妖怪破坏：巨大妖怪在那里走得更慢，要砸好几下才能砸坏建筑（按等级为2、3、6下）。神社越大，保护范围越大。"
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "之后学的技能还需要它：请先退回那个。"
 
@@ -1013,6 +1007,9 @@ msgstr "已是最高等级。"
 
 msgid "Also gives"
 msgstr "还产出"
+
+msgid "Also waiting at: %s. Click each in the market to collect it."
+msgstr "其他地方也有：%s。在市场中逐个点击来领取。"
 
 msgid "Amabie"
 msgstr "阿玛比埃"
@@ -2580,8 +2577,8 @@ msgstr "顾客排队等待"
 msgid "Customers walk by and buy what they like: the coins come in by themselves."
 msgstr "客人路过，买喜欢的东西：钱会自己进来。"
 
-msgid "Customers who pray at your temples and shrines leave a donation: coins by day, kokorozuke by night, now and then a material."
-msgstr "在你的寺庙和神社参拜的顾客会留下香火钱：白天是钱，夜里是心付，偶尔还有材料。"
+msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
+msgstr "在这里祈祷的顾客会留下香火钱：白天是钱，夜里是心付，偶尔还有材料。每座寺庙和神社都有自己的箱子：在各自的地方领取。"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "割草药、青草和芦苇。"
@@ -5940,9 +5937,6 @@ msgstr "没有技能点了：每升一级城镇等级得2点，豪华奖励包�
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
 
-msgid "No temple or shrine in your market yet: build the Inari shrine, a small shrine or a jizō (Build)."
-msgstr "你的市场里还没有寺庙或神社：建造稻荷神社、小神祠或地藏（建造）。"
-
 msgid "No tools left and not enough allowance to buy one."
 msgstr "没有工具了，零用钱也不够买。"
 
@@ -6918,8 +6912,8 @@ msgstr "陶器摊"
 msgid "Pray at %s (%d left)"
 msgstr "去%s祈愿（剩%d次）"
 
-msgid "Prayers so far: %d"
-msgstr "至今参拜：%d次"
+msgid "Prayers here so far: %d"
+msgstr "这里的祈祷次数：%d"
 
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "按M（或地图按钮）航向灯塔岛。"
@@ -9152,6 +9146,9 @@ msgstr "这个番所满了：要更多守卫，请再建一个番所（建造·�
 
 msgid "This room opens when you make the house bigger"
 msgstr "扩建房子后这个房间才会开放"
+
+msgid "This shrine or temple guards the buildings touching its circle from the giant spirits: the giant walks slower there and needs more hits to smash them (level 1: 2, level 2: 3; level 3: none at all). Bigger shrines guard a bigger circle."
+msgstr "这座神社或寺庙守护碰到其圆圈的建筑免受巨人破坏：巨人在那里走得更慢，需要砸更多下（1级：2下，2级：3下；3级：完全砸不坏）。神社越大，圆圈越大。"
 
 msgid "This takes a %s."
 msgstr "这需要%s。"
