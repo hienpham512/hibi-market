@@ -195,9 +195,6 @@ msgstr "%s 농장"
 msgid "%s Market"
 msgstr "%s 시장"
 
-msgid "%s bought %s seeds in Tama's rare corner: %s."
-msgstr "%s님이 타마의 희귀 코너에서 %s 씨앗을 샀어요: %s."
-
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
 

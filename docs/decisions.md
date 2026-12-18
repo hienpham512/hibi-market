@@ -11004,3 +11004,8 @@ lying flat: a fish's outline (a round body, a narrow waist, a notched fan tail, 
 highest in the middle, its edges thin and toasted; a new "taiyaki" pattern paints the scale arcs, fin ridges and the gill
 arc; an eye boss. Custard: a whole one and its broken-off head half with the custard welling out; matcha: deep tea-green
 batter. Re-rendered (docs/screenshots/d1106_taiyaki.png, local). Tests pass.
+
+## D1107 — No notice when the crop keeper buys rare seeds (18 Dec 2026)
+The owner (the list full of "Hiro bought golden rice seeds in Tama's rare corner: −4"): "no longer need this
+notification". _buy_rare_seeds (D1103, D1104) buys quietly: only the "+3" float over the plot; its text left the
+translations. The ones already listed are not saved: gone at the next start.

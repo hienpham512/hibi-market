@@ -195,9 +195,6 @@ msgstr "Ferme de %s"
 msgid "%s Market"
 msgstr "Marché de %s"
 
-msgid "%s bought %s seeds in Tama's rare corner: %s."
-msgstr "%s a acheté des graines de %s au coin rare de Tama : %s."
-
 msgid "%s brought you a gift: %s"
 msgstr "%s vous a apporté un cadeau : %s"
 

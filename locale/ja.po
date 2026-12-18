@@ -195,9 +195,6 @@ msgstr "%sの畑"
 msgid "%s Market"
 msgstr "%sの市"
 
-msgid "%s bought %s seeds in Tama's rare corner: %s."
-msgstr "%sがタマの珍品コーナーで%sの種を買いました：%s。"
-
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
 

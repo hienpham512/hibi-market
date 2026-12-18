@@ -11203,14 +11203,11 @@ func _crops_for(id: String, depth: int, out: Dictionary) -> void:
 
 
 ## D1103 / D1104: a packet of a rare crop's seeds from Tama's rare corner, paid with the player's kokorozuke (the night
-## customers' tips), by a crop keeper; the player told what it cost.
+## customers' tips), by a crop keeper (D1107: quietly, a float over the plot).
 func _buy_rare_seeds(who: String, farm: FarmBase, i: int, crop: String) -> BackendResult:
 	var r: BackendResult = await _staff_ask(&"buy_rare", {"kind": "seed", "id": crop, "qty": 1}, who)
-	if r.accepted:
-		var it: ItemData = game.items.get(StringName(crop)) as ItemData
+	if r.accepted:  # (D1107, the owner: "no longer need this notification": a float over the plot only)
 		_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
-		notify("staff", tr("%s bought %s seeds in Tama's rare corner: %s.") % [game.staff_name(who),
-			tr(it.display_name) if it != null else crop, Money.t("−%d心付") % int(r.data.paid)], func() -> void: open_staff(0), "", crop)
 	return r
 
 
