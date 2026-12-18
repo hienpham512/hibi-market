@@ -8,6 +8,6 @@ id = &"rabbit_feed"
 workshop = &"feed_mill"
 inputs = {"daikon": 1, "cabbage": 1}
 output = &"rabbit_feed"
-seconds = 90
+seconds = 45
 unlock_level = 4
 output_count = 3

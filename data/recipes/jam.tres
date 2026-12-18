@@ -8,6 +8,6 @@ id = &"jam"
 workshop = &"jam_kitchen"
 inputs = {"kuwa": 2, "blueberry": 2}
 output = &"jam"
-seconds = 240
+seconds = 120
 unlock_level = 4
 output_count = 1

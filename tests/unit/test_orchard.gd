@@ -41,6 +41,7 @@ func test_a_tree_bears_then_bears_again() -> void:
 	var r: BackendResult = _ask(&"pick_fruit", {"plot": "orchard:3"})
 	assert_true(r.accepted and game.count(&"persimmon") == t.fruit_count, "the first fruit")
 	assert_eq(_ask(&"pick_fruit", {"plot": "orchard:3"}).error, &"not_ready", "it grows again")
+	(game.orchard["orchard:3"] as Dictionary).erase("care")  # (its care, if the roll asked for one: done)
 	clock.time += t.regrow_seconds
 	assert_true(_ask(&"pick_fruit", {"plot": "orchard:3"}).accepted and game.count(&"persimmon") == t.fruit_count * 2, "and bears again")
 	assert_true(OrderRules.can_make(game, game.items[&"persimmon"]), "orders may now ask for persimmons")

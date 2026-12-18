@@ -77,7 +77,7 @@ def main():
         open(os.path.join(out, bid + ".tres"), "w").write(tres([
             f'id = &"{bid}"', f'display_name = "{name}"', f'description = "{desc}"', 'kind = "pen"', f"cost = {cost}",
             f"unlock_level = {lvl}", "models = " + strs([W + model + ".glb", W + model + "_lv2.glb", W + model + "_lv3.glb"])  # (D568), f'icon = "fac_{bid}"', f'feed = &"{feed}"',
-            f'product = &"{product}"', f"seconds = {secs}", "caps = Array[int]([" + ", ".join(str(c) for c in caps) + "])",
+            f'product = &"{product}"', f"seconds = {max(120, int(round(secs * 0.5)))}",  # (D1175: halved) "caps = Array[int]([" + ", ".join(str(c) for c in caps) + "])",
             "expand = Array[Vector2i]([" + ", ".join(f"Vector2i({a}, {b})" for a, b in expand) + "])",
             f"animal_price = {price}", f"xp = {xp}", f'animal_model = "{animal}"', f'animal_name = "{one}"', f'bigger_name = "{bigger}"']))
     print(len(WORKSHOPS) + len(PENS), "farm buildings")

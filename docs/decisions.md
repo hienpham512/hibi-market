@@ -11688,3 +11688,10 @@ a shrine's or the temple's circle (its distance to the guardian ≤ the circle +
 level, the countdown's length and the shelves' safety alike). When the giant goes, one notice lists how many it
 smashed this visit and which ("Daidarabotchi smashed 3 buildings: …"), in the bell's list; a click opens the first's
 repair. (The countdown over a building the giant reaches is D1169's.)
+
+## D1175 — Production twice as fast (18 Dec 2026)
+The owner: "making goods takes too long and many shops are out of stock all the time: reduce the time of making,
+trees, animals…". Every time halved, in the data and in the generators (tools/data/economy_data.py TIME_SCALE 0.5,
+farm_buildings.py): workshop recipes (median 60 → 30 s, at least 10 s), crops (median 200 → 100 s, at least 20 s),
+trees (first fruit 30 → 15 min, again 15 → 7.5 min; at least 5 and 3 min), animal pens (median 450 → 225 s, at least
+2 min). Skills, staff and upgrades still shorten them from there. Tests that waited "30 s, still growing" now wait 6 s.

@@ -8,6 +8,6 @@ id = &"tsukemono"
 workshop = &"pickle_house"
 inputs = {"daikon": 2, "cucumber": 2}
 output = &"tsukemono"
-seconds = 300
+seconds = 150
 unlock_level = 3
 output_count = 1

@@ -8,6 +8,6 @@ id = &"purin"
 workshop = &"sweets_kitchen"
 inputs = {"milk": 1, "egg": 2}
 output = &"purin"
-seconds = 180
+seconds = 90
 unlock_level = 4
 output_count = 1

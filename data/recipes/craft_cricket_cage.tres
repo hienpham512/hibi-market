@@ -8,6 +8,6 @@ id = &"craft_cricket_cage"
 workshop = &"craft_table"
 inputs = {"suzumushi": 2, "bamboo": 2}
 output = &"decor:res://assets/models/world/cricket_cage_a.glb"
-seconds = 240
+seconds = 120
 unlock_level = 6
 output_count = 1

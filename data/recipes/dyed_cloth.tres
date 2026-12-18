@@ -8,6 +8,6 @@ id = &"dyed_cloth"
 workshop = &"loom"
 inputs = {"cloth": 1, "dye": 1}
 output = &"dyed_cloth"
-seconds = 300
+seconds = 150
 unlock_level = 7
 output_count = 1

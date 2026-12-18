@@ -8,6 +8,6 @@ id = &"plank"
 workshop = &"craft_table"
 inputs = {"wood": 2}
 output = &"plank"
-seconds = 60
+seconds = 30
 unlock_level = 2
 output_count = 1

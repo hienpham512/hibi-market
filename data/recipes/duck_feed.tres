@@ -8,6 +8,6 @@ id = &"duck_feed"
 workshop = &"feed_mill"
 inputs = {"rice": 2, "soybeans": 1}
 output = &"duck_feed"
-seconds = 90
+seconds = 45
 unlock_level = 3
 output_count = 3

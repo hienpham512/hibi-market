@@ -8,6 +8,6 @@ id = &"craft_hare_pen"
 workshop = &"craft_table"
 inputs = {"hare": 1, "bamboo": 4, "wood": 2}
 output = &"decor:res://assets/models/world/hare_pen_a.glb"
-seconds = 240
+seconds = 120
 unlock_level = 6
 output_count = 1

@@ -8,6 +8,6 @@ id = &"dashi"
 workshop = &"smokehouse"
 inputs = {"nori": 1, "smoked_ayu": 1}
 output = &"dashi"
-seconds = 240
+seconds = 120
 unlock_level = 12
 output_count = 1

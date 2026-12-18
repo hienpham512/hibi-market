@@ -8,6 +8,6 @@ id = &"green_tea"
 workshop = &"tea_roaster"
 inputs = {"tea_leaves": 2}
 output = &"green_tea"
-seconds = 90
+seconds = 45
 unlock_level = 2
 output_count = 1

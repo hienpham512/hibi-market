@@ -8,6 +8,6 @@ id = &"castella"
 workshop = &"sweets_kitchen"
 inputs = {"egg": 2, "wheat": 2}
 output = &"castella"
-seconds = 240
+seconds = 120
 unlock_level = 5
 output_count = 1

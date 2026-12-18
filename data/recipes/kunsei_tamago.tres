@@ -8,6 +8,6 @@ id = &"kunsei_tamago"
 workshop = &"smokehouse"
 inputs = {"egg": 3}
 output = &"kunsei_tamago"
-seconds = 240
+seconds = 120
 unlock_level = 9
 output_count = 1

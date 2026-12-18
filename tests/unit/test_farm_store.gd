@@ -138,7 +138,7 @@ func test_rush_finishes_a_timer_now() -> void:  # (polish-01 item 18)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
 	var price: Vector2i = MarketRules.rush_price(game, "field", "farm:1")
 	assert_true(price.x > 0 and price.y > 0, "a price in coins and in kokorozuke")
-	clock.time += 30
+	clock.time += 6  # (D1175: shorter crops: still growing)
 	assert_true(MarketRules.rush_price(game, "field", "farm:1").x <= price.x, "less time left, cheaper")
 	game.coins = 1000
 	var coins: int = game.coins

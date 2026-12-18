@@ -8,6 +8,6 @@ id = &"iburigakko"
 workshop = &"smokehouse"
 inputs = {"daikon": 4}
 output = &"iburigakko"
-seconds = 240
+seconds = 120
 unlock_level = 9
 output_count = 1

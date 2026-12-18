@@ -8,6 +8,6 @@ id = &"candle"
 workshop = &"candle_workshop"
 inputs = {"beeswax": 2}
 output = &"candle"
-seconds = 240
+seconds = 120
 unlock_level = 5
 output_count = 1

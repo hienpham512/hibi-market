@@ -8,6 +8,6 @@ id = &"tool_pickaxe"
 workshop = &"craft_table"
 inputs = {"wood": 1, "iron_ore": 2}
 output = &"tool_pickaxe"
-seconds = 120
+seconds = 60
 unlock_level = 3
 output_count = 1

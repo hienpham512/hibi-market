@@ -8,6 +8,6 @@ id = &"craft_firefly_cage"
 workshop = &"craft_table"
 inputs = {"hotaru": 3, "bamboo": 2}
 output = &"decor:res://assets/models/world/firefly_cage_a.glb"
-seconds = 240
+seconds = 120
 unlock_level = 6
 output_count = 1

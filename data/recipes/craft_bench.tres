@@ -8,6 +8,6 @@ id = &"craft_bench"
 workshop = &"craft_table"
 inputs = {"plank": 3, "nail": 1}
 output = &"decor:res://assets/models/world/bench_wood_a.glb"
-seconds = 180
+seconds = 90
 unlock_level = 2
 output_count = 1

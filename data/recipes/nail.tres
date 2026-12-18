@@ -8,6 +8,6 @@ id = &"nail"
 workshop = &"craft_table"
 inputs = {"iron_ore": 1}
 output = &"nail"
-seconds = 60
+seconds = 30
 unlock_level = 3
 output_count = 3

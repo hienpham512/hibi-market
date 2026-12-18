@@ -50,7 +50,7 @@ func test_blessing_and_achievements() -> void:
 	game.seeds = {"daikon": 1}
 	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
-	clock.time += 30
+	clock.time += 6  # (D1175: a daikon grows in 20 s now: still growing)
 	var g: float = MarketRules.growth(game, "farm:1")
 	game.blessing_until = game.now() + 100
 	assert_true(MarketRules.growth(game, "farm:1") > g * 1.4, "blessed: crops grow faster")

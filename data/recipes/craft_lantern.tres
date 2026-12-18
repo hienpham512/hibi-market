@@ -8,6 +8,6 @@ id = &"craft_lantern"
 workshop = &"craft_table"
 inputs = {"wood": 2, "candle": 1}
 output = &"decor:res://assets/models/world/town_lantern_post.glb"
-seconds = 180
+seconds = 90
 unlock_level = 5
 output_count = 1

@@ -314,6 +314,7 @@ TREE_KIND = {"ume": ("fruit_tree", "worms"), "persimmon": ("fruit_tree", "worms"
              "sakura_tree": ("flowering_tree", "water"), "tea_bush": ("tea", "prune"), "bamboo_grove": ("bamboo", "clear_shoots"),
              "banana_plant": ("banana", "prune"), "blueberry_bush": ("bush", "prune"), "kiku_bed": ("flower", "water"),
              "ajisai_bush": ("flower", "water")}
+TIME_SCALE = 0.5  # (D1175: the times below, halved when written)
 # id, workshop, inputs, output, seconds, unlock[, stall]: a stall recipe (D253) has no workshop and names the town
 # building type that cooks it; it is cooked at that stall, straight onto its shelf
 RECIPES = [
@@ -459,9 +460,12 @@ def write(path, script, cls, fields):
 def main():
     os.makedirs("data/items", exist_ok=True)
     os.makedirs("data/recipes", exist_ok=True)
+    # D1175 (the owner: "making goods takes too long, shops run out: reduce the time of making, trees, animals…"): every
+    # time written at TIME_SCALE of the numbers below (recipes at least 10 s, crops 20 s, trees 300 / 180 s)
+    ts = lambda v, least: max(least, int(round(v * TIME_SCALE)))
     col = lambda c: f"Color({c[0]}, {c[1]}, {c[2]}, 1)"
     for cid, name, price, c, grow, seed, harvest, paddy, unlock, xp, store in CROPS:
-        fields = {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 0, "price": price, "colour": col(c), "grow_seconds": grow,
+        fields = {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 0, "price": price, "colour": col(c), "grow_seconds": ts(grow, 20),
                   "seed_cost": seed, "harvest": harvest, "paddy": "true" if paddy else "false", "unlock_level": unlock, "xp": xp,
                   "store": f'&"{store}"'}
         if cid in SEASON:
@@ -495,7 +499,7 @@ def main():
         kind, care = TREE_KIND[tid]
         write(f"data/orchard/{tid}.tres", "res://src/features/orchard/tree_data.gd", "TreeData",
               {"id": f'&"{tid}"', "display_name": f'"{name}"', "fruit": f'&"{fruit}"', "sapling_cost": cost, "unlock_level": unlock,
-               "first_seconds": first, "regrow_seconds": regrow, "fruit_count": n, "model": f'"{model}"',
+               "first_seconds": ts(first, 300), "regrow_seconds": ts(regrow, 180), "fruit_count": n, "model": f'"{model}"',
                "kind": f'"{kind}"', "care": f'&"{care}"', **({"also": f'&"{TREE_ALSO[tid][0]}"', "also_count": TREE_ALSO[tid][1]} if tid in TREE_ALSO else {})})
     for f in os.listdir("data/recipes"):  # (recipes taken out, D253, go)
         if f.endswith(".tres"):
@@ -503,7 +507,7 @@ def main():
     for rec in RECIPES:
         rid, ws, inputs, out, secs, unlock = rec[:6]  # (an output "decor:<model>" or a tool id: the craft table, polish-03 #21)
         ins = "{" + ", ".join(f'"{k}": {v}' for k, v in inputs.items()) + "}"
-        fields = {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": secs, "unlock_level": unlock,
+        fields = {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": ts(secs, 10), "unlock_level": unlock,
                   "output_count": OUT_COUNT.get(rid, 1)}
         if len(rec) > 6:
             fields["stall"] = f'&"{rec[6]}"'

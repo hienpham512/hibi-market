@@ -8,6 +8,6 @@ id = &"soap"
 workshop = &"soap_workshop"
 inputs = {"goat_milk": 2, "honey": 1}
 output = &"soap"
-seconds = 300
+seconds = 150
 unlock_level = 6
 output_count = 1

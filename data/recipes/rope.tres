@@ -8,6 +8,6 @@ id = &"rope"
 workshop = &"craft_table"
 inputs = {"bamboo": 2}
 output = &"rope"
-seconds = 60
+seconds = 30
 unlock_level = 2
 output_count = 1

@@ -8,6 +8,6 @@ id = &"tool_shovel"
 workshop = &"craft_table"
 inputs = {"wood": 1, "iron_ore": 1}
 output = &"tool_shovel"
-seconds = 90
+seconds = 45
 unlock_level = 3
 output_count = 1

@@ -8,6 +8,6 @@ id = &"miso"
 workshop = &"tofu_press"
 inputs = {"soybeans": 3, "rice": 1}
 output = &"miso"
-seconds = 200
+seconds = 100
 unlock_level = 3
 output_count = 1

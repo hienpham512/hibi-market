@@ -8,6 +8,6 @@ id = &"anko"
 workshop = &"sweets_kitchen"
 inputs = {"azuki": 2}
 output = &"anko"
-seconds = 120
+seconds = 60
 unlock_level = 3
 output_count = 1

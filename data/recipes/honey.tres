@@ -8,6 +8,6 @@ id = &"honey"
 workshop = &"honey_press"
 inputs = {"honeycomb": 2}
 output = &"honey"
-seconds = 180
+seconds = 90
 unlock_level = 4
 output_count = 1
