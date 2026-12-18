@@ -11099,3 +11099,13 @@ original". Checked all ten two-legged event characters on the gridded views with
   uses "legs" (his wide sleeves hang under his arms and must follow them).
 - Daidarabotchi keeps his D1111 arm joints (on his level arms) with keep_body.
 Checked in renders of idle, walk, wave and each group's clips for all ten. Not seen in Godot yet.
+
+## D1115 — A developer panel to release the event characters in the game (18 Dec 2026)
+The owner: "set up a dev mode I can release the new models to test". The developer place menu shows only without a
+game (D1094), so a panel inside the running game: EventTest (src/features/lookdev/event_test.gd), made by GamePlay in
+debug builds only (OS.is_debug_build(); never in a release export), F8 opens and closes it. It lists the twelve
+market-event characters (data/characters/e*.tres); Release puts the chosen one in the place on screen where the
+camera looks, at 1×, 2×, 3× or 5× (the giants' real size comes with their events), walking about there or standing,
+with its name and id over it and its spirit effects (the whale swims in the air); a button per clip of the last
+released (it stands and plays it; walk walks; run is the walk faster; stop), and Remove all. Shown only: nothing is
+saved, and they go when the place is left. Not translated (a developer tool).

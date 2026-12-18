@@ -77,6 +77,11 @@ func _ready() -> void:
 	walk.play = self
 	add_child(walk)
 	hud.walk_pressed.connect(walk.toggle)
+	if OS.is_debug_build():  # (D1115: the event characters' test panel, F8; never in a release build)
+		var event_test: Node = (load("res://src/features/lookdev/event_test.gd") as GDScript).new()
+		event_test.name = "EventTest"
+		event_test.set(&"play", self)
+		add_child(event_test)
 	hud.chapters_book_pressed.connect(func() -> void: open_chapters_book())  # (D594)
 	hud.challenges_book_pressed.connect(open_challenges_book)  # (D688)
 	hud.view_changed.connect(func() -> void:  # (D870: Chapters or Challenges chosen: the card shows it now)

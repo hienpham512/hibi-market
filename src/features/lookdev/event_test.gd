@@ -1,0 +1,232 @@
+class_name EventTest
+extends Node
+## D1115 (the owner: "set up a dev mode I can release the new models to test"): a developer panel in the running game
+## (debug builds only, never in a release export) that releases the market events' characters (docs/events.md,
+## data/characters/e*.tres) into the place on screen, where the camera looks: walking about or standing, at a size
+## (the giants are made huge by their events later), and plays any of their clips. F8 opens and closes it. Nothing here
+## touches the save: the characters are only shown, and go when the place is left or with "Remove all".
+## Not translated (a developer tool, like the developer place menu).
+
+const GROUPS: String = "e"  # (CastTest.load_cast: the market events' cast)
+const SIZES: Array[float] = [1.0, 2.0, 3.0, 5.0]
+const WANDER_RADIUS: float = 3.5
+
+var play: GamePlay
+var _layer: CanvasLayer
+var _panel: PanelContainer
+var _cast: Array[CastCharacterData] = []
+var _chosen: int = 0
+var _size: float = 1.0
+var _wander: bool = true
+var _released: Array[MarketCharacter] = []
+var _list: VBoxContainer
+var _clips: HFlowContainer
+var _status: Label
+
+
+func _ready() -> void:
+	if not OS.is_debug_build():  # (never in a release build)
+		queue_free()
+		return
+	_layer = CanvasLayer.new()
+	_layer.layer = 26
+	add_child(_layer)
+	_panel = PanelContainer.new()
+	_panel.add_theme_stylebox_override(&"panel", UiStyle.window_frame())
+	_panel.anchor_left = 0.0
+	_panel.offset_left = 12
+	_panel.offset_top = 80
+	_panel.custom_minimum_size = Vector2(300, 0)
+	_panel.visible = false
+	_layer.add_child(_panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override(&"separation", 6)
+	_panel.add_child(box)
+	box.add_child(UiStyle.title("Event characters (dev)", 13))
+	box.add_child(UiStyle.label("Pick one, Release: it comes where the camera looks. F8 hides this.", 9, UiStyle.MUTED))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(280, 220)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_list)
+	var sizes := HBoxContainer.new()
+	sizes.add_child(UiStyle.label("Size", 9, UiStyle.MUTED))
+	for k: float in SIZES:
+		var b: Button = _button("%s×" % ("%d" % int(k)), func() -> void:
+			_size = k
+			_refresh())
+		b.toggle_mode = true
+		b.set_meta(&"size", k)
+		sizes.add_child(b)
+	box.add_child(sizes)
+	var walk_sw := CheckButton.new()
+	walk_sw.text = "Walk about (off: stand still)"
+	walk_sw.button_pressed = _wander
+	walk_sw.focus_mode = Control.FOCUS_NONE
+	walk_sw.toggled.connect(func(on: bool) -> void:
+		_wander = on
+		for c: MarketCharacter in _released:
+			if is_instance_valid(c):
+				_set_walking(c, on))
+	box.add_child(walk_sw)
+	var row := HBoxContainer.new()
+	row.add_child(_button("Release", _release))
+	row.add_child(_button("Remove all", _remove_all))
+	box.add_child(row)
+	box.add_child(UiStyle.label("Clips of the last released", 9, UiStyle.MUTED))
+	_clips = HFlowContainer.new()
+	_clips.add_theme_constant_override(&"h_separation", 3)
+	_clips.add_theme_constant_override(&"v_separation", 3)
+	box.add_child(_clips)
+	_status = UiStyle.label("", 9, UiStyle.MUTED)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(_status)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F8:
+		toggle()
+		get_viewport().set_input_as_handled()
+
+
+func toggle() -> void:
+	_panel.visible = not _panel.visible
+	if _panel.visible and _cast.is_empty():
+		_cast = CastTest.load_cast(GROUPS)
+	_refresh()
+
+
+func _button(text: String, on_press: Callable) -> Button:
+	var b: Button = UiStyle.button(text, 9)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(on_press)
+	return b
+
+
+func _refresh() -> void:
+	for c: Node in _list.get_children():
+		c.queue_free()
+	for i: int in _cast.size():
+		var data: CastCharacterData = _cast[i]
+		var b: Button = _button("%s  ·  %s  (%s)" % [data.display_name, data.role, data.id], func() -> void:
+			_chosen = i
+			_refresh())
+		b.toggle_mode = true
+		b.button_pressed = i == _chosen
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_list.add_child(b)
+	for b: Node in (_panel.get_child(0) as VBoxContainer).get_children():
+		if b is HBoxContainer:
+			for s: Node in b.get_children():
+				if s is Button and s.has_meta(&"size"):
+					(s as Button).button_pressed = is_equal_approx(float(s.get_meta(&"size")), _size)
+	_released = _released.filter(func(c: MarketCharacter) -> bool: return is_instance_valid(c))
+	_status.text = "%d released in this place." % _released.size()
+
+
+## The chosen character, where the camera looks, at the chosen size; walking about there or standing.
+func _release() -> void:
+	var place: PlaceBase = play.place() if play != null else null
+	if place == null or _cast.is_empty() or place.camera == null:
+		_status.text = "No place on screen."
+		return
+	var data: CastCharacterData = _cast[clampi(_chosen, 0, _cast.size() - 1)]
+	var at: Vector3 = place.camera.target_position
+	at += Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
+	var c := MarketCharacter.new()
+	c.name = "EventTest_%s" % data.id
+	c.model_scene = data.model
+	c.colour_texture = data.colour_texture
+	c.model_scale = _size
+	c.lighting = place.lighting
+	c.walk_speed = data.walk_speed_m_s * maxf(1.0, sqrt(_size))  # (a big one strides further)
+	c.still_face = data.still_face
+	if not data.special_face.is_empty():
+		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
+	c.shadow_size = 0.42 * data.height_m * _size
+	if data.effects.has("float"):
+		c.float_height = data.float_height_m
+	if String(data.id) == "e12_bakekujira":  # (the ghost whale swims in the air)
+		c.float_height = 1.6 * _size
+	c.position = at
+	place.add_child(c)
+	var fx := SpiritEffects.from_data(data)
+	if fx != null:
+		c.add_child(fx)
+	c.add_child(_tag(data))
+	_set_walking(c, _wander)
+	_released.append(c)
+	_show_clips(c)
+	_refresh()
+
+
+func _set_walking(c: MarketCharacter, on: bool) -> void:
+	if not on:
+		c.walk(PackedVector3Array())
+		return
+	c.stop_action()
+	var home: Vector3 = c.position
+	var pts := PackedVector3Array()
+	for i: int in 5:
+		var a: float = TAU * float(i) / 5.0 + randf_range(-0.3, 0.3)
+		pts.append(home + Vector3(cos(a), 0.0, sin(a)) * WANDER_RADIUS * randf_range(0.5, 1.0))
+	c.walk(pts, true)
+
+
+## A button for each of its clips: it stands and plays it (walk is played walking, "run" is the walk faster).
+func _show_clips(c: MarketCharacter) -> void:
+	for b: Node in _clips.get_children():
+		b.queue_free()
+	await get_tree().process_frame  # (its model and AnimationPlayer are made in its _ready)
+	if not is_instance_valid(c) or c.player == null:
+		return
+	var names: Array = Array(c.player.get_animation_list()).filter(func(n: Variant) -> bool:
+		return String(n) != "RESET" and not String(n).begins_with("_"))
+	names.sort()
+	for n: Variant in names:
+		var clip := StringName(n)
+		_clips.add_child(_button(String(clip), func() -> void:
+			if not is_instance_valid(c):
+				return
+			if clip == &"walk":
+				c.pace = MarketCharacter.WALK_PACE
+				_set_walking(c, true)
+				return
+			c.walk(PackedVector3Array())
+			c.play_action(clip)))
+	_clips.add_child(_button("run", func() -> void:
+		if is_instance_valid(c):
+			c.pace = MarketCharacter.WALK_PACE * 2.2
+			_set_walking(c, true)))
+	_clips.add_child(_button("stop", func() -> void:
+		if is_instance_valid(c):
+			c.pace = MarketCharacter.WALK_PACE
+			c.walk(PackedVector3Array())
+			c.stop_action()))
+
+
+func _remove_all() -> void:
+	for c: MarketCharacter in _released:
+		if is_instance_valid(c):
+			c.queue_free()
+	_released.clear()
+	for b: Node in _clips.get_children():
+		b.queue_free()
+	_refresh()
+
+
+func _tag(data: CastCharacterData) -> Label3D:
+	var tag := Label3D.new()
+	tag.text = "%s\n%s" % [data.display_name, data.id]
+	tag.position = Vector3(0, data.height_m * _size * 1.08 + 0.2, 0)
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.no_depth_test = true
+	tag.pixel_size = 0.004
+	tag.font_size = 28
+	tag.outline_size = 8
+	tag.modulate = Color(1.0, 0.97, 0.88)
+	tag.outline_modulate = Color(0.25, 0.16, 0.1)
+	return tag
