@@ -62,6 +62,7 @@ var _smash_in: float = 0.0
 var _smashing: bool = false
 var _wrecks: Dictionary = {}  # (lot -> its wreck node, over the building)
 var _fresh: Dictionary = {}  # (D1159: smashed just now: its fall is animated)
+var _smashed_now: Array = []  # (D1174: [uid, name] smashed this visit)
 
 
 func _process(delta: float) -> void:
@@ -189,6 +190,7 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	_thrown = {}
 	_meter = 0.0
 	_clicks = 0
+	_smashed_now.clear()
 	_queue.clear()
 	_smash_in = 3.0
 	_target = ""
@@ -479,6 +481,7 @@ func _end(how: String) -> void:
 	_busy = true
 	_target = ""
 	_end_countdown()  # (D1169: no building left counting down)
+	_smash_summary()
 	for uid: Variant in _bells.keys():  # (D1152: the bells go with it)
 		var bs := _bells[uid] as Node
 		if bs != null and is_instance_valid(bs):
@@ -1157,6 +1160,7 @@ func _smashed_fx(market: MarketBase, best_id: String, best_at: Vector3, best_nam
 	play.notify("giant", tr("%s smashed %s! Repair it to open it again.") % [tr(data.display_name), where],
 		func() -> void: play.open_repair(at))
 	_fresh[best_id] = true  # (D1159: this one breaks before your eyes)
+	_smashed_now.append([best_id, where])  # (D1174: for the visit's summary)
 	_sync_wrecks()
 
 
@@ -1640,3 +1644,15 @@ func _end_countdown() -> void:
 		giant.stop_action()
 		if phase == Phase.WALK and _landed.is_empty() and not _target.is_empty():
 			_walk_to(_centre)
+
+
+## D1174 (the owner: "how many buildings the giant destroyed should be in the notification list, so the player knows"):
+## when it goes, one notice with how many it smashed this visit and which; a click opens the first one's repair.
+func _smash_summary() -> void:
+	if _smashed_now.is_empty() or data == null:
+		return
+	var names: Array = _smashed_now.map(func(e: Array) -> String: return String(e[1]))
+	var first: String = String(_smashed_now[0][0])
+	play.notify("giant", tr("%s smashed %d buildings: %s. Click each to repair it.") % [tr(data.display_name), _smashed_now.size(),
+		", ".join(names)], func() -> void: play.open_repair(first))
+	_smashed_now.clear()

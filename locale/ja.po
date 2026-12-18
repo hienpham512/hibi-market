@@ -369,6 +369,9 @@ msgstr "%sの種"
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
 
+msgid "%s smashed %d buildings: %s. Click each to repair it."
+msgstr "%sが%d軒の建物を壊しました：%s。それぞれクリックして修理しましょう。"
+
 msgid "%s smashed %s! Repair it to open it again."
 msgstr "%sが%sを壊した！修理すればまた開けます。"
 

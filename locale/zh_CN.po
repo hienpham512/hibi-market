@@ -369,6 +369,9 @@ msgstr "%s种子"
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
 
+msgid "%s smashed %d buildings: %s. Click each to repair it."
+msgstr "%s砸坏了%d座建筑：%s。逐个点击来修理。"
+
 msgid "%s smashed %s! Repair it to open it again."
 msgstr "%s砸坏了%s！修好后才能重新开张。"
 

@@ -11680,3 +11680,11 @@ repair click: a smashed building or service under the mouse is now checked befor
 resident's request, an offer, a person, a board, the land office, the town hall: they had taken the click), and when
 the ray misses, a smashed building whose body or saw sign is within 70 px of the click opens its repair too. (A
 scripted click could not show it: the injected mouse nudged the camera between press and release, ~120 px off.)
+
+## D1174 — Touching the ring counts; the visit's smash summary (18 Dec 2026)
+The owner: "how does the protection ring count? the building only needs to touch the ring"; "how many buildings the
+giant destroyed should be in the notification list so the player knows". A building is guarded when any of it reaches
+a shrine's or the temple's circle (its distance to the guardian ≤ the circle + half its longer side; protection
+level, the countdown's length and the shelves' safety alike). When the giant goes, one notice lists how many it
+smashed this visit and which ("Daidarabotchi smashed 3 buildings: …"), in the bell's list; a click opens the first's
+repair. (The countdown over a building the giant reaches is D1169's.)

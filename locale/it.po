@@ -369,6 +369,9 @@ msgstr "Semi di %s"
 msgid "%s sell for more today."
 msgstr "%s si vendono a più oggi."
 
+msgid "%s smashed %d buildings: %s. Click each to repair it."
+msgstr "%s ha distrutto %d edifici: %s. Clicca su ognuno per ripararlo."
+
 msgid "%s smashed %s! Repair it to open it again."
 msgstr "%s ha distrutto %s! Riparalo per riaprirlo."
 

@@ -382,8 +382,8 @@ static func protection_level(state: GameState, store: String) -> int:
 		return 0
 	var best: int = 0
 	for e: Dictionary in placed_defences(state):
-		if (e.def as DefenceData).guardian and (e.at as Vector2).distance_to(at) <= float(e.radius):
-			best = maxi(best, int(e.level))
+		if (e.def as DefenceData).guardian and (e.at as Vector2).distance_to(at) <= float(e.radius) + _store_half(state, store):
+			best = maxi(best, int(e.level))  # (D1174: touching the ring is enough)
 	return best
 
 
@@ -396,7 +396,7 @@ static func hits_needed(state: GameState, store: String) -> int:
 	for e: Dictionary in placed_defences(state):
 		var def: DefenceData = e.def
 		var at: Variant = _store_at(state, store)
-		if def.guardian and int(e.level) == lv and at != null and (e.at as Vector2).distance_to(at) <= float(e.radius):
+		if def.guardian and int(e.level) == lv and at != null and (e.at as Vector2).distance_to(at) <= float(e.radius) + _store_half(state, store):
 			var h: int = def.level_hits[lv - 1]
 			if h <= 0:
 				return 0
@@ -413,6 +413,16 @@ static func defence_score(state: GameState, g: GiantData) -> int:
 	return mini(n, 6)
 
 
+## D1174 (the owner: "a building only needs to touch the ring"): half a building's width (metres), to reach a circle.
+static func _store_half(state: GameState, store: String) -> float:
+	for p: Variant in state.market_pieces:
+		if String((p as Dictionary).get("uid", "")) == store:
+			var data: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+			if data != null:
+				return float(maxi(data.size.x, data.size.y)) * MarketGrid.CELL * 0.5
+	return 0.0
+
+
 static func _store_at(state: GameState, store: String) -> Variant:
 	for p: Variant in state.market_pieces:
 		if String((p as Dictionary).get("uid", "")) == store:
@@ -427,7 +437,7 @@ static func safe(state: GameState, store: String) -> bool:
 		return false
 	for e: Dictionary in placed_defences(state):
 		var def: DefenceData = e.def
-		if (def.keep_out or def.guardian) and (e.at as Vector2).distance_to(at) <= float(e.radius):
+		if (def.keep_out or def.guardian) and (e.at as Vector2).distance_to(at) <= float(e.radius) + _store_half(state, store):
 			return true  # (D1163: the goods on its shelves are safe in a guardian's circle)
 	return false
 

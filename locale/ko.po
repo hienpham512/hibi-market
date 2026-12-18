@@ -369,6 +369,9 @@ msgstr "%s 씨앗"
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
 
+msgid "%s smashed %d buildings: %s. Click each to repair it."
+msgstr "%s이(가) 건물 %d채를 부쉈어요: %s. 하나씩 클릭해 수리하세요."
+
 msgid "%s smashed %s! Repair it to open it again."
 msgstr "%s이(가) %s을(를) 부쉈어요! 수리하면 다시 열 수 있어요."
 

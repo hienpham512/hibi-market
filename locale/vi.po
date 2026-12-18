@@ -369,6 +369,9 @@ msgstr "Hạt giống %s"
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
 
+msgid "%s smashed %d buildings: %s. Click each to repair it."
+msgstr "%s đã phá %d công trình: %s. Bấm vào từng cái để sửa."
+
 msgid "%s smashed %s! Repair it to open it again."
 msgstr "%s đã đập phá %s! Sửa lại để mở cửa lại."
 
