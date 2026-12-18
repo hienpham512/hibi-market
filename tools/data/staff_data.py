@@ -34,6 +34,9 @@ STAFF = [
     ("h06_ricebale", "Tawara", "HELPER", "", "animals", 200, 12, 5, "A rice bale who keeps the animals company at night."),
     ("h04_geta", "Geta", "HELPER", "", "orders", 200, 14, 5, "A pair of sandals who run the night's orders."),
     ("h09_chochin", "Chōchin", "SELLER", "", "vegetable", 180, 12, 5, "A paper lantern who calls the night's spirits to the stall."),
+    # D1118: the market events' guards (docs/events.md): patrol the market by day and catch thieves near them
+    ("e02_guard_b", "Kaze", "GUARD", "guard", "", 160, 22, 5, "A quick young ninja who never loses sight of a thief."),
+    ("e01_guard_a", "Captain Gonzaemon", "GUARD", "guard", "", 240, 30, 6, "A calm samurai captain; his net never misses."),
 ]
 
 
@@ -53,7 +56,7 @@ def main():
     for f in os.listdir("data/staff"):
         if f.endswith(".tres"):
             os.remove(os.path.join("data/staff", f))
-    roles = ["SELLER", "HELPER", "TSUKUMOGAMI"]
+    roles = ["SELLER", "HELPER", "TSUKUMOGAMI", "GUARD"]
     # D500: a dearer seller or farm helper starts at a higher level (the rank of its price in its role; sellers up to
     # 4, farm helpers up to 3); tsukumogami each have their own job: level 1
     caps = {"SELLER": 4, "HELPER": 3}

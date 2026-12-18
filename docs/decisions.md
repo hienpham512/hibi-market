@@ -11130,3 +11130,15 @@ customer after the theft: the first click finds him in a puff of smoke. Clicks c
 Not built yet: guards (they come with the guard post, Phase 3), the master thief's exclusive decoration, the cat
 burglar's jumps over stalls, sounds of their own. Tests: tests/unit/test_thieves.gd (not run: the owner tests first).
 New texts in all languages (Ōgama in Chinese 巨蛙: 蟆 is not in the font's subset).
+
+## D1118 — Guards (18 Dec 2026)
+The owner: "now add the guards". The request hires them at a guard post (a Phase 3 building with no model yet), so
+for now they are staff: a new StaffData role GUARD with the fixed job "guard" (Captain Gonzaemon e01_guard_a, 600
+coins, 30 a day, Town level 6; Kaze e02_guard_b, 400, 22 a day, level 5; tools/data/staff_data.py lists them), a
+Guards tab in the Staff window, shown with the market's hired staff, at most 4 (EventsConfig.guards_most;
+"too_many_guards"). In the market by day each walks a beat of their own spread round the market's streets
+(GuardPatrol, driven by ThiefEvent); a running thief the player can see (the tanuki once found) within 8 m of a
+guard is chased (2.6× their walk); when enough of them reach it (1.3 m; two for the master thief) they throw the net,
+grab it and salute, and the catch is asked in their names (thief_caught {by}: each a hired guard, none twice, enough of
+them, the thief found): the goods back and the bag, no manual bonus. Clicking still works alongside them. Their
+staff portraits fall back to the person icon until a capture run. Tests added (not run).

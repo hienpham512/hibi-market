@@ -38,11 +38,15 @@ var _alarm_time: float = 0.0
 var _dust: CPUParticles3D
 var _arrow: ThiefArrow
 var _layer: CanvasLayer
+## D1118: the guards (GuardPatrol, loaded by path).
+const GUARD_PATROL: GDScript = preload("res://src/features/events/guard_patrol.gd")
+var patrol: RefCounted
 ## A thief sent from the F8 panel (debug builds): comes at the next tick, at any hour.
 var debug_sent: bool = false
 
 
 func _ready() -> void:
+	patrol = GUARD_PATROL.new(self)
 	_layer = CanvasLayer.new()
 	_layer.layer = 20
 	add_child(_layer)
@@ -86,6 +90,7 @@ func _step() -> void:
 			_busy = false
 		return
 	var market := _market()
+	patrol.call(&"sync", market, game, market != null and play.places.current == &"market")  # (D1118)
 	if thief != null and (market == null or play.places.current != &"market"):
 		await _let_go(true)  # (the player left the market: it slips away)
 		return
@@ -219,6 +224,10 @@ func _animate(delta: float) -> void:
 			if _arrived() or thief.waypoints.is_empty():
 				_run_on()
 			_show_meter()
+			if not _busy:  # (D1118: guards near it give chase; enough of them at it: caught)
+				var by: Array = patrol.call(&"chase", delta, _market(), thief.position, kind, bool(play.game.thief.get("found", true)))
+				if not by.is_empty():
+					_caught_by(by)
 			_dust.emitting = bool(play.game.thief.get("found", true)) and thief.waypoints.size() > 0
 			_point_arrow()
 		Phase.CAUGHT, Phase.AWAY:
@@ -370,6 +379,27 @@ func _caught() -> void:
 	play.notify("thief", tr("You caught the %s!") % tr(kind.display_name))
 
 
+## D1118: guards got to it: the catch asked for in their names; the net, the grab, the bag and the card.
+func _caught_by(by: Array) -> void:
+	_busy = true
+	var r: BackendResult = await play.ask(&"thief_caught", {"by": by})
+	_busy = false
+	if not r.accepted or thief == null:
+		return
+	_set_phase(Phase.CAUGHT)
+	_meter.visible = false
+	thief.walk(PackedVector3Array())
+	patrol.call(&"caught", _market(), by, thief.position)
+	thief.play_action(&"give_up")
+	_drop_bag()
+	play._sound(&"fanfare")
+	play._reward_card(r.data.get("got", []), tr("Thief caught!"))
+	var names: Array[String] = []
+	for w: Variant in by:
+		names.append(play.game.staff_name(String(w)))
+	play.notify("thief", tr("%s caught the %s!") % [", ".join(names), tr(kind.display_name)])
+
+
 func _escaped() -> void:
 	_busy = true
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_escaped", {}))
@@ -403,6 +433,8 @@ func _go_away() -> void:
 
 
 func _clear() -> void:
+	if _market() != null:
+		patrol.call(&"stop", _market())
 	if thief != null and is_instance_valid(thief):
 		thief.queue_free()
 	thief = null

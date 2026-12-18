@@ -2,8 +2,8 @@
 
 ## 18 Dec, later (D1109, branch `feature/market-events` from main, not merged or pushed)
 - Market events (docs/requests/market-event-01.md): design in docs/events.md; the twelve event models built, rigged
-  and faced (D1109-D1114), an F8 developer panel to release them (D1115; giants x2, D1116), and Phase 1 thieves in
-  the game (D1117; guards not yet). docs/progress/market-events-phase1-thieves.md says how to test.
+  and faced (D1109-D1114), an F8 developer panel to release them (D1115; giants x2, D1116), and Phase 1 thieves and
+  guards in the game (D1117, D1118). docs/progress/market-events-phase1-thieves.md says how to test.
 - Separately, branch `feature/shop-pause` (D1108: pausing a shop from Setup) is committed, not merged.
 - No Godot runs (standing instruction): the event characters were checked in Blender renders only.
 

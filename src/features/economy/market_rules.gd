@@ -4505,6 +4505,8 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	if d.fixed_job == "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
 		return _no(&"too_many_takers")  # (D449)
+	if d.fixed_job == "guard" and role_count(game, "guard") >= ThiefRules.config().guards_most:
+		return _no(&"too_many_guards")  # (D1118)
 	if game.coins < d.hire_cost:
 		return _no(&"not_enough_coins")
 	game.coins -= d.hire_cost

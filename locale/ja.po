@@ -45,6 +45,9 @@ msgstr "飾り%d個"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "棚に%d品、各%d個まで"
 
+msgid "%d guards at most."
+msgstr "警備は%d人まで。"
+
 msgid "%d h"
 msgstr "%d時間"
 
@@ -200,6 +203,9 @@ msgstr "%sがおみやげを持ってきました：%s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%sが輸入品店に来て、%d個の%sを頼んでいます"
+
+msgid "%s caught the %s!"
+msgstr "%sが%sを捕まえた！"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
@@ -480,6 +486,9 @@ msgstr "橋は買った水辺に建ちます：そこに建てましょう。"
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "夜じゅう果樹の下を掃くほうき。"
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "落ち着いた侍の隊長。網を外したことがない。"
+
 msgid "A chest hidden on the mountain"
 msgstr "山に隠された宝箱"
 
@@ -557,6 +566,9 @@ msgstr "ヤギを1頭"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "海の向こうの緑の島。まだ行けません：また今度。"
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "警備：昼の市場を見回り、近くの泥棒を捕まえます。"
 
 msgid "A happy customer"
 msgstr "うれしいお客さん"
@@ -692,6 +704,9 @@ msgstr "池のふち"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "優先注文は工房に専用の場所をもらい、銭で早く作られます。即時は心付けも必要です。"
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "泥棒を見失わない素早い若い忍者。"
 
 msgid "A rabbit"
 msgstr "ウサギを1羽"
@@ -3837,8 +3852,14 @@ msgstr "%sに実ります"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "%sに実る：農園に植えて、収穫しよう"
 
+msgid "Guard"
+msgstr "警備"
+
 msgid "Guard post"
 msgstr "番所"
+
+msgid "Guards"
+msgstr "警備"
 
 msgid "Gudgeon"
 msgstr "モロコ"

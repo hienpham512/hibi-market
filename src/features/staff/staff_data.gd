@@ -5,7 +5,7 @@ extends Resource
 ## favourite (a seller's goods family, a helper's job: they learn twice as fast there). Data only
 ## (data/staff/<id>.tres, written by tools/data/staff_data.py).
 
-enum Role { SELLER, HELPER, TSUKUMOGAMI }
+enum Role { SELLER, HELPER, TSUKUMOGAMI, GUARD }  # (D1118: GUARD, the market events' guards)
 
 @export var id: StringName = &""
 @export var display_name: String = ""

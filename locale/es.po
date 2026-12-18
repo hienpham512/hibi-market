@@ -45,6 +45,9 @@ msgstr "%d adornos"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d productos en el estante, hasta %d de cada uno"
 
+msgid "%d guards at most."
+msgstr "%d guardias como máximo."
+
 msgid "%d h"
 msgstr "%d h"
 
@@ -200,6 +203,9 @@ msgstr "%s te ha traído un regalo: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s vino a la tienda de importación y pide %d %s"
+
+msgid "%s caught the %s!"
+msgstr "¡%s atrapó: %s!"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s ha perdido algo: %s. Brilla donde cayó."
@@ -480,6 +486,9 @@ msgstr "Un puente se alza sobre el agua comprada: constrúyelo allí."
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Una escoba que barre bajo los frutales toda la noche."
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "Un capitán samurái sereno; su red nunca falla."
+
 msgid "A chest hidden on the mountain"
 msgstr "Un cofre escondido en la montaña"
 
@@ -557,6 +566,9 @@ msgstr "Una cabra"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Una isla verde al otro lado del mar. Aún no está abierta: más adelante."
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "Un guardia: patrulla el mercado de día y atrapa a los ladrones cercanos."
 
 msgid "A happy customer"
 msgstr "Un cliente feliz"
@@ -692,6 +704,9 @@ msgstr "El borde de un estanque"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "Un encargo prioritario tiene su propio sitio en el taller y se hace más rápido pagando monedas; Al instante también cuesta kokorozuke."
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "Un joven ninja veloz que nunca pierde de vista a un ladrón."
 
 msgid "A rabbit"
 msgstr "Un conejo"
@@ -3837,8 +3852,14 @@ msgstr "Crece en: %s"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "Crece en: %s. Planta uno en la granja y luego recógelo"
 
+msgid "Guard"
+msgstr "Guardia"
+
 msgid "Guard post"
 msgstr "Puesto de guardia"
+
+msgid "Guards"
+msgstr "Guardias"
 
 msgid "Gudgeon"
 msgstr "Gobio"

@@ -45,6 +45,9 @@ msgstr "%d đồ trang trí"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d mặt hàng trên kệ, tối đa %d mỗi loại"
 
+msgid "%d guards at most."
+msgstr "Tối đa %d lính gác."
+
 msgid "%d h"
 msgstr "%d giờ"
 
@@ -200,6 +203,9 @@ msgstr "%s mang quà cho bạn: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s đến cửa hàng nhập khẩu và hỏi mua %d %s"
+
+msgid "%s caught the %s!"
+msgstr "%s đã bắt được %s!"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
@@ -480,6 +486,9 @@ msgstr "Cầu đặt trên phần nước đã mua: hãy xây ở đó."
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Cây chổi quét dưới gốc cây ăn quả suốt đêm."
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "Đội trưởng samurai điềm tĩnh; lưới của ông không bao giờ trượt."
+
 msgid "A chest hidden on the mountain"
 msgstr "Rương giấu trên núi"
 
@@ -557,6 +566,9 @@ msgstr "Một con dê"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Một hòn đảo xanh bên kia biển. Chưa mở: để sau."
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "Lính gác: tuần tra chợ ban ngày và bắt kẻ trộm ở gần."
 
 msgid "A happy customer"
 msgstr "Một vị khách vui vẻ"
@@ -692,6 +704,9 @@ msgstr "Mép ao"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "Đơn ưu tiên có chỗ riêng trong xưởng và được làm nhanh hơn bằng tiền; Ngay lập tức còn tốn kokorozuke."
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "Ninja trẻ nhanh nhẹn, không bao giờ để mất dấu kẻ trộm."
 
 msgid "A rabbit"
 msgstr "Một con thỏ"
@@ -3837,8 +3852,14 @@ msgstr "Mọc trên %s"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "Mọc trên %s: trồng một cây ở trang trại rồi thu hoạch"
 
+msgid "Guard"
+msgstr "Lính gác"
+
 msgid "Guard post"
 msgstr "Trạm canh"
+
+msgid "Guards"
+msgstr "Lính gác"
 
 msgid "Gudgeon"
 msgstr "Cá đục"

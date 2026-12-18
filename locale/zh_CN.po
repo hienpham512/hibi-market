@@ -45,6 +45,9 @@ msgstr "%d 件装饰"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "货架上%d种商品，每种最多%d个"
 
+msgid "%d guards at most."
+msgstr "守卫最多%d名。"
+
 msgid "%d h"
 msgstr "%d小时"
 
@@ -200,6 +203,9 @@ msgstr "%s给你带来了礼物：%s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s来到进口商店，想要%d个%s"
+
+msgid "%s caught the %s!"
+msgstr "%s抓住了%s！"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s掉了东西：%s。它在掉落的地方发着光。"
@@ -480,6 +486,9 @@ msgstr "桥建在你买下的水域上：就建在那里。"
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "整夜清扫果树下的扫帚。"
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "沉着的武士队长，网从不落空。"
+
 msgid "A chest hidden on the mountain"
 msgstr "藏在山里的宝箱"
 
@@ -557,6 +566,9 @@ msgstr "一只山羊"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "海对面的绿色小岛。尚未开放：以后再来。"
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "守卫：白天在市场巡逻，抓住附近的小偷。"
 
 msgid "A happy customer"
 msgstr "开心的客人"
@@ -692,6 +704,9 @@ msgstr "池塘边缘"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "优先订单在工坊里有自己的位置，花铜钱可以做得更快；立即完成还需要心付。"
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "动作敏捷的年轻忍者，从不跟丢小偷。"
 
 msgid "A rabbit"
 msgstr "一只兔子"
@@ -3837,8 +3852,14 @@ msgstr "结在%s上"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "长在%s上：在农场种一棵，然后采收"
 
+msgid "Guard"
+msgstr "守卫"
+
 msgid "Guard post"
 msgstr "番所"
+
+msgid "Guards"
+msgstr "守卫"
 
 msgid "Gudgeon"
 msgstr "麦穗鱼"

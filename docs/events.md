@@ -1,7 +1,7 @@
 # Market events: thieves, giant spirits, forecast
 
 Source: the owner's request `docs/requests/market-event-01.md` (18 Dec 2026). Decisions: D1109 onward.
-Status: **Phase 1 thieves built (D1117) except the guards; the cast modelled, rigged and faced (D1109–D1116).** Build
+Status: **Phase 1 thieves and guards built (D1117, D1118); the cast modelled, rigged and faced (D1109–D1116).** Build
 order below.
 
 ## Goal
@@ -58,8 +58,15 @@ never scary, never ruining a player's day.
 - A catch: the stolen goods back to the storehouse, the kind's loot rolls, +1 material (manual catch); the reward
   card "Thief caught!"; the day report's income "Thieves caught". An escape: what it took is gone (that stall only).
 - Debug: the F8 panel (debug builds) sends any kind now.
-- Not yet: guards (with the guard post, Phase 3), the exclusive decoration in the master thief's bag, the cat
-  burglar jumping over stalls (it runs the streets), thief sounds of their own (the game's knock, click, fanfare).
+- Guards (D1118): staff with the role GUARD and the fixed job "guard" (data/staff/e01_guard_a.tres Captain
+  Gonzaemon, e02_guard_b.tres Kaze), hired in the Staff window's Guards tab (wages as all staff), at most
+  EventsConfig.guards_most (4). By day at the market each walks a beat of their own spread over the streets
+  (GuardPatrol); a found, running thief within guard_radius (8 m) is chased at guard_run_pace; when enough are within
+  guard_reach (two for the master thief) they throw the net and grab it: thief_caught {by} (no clicks needed, no
+  manual bonus), the bag and the card as usual, an alert "<guard> caught the <thief>!". The tanuki must be found by
+  the player first. Until the guard post (Phase 3) the guards are hired straight from Staff.
+- Not yet: the guard post and the coverage overlay (Phase 3), the exclusive decoration in the master thief's bag, the
+  cat burglar jumping over stalls, thief sounds of their own, the guards' portraits (a Godot capture run).
 
 ## The cast (D1109)
 From the owner's Tripo models (`art_source/ref/new-market-events/`), in `docs/cast.md` section 10. People get the

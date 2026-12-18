@@ -45,6 +45,9 @@ msgstr "%d Dekorationen"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d Waren im Regal, bis zu %d von jeder"
 
+msgid "%d guards at most."
+msgstr "Höchstens %d Wachen."
+
 msgid "%d h"
 msgstr "%d Std."
 
@@ -200,6 +203,9 @@ msgstr "%s hat dir ein Geschenk gebracht: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s ist im Importladen und fragt nach %d %s"
+
+msgid "%s caught the %s!"
+msgstr "%s hat gefangen: %s!"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s hat etwas verloren: %s. Es leuchtet, wo es hingefallen ist."
@@ -480,6 +486,9 @@ msgstr "Eine Brücke steht auf gekauftem Wasser: bau sie dort."
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Ein Besen, der die ganze Nacht unter den Obstbäumen fegt."
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "Ein ruhiger Samurai-Hauptmann; sein Netz trifft immer."
+
 msgid "A chest hidden on the mountain"
 msgstr "Eine im Berg versteckte Truhe"
 
@@ -557,6 +566,9 @@ msgstr "Eine Ziege"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Eine grüne Insel jenseits des Meeres. Noch nicht offen: später."
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "Eine Wache: patrouilliert tagsüber auf dem Markt und fängt Diebe in der Nähe."
 
 msgid "A happy customer"
 msgstr "Ein glücklicher Kunde"
@@ -692,6 +704,9 @@ msgstr "Der Rand eines Teichs"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "Ein Vorrangauftrag bekommt einen eigenen Platz in der Werkstatt und wird gegen Münzen schneller gemacht; Sofort kostet auch Kokorozuke."
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "Ein flinker junger Ninja, der einen Dieb nie aus den Augen verliert."
 
 msgid "A rabbit"
 msgstr "Ein Kaninchen"
@@ -3837,8 +3852,14 @@ msgstr "Wächst an: %s"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "Wächst am %s: pflanze einen auf dem Hof und ernte dann"
 
+msgid "Guard"
+msgstr "Wache"
+
 msgid "Guard post"
 msgstr "Wachposten"
+
+msgid "Guards"
+msgstr "Wachen"
 
 msgid "Gudgeon"
 msgstr "Gründling"

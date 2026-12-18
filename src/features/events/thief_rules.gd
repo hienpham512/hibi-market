@@ -6,8 +6,9 @@ extends RefCounted
 ##   thief_come {store}       the next planned thief, if it is due, heads for this stocked stall
 ##   thief_steal {}           it takes up to its steal_max goods from that stall's shelf (that stall only)
 ##   thief_click {}           a click on it: the catch meter fills by one
-##   thief_caught {}          the meter full: the stolen goods back to the storehouse, its bag (loot) and +1 item for
-##                            a manual catch; granted exactly once
+##   thief_caught {by}        the meter full (by: [] the player) or caught by guards (by: their staff keys, D1118):
+##                            the stolen goods back to the storehouse, its bag (loot), +1 item for a manual catch;
+##                            granted exactly once
 ##   thief_escaped {left}     its time is up (or the player left the market): what it stole is gone
 ##   thief_tidy {}            the game started with a thief recorded (it was closed mid-chase): no offline losses, the
 ##                            goods go back and the thief is gone
@@ -195,10 +196,16 @@ func _thief_click(_r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {"clicks": int(game.thief.clicks), "need": int(game.thief.need)})
 
 
-func _thief_caught(_r: BackendRequest) -> BackendResult:
-	if game.thief.is_empty() or int(game.thief.until) <= 0 or int(game.thief.clicks) < int(game.thief.need):
+func _thief_caught(r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty() or int(game.thief.until) <= 0:
 		return BackendResult.refuse("", &"bad_request")
 	var kind: ThiefData = kind_of(String(game.thief.kind))
+	var by: Array = r.payload.get("by", [])  # (D1118: guards who caught it; empty: the player's clicks)
+	if by.is_empty():
+		if int(game.thief.clicks) < int(game.thief.need):
+			return BackendResult.refuse("", &"bad_request")
+	elif not guards_may_catch(game, kind, by):
+		return BackendResult.refuse("", &"bad_request")
 	var got: Array = []  # ([kind, id, n] as the reward card reads them)
 	for k: Variant in game.thief.stolen:  # (the stolen goods back, into the storehouse)
 		game.add_item(StringName(String(k)), int(game.thief.stolen[k]))
@@ -207,12 +214,14 @@ func _thief_caught(_r: BackendRequest) -> BackendResult:
 	rng.seed = hash("loot:%s:%d" % [String(kind.id), game.now()])
 	for _i: int in kind.loot_rolls:
 		_grant(_roll(kind, rng), rng, got)
-	for _i: int in MANUAL_BONUS:  # (a manual catch: +1 item, so clicking stays worth it)
+	for _i: int in (MANUAL_BONUS if by.is_empty() else 0):  # (a manual catch: +1 item, so clicking stays worth it)
 		var bonus: Dictionary = {"kind": "item", "min": 1, "max": 1, "pool": "material", "tier": "good"}
 		_grant(bonus, rng, got)
 	game.record(&"thief_caught")
 	game.record(StringName("thief_caught_" + String(kind.id)))
-	var out: Dictionary = {"kind": String(kind.id), "got": _merge(got)}
+	if not by.is_empty():
+		game.record(&"thief_caught_by_guard")
+	var out: Dictionary = {"kind": String(kind.id), "got": _merge(got), "by": by}
 	game.thief = {}
 	game.notify()
 	return BackendResult.accept("", out)
@@ -257,6 +266,28 @@ func _thief_debug(r: BackendRequest) -> BackendResult:
 	(game.thief_day.kinds as Array).append(id)
 	_debug_due = true
 	return BackendResult.accept("", {"kind": id})
+
+
+## D1118: these guards may catch this thief: each hired with the guard job, no one twice, enough of them (two for a
+## thief that needs two), and the thief found (a disguised one is first found by the player).
+static func guards_may_catch(state: GameState, kind: ThiefData, by: Array) -> bool:
+	var seen: Dictionary = {}
+	for w: Variant in by:
+		var who := String(w)
+		if seen.has(who) or not state.staff.has(who) or String(state.staff[who].get("job", "")) != "guard":
+			return false
+		seen[who] = true
+	return bool(state.thief.get("found", true)) and seen.size() >= (2 if kind.needs_two_guards else 1)
+
+
+## The hired guards (staff with the guard job), in order.
+static func guards(state: GameState) -> Array[String]:
+	var out: Array[String] = []
+	for w: Variant in state.staff:
+		if String(state.staff[w].get("job", "")) == "guard":
+			out.append(String(w))
+	out.sort()
+	return out
 
 
 ## One loot entry by weight.

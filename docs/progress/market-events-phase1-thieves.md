@@ -14,3 +14,9 @@ meter, the arrow after 15 s (pan away), clicks and dodges, the give-up and the r
 leave the market mid-chase; the tanuki (click him to find him first).
 
 Next: guards (Phase 3's guard post, or hired through staff), then Phase 2's Daidarabotchi.
+
+## Guards (D1118)
+Staff role GUARD, a Guards tab in Staff (Gonzaemon from level 6, Kaze from level 5, 4 at most), GuardPatrol (beats,
+chase, net, grab, salute), thief_caught {by}. To test: hire a guard, go to the market by day, send a thief from F8;
+watch the guard's beat, the chase when the thief comes near, the catch and the alert; the master thief with one
+guard (not caught by him alone) and with two; the tanuki (guards ignore him until clicked).

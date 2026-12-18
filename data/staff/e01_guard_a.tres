@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"e01_guard_a"
+display_name = "Captain Gonzaemon"
+role = 3
+fixed_job = "guard"
+favourite = ""
+hire_cost = 600
+start_level = 1
+special = ""
+shift = "day"
+wage = 30
+unlock_level = 6
+description = "A calm samurai captain; his net never misses."

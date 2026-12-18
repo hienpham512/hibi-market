@@ -184,7 +184,7 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 		var role: int = int(first[3]) if first.size() > 3 else StaffData.Role.SELLER
 		var night: bool = first.size() > 4 and String(first[4]) == "night"
 		await get_tree().create_timer(0.2).timeout
-		open_staff(2 if role == StaffData.Role.HELPER else 1, night)
+		open_staff(3 if role == StaffData.Role.GUARD else (2 if role == StaffData.Role.HELPER else 1), night)
 		await _until_closed(func() -> bool: return _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion())
 		_show_level_card(lv, unlocked))
 	_show_overlay(card, card.closed)
@@ -210,6 +210,8 @@ func staff_unlocked_at(lv: int) -> Array:
 				what = tr("A seller: runs one of your stalls and sells while you are away.")
 			StaffData.Role.HELPER:
 				what = tr("A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s.") % _job_name(d.favourite)
+			StaffData.Role.GUARD:  # (D1118)
+				what = tr("A guard: patrols the market by day and catches thieves near them.")
 			_:
 				what = tr("A tsukumogami (a tool spirit): does one job by itself: %s.") % _job_name(d.fixed_job)
 		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what, int(d.role), d.shift])
@@ -2507,6 +2509,8 @@ func _reason(error: StringName) -> String:
 			return tr("Four order takers at most.")
 		&"too_many_keepers":
 			return tr("Four order keepers at most.")
+		&"too_many_guards":  # (D1118)
+			return tr("%d guards at most.") % ThiefRules.config().guards_most
 		&"held_for_orders":
 			return tr("Those goods are kept for the orders.")
 		&"store_full_of_staff":
@@ -11264,10 +11268,10 @@ func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
 # level that unlocks them); under them a row for each one hired: their portrait, level, a job to choose, Let go.
 
 ## D470 (the owner: "Tsukumogami: a shorter name"): Tsukumo.
-const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumo"]]
+const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumo"], ["guard", "Guards"]]  # (D1118: Guards)
 const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumo", "No job", "Fields", "Orchard", "Animals",  # i18n
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing",  # i18n
-	"Delivery", "Factory keeper", "Order keeper", "Order taker"]  # i18n
+	"Delivery", "Factory keeper", "Order keeper", "Order taker", "Guards", "Guard"]  # i18n
 ## D1097: JOB_NAMES' names, for the translation files (its keys are ids, not words).
 const _WORDS_JOBS: Array = ["Crop keeper", "Orchard keeper", "Animal keeper", "Charcoal grill", "Sushi bench",  # i18n
 	"Noodle stall", "Smokehouse", "Fisher"]  # i18n
@@ -11275,10 +11279,10 @@ const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard":
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
 	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",
 	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Delivery", "fishing": "Fisher", "factories": "Factory keeper",
-	"orders": "Order keeper", "take_orders": "Order taker"}
+	"orders": "Order keeper", "take_orders": "Order taker", "guard": "Guard"}
 
 
-## `tab`: 0 the hired, 1 sellers, 2 farm helpers; `night`: their By night side (D782).
+## `tab`: 0 the hired, 1 sellers, 2 farm helpers, 3 guards (D1118); `night`: their By night side (D782).
 func open_staff(tab: int = 0, night: bool = false) -> void:
 	_staff_night = night
 	var w := CatalogWindow.new()
@@ -11289,7 +11293,7 @@ func open_staff(tab: int = 0, night: bool = false) -> void:
 	w.tabs.append(["person", tr("Hired"), func(win: CatalogWindow) -> void: _staff_hired(win)])
 	# D530 (the owner: "the night helpers are the tsukumo: Sellers and Farm helpers each with a day and a night
 	# section; no Tsukumo or Night spirits tabs")
-	for i: int in 2:
+	for i: int in [0, 1, StaffData.Role.GUARD]:  # (D1118: the guards' tab after Farm helpers)
 		var role: int = i
 		w.tabs.append([String(STAFF_TABS[i][0]), tr(String(STAFF_TABS[i][1])), func(win: CatalogWindow) -> void: _staff_tab(win, role)])
 	open_window(w)
@@ -11365,7 +11369,8 @@ func _staff_hired(w: CatalogWindow) -> void:
 	bar.add_child(shifts)
 	w.header(bar)
 	var role: int = StaffData.Role.HELPER if _hired_side == 0 else StaffData.Role.SELLER
-	var hired: Array = _hired_of(role).filter(func(k: Variant) -> bool:
+	var listed: Array = _hired_of(role) + (_hired_of(StaffData.Role.GUARD) if _hired_side == 1 else [])  # (D1118: guards at the market)
+	var hired: Array = listed.filter(func(k: Variant) -> bool:
 		var night: bool = game.staff_type(String(k)).shift == "night"
 		return _hired_shift == 0 or night == (_hired_shift == 2))
 	for who: Variant in hired:

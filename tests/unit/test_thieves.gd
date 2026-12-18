@@ -127,3 +127,38 @@ func test_loot_pools() -> void:
 			for it: ItemData in ThiefRules.pool_of(game, pool, tier):
 				assert_false(it.rare, "no rare crops in the item pools")
 	_teardown()
+
+
+func test_guards_catch() -> void:  # (D1118)
+	_setup()
+	_due("pickpocket")
+	_ask(&"thief_come", {"store": "vegetable"})
+	_ask(&"thief_steal")
+	assert_eq(_ask(&"thief_caught", {"by": ["e02_guard_b"]}).error, &"bad_request", "only a hired guard")
+	game.coins = 5000
+	game.level = 9
+	assert_true(_ask(&"hire_staff", {"who": "e02_guard_b"}).accepted, "a guard hired")
+	assert_eq(String(game.staff["e02_guard_b"].job), "guard", "on the guard job from the start")
+	var r: BackendResult = _ask(&"thief_caught", {"by": ["e02_guard_b"]})
+	assert_true(r.accepted, "caught by the guard without clicks")
+	assert_eq((r.data.by as Array).size(), 1, "in the guard's name")
+	assert_true(game.thief.is_empty(), "granted once")
+	_teardown()
+
+
+func test_master_thief_needs_two_guards_and_the_limit() -> void:  # (D1118)
+	_setup()
+	game.coins = 20000
+	_ask(&"hire_staff", {"who": "e02_guard_b"})
+	_due("master_thief")
+	_ask(&"thief_come", {"store": "vegetable"})
+	_ask(&"thief_steal")
+	assert_eq(_ask(&"thief_caught", {"by": ["e02_guard_b"]}).error, &"bad_request", "one guard is not enough")
+	assert_eq(_ask(&"thief_caught", {"by": ["e02_guard_b", "e02_guard_b"]}).error, &"bad_request", "not the same one twice")
+	_ask(&"hire_staff", {"who": "e01_guard_a"})
+	assert_true(_ask(&"thief_caught", {"by": ["e02_guard_b", "e01_guard_a"]}).accepted, "two guards together")
+	for i: int in ThiefRules.config().guards_most:
+		_ask(&"hire_staff", {"who": "e02_guard_b"})
+	assert_eq(ThiefRules.guards(game).size(), ThiefRules.config().guards_most, "no more than guards_most")
+	assert_eq(_ask(&"hire_staff", {"who": "e02_guard_b"}).error, &"too_many_guards", "the limit refused")
+	_teardown()

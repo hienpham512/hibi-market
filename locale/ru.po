@@ -45,6 +45,9 @@ msgstr "украшений: %d"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "%d товаров на полке, до %d каждого"
 
+msgid "%d guards at most."
+msgstr "Не больше %d стражников."
+
 msgid "%d h"
 msgstr "%d ч"
 
@@ -200,6 +203,9 @@ msgstr "%s принёс вам подарок: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s пришёл в лавку привозных товаров и просит %d (%s)"
+
+msgid "%s caught the %s!"
+msgstr "%s поймал(а): %s!"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s что-то обронил: %s. Оно светится там, где упало."
@@ -480,6 +486,9 @@ msgstr "Мост стоит на купленной воде: стройте е�
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "Метла, что всю ночь метёт под фруктовыми деревьями."
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "Спокойный капитан-самурай; его сеть не знает промаха."
+
 msgid "A chest hidden on the mountain"
 msgstr "Сундук, спрятанный в горах"
 
@@ -557,6 +566,9 @@ msgstr "Коза"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Зелёный остров за морем. Пока закрыт: позже."
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "Стражник: днём обходит рынок и ловит воров поблизости."
 
 msgid "A happy customer"
 msgstr "Довольный покупатель"
@@ -692,6 +704,9 @@ msgstr "Край пруда"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "Срочный заказ получает своё место в мастерской и делается быстрее за монеты; «Сразу» стоит ещё и кокородзукэ."
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "Быстрый юный ниндзя, никогда не упускающий вора из виду."
 
 msgid "A rabbit"
 msgstr "Кролик"
@@ -3837,8 +3852,14 @@ msgstr "Растёт на: %s"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "Растёт на: %s. Посадите на ферме, затем соберите"
 
+msgid "Guard"
+msgstr "Стражник"
+
 msgid "Guard post"
 msgstr "Сторожевой пост"
+
+msgid "Guards"
+msgstr "Стражники"
 
 msgid "Gudgeon"
 msgstr "Пескарь"

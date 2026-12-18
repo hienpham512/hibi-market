@@ -45,6 +45,9 @@ msgstr "장식 %d개"
 msgid "%d goods on the shelf, up to %d of each"
 msgstr "선반에 상품 %d종, 각 최대 %d개"
 
+msgid "%d guards at most."
+msgstr "경비는 최대 %d명이에요."
+
 msgid "%d h"
 msgstr "%d시간"
 
@@ -200,6 +203,9 @@ msgstr "%s이(가) 선물을 가져왔어요: %s"
 
 msgid "%s came to the Import shop asking for %d %s"
 msgstr "%s 님이 수입품 가게에 와서 %d개의 %s을(를) 찾습니다"
+
+msgid "%s caught the %s!"
+msgstr "%s이(가) %s을(를) 잡았어요!"
 
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고 있어요."
@@ -480,6 +486,9 @@ msgstr "다리는 구입한 물 위에 세워집니다: 그곳에 지으세요."
 msgid "A broom that sweeps under the fruit trees all night."
 msgstr "밤새 과일나무 아래를 쓰는 빗자루."
 
+msgid "A calm samurai captain; his net never misses."
+msgstr "침착한 사무라이 대장. 그물을 놓친 적이 없어요."
+
 msgid "A chest hidden on the mountain"
 msgstr "산에 숨겨진 상자"
 
@@ -557,6 +566,9 @@ msgstr "염소 한 마리"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "바다 건너 초록 섬. 아직 열리지 않았어요: 나중에."
+
+msgid "A guard: patrols the market by day and catches thieves near them."
+msgstr "경비: 낮에 시장을 순찰하며 근처의 도둑을 잡아요."
 
 msgid "A happy customer"
 msgstr "기쁜 손님"
@@ -692,6 +704,9 @@ msgstr "연못 가장자리"
 
 msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
 msgstr "우선 주문은 공방에 자리를 따로 받아 돈을 내면 더 빨리 만들어집니다. 즉시 완성은 마음 값도 듭니다."
+
+msgid "A quick young ninja who never loses sight of a thief."
+msgstr "도둑을 절대 놓치지 않는 날쌘 젊은 닌자."
 
 msgid "A rabbit"
 msgstr "토끼 한 마리"
@@ -3837,8 +3852,14 @@ msgstr "%s에 열려요"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "%s에서 자라요: 농장에 심고 수확하세요"
 
+msgid "Guard"
+msgstr "경비"
+
 msgid "Guard post"
 msgstr "번소"
+
+msgid "Guards"
+msgstr "경비"
 
 msgid "Gudgeon"
 msgstr "모래무지"
