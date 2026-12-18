@@ -108,6 +108,73 @@ def auto_weights(rig, bodies):
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 
 
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+    return (a + ab * t - p).length
+
+
+def keep_body(rig, bodies, limbs=("arm", "leg")):
+    """D1114 (the owner: "keep their fat body; check every character keeps its body original"): a point keeps its arm
+    or leg weight only when it lies clearly nearer that limb's bones than the body's middle line (hips to neck); above
+    the hip joint no point keeps leg weight. What comes off goes to the body bone at its height (hips, spine, chest),
+    with a soft edge, so arms and legs move only themselves and a round belly or chest keeps its shape."""
+    bones = rig.data.bones
+    need = ("hips", "spine", "chest", "head", "upperarm.l", "upperleg.l")
+    if any(n not in bones for n in need):
+        return 0
+    w = lambda name, end="head": rig.matrix_world @ (bones[name].head_local if end == "head" else bones[name].tail_local)
+    hip_z, spine_z, chest_z, neck_z = (w(n).z for n in ("hips", "spine", "chest", "head"))
+    axis = (Vector((0, 0, hip_z)), Vector((0, 0, neck_z)))
+    chains = {}
+    for side in ("l", "r"):
+        arm = [n + "." + side for n in ("upperarm", "lowerarm", "wrist", "hand")]
+        leg = [n + "." + side for n in ("upperleg", "lowerleg", "foot", "toes")]
+        for kind, names in (("arm", arm), ("leg", leg)):
+            names = [n for n in names if n in bones]
+            pts = [w(n) for n in names] + [w(names[-1], "tail")]
+            chains[(kind, side)] = (names, [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)])
+    upleg_z = w("upperleg.l").z
+    scale = max(rig.matrix_world.to_scale())
+    margin = 0.04 * (w("head").z / max(neck_z, 1e-6)) if neck_z > 0 else 0.04
+    moved = 0
+    for body in bodies:
+        mw = body.matrix_world
+        idx = {g.name: g.index for g in body.vertex_groups}
+        for name in ("hips", "spine", "chest"):
+            if name not in idx:
+                idx[name] = body.vertex_groups.new(name=name).index
+        for v in body.data.vertices:
+            p = mw @ v.co
+            d_body = _seg_dist(p, *axis)
+            to = "hips" if p.z < spine_z else ("spine" if p.z < chest_z else "chest")
+            taken = 0.0
+            for (kind, side), (names, segs) in chains.items():
+                if kind not in limbs:  # ("legs": wide sleeves hanging under the arms stay the arms')
+                    continue
+                gids = [idx[n] for n in names if n in idx]
+                ws = [g for g in v.groups if g.group in gids and g.weight > 0.0]
+                if not ws:
+                    continue
+                d_limb = min(_seg_dist(p, a, b) for a, b in segs)
+                q = d_limb / max(d_body, 1e-6)
+                keep = 1.0 if q < 0.55 else (0.0 if q > 0.85 else (0.85 - q) / 0.3)
+                if kind == "leg":
+                    above = p.z - upleg_z
+                    keep = min(keep, 1.0 if above < -margin else (0.0 if above > margin else (margin - above) / (2 * margin)))
+                if keep >= 0.999:
+                    continue
+                for g in ws:
+                    cut = g.weight * (1.0 - keep)
+                    body.vertex_groups[g.group].add([v.index], g.weight - cut, "REPLACE")
+                    taken += cut
+            if taken > 1e-4:
+                old = next((g.weight for g in v.groups if g.group == idx[to]), 0.0)
+                body.vertex_groups[idx[to]].add([v.index], old + taken, "REPLACE")
+                moved += 1
+    return moved
+
+
 def apply_owners(rig, bodies, owners):
     """The skin inside each painted sphere belongs wholly to its bone; a soft edge blends into its neighbours."""
     done = 0
@@ -359,6 +426,8 @@ def rerig(cid):
     above = head_above_neck(rig, bodies) if fix.get("weights", "auto") == "auto" and fix.get("head_above_neck", True) else 0
     locks = hair_locks(rig, bodies) if fix.get("hair_locks") else 0
     smoothed = smooth_neck(rig, bodies) if fix.get("weights", "auto") == "auto" and fix.get("smooth_neck", True) else 0
+    kb = fix.get("keep_body")  # (D1114: true, or "legs" for a figure whose wide sleeves hang under the arms)
+    kept = keep_body(rig, bodies, ("leg",) if kb == "legs" else ("arm", "leg")) if kb else 0
     owned = apply_owners(rig, bodies, fix.get("owners", []))
     normalise(rig, bodies)
     rig.data.pose_position = "POSE"
@@ -367,7 +436,7 @@ def rerig(cid):
         fix.pop("face_card", None)
         with open(fix_path, "w") as f:
             json.dump(fix, f, indent=1)
-    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "face_card_points": card_points, "hair_lock_vertices": locks, "head_above_neck_vertices": above, "smoothed_vertices": smoothed,
+    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "face_card_points": card_points, "hair_lock_vertices": locks, "head_above_neck_vertices": above, "smoothed_vertices": smoothed, "body_kept_vertices": kept,
                                     "backup": os.path.relpath(backup, ROOT)}))
 
 

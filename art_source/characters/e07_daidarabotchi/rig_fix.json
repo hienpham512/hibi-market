@@ -61,5 +61,6 @@
    ],
    "radius": 0.22
   }
- ]
+ ],
+ "keep_body": true
 }

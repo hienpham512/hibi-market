@@ -11084,3 +11084,18 @@ with owner spheres only (rig_fix.json, no joints; the owner's last files kept ou
   the head.
 So only the arms move with the arms and the round bodies stay round. Checked on the gridded views (skeleton drawn
 over front and side), the weight colours and renders of idle, walk, wave, catch / give_up and pushed_back / sneak.
+
+## D1114 — Daidarabotchi's arms; every market-event character keeps its own body (18 Dec 2026)
+The owner: "Daidara's arms also need to be correct, keep his fat body; check every character keeps its body
+original". Checked all ten two-legged event characters on the gridded views with the skeleton drawn over them:
+- The joints edited in the Character Studio (lowerarm, wrist, hand) of Gonzaemon, Kaze, Nezumi, Koneko,
+  Kitsune-kamen, Mikoshi-nyūdō and Ōgama sat on a line sloping down under their level T-pose arms (the Studio's
+  joints are in the T-pose's space): the arms bent in the wrong places. Those seven built fresh (their joints measured
+  on the arms; the owner's painted faces kept), the owner's rig_fix files kept outside the repo.
+- New re-rig option `keep_body` (rerig_character.py): a point keeps arm or leg weight only when it is clearly nearer
+  that limb's bones than the body's middle line, and nothing above the hip joint keeps leg weight; what comes off goes
+  to the hips, spine or chest at its height. The body is then owned in clean bands and only the limbs move with the
+  limbs: round bellies (Daidarabotchi, Ōgama, the tanuki, Yuki-nyūdō) stay round. On for all ten; Kitsune-kamen
+  uses "legs" (his wide sleeves hang under his arms and must follow them).
+- Daidarabotchi keeps his D1111 arm joints (on his level arms) with keep_body.
+Checked in renders of idle, walk, wave and each group's clips for all ten. Not seen in Godot yet.

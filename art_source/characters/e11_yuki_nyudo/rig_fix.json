@@ -244,5 +244,6 @@
    ],
    "radius": 0.17
   }
- ]
+ ],
+ "keep_body": true
 }
