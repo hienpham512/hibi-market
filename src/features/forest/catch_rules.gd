@@ -14,6 +14,13 @@ const CATCH_FIRST: float = 0.25
 const CATCH_STEP: float = 0.15
 const CATCH_MOST: float = 0.85
 const ESCAPE: float = 0.12
+## D1178 (the owner: "never let the player catch an animal on the first try; lower catch rates; more caves so the
+## animals escape more"): an animal (not a bug) is never caught on its first try, then ANIMAL_FIRST + ANIMAL_STEP a
+## try (at most ANIMAL_MOST), and gets away into a cave ANIMAL_ESCAPE a try after the first.
+const ANIMAL_FIRST: float = 0.15
+const ANIMAL_STEP: float = 0.1
+const ANIMAL_MOST: float = 0.6
+const ANIMAL_ESCAPE: float = 0.2
 ## What a caught animal sells for, by its tier (common … mythic).
 const SELL: Array[int] = [40, 80, 150, 300, 600, 1000]
 ## What it may leave behind when it gets away, by place.
@@ -44,9 +51,12 @@ static func is_chased(_state: GameState, spot: String) -> bool:
 	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) in ["animal", "critter"]
 
 
-## The chance a try catches it (the `tries` before it, the Gathering skills).
-static func catch_chance(state: GameState, tries: int) -> float:
-	return minf(CATCH_MOST, CATCH_FIRST + CATCH_STEP * tries + MarketRules.skill_bonus(state, "gather_yield") * 0.5)
+## The chance a try catches it (the `tries` before it, the Gathering skills; D1178: an animal never at its first try).
+static func catch_chance(state: GameState, tries: int, animal: bool = false) -> float:
+	var skill: float = MarketRules.skill_bonus(state, "gather_yield") * 0.5
+	if animal:
+		return 0.0 if tries <= 0 else minf(ANIMAL_MOST, ANIMAL_FIRST + ANIMAL_STEP * (tries - 1) + skill)
+	return minf(CATCH_MOST, CATCH_FIRST + CATCH_STEP * tries + skill)
 
 
 func _chase(r: BackendRequest) -> BackendResult:
@@ -69,7 +79,8 @@ func _chase(r: BackendRequest) -> BackendResult:
 	var out := BackendResult.accept("", {"find": String(find.id), "tries": tries + 1})
 	MarketRules.use_tool(game, String(find.tool))  # (D1176, the owner: "each catch costs a use of the tool": every try)
 	out.data["uses_left"] = MarketRules.tool_uses(game, String(find.tool))
-	if roll < catch_chance(game, tries):
+	var animal: bool = find.group != &"critter"
+	if roll < catch_chance(game, tries, animal):
 		var n: int = rng.randi_range(find.amount.x, find.amount.y)
 		game.add_item(find.item, n)
 		var bug: bool = find.group == &"critter"
@@ -82,7 +93,7 @@ func _chase(r: BackendRequest) -> BackendResult:
 		game.record(StringName("find_" + String(find.id)))
 		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier), "bug": bug})
 		return out
-	if tries >= 1 and roll > 1.0 - ESCAPE:
+	if tries >= 1 and roll > 1.0 - (ANIMAL_ESCAPE if animal else ESCAPE):
 		_gone(spot, find)
 		var left: Array = LEFT_BEHIND.get(MarketRules.gather_place(spot), ["wood"])
 		if rng.randf() < 0.5:

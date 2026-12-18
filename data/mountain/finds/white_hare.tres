@@ -6,7 +6,7 @@
 script = ExtResource("1_f")
 id = &"white_hare"
 display_name = "Snowshoe hare"
-group = &"serow"
+group = &"animal"
 tool = &"tool_trap"
 item = &"wool"
 amount = Vector2i(1, 2)

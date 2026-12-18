@@ -6,8 +6,8 @@
 script = ExtResource("1_f")
 id = &"macaque"
 display_name = "Snow monkey"
-group = &"serow"
-tool = &"kuwa"
+group = &"animal"
+tool = &"tool_trap"
 item = &"chestnut"
 amount = Vector2i(1, 2)
 tier = 1

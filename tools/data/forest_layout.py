@@ -13,6 +13,7 @@ Godot metres (x across, z south). Run again after editing the tables:
 """
 import math
 import os
+import sys
 import random
 
 W = "res://assets/models/world/"
@@ -169,6 +170,23 @@ def main():
     GATHER = gather_spots()
     # polish-04 #29: the forest store (Iwao's tools: clearing and gathering) by the way in; last, so every older index stays
     pieces = [(m, "GATHER", x, z, y) for m, x, z, y in GATHER] + DECOR + woods() + [STORE]
+    # D1178 (the owner: "more caves so the animals can escape; the animals appear near the caves"): three caves at the
+    # clearing's edges; the six hare spots (pieces 76–81, their numbers kept) moved to them and two more by each; added
+    # last, so every older piece keeps its number
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cave_spots import pick_caves, spots_by
+    keep = lambda x, z: (abs(x) < PATH_ROOM + 2.0) or (x - LAKE[0]) ** 2 + (z - LAKE[1]) ** 2 < (LAKE[2] + 3.0) ** 2
+    caves = pick_caves(pieces, CLEARING, 3, keep)
+    hare_at = [i for i, p in enumerate(pieces) if p[0] == W + "hare_a.glb"]
+    rest = [p for i, p in enumerate(pieces) if i not in hare_at]
+    taken, near = [], []
+    for c, cave in enumerate(caves):
+        near += spots_by(cave, 4, rest, taken, keep, 70 + c)
+    for k, i in enumerate(hare_at):
+        x, z, y = near[k]
+        pieces[i] = (W + "hare_a.glb", "GATHER", x, z, y)
+    pieces += [(W + "cave_a.glb", "DECORATION", x, z, y) for x, z, y in caves]
+    pieces += [(W + "hare_a.glb", "GATHER", x, z, y) for x, z, y in near[len(hare_at):]]
     paths = []
     for p in pieces:
         if p[0] not in paths:
@@ -190,7 +208,7 @@ def main():
     os.makedirs("data/forest", exist_ok=True)
     open("data/forest/forest_base.tres", "w", encoding="utf-8").write("\n".join(lines))
     write_terrain()
-    print(len(GATHER), "gathering spots,", len(pieces), "pieces")
+    print(len(GATHER), "gathering spots,", len(pieces), "pieces; caves", caves)
 
 
 if __name__ == "__main__":

@@ -11725,3 +11725,19 @@ buildings by the shrine untouchable"; a screenshot: "the giant may come tonight 
 - Guardian level 3: no building in its circle is smashed (level_hits 2 / 3 / 0; D1164's 6 hits undone); the tip says so.
 - MarketRules.hour_of now counts the player's moved clock (time_shift), as day_start and the HUD do: the giant's
   window read 5 hours early on a moved clock (14:15 for 19:15), and the giant's dusk and the thieves' hours with it.
+
+## D1178 — One animal per spot, caves, harder catches, animals that keep moving (18 Dec 2026)
+The owner: "two bunnies next to each other: hover one, the other lights up; catch one, the other goes too"; "never
+let the player catch an animal on the first try; they keep moving and running"; "I put in a lot of animal models, why
+don't I see many?"; "lower catch rates; more caves in the forest and the mountain so the animals escape more; the
+animals appear near the caves".
+- The twin was the spot's own still hare (its "Rig" node) left showing beside the find's live animal: the spot's model
+  is now hidden whole (everything but what the game adds), so one animal, which moves.
+- Caves: three in the forest and three on the mountain (tools/data/cave_spots.py, picked with room at the edges, used by
+  forest_layout.py and mountain_layout.py; added last so every saved spot keeps its number). The forest's six hare
+  spots moved in front of its caves, with two more by each (12); the mountain has three wild-animal spots by each (9).
+  An animal that gets away runs into the nearest cave (either place).
+- More of the animal models seen: the mountain's boar piglet, macaque and white hare are chased with the trap now
+  (group "animal"; the serow stays calmed with feed), and there are twice the forest spots.
+- Catching: an animal is never caught on its first try; then 15 % + 10 % a try (at most 60 %); it escapes 20 % a try
+  after the first (bugs as before). Wild animals dash now and then (×3.5) as they roam.

@@ -11,6 +11,7 @@ Godot metres (x across, z south). Run again after editing the tables:
   python3 tools/data/mountain_layout.py
 """
 import os
+import sys
 import random
 
 W = "res://assets/models/world/"
@@ -124,6 +125,18 @@ bounds = Rect2(-50, -40, 100, 78)
 def main():
     gather = gather_spots()
     pieces = [(m, "GATHER", x, z, y) for m, x, z, y in gather] + DECOR + scenery(gather)
+    # D1178 (the owner: "more caves in the mountain; the animals appear near the caves, run and escape into them"):
+    # three caves, three wild-animal spots (the trap: boars, white hares, macaques) by each; added last, so every older
+    # piece keeps its number
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cave_spots import pick_caves, spots_by
+    keep = lambda x, z: abs(x) < PATH_ROOM + 2.0 or (x + 14.0) ** 2 + (z - 6.0) ** 2 < 8.0 ** 2  # (the path; the old cave)
+    caves = pick_caves(pieces, TERRACE, 3, keep)
+    taken, near = [], []
+    for c, cave in enumerate(caves):
+        near += spots_by(cave, 3, pieces, taken, keep, 90 + c)
+    pieces += [(W + "cave_a.glb", "DECORATION", x, z, y) for x, z, y in caves]
+    pieces += [(W + "hare_a.glb", "GATHER", x, z, y) for x, z, y in near]
     paths = []
     for p in pieces:
         if p[0] not in paths:

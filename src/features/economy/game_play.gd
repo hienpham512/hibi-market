@@ -9006,11 +9006,8 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 			to = landing[0]
 			node.set_meta(&"bug_host", landing[1])
 			_marker(node, "", 0.0, "")  # (the first tree's bug picture goes)
-	elif away and p.place_id == &"mountain" and WILD_SITES.has(&"mountain"):  # (into the cave's mouth)
-		var mouth: Vector2 = WILD_SITES[&"mountain"][0]
-		to = p.to_global(Vector3(mouth.x, 0.0, mouth.y))
-		if Vector2(to.x - from.x, to.z - from.z).length() > 45.0:
-			to = from + off.rotated(Vector3.UP, randf_range(-0.6, 0.6)) * 14.0
+	elif away and _cave_near(p, from) != Vector3.INF:  # (D1178: into the nearest cave's mouth, forest or mountain)
+		to = _cave_near(p, from)
 	else:
 		var a: float = randf_range(-0.9, 0.9)  # (away from the player, a little to one side)
 		to = from + off.rotated(Vector3.UP, a) * (randf_range(4.5, 7.0) if not away else 14.0)
@@ -9148,6 +9145,29 @@ func _dust(p: PlaceBase, at: Vector3) -> void:
 	for i: int in 5:
 		var a: float = i * TAU / 5.0
 		p.float_text(at + Vector3(cos(a) * 0.3, 0.2, sin(a) * 0.3), "·", Color(0.78, 0.7, 0.56, 0.8))
+
+
+## D1178: the mouth of the cave nearest `from` (global; the layout's caves and the mountain's old one), within 45 m;
+## INF if none.
+func _cave_near(p: PlaceBase, from: Vector3) -> Vector3:
+	var best := Vector3.INF
+	var best_d: float = 45.0
+	var mouths: Array[Vector3] = []
+	if p.layout != null:
+		for i: int in p.layout.pieces.size():
+			var piece: PlacePiece = p.layout.pieces[i]
+			if piece.model != null and piece.model.resource_path.ends_with("cave_a.glb") and i < p.piece_nodes.size() and p.piece_nodes[i] != null:
+				var n: Node3D = p.piece_nodes[i]
+				mouths.append(n.global_position + n.global_basis.z.normalized() * 1.2)  # (just inside its front)
+	if p.place_id == &"mountain" and WILD_SITES.has(&"mountain"):
+		var m: Vector2 = WILD_SITES[&"mountain"][0]
+		mouths.append(p.to_global(Vector3(m.x, 0.0, m.y)))
+	for at: Vector3 in mouths:
+		var d: float = Vector2(at.x - from.x, at.z - from.z).length()
+		if d < best_d:
+			best_d = d
+			best = at
+	return best
 
 
 ## D1177: [where it lands, that tree's node] for a bug sitting on `host` (its own tree `own`), or [] if no tree near.
@@ -10611,10 +10631,16 @@ func _live_at(p: PlaceBase, node: Node3D, find: ForestFindData, piece: PlacePiec
 	_add_motion(p, live, live, roam)
 
 
+## D1178 (the owner: "two bunnies side by side: hover one, both light up; catch one, both go"): the spot's own model
+## (a skinned hare's "Rig" too) hidden whole while the find's own animal is shown: everything but what the game adds.
+const _OWN_KEEP: Array[String] = ["Live", "Bug", "ToolHint", "Trail", "NetSwing"]
+
+
 func _show_own(node: Node3D, on: bool) -> void:
 	for c: Node in node.get_children():
-		if c is VisualInstance3D or (c is Node3D and String(c.name).begins_with("Anim")) or (c is Node3D and String(c.name) == "Body"):
-			(c as Node3D).visible = on
+		if not c is Node3D or String(c.name) in _OWN_KEEP or c is Sprite3D or c is Label3D or c is VisibleOnScreenNotifier3D:
+			continue
+		(c as Node3D).visible = on
 
 
 func _add_motion(p: PlaceBase, model: Node3D, holder: Node, roam: float) -> void:

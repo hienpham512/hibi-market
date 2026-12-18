@@ -21,6 +21,7 @@ var walk_speed: float = 0.5
 ## D1176 (the owner: "the animals in the forest and the mountain keep moving, never standing still, until caught"):
 ## a wild one wanders on from spot to spot with only short looks about, and never naps.
 var restless: bool = false
+var _sprint: float = 1.0  # (D1178: a restless one sometimes dashes to its next spot: ×3.5)
 ## D1055 (the owner: "in the forest and on the mountain the animals move about, not just stand; never through each
 ## other; caught one by one, they run (not teleport), into a cave means it got away; a bug jumps to another tree"):
 ## how far from the camera it still moves (wild animals: the whole view), and the run and flight the chase uses.
@@ -160,10 +161,10 @@ func _act(moving: bool, delta: float) -> void:
 	var want: StringName = &"walk"
 	var speed: float = 1.0
 	if moving:
-		var pace: float = _run_speed if _run_to != Vector3.INF else walk_speed
+		var pace: float = _run_speed if _run_to != Vector3.INF else walk_speed * (_sprint if restless else 1.0)
 		if character != null and "speed" in character:
 			pace = float(character.get("speed"))
-		speed = clampf(pace / WALK_SPEED_AT_1, 0.6, 2.2 if _run_to == Vector3.INF else 4.0)
+		speed = clampf(pace / WALK_SPEED_AT_1, 0.6, 2.2 if _run_to == Vector3.INF and _sprint <= 1.0 else 4.0)
 	else:
 		_left -= delta
 		if _left <= 0.0:
@@ -184,7 +185,8 @@ func _roam(delta: float) -> bool:
 		_state = &"look" if not restless or randf() < 0.6 else &"eat"
 		_left = randf_range(2.0, 6.0) if not restless else randf_range(0.4, 1.3)
 		return false
-	var step: Vector3 = to.normalized() * minf(walk_speed * delta, to.length())
+	var pace: float = walk_speed * (_sprint if restless else 1.0)  # (D1178: now and then a dash)
+	var step: Vector3 = to.normalized() * minf(pace * delta, to.length())
 	var p: Vector3 = at + step
 	if ground.is_valid():
 		p.y = float(ground.call(p.x, p.z))
@@ -298,6 +300,7 @@ func _pick_state() -> void:
 			if not _crowded(_target):
 				break
 		_state = &"walk"
+		_sprint = 3.5 if restless and randf() < 0.3 else 1.0
 		return
 	_state = STATES[randi() % STATES.size()]
 	if roam > 0.0 and _state == &"sleep" and (restless or randf() < 0.6):  # (D1061: a wild one in the open rarely naps)
