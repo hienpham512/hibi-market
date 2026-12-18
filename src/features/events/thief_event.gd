@@ -279,7 +279,7 @@ func _away_theft(market: MarketBase) -> void:
 	var k: ThiefData = ThiefRules.kind_of(String(r.data.kind))
 	var where: String = String(play._place_names().get(store, tr("a stall")))
 	play.notify("thief", tr("A thief is stealing from %s! Go to the market and catch them!") % where, func() -> void: _go_to_thief())
-	play._sound(&"knock")
+	play._sound(&"thief_alert")  # (D1137)
 	var by: Array[String] = ThiefRules.covering_guards(game, store)
 	if k != null and by.size() >= (2 if k.needs_two_guards else 1):
 		await get_tree().create_timer(AWAY_GUARD_SECONDS).timeout
@@ -422,7 +422,7 @@ func _steal() -> void:
 		_alarm_time = 0.0
 	var where: String = String(play._place_names().get(String(slot.id), tr(slot.display_name)))
 	play.notify("thief", tr("A thief is stealing from %s! Catch them!") % where, func() -> void: _go_to_thief())
-	play._sound(&"knock")
+	play._sound(&"thief_alert")  # (D1137)
 	_chase_time = 0.0
 	_set_phase(Phase.CHASE)
 	_run_on()
@@ -640,7 +640,8 @@ func _caught() -> void:
 	thief.walk(PackedVector3Array())
 	thief.play_action(&"give_up")
 	_drop_bag()
-	play._sound(&"fanfare")
+	play._sound(&"thief_giveup")  # (D1137: the comic give-up, then the catch's fanfare)
+	Later.after(self, 1.2).connect(func() -> void: play._sound(&"fanfare"))
 	play.notify("thief", tr("You caught the %s!") % tr(kind.display_name))
 	_bag_card(String((r.data.bag as Dictionary).id), tr(kind.display_name))
 
@@ -658,7 +659,8 @@ func _caught_by(by: Array) -> void:
 	patrol.call(&"caught", _market(), by, thief.position)
 	thief.play_action(&"give_up")
 	_drop_bag()
-	play._sound(&"fanfare")
+	play._sound(&"thief_giveup")  # (D1137: the comic give-up, then the catch's fanfare)
+	Later.after(self, 1.2).connect(func() -> void: play._sound(&"fanfare"))
 	_told_bag_at_post(by, r.data.bag as Dictionary, kind)
 
 

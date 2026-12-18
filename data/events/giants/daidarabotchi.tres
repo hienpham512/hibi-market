@@ -22,3 +22,5 @@ reward_rolls = 2
 loss_share = Vector2(0.05, 0.1)
 loss_stalls = 3
 weaknesses = PackedStringArray("temple", "shrine")
+happy_actions = PackedStringArray("sit_ground", "eat", "wave")
+bow_action = &"bow"

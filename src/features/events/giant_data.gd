@@ -51,3 +51,14 @@ extends Resource
 @export var grow_to: float = 1.0
 @export var freeze_seconds: int = 0
 @export var float_m: float = 0.0
+
+## D1137: its moves and sounds. When fed full, these clips one after another (happy_seconds each); its bow (a defended
+## town); its pose in the middle (Umibōzu reaching for the fish stall, Bakekujira looking down); what it does when a
+## defence stops it (Yuki-nyūdō flinching from the heat); how it goes: "fade", "sink" (back into the water), "melt"
+## (into snow), "rise" (up to the moon). Its sounds are res://assets/audio/sfx/events/<id>_warn, _move, _happy, _leave.
+@export var happy_actions: PackedStringArray = ["eat", "wave"]
+@export var happy_seconds: float = 1.6
+@export var bow_action: StringName = &"wave"
+@export var centre_action: StringName = &"look_around"
+@export var stun_action: StringName = &"look_around"
+@export var leave_style: StringName = &"fade"

@@ -23,3 +23,7 @@ never_loss = true
 float_m = 6.0
 reward_rolls = 3
 weaknesses = PackedStringArray()
+happy_actions = PackedStringArray("happy_spin", "look_down")
+happy_seconds = 2.2
+centre_action = &"look_down"
+leave_style = &"rise"

@@ -20,3 +20,7 @@ rewards = Array[Dictionary]([{"kind": "rare_seed", "min": 1, "max": 2, "weight":
 freeze_seconds = 180
 reward_rolls = 2
 weaknesses = PackedStringArray("brazier", "temple")
+happy_actions = PackedStringArray("eat", "bow")
+bow_action = &"bow"
+stun_action = &"flinch"
+leave_style = &"melt"

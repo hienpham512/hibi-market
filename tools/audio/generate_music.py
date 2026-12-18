@@ -976,7 +976,288 @@ def write_night():
         write_wav(os.path.join(NIGHT_DIR, "frog_%d.wav" % (k + 1)), reverb(night_frog(400 + k), 1.0, 0.18))
 
 
+# --- D1137: the market events' sounds (docs/requests/market-event-01.md Phase 5) ----------------------------------------
+# The request: "thief alert jingle, comic give-up sound, throw whoosh, happy munch, temple bell, plus each giant's own
+# warning, movement, happy and leaving sounds (footsteps and rumble; robe swish; waves; croaks and splats; icy wind and
+# crunching snow; whale song)". Instruments and noises only (no voices: the owner turned processed voices down), on
+# Rural Morning's C pentatonic where pitched (D553). Written to assets/audio/sfx/events/<id>.wav.
+EVENTS_DIR = "assets/audio/sfx/events"
+
+
+def _noise(n, seed):
+    return np.random.default_rng(seed).uniform(-1, 1, n)
+
+
+def _sweep_noise(seconds, lo, hi, seed, up=True):
+    """Noise whose brightness glides (a whoosh, a wave): a one-pole low-pass whose cut moves from lo to hi."""
+    n = int(seconds * RATE)
+    x = _noise(n, seed)
+    cut = np.linspace(lo, hi, n) if up else np.linspace(hi, lo, n)
+    out = np.zeros(n)
+    y = 0.0
+    for i in range(n):
+        y += cut[i] * (x[i] - y)
+        out[i] = y
+    return out
+
+
+def _glide(f0, f1, seconds, harm=((1, 1.0),)):
+    t = t_axis(seconds)
+    f = np.linspace(f0, f1, len(t))
+    ph = 2 * np.pi * np.cumsum(f) / RATE
+    return sum(a * np.sin(r * ph) for r, a in harm)
+
+
+def _place(out, x, at, gain=1.0):
+    i = int(at * RATE)
+    out[i:i + len(x)] += x[: max(0, len(out) - i)] * gain
+    return out
+
+
+def ev_thief_alert():  # (hyoshigi twice and a quick little bell trill: "a thief!")
+    out = np.zeros(int(1.2 * RATE))
+    for k, at in enumerate((0.0, 0.12, 0.42, 0.54)):
+        t = t_axis(0.1)
+        clap = (np.sin(2 * np.pi * 1318.5 * t) + 0.6 * np.sin(2 * np.pi * 2637.0 * t)) * np.exp(-t * 70)
+        _place(out, clap, at, 0.45)
+    for k, m in enumerate((84, 88, 84, 88, 91)):
+        _place(out, bell(hz(m), 0.35, 0.5), 0.2 + k * 0.05, 0.35)
+    return out
+
+
+def ev_thief_giveup():  # (comic: a shamisen slide falling, a little bump, a sigh of flute)
+    out = np.zeros(int(1.4 * RATE))
+    slide = _glide(hz(79), hz(67), 0.55, ((1, 1.0), (2, 0.5), (3, 0.25))) * np.exp(-t_axis(0.55) * 2.5)
+    _place(out, slide, 0.0, 0.4)
+    t = t_axis(0.2)
+    _place(out, np.sin(2 * np.pi * (140 + 80 * np.exp(-t * 30)) * t) * np.exp(-t * 18), 0.58, 0.6)
+    _place(out, flute(hz(67), 0.45, 0.6, "shakuhachi") * np.linspace(1, 0.2, len(flute(hz(67), 0.45, 0.6, "shakuhachi"))), 0.8, 0.35)
+    return out
+
+
+def ev_throw():  # (a short whoosh)
+    x = _sweep_noise(0.35, 0.03, 0.4, 1201) * np.sin(np.pi * t_axis(0.35) / 0.35) ** 1.5
+    return x * 0.6
+
+
+def ev_munch():  # (happy munching: three soft crunches and a warm "mm" on G)
+    out = np.zeros(int(0.9 * RATE))
+    for k in range(3):
+        c = _lowpass(_noise(int(0.08 * RATE), 1210 + k), 0.4) * np.exp(-t_axis(0.08) * 40)
+        _place(out, c, k * 0.16, 0.6)
+    mm = np.sin(2 * np.pi * 196.0 * t_axis(0.45)) * np.sin(np.pi * t_axis(0.45) / 0.45) * 0.25
+    return _place(out, mm, 0.42)
+
+
+def ev_temple_bell():  # (the temple's bonshō: a deep strike ringing long, a soft beat in it)
+    t = t_axis(4.5)
+    tone = sum(a * np.sin(2 * np.pi * 98.0 * r * t + 0.6 * np.sin(2 * np.pi * 1.6 * t)) * np.exp(-t * dcy)
+               for r, a, dcy in ((1, 1.0, 0.5), (2.0, 0.5, 0.8), (2.76, 0.35, 1.0), (5.2, 0.15, 1.8)))
+    strike = _lowpass(_noise(len(t), 1220), 0.2) * np.exp(-t * 30) * 0.5
+    return (tone * np.minimum(1, t * 200) + strike) * 0.4
+
+
+def _footstep(seed, f=55.0, dust=0.3):  # (a heavy foot: a deep thump and a rumble of earth)
+    t = t_axis(0.7)
+    thump = np.sin(2 * np.pi * (f + 40 * np.exp(-t * 20)) * t) * np.exp(-t * 7)
+    rumble = _lowpass(_noise(len(t), seed), 0.05) * np.exp(-t * 4) * dust
+    return thump + rumble
+
+
+def _wave(seconds, seed, peak=0.4):  # (a wave: noise swelling bright, then falling back)
+    up = _sweep_noise(seconds * 0.45, 0.01, 0.25, seed)
+    down = _sweep_noise(seconds * 0.55, 0.01, 0.25, seed + 1, up=False)
+    x = np.concatenate([up * np.linspace(0, 1, len(up)), down * np.linspace(1, 0, len(down))])
+    return x * peak * 2
+
+
+def _croak(f, seconds, seed, rise=0.15):  # (a big toad's croak: a low buzzy tone in pulses)
+    t = t_axis(seconds)
+    pitch = f * (1 + rise * t / seconds)
+    ph = 2 * np.pi * np.cumsum(pitch) / RATE
+    tone = np.sin(ph) + 0.7 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph) + 0.25 * np.sin(5 * ph)
+    gate = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t))
+    return tone * gate * np.sin(np.pi * t / seconds) ** 0.5
+
+
+def _icy_wind(seconds, seed):  # (a cold wind: a high whistle wavering over hiss)
+    t = t_axis(seconds)
+    hiss = _sweep_noise(seconds, 0.1, 0.35, seed) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * t))
+    whistle = np.sin(2 * np.pi * (1400 + 220 * np.sin(2 * np.pi * 0.7 * t)) * t) * 0.12
+    return (hiss * 0.5 + whistle) * np.sin(np.pi * t / seconds) ** 0.8
+
+
+def _crunch(seed):  # (feet in snow)
+    t = t_axis(0.3)
+    return _lowpass(_noise(len(t), seed), 0.5) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 60 * t))) * np.exp(-t * 12)
+
+
+def _whale(f0, f1, seconds):  # (whale song: a slow glide with soft overtones)
+    x = _glide(f0, f1, seconds, ((1, 1.0), (2, 0.35), (3, 0.15)))
+    t = t_axis(seconds)
+    return x * np.sin(np.pi * t / seconds) ** 1.2 * (1 + 0.15 * np.sin(2 * np.pi * 5 * t))
+
+
+def ev_daidarabotchi_warn():
+    out = np.zeros(int(3.0 * RATE))
+    for k in range(3):
+        _place(out, _footstep(1300 + k, 45, 0.5), k * 0.9, 0.5 + k * 0.15)
+    return reverb(out, 2.0, 0.3)
+
+
+def ev_daidarabotchi_move():
+    return _footstep(1310, 50, 0.4) * 0.7
+
+
+def ev_daidarabotchi_happy():  # (a warm low koto chord, then a high C bell)
+    out = np.zeros(int(2.2 * RATE))
+    for k, m in enumerate((48, 55, 60, 64)):
+        _place(out, koto(hz(m), 1.4, 0.8), k * 0.06, 0.5)
+    return _place(out, bell(hz(84), 1.2, 0.6), 0.5, 0.4)
+
+
+def ev_daidarabotchi_leave():
+    t = t_axis(3.0)
+    gong = sum(a * np.sin(2 * np.pi * 65.4 * r * t) * np.exp(-t * d) for r, a, d in ((1, 1, 0.8), (1.5, 0.5, 1.0), (2.3, 0.3, 1.4)))
+    return gong * np.minimum(1, t * 8) * 0.5
+
+
+def ev_mikoshi_nyudo_warn():  # (a rin bowl over a long robe swish)
+    out = np.zeros(int(3.0 * RATE))
+    _place(out, _sweep_noise(1.2, 0.02, 0.12, 1320) * np.sin(np.pi * t_axis(1.2) / 1.2), 0.0, 0.5)
+    t = t_axis(2.4)
+    rin = sum(a * np.sin(2 * np.pi * 784.0 * r * t) * np.exp(-t * d) for r, a, d in ((1, 1.0, 1.0), (2.71, 0.4, 1.6)))
+    return _place(out, rin * 0.3, 0.5)
+
+
+def ev_mikoshi_nyudo_move():
+    return _sweep_noise(0.6, 0.02, 0.1, 1321) * np.sin(np.pi * t_axis(0.6) / 0.6) * 0.5
+
+
+def ev_mikoshi_nyudo_happy():
+    out = np.zeros(int(2.0 * RATE))
+    for k, m in enumerate((72, 74, 76, 79)):
+        _place(out, flute(hz(m), 0.3, 0.7, "shakuhachi"), k * 0.25, 0.4)
+    return out
+
+
+def ev_mikoshi_nyudo_leave():
+    f = flute(hz(67), 1.6, 0.7, "shakuhachi")
+    return f * np.linspace(1, 0, len(f)) * 0.5
+
+
+def ev_umibozu_warn():
+    out = np.zeros(int(3.2 * RATE))
+    _place(out, _wave(2.4, 1330, 0.5), 0.0)
+    return _place(out, _footstep(1331, 40, 0.2) * 0.4, 1.0)
+
+
+def ev_umibozu_move():
+    return _wave(0.9, 1332, 0.25)
+
+
+def ev_umibozu_happy():  # (bubbles rising and a bell)
+    out = np.zeros(int(1.8 * RATE))
+    rng = np.random.default_rng(1333)
+    for k in range(7):
+        b = _glide(rng.uniform(500, 700), rng.uniform(900, 1300), 0.08) * np.sin(np.pi * t_axis(0.08) / 0.08)
+        _place(out, b, k * 0.09, 0.25)
+    return _place(out, bell(hz(79), 1.0, 0.6), 0.7, 0.35)
+
+
+def ev_umibozu_leave():
+    return _wave(2.6, 1334, 0.5)
+
+
+def ev_ogama_warn():
+    out = np.zeros(int(2.4 * RATE))
+    _place(out, _croak(85, 0.6, 1340), 0.0, 0.5)
+    return _place(out, _croak(80, 0.8, 1341), 0.9, 0.55)
+
+
+def ev_ogama_move():  # (a splat landing)
+    t = t_axis(0.4)
+    thud = np.sin(2 * np.pi * (70 + 60 * np.exp(-t * 25)) * t) * np.exp(-t * 10)
+    splash = _lowpass(_noise(len(t), 1342), 0.6) * np.exp(-t * 14) * 0.5
+    return (thud + splash) * 0.6
+
+
+def ev_ogama_happy():
+    out = np.zeros(int(1.8 * RATE))
+    for k, f in enumerate((110, 130, 165)):
+        _place(out, _croak(f, 0.3, 1343 + k, 0.3), k * 0.4, 0.4)
+    return out
+
+
+def ev_ogama_leave():
+    out = np.zeros(int(2.0 * RATE))
+    for k in range(3):
+        _place(out, ev_ogama_move(), k * 0.6, 0.7 - k * 0.2)
+    return out
+
+
+def ev_yuki_nyudo_warn():
+    return _icy_wind(3.0, 1350) * 0.7
+
+
+def ev_yuki_nyudo_move():
+    out = np.zeros(int(0.7 * RATE))
+    _place(out, _crunch(1351), 0.0, 0.5)
+    return _place(out, _crunch(1352), 0.25, 0.4)
+
+
+def ev_yuki_nyudo_happy():  # (ice chimes)
+    out = np.zeros(int(2.0 * RATE))
+    rng = np.random.default_rng(1353)
+    for k in range(5):
+        _place(out, bell(float(rng.choice([2093, 2349, 2637, 3136, 3520])), 1.2, 0.5), k * 0.12, 0.3)
+    return out
+
+
+def ev_yuki_nyudo_leave():
+    out = _icy_wind(2.6, 1354) * 0.6
+    return _place(out, _crunch(1355), 0.4, 0.5)
+
+
+def ev_bakekujira_warn():
+    return reverb(_whale(hz(43), hz(50), 2.6) * 0.5, 2.4, 0.35)
+
+
+def ev_bakekujira_move():
+    return _whale(hz(38), hz(36), 1.6) * 0.3
+
+
+def ev_bakekujira_happy():
+    out = reverb(_whale(hz(48), hz(60), 1.8) * 0.45, 2.0, 0.3)
+    out = np.concatenate([out, np.zeros(int(0.6 * RATE))])
+    rng = np.random.default_rng(1360)
+    for k in range(4):
+        _place(out, bell(float(rng.choice([1568, 2093, 2637])), 1.0, 0.4), 0.8 + k * 0.15, 0.25)
+    return out
+
+
+def ev_bakekujira_leave():
+    return reverb(_whale(hz(55), hz(67), 3.0) * 0.45, 2.4, 0.35)
+
+
+EVENTS = {"thief_alert": (ev_thief_alert, 1.2), "thief_giveup": (ev_thief_giveup, 1.4), "throw": (ev_throw, 0.35),
+          "munch": (ev_munch, 0.9), "temple_bell": (ev_temple_bell, 4.5)}
+for _g in ("daidarabotchi", "mikoshi_nyudo", "umibozu", "ogama", "yuki_nyudo", "bakekujira"):
+    for _k, _ln in (("warn", 3.2), ("move", 1.6), ("happy", 2.6), ("leave", 3.4)):
+        EVENTS["%s_%s" % (_g, _k)] = (globals()["ev_%s_%s" % (_g, _k)], _ln)
+
+
+def write_events(names=None):
+    for name, (make, length) in EVENTS.items():
+        if not names or name in names:
+            x = make()
+            write_wav(os.path.join(EVENTS_DIR, name + ".wav"), _trim(x, min(length, len(x) / RATE)))
+
+
 def main(names):
+    if names[:1] == ["events"]:  # (D1137: only the events' sounds)
+        write_events(names[1:])
+        return
     for name, (make, length) in SFX.items():
         if not names or name in names or "sfx" in names:
             write_wav(os.path.join(SFX_DIR, name + ".wav"), _trim(make(), length))

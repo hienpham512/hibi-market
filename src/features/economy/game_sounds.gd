@@ -8,7 +8,9 @@ const RATE: int = 22050
 const SFX_DIR: String = "res://assets/audio/sfx/"
 ## Per-sound volume (dB): a click stays soft, the big moments a little louder.
 const VOLUME_DB: Dictionary = {&"click": -10.0, &"knock": -4.0, &"coin": -3.0, &"pop": -3.0, &"legendary": 1.0,
-	&"harvest": -7.0, &"make": -7.0}  # (D621, the owner: "harvest and making: lighter, softer")
+	&"harvest": -7.0, &"make": -7.0, &"throw": -6.0, &"munch": -4.0, &"temple_bell": 0.0}
+## D1137: a giant's footsteps, swishes and splats every second or so: soft.
+const MOVE_DB: float = -11.0  # (D621, the owner: "harvest and making: lighter, softer")
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
 var _next: int = 0
@@ -29,6 +31,14 @@ func _ready() -> void:
 		var path: String = SFX_DIR + String(id) + ".wav"
 		if ResourceLoader.exists(path):
 			_streams[id] = load(path)
+	# D1137: the market events' sounds (tools/audio/generate_music.py events): each file in sfx/events by its name
+	for file: String in ResourceLoader.list_directory(SFX_DIR + "events"):
+		if file.ends_with(".wav") or file.ends_with(".wav.import"):
+			var id2 := StringName(file.trim_suffix(".import").trim_suffix(".wav"))
+			if not _streams.has(id2):
+				var st: AudioStream = load(SFX_DIR + "events/" + file.trim_suffix(".import")) as AudioStream
+				if st != null:
+					_streams[id2] = st
 	for id: StringName in [&"harvest", &"make"]:  # (D621: before their files are imported, the old pop)
 		if not _streams.has(id):
 			_streams[id] = _streams[&"pop"]
@@ -45,7 +55,7 @@ func play(id: StringName) -> void:
 	var p: AudioStreamPlayer = _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = _streams[id]
-	p.volume_db = float(VOLUME_DB.get(id, -2.0))
+	p.volume_db = float(VOLUME_DB.get(id, MOVE_DB if String(id).ends_with("_move") else -2.0))
 	p.play()
 
 

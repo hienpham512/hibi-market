@@ -43,13 +43,13 @@ var _grow: float = 1.0  # (D1128: Mikoshi-nyūdō's height now, times its size)
 var _landed: String = ""  # (D1128: the stall Ōgama hops to)
 var _hopping: bool = false
 var _step_in: float = 0.0  # (heavy footsteps: the camera shakes a little)
-var _ice: Dictionary = {}
+var _ice: Dictionary = {}  # (D1128: store -> its frost sign, while Yuki-nyūdō's freeze lasts)
 var _defs: Array[Dictionary] = []  # (D1131: the defences standing, refreshed each second)
 var _hit: Dictionary = {}  # (defence uids that already stopped it this visit)
 var _stunned_until: float = -1.0
 var _base_pace: float = 1.0
 var _defended: bool = false
-var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)  # (D1128: store -> its frost sign, while Yuki-nyūdō's freeze lasts)
+var _rings: Dictionary = {}  # (build mode: defence uid -> its gold ring)
 
 
 func _process(delta: float) -> void:
@@ -141,7 +141,7 @@ func _dusk_notice(g: GiantData, plan: Dictionary) -> void:
 func _near_notice(g: GiantData) -> void:
 	play.notify("giant", tr("%s is coming soon! Have its favourite goods ready: %s.") % [tr(g.display_name), _liked_words(g)],
 		func() -> void: play.open_storehouse())
-	play._sound(&"bell")
+	play._sound(StringName("%s_warn" % g.id))  # (D1137: its own warning)
 
 
 ## It arrives: the visit starts (giant_come), it walks in from the edge toward the market's middle.
@@ -195,21 +195,28 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	c.position = _edge
 	c.float_height = g.float_m  # (D1128: Bakekujira floats over the town)
 	market.add_child(c)
-	if String(g.behaviour) == "from_sea_targets_fish_stalls":  # (it rises out of the water)
+	if g.leave_style == &"sink":  # (it rises out of the water, its "rise" clip playing: D1137)
 		c.float_height = -cast.height_m * SIZE
+		c.play_action(&"rise")
 		c.create_tween().tween_property(c, "float_height", 0.0, 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if not cast.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(cast))
 	c.add_child(ThiefRules.event_plate(g.display_name, Color(0.5, 0.33, 0.56), "", cast.height_m * SIZE))
 	giant = c
-	if _landed.is_empty():
+	if g.leave_style == &"sink":  # (D1137: it walks once it has risen)
+		var risen := c
+		Later.after(self, 2.4).connect(func() -> void:
+			if giant == risen and is_instance_valid(risen) and phase == Phase.WALK:
+				risen.stop_action()
+				_walk_to(_centre))
+	elif _landed.is_empty():
 		_walk_to(_centre)
 	phase = Phase.WALK
 	_scare_customers(market)
 	_at_centre_since = -1.0
 	_show_bar()
 	play.notify("giant", tr("%s is coming! Customers are running away!") % tr(g.display_name), func() -> void: _look())
-	play._sound(&"knock")
+	play._sound(StringName("%s_warn" % g.id))
 	_look()
 
 
@@ -266,7 +273,14 @@ func _animate(delta: float) -> void:
 		_step_in -= delta
 		if _step_in <= 0.0:
 			_step_in = 1.1 if data.behaviour != &"hops_onto_stalls" else 99.0
-			_shake(0.05)
+			if not giant.waypoints.is_empty():  # (D1137: its own footsteps, swish or slosh, while it walks)
+				_shake(0.05)
+				play._sound(StringName("%s_move" % data.id))
+	elif phase == Phase.WALK and data.float_m > 0.0:  # (the whale's slow hum now and then)
+		_step_in -= delta
+		if _step_in <= 0.0:
+			_step_in = 4.0
+			play._sound(StringName("%s_move" % data.id))
 	if phase == Phase.WALK:
 		if _time < _stunned_until:
 			return
@@ -288,6 +302,7 @@ func _animate(delta: float) -> void:
 				return
 			if _arrived(_centre) and not _hopping:
 				giant.walk(PackedVector3Array())
+				giant.play_action(data.centre_action)  # (D1137: reaching for the fish, looking down…)
 				if not _landed.is_empty():  # (Ōgama sits up on its stall's roof)
 					giant.float_height = 3.0
 				giant.play_action(&"look_around")
@@ -360,10 +375,11 @@ func _throw(id: String) -> void:
 	_thrown[id] = int(_thrown.get(id, 0)) + 1
 	_meter += GiantRules.fill_of(data, id)
 	_fly(id)
-	giant.play_action(&"catch_eat")
+	_pause_for(&"catch_eat", 1.1)  # (D1137: it stops to catch and eat it)
+	play._sound(&"throw")  # (D1137: a whoosh, then it munches as it catches)
+	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
 	if not _landed.is_empty() and phase == Phase.CENTRE:  # (Ōgama sat on its stall: it stays, patience anew)
 		_at_centre_since = _time
-		play._sound(&"pop")
 		_refresh_bar()
 		if _meter >= float(play.game.giant.get("need", INF)):
 			await _end("full")
@@ -374,10 +390,8 @@ func _throw(id: String) -> void:
 		back = (_edge - _centre)
 	giant.position += back.normalized() * PUSH_BACK * (0.5 if phase == Phase.CENTRE else 1.0)
 	if phase == Phase.CENTRE:
-		_at_centre_since = _time  # (pushed off the middle: its patience starts again)
+		_at_centre_since = _time  # (pushed off the middle: its patience starts again; it walks back after eating)
 		phase = Phase.WALK
-		_walk_to(_centre)
-	play._sound(&"pop")
 	_refresh_bar()
 	if _meter >= float(play.game.giant.get("need", INF)):
 		await _end("full")
@@ -413,7 +427,9 @@ func _feed_all() -> void:
 		_thrown[String(id)] = int(_thrown.get(String(id), 0)) + int(give[id])
 	_meter = meter
 	_fly(String(give.keys()[0]))
-	giant.play_action(&"catch_eat")
+	_pause_for(&"catch_eat", 1.1)
+	play._sound(&"throw")
+	Later.after(self, 0.45).connect(func() -> void: play._sound(&"munch"))
 	_refresh_bar()
 	if _meter >= need:
 		await _end("full")
@@ -460,17 +476,25 @@ func _end(how: String) -> void:
 		"full":
 			phase = Phase.HAPPY
 			giant.walk(PackedVector3Array())
-			giant.play_action(&"eat")
-			play._sound(&"fanfare")
-			_reward_pack(r.data.get("got", []), g_name)
-			await get_tree().create_timer(2.5).timeout
-			if giant != null and is_instance_valid(giant):
-				giant.play_action(&"wave")
-			await get_tree().create_timer(1.5).timeout
+			play._sound(StringName("%s_happy" % data.id))  # (D1137: its own happy sound, its clips one after another)
+			if bar != null and is_instance_valid(bar):  # (the goods are done with: the bar goes, the giant is seen)
+				bar.queue_free()
+				bar = null
+			for act: String in data.happy_actions:
+				if giant == null or not is_instance_valid(giant):
+					break
+				giant.play_action(StringName(act))
+				await get_tree().create_timer(data.happy_seconds).timeout
 			play.notify("giant", tr("%s ate its fill and goes home happy.") % g_name)
+			var got: Array = r.data.get("got", [])  # (its reward once it is gone: its going is seen first, D1137)
+			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got, g_name))
 		"defended":
+			if giant != null and is_instance_valid(giant):
+				giant.play_action(data.bow_action)
+				await get_tree().create_timer(1.6).timeout
 			play.notify("giant", tr("%s saw how well the town is guarded, bowed and went home.") % g_name)
-			_reward_pack(r.data.get("got", []), g_name)
+			var got2: Array = r.data.get("got", [])
+			Later.after(self, 3.0).connect(func() -> void: _reward_pack(got2, g_name))
 		"rampage":
 			var n: int = 0
 			for store: Variant in (r.data.get("lost", {}) as Dictionary):
@@ -494,15 +518,22 @@ func _leave() -> void:
 		giant.create_tween().tween_property(giant, "scale", Vector3.ONE, 0.6)
 		_grow = 1.0
 	phase = Phase.LEAVING
-	_walk_to(_edge)
+	play._sound(StringName("%s_leave" % data.id) if data != null else &"knock")
+	# D1137: how it goes: Umibōzu sinks back into the waves, Yuki-nyūdō melts into snow, Bakekujira rises to the moon,
+	# the others walk away and fade
+	match data.leave_style if data != null else &"fade":
+		&"sink", &"melt", &"rise":
+			giant.walk(PackedVector3Array())
+			_vanish(giant, data.leave_style)
+			giant = null
+			phase = Phase.NONE
+		_:
+			_walk_to(_edge)
 
 
 func _clear() -> void:
 	if giant != null and is_instance_valid(giant):
-		var g := giant
-		var tw := g.create_tween()  # (it fades away as it goes)
-		tw.tween_property(g, "scale", Vector3.ONE * 0.01, 0.8)
-		tw.tween_callback(g.queue_free)
+		_vanish(giant, &"fade")
 	giant = null
 	phase = Phase.NONE
 	if bar != null and is_instance_valid(bar):
@@ -576,6 +607,7 @@ func _hop_toward(to: Vector3) -> void:
 	var land: Vector3 = from + flat.limit_length(4.0)
 	giant.walk(PackedVector3Array())
 	giant.face_point = to
+	giant.play_action(&"hop")  # (D1137: crouch, spring, land: 0.5 s crouched, 0.7 s up)
 	var c := giant
 	var tw := c.create_tween()
 	tw.tween_interval(0.5)
@@ -586,7 +618,7 @@ func _hop_toward(to: Vector3) -> void:
 	tw.tween_callback(func() -> void:
 		_hopping = false
 		_shake(0.09)
-		play._sound(&"knock"))
+		play._sound(StringName("%s_move" % data.id)))
 
 
 ## D1128: Yuki-nyūdō freezes the stalls it passes (giant_freeze): a frost sign over each until it thaws.
@@ -602,6 +634,7 @@ func _freeze_near(market: MarketBase) -> void:
 		_busy = false
 		if not r.accepted:
 			continue
+		_pause_for(&"freeze_breath", 1.8)  # (D1137: it stops to breathe the cold out over the stall)
 		var sign := Label3D.new()
 		sign.text = "氷"
 		sign.font_size = 96
@@ -655,7 +688,7 @@ func _defences_stop() -> bool:
 				_hit[String(e.uid)] = true
 				_stunned_until = _time + def.stun_seconds
 				giant.walk(PackedVector3Array())
-				giant.play_action(&"look_around")
+				giant.play_action(data.stun_action)  # (D1137: Yuki-nyūdō flinches from the heat)
 				play.hud.toast(tr("The %s dazzles %s: it stops a while.") % [tr(def.display_name), tr(data.display_name)])
 				return true
 			factor = minf(factor, def.slow)
@@ -673,7 +706,7 @@ func _ring_bell() -> void:
 	if not r.accepted:
 		_refresh_bell()
 		return
-	play._sound(&"bell")
+	play._sound(&"temple_bell")  # (D1137: the temple's bonshō)
 	_shake(0.08)
 	var away: Vector3 = giant.position - _centre
 	away.y = 0.0
@@ -683,7 +716,7 @@ func _ring_bell() -> void:
 	giant.float_height = data.float_m
 	var to: Vector3 = giant.position + away.normalized() * float(r.data.push)
 	giant.create_tween().tween_property(giant, "position", to, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	giant.play_action(&"look_around")
+	giant.play_action(&"pushed_back")
 	_hopping = false
 	phase = Phase.WALK
 	_stunned_until = _time + float(r.data.stun) + 0.6
@@ -738,3 +771,78 @@ func _show_rings() -> void:
 		ring.position = Vector3(at.x, 0.14, at.y)
 		market.add_child(ring)
 		_rings[uid] = ring
+
+
+## D1137: a giant going for good: "fade" (its own fade, as spirits go), "sink" (its sink clip, down into the water),
+## "melt" (squashed into a heap of snow, a puff of flakes), "rise" (up into the night sky, fading toward the moon).
+func _vanish(c: MarketCharacter, style: StringName) -> void:
+	if c == null or not is_instance_valid(c):
+		return
+	var tw := c.create_tween()
+	match style:
+		&"sink":
+			c.play_action(&"sink")
+			tw.tween_property(c, "float_height", -cast.height_m * SIZE * 1.1, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		&"melt":
+			_snow_puff(c)
+			tw.tween_property(c, "scale", Vector3(1.4, 0.05, 1.4), 2.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		&"rise":
+			c.play_action(&"wave")
+			tw.tween_property(c, "float_height", c.float_height + 28.0, 4.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+			tw.parallel().tween_property(c, "scale", Vector3.ONE * 0.4, 4.5)
+		_:
+			c.leaving = true  # (its own fade out)
+			tw.tween_interval(1.6)
+	tw.tween_callback(c.queue_free)
+
+
+## Yuki-nyūdō's last flakes as it melts: a short burst of snow round its feet.
+func _snow_puff(c: MarketCharacter) -> void:
+	var p := CPUParticles3D.new()
+	p.one_shot = true
+	p.amount = 60
+	p.lifetime = 1.6
+	p.explosiveness = 0.8
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = cast.height_m * SIZE * 0.4
+	p.direction = Vector3.UP
+	p.spread = 70.0
+	p.initial_velocity_min = 1.0
+	p.initial_velocity_max = 3.0
+	p.gravity = Vector3(0, -1.2, 0)
+	p.scale_amount_min = 0.06
+	p.scale_amount_max = 0.14
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.95, 0.97, 1.0)
+	mesh.material = mat
+	p.mesh = mesh
+	var market := _market()
+	if market == null:
+		return
+	market.add_child(p)
+	p.global_position = c.global_position + Vector3(0, cast.height_m * SIZE * 0.4, 0)
+	p.emitting = true
+	Later.after(p, 2.5).connect(p.queue_free)
+
+
+## D1137: it stops a moment to do something (catch, breathe frost), then walks on where it was going (a character on
+## the move always shows its walk, so the clip needs it to stand).
+func _pause_for(act: StringName, seconds: float) -> void:
+	if giant == null or not is_instance_valid(giant):
+		return
+	if phase == Phase.WALK and not _hopping:
+		giant.walk(PackedVector3Array())
+	giant.play_action(act)
+	var g := giant
+	Later.after(self, seconds).connect(func() -> void:
+		if g != giant or not is_instance_valid(g) or _time < _stunned_until:
+			return
+		g.stop_action()
+		if phase == Phase.WALK and _landed.is_empty():
+			_walk_to(_centre)
+		elif phase == Phase.CENTRE:
+			g.play_action(data.centre_action))

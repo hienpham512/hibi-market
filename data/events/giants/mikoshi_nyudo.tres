@@ -20,3 +20,5 @@ rewards = Array[Dictionary]([{"kind": "item", "id": "omamori", "min": 1, "max": 
 grow_to = 1.8
 reward_rolls = 2
 weaknesses = PackedStringArray("temple", "lantern")
+happy_actions = PackedStringArray("sit_ground", "eat", "bow")
+bow_action = &"bow"

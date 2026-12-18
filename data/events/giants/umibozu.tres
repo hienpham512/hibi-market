@@ -21,3 +21,7 @@ needs_sea = true
 loss_family = "fish"
 reward_rolls = 2
 weaknesses = PackedStringArray("shimenawa")
+happy_actions = PackedStringArray("catch_eat", "wave")
+centre_action = &"reach"
+stun_action = &"pushed_back"
+leave_style = &"sink"

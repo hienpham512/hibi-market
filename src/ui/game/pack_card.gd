@@ -83,7 +83,8 @@ func _ready() -> void:
 	var money := HBoxContainer.new()
 	money.alignment = BoxContainer.ALIGNMENT_CENTER
 	money.add_theme_constant_override(&"separation", 28)
-	money.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, UiPanel.TEXT))
+	if coins > 0:  # (D1137: no "0" coins in a pack without money)
+		money.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, UiPanel.TEXT))
 	if kokoro > 0:
 		money.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, UiPanel.TEXT))
 	col.add_child(money)

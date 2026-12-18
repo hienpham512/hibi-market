@@ -20,3 +20,5 @@ rewards = Array[Dictionary]([{"kind": "item", "id": "marimo", "min": 1, "max": 2
 loss_landed = true
 reward_rolls = 2
 weaknesses = PackedStringArray("lantern")
+happy_actions = PackedStringArray("croak", "wave", "croak")
+happy_seconds = 1.4

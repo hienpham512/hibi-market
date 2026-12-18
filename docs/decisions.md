@@ -11398,3 +11398,24 @@ guards), a dark silhouette and "？？？" with the level it comes from until ca
 page per giant (times met, fed full, pushed by the bell, turned away by the defences, rampages; its strongest night;
 the three goods given most; its weaknesses). New counts recorded at a visit's end: giant_strongest_<id>,
 giant_given_<id>_<good>, giant_pushed_<id>. Fixed: a rampage wasn't counted and a defended night counted as one.
+
+## D1137 — The giants' animations and the events' sounds (18 Dec 2026)
+The owner: "continue with the giant sounds and animations" (the request's Phase 5).
+- New clips (tools/blender/giant_clips.py, written into the models in place, every other clip kept): Ōgama hop
+  (crouch, spring, land, matched to the game's 1.2 s hop) and croak (the throat puffing); Yuki-nyūdō freeze_breath,
+  flinch, bow; Mikoshi-nyūdō and Daidarabotchi bow. A tea-drinking clip for Mikoshi-nyūdō folded its sleeve badly in
+  the render and is left out (it sits and eats with its own clips).
+- Each giant's moves are data (GiantData: happy_actions, happy_seconds, bow_action, centre_action, stun_action,
+  leave_style). In the market: it stops to catch each good thrown (then walks on); Umibōzu rises with its rise clip and
+  reaches for the fish stall; Bakekujira looks down; Yuki-nyūdō stops to breathe frost on a stall and flinches from a
+  brazier; the bell pushes with pushed_back; fed full, its clips in turn (Daidarabotchi and Mikoshi-nyūdō sit and eat,
+  then wave or bow; Ōgama croaks and waves; Yuki-nyūdō eats and bows; Umibōzu catches and waves; Bakekujira spins and
+  looks down), the goods bar gone meanwhile; it leaves its own way (walks off and fades; Umibōzu sinks; Yuki-nyūdō
+  melts into a heap of snow with a puff of flakes; Bakekujira rises into the sky), and the reward pack opens after.
+  A defended town: it bows. A pack without money shows no "0" coins.
+- Sounds (tools/audio/generate_music.py events → assets/audio/sfx/events/, instruments and noises only, no voices):
+  thief_alert (hyoshigi and a bell trill), thief_giveup (a falling shamisen slide), throw, munch, temple_bell (a bonshō);
+  each giant's warn, move, happy, leave (footsteps and rumble; robe swish and rin; waves; croaks and splats; icy wind
+  and snow crunch; whale song). GameSounds loads the folder by name; footsteps play soft (−11 dB). Preview:
+  docs/screenshots/events/d1137_sounds_preview.m4a (local). The sound files wait for the owner's listen before commit.
+- Seen in the game (the test copy, nothing saved): every giant's whole visit (tools/smoke/d1137_giant_visit.gd).
