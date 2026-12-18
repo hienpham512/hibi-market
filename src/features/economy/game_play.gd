@@ -1771,6 +1771,21 @@ func _farm_nearest(p: PlaceBase) -> Dictionary:
 				fd = d0
 				fbest = {"kind": "helper", "id": String(id), "node": c, "d": d0}
 		return fbest
+	if p is MarketBase and held.is_empty():  # (D1125, the owner: "the guards clickable like the customers and helpers")
+		var gbest: Dictionary = {}
+		var gd: float = INF
+		var ev: Node = get_node_or_null(^"ThiefEvent")
+		var patrol: Variant = ev.get(&"patrol") if ev != null else null
+		var crew: Dictionary = (patrol as Object).get(&"guards") if patrol != null else {}
+		for id: Variant in crew:
+			var c := crew[id] as Node3D
+			if c == null or not is_instance_valid(c) or not c.is_visible_in_tree():
+				continue
+			var d1: float = _body_hit(c)
+			if d1 < gd:
+				gd = d1
+				gbest = {"kind": "helper", "id": String(id), "node": c, "d": d1}
+		return gbest
 	if not (p is FarmBase) or (p as FarmBase).life == null or not (held.is_empty() or held.begins_with("feed:") or held == "basket"):
 		return {}
 	var f := p as FarmBase
@@ -2169,7 +2184,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				open_waters()
 			return
 	# (D403: the pet, helper, animal or free tree only when it is nearer than the field, plant or building behind it)
-	var near: Dictionary = _farm_nearest(p) if (farm_here != null or p is ForestBase) and point != Vector3.INF else {}
+	var near: Dictionary = _farm_nearest(p) if (farm_here != null or p is ForestBase or p is MarketBase) and point != Vector3.INF else {}
 	if not near.is_empty() and (hit.is_empty() or float(near.d) <= float(hit.get("d", INF))):
 		match String(near.kind):
 			"pet":
@@ -11519,7 +11534,8 @@ func open_helper_info(who: String) -> void:
 		return
 	var w := CatalogWindow.new()
 	w.title = game.staff_name(who)  # (D406: "Hōki 2" for the second)
-	w.tabs.append(["person", tr("Helper"), func(win: CatalogWindow) -> void: _fill_helper_info(win, who)])
+	var guard: bool = d.role == StaffData.Role.GUARD  # (D1125: a guard's card, from a click on them in the market)
+	w.tabs.append(["guard" if guard else "person", tr("Guard") if guard else tr("Helper"), func(win: CatalogWindow) -> void: _fill_helper_info(win, who)])
 	open_window(w)
 
 

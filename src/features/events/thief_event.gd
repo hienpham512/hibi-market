@@ -558,7 +558,10 @@ func _point_arrow() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
-	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT or phase != Phase.CHASE or thief == null:
+	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if phase != Phase.CHASE or thief == null:
+		_click_guard(mb)  # (D1125: no thief to catch: a click on a guard opens their card)
 		return
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam == null:
@@ -569,6 +572,32 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if not _busy:
 		_click()
+
+
+## D1125 (the owner: "the guard characters clickable like the customers and helpers"): a click on a guard (on the
+## screen, near its body) opens their card, as a click on a farm helper does.
+func _click_guard(mb: InputEventMouseButton) -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or play == null or play.places.current != &"market" or not play.held.is_empty():
+		return
+	var best: String = ""
+	var best_px: float = HIT_PIXELS
+	var crew: Dictionary = patrol.get(&"guards")
+	for who: Variant in crew:
+		var c := crew[who] as MarketCharacter
+		if c == null or not is_instance_valid(c) or not c.is_visible_in_tree():
+			continue
+		var at: Vector3 = c.global_position + Vector3(0, 0.6, 0)
+		if cam.is_position_behind(at):
+			continue
+		var px: float = cam.unproject_position(at).distance_to(mb.position)
+		if px < best_px:
+			best_px = px
+			best = String(who)
+	if best.is_empty():
+		return
+	get_viewport().set_input_as_handled()
+	play.open_helper_info(best)
 
 
 func _click() -> void:

@@ -11244,3 +11244,14 @@ list the ones to hire on top, the other guards at the bottom".
 Seen on the owner's save (tools/smoke/d1124_bag_probe.gd): the card before and after Open, a click outside ignored,
 Esc closing it, a guard's bag at the bansho's tab, claimed through the card. Tests: 496 passed. The owner's save: two
 bags left waiting at the bansho from the probe, and its six guards put back four at the bansho, two at Guard post 1.
+
+## D1125 — Portraits for the event cast; guards clickable (18 Dec 2026)
+The owner: "add the avatars; the guard characters clickable like the customers and helpers".
+- Portraits (assets/textures/portraits/<id>.png, the Customer Book's capture tool with --portrait-cast) for e01–e08:
+  the guards' staff cards and the hire rows show them. e09–e12 (Umibōzu, Ōgama, Yuki-nyūdō, Bakekujira) did not come
+  out of the capture run: to look at with the giants.
+- Guards: hovered like the farm's helpers (GamePlay._farm_nearest also gives the market's guards), and a click near a
+  guard on the screen (ThiefEvent._click_guard, 70 px, when no thief is being chased) opens their card
+  (open_helper_info, its tab "Guard"). A probe showed the general pick lost the click behind the watchtower; the
+  screen-distance click was then written and parse-checked, not run: the owner was playing a new game (the probes
+  load and autosave the same save), so runs stopped.
