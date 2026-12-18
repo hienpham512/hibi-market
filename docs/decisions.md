@@ -11308,3 +11308,11 @@ The owner: "continue the feature". Each giant is data (data/events/giants/) plus
   little (not the floating whale).
 - Tests: tests/unit/test_giants.gd (each giant's loss, the freeze and thaw). Parse-checked only; not run (the owner
   playing). Portraits for Umibōzu, Ōgama, Yuki-nyūdō and Bakekujira still to capture.
+
+## D1129 — Giant portraits; the tests run (18 Dec 2026)
+Portraits for Umibōzu, Ōgama, Yuki-nyūdō and Bakekujira captured in the test copy (portrait_capture --portrait-cast;
+the Customer Book pass skips them, as they are not customers) and imported by the editor: the giant banner shows them.
+All 503 tests pass in the synced copy (tools/run_tests.sh), the seven giant tests among them. The copy's own extracted
+textures of the event cast were at their first import's size (0) and failed test_character_textures_import_at_512;
+remade in the copy and set to 512 px there (the project's files were already right). The giants are not yet seen in
+the game: the owner was playing.
