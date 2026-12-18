@@ -10933,3 +10933,15 @@ chapter waits for its level. A new request chapter_done (MarketRules) marks it w
 card asks it then and shows D1036's "Chapter 12 done: open your reward pack!" row with its Claim, above the wait note.
 next_chapter still marks it (older paths), never twice. Test: test_chapter_pack_before_the_next_chapter; on the
 owner's save: tools/smoke/d1099_chapter_pack.gd. Tests pass.
+
+## D1100 — The banana plant redrawn real (18 Dec 2026)
+The owner: "redraw the banana tree, it does not look like a banana tree: make it look real". The old one was a thin
+stick with fern-like combs of tube strips. soft_trees.plant_banana_a now builds a bashō as it grows: a thick
+pseudostem of wrapped sheaths (green, brown streaks and blotches, dry sheaths peeling at its foot); nine leaves in a
+spiral, each a real blade (_banana_leaf: a steep petiole, a long oblong blade about three times as long as wide on a
+pale midrib, rising then arching over and drooping, its halves folded up a little, torn across into ribbons by the
+wind, both faces built, vertex-coloured from shade to sun with faint side veins), the newest steep and whole, the
+oldest hanging dried; the young leaf still rolled; the fruit stalk arching out and hanging with six hands of
+five-sided bananas spiralling round it, turned up, the bare stalk and the purple heart with its bracts; a sucker at
+its foot. tools/blender/plant_preview.py renders a soft_trees plant with its vertex colours (EEVEE, two views).
+Seen in the owner's farm (tools/smoke/d1100_banana.gd).
