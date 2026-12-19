@@ -1,5 +1,12 @@
 # HANDOFF — start here
 
+## 19 Dec, last (D1230–D1233, same branch, not merged or pushed)
+- A thief in town runs off (its loot back) when a giant arrives (D1230).
+- "Make now…" replaces "Priority order…" with a redone window; the Orders window's sections are named constants so
+  every link opens the right one (D1231); Make now costs ×3 (D1232).
+- Food stalls pre-cook their dishes up to their most, ingredients load below; dishes can be made now (Priority →
+  Market), come in reward packs and load into their stall by themselves; the loading tips start with it (D1233).
+
 ## 19 Dec, late night (D1225–D1229, same branch, not merged or pushed)
 - Held thief/giant notices have a ✕ (D1225). The owner's Studio rig fixes applied to e01–e05, e08–e10 and committed
   with the event references (D1226). The sunken treasure chest opens into a reward pack and pearls (D1227).
