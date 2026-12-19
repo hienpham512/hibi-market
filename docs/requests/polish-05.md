@@ -272,7 +272,8 @@ A **Market mood** bar (気分) next to the Town level card, from **Thriving** to
 9. **Island**: story, keeper, Restoration board, Projects 1–3 first (§1); then the rest one by one.
 10. **Lantern Festival** after Project 8.
 11. **Beauty scores and tasks** (§11).
-12. **Overnight playtest, balance, art and report** (§12): runs after the above and loops until the targets are met.
+12. **Challenges** (§13).
+13. **Overnight playtest, balance, art and report** (§12): runs after the above and loops until the targets are met.
 
 ## 10. Tests
 - One fisherman per owned water body, even without the land next to it.
@@ -363,6 +364,23 @@ Log during every playthrough and write `docs/progress/2026-12-20-balance-report.
 - FPS on the Mac in farm, market, island, and during a giant night.
 - The list of art the owner still needs to generate.
 - Never say something works without testing it.
+
+## 13. Challenges (kept, alongside the new story)
+- **Keep the existing challenge system.** Challenges are a side activity with their own rewards; they don't change or block the chapters or the story.
+- Challenges **appear after chapter 12**, as now. When new chapters are added after chapter 12, challenges keep running next to them. Chapter numbering and challenge unlocks stay independent.
+- Check that challenge goals fit the new content (sea, trade, island, giants, beauty scores) and add new challenges for it. Same rules as tasks: never ask for something not unlocked or not available in the season (polish-02 #12, #40).
+- **Status markers on the Challenges button and on each challenge card** (shared notice-dot component, polish-04 #31):
+
+| Status | Marker |
+| --- | --- |
+| New challenge available | small white dot |
+| Ongoing | no dot; small progress ring with count (e.g. 3/5) |
+| Almost out of time (last 10% of its time, or under 5 min) | orange pulsing dot + timer |
+| Done, reward to claim | gold dot with ✓ |
+
+- The button shows the **most urgent** marker: gold ✓ > orange > white. Each marker has its own icon shape (not colour only) for colour-blind players.
+- Claim all works for challenges too (one batch request — polish-02 #10).
+- Test: each status shows the right marker; the button shows the most urgent; markers clear after claiming or viewing.
 
 ## Report at the end
 Changed files, how to test each part in game (add debug commands: set level, spawn trade ship / liner / pirates, set mood, add debt), what's not done, test results, and FPS before and after (the island is a new scene: keep it within budget). Never say something works without testing it.
