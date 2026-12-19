@@ -12162,3 +12162,13 @@ The owner: "remove the willow trees in the market by default". The town's seeded
 (D777); the two willows came from the river the market is built on (LookDev._build_river's WILLOWS, placed for every
 place). LookDev.river_willows: off for the market (MarketBase._init). The player's own willows (Build) stay. Probe
 tools/smoke/d1213_willows.gd: no willow in the market.
+
+## D1214 — A talked customer is marked so; order keepers prepare the told orders not taken yet (19 Dec 2026)
+The owner: "after talking to a customer, the talk icon should go away, in the customers in town window too"; "if
+there are no orders taken, the order keepers take care of the other orders too".
+- open_chat marks the customer's character `talked` (this visit). Customers in town now shows "✓ Talked" in place of
+  Talk for them (Profile stays); over their head the speech bubble gives way to their order (it is told) or nothing.
+- GamePlay._order_work: with nothing to do for the taken orders, wishes and the board, the goods of the customers'
+  orders told but not taken yet (beyond what the orders hold) come next, never rushed; then the empty shops' (D1202).
+Probe tools/smoke/d1214_talk_icon.gd (the order taker took the test order at once: a taker takes told and untold
+offers alike).

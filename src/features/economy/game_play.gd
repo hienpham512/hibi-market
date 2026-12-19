@@ -11852,6 +11852,19 @@ func _order_work(who: String, farm: FarmBase) -> void:
 	var need: Dictionary = MarketRules.keeper_needs(game)
 	var for_shops: bool = false
 	if need.is_empty():
+		# (D1214, the owner: "with no order taken, the order keepers take care of the other orders too"): the goods of
+		# the customers' orders told but not taken yet, so they are ready when taken
+		for cw: Variant in game.offers:
+			var offer: Dictionary = game.offers[cw]
+			if not bool(offer.get("told", true)):
+				continue
+			for oid: Variant in (offer.get("items", {}) as Dictionary):
+				var short: int = int(offer.items[oid]) - (game.count(StringName(String(oid))) - MarketRules.held_for_orders(game, String(oid)))
+				if short > 0:
+					need[String(oid)] = int(need.get(String(oid), 0)) + short
+		if not need.is_empty():
+			for_shops = true  # (no rush for an order not taken: the rush is the taken orders', D1090)
+	if need.is_empty():
 		# (D1202, the owner: "the order keeper makes the empty shops' goods when there are no orders"): the goods of the
 		# shops empty with a seller on shift (D1192), those the storehouse holds fewer than SHOP_STOCK_FOR of
 		for id: Variant in _auto_first():
@@ -18583,14 +18596,19 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 			(tr("In line to buy") if _in_line(market, who) else tr("Strolling")))
 		col.add_child(_plain((tr(pr.tier.display_name) if pr.tier != null else "") + "  ·  " + doing, 9, Color(UiPanel.TEXT, 0.7)))
 		row.add_child(col)
-		var talk: Button = UiStyle.button(tr("Talk"), 11)
-		talk.pressed.connect(func() -> void:
-			close_window()
-			var c := market.present_ids.get(StringName(who)) as Node3D
-			if c != null and is_instance_valid(c):
-				market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
-			open_chat(who))
-		row.add_child(talk)
+		var here_node: Node = market.present_ids.get(StringName(who))
+		if here_node != null and is_instance_valid(here_node) and here_node.has_meta(&"talked"):
+			# (D1214, the owner: "after talking to a customer the talk icon goes away, in this window too")
+			row.add_child(_plain("✓ " + tr("Talked"), 10, UiStyle.GOOD.lightened(0.3)))
+		else:
+			var talk: Button = UiStyle.button(tr("Talk"), 11)
+			talk.pressed.connect(func() -> void:
+				close_window()
+				var c := market.present_ids.get(StringName(who)) as Node3D
+				if c != null and is_instance_valid(c):
+					market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
+				open_chat(who))
+			row.add_child(talk)
 		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
 		prof.pressed.connect(func() -> void:
 			close_window()
@@ -18629,6 +18647,10 @@ func open_chat(who: String) -> void:
 	if is_instance_valid(_chat):
 		_chat.queue_free()
 	var r: BackendResult = await ask(&"talk_customer", {"who": who})
+	var mk0 := places.places.get(&"market") as MarketBase
+	var talked_node: Node = mk0.present_ids.get(StringName(who)) if mk0 != null else null
+	if talked_node != null and is_instance_valid(talked_node):
+		talked_node.set_meta(&"talked", true)  # (D1214: talked to on this visit: no Talk again in the list, no bubble)
 	var chat := CustomerChat.new()
 	chat.data = pr.character
 	chat.name_text = tr(pr.character.display_name)
