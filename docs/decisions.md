@@ -12295,3 +12295,12 @@ open it?". Its card has "Open it: a reward pack and pearls inside (×n)" while t
 (DailyOrders) takes one chest and gives a fine reward pack (one in four a grand one: _grant_pack, as the chapter
 packs) and 2–4 lake pearls, shown on the pack's card (PackCard). Test test_treasure_chest_opens; probe
 tools/smoke/d1227_treasure.gd (a fine pack: 1640 coins, 40 kokorozuke, goods, pearls, two decorations).
+
+## D1228 — Old Tetsu swims (19 Dec 2026)
+D1210 left an open point: Tetsu crossed the water chest-deep in his walk. tools/blender/add_swim_clip.py adds a
+"swim" clip made in the character's own rig, from its idle pose (the rig rests in a T-pose; the idle lowers the arms):
+the body leaning into the water and the head up, the arms reaching forward in turn and pulling back (a paddle, elbows
+soft), the legs fluttering twice a stroke; each bone turned about world axes through its posed matrix (its own axes
+never matter). Run for c08_tetsu (the model before in art_source/characters/c08_tetsu/work/). MarketCharacter plays
+"swim" while in the water (_in_water, swims_at), moving or still, when the model has the clip; walk ↔ swim (and
+run) blend straight, without a stop at idle. Probe tools/smoke/d1228_swim.gd.

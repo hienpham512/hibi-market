@@ -358,7 +358,9 @@ func _process(delta: float) -> void:
 	_moving_now = moving
 	if walk_as_animal and _morph <= 0.0:
 		transform_to(moving)
-	if moving or walk_in_place:
+	if _in_water and player != null and player.has_animation(&"swim"):
+		_set_state(&"swim")  # (D1228: in the water, a character with a swim clip paddles, moving or not)
+	elif moving or walk_in_place:
 		# D1122 (the owner: "the running animation does not look like running"): fast enough, its own run clip (the
 		# thieves and guards: tools/blender/add_run_clip.py), else the walk
 		_set_state(&"run" if moving and pace >= RUN_PACE and player != null and player.has_animation(&"run") else &"walk")
@@ -630,7 +632,10 @@ static func _build_animation_tree(anim_player: AnimationPlayer, walk_rate: float
 	for animation_name: StringName in anim_player.get_animation_list():  # every animation to and from idle (and walk)
 		if animation_name in [&"RESET", &"idle"]:
 			continue
-		for pair: Array in [[&"idle", animation_name], [animation_name, &"idle"]] + ([[animation_name, &"walk"]] if animation_name != &"walk" and machine.has_node(&"walk") else []):
+		var pairs: Array = [[&"idle", animation_name], [animation_name, &"idle"]] + ([[animation_name, &"walk"]] if animation_name != &"walk" and machine.has_node(&"walk") else [])
+		if animation_name in [&"run", &"swim"] and machine.has_node(&"walk"):
+			pairs.append([&"walk", animation_name])  # (D1228: straight from the walk into the water, no stop between)
+		for pair: Array in pairs:
 			var blend := AnimationNodeStateMachineTransition.new()
 			blend.xfade_time = BLEND_SECONDS
 			machine.add_transition(pair[0], pair[1], blend)
