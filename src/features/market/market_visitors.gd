@@ -616,6 +616,26 @@ const UMBRELLA_COLOURS: Array = [[Color(0.84, 0.24, 0.20), Color(0.96, 0.93, 0.8
 	[Color(0.88, 0.44, 0.16), Color(0.14, 0.12, 0.12)], [Color(0.22, 0.52, 0.52), Color(0.96, 0.92, 0.80)],
 	[Color(0.46, 0.16, 0.24), Color(0.86, 0.70, 0.32)], [Color(0.96, 0.94, 0.88), Color(0.80, 0.18, 0.16)]]
 const HELD_UMBRELLA: String = "res://assets/models/world/held_wagasa_a.glb"
+static var _two_sided_cache: Dictionary = {}  # (D1208: a shader -> its copy drawn on both sides)
+
+
+## D1208: the same shader, drawn on both sides of its faces (made once per shader).
+static func _two_sided(sh: Shader) -> Shader:
+	if _two_sided_cache.has(sh):
+		return _two_sided_cache[sh]
+	var copy := Shader.new()
+	var code: String = sh.code
+	var re := RegEx.new()
+	re.compile("render_mode([^;]*);")
+	var m: RegExMatch = re.search(code)
+	if m != null:
+		var modes: String = m.get_string(1).replace("cull_back", "").replace("cull_front", "")
+		code = code.substr(0, m.get_start()) + "render_mode" + modes + ", cull_disabled;" + code.substr(m.get_end())
+	else:
+		code = code.replace("shader_type spatial;", "shader_type spatial;\nrender_mode cull_disabled;")
+	copy.code = code
+	_two_sided_cache[sh] = copy
+	return copy
 static var _umbrella_scene: PackedScene
 
 
@@ -641,6 +661,17 @@ func _held_umbrella(tall: float) -> Node3D:
 				dup.albedo_color = pair[0] if nm.begins_with("WagasaPaper") else pair[1]
 				mi.set_surface_override_material(i, dup)
 	ToonMaterials.apply(u)
+	# (D1208, the owner: "zoomed out, the umbrellas still look weird, not full like the original": the toon shader
+	# draws front faces only, and the paper's panels are single sheets: from above, the paper vanished and only its
+	# band showed): the umbrella's toon materials drawn on both sides
+	for n2: Node in u.find_children("*", "MeshInstance3D", true, false):
+		var mi2 := n2 as MeshInstance3D
+		for i2: int in mi2.mesh.get_surface_count() if mi2.mesh != null else 0:
+			var sm := mi2.get_active_material(i2) as ShaderMaterial
+			if sm != null and sm.shader != null and not sm.shader.code.contains("cull_disabled"):
+				var two := sm.duplicate() as ShaderMaterial
+				two.shader = _two_sided(sm.shader)
+				mi2.set_surface_override_material(i2, two)
 	MeshMerge.merge(u, true)  # (D955: its 166 parts (panels, ribs, spokes) one mesh per material: ~11)
 	var k: float = maxf(0.9, tall * 0.95)
 	u.scale = Vector3.ONE * k

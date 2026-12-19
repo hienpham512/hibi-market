@@ -12121,3 +12121,10 @@ top of the giant"; "for giant feed, only crops and tree products".
   Mikoshi-nyūdō tea leaves★, persimmon, kuwa, yuzu (was honey, jam too); Ōgama strawberry, watermelon★, momo, cucumber
   (honey★ was); Umibōzu cucumber★, eggplant, edamame, sesame (was five fish); Yuki-nyūdō daikon, cabbage, napa
   cabbage, mikan★, yuzu (candle★, charcoal were); Daidarabotchi unchanged. Test test_giants_eat_crops_and_fruit.
+
+## D1208 — Umbrellas whole from afar: their paper drawn on both sides (19 Dec 2026)
+The owner: "zoomed out, the umbrellas still look weird, not full like the original". The world's toon shader draws
+front faces only; the wagasa's paper is single sheets: seen from above (the far camera) the paper vanished and only
+its band ring showed (D1195's LOD bias didn't touch it). MarketVisitors._two_sided: the umbrella's toon materials get a
+copy of their shader with cull_disabled (made once per shader, from its own code); the probe
+(tools/smoke/d1208_umbrella_far.gd) shows whole canopies at the far zoom.
