@@ -537,11 +537,11 @@ msgstr "손님 20% 증가, 줄 1명 더"
 msgid "20% more from each thing gathered."
 msgstr "채집물이 20% 늘어나요."
 
+msgid "3 skill points to spend!"
+msgstr "스킬 포인트 3개 획득!"
+
 msgid "30% more from each thing gathered."
 msgstr "채집물이 30% 늘어나요."
-
-msgid "5 skill points to spend!"
-msgstr "스킬 포인트 5개 획득!"
 
 msgid "7 in 10"
 msgstr "10번에 7번"
@@ -5982,8 +5982,8 @@ msgstr "아직 가게가 없어요: 시장에서 지으세요(건설, 가게)."
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "아직 사당도 절도 없어요: 시장에 지으세요 (장식, 시설)."
 
-msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
-msgstr "스킬 포인트가 없어요: 마을 레벨이 오를 때마다 5개, 큰 보상 꾸러미로 1개 더 받아요."
+msgid "No skill points left: three come with each Town level, one more with a grand reward pack."
+msgstr "스킬 포인트가 없어요: 마을 레벨이 오를 때마다 3개, 큰 보상 꾸러미로 1개 더 받아요."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."

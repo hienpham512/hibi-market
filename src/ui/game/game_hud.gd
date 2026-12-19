@@ -148,7 +148,11 @@ var hidden_ui: bool = false
 var _show_again: Button
 
 
+## D1193: the HUD on screen (cards fly their rewards to its counters).
+static var current: GameHud
+
 func _ready() -> void:
+	current = self
 	layer = 15
 	# D463 (the owner, 13 Dec: "these cards are still not looking good, redesign them, make them look better and
 	# professional"): the top of the screen in two parts that never cover each other. Left, one column: the status card

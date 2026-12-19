@@ -537,11 +537,11 @@ msgstr "20 % mehr Kunden, einer mehr in der Schlange"
 msgid "20% more from each thing gathered."
 msgstr "20 % mehr pro Sammelfund."
 
+msgid "3 skill points to spend!"
+msgstr "3 Fertigkeitspunkte zu vergeben!"
+
 msgid "30% more from each thing gathered."
 msgstr "30 % mehr pro Sammelfund."
-
-msgid "5 skill points to spend!"
-msgstr "5 Fertigkeitspunkte zu vergeben!"
 
 msgid "7 in 10"
 msgstr "7 von 10"
@@ -5982,8 +5982,8 @@ msgstr "Noch keine Läden: Bau einen auf dem Markt (Bauen, Läden)."
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "Noch kein Schrein oder Tempel: Baue einen auf dem Markt (Dekoration, Dienste)."
 
-msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
-msgstr "Keine Fertigkeitspunkte mehr: fünf mit jeder Stadtstufe, einer mehr mit einem großen Belohnungspaket."
+msgid "No skill points left: three come with each Town level, one more with a grand reward pack."
+msgstr "Keine Fertigkeitspunkte mehr: drei mit jeder Stadtstufe, einer mehr mit einem großen Belohnungspaket."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Noch keine Stände oder Läden: Bau einen auf dem Markt (Bauen)."

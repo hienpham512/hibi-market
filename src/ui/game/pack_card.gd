@@ -21,6 +21,8 @@ var subtitle: String = ""  # (D772: what it is from; the day's orders by default
 var face: Texture2D
 
 var _t: float = 0.0
+## D1193 (the owner: "an animation of the reward pack's items going to the inventory"): the tiles, to fly from.
+var _tiles: Array = []  # [id, Control, to]
 
 
 func _ready() -> void:
@@ -70,14 +72,17 @@ func _ready() -> void:
 	head.add_theme_color_override(&"font_color", colour)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
+	var pics := HBoxContainer.new()  # (D1193: who it is from and the pack side by side: one row, not two)
+	pics.alignment = BoxContainer.ALIGNMENT_CENTER
+	pics.add_theme_constant_override(&"separation", 22)
+	col.add_child(pics)
 	if face != null:
 		var who := TextureRect.new()
 		who.texture = face
-		who.custom_minimum_size = Vector2(88, 88)
+		who.custom_minimum_size = Vector2(80, 80)
 		who.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		who.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		who.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		col.add_child(who)
+		pics.add_child(who)
 	var box := Icons.best("bundle")
 	var pic := TextureRect.new()
 	pic.texture = box
@@ -87,16 +92,20 @@ func _ready() -> void:
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	if Icons.is_line("bundle"):
 		pic.material = Icons.glow_material(&"active")
-	col.add_child(pic)
+	pics.add_child(pic)
 	# (D770: the money on one line; the goods and decorations three to a row, scrolling if the pack is very big, so the
 	# card always fits the screen)
 	var money := HBoxContainer.new()
 	money.alignment = BoxContainer.ALIGNMENT_CENTER
 	money.add_theme_constant_override(&"separation", 28)
 	if coins > 0:  # (D1137: no "0" coins in a pack without money)
-		money.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, UiPanel.TEXT))
+		var ca: Control = Icons.amount("coin", Money.t("%d銭") % coins, 26.0, UiPanel.TEXT)
+		money.add_child(ca)
+		_tiles.append(["coin", ca, "coin"])
 	if kokoro > 0:
-		money.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, UiPanel.TEXT))
+		var ka: Control = Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, UiPanel.TEXT)
+		money.add_child(ka)
+		_tiles.append(["kokorozuke", ka, "kokorozuke"])
 	col.add_child(money)
 	var grid := GridContainer.new()
 	grid.columns = 4 if items.size() + decor.size() > 6 else 3  # (8 goods in two rows)
@@ -113,6 +122,8 @@ func _ready() -> void:
 		var a: HBoxContainer = Icons.item_tile(String(l[0]), String(l[1]), 52.0, UiPanel.TEXT, String(l[2]))
 		a.modulate.a = 0.0
 		grid.add_child(a)
+		if not String(l[1]).is_empty():  # (goods to the storehouse; a decoration to Build's storage, the bag too)
+			_tiles.append([String(l[0]), a, "storehouse"])
 		var t := a.create_tween()  # (each thing comes out of the pack in turn)
 		t.tween_interval(0.25 + 0.12 * k)
 		t.tween_property(a, "modulate:a", 1.0, 0.25)
@@ -153,5 +164,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func close() -> void:
 	if is_queued_for_deletion():
 		return
+	# (D1193: everything in it flies to where it goes: the goods to the storehouse, the money to its counters)
+	var hud: GameHud = GameHud.current
+	if hud != null and is_instance_valid(hud):
+		for t: Array in _tiles:
+			var from: Control = t[1]
+			if is_instance_valid(from) and from.is_visible_in_tree():
+				hud.fly(String(t[0]), from.get_global_rect().get_center(), String(t[2]), 3)
 	closed.emit()
 	queue_free()

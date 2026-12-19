@@ -67,14 +67,18 @@ func _ready() -> void:
 	head.add_theme_color_override(&"font_color", COLOUR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_col.add_child(head)
+	# (D1193, the owner: "it still overflows; put the reward icon and the character's avatar together"): one row
+	var pics := HBoxContainer.new()
+	pics.alignment = BoxContainer.ALIGNMENT_CENTER
+	pics.add_theme_constant_override(&"separation", 22)
+	_col.add_child(pics)
 	if face != null:
 		var who := TextureRect.new()
 		who.texture = face
-		who.custom_minimum_size = Vector2(96, 96)
+		who.custom_minimum_size = Vector2(84, 84)
 		who.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		who.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		who.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		_col.add_child(who)
+		pics.add_child(who)
 	_pic = TextureRect.new()
 	_pic.texture = Icons.best("bundle")
 	_pic.custom_minimum_size = Vector2(88, 88)
@@ -84,7 +88,7 @@ func _ready() -> void:
 	_pic.pivot_offset = Vector2(44, 44)
 	if Icons.is_line("bundle"):
 		_pic.material = Icons.glow_material(&"active")
-	_col.add_child(_pic)
+	pics.add_child(_pic)
 	_open = UiStyle.button(tr("Open"), 14)
 	UiStyle.kind(_open, &"primary")
 	_open.custom_minimum_size = Vector2(180, 44)

@@ -537,11 +537,11 @@ msgstr "Khách nhiều hơn 20%, hàng chờ thêm một chỗ"
 msgid "20% more from each thing gathered."
 msgstr "Thu thêm 20% từ mỗi lần hái lượm."
 
+msgid "3 skill points to spend!"
+msgstr "Có 3 điểm kỹ năng để dùng!"
+
 msgid "30% more from each thing gathered."
 msgstr "Thu thêm 30% từ mỗi lần hái lượm."
-
-msgid "5 skill points to spend!"
-msgstr "Có 5 điểm kỹ năng để dùng!"
 
 msgid "7 in 10"
 msgstr "7/10"
@@ -5982,8 +5982,8 @@ msgstr "Chưa có cửa hàng: hãy xây ở chợ (Xây dựng, Cửa hàng)."
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "Chưa có miếu hay chùa: hãy xây ở chợ (Trang trí, Dịch vụ)."
 
-msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
-msgstr "Hết điểm kỹ năng: mỗi cấp Thị trấn được năm điểm, thêm một điểm từ gói thưởng lớn."
+msgid "No skill points left: three come with each Town level, one more with a grand reward pack."
+msgstr "Hết điểm kỹ năng: mỗi cấp Thị trấn được ba điểm, thêm một điểm từ gói thưởng lớn."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."

@@ -5,7 +5,7 @@ extends Node
 ## under the layer, not the full-screen shades behind them) larger than the screen (less a margin) is scaled down round
 ## its middle until it fits, and brought back inside the screen; one that fits is left as it is.
 
-const MARGIN: float = 0.96
+const MARGIN: float = 0.9  # (D1193: room round it: never touching the screen's edges)
 
 var _scaled: Dictionary = {}  # Control -> the scale it was given
 

@@ -2699,7 +2699,7 @@ func _reason(error: StringName) -> String:
 		&"maxed":
 			return tr("That skill is at its highest rank.")
 		&"no_skill_points":
-			return tr("No skill points left: five come with each Town level, one more with a grand reward pack.")
+			return tr("No skill points left: three come with each Town level, one more with a grand reward pack.")
 		&"not_here":
 			return tr("A tree can't grow here: choose open grass.")
 		&"not_enough_materials":
@@ -8923,7 +8923,7 @@ func _gather(p: PlaceBase, index: int) -> void:
 		return
 	if find != null:  # (D511: the tool at work on it, then it goes; it grows back on its own time)
 		_tool_hint(p, p.piece_nodes[index], false)
-		await _tool_work(p.piece_nodes[index], _tool_icon(find))
+		await _tool_work(p.piece_nodes[index], _tool_icon(find), PLAYER_KNOCKS)
 		_vanish(p.piece_nodes[index])
 	if bool(r.data.get("nothing", false)):
 		hud.toast(tr("Nothing this time."))
@@ -9019,7 +9019,12 @@ func _top_of(node: Node3D) -> float:
 
 ## The tool at work: its picture comes down on the find three times (a chop, a dig, a cut), the find shaking at
 ## each blow. Waits until it is done.
-func _tool_work(node: Node3D, icon: String) -> void:
+## D1193 (the owner: "increase the time of the player's farming animation too"): the player's own clearing: this many
+## knocks (was 3, under a second; now about 2 s); a helper's keeps 3 a stroke, again and again while he works.
+const PLAYER_KNOCKS: int = 7
+
+
+func _tool_work(node: Node3D, icon: String, knocks: int = 3) -> void:
 	if node == null or not is_instance_valid(node):
 		return
 	var sp := Sprite3D.new()
@@ -9035,7 +9040,7 @@ func _tool_work(node: Node3D, icon: String) -> void:
 	var hit: Vector3 = node.position + Vector3(0.2, top * 0.35 + 0.3, 0.3)
 	sp.position = high
 	if not UiMotion.is_reduced():
-		for k: int in 3:
+		for k: int in knocks:
 			var t := sp.create_tween()
 			t.tween_property(sp, ^"position", hit, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			t.tween_property(sp, ^"position", high, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

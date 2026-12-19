@@ -11954,3 +11954,18 @@ day or by night".
   marked good), the orchard and animal keepers all read it.
 Probe tools/smoke/d1192_auto_first.gd on the owner's save: the tea shop empty with Shizu on shift: its four teas after
 the player's noodle dough.
+
+## D1193 — 3 skill points a level; a reward pack's contents fly home; slower forest clearing; face and bag in one row (19 Dec 2026)
+The owner: "reduce the skill points earned each level to 3"; "an animation of the reward pack's items going to the
+inventory"; "increase the time of the helper's farming in the forest, and the player's farming animation too"; "the
+modal still overflows the screen: maybe put the reward icon and the character's avatar together"; and Godot's
+`_font_get_ascent: "fd" is null` errors while playing.
+- GameState.SKILL_POINTS_A_LEVEL 3 (D1182's 5); the level-up card and the no-points words.
+- PackCard.close: each good flies from its tile to the storehouse, the coins and kokorozuke to their counters
+  (GameHud.fly; GameHud.current, set in its _ready, so a card can reach it).
+- GatherHelper.SECONDS doubled (a tree 30 s, a rock or bamboo 24, digging 20, a plant 16). The player's own clearing:
+  PLAYER_KNOCKS 7 strokes of the tool (about 2 s; was 3).
+- ThiefBagCard and PackCard: the face and the bag in one row. ModalFit's margin 90 % of the screen (was 96 %).
+- The font errors: the CJK subset fonts were rewritten (subset_cjk_fonts.py) while the owner's game ran; the editor
+  reimported them under it. A restart clears them; from now on the subset runs only while the game is closed.
+Probes tools/smoke/d1193_pack_fly.gd (coins on their way), d1188_fit.gd (the bag card at 960×600).

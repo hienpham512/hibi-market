@@ -537,11 +537,11 @@ msgstr "顾客多20%，队伍可多排1人"
 msgid "20% more from each thing gathered."
 msgstr "采集所得多20%。"
 
+msgid "3 skill points to spend!"
+msgstr "获得3个技能点！"
+
 msgid "30% more from each thing gathered."
 msgstr "采集所得多30%。"
-
-msgid "5 skill points to spend!"
-msgstr "获得5个技能点！"
 
 msgid "7 in 10"
 msgstr "十次七次"
@@ -5982,8 +5982,8 @@ msgstr "还没有店铺：去市场建一座（建造，店铺）。"
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "还没有神社或寺庙：在市场里建一座（装饰、设施）。"
 
-msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
-msgstr "没有技能点了：小镇每升一级得5点，大奖励包再多1点。"
+msgid "No skill points left: three come with each Town level, one more with a grand reward pack."
+msgstr "没有技能点了：小镇每升一级得3点，大奖励包再多1点。"
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"

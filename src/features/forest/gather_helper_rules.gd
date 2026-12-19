@@ -20,8 +20,9 @@ const WORK: int = 2 * GAME_HOUR
 const REST: int = GAME_HOUR / 2
 const CONTRACT: int = MarketRules.MARKET_SECONDS  # (one game day)
 ## Seconds a clearing takes, by the spot's group, at level 1 without skills.
-const SECONDS: Dictionary = {"tree": 15.0, "rock": 12.0, "bamboo": 12.0, "dig": 10.0}
-const PLANT_SECONDS: float = 8.0  # (herbs, flowers, forage, fruit, berries, wild hives)
+## (D1193, the owner: "increase the time of the helper's farming in the forest"): twice what it was (15, 12, 12, 10; 8).
+const SECONDS: Dictionary = {"tree": 30.0, "rock": 24.0, "bamboo": 24.0, "dig": 20.0}
+const PLANT_SECONDS: float = 16.0  # (herbs, flowers, forage, fruit, berries, wild hives)
 const NOT_HIS: Array[String] = ["net", "tool_trap"]  # (catching, not clearing)
 const ALLOWANCE_MOST: int = 100000
 

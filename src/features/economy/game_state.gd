@@ -450,8 +450,8 @@ func count_built(type_id: StringName) -> int:
 ## A goal's progress: counted from what was done, or read from the game (level, residents, atmosphere).
 ## Polish-03 #24: skill points not spent yet. D1132 (the owner: "each level gives 2 skill points; a grand (pink) reward
 ## pack one more"): two a Town level from level 2, plus the grand packs' (bonus_skill_points). D1182 (the owner: "for
-## each level up the player gets 3 skill points instead of 2", then "5 instead of 2"): five.
-const SKILL_POINTS_A_LEVEL: int = 5
+## each level up the player gets 3 skill points instead of 2", then "5 instead of 2"; D1193, "reduce it to 3"): three.
+const SKILL_POINTS_A_LEVEL: int = 3
 func skill_points() -> int:
 	return maxi(0, (level - 1) * SKILL_POINTS_A_LEVEL + bonus_skill_points - skills.size())
 

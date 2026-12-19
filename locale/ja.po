@@ -537,11 +537,11 @@ msgstr "客が20%増え、行列も1人長く"
 msgid "20% more from each thing gathered."
 msgstr "採集物が20%増えます。"
 
+msgid "3 skill points to spend!"
+msgstr "スキルポイント3つ獲得！"
+
 msgid "30% more from each thing gathered."
 msgstr "採集物が30%増えます。"
-
-msgid "5 skill points to spend!"
-msgstr "スキルポイント5つ獲得！"
 
 msgid "7 in 10"
 msgstr "10回に7回"
@@ -5982,8 +5982,8 @@ msgstr "まだお店がありません。市場で建ててください（建築
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "祠もお寺もまだありません：市場に建てましょう（飾り、施設）。"
 
-msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
-msgstr "スキルポイントがありません：町のレベルが上がるたびに5つ、大きなごほうび袋でもう1つもらえます。"
+msgid "No skill points left: three come with each Town level, one more with a grand reward pack."
+msgstr "スキルポイントがありません：町のレベルが上がるたびに3つ、大きなごほうび袋でもう1つもらえます。"
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"

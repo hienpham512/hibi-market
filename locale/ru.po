@@ -537,11 +537,11 @@ msgstr "На 20% больше покупателей, очередь на одн
 msgid "20% more from each thing gathered."
 msgstr "На 20% больше с каждой находки."
 
+msgid "3 skill points to spend!"
+msgstr "3 очка навыков!"
+
 msgid "30% more from each thing gathered."
 msgstr "На 30% больше с каждой находки."
-
-msgid "5 skill points to spend!"
-msgstr "5 очков навыков!"
 
 msgid "7 in 10"
 msgstr "7 из 10"
@@ -5982,8 +5982,8 @@ msgstr "Лавок пока нет: постройте на рынке (Стро
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "Пока нет ни святилища, ни храма: постройте на рынке (Украшения, Службы)."
 
-msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
-msgstr "Очков навыков нет: пять за каждый уровень города, ещё одно — с большим наградным набором."
+msgid "No skill points left: three come with each Town level, one more with a grand reward pack."
+msgstr "Очков навыков нет: три за каждый уровень города, ещё одно — с большим наградным набором."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."

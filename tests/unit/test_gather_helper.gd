@@ -69,7 +69,7 @@ func test_gathering_job() -> void:
 	assert_true(t.accepted and bool(t.data.bought), "a tool bought from the purse")
 	assert_eq(game.coins, coins_before - price, "paid with coins")
 	if String(f.group) == "tree":
-		assert_eq(int(t.data.seconds), 15, "a tree: 15 s at level 1")
+		assert_eq(int(t.data.seconds), 30, "a tree: 30 s at level 1 (D1193: twice)")
 	assert_eq(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error, &"not_ready", "his pace")
 	clock.time += 125  # (2 hours of 60 s each have passed: the rest begins at 120 s)
 	assert_eq(GatherHelper.status(game, who), "resting", "after 2 hours, 30 minutes' rest")
