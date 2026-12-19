@@ -40,6 +40,10 @@ var _words: String = ""  # (the full text, as first translated)
 ## a staff plate: bigger, its words outlined in warm light.
 var staff: bool = false
 const STAFF_SIZE: float = 1.375
+## D1240 (the owner: "a customer or citizen with full hearts: a red filled heart by their name"): shown at the plate's
+## left (set_full).
+var _heart: Sprite3D
+var _full: bool = false
 
 static var _plates: Dictionary[String, ImageTexture] = {}
 
@@ -176,6 +180,7 @@ func _size_plate(text_px: Vector2) -> void:
 	else:
 		(back.mesh as QuadMesh).size = Vector2(size_px) * PIXEL_SIZE
 		((back.mesh as QuadMesh).material as StandardMaterial3D).albedo_texture = plate_texture(size_px, tier.colour, edge, edge_px)
+		_place_heart()
 	if tier.glow:
 		var gs := Vector2(size_px.x + 70, size_px.y + 60) * PIXEL_SIZE
 		if glow == null:
@@ -183,6 +188,35 @@ func _size_plate(text_px: Vector2) -> void:
 			glow.sorting_offset = -0.03
 		else:
 			(glow.mesh as QuadMesh).size = gs
+
+
+## D1240: the red heart by the name, on or off.
+func set_full(on: bool) -> void:
+	if on == _full:
+		return
+	_full = on
+	if not on:
+		if _heart != null and is_instance_valid(_heart):
+			_heart.queue_free()
+		_heart = null
+		return
+	_heart = Sprite3D.new()
+	_heart.name = "FullHeart"
+	_heart.texture = FullHeart.texture()
+	_heart.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_heart.no_depth_test = true
+	_heart.render_priority = PRIORITY
+	_heart.sorting_offset = 0.04
+	add_child(_heart)
+	_place_heart()
+
+
+func _place_heart() -> void:
+	if _heart == null or back == null:
+		return
+	var plate: Vector2 = (back.mesh as QuadMesh).size
+	_heart.pixel_size = plate.y * 1.1 / FullHeart.SIZE
+	_heart.position = Vector3(-plate.x * 0.5 - plate.y * 0.5, 0.0, 0.0)
 
 
 ## The words measured again once the fonts are in (the first measure can run before a fallback font has loaded).

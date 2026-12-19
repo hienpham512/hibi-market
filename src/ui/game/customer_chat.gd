@@ -127,15 +127,7 @@ func _ready() -> void:
 
 ## D1220 (the owner: "once in the collection, their name has a heart to show it"): that heart, wherever a name is.
 static func collected_heart(px: float) -> TextureRect:
-	var badge := TextureRect.new()
-	badge.texture = Icons.best("heart")
-	badge.custom_minimum_size = Vector2(px, px)
-	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	badge.modulate = Color("ff8fa8")
-	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	badge.tooltip_text = TranslationServer.translate("In your customer collection")
-	return badge
+	return FullHeart.rect(px)  # (D1240: the solid red heart)
 
 
 ## The customer on a small stage of their own: their model, lit as by day, the camera on them from the front.

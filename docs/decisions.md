@@ -12412,3 +12412,10 @@ save: goma dango 4/4 on the shelf, 2 stored). Each dish row now: "ready on the s
 ingredients make n more", a Load button for the stored ones (while there is room), Sale; the note says it cooks ahead
 up to the most and stored dishes go on by themselves (each restock round, D1233); Load everything loads the stored
 dishes too. Probe tools/smoke/d1239_kitchen_tab.gd.
+
+## D1240 — A solid red heart by a full-hearted customer's or citizen's name (19 Dec 2026)
+The owner: "I said: a customer or citizen with full hearts shows the red filled heart in the character's name". D1220's
+mark was the line heart icon tinted pink (read as an outline) and only in the chat, the lists and the profile. FullHeart
+draws one solid red heart (a darker rim, a soft shine), used by the name in the chat, Customers, Customers in town,
+the profile, Customers' orders, the Neighbours' wishes and Taken orders, and on the name plate over their head in the
+market (RarityPlate.set_full, at the plate's left, kept up to date with the markers). Probe tools/smoke/d1240_full_heart.gd.

@@ -1526,7 +1526,12 @@ func _orders_neighbours(w: CatalogWindow) -> void:
 		var pr: CustomerProfile = _profile(String(who))
 		var name_col := VBoxContainer.new()
 		name_col.add_theme_constant_override(&"separation", 0)
-		name_col.add_child(UiStyle.label(tr(pr.character.display_name) if pr != null else String(who), 10, UiStyle.TITLE))
+		var nm_row := HBoxContainer.new()  # (D1240: a red heart by a full-hearted neighbour's name)
+		nm_row.add_theme_constant_override(&"separation", 4)
+		nm_row.add_child(UiStyle.label(tr(pr.character.display_name) if pr != null else String(who), 10, UiStyle.TITLE))
+		if MarketRules.hearts_full(game, String(who)):
+			nm_row.add_child(FullHeart.rect(14.0))
+		name_col.add_child(nm_row)
 		var hearts_label: Label = UiStyle.label(_hearts_text(String(who)), 9, UiStyle.VERMILION)
 		hearts_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		name_col.add_child(hearts_label)
@@ -7202,6 +7207,11 @@ func _process(delta: float) -> void:
 		# again; after talking, their order icon"): every customer here never talked with: the speech bubble
 		for cid: Variant in market.present_ids:
 			var who0 := String(cid)
+			var pn := market.present_ids[cid] as Node
+			if pn != null and is_instance_valid(pn):  # (D1240: full hearts: the red heart on their name plate)
+				var plate := pn.get_node_or_null("RarityPlate") as RarityPlate
+				if plate != null:
+					plate.set_full(MarketRules.hearts_full(game, who0))
 			if game.offers.has(who0) or game.requests.has(who0) or MarketRules.talked(game, who0) or not _is_customer(who0):
 				continue
 			var tc := market.present_ids[cid] as Node3D
@@ -7742,7 +7752,12 @@ func _taken_row(o: Dictionary) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 2)
 	col.custom_minimum_size = Vector2(120, 0)
-	col.add_child(UiStyle.label(_who_name(who), 10, UiStyle.TITLE))
+	var who_row := HBoxContainer.new()  # (D1240)
+	who_row.add_theme_constant_override(&"separation", 4)
+	who_row.add_child(UiStyle.label(_who_name(who), 10, UiStyle.TITLE))
+	if MarketRules.hearts_full(game, who):
+		who_row.add_child(FullHeart.rect(14.0))
+	col.add_child(who_row)
 	var left: float = OrderRules.time_left(o, game.now())
 	var bar := ProgressBar.new()
 	bar.custom_minimum_size = Vector2(110, 8)
