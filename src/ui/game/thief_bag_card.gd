@@ -26,6 +26,7 @@ var _open: Button
 var _note: Label
 var _pic: TextureRect
 var _wobble: Tween
+var _tiles: Array = []  # [id, Control, to] (D1197)
 
 
 func _ready() -> void:
@@ -140,9 +141,13 @@ func _open_bag() -> void:
 		money.alignment = BoxContainer.ALIGNMENT_CENTER
 		money.add_theme_constant_override(&"separation", 28)
 		if coins > 0:
-			money.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, WashiCard.INK))
+			var ca: Control = Icons.amount("coin", Money.t("%d銭") % coins, 26.0, WashiCard.INK)
+			money.add_child(ca)
+			_tiles.append(["coin", ca, "coin"])
 		if kokoro > 0:
-			money.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, WashiCard.INK))
+			var ka: Control = Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, WashiCard.INK)
+			money.add_child(ka)
+			_tiles.append(["kokorozuke", ka, "kokorozuke"])
 		_col.add_child(money)
 	var grid := GridContainer.new()  # (the goods as tiles, three or four to a row)
 	grid.columns = 4 if lines.size() > 6 else 3
@@ -157,6 +162,7 @@ func _open_bag() -> void:
 			WashiCard.ink(nm)  # (D1195: the name in ink on the paper; the count stays on its dark badge)
 		a.modulate.a = 0.0
 		grid.add_child(a)
+		_tiles.append([String(l[0]), a, "storehouse"])  # (D1197: to fly home on close)
 		var t := a.create_tween()  # (each thing comes out of the bag in turn)
 		t.tween_interval(0.25 + 0.12 * k)
 		t.tween_property(a, "modulate:a", 1.0, 0.25)
@@ -190,5 +196,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func close() -> void:
 	if is_queued_for_deletion():
 		return
+	# (D1197, the owner: "the thief's bag flies its items to the inventory when closed too"): opened, its goods fly to
+	# the storehouse, its money to the counters
+	var hud: GameHud = GameHud.current
+	if _opened and hud != null and is_instance_valid(hud):
+		for t: Array in _tiles:
+			var from: Control = t[1]
+			if is_instance_valid(from) and from.is_visible_in_tree():
+				hud.fly(String(t[0]), from.get_global_rect().get_center(), String(t[2]), 3)
 	closed.emit()
 	queue_free()

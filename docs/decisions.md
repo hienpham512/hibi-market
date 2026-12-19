@@ -12003,3 +12003,8 @@ The owner (a sweets stall with only a night seller, by day: "Sold out: refilled 
 "it is day and the shop has no day staff, so it should say something else". The shelf plan's sold-out line: with a
 seller there on this shift, as before; without one, "no seller here by day (by night): fill the shelf yourself, or
 hire a day (night) seller".
+
+## D1197 — The thief's bag flies its goods home when closed (19 Dec 2026)
+The owner: "the thief's bag should fly the items to the inventory when closed too, same for the giant". ThiefBagCard,
+once opened, sends each good from its tile to the storehouse and its money to the counters on close (as PackCard,
+D1193, which the giant's pack already uses).
