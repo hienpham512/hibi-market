@@ -409,7 +409,7 @@ func _ready() -> void:
 	_kit_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
 	bar.add_child(_kit_panel)
 	_dock_card = GridContainer.new()
-	_dock_card.columns = 2
+	_dock_card.columns = 3  # (D1221, the owner: "make this 3x3": nine buttons, three rows of three)
 	_dock_card.add_theme_constant_override(&"h_separation", 8)
 	_dock_card.add_theme_constant_override(&"v_separation", 4)
 	_kit_panel.add_child(_dock_card)

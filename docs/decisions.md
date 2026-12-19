@@ -12236,3 +12236,7 @@ Tests test_heart_gifts (rewritten), test_market_rules test_friends; probe tools/
 The owner also said the thief's and the giant's reward cards "can't close, only open": a probe (d1220_reward_close)
 opened the thief's bag from its guard post (Open, then a real click on ✕) and a giant's pack: both closed. Waiting on
 a screenshot of where it happens.
+
+## D1221 — The Toolkit three by three (19 Dec 2026)
+The owner (a picture of the opened Toolkit, nine buttons two to a row, Customers alone on a fifth row): "make this
+3x3". GameHud's dock grid has three columns: three rows of three. Probe tools/smoke/d1221_toolkit.gd.
