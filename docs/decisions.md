@@ -12279,3 +12279,12 @@ The owner (D1220's open point): "the modal of the thief's and the giant's reward
 cards close with ✕ (probe d1220_reward_close); the held notice at the top (D1172, D1183: "…click here to see") had
 no way to close: a click only opened. A held highlighted notice now has its own ✕ (GameHud._toast_x): it fades out;
 a click on its words still goes to the thief or the giant. Probe tools/smoke/d1225_toast_close.gd.
+
+## D1226 — The owner's Studio rig fixes applied: the eight event characters re-rigged; everything committed (19 Dec 2026)
+The owner: "OK, do the rig, commit everything" (their Character Studio rig_fix.json edits, held since "leave rig_fix
+as is"). tools/blender/rerig_character.py run for e01_guard_a, e02_guard_b, e03_pickpocket, e04_cat_burglar,
+e05_master_thief, e08_mikoshi_nyudo, e09_umibozu (its first rig_fix) and e10_ogama: their joints moved (4 to 8 each)
+and their weights made again (auto, the head above the neck its own, smoothed); each model before saved in its
+work/ folder. The portraits stay (drawn from the standing pose, which a re-rig doesn't change). Probe
+tools/smoke/d1226_rerig.gd: all eight walk and wave, no torn skin. The Tripo references for the new market events
+(art_source/ref/new-market-events, 12 models) committed with them (LFS).
