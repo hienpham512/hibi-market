@@ -47,6 +47,7 @@ var _x: Button
 
 
 func _ready() -> void:
+	set_meta(&"fits_itself", true)  # (D1212: a full screen sized by itself: ModalFit leaves it be)
 	ModalGate.join(self)
 	layer = 60  # (over the HUD, notifications and the other cards: nothing comes over it)
 	var shade := ColorRect.new()

@@ -12147,3 +12147,12 @@ character keeps chest-deep at its surface (0.45 of their height under it), their
 The owner: "make Tetsu search further along the river". _shore_seat's owned passes reach 200 m (D1209: 60 m); this
 went in with D1210's commit. Probe tools/smoke/d1209_tetsu_seat.gd: all seven water parts' seats now on owned, empty
 cells (river_0_0's moved from unbought land to (-38, -46)).
+
+## D1212 — Full-screen views no longer shrunk by ModalFit (19 Dec 2026)
+The owner (the skill tree drawn smaller, down and to the right, a dark strip at its left): "this UI bug is not fixed".
+ModalFit (D1188) also looked inside a full-screen layout: the skill tree's column holds its top row and its tree
+filling the screen by design; they were taken for panels too wide and scaled and centred. ModalFit now looks one level
+in only for a holder that centres or simply holds its panel (a CenterContainer, a plain Control), never a laid-out
+container; and the full-screen views mark themselves `fits_itself`: the skill tree, the world map, the story book, the
+pack picker, the title, the farmhouse, the Customer Book. Probe tools/smoke/d1212_full_screens.gd: the skill tree
+whole on the screen again, a window (Your places) still fitted.

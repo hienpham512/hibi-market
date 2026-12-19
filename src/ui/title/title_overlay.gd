@@ -41,6 +41,7 @@ const SETTINGS_SPARE: float = 250.0
 func _ready() -> void:
 	layer = 60
 	if in_game:  # (D718: the in-game menu is one pop-up too: what was open steps aside and comes back after)
+		set_meta(&"fits_itself", true)  # (D1212: a full screen sized by itself: ModalFit leaves it be)
 		ModalGate.join(self)
 	var shade := ColorRect.new()
 	_shade = shade

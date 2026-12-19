@@ -61,6 +61,7 @@ static func create(book_state: CustomerBookState = null, show_night: bool = fals
 
 
 func _ready() -> void:
+	set_meta(&"fits_itself", true)  # (D1212: a full screen sized by itself: ModalFit leaves it be)
 	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	UiStyle.install_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)

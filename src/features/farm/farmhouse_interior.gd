@@ -55,6 +55,7 @@ var _hint: Label
 
 
 func _ready() -> void:
+	set_meta(&"fits_itself", true)  # (D1212: a full screen sized by itself: ModalFit leaves it be)
 	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 30
 	_build_house()

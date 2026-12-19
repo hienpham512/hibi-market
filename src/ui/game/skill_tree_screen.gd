@@ -18,6 +18,7 @@ var pan: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	layer = 36  # (over the windows)
+	set_meta(&"fits_itself", true)  # (D1212: a full screen of its own: ModalFit leaves it be)
 	ModalGate.join(self)
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.03, 0.08, 0.97)  # (the window behind hidden: the tree alone)

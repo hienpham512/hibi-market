@@ -42,6 +42,7 @@ var _ribbons: VBoxContainer
 
 func _ready() -> void:
 	layer = 37
+	set_meta(&"fits_itself", true)  # (D1212: a full screen sized by itself: ModalFit leaves it be)
 	ModalGate.join(self)
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.62)

@@ -34,7 +34,9 @@ func _panels(host: Node, view: Vector2) -> Array[Control]:
 		return out
 	roots.append(host)
 	for n: Node in host.get_children():  # (a full-screen root holding the panel: look one level in)
-		if n is Control and _full(n as Control, view):
+		# (D1212, the owner: "this UI bug is not fixed" (the skill tree shrunk and off to one side): only a holder that
+		# centres or simply holds its panel; never a laid-out full screen (a column, a row), whose parts fill it by design)
+		if n is Control and _full(n as Control, view) and (n is CenterContainer or not n is Container):
 			roots.append(n)
 	for r: Node in roots:
 		for n: Node in r.get_children():
