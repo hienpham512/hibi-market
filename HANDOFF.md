@@ -1,5 +1,13 @@
 # HANDOFF — start here
 
+## 19 Dec, late night (D1225–D1229, same branch, not merged or pushed)
+- Held thief/giant notices have a ✕ (D1225). The owner's Studio rig fixes applied to e01–e05, e08–e10 and committed
+  with the event references (D1226). The sunken treasure chest opens into a reward pack and pearls (D1227).
+- Old Tetsu swims lying flat, a crawl (tools/blender/add_swim_clip.py; HandHold leaves a swimmer's arms) (D1228).
+- Shrines, Jizo and the temple: their own level-2/3 models (tools/blender/shrine_levels.py → <model>_lv2/3.glb),
+  shown in place of the level-1 meshes (D1229).
+- Open: only the merge/push of this branch and `feature/shop-pause`, on the owner's word.
+
 ## 19 Dec, night (D1221–D1224, same branch, not merged or pushed)
 - Orders are filled, not held (D1223): nothing is kept back for orders; a Fill on every kind (taken, board, neighbours'
   wishes, "Fill what you have"), filled goods out of the storehouse; the order keeper fills all it can each turn;
