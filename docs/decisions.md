@@ -12371,3 +12371,11 @@ Tests test_food_stalls (rewritten, + dishes from the storehouse and Make now); p
 
 ## D1234 — Make now to the right of Sale (19 Dec 2026)
 The owner: "put Make now on the right of Sale" (Priority → Market, a food stall's dishes, D1233).
+
+## D1235 — Every Priority… is Make now…, with the one window (19 Dec 2026)
+The owner: "change every Priority to Make now, and its window, in Priority". The Crops, Orchard and Animals tabs'
+"Priority…" are "Make now…" (as the Workshops' and the dishes', D1231, D1233); their window (GrowPicker) is laid out
+as MakePicker: the good large in a ring, Make now, its name, where it comes from (grown on the farm, the orchard, the
+animals) and "ready in your storehouse at once"; How many (− n + +5 +10); "the time it takes to grow and the seeds
+to buy are in the price"; one price panel; one "Make n now". The tabs' notes say Make now. "plots" was untranslated
+in every language: done. Probe tools/smoke/d1235_grow_make_now.gd.

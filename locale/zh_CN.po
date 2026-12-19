@@ -3630,6 +3630,12 @@ msgstr "动物之友"
 msgid "From"
 msgstr "原料"
 
+msgid "From the animals"
+msgstr "来自动物"
+
+msgid "From the orchard"
+msgstr "来自果园"
+
 msgid "Front view"
 msgstr "正面视角"
 
@@ -3770,9 +3776,6 @@ msgstr "去获取"
 
 msgid "Get it first"
 msgstr "先准备"
-
-msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
-msgstr "立即获得：按生长所需时间和要买的种子，用金币（×1.25）和心付支付。"
 
 msgid "Geta"
 msgstr "木屐"
@@ -4031,6 +4034,9 @@ msgstr "扩充"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
+
+msgid "Grown on the farm"
+msgstr "在农场种植"
 
 msgid "Grows in"
 msgstr "生长时间"
@@ -4649,15 +4655,6 @@ msgstr "食材"
 
 msgid "Inside one room, clear of the walls"
 msgstr "放在同一个房间里，离开墙"
-
-msgid "Instant"
-msgstr "立即"
-
-msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
-msgstr "立即：任何物品马上获得，无论是否在生长：按所需时间和要买的种子，用金币（×1.25）和心付支付。"
-
-msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
-msgstr "立即：马上制作；仓库缺的先种好或做好，全部用金币（×1.25）和心付支付。"
 
 msgid "Iron ore"
 msgstr "铁矿石"
@@ -5414,6 +5411,12 @@ msgstr "在点心坊做麻糬"
 
 msgid "Make now"
 msgstr "立即制作"
+
+msgid "Make now: any good at once, growing or not: the time it takes and the seeds to buy are in the price."
+msgstr "立即制作：无论是否在生长，任何货物都能马上得到；生长时间和要买的种子都算在价格里。"
+
+msgid "Make now: made at once; what the storehouse lacks is grown or made first, all in the price."
+msgstr "立即制作：马上做好；仓库缺少的会先种或先做，全部算在价格里。"
 
 msgid "Make now…"
 msgstr "立即制作…"
@@ -7103,12 +7106,6 @@ msgstr "已下优先订单：%s后完成"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "优先订单：%d个%s，%s后完成。"
-
-msgid "Priority: %s"
-msgstr "优先：%s"
-
-msgid "Priority…"
-msgstr "优先…"
 
 msgid "Profile"
 msgstr "资料"
@@ -9189,6 +9186,9 @@ msgstr "小偷的袋子"
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "售票处的海玻璃兑换：用海玻璃换岛上的商品。"
 
+msgid "The time it takes to grow and the seeds to buy are in the price."
+msgstr "生长时间和要买的种子都算在价格里。"
+
 msgid "The time moves to %s."
 msgstr "时间来到了%s。"
 
@@ -10521,9 +10521,6 @@ msgstr "约%d秒"
 msgid "ago"
 msgstr "前"
 
-msgid "all ready in %s"
-msgstr "全部%s后"
-
 msgid "animals"
 msgstr "只动物"
 
@@ -10834,7 +10831,7 @@ msgid "plant your seeds and harvest"
 msgstr "种下种子并收获"
 
 msgid "plots"
-msgstr "plots"
+msgstr "块地"
 
 msgid "pottery"
 msgstr "陶器"

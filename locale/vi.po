@@ -3630,6 +3630,12 @@ msgstr "Bạn của muôn loài"
 msgid "From"
 msgstr "Từ"
 
+msgid "From the animals"
+msgstr "Từ vật nuôi"
+
+msgid "From the orchard"
+msgstr "Từ vườn cây"
+
 msgid "Front view"
 msgstr "Nhìn trực diện"
 
@@ -3770,9 +3776,6 @@ msgstr "Lấy nó"
 
 msgid "Get it first"
 msgstr "Cần có trước"
-
-msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
-msgstr "Có ngay: thời gian trồng và hạt giống cần mua, trả bằng tiền (×1.25) và tiền đêm."
 
 msgid "Geta"
 msgstr "Geta"
@@ -4031,6 +4034,9 @@ msgstr "Phát triển"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
+
+msgid "Grown on the farm"
+msgstr "Trồng ở nông trại"
 
 msgid "Grows in"
 msgstr "Thời gian lớn"
@@ -4649,15 +4655,6 @@ msgstr "Nguyên liệu"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Trong một phòng, không chạm tường"
-
-msgid "Instant"
-msgstr "Ngay lập tức"
-
-msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
-msgstr "Tức thì: bất kỳ món nào ngay bây giờ, dù đang trồng hay không: thời gian và hạt giống cần mua, bằng tiền (×1.25) và tiền đêm."
-
-msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
-msgstr "Tức thì: làm ngay; thứ kho thiếu sẽ được trồng hoặc làm trước, tất cả trả bằng tiền (×1.25) và tiền đêm."
 
 msgid "Iron ore"
 msgstr "Quặng sắt"
@@ -5414,6 +5411,12 @@ msgstr "Làm mochi ở bếp bánh kẹo"
 
 msgid "Make now"
 msgstr "Làm ngay"
+
+msgid "Make now: any good at once, growing or not: the time it takes and the seeds to buy are in the price."
+msgstr "Làm ngay: món nào cũng có ngay, dù đang trồng hay không; thời gian trồng và hạt giống phải mua đã tính vào giá."
+
+msgid "Make now: made at once; what the storehouse lacks is grown or made first, all in the price."
+msgstr "Làm ngay: xong tức thì; thứ kho còn thiếu sẽ được trồng hoặc làm trước, tất cả đã tính vào giá."
 
 msgid "Make now…"
 msgstr "Làm ngay…"
@@ -7103,12 +7106,6 @@ msgstr "Đã đặt đơn ưu tiên: xong sau %s"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Đơn ưu tiên: %d %s, xong sau %s."
-
-msgid "Priority: %s"
-msgstr "Ưu tiên: %s"
-
-msgid "Priority…"
-msgstr "Ưu tiên…"
 
 msgid "Profile"
 msgstr "Hồ sơ"
@@ -9189,6 +9186,9 @@ msgstr "Túi của kẻ trộm"
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "Đổi thủy tinh biển ở quầy vé: lấy hàng của đảo."
 
+msgid "The time it takes to grow and the seeds to buy are in the price."
+msgstr "Thời gian trồng và hạt giống phải mua đã tính vào giá."
+
 msgid "The time moves to %s."
 msgstr "Giờ đã chuyển sang %s."
 
@@ -10521,9 +10521,6 @@ msgstr "khoảng %d giây"
 msgid "ago"
 msgstr "trước"
 
-msgid "all ready in %s"
-msgstr "xong hết sau %s"
-
 msgid "animals"
 msgstr "con vật"
 
@@ -10834,7 +10831,7 @@ msgid "plant your seeds and harvest"
 msgstr "gieo hạt và thu hoạch"
 
 msgid "plots"
-msgstr "plots"
+msgstr "ô đất"
 
 msgid "pottery"
 msgstr "đồ gốm"

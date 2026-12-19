@@ -3630,6 +3630,12 @@ msgstr "動物たちの友"
 msgid "From"
 msgstr "材料"
 
+msgid "From the animals"
+msgstr "動物から"
+
+msgid "From the orchard"
+msgstr "果樹園から"
+
 msgid "Front view"
 msgstr "正面から"
 
@@ -3770,9 +3776,6 @@ msgstr "手に入れる"
 
 msgid "Get it first"
 msgstr "まず用意"
-
-msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
-msgstr "今すぐ手に入れる：育つ時間と買う種の分を、お金（×1.25）と心付けで払います。"
 
 msgid "Geta"
 msgstr "下駄"
@@ -4031,6 +4034,9 @@ msgstr "増やす"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
+
+msgid "Grown on the farm"
+msgstr "畑で育てる"
 
 msgid "Grows in"
 msgstr "育つまで"
@@ -4649,15 +4655,6 @@ msgstr "材料"
 
 msgid "Inside one room, clear of the walls"
 msgstr "ひとつの部屋の中、壁から離して"
-
-msgid "Instant"
-msgstr "即時"
-
-msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
-msgstr "即時：育っていてもいなくても今すぐ：かかる時間と買う種の分を、お金（×1.25）と心付けで。"
-
-msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
-msgstr "即時：今すぐ作ります。倉庫に足りないものは先に育てたり作ったりし、すべてお金（×1.25）と心付けで払います。"
 
 msgid "Iron ore"
 msgstr "鉄鉱石"
@@ -5414,6 +5411,12 @@ msgstr "菓子工房で餅を作る"
 
 msgid "Make now"
 msgstr "今すぐ作る"
+
+msgid "Make now: any good at once, growing or not: the time it takes and the seeds to buy are in the price."
+msgstr "今すぐ作る：育っていてもいなくても、どの品もすぐに。育つ時間と種の代金はお代に含みます。"
+
+msgid "Make now: made at once; what the storehouse lacks is grown or made first, all in the price."
+msgstr "今すぐ作る：すぐに完成。蔵に足りない物は先に育てたり作ったりします（すべてお代に含みます）。"
 
 msgid "Make now…"
 msgstr "今すぐ作る…"
@@ -7103,12 +7106,6 @@ msgstr "優先注文しました：あと%sでできあがり"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "優先注文：%d個の%s、%s後にできあがります。"
-
-msgid "Priority: %s"
-msgstr "優先：%s"
-
-msgid "Priority…"
-msgstr "優先…"
 
 msgid "Profile"
 msgstr "プロフィール"
@@ -9189,6 +9186,9 @@ msgstr "泥棒の袋"
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "切符売り場の海ガラス交換：海ガラスを島の品と交換します。"
 
+msgid "The time it takes to grow and the seeds to buy are in the price."
+msgstr "育つ時間と種の代金はお代に含みます。"
+
 msgid "The time moves to %s."
 msgstr "時間が%sに移りました。"
 
@@ -10521,9 +10521,6 @@ msgstr "約%d秒"
 msgid "ago"
 msgstr "前"
 
-msgid "all ready in %s"
-msgstr "全部%s後"
-
 msgid "animals"
 msgstr "匹"
 
@@ -10834,7 +10831,7 @@ msgid "plant your seeds and harvest"
 msgstr "種を植えて収穫する"
 
 msgid "plots"
-msgstr "plots"
+msgstr "区画"
 
 msgid "pottery"
 msgstr "焼き物"

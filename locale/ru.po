@@ -3630,6 +3630,12 @@ msgstr "Друг всех зверей"
 msgid "From"
 msgstr "Из"
 
+msgid "From the animals"
+msgstr "От животных"
+
+msgid "From the orchard"
+msgstr "Из сада"
+
 msgid "Front view"
 msgstr "Вид спереди"
 
@@ -3770,9 +3776,6 @@ msgstr "Достать"
 
 msgid "Get it first"
 msgstr "Сначала добыть"
-
-msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
-msgstr "Сразу: время роста и семена для покупки, оплата монетами (×1,25) и кокородзукэ."
 
 msgid "Geta"
 msgstr "Гэта"
@@ -4031,6 +4034,9 @@ msgstr "Расти"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
+
+msgid "Grown on the farm"
+msgstr "Растёт на ферме"
 
 msgid "Grows in"
 msgstr "Растёт"
@@ -4649,15 +4655,6 @@ msgstr "Ингредиенты"
 
 msgid "Inside one room, clear of the walls"
 msgstr "В одной комнате, не у стены"
-
-msgid "Instant"
-msgstr "Сразу"
-
-msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
-msgstr "Мгновенно: любой товар сейчас, растёт он или нет: время и семена для покупки, монетами (×1,25) и кокородзукэ."
-
-msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
-msgstr "Мгновенно: сделано сейчас; чего нет на складе, сначала выращивается или делается, всё монетами (×1,25) и кокородзукэ."
 
 msgid "Iron ore"
 msgstr "Железная руда"
@@ -5414,6 +5411,12 @@ msgstr "Сделайте моти на кухне сладостей"
 
 msgid "Make now"
 msgstr "Сделать сейчас"
+
+msgid "Make now: any good at once, growing or not: the time it takes and the seeds to buy are in the price."
+msgstr "Сделать сейчас: любой товар сразу, растёт он или нет; время роста и семена входят в цену."
+
+msgid "Make now: made at once; what the storehouse lacks is grown or made first, all in the price."
+msgstr "Сделать сейчас: готово сразу; чего нет на складе, сначала выращивается или делается, всё входит в цену."
 
 msgid "Make now…"
 msgstr "Сделать сейчас…"
@@ -7103,12 +7106,6 @@ msgstr "Приоритетный заказ сделан: готов через 
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Срочный заказ: %d %s, готово через %s."
-
-msgid "Priority: %s"
-msgstr "Приоритет: %s"
-
-msgid "Priority…"
-msgstr "Приоритет…"
 
 msgid "Profile"
 msgstr "Профиль"
@@ -9189,6 +9186,9 @@ msgstr "Мешок вора"
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "Обмен морского стекла в кассе: морское стекло на товары острова."
 
+msgid "The time it takes to grow and the seeds to buy are in the price."
+msgstr "Время роста и семена входят в цену."
+
 msgid "The time moves to %s."
 msgstr "Время переведено на %s."
 
@@ -10521,9 +10521,6 @@ msgstr "около %d с"
 msgid "ago"
 msgstr "назад"
 
-msgid "all ready in %s"
-msgstr "всё готово через %s"
-
 msgid "animals"
 msgstr "животных"
 
@@ -10834,7 +10831,7 @@ msgid "plant your seeds and harvest"
 msgstr "посадите семена и соберите урожай"
 
 msgid "plots"
-msgstr "plots"
+msgstr "грядок"
 
 msgid "pottery"
 msgstr "керамика"

@@ -5680,7 +5680,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 	names.sort()
 	w.search_box(tr("Search goods or workshops"))
 	var pick: String = _filter_chips(w, names)
-	w.note(tr("Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."))
+	w.note(tr("Make now: made at once; what the storehouse lacks is grown or made first, all in the price."))
 	for nm: Variant in names:
 		if not pick.is_empty() and String(nm) != pick:
 			continue
@@ -5719,7 +5719,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 ## many plots, trees or animals, when the next is ready, and Priority… (sped up for coins).
 func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 	w.search_box(tr("Search goods"))
-	w.note(tr("Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."))
+	w.note(tr("Make now: any good at once, growing or not: the time it takes and the seeds to buy are in the price."))
 	var any: bool = false
 	var under: String = tr("plots") if what == "crop" else (tr("trees") if what == "fruit" else tr("animals"))
 	w.note(tr("Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."))
@@ -5738,7 +5738,7 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 			lone.add_child(gap)
 			_priority_row(w, id, tr(item.display_name), tr("Not growing now  ·  stored %d") % game.count(item.id), Color(UiPanel.TEXT, 0.55), lone)
 			continue
-		var b: Button = UiStyle.button(tr("Priority…"), 11)
+		var b: Button = UiStyle.button(tr("Make now…"), 11)  # (D1235: "Priority…" before)
 		b.custom_minimum_size.x = PRIORITY_BUTTON_W  # (D923; D931: one fixed width, its words clipped when longer)
 		b.clip_text = true
 		b.pressed.connect(func() -> void:

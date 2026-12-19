@@ -3630,6 +3630,12 @@ msgstr "Amico di ogni animale"
 msgid "From"
 msgstr "Da"
 
+msgid "From the animals"
+msgstr "Dagli animali"
+
+msgid "From the orchard"
+msgstr "Dal frutteto"
+
 msgid "Front view"
 msgstr "Vista frontale"
 
@@ -3770,9 +3776,6 @@ msgstr "Ottienilo"
 
 msgid "Get it first"
 msgstr "Prima procuratelo"
-
-msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
-msgstr "Subito: il tempo di crescita e i semi da comprare, pagati in monete (×1,25) e kokorozuke."
 
 msgid "Geta"
 msgstr "Geta"
@@ -4031,6 +4034,9 @@ msgstr "Crescere"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Coltiva il tè e tostalo alla fattoria, e riaprirò la casa da tè."
+
+msgid "Grown on the farm"
+msgstr "Coltivato alla fattoria"
 
 msgid "Grows in"
 msgstr "Cresce in"
@@ -4649,15 +4655,6 @@ msgstr "Ingredienti"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro una stanza, lontano dai muri"
-
-msgid "Instant"
-msgstr "Subito"
-
-msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
-msgstr "Istantaneo: qualsiasi bene subito, che cresca o no: il tempo e i semi da comprare, in monete (×1,25) e kokorozuke."
-
-msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
-msgstr "Istantaneo: fatto subito; ciò che manca nel magazzino viene prima coltivato o prodotto, tutto in monete (×1,25) e kokorozuke."
 
 msgid "Iron ore"
 msgstr "Minerale di ferro"
@@ -5414,6 +5411,12 @@ msgstr "Prepara mochi nella cucina dei dolci"
 
 msgid "Make now"
 msgstr "Fai ora"
+
+msgid "Make now: any good at once, growing or not: the time it takes and the seeds to buy are in the price."
+msgstr "Fai ora: qualsiasi merce subito, che stia crescendo o no; il tempo di crescita e i semi da comprare sono nel prezzo."
+
+msgid "Make now: made at once; what the storehouse lacks is grown or made first, all in the price."
+msgstr "Fai ora: pronto subito; ciò che manca in magazzino viene prima coltivato o fatto, tutto nel prezzo."
 
 msgid "Make now…"
 msgstr "Fai ora…"
@@ -7103,12 +7106,6 @@ msgstr "Ordine prioritario fatto: pronto tra %s"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Ordine prioritario: %d %s, pronto tra %s."
-
-msgid "Priority: %s"
-msgstr "Priorità: %s"
-
-msgid "Priority…"
-msgstr "Priorità…"
 
 msgid "Profile"
 msgstr "Profilo"
@@ -9189,6 +9186,9 @@ msgstr "Il sacco del ladro"
 msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
 msgstr "Lo scambio di vetro di mare alla biglietteria: vetro di mare per le merci dell'isola."
 
+msgid "The time it takes to grow and the seeds to buy are in the price."
+msgstr "Il tempo di crescita e i semi da comprare sono nel prezzo."
+
 msgid "The time moves to %s."
 msgstr "L'ora passa alle %s."
 
@@ -10521,9 +10521,6 @@ msgstr "circa %d s"
 msgid "ago"
 msgstr "fa"
 
-msgid "all ready in %s"
-msgstr "tutto pronto tra %s"
-
 msgid "animals"
 msgstr "animali"
 
@@ -10834,7 +10831,7 @@ msgid "plant your seeds and harvest"
 msgstr "pianta i semi e raccogli"
 
 msgid "plots"
-msgstr "plots"
+msgstr "appezzamenti"
 
 msgid "pottery"
 msgstr "ceramica"
