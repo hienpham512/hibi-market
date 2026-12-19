@@ -119,9 +119,13 @@ func test_priority_grow() -> void:  # (D762: crops, trees and animals under way,
 	assert_true(game.coins < coins, "paid")
 	assert_true(absi(MarketRules.rush_left(game, "field", "t1") - before / 2) <= 2, "half the time left")
 	assert_true(PriorityRules.grow_price(game, id, 2, 75).x >= PriorityRules.grow_price(game, id, 2, 25).x, "faster costs more")
+	# (D1206: Instant gives the goods now, growing or not; its kokorozuke steep)
 	var fox: int = game.fox
-	assert_true(_ask(&"priority_grow", {"item": id, "count": 1, "instant": true}).accepted and game.fox < fox, "Instant takes kokorozuke")
-	assert_eq(MarketRules.rush_left(game, "field", "t2"), 0, "ready now")
+	var have: int = game.count(StringName(id))
+	var cost: Vector2i = PriorityRules.instant_price(game, id, 3)
+	assert_true(cost.y >= PriorityRules.INSTANT_KOKORO_MIN, "at least the least kokorozuke")
+	assert_true(_ask(&"priority_grow", {"item": id, "count": 3, "instant": true}).accepted and game.fox == fox - cost.y, "Instant takes kokorozuke")
+	assert_eq(game.count(StringName(id)), have + 3, "three in the storehouse now")
 	_teardown()
 
 

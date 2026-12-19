@@ -8,7 +8,7 @@ extends CanvasLayer
 var game: GameState
 var item: String = ""
 var count: int = 1
-var speed: int = 25
+var speed: int = 100
 var on_pick: Callable
 var _body: VBoxContainer
 
@@ -17,7 +17,7 @@ static func open(from: Node, state: GameState, good: String, picked: Callable) -
 	var p := GrowPicker.new()
 	p.game = state
 	p.item = good
-	p.count = maxi(1, PriorityRules.grow_keys(state, good).size())
+	p.count = 1
 	p.on_pick = picked
 	var host: Node = from
 	while host != null and not host is CanvasLayer:
@@ -56,9 +56,9 @@ func _fill() -> void:
 		_body.remove_child(c)
 		c.queue_free()
 	var it: ItemData = game.items.get(StringName(item)) as ItemData
-	var keys: Array = PriorityRules.grow_keys(game, item)
-	var most: int = keys.size()
-	count = clampi(count, 1, maxi(1, most))
+	# (D1206: Instant: any number of the good now, growing or not)
+	var most: int = PriorityRules.MAX_COUNT
+	count = clampi(count, 1, most)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 10)
 	var pic := TextureRect.new()
@@ -76,9 +76,9 @@ func _fill() -> void:
 	_body.add_child(head)
 	var what: String = PriorityRules.grow_kind(game, item)
 	var under: String = tr("plots") if what == "crop" else (tr("trees") if what == "fruit" else tr("animals"))
-	_body.add_child(UiStyle.label(tr("Speeds up those under way, the soonest first: %d %s now.") % [most, under], 10, Color(UiPanel.TEXT, 0.8)))
-	if most <= 0:
-		_body.add_child(UiStyle.label(tr("Nothing of it is growing now: plant, or feed the animals, first."), 11, Color("ffb070")))
+	_body.add_child(UiStyle.label(tr("Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."), 10, Color(UiPanel.TEXT, 0.8)))
+	if PriorityRules.instant_price(game, item, 1).x < 0:
+		_body.add_child(UiStyle.label(tr("It can't be got on the farm."), 11, Color("ffb070")))
 		return
 	var minus_sign: String = "−"
 	var plus_sign: String = "+"
@@ -103,17 +103,19 @@ func _fill() -> void:
 		count = mini(most, count + 1)
 		_fill())
 	qty.add_child(more)
-	var all: Button = UiStyle.button(tr("All %d") % most, 11)
-	all.disabled = count >= most
-	all.pressed.connect(func() -> void:
-		count = most
-		_fill())
-	qty.add_child(all)
+	for step: int in [5, 10]:  # (D1206: quick steps)
+		var add: Button = UiStyle.button("+%d" % step, 11)
+		var st: int = step
+		add.disabled = count >= most
+		add.pressed.connect(func() -> void:
+			count = mini(most, count + st)
+			_fill())
+		qty.add_child(add)
 	_body.add_child(qty)
-	var last: int = int(keys[count - 1][2])  # (the last of them to be ready)
+	var last: int = 0
 	var speeds := HBoxContainer.new()
 	speeds.add_theme_constant_override(&"separation", 8)
-	for s: int in PriorityRules.SPEEDS + [100]:
+	for s: int in [100]:  # (D1206, the owner: "remove the faster ones, keep only Instant")
 		var cost: Vector2i = PriorityRules.grow_price(game, item, count, s)
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(128, 96)
@@ -148,7 +150,7 @@ func _fill() -> void:
 		coins.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		inner.add_child(coins)
 		if cost.y > 0:
-			var k: Control = Icons.amount("kokorozuke", str(cost.y), 20.0, UiPanel.TEXT if game.fox >= cost.y else Color("ffb070"))
+			var k: Control = Icons.amount("kokorozuke", str(cost.y), 20.0, UiPanel.TEXT if game.kokorozuke >= cost.y else Color("ffb070"))
 			k.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			k.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			inner.add_child(k)
@@ -159,9 +161,9 @@ func _fill() -> void:
 		speeds.add_child(b)
 	_body.add_child(speeds)
 	var cost_now: Vector2i = PriorityRules.grow_price(game, item, count, speed)
-	var go: Button = UiStyle.button(tr("Rush"), 13)
+	var go: Button = UiStyle.button(tr("Instant"), 13)
 	UiStyle.kind(go, &"primary")
-	go.disabled = game.coins < cost_now.x or game.fox < cost_now.y
+	go.disabled = game.coins < cost_now.x or game.kokorozuke < cost_now.y
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	go.pressed.connect(func() -> void:
 		queue_free()

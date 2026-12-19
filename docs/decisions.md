@@ -12097,3 +12097,16 @@ by a wanted crop only, and Godot's sort isn't stable: each turn the next plot co
 keys: a wanted crop's plot first, then the nearest to where he stands (off screen, their own order). Probe
 tools/smoke/d1205_crop_walk.gd on the owner's save: 30 jobs (till, plant, harvest, seeds), about 1 m between most,
 4–9 m to a ripe plot further on.
+
+## D1206 — Priority is Instant only, for any good: the whole cost ×1.25 in coins, steep kokorozuke (19 Dec 2026)
+The owner: "this priority can be for anything: it counts the money of buying, rushing… ×1.25, and the night coins for
+instant; remove these (25 / 50 / 75 % faster), keep only Instant for now; make its night coins expensive".
+- PriorityRules.instant_price(item, n): a workshop good takes what the storehouse has; the rest of the time (its
+  batches, and what is short, grown or made from nothing: source_seconds) is rushed: coins = (that time's rush +
+  buy_cost, the seeds to buy) × PREMIUM 1.25; kokorozuke = the rush's kokorozuke × INSTANT_KOKORO_X 3, at least
+  INSTANT_KOKORO_MIN 5. A fish or a forest find can't be got this way.
+- price() and grow_price() at speed 100 use it. priority_grow with instant gives `count` of the good now, growing or not
+  (it needed something under way before).
+- MakePicker and GrowPicker show Instant only; the Crops / Orchard / Animals tabs offer it on every good, growing or
+  not; GrowPicker counts goods (up to 99, +5 / +10).
+Test test_priority_grow: Instant adds the goods and takes its kokorozuke (at least the least).

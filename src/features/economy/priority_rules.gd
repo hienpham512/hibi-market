@@ -215,8 +215,59 @@ static func normal_seconds(state: GameState, recipe: RecipeData, count: int) -> 
 	return batches(recipe, count) * MarketRules.craft_seconds_for(state, recipe, MarketRules.factory_step(state, ws))
 
 
+## D1206 (the owner: "priority can be for anything: it counts the money of buying, rushing… ×1.25, and the night coins
+## for instant; remove the faster ones, keep only Instant; make its night coins expensive"): Instant for any good the
+## farm can give (crop, fruit, animal good, workshop good; a workshop good takes what the storehouse has): coins = (the
+## rush of the whole time + the seeds to buy) × PREMIUM; kokorozuke = the rush's kokorozuke × INSTANT_KOKORO_X, at least
+## INSTANT_KOKORO_MIN. (-1, -1): it can't be got on the farm (a fish, a forest find).
+const INSTANT_KOKORO_X: float = 3.0
+const INSTANT_KOKORO_MIN: int = 5
+
+
+static func instant_price(state: GameState, item: String, n: int) -> Vector2i:
+	var sec: int = 0
+	var buy: int = 0
+	var rc: RecipeData = recipe_for(state, item)
+	if rc != null:
+		sec = normal_seconds(state, rc, n)
+		var short: Dictionary = short_of(state, rc, n)
+		for k: Variant in short:
+			var ks: int = source_seconds(state, String(k), int(short[k]))
+			if ks < 0:
+				return Vector2i(-1, -1)
+			sec += ks
+			buy += buy_cost(state, String(k), int(short[k]))
+	else:
+		sec = source_seconds(state, item, n)
+		if sec < 0:
+			return Vector2i(-1, -1)
+		buy = buy_cost(state, item, n)
+	var coins: int = int(ceil((sec / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE + buy) * PREMIUM))
+	var kokoro: int = maxi(INSTANT_KOKORO_MIN, int(ceil(float(sec) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE * INSTANT_KOKORO_X)))
+	return Vector2i(maxi(1, coins), kokoro)
+
+
+## D1206: the coins of what would be bought to get `n` of a good from nothing: a crop's seeds, a workshop good's own
+## (three steps down at most).
+static func buy_cost(state: GameState, item: String, n: int, depth: int = 0) -> int:
+	if n <= 0 or depth > 3:
+		return 0
+	var it: ItemData = state.items.get(StringName(item)) as ItemData
+	if it != null and it.kind == ItemData.Kind.CROP:
+		return it.seed_cost * ceili(float(n) / maxf(1.0, it.harvest))
+	var rc: RecipeData = recipe_for(state, item)
+	if rc == null:
+		return 0
+	var total: int = 0
+	for k: Variant in rc.inputs:
+		total += buy_cost(state, String(k), int(rc.inputs[k]) * batches(rc, n), depth + 1)
+	return total
+
+
 ## What it costs: [coins, kokorozuke] for `speed` % faster (100: instant, which also takes kokorozuke).
 static func price(state: GameState, recipe: RecipeData, count: int, speed: int) -> Vector2i:
+	if speed >= 100:
+		return instant_price(state, String(recipe.output), count)  # (D1206)
 	var whole: int = normal_seconds(state, recipe, count)
 	var saved: float = whole * clampi(speed, 0, 100) / 100.0
 	# (the least it costs grows with the speed: 5, 10, 15 coins, Instant 20; a short job still costs more the faster)
@@ -400,6 +451,8 @@ static func grow_keys(state: GameState, item: String) -> Array:
 
 ## What speeding `count` of them by `speed` % costs: [coins, kokorozuke] (speed 100: instant).
 static func grow_price(state: GameState, item: String, count: int, speed: int) -> Vector2i:
+	if speed >= 100:
+		return instant_price(state, item, count)  # (D1206: `count` goods now, growing or not)
 	var keys: Array = grow_keys(state, item).slice(0, maxi(0, count))
 	var whole: int = 0
 	for k: Array in keys:
@@ -417,6 +470,23 @@ func _priority_grow(r: BackendRequest) -> BackendResult:
 	if not instant and not SPEEDS.has(speed):
 		return BackendResult.refuse("", &"bad_request")
 	var keys: Array = grow_keys(game, item)
+	if instant:  # (D1206: `count` of the good now, whether it grows or not: its whole time's rush and its seeds)
+		var n: int = clampi(int(r.payload.get("count", 1)), 1, MAX_COUNT)
+		var c2: Vector2i = instant_price(game, item, n)
+		if c2.x < 0:
+			return BackendResult.refuse("", &"bad_request")
+		if game.coins < c2.x:
+			return BackendResult.refuse("", &"not_enough_coins")
+		if game.kokorozuke < c2.y:
+			return BackendResult.refuse("", &"not_enough_fox")
+		game.coins -= c2.x
+		game.kokorozuke -= c2.y
+		game.spend("rush", c2.x, c2.y)
+		game.add_item(StringName(item), n)
+		game.record(&"rush")
+		game.record(StringName("grow_" + item), n)
+		game.notify()
+		return BackendResult.accept("", {"item": item, "count": n, "coins": c2.x, "kokorozuke": c2.y, "instant": true})
 	var count: int = clampi(int(r.payload.get("count", 1)), 1, maxi(1, keys.size()))
 	if keys.is_empty():
 		return BackendResult.refuse("", &"nothing_growing")

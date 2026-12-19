@@ -789,9 +789,6 @@ msgstr "Una parcela fuera de la valla"
 msgid "A pond's rim"
 msgstr "El borde de un estanque"
 
-msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
-msgstr "Un encargo prioritario tiene su propio sitio en el taller y se hace más rápido pagando monedas; Al instante también cuesta kokorozuke."
-
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "Un joven ninja veloz que nunca pierde de vista a un ladrón."
 
@@ -986,9 +983,6 @@ msgstr "Avisarme en segundo plano (barcos, puestos agotados)"
 
 msgid "All"
 msgstr "Todos"
-
-msgid "All %d"
-msgstr "Todo %d"
 
 msgid "All customers %d/%d"
 msgstr "Todos los clientes %d/%d"
@@ -3753,6 +3747,9 @@ msgstr "Conseguirlo"
 msgid "Get it first"
 msgstr "Consíguelo primero"
 
+msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
+msgstr "Ya mismo: el tiempo de crecimiento y las semillas a comprar, pagados en monedas (×1,25) y kokorozuke."
+
 msgid "Geta"
 msgstr "Geta"
 
@@ -4626,6 +4623,12 @@ msgstr "Al instante"
 msgid "Instant rushes what's missing too"
 msgstr "Instantáneo también consigue lo que falta"
 
+msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
+msgstr "Instantáneo: cualquier producto ya, crezca o no: el tiempo y las semillas a comprar, en monedas (×1,25) y kokorozuke."
+
+msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
+msgstr "Instantáneo: hecho ya; lo que falta en el almacén se cultiva o se hace antes, todo pagado en monedas (×1,25) y kokorozuke."
+
 msgid "Iron ore"
 msgstr "Mineral de hierro"
 
@@ -4652,6 +4655,9 @@ msgstr "Recetas de la isla."
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Santuario del islote abierto + ambiente máximo + todo tipo de tiendas abiertas"
+
+msgid "It can't be got on the farm."
+msgstr "No se puede conseguir en la granja."
 
 msgid "It can't sit on that"
 msgstr "No puede ir encima de eso"
@@ -7515,9 +7521,6 @@ msgstr "Cuerda"
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "Hace recados: lleva productos entre la granja y el mercado."
 
-msgid "Rush"
-msgstr "Acelerar"
-
 msgid "Rush all · %d銭"
 msgstr "Acelerar todo · %d銭"
 
@@ -8205,20 +8208,11 @@ msgstr "Especial: %s se vende al doble"
 msgid "Special: %s ×2"
 msgstr "Especial: %s ×2"
 
-msgid "Sped up: %d of %s."
-msgstr "Acelerado: %d de %s."
-
 msgid "Speed tip"
 msgstr "Propina por rapidez"
 
-msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
-msgstr "Acelera lo que crece: elige cuántos y cuánto más rápido; cuanto más rápido, más caro. Al instante también cuesta kokorozuke."
-
 msgid "Speed ×%.2f"
 msgstr "Velocidad ×%.2f"
-
-msgid "Speeds up those under way, the soonest first: %d %s now."
-msgstr "Acelera los que están en marcha, los más próximos primero: %d %s ahora."
 
 msgid "Spend more points in this branch first."
 msgstr "Gasta primero más puntos en esta rama."

@@ -8,7 +8,7 @@ extends CanvasLayer
 var game: GameState
 var recipe: RecipeData
 var count: int = 1
-var speed: int = 25
+var speed: int = 100
 var on_pick: Callable
 var _body: VBoxContainer
 
@@ -138,7 +138,7 @@ func _fill() -> void:
 	var speeds := HBoxContainer.new()
 	speeds.add_theme_constant_override(&"separation", 8)
 	var whole: int = PriorityRules.normal_seconds(game, recipe, count)
-	for s: int in PriorityRules.SPEEDS + [100]:
+	for s: int in [100]:  # (D1206, the owner: "remove the faster ones, keep only Instant")
 		var cost: Vector2i = PriorityRules.price(game, recipe, count, s)
 		var time_text: String = tr("Instant") if s >= 100 else _time(maxi(5, int(round(whole * (100 - s) / 100.0))))
 		var b := Button.new()

@@ -789,9 +789,6 @@ msgstr "Грядка за оградой"
 msgid "A pond's rim"
 msgstr "Край пруда"
 
-msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
-msgstr "Срочный заказ получает своё место в мастерской и делается быстрее за монеты; «Сразу» стоит ещё и кокородзукэ."
-
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "Быстрый юный ниндзя, никогда не упускающий вора из виду."
 
@@ -986,9 +983,6 @@ msgstr "Оповещать в фоне (корабли, распроданные
 
 msgid "All"
 msgstr "Все"
-
-msgid "All %d"
-msgstr "Все %d"
 
 msgid "All customers %d/%d"
 msgstr "Все гости %d/%d"
@@ -3753,6 +3747,9 @@ msgstr "Достать"
 msgid "Get it first"
 msgstr "Сначала добыть"
 
+msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
+msgstr "Сразу: время роста и семена для покупки, оплата монетами (×1,25) и кокородзукэ."
+
 msgid "Geta"
 msgstr "Гэта"
 
@@ -4626,6 +4623,12 @@ msgstr "Сразу"
 msgid "Instant rushes what's missing too"
 msgstr "Мгновенно — с недостающим тоже"
 
+msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
+msgstr "Мгновенно: любой товар сейчас, растёт он или нет: время и семена для покупки, монетами (×1,25) и кокородзукэ."
+
+msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
+msgstr "Мгновенно: сделано сейчас; чего нет на складе, сначала выращивается или делается, всё монетами (×1,25) и кокородзукэ."
+
 msgid "Iron ore"
 msgstr "Железная руда"
 
@@ -4652,6 +4655,9 @@ msgstr "Островные рецепты."
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
+
+msgid "It can't be got on the farm."
+msgstr "Это нельзя получить на ферме."
 
 msgid "It can't sit on that"
 msgstr "Это туда не поставить"
@@ -7515,9 +7521,6 @@ msgstr "Верёвка"
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "Бегает по делам: носит товары между фермой и рынком."
 
-msgid "Rush"
-msgstr "Ускорить"
-
 msgid "Rush all · %d銭"
 msgstr "Ускорить всё · %d銭"
 
@@ -8205,20 +8208,11 @@ msgstr "Особое: %s продаётся вдвое дороже"
 msgid "Special: %s ×2"
 msgstr "Товар дня: %s ×2"
 
-msgid "Sped up: %d of %s."
-msgstr "Ускорено: %d (%s)."
-
 msgid "Speed tip"
 msgstr "Чаевые за скорость"
 
-msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
-msgstr "Ускорьте то, что растёт: выберите сколько и насколько быстрее; чем быстрее, тем дороже. «Сразу» стоит ещё и кокородзукэ."
-
 msgid "Speed ×%.2f"
 msgstr "Скорость ×%.2f"
-
-msgid "Speeds up those under way, the soonest first: %d %s now."
-msgstr "Ускоряет те, что в работе, ближайшие первыми: сейчас %d (%s)."
 
 msgid "Spend more points in this branch first."
 msgstr "Сначала вложите больше очков в эту ветку."

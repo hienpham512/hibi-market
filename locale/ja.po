@@ -789,9 +789,6 @@ msgstr "柵の外の畑"
 msgid "A pond's rim"
 msgstr "池のふち"
 
-msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
-msgstr "優先注文は工房に専用の場所をもらい、銭で早く作られます。即時は心付けも必要です。"
-
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "泥棒を見失わない素早い若い忍者。"
 
@@ -986,9 +983,6 @@ msgstr "バックグラウンドで知らせる（船、売り切れ）"
 
 msgid "All"
 msgstr "すべて"
-
-msgid "All %d"
-msgstr "全部 %d"
 
 msgid "All customers %d/%d"
 msgstr "すべてのお客さま %d/%d"
@@ -3753,6 +3747,9 @@ msgstr "手に入れる"
 msgid "Get it first"
 msgstr "まず用意"
 
+msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
+msgstr "今すぐ手に入れる：育つ時間と買う種の分を、お金（×1.25）と心付けで払います。"
+
 msgid "Geta"
 msgstr "下駄"
 
@@ -4626,6 +4623,12 @@ msgstr "即時"
 msgid "Instant rushes what's missing too"
 msgstr "即時なら足りない材料も急いで用意します"
 
+msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
+msgstr "即時：育っていてもいなくても今すぐ：かかる時間と買う種の分を、お金（×1.25）と心付けで。"
+
+msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
+msgstr "即時：今すぐ作ります。倉庫に足りないものは先に育てたり作ったりし、すべてお金（×1.25）と心付けで払います。"
+
 msgid "Iron ore"
 msgstr "鉄鉱石"
 
@@ -4652,6 +4655,9 @@ msgstr "島の料理。"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
+
+msgid "It can't be got on the farm."
+msgstr "農場では手に入りません。"
 
 msgid "It can't sit on that"
 msgstr "それの上には置けません"
@@ -7515,9 +7521,6 @@ msgstr "縄"
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "使い走り：農場と市場のあいだで品を運びます。"
 
-msgid "Rush"
-msgstr "急がせる"
-
 msgid "Rush all · %d銭"
 msgstr "すべて急がせる · %d銭"
 
@@ -8205,20 +8208,11 @@ msgstr "おすすめ：%sが2倍で売れます"
 msgid "Special: %s ×2"
 msgstr "目玉商品：%s ×2"
 
-msgid "Sped up: %d of %s."
-msgstr "急がせました：%d（%s）。"
-
 msgid "Speed tip"
 msgstr "早さのチップ"
 
-msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
-msgstr "育っているものを急がせます。数と速さを選んでください。速いほど高くなります。即時は心付けも必要です。"
-
 msgid "Speed ×%.2f"
 msgstr "速さ ×%.2f"
-
-msgid "Speeds up those under way, the soonest first: %d %s now."
-msgstr "進行中のものを、早く終わるものから急がせます：今%d%s。"
 
 msgid "Spend more points in this branch first."
 msgstr "まずこの系統にもっとポイントを使いましょう。"

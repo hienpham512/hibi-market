@@ -789,9 +789,6 @@ msgstr "울타리 밖의 밭"
 msgid "A pond's rim"
 msgstr "연못 가장자리"
 
-msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
-msgstr "우선 주문은 공방에 자리를 따로 받아 돈을 내면 더 빨리 만들어집니다. 즉시 완성은 마음 값도 듭니다."
-
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "도둑을 절대 놓치지 않는 날쌘 젊은 닌자."
 
@@ -986,9 +983,6 @@ msgstr "백그라운드 알림(배, 품절)"
 
 msgid "All"
 msgstr "전체"
-
-msgid "All %d"
-msgstr "전부 %d"
 
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
@@ -3753,6 +3747,9 @@ msgstr "구하러 가기"
 msgid "Get it first"
 msgstr "먼저 구하기"
 
+msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
+msgstr "지금 받기: 자라는 시간과 살 씨앗만큼 동전(×1.25)과 마음값으로 내요."
+
 msgid "Geta"
 msgstr "게타"
 
@@ -4626,6 +4623,12 @@ msgstr "즉시"
 msgid "Instant rushes what's missing too"
 msgstr "즉시 완성은 부족한 재료도 서둘러 마련해요"
 
+msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
+msgstr "즉시: 자라고 있든 아니든 지금 바로: 걸리는 시간과 살 씨앗만큼 동전(×1.25)과 마음값으로."
+
+msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
+msgstr "즉시: 지금 만들어요. 창고에 없는 건 먼저 키우거나 만들고, 모두 동전(×1.25)과 마음값으로 내요."
+
 msgid "Iron ore"
 msgstr "철광석"
 
@@ -4652,6 +4655,9 @@ msgstr "섬 요리법."
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
+
+msgid "It can't be got on the farm."
+msgstr "농장에서는 얻을 수 없어요."
 
 msgid "It can't sit on that"
 msgstr "그 위에는 놓을 수 없어요"
@@ -7515,9 +7521,6 @@ msgstr "밧줄"
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "심부름: 농장과 시장 사이에서 물건을 날라요."
 
-msgid "Rush"
-msgstr "서두르기"
-
 msgid "Rush all · %d銭"
 msgstr "모두 서두르기 · %d銭"
 
@@ -8205,20 +8208,11 @@ msgstr "오늘의 특선: %s 두 배 가격"
 msgid "Special: %s ×2"
 msgstr "특가: %s ×2"
 
-msgid "Sped up: %d of %s."
-msgstr "서둘렀습니다: %d개 (%s)."
-
 msgid "Speed tip"
 msgstr "빠른 배달 팁"
 
-msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
-msgstr "자라는 것을 서두릅니다: 개수와 속도를 고르세요. 빠를수록 비쌉니다. 즉시는 마음 값도 듭니다."
-
 msgid "Speed ×%.2f"
 msgstr "속도 ×%.2f"
-
-msgid "Speeds up those under way, the soonest first: %d %s now."
-msgstr "진행 중인 것을 빨리 끝나는 것부터 서두릅니다: 지금 %d%s."
 
 msgid "Spend more points in this branch first."
 msgstr "먼저 이 계열에 포인트를 더 쓰세요."

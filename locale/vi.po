@@ -789,9 +789,6 @@ msgstr "Luống ngoài hàng rào"
 msgid "A pond's rim"
 msgstr "Mép ao"
 
-msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
-msgstr "Đơn ưu tiên có chỗ riêng trong xưởng và được làm nhanh hơn bằng tiền; Ngay lập tức còn tốn kokorozuke."
-
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "Ninja trẻ nhanh nhẹn, không bao giờ để mất dấu kẻ trộm."
 
@@ -986,9 +983,6 @@ msgstr "Báo khi chạy nền (tàu, quầy hết hàng)"
 
 msgid "All"
 msgstr "Tất cả"
-
-msgid "All %d"
-msgstr "Tất cả %d"
 
 msgid "All customers %d/%d"
 msgstr "Tất cả khách %d/%d"
@@ -3753,6 +3747,9 @@ msgstr "Lấy nó"
 msgid "Get it first"
 msgstr "Cần có trước"
 
+msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
+msgstr "Có ngay: thời gian trồng và hạt giống cần mua, trả bằng tiền (×1.25) và tiền đêm."
+
 msgid "Geta"
 msgstr "Geta"
 
@@ -4626,6 +4623,12 @@ msgstr "Ngay lập tức"
 msgid "Instant rushes what's missing too"
 msgstr "Tức thì sẽ lo luôn phần còn thiếu"
 
+msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
+msgstr "Tức thì: bất kỳ món nào ngay bây giờ, dù đang trồng hay không: thời gian và hạt giống cần mua, bằng tiền (×1.25) và tiền đêm."
+
+msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
+msgstr "Tức thì: làm ngay; thứ kho thiếu sẽ được trồng hoặc làm trước, tất cả trả bằng tiền (×1.25) và tiền đêm."
+
 msgid "Iron ore"
 msgstr "Quặng sắt"
 
@@ -4652,6 +4655,9 @@ msgstr "Công thức món ăn của đảo."
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi loại cửa hàng đều mở"
+
+msgid "It can't be got on the farm."
+msgstr "Không thể có ở nông trại."
 
 msgid "It can't sit on that"
 msgstr "Không đặt lên đó được"
@@ -7515,9 +7521,6 @@ msgstr "Dây thừng"
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "Chạy việc vặt: mang hàng giữa trang trại và chợ."
 
-msgid "Rush"
-msgstr "Làm nhanh"
-
 msgid "Rush all · %d銭"
 msgstr "Làm nhanh tất cả · %d銭"
 
@@ -8205,20 +8208,11 @@ msgstr "Món đặc biệt: %s bán giá gấp đôi"
 msgid "Special: %s ×2"
 msgstr "Món đặc biệt: %s ×2"
 
-msgid "Sped up: %d of %s."
-msgstr "Đã làm nhanh: %d %s."
-
 msgid "Speed tip"
 msgstr "Tiền boa giao nhanh"
 
-msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
-msgstr "Làm nhanh những thứ đang lớn: chọn bao nhiêu và nhanh hơn bao nhiêu; càng nhanh càng đắt. Ngay lập tức còn tốn kokorozuke."
-
 msgid "Speed ×%.2f"
 msgstr "Tốc độ ×%.2f"
-
-msgid "Speeds up those under way, the soonest first: %d %s now."
-msgstr "Làm nhanh những cái đang làm, cái sắp xong trước: hiện có %d %s."
 
 msgid "Spend more points in this branch first."
 msgstr "Hãy dùng thêm điểm ở nhánh này trước."

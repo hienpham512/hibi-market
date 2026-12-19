@@ -5527,7 +5527,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 	names.sort()
 	w.search_box(tr("Search goods or workshops"))
 	var pick: String = _filter_chips(w, names)
-	w.note(tr("A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."))
+	w.note(tr("Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."))
 	for nm: Variant in names:
 		if not pick.is_empty() and String(nm) != pick:
 			continue
@@ -5566,7 +5566,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 ## many plots, trees or animals, when the next is ready, and Priority… (sped up for coins).
 func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 	w.search_box(tr("Search goods"))
-	w.note(tr("Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."))
+	w.note(tr("Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."))
 	var any: bool = false
 	var under: String = tr("plots") if what == "crop" else (tr("trees") if what == "fruit" else tr("animals"))
 	w.note(tr("Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."))
@@ -5576,7 +5576,7 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 		var keys: Array = PriorityRules.grow_keys(game, String(item.id))
 		any = true
 		var id: String = String(item.id)
-		if keys.is_empty():  # (D817: not under way: only the mark for the helpers)
+		if false:  # (D1206: Instant for any good, growing or not: every row its Priority…)
 			var lone := HBoxContainer.new()  # (D923, the owner: "the buttons aren't aligned": the same two columns,
 			lone.add_theme_constant_override(&"separation", 8)  # an empty place where Priority… would be)
 			_add_first(lone, id)
@@ -5593,14 +5593,15 @@ func _fill_priority_grow(w: CatalogWindow, what: String) -> void:
 				var r: BackendResult = await ask(&"priority_grow", {"item": id, "count": n, "speed": s, "instant": s >= 100})
 				if r.accepted:
 					_sound(&"coin")
-					hud.toast(tr("Sped up: %d of %s.") % [int(r.data.count), tr(item.display_name)])
+					hud.toast(tr("%d %s made: in the storehouse.") % [int(r.data.count), tr(item.display_name)])
 				_refresh_window()))
 		var both := HBoxContainer.new()
 		both.add_theme_constant_override(&"separation", 8)
 		_add_first(both, id)
 		both.add_child(b)
-		_priority_row(w, id, tr(item.display_name), tr("%d %s under way  ·  next ready in %s  ·  stored %d") % [keys.size(), under,
-			MakePicker._time(int(keys[0][2])), game.count(item.id)], Color(UiPanel.TEXT, 0.7), both)
+		var line: String = (tr("%d %s under way  ·  next ready in %s  ·  stored %d") % [keys.size(), under,
+			MakePicker._time(int(keys[0][2])), game.count(item.id)]) if not keys.is_empty() else tr("Not growing now  ·  stored %d") % game.count(item.id)
+		_priority_row(w, id, tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), both)
 	if not any:
 		w.note(tr("Nothing growing now: plant crops, tend the trees or feed the animals first.") if what != "fruit"
 			else tr("No fruit on its way: plant trees in the orchard first."))

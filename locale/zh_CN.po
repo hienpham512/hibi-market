@@ -789,9 +789,6 @@ msgstr "栅栏外的田地"
 msgid "A pond's rim"
 msgstr "池塘边缘"
 
-msgid "A priority order gets its own place in its workshop and is made faster for coins; Instant also takes kokorozuke."
-msgstr "优先订单在工坊里有自己的位置，花铜钱可以做得更快；立即完成还需要心付。"
-
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "动作敏捷的年轻忍者，从不跟丢小偷。"
 
@@ -986,9 +983,6 @@ msgstr "在后台提醒我（船只、摊位缺货）"
 
 msgid "All"
 msgstr "全部"
-
-msgid "All %d"
-msgstr "全部 %d"
 
 msgid "All customers %d/%d"
 msgstr "全部客人 %d/%d"
@@ -3753,6 +3747,9 @@ msgstr "去获取"
 msgid "Get it first"
 msgstr "先准备"
 
+msgid "Get it now: the time it takes to grow and the seeds to buy, paid in coins (×1.25) and kokorozuke."
+msgstr "立即获得：按生长所需时间和要买的种子，用金币（×1.25）和心付支付。"
+
 msgid "Geta"
 msgstr "木屐"
 
@@ -4626,6 +4623,12 @@ msgstr "立即"
 msgid "Instant rushes what's missing too"
 msgstr "立即完成也会加急补齐缺少的材料"
 
+msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
+msgstr "立即：任何物品马上获得，无论是否在生长：按所需时间和要买的种子，用金币（×1.25）和心付支付。"
+
+msgid "Instant: made now; what the storehouse lacks is grown or made first, all paid in coins (×1.25) and kokorozuke."
+msgstr "立即：马上制作；仓库缺的先种好或做好，全部用金币（×1.25）和心付支付。"
+
 msgid "Iron ore"
 msgstr "铁矿石"
 
@@ -4652,6 +4655,9 @@ msgstr "海岛菜谱。"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
+
+msgid "It can't be got on the farm."
+msgstr "在农场无法获得。"
 
 msgid "It can't sit on that"
 msgstr "不能放在那上面"
@@ -7515,9 +7521,6 @@ msgstr "绳子"
 msgid "Runs errands: carries goods between the farm and the market."
 msgstr "跑腿：在农场和集市之间运货。"
 
-msgid "Rush"
-msgstr "加急"
-
 msgid "Rush all · %d銭"
 msgstr "全部加急 · %d銭"
 
@@ -8205,20 +8208,11 @@ msgstr "特价：%s双倍卖出"
 msgid "Special: %s ×2"
 msgstr "特价：%s ×2"
 
-msgid "Sped up: %d of %s."
-msgstr "已加急：%d个%s。"
-
 msgid "Speed tip"
 msgstr "快速小费"
 
-msgid "Speed up what is growing: choose how many and how much faster; the faster, the dearer. Instant also takes kokorozuke."
-msgstr "加快正在生长的东西：选择数量和快多少；越快越贵。立即完成还需要心付。"
-
 msgid "Speed ×%.2f"
 msgstr "速度 ×%.2f"
-
-msgid "Speeds up those under way, the soonest first: %d %s now."
-msgstr "加快进行中的，先从最快好的开始：现在%d%s。"
 
 msgid "Spend more points in this branch first."
 msgstr "先在此分支多投入一些点数。"
