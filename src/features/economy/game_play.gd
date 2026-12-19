@@ -11358,10 +11358,21 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			var plots: Array[int] = []
 			for i: int in farm.layout.pieces.size():
 				plots.append(i)
+			# (D1205, the owner: "the crop keeper plants one plot, then walks to the rice plots: too much walking"): the
+			# wanted crops' plots first, then the nearest to where he stands (one sort, both keys: the sort isn't stable,
+			# so a wanted-only sort sent him anywhere each turn); off screen, the plots in their own order
+			var me: Node3D = farm.life.helpers.get(who) as Node3D if farm.life != null else null
+			var from: Vector3 = me.position if me != null and is_instance_valid(me) else Vector3.INF
+			var dist := func(i: int) -> float:
+				if from == Vector3.INF or i >= farm.piece_nodes.size() or farm.piece_nodes[i] == null:
+					return float(i)
+				return from.distance_to(farm.piece_nodes[i].position)
 			plots.sort_custom(func(a: int, b: int) -> bool:
-				var fa: Dictionary = game.fields.get(field_key(a), {})
-				var fb: Dictionary = game.fields.get(field_key(b), {})
-				return want.has(String(fa.get("crop", ""))) and not want.has(String(fb.get("crop", ""))))
+				var wa: bool = want.has(String((game.fields.get(field_key(a), {}) as Dictionary).get("crop", "")))
+				var wb: bool = want.has(String((game.fields.get(field_key(b), {}) as Dictionary).get("crop", "")))
+				if wa != wb:
+					return wa
+				return float(dist.call(a)) < float(dist.call(b)))
 			# (D983, the owner: "the crop keeper needn't leave plots for the order keeper any more: he can rush": D450's bare
 			# plots kept for the orders' crops are gone; the order keeper rushes a busy plot when he needs one)
 			for i: int in plots:

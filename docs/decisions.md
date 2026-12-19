@@ -12090,3 +12090,10 @@ stall (onigiri, inari, norimaki, tamagoyaki, tai nigiri, ayu zushi: the sushi be
 The weather's "wanted here" line of a shop's Setup asks _sells too. Unchanged, right as they are: the Setup's goods to
 add, Fill shelf and the sellers' restock (only what the storehouse holds, and a stall-only good never is there); the
 family guide of a "sell sweets" task (the café's dango count for it).
+
+## D1205 — The crop keeper works the plots nearest him (19 Dec 2026)
+The owner: "the crop keeper plants one plot, then walks to the rice plots: too much walking". The plots were sorted
+by a wanted crop only, and Godot's sort isn't stable: each turn the next plot could be anywhere. Now one sort with both
+keys: a wanted crop's plot first, then the nearest to where he stands (off screen, their own order). Probe
+tools/smoke/d1205_crop_walk.gd on the owner's save: 30 jobs (till, plant, harvest, seeds), about 1 m between most,
+4–9 m to a ripe plot further on.
