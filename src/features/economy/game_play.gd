@@ -5613,7 +5613,22 @@ func _sells(t: TownBuildingData, item_id: String) -> bool:
 		return false
 	if StallKitchen.is_kitchen(game, t.id):
 		return StallKitchen.recipes_for(game, t.id).any(func(r: RecipeData) -> bool: return String(r.output) == item_id)
-	return true
+	# (D1204, the owner: "mitarashi dango sells only at the dango café: why does it show the sweets stall?"): a good
+	# only ever cooked at a stall as it is bought (no workshop makes it) is never on another shop's shelf
+	return not _stall_made_only(item_id)
+
+
+## D1204: is this good made only at a stall's kitchen, as it is bought (a recipe at a stall, none at a workshop)?
+func _stall_made_only(item_id: String) -> bool:
+	var at_stall: bool = false
+	for rv: Variant in game.recipes.values():
+		var rc := rv as RecipeData
+		if rc == null or String(rc.output) != item_id:
+			continue
+		if String(rc.stall).is_empty():
+			return false
+		at_stall = true
+	return at_stall
 
 
 ## D761: the player's market shops that sell a kind of good (its store family).

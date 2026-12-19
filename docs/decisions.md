@@ -12077,3 +12077,9 @@ corner's rule already had no limit but the kokorozuke (RareSeeds.buy, every rare
 - _seed_count: the packets a helper buys, a full SEED_PACK when the coins cover it, else what they cover, at least one:
   with no coins left the purchase now reaches staff_pay's kokorozuke (D1187; it asked for 0 before). The coin checks
   before buying accept kokorozuke enough too.
+
+## D1204 — A good cooked only at a stall is never listed for another shop (19 Dec 2026)
+The owner (Mitarashi dango's "Where to sell it" listing the Sweets stall beside the Dango café): "this only sells in
+the dango café". GamePlay._sells: a shop that is no kitchen sells a good of its family unless the good is made only at a
+stall as it is bought (_stall_made_only: a recipe at a stall, none at a workshop). It feeds "Where to sell it", "Sold
+at" and the links to the shop that sells it.
