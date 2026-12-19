@@ -9126,6 +9126,9 @@ msgstr "레시피 해금"
 msgid "The restoration has begun: come back when it is done."
 msgstr "복원이 시작되었습니다: 끝나면 다시 오세요."
 
+msgid "The rewards you hadn't collected are yours."
+msgstr "받지 않았던 보상도 받았어요."
+
 msgid "The river"
 msgstr "강"
 
@@ -10316,6 +10319,9 @@ msgstr "야키토리 노점"
 
 msgid "Yellowtail"
 msgstr "방어"
+
+msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
+msgstr "어제 받지 않은 도전 보상을 받았어요: 창고에 있어요."
 
 msgid "Yomogi herbs"
 msgstr "쑥"

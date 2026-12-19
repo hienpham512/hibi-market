@@ -9126,6 +9126,9 @@ msgstr "Công thức mở ở"
 msgid "The restoration has begun: come back when it is done."
 msgstr "Việc phục hồi đã bắt đầu: quay lại khi xong."
 
+msgid "The rewards you hadn't collected are yours."
+msgstr "Những phần thưởng bạn chưa nhận đã là của bạn."
+
 msgid "The river"
 msgstr "Sông"
 
@@ -10316,6 +10319,9 @@ msgstr "Sạp yakitori"
 
 msgid "Yellowtail"
 msgstr "Cá cam"
+
+msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
+msgstr "Phần thưởng thử thách hôm qua bạn chưa nhận đã là của bạn: trong kho."
 
 msgid "Yomogi herbs"
 msgstr "Ngải cứu"

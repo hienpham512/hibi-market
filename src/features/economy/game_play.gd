@@ -14643,8 +14643,10 @@ func _show_day_orders() -> void:
 	if not DailyOrders.running(game) and not (bool(d.get("done", false)) and not bool(d.get("claimed", false))):  # (D928)
 		if not _day_asking:
 			_day_asking = true
-			await Backend.submit(BackendRequest.new(&"daily_new", {}))
+			var rn: BackendResult = await Backend.submit(BackendRequest.new(&"daily_new", {}))
 			_day_asking = false
+			if rn.accepted and not (rn.data.get("given", []) as Array).is_empty():  # (D1237)
+				hud.toast(tr("Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."))
 		d = game.day_orders
 	if int(d.get("fixed_day6", -1)) != int(d.get("day", -2)):  # (D1133: again, the smaller targets; D749, D752, D937: an old day's impossible challenge, once a day)
 		d["fixed_day6"] = int(d.get("day", -2))
@@ -14703,7 +14705,10 @@ func _show_day_orders() -> void:
 		pack_row["done"] = true
 		pack_row["claim"] = _open_day_pack
 	elif bool(d.get("claimed", false)):
-		rows = [{"icon": "bundle", "text": tr("These orders are done. A new list comes when their time is up, or start one now."), "have": 1, "target": 1,
+		# (D1237, the owner: "the challenge's pack collected but not a task's reward: that task stays, to collect"): the
+		# tasks with a reward still to claim stay above the new-list row
+		var waiting: Array = rows.filter(func(r: Dictionary) -> bool: return r.has("claim"))
+		rows = waiting + [{"icon": "bundle", "text": tr("These orders are done. A new list comes when their time is up, or start one now."), "have": 1, "target": 1,
 			"done": false, "note": true, "action": _ask_day_again, "action_text": tr("Start a new list now")}]  # (D890)
 		pack_row = {}
 	else:
@@ -14736,7 +14741,8 @@ func _ask_day_again() -> void:
 		var r: BackendResult = await ask(&"daily_again", {})
 		if r.accepted:
 			_sound(&"fanfare")
-			hud.toast(tr("A new list of challenges!"))
+			hud.toast(tr("A new list of challenges!") + ("  " + tr("The rewards you hadn't collected are yours.")
+				if not (r.data.get("given", []) as Array).is_empty() else ""))  # (D1237)
 			_day_sig = ""
 			_show_goals(), need_list)
 

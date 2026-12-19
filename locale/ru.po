@@ -9126,6 +9126,9 @@ msgstr "Рецепт откроется на"
 msgid "The restoration has begun: come back when it is done."
 msgstr "Восстановление началось: возвращайтесь, когда закончится."
 
+msgid "The rewards you hadn't collected are yours."
+msgstr "Несобранные награды теперь ваши."
+
 msgid "The river"
 msgstr "Река"
 
@@ -10316,6 +10319,9 @@ msgstr "Прилавок якитори"
 
 msgid "Yellowtail"
 msgstr "Желтохвост"
+
+msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
+msgstr "Несобранные награды вчерашних испытаний теперь ваши: на складе."
 
 msgid "Yomogi herbs"
 msgstr "Трава ёмоги"

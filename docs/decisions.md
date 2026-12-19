@@ -12389,3 +12389,10 @@ PriorityRules.most_affordable: the most the coins and kokorozuke pay for, what i
 windows (the crops', orchard's and animals' window has a Max now too). The windows say which price applies
 ("Everything is in your storehouse. Price ×2." / "What you don't have is made too… Price ×3."); "It uses" centred.
 Test test_make_now_price_and_max.
+
+## D1237 — A challenge task's reward stays to collect after the pack (19 Dec 2026)
+The owner: "bug: a task's reward not collected but the challenge's pack collected: that task should stay for the
+player to collect". With the pack claimed, the challenges card showed only "Start a new list now": the tasks with
+a reward still to claim went with the rest. They stay now, above the new-list row, each with its claim. And a
+reward earned is never lost to the next list: daily_new and daily_again give the unclaimed ones first (`given`, said
+in a toast). Test test_unclaimed_task_reward_kept.

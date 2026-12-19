@@ -9126,6 +9126,9 @@ msgstr "配方解锁于"
 msgid "The restoration has begun: come back when it is done."
 msgstr "修复开始了：完工后再来。"
 
+msgid "The rewards you hadn't collected are yours."
+msgstr "没领取的奖励也归你了。"
+
 msgid "The river"
 msgstr "河"
 
@@ -10316,6 +10319,9 @@ msgstr "烤鸡串摊"
 
 msgid "Yellowtail"
 msgstr "鰤鱼"
+
+msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
+msgstr "昨天没领取的挑战奖励已归你：在仓库里。"
 
 msgid "Yomogi herbs"
 msgstr "艾草"

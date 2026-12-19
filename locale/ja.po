@@ -9126,6 +9126,9 @@ msgstr "レシピの解放"
 msgid "The restoration has begun: come back when it is done."
 msgstr "修復が始まりました：終わったらまた来ましょう。"
 
+msgid "The rewards you hadn't collected are yours."
+msgstr "受け取っていなかったご褒美も受け取りました。"
+
 msgid "The river"
 msgstr "川"
 
@@ -10316,6 +10319,9 @@ msgstr "焼き鳥屋台"
 
 msgid "Yellowtail"
 msgstr "ブリ"
+
+msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
+msgstr "昨日の挑戦で受け取っていなかったご褒美を受け取りました：蔵にあります。"
 
 msgid "Yomogi herbs"
 msgstr "よもぎ"

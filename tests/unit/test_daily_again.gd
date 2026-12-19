@@ -62,3 +62,26 @@ func test_the_picked_card_is_the_pack_given() -> void:
 	game.chapter_packs["4"] = "waiting"
 	assert_eq(String(_ask(&"chapter_pack", {"chapter": 4, "pick": "normal"}).data.pack), "normal", "the card picked: normal")
 	game.free()
+
+
+## D1237 (the owner: "the challenge's pack collected but not a task's reward: it should stay for the player to
+## collect"): a task's reward earned is never lost when the next list comes; still claimable before.
+func test_unclaimed_task_reward_kept() -> void:
+	_setup()
+	assert_true(_ask(&"daily_new", {}).accepted, "today's list")
+	var tasks: Array = game.day_orders.tasks
+	tasks[0]["reward"] = {"kind": "kokoro", "n": 7}
+	tasks[0]["target"] = 0  # (done)
+	game.day_orders["done"] = true
+	game.day_orders["claimed"] = true  # (the pack opened first)
+	var kz: int = game.fox
+	assert_false(bool(tasks[0].get("claimed", false)), "its reward still to claim after the pack")
+	var price: Dictionary = DailyOrders.again_price(game)
+	game.coins = int(price.coins)
+	game.fox += int(price.kokoro)
+	for k: Variant in price.items:
+		game.add_item(StringName(String(k)), int(price.items[k]))
+	var r: BackendResult = _ask(&"daily_again", {})
+	assert_true(r.accepted and (r.data.given as Array).size() == 1, "the next list: the reward given, not lost")
+	assert_eq(game.fox, kz + 7, "its 7 kokorozuke (the again's price paid from the rest)")
+	UtcClock.set_shared(null)

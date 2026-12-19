@@ -110,9 +110,24 @@ func _daily_new(_r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"already")
 	if bool(game.day_orders.get("done", false)) and not bool(game.day_orders.get("claimed", false)):
 		return BackendResult.refuse("", &"claim_first")  # (a pack earned is never lost to the next day)
+	var given: Array = _give_unclaimed()  # (D1237: a task's reward earned is never lost either)
 	_log_day()
 	_make_list(day, "")
-	return BackendResult.accept("", {"tasks": game.day_orders.tasks})
+	return BackendResult.accept("", {"tasks": game.day_orders.tasks, "given": given})
+
+
+## D1237 (the owner: "a task's reward not collected stays, to collect"): a reward of today's tasks done and not claimed
+## yet: given when the list is replaced (the next list, the day's turn), never lost. The rewards given: [reward].
+func _give_unclaimed() -> Array:
+	var out: Array = []
+	var tasks: Array = game.day_orders.get("tasks", [])
+	for i: int in tasks.size():
+		var t: Dictionary = tasks[i]
+		if t.has("reward") and not bool(t.get("claimed", false)) and progress(game, t) >= int(t.get("target", 1)):
+			var r: BackendResult = _daily_task_claim(BackendRequest.new(&"daily_task_claim", {"index": i}))
+			if r.accepted:
+				out.append(r.data.reward)
+	return out
 
 
 ## D890 (the owner: "an option to start a new challenge list, paying coins and materials, and a little night coins"):
@@ -149,10 +164,11 @@ func _daily_again(_r: BackendRequest) -> BackendResult:
 	for k2: Variant in price.items:
 		game.add_item(StringName(String(k2)), -int(price.items[k2]))
 	var again: int = int(d.get("again", 0)) + 1
+	var given: Array = _give_unclaimed()  # (D1237)
 	_log_day()
 	_make_list(today(game), "again%d" % again)
 	game.day_orders["again"] = again
-	return BackendResult.accept("", {"tasks": game.day_orders.tasks, "again": again})
+	return BackendResult.accept("", {"tasks": game.day_orders.tasks, "again": again, "given": given})
 
 
 ## D946: the challenges about decorating (one a list at most).

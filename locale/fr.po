@@ -9126,6 +9126,9 @@ msgstr "La recette s'ouvre au"
 msgid "The restoration has begun: come back when it is done."
 msgstr "La restauration a commencé : revenez quand elle sera finie."
 
+msgid "The rewards you hadn't collected are yours."
+msgstr "Les récompenses non récupérées sont à vous."
+
 msgid "The river"
 msgstr "La rivière"
 
@@ -10316,6 +10319,9 @@ msgstr "Étal de yakitori"
 
 msgid "Yellowtail"
 msgstr "Sériole"
+
+msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
+msgstr "Les récompenses des défis d'hier non récupérées sont à vous : dans l'entrepôt."
 
 msgid "Yomogi herbs"
 msgstr "Herbes yomogi"
