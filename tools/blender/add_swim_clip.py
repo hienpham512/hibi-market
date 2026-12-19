@@ -21,13 +21,13 @@ import market_kit as k  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FRAMES = 24          # one stroke of both arms: a second at 24 fps
-LEAN_DEG = {"spine": 22.0, "chest": 10.0, "head": -26.0}  # into the water; the head up to see where he goes
-ARM_FORWARD = 78.0   # the upper arms raised forward (about the body's side axis)...
-ARM_SWEEP = 32.0     # ...and sweeping back and forth around that, in turn
-ARM_IN = 14.0        # a little in toward the middle as they reach
-ELBOW = 35.0         # the forearms soft, bending more on the pull
-KICK = 18.0          # the legs' flutter (twice a stroke)
-KNEE = 22.0
+LIE = 78.0           # the body tipped forward from standing (degrees): flat in the water
+ROLL = 9.0           # rocking side to side with the stroke
+SURFACE = 0.42       # the hips' height when lying, against his height (the game sinks a swimmer 0.45 of it)
+LOOK = {"head": -55.0}  # the head lifted to look ahead (back against the lie)
+ELBOW = 45.0         # the forearm bends on the way over the water
+KICK = 22.0          # the legs' flutter
+KNEE = 18.0
 
 
 def model_path(cid):
@@ -77,27 +77,48 @@ def add_swim(cid):
     for pb in rig.pose.bones:
         pb.rotation_mode = "QUATERNION"
     bones = rig.data.bones
+    # where the hips sit standing, and how tall he is (the head's top): lying down, the hips go up to SURFACE of his
+    # height (the game holds a swimmer's feet SINK of it under the water: his back at the surface)
+    bpy.context.view_layer.update()
+    for pb in rig.pose.bones:
+        pb.rotation_quaternion, pb.location = base.get(pb.name, (Quaternion(), Vector()))
+    bpy.context.view_layer.update()
+    mw = rig.matrix_world
+    hip_z = (mw @ rig.pose.bones["hips"].head).z if "hips" in bones else 0.0
+    top_z = (mw @ rig.pose.bones["head"].tail).z if "head" in bones else 1.0
+    lift = SURFACE * top_z - hip_z
     for f in range(FRAMES + 1):
         t = f / FRAMES
         for pb in rig.pose.bones:
             pb.rotation_quaternion, pb.location = base.get(pb.name, (Quaternion(), Vector()))
-        # parents first: the lean, then the arms and legs from where the lean put them
-        for b, d in LEAN_DEG.items():
+        # D1228b (the owner: "his swimming needs to lie down"): the whole body tipped forward, flat at the surface,
+        # rocking a little side to side with the stroke; the head up to see ahead
+        if "hips" in bones:
+            hb = rig.pose.bones["hips"]
+            bpy.context.view_layer.update()
+            m = hb.matrix.copy()
+            up = mw.inverted().to_3x3() @ Vector((0, 0, lift + 0.01 * top_z * math.sin(2 * math.pi * 2 * t)))
+            hb.matrix = Matrix.Translation(up) @ m
+            turn(rig, "hips", (1, 0, 0), LIE)
+            turn(rig, "hips", (0, 1, 0), ROLL * math.sin(2 * math.pi * t))
+        for b, d in LOOK.items():
             if b in bones:
-                turn(rig, b, (1, 0, 0), d + (2.0 * math.sin(2 * math.pi * 2 * t) if b == "spine" else 0.0))
-        for side, phase, out in (("l", 0.0, 1.0), ("r", math.pi, -1.0)):
-            s = math.sin(2 * math.pi * t + phase)   # +1 reaching forward, -1 pulled back
-            up = "upperarm." + side
-            if up in bones:
-                turn(rig, up, (1, 0, 0), -(ARM_FORWARD + ARM_SWEEP * s))  # (down to forward: about the side axis)
-                turn(rig, up, (0, 0, 1), -out * ARM_IN * (0.5 + 0.5 * s))  # (a little in toward the middle)
+                turn(rig, b, (1, 0, 0), d)
+        for side, phase in (("l", 0.0), ("r", math.pi)):
+            # the crawl: each arm round in a full circle (reach ahead, pull down and back under the body, out of the
+            # water and over again), the two half a turn apart; the elbow bends on the way over
+            a = (360.0 * t + math.degrees(phase)) % 360.0
+            up_b = "upperarm." + side
+            if up_b in bones:
+                turn(rig, up_b, (1, 0, 0), a)
             low = "lowerarm." + side
             if low in bones:
-                turn(rig, low, (1, 0, 0), -ELBOW * (0.6 + 0.4 * (1 - s)))
-            kick = math.sin(2 * math.pi * 2 * t + phase)
+                over = max(0.0, math.sin(math.radians(a)))  # (the half over the water)
+                turn(rig, low, (1, 0, 0), ELBOW * over)
+            kick = math.sin(2 * math.pi * 3 * t + phase)  # (the legs flutter, three kicks a stroke)
             leg = "upperleg." + side
             if leg in bones:
-                turn(rig, leg, (1, 0, 0), -(KICK * kick + 12.0))
+                turn(rig, leg, (1, 0, 0), KICK * kick)
             knee = "lowerleg." + side
             if knee in bones:
                 turn(rig, knee, (1, 0, 0), KNEE * (0.5 + 0.5 * kick))

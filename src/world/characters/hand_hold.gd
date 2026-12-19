@@ -117,6 +117,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	var skel: Skeleton3D = get_skeleton()
 	if skel == null or character == null or not is_instance_valid(character):
 		return
+	if bool(character.get("_in_water")) and StringName(character.get("state")) == &"swim":
+		return  # (D1228: swimming, the arms are the stroke's: no hold, no resting pose over them)
 	if _upper < 0:
 		_upper = skel.find_bone("upperarm." + side)
 		_lower = skel.find_bone("lowerarm." + side)

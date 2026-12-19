@@ -12304,3 +12304,9 @@ soft), the legs fluttering twice a stroke; each bone turned about world axes thr
 never matter). Run for c08_tetsu (the model before in art_source/characters/c08_tetsu/work/). MarketCharacter plays
 "swim" while in the water (_in_water, swims_at), moving or still, when the model has the clip; walk ↔ swim (and
 run) blend straight, without a stop at idle. Probe tools/smoke/d1228_swim.gd.
+D1228b (the owner, seeing the clip: "his swimming needs to lie down"): the swim is a crawl lying flat: the hips tipped
+78° forward and lifted so they sit at 0.42 of his height (his back at the surface where the game holds a swimmer),
+rocking a little with the stroke, the head lifted to look ahead; each arm round in a full circle, the two half a turn
+apart, the elbow bending over the water; the legs fluttering, three kicks a stroke. HandHold leaves the arms alone
+while a character swims (no hold or resting pose over the stroke). Clip: tools/smoke/d1228_swim_clip.gd (frames, and
+a GIF made from them, in docs/screenshots).
