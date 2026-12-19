@@ -12273,3 +12273,9 @@ The owner (the Customers window's tab strip): "only show the customers talked wi
 list"; "in the profile they can talk again". The Customers window is one list of the customers talked with, no tab
 strip (CatalogWindow.no_side, its width given to the list); the profile's Today has Talk always, under "✓ Talked".
 Probe tools/smoke/d1224_customers_list.gd.
+
+## D1225 — The thief's and the giant's notice can be closed (19 Dec 2026)
+The owner (D1220's open point): "the modal of the thief's and the giant's reward can't close, only open". The reward
+cards close with ✕ (probe d1220_reward_close); the held notice at the top (D1172, D1183: "…click here to see") had
+no way to close: a click only opened. A held highlighted notice now has its own ✕ (GameHud._toast_x): it fades out;
+a click on its words still goes to the thief or the giant. Probe tools/smoke/d1225_toast_close.gd.

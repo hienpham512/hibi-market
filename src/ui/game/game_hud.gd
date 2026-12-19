@@ -58,6 +58,7 @@ var _hint: Label
 var _toast_t: float = 0.0
 ## D1183: what a click on the notice does (none: the notice lets clicks through to the world).
 var _toast_click: Callable = Callable()
+var _toast_x: Button  # (D1225: a held notice's ✕)
 var _goals_card: UiPanel
 var _goals: VBoxContainer
 var _goals_title: Label
@@ -512,6 +513,14 @@ func _ready() -> void:
 	_toast = UiStyle.label("", 12, UiPanel.TEXT)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_row.add_child(_toast)
+	# D1225 (the owner: "the thief's and the giant's notice can't be closed, only opened"): a held notice has its ✕
+	_toast_x = Icons.round_button("close", tr("Close"), 26.0)
+	_toast_x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_toast_x.visible = false
+	_toast_x.pressed.connect(func() -> void:
+		_toast_t = minf(_toast_t, 0.3)
+		_toast_x.visible = false)
+	toast_row.add_child(_toast_x)
 	_toast_pill.visible = false
 	_toast_plain = _toast_pill.get_theme_stylebox(&"panel")
 	# D1183 (the owner: "the thief's notice in the middle should be clickable"): a notice with an action takes the click
@@ -1136,6 +1145,7 @@ func toast(text: String, highlight: Color = Color(0, 0, 0, 0), icon: String = ""
 	_toast_icon.visible = not icon.is_empty()
 	if not icon.is_empty():
 		_toast_icon.texture = Icons.best(icon)
+	_toast_x.visible = hold and highlight.a > 0.0  # (D1225)
 	if highlight.a <= 0.0:
 		_toast_pill.add_theme_stylebox_override(&"panel", _toast_plain)
 		_toast.add_theme_color_override(&"font_color", UiPanel.TEXT)
