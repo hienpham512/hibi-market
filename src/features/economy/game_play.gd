@@ -17053,13 +17053,20 @@ func _note_row(note: Dictionary) -> Control:
 			tiles.add_child(t)
 		col.add_child(tiles)
 		row.add_child(col)
-		b.custom_minimum_size = Vector2(0, 100)
 	var ago: int = maxi(0, game.now() - int(note.at))
 	var when: Label = _plain(tr("just now") if ago < 60 else (_time(ago) + " " + tr("ago")), 9, Color(UiPanel.TEXT, 0.55))
 	when.custom_minimum_size = Vector2(90, 0)
 	when.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	when.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(when)
+	# (D1219, the owner: "the notification's text overlays the one under it"): the row is laid over the button, so the
+	# button grows to what the row needs (its wrapped words, its goods' pictures) instead of a fixed height
+	var fit := func() -> void:
+		if is_instance_valid(b) and is_instance_valid(row):
+			b.custom_minimum_size.y = maxf(52.0, row.get_combined_minimum_size().y + 10.0)
+	row.minimum_size_changed.connect(fit)
+	row.resized.connect(fit)
+	fit.call_deferred()
 	b.pressed.connect(func() -> void:
 		close_window()
 		notes.open(note)

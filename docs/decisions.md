@@ -12200,3 +12200,8 @@ is first or on sale". Two ways it stayed at 0: D1215 kept Helpers-first and sale
 but held for orders (MarketRules.held_for_orders) counted as "not sold out", so it was neither restocked nor swapped.
 Now a good on the list at 0 with none to spare (count less held) gives its place to another of the kind, or leaves the
 list till it is back (D1215), whatever its priority or sale. Test test_seller_drops_and_brings_back updated.
+
+## D1219 — A notification grows to its words and pictures (19 Dec 2026)
+The owner: "the notification's text at the top overlays the one under it". A note with goods' pictures (D1189) was a
+button of a fixed 100 px with its row laid over it: long words pushed the pictures onto the next note. The button's
+height now follows its row's need (re-measured when the row changes). Probe tools/smoke/d1219_notes.gd.
