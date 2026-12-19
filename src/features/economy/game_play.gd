@@ -110,6 +110,7 @@ func _ready() -> void:
 	stack.bind(notes)
 	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
 	hud.bell_pressed.connect(open_notifications)
+	hud.customers_pressed.connect(open_customers_here)  # (D1198)
 	hud.town_pressed.connect(open_town)
 	hud.hidden_ui_changed.connect(func(on: bool) -> void:
 		hud.world_tip("")
@@ -18443,6 +18444,63 @@ func _npc_at(p: PlaceBase, point: Vector3) -> String:
 	return _id_under(nodes)
 
 
+## D1198 (the owner: "clicking the customers' count shows who is in the market; click one to talk or see their
+## profile; the profile has their story and orders"): everyone shopping in town now, each with Talk and Profile; who has
+## an order or a wish first.
+func open_customers_here() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Customers in town now")
+	w.tabs = [["person", tr("In town"), _fill_customers_here]]
+	open_window(w)
+
+
+func _fill_customers_here(w: CatalogWindow) -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.visitors == null:
+		return
+	var here: Array = []
+	for c: Variant in market.visitors.walking.keys():
+		if is_instance_valid(c) and not (c as MarketCharacter).leaving:
+			var pr: CustomerProfile = (market.visitors.walking[c] as Dictionary).get("profile") as CustomerProfile
+			if pr != null and not here.has(pr):
+				here.append(pr)
+	if here.is_empty():
+		w.note(tr("Nobody is shopping right now.") if game.market_open_at > 0 else tr("The market is closed: open it and customers come to buy."))
+		return
+	var wants := func(pr: CustomerProfile) -> int:
+		return 0 if game.offers.has(String(pr.id)) or game.requests.has(String(pr.id)) else 1
+	here.sort_custom(func(a: CustomerProfile, b: CustomerProfile) -> bool:
+		return int(wants.call(a)) < int(wants.call(b)) or (int(wants.call(a)) == int(wants.call(b)) and String(a.id) < String(b.id)))
+	w.note(tr("%d in town. Talk to them: those with an order or a wish tell it when you talk.") % here.size())
+	for pr: CustomerProfile in here:
+		var who := String(pr.id)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var tex: Texture2D = CustomerBook.portrait(pr.id)
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, pr.tier.colour if pr.tier != null else Color(1, 1, 1, 0.4)))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_plain(tr(pr.character.display_name) + "   " + _hearts_text(who), 12))
+		var doing: String = tr("Has an order for you") if game.offers.has(who) else (tr("Has a wish") if game.requests.has(who) else
+			(tr("In line to buy") if _in_line(market, who) else tr("Strolling")))
+		col.add_child(_plain((tr(pr.tier.display_name) if pr.tier != null else "") + "  ·  " + doing, 9, Color(UiPanel.TEXT, 0.7)))
+		row.add_child(col)
+		var talk: Button = UiStyle.button(tr("Talk"), 11)
+		talk.pressed.connect(func() -> void:
+			close_window()
+			var c := market.present_ids.get(StringName(who)) as Node3D
+			if c != null and is_instance_valid(c):
+				market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
+			open_chat(who))
+		row.add_child(talk)
+		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
+		prof.pressed.connect(func() -> void:
+			close_window()
+			open_npc_card(who))
+		row.add_child(prof)
+		w.row(row)
+
+
 ## D1184: is this customer waiting in a line or at a counter (buying now)?
 func _in_line(market: MarketBase, who: String) -> bool:
 	if market == null or market.visitors == null:
@@ -18563,7 +18621,8 @@ func open_npc_card(who: String, welcome: bool = false) -> void:
 	w.title = ("%s  ·  " % tr("Moved in!") if welcome else "") + "%s   %s" % [tr(pr.character.display_name), _hearts_text(who)]
 	w.tab_width = 120.0
 	w.tabs = [["heart", tr("Today"), func(win: CatalogWindow) -> void: _npc_today(win, who, pr, welcome)],
-		["scroll", tr("Story"), func(win: CatalogWindow) -> void: _npc_story(win, who)]]
+		["scroll", tr("Story"), func(win: CatalogWindow) -> void: _npc_story(win, who)],
+		["orders", tr("Orders"), func(win: CatalogWindow) -> void: _npc_orders(win, who)]]  # (D1198)
 	open_window(w)
 	_read_story(who)
 
@@ -18639,6 +18698,47 @@ func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: boo
 		var words: String = (tr("Their keepsake ema: received ×%d") % got) if got > 0 else tr("Their keepsake ema: a gift when their hearts are full")
 		keep_row.add_child(_plain(words + "  ·  " + tr("hearts filled ×%d") % int(game.lifetime.get("hearts_full_" + who, 0)), 10))
 		w.row(keep_row)
+
+
+## D1198: their order or wish now (its goods' pictures, have/need; open it, or talk first if not told yet) and what
+## they have had from the player so far.
+func _npc_orders(w: CatalogWindow, who: String) -> void:
+	var any: bool = false
+	for book: Dictionary in [game.offers, game.requests]:
+		if not book.has(who):
+			continue
+		any = true
+		var entry: Dictionary = book[who]
+		var told: bool = bool(entry.get("told", true))
+		var is_offer: bool = book == game.offers
+		w.note(tr("Their order") if is_offer else tr("Their wish"))
+		if not told:
+			w.note(tr("Talk to them first: they tell you what they would like."))
+		else:
+			var goods := HFlowContainer.new()
+			goods.add_theme_constant_override(&"h_separation", 14)
+			var list: Dictionary = (entry.get("items", {}) as Dictionary) if is_offer else {String(entry.get("item", "")): int(entry.get("count", 1))}
+			for id: Variant in list:
+				var have: int = game.count(StringName(String(id)))
+				goods.add_child(Icons.amount(String(id), "%d/%d" % [have, int(list[id])], 40.0, UiStyle.GOOD if have >= int(list[id]) else Color(1.0, 0.55, 0.5)))
+			goods.set_meta(&"no_card", true)
+			w.row(goods)
+		var b: Button = UiStyle.button(tr("Talk") if not told else (tr("See their order") if is_offer else tr("See their wish")), 12)
+		UiStyle.kind(b, &"primary")
+		b.pressed.connect(func() -> void:
+			close_window()
+			var m := places.places.get(&"market") as MarketBase
+			if not told:
+				open_chat(who)
+			elif is_offer:
+				open_offer(m, who)
+			else:
+				open_request(m, who))
+		w.row(b)
+	if not any:
+		w.note(tr("No order or wish from them right now."))
+	w.note(tr("Orders and wishes delivered: %d  ·  hearts filled ×%d") % [int(game.lifetime.get("request_done_" + who, 0)),
+		int(game.lifetime.get("hearts_full_" + who, 0))])
 
 
 func _npc_story(w: CatalogWindow, who: String) -> void:

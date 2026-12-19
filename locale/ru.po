@@ -63,6 +63,9 @@ msgstr "на %d ч вперёд"
 msgid "%d hungry"
 msgstr "голодных: %d"
 
+msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
+msgstr "В городе %d. Поговорите с ними: у кого есть заказ или просьба, расскажут при разговоре."
+
 msgid "%d left"
 msgstr "ушли: %d"
 
@@ -2280,6 +2283,9 @@ msgstr "Нажмите, чтобы узнать подробнее"
 msgid "Click to see how"
 msgstr "Нажмите, чтобы узнать как"
 
+msgid "Click to see who is here"
+msgstr "Нажмите, чтобы увидеть, кто здесь"
+
 msgid "Click to sell one"
 msgstr "Нажмите, чтобы продать одну"
 
@@ -4149,6 +4155,12 @@ msgstr "Собрано: %d"
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "При сборе иногда находятся доски, гвозди или верёвка: берегите для улучшений."
 
+msgid "Has a wish"
+msgstr "Есть просьба"
+
+msgid "Has an order for you"
+msgstr "Есть заказ для вас"
+
 msgid "Has no job: rests at home."
 msgstr "Без работы: отдыхает дома."
 
@@ -4557,6 +4569,9 @@ msgstr "Сезон: %s"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "Спешите? Щёлкните карточку времени вверху и за монеты переведите время на закат."
 
+msgid "In line to buy"
+msgstr "Стоит в очереди"
+
 msgid "In port: it leaves in %s."
 msgstr "В порту: отплывает через %s."
 
@@ -4571,6 +4586,9 @@ msgstr "За последние 24 минуты"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
+
+msgid "In town"
+msgstr "В городе"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "В книге рыб: %d из %d"
@@ -5940,6 +5958,9 @@ msgstr "Там больше нет места"
 msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
 msgstr "Здесь пока никого: выберите в разделе «Продавцы» или «Помощники на ферме»."
 
+msgid "No order or wish from them right now."
+msgstr "Сейчас нет ни заказа, ни просьбы."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
 
@@ -6005,6 +6026,9 @@ msgstr "Мастерской ещё нет? Купите её в лавке Та
 
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "Нет мастерской? Лавка Тамы, Мастерские."
+
+msgid "Nobody is shopping right now."
+msgstr "Сейчас никто не делает покупки."
 
 msgid "Nobody is waiting at the Import shop now."
 msgstr "Сейчас в лавке привозных товаров никто не ждёт."
@@ -6569,6 +6593,9 @@ msgstr "Приёмщик заказов"
 
 msgid "Orders"
 msgstr "Заказы"
+
+msgid "Orders and wishes delivered: %d  ·  hearts filled ×%d"
+msgstr "Выполнено заказов и просьб: %d  ·  сердечки заполнены ×%d"
 
 msgid "Orders of the day"
 msgstr "Заказы дня"
@@ -7683,6 +7710,9 @@ msgstr "Открыть отчёт"
 msgid "See their order"
 msgstr "Посмотреть заказ"
 
+msgid "See their wish"
+msgstr "Посмотреть просьбу"
+
 msgid "See you at the market!"
 msgstr "До встречи на рынке!"
 
@@ -8385,6 +8415,9 @@ msgstr "Хранитель ручья"
 msgid "Street lantern"
 msgstr "Уличный фонарь"
 
+msgid "Strolling"
+msgstr "Гуляет"
+
 msgid "Strong arms"
 msgstr "Сильные руки"
 
@@ -8504,6 +8537,9 @@ msgstr "Прилавок такояки"
 
 msgid "Talk"
 msgstr "Поговорить"
+
+msgid "Talk to them first: they tell you what they would like."
+msgstr "Сначала поговорите с ними: они скажут, чего хотят."
 
 msgid "Talked"
 msgstr "Поговорили"
@@ -9147,11 +9183,17 @@ msgstr "Памятная эма: подарок, когда сердечки п�
 msgid "Their keepsake ema: received ×%d"
 msgstr "Памятная эма: получено ×%d"
 
+msgid "Their order"
+msgstr "Заказ"
+
 msgid "Their requests, their story, what they like"
 msgstr "Их просьбы, их история, что они любят"
 
 msgid "Their story will come."
 msgstr "Их история ещё впереди."
+
+msgid "Their wish"
+msgstr "Просьба"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Затем щёлкните и откройте «Подготовка», чтобы заполнить полки."

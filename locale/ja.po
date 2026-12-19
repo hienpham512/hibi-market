@@ -63,6 +63,9 @@ msgstr "%d時間進める"
 msgid "%d hungry"
 msgstr "%d匹おなかぺこ"
 
+msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
+msgstr "町に%d人。話しかけよう：注文やお願いがある人は話すと教えてくれます。"
+
 msgid "%d left"
 msgstr "%d人帰った"
 
@@ -2280,6 +2283,9 @@ msgstr "クリックで詳細を見る"
 msgid "Click to see how"
 msgstr "クリックでやり方を見る"
 
+msgid "Click to see who is here"
+msgstr "クリックで誰がいるか見る"
+
 msgid "Click to sell one"
 msgstr "クリックで1つ売る"
 
@@ -4149,6 +4155,12 @@ msgstr "収穫：%d"
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "収穫するとときどき板や釘や縄が見つかります：改築用にとっておきましょう。"
 
+msgid "Has a wish"
+msgstr "お願いがある"
+
+msgid "Has an order for you"
+msgstr "あなたに注文がある"
+
 msgid "Has no job: rests at home."
 msgstr "仕事なし：家で休みます。"
 
@@ -4557,6 +4569,9 @@ msgstr "%sに"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "急ぐなら？上の時刻のカードをクリックして、銭で夕暮れまで時間を進めましょう。"
 
+msgid "In line to buy"
+msgstr "買う列に並んでいる"
+
 msgid "In port: it leaves in %s."
 msgstr "入港中：%s後に出航します。"
 
@@ -4571,6 +4586,9 @@ msgstr "この24分間"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
+
+msgid "In town"
+msgstr "町にいる"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "魚図鑑：%d/%d"
@@ -5940,6 +5958,9 @@ msgstr "そこにはもう置けません"
 msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
 msgstr "ここにはまだ誰もいません：「売り子」か「畑の手伝い」から選んでください。"
 
+msgid "No order or wish from them right now."
+msgstr "今は注文もお願いもありません。"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"
 
@@ -6005,6 +6026,9 @@ msgstr "作業場がまだ？タマの農具店（工房）で買い、「建て
 
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "工房がまだない？珠の店の「工房」へ。"
+
+msgid "Nobody is shopping right now."
+msgstr "今は誰も買い物していません。"
 
 msgid "Nobody is waiting at the Import shop now."
 msgstr "今、輸入品店で待っている人はいません。"
@@ -6569,6 +6593,9 @@ msgstr "注文取り"
 
 msgid "Orders"
 msgstr "注文"
+
+msgid "Orders and wishes delivered: %d  ·  hearts filled ×%d"
+msgstr "届けた注文とお願い：%d  ·  ハート満タン×%d"
 
 msgid "Orders of the day"
 msgstr "本日のお題"
@@ -7683,6 +7710,9 @@ msgstr "報告を見る"
 msgid "See their order"
 msgstr "注文を見る"
 
+msgid "See their wish"
+msgstr "お願いを見る"
+
 msgid "See you at the market!"
 msgstr "また市場でね！"
 
@@ -8385,6 +8415,9 @@ msgstr "小川の守り手"
 msgid "Street lantern"
 msgstr "街灯"
 
+msgid "Strolling"
+msgstr "散歩中"
+
 msgid "Strong arms"
 msgstr "力持ち"
 
@@ -8504,6 +8537,9 @@ msgstr "たこ焼き屋台"
 
 msgid "Talk"
 msgstr "話す"
+
+msgid "Talk to them first: they tell you what they would like."
+msgstr "まず話しかけよう：欲しいものを教えてくれます。"
 
 msgid "Talked"
 msgstr "話した"
@@ -9147,11 +9183,17 @@ msgstr "思い出の絵馬：ハートが満タンになると贈られます"
 msgid "Their keepsake ema: received ×%d"
 msgstr "思い出の絵馬：もらった数 ×%d"
 
+msgid "Their order"
+msgstr "注文"
+
 msgid "Their requests, their story, what they like"
 msgstr "お願い、物語、好きなもの"
 
 msgid "Their story will come."
 msgstr "物語はこれからです。"
+
+msgid "Their wish"
+msgstr "お願い"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "それをクリックして「準備」で棚に品を置きます。"

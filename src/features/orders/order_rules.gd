@@ -135,6 +135,10 @@ static func still_doable(game: GameState, items: Dictionary) -> bool:
 ## The farm's order board (moved here from GamePlay so it can be tested): 1–3 lines of goods the player can make now,
 ## in season; a ship's order (once the sea is open) brings two more lines. Out-of-season stock may be asked for, marked
 ## and paid OFF_SEASON_PAY.
+## D1198 (the owner: "the order items will not be more than 3"): at most this many kinds of goods in an order.
+const GOODS_MOST: int = 3
+
+
 static func make_board_order(game: GameState, rng: RandomNumberGenerator) -> Dictionary:
 	var pool: Array[ItemData] = []
 	for item: ItemData in game.items.values():
@@ -156,8 +160,8 @@ static func make_board_order(game: GameState, rng: RandomNumberGenerator) -> Dic
 	if ship:
 		for i: int in 2:
 			var extra: ItemData = pool[rng.randi() % pool.size()]
-			if not in_season(game, extra):
-				continue
+			if not in_season(game, extra) or (items.size() >= GOODS_MOST and not items.has(String(extra.id))):
+				continue  # (D1198: never more than GOODS_MOST kinds of goods)
 			var k: int = rng.randi_range(2, 4)
 			items[String(extra.id)] = int(items.get(String(extra.id), 0)) + k
 			value += extra.price * k
@@ -245,7 +249,7 @@ static func make(game: GameState, profile: CustomerProfile, rng: RandomNumberGen
 	if pool.is_empty() or profile == null or profile.tier == null:
 		return {}
 	var tier: RarityTier = profile.tier
-	var lines: int = clampi(rng.randi_range(tier.order_goods.x, tier.order_goods.y), 1, pool.size())
+	var lines: int = clampi(rng.randi_range(tier.order_goods.x, tier.order_goods.y), 1, mini(GOODS_MOST, pool.size()))
 	var choices: Array[ItemData] = pool.duplicate()
 	if int(tier.tier) >= RarityTier.Tier.RARE:  # (rarer customers favour made goods: dishes, sweets)
 		choices.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price > b.price)

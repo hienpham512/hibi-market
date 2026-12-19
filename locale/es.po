@@ -63,6 +63,9 @@ msgstr "%d h adelante"
 msgid "%d hungry"
 msgstr "%d con hambre"
 
+msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
+msgstr "%d en el pueblo. Habla con ellos: quien tiene un pedido o un deseo te lo cuenta al hablar."
+
 msgid "%d left"
 msgstr "%d se fueron"
 
@@ -2280,6 +2283,9 @@ msgstr "Clic para ver detalles"
 msgid "Click to see how"
 msgstr "Haz clic para ver cómo"
 
+msgid "Click to see who is here"
+msgstr "Haz clic para ver quién está"
+
 msgid "Click to sell one"
 msgstr "Clic para vender uno"
 
@@ -4149,6 +4155,12 @@ msgstr "Cosechado: %d"
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "Al cosechar a veces salen tablas, clavos o cuerda: guárdalos para mejoras."
 
+msgid "Has a wish"
+msgstr "Tiene un deseo"
+
+msgid "Has an order for you"
+msgstr "Tiene un pedido para ti"
+
 msgid "Has no job: rests at home."
 msgstr "Sin trabajo: descansa en casa."
 
@@ -4557,6 +4569,9 @@ msgstr "En %s"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "¿Con prisa? Haz clic en la tarjeta de la hora arriba para pasar al anochecer, con monedas."
 
+msgid "In line to buy"
+msgstr "En la cola para comprar"
+
 msgid "In port: it leaves in %s."
 msgstr "En el puerto: zarpa en %s."
 
@@ -4571,6 +4586,9 @@ msgstr "En los últimos 24 minutos"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Antes, cuando se encendían los farolillos, los espíritus venían al mercado de noche."
+
+msgid "In town"
+msgstr "En el pueblo"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "En tu libro de peces: %d de %d"
@@ -5940,6 +5958,9 @@ msgstr "No queda sitio ahí"
 msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
 msgstr "Aún no hay nadie contratado aquí: elige en Vendedores o Ayudantes de granja."
 
+msgid "No order or wish from them right now."
+msgstr "Ahora no tiene pedido ni deseo."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "No hay pedidos ahora: el barco traerá más pronto."
 
@@ -6005,6 +6026,9 @@ msgstr "¿Aún sin taller? Cómpralo en la tienda de Tama (Talleres) y colócalo
 
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "¿Sin taller? Tienda de Tama, Talleres."
+
+msgid "Nobody is shopping right now."
+msgstr "Ahora nadie está comprando."
 
 msgid "Nobody is waiting at the Import shop now."
 msgstr "Ahora nadie espera en la tienda de importación."
@@ -6569,6 +6593,9 @@ msgstr "Tomador de pedidos"
 
 msgid "Orders"
 msgstr "Pedidos"
+
+msgid "Orders and wishes delivered: %d  ·  hearts filled ×%d"
+msgstr "Pedidos y deseos entregados: %d  ·  corazones llenos ×%d"
 
 msgid "Orders of the day"
 msgstr "Encargos del día"
@@ -7683,6 +7710,9 @@ msgstr "Ver el informe"
 msgid "See their order"
 msgstr "Ver su pedido"
 
+msgid "See their wish"
+msgstr "Ver su deseo"
+
 msgid "See you at the market!"
 msgstr "¡Nos vemos en el mercado!"
 
@@ -8385,6 +8415,9 @@ msgstr "Guardián del arroyo"
 msgid "Street lantern"
 msgstr "Farol de calle"
 
+msgid "Strolling"
+msgstr "Paseando"
+
 msgid "Strong arms"
 msgstr "Brazos fuertes"
 
@@ -8504,6 +8537,9 @@ msgstr "Puesto de takoyaki"
 
 msgid "Talk"
 msgstr "Hablar"
+
+msgid "Talk to them first: they tell you what they would like."
+msgstr "Habla primero con ellos: te dicen qué les gustaría."
 
 msgid "Talked"
 msgstr "Hablado"
@@ -9147,11 +9183,17 @@ msgstr "Su ema de recuerdo: un regalo cuando sus corazones estén llenos"
 msgid "Their keepsake ema: received ×%d"
 msgstr "Su ema de recuerdo: recibido ×%d"
 
+msgid "Their order"
+msgstr "Su pedido"
+
 msgid "Their requests, their story, what they like"
 msgstr "Sus pedidos, su historia, lo que les gusta"
 
 msgid "Their story will come."
 msgstr "Su historia llegará."
+
+msgid "Their wish"
+msgstr "Su deseo"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Luego haz clic y abre Preparar para surtir sus estantes."

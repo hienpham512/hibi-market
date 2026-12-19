@@ -63,6 +63,9 @@ msgstr "tiến %d giờ"
 msgid "%d hungry"
 msgstr "%d con đói"
 
+msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
+msgstr "Có %d người trong thị trấn. Trò chuyện với họ: ai có đơn hàng hay mong muốn sẽ kể khi bạn nói chuyện."
+
 msgid "%d left"
 msgstr "%d người bỏ đi"
 
@@ -2280,6 +2283,9 @@ msgstr "Nhấn để xem chi tiết"
 msgid "Click to see how"
 msgstr "Bấm để xem cách làm"
 
+msgid "Click to see who is here"
+msgstr "Bấm để xem ai đang ở đây"
+
 msgid "Click to sell one"
 msgstr "Nhấn để bán một cái"
 
@@ -4149,6 +4155,12 @@ msgstr "Thu hoạch: %d"
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "Thu hoạch đôi khi tìm được ván, đinh hoặc dây: giữ lại để nâng cấp."
 
+msgid "Has a wish"
+msgstr "Có một mong muốn"
+
+msgid "Has an order for you"
+msgstr "Có đơn hàng cho bạn"
+
 msgid "Has no job: rests at home."
 msgstr "Không có việc: nghỉ ở nhà."
 
@@ -4557,6 +4569,9 @@ msgstr "Vào %s"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "Vội à? Nhấn thẻ giờ ở trên để chuyển sang hoàng hôn, tốn tiền."
 
+msgid "In line to buy"
+msgstr "Đang xếp hàng mua"
+
 msgid "In port: it leaves in %s."
 msgstr "Đang ở cảng: rời bến sau %s."
 
@@ -4571,6 +4586,9 @@ msgstr "Trong 24 phút qua"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
+
+msgid "In town"
+msgstr "Trong thị trấn"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "Trong sổ cá: %d/%d"
@@ -5940,6 +5958,9 @@ msgstr "Chỗ đó hết chỗ rồi"
 msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
 msgstr "Chưa thuê ai ở đây: chọn trong Người bán hoặc Người giúp trang trại."
 
+msgid "No order or wish from them right now."
+msgstr "Hiện không có đơn hàng hay mong muốn nào."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
 
@@ -6005,6 +6026,9 @@ msgstr "Chưa có xưởng? Mua ở cửa hàng của Tama (Xưởng), rồi đ�
 
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "Chưa có xưởng? Cửa hàng Tama, Xưởng."
+
+msgid "Nobody is shopping right now."
+msgstr "Hiện không có ai đang mua sắm."
 
 msgid "Nobody is waiting at the Import shop now."
 msgstr "Hiện không có ai đợi ở cửa hàng nhập khẩu."
@@ -6569,6 +6593,9 @@ msgstr "Người nhận đơn"
 
 msgid "Orders"
 msgstr "Đơn hàng"
+
+msgid "Orders and wishes delivered: %d  ·  hearts filled ×%d"
+msgstr "Đơn hàng và mong muốn đã giao: %d  ·  đầy trái tim ×%d"
 
 msgid "Orders of the day"
 msgstr "Đơn hàng trong ngày"
@@ -7683,6 +7710,9 @@ msgstr "Xem báo cáo"
 msgid "See their order"
 msgstr "Xem đơn hàng"
 
+msgid "See their wish"
+msgstr "Xem mong muốn"
+
 msgid "See you at the market!"
 msgstr "Hẹn gặp ở chợ nhé!"
 
@@ -8385,6 +8415,9 @@ msgstr "Người giữ suối"
 msgid "Street lantern"
 msgstr "Đèn đường"
 
+msgid "Strolling"
+msgstr "Đang dạo chơi"
+
 msgid "Strong arms"
 msgstr "Tay khỏe"
 
@@ -8504,6 +8537,9 @@ msgstr "Sạp takoyaki"
 
 msgid "Talk"
 msgstr "Trò chuyện"
+
+msgid "Talk to them first: they tell you what they would like."
+msgstr "Hãy trò chuyện trước: họ sẽ nói điều họ muốn."
 
 msgid "Talked"
 msgstr "Đã trò chuyện"
@@ -9147,11 +9183,17 @@ msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
 msgid "Their keepsake ema: received ×%d"
 msgstr "Ema kỷ niệm: đã nhận ×%d"
 
+msgid "Their order"
+msgstr "Đơn hàng"
+
 msgid "Their requests, their story, what they like"
 msgstr "Yêu cầu, câu chuyện, những gì họ thích"
 
 msgid "Their story will come."
 msgstr "Câu chuyện sẽ đến sau."
+
+msgid "Their wish"
+msgstr "Mong muốn"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Rồi nhấn vào nó và mở Bày hàng để lấp kệ."

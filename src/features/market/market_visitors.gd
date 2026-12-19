@@ -709,9 +709,14 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 
 
 ## D591: the wagasa in the hand: its grip in the fist, the forearm up, the canopy over the head.
+const UMBRELLA_LIFT: float = 0.32
+
+
 func _umbrella_in_hand(c: MarketCharacter, umbrella: Node3D, tall: float) -> void:
 	var k: float = maxf(0.9, tall * 0.95)
-	umbrella.position = Vector3(0.0, -0.09, 0.0)
+	# (D1198, the owner: "the umbrella should be over the character": the canopy sat at head height, a big head or ears
+	# through it): held higher up its shaft, the canopy clear over the head
+	umbrella.position = Vector3(0.0, UMBRELLA_LIFT, 0.0)
 	c.hold_item(umbrella.get_parent() as Node3D, umbrella, k, Vector3.ZERO, true)
 
 

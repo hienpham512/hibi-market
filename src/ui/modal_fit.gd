@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var host: Node = get_parent()
-	if host == null:
+	if host == null or host.has_meta(&"fits_itself"):  # (D1198: the day report scales itself: two fits fought)
 		return
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	if view.x < 10.0 or view.y < 10.0:
@@ -64,17 +64,6 @@ func _fit(c: Control, view: Vector2) -> void:
 	if not _scaled.has(c) or absf(c.scale.x - k) > 0.001:
 		c.scale = Vector2(k, k)
 	_scaled[c] = k
-	# (inside the screen: its drawn box moved in if it sticks out)
-	var drawn := Rect2(c.global_position + size * 0.5 * (1.0 - k), size * k)
-	var shift := Vector2.ZERO
-	var lo: Vector2 = view * (1.0 - MARGIN) * 0.5
-	if drawn.position.x < lo.x:
-		shift.x = lo.x - drawn.position.x
-	elif drawn.end.x > view.x - lo.x:
-		shift.x = view.x - lo.x - drawn.end.x
-	if drawn.position.y < lo.y:
-		shift.y = lo.y - drawn.position.y
-	elif drawn.end.y > view.y - lo.y:
-		shift.y = view.y - lo.y - drawn.end.y
-	if shift != Vector2.ZERO:
-		c.position += shift
+	# (D1198: shrunk round its middle, it is put in the middle of the screen: nudging it in, frame after frame, drifted
+	# against a pop-up's own layout)
+	c.position = (view - size) * 0.5

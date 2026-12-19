@@ -46,6 +46,7 @@ static func set_auto_close(on: bool) -> void:
 
 
 func _ready() -> void:
+	set_meta(&"fits_itself", true)  # (D1198: it scales itself to the screen: ModalFit leaves it be)
 	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 41
 	var shade := ColorRect.new()

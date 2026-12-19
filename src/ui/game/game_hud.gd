@@ -7,6 +7,7 @@ extends CanvasLayer
 ## the action bubble over what was clicked; the list window (ActionPanel) for long lists.
 
 signal storehouse_pressed
+signal customers_pressed  # (D1198: the customers' count clicked)
 signal shop_pressed
 signal build_pressed
 signal orders_pressed
@@ -300,8 +301,15 @@ func _ready() -> void:
 	cust_label.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
 	cust_label.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	var cust_pill: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 10, 6))
-	cust_pill.tooltip_text = tr("Customers in town now")
+	cust_pill.tooltip_text = tr("Customers in town now") + "\n" + tr("Click to see who is here")
 	cust_pill.add_child(_customers)
+	# (D1198, the owner: "clicking this shows who is in the market: talk to them or see their profile")
+	cust_pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	cust_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	cust_pill.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			customers_pressed.emit())
 	_corner.add_child(cust_pill)
 	var bell_pill: UiPanel = UiPanel.make(&"tag", Vector4(8, 4, 4, 4))
 	_corner.add_child(bell_pill)

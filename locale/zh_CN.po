@@ -63,6 +63,9 @@ msgstr "前进%d小时"
 msgid "%d hungry"
 msgstr "%d只饿了"
 
+msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
+msgstr "镇上有%d人。和他们聊聊：有订单或愿望的人会在聊天时告诉你。"
+
 msgid "%d left"
 msgstr "%d人离开"
 
@@ -2280,6 +2283,9 @@ msgstr "点击查看详情"
 msgid "Click to see how"
 msgstr "点击查看做法"
 
+msgid "Click to see who is here"
+msgstr "点击查看谁在这里"
+
 msgid "Click to sell one"
 msgstr "点击卖出一个"
 
@@ -4149,6 +4155,12 @@ msgstr "收获：%d"
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "收获时偶尔会找到木板、钉子或绳子：留着升级用。"
 
+msgid "Has a wish"
+msgstr "有个愿望"
+
+msgid "Has an order for you"
+msgstr "有订单给你"
+
 msgid "Has no job: rests at home."
 msgstr "没有工作：在家休息。"
 
@@ -4557,6 +4569,9 @@ msgstr "%s可种"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "着急？点上方的时间卡片，花钱把时间拨到黄昏。"
 
+msgid "In line to buy"
+msgstr "在排队购买"
+
 msgid "In port: it leaves in %s."
 msgstr "在港中：%s后离港。"
 
@@ -4571,6 +4586,9 @@ msgstr "最近 24 分钟"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
+
+msgid "In town"
+msgstr "在镇上"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "鱼图鉴：%d/%d"
@@ -5940,6 +5958,9 @@ msgstr "那里已经放不下了"
 msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
 msgstr "这里还没有雇人：在“售货员”或“农场帮手”中挑选。"
 
+msgid "No order or wish from them right now."
+msgstr "现在没有订单或愿望。"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
 
@@ -6005,6 +6026,9 @@ msgstr "还没有作坊？在玉的农具店（工坊）买下，再用“建造
 
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "还没有工坊？去珠的商店“工坊”。"
+
+msgid "Nobody is shopping right now."
+msgstr "现在没有人在购物。"
 
 msgid "Nobody is waiting at the Import shop now."
 msgstr "现在没有人在进口商店等着。"
@@ -6569,6 +6593,9 @@ msgstr "接单员"
 
 msgid "Orders"
 msgstr "订单"
+
+msgid "Orders and wishes delivered: %d  ·  hearts filled ×%d"
+msgstr "已送达的订单和愿望：%d  ·  爱心集满×%d"
 
 msgid "Orders of the day"
 msgstr "今日订单"
@@ -7683,6 +7710,9 @@ msgstr "查看报告"
 msgid "See their order"
 msgstr "查看订单"
 
+msgid "See their wish"
+msgstr "查看愿望"
+
 msgid "See you at the market!"
 msgstr "市场见！"
 
@@ -8385,6 +8415,9 @@ msgstr "溪流守护者"
 msgid "Street lantern"
 msgstr "街灯"
 
+msgid "Strolling"
+msgstr "闲逛中"
+
 msgid "Strong arms"
 msgstr "力气大"
 
@@ -8504,6 +8537,9 @@ msgstr "章鱼烧摊"
 
 msgid "Talk"
 msgstr "聊天"
+
+msgid "Talk to them first: they tell you what they would like."
+msgstr "先和他们聊聊：他们会告诉你想要什么。"
 
 msgid "Talked"
 msgstr "已聊天"
@@ -9147,11 +9183,17 @@ msgstr "纪念绘马：心满时作为礼物送出"
 msgid "Their keepsake ema: received ×%d"
 msgstr "纪念绘马：已收到 ×%d"
 
+msgid "Their order"
+msgstr "订单"
+
 msgid "Their requests, their story, what they like"
 msgstr "他们的请求、故事和喜好"
 
 msgid "Their story will come."
 msgstr "故事即将到来。"
+
+msgid "Their wish"
+msgstr "愿望"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "然后点它，打开“布置”给货架上货。"

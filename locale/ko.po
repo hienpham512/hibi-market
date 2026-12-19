@@ -63,6 +63,9 @@ msgstr "%d시간 앞으로"
 msgid "%d hungry"
 msgstr "%d마리 배고픔"
 
+msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
+msgstr "마을에 %d명. 말을 걸어 보세요: 주문이나 부탁이 있는 사람은 이야기할 때 알려 줘요."
+
 msgid "%d left"
 msgstr "%d명 떠남"
 
@@ -2280,6 +2283,9 @@ msgstr "클릭하여 자세히 보기"
 msgid "Click to see how"
 msgstr "클릭해서 방법 보기"
 
+msgid "Click to see who is here"
+msgstr "클릭해서 누가 있는지 보기"
+
 msgid "Click to sell one"
 msgstr "클릭하여 하나 팔기"
 
@@ -4149,6 +4155,12 @@ msgstr "수확: %d"
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "수확하다 보면 가끔 판자, 못, 밧줄이 나와요: 업그레이드용으로 두세요."
 
+msgid "Has a wish"
+msgstr "부탁이 있어요"
+
+msgid "Has an order for you"
+msgstr "주문이 있어요"
+
 msgid "Has no job: rests at home."
 msgstr "일이 없어요: 집에서 쉬어요."
 
@@ -4557,6 +4569,9 @@ msgstr "%s에"
 msgid "In a hurry? Click the time card at the top to move the time to dusk, for coins."
 msgstr "급하다면? 위의 시간 카드를 클릭해 돈을 내고 해 질 녘으로 시간을 옮기세요."
 
+msgid "In line to buy"
+msgstr "사려고 줄 서 있어요"
+
 msgid "In port: it leaves in %s."
 msgstr "정박 중: %s 후 출항합니다."
 
@@ -4571,6 +4586,9 @@ msgstr "최근 24분"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
+
+msgid "In town"
+msgstr "마을에"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "물고기 도감: %d/%d"
@@ -5940,6 +5958,9 @@ msgstr "거기엔 더 놓을 자리가 없어요"
 msgid "No one hired here yet: choose someone in Sellers or Farm helpers."
 msgstr "아직 고용한 사람이 없어요: 판매원이나 농장 도우미에서 골라 보세요."
 
+msgid "No order or wish from them right now."
+msgstr "지금은 주문도 부탁도 없어요."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 
@@ -6005,6 +6026,9 @@ msgstr "작업장이 없나요? 타마의 농장 상점(공방)에서 사서 건
 
 msgid "No workshop yet? Tama's store, Factories."
 msgstr "공방이 없나요? 타마 상점, 공방."
+
+msgid "Nobody is shopping right now."
+msgstr "지금은 쇼핑하는 사람이 없어요."
 
 msgid "Nobody is waiting at the Import shop now."
 msgstr "지금 수입품 가게에서 기다리는 사람이 없습니다."
@@ -6569,6 +6593,9 @@ msgstr "주문 접수 담당"
 
 msgid "Orders"
 msgstr "주문"
+
+msgid "Orders and wishes delivered: %d  ·  hearts filled ×%d"
+msgstr "전달한 주문과 부탁: %d  ·  하트 가득 ×%d"
 
 msgid "Orders of the day"
 msgstr "오늘의 주문"
@@ -7683,6 +7710,9 @@ msgstr "보고서 보기"
 msgid "See their order"
 msgstr "주문 보기"
 
+msgid "See their wish"
+msgstr "부탁 보기"
+
 msgid "See you at the market!"
 msgstr "시장에서 봐요!"
 
@@ -8385,6 +8415,9 @@ msgstr "개울 지킴이"
 msgid "Street lantern"
 msgstr "가로등"
 
+msgid "Strolling"
+msgstr "산책 중"
+
 msgid "Strong arms"
 msgstr "힘장사"
 
@@ -8504,6 +8537,9 @@ msgstr "타코야키 노점"
 
 msgid "Talk"
 msgstr "대화"
+
+msgid "Talk to them first: they tell you what they would like."
+msgstr "먼저 말을 걸어 보세요: 원하는 걸 알려 줘요."
 
 msgid "Talked"
 msgstr "대화함"
@@ -9147,11 +9183,17 @@ msgstr "추억의 에마: 하트가 가득 차면 선물로 받습니다"
 msgid "Their keepsake ema: received ×%d"
 msgstr "추억의 에마: 받은 횟수 ×%d"
 
+msgid "Their order"
+msgstr "주문"
+
 msgid "Their requests, their story, what they like"
 msgstr "부탁, 이야기, 좋아하는 것"
 
 msgid "Their story will come."
 msgstr "이야기는 곧 시작돼요."
+
+msgid "Their wish"
+msgstr "부탁"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "그다음 클릭해서 준비에서 선반을 채우세요."

@@ -12008,3 +12008,18 @@ hire a day (night) seller".
 The owner: "the thief's bag should fly the items to the inventory when closed too, same for the giant". ThiefBagCard,
 once opened, sends each good from its tile to the storehouse and its money to the counters on close (as PackCard,
 D1193, which the giant's pack already uses).
+
+## D1198 — Umbrellas over the head; at most 3 goods in an order; who is in town (click the count); a profile's Orders; the day report centred (19 Dec 2026)
+The owner: "the umbrella should be over the character"; "the order items will not be more than 3"; "clicking this
+(the customers' count) shows who is in the market, to talk to or see their profile; the profile has their story,
+orders"; "the day report is not in the centre of the screen".
+- MarketVisitors: the held wagasa sits UMBRELLA_LIFT (0.32 of its own height) higher in the hand: the canopy over the
+  head, not at it (a big head or ears came through it).
+- OrderRules.GOODS_MOST 3: a customer's order (whatever its tier asks) and a board order (the ship's extras too) never
+  more than three kinds of goods.
+- GameHud.customers_pressed: the count opens Customers in town now: everyone shopping (who has an order or a wish
+  first), their hearts, what they are doing, Talk (the camera to them, the chat) and Profile. open_npc_card has an
+  Orders tab: their order or wish now (pictures, have/need; Talk first if not told yet, else open it), and how many
+  were delivered and hearts filled.
+- The day report scales itself to the screen; ModalFit (D1188) scaled and nudged it again while it unrolled, pushing
+  it aside: a pop-up with `fits_itself` is left be, and a pop-up ModalFit shrinks is centred, not nudged.
