@@ -23,6 +23,8 @@ var tabs: Array = []                       # [[icon id, name, fill: Callable(Cat
 ## Polish-03 #31 (the owner: "a section shows a dot when it has something ready to deliver or claim"): each tab's dot.
 var _tab_dots: Array = []
 var tab: int = 0
+## D1224 (the owner: "only the customers talked with: remove the sections, just the list"): no tab strip (one list).
+var no_side: bool = false
 var tab_width: float = 150.0               # (wider for long names: the goals window)
 ## D703 (the owner: "clicking the notice goes to the right place and opens the store at the exact section, the card the
 ## player has to buy blinking"): the card whose name starts with this blinks (a pulsing gold frame), scrolled into view.
@@ -146,6 +148,7 @@ func _ready() -> void:
 	strip.add_child(side_scroll)
 	_side = strip
 	_side_list = side
+	strip.visible = not no_side
 	for i: int in tabs.size():
 		var b := Button.new()
 		b.flat = false  # (D494: its own lit background when chosen: a flat button draws none)
@@ -738,7 +741,7 @@ func _fit() -> void:
 		return
 	var vp: Vector2 = _sheet.get_viewport_rect().size
 	var pad: Vector2 = _sheet.get_theme_stylebox(&"panel").get_minimum_size()
-	var side_w: float = _side.get_combined_minimum_size().x + 14.0
+	var side_w: float = (_side.get_combined_minimum_size().x + 14.0) if _side.visible else 0.0
 	var head_h: float = _head_row.get_combined_minimum_size().y + 21.0
 	# D590 (the owner: "every window the same size, everything fitting inside, no sideways scroll, professional"): one
 	# sheet size for all (SHEET, less on a small screen); the list fills what is left inside it

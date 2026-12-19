@@ -12267,3 +12267,9 @@ them for the other orders".
   cancelled or changed, the market closing (taken orders let go: they were lost before), a season's swap of undoable
   orders and wishes, a resident moving out.
 Tests test_order_fill (new), test_stall_limits rewritten; probe tools/smoke/d1223_fill.gd.
+
+## D1224 — Customers: one list of those talked with; Talk again from the profile (19 Dec 2026)
+The owner (the Customers window's tab strip): "only show the customers talked with: remove the sections, just the
+list"; "in the profile they can talk again". The Customers window is one list of the customers talked with, no tab
+strip (CatalogWindow.no_side, its width given to the list); the profile's Today has Talk always, under "✓ Talked".
+Probe tools/smoke/d1224_customers_list.gd.

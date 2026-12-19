@@ -18815,8 +18815,9 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 func open_customers_met() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Customers")
-	w.tabs = [["check", tr("Talked with"), func(win: CatalogWindow) -> void: _fill_customers_met(win, true)],
-		["talk", tr("Not yet"), func(win: CatalogWindow) -> void: _fill_customers_met(win, false)]]
+	# (D1224, the owner: "only the customers talked with: remove the sections, just the list")
+	w.tabs = [["check", tr("Talked with"), func(win: CatalogWindow) -> void: _fill_customers_met(win, true)]]
+	w.no_side = true
 	open_window(w)
 
 
@@ -19035,14 +19036,14 @@ func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: boo
 		w.note(tr("Fill their hearts to put them in your collection: %d/10") % int(game.hearts.get(who, 0)))
 	if MarketRules.talked(game, who):
 		w.note("✓ " + tr("Talked"))
-	else:
-		var talk: Button = UiStyle.button(tr("Talk"), 12)
-		talk.icon = Icons.line_texture("talk")
-		talk.add_theme_constant_override(&"icon_max_width", 18)
-		talk.pressed.connect(func() -> void:
-			close_window()
-			open_chat(who))
-		w.row(talk)
+	# (D1224, the owner: "in the profile they can talk again"): Talk always, talked with or not
+	var talk: Button = UiStyle.button(tr("Talk"), 12)
+	talk.icon = Icons.line_texture("talk")
+	talk.add_theme_constant_override(&"icon_max_width", 18)
+	talk.pressed.connect(func() -> void:
+		close_window()
+		open_chat(who))
+	w.row(talk)
 	var role: String = tr(pr.tier.display_name) + ("  ·  " + tr("Regular") if pr.regular else "") \
 		+ ("  ·  " + tr("Resident") if game.residents.has(who) else "") + ("  ·  " + tr("Night") if pr.night else "")
 	w.note(role)
