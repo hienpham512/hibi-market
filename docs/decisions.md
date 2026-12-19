@@ -12128,3 +12128,10 @@ front faces only; the wagasa's paper is single sheets: seen from above (the far 
 its band ring showed (D1195's LOD bias didn't touch it). MarketVisitors._two_sided: the umbrella's toon materials get a
 copy of their shader with cull_disabled (made once per shader, from its own code); the probe
 (tools/smoke/d1208_umbrella_far.gd) shows whole canopies at the far zoom.
+
+## D1209 — Tetsu sits on the player's own free land (19 Dec 2026)
+The owner: "let Tetsu stand somewhere not locked: somewhere free, nothing put there". GamePlay._shore_seat in three
+passes: on owned land with nothing on its cell (no object, no small piece, no ground tile), within 60 m; then a path or
+ground tile allowed; then anywhere on the shore as before. Probe tools/smoke/d1209_tetsu_seat.gd on the owner's save:
+six of seven water parts' seats now on owned, empty cells; the farthest river corner (river_0_0, no owned land within
+60 m of its water) keeps a free spot on land not bought.

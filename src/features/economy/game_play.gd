@@ -20186,15 +20186,36 @@ func _boat_spot(market: MarketBase, seat: Vector3, dir: Vector3) -> Vector3:
 
 
 func _shore_seat(market: MarketBase, near: Vector2) -> Array:
+	# (D1209, the owner: "let Tetsu stand somewhere not locked, free: nothing put there"): on the player's own land with
+	# nothing on its cell first; then a path or ground piece allowed; then anywhere on the shore, as before
+	for strict: int in [2, 1, 0]:
+		var seat: Array = _shore_seat_pass(market, near, strict)
+		if not seat.is_empty():
+			return seat
+	return []
+
+
+## D1209: is this shore point free for Tetsu (`strict` 2: owned, nothing on its cell; 1: owned, no object; 0: any)?
+func _seat_free(market: MarketBase, p: Vector2, strict: int) -> bool:
+	if strict <= 0 or market.world == null or market.world.grid == null:
+		return true
+	var grid: MarketGrid = market.world.grid
+	var c: Vector2i = grid.cell_of(Vector3(p.x, 0.0, p.y))
+	if not grid.owned_cell(c) or grid.object_at.has(c) or not (grid.half_cells.get(c, []) as Array).is_empty():
+		return false
+	return strict < 2 or not grid.ground_at.has(c)
+
+
+func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int) -> Array:
 	var water: float = LookDev.WATER_LEVEL
 	var best: Array = []
 	var best_d: float = INF
-	for r: int in range(0, 34, 2):
+	for r: int in range(0, 60 if strict > 0 else 34, 2):  # (D1209: further, to reach the player's own land)
 		for k: int in maxi(1, r * 3):
 			var a: float = TAU * float(k) / float(maxi(1, r * 3))
 			var p: Vector2 = near + Vector2(cos(a), sin(a)) * float(r)
 			var h: float = market.walk_height(p.x, p.y)
-			if h < water + 0.12:
+			if h < water + 0.12 or not _seat_free(market, p, strict):
 				continue
 			for d: int in 8:  # (water within two metres, deep enough for a line)
 				var b: float = TAU * float(d) / 8.0
