@@ -69,6 +69,9 @@ msgstr "%d con hambre"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "%d en el pueblo. Habla con ellos: quien tiene un pedido o un deseo te lo cuenta al hablar."
 
+msgid "%d kept for orders"
+msgstr "%d reservados para pedidos"
+
 msgid "%d left"
 msgstr "%d se fueron"
 
@@ -7844,6 +7847,9 @@ msgstr "Vendedores y ayudantes trabajando"
 
 msgid "Sellers in stalls"
 msgstr "Vendedores en puestos"
+
+msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
+msgstr "Los vendedores lo dejan en el almacén para tus pedidos aceptados y los deseos de los vecinos; aún puedes exponerlo tú."
 
 msgid "Selling"
 msgstr "Vendiendo"

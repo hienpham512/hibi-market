@@ -69,6 +69,9 @@ msgstr "голодных: %d"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "В городе %d. Поговорите с ними: у кого есть заказ или просьба, расскажут при разговоре."
 
+msgid "%d kept for orders"
+msgstr "%d отложено для заказов"
+
 msgid "%d left"
 msgstr "ушли: %d"
 
@@ -7844,6 +7847,9 @@ msgstr "Продавцы и помощники за работой"
 
 msgid "Sellers in stalls"
 msgstr "Продавцы в лавках"
+
+msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
+msgstr "Продавцы оставляют это на складе для принятых заказов и желаний соседей; выставить можно и самому."
 
 msgid "Selling"
 msgstr "Торгует"

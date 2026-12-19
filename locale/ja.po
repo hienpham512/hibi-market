@@ -69,6 +69,9 @@ msgstr "%d匹おなかぺこ"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "町に%d人。話しかけよう：注文やお願いがある人は話すと教えてくれます。"
 
+msgid "%d kept for orders"
+msgstr "注文用に%d個確保"
+
 msgid "%d left"
 msgstr "%d人帰った"
 
@@ -7844,6 +7847,9 @@ msgstr "働いている売り子と手伝い"
 
 msgid "Sellers in stalls"
 msgstr "屋台の売り子"
+
+msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
+msgstr "売り子は受けた注文やご近所の願いのために蔵に残します。自分で並べることはできます。"
 
 msgid "Selling"
 msgstr "販売中"

@@ -5078,10 +5078,17 @@ func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> v
 		if String(item.store) != game.family_of(store) or _plan_index(plan, String(item.id)) >= 0 or game.count(item.id) <= 0:
 			continue
 		var have_text: String = "%s  ×%d" % [tr(item.display_name), game.count(item.id)]  # (D754, the owner: "this should have a name")
+		# (D1222, the owner: "staff, an empty place, the good in the storehouse: why don't they put it on the list?": it
+		# was kept for a neighbour's wish; said here, so the seller's choice is plain)
+		var held: int = MarketRules.held_for_orders(game, String(item.id))
+		if held > 0:
+			have_text += "  ·  " + tr("%d kept for orders") % held
 		var b: Button = UiStyle.button(have_text, 11)
 		b.icon = Icons.best(String(item.id))
 		b.add_theme_constant_override(&"icon_max_width", 30)
 		b.tooltip_text = tr("Put out %s") % tr(item.display_name) + "\n" + tr("Right-click: its details")
+		if held > 0:
+			b.tooltip_text += "\n" + tr("Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out.")
 		var info_id := String(item.id)
 		b.gui_input.connect(func(e: InputEvent) -> void:  # (D454: a right-click opens its details)
 			var mb := e as InputEventMouseButton
@@ -7180,6 +7187,10 @@ func _process(delta: float) -> void:
 		_asking = asking
 
 
+## D1222: the speech bubble over a customer never talked with, against the other markers.
+const TALK_MARKER: float = 0.55
+
+
 ## D1220: whether this id is a customer's (cached: asked many times a second).
 var _customer_ids: Dictionary = {}
 
@@ -7259,6 +7270,8 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	var as_line: bool = line_only or Icons.is_line(icon_id)
 	sprite.texture = Icons.line_texture(icon_id) if as_line else Icons.best(icon_id)
 	sprite.pixel_size = (0.00028 if as_line else 0.0001) * MARKER_AT  # (the full art is 256 px, the line icons 128; smaller: D106, D209)
+	if icon_id == "talk":  # (D1222, the owner: "the talk icon is too big"): the speech bubble at 55 %
+		sprite.pixel_size *= TALK_MARKER
 	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
 	sprite.set_meta(&"base_h", height)  # (D953: its bounce, every frame, in _bounce_markers)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)

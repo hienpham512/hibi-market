@@ -12240,3 +12240,11 @@ a screenshot of where it happens.
 ## D1221 — The Toolkit three by three (19 Dec 2026)
 The owner (a picture of the opened Toolkit, nine buttons two to a row, Customers alone on a fifth row): "make this
 3x3". GameHud's dock grid has three columns: three rows of three. Probe tools/smoke/d1221_toolkit.gd.
+
+## D1222 — Why a seller leaves a good off: said in Setup; a smaller talk bubble (19 Dec 2026)
+The owner (Sweets stall: staff, two empty places, Imo yōkan ×1 in the storehouse): "why don't the staff put it on the
+list? fix this". A probe on their save: Emi's wish asked for 2 imo yōkan, so MarketRules.held_for_orders kept it (D436:
+sellers never take what taken orders and neighbours' wishes need); the list did fill as soon as the farm made more
+sweets (purin, senbei, castella). Setup's "Add from the storehouse" now says "N kept for orders" on such a good, and
+its tooltip why (the player can still put it out). The owner: "the talk icon is too big": the speech bubble at 55 %
+(TALK_MARKER). Probe tools/smoke/d1222_seller_fill.gd.

@@ -69,6 +69,9 @@ msgstr "%d마리 배고픔"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "마을에 %d명. 말을 걸어 보세요: 주문이나 부탁이 있는 사람은 이야기할 때 알려 줘요."
 
+msgid "%d kept for orders"
+msgstr "주문용 %d개 보관"
+
 msgid "%d left"
 msgstr "%d명 떠남"
 
@@ -7844,6 +7847,9 @@ msgstr "일하는 점원과 도우미"
 
 msgid "Sellers in stalls"
 msgstr "노점 판매원"
+
+msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
+msgstr "판매원은 받은 주문과 이웃의 소원을 위해 창고에 남겨 둬요. 직접 진열할 수는 있어요."
 
 msgid "Selling"
 msgstr "판매 중"
