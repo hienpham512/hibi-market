@@ -12083,3 +12083,10 @@ The owner (Mitarashi dango's "Where to sell it" listing the Sweets stall beside 
 the dango café". GamePlay._sells: a shop that is no kitchen sells a good of its family unless the good is made only at a
 stall as it is bought (_stall_made_only: a recipe at a stall, none at a workshop). It feeds "Where to sell it", "Sold
 at" and the links to the shop that sells it.
+Checked for every good (the owner: "check the other items as well"): 66 goods are made only at a stall as bought. The
+shops that wrongly listed them were the plain shops sharing a family with a kitchen: the Sweets stall (dango,
+mitarashi and goma dango, taiyaki, custard and matcha taiyaki: the Dango café's and the taiyaki stall's) and the Fish
+stall (onigiri, inari, norimaki, tamagoyaki, tai nigiri, ayu zushi: the sushi bench's); _sells now leaves them out.
+The weather's "wanted here" line of a shop's Setup asks _sells too. Unchanged, right as they are: the Setup's goods to
+add, Fill shelf and the sellers' restock (only what the storehouse holds, and a stall-only good never is there); the
+family guide of a "sell sweets" task (the café's dango count for it).

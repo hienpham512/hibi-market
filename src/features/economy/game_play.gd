@@ -4928,9 +4928,10 @@ func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> v
 	var store := String(slot.id)
 	var family: String = game.family_of(store)
 	var wanted_here: Array[String] = []  # (D221: what this weather and season call for, among this place's goods)
+	var here_type: TownBuildingData = game.lot_type(slot.id)
 	for id: String in Demand.wanted(game.now()):
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
-		if it != null and String(it.store) == family:
+		if it != null and String(it.store) == family and (here_type == null or _sells(here_type, id)):  # (D1204: what it can sell)
 			wanted_here.append(tr(it.display_name))
 	if not wanted_here.is_empty():
 		w.note(tr("%s sell for more today.") % ", ".join(wanted_here))
