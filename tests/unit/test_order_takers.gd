@@ -44,5 +44,10 @@ func test_takers_follow_their_time_and_settings() -> void:
 		game.taken.append(filler)
 	game.offers["c02_kenta"] = day_offer.duplicate(true)
 	assert_eq(backend.submit(BackendRequest.new(&"take_order", {"who": "c02_kenta", "taker": "s02_momo"})).error, &"no_order_slot", "within the player's slots")
+	# (D1199: the taker leaves two slots for the player's own talked orders)
+	while game.taken.size() > MarketRules.order_room(game) - MarketRules.PLAYER_SLOTS:
+		game.taken.pop_back()
+	assert_eq(backend.submit(BackendRequest.new(&"take_order", {"who": "c02_kenta", "taker": "s02_momo"})).error, &"no_order_slot", "two slots kept for the player")
+	assert_true(backend.submit(BackendRequest.new(&"take_order", {"who": "c02_kenta"})).accepted, "the player takes it into one of them")
 	game.free()
 	UtcClock.set_shared(null)

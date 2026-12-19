@@ -3540,6 +3540,10 @@ static func taker_orders(state: GameState) -> int:
 	return n
 
 
+## D1199: the order slots an order taker leaves for the player's own (talked) orders.
+const PLAYER_SLOTS: int = 2
+
+
 func _take_order(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.offers.has(who):
@@ -3550,7 +3554,9 @@ func _take_order(r: BackendRequest) -> BackendResult:
 			return _no(&"bad_request")
 		if not taker_accepts(game, taker, who, game.offers[who]):
 			return _no(&"not_wanted")
-		if player_orders() >= order_room(game):
+		# (D1199, the owner: "always leave slots for the orders the player takes by talking, at most 2"): the taker
+		# leaves PLAYER_SLOTS of the slots free
+		if player_orders() >= order_room(game) - mini(PLAYER_SLOTS, order_room(game)):
 			return _no(&"no_order_slot")
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (a seller takes it: Common and Uncommon only, one order each)

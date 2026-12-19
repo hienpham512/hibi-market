@@ -12023,3 +12023,8 @@ orders"; "the day report is not in the centre of the screen".
   were delivered and hearts filled.
 - The day report scales itself to the screen; ModalFit (D1188) scaled and nudged it again while it unrolled, pushing
   it aside: a pop-up with `fits_itself` is left be, and a pop-up ModalFit shrinks is centred, not nudged.
+
+## D1199 — The order taker leaves 2 slots for the player's own orders (19 Dec 2026)
+The owner ("All order slots are full: deliver one first", the order taker having filled them): "always leave slots for
+the orders the player takes by talking, max 2". MarketRules.PLAYER_SLOTS 2: an order taker's take_order is refused
+(no_order_slot) once only that many of the order room are left; the player's own take still fills them.
