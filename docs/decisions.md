@@ -11980,3 +11980,20 @@ The owner: "customers only show their orders when they have been talked to".
   line (CustomerChat.on_done; not ✕ or Esc) their order card or wish card opens. Told: as before, a click opens it.
 - The order takers (staff) still take orders on their own (they talk to the customers themselves).
 Test test_a_talk_tells_their_order. Probe tools/smoke/d1194_talk_order.gd: the bubble, then the chat, then the card.
+
+## D1195 — A giant's night reopens when its visit ends undecided; umbrellas keep their shape from afar; the reward cards in washi; the picked pack flies home; a richer giant pack (19 Dec 2026)
+The owner: "the giant came; I went to the market but didn't see it"; "the umbrella zoomed out looks like this: keep
+its shape"; "the animation for this (the pack picker) when the pack closes too"; "the giant's reward is too small";
+"the reward pack's card and the thief's bag should look Japanese like the packs to pick".
+- Traced on the owner's save: Yuki-nyūdō did come (met, fed, pushed); then Mikoshi-nyūdō's visit was on record. A
+  probe brought a giant in at the market: it walked in from the bridge, visible all along. What hid it: a visit that
+  ended with nothing decided (the player left the market, or the game was closed mid-visit: giant_tidy) left the
+  night marked "came", so it never came again that night. GiantRules._reopen_night: such an end, while the night's
+  window lasts, lets it come again when the player is at the market.
+- The held wagasa: lod_bias 100 on its meshes (the import's simpler LODs flattened its canopy to a disc of spokes from
+  afar).
+- WashiCard (src/ui/game/washi_card.gd): the pack picker's look for any reward card (paper, an edge of its colour, an
+  ink line, the name on a band, ink words, a red seal); PackCard (its fortune's seal: 吉 中吉 大吉) and ThiefBagCard use it.
+- PackPick.close: what the picked pack gave flies from its card to the storehouse and the counters.
+- The giant's pack: coins (750 + 80 a level) × the pack's size × the night's strength (was 300 + 30), kokorozuke
+  25 / 60 / 150 (was 10 / 25 / 60), twice the rolls of goods.

@@ -255,6 +255,8 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 		game.lifetime[given_key] = int(game.lifetime.get(given_key, 0)) + int(items[k])
 	if int(game.giant.get("bell_at", -1)) >= 0:
 		game.record(StringName("giant_pushed_" + String(g.id)))
+	if how == "left":
+		_reopen_night()  # (D1195)
 	game.giant = {}
 	game.notify()
 	return BackendResult.accept("", out)
@@ -267,8 +269,10 @@ func _pack_reward(g: GiantData, pack: String, strength: int, fav_share: float) -
 	var scale: Vector3 = ThiefRules.config().giant_strength_scale
 	var times: float = [scale.x, scale.y, scale.z][clampi(strength, 0, 2)]
 	var lv: int = maxi(game.level, 1)
-	var coins: int = int(round((300 + lv * 30) * k * times))
-	var kokoro: int = int(round([0, 10, 25, 60][k] * times))
+	# (D1195, the owner: "the giant's reward is too small, add more"): about 2.5 times the money (was 300 + 30 a level,
+	# and 10 / 25 / 60 kokorozuke) and twice the goods
+	var coins: int = int(round((750 + lv * 80) * k * times))
+	var kokoro: int = int(round([0, 25, 60, 150][k] * times))
 	game.coins += coins
 	game.fox += kokoro
 	game.earn("giants", coins, kokoro)
@@ -281,7 +285,7 @@ func _pack_reward(g: GiantData, pack: String, strength: int, fav_share: float) -
 			rolls = g.reward_rolls
 		"grand":
 			rolls = g.reward_rolls + 1 + (1 if fav_share >= 0.5 else 0) + (1 if strength == 2 else 0)
-	got.append_array(_reward(g, strength, 0.0, rolls, 0.6 if pack == "normal" else 1.0))
+	got.append_array(_reward(g, strength, 0.0, rolls * 2, 0.6 if pack == "normal" else 1.0))  # (D1195: twice the rolls)
 	return ThiefRules._merge(got)
 
 
@@ -289,8 +293,18 @@ func _giant_tidy(_r: BackendRequest) -> BackendResult:
 	if game.giant.is_empty():
 		return BackendResult.refuse("", &"bad_request")
 	game.giant = {}  # (no offline losses)
+	_reopen_night()
 	game.notify()
 	return _ok_empty()
+
+
+## D1195 (the owner: "the giant was coming; I went to the market and didn't see it"): a visit that ended with nothing
+## decided (the player left the market, or the game was closed mid-visit) leaves the night open: while its window lasts
+## the giant comes again when the player is at the market.
+func _reopen_night() -> void:
+	var plan: Dictionary = tonight(game)
+	if not plan.is_empty() and game.now() < int(plan.get("to", 0)):
+		plan["came"] = false
 
 
 func _giant_freeze(r: BackendRequest) -> BackendResult:

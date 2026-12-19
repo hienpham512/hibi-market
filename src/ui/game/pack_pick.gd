@@ -42,6 +42,7 @@ var _stage: Control
 var _head: Label
 var _close_row: HBoxContainer
 var _phase: String = "show"             # show, shuffle, pick, open
+var _picked: int = -1                   # (D1195: the card picked, to fly its pack from)
 var _x: Button
 
 
@@ -243,6 +244,7 @@ func _pick(slot: int) -> void:
 	if slot < 0:
 		return
 	_phase = "open"
+	_picked = slot
 	_x.visible = false  # (claiming: the card stays till it's open)
 	pack = _kind_of[slot]  # (D1085: the card picked is the pack given: its own, followed through the shuffle)
 	if claim.is_valid():  # (D997: the pack is given now, on the pick)
@@ -468,6 +470,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func close() -> void:
+	if is_queued_for_deletion():
+		return
+	# (D1195, the owner: "the animation for this too when the pack closes"): what the pack gave flies from its card to
+	# the storehouse, the coins and kokorozuke to their counters
+	var hud: GameHud = GameHud.current
+	if _picked >= 0 and _picked < _cards.size() and hud != null and is_instance_valid(hud):
+		var from: Vector2 = _cards[_picked].get_global_rect().get_center()
+		for g: Variant in got:
+			var icon: String = String((g as Array)[0]) if (g as Array).size() > 0 else ""
+			if icon.is_empty() or Icons.best(icon) == null:
+				continue
+			var to: String = "coin" if icon == "coin" else ("kokorozuke" if icon in ["kokorozuke", "fox"] else "storehouse")
+			hud.fly(icon, from + Vector2(randf_range(-40, 40), randf_range(-60, 60)), to, 3)
 	closed.emit()
 	queue_free()
 

@@ -40,33 +40,21 @@ func _ready() -> void:
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(centre)
-	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(26, 18, 26, 22))
-	panel.custom_minimum_size = Vector2(460, 0)
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	var edge := panel.get_theme_stylebox(&"panel").duplicate() as StyleBoxFlat
-	if edge != null:  # (the pack's coloured edge and glow)
-		edge.border_color = COLOUR
-		edge.set_border_width_all(3)
-		edge.shadow_color = Color(COLOUR, 0.45)
-		edge.shadow_size = 14
-		panel.add_theme_stylebox_override(&"panel", edge)
+	# (D1195: washi paper, as the reward packs)
+	_col = WashiCard.make(COLOUR, 460.0)
+	var panel: Control = WashiCard.outer_of(_col)
 	centre.add_child(panel)
-	_col = VBoxContainer.new()
-	_col.add_theme_constant_override(&"separation", 8)
-	panel.add_child(_col)
 	var top := HBoxContainer.new()
-	var sub: Label = UiStyle.label(tr("Thief caught!") + "  ·  " + thief_name, 10, Color(UiPanel.TEXT, 0.75))
+	var sub: Label = UiStyle.label(tr("Thief caught!") + "  ·  " + thief_name, 10, Color(WashiCard.INK, 0.7))
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sub.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	top.add_child(sub)
 	var x: Button = UiStyle.close_button()  # (the game's round ✕)
+	x.modulate = Color(0.45, 0.3, 0.2)  # (D1195: seen on the paper)
 	x.pressed.connect(close)
 	top.add_child(x)
 	_col.add_child(top)
-	var head: Label = UiStyle.title(tr("The thief's bag"), 18)
-	head.add_theme_color_override(&"font_color", COLOUR)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_col.add_child(head)
+	_col.add_child(WashiCard.band(tr("The thief's bag"), COLOUR))
 	# (D1193, the owner: "it still overflows; put the reward icon and the character's avatar together"): one row
 	var pics := HBoxContainer.new()
 	pics.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -88,6 +76,7 @@ func _ready() -> void:
 	_pic.pivot_offset = Vector2(44, 44)
 	if Icons.is_line("bundle"):
 		_pic.material = Icons.glow_material(&"active")
+	_pic.modulate = COLOUR.darkened(0.3)  # (D1195: read on the paper)
 	pics.add_child(_pic)
 	_open = UiStyle.button(tr("Open"), 14)
 	UiStyle.kind(_open, &"primary")
@@ -96,7 +85,7 @@ func _ready() -> void:
 	_open.pressed.connect(_open_bag)
 	_col.add_child(_open)
 	if not waits_at.is_empty():
-		_note = UiStyle.label(tr("Not opened, it waits at %s.") % waits_at, 9, Color(UiPanel.TEXT, 0.55))
+		_note = UiStyle.label(tr("Not opened, it waits at %s.") % waits_at, 9, Color(WashiCard.INK, 0.55))
 		_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_note.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		_col.add_child(_note)
@@ -151,9 +140,9 @@ func _open_bag() -> void:
 		money.alignment = BoxContainer.ALIGNMENT_CENTER
 		money.add_theme_constant_override(&"separation", 28)
 		if coins > 0:
-			money.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, UiPanel.TEXT))
+			money.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, WashiCard.INK))
 		if kokoro > 0:
-			money.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, UiPanel.TEXT))
+			money.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, WashiCard.INK))
 		_col.add_child(money)
 	var grid := GridContainer.new()  # (the goods as tiles, three or four to a row)
 	grid.columns = 4 if lines.size() > 6 else 3
@@ -163,6 +152,9 @@ func _open_bag() -> void:
 	var k: int = 0
 	for l: Array in lines:
 		var a: HBoxContainer = Icons.item_tile(String(l[0]), String(l[1]), 52.0, UiPanel.TEXT, String(l[2]))
+		var nm := a.find_child("ItemName", true, false) as Label
+		if nm != null:
+			WashiCard.ink(nm)  # (D1195: the name in ink on the paper; the count stays on its dark badge)
 		a.modulate.a = 0.0
 		grid.add_child(a)
 		var t := a.create_tween()  # (each thing comes out of the bag in turn)
@@ -179,7 +171,7 @@ func _open_bag() -> void:
 		_col.add_child(scroll)
 	else:
 		_col.add_child(grid)
-	var hint: Label = UiStyle.label(tr("✕ or Esc to close"), 9, Color(UiPanel.TEXT, 0.55))
+	var hint: Label = UiStyle.label(tr("✕ or Esc to close"), 9, Color(WashiCard.INK, 0.55))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_col.add_child(hint)
 

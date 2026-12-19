@@ -45,33 +45,21 @@ func _ready() -> void:
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(centre)
-	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(26, 18, 26, 22))
-	panel.custom_minimum_size = Vector2(440, 0)
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	# (D1195, the owner: "the reward pack's card should look Japanese like the packs to pick"): washi paper
+	var col: VBoxContainer = WashiCard.make(colour, 440.0)
+	var panel: Control = WashiCard.outer_of(col)
 	panel.gui_input.connect(_on_click)
-	var edge := panel.get_theme_stylebox(&"panel").duplicate() as StyleBoxFlat
-	if edge != null:
-		edge.border_color = colour
-		edge.set_border_width_all(3)
-		edge.shadow_color = Color(colour, 0.45)
-		edge.shadow_size = 22 if better else 10
-		panel.add_theme_stylebox_override(&"panel", edge)
 	centre.add_child(panel)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override(&"separation", 8)
-	panel.add_child(col)
 	var top := HBoxContainer.new()
-	var sub: Label = UiStyle.label(subtitle if not subtitle.is_empty() else tr("Orders of the day: all done!"), 10, Color(UiPanel.TEXT, 0.75))
+	var sub: Label = UiStyle.label(subtitle if not subtitle.is_empty() else tr("Orders of the day: all done!"), 10, Color(WashiCard.INK, 0.7))
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(sub)
 	var x: Button = UiStyle.close_button()  # (the game's round ✕)
+	x.modulate = Color(0.45, 0.3, 0.2)  # (D1195: seen on the paper)
 	x.pressed.connect(close)
 	top.add_child(x)
 	col.add_child(top)
-	var head: Label = UiStyle.title(tr({"normal": "Reward pack", "fine": "Fine reward pack", "grand": "Grand reward pack"}.get(pack, "Reward pack")), 18)
-	head.add_theme_color_override(&"font_color", colour)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(head)
+	col.add_child(WashiCard.band(tr({"normal": "Reward pack", "fine": "Fine reward pack", "grand": "Grand reward pack"}.get(pack, "Reward pack")), colour))
 	var pics := HBoxContainer.new()  # (D1193: who it is from and the pack side by side: one row, not two)
 	pics.alignment = BoxContainer.ALIGNMENT_CENTER
 	pics.add_theme_constant_override(&"separation", 22)
@@ -92,6 +80,7 @@ func _ready() -> void:
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	if Icons.is_line("bundle"):
 		pic.material = Icons.glow_material(&"active")
+	pic.modulate = colour.darkened(0.3)  # (D1195: read on the paper)
 	pics.add_child(pic)
 	# (D770: the money on one line; the goods and decorations three to a row, scrolling if the pack is very big, so the
 	# card always fits the screen)
@@ -99,11 +88,11 @@ func _ready() -> void:
 	money.alignment = BoxContainer.ALIGNMENT_CENTER
 	money.add_theme_constant_override(&"separation", 28)
 	if coins > 0:  # (D1137: no "0" coins in a pack without money)
-		var ca: Control = Icons.amount("coin", Money.t("%d銭") % coins, 26.0, UiPanel.TEXT)
+		var ca: Control = Icons.amount("coin", Money.t("%d銭") % coins, 26.0, WashiCard.INK)
 		money.add_child(ca)
 		_tiles.append(["coin", ca, "coin"])
 	if kokoro > 0:
-		var ka: Control = Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, UiPanel.TEXT)
+		var ka: Control = Icons.amount("kokorozuke", Money.t("%d心付") % kokoro, 26.0, WashiCard.INK)
 		money.add_child(ka)
 		_tiles.append(["kokorozuke", ka, "kokorozuke"])
 	col.add_child(money)
@@ -120,6 +109,9 @@ func _ready() -> void:
 	var k: int = 0
 	for l: Array in lines:
 		var a: HBoxContainer = Icons.item_tile(String(l[0]), String(l[1]), 52.0, UiPanel.TEXT, String(l[2]))
+		var nm := a.find_child("ItemName", true, false) as Label
+		if nm != null:
+			WashiCard.ink(nm)  # (D1195: the name in ink on the paper; the count stays on its dark badge)
 		a.modulate.a = 0.0
 		grid.add_child(a)
 		if not String(l[1]).is_empty():  # (goods to the storehouse; a decoration to Build's storage, the bag too)
@@ -138,6 +130,7 @@ func _ready() -> void:
 		col.add_child(scroll)
 	else:
 		col.add_child(grid)
+	col.add_child(WashiCard.seal_row(String(PackPick.FORTUNE.get(pack, "吉"))))  # (its fortune's red seal)
 	panel.pivot_offset = Vector2(220, 200)
 	panel.scale = Vector2.ONE * 0.3
 	var pop := panel.create_tween()

@@ -628,6 +628,9 @@ func _held_umbrella(tall: float) -> Node3D:
 	var pair: Array = UMBRELLA_COLOURS[rng.randi() % UMBRELLA_COLOURS.size()]
 	for n: Node in u.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
+		# (D1195, the owner: "zoomed out, the umbrella turns into this: keep its shape when zoomed out"): its import's
+		# simpler LODs flattened it to a disc of spokes from afar; always its full shape (a small mesh: cheap)
+		mi.lod_bias = 100.0
 		for i: int in mi.mesh.get_surface_count() if mi.mesh != null else 0:
 			var m := mi.mesh.surface_get_material(i) as BaseMaterial3D
 			if m == null:
