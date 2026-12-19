@@ -12156,3 +12156,9 @@ in only for a holder that centres or simply holds its panel (a CenterContainer, 
 container; and the full-screen views mark themselves `fits_itself`: the skill tree, the world map, the story book, the
 pack picker, the title, the farmhouse, the Customer Book. Probe tools/smoke/d1212_full_screens.gd: the skill tree
 whole on the screen again, a window (Your places) still fitted.
+
+## D1213 — No willows in the market by default (19 Dec 2026)
+The owner: "remove the willow trees in the market by default". The town's seeded decorations were already gone
+(D777); the two willows came from the river the market is built on (LookDev._build_river's WILLOWS, placed for every
+place). LookDev.river_willows: off for the market (MarketBase._init). The player's own willows (Build) stay. Probe
+tools/smoke/d1213_willows.gd: no willow in the market.

@@ -24,6 +24,7 @@ var menu: PlaceMenu
 
 
 func _init() -> void:
+	river_willows = false  # (D1213: no willows by default in the market)
 	layout_path = LAYOUT
 	camera_limits_path = CAMERA_LIMITS
 	place_id = &"market"

@@ -22,6 +22,9 @@ const FAR_BANK: String = "res://assets/models/water_bank_far_a.glb"
 const WILLOW: String = "res://assets/models/nature_willow_a.glb"
 ## Willows on the river street, leaning out over the water (world.md): (x, z, yaw).
 const WILLOWS: Array[Vector3] = [Vector3(-6.4, 5.1, 0.15), Vector3(8.4, 5.2, -0.3)]
+## D1213 (the owner: "remove the willow trees in the market by default"): the river's two willows (the look-dev's and a
+## place's own; off for the market).
+var river_willows: bool = true
 const RIVER_MATERIAL: String = "res://data/water/river.tres"
 const LAKE_MATERIAL: String = "res://data/water/lake.tres"
 const LANTERN_REFLECTION_SHADER: Shader = preload("res://src/world/water/lantern_reflection.gdshader")
@@ -339,7 +342,7 @@ func _build_river() -> void:
 		_place(EMBANKMENT_STEPS if is_zero_approx(x) else EMBANKMENT, Vector3(x, 0, RIVER_NEAR_Z), 0.0)
 		if terrain == null:  # (polish-02 #37: on real land the far bank is the land itself, dressed by RiverBanks)
 			_place(FAR_BANK, Vector3(x, 0, RIVER_FAR_Z), PI)
-	for willow: Vector3 in WILLOWS:
+	for willow: Vector3 in (WILLOWS if river_willows else []):
 		_place(WILLOW, Vector3(willow.x, 0, willow.y), willow.z)
 	if terrain != null:  # (the terrain is the river's bed, its water is the world's water)
 		return
