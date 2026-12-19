@@ -290,7 +290,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done", &"pause_takers"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"talk_customer", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -2327,9 +2327,8 @@ func _chapter_gift_request(_r: BackendRequest) -> BackendResult:
 	return out
 
 
-## A resident's request given from the storehouse: their reward, one more heart (10 at most); at 10 hearts a gift
-## (a decoration to place).
-const FRIEND_GIFT: String = "res://assets/models/world/stone_lantern_tall_a.glb"
+## A resident's request given from the storehouse: their reward, one more heart (10 at most); at 10 hearts their gift
+## (D1220: once, as a customer's).
 
 
 func _give_request(r: BackendRequest) -> BackendResult:
@@ -2345,15 +2344,12 @@ func _give_request(r: BackendRequest) -> BackendResult:
 	game.earn("requests", int(ask.coins))
 	game.tally("hearts_won")
 	game.record(StringName("request_done_" + who))  # (D1184: a request delivered: a step to the collection)
-	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
-	game.hearts[who] = hearts
+	var up: Dictionary = _heart_up(who, "request" + str(game.now()))  # (D1220: full once, for good; the gift once)
 	game.add_xp(6 + int(ask.count) * 2)
 	game.record(&"request")
-	var gift: bool = hearts == 10 and int(ask.get("gifted", 0)) == 0
-	if gift:
-		game.decor_owned[FRIEND_GIFT] = int(game.decor_owned.get(FRIEND_GIFT, 0)) + 1
 	var out := _ok()
-	out.data = {"coins": int(ask.coins), "hearts": hearts, "gift": gift}
+	out.data = {"coins": int(ask.coins), "hearts": int(up.hearts), "gift": not (up.gift as Dictionary).is_empty(),
+		"heart_gift": up.gift, "who": who}
 	return out
 
 
@@ -2365,7 +2361,7 @@ const TALK_XP: int = 5
 
 func _talk_customer(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
-	if who.is_empty() or not ResourceLoader.exists("res://data/customers/%s.tres" % who):
+	if profile_of(who) == null:  # (D1220, the owner: "I talked to her but it doesn't show Talked": the island's too)
 		return _no(&"bad_request")
 	var first: bool = int(game.lifetime.get("talked_" + who, 0)) == 0
 	game.record(StringName("talked_" + who))
@@ -3586,6 +3582,8 @@ func _take_order(r: BackendRequest) -> BackendResult:
 			return _no(&"bad_request")
 		if not taker_accepts(game, taker, who, game.offers[who]):
 			return _no(&"not_wanted")
+		if takers_paused(game):  # (D1220)
+			return _no(&"paused")
 		# (D1199, the owner: "always leave slots for the orders the player takes by talking, at most 2"): the taker
 		# leaves PLAYER_SLOTS of the slots free
 		if player_orders() >= order_room(game) - mini(PLAYER_SLOTS, order_room(game)):
@@ -3626,8 +3624,7 @@ const CANCEL_TIPS: int = 2
 
 
 static func cancel_price(order: Dictionary) -> Dictionary:
-	var prof := load("res://data/customers/%s.tres" % String(order.get("who", ""))) as CustomerProfile \
-		if ResourceLoader.exists("res://data/customers/%s.tres" % String(order.get("who", ""))) else null
+	var prof: CustomerProfile = profile_of(String(order.get("who", "")))
 	if prof != null and prof.night:
 		return {"pay": "fox", "price": CANCEL_TIPS + int(order.get("tier", 0)) / 2}
 	return {"pay": "coins", "price": maxi(CANCEL_MIN, int(round(int(order.get("coins", 0)) * CANCEL_SHARE)))}
@@ -3699,8 +3696,7 @@ static func taker_settings(game: GameState, who: String) -> Dictionary:
 ## excluded good, at most `max` goods.
 static func taker_accepts(game: GameState, who: String, customer: String, offer: Dictionary) -> bool:
 	var d: StaffData = game.staff_type(who)
-	var prof := load("res://data/customers/%s.tres" % customer) as CustomerProfile \
-		if ResourceLoader.exists("res://data/customers/%s.tres" % customer) else null
+	var prof: CustomerProfile = profile_of(customer)
 	var night: bool = prof != null and prof.night
 	if d == null or night != (d.shift == "night"):  # (D530: the night shift takes the night customers' orders)
 		return false
@@ -3809,6 +3805,17 @@ func _set_taking(r: BackendRequest) -> BackendResult:
 	return _ok()
 
 
+## D1220 (the owner: "in Taken orders, a pause button: the order takers take no more orders"): pause_takers {paused}.
+func _pause_takers(r: BackendRequest) -> BackendResult:
+	game.prefs["takers_paused"] = bool(r.payload.get("paused", false))
+	game.notify()
+	return _ok()
+
+
+static func takers_paused(state: GameState) -> bool:
+	return bool(state.prefs.get("takers_paused", false))
+
+
 func _decline_order(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.offers.has(who):
@@ -3841,12 +3848,11 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	var who := String(order.who)
 	if not who.is_empty():
 		game.record(StringName("request_done_" + who))  # (D1184: their order delivered: a step to the collection)
-	var hearts: int = mini(HEARTS_FULL, int(game.hearts.get(who, 0)) + 1)
-	var heart_gift: Dictionary = {}
-	if hearts >= HEARTS_FULL:  # (D422: full: a gift from them, and their hearts start again)
-		heart_gift = _heart_gift(who, "gift" + str(order.get("id", "")))
-		hearts = 0
-	game.hearts[who] = hearts
+	# (D1220, the owner: "delivered in time, +heart; their hearts always full once filled, not reset like before"):
+	# the gift once, at the tenth
+	var up: Dictionary = _heart_up(who, "gift" + str(order.get("id", "")))
+	var hearts: int = int(up.hearts)
+	var heart_gift: Dictionary = up.gift
 	var paid: int = int(round(int(order.coins) * (1.0 + skill_bonus(game, "order_bonus"))))  # (polish-04 #40)
 	game.coins += paid + tip
 	game.fox += int(order.fox)
@@ -3871,7 +3877,6 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 # customer: a decoration, or a unique decoration linked to that character") ------------------------------------------
 
 const HEARTS_FULL: int = 10
-const KEEPSAKE_SHARE: float = 0.4
 
 
 ## A customer's own keepsake decoration's id ("" if they have none).
@@ -3880,38 +3885,92 @@ static func keepsake_of(who: String) -> String:
 	return id if MarketGrid.piece_data(StringName(id)) != null else ""
 
 
-## The gift for a full heart: their keepsake (two times in five), else a decoration the town has unlocked; into the
-## build store. {kind: "keepsake" | "decoration", id}.
+## D1220 (the owner: "when the hearts fill, the player gets a gift from the customer, the citizen; make it special,
+## according to the character's profile; I don't like their gift now"): given once, when their hearts first fill:
+## their own keepsake (else a decoration the town has unlocked), the goods they love most (the dearest two of their
+## favourite families, more for a rarer one), coins and kokorozuke (a spirit more kokorozuke, fewer coins), more
+## for a rarer one. {kind: "keepsake" | "decoration", id, items: {id: n}, coins, kokoro}.
+const GIFT_COINS: Array[int] = [300, 500, 800, 1300, 2000, 3000]
+const GIFT_KOKORO: Array[int] = [10, 20, 35, 55, 80, 120]
+const GIFT_GOODS: Array[int] = [3, 4, 5, 6, 8, 10]
+
+
 func _heart_gift(who: String, salt: String) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(salt + who + str(game.now()))
 	game.record(StringName("hearts_full_" + who))
+	var prof: CustomerProfile = profile_of(who)
+	var tier: int = clampi(int(prof.tier.tier) if prof != null and prof.tier != null else 0, 0, GIFT_COINS.size() - 1)
+	var night: bool = prof != null and prof.night
 	var keep: String = keepsake_of(who)
-	var id: String = ""
-	var kind: String = "decoration"
-	if not keep.is_empty() and rng.randf() < KEEPSAKE_SHARE:
-		id = keep
-		kind = "keepsake"
-		game.record(StringName("keepsake_" + who))
-	else:
+	var id: String = keep
+	var kind: String = "keepsake"
+	if keep.is_empty():
+		kind = "decoration"
 		var pool: Array = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool:
 			return d.category == BuildPieceData.Category.DECORATION and not d.fixed and not d.tags.has("gift") and d.cost > 0 \
 				and d.unlock_level <= game.level)
-		if pool.is_empty():
-			if keep.is_empty():
-				return {}
-			id = keep
-			kind = "keepsake"
-		else:
-			id = String((pool[rng.randi() % pool.size()] as BuildPieceData).id)
-	game.build_inventory[id] = int(game.build_inventory.get(id, 0)) + 1
-	return {"kind": kind, "id": id}
+		id = String((pool[rng.randi() % pool.size()] as BuildPieceData).id) if not pool.is_empty() else ""
+	if not id.is_empty():
+		game.build_inventory[id] = int(game.build_inventory.get(id, 0)) + 1
+		if kind == "keepsake":
+			game.record(StringName("keepsake_" + who))
+	var loved: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if prof != null and prof.favourite_goods.has(String(item.store)) and OrderRules.orderable(game, item):
+			loved.append(item)
+	loved.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price > b.price or (a.price == b.price and String(a.id) < String(b.id)))
+	var items: Dictionary = {}
+	for item: ItemData in loved.slice(0, 2):
+		items[String(item.id)] = GIFT_GOODS[tier]
+		game.add_item(item.id, GIFT_GOODS[tier])
+	var coins: int = GIFT_COINS[tier] / (2 if night else 1)  # (a spirit gives more kokorozuke, fewer coins)
+	var kokoro: int = GIFT_KOKORO[tier] * (3 if night else 2) / 2
+	game.coins += coins
+	game.kokorozuke += kokoro
+	game.earn("gifts", coins, kokoro)
+	return {"kind": kind, "id": id, "items": items, "coins": coins, "kokoro": kokoro}
 
 
 func _is_night_guest(who: String) -> bool:
-	var path := "res://data/customers/%s.tres" % who
-	var profile := load(path) as CustomerProfile if not who.is_empty() and ResourceLoader.exists(path) else null
+	var profile: CustomerProfile = profile_of(who)
 	return profile != null and profile.night
+
+
+## D1220: a customer's profile, wherever it is kept (the town's customers, the island's): null for anyone else.
+const PROFILE_FOLDERS: Array[String] = ["res://data/customers", "res://data/customers_island"]
+
+
+static func profile_of(who: String) -> CustomerProfile:
+	if who.is_empty() or who.contains("/") or who.contains("."):
+		return null
+	for folder: String in PROFILE_FOLDERS:
+		var path: String = "%s/%s.tres" % [folder, who]
+		if ResourceLoader.exists(path):
+			return load(path) as CustomerProfile
+	return null
+
+
+## D1220: whether the player has ever talked with them (their talk icon goes, their orders show).
+static func talked(state: GameState, who: String) -> bool:
+	return int(state.lifetime.get("talked_" + who, 0)) > 0
+
+
+## D1220 (the owner: "their hearts stay full, never reset like before, as a citizen's"): filled once, full for good.
+static func hearts_full(state: GameState, who: String) -> bool:
+	return int(state.lifetime.get("hearts_full_" + who, 0)) > 0 or int(state.hearts.get(who, 0)) >= HEARTS_FULL
+
+
+## D1220: one more heart (a request given, an order delivered in time): at the tenth, their gift, once ever; full,
+## they stay full. Returns {hearts, gift (the gift given now, {} none)}.
+func _heart_up(who: String, salt: String) -> Dictionary:
+	if hearts_full(game, who):
+		game.hearts[who] = HEARTS_FULL
+		return {"hearts": HEARTS_FULL, "gift": {}}
+	var hearts: int = mini(HEARTS_FULL, int(game.hearts.get(who, 0)) + 1)
+	game.hearts[who] = hearts
+	var gift: Dictionary = _heart_gift(who, salt) if hearts >= HEARTS_FULL else {}
+	return {"hearts": hearts, "gift": gift}
 
 
 func _expire_orders(_r: BackendRequest) -> BackendResult:
@@ -3923,9 +3982,10 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 		OrderRules.give_back(game, order)  # (D816)
 		game.taken.erase(order)
 		var who := String(order.who)
-		if int(game.hearts.get(who, 0)) > 0:
-			game.tally("hearts_lost")
-		game.hearts[who] = maxi(0, int(game.hearts.get(who, 0)) - 1)
+		if not hearts_full(game, who):  # (D1220: late, -1 heart; full ones stay full)
+			if int(game.hearts.get(who, 0)) > 0:
+				game.tally("hearts_lost")
+			game.hearts[who] = maxi(0, int(game.hearts.get(who, 0)) - 1)
 		game.tally("expired")
 		game.away_until[who] = game.now() + OrderRules.AWAY_SECONDS
 		if int(order.get("tier", 0)) >= RarityTier.Tier.RARE:
@@ -4750,8 +4810,7 @@ const LEGENDARY_GIFT_FALLBACK: String = "decor_stone_lantern_tall_a"
 ## every 10 minutes a customer; the client only names who.
 func _customer_extras(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
-	var path := "res://data/customers/%s.tres" % who
-	var profile := load(path) as CustomerProfile if ResourceLoader.exists(path) else null
+	var profile: CustomerProfile = profile_of(who)
 	if profile == null or profile.tier == null:
 		return _no(&"bad_request")
 	if game.now() - int(game.gifts_at.get(who, 0)) < GIFT_EVERY:

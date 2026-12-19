@@ -8,6 +8,7 @@ extends CanvasLayer
 
 signal storehouse_pressed
 signal customers_pressed  # (D1198: the customers' count clicked)
+signal customers_met_pressed  # (D1220: the Toolkit's Customers: who the player has talked to)
 signal shop_pressed
 signal build_pressed
 signal orders_pressed
@@ -425,7 +426,8 @@ func _ready() -> void:
 			["person", tr("Staff"), staff_pressed, &"default", DOCK_BUTTON],
 			["catalog_stepping_stones_a", Controls.with_key(tr("Walk"), &"hibi_walk"), walk_pressed, &"default", DOCK_BUTTON],  # (D578)
 			["coin", tr("Priority"), priority_pressed, &"default", DOCK_BUTTON],  # (D757)
-			["town_lot", tr("Your places"), places_pressed, &"default", DOCK_BUTTON]]:  # (D898)
+			["town_lot", tr("Your places"), places_pressed, &"default", DOCK_BUTTON],  # (D898)
+			["talk", tr("Customers"), customers_met_pressed, &"default", DOCK_BUTTON]]:  # (D1220)
 		var b: Button = Icons.round_button(entry[0], entry[1], float(entry[4]), entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]

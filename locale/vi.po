@@ -39,6 +39,9 @@ msgstr "Đã xây %d bản thiết kế"
 msgid "%d built"
 msgstr "Đã xây %d"
 
+msgid "%d customers you haven't talked to yet have an order: look for the speech bubble."
+msgstr "%d khách bạn chưa trò chuyện đang có đơn: hãy tìm bong bóng lời nói."
+
 msgid "%d decorations"
 msgstr "%d đồ trang trí"
 
@@ -438,11 +441,8 @@ msgstr "%s ×%d: tổng cộng %d lần dùng."
 msgid "%s's"
 msgstr "của %s"
 
-msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
-msgstr "Tim của %s đã đầy! Một món quà: %s. Đặt nó bằng Xây dựng."
-
-msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
-msgstr "Tim của %s đã đầy! Bạn được tặng ema kỷ niệm: đặt nó bằng Xây dựng."
+msgid "%s's hearts are full! A gift from them, and they are in your customer collection."
+msgstr "Tim của %s đã đầy! Bạn nhận được quà và họ đã vào bộ sưu tập khách hàng."
 
 msgid "%s's order can't be delivered yet"
 msgstr "Đơn của %s chưa giao được"
@@ -645,8 +645,8 @@ msgstr "Quà cho chương này: %s, đã ở trong kho."
 msgid "A gift for your experience: +%d心付"
 msgstr "Quà cho kinh nghiệm của bạn: +%d心付"
 
-msgid "A gift from %s: a snow lantern to place (storehouse)."
-msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
+msgid "A gift from %s"
+msgstr "Quà từ %s"
 
 msgid "A goat"
 msgstr "Một con dê"
@@ -1070,6 +1070,9 @@ msgstr "Có tiệm ô trong thị trấn thì nhiều khách mang ô hơn."
 
 msgid "Ancient tea"
 msgstr "Trà cổ thụ"
+
+msgid "And some of my favourites: %s."
+msgstr "Và vài món tôi thích nhất: %s."
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Còn mảnh đất trống bên cạnh, chỗ tiệm bánh kẹo ngày xưa... ai đó nên xây lại."
@@ -2376,9 +2379,6 @@ msgstr "Đã nhận"
 msgid "Collected from the animals"
 msgstr "Đã thu từ vật nuôi"
 
-msgid "Collection"
-msgstr "Bộ sưu tập"
-
 msgid "Collection book"
 msgstr "Sổ sưu tập"
 
@@ -2600,6 +2600,9 @@ msgstr "Khách đi ngang và mua thứ họ thích: tiền tự vào."
 
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "Khách cầu nguyện ở đây để lại tiền công đức: ban ngày là tiền, ban đêm là kokorozuke, thỉnh thoảng có vật liệu. Mỗi chùa và miếu có hòm riêng: hãy thu tại chỗ của nó."
+
+msgid "Customers' orders"
+msgstr "Đơn của khách"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Cắt thảo mộc, cỏ và lau sậy."
@@ -3090,6 +3093,9 @@ msgstr "Ai trong thị trấn cũng có thẻ và câu chuyện riêng.\nTình b
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Những người bạn đã gặp, sở thích của họ và cách gặp người hiếm."
 
+msgid "Everyone: you have talked with every customer!"
+msgstr "Tất cả: bạn đã trò chuyện với mọi khách!"
+
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
 
@@ -3300,6 +3306,9 @@ msgstr "Hoàn thành 5 đơn"
 msgid "Fill 6 orders"
 msgstr "Hoàn thành 6 đơn"
 
+msgid "Fill a customer's hearts to put them in your collection."
+msgstr "Lấp đầy tim của khách để đưa họ vào bộ sưu tập."
+
 msgid "Fill all"
 msgstr "Nạp hết"
 
@@ -3320,6 +3329,9 @@ msgstr "Bày đầy kệ"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "Lấp đầy kệ bày mọi thứ nơi đó bán, tối đa, hàng đặc biệt trước."
+
+msgid "Fill their hearts to put them in your collection: %d/10"
+msgstr "Lấp đầy tim để vào bộ sưu tập: %d/10"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Lấp đầy kệ của quầy rau"
@@ -4236,6 +4248,9 @@ msgstr "Tim đến từ các đơn đã giao và những điều ước được
 msgid "Hearts filled"
 msgstr "Đầy trái tim"
 
+msgid "Hearts full!"
+msgstr "Tim đã đầy!"
+
 msgid "Hearts: +%d / −%d"
 msgstr "Tim: +%d / −%d"
 
@@ -4283,6 +4298,9 @@ msgstr "Thầy thuốc nam"
 
 msgid "Herd spirit"
 msgstr "Linh hồn đàn gia súc"
+
+msgid "Here now"
+msgstr "Đang ở đây"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Đây, cuốn sổ công thức của bà. Giờ nó thuộc về cháu."
@@ -4589,6 +4607,9 @@ msgstr "Trong thị trấn"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "Trong sổ cá: %d/%d"
+
+msgid "In your customer collection"
+msgstr "Trong bộ sưu tập khách hàng"
 
 msgid "In your storehouse: %d"
 msgstr "Trong kho: %d"
@@ -5937,6 +5958,9 @@ msgstr "Không có túi nào đang chờ."
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "Kho không có sinh vật: hãy bắt côn trùng và thỏ rừng ở rừng và núi (lưới, bẫy)."
 
+msgid "No customer's order right now. Talk to the customers in the market: those with an order tell it."
+msgstr "Hiện chưa có đơn của khách. Hãy trò chuyện với khách ở chợ: ai có đơn sẽ nói cho bạn."
+
 msgid "No day has ended yet."
 msgstr "Chưa có ngày nào kết thúc."
 
@@ -6045,6 +6069,9 @@ msgstr "Không ai đang chờ."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Chưa có ai ở đây: sẽ sớm có người chuyển đến khi còn chỗ."
 
+msgid "Nobody yet: click a customer in the market to talk."
+msgstr "Chưa có ai: bấm vào một khách ở chợ để trò chuyện."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "Hết rồi: “Mua thêm một cái” (góc dưới bên trái)"
 
@@ -6129,6 +6156,9 @@ msgstr "Không đủ tiền"
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
 
+msgid "Not everyone earns my trust, but you have. Please accept this."
+msgstr "Không phải ai cũng có được lòng tin của tôi, nhưng bạn thì có. Xin hãy nhận lấy."
+
 msgid "Not first"
 msgstr "Bỏ ưu tiên"
 
@@ -6137,6 +6167,9 @@ msgstr "Hiện không trồng  ·  trong kho %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "Trái mùa: chỉ trồng được vào mùa của nó."
+
+msgid "Not in the market now"
+msgstr "Hiện không ở chợ"
 
 msgid "Not met yet"
 msgstr "Chưa gặp"
@@ -6597,6 +6630,12 @@ msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
 msgid "Order taker"
 msgstr "Người nhận đơn"
 
+msgid "Order takers are paused: they take no new orders."
+msgstr "Người nhận đơn đang tạm dừng: không nhận đơn mới."
+
+msgid "Order takers are taking customers' orders for you."
+msgstr "Người nhận đơn đang nhận đơn của khách cho bạn."
+
 msgid "Orders"
 msgstr "Đơn hàng"
 
@@ -6686,6 +6725,9 @@ msgstr "Dán (V)"
 
 msgid "Paths"
 msgstr "Đường đi"
+
+msgid "Pause order takers"
+msgstr "Tạm dừng nhận đơn"
 
 msgid "Pay and keep"
 msgstr "Trả tiền và giữ"
@@ -7404,6 +7446,9 @@ msgstr "Đã phục hồi."
 msgid "Resume"
 msgstr "Tiếp tục"
 
+msgid "Resume order takers"
+msgstr "Tiếp tục nhận đơn"
+
 msgid "Return"
 msgstr "Trả lại"
 
@@ -7679,6 +7724,12 @@ msgstr "Nhím biển"
 
 msgid "Search"
 msgstr "Tìm"
+
+msgid "Search customers"
+msgstr "Tìm khách"
+
+msgid "Search customers or goods"
+msgstr "Tìm khách hoặc hàng"
 
 msgid "Search goods"
 msgstr "Tìm hàng"
@@ -8511,6 +8562,12 @@ msgstr "Bỏ giảm giá"
 msgid "Take photo (Space)"
 msgstr "Chụp (Space)"
 
+msgid "Take the orders you want: they go to Taken orders."
+msgstr "Nhận các đơn bạn muốn: chúng sẽ vào Đơn đã nhận."
+
+msgid "Take this order: deliver it before its ring runs out."
+msgstr "Nhận đơn này: giao trước khi vòng thời gian hết."
+
 msgid "Taken orders"
 msgstr "Đơn đã nhận"
 
@@ -8537,6 +8594,12 @@ msgstr "Hãy trò chuyện trước: họ sẽ nói điều họ muốn."
 
 msgid "Talked"
 msgstr "Đã trò chuyện"
+
+msgid "Talked with"
+msgstr "Đã trò chuyện"
+
+msgid "Talked with %d of %d customers."
+msgstr "Đã trò chuyện với %d/%d khách."
 
 msgid "Talks to trees"
 msgstr "Nói chuyện với cây"
@@ -9171,6 +9234,9 @@ msgstr "Cả ngọn núi đã mở"
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "Hợp đồng thu nhặt đã kết thúc: gia hạn trên thẻ."
 
+msgid "Their keepsake ema"
+msgstr "Ema kỷ niệm"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
 
@@ -9197,6 +9263,9 @@ msgstr "Vậy hãy nấu cho người đủ dũng cảm thử sức. Trước h�
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "Các đơn này đã xong. Danh sách mới sẽ đến khi hết giờ, hoặc bắt đầu ngay bây giờ."
+
+msgid "They are in your customer collection now."
+msgstr "Giờ đã ở trong bộ sưu tập khách hàng của bạn."
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "Chúng lớn lên rồi ra quả hết lần này đến lần khác: nhấn để hái."
@@ -10227,6 +10296,9 @@ msgstr "Yoshi đã quyết định mình muốn làm gì: một người buôn, 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép bình thường của cậu lại làm bằng lụa."
 
+msgid "You always have just what I need. Please take this, with all my thanks!"
+msgstr "Bạn luôn có đúng thứ tôi cần. Xin nhận món quà này, cảm ơn bạn rất nhiều!"
+
 msgid "You are here"
 msgstr "Bạn đang ở đây"
 
@@ -10310,6 +10382,9 @@ msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu m
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Giấy tờ đất của bạn đã sẵn sàng ở tòa thị chính"
+
+msgid "Your lanterns guided me through every night. Take this, from the other side, with my thanks."
+msgstr "Đèn lồng của bạn dẫn lối cho tôi mỗi đêm. Xin nhận món quà từ thế giới bên kia, cùng lời cảm ơn."
 
 msgid "Your other guards"
 msgstr "Các lính gác khác của bạn"

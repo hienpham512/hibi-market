@@ -39,6 +39,9 @@ msgstr "設計図を%d件建てました"
 msgid "%d built"
 msgstr "%d棟建設済み"
 
+msgid "%d customers you haven't talked to yet have an order: look for the speech bubble."
+msgstr "まだ話していないお客さん%d人が注文を持っています。吹き出しを探してね。"
+
 msgid "%d decorations"
 msgstr "飾り%d個"
 
@@ -438,11 +441,8 @@ msgstr "%s ×%d：合計%d回使えます。"
 msgid "%s's"
 msgstr "%sのもの"
 
-msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
-msgstr "%s のハートが満タン！贈り物：%s。建築で置けます。"
-
-msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
-msgstr "%s のハートが満タン！思い出の絵馬をもらいました。建築で置けます。"
+msgid "%s's hearts are full! A gift from them, and they are in your customer collection."
+msgstr "%sのハートが満タン！贈り物が届き、お客さんコレクションに加わりました。"
 
 msgid "%s's order can't be delivered yet"
 msgstr "%sの注文はまだ届けられません"
@@ -645,8 +645,8 @@ msgstr "この章の贈り物：%s を倉庫に入れました。"
 msgid "A gift for your experience: +%d心付"
 msgstr "経験のごほうび：+%d心付"
 
-msgid "A gift from %s: a snow lantern to place (storehouse)."
-msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
+msgid "A gift from %s"
+msgstr "%sからの贈り物"
 
 msgid "A goat"
 msgstr "ヤギを1頭"
@@ -1070,6 +1070,9 @@ msgstr "町に傘屋があれば、傘を持つお客さんが増えます。"
 
 msgid "Ancient tea"
 msgstr "古茶"
+
+msgid "And some of my favourites: %s."
+msgstr "それと、私のお気に入りも：%s。"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰かまた建ててくれないかしら。"
@@ -2376,9 +2379,6 @@ msgstr "受け取った"
 msgid "Collected from the animals"
 msgstr "動物から受け取った"
 
-msgid "Collection"
-msgstr "図鑑"
-
 msgid "Collection book"
 msgstr "図鑑"
 
@@ -2600,6 +2600,9 @@ msgstr "客が通りかかって好きな物を買います：銭は自然に入
 
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "ここで祈る客はお賽銭を残します：昼は銭、夜は心付、ときどき素材も。寺と神社はそれぞれ自分の箱を持っています。その場所で集めましょう。"
+
+msgid "Customers' orders"
+msgstr "お客さんの注文"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "草・薬草・葦を刈る。"
@@ -3090,6 +3093,9 @@ msgstr "町の誰にでもカードと物語があります。\nお店で応対�
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "出会ったお客さん、好きなもの、珍しいお客さんに会う方法。"
 
+msgid "Everyone: you have talked with every customer!"
+msgstr "全員と話しました！"
+
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部売り切れ！蔵から店に品物を並べましょう。"
 
@@ -3300,6 +3306,9 @@ msgstr "注文を5件こなす"
 msgid "Fill 6 orders"
 msgstr "注文を6件こなす"
 
+msgid "Fill a customer's hearts to put them in your collection."
+msgstr "ハートを満タンにするとコレクションに加わります。"
+
 msgid "Fill all"
 msgstr "全部入れる"
 
@@ -3320,6 +3329,9 @@ msgstr "棚をいっぱいに"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "「棚を満たす」で売る物をすべて、できるだけ多く、特売品から並べます。"
+
+msgid "Fill their hearts to put them in your collection: %d/10"
+msgstr "ハートを満タンにするとコレクション入り：%d/10"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "八百屋の棚を満たす"
@@ -4236,6 +4248,9 @@ msgstr "ハートは注文を届けたり、お願いをかなえたりすると
 msgid "Hearts filled"
 msgstr "ハート満タン"
 
+msgid "Hearts full!"
+msgstr "ハート満タン！"
+
 msgid "Hearts: +%d / −%d"
 msgstr "ハート：+%d / −%d"
 
@@ -4283,6 +4298,9 @@ msgstr "薬草師"
 
 msgid "Herd spirit"
 msgstr "群れの精"
+
+msgid "Here now"
+msgstr "いま来ている"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "はい、あの人のレシピ帳。もうあなたのものよ。"
@@ -4589,6 +4607,9 @@ msgstr "町にいる"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "魚図鑑：%d/%d"
+
+msgid "In your customer collection"
+msgstr "お客さんコレクション入り"
 
 msgid "In your storehouse: %d"
 msgstr "蔵に：%d"
@@ -5937,6 +5958,9 @@ msgstr "待っている袋はありません。"
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "倉庫に生き物がいません。森や山で虫や野うさぎを捕まえましょう（網、罠）。"
 
+msgid "No customer's order right now. Talk to the customers in the market: those with an order tell it."
+msgstr "いまはお客さんの注文はありません。市場のお客さんと話してみて。注文があれば教えてくれます。"
+
 msgid "No day has ended yet."
 msgstr "まだ終わった日はありません。"
 
@@ -6045,6 +6069,9 @@ msgstr "誰も並んでいません。"
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "まだ誰も住んでいません。空きがあれば、もうすぐ誰かが引っ越してきます。"
 
+msgid "Nobody yet: click a customer in the market to talk."
+msgstr "まだ誰とも話していません。市場のお客さんをクリックして話しかけよう。"
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "残りがありません：「もうひとつ買う」（左下）"
 
@@ -6129,6 +6156,9 @@ msgstr "お金が足りません"
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
 
+msgid "Not everyone earns my trust, but you have. Please accept this."
+msgstr "誰にでも心を許すわけではありませんが、あなたは特別です。どうぞ受け取ってください。"
+
 msgid "Not first"
 msgstr "優先をやめる"
 
@@ -6137,6 +6167,9 @@ msgstr "今は育っていません  ·  在庫 %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "季節外れです：その季節にしか植えられません。"
+
+msgid "Not in the market now"
+msgstr "いまは市場にいない"
 
 msgid "Not met yet"
 msgstr "まだ会っていない"
@@ -6597,6 +6630,12 @@ msgstr "%sの注文を受けました。輪がなくなる前に届けましょ�
 msgid "Order taker"
 msgstr "注文取り"
 
+msgid "Order takers are paused: they take no new orders."
+msgstr "注文受付係は一時停止中：新しい注文は受けません。"
+
+msgid "Order takers are taking customers' orders for you."
+msgstr "注文受付係がお客さんの注文を受けています。"
+
 msgid "Orders"
 msgstr "注文"
 
@@ -6686,6 +6725,9 @@ msgstr "貼り付け (V)"
 
 msgid "Paths"
 msgstr "道"
+
+msgid "Pause order takers"
+msgstr "注文受付を一時停止"
 
 msgid "Pay and keep"
 msgstr "支払って確定"
@@ -7404,6 +7446,9 @@ msgstr "修復済み。"
 msgid "Resume"
 msgstr "つづける"
 
+msgid "Resume order takers"
+msgstr "注文受付を再開"
+
 msgid "Return"
 msgstr "返す"
 
@@ -7679,6 +7724,12 @@ msgstr "ウニ"
 
 msgid "Search"
 msgstr "検索"
+
+msgid "Search customers"
+msgstr "お客さんを検索"
+
+msgid "Search customers or goods"
+msgstr "お客さんや品物を検索"
 
 msgid "Search goods"
 msgstr "品物を検索"
@@ -8511,6 +8562,12 @@ msgstr "セールをやめる"
 msgid "Take photo (Space)"
 msgstr "撮る (Space)"
 
+msgid "Take the orders you want: they go to Taken orders."
+msgstr "受けたい注文を選ぼう：受けた注文に入ります。"
+
+msgid "Take this order: deliver it before its ring runs out."
+msgstr "この注文を受ける：輪が尽きる前に届けよう。"
+
 msgid "Taken orders"
 msgstr "受けた注文"
 
@@ -8537,6 +8594,12 @@ msgstr "まず話しかけよう：欲しいものを教えてくれます。"
 
 msgid "Talked"
 msgstr "話した"
+
+msgid "Talked with"
+msgstr "話した"
+
+msgid "Talked with %d of %d customers."
+msgstr "%d人／%d人のお客さんと話しました。"
 
 msgid "Talks to trees"
 msgstr "木と話す"
@@ -9171,6 +9234,9 @@ msgstr "山のすべてが開けた"
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "採集の契約が終わりました：カードで更新しましょう。"
 
+msgid "Their keepsake ema"
+msgstr "思い出の絵馬"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "思い出の絵馬：ハートが満タンになると贈られます"
 
@@ -9197,6 +9263,9 @@ msgstr "それなら、挑む勇気のある人にごはんを作らなくちゃ
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "このお題は完了です。時間が来ると新しいリストが届きます。今すぐ始めることもできます。"
+
+msgid "They are in your customer collection now."
+msgstr "お客さんコレクションに加わりました。"
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "育つと何度も実をつけます：クリックして摘みます。"
@@ -10227,6 +10296,9 @@ msgstr "義は将来の夢を決めました。あなたのような商人にな
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "義はただの普通の男の子だと言いますが、その普通の草履は絹でできています。"
 
+msgid "You always have just what I need. Please take this, with all my thanks!"
+msgstr "いつも欲しいものがそろっていて助かります。心ばかりですが、どうぞ！"
+
 msgid "You are here"
 msgstr "現在地"
 
@@ -10310,6 +10382,9 @@ msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！
 
 msgid "Your land deed is ready at the town hall"
 msgstr "町役場で権利書ができました"
+
+msgid "Your lanterns guided me through every night. Take this, from the other side, with my thanks."
+msgstr "あなたの提灯が毎晩道を照らしてくれました。あちらの世界から、感謝をこめて。"
 
 msgid "Your other guards"
 msgstr "ほかの警備"

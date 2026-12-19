@@ -39,6 +39,9 @@ msgstr "Построено по планам: %d"
 msgid "%d built"
 msgstr "Построено: %d"
 
+msgid "%d customers you haven't talked to yet have an order: look for the speech bubble."
+msgstr "У %d покупателей, с которыми вы ещё не говорили, есть заказ: ищите облачко речи."
+
 msgid "%d decorations"
 msgstr "украшений: %d"
 
@@ -438,11 +441,8 @@ msgstr "%s ×%d: всего %d раз."
 msgid "%s's"
 msgstr "принадлежит: %s"
 
-msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
-msgstr "Сердечки %s полны! Подарок: %s. Поставьте его в режиме стройки."
-
-msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
-msgstr "Сердечки %s полны! Вам подарили памятную эму: поставьте её в режиме стройки."
+msgid "%s's hearts are full! A gift from them, and they are in your customer collection."
+msgstr "Сердца %s заполнены! Подарок для вас, и теперь он в вашей коллекции покупателей."
 
 msgid "%s's order can't be delivered yet"
 msgstr "Заказ %s пока нельзя доставить"
@@ -645,8 +645,8 @@ msgstr "Подарок к этой главе: %s, на вашем складе.
 msgid "A gift for your experience: +%d心付"
 msgstr "Подарок за опыт: +%d心付"
 
-msgid "A gift from %s: a snow lantern to place (storehouse)."
-msgstr "Подарок от %s: снежный фонарь (на складе)."
+msgid "A gift from %s"
+msgstr "Подарок от %s"
 
 msgid "A goat"
 msgstr "Коза"
@@ -1070,6 +1070,9 @@ msgstr "Лавка зонтов в городе — больше покупат�
 
 msgid "Ancient tea"
 msgstr "Древний чай"
+
+msgid "And some of my favourites: %s."
+msgstr "И кое-что из моего любимого: %s."
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "А пустой участок рядом, где была кондитерская… кто-то должен её отстроить."
@@ -2376,9 +2379,6 @@ msgstr "Забрано"
 msgid "Collected from the animals"
 msgstr "Собрано у животных"
 
-msgid "Collection"
-msgstr "Коллекция"
-
 msgid "Collection book"
 msgstr "Книга коллекций"
 
@@ -2600,6 +2600,9 @@ msgstr "Покупатели проходят и берут что нравит�
 
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "Покупатели, молящиеся здесь, оставляют пожертвования: днём монеты, ночью кокородзукэ, иногда материалы. У каждого храма и святилища свой ящик: забирайте на месте."
+
+msgid "Customers' orders"
+msgstr "Заказы покупателей"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Срезает травы, траву и камыш."
@@ -3090,6 +3093,9 @@ msgstr "У каждого в городе есть карточка и исто�
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Все, кого вы встретили, что им нравится и как встретить редких."
 
+msgid "Everyone: you have talked with every customer!"
+msgstr "Все: вы поговорили с каждым покупателем!"
+
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Всё распродано! Заполните прилавки со склада."
 
@@ -3300,6 +3306,9 @@ msgstr "Выполнить 5 заказов"
 msgid "Fill 6 orders"
 msgstr "Выполнить 6 заказов"
 
+msgid "Fill a customer's hearts to put them in your collection."
+msgstr "Заполните сердца покупателя, чтобы добавить его в коллекцию."
+
 msgid "Fill all"
 msgstr "Положить всё"
 
@@ -3320,6 +3329,9 @@ msgstr "Заполнить полку"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "«Заполнить полку» выкладывает всё, что продаётся, по максимуму, спецпредложения первыми."
+
+msgid "Fill their hearts to put them in your collection: %d/10"
+msgstr "Заполните сердца для коллекции: %d/10"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Заполните полку овощной лавки"
@@ -4236,6 +4248,9 @@ msgstr "Сердечки дают за доставленные заказы и 
 msgid "Hearts filled"
 msgstr "Сердечки полны"
 
+msgid "Hearts full!"
+msgstr "Сердца полны!"
+
 msgid "Hearts: +%d / −%d"
 msgstr "Сердца: +%d / −%d"
 
@@ -4283,6 +4298,9 @@ msgstr "Травница"
 
 msgid "Herd spirit"
 msgstr "Дух стада"
+
+msgid "Here now"
+msgstr "Сейчас здесь"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Вот её книга рецептов. Теперь она ваша."
@@ -4589,6 +4607,9 @@ msgstr "В городе"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "В книге рыб: %d из %d"
+
+msgid "In your customer collection"
+msgstr "В вашей коллекции покупателей"
 
 msgid "In your storehouse: %d"
 msgstr "На складе: %d"
@@ -5937,6 +5958,9 @@ msgstr "Мешков нет."
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "На складе нет существ: ловите насекомых и зайцев в лесу и на горе (сачок, ловушка)."
 
+msgid "No customer's order right now. Talk to the customers in the market: those with an order tell it."
+msgstr "Сейчас нет заказов покупателей. Поговорите с покупателями на рынке: у кого есть заказ, расскажут."
+
 msgid "No day has ended yet."
 msgstr "Ещё ни один день не закончился."
 
@@ -6045,6 +6069,9 @@ msgstr "Никто не ждёт."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Здесь пока никто не живёт: скоро кто-нибудь въедет, если есть место."
 
+msgid "Nobody yet: click a customer in the market to talk."
+msgstr "Пока никого: нажмите на покупателя на рынке, чтобы поговорить."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "Больше нет: «Купить ещё один» (внизу слева)"
 
@@ -6129,6 +6156,9 @@ msgstr "Не хватает денег"
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
 
+msgid "Not everyone earns my trust, but you have. Please accept this."
+msgstr "Не каждый заслуживает моё доверие, но вы — да. Примите, пожалуйста."
+
 msgid "Not first"
 msgstr "Не первым"
 
@@ -6137,6 +6167,9 @@ msgstr "Сейчас не растёт  ·  на складе %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "Не сезон: сажать можно только в свой сезон."
+
+msgid "Not in the market now"
+msgstr "Сейчас не на рынке"
 
 msgid "Not met yet"
 msgstr "Ещё не встречались"
@@ -6597,6 +6630,12 @@ msgstr "Заказ принят: %s. Выполните, пока не конч�
 msgid "Order taker"
 msgstr "Приёмщик заказов"
 
+msgid "Order takers are paused: they take no new orders."
+msgstr "Приём заказов на паузе: новые заказы не берутся."
+
+msgid "Order takers are taking customers' orders for you."
+msgstr "Приёмщики берут заказы покупателей за вас."
+
 msgid "Orders"
 msgstr "Заказы"
 
@@ -6686,6 +6725,9 @@ msgstr "Вставить (V)"
 
 msgid "Paths"
 msgstr "Дорожки"
+
+msgid "Pause order takers"
+msgstr "Приостановить приём"
 
 msgid "Pay and keep"
 msgstr "Оплатить и сохранить"
@@ -7404,6 +7446,9 @@ msgstr "Восстановлено."
 msgid "Resume"
 msgstr "Продолжить"
 
+msgid "Resume order takers"
+msgstr "Возобновить приём"
+
 msgid "Return"
 msgstr "Вернуть"
 
@@ -7679,6 +7724,12 @@ msgstr "Морские ежи"
 
 msgid "Search"
 msgstr "Поиск"
+
+msgid "Search customers"
+msgstr "Поиск покупателей"
+
+msgid "Search customers or goods"
+msgstr "Поиск покупателей или товаров"
 
 msgid "Search goods"
 msgstr "Поиск товаров"
@@ -8511,6 +8562,12 @@ msgstr "Убрать скидку"
 msgid "Take photo (Space)"
 msgstr "Снимок (Пробел)"
 
+msgid "Take the orders you want: they go to Taken orders."
+msgstr "Берите нужные заказы: они попадут в Принятые заказы."
+
+msgid "Take this order: deliver it before its ring runs out."
+msgstr "Взять заказ: доставьте его, пока кольцо не закончилось."
+
 msgid "Taken orders"
 msgstr "Принятые заказы"
 
@@ -8537,6 +8594,12 @@ msgstr "Сначала поговорите с ними: они скажут, ч
 
 msgid "Talked"
 msgstr "Поговорили"
+
+msgid "Talked with"
+msgstr "Знакомые"
+
+msgid "Talked with %d of %d customers."
+msgstr "Вы поговорили с %d из %d покупателей."
 
 msgid "Talks to trees"
 msgstr "Говорит с деревьями"
@@ -9171,6 +9234,9 @@ msgstr "Вся гора открыта"
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "Договор на сбор закончился: продлите его в карточке."
 
+msgid "Their keepsake ema"
+msgstr "Памятная эма"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Памятная эма: подарок, когда сердечки полны"
 
@@ -9197,6 +9263,9 @@ msgstr "Тогда накормим того, кто решится. Снача�
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "Эти заказы выполнены. Новый список придёт, когда выйдет их время, или начните его сейчас."
+
+msgid "They are in your customer collection now."
+msgstr "Теперь в вашей коллекции покупателей."
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "Они вырастают и плодоносят снова и снова: щёлкните, чтобы собрать."
@@ -10227,6 +10296,9 @@ msgstr "Ёси решил, кем хочет стать: торговцем, к�
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Ёси говорит, что он обычный мальчик, но его обычные сандалии сшиты из шёлка."
 
+msgid "You always have just what I need. Please take this, with all my thanks!"
+msgstr "У вас всегда есть то, что мне нужно. Примите это с благодарностью!"
+
 msgid "You are here"
 msgstr "Вы здесь"
 
@@ -10310,6 +10382,9 @@ msgstr "Ваши помощники нашли её в камышах? Моя с
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Ваша купчая готова в управе"
+
+msgid "Your lanterns guided me through every night. Take this, from the other side, with my thanks."
+msgstr "Ваши фонари вели меня каждую ночь. Примите это с той стороны, с благодарностью."
 
 msgid "Your other guards"
 msgstr "Ваши другие стражники"

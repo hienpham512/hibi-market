@@ -131,15 +131,23 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 		"rare":
 			# D1184 (the owner: "add the normal customers too; one counts once the player has talked to them, delivered
 			# their request and filled their hearts"): every customer, found once their three steps are done
-			for prof: CustomerProfile in CustomerBook.load_profiles():
+			for prof: CustomerProfile in all_customers():
 				if prof.tier == null or prof.character == null:
 					continue
 				var portrait: String = "res://assets/textures/portraits/%s.png" % String(prof.character.id)
 				var st: Array[bool] = customer_steps(state, String(prof.id))
 				out.append({"id": String(prof.id), "name": prof.character.display_name, "icon": portrait,
-					"n": 1 if not st.has(false) else 0, "tier": int(prof.tier.tier), "met": int(state.met.get(String(prof.id), 0)),
+					# (D1220, the owner: "in the collection only once all their hearts are filled")
+					"n": 1 if st[2] else 0, "tier": int(prof.tier.tier), "met": int(state.met.get(String(prof.id), 0)),
 					"steps": st})
 			out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.tier) < int(b.tier) or (int(a.tier) == int(b.tier) and String(a.id) < String(b.id)))
+	return out
+
+
+## D1220: every customer: the town's and the island's.
+static func all_customers() -> Array[CustomerProfile]:
+	var out: Array[CustomerProfile] = CustomerBook.load_profiles()
+	out.append_array(CustomerBook.load_profiles("res://data/customers_island"))
 	return out
 
 

@@ -39,6 +39,9 @@ msgstr "설계도 %d개 완성"
 msgid "%d built"
 msgstr "%d채 지음"
 
+msgid "%d customers you haven't talked to yet have an order: look for the speech bubble."
+msgstr "아직 이야기하지 않은 손님 %d명이 주문을 갖고 있어요. 말풍선을 찾아보세요."
+
 msgid "%d decorations"
 msgstr "장식 %d개"
 
@@ -438,11 +441,8 @@ msgstr "%s ×%d: 모두 %d회 사용할 수 있어요."
 msgid "%s's"
 msgstr "%s의 것"
 
-msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
-msgstr "%s 님의 하트가 가득! 선물: %s. 건설에서 놓으세요."
-
-msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
-msgstr "%s 님의 하트가 가득! 추억의 에마를 받았습니다. 건설에서 놓으세요."
+msgid "%s's hearts are full! A gift from them, and they are in your customer collection."
+msgstr "%s의 하트가 가득! 선물을 받았고 손님 컬렉션에 들어왔어요."
 
 msgid "%s's order can't be delivered yet"
 msgstr "%s의 주문을 아직 배달할 수 없어요"
@@ -645,8 +645,8 @@ msgstr "이번 장의 선물: %s, 창고에 넣었어요."
 msgid "A gift for your experience: +%d心付"
 msgstr "경험의 선물: +%d心付"
 
-msgid "A gift from %s: a snow lantern to place (storehouse)."
-msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
+msgid "A gift from %s"
+msgstr "%s의 선물"
 
 msgid "A goat"
 msgstr "염소 한 마리"
@@ -1070,6 +1070,9 @@ msgstr "마을에 우산 가게가 있으면 우산을 든 손님이 늘어요."
 
 msgid "Ancient tea"
 msgstr "고차"
+
+msgid "And some of my favourites: %s."
+msgstr "그리고 제가 좋아하는 것도요: %s."
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누가 다시 지어 주면 좋겠네요."
@@ -2376,9 +2379,6 @@ msgstr "받음"
 msgid "Collected from the animals"
 msgstr "동물에게서 받음"
 
-msgid "Collection"
-msgstr "도감"
-
 msgid "Collection book"
 msgstr "도감"
 
@@ -2600,6 +2600,9 @@ msgstr "손님이 지나가며 좋아하는 걸 사요: 돈은 저절로 들어�
 
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "여기서 기도하는 손님은 시주를 남겨요: 낮에는 돈, 밤에는 고코로즈케, 가끔 재료도. 절과 신사마다 상자가 따로 있어요. 그 자리에서 모으세요."
+
+msgid "Customers' orders"
+msgstr "손님 주문"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "약초, 풀, 갈대를 베어요."
@@ -3090,6 +3093,9 @@ msgstr "마을의 모두에게 카드와 이야기가 있어요.\n손님을 맞�
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
 
+msgid "Everyone: you have talked with every customer!"
+msgstr "모든 손님과 이야기했어요!"
+
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
 
@@ -3300,6 +3306,9 @@ msgstr "주문 5건 채우기"
 msgid "Fill 6 orders"
 msgstr "주문 6건 채우기"
 
+msgid "Fill a customer's hearts to put them in your collection."
+msgstr "손님의 하트를 채우면 컬렉션에 들어가요."
+
 msgid "Fill all"
 msgstr "모두 채우기"
 
@@ -3320,6 +3329,9 @@ msgstr "선반 채우기"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "‘선반 채우기’는 파는 물건을 모두, 최대한 많이, 특가품부터 진열해요."
+
+msgid "Fill their hearts to put them in your collection: %d/10"
+msgstr "하트를 채우면 컬렉션에 들어가요: %d/10"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "채소 노점 선반 채우기"
@@ -4236,6 +4248,9 @@ msgstr "하트는 주문을 배달하고 소원을 들어주면 늘어나요."
 msgid "Hearts filled"
 msgstr "하트 가득"
 
+msgid "Hearts full!"
+msgstr "하트 가득!"
+
 msgid "Hearts: +%d / −%d"
 msgstr "하트: +%d / −%d"
 
@@ -4283,6 +4298,9 @@ msgstr "약초꾼"
 
 msgid "Herd spirit"
 msgstr "무리의 정령"
+
+msgid "Here now"
+msgstr "지금 여기 있음"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "자, 그녀의 요리책이에요. 이제 당신 거예요."
@@ -4589,6 +4607,9 @@ msgstr "마을에"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "물고기 도감: %d/%d"
+
+msgid "In your customer collection"
+msgstr "손님 컬렉션에 있음"
 
 msgid "In your storehouse: %d"
 msgstr "창고에: %d"
@@ -5937,6 +5958,9 @@ msgstr "기다리는 자루가 없어요."
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "창고에 생물이 없어요: 숲과 산에서 벌레와 산토끼를 잡으세요(그물, 덫)."
 
+msgid "No customer's order right now. Talk to the customers in the market: those with an order tell it."
+msgstr "지금은 손님 주문이 없어요. 시장의 손님과 이야기해 보세요. 주문이 있으면 알려줘요."
+
 msgid "No day has ended yet."
 msgstr "아직 끝난 날이 없어요."
 
@@ -6045,6 +6069,9 @@ msgstr "기다리는 사람이 없어요."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "아직 아무도 살지 않아요. 자리가 있으면 곧 누군가 이사 와요."
 
+msgid "Nobody yet: click a customer in the market to talk."
+msgstr "아직 없어요. 시장의 손님을 클릭해 이야기해 보세요."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "남은 게 없어요: '하나 더 사기'(왼쪽 아래)"
 
@@ -6129,6 +6156,9 @@ msgstr "돈이 부족해요"
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
 
+msgid "Not everyone earns my trust, but you have. Please accept this."
+msgstr "아무나 제 마음을 얻진 못하지만, 당신은 해냈어요. 받아 주세요."
+
 msgid "Not first"
 msgstr "우선 해제"
 
@@ -6137,6 +6167,9 @@ msgstr "지금은 자라지 않음  ·  보관 %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "제철이 아니에요: 해당 계절에만 심을 수 있어요."
+
+msgid "Not in the market now"
+msgstr "지금은 시장에 없음"
 
 msgid "Not met yet"
 msgstr "아직 만나지 못함"
@@ -6597,6 +6630,12 @@ msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."
 msgid "Order taker"
 msgstr "주문 접수 담당"
 
+msgid "Order takers are paused: they take no new orders."
+msgstr "주문 담당이 일시 정지됨: 새 주문을 받지 않아요."
+
+msgid "Order takers are taking customers' orders for you."
+msgstr "주문 담당이 손님 주문을 대신 받고 있어요."
+
 msgid "Orders"
 msgstr "주문"
 
@@ -6686,6 +6725,9 @@ msgstr "붙여넣기 (V)"
 
 msgid "Paths"
 msgstr "길"
+
+msgid "Pause order takers"
+msgstr "주문 담당 일시 정지"
 
 msgid "Pay and keep"
 msgstr "결제하고 저장"
@@ -7404,6 +7446,9 @@ msgstr "복원됨."
 msgid "Resume"
 msgstr "계속하기"
 
+msgid "Resume order takers"
+msgstr "주문 담당 재개"
+
 msgid "Return"
 msgstr "돌려주기"
 
@@ -7679,6 +7724,12 @@ msgstr "성게"
 
 msgid "Search"
 msgstr "검색"
+
+msgid "Search customers"
+msgstr "손님 검색"
+
+msgid "Search customers or goods"
+msgstr "손님이나 상품 검색"
 
 msgid "Search goods"
 msgstr "상품 검색"
@@ -8511,6 +8562,12 @@ msgstr "세일 끝내기"
 msgid "Take photo (Space)"
 msgstr "찍기 (Space)"
 
+msgid "Take the orders you want: they go to Taken orders."
+msgstr "원하는 주문을 받으세요: 받은 주문으로 들어가요."
+
+msgid "Take this order: deliver it before its ring runs out."
+msgstr "이 주문 받기: 고리가 다 닳기 전에 배달하세요."
+
 msgid "Taken orders"
 msgstr "받은 주문"
 
@@ -8537,6 +8594,12 @@ msgstr "먼저 말을 걸어 보세요: 원하는 걸 알려 줘요."
 
 msgid "Talked"
 msgstr "대화함"
+
+msgid "Talked with"
+msgstr "이야기함"
+
+msgid "Talked with %d of %d customers."
+msgstr "손님 %d/%d명과 이야기했어요."
 
 msgid "Talks to trees"
 msgstr "나무와 이야기"
@@ -9171,6 +9234,9 @@ msgstr "산 전체 개방"
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "채집 계약이 끝났습니다: 카드에서 갱신하세요."
 
+msgid "Their keepsake ema"
+msgstr "추억의 에마"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "추억의 에마: 하트가 가득 차면 선물로 받습니다"
 
@@ -9197,6 +9263,9 @@ msgstr "그럼 도전할 용기 있는 사람을 먹여야지. 부엌부터!"
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "이 주문은 완료됐어요. 시간이 다 되면 새 목록이 와요. 지금 시작할 수도 있어요."
+
+msgid "They are in your customer collection now."
+msgstr "이제 손님 컬렉션에 들어왔어요."
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "자라면 열매를 계속 맺어요: 클릭해서 따세요."
@@ -10227,6 +10296,9 @@ msgstr "요시는 되고 싶은 걸 정했어요. 당신 같은 상인이요. �
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚신은 비단으로 만들어졌어요."
 
+msgid "You always have just what I need. Please take this, with all my thanks!"
+msgstr "언제나 제게 필요한 걸 갖고 계시네요. 감사의 마음이에요, 받아 주세요!"
+
 msgid "You are here"
 msgstr "현재 위치"
 
@@ -10310,6 +10382,9 @@ msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친�
 
 msgid "Your land deed is ready at the town hall"
 msgstr "마을 회관에서 토지 증서가 준비됐어요"
+
+msgid "Your lanterns guided me through every night. Take this, from the other side, with my thanks."
+msgstr "당신의 등불이 매일 밤 길을 밝혀 주었어요. 저편에서 감사를 담아 드려요."
 
 msgid "Your other guards"
 msgstr "다른 경비"

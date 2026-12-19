@@ -297,7 +297,7 @@ func _maybe_offer(profile: CustomerProfile) -> void:
 		return
 	var offer: Dictionary = OrderRules.make(game, profile, rng)
 	if not offer.is_empty():
-		offer["told"] = false  # (D1194: shown once the player has talked with them)
+		offer["told"] = MarketRules.talked(game, String(profile.id))  # (D1194; D1220: talked once, told for good)
 		game.offers[String(profile.id)] = offer
 
 

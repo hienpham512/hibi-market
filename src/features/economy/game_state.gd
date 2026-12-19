@@ -309,7 +309,8 @@ static func staff_plate(game_state: GameState, who: String, height: float) -> Ra
 ## D422: every heart a customer has given: their hearts now, and ten for each time they were filled (a full heart
 ## starts again at 0 with a gift); their story chapters open by this.
 func hearts_total(who: String) -> int:
-	return int(hearts.get(who, 0)) + 10 * int(lifetime.get("hearts_full_" + who, 0))
+	# (D1220: full once, full for good: no more counting past ten)
+	return 10 if int(lifetime.get("hearts_full_" + who, 0)) > 0 else int(hearts.get(who, 0))
 
 
 ## D406 (the owner 12 Dec: "the player can hire the same helper or staff more than once"): a hired one's key is its
@@ -976,6 +977,11 @@ func from_dict(d: Dictionary) -> void:
 		market_days = records.size()
 		if not today.is_empty():
 			today["day"] = market_days
+	# D1220 (the owner: "once full, their hearts stay full, not reset like before"): a customer whose hearts filled
+	# before (and went back to 0 then, D422) is full again, for good
+	for k: Variant in lifetime.keys():
+		if String(k).begins_with("hearts_full_") and int(lifetime[k]) > 0:
+			hearts[String(k).trim_prefix("hearts_full_")] = 10
 
 
 static func _ints(d: Variant) -> Dictionary:

@@ -1,9 +1,11 @@
 extends "res://tests/test_case.gd"
-## D422 (the owner 12 Dec): a full heart starts again at 0 and the customer gives a gift: a decoration, or their own
-## keepsake ema (a unique decoration with their portrait, shown on their card); their story keeps every heart given.
+## D1220 (the owner 19 Dec: "their hearts stay full, never reset like before, as a citizen's; when they fill, a special
+## gift from the customer, according to their profile"): filled once, full for good; the gift once (their keepsake,
+## the goods they love, coins and kokorozuke); a late order no longer costs a full customer a heart; an older save's
+## filled customers are full again.
 
 
-func test_full_hearts_give_a_gift_and_start_again() -> void:
+func _game() -> Array:
 	var clock := FixedUtcClock.new()
 	clock.time = 1_800_000_000
 	UtcClock.set_shared(clock)
@@ -14,23 +16,77 @@ func test_full_hearts_give_a_gift_and_start_again() -> void:
 	game.level = 10
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
+	return [game, backend]
+
+
+func _order(game: GameState, k: int, ends: int = 600) -> void:
+	game.add_item(&"daikon", 1)
+	game.taken.append({"id": "o%d" % k, "who": "c01_hana", "items": {"daikon": 1}, "coins": 50, "fox": 0, "xp": 1,
+		"started": game.now(), "ends": game.now() + ends})
+
+
+func test_full_once_and_for_good() -> void:
+	var gb: Array = _game()
+	var game: GameState = gb[0]
+	var backend: LocalBackend = gb[1]
 	assert_eq(MarketRules.keepsake_of("c01_hana"), "keepsake_c01_hana", "every customer has a keepsake ema")
-	var keep: BuildPieceData = MarketGrid.piece_data(&"keepsake_c01_hana")
-	assert_true(keep.tags.has("gift") and ResourceLoader.exists(keep.models[0]), "a gift, its own model")
-	var got: Dictionary = {}
-	for k: int in 12:
-		game.hearts["c01_hana"] = MarketRules.HEARTS_FULL - 1
-		game.add_item(&"daikon", 1)
-		game.taken.append({"id": "o%d" % k, "who": "c01_hana", "items": {"daikon": 1}, "coins": 50, "fox": 0, "xp": 1, "started": game.now(), "ends": game.now() + 600})
-		var r: BackendResult = backend.submit(BackendRequest.new(&"deliver_order", {"id": "o%d" % k}))
-		assert_true(r.accepted, "delivered")
-		assert_eq(int(game.hearts["c01_hana"]), 0, "full: back to 0")
-		var gift: Dictionary = r.data.heart_gift
-		assert_false(gift.is_empty(), "a gift")
-		got[String(gift.kind)] = true
-		assert_true(int(game.build_inventory.get(String(gift.id), 0)) > 0, "into the build store")
-	assert_true(got.has("keepsake") and got.has("decoration"), "sometimes the keepsake, sometimes a decoration")
-	assert_eq(int(game.lifetime.get("hearts_full_c01_hana", 0)), 12, "counted")
-	assert_eq(game.hearts_total("c01_hana"), 120, "their story keeps every heart given")
+	game.hearts["c01_hana"] = MarketRules.HEARTS_FULL - 1
+	var coins: int = game.coins
+	var kz: int = game.kokorozuke
+	_order(game, 0)
+	var r: BackendResult = backend.submit(BackendRequest.new(&"deliver_order", {"id": "o0"}))
+	assert_true(r.accepted, "delivered")
+	assert_eq(int(game.hearts["c01_hana"]), MarketRules.HEARTS_FULL, "full, not back to 0")
+	var gift: Dictionary = r.data.heart_gift
+	assert_eq(String(gift.kind), "keepsake", "their own keepsake")
+	assert_true(int(game.build_inventory.get("keepsake_c01_hana", 0)) == 1, "into the build store")
+	assert_true(int(gift.coins) > 0 and int(gift.kokoro) > 0, "coins and kokorozuke")
+	assert_true(game.coins >= coins + int(gift.coins) and game.kokorozuke >= kz + int(gift.kokoro), "given")
+	assert_false((gift.items as Dictionary).is_empty(), "the goods they love")
+	assert_true(MarketRules.hearts_full(game, "c01_hana"), "full")
+	_order(game, 1)
+	r = backend.submit(BackendRequest.new(&"deliver_order", {"id": "o1"}))
+	assert_true(r.accepted and (r.data.heart_gift as Dictionary).is_empty(), "the gift only once")
+	assert_eq(int(game.hearts["c01_hana"]), MarketRules.HEARTS_FULL, "still full")
+	_order(game, 2, -1)
+	backend.submit(BackendRequest.new(&"expire_orders", {}))
+	assert_eq(int(game.hearts["c01_hana"]), MarketRules.HEARTS_FULL, "a late order: a full customer stays full")
+	assert_eq(game.hearts_total("c01_hana"), 10, "ten, for good")
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func test_late_costs_a_heart_before_full() -> void:
+	var gb: Array = _game()
+	var game: GameState = gb[0]
+	var backend: LocalBackend = gb[1]
+	game.hearts["c01_hana"] = 4
+	_order(game, 0, -1)
+	backend.submit(BackendRequest.new(&"expire_orders", {}))
+	assert_eq(int(game.hearts["c01_hana"]), 3, "not in time: one heart less")
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func test_older_saves_full_again() -> void:
+	var gb: Array = _game()
+	var game: GameState = gb[0]
+	game.lifetime["hearts_full_c02_kenta"] = 2
+	game.hearts["c02_kenta"] = 3
+	var back := GameState.new()
+	back.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
+	assert_eq(int(back.hearts["c02_kenta"]), 10, "filled before: full again, for good")
+	back.free()
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func test_island_customers_can_talk() -> void:
+	var gb: Array = _game()
+	var game: GameState = gb[0]
+	var backend: LocalBackend = gb[1]
+	assert_true(MarketRules.profile_of("i03_ami") != null, "the island's customers are customers too")
+	assert_true(backend.submit(BackendRequest.new(&"talk_customer", {"who": "i03_ami"})).accepted, "talked")
+	assert_true(MarketRules.talked(game, "i03_ami"), "for good")
 	game.free()
 	UtcClock.set_shared(null)

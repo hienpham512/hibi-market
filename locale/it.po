@@ -39,6 +39,9 @@ msgstr "%d progetti costruiti"
 msgid "%d built"
 msgstr "%d costruiti"
 
+msgid "%d customers you haven't talked to yet have an order: look for the speech bubble."
+msgstr "%d clienti con cui non hai ancora parlato hanno un ordine: cerca il fumetto."
+
 msgid "%d decorations"
 msgstr "%d decorazioni"
 
@@ -438,11 +441,8 @@ msgstr "%s ×%d: %d usi in tutto."
 msgid "%s's"
 msgstr "di %s"
 
-msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
-msgstr "I cuori di %s sono pieni! Un regalo: %s. Posizionalo con Costruisci."
-
-msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
-msgstr "I cuori di %s sono pieni! Ti regala il suo ema ricordo: posizionalo con Costruisci."
+msgid "%s's hearts are full! A gift from them, and they are in your customer collection."
+msgstr "I cuori di %s sono pieni! Un regalo per te, e ora è nella tua collezione di clienti."
 
 msgid "%s's order can't be delivered yet"
 msgstr "L'ordine di %s non si può ancora consegnare"
@@ -645,8 +645,8 @@ msgstr "Un regalo per questo capitolo: %s, nel tuo magazzino."
 msgid "A gift for your experience: +%d心付"
 msgstr "Un dono per la tua esperienza: +%d心付"
 
-msgid "A gift from %s: a snow lantern to place (storehouse)."
-msgstr "Un regalo da %s: una lanterna da neve da posare (magazzino)."
+msgid "A gift from %s"
+msgstr "Un regalo da %s"
 
 msgid "A goat"
 msgstr "Una capra"
@@ -1070,6 +1070,9 @@ msgstr "Un negozio di ombrelli in città: più clienti ne hanno uno."
 
 msgid "Ancient tea"
 msgstr "Tè antico"
+
+msgid "And some of my favourites: %s."
+msgstr "E alcuni dei miei preferiti: %s."
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "E quel lotto vuoto accanto a me, dov'era la pasticceria... qualcuno dovrebbe ricostruirla."
@@ -2376,9 +2379,6 @@ msgstr "Ritirato"
 msgid "Collected from the animals"
 msgstr "Raccolto dagli animali"
 
-msgid "Collection"
-msgstr "Collezione"
-
 msgid "Collection book"
 msgstr "Libro della collezione"
 
@@ -2600,6 +2600,9 @@ msgstr "I clienti passano e comprano ciò che amano: le monete arrivano da sole.
 
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "I clienti che pregano qui lasciano un'offerta: monete di giorno, kokorozuke di notte, a volte un materiale. Ogni tempio e santuario ha la sua cassetta: raccoglila sul posto."
+
+msgid "Customers' orders"
+msgstr "Ordini dei clienti"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Taglia erbe, fieno e canne."
@@ -3090,6 +3093,9 @@ msgstr "Tutti in città hanno una scheda e una storia.\nL'amicizia cresce serven
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Tutti quelli che hai incontrato, i loro gusti e come incontrare i più rari."
 
+msgid "Everyone: you have talked with every customer!"
+msgstr "Tutti: hai parlato con ogni cliente!"
+
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Tutto esaurito! Riempi le bancarelle dal magazzino."
 
@@ -3300,6 +3306,9 @@ msgstr "Completa 5 ordini"
 msgid "Fill 6 orders"
 msgstr "Completa 6 ordini"
 
+msgid "Fill a customer's hearts to put them in your collection."
+msgstr "Riempi i cuori di un cliente per aggiungerlo alla collezione."
+
 msgid "Fill all"
 msgstr "Riempi tutto"
 
@@ -3320,6 +3329,9 @@ msgstr "Riempi lo scaffale"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "Riempi scaffale mette tutto ciò che il posto vende, il massimo, le offerte prima."
+
+msgid "Fill their hearts to put them in your collection: %d/10"
+msgstr "Riempi i suoi cuori per la collezione: %d/10"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Riempi lo scaffale della bancarella di verdure"
@@ -4236,6 +4248,9 @@ msgstr "I cuori arrivano con gli ordini consegnati e i desideri esauditi."
 msgid "Hearts filled"
 msgstr "Cuori pieni"
 
+msgid "Hearts full!"
+msgstr "Cuori pieni!"
+
 msgid "Hearts: +%d / −%d"
 msgstr "Cuori: +%d / −%d"
 
@@ -4283,6 +4298,9 @@ msgstr "Erborista"
 
 msgid "Herd spirit"
 msgstr "Spirito del gregge"
+
+msgid "Here now"
+msgstr "Qui ora"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Ecco il suo ricettario. Ora appartiene a te."
@@ -4589,6 +4607,9 @@ msgstr "In paese"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "Nel libro dei pesci: %d su %d"
+
+msgid "In your customer collection"
+msgstr "Nella tua collezione di clienti"
 
 msgid "In your storehouse: %d"
 msgstr "Nel magazzino: %d"
@@ -5937,6 +5958,9 @@ msgstr "Nessun sacco in attesa."
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "Nessuna creatura nel magazzino: cattura insetti e lepri nel bosco e sulla montagna (la rete, la trappola)."
 
+msgid "No customer's order right now. Talk to the customers in the market: those with an order tell it."
+msgstr "Nessun ordine dei clienti ora. Parla con i clienti al mercato: chi ha un ordine te lo dirà."
+
 msgid "No day has ended yet."
 msgstr "Nessun giorno è ancora finito."
 
@@ -6045,6 +6069,9 @@ msgstr "Nessuno è in attesa."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Qui non abita ancora nessuno: presto arriverà qualcuno finché c'è posto."
 
+msgid "Nobody yet: click a customer in the market to talk."
+msgstr "Ancora nessuno: clicca su un cliente al mercato per parlarci."
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "Non ne restano: «Comprane un altro» (in basso a sinistra)"
 
@@ -6129,6 +6156,9 @@ msgstr "Soldi insufficienti"
 msgid "Not enough money yet."
 msgstr "Non hai ancora abbastanza soldi."
 
+msgid "Not everyone earns my trust, but you have. Please accept this."
+msgstr "Non tutti conquistano la mia fiducia, ma tu sì. Accetta questo, ti prego."
+
 msgid "Not first"
 msgstr "Non più per primo"
 
@@ -6137,6 +6167,9 @@ msgstr "Non cresce ora  ·  in magazzino %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "Fuori stagione: si pianta solo nella sua stagione."
+
+msgid "Not in the market now"
+msgstr "Ora non è al mercato"
 
 msgid "Not met yet"
 msgstr "Non ancora incontrato"
@@ -6597,6 +6630,12 @@ msgstr "Ordine di %s accettato. Consegnalo prima che finisca l'anello."
 msgid "Order taker"
 msgstr "Addetto alle ordinazioni"
 
+msgid "Order takers are paused: they take no new orders."
+msgstr "Addetti agli ordini in pausa: non prendono nuovi ordini."
+
+msgid "Order takers are taking customers' orders for you."
+msgstr "Gli addetti prendono gli ordini dei clienti per te."
+
 msgid "Orders"
 msgstr "Ordini"
 
@@ -6686,6 +6725,9 @@ msgstr "Incolla (V)"
 
 msgid "Paths"
 msgstr "Sentieri"
+
+msgid "Pause order takers"
+msgstr "Metti in pausa"
 
 msgid "Pay and keep"
 msgstr "Paga e tieni"
@@ -7404,6 +7446,9 @@ msgstr "Restaurato."
 msgid "Resume"
 msgstr "Riprendi"
 
+msgid "Resume order takers"
+msgstr "Riprendi"
+
 msgid "Return"
 msgstr "Restituisci"
 
@@ -7679,6 +7724,12 @@ msgstr "Ricci di mare"
 
 msgid "Search"
 msgstr "Cerca"
+
+msgid "Search customers"
+msgstr "Cerca clienti"
+
+msgid "Search customers or goods"
+msgstr "Cerca clienti o merci"
 
 msgid "Search goods"
 msgstr "Cerca merci"
@@ -8511,6 +8562,12 @@ msgstr "Togli dai saldi"
 msgid "Take photo (Space)"
 msgstr "Scatta (Spazio)"
 
+msgid "Take the orders you want: they go to Taken orders."
+msgstr "Prendi gli ordini che vuoi: vanno in Ordini presi."
+
+msgid "Take this order: deliver it before its ring runs out."
+msgstr "Prendi questo ordine: consegnalo prima che l'anello finisca."
+
 msgid "Taken orders"
 msgstr "Ordini accettati"
 
@@ -8537,6 +8594,12 @@ msgstr "Parla prima con loro: ti dicono cosa vorrebbero."
 
 msgid "Talked"
 msgstr "Parlato"
+
+msgid "Talked with"
+msgstr "Già parlato"
+
+msgid "Talked with %d of %d customers."
+msgstr "Hai parlato con %d clienti su %d."
 
 msgid "Talks to trees"
 msgstr "Parla con gli alberi"
@@ -9171,6 +9234,9 @@ msgstr "Tutta la montagna aperta"
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "Il contratto di raccolta è finito: rinnovalo dalla scheda."
 
+msgid "Their keepsake ema"
+msgstr "Il loro ema ricordo"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "Il suo ema ricordo: un regalo quando i cuori sono pieni"
 
@@ -9197,6 +9263,9 @@ msgstr "Allora sfamiamo chi avrà il coraggio di provarci. Prima la cucina!"
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "Questi ordini sono fatti. Una nuova lista arriva allo scadere del tempo, oppure iniziane una ora."
+
+msgid "They are in your customer collection now."
+msgstr "Ora è nella tua collezione di clienti."
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "Crescono e danno frutti ancora e ancora: clicca per coglierli."
@@ -10227,6 +10296,9 @@ msgstr "Yoshi ha deciso cosa vuole fare: il mercante, come te. Chiede di aiutare
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dice di essere solo un ragazzo qualunque, ma i suoi sandali qualunque sono di seta."
 
+msgid "You always have just what I need. Please take this, with all my thanks!"
+msgstr "Hai sempre proprio quello che mi serve. Prendi questo, con tutta la mia gratitudine!"
+
 msgid "You are here"
 msgstr "Sei qui"
 
@@ -10310,6 +10382,9 @@ msgstr "I tuoi aiutanti l'hanno trovata tra le canne? La mia esca fortunata! Vie
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Il tuo atto è pronto al municipio"
+
+msgid "Your lanterns guided me through every night. Take this, from the other side, with my thanks."
+msgstr "Le tue lanterne mi hanno guidato ogni notte. Prendi questo, dall'altra parte, con gratitudine."
 
 msgid "Your other guards"
 msgstr "Le tue altre guardie"

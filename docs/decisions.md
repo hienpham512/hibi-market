@@ -12205,3 +12205,34 @@ list till it is back (D1215), whatever its priority or sale. Test test_seller_dr
 The owner: "the notification's text at the top overlays the one under it". A note with goods' pictures (D1189) was a
 button of a fixed 100 px with its row laid over it: long words pushed the pictures onto the next note. The button's
 height now follows its row's need (re-measured when the row changes). Probe tools/smoke/d1219_notes.gd.
+
+## D1220 — Customers reworked: talked for good, Customers' orders, takers' pause, hearts full for good, the gift card (19 Dec 2026)
+The owner: "I talked to her but it does not show Talked" (Ami, an islander); then the customers' flow:
+- Talk: talk_customer refused the island's customers (it looked only in data/customers): MarketRules.profile_of looks
+  in both folders (used by the talk, cancel prices, the takers, the extras, night guests). Talked is for good
+  (MarketRules.talked: lifetime talked_<who>): every customer here never talked with shows the speech bubble over
+  their head; once talked, never again: their order's icon (or their wish's) shows instead. A click on any customer
+  opens the chat (Profile inside). Customers in town and the customer card show "✓ Talked" in place of Talk.
+- Toolkit: a Customers button (GameHud.customers_met_pressed → open_customers_met): every customer, town and island,
+  in two tabs (Talked with / Not yet), each with face, name, hearts, tier, here now or not, Talk (here, not yet
+  talked), Profile; a search.
+- Orders: a Customers' orders section (second): the orders of the customers talked with, each with face, name,
+  hearts, goods have/need, reward, time, Take (disabled when the slots are full) and Not now; a search. Taken orders:
+  Pause / Resume order takers (pause_takers {paused}, prefs.takers_paused): paused, takers stroll and take_order
+  refuses them (paused).
+- Hearts: an order delivered in time +1, late −1 (as before); a request given +1. At ten, full for good
+  (MarketRules.hearts_full): no reset (D422 undone), a late order no longer costs a full one a heart; an older save's
+  customers who filled before are full again on load; hearts_total is 10 once full.
+- Collection: a customer counts only once their hearts are full (Books "rare": n by hearts full; the island's
+  customers are in it too: Books.all_customers). A heart by their name (CustomerChat.collected_heart) in the chat, the
+  lists, the card.
+- The gift (MarketRules._heart_gift), once, when their hearts fill (customers and citizens alike; the citizens' snow
+  lantern gone): their keepsake ema (else an unlocked decoration), the two dearest goods of their favourite families
+  (3–10 each by tier), coins and kokorozuke by tier (a spirit more kokorozuke, half the coins). Shown on HeartGiftCard:
+  washi paper in a heart's pink, sakura, their portrait large in a breathing ring of light, their thanks in their
+  words (a spirit's, a rare one's, a person's; their favourites named), each gift's picture, a red 縁 seal; on close
+  the gifts fly to the counters. A notification too.
+Tests test_heart_gifts (rewritten), test_market_rules test_friends; probe tools/smoke/d1220_customers.gd.
+The owner also said the thief's and the giant's reward cards "can't close, only open": a probe (d1220_reward_close)
+opened the thief's bag from its guard post (Open, then a real click on ✕) and a giant's pack: both closed. Waiting on
+a screenshot of where it happens.

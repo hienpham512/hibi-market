@@ -111,6 +111,7 @@ func _ready() -> void:
 	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
 	hud.bell_pressed.connect(open_notifications)
 	hud.customers_pressed.connect(open_customers_here)  # (D1198)
+	hud.customers_met_pressed.connect(open_customers_met)  # (D1220)
 	hud.town_pressed.connect(open_town)
 	hud.hidden_ui_changed.connect(func(on: bool) -> void:
 		hud.world_tip("")
@@ -1141,7 +1142,8 @@ func _refill_requests() -> void:
 		return
 	var item: ItemData = pool[randi() % pool.size()]
 	var count: int = randi_range(1, 3) if item.kind == ItemData.Kind.PRODUCT else randi_range(2, 5)
-	game.requests[who] = {"item": String(item.id), "count": count, "coins": int(item.price * count * 1.8) + 15, "told": false}  # (D1194)
+	game.requests[who] = {"item": String(item.id), "count": count, "coins": int(item.price * count * 1.8) + 15,
+		"told": MarketRules.talked(game, who)}  # (D1194, D1220)
 	game.next_request_at = game.now() + 35
 	game.notify()
 
@@ -1246,7 +1248,7 @@ func _profile(who: String) -> CustomerProfile:
 		for pr: CustomerProfile in market.visitors.profiles:
 			if String(pr.id) == who:
 				return pr
-	return null
+	return MarketRules.profile_of(who)  # (D1220: anyone's, here or not: the Customers window's profiles)
 
 
 ## A resident's request beside them: what they'd like (have / need), the reward, their hearts; give it.
@@ -1371,8 +1373,7 @@ func _give(who: String) -> void:
 	var step: int = FriendStory.HEARTS.find(int(r.data.hearts))
 	if step >= 0:  # (a friendship moment: their own words)
 		await _scene("", PackedStringArray(["%s|%s" % [who, FriendStory.words(who, step)]]))
-		if bool(r.data.gift):
-			hud.toast(tr("A gift from %s: a snow lantern to place (storehouse).") % name_text)
+	_heart_gift_told(who, r.data.get("heart_gift", {}))  # (D1220: their gift, as a customer's)
 
 
 func open_orders(tab: int = -1) -> void:
@@ -1386,21 +1387,113 @@ func open_orders(tab: int = -1) -> void:
 	# polish-03 #31: a dot on a section with something ready to deliver
 	w.tabs = [["person", tr("Taken orders"), _orders_taken, func() -> bool:
 			return game.taken.any(func(o: Variant) -> bool: return OrderRules.ready_to_deliver(game, o))],
+		["talk", tr("Customers' orders"), _orders_customers, func() -> bool:  # (D1220)
+			return game.offers.keys().any(func(k: Variant) -> bool: return MarketRules.talked(game, String(k)))],
 		["heart", tr("Neighbours"), _orders_neighbours, func() -> bool:
 			return game.requests.values().any(func(ask: Variant) -> bool:
 				return game.count(StringName(String((ask as Dictionary).get("item", "")))) >= int((ask as Dictionary).get("count", 1)))],
 		["orders", tr("Order board"), _orders_board, func() -> bool: return board_ready(game) > 0],
 		["goals", tr("Today's tasks"), _fill_today, func() -> bool: return DailyQuests.claimable(game) > 0]]  # (D493)
-	w.tab = tab if tab >= 0 else (0 if not game.taken.is_empty() else (1 if not game.requests.is_empty() else 2))
+	var told: bool = game.offers.keys().any(func(k: Variant) -> bool: return MarketRules.talked(game, String(k)))
+	w.tab = tab if tab >= 0 else (0 if not game.taken.is_empty() else (1 if told else (2 if not game.requests.is_empty() else 3)))
 	open_window(w)
 
 
 func _orders_taken(w: CatalogWindow) -> void:
+	# (D1220, the owner: "in Taken orders, a pause button so the order takers take no more orders")
+	if MarketRules.role_count(game, "take_orders") > 0:
+		var paused: bool = MarketRules.takers_paused(game)
+		var bar := HBoxContainer.new()
+		bar.add_theme_constant_override(&"separation", 10)
+		var said: Label = _plain(tr("Order takers are paused: they take no new orders.") if paused else tr("Order takers are taking customers' orders for you."),
+			10, Color("ffb38a") if paused else Color(UiPanel.TEXT, 0.75))
+		said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		said.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		bar.add_child(said)
+		var pb: Button = UiStyle.button(tr("Resume order takers") if paused else tr("Pause order takers"), 11)
+		UiStyle.kind(pb, &"primary" if paused else &"default")
+		pb.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"pause_takers", {"paused": not paused})
+			if r.accepted:
+				_refresh_window())
+		bar.add_child(pb)
+		w.header(bar)
 	w.note(tr("Taken orders") + "  %d/%d" % [game.taken.size(), MarketRules.order_room(game)])
 	if game.taken.is_empty():
 		w.note(tr("No orders taken: click a customer with an order bubble."))
 	for o: Variant in game.taken:
 		w.row(_taken_row(o))
+
+
+## D1220 (the owner: "in Orders, a section Customers' orders, where the player decides to take one or not this time;
+## taken, it goes to Taken orders if there is room, no room: disabled; a search; the customers' avatars"): the orders
+## of the customers here the player has talked with, each with Take and Not now.
+func _orders_customers(w: CatalogWindow) -> void:
+	var full: bool = (game.rules as MarketRules).player_orders() >= MarketRules.order_room(game)
+	var mine: Array = game.offers.keys().filter(func(k: Variant) -> bool: return MarketRules.talked(game, String(k)))
+	var quiet: int = game.offers.size() - mine.size()
+	if mine.is_empty():
+		w.note(tr("No customer's order right now. Talk to the customers in the market: those with an order tell it."))
+		if quiet > 0:
+			w.note(tr("%d customers you haven't talked to yet have an order: look for the speech bubble.") % quiet)
+		return
+	w.search_box(tr("Search customers or goods"))
+	w.note((tr("All order slots are full: deliver one first.") if full else tr("Take the orders you want: they go to Taken orders."))
+		+ "  %d/%d" % [(game.rules as MarketRules).player_orders(), MarketRules.order_room(game)])
+	for k: Variant in mine:
+		var who := String(k)
+		var offer: Dictionary = game.offers[who]
+		var pr: CustomerProfile = MarketRules.profile_of(who)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var tex: Texture2D = CustomerBook.portrait(StringName(who))
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0,
+			pr.tier.colour if pr != null and pr.tier != null else Color(1, 1, 1, 0.4)))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override(&"separation", 4)
+		if pr != null:
+			col.add_child(_customer_name(pr, 12))
+		var goods := HFlowContainer.new()
+		goods.add_theme_constant_override(&"h_separation", 12)
+		var names: PackedStringArray = []
+		for id: Variant in offer.get("items", {}):
+			var have: int = game.count(StringName(String(id)))
+			var need: int = int(offer.items[id])
+			goods.add_child(_good_link(Icons.amount(String(id), "%d/%d" % [have, need], 34.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true), String(id)))
+			names.append(_thing_name(String(id)))
+		col.add_child(goods)
+		var find_words: Label = _plain(" ".join(names), 8)  # (what the search reads: the goods' names; not shown)
+		find_words.visible = false
+		col.add_child(find_words)
+		row.add_child(col)
+		var reward := VBoxContainer.new()
+		reward.add_theme_constant_override(&"separation", 2)
+		reward.add_child(Icons.amount("coin", "+%d" % int(offer.get("coins", 0)), 22.0))
+		if int(offer.get("fox", 0)) > 0:
+			reward.add_child(Icons.amount("kokorozuke", "+%d" % int(offer.fox), 22.0))
+		reward.add_child(Icons.amount("clock", OrderRings.time_text(int(offer.get("seconds", 0)) * (2 if OrderRules.relaxed() else 1)), 22.0))
+		row.add_child(reward)
+		var take: Button = UiStyle.button(tr("Take"), 11)
+		UiStyle.kind(take, &"primary")
+		take.custom_minimum_size = Vector2(96, 34)
+		take.disabled = full
+		take.tooltip_text = tr("All order slots are full: deliver one first.") if full else tr("Take this order: deliver it before its ring runs out.")
+		take.pressed.connect(func() -> void:
+			await _take(who)
+			_refresh_window())
+		var later: Button = UiStyle.night_button(tr("Not now"), 10)
+		later.custom_minimum_size = Vector2(96, 30)
+		later.pressed.connect(func() -> void:
+			await _decline(who)
+			_refresh_window())
+		var acts := VBoxContainer.new()
+		acts.add_theme_constant_override(&"separation", 4)
+		acts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		acts.add_child(take)
+		acts.add_child(later)
+		row.add_child(acts)
+		w.row(row)
 
 
 func _orders_neighbours(w: CatalogWindow) -> void:
@@ -2172,7 +2265,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	var offering: String = _offer_at(p, point)
 	if not offering.is_empty():
-		if not bool((game.offers[offering] as Dictionary).get("told", true)):
+		if not MarketRules.talked(game, offering):
 			open_chat(offering)  # (D1194: talk first: the order comes out in the chat, then its card)
 		else:
 			open_offer(p, offering)
@@ -2180,8 +2273,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	# (D224: no serving by hand; the only thing taken by hand is an order over someone's head)
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
-		if not bool((game.requests[asker] as Dictionary).get("told", true)):
-			open_chat(asker)  # (D1194)
+		if not MarketRules.talked(game, asker):
+			open_chat(asker)  # (D1194, D1220)
 		else:
 			open_request(p, asker)
 		return
@@ -2208,10 +2301,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not npc.is_empty():
 		# (D1184, the owner: "they talk to the player if they are not in the line to buy anything"): in a line, their
 		# card as before; otherwise a chat
-		if _in_line(p as MarketBase, npc):
-			open_npc_card(npc)
-		else:
+		# (D1220, the owner: "the player can still talk to a customer by clicking their character"): always the chat
+		# (its Profile button opens their card)
+		if MarketRules.profile_of(npc) != null:
 			open_chat(npc)
+		else:
+			open_npc_card(npc)
 		return
 	var wtrap: String = _wtrap_under(p) if held.is_empty() else ""  # (D514: a trap spot at the lake or the cave)
 	if not wtrap.is_empty():
@@ -7047,11 +7142,21 @@ func _process(delta: float) -> void:
 		_show_sellers(market)
 		_show_takers(market)  # (D421)
 		var asking: Array = []
+		# D1220 (the owner: "a customer the player never talked to shows the talk icon on top; once talked, never
+		# again; after talking, their order icon"): every customer here never talked with: the speech bubble
+		for cid: Variant in market.present_ids:
+			var who0 := String(cid)
+			if game.offers.has(who0) or game.requests.has(who0) or MarketRules.talked(game, who0) or not _is_customer(who0):
+				continue
+			var tc := market.present_ids[cid] as Node3D
+			if tc != null and is_instance_valid(tc) and tc.visible:
+				asking.append(tc)
+				_marker(tc, "talk", 1.85, "")
 		for who: Variant in game.offers:  # (a customer with an order: the order bubble over their head)
 			var oc := market.present_ids.get(StringName(who)) as Node3D
 			if oc != null and is_instance_valid(oc) and oc.visible:
 				asking.append(oc)
-				if not bool((game.offers[who] as Dictionary).get("told", true)):  # (D1194: a speech bubble till talked to)
+				if not MarketRules.talked(game, String(who)):  # (D1194, D1220: a speech bubble till talked to)
 					_marker(oc, "talk", 1.85, "")
 				else:
 					_marker(oc, "orders", 1.85, str((game.offers[who].items as Dictionary).size()))
@@ -7067,12 +7172,22 @@ func _process(delta: float) -> void:
 			var c := market.present_ids.get(StringName(who)) as Node3D
 			if c != null and is_instance_valid(c) and c.visible:
 				asking.append(c)
-				_marker(c, "talk" if not bool((game.requests[who] as Dictionary).get("told", true)) else String(game.requests[who].item), 1.75, "")
+				_marker(c, "talk" if not MarketRules.talked(game, String(who)) else String(game.requests[who].item), 1.75, "")
 				_half_marker(c)
 		for c: Variant in _asking:  # (a freed one is skipped: a typed loop errs on it)
 			if is_instance_valid(c) and not asking.has(c):
 				_marker(c as Node3D, "", 0.0, "")
 		_asking = asking
+
+
+## D1220: whether this id is a customer's (cached: asked many times a second).
+var _customer_ids: Dictionary = {}
+
+
+func _is_customer(who: String) -> bool:
+	if not _customer_ids.has(who):
+		_customer_ids[who] = MarketRules.profile_of(who) != null
+	return bool(_customer_ids[who])
 
 
 ## D953: when the Menu's dots and the achievements were last looked at, and whether something happened since.
@@ -7674,29 +7789,56 @@ func _deliver(id: String) -> void:
 		_fly_from(places.places[&"market"] as MarketBase, c.position + Vector3(0, 1.6, 0), "coin", "coin", 4)
 
 
-## D422: a full heart's gift told (a notification: what it is, waiting in Build).
+## D1220 (the owner: "when a heart fills, the player gets a special gift from the customer, highlighted, with their
+## avatar on it, according to their profile"): their gift card (HeartGiftCard), and a notification to find it again.
 func _heart_gift_told(who: String, gift: Dictionary) -> void:
 	if gift.is_empty():
 		return
-	var text: String
-	if String(gift.kind) == "keepsake":
-		text = tr("%s's hearts are full! They gave you their keepsake ema: place it with Build.") % _who_name(who)
-	else:
-		var d: BuildPieceData = MarketGrid.piece_data(StringName(String(gift.id)))
-		text = tr("%s's hearts are full! They gave you a gift: %s. Place it with Build.") % [_who_name(who), tr(d.display_name) if d != null else String(gift.id)]
-	# (D491, the owner: "this kind of notification should show the item's icon"): the gift's own picture (the keepsake
-	# ema, or the decoration's catalogue art), the giver's face when there is none
-	var art: String = "keepsake" if String(gift.kind) == "keepsake" else ""
-	var gd: BuildPieceData = MarketGrid.piece_data(StringName(String(gift.id)))
-	if art.is_empty() and gd != null:
+	var pr: CustomerProfile = MarketRules.profile_of(who)
+	var gifts: Array = []
+	var gd: BuildPieceData = MarketGrid.piece_data(StringName(String(gift.get("id", ""))))
+	if gd != null:
+		var art: String = "keepsake" if String(gift.kind) == "keepsake" else ""
 		for id: String in ["catalog_" + String(gd.id).trim_prefix("decor_"), gd.icon]:
-			if not id.is_empty() and Icons.get_icon(id) != null:
+			if art.is_empty() and not id.is_empty() and Icons.get_icon(id) != null:
 				art = id
-				break
-	# (D684, the owner: "this notification should show the avatar too": their face, then their gift, as D598's are)
+		gifts.append([art if not art.is_empty() else "lantern", "", tr("Their keepsake ema") if String(gift.kind) == "keepsake" else tr(gd.display_name), ""])
+	var goods: Dictionary = gift.get("items", {})
+	for id: Variant in goods:
+		gifts.append([String(id), "×%d" % int(goods[id]), "", "storehouse"])
+	if int(gift.get("coins", 0)) > 0:
+		gifts.append(["coin", Money.t("%d銭") % int(gift.coins), "", "coin"])
+	if int(gift.get("kokoro", 0)) > 0:
+		gifts.append(["kokorozuke", Money.t("%d心付") % int(gift.kokoro), "", "kokorozuke"])
+	var card := HeartGiftCard.new()
+	card.face = CustomerBook.portrait(StringName(who))
+	card.name_text = _who_name(who)
+	card.words = _gift_words(pr, goods)
+	card.gifts = gifts
+	game.prefs["collected_" + who] = true  # (the card says it: no second notice, D1184's)
+	var text: String = tr("%s's hearts are full! A gift from them, and they are in your customer collection.") % _who_name(who)
 	var gift_name: String = tr(gd.display_name) if gd != null else ""
-	notify("heart_gift", text, func() -> void: open_storehouse(9, gift_name), "", "portrait:" + who, art)  # (D719: its section, blinking)
-	_sound(&"chime")
+	notify("heart_gift", text, func() -> void: open_storehouse(9, gift_name), "", "portrait:" + who, "keepsake" if String(gift.kind) == "keepsake" else "")
+	_sound(&"fanfare")
+	_show_overlay(card, card.closed)
+
+
+## D1220: their thanks, in their words: a spirit's or a person's, a rarer one's, and the goods they love.
+func _gift_words(pr: CustomerProfile, goods: Dictionary) -> String:
+	var tier: int = int(pr.tier.tier) if pr != null and pr.tier != null else 0
+	var out: String
+	if pr != null and pr.night:
+		out = tr("Your lanterns guided me through every night. Take this, from the other side, with my thanks.")
+	elif tier >= RarityTier.Tier.RARE:
+		out = tr("Not everyone earns my trust, but you have. Please accept this.")
+	else:
+		out = tr("You always have just what I need. Please take this, with all my thanks!")
+	var names: PackedStringArray = []
+	for id: Variant in goods:
+		names.append(_thing_name(String(id)))
+	if not names.is_empty():
+		out += " " + tr("And some of my favourites: %s.") % ", ".join(names)
+	return out
 
 
 ## Taken orders whose ring ran out: the customer leaves sad (a heart lost, comes less for a while).
@@ -13170,6 +13312,9 @@ func _take_orders_work(who: String) -> void:
 
 
 func _taker_turn(who: String) -> void:
+	if MarketRules.takers_paused(game):  # (D1220: paused from Taken orders: they stroll, taking nothing)
+		_taker_stroll(who)
+		return
 	var s: Dictionary = MarketRules.taker_settings(game, who)
 	var best: String = ""
 	var best_score: float = -1.0
@@ -18600,14 +18745,13 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, pr.tier.colour if pr.tier != null else Color(1, 1, 1, 0.4)))
 		var col := VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_child(_plain(tr(pr.character.display_name) + "   " + _hearts_text(who), 12))
+		col.add_child(_customer_name(pr, 12))
 		var doing: String = tr("Has an order for you") if game.offers.has(who) else (tr("Has a wish") if game.requests.has(who) else
 			(tr("In line to buy") if _in_line(market, who) else tr("Strolling")))
 		col.add_child(_plain((tr(pr.tier.display_name) if pr.tier != null else "") + "  ·  " + doing, 9, Color(UiPanel.TEXT, 0.7)))
 		row.add_child(col)
-		var here_node: Node = market.present_ids.get(StringName(who))
-		if here_node != null and is_instance_valid(here_node) and here_node.has_meta(&"talked"):
-			# (D1214, the owner: "after talking to a customer the talk icon goes away, in this window too")
+		if MarketRules.talked(game, who):
+			# (D1214; D1220: talked once, for good: "Talked" here, no Talk button; a click on them still talks)
 			row.add_child(_plain("✓ " + tr("Talked"), 10, UiStyle.GOOD.lightened(0.3)))
 		else:
 			var talk: Button = UiStyle.button(tr("Talk"), 11)
@@ -18624,6 +18768,93 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 			open_npc_card(who))
 		row.add_child(prof)
 		w.row(row)
+
+
+## D1220 (the owner: "add a Customers button to the toolkit so the player can track which customers they have talked
+## to"): every customer, the town's and the island's: those talked with, and those not yet; each with their face,
+## name (a heart once in the collection), hearts, whether they are here now; Talk to one here, Profile.
+func open_customers_met() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Customers")
+	w.tabs = [["check", tr("Talked with"), func(win: CatalogWindow) -> void: _fill_customers_met(win, true)],
+		["talk", tr("Not yet"), func(win: CatalogWindow) -> void: _fill_customers_met(win, false)]]
+	open_window(w)
+
+
+func _fill_customers_met(w: CatalogWindow, met: bool) -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	var all: Array[CustomerProfile] = Books.all_customers()
+	var talked_n: int = all.filter(func(pr: CustomerProfile) -> bool: return MarketRules.talked(game, String(pr.id))).size()
+	var list: Array = all.filter(func(pr: CustomerProfile) -> bool: return MarketRules.talked(game, String(pr.id)) == met)
+	var here := func(pr: CustomerProfile) -> bool:
+		var n: Node = market.present_ids.get(pr.id) if market != null else null
+		return n != null and is_instance_valid(n) and (n as Node3D).visible
+	list.sort_custom(func(a: CustomerProfile, b: CustomerProfile) -> bool:
+		var ha: bool = here.call(a)
+		var hb: bool = here.call(b)
+		if ha != hb:
+			return ha
+		var ta: int = CustomerBook.tier_of(a)
+		var tb: int = CustomerBook.tier_of(b)
+		return ta < tb or (ta == tb and String(a.id) < String(b.id)))
+	w.note(tr("Talked with %d of %d customers.") % [talked_n, all.size()] + "  " + tr("Fill a customer's hearts to put them in your collection."))
+	if list.is_empty():
+		w.note(tr("Everyone: you have talked with every customer!") if not met else tr("Nobody yet: click a customer in the market to talk."))
+		return
+	w.search_box(tr("Search customers"))
+	for pr: CustomerProfile in list:
+		var who := String(pr.id)
+		var is_here: bool = here.call(pr)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var tex: Texture2D = CustomerBook.portrait(pr.id)
+		var pic: Control = _row_picture(tex if tex != null else Icons.line_texture("person"), 44.0, pr.tier.colour if pr.tier != null else Color(1, 1, 1, 0.4))
+		if not met:
+			pic.modulate = Color(1, 1, 1, 0.75)
+		row.add_child(pic)
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_customer_name(pr, 12))
+		var bits: PackedStringArray = [tr(pr.tier.display_name) if pr.tier != null else ""]
+		if pr.night:
+			bits.append(tr("Night"))
+		bits.append(tr("Here now") if is_here else (tr(pr.book_hint) if not met and not pr.book_hint.is_empty() else tr("Not in the market now")))
+		col.add_child(_plain("  ·  ".join(bits), 9, Color("9fe0a8") if is_here else Color(UiPanel.TEXT, 0.65)))
+		row.add_child(col)
+		if met:
+			row.add_child(_plain("✓ " + tr("Talked"), 10, UiStyle.GOOD.lightened(0.3)))
+		elif is_here:
+			var talk: Button = UiStyle.button(tr("Talk"), 11)
+			UiStyle.kind(talk, &"primary")
+			talk.pressed.connect(func() -> void:
+				close_window()
+				var c := market.present_ids.get(pr.id) as Node3D
+				if c != null and is_instance_valid(c):
+					market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
+				open_chat(who))
+			row.add_child(talk)
+		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
+		prof.pressed.connect(func() -> void:
+			close_window()
+			open_npc_card(who))
+		row.add_child(prof)
+		w.row(row)
+
+
+## D1220: a customer's name, their hearts, and the collection's heart once they are in it (one row).
+func _customer_name(pr: CustomerProfile, size: int) -> HBoxContainer:
+	var who := String(pr.id)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var n: Label = _plain(tr(pr.character.display_name), size, pr.tier.colour.lightened(0.3) if pr.tier != null else UiStyle.TITLE)
+	row.add_child(n)
+	if MarketRules.hearts_full(game, who):
+		row.add_child(CustomerChat.collected_heart(size + 6.0))
+	var h: Label = _plain(_hearts_text(who), size - 2, UiStyle.VERMILION)
+	h.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	row.add_child(h)
+	return row
 
 
 ## D1184: is this customer waiting in a line or at a counter (buying now)?
@@ -18649,23 +18880,19 @@ var _chat: CustomerChat
 func open_chat(who: String) -> void:
 	var pr: CustomerProfile = _profile(who)
 	if pr == null:
-		var path: String = "res://data/customers/%s.tres" % who
-		pr = load(path) as CustomerProfile if ResourceLoader.exists(path) else null
+		pr = MarketRules.profile_of(who)  # (D1220: the island's customers too)
 	if pr == null or pr.character == null:
 		return
 	if is_instance_valid(_chat):
 		_chat.queue_free()
 	var r: BackendResult = await ask(&"talk_customer", {"who": who})
-	var mk0 := places.places.get(&"market") as MarketBase
-	var talked_node: Node = mk0.present_ids.get(StringName(who)) if mk0 != null else null
-	if talked_node != null and is_instance_valid(talked_node):
-		talked_node.set_meta(&"talked", true)  # (D1214: talked to on this visit: no Talk again in the list, no bubble)
 	var chat := CustomerChat.new()
 	chat.data = pr.character
 	chat.name_text = tr(pr.character.display_name)
 	chat.tier_text = (tr(pr.tier.display_name) if pr.tier != null else "") + ("  ·  " + tr("Night") if pr.night else "")
 	chat.tier_colour = pr.tier.colour.lightened(0.25) if pr.tier != null else Color("ffd27a")
 	chat.hearts = int(game.hearts.get(who, 0))
+	chat.collected = MarketRules.hearts_full(game, who)  # (D1220: a heart by their name)
 	chat.steps = Books.customer_steps(game, who)
 	chat.lines = _chat_lines(who, pr)
 	chat.on_profile = func() -> void: open_npc_card(who)
@@ -18685,7 +18912,7 @@ func open_chat(who: String) -> void:
 
 ## D1184: their three steps all done just now: the collection's page is theirs.
 func _check_book_steps(who: String) -> void:
-	if not Books.customer_steps(game, who).has(false) and not bool(game.prefs.get("collected_" + who, false)):
+	if Books.customer_steps(game, who)[2] and not bool(game.prefs.get("collected_" + who, false)):  # (D1220: hearts full)
 		game.prefs["collected_" + who] = true
 		var pr: CustomerProfile = _profile(who)
 		notify("story", tr("%s is in your customer collection now!") % (tr(pr.character.display_name) if pr != null else who),
@@ -18748,6 +18975,8 @@ func open_npc_card(who: String, welcome: bool = false) -> void:
 	var w := CatalogWindow.new()
 	w.face = CustomerBook.portrait(StringName(who))
 	w.title = ("%s  ·  " % tr("Moved in!") if welcome else "") + "%s   %s" % [tr(pr.character.display_name), _hearts_text(who)]
+	if MarketRules.hearts_full(game, who):  # (D1220: in the collection: a heart by their name)
+		w.head_extra = CustomerChat.collected_heart(24.0)
 	w.tab_width = 120.0
 	w.tabs = [["heart", tr("Today"), func(win: CatalogWindow) -> void: _npc_today(win, who, pr, welcome)],
 		["scroll", tr("Story"), func(win: CatalogWindow) -> void: _npc_story(win, who)],
@@ -18759,20 +18988,22 @@ func open_npc_card(who: String, welcome: bool = false) -> void:
 func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: bool) -> void:
 	if welcome:
 		w.note(tr("%s moved into town! Residents come to the market every day and ask for things now and then.") % tr(pr.character.display_name))
-	# (D1184: the three steps to the customer collection)
-	var st: Array[bool] = Books.customer_steps(game, who)
-	var words3: Array[String] = [tr("Talked"), tr("Request delivered"), tr("Hearts filled")]
-	var marks: PackedStringArray = []
-	for i: int in 3:
-		marks.append(("✓ " if st[i] else "○ ") + words3[i])
-	w.note(tr("Collection") + ":  " + "   ".join(marks))
-	var talk: Button = UiStyle.button(tr("Talk"), 12)
-	talk.icon = Icons.line_texture("heart")
-	talk.add_theme_constant_override(&"icon_max_width", 18)
-	talk.pressed.connect(func() -> void:
-		close_window()
-		open_chat(who))
-	w.row(talk)
+	# (D1220, the owner: "a customer goes to the collection only once all their hearts are filled"; "talked shows in
+	# the customer card, and no Talk again")
+	if MarketRules.hearts_full(game, who):
+		w.note("♥ " + tr("In your customer collection"))
+	else:
+		w.note(tr("Fill their hearts to put them in your collection: %d/10") % int(game.hearts.get(who, 0)))
+	if MarketRules.talked(game, who):
+		w.note("✓ " + tr("Talked"))
+	else:
+		var talk: Button = UiStyle.button(tr("Talk"), 12)
+		talk.icon = Icons.line_texture("talk")
+		talk.add_theme_constant_override(&"icon_max_width", 18)
+		talk.pressed.connect(func() -> void:
+			close_window()
+			open_chat(who))
+		w.row(talk)
 	var role: String = tr(pr.tier.display_name) + ("  ·  " + tr("Regular") if pr.regular else "") \
 		+ ("  ·  " + tr("Resident") if game.residents.has(who) else "") + ("  ·  " + tr("Night") if pr.night else "")
 	w.note(role)

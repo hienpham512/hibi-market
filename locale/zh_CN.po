@@ -39,6 +39,9 @@ msgstr "已建造 %d 个蓝图"
 msgid "%d built"
 msgstr "已建%d座"
 
+msgid "%d customers you haven't talked to yet have an order: look for the speech bubble."
+msgstr "还有%d位没聊过的顾客有订单：找找对话气泡吧。"
+
 msgid "%d decorations"
 msgstr "%d 件装饰"
 
@@ -438,11 +441,8 @@ msgstr "%s ×%d：共可用%d次。"
 msgid "%s's"
 msgstr "%s的"
 
-msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
-msgstr "%s 的心满了！送你一份礼物：%s。用建造来摆放。"
-
-msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
-msgstr "%s 的心满了！送给你一块纪念绘马：用建造来摆放。"
+msgid "%s's hearts are full! A gift from them, and they are in your customer collection."
+msgstr "%s的爱心满了！收到了礼物，并加入了你的顾客收藏。"
 
 msgid "%s's order can't be delivered yet"
 msgstr "%s的订单还无法交付"
@@ -645,8 +645,8 @@ msgstr "本章礼物：%s，已放进仓库。"
 msgid "A gift for your experience: +%d心付"
 msgstr "经验的礼物：+%d心付"
 
-msgid "A gift from %s: a snow lantern to place (storehouse)."
-msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
+msgid "A gift from %s"
+msgstr "来自%s的礼物"
 
 msgid "A goat"
 msgstr "一只山羊"
@@ -1070,6 +1070,9 @@ msgstr "镇上有伞店，带伞的顾客就更多。"
 
 msgid "Ancient tea"
 msgstr "古树茶"
+
+msgid "And some of my favourites: %s."
+msgstr "还有我最喜欢的：%s。"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新建起来就好了。"
@@ -2376,9 +2379,6 @@ msgstr "领取"
 msgid "Collected from the animals"
 msgstr "从动物那里收取"
 
-msgid "Collection"
-msgstr "图鉴"
-
 msgid "Collection book"
 msgstr "图鉴"
 
@@ -2600,6 +2600,9 @@ msgstr "客人路过，买喜欢的东西：钱会自己进来。"
 
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "在这里祈祷的顾客会留下香火钱：白天是钱，夜里是心付，偶尔还有材料。每座寺庙和神社都有自己的箱子：在各自的地方领取。"
+
+msgid "Customers' orders"
+msgstr "顾客订单"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "割草药、青草和芦苇。"
@@ -3090,6 +3093,9 @@ msgstr "镇上每个人都有自己的卡片和故事。\n为他们服务、实�
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾客。"
 
+msgid "Everyone: you have talked with every customer!"
+msgstr "所有顾客你都聊过了！"
+
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部卖光了！从仓库给摊位补货吧。"
 
@@ -3300,6 +3306,9 @@ msgstr "完成5个订单"
 msgid "Fill 6 orders"
 msgstr "完成6个订单"
 
+msgid "Fill a customer's hearts to put them in your collection."
+msgstr "填满顾客的爱心，即可加入收藏。"
+
 msgid "Fill all"
 msgstr "全部放入"
 
@@ -3320,6 +3329,9 @@ msgstr "摆满货架"
 
 msgid "Fill shelf puts out everything the place sells, the most of each, the specials first."
 msgstr "“补满货架”会把能卖的全摆上，每样尽量多，特价品优先。"
+
+msgid "Fill their hearts to put them in your collection: %d/10"
+msgstr "填满爱心即可加入收藏：%d/10"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "补满蔬菜摊的货架"
@@ -4236,6 +4248,9 @@ msgstr "完成订单和满足心愿可以获得爱心。"
 msgid "Hearts filled"
 msgstr "爱心已满"
 
+msgid "Hearts full!"
+msgstr "爱心满了！"
+
 msgid "Hearts: +%d / −%d"
 msgstr "爱心：+%d / −%d"
 
@@ -4283,6 +4298,9 @@ msgstr "草药师"
 
 msgid "Herd spirit"
 msgstr "畜群之灵"
+
+msgid "Here now"
+msgstr "现在在场"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "给你，她的食谱本。现在它属于你了。"
@@ -4589,6 +4607,9 @@ msgstr "在镇上"
 
 msgid "In your Fish Book: %d of %d"
 msgstr "鱼图鉴：%d/%d"
+
+msgid "In your customer collection"
+msgstr "已在你的顾客收藏中"
 
 msgid "In your storehouse: %d"
 msgstr "仓库里：%d"
@@ -5937,6 +5958,9 @@ msgstr "没有等待的袋子。"
 msgid "No creatures in the storehouse: catch bugs and wild hares in the forest and the mountain (the net, the trap)."
 msgstr "仓库里没有生物：去森林和山里捕虫和野兔（网、陷阱）。"
 
+msgid "No customer's order right now. Talk to the customers in the market: those with an order tell it."
+msgstr "现在没有顾客订单。去和市场里的顾客聊聊吧：有订单的会告诉你。"
+
 msgid "No day has ended yet."
 msgstr "还没有结束的一天。"
 
@@ -6045,6 +6069,9 @@ msgstr "没人在排队。"
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "这里还没人住：有空位时很快就会有人搬来。"
 
+msgid "Nobody yet: click a customer in the market to talk."
+msgstr "还没有：点击市场里的顾客和他们聊天。"
+
 msgid "None left: Buy one more (bottom left)"
 msgstr "没有了：点“再买一个”（左下）"
 
@@ -6129,6 +6156,9 @@ msgstr "钱不够"
 msgid "Not enough money yet."
 msgstr "钱还不够。"
 
+msgid "Not everyone earns my trust, but you have. Please accept this."
+msgstr "不是谁都能得到我的信任，但你做到了。请收下吧。"
+
 msgid "Not first"
 msgstr "取消优先"
 
@@ -6137,6 +6167,9 @@ msgstr "目前没在长  ·  库存 %d"
 
 msgid "Not in season: it can only be planted in its season."
 msgstr "不是当季：只能在对应季节种植。"
+
+msgid "Not in the market now"
+msgstr "现在不在市场"
 
 msgid "Not met yet"
 msgstr "尚未相遇"
@@ -6597,6 +6630,12 @@ msgstr "已接下%s的订单。在圆环走完前交付吧。"
 msgid "Order taker"
 msgstr "接单员"
 
+msgid "Order takers are paused: they take no new orders."
+msgstr "接单员已暂停：不再接新订单。"
+
+msgid "Order takers are taking customers' orders for you."
+msgstr "接单员正在替你接顾客的订单。"
+
 msgid "Orders"
 msgstr "订单"
 
@@ -6686,6 +6725,9 @@ msgstr "粘贴 (V)"
 
 msgid "Paths"
 msgstr "道路"
+
+msgid "Pause order takers"
+msgstr "暂停接单员"
 
 msgid "Pay and keep"
 msgstr "付款并保留"
@@ -7404,6 +7446,9 @@ msgstr "已修复。"
 msgid "Resume"
 msgstr "继续"
 
+msgid "Resume order takers"
+msgstr "恢复接单员"
+
 msgid "Return"
 msgstr "归还"
 
@@ -7679,6 +7724,12 @@ msgstr "海胆"
 
 msgid "Search"
 msgstr "搜索"
+
+msgid "Search customers"
+msgstr "搜索顾客"
+
+msgid "Search customers or goods"
+msgstr "搜索顾客或商品"
 
 msgid "Search goods"
 msgstr "搜索商品"
@@ -8511,6 +8562,12 @@ msgstr "取消促销"
 msgid "Take photo (Space)"
 msgstr "拍照 (Space)"
 
+msgid "Take the orders you want: they go to Taken orders."
+msgstr "接你想要的订单：它们会进入已接订单。"
+
+msgid "Take this order: deliver it before its ring runs out."
+msgstr "接下这个订单：在圆环耗尽前送达。"
+
 msgid "Taken orders"
 msgstr "已接订单"
 
@@ -8537,6 +8594,12 @@ msgstr "先和他们聊聊：他们会告诉你想要什么。"
 
 msgid "Talked"
 msgstr "已聊天"
+
+msgid "Talked with"
+msgstr "聊过的"
+
+msgid "Talked with %d of %d customers."
+msgstr "已和%d/%d位顾客聊过。"
 
 msgid "Talks to trees"
 msgstr "和树说话"
@@ -9171,6 +9234,9 @@ msgstr "整座山都开放了"
 msgid "Their gathering contract has ended: renew it on their card."
 msgstr "采集合约已结束：在其卡片上续约。"
 
+msgid "Their keepsake ema"
+msgstr "纪念绘马"
+
 msgid "Their keepsake ema: a gift when their hearts are full"
 msgstr "纪念绘马：心满时作为礼物送出"
 
@@ -9197,6 +9263,9 @@ msgstr "那就先让敢去试的人吃饱。先修厨房！"
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "这些订单已完成。时间到了会有新清单，也可以现在开始。"
+
+msgid "They are in your customer collection now."
+msgstr "已加入你的顾客收藏。"
 
 msgid "They grow up, then bear fruit again and again: click to pick it."
 msgstr "长大后会一次又一次结果：点击采摘。"
@@ -10227,6 +10296,9 @@ msgstr "义决定了自己想成为什么：像你一样的商人。他请求哪
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "义说自己只是个普通男孩，可他那双\"普通\"的草鞋是丝绸做的。"
 
+msgid "You always have just what I need. Please take this, with all my thanks!"
+msgstr "你这里总有我需要的东西。请收下这份心意，万分感谢！"
+
 msgid "You are here"
 msgstr "你在这里"
 
@@ -10310,6 +10382,9 @@ msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我
 
 msgid "Your land deed is ready at the town hall"
 msgstr "镇公所的地契已准备好"
+
+msgid "Your lanterns guided me through every night. Take this, from the other side, with my thanks."
+msgstr "你的灯笼每晚都为我引路。请收下这份来自彼岸的谢礼。"
 
 msgid "Your other guards"
 msgstr "你的其他守卫"

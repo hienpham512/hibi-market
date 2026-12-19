@@ -227,7 +227,12 @@ func test_friends() -> void:
 	game.requests["c05_genzo"] = {"item": "rice", "count": 1, "coins": 10}
 	game.add_item(&"rice", 1)
 	r = _ask(&"give_request", {"resident": "c05_genzo"})
-	assert_true(bool(r.data.gift) and int(game.decor_owned.get(MarketRules.FRIEND_GIFT, 0)) == 1, "ten hearts: a gift")
+	assert_true(bool(r.data.gift) and not (r.data.heart_gift as Dictionary).is_empty(), "ten hearts: their gift (D1220)")
+	assert_eq(int(game.hearts["c05_genzo"]), 10, "full, and stays full")
+	game.requests["c05_genzo"] = {"item": "rice", "count": 1, "coins": 10}
+	game.add_item(&"rice", 1)
+	r = _ask(&"give_request", {"resident": "c05_genzo"})
+	assert_true(r.accepted and not bool(r.data.gift) and int(game.hearts["c05_genzo"]) == 10, "full: no second gift, still full")
 	assert_eq(FriendStory.words("c05_genzo", 0), "This tea... my late wife made it just like this.", "Genzo's own words")
 	game.free()
 

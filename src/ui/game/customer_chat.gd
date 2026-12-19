@@ -16,6 +16,8 @@ var name_text: String = ""
 var tier_text: String = ""
 var tier_colour: Color = Color("ffd27a")
 var hearts: int = 0
+## D1220: in the customer collection (hearts filled once): a heart by their name.
+var collected: bool = false
 ## The three steps to collect them: [talked, a request delivered, hearts filled] (Books.customer_steps).
 var steps: Array = [false, false, false]
 var on_profile: Callable
@@ -69,6 +71,8 @@ func _ready() -> void:
 	who.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	who.add_theme_color_override(&"font_color", tier_colour)
 	top.add_child(who)
+	if collected:
+		top.add_child(collected_heart(20.0))
 	var sub: Label = UiStyle.label(tier_text, 10, Color(UiPanel.TEXT, 0.65))
 	sub.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -119,6 +123,19 @@ func _ready() -> void:
 	buttons.add_child(_next)
 	UiMotion.pop_in(card, 0.94)
 	_advance.call_deferred()
+
+
+## D1220 (the owner: "once in the collection, their name has a heart to show it"): that heart, wherever a name is.
+static func collected_heart(px: float) -> TextureRect:
+	var badge := TextureRect.new()
+	badge.texture = Icons.best("heart")
+	badge.custom_minimum_size = Vector2(px, px)
+	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.modulate = Color("ff8fa8")
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	badge.tooltip_text = TranslationServer.translate("In your customer collection")
+	return badge
 
 
 ## The customer on a small stage of their own: their model, lit as by day, the camera on them from the front.
