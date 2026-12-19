@@ -1,5 +1,31 @@
 # HANDOFF — start here
 
+## 19 Dec (D1182–D1210, branch `feature/market-events`, not merged or pushed)
+- Events: thieves and giants from Town level 3 (D1182); a week of giants, each once in 7 nights, one quiet night
+  (D1191); a night reopens after an undecided visit (D1195); no thief while a giant visits; clickable held notices
+  for both with their portraits, the thief's glow and the camera finding it (D1183, D1186, D1188); Jizō guards;
+  rings on the ground and on hover (D1183, D1186); the giant's bar follows its float (D1207); giants eat only crops
+  and tree goods, every liked list rewritten (D1207); richer giant packs (D1195); Bakekujira near the ground (D1200).
+- Customers: chat with their own model (CustomerChat, D1184), the collection counts all customers once talked to,
+  a request delivered and hearts filled (D1184); orders and wishes told only by talking (D1194); who is in town from
+  the count, the profile's Orders tab (D1198); orders of at most 3 goods; the order taker leaves 2 slots (D1199).
+- Helpers: no spending cap, coins then kokorozuke (D1187, D1203: rare seeds too, at least one packet); empty shops'
+  goods first after the player's priorities (D1192), and the order keeper makes them with no order (D1202); flows
+  checked against the owner's list (D1200: crops always sown, keeper queue 2:1:1, the fisher stays and rotates water
+  with rods, the gatherer varies tools); the crop keeper works the nearest plots (D1205); slower forest clearing
+  (D1193). Priority is Instant only, for any good (D1206).
+- UI: ModalFit keeps every pop-up inside the screen (D1188; `fits_itself` for the day report, D1198); washi reward
+  cards (D1195); rewards fly home from packs, the picker and the thief's bag (D1193, D1195, D1197); item card links
+  open the right tab with the good blinking (D1190); goods as pictures in notices and From (D1189); stall-only goods
+  never listed for other shops (D1204); Your places with shrines and homes (D1185); 3 skill points a level (D1193).
+- World: the umbrella in the hand, sized to each holder, drawn on both sides (D1201, D1208); Tetsu on the player's own
+  free land (D1209), swimming through water (D1210); 46 stale icons re-rendered, tools/ui/stale_icons.py (D1184).
+- Not done / for the owner: a swim animation for Tetsu (needs Blender); bespoke shrine level models; river_0_0's
+  Tetsu seat may still fall on unbought land when none is near; merge/push of this branch and `feature/shop-pause`;
+  the Studio rig_fix.json edits (e01–e05, e08–e10, untracked e09) left uncommitted.
+- Checks: 524 tests; probes tools/smoke/d1183_*–d1210_* (--no-save, in the test copy on a copy of the owner's save
+  while they played). Fonts: subset_cjk_fonts.py only while the game is closed (it floods Godot's font errors).
+
 ## 18 Dec, late (D1156–D1181, same branch, not merged or pushed)
 - Giants: repairs open first on a click (D1156, D1173); the giant keeps walking while fed (D1162); guardian levels for
   shrines and the temple, buildings touching a ring guarded (D1163–D1167, D1174), glowing rings (D1165, D1168);
