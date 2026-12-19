@@ -12345,3 +12345,8 @@ guide's "Neighbours' wishes →") "this needs to open the right window and secti
   board's links: the farm's order board, the board demo, the export/import guides) opened the section before theirs.
   The sections are named now (GamePlay.ORDERS_TAKEN, _CUSTOMERS, _NEIGHBOURS, _BOARD, _TODAY) and every link uses them.
 Probe tools/smoke/d1231_make_now.gd.
+
+## D1232 — Make now costs three times as much (19 Dec 2026)
+The owner: "the Make now price is too low, make it ×3". PriorityRules.instant_price (Make now, and Instant for any
+good) times INSTANT_PRICE_X = 3, coins and kokorozuke both: one matcha from the storehouse's tea leaves 13 coins and
+5 kokorozuke → 39 and 15.

@@ -222,6 +222,8 @@ static func normal_seconds(state: GameState, recipe: RecipeData, count: int) -> 
 ## INSTANT_KOKORO_MIN. (-1, -1): it can't be got on the farm (a fish, a forest find).
 const INSTANT_KOKORO_X: float = 3.0
 const INSTANT_KOKORO_MIN: int = 5
+## D1232 (the owner: "the Make now price is too low: make it ×3"): the whole price (coins and kokorozuke) times this.
+const INSTANT_PRICE_X: int = 3
 
 
 static func instant_price(state: GameState, item: String, n: int) -> Vector2i:
@@ -244,7 +246,7 @@ static func instant_price(state: GameState, item: String, n: int) -> Vector2i:
 		buy = buy_cost(state, item, n)
 	var coins: int = int(ceil((sec / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE + buy) * PREMIUM))
 	var kokoro: int = maxi(INSTANT_KOKORO_MIN, int(ceil(float(sec) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE * INSTANT_KOKORO_X)))
-	return Vector2i(maxi(1, coins), kokoro)
+	return Vector2i(maxi(1, coins) * INSTANT_PRICE_X, kokoro * INSTANT_PRICE_X)
 
 
 ## D1206: the coins of what would be bought to get `n` of a good from nothing: a crop's seeds, a workshop good's own
