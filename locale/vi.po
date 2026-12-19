@@ -1176,8 +1176,8 @@ msgstr "Khu đã dọn: %d/%d · đã mở: %d"
 msgid "Artisan"
 msgstr "Nghệ nhân"
 
-msgid "As many as your storehouse has what it takes for"
-msgstr "Nhiều nhất mà kho đủ nguyên liệu để làm"
+msgid "As many as your coins and kokorozuke allow"
+msgstr "Nhiều nhất mà xu và kokorozuke cho phép"
 
 msgid "Ashitaba herbs"
 msgstr "Rau ashitaba"
@@ -3104,6 +3104,9 @@ msgstr "Những người bạn đã gặp, sở thích của họ và cách gặ
 
 msgid "Everyone: you have talked with every customer!"
 msgstr "Tất cả: bạn đã trò chuyện với mọi khách!"
+
+msgid "Everything is in your storehouse."
+msgstr "Kho đã có đủ mọi thứ."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
@@ -7091,6 +7094,12 @@ msgstr "Ép tổ ong thành mật và sáp."
 
 msgid "Price"
 msgstr "Giá"
+
+msgid "Price ×2."
+msgstr "Giá ×2."
+
+msgid "Price ×3."
+msgstr "Giá ×3."
 
 msgid "Priorities"
 msgstr "Các ưu tiên"

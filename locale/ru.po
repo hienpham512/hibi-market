@@ -1176,8 +1176,8 @@ msgstr "Расчищено участков: %d/%d · открыто: %d"
 msgid "Artisan"
 msgstr "Ремесленник"
 
-msgid "As many as your storehouse has what it takes for"
-msgstr "Столько, на сколько хватает запасов на складе"
+msgid "As many as your coins and kokorozuke allow"
+msgstr "Сколько позволяют монеты и кокородзукэ"
 
 msgid "Ashitaba herbs"
 msgstr "Трава аситаба"
@@ -3104,6 +3104,9 @@ msgstr "Все, кого вы встретили, что им нравится �
 
 msgid "Everyone: you have talked with every customer!"
 msgstr "Все: вы поговорили с каждым покупателем!"
+
+msgid "Everything is in your storehouse."
+msgstr "Всё есть на складе."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Всё распродано! Заполните прилавки со склада."
@@ -7091,6 +7094,12 @@ msgstr "Отжимает соты в мёд и воск."
 
 msgid "Price"
 msgstr "Цена"
+
+msgid "Price ×2."
+msgstr "Цена ×2."
+
+msgid "Price ×3."
+msgstr "Цена ×3."
 
 msgid "Priorities"
 msgstr "Приоритеты"

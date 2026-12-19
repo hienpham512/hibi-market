@@ -1176,8 +1176,8 @@ msgstr "정리한 구역: %d/%d · 열림: %d"
 msgid "Artisan"
 msgstr "장인"
 
-msgid "As many as your storehouse has what it takes for"
-msgstr "창고 재료로 만들 수 있는 만큼"
+msgid "As many as your coins and kokorozuke allow"
+msgstr "동전과 마음씨로 가능한 만큼"
 
 msgid "Ashitaba herbs"
 msgstr "신선초"
@@ -3104,6 +3104,9 @@ msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
 
 msgid "Everyone: you have talked with every customer!"
 msgstr "모든 손님과 이야기했어요!"
+
+msgid "Everything is in your storehouse."
+msgstr "재료가 모두 창고에 있어요."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
@@ -7091,6 +7094,12 @@ msgstr "벌집을 짜서 꿀과 밀랍을 만들어요."
 
 msgid "Price"
 msgstr "가격"
+
+msgid "Price ×2."
+msgstr "가격 ×2."
+
+msgid "Price ×3."
+msgstr "가격 ×3."
 
 msgid "Priorities"
 msgstr "우선 목록"

@@ -128,21 +128,12 @@ func _fill() -> void:
 		count = mini(PriorityRules.MAX_COUNT, count + step)
 		_fill())
 	qty.add_child(more)
-	# D995 (the owner: "a max button next to the plus"): as many as the storehouse has what it takes for (up to the most)
-	var most: int = step
-	var c: int = step
-	while c <= PriorityRules.MAX_COUNT:
-		var enough: bool = true
-		var needs: Dictionary = PriorityRules.needs(recipe, c)
-		for k: Variant in needs:
-			enough = enough and game.count(StringName(String(k))) >= int(needs[k])
-		if not enough:
-			break
-		most = c
-		c += step
+	# D995 (the owner: "a max button next to the plus"); D1236 ("not by the ingredients only: by the coins and the night
+	# coins too"): the most the money allows, what is short made too
+	var most: int = maxi(step, PriorityRules.most_affordable(game, String(recipe.output), step))
 	var max_b: Button = UiStyle.button(tr("Max"), 12)
 	max_b.custom_minimum_size = Vector2(70, 40)
-	max_b.tooltip_text = tr("As many as your storehouse has what it takes for")
+	max_b.tooltip_text = tr("As many as your coins and kokorozuke allow")
 	max_b.disabled = most == count
 	max_b.pressed.connect(func() -> void:
 		count = most
@@ -153,7 +144,9 @@ func _fill() -> void:
 	var need: Dictionary = PriorityRules.needs(recipe, count)
 	var uses := VBoxContainer.new()
 	uses.add_theme_constant_override(&"separation", 6)
-	uses.add_child(UiStyle.label(tr("It uses"), 10, Color(UiPanel.TEXT, 0.7)))
+	var uses_l: Label = UiStyle.label(tr("It uses"), 10, Color(UiPanel.TEXT, 0.7))
+	uses_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	uses.add_child(uses_l)
 	var tiles := HFlowContainer.new()
 	tiles.alignment = FlowContainer.ALIGNMENT_CENTER
 	tiles.add_theme_constant_override(&"h_separation", 18)
@@ -167,10 +160,12 @@ func _fill() -> void:
 	uses.add_child(tiles)
 	# D1039 (the owner: "this can be instant, counting the rush for the ingredients as well"): what is short is made too
 	var rush_short: bool = not have_all and PriorityRules.short_seconds(game, recipe, count) >= 0
-	if rush_short:
-		var note: Label = UiStyle.label(tr("What you don't have is made too, in the price."), 9, Color("ffd27a"))
-		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		uses.add_child(note)
+	# (D1236: ×2 with everything in the storehouse, ×3 when what is short is made too: said)
+	var note: Label = UiStyle.label(tr("What you don't have is made too, in the price.") + "  " + tr("Price ×3.") if not have_all
+		else tr("Everything is in your storehouse.") + "  " + tr("Price ×2."), 9, Color("ffd27a") if not have_all else UiStyle.GOOD.lightened(0.3))
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	uses.add_child(note)
 	_body.add_child(uses)
 	_body.add_child(_rule())
 	# the price

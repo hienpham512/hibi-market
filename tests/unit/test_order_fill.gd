@@ -76,3 +76,29 @@ func test_treasure_chest_opens() -> void:
 	assert_true(game.count(&"pearl") - pearls >= 2, "pearls")
 	game.free()
 	UtcClock.set_shared(null)
+
+
+## D1236 (the owner: "Make now: ×2 when the storehouse has the ingredients, ×3 when not; Max by the coins and the night
+## coins, not the ingredients only").
+func test_make_now_price_and_max() -> void:
+	_setup()
+	var rc: RecipeData = PriorityRules.recipe_for(game, "rope")
+	assert_true(rc != null, "rope is made at a workshop")
+	var need: Dictionary = PriorityRules.needs(rc, 1)
+	for k: Variant in need:
+		game.add_item(StringName(String(k)), -game.count(StringName(String(k))))
+	var short_p: Vector2i = PriorityRules.instant_price(game, "rope", 1)
+	for k: Variant in need:
+		game.add_item(StringName(String(k)), int(need[k]))
+	var have_p: Vector2i = PriorityRules.instant_price(game, "rope", 1)
+	assert_true(have_p.x < short_p.x, "cheaper with everything in the storehouse (×2 against ×3, and nothing to make first)")
+	game.coins = have_p.x * 3
+	game.kokorozuke = 100000
+	var most: int = PriorityRules.most_affordable(game, "rope")
+	assert_true(most >= 1, "at least one")
+	var p_most: Vector2i = PriorityRules.instant_price(game, "rope", most)
+	assert_true(p_most.x <= game.coins, "Max is affordable")
+	if most < PriorityRules.MAX_COUNT:
+		assert_true(PriorityRules.instant_price(game, "rope", most + 1).x > game.coins, "and one more is not")
+	game.free()
+	UtcClock.set_shared(null)

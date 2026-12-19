@@ -135,8 +135,18 @@ func _fill() -> void:
 			count = mini(most, count + st)
 			_fill())
 		qty.add_child(add)
+	# (D1236, the owner: "Max by the coins and the night coins"): as many as the money allows
+	var can: int = maxi(1, PriorityRules.most_affordable(game, item))
+	var max_b: Button = UiStyle.button(tr("Max"), 12)
+	max_b.custom_minimum_size = Vector2(70, 40)
+	max_b.tooltip_text = tr("As many as your coins and kokorozuke allow")
+	max_b.disabled = can == count
+	max_b.pressed.connect(func() -> void:
+		count = can
+		_fill())
+	qty.add_child(max_b)
 	_body.add_child(qty)
-	var note: Label = UiStyle.label(tr("The time it takes to grow and the seeds to buy are in the price."), 10, Color(UiPanel.TEXT, 0.7))
+	var note: Label = UiStyle.label(tr("The time it takes to grow and the seeds to buy are in the price.") + "  " + tr("Price ×3."), 10, Color(UiPanel.TEXT, 0.7))
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_body.add_child(note)
 	_body.add_child(_rule())

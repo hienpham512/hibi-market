@@ -1176,8 +1176,8 @@ msgstr "已清理区域：%d/%d ・ 已开放：%d"
 msgid "Artisan"
 msgstr "匠人"
 
-msgid "As many as your storehouse has what it takes for"
-msgstr "按仓库里的材料能做的最多数量"
+msgid "As many as your coins and kokorozuke allow"
+msgstr "铜钱和心付够做多少就做多少"
 
 msgid "Ashitaba herbs"
 msgstr "明日叶"
@@ -3104,6 +3104,9 @@ msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾
 
 msgid "Everyone: you have talked with every customer!"
 msgstr "所有顾客你都聊过了！"
+
+msgid "Everything is in your storehouse."
+msgstr "材料都在仓库里。"
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部卖光了！从仓库给摊位补货吧。"
@@ -7091,6 +7094,12 @@ msgstr "把蜂巢压成蜂蜜和蜂蜡。"
 
 msgid "Price"
 msgstr "价格"
+
+msgid "Price ×2."
+msgstr "价格×2。"
+
+msgid "Price ×3."
+msgstr "价格×3。"
 
 msgid "Priorities"
 msgstr "所有优先"

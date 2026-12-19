@@ -1176,8 +1176,8 @@ msgstr "整地済みの区域：%d/%d ・ 開放：%d"
 msgid "Artisan"
 msgstr "職人"
 
-msgid "As many as your storehouse has what it takes for"
-msgstr "倉庫の材料で作れるだけ"
+msgid "As many as your coins and kokorozuke allow"
+msgstr "銭と心付けで作れるだけ"
 
 msgid "Ashitaba herbs"
 msgstr "明日葉"
@@ -3104,6 +3104,9 @@ msgstr "出会ったお客さん、好きなもの、珍しいお客さんに会
 
 msgid "Everyone: you have talked with every customer!"
 msgstr "全員と話しました！"
+
+msgid "Everything is in your storehouse."
+msgstr "材料はすべて蔵にあります。"
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部売り切れ！蔵から店に品物を並べましょう。"
@@ -7091,6 +7094,12 @@ msgstr "ハチの巣を絞って蜜と蜜ろうにします。"
 
 msgid "Price"
 msgstr "お代"
+
+msgid "Price ×2."
+msgstr "お代×2。"
+
+msgid "Price ×3."
+msgstr "お代×3。"
 
 msgid "Priorities"
 msgstr "優先一覧"

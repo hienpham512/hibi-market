@@ -23,7 +23,7 @@ func _process(_d: float) -> bool:
 			if sc != null and String(sc.resource_path).get_file() in ["info_card.gd", "guide_card.gd", "story_scene.gd", "need_card.gd", "day_over_card.gd", "level_up_card.gd", "pack_pick.gd"]:
 				n.queue_free()
 	if frame == 300:
-		var rc = load("res://src/features/economy/priority_rules.gd").recipe_for(pl.play.game, "matcha")
+		var rc = load("res://src/features/economy/priority_rules.gd").recipe_for(pl.play.game, "rope")
 		load("res://src/ui/game/make_picker.gd").open(pl.play, pl.play.game, rc, func(_n: int, _s: int) -> void: pass, "Tea house")
 	if frame == 360:
 		root.get_viewport().get_texture().get_image().save_png(OUT + "make_now.png")

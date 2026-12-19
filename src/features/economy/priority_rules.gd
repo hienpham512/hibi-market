@@ -230,17 +230,23 @@ static func normal_seconds(state: GameState, recipe: RecipeData, count: int) -> 
 ## INSTANT_KOKORO_MIN. (-1, -1): it can't be got on the farm (a fish, a forest find).
 const INSTANT_KOKORO_X: float = 3.0
 const INSTANT_KOKORO_MIN: int = 5
-## D1232 (the owner: "the Make now price is too low: make it ×3"): the whole price (coins and kokorozuke) times this.
-const INSTANT_PRICE_X: int = 3
+## D1232 (the owner: "the Make now price is too low: make it ×3"), D1236 ("if the storehouse has the ingredients to
+## make it, price ×2; if not, ×3"): the whole price (coins and kokorozuke) times INSTANT_HAVE_X when every ingredient
+## is in the storehouse, else (or a good grown, not made) INSTANT_SHORT_X.
+const INSTANT_HAVE_X: int = 2
+const INSTANT_SHORT_X: int = 3
 
 
 static func instant_price(state: GameState, item: String, n: int) -> Vector2i:
 	var sec: int = 0
 	var buy: int = 0
+	var x: int = INSTANT_SHORT_X
 	var rc: RecipeData = recipe_for(state, item)
 	if rc != null:
 		sec = normal_seconds(state, rc, n)
 		var short: Dictionary = short_of(state, rc, n)
+		if short.is_empty():
+			x = INSTANT_HAVE_X
 		for k: Variant in short:
 			var ks: int = source_seconds(state, String(k), int(short[k]))
 			if ks < 0:
@@ -254,7 +260,22 @@ static func instant_price(state: GameState, item: String, n: int) -> Vector2i:
 		buy = buy_cost(state, item, n)
 	var coins: int = int(ceil((sec / 60.0 * MarketRules.RUSH_COINS_PER_MINUTE + buy) * PREMIUM))
 	var kokoro: int = maxi(INSTANT_KOKORO_MIN, int(ceil(float(sec) / MarketRules.RUSH_SECONDS_PER_KOKOROZUKE * INSTANT_KOKORO_X)))
-	return Vector2i(maxi(1, coins) * INSTANT_PRICE_X, kokoro * INSTANT_PRICE_X)
+	return Vector2i(maxi(1, coins) * x, kokoro * x)
+
+
+## D1236 (the owner: "Make now's Max must not depend on the ingredients only, also on the coins and the night coins"):
+## the most of `item` the player can make now (in steps of `step`, up to MAX_COUNT): what the storehouse lacks is made
+## too, so the limit is what the price allows; 0 when not even one.
+static func most_affordable(state: GameState, item: String, step: int = 1) -> int:
+	var best: int = 0
+	var c: int = maxi(1, step)
+	while c <= MAX_COUNT:
+		var p: Vector2i = instant_price(state, item, c)
+		if p.x < 0 or state.coins < p.x or state.kokorozuke < p.y:
+			break
+		best = c
+		c += maxi(1, step)
+	return best
 
 
 ## D1206: the coins of what would be bought to get `n` of a good from nothing: a crop's seeds, a workshop good's own

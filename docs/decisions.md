@@ -12379,3 +12379,13 @@ as MakePicker: the good large in a ring, Make now, its name, where it comes from
 animals) and "ready in your storehouse at once"; How many (− n + +5 +10); "the time it takes to grow and the seeds
 to buy are in the price"; one price panel; one "Make n now". The tabs' notes say Make now. "plots" was untranslated
 in every language: done. Probe tools/smoke/d1235_grow_make_now.gd.
+
+## D1236 — Make now: ×2 when the storehouse has it all, ×3 when not; Max by the money (19 Dec 2026)
+The owner (the Rope's Make now: Max stopped at what the bamboo covered): "Make now's Max must not depend on the
+ingredients or recipes only, but on the coins and night coins too; if the stock has the ingredients to make it,
+price ×2; if not, ×3". PriorityRules.instant_price: ×INSTANT_HAVE_X (2) with every ingredient in the storehouse,
+×INSTANT_SHORT_X (3) when some must be grown or made first, or for a good that is grown (D1232's ×3 replaced).
+PriorityRules.most_affordable: the most the coins and kokorozuke pay for, what is short made too: Max in both
+windows (the crops', orchard's and animals' window has a Max now too). The windows say which price applies
+("Everything is in your storehouse. Price ×2." / "What you don't have is made too… Price ×3."); "It uses" centred.
+Test test_make_now_price_and_max.

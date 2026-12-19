@@ -1176,8 +1176,8 @@ msgstr "Freigeräumte Gebiete: %d/%d · offen: %d"
 msgid "Artisan"
 msgstr "Kunsthandwerker"
 
-msgid "As many as your storehouse has what it takes for"
-msgstr "So viele, wie dein Lager Zutaten hat"
+msgid "As many as your coins and kokorozuke allow"
+msgstr "So viele, wie Münzen und Kokorozuke reichen"
 
 msgid "Ashitaba herbs"
 msgstr "Ashitaba-Kräuter"
@@ -3104,6 +3104,9 @@ msgstr "Alle, die du getroffen hast, was sie mögen und wie du die seltenen trif
 
 msgid "Everyone: you have talked with every customer!"
 msgstr "Alle: Du hast mit jedem Kunden gesprochen!"
+
+msgid "Everything is in your storehouse."
+msgstr "Alles ist im Lager."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Alles ausverkauft! Fülle deine Stände aus dem Lagerhaus."
@@ -7091,6 +7094,12 @@ msgstr "Presst Waben zu Honig und Wachs."
 
 msgid "Price"
 msgstr "Preis"
+
+msgid "Price ×2."
+msgstr "Preis ×2."
+
+msgid "Price ×3."
+msgstr "Preis ×3."
 
 msgid "Priorities"
 msgstr "Vorränge"
