@@ -11847,3 +11847,17 @@ and filled their hearts"; and "wrong icon (the banana plant): when a model chang
 - Icons: tools/ui/stale_icons.py lists pictures older than their model (by commit); 46 were (the banana plant after
   D1100, farm buildings, town shops), re-rendered with tools/capture_icons.sh.
 Probe tools/smoke/d1184_chat.gd (test copy, a copy of the owner's save): shots of the chat and the page.
+
+## D1185 — Your places: shrines and temples, homes; the upgrade guide starts with Your places; lines start in front of the seller (19 Dec 2026)
+The owner: "this should add Your places first" (the Upgrade 5 times guide); "the shrines, temples… every place that
+can be upgraded should be in Your places too"; "the customers line up in front of the staff; with no staff in front of
+the store, as now, so the models don't overlap".
+- Your places: a Shrines and temples tab (each guardian: its picture, name, level, next level or the top, smashed;
+  a click opens its window on Protection, the camera on it) and a Homes tab (level, residents, next level; a click
+  opens its card with the Upgrade tab).
+- A shrine's or the temple's upgrade records "upgrade" (it counts for the upgrade goals, as a shop's).
+- The upgrade_any guide's first button: Your places.
+- MarketVisitors.queue_spot: while a seller is shown at a shop (GamePlay sets the slot's seller_at each view tick, the
+  first seller on their shift), its line starts BEFORE_SELLER (0.85 m) in front of them, facing them; with none, at
+  the counter as before.
+Probe tools/smoke/d1185_places_line.gd (test copy, a copy of the owner's save): the tabs and a line at a seller.

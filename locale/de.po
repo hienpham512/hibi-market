@@ -5934,6 +5934,9 @@ msgstr "Kein Futter? Mach es in der Futtermühle oder kauf es in Tamas Hofladen.
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Kein Obst unterwegs: pflanze zuerst Bäume im Obstgarten."
 
+msgid "No homes yet: build one in the market (Build, Homes)."
+msgstr "Noch keine Häuser: Bau eins auf dem Markt (Bauen, Häuser)."
+
 msgid "No job"
 msgstr "Keine Arbeit"
 
@@ -7964,6 +7967,9 @@ msgstr "Schreinhüter"
 
 msgid "Shrines"
 msgstr "Schreine"
+
+msgid "Shrines and temples"
+msgstr "Schreine und Tempel"
 
 msgid "Shun"
 msgstr "Shun"

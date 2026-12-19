@@ -503,7 +503,16 @@ func _join_line(slot: BuildingSlot) -> Array[Dictionary]:
 
 
 ## Where the i-th in a place's line stands: the counter's spot, then back along its front.
+## D1185 (the owner: "the customers line up in front of the staff; with no staff in front of the store, as now, so the
+## models don't overlap"): a seller at work there (GamePlay sets the slot's "seller_at" while one is shown) heads the
+## line: it starts a step in front of them.
+const BEFORE_SELLER: float = 0.85
+
+
 func queue_spot(slot: BuildingSlot, i: int) -> Vector3:
+	if slot.has_meta(&"seller_at"):
+		var s: Vector3 = slot.get_meta(&"seller_at")
+		return _outside(slot, s + slot.front() * BEFORE_SELLER) + slot.front() * (QUEUE_GAP * i)
 	return _outside(slot, slot.buy_spot(slot.level)) + slot.front() * (QUEUE_GAP * i)
 
 

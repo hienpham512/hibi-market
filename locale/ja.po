@@ -5934,6 +5934,9 @@ msgstr "えさがない？飼料小屋で作るか、珠の農具屋で買いま
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "実りかけの果物はありません。まず果樹園に木を植えましょう。"
 
+msgid "No homes yet: build one in the market (Build, Homes)."
+msgstr "まだ家がありません：市場に建てましょう（建てる、家）。"
+
 msgid "No job"
 msgstr "仕事なし"
 
@@ -7964,6 +7967,9 @@ msgstr "社守"
 
 msgid "Shrines"
 msgstr "社"
+
+msgid "Shrines and temples"
+msgstr "神社とお寺"
 
 msgid "Shun"
 msgstr "俊"

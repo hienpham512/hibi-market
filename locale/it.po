@@ -5934,6 +5934,9 @@ msgstr "Niente mangime? Fallo al mulino o compralo da Tama."
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Nessun frutto in arrivo: pianta prima alberi nel frutteto."
 
+msgid "No homes yet: build one in the market (Build, Homes)."
+msgstr "Ancora nessuna casa: costruiscine una al mercato (Costruisci, Case)."
+
 msgid "No job"
 msgstr "Nessun lavoro"
 
@@ -7964,6 +7967,9 @@ msgstr "Custode del santuario"
 
 msgid "Shrines"
 msgstr "Santuari"
+
+msgid "Shrines and temples"
+msgstr "Santuari e templi"
 
 msgid "Shun"
 msgstr "Shun"

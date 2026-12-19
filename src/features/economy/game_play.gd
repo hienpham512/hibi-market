@@ -5091,7 +5091,71 @@ func open_places_list(at_tab: int = 0) -> void:
 	w.tabs.append(["shop", tr("Shops"), _fill_places_shops])
 	w.tabs.append(["egg", tr("Animal pens"), func(win: CatalogWindow) -> void: _fill_places_farm(win, true)])
 	w.tabs.append(["star", tr("Factories"), func(win: CatalogWindow) -> void: _fill_places_farm(win, false)])
+	# D1185 (the owner: "the shrines, the temples… every place that can be upgraded should be in Your places too")
+	w.tabs.append(["bell", tr("Shrines and temples"), _fill_places_shrines])
+	w.tabs.append(["home", tr("Homes"), _fill_places_homes])
 	open_window(w)
+
+
+## D1185: each shrine, the temple and the Jizō: its level, its upgrade (or the top level); a click opens its window on
+## its Protection tab (its level and upgrade), the camera on it.
+func _fill_places_shrines(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to open it")
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	var any: bool = false
+	for e: Dictionary in GiantRules.placed_defences(game):
+		var def: DefenceData = e.def
+		if not def.guardian:
+			continue
+		any = true
+		var uid: String = String(e.uid)
+		var lv: int = int(e.level)
+		var at: Vector2 = e.at
+		var sub: String = (tr("Highest level") if lv >= 3 else tr("Upgrade to Lv%d") % (lv + 1)) \
+			+ ("  ·  " + tr("Smashed: repair it to guard again.") if game.damaged.has(uid) else "")
+		w.card(_guardian_icon(uid), _shrine_name(uid) + "  ·  " + tr("Lv %d") % lv, sub, true, func() -> void:
+			_open_from = w
+			if market != null:
+				market.camera.target_position = Vector3(at.x, market.camera.target_position.y, at.y)
+			open_temple("", false, uid)
+			if is_instance_valid(_window):
+				_window.show_tab(2), UiStyle.GOOD if lv >= 3 else Color("ffd27a"))
+	if not any:
+		w.note(tr("No shrine or temple yet: build one in the market (Decorations, Services)."))
+
+
+## The picture of a placed shrine or temple (its catalogue picture).
+func _guardian_icon(uid: String) -> String:
+	for mp: Variant in game.market_pieces:
+		if String((mp as Dictionary).get("uid", "")) == uid:
+			var id: String = String((mp as Dictionary).get("id", ""))
+			return "catalog_" + id.trim_prefix("decor_")
+	return "bell"
+
+
+## D1185: each home: its level, its residents; a click opens its card (its residents, its upgrade).
+func _fill_places_homes(w: CatalogWindow) -> void:
+	w.click_hint = tr("Click to open it")
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.layout == null:
+		return
+	var any: bool = false
+	for slot: BuildingSlot in market.layout.buildings:
+		var t: TownBuildingData = game.lot_type(slot.id)
+		if t == null or t.kind != TownBuildingData.Kind.HOME:
+			continue
+		any = true
+		var target: BuildingSlot = slot
+		var room: int = t.residents_at(slot.level)
+		var top: bool = slot.level >= slot.levels.size()
+		w.card("town_" + String(t.id), tr(t.display_name) + "  ·  " + tr("Lv %d") % slot.level,
+			tr("Residents") + "  %d/%d" % [_home_residents(slot).size(), room] + ("" if top else "  ·  " + tr("Upgrade to Lv%d") % (slot.level + 1)),
+			true, func() -> void:
+				_open_from = w
+				market.camera.target_position = target.position
+				open_home_info(target, market), Color("ffd27a"))
+	if not any:
+		w.note(tr("No homes yet: build one in the market (Build, Homes)."))
 
 
 func _fill_places_shops(w: CatalogWindow) -> void:
@@ -13115,6 +13179,18 @@ func _show_sellers(market: MarketBase) -> void:
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
 		_name_plate(c, String(who), data.height_m * tall_k)  # (D423; D714: the plate follows the float itself)
 		_seller_nodes[who] = c
+	# (D1185: a shop's line starts in front of a seller at work there now: the first one seen on their shift)
+	for slot: BuildingSlot in market.layout.buildings:
+		var head: Vector3 = Vector3.INF
+		for who: Variant in _seller_nodes:
+			var sc := _seller_nodes[who] as MarketCharacter
+			if is_instance_valid(sc) and String(sc.get_meta(&"store", "")) == "store:" + String(slot.id) and sc.visible:
+				head = sc.position
+				break
+		if head != Vector3.INF:
+			slot.set_meta(&"seller_at", Vector3(head.x, 0.0, head.z))
+		elif slot.has_meta(&"seller_at"):
+			slot.remove_meta(&"seller_at")
 
 
 ## D954: a building's own box (in its local space): its model's meshes only, not what the game hangs on it (the name
@@ -14817,6 +14893,10 @@ func _task_go_list(t: Dictionary) -> Array:
 						return
 				open_land_sale(false)])  # (the whole field is yours: Land for sale, Place plots)
 		"upgrade_any":  # (D784: each of the player's shops still below its top level, its Upgrade tab; none: the market shop)
+			# (D1185, the owner: "Your places first": every place to upgrade in one window)
+			goes.append([tr("Your places"), "home", func() -> void:
+				close_window()
+				open_places_list()])
 			if market != null and market.layout != null:
 				for slot: BuildingSlot in market.layout.buildings:
 					var ut: TownBuildingData = game.lot_type(slot.id)

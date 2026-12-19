@@ -5934,6 +5934,9 @@ msgstr "Pas de nourriture ? Faites-en au moulin ou achetez-en chez Tama."
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Aucun fruit en route : plantez d'abord des arbres au verger."
 
+msgid "No homes yet: build one in the market (Build, Homes)."
+msgstr "Pas encore de maison : construisez-en une au marché (Construire, Maisons)."
+
 msgid "No job"
 msgstr "Sans travail"
 
@@ -7964,6 +7967,9 @@ msgstr "Gardien du sanctuaire"
 
 msgid "Shrines"
 msgstr "Sanctuaires"
+
+msgid "Shrines and temples"
+msgstr "Sanctuaires et temples"
 
 msgid "Shun"
 msgstr "Shun"

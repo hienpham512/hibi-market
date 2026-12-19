@@ -5934,6 +5934,9 @@ msgstr "Hết thức ăn? Làm ở cối xay thức ăn, hoặc mua ở cửa h�
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Chưa có quả nào đang ra: hãy trồng cây trong vườn trước."
 
+msgid "No homes yet: build one in the market (Build, Homes)."
+msgstr "Chưa có nhà nào: hãy xây một ngôi nhà ở chợ (Xây dựng, Nhà)."
+
 msgid "No job"
 msgstr "Chưa có việc"
 
@@ -7964,6 +7967,9 @@ msgstr "Người giữ miếu"
 
 msgid "Shrines"
 msgstr "Đền"
+
+msgid "Shrines and temples"
+msgstr "Miếu và chùa"
 
 msgid "Shun"
 msgstr "Shun"

@@ -5934,6 +5934,9 @@ msgstr "Нет корма? Сделайте его на кормовой мел�
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Плодов пока нет: сначала посадите деревья в саду."
 
+msgid "No homes yet: build one in the market (Build, Homes)."
+msgstr "Пока нет домов: постройте дом на рынке (Строить, Дома)."
+
 msgid "No job"
 msgstr "Без работы"
 
@@ -7964,6 +7967,9 @@ msgstr "Хранитель святилища"
 
 msgid "Shrines"
 msgstr "Святилища"
+
+msgid "Shrines and temples"
+msgstr "Святилища и храмы"
 
 msgid "Shun"
 msgstr "Сюн"

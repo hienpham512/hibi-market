@@ -560,6 +560,7 @@ func _shrine_upgrade(r: BackendRequest) -> BackendResult:
 	for k2: Variant in items:
 		game.add_item(StringName(String(k2)), -int(items[k2]))
 	game.shrine_levels[uid] = lv + 1
+	game.record(&"upgrade")  # (D1185: a shrine's or the temple's level counts as an upgrade, as a shop's)
 	game.notify()
 	return BackendResult.accept("", {"uid": uid, "level": lv + 1, "coins": coins, "items": items})
 
