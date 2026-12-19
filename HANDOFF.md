@@ -1,5 +1,21 @@
 # HANDOFF — start here
 
+## 19 Dec, evening (D1211–D1220, same branch, not merged or pushed)
+- Customers reworked (D1220): talked for good (MarketRules.talked; the island's customers too, MarketRules.profile_of);
+  a speech bubble over everyone never talked with, then their order or wish; Toolkit → Customers (talked with / not
+  yet); Orders → Customers' orders (Take, Not now, search) and Pause order takers in Taken orders; hearts full for
+  good at ten (no reset, no loss for a full one, older saves restored); the collection counts full hearts only, a heart
+  by collected names; a one-time gift from their profile on HeartGiftCard. Talked customers marked (D1214).
+- Shops: with the switch on, the seller drops a sold-out good (none to spare, priority or sale alike) for another or
+  off the list, and brings it back when restocked (D1215, D1218).
+- Helpers: order keepers prepare told orders not taken yet (D1214).
+- Fixes: no willows in the market (D1213); every action saved within a second (D1216: a claimed pack can't come back);
+  the level-up card no longer reopens (D1217); notifications grow to their words and pictures (D1219); full-screen
+  views not shrunk by ModalFit (D1212).
+- Open: the owner says the thief's and giant's reward cards "can't close, only open"; a probe (d1220_reward_close)
+  closed both with ✕: waiting on a screenshot.
+- Checks: 528 tests; probes tools/smoke/d1213_*–d1220_*.
+
 ## 19 Dec (D1182–D1210, branch `feature/market-events`, not merged or pushed)
 - Events: thieves and giants from Town level 3 (D1182); a week of giants, each once in 7 nights, one quiet night
   (D1191); a night reopens after an undecided visit (D1195); no thief while a giant visits; clickable held notices
