@@ -13,6 +13,8 @@ signal closed
 const COLOUR: Color = Color(1.0, 0.6, 0.42)  # (a thief's bag: warm red-orange, as the packs have their colours)
 
 var thief_name: String = ""
+## D1186 (the owner: "this should show the thief's avatar"): the caught thief's face (null: none).
+var face: Texture2D
 ## Where it waits if closed unopened ("" none: opened from the post itself).
 var waits_at: String = ""
 ## func() -> BackendResult: opens the bag (thief_bag_open); its data.got as the reward card reads it.
@@ -65,6 +67,14 @@ func _ready() -> void:
 	head.add_theme_color_override(&"font_color", COLOUR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_col.add_child(head)
+	if face != null:
+		var who := TextureRect.new()
+		who.texture = face
+		who.custom_minimum_size = Vector2(96, 96)
+		who.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		who.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		who.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_col.add_child(who)
 	_pic = TextureRect.new()
 	_pic.texture = Icons.best("bundle")
 	_pic.custom_minimum_size = Vector2(88, 88)

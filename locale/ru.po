@@ -9069,6 +9069,9 @@ msgstr "Храмовый колокол"
 msgid "The temple gate"
 msgstr "Ворота храма"
 
+msgid "The thief has gone."
+msgstr "Вор уже ушёл."
+
 msgid "The thief's bag"
 msgstr "Мешок вора"
 

@@ -9069,6 +9069,9 @@ msgstr "절의 종"
 msgid "The temple gate"
 msgstr "절의 문"
 
+msgid "The thief has gone."
+msgstr "도둑은 이미 사라졌어요."
+
 msgid "The thief's bag"
 msgstr "도둑의 자루"
 

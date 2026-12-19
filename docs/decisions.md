@@ -11861,3 +11861,20 @@ the store, as now, so the models don't overlap".
   first seller on their shift), its line starts BEFORE_SELLER (0.85 m) in front of them, facing them; with none, at
   the counter as before.
 Probe tools/smoke/d1185_places_line.gd (test copy, a copy of the owner's save): the tabs and a line at a seller.
+
+## D1186 — The thief's notice lets go when it gets away; the chat's stage lit and framed on its own; shrines' rings on hover behind trees; the thief's face on its bag (19 Dec 2026)
+The owner: "the notice says a thief is stealing, I click and don't see him (I was at the market)"; "the customer is too
+big in the chat, and the map behind blinks when it opens"; "hovering the shrine, the Jizō doesn't show the ring like
+the temple"; "the bag card should show the thief's avatar".
+- A trace on the owner's save: the held notice stayed ~12 s after the thief got away (phase AWAY never let it go); a
+  click then found nobody. ThiefEvent._set_phase lets it go on AWAY too; a click on a notice with no thief left says
+  "The thief has gone." and closes it.
+- CustomerChat: its DayLighting set the game's global shader values (night glow, shadow fill) to a fixed day every
+  frame against the world's: the blinking. The stage has its own plain lights now. Framed by how big the character is
+  drawn (listed height × its own scale and its model's, plus its float), the camera set by transform (it was aimed
+  before the stage was in the tree); an animated body's box doesn't follow its skeleton, so meshes can't measure it.
+- Hovering: the ring is looked up whenever the mouse moves (it only changed with the hover target, and shrines are no
+  hover target); the piece under the mouse, else a guardian whose column (1.2 m round its middle, 3 m tall) the ray
+  passes, so a cherry tree in front doesn't hide it.
+- ThiefBagCard.face: the caught thief's portrait over the bag.
+Probes tools/smoke/d1186_*.gd (test copy, a copy of the owner's save).

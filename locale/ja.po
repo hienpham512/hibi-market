@@ -9069,6 +9069,9 @@ msgstr "お寺の鐘"
 msgid "The temple gate"
 msgstr "お寺の門"
 
+msgid "The thief has gone."
+msgstr "泥棒はもういません。"
+
 msgid "The thief's bag"
 msgstr "泥棒の袋"
 

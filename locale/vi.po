@@ -9069,6 +9069,9 @@ msgstr "Chuông chùa"
 msgid "The temple gate"
 msgstr "Cổng chùa"
 
+msgid "The thief has gone."
+msgstr "Tên trộm đã đi mất rồi."
+
 msgid "The thief's bag"
 msgstr "Túi của kẻ trộm"
 

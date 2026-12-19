@@ -9069,6 +9069,9 @@ msgstr "寺院的钟"
 msgid "The temple gate"
 msgstr "寺庙山门"
 
+msgid "The thief has gone."
+msgstr "小偷已经走了。"
+
 msgid "The thief's bag"
 msgstr "小偷的袋子"
 

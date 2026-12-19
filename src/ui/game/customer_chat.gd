@@ -32,7 +32,8 @@ var _typing: float = 0.0
 var _mouth_t: float = 0.0
 var _mouth_open: bool = false
 var _face_after: int = MarketCharacter.FaceExpression.HAPPY
-var _lighting: DayLighting
+var _cam: Camera3D
+var _vp: SubViewport
 
 
 func _ready() -> void:
@@ -130,34 +131,35 @@ func _stage() -> Control:
 	vp.transparent_bg = true
 	vp.msaa_3d = Viewport.MSAA_4X
 	box.add_child(vp)
+	_vp = vp
+	# (D1186, the owner: "the map behind blinks when this opens": a DayLighting here set the game's global light values
+	# (night glow, shadow fill) to its fixed day every frame, against the world's own: the stage has plain lights of its
+	# own now, and touches nothing outside)
 	var world := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_CLEAR_COLOR
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.86, 0.84, 0.92)
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	world.environment = env
 	vp.add_child(world)
 	var sun := DirectionalLight3D.new()
 	sun.shadow_enabled = false
+	sun.light_color = Color(1.0, 0.94, 0.84)
+	sun.light_energy = 1.1
+	sun.rotation_degrees = Vector3(-38.0, 28.0, 0.0)
 	vp.add_child(sun)
-	_lighting = DayLighting.new()
-	_lighting.sun = sun
-	_lighting.environment = world
-	_lighting.fixed_hour = 10.5
-	_lighting.camera_yaw = MarketCamera.DEFAULT_YAW + deg_to_rad(20.0)
-	vp.add_child(_lighting)
 	var h: float = data.height_m if data != null else 1.3
-	var cam := Camera3D.new()
-	cam.fov = 30.0
-	cam.current = true
-	cam.position = Vector3(0.0, h * 0.62, h * 3.1)
-	vp.add_child(cam)
-	cam.look_at(Vector3(0.0, h * 0.5, 0.0))
+	_cam = Camera3D.new()
+	_cam.fov = 30.0
+	_cam.current = true
+	vp.add_child(_cam)
+	_frame(Vector3(0.0, h * 0.5, 0.0), h * 0.5)
 	if data != null and data.model != null:
 		_actor = MarketCharacter.new()
 		_actor.model_scene = data.model
 		_actor.colour_texture = data.colour_texture
-		_actor.lighting = _lighting
 		_actor.pause_seconds = 9999.0
 		_actor.shadow_size = 0.0
 		_actor.still_face = data.still_face
@@ -167,8 +169,29 @@ func _stage() -> Control:
 		_actor.face_point = Vector3(0.0, 0.0, 5.0)
 		if not data.effects.is_empty():
 			_actor.add_child(SpiritEffects.from_data(data))
-	_lighting.apply_now.call_deferred()
+		_fit_later.call_deferred()
 	return box
+
+
+## The camera on a ball of this radius round `centre`, from the front, a little above (set as a transform: it works
+## before the stage is in the tree).
+func _frame(centre: Vector3, radius: float) -> void:
+	var dist: float = radius / tan(deg_to_rad(_cam.fov * 0.5)) * 1.12
+	var at: Vector3 = centre + Vector3(0.0, radius * 0.18, dist)
+	_cam.transform = Transform3D(Basis(), at).looking_at(centre, Vector3.UP)
+
+
+## D1186 (the owner: "the customer is too big in the chat"): framed by how big the character is drawn: its listed
+## height and float, times the scale the character gives itself (a spirit can be drawn far bigger than its listed
+## height). An animated body's box doesn't follow its skeleton, so it can't be measured from the meshes.
+func _fit_later() -> void:
+	await get_tree().process_frame
+	if _actor == null or not is_instance_valid(_actor) or data == null:
+		return
+	var k: float = _actor.scale.y * (_actor.model.scale.y if _actor.model != null else 1.0)
+	var tall: float = data.height_m * k
+	var lift: float = maxf(0.0, _actor.float_height) * _actor.scale.y
+	_frame(Vector3(0.0, lift + tall * 0.5, 0.0), tall * 0.5 + lift * 0.15)
 
 
 ## The next line (or, the words still coming, all of them at once); after the last, Close.

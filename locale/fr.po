@@ -9069,6 +9069,9 @@ msgstr "La cloche du temple"
 msgid "The temple gate"
 msgstr "La porte du temple"
 
+msgid "The thief has gone."
+msgstr "Le voleur est parti."
+
 msgid "The thief's bag"
 msgstr "Le sac du voleur"
 

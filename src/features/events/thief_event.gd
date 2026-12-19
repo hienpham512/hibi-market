@@ -367,8 +367,10 @@ func _set_phase(p: Phase) -> void:
 	_phase_time = 0.0
 	if _glow != null and is_instance_valid(_glow) and p != Phase.CHASE:
 		_glow.visible = false  # (D1183: caught or gone: no more glow)
-	if (p == Phase.NONE or p == Phase.CAUGHT) and play != null and play.hud != null:
-		play.hud.release_toast()  # (D1172: caught or gone: its notice lets go)
+	# (D1172: caught or gone: its notice lets go; D1186, the owner: "the notice says a thief is stealing, I click and
+	# don't see him": it stayed up ~12 s after the thief got away (AWAY): now it lets go then too)
+	if (p == Phase.NONE or p == Phase.CAUGHT or p == Phase.AWAY) and play != null and play.hud != null:
+		play.hud.release_toast()
 
 
 ## Every frame: the approach, the theft, running from street to street, the meter and the alarm.
@@ -787,7 +789,9 @@ func _make_glow(c: MarketCharacter, height: float) -> Node3D:
 ## D1123: the notice clicked: to the market (the thief is shown there on arrival and the camera finds it), or the
 ## camera to it when already there.
 func _go_to_thief() -> void:
-	if play.game.thief.is_empty():
+	if play.game.thief.is_empty() or (play.places.current == &"market" and thief == null and int(play.game.thief.get("until", 0)) <= 0):
+		play.hud.release_toast()  # (D1186: nothing left to see: say so, and the notice goes)
+		play.hud.toast(tr("The thief has gone."))
 		return
 	if play.places.current != &"market":
 		_focus_on_spawn = true

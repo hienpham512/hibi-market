@@ -1892,12 +1892,44 @@ func _ray_hits(node: Node3D, from: Vector3, dir: Vector3) -> float:
 
 ## D1183 (the owner: "when hovering the guard post, the shrine, the temple, show its ring"): the hovered market
 ## piece's uid to the guards' and the giant's rings.
+var _ring_mouse: Vector2 = Vector2(-1, -1)
+
+
+## D1186: is this placed piece a shrine, the temple, a Jizō or a rope gate (a ring of its own)?
+func _is_guardian(uid: String) -> bool:
+	if uid.is_empty():
+		return false
+	for e: Dictionary in GiantRules.placed_defences(game):
+		if String(e.uid) == uid and ((e.def as DefenceData).guardian or (e.def as DefenceData).keep_out):
+			return true
+	return false
+
+
 func _ring_hover(p: PlaceBase, target: Node3D) -> void:
 	var uid: String = ""
 	if p is MarketBase and target != null:
 		var i: int = p.piece_nodes.find(target)
 		if i >= 0 and i < p.layout.pieces.size() and p.layout.pieces[i].has_meta(&"uid"):
 			uid = String(p.layout.pieces[i].get_meta(&"uid"))
+	if uid.is_empty() and p is MarketBase and held.is_empty():
+		# (D1186, the owner: "hovering the shrine, the Jizō doesn't show its ring like the temple": they are no hover
+		# target of their own (a click by their front opens them): the piece under the mouse itself)
+		var hit: Dictionary = _object_under(p, _mouse)
+		if String(hit.get("type", "")) == "piece" and hit.get("piece") != null and (hit.piece as PlacePiece).has_meta(&"uid"):
+			uid = String((hit.piece as PlacePiece).get_meta(&"uid"))
+		var cam: Camera3D = p.get_viewport().get_camera_3d()
+		if cam != null and not _is_guardian(uid):  # (a tree or a roof in front of it: the ray through its own column)
+			var from: Vector3 = cam.project_ray_origin(_mouse)
+			var to: Vector3 = from + cam.project_ray_normal(_mouse) * 500.0
+			for e: Dictionary in GiantRules.placed_defences(game):
+				if not ((e.def as DefenceData).guardian or (e.def as DefenceData).keep_out):
+					continue
+				var half: float = 1.2
+				var mid := Vector3((e.at as Vector2).x, 0.0, (e.at as Vector2).y)
+				var pts: PackedVector3Array = Geometry3D.get_closest_points_between_segments(from, to, mid, mid + Vector3.UP * 3.0)
+				if pts[0].distance_to(pts[1]) <= half:
+					uid = String(e.uid)
+					break
 	var ev: Node = get_node_or_null(^"ThiefEvent")
 	var patrol: Variant = ev.get(&"patrol") if ev != null else null
 	if patrol != null and String((patrol as Object).get(&"hover_uid")) != uid:
@@ -1920,6 +1952,9 @@ func _update_hover(delta: float) -> void:
 	var target: Node3D = _hover_target(p, _mouse) if p != null else null
 	if target != null and not is_instance_valid(target):
 		target = null  # (D569: a building rebuilt by an upgrade under the mouse: the old one is gone)
+	if _mouse != _ring_mouse or target != _hover_node:  # (D1186: each time the mouse moves, not only on a new target)
+		_ring_mouse = _mouse
+		_ring_hover(p, target)
 	if target == _hover_node:
 		return
 	# (D602, the owner's log: picking up a lost item while walking freed it between the checks above and here: never
@@ -1930,7 +1965,6 @@ func _update_hover(delta: float) -> void:
 	_hover_node = target
 	_set_glow(target, true)
 	_tool_hint(p, target, true)
-	_ring_hover(p, target)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if target != null else Input.CURSOR_ARROW)
 	hud.world_tip(_hover_words(p, target))
 
@@ -19093,6 +19127,11 @@ func open_thief_bag(bag_id: String, thief_name: String, waits_at: String) -> voi
 	var card: CanvasLayer = (load("res://src/ui/game/thief_bag_card.gd") as GDScript).new()
 	card.set(&"thief_name", thief_name)
 	card.set(&"waits_at", waits_at)
+	for b: Variant in game.thief_bags:  # (D1186: the thief's face on it)
+		if String((b as Dictionary).get("id", "")) == bag_id:
+			var k: ThiefData = ThiefRules.kind_of(String((b as Dictionary).get("kind", "")))
+			if k != null:
+				card.set(&"face", CustomerBook.portrait(k.character))
 	card.set(&"opener", func() -> BackendResult:
 		var r: BackendResult = await ask(&"thief_bag_open", {"id": bag_id})
 		if r.accepted:

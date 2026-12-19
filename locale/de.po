@@ -9069,6 +9069,9 @@ msgstr "Die Tempelglocke"
 msgid "The temple gate"
 msgstr "Das Tempeltor"
 
+msgid "The thief has gone."
+msgstr "Der Dieb ist weg."
+
 msgid "The thief's bag"
 msgstr "Der Beutel des Diebs"
 
