@@ -986,6 +986,15 @@ static func _ints(d: Variant) -> Dictionary:
 	return out
 
 
+## D1216: a save within SAVE_SOON seconds (a player's action: never lost to a quit before the 20 s autosave); at most
+## one save a SAVE_SOON however many actions.
+const SAVE_SOON: float = 1.0
+
+
+func save_soon() -> void:
+	_save_in = minf(_save_in, SAVE_SOON)
+
+
 func save_game() -> void:
 	if not saving:  # (D1135: a dry-run copy, a test, a probe: never written over the player's save)
 		return

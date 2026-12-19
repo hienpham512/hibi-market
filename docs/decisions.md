@@ -12182,3 +12182,10 @@ The owner: "the seller, when allowed to change the list, always fills the shop's
   storehouse has one, else dropped; an empty place is filled first with a dropped good back in the storehouse, else the
   dearest good of the kind it has (as D705). The player's own Setup resets the list (and what was dropped).
 Test test_seller_drops_and_brings_back.
+
+## D1216 — What the player does is saved within a second (19 Dec 2026)
+The owner: "chapter 12: after collecting the pack reward and opening it, then quitting, it opens the reward pack
+again". The rules had marked it claimed at once (chapter_pack: "claimed"); the save was the 20 s autosave (SAVE_EVERY),
+and a game stopped from the editor gets no close request (the save on NOTIFICATION_WM_CLOSE_REQUEST never ran): the
+claim was lost, the pack waiting again. GameState.save_soon: a save within SAVE_SOON (1 s); GamePlay.ask calls it on
+every accepted request (many actions: still one save a second).

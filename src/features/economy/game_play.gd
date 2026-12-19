@@ -2475,6 +2475,8 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 				return BackendResult.refuse("", &"cancelled")
 	var before: Dictionary = StateDiff.snapshot(game) if REWARD_ACTIONS.has(action) else {}
 	var result: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
+	if result.accepted:  # (D1216, the owner: "after collecting the chapter pack and opening it, then quitting, it opens
+		game.save_soon()  # again": what the player did is saved within a second, not at the next 20 s autosave)
 	if result.accepted and action in [&"hire_staff", &"assign_staff", &"let_go"]:
 		staff_refresh_now.call_deferred()  # (D724, the owner: "a hired helper should appear right away")
 	if not result.accepted:
