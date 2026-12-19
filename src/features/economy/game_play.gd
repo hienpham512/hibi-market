@@ -5646,8 +5646,8 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 							if not got.is_empty():
 								_reward_card(got, "")
 						_refresh_window(), building_name_of_stall(String(drc.stall))))
-				both.add_child(mk)
 				both.add_child(acts)
+				both.add_child(mk)  # (D1234, the owner: "put Make now on the right of Sale")
 				acts = both
 			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), acts)  # (D888)
 

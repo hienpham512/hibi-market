@@ -12368,3 +12368,6 @@ first; the player can get these items as rewards too, and they load into the sho
 - Reward packs (_grant_pack: daily, chapter, treasure…) give a dish of the player's food stalls, 2 a pack's grade.
 - The loading screen's tips start with it ("Food stalls cook their dishes ahead… Make dishes now in Priority…").
 Tests test_food_stalls (rewritten, + dishes from the storehouse and Make now); probe tools/smoke/d1233_precook.gd.
+
+## D1234 — Make now to the right of Sale (19 Dec 2026)
+The owner: "put Make now on the right of Sale" (Priority → Market, a food stall's dishes, D1233).
