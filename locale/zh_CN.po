@@ -858,6 +858,9 @@ msgstr "照亮柜台、迎接夜间客人的石灯笼。"
 msgid "A story begins"
 msgstr "故事开始"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "打开了沉没的宝箱！"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 
@@ -6503,6 +6506,9 @@ msgstr "打开每家店：用“布置”摆满货架，用“员工”安排店
 
 msgid "Open it with a permit"
 msgstr "用许可证开放"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "打开它：里面有奖励包和珍珠"
 
 msgid "Open land office"
 msgstr "打开土地所"

@@ -858,6 +858,9 @@ msgstr "Каменный фонарь, что освещает прилавок 
 msgid "A story begins"
 msgstr "История начинается"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "Затонувший сундук с сокровищами открыт!"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Снова кондитерская! Я Момо. Полки всегда будут полны ваших сладостей."
 
@@ -6503,6 +6506,9 @@ msgstr "Откройте каждую из этих лавок: «Выкладк
 
 msgid "Open it with a permit"
 msgstr "Открыть по разрешению"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "Открыть: внутри набор наград и жемчуг"
 
 msgid "Open land office"
 msgstr "Открыть земельную контору"

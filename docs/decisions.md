@@ -12288,3 +12288,10 @@ and their weights made again (auto, the head above the neck its own, smoothed); 
 work/ folder. The portraits stay (drawn from the standing pose, which a re-rig doesn't change). Probe
 tools/smoke/d1226_rerig.gd: all eight walk and wave, no torn skin. The Tripo references for the new market events
 (art_source/ref/new-market-events, 12 models) committed with them (LFS).
+
+## D1227 — The sunken treasure chest can be opened (19 Dec 2026)
+The owner (the Sunken treasure chest's card, a legendary sea catch that only sold for 424): "what is this, can we
+open it?". Its card has "Open it: a reward pack and pearls inside (×n)" while the player has one: open_treasure
+(DailyOrders) takes one chest and gives a fine reward pack (one in four a grand one: _grant_pack, as the chapter
+packs) and 2–4 lake pearls, shown on the pack's card (PackCard). Test test_treasure_chest_opens; probe
+tools/smoke/d1227_treasure.gd (a fine pack: 1640 coins, 40 kokorozuke, goods, pearls, two decorations).

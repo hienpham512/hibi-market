@@ -15909,6 +15909,30 @@ func _open_pack(action: StringName, payload: Dictionary, subtitle: String) -> vo
 	_show_goals()
 
 
+## D1227: a sunken treasure chest opened: its pack's card (the info card closes first).
+func _open_treasure() -> void:
+	for n: Node in get_children():
+		if n is InfoCard:
+			(n as InfoCard).queue_free()
+	var r: BackendResult = await ask(&"open_treasure", {})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	var card := PackCard.new()
+	card.pack = String(r.data.pack)
+	card.subtitle = tr("A sunken treasure chest, opened!")
+	card.coins = int(r.data.coins)
+	card.kokoro = int(r.data.kokoro)
+	card.items = r.data.items
+	var decor: Array = []
+	for model: Variant in r.data.decor:
+		var e: Dictionary = _entry_for_key(String(model))
+		decor.append(["catalog_" + String(e.get("id", "")), tr(String(e.get("name", "Decoration")))])
+	card.decor = decor
+	_refresh_window()
+	await _show_overlay(card, card.closed, true)
+
+
 ## D991: what each pack holds, as the Reward packs tab says it (a picture and its words each).
 func _pack_contents(kind: String) -> Array:
 	var k: int = {"normal": 1, "fine": 2, "grand": 3}.get(kind, 1)
@@ -21624,6 +21648,9 @@ func open_info(id: String, check_only: bool = false) -> bool:
 	var preview: PackedScene = null  # (polish-02 #42: a decoration or building turns in a small 3D view)
 	if item != null:
 		title = tr(item.display_name)
+		if id == DailyOrders.TREASURE and game.count(item.id) > 0:  # (D1227: a chest to open)
+			lines.append(["bundle", tr("Open it: a reward pack and pearls inside") + "  (×%d)" % game.count(item.id), "",
+				func() -> void: _open_treasure()])
 		lines.append_array(_item_story(item))  # (polish-03 #34: what it is, how it is used, where it comes from)
 		var mult: int = MarketRules.special(game, id)
 		lines.append(["coin", tr("Sells for") + ("  (" + tr("special ×%d") % mult + ")" if mult > 1 else ""),

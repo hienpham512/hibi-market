@@ -858,6 +858,9 @@ msgstr "가게 앞을 밝히고 밤 손님을 맞는 석등."
 msgid "A story begins"
 msgstr "이야기의 시작"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "가라앉은 보물 상자를 열었어요!"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과자로 선반을 가득 채울게요."
 
@@ -6503,6 +6506,9 @@ msgstr "각 가게를 열어 준비에서 진열대를 채우고, 직원에서 �
 
 msgid "Open it with a permit"
 msgstr "허가증으로 열기"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "열기: 안에 보상 꾸러미와 진주"
 
 msgid "Open land office"
 msgstr "토지 사무소 열기"

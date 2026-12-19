@@ -858,6 +858,9 @@ msgstr "Un farol de piedra que ilumina el mostrador y recibe a los clientes de n
 msgid "A story begins"
 msgstr "Empieza una historia"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "¡Un cofre del tesoro hundido, abierto!"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "¡Otra vez una tienda de dulces! Soy Momo. Mantendré sus estantes llenos de tus delicias."
 
@@ -6503,6 +6506,9 @@ msgstr "Abre cada una de esas tiendas: Preparar para llenar el estante, Personal
 
 msgid "Open it with a permit"
 msgstr "Ábrela con un permiso"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "Abrirlo: dentro, un paquete de recompensas y perlas"
 
 msgid "Open land office"
 msgstr "Abrir la oficina de tierras"

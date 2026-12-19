@@ -22,7 +22,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again",
-			&"chapter_pack"]:
+			&"chapter_pack", &"open_treasure"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -548,6 +548,28 @@ func _chapter_pack(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"not_ready")
 	var data: Dictionary = _grant_pack("chapter_pack" + ch, String(r.payload.get("pick", "")))
 	game.chapter_packs[ch] = "claimed"
+	game.notify()
+	return BackendResult.accept("", data)
+
+
+## D1227 (the owner, of the sunken treasure chest caught at the sea: "what is this, can we open it?"): open_treasure {}:
+## one chest from the storehouse opened: a reward pack (a fine one, one in four a grand one) and lake pearls, worth more
+## than the chest sells for. {pack, coins, kokoro, items, decor, skill}.
+const TREASURE: String = "treasure_box"
+const TREASURE_GRAND: float = 0.25
+
+
+func _open_treasure(_r: BackendRequest) -> BackendResult:
+	if game.count(StringName(TREASURE)) <= 0:
+		return BackendResult.refuse("", &"missing_ingredients")
+	game.add_item(StringName(TREASURE), -1)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("treasure" + str(game.next_uid) + str(game.now()))
+	var data: Dictionary = _grant_pack("treasure", "grand" if rng.randf() < TREASURE_GRAND else "fine")
+	var pearls: int = rng.randi_range(2, 4)
+	game.add_item(&"pearl", pearls)
+	(data.items as Dictionary)["pearl"] = int((data.items as Dictionary).get("pearl", 0)) + pearls
+	game.record(&"treasure_opened")
 	game.notify()
 	return BackendResult.accept("", data)
 

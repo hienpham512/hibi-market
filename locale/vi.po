@@ -858,6 +858,9 @@ msgstr "Đèn đá thắp sáng quầy và đón khách đêm."
 msgid "A story begins"
 msgstr "Câu chuyện bắt đầu"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "Đã mở rương báu chìm!"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
 
@@ -6503,6 +6506,9 @@ msgstr "Mở từng cửa hàng đó: Bày hàng để lấp đầy kệ, Nhân 
 
 msgid "Open it with a permit"
 msgstr "Mở bằng giấy phép"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "Mở ra: bên trong có gói quà và ngọc trai"
 
 msgid "Open land office"
 msgstr "Mở văn phòng đất đai"

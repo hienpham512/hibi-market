@@ -59,3 +59,20 @@ func test_nothing_kept_back_unfilled() -> void:
 	assert_eq(MarketRules.held_for_orders(game, "daikon"), 0, "a good not filled is free for the shops")
 	game.free()
 	UtcClock.set_shared(null)
+
+
+## D1227: a sunken treasure chest opens into a reward pack and pearls, worth more than it sells for.
+func test_treasure_chest_opens() -> void:
+	_setup()
+	game.add_item(&"treasure_box", -game.count(&"treasure_box"))
+	assert_eq(_ask(&"open_treasure", {}).error, &"missing_ingredients", "none to open")
+	game.add_item(&"treasure_box", 1)
+	var coins: int = game.coins
+	var pearls: int = game.count(&"pearl")
+	var r: BackendResult = _ask(&"open_treasure", {})
+	assert_true(r.accepted and String(r.data.pack) in ["fine", "grand"], "a fine or grand pack")
+	assert_eq(game.count(&"treasure_box"), 0, "the chest is used")
+	assert_true(game.coins - coins > 400, "worth more than it sells for")
+	assert_true(game.count(&"pearl") - pearls >= 2, "pearls")
+	game.free()
+	UtcClock.set_shared(null)

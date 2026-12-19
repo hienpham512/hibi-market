@@ -858,6 +858,9 @@ msgstr "Una lanterna di pietra che illumina il banco e accoglie i clienti nottur
 msgid "A story begins"
 msgstr "Comincia una storia"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "Un forziere sommerso, aperto!"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Di nuovo una pasticceria! Sono Momo. Terrò gli scaffali pieni dei tuoi dolci."
 
@@ -6503,6 +6506,9 @@ msgstr "Apri ognuno di quei negozi: Allestisci per riempire lo scaffale, Persona
 
 msgid "Open it with a permit"
 msgstr "Aprila con un permesso"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "Aprilo: dentro un pacco premio e perle"
 
 msgid "Open land office"
 msgstr "Apri l'ufficio dei terreni"

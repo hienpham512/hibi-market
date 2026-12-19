@@ -858,6 +858,9 @@ msgstr "店先を照らし、夜のお客さんを迎える石灯籠。"
 msgid "A story begins"
 msgstr "物語の始まり"
 
+msgid "A sunken treasure chest, opened!"
+msgstr "沈んだ宝箱を開けた！"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
 
@@ -6503,6 +6506,9 @@ msgstr "それぞれのお店を開いて、準備で棚を満たし、スタッ
 
 msgid "Open it with a permit"
 msgstr "許可証で開く"
+
+msgid "Open it: a reward pack and pearls inside"
+msgstr "開ける：中にご褒美パックと真珠"
 
 msgid "Open land office"
 msgstr "土地事務所を開く"
