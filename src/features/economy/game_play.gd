@@ -9503,7 +9503,9 @@ func _dash(p: PlaceBase, node: Node3D) -> void:
 # --- D517 (the owner: "the player can use kokoro to wish for items, goods… at the temple") ------------------------------
 
 ## D933: the temple window's first wishes tab (Donations 0, Release 1 come before).
-const WISH_TAB_FIRST: int = 2
+## (D1190, the owner: "a lot of them open the wrong modal": Protection (D1163) came third and the wishes' tabs one
+## later; a wish link opened the kind before its own: Goods for a crop, Protection for a dish)
+const WISH_TAB_FIRST: int = 3
 const WISH_TABS: Array = [["shop", "Goods", ItemData.Kind.PRODUCT], ["daikon", "Crops", ItemData.Kind.CROP],
 	["persimmon", "Fruit", ItemData.Kind.FRUIT], ["ayu", "Fish", ItemData.Kind.FISH], ["wood", "Materials", ItemData.Kind.MATERIAL]]
 const _WISH_WORDS: Array = ["Goods", "Crops", "Fruit", "Fish", "Materials"]  # i18n
@@ -15826,13 +15828,17 @@ func _go_farm_site(building: String) -> void:
 				_set_glow(node, false))
 
 
-func _go_farm_building(building: String) -> void:
+func _go_farm_building(building: String, blink: String = "") -> void:
 	places.switch_to(&"farm")
+	var at: String = building  # (D721: the farm's own workshop: always there, by its own id)
 	for k: Variant in game.farm_built:
 		if MarketRules.base_of(String(k)) == building:
-			open_farm_building(String(k))
-			return
-	open_farm_building(building)  # (D721: the farm's own workshop: always there, by its own id)
+			at = String(k)
+			break
+	open_farm_building(at)
+	if not blink.is_empty() and is_instance_valid(_window):  # (D1190: the recipe it was opened for, blinking)
+		_window.highlight = blink
+		_window.show_tab(_window.tab)
 
 
 ## D667: no order keeper at work now (they'd see to it themselves).
@@ -21202,7 +21208,7 @@ func _item_story(item: ItemData) -> Array:
 			else:
 				out.append(["ayu", tr("Caught at the farm's waters: click a fishing spot"), "", func() -> void: places.switch_to(&"farm")])
 			out.append(["fish_trap" if Icons.best("fish_trap") != null else "ayu", tr("A fish trap (Tama's farm store, Farming items) catches some by itself"), "",
-				func() -> void: _go_store(3, "")])
+				func() -> void: _go_store(3, _farm_item_name("fish_trap"))])  # (D1190: the trap's card blinking)
 	if item.kind != ItemData.Kind.CROP:
 		# (D504: which workshop makes it, specifically; D597: every one, and where the workshop is bought)
 		for r: RecipeData in game.recipes.values():
@@ -21218,7 +21224,7 @@ func _item_story(item: ItemData) -> Array:
 				var ws: String = String(r.workshop)
 				var ws_go: String = ws
 				out.append(["build", tr("Made at the %s") % building_name(ws),
-					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else ""), func() -> void: _go_workshop(ws_go)])
+					_time_words(r.seconds) + (" · ×%d" % r.output_count if r.output_count > 1 else ""), func() -> void: _go_workshop(ws_go, tr(item.display_name))])
 				if ws != "craft_table" and MarketRules.FARM_BUILD.has(ws):
 					# (D759, the owner: "it should tell the name of the workshop")
 					out.append(["star", tr("The %s: bought at Tama's farm store (Factories), placed with Build") % building_name(ws), "",
@@ -21369,16 +21375,22 @@ func _go_tree(tree_id: String) -> void:
 
 
 ## D786: the info card's lines lead there. A farm building's window (Tama's store when there is none yet).
-func _go_workshop(ws: String) -> void:
+func _go_workshop(ws: String, blink: String = "") -> void:
 	places.switch_to(&"farm")
 	if _farm_has(ws) or (not MarketRules.FARM_BUILD.has(ws) and _farm_fixed(ws)):
-		_go_farm_building(ws)
+		_go_farm_building(ws, blink)
 	else:
 		_go_store(6 if MarketRules.ANIMALS.has(MarketRules.base_of(ws)) else 5, building_name(ws))
 
 
+## D1190: a farm item's name as its card shows it ("" unknown).
+func _farm_item_name(id: String) -> String:
+	var d: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	return tr(d.display_name) if d != null else ""
+
+
 ## A kind of market shop: the player's own one (its window), else the market shop with its card blinking.
-func _go_kind_shop(town_id: String) -> void:
+func _go_kind_shop(town_id: String, blink: String = "") -> void:
 	var market := places.places.get(&"market") as MarketBase
 	places.switch_to(&"market")
 	if market != null and market.layout != null:
@@ -21387,6 +21399,9 @@ func _go_kind_shop(town_id: String) -> void:
 			if t != null and String(t.id) == town_id:
 				market.camera.target_position = slot.position
 				open_store(market, slot, 0)
+				if not blink.is_empty() and is_instance_valid(_window):  # (D1190: the good blinking on its shelf list)
+					_window.highlight = blink
+					_window.show_tab(_window.tab)
 				return
 	for d: BuildPieceData in MarketGrid.all_pieces():
 		if String(d.town) == town_id and not d.fixed:
@@ -21404,7 +21419,8 @@ func _go_seller_of(item_id: String) -> void:
 				for slot: BuildingSlot in market.layout.buildings:
 					var lt: TownBuildingData = game.lot_type(slot.id)
 					if lt != null and lt.id == t.id:
-						_go_kind_shop(String(t.id))
+						var it: ItemData = game.items.get(StringName(item_id)) as ItemData
+						_go_kind_shop(String(t.id), tr(it.display_name) if it != null else "")
 						return
 	for t2: TownBuildingData in game.town_types.values():
 		if t2.kind == TownBuildingData.Kind.SHOP and _sells(t2, item_id):

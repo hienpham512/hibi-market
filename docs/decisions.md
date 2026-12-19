@@ -11918,3 +11918,13 @@ reward pack).
   gives the recipe's inputs so.
 - PackCard.face: who a pack is from; the giant's pack shows its portrait. (ModalFit, D1188, keeps it inside the screen.)
 Probes tools/smoke/d1189_*.gd (shots at 960×600).
+
+## D1190 — An item card's links open the right window, tab and card (19 Dec 2026)
+The owner: "clicking this should open the right modal and section, scrolled to the item, blinking; a lot of them open
+the wrong modal". A probe (tools/smoke/d1190_info_links.gd) pressed every clickable line of 23 goods' cards and logged
+the window, tab and blinking card:
+- every "Wish for it at the old temple" opened the kind before its own (Goods for a crop, Protection for a dish, Fish
+  for wood): Protection (D1163) had come third, WISH_TAB_FIRST stayed 2; now 3;
+- "Sold at" opened the shop with nothing blinking: now the good blinks on its list; "Made at" a workshop: its recipe
+  blinks (_go_workshop / _go_farm_building `blink`); the fish trap line: the trap's card blinks in Tama's store.
+The others were right (Tama's tabs, the port, Iwao's tools, the land office, the town hall, priorities, Build's cards).
