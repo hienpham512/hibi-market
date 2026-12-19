@@ -42,7 +42,9 @@ static func find_picture(find: ForestFindData) -> String:
 static func get_icon(id: String) -> Texture2D:
 	if _cache.has(id):
 		return _cache[id]
-	var path: String = FOLDER + String(SAME_PICTURE.get(id, id)) + ".png"
+	# (D1183: "portrait:<character id>": a character's face, assets/textures/portraits; the thieves', the giants')
+	var path: String = ("res://assets/textures/portraits/%s.png" % id.trim_prefix("portrait:")) if id.begins_with("portrait:") \
+		else FOLDER + String(SAME_PICTURE.get(id, id)) + ".png"
 	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	_cache[id] = tex
 	return tex

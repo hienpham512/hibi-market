@@ -11794,3 +11794,35 @@ curtain: "this loading picture needs fixing, it looks stretched".
   (noren_crest.png, redrawn with a full ring at 4×) is its own picture kept round on the middle panel.
 Tests: test_thieves and test_giants (locked below level 3), test_catch (price, kokorozuke, release; the cat stays),
 test_skills (five a level). Probe tools/probes/d1182_noren.gd in the test copy: shot at 1600×900.
+
+## D1183 — The thief's and giant's notices clickable, with their faces; the thief highlighted and found; guard clicks on his body; rings on the ground and on hover; the Jizō guards; upgrade costs as pictures; locked jobs greyed (19 Dec 2026)
+The owner: "the thief's notice in the middle should be clickable; if the player isn't at the market, tell them to
+click to get there; make the thief highlighted; the camera zooms in on him the first time at the market"; "fix the click
+on the guard: a click outside him still opens his card"; "when the giant comes, the same notice as the thief; while
+the giant is there no thief comes"; "show the icon of each thing needed, how many I have and need" (the shrine
+upgrade); "the protection ring, the post's ring, the thief's ring on the ground, not over the models; hovering the
+post, the shrine, the temple shows its ring"; "everything customers pray at is a protection: the Jizō statue isn't";
+"the giant's notice should show the giant, the thief's too"; "a card that needs a level: disable it".
+- GameHud.toast takes `on_click`: the notice then takes the click (a pointing hand). The thief's held notice: "Click
+  here to go to the market" when elsewhere, "Click here to see them" at the market; the click goes there or to it.
+- The thief: a pulsing red ring at its feet and a red light over it ("Glow": clicks look past it), hidden while the
+  tanuki is disguised and once caught or gone. The first time the player is at the market while a thief is about,
+  the camera finds it and zooms in (FOCUS_ZOOM 0.14), whether the notice brought them or not.
+- Guards (hover and click): GamePlay.body_column_hit, an upright column at the guard (BODY_RADIUS 0.3 m, as tall as
+  his meshes, at most 2.4 m); the old 70 px circle round his waist and his animated box (spear, arms) are gone.
+- The giant's arrival: a held notice in the middle, "Click here to see it" (camera to it, zoom 0.3), let go when it
+  leaves; its "coming soon" warning, when the player is elsewhere, "Click here to go to the market". `thief_come` is
+  refused (giant_here) while a giant visits, and ThiefEvent doesn't try.
+- Notices of thieves and giants carry the thief's or giant's portrait (GamePlay.event_faces; Icons "portrait:<id>"
+  reads assets/textures/portraits), in the bell and in the middle.
+- Rings on the ground: protection_ring.gdshader depth-tested; the post's ring and the thief's ring too. Hovering a
+  guard post, a shrine, the temple or a rope gate shows its ring (GuardPatrol.hover_uid, GiantEvent.set_hover).
+- data/events/defences/jizo.tres: the Jizō statue guards (radius 3, no bell); a test checks every TempleRules.TEMPLES
+  piece is a guardian.
+- Shrine upgrade cost: coins, then each good's picture with have/need, red while short.
+- CardPicker: a fifth entry true locks a card (greyed, can't be chosen); the Gathering job below level 8 is locked.
+Looked into, not changed: "15 customers, I see a few": the count is every customer in town (MarketVisitors.walking);
+in a probe all were visible, most in the picture, a few at the town's edges or under the HUD cards. "The staff sellers
+aren't in front of the shops": on the owner's save the day sellers (Shizu, Jiro) and the night tsukumo (teapot,
+lantern, rice tub) stand at their shops on their shifts (probe shot at dawn); not reproduced.
+Probes tools/smoke/d1183_*.gd (test copy, on a copy of the owner's save).

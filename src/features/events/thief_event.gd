@@ -50,6 +50,12 @@ var _session_since: int = -1
 ## D1123: the notice clicked from elsewhere: the camera finds the thief once it is back in the market.
 var _focus_on_spawn: bool = false
 const THIEF_TOAST: Color = Color(1.0, 0.45, 0.35)
+## D1183 (the owner: "make the thief highlighted so the player can see it; the camera zooms in on it the first time
+## they get to the market"): a glowing ring under it and a red light on it; the camera's zoom when it finds the thief.
+const FOCUS_ZOOM: float = 0.14
+var _glow: Node3D
+## The thief (its "since") the camera already found on arriving at the market: once each thief.
+var _focused_since: int = -2
 const AWAY_GUARD_SECONDS: float = 6.0
 
 
@@ -132,7 +138,7 @@ func _market() -> MarketBase:
 
 func _maybe_start(market: MarketBase, at_market: bool) -> void:
 	var game: GameState = play.game
-	if not game.thief.is_empty():
+	if not game.thief.is_empty() or not game.giant.is_empty():  # (D1183: no thief while a giant is in town)
 		return
 	if not at_market:  # (D1123: the player elsewhere: the thief comes all the same)
 		await _away_theft(market)
@@ -160,6 +166,7 @@ func _maybe_start(market: MarketBase, at_market: bool) -> void:
 		return
 	_session_since = int(r.data.since)
 	kind = ThiefRules.kind_of(String(r.data.kind))
+	_face(kind)
 	data = load("res://data/characters/%s.tres" % String(kind.character)) as CastCharacterData if kind != null else null
 	if data == null:
 		await Backend.submit(BackendRequest.new(&"thief_escaped", {"left": true}))
@@ -206,6 +213,8 @@ func _make_thief(market: MarketBase, start: Vector3) -> MarketCharacter:
 	if not data.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(data))
 	thief = c
+	_glow = _make_glow(c, data.height_m)  # (D1183)
+	_glow.visible = bool(play.game.thief.get("found", true))
 	_dust = _make_dust()
 	c.add_child(_dust)
 	var plate: RarityPlate = ThiefRules.event_plate(kind.display_name, ThiefRules.THIEF_PLATE, "盗", data.height_m)  # (D1123)
@@ -220,6 +229,7 @@ func _make_thief(market: MarketBase, start: Vector3) -> MarketCharacter:
 func _show_returning(market: MarketBase) -> void:
 	var game: GameState = play.game
 	kind = ThiefRules.kind_of(String(game.thief.kind))
+	_face(kind)
 	data = load("res://data/characters/%s.tres" % String(kind.character)) as CastCharacterData if kind != null else null
 	slot = market.layout.building(StringName(String(game.thief.store)))
 	if data == null or slot == null:
@@ -235,10 +245,15 @@ func _show_returning(market: MarketBase) -> void:
 	_chase_time = 0.0
 	_set_phase(Phase.CHASE)
 	_run_on()
-	if _focus_on_spawn:
+	# (D1183: the first time the player gets to the market while this thief is about, the camera finds it and zooms in,
+	# whether the notice brought them or not)
+	if _focus_on_spawn or _focused_since != _session_since:
 		_focus_on_spawn = false
+		_focused_since = _session_since
 		await get_tree().process_frame
 		_look_at_thief()
+		var where: String = String(play._place_names().get(String(slot.id), tr(slot.display_name)))
+		_thief_toast(where)  # (now at the market: its words say so)
 
 
 ## D1123: a theft while the player is elsewhere: a planned thief robs a stocked stall all the same (it waits for the
@@ -278,9 +293,10 @@ func _away_theft(market: MarketBase) -> void:
 	if not st.accepted:
 		return
 	var k: ThiefData = ThiefRules.kind_of(String(r.data.kind))
+	_face(k)
 	var where: String = String(play._place_names().get(store, tr("a stall")))
 	play.notify("thief", tr("A thief is stealing from %s! Go to the market and catch them!") % where, func() -> void: _go_to_thief())
-	play.hud.toast(tr("A thief is stealing from %s! Go to the market and catch them!") % where, THIEF_TOAST, "guard", true)  # (D1170, D1172: in the middle, until it is gone)
+	_thief_toast(where)
 	play._sound(&"thief_alert")  # (D1137)
 	var by: Array[String] = ThiefRules.covering_guards(game, store)
 	if k != null and by.size() >= (2 if k.needs_two_guards else 1):
@@ -349,6 +365,8 @@ func _arrived() -> bool:
 func _set_phase(p: Phase) -> void:
 	phase = p
 	_phase_time = 0.0
+	if _glow != null and is_instance_valid(_glow) and p != Phase.CHASE:
+		_glow.visible = false  # (D1183: caught or gone: no more glow)
 	if (p == Phase.NONE or p == Phase.CAUGHT) and play != null and play.hud != null:
 		play.hud.release_toast()  # (D1172: caught or gone: its notice lets go)
 
@@ -426,7 +444,7 @@ func _steal() -> void:
 		_alarm_time = 0.0
 	var where: String = String(play._place_names().get(String(slot.id), tr(slot.display_name)))
 	play.notify("thief", tr("A thief is stealing from %s! Catch them!") % where, func() -> void: _go_to_thief())
-	play.hud.toast(tr("A thief is stealing from %s! Catch them!") % where, THIEF_TOAST, "guard", true)  # (D1170, D1172: in the middle, until it is gone)
+	_thief_toast(where)
 	play._sound(&"thief_alert")  # (D1137)
 	_chase_time = 0.0
 	_set_phase(Phase.CHASE)
@@ -528,6 +546,8 @@ func _show_meter() -> void:
 	var plate := thief.get_node_or_null(^"RarityPlate") as Node3D
 	if plate != null:
 		plate.visible = bool(t.get("found", true))
+	if _glow != null and is_instance_valid(_glow):
+		_glow.visible = bool(t.get("found", true)) and phase == Phase.CHASE
 	if not bool(t.get("found", true)):
 		_hide_icon()
 		return
@@ -585,19 +605,20 @@ func _click_guard(mb: InputEventMouseButton) -> void:
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam == null or play == null or play.places.current != &"market" or not play.held.is_empty():
 		return
+	# (D1183, the owner: "a click beside the guard still opened his card": the 70 px circle round a point at his waist
+	# is gone; the click's ray must meet his own body, a column as tall as he is and about his width)
 	var best: String = ""
-	var best_px: float = HIT_PIXELS
+	var best_d: float = INF
+	var from: Vector3 = cam.project_ray_origin(mb.position)
+	var dir: Vector3 = cam.project_ray_normal(mb.position)
 	var crew: Dictionary = patrol.get(&"guards")
 	for who: Variant in crew:
 		var c := crew[who] as MarketCharacter
 		if c == null or not is_instance_valid(c) or not c.is_visible_in_tree():
 			continue
-		var at: Vector3 = c.global_position + Vector3(0, 0.6, 0)
-		if cam.is_position_behind(at):
-			continue
-		var px: float = cam.unproject_position(at).distance_to(mb.position)
-		if px < best_px:
-			best_px = px
+		var d: float = GamePlay.body_column_hit(c, from, dir)
+		if d < best_d:
+			best_d = d
 			best = String(who)
 	if best.is_empty():
 		return
@@ -708,6 +729,61 @@ func _clear() -> void:
 	_set_phase(Phase.NONE)
 
 
+## D1170, D1172: the notice in the middle, held while the thief is about. D1183 (the owner: "the notice should be
+## clickable; if the player isn't at the market, tell them to click to get there"): a click takes the player to the
+## market, or the camera to the thief when already there.
+func _thief_toast(where: String) -> void:
+	var text: String = tr("A thief is stealing from %s! Catch them! Click here to see them.") % where \
+		if play.places.current == &"market" else tr("A thief is stealing from %s! Click here to go to the market.") % where
+	var face: String = String(play.event_faces.get("thief", ""))
+	play.hud.toast(text, THIEF_TOAST, face if not face.is_empty() else "guard", true, func() -> void: _go_to_thief())
+
+
+## D1183: the notices show this thief's face.
+func _face(k: ThiefData) -> void:
+	if k != null and play != null:
+		play.event_faces["thief"] = "portrait:%s" % String(k.character)
+
+
+## D1183: the thief's own highlight: a pulsing ring on the ground under it and a warm red light over it (named "Glow":
+## clicks and hovers look past it). Hidden while the tanuki is still in disguise.
+func _make_glow(c: MarketCharacter, height: float) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Glow"
+	var ring := MeshInstance3D.new()
+	ring.name = "Glow"
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.48
+	torus.outer_radius = 0.62
+	torus.rings = 48
+	ring.mesh = torus
+	ring.scale = Vector3(1.0, 0.05, 1.0) * clampf(height / 1.4, 0.8, 1.6)
+	ring.position.y = 0.08
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(THIEF_TOAST, 0.9)
+	ring.material_override = mat  # (on the ground: buildings and people stand in front of it)
+	root.add_child(ring)
+	var light := OmniLight3D.new()
+	light.light_color = THIEF_TOAST
+	light.light_energy = 1.6
+	light.omni_range = 2.6 + height
+	light.position.y = height * 0.9
+	light.shadow_enabled = false
+	root.add_child(light)
+	c.add_child(root)
+	if not UiMotion.is_reduced():
+		var rest: Vector3 = ring.scale
+		var t := ring.create_tween().set_loops()
+		t.tween_property(ring, ^"scale", Vector3(rest.x * 1.3, rest.y, rest.z * 1.3), 0.55).set_trans(Tween.TRANS_SINE)
+		t.parallel().tween_property(mat, ^"albedo_color:a", 0.35, 0.55)
+		t.tween_property(ring, ^"scale", rest, 0.55).set_trans(Tween.TRANS_SINE)
+		t.parallel().tween_property(mat, ^"albedo_color:a", 0.9, 0.55)
+	return root
+
+
 ## D1123: the notice clicked: to the market (the thief is shown there on arrival and the camera finds it), or the
 ## camera to it when already there.
 func _go_to_thief() -> void:
@@ -727,6 +803,7 @@ func _look_at_thief() -> void:
 		return
 	var m := _market()
 	m.camera.target_position = Vector3(thief.global_position.x, m.camera.target_position.y, thief.global_position.z)
+	m.camera.target_zoom = minf(m.camera.target_zoom, FOCUS_ZOOM)  # (D1183: zoomed in on it)
 
 
 ## The bag it drops: a small sack that hops out and fades (its goods are in the reward card).

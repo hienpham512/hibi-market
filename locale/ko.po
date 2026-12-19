@@ -246,11 +246,17 @@ msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 msgid "%s is built!"
 msgstr "%s 완성!"
 
+msgid "%s is coming soon! Click here to go to the market."
+msgstr "%s(이)가 곧 와요! 여기를 눌러 시장으로 가기."
+
 msgid "%s is coming soon! Have its favourite goods ready: %s."
 msgstr "%s이(가) 곧 와요! 좋아하는 물건을 준비하세요: %s."
 
 msgid "%s is coming! Customers are running away!"
 msgstr "%s이(가) 왔어요! 손님들이 도망가요!"
+
+msgid "%s is coming! Customers are running away! Click here to see it."
+msgstr "%s(이)가 와요! 손님들이 도망쳐요! 여기를 눌러 보기."
 
 msgid "%s is full and happy"
 msgstr "%s은(는) 배부르고 행복해요"
@@ -854,6 +860,12 @@ msgstr "눈 깜짝할 새 따라 내는 찻주전자."
 
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "도둑이 %s에서 훔치고 있어요! 잡으세요!"
+
+msgid "A thief is stealing from %s! Catch them! Click here to see them."
+msgstr "도둑이 %s에서 훔치고 있어요! 잡으세요! 여기를 눌러 보기."
+
+msgid "A thief is stealing from %s! Click here to go to the market."
+msgstr "도둑이 %s에서 훔치고 있어요! 여기를 눌러 시장으로 가기."
 
 msgid "A thief is stealing from %s! Go to the market and catch them!"
 msgstr "도둑이 %s에서 훔치고 있어요! 시장으로 가서 잡으세요!"

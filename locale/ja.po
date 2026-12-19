@@ -246,11 +246,17 @@ msgstr "%sを手に：育っている作物の上を動かしましょう。"
 msgid "%s is built!"
 msgstr "%sが建ちました！"
 
+msgid "%s is coming soon! Click here to go to the market."
+msgstr "%sがもうすぐ来る！ここをクリックして市場へ。"
+
 msgid "%s is coming soon! Have its favourite goods ready: %s."
 msgstr "%sがもうすぐ来ます！好物を用意して：%s。"
 
 msgid "%s is coming! Customers are running away!"
 msgstr "%sが来た！お客さんが逃げていく！"
+
+msgid "%s is coming! Customers are running away! Click here to see it."
+msgstr "%sがやって来た！お客さんが逃げていく！ここをクリックして見る。"
 
 msgid "%s is full and happy"
 msgstr "%sは満腹で大喜び"
@@ -854,6 +860,12 @@ msgstr "あっという間に注いで出す急須。"
 
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "泥棒が%sから盗んでいます！捕まえて！"
+
+msgid "A thief is stealing from %s! Catch them! Click here to see them."
+msgstr "%sで泥棒が盗みを働いています！捕まえよう！ここをクリックして見る。"
+
+msgid "A thief is stealing from %s! Click here to go to the market."
+msgstr "%sで泥棒が盗みを働いています！ここをクリックして市場へ。"
 
 msgid "A thief is stealing from %s! Go to the market and catch them!"
 msgstr "泥棒が%sから盗んでいます！市場へ行って捕まえて！"

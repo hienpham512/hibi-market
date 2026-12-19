@@ -162,20 +162,34 @@ func _clock(t: int) -> String:
 	return "%02d:%02d" % [int(h) % 24, int(round((h - floor(h)) * 60.0)) % 60]
 
 
+## D1183: the notices show this giant's face.
+func _face(g: GiantData) -> String:
+	if g == null:
+		return "moon"
+	play.event_faces["giant"] = "portrait:%s" % String(g.character)
+	return String(play.event_faces["giant"])
+
+
 func _dusk_notice(g: GiantData, plan: Dictionary) -> void:
+	_face(g)
 	play.notify("giant", tr("%s may come tonight between %s and %s (%s). It loves: %s.") % [tr(g.display_name),
 		_clock(int(plan.from)), _clock(int(plan.to)), tr(String(GiantRules.STRENGTH_WORDS[int(plan.strength)])), _liked_words(g)])
 
 
 func _near_notice(g: GiantData) -> void:
+	_face(g)
 	play.notify("giant", tr("%s is coming soon! Have its favourite goods ready: %s.") % [tr(g.display_name), _liked_words(g)] + " "
 		+ tr("Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."),
 		func() -> void: play.open_storehouse())
+	if play.places.current != &"market":  # (D1183: elsewhere: in the middle, a click takes the player to the market)
+		play.hud.toast(tr("%s is coming soon! Click here to go to the market.") % tr(g.display_name), GIANT_TOAST, _face(g), false,
+			func() -> void: play.places.switch_to(&"market"))
 	play._sound(StringName("%s_warn" % g.id))  # (D1137: its own warning)
 
 
 ## It arrives: the visit starts (giant_come), it walks in from the edge toward the market's middle.
 func _arrive(market: MarketBase, g: GiantData) -> void:
+	_face(g)
 	_busy = true
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_come", {}))
 	_busy = false
@@ -263,7 +277,10 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	_at_centre_since = -1.0
 	_show_bar()
 	play.notify("giant", tr("%s is coming! Customers are running away!") % tr(g.display_name), func() -> void: _look())
-	play.hud.toast(tr("%s is coming! Customers are running away!") % tr(g.display_name), Color(0.72, 0.52, 1.0), "moon")  # (D1170)
+	# (D1170; D1183, the owner: "when the giant comes, the same notice as the thief": in the middle, held while it is
+	# here, a click finds it)
+	play.hud.toast(tr("%s is coming! Customers are running away! Click here to see it.") % tr(g.display_name), GIANT_TOAST, _face(g), true,
+		func() -> void: _look())
 	play._sound(StringName("%s_warn" % g.id))
 	_look()
 
@@ -305,10 +322,16 @@ func _arrived(to: Vector3) -> bool:
 	return Vector2(giant.position.x, giant.position.z).distance_to(Vector2(to.x, to.z)) < 1.2
 
 
+const GIANT_TOAST: Color = Color(0.72, 0.52, 1.0)
+## D1183: the camera's zoom when it finds the giant (a little farther out than for a thief: it is big).
+const FOCUS_ZOOM: float = 0.3
+
+
 func _look() -> void:
 	var m := _market()
 	if giant != null and is_instance_valid(giant) and m != null and play.places.current == &"market":
 		m.camera.target_position = Vector3(giant.global_position.x, m.camera.target_position.y, giant.global_position.z)
+		m.camera.target_zoom = minf(m.camera.target_zoom, FOCUS_ZOOM)
 
 
 func _animate(delta: float) -> void:
@@ -547,6 +570,8 @@ func _end(how: String) -> void:
 
 
 func _leave() -> void:
+	if play != null and play.hud != null:
+		play.hud.release_toast()  # (D1183: on its way home: its notice lets go)
 	if bar != null and is_instance_valid(bar):
 		bar.queue_free()
 	bar = null
@@ -573,6 +598,8 @@ func _leave() -> void:
 
 
 func _clear() -> void:
+	if giant != null and play != null and play.hud != null:
+		play.hud.release_toast()  # (D1183: gone: its notice lets go)
 	if giant != null and is_instance_valid(giant):
 		_vanish(giant, &"fade")
 	giant = null
@@ -909,17 +936,30 @@ func _bell_sign() -> Node3D:
 
 
 ## In build mode, the circles no giant enters (shrines, temples, rope gates) as gold rings on the ground.
+## D1183: the shrine, temple or rope gate under the mouse ("" none): its ring shows.
+var hover_uid: String = ""
+
+
+func set_hover(uid: String) -> void:
+	if uid == hover_uid:
+		return
+	hover_uid = uid
+	_defs = GiantRules.placed_defences(play.game)
+	_show_rings()
+
+
 func _show_rings() -> void:
 	var market := _market()
 	# (D1165, the owner: "when the giant comes we can see the ring of protection, with an effect": in build mode, and
 	# while a giant is here: each guardian's (and the rope gate's) circle glowing on the ground, sparkles rising round it)
 	var visiting: bool = giant != null and is_instance_valid(giant) and phase != Phase.NONE
-	var show: bool = market != null and play.places.current == &"market" and (MarketCharacter.hidden_for_build or visiting)
+	var here: bool = market != null and play.places.current == &"market"
+	var show: bool = here and (MarketCharacter.hidden_for_build or visiting)
 	var want: Dictionary = {}
-	if show:
-		for e: Dictionary in _defs:
-			if (e.def as DefenceData).keep_out or (e.def as DefenceData).guardian:
-				want[String(e.uid) + ":%d" % int(e.level)] = e
+	for e: Dictionary in _defs:
+		# (D1183, the owner: "hovering the shrine, the temple shows its ring": that one, any time)
+		if ((e.def as DefenceData).keep_out or (e.def as DefenceData).guardian) and (show or (here and String(e.uid) == hover_uid)):
+			want[String(e.uid) + ":%d" % int(e.level)] = e
 	for uid: Variant in _rings.keys():
 		if not want.has(uid):
 			var m := _rings[uid] as Node3D

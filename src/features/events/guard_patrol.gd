@@ -221,10 +221,19 @@ func stop(market: MarketBase) -> void:
 
 
 ## D1122: in build mode, each guard post's area as a soft ring on the ground (the coverage the request asks for).
+## D1183 (the owner: "hovering the guard post shows its ring"): the post under the mouse ("" none).
+var hover_uid: String = ""
+
+
+func show_rings(market: MarketBase, at_market: bool) -> void:
+	_show_rings(market, at_market)
+
+
 func _show_rings(market: MarketBase, at_market: bool) -> void:
-	var show: bool = at_market and market != null and MarketCharacter.hidden_for_build
+	var build: bool = at_market and market != null and MarketCharacter.hidden_for_build
+	var show: bool = build or (at_market and market != null and post_at.has(hover_uid))
 	for uid: Variant in rings.keys():
-		if not show or not post_at.has(uid):
+		if not show or not post_at.has(uid) or (not build and String(uid) != hover_uid):
 			var m := rings[uid] as MeshInstance3D
 			if m != null and is_instance_valid(m):
 				m.queue_free()
@@ -232,6 +241,8 @@ func _show_rings(market: MarketBase, at_market: bool) -> void:
 	if not show:
 		return
 	for uid: Variant in post_at:
+		if not build and String(uid) != hover_uid:
+			continue
 		if rings.has(uid) and is_instance_valid(rings[uid]):
 			continue
 		var ring := MeshInstance3D.new()
@@ -247,7 +258,7 @@ func _show_rings(market: MarketBase, at_market: bool) -> void:
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.albedo_color = RING_COLOUR
-		mat.no_depth_test = true
+		mat.no_depth_test = false  # (D1183: on the ground, behind the models standing on it)
 		ring.material_override = mat
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ring.position = (post_at[uid] as Vector3) + Vector3(0, 0.12, 0)

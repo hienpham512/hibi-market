@@ -54,6 +54,8 @@ var _toast_plain: StyleBox  # (D1170: the pill's own look, back after a highligh
 var _toast_high: bool = false
 var _hint: Label
 var _toast_t: float = 0.0
+## D1183: what a click on the notice does (none: the notice lets clicks through to the world).
+var _toast_click: Callable = Callable()
 var _goals_card: UiPanel
 var _goals: VBoxContainer
 var _goals_title: Label
@@ -498,6 +500,12 @@ func _ready() -> void:
 	toast_row.add_child(_toast)
 	_toast_pill.visible = false
 	_toast_plain = _toast_pill.get_theme_stylebox(&"panel")
+	# D1183 (the owner: "the thief's notice in the middle should be clickable"): a notice with an action takes the click
+	_toast_pill.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and _toast_click.is_valid():
+			_toast_pill.accept_event()
+			_toast_click.call())
 	_hint = UiStyle.label("", 11, UiStyle.WORLD_TEXT)
 	_hint.anchor_left = 0.5
 	_hint.anchor_right = 0.5
@@ -1100,10 +1108,14 @@ func world_tip(text: String) -> void:
 ## D1170 (the owner: "put the thief notice, highlighted, in the middle of the screen like the other notices"):
 ## `highlight` (its alpha above 0) gives it that colour's edge and glow, `icon` a picture before it; it pops a little
 ## and stays longer.
-func toast(text: String, highlight: Color = Color(0, 0, 0, 0), icon: String = "", hold: bool = false) -> void:
+func toast(text: String, highlight: Color = Color(0, 0, 0, 0), icon: String = "", hold: bool = false,
+		on_click: Callable = Callable()) -> void:
 	if highlight.a <= 0.0 and _toast_high and _toast_pill.visible and _toast_t > 0.0:
 		return  # (D1171: a highlighted notice stays up until its time; a plain one never covers it)
 	_toast_high = highlight.a > 0.0
+	_toast_click = on_click  # (D1183: a click on it does this; a pointing hand over it)
+	_toast_pill.mouse_filter = Control.MOUSE_FILTER_STOP if on_click.is_valid() else Control.MOUSE_FILTER_IGNORE
+	_toast_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on_click.is_valid() else Control.CURSOR_ARROW
 	_toast.text = text
 	_toast_pill.visible = true
 	_toast_t = clampf(1.6 + text.length() * 0.06, 2.6, 7.0)  # (long words of welcome stay longer)

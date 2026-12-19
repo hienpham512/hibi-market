@@ -406,3 +406,11 @@ func test_each_shrine_on_its_own() -> void:
 	assert_eq(_ask(&"giant_bell", {"at": "t1"}).error, &"cooldown", "its own cooldown")
 	assert_true(_ask(&"giant_bell", {"at": "sh"}).accepted, "the shrine's bell rings all the same")
 	_teardown()
+
+
+## D1183 (the owner: "everything customers can pray at can be a protection; the Jizo statue wasn't"): each temple piece
+## (TempleRules.TEMPLES) is a guardian.
+func test_every_prayer_place_guards() -> void:
+	for pid: String in TempleRules.TEMPLES:
+		var d: DefenceData = GiantRules.defence_of_piece(pid)
+		assert_true(d != null and d.guardian, "%s guards against the giants" % pid)

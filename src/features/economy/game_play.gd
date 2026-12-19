@@ -1294,6 +1294,7 @@ func _job_cards(jobs: Array[String], favourite: String = "") -> Array:
 				icon = t.icon
 		# (D720, the owner: "tell how many staff are there by day and by night, so the player knows before choosing")
 		var staffed: String = ""
+		var locked: bool = false
 		if not j.is_empty():
 			var day: int = 0
 			var night: int = 0
@@ -1309,7 +1310,8 @@ func _job_cards(jobs: Array[String], favourite: String = "") -> Array:
 			staffed = tr("Staff now: %d by day · %d by night") % [day, night]
 			if j == "gather" and game.level < GatherHelper.UNLOCK_LEVEL:  # (D808)
 				staffed = tr("Opens at Town level %d") % GatherHelper.UNLOCK_LEVEL
-		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j), staffed])
+				locked = true  # (D1183: greyed, can't be chosen)
+		out.append([("★ " if not favourite.is_empty() and j == favourite else "") + _job_name(j), icon, _job_details(j), staffed, locked])
 	return out
 
 
@@ -1804,11 +1806,12 @@ func _farm_nearest(p: PlaceBase) -> Dictionary:
 		var ev: Node = get_node_or_null(^"ThiefEvent")
 		var patrol: Variant = ev.get(&"patrol") if ev != null else null
 		var crew: Dictionary = (patrol as Object).get(&"guards") if patrol != null else {}
+		var ray: Array = cam_from_pick()
 		for id: Variant in crew:
 			var c := crew[id] as Node3D
 			if c == null or not is_instance_valid(c) or not c.is_visible_in_tree():
 				continue
-			var d1: float = _body_hit(c)
+			var d1: float = GamePlay.body_column_hit(c, ray[0], ray[1]) if _pick_screen.x >= 0.0 else INF  # (D1183: his body, not his spear's box)
 			if d1 < gd:
 				gd = d1
 				gbest = {"kind": "helper", "id": String(id), "node": c, "d": d1}
@@ -1886,6 +1889,24 @@ func _ray_hits(node: Node3D, from: Vector3, dir: Vector3) -> float:
 	return best
 
 
+## D1183 (the owner: "when hovering the guard post, the shrine, the temple, show its ring"): the hovered market
+## piece's uid to the guards' and the giant's rings.
+func _ring_hover(p: PlaceBase, target: Node3D) -> void:
+	var uid: String = ""
+	if p is MarketBase and target != null:
+		var i: int = p.piece_nodes.find(target)
+		if i >= 0 and i < p.layout.pieces.size() and p.layout.pieces[i].has_meta(&"uid"):
+			uid = String(p.layout.pieces[i].get_meta(&"uid"))
+	var ev: Node = get_node_or_null(^"ThiefEvent")
+	var patrol: Variant = ev.get(&"patrol") if ev != null else null
+	if patrol != null and String((patrol as Object).get(&"hover_uid")) != uid:
+		(patrol as Object).set(&"hover_uid", uid)
+		(patrol as Object).call(&"show_rings", p as MarketBase, p is MarketBase)
+	var gev: Node = get_node_or_null(^"GiantEvent")
+	if gev != null:
+		gev.call(&"set_hover", uid)
+
+
 func _update_hover(delta: float) -> void:
 	_hover_wait -= delta
 	if _hover_wait > 0.0:
@@ -1908,6 +1929,7 @@ func _update_hover(delta: float) -> void:
 	_hover_node = target
 	_set_glow(target, true)
 	_tool_hint(p, target, true)
+	_ring_hover(p, target)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if target != null else Input.CURSOR_ARROW)
 	hud.world_tip(_hover_words(p, target))
 
@@ -9670,7 +9692,20 @@ func _fill_protection(w: CatalogWindow) -> void:
 			var next_hits: int = def.level_hits[lv]
 			var b: Button = UiStyle.button(tr("Upgrade to Lv%d") % (lv + 1), 11)
 			b.tooltip_text = ", ".join(parts) + "\n" + (tr("buildings can't be smashed") if next_hits <= 0 else tr("%d hits to smash a building") % next_hits)
-			var price: Label = _plain(", ".join(parts), 9, Color(UiPanel.TEXT, 0.7))
+			# (D1183, the owner: "show the icon of each thing needed, and how many I have and how many it needs"): the
+			# coins, then each good's picture with have/need, red while short
+			var price := HFlowContainer.new()
+			price.add_theme_constant_override(&"h_separation", 10)
+			price.alignment = FlowContainer.ALIGNMENT_CENTER
+			price.custom_minimum_size = Vector2(170, 0)
+			var short := Color(1.0, 0.55, 0.5)
+			price.add_child(Icons.amount("coin", str(coins), 18.0, UiPanel.TEXT if game.coins >= coins else short))
+			for k: Variant in items:
+				var have: int = game.count(StringName(String(k)))
+				var need: int = int(items[k])
+				var chip: Control = Icons.amount(String(k), "%d/%d" % [have, need], 32.0, UiStyle.GOOD if have >= need else short)
+				chip.tooltip_text = Icons.name_of(String(k))
+				price.add_child(chip)
 			var right := VBoxContainer.new()
 			right.add_child(b)
 			right.add_child(price)
@@ -13913,7 +13948,14 @@ var _warned_orders: Dictionary = {}  # order id -> true once "about to run out" 
 
 
 ## Tell the player something (a notification, top right). `target` is called when it is tapped.
+## D1183 (the owner: "the giant's notice should show the giant; the thief's too"): the face of the thief or giant the
+## events are telling of (ThiefEvent, GiantEvent set it): their notices carry it.
+var event_faces: Dictionary = {"thief": "", "giant": ""}
+
+
 func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "", icon2: String = "") -> void:
+	if icon.is_empty() and not String(event_faces.get(type, "")).is_empty():
+		icon = String(event_faces[type])
 	if notes == null:
 		hud.toast(text)
 		return
@@ -20214,6 +20256,42 @@ func _body_hit(node: Node3D) -> float:
 	if cam == null or node == null or not is_instance_valid(node) or not node.is_visible_in_tree() or _pick_screen.x < 0.0:
 		return INF
 	return shape_hit(node, cam.project_ray_origin(_pick_screen), cam.project_ray_normal(_pick_screen))
+
+
+## D1183: the pick ray (origin, direction) from the mouse; [] when there is no camera.
+func cam_from_pick() -> Array:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null:
+		return [Vector3.ZERO, Vector3.DOWN]
+	return [cam.project_ray_origin(_pick_screen), cam.project_ray_normal(_pick_screen)]
+
+
+## D1183 (the owner: "fix the click on the guard: a click outside him still counts"): an animated body's box holds
+## its spear, its arms and its plate; this asks the body itself: an upright column at the character, as tall as its
+## meshes (at most 2.4 m) and BODY_RADIUS wide. How far along the ray it meets it, INF if it misses.
+const BODY_RADIUS: float = 0.3
+
+
+static func body_column_hit(node: Node3D, from: Vector3, dir: Vector3) -> float:
+	if node == null or not is_instance_valid(node) or not node.is_visible_in_tree():
+		return INF
+	var h: float = float(node.get_meta(&"body_h")) if node.has_meta(&"body_h") else -1.0
+	if h <= 0.0:
+		h = 0.0
+		for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+			var mi := m as MeshInstance3D
+			if mi.mesh == null or mi.name == "Contact" or mi.name == "Glow" or mi.skin == null:
+				continue
+			var box: AABB = mi.global_transform * mi.get_aabb()
+			h = maxf(h, box.end.y - node.global_position.y)
+		h = clampf(h if h > 0.0 else 1.6, 0.6, 2.4)
+		node.set_meta(&"body_h", h)
+	var s: float = node.global_transform.basis.get_scale().y
+	var base: Vector3 = node.global_position
+	var pts: PackedVector3Array = Geometry3D.get_closest_points_between_segments(from, from + dir * 500.0, base, base + Vector3.UP * h)
+	if pts[0].distance_to(pts[1]) > BODY_RADIUS * maxf(s, 0.5):
+		return INF
+	return from.distance_to(pts[0])
 
 
 ## D403: how far along the ray it meets the node's own shape (its meshes' triangles; an animated body's box), INF if

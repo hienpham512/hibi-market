@@ -129,7 +129,7 @@ func _card(i: int) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var chosen: bool = i == current
-	for state: String in ["normal", "hover", "pressed", "focus"]:
+	for state: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var box := StyleBoxFlat.new()
 		box.bg_color = Color(0.32, 0.22, 0.1, 0.85) if chosen else Color(0.1, 0.1, 0.2, 0.6 if state != "hover" else 0.85)
 		box.border_color = Color(1.0, 0.82, 0.48, 1.0 if chosen or state == "hover" else 0.25)
@@ -179,6 +179,12 @@ func _card(i: int) -> Button:
 		extra.custom_minimum_size = Vector2(_card_size.x - 14, 0)
 		extra.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(extra)
+	# (D1183, the owner: "a card that says it needs a level: disable it"): a fifth entry true: locked, greyed, not chosen
+	if item.size() > 4 and bool(item[4]) and i != current:
+		b.disabled = true
+		b.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
+		b.modulate = Color(1, 1, 1, 0.45)
+		return b
 	b.pressed.connect(func() -> void:
 		queue_free()
 		if i != current and on_pick.is_valid():

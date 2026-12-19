@@ -246,11 +246,17 @@ msgstr "手里拿着%s：在生长中的作物上移动。"
 msgid "%s is built!"
 msgstr "%s建好了！"
 
+msgid "%s is coming soon! Click here to go to the market."
+msgstr "%s快来了！点击这里前往市场。"
+
 msgid "%s is coming soon! Have its favourite goods ready: %s."
 msgstr "%s快来了！准备好它爱吃的东西：%s。"
 
 msgid "%s is coming! Customers are running away!"
 msgstr "%s来了！客人们都跑掉了！"
+
+msgid "%s is coming! Customers are running away! Click here to see it."
+msgstr "%s来了！顾客们都跑了！点击这里查看。"
 
 msgid "%s is full and happy"
 msgstr "%s吃饱了，很开心"
@@ -854,6 +860,12 @@ msgstr "一眨眼就倒好端上的茶壶。"
 
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "小偷正在偷%s的东西！快抓住他！"
+
+msgid "A thief is stealing from %s! Catch them! Click here to see them."
+msgstr "有小偷在%s偷东西！抓住他们！点击这里查看。"
+
+msgid "A thief is stealing from %s! Click here to go to the market."
+msgstr "有小偷在%s偷东西！点击这里前往市场。"
 
 msgid "A thief is stealing from %s! Go to the market and catch them!"
 msgstr "小偷正在偷%s的东西！快去市场抓住他！"

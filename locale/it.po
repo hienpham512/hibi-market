@@ -246,11 +246,17 @@ msgstr "%s in mano: passa sulle colture che crescono."
 msgid "%s is built!"
 msgstr "%s è costruito!"
 
+msgid "%s is coming soon! Click here to go to the market."
+msgstr "%s arriva presto! Clicca qui per andare al mercato."
+
 msgid "%s is coming soon! Have its favourite goods ready: %s."
 msgstr "%s arriva presto! Prepara i suoi cibi preferiti: %s."
 
 msgid "%s is coming! Customers are running away!"
 msgstr "Arriva %s! I clienti scappano!"
+
+msgid "%s is coming! Customers are running away! Click here to see it."
+msgstr "Arriva %s! I clienti scappano! Clicca qui per vederlo."
 
 msgid "%s is full and happy"
 msgstr "%s è sazio e felice"
@@ -854,6 +860,12 @@ msgstr "Una teiera che versa e serve in un batter d'occhio."
 
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Un ladro sta rubando da %s! Prendilo!"
+
+msgid "A thief is stealing from %s! Catch them! Click here to see them."
+msgstr "Un ladro sta rubando da %s! Prendilo! Clicca qui per vederlo."
+
+msgid "A thief is stealing from %s! Click here to go to the market."
+msgstr "Un ladro sta rubando da %s! Clicca qui per andare al mercato."
 
 msgid "A thief is stealing from %s! Go to the market and catch them!"
 msgstr "Un ladro sta rubando da %s! Vai al mercato a prenderlo!"

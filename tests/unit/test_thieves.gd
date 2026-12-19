@@ -72,6 +72,17 @@ func test_not_below_the_level_but_at_night_too() -> void:  # (D1122: thieves com
 	_teardown()
 
 
+## D1183 (the owner: "when the giant is there, no thief comes").
+func test_no_thief_while_a_giant_is_here() -> void:
+	_setup()
+	_due("pickpocket")
+	game.giant = {"giant": "daidarabotchi", "since": game.now()}
+	assert_eq(_ask(&"thief_come", {"store": "vegetable"}).error, &"giant_here", "not while the giant is in town")
+	game.giant = {}
+	assert_true(_ask(&"thief_come", {"store": "vegetable"}).accepted, "it comes once the giant has gone")
+	_teardown()
+
+
 func test_steal_caught_once() -> void:
 	_setup()
 	_due("pickpocket")

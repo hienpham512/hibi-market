@@ -1,9 +1,10 @@
 // D1168 (the owner: "make the protection ring look better, like an effect"): a shrine's or the temple's circle of
 // protection on the ground while a giant visits: a bright band with a soft halo, a faint glow filling the circle, and
 // a ring of marks turning slowly inside the band (level 3: a second one, turning the other way); the whole breathing
-// gently. Drawn added over the world on a flat square (its size: the circle and a margin).
+// gently. Drawn added on a flat square (its size: the circle and a margin) lying on the ground. D1183 (the owner: "the
+// rings should be on the ground, not over the models"): depth-tested, so buildings and people stand in front of it.
 shader_type spatial;
-render_mode unshaded, blend_add, depth_test_disabled, cull_disabled, shadows_disabled, depth_draw_never;
+render_mode unshaded, blend_add, cull_disabled, shadows_disabled, depth_draw_never;
 
 uniform vec4 colour : source_color = vec4(1.0, 0.8, 0.32, 1.0);
 uniform float radius = 6.0;      // (metres)

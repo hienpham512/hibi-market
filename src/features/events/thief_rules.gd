@@ -137,6 +137,8 @@ func _thief_come(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
 	if not game.thief.is_empty():
 		return BackendResult.refuse("", &"busy")  # (one thief at a time)
+	if not game.giant.is_empty():
+		return BackendResult.refuse("", &"giant_here")  # (D1183, the owner: "when the giant is there, no thief comes")
 	var i: int = due_index(game)
 	var debug_one: bool = OS.is_debug_build() and _debug_due and i >= 0
 	if not open_now(game) and not debug_one:

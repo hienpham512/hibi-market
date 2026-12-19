@@ -246,11 +246,17 @@ msgstr "Đang cầm %s: rê qua cây đang lớn."
 msgid "%s is built!"
 msgstr "Đã xây xong %s!"
 
+msgid "%s is coming soon! Click here to go to the market."
+msgstr "%s sắp đến! Bấm vào đây để đến chợ."
+
 msgid "%s is coming soon! Have its favourite goods ready: %s."
 msgstr "%s sắp đến! Hãy chuẩn bị món nó thích: %s."
 
 msgid "%s is coming! Customers are running away!"
 msgstr "%s đến rồi! Khách chạy hết rồi!"
+
+msgid "%s is coming! Customers are running away! Click here to see it."
+msgstr "%s đang đến! Khách đang bỏ chạy! Bấm vào đây để xem."
 
 msgid "%s is full and happy"
 msgstr "%s đã no và vui"
@@ -854,6 +860,12 @@ msgstr "Ấm trà rót và phục vụ trong chớp mắt."
 
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Có trộm đang lấy đồ ở %s! Bắt nó!"
+
+msgid "A thief is stealing from %s! Catch them! Click here to see them."
+msgstr "Có trộm đang lấy đồ ở %s! Bắt nó! Bấm vào đây để xem."
+
+msgid "A thief is stealing from %s! Click here to go to the market."
+msgstr "Có trộm đang lấy đồ ở %s! Bấm vào đây để đến chợ."
 
 msgid "A thief is stealing from %s! Go to the market and catch them!"
 msgstr "Có trộm đang lấy đồ ở %s! Hãy đến chợ bắt nó!"
