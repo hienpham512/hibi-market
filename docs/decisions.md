@@ -12066,3 +12066,14 @@ goods when there are no orders". GamePlay._order_work: with keeper_needs empty, 
 (_auto_first, D1192: shops empty with a seller on shift) that the storehouse holds fewer than SHOP_STOCK_FOR (5) of;
 the same work follows (collect, craft, grow), never a rush (the taken orders' only, D1090). Probe
 tools/smoke/d1202_keeper_shops.gd (no orders, the vegetable stall emptied): Hiro made miso, Nana collected milk.
+
+## D1203 — Helpers buy rare seeds with no limit but the kokorozuke; seeds bought even with no coins left (19 Dec 2026)
+The owner: "rare crops: allowed to buy for every one, no limit as long as the player has enough night coins". The rare
+corner's rule already had no limit but the kokorozuke (RareSeeds.buy, every rare crop listed); the helpers held back:
+- The crop keeper's seed choice (_seeds_to_buy): after the ordinary seeds, any rare crop sowable on the plot, bought
+  from the rare corner (kokorozuke) when he has no seed to sow.
+- _grow_for (orders, empty shops, priorities, the factory and animal keepers' crops): a rare crop's seeds bought from
+  the rare corner (the ordinary shop refuses them: he gave up before).
+- _seed_count: the packets a helper buys, a full SEED_PACK when the coins cover it, else what they cover, at least one:
+  with no coins left the purchase now reaches staff_pay's kokorozuke (D1187; it asked for 0 before). The coin checks
+  before buying accept kokorozuke enough too.

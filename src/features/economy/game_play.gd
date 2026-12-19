@@ -11385,7 +11385,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						if (await _buy_rare_seeds(who, farm, i, pri)).accepted:
 							return
 						continue
-					var pn: int = mini(SEED_PACK, game.coins / maxi(1, pit.seed_cost))
+					var pn: int = _seed_count(pit)
 					var rp: BackendResult = await _staff_ask(&"buy_seeds", {"crop": pri, "count": pn}, who)
 					if rp.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (pit.seed_cost * pn))
@@ -11404,7 +11404,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						var rb2: BackendResult = await _buy_rare_seeds(who, farm, i, buy)
 						_weighted_done(who, CROP_WEIGHTS, String(by_kind.get(buy, "")) if rb2.accepted else "")
 						return
-					var n: int = mini(SEED_PACK, game.coins / maxi(1, it.seed_cost))
+					var n: int = _seed_count(it)
 					var rb: BackendResult = await _staff_ask(&"buy_seeds", {"crop": buy, "count": n}, who)
 					if rb.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (it.seed_cost * n))
@@ -11774,11 +11774,15 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		if crop.is_empty():
 			continue
 		if int(game.seeds.get(crop, 0)) <= 0:
-			var seed_cost: int = (game.items.get(StringName(crop)) as ItemData).seed_cost
-			var n: int = mini(SEED_PACK, game.coins / maxi(1, seed_cost))
-			if n <= 0 or not (await _staff_ask(&"buy_seeds", {"crop": crop, "count": n}, who)).accepted:
-				return false
-			_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (seed_cost * n))
+			var cit: ItemData = game.items.get(StringName(crop)) as ItemData
+			if cit.rare:  # (D1203: a rare crop: a packet from the rare corner, for kokorozuke)
+				if not (await _buy_rare_seeds(who, farm, i, crop)).accepted:
+					return false
+			else:
+				var n: int = _seed_count(cit)
+				if not (await _staff_ask(&"buy_seeds", {"crop": crop, "count": n}, who)).accepted:
+					return false
+				_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (cit.seed_cost * n))
 		if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
 			continue
 		await _go_work(who, farm, farm.piece_nodes[i].position + Vector3(0, 0, 1.25), farm.piece_nodes[i].position)
@@ -11986,9 +11990,16 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 	cheap.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.seed_cost < b.seed_cost)
 	for it: ItemData in cheap:
 		choices.append(String(it.id))
+	# (D1203, the owner: "rare crops can be bought for every one, no limit, as long as the player has the night coins"):
+	# after the ordinary seeds, any rare crop sowable here (a packet from the rare corner, for kokorozuke)
+	if not held and not last_ok:
+		for rit: ItemData in RareSeeds.rare_crops(game):
+			if _sowable(rit, paddy):
+				choices.append(String(rit.id))
 	for id: String in choices:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
-		if _sowable(it, paddy) and int(game.seeds.get(id, 0)) <= 0 and it.seed_cost > 0 and game.coins >= it.seed_cost:
+		if _sowable(it, paddy) and int(game.seeds.get(id, 0)) <= 0 and it.seed_cost > 0 and not it.rare \
+				and (game.coins >= it.seed_cost or game.kokorozuke >= int(ceil(float(it.seed_cost) / MarketRules.KOKORO_AS_COINS))):
 			return id
 		# D1104 (the owner: "the crop helper can buy rare seeds too, as long as the player has enough night coins"): a
 		# rare crop wanted or grown there last: a packet from the rare corner, for kokorozuke (the night customers' tips)
@@ -12170,11 +12181,18 @@ func _buy_rare_seeds(who: String, farm: FarmBase, i: int, crop: String) -> Backe
 	return r
 
 
+## D1203: how many seed packets a helper buys: a full SEED_PACK when the coins cover it, else what they cover, and one
+## at least (paid in kokorozuke when the coins run out: staff_pay, D1187).
+func _seed_count(it: ItemData) -> int:
+	return clampi(game.coins / maxi(1, it.seed_cost), 1, SEED_PACK)
+
+
 ## D1002: a priority crop to buy seeds of for this kind of plot: sowable now, none held, the coins for one ("" if none).
 func _priority_seed_to_buy(paddy: bool) -> String:
 	for id: Variant in _priority_crop_needs():
 		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
-		if _sowable(it, paddy) and int(game.seeds.get(String(id), 0)) <= 0 and it.seed_cost > 0 and game.coins >= it.seed_cost:
+		if _sowable(it, paddy) and int(game.seeds.get(String(id), 0)) <= 0 and it.seed_cost > 0 and not it.rare \
+				and (game.coins >= it.seed_cost or game.kokorozuke >= int(ceil(float(it.seed_cost) / MarketRules.KOKORO_AS_COINS))):
 			return String(id)
 		# D1103 (the owner: "golden rice in priority, but the helper doesn't buy and plant it"): a rare crop's seeds
 		# aren't sold for coins: a packet from Tama's rare corner, for kokorozuke, when the player has enough
