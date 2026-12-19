@@ -12310,3 +12310,17 @@ rocking a little with the stroke, the head lifted to look ahead; each arm round 
 apart, the elbow bending over the water; the legs fluttering, three kicks a stroke. HandHold leaves the arms alone
 while a character swims (no hold or resting pose over the stroke). Clip: tools/smoke/d1228_swim_clip.gd (frames, and
 a GIF made from them, in docs/screenshots).
+
+## D1229 — Each shrine's and the temple's level its own model (19 Dec 2026)
+The owner chose "upgrade the model" (over D1181's dressing round the level-1 model). tools/blender/shrine_levels.py
+builds level 2 and level 3 of the four guardian buildings on their own level-1 model (same place and size), the parts
+placed by rays cast at the building: the roadside shrine 2: a small vermilion torii before it hung with a straw
+shimenawa and paper shide; 3: + a pair of stone lanterns, paper lanterns, a gold jewel on the ridge. The Inari shrine
+2: a shimenawa and an offering box at the hall past the torii tunnel, red nobori banners along the way in; 3: + stone
+lanterns at the way in, paper lanterns, gold ornaments on the ridge. Jizo 2: pinwheels and flower vases; 3: + stone
+lanterns and red banners. The old temple (it has its own bronze burner) 2: a pair of stone lanterns by the steps, two
+big paper lanterns at the front eave; 3: + gold ornaments at the ridge, red banners, a temple curtain across the front.
+In the game (_dress_guardians → _level_model) a level with its model shows it in place of the level-1 meshes (hidden;
+level 1 shows them again), with a warm light at level 3; the old dressing is kept only for a building with no level
+model. Previews in docs/screenshots (Blender renders of 1–3 each, the market's camera on the placed temple and Inari
+shrine). Probe tools/smoke/d1229_shrine_models.gd.

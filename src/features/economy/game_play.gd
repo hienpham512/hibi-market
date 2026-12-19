@@ -10503,12 +10503,26 @@ func _dress_guardians() -> void:
 		if node == null or not is_instance_valid(node):
 			continue
 		var lv: int = GiantRules.guardian_level(game, String(e.uid))
-		if int(node.get_meta(&"dress_level", 1)) == lv and (lv == 1 or node.get_node_or_null("LevelDress") != null):
+		if int(node.get_meta(&"dress_level", 1)) == lv and (lv == 1 or node.get_node_or_null("LevelDress") != null \
+				or node.get_node_or_null("LevelModel") != null):
 			continue
 		var old: Node = node.get_node_or_null("LevelDress")
 		if old != null:
 			old.free()
 		node.set_meta(&"dress_level", lv)
+		# D1229 (the owner chose "upgrade the model"): a level's own model (tools/blender/shrine_levels.py: the level-1
+		# model with what the shrine or temple gains) in place of the level-1 one; the dressing only where none exists
+		if _level_model(node, lv):
+			if lv >= 3:
+				var warm := OmniLight3D.new()
+				warm.name = "LevelGlow"
+				warm.light_color = Color(1.0, 0.78, 0.45)
+				warm.light_energy = 1.0
+				warm.omni_range = maxf(PlaceBase._size_of(node).x * node.scale.x * 1.4, 4.0)
+				warm.shadow_enabled = false
+				warm.position = Vector3(0, PlaceBase._size_of(node).y * 0.6, PlaceBase._size_of(node).z * 0.4)
+				node.add_child(warm)
+			continue
 		if lv <= 1:
 			continue
 		var size: Vector3 = PlaceBase._size_of(node)
@@ -10532,6 +10546,35 @@ func _dress_guardians() -> void:
 			glow.shadow_enabled = false
 			glow.position = Vector3(0, size.y * s.y * 0.6 + 0.5, front * 0.5)
 			dress.add_child(glow)
+
+
+## D1229: shows `node`'s level model (<its model>_lv<lv>.glb) over its level-1 meshes (hidden); level 1 the meshes
+## again. False when that level has no model of its own.
+func _level_model(node: Node3D, lv: int) -> bool:
+	var old: Node = node.get_node_or_null("LevelModel")
+	if old != null:
+		old.free()
+	var glow: Node = node.get_node_or_null("LevelGlow")
+	if glow != null:
+		glow.free()
+	var base: String = node.scene_file_path
+	if base.is_empty():
+		for c: Node in node.get_children():
+			if String(c.scene_file_path).ends_with(".glb"):
+				base = c.scene_file_path
+				break
+	var path: String = base.get_basename() + "_lv%d.glb" % lv if not base.is_empty() else ""
+	var has: bool = lv >= 2 and not path.is_empty() and ResourceLoader.exists(path)
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).visible = not has
+	if not has:
+		return false
+	var scene := load(path) as PackedScene
+	var n: Node3D = scene.instantiate() as Node3D
+	n.name = "LevelModel"
+	node.add_child(n)
+	ToonMaterials.apply(n)
+	return true
 
 
 ## One dressing piece, `height` metres tall (and never wider than `most_wide`), on the ground at `at` (the shrine's
