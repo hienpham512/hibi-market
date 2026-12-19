@@ -1673,9 +1673,27 @@ func _seller_swap(r: BackendRequest) -> BackendResult:
 	var order: Array = setup.get("order", [])
 	var qty: Dictionary = setup.get("qty", {})
 	var shelf: Dictionary = game.stock.get(store, {})
+	var dropped: Array = setup.get("dropped", [])
+	if in_id.is_empty():  # (D1215, the owner: "remove the 0 quantity from the list; add it back whenever it is back,
+		# except the ones in priority and on sale"): a good sold out, none in the storehouse, off the list, remembered
+		if not order.has(out_id) or int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0:
+			return _no(&"not_ready")
+		if PriorityRules.sale_pct(game, out_id) > 0 or game.helpers_first.has(out_id):
+			return _no(&"not_allowed")
+		order.erase(out_id)
+		qty.erase(out_id)
+		shelf.erase(out_id)
+		if not dropped.has(out_id):
+			dropped.append(out_id)
+		game.stock[store] = shelf
+		game.setups[store] = {"order": order, "qty": qty, "dropped": dropped}
+		var gone := _ok()
+		gone.data = {"out": out_id, "in": ""}
+		return gone
 	var item: ItemData = game.items.get(StringName(in_id)) as ItemData
 	if order.has(in_id) or item == null or String(item.store) != game.family_of(store):
 		return _no(&"bad_request")
+	dropped.erase(in_id)  # (D1215: back on the list)
 	if out_id.is_empty():  # (D705, the owner: "with staff and the switch on, they fill the list's empty places too")
 		var space: Vector2i = room(game, store, game.building_level(&"market", StringName(store), 1))
 		if order.size() >= space.x or game.count(item.id) <= 0:
@@ -1692,7 +1710,7 @@ func _seller_swap(r: BackendRequest) -> BackendResult:
 		qty.erase(out_id)
 		shelf.erase(out_id)
 	game.stock[store] = shelf
-	game.setups[store] = {"order": order, "qty": qty}
+	game.setups[store] = {"order": order, "qty": qty, "dropped": dropped}
 	var out := _ok()
 	out.data = {"out": out_id, "in": in_id}
 	return out

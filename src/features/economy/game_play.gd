@@ -1651,7 +1651,8 @@ func _helpers_restock() -> void:
 		if set_up and not game.seller_fixed.has(key):
 			var gone: String = ""
 			for id: Variant in planned:
-				if int(shelf.get(String(id), 0)) <= 0 and game.count(StringName(String(id))) <= 0:
+				if int(shelf.get(String(id), 0)) <= 0 and game.count(StringName(String(id))) <= 0 \
+						and PriorityRules.sale_pct(game, String(id)) <= 0 and not game.helpers_first.has(String(id)):  # (D1215: those stay)
 					gone = String(id)
 					break
 			if not gone.is_empty():
@@ -1670,13 +1671,21 @@ func _helpers_restock() -> void:
 						"in": String(best.id), "by": sellers[0]}))
 					if sw.accepted:
 						_sellers_act(key, &"buy")
+				else:  # (D1215: nothing to put in its place: off the list till it is back; not a good on sale or in priority)
+					await Backend.submit(BackendRequest.new(&"seller_swap", {"store": key, "out": gone, "in": "", "by": sellers[0]}))
 			# (D705: the list's empty places filled too, one a turn, the dearest good the storehouse has for it)
 			var listed: Dictionary = (game.setups.get(key, {}) as Dictionary).get("qty", {})
 			var free: int = MarketRules.room(game, key, slot.level).x - ((game.setups.get(key, {}) as Dictionary).get("order", []) as Array).size()
 			if free > 0:
 				var pick: ItemData = null
+				# (D1215: a good dropped when it ran out comes back first, once the storehouse has it again)
+				for did: Variant in ((game.setups.get(key, {}) as Dictionary).get("dropped", []) as Array):
+					var dit: ItemData = game.items.get(StringName(String(did))) as ItemData
+					if dit != null and not listed.has(String(did)) and game.count(dit.id) - int(keep.get(String(did), 0)) > 0:
+						pick = dit
+						break
 				var avoid2: Dictionary = _siblings_goods(key)  # (D1086)
-				for pass_n: int in 2:
+				for pass_n: int in (2 if pick == null else 0):
 					for item: ItemData in game.items.values():
 						if String(item.store) == game.family_of(key) and not listed.has(String(item.id)) \
 								and (pass_n == 1 or not avoid2.has(String(item.id))) \

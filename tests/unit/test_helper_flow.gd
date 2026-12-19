@@ -54,3 +54,26 @@ func test_the_fisher_buys_a_rod() -> void:
 	assert_true(game.coins < 10000, "paid for the rod")
 	assert_true(MarketRules.tool_uses(game, "tool_rod") > 0, "the rod in the storehouse, one use worn")
 	game.free()
+
+
+## D1215 (the owner: "with the switch on, the seller removes the 0-quantity goods from the list and adds them back when
+## they are back, except those in priority and on sale").
+func test_seller_drops_and_brings_back() -> void:
+	_setup()
+	game.staff["s03_shizu"] = {"job": "store:veg", "level": 1, "xp": 0, "hired": game.now()}
+	var store: String = "veg"
+	game.lots[store] = "vegetable_store"
+	game.setups[store] = {"order": ["daikon", "cabbage"], "qty": {"daikon": 5, "cabbage": 5}}
+	game.stock[store] = {}
+	game.add_item(&"daikon", -game.count(&"daikon"))
+	game.add_item(&"cabbage", -game.count(&"cabbage"))
+	game.helpers_first = ["cabbage"]
+	var r: BackendResult = _ask(&"seller_swap", {"store": store, "out": "daikon", "in": "", "by": "s03_shizu"})
+	assert_true(r.accepted, "sold out, none stored: off the list")
+	assert_false((game.setups[store].order as Array).has("daikon"), "gone from the list")
+	assert_true((game.setups[store].dropped as Array).has("daikon"), "remembered")
+	assert_eq(_ask(&"seller_swap", {"store": store, "out": "cabbage", "in": "", "by": "s03_shizu"}).error, &"not_allowed", "a priority good stays")
+	game.add_item(&"daikon", 3)
+	assert_true(_ask(&"seller_swap", {"store": store, "out": "", "in": "daikon", "by": "s03_shizu"}).accepted, "back on the list")
+	assert_false((game.setups[store].dropped as Array).has("daikon"), "no longer dropped")
+	game.free()

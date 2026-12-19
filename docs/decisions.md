@@ -12172,3 +12172,13 @@ there are no orders taken, the order keepers take care of the other orders too".
   orders told but not taken yet (beyond what the orders hold) come next, never rushed; then the empty shops' (D1202).
 Probe tools/smoke/d1214_talk_icon.gd (the order taker took the test order at once: a taker takes told and untold
 offers alike).
+
+## D1215 — With "Let the seller change the list" on: sold-out goods leave the list and come back (19 Dec 2026)
+The owner: "the seller, when allowed to change the list, always fills the shop's empty places when possible; remove the
+0-quantity goods from the shop's list, add them back whenever they are back, except those in priority and on sale".
+- seller_swap {out, in: ""}: a good with none on the shelf and none in the storehouse leaves the list (not on sale, not
+  a Helpers-first good: refused not_allowed), remembered in its setup's `dropped`.
+- The seller's turn: the sold-out good (never one on sale or in priority) is swapped for another of the kind when the
+  storehouse has one, else dropped; an empty place is filled first with a dropped good back in the storehouse, else the
+  dearest good of the kind it has (as D705). The player's own Setup resets the list (and what was dropped).
+Test test_seller_drops_and_brings_back.
