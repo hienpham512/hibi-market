@@ -19678,6 +19678,7 @@ func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, 
 	c.lighting = market.lighting
 	c.pause_seconds = 0.0
 	c.shown = MarketCharacter.Shown.ALWAYS
+	c.swims_at = LookDev.WATER_LEVEL  # (D1210: through water he swims, never walking on the bottom)
 	c.position = seat
 	market.add_child(c)
 	c.rotation.y = atan2(dir.x, dir.z)
@@ -20210,7 +20211,9 @@ func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int) -> Array:
 	var water: float = LookDev.WATER_LEVEL
 	var best: Array = []
 	var best_d: float = INF
-	for r: int in range(0, 60 if strict > 0 else 34, 2):  # (D1209: further, to reach the player's own land)
+	# (D1209: further, to reach the player's own land; D1210, the owner: "not on locked land at river 0_0": as far as
+	# it takes along the water, his own land the nearest to his part)
+	for r: int in range(0, 200 if strict > 0 else 34, 2):
 		for k: int in maxi(1, r * 3):
 			var a: float = TAU * float(k) / float(maxi(1, r * 3))
 			var p: Vector2 = near + Vector2(cos(a), sin(a)) * float(r)

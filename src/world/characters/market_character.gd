@@ -83,6 +83,11 @@ var _sway: Vector3 = Vector3.ZERO  # (the eased lean x, roll z and hop y)
 ## D466 (the owner: "the ducks swim in the pond, not walk"): swimming at this height (in its parent's space) instead of
 ## standing on the ground: a little low in the water with a slow bob, no shadow on the ground. NAN: walks.
 var swim_height: float = NAN
+## D1210 (the owner: "Tetsu walks under the water to deliver his fish: make him swim when he reaches water"): the water's
+## level where this character swims when the ground under them is deeper (NAN: never): chest-deep at the surface, no
+## shadow on the bottom.
+var swims_at: float = NAN
+var _in_water: bool = false
 const SWIM_SINK: float = 0.06
 ## Walks in animal form and takes its human shape when it stops.
 @export var walk_as_animal: bool = false
@@ -559,7 +564,7 @@ func _apply_presence() -> void:
 			_spirit_motion()
 	if _blob != null:
 		_blob.scale = Vector3.ONE * maxf(t, 0.001)
-		_blob.visible = is_nan(swim_height)
+		_blob.visible = is_nan(swim_height) and not _in_water
 
 
 ## D538: the tsukumo's rock, waddle and hop (see spirit_motion), eased between them.
@@ -727,6 +732,10 @@ func _stand_on_ground(delta: float) -> void:
 			return
 	var world: Vector3 = global_position
 	var h: float = _place_ref.call("walk_height", world.x, world.z)
+	_in_water = not is_nan(swims_at) and h < swims_at - 0.25
+	if _in_water:  # (D1210: swimming: chest-deep at the surface)
+		var tall: float = shadow_size / 0.42 if shadow_size > 0.0 else 1.2
+		h = swims_at - tall * 0.45
 	var local_y: float = (get_parent() as Node3D).to_local(Vector3(world.x, h, world.z)).y if get_parent() is Node3D else h
 	position.y = lerpf(position.y, local_y, minf(1.0, delta * 12.0))
 

@@ -12135,3 +12135,10 @@ passes: on owned land with nothing on its cell (no object, no small piece, no gr
 ground tile allowed; then anywhere on the shore as before. Probe tools/smoke/d1209_tetsu_seat.gd on the owner's save:
 six of seven water parts' seats now on owned, empty cells; the farthest river corner (river_0_0, no owned land within
 60 m of its water) keeps a free spot on land not bought.
+
+## D1210 — Tetsu swims through water instead of walking on its bottom (19 Dec 2026)
+The owner: "Tetsu walks under the water to deliver his fish: make him swim when he reaches water". MarketCharacter
+.swims_at: a water level; while walking, where the ground under them is deeper (more than 0.25 m below it) the
+character keeps chest-deep at its surface (0.45 of their height under it), their shadow off the bottom. Tetsu has it
+(LookDev.WATER_LEVEL). Probe tools/smoke/d1210_tetsu_swim.gd: walked into the river (its bottom −2.4 m) he stays at
+−1.34 with the water at −0.75.
