@@ -11907,3 +11907,14 @@ reward pack should be highlighted when ready to collect".
 - A reward ready to claim: its button glows (a gold ring behind it), pulses brighter and bounces; the day's pack row,
   ready, sits in a softly breathing gold band.
 Probe tools/smoke/d1188_fit.gd at 960×600 (bag, chat, Your places, Books: all inside).
+
+## D1189 — Goods as pictures in notices and an item's "From"; the giant's face on its pack (19 Dec 2026)
+The owner: "should have the icons of the items" (the giant's notice in the bell list); "should show the items' icons
+here too" (an item card's From); "show the giant's avatar here too, and the modal must not overflow the screen" (its
+reward pack).
+- Notifications carry `items` (item ids; Notifications.post, GamePlay.notify): the bell list draws them under the words,
+  each its picture with how many the player has. The giant's evening and "coming soon" notices pass its liked goods.
+- InfoCard: a line's value may be a Dictionary {item: count}: drawn as picture tiles with ×n; _item_story's From line
+  gives the recipe's inputs so.
+- PackCard.face: who a pack is from; the giant's pack shows its portrait. (ModalFit, D1188, keeps it inside the screen.)
+Probes tools/smoke/d1189_*.gd (shots at 960×600).

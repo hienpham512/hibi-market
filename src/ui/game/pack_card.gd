@@ -17,6 +17,8 @@ var kokoro: int = 0
 var items: Dictionary = {}
 var decor: Array = []   # [[icon id, name]]
 var subtitle: String = ""  # (D772: what it is from; the day's orders by default)
+## D1189 (the owner: "show the giant's avatar here too"): who it is from (a giant's face), over the pack; null none.
+var face: Texture2D
 
 var _t: float = 0.0
 
@@ -68,6 +70,14 @@ func _ready() -> void:
 	head.add_theme_color_override(&"font_color", colour)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
+	if face != null:
+		var who := TextureRect.new()
+		who.texture = face
+		who.custom_minimum_size = Vector2(88, 88)
+		who.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		who.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		who.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(who)
 	var box := Icons.best("bundle")
 	var pic := TextureRect.new()
 	pic.texture = box

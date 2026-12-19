@@ -173,14 +173,15 @@ func _face(g: GiantData) -> String:
 func _dusk_notice(g: GiantData, plan: Dictionary) -> void:
 	_face(g)
 	play.notify("giant", tr("%s may come tonight between %s and %s (%s). It loves: %s.") % [tr(g.display_name),
-		_clock(int(plan.from)), _clock(int(plan.to)), tr(String(GiantRules.STRENGTH_WORDS[int(plan.strength)])), _liked_words(g)])
+		_clock(int(plan.from)), _clock(int(plan.to)), tr(String(GiantRules.STRENGTH_WORDS[int(plan.strength)])), _liked_words(g)],
+		null, "", "", "", GiantRules.liked_now(play.game, g).keys())  # (D1189: the goods' pictures)
 
 
 func _near_notice(g: GiantData) -> void:
 	_face(g)
 	play.notify("giant", tr("%s is coming soon! Have its favourite goods ready: %s.") % [tr(g.display_name), _liked_words(g)] + " "
 		+ tr("Tip: build a shrine or the temple in its way, then ring its bell when the giant is near."),
-		func() -> void: play.open_storehouse())
+		func() -> void: play.open_storehouse(), "", "", "", GiantRules.liked_now(play.game, g).keys())  # (D1189)
 	if play.places.current != &"market":  # (D1183: elsewhere: in the middle, a click takes the player to the market)
 		play.hud.toast(tr("%s is coming soon! Click here to go to the market.") % tr(g.display_name), GIANT_TOAST, _face(g), false,
 			func() -> void:
@@ -631,6 +632,8 @@ func _reward_pack(got: Array, g_name: String, pack: String = "grand") -> void:
 			_:
 				items[String(c[1])] = int(items.get(String(c[1]), 0)) + int(c[2])
 	card.items = items
+	if data != null:  # (D1189: the giant's face over its pack)
+		card.face = CustomerBook.portrait(StringName(String(data.character)))
 	play._show_overlay(card, card.closed, true)
 
 

@@ -14076,13 +14076,14 @@ var _warned_orders: Dictionary = {}  # order id -> true once "about to run out" 
 var event_faces: Dictionary = {"thief": "", "giant": ""}
 
 
-func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "", icon2: String = "") -> void:
+func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "", icon2: String = "",
+		items: Array = []) -> void:
 	if icon.is_empty() and not String(event_faces.get(type, "")).is_empty():
 		icon = String(event_faces[type])
 	if notes == null:
 		hud.toast(text)
 		return
-	var note: Dictionary = notes.post(type, text, target, icon, merge_text, -1, icon2)
+	var note: Dictionary = notes.post(type, text, target, icon, merge_text, -1, icon2, items)
 	if not note.is_empty() and notes.os_alerts() and type in ["ship", "out_of_stock"] \
 			and not DisplayServer.window_is_focused():
 		DisplayServer.window_request_attention()  # (the Dock icon bounces: the closest a desktop game gets, D251)
@@ -16820,7 +16821,25 @@ func _note_row(note: Dictionary) -> Control:
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	row.add_child(words)
+	var goods: Array = note.get("items", [])
+	if goods.is_empty():
+		row.add_child(words)
+	else:  # (D1189, the owner: "it should have the items' icons"): the goods it names, each its picture and how many you have
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_theme_constant_override(&"separation", 4)
+		col.add_child(words)
+		var tiles := HFlowContainer.new()
+		tiles.add_theme_constant_override(&"h_separation", 10)
+		tiles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for id: Variant in goods:
+			var t: Control = Icons.amount(String(id), "%d" % game.count(StringName(String(id))), 34.0)
+			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tiles.add_child(t)
+		col.add_child(tiles)
+		row.add_child(col)
+		b.custom_minimum_size = Vector2(0, 100)
 	var ago: int = maxi(0, game.now() - int(note.at))
 	var when: Label = _plain(tr("just now") if ago < 60 else (_time(ago) + " " + tr("ago")), 9, Color(UiPanel.TEXT, 0.55))
 	when.custom_minimum_size = Vector2(90, 0)
@@ -21189,10 +21208,6 @@ func _item_story(item: ItemData) -> Array:
 		for r: RecipeData in game.recipes.values():
 			if r.output != item.id:
 				continue
-			var parts: Array[String] = []
-			for k: Variant in r.inputs:
-				var it: ItemData = game.items.get(StringName(String(k))) as ItemData
-				parts.append("%s ×%d" % [tr(it.display_name) if it != null else String(k), int(r.inputs[k])])
 			if r.stall != &"":
 				var t: TownBuildingData = game.town_types.get(r.stall) as TownBuildingData
 				var stall_id: String = String(r.stall)
@@ -21208,8 +21223,8 @@ func _item_story(item: ItemData) -> Array:
 					# (D759, the owner: "it should tell the name of the workshop")
 					out.append(["star", tr("The %s: bought at Tama's farm store (Factories), placed with Build") % building_name(ws), "",
 						func() -> void: _go_store(5, building_name(ws_go))])
-			if not parts.is_empty():
-				out.append(["storehouse", tr("From"), ", ".join(parts)])
+			if not (r.inputs as Dictionary).is_empty():
+				out.append(["storehouse", tr("From"), (r.inputs as Dictionary).duplicate()])  # (D1189: their pictures)
 			if r.unlock_level > game.level:
 				out.append(["star", tr("The recipe opens at"), tr("Level %d") % r.unlock_level])
 	for pen: Variant in MarketRules.ANIMALS:  # (an animal's product)

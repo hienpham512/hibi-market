@@ -110,13 +110,22 @@ func _ready() -> void:
 		w.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(w)
-		var v: Label = UiStyle.title(String(line[2]), 12, Color("ffd27a"))
-		v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		if String(line[2]).length() > 16:  # (polish-03 #34: a long value wraps in its own width: never past the card)
-			v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			v.custom_minimum_size = Vector2(170, 0)
-			v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		row.add_child(v)
+		if line[2] is Dictionary:  # (D1189, the owner: "show the items' icons here"): goods as pictures with how many
+			var goods := HFlowContainer.new()
+			goods.add_theme_constant_override(&"h_separation", 10)
+			goods.alignment = FlowContainer.ALIGNMENT_END
+			goods.custom_minimum_size = Vector2(170, 0)
+			for gid: Variant in (line[2] as Dictionary):
+				goods.add_child(Icons.amount(String(gid), "×%d" % int(line[2][gid]), 34.0))
+			row.add_child(goods)
+		else:
+			var v: Label = UiStyle.title(String(line[2]), 12, Color("ffd27a"))
+			v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			if String(line[2]).length() > 16:  # (polish-03 #34: a long value wraps in its own width: never past the card)
+				v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				v.custom_minimum_size = Vector2(170, 0)
+				v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			row.add_child(v)
 		# (D786, the owner: "every line of where and how to get it clickable: to that place, its window, its section"):
 		# a line with somewhere to go: an arrow, a glow under the mouse, a click closes the card and goes there
 		var go: Callable = line[3] if line.size() > 3 and line[3] is Callable else Callable()
