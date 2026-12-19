@@ -4485,6 +4485,9 @@ msgstr "Я Сидзу. Моя семья поколениями подавала
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "Я один всё не вскопаю! Наймите нас ещё на день."
 
+msgid "I have an order for you, if you can: %s."
+msgstr "У меня есть заказ для вас, если сможете: %s."
+
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "Сегодня проиграл схватку… но ваша еда меня подбодрила."
 
@@ -4517,9 +4520,6 @@ msgstr "Я Хиро! Помогаю в поле. Нажмите на поле, �
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "Я старик Тэцу, рыбак."
-
-msgid "I've put an order on your board. I hope it isn't too much trouble!"
-msgstr "Я оставил заказ на вашей доске. Надеюсь, это не слишком хлопотно!"
 
 msgid "Iburigakko"
 msgstr "Ибуригакко"

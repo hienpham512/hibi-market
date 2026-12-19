@@ -11969,3 +11969,14 @@ modal still overflows the screen: maybe put the reward icon and the character's 
 - The font errors: the CJK subset fonts were rewritten (subset_cjk_fonts.py) while the owner's game ran; the editor
   reimported them under it. A restart clears them; from now on the subset runs only while the game is closed.
 Probes tools/smoke/d1193_pack_fly.gd (coins on their way), d1188_fit.gd (the bag card at 960×600).
+
+## D1194 — A customer's order (or a resident's wish) shows once the player has talked with them (19 Dec 2026)
+The owner: "customers only show their orders when they have been talked to".
+- A new order (MarketVisitors' offer) and a new wish (GamePlay's request) start `told: false`; older saves' have no
+  flag and count as told. Untold: a speech bubble (line icon talk.svg) over their head instead of the order or the
+  wished good.
+- A click on them opens the chat (CustomerChat); `talk_customer` tells it (offers and requests of theirs `told`); the
+  chat says what they want ("I have an order for you, if you can: 2 Daikon, 1 Cabbage."), and when it ends by its last
+  line (CustomerChat.on_done; not ✕ or Esc) their order card or wish card opens. Told: as before, a click opens it.
+- The order takers (staff) still take orders on their own (they talk to the customers themselves).
+Test test_a_talk_tells_their_order. Probe tools/smoke/d1194_talk_order.gd: the bubble, then the chat, then the card.

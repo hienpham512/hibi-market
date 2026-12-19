@@ -19,6 +19,8 @@ var hearts: int = 0
 ## The three steps to collect them: [talked, a request delivered, hearts filled] (Books.customer_steps).
 var steps: Array = [false, false, false]
 var on_profile: Callable
+## D1194: called when the talk ends by its last line (their order or wish then opens); not on ✕ or Esc.
+var on_done: Callable
 
 const STAGE: Vector2i = Vector2i(300, 340)
 const TYPE_SPEED: float = 42.0  # (letters a second)
@@ -205,7 +207,10 @@ func _advance() -> void:
 		return
 	_at += 1
 	if _at >= lines.size():
+		var done: Callable = on_done
 		close()
+		if done.is_valid():
+			done.call()
 		return
 	var line: Array = lines[_at]
 	_text.text = String(line[0])

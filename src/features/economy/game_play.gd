@@ -1151,7 +1151,7 @@ func _refill_requests() -> void:
 		return
 	var item: ItemData = pool[randi() % pool.size()]
 	var count: int = randi_range(1, 3) if item.kind == ItemData.Kind.PRODUCT else randi_range(2, 5)
-	game.requests[who] = {"item": String(item.id), "count": count, "coins": int(item.price * count * 1.8) + 15}
+	game.requests[who] = {"item": String(item.id), "count": count, "coins": int(item.price * count * 1.8) + 15, "told": false}  # (D1194)
 	game.next_request_at = game.now() + 35
 	game.notify()
 
@@ -2171,12 +2171,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	var offering: String = _offer_at(p, point)
 	if not offering.is_empty():
-		open_offer(p, offering)
+		if not bool((game.offers[offering] as Dictionary).get("told", true)):
+			open_chat(offering)  # (D1194: talk first: the order comes out in the chat, then its card)
+		else:
+			open_offer(p, offering)
 		return
 	# (D224: no serving by hand; the only thing taken by hand is an order over someone's head)
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
-		open_request(p, asker)
+		if not bool((game.requests[asker] as Dictionary).get("told", true)):
+			open_chat(asker)  # (D1194)
+		else:
+			open_request(p, asker)
 		return
 	if _shop_asker_at(p, point):  # (D766)
 		open_shop_ask()
@@ -7018,7 +7024,10 @@ func _process(delta: float) -> void:
 			var oc := market.present_ids.get(StringName(who)) as Node3D
 			if oc != null and is_instance_valid(oc) and oc.visible:
 				asking.append(oc)
-				_marker(oc, "orders", 1.85, str((game.offers[who].items as Dictionary).size()))
+				if not bool((game.offers[who] as Dictionary).get("told", true)):  # (D1194: a speech bubble till talked to)
+					_marker(oc, "talk", 1.85, "")
+				else:
+					_marker(oc, "orders", 1.85, str((game.offers[who].items as Dictionary).size()))
 				_half_marker(oc)
 		if not game.shop_ask.is_empty():  # (D766: the Import shop's asker: the good over their head)
 			var spr: CustomerProfile = _profile(String(game.shop_ask.who))
@@ -7031,7 +7040,7 @@ func _process(delta: float) -> void:
 			var c := market.present_ids.get(StringName(who)) as Node3D
 			if c != null and is_instance_valid(c) and c.visible:
 				asking.append(c)
-				_marker(c, String(game.requests[who].item), 1.75, "")
+				_marker(c, "talk" if not bool((game.requests[who] as Dictionary).get("told", true)) else String(game.requests[who].item), 1.75, "")
 				_half_marker(c)
 		for c: Variant in _asking:  # (a freed one is skipped: a typed loop errs on it)
 			if is_instance_valid(c) and not asking.has(c):
@@ -18466,6 +18475,13 @@ func open_chat(who: String) -> void:
 	chat.steps = Books.customer_steps(game, who)
 	chat.lines = _chat_lines(who, pr)
 	chat.on_profile = func() -> void: open_npc_card(who)
+	# (D1194: their order or wish, now told, opens when the talk ends)
+	chat.on_done = func() -> void:
+		var mk := places.places.get(&"market") as MarketBase
+		if game.offers.has(who):
+			open_offer(mk, who)
+		elif game.requests.has(who):
+			open_request(mk, who)
 	_chat = chat
 	hud.close_popups()
 	add_child(chat)
@@ -18504,7 +18520,11 @@ func _chat_lines(who: String, pr: CustomerProfile) -> Array:
 		var item: ItemData = game.items.get(StringName(String(game.requests[who].item))) as ItemData
 		out.append([tr("Could I ask you a favour? I'd love %d %s.") % [int(game.requests[who].count), tr(item.display_name) if item != null else "?"], _F.WORRIED, &"look"])
 	elif game.offers.has(who):
-		out.append([tr("I've put an order on your board. I hope it isn't too much trouble!"), _F.WORRIED, &"look"])
+		var want: PackedStringArray = []
+		for oid: Variant in (game.offers[who].items as Dictionary):
+			var oit: ItemData = game.items.get(StringName(String(oid))) as ItemData
+			want.append("%d %s" % [int(game.offers[who].items[oid]), tr(oit.display_name) if oit != null else String(oid)])
+		out.append([tr("I have an order for you, if you can: %s.") % ", ".join(want), _F.WORRIED, &"look"])
 	var goods: Array = Array(pr.favourite_goods).filter(func(g: String) -> bool: return game.items.has(StringName(g)))
 	if not goods.is_empty():
 		var fav: ItemData = game.items[StringName(String(goods[rng.randi() % goods.size()]))] as ItemData

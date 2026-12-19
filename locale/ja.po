@@ -4485,6 +4485,9 @@ msgstr "静と申します。私の家は代々この湖のほとりでお茶を
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "ひとりじゃ全部耕せないよ！昼の手伝いを何人か雇って。"
 
+msgid "I have an order for you, if you can: %s."
+msgstr "もしよければ注文があるの：%s。"
+
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "今日は負けちゃった…でも、あなたの料理で元気が出たよ。"
 
@@ -4517,9 +4520,6 @@ msgstr "ヒロです！畑の手伝いをしています。畑をクリックし
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "わしは鉄じいさん、漁師だ。"
-
-msgid "I've put an order on your board. I hope it isn't too much trouble!"
-msgstr "掲示板に注文を出したよ。迷惑じゃないといいな！"
 
 msgid "Iburigakko"
 msgstr "いぶりがっこ"

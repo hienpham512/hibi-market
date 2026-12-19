@@ -4485,6 +4485,9 @@ msgstr "Tôi là Shizu. Gia đình tôi pha trà bên hồ này đã nhiều đ�
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "Tôi không xới hết một mình được! Thuê thêm vài người ca ngày đi."
 
+msgid "I have an order for you, if you can: %s."
+msgstr "Mình có một đơn hàng cho bạn, nếu được: %s."
+
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "Hôm nay tôi thua một trận... nhưng đồ ăn của bạn làm tôi vui lên."
 
@@ -4517,9 +4520,6 @@ msgstr "Tôi là Hiro! Tôi phụ việc đồng áng. Bấm vào ruộng để 
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "Tôi là lão Tetsu, một ngư dân."
-
-msgid "I've put an order on your board. I hope it isn't too much trouble!"
-msgstr "Mình đã đặt đơn trên bảng của bạn. Mong là không phiền quá!"
 
 msgid "Iburigakko"
 msgstr "Iburigakko (củ cải hun khói)"

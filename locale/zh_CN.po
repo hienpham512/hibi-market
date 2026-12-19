@@ -4485,6 +4485,9 @@ msgstr "我是静。我家世代在这湖边奉茶。"
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "我一个人翻不完！白天多雇几个人吧。"
 
+msgid "I have an order for you, if you can: %s."
+msgstr "如果可以的话，我有个订单给你：%s。"
+
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "今天输了一场……不过你的食物让我振作起来了。"
 
@@ -4517,9 +4520,6 @@ msgstr "我是浩！我在田里帮忙。点击田地种下，成熟了再来收
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "我是老铁，一个渔夫。"
-
-msgid "I've put an order on your board. I hope it isn't too much trouble!"
-msgstr "我在告示板上下了订单，希望没给你添麻烦！"
 
 msgid "Iburigakko"
 msgstr "烟熏腌萝卜"

@@ -4485,6 +4485,9 @@ msgstr "저는 시즈예요. 우리 집안은 대대로 이 호숫가에서 차�
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "혼자서는 다 못 갈아! 낮에 일할 사람을 몇 명 고용해 줘."
 
+msgid "I have an order for you, if you can: %s."
+msgstr "괜찮다면 주문이 하나 있어요: %s."
+
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "오늘 졌어요… 그래도 당신 음식 덕에 힘이 났어요."
 
@@ -4517,9 +4520,6 @@ msgstr "저는 히로예요! 밭일을 도와요. 밭을 클릭해 심고, 다 �
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "난 늙은 테츠, 어부라네."
-
-msgid "I've put an order on your board. I hope it isn't too much trouble!"
-msgstr "게시판에 주문을 올렸어요. 번거롭지 않았으면 좋겠어요!"
 
 msgid "Iburigakko"
 msgstr "이부리갓코"

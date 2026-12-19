@@ -2351,10 +2351,16 @@ func _talk_customer(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	var first: bool = int(game.lifetime.get("talked_" + who, 0)) == 0
 	game.record(StringName("talked_" + who))
+	# (D1194, the owner: "a customer only shows their order once the player has talked with them"): told now
+	var told: bool = false
+	for book: Dictionary in [game.offers, game.requests]:
+		if book.has(who) and not bool((book[who] as Dictionary).get("told", true)):
+			book[who]["told"] = true
+			told = true
 	if first:
 		game.add_xp(TALK_XP)
 	var out := _ok()
-	out.data = {"who": who, "first": first}
+	out.data = {"who": who, "first": first, "told": told}
 	return out
 
 

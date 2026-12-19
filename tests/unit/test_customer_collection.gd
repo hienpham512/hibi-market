@@ -47,3 +47,16 @@ func test_the_book_has_every_customer() -> void:
 	assert_true(commons > 0, "the normal customers are in the book too (%d)" % commons)
 	assert_eq(Books.found(game, "rare"), 0, "none collected yet")
 	game.free()
+
+
+## D1194 (the owner: "a customer only shows their order once they have been talked to"): a talk tells it.
+func test_a_talk_tells_their_order() -> void:
+	_setup()
+	game.offers["c01_hana"] = {"who": "c01_hana", "items": {"daikon": 1}, "coins": 10, "told": false}
+	game.requests["c02_kenta"] = {"item": "daikon", "count": 1, "coins": 10, "told": false}
+	var r: BackendResult = _ask(&"talk_customer", {"who": "c01_hana"})
+	assert_true(r.accepted and bool(r.data.told), "her order told")
+	assert_true(bool(game.offers.c01_hana.told), "shown now")
+	assert_false(bool(game.requests.c02_kenta.told), "his wish still to be told")
+	assert_true(bool(_ask(&"talk_customer", {"who": "c02_kenta"}).data.told) and bool(game.requests.c02_kenta.told), "his too, once talked to")
+	game.free()

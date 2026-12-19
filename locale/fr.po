@@ -4485,6 +4485,9 @@ msgstr "Je suis Shizu. Ma famille sert le thé au bord de ce lac depuis des gén
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "Je ne peux pas tout labourer seul ! Engagez-en quelques-uns pour la journée."
 
+msgid "I have an order for you, if you can: %s."
+msgstr "J'ai une commande pour vous, si vous pouvez : %s."
+
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "J'ai perdu un combat aujourd'hui... mais votre cuisine m'a remonté le moral."
 
@@ -4517,9 +4520,6 @@ msgstr "Je suis Hiro ! J'aide aux champs. Cliquez sur un champ pour planter, rev
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "Je suis le vieux Tetsu, pêcheur."
-
-msgid "I've put an order on your board. I hope it isn't too much trouble!"
-msgstr "J'ai mis une commande sur votre tableau. J'espère que ce n'est pas trop de travail !"
 
 msgid "Iburigakko"
 msgstr "Iburigakko (radis fumé)"
