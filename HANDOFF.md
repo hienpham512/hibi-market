@@ -1,5 +1,13 @@
 # HANDOFF — start here
 
+## 19 Dec, night (D1221–D1224, same branch, not merged or pushed)
+- Orders are filled, not held (D1223): nothing is kept back for orders; a Fill on every kind (taken, board, neighbours'
+  wishes, "Fill what you have"), filled goods out of the storehouse; the order keeper fills all it can each turn;
+  filled goods come back when an order or wish goes undelivered (ran out, cancelled, changed, market closed, season
+  swap, resident moved out).
+- Customers window: one list of those talked with (CatalogWindow.no_side); the profile can always Talk (D1224);
+  smaller talk bubble (D1222); the Toolkit three by three (D1221).
+
 ## 19 Dec, evening (D1211–D1220, same branch, not merged or pushed)
 - Customers reworked (D1220): talked for good (MarketRules.talked; the island's customers too, MarketRules.profile_of);
   a speech bubble over everyone never talked with, then their order or wish; Toolkit → Customers (talked with / not
