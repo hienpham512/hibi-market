@@ -11791,6 +11791,10 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 ## everything to make the orders"): one thing a turn: an order whose goods are all stored is delivered (the one ending
 ## soonest); else what the orders still lack is made: a good at its factory (its batch collected first, its
 ## ingredients made or grown in turn), an animal's good collected (the pen fed), a crop or fruit grown.
+## D1202: with no order to work for, the order keeper brings in this many of each empty shop's good.
+const SHOP_STOCK_FOR: int = 5
+
+
 func _order_work(who: String, farm: FarmBase) -> void:
 	# (D431: every kind of order, the order takers' first: MarketRules.keeper_queue)
 	# D818 (the owner: "with Fill in the orders, the order keeper fills a good as soon as it is in stock, goes to
@@ -11814,8 +11818,17 @@ func _order_work(who: String, farm: FarmBase) -> void:
 		await _keeper_hand_over(who, ready)
 		return
 	var need: Dictionary = MarketRules.keeper_needs(game)
+	var for_shops: bool = false
 	if need.is_empty():
-		return
+		# (D1202, the owner: "the order keeper makes the empty shops' goods when there are no orders"): the goods of the
+		# shops empty with a seller on shift (D1192), those the storehouse holds fewer than SHOP_STOCK_FOR of
+		for id: Variant in _auto_first():
+			var have: int = game.count(StringName(String(id)))
+			if have < SHOP_STOCK_FOR:
+				need[String(id)] = SHOP_STOCK_FOR - have
+		if need.is_empty():
+			return
+		for_shops = true
 	# D927 (the owner: "the order keeper wastes rush money: first an empty plot or slot is used, no need to rush; goods
 	# in the storehouse fill the order; only then, when needed, rush"): the storehouse's goods went in above; now the
 	# usual work on a free plot, a free workshop slot, a pen; a rush only when none of it could be done this turn
@@ -11861,6 +11874,8 @@ func _order_work(who: String, farm: FarmBase) -> void:
 			break
 	if await _grow_for(who, farm, grow):
 		return
+	if for_shops:
+		return  # (no rush for a shop: the rush is the taken orders', D1090)
 	if bool((game.staff.get(who, {}) as Dictionary).get("rush", true)):
 		# (D1090, the owner: "only the taken orders may be rushed": the neighbours' wishes and the board are worked on,
 		# never rushed for)

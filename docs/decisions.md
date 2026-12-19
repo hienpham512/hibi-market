@@ -12059,3 +12059,10 @@ differ: fit it to them; a serious bug"; and the skill tree's header ("two each T
   world_size) just enough for HEAD_CLEAR 6 cm, at most ×2; never smaller. Measured (tools/smoke/d1201_umbrella.gd):
   Fumi hand 1.14, canopy 2.12 over a 1.86 head; Mio 0.82 / 1.60 over 1.32; Shun, Kaito clear too.
 - The skill tree's line: "Skill points: %d · %d each Town level" with GameState.SKILL_POINTS_A_LEVEL.
+
+## D1202 — The order keeper makes the empty shops' goods when no order needs anything (19 Dec 2026)
+The owner (asked whether empty shops should steer the order keeper too): "yes, the order keeper makes the empty shops'
+goods when there are no orders". GamePlay._order_work: with keeper_needs empty, its need is the empty shops' goods
+(_auto_first, D1192: shops empty with a seller on shift) that the storehouse holds fewer than SHOP_STOCK_FOR (5) of;
+the same work follows (collect, craft, grow), never a rush (the taken orders' only, D1090). Probe
+tools/smoke/d1202_keeper_shops.gd (no orders, the vegetable stall emptied): Hiro made miso, Nana collected milk.
