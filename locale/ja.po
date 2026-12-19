@@ -267,6 +267,9 @@ msgstr "%sが喜んでいます！"
 msgid "%s is in port"
 msgstr "%sが港に着きました"
 
+msgid "%s is in your customer collection now!"
+msgstr "%sがお客さま図鑑に加わりました！"
+
 msgid "%s is now level %d."
 msgstr "%sがレベル%dになりました。"
 
@@ -581,6 +584,9 @@ msgstr "ウシ"
 
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
+
+msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
+msgstr "お客さまは、話をして、お願いを一つ届けて、ハートを満タンにすると図鑑に加わります。"
 
 msgid "A customer's card"
 msgstr "お客さんのカード"
@@ -2286,6 +2292,9 @@ msgstr "クリックで放す"
 msgid "Click to take it in hand and use it"
 msgstr "クリックで手に持って使う"
 
+msgid "Click to talk"
+msgstr "クリックして話す"
+
 msgid "Click to trade"
 msgstr "クリックで交換"
 
@@ -2376,6 +2385,9 @@ msgstr "受け取った"
 msgid "Collected from the animals"
 msgstr "動物から受け取った"
 
+msgid "Collection"
+msgstr "図鑑"
+
 msgid "Collection book"
 msgstr "図鑑"
 
@@ -2441,6 +2453,9 @@ msgstr "コピー：コピーしたいものをドラッグで囲みます"
 
 msgid "Corner house"
 msgstr "角の家"
+
+msgid "Could I ask you a favour? I'd love %d %s."
+msgstr "お願いしてもいい？%d個の%sがほしいな。"
 
 msgid "Counters"
 msgstr "カウンター"
@@ -2747,6 +2762,9 @@ msgstr "おやすみモード"
 
 msgid "Do some work"
 msgstr "ひと仕事する"
+
+msgid "Do you have any %s? It's my favourite!"
+msgstr "%sはある？大好物なの！"
 
 msgid "Does it all by itself"
 msgstr "全部ひとりでこなします"
@@ -3858,11 +3876,17 @@ msgstr "金魚すくい"
 msgid "Goma dango"
 msgstr "ごま団子"
 
+msgid "Good evening! One more stroll before going home."
+msgstr "こんばんは！帰る前にもうひと回り。"
+
 msgid "Good feed"
 msgstr "良い飼料"
 
 msgid "Good haggler"
 msgstr "値切り上手"
+
+msgid "Good morning! The market looks lively today."
+msgstr "おはよう！今日の市場はにぎやかだね。"
 
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "いいですね！次はズーム：マウスホイールを回す（またはトラックパッドでピンチ）。"
@@ -4209,6 +4233,9 @@ msgstr "彼は大きなお屋敷を抜け出してここへ来ます。市では
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "ハートは注文を届けたり、お願いをかなえたりすると増えます。"
 
+msgid "Hearts filled"
+msgstr "ハート満タン"
+
 msgid "Hearts: +%d / −%d"
 msgstr "ハート：+%d / −%d"
 
@@ -4223,6 +4250,9 @@ msgstr "生け垣"
 
 msgid "Heita"
 msgstr "平太"
+
+msgid "Hello! I always look forward to coming here."
+msgstr "こんにちは！ここに来るのがいつも楽しみなの。"
 
 msgid "Helper"
 msgstr "手伝い"
@@ -4467,6 +4497,9 @@ msgstr "ひとりじゃ全部耕せないよ！昼の手伝いを何人か雇っ
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "今日は負けちゃった…でも、あなたの料理で元気が出たよ。"
 
+msgid "I love a town with %s. It makes me want to stay all day."
+msgstr "%sのある町が大好き。一日中いたくなるよ。"
+
 msgid "I still have her tea bowl. I bring it every morning, to drink here."
 msgstr "あいつの茶碗をまだ持っていてな。毎朝持ってきて、ここで飲むんじゃ。"
 
@@ -4493,6 +4526,9 @@ msgstr "ヒロです！畑の手伝いをしています。畑をクリックし
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "わしは鉄じいさん、漁師だ。"
+
+msgid "I've put an order on your board. I hope it isn't too much trouble!"
+msgstr "掲示板に注文を出したよ。迷惑じゃないといいな！"
 
 msgid "Iburigakko"
 msgstr "いぶりがっこ"
@@ -5811,6 +5847,9 @@ msgstr "新しく：働き手を雇えます！"
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "農園と市場のお知らせがここに集まります。\n設定で受け取る種類を選んだり、「通知を切る」にしたりできます。"
 
+msgid "Next"
+msgstr "次へ"
+
 msgid "Next hour: %s"
 msgstr "次の1時間：%s"
 
@@ -6984,6 +7023,9 @@ msgstr "優先：%s"
 msgid "Priority…"
 msgstr "優先…"
 
+msgid "Profile"
+msgstr "プロフィール"
+
 msgid "Profit of the day"
 msgstr "この日の利益"
 
@@ -7250,6 +7292,9 @@ msgstr "山の許可証を申請する"
 
 msgid "Request a land deed"
 msgstr "権利書を申し込む"
+
+msgid "Request delivered"
+msgstr "お願いを届けた"
 
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "市場の町役場で申し込み：銭、心付け、素材と待ち時間"
@@ -7643,6 +7688,9 @@ msgstr "報告を見る"
 
 msgid "See their order"
 msgstr "注文を見る"
+
+msgid "See you at the market!"
+msgstr "また市場でね！"
 
 msgid "Seeds"
 msgstr "種"
@@ -8451,6 +8499,12 @@ msgstr "たこ焼き"
 msgid "Takoyaki stall"
 msgstr "たこ焼き屋台"
 
+msgid "Talk"
+msgstr "話す"
+
+msgid "Talked"
+msgstr "話した"
+
 msgid "Talks to trees"
 msgstr "木と話す"
 
@@ -8832,6 +8886,9 @@ msgstr "桟橋"
 msgid "The landing is all broken boards. Mend it, and the boats can come back."
 msgstr "桟橋は板が割れてばかりだ。直せば、舟も戻ってこられる。"
 
+msgid "The lanterns are so pretty tonight. Good evening!"
+msgstr "今夜の提灯はきれいだね。こんばんは！"
+
 msgid "The last days"
 msgstr "最近の日々"
 
@@ -9083,6 +9140,9 @@ msgstr "思い出の絵馬：ハートが満タンになると贈られます"
 
 msgid "Their keepsake ema: received ×%d"
 msgstr "思い出の絵馬：もらった数 ×%d"
+
+msgid "Their requests, their story, what they like"
+msgstr "お願い、物語、好きなもの"
 
 msgid "Their story will come."
 msgstr "物語はこれからです。"
@@ -9624,6 +9684,9 @@ msgstr "レベル%dで解放"
 msgid "Until"
 msgstr "まで"
 
+msgid "Until the next lantern-lit night!"
+msgstr "また提灯の灯る夜に！"
+
 msgid "Up to"
 msgstr "上限"
 
@@ -9822,6 +9885,9 @@ msgstr "三日月"
 msgid "Waxing gibbous"
 msgstr "十三夜"
 
+msgid "We don't know each other well yet. Bring me what I ask for and we'll be friends!"
+msgstr "まだお互いよく知らないね。お願いしたものを届けてくれたら、友だちになろう！"
+
 msgid "Weak to: %s"
 msgstr "弱点：%s"
 
@@ -9851,6 +9917,9 @@ msgstr "西の畑"
 
 msgid "West wood"
 msgstr "西の森"
+
+msgid "What a lovely night for the market."
+msgstr "市場にはすてきな夜だね。"
 
 msgid "What customers need"
 msgstr "お客さんに必要なもの"

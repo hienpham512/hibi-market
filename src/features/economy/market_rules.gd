@@ -293,7 +293,7 @@ func register(backend: LocalBackend) -> void:
 			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"talk_customer", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
 			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line", &"set_seller_swap", &"seller_swap"]:
@@ -2326,6 +2326,7 @@ func _give_request(r: BackendRequest) -> BackendResult:
 	game.coins += int(ask.coins)
 	game.earn("requests", int(ask.coins))
 	game.tally("hearts_won")
+	game.record(StringName("request_done_" + who))  # (D1184: a request delivered: a step to the collection)
 	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
 	game.hearts[who] = hearts
 	game.add_xp(6 + int(ask.count) * 2)
@@ -2335,6 +2336,25 @@ func _give_request(r: BackendRequest) -> BackendResult:
 		game.decor_owned[FRIEND_GIFT] = int(game.decor_owned.get(FRIEND_GIFT, 0)) + 1
 	var out := _ok()
 	out.data = {"coins": int(ask.coins), "hearts": hearts, "gift": gift}
+	return out
+
+
+## D1184 (the owner: "a customer counts in the collection once the player has talked to them, delivered their request
+## and filled their hearts"): a talk with a customer (the chat). Counted in `lifetime` (talked_<who>); the first ever
+## talk with someone a little experience.
+const TALK_XP: int = 5
+
+
+func _talk_customer(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if who.is_empty() or not ResourceLoader.exists("res://data/customers/%s.tres" % who):
+		return _no(&"bad_request")
+	var first: bool = int(game.lifetime.get("talked_" + who, 0)) == 0
+	game.record(StringName("talked_" + who))
+	if first:
+		game.add_xp(TALK_XP)
+	var out := _ok()
+	out.data = {"who": who, "first": first}
 	return out
 
 
@@ -3753,6 +3773,8 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	if not order.has("staff") and OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
 		tip = maxi(1, int(round(int(order.coins) * OrderRules.TIP_SHARE)))
 	var who := String(order.who)
+	if not who.is_empty():
+		game.record(StringName("request_done_" + who))  # (D1184: their order delivered: a step to the collection)
 	var hearts: int = mini(HEARTS_FULL, int(game.hearts.get(who, 0)) + 1)
 	var heart_gift: Dictionary = {}
 	if hearts >= HEARTS_FULL:  # (D422: full: a gift from them, and their hearts start again)

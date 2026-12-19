@@ -12,12 +12,12 @@ const BOOKS: Dictionary = {"recipes": "make_", "fish": "catch_", "harvest": "gro
 const ORDER: Array[String] = ["harvest", "trees", "animals", "forest", "fish", "recipes", "crafted", "imports", "decor", "rare"]
 const NAMES: Dictionary = {"recipes": "Recipe Book", "fish": "Sea and river fish", "harvest": "Harvest Book", "trees": "Trees and plants",
 	"animals": "Animals", "forest": "Forest finds", "imports": "Imported goods", "crafted": "Crafted items", "decor": "Decorations",
-	"rare": "Rare customers"}
+	"rare": "Customers"}
 ## The picture on each book's tab.
 const TAB_ICONS: Dictionary = {"recipes": "mochi", "fish": "ayu", "harvest": "daikon", "trees": "momo", "animals": "egg",
 	"forest": "matsutake", "imports": "porcelain", "crafted": "saw", "decor": "lantern", "rare": "star"}
 const _WORDS: Array = ["Recipe Book", "Fish Book", "Harvest Book", "Sea and river fish", "Trees and plants", "Animals",  # i18n
-	"Forest finds", "Imported goods", "Crafted items", "Decorations", "Rare customers"]  # i18n
+	"Forest finds", "Imported goods", "Crafted items", "Decorations", "Rare customers", "Customers"]  # i18n
 const WILD_GROUPS: Array[StringName] = [&"animal", &"critter", &"serow"]
 ## D802 (the owner: "more coins to claim, it is too low: ×5"): was 150 and 500.
 const HALF_COINS: int = 750
@@ -129,14 +129,26 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 				out.append({"id": "furniture_" + piece, "name": String(HouseRules.FURNITURE[piece][0]), "icon": "furniture_" + piece,
 					"n": maxi(life.call("furnish_" + piece), 1 if furnished.has(piece) else 0)})
 		"rare":
+			# D1184 (the owner: "add the normal customers too; one counts once the player has talked to them, delivered
+			# their request and filled their hearts"): every customer, found once their three steps are done
 			for prof: CustomerProfile in CustomerBook.load_profiles():
-				if prof.tier == null or prof.character == null or int(prof.tier.tier) < RarityTier.Tier.RARE:
+				if prof.tier == null or prof.character == null:
 					continue
 				var portrait: String = "res://assets/textures/portraits/%s.png" % String(prof.character.id)
+				var st: Array[bool] = customer_steps(state, String(prof.id))
 				out.append({"id": String(prof.id), "name": prof.character.display_name, "icon": portrait,
-					"n": int(state.met.get(String(prof.id), 0)), "tier": int(prof.tier.tier)})
+					"n": 1 if not st.has(false) else 0, "tier": int(prof.tier.tier), "met": int(state.met.get(String(prof.id), 0)),
+					"steps": st})
 			out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.tier) < int(b.tier) or (int(a.tier) == int(b.tier) and String(a.id) < String(b.id)))
 	return out
+
+
+## D1184: a customer's three steps to the collection: [talked with, a request or order of theirs delivered, their
+## hearts filled once]. (Hearts come only from deliveries, so hearts given before D1184 count as a delivery.)
+static func customer_steps(state: GameState, who: String) -> Array[bool]:
+	var full: bool = int(state.lifetime.get("hearts_full_" + who, 0)) > 0 or int(state.hearts.get(who, 0)) >= 10
+	var delivered: bool = int(state.lifetime.get("request_done_" + who, 0)) > 0 or int(state.hearts.get(who, 0)) > 0 or full
+	return [int(state.lifetime.get("talked_" + who, 0)) > 0, delivered, full]
 
 
 ## D802: the rewards waiting to be claimed in a book (half, whole), or in every book with "".

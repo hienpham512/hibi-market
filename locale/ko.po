@@ -267,6 +267,9 @@ msgstr "%s 님이 기뻐해요!"
 msgid "%s is in port"
 msgstr "%s이(가) 항구에 들어왔어요"
 
+msgid "%s is in your customer collection now!"
+msgstr "%s님이 손님 도감에 들어왔어요!"
+
 msgid "%s is now level %d."
 msgstr "%s이(가) %d레벨이 되었어요."
 
@@ -581,6 +584,9 @@ msgstr "소 한 마리"
 
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
+
+msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
+msgstr "손님과 이야기하고, 부탁을 하나 들어주고, 하트를 가득 채우면 도감에 들어와요."
 
 msgid "A customer's card"
 msgstr "손님 카드"
@@ -2286,6 +2292,9 @@ msgstr "클릭하여 놓아주기"
 msgid "Click to take it in hand and use it"
 msgstr "클릭하여 손에 들고 사용"
 
+msgid "Click to talk"
+msgstr "클릭해서 대화"
+
 msgid "Click to trade"
 msgstr "클릭하여 교환"
 
@@ -2376,6 +2385,9 @@ msgstr "받음"
 msgid "Collected from the animals"
 msgstr "동물에게서 받음"
 
+msgid "Collection"
+msgstr "도감"
+
 msgid "Collection book"
 msgstr "도감"
 
@@ -2441,6 +2453,9 @@ msgstr "복사: 복사할 것을 드래그해 선택해요"
 
 msgid "Corner house"
 msgstr "모퉁이 집"
+
+msgid "Could I ask you a favour? I'd love %d %s."
+msgstr "부탁 하나 해도 될까요? %d개의 %s이(가) 있으면 좋겠어요."
 
 msgid "Counters"
 msgstr "카운터"
@@ -2747,6 +2762,9 @@ msgstr "방해 금지"
 
 msgid "Do some work"
 msgstr "일을 좀 하기"
+
+msgid "Do you have any %s? It's my favourite!"
+msgstr "%s 있어요? 제일 좋아하는 거예요!"
 
 msgid "Does it all by itself"
 msgstr "모두 혼자서 해냅니다"
@@ -3858,11 +3876,17 @@ msgstr "금붕어 건지기"
 msgid "Goma dango"
 msgstr "깨 당고"
 
+msgid "Good evening! One more stroll before going home."
+msgstr "좋은 저녁이에요! 집에 가기 전에 한 바퀴 더."
+
 msgid "Good feed"
 msgstr "좋은 사료"
 
 msgid "Good haggler"
 msgstr "흥정의 달인"
+
+msgid "Good morning! The market looks lively today."
+msgstr "좋은 아침이에요! 오늘 시장은 활기차네요."
 
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "좋아요! 이제 확대/축소: 마우스 휠을 돌리세요 (또는 트랙패드에서 핀치)."
@@ -4209,6 +4233,9 @@ msgstr "그는 큰 저택을 몰래 빠져나와 여기 와요. 시장에선 아
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "하트는 주문을 배달하고 소원을 들어주면 늘어나요."
 
+msgid "Hearts filled"
+msgstr "하트 가득"
+
 msgid "Hearts: +%d / −%d"
 msgstr "하트: +%d / −%d"
 
@@ -4223,6 +4250,9 @@ msgstr "산울타리"
 
 msgid "Heita"
 msgstr "헤이타"
+
+msgid "Hello! I always look forward to coming here."
+msgstr "안녕하세요! 여기 오는 게 늘 기다려져요."
 
 msgid "Helper"
 msgstr "도우미"
@@ -4467,6 +4497,9 @@ msgstr "혼자서는 다 못 갈아! 낮에 일할 사람을 몇 명 고용해 �
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "오늘 졌어요… 그래도 당신 음식 덕에 힘이 났어요."
 
+msgid "I love a town with %s. It makes me want to stay all day."
+msgstr "%s 있는 마을이 정말 좋아요. 하루 종일 있고 싶어요."
+
 msgid "I still have her tea bowl. I bring it every morning, to drink here."
 msgstr "아직 그녀의 찻잔을 갖고 있어요. 매일 아침 가져와서 여기서 마시죠."
 
@@ -4493,6 +4526,9 @@ msgstr "저는 히로예요! 밭일을 도와요. 밭을 클릭해 심고, 다 �
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "난 늙은 테츠, 어부라네."
+
+msgid "I've put an order on your board. I hope it isn't too much trouble!"
+msgstr "게시판에 주문을 올렸어요. 번거롭지 않았으면 좋겠어요!"
 
 msgid "Iburigakko"
 msgstr "이부리갓코"
@@ -5811,6 +5847,9 @@ msgstr "새로 열림: 일꾼을 고용할 수 있어요!"
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "농장과 시장 소식이 여기 모여요.\n설정에서 받을 종류를 고르거나 방해 금지를 켤 수 있어요."
 
+msgid "Next"
+msgstr "다음"
+
 msgid "Next hour: %s"
 msgstr "다음 한 시간: %s"
 
@@ -6984,6 +7023,9 @@ msgstr "우선: %s"
 msgid "Priority…"
 msgstr "우선…"
 
+msgid "Profile"
+msgstr "프로필"
+
 msgid "Profit of the day"
 msgstr "오늘의 이익"
 
@@ -7250,6 +7292,9 @@ msgstr "산 허가증 신청"
 
 msgid "Request a land deed"
 msgstr "토지 증서 신청"
+
+msgid "Request delivered"
+msgstr "부탁 전달함"
 
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "시장의 마을 회관에서 신청: 돈, 마음 표시, 재료와 기다림"
@@ -7643,6 +7688,9 @@ msgstr "보고서 보기"
 
 msgid "See their order"
 msgstr "주문 보기"
+
+msgid "See you at the market!"
+msgstr "시장에서 봐요!"
 
 msgid "Seeds"
 msgstr "씨앗"
@@ -8451,6 +8499,12 @@ msgstr "타코야키"
 msgid "Takoyaki stall"
 msgstr "타코야키 노점"
 
+msgid "Talk"
+msgstr "대화"
+
+msgid "Talked"
+msgstr "대화함"
+
 msgid "Talks to trees"
 msgstr "나무와 이야기"
 
@@ -8832,6 +8886,9 @@ msgstr "선착장"
 msgid "The landing is all broken boards. Mend it, and the boats can come back."
 msgstr "선착장은 부서진 판자투성이야. 고치면 배들이 돌아올 수 있어."
 
+msgid "The lanterns are so pretty tonight. Good evening!"
+msgstr "오늘 밤 등불이 참 예쁘네요. 좋은 저녁이에요!"
+
 msgid "The last days"
 msgstr "지난 며칠"
 
@@ -9083,6 +9140,9 @@ msgstr "추억의 에마: 하트가 가득 차면 선물로 받습니다"
 
 msgid "Their keepsake ema: received ×%d"
 msgstr "추억의 에마: 받은 횟수 ×%d"
+
+msgid "Their requests, their story, what they like"
+msgstr "부탁, 이야기, 좋아하는 것"
 
 msgid "Their story will come."
 msgstr "이야기는 곧 시작돼요."
@@ -9624,6 +9684,9 @@ msgstr "레벨 %d에 열려요"
 msgid "Until"
 msgstr "까지"
 
+msgid "Until the next lantern-lit night!"
+msgstr "다음 등불 밤에 만나요!"
+
 msgid "Up to"
 msgstr "최대"
 
@@ -9822,6 +9885,9 @@ msgstr "초승달"
 msgid "Waxing gibbous"
 msgstr "차오르는 달"
 
+msgid "We don't know each other well yet. Bring me what I ask for and we'll be friends!"
+msgstr "아직 서로 잘 모르네요. 제가 부탁한 걸 가져다주면 친구가 될 거예요!"
+
 msgid "Weak to: %s"
 msgstr "약점: %s"
 
@@ -9851,6 +9917,9 @@ msgstr "서쪽 들판"
 
 msgid "West wood"
 msgstr "서쪽 숲"
+
+msgid "What a lovely night for the market."
+msgstr "시장 구경하기 좋은 밤이네요."
 
 msgid "What customers need"
 msgstr "손님에게 필요한 것"

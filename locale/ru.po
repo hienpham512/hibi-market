@@ -267,6 +267,9 @@ msgstr "%s доволен!"
 msgid "%s is in port"
 msgstr "%s в порту"
 
+msgid "%s is in your customer collection now!"
+msgstr "%s теперь в вашей коллекции покупателей!"
+
 msgid "%s is now level %d."
 msgstr "%s теперь уровня %d."
 
@@ -581,6 +584,9 @@ msgstr "Корова"
 
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
+
+msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
+msgstr "Покупатель попадает в коллекцию, когда вы поговорили с ним, выполнили одну его просьбу и наполнили его сердечки."
 
 msgid "A customer's card"
 msgstr "Карточка покупателя"
@@ -2286,6 +2292,9 @@ msgstr "Нажмите, чтобы отпустить"
 msgid "Click to take it in hand and use it"
 msgstr "Нажмите, чтобы взять в руки и использовать"
 
+msgid "Click to talk"
+msgstr "Нажмите, чтобы поговорить"
+
 msgid "Click to trade"
 msgstr "Нажмите, чтобы обменять"
 
@@ -2376,6 +2385,9 @@ msgstr "Забрано"
 msgid "Collected from the animals"
 msgstr "Собрано у животных"
 
+msgid "Collection"
+msgstr "Коллекция"
+
 msgid "Collection book"
 msgstr "Книга коллекций"
 
@@ -2441,6 +2453,9 @@ msgstr "Копирование: обведите, что скопировать"
 
 msgid "Corner house"
 msgstr "Угловой дом"
+
+msgid "Could I ask you a favour? I'd love %d %s."
+msgstr "Можно попросить об одолжении? Мне бы %d %s."
 
 msgid "Counters"
 msgstr "Прилавки"
@@ -2747,6 +2762,9 @@ msgstr "Не беспокоить"
 
 msgid "Do some work"
 msgstr "Поработайте"
+
+msgid "Do you have any %s? It's my favourite!"
+msgstr "У вас есть %s? Это моё любимое!"
 
 msgid "Does it all by itself"
 msgstr "Делает всё сам"
@@ -3858,11 +3876,17 @@ msgstr "Ловля золотых рыбок"
 msgid "Goma dango"
 msgstr "Кунжутные данго"
 
+msgid "Good evening! One more stroll before going home."
+msgstr "Добрый вечер! Ещё одна прогулка перед домом."
+
 msgid "Good feed"
 msgstr "Хороший корм"
 
 msgid "Good haggler"
 msgstr "Умелый торговец"
+
+msgid "Good morning! The market looks lively today."
+msgstr "Доброе утро! Сегодня на рынке оживлённо."
 
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Отлично! Теперь масштаб: колесо мыши (или щипок на тачпаде)."
@@ -4209,6 +4233,9 @@ msgstr "Он тайком сбегает из большого дома. На р
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "Сердечки дают за доставленные заказы и исполненные желания."
 
+msgid "Hearts filled"
+msgstr "Сердечки полны"
+
 msgid "Hearts: +%d / −%d"
 msgstr "Сердца: +%d / −%d"
 
@@ -4223,6 +4250,9 @@ msgstr "Живая изгородь"
 
 msgid "Heita"
 msgstr "Хэйта"
+
+msgid "Hello! I always look forward to coming here."
+msgstr "Здравствуйте! Я всегда с радостью сюда прихожу."
 
 msgid "Helper"
 msgstr "Помощник"
@@ -4467,6 +4497,9 @@ msgstr "Я один всё не вскопаю! Наймите нас ещё н�
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "Сегодня проиграл схватку… но ваша еда меня подбодрила."
 
+msgid "I love a town with %s. It makes me want to stay all day."
+msgstr "Обожаю город, где есть %s. Хочется остаться на весь день."
+
 msgid "I still have her tea bowl. I bring it every morning, to drink here."
 msgstr "У меня ещё есть её чайная чаша. Каждое утро приношу её сюда."
 
@@ -4493,6 +4526,9 @@ msgstr "Я Хиро! Помогаю в поле. Нажмите на поле, �
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "Я старик Тэцу, рыбак."
+
+msgid "I've put an order on your board. I hope it isn't too much trouble!"
+msgstr "Я оставил заказ на вашей доске. Надеюсь, это не слишком хлопотно!"
 
 msgid "Iburigakko"
 msgstr "Ибуригакко"
@@ -5811,6 +5847,9 @@ msgstr "Новое: можно нанимать работников!"
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Здесь собираются новости с фермы и рынка.\nВыберите нужные виды в настройках или включите «Не беспокоить»."
 
+msgid "Next"
+msgstr "Далее"
+
 msgid "Next hour: %s"
 msgstr "Следующий час: %s"
 
@@ -6984,6 +7023,9 @@ msgstr "Приоритет: %s"
 msgid "Priority…"
 msgstr "Приоритет…"
 
+msgid "Profile"
+msgstr "Профиль"
+
 msgid "Profit of the day"
 msgstr "Прибыль за день"
 
@@ -7250,6 +7292,9 @@ msgstr "Запросить горное разрешение"
 
 msgid "Request a land deed"
 msgstr "Запросить купчую"
+
+msgid "Request delivered"
+msgstr "Просьба выполнена"
 
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "Запрашивается в управе рынка: монеты, кокородзукэ, материалы и ожидание"
@@ -7643,6 +7688,9 @@ msgstr "Открыть отчёт"
 
 msgid "See their order"
 msgstr "Посмотреть заказ"
+
+msgid "See you at the market!"
+msgstr "До встречи на рынке!"
 
 msgid "Seeds"
 msgstr "Семена"
@@ -8451,6 +8499,12 @@ msgstr "Такояки"
 msgid "Takoyaki stall"
 msgstr "Прилавок такояки"
 
+msgid "Talk"
+msgstr "Поговорить"
+
+msgid "Talked"
+msgstr "Поговорили"
+
 msgid "Talks to trees"
 msgstr "Говорит с деревьями"
 
@@ -8832,6 +8886,9 @@ msgstr "Причал"
 msgid "The landing is all broken boards. Mend it, and the boats can come back."
 msgstr "Причал весь из сломанных досок. Почини его, и лодки смогут вернуться."
 
+msgid "The lanterns are so pretty tonight. Good evening!"
+msgstr "Фонарики сегодня такие красивые. Добрый вечер!"
+
 msgid "The last days"
 msgstr "Последние дни"
 
@@ -9083,6 +9140,9 @@ msgstr "Памятная эма: подарок, когда сердечки п�
 
 msgid "Their keepsake ema: received ×%d"
 msgstr "Памятная эма: получено ×%d"
+
+msgid "Their requests, their story, what they like"
+msgstr "Их просьбы, их история, что они любят"
 
 msgid "Their story will come."
 msgstr "Их история ещё впереди."
@@ -9624,6 +9684,9 @@ msgstr "Открывается на уровне %d"
 msgid "Until"
 msgstr "До"
 
+msgid "Until the next lantern-lit night!"
+msgstr "До следующей ночи фонариков!"
+
 msgid "Up to"
 msgstr "До"
 
@@ -9822,6 +9885,9 @@ msgstr "Растущий серп"
 msgid "Waxing gibbous"
 msgstr "Растущая луна"
 
+msgid "We don't know each other well yet. Bring me what I ask for and we'll be friends!"
+msgstr "Мы пока плохо знакомы. Принесите то, о чём я прошу, и мы станем друзьями!"
+
 msgid "Weak to: %s"
 msgstr "Слабость: %s"
 
@@ -9851,6 +9917,9 @@ msgstr "Западные поля"
 
 msgid "West wood"
 msgstr "Западный лес"
+
+msgid "What a lovely night for the market."
+msgstr "Какая чудесная ночь для рынка."
 
 msgid "What customers need"
 msgstr "Что нужно покупателям"

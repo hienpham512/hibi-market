@@ -267,6 +267,9 @@ msgstr "%s很开心！"
 msgid "%s is in port"
 msgstr "%s已经进港"
 
+msgid "%s is in your customer collection now!"
+msgstr "%s加入了你的顾客图鉴！"
+
 msgid "%s is now level %d."
 msgstr "%s升到了%d级。"
 
@@ -581,6 +584,9 @@ msgstr "一头牛"
 
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
+
+msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
+msgstr "和顾客聊过天、送达一次他们的请求并集满爱心后，他们就会加入图鉴。"
 
 msgid "A customer's card"
 msgstr "顾客卡片"
@@ -2286,6 +2292,9 @@ msgstr "点击放生"
 msgid "Click to take it in hand and use it"
 msgstr "点击拿在手上使用"
 
+msgid "Click to talk"
+msgstr "点击聊天"
+
 msgid "Click to trade"
 msgstr "点击交换"
 
@@ -2376,6 +2385,9 @@ msgstr "领取"
 msgid "Collected from the animals"
 msgstr "从动物那里收取"
 
+msgid "Collection"
+msgstr "图鉴"
+
 msgid "Collection book"
 msgstr "图鉴"
 
@@ -2441,6 +2453,9 @@ msgstr "复制：拖动框选要复制的物件"
 
 msgid "Corner house"
 msgstr "街角小屋"
+
+msgid "Could I ask you a favour? I'd love %d %s."
+msgstr "能拜托你一件事吗？我想要%d个%s。"
 
 msgid "Counters"
 msgstr "柜台"
@@ -2747,6 +2762,9 @@ msgstr "勿扰模式"
 
 msgid "Do some work"
 msgstr "做些事"
+
+msgid "Do you have any %s? It's my favourite!"
+msgstr "你有%s吗？那是我的最爱！"
 
 msgid "Does it all by itself"
 msgstr "全都自己来"
@@ -3858,11 +3876,17 @@ msgstr "捞金鱼"
 msgid "Goma dango"
 msgstr "芝麻团子"
 
+msgid "Good evening! One more stroll before going home."
+msgstr "晚上好！回家前再逛一圈。"
+
 msgid "Good feed"
 msgstr "好饲料"
 
 msgid "Good haggler"
 msgstr "讨价能手"
+
+msgid "Good morning! The market looks lively today."
+msgstr "早上好！今天的市场真热闹。"
 
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "很好！现在缩放：滚动鼠标滚轮（或在触控板上捏合）。"
@@ -4209,6 +4233,9 @@ msgstr "他从大宅子里偷偷溜出来。在集市上没人向他鞠躬，他
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "完成订单和满足心愿可以获得爱心。"
 
+msgid "Hearts filled"
+msgstr "爱心已满"
+
 msgid "Hearts: +%d / −%d"
 msgstr "爱心：+%d / −%d"
 
@@ -4223,6 +4250,9 @@ msgstr "树篱"
 
 msgid "Heita"
 msgstr "平太"
+
+msgid "Hello! I always look forward to coming here."
+msgstr "你好！我总是很期待来这里。"
 
 msgid "Helper"
 msgstr "帮手"
@@ -4467,6 +4497,9 @@ msgstr "我一个人翻不完！白天多雇几个人吧。"
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "今天输了一场……不过你的食物让我振作起来了。"
 
+msgid "I love a town with %s. It makes me want to stay all day."
+msgstr "我喜欢有%s的小镇，让人想待一整天。"
+
 msgid "I still have her tea bowl. I bring it every morning, to drink here."
 msgstr "我还留着她的茶碗。每天早上带来，在这里喝。"
 
@@ -4493,6 +4526,9 @@ msgstr "我是浩！我在田里帮忙。点击田地种下，成熟了再来收
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "我是老铁，一个渔夫。"
+
+msgid "I've put an order on your board. I hope it isn't too much trouble!"
+msgstr "我在告示板上下了订单，希望没给你添麻烦！"
 
 msgid "Iburigakko"
 msgstr "烟熏腌萝卜"
@@ -5811,6 +5847,9 @@ msgstr "新内容：可以雇人了！"
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "农场和集市的消息会汇集在这里。\n可在设置中选择想要的类型，或开启勿扰模式。"
 
+msgid "Next"
+msgstr "下一句"
+
 msgid "Next hour: %s"
 msgstr "下一小时：%s"
 
@@ -6984,6 +7023,9 @@ msgstr "优先：%s"
 msgid "Priority…"
 msgstr "优先…"
 
+msgid "Profile"
+msgstr "资料"
+
 msgid "Profit of the day"
 msgstr "当天利润"
 
@@ -7250,6 +7292,9 @@ msgstr "申请山林许可证"
 
 msgid "Request a land deed"
 msgstr "申请地契"
+
+msgid "Request delivered"
+msgstr "已送达请求"
 
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "在市场的镇公所申请：钱、心付、材料和等待"
@@ -7643,6 +7688,9 @@ msgstr "查看报告"
 
 msgid "See their order"
 msgstr "查看订单"
+
+msgid "See you at the market!"
+msgstr "市场见！"
 
 msgid "Seeds"
 msgstr "种子"
@@ -8451,6 +8499,12 @@ msgstr "章鱼烧"
 msgid "Takoyaki stall"
 msgstr "章鱼烧摊"
 
+msgid "Talk"
+msgstr "聊天"
+
+msgid "Talked"
+msgstr "已聊天"
+
 msgid "Talks to trees"
 msgstr "和树说话"
 
@@ -8832,6 +8886,9 @@ msgstr "码头"
 msgid "The landing is all broken boards. Mend it, and the boats can come back."
 msgstr "码头的木板都坏了。修好它，船就能回来。"
 
+msgid "The lanterns are so pretty tonight. Good evening!"
+msgstr "今晚的灯笼真漂亮。晚上好！"
+
 msgid "The last days"
 msgstr "最近几天"
 
@@ -9083,6 +9140,9 @@ msgstr "纪念绘马：心满时作为礼物送出"
 
 msgid "Their keepsake ema: received ×%d"
 msgstr "纪念绘马：已收到 ×%d"
+
+msgid "Their requests, their story, what they like"
+msgstr "他们的请求、故事和喜好"
 
 msgid "Their story will come."
 msgstr "故事即将到来。"
@@ -9624,6 +9684,9 @@ msgstr "等级 %d 解锁"
 msgid "Until"
 msgstr "直到"
 
+msgid "Until the next lantern-lit night!"
+msgstr "下一个灯笼之夜再见！"
+
 msgid "Up to"
 msgstr "最多"
 
@@ -9822,6 +9885,9 @@ msgstr "蛾眉月"
 msgid "Waxing gibbous"
 msgstr "盈凸月"
 
+msgid "We don't know each other well yet. Bring me what I ask for and we'll be friends!"
+msgstr "我们还不太熟呢。把我想要的东西带来，我们就做朋友吧！"
+
 msgid "Weak to: %s"
 msgstr "弱点：%s"
 
@@ -9851,6 +9917,9 @@ msgstr "西边田野"
 
 msgid "West wood"
 msgstr "西边树林"
+
+msgid "What a lovely night for the market."
+msgstr "真是逛市场的好夜晚。"
 
 msgid "What customers need"
 msgstr "顾客需要什么"

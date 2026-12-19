@@ -11826,3 +11826,24 @@ in a probe all were visible, most in the picture, a few at the town's edges or u
 aren't in front of the shops": on the owner's save the day sellers (Shizu, Jiro) and the night tsukumo (teapot,
 lantern, rice tub) stand at their shops on their shifts (probe shot at dawn); not reproduced.
 Probes tools/smoke/d1183_*.gd (test copy, on a copy of the owner's save).
+
+## D1184 — Talking with customers; every customer in the collection, collected by talk, request and hearts; stale icons re-rendered (19 Dec 2026)
+The owner: "in the customer collection add the normal ones too; a click shows the customer: they talk with the player
+(if not in the line to buy), with their model's animation and face changing; the chat has a button to their profile
+(requests, story…); a customer counts in the collection once the player has talked to them, delivered their request
+and filled their hearts"; and "wrong icon (the banana plant): when a model changes, its icon changes too".
+- CustomerChat (src/ui/game/customer_chat.gd): the customer's own model on a lit stage of its own (SubViewport), a
+  gesture per line (wave, look, clap, laugh), the mouth moving while the words type out, then the line's face; their
+  name in their tier's colour, hearts, the three collection steps ticked; Profile (open_npc_card), Next / Close, Space
+  or Enter, ✕ or Esc. GamePlay._chat_lines: a greeting by the hour (spirits by night), their request or order, a
+  favourite good, what they like in a town, their friendship words as hearts grow (FriendStory), a goodbye.
+- In the market a click on a customer not in a line (MarketVisitors.queues) opens the chat; one in a line their card,
+  as before. The profile's Today tab shows the three steps and a Talk button.
+- `talk_customer {who}` records talked_<who> (the first talk +5 XP). give_request and deliver_order record
+  request_done_<who>. Books.customer_steps: talked, a request delivered (or any hearts, which only deliveries give, for
+  saves before this), hearts filled once (hearts_full_<who>, or 10 hearts for a resident).
+- The "Rare customers" book is now "Customers": every tier; a page found when the three steps are done; a met
+  customer's page opens the chat, shows n/3; a notice when someone joins.
+- Icons: tools/ui/stale_icons.py lists pictures older than their model (by commit); 46 were (the banana plant after
+  D1100, farm buildings, town shops), re-rendered with tools/capture_icons.sh.
+Probe tools/smoke/d1184_chat.gd (test copy, a copy of the owner's save): shots of the chat and the page.

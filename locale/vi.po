@@ -267,6 +267,9 @@ msgstr "%s rất vui!"
 msgid "%s is in port"
 msgstr "%s đã cập cảng"
 
+msgid "%s is in your customer collection now!"
+msgstr "%s đã có trong bộ sưu tập khách hàng!"
+
 msgid "%s is now level %d."
 msgstr "%s đã lên cấp %d."
 
@@ -581,6 +584,9 @@ msgstr "Một con bò"
 
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
+
+msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
+msgstr "Một khách vào bộ sưu tập khi bạn đã trò chuyện, giao một yêu cầu của họ và lấp đầy trái tim."
 
 msgid "A customer's card"
 msgstr "Thẻ khách hàng"
@@ -2286,6 +2292,9 @@ msgstr "Nhấn để thả"
 msgid "Click to take it in hand and use it"
 msgstr "Nhấn để cầm lên và dùng"
 
+msgid "Click to talk"
+msgstr "Bấm để trò chuyện"
+
 msgid "Click to trade"
 msgstr "Nhấn để đổi"
 
@@ -2376,6 +2385,9 @@ msgstr "Đã nhận"
 msgid "Collected from the animals"
 msgstr "Đã thu từ vật nuôi"
 
+msgid "Collection"
+msgstr "Bộ sưu tập"
+
 msgid "Collection book"
 msgstr "Sổ sưu tập"
 
@@ -2441,6 +2453,9 @@ msgstr "Sao chép: kéo chọn các món muốn chép"
 
 msgid "Corner house"
 msgstr "Nhà góc phố"
+
+msgid "Could I ask you a favour? I'd love %d %s."
+msgstr "Mình nhờ bạn một việc được không? Mình muốn %d %s."
 
 msgid "Counters"
 msgstr "Quầy"
@@ -2747,6 +2762,9 @@ msgstr "Không làm phiền"
 
 msgid "Do some work"
 msgstr "Làm chút việc"
+
+msgid "Do you have any %s? It's my favourite!"
+msgstr "Bạn có %s không? Đó là món mình thích nhất!"
 
 msgid "Does it all by itself"
 msgstr "Tự làm tất cả"
@@ -3858,11 +3876,17 @@ msgstr "Vớt cá vàng"
 msgid "Goma dango"
 msgstr "Dango mè đen"
 
+msgid "Good evening! One more stroll before going home."
+msgstr "Chào buổi tối! Dạo thêm một vòng trước khi về nhà."
+
 msgid "Good feed"
 msgstr "Thức ăn tốt"
 
 msgid "Good haggler"
 msgstr "Giỏi mặc cả"
+
+msgid "Good morning! The market looks lively today."
+msgstr "Chào buổi sáng! Chợ hôm nay nhộn nhịp quá."
 
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Tốt! Giờ phóng to/thu nhỏ: lăn chuột (hoặc chụm hai ngón trên bàn di)."
@@ -4209,6 +4233,9 @@ msgstr "Cậu lẻn khỏi dinh thự lớn để đến đây. Ở chợ chẳn
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "Tim đến từ các đơn đã giao và những điều ước được thực hiện."
 
+msgid "Hearts filled"
+msgstr "Đầy trái tim"
+
 msgid "Hearts: +%d / −%d"
 msgstr "Tim: +%d / −%d"
 
@@ -4223,6 +4250,9 @@ msgstr "Hàng rào cây"
 
 msgid "Heita"
 msgstr "Heita"
+
+msgid "Hello! I always look forward to coming here."
+msgstr "Xin chào! Mình luôn mong được đến đây."
 
 msgid "Helper"
 msgstr "Người giúp"
@@ -4467,6 +4497,9 @@ msgstr "Tôi không xới hết một mình được! Thuê thêm vài người 
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "Hôm nay tôi thua một trận... nhưng đồ ăn của bạn làm tôi vui lên."
 
+msgid "I love a town with %s. It makes me want to stay all day."
+msgstr "Mình rất thích thị trấn có %s. Muốn ở lại cả ngày luôn."
+
 msgid "I still have her tea bowl. I bring it every morning, to drink here."
 msgstr "Tôi vẫn giữ chén trà của bà ấy. Sáng nào cũng mang tới đây uống."
 
@@ -4493,6 +4526,9 @@ msgstr "Tôi là Hiro! Tôi phụ việc đồng áng. Bấm vào ruộng để 
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "Tôi là lão Tetsu, một ngư dân."
+
+msgid "I've put an order on your board. I hope it isn't too much trouble!"
+msgstr "Mình đã đặt đơn trên bảng của bạn. Mong là không phiền quá!"
 
 msgid "Iburigakko"
 msgstr "Iburigakko (củ cải hun khói)"
@@ -5811,6 +5847,9 @@ msgstr "Mới: bạn có thể thuê người!"
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Tin tức từ nông trại và khu chợ được gom ở đây.\nChọn loại bạn muốn trong phần cài đặt, hoặc bật Không làm phiền."
 
+msgid "Next"
+msgstr "Tiếp"
+
 msgid "Next hour: %s"
 msgstr "Giờ tới: %s"
 
@@ -6984,6 +7023,9 @@ msgstr "Ưu tiên: %s"
 msgid "Priority…"
 msgstr "Ưu tiên…"
 
+msgid "Profile"
+msgstr "Hồ sơ"
+
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
 
@@ -7250,6 +7292,9 @@ msgstr "Xin giấy phép núi"
 
 msgid "Request a land deed"
 msgstr "Xin giấy tờ đất"
+
+msgid "Request delivered"
+msgstr "Đã giao yêu cầu"
 
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "Xin ở tòa thị chính trong chợ: tiền, kokorozuke, vật liệu và thời gian chờ"
@@ -7643,6 +7688,9 @@ msgstr "Xem báo cáo"
 
 msgid "See their order"
 msgstr "Xem đơn hàng"
+
+msgid "See you at the market!"
+msgstr "Hẹn gặp ở chợ nhé!"
 
 msgid "Seeds"
 msgstr "Hạt giống"
@@ -8451,6 +8499,12 @@ msgstr "Takoyaki"
 msgid "Takoyaki stall"
 msgstr "Sạp takoyaki"
 
+msgid "Talk"
+msgstr "Trò chuyện"
+
+msgid "Talked"
+msgstr "Đã trò chuyện"
+
 msgid "Talks to trees"
 msgstr "Nói chuyện với cây"
 
@@ -8832,6 +8886,9 @@ msgstr "Bến tàu"
 msgid "The landing is all broken boards. Mend it, and the boats can come back."
 msgstr "Bến tàu toàn ván gãy. Sửa nó lại thì thuyền mới quay về được."
 
+msgid "The lanterns are so pretty tonight. Good evening!"
+msgstr "Đèn lồng tối nay đẹp quá. Chào buổi tối!"
+
 msgid "The last days"
 msgstr "Những ngày qua"
 
@@ -9083,6 +9140,9 @@ msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
 
 msgid "Their keepsake ema: received ×%d"
 msgstr "Ema kỷ niệm: đã nhận ×%d"
+
+msgid "Their requests, their story, what they like"
+msgstr "Yêu cầu, câu chuyện, những gì họ thích"
 
 msgid "Their story will come."
 msgstr "Câu chuyện sẽ đến sau."
@@ -9624,6 +9684,9 @@ msgstr "Mở khóa ở cấp %d"
 msgid "Until"
 msgstr "Đến khi"
 
+msgid "Until the next lantern-lit night!"
+msgstr "Hẹn đêm đèn lồng tới nhé!"
+
 msgid "Up to"
 msgstr "Tối đa"
 
@@ -9822,6 +9885,9 @@ msgstr "Trăng lưỡi liềm đầu tháng"
 msgid "Waxing gibbous"
 msgstr "Trăng khuyết đầu tháng"
 
+msgid "We don't know each other well yet. Bring me what I ask for and we'll be friends!"
+msgstr "Chúng ta chưa thân lắm. Mang cho mình thứ mình nhờ rồi mình sẽ là bạn nhé!"
+
 msgid "Weak to: %s"
 msgstr "Sợ: %s"
 
@@ -9851,6 +9917,9 @@ msgstr "Cánh đồng phía tây"
 
 msgid "West wood"
 msgstr "Rừng phía tây"
+
+msgid "What a lovely night for the market."
+msgstr "Một đêm thật đẹp để đi chợ."
 
 msgid "What customers need"
 msgstr "Khách cần gì"

@@ -47,7 +47,11 @@ func test_pages_are_found_when_it_happens() -> void:
 	assert_eq(Books.found(game, "imports"), 1, "silk bought from the trader")
 	var rare: Array[Dictionary] = Books.pages(game, "rare")
 	game.met[String(rare[0].id)] = 1
-	assert_eq(Books.found(game, "rare"), 1, "a rare customer met")
+	assert_eq(Books.found(game, "rare"), 0, "D1184: met is not yet collected")
+	var who: String = String(rare[0].id)
+	game.lifetime["talked_" + who] = 1
+	game.lifetime["hearts_full_" + who] = 1
+	assert_eq(Books.found(game, "rare"), 1, "D1184: talked, delivered (its hearts), hearts filled: collected")
 	game.house_rooms = {"_items": [{"id": "h1", "piece": "andon", "x": -2.0, "z": -2.0, "turn": 0, "paid": 0}], "_next": 2, "_v2": true}
 	assert_eq(Books.found(game, "decor"), 1, "furniture in the house")
 	_teardown()

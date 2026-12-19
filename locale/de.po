@@ -267,6 +267,9 @@ msgstr "%s freut sich!"
 msgid "%s is in port"
 msgstr "%s liegt im Hafen"
 
+msgid "%s is in your customer collection now!"
+msgstr "%s ist jetzt in deiner Kundensammlung!"
+
 msgid "%s is now level %d."
 msgstr "%s ist jetzt Stufe %d."
 
@@ -581,6 +584,9 @@ msgstr "Eine Kuh"
 
 msgid "A cozy farm and spirit market"
 msgstr "Ein gemütlicher Hof und ein Geistermarkt"
+
+msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
+msgstr "Ein Kunde kommt in die Sammlung, wenn du mit ihm gesprochen, einen seiner Wünsche geliefert und seine Herzen gefüllt hast."
 
 msgid "A customer's card"
 msgstr "Die Karte eines Kunden"
@@ -2286,6 +2292,9 @@ msgstr "Klicken, um sie freizulassen"
 msgid "Click to take it in hand and use it"
 msgstr "Klicken, um es in die Hand zu nehmen und zu benutzen"
 
+msgid "Click to talk"
+msgstr "Klicken zum Reden"
+
 msgid "Click to trade"
 msgstr "Klicken zum Tauschen"
 
@@ -2376,6 +2385,9 @@ msgstr "Abgeholt"
 msgid "Collected from the animals"
 msgstr "Von den Tieren geholt"
 
+msgid "Collection"
+msgstr "Sammlung"
+
 msgid "Collection book"
 msgstr "Sammelbuch"
 
@@ -2441,6 +2453,9 @@ msgstr "Kopieren: Zieh über die Teile, die du kopieren willst"
 
 msgid "Corner house"
 msgstr "Eckhaus"
+
+msgid "Could I ask you a favour? I'd love %d %s."
+msgstr "Darf ich dich um einen Gefallen bitten? Ich hätte gern %d %s."
 
 msgid "Counters"
 msgstr "Theken"
@@ -2747,6 +2762,9 @@ msgstr "Nicht stören"
 
 msgid "Do some work"
 msgstr "Erledige etwas Arbeit"
+
+msgid "Do you have any %s? It's my favourite!"
+msgstr "Hast du %s? Das mag ich am liebsten!"
 
 msgid "Does it all by itself"
 msgstr "Macht alles ganz allein"
@@ -3858,11 +3876,17 @@ msgstr "Goldfischfangen"
 msgid "Goma dango"
 msgstr "Sesam-Dango"
 
+msgid "Good evening! One more stroll before going home."
+msgstr "Guten Abend! Noch eine Runde, bevor ich heimgehe."
+
 msgid "Good feed"
 msgstr "Gutes Futter"
 
 msgid "Good haggler"
 msgstr "Gute Händlerin"
+
+msgid "Good morning! The market looks lively today."
+msgstr "Guten Morgen! Der Markt ist heute lebhaft."
 
 msgid "Good! Now zoom: turn the mouse wheel (or pinch on the trackpad)."
 msgstr "Gut! Jetzt zoomen: das Mausrad drehen (oder auf dem Trackpad zusammenziehen)."
@@ -4209,6 +4233,9 @@ msgstr "Er schleicht sich aus dem großen Haus hierher. Auf dem Markt verbeugt s
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "Herzen gibt es für gelieferte Bestellungen und erfüllte Wünsche."
 
+msgid "Hearts filled"
+msgstr "Herzen gefüllt"
+
 msgid "Hearts: +%d / −%d"
 msgstr "Herzen: +%d / −%d"
 
@@ -4223,6 +4250,9 @@ msgstr "Hecke"
 
 msgid "Heita"
 msgstr "Heita"
+
+msgid "Hello! I always look forward to coming here."
+msgstr "Hallo! Ich freue mich immer, hierherzukommen."
 
 msgid "Helper"
 msgstr "Helfer"
@@ -4467,6 +4497,9 @@ msgstr "Ich kann nicht alles allein umgraben! Stell ein paar von uns für den Ta
 msgid "I lost a bout today... but your food cheered me up."
 msgstr "Ich habe heute einen Kampf verloren... aber dein Essen hat mich aufgemuntert."
 
+msgid "I love a town with %s. It makes me want to stay all day."
+msgstr "Ich liebe eine Stadt mit %s. Da möchte ich den ganzen Tag bleiben."
+
 msgid "I still have her tea bowl. I bring it every morning, to drink here."
 msgstr "Ich habe noch ihre Teeschale. Ich bringe sie jeden Morgen mit, um hier zu trinken."
 
@@ -4493,6 +4526,9 @@ msgstr "Ich bin Hiro! Ich helfe auf den Feldern. Klick ein Feld zum Säen und ko
 
 msgid "I'm Old Tetsu, a fisherman."
 msgstr "Ich bin der alte Tetsu, ein Fischer."
+
+msgid "I've put an order on your board. I hope it isn't too much trouble!"
+msgstr "Ich habe eine Bestellung an deine Tafel gehängt. Hoffentlich ist es nicht zu viel Mühe!"
 
 msgid "Iburigakko"
 msgstr "Iburigakko (Räucherrettich)"
@@ -5811,6 +5847,9 @@ msgstr "Neu: Du kannst Personal einstellen!"
 msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
 msgstr "Neuigkeiten vom Hof und vom Markt sammeln sich hier.\nWähle in den Einstellungen, welche Arten du willst, oder schalte Nicht stören ein."
 
+msgid "Next"
+msgstr "Weiter"
+
 msgid "Next hour: %s"
 msgstr "Nächste Stunde: %s"
 
@@ -6984,6 +7023,9 @@ msgstr "Vorrang: %s"
 msgid "Priority…"
 msgstr "Vorrang…"
 
+msgid "Profile"
+msgstr "Profil"
+
 msgid "Profit of the day"
 msgstr "Gewinn des Tages"
 
@@ -7250,6 +7292,9 @@ msgstr "Berggenehmigung beantragen"
 
 msgid "Request a land deed"
 msgstr "Grundbrief beantragen"
+
+msgid "Request delivered"
+msgstr "Wunsch geliefert"
 
 msgid "Requested at the town hall in the market: coins, kokorozuke, materials and a wait"
 msgstr "Im Rathaus des Marktes beantragt: Münzen, Kokorozuke, Materialien und Wartezeit"
@@ -7643,6 +7688,9 @@ msgstr "Bericht ansehen"
 
 msgid "See their order"
 msgstr "Bestellung ansehen"
+
+msgid "See you at the market!"
+msgstr "Bis bald auf dem Markt!"
 
 msgid "Seeds"
 msgstr "Saatgut"
@@ -8451,6 +8499,12 @@ msgstr "Takoyaki"
 msgid "Takoyaki stall"
 msgstr "Takoyaki-Stand"
 
+msgid "Talk"
+msgstr "Reden"
+
+msgid "Talked"
+msgstr "Geredet"
+
 msgid "Talks to trees"
 msgstr "Spricht mit Bäumen"
 
@@ -8832,6 +8886,9 @@ msgstr "Der Anleger"
 msgid "The landing is all broken boards. Mend it, and the boats can come back."
 msgstr "Der Anleger ist nur noch zerbrochene Bretter. Flick ihn, dann können die Boote zurückkommen."
 
+msgid "The lanterns are so pretty tonight. Good evening!"
+msgstr "Die Laternen sind heute Nacht so schön. Guten Abend!"
+
 msgid "The last days"
 msgstr "Die letzten Tage"
 
@@ -9083,6 +9140,9 @@ msgstr "Andenken-Ema: ein Geschenk, wenn die Herzen voll sind"
 
 msgid "Their keepsake ema: received ×%d"
 msgstr "Andenken-Ema: erhalten ×%d"
+
+msgid "Their requests, their story, what they like"
+msgstr "Ihre Wünsche, ihre Geschichte, was sie mögen"
 
 msgid "Their story will come."
 msgstr "Die Geschichte kommt noch."
@@ -9624,6 +9684,9 @@ msgstr "Ab Stufe %d"
 msgid "Until"
 msgstr "Bis"
 
+msgid "Until the next lantern-lit night!"
+msgstr "Bis zur nächsten Laternennacht!"
+
 msgid "Up to"
 msgstr "Bis zu"
 
@@ -9822,6 +9885,9 @@ msgstr "Zunehmende Sichel"
 msgid "Waxing gibbous"
 msgstr "Zunehmender Mond"
 
+msgid "We don't know each other well yet. Bring me what I ask for and we'll be friends!"
+msgstr "Wir kennen uns noch nicht gut. Bring mir, worum ich bitte, und wir werden Freunde!"
+
 msgid "Weak to: %s"
 msgstr "Schwach gegen: %s"
 
@@ -9851,6 +9917,9 @@ msgstr "Westfelder"
 
 msgid "West wood"
 msgstr "Westwald"
+
+msgid "What a lovely night for the market."
+msgstr "Was für eine schöne Nacht für den Markt."
 
 msgid "What customers need"
 msgstr "Was Kunden brauchen"

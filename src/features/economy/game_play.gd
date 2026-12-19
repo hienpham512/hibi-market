@@ -1372,6 +1372,7 @@ func _give(who: String) -> void:
 	var name_text: String = tr(pr.character.display_name) if pr != null else who
 	hud.toast(tr("%s is happy!") % name_text + Money.t("  +%d銭  ♥") % int(r.data.coins))
 	_check_new_chapter(who)
+	_check_book_steps(who)  # (D1184)
 	var market := places.places.get(&"market") as MarketBase
 	var c := market.present_ids.get(StringName(who)) as MarketCharacter if market != null else null
 	if c != null and is_instance_valid(c):
@@ -2164,7 +2165,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	var npc: String = _npc_at(p, point)  # (D256: anyone else in the market: their card and story)
 	if not npc.is_empty():
-		open_npc_card(npc)
+		# (D1184, the owner: "they talk to the player if they are not in the line to buy anything"): in a line, their
+		# card as before; otherwise a chat
+		if _in_line(p as MarketBase, npc):
+			open_npc_card(npc)
+		else:
+			open_chat(npc)
 		return
 	var wtrap: String = _wtrap_under(p) if held.is_empty() else ""  # (D514: a trap spot at the lake or the cave)
 	if not wtrap.is_empty():
@@ -2995,8 +3001,26 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			return CatchRoll.rank(it) + 10 * maxi(0, waters.find(String(it.water) if it != null else ""))
 		list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank.call(a) < rank.call(b))
 	var water_was: String = "-"
+	if book == "rare":  # (D1184: a customer met opens the chat; their three steps on the card)
+		w.click_hint = tr("Click to talk")
+		w.note(tr("A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."))
 	for page: Dictionary in list:
 		var n: int = int(page.n)
+		if book == "rare":
+			var met: bool = int(page.get("met", 0)) > 0
+			var st: Array = page.get("steps", [false, false, false])
+			var cid: String = String(page.id)
+			var rc: Button = w.card(String(page.icon), tr(String(page.name)) if met else "？",
+				(tr("Collected") if n > 0 else "%d/3" % st.count(true)) if met else tr("Not met yet"), met,
+				func() -> void:
+					close_window()
+					open_chat(cid), Color(0.45, 0.16, 0.1))
+			rc.tooltip_text = ("✓ " if st[0] else "○ ") + tr("Talked") + "\n" + ("✓ " if st[1] else "○ ") + tr("Request delivered") \
+				+ "\n" + ("✓ " if st[2] else "○ ") + tr("Hearts filled")
+			_washi(rc, n > 0, String(page.name))
+			if not met:
+				rc.disabled = true
+			continue
 		var known: bool = n > 0
 		var title: String = output_name(page.output) if page.has("output") else tr(String(page.name))
 		var icon: String = output_icon(page.output) if page.has("output") else String(page.icon)
@@ -7506,6 +7530,7 @@ func _deliver(id: String) -> void:
 	_heart_gift_told(who, r.data.get("heart_gift", {}))
 	_rare_found(r.data.get("rare", {}), _who_name(who), who)
 	_check_new_chapter(who)
+	_check_book_steps(who)  # (D1184)
 	hold_overlays(1.4)
 	var c := _character(who)
 	if c != null:
@@ -18234,6 +18259,103 @@ func _npc_at(p: PlaceBase, point: Vector3) -> String:
 	return _id_under(nodes)
 
 
+## D1184: is this customer waiting in a line or at a counter (buying now)?
+func _in_line(market: MarketBase, who: String) -> bool:
+	if market == null or market.visitors == null:
+		return false
+	var c: Node = market.present_ids.get(StringName(who)) as Node
+	if c == null:
+		return false
+	for store: Variant in market.visitors.queues:
+		if (market.visitors.queues[store] as Array).has(c):
+			return true
+	return false
+
+
+## D1184 (the owner: "a customer talks with the player: their model, its animation, its face changing; a button opens
+## their profile"): the chat (CustomerChat), its lines from who they are: a greeting by the hour, what they would like
+## (their order or request), a favourite good, what they like in a town, their friendship's words as hearts grow, a
+## goodbye. The talk counts (talk_customer: a step to the collection).
+var _chat: CustomerChat
+
+
+func open_chat(who: String) -> void:
+	var pr: CustomerProfile = _profile(who)
+	if pr == null:
+		var path: String = "res://data/customers/%s.tres" % who
+		pr = load(path) as CustomerProfile if ResourceLoader.exists(path) else null
+	if pr == null or pr.character == null:
+		return
+	if is_instance_valid(_chat):
+		_chat.queue_free()
+	var r: BackendResult = await ask(&"talk_customer", {"who": who})
+	var chat := CustomerChat.new()
+	chat.data = pr.character
+	chat.name_text = tr(pr.character.display_name)
+	chat.tier_text = (tr(pr.tier.display_name) if pr.tier != null else "") + ("  ·  " + tr("Night") if pr.night else "")
+	chat.tier_colour = pr.tier.colour.lightened(0.25) if pr.tier != null else Color("ffd27a")
+	chat.hearts = int(game.hearts.get(who, 0))
+	chat.steps = Books.customer_steps(game, who)
+	chat.lines = _chat_lines(who, pr)
+	chat.on_profile = func() -> void: open_npc_card(who)
+	_chat = chat
+	hud.close_popups()
+	add_child(chat)
+	if r.accepted and bool(r.data.get("first", false)):
+		_check_book_steps(who)
+
+
+## D1184: their three steps all done just now: the collection's page is theirs.
+func _check_book_steps(who: String) -> void:
+	if not Books.customer_steps(game, who).has(false) and not bool(game.prefs.get("collected_" + who, false)):
+		game.prefs["collected_" + who] = true
+		var pr: CustomerProfile = _profile(who)
+		notify("story", tr("%s is in your customer collection now!") % (tr(pr.character.display_name) if pr != null else who),
+			func() -> void: open_books(Books.ORDER.find("rare") + (1 if MARKET_EXTRAS else 0)), "", "portrait:" + who)
+
+
+const _F := MarketCharacter.FaceExpression
+
+
+func _chat_lines(who: String, pr: CustomerProfile) -> Array:
+	var out: Array = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(who + str(game.market_days) + str(int(game.lifetime.get("talked_" + who, 0))))
+	var hour: float = MarketRules.hour_of(game.now())
+	var greet: String
+	if pr.night:
+		greet = tr("What a lovely night for the market.") if rng.randf() < 0.5 else tr("The lanterns are so pretty tonight. Good evening!")
+	elif hour < 11.0:
+		greet = tr("Good morning! The market looks lively today.")
+	elif hour < 17.0:
+		greet = tr("Hello! I always look forward to coming here.")
+	else:
+		greet = tr("Good evening! One more stroll before going home.")
+	out.append([greet, _F.HAPPY, &"wave"])
+	if game.requests.has(who):
+		var item: ItemData = game.items.get(StringName(String(game.requests[who].item))) as ItemData
+		out.append([tr("Could I ask you a favour? I'd love %d %s.") % [int(game.requests[who].count), tr(item.display_name) if item != null else "?"], _F.WORRIED, &"look"])
+	elif game.offers.has(who):
+		out.append([tr("I've put an order on your board. I hope it isn't too much trouble!"), _F.WORRIED, &"look"])
+	var goods: Array = Array(pr.favourite_goods).filter(func(g: String) -> bool: return game.items.has(StringName(g)))
+	if not goods.is_empty():
+		var fav: ItemData = game.items[StringName(String(goods[rng.randi() % goods.size()]))] as ItemData
+		out.append([tr("Do you have any %s? It's my favourite!") % tr(fav.display_name), _F.HAPPY, &"clap"])
+	if not pr.likes.is_empty():
+		out.append([tr("I love a town with %s. It makes me want to stay all day.") % Attraction.tag_name(String(pr.likes[rng.randi() % pr.likes.size()])), _F.NEUTRAL, &""])
+	var total: int = game.hearts_total(who)
+	var step: int = -1
+	for i: int in FriendStory.HEARTS.size():
+		if total >= FriendStory.HEARTS[i]:
+			step = i
+	if step >= 0:
+		out.append([tr(FriendStory.words(String(pr.character.id), step)), _F.HAPPY, &"laugh"])
+	else:
+		out.append([tr("We don't know each other well yet. Bring me what I ask for and we'll be friends!"), _F.SURPRISED, &""])
+	out.append([tr("See you at the market!") if not pr.night else tr("Until the next lantern-lit night!"), _F.HAPPY, &"wave"])
+	return out
+
+
 ## Someone's card (D256, the owner: "tapping any NPC shows a story line, not only orders"): portrait, name, who they
 ## are, hearts, today's little picture scene, their order if they have one; their story's chapters in a second tab.
 func open_npc_card(who: String, welcome: bool = false) -> void:
@@ -18254,6 +18376,20 @@ func open_npc_card(who: String, welcome: bool = false) -> void:
 func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: bool) -> void:
 	if welcome:
 		w.note(tr("%s moved into town! Residents come to the market every day and ask for things now and then.") % tr(pr.character.display_name))
+	# (D1184: the three steps to the customer collection)
+	var st: Array[bool] = Books.customer_steps(game, who)
+	var words3: Array[String] = [tr("Talked"), tr("Request delivered"), tr("Hearts filled")]
+	var marks: PackedStringArray = []
+	for i: int in 3:
+		marks.append(("✓ " if st[i] else "○ ") + words3[i])
+	w.note(tr("Collection") + ":  " + "   ".join(marks))
+	var talk: Button = UiStyle.button(tr("Talk"), 12)
+	talk.icon = Icons.line_texture("heart")
+	talk.add_theme_constant_override(&"icon_max_width", 18)
+	talk.pressed.connect(func() -> void:
+		close_window()
+		open_chat(who))
+	w.row(talk)
 	var role: String = tr(pr.tier.display_name) + ("  ·  " + tr("Regular") if pr.regular else "") \
 		+ ("  ·  " + tr("Resident") if game.residents.has(who) else "") + ("  ·  " + tr("Night") if pr.night else "")
 	w.note(role)
