@@ -12142,3 +12142,8 @@ The owner: "Tetsu walks under the water to deliver his fish: make him swim when 
 character keeps chest-deep at its surface (0.45 of their height under it), their shadow off the bottom. Tetsu has it
 (LookDev.WATER_LEVEL). Probe tools/smoke/d1210_tetsu_swim.gd: walked into the river (its bottom −2.4 m) he stays at
 −1.34 with the water at −0.75.
+
+## D1211 — Tetsu searches further along the river for the player's own land (19 Dec 2026)
+The owner: "make Tetsu search further along the river". _shore_seat's owned passes reach 200 m (D1209: 60 m); this
+went in with D1210's commit. Probe tools/smoke/d1209_tetsu_seat.gd: all seven water parts' seats now on owned, empty
+cells (river_0_0's moved from unbought land to (-38, -46)).

@@ -20,8 +20,7 @@
   never listed for other shops (D1204); Your places with shrines and homes (D1185); 3 skill points a level (D1193).
 - World: the umbrella in the hand, sized to each holder, drawn on both sides (D1201, D1208); Tetsu on the player's own
   free land (D1209), swimming through water (D1210); 46 stale icons re-rendered, tools/ui/stale_icons.py (D1184).
-- Not done / for the owner: a swim animation for Tetsu (needs Blender); bespoke shrine level models; river_0_0's
-  Tetsu seat may still fall on unbought land when none is near; merge/push of this branch and `feature/shop-pause`;
+- Not done / for the owner: a swim animation for Tetsu (needs Blender); bespoke shrine level models; merge/push of this branch and `feature/shop-pause`;
   the Studio rig_fix.json edits (e01–e05, e08–e10, untracked e09) left uncommitted.
 - Checks: 524 tests; probes tools/smoke/d1183_*–d1210_* (--no-save, in the test copy on a copy of the owner's save
   while they played). Fonts: subset_cjk_fonts.py only while the game is closed (it floods Godot's font errors).
