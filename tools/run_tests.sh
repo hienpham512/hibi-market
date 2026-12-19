@@ -1,12 +1,13 @@
 #!/bin/sh
-# Runs the HIBI Market tests in a synced copy of the project, never in the
-# main folder (the Godot editor may have it open; CLAUDE.md, workflow 6).
+# Runs the HIBI Market tests. Since 20 Dec 2026 (the owner: "allow running the game's tests directly from Godot, no
+# need for the copy any more") they run in the project itself; the synced copy is kept as an option.
 #
-#   tools/run_tests.sh                  # all unit tests
+#   tools/run_tests.sh                          # all unit tests, in the project
 #   HIBI_TEST_ONLY=test_audio tools/run_tests.sh
+#   HIBI_USE_COPY=1 tools/run_tests.sh          # the old way: in a synced copy (its own "HIBI Market Test" data)
 #
 # GODOT: path to the Godot 4.7 binary (default: the macOS app).
-# HIBI_TEST_COPY: where the copy lives (default: ~/.cache/hibi-market-test-copy).
+# HIBI_TEST_COPY: where the copy lives when HIBI_USE_COPY=1 (default: ~/.cache/hibi-market-test-copy).
 set -eu
 # polish-01: close the "AutoFill (Godot)" helpers each run leaves behind (the Mac ran out of memory on 11 Dec)
 trap 'pkill -f "AutoFill (Godot)" 2>/dev/null || true' EXIT
@@ -16,6 +17,13 @@ COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
 
 echo "== translations up to date"
 (cd "$ROOT" && python3 tools/localization/update_po.py --check)
+
+if [ "${HIBI_USE_COPY:-0}" != "1" ]; then
+	echo "== importing (in the project)"
+	"$GODOT" --headless --path "$ROOT" --import >/dev/null 2>&1 || true
+	echo "== running tests"
+	exec "$GODOT" --headless --path "$ROOT" -s tests/run_tests.gd
+fi
 
 echo "== syncing to $COPY"
 mkdir -p "$COPY"

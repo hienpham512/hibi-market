@@ -1,5 +1,37 @@
 # HANDOFF — start here
 
+## 20 Dec — merged to main (D1182–D1241); next session: a new branch from main
+**Workflow change (the owner, 20 Dec):** tests and probes run **directly in the project** from Godot; the synced copy
+is no longer needed. `tools/run_tests.sh` runs in the project now (535 passing); `HIBI_USE_COPY=1` keeps the old copy
+way. Probes still take `-- --no-save`. CLAUDE.md workflow 6 updated.
+
+**Start next:** `docs/requests/polish-05.md` (the owner's spec, 20 Dec): levels 8–10, the sea and trade (import/export
+by boat, the Import shop's forced requests: 5 per 48 min, 30% payback and a heart lost when missed), the mothership
+at level 10 (88 888 coins, 666 kokorozuke + materials; the island reached only by ship, its own rules while there),
+the island rebuilt (story, what to do), a tourist ship and the ticket stall (tickets to the island; a market "anger"
+bar from missed orders, smashed shops, long lines, customers leaving), pirates on the way, a captain and sailors to
+hire (paid daily, interest when unpaid). Its section 0 first: **Tetsu**: one fisherman per owned water body (the
+land beside it need not be owned), swimming or walking to deliver — the owner's picture: all of them standing
+together at one spot.
+
+**Waiting on the owner:** the character stories — four samples (Hana, Konta, Akane, Ao: three chapters at 0, 5, 10
+hearts) were shown in the chat; on a yes, write all ~54 (island customers too), move the seven existing 3/6-heart
+stories to 5/10, translate (tools/data/story_pages.py). **Not merged:** `feature/shop-pause` (D1108, pausing a shop
+from Setup: 2 commits, never merged; it conflicts with main's docs and locale) — ask before merging.
+
+### What D1182–D1241 brought (see docs/decisions.md for each)
+- Customers: talked for good, a speech bubble till then; Toolkit → Customers (one list); Orders → Customers' orders,
+  Pause order takers; hearts full for good, the gift card (HeartGiftCard), a solid red heart by their name and on
+  their plate (FullHeart) (D1220, D1224, D1240).
+- Orders are filled, not held: Fill on every kind, the keeper fills all it can (D1223); task rewards never lost after
+  the challenge pack (D1237); a pack's claim opens once, on the press (D1238).
+- Make now everywhere in Priority (workshops, dishes, crops, orchard, animals), one window, ×2 with the ingredients
+  in stock, ×3 without, Max by the money (D1231–D1236).
+- Food stalls pre-cook their dishes; dishes load in by themselves, come in packs, Make now (D1233, D1239).
+- Thieves run off when a giant comes; held notices have a ✕ (D1225, D1230). Treasure chests open (D1227).
+- Art: Tetsu swims lying flat (add_swim_clip.py), shrine/Jizo/temple level-2/3 models (shrine_levels.py), the
+  owner's rig fixes applied (D1226, D1228, D1229). The pharmacy away from the town hall (D1241).
+
 ## 19 Dec, last (D1230–D1233, same branch, not merged or pushed)
 - A thief in town runs off (its loot back) when a giant arrives (D1230).
 - "Make now…" replaces "Priority order…" with a redone window; the Orders window's sections are named constants so

@@ -62,7 +62,7 @@ Hibi Town's repo (`~/Documents/GitHub/work/kayba/hibi-town`) is the reference fo
 3. Report changed files, how to test, and unfinished work honestly. Never claim something works without testing it.
 4. Record decisions in `docs/decisions.md`; one progress file per task in `docs/progress/`; keep `HANDOFF.md` current.
 5. Work on a branch; don't merge or push without the owner's yes.
-6. Never import, export or run headless tests in the main folder while the Godot editor is open; use a synced copy.
+6. Tests and probes run directly in the project (`tools/run_tests.sh`, Godot on the project); no synced copy needed (the owner, 20 Dec 2026). `HIBI_USE_COPY=1` still runs them in the copy. Probes pass `-- --no-save`.
 7. Never commit keys or `.env` files; never print passwords. No helper agents (they slow the Mac).
 
 ## Repo rules
