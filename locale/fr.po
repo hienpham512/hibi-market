@@ -15,6 +15,9 @@ msgstr "%+d par rapport à la veille"
 msgid "%d %s made: in the storehouse."
 msgstr "%d %s fabriqués : dans l'entrepôt."
 
+msgid "%d %s made: they go to its stall."
+msgstr "%d %s préparés : ils vont à leur stand."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d graines de %s en main : passez sur les parcelles vides pour planter."
 
@@ -9438,6 +9441,9 @@ msgstr "Astuce : les décorations attirent les clients qui les aiment."
 msgid "Tip: Fill a customer's wishes to open new chapters of their story."
 msgstr "Astuce : exaucez les souhaits d'un client pour ouvrir de nouveaux chapitres de son histoire."
 
+msgid "Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall."
+msgstr "Astuce : les stands de nourriture cuisinent à l'avance avec les ingrédients chargés. Faites des plats maintenant dans Priorité : ils vont droit à leur stand."
+
 msgid "Tip: Hold a tool and move over the plots to work them all."
 msgstr "Astuce : outil en main, passez sur les parcelles pour toutes les travailler."
 
@@ -10584,6 +10590,9 @@ msgstr "cliquez pour l'ouvrir"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "récoltez-le au %s (nourrissez les animaux : %s)"
 
+msgid "cooked at its stall  ·  ready %d"
+msgstr "cuisiné à son stand  ·  prêts %d"
+
 msgid "decorate"
 msgstr "decorate"
 
@@ -10727,9 +10736,6 @@ msgstr "fait %d"
 
 msgid "made %d / %d"
 msgstr "fait %d / %d"
-
-msgid "made as it is bought"
-msgstr "fait à l'achat"
 
 msgid "make it"
 msgstr "fabriquez-le"

@@ -15,6 +15,9 @@ msgstr "比前一天 %+d"
 msgid "%d %s made: in the storehouse."
 msgstr "已做好%d个%s，放在仓库里。"
 
+msgid "%d %s made: they go to its stall."
+msgstr "做好了%d份%s：会送到它的摊位。"
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
 
@@ -9438,6 +9441,9 @@ msgstr "提示：装饰会吸引喜欢它们的顾客。"
 msgid "Tip: Fill a customer's wishes to open new chapters of their story."
 msgstr "提示：完成顾客的心愿，可以开启他们故事的新篇章。"
 
+msgid "Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall."
+msgstr "提示：小吃摊会用你放入的食材提前做好菜。在“优先”里立即制作菜品，会直接送到摊位。"
+
 msgid "Tip: Hold a tool and move over the plots to work them all."
 msgstr "提示：手持工具在田地上划过，就能一次处理所有田地。"
 
@@ -10584,6 +10590,9 @@ msgstr "点击打开"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "在%s收取（喂动物：%s）"
 
+msgid "cooked at its stall  ·  ready %d"
+msgstr "在摊位烹制  ·  已备好 %d"
+
 msgid "decorate"
 msgstr "decorate"
 
@@ -10727,9 +10736,6 @@ msgstr "已做 %d"
 
 msgid "made %d / %d"
 msgstr "已做 %d / %d"
-
-msgid "made as it is bought"
-msgstr "顾客买时现做"
 
 msgid "make it"
 msgstr "制作它"

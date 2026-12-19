@@ -12350,3 +12350,21 @@ Probe tools/smoke/d1231_make_now.gd.
 The owner: "the Make now price is too low, make it ×3". PriorityRules.instant_price (Make now, and Instant for any
 good) times INSTANT_PRICE_X = 3, coins and kokorozuke both: one matcha from the storehouse's tea leaves 13 coins and
 5 kokorozuke → 39 and 15.
+
+## D1233 — Food stalls pre-cook; their dishes can be made now, got as rewards, and load in by themselves (19 Dec 2026)
+The owner: "a shop with ingredients should pre-cook: say its most is 5: once loaded it cooks everything onto the shop,
+and under that they can load more; these dishes can be made now in Priority's market sections; add this to the tips,
+first; the player can get these items as rewards too, and they load into the shop by themselves when in stock".
+- StallKitchen.precook: each of a food stall's dishes (in its dish order) kept cooked and ready on its shelf up to the
+  stall's most for its level (MarketRules.FOOD_PORTIONS: 4, 6, 8, 10), made from the ingredients there; the
+  ingredients keep their own room below (D416's), for loading more. It runs when ingredients are loaded, after every
+  sale there (the next one cooked at once), and each restock round (precook {store}: shelves loaded before this).
+  A cooked dish sells as it is; one with none cooked is still made from the ingredients when bought (D416).
+- A dish in the storehouse goes onto its stall's shelf, cooked, up to the most (stock of a dish at a food stall), each
+  restock round, staff or not.
+- Make now (PriorityRules.recipe_for) covers a dish of one of the player's food stalls (its stall recipe, its own
+  cooking time): the Priority window's Market tab shows "Make now…" beside Sale on each dish ("cooked at its stall ·
+  ready n"); made, it goes to the storehouse and on to its stall.
+- Reward packs (_grant_pack: daily, chapter, treasure…) give a dish of the player's food stalls, 2 a pack's grade.
+- The loading screen's tips start with it ("Food stalls cook their dishes ahead… Make dishes now in Priority…").
+Tests test_food_stalls (rewritten, + dishes from the storehouse and Make now); probe tools/smoke/d1233_precook.gd.

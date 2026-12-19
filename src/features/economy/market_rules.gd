@@ -850,6 +850,21 @@ const FOOD_PORTIONS: Array[int] = [4, 6, 8, 10]
 
 func _stock_ingredient(r: BackendRequest, store: String, item: ItemData, n: int, t: TownBuildingData) -> BackendResult:
 	var need: Dictionary = StallKitchen.ingredients(game, t.id)
+	if StallKitchen.is_dish_of(game, store, String(item.id)):
+		# (D1233, the owner: "these dishes can be got as rewards and made now; in the storehouse they load into the shop"):
+		# a cooked dish from the storehouse goes on the shelf as it is, up to the stall's most
+		var shelf_d: Dictionary = game.stock.get(store, {})
+		var room_d: int = StallKitchen.ready_most(game, store) - int(shelf_d.get(String(item.id), 0))
+		var nd: int = mini(mini(n, game.count(item.id)), room_d)
+		if nd <= 0:
+			return _no(&"no_space_or_goods")
+		game.add_item(item.id, -nd)
+		shelf_d[String(item.id)] = int(shelf_d.get(String(item.id), 0)) + nd
+		game.stock[store] = shelf_d
+		game.record(&"stock", nd)
+		var outd := _ok()
+		outd.data = {"item": String(item.id), "count": nd}
+		return outd
 	if not need.has(String(item.id)):
 		return _no(&"wrong_store")
 	var shelf: Dictionary = game.stock.get(store, {})
@@ -864,6 +879,7 @@ func _stock_ingredient(r: BackendRequest, store: String, item: ItemData, n: int,
 	shelf[String(item.id)] = int(shelf.get(String(item.id), 0)) + n
 	game.stock[store] = shelf
 	game.record(&"stock", n)
+	StallKitchen.precook(game, store)  # (D1233: cooked onto the shelf at once; the ingredients' room below for more)
 	var out := _ok()
 	out.data = {"item": String(item.id), "count": n}
 	return out
@@ -991,6 +1007,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 		extra = 1
 	var item: ItemData = game.items.get(StringName(key)) as ItemData
 	game.stock[store] = shelf
+	StallKitchen.precook(game, store)  # (D1233: a food stall cooks the next one from its ingredients)
+	shelf = game.stock.get(store, {})
 	if shelf.is_empty() and game.market_open_at > 0:  # (the report: when each place sold out, game-flow 6)
 		var out_at: Dictionary = game.today.get("sold_out_at", {})
 		if not out_at.has(store):
@@ -1038,10 +1056,15 @@ func _dish_for(store: String, asked: String) -> RecipeData:
 	if (game.stock.get(store, {}) as Dictionary).has(asked) and game.items.has(StringName(asked)) \
 			and not StallKitchen.ingredients(game, t.id).has(asked):
 		return null  # (a dish plated before D416: sold as it is)
-	var can: Array[RecipeData] = StallKitchen.servable(game, store)
+	# (D1233: only a dish its ingredients make now is made here; one cooked and ready is sold as it is)
+	var shelf_now: Dictionary = game.stock.get(store, {})
+	var can: Array[RecipeData] = StallKitchen.servable(game, store).filter(func(d: RecipeData) -> bool:
+		return StallKitchen.portions(shelf_now, d) > 0 and int(shelf_now.get(String(d.output), 0)) <= 0)
 	for d: RecipeData in can:
 		if String(d.output) == asked:
 			return d
+	if int(shelf_now.get(asked, 0)) > 0:
+		return null
 	return can[0] if not can.is_empty() else null
 
 

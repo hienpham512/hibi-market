@@ -14,6 +14,8 @@ const FOLLOW: float = 5.0
 const FADE_SECONDS: float = 0.7
 const TIP_SECONDS: float = 6.5
 const TIPS: Array[String] = [
+	# (D1233, the owner: "add this to the tips, first"): food stalls cook ahead; dishes can be made now
+	"Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall.",  # i18n
 	"Tip: Spirits shop after dusk. They pay well and tip more often.",  # i18n
 	"Tip: Tab switches between the farm and the market.",  # i18n
 	"Tip: Hold a tool and move over the plots to work them all.",  # i18n
@@ -88,7 +90,7 @@ func _ready() -> void:
 	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_root.add_child(_tip)
-	_tip_index = randi() % TIPS.size()
+	_tip_index = 0  # (D1233: the first tip first, the food stalls' one; then in turn)
 	_tip.text = tr(TIPS[_tip_index])
 	_row.reduced = UiMotion.is_reduced()
 	_sky.reduced = _row.reduced

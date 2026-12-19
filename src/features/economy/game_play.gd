@@ -1688,6 +1688,15 @@ func _helpers_restock() -> void:
 	for slot: BuildingSlot in market.layout.buildings:
 		if not slot.in_menu:
 			continue
+		# D1233 (the owner: "dishes got as rewards or made now load into their shop by themselves when in stock"): a
+		# food stall takes its dishes from the storehouse (staff or not), cooked and ready, up to its most
+		var kt0: TownBuildingData = game.lot_type(slot.id)
+		if kt0 != null and StallKitchen.is_kitchen(game, kt0.id):
+			await Backend.submit(BackendRequest.new(&"precook", {"store": String(slot.id)}))
+			for dish: String in StallKitchen.dish_order(game, String(slot.id)):
+				if game.count(StringName(dish)) > 0 and int((game.stock.get(String(slot.id), {}) as Dictionary).get(dish, 0)) < StallKitchen.ready_most(game, String(slot.id)):
+					await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": dish,
+						"count": game.count(StringName(dish)), "level": slot.level}))
 		var sellers: Array[String] = game.sellers_at(String(slot.id))
 		if sellers.is_empty():
 			continue
@@ -5616,9 +5625,40 @@ func _fill_priority_sale(w: CatalogWindow) -> void:
 		var on: int = goods.filter(func(i: ItemData) -> bool: return PriorityRules.sale_pct(game, String(i.id)) > 0).size()
 		_section_title(w, "%s  ·  %s" % [String(kind), tr("on sale %d/%d") % [on, PriorityRules.SALE_PER_SHOP]])
 		for item: ItemData in goods:
-			var line: String = tr("made as it is bought") if dishes.has(String(item.id)) and game.count(item.id) <= 0 \
+			var line: String = tr("cooked at its stall  ·  ready %d") % int(shelves.get(String(item.id), 0)) if dishes.has(String(item.id)) \
 				else tr("stored %d  ·  on shelves %d") % [game.count(item.id), int(shelves.get(String(item.id), 0))]
-			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), _sale_buttons(item))  # (D888)
+			var acts: Control = _sale_buttons(item)
+			var drc: RecipeData = PriorityRules.recipe_for(game, String(item.id)) if dishes.has(String(item.id)) else null
+			if drc != null and String(drc.workshop).is_empty():
+				# (D1233, the owner: "a food stall's dishes can be made now in the market sections"): Make now beside its sale
+				var both := HBoxContainer.new()
+				both.add_theme_constant_override(&"separation", 8)
+				var mk: Button = UiStyle.button(tr("Make now…"), 10)
+				var dish_item: ItemData = item
+				mk.pressed.connect(func() -> void:
+					MakePicker.open(_picker_host(), game, drc, func(n: int, _s: int) -> void:
+						var before: Dictionary = StateDiff.snapshot(game)
+						var r: BackendResult = await ask(&"priority_make", {"item": String(drc.output), "count": n, "speed": 100, "instant": true})
+						if r.accepted:
+							_sound(&"coin")
+							hud.toast(tr("%d %s made: they go to its stall.") % [int(r.data.count), tr(dish_item.display_name)])
+							var got: Array = StateDiff.between(before, StateDiff.snapshot(game))
+							if not got.is_empty():
+								_reward_card(got, "")
+						_refresh_window(), building_name_of_stall(String(drc.stall))))
+				both.add_child(mk)
+				both.add_child(acts)
+				acts = both
+			_priority_row(w, String(item.id), tr(item.display_name), line, Color(UiPanel.TEXT, 0.7), acts)  # (D888)
+
+
+## D1233: a stall type's name (the first of the player's stalls of that type, as named).
+func building_name_of_stall(town_type: String) -> String:
+	for lot: Variant in game.lots:
+		if String(game.lots[lot]) == town_type:
+			return String(game.place_names.get(String(lot), "")) if not String(game.place_names.get(String(lot), "")).is_empty() \
+				else tr((game.lot_type(StringName(String(lot))) as TownBuildingData).display_name)
+	return ""
 
 
 ## The goods the farm's workshops make (the workshop on the farm), by workshop (a chip each), with Priority order….

@@ -18,7 +18,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"cook", &"plate", &"buy_seat", &"dish_order"]:
+	for action: StringName in [&"cook", &"plate", &"buy_seat", &"dish_order", &"precook"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -164,7 +164,8 @@ static func portions(shelf: Dictionary, recipe: RecipeData) -> int:
 	return n if not recipe.inputs.is_empty() else 0
 
 
-## The dishes a food stall can serve now (unlocked, their ingredients on its shelf), the dearest first.
+## The dishes a food stall can serve now (unlocked; cooked and ready on its shelf, or their ingredients there), the
+## dearest first.
 static func servable(state: GameState, store: String) -> Array[RecipeData]:
 	var t: TownBuildingData = state.lot_type(StringName(store))
 	var out: Array[RecipeData] = []
@@ -172,13 +173,67 @@ static func servable(state: GameState, store: String) -> Array[RecipeData]:
 		return out
 	var shelf: Dictionary = state.stock.get(store, {})
 	for r: RecipeData in recipes_for(state, t.id):
-		if r.unlock_level <= state.level and portions(shelf, r) > 0:
+		if r.unlock_level <= state.level and (portions(shelf, r) > 0 or int(shelf.get(String(r.output), 0)) > 0):
 			out.append(r)
 	out.sort_custom(func(a: RecipeData, b: RecipeData) -> bool:
 		var ia: ItemData = state.items.get(a.output) as ItemData
 		var ib: ItemData = state.items.get(b.output) as ItemData
 		return (ia.price if ia != null else 0) > (ib.price if ib != null else 0))
 	return out
+
+
+## D1233 (the owner: "a shop with ingredients pre-cooks: say its most is 5: once loaded it cooks them all onto the
+## shelf, and under that they can load more"): each of a food stall's dishes kept cooked and ready on its shelf up to
+## the stall's most for its level (MarketRules.FOOD_PORTIONS), made from the ingredients there, in the stall's dish
+## order; the ingredients' own room stays below, for loading more. Cooked dishes sell as they are. Returns how many
+## were cooked now.
+static func ready_most(state: GameState, store: String) -> int:
+	var lv: int = state.building_level(&"market", StringName(store), 1)
+	return MarketRules.FOOD_PORTIONS[clampi(lv, 1, MarketRules.FOOD_PORTIONS.size()) - 1]
+
+
+static func precook(state: GameState, store: String) -> int:
+	var t: TownBuildingData = state.lot_type(StringName(store))
+	if t == null or not is_kitchen(state, t.id):
+		return 0
+	var most: int = ready_most(state, store)
+	var shelf: Dictionary = state.stock.get(store, {})
+	var cooked: int = 0
+	var by_output: Dictionary = {}
+	for r: RecipeData in recipes_for(state, t.id):
+		if r.unlock_level <= state.level and not by_output.has(String(r.output)):
+			by_output[String(r.output)] = r
+	for dish: String in dish_order(state, store):
+		var r: RecipeData = by_output.get(dish) as RecipeData
+		if r == null:
+			continue
+		while int(shelf.get(dish, 0)) < most and portions(shelf, r) > 0:
+			for input: Variant in r.inputs:
+				shelf[String(input)] = int(shelf[String(input)]) - int(r.inputs[input])
+				if int(shelf[String(input)]) <= 0:
+					shelf.erase(String(input))
+			shelf[dish] = int(shelf.get(dish, 0)) + maxi(1, r.output_count)
+			cooked += maxi(1, r.output_count)
+	if cooked > 0:
+		state.stock[store] = shelf
+	return cooked
+
+
+## D1233: precook {store}: what its ingredients make, cooked onto the shelf now (each restock round: a shelf loaded
+## before pre-cooking, or after a level up). {cooked}.
+func _precook(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if not game.lots.has(store):
+		return BackendResult.refuse("", &"bad_request")
+	var n: int = precook(game, store)
+	if n > 0:
+		game.notify()
+	return BackendResult.accept("", {"cooked": n})
+
+
+## D1233: whether `item` is one of this food stall's dishes (unlocked).
+static func is_dish_of(state: GameState, store: String, item: String) -> bool:
+	return dish_order(state, store).has(item)
 
 
 ## A save's batches still cooking at food stalls: onto their shelves as dishes (nothing lost).

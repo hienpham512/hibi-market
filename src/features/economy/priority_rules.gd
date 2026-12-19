@@ -201,6 +201,12 @@ static func recipe_for(state: GameState, item: String) -> RecipeData:
 	for rc: RecipeData in state.recipes.values():
 		if String(rc.output) == item and String(rc.workshop) != "" and rc.unlock_level <= state.level:
 			return rc
+	# D1233 (the owner: "a food stall's dishes can be made now, in the Priority window's market sections"): a dish
+	# cooked at one of the player's food stalls
+	for rc: RecipeData in state.recipes.values():
+		if String(rc.output) == item and String(rc.stall) != "" and rc.unlock_level <= state.level \
+				and state.lots.values().has(String(rc.stall)):
+			return rc
 	return null
 
 
@@ -212,6 +218,8 @@ static func batches(recipe: RecipeData, count: int) -> int:
 ## How long the batches take at the normal speed (seconds).
 static func normal_seconds(state: GameState, recipe: RecipeData, count: int) -> int:
 	var ws: String = String(recipe.workshop)
+	if ws.is_empty():  # (D1233: a stall's dish: its own cooking time a portion)
+		return batches(recipe, count) * maxi(5, recipe.seconds)
 	return batches(recipe, count) * MarketRules.craft_seconds_for(state, recipe, MarketRules.factory_step(state, ws))
 
 

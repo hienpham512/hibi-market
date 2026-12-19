@@ -31,21 +31,41 @@ func test_ingredients_in_dishes_out() -> void:
 	game.add_item(&"noodle_dough", 40)
 	game.add_item(&"soy_sauce", 40)
 	assert_eq(_ask(&"stock", {"store": "p1", "item": "rice", "count": 5}).error, &"wrong_store", "not one of its ingredients")
-	var r: BackendResult = _ask(&"stock", {"store": "p1", "item": "noodle_dough", "count": 30})
+	var most: int = StallKitchen.ready_most(game, "p1")
 	var cap: int = MarketRules.FOOD_PORTIONS[0] * int(StallKitchen.ingredients(game, &"noodle").get("noodle_dough", 1))
-	assert_true(r.accepted and int(game.stock.p1.noodle_dough) == cap, "the player loads up to level 1's portions (D442)")
-	var s: BackendResult = _ask(&"stock", {"store": "p1", "item": "soy_sauce", "count": 40, "by": "s05_ryo"})
-	assert_eq(int(game.stock.p1.soy_sauce), StallKitchen.SELLER_PORTIONS * 1, "a seller: a few portions' worth only")
+	assert_true(_ask(&"stock", {"store": "p1", "item": "noodle_dough", "count": 30}).accepted, "dough loaded")
+	assert_eq(int(game.stock.p1.get("udon", 0)), 0, "no soy sauce yet: nothing cooked")
+	assert_true(_ask(&"stock", {"store": "p1", "item": "soy_sauce", "count": 40}).accepted, "soy sauce loaded")
+	# D1233 (the owner: "a shop with ingredients pre-cooks up to its most; under that they load more")
+	assert_eq(int(game.stock.p1.udon), most, "cooked ready up to the stall's most")
+	assert_true(_ask(&"stock", {"store": "p1", "item": "noodle_dough", "count": 30}).accepted, "and more ingredients go in below")
+	assert_eq(int(game.stock.p1.noodle_dough), cap, "the ingredients' own room full again")
+	assert_true(_ask(&"stock", {"store": "p1", "item": "soy_sauce", "count": 40}).accepted, "soy sauce too")
 	var coins: int = game.coins
 	var sale: BackendResult = _ask(&"sell", {"store": "p1", "item": "udon"})
-	assert_true(sale.accepted and String(sale.data.item) == "udon", "an udon made and sold")
-	assert_eq(int(game.stock.p1.noodle_dough), cap - 1, "its dough used")
-	assert_eq(int(game.stock.p1.soy_sauce), StallKitchen.SELLER_PORTIONS - 1, "its soy sauce used")
+	assert_true(sale.accepted and String(sale.data.item) == "udon", "a ready udon sold")
 	assert_true(game.coins > coins, "paid the dish's price")
-	for k: int in 5:
-		_ask(&"sell", {"store": "p1", "item": "udon"})
-	assert_false(game.stock.p1.has("soy_sauce"), "the soy sauce ran out")
-	assert_eq(_ask(&"sell", {"store": "p1", "item": "udon"}).error, &"sold_out", "no dish can be made: nothing raw is sold")
+	assert_eq(int(game.stock.p1.udon), most, "the next one cooked at once from the ingredients")
+	game.free()
+	UtcClock.set_shared(null)
+
+
+## D1233: a dish in the storehouse (a reward, Make now) goes on its stall's shelf cooked, up to the most; Make now cooks
+## a stall's dish.
+func test_dishes_from_the_storehouse_and_make_now() -> void:
+	_setup()
+	game.add_item(&"udon", 3)
+	assert_true(_ask(&"stock", {"store": "p1", "item": "udon", "count": 3}).accepted, "a stored udon loads in")
+	assert_eq(int(game.stock.p1.udon), 3, "on the shelf")
+	assert_eq(game.count(&"udon"), 0, "out of the storehouse")
+	var rc: RecipeData = PriorityRules.recipe_for(game, "udon")
+	assert_true(rc != null and String(rc.stall) == "noodle", "udon can be made now: its stall's recipe")
+	game.coins = 100000
+	game.kokorozuke = 1000
+	game.add_item(&"noodle_dough", 10)
+	game.add_item(&"soy_sauce", 10)
+	var r: BackendResult = _ask(&"priority_make", {"item": "udon", "count": 2, "speed": 100, "instant": true})
+	assert_true(r.accepted and game.count(&"udon") >= 2, "made now, into the storehouse")
 	game.free()
 	UtcClock.set_shared(null)
 

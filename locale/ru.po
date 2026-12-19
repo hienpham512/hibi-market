@@ -15,6 +15,9 @@ msgstr "%+d по сравнению с прошлым днём"
 msgid "%d %s made: in the storehouse."
 msgstr "Готово: %d %s, на складе."
 
+msgid "%d %s made: they go to its stall."
+msgstr "Готово %d %s: они отправятся на свою лавку."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "В руке семена (%d, %s): ведите над пустыми грядками, чтобы посадить."
 
@@ -9438,6 +9441,9 @@ msgstr "Совет: украшения привлекают покупателе
 msgid "Tip: Fill a customer's wishes to open new chapters of their story."
 msgstr "Совет: исполняйте желания покупателей, чтобы открыть новые главы их истории."
 
+msgid "Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall."
+msgstr "Совет: лавки с едой готовят блюда заранее из загруженных продуктов. Сделайте блюда сейчас в «Приоритете»: они сразу попадут на свою лавку."
+
 msgid "Tip: Hold a tool and move over the plots to work them all."
 msgstr "Совет: держа инструмент, проведите над грядками, чтобы обработать их все."
 
@@ -10584,6 +10590,9 @@ msgstr "щёлкните, чтобы открыть"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "соберите в: %s (корм животным: %s)"
 
+msgid "cooked at its stall  ·  ready %d"
+msgstr "готовится на лавке  ·  готово %d"
+
 msgid "decorate"
 msgstr "decorate"
 
@@ -10727,9 +10736,6 @@ msgstr "сделано %d"
 
 msgid "made %d / %d"
 msgstr "сделано %d / %d"
-
-msgid "made as it is bought"
-msgstr "делается при покупке"
 
 msgid "make it"
 msgstr "сделайте"

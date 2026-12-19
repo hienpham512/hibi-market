@@ -15,6 +15,9 @@ msgstr "%+d so với hôm trước"
 msgid "%d %s made: in the storehouse."
 msgstr "Đã làm xong %d %s: trong kho."
 
+msgid "%d %s made: they go to its stall."
+msgstr "Đã làm %d %s: sẽ được đưa tới quầy của nó."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
 
@@ -9438,6 +9441,9 @@ msgstr "Mẹo: Đồ trang trí thu hút những khách hàng thích chúng."
 msgid "Tip: Fill a customer's wishes to open new chapters of their story."
 msgstr "Mẹo: Hoàn thành mong ước của khách để mở chương mới trong câu chuyện của họ."
 
+msgid "Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall."
+msgstr "Mẹo: Quầy đồ ăn nấu sẵn món từ nguyên liệu bạn nạp. Làm món ngay trong Ưu tiên: món sẽ tới thẳng quầy của nó."
+
 msgid "Tip: Hold a tool and move over the plots to work them all."
 msgstr "Mẹo: Cầm dụng cụ và di chuột qua các ô đất để làm hết một lượt."
 
@@ -10584,6 +10590,9 @@ msgstr "nhấn để mở"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "thu ở %s (cho thú ăn: %s)"
 
+msgid "cooked at its stall  ·  ready %d"
+msgstr "nấu tại quầy  ·  sẵn %d"
+
 msgid "decorate"
 msgstr "decorate"
 
@@ -10727,9 +10736,6 @@ msgstr "đã làm %d"
 
 msgid "made %d / %d"
 msgstr "đã làm %d / %d"
-
-msgid "made as it is bought"
-msgstr "làm khi khách mua"
 
 msgid "make it"
 msgstr "làm nó"

@@ -15,6 +15,9 @@ msgstr "前日比 %+d"
 msgid "%d %s made: in the storehouse."
 msgstr "%d個の%sができました。蔵にあります。"
 
+msgid "%d %s made: they go to its stall."
+msgstr "%d個の%sを作りました。屋台に並びます。"
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
 
@@ -9438,6 +9441,9 @@ msgstr "ヒント：飾りは、それを好きなお客さんを呼び寄せま
 msgid "Tip: Fill a customer's wishes to open new chapters of their story."
 msgstr "ヒント：お客さんの願いをかなえると、物語の新しい章が開きます。"
 
+msgid "Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall."
+msgstr "ヒント：屋台は積んだ材料で料理を先に作っておきます。優先で料理を今すぐ作ると、そのまま屋台に並びます。"
+
 msgid "Tip: Hold a tool and move over the plots to work them all."
 msgstr "ヒント：道具を持ったまま畑の上をなぞると、まとめて作業できます。"
 
@@ -10584,6 +10590,9 @@ msgstr "クリックで開く"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "%sで集める（動物に%sを与える）"
 
+msgid "cooked at its stall  ·  ready %d"
+msgstr "屋台で調理  ·  できあがり %d"
+
 msgid "decorate"
 msgstr "decorate"
 
@@ -10727,9 +10736,6 @@ msgstr "作った数 %d"
 
 msgid "made %d / %d"
 msgstr "作った数 %d / %d"
-
-msgid "made as it is bought"
-msgstr "買われるたびに作ります"
 
 msgid "make it"
 msgstr "作る"

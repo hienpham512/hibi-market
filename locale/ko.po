@@ -15,6 +15,9 @@ msgstr "전날 대비 %+d"
 msgid "%d %s made: in the storehouse."
 msgstr "%d개의 %s 완성: 창고에 있습니다."
 
+msgid "%d %s made: they go to its stall."
+msgstr "%d개의 %s 완성: 그 가게로 가요."
+
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
 
@@ -9438,6 +9441,9 @@ msgstr "팁: 장식은 그것을 좋아하는 손님을 불러옵니다."
 msgid "Tip: Fill a customer's wishes to open new chapters of their story."
 msgstr "팁: 손님의 소원을 들어주면 이야기의 새 장이 열립니다."
 
+msgid "Tip: Food stalls cook their dishes ahead from the ingredients you load. Make dishes now in Priority: they go straight to their stall."
+msgstr "팁: 음식 가게는 넣어 둔 재료로 요리를 미리 만들어 둬요. 우선에서 요리를 지금 만들면 바로 그 가게로 가요."
+
 msgid "Tip: Hold a tool and move over the plots to work them all."
 msgstr "팁: 도구를 든 채 밭 위로 움직이면 한 번에 모두 작업할 수 있어요."
 
@@ -10584,6 +10590,9 @@ msgstr "클릭해서 열기"
 msgid "collect it at the %s (feed the animals: %s)"
 msgstr "%s에서 거두세요 (동물 먹이: %s)"
 
+msgid "cooked at its stall  ·  ready %d"
+msgstr "가게에서 조리  ·  준비 %d"
+
 msgid "decorate"
 msgstr "decorate"
 
@@ -10727,9 +10736,6 @@ msgstr "만든 수 %d"
 
 msgid "made %d / %d"
 msgstr "만든 수 %d / %d"
-
-msgid "made as it is bought"
-msgstr "살 때 만듭니다"
 
 msgid "make it"
 msgstr "만드세요"

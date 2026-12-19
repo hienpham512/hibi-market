@@ -605,6 +605,17 @@ func _grant_pack(seed_key: String, pick: String = "") -> Dictionary:
 	mats.shuffle()
 	for id: String in mats.slice(0, 2 + k):
 		items[id] = rng.randi_range(3, 5) * k
+	# D1233 (the owner: "the player can get these dishes as rewards too; in stock they load into their shop"): a dish of
+	# one of the player's food stalls, two a pack's grade
+	var dishes: Array[String] = []
+	for lot: Variant in game.lots:
+		for d: String in StallKitchen.dish_order(game, String(lot)):
+			if not dishes.has(d):
+				dishes.append(d)
+	if not dishes.is_empty():
+		dishes.sort()
+		var dish: String = dishes[rng.randi() % dishes.size()]
+		items[dish] = int(items.get(dish, 0)) + 2 * k
 	var skill: int = 0
 	if kind == "grand":
 		items["land_deed"] = 1
