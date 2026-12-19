@@ -17,6 +17,10 @@ static var _stack: Array[WeakRef] = []
 
 static func join(node: Node) -> void:
 	node.add_to_group(GROUP)
+	if node.get_node_or_null(^"ModalFit") == null:  # (D1188: never larger than the screen)
+		var fit := ModalFit.new()
+		fit.name = "ModalFit"
+		node.add_child.call_deferred(fit)
 	if node.has_meta(&"modal_free"):  # (shown alongside others: never stacked)
 		return
 	var top: Node = _top()

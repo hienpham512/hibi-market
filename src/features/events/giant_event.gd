@@ -183,7 +183,9 @@ func _near_notice(g: GiantData) -> void:
 		func() -> void: play.open_storehouse())
 	if play.places.current != &"market":  # (D1183: elsewhere: in the middle, a click takes the player to the market)
 		play.hud.toast(tr("%s is coming soon! Click here to go to the market.") % tr(g.display_name), GIANT_TOAST, _face(g), false,
-			func() -> void: play.places.switch_to(&"market"))
+			func() -> void:
+				play.close_all_modals()  # (D1188)
+				play.places.switch_to(&"market"))
 	play._sound(StringName("%s_warn" % g.id))  # (D1137: its own warning)
 
 
@@ -276,11 +278,11 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	_scare_customers(market)
 	_at_centre_since = -1.0
 	_show_bar()
-	play.notify("giant", tr("%s is coming! Customers are running away!") % tr(g.display_name), func() -> void: _look())
+	play.notify("giant", tr("%s is coming! Customers are running away!") % tr(g.display_name), func() -> void: _look(true))
 	# (D1170; D1183, the owner: "when the giant comes, the same notice as the thief": in the middle, held while it is
 	# here, a click finds it)
 	play.hud.toast(tr("%s is coming! Customers are running away! Click here to see it.") % tr(g.display_name), GIANT_TOAST, _face(g), true,
-		func() -> void: _look())
+		func() -> void: _look(true))
 	play._sound(StringName("%s_warn" % g.id))
 	_look()
 
@@ -327,7 +329,9 @@ const GIANT_TOAST: Color = Color(0.72, 0.52, 1.0)
 const FOCUS_ZOOM: float = 0.3
 
 
-func _look() -> void:
+func _look(from_notice: bool = false) -> void:
+	if from_notice and play != null:
+		play.close_all_modals()  # (D1188: from its notice: nothing in front of it)
 	var m := _market()
 	if giant != null and is_instance_valid(giant) and m != null and play.places.current == &"market":
 		m.camera.target_position = Vector3(giant.global_position.x, m.camera.target_position.y, giant.global_position.z)

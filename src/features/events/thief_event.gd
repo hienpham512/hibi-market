@@ -789,6 +789,7 @@ func _make_glow(c: MarketCharacter, height: float) -> Node3D:
 ## D1123: the notice clicked: to the market (the thief is shown there on arrival and the camera finds it), or the
 ## camera to it when already there.
 func _go_to_thief() -> void:
+	play.close_all_modals()  # (D1188)
 	if play.game.thief.is_empty() or (play.places.current == &"market" and thief == null and int(play.game.thief.get("until", 0)) <= 0):
 		play.hud.release_toast()  # (D1186: nothing left to see: say so, and the notice goes)
 		play.hud.toast(tr("The thief has gone."))

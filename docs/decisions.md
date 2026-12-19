@@ -11892,3 +11892,18 @@ with night coins".
   note, no limit box.
 Tests: test_keeper_rush (kokorozuke when the coins are out, no cap), test_gather_helper (bought from the purse; with
 neither, he waits).
+
+## D1188 — No pop-up larger than the screen; a thief's or giant's notice clears the pop-ups; a ready reward pack glows (19 Dec 2026)
+The owner (the thief's bag card running off the screen): "modal overflows the screen; I don't want to mention this
+again: make sure no modal overflows the screen"; "clicking the thief's and the giant's notice closes all modals"; "the
+reward pack should be highlighted when ready to collect".
+- ModalFit (src/ui/modal_fit.gd), added to every pop-up by ModalGate.join: each frame, each of the pop-up's panels
+  (not its full-screen shade) larger than 96 % of the screen is scaled down round its middle to fit and moved back
+  inside; it goes back to its own size when it fits again. Every pop-up joins ModalGate, so all are covered, also when
+  they grow after opening (a bag's goods).
+- GamePlay.close_all_modals: the window, the HUD's pop-ups and every pop-up in the modal group (its close, else freed),
+  never a reward still to take (packs, level up, milestones, the day's end), the title or the farmhouse. The thief's
+  notice (middle and bell) and the giant's (its arrival, its "coming soon") call it; the giant's own arrival doesn't.
+- A reward ready to claim: its button glows (a gold ring behind it), pulses brighter and bounces; the day's pack row,
+  ready, sits in a softly breathing gold band.
+Probe tools/smoke/d1188_fit.gd at 960×600 (bag, chat, Your places, Books: all inside).

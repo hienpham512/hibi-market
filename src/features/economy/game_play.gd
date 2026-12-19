@@ -8608,6 +8608,29 @@ func _refresh_window() -> void:
 		_window.show_tab(_window.tab)
 
 
+## D1188 (the owner: "clicking the thief's or the giant's notice closes all the modals"): every pop-up shut (each its
+## own way: its close, else freed), the windows and the HUD's pop-ups too; never a reward still to take (packs, level
+## up, milestones, the day's end), the title or the farmhouse.
+const _KEEP_OPEN: Array[String] = ["pack_card.gd", "pack_pick.gd", "level_up_card.gd", "milestone_card.gd", "day_over_card.gd",
+	"title_overlay.gd", "farmhouse_interior.gd"]
+
+
+func close_all_modals() -> void:
+	close_window()
+	if hud != null:
+		hud.close_popups()
+	for n: Node in get_tree().get_nodes_in_group(ModalGate.GROUP):
+		if not is_instance_valid(n) or n.is_queued_for_deletion() or n == hud:
+			continue
+		var sc: Script = n.get_script()
+		if sc != null and _KEEP_OPEN.has(String(sc.resource_path).get_file()):
+			continue
+		if n.has_method(&"close"):
+			n.call(&"close")
+		else:
+			n.queue_free()
+
+
 func close_window() -> void:
 	if _window != null and is_instance_valid(_window):
 		_window.close()

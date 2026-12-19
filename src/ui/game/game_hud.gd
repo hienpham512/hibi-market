@@ -1178,6 +1178,30 @@ func _fill_goals() -> void:
 	for e: Dictionary in _goal_entries:
 		var row: HBoxContainer = _goal_row(e)
 		if bool(e.get("pack", false)):  # (D696: the day's pack on top, a faint line under it)
+			if e.has("claim"):  # (D1188, the owner: "the reward pack should be highlighted when ready": a warm band)
+				var band := PanelContainer.new()
+				var box := StyleBoxFlat.new()
+				box.bg_color = Color(1.0, 0.78, 0.35, 0.16)
+				box.border_color = Color(1.0, 0.82, 0.45, 0.85)
+				box.set_border_width_all(2)
+				box.set_corner_radius_all(10)
+				box.shadow_color = Color(1.0, 0.75, 0.3, 0.35)
+				box.shadow_size = 8
+				box.content_margin_left = 6
+				box.content_margin_right = 6
+				box.content_margin_top = 2
+				box.content_margin_bottom = 2
+				band.add_theme_stylebox_override(&"panel", box)
+				band.add_child(row)
+				_goals_top.add_child(band)
+				var glow := band.create_tween().set_loops()
+				glow.tween_property(box, ^"bg_color:a", 0.3, 0.7).set_trans(Tween.TRANS_SINE)
+				glow.tween_property(box, ^"bg_color:a", 0.1, 0.7).set_trans(Tween.TRANS_SINE)
+				var sep0 := HSeparator.new()
+				sep0.add_theme_constant_override(&"separation", 4)
+				sep0.modulate = Color(1, 1, 1, 0.35)
+				_goals_top.add_child(sep0)
+				continue
 			_goals_top.add_child(row)
 			var sep := HSeparator.new()
 			sep.add_theme_constant_override(&"separation", 4)
@@ -1270,8 +1294,31 @@ func _reward_button(e: Dictionary) -> Button:
 		var claim: Callable = e.claim
 		b.pressed.connect(func() -> void: claim.call())
 		var pulse := b.create_tween().set_loops()
-		pulse.tween_property(b, ^"modulate", Color(1.25, 1.15, 0.9), 0.6)
-		pulse.tween_property(b, ^"modulate", Color.WHITE, 0.6)
+		pulse.tween_property(b, ^"modulate", Color(1.4, 1.25, 0.85), 0.5)
+		pulse.tween_property(b, ^"modulate", Color.WHITE, 0.5)
+		# (D1188: ready: a gold ring glowing behind it and a little bounce, plainly to be clicked)
+		var ring := Panel.new()
+		var rb := StyleBoxFlat.new()
+		rb.bg_color = Color(1.0, 0.8, 0.35, 0.22)
+		rb.border_color = Color(1.0, 0.85, 0.45)
+		rb.set_border_width_all(2)
+		rb.set_corner_radius_all(30)
+		rb.shadow_color = Color(1.0, 0.78, 0.3, 0.6)
+		rb.shadow_size = 10
+		ring.add_theme_stylebox_override(&"panel", rb)
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.show_behind_parent = true
+		ring.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ring.offset_left = -4
+		ring.offset_top = -4
+		ring.offset_right = 4
+		ring.offset_bottom = 4
+		b.add_child(ring)
+		b.pivot_offset = Vector2(20, 20)
+		var hop := b.create_tween().set_loops()
+		hop.tween_property(b, ^"scale", Vector2.ONE * 1.12, 0.35).set_trans(Tween.TRANS_SINE)
+		hop.tween_property(b, ^"scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_SINE)
+		hop.tween_interval(0.6)
 	elif e.has("info"):  # (the pack before it is earned: a click shows what it holds)
 		var info: Callable = e.info
 		b.pressed.connect(func() -> void: info.call())
